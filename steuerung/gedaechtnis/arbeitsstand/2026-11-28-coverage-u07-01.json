@@ -1,7 +1,7 @@
 {
   "kind": "bounded-specification-author-dispatch-plan/1",
   "scopeId": "COVERAGE-U07-01",
-  "state": "P02_AUTHOR_COMPLETE_FROZEN_REVIEW_READY",
+  "state": "P02_REVIEW01_PROCESSED_REPLACEMENT_REDTEAM_READY",
   "resumeBase": "1998a405ba5028114cf52537cbc5756a95ab25f7",
   "requestedOrder": [
     "CLOSE_U07_SUPPORT_COVERAGE_HELP_ANCHOR_AND_BINDINGS",
@@ -46,7 +46,7 @@
   ],
   "persistentJournalDirectory": "F:/ChnobelRuntime/review-journals/coverage-u07-01/author",
   "actualDispatchReceipt": "F:/ChnobelRuntime/reviews/coverage-u07-01/dispatch-actual.json",
-  "checkpointReadback": "F:/ChnobelRuntime/verification/coverage-u07-02-review01-checkpoint/checkpoint-readback.json",
+  "checkpointReadback": "F:/ChnobelRuntime/verification/coverage-u07-02-review02-checkpoint/checkpoint-readback.json",
   "allowParentRepositoryWritesDuringRole": [],
   "blockerClosed": false,
   "proposalAccepted": false,
@@ -416,6 +416,115 @@
           "bytes": 855
         }
       }
+    },
+    {
+      "reason": "Ganze P02-Runde dokumentarisch abgeglichen; erforderlicher Ersatzkontext gegen unveraendertes P02 vorbereitet. Keine Annahme.",
+      "previousState": "P02_AUTHOR_COMPLETE_FROZEN_REVIEW_READY",
+      "previousForeignReview02": {
+        "scopeId": "COVERAGE-U07-02-REVIEW01",
+        "proposalRevision": "COVERAGE-U07-01-P02",
+        "state": "PREPARED_EXACT_FREEZE_NOT_DISPATCHED",
+        "subjectBindings": [
+          {
+            "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/proposal.md",
+            "sha256": "8209ad8c5bac64416dca73e71176882c5f196acbfd5e19f22623af70abf95c5e",
+            "bytes": 25592
+          },
+          {
+            "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/technical.json",
+            "sha256": "fe5fa763bbe1435ccc64c3983cb5930b013a3ef5fce29cdcff7bc59a03f585c4",
+            "bytes": 161410
+          },
+          {
+            "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/cases.json",
+            "sha256": "f0d8571974690c5151d16aae271ff42cdfa35061aefc865d1416940be34823e0",
+            "bytes": 827550
+          },
+          {
+            "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/sources.json",
+            "sha256": "dcd2dff974f97e01bdb2be3ebdedd957ffb4b168dbd120dde014561287882858",
+            "bytes": 1055594
+          },
+          {
+            "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/handoff.json",
+            "sha256": "9b39d1325bd2ca888589a291dc548c67581cb6d5d233d6ca4f8725acce73d84e",
+            "bytes": 2842183
+          }
+        ],
+        "brief": {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/brief.md",
+          "sha256": "14b9223e53f2911d9da3ac8bdf93ca9b62eb352e249c87cf48d165a8d56b7d98",
+          "bytes": 13301
+        },
+        "inputBindings": {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/input-bindings.json",
+          "sha256": "7dfb21edb36de124f10ff42c0134f30fa09dbabfa84ac9ab5e91d8c487a9640b",
+          "bytes": 86598
+        },
+        "proceduralBindings": {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/procedural-bindings.json",
+          "sha256": "f3b627111a387373288a53831e9d3f46f0479f54c6fea85d4009a2051e336441",
+          "bytes": 11259
+        },
+        "freezePath": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/freeze.json",
+        "requiredRoles": [
+          "didaktik",
+          "architekt",
+          "redteam"
+        ],
+        "maxConcurrentSubagents": 3,
+        "limitPressureMax": 2,
+        "checkpointBeforeReduction": true,
+        "actualDispatchReceipts": [
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/dispatch-didaktik.json",
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/dispatch-architekt.json",
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/dispatch-redteam.json"
+        ],
+        "roleWriteOwnership": {
+          "didaktik": {
+            "finalFiles": [
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/report.md",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/decision.json",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/sources.json"
+            ],
+            "persistentJournalDirectory": "F:/ChnobelRuntime/review-journals/coverage-u07-01/didaktik",
+            "operationIdMin": 2001,
+            "operationIdMax": 2999,
+            "nonCaptureBasenamePrefix": "p02r1-",
+            "oldJournalReadOrWritePermitted": false
+          },
+          "architekt": {
+            "finalFiles": [
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/report.md",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/decision.json",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/sources.json"
+            ],
+            "persistentJournalDirectory": "F:/ChnobelRuntime/review-journals/coverage-u07-01/architekt",
+            "operationIdMin": 2001,
+            "operationIdMax": 2999,
+            "nonCaptureBasenamePrefix": "p02r1-",
+            "oldJournalReadOrWritePermitted": false
+          },
+          "redteam": {
+            "finalFiles": [
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/report.md",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/decision.json",
+              "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/sources.json"
+            ],
+            "persistentJournalDirectory": "F:/ChnobelRuntime/review-journals/coverage-u07-01/redteam",
+            "operationIdMin": 2001,
+            "operationIdMax": 2999,
+            "nonCaptureBasenamePrefix": "p02r1-",
+            "oldJournalReadOrWritePermitted": false
+          }
+        },
+        "allowedParentRepositoryWritePathsDuringRole": [],
+        "noBoundProceduralChangesDuringRole": true,
+        "votesCounted": 0,
+        "proposalAccepted": false,
+        "implementationAuthorized": false,
+        "wholeManifestVerdict": "NOT_ISSUED"
+      }
     }
   ],
   "authorReturn": {
@@ -580,7 +689,7 @@
   "foreignReview02": {
     "scopeId": "COVERAGE-U07-02-REVIEW01",
     "proposalRevision": "COVERAGE-U07-01-P02",
-    "state": "PREPARED_EXACT_FREEZE_NOT_DISPATCHED",
+    "state": "COMPLETED_PARENT_ASSESSED_REPLACEMENT_ROLE_REQUIRED",
     "subjectBindings": [
       {
         "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/proposal.md",
@@ -677,7 +786,100 @@
     },
     "allowedParentRepositoryWritePathsDuringRole": [],
     "noBoundProceduralChangesDuringRole": true,
-    "votesCounted": 0,
+    "votesCounted": 2,
+    "proposalAccepted": false,
+    "implementationAuthorized": false,
+    "wholeManifestVerdict": "NOT_ISSUED",
+    "parentVerification": {
+      "path": "F:/ChnobelRuntime/verification/coverage-u07-02-review01-parent/verification.json",
+      "sha256": "7ce9486237dc3b6e1f6f04ff2540549fa7628f123dc5c1d46d5bf151fb576574",
+      "bytes": 147850
+    },
+    "parentAssessment": {
+      "path": "F:/ChnobelRuntime/verification/coverage-u07-02-review01-parent/assessment.json",
+      "sha256": "fd0db50acc68129ea49e0a4e8b5ccfa58c84b213912e7f1f4635c27e185717fe",
+      "bytes": 8684
+    },
+    "roleVoteScope": "Individual opinions remain in excluded parent evidence; this count is not acceptance."
+  },
+  "foreignReview03": {
+    "scopeId": "COVERAGE-U07-02-REVIEW02",
+    "proposalRevision": "COVERAGE-U07-01-P02",
+    "state": "PREPARED_NOT_DISPATCHED",
+    "subjectBindings": [
+      {
+        "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/proposal.md",
+        "sha256": "8209ad8c5bac64416dca73e71176882c5f196acbfd5e19f22623af70abf95c5e",
+        "bytes": 25592
+      },
+      {
+        "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/technical.json",
+        "sha256": "fe5fa763bbe1435ccc64c3983cb5930b013a3ef5fce29cdcff7bc59a03f585c4",
+        "bytes": 161410
+      },
+      {
+        "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/cases.json",
+        "sha256": "f0d8571974690c5151d16aae271ff42cdfa35061aefc865d1416940be34823e0",
+        "bytes": 827550
+      },
+      {
+        "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/sources.json",
+        "sha256": "dcd2dff974f97e01bdb2be3ebdedd957ffb4b168dbd120dde014561287882858",
+        "bytes": 1055594
+      },
+      {
+        "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/handoff.json",
+        "sha256": "9b39d1325bd2ca888589a291dc548c67581cb6d5d233d6ca4f8725acce73d84e",
+        "bytes": 2842183
+      }
+    ],
+    "brief": {
+      "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/brief.md",
+      "sha256": "513669be478da50fa9bd21247ff34c76f7d05d9b8f619b95430f9c35488a5ca7",
+      "bytes": 13562
+    },
+    "inputBindings": {
+      "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/input-bindings.json",
+      "sha256": "ab08d15adfc33b485b7e8eba05b4469d91e92b07b69b8ec3b597912af10ec840",
+      "bytes": 86097
+    },
+    "proceduralBindings": {
+      "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/procedural-bindings.json",
+      "sha256": "c2c6cb46e7449636d8d6b63f677389c40fe255b6816299619630772be82bee91",
+      "bytes": 21694
+    },
+    "freezePath": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/freeze.json",
+    "requiredRolesThisBatch": [
+      "redteam"
+    ],
+    "mandatoryCommitteeRoles": [
+      "didaktik",
+      "architekt",
+      "redteam"
+    ],
+    "maxConcurrentSubagents": 3,
+    "limitPressureMax": 2,
+    "checkpointBeforeReduction": true,
+    "actualDispatchReceipts": [
+      "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/dispatch-redteam.json"
+    ],
+    "roleWriteOwnership": {
+      "redteam": {
+        "finalFiles": [
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/redteam/report.md",
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/redteam/decision.json",
+          "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/redteam/sources.json"
+        ],
+        "persistentJournalDirectory": "F:/ChnobelRuntime/review-journals/coverage-u07-01/redteam",
+        "operationIdMin": 3001,
+        "operationIdMax": 3999,
+        "nonCaptureBasenamePrefix": "p02r2-",
+        "oldJournalReadOrWritePermitted": false,
+        "captureEntry": "RAW_TEXT_04_AROUND_UNCHANGED_03"
+      }
+    },
+    "allowedParentRepositoryWritePathsDuringRole": [],
+    "noBoundProceduralChangesDuringRole": true,
     "proposalAccepted": false,
     "implementationAuthorized": false,
     "wholeManifestVerdict": "NOT_ISSUED"
