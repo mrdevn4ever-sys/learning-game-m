@@ -203,6 +203,7 @@
 				"SWIFT_VERSION" = "6.0";
 				"SWIFT_STRICT_CONCURRENCY" = "complete";
 				"TARGETED_DEVICE_FAMILY" = "2";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_TESTABILITY" = "YES";
@@ -228,6 +229,7 @@
 				"SWIFT_VERSION" = "6.0";
 				"SWIFT_STRICT_CONCURRENCY" = "complete";
 				"TARGETED_DEVICE_FAMILY" = "2";
+				"ONLY_ACTIVE_ARCH" = "NO";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_TESTABILITY" = "NO";
@@ -370,6 +372,7 @@
 				"GENERATE_INFOPLIST_FILE" = "NO";
 				"INFOPLIST_FILE" = "Chnobel/Info.plist";
 				"PRODUCT_MODULE_NAME" = "Chnobel";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_TESTABILITY" = "YES";
@@ -405,6 +408,7 @@
 				"GENERATE_INFOPLIST_FILE" = "NO";
 				"INFOPLIST_FILE" = "Chnobel/Info.plist";
 				"PRODUCT_MODULE_NAME" = "Chnobel";
+				"ONLY_ACTIVE_ARCH" = "NO";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_TESTABILITY" = "NO";
@@ -538,6 +542,7 @@
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"BUNDLE_LOADER" = "$(TEST_HOST)";
 				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Chnobel.app/Chnobel";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_TESTABILITY" = "YES";
@@ -573,6 +578,7 @@
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"BUNDLE_LOADER" = "$(TEST_HOST)";
 				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Chnobel.app/Chnobel";
+				"ONLY_ACTIVE_ARCH" = "NO";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_TESTABILITY" = "NO";
@@ -672,6 +678,7 @@
 				);
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TEST_TARGET_NAME" = "Chnobel";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_TESTABILITY" = "YES";
@@ -706,6 +713,7 @@
 				);
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TEST_TARGET_NAME" = "Chnobel";
+				"ONLY_ACTIVE_ARCH" = "NO";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_TESTABILITY" = "NO";
