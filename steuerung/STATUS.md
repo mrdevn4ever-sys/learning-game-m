@@ -11,9 +11,9 @@ FORTSETZUNGSAUFTRAG: Auftraggeberentscheid vom2026-11-28, MASTERPROMPT25/ADR0006
 - Verbindlicher Stand: MASTERPROMPT Abschnitt25, ADR0006; Entscheidcommit3806249ca57092611336170a51c0aba74d911eb6. Alte Reihenfolgen unten und alte Queue-Snapshots sind Historie, keine aktuellen Startaufträge.
 - P02-Beratung für Phase0 abgeschlossen, keine Ganztextannahme: steuerung/pruefindex/coverage-u07-p02.json. Negative definitive Antworten behalten ihren echten Beleg; keine widersprüchliche generische Nullankerregel. Kein P03-/Ersatzneustart.
 - Phase0: nur die neun Kernfälle aus25.D.1; Sonderfälle in steuerung/phase1-sonderfaelle.md mit je einem erforderlichen Enthaltungstest. Bestehende Tests/FAILs und das Archiv unverändert.
-- Nächster Schritt: Minimalmanifest erstellen, einfrieren und fremd prüfen; höchstens eine Überarbeitung/zwei Prüfrunden, danach konservativer Entscheid. implementationAuthorized=false bis zur engen Manifestfreigabe.
+- Minimalmanifest-Autor aktiv: deleg_0ca3295d/sa-0-b021b9ec, F:/ChnobelRuntime/specification/phase0-minimal-01/author/. Danach Freeze/Fremdreview, höchstens eine Überarbeitung/zwei Prüfrunden. implementationAuthorized=false. Vor jedem neuen Start F:/ChnobelRuntime/procedure/adr0006/current-run.json und echte Liveness abgleichen.
 - Parallel läuft ausschliesslich native Buildreparatur deleg_b89d05d5/sa-0-095c15fe in F:/Projects/Chnobel-Nativ auf ci/native-phase0; Ausgang5246dbeb8e495563d0c04edd17fb24a8cc61ccf9, Run45494829002. Keine fachliche Implementierung, kein Merge/Release durch den Worker.
-- Rohdaten bleiben F:/ChnobelRuntime/; privates mrdevn4ever-sys/chnobel-archiv angelegt, Actions disabled. Backupstatus: F:/ChnobelRuntime/procedure/adr0006/archive-publication.json (nur vorhanden = ausgeführt).
+- Rohdatenbestand privat gesichert: mrdevn4ever-sys/chnobel-archiv, Commit e37fd2dd688a056ea677d726cde409c62ce0b6b5 remote bestätigt, Actions disabled;14221 Rohdateien, keine laufenden Workeroutputs. Beleg F:/ChnobelRuntime/procedure/adr0006/archive-publication.json. Originale unverändert.
 - Höchstens3 Subagenten; Checkpoint vor Limit/Nutzerpause. Cron26647d618052 bleibt aus. Keine Apple-/Signatur-/TestFlight-Freigabe. Release-/Identitätsblocker bleiben offen; unabhängige Arbeit läuft weiter.
 
 ## Aktueller Checkpoint: Verfahrensbefund und neuer Reviewablauf
