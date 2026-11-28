@@ -3,7 +3,7 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-11-28
+LETZTE_AKTUALISIERUNG: 2026-11-29
 FORTSETZUNGSAUFTRAG: Auftraggeberentscheid vom2026-11-28, MASTERPROMPT25/ADR0006; Phase0-Minimalumfang und schlankes Verfahren verbindlich.
 
 ## Aktuell nach Auftraggeberentscheid ADR 0006
@@ -12,8 +12,8 @@ FORTSETZUNGSAUFTRAG: Auftraggeberentscheid vom2026-11-28, MASTERPROMPT25/ADR0006
 - P02-Beratung für Phase0 abgeschlossen, keine Ganztextannahme: steuerung/pruefindex/coverage-u07-p02.json. Negative definitive Antworten behalten ihren echten Beleg; keine widersprüchliche generische Nullankerregel. Kein P03-/Ersatzneustart.
 - Phase0: nur die neun Kernfälle aus25.D.1; Sonderfälle in steuerung/phase1-sonderfaelle.md mit je einem erforderlichen Enthaltungstest. Bestehende Tests/FAILs und das Archiv unverändert.
 - Minimalmanifest-Autor aktiv: deleg_0ca3295d/sa-0-b021b9ec, F:/ChnobelRuntime/specification/phase0-minimal-01/author/. Danach Freeze/Fremdreview, höchstens eine Überarbeitung/zwei Prüfrunden. implementationAuthorized=false. Vor jedem neuen Start F:/ChnobelRuntime/procedure/adr0006/current-run.json und echte Liveness abgleichen.
-- Parallel läuft ausschliesslich native Buildreparatur deleg_b89d05d5/sa-0-095c15fe in F:/Projects/Chnobel-Nativ auf ci/native-phase0; Ausgang5246dbeb8e495563d0c04edd17fb24a8cc61ccf9, Run45494829002. Keine fachliche Implementierung, kein Merge/Release durch den Worker.
-- Rohdatenbestand privat gesichert: mrdevn4ever-sys/chnobel-archiv, Commit e37fd2dd688a056ea677d726cde409c62ce0b6b5 remote bestätigt, Actions disabled;14221 Rohdateien, keine laufenden Workeroutputs. Beleg F:/ChnobelRuntime/procedure/adr0006/archive-publication.json. Originale unverändert.
+- Nativer Job PASS auf48db40ff163de70a89f584ea97f74f0945612923: Run46199639463/Versuch1/Job141148704159, Package43/43, SwiftData4/4, UI5/5, unsignierter Release-Simulatorbuild arm64+x86_64. Rohlog/API unabhängig zurückgelesen, lokaler Preflight52/165/18 PASS. Fremdes Code-Review aktiv deleg_35e3ec30/sa-0-878ea183; Gesamtworkflow failure, kein Merge/Release. Beleg F:/ChnobelRuntime/verification/native-phase0-fix-parent/verification.json.
+- Rohbelege privat gesichert: mrdevn4ever-sys/chnobel-archiv, Actions disabled. Erstsnapshot e37fd2dd688a056ea677d726cde409c62ce0b6b5 unverändert; neu38 native/Eltern-/Freeze-Dateien beiab660e4a4325c95c29f126e9553950311bcd01f5 remote blobgeprüft. Beleg F:/ChnobelRuntime/verification/native-phase0-fix-parent/archive-publication.json; laufende Revieweroutputs nicht enthalten.
 - Höchstens3 Subagenten; Checkpoint vor Limit/Nutzerpause. Cron26647d618052 bleibt aus. Keine Apple-/Signatur-/TestFlight-Freigabe. Release-/Identitätsblocker bleiben offen; unabhängige Arbeit läuft weiter.
 
 ## Aktueller Checkpoint: Verfahrensbefund und neuer Reviewablauf

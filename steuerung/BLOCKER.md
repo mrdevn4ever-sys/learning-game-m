@@ -8,7 +8,7 @@ Stand: 2026-11-28, ausdrueckliche Fortsetzung ab c2311d7611e4bfabd3ce28bfb7a3854
 - P02-Beratung für Phase0 abgeschlossen, keine Ganztextannahme: steuerung/pruefindex/coverage-u07-p02.json. Negative definitive Antworten behalten ihren echten Beleg; keine widersprüchliche generische Nullankerregel. Kein P03-/Ersatzneustart.
 - Phase0: nur die neun Kernfälle aus25.D.1; Sonderfälle in steuerung/phase1-sonderfaelle.md mit je einem erforderlichen Enthaltungstest. Bestehende Tests/FAILs und das Archiv unverändert.
 - Nächster Schritt: Minimalmanifest erstellen, einfrieren und fremd prüfen; höchstens eine Überarbeitung/zwei Prüfrunden, danach konservativer Entscheid. implementationAuthorized=false bis zur engen Manifestfreigabe.
-- Parallel läuft ausschliesslich native Buildreparatur deleg_b89d05d5/sa-0-095c15fe in F:/Projects/Chnobel-Nativ auf ci/native-phase0; Ausgang5246dbeb8e495563d0c04edd17fb24a8cc61ccf9, Run45494829002. Keine fachliche Implementierung, kein Merge/Release durch den Worker.
+- Der native Importfehler ist auf48db40ff163de70a89f584ea97f74f0945612923 behoben; Job141148704159 in Run46199639463 bestanden. Weiter offen: fremdes Code-Review, Recovery-Job mit Windows-F:-Pfadgrenze auf Ubuntu und historische Integrationssperre. Gesamtworkflow failure; keine Abschwächung oder Merge-/Releasefreigabe.
 - Rohdaten bleiben F:/ChnobelRuntime/; privates mrdevn4ever-sys/chnobel-archiv angelegt, Actions disabled. Backupstatus: F:/ChnobelRuntime/procedure/adr0006/archive-publication.json (nur vorhanden = ausgeführt).
 - Höchstens3 Subagenten; Checkpoint vor Limit/Nutzerpause. Cron26647d618052 bleibt aus. Keine Apple-/Signatur-/TestFlight-Freigabe. Release-/Identitätsblocker bleiben offen; unabhängige Arbeit läuft weiter.
 
