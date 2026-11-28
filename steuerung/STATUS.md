@@ -4,25 +4,17 @@ ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-11-28
-FORTSETZUNGSAUFTRAG: ausdruecklicher Nutzerauftrag "Chnobel weiter ab Checkpoint c2311d7, unveraenderte Regeln" vom 2026-11-28; neue Obergrenze drei Subagenten, bei knappem Limit Checkpoint vor Reduktion auf zwei. Aktuelle Folgeordnung im folgenden Abschnitt.
+FORTSETZUNGSAUFTRAG: Auftraggeberentscheid vom2026-11-28, MASTERPROMPT25/ADR0006; Phase0-Minimalumfang und schlankes Verfahren verbindlich.
 
-## Aktuelle P02-Ersatzpruefung
+## Aktuell nach Auftraggeberentscheid ADR 0006
 
-Fortsetzungsauftrag ab c2311d7 aktiv; ZUSTAND/BETRIEB: IN_ARBEIT, keine neue Nutzerpause. Diese aktuelle Reihenfolge hat Vorrang vor historischen Dispatchtexten. Global maximal drei Subagenten, bei knappem Limit zuerst Checkpoint und dann auf zwei reduzieren. Cron26647d618052 bleibt disabled/paused/next_run_at null.
-
-Live-Abgleich vor diesem Checkpoint: fuenf saubere Worktrees, lokale/Remote-SHAs gleich. Hauptbranch ci/entwicklungspruefung 9b91832234e371af9a4634fa4993f42e5ca569af; Steuerung e4a8f442272b75cfa0e1f7fd46c2d793b1fbd2ca, Vertraege 107f524a0529e84fb5dad78af7a7204edb6f649e, iPad c1ad063851f568eb3e376fdb7ca7802a59cb0d1b, Nativ 5246dbeb8e495563d0c04edd17fb24a8cc61ccf9. main unveraendert9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61. Null lebende Kinder vor Dokumentwrites.
-
-P02 bleibt exakt unveraendert: COVERAGE-U07-01-P02, fuenf Dateien unter F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/, proposal.md SHA-256 8209ad8c5bac64416dca73e71176882c5f196acbfd5e19f22623af70abf95c5e. PROPOSED_NOT_ACCEPTED. Autor abgeschlossen, nicht neu starten. Keine P01-Stimme wird uebertragen.
-
-Alle drei Review01-Ruecklaeufe sind terminal vollstaendig eingegangen und dokumentarisch abgeglichen. Neun Originalabgaben,167 Festbindungen und Rollenjournale verlustfrei erhalten. Elternbelege/Einzelwertungen unter F:/ChnobelRuntime/verification/coverage-u07-02-review01-parent/ bleiben fuer unabhaengige Reviewer semantisch ausgeschlossen. Kein pauschaler Verfahrens-PASS; ungueltige Pflichtvoten weiterhin NICHT_DURCHGEFUEHRT.
-
-Eine frische ganze Red-Team-Ersatzpruefung gegen dieselben P02-Bytes ist vorbereitet: F:/ChnobelRuntime/reviews/coverage-u07-02-review02/. Voller Umfang C1-C8/R1-R4 und separate Ganztext-Produktabstimmung, keine Teilpruefung. Keine Peermeinung vorgeben. Uebrige historische Abgaben und ihre Wertbarkeit bleiben erhalten; diese Ersatzrolle erteilt keine Annahme.
-
-Neue prospektive Rohtextgrenze Capture04 um unveraenderten Capture03: Payload als .txt vor JSON-Parsing/Write, dann mechanische Originalfehlererhaltung. Sechs vorab gebundene Captureproben erwartungsgemaess, Verify Exit0/PASS_CAPTURE_PATH_ONLY; keine Produkttests, keine Heilung alter Luecken oder Ausfuehrungsbeglaubigung. Neue Rollenjournal-IDs3001..3999 und p02r2-*.
-
-Erst diesen Checkpoint committen/pushen und Remote/API zuruecklesen, dann genau einen Ersatzkontext starten. Tatsachlicher Startcommit und Rollen-ID ausschliesslich in review02/dispatch-redteam.json. Vor Wiederanlauf Quittung und Ruecklaufbestand abgleichen; kein Blindstart. Waehrend der Rolle keine Elternrepository-/gebundenen Prozedurwrites. Nach vollstaendigem wertbarem Ruecklauf Befunde konsolidieren; jede noetige Textrevision braucht neuen Freeze und passende neue Stimmen.
-
-Schritt1 offen, Schritt2 NICHT begonnen. Erst nach enger Annahme direkt vollstaendiges technisches Manifest mit eigenem Freeze/Fremdreview. Alle Gesamtmanifest-/T05-/M-/Inventur-/Vertrauensanker-/Beschaffungs-/Enforcementpflichten erhalten; ADR0005 bleibt separat ratifiziert. wholeManifestVerdict=NOT_ISSUED, implementationAuthorized=false; Produkt/Parser/Schema/Evaluator/Tests/native NOT_RUN. Publikationsbeleg: F:/ChnobelRuntime/verification/coverage-u07-02-review02-checkpoint/checkpoint-readback.json.
+- Verbindlicher Stand: MASTERPROMPT Abschnitt25, ADR0006; Entscheidcommit3806249ca57092611336170a51c0aba74d911eb6. Alte Reihenfolgen unten und alte Queue-Snapshots sind Historie, keine aktuellen Startaufträge.
+- P02-Beratung für Phase0 abgeschlossen, keine Ganztextannahme: steuerung/pruefindex/coverage-u07-p02.json. Negative definitive Antworten behalten ihren echten Beleg; keine widersprüchliche generische Nullankerregel. Kein P03-/Ersatzneustart.
+- Phase0: nur die neun Kernfälle aus25.D.1; Sonderfälle in steuerung/phase1-sonderfaelle.md mit je einem erforderlichen Enthaltungstest. Bestehende Tests/FAILs und das Archiv unverändert.
+- Nächster Schritt: Minimalmanifest erstellen, einfrieren und fremd prüfen; höchstens eine Überarbeitung/zwei Prüfrunden, danach konservativer Entscheid. implementationAuthorized=false bis zur engen Manifestfreigabe.
+- Parallel läuft ausschliesslich native Buildreparatur deleg_b89d05d5/sa-0-095c15fe in F:/Projects/Chnobel-Nativ auf ci/native-phase0; Ausgang5246dbeb8e495563d0c04edd17fb24a8cc61ccf9, Run45494829002. Keine fachliche Implementierung, kein Merge/Release durch den Worker.
+- Rohdaten bleiben F:/ChnobelRuntime/; privates mrdevn4ever-sys/chnobel-archiv angelegt, Actions disabled. Backupstatus: F:/ChnobelRuntime/procedure/adr0006/archive-publication.json (nur vorhanden = ausgeführt).
+- Höchstens3 Subagenten; Checkpoint vor Limit/Nutzerpause. Cron26647d618052 bleibt aus. Keine Apple-/Signatur-/TestFlight-Freigabe. Release-/Identitätsblocker bleiben offen; unabhängige Arbeit läuft weiter.
 
 ## Aktueller Checkpoint: Verfahrensbefund und neuer Reviewablauf
 
