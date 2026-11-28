@@ -75,6 +75,8 @@ def check_project(model):
         require(item["isa"] not in {"XCRemoteSwiftPackageReference", "PBXShellScriptBuildPhase"}, "Remote-Package oder Build-Skript unerwartet")
         if item["isa"] == "XCBuildConfiguration":
             settings = item["buildSettings"]
+            expected_arch = "YES" if item["name"] == "Debug" else "NO"
+            require(settings.get("ONLY_ACTIVE_ARCH") == expected_arch, "App-/Package-Architekturpolitik weicht ab")
             for key, expected in {"SWIFT_VERSION": "6.0", "SWIFT_STRICT_CONCURRENCY": "complete", "TARGETED_DEVICE_FAMILY": "2", "IPHONEOS_DEPLOYMENT_TARGET": "18.0", "CODE_SIGNING_ALLOWED": "NO", "DEVELOPMENT_TEAM": ""}.items():
                 require(settings.get(key) == expected, "Build-Grenze verletzt: " + key)
         if item["isa"] == "PBXFileReference" and item["sourceTree"] == "SOURCE_ROOT":

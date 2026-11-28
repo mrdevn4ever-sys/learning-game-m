@@ -74,6 +74,8 @@ def project() -> dict:
             settings = dict(base_settings)
             settings.update(extra)
             settings.update({
+                # Match SwiftPM Debug's active destination; Release keeps every architecture.
+                "ONLY_ACTIVE_ARCH": "YES" if config == "Debug" else "NO",
                 "SWIFT_OPTIMIZATION_LEVEL": "-Onone" if config == "Debug" else "-O",
                 "DEBUG_INFORMATION_FORMAT": "dwarf" if config == "Debug" else "dwarf-with-dsym",
                 "ENABLE_TESTABILITY": "YES" if config == "Debug" else "NO",
