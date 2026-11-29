@@ -1,0 +1,87 @@
+{
+  "question": "Unveränderte Recovery-Suite: Windows/F:-Ausführbarkeit und Ubuntu-Plattformkonflikt, keine Reparatur oder Freigabe.",
+  "candidateCommit": "48db40ff163de70a89f584ea97f74f0945612923",
+  "candidateSourceBindings": {
+    "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/worker/sources-before.json",
+    "sha256": "74515093d621b0fbf92203e92d1659eb6fd7784fe4e8768b69476fc589c9c701",
+    "bytes": 15124
+  },
+  "role": "Unabhängige Infrastrukturdiagnostik",
+  "batch": "deleg_b1b3bc7d",
+  "subagent": "sa-0-d071d154",
+  "result": "CHANGES_REQUIRED",
+  "resultScope": "Runnerumgebung der CI bleibt ungeeignet; kein Produktvotum.",
+  "originalWorkerStatus": "BLOCKED",
+  "originalWorkerFullRun": {
+    "status": "NOT_RUN",
+    "expected": 71,
+    "executed": 0,
+    "exitCode": null
+  },
+  "parentLocalRun": {
+    "status": "PASS_LOCAL_UNCHANGED_RECOVERY_DIAGNOSIS_ONLY",
+    "procedure": "Separater vollständiger Originallauf nach expliziter Präzisierung des selbst gesetzten CLI-Temp-Vertrags; kein Test-/Guardpatch.",
+    "summary": {
+      "expected": 71,
+      "executed": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "passed": true
+    },
+    "exitCode": 0,
+    "verification": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/parent/local-verification.json",
+      "sha256": "925853632df6241e91f291f86561b5fe7a9bfd0b2e3a953797ea1727c8250b32",
+      "bytes": 10627
+    },
+    "clarification": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/parent/execution-clarification.md",
+      "sha256": "8c86322c90caa3a463debb899f9d7ec5583b9a2c7dfcec30c8fd2aab0e445e04",
+      "bytes": 2222
+    }
+  },
+  "findings": [
+    "Ubuntu/F:-Konflikt bestätigt: historischer Run46199639463/1, Recovery-Job141148704342, 71 testsRun, 14 ok, 57 Setup-Errors am unveränderten Guard, Exit1.",
+    "Der erste Diagnoseauftrag blieb wegen seines exakten CLI-Temp-Vertrags BLOCKED/NOT_RUN; Rücklauf und Werkzeugvorfälle bleiben unverändert.",
+    "Nach ausdrücklicher Leitagentpräzisierung bleiben CLI-Temp und alle synthetischen Daten auf F:; separater Elternlauf71/71, Exit0, keine Fehler oder Skips.",
+    "Alle71 ausgeführten Identitäten entsprechen der vorab gebundenen Discovery;31 Quellen waren nach dem Lauf bytegleich, Kandidatenworktree sauber.",
+    "CI-Korrektur nicht umgesetzt: isolierte Windows/F:-Runnerumgebung und passende Shell erforderlich; null registrierte Self-hosted-Runner, keine Aussage über sämtliche Hosted-Angebote.",
+    "Lokaler Erfolg ist keine Heilung des Ubuntu-FAIL, historischer Fachfehler, der fünf Betriebsproben oder des Gesamtworkflows; Manifest-, Merge- und Releasegates bleiben gesperrt."
+  ],
+  "administrativeNotes": [
+    "Worker: Shell-Parsingfehler und nichtfatale Escape-Warnung erhalten; keine Produktwirkung. Kein zusätzlicher Ausschlussgrund."
+  ],
+  "rawData": {
+    "report": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/worker/report.md",
+      "sha256": "5e60faf94be9901ebbaefee2cadc0873292640a570bf34226098ac7683d3c483",
+      "bytes": 9666
+    },
+    "diagnosis": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/worker/diagnosis.json",
+      "sha256": "b8545a1996e8ba3c5bb5f2d3e416bf98ee540343d0d16a318e43fc49ebb9c4f9",
+      "bytes": 28138
+    },
+    "readback": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/worker/readback.json",
+      "sha256": "1dd96fca2188782a2bb2956a3ac1f2a46231cffbd076385733c10225ca5ae044",
+      "bytes": 17419
+    }
+  },
+  "rawArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "92e29fc9663800a02753b7da2a7479cac4713939",
+    "rawFileCount": 172,
+    "publication": {
+      "path": "F:/ChnobelRuntime/diagnostics/recovery-platform-01/parent/archive-publication.json",
+      "sha256": "8d8345f31171cb52818e8f3347c41090a0241786aaa1274da820627bc901983f",
+      "bytes": 17837
+    }
+  },
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}
