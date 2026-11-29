@@ -1,15 +1,15 @@
 # Blocker
 
-Stand: 2026-11-28, ausdrueckliche Fortsetzung ab c2311d7611e4bfabd3ce28bfb7a3854b7dffbae4. Aktive Reihenfolge und neue Obergrenze drei im folgenden Abschnitt; bei knappem Limit Checkpoint vor Reduktion auf zwei. Cron bleibt aus. Voriger Stand bleibt historisch in Git und im gebundenen Elternarchiv erhalten.
+Stand: 2026-11-29. Aktuell sind der folgende ADR0006/0007-Abschnitt und seine konkreten Belege; ältere Abschnitte bleiben Historie. Höchstens drei Subagenten, Checkpoint vor Limit oder Nutzerpause, Cron bleibt aus.
 
 ## Aktuell nach Auftraggeberentscheid ADR 0006
 
 - Verbindlicher Stand: MASTERPROMPT Abschnitt25, ADR0006; Entscheidcommit3806249ca57092611336170a51c0aba74d911eb6. Alte Reihenfolgen unten und alte Queue-Snapshots sind Historie, keine aktuellen Startaufträge.
 - P02-Beratung für Phase0 abgeschlossen, keine Ganztextannahme: steuerung/pruefindex/coverage-u07-p02.json. Negative definitive Antworten behalten ihren echten Beleg; keine widersprüchliche generische Nullankerregel. Kein P03-/Ersatzneustart.
 - Phase0: nur die neun Kernfälle aus25.D.1; Sonderfälle in steuerung/phase1-sonderfaelle.md mit je einem erforderlichen Enthaltungstest. Bestehende Tests/FAILs und das Archiv unverändert.
-- Minimalmanifest Phase0-02: einzige Autorenrevision vollständig; keine Implementierungsfreigabe. Zweite und letzte Ganztextrunde auf Freezecc5fc9ef662134265e63969499b4177a95bae4f6c3474baff3d743110ee381ac vorbereitet, Index steuerung/pruefindex/phase0-minimal-02-review02.json. Alte Befunde bleiben bis zum belegten Schlussentscheid offen; D08-Policyvorschlag ist keine Elternentscheidung. implementationAuthorized=false; keine Phase1-Ausweitung, keine dritte Beratung.
+- Minimalmanifest Phase0-02: letzte Runde abgeschlossen, drei wertbare CHANGES_REQUIRED/NEIN. Zwei hohe technische Sperren: vollständige Restore-Request-Byte-Normalform fehlt (AR-P0-02-01); Kandidatengleichheit extern/Request/alle Ereignisse samt eindeutiger Fehleradresse fehlt (AR-P0-02-02/RT-T01). ADR0007 erhält unabhängige Root-Evidenz ohne Teilbelegvereinigung, D08-Dissens bleibt dokumentiert. Keine dritte Runde/weitere Autorenrevision; implementationAuthorized=false, mergeAuthorized=false, releaseAuthorized=false. Alte Sollwerte unverändert; keine technische Lücke als fachliches unbekannt ausgeben.
 - Der native Importfehler ist auf48db40ff163de70a89f584ea97f74f0945612923 behoben; Job141148704159 in Run46199639463 bestanden. Fremdes Code-Review vollständig/ACCEPT für den engen Reparaturumfang, siehe steuerung/pruefindex/native-buildreparatur-01.json. Weiter offen: Recovery-Job mit Windows-F:-Pfadgrenze auf Ubuntu und historische Integrationssperre. Gesamtworkflow failure; keine Abschwächung oder Merge-/Releasefreigabe.
-- Rohdaten bleiben F:/ChnobelRuntime/; privates mrdevn4ever-sys/chnobel-archiv, Actions disabled. Einzige Revision und Runde2-Freeze:30 Rohdateien beif108ae93ac2288dbac44c4d992af4b73d1b01253 gesichert, Remote-Blobs geprüft; Beleg F:/ChnobelRuntime/verification/phase0-minimal-02-parent/prepared-archive-publication.json.
+- Rohbelege privat gesichert: mrdevn4ever-sys/chnobel-archiv, Actions disabled; letzte Runde 0e278b66ccbdfac096187f5a4abf031782053a2f mit274 neuen Rohdateien, Remote-Pfade/Blobs geprüft. Beleg F:/ChnobelRuntime/verification/phase0-minimal-02-parent/final-archive-publication.json. Alte Archive und Autorenfassung unverändert; kein Produkt-PASS daraus.
 - Höchstens3 Subagenten; Checkpoint vor Limit/Nutzerpause. Cron26647d618052 bleibt aus. Keine Apple-/Signatur-/TestFlight-Freigabe. Release-/Identitätsblocker bleiben offen; unabhängige Arbeit läuft weiter.
 
 ## Aktueller enger Abschluss und verbleibende Sperren

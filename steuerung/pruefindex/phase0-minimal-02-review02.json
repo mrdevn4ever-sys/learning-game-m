@@ -3,7 +3,7 @@
   "round": 2,
   "maxRounds": 2,
   "revisionsUsed": 1,
-  "roundStatus": "PREPARED_NOT_DISPATCHED",
+  "roundStatus": "COMPLETE_CHANGES_REQUIRED_FINAL_ROUND",
   "reviewFreeze": {
     "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/freeze.json",
     "sha256": "cc5fc9ef662134265e63969499b4177a95bae4f6c3474baff3d743110ee381ac",
@@ -31,13 +31,99 @@
       "bytes": 21375
     }
   ],
-  "roles": [],
-  "pendingRoles": [
-    "architekt",
-    "didaktik",
-    "redteam"
-  ],
-  "findings": [],
+  "roles": [
+  {
+    "role": "architekt",
+    "result": "CHANGES_REQUIRED",
+    "wholeTextProductVote": "NEIN",
+    "eligibleUnder25C": true,
+    "coverage": {
+      "core": 9,
+      "cases": 110,
+      "deferred": 16,
+      "centralClaims": 6
+    },
+    "report": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/architekt/report.md",
+      "sha256": "83274cad104b5ead87cef420e95574b0cc97af4559bb0ec1deb3bee3a6ba0dac",
+      "bytes": 44765
+    },
+    "decision": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/architekt/decision.json",
+      "sha256": "e29aa129543b8e7516a568fb23b02b50ba8b683b8239007b1523c3a19823ffb2",
+      "bytes": 245332
+    },
+    "deliveryReadback": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/architekt/delivery-verification.json",
+      "sha256": "fe1d1ccaa10caec6808ec5f9ee6ddc624efb47225f714c71c4d8d636bbce94da",
+      "bytes": 38915
+    },
+    "administrativeNote": "Dokumentprojektionsfehler und fehlgeschlagener Pfad-Readback erhalten; Folgeprüfung erfolgreich, keine Normänderung oder Unabhängigkeitsexposition."
+  },
+  {
+    "role": "didaktik",
+    "result": "CHANGES_REQUIRED",
+    "wholeTextProductVote": "NEIN",
+    "eligibleUnder25C": true,
+    "coverage": {
+      "core": 9,
+      "cases": 110,
+      "deferred": 16,
+      "centralClaims": 6
+    },
+    "report": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/didaktik/report.md",
+      "sha256": "22421a1cb0d9191a74edcd6d4383049b82dc3593f5c257de9f3b7dc54e997ee3",
+      "bytes": 48514
+    },
+    "decision": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/didaktik/decision.json",
+      "sha256": "a30747c9b7dc78206499cb660d2952e0ffba2765a7b3894638c2cfa7bf1f8e30",
+      "bytes": 148507
+    },
+    "deliveryReadback": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/didaktik/delivery-verification.json",
+      "sha256": "f9494aeae59b1530849ac07e695a54af43c9d6ca903c11d2a05e48a8c1119b49",
+      "bytes": 1700
+    },
+    "administrativeNote": "Anzeige-/Pfadprojektionen und actor-KeyError korrigiert; keine Normänderung oder Peerexposition."
+  },
+  {
+    "role": "redteam",
+    "result": "CHANGES_REQUIRED",
+    "wholeTextProductVote": "NEIN",
+    "eligibleUnder25C": true,
+    "coverage": {
+      "core": 9,
+      "cases": 110,
+      "deferred": 16,
+      "centralClaims": 6
+    },
+    "report": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/redteam/report.md",
+      "sha256": "159e02b634b0db3739862439a030dae46fa3d66c39b8adfb1ef0e231b71cc5a8",
+      "bytes": 48000
+    },
+    "decision": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/redteam/decision.json",
+      "sha256": "bdf98363a15c3c64d5622bf4d9032e0759de96bdc8f64f4f6553d6d98b6d6ed2",
+      "bytes": 145197
+    },
+    "deliveryReadback": {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/redteam/delivery-verification.json",
+      "sha256": "3a58d9debf2115ac39e18c73d2a219e591078ad152cccfdf52abdb7059fa4dc4",
+      "bytes": 1987
+    },
+    "administrativeNote": "Pfad-/actor-Dokumentprojektionen korrigiert und Langtexte vollständig nachgelesen; keine Normänderung oder Peerexposition."
+  }
+],
+  "pendingRoles": [],
+  "findings": [
+  "AR-P0-02-01 (hoch): Restore-Request braucht eine vollständige sprachunabhängige Byte-Normalform für Stringescaping und Zahlen; technische Sperre bleibt.",
+  "AR-P0-02-02 / RT-T01 (hoch): Eindeutige Gleichheit extern/Request/alle Ereigniskandidaten samt Fehlerstufe, Code und Originalpointer fehlt; technische Sperre bleibt.",
+  "DID-P01 / RT-P01 (Produktpolicy): D08 entwertet bereits allein vollständige Root-Evidenz durch redundante Aliasdeklaration; ADR0007 erhält unabhängige Kernbelege ohne Teilbelegvereinigung, Dissens bleibt dokumentiert.",
+  "DID-L01 (niedrig): Materialspur als Sprachbeobachtung; H510/HU nicht als support.presented im offenen Korpus instanziiert, keine UI-/Audio-/VoiceOver-Ausführung belegt."
+],
   "authorReturn": {
     "status": "COMPLETE_PROPOSED_NOT_ACCEPTED",
     "finals": 6,
@@ -53,20 +139,43 @@
     }
   },
   "rawArchive": {
-    "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "f108ae93ac2288dbac44c4d992af4b73d1b01253",
-    "addition": "additions/phase0-review02-prepared.json",
-    "rawFiles": 30,
-    "publication": {
-      "path": "F:/ChnobelRuntime/verification/phase0-minimal-02-parent/prepared-archive-publication.json",
-      "sha256": "c8e3ac7ae72905b4b5ace36c7a087515a3e6e70e614ace5b5250e798605df946",
-      "bytes": 2898
-    }
+  "repository": "mrdevn4ever-sys/chnobel-archiv",
+  "commit": "0e278b66ccbdfac096187f5a4abf031782053a2f",
+  "addition": "additions/phase0-review02-complete.json",
+  "rawFiles": 274,
+  "publication": {
+    "path": "F:/ChnobelRuntime/verification/phase0-minimal-02-parent/final-archive-publication.json",
+    "sha256": "9246ea260d0862b55079e9c18c677eeef3c51e178e5c61d4debc10c20b49274a",
+    "bytes": 22667
   },
+  "preparationCommit": "f108ae93ac2288dbac44c4d992af4b73d1b01253",
+  "launchCommit": "e1a43d4e898c7557d6a9bee92dde165bbf4322dc"
+},
   "rawReviewRoot": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02",
   "launchReceipt": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/dispatch-actual.json",
-  "next": "Nach verifiziertem Vorbereitungscheckpoint drei frische unabhängige Rollen einmalig dispatchen; vor Wiederaufnahme tatsächlichen Launchbeleg abgleichen. Danach Elternprüfung25.C und konservativer Schlussentscheid ohne dritte Runde.",
-  "executionLimits": "Nur Autorenabgabe und Dokumentbindungen geprüft; Produkt-/Referenz-/Swift-/Gatevalidator-/Native-/UI-/CI-Ausführung NOT_RUN.",
+  "next": "Manifestberatung beendet: keine dritte Runde oder weitere Autorenrevision. Keine Implementierungs-/Merge-/Releasefreigabe. Unabhängige Recovery-Plattformdiagnostik am unveränderten48db40ff163de70a89f584ea97f74f0945612923 nach publiziertem Checkpoint; tatsächlichen Dispatchbeleg vor Start prüfen.",
+  "executionLimits": "Elternprüfung25.C: Fassung/SHA-256, Vollständigkeit und Unabhängigkeit. Drei vollständige Berichte gelesen. Keine Nachausführung der Dokumentassertionen, keine Rohübergangsrekonstruktion, kein Produkt-/Referenz-/Swift-/Gatevalidator-/Native-/UI-/CI-Lauf.",
+  "closure": {
+  "status": "BLOCKED_TECHNICAL_SPECIFICATION",
+  "adr": {
+    "path": "F:/Projects/Chnobel/docs/adr/0007-minimalmanifest-abschluss.md",
+    "sha256": "1f72f600c89132a91919bbb7d803557b58ff7108ceaa5816b5dfd14d755af8c5",
+    "bytes": 4570
+  },
+  "eligibility": {
+    "path": "F:/ChnobelRuntime/verification/phase0-minimal-02-parent/final-round-eligibility.json",
+    "sha256": "2b01a4687cd13cd9e3557ec208881b930ec2e03d73d54064e43d11f1f698bb71",
+    "bytes": 6449
+  },
+  "eligibleVotes": {
+    "JA": 0,
+    "NEIN": 3
+  },
+  "remainingReviewRounds": 0,
+  "remainingAuthorRevisions": 0,
+  "policyDissentRetained": true,
+  "mergeAuthorized": false
+},
   "implementationAuthorized": false,
   "releaseAuthorized": false
 }
