@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "round": "phase0-minimal-03-review01",
+  "question": "Sind AR-P0-02-01 und AR-P0-02-02/RT-T01 vollständig und eindeutig geschlossen?",
+  "reviewedVersion": "phase0-minimal-03",
+  "freeze": {
+    "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/freeze.json",
+    "sha256": "89f22a61287023511a9353919dde6699629ad2a2d8ab9ec42a212e6c88d559e5",
+    "bytes": 27492
+  },
+  "subjectFiles": [
+    {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/normative/minimalmanifest.md",
+      "sha256": "62f9a28a839dde1f35e99a370f3680ff42e8047446407c6dbae554619eb05d16",
+      "bytes": 66098,
+      "source": "F:/ChnobelRuntime/specification/phase0-minimal-03/author/minimalmanifest.md",
+      "name": "minimalmanifest.md"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/normative/cases.json",
+      "sha256": "eee21ffe8750d1ed320141fcdb890e0bb720f03e203813ce55d7c7480c72e72f",
+      "bytes": 1032130,
+      "source": "F:/ChnobelRuntime/specification/phase0-minimal-03/author/cases.json",
+      "name": "cases.json"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/normative/manifest.json",
+      "sha256": "75cfb9295c9122ab329f15081be3c1cdad699370f3852459dc5f24753b871101",
+      "bytes": 753816,
+      "source": "F:/ChnobelRuntime/specification/phase0-minimal-03/author/manifest.json",
+      "name": "manifest.json"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/normative/sources.json",
+      "sha256": "5bda37e5669fc41b290c9efc1d24cd4e4dece390fc7b04f020e7df9910f5b9eb",
+      "bytes": 25662,
+      "source": "F:/ChnobelRuntime/specification/phase0-minimal-03/author/sources.json",
+      "name": "sources.json"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/normative/technical-vectors.json",
+      "sha256": "12b000e19e78ec0a49a243cf7479d30bd44133e7a78c6e889a67fbda91751c39",
+      "bytes": 1295924,
+      "source": "F:/ChnobelRuntime/specification/phase0-minimal-03/author/technical-vectors.json",
+      "name": "technical-vectors.json"
+    }
+  ],
+  "roles": [
+    {
+      "role": "architekt",
+      "result": "ACCEPT",
+      "eligible": true,
+      "complete": true,
+      "unconditional": true,
+      "rawReport": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/architekt/report.md",
+        "sha256": "84c4d41294e6783871cea646e4525919441ddbe19d7e4251568192370c2cd007",
+        "bytes": 20952
+      },
+      "rawDecision": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/architekt/decision.json",
+        "sha256": "1c07f7a6d087bf0853843a1004de183145bb91df82125119775b90b3b1d08996",
+        "bytes": 41155
+      },
+      "rawReadback": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/architekt/readback.json",
+        "sha256": "3ce1d6096fcb460bc5671e3e43171234c5dc4ed23a1708f4e5c8d88f68882912",
+        "bytes": 1475
+      },
+      "coverage": {
+        "technicalVectors": 239,
+        "cases": 110
+      }
+    },
+    {
+      "role": "redteam",
+      "result": "ACCEPT",
+      "eligible": true,
+      "complete": true,
+      "unconditional": true,
+      "rawReport": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/redteam/report.md",
+        "sha256": "3602282622ac173040ee33372e98771862c7afbd94b802d85b8c09e948b5c8a9",
+        "bytes": 22028
+      },
+      "rawDecision": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/redteam/decision.json",
+        "sha256": "1b22bb28825b223c65748c926e604745a5e558d74022dd611606d91fe5e17f7f",
+        "bytes": 14573
+      },
+      "rawReadback": {
+        "path": "F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/redteam/readback.json",
+        "sha256": "b895a9ecebb2d82018c124db9021ce35619e651daad268e9db1c1f513d597ab3",
+        "bytes": 1556
+      },
+      "coverage": {
+        "technicalVectors": 239,
+        "cases": 110
+      }
+    }
+  ],
+  "findings": [
+    "AR-P0-02-01: Architektur und Red-Team bestaetigen die vollstaendige eindeutige RFC8785/JCS-Digestnorm, ohne Bedingungen.",
+    "AR-P0-02-02/RT-T01: Beide bestaetigen Vierfeld-Kandidatenbindung, RFC6901-Originaladressen, deterministische Erstfehler und Fachberichtssperre.",
+    "Keine offenen technischen Befunde; keine Korrektur/Nachpruefung verwendet.",
+    "D08-Policy und Didaktik unveraendert; alte D08-Sollwerte werden nicht rueckwirkend angenommen."
+  ],
+  "administrativeNote": "Neun Reviewer-Hilfsfehllauefe sowie Eltern-Inspektions-/Metadatenwerkzeugabweichungen erhalten; keine Normdrift/Unabhaengigkeitsverletzung. Ein Secret-Scantreffer exakt als zwei deklarierte UI-Testidentitaeten belegt, keine ungeloesten Funde.",
+  "parentEligibility": {
+    "path": "F:/ChnobelRuntime/verification/phase0-minimal-03-parent/eligibility.json",
+    "sha256": "ec4a13b50a0fe4434d0966e674e9c3b51fb8f7d1a3300d17f78a16972dab94d1",
+    "bytes": 7017,
+    "kind": "RAW_FILE_PROVENANCE"
+  },
+  "acceptance": {
+    "path": "F:/ChnobelRuntime/verification/phase0-minimal-03-parent/acceptance.json",
+    "sha256": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+    "bytes": 4316,
+    "kind": "RAW_FILE_PROVENANCE"
+  },
+  "privateArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "cb9836767958a5d7d101e8fcb47c01363b31ec73",
+    "addition": "additions/phase0-minimal03-review01-completion.json",
+    "rawPrefix": "raw/phase0-minimal03-review01-completion/",
+    "newRawFiles": 261,
+    "publication": {
+      "path": "F:/ChnobelRuntime/verification/phase0-minimal-03-parent/archive-publication.json",
+      "sha256": "655e7f13b9689934d428568311f7dc74bdef9f55e534dc021e65bbc491fe60de",
+      "bytes": 32229,
+      "kind": "RAW_FILE_PROVENANCE"
+    }
+  },
+  "implementationAuthorized": true,
+  "implementationScope": "MASTERPROMPT25.D.1 only, with abstention regression for every existing deferred case",
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "executionState": "PAUSIERT_AUF_NUTZERWUNSCH",
+  "implementationStarted": false,
+  "productExecution": "NOT_RUN",
+  "resumeRequires": "New explicit Chnobel weiter"
+}
