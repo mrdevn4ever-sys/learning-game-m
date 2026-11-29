@@ -1,7 +1,7 @@
 {
   "question": "Ganzes Minimalmanifest Phase0 fuer die neun Kernfaelle aus MASTERPROMPT25.D.1",
   "round": 1,
-  "roundStatus": "PARTIAL_AWAITING_REDTEAM",
+  "roundStatus": "COMPLETE_CHANGES_REQUIRED",
   "freeze": {
     "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/freeze.json",
     "sha256": "29cb0d91cd0d6b8fa36e92e3c36e87ba355228ff2ffbaed2c5773f9e159efb5d"
@@ -101,18 +101,22 @@
           "sha256": "b1fd9ddd473858e15445e0d4f48e2a01f2c3778c21432c0dc0aceb8a63f3f923"
         }
       ]
-    }
+    },
+    {"role": "redteam", "result": "CHANGES_REQUIRED", "wholeTextProductVote": "NEIN", "completeness": "COMPLETE", "eligibleUnder25C": true, "coverage": {"core": 9, "cases": 86, "deferred": 16}, "findings": [{"id": "RT-P0-01", "severity": "HIGH", "summary": "Unabhängiger historischer Kernbeleg wird durch T05 pauschal unbekannt"}, {"id": "RT-P0-02", "severity": "HIGH", "summary": "Transportdigest erreicht geschlossene Restoregrenze nicht"}, {"id": "RT-P0-03", "severity": "MEDIUM", "summary": "Redundanter Alias entwertet allein ausreichende Einzelquelle"}], "rawData": [{"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/report.md", "sha256": "2e9bf1e46e5900d3669b924e7bfb115c2268f73424017224617fdea4594b0c15", "bytes": 35163}, {"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/decision.json", "sha256": "8c9ef06f1e59af5febc668cd1cf15f874697c572ea245e73bf7b411c0810259c", "bytes": 53072}, {"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/delivery-verification.json", "sha256": "2640b6757506af529db71c3ebc4578307a17727a29846ce48f9e15266a0b3ed2", "bytes": 662}]}
   ],
-  "rawArchive": {"repository": "mrdevn4ever-sys/chnobel-archiv", "commit": "d56fb0e095e197266109743aa07487e27f1a629e"},
-  "pendingRoles": [
-    "redteam"
-  ],
+  "rawArchive": {
+  "repository": "mrdevn4ever-sys/chnobel-archiv",
+  "commit": "4da571f43092f22e6de7ddde26c4d22565a58ae9"
+},
+  "pendingRoles": [],
   "formNotes": [
-    "Architektur: MASTERPROMPT CRLF/LF; Didaktik: Kompaktierung/Projektion/CRLF-LF. Reine Formabweichungen, beide Voten zählen nach25.C.",
-    "Elternlektüre einer grossen JSON-Ausgabe ausgelagert; anschliessend kompakte lokale Projektion, keine Rohübergangsrekonstruktion."
-  ],
+  "Architektur: MASTERPROMPT CRLF/LF; Didaktik: Kompaktierung/Projektion/CRLF-LF. Reine Formabweichungen, beide Voten zählen nach25.C.",
+  "Elternlektüre einer grossen JSON-Ausgabe ausgelagert; anschliessend kompakte lokale Projektion, keine Rohübergangsrekonstruktion.",
+  "Fehlgeschlagene falsche STATUS-Pfadprobe, wiederholte/gekuerzte Werkzeuganzeigen nach Kontextkompression und Ausgabe-/Reihenfolge-/CRLF-Unterschiede; keine Ungueltigkeit daraus abgeleitet."
+],
   "parentCheckScope": "Nur eingefrorene Fassung/SHA-256, inhaltliche Vollständigkeit und Unabhängigkeit nach25.C.1. Keine erneute Produkt- oder Dokumenttestausführung.",
-  "next": "Dritten unabhängigen Rücklauf abwarten, dann eine gemeinsame begrenzte Überarbeitung und höchstens Runde2; keine vorgezogene Einzelrevision.",
+  "next": "Eine gemeinsame Revision Phase0-02 vorbereitet. Nach publiziertem Abschlusscheckpoint einmalig den Revisionsautor dispatchen; tatsächliche IDs stehen ausschliesslich in F:/ChnobelRuntime/specification/phase0-minimal-02/dispatch-actual.json. Danach zweite und letzte unabhängige Ganztextrunde, verbleibenden Dissens konservativ entscheiden; keine Implementierung vorher.",
+  "parentAssessment": {"path": "F:/ChnobelRuntime/verification/phase0-minimal-01-parent/returns-complete.json", "sha256": "fe9f7e22b70d62639ac695de6b7504fc27d9fd34b43790d61ce16384338cb97b"},
   "maxRounds": 2,
   "maxRevisions": 1,
   "implementationAuthorized": false,
