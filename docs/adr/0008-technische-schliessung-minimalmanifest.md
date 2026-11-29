@@ -34,4 +34,6 @@ Nach der Manifestfreigabe folgen die Kernfaelle in Swift und Referenz, Enthaltun
 
 ## Gegenwaertiger Entscheidungsstand
 
-Phase0-03 noch nicht eingefroren und nicht fremd angenommen. `implementationAuthorized=false`, `mergeAuthorized=false`, `releaseAuthorized=false`. Dieser ADR dokumentiert den verbindlichen neuen Auftrag, **nicht** eine vorweggenommene technische Schliessung, bestandene CI oder Releasefreigabe. Hoechstens drei Subagenten; interaktiver Cron bleibt aus.
+Phase0-03 ist als PROPOSED abgegeben und nach enger Elternaufnahme eingefroren: `F:/ChnobelRuntime/reviews/phase0-minimal-03-review01/freeze.json`, Roh-SHA256 `89f22a61287023511a9353919dde6699629ad2a2d8ab9ec42a212e6c88d559e5`. Fuenf Normdateien,110 erhaltene Faelle und239 technische Vektoren; die16 Autoren-Dokumentkontrollen/Exit0 sind keine Produkttests. Architektur und Red-Team sind unabhaengig unter `deleg_18456222` beauftragt; beide Voten stehen aus. Die einmalige Korrektur/Nachpruefung ist noch nicht verwendet. D08 und Didaktik bleiben geschlossen.
+
+Abgabe und Reviewlaunch sind privat bei `0916c6bf702595455c2065ff06160827ab1558ad` gesichert (96 neue Rohdateien, Remote/Blobs geprueft); keine Rohdaten ins Produktrepository. `implementationAuthorized=false`, `mergeAuthorized=false`, `releaseAuthorized=false`. Dieser ADR dokumentiert den verbindlichen Auftrag und Freeze, **nicht** eine vorweggenommene technische Schliessung, bestandene CI oder Releasefreigabe. Hoechstens drei Subagenten; interaktiver Cron bleibt aus.
