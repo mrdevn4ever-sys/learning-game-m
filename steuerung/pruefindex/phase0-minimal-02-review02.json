@@ -1,0 +1,72 @@
+{
+  "question": "Ganzes Minimalmanifest Phase0-02 fuer neun Kernfaelle nach MASTERPROMPT25.D.1",
+  "round": 2,
+  "maxRounds": 2,
+  "revisionsUsed": 1,
+  "roundStatus": "PREPARED_NOT_DISPATCHED",
+  "reviewFreeze": {
+    "path": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/freeze.json",
+    "sha256": "cc5fc9ef662134265e63969499b4177a95bae4f6c3474baff3d743110ee381ac",
+    "bytes": 26430
+  },
+  "subjectFiles": [
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/minimalmanifest.md",
+      "sha256": "23c5df62eff9eecce644ebdcb28ff2ed0f27ca3943530e71fb2cf31a537f0dc9",
+      "bytes": 53021
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/cases.json",
+      "sha256": "66a260deaa9e51d605790cdd02a6a340f16ec89d62f7458300895b70a54cfe01",
+      "bytes": 999776
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/manifest.json",
+      "sha256": "73d598dc17bd1fa9f9b8a5f7cde355bc1cec0de7c1e0b41c3b19f8634369f849",
+      "bytes": 153598
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/sources.json",
+      "sha256": "a205b34e3fe64711112aa64903e59e619b97e0695c418751056fc72c4013934e",
+      "bytes": 21375
+    }
+  ],
+  "roles": [],
+  "pendingRoles": [
+    "architekt",
+    "didaktik",
+    "redteam"
+  ],
+  "findings": [],
+  "authorReturn": {
+    "status": "COMPLETE_PROPOSED_NOT_ACCEPTED",
+    "finals": 6,
+    "cases": 110,
+    "retainedIds": 86,
+    "additionalIds": 24,
+    "coreCases": 9,
+    "deferredIds": 16,
+    "admission": {
+      "path": "F:/ChnobelRuntime/verification/phase0-minimal-02-parent/author-admission.json",
+      "sha256": "fed114187a7bb62927ab9b854d0fd91383a59d9a9fea4f0b3737ed58e9016e31",
+      "bytes": 3569
+    }
+  },
+  "rawArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "f108ae93ac2288dbac44c4d992af4b73d1b01253",
+    "addition": "additions/phase0-review02-prepared.json",
+    "rawFiles": 30,
+    "publication": {
+      "path": "F:/ChnobelRuntime/verification/phase0-minimal-02-parent/prepared-archive-publication.json",
+      "sha256": "c8e3ac7ae72905b4b5ace36c7a087515a3e6e70e614ace5b5250e798605df946",
+      "bytes": 2898
+    }
+  },
+  "rawReviewRoot": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02",
+  "launchReceipt": "F:/ChnobelRuntime/reviews/phase0-minimal-02-review02/dispatch-actual.json",
+  "next": "Nach verifiziertem Vorbereitungscheckpoint drei frische unabhängige Rollen einmalig dispatchen; vor Wiederaufnahme tatsächlichen Launchbeleg abgleichen. Danach Elternprüfung25.C und konservativer Schlussentscheid ohne dritte Runde.",
+  "executionLimits": "Nur Autorenabgabe und Dokumentbindungen geprüft; Produkt-/Referenz-/Swift-/Gatevalidator-/Native-/UI-/CI-Ausführung NOT_RUN.",
+  "implementationAuthorized": false,
+  "releaseAuthorized": false
+}
