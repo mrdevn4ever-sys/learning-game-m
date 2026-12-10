@@ -1,15 +1,15 @@
 # Blocker
 
-Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ältere Abschnitte sind Historie. MASTERPROMPT25/ADR0006–0008 bleiben verbindlich. Höchstens drei Subagenten, Checkpointpflicht, Cron aus.
+Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Ältere Abschnitte sind Historie; MASTERPROMPT25/ADR0006–0009 bleiben verbindlich. Cron aus; keine automatische Fortsetzung.
 
 ## Aktuelle Sperren 2026-12-10
 
-- Nutzerpause durch ausdrückliche Fortsetzung ab d33fc2f aufgehoben. Beide alten CI-Folgeaufträge bleiben NICHT DURCHGEFÜHRT; neue getrennte Teilstandsprüfungen gemäss `steuerung/auftraege/phase0-03-ci-resume-20261210.json`. Produktsicherung abgeschlossen, kein Abnahme-PASS daraus. Cron bleibt disabled/paused.
+- Neue Nutzerpause nach Sicherungscheckpoint. Beide jüngsten Rückgaben sind gesichert, aber nicht elternabgenommen oder zusammengeführt. Der Workflowlauf bleibt FAIL (1 Failure / 1 Error im Bindungsfixture seiner Basis); der vorhandene Elternfix auf `0833f306` ist dort noch nicht enthalten. Kein neuer Gesamt-PASS durch Sicherung oder Worker-Teilresultate. Erst ausdrückliche Fortsetzung erlaubt Elternprüfung und neue Kandidatenbindung.
 
 - Native Ausführung und Swift-/Python-Parität des neuen integrierten Kandidaten fehlen; 488 Swift-Definitionen sind nur Quellinventur. Die getrennten grünen Elternläufe (Referenz232/424, Swift68 statisch) ersetzen keine native oder Gesamt-CI-Abnahme.
 - SUBST auf C:/D: genügt dem unveränderten F:-Guard nicht. Der sichere runner-eigene VHD-Helfer ist übernommen und parser-/ABI-/mockgeprüft; keinerlei lokale Datenträgeroperation. Echter GitHub-Windows/F:-Lauf bleibt NOT_RUN. Voller integrierter Recovery-Nenner83, nicht der ältere Komponenten-Nenner71. Neue Quellen-/Workflowverdrahtung und Nativtreiber sind noch nicht elternabgenommen.
 - Fremdes Code-Review des exakten neuen Kandidaten fehlt. Die drei alten FAILs, das historische D08-Soll und `review_gate.py` bleiben erhalten; D08 ist nicht angenommen, separate prospektive ADR0007-Policytests sind erforderlich. Kein Greenwashing eines strikten historischen Vergleichs.
-- Live-GitHub-Inventur: Produktrepository hat weiterhin null Repository-Secrets; Apple-Signing/Upload damit nicht konfiguriert. Separate Prüf-/Releaseidentitäten, ACL-/Negativtests und privater Artefaktpfad bleiben unbewiesen. Kein TestFlight-/Releaseversuch, keine Gruppen/Einladungen. Unabhängige Implementierung/CI-Arbeit läuft weiter.
+- Live-GitHub-Inventur: Produktrepository hat weiterhin null Repository-Secrets; Apple-Signing/Upload damit nicht konfiguriert. Separate Prüf-/Releaseidentitäten, ACL-/Negativtests und privater Artefaktpfad bleiben unbewiesen. Kein TestFlight-/Releaseversuch, keine Gruppen/Einladungen. Unabhängige Implementierung/CI-Arbeit bleibt während der Nutzerpause angehalten.
 - main unverändert geschützt gegen Force-Push/Löschung, PR/Adminschutz aktiv; Pflichtstatusliste noch nicht eingerichtet. Einrichtung erst mit den tatsächlichen Kandidatenjobs, nie als Ersatz ihrer Ausführung. Aktuelle Dispatchs siehe gemeinsamen Auftragsindex.
 
 ## Historischer technischer Auftrag zu ADR 0008

@@ -1,14 +1,14 @@
 # Chnobel: Wiederaufnahme und gesicherter Pausenstand
 
-Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ältere Abschnitte sind Historie. MASTERPROMPT25/ADR0006–0008 bleiben verbindlich. Höchstens drei Subagenten, Checkpointpflicht, Cron aus.
+Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Ältere Abschnitte sind Historie; MASTERPROMPT25/ADR0006–0009 bleiben verbindlich. Höchstens drei Subagenten; Cron bleibt aus.
 
-## Nächste ausführbare Schritte 2026-12-10
+## Schritte erst nach ausdrücklicher Fortsetzung
 
-1. Fortsetzung ab d33fc2f ist ausdrücklich aktiv; keine erneute Nutzerfreigabe für diese Arbeit nötig. Zuerst verlangte vier unveränderte Produktstände sind gepusht und remote bestätigt. Bei jedem weiteren Checkpoint/Pause zuerst alle neuen Produktcommits sichern. Neuer gemeinsamer Auftragsindex: `steuerung/auftraege/phase0-03-ci-resume-20261210.json`.
-2. Aktive IDs im gemeinsamen Index lesen: Nativtreiber und Workflow/Preflight sind getrennte neue Folgeaufträge, nicht erneut vergeben. Die drei ersten Helferrückgaben sind verarbeitet und Produktstände remote gesichert; alte deleg_489d1105/deleg_85340034 bleiben NICHT DURCHGEFÜHRT. Keine Volumeoperation auf dem Nutzerhost.
+1. Auf ausdrückliches «Chnobel weiter» warten. Keine automatische Wiederaufnahme, auch nicht bei späteren Rückgaben oder Limitreset. Produktcommits sind remote gesichert; Pause und offene Prüfungen stehen in `steuerung/auftraege/phase0-03-ci-resume-20261210.json`. Exakter Pausencommit und Remote-Beleg: `F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/pause-02/checkpoint-publication.json` und `F:/ChnobelRuntime/autonomie.json`.
+2. Nach Freigabe Live-Refs, saubere Worktrees, Pause-Latch und Auftragsindex abgleichen. Keine aktiven Kinder; Nativtreiber und Workflow/Preflight sind zurückgegeben, nicht erneut vergeben. Ihre Workerberichte sind keine Elternabnahme. Alte deleg_489d1105/deleg_85340034 bleiben NICHT DURCHGEFÜHRT. Keine Volumeoperation auf dem Nutzerhost.
 3. Neue Rückgaben selbst prüfen/nachtesten/pushen und nur erlaubte Pfade auf Integration0833f306913e3cd18989e617fef98392032b5cbe zusammenführen. Python-Suiteninventar danach um Native-Driver-Tests und reparierten Bindungsfixture neu binden; Recovery hat83 Identitäten. Historische snapshotgebundene CI-Selbsttests unverändert auf ihrer echten alten Quelle ausführen und nicht als neue Kandidatenprüfung zählen; neue Sicherheitsgegenproben streng prüfen. Exakten Kandidaten pushen, dann macOS und echten Windows/F:-Runner sowie Parität9/16 ausführen. Leere/übersprungene/fremde Pflichtjobs bleiben FAIL.
 4. Fremdes Code-Review genau dieses eingefrorenen Kandidaten. Nur ein neuer fremd abgenommener Kandidat kann die alten FAILs ablösen; Originale nicht umschreiben. Erst alle Gates grün erlauben Merge über PR und Remote-Readback von main.
-5. Danach fünf Betriebsproben und TestFlight-Durchstich gemäss25.F. Apple-Blocker in BLOCKER.md; unabhängige Arbeit fortsetzen. Cron bleibt aus. Vor Limit oder «pause» produktcodegesicherten Checkpoint erstellen. Asynchroner Handoff ist keine Nutzerpause.
+5. Erst nach Freigabe und allen bestandenen Gates folgen fünf Betriebsproben und TestFlight-Durchstich gemäss25.F. Apple-Blocker in BLOCKER.md. Cron bleibt aus; vor Limit oder neuer Pause jeden Produktcommit pushen und Checkpoint sichern. Die aktuelle ausdrückliche Nutzerpause hat Vorrang.
 
 ## Historischer technischer Auftrag zu ADR 0008
 
