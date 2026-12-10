@@ -46,6 +46,12 @@ def project() -> dict:
     info = add("info", "PBXFileReference", lastKnownFileType="text.plist.xml", path="Chnobel/Info.plist", sourceTree="SOURCE_ROOT")
     privacy = add("privacy", "PBXFileReference", lastKnownFileType="text.xml", path="Chnobel/PrivacyInfo.xcprivacy", sourceTree="SOURCE_ROOT")
     privacy_build = add("build:privacy", "PBXBuildFile", fileRef=privacy)
+    phase0_test_resources = []
+    for name in ["cases", "manifest"]:
+        relative = "ChnobelTests/Phase0Fixtures/" + name + ".json"
+        ref = add("file:" + relative, "PBXFileReference", lastKnownFileType="text.json", path=relative, sourceTree="SOURCE_ROOT")
+        source_refs["ChnobelTests"].append(ref)
+        phase0_test_resources.append(add("build:" + relative, "PBXBuildFile", fileRef=ref))
     package = add("package", "XCLocalSwiftPackageReference", relativePath="../Packages")
     products = {}
     target_ids = {name: identifier("target:" + name) for name in target_files}
@@ -86,7 +92,7 @@ def project() -> dict:
 
     project_config = configurations("project", {})
     for target in target_files:
-        linked = PRODUCTS if target == "Chnobel" else (["CoreDomain", "ObservationLog", "TaskEngine"] if target == "ChnobelTests" else [])
+        linked = PRODUCTS if target == "Chnobel" else (["CoreDomain", "ObservationLog", "TaskEngine", "EvidenceKit"] if target == "ChnobelTests" else [])
         dependencies, frameworks = [], []
         for product in linked:
             dependency = add("dependency:" + target + product, "XCSwiftPackageProductDependency", package=package, productName=product)
@@ -94,7 +100,8 @@ def project() -> dict:
             frameworks.append(add("framework:" + target + product, "PBXBuildFile", productRef=dependency))
         sources = add("sources:" + target, "PBXSourcesBuildPhase", buildActionMask="2147483647", files=source_builds[target], runOnlyForDeploymentPostprocessing="0")
         framework_phase = add("frameworks:" + target, "PBXFrameworksBuildPhase", buildActionMask="2147483647", files=frameworks, runOnlyForDeploymentPostprocessing="0")
-        resources = add("resources:" + target, "PBXResourcesBuildPhase", buildActionMask="2147483647", files=[privacy_build] if target == "Chnobel" else [], runOnlyForDeploymentPostprocessing="0")
+        resource_files = [privacy_build] if target == "Chnobel" else (phase0_test_resources if target == "ChnobelTests" else [])
+        resources = add("resources:" + target, "PBXResourcesBuildPhase", buildActionMask="2147483647", files=resource_files, runOnlyForDeploymentPostprocessing="0")
         bundle_ids = {
             "Chnobel": "ch.chnobel.app",
             "ChnobelTests": "ch.chnobel.app.tests",

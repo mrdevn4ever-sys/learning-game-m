@@ -35,6 +35,26 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "8A906B13395C8A36D9043D43";
 		};
+		"CF95081E34F22162DFF2F631" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Persistence/Phase0ArchiveStore.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"C897785E3FDBFDB765E9263A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CF95081E34F22162DFF2F631";
+		};
+		"0E97728060B161DB94B87ED8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Phase0Session.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"02A6447ED6DBB977092F4630" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "0E97728060B161DB94B87ED8";
+		};
 		"83E4A1764214EF1902584FE9" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -65,6 +85,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "8537C754D9B77766AABF1AD1";
 		};
+		"28B3153D586B65181D81D3E4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/Phase0NotebookView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"CF2B83DC4BF9383DFE8291A4" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "28B3153D586B65181D81D3E4";
+		};
 		"1455B443DA263AFF50C30A03" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -85,6 +115,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "71DEDE74B5483FB3B3AC597A";
 		};
+		"FA7FC94EF3F9534908F473DD" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelTests/Phase0StoreTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"7825F56058B633D2FBB62313" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FA7FC94EF3F9534908F473DD";
+		};
 		"F3EB5A452FFD071C8286436C" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -104,6 +144,16 @@
 		"E84973106416D1FBAF7B4C76" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "7BDF09AFC2DCB62AD28112AB";
+		};
+		"1A6974216F1BC6FF03FAF4B8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelUITests/Phase0UITests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"4715C6A67DB410303E952E6D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "1A6974216F1BC6FF03FAF4B8";
 		};
 		"82796DD34EB3D1E9D7CBEBC6" = {
 			"isa" = "PBXFileReference";
@@ -130,6 +180,26 @@
 		"B14A8354BF18ECEBADE93920" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "A4CC6BC01A927E2A78FD3BEC";
+		};
+		"AC98CF4F0BC69B4593026144" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"path" = "ChnobelTests/Phase0Fixtures/cases.json";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"653CA7B17C21E7DEB4E05A9A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "AC98CF4F0BC69B4593026144";
+		};
+		"8347622D857A78C1CFE4D805" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"path" = "ChnobelTests/Phase0Fixtures/manifest.json";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6DFAF47A70897E189B52DD2F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8347622D857A78C1CFE4D805";
 		};
 		"BC4A71180870F7945155FBB0" = {
 			"isa" = "XCLocalSwiftPackageReference";
@@ -162,9 +232,12 @@
 				"90536513E60D458670447586",
 				"DA363A8113FBFB8E55101066",
 				"8A906B13395C8A36D9043D43",
+				"CF95081E34F22162DFF2F631",
+				"0E97728060B161DB94B87ED8",
 				"83E4A1764214EF1902584FE9",
 				"6C22458DE392F0770E0E6B76",
 				"8537C754D9B77766AABF1AD1",
+				"28B3153D586B65181D81D3E4",
 				"1455B443DA263AFF50C30A03",
 				"06271BAF49532C879AA3C58B",
 				"A4CC6BC01A927E2A78FD3BEC",
@@ -176,7 +249,10 @@
 			"isa" = "PBXGroup";
 			"children" = (
 				"71DEDE74B5483FB3B3AC597A",
+				"FA7FC94EF3F9534908F473DD",
 				"F3EB5A452FFD071C8286436C",
+				"AC98CF4F0BC69B4593026144",
+				"8347622D857A78C1CFE4D805",
 			);
 			"name" = "ChnobelTests";
 			"sourceTree" = "<group>";
@@ -185,6 +261,7 @@
 			"isa" = "PBXGroup";
 			"children" = (
 				"7BDF09AFC2DCB62AD28112AB",
+				"1A6974216F1BC6FF03FAF4B8",
 				"82796DD34EB3D1E9D7CBEBC6",
 			);
 			"name" = "ChnobelUITests";
@@ -340,9 +417,12 @@
 				"0C1D7484495853A96DB8F682",
 				"23EE0402B1DD3080EFAEB906",
 				"6BC70A3202369A2229F8BD46",
+				"C897785E3FDBFDB765E9263A",
+				"02A6447ED6DBB977092F4630",
 				"0FAAD50B4F5A34993B8B2535",
 				"2D66B7F78AD0CE02209BE9FB",
 				"6FC05C81DB92BAE7D3F63E0F",
+				"CF2B83DC4BF9383DFE8291A4",
 				"683EAEF56D71A5ED7C940F56",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
@@ -502,11 +582,21 @@
 			"isa" = "PBXBuildFile";
 			"productRef" = "FB68939DB568AF9FC5345B84";
 		};
+		"7FF3C0CA79B20E590C61C388" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "BC4A71180870F7945155FBB0";
+			"productName" = "EvidenceKit";
+		};
+		"6AA52C40AC87C9A6FB372115" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "7FF3C0CA79B20E590C61C388";
+		};
 		"7D544AB26F496996EEDF4319" = {
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
 				"4CF60D3DA81A6C0E73A9E542",
+				"7825F56058B633D2FBB62313",
 				"53C8ADE8658B6F231E5AF8E1",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
@@ -518,6 +608,7 @@
 				"EE9B87C241857DAE67B62F89",
 				"1B75F8BA6E0D141AAFBE7087",
 				"360AD4AD553CC87351FF74EA",
+				"6AA52C40AC87C9A6FB372115",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -525,6 +616,8 @@
 			"isa" = "PBXResourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
+				"653CA7B17C21E7DEB4E05A9A",
+				"6DFAF47A70897E189B52DD2F",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -638,6 +731,7 @@
 				"88071012336BF06F8EC30C64",
 				"6D62A08F36DFDDFF7E67422D",
 				"FB68939DB568AF9FC5345B84",
+				"7FF3C0CA79B20E590C61C388",
 			);
 			"productName" = "ChnobelTests";
 			"productReference" = "755E33632C69C90DC2EA0E57";
@@ -648,6 +742,7 @@
 			"buildActionMask" = "2147483647";
 			"files" = (
 				"E84973106416D1FBAF7B4C76",
+				"4715C6A67DB410303E952E6D",
 				"36B6803F6827C60DFE124822",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";

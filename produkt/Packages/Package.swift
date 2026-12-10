@@ -11,7 +11,8 @@ let package = Package(
         .library(name: "LearningEngine", targets: ["LearningEngine"]),
         .library(name: "EvidenceKit", targets: ["EvidenceKit"]),
         .library(name: "InputKit", targets: ["InputKit"]),
-        .library(name: "RecognitionKit", targets: ["RecognitionKit"])
+        .library(name: "RecognitionKit", targets: ["RecognitionKit"]),
+        .executable(name: "phase0-export", targets: ["Phase0Export"])
     ],
     dependencies: [],
     targets: [
@@ -26,7 +27,8 @@ let package = Package(
         .testTarget(name: "ObservationLogTests", dependencies: ["ObservationLog", "CoreDomain"]),
         .testTarget(name: "TaskEngineTests", dependencies: ["TaskEngine", "CoreDomain", "ObservationLog"]),
         .testTarget(name: "LearningEngineTests", dependencies: ["LearningEngine", "TaskEngine", "ObservationLog", "CoreDomain"]),
-        .testTarget(name: "EvidenceKitTests", dependencies: ["EvidenceKit", "TaskEngine", "ObservationLog", "CoreDomain"]),
+        .testTarget(name: "EvidenceKitTests", dependencies: ["EvidenceKit", "TaskEngine", "ObservationLog", "CoreDomain"], resources: [.copy("Phase0Fixtures")]),
+        .executableTarget(name: "Phase0Export", dependencies: ["EvidenceKit"]),
         .testTarget(name: "InputKitTests", dependencies: ["InputKit"]),
         .testTarget(name: "RecognitionKitTests", dependencies: ["RecognitionKit", "InputKit"])
     ],

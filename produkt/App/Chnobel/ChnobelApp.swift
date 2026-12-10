@@ -3,12 +3,23 @@ import SwiftUI
 @main
 struct ChnobelApp: App {
     var body: some Scene {
-        WindowGroup { NotebookRootView() }
+        WindowGroup {
+            #if DEBUG
+            // Die unveränderten Altregressionen wählen ausdrücklich ihr altes
+            // lokales Testformat. Ohne diesen Testparameter läuft Phase0-03.
+            if ProcessInfo.processInfo.arguments.contains("--uitest-store") &&
+                !ProcessInfo.processInfo.arguments.contains("--phase0") {
+                LegacyNotebookRootView()
+            } else { Phase0RootView() }
+            #else
+            Phase0RootView()
+            #endif
+        }
     }
 }
 
 @MainActor
-private struct NotebookRootView: View {
+struct LegacyNotebookRootView: View {
     @State private var session: NotebookSession?
     @State private var failed = false
 

@@ -1,0 +1,139 @@
+import EvidenceKit
+import Foundation
+import SwiftData
+import Testing
+@testable import Chnobel
+
+private final class Phase0TestBundleMarker {}
+
+@MainActor
+final class MemoryPhase0Checkpoint:Phase0CheckpointStorage {
+    var data:Data?
+    var failPublish=false
+    func read() throws -> Data? { data }
+    func publish(_ data:Data) throws {
+        if failPublish { throw Phase0ArchiveError.checkpointUnavailable }
+        self.data=data
+    }
+}
+
+@MainActor
+struct Phase0StoreTests {
+    private func fixture(_ name:String) throws -> Phase0JSON {
+        let url=try #require(Bundle(for:Phase0TestBundleMarker.self).url(forResource:name,withExtension:"json"))
+        return try Phase0JCS.parse(Data(contentsOf:url))
+    }
+    private func roundtrip(_ id:String) throws {
+        let cases=try fixture("cases"), manifest=try fixture("manifest")
+        let item=try #require(cases["cases"].elements.first { $0["id"].text == id })
+        let binding=manifest["invocations"][id]["binding"]
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent("chnobel-phase0-" + UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let url=root.appendingPathComponent("notebook.store"), vault=MemoryPhase0Checkpoint()
+        let raw=try Phase0JCS.canonical(item["input"])
+        do {
+            let store=try Phase0ArchiveStore(url:url,candidate:binding["candidate"],checkpoints:vault)
+            store.context.insert(Phase0Archive(id:"frozen-transport",revision:1,payload:raw))
+            try store.context.save()
+        }
+        let reopened=try Phase0ArchiveStore(url:url,candidate:binding["candidate"],checkpoints:vault)
+        let row=try #require(reopened.context.fetch(FetchDescriptor<Phase0Archive>()).only)
+        #expect(row.payload == raw)
+        do {
+            let restored=try Phase0Store.restore(data:row.payload,binding:.init(value:binding))
+            #expect(item["expected"]["error"] == .null)
+            #expect(restored.value == item["input"])
+            #expect(restored.draft == item["input"]["draft"].text)
+            for field in ["facts","decisions","claims","witnesses","integrity","deferred","unsupportedClaims","curriculumSourceStatus"] {
+                #expect(restored.report.value[field] == item["expected"][field])
+            }
+            #expect(restored.report.value["inputSha256"] == binding["inputSha256"])
+            #expect(restored.report.value["candidate"] == binding["candidate"])
+            let projected=Phase0JSON.obj(["candidate":binding["candidate"],"contractSha256":binding["contractSha256"],"inputSha256":binding["inputSha256"]])
+            let replay=try Phase0Evaluator.evaluate(data:Phase0JCS.canonical(restored.request.value),binding:.init(value:projected))
+            #expect(replay == restored.report)
+            let first=try #require(restored.request.value["events"].elements.first { $0["type"].text == "attempt.opened" })
+            try vault.publish(Phase0JCS.canonical(.obj(["archiveId":.string("frozen-transport"),"revision":.number(1),"streamId":first["streamId"],"profileId":first["payload"]["profileId"],"binding":binding])))
+            #expect(try reopened.load()?.snapshot == restored)
+        } catch let error as Phase0Failure {
+            #expect(error.value == item["expected"]["error"])
+            #expect(item["expected"]["error"] != .null)
+        }
+    }
+    @Test func phase0_restore_P0_R01() throws { try roundtrip("P0-R01") }
+    @Test func phase0_restore_P0_R02() throws { try roundtrip("P0-R02") }
+    @Test func phase0_restore_P0_R03() throws { try roundtrip("P0-R03") }
+    @Test func phase0_restore_P0_R04() throws { try roundtrip("P0-R04") }
+    @Test func phase0_restore_P0_R05() throws { try roundtrip("P0-R05") }
+    @Test func phase0_restore_P0_B08() throws { try roundtrip("P0-B08") }
+    @Test func phase0_restore_P0_B09() throws { try roundtrip("P0-B09") }
+    @Test func phase0_restore_P0_B10() throws { try roundtrip("P0-B10") }
+    @Test func phase0_restore_P0_B11() throws { try roundtrip("P0-B11") }
+    @Test func phase0_restore_P0_B12() throws { try roundtrip("P0-B12") }
+    @Test func phase0_restore_P0_B13() throws { try roundtrip("P0-B13") }
+    @Test func phase0_restore_P0_B14() throws { try roundtrip("P0-B14") }
+    @Test func phase0_restore_P0_B15() throws { try roundtrip("P0-B15") }
+    @Test func phase0_restore_P0_B16() throws { try roundtrip("P0-B16") }
+    @Test func phase0_restore_P0_B17() throws { try roundtrip("P0-B17") }
+
+    @Test func checkpointFailurePreservesPriorPageAndBlocksContinuation() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let url=root.appendingPathComponent("store"), vault=MemoryPhase0Checkpoint()
+        let store=try Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault)
+        let session=try Phase0Session(store:store)
+        session.digit(1)
+        let prior=session.snapshot
+        vault.failPublish=true
+        session.digit(5)
+        #expect(session.snapshot == prior); #expect(session.errorText != nil)
+        vault.failPublish=false
+        let restored=try Phase0Session(store:Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault))
+        #expect(restored.draft == "1")
+        #expect(restored.requiresNewContext)
+        restored.newAttempt()
+        #expect(!restored.requiresNewContext)
+        #expect(restored.events.contains { $0["type"].text == "condition.observed" && $0["payload"]["kind"].text == "interruption" })
+    }
+    @Test func snapshotWithoutProtectedCheckpointNeverBecomesEmptyNotebook() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let vault=MemoryPhase0Checkpoint()
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault)
+        _ = try Phase0Session(store:store)
+        vault.data=nil
+        #expect(throws:Phase0ArchiveError.self) { try store.load() }
+    }
+    @Test func failureBeforeCommitRollsBackDraftAndDatabase() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let vault=MemoryPhase0Checkpoint()
+        var fail=false
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault,beforeSave: {
+            if fail { throw Phase0ArchiveError.checkpointUnavailable }
+        })
+        let session=try Phase0Session(store:store)
+        let before=try store.context.fetch(FetchDescriptor<Phase0Archive>()).count
+        let checkpoint=vault.data
+        fail=true; session.digit(1)
+        #expect(session.draft.isEmpty); #expect(session.errorText != nil)
+        #expect(vault.data == checkpoint)
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == before)
+        #expect(try store.load()?.uncertainNewerCommit == false)
+    }
+    @Test func changedDraftCannotBorrowTheOldRequestBinding() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let vault=MemoryPhase0Checkpoint()
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault)
+        _ = try Phase0Session(store:store)
+        let row=try #require(store.context.fetch(FetchDescriptor<Phase0Archive>()).only)
+        var changed=try Phase0JCS.parse(row.payload)
+        changed["draft"] = .string("17")
+        row.payload=try Phase0JCS.canonical(changed); try store.context.save()
+        #expect(throws:Phase0Failure(3,"transport_binding","binding","/transportSha256")) { try store.load() }
+    }
+}
+private extension Array {
+    var only:Element? { count == 1 ? first:nil }
+}
