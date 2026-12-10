@@ -1,0 +1,60 @@
+{
+  "subject": "Kandidat-02: Produktionsfreeze, lokale Pflichtlanes, Publikation und echter CI-Teilbefund",
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "payloadSha": "fcdfab2b4afa97cc2fb7848ffc025d52ec2889fd",
+  "manifestSha256": "99648172a3d69854356181f3e4ffdc1d4ad764fd7d92909badd460675464ec28",
+  "role": "DETERMINISTIC_PARENT_NOT_CANDIDATE_REVIEW",
+  "result": "CHANGES_REQUIRED",
+  "scope": "CANDIDATE_LOCAL_AND_CI_PARTIAL_NOT_NATIVE_ACCEPTANCE",
+  "findings": [
+    "Exakter S→Manifest→C-Freeze; bestehende Normen und Testidentitäten erhalten.",
+    "Lokal1441 Kandidatenfälle ohne Fehler/Skips;52 historische Fälle separat. Kein nativer Nachweis.",
+    "Erster Elternaufruf ohne EXPECTED_SOURCE_SHA vor Produkttests abgewiesen; Fehler erhalten, ohne Produktänderung korrigiert.",
+    "Kandidat gepusht/remote bestätigt; bestehender Draft-PR4 nach main, kein Merge.",
+    "CI48567367763/1: Preflight1312 Kandidatenfälle plus52 separat historische Fälle bestanden, exakte Identitäten nachgeprüft.",
+    "Recoveryjob149225716922 FAIL vor Volumeeinrichtung: ImageOS=false, übrige zehn Teilbedingungen true.",
+    "Tatsächlicher ImageOS-Export noch zu belegen; read-only Ursachenintake aktiv, kein Host-Storageeingriff.",
+    "Integrationswächter FAIL/Exit2 wegen historischer Steuerungs-Treebindung; altes Veto nicht entfernt.",
+    "Nativejob149225716951 zuletzt queued; Gesamtstatus queued ohne Gesamtkonklusion (Beobachtung02).",
+    "Fremdes vollständiges ACCEPT und authentischer Kandidatenfreigabebeleg fehlen; native Parität/Betriebsproben/TestFlight offen."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\binding.json",
+      "sha256": "365051f1fb042f49bbc7baaa500fb2e45089894b215b611de91fe649b33c6c91"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\local-01\\verification.json",
+      "sha256": "b31d176c35d6f91df6c9ae77c942e0285c649f35514ce3819a62480dd3dbc99b"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\harness-failure.json",
+      "sha256": "ed5d20df6c5e204fefc1e2a3b2813ff22cde4655ab5aa4eb146446657a89be52"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\publication-01\\verification.json",
+      "sha256": "af0bad01523c145f496b45ebc91d04516f97b21bdf24cd4917ba89e79d61aa79"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\observation-02\\receipt.json",
+      "sha256": "16d3065b191b2f6744e9bb40ec28d2f4c100269b1a9bf193d3e49bb7bfa42f3e"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\preflight-readback.json",
+      "sha256": "8151b9a98a3e8fde025ed9295b18630fb7dfded7822ae12638d5289977f0b80a"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\job-149225716922.log",
+      "sha256": "f3465f0394cb32310688911df28752594185b14e517382678124aed718a35a72"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\job-149225716983.log",
+      "sha256": "fd0731bdbb90664a5bbfe8e19a07f9af3633ad31b7238694630c320d34d3d8bb"
+    }
+  ],
+  "privateArchive": {"repository": "mrdevn4ever-sys/chnobel-archiv", "commit": "5092ec5067006fb5b254eda7abd651af2354b4cc", "index": "additions/phase0-close-1f5e824-completed-05.json", "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-04\\attempt-03\\archive-receipt.json"},
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false
+}

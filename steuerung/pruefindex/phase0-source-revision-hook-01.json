@@ -1,0 +1,39 @@
+{
+  "subject": "Verpflichtende Quellrevisionsverdrahtung und externe Preflight-Runtime",
+  "sourceSha": "df0c41a592fccd509f645456dfbc0acde02a1772",
+  "role": "DETERMINISTIC_PARENT_NOT_CANDIDATE_REVIEW",
+  "result": "ACCEPT",
+  "scope": "HOOK_SYNTHETIC_ONLY",
+  "findings": [
+    "Exakt drei Produktdateien;703 uebrige Bestandsdateien rohbyte-/Git-blobgleich.",
+    "Eigener frischer S->C-Nachlauf:554/554 Tests ohne Fehler oder Skips; exakte391+132+31 Identitaeten.",
+    "Alte62 Bindingtests am aktuellen synthetischen C, unveraenderter Kern und alte Testbytes.",
+    "Echte phase0-ci-CLI ohne geerbtes CHNOBEL_REVISION_RUNTIME bestanden; eigene Runtime aus externem Reportpfad.",
+    "Obligatorischer Hook ohne Altpfad; Normen,435/32/21 Definitionen und historische FAILs erhalten.",
+    "Erste Discovery des Workers nutzte irrtuemlich fremde3.11-Umgebung und scheiterte vor Produkttests; Fehler erhalten. Eigene3.14.7-Runden und Elterninterpreter nachgewiesen; keine ID-Normalisierung.",
+    "Dateisymlink-Recht1314 weiterhin Capabilitygrenze, kein ausgefuehrter Symlinknachweis.",
+    "Scopecommit gepusht/remote bestaetigt; kein Produktionsmanifest oder neues Kandidatenurteil."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-hook-01\\handoff.json",
+      "sha256": "51870333904775bc0ffd0904c39e7716fdee9daccaa258cac4a264b67cb83fcd"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-hook-01\\interface.json",
+      "sha256": "a45842658e6d7b662eb0241c27587a5dbd42150baf763c41c835c67a87c2ca19"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\hook-parent-01\\verification.json",
+      "sha256": "91081f3af52820606f0a6f5217790176a84f34c53f8a1f76e73b119e2cdfe07b"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\hook-publication-01\\verification.json",
+      "sha256": "ba3bba04494b163a285aac9a79c4c675acf6745ccb2ca1b3e58b54910899d9f8"
+    }
+  ],
+  "privateArchive": {"repository": "mrdevn4ever-sys/chnobel-archiv", "commit": "5092ec5067006fb5b254eda7abd651af2354b4cc", "index": "additions/phase0-close-1f5e824-completed-05.json", "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-04\\attempt-03\\archive-receipt.json"},
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}
