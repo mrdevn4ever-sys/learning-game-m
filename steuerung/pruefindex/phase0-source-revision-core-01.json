@@ -1,0 +1,40 @@
+{
+  "subject": "Strikter Quellrevisionskern, noch ohne verpflichtenden Snapshot-Hook",
+  "sourceSha": "a240be9b880bbdf692bfd7b75c19cde11513de5c",
+  "role": "DETERMINISTIC_PARENT_NOT_CANDIDATE_REVIEW",
+  "result": "ACCEPT",
+  "scope": "UNHOOKED_CORE_ONLY",
+  "findings": [
+    "Exakt zwei neue Produktdateien;703 Bestandsdateien rohbyte-/Git-blobgleich.",
+    "Eigener Nachlauf am sauberen Rueckgabecommit:132/132 Tests ohne Skips,131 protokollierte Ablehnungen.",
+    "Reale synthetische S->C-Positivfixture erneut bestaetigt; kein Produktionskandidat.",
+    "Unveraenderte Originalpins, sechs Urspruenge und geschlossene aktuelle Datei-/Delta-/Registryunion.",
+    "Dateisymlink auf Windows mangels Recht1314 nicht hergestellt; stattdessen Fehlen abgewiesen, nicht als Symlinknachweis bezeichnet. Junction/Reparse und Hardlink real geprueft.",
+    "Drei erhaltene eigene Fehlerursachen: Windows-Statmetadaten, historische Test-IDs mit Bindestrich, Win32-Langpfade. Keine Testdatei seit Erstfreeze geaendert.",
+    "Exakter Scopecommit gepusht und remote per Git/API bestaetigt.",
+    "CHNOBEL_REVISION_RUNTIME muss vor Ausfuehrung der neuen Suite explizit ausserhalb der Quelle gesetzt werden; Preflight-Verdrahtung noch offen.",
+    "Snapshot-Hook, neue Gesamtregistry, Produktionsmanifest, native Abnahme und authentisierter Vetoersatz fehlen."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-core-01\\handoff.json",
+      "sha256": "2d12c59e85106809cd32a5b1106908b1e2a12fca362511533b74d96b54d9ea74"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-core-01\\interface.json",
+      "sha256": "370d8b72c0cafa551e85b0b93164a57c25193faf68300fb0351db0fd893e05da"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-parent-01\\verification.json",
+      "sha256": "786b87b363d08ba5e6543cee4729df745b09a30cc1038cc2dc3a115a276636d3"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-publication-01\\verification.json",
+      "sha256": "e3b9691283a971299410e06c75c8fe3c34749afa454c882b6a8daed83c22dfbf"
+    }
+  ],
+  "privateArchive": {"commit": "08945ea3ec89e9f9cee42f653c41b8e04a4b2e3a", "repository": "mrdevn4ever-sys/chnobel-archiv", "index": "additions/phase0-close-1f5e824-completed-04.json", "files": 118, "rawBytesVerified": true, "remoteVerified": true, "activeWorkerOutputsIncluded": false, "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-03\\archive-receipt.json"},
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}
