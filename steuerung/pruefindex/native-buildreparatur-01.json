@@ -1,0 +1,58 @@
+{
+  "question": "Fremdreview der nativen Architektur-Buildreparatur, gesamter Fünf-Pfade-Diff",
+  "round": "native-phase0-fix-01",
+  "reviewedCommit": "48db40ff163de70a89f584ea97f74f0945612923",
+  "baseCommit": "5246dbeb8e495563d0c04edd17fb24a8cc61ccf9",
+  "subjectBindings": [
+    {
+      "path": "produkt/App/Chnobel.xcodeproj/project.pbxproj",
+      "sha256": "335cbdb698bcc8fa50b2711dc5ef2b8e452821a942928733b042a8ddb8faac08"
+    },
+    {
+      "path": "produkt/App/Tools/generate_project.py",
+      "sha256": "c6acec5e992bf27c508da458e726834b78ee5bfb86e2bb3bdee4fb9f7374ab5e"
+    },
+    {
+      "path": "produkt/App/Tools/verify_static.py",
+      "sha256": "fd402f53c6eee745831a8b645b6a43b53f15bc38957828e9ede285ffbf4c32b0"
+    },
+    {
+      "path": "produkt/App/Tools/test_build_architectures.py",
+      "sha256": "133cf16ce923fc33d4a354420e406dc062cfe55126e53c3d02583b83435c01ec"
+    },
+    {
+      "path": "produkt/werkzeuge/ci/native-contract.json",
+      "sha256": "518fe4c4af56c613cffb1ed45f78fb2ab96480cadde8f6edbf1b59bf97261052"
+    }
+  ],
+  "role": "independent_code_reviewer",
+  "result": "ACCEPT",
+  "eligibleUnder25C": true,
+  "completeness": "COMPLETE: alle fünf geänderten Pfade und reale native Belege",
+  "independence": "Keine eigene Autorenschaft, Peermeinungen zur selben Frage, verdeckte Sollwerte oder Elternbewertung laut vollständiger Abgabe.",
+  "findings": [
+    "Keine offenen Fehlerbefunde im eingefrorenen Reparaturumfang; Produktsemantik und alte Tests unverändert.",
+    "Run46199639463/1 Job141148704159 bestanden:43 Package-,4 SwiftData-,5 UI-Tests; unsignierter Release-Simulatorbuild arm64+x86_64.",
+    "Lokaler Eltern-Preflight am selben Kandidaten bestanden; keine Addition mit historischen/native Verfahren.",
+    "Formnotiz: fehlendes STATUS.md am Wurzelpfad; nur erlaubter Kopf steuerung/STATUS.md1-17 gelesen. Nach25.C.2 kein Ungültigkeitsgrund.",
+    "Gesamtworkflow bleibt failure wegen Recovery/Integrationssperre. Enges ACCEPT ist keine Gesamtprodukt-, Merge- oder Releasefreigabe."
+  ],
+  "rawData": [
+    {
+      "path": "F:/ChnobelRuntime/reviews/native-phase0-fix-01/reviewer/report.md",
+      "sha256": "b2b6e0ad169ce6c183a19f964252b96a52f29758a939c65db6593bd60f95c747"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/native-phase0-fix-01/reviewer/decision.json",
+      "sha256": "c8c0a7c41b0b0c3f7d063f3fe7fd04e8ecb7b5a05dec42669a2a30d93f7c91e6"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/native-phase0-fix-01/reviewer/handoff-verification.json",
+      "sha256": "4d9d69414a1c50080e93323ad0cbdf7beab2610f6daee82f09f1fb4a42dd0dee"
+    }
+  ],
+  "rawArchiveRepository": "mrdevn4ever-sys/chnobel-archiv",
+  "scope": "ONLY_NATIVE_BUILD_REPAIR_NOT_WHOLE_PRODUCT",
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}

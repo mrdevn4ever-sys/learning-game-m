@@ -1,0 +1,124 @@
+{
+  "question": "Ganzes Minimalmanifest Phase0 fuer die neun Kernfaelle aus MASTERPROMPT25.D.1",
+  "round": 1,
+  "roundStatus": "COMPLETE_CHANGES_REQUIRED",
+  "freeze": {
+    "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/freeze.json",
+    "sha256": "29cb0d91cd0d6b8fa36e92e3c36e87ba355228ff2ffbaed2c5773f9e159efb5d"
+  },
+  "subjectBindings": [
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/minimalmanifest.md",
+      "sha256": "7dc275cebe89b675c0715a74aefa2fdd49a2d404ff1dd63cb899bfee858ed897",
+      "bytes": 38031
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/cases.json",
+      "sha256": "7aea0c3f940caaed2d8e55a033c3d6d2f0b09f7ffff7729a0dfa4b2ad8b7b5f5",
+      "bytes": 806111
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/manifest.json",
+      "sha256": "55dfe64eb843ddbfae5ae51831c3e6ae73f848b06c747e53fd7735b9060344e2",
+      "bytes": 49210
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/sources.json",
+      "sha256": "d64c236e95b63eb5139f5b331660dc8c63e6fc741e52295d652050e5a9dbc5b8",
+      "bytes": 11331
+    }
+  ],
+  "roles": [
+    {
+      "role": "architekt",
+      "result": "CHANGES_REQUIRED",
+      "wholeTextProductVote": "NEIN",
+      "completeness": "COMPLETE",
+      "eligibleUnder25C": true,
+      "coverage": {
+        "core": 9,
+        "cases": 86,
+        "deferred": 16
+      },
+      "findings": [
+        {
+          "id": "AR-P0-01",
+          "severity": "high",
+          "summary": "Fehlerausgabe der direkten Text-/Commit-Invariante nicht vollständig festgelegt"
+        },
+        {
+          "id": "AR-P0-02",
+          "severity": "high",
+          "summary": "Pflichtnenner der getrennten Ausführungsbelege nicht eindeutig gebunden"
+        },
+        {
+          "id": "AR-P0-03",
+          "severity": "medium",
+          "summary": "Neue externe Request-/Restore-Bindung ohne eigene negative Pflichtgegenproben"
+        }
+      ],
+      "rawData": [
+        {
+          "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/architekt/report.md",
+          "sha256": "62cca6a191293d9d2ade480f0941e5c2f056165154a30a919ac8aa2c57ae8764"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/architekt/decision.json",
+          "sha256": "c39b6e01bec250511e20bb8bcf483ff6e84e567426d36fcfba8ddad6bb972c90"
+        }
+      ]
+    },
+    {
+      "role": "didaktik",
+      "result": "ACCEPT",
+      "wholeTextProductVote": "JA",
+      "completeness": "COMPLETE",
+      "eligibleUnder25C": true,
+      "coverage": {
+        "core": 9,
+        "cases": 86,
+        "deferred": 16
+      },
+      "findings": [
+        {
+          "id": "DID-OBS-01",
+          "severity": "NONBLOCKING",
+          "summary": "H510 und HU sind normative, fachlich zustandspassende Texte, aber im offenen Fallkorpus nicht als support.presented instanziiert. Keine reale UI-/VoiceOver-Prüfung erfolgt. Native und unabhängige Oberflächengates bleiben unvermindert."
+        },
+        {
+          "id": "DID-OBS-02",
+          "severity": "NONBLOCKING",
+          "summary": "P0-D10 bewahrt eine frühere Witness-ID, qualifiziert im ausdrücklich begrenzten T05-Restprofil aber keine positive komplexe Material-/Historienkette. Unabhängige frische 15 und bekannte Hilfe bleiben erhalten. Dies ist keine Heilung verlorener Provenienz und keine Phase1-Freigabe."
+        }
+      ],
+      "rawData": [
+        {
+          "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/didaktik/report.md",
+          "sha256": "67b8d968233cfe2b4a2ec95533fe7de2ac103f488849b7f1abe900d0ce45a204"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/didaktik/decision.json",
+          "sha256": "b1fd9ddd473858e15445e0d4f48e2a01f2c3778c21432c0dc0aceb8a63f3f923"
+        }
+      ]
+    },
+    {"role": "redteam", "result": "CHANGES_REQUIRED", "wholeTextProductVote": "NEIN", "completeness": "COMPLETE", "eligibleUnder25C": true, "coverage": {"core": 9, "cases": 86, "deferred": 16}, "findings": [{"id": "RT-P0-01", "severity": "HIGH", "summary": "Unabhängiger historischer Kernbeleg wird durch T05 pauschal unbekannt"}, {"id": "RT-P0-02", "severity": "HIGH", "summary": "Transportdigest erreicht geschlossene Restoregrenze nicht"}, {"id": "RT-P0-03", "severity": "MEDIUM", "summary": "Redundanter Alias entwertet allein ausreichende Einzelquelle"}], "rawData": [{"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/report.md", "sha256": "2e9bf1e46e5900d3669b924e7bfb115c2268f73424017224617fdea4594b0c15", "bytes": 35163}, {"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/decision.json", "sha256": "8c9ef06f1e59af5febc668cd1cf15f874697c572ea245e73bf7b411c0810259c", "bytes": 53072}, {"path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/delivery-verification.json", "sha256": "2640b6757506af529db71c3ebc4578307a17727a29846ce48f9e15266a0b3ed2", "bytes": 662}]}
+  ],
+  "rawArchive": {
+  "repository": "mrdevn4ever-sys/chnobel-archiv",
+  "commit": "4da571f43092f22e6de7ddde26c4d22565a58ae9"
+},
+  "pendingRoles": [],
+  "formNotes": [
+  "Architektur: MASTERPROMPT CRLF/LF; Didaktik: Kompaktierung/Projektion/CRLF-LF. Reine Formabweichungen, beide Voten zählen nach25.C.",
+  "Elternlektüre einer grossen JSON-Ausgabe ausgelagert; anschliessend kompakte lokale Projektion, keine Rohübergangsrekonstruktion.",
+  "Fehlgeschlagene falsche STATUS-Pfadprobe, wiederholte/gekuerzte Werkzeuganzeigen nach Kontextkompression und Ausgabe-/Reihenfolge-/CRLF-Unterschiede; keine Ungueltigkeit daraus abgeleitet."
+],
+  "parentCheckScope": "Nur eingefrorene Fassung/SHA-256, inhaltliche Vollständigkeit und Unabhängigkeit nach25.C.1. Keine erneute Produkt- oder Dokumenttestausführung.",
+  "next": "Eine gemeinsame Revision Phase0-02 vorbereitet. Nach publiziertem Abschlusscheckpoint einmalig den Revisionsautor dispatchen; tatsächliche IDs stehen ausschliesslich in F:/ChnobelRuntime/specification/phase0-minimal-02/dispatch-actual.json. Danach zweite und letzte unabhängige Ganztextrunde, verbleibenden Dissens konservativ entscheiden; keine Implementierung vorher.",
+  "parentAssessment": {"path": "F:/ChnobelRuntime/verification/phase0-minimal-01-parent/returns-complete.json", "sha256": "fe9f7e22b70d62639ac695de6b7504fc27d9fd34b43790d61ce16384338cb97b"},
+  "maxRounds": 2,
+  "maxRevisions": 1,
+  "implementationAuthorized": false,
+  "releaseAuthorized": false
+}

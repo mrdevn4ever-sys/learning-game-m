@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "meaning": "Statische Quellbindungen, keine native Ausfuehrung und keine Freigabe.",
+  "base": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+  "acceptanceRawSha256": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+  "normativeRawSha256": {
+    "minimalmanifest.md": "62f9a28a839dde1f35e99a370f3680ff42e8047446407c6dbae554619eb05d16",
+    "manifest.json": "75cfb9295c9122ab329f15081be3c1cdad699370f3852459dc5f24753b871101",
+    "cases.json": "eee21ffe8750d1ed320141fcdb890e0bb720f03e203813ce55d7c7480c72e72f",
+    "sources.json": "5bda37e5669fc41b290c9efc1d24cd4e4dece390fc7b04f020e7df9910f5b9eb",
+    "technical-vectors.json": "12b000e19e78ec0a49a243cf7479d30bd44133e7a78c6e889a67fbda91751c39"
+  },
+  "legacyFiles": [
+    {
+      "path": "produkt/App/ChnobelTests/NotebookStoreTests.swift",
+      "worktreeSha256": "98de45d676262ad1298a2f3cb121f0f09f87c389eae6438685ac3cfb0a66622d",
+      "gitSha256": "98de45d676262ad1298a2f3cb121f0f09f87c389eae6438685ac3cfb0a66622d"
+    },
+    {
+      "path": "produkt/App/ChnobelTests/RepairSessionTests.swift",
+      "worktreeSha256": "d65bcb5b4c530ddc0c66a52f0d131056646aee3e5cbf9ca289f3c651a59f0b48",
+      "gitSha256": "d65bcb5b4c530ddc0c66a52f0d131056646aee3e5cbf9ca289f3c651a59f0b48"
+    },
+    {
+      "path": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "worktreeSha256": "dfc2a8ce30c3b67c78713475df955f91188abf32328faa64845464494e863083",
+      "gitSha256": "dfc2a8ce30c3b67c78713475df955f91188abf32328faa64845464494e863083"
+    },
+    {
+      "path": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "worktreeSha256": "c3874f20a08b4e5b02d95e4a09fb9f206840c39262b1e43986668365a9dff04f",
+      "gitSha256": "c3874f20a08b4e5b02d95e4a09fb9f206840c39262b1e43986668365a9dff04f"
+    },
+    {
+      "path": "produkt/App/Tools/test_repair_static.py",
+      "worktreeSha256": "67376d5e804dce5394b48d65afec28d806bf17971b8b73ae8a2bace8e423b439",
+      "gitSha256": "67376d5e804dce5394b48d65afec28d806bf17971b8b73ae8a2bace8e423b439"
+    },
+    {
+      "path": "produkt/App/Tools/test_static.py",
+      "worktreeSha256": "b699b851e63bcae5e969dc1cb73342fbfe17253c016d1ddcdab3e32c74649920",
+      "gitSha256": "b699b851e63bcae5e969dc1cb73342fbfe17253c016d1ddcdab3e32c74649920"
+    },
+    {
+      "path": "produkt/Packages/Tests/CoreDomainTests/TruthTests.swift",
+      "worktreeSha256": "fd214927b001d7ce9eee424cc0222c2fc050f005dcf1bb62093c499d344d03dc",
+      "gitSha256": "fd214927b001d7ce9eee424cc0222c2fc050f005dcf1bb62093c499d344d03dc"
+    },
+    {
+      "path": "produkt/Packages/Tests/EvidenceKitTests/EvidenceTests.swift",
+      "worktreeSha256": "4e731ace4085d0bf11491c0647c092595561f2fb117b46baf726526be7acb4f4",
+      "gitSha256": "4e731ace4085d0bf11491c0647c092595561f2fb117b46baf726526be7acb4f4"
+    },
+    {
+      "path": "produkt/Packages/Tests/InputKitTests/InputTests.swift",
+      "worktreeSha256": "93ce664123828f33778b9fa1fc563d5186a92a67aa1d8c28675a9a4440b37ab6",
+      "gitSha256": "93ce664123828f33778b9fa1fc563d5186a92a67aa1d8c28675a9a4440b37ab6"
+    },
+    {
+      "path": "produkt/Packages/Tests/LearningEngineTests/ActorAnchorTests.swift",
+      "worktreeSha256": "3ee1ed540fe423cc8e01f42462800d58d6a514d0a9ea2f0613d806815e94733e",
+      "gitSha256": "3ee1ed540fe423cc8e01f42462800d58d6a514d0a9ea2f0613d806815e94733e"
+    },
+    {
+      "path": "produkt/Packages/Tests/LearningEngineTests/AnswerCurrencyTests.swift",
+      "worktreeSha256": "d9949ef1632625c109f9eadd4e28d91b3fd22f4daaf04d2e5c48f4c54fbb55f5",
+      "gitSha256": "d9949ef1632625c109f9eadd4e28d91b3fd22f4daaf04d2e5c48f4c54fbb55f5"
+    },
+    {
+      "path": "produkt/Packages/Tests/LearningEngineTests/LearningTests.swift",
+      "worktreeSha256": "eb454e4261934809019030efa3d69a3f0611775e301eca7c212564acbbbe5319",
+      "gitSha256": "eb454e4261934809019030efa3d69a3f0611775e301eca7c212564acbbbe5319"
+    },
+    {
+      "path": "produkt/Packages/Tests/ObservationLogTests/LedgerTests.swift",
+      "worktreeSha256": "9fb1b6c8fd16299d2bf8da50a8d24e2ea9f3c00a646994a03197570f79e738aa",
+      "gitSha256": "9fb1b6c8fd16299d2bf8da50a8d24e2ea9f3c00a646994a03197570f79e738aa"
+    },
+    {
+      "path": "produkt/Packages/Tests/RecognitionKitTests/RecognitionTests.swift",
+      "worktreeSha256": "9224b066fe070d5ae2690f45566f10cc5c10e857d6fdebf9b16c772cb100b12d",
+      "gitSha256": "9224b066fe070d5ae2690f45566f10cc5c10e857d6fdebf9b16c772cb100b12d"
+    },
+    {
+      "path": "produkt/Packages/Tests/TaskEngineTests/RepairContractTests.swift",
+      "worktreeSha256": "c41e0cafa590fac4304042ae7a7f7afe828188c6ea2a9f7b21d83b8c10ccdefa",
+      "gitSha256": "c41e0cafa590fac4304042ae7a7f7afe828188c6ea2a9f7b21d83b8c10ccdefa"
+    },
+    {
+      "path": "produkt/Packages/Tests/TaskEngineTests/TaskTests.swift",
+      "worktreeSha256": "1d5954022f29412135d610267017da39546cdd8c014f1be61a9a429881e1504a",
+      "gitSha256": "1d5954022f29412135d610267017da39546cdd8c014f1be61a9a429881e1504a"
+    },
+    {
+      "path": "produkt/vertraege/README.md",
+      "worktreeSha256": "e7ed3d3ce635376a02ef19504fe32404d6412263d10d427bc152d141b57d3408",
+      "gitSha256": "e7ed3d3ce635376a02ef19504fe32404d6412263d10d427bc152d141b57d3408"
+    },
+    {
+      "path": "produkt/vertraege/beispiele/spur-korrigierte-fehllesung.json",
+      "worktreeSha256": "ca36c023fd089800708b06ab31036e5308c77f3554a6baf1370769f2d7b40706",
+      "gitSha256": "ca36c023fd089800708b06ab31036e5308c77f3554a6baf1370769f2d7b40706"
+    },
+    {
+      "path": "produkt/vertraege/beispiele/sum15.result.json",
+      "worktreeSha256": "f759164909c6ca70fa1998e65a8bea39cf708248d9f3b250c1baff8efd58e83c",
+      "gitSha256": "f759164909c6ca70fa1998e65a8bea39cf708248d9f3b250c1baff8efd58e83c"
+    },
+    {
+      "path": "produkt/vertraege/beispiele/sum15.ten.json",
+      "worktreeSha256": "04f9788dcb75a4048b41d58f9c8b4d9fb52ab0b582bdcb9cccc6d2849d898d83",
+      "gitSha256": "04f9788dcb75a4048b41d58f9c8b4d9fb52ab0b582bdcb9cccc6d2849d898d83"
+    },
+    {
+      "path": "produkt/vertraege/belegstatus.schema.json",
+      "worktreeSha256": "c0799f7c17ff259fadebb0333ca505e0dd1c403e356f34e59e922b15368363ef",
+      "gitSha256": "c0799f7c17ff259fadebb0333ca505e0dd1c403e356f34e59e922b15368363ef"
+    },
+    {
+      "path": "produkt/vertraege/beweisregel.schema.json",
+      "worktreeSha256": "3049c63d431e25bd08d052d800c7677c2ff283d5dfa88e70134dca7ac8b03eff",
+      "gitSha256": "3049c63d431e25bd08d052d800c7677c2ff283d5dfa88e70134dca7ac8b03eff"
+    },
+    {
+      "path": "produkt/vertraege/ereignis.schema.json",
+      "worktreeSha256": "a245c88be05c50b532874510acbe183622808fdebf8ca41b1f087188d18f7246",
+      "gitSha256": "a245c88be05c50b532874510acbe183622808fdebf8ca41b1f087188d18f7246"
+    }
+  ],
+  "eventSchemaSourceCommit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+  "eventSchemaSourcePath": "produkt/vertraege/v1/ereignis.schema.json",
+  "eventSchemaAdaptationGitLfSha256": "3cbb7f5057ac8ad0cf2359f5cbbfe5b041bf01dbae0e257983aa1bf008f5ea81",
+  "eventSchemaAdaptationAuthoredCrlfSha256": "220e4698daab75486f721c9fba8603a84547209b59fa6daf05732f6db3f464f6"
+}

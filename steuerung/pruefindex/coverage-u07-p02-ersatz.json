@@ -1,0 +1,51 @@
+{
+  "question": "Verspäteter Rücklauf der nicht abgeschlossenen P02-Ersatzprüfung",
+  "round": "COVERAGE-U07-02-REVIEW02",
+  "requestedVersion": "COVERAGE-U07-01-P02",
+  "subjectBindings": [
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/proposal.md",
+      "sha256": "8209ad8c5bac64416dca73e71176882c5f196acbfd5e19f22623af70abf95c5e"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/technical.json",
+      "sha256": "fe5fa763bbe1435ccc64c3983cb5930b013a3ef5fce29cdcff7bc59a03f585c4"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/cases.json",
+      "sha256": "f0d8571974690c5151d16aae271ff42cdfa35061aefc865d1416940be34823e0"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/sources.json",
+      "sha256": "dcd2dff974f97e01bdb2be3ebdedd957ffb4b168dbd120dde014561287882858"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/handoff.json",
+      "sha256": "9b39d1325bd2ca888589a291dc548c67581cb6d5d233d6ca4f8725acce73d84e"
+    }
+  ],
+  "role": "redteam",
+  "result": "REJECT",
+  "resultScope": "Wertbarkeit als Votum, kein fachliches Urteil",
+  "technicalVerdict": "INCOMPLETE",
+  "vote": "NOT_ISSUED",
+  "findings": [
+    "Inhaltlich unvollständig: keine drei Endabgaben; deshalb nach25.C.1 kein Votum.",
+    "Prüfer meldet zusätzlich gelesene ausgeschlossene historische Meinungen; Originaltranskript bleibt erhalten.",
+    "Fehlende Startquittung ist nach25.C.2 nur Formabweichung; kein eigener Ungültigkeitsgrund.",
+    "Kein Neustart gemäss Auftraggeberentscheid; P02-Abschluss und die getrennte Wertung von Review01 bleiben unverändert."
+  ],
+  "rawData": [
+    {
+      "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/late-delivery/transcript.log",
+      "sha256": "7ffd5d7ef53f01df9da5576ff4664f0b53fbef1e3f07fdce9be163ead5b624a1"
+    },
+    {
+      "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review02/late-delivery/completion.json",
+      "sha256": "7bb70b9340fbbdadea84e50abb31c5e3dc5abf8f04dafde3a8d0b92936b08643"
+    }
+  ],
+  "rawArchiveRepository": "mrdevn4ever-sys/chnobel-archiv",
+  "countedAsVote": false,
+  "implementationAuthorized": false
+}

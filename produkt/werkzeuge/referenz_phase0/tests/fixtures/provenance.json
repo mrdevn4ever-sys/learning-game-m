@@ -1,0 +1,12 @@
+{
+  "kind": "RAW_FILE_PROVENANCE",
+  "sources": {
+    "minimalmanifest.md": "62f9a28a839dde1f35e99a370f3680ff42e8047446407c6dbae554619eb05d16",
+    "manifest.json": "75cfb9295c9122ab329f15081be3c1cdad699370f3852459dc5f24753b871101",
+    "cases.json": "eee21ffe8750d1ed320141fcdb890e0bb720f03e203813ce55d7c7480c72e72f",
+    "sources.json": "5bda37e5669fc41b290c9efc1d24cd4e4dece390fc7b04f020e7df9910f5b9eb",
+    "technical-vectors.json": "12b000e19e78ec0a49a243cf7479d30bd44133e7a78c6e889a67fbda91751c39"
+  },
+  "legacyBase": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+  "historicalD08": "PRESERVED_NOT_ADOPTED"
+}

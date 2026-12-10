@@ -1,0 +1,113 @@
+{
+  "question": "Coverage/U07 P02, Abschluss beschränkt auf Minimalbuild Phase0 gemäss MASTERPROMPT25",
+  "round": "COVERAGE-U07-02-REVIEW01",
+  "governingDecision": "docs/adr/0006-verfahrensverschlankung.md",
+  "reviewedVersion": "COVERAGE-U07-01-P02",
+  "subjectBindings": [
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/proposal.md",
+      "sha256": "8209ad8c5bac64416dca73e71176882c5f196acbfd5e19f22623af70abf95c5e"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/technical.json",
+      "sha256": "fe5fa763bbe1435ccc64c3983cb5930b013a3ef5fce29cdcff7bc59a03f585c4"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/cases.json",
+      "sha256": "f0d8571974690c5151d16aae271ff42cdfa35061aefc865d1416940be34823e0"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/sources.json",
+      "sha256": "dcd2dff974f97e01bdb2be3ebdedd957ffb4b168dbd120dde014561287882858"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/v2-coverage-u07-02/author/handoff.json",
+      "sha256": "9b39d1325bd2ca888589a291dc548c67581cb6d5d233d6ca4f8725acce73d84e"
+    }
+  ],
+  "roles": [
+    {
+      "role": "didaktik",
+      "result": "ACCEPT",
+      "eligibleUnder25C": true,
+      "completeness": "C1-C8 und R1-R4 vollständig",
+      "independence": "Quellen/Abgaben erklären ausgeschlossene Peermeinungen; kein verdeckter Sollsatz oder gelesene fremde Voten belegt.",
+      "rawData": [
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/report.md",
+          "sha256": "1bdc9cb06776d8cf1a2983df2ac7fc14bec36bfac6a28d2338354988fe2c8df7"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/decision.json",
+          "sha256": "13dd114b652033800f0eac5d49429bb9de6fd4b3039ff4bf819268164eaa1f23"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/didaktik/sources.json",
+          "sha256": "c8c4ed01fb5cce800da98e35be5be81c13fe84fd5f17f2db9d45d644bf19c799"
+        }
+      ]
+    },
+    {
+      "role": "architekt",
+      "result": "CHANGES_REQUIRED",
+      "eligibleUnder25C": true,
+      "completeness": "C1-C8 und R1-R4 vollständig",
+      "independence": "Quellen/Abgaben erklären ausgeschlossene Peermeinungen; kein verdeckter Sollsatz oder gelesene fremde Voten belegt.",
+      "rawData": [
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/report.md",
+          "sha256": "fb15e98e944e93d4e04cc2d917ac909b8e8a9b4e6a4d53fa3856f934801d2a17"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/decision.json",
+          "sha256": "1f28e396435e3b07ba9cfa14e0295aea2677c9ae0e4f0d23a0ba402947e1f96f"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/architekt/sources.json",
+          "sha256": "94d9d629bae4f02e10d92f0621a7a57fc87c9ab0ad67c89c8e2414cc61791bcf"
+        }
+      ]
+    },
+    {
+      "role": "redteam",
+      "result": "ACCEPT",
+      "eligibleUnder25C": true,
+      "completeness": "C1-C8 und R1-R4 vollständig",
+      "independence": "Quellen/Abgaben erklären ausgeschlossene Peermeinungen; kein verdeckter Sollsatz oder gelesene fremde Voten belegt.",
+      "rawData": [
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/report.md",
+          "sha256": "87fe794580bf604c7b4023f6eb1ecc8b7655f06051c76128b06d6b304d62a562"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/decision.json",
+          "sha256": "ad6d02b0aa6a4c2ac16ca5c78cdb46f07ada38170016ea2ba237866db2e6470b"
+        },
+        {
+          "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/redteam/sources.json",
+          "sha256": "e470c5b59050ceed61cb447d31ce8ee62fe0b069e3c12d9ca33fb430f1e5266b"
+        }
+      ]
+    }
+  ],
+  "result": "CHANGES_REQUIRED",
+  "disposition": "P02_BERATUNG_ABGESCHLOSSEN_FUER_PHASE0; KEINE_GANZTEXTANNAHME",
+  "findings": [
+    "AR-CU07-P02-01 bleibt als Textkonflikt erhalten: negative definitive Antwort benötigt ihren echten Antwortbeleg, keine pauschalen Nullanker.",
+    "Entscheid nach25.E.2: Minimalmanifest trennt Ergebnis- und Materialbelege; direkte14 und15 behalten jeweils Input-/Antwortreferenz und gültigen Guard. Keine Wahl einer widersprüchlichen generischen Kette.",
+    "P02-Ganztext wird nicht implementiert; zusätzliche Coverage-/U07-/Undo-Fälle stehen in phase1-sonderfaelle.md und erhalten Enthaltungstests.",
+    "R2/R3/R4 sind in den vollständigen Reviews als FIXED_IN_TEXT bewertet; das ist kein Produkttest.",
+    "Formabweichungen einschliesslich fehlendem2033-Capture und WITHHELD-Serialisierung ohne angezeigte Peermeinung sind nach25.C.2 kein Ungültigkeitsgrund; Red-Team zählt.",
+    "Didaktik/Red-Team ACCEPT, Architektur CHANGES_REQUIRED; der technische Widerspruch wird nicht durch Mehrheit geheilt.",
+    "P01→ÜberarbeitungP02→zweite Prüfrunde ist beendet; keine P03-Schleife und kein Ersatzneustart.",
+    "deleg_dc80c1fb besitzt beim Live-Abgleich keine laufende Rolle/keine Abgabe; inhaltlich unvollständig, kein zusätzliches Votum."
+  ],
+  "next": "Minimalmanifest Phase0 erstellen, einfrieren, fremd prüfen; nur danach implementationAuthorized=true für25.D.1.",
+  "implementationAuthorized": false,
+  "productExecution": "NOT_RUN",
+  "rawArchiveRepository": "mrdevn4ever-sys/chnobel-archiv",
+  "rawFreeze": {
+    "path": "F:/ChnobelRuntime/reviews/coverage-u07-02-review01/freeze.json",
+    "sha256": "570da0235121e6b3903a97146ec0c044d8b87527d83af30b7ca1243b61290c58"
+  }
+}

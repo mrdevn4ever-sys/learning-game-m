@@ -620,3 +620,59 @@ Diese Punkte sind kein Grund, die Freigabe zu verweigern. Ein **prüfbarer** Pro
 - Stelle Menschen keine Fragen. Unklarheiten löst das Gremium mit der vorsichtigeren Option, dokumentiert als ADR oder Hypothese.
 - Berichte nüchtern: bestanden, gescheitert (mit Ausgabe), blockiert (mit Grund), offen. Melde nie Erfolg ohne Beleg.
 - Planungshistorie und Begründungen stehen in `docs/planung/`. Bei Widersprüchen gilt dieser Masterprompt vor der Historie.
+
+---
+
+## 25. Verfahrensverschlankung
+
+Verbindlich durch ausdrücklichen Auftraggeberentscheid vom 2026-11-28, dokumentiert in ADR 0006. Dieser Nachtrag hat für das Verfahren und den Phase-0-Umfang Vorrang vor entgegenstehenden bisherigen Verfahrensvorgaben. Die Qualitätsgates für das Produkt bleiben unverändert streng. Das bestehende Archiv bleibt unverändert; die laufende P02-Arbeit wird ohne Neustart und ohne Löschung nach diesen Regeln abgeschlossen.
+
+### B. Archivierung
+
+1. Ab sofort kopierst du keine neuen Rohartefakte mehr ins Produktrepository: keine Review-Rohtexte, Journale, Transkripte, Capture-Ketten oder utf-8-lines-Container.
+2. Ins Repository kommt pro Prüfrunde nur noch eine kompakte Indexdatei: Frage oder Gegenstand, geprüfte Fassung mit SHA-256, Rolle, Ergebnis (ACCEPT, CHANGES_REQUIRED, REJECT), Befunde als kurze Liste von höchstens 15 Zeilen, Pfad und SHA-256 der Rohdaten.
+3. Die Rohdaten bleiben unter F:/ChnobelRuntime/. Für die Sicherung lege ein privates Repository «chnobel-archiv» an und pushe die Rohdaten dorthin, nicht ins Produktrepository und nicht in chnobel-pruefung.
+4. Ein Checkpoint-Commit ändert nur die Dateien, die sich inhaltlich geändert haben, und keine reinen Wiederholungen.
+
+### C. Formfehler und Gültigkeit von Voten
+
+1. Ein Votum ist nur ungültig, wenn eines davon zutrifft:
+   - Der Prüfer hat fremde Voten oder Entscheidungen zur selben Frage gelesen.
+   - Er hat verdeckte Sollwerte gelesen.
+   - Er hat eine falsche oder nicht eingefrorene Fassung geprüft.
+   - Die Abgabe ist inhaltlich unvollständig.
+2. Alle anderen Abweichungen machen ein Votum nicht ungültig, zum Beispiel Werkzeug- oder Capture-Fehler, eine falsche Messreihenfolge, überschrittene Ausgabelänge, Zeilenende-Unterschiede oder Zusatzlektüre ohne Bezug zur Frage. Du hältst sie im Index in einer Zeile fest, und das Votum zählt.
+3. Elternprüfungen kontrollieren nur noch, ob die geprüfte Fassung stimmt (SHA-256), ob die Abgabe vollständig ist und ob die Unabhängigkeit gemäss C.1 gewahrt war. Keine weiteren Rekonstruktionen von Rohübergängen.
+
+### D. Umfang von Phase 0
+
+1. Spezifiziert wird nur, was der Minimalbuild von Phase 0 braucht. Kernfälle für 8 + 7:
+   - richtiges Ergebnis
+   - falsches Ergebnis
+   - korrigierte Fehllesung (16 → 15)
+   - freier Zehnerweg
+   - Hinweis vor dem Zug
+   - App-Demo
+   - Undo durch das Kind
+   - Lücke oder unbekannte Beobachtung
+   - Abbruch und Wiederherstellung nach Neustart
+2. Alle übrigen Sonderfälle führst du als offene Punkte in steuerung/phase1-sonderfaelle.md, jeweils mit ID, einem Satz Beschreibung und Quelle. Dazu gehören weitere Detour- und Undo-Kombinationen, U07-Varianten, Coverage-Feinheiten, T05-Restprofil und M-Punkte ohne Bezug zum Minimalbuild. Bearbeitet werden sie in Phase 1.
+3. Für jeden zurückgestellten Sonderfall liefert der Code die vorsichtigste Aussage: «keine Aussage» oder «unbekannt», nie eine positive Behauptung. So bleibt die App ehrlich, auch wenn ein Sonderfall noch nicht spezifiziert ist. Ein Test belegt das für jeden zurückgestellten Fall.
+
+### E. Begrenzung der Beratung
+
+1. Jede Spezifikationsfrage bekommt höchstens eine Prüfrunde, eine Überarbeitung und eine zweite Prüfrunde.
+2. Gibt es danach noch Dissens, gilt die Regel aus Abschnitt 6.2: die vorsichtigere, besser umkehrbare Option. Du dokumentierst das in wenigen Zeilen und berätst nicht weiter. Der Dissens bleibt im Index festgehalten.
+3. P02 (Coverage/U07) läuft ab sofort nach dieser Regel und nur im Umfang von D.1.
+4. Das technische Manifest wird ein «Minimalmanifest Phase 0» im Umfang von D.1. Es wird eingefroren, bekommt ein Fremdreview nach E.1 und E.2 und wird dann freigegeben.
+
+### F. Reihenfolge ab jetzt
+
+1. Live-Abgleich, kurz melden.
+2. ADR 0006 und den Nachtrag im Masterprompt committen.
+3. P02 nach den Punkten D und E abschliessen.
+4. Das Minimalmanifest erstellen, einfrieren, fremd prüfen lassen und freigeben (implementationAuthorized=true nur für den Umfang von D.1).
+5. Parallel dazu, sobald möglich: Run 45494829002 am SHA 5246dbe auswerten, die Ursache reproduzieren, den nativen Build auf dem macOS-Runner grün bekommen.
+6. Die Kernfälle aus D.1 in Swift und im Referenzprüfer umsetzen. Native Tests grün, fremdes Code-Review, Merge nach main über die Gates.
+7. Die fünf Betriebsproben durchführen und den internen TestFlight-Durchstich machen. Fehlen dafür Apple-Voraussetzungen, kommt das in BLOCKER.md, und die übrige Arbeit läuft weiter.
+8. Danach Phase 1, beginnend mit steuerung/phase1-sonderfaelle.md.
