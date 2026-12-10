@@ -34,10 +34,11 @@ LANES = {
     "phase0-ci": (CI_TESTS, "test_phase0_*.py", "candidate", None),
     "historical-ci": (CI_TESTS, "test_*.py", LEGACY_SHA, None),
     "recovery-volume": (CI_TESTS, "test_recovery_volume.py", "candidate", 8),
+    "recovery-context": (CI_TESTS, "test_recovery_runner_context.py", "candidate", 38),
     "recovery-controller": ("produkt/werkzeuge/steuerung/tests", "test_*.py", "candidate", 83),
 }
 PREFLIGHT = ("reference-phase0", "reference-legacy", "swift-static", "phase0-ci", "historical-ci")
-RECOVERY = ("recovery-volume", "recovery-controller")
+RECOVERY = ("recovery-volume", "recovery-context", "recovery-controller")
 
 
 def digest(raw: bytes) -> str:
@@ -146,7 +147,7 @@ def load_registry() -> dict:
         if names != sorted(set(names)):
             raise ValueError("Doppelte/ungeordnete Testdateien")
     # No old or new CI test disappears between the two source populations.
-    partitions = [document["suites"][name]["files"] for name in ("historical-ci", "phase0-ci", "recovery-volume")]
+    partitions = [document["suites"][name]["files"] for name in ("historical-ci", "phase0-ci", "recovery-volume", "recovery-context")]
     paths = [row["path"] for part in partitions for row in part]
     actual = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / CI_TESTS).glob("test_*.py"))
     if sorted(paths) != actual or len(set(paths)) != len(paths):

@@ -49,10 +49,11 @@
         {"path": "produkt/werkzeuge/ci/tests/test_phase0_evidence.py", "sha256": "08c56050a7a3c4abbd1ae7fdae18cbc13d2187cddd24fee06af3b0d650b2bcdd"},
         {"path": "produkt/werkzeuge/ci/tests/test_phase0_parity.py", "sha256": "bb9758f29c113dec167a0aed5c840829025ec518f1361fd48a0b06d04f8505e3"},
         {"path": "produkt/werkzeuge/ci/tests/test_phase0_preflight.py", "sha256": "bbfb934ad2b978ca8dd5aab8902606f7841dc72c6e8cdfa01ec2b6b91c880952"},
+        {"path": "produkt/werkzeuge/ci/tests/test_phase0_recovery_routing.py", "sha256": "4ce5c15bce41164c6d3a90e9b323acfbf268b0863c266cc4ffca242e7ca7959c"},
         {"path": "produkt/werkzeuge/ci/tests/test_phase0_reporter_formats.py", "sha256": "10bb26bc4275fa091cec7496ec70e7d74090518e6e132a8361a3ecc223a54226"}
       ],
-      "expected": 375,
-      "idsSha256": "625e323c0651bf3b80fa949b0ea79ec270226e1715f342c1079e28d37fb04350"
+      "expected": 391,
+      "idsSha256": "56cb8075889d673f71e65d2a6e99cce993cc10256203ad4663c9f0b5afb0705c"
     },
     "historical-ci": {
       "directory": "produkt/werkzeuge/ci/tests",
@@ -76,6 +77,19 @@
       ],
       "expected": 8,
       "idsSha256": "b368ab2f57d27ae15e206d348ffe91755885a417d57998a034dfd2f88ebf61f2"
+    },
+    "recovery-context": {
+      "directory": "produkt/werkzeuge/ci/tests",
+      "pattern": "test_recovery_runner_context.py",
+      "source": "candidate",
+      "files": [
+        {
+          "path": "produkt/werkzeuge/ci/tests/test_recovery_runner_context.py",
+          "sha256": "3f047783fc844345275c727f5b7b89af8789cfede4011b64a079cd2758ffe167"
+        }
+      ],
+      "expected": 38,
+      "idsSha256": "0841afcbbeb34e005e68a0c0c83347190ce391743be9781aaa0e1b743760880e"
     },
     "recovery-controller": {
       "directory": "produkt/werkzeuge/steuerung/tests",
