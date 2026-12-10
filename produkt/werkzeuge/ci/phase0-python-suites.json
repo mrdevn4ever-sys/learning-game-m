@@ -27,18 +27,34 @@
       "idsSha256": "209bed484e53ae7434f5baad0064cc286be01a61b8382caca6e6b267ec7359b4"
     },
     "swift-static": {
-      "directory": "produkt/App/Tools",
-      "pattern": "test_*.py",
-      "source": "candidate",
-      "files": [
-        {"path": "produkt/App/Tools/test_build_architectures.py", "sha256": "133cf16ce923fc33d4a354420e406dc062cfe55126e53c3d02583b83435c01ec"},
-        {"path": "produkt/App/Tools/test_phase0_static.py", "sha256": "042cc04920ec0792a638169d9213a2227f10019c006f7d5fe12812ccf0086320"},
-        {"path": "produkt/App/Tools/test_repair_static.py", "sha256": "67376d5e804dce5394b48d65afec28d806bf17971b8b73ae8a2bace8e423b439"},
-        {"path": "produkt/App/Tools/test_static.py", "sha256": "b699b851e63bcae5e969dc1cb73342fbfe17253c016d1ddcdab3e32c74649920"}
-      ],
-      "expected": 68,
-      "idsSha256": "782ec80b134ab248d899dd5b96154ccd946076a60f19b02ec5c882c51a4f1988"
+  "directory": "produkt/App/Tools",
+  "pattern": "test_*.py",
+  "source": "candidate",
+  "expected": 102,
+  "idsSha256": "c2f7579f1cbf2f67b0687e41bf252010a2c54eb3ce095bf187593f7eb16e0113",
+  "files": [
+    {
+      "path": "produkt/App/Tools/test_build_architectures.py",
+      "sha256": "133cf16ce923fc33d4a354420e406dc062cfe55126e53c3d02583b83435c01ec"
     },
+    {
+      "path": "produkt/App/Tools/test_phase0_legacy_locations.py",
+      "sha256": "8247f868d1be23a1fa4aaf523d6e308f100dcf1ba2a68c0e37ce73a6d7dbc418"
+    },
+    {
+      "path": "produkt/App/Tools/test_phase0_static.py",
+      "sha256": "042cc04920ec0792a638169d9213a2227f10019c006f7d5fe12812ccf0086320"
+    },
+    {
+      "path": "produkt/App/Tools/test_repair_static.py",
+      "sha256": "67376d5e804dce5394b48d65afec28d806bf17971b8b73ae8a2bace8e423b439"
+    },
+    {
+      "path": "produkt/App/Tools/test_static.py",
+      "sha256": "b699b851e63bcae5e969dc1cb73342fbfe17253c016d1ddcdab3e32c74649920"
+    }
+  ]
+},
     "phase0-ci": {
       "directory": "produkt/werkzeuge/ci/tests",
       "pattern": "test_phase0_*.py",

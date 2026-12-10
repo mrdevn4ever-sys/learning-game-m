@@ -6,13 +6,98 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import stat
 import subprocess
 
 from generate_project import APP, project
-from verify_static import ROOT, PACKAGES, require, check_project, syntax_checks
+from verify_static import ROOT, PACKAGES, AuditError, require, check_project, syntax_checks
 
 FIXTURES = PACKAGES / "Tests/EvidenceKitTests/Phase0Fixtures"
 BINDINGS = Path(__file__).with_name("phase0-source-bindings.json")
+
+# Vollstaendige feste Erhaltungsorte der Originale, keine Such-/Fallbackliste.
+# Die sieben Vertragsoriginale sind NICHT die heutigen Root-/Indexdateien.
+# Ihre unveraenderten Originaldigests stehen weiterhin nur in BINDINGS.
+LEGACY_SOURCE_REVISION = "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b"
+LEGACY_LOCATIONS = (
+    ("produkt/App/ChnobelTests/NotebookStoreTests.swift", "produkt/App/ChnobelTests/NotebookStoreTests.swift"),
+    ("produkt/App/ChnobelTests/RepairSessionTests.swift", "produkt/App/ChnobelTests/RepairSessionTests.swift"),
+    ("produkt/App/ChnobelUITests/NotebookUITests.swift", "produkt/App/ChnobelUITests/NotebookUITests.swift"),
+    ("produkt/App/ChnobelUITests/RepairNotebookUITests.swift", "produkt/App/ChnobelUITests/RepairNotebookUITests.swift"),
+    ("produkt/App/Tools/test_repair_static.py", "produkt/App/Tools/test_repair_static.py"),
+    ("produkt/App/Tools/test_static.py", "produkt/App/Tools/test_static.py"),
+    ("produkt/Packages/Tests/CoreDomainTests/TruthTests.swift", "produkt/Packages/Tests/CoreDomainTests/TruthTests.swift"),
+    ("produkt/Packages/Tests/EvidenceKitTests/EvidenceTests.swift", "produkt/Packages/Tests/EvidenceKitTests/EvidenceTests.swift"),
+    ("produkt/Packages/Tests/InputKitTests/InputTests.swift", "produkt/Packages/Tests/InputKitTests/InputTests.swift"),
+    ("produkt/Packages/Tests/LearningEngineTests/ActorAnchorTests.swift", "produkt/Packages/Tests/LearningEngineTests/ActorAnchorTests.swift"),
+    ("produkt/Packages/Tests/LearningEngineTests/AnswerCurrencyTests.swift", "produkt/Packages/Tests/LearningEngineTests/AnswerCurrencyTests.swift"),
+    ("produkt/Packages/Tests/LearningEngineTests/LearningTests.swift", "produkt/Packages/Tests/LearningEngineTests/LearningTests.swift"),
+    ("produkt/Packages/Tests/ObservationLogTests/LedgerTests.swift", "produkt/Packages/Tests/ObservationLogTests/LedgerTests.swift"),
+    ("produkt/Packages/Tests/RecognitionKitTests/RecognitionTests.swift", "produkt/Packages/Tests/RecognitionKitTests/RecognitionTests.swift"),
+    ("produkt/Packages/Tests/TaskEngineTests/RepairContractTests.swift", "produkt/Packages/Tests/TaskEngineTests/RepairContractTests.swift"),
+    ("produkt/Packages/Tests/TaskEngineTests/TaskTests.swift", "produkt/Packages/Tests/TaskEngineTests/TaskTests.swift"),
+    ("produkt/vertraege/README.md", "produkt/vertraege/v0/README.original.md"),
+    ("produkt/vertraege/beispiele/spur-korrigierte-fehllesung.json", "produkt/vertraege/v0/beispiele/spur-korrigierte-fehllesung.json"),
+    ("produkt/vertraege/beispiele/sum15.result.json", "produkt/vertraege/v0/beispiele/sum15.result.json"),
+    ("produkt/vertraege/beispiele/sum15.ten.json", "produkt/vertraege/v0/beispiele/sum15.ten.json"),
+    ("produkt/vertraege/belegstatus.schema.json", "produkt/vertraege/v0/belegstatus.schema.json"),
+    ("produkt/vertraege/beweisregel.schema.json", "produkt/vertraege/v0/beweisregel.schema.json"),
+    ("produkt/vertraege/ereignis.schema.json", "produkt/vertraege/v0/ereignis.schema.json"),
+)
+
+
+def legacy_raw_bytes(root, relative):
+    """Nur regulaere Dateien ohne Umleitung in irgendeiner Pfadkomponente."""
+    path = Path(root).absolute() / relative
+    try:
+        for component in reversed((path, *path.parents)):
+            info = component.lstat()
+            require(not stat.S_ISLNK(info.st_mode) and
+                    not getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                    "Umgeleiteter Originalort: " + str(component))
+            require(stat.S_ISREG(info.st_mode) if component == path else stat.S_ISDIR(info.st_mode),
+                    "Kein regulaerer Originalort: " + str(component))
+        require(info.st_nlink == 1, "Mehrfach verlinkter Originalort: " + relative)
+        require(path.resolve(strict=True) == path, "Aufgeloester Originalort weicht ab: " + relative)
+        return path.read_bytes()
+    except OSError as error:
+        raise AuditError("Originalort nicht lesbar: " + relative) from error
+
+
+def check_legacy_locations(bindings, root=ROOT, locations=LEGACY_LOCATIONS):
+    """Prueft alle Originalpins an festen Orten, nicht die heutigen Rootfassungen."""
+    require(bindings.get("base") == LEGACY_SOURCE_REVISION, "Falsche historische Quellrevision")
+    require(isinstance(locations, (tuple, list)) and len(locations) == 23,
+            "Unvollstaendige historische Ortszuordnung")
+    require(all(isinstance(row, (tuple, list)) and len(row) == 2 and
+                all(isinstance(value, str) for value in row) for row in locations),
+            "Ungueltige historische Ortszuordnung")
+    pairs = tuple(tuple(row) for row in locations)
+    require(len({row[0] for row in pairs}) == 23 and len({row[1] for row in pairs}) == 23,
+            "Doppelte historische Ortszuordnung")
+    require(set(pairs) == set(LEGACY_LOCATIONS), "Fremde historische Ortszuordnung")
+    items = bindings.get("legacyFiles")
+    require(isinstance(items, list) and len(items) == 23, "Unvollstaendige Originalbindungen")
+    require(all(isinstance(item, dict) and set(item) == {"path", "worktreeSha256", "gitSha256"}
+                and all(isinstance(value, str) for value in item.values()) for item in items),
+            "Ungueltige Originalbindung")
+    require(len({item["path"] for item in items}) == 23 and
+            {item["path"] for item in items} == {row[0] for row in LEGACY_LOCATIONS},
+            "Fehlende, fremde oder doppelte Originalpfade")
+    locations_by_path = dict(pairs)
+    rows = []
+    for item in items:
+        original = item["path"]
+        checked = locations_by_path[original]
+        expected = item["worktreeSha256"]
+        require(re.fullmatch(r"[0-9a-f]{64}", expected) is not None and
+                item["gitSha256"] == expected, "Abweichende historische Originaldigests: " + original)
+        actual = digest(legacy_raw_bytes(root, checked))
+        require(actual == expected, "Altregression geaendert: " + original + " -> " + checked)
+        rows.append({"originalPath": original, "checkedPath": checked,
+                     "sourceRevision": LEGACY_SOURCE_REVISION,
+                     "originalSha256": expected, "checkedRawSha256": actual})
+    return rows
 
 
 def digest(data):
@@ -159,8 +244,7 @@ def audit():
         require(digest((FIXTURES / name).read_bytes()) == expected, "Geaenderte Normbytes: " + name)
     for name in ("cases.json", "manifest.json"):
         require((APP / "ChnobelTests/Phase0Fixtures" / name).read_bytes() == (FIXTURES / name).read_bytes(), "Fremde Restorefixture")
-    for item in bindings["legacyFiles"]:
-        require(digest((ROOT / item["path"]).read_bytes()) == item["worktreeSha256"], "Altregression geaendert: " + item["path"])
+    legacy = check_legacy_locations(bindings)
     schema = PACKAGES / "Sources/EvidenceKit/Phase0EventSchema.swift"
     schema_raw_digest = digest(schema.read_bytes())
     # Zwei explizit gebundene Rohdarstellungen der NEU generierten Swift-Datei:
@@ -181,7 +265,8 @@ def audit():
     dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
     return {"status": "PASS_STATIC_ONLY", "sourceCommit": head, "dirty": bool(dirty),
             "sourceDigests": {p: digest((ROOT / p).read_bytes()) for p in texts},
-            "legacyByteEqual": len(bindings["legacyFiles"]), "normativeByteEqual": len(bindings["normativeRawSha256"]),
+            "legacyByteEqual": len(legacy), "legacyLocations": legacy,
+            "normativeByteEqual": len(bindings["normativeRawSha256"]),
             "grammarOnlyFiles": parsed, "openStepReadback": "PASS", "native": "NOT_RUN",
             "eventSchemaCheckoutRawSha256": schema_raw_digest,
             "eventSchemaGitLfSha256": bindings["eventSchemaAdaptationGitLfSha256"],

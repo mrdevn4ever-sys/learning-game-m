@@ -30,7 +30,7 @@ CI_TESTS = "produkt/werkzeuge/ci/tests"
 LANES = {
     "reference-phase0": ("produkt/werkzeuge/referenz_phase0/tests", "test_*.py", "candidate", 424),
     "reference-legacy": ("produkt/werkzeuge/referenz/tests", "test_*.py", "candidate", 232),
-    "swift-static": ("produkt/App/Tools", "test_*.py", "candidate", 68),
+    "swift-static": ("produkt/App/Tools", "test_*.py", "candidate", 102),
     "phase0-ci": (CI_TESTS, "test_phase0_*.py", "candidate", None),
     "historical-ci": (CI_TESTS, "test_*.py", LEGACY_SHA, None),
     "recovery-volume": (CI_TESTS, "test_recovery_volume.py", "candidate", 8),
