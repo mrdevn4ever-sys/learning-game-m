@@ -1,0 +1,560 @@
+{
+  "baselineCommit": "5d2d945488efd7c283a8bda6da0b20c6b4d241ab",
+  "documentVersion": "phase0-minimal-03",
+  "exclusions": [
+    "Keine verdeckten Sollwerte, chnobel-pruefung, anderen Runtimeprojekte oder aktuellen fremden Reviews.",
+    "Keine rekursive Lektüre historischer Voten/Dispatchanweisungen.",
+    "Kein Produkt-/Swift-/CI-/Releaseauftrag aus historischen Quelltexten."
+  ],
+  "implementationAuthorized": false,
+  "namespace": "chnobel.phase0.minimal",
+  "normativeReading": [
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 58150,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "b3a96057996fa5a30d208f92f5618b08d329b623",
+      "path": "MASTERPROMPT.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "2309a56d33fbaaef53c6aff5889cb34be6e818070547136fa1029c496dd6e510"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2406,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "284a6240678741d7ab853bd548ff81a62276ec74",
+      "path": "docs/adr/0006-verfahrensverschlankung.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "fe957915658cc10b3faa5d3b331db61371c5567c4a61921cd6d224a0b7524610"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 3173,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "a6d98ef261f8b288d6960ea9eb0b398219601994",
+      "path": "docs/adr/0002-entwicklungsgrenze-und-identitaeten.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "996910828f45c70f6788d1b68c293a26e0aeb855288daf56047d2749d4afcd7d"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 17201,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "b258d20bf8c2bf67935951bd8f247941318ba2f2",
+      "path": "docs/adr/0003-aktionsbelege-und-prospektive-vertragsrevision.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "24cfb89e3b00963723072b91452aa44d5d059fbac2eaf087d562919bae5b0b0d"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 15803,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "1fa3610d796ce6766874c4a493484f2f3637aecd",
+      "path": "docs/adr/0004-zusammengesetzter-kindbeleg-entwurf.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "08045a0f487bdc8066af5b25251e471b88fb40ca9a4146705f07d2fb5927aac1"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 18950,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "42ad30fdde78d4dfe91e505026030814c09e764e",
+      "path": "docs/adr/0005-guard-und-kontextpolicy.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "79f918e07ccf290045f80181d0ebfce47583c28170d1f7247c6fd62c18ce600d"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 4231,
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "7cf5a58259b76a2b61de79374dab9360d2c4c20e",
+      "path": "steuerung/phase1-sonderfaelle.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "5a4ab30415918dd38c5dbe51e19f4196990760615f235ce6d04a0461e11fb18e"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 25500,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "d7a2ef1ad30c2de3a04a2f5615bd6f62df6c61d8",
+      "path": "produkt/vertraege/v1/ereignis.schema.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "1bb629edc3c0d126c81844eaca2178ab5f07de7b9e4b4536cd3cd669ee9c422c"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 6233,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "661debd36183201265c49b8665bdd6a7ac3089a6",
+      "path": "produkt/werkzeuge/referenz/contracts.py",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "05577aa6f2bee6856d467458c533813139e35797522263022df6dbcd102be169"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 18978,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "23a2bb51aa6906af9a284ab5a4d047f4f1bbabb3",
+      "path": "produkt/werkzeuge/referenz/engine.py",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "f4aa7312c98b6daa47fe54c32d0354964311edcdf9f5a4d49e5e220a3a502656"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 19144,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "e83b13e292cf2d3935e8d81abae755c202e64326",
+      "path": "produkt/werkzeuge/referenz/README.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "33c7c007ca097124e7ae9e627f548f0bf03956b2a605eeef72f07a0d49a7b1b4"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 1454,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "e55cded87a06da2e30ed30c1dd1868e64b4fb5d0",
+      "path": "produkt/werkzeuge/referenz/__main__.py",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "21acddfa8484cbc644ca9d66f3667f29941b11be696d4bf99b1933dc95c319d8"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2316,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "b9aa4e4508ed462062434de959af838bfb2fa6c6",
+      "path": "produkt/vertraege/v1/regeln/sum15.result.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "72440d5ee4fc47401bb648a80dbf47657f65f02446badaaaa00f98e50f59dbab"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2434,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "51cc4e891733d4b443a11d3ffbf33998bf25b728",
+      "path": "produkt/vertraege/v1/regeln/sum15.ten.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "e0b7c8b0c7238e77b2f68141e3c481da06ed421b9e48668096fb53e3b8e640cb"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2423,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "6c7ac6269ac8bdc9cfaaaedff37ec84f152a41c6",
+      "path": "produkt/vertraege/v1/regeln/sum15.guided.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "db1883a60b2a5b34744ccb8da1391819992acc9a75d034b7e489d32f8cab2557"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2369,
+      "commit": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "gitBlob": "185db3f1b5fbcde0b0c65e143da135ee0f1e1789",
+      "path": "produkt/vertraege/v1/regeln/sum15.path.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "73d1bcbd5fc47c38bb5bb55b03388413d076466d253d5aaffaf33038bcf85379"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 2006,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "edd6817ada5feb586ba47f277e3d51006b3c54bb",
+      "path": "produkt/Packages/Sources/CoreDomain/Domain.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "a75322712309cee90697c8c041249fcaaf4de416963a355dce906cb48075e4be"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 5155,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "48ddff368f10d4a59b18201bca8f464c097be2a9",
+      "path": "produkt/Packages/Sources/ObservationLog/Event.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "69bd0420a084b9b45361cb4dee5f38b19a0c3ac712969c2aba8f207793d55943"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 1840,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "9903f6189283f92dc3ffc75a7aac8c9c785191e8",
+      "path": "produkt/Packages/Sources/ObservationLog/EventLedger.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "c8648593c8348186a31467452dd3229322bb2bf65cff4b79ad0cfe041523af88"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 15529,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "3fba6e4909a63425b92c5e8ab4f5f7146278ac7b",
+      "path": "produkt/Packages/Sources/TaskEngine/TaskEngine.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "eaa79b9d3e68a8be25ed1fc8a82c00d44a760902ffc1b31bc13bfaf6def3806c"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 3672,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "e99d2eaa0891f553cf11cec6a63516fc59a32be7",
+      "path": "produkt/Packages/Sources/LearningEngine/LearningEngine.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "a090e9bce2881c4354e8fd778e0fa75cc703bc762bb58a36c8f8f1ebe108c64d"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 4508,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "b1e2bd1d66c83d17e7ce3becce84d58f567146af",
+      "path": "produkt/App/Chnobel/Persistence/NotebookStore.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "d6e900535bc7f42115eb4d8fa1c3bfb623981d1738ce78f15fc0e4f8cce57266"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 3643,
+      "commit": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "gitBlob": "6b5929b487e4f132954e5f9d68069686cdcbbb17",
+      "path": "produkt/App/Chnobel/NotebookSession.swift",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "fa42e3d009139d8fbe14559e4c97af4476d33daa9784d5a2085f657b3ab69287"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 3299,
+      "commit": "5246dbeb8e495563d0c04edd17fb24a8cc61ccf9",
+      "gitBlob": "da0581f535c655164410ec071bfbda4275ac47f7",
+      "path": ".github/workflows/development.yml",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "21351b1b1efce6ff8c247af90bf84e6de36d465fc33be5651f754ed34b058c44"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 216,
+      "commit": "5246dbeb8e495563d0c04edd17fb24a8cc61ccf9",
+      "gitBlob": "fb41ec5986e2fce34dd9bbb42bcd5fdb88d54c63",
+      "path": "produkt/werkzeuge/ci/native.sh",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "16465f6014211ad4021ead6d96052c5e256db9f99007832586e3f48038c14542"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 3734,
+      "commit": "5246dbeb8e495563d0c04edd17fb24a8cc61ccf9",
+      "gitBlob": "2503c0d599c0683c3b785a224457208908bea04d",
+      "path": "produkt/werkzeuge/ci/README.md",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "17baf5ed57825d82401fb96bd48f4e70643758f8d36963ff8b3c4e4f375f19ca"
+    },
+    {
+      "bindingKind": "GIT_RAW_BLOB",
+      "bytes": 7293,
+      "commit": "5246dbeb8e495563d0c04edd17fb24a8cc61ccf9",
+      "gitBlob": "beec80fe7f78044018dfd6ec57924cf30c2eec78",
+      "path": "produkt/werkzeuge/ci/native-contract.json",
+      "readerMode": "READ_ALLOWED",
+      "scope": "MASTERPROMPT25 hat Vorrang; nur neun Kernfälle. Historischer Quellcode ist Wiederverwendungsbasis, kein ausgeführter Beleg.",
+      "sha256": "74f1c111057f73582df97a7b4e0ba8487c104aa03c93ea3d98c59683a20c0bdf"
+    }
+  ],
+  "ownerDecisionDate": "2026-11-29",
+  "parentContext": {
+    "baseCommit": "5d2d945488efd7c283a8bda6da0b20c6b4d241ab",
+    "statusReadLines": [
+      1,
+      5
+    ],
+    "mutablePaths": [
+      "steuerung/STATUS.md",
+      "steuerung/BLOCKER.md",
+      "steuerung/WIEDERAUFNAHME.md",
+      "docs/adr/0008-technische-schliessung-minimalmanifest.md"
+    ],
+    "scope": "Nur neutraler Auftrags-/Fortschrittskontext; keine aktuellen Stimmen."
+  },
+  "proceduralBaseline": [
+    {
+      "path": "F:/Projects/Chnobel/AGENTS.md",
+      "sha256": "8c3232c0c29a9ebd6d9f358bf3f404f0c9f00cc655fbb133e7f297d1fe17a9d0",
+      "bytes": 474,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "F:/Projects/Chnobel/CLAUDE.md",
+      "sha256": "e5da5a1c0a23988ba89a6ba3833562fb0389d65d70c091b27ee45ee09e822a15",
+      "bytes": 478,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "C:/Users/user/AppData/Local/hermes/skills/chnobel-autonomy/SKILL.md",
+      "sha256": "0b41b0cffcb12ba8e94a4778d464a8acacd1351dec0c206db8f0e8bde06e3bf4",
+      "bytes": 17337,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "C:/Users/user/AppData/Local/hermes/skills/github/github-code-review/SKILL.md",
+      "sha256": "87c499f300704af9588ebc28cd95c5ddbd8cc472d84fcc09a6561a103b89a7ed",
+      "bytes": 20523,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "C:/Users/user/AppData/Local/hermes/skills/github/github-pr-workflow/SKILL.md",
+      "sha256": "97d2ea8a9f440d29c58050ae9b8ec17b2b0ea33e577eedb4be223d9e0abcf019",
+      "bytes": 29397,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "C:/Users/user/AppData/Local/hermes/skills/github/github-pr-workflow/references/review-document-checkpoints.md",
+      "sha256": "378d1b2a5efcc0b6280b753bc15b9a6910057b002725b828208f947b08b0ee3e",
+      "bytes": 20622,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    },
+    {
+      "path": "C:/Users/user/AppData/Local/hermes/skills/software-development/three-valued-reference-contracts/SKILL.md",
+      "sha256": "cd80f93e9b43248fa1620de4f3633ed824b85829d03ca1abde8e8e468a3a7e9e",
+      "bytes": 9692,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "PROCEDURAL_ONLY"
+    }
+  ],
+  "provenanceOnly": [
+    {
+      "bytes": 5736,
+      "category": "HISTORICAL_PROVENANCE",
+      "commit": "a262b29a6e394f69d4384df83e436f01dfe4c292",
+      "gitBlob": "951369c7b4e02b5983ea74db044f20f46eb48873",
+      "path": "steuerung/pruefindex/coverage-u07-p02.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "b707a6e72c9a2ddb63d9580586f70e8dff055e36885377138d13cd8017e9240c"
+    },
+    {
+      "bytes": 9041,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/freeze.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "29cb0d91cd0d6b8fa36e92e3c36e87ba355228ff2ffbaed2c5773f9e159efb5d"
+    },
+    {
+      "bytes": 6673,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/verification/phase0-minimal-01-parent/returns-complete.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "fe9f7e22b70d62639ac695de6b7504fc27d9fd34b43790d61ce16384338cb97b"
+    },
+    {
+      "bytes": 9790,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/brief.md",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "7172629ca156e20bca22b459e299537ead4644c66ed892834e685ba6a58eb221"
+    },
+    {
+      "bytes": 38031,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/minimalmanifest.md",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "7dc275cebe89b675c0715a74aefa2fdd49a2d404ff1dd63cb899bfee858ed897"
+    },
+    {
+      "bytes": 806111,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/cases.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "7aea0c3f940caaed2d8e55a033c3d6d2f0b09f7ffff7729a0dfa4b2ad8b7b5f5"
+    },
+    {
+      "bytes": 49210,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/manifest.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "55dfe64eb843ddbfae5ae51831c3e6ae73f848b06c747e53fd7735b9060344e2"
+    },
+    {
+      "bytes": 11331,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-01/author/sources.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "d64c236e95b63eb5139f5b331660dc8c63e6fc741e52295d652050e5a9dbc5b8"
+    },
+    {
+      "bytes": 20878,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/architekt/report.md",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "62cca6a191293d9d2ade480f0941e5c2f056165154a30a919ac8aa2c57ae8764"
+    },
+    {
+      "bytes": 52604,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/architekt/decision.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "c39b6e01bec250511e20bb8bcf483ff6e84e567426d36fcfba8ddad6bb972c90"
+    },
+    {
+      "bytes": 37852,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/didaktik/report.md",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "67b8d968233cfe2b4a2ec95533fe7de2ac103f488849b7f1abe900d0ce45a204"
+    },
+    {
+      "bytes": 88011,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/didaktik/decision.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "b1fd9ddd473858e15445e0d4f48e2a01f2c3778c21432c0dc0aceb8a63f3f923"
+    },
+    {
+      "bytes": 35163,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/report.md",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "2e9bf1e46e5900d3669b924e7bfb115c2268f73424017224617fdea4594b0c15"
+    },
+    {
+      "bytes": 53072,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/reviews/phase0-minimal-01-review01/redteam/decision.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "8c9ef06f1e59af5febc668cd1cf15f874697c572ea245e73bf7b411c0810259c"
+    },
+    {
+      "bytes": 12579,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/input-bindings.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "ed9f9f1a7607e0319f9689905167458f82b7aff147c4fd5e92b923cca19f6fb3"
+    },
+    {
+      "bytes": 404606,
+      "category": "REVISION_PROVENANCE",
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/changes.json",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "sha256": "2c0b383e50726498cd320e24ce6859dc1377e9ed313960f52d245e2e6850381e"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/minimalmanifest.md",
+      "sha256": "23c5df62eff9eecce644ebdcb28ff2ed0f27ca3943530e71fb2cf31a537f0dc9",
+      "bytes": 53021,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "category": "UNCHANGED_PHASE0_02"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/cases.json",
+      "sha256": "66a260deaa9e51d605790cdd02a6a340f16ec89d62f7458300895b70a54cfe01",
+      "bytes": 999776,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "category": "UNCHANGED_PHASE0_02"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/manifest.json",
+      "sha256": "73d598dc17bd1fa9f9b8a5f7cde355bc1cec0de7c1e0b41c3b19f8634369f849",
+      "bytes": 153598,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "category": "UNCHANGED_PHASE0_02"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-02/author/sources.json",
+      "sha256": "a205b34e3fe64711112aa64903e59e619b97e0695c418751056fc72c4013934e",
+      "bytes": 21375,
+      "kind": "RAW_FILE_PROVENANCE",
+      "readerMode": "HASH_ONLY_NO_CONTENT",
+      "category": "UNCHANGED_PHASE0_02"
+    }
+  ],
+  "readingPolicy": "Normdateien: minimalmanifest.md, cases.json, manifest.json, sources.json, technical-vectors.json. Autoritätsvorrang: currentAuthority und MASTERPROMPT25/ADR0006/0007; alte Gitobjekte bleiben unverändert. provenanceOnly ist historische Rohbindung, keine Meinungslektüre; changes/CHECKS/delivery sind keine Normvoten. Keine aktuellen fremden Reviews lesen.",
+  "releaseAuthorized": false,
+  "repository": "F:/Projects/Chnobel",
+  "reviewDate": "2026-11-29",
+  "schemaVersion": "p0-1.2.0",
+  "status": "PROPOSED",
+  "mergeAuthorized": false,
+  "currentAuthority": [
+    {
+      "path": "F:/Projects/Chnobel/MASTERPROMPT.md",
+      "sha256": "7efc42d1dc4f05f40944ecba3506c9be65f9a4007a60775777391271e40fc60e",
+      "bytes": 58828,
+      "kind": "RAW_FILE_PROVENANCE"
+    },
+    {
+      "path": "F:/ChnobelRuntime/specification/phase0-minimal-03/owner-request.md",
+      "sha256": "319e0a5624d8f7209bde64cf65a2001b64e25f79e6c606b5804f57681d669b17",
+      "bytes": 3559,
+      "kind": "RAW_FILE_PROVENANCE"
+    },
+    {
+      "path": "F:/Projects/Chnobel/docs/adr/0007-minimalmanifest-abschluss.md",
+      "sha256": "1f72f600c89132a91919bbb7d803557b58ff7108ceaa5816b5dfd14d755af8c5",
+      "bytes": 4570,
+      "kind": "RAW_FILE_PROVENANCE"
+    }
+  ],
+  "standards": [
+    {
+      "id": "RFC8785",
+      "text": {
+        "path": "F:/ChnobelRuntime/specification/phase0-minimal-03/sources/rfc8785.txt",
+        "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+        "bytes": 41879,
+        "kind": "RAW_FILE_PROVENANCE"
+      },
+      "retrieval": {
+        "path": "F:/ChnobelRuntime/specification/phase0-minimal-03/sources/rfc8785-retrieval.json",
+        "sha256": "31968a320a55d0605da099aeb816ced9e770f739ac3de13c9ff0ad6b0aee3885",
+        "bytes": 285,
+        "kind": "RAW_FILE_PROVENANCE"
+      },
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.txt",
+      "scope": "§3.1–3.2, Appendix B; vollständige JCS-Norm"
+    },
+    {
+      "id": "RFC6901",
+      "text": {
+        "path": "F:/ChnobelRuntime/specification/phase0-minimal-03/sources/rfc6901.txt",
+        "sha256": "12f9f4fc13d686aa4fbe7d144d70166cd3fcd4ab89174c2b13bda8f4b55e49da",
+        "bytes": 13037,
+        "kind": "RAW_FILE_PROVENANCE"
+      },
+      "retrieval": {
+        "path": "F:/ChnobelRuntime/specification/phase0-minimal-03/sources/rfc6901-retrieval.json",
+        "sha256": "ef24835ba9a2b95a1fede00767b8cd797467a42105cc37a3dfb66eea90716382",
+        "bytes": 285,
+        "kind": "RAW_FILE_PROVENANCE"
+      },
+      "url": "https://www.rfc-editor.org/rfc/rfc6901.txt",
+      "scope": "§§3–5/7; JSON-String-Pointer, keine URI-Fragmente"
+    }
+  ]
+}

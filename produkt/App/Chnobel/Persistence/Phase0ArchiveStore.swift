@@ -1,0 +1,123 @@
+import EvidenceKit
+import Foundation
+import Security
+import SwiftData
+
+@Model
+final class Phase0Archive {
+    @Attribute(.unique) var id: String
+    var revision: Int
+    var payload: Data
+    init(id: String, revision: Int, payload: Data) { self.id=id; self.revision=revision; self.payload=payload }
+}
+
+@MainActor
+protocol Phase0CheckpointStorage {
+    func read() throws -> Data?
+    func publish(_ data: Data) throws
+}
+
+/// Separater geschützter Vertrauensanker; nie aus einem ungeprüften Snapshot
+/// oder einer neben ihm abgelegten Hashdatei rekonstruiert.
+@MainActor
+final class Phase0KeychainCheckpoint: Phase0CheckpointStorage {
+    private let account: String
+    init(account: String) { self.account=account }
+    private var query: [String:Any] { [kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:"ch.chnobel.phase0.checkpoint",kSecAttrAccount as String:account] }
+    func read() throws -> Data? {
+        var q=query; q[kSecReturnData as String]=true; q[kSecMatchLimit as String]=kSecMatchLimitOne
+        var value:CFTypeRef?
+        let status=SecItemCopyMatching(q as CFDictionary,&value)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data=value as? Data else { throw Phase0ArchiveError.checkpointUnavailable }
+        return data
+    }
+    func publish(_ data: Data) throws {
+        let change=[kSecValueData as String:data]
+        var status=SecItemUpdate(query as CFDictionary,change as CFDictionary)
+        if status == errSecItemNotFound {
+            var q=query; q[kSecValueData as String]=data
+            q[kSecAttrAccessible as String]=kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+            q[kSecAttrSynchronizable as String]=false
+            status=SecItemAdd(q as CFDictionary,nil)
+        }
+        guard status == errSecSuccess else { throw Phase0ArchiveError.checkpointUnavailable }
+    }
+}
+
+enum Phase0ArchiveError: Error { case checkpointUnavailable, ambiguous, foreignCheckpoint, unboundArchive }
+
+@MainActor
+final class Phase0ArchiveStore {
+    let container:ModelContainer
+    let context:ModelContext
+    private let checkpoints:any Phase0CheckpointStorage
+    private let candidate:Phase0JSON
+    private let beforeSave:(@MainActor () throws -> Void)?
+    init(url: URL, candidate: Phase0JSON, checkpoints: any Phase0CheckpointStorage,
+         beforeSave: (@MainActor () throws -> Void)? = nil) throws {
+        self.candidate=candidate; self.checkpoints=checkpoints; self.beforeSave=beforeSave
+        var directory=url.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        var flags=URLResourceValues(); flags.isExcludedFromBackup=true; try directory.setResourceValues(flags)
+        let schema=Schema([Phase0Archive.self])
+        let configuration=ModelConfiguration("ChnobelPhase0",schema:schema,url:url,cloudKitDatabase:.none)
+        container=try ModelContainer(for:schema,configurations:[configuration])
+        context=ModelContext(container); context.autosaveEnabled=false
+    }
+    struct Loaded {
+        let snapshot:Phase0Snapshot
+        let revision:Int
+        let uncertainNewerCommit:Bool
+    }
+    func load() throws -> Loaded? {
+        let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
+        guard rows.allSatisfy({ $0.revision > 0 }), Set(rows.map(\.revision)).count == rows.count else { throw Phase0ArchiveError.ambiguous }
+        guard let raw=try checkpoints.read() else {
+            guard rows.isEmpty else { throw Phase0ArchiveError.unboundArchive }
+            return nil
+        }
+        let checkpoint=try Phase0JCS.parse(raw)
+        let matches=rows.filter { $0.id == checkpoint["archiveId"].text }
+        guard matches.count == 1, let row=matches.first, row.revision == checkpoint["revision"].integer else { throw Phase0ArchiveError.ambiguous }
+        let binding=checkpoint["binding"]
+        guard binding["candidate"] == candidate else { throw Phase0ArchiveError.foreignCheckpoint }
+        let snapshot=try Phase0Store.restore(data:row.payload,binding:.init(value:binding))
+        let opening=try opening(snapshot.request.value)
+        guard opening["streamId"] == checkpoint["streamId"], opening["payload"]["profileId"] == checkpoint["profileId"] else { throw Phase0ArchiveError.foreignCheckpoint }
+        return .init(snapshot:snapshot,revision:row.revision,uncertainNewerCommit:rows.contains { $0.revision > row.revision })
+    }
+    private func opening(_ request:Phase0JSON) throws -> Phase0JSON {
+        guard let event=request["events"].elements.first(where: { $0["type"].text == "attempt.opened" }) else { throw Phase0ArchiveError.foreignCheckpoint }
+        return event
+    }
+    /// Erst unveränderlichen Snapshot committen, dann den geschützten Zeiger atomar
+    /// publizieren. Bei Tod dazwischen bleibt der vorige Zeiger massgebend; der
+    /// verwaiste Datensatz wird weder adoptiert noch als leeres Heft verworfen.
+    func save(request:Phase0JSON,draft:String) throws -> Phase0Snapshot {
+        let snapshot=Phase0JSON.obj(["localFormat":.string("p0-3"),"request":request,"draft":.string(draft),"commitState":.string("committed")])
+        let binding=Phase0JSON.obj(["candidate":candidate,"contractSha256":.string(Phase0Contract.contractSha256),"inputSha256":.string(try Phase0JCS.hash(request)),"transportSha256":.string(try Phase0JCS.hash(snapshot))])
+        let bytes=try Phase0JCS.canonical(snapshot)
+        let valid=try Phase0Store.restore(data:bytes,binding:.init(value:binding))
+        let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
+        let previous=try checkpoints.read().map { try Phase0JCS.parse($0) }
+        // Nur die neue, vom aktiven Controller erzeugte Transaktion wird publiziert.
+        let last=rows.map(\.revision).max() ?? 0
+        guard last >= 0 && last < 9_007_199_254_740_991 else { throw Phase0ArchiveError.ambiguous }
+        let revision=last + 1
+        let id=UUID().uuidString.lowercased(), first=try opening(request)
+        let checkpoint=Phase0JSON.obj(["archiveId":.string(id),"revision":.number(Double(revision)),"profileId":first["payload"]["profileId"],"streamId":first["streamId"],"binding":binding])
+        do {
+            context.insert(Phase0Archive(id:id,revision:revision,payload:bytes))
+            try beforeSave?(); try context.save()
+        } catch { context.rollback(); throw error }
+        do { try checkpoints.publish(Phase0JCS.canonical(checkpoint)) }
+        catch {
+            // Keine behauptete Rücknahme eines bereits dauerhaften DB-Commits.
+            // Der alte geschützte Zeiger bleibt gültig; load erkennt den Rest.
+            _ = previous
+            throw error
+        }
+        return valid
+    }
+}

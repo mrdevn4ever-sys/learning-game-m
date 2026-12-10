@@ -1,0 +1,574 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chnobel.local/vertraege/phase0/report.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "namespace",
+    "schemaVersion",
+    "candidate",
+    "inputSha256",
+    "contractSha256",
+    "facts",
+    "decisions",
+    "claims",
+    "witnesses",
+    "integrity",
+    "deferred",
+    "unsupportedClaims",
+    "curriculumSourceStatus"
+  ],
+  "properties": {
+    "namespace": {
+      "const": "chnobel.phase0.minimal"
+    },
+    "schemaVersion": {
+      "const": "p0-1.2.0"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "build",
+        "content",
+        "rules",
+        "model"
+      ],
+      "properties": {
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inputSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "contractSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation.valid",
+        "attempt.submitted",
+        "observation.complete",
+        "proof.result.valid",
+        "proof.ten.valid",
+        "proof.path.valid",
+        "proof.history.valid",
+        "answer.value.15",
+        "answer.deviation",
+        "answer.activity",
+        "board.ten.child",
+        "board.ten.app",
+        "board.path.child",
+        "history.ten.child",
+        "support.ten.before",
+        "support.general",
+        "support.ten.received"
+      ],
+      "properties": {
+        "observation.valid": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "attempt.submitted": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "observation.complete": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "proof.result.valid": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "proof.ten.valid": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "proof.path.valid": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "proof.history.valid": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "answer.value.15": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "answer.deviation": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "answer.activity": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "board.ten.child": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "board.ten.app": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "board.path.child": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "history.ten.child": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "support.ten.before": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "support.general": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        },
+        "support.ten.received": {
+          "enum": [
+            "wahr",
+            "falsch",
+            "unbekannt"
+          ]
+        }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt.result.correct",
+        "attempt.result.deviation",
+        "attempt.ten",
+        "attempt.ten.guided",
+        "attempt.path.displayed",
+        "history.ten.displayed"
+      ],
+      "properties": {
+        "attempt.result.correct": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        },
+        "attempt.result.deviation": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        },
+        "attempt.ten": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        },
+        "attempt.ten.guided": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        },
+        "attempt.path.displayed": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        },
+        "history.ten.displayed": {
+          "enum": [
+            "must_claim",
+            "must_not_claim",
+            "undecidable"
+          ]
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "attempt.result.correct"
+              },
+              "ruleId": {
+                "const": "p0.result"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "Dein abgegebenes Ergebnis stimmt."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "attempt.result.deviation"
+              },
+              "ruleId": {
+                "const": "p0.deviation"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "Die abgegebene Zahl passt noch nicht zu 8 + 7. Die Ursache bleibt offen."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "attempt.ten"
+              },
+              "ruleId": {
+                "const": "p0.ten"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "Du hast einen Zehnerweg mit 10 und 5 gelegt, ohne vorherigen Hinweis der App auf diesen Schritt."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "attempt.ten.guided"
+              },
+              "ruleId": {
+                "const": "p0.guided"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "Du hast einen Zehnerweg mit 10 und 5 nach einem Hinweis auf diesen Schritt gelegt."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "attempt.path.displayed"
+              },
+              "ruleId": {
+                "const": "p0.path"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "Du hast einen passenden Rechenweg mit Material dargestellt."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "ruleId",
+              "ruleVersion",
+              "text"
+            ],
+            "properties": {
+              "claimId": {
+                "const": "history.ten.displayed"
+              },
+              "ruleId": {
+                "const": "p0.history"
+              },
+              "ruleVersion": {
+                "const": 1
+              },
+              "text": {
+                "const": "In diesem Versuch hast du einen Zehnerweg mit 10 und 5 dargestellt. Das beschreibt die damalige Handlung."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "witnesses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answerEventId",
+        "inputEventId",
+        "recognitionEventId",
+        "currentAnchorEventId",
+        "historicalAnchorEventIds",
+        "supportEventIds"
+      ],
+      "properties": {
+        "answerEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recognitionEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentAnchorEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "historicalAnchorEventIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        },
+        "supportEventIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uniqueEvents",
+        "deduplicated",
+        "gapStarts"
+      ],
+      "properties": {
+        "uniqueEvents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "deduplicated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "gapStarts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "deferred": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "P1-ALTERNATIVE-PATHS",
+          "P1-COVERAGE-COINCIDENT",
+          "P1-COVERAGE-MULTISOURCE",
+          "P1-COVERAGE-PARTITIONS",
+          "P1-DETOUR-COMPOSITE",
+          "P1-DETOUR-INVERSE",
+          "P1-DETOUR-RESTORE",
+          "P1-HISTORY-QUALIFICATION",
+          "P1-M-FIELD-EXTENDED",
+          "P1-M-HELP-EXTENDED",
+          "P1-M-REPORT-EXTENDED",
+          "P1-M-SEMANTIC-EXTENDED",
+          "P1-T05-RESTPROFILE",
+          "P1-U07-APP",
+          "P1-U07-CHILD",
+          "P1-UNDO-MULTIGAP"
+        ]
+      }
+    },
+    "unsupportedClaims": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claimId",
+          "decision"
+        ],
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "const": "undecidable"
+          }
+        }
+      }
+    },
+    "curriculumSourceStatus": {
+      "const": "offen"
+    }
+  }
+}

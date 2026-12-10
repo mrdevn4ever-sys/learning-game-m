@@ -1,0 +1,95 @@
+[
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.result.valid",
+      "answer.value.15"
+    ],
+    "claimId": "attempt.result.correct",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.result",
+    "none": [],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "Dein abgegebenes Ergebnis stimmt."
+  },
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.result.valid",
+      "answer.deviation"
+    ],
+    "claimId": "attempt.result.deviation",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.deviation",
+    "none": [],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "Die abgegebene Zahl passt noch nicht zu 8 + 7. Die Ursache bleibt offen."
+  },
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.ten.valid",
+      "board.ten.child"
+    ],
+    "claimId": "attempt.ten",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.ten",
+    "none": [
+      "support.ten.before"
+    ],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "Du hast einen Zehnerweg mit 10 und 5 gelegt, ohne vorherigen Hinweis der App auf diesen Schritt."
+  },
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.ten.valid",
+      "board.ten.child",
+      "support.ten.before"
+    ],
+    "claimId": "attempt.ten.guided",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.guided",
+    "none": [],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "Du hast einen Zehnerweg mit 10 und 5 nach einem Hinweis auf diesen Schritt gelegt."
+  },
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.path.valid",
+      "board.path.child"
+    ],
+    "claimId": "attempt.path.displayed",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.path",
+    "none": [],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "Du hast einen passenden Rechenweg mit Material dargestellt."
+  },
+  {
+    "all": [
+      "observation.valid",
+      "attempt.submitted",
+      "proof.history.valid",
+      "history.ten.child"
+    ],
+    "claimId": "history.ten.displayed",
+    "fallbackPolicy": "Alle sechs Regeln werden einzeln ausgewertet; keine direkte Fallbackausgabe.",
+    "id": "p0.history",
+    "none": [],
+    "unknownPolicy": "abstain",
+    "version": 1,
+    "wording": "In diesem Versuch hast du einen Zehnerweg mit 10 und 5 dargestellt. Das beschreibt die damalige Handlung."
+  }
+]

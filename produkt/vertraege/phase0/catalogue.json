@@ -1,0 +1,55 @@
+{
+  "facts": [
+    "observation.valid",
+    "attempt.submitted",
+    "observation.complete",
+    "proof.result.valid",
+    "proof.ten.valid",
+    "proof.path.valid",
+    "proof.history.valid",
+    "answer.value.15",
+    "answer.deviation",
+    "answer.activity",
+    "board.ten.child",
+    "board.ten.app",
+    "board.path.child",
+    "history.ten.child",
+    "support.ten.before",
+    "support.general",
+    "support.ten.received"
+  ],
+  "claimOrder": [
+    "attempt.result.correct",
+    "attempt.result.deviation",
+    "attempt.ten",
+    "attempt.ten.guided",
+    "attempt.path.displayed",
+    "history.ten.displayed"
+  ],
+  "content": {
+    "id": "sum-8-7-p0",
+    "taskVersion": "p0-1.1.0",
+    "family": "addition-20",
+    "representation": "counters",
+    "startingState": "board-8-7-p0",
+    "initialCounts": {
+      "left": 8,
+      "right": 7,
+      "spare": 0
+    },
+    "answer": 15,
+    "hints": [
+      "* H87: «Du kannst zuerst die Acht zur Zehn ergänzen. Lege dafür zwei Plättchen von B nach A.» Nur bekannte Lage 8/7/0.",
+      "* H96: «In A liegen neun Plättchen. Lege noch ein Plättchen von B nach A. Dann liegen dort zehn.» Nur 9/6/0.",
+      "* H105: «In A liegen schon zehn Plättchen und in B fünf. Für diesen Zehnerschritt brauchst du kein weiteres Plättchen zu verschieben.» Nur 10/5/0.",
+      "* H510: «In B liegen schon zehn Plättchen und in A fünf. Für diesen Zehnerschritt brauchst du kein weiteres Plättchen zu verschieben.» Nur 5/10/0.",
+      "* HU: «Die aktuelle Materialspur ist unvollständig. Für einen Zehnerweg brauchst du eine Gruppe mit zehn Plättchen. Ich gebe deshalb keinen bestimmten Zug vor.» Nur unbekanntes Material."
+    ],
+    "scope": "Unveränderte Inhaltsbindung aus §§1/3/5; kein neuer Inhalt."
+  },
+  "recognition": {
+    "id": "recognition-disabled",
+    "enabled": false,
+    "scope": "Keine echte Handschrifterkennung; offene synthetische Lesarten unverändert."
+  }
+}

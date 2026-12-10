@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chnobel.local/vertraege/phase0/run-contract.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "runKind",
+    "implementation",
+    "caseIds",
+    "nativeTestIds",
+    "transportCaseIds",
+    "primaryPopulation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runKind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "implementation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "nativeTestIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "transportCaseIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "primaryPopulation": {
+      "enum": [
+        "caseIds",
+        "nativeTestIds"
+      ]
+    },
+    "vectorGroup": {
+      "enum": [
+        "jcs",
+        "pointers",
+        "binding"
+      ]
+    },
+    "vectorsSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    }
+  },
+  "dependentRequired": {
+    "vectorGroup": [
+      "vectorsSha256"
+    ],
+    "vectorsSha256": [
+      "vectorGroup"
+    ]
+  }
+}

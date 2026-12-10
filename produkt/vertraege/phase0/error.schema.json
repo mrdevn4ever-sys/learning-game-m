@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chnobel.local/vertraege/phase0/error.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "namespace",
+    "schemaVersion",
+    "error"
+  ],
+  "properties": {
+    "namespace": {
+      "const": "chnobel.phase0.minimal"
+    },
+    "schemaVersion": {
+      "const": "p0-1.2.0"
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "code",
+        "document",
+        "pointer"
+      ],
+      "properties": {
+        "stage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document": {
+          "enum": [
+            "data",
+            "binding"
+          ]
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~]|~[01])*)*$(?![\\s\\S])"
+        }
+      }
+    }
+  }
+}
