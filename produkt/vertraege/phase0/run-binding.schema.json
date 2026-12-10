@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chnobel.local/vertraege/phase0/run-binding.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourceCommit",
+    "artifactSha256",
+    "contractSha256",
+    "casesSha256",
+    "candidate",
+    "issuer",
+    "reportSha256",
+    "runContractSha256",
+    "runContract"
+  ],
+  "properties": {
+    "sourceCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$(?![\\s\\S])"
+    },
+    "artifactSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "contractSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "casesSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "build",
+        "content",
+        "rules",
+        "model"
+      ],
+      "properties": {
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reportSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "runContractSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "runContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "runKind",
+        "implementation",
+        "caseIds",
+        "nativeTestIds",
+        "transportCaseIds",
+        "primaryPopulation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "nativeTestIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "transportCaseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "primaryPopulation": {
+          "enum": [
+            "caseIds",
+            "nativeTestIds"
+          ]
+        },
+        "vectorGroup": {
+          "enum": [
+            "jcs",
+            "pointers",
+            "binding"
+          ]
+        },
+        "vectorsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+        }
+      },
+      "dependentRequired": {
+        "vectorGroup": [
+          "vectorsSha256"
+        ],
+        "vectorsSha256": [
+          "vectorGroup"
+        ]
+      }
+    }
+  }
+}
