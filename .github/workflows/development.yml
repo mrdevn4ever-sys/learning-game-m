@@ -52,9 +52,43 @@ jobs:
         run: bash produkt/werkzeuge/ci/native.sh
   recovery-drill:
     name: recovery-drill
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
     steps:
+      - name: Eigenes temporaeres Windows-Laufwerk vorbereiten
+        id: recovery-runtime
+        env:
+          RECOVERY_RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
+            throw 'Recovery verlangt echtes Windows.'
+          }
+          $mappings = @(& subst.exe)
+          if ($LASTEXITCODE -ne 0) { throw 'SUBST-Inventar nicht lesbar.' }
+          if ((Test-Path -LiteralPath 'F:\') -or
+              (Get-PSDrive -Name F -ErrorAction SilentlyContinue) -or
+              ($mappings -match '^F:\\:')) {
+            throw 'F: ist bereits belegt und wird nicht veraendert.'
+          }
+          $root = Join-Path $env:RECOVERY_RUNNER_TEMP ('chnobel-recovery-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $root | Out-Null
+          & subst.exe F: $root
+          if ($LASTEXITCODE -ne 0) { throw 'Eigenes SUBST-Laufwerk konnte nicht angelegt werden.' }
+          "subst-root=$root" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          foreach ($path in @('F:\ChnobelRuntime\steuerung', 'F:\ChnobelRuntime\temp', 'F:\ChnobelRuntime\cache')) {
+            New-Item -ItemType Directory -Path $path -Force | Out-Null
+          }
+          @(
+            'TEMP=F:\ChnobelRuntime\temp'
+            'TMP=F:\ChnobelRuntime\temp'
+            'TMPDIR=F:\ChnobelRuntime\temp'
+            'PYTHONPYCACHEPREFIX=F:\ChnobelRuntime\cache'
+            'PIP_CACHE_DIR=F:\ChnobelRuntime\cache\pip'
+          ) | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -64,9 +98,57 @@ jobs:
           python-version: '3.14'
       - name: Exakte Quellbindung
         run: |
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -cne $env:EXPECTED_SOURCE_SHA) {
+            throw 'Checkout stimmt nicht mit EXPECTED_SOURCE_SHA ueberein.'
+          }
           python produkt/werkzeuge/ci/snapshot.py
-      - run: python produkt/werkzeuge/ci/run_suite.py produkt/werkzeuge/steuerung/tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Echte Windows-Pfad- und Schreibprobe
+        run: |
+          @'
+          import json, os, sys, tempfile
+          from pathlib import Path
+          from produkt.werkzeuge.steuerung.contracts import runtime_path
+          if os.name != 'nt' or sys.platform != 'win32':
+              raise SystemExit('Recovery verlangt echtes Windows, kein Plattform-Spoofing.')
+          paths = {key: Path(os.environ[key]) for key in ('TEMP', 'TMP', 'TMPDIR', 'PYTHONPYCACHEPREFIX')}
+          paths['runtime'] = Path('F:/ChnobelRuntime/steuerung')
+          paths['tempfile'] = Path(tempfile.gettempdir())
+          resolved = {key: str(path.resolve()) for key, path in paths.items()}
+          for path in set(paths.values()):
+              with tempfile.TemporaryFile(dir=path) as probe:
+                  probe.write(b'chnobel-recovery-path-probe')
+                  probe.flush()
+                  probe.seek(0)
+                  if probe.read() != b'chnobel-recovery-path-probe':
+                      raise SystemExit('Windows-Schreibprobe fehlgeschlagen.')
+          print(json.dumps({'os': os.name, 'platform': sys.platform, 'resolvedPaths': resolved, 'writeRead': True}), flush=True)
+          # SUBST kann auf das physische Ziellaufwerk aufgeloest werden.
+          # Diese Grenze bleibt fail-closed; der Produktguard wird nicht ersetzt.
+          if any(not path.is_absolute() or path.resolve().drive.lower() != 'f:' for path in paths.values()):
+              raise SystemExit('F:-Pfadvertrag verletzt: SUBST wird auf ein anderes Laufwerk aufgeloest.')
+          runtime_path(paths['runtime'] / 'ci-path-probe.sqlite')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: |
+          python produkt/werkzeuge/ci/run_suite.py produkt/werkzeuge/steuerung/tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Nur eigene SUBST-Zuordnung entfernen
+        if: ${{ always() && steps.recovery-runtime.outputs.subst-root != '' }}
+        env:
+          RECOVERY_SUBST_ROOT: ${{ steps.recovery-runtime.outputs.subst-root }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $mappings = @(& subst.exe)
+          if ($LASTEXITCODE -ne 0) { throw 'SUBST-Inventar nicht lesbar.' }
+          if ($mappings -notcontains "F:\: => $env:RECOVERY_SUBST_ROOT") {
+            throw 'F: gehoert nicht mehr diesem Job; keine Bereinigung.'
+          }
+          & subst.exe F: /D
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath 'F:\')) {
+            throw 'Eigene SUBST-Zuordnung wurde nicht entfernt.'
+          }
   integration-review-block:
     name: Integrationssperre (drei archivierte FAILs)
     runs-on: ubuntu-24.04
