@@ -104,6 +104,7 @@ class NativeDouble:
             else:
                 product = args[args.index("--product") + 1]
                 (directory / product).write_bytes(b"SYNTHETIC HARNESS FILE - NOT MACH-O")
+                (directory / product).chmod(0o755)
                 if self.fault == "adapter-compile" and product == "phase0-standards": code = 1
         else:
             raise AssertionError("Nicht erwarteter Harness-Befehl: " + repr(args))

@@ -277,7 +277,9 @@ def main() -> int:
 
             phase = "packages"
             commands.run("swift-test", swift_command("test", ROOT / "produkt/Packages", work / "PackageBuild", work)
-                         + ["--xunit-output", str(work / "swift.xml")])
+                         # SwiftPM emits XCTest xUnit only through its parallel runner,
+                         # including an empty report when the bound XCTest population is zero.
+                         + ["--parallel", "--num-workers", "1", "--xunit-output", str(work / "swift.xml")])
             counts = evidence.validate_swiftpm(work / "swift.xml", work / "swift-swift-testing.xml",
                                               binding["tests"]["packages"])
             record_counts(report, work, "packages", counts)
