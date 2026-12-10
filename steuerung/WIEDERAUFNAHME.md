@@ -2,14 +2,13 @@
 
 Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ältere Abschnitte sind Historie. MASTERPROMPT25/ADR0006–0008 bleiben verbindlich. Höchstens drei Subagenten, Checkpointpflicht, Cron aus.
 
-## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+## Nächste ausführbare Schritte 2026-12-10
 
-- Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
-- Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.
-- Neue Aufträge: `P0-03-SWIFT-20261210`, `P0-03-REFERENCE-20261210`, `P0-03-RECOVERY-20261210`. Auftrag und spätere Dispatchquittung unter `F:/ChnobelRuntime/implementation/phase0-03-20261210/`; höchstens drei Kinder. Swift und Referenz schreiben getrennte Pfade, die Steuerung übernimmt erst nach Nachprüfung.
-- ADR0009 erlaubt für Recovery `windows-latest` mit echtem `subst F:`. Pfadschutz, Recovery-Tests, Code und Sollwerte bleiben im Runnerauftrag unverändert. Integrationssperre bleibt bis zum fremd abgenommenen neuen Kandidaten aktiv. Die drei alten FAILs und alte Läufe bleiben erhalten.
-- Neue Kernfall-/native-/Gesamt-CI-/Review-/Mergegates noch NICHT bestanden. Danach fünf Betriebsproben und TestFlight gemäss25.F. Apple-/Signing-/Identitätsblocker bleiben offen; keine Signierung, Uploads, Gruppen oder Einladungen.
-- Betrieb interaktiv aktiv; Cron26647d618052 bleibt disabled/paused. Bei «pause» oder vor Limit Checkpoint und sauberes Anhalten. Aktive IDs werden vor asynchronem Handoff gesichert.
+1. PAUSIERT_AUF_NUTZERWUNSCH nach «Weiter bis commit dann stop». Ohne neuen ausdrücklichen Auftrag keine Fortsetzung. Aktueller Pausenindex: `F:/ChnobelRuntime/implementation/phase0-03-20261210/pause-checkpoint/pause.json`; zentrale Zustände in `steuerung/auftraege/phase0-03-implementation-20261210.json`. Batch deleg_996ab68f verarbeitet; deleg_489d1105 und deleg_85340034 unvollständig/terminal, keine lebenden Kinder. Alte Dispatchs nicht neu starten. Nach erneuter Freigabe die gesicherten Teilstände prüfen und nur verbleibende Arbeit frisch vergeben.
+2. Die unvollständigen Teilstände für Recovery-Volume und natives Kandidatenharness besitzen keinen vollständigen Handoff/keine Freigabe. Nach erneuter Fortsetzung erst Bestand und Prüfbedarf abgleichen; nicht als fertige Rückläufe übernehmen. Recovery5b28ed0 ist nur der erhaltene SUBST-Teilversuch. Neue echte F:-Volumeeinrichtung nur im wegwerfbaren GitHub-Windows-Runner, niemals auf dem Nutzerhost.
+3. Integrationsbranch `feat/phase0-03-integration` (Start e7950e725f6187a019598a705a3b64635e595919) vollständig lokal nachprüfen, exakt vorgebundene native Inventur/Parität und unveränderte Sperre kontrollieren, dann aktuellen Kandidaten veröffentlichen und echten CI-Lauf auslösen. Kein leerer/übersprungener Pflichtjob gilt als bestanden.
+4. Nach echten grünen nativen Kernfällen fremdes Code-Review gegen den eingefrorenen exakten Kandidaten. Erst fremde Abnahme kann die drei historischen FAILs für den neuen Kandidaten ablösen; Originale nie umschreiben. Alle Gates grün und Merge über PR nach main mit Remote-Readback.
+5. Danach fünf Betriebsproben/TestFlight-Durchstich gemäss25.F. Apple-Blocker dokumentieren, übrige Arbeit fortsetzen. Cron bleibt aus; vor Limit oder «pause» eigenen Checkpoint sichern. Ein asynchroner Handoff ist keine Nutzerpause.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

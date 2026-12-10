@@ -2,14 +2,15 @@
 
 Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ältere Abschnitte sind Historie. MASTERPROMPT25/ADR0006–0008 bleiben verbindlich. Höchstens drei Subagenten, Checkpointpflicht, Cron aus.
 
-## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+## Aktuelle Sperren 2026-12-10
 
-- Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
-- Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.
-- Neue Aufträge: `P0-03-SWIFT-20261210`, `P0-03-REFERENCE-20261210`, `P0-03-RECOVERY-20261210`. Auftrag und spätere Dispatchquittung unter `F:/ChnobelRuntime/implementation/phase0-03-20261210/`; höchstens drei Kinder. Swift und Referenz schreiben getrennte Pfade, die Steuerung übernimmt erst nach Nachprüfung.
-- ADR0009 erlaubt für Recovery `windows-latest` mit echtem `subst F:`. Pfadschutz, Recovery-Tests, Code und Sollwerte bleiben im Runnerauftrag unverändert. Integrationssperre bleibt bis zum fremd abgenommenen neuen Kandidaten aktiv. Die drei alten FAILs und alte Läufe bleiben erhalten.
-- Neue Kernfall-/native-/Gesamt-CI-/Review-/Mergegates noch NICHT bestanden. Danach fünf Betriebsproben und TestFlight gemäss25.F. Apple-/Signing-/Identitätsblocker bleiben offen; keine Signierung, Uploads, Gruppen oder Einladungen.
-- Betrieb interaktiv aktiv; Cron26647d618052 bleibt disabled/paused. Bei «pause» oder vor Limit Checkpoint und sauberes Anhalten. Aktive IDs werden vor asynchronem Handoff gesichert.
+- Ausführung nach diesem Checkpoint auf Nutzerwunsch pausiert. Beide CI-Folgeaufträge wegen Ausführungslimit unvollständig, Teilstände gesichert und nicht als Kandidatenabnahme gewertet. Keine aktiven Subagenten; Cron bleibt disabled/paused.
+
+- Native Ausführung und Swift-/Python-Parität des neuen integrierten Kandidaten fehlen; 488 Swift-Definitionen sind nur Quellinventur. Die getrennten grünen Elternläufe (Referenz232/424, Swift68 statisch) ersetzen keine native oder Gesamt-CI-Abnahme.
+- SUBST auf C:/D: genügt dem unveränderten F:-Guard nicht: `Path.resolve()` erreicht das physische Ziellaufwerk. Neuer Runnerauftrag bereitet daher eine gleichwertige, ausschliesslich runner-eigene temporäre VHD mit echtem F:-Volume vor (ADR0009). Lokal keine Datenträgeränderung; CI-Ausführung noch NOT_RUN. Pfadschutz/Recovery-Tests/Produktcode/Sollwerte unverändert.
+- Fremdes Code-Review des exakten neuen Kandidaten fehlt. Die drei alten FAILs, das historische D08-Soll und `review_gate.py` bleiben erhalten; D08 ist nicht angenommen, separate prospektive ADR0007-Policytests sind erforderlich. Kein Greenwashing eines strikten historischen Vergleichs.
+- Live-GitHub-Inventur: Produktrepository hat weiterhin null Repository-Secrets; Apple-Signing/Upload damit nicht konfiguriert. Separate Prüf-/Releaseidentitäten, ACL-/Negativtests und privater Artefaktpfad bleiben unbewiesen. Kein TestFlight-/Releaseversuch, keine Gruppen/Einladungen. Unabhängige Implementierung/CI-Arbeit läuft weiter.
+- main unverändert geschützt gegen Force-Push/Löschung, PR/Adminschutz aktiv; Pflichtstatusliste noch nicht eingerichtet. Einrichtung erst mit den tatsächlichen Kandidatenjobs, nie als Ersatz ihrer Ausführung. Aktuelle Dispatchs siehe gemeinsamen Auftragsindex.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

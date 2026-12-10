@@ -1,19 +1,19 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: INTERAKTIV_AKTIV
+BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-10
-FORTSETZUNGSAUFTRAG: Ausdrückliche Fortsetzung ab ace488a vom 2026-12-10: neue Swift-/Referenzumsetzung Phase0-03, Windows-Recovery gemäss ADR0009, danach25.F; bestehende Gates unverändert.
+FORTSETZUNGSAUFTRAG: Nach «Weiter bis commit dann stop» nur dieser Checkpoint, danach ausdrückliche Nutzerpause. Umsetzung bleibt autorisiert, Ausführung bis neuem «Chnobel weiter» gesperrt.
 
 ## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
 
-- Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
-- Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.
-- Neue Aufträge: `P0-03-SWIFT-20261210`, `P0-03-REFERENCE-20261210`, `P0-03-RECOVERY-20261210`. Auftrag und spätere Dispatchquittung unter `F:/ChnobelRuntime/implementation/phase0-03-20261210/`; höchstens drei Kinder. Swift und Referenz schreiben getrennte Pfade, die Steuerung übernimmt erst nach Nachprüfung.
-- ADR0009 erlaubt für Recovery `windows-latest` mit echtem `subst F:`. Pfadschutz, Recovery-Tests, Code und Sollwerte bleiben im Runnerauftrag unverändert. Integrationssperre bleibt bis zum fremd abgenommenen neuen Kandidaten aktiv. Die drei alten FAILs und alte Läufe bleiben erhalten.
-- Neue Kernfall-/native-/Gesamt-CI-/Review-/Mergegates noch NICHT bestanden. Danach fünf Betriebsproben und TestFlight gemäss25.F. Apple-/Signing-/Identitätsblocker bleiben offen; keine Signierung, Uploads, Gruppen oder Einladungen.
-- Betrieb interaktiv aktiv; Cron26647d618052 bleibt disabled/paused. Bei «pause» oder vor Limit Checkpoint und sauberes Anhalten. Aktive IDs werden vor asynchronem Handoff gesichert.
+- Betrieb PAUSIERT_AUF_NUTZERWUNSCH nach diesem Checkpoint, Umfang25.D.1/16 Enthaltungsregressionen unverändert; Cron bleibt aus. Gemeinsamer aktueller Auftragsindex: `steuerung/auftraege/phase0-03-implementation-20261210.json`.
+- Batch `deleg_996ab68f` vollständig zurückgekehrt. Swift `34fe0d7757404758365ce25ab7bcc76ce1bffd49`, Referenz `02ffab7769d622ffd40ccea049f5860f94ab3844`, Recovery-Teilcommit `5b28ed056f820794345bec9ce446e79a57085825`. Keine Selbstfreigabe.
+- Eigene Elternnachtests an sauberen Komponenten: Referenz232 Legacy/424 neue Tests PASS; Swift68 statische Tests PASS, je keine Fehler/Skips. Norm/Annahme unverändert. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/parent/component-verification.json`.
+- Exakte Produktbäume lokal zusammengeführt in `feat/phase0-03-integration` am Ausgang `e7950e725f6187a019598a705a3b64635e595919`. Keine integrierte Abnahme: native Ausführung, Swift-/Referenzparität und fremdes Code-Review NOT_RUN. Historische FAILs/Integrationssperre unverändert.
+- Beide Folgeaufträge für natives Kandidatenharness und echte F:-Volumebereitstellung wurden durch ein Ausführungslimit unvollständig beendet. Keine Abnahme/keine neuen Commits daraus; fünf unversionierte CI-Dateien sowie Recovery-Workflow/Volume-Helfer bleiben als ungeprüfte Teilstände erhalten. Keine lebenden Subagenten. Pausenindex: `F:/ChnobelRuntime/implementation/phase0-03-20261210/pause-checkpoint/pause.json`.
+- Kein Gesamt-CI-PASS, Fremdreview oder Merge. Keine weitere Umsetzung, CI, Apple-Aktion oder automatische Fortsetzung; erst ein neuer ausdrücklicher Nutzerauftrag hebt die Pause auf. main bleibt unverändert.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

@@ -6,7 +6,7 @@
   "implementationAuthorized": true,
   "mergeAuthorized": false,
   "releaseAuthorized": false,
-  "executionState": "INTERAKTIV_AKTIV",
+  "executionState": "PAUSIERT_AUF_NUTZERWUNSCH",
   "maxConcurrentSubagents": 3,
   "cronEnabled": false,
   "delegationId": "deleg_996ab68f",
@@ -16,84 +16,157 @@
     "sha256": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
   },
   "tasks": [
-    {
-      "id": "P0-03-SWIFT-20261210",
-      "revision": 1,
-      "state": "running",
-      "fencingToken": 1,
-      "attempt": 1,
-      "lease": {
-        "owner": "sa-0-d81bc246",
-        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
-      },
-      "phase": 0,
-      "dependencies": [
-        "accepted-minimalmanifest-phase0-03"
-      ],
-      "inputDigests": {
-        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
-        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
-      },
-      "worktree": "F:/Projects/Chnobel-Phase0-Swift",
-      "branch": "feat/phase0-03-swift",
-      "sourceBase": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
-      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift",
-      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift\\handoff.json",
-      "resultRefs": [],
-      "closed": false
+  {
+    "id": "P0-03-SWIFT-20261210",
+    "revision": 1,
+    "state": "verifying",
+    "fencingToken": 1,
+    "attempt": 1,
+    "lease": {
+      "owner": "sa-0-d81bc246",
+      "expiresAt": "2026-12-10T15:02:30.959827+01:00"
     },
-    {
-      "id": "P0-03-REFERENCE-20261210",
-      "revision": 1,
-      "state": "running",
-      "fencingToken": 1,
-      "attempt": 1,
-      "lease": {
-        "owner": "sa-1-d381bac6",
-        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
-      },
-      "phase": 0,
-      "dependencies": [
-        "accepted-minimalmanifest-phase0-03"
-      ],
-      "inputDigests": {
-        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
-        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
-      },
-      "worktree": "F:/Projects/Chnobel-Phase0-Referenz",
-      "branch": "feat/phase0-03-reference",
-      "sourceBase": "107f524a0529e84fb5dad78af7a7204edb6f649e",
-      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference",
-      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference\\handoff.json",
-      "resultRefs": [],
-      "closed": false
+    "phase": 0,
+    "dependencies": [
+      "accepted-minimalmanifest-phase0-03"
+    ],
+    "inputDigests": {
+      "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+      "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
     },
-    {
-      "id": "P0-03-RECOVERY-20261210",
-      "revision": 1,
-      "state": "running",
-      "fencingToken": 1,
-      "attempt": 1,
-      "lease": {
-        "owner": "sa-2-bcbe1226",
-        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
-      },
-      "phase": 0,
-      "dependencies": [
-        "ADR0009"
-      ],
-      "inputDigests": {
-        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
-        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
-      },
-      "worktree": "F:/Projects/Chnobel-Phase0-Recovery",
-      "branch": "ci/phase0-03-windows-recovery",
-      "sourceBase": "48db40ff163de70a89f584ea97f74f0945612923",
-      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery",
-      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery\\handoff.json",
-      "resultRefs": [],
-      "closed": false
-    }
-  ],
-  "runtimeDispatch": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\dispatch.json"
+    "worktree": "F:/Projects/Chnobel-Phase0-Swift",
+    "branch": "feat/phase0-03-swift",
+    "sourceBase": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+    "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift",
+    "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift\\handoff.json",
+    "resultRefs": [
+      {
+        "path": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift\\handoff.json",
+        "sha256": "0a335552f1a03b0e7f314253d4e3c554adc5aeffc9a61162f2f88e31873afe2a",
+        "commit": "34fe0d7757404758365ce25ab7bcc76ce1bffd49"
+      }
+    ],
+    "closed": false,
+    "workerReturned": true,
+    "remaining": "Native execution, integrated parity and foreign code review required; no self-approval."
+  },
+  {
+    "id": "P0-03-REFERENCE-20261210",
+    "revision": 1,
+    "state": "verifying",
+    "fencingToken": 1,
+    "attempt": 1,
+    "lease": {
+      "owner": "sa-1-d381bac6",
+      "expiresAt": "2026-12-10T15:02:30.959827+01:00"
+    },
+    "phase": 0,
+    "dependencies": [
+      "accepted-minimalmanifest-phase0-03"
+    ],
+    "inputDigests": {
+      "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+      "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+    },
+    "worktree": "F:/Projects/Chnobel-Phase0-Referenz",
+    "branch": "feat/phase0-03-reference",
+    "sourceBase": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+    "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference",
+    "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference\\handoff.json",
+    "resultRefs": [
+      {
+        "path": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference\\handoff.json",
+        "sha256": "f89fc8b74276056795237fdb9ab2b9a87ce7fef54ec39947c4836b3ef464471c",
+        "commit": "02ffab7769d622ffd40ccea049f5860f94ab3844"
+      }
+    ],
+    "closed": false,
+    "workerReturned": true,
+    "remaining": "Native execution, integrated parity and foreign code review required; no self-approval."
+  },
+  {
+    "id": "P0-03-RECOVERY-20261210",
+    "revision": 1,
+    "state": "blocked",
+    "fencingToken": 1,
+    "attempt": 1,
+    "lease": {
+      "owner": "sa-2-bcbe1226",
+      "expiresAt": "2026-12-10T15:02:30.959827+01:00"
+    },
+    "phase": 0,
+    "dependencies": [
+      "ADR0009"
+    ],
+    "inputDigests": {
+      "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+      "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+    },
+    "worktree": "F:/Projects/Chnobel-Phase0-Recovery",
+    "branch": "ci/phase0-03-windows-recovery",
+    "sourceBase": "48db40ff163de70a89f584ea97f74f0945612923",
+    "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery",
+    "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery\\handoff.json",
+    "resultRefs": [
+      {
+        "path": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery\\handoff.json",
+        "sha256": "b912459a5379302df170c8f99f588caf62d1100b303ca88a4cb6c3faa6bfd70d",
+        "commit": "5b28ed056f820794345bec9ce446e79a57085825"
+      }
+    ],
+    "closed": false,
+    "workerReturned": true,
+    "blockedReason": "SUBST resolves to physical C:/D:; unchanged F: guard rejects it. Separate new volume order pending."
+  },
+  {
+    "id": "P0-03-RECOVERY-VOLUME-20261210",
+    "revision": 1,
+    "attempt": 1,
+    "fencingToken": 3,
+    "state": "blocked",
+    "delegationId": "deleg_489d1105",
+    "subagentId": "sa-0-b4a4f558",
+    "sourceBase": "5b28ed056f820794345bec9ce446e79a57085825",
+    "worktree": "F:/Projects/Chnobel-Phase0-Recovery",
+    "branch": "ci/phase0-03-windows-recovery",
+    "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery-volume",
+    "lease": {
+      "owner": "sa-0-b4a4f558",
+      "expiresAt": "2026-12-10T13:13:32.538396+01:00",
+      "valid": false
+    },
+    "mergeAuthorized": false,
+    "releaseAuthorized": false,
+    "closed": false,
+    "blockedReason": "INCOMPLETE_EXECUTION_LIMIT; Nutzerpause nach Checkpoint. Kein vollstaendiger Ruecklauf, keine Freigabe.",
+    "workerReturned": true
+  },
+  {
+    "id": "P0-03-NATIVE-HARNESS-20261210",
+    "revision": 1,
+    "attempt": 1,
+    "fencingToken": 4,
+    "state": "blocked",
+    "delegationId": "deleg_85340034",
+    "subagentId": "sa-0-f4745c7e",
+    "sourceBase": "e7950e725f6187a019598a705a3b64635e595919",
+    "worktree": "F:/Projects/Chnobel-Phase0-Integration",
+    "branch": "feat/phase0-03-integration",
+    "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\native-harness",
+    "lease": {
+      "owner": "sa-0-f4745c7e",
+      "expiresAt": "2026-12-10T13:13:32.538396+01:00",
+      "valid": false
+    },
+    "mergeAuthorized": false,
+    "releaseAuthorized": false,
+    "closed": false,
+    "blockedReason": "INCOMPLETE_EXECUTION_LIMIT; Nutzerpause nach Checkpoint. Kein vollstaendiger Ruecklauf, keine Freigabe.",
+    "workerReturned": true
+  }
+],
+  "previousRuntimeDispatch": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\dispatch.json",
+  "runtimeDispatch": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\pause-checkpoint\\pause.json",
+  "activeDelegationIds": [],
+  "parentVerification": {"path": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\parent\\component-verification.json", "sha256": "7a812aa814986314f9f63b3abf4c639b76996f477f5616b0f18e113c85606f2c"}
 }
