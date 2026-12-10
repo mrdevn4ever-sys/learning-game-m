@@ -1,0 +1,48 @@
+{
+  "subject": "Belegte Windows-ImageOS-Ursache und Erhaltungskonflikt am unveränderten Kandidaten",
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "role": "INDEPENDENT_DIAGNOSTIC_RETURN_WITH_PARENT_REPLAY_NOT_CODE_REVIEW",
+  "result": "CHANGES_REQUIRED",
+  "scope": "DIAGNOSIS_COMPLETE_IMPLEMENTATION_BLOCKED",
+  "findings": [
+    "Offizielle Exportkette der Imagefassung20261207.335.1 ergibt ImageOS=win25-vs2026; kein später gemessener Live-Envwert.",
+    "Originalguard verwirft exakt diesen Wert; ursprüngliche38 Kontexttests und37 reine AST-Fälle unabhängig nachgelaufen.",
+    "Neuer Helfer allein verletzt zwei exakte Prepare-/Cleanup-Pflichtschritte der ursprünglichen Workflowprobe.",
+    "Unter dem alten Erhaltungsauftrag kein zulässiger Implementierungsscope; keine Umgehung oder Produktänderung.",
+    "42 Artefaktbindungen geprüft;707 Quelldateien und18 Eingabebindungen unverändert.",
+    "Administrative Abweichung:24 Einzelwerkzeugaufrufe statt12; zwei automatische C:-Capturedateien. Abgabe inhaltlich vollständig, keine Produktwirkung.",
+    "Frischer prospektiver technischer Vorschlag noch nicht begonnen/angenommen; kein Gesamt-Code-Review oder native Freigabe."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\handoff.json",
+      "sha256": "540e4e75210677b9a61f2d655638b4c1433dabef4e7eaeb65c10dfd39e9f3948"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\final-verification.json",
+      "sha256": "024792725e6588e0f8d9a9fd2fb70b43b4c3a9a150dc3c01ec0b9d03fa095277"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\prospective-contract-conflict.json",
+      "sha256": "2b22dedc7da899d41dc9f5b85d1fc53556dab6c2611f0a9adac1c2a4a22d1c1d"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-parent-01\\verification.json",
+      "sha256": "fe423b07f5f2165373f750cab2e693e2fb0f52cf23c591bf115936734868e67e"
+    }
+  ],
+  "privateArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "8372d12fbe92ab8e51f73f879ccc83cc5722474c",
+    "index": "additions/phase0-close-1f5e824-completed-06.json",
+    "retainedCoverageIndexes": [
+      "additions/phase0-close-1f5e824-completed-05.json"
+    ],
+    "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-05\\archive-receipt.json"
+  },
+  "candidateApproved": false,
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false
+}

@@ -13,10 +13,11 @@
     "Kandidat gepusht/remote bestätigt; bestehender Draft-PR4 nach main, kein Merge.",
     "CI48567367763/1: Preflight1312 Kandidatenfälle plus52 separat historische Fälle bestanden, exakte Identitäten nachgeprüft.",
     "Recoveryjob149225716922 FAIL vor Volumeeinrichtung: ImageOS=false, übrige zehn Teilbedingungen true.",
-    "Tatsächlicher ImageOS-Export noch zu belegen; read-only Ursachenintake aktiv, kein Host-Storageeingriff.",
+    "Offizielle ImageOS-Exportkette bestätigt win25-vs2026; Reparatur im alten Erhaltungsscope blockiert, eigener Diagnoseindex.",
     "Integrationswächter FAIL/Exit2 wegen historischer Steuerungs-Treebindung; altes Veto nicht entfernt.",
-    "Nativejob149225716951 zuletzt queued; Gesamtstatus queued ohne Gesamtkonklusion (Beobachtung02).",
-    "Fremdes vollständiges ACCEPT und authentischer Kandidatenfreigabebeleg fehlen; native Parität/Betriebsproben/TestFlight offen."
+    "Nativejobs149225716951 (/1) und149247493974 (/2) cancelled ohne Runner/Schritte; beide Gesamtversuche failure, keine nativen Tests.",
+    "Fremdes vollständiges ACCEPT und authentischer Kandidatenfreigabebeleg fehlen; native Parität/Betriebsproben/TestFlight offen.",
+    "Einmaliger nativer Jobretry; übrige drei Ergebnisse in Attempt2 übernommen, nicht erneut ausgeführt. Kein dritter Retry."
   ],
   "raw": [
     {
@@ -50,9 +51,29 @@
     {
       "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\job-149225716983.log",
       "sha256": "fd0731bdbb90664a5bbfe8e19a07f9af3633ad31b7238694630c320d34d3d8bb"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\observation-03\\receipt.json",
+      "sha256": "afe071949195a9186eefe835fa49a3954014975209422b9c4dc6c85c47d5705f"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\ci-attempt-01\\native-cancel-01\\annotations.json",
+      "sha256": "69ff16d2a1d9a6dce611bae9a4b0997c5e0a9d154ec4eeae86758628be5788f0"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\native-retry-01\\observation-05-receipt.json",
+      "sha256": "ed310851b452bf25e17c1e097b1e66070e9d5cef354bed3c0da42e953ccf48a4"
     }
   ],
-  "privateArchive": {"repository": "mrdevn4ever-sys/chnobel-archiv", "commit": "5092ec5067006fb5b254eda7abd651af2354b4cc", "index": "additions/phase0-close-1f5e824-completed-05.json", "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-04\\attempt-03\\archive-receipt.json"},
+  "privateArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "8372d12fbe92ab8e51f73f879ccc83cc5722474c",
+    "index": "additions/phase0-close-1f5e824-completed-06.json",
+    "retainedCoverageIndexes": [
+      "additions/phase0-close-1f5e824-completed-05.json"
+    ],
+    "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-05\\archive-receipt.json"
+  },
   "candidateApproved": false,
   "mergeAuthorized": false,
   "releaseAuthorized": false,
