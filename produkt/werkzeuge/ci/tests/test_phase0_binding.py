@@ -17,12 +17,14 @@ class Phase0BindingTests(unittest.TestCase):
         cls.root = Path(cls.temp.name) / "checkout"
         subprocess.run(["git", "clone", "--shared", "--no-checkout", str(snapshot.ROOT), str(cls.root)],
                        check=True, capture_output=True)
-        subprocess.run(["git", "-c", "core.autocrlf=false", "checkout", "--detach", snapshot.ASSEMBLY],
+        cls.source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=snapshot.ROOT).decode().strip()
+        subprocess.run(["git", "-c", "core.autocrlf=false", "checkout", "--detach", cls.source_sha],
                        cwd=cls.root, check=True, capture_output=True)
         cls.binding = snapshot.contract()
 
     def test_real_snapshot_and_all_qualified_definitions(self):
         result = snapshot.verify(root=self.root, require_clean=True)
+        self.assertEqual(result["checkoutSha"], self.source_sha)
         self.assertEqual(result["expected"], {"packages": 435, "swiftdata": 32, "ui": 21})
         self.assertEqual(result["rawFiles"], 222)
         self.assertEqual(len(result["sourceTrees"]), 6)
@@ -81,7 +83,7 @@ class Phase0BindingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Snapshot-Tree"):
                 snapshot.verify(root=self.root)
         finally:
-            subprocess.run(["git", "reset", "--hard", snapshot.ASSEMBLY], cwd=self.root,
+            subprocess.run(["git", "reset", "--hard", self.source_sha], cwd=self.root,
                            check=True, capture_output=True)
 
     def mutate_bytes(self, relative, transform):
