@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from produkt.werkzeuge.ci.snapshot import git, verify_sources
+from produkt.werkzeuge.ci.snapshot import git
+from produkt.werkzeuge.ci import phase0_source_revision
 from produkt.werkzeuge.ci.review_gate import archived_verdicts
 from produkt.werkzeuge.ci.snapshot import contract as historical_contract
 
@@ -196,13 +197,9 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
     preserved = set(git("ls-tree", "-rz", "--name-only", ASSEMBLY, "--",
                         "produkt/werkzeuge/ci", root=root).decode().strip("\0").split("\0"))
     _bound_paths(binding["preservedFiles"], preserved)
-    for relative in paths:
-        _regular_file(root, relative)
-    source_report = verify_sources(binding, root)
-    for row in binding["rawFiles"]:
-        raw = _regular_file(root, row["path"]).read_bytes()
-        if type(row["bytes"]) is not int or len(raw) != row["bytes"] or sha256(raw) != row["sha256"]:
-            raise ValueError("Rohbytebindung abweichend: " + row["path"])
+    # Originalpins bleiben historisch bindend; nur der strikte Kern autorisiert
+    # die aktuelle vollstaendige S->C-Quelle. Kein optionaler Altpfad.
+    source_report = phase0_source_revision.verify_revision(binding, root, require_clean=require_clean)
     for row in binding["preservedFiles"] + binding["normativeFiles"]:
         if sha256(_regular_file(root, row["path"]).read_bytes()) != row["sha256"]:
             raise ValueError("Historische/Normquelle veraendert: " + row["path"])
@@ -221,7 +218,9 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
     head = git("rev-parse", "HEAD", root=root).decode().strip()
     return {"checkoutSha": head, "dirty": dirty, "contractSha256": sha256(CONTRACT.read_bytes()),
             "expected": {k: v["expected"] for k, v in tests.items()},
-            "sourceTrees": source_report["sources"], "rawFiles": len(binding["rawFiles"]),
+            "sourceTrees": source_report["sources"],
+            "rawFiles": len(binding["rawFiles"]),  # Historischer Kompatibilitaetszaehler, nicht aktueller Umfang.
+            "rawFilesScope": source_report["rawFilesScope"], "revision": source_report["revision"],
             "historicalFailures": reviews, "native": "NOT_RUN", "integrationBlocked": True,
             "mergeAuthorized": False, "releaseAuthorized": False}
 

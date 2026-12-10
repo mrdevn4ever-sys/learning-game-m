@@ -242,6 +242,41 @@ def output_file(path: Path, document: dict) -> None:
         stream.write("\n")
 
 
+@contextmanager
+def revision_runtime(name: str, source_root: Path, report: Path):
+    """CI-Kernproben aus dem externen Berichtbereich versorgen, nie aus Erbung."""
+    if name != "phase0-ci":
+        yield None
+        return
+    if not report.is_absolute():
+        raise ValueError("Quellrevisionsbericht verlangt absoluten externen Pfad")
+    runtime = report.parent / (report.name + ".revision-runtime")
+    for target in (report, runtime):
+        resolved = target.resolve()
+        if any(resolved.is_relative_to(root.resolve()) for root in (ROOT, source_root)):
+            raise ValueError("Quellrevisionsruntime gehoert ausserhalb der Quellen")
+        if os.name == "nt" and resolved.drive.upper() != "F:":
+            raise ValueError("Quellrevisionsruntime verlangt echtes F:")
+        for part in (target, *target.parents):
+            try:
+                info = part.lstat()
+            except FileNotFoundError:
+                continue
+            if part.is_symlink() or getattr(info, "st_file_attributes", 0) & 0x400:
+                raise ValueError("Umgeleiteter Quellrevisions-Berichtpfad")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    runtime.mkdir()  # Ein eigener Bereich pro Bericht; alte Belege nie wiederverwenden.
+    previous = os.environ.get("CHNOBEL_REVISION_RUNTIME")
+    os.environ["CHNOBEL_REVISION_RUNTIME"] = str(runtime)
+    try:
+        yield runtime
+    finally:
+        if previous is None:
+            os.environ.pop("CHNOBEL_REVISION_RUNTIME", None)
+        else:
+            os.environ["CHNOBEL_REVISION_RUNTIME"] = previous
+
+
 def run_lane(name: str, source_root: Path, report: Path, *, bind_only: bool = False) -> int:
     registry = load_registry()
     row = registry["suites"][name]
@@ -265,7 +300,10 @@ def run_lane(name: str, source_root: Path, report: Path, *, bind_only: bool = Fa
               "expectedTestIds": ids, "native": "NOT_RUN", "mergeAuthorized": False,
               "releaseAuthorized": False, "status": "BOUND_NOT_RUN"}
     if not bind_only:
-        result.update(execute_suite(suite, ids))
+        with revision_runtime(name, source_root, report) as runtime:
+            if runtime is not None:
+                result["revisionRuntime"] = str(runtime)
+            result.update(execute_suite(suite, ids))
         result["status"] = "PASS" if result["passed"] else "FAIL"
         try:
             bind_source(source_root, expected_source)
