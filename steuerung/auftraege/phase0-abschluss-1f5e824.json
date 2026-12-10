@@ -26,19 +26,19 @@
   "candidatePublication": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-02\\publication-01\\verification.json",
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
-    "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "8372d12fbe92ab8e51f73f879ccc83cc5722474c",
-    "index": "additions/phase0-close-1f5e824-completed-06.json",
-    "retainedCoverageIndexes": [
-      "additions/phase0-close-1f5e824-completed-05.json"
-    ],
-    "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-05\\archive-receipt.json",
-    "files": 123,
-    "bytes": 1521864,
-    "rawBytesVerified": true,
-    "remoteVerified": true,
-    "activeWorkerOutputsIncluded": false
-  },
+  "repository": "mrdevn4ever-sys/chnobel-archiv",
+  "commit": "5469a3f779593ce18dc638a7c0c7ca042b551261",
+  "index": "additions/phase0-close-1f5e824-completed-07.json",
+  "retainedCoverageIndexes": [
+    "additions/phase0-close-1f5e824-completed-06.json"
+  ],
+  "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-06\\archive-receipt.json",
+  "files": 87,
+  "bytes": 2023990,
+  "rawBytesVerified": true,
+  "remoteVerified": true,
+  "activeWorkerOutputsIncluded": false
+},
   "repairPublication": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/repairs-publication-01/verification.json",
   "registryRevision": {"sha": "8878cd2d3f70d6cb0689d23f397c9f8cc88017af", "status": "PASS_LOCAL_REGISTRY_ONLY", "evidence": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/rr1/verification.json", "publication": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/rr1/publication.json", "compilerRepairIncluded": false},
   "candidatePR": 4,
@@ -59,8 +59,10 @@
   "mergeAuthorized": false,
   "releaseAuthorized": false,
   "orders": [
-    {"id": "P0-RECOVERY-COMPATIBILITY-PROPOSAL-01", "state": "planned", "scope": "TECHNICAL_PROPOSAL_ONLY_NO_IMPLEMENTATION", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\order.md", "parentPrerequisite": "checkpoint-05 published; then fresh procedural input freeze"},
-    {"id": "P0-NATIVE-RUNNER-ACQUISITION-INTAKE-01", "state": "planned", "scope": "READ_ONLY_HOSTED_RUNNER_DIAGNOSIS_NO_RERUN", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\order.md", "parentPrerequisite": "checkpoint-05 published; then fresh procedural input freeze"},
+    {"id": "P0-RECOVERY-COMPATIBILITY-REVIEW-01", "state": "ready", "scope": "INDEPENDENT_TECHNICAL_PROPOSAL_REVIEW_ONLY", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-review-01\\order.md", "parentPrerequisite": "checkpoint-06 published then fresh input bindings", "implementationAuthorized": false},
+    {"id": "P0-NATIVE-RUNNER-EVIDENCE-02", "state": "ready", "scope": "FRESH_SMALLER_READ_ONLY_SOURCE_EVIDENCE_COMPLETION", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-evidence-02\\order.md", "parentPrerequisite": "checkpoint-06 published then fresh input bindings", "implementationAuthorized": false},
+    {"id": "P0-RECOVERY-COMPATIBILITY-PROPOSAL-01", "state": "done", "scope": "TECHNICAL_PROPOSAL_ONLY_NO_IMPLEMENTATION", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\order.md", "parentPrerequisite": "checkpoint-05 published; then fresh procedural input freeze", "inputBindings": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\input-bindings.json", "inputBindingsSha256": "e1ec450d6c24e7e1c39bda3fe21d6cf54230be5abb1289627cb6a4d3834dbce1", "dispatchReceipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\dispatch-actual.json", "delegation": "deleg_bdfa9de2", "child": "sa-0-5098eaf7", "workerState": "completed", "workerResult": "COMPLETE_PROPOSED_NOT_ACCEPTED", "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-06/verification.json", "result": "COMPLETE_AUTHOR_PROPOSAL_ONLY_PENDING_INDEPENDENT_REVIEW", "implementationAuthorized": false},
+    {"id": "P0-NATIVE-RUNNER-ACQUISITION-INTAKE-01", "state": "blocked", "scope": "READ_ONLY_HOSTED_RUNNER_DIAGNOSIS_NO_RERUN", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "sourceWrites": false, "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\order.md", "parentPrerequisite": "checkpoint-05 published; then fresh procedural input freeze", "inputBindings": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\input-bindings.json", "inputBindingsSha256": "f4c949faf65f0b6006eaa6fc065c9d2f045cccf3cb454f3e686eec78372f53ba", "dispatchReceipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\dispatch-actual.json", "delegation": "deleg_bdfa9de2", "child": "sa-1-3a1a7ebd", "workerState": "completed", "workerResult": "INCOMPLETE", "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-06/verification.json", "result": "INCOMPLETE_PRESERVED_FRESH_SMALLER_EVIDENCE_COMPLETION_REQUIRED", "implementationAuthorized": false},
     {"id": "P0-RECOVERY-IMAGE-INTAKE-01", "state": "done", "workerState": "completed", "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2", "delegationId": "deleg_630a3ad6", "subagentId": "sa-0-d0112183", "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\order.md", "inputBindings": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\input-bindings.json", "productReadOnly": true, "candidateApproved": false, "handoff": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-intake-01\\handoff.json", "workerResult": "COMPLETE_DIAGNOSIS_BLOCKED_REPAIR_SCOPE", "parentVerification": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-image-parent-01\\verification.json", "result": "COMPLETE_DIAGNOSIS_REPAIR_BLOCKED_BY_PRESERVATION_SCOPE", "repairState": "blocked"},
     {"id": "P0-SOURCE-REVISION-HOOK-01", "state": "done", "sourceSha": "a240be9b880bbdf692bfd7b75c19cde11513de5c", "worktree": "F:/Projects/Chnobel-Revision-Hook", "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-hook-01\\order.md", "scope": "THREE_FILES_MANDATORY_HOOK_AND_RUNTIME_ROUTE", "sourceWrites": true, "delegation": "deleg_bcf01b7c", "child": "sa-0-91d4f747", "workerState": "completed", "returnedSha": "df0c41a592fccd509f645456dfbc0acde02a1772", "handoff": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-hook-01\\handoff.json", "parentVerification": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\hook-parent-01\\verification.json", "publication": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\hook-publication-01\\verification.json", "acceptance": "SCOPED_HOOK_SYNTHETIC_ONLY", "remoteVerified": true},
     {"id": "P0-SOURCE-REVISION-CORE-01", "state": "done", "sourceSha": "769fcbd10ad9b75808ec74929070425bf2b5dd37", "worktree": "F:/Projects/Chnobel-Revision-Core", "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\revision-core-01\\order.md", "scope": "NEW_CORE_AND_TEST_ONLY_NOT_HOOKED", "sourceWrites": true, "delegation": "deleg_305eeee6", "child": "sa-0-b2d65c02", "workerState": "completed", "returnedSha": "a240be9b880bbdf692bfd7b75c19cde11513de5c", "parentVerification": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-parent-01\\verification.json", "publication": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-publication-01\\verification.json", "acceptance": "SCOPED_UNHOOKED_CORE_ONLY", "remoteVerified": true},

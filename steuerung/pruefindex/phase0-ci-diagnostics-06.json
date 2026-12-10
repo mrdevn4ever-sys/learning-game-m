@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "subject": "Technischer ImageOS-Autorenentwurf und unvollständige native Runnerdiagnose; keine Freigabe",
+  "candidateSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "proposalSha256": "96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150",
+  "delegation": "deleg_bdfa9de2",
+  "roles": [
+    {
+      "task": "P0-RECOVERY-COMPATIBILITY-PROPOSAL-01",
+      "role": "Autor",
+      "result": "PROPOSED_NOT_ACCEPTED",
+      "complete": true,
+      "independentReview": false
+    },
+    {
+      "task": "P0-NATIVE-RUNNER-ACQUISITION-INTAKE-01",
+      "role": "Read-only Diagnose",
+      "result": "INCOMPLETE",
+      "complete": false,
+      "independentReview": false
+    }
+  ],
+  "findings": [
+    "C und707 getrackte Produktdateien unverändert; kein Produktpatch oder neuer Kandidat.",
+    "Elternaufnahme:17/18 Festbindungen und20/18 Artefakte der jeweiligen Abgabe geprüft.",
+    "Autorenentwurf794 Wörter; acht prospektive Pfade, zwei ImageOS-Ausdrucksbereiche; Umsetzung nicht erlaubt.",
+    "Entwurf verlangt exakten Zusatzwert win25-vs2026, keine allgemeine Suffixfreigabe.",
+    "94 reine AST-Fälle je Fassung,43 Workflowmutationen und fünf Pflichtschritte sind Autorenbelege, keine ausgeführte Produkt-/Storageabnahme.",
+    "Verworfene -ceq-Hypothese und ihr NUL-Gegenbeispiel bleiben erhalten.",
+    "Unabhängiges technisches Review aller Pfade/aktuellen Mutationen und Erhaltungskonflikte fehlt; positiver Entwurf ist keine Ausnahme.",
+    "Native Intakeabgabe bleibt INCOMPLETE: zwei Quotes zu kurz, --evidence wegen fehlender Quellenquotes gescheitert; Originale unverändert.",
+    "Native Jobs149225716951/149247493974 cancelled ohne Runner/Schritte; konkrete Akquisitionsursache unbelegt, kein dritter Retry.",
+    "Formausnahmen: begrenzter STATUS-Lesebereich überschritten, automatische C:-Captures und ergänzende Skillbindungen dokumentiert; keine daraus konstruierte Produktablehnung.",
+    "Frische Aufträge Review01/Quellenabschluss02 vorbereitet; weder neue Umsetzung noch nativer Lauf freigegeben."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\proposal.md",
+      "sha256": "96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150",
+      "bytes": 8288
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\handoff.json",
+      "sha256": "145db3b6fe0c043af04c1e91c99f2b2aa4be3dc5ae98b4d59d4d13f7e073b3a1",
+      "bytes": 20946
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-compatibility-proposal-01\\attempt-02\\probe-summary.json",
+      "sha256": "e52e77fa3e87c24c7618befb3d1337bc6dc36fad4cb1b14906e402a5572be499",
+      "bytes": 1520
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\handoff.json",
+      "sha256": "19bc504ad50a12dd2107212ce0bb31979b4d104d2e4e9d7893edd1c5456ed07e",
+      "bytes": 34792
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\verification.json",
+      "sha256": "c5f7d1ca5d0b0f6f15a09f50b018e31d956588d6ebc252f79aab117e7d50fb33",
+      "bytes": 5128
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\native-runner-intake-01\\citation-verification.json",
+      "sha256": "34db1e6dd85b583dd9d39a61d83e299bcea2a29bbcc31ac876558c67c8e3aef7",
+      "bytes": 1211
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\returns-parent-06\\verification.json",
+      "sha256": "9fac6414d1ecbbfc60ee3324fb91608bc8a23be2e208a4e0e05eb04fad60a790",
+      "bytes": 9052
+    }
+  ],
+  "archive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "5469a3f779593ce18dc638a7c0c7ca042b551261",
+    "index": "additions/phase0-close-1f5e824-completed-07.json",
+    "retainedCoverageIndexes": [
+      "additions/phase0-close-1f5e824-completed-06.json"
+    ],
+    "receipt": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\checkpoint-06\\archive-receipt.json",
+    "files": 87,
+    "bytes": 2023990,
+    "rawBytesVerified": true,
+    "remoteVerified": true,
+    "activeWorkerOutputsIncluded": false
+  },
+  "parentVerification": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\returns-parent-06\\verification.json",
+  "candidateApproved": false,
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false,
+  "nativeTests": "NOT_RUN"
+}
