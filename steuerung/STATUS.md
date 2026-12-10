@@ -1,19 +1,21 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
+BETRIEB: INTERAKTIV_AKTIV
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-10
-FORTSETZUNGSAUFTRAG: Nach «Weiter bis commit dann stop» nur dieser Checkpoint, danach ausdrückliche Nutzerpause. Umsetzung bleibt autorisiert, Ausführung bis neuem «Chnobel weiter» gesperrt.
+FORTSETZUNGSAUFTRAG: «Chnobel weiter ab Checkpoint d33fc2f»: zuerst unveränderte Produktsicherung, dann frische Teilstandsprüfung und exakte Kandidatenabnahme; Merge erst über alle Gates.
 
-## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+## Aktueller Auftrag ab d33fc2f – Codesicherung und Kandidatenabnahme
 
-- Betrieb PAUSIERT_AUF_NUTZERWUNSCH nach diesem Checkpoint, Umfang25.D.1/16 Enthaltungsregressionen unverändert; Cron bleibt aus. Gemeinsamer aktueller Auftragsindex: `steuerung/auftraege/phase0-03-implementation-20261210.json`.
-- Batch `deleg_996ab68f` vollständig zurückgekehrt. Swift `34fe0d7757404758365ce25ab7bcc76ce1bffd49`, Referenz `02ffab7769d622ffd40ccea049f5860f94ab3844`, Recovery-Teilcommit `5b28ed056f820794345bec9ce446e79a57085825`. Keine Selbstfreigabe.
-- Eigene Elternnachtests an sauberen Komponenten: Referenz232 Legacy/424 neue Tests PASS; Swift68 statische Tests PASS, je keine Fehler/Skips. Norm/Annahme unverändert. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/parent/component-verification.json`.
-- Exakte Produktbäume lokal zusammengeführt in `feat/phase0-03-integration` am Ausgang `e7950e725f6187a019598a705a3b64635e595919`. Keine integrierte Abnahme: native Ausführung, Swift-/Referenzparität und fremdes Code-Review NOT_RUN. Historische FAILs/Integrationssperre unverändert.
-- Beide Folgeaufträge für natives Kandidatenharness und echte F:-Volumebereitstellung wurden durch ein Ausführungslimit unvollständig beendet. Keine Abnahme/keine neuen Commits daraus; fünf unversionierte CI-Dateien sowie Recovery-Workflow/Volume-Helfer bleiben als ungeprüfte Teilstände erhalten. Keine lebenden Subagenten. Pausenindex: `F:/ChnobelRuntime/implementation/phase0-03-20261210/pause-checkpoint/pause.json`.
-- Kein Gesamt-CI-PASS, Fremdreview oder Merge. Keine weitere Umsetzung, CI, Apple-Aktion oder automatische Fortsetzung; erst ein neuer ausdrücklicher Nutzerauftrag hebt die Pause auf. main bleibt unverändert.
+- Betrieb INTERAKTIV_AKTIV durch ausdrückliches «Chnobel weiter ab Checkpoint d33fc2f»; keine Nutzerpause. Cron bleibt aus. Neuer Auftragsindex: `steuerung/auftraege/phase0-03-ci-resume-20261210.json`; alte Dispatchs bleiben historische, terminale Vorgänge.
+- Vier Produktstände unverändert gepusht und remote zurückgelesen: Swift `34fe0d7757404758365ce25ab7bcc76ce1bffd49`, Referenz `02ffab7769d622ffd40ccea049f5860f94ab3844`, Recovery `5b28ed056f820794345bec9ce446e79a57085825`, Integration `e7950e725f6187a019598a705a3b64635e595919`. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/push-receipt/remote-readback.json`. Push ist keine Abnahme; main unverändert.
+- Neue feste Sicherungsregel: jeden Produktcommit vor jedem Checkpoint und jeder Pause auf seinen Produktbranch pushen und Remote-SHA zurücklesen. Private Rohdatensicherung ersetzt das nicht.
+- Sieben Teilstände in drei frischen Aufträgen geprüft, korrigiert und elternseitig nachgetestet; Bindung 1db568dd59f5c784756d968c1ea4ad5c63440c8a, Parität 2a9b07bdfd0971a2048c7bc44355feef2965ad25 und Volume 9d59d729405fd0058214df448fcb13538829377b separat gepusht/remote bestätigt. Keine native Ausführung und keine Fremdabnahme daraus. Alte Abbrüche bleiben NICHT DURCHGEFÜHRT.
+- Integration 0833f306913e3cd18989e617fef98392032b5cbe gepusht/remote bestätigt: sechs Produktbäume und historische Helfer/FAILs unverändert, zentrale ADR0009-Kopie korrekt gebunden. Ein neuer Testfixture wurde auf den exakten aktuellen Commit statt die alte Assembly gebunden; frühere Fehlversuche bleiben erhalten.
+- Am exakten sauberen 0833f306: Referenz232/424, Swift68 statisch, neue CI-Helfer217 und integrierte Recovery83 jeweils ohne Fehler/Skips bestanden. Die Recovery-Komponente hatte71; die Integrationsquelle enthält zusätzlich12 unveränderte Restore-Deadline-Tests. Beleg F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/parent/intake.json. Native488 Definitionen weiterhin NOT_RUN.
+- Zwei kleine Folgeaufträge für Nativtreiber und Quellen-/Workflowverdrahtung sind separat disponiert; Rückgaben erst nach Elternprüfung übernehmen. Aktuelle IDs/Schreibbereiche im gemeinsamen Auftragsindex; höchstens drei Kinder, Cron aus. Swift-/Referenzparität für9 Kernfälle/16 Enthaltungen, echter Runner-F:-Lauf und fremdes Code-Review stehen aus.
+- Kein Gesamt-CI-PASS, keine neue Fremdabnahme, kein Merge. Historische FAILs/D08 und Integrationssperre unverändert. Erst alle Gates grün erlauben Merge über PR, danach fünf Betriebsproben und TestFlight-Durchstich.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

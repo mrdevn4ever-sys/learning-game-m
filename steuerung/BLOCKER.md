@@ -4,10 +4,10 @@ Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ält
 
 ## Aktuelle Sperren 2026-12-10
 
-- Ausführung nach diesem Checkpoint auf Nutzerwunsch pausiert. Beide CI-Folgeaufträge wegen Ausführungslimit unvollständig, Teilstände gesichert und nicht als Kandidatenabnahme gewertet. Keine aktiven Subagenten; Cron bleibt disabled/paused.
+- Nutzerpause durch ausdrückliche Fortsetzung ab d33fc2f aufgehoben. Beide alten CI-Folgeaufträge bleiben NICHT DURCHGEFÜHRT; neue getrennte Teilstandsprüfungen gemäss `steuerung/auftraege/phase0-03-ci-resume-20261210.json`. Produktsicherung abgeschlossen, kein Abnahme-PASS daraus. Cron bleibt disabled/paused.
 
 - Native Ausführung und Swift-/Python-Parität des neuen integrierten Kandidaten fehlen; 488 Swift-Definitionen sind nur Quellinventur. Die getrennten grünen Elternläufe (Referenz232/424, Swift68 statisch) ersetzen keine native oder Gesamt-CI-Abnahme.
-- SUBST auf C:/D: genügt dem unveränderten F:-Guard nicht: `Path.resolve()` erreicht das physische Ziellaufwerk. Neuer Runnerauftrag bereitet daher eine gleichwertige, ausschliesslich runner-eigene temporäre VHD mit echtem F:-Volume vor (ADR0009). Lokal keine Datenträgeränderung; CI-Ausführung noch NOT_RUN. Pfadschutz/Recovery-Tests/Produktcode/Sollwerte unverändert.
+- SUBST auf C:/D: genügt dem unveränderten F:-Guard nicht. Der sichere runner-eigene VHD-Helfer ist übernommen und parser-/ABI-/mockgeprüft; keinerlei lokale Datenträgeroperation. Echter GitHub-Windows/F:-Lauf bleibt NOT_RUN. Voller integrierter Recovery-Nenner83, nicht der ältere Komponenten-Nenner71. Neue Quellen-/Workflowverdrahtung und Nativtreiber sind noch nicht elternabgenommen.
 - Fremdes Code-Review des exakten neuen Kandidaten fehlt. Die drei alten FAILs, das historische D08-Soll und `review_gate.py` bleiben erhalten; D08 ist nicht angenommen, separate prospektive ADR0007-Policytests sind erforderlich. Kein Greenwashing eines strikten historischen Vergleichs.
 - Live-GitHub-Inventur: Produktrepository hat weiterhin null Repository-Secrets; Apple-Signing/Upload damit nicht konfiguriert. Separate Prüf-/Releaseidentitäten, ACL-/Negativtests und privater Artefaktpfad bleiben unbewiesen. Kein TestFlight-/Releaseversuch, keine Gruppen/Einladungen. Unabhängige Implementierung/CI-Arbeit läuft weiter.
 - main unverändert geschützt gegen Force-Push/Löschung, PR/Adminschutz aktiv; Pflichtstatusliste noch nicht eingerichtet. Einrichtung erst mit den tatsächlichen Kandidatenjobs, nie als Ersatz ihrer Ausführung. Aktuelle Dispatchs siehe gemeinsamen Auftragsindex.
