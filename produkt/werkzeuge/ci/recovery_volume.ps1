@@ -21,6 +21,17 @@ function Assert-HostedRunner {
         $env:ImageOS -notmatch '^win[0-9]{2,4}$' -or
         $env:GITHUB_RUN_ID -notmatch '^[1-9][0-9]*$' -or
         $env:GITHUB_RUN_ATTEMPT -notmatch '^[1-9][0-9]*$') {
+        # Nur Wahrheitswerte der unveraenderten Teilbedingungen, keine Rohumgebung.
+        Write-Output ('Recovery host predicates: Win32NT={0}; Is64BitProcess={1}; RUNNER_ARCH={2}; RUNNER_TEMP={3}; GITHUB_ACTIONS={4}; RUNNER_ENVIRONMENT={5}; RUNNER_OS={6}; GITHUB_JOB={7}; ImageOS={8}; GITHUB_RUN_ID={9}; GITHUB_RUN_ATTEMPT={10}' -f
+            ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT),
+            [Environment]::Is64BitProcess,
+            ($env:RUNNER_ARCH -ceq 'X64'),
+            ($env:RUNNER_TEMP -match '^[A-EG-Za-eg-z]:[\\/]'),
+            ($env:GITHUB_ACTIONS -ceq 'true'), ($env:RUNNER_ENVIRONMENT -ceq 'github-hosted'),
+            ($env:RUNNER_OS -ceq 'Windows'), ($env:GITHUB_JOB -ceq 'recovery-drill'),
+            ($env:ImageOS -match '^win[0-9]{2,4}$'),
+            ($env:GITHUB_RUN_ID -match '^[1-9][0-9]*$'),
+            ($env:GITHUB_RUN_ATTEMPT -match '^[1-9][0-9]*$'))
         throw 'Nur ein echter wegwerfbarer GitHub-Windows-Recovery-Job ist erlaubt.'
     }
     $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
