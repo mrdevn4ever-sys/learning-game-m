@@ -1,13 +1,14 @@
 # Blocker
 
-Stand: 2026-12-10. BETRIEB: INTERAKTIV_AKTIV_PHASE0. Neue ausdrückliche Fortsetzung ab 1f5e824, nur bis Abschluss Phase 0. Historische Abschnitte unten bleiben erhalten.
+Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Nutzerauftrag88308 begrenzt diese Sitzung auf den nächsten Commit/Push und Stop; Fortsetzung nur ausdrücklich. Historische Abschnitte unten bleiben erhalten.
 
 ## Aktuelle Sperren
 
-- Kandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Lokale1441 und CI-Preflight1312 Fälle bestanden, jeweils52 historische separat; keine Addition. Recovery/Veto FAIL, nativer Teststart fehlt. Fremdes Gesamt-Code-Review und authentischer Freigabebeleg offen.
-- Recoveryentwurf bleibt ohne unabhängigen vollständigen Review und ohne Erhaltungsausnahme. Review01 INCOMPLETE, nicht nachträglich aufgewertet. Quellenprüfung zeigt zu klärende Widersprüche zwischen Suffix-Negativtest und Entwurf sowie zwischen unveränderten Fixtureasserts705/706 und vollständigem Stand706/707; aktuelle554 Identitäten müssen vollständig erhalten bleiben. Frische Teilscopes02A/02B, keine Umsetzung/Guardumgehung/Host-Volumeaktion.
-- Native Quellenprüfung02 vollständig/elterngeprüft. CI48567367763/1 und /2 cancelled vor jedem Schritt; Akquisitionsfehler belegt, konkreter Konto-/Kapazitäts-/Schedulergrund weiterhin unbekannt. Kein dritter blinder Retry, Runner-/Tarifwechsel oder nativer PASS. Ein weiterer Ursachenbeleg müsste jobgebunden sein; Quellendokumentation allein erklärt keine Schedulerentscheidung.
-- Integrationswächter weiterhin Exit2 wegen historischer Steuerungs-Treebindung; S→C-Bindung ersetzt keine Vetoherkunft oder authentische Freigabe. Alte FAILs bleiben archiviert/aktiv. Ablösung nur durch belegte neue Befunde, fremdes ACCEPT und alle grünen Pflichtjobs; kein eigenes Freigabe-JSON oder Dummy-PASS, kein Merge.
+- BETRIEB PAUSIERT_AUF_NUTZERWUNSCH durch Auftrag88308. Nur nächster Checkpoint/Push und danach Stop; keine automatische Fortsetzung aus Rückläufen, Limitreset oder Cron.
+- Kandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Recovery/Veto FAIL; native Akquisition ohne Teststart. Gesamt-Code-Review, Parität, authentischer Freigabebeleg, Merge/main-CI, Betriebsproben und TestFlight offen. Apple nicht alleiniger Blocker.
+- Beide Teilreviews02A/02B zurück, deklariert CHANGES_REQUIRED; Elternprüfung pausiert. Berichtete offene Punkte: vollständige gebundene Guardmatrix, explizite prospektive Erwartungsautorisierung, Fixtureassert-Konflikt705/706 gegen706/707, vollständige Erhaltung aktueller554 Identitäten. Keine Umsetzung/Ausnahme durch diese Sicherung.
+- Guard-Abschlussprüfungen scheiterten nach dem Schreiben; Berichte und sämtliche Fehlerbelege unverändert sichern. Werkzeug-/Formfehler allein machen nach25.C kein vollständiges Votum ungültig; die tatsächliche Vollständigkeit/Bindung/Unabhängigkeit ist nach ausdrücklicher Fortsetzung abschliessend zu prüfen. Kein Ersatz-PASS und kein neuer Auftrag während der Pause.
+- Native Runnerursache bleibt konkret unbekannt; kein dritter blinder Retry oder Konto-/Runnerwechsel. Alte FAILs/Veto weiter aktiv; Freigaben false.
 
 ## Apple-Startpaket und isolierter Release-Kontext
 

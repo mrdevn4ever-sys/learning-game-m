@@ -1,15 +1,14 @@
 # Chnobel: Phase 0 vollständig abschliessen
 
-Stand: 2026-12-10. BETRIEB: INTERAKTIV_AKTIV_PHASE0. Ausdrücklicher neuer Auftrag ab 1f5e824 hebt die frühere Nutzerpause auf; er erlaubt keine Phase 1. Cron bleibt aus, höchstens drei Subagenten.
+Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Nutzerauftrag88308 setzt die neue Pause nach dem nächsten Commit/Push; keine automatische Fortsetzung und keine Phase 1. Cron bleibt aus, höchstens drei Subagenten.
 
 ## Nächste ausführbare Schritte
 
-1. deleg_a4b692b9 ist terminal und in returns-parent-07/verification.json aufgenommen. Native Quellenprüfung02 done/diagnosis only; ursprünglicher Intake01 und Review01 bleiben INCOMPLETE. Alte Dispatches nicht wiederverwenden. Produkt C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert.
-2. Zwischencheckpoint07/privates Archiv publizieren und exakt zurücklesen, danach frische08-Bindungen für P0-RECOVERY-REVIEW-02A-GUARD und P0-RECOVERY-REVIEW-02B-SOURCE. Aktive IDs und Elternreceipts nur im Auftragsindex; vor erneutem Dispatch dessen tatsächlichen Stand prüfen.
-3. 02A prüft Guard/Workflow/Erhaltungsgrenze mit eigener reiner AST-Probe;02B prüft statisch S→C, vollständige aktuelle Identitäten und Fixtureasserts. Beide decken ausdrücklich nur ihren Teil ab. Keine Summe von Teilvoten als vollständige unabhängige Rollen-/Kandidatenannahme. Unvollständige Altbelege unverändert, höchstens eine Überarbeitung und zweite Prüfrunde nach25.E; keine Grenze durch Beratung aufheben.
-4. Konkreten nativen Akquisitionsgrund offenlassen. Keine weitere Netz-/CI-/Kontoeinwirkung aus dem abgeschlossenen Quellenauftrag. Neue Ausführung nur aus belegter neuer Hypothese und eigenem zulässigem Auftrag, kein blinder dritter Retry.
-5. Jede später erlaubte Produktänderung erzeugt neuen S→Manifest→C-Freeze und vollständige aktuelle Abnahme, einschliesslich435/32/21 nativen Sollidentitäten, Parität und fremdem Gesamt-Code-Review. Historisches Veto nur authentisch ablösen; PR4/main-Merge erst mit sämtlichen Gates.
-6. Danach fünf Betriebsproben und interner TestFlight-Durchstich, kein Neubau beim Export, keine Gruppen/Einladungen. Phase0-Abschlussbericht/PAUSIERT_NACH_PHASE0 erst bei vollständigen Belegen; BLOCKIERT_STARTPAKET nur bei ausschliesslichen Startpaketlücken. Keine Phase1, Cron aus.
+1. STOP nach diesem verifizierten Checkpoint08. Nutzerauftrag88308 hat die interaktive Fortsetzung beendet; keine automatische Wiederaufnahme, keine neuen Delegationen, Prüfungen, Produktpatches, CI-Läufe oder Uploads. Cron bleibt aus. Nur ein neuer ausdrücklicher Nutzerauftrag erlaubt weitere Arbeit.
+2. Bei ausdrücklicher Fortsetzung zuerst checkpoint-08/checkpoint-publication.json, pause-intake.json, aktueller Auftragsindex und Live-SHAs abgleichen. Keine alten Dispatches wiederverwenden. Produkt C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 blieb unverändert.
+3. Dann die bereits zurückgegebenen Teilreviews02A/02B abschliessend nach25.C aufnehmen: exaktes Ziel, Vollständigkeit, Unabhängigkeit. Beide deklarieren CHANGES_REQUIRED; Guard-Abschlussfehler/Diagnoseabweichungen erhalten und nicht automatisch als fachliche Ungültigkeit werten. Elternprüfung derzeit NOT_RUN_PAUSED; kein Ganzrollen-/Kandidatenvotum.
+4. Erst nach dieser Aufnahme über die eng begrenzte prospektive Korrektur innerhalb25.E entscheiden. Keine neue Umsetzung erteilt; Kandidatenänderung verlangt neuen S→Manifest→C-Freeze und alle aktuellen Abnahmen. Alte FAILs, Sollwerte und Erhaltungsgrenzen bleiben.
+5. Native/Recovery/Parität/Gesamt-Code-Review und authentische Freigabe müssen vor PR4/main-Merge bestehen; danach fünf Betriebsproben und TestFlight. Phase0 nicht abgeschlossen, Phase1 nicht autorisiert. BLOCKIERT_STARTPAKET erst bei ausschliesslichen Startpaketlücken, nicht bei den heutigen technischen Sperren.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

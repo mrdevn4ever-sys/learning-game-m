@@ -1,19 +1,19 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: INTERAKTIV_AKTIV_PHASE0
+BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-10
-AKTUELLER_AUFTRAG: Phase 0 ab Checkpoint 1f5e824 vollständig abschliessen, danach PAUSIERT_NACH_PHASE0. Phase 1 ausdrücklich nicht autorisiert.
+AKTUELLER_AUFTRAG: Nutzerauftrag88308 – nächster Checkpoint committen/pushen, dann Stop. Fortsetzung nur auf neuen ausdrücklichen Auftrag; Phase0 nicht abgeschlossen, Phase1 nicht autorisiert.
 
 ## Aktueller Ausführungsstand
 
-- Exakter Kandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert/publiziert, Draft-PR4. Lokal1441 Kandidatenfälle; CI48567367763/1 Preflight1312, jeweils52 historische separat. Recovery/Veto FAIL; native Tests NOT_RUN. Keine neue Produktänderung oder Freigabe.
-- Batch deleg_a4b692b9 terminal, Elternaufnahme returns-parent-07/verification.json:707 Produktdateien unverändert; native Quellenabgabe vollständig mit erneut erfolgreichem Zitationscheck. Beide nativen Jobs cancelled mit0 Schritten; konkreter Schedulergrund unbekannt. Drei übernommene Jobresultate zählen nicht als neue Ausführung. Native-Intake01 bleibt historisch INCOMPLETE.
-- Kompatibilitätsreview01 bleibt INCOMPLETE/kein Votum: eigene AST-Probe, Schlussbindung und finale Abgabe fehlen. Sieben vorhandene Dateien erhalten. Teilbefunde sind keine unabhängige Freigabe; Entwurf96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150 unverändert PROPOSED_NOT_ACCEPTED.
-- Neue kleine Nur-Lese-Scopes02A/02B vorbereitet: Guard/Workflow samt reiner AST-Probe getrennt von S→C/Fixture/Registry. Teilabgaben sind keine vollständige Rollen-/Kandidatenfreigabe; Details und aktive IDs ausschliesslich im Auftragsindex. Launcher auf F: vorgeprüft, keine Host-Volumeaktion.
-- Neuer Zwischencheckpoint07 sichert vollständigen Quellenabschluss, unvollständiges Review und Elternaufnahme; genaue Publikationsbelege extern unter checkpoint-07/. Vorheriger Checkpoint8149dc12a7f116efdc2e4c1a0245b78560d17689/Archiv5469a3f779593ce18dc638a7c0c7ca042b551261 bleiben erhalten.
-- Gesamt-Code-Review, authentischer Freigabebeleg, echte native/Recovery-Abnahme und Parität, Merge/main-CI, Betriebsproben und TestFlight offen. Apple nicht alleiniger Blocker. Phase0 interaktiv aktiv, Phase1 nicht autorisiert, Cron aus; keine Abschlussmeldung/Nutzerpause.
+- Nutzerauftrag88308: «Komm zum nöchsten commit push und stop». Ausschliesslich dieser Sicherungs-/Publikationscheckpoint08; danach keine Aufträge, Prüfungen, Implementierung, CI-Läufe oder Uploads bis zu einer ausdrücklichen Fortsetzung. ZUSTAND bleibt IN_ARBEIT; Phase0 ist nicht abgeschlossen.
+- Produktkandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert/publiziert, Draft-PR4. Lokal1441 Kandidatenfälle und CI-Preflight1312, jeweils52 historische separat; Recovery/Veto FAIL, native Tests NOT_RUN. Keine neue Produkt- oder Mergefreigabe.
+- deleg_c08f0248 ist terminal; keine aktiven Subagenten oder Produktwriter. Beide Teilreview-Abgaben deklarieren CHANGES_REQUIRED. Rohabgaben inklusive Guard-Abschlussfehlern bleiben unverändert erhalten; finale Elternprüfung NOT_RUN_PAUSED, keine Summe von Teilabgaben als ganze Rollen-/Kandidatenfreigabe.
+- Guard-Teilrückgabe berichtet154 Fälle je Fassung/308 Auswertungen mit12 Diagnoseabweichungen; kein pauschaler Probe-PASS. Quellen-Teilrückgabe nennt den Konflikt705/706 gegen706/707 und die Erhaltung der aktuellen554 Identitäten. Diese Angaben werden hier als Rücklauf, nicht als neue Abnahme verbucht.
+- Native Quellenprüfung02 war separat vollständig elterngeprüft; konkreter Akquisitionsgrund weiter unbekannt. Die älteren INCOMPLETE-Abgaben bleiben unverändert. Keine neue Reparatur- oder Reviewdelegation erstellt.
+- Pausebeleg checkpoint-08/pause-intake.json; private Sicherung und exakte Commit-/Remotequittung unter checkpoint-08/. Vorheriger veröffentlichter Controller94b14ee364d68c9d592beaf3c538f8e8ea728e21. Cron26647d618052 disabled/paused; Wiederaufnahme nur auf neuen ausdrücklichen Auftrag.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ownerRequest": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\owner-request.md",
   "resumeFrom": "1f5e8244e02695bfb5cbdaf7ce8697e4f892d14e",
-  "state": "running",
+  "state": "blocked",
   "phase": 0,
   "phase1Authorized": false,
   "maxConcurrentSubagents": 3,
@@ -27,14 +27,14 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "f2a7f51d53d66b96201b2fc0c14f55f552eb9206",
-    "index": "additions/phase0-close-1f5e824-completed-08.json",
+    "commit": "7ff8d4f98264817f81092f5a7554398b1008cc3d",
+    "index": "additions/phase0-close-1f5e824-paused-08.json",
     "retainedCoverageIndexes": [
-      "additions/phase0-close-1f5e824-completed-07.json"
+      "additions/phase0-close-1f5e824-completed-08.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-07/archive-receipt.json",
-    "files": 93,
-    "bytes": 1780519,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-08/archive-receipt.json",
+    "files": 107,
+    "bytes": 2361465,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -335,7 +335,7 @@
     },
     {
       "id": "P0-RECOVERY-REVIEW-02A-GUARD",
-      "state": "ready",
+      "state": "verifying",
       "scope": "GUARD_WORKFLOW_PURE_AST_PART_ONLY",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "sourceWrites": false,
@@ -344,11 +344,23 @@
       "implementationAuthorized": false,
       "wholeRoleVote": false,
       "consultationRound": 1,
-      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08"
+      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08",
+      "workerState": "completed",
+      "delegation": "deleg_c08f0248",
+      "child": "sa-0-aa5d85d2",
+      "inputBindings": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/input-bindings.json",
+      "inputBindingsSha256": "a7b421db8766db5b834c7e89e72f42f349461de920767e34e7a59e5f57e66a99",
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08/recovery-review-02a-guard.json",
+      "workerResult": "COMPLETE",
+      "declaredVerdict": "CHANGES_REQUIRED",
+      "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/handoff.json",
+      "handoffSha256": "4ac66d5f5fae6c62e2ef4e7e33f0027fdc9029c0d1b20f04cadec44aae6fc9c6",
+      "parentVerification": "NOT_RUN_PAUSED",
+      "result": "RETURN_PRESERVED_PENDING_PARENT_REVIEW_AFTER_EXPLICIT_RESUME"
     },
     {
       "id": "P0-RECOVERY-REVIEW-02B-SOURCE",
-      "state": "ready",
+      "state": "verifying",
       "scope": "SOURCE_BINDING_STATIC_PART_ONLY",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "sourceWrites": false,
@@ -357,7 +369,19 @@
       "implementationAuthorized": false,
       "wholeRoleVote": false,
       "consultationRound": 1,
-      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08"
+      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08",
+      "workerState": "completed",
+      "delegation": "deleg_c08f0248",
+      "child": "sa-1-50514130",
+      "inputBindings": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/input-bindings.json",
+      "inputBindingsSha256": "ef3a59658f39de6d1e440db0ae9c2c6a3de23de2e2102bbc2d7957df0f984de2",
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-dispatch-08/recovery-review-02b-source.json",
+      "workerResult": "COMPLETE",
+      "declaredVerdict": "CHANGES_REQUIRED",
+      "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/handoff.json",
+      "handoffSha256": "4f50b98007d133ef61513e7807eb65cbf59462b6c9ba369c54552366843d9abf",
+      "parentVerification": "NOT_RUN_PAUSED",
+      "result": "RETURN_PRESERVED_PENDING_PARENT_REVIEW_AFTER_EXPLICIT_RESUME"
     }
   ]
 }

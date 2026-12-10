@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "question": "Nutzerauftrag88308: nächste Sicherung/Commit/Push und anschliessend Stop; keine weitere Review- oder Produktarbeit",
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "sourceTree": "a0c8a6290177eaa0a55652d6498c8fe146ac6e67",
+  "proposalSha256": "96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150",
+  "scope": "BACKUP_ONLY_PAUSE_NOT_ACCEPTANCE",
+  "operationState": "PAUSIERT_AUF_NUTZERWUNSCH",
+  "resumeRequiresExplicitUserRequest": true,
+  "roles": [
+    {
+      "id": "P0-RECOVERY-REVIEW-02A-GUARD",
+      "part": "GUARD_WORKFLOW",
+      "declaredCompletion": "COMPLETE",
+      "declaredVerdict": "CHANGES_REQUIRED",
+      "parentVerification": "NOT_RUN_PAUSED",
+      "wholeRoleVote": false
+    },
+    {
+      "id": "P0-RECOVERY-REVIEW-02B-SOURCE",
+      "part": "SOURCE_BINDING",
+      "declaredCompletion": "COMPLETE",
+      "declaredVerdict": "CHANGES_REQUIRED",
+      "parentVerification": "NOT_RUN_PAUSED",
+      "wholeRoleVote": false
+    }
+  ],
+  "findings": [
+    "deleg_c08f0248 terminal; keine aktiven Subagenten oder Produktwriter.",
+    "Beide Teilabgaben deklarieren CHANGES_REQUIRED; Rohabgaben unverändert gesichert. Elternaufnahme pausiert, keine Ganzrollen-/Kandidatenannahme.",
+    "Guard-Abgabe und nachgelagerte Abschlussfehler bleiben erhalten; Bericht behauptet keinen pauschalen Probe-PASS.",
+    "Berichtete offene Punkte: gebundene Matrix/Erwartungsautorisierung sowie Fixtureassert-Konflikt und Erhalt aktueller Identitäten. Keine Umsetzung autorisiert.",
+    "Nur Archiv-/Dokumentcheckpoint, keine neuen Produkttests, CI-Dispatches oder Reparaturaufträge.",
+    "Produkt C unverändert, bestehende FAILs/Veto und offene native Abnahme bestehen fort.",
+    "Chnobel-Cron disabled/paused; ausdrücklicher neuer Nutzerauftrag vor jeder Fortsetzung erforderlich."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/handoff.json",
+      "sha256": "4ac66d5f5fae6c62e2ef4e7e33f0027fdc9029c0d1b20f04cadec44aae6fc9c6",
+      "bytes": 32539
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/review.md",
+      "sha256": "1b41c26f0bdad7ba315382e7c7fa342330c1d3339a070c2b607e2e6632851600",
+      "bytes": 4940
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/final-01/stderr.txt",
+      "sha256": "bd4eff40e556f4d62a8c6a15f291f3e42516de89881194816dbbb671b0e4a90c",
+      "bytes": 521
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/final-02/stderr.txt",
+      "sha256": "4c4aad1ca32ac0689958fcfebf78db7245486b57439963725731ccaa2aa3700f",
+      "bytes": 496
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/handoff.json",
+      "sha256": "4f50b98007d133ef61513e7807eb65cbf59462b6c9ba369c54552366843d9abf",
+      "bytes": 23871
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/review.md",
+      "sha256": "56150955c58743abca7c7cfe383d094eb31d22a14fc5b4002abd46e007f00c39",
+      "bytes": 4323
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/delivery-verification.json",
+      "sha256": "15173c74bf253e97c2d6cab53fd7b480741d897d1a939b1d15847f6de92c0094",
+      "bytes": 2203
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-08/pause-intake.json",
+      "sha256": "461c4c17824e9d149e9c5d640c82e0f188ea22972152139eceb9d11980c33c1c",
+      "bytes": 2048
+    }
+  ],
+  "archive": {
+    "archiveCommit": "7ff8d4f98264817f81092f5a7554398b1008cc3d",
+    "index": "additions/phase0-close-1f5e824-paused-08.json",
+    "files": 107,
+    "bytes": 2361465,
+    "rawBytesVerified": true,
+    "remoteTreeVerified": true,
+    "remoteVerified": true,
+    "activeWorkerOutputsIncluded": false,
+    "candidateApproved": false
+  },
+  "retainedCoverageIndexes": [
+    "additions/phase0-close-1f5e824-completed-08.json"
+  ],
+  "candidateApproved": false,
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false,
+  "nativeRunner": "NOT_RUN",
+  "productTestsRun": false
+}
