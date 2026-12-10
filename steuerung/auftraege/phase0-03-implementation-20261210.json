@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "Implementation dispatch; not a completion of historical P0 tasks",
+  "checkpoint": "ace488af01609acb45cac2b91e4945aeb5f5a7aa",
+  "authority": "MASTERPROMPT25.D.1/25.F; ADR0006–0009; owner-request 2026-12-10",
+  "implementationAuthorized": true,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "executionState": "INTERAKTIV_AKTIV",
+  "maxConcurrentSubagents": 3,
+  "cronEnabled": false,
+  "delegationId": "deleg_996ab68f",
+  "createdAt": "2026-12-10T07:02:30.959827+01:00",
+  "brief": {
+    "path": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\brief.md",
+    "sha256": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+  },
+  "tasks": [
+    {
+      "id": "P0-03-SWIFT-20261210",
+      "revision": 1,
+      "state": "running",
+      "fencingToken": 1,
+      "attempt": 1,
+      "lease": {
+        "owner": "sa-0-d81bc246",
+        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
+      },
+      "phase": 0,
+      "dependencies": [
+        "accepted-minimalmanifest-phase0-03"
+      ],
+      "inputDigests": {
+        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+      },
+      "worktree": "F:/Projects/Chnobel-Phase0-Swift",
+      "branch": "feat/phase0-03-swift",
+      "sourceBase": "c1ad063851f568eb3e376fdb7ca7802a59cb0d1b",
+      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift",
+      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\swift\\handoff.json",
+      "resultRefs": [],
+      "closed": false
+    },
+    {
+      "id": "P0-03-REFERENCE-20261210",
+      "revision": 1,
+      "state": "running",
+      "fencingToken": 1,
+      "attempt": 1,
+      "lease": {
+        "owner": "sa-1-d381bac6",
+        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
+      },
+      "phase": 0,
+      "dependencies": [
+        "accepted-minimalmanifest-phase0-03"
+      ],
+      "inputDigests": {
+        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+      },
+      "worktree": "F:/Projects/Chnobel-Phase0-Referenz",
+      "branch": "feat/phase0-03-reference",
+      "sourceBase": "107f524a0529e84fb5dad78af7a7204edb6f649e",
+      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference",
+      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\reference\\handoff.json",
+      "resultRefs": [],
+      "closed": false
+    },
+    {
+      "id": "P0-03-RECOVERY-20261210",
+      "revision": 1,
+      "state": "running",
+      "fencingToken": 1,
+      "attempt": 1,
+      "lease": {
+        "owner": "sa-2-bcbe1226",
+        "expiresAt": "2026-12-10T15:02:30.959827+01:00"
+      },
+      "phase": 0,
+      "dependencies": [
+        "ADR0009"
+      ],
+      "inputDigests": {
+        "acceptance": "58106498bad0dee2565a994d78a7d7f31cd2ef0636dd3b38731b2f4f2d08dec3",
+        "brief": "15b7a922df51b534de3de40d08a8988eb64c43999318f0d2e4010fc07297b5bb"
+      },
+      "worktree": "F:/Projects/Chnobel-Phase0-Recovery",
+      "branch": "ci/phase0-03-windows-recovery",
+      "sourceBase": "48db40ff163de70a89f584ea97f74f0945612923",
+      "runtime": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery",
+      "expectedResult": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\recovery\\handoff.json",
+      "resultRefs": [],
+      "closed": false
+    }
+  ],
+  "runtimeDispatch": "F:\\ChnobelRuntime\\implementation\\phase0-03-20261210\\dispatch.json"
+}

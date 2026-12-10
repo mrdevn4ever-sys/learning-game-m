@@ -1,12 +1,21 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
+BETRIEB: INTERAKTIV_AKTIV
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-11-29
-FORTSETZUNGSAUFTRAG: Ausdruecklicher technischer Auftrag vom2026-11-29 zu ADR0007, dokumentiert in ADR0008; MASTERPROMPT25/ADR0006 und D08-Policy unveraendert.
+LETZTE_AKTUALISIERUNG: 2026-12-10
+FORTSETZUNGSAUFTRAG: Ausdrückliche Fortsetzung ab ace488a vom 2026-12-10: neue Swift-/Referenzumsetzung Phase0-03, Windows-Recovery gemäss ADR0009, danach25.F; bestehende Gates unverändert.
 
-## Aktuell nach technischem Auftrag zu ADR 0008
+## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+
+- Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
+- Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.
+- Neue Aufträge: `P0-03-SWIFT-20261210`, `P0-03-REFERENCE-20261210`, `P0-03-RECOVERY-20261210`. Auftrag und spätere Dispatchquittung unter `F:/ChnobelRuntime/implementation/phase0-03-20261210/`; höchstens drei Kinder. Swift und Referenz schreiben getrennte Pfade, die Steuerung übernimmt erst nach Nachprüfung.
+- ADR0009 erlaubt für Recovery `windows-latest` mit echtem `subst F:`. Pfadschutz, Recovery-Tests, Code und Sollwerte bleiben im Runnerauftrag unverändert. Integrationssperre bleibt bis zum fremd abgenommenen neuen Kandidaten aktiv. Die drei alten FAILs und alte Läufe bleiben erhalten.
+- Neue Kernfall-/native-/Gesamt-CI-/Review-/Mergegates noch NICHT bestanden. Danach fünf Betriebsproben und TestFlight gemäss25.F. Apple-/Signing-/Identitätsblocker bleiben offen; keine Signierung, Uploads, Gruppen oder Einladungen.
+- Betrieb interaktiv aktiv; Cron26647d618052 bleibt disabled/paused. Bei «pause» oder vor Limit Checkpoint und sauberes Anhalten. Aktive IDs werden vor asynchronem Handoff gesichert.
+
+## Historischer technischer Auftrag zu ADR 0008
 
 - Fortsetzung ab5d2d945488efd7c283a8bda6da0b20c6b4d241ab durch ausdruecklichen Auftrag vom2026-11-29. MASTERPROMPT25/ADR0006 bleiben unveraendert; ADR0008 dokumentiert nur den neuen engen Freigabeweg. Der alte Phase0-02-Abschluss/ADR0007 bleibt erhalten, D08-Policy und Didaktik werden nicht neu beraten.
 - Minimalmanifest Phase0-03 technisch freigegeben durch ADR0008: zwei vollstaendige unbedingte ACCEPT (Architektur und Red-Team), beide nach25.C wertbar. Elternbeleg F:/ChnobelRuntime/verification/phase0-minimal-03-parent/eligibility.json, SHA-256 ec4a13b50a0fe4434d0966e674e9c3b51fb8f7d1a3300d17f78a16972dab94d1. Kein Eltern-Semantikvotum; keine Korrektur/Nachpruefung verwendet.
