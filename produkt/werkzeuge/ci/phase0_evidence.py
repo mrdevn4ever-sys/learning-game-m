@@ -7,6 +7,7 @@ The caller must supply the pre-run verified snapshot, not observed results.
 """
 from __future__ import annotations
 from collections import Counter
+import math
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -63,18 +64,57 @@ def resolve_identity(name: str, context: list[str], rows: list[dict]) -> str:
     return matches[0]
 
 
-def xml_cases(path: Path) -> list:
+def check_emitter_shape(root, framework: str | None) -> None:
+    """Recognise only the bare-root Swift 6.3 release emitter structures.
+
+    SwiftPM XUnitGenerator.generate emits no aggregate counters and no skipped
+    counter. Swift Testing Event.JUnitXMLRecorder emits a skipped suite counter.
+    This is a format-specific field contract, never a missing-counter default.
+    The existing fully counted format remains separate and equally strict.
+    """
+    if framework not in {"xctest", "swift-testing"} or len(root) != 1:
+        raise ValueError("Unbekanntes xUnit-Aggregatformat")
+    suite = root[0]
+    fields = {"name", "errors", "tests", "failures", "time"}
+    if framework == "swift-testing":
+        fields.add("skipped")
+    if suite.tag != "testsuite" or set(suite.attrib) != fields or suite.get("name") != "TestResults":
+        raise ValueError("Unbekanntes Swift-Emitterformat")
+
+    def duration(node):
+        value = node.get("time", "")
+        if (not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?", value)
+                or not math.isfinite(float(value))):
+            raise ValueError("Fehlende/ungueltige Emitterdauer")
+
+    duration(suite)
+    for case in suite:
+        if case.tag != "testcase" or set(case.attrib) != {"classname", "name", "time"}:
+            raise ValueError("Unbekannte Swift-Emitterfallstruktur")
+        # Swift Testing omits time for skipped or unfinished cases. Neither is
+        # a completed success, even if a contradictory suite claims zero skips.
+        duration(case)
+
+
+def xml_cases(path: Path, framework: str | None = None) -> list:
     root = ET.parse(path).getroot()
     if root.tag not in {"testsuites", "testsuite"}:
         raise ValueError("Unbekanntes xUnit-Format")
     if any(list(root.iter(tag)) for tag in ("error", "failure", "skipped")):
         raise ValueError("Suite/Test fehlgeschlagen oder uebersprungen")
+    emitter = root.tag == "testsuites" and not root.attrib
+    if emitter:
+        check_emitter_shape(root, framework)
     suites = [s for s in root.iter() if s.tag in {"testsuite", "testsuites"}]
     if not any(s.tag == "testsuite" for s in suites):
         raise ValueError("xUnit-Suite fehlt")
     for suite in suites:
-        # Missing counters are not zero. Require them on aggregate nodes too.
-        for key in ("errors", "failures", "skipped"):
+        if emitter and suite is root:
+            # The validated emitter has exactly one suite; no aggregate totals
+            # are claimed. Its explicit suite count must still match the cases.
+            continue
+        required = ("errors", "failures") if emitter and framework == "xctest" else ("errors", "failures", "skipped")
+        for key in required:
             if suite.get(key) != "0":
                 raise ValueError("xUnit-Fehlerzaehler fehlt/ungleich null: " + key)
         if "disabled" in suite.attrib and suite.get("disabled") != "0":
@@ -124,7 +164,7 @@ def validate_swiftpm(xctest: Path, swift_testing: Path, group: dict) -> dict:
     for framework, path in (("xctest", xctest), ("swift-testing", swift_testing)):
         # Both reporters required. The XCTest reporter may contain zero cases
         # only when the *frozen source* declares zero XCTest package tests.
-        rows = xml_cases(path)
+        rows = xml_cases(path, framework)
         population = by_framework[framework]
         ids = [resolve_identity(n, c, population) for n, c in rows]
         if Counter(ids) != Counter(r["id"] for r in population):
