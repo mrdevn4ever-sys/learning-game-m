@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "idEncoding": "UTF-8 sorted unique Test.id plus LF per ID",
+  "suites": {
+    "reference-phase0": {
+      "directory": "produkt/werkzeuge/referenz_phase0/tests",
+      "pattern": "test_*.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/werkzeuge/referenz_phase0/tests/test_boundaries.py", "sha256": "91fa6ca957fb386750c4aa343a8c1b021eeae3fb658afa215f4e3eafc4d8f015"},
+        {"path": "produkt/werkzeuge/referenz_phase0/tests/test_corpus.py", "sha256": "2204b06caaad29a5b2fd7c73dba4b9713e1a0d16cd51dd78b4ba471b19261c26"}
+      ],
+      "expected": 424,
+      "idsSha256": "c4d4ab102c9372f5e4f421dc05d7091aa7ff44c7687b4ef560d06846312ad3cf"
+    },
+    "reference-legacy": {
+      "directory": "produkt/werkzeuge/referenz/tests",
+      "pattern": "test_*.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/werkzeuge/referenz/tests/test_contracts.py", "sha256": "a8bd31bbbae4b86b23ea965e14b3de22ec4b84079ea8cb3f5d51c9ad8d5dc8ac"},
+        {"path": "produkt/werkzeuge/referenz/tests/test_corpus.py", "sha256": "01befe613e9cd0df5119cd717c7a7c5a69dfc42eb8c843fbbd1e3252dbb669be"},
+        {"path": "produkt/werkzeuge/referenz/tests/test_integrity.py", "sha256": "316eac365cf8704a10c40c04b7a40adb47938016ec6895f2902ff0dd89da259e"},
+        {"path": "produkt/werkzeuge/referenz/tests/test_repair_f01_f03.py", "sha256": "4fe2077132caac8852d02f439c48ce8a7a705abcebc5c09b95d8ac29af161581"}
+      ],
+      "expected": 232,
+      "idsSha256": "209bed484e53ae7434f5baad0064cc286be01a61b8382caca6e6b267ec7359b4"
+    },
+    "swift-static": {
+      "directory": "produkt/App/Tools",
+      "pattern": "test_*.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/App/Tools/test_build_architectures.py", "sha256": "133cf16ce923fc33d4a354420e406dc062cfe55126e53c3d02583b83435c01ec"},
+        {"path": "produkt/App/Tools/test_phase0_static.py", "sha256": "042cc04920ec0792a638169d9213a2227f10019c006f7d5fe12812ccf0086320"},
+        {"path": "produkt/App/Tools/test_repair_static.py", "sha256": "67376d5e804dce5394b48d65afec28d806bf17971b8b73ae8a2bace8e423b439"},
+        {"path": "produkt/App/Tools/test_static.py", "sha256": "b699b851e63bcae5e969dc1cb73342fbfe17253c016d1ddcdab3e32c74649920"}
+      ],
+      "expected": 68,
+      "idsSha256": "782ec80b134ab248d899dd5b96154ccd946076a60f19b02ec5c882c51a4f1988"
+    },
+    "phase0-ci": {
+      "directory": "produkt/werkzeuge/ci/tests",
+      "pattern": "test_phase0_*.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/werkzeuge/ci/tests/test_phase0_binding.py", "sha256": "eaaecd67999ee7074d7022e5119e1cdbb46be2a394d4f5cb05172c1ac5484258"},
+        {"path": "produkt/werkzeuge/ci/tests/test_phase0_evidence.py", "sha256": "08c56050a7a3c4abbd1ae7fdae18cbc13d2187cddd24fee06af3b0d650b2bcdd"},
+        {"path": "produkt/werkzeuge/ci/tests/test_phase0_parity.py", "sha256": "bb9758f29c113dec167a0aed5c840829025ec518f1361fd48a0b06d04f8505e3"},
+        {"path": "produkt/werkzeuge/ci/tests/test_phase0_preflight.py", "sha256": "bbfb934ad2b978ca8dd5aab8902606f7841dc72c6e8cdfa01ec2b6b91c880952"}
+      ],
+      "expected": 323,
+      "idsSha256": "36454dae2343ed6bd57beaeacf857c152e6ad224065bca2cbb79886e6f41611c"
+    },
+    "historical-ci": {
+      "directory": "produkt/werkzeuge/ci/tests",
+      "pattern": "test_*.py",
+      "source": "48db40ff163de70a89f584ea97f74f0945612923",
+      "files": [
+        {"path": "produkt/werkzeuge/ci/tests/test_bound_counts.py", "sha256": "2d1d91e526c768fd21e057104b77d41f4677d4f8249afb1373cbd838f85ff411"},
+        {"path": "produkt/werkzeuge/ci/tests/test_ci.py", "sha256": "43c18d0bddcf0429cf07d4a1331bd7100e6c8df44cca3451a6d7228dc978d8a2"},
+        {"path": "produkt/werkzeuge/ci/tests/test_native_driver.py", "sha256": "9b9f1d22007fc783df6be4746f99a2d4b00198eb077cd0afffd1558b960b4665"},
+        {"path": "produkt/werkzeuge/ci/tests/test_security.py", "sha256": "2545dff3abec771a495cc5b0c8e00e405f57ceca0315482bcdaae1169df9fe9a"}
+      ],
+      "expected": 52,
+      "idsSha256": "6dd4d449ab53ae567c96e5c353dcef867383f7901aff4d15f36defcccce431cc"
+    },
+    "recovery-volume": {
+      "directory": "produkt/werkzeuge/ci/tests",
+      "pattern": "test_recovery_volume.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/werkzeuge/ci/tests/test_recovery_volume.py", "sha256": "c2ae7043d09333d03f6c281b1d157c34a9f3530d8dc70705329ab81ff27541fd"}
+      ],
+      "expected": 8,
+      "idsSha256": "b368ab2f57d27ae15e206d348ffe91755885a417d57998a034dfd2f88ebf61f2"
+    },
+    "recovery-controller": {
+      "directory": "produkt/werkzeuge/steuerung/tests",
+      "pattern": "test_*.py",
+      "source": "candidate",
+      "files": [
+        {"path": "produkt/werkzeuge/steuerung/tests/test_cli.py", "sha256": "d9aec02c58eb0759f295431f54c1ce45913ee91985634516bab4ff0958a89a81"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_concurrency.py", "sha256": "c8c54b708a0e75253e3c0cb79371b04bd22e0fae8c4a2e787d330696cfef7404"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_gates.py", "sha256": "85632c169bbde92a1f33e939d22c77aea0363373d3e5e5ba816594212ecd10b7"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_journal.py", "sha256": "18ec44d886f767283af6df996e7873beef526d5e1a89bfe8f551403d57d9cd1e"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_recovery.py", "sha256": "3521f1094ecaafe7cb5f2712ac82ffcd8373d9a7885696175f938aee7e628c5c"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_restore_deadlines.py", "sha256": "aedb752a1fb949f08112c06d0029bc643ed1b5d7859a6711ede3fbb87eae227d"},
+        {"path": "produkt/werkzeuge/steuerung/tests/test_state.py", "sha256": "7e80da28414a16214d1b9ad04ecff02688942339b3a36ed5ea358dc763c01bc4"}
+      ],
+      "expected": 83,
+      "idsSha256": "dfdc7ca52e0a8619300c4746a2119b5ca3c962c09726c9a17e98d85f22c1237a"
+    }
+  }
+}
