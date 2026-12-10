@@ -52,21 +52,81 @@ jobs:
         run: bash produkt/werkzeuge/ci/native.sh
   recovery-drill:
     name: recovery-drill
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    env:
+      PYTHONIOENCODING: utf-8
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Checkout-SHA vor Volume-Einrichtung pruefen
+        run: |
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -cne $env:EXPECTED_SOURCE_SHA) {
+            throw 'Checkout stimmt nicht mit EXPECTED_SOURCE_SHA ueberein.'
+          }
+      - name: Eigenes dynamisches NTFS-Volume F vorbereiten
+        id: recovery-runtime
+        run: |
+          & ./produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Prepare
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
       - name: Exakte Quellbindung
         run: |
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -cne $env:EXPECTED_SOURCE_SHA) {
+            throw 'Checkout stimmt nicht mit EXPECTED_SOURCE_SHA ueberein.'
+          }
           python produkt/werkzeuge/ci/snapshot.py
-      - run: python produkt/werkzeuge/ci/run_suite.py produkt/werkzeuge/steuerung/tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Echte Windows-Pfad- und Schreibprobe
+        run: |
+          @'
+          import json, os, sys, tempfile
+          from pathlib import Path
+          from produkt.werkzeuge.steuerung.contracts import runtime_path
+          if os.name != 'nt' or sys.platform != 'win32':
+              raise SystemExit('Recovery verlangt echtes Windows, kein Plattform-Spoofing.')
+          paths = {key: Path(os.environ[key]) for key in ('TEMP', 'TMP', 'TMPDIR', 'PYTHONPYCACHEPREFIX', 'PIP_CACHE_DIR')}
+          paths['runtime'] = Path('F:/ChnobelRuntime/steuerung')
+          paths['tempfile'] = Path(tempfile.gettempdir())
+          resolved = {key: str(path.resolve()) for key, path in paths.items()}
+          for path in set(paths.values()):
+              with tempfile.TemporaryFile(dir=path) as probe:
+                  probe.write(b'chnobel-recovery-path-probe')
+                  probe.flush()
+                  probe.seek(0)
+                  if probe.read() != b'chnobel-recovery-path-probe':
+                      raise SystemExit('Windows-Schreibprobe fehlgeschlagen.')
+          print(json.dumps({'os': os.name, 'platform': sys.platform, 'resolvedPaths': resolved, 'writeRead': True}), flush=True)
+          # SUBST kann auf das physische Ziellaufwerk aufgeloest werden.
+          # Diese Grenze bleibt fail-closed; der Produktguard wird nicht ersetzt.
+          if any(not path.is_absolute() or path.resolve().drive.lower() != 'f:' for path in paths.values()):
+              raise SystemExit('F:-Pfadvertrag verletzt: SUBST wird auf ein anderes Laufwerk aufgeloest.')
+          runtime_path(paths['runtime'] / 'ci-path-probe.sqlite')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Volume-Helfer statisch und mit isolierten Testdoubles pruefen
+        run: |
+          python -m unittest discover -s produkt/werkzeuge/ci/tests -p test_recovery_volume.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: |
+          python produkt/werkzeuge/ci/run_suite.py produkt/werkzeuge/steuerung/tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Nur das eigene VHD aushaengen und entfernen
+        if: ${{ always() && steps.recovery-runtime.outputs.owner != '' }}
+        env:
+          RECOVERY_VOLUME_OWNER: ${{ steps.recovery-runtime.outputs.owner }}
+          RECOVERY_DISK_ID: ${{ steps.recovery-runtime.outputs.disk-id }}
+        run: |
+          & ./produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Cleanup -OwnerToken $env:RECOVERY_VOLUME_OWNER -DiskId $env:RECOVERY_DISK_ID
   integration-review-block:
     name: Integrationssperre (drei archivierte FAILs)
     runs-on: ubuntu-24.04
