@@ -1,21 +1,19 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
+BETRIEB: INTERAKTIV_AKTIV_PHASE0
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-10
-AKTUELLER_AUFTRAG: «Bis zum nächsten Commit, Push GitHub und Pause». Nur Sicherungscheckpoint; weitere Ausführung erst nach ausdrücklicher Fortsetzung.
+AKTUELLER_AUFTRAG: Phase 0 ab Checkpoint 1f5e824 vollständig abschliessen, danach PAUSIERT_NACH_PHASE0. Phase 1 ausdrücklich nicht autorisiert.
 
-## Aktueller Pausenstand nach Codesicherung
+## Aktueller Ausführungsstand
 
-- Betrieb PAUSIERT_AUF_NUTZERWUNSCH. Keine aktiven Subagenten; Cron disabled/paused. Keine automatische Fortsetzung bei späteren Meldungen, neuer Sitzung oder Limitreset. Aktueller Auftragsindex: `steuerung/auftraege/phase0-03-ci-resume-20261210.json`.
-- Vier Produktstände unverändert gepusht und remote zurückgelesen: Swift `34fe0d7757404758365ce25ab7bcc76ce1bffd49`, Referenz `02ffab7769d622ffd40ccea049f5860f94ab3844`, Recovery `5b28ed056f820794345bec9ce446e79a57085825`, Integration `e7950e725f6187a019598a705a3b64635e595919`. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/push-receipt/remote-readback.json`. Push ist keine Abnahme; main unverändert.
-- Neue feste Sicherungsregel: jeden Produktcommit vor jedem Checkpoint und jeder Pause auf seinen Produktbranch pushen und Remote-SHA zurücklesen. Private Rohdatensicherung ersetzt das nicht.
-- Sieben Teilstände in drei frischen Aufträgen geprüft, korrigiert und elternseitig nachgetestet; Bindung 1db568dd59f5c784756d968c1ea4ad5c63440c8a, Parität 2a9b07bdfd0971a2048c7bc44355feef2965ad25 und Volume 9d59d729405fd0058214df448fcb13538829377b separat gepusht/remote bestätigt. Keine native Ausführung und keine Fremdabnahme daraus. Alte Abbrüche bleiben NICHT DURCHGEFÜHRT.
-- Integration 0833f306913e3cd18989e617fef98392032b5cbe gepusht/remote bestätigt: sechs Produktbäume und historische Helfer/FAILs unverändert, zentrale ADR0009-Kopie korrekt gebunden. Ein neuer Testfixture wurde auf den exakten aktuellen Commit statt die alte Assembly gebunden; frühere Fehlversuche bleiben erhalten.
-- Am exakten sauberen 0833f306: Referenz232/424, Swift68 statisch, neue CI-Helfer217 und integrierte Recovery83 jeweils ohne Fehler/Skips bestanden. Die Recovery-Komponente hatte71; die Integrationsquelle enthält zusätzlich12 unveränderte Restore-Deadline-Tests. Beleg F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/parent/intake.json. Native488 Definitionen weiterhin NOT_RUN.
-- Beide Folgeaufträge sind zurückgegeben und separat auf GitHub gesichert: Nativtreiber `2b898864a2a50605d356274e76fca7423c7ff2ac`, Workflow `bf76ee6f06380d2a9b1bcd1855525b07d7d7de90`; Remote-SHAs erneut bestätigt. Elternprüfung und Integration bleiben offen. Worker meldet 25 Treiberselbsttests PASS; Workflow-Gesamtlauf bleibt FAIL (323 Fälle, 1 Failure / 1 Error), trotz 114 bestandener eigener Gegenproben. Keine neue Testausführung für diesen Pausencheckpoint. Rückgaben und Rohbelege privat gesichert; Archivbindung im Auftragsindex.
-- Kein Gesamt-CI-PASS, keine neue Fremdabnahme, kein Merge. Historische FAILs/D08 und Integrationssperre unverändert; main bleibt `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Native CI, Parität, echter Runner-F:-Lauf, Fremdreview und spätere Betriebs-/TestFlight-Schritte bleiben ausstehend. Die Pause ist kein Projektabschluss.
+- Neuer Auftragsindex: `steuerung/auftraege/phase0-abschluss-1f5e824.json`; höchstens drei Subagenten, Cron bleibt aus. Zwei begrenzte nur lesende Aufnahmeprüfungen laufen, kein Kandidatenreview und keine Produktfreigabe daraus.
+- Live-Abgleich: alle 14 Worktree-HEADs entsprechen den Remote-SHAs. Alte unversionierte Recovery-Teilstücke bleiben isoliert und werden nicht übernommen. Ausgangs-Integration `0833f306913e3cd18989e617fef98392032b5cbe`; main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61` unverändert.
+- Rückgaben Nativtreiber `2b898864a2a50605d356274e76fca7423c7ff2ac` und Workflow `bf76ee6f06380d2a9b1bcd1855525b07d7d7de90` sind bereits gepusht. Eigene Wiederholung ihrer abgegrenzten Suiten: 25 beziehungsweise 114 ohne Fehler/Skips; keine native Ausführung. Elternaufnahme noch offen.
+- Auf unverändertem Integrationsstand erneut ausgeführt: Bindung62, Reporter109, Paritätsharness38, Volume8 und Recovery83 ohne Fehler/Skips. Getrennte Komponentenläufe ergeben keinen neuen Kandidaten-PASS. Falsche vorläufige Aufteilung der CI-Testanzahl wurde vor Ausführung abgefangen und separat erhalten; kein Produkt-/Testpatch.
+- Nächster Schritt: vollständige Aufnahme, zulässige Integration und neue Quellen-/Inventarbindung; danach exakter Kandidat, echte macOS-/Windows-F:-CI, Swift-Parität und fremder Code-Review. Historische FAILs/D08 bleiben erhalten, Integrationsveto aktiv.
+- Merge, fünf Betriebsproben und interner TestFlight-Endzustand folgen ausschliesslich nach ihren Gates. Apple-/Identitätsvoraussetzungen in BLOCKER.md; keine Gruppen oder Einladungen. Vor Checkpoint/Pause jeden Produktcommit pushen und Remote zurücklesen.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

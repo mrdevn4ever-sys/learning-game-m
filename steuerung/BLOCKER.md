@@ -1,16 +1,21 @@
 # Blocker
 
-Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Ältere Abschnitte sind Historie; MASTERPROMPT25/ADR0006–0009 bleiben verbindlich. Cron aus; keine automatische Fortsetzung.
+Stand: 2026-12-10. BETRIEB: INTERAKTIV_AKTIV_PHASE0. Neue ausdrückliche Fortsetzung ab 1f5e824, nur bis Abschluss Phase 0. Historische Abschnitte unten bleiben erhalten.
 
-## Aktuelle Sperren 2026-12-10
+## Aktuelle Sperren
 
-- Neue Nutzerpause nach Sicherungscheckpoint. Beide jüngsten Rückgaben sind gesichert, aber nicht elternabgenommen oder zusammengeführt. Der Workflowlauf bleibt FAIL (1 Failure / 1 Error im Bindungsfixture seiner Basis); der vorhandene Elternfix auf `0833f306` ist dort noch nicht enthalten. Kein neuer Gesamt-PASS durch Sicherung oder Worker-Teilresultate. Erst ausdrückliche Fortsetzung erlaubt Elternprüfung und neue Kandidatenbindung.
+- Exakter neuer Integrationskandidat noch nicht festgelegt. Rückgaben werden aufgenommen; native Ausführung, realer Windows/F:-Runner, Swift-/Referenzparität und fremdes Review bleiben offen. Komponenten-Selbsttests und getrennte Elternläufe ersetzen keine Kandidatenabnahme.
+- Integrationssperre aktiv. Drei historische FAILs vom 24.11. dürfen erst durch einen neuen exakt gebundenen, fremd akzeptierten und vollständig grün geprüften Kandidaten ersetzt werden. Alte FAILs/Oracles bleiben archiviert; kein Abschalten oder Dummy-PASS.
+- Branchschutz von main hat PR-/Adminschutz, kein Force-Push/Löschen, aber noch keine Pflichtstatusliste. Erst tatsächliche Jobs mit CI-Identität binden; kein Merge ohne kandidatgebundenen Freigabebeleg.
 
-- Native Ausführung und Swift-/Python-Parität des neuen integrierten Kandidaten fehlen; 488 Swift-Definitionen sind nur Quellinventur. Die getrennten grünen Elternläufe (Referenz232/424, Swift68 statisch) ersetzen keine native oder Gesamt-CI-Abnahme.
-- SUBST auf C:/D: genügt dem unveränderten F:-Guard nicht. Der sichere runner-eigene VHD-Helfer ist übernommen und parser-/ABI-/mockgeprüft; keinerlei lokale Datenträgeroperation. Echter GitHub-Windows/F:-Lauf bleibt NOT_RUN. Voller integrierter Recovery-Nenner83, nicht der ältere Komponenten-Nenner71. Neue Quellen-/Workflowverdrahtung und Nativtreiber sind noch nicht elternabgenommen.
-- Fremdes Code-Review des exakten neuen Kandidaten fehlt. Die drei alten FAILs, das historische D08-Soll und `review_gate.py` bleiben erhalten; D08 ist nicht angenommen, separate prospektive ADR0007-Policytests sind erforderlich. Kein Greenwashing eines strikten historischen Vergleichs.
-- Live-GitHub-Inventur: Produktrepository hat weiterhin null Repository-Secrets; Apple-Signing/Upload damit nicht konfiguriert. Separate Prüf-/Releaseidentitäten, ACL-/Negativtests und privater Artefaktpfad bleiben unbewiesen. Kein TestFlight-/Releaseversuch, keine Gruppen/Einladungen. Unabhängige Implementierung/CI-Arbeit bleibt während der Nutzerpause angehalten.
-- main unverändert geschützt gegen Force-Push/Löschung, PR/Adminschutz aktiv; Pflichtstatusliste noch nicht eingerichtet. Einrichtung erst mit den tatsächlichen Kandidatenjobs, nie als Ersatz ihrer Ausführung. Aktuelle Dispatchs siehe gemeinsamen Auftragsindex.
+## Apple-Startpaket und isolierter Release-Kontext
+
+- Live-GitHub-Abfrage: Produktrepository hat null Repository-Secrets und null Environments; `release-internal` fehlt dort. Belege: `F:/ChnobelRuntime/implementation/phase0-close-1f5e824/live-02/`. Dies beweist keine fehlende Apple-Mitgliedschaft, aber keine nutzbare Release-Konfiguration.
+- Erforderliche Werte ausschliesslich im technisch isolierten Release-Kontext: **GitHub → mrdevn4ever-sys/learning-game-m → Settings → Environments → release-internal → Environment secrets**: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64`, `APPLE_TEAM_ID`, `CHNOBEL_BUNDLE_ID`. Nicht breit als Repository-Secrets eintragen; Werte nie in Chat, Logs oder Code. Environment und Rechte müssen zuvor wirksam isoliert sein.
+- Falls verwaltetes Signing nicht möglich ist: am selben Ort zusätzlich `DIST_CERT_P12_BASE64`, `DIST_CERT_PASSWORD`, `PROVISIONING_PROFILE_BASE64`. Ein Namenseintrag allein beweist keine gültige Signierung.
+- Historisch nachgewiesen: Chnobel-App-Datensatz `6838908211`, Bundle-ID `ch.chnobel.app`; aktuelle Mitgliedschaft, Verträge und API-Zugriff noch nicht live bestätigt. Vertragliche Zustimmung bleibt beim Kontoinhaber. Vor Upload müssen Team, App-ID, Bundle-ID und Signing exakt übereinstimmen.
+- Separate technische Prüf-/Release-/Steuerungsidentitäten, wirksame ACLs, positive/negative Zugriffstests und privater Artefaktpfad sind noch nicht belegt. `PRUEFUNG_REPO_TOKEN` ausschliesslich im isolierten `independent-check`-Environment, minimaler Lesezugriff auf `mrdevn4ever-sys/chnobel-pruefung`, niemals im Kandidatenprozess. Historisch war die GitHub-App-Registrierung im sichtbaren Chrome wegen abweichendem Owner blockiert; kein Umgehen durch CLI-Credentialtransfer.
+- Sperrt signiertes Archiv, Export, Upload und Apple-Endzustand. Alle unabhängigen Implementierungs-/CI-/Review-/Betriebsaufgaben werden weiter bearbeitet. ZUSTAND bleibt IN_ARBEIT, solange technisch unabhängige Arbeit offen ist; BLOCKIERT_STARTPAKET erst, wenn ausschliesslich dieser Blocker verbleibt. Keine Phase 1.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

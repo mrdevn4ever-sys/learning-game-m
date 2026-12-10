@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "ownerRequest": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\owner-request.md",
+  "resumeFrom": "1f5e8244e02695bfb5cbdaf7ce8697e4f892d14e",
+  "state": "running",
+  "phase": 0,
+  "phase1Authorized": false,
+  "maxConcurrentSubagents": 3,
+  "createdAt": "2026-12-10T10:54:12.137913+01:00",
+  "liveInventory": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\live-02\\worktrees.json",
+  "activeDelegationIds": ["deleg_3bf921a1"],
+  "candidate": null,
+  "parentEvidenceArchive": "4ef00c8bd33730ee54a47c6072dd3556c3d90456",
+  "parentEvidenceRoot": "raw/phase0-close-1f5e824/start-01/",
+  "appleBlockerNoticeIssued": true,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "orders": [{"id":"P0-INTAKE-NATIVE-01","state":"running","delegation":"deleg_3bf921a1","child":"sa-0-4fec21d0","sourceSha":"2b898864a2a50605d356274e76fca7423c7ff2ac","sourceWrites":false},{"id":"P0-INTAKE-WORKFLOW-01","state":"running","delegation":"deleg_3bf921a1","child":"sa-1-4da0c575","sourceSha":"bf76ee6f06380d2a9b1bcd1855525b07d7d7de90","sourceWrites":false}]
+}

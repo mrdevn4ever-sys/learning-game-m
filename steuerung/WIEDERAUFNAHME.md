@@ -1,14 +1,15 @@
-# Chnobel: Wiederaufnahme und gesicherter Pausenstand
+# Chnobel: Phase 0 vollständig abschliessen
 
-Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Ältere Abschnitte sind Historie; MASTERPROMPT25/ADR0006–0009 bleiben verbindlich. Höchstens drei Subagenten; Cron bleibt aus.
+Stand: 2026-12-10. BETRIEB: INTERAKTIV_AKTIV_PHASE0. Ausdrücklicher neuer Auftrag ab 1f5e824 hebt die frühere Nutzerpause auf; er erlaubt keine Phase 1. Cron bleibt aus, höchstens drei Subagenten.
 
-## Schritte erst nach ausdrücklicher Fortsetzung
+## Nächste ausführbare Schritte
 
-1. Auf ausdrückliches «Chnobel weiter» warten. Keine automatische Wiederaufnahme, auch nicht bei späteren Rückgaben oder Limitreset. Produktcommits sind remote gesichert; Pause und offene Prüfungen stehen in `steuerung/auftraege/phase0-03-ci-resume-20261210.json`. Exakter Pausencommit und Remote-Beleg: `F:/ChnobelRuntime/implementation/phase0-03-resume-d33fc2f/pause-02/checkpoint-publication.json` und `F:/ChnobelRuntime/autonomie.json`.
-2. Nach Freigabe Live-Refs, saubere Worktrees, Pause-Latch und Auftragsindex abgleichen. Keine aktiven Kinder; Nativtreiber und Workflow/Preflight sind zurückgegeben, nicht erneut vergeben. Ihre Workerberichte sind keine Elternabnahme. Alte deleg_489d1105/deleg_85340034 bleiben NICHT DURCHGEFÜHRT. Keine Volumeoperation auf dem Nutzerhost.
-3. Neue Rückgaben selbst prüfen/nachtesten/pushen und nur erlaubte Pfade auf Integration0833f306913e3cd18989e617fef98392032b5cbe zusammenführen. Python-Suiteninventar danach um Native-Driver-Tests und reparierten Bindungsfixture neu binden; Recovery hat83 Identitäten. Historische snapshotgebundene CI-Selbsttests unverändert auf ihrer echten alten Quelle ausführen und nicht als neue Kandidatenprüfung zählen; neue Sicherheitsgegenproben streng prüfen. Exakten Kandidaten pushen, dann macOS und echten Windows/F:-Runner sowie Parität9/16 ausführen. Leere/übersprungene/fremde Pflichtjobs bleiben FAIL.
-4. Fremdes Code-Review genau dieses eingefrorenen Kandidaten. Nur ein neuer fremd abgenommener Kandidat kann die alten FAILs ablösen; Originale nicht umschreiben. Erst alle Gates grün erlauben Merge über PR und Remote-Readback von main.
-5. Erst nach Freigabe und allen bestandenen Gates folgen fünf Betriebsproben und TestFlight-Durchstich gemäss25.F. Apple-Blocker in BLOCKER.md. Cron bleibt aus; vor Limit oder neuer Pause jeden Produktcommit pushen und Checkpoint sichern. Die aktuelle ausdrückliche Nutzerpause hat Vorrang.
+1. `steuerung/auftraege/phase0-abschluss-1f5e824.json` und `F:/ChnobelRuntime/autonomie.json` abgleichen. Batch deleg_3bf921a1 enthält zwei nur lesende Aufnahmeprüfungen; nicht doppelt vergeben. Frühere Ausführungsabbrüche bleiben nicht durchgeführt.
+2. Aufnahme des Nativtreibers und Workflows abschliessen; akzeptierte Pfade in Integration0833f306 zusammenführen, vollständige Python-Registry und Quellenbindung aktualisieren. Alte isolierte Recovery-Teilstücke nicht blind übernehmen. Keine Laufwerksänderung auf dem Nutzerhost.
+3. Exakten Kandidaten auf feat/phase0-03-integration committen/pushen und melden. Native CI, Windows/F:-Recovery gemäss ADR0009, Swift-/Referenzparität aller9/16 und frisches fremdes Code-Review an denselben SHA binden. Jede Änderung erzeugt einen neuen Kandidaten und neue Belege; nach zwei Reparaturen derselben Ursache neue Hypothese/unabhängige Reproduktion.
+4. Historisches Veto nur mit belegter Ersetzung aller alten FAIL-Befunde ablösen, Pflichtchecks an echte CI-Identität binden, Freigabebeleg prüfen und über PR nach main mergen. main-CI gegenprüfen. Phase-0-Branches als erledigt markieren, nicht löschen.
+5. Alle fünf Betriebsproben mit Rohbelegen ausführen. Release-Pipeline: ein eingefrorenes Archiv, Export ohne Neukompilieren, idempotenter API-Upload, Apple-Readback bis INTERNAL_ONLY/intern bereit/Compliance geklärt/unabgelaufen. Keine Gruppen/Einladungen. Apple-Blocker hindert nicht die übrige Arbeit.
+6. `steuerung/PHASE0-ABSCHLUSS.md` mit Kandidat, Build, Jobzahlen, Reviews, Betriebsproben und Apple-Status erstellen; offene Phase1-Punkte erhalten. Checkpoint, alle Produktcommits pushen, Remote zurücklesen, dann BETRIEB PAUSIERT_NACH_PHASE0. Falls ausschliesslich Apple-Startpaket fehlt: ZUSTAND BLOCKIERT_STARTPAKET, kein erfundener Phase-0-PASS.
 
 ## Historischer technischer Auftrag zu ADR 0008
 
