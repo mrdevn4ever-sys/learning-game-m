@@ -1,0 +1,27 @@
+{
+  "subject": "Historische v0-Ortsprüfung mit unveränderten Originaldigests",
+  "sourceSha": "5b031056a7e86f2755df508d4688ab82dd5abd51",
+  "role": "PARENT_DETERMINISTIC_INTAKE_NOT_CANDIDATE_REVIEW",
+  "privateArchive": {"commit": "0036560f93d2ea8e9087f15fe75d6c67d3ace014", "path": "raw/phase0-close-1f5e824/completed-02/sl1/handoff.json", "parentPath": "raw/phase0-close-1f5e824/completed-02/sl-parent-01/verification.json"},
+  "result": "CHANGES_REQUIRED",
+  "findings": [
+    "6/7 erwartete v0-Dateien rohbytegleich; auch v0/README.md ist ein neuer Index.",
+    "Original-README-Blob im gebundenen Commitc1ad063851f568eb3e376fdb7ca7802a59cb0d1b vorhanden, nirgends im getrackten Rückgabeworktree.",
+    "Alle699 getrackten Dateien bytegleich; kein Produktpatch/Commit/Push durch den Worker.",
+    "68/68 vorhandene Quelltests erfolgreich; Gesamtaudit bei Worker und Eltern FAIL/Exit1.",
+    "Frischer enger Folgeauftrag erlaubt nur Wiederherstellung des Originalblobs am neuen Archivort und strikte vollständige Ortsprüfung.",
+    "Native/Integrations-/Mergefreigabe bleiben offen."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl1\\handoff.json",
+      "sha256": "fbd8e70e4498d1afd51c6435ff08b743c9834d1912d5c3583fb4b207d6439df9"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl-parent-01\\verification.json",
+      "sha256": "42a685ac43e467349a6ebecc5069b8f0661b82a9a7579424f818419fbb9a6a86"
+    }
+  ],
+  "candidateApproved": false,
+  "mergeAuthorized": false
+}

@@ -1,0 +1,62 @@
+{
+  "subject": "Two scoped repairs, additive recovery registry, still-open native candidate",
+  "role": "PARENT_DETERMINISTIC_INTAKE_NOT_FOREIGN_REVIEW",
+  "result": "CHANGES_REQUIRED",
+  "candidateSha": "85821785bda9ca46403906d4e806c52316a18209",
+  "componentShas": [
+    "5b031056a7e86f2755df508d4688ab82dd5abd51",
+    "e29b3eeefdd803973e18678c8107f57323a49bd3",
+    "8878cd2d3f70d6cb0689d23f397c9f8cc88017af"
+  ],
+  "findings": [
+    "Swift production delta is exactly one optional-range pattern. Native result unproved.",
+    "Recovery production delta contains only eleven boolean diagnostics; original guards/storage are byte equal.",
+    "All original tests and normative files preserved. New context suite has38 exact identities.",
+    "Original returned registry failure retained; new mandatory Recovery-context lane and16 routing tests integrated separately.",
+    "Registry revision8878cd2d:1244 local tests passed,52 historical tests separately bound. No native/hosted-runner verdict.",
+    "Existing static audit has seven wrong historical locations; original digests retained and repair running.",
+    "Source/class teardown WinError145 retained; one fresh shorter-path repetition eliminates only that observed extra error, not the registry defect.",
+    "Worker capture/reading/skill-administration deviations preserved, not substituted for product verdicts.",
+    "All three component commits published and remote read back; integration/main unchanged."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\swift-typecheck-01\\handoff.json",
+      "sha256": "a7809234c1992cee5a025fa0f3efc480f786a43a9bf2a12732f0ea84d9c9e44b"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\recovery-context-01\\handoff.json",
+      "sha256": "e06a31bb5a7aea95795d6fa5dd25fe1d3a8cc6a887ac6671f08783d23e3e3b00"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\repairs-parent-01\\verification.json",
+      "sha256": "cc0d9364bf3b6987a2509268b1b12d96fbf9c9d7cb95525622c1784d2e59de5a"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\repairs-parent-01\\static-baseline.json",
+      "sha256": "904f23d8b47a3796f0a80cfd6a6ad19c3b39b49663348e0ba1344d4ceeee2d65"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\repairs-parent-01\\rerun-reason.json",
+      "sha256": "92f0efce77acfebda7a7f1c74f164f6f44cb4bf25b5469f260617cc6d7f57d6b"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\repairs-publication-01\\verification.json",
+      "sha256": "033f21a5b02585802386d278a6349e3ef69901bc0f327e4a95b443cf82138822"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\rr1\\union-proof.json",
+      "sha256": "5f45e5aa990cfb806d0310cf0ce8bf28bfed808b5159b1594d67ffa6309ba4b3"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\rr1\\verification.json",
+      "sha256": "d9f1f359bc99175355543847489bc2d36ff5593f1877c47573695b238b228f64"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\rr1\\publication.json",
+      "sha256": "d19517f6d0f4f8455bb27e372de34292326667ff639f7666535137dc553afbb4"
+    }
+  ],
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}

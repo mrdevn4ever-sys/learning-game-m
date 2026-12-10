@@ -4,9 +4,10 @@ Stand: 2026-12-10. BETRIEB: INTERAKTIV_AKTIV_PHASE0. Neue ausdrückliche Fortset
 
 ## Aktuelle Sperren
 
-- Exakter neuer Integrationskandidat noch nicht festgelegt. Rückgaben werden aufgenommen; native Ausführung, realer Windows/F:-Runner, Swift-/Referenzparität und fremdes Review bleiben offen. Komponenten-Selbsttests und getrennte Elternläufe ersetzen keine Kandidatenabnahme.
+- Kandidat85821785bda9ca46403906d4e806c52316a18209 bleibt CI-FAIL in Draft-PR4. Swift-Minimalfix5b031056, Recoverydiagnostik e29b3eee, Registry8878cd2d und Ortsreparatur3dc802f4 sind separat nachgeprüft/publiziert. Ortsaudit am letzten Scopecommit nun vollständig grün (102 Quelltests,23 Originale). Sie sind noch nicht gemeinsam neu gebunden;8878cd2d enthält noch keinen Swift-Fix. Neue native Ausführung fehlt, konkrete Recovery-Teilbedingung unbelegt. Snapshotroute wird separat unter Erhalt aller Testgarantien geprüft (deleg_e966bb84). Neuer gemeinsamer Kandidat, native/Paritätsabnahme und fremdes Review fehlen.
 - Integrationssperre aktiv. Drei historische FAILs vom 24.11. dürfen erst durch einen neuen exakt gebundenen, fremd akzeptierten und vollständig grün geprüften Kandidaten ersetzt werden. Alte FAILs/Oracles bleiben archiviert; kein Abschalten oder Dummy-PASS.
-- Branchschutz von main hat PR-/Adminschutz, kein Force-Push/Löschen, aber noch keine Pflichtstatusliste. Erst tatsächliche Jobs mit CI-Identität binden; kein Merge ohne kandidatgebundenen Freigabebeleg.
+- Technischer Gatebefund elternreproduziert: review_gate.py endet auf0833f306 undbf76ee6f mit Exit2 (historische Treeabweichung), sein historischer Normalpfad ausschliesslich Exit1. Historischer Wächter/Pins bleiben bytegleich. Ein prospektiver Nachfolger braucht detached Kandidatenbelege und einen getrennt verankerten Herkunftsprüfer; ein selbst erstelltes ACCEPT-JSON genügt nicht. Beleg integration-gate-parent-01/verification.json unter dem aktuellen Runtimeauftrag. Technische Identitäten sind noch nicht nachgewiesen; das ist zusätzlich zur nativen Abnahme offen.
+- Fehlende Pflichtstatusliste behoben: alle vier echten Jobkontexte mit App15368 und strict=true zurückgelesen; übriger Schutz unverändert. Beleg candidate-01/protection-02/verification.json. Erster PATCH wurde mit404 ohne Zustandsänderung abgewiesen; vollständiges PUT mit Erhaltung aller vorhandenen Gates bestätigt. Unabhängige Aussteller-/Workflowherkunft und kandidatgebundener Freigabebeleg bleiben offen; kein Merge.
 
 ## Apple-Startpaket und isolierter Release-Kontext
 

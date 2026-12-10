@@ -1,0 +1,40 @@
+{
+  "subject": "Restaurierter Originalblob und vollständiger statischer Ortsaudit",
+  "sourceSha": "3dc802f4705566f3e454556fc0bca01d26cf739a",
+  "baseSha": "5b031056a7e86f2755df508d4688ab82dd5abd51",
+  "role": "PARENT_DETERMINISTIC_INTAKE_NOT_CANDIDATE_REVIEW",
+  "privateArchive": {"commit": "c813638ef8b2e067b172fa1c7370e9613f42c88b", "index": "additions/phase0-close-1f5e824-completed-03.json", "handoff": "raw/phase0-close-1f5e824/completed-03/sl2/handoff.json", "parent": "raw/phase0-close-1f5e824/completed-03/sl-parent-02b/verification.json"},
+  "result": "ACCEPT",
+  "scope": "STATIC_REPAIR_ONLY_NOT_INTEGRATED",
+  "findings": [
+    "Genau drei erlaubte Produktdateien;698 übrige vorhandene Dateien rohbytegleich.",
+    "Neues README.original.md rohbyte-/Git-blobgleich zum Original ausc1ad063851f568eb3e376fdb7ca7802a59cb0d1b.",
+    "23/23 originale historische Digests an vollständigen festen Orten geprüft; keine neuen Erwartungswerte.",
+    "Eigener sauberer Elternnachlauf:102/102 Quelltests,68 alte Identitäten erhalten+34 additive Gegenproben; keine Fehler/Skips.",
+    "Vollständiger statischer Audit am exakten Rückgabecommit Exit0.",
+    "Produktcommit auf fix/phase0-03-static-restoration gepusht und per Git/API zurückgelesen;main/Integration unverändert.",
+    "Erhaltene Verfahrensnotizen: volle STATUS-Lektüre, Startguard vor Produktausführung und erster Elternharness-Keyfehler; keine neue Selbst-/Fremdfreigabe daraus.",
+    "Native Abnahme, prospektive Integration und fremdes Gesamt-Code-Review bleiben offen."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl2\\handoff.json",
+      "sha256": "52e0c4561534bb9d396d6e1fb8176901cdf8449b10da5fc9514ea35e577cfd74"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl-parent-02b\\verification.json",
+      "sha256": "664203a06ed290a03549329797fd655976a0a2867ae43094a7236b3528e74e87"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl-publication-02\\verification.json",
+      "sha256": "a90e6599f3a3d881871943a110d1203603aa278d8365debe16cc5d93836dc7e7"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\sl-parent-02\\harness-failure.json",
+      "sha256": "e37dd3e5fe455a435243ec62b398e2f5030395c73896f71bf9a1b35f7ed37dae"
+    }
+  ],
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}

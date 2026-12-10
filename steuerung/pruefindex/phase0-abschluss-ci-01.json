@@ -1,0 +1,54 @@
+{
+  "subject": "Phase0 Assembly parent intake and first exact-candidate CI",
+  "sourceSha": "85821785bda9ca46403906d4e806c52316a18209",
+  "role": "DETERMINISTIC_PARENT_AND_CI_NOT_FOREIGN_CODE_REVIEW",
+  "result": "CHANGES_REQUIRED",
+  "findings": [
+    "Assembly imports and complete registry verified; parent recovery scope explicitly clarified without changing tests.",
+    "Local candidate tests1190 PASS; historical52 counted separately.",
+    "Real preflight1099 PASS; historical52 separately verified.",
+    "Native Swift compile failed before any test counts: Optional range pattern Phase0JSON.swift:222.",
+    "Recovery hosted guard failed before storage; exact failing predicate remains unproved.",
+    "Historical review gate remains failed; no replacement verdict or merge/release authority.",
+    "Four observed job contexts enforced on main with Actions app15368 and strict protection.",
+    "Fresh scoped repairs dispatched; whole-code review not dispatched.",
+    "Worker administrative scope/reading/capture exceptions retained in raw handoff, not hidden."
+  ],
+  "raw": [
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\assembly-01\\handoff.json",
+      "sha256": "0b5bf2262eb21ee9bf788041d44a85c4e1b79c5cbb656f6b47c0c63fe18261a3"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\assembly-parent-01\\run-01\\verification.json",
+      "sha256": "8c152ce0cca75f21ac801cd35fb5385d573c40982cb3fb3e792ad9208aab5956"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\binding.json",
+      "sha256": "01335f31f634cd5928dc801bd47ff5d9c4c6458367a6972cf2e3c672174568e5"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\publication.json",
+      "sha256": "28e4eb48047d1aa1a209082ed98cb79420b1e63dc66ad655546a7c877455c471"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\local-01\\verification.json",
+      "sha256": "13ee4d9f602b6c921c480c655cac3547a6e3275befce465c1a3e2bd66ff3ccfb"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\ci-attempt-01\\receipt.json",
+      "sha256": "3d8851cd3645ffc11a678c4aa965d5b22d41d06238d1198558f197641a0a047c"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\ci-attempt-01\\preflight-count-verification.json",
+      "sha256": "a6ea63bbc3d81032994f6c4e93e07f51dbfb2e8292ca84c41608ac6273e41719"
+    },
+    {
+      "path": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\candidate-01\\protection-02\\verification.json",
+      "sha256": "a973bebd150021cf414d9fb73c2452bbd03330524e74817f5d63f00686144514"
+    }
+  ],
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}
