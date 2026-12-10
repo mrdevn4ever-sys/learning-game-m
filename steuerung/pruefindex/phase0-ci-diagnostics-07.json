@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "question": "Elternaufnahme deleg_a4b692b9: nativer Quellenabschluss und unvollständiges technisches Review, ohne Kandidatenfreigabe",
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "sourceTree": "a0c8a6290177eaa0a55652d6498c8fe146ac6e67",
+  "proposalSha256": "96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150",
+  "roles": [
+    {
+      "id": "P0-NATIVE-RUNNER-EVIDENCE-02",
+      "result": "COMPLETE_DIAGNOSTIC_DOCUMENT_ONLY_ROOT_CAUSE_UNKNOWN",
+      "parentVerified": true
+    },
+    {
+      "id": "P0-RECOVERY-COMPATIBILITY-REVIEW-01",
+      "result": "INCOMPLETE_NO_VERDICT",
+      "verdict": "NOT_ISSUED",
+      "parentInventoryPreserved": true
+    }
+  ],
+  "findings": [
+    "C und707 Produktrohdateien unverändert; keine Produkttests oder Implementierung durch diese Elternaufnahme.",
+    "Native Quellenabgabe vollständig:13 Ausgabeartefakte,20 Quellenbindungen/19 Zitierquellen; --evidence erneut Exit0.",
+    "Beide nativen Jobs cancelled ohne Schritte; Akquisitionsfehler belegt, konkreter Schedulergrund unbekannt. Übernommene Jobs nicht erneut gezählt.",
+    "Native-Intake01 bleibt unverändert INCOMPLETE. Quellenabschluss02 ist kein nativer PASS.",
+    "Review01 ohne eigene erfolgreiche AST-Probe/Schlussbindung/review.md/handoff.json; sieben vorhandene Dateien unverändert inventarisiert. Kein gültiges Schlussvotum.",
+    "Statische Elternfeststellung: Fixtureasserts705/706 versus aktuelles Inventar706/707; Registry391 Basis- und554 aktuelle IDs. Keine eigenständige Reviewfreigabe daraus.",
+    "Frische02A/02B-Teilaufträge trennen Guard/Workflow von Source-Binding; keine Teilvotensumme als ganze Rollen- oder Kandidatenannahme.",
+    "Verfahrensnotiz: ursprünglicher Review hat18 Einzelzugriffe ausgeschöpft; TEMP-/Shellstartfehler und toolseitiger Capture bleiben erhalten. Skilllesson erst nach Rollenabschluss.",
+    "Native/Recovery/Parität/Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/native-runner-evidence-02/handoff.json",
+      "sha256": "f624ac18fb3621be1ceb177c2ae5fdc934812a4aab45538909efe84d1689310d",
+      "bytes": 28891
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/native-runner-evidence-02/report.md",
+      "sha256": "bee6f0902cae4c6f5454dd1092ebfa718c1890594cfa131f2725b384ff1b7f57",
+      "bytes": 6737
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/native-runner-evidence-02/verification.json",
+      "sha256": "bd9bf7bb2c09c4586eb5ec0cbeb635d8873efebde9439c344f59c37500ee2e8f",
+      "bytes": 2185
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-07/verification.json",
+      "sha256": "6991c8711c7349ae909cb5ddd5d5639245859092048a3c61e62d60e3b0fafcd3",
+      "bytes": 2520
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-07/incomplete-review-inventory.json",
+      "sha256": "494d874dd41dd1630f1fa47c176c40621027b8a1b9e2202198bf9cee50bb8784",
+      "bytes": 1883
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-07/source-facts.json",
+      "sha256": "da1ebcb5ca086dc89ea85a72e6eb8d2bcd30f2238ee47622151dd14a01db4dfc",
+      "bytes": 1468
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-review-01/bindings-before.json",
+      "sha256": "2ef2e1ac513aec328b121c98c237a529d6bdcb09f502db77f876e6428b64f122",
+      "bytes": 210151
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/launcher-preflight-08/probe-01/receipt.json",
+      "sha256": "36c672d506ff61b53dfb076233f283f20b0a8605dc3592f312ecf315dc8025b8",
+      "bytes": 331
+    }
+  ],
+  "archive": {
+    "archiveCommit": "f2a7f51d53d66b96201b2fc0c14f55f552eb9206",
+    "index": "additions/phase0-close-1f5e824-completed-08.json",
+    "files": 93,
+    "bytes": 1780519,
+    "rawBytesVerified": true,
+    "remoteTreeVerified": true,
+    "remoteVerified": true,
+    "activeWorkerOutputsIncluded": false,
+    "candidateApproved": false
+  },
+  "retainedCoverageIndexes": [
+    "additions/phase0-close-1f5e824-completed-07.json"
+  ],
+  "candidateApproved": false,
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false,
+  "nativeRunner": "NOT_RUN"
+}
