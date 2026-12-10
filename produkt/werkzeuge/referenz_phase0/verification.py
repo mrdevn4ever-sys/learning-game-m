@@ -10,9 +10,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import platform
+
 import subprocess
 import sys
+import tempfile
 import unittest
 import uuid
 
@@ -75,6 +76,9 @@ def run_tests(output, lane, inventory):
         result = unittest.TextTestRunner(stream=handle, verbosity=2, resultclass=RecordingResult).run(suite)
     data = {'suite': lane, 'sourceCommit': inventory['sourceCommit'], 'artifactSha256': digest(inventory),
             'toolchain': sys.version, 'platform': sys.platform, 'runId': str(uuid.uuid4()),
+            'runtimeEnvironment': {k: os.environ[k] for k in
+                ('TEMP', 'TMP', 'TMPDIR', 'PYTHONDONTWRITEBYTECODE', 'UV_CACHE_DIR')},
+            'tempDirectory': tempfile.gettempdir(),
             'expectedTestIds': expected_ids, 'executedTestIds': result.executed_ids,
             'skipped': [{'id': t.id(), 'reason': reason} for t, reason in result.skipped],
             'failed': [{'id': t.id(), 'traceback': text} for t, text in result.failures],
@@ -105,6 +109,7 @@ def export_lanes(output, inventory):
     mapping = []
     native = {r['caseId']: r['testId'] for group in ('packages', 'swiftData')
               for r in manifest['nativeRequiredTests'].get(group, [])}
+    native.update({r['vectorId']: r['testId'] for r in manifest['technicalRequiredTests']})
     summaries = []
     for lane in ('reference', 'gateChecker.reference', 'standardJcs.reference',
                  'standardPointer.reference', 'technicalBinding.reference'):
@@ -197,6 +202,14 @@ def main():
     if ROOT in output.parents or output == ROOT:
         raise RuntimeError('Nachweise dürfen nicht ins Produktrepository.')
     output.mkdir(parents=True, exist_ok=True)
+    # Isolierte Kindprozesse statt gemeinsam geerbter Terminalexporte. Auch
+    # parallele Worker dürfen sich weder Temp noch Bytecodepfade abnehmen.
+    (output / 'tmp').mkdir(exist_ok=True)
+    os.environ.update({k: str(output / 'tmp') for k in ('TEMP', 'TMP', 'TMPDIR')})
+    os.environ.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
+                      UV_CACHE_DIR=str(output / 'uv-cache'))
+    sys.dont_write_bytecode = True
+    tempfile.tempdir = None
     inventory = source_snapshot()
     write(output / 'artifact.json', inventory)
     result = export_lanes(output, inventory) if args.suite == 'export' else run_tests(output, args.suite, inventory)
