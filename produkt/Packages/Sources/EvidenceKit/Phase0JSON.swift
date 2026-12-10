@@ -219,7 +219,7 @@ public enum Phase0JCS {
                     whitespace(); if take(125) { return .object(result) }
                     guard take(44) else { throw syntax() }
                 }
-            case 45, 48...57: return try number()
+            case 45, (48...57)?: return try number()
             default: throw syntax()
             }
         }
