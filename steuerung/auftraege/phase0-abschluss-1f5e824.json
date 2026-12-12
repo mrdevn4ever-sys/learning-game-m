@@ -27,8 +27,8 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "f7fcc6ca70c9e110bd99e47ca3d2b507ec298658",
-    "index": "additions/phase0-close-1f5e824-core-checks-20.json",
+    "commit": "f349f99203dff0b00ef203d99254ef3672261e4b",
+    "index": "additions/phase0-close-1f5e824-core-version-22.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
@@ -42,11 +42,12 @@
       "additions/phase0-close-1f5e824-guard-component-16.json",
       "additions/phase0-close-1f5e824-guard-acceptance-17.json",
       "additions/phase0-close-1f5e824-revision-core-component-18.json",
-      "additions/phase0-close-1f5e824-core-review-19.json"
+      "additions/phase0-close-1f5e824-core-review-19.json",
+      "additions/phase0-close-1f5e824-core-checks-20.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-20/archive-receipt.json",
-    "files": 59,
-    "bytes": 3462427,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-22/archive-receipt.json",
+    "files": 103,
+    "bytes": 4007069,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -777,7 +778,9 @@
       "productTestsRun": false,
       "parentSourceReview": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-parent-19/verification.json",
       "boundedSourceChecks": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-parent-20/verification.json",
-      "componentSourceAccepted": false
+      "componentSourceAccepted": false,
+      "observedImplementationBlocker": "B01_MANIFEST_VERSION_COLLISION",
+      "blockerEvidence": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-parent-21/verification.json"
     },
     {
       "id": "P0-SOURCE-REVISION-CORE-REVIEW-01",
@@ -863,7 +866,7 @@
     },
     {
       "id": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-01",
-      "state": "ready",
+      "state": "blocked",
       "role": "IMPLEMENTER_CURRENT_CORE_FIXTURE_SOURCE_ONLY",
       "sourceSha": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
       "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
@@ -876,13 +879,100 @@
       "implementationAuthorized": true,
       "authorization": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
       "prerequisiteMeaning": "Independent source materialisation within already authorised scope; no acceptance of K or authority to integrate",
-      "workerState": "not_dispatched",
+      "workerState": "completed",
       "productTestsRunAllowed": false,
       "storageExecutionAllowed": false,
       "componentSourceAccepted": false,
       "candidateApproved": false,
       "mergeAuthorized": false,
-      "releaseAuthorized": false
+      "releaseAuthorized": false,
+      "delegation": "deleg_d7e5fcb9",
+      "subagentId": "sa-0-c9ac5dc1",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-01/input-bindings.json",
+        "sha256": "96533e5d4c3b818046a768a70e4523e78f1d6936e0045b5700a813f059f53d68",
+        "bytes": 546978
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-dispatch-20/dispatch-receipt.json",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-parent-21/verification.json",
+      "declaredResult": "BLOCKED",
+      "implementationComplete": false,
+      "commitCreated": false,
+      "blocker": "B01_MANIFEST_VERSION_COLLISION",
+      "remainingScope": "Fresh fixture work only after corrected core; protected mutation unchanged",
+      "handoff": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-01/handoff.json",
+        "sha256": "9772182136aa60f11df248b992e10e2586f342468e475bbd8d2d205a0a2d8c72",
+        "bytes": 1583
+      }
+    },
+    {
+      "id": "P0-CORE-MANIFEST-VERSION-REPAIR-01",
+      "state": "verifying",
+      "role": "IMPLEMENTER_SINGLE_DISCRIMINATOR_REPAIR",
+      "sourceSha": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/order.md",
+      "scope": [
+        "produkt/werkzeuge/ci/phase0_source_revision.py"
+      ],
+      "branch": "fix/phase0-core-version-03",
+      "worktree": "F:/Projects/Chnobel-Core-Version-03",
+      "implementationAuthorized": true,
+      "authorization": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
+      "repairCause": "B01_MANIFEST_VERSION_COLLISION",
+      "repairAttemptForCause": 1,
+      "protectedMutationChangeAuthorized": false,
+      "workerState": "completed",
+      "productTestsRunAllowed": false,
+      "componentSourceAccepted": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "delegation": "deleg_e3a2e928",
+      "subagentId": "sa-0-4a30b276",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/input-bindings.json",
+        "sha256": "9dce896a4024f99537546201d3e14ebbac61f02a5babe7d0db9ac54b91d5a96b",
+        "bytes": 546556
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-dispatch-21/dispatch-receipt.json",
+      "parentVerification": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-version-publication-22\\source-freeze.json",
+      "declaredResult": "IMPLEMENTED_STATICALLY_VERIFIED_NOT_ACCEPTED",
+      "implementationComplete": true,
+      "commit": "194aad0076f594f21dc6db0ee42319e237ce310a",
+      "handoff": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-version-repair-01\\handoff.json",
+      "handoffSha256": "48e69c6678bcc93b8bd5f289dd7319f8a2c22be8cd030a6f8d7f021c9b8b147b",
+      "parentResult": "PASS_EXACT_FOUR_SPANS_PRESERVATION_PUBLICATION_ONLY",
+      "sourcePublication": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\core-version-publication-22\\publication.json",
+      "remoteVerified": true,
+      "independentAcceptance": "PENDING",
+      "productTestsRun": false
+    },
+    {
+      "id": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-02",
+      "state": "ready",
+      "role": "IMPLEMENTER_CURRENT_CORE_FIXTURE_SOURCE_ONLY",
+      "sourceSha": "194aad0076f594f21dc6db0ee42319e237ce310a",
+      "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "order": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\current-core-fixture-02\\order.md",
+      "scope": [
+        "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py"
+      ],
+      "branch": "fix/phase0-current-core-fixture-02",
+      "worktree": "F:/Projects/Chnobel-Current-Core-Fixture-02",
+      "implementationAuthorized": true,
+      "authorization": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\review-parent-15\\implementation-authorization.json",
+      "prerequisiteMeaning": "Published corrected frozen core; source-only fixture implementation, no source acceptance or execution authority",
+      "workerState": "not_started",
+      "productTestsRunAllowed": false,
+      "storageExecutionAllowed": false,
+      "componentSourceAccepted": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "predecessorBlockedTask": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-01",
+      "currentManifestDiscriminator": 3,
+      "protectedInvalidManifestVersion": 2
     }
   ]
 }

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "subject": "Manifestdiskriminator der neuen geschlossenen Quellrevision; vier wörtliche Kernspannen, Erhaltung und Publikation",
+  "target": {
+    "commit": "194aad0076f594f21dc6db0ee42319e237ce310a",
+    "baseCommit": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+    "path": "produkt/werkzeuge/ci/phase0_source_revision.py",
+    "sha256": "5d517ae9fea64cd4f2e72a2ba6f9108d8d26aa56e5673d196b983221405ccbff",
+    "bytes": 47149
+  },
+  "role": "SOURCE_IMPLEMENTER_WITH_PARENT_PUBLICATION_CHECK",
+  "scope": [
+    "FOUR_LITERAL_SPANS",
+    "706_OTHER_PATHS_PRESERVED",
+    "EXACT_SOURCE_PUBLICATION"
+  ],
+  "result": "IMPLEMENTED_STATICALLY_VERIFIED_NOT_ACCEPTED",
+  "voteCounted": false,
+  "wholeCoreReview": false,
+  "findings": [
+    "Genau vier Ziffernbytes in einem Kernpfad verändert; alle706 übrigen Dateien und Modi unverändert.",
+    "Aktueller Manifestdiskriminator3; geschützte negative Mutation2 und historischer Zweig1 bleiben erhalten.",
+    "Externe Autoritäts-/Quittungsschemata1, kind-Werte und API unverändert.",
+    "Commit, vollständiger Remote-Tree und Kernrohbytes zurückgelesen; Publikation ist keine Annahme.",
+    "Fixture01-BLOCKED und historisches Kern-REJECT bleiben unverändert; frische Fixturearbeit02 vorbereitet.",
+    "Automatischer Capture unter C: und anfangs geerbte Runtimeumgebung dokumentiert; keine daraus erfundene Produktprüfung.",
+    "Keine Produktimporte, Tests oder aktuelle Fixtureausführung; Pflichtverbraucherversorgung und unabhängige Quellenannahme offen."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/implementation.md",
+      "sha256": "135ca82de2d64d7cb9fa43a45dd2ff2cd05a0f3193677e908e0cbb3a47d1e7a7",
+      "bytes": 3749
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/handoff.json",
+      "sha256": "48e69c6678bcc93b8bd5f289dd7319f8a2c22be8cd030a6f8d7f021c9b8b147b",
+      "bytes": 4157
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/verification.json",
+      "sha256": "316bc3c5100dd8c31827543b15c9159246a7bba095b8a15ee2526624d25891ce",
+      "bytes": 13142
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/interface-contract.json",
+      "sha256": "9b6b372dc037a833915bf4df8ad8bdbeba62a92d61cfbf1e613f3c5a89ac7559",
+      "bytes": 6058
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/artifact-manifest.json",
+      "sha256": "182196de92a628d4ca8236db7ba24467f341ee3586bb5a0fdd435995322f4551",
+      "bytes": 6047
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-repair-01/procedural-incidents.json",
+      "sha256": "1a70abc175258a90887bc1592a49becd5a26c51b301051ee2e36a27f62f0eaeb",
+      "bytes": 1905
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-publication-22/publication.json",
+      "sha256": "1d42846362c75b5d57288eb388f6f2147608437d36e14148750fe9da8cbe80e1",
+      "bytes": 915
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-publication-22/source-freeze.json",
+      "sha256": "70461bed260101e158f6c7ccb2865fe7dbb59d99c91c5e876278d8f6a03f32e5",
+      "bytes": 1898
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/core-version-publication-22/execution-tool.json",
+      "sha256": "66bdb16c9bf672179e7ff693f71ce2a5103f954e6f9fe7425e4605efa73f921b",
+      "bytes": 1169
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-01/handoff.json",
+      "sha256": "9772182136aa60f11df248b992e10e2586f342468e475bbd8d2d205a0a2d8c72",
+      "bytes": 1583
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-parent-21/verification.json",
+      "sha256": "f8e38f1d25e338558fb0e0fa1c147d58e7d3a7e0d50ad1c699771cea3deebf09",
+      "bytes": 3343
+    }
+  ],
+  "privateArchive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "f349f99203dff0b00ef203d99254ef3672261e4b",
+    "index": "additions/phase0-close-1f5e824-core-version-22.json"
+  },
+  "componentSourceAccepted": false,
+  "productTestsRun": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}
