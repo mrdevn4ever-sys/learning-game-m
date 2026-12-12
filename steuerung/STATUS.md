@@ -1,20 +1,20 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: BLOCKIERT_AN_NACHWEIS_UND_AUTORISIERUNG
+BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-12
-AKTUELLER_AUFTRAG: Ausdrückliches «Weiter» nach Checkpoint9486652; Phase0 fortsetzen, danach anhalten. Phase1 nicht autorisiert.
+AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen App; Phase0 nur Meilenstein, danach Phasen1–7. Keine öffentliche Veröffentlichung.
 
 ## Aktueller Ausführungsstand
 
-- Nutzerpause88308 durch ausdrückliches «Weiter» aufgehoben. Live-Abgleich resume-09:24 Worktrees,23 branchgenaue Remote-HEADs; unveröffentlichter Static-Locations-Branch zeigt nur auf bereits publizierten Basiscommit. Zwei vorhandene Fremdänderungen in Chnobel-Phase0-Recovery bleiben unangetastet. Controller/Integration/Archiv sauber; main unverändert.
-- Produkt C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert/publiziert, Draft-PR4. Keine neue Produkt-, Merge- oder Releasefreigabe. Historische Kandidaten-/CI-Ergebnisse bleiben an ihre SHAs gebunden.
-- Elternaufnahme der terminalen Teilreviews02A/02B nach25.C abgeschlossen: beide für ihren jeweiligen Scope vollständig/wertbar und CHANGES_REQUIRED. A1–A4 und B1–B4 sind kein Ganzrollen-/Kandidatenreview. Beleg returns-parent-09/verification.json.
-- Autorenrevision02 materialisiert Guardmatrix und vollständige554-Untergrenze; technische Abnahme bleibt offen. Die zwei Guard-Testrevisionen und Vollfixture-Assertions705/706→706/707 besitzen weiterhin keine gesonderte Ausnahmeautorisierung. Erhaltungsgrenzen unverändert.
-- Historische erste Teilprüfung02A:154 Fälle je Fassung/308 Auswertungen,0 Entscheidungs- und12 erhaltene Diagnoseabweichungen. Getrennte neuere03A-Komponentenprobe:446/446 If-Auswertungen,10/10 Strukturkontrollen; kein vollständiges A-Votum daraus und keine Addition zu Produktzahlen.
--03A/03B bleiben historisch INCOMPLETE/nicht gewertet. Elternaufnahmen12/13:04A S1–S3,04C I1–I3/B2 und04D K1–K3/B1/B3/B4 vollständig/wertbar ACCEPT ausschliesslich im jeweiligen Teilscope; keine Ganzrollenfreigabe. Unveränderte Fassung374c26bd, gleiche zweite/letzte Runde. Konservative Disposition: review-parent-13/round-disposition.json.
--04B D2/D3 fehlen:0/446 ausgeführte Paare; verwendete Windows-PowerShell-Skriptrichtlinie Restricted, read-only bestätigt. Keine Richtlinienumgehung/-änderung oder unveränderte Wiederholung.Alle Teilaufträge terminal; keine aktiven Subagenten. Keine weitere Beratung/Implementierung oder unbeauftragter Retry: dynamischer Nachweis sowie gesonderte Test-/Fixture-Ausnahmeautorisierung fehlen. Kein Phase0-Abschluss und keine Nutzerpause; Cron26647d618052 bleibt disabled/paused.
+- Neuer ausdrücklicher Auftraggeberentscheid: steuerung/auftraege/release-fertigstellung-20261212.json. Der frühere Halt nach Phase0 ist aufgehoben; Produktgates bleiben vollständig.
+- C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
+- Die dokumentierten Guard-Test-/Fixture-Ausnahmen sind prospektiv autorisiert, Umsetzung erst nach vollständigem bestandenem Dynamiknachweis und dessen unabhängiger Aufnahme. Exakte Grenze: ADR0010, unveränderte Fassung374c26bd und Acht-Pfade-Rahmen.
+- Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
+- P0-RECOVERY-05B-PROBE vorbereitet: frischer unabhängiger D1–D3-Abschluss,223 Datenfälle/446 Paare. Keine Produktausführung oder Storageaktion. Engine-Preflight14 belegt ausführbares lokales Prüfskript mit RemoteSigned nur im Prozess; dauerhafte Richtlinien unverändert.
+- Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
+- Keine aktiven Subagenten beim Vorbereiten; aktueller Dispatch wird im Folgeauftrag geführt. Interaktiver Cron26647d618052 bleibt aus; kein zweiter Steuerungsschreiber.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

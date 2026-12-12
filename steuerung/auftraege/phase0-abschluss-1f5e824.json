@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ownerRequest": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\owner-request.md",
   "resumeFrom": "1f5e8244e02695bfb5cbdaf7ce8697e4f892d14e",
-  "state": "blocked",
+  "state": "running",
   "phase": 0,
-  "phase1Authorized": false,
+  "phase1Authorized": true,
   "maxConcurrentSubagents": 3,
   "createdAt": "2026-12-10T10:54:12.137913+01:00",
   "liveInventory": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\live-02\\worktrees.json",
@@ -27,19 +27,20 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "f4cf67dd91f74642458ce33b4fc6b0b88ffaab6d",
-    "index": "additions/phase0-close-1f5e824-chain-disposition-13.json",
+    "commit": "e910f494615493e898ce5c9bd82f9e0a538369a7",
+    "index": "additions/phase0-close-1f5e824-owner-continuation-14.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
       "additions/phase0-close-1f5e824-continued-09.json",
       "additions/phase0-close-1f5e824-correction-10.json",
       "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
-      "additions/phase0-close-1f5e824-narrow-returns-12.json"
+      "additions/phase0-close-1f5e824-narrow-returns-12.json",
+      "additions/phase0-close-1f5e824-chain-disposition-13.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-13/archive-receipt.json",
-    "files": 87,
-    "bytes": 3187615,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-14/archive-receipt.json",
+    "files": 58,
+    "bytes": 304820,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -631,6 +632,23 @@
       "eligibility": "ELIGIBLE_NARROW_COMPLETE",
       "voteCounted": true,
       "reason": "K1-K3/B1/B3/B4 complete and independently bound. Existing direct-suite route limitations, symbolic future-payload model and absent test-exception authority remain explicit; no implementation or candidate approval."
+    },
+    {
+      "id": "P0-RECOVERY-05B-PROBE",
+      "state": "ready",
+      "scope": "D1_D2_D3_DYNAMIC_ONLY",
+      "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "sourceWrites": false,
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/order.md",
+      "targetFreeze": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-02/freeze.json",
+      "targetFreezeSha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
+      "consultationRound": 2,
+      "ownerAuthorizedCompletionException": "ADR0010",
+      "replacementOfIncompleteAttempt": true,
+      "wholeRoleVote": false,
+      "implementationAuthorized": false,
+      "parentPrerequisite": "Owner authorisation, verified process-only policy preflight, fresh source freeze; no peer-output reuse",
+      "processOnlyPolicy": "RemoteSigned"
     }
   ]
 }

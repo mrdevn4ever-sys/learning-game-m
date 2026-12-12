@@ -1,14 +1,15 @@
-# Chnobel: Phase 0 vollständig abschliessen
+# Chnobel: vollständige releasefertige App
 
-Stand: 2026-12-12. BETRIEB: BLOCKIERT_AN_NACHWEIS_UND_AUTORISIERUNG, keine Nutzerpause. Phase0 bleibt offen. Cron aus, keine aktiven Subagenten; keine Phase1.
+Stand: 2026-12-12. Aktueller Auftrag: ADR0010 und steuerung/auftraege/release-fertigstellung-20261212.json. Kein Halt nach Phase0; spätere Phasen folgen erst nach ihren Gates. Keine öffentliche Veröffentlichung oder Einladungen.
 
 ## Nächste ausführbare Schritte
 
-1. Wiederaufnahme ist live abgeglichen: resume-09/verification.json. C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, keine alten Dispatches wiederverwenden. Historische Pause-/Reviewreceipts nicht umschreiben.
-2. Elternaufnahme02A/02B abgeschlossen: returns-parent-09/verification.json. Beide Teilabgaben vollständig/wertbar, CHANGES_REQUIRED; keine Gesamtfreigabe. Keine Wiederholung wegen Form-/Capturefehlern.
-3. Autorenkorrektur02 abgeschlossen und elterngebunden: correction-parent-10/intake.json. Gemeinsame Fassung recovery-compatibility-proposal-02/proposal.md, SHA256374c26bdcc980c72e0ee944c2f4f3f45dc255acb5df48a7253e609380e921e02; Freeze3be90cc7. 03A/03B bleiben INCOMPLETE.04A/04C sind nach Elternaufnahme12 vollständig/wertbar ACCEPT nur im Teilscope; nicht wiederholen.04B bleibt wegen fehlender echter446-Paare-Ausführung blockiert, keine Richtlinienumgehung. 04D-Chain ist vollständig/wertbar ACCEPT nur für K1–K3/B1/B3/B4; Elternaufnahme13 und konservative Disposition liegen vor. Kein aktiver Dispatch, kein weiterer Beratungs- oder Wiederholungsauftrag. Keine dritte Beratung; verbleibende Konflikte konservativ sperren, keine eigene Testausnahme.
-4. Diese Kette bleibt BLOCKED: vollständiger zulässiger Dynamiknachweis und ausdrückliche prospektive Test-/Fixture-Ausnahmeautorisierung fehlen. Bestehende Guards, Tests, Sollwerte und Veto unverändert erhalten. Keine weitere Autorenrevision/Beratung, keine Richtlinienumgehung und kein neuer CI-/Probe-Retry aus diesem Auftrag. Ein allgemeines «Weiter» ist keine Ausnahmefreigabe.
-5. Native/Recovery/Parität/Gesamt-Code-Review und authentische Freigabe müssen vor PR4/main-Merge bestehen; danach fünf Betriebsproben und TestFlight. Phase0 offen. BLOCKIERT_STARTPAKET erst bei ausschliesslichen Startpaketlücken.
+1. Aktuelle aktive Delegationen im Folgeauftrag, Phase0-Unterauftrag und F:/ChnobelRuntime/autonomie.json abgleichen; alte Dispatches niemals erneut starten. Höchstens3 Subagenten, nur ein Steuerungsschreiber.
+2. P0-RECOVERY-05B-PROBE frisch und unabhängig ausführen: ausschliesslich D1–D3 am unveränderten IMAGEOS-COMPATIBILITY-02. Autorisierte Ausnahme: Prozess-RemoteSigned, niemals dauerhafte/verwaltete Policyänderung oder Storageaktion. Engine-Preflight14 bestanden; eigentlicher Dynamiknachweis noch offen.
+3. Nur nach vollständigem bestandenem Nachweis und Elternaufnahme: konkrete Ersatzquellen/additive Gegenproben im Acht-Pfade-Rahmen unabhängig binden, eng autorisierte Erwartungsrevisionen umsetzen, vollständigen neuen S/C-Kandidaten herstellen. Vorhandene554 IDs, übrige Assertionen, Normen und historische FAILs erhalten.
+4. Neue vollständige Kandidatenabnahme: Windows-Recovery/ Cleanup, native Tests, Parität, fremdes Code-Review, authentischer Freigabebeleg. Kein Übertragen alter PASS-Zahlen. Danach regulärer PR/main-Merge, main-CI, fünf Betriebsproben und TestFlight-Minimalbuild.
+5. Phase0 mit tatsächlichen Belegen abschliessen, danach ohne weitere Nutzerfreigabe mit Phase1–7 nach MASTERPROMPT fortfahren. Jede Phase hat eigene geprüfte Umsetzung/Abnahme. Erst vollständige Definition of Done und interner TestFlight-Endzustand erlauben Abschluss/WARTEN.
+6. Rawdaten privat sichern, nur kompakte Indizes öffentlich. Interaktiver Cron bleibt aus; eine spätere saubere Übergabe darf ausschliesslich den vorhandenen Fortsetzungsjob verwenden, niemals parallele Schreiber. Apple-/Zugangsblocker einmal konkret melden und unabhängige Arbeit fortsetzen.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "RELEASE-FERTIGSTELLUNG-20261212",
+  "createdAt": "2026-12-12T17:28:32.242592+01:00",
+  "ownerDecision": "docs/adr/0010-release-fortsetzung-und-runner-kompatibilitaet.md",
+  "state": "running",
+  "goal": "Vollständige releasefertige Chnobel-App gemäss MASTERPROMPT §§19–22, Phasen0–7; TestFlight Internal Only",
+  "phase": 0,
+  "phase0Task": "F:/Projects/Chnobel/steuerung/auftraege/phase0-abschluss-1f5e824.json",
+  "phase0Complete": false,
+  "pauseAfterPhase0": false,
+  "phase1AndLaterContinuationAuthorized": true,
+  "implementationRequiresApplicableManifestGate": true,
+  "maxConcurrentSubagents": 3,
+  "activeDelegationIds": [],
+  "cronEnabled": false,
+  "scheduling": "Interactive single orchestrator; transfer to existing continuation job only after verified clean handoff without live writers",
+  "nativeRuntimeRequired": true,
+  "productCandidate": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "publicStoreSubmissionAuthorized": false,
+  "testerInvitationsAuthorized": false,
+  "exceptions": {
+    "imageOSCompatibility": "EXPLICITLY_AUTHORISED_CONDITIONAL_ON_COMPLETE_DYNAMIC_ACCEPTANCE",
+    "testFixture": "EXPLICITLY_AUTHORISED_PROSPECTIVE_ONLY",
+    "localProbePolicy": "RemoteSigned_PROCESS_ONLY_NO_MANAGED_POLICY_OVERRIDE",
+    "hostStorage": "NOT_AUTHORISED"
+  },
+  "nextOrder": "P0-RECOVERY-05B-PROBE",
+  "milestones": [
+    {
+      "phase": 0,
+      "title": "Betriebsfähigkeit und interner Minimalbuild",
+      "state": "in_progress",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 1,
+      "title": "Drei vollständige Lehrproben",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 2,
+      "title": "Handschrift und Bedienung",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 3,
+      "title": "Planungsmatrix Luzern und Bern",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 4,
+      "title": "Ausbau nach Nachweisformen",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 5,
+      "title": "Breite Inhaltsproduktion",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 6,
+      "title": "Unabhängige Schlussabnahme",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    },
+    {
+      "phase": 7,
+      "title": "Finaler interner TestFlight-Build",
+      "state": "pending",
+      "acceptance": "MASTERPROMPT §20 and full candidate-bound gates",
+      "complete": false
+    }
+  ],
+  "rawAuthority": {
+    "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/owner-continuation-14/authorization.json",
+    "sha256": "3f38df9af71dce0ce792c6d3e2d3dbc19efc62228d6370590e5fdc7a37ca671c",
+    "archive": {
+      "repository": "mrdevn4ever-sys/chnobel-archiv",
+      "commit": "e910f494615493e898ce5c9bd82f9e0a538369a7",
+      "index": "additions/phase0-close-1f5e824-owner-continuation-14.json",
+      "remoteAndRawBytesVerified": true
+    }
+  },
+  "humanOnlyBlockers": "Apple contracts/membership, unavailable credentials/identity access; report once, never fabricate or publish secret values"
+}
