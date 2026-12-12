@@ -9,14 +9,12 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
-import sys
 import tempfile
 import unittest
 
 from produkt.werkzeuge.ci import phase0_source_revision as core
 
-SOURCE_BASE = "769fcbd10ad9b75808ec74929070425bf2b5dd37"
+SOURCE_BASE = "769fcbd10ad9b75808ec74929070425bf2b5dd37"  # Nur historischer Komponentenanker.
 SOURCE_ROOT = Path(__file__).resolve().parents[4]
 OWN_PATHS = (core.CI + "phase0_source_revision.py", core.CI + "tests/test_phase0_source_revision.py")
 
@@ -42,91 +40,227 @@ def source_row(row, source):
                 **{k: row[k] for k in ("mode", "blob", "sha256", "bytes")})
 
 
-def identities(root, files):
-    # Independent fresh interpreter: no imported-module collision with preflight.
-    code = '''import json,sys,unittest
-from pathlib import Path
-root=Path.cwd(); sys.path.insert(0,str(root))
-def flat(s):
- for t in s:
-  if isinstance(t,unittest.TestSuite): yield from flat(t)
-  else: yield t.id()
-result={}
-for name in json.loads(sys.argv[1]):
- loader=unittest.TestLoader(); p=root/name
- suite=loader.discover(str(p.parent),pattern=p.name)
- if loader.errors: raise RuntimeError(loader.errors)
- result[name]=sorted(flat(suite))
-print(json.dumps(result,sort_keys=True))
-'''
-    result = subprocess.run([sys.executable, "-B", "-c", code, json.dumps(files)], cwd=root,
-                            capture_output=True, check=True)
-    return json.loads(result.stdout)
+def _external_path(value, source_root):
+    core._need(type(value) is str and bool(value), "Externer absoluter Pfad fehlt")
+    path = Path(value)
+    core._need(path.is_absolute() and ".." not in path.parts, "Externer absoluter Pfad erforderlich")
+    core._need(not path.is_relative_to(source_root), "Fixtureeingabe liegt in der Quellwurzel")
+    for part in reversed((path, *path.parents)):
+        core._stat(part)
+    core._need(not path.resolve().is_relative_to(source_root.resolve()), "Umgeleitete Fixtureeingabe")
+    return path
+
+
+def _receipt_bytes(root, candidate, payload, manifest_raw, authority_pin):
+    # Nur synthetische Transportdaten, nie eine Annahme oder Authentisierung.
+    import hashlib
+    return json_bytes(dict(
+        schemaVersion=1, kind="phase0-compatibility-02-candidate",
+        authoritySha256=authority_pin, candidateCommit=candidate,
+        candidateTree=core._commit_tree(str(root), candidate), payloadCommit=payload,
+        payloadTree=core._commit_tree(str(root), payload),
+        manifest=dict(path=core.MANIFEST, mode="100644", bytes=len(manifest_raw),
+                      sha256=core._hash(manifest_raw),
+                      blob=hashlib.sha1(b"blob " + str(len(manifest_raw)).encode("ascii")
+                                        + b"\0" + manifest_raw).hexdigest())))
+
+
+class CurrentRevisionFixture:
+    """Gemeinsamer Fixturebau fuer Kern und spaetere Wiringgegenproben.
+
+    load() liest ausschliesslich explizit extern gepinnte Eingaben und lokale
+    Gitobjekte. build() erzeugt erst danach den vollstaendigen neuen S/C-Klon.
+    Kein Import/Discovery der Zieltests, keine Registryableitung aus Resultaten.
+    Der externe Eltern-Freeze muss die sieben Quellen samt neun Dateipopulationen
+    und zehn separat gebundenen Wiringadditionen bereits materialisiert haben.
+    """
+
+    @classmethod
+    def load(cls):
+        try:
+            value = cls()
+            value.source_root = core._safe_root(SOURCE_ROOT)
+            runtime_value = os.environ.get("CHNOBEL_REVISION_RUNTIME")
+            core._need(bool(runtime_value), "CHNOBEL_REVISION_RUNTIME muss explizit extern gesetzt sein")
+            runtime = Path(runtime_value)
+            core._need(runtime.is_absolute() and ".." not in runtime.parts,
+                       "Absolute isolierte Runtime erforderlich")
+            core._need(not runtime.is_relative_to(value.source_root)
+                       and not runtime.resolve().is_relative_to(value.source_root.resolve())
+                       and (os.name != "nt" or runtime.resolve().drive.upper() == "F:"),
+                       "Isolierte echte F:-Runtime erforderlich")
+            for part in reversed((runtime, *runtime.parents)):
+                if part.exists() or part.is_symlink():
+                    core._stat(part)
+            value.runtime = runtime
+            config_path = _external_path(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT"), value.source_root)
+            config_pin = core._hex(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT_SHA256"), 64)
+            config_raw = core._read(config_path)
+            config = core._trusted_json(config_raw, config_pin, "Fixture-Elternfreeze")
+            core._shape(config, {"schemaVersion", "kind", "replacementAuthority", "preservation"},
+                        "Fixture-Elternfreeze")
+            core._need(type(config["schemaVersion"]) is int and config["schemaVersion"] == 1
+                       and config["kind"] == "phase0-current-core-fixture-input", "Fremder Fixture-Elternfreeze")
+            inputs = {}
+            for key in ("replacementAuthority", "preservation"):
+                row = config[key]
+                core._shape(row, {"path", "sha256", "bytes"}, "Externe Fixturedatei")
+                core._hex(row["sha256"], 64)
+                core._need(type(row["bytes"]) is int and row["bytes"] > 0, "Fixturelaenge muss positiv int sein")
+                path = _external_path(row["path"], value.source_root)
+                raw = core._read(path)
+                core._need(len(raw) == row["bytes"] and core._hash(raw) == row["sha256"],
+                           "Externe Fixturedatei abweichend: " + key)
+                inputs[key] = raw
+            value.authority_raw = inputs["replacementAuthority"]
+            value.authority_pin = config["replacementAuthority"]["sha256"]
+            value.preservation_raw = inputs["preservation"]
+            value.config_raw, value.config_pin = config_raw, config_pin
+            value._validate_sources()
+            return value
+        except (OSError, KeyError, TypeError, UnicodeError, IndexError, RecursionError) as error:
+            raise ValueError("Ungueltige externe Fixtureversorgung: " + str(error)) from error
+
+    def _validate_sources(self):
+        repo = str(self.source_root)
+        self.base = core._inventory(repo, core.BASE)
+        self.original = core._json(core._blob(repo, self.base[core.CONTRACT]))
+        core._origins(repo, self.original, self.base)
+        baseline = core._inventory(repo, core.COMPATIBILITY_C)
+        previous = core._inventory(repo, core.COMPATIBILITY_S)
+        historical_raw = core._blob(repo, baseline[core.MANIFEST])
+        self.historical = core._json(historical_raw)
+        core._need(len(previous) == 706 and len(baseline) == 707
+                   and core.MANIFEST not in previous and set(baseline) == set(previous) | {core.MANIFEST}
+                   and all(baseline[p] == row for p, row in previous.items())
+                   and self.historical["payloadCommit"] == core.COMPATIBILITY_S
+                   and core._same(core._rows(self.historical["currentFileInventory"], core._entry,
+                                              "C0-Vollinventar"), previous), "C0/S0-Referenz abweichend")
+        core._deltas(repo, self.historical, self.base, previous, self.original)
+        core._registry(repo, self.historical["testAdditions"], self.base, previous)
+        # Nur die Form der externen Eingaben: kein positiver Lauf auf C0.
+        preview = _receipt_bytes(self.source_root, core.COMPATIBILITY_C, core.COMPATIBILITY_S,
+                                 historical_raw, self.authority_pin)
+        self.authority, preservation, _ = core._external_inputs(
+            self.authority_raw, self.authority_pin, self.preservation_raw, preview, core._hash(preview))
+        self.replacements = {r["path"]: r for r in self.authority["replacements"]}
+        self.expected = copy.deepcopy(previous)
+        self.replacement_bytes = {}
+        for path, row in self.replacements.items():
+            core._source_row(row["old"], path, core.COMPATIBILITY_C, baseline)
+            endpoint = row["new"]
+            source = endpoint["sourceCommit"]
+            core._need(source not in (core.COMPATIBILITY_C, core.COMPATIBILITY_S), "Keine separate Vorabquelle")
+            source_files = core._inventory(repo, source)
+            core._source_row(endpoint, path, source, source_files)
+            new = source_files[path]
+            core._need(new != previous[path] and new["mode"] == previous[path]["mode"], "Ersatz fehlt/Modusdrift")
+            if path in core.GUARD_PINS:
+                blob, sha256, size = core.GUARD_PINS[path]
+                core._need(core._same(endpoint, dict(sourceCommit=core.GUARD_SOURCE, sourcePath=path,
+                           mode="100644", blob=blob, sha256=sha256, bytes=size)), "Fremde Guardquelle")
+            raw = core._blob(repo, new)
+            core._edits(core._blob(repo, previous[path]), raw, row["edits"])
+            self.expected[path] = new
+            self.replacement_bytes[path] = raw
+        # Verhindert, dass fremde Fixture-/Kernbytes laufen, obwohl andere gepinnt sind.
+        for path, loaded_path in zip(OWN_PATHS, (Path(core.__file__), Path(__file__))):
+            core._need(core._read(loaded_path) == core._read(self.source_root / path)
+                       == self.replacement_bytes[path],
+                       "Ausgefuehrte Fixture-/Kernquelle nicht extern gebunden: " + path)
+        self.additions = copy.deepcopy(self.historical["testAdditions"])
+        population = {r["path"]: r for r in self.authority["population"]["files"]}
+        for row in self.additions["phase0-ci"]["files"]:
+            row.update(sha256=self.expected[row["path"]]["sha256"], ids=population[row["path"]]["ids"])
+        # Vollstaendige 554-ID-Untergrenze, neun Dateien, zehn disjunkte neue IDs,
+        # exakte Registrybytes und alle anderen Lanes; kein erfolgreicher Default.
+        core._compatibility_registry(repo, self.authority, preservation, baseline,
+                                     copy.deepcopy(self.historical), dict(testAdditions=self.additions),
+                                     self.expected, self.replacements)
+
+    def build(self):
+        """Erzeugt einen neuen vollstaendigen synthetischen S/C, nie eine Freigabe."""
+        core._need(not hasattr(self, "root"), "Fixture bereits materialisiert")
+        self.runtime.mkdir(parents=True, exist_ok=True)
+        self.evidence = Path(tempfile.mkdtemp(prefix="source-revision-", dir=self.runtime))
+        self.root = self.evidence / "checkout"
+        git(self.source_root, "clone", "--shared", "--no-checkout", str(self.source_root), str(self.root))
+        git(self.root, "checkout", "--detach", core.COMPATIBILITY_S)
+        for path, raw in self.replacement_bytes.items():
+            core._fs(self.root / path).write_bytes(raw)
+        self.payload = commit(self.root, "Synthetischer vollstaendiger aktueller Payload [skip ci]")
+        core._need(core._inventory(str(self.root), self.payload) == self.expected,
+                   "Vollstaendiger Fixturepayload weicht vom Elternfreeze ab")
+        self.manifest = self.make_manifest(self.payload)
+        self.original_manifest_bytes = json_bytes(self.manifest)
+        (self.root / core.MANIFEST).write_bytes(self.original_manifest_bytes)
+        self.candidate = commit(self.root, "Synthetische einzelne Manifestaddition [skip ci]")
+        current = core._inventory(str(self.root), self.candidate)
+        core._need(len(current) == 707 and set(current) == set(self.expected) | {core.MANIFEST}
+                   and all(current[p] == row for p, row in self.expected.items()), "Fixture-C-Rahmen abweichend")
+        for name, raw in (("input.json", self.config_raw), ("sources.json", self.authority_raw),
+                          ("preservation.json", self.preservation_raw)):
+            (self.evidence / name).write_bytes(raw)
+        self.receipt = self.synthetic_receipt(candidate=self.candidate, payload=self.payload,
+                                             manifest_raw=self.original_manifest_bytes, purpose="positive-fixture")
+        return self
+
+    def make_manifest(self, payload):
+        files = core._inventory(str(self.root), payload)
+        _, trees = core._maps(str(self.root), payload)
+        previous_rows = {r["path"]: r for r in self.historical["deltaFiles"]}
+        changed = sorted(p for p in self.base.keys() | files.keys() if self.base.get(p) != files.get(p))
+        deltas = []
+        for path in changed:
+            new = files.get(path)
+            # Mutierte Ziele werden NICHT zu neuen autorisierten Quellen. Auch
+            # unveraenderte BASE-Deltas behalten ihre historische Herkunft.
+            endpoint = (self.replacements[path]["new"] if path in self.replacements else
+                        previous_rows[path]["new"] if path in previous_rows else
+                        source_row(new, payload) if new else None)
+            deltas.append(dict(path=path, operation="replace" if path in self.base else "add",
+                               old=source_row(self.base[path], core.BASE) if path in self.base else None,
+                               new=copy.deepcopy(endpoint) if new else None))
+        return dict(schemaVersion=3, baseCommit=core.BASE,
+                    originalContract=dict(path=core.CONTRACT, sourceCommit=core.BASE, sha256=core.CONTRACT_SHA256),
+                    payloadCommit=payload,
+                    currentTrees=[dict(path=p, sourceCommit=payload, tree=trees[p]) for p, _, _ in core.ORIGINS],
+                    currentFileInventory=[files[p] for p in sorted(files)], deltaFiles=deltas,
+                    testAdditions=copy.deepcopy(self.additions), controlFiles=[dict(path=core.MANIFEST, mode="100644")])
+
+    def synthetic_receipt(self, *, candidate, payload, manifest_raw, purpose):
+        """Expliziter Testtransport ausserhalb des mutierten Checkouts.
+
+        Die Probe benennt C/S und die vorgesehenen Manifestbytes, damit nicht eine
+        alte Transportquittung ihre echte Mutation verdeckt. Quellen, Spannen,
+        Population, Registry und Sollassertionen bleiben unveraendert gepinnt.
+        Die daraus berechnete Quittung ist KEIN authentischer Elternbeleg fuer
+        einen realen Kandidaten und darf niemals in die Produktpipeline gelangen.
+        """
+        raw = _receipt_bytes(self.root, candidate, payload, manifest_raw, self.authority_pin)
+        receipt = dict(raw=raw, sha256=core._hash(raw))
+        with (self.evidence / "synthetic-receipts.jsonl").open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps(dict(purpose=purpose, synthetic=True, authenticated=False,
+                                         receipt=core._json(raw), sha256=receipt["sha256"]), sort_keys=True) + "\n")
+        return receipt
 
 
 class SourceRevisionCoreTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        runtime_value = os.environ.get("CHNOBEL_REVISION_RUNTIME")
-        if not runtime_value:
-            raise ValueError("CHNOBEL_REVISION_RUNTIME muss explizit extern gesetzt sein")
-        runtime = Path(runtime_value).absolute()
-        if runtime.is_relative_to(SOURCE_ROOT) or (os.name == "nt" and runtime.resolve().drive.upper() != "F:"):
-            raise ValueError("Isolierte echte F:-Runtime erforderlich")
-        runtime.mkdir(parents=True, exist_ok=True)
-        cls.evidence = Path(tempfile.mkdtemp(prefix="source-revision-", dir=runtime))
-        cls.root = cls.evidence / "checkout"
-        git(SOURCE_ROOT, "clone", "--shared", "--no-checkout", str(SOURCE_ROOT), str(cls.root))
-        git(cls.root, "checkout", "--detach", SOURCE_BASE)
-        for path in OWN_PATHS:
-            (cls.root / path).write_bytes((SOURCE_ROOT / path).read_bytes())
-        cls.original = core._json(git(cls.root, "show", core.BASE + ":" + core.CONTRACT))
-        cls.base = core._inventory(str(cls.root), core.BASE)
-        registry = core._json(git(cls.root, "show", core.BASE + ":" + core.REGISTRY))
-        static_files = [r["path"] for r in registry["suites"]["swift-static"]["files"]] + [core.STATIC_TEST]
-        ci_files = [r["path"] for r in registry["suites"]["phase0-ci"]["files"]] + [OWN_PATHS[1]]
-        discovered = identities(cls.root, static_files)
-        discovered.update(identities(cls.root, ci_files))
-        cls.additions = {}
-        for lane, extra in (("swift-static", core.STATIC_TEST), ("phase0-ci", OWN_PATHS[1])):
-            row = registry["suites"][lane]
-            old_ids = sorted(i for f in row["files"] for i in discovered[f["path"]])
-            if len(old_ids) != row["expected"] or core._id_digest(old_ids) != row["idsSha256"]:
-                raise ValueError("Baseline-ID-Freeze verletzt")
-            addition = dict(path=extra, sha256=core._hash((cls.root / extra).read_bytes()), ids=discovered[extra])
-            cls.additions[lane] = dict(originalIds=old_ids, files=[addition])
-            union = sorted(old_ids + addition["ids"])
-            row.update(expected=len(union), idsSha256=core._id_digest(union),
-                       files=sorted(row["files"] + [dict(path=extra, sha256=addition["sha256"])], key=lambda x: x["path"]))
-        (cls.root / core.REGISTRY).write_bytes(json_bytes(registry))
-        cls.payload = commit(cls.root, "Synthetischer Kernpayload ohne Manifest [skip ci]")
-        cls.manifest = cls.make_manifest(cls.payload)
-        (cls.root / core.MANIFEST).write_bytes(json_bytes(cls.manifest))
-        cls.candidate = commit(cls.root, "Synthetische einzelne Manifestaddition [skip ci]")
-        cls.original_manifest_bytes = (cls.root / core.MANIFEST).read_bytes()
+        cls.fixture = CurrentRevisionFixture.load().build()
+        for name in ("evidence", "root", "original", "base", "additions", "payload", "manifest",
+                     "candidate", "original_manifest_bytes"):
+            setattr(cls, name, getattr(cls.fixture, name))
         cls.record("fixture", sourceHead=git(SOURCE_ROOT, "rev-parse", "HEAD").decode().strip(),
                    payload=cls.payload, candidate=cls.candidate,
                    manifestSha256=core._hash(cls.original_manifest_bytes), synthetic=True,
-                   ownedFiles={p: core._hash((cls.root / p).read_bytes()) for p in OWN_PATHS})
+                   ownedFiles={p: core._hash((SOURCE_ROOT / p).read_bytes()) for p in OWN_PATHS},
+                   inputSha256=cls.fixture.config_pin, authoritySha256=cls.fixture.authority_pin)
 
     @classmethod
     def make_manifest(cls, payload):
-        files = core._inventory(str(cls.root), payload)
-        _, trees = core._maps(str(cls.root), payload)
-        changed = sorted(p for p in cls.base.keys() | files.keys() if cls.base.get(p) != files.get(p))
-        deltas = []
-        for path in changed:
-            new = files.get(path)
-            # Deletion fixtures deliberately have a null new endpoint.
-            deltas.append(dict(path=path, operation="replace" if path in cls.base else "add",
-                               old=source_row(cls.base[path], core.BASE) if path in cls.base else None,
-                               new=source_row(new, core.REQUIRED.get(path, payload)) if new else None))
-        return dict(schemaVersion=1, baseCommit=core.BASE,
-                    originalContract=dict(path=core.CONTRACT, sourceCommit=core.BASE, sha256=core.CONTRACT_SHA256),
-                    payloadCommit=payload,
-                    currentTrees=[dict(path=p, sourceCommit=payload, tree=trees[p]) for p, _, _ in core.ORIGINS],
-                    currentFileInventory=[files[p] for p in sorted(files)], deltaFiles=deltas,
-                    testAdditions=copy.deepcopy(cls.additions), controlFiles=[dict(path=core.MANIFEST, mode="100644")])
+        return cls.fixture.make_manifest(payload)
 
     @classmethod
     def record(cls, event, **data):
@@ -136,10 +270,22 @@ class SourceRevisionCoreTests(unittest.TestCase):
     def setUp(self):
         git(self.root, "reset", "--hard", self.candidate)
         git(self.root, "clean", "-fdx")
+        self.probe_payload = self.payload
+        self.probe_manifest_raw = self.original_manifest_bytes
 
     def rejected(self, *, original=None, clean=False, message=None):
+        # Nur Transport-C wird ausdruecklich an die eben erzeugte Gegenprobe
+        # gebunden. Kein Nachfuehren von Quellpins, Registry oder Erwartungen.
+        receipt = self.fixture.synthetic_receipt(
+            candidate=git(self.root, "rev-parse", "HEAD").decode().strip(),
+            payload=self.probe_payload, manifest_raw=self.probe_manifest_raw,
+            purpose="negative:" + self.id())
         try:
-            core.verify_revision(self.original if original is None else original, self.root, require_clean=clean)
+            core.verify_revision(self.original if original is None else original, self.root, require_clean=clean,
+                replacement_authority=self.fixture.authority_raw,
+                replacement_authority_sha256=self.fixture.authority_pin,
+                preservation=self.fixture.preservation_raw,
+                candidate_receipt=receipt["raw"], candidate_receipt_sha256=receipt["sha256"])
         except ValueError as error:
             if message:
                 self.assertRegex(str(error), message)
@@ -150,6 +296,7 @@ class SourceRevisionCoreTests(unittest.TestCase):
     def manifest_mutation(self, transform):
         changed = copy.deepcopy(self.manifest)
         transform(changed)
+        self.probe_manifest_raw = json_bytes(changed)
         (self.root / core.MANIFEST).write_bytes(json_bytes(changed))
         git(self.root, "add", core.MANIFEST)
         git(self.root, "commit", "--amend", "--no-edit")
@@ -166,19 +313,25 @@ class SourceRevisionCoreTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(new)
         payload = commit(self.root, "Synthetische unzulaessige Payloadmutation [skip ci]")
+        self.probe_payload = payload
+        self.probe_manifest_raw = json_bytes(self.make_manifest(payload))
         (self.root / core.MANIFEST).write_bytes(json_bytes(self.make_manifest(payload)))
         commit(self.root, "Synthetisches Mutationsmanifest [skip ci]")
         self.rejected()
 
     def test_positive_real_s_to_c_and_all_boundaries(self):
-        result = core.verify_revision(self.original, self.root, require_clean=True)
+        result = core.verify_revision(self.original, self.root, require_clean=True,
+            replacement_authority=self.fixture.authority_raw,
+            replacement_authority_sha256=self.fixture.authority_pin,
+            preservation=self.fixture.preservation_raw,
+            candidate_receipt=self.fixture.receipt["raw"], candidate_receipt_sha256=self.fixture.receipt["sha256"])
         self.assertEqual(set(result), {"sources", "rawFilesScope", "revision"})
         self.assertEqual(result["rawFilesScope"], "HISTORICAL_ORIGINAL_BINDING_ROWS")
         revision = result["revision"]
         self.assertEqual(revision, dict(manifestSha256=core._hash(self.original_manifest_bytes), payloadCommit=self.payload,
             candidateCommit=self.candidate, legacyOriginalBindings=222, originalPathsUnchanged=220,
             originalPathsReplaced=2, originalPathsDeleted=0, newFilesInSixRoots=2, currentFilesInSixRoots=224,
-            payloadTrackedFiles=705, controlFiles=1, currentTrackedFiles=706, native="NOT_RUN", authenticated=False))
+            payloadTrackedFiles=706, controlFiles=1, currentTrackedFiles=707, native="NOT_RUN", authenticated=False))
         self.assertEqual(len(result["sources"]), 6)
         for row, (path, source, tree) in zip(result["sources"], core.ORIGINS):
             self.assertEqual(row["origin"], dict(path=path, source=source, tree=tree))
@@ -216,6 +369,9 @@ class SourceRevisionCoreTests(unittest.TestCase):
 
     def test_manifest_raw_drift_even_if_json_equal(self):
         (self.root / core.MANIFEST).write_bytes(self.original_manifest_bytes + b" ")
+        # Diese Rohbytes sind absichtliche Testdaten: die Gitbindung muss ablehnen,
+        # nicht zuvor eine veraltete synthetische Transportquittung.
+        self.probe_manifest_raw = self.original_manifest_bytes + b" "
         self.rejected(message="Manifestdrift")
 
     def test_require_clean_precedes_full_inventory(self):
@@ -328,7 +484,11 @@ class SourceRevisionCoreTests(unittest.TestCase):
             path.write_bytes(raw)
 
     def test_livebytes_are_never_cached(self):
-        core.verify_revision(self.original, self.root)
+        core.verify_revision(self.original, self.root,
+            replacement_authority=self.fixture.authority_raw,
+            replacement_authority_sha256=self.fixture.authority_pin,
+            preservation=self.fixture.preservation_raw,
+            candidate_receipt=self.fixture.receipt["raw"], candidate_receipt_sha256=self.fixture.receipt["sha256"])
         (self.root / OWN_PATHS[0]).write_bytes((self.root / OWN_PATHS[0]).read_bytes() + b"\n")
         self.rejected(message="Rohbytebindung")
 
