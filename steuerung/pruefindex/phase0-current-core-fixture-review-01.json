@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "question": "Vollständige unabhängige aktuelle Fixturequellenprüfung R1–R3",
+  "target": {
+    "path": "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py",
+    "mode": "100644",
+    "blob": "fcdfecb04e5af0478ef71c408b7681a88d347202",
+    "sha256": "6c8ed13197061109442a15a6bac1bdd28f3c29f7cf48cc801ffb2b7ad21f4e39",
+    "bytes": 35578,
+    "commit": "54ff92fc98d63fb506ce2dfdae66c99bf1a31d67"
+  },
+  "role": "INDEPENDENT_CURRENT_CORE_FIXTURE_SOURCE_REVIEW",
+  "result": "CHANGES_REQUIRED",
+  "scope": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "complete": true,
+  "unconditional": true,
+  "voteCounted": true,
+  "independenceEligible": true,
+  "findings": [
+    "F01 hoch: acht Registrymutationen erreichen wegen des Ersatzblobpins ihre Semantikprüfung nicht.",
+    "F02 mittel: Eingabepfade werden vor strikter Tokenprüfung normalisiert; oberster Hash erst nach Pfadlookup.",
+    "F03 hoch: getrenntes build sichert Runtime/Vorfahren nach load nicht erneut gegen Umleitung und Drift.",
+    "132 Identitäten einschliesslich Factories/Registrierungen und706 übrige Dateien erhalten; keine ausgeführten Tests.",
+    "Drei zusätzliche gebundene historische Anforderungstexte gelesen, keine aktuellen Fremdvoten; nach25.C wertbar.",
+    "Reparatur zuerst eng F01, F02/F03 danach; zweite ganze Fixturequellenrunde bleibt offen."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-01/review.md",
+      "sha256": "e39e0d4be5d96f6ed29f8c6eb668dbbdc82ee800cd897d1f66d5c21ddd915856",
+      "bytes": 17747
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-01/decision.json",
+      "sha256": "5eb6d18a8c5e318629363065620bc64699a720cb7f1bdb3039a467f43cab4fff",
+      "bytes": 8407
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-01/verification.json",
+      "sha256": "776df0a12d5188f68afec70373fcd6cd3519a0751f63527143be5821d4633a18",
+      "bytes": 377062
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-01/artifact-manifest.json",
+      "sha256": "bca04f946fdbb79be82043fd20ca2985bbff34c736bca25c22b81ef90d6d0011",
+      "bytes": 12851
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-parent-24/verification.json",
+      "sha256": "7764a3f26a3144a9f1874136f070036b03947329ce2ad43fd4b96c0409fcef88",
+      "bytes": 6454
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-parent-24/execution-tool.json",
+      "sha256": "3e0fae86e326643a74e86ccc9af89ed491f8328450c9a222a7dec1ef53710d68",
+      "bytes": 736
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-parent-24/procedural-update-after-terminal.json",
+      "sha256": "8a30994abbf53a4b4f25fdcf195affcba651458177d918db8bb867fe25c999de",
+      "bytes": 856
+    }
+  ],
+  "wholeCoreReview": false,
+  "componentSourceAccepted": false,
+  "productTestsRun": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}
