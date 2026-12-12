@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "question": "IMAGEOS-COMPATIBILITY, zweite/letzte technische Runde",
+  "consultationRound": 2,
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "target": {
+    "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-02/proposal.md",
+    "sha256": "374c26bdcc980c72e0ee944c2f4f3f45dc255acb5df48a7253e609380e921e02",
+    "bytes": 13665
+  },
+  "freeze": {
+    "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-02/freeze.json",
+    "sha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
+    "bytes": 5431
+  },
+  "status": "INCOMPLETE_SECOND_ROUND_REPLACEMENTS_PENDING",
+  "attempts": [
+    {
+      "attempt": "03A",
+      "roleScope": "A",
+      "declaredResult": "CHANGES_REQUIRED",
+      "completeness": "INCOMPLETE",
+      "coverage": {
+        "A1": "INCOMPLETE",
+        "A2": "COMPLETE",
+        "A3": "INCOMPLETE",
+        "A4": "INCOMPLETE"
+      },
+      "eligibility": "INELIGIBLE_SUBSTANTIVE_INCOMPLETE",
+      "voteCounted": false,
+      "wholeRoleVote": false
+    },
+    {
+      "attempt": "03B",
+      "roleScope": "B",
+      "declaredResult": "CHANGES_REQUIRED",
+      "completeness": "INCOMPLETE",
+      "coverage": {
+        "B1": "COMPLETE",
+        "B2": "INCOMPLETE",
+        "B3": "INCOMPLETE",
+        "B4": "COMPLETE"
+      },
+      "eligibility": "INELIGIBLE_SUBSTANTIVE_INCOMPLETE",
+      "voteCounted": false,
+      "wholeRoleVote": false
+    }
+  ],
+  "eligibleCompleteVotes": 0,
+  "findings": [
+    "03A: erforderliche statische Schliessung/Originalfallübernahme blieb unvollständig; kein vollständiges A-Votum.",
+    "03A:446/446 reine If-Auswertungen und10/10 Strukturkontrollen als abgegrenzte Evidenz erhalten, nicht als vollständige Annahme.",
+    "03B: vollständige554-ID-Herleitung und Gitobjektkette nicht abgeschlossen; kein vollständiges B-Votum.",
+    "Neun negative B-Helferkontrollen bleiben als ungeklärte Befunde erhalten; daraus werden keine Produktfehler oder PASS abgeleitet.",
+    "Fassung/Quellenbindungen unverändert, Unabhängigkeit erklärt; Ausschlussgrund ist inhaltliche Unvollständigkeit, nicht Form-/Werkzeugfehler allein.",
+    "Frische kleinere04-Scopes auf exakt derselben Fassung innerhalb Runde2; keine dritte Beratung, Autorenrevision oder Wiederholung gültiger Negativvoten.",
+    "Explizite Test-/Fixture-Ausnahmeautorisierung weiterhin nicht vorhanden; alte FAILs/Veto aktiv."
+  ],
+  "archive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "c122d3999c8e6e6d6cf1e93e8b93e22d977a5763",
+    "index": "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
+    "retainedIndexes": [
+      "additions/phase0-close-1f5e824-correction-10.json"
+    ]
+  },
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-11/verification.json",
+      "sha256": "17b3a124a776d68c0d34dc75262f03dbc56b2a7d8daa1d50b701130143c9a210",
+      "bytes": 5596
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-02/freeze.json",
+      "sha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
+      "bytes": 5431
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-02/proposal.md",
+      "sha256": "374c26bdcc980c72e0ee944c2f4f3f45dc255acb5df48a7253e609380e921e02",
+      "bytes": 13665
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-final-review-03a-guard/review.md",
+      "sha256": "35d0d53203d787fb85ed1be57def5037c8e7692a138d5d0d009ae36cf5a73f00",
+      "bytes": 4628
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-final-review-03a-guard/handoff.json",
+      "sha256": "2a5affd62ab261ec8f882875d7eebd5bcac8d8e7b102b78d89ab723f246c570f",
+      "bytes": 7091
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-final-review-03b-source/review.md",
+      "sha256": "8b10475c1df204b61922eb863039c6d872fcd683270adb12ee75f2b323aca31a",
+      "bytes": 4463
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-final-review-03b-source/handoff.json",
+      "sha256": "c63abd30175bd1cdba478408f6373504a7608185c5991fae452a3b9f8a3bea2f",
+      "bytes": 22931
+    }
+  ],
+  "implementationAuthorized": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false,
+  "nativeRunner": "NOT_RUN"
+}

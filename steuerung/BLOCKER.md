@@ -5,9 +5,9 @@ Stand: 2026-12-12. BETRIEB: IN_ARBEIT durch ausdrückliches «Weiter» nach94866
 ## Aktuelle Sperren
 
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Recovery/Veto FAIL; native Akquisition ohne Teststart. Gesamt-Code-Review, Parität, authentischer Freigabebeleg, Merge/main-CI, Betriebsproben und TestFlight offen. Apple ist nicht alleiniger Blocker.
-- Teilreviews02A/02B nach25.C vollständig aufgenommen, beide CHANGES_REQUIRED. G01: geschlossene gebundene Guardmatrix fehlt. B-F01: vollständige aktuelle Fixture widerspricht festen Komponentenassertions705/706 gegen706/707. B-N01: alle aktuellen554 Identitäten separat erhalten; gleiche Anzahl/BASE-Erhalt genügt nicht.
+- Erste Teilreviews02A/02B vollständig aufgenommen, beide CHANGES_REQUIRED. Autorenrevision02 materialisiert nun die Guardmatrix und vollständige554-Untergrenze; ihre unabhängige technische Prüfung steht aus. B-F01 und die zwei Guard-Test-Erwartungsrevisionen bleiben ohne ausdrückliche Ausnahmeautorisierung gesperrt. Historische Befunde/FAILs unverändert.
 - Die zwei notwendigen Guard-Test-Erwartungsänderungen und ein etwaiger Fixture-Assertionwechsel besitzen keine gesonderte Ausnahmeautorisierung. Die vorbereitete Autorenkorrektur ist nur ein Vorschlag, keine Umsetzung oder Aufhebung der Erhaltungsgrenzen.
-- A-Abschlussfehler und12 Diagnoseabweichungen bleiben unverändert. Die Pflichtprobe ist vollständig, nicht pauschal erfolgreich; keine fehlende Ablehnungsentscheidung. Elternaufnahme belegt nur Fassung/Vollständigkeit/Unabhängigkeit.
+- Zweite Runde:03A/03B inhaltlich INCOMPLETE, kein vollständiges Votum gewertet.03A fehlt Originalfall-/statische Schliessung;03B fehlt vollständige554-Herleitung/Gitobjektkette. Negative Helferkontrollen sind keine nachgewiesenen Produktfehler. Rohfehler und frühere12 Diagnoseabweichungen unverändert. Frische kleinere04-Aufträge bleiben in derselben Runde, keine Ergebniswiederholung gültiger Negativvoten.
 - Native Runnerursache konkret unbekannt; kein dritter blinder Retry oder Konto-/Runnerwechsel. Alte FAILs/Veto aktiv; Kandidaten-/Merge-/Releasefreigaben false. Phase1 nicht autorisiert.
 
 ## Apple-Startpaket und isolierter Release-Kontext
