@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "question": "Enger erster Fixture-Reparaturteil F01: vorab gebundene Registry-Negativquellen",
+  "target": {
+    "blob": "b426846d610bb788ac51c4f4a9b9546648cdf797",
+    "bytes": 44434,
+    "mode": "100644",
+    "path": "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py",
+    "sha256": "20fcb36bf3e12be8fdf178e623f0a2dcbf71b757caf099b9ae379d28937818c6",
+    "commit": "d3fd881d8ce53ff35834ebb08df3e8a276a543ae"
+  },
+  "role": "SOURCE_IMPLEMENTATION_AND_PARENT_PUBLICATION",
+  "result": "IMPLEMENTED_STATICALLY_VERIFIED_NOT_ACCEPTED",
+  "scope": [
+    "F01_SOURCE_REPAIR",
+    "132_IDS_PRESERVED",
+    "706_OTHER_PATHS_PRESERVED",
+    "EXACT_SOURCE_PUBLICATION"
+  ],
+  "voteCounted": false,
+  "findings": [
+    "F01 ist quellseitig umgesetzt, kein unabhängiges Quellenvotum und kein Laufbeleg.",
+    "Acht negative Registryfälle verwenden separate externe Vorabquellen und Autoritäten; keine mutierten Livebytes als Vertrauensbasis.",
+    "Exakte Mutationsbytes vor Schreiben und beabsichtigter Kernfehler werden im Helfer verlangt.",
+    "132 IDs,24 explizite Testmethoden/Assertions und dynamischer Registrierungsteil erhalten;706 andere Dateien rohbytegleich.",
+    "17 Rohspannen vollständig rekonstruiert; Remotecommit/Tree/Blob/Rohbytes geprüft.",
+    "F02 und F03 unverändert offen, zweite vollständige Quellenrunde erst nach allen Reparaturteilen.",
+    "Positive/negative Ersatzquellen und eigentliche Pipelineversorgung nicht materialisiert; keine Produktausführung.",
+    "Inspector-/Ausgabeabweichungen dokumentiert, keine Produktwirkung."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/implementation.md",
+      "sha256": "97bd6ab2e28d93a90ba988a616c17d665e4a9d47d052c3a0613d78ef343991dc",
+      "bytes": 5545
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/handoff.json",
+      "sha256": "ebf4a5f19a468071de485ca0e539b192322aaa3aa5ba6d3e2d20d550f3b4d4d4",
+      "bytes": 2452
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/verification.json",
+      "sha256": "b1fd529f1e2abe3940e0affd17c9ece477cde6128e66a2c225ed714f63945d5b",
+      "bytes": 3787
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/fixture-interface.json",
+      "sha256": "fe318eaea82164e3a06c5b96d5820def22e80842c051f174a39f06aabf0fdd3a",
+      "bytes": 14438
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/artifact-manifest.json",
+      "sha256": "cf0dbf9ac88fc3941f69d081d99ed9e90b09ce8e6f307104d2cdd872bd99dc25",
+      "bytes": 14134
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-publication-25/publication.json",
+      "sha256": "8ec5d32f0f3d1c343b03999d2740a317e755fb5eb25fb184aaefa352b3ba518c",
+      "bytes": 974
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-publication-25/source-freeze.json",
+      "sha256": "20605b6366f2988f3c4797956776f614a101951b720db465a2cfa5c130102203",
+      "bytes": 1881
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-publication-25/execution-tool.json",
+      "sha256": "890257718d0e9c26b4babb39b1b72cac28b7029505edf3733d830424c5ed7fea",
+      "bytes": 1232
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/registry-parent-inspection-25/qualification.json",
+      "sha256": "e69b2750ed6b3181340a890c358eddf385d773b02c765bf1c966721d312ddeb6",
+      "bytes": 620
+    }
+  ],
+  "wholeCoreReview": false,
+  "componentSourceAccepted": false,
+  "productTestsRun": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}

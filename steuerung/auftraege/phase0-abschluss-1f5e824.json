@@ -27,8 +27,8 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "ec800c7783e2bf384e0470fd69caec91565b8adb",
-    "index": "additions/phase0-close-1f5e824-current-fixture-review-24.json",
+    "commit": "854bead114066c0cfe72b4d3b6893297a349acd7",
+    "index": "additions/phase0-close-1f5e824-fixture-registry-25.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
@@ -45,11 +45,12 @@
       "additions/phase0-close-1f5e824-core-review-19.json",
       "additions/phase0-close-1f5e824-core-checks-20.json",
       "additions/phase0-close-1f5e824-core-version-22.json",
-      "additions/phase0-close-1f5e824-current-fixture-23.json"
+      "additions/phase0-close-1f5e824-current-fixture-23.json",
+      "additions/phase0-close-1f5e824-current-fixture-review-24.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-24/archive-receipt.json",
-    "files": 107,
-    "bytes": 104686610,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-25/archive-receipt.json",
+    "files": 145,
+    "bytes": 2600213,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -1048,7 +1049,7 @@
     },
     {
       "id": "P0-CURRENT-FIXTURE-REGISTRY-REPAIR-01",
-      "state": "ready",
+      "state": "verifying",
       "role": "IMPLEMENTER_REGISTRY_MUTATION_FIXTURE_SOURCE_ONLY",
       "sourceSha": "54ff92fc98d63fb506ce2dfdae66c99bf1a31d67",
       "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/order.md",
@@ -1063,6 +1064,51 @@
       "repairAttemptForCause": 1,
       "remainingFixtureFindings": [
         "F02",
+        "F03"
+      ],
+      "workerState": "completed",
+      "productTestsRunAllowed": false,
+      "storageExecutionAllowed": false,
+      "componentSourceAccepted": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "delegation": "deleg_de91744c",
+      "subagentId": "sa-0-c93e3e47",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/input-bindings.json",
+        "sha256": "bb7a378cad66ffc12ca5d0663f36fc9bc64651c2552c318378080e623163e82b",
+        "bytes": 653782
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-dispatch-24/dispatch-receipt.json",
+      "parentVerification": "STATIC_PRESERVATION_AND_PUBLICATION_ONLY",
+      "declaredResult": "F01_SOURCE_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "returnedCommit": "d3fd881d8ce53ff35834ebb08df3e8a276a543ae",
+      "handoff": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-repair-01/handoff.json",
+        "sha256": "ebf4a5f19a468071de485ca0e539b192322aaa3aa5ba6d3e2d20d550f3b4d4d4",
+        "bytes": 2452
+      },
+      "publication": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-registry-publication-25/publication.json",
+      "productTestsRun": false,
+      "nextScope": "P0-CURRENT-FIXTURE-PATH-REPAIR-01"
+    },
+    {
+      "id": "P0-CURRENT-FIXTURE-PATH-REPAIR-01",
+      "state": "ready",
+      "role": "IMPLEMENTER_LEXICAL_FIXTURE_INPUT_SOURCE_ONLY",
+      "sourceSha": "d3fd881d8ce53ff35834ebb08df3e8a276a543ae",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-path-repair-01/order.md",
+      "scope": [
+        "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py"
+      ],
+      "branch": "fix/phase0-fixture-path-04",
+      "worktree": "F:/Projects/Chnobel-Fixture-Path-04",
+      "implementationAuthorized": true,
+      "authorization": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
+      "finding": "F02",
+      "repairAttemptForCause": 1,
+      "remainingFixtureFindings": [
         "F03"
       ],
       "workerState": "not_dispatched",
