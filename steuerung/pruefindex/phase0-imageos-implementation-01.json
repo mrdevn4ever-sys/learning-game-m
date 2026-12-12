@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "question": "Exakte Drei-Pfade-Quellannahme und vollständiger sicherer Kontext-Komponentenlauf",
+  "round": 1,
+  "target": {
+    "sourceSha": "fc400b34980be3c3e14b9715e10c061a892e122e",
+    "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+    "inputSha256": "3ae9c1785940a7c0210b7e964c918f13670020c647936d15c3f12c043629cb29"
+  },
+  "role": "INDEPENDENT_COMPONENT_CODE_AND_TEST_REVIEW",
+  "declaredVerdict": "ACCEPT",
+  "result": "COMPLETE_COMPONENT_ACCEPT_ONLY",
+  "coverage": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "eligibleCompleteComponentVotes": 1,
+  "existingSpecificationVotesSeparate": 4,
+  "findings": [
+    "Exakt drei Dateien; zweispanige Guardrückprojektion, Routing nur Testrohhash;704 übrige Dateien erhalten.",
+    "38 bisherige Testidentitäten und vollständige gebundene Eingänge/Orakel/Assertions erhalten.",
+    "Unabhängiger vollständiger Lauf38/38;223 Guardunterfälle,10 Strukturkontrollen;212 aktuelle Negativfälle abgewiesen.",
+    "Keine Failures, Errors, Skips oder Policy-/Storageausführung; Quellen vor/nach unverändert.",
+    "Formhinweise: breite Bindungsanzeige, automatischer C:-Capture auf F: gesichert, bereits gebundener harmloser Paketimport. Transportformvergleich blieb erhalten und wurde semantisch aufgelöst.",
+    "Eltern-/Fremdlauf getrennt, keine Addition von Testzahlen und keine neue Produktausführung bei der Aufnahme.",
+    "Quellrevisionskern, Fixtures, Zusatztests, Registry, Manifest und vollständige neue S/C-Abnahme bleiben offen.",
+    "Native/Windows-Recovery/Parität/Authentisierung/Integration/Release sind nicht hiermit abgenommen."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-review-01/input-bindings.json",
+      "sha256": "3ae9c1785940a7c0210b7e964c918f13670020c647936d15c3f12c043629cb29",
+      "bytes": 230676
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-review-01/review.md",
+      "sha256": "cba52067c466c9783ebdcbb7deccfd9d872a45ab92d123427ba28d592be29b81",
+      "bytes": 10024
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-review-01/handoff.json",
+      "sha256": "812b781fa7a1b9cc50fe5be96a88db5c36ac43a51422cdb6145b332a744c323c",
+      "bytes": 3304
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-review-01/verification.json",
+      "sha256": "09fb03eaa60a1a3543b2bd4c837f450f55b722d01abfc48611a13b0bd44a035b",
+      "bytes": 16923
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-review-01/artifact-manifest.json",
+      "sha256": "61f877edf0f50b61e1a34b02200de99585e393ca6a7188abf9592499569b2081",
+      "bytes": 6571
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-parent-17/verification.json",
+      "sha256": "31b2a3cd81efbabeffa64936870b5309b834daaa4b6dd692d32da712c7833b77",
+      "bytes": 2569
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-parent-17/accepted-component.json",
+      "sha256": "30c23aa7bfbb4accb2e8ff19efa50330fc80f201106dca148dcb1767d601f947",
+      "bytes": 2140
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-publication-16b/publication.json",
+      "sha256": "7cb4c00be4114a7ba48b2d39b536fd7b31eab8bb977d5ddc6d0c63023f7370c8",
+      "bytes": 801
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/parent-guard-16/run-01/verification.json",
+      "sha256": "c2df7bbe69c288776db65d51848d76386f11bd116e4f290760a1ee45d1b1b85c",
+      "bytes": 57577
+    }
+  ],
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}

@@ -12,9 +12,9 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
 - Die dokumentierten Guard-Test-/Fixture-Ausnahmen sind prospektiv autorisiert, Umsetzung erst nach vollständigem bestandenem Dynamiknachweis und dessen unabhängiger Aufnahme. Exakte Grenze: ADR0010, unveränderte Fassung374c26bd und Acht-Pfade-Rahmen.
 - Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
-- P0-RECOVERY-05B-PROBE vollständig/eng ACCEPT nach Elternaufnahme15:446/446 tatsächliche Paare,0 Abweichungen. Dauerhafte Richtlinien und707 Produktdateien unverändert. ADR0010-Voraussetzung erfüllt; nächste Umsetzung nur drei Guard-/Kontext-/Routingpfade auf eigenem Branch. Keine Kandidatenabnahme.
+- Drei-Pfade-Baustein fc400b34980be3c3e14b9715e10c061a892e122e nach unabhängiger vollständiger R1–R3-Prüfung eng angenommen;38/38 Tests,223 Guardfälle/10 Strukturkontrollen ohne Fehler/Skips. Auftrag und Review done, Index phase0-imageos-implementation-01.json. Vier frühere enge Spezifikationsvoten bleiben separat. Nächster Quellenauftrag: geschlossener Quellrevisionskern, genau ein Pfad. Keine Gesamt-Kandidatenabnahme.
 - Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
-- Keine aktiven Subagenten beim Vorbereiten; aktueller Dispatch wird im Folgeauftrag geführt. Interaktiver Cron26647d618052 bleibt aus; kein zweiter Steuerungsschreiber.
+- Guardreview terminal aufgenommen; aktuell kein Kind/Produktwriter. Folgeauftrag führt den nächsten frischen Dispatch. Interaktiver Cron26647d618052 bleibt aus; kein zweiter Steuerungsschreiber.
 
 ## Historischer technischer Auftrag zu ADR 0008
 
