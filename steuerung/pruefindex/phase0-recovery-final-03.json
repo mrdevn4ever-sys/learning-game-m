@@ -13,7 +13,7 @@
     "sha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
     "bytes": 5431
   },
-  "status": "BLOCKED_NO_IMPLEMENTATION_NO_FURTHER_CONSULTATION",
+  "status": "NARROW_SCOPES_COMPLETE_OWNER_SCOPED_IMPLEMENTATION_AUTHORISED",
   "attempts": [
     {
       "attempt": "03A",
@@ -100,34 +100,50 @@
       "eligibility": "ELIGIBLE_NARROW_COMPLETE",
       "voteCounted": true,
       "wholeRoleVote": false
+    },
+    {
+      "attempt": "P0-RECOVERY-05B-PROBE",
+      "roleScope": "D1_D2_D3_DYNAMIC_ONLY",
+      "declaredResult": "ACCEPT",
+      "completeness": "COMPLETE",
+      "coverage": {
+        "D1": "COMPLETE",
+        "D2": "COMPLETE",
+        "D3": "COMPLETE"
+      },
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "wholeRoleVote": false,
+      "ownerAuthorisedCompletionException": "ADR0010"
     }
   ],
-  "eligibleCompleteVotes": 3,
+  "eligibleCompleteVotes": 4,
   "voteCountScope": "Complete independently dispatched narrow scopes only; not whole-role or whole-candidate votes",
   "wholeRoleVotes": 0,
-  "questionComplete": false,
+  "questionComplete": true,
   "phase0Complete": false,
   "roundDisposition": {
-    "status": "BLOCKED_NO_IMPLEMENTATION_NO_FURTHER_CONSULTATION",
+    "status": "SCOPED_IMPLEMENTATION_AUTHORISED_UNDER_ADR0010",
     "binding": {
-      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/round-disposition.json",
-      "sha256": "f78f42dc5a5c235214f5d5e3568f561ba36138eb71ca8f29dd38c1bbd87a7c94",
-      "bytes": 2646
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
+      "sha256": "2274f1b1064890e899616041189500d3463d4691a503ac1adc4e9cddbb5e13ce",
+      "bytes": 3015
     },
-    "implementationAuthorized": false,
-    "newConsultationOrRetryAuthorised": false
+    "implementationAuthorized": true,
+    "candidateApproved": false,
+    "newSpecificationRevision": false
   },
   "findings": [
-    "03A/03B bleiben INCOMPLETE/nicht gewertet; alte Befunde und Teilbelege unverändert erhalten.",
-    "04A S1–S3,04C I1–I3/B2 und04D K1–K3/B1/B3/B4 vollständig/wertbar ACCEPT ausschliesslich in ihren getrennten technischen Teilscopes.",
-    "04D belegt Fixture-/Git-/Verbraucherkette einschliesslich Grenze des direkten --suite-Pfads;85 Kontrollen und37 Datengegenkontrollen sind keine Produkttests.",
-    "04B D2/D3 bleiben INCOMPLETE:0/446 echte Paarresultate, kein vollständiges dynamisches Votum.",
-    "Windows-PowerShell-Skriptrichtlinie Restricted bestätigt; keine Umgehung, Änderung oder unveränderte Wiederholung.",
-    "Guard-Testrevisionen und Fixture-Assertions705/706→706/707 weiterhin ohne gesonderte Ausnahmeautorisierung; externe Durchsetzung/künftige Blobs fehlen.",
-    "Konservative Disposition nach25.E/6.2: bestehende Guards, Tests, Sollwerte und Veto erhalten; keine Umsetzung oder weitere Beratung aus diesem Auftrag.",
-    "Unveränderte Fassung374c26bd und Produkt C; keine neue native Ausführung oder Kandidatenabnahme.",
-    "Administrative Lese-/Anzeige-/Zitier-/Bereichsvergleichsabweichungen separat erhalten, nicht als neue Ungültigkeitsregeln verwendet.",
-    "Keine Ganzrollen-, Kandidaten-, Merge-, Release- oder Phase1-Freigabe; Phase0 offen, keine aktiven Subagenten, Cron aus."
+    "03A/03B und04B bleiben unverändert historisch INCOMPLETE/nicht gewertet.",
+    "04A S1-S3,04C I1-I3/B2,04D K1-K3/B1/B3/B4 sowie05B D1-D3 vollständig/wertbar ACCEPT nur in getrennten Teilscopes;0 Ganzrollenvoten.",
+    "05B führte223 Guardfälle/446 eindeutige Paare genau einmal aus:446 PASS,0 Abweichungen;4906 Diagnoseargumente und427 Emissionen getrennt geprüft.",
+    "Vorher/nachher Restricted unverändert, RemoteSigned ausschliesslich im ausdrücklich autorisierten Prüfprozess; keine Host-Storageaktion.",
+    "Vorbereitungs-/Metadaten-/Umgebungsschlüsselabweichungen erhalten; kein fehlender fachlicher Scope und kein Matrixwiederholungslauf.",
+    "ADR0010 autorisiert die eng bezeichneten prospektiven Test-/Fixture-Anpassungen; dynamische Voraussetzung nach Elternaufnahme15 erfüllt.",
+    "Umsetzung nur im eingefrorenen Acht-Pfade-Rahmen; exakte Ersatzblobs, externe554-ID-Untergrenze und additive Quellannahmen vor Integration erforderlich.",
+    "Alle historischen FAILs, übrigen Norm-/Testbytes, Sicherheitsgates und Integrationsveto bleiben erhalten.",
+    "Jede Produktänderung verlangt einen neuen S/C-Kandidaten und vollständige aktuelle Pflichtläufe; kein Übertragen alter PASS-Zahlen.",
+    "Keine Kandidaten-, Merge- oder Releaseabnahme; Phase0 offen, anschliessend voller App-Auftrag gemäss ADR0010."
   ],
   "archive": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
@@ -249,6 +265,41 @@
       "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/operational-observation.json",
       "sha256": "5108a4629fbcda575867f325c686b79e9495e721b455798878f58360c9954c9c",
       "bytes": 392
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/review.md",
+      "sha256": "e9a646c47ef82de850b013c579a6117301df7e430ae56d6abd29e49aeaf2f398",
+      "bytes": 3142
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/handoff.json",
+      "sha256": "8825a44bf8c6c11a344b5d51cb1d8e7711225f888a9b023eb43a7fdf06493d9c",
+      "bytes": 14736
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/input-bindings.json",
+      "sha256": "5d5d11371c701af8e5308d5598cc0ca85f932a51da3ba1b15abfc3c0f0a1492f",
+      "bytes": 114999
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/verification.json",
+      "sha256": "a6ec8932da2b98d4f108db710a8eed0bddd908e61a508b91759de5f768a032cf",
+      "bytes": 16951
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/actual-results.ndjson",
+      "sha256": "ec906c2ff50cf6d63e2c7ed522cc29586f5a72ea09dd61f66eb4e1c463bddd39",
+      "bytes": 1578061
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/verification.json",
+      "sha256": "baa40cbbab87bba5454a673ddf4b4c01de5e135d9c0051f8d1cc8fbe70f5a004",
+      "bytes": 3055
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
+      "sha256": "2274f1b1064890e899616041189500d3463d4691a503ac1adc4e9cddbb5e13ce",
+      "bytes": 3015
     }
   ],
   "implementationAuthorized": false,

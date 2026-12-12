@@ -5,7 +5,7 @@ Stand: 2026-12-12. BETRIEB: IN_ARBEIT. Neue Auftraggeberfreigabe ADR0010 hebt de
 ## Aktuelle Sperren
 
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen: Recovery/Veto FAIL, native Akquisition ohne Teststart; übrige Kandidaten-/Betriebs-/Releasegates offen.
-- Dynamische Prüfung04B bleibt historisch INCOMPLETE. Die nun ausdrücklich autorisierte frische05B-Prüfung muss den vollständigen D1–D3-Nachweis liefern; Vorbereitung oder Engine-Preflight sind kein Guard-/Produkt-PASS.
+- Dynamische Prüfung04B bleibt historisch INCOMPLETE;05B schliesst D1–D3 separat vollständig mit446/446 bestandenen Paaren. Diese Nachweislücke ist aufgenommen, Produkt-/Native-/Storagegates bleiben offen.
 - Enge Test-/Fixture-Ausnahme nun erlaubt, konkrete Ersatzblobs, additive Gegenproben, externe Bindungen und neue vollständige S/C-Abnahme bleiben erforderlich. Keine pauschale Testlockerung.
 - PowerShell Restricted bleibt dauerhaft unverändert. Prozessbezogenes RemoteSigned für die reine AST-Prüfung wurde ausdrücklich freigegeben und vorgeprüft. Keine verwaltete Policyänderung und keine Host-Storageaktion.
 - Native Runnerursache weiterhin unbelegt. Keine blinde Wiederholung; nächste Ausführung nur nach aktueller Diagnose und gebundener Hypothese. Alte Läufe bleiben erhalten.

@@ -12,7 +12,7 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
 - Die dokumentierten Guard-Test-/Fixture-Ausnahmen sind prospektiv autorisiert, Umsetzung erst nach vollständigem bestandenem Dynamiknachweis und dessen unabhängiger Aufnahme. Exakte Grenze: ADR0010, unveränderte Fassung374c26bd und Acht-Pfade-Rahmen.
 - Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
-- P0-RECOVERY-05B-PROBE vorbereitet: frischer unabhängiger D1–D3-Abschluss,223 Datenfälle/446 Paare. Keine Produktausführung oder Storageaktion. Engine-Preflight14 belegt ausführbares lokales Prüfskript mit RemoteSigned nur im Prozess; dauerhafte Richtlinien unverändert.
+- P0-RECOVERY-05B-PROBE vollständig/eng ACCEPT nach Elternaufnahme15:446/446 tatsächliche Paare,0 Abweichungen. Dauerhafte Richtlinien und707 Produktdateien unverändert. ADR0010-Voraussetzung erfüllt; nächste Umsetzung nur drei Guard-/Kontext-/Routingpfade auf eigenem Branch. Keine Kandidatenabnahme.
 - Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
 - Keine aktiven Subagenten beim Vorbereiten; aktueller Dispatch wird im Folgeauftrag geführt. Interaktiver Cron26647d618052 bleibt aus; kein zweiter Steuerungsschreiber.
 

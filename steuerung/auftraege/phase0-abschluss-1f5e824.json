@@ -27,8 +27,8 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "e910f494615493e898ce5c9bd82f9e0a538369a7",
-    "index": "additions/phase0-close-1f5e824-owner-continuation-14.json",
+    "commit": "d1ae0f89e717214a5ca93e44712b41b1e18cb84d",
+    "index": "additions/phase0-close-1f5e824-dynamic-completion-15.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
@@ -36,11 +36,12 @@
       "additions/phase0-close-1f5e824-correction-10.json",
       "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
       "additions/phase0-close-1f5e824-narrow-returns-12.json",
-      "additions/phase0-close-1f5e824-chain-disposition-13.json"
+      "additions/phase0-close-1f5e824-chain-disposition-13.json",
+      "additions/phase0-close-1f5e824-owner-continuation-14.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-14/archive-receipt.json",
-    "files": 58,
-    "bytes": 304820,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-15/archive-receipt.json",
+    "files": 166,
+    "bytes": 7228473,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -635,7 +636,7 @@
     },
     {
       "id": "P0-RECOVERY-05B-PROBE",
-      "state": "ready",
+      "state": "done",
       "scope": "D1_D2_D3_DYNAMIC_ONLY",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "sourceWrites": false,
@@ -648,7 +649,40 @@
       "wholeRoleVote": false,
       "implementationAuthorized": false,
       "parentPrerequisite": "Owner authorisation, verified process-only policy preflight, fresh source freeze; no peer-output reuse",
-      "processOnlyPolicy": "RemoteSigned"
+      "processOnlyPolicy": "RemoteSigned",
+      "workerState": "completed",
+      "delegation": "deleg_76857857",
+      "child": "sa-0-ad1148bc",
+      "inputBindings": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/input-bindings.json",
+      "inputBindingsSha256": "5d5d11371c701af8e5308d5598cc0ca85f932a51da3ba1b15abfc3c0f0a1492f",
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/probe-review-dispatch-14/dispatch-receipt.json",
+      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/probe-review-dispatch-14",
+      "dispatchRegisteredAt": "2026-12-12T17:34:12.838718+01:00",
+      "workerResult": "COMPLETE",
+      "declaredVerdict": "ACCEPT",
+      "result": "COMPLETE_NARROW_ACCEPT_ONLY",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/verification.json",
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-05b-probe/handoff.json",
+      "handoffSha256": "8825a44bf8c6c11a344b5d51cb1d8e7711225f888a9b023eb43a7fdf06493d9c",
+      "reason": "D1-D3 complete with 446 unique actual pairs, exact frozen target and declared independence; no whole-role or candidate vote."
+    },
+    {
+      "id": "P0-IMAGEOS-GUARD-IMPLEMENT-01",
+      "state": "ready",
+      "scope": "THREE_EXACT_GUARD_CONTEXT_ROUTING_PATHS",
+      "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/imageos-implementation-01/order.md",
+      "parentAuthorization": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-15/implementation-authorization.json",
+      "branch": "fix/phase0-imageos-guard-01",
+      "worktree": "F:/Projects/Chnobel-ImageOS-Guard",
+      "sourceWrites": true,
+      "implementationAuthorized": true,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "workerState": "not_started"
     }
   ]
 }
