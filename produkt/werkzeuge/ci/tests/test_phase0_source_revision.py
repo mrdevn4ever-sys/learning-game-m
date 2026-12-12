@@ -17,6 +17,17 @@ from produkt.werkzeuge.ci import phase0_source_revision as core
 SOURCE_BASE = "769fcbd10ad9b75808ec74929070425bf2b5dd37"  # Nur historischer Komponentenanker.
 SOURCE_ROOT = Path(__file__).resolve().parents[4]
 OWN_PATHS = (core.CI + "phase0_source_revision.py", core.CI + "tests/test_phase0_source_revision.py")
+REGISTRY_NEGATIVE_IDS = frozenset((
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_wrong_union",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_bool_count",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_wrong_lane",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_old_hash",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_missing_test",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_recovery_drift",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_historical_drift",
+    "test_phase0_source_revision.SourceRevisionCoreTests.test_registry_extra_field",
+))
+REGISTRY_SEMANTIC_ERROR = "Registrydateien/Nenner/uebrige Lanes abweichend"
 
 
 def git(root, *args, data=None):
@@ -117,6 +128,7 @@ class CurrentRevisionFixture:
             value.preservation_raw = inputs["preservation"]
             value.config_raw, value.config_pin = config_raw, config_pin
             value._validate_sources()
+            value._load_registry_negatives()
             return value
         except (OSError, KeyError, TypeError, UnicodeError, IndexError, RecursionError) as error:
             raise ValueError("Ungueltige externe Fixtureversorgung: " + str(error)) from error
@@ -178,6 +190,91 @@ class CurrentRevisionFixture:
                                      copy.deepcopy(self.historical), dict(testAdditions=self.additions),
                                      self.expected, self.replacements)
 
+    def _load_registry_negatives(self):
+        """Vorabquellen fuer genau acht Negativfaelle, keine Quellenannahmen.
+
+        Separater Elternfreeze bindet den positiven Eingabefreeze und je Fall
+        eine eigene Registry-Gitquelle samt rohgepinnten Autoritaetsbytes.
+        Kein negativer Endpunkt wird aus einem erzeugten Payload abgeleitet.
+        Pfad-/Runtimehaertung bleibt der separate Folgeauftrag.
+        """
+        pin = core._hex(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT_SHA256"), 64)
+        path = _external_path(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT"), self.source_root)
+        raw = core._read(path)
+        config = core._trusted_json(raw, pin, "Registry-Negativfreeze")
+        core._shape(config, {"schemaVersion", "kind", "positiveInputSha256", "cases"}, "Registry-Negativfreeze")
+        core._need(type(config["schemaVersion"]) is int and config["schemaVersion"] == 1
+                   and config["kind"] == "phase0-registry-negative-fixture-input", "Fremder Registry-Negativfreeze")
+        core._hex(config["positiveInputSha256"], 64)
+        core._need(config["positiveInputSha256"] == self.config_pin, "Fremde positive Fixturebasis")
+        core._need(type(config["cases"]) is list, "Registry-Negativliste fehlt")
+        for row in config["cases"]:
+            core._shape(row, {"id", "registrySource", "replacementAuthority"}, "Registry-Negativfall")
+            core._need(type(row["id"]) is str and row["id"] in REGISTRY_NEGATIVE_IDS,
+                       "Fremde Registry-Negatividentitaet")
+            core._endpoint_shape(row["registrySource"], core.REGISTRY)
+            binding = row["replacementAuthority"]
+            core._shape(binding, {"path", "sha256", "bytes"}, "Registry-Negativautoritaetsdatei")
+            core._hex(binding["sha256"], 64)
+            core._need(type(binding["bytes"]) is int and binding["bytes"] > 0,
+                       "Registry-Negativautoritaetslaenge muss positiv int sein")
+        core._need([row["id"] for row in config["cases"]] == sorted(REGISTRY_NEGATIVE_IDS),
+                   "Genau acht eindeutige geordnete Registry-Negativfaelle erforderlich")
+        repo = str(self.source_root)
+        baseline = core._inventory(repo, core.COMPATIBILITY_C)
+        baseline_raw = core._blob(repo, baseline[core.REGISTRY])
+        historical_raw = core._blob(repo, baseline[core.MANIFEST])
+        positive_commits = {row["new"]["sourceCommit"] for row in self.replacements.values()}
+        cases, commits, blobs, pins = {}, set(), set(), set()
+        for row in config["cases"]:
+            endpoint, binding = row["registrySource"], row["replacementAuthority"]
+            source = endpoint["sourceCommit"]
+            core._need(source not in positive_commits | commits | {core.COMPATIBILITY_C, core.COMPATIBILITY_S},
+                       "Registry-Negativquelle fehlt, ist doppelt oder keine eigene Vorabquelle")
+            authority_path = _external_path(binding["path"], self.source_root)
+            authority_raw = core._read(authority_path)
+            core._need(len(authority_raw) == binding["bytes"], "Registry-Negativautoritaetslaenge abweichend")
+            preview = _receipt_bytes(self.source_root, core.COMPATIBILITY_C, core.COMPATIBILITY_S,
+                                     historical_raw, binding["sha256"])
+            authority, _, _ = core._external_inputs(authority_raw, binding["sha256"], self.preservation_raw,
+                                                    preview, core._hash(preview))
+            core._need(all(core._same(authority[key], self.authority[key])
+                           for key in self.authority if key != "replacements"),
+                       "Registry-Negativquelle aendert Population/Erhaltung/Autoritaetsrahmen")
+            replacements = {r["path"]: r for r in authority["replacements"]}
+            for replacement_path, positive in self.replacements.items():
+                negative = replacements[replacement_path]
+                if replacement_path == core.REGISTRY:
+                    core._need(core._same(negative["old"], positive["old"])
+                               and core._same(negative["new"], endpoint), "Fremder Registry-Negativendpunkt")
+                else:
+                    core._need(core._same(negative, positive), "Negativautoritaet aendert andere Ersatzquelle")
+            source_files = core._inventory(repo, source)
+            core._source_row(endpoint, core.REGISTRY, source, source_files)
+            entry = source_files[core.REGISTRY]
+            registry_raw = core._blob(repo, entry)
+            core._need(entry["mode"] == self.expected[core.REGISTRY]["mode"]
+                       and registry_raw != self.replacement_bytes[core.REGISTRY] and registry_raw != baseline_raw,
+                       "Keine eigene negative Registrymutation/Modusdrift")
+            core._json(registry_raw)
+            core._edits(baseline_raw, registry_raw, replacements[core.REGISTRY]["edits"])
+            core._need(entry["blob"] not in blobs and binding["sha256"] not in pins
+                       and binding["sha256"] != self.authority_pin, "Doppelte Registry-Negativversorgung")
+            cases[row["id"]] = dict(authority_raw=authority_raw, authority_pin=binding["sha256"],
+                                    replacements=replacements, registry_raw=registry_raw, entry=entry,
+                                    source=source)
+            commits.add(source)
+            blobs.add(entry["blob"])
+            pins.add(binding["sha256"])
+        self.registry_input_raw, self.registry_input_pin = raw, pin
+        self.registry_negatives = cases
+
+    def registry_case(self, case_id):
+        """Nur die ausdruecklich gebundene Fall-ID waehlt Testdaten aus."""
+        core._need(type(case_id) is str and case_id in REGISTRY_NEGATIVE_IDS
+                   and case_id in self.registry_negatives, "Registry-Negativversorgung fehlt/fremd")
+        return copy.deepcopy(self.registry_negatives[case_id])
+
     def build(self):
         """Erzeugt einen neuen vollstaendigen synthetischen S/C, nie eine Freigabe."""
         core._need(not hasattr(self, "root"), "Fixture bereits materialisiert")
@@ -205,8 +302,14 @@ class CurrentRevisionFixture:
                                              manifest_raw=self.original_manifest_bytes, purpose="positive-fixture")
         return self
 
-    def make_manifest(self, payload):
+    def make_manifest(self, payload, *, registry_case_id=None):
         files = core._inventory(str(self.root), payload)
+        replacements = self.replacements
+        if registry_case_id is not None:
+            negative = self.registry_case(registry_case_id)
+            core._need(negative["source"] != payload and files[core.REGISTRY] == negative["entry"],
+                       "Registry-Negativpayload nicht vorab gebunden")
+            replacements = negative["replacements"]
         _, trees = core._maps(str(self.root), payload)
         previous_rows = {r["path"]: r for r in self.historical["deltaFiles"]}
         changed = sorted(p for p in self.base.keys() | files.keys() if self.base.get(p) != files.get(p))
@@ -215,7 +318,7 @@ class CurrentRevisionFixture:
             new = files.get(path)
             # Mutierte Ziele werden NICHT zu neuen autorisierten Quellen. Auch
             # unveraenderte BASE-Deltas behalten ihre historische Herkunft.
-            endpoint = (self.replacements[path]["new"] if path in self.replacements else
+            endpoint = (replacements[path]["new"] if path in replacements else
                         previous_rows[path]["new"] if path in previous_rows else
                         source_row(new, payload) if new else None)
             deltas.append(dict(path=path, operation="replace" if path in self.base else "add",
@@ -228,7 +331,7 @@ class CurrentRevisionFixture:
                     currentFileInventory=[files[p] for p in sorted(files)], deltaFiles=deltas,
                     testAdditions=copy.deepcopy(self.additions), controlFiles=[dict(path=core.MANIFEST, mode="100644")])
 
-    def synthetic_receipt(self, *, candidate, payload, manifest_raw, purpose):
+    def synthetic_receipt(self, *, candidate, payload, manifest_raw, purpose, registry_case_id=None):
         """Expliziter Testtransport ausserhalb des mutierten Checkouts.
 
         Die Probe benennt C/S und die vorgesehenen Manifestbytes, damit nicht eine
@@ -237,7 +340,12 @@ class CurrentRevisionFixture:
         Die daraus berechnete Quittung ist KEIN authentischer Elternbeleg fuer
         einen realen Kandidaten und darf niemals in die Produktpipeline gelangen.
         """
-        raw = _receipt_bytes(self.root, candidate, payload, manifest_raw, self.authority_pin)
+        authority_pin = self.authority_pin
+        if registry_case_id is not None:
+            negative = self.registry_case(registry_case_id)
+            core._need(negative["source"] not in (candidate, payload), "S/C ist keine Registry-Vorabquelle")
+            authority_pin = negative["authority_pin"]
+        raw = _receipt_bytes(self.root, candidate, payload, manifest_raw, authority_pin)
         receipt = dict(raw=raw, sha256=core._hash(raw))
         with (self.evidence / "synthetic-receipts.jsonl").open("a", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(dict(purpose=purpose, synthetic=True, authenticated=False,
@@ -259,8 +367,8 @@ class SourceRevisionCoreTests(unittest.TestCase):
                    inputSha256=cls.fixture.config_pin, authoritySha256=cls.fixture.authority_pin)
 
     @classmethod
-    def make_manifest(cls, payload):
-        return cls.fixture.make_manifest(payload)
+    def make_manifest(cls, payload, *, registry_case_id=None):
+        return cls.fixture.make_manifest(payload, registry_case_id=registry_case_id)
 
     @classmethod
     def record(cls, event, **data):
@@ -272,21 +380,29 @@ class SourceRevisionCoreTests(unittest.TestCase):
         git(self.root, "clean", "-fdx")
         self.probe_payload = self.payload
         self.probe_manifest_raw = self.original_manifest_bytes
+        self.probe_registry_case_id = None
 
     def rejected(self, *, original=None, clean=False, message=None):
         # Nur Transport-C wird ausdruecklich an die eben erzeugte Gegenprobe
-        # gebunden. Kein Nachfuehren von Quellpins, Registry oder Erwartungen.
+        # gebunden. Registryfaelle waehlen ausschliesslich ihre Vorabautoritaet.
+        authority_raw, authority_pin = self.fixture.authority_raw, self.fixture.authority_pin
+        if self.probe_registry_case_id is not None:
+            self.assertEqual(self.id(), self.probe_registry_case_id)
+            negative = self.fixture.registry_case(self.probe_registry_case_id)
+            authority_raw, authority_pin = negative["authority_raw"], negative["authority_pin"]
         receipt = self.fixture.synthetic_receipt(
             candidate=git(self.root, "rev-parse", "HEAD").decode().strip(),
             payload=self.probe_payload, manifest_raw=self.probe_manifest_raw,
-            purpose="negative:" + self.id())
+            purpose="negative:" + self.id(), registry_case_id=self.probe_registry_case_id)
         try:
             core.verify_revision(self.original if original is None else original, self.root, require_clean=clean,
-                replacement_authority=self.fixture.authority_raw,
-                replacement_authority_sha256=self.fixture.authority_pin,
+                replacement_authority=authority_raw,
+                replacement_authority_sha256=authority_pin,
                 preservation=self.fixture.preservation_raw,
                 candidate_receipt=receipt["raw"], candidate_receipt_sha256=receipt["sha256"])
         except ValueError as error:
+            if self.probe_registry_case_id is not None:
+                self.assertEqual(str(error), REGISTRY_SEMANTIC_ERROR)
             if message:
                 self.assertRegex(str(error), message)
             self.record("negative", id=self.id(), error=str(error), head=git(self.root, "rev-parse", "HEAD").decode().strip())
@@ -305,8 +421,19 @@ class SourceRevisionCoreTests(unittest.TestCase):
     def payload_mutation(self, path, transform):
         git(self.root, "reset", "--hard", self.payload)
         target = self.root / path
-        old = target.read_bytes() if target.is_file() else b""
+        registry_case_id = None
+        if path == core.REGISTRY:
+            registry_case_id = self.id()
+            negative = self.fixture.registry_case(registry_case_id)
+            old = self.fixture.replacement_bytes[core.REGISTRY]
+            core._need(core._read(target) == old, "Positive Registrybasis abweichend")
+        else:
+            old = target.read_bytes() if target.is_file() else b""
         new = transform(old)
+        if registry_case_id is not None:
+            core._need(type(new) is bytes and new == negative["registry_raw"] and new != old,
+                       "Geplante Registrymutation stimmt nicht mit externer Negativquelle ueberein")
+            self.probe_registry_case_id = registry_case_id
         if new is None:
             target.unlink()
         else:
@@ -314,8 +441,8 @@ class SourceRevisionCoreTests(unittest.TestCase):
             target.write_bytes(new)
         payload = commit(self.root, "Synthetische unzulaessige Payloadmutation [skip ci]")
         self.probe_payload = payload
-        self.probe_manifest_raw = json_bytes(self.make_manifest(payload))
-        (self.root / core.MANIFEST).write_bytes(json_bytes(self.make_manifest(payload)))
+        self.probe_manifest_raw = json_bytes(self.make_manifest(payload, registry_case_id=registry_case_id))
+        (self.root / core.MANIFEST).write_bytes(self.probe_manifest_raw)
         commit(self.root, "Synthetisches Mutationsmanifest [skip ci]")
         self.rejected()
 
