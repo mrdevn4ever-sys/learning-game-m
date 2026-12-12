@@ -18,7 +18,7 @@ function Assert-HostedRunner {
         $env:RUNNER_TEMP -notmatch '^[A-EG-Za-eg-z]:[\\/]' -or
         $env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
         $env:RUNNER_OS -cne 'Windows' -or $env:GITHUB_JOB -cne 'recovery-drill' -or
-        $env:ImageOS -notmatch '^win[0-9]{2,4}$' -or
+        ($env:ImageOS -notmatch '^win[0-9]{2,4}$' -and $env:ImageOS -cnotmatch '\Awin25-vs2026\z') -or
         $env:GITHUB_RUN_ID -notmatch '^[1-9][0-9]*$' -or
         $env:GITHUB_RUN_ATTEMPT -notmatch '^[1-9][0-9]*$') {
         # Nur Wahrheitswerte der unveraenderten Teilbedingungen, keine Rohumgebung.
@@ -29,7 +29,7 @@ function Assert-HostedRunner {
             ($env:RUNNER_TEMP -match '^[A-EG-Za-eg-z]:[\\/]'),
             ($env:GITHUB_ACTIONS -ceq 'true'), ($env:RUNNER_ENVIRONMENT -ceq 'github-hosted'),
             ($env:RUNNER_OS -ceq 'Windows'), ($env:GITHUB_JOB -ceq 'recovery-drill'),
-            ($env:ImageOS -match '^win[0-9]{2,4}$'),
+            (($env:ImageOS -match '^win[0-9]{2,4}$') -or $env:ImageOS -cmatch '\Awin25-vs2026\z'),
             ($env:GITHUB_RUN_ID -match '^[1-9][0-9]*$'),
             ($env:GITHUB_RUN_ATTEMPT -match '^[1-9][0-9]*$'))
         throw 'Nur ein echter wegwerfbarer GitHub-Windows-Recovery-Job ist erlaubt.'

@@ -11,7 +11,7 @@ from produkt.werkzeuge.ci import phase0_preflight as p
 BASE = "85821785bda9ca46403906d4e806c52316a18209"
 CONTEXT = "recovery-context"
 CONTEXT_FILE = p.CI_TESTS + "/test_recovery_runner_context.py"
-CONTEXT_SHA256 = "3f047783fc844345275c727f5b7b89af8789cfede4011b64a079cd2758ffe167"
+CONTEXT_SHA256 = "e4b3d7cdee5f8ae9756cc223793bdfe205c7c2cb6b964b5ca46c1a4b7cd6b20e"
 
 
 class RecoveryRoutingTests(unittest.TestCase):
