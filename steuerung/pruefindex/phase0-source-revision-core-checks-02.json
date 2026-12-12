@@ -1,0 +1,85 @@
+{
+  "question": "Ergänzende S1/S2-Prüfung:24 generierte Definitionszuordnungen,554-ID-/Neun-Dateien-Bestand und getrennte aktuelle Produkt-/Verfahrensbindung",
+  "target": {
+    "commit": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+    "originalCommit": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+    "path": "produkt/werkzeuge/ci/phase0_source_revision.py",
+    "sha256": "cdc7dfb4942c132696a61a75eb77250104bd06c247e9760958666fe29e4749ce"
+  },
+  "round": 2,
+  "scope": [
+    "S1",
+    "S2"
+  ],
+  "role": "INDEPENDENT_BOUNDED_IDENTITY_SOURCE_REPRODUCTION",
+  "result": "ACCEPT",
+  "coverage": {
+    "S1": "COMPLETE",
+    "S2": "COMPLETE"
+  },
+  "voteCounted": true,
+  "findings": [
+    "24 generierte Identitäten mit konkreter Schleife, Factorybindung, Registrierung und vollständiger Assertionsquelle zugeordnet.",
+    "Vollständige554-ID-/Neun-Dateien-Bestandsbindung bestätigt; übrige530 IDs nicht erneut einzeln semantisch angenommen.",
+    "Beide707-Datei-Produktinventare vor/nach gleich; genau ein Kernpfad geändert,706 Pfade erhalten.",
+    "16 feste Eingaben, STATUS1–7 und Auftrag/Input separat unverändert gebunden.",
+    "Anfangslektüre vor erster Messung offengelegt; keine Behauptung eines atomaren Gesamtlesestands.",
+    "Review01 REJECT unverändert erhalten; dieser Ergänzungsauftrag ist kein Ganzkernvotum.",
+    "Snapshot-/Preflight-/Driver-/Workflowversorgung bleibt BLOCKED_NOT_WIRED.",
+    "Keine Produktausführung, Kern-/Kandidaten-/Merge-/Releaseannahme."
+  ],
+  "wholeCoreReview": false,
+  "componentSourceAccepted": false,
+  "productTestsRun": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN",
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/order.md",
+      "sha256": "d814322063aaf4be0afbf331db3b00556576656eb6e31502a9e00e1ba376217c",
+      "bytes": 6113
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/input-bindings.json",
+      "sha256": "bb8c110bf054c93e4c67243604fe4f9365b853b802e2a803ae9702981be55596",
+      "bytes": 233638
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/review.md",
+      "sha256": "bb9baa54c66c86cbe4547351f78060b852b187eb3640263356eca61c38c5b2cf",
+      "bytes": 10689
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/handoff.json",
+      "sha256": "5fedc92d2c33c073dfa743a19069f8f821ad76cf552525714c742a6ed6ff812f",
+      "bytes": 5067
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/verification.json",
+      "sha256": "66fe075c36939333a04327b5ff9a429f09396824367a0157e83b2ed87715b77b",
+      "bytes": 14536
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/identity-map-24.json",
+      "sha256": "2df644afcc15e2eba4ad266612942285324ea2bd738491b827d93e4baecc3a43",
+      "bytes": 191830
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/artifact-manifest.json",
+      "sha256": "744ea41a605a8bb197de37d8bbc1d39d1b265705102cd8daffa0b23dda1c55e2",
+      "bytes": 2966
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-parent-20/verification.json",
+      "sha256": "cfec7f5bc754bbaaf26d7fc22a14148b0af28abac15112b8afe99cce3318ef30",
+      "bytes": 3119
+    }
+  ],
+  "archive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "f7fcc6ca70c9e110bd99e47ca3d2b507ec298658",
+    "index": "additions/phase0-close-1f5e824-core-checks-20.json"
+  }
+}
