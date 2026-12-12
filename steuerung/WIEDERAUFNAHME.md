@@ -1,14 +1,14 @@
 # Chnobel: Phase 0 vollständig abschliessen
 
-Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Nutzerauftrag88308 setzt die neue Pause nach dem nächsten Commit/Push; keine automatische Fortsetzung und keine Phase 1. Cron bleibt aus, höchstens drei Subagenten.
+Stand: 2026-12-12. BETRIEB: IN_ARBEIT durch ausdrückliches «Weiter» nach Checkpoint9486652. Cron bleibt aus; höchstens drei Subagenten; keine Phase1.
 
 ## Nächste ausführbare Schritte
 
-1. STOP nach diesem verifizierten Checkpoint08. Nutzerauftrag88308 hat die interaktive Fortsetzung beendet; keine automatische Wiederaufnahme, keine neuen Delegationen, Prüfungen, Produktpatches, CI-Läufe oder Uploads. Cron bleibt aus. Nur ein neuer ausdrücklicher Nutzerauftrag erlaubt weitere Arbeit.
-2. Bei ausdrücklicher Fortsetzung zuerst checkpoint-08/checkpoint-publication.json, pause-intake.json, aktueller Auftragsindex und Live-SHAs abgleichen. Keine alten Dispatches wiederverwenden. Produkt C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 blieb unverändert.
-3. Dann die bereits zurückgegebenen Teilreviews02A/02B abschliessend nach25.C aufnehmen: exaktes Ziel, Vollständigkeit, Unabhängigkeit. Beide deklarieren CHANGES_REQUIRED; Guard-Abschlussfehler/Diagnoseabweichungen erhalten und nicht automatisch als fachliche Ungültigkeit werten. Elternprüfung derzeit NOT_RUN_PAUSED; kein Ganzrollen-/Kandidatenvotum.
-4. Erst nach dieser Aufnahme über die eng begrenzte prospektive Korrektur innerhalb25.E entscheiden. Keine neue Umsetzung erteilt; Kandidatenänderung verlangt neuen S→Manifest→C-Freeze und alle aktuellen Abnahmen. Alte FAILs, Sollwerte und Erhaltungsgrenzen bleiben.
-5. Native/Recovery/Parität/Gesamt-Code-Review und authentische Freigabe müssen vor PR4/main-Merge bestehen; danach fünf Betriebsproben und TestFlight. Phase0 nicht abgeschlossen, Phase1 nicht autorisiert. BLOCKIERT_STARTPAKET erst bei ausschliesslichen Startpaketlücken, nicht bei den heutigen technischen Sperren.
+1. Wiederaufnahme ist live abgeglichen: resume-09/verification.json. C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, keine alten Dispatches wiederverwenden. Historische Pause-/Reviewreceipts nicht umschreiben.
+2. Elternaufnahme02A/02B abgeschlossen: returns-parent-09/verification.json. Beide Teilabgaben vollständig/wertbar, CHANGES_REQUIRED; keine Gesamtfreigabe. Keine Wiederholung wegen Form-/Capturefehlern.
+3. Genau eine Autorenkorrektur02 in zwei exklusiven kleinen Teilen: recovery-correction-02a-matrix und recovery-correction-02b-preservation. Erst nach neuem Freeze frisch dispatchen; aktive IDs im aktuellen Auftragsindex/Runtime prüfen. Teiloutputs später exakt zu einer Fassung zusammenführen, dann zweite/letzte technische Prüfung nach25.E. Kein Gesamtvotum aus getrennten Teilen vortäuschen.
+4. Korrektur darf fehlende Matrix/Erhaltungsdefinitionen präzisieren, aber keine Test-/Normausnahme erteilen. Unauflösbarer Auftragsscope bleibt BLOCKED; keine eigene Umsetzungsfreigabe. Kein Produktpatch und kein neuer CI-Lauf aus diesem Dokumentauftrag.
+5. Native/Recovery/Parität/Gesamt-Code-Review und authentische Freigabe müssen vor PR4/main-Merge bestehen; danach fünf Betriebsproben und TestFlight. Phase0 offen. BLOCKIERT_STARTPAKET erst bei ausschliesslichen Startpaketlücken.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

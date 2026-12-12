@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "question": "IMAGEOS-COMPATIBILITY-01, erste technische Prüfrunde in zwei ausdrücklich begrenzten Teilscopes",
+  "scope": "REVIEW_PARTS_ONLY_NOT_WHOLE_CANDIDATE",
+  "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "target": {
+    "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-compatibility-proposal-01/proposal.md",
+    "sha256": "96ae4f7f6e2438fa2775c022e72981af945593040308cf9ee6defe6c5579d150",
+    "bytes": 8288
+  },
+  "consultationRound": 1,
+  "parts": [
+    {
+      "part": "GUARD_WORKFLOW",
+      "coverage": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "completeness": "COMPLETE_FOR_ASSIGNED_PART",
+      "eligibility": "ELIGIBLE_UNDER_25C_FOR_ASSIGNED_PART",
+      "result": "CHANGES_REQUIRED",
+      "wholeRoleVote": false
+    },
+    {
+      "part": "SOURCE_BINDING",
+      "coverage": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "completeness": "COMPLETE_FOR_ASSIGNED_PART",
+      "eligibility": "ELIGIBLE_UNDER_25C_FOR_ASSIGNED_PART",
+      "result": "CHANGES_REQUIRED",
+      "wholeRoleVote": false
+    }
+  ],
+  "findings": [
+    "G01: Im Entwurf fehlt die vollständig definierte und separat digestgebundene Guardmatrix.",
+    "B-F01: Vollständige aktuelle Fixture ist mit unveränderten Komponentenassertions705/706 nicht vereinbar.",
+    "B-N01: Vollständige aktuelle554 Identitäten als eigene feste Untergrenze erhalten; BASE-/Zählergleichheit allein genügt nicht.",
+    "Guard-Test-Erwartungsrevision und etwaige Fixture-Assertionrevision brauchen eine gesonderte enge Autorisierung; diese liegt nicht vor.",
+    "A-Pflichtprobe vollständig:154 Fälle je Fassung,308 Auswertungen;0 Entscheidungs- und12 Diagnoseabweichungen, kein pauschaler PASS.",
+    "Administrativ: ursprünglicher AST-Startfehler, Abschlussfehler und werkzeugseitige Ausgabecaptures bleiben erhalten; keine Ungültigkeit allein daraus nach25.C.",
+    "Eine Autorenüberarbeitung02 vorbereitet; danach zweite/letzte technische Prüfung innerhalb25.E, keine Implementierung durch den Dokumentauftrag."
+  ],
+  "archive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "72ab7d637b43504707df477ada26f864ad4b6ad8",
+    "index": "additions/phase0-close-1f5e824-continued-09.json",
+    "retainedIndexes": [
+      "additions/phase0-close-1f5e824-completed-08.json",
+      "additions/phase0-close-1f5e824-paused-08.json"
+    ]
+  },
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/handoff.json",
+      "sha256": "4ac66d5f5fae6c62e2ef4e7e33f0027fdc9029c0d1b20f04cadec44aae6fc9c6",
+      "bytes": 32539
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/review.md",
+      "sha256": "1b41c26f0bdad7ba315382e7c7fa342330c1d3339a070c2b607e2e6632851600",
+      "bytes": 4940
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/handoff.json",
+      "sha256": "4f50b98007d133ef61513e7807eb65cbf59462b6c9ba369c54552366843d9abf",
+      "bytes": 23871
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/review.md",
+      "sha256": "56150955c58743abca7c7cfe383d094eb31d22a14fc5b4002abd46e007f00c39",
+      "bytes": 4323
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-09/verification.json",
+      "sha256": "708b7fc66227b47a2c01f1481140d45d8db38000dcc5578367333ffa45a066de",
+      "bytes": 7787
+    }
+  ],
+  "candidateApproved": false,
+  "implementationAuthorized": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "phase1Authorized": false,
+  "nativeRunner": "NOT_RUN"
+}

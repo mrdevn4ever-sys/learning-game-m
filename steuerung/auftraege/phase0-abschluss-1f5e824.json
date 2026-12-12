@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ownerRequest": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\owner-request.md",
   "resumeFrom": "1f5e8244e02695bfb5cbdaf7ce8697e4f892d14e",
-  "state": "blocked",
+  "state": "running",
   "phase": 0,
   "phase1Authorized": false,
   "maxConcurrentSubagents": 3,
@@ -27,14 +27,15 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "7ff8d4f98264817f81092f5a7554398b1008cc3d",
-    "index": "additions/phase0-close-1f5e824-paused-08.json",
+    "commit": "72ab7d637b43504707df477ada26f864ad4b6ad8",
+    "index": "additions/phase0-close-1f5e824-continued-09.json",
     "retainedCoverageIndexes": [
-      "additions/phase0-close-1f5e824-completed-08.json"
+      "additions/phase0-close-1f5e824-completed-08.json",
+      "additions/phase0-close-1f5e824-paused-08.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-08/archive-receipt.json",
-    "files": 107,
-    "bytes": 2361465,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-09/archive-receipt.json",
+    "files": 42,
+    "bytes": 128383,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -335,7 +336,7 @@
     },
     {
       "id": "P0-RECOVERY-REVIEW-02A-GUARD",
-      "state": "verifying",
+      "state": "done",
       "scope": "GUARD_WORKFLOW_PURE_AST_PART_ONLY",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "sourceWrites": false,
@@ -355,12 +356,13 @@
       "declaredVerdict": "CHANGES_REQUIRED",
       "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02a-guard/handoff.json",
       "handoffSha256": "4ac66d5f5fae6c62e2ef4e7e33f0027fdc9029c0d1b20f04cadec44aae6fc9c6",
-      "parentVerification": "NOT_RUN_PAUSED",
-      "result": "RETURN_PRESERVED_PENDING_PARENT_REVIEW_AFTER_EXPLICIT_RESUME"
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-09/verification.json",
+      "result": "COMPLETE_ELIGIBLE_PART_ONLY_CHANGES_REQUIRED",
+      "closedAt": "2026-12-12T12:51:47.401721+01:00"
     },
     {
       "id": "P0-RECOVERY-REVIEW-02B-SOURCE",
-      "state": "verifying",
+      "state": "done",
       "scope": "SOURCE_BINDING_STATIC_PART_ONLY",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "sourceWrites": false,
@@ -380,8 +382,35 @@
       "declaredVerdict": "CHANGES_REQUIRED",
       "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-02b-source/handoff.json",
       "handoffSha256": "4f50b98007d133ef61513e7807eb65cbf59462b6c9ba369c54552366843d9abf",
-      "parentVerification": "NOT_RUN_PAUSED",
-      "result": "RETURN_PRESERVED_PENDING_PARENT_REVIEW_AFTER_EXPLICIT_RESUME"
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/returns-parent-09/verification.json",
+      "result": "COMPLETE_ELIGIBLE_PART_ONLY_CHANGES_REQUIRED",
+      "closedAt": "2026-12-12T12:51:47.401721+01:00"
+    },
+    {
+      "id": "P0-RECOVERY-CORRECTION-02A-MATRIX",
+      "state": "ready",
+      "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "sourceWrites": false,
+      "scope": "ONE_AUTHOR_REVISION_02_PART_ONLY",
+      "part": "GUARD_MATRIX",
+      "consultationRevision": 1,
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-correction-02a-matrix/order.md",
+      "parentPrerequisite": "checkpoint09 publication and fresh input freeze",
+      "implementationAuthorized": false,
+      "wholeRoleVote": false
+    },
+    {
+      "id": "P0-RECOVERY-CORRECTION-02B-PRESERVATION",
+      "state": "ready",
+      "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "sourceWrites": false,
+      "scope": "ONE_AUTHOR_REVISION_02_PART_ONLY",
+      "part": "SOURCE_PRESERVATION",
+      "consultationRevision": 1,
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-correction-02b-preservation/order.md",
+      "parentPrerequisite": "checkpoint09 publication and fresh input freeze",
+      "implementationAuthorized": false,
+      "wholeRoleVote": false
     }
   ]
 }

@@ -1,19 +1,20 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH
+BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-10
-AKTUELLER_AUFTRAG: Nutzerauftrag88308 – nächster Checkpoint committen/pushen, dann Stop. Fortsetzung nur auf neuen ausdrücklichen Auftrag; Phase0 nicht abgeschlossen, Phase1 nicht autorisiert.
+LETZTE_AKTUALISIERUNG: 2026-12-12
+AKTUELLER_AUFTRAG: Ausdrückliches «Weiter» nach Checkpoint9486652; Phase0 fortsetzen, danach anhalten. Phase1 nicht autorisiert.
 
 ## Aktueller Ausführungsstand
 
-- Nutzerauftrag88308: «Komm zum nöchsten commit push und stop». Ausschliesslich dieser Sicherungs-/Publikationscheckpoint08; danach keine Aufträge, Prüfungen, Implementierung, CI-Läufe oder Uploads bis zu einer ausdrücklichen Fortsetzung. ZUSTAND bleibt IN_ARBEIT; Phase0 ist nicht abgeschlossen.
-- Produktkandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert/publiziert, Draft-PR4. Lokal1441 Kandidatenfälle und CI-Preflight1312, jeweils52 historische separat; Recovery/Veto FAIL, native Tests NOT_RUN. Keine neue Produkt- oder Mergefreigabe.
-- deleg_c08f0248 ist terminal; keine aktiven Subagenten oder Produktwriter. Beide Teilreview-Abgaben deklarieren CHANGES_REQUIRED. Rohabgaben inklusive Guard-Abschlussfehlern bleiben unverändert erhalten; finale Elternprüfung NOT_RUN_PAUSED, keine Summe von Teilabgaben als ganze Rollen-/Kandidatenfreigabe.
-- Guard-Teilrückgabe berichtet154 Fälle je Fassung/308 Auswertungen mit12 Diagnoseabweichungen; kein pauschaler Probe-PASS. Quellen-Teilrückgabe nennt den Konflikt705/706 gegen706/707 und die Erhaltung der aktuellen554 Identitäten. Diese Angaben werden hier als Rücklauf, nicht als neue Abnahme verbucht.
-- Native Quellenprüfung02 war separat vollständig elterngeprüft; konkreter Akquisitionsgrund weiter unbekannt. Die älteren INCOMPLETE-Abgaben bleiben unverändert. Keine neue Reparatur- oder Reviewdelegation erstellt.
-- Pausebeleg checkpoint-08/pause-intake.json; private Sicherung und exakte Commit-/Remotequittung unter checkpoint-08/. Vorheriger veröffentlichter Controller94b14ee364d68c9d592beaf3c538f8e8ea728e21. Cron26647d618052 disabled/paused; Wiederaufnahme nur auf neuen ausdrücklichen Auftrag.
+- Nutzerpause88308 durch ausdrückliches «Weiter» aufgehoben. Live-Abgleich resume-09:24 Worktrees,23 branchgenaue Remote-HEADs; unveröffentlichter Static-Locations-Branch zeigt nur auf bereits publizierten Basiscommit. Zwei vorhandene Fremdänderungen in Chnobel-Phase0-Recovery bleiben unangetastet. Controller/Integration/Archiv sauber; main unverändert.
+- Produkt C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert/publiziert, Draft-PR4. Keine neue Produkt-, Merge- oder Releasefreigabe. Historische Kandidaten-/CI-Ergebnisse bleiben an ihre SHAs gebunden.
+- Elternaufnahme der terminalen Teilreviews02A/02B nach25.C abgeschlossen: beide für ihren jeweiligen Scope vollständig/wertbar und CHANGES_REQUIRED. A1–A4 und B1–B4 sind kein Ganzrollen-/Kandidatenreview. Beleg returns-parent-09/verification.json.
+- G01: vollständig gebundene Guardmatrix fehlt im Entwurf. B-F01: aktuelle Vollfixture widerspricht Komponentenassertions705/706. Vollständige aktuelle554 Identitäten müssen als eigene Untergrenze erhalten bleiben. Alte Erhaltungsgrenzen und fehlende Ausnahmeautorisierung bleiben offen.
+- A-Pflichtprobe vollständig ausgeführt:154 Fälle je Fassung/308 Auswertungen,0 Entscheidungsabweichungen und12 erhaltene Diagnoseabweichungen. Kein pauschaler Probe-PASS. Abschluss-/Werkzeugfehler entwerten die vollständige Teilabgabe nach25.C nicht.
+- Nächster Schritt: eine eng begrenzte Autorenüberarbeitung02 in zwei getrennten Teilen (Matrix, Erhaltung), danach genau eine zweite technische Prüfrunde innerhalb25.E. Keine Implementierung durch den Dokumentauftrag. Native Akquisitionsursache weiterhin unbekannt, kein blinder Retry.
+- Keine aktiven Subagenten vor neuem Dispatch. Chnobel-Cron26647d618052 disabled/paused; bleibt aus. Private Sicherung und nächster Dispatch werden separat quittiert.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

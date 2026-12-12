@@ -1,14 +1,14 @@
 # Blocker
 
-Stand: 2026-12-10. BETRIEB: PAUSIERT_AUF_NUTZERWUNSCH. Nutzerauftrag88308 begrenzt diese Sitzung auf den nächsten Commit/Push und Stop; Fortsetzung nur ausdrücklich. Historische Abschnitte unten bleiben erhalten.
+Stand: 2026-12-12. BETRIEB: IN_ARBEIT durch ausdrückliches «Weiter» nach9486652. Die historische Pause88308 ist aufgehoben; alte Belege bleiben erhalten.
 
 ## Aktuelle Sperren
 
-- BETRIEB PAUSIERT_AUF_NUTZERWUNSCH durch Auftrag88308. Nur nächster Checkpoint/Push und danach Stop; keine automatische Fortsetzung aus Rückläufen, Limitreset oder Cron.
-- Kandidat b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Recovery/Veto FAIL; native Akquisition ohne Teststart. Gesamt-Code-Review, Parität, authentischer Freigabebeleg, Merge/main-CI, Betriebsproben und TestFlight offen. Apple nicht alleiniger Blocker.
-- Beide Teilreviews02A/02B zurück, deklariert CHANGES_REQUIRED; Elternprüfung pausiert. Berichtete offene Punkte: vollständige gebundene Guardmatrix, explizite prospektive Erwartungsautorisierung, Fixtureassert-Konflikt705/706 gegen706/707, vollständige Erhaltung aktueller554 Identitäten. Keine Umsetzung/Ausnahme durch diese Sicherung.
-- Guard-Abschlussprüfungen scheiterten nach dem Schreiben; Berichte und sämtliche Fehlerbelege unverändert sichern. Werkzeug-/Formfehler allein machen nach25.C kein vollständiges Votum ungültig; die tatsächliche Vollständigkeit/Bindung/Unabhängigkeit ist nach ausdrücklicher Fortsetzung abschliessend zu prüfen. Kein Ersatz-PASS und kein neuer Auftrag während der Pause.
-- Native Runnerursache bleibt konkret unbekannt; kein dritter blinder Retry oder Konto-/Runnerwechsel. Alte FAILs/Veto weiter aktiv; Freigaben false.
+- C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Recovery/Veto FAIL; native Akquisition ohne Teststart. Gesamt-Code-Review, Parität, authentischer Freigabebeleg, Merge/main-CI, Betriebsproben und TestFlight offen. Apple ist nicht alleiniger Blocker.
+- Teilreviews02A/02B nach25.C vollständig aufgenommen, beide CHANGES_REQUIRED. G01: geschlossene gebundene Guardmatrix fehlt. B-F01: vollständige aktuelle Fixture widerspricht festen Komponentenassertions705/706 gegen706/707. B-N01: alle aktuellen554 Identitäten separat erhalten; gleiche Anzahl/BASE-Erhalt genügt nicht.
+- Die zwei notwendigen Guard-Test-Erwartungsänderungen und ein etwaiger Fixture-Assertionwechsel besitzen keine gesonderte Ausnahmeautorisierung. Die vorbereitete Autorenkorrektur ist nur ein Vorschlag, keine Umsetzung oder Aufhebung der Erhaltungsgrenzen.
+- A-Abschlussfehler und12 Diagnoseabweichungen bleiben unverändert. Die Pflichtprobe ist vollständig, nicht pauschal erfolgreich; keine fehlende Ablehnungsentscheidung. Elternaufnahme belegt nur Fassung/Vollständigkeit/Unabhängigkeit.
+- Native Runnerursache konkret unbekannt; kein dritter blinder Retry oder Konto-/Runnerwechsel. Alte FAILs/Veto aktiv; Kandidaten-/Merge-/Releasefreigaben false. Phase1 nicht autorisiert.
 
 ## Apple-Startpaket und isolierter Release-Kontext
 
