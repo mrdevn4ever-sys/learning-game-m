@@ -753,9 +753,9 @@ def _verify(original: dict, root: Path, require_clean: bool, external=None) -> d
     manifest = _json(raw_manifest)
     _shape(manifest, {"schemaVersion", "baseCommit", "originalContract", "payloadCommit", "currentTrees",
                       "currentFileInventory", "deltaFiles", "testAdditions", "controlFiles"}, "Manifest")
-    _need(type(manifest["schemaVersion"]) is int and manifest["schemaVersion"] in (1, 2), "Unbekannte Manifestversion")
+    _need(type(manifest["schemaVersion"]) is int and manifest["schemaVersion"] in (1, 3), "Unbekannte Manifestversion")
     _need((manifest["schemaVersion"] == 1 and external is None)
-          or (manifest["schemaVersion"] == 2 and external is not None),
+          or (manifest["schemaVersion"] == 3 and external is not None),
           "Manifestzweig verlangt genau seine externe Vertrauensversorgung; kein Fallback")
     _need(manifest["baseCommit"] == BASE, "Falscher Basecommit")
     _need(_same(manifest["originalContract"], dict(path=CONTRACT, sourceCommit=BASE, sha256=CONTRACT_SHA256)),
@@ -836,14 +836,14 @@ def verify_revision(original: dict, root: Path, *, require_clean: bool = False,
 
     The caller's original object is compared type-exactly to the pinned original
     JSON blob. Schema 1 retains the historical API/rules with all five new inputs
-    absent. Schema 2 REQUIRES all five keyword arguments: accepted source JSON
+    absent. Schema 3 REQUIRES all five keyword arguments: accepted source JSON
     bytes and its externally trusted SHA-256; exact raw preservation.json bytes;
     later candidate-receipt JSON bytes and its separately trusted SHA-256.
 
     The two pins MUST be supplied by a trusted caller outside candidate write
     authority, not read/computed from candidate metadata, a manifest or results.
     No environment variables, default receipt, file search or network fetch are
-    used. Unmodified public callers cannot validate schema 2. Required routing,
+    used. Unmodified public callers cannot validate schema 3. Required routing,
     independent source/assertion review and test execution remain integration
     obligations; this API is not proof of their provision. This checker binds
     externally accepted populations to exact full source bytes; it does NOT
