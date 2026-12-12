@@ -48,6 +48,35 @@ TOOLS = frozenset(CI + p for p in (
 NEW_TESTS = frozenset(p for p in TOOLS if "/tests/" in p)
 STATIC_UNION_SHA256 = "c2f7579f1cbf2f67b0687e41bf252010a2c54eb3ce095bf187593f7eb16e0113"
 ENTRY_KEYS = {"path", "mode", "blob", "sha256", "bytes"}
+
+# Historical lower bound, never a pin to this module's eventual own commit/hash.
+COMPATIBILITY_C = "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2"
+COMPATIBILITY_S = "fcdfab2b4afa97cc2fb7848ffc025d52ec2889fd"
+PRESERVATION_SHA256 = "57b12cde53e43329ed1b30f45f488e18046a0c69e6ea0ca7c3a2efa136e837b8"
+ID_ENCODING = "UTF-8 sorted unique Test.id plus LF per ID"
+CORE_TEST = CI + "tests/test_phase0_source_revision.py"
+WIRING_TEST = CI + "tests/test_phase0_revision_wiring.py"
+CONTEXT_TEST = CI + "tests/test_recovery_runner_context.py"
+ROUTING_TEST = CI + "tests/test_phase0_recovery_routing.py"
+REPLACEMENT_PATHS = frozenset((CI + "recovery_volume.ps1", CONTEXT_TEST, ROUTING_TEST,
+                               CI + "phase0_source_revision.py", CORE_TEST, WIRING_TEST, REGISTRY))
+GUARD_SOURCE = "fc400b34980be3c3e14b9715e10c061a892e122e"
+GUARD_PINS = {
+    CI + "recovery_volume.ps1": ("d3f703198012cdab57f7d57a4e6223b7edcfe4e5",
+                                "792a7c66f97d4ae10aa42e38179d1d5c239fed49ffdf316dd50ffb0140f7df25", 19065),
+    CONTEXT_TEST: ("9b965fa3c0136a2b730dcd4c70799671c66ca0b3",
+                   "e4b3d7cdee5f8ae9756cc223793bdfe205c7c2cb6b964b5ca46c1a4b7cd6b20e", 151105),
+    ROUTING_TEST: ("d6c73432d29890db22eaeea1699099c3958bd8cd",
+                   "ed1cd38cc16dd4f1cfcdf72abf245d829daebae0ab1c52e52755bed96b5db99e", 5302),
+}
+# Names are an upper bound, NOT acceptance of yet unimplemented test sources.
+PROPOSED_ADDITION_IDS = tuple("test_phase0_revision_wiring.RevisionWiringTests.test_preservation02b_" + name
+                             for name in (
+    "current_id_deleted", "current_id_duplicate", "current_id_replaced_same_count",
+    "current_id_wrong_source_file", "foreign_replacement_blob", "missing_compatibility_receipt",
+    "old_helper_rebinding", "unauthorized_registry_replacement", "unbound_added_span", "wrong_context_pin",
+))
+SOURCE_KEYS = {"sourceCommit", "sourcePath", "mode", "blob", "sha256", "bytes"}
 # Only content-addressed immutable objects are cached, never filesystem reads.
 _OBJECTS: dict[tuple[str, str], tuple[str, bytes]] = {}
 
@@ -400,7 +429,314 @@ def _registry(root: str, additions, base: dict, payload: dict) -> None:
     _need(_same(current, expected), "Registryunion/Lane/Altbindung abweichend")
 
 
-def _verify(original: dict, root: Path, require_clean: bool) -> dict:
+def _endpoint_shape(value, path: str) -> None:
+    """Validate every token before using a source commit/path in Git."""
+    _shape(value, SOURCE_KEYS, "Externer Quellendpunkt")
+    _hex(value["sourceCommit"], 40)
+    _path(value["sourcePath"])
+    _need(value["sourcePath"] == path, "Fremder externer Quellpfad")
+    _entry(dict(path=path, **{k: value[k] for k in ("mode", "blob", "sha256", "bytes")}))
+
+
+def _endpoint(row: dict, commit: str) -> dict:
+    return dict(sourceCommit=commit, sourcePath=row["path"],
+                **{k: row[k] for k in ("mode", "blob", "sha256", "bytes")})
+
+
+def _edit_shape(row) -> None:
+    _shape(row, {"oldStart", "oldEnd", "newStart", "newEnd", "oldSha256", "newSha256"}, "Ersatzspanne")
+    for key in ("oldStart", "oldEnd", "newStart", "newEnd"):
+        _need(type(row[key]) is int and row[key] >= 0, "Spannenoffset muss nichtnegativer int sein")
+    _hex(row["oldSha256"], 64)
+    _hex(row["newSha256"], 64)
+
+
+def _replacement_shape(row) -> None:
+    _shape(row, {"path", "old", "new", "edits"}, "Externer Ersatz")
+    path = _path(row["path"])
+    _endpoint_shape(row["old"], path)
+    _endpoint_shape(row["new"], path)
+    _need(type(row["edits"]) is list and bool(row["edits"]), "Exakte akzeptierte Ersatzspannen fehlen")
+    for edit in row["edits"]:
+        _edit_shape(edit)
+
+
+def _population_file_shape(row) -> None:
+    _shape(row, {"path", "source", "ids"}, "Externe Testquellenpopulation")
+    path = _path(row["path"])
+    _endpoint_shape(row["source"], path)
+    _ids(row["ids"])
+    _need(all(i.startswith(PurePosixPath(path).stem + ".") for i in row["ids"]),
+          "Identitaet an fremder Quelldatei")
+
+
+def _trusted_json(raw, pin, label: str) -> dict:
+    _need(type(raw) is bytes, "Externe Rohbytes fehlen: " + label)
+    _hex(pin, 64)
+    _need(_hash(raw) == pin, "Externe Rohbindung abweichend: " + label)
+    value = _json(raw)
+    _need(type(value) is dict, "Externes Objekt erforderlich: " + label)
+    return value
+
+
+def _external_inputs(authority_raw, authority_pin, preservation_raw, receipt_raw, receipt_pin):
+    """No file/env discovery. Pins must come from outside candidate write rights.
+
+    Two independent trust inputs are mandatory: accepted sources before S and a
+    later receipt for C. Hash equality checks transport integrity, NOT identity,
+    ACLs, approval authenticity or the truth of an external source review.
+    """
+    values = (authority_raw, authority_pin, preservation_raw, receipt_raw, receipt_pin)
+    if all(value is None for value in values):
+        return None
+    _need(all(value is not None for value in values), "Unvollstaendige externe Ersatzautorisierung")
+    authority = _trusted_json(authority_raw, authority_pin, "Ersatzquellen")
+    _shape(authority, {"schemaVersion", "kind", "baselineCandidate", "baselinePayload",
+                       "preservation", "replacements", "population"}, "Ersatzautorisierung")
+    _need(type(authority["schemaVersion"]) is int and authority["schemaVersion"] == 1
+          and authority["kind"] == "phase0-compatibility-02-sources", "Fremde Ersatzautorisierung")
+    _hex(authority["baselineCandidate"], 40)
+    _hex(authority["baselinePayload"], 40)
+    _need(authority["baselineCandidate"] == COMPATIBILITY_C
+          and authority["baselinePayload"] == COMPATIBILITY_S, "Fremde Erhaltungsbasis")
+    _shape(authority["preservation"], {"sha256", "bytes"}, "Erhaltungsrohbindung")
+    _hex(authority["preservation"]["sha256"], 64)
+    _need(_same(authority["preservation"], dict(sha256=PRESERVATION_SHA256, bytes=354914)),
+          "Fremde 554-ID-Untergrenze")
+    preservation = _trusted_json(preservation_raw, authority["preservation"]["sha256"], "Erhaltung")
+    _need(len(preservation_raw) == authority["preservation"]["bytes"], "Erhaltungslaenge abweichend")
+    replacements = _rows(authority["replacements"], _replacement_shape, "Externe Ersatzquellen")
+    _need(set(replacements) == REPLACEMENT_PATHS, "Genau sieben benannte Ersatzquellen erforderlich")
+    population = authority["population"]
+    _shape(population, {"idEncoding", "files", "additionSources"}, "Externe Gesamtpopulation")
+    _need(population["idEncoding"] == ID_ENCODING, "Fremde Identitaetsserialisierung")
+    _rows(population["files"], _population_file_shape, "Vollstaendige Testquellen")
+    additions = _rows(population["additionSources"], _population_file_shape, "Angenommene Zusatzquellen")
+    _need(set(additions) == {WIRING_TEST}
+          and additions[WIRING_TEST]["ids"] == list(PROPOSED_ADDITION_IDS),
+          "Die zehn Zusatzquellen sind nicht vollstaendig separat gebunden")
+    receipt = _trusted_json(receipt_raw, receipt_pin, "Kandidatenquittung")
+    _shape(receipt, {"schemaVersion", "kind", "authoritySha256", "candidateCommit", "candidateTree",
+                     "payloadCommit", "payloadTree", "manifest"}, "Externe Kandidatenquittung")
+    _need(type(receipt["schemaVersion"]) is int and receipt["schemaVersion"] == 1
+          and receipt["kind"] == "phase0-compatibility-02-candidate", "Fremde Kandidatenquittung")
+    _hex(receipt["authoritySha256"], 64)
+    _need(receipt["authoritySha256"] == authority_pin, "Quittung bindet fremde Ersatzquellen")
+    for key in ("candidateCommit", "candidateTree", "payloadCommit", "payloadTree"):
+        _hex(receipt[key], 40)
+    _entry(receipt["manifest"])
+    _need(receipt["manifest"]["path"] == MANIFEST and receipt["manifest"]["mode"] == "100644",
+          "Fremde Kontrolldateiquittung")
+    return authority, preservation, receipt
+
+
+def _edits(old: bytes, new: bytes, edits: list) -> None:
+    """Bind the FULL accepted byte/assertion delta, including helper changes.
+
+    Offsets are zero-based, end-exclusive raw bytes; no LF or AST normalisation.
+    Review of the semantics of these exact spans remains an external obligation.
+    """
+    old_cursor = new_cursor = 0
+    positions = set()
+    for row in edits:
+        a, b, c, d = (row[k] for k in ("oldStart", "oldEnd", "newStart", "newEnd"))
+        _need(old_cursor <= a <= b <= len(old) and new_cursor <= c <= d <= len(new)
+              and (a, b, c, d) not in positions, "Doppelte/ueberlappende/fremde Ersatzspanne")
+        positions.add((a, b, c, d))
+        _need(old[old_cursor:a] == new[new_cursor:c], "Ungebundene Aenderung vor Ersatzspanne")
+        _need(old[a:b] != new[c:d] and _hash(old[a:b]) == row["oldSha256"]
+              and _hash(new[c:d]) == row["newSha256"], "Ersatz-/Assertionsspanne abweichend")
+        old_cursor, new_cursor = b, d
+    _need(old[old_cursor:] == new[new_cursor:], "Ungebundene Aenderung nach Ersatzspanne")
+
+
+def _bound_historical_file(root: str, value: dict) -> dict:
+    _shape(value, ENTRY_KEYS | {"sourceCommit"}, "Historische Erhaltungsquelle")
+    row = {k: value[k] for k in ENTRY_KEYS}
+    _entry(row)
+    _hex(value["sourceCommit"], 40)
+    source = _inventory(root, value["sourceCommit"])
+    _source_row(_endpoint(row, value["sourceCommit"]), row["path"], value["sourceCommit"], source)
+    return row
+
+
+def _preserved_population(root: str, preservation: dict, baseline: dict, historical: dict) -> dict[str, list[str]]:
+    """Use the raw-pinned external appendix, never manifest-derived lower bounds."""
+    floor = preservation["immutableInputContract"]
+    _need(floor["currentC"] == COMPATIBILITY_C and floor["currentS"] == COMPATIBILITY_S
+          and floor["idEncoding"] == ID_ENCODING and type(floor["currentCount"]) is int
+          and floor["currentCount"] == 554 and type(floor["originalCount"]) is int
+          and floor["originalCount"] == 391, "Erhaltungsnenner/Serialisierung abweichend")
+    records = floor["identities"]
+    _need(type(records) is list, "Erhaltungsidentitaeten fehlen")
+    ids = _ids([row["id"] for row in records])
+    _need(len(ids) == 554 and _id_digest(ids) == floor["currentIdsSha256"], "554-ID-Untergrenze verletzt")
+    groups = floor["populationGroups"]
+    _need(type(groups) is list and len(groups) == 3, "Erhaltungsgruppen abweichend")
+    expected_counts = {"BASE_ORIGINAL": 391, "CURRENT_CORE": 132, "CURRENT_WIRING": 31}
+    group_ids = {}
+    for group in groups:
+        key = group["key"]
+        _need(type(key) is str and key in expected_counts and key not in group_ids, "Fremde/doppelte Erhaltungsgruppe")
+        members = _ids(group["ids"])
+        _need(type(group["count"]) is int and group["count"] == len(members) == expected_counts[key]
+              and _id_digest(members) == group["idsSha256"], "Erhaltungsgruppe abweichend")
+        _bound_historical_file(root, group["independentAnchor"])
+        group_ids[key] = members
+    flat = sorted(i for members in group_ids.values() for i in members)
+    _need(flat == ids and len(set(flat)) == len(flat), "Erhaltungsgruppen nicht vollstaendig disjunkt")
+    _need(group_ids["BASE_ORIGINAL"] == historical["testAdditions"]["phase0-ci"]["originalIds"],
+          "Urspruengliche 391-Identitaeten abweichend")
+    by_file = {p: [] for p in preservation["fileBindings"]}
+    for path, binding in preservation["fileBindings"].items():
+        _path(path)
+        current = _bound_historical_file(root, binding["current"])
+        _need(current == baseline.get(path) and current["path"] == path, "Erhaltungsdatei abweichend")
+        if binding["original"] is not None:
+            _bound_historical_file(root, binding["original"])
+    for row in records:
+        path = _path(row["path"])
+        _need(path in by_file and row["id"] in group_ids[row["population"]]
+              and row["id"].startswith(PurePosixPath(path).stem + ".")
+              and row["fileBindingRef"] == "/fileBindings/" + path.replace("~", "~0").replace("/", "~1"),
+              "Erhaltungsidentitaet an fremder Datei/Quelle")
+        by_file[path].append(row["id"])
+    for path, members in by_file.items():
+        _ids(members)
+        count = preservation["fileBindings"][path]["currentIdCount"]
+        _need(type(count) is int and count == len(members), "Erhaltungsdateinenner abweichend")
+    # The full old sources bind all assertions/factories, not merely method names.
+    for path, value in preservation["semanticSourceBindings"].items():
+        _need(_bound_historical_file(root, value) == baseline.get(path), "Historische Assertionsquelle abweichend")
+    _need(_bound_historical_file(root, preservation["boundRegistry"]) == baseline[REGISTRY]
+          and _bound_historical_file(root, preservation["boundManifest"]) == baseline[MANIFEST],
+          "Historische Registry/Manifestquelle abweichend")
+    old_registry = _json(_blob(root, baseline[REGISTRY]))
+    _need(old_registry["idEncoding"] == ID_ENCODING, "Registryserialisierung abweichend")
+    lane = old_registry["suites"]["phase0-ci"]
+    _need(type(lane["expected"]) is int and lane["expected"] == 554
+          and lane["idsSha256"] == _id_digest(ids)
+          and lane["files"] == [dict(path=p, sha256=baseline[p]["sha256"]) for p in sorted(by_file)],
+          "Historische Registryuntergrenze abweichend")
+    return by_file
+
+
+def _compatibility_registry(root: str, authority: dict, preservation: dict, baseline: dict,
+                            historical: dict, manifest: dict, payload: dict, replacements: dict) -> None:
+    floor = _preserved_population(root, preservation, baseline, historical)
+    population = authority["population"]
+    files = _rows(population["files"], _population_file_shape, "Aktuelle Testpopulation")
+    additions = _rows(population["additionSources"], _population_file_shape, "Akzeptierte Zusatzpopulation")
+    _need(set(files) == set(floor), "Testdateimenge gegen 554-Untergrenze veraendert")
+    extra = additions[WIRING_TEST]
+    _need(extra["source"] == replacements[WIRING_TEST]["new"]
+          and extra["ids"] == preservation["futureAdditions"]["ids"]
+          and _id_digest(extra["ids"]) == preservation["futureAdditions"]["idsSha256"],
+          "Zusatznamen ohne exakte angenommene Quellbindung")
+    current_ids = []
+    for path, row in files.items():
+        endpoint = replacements[path]["new"] if path in replacements else _endpoint(baseline[path], COMPATIBILITY_C)
+        _need(_same(row["source"], endpoint), "Test-/Assertionsquelle nicht separat angenommen")
+        _source_row(row["source"], path, endpoint["sourceCommit"], _inventory(root, endpoint["sourceCommit"]))
+        _need(payload[path] == dict(path=path, **{k: endpoint[k] for k in ("mode", "blob", "sha256", "bytes")}),
+              "Aktuelle Testbytes nicht gebunden")
+        expected_ids = sorted(floor[path] + (extra["ids"] if path == WIRING_TEST else []))
+        _need(row["ids"] == expected_ids and len(set(expected_ids)) == len(expected_ids),
+              "554-ID-Erhaltung/Dateizuordnung/disjunkte Addition verletzt")
+        current_ids.extend(row["ids"])
+    _need(len(current_ids) == 564 and len(set(current_ids)) == len(current_ids), "Aktuelle Gesamtpopulation abweichend")
+    # Preserve the original manifest's meaning of 'testAdditions' (BASE -> S).
+    expected_additions = historical["testAdditions"]
+    for row in expected_additions["phase0-ci"]["files"]:
+        _need(row["path"] in NEW_TESTS, "Fremde historische Zusatzdatei")
+        row.update(sha256=payload[row["path"]]["sha256"], ids=files[row["path"]]["ids"])
+    _need(_same(manifest["testAdditions"], expected_additions), "Manifestpopulation abweichend von externer Untergrenze")
+    expected = _json(_blob(root, baseline[REGISTRY]))
+    lane = expected["suites"]["phase0-ci"]
+    lane.update(expected=len(current_ids), idsSha256=_id_digest(current_ids),
+                files=[dict(path=p, sha256=payload[p]["sha256"]) for p in sorted(files)])
+    # Only the accepted context test's hash may change in this other lane.
+    context = expected["suites"]["recovery-context"]
+    _need(context["files"] == [dict(path=CONTEXT_TEST, sha256=baseline[CONTEXT_TEST]["sha256"])],
+          "Historische Kontextdateimenge abweichend")
+    context["files"] = [dict(path=CONTEXT_TEST, sha256=payload[CONTEXT_TEST]["sha256"])]
+    _need(_same(_json(_blob(root, payload[REGISTRY])), expected), "Registrydateien/Nenner/uebrige Lanes abweichend")
+
+
+def _commit_tree(root: str, commit: str) -> str:
+    kind, raw = _objects(root, [_hex(commit, 40)])[commit]
+    _need(kind == "commit", "Quittungsquelle ist kein Commit")
+    trees = [line[5:].decode("ascii") for line in raw.split(b"\n\n", 1)[0].splitlines() if line.startswith(b"tree ")]
+    _need(len(trees) == 1, "Commitbaum fehlt/doppelt")
+    return _hex(trees[0], 40)
+
+
+def _compatibility(root: str, original: dict, manifest: dict, raw_manifest: bytes,
+                   candidate: str, base: dict, payload: dict, external: tuple) -> set[str]:
+    authority, preservation, receipt = external
+    payload_sha = manifest["payloadCommit"]
+    _need(receipt["candidateCommit"] == candidate and receipt["payloadCommit"] == payload_sha,
+          "Externe Quittung gehoert nicht zu C/S")
+    _need(receipt["candidateTree"] == _commit_tree(root, candidate)
+          and receipt["payloadTree"] == _commit_tree(root, payload_sha), "Externe Treequittung abweichend")
+    manifest_row = receipt["manifest"]
+    _need(manifest_row["sha256"] == _hash(raw_manifest) and manifest_row["bytes"] == len(raw_manifest)
+          and manifest_row["blob"] == hashlib.sha1(b"blob " + str(len(raw_manifest)).encode("ascii")
+                                                   + b"\0" + raw_manifest).hexdigest(),
+          "Externe Manifestrohquittung abweichend")
+    baseline = _inventory(root, COMPATIBILITY_C)
+    previous = _inventory(root, COMPATIBILITY_S)
+    historical = _json(_blob(root, baseline[MANIFEST]))
+    _need(historical["payloadCommit"] == COMPATIBILITY_S and MANIFEST not in previous
+          and set(baseline) == set(previous) | {MANIFEST}
+          and all(baseline[p] == row for p, row in previous.items()), "C0-Payloadbindung abweichend")
+    _need(len(previous) == 706 and len(baseline) == 707 and set(payload) == set(previous),
+          "Geschlossener 706-Payloadpfadrahmen verletzt")
+    _need(_same(_rows(historical["currentFileInventory"], _entry, "C0-Inventar"), previous),
+          "Historisches Vollinventar abweichend")
+    # Original provenance and old rules remain executable, not broadened TOOLS.
+    _deltas(root, historical, base, previous, original)
+    _registry(root, historical["testAdditions"], base, previous)
+    replacements = _rows(authority["replacements"], _replacement_shape, "Ersatzquellen")
+    changes = {p for p in previous if previous[p] != payload[p]}
+    _need(changes == set(replacements) == REPLACEMENT_PATHS, "C0-Payload->S nicht exakt autorisiert")
+    for path, row in replacements.items():
+        _source_row(row["old"], path, COMPATIBILITY_C, baseline)
+        source = row["new"]["sourceCommit"]
+        _need(source not in (candidate, payload_sha, COMPATIBILITY_C, COMPATIBILITY_S),
+              "Ersatzquelle ist keine separat angenommene Vorabquelle")
+        source_files = _inventory(root, source)
+        _source_row(row["new"], path, source, source_files)
+        _need(payload[path] == source_files[path] and payload[path]["mode"] == previous[path]["mode"],
+              "Ersatzblob/Modus abweichend")
+        if path in GUARD_PINS:
+            blob, sha256, size = GUARD_PINS[path]
+            _need(_same(row["new"], dict(sourceCommit=GUARD_SOURCE, sourcePath=path, mode="100644",
+                                         blob=blob, sha256=sha256, bytes=size)), "Nicht angenommener TeilA-Ersatz")
+        _edits(_blob(root, previous[path]), _blob(root, payload[path]), row["edits"])
+    def shape(row):
+        _shape(row, {"path", "operation", "old", "new"}, "Vollstaendiges BASE-Delta")
+        _path(row["path"])
+    rows = _rows(manifest["deltaFiles"], shape, "BASE->S-Delta")
+    changed = {p for p in base.keys() | payload.keys() if base.get(p) != payload.get(p)}
+    _need(set(rows) == changed and set(base) <= set(payload), "BASE->S-Delta unvollstaendig/Loeschung")
+    previous_rows = {r["path"]: r for r in historical["deltaFiles"]}
+    for path, row in rows.items():
+        _need(row["operation"] == ("replace" if path in base else "add"), "Deltaoperation abweichend")
+        if path in base:
+            _source_row(row["old"], path, BASE, base)
+            _need(payload[path]["mode"] == base[path]["mode"], "Deltamodus geaendert")
+        else:
+            _need(row["old"] is None and payload[path]["mode"] == "100644", "Fehlende explizite Altabsenz")
+        if path in replacements:
+            _need(_same(row["new"], replacements[path]["new"]), "BASE-Delta ohne angenommene Ersatzquelle")
+        else:
+            _need(_same(row, previous_rows.get(path)), "Unveraenderte Originaldeltaquelle umgebunden")
+    _compatibility_registry(root, authority, preservation, baseline, historical, manifest, payload, replacements)
+    return changed
+
+
+def _verify(original: dict, root: Path, require_clean: bool, external=None) -> dict:
     _need(type(require_clean) is bool, "require_clean muss bool sein")
     root = _safe_root(root)
     repo = str(root)
@@ -417,7 +753,10 @@ def _verify(original: dict, root: Path, require_clean: bool) -> dict:
     manifest = _json(raw_manifest)
     _shape(manifest, {"schemaVersion", "baseCommit", "originalContract", "payloadCommit", "currentTrees",
                       "currentFileInventory", "deltaFiles", "testAdditions", "controlFiles"}, "Manifest")
-    _need(type(manifest["schemaVersion"]) is int and manifest["schemaVersion"] == 1, "Unbekannte Manifestversion")
+    _need(type(manifest["schemaVersion"]) is int and manifest["schemaVersion"] in (1, 2), "Unbekannte Manifestversion")
+    _need((manifest["schemaVersion"] == 1 and external is None)
+          or (manifest["schemaVersion"] == 2 and external is not None),
+          "Manifestzweig verlangt genau seine externe Vertrauensversorgung; kein Fallback")
     _need(manifest["baseCommit"] == BASE, "Falscher Basecommit")
     _need(_same(manifest["originalContract"], dict(path=CONTRACT, sourceCommit=BASE, sha256=CONTRACT_SHA256)),
           "Falsche Originalvertragsbindung")
@@ -441,8 +780,11 @@ def _verify(original: dict, root: Path, require_clean: bool) -> dict:
         _need(candidate_trees.get(prefix) == row["tree"], "Snapshot-Tree abweichend: " + prefix)
     inventory = _rows(manifest["currentFileInventory"], _entry, "Payloadinventar")
     _need(_same(inventory, payload) and MANIFEST not in payload, "Payloadinventar/Selbstreferenz abweichend")
-    changed = _deltas(repo, manifest, base, payload, original)
-    _registry(repo, manifest["testAdditions"], base, payload)
+    if external is None:
+        changed = _deltas(repo, manifest, base, payload, original)
+        _registry(repo, manifest["testAdditions"], base, payload)
+    else:
+        changed = _compatibility(repo, original, manifest, raw_manifest, candidate, base, payload, external)
     _git(repo, "merge-base", "--is-ancestor", BASE, payload_sha)
     commit_raw = _objects(repo, [candidate])[candidate][1]
     parents = [line[7:].decode("ascii") for line in commit_raw.split(b"\n\n", 1)[0].splitlines()
@@ -484,14 +826,34 @@ def _verify(original: dict, root: Path, require_clean: bool) -> dict:
     }
 
 
-def verify_revision(original: dict, root: Path, *, require_clean: bool = False) -> dict:
-    """Validate the fixed manifest; every malformed/missing input raises ValueError.
+def verify_revision(original: dict, root: Path, *, require_clean: bool = False,
+                    replacement_authority: bytes | None = None,
+                    replacement_authority_sha256: str | None = None,
+                    preservation: bytes | None = None,
+                    candidate_receipt: bytes | None = None,
+                    candidate_receipt_sha256: str | None = None) -> dict:
+    """Validate the fixed manifest; malformed/missing input raises ValueError.
 
     The caller's original object is compared type-exactly to the pinned original
-    JSON blob. No caller-selected manifest, discovery-derived oracle or fallback.
-    Filesystem/JSON/Git failures are errors, never an old snapshot success path.
+    JSON blob. Schema 1 retains the historical API/rules with all five new inputs
+    absent. Schema 2 REQUIRES all five keyword arguments: accepted source JSON
+    bytes and its externally trusted SHA-256; exact raw preservation.json bytes;
+    later candidate-receipt JSON bytes and its separately trusted SHA-256.
+
+    The two pins MUST be supplied by a trusted caller outside candidate write
+    authority, not read/computed from candidate metadata, a manifest or results.
+    No environment variables, default receipt, file search or network fetch are
+    used. Unmodified public callers cannot validate schema 2. Required routing,
+    independent source/assertion review and test execution remain integration
+    obligations; this API is not proof of their provision. This checker binds
+    externally accepted populations to exact full source bytes; it does NOT
+    discover/import/execute test files or authenticate an issuing identity.
+    Missing/partial trust never falls back to schema 1 or an old green result.
     """
     try:
-        return _verify(original, Path(root), require_clean)
-    except (OSError, KeyError, TypeError, UnicodeError, IndexError, subprocess.SubprocessError) as error:
+        external = _external_inputs(replacement_authority, replacement_authority_sha256,
+                                    preservation, candidate_receipt, candidate_receipt_sha256)
+        return _verify(original, Path(root), require_clean, external)
+    except (OSError, KeyError, TypeError, UnicodeError, IndexError, RecursionError,
+            subprocess.SubprocessError) as error:
         raise ValueError("Quellrevision ungueltig: " + str(error)) from error
