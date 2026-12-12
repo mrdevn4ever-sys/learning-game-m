@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "question": "Vollständige aktuelle Fixturequelle und externe Kernargumente; statische Publikationsaufnahme, kein unabhängiges Votum",
+  "target": {
+    "commit": "54ff92fc98d63fb506ce2dfdae66c99bf1a31d67",
+    "tree": "29ecc8ebe1de7c5c35c085f484e8571c0ad4385f",
+    "path": "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py",
+    "mode": "100644",
+    "blob": "fcdfecb04e5af0478ef71c408b7681a88d347202",
+    "sha256": "6c8ed13197061109442a15a6bac1bdd28f3c29f7cf48cc801ffb2b7ad21f4e39",
+    "bytes": 35578
+  },
+  "role": "IMPLEMENTER_CURRENT_CORE_FIXTURE_SOURCE_ONLY",
+  "result": "IMPLEMENTED_STATICALLY_VERIFIED_NOT_ACCEPTED",
+  "scope": [
+    "CURRENT_FIXTURE_SOURCE",
+    "132_IDS_PRESERVED",
+    "706_OTHER_PATHS_PRESERVED",
+    "EXACT_SOURCE_PUBLICATION"
+  ],
+  "voteCounted": false,
+  "wholeCoreReview": false,
+  "findings": [
+    "Genau ein Produktpfad,15 erklärte Rohänderungsspannen.",
+    "132 bestehende IDs und Registrierungsende erhalten; nur zwei autorisierte Zähler geändert.",
+    "706 übrige Dateien einschliesslich Kern bytegleich zum Elterncommit.",
+    "Drei direkte Kernaufrufe mit allen fünf externen Keywords; keine Produktausführung.",
+    "Publizierter Commit, Remote-/Blob-/Rohbyteabgleich, C und main unverändert.",
+    "Quellenannahme, Wiring/Registry/Elternfreeze und tatsächliche Tests fehlen.",
+    "Werkzeugeigene Captureausnahme und korrigierte Autoren-/Elternhelferfehler erhalten."
+  ],
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/implementation.md",
+      "sha256": "b9ca4a24aa93a59f138c802bdc78a940f6049d5d71790065dbd68086b975edb1",
+      "bytes": 3223
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/handoff.json",
+      "sha256": "5ba0c3496fe218d8e9f473cf1db4ff667752853c4f4cdf038b7ef1fbd255ad8b",
+      "bytes": 1448
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/verification.json",
+      "sha256": "e8e4ac21ccea8306b0dfcad7398ca69fff6f9f6d0a1ee517ee109c474238c98a",
+      "bytes": 5080
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/fixture-interface.json",
+      "sha256": "9d0b80b9087c4e61a41e8a0b416838f955a376b59ef29ddec7204ec87cb9a31e",
+      "bytes": 10422
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/artifact-manifest.json",
+      "sha256": "57d418267138e29ebbb5a8baadae60725c4fc8608c2ba96eb8815ad343c98ed8",
+      "bytes": 5712
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-23/publication.json",
+      "sha256": "a6dc95f76207a219c8d474dd62797a04a80a444dbb9c205cab7ddc1def0d2273",
+      "bytes": 969
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-23/source-freeze.json",
+      "sha256": "24bc26cf9bc15450a87c7cb29f05ae4ef19cd457c75283b1eb32f9d0153bdce4",
+      "bytes": 1592
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-23/execution-tool.json",
+      "sha256": "eb1f1b8d63ff46ceaa90f9907273f49a83a59db6eaa886385ed07ac426e44546",
+      "bytes": 1226
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-draft-23.json",
+      "sha256": "40c4eccf580aad6a8c304a026c6648303d7a96851dcbefba5515eeb455a2fe9d",
+      "bytes": 315
+    }
+  ],
+  "productTestsRun": false,
+  "componentSourceAccepted": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}

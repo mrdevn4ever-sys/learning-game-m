@@ -28,7 +28,7 @@
     "localProbePolicy": "RemoteSigned_PROCESS_ONLY_NO_MANAGED_POLICY_OVERRIDE",
     "hostStorage": "NOT_AUTHORISED"
   },
-  "nextOrder": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-02",
+  "nextOrder": "P0-CURRENT-CORE-FIXTURE-SOURCE-REVIEW-01",
   "milestones": [
     {
       "phase": 0,

@@ -27,8 +27,8 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "f349f99203dff0b00ef203d99254ef3672261e4b",
-    "index": "additions/phase0-close-1f5e824-core-version-22.json",
+    "commit": "d597f137bee618cddf572bab873d4b20d33a0f94",
+    "index": "additions/phase0-close-1f5e824-current-fixture-23.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
@@ -43,11 +43,12 @@
       "additions/phase0-close-1f5e824-guard-acceptance-17.json",
       "additions/phase0-close-1f5e824-revision-core-component-18.json",
       "additions/phase0-close-1f5e824-core-review-19.json",
-      "additions/phase0-close-1f5e824-core-checks-20.json"
+      "additions/phase0-close-1f5e824-core-checks-20.json",
+      "additions/phase0-close-1f5e824-core-version-22.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-22/archive-receipt.json",
-    "files": 103,
-    "bytes": 4007069,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-23/archive-receipt.json",
+    "files": 78,
+    "bytes": 1537612,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -950,7 +951,7 @@
     },
     {
       "id": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-02",
-      "state": "ready",
+      "state": "verifying",
       "role": "IMPLEMENTER_CURRENT_CORE_FIXTURE_SOURCE_ONLY",
       "sourceSha": "194aad0076f594f21dc6db0ee42319e237ce310a",
       "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
@@ -963,7 +964,7 @@
       "implementationAuthorized": true,
       "authorization": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\review-parent-15\\implementation-authorization.json",
       "prerequisiteMeaning": "Published corrected frozen core; source-only fixture implementation, no source acceptance or execution authority",
-      "workerState": "not_started",
+      "workerState": "completed",
       "productTestsRunAllowed": false,
       "storageExecutionAllowed": false,
       "componentSourceAccepted": false,
@@ -972,7 +973,55 @@
       "releaseAuthorized": false,
       "predecessorBlockedTask": "P0-CURRENT-CORE-FIXTURE-IMPLEMENT-01",
       "currentManifestDiscriminator": 3,
-      "protectedInvalidManifestVersion": 2
+      "protectedInvalidManifestVersion": 2,
+      "delegation": "deleg_ea1cff0d",
+      "subagentId": "sa-0-a2da2476",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/input-bindings.json",
+        "sha256": "360e093915c7579466af93cd66c36072c2b9fe8327b3447d4ed6a7e46520031b",
+        "bytes": 547230
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-dispatch-22/dispatch-receipt.json",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-23/source-freeze.json",
+      "implementationSha": "54ff92fc98d63fb506ce2dfdae66c99bf1a31d67",
+      "declaredResult": "IMPLEMENTED_SOURCE_ONLY_NOT_ACCEPTED",
+      "handoff": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/handoff.json",
+        "sha256": "5ba0c3496fe218d8e9f473cf1db4ff667752853c4f4cdf038b7ef1fbd255ad8b",
+        "bytes": 1448
+      },
+      "artifactManifest": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-02/artifact-manifest.json",
+        "sha256": "57d418267138e29ebbb5a8baadae60725c4fc8608c2ba96eb8815ad343c98ed8",
+        "bytes": 5712
+      },
+      "publication": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-publication-23/publication.json",
+      "productTestsRun": false,
+      "nextScope": "P0-CURRENT-CORE-FIXTURE-SOURCE-REVIEW-01"
+    },
+    {
+      "id": "P0-CURRENT-CORE-FIXTURE-SOURCE-REVIEW-01",
+      "state": "ready",
+      "role": "INDEPENDENT_CURRENT_CORE_FIXTURE_SOURCE_REVIEW",
+      "sourceSha": "54ff92fc98d63fb506ce2dfdae66c99bf1a31d67",
+      "originalSha": "194aad0076f594f21dc6db0ee42319e237ce310a",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-review-01/order.md",
+      "scope": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "reviewRound": 1,
+      "maxRevisionRounds": 1,
+      "maxReviewRounds": 2,
+      "workerState": "not_dispatched",
+      "productWrites": false,
+      "productTestsRunAllowed": false,
+      "wholeCoreVote": false,
+      "wholeCandidateVote": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false
     }
   ]
 }
