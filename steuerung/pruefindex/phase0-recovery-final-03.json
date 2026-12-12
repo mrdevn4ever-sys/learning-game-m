@@ -13,7 +13,7 @@
     "sha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
     "bytes": 5431
   },
-  "status": "NARROW_ACCEPTS_DYNAMIC_BLOCKED_CHAIN_PENDING",
+  "status": "BLOCKED_NO_IMPLEMENTATION_NO_FURTHER_CONSULTATION",
   "attempts": [
     {
       "attempt": "03A",
@@ -86,29 +86,57 @@
       "eligibility": "ELIGIBLE_NARROW_COMPLETE",
       "voteCounted": true,
       "wholeRoleVote": false
+    },
+    {
+      "attempt": "P0-RECOVERY-04D-CHAIN",
+      "roleScope": "CHAIN",
+      "declaredResult": "ACCEPT",
+      "completeness": "COMPLETE",
+      "coverage": {
+        "K1": "COMPLETE",
+        "K2": "COMPLETE",
+        "K3": "COMPLETE"
+      },
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "wholeRoleVote": false
     }
   ],
-  "eligibleCompleteVotes": 2,
+  "eligibleCompleteVotes": 3,
   "voteCountScope": "Complete independently dispatched narrow scopes only; not whole-role or whole-candidate votes",
   "wholeRoleVotes": 0,
+  "questionComplete": false,
+  "phase0Complete": false,
+  "roundDisposition": {
+    "status": "BLOCKED_NO_IMPLEMENTATION_NO_FURTHER_CONSULTATION",
+    "binding": {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/round-disposition.json",
+      "sha256": "f78f42dc5a5c235214f5d5e3568f561ba36138eb71ca8f29dd38c1bbd87a7c94",
+      "bytes": 2646
+    },
+    "implementationAuthorized": false,
+    "newConsultationOrRetryAuthorised": false
+  },
   "findings": [
-    "03A/03B bleiben INCOMPLETE/nicht gewertet; negative Helferkontrollen bleiben erhalten, keine behaupteten Produktfehler.",
-    "04A: S1–S3 vollständig/wertbar ACCEPT nur statische Guard-/Originalfallerhaltung; keine dynamische Ausführung.",
-    "04C: I1–I3/B2 vollständig/wertbar ACCEPT,554 aktuelle IDs und Quellenzuordnung; keine Produktsuite oder Fixture-/Callchainannahme.",
-    "04B: D1 vollständig, D2/D3 INCOMPLETE;0/446 echte Paarresultate, deklariertes CHANGES_REQUIRED nicht als vollständiges Votum gezählt.",
-    "Verwendete Windows PowerShell5.1.26100.10248: effektive ExecutionPolicy Restricted read-only bestätigt; keine Umgehung oder Änderung.",
-    "Unveränderte Fassung374c26bd, gleiche zweite/letzte Runde; nur bisher ungestarteter04D-Chain K1–K3/B1/B3/B4 noch bereit, vollständige Teilvoten nicht wiederholen.",
-    "Worker-/Eltern-Anzeige-, Zitier- und Bereichsvergleichsfehler separat erhalten; keine zusätzliche Ungültigkeitsregel nach25.C.",
-    "Guard-Test-/Fixture-Ausnahmen, externe Untergrenzenannahme und künftige Implementierungsblobs bleiben offen; keine Umsetzung freigegeben.",
-    "Keine Ganzrollen-/Kandidaten-/Merge-/Release-/Phase1-Freigabe; nativeRunner NOT_RUN."
+    "03A/03B bleiben INCOMPLETE/nicht gewertet; alte Befunde und Teilbelege unverändert erhalten.",
+    "04A S1–S3,04C I1–I3/B2 und04D K1–K3/B1/B3/B4 vollständig/wertbar ACCEPT ausschliesslich in ihren getrennten technischen Teilscopes.",
+    "04D belegt Fixture-/Git-/Verbraucherkette einschliesslich Grenze des direkten --suite-Pfads;85 Kontrollen und37 Datengegenkontrollen sind keine Produkttests.",
+    "04B D2/D3 bleiben INCOMPLETE:0/446 echte Paarresultate, kein vollständiges dynamisches Votum.",
+    "Windows-PowerShell-Skriptrichtlinie Restricted bestätigt; keine Umgehung, Änderung oder unveränderte Wiederholung.",
+    "Guard-Testrevisionen und Fixture-Assertions705/706→706/707 weiterhin ohne gesonderte Ausnahmeautorisierung; externe Durchsetzung/künftige Blobs fehlen.",
+    "Konservative Disposition nach25.E/6.2: bestehende Guards, Tests, Sollwerte und Veto erhalten; keine Umsetzung oder weitere Beratung aus diesem Auftrag.",
+    "Unveränderte Fassung374c26bd und Produkt C; keine neue native Ausführung oder Kandidatenabnahme.",
+    "Administrative Lese-/Anzeige-/Zitier-/Bereichsvergleichsabweichungen separat erhalten, nicht als neue Ungültigkeitsregeln verwendet.",
+    "Keine Ganzrollen-, Kandidaten-, Merge-, Release- oder Phase1-Freigabe; Phase0 offen, keine aktiven Subagenten, Cron aus."
   ],
   "archive": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "afd354325656147bc8794306d065cd98a49faa3e",
-    "index": "additions/phase0-close-1f5e824-narrow-returns-12.json",
+    "commit": "f4cf67dd91f74642458ce33b4fc6b0b88ffaab6d",
+    "index": "additions/phase0-close-1f5e824-chain-disposition-13.json",
     "retainedIndexes": [
       "additions/phase0-close-1f5e824-correction-10.json",
-      "additions/phase0-close-1f5e824-incomplete-reviews-11.json"
+      "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
+      "additions/phase0-close-1f5e824-narrow-returns-12.json"
     ]
   },
   "raw": [
@@ -186,6 +214,41 @@
       "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/engine-policy-12/receipt.json",
       "sha256": "2d16186bf5a7ba4ea99a922038de7f6d4000fc3e02db6462ef44458bcf89580d",
       "bytes": 1072
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/review.md",
+      "sha256": "6eca977e45a137ded5f061a29f0fb4e57533e3a276dd319666ca8e69ddc1c4a6",
+      "bytes": 3932
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/handoff.json",
+      "sha256": "b5f2af8bd1c899d3e7e4252d010502ad20b270e9bc943b58a8a5b0ac14346602",
+      "bytes": 33016
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/final-verification.json",
+      "sha256": "eecd0af5deb87692a31b781e93d6c36876db0e93cc2e8325a349802c57ca9d3a",
+      "bytes": 3797
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/input-bindings.json",
+      "sha256": "18f27e41db5c33a6b98d2fa04a433c89ed25707d7c105c66d8be9b7e79bbde57",
+      "bytes": 114754
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/verification.json",
+      "sha256": "8bdd4ad07d0853308e54f3d4dcd8560a2ca727a037bfceec5866c67d948b396d",
+      "bytes": 3793
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/round-disposition.json",
+      "sha256": "f78f42dc5a5c235214f5d5e3568f561ba36138eb71ca8f29dd38c1bbd87a7c94",
+      "bytes": 2646
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/operational-observation.json",
+      "sha256": "5108a4629fbcda575867f325c686b79e9495e721b455798878f58360c9954c9c",
+      "bytes": 392
     }
   ],
   "implementationAuthorized": false,

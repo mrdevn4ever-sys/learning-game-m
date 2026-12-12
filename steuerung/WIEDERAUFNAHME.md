@@ -1,13 +1,13 @@
 # Chnobel: Phase 0 vollständig abschliessen
 
-Stand: 2026-12-12. BETRIEB: IN_ARBEIT durch ausdrückliches «Weiter» nach Checkpoint9486652. Cron bleibt aus; höchstens drei Subagenten; keine Phase1.
+Stand: 2026-12-12. BETRIEB: BLOCKIERT_AN_NACHWEIS_UND_AUTORISIERUNG, keine Nutzerpause. Phase0 bleibt offen. Cron aus, keine aktiven Subagenten; keine Phase1.
 
 ## Nächste ausführbare Schritte
 
 1. Wiederaufnahme ist live abgeglichen: resume-09/verification.json. C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, keine alten Dispatches wiederverwenden. Historische Pause-/Reviewreceipts nicht umschreiben.
 2. Elternaufnahme02A/02B abgeschlossen: returns-parent-09/verification.json. Beide Teilabgaben vollständig/wertbar, CHANGES_REQUIRED; keine Gesamtfreigabe. Keine Wiederholung wegen Form-/Capturefehlern.
-3. Autorenkorrektur02 abgeschlossen und elterngebunden: correction-parent-10/intake.json. Gemeinsame Fassung recovery-compatibility-proposal-02/proposal.md, SHA256374c26bdcc980c72e0ee944c2f4f3f45dc255acb5df48a7253e609380e921e02; Freeze3be90cc7. 03A/03B bleiben INCOMPLETE.04A/04C sind nach Elternaufnahme12 vollständig/wertbar ACCEPT nur im Teilscope; nicht wiederholen.04B bleibt wegen fehlender echter446-Paare-Ausführung blockiert, keine Richtlinienumgehung. Als nächste unabhängige Pflicht nur den noch nicht gestarteten04D-Chain-Auftrag frisch binden/dispatchen; maximal3gleichzeitig, aktive IDs vorher prüfen. Keine dritte Beratung; verbleibende Konflikte konservativ sperren, keine eigene Testausnahme.
-4. Korrektur darf fehlende Matrix/Erhaltungsdefinitionen präzisieren, aber keine Test-/Normausnahme erteilen. Unauflösbarer Auftragsscope bleibt BLOCKED; keine eigene Umsetzungsfreigabe. Kein Produktpatch und kein neuer CI-Lauf aus diesem Dokumentauftrag.
+3. Autorenkorrektur02 abgeschlossen und elterngebunden: correction-parent-10/intake.json. Gemeinsame Fassung recovery-compatibility-proposal-02/proposal.md, SHA256374c26bdcc980c72e0ee944c2f4f3f45dc255acb5df48a7253e609380e921e02; Freeze3be90cc7. 03A/03B bleiben INCOMPLETE.04A/04C sind nach Elternaufnahme12 vollständig/wertbar ACCEPT nur im Teilscope; nicht wiederholen.04B bleibt wegen fehlender echter446-Paare-Ausführung blockiert, keine Richtlinienumgehung. 04D-Chain ist vollständig/wertbar ACCEPT nur für K1–K3/B1/B3/B4; Elternaufnahme13 und konservative Disposition liegen vor. Kein aktiver Dispatch, kein weiterer Beratungs- oder Wiederholungsauftrag. Keine dritte Beratung; verbleibende Konflikte konservativ sperren, keine eigene Testausnahme.
+4. Diese Kette bleibt BLOCKED: vollständiger zulässiger Dynamiknachweis und ausdrückliche prospektive Test-/Fixture-Ausnahmeautorisierung fehlen. Bestehende Guards, Tests, Sollwerte und Veto unverändert erhalten. Keine weitere Autorenrevision/Beratung, keine Richtlinienumgehung und kein neuer CI-/Probe-Retry aus diesem Auftrag. Ein allgemeines «Weiter» ist keine Ausnahmefreigabe.
 5. Native/Recovery/Parität/Gesamt-Code-Review und authentische Freigabe müssen vor PR4/main-Merge bestehen; danach fünf Betriebsproben und TestFlight. Phase0 offen. BLOCKIERT_STARTPAKET erst bei ausschliesslichen Startpaketlücken.
 
 ## Historischer technischer Auftrag zu ADR 0008

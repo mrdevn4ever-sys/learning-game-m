@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ownerRequest": "F:\\ChnobelRuntime\\implementation\\phase0-close-1f5e824\\owner-request.md",
   "resumeFrom": "1f5e8244e02695bfb5cbdaf7ce8697e4f892d14e",
-  "state": "running",
+  "state": "blocked",
   "phase": 0,
   "phase1Authorized": false,
   "maxConcurrentSubagents": 3,
@@ -27,18 +27,19 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "afd354325656147bc8794306d065cd98a49faa3e",
-    "index": "additions/phase0-close-1f5e824-narrow-returns-12.json",
+    "commit": "f4cf67dd91f74642458ce33b4fc6b0b88ffaab6d",
+    "index": "additions/phase0-close-1f5e824-chain-disposition-13.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
       "additions/phase0-close-1f5e824-continued-09.json",
       "additions/phase0-close-1f5e824-correction-10.json",
-      "additions/phase0-close-1f5e824-incomplete-reviews-11.json"
+      "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
+      "additions/phase0-close-1f5e824-narrow-returns-12.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-12/archive-receipt.json",
-    "files": 221,
-    "bytes": 8630946,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-13/archive-receipt.json",
+    "files": 87,
+    "bytes": 3187615,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -601,7 +602,7 @@
     },
     {
       "id": "P0-RECOVERY-04D-CHAIN",
-      "state": "ready",
+      "state": "done",
       "scope": "B1_B3_B4_FIXTURE_TRUST_CONSUMERS",
       "consultationRound": 2,
       "replacementOfIncompleteAttempt": true,
@@ -612,7 +613,24 @@
       "targetFreezeSha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
       "parentPrerequisite": "verified checkpoint11 and fresh independent input freeze; maximum three live children total",
       "implementationAuthorized": false,
-      "wholeRoleVote": false
+      "wholeRoleVote": false,
+      "workerState": "completed",
+      "delegation": "deleg_c9bbdd9b",
+      "child": "sa-0-ac1fafaa",
+      "inputBindings": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/input-bindings.json",
+      "inputBindingsSha256": "18f27e41db5c33a6b98d2fa04a433c89ed25707d7c105c66d8be9b7e79bbde57",
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/chain-review-dispatch-13/dispatch-receipt.json",
+      "parentDispatchReceiptRoot": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/chain-review-dispatch-13",
+      "dispatchRegisteredAt": "2026-12-12T14:27:40+01:00",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-13/verification.json",
+      "workerResult": "COMPLETE",
+      "declaredVerdict": "ACCEPT",
+      "result": "COMPLETE_NARROW_ACCEPT_ONLY",
+      "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04d-chain/handoff.json",
+      "handoffSha256": "b5f2af8bd1c899d3e7e4252d010502ad20b270e9bc943b58a8a5b0ac14346602",
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "reason": "K1-K3/B1/B3/B4 complete and independently bound. Existing direct-suite route limitations, symbolic future-payload model and absent test-exception authority remain explicit; no implementation or candidate approval."
     }
   ]
 }

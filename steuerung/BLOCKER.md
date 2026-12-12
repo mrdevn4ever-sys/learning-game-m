@@ -1,11 +1,11 @@
 # Blocker
 
-Stand: 2026-12-12. BETRIEB: IN_ARBEIT durch ausdrückliches «Weiter» nach9486652. Die historische Pause88308 ist aufgehoben; alte Belege bleiben erhalten.
+Stand: 2026-12-12. BETRIEB: BLOCKIERT_AN_NACHWEIS_UND_AUTORISIERUNG. «Weiter» hob die historische Nutzerpause auf, nicht die Produkt-/Testgrenzen. Kein Phase0-Abschluss; alte Belege bleiben erhalten.
 
 ## Aktuelle Sperren
 
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen. Recovery/Veto FAIL; native Akquisition ohne Teststart. Gesamt-Code-Review, Parität, authentischer Freigabebeleg, Merge/main-CI, Betriebsproben und TestFlight offen. Apple ist nicht alleiniger Blocker.
-- Erste Teilreviews02A/02B bleiben CHANGES_REQUIRED. Für Revision02 sind nun statische Guard-/Originalfallerhaltung04A und vollständige554-Untergrenze04C eng angenommen. Dynamik04B unvollständig und Fixture-/Verbraucherkette04D offen; keine Gesamtannahme. B-F01 und die zwei Guard-Testrevisionen bleiben ohne ausdrückliche Ausnahmeautorisierung gesperrt.
+- Erste Teilreviews02A/02B bleiben CHANGES_REQUIRED. Für Revision02 sind statische Guard-/Originalfallerhaltung04A, vollständige554-Untergrenze04C und Fixture-/Verbraucherkette04D eng angenommen. Dynamik04B bleibt unvollständig; keine Gesamtannahme. B-F01 und die zwei Guard-Testrevisionen bleiben ohne ausdrückliche Ausnahmeautorisierung gesperrt.
 - Die zwei notwendigen Guard-Test-Erwartungsänderungen und ein etwaiger Fixture-Assertionwechsel besitzen keine gesonderte Ausnahmeautorisierung. Die vorbereitete Autorenkorrektur ist nur ein Vorschlag, keine Umsetzung oder Aufhebung der Erhaltungsgrenzen.
 -04B:0/446 echte Paarresultate, D2/D3 INCOMPLETE/nicht gewertet. Zweimal pwsh nicht gefunden, zuletzt Skriptausführung verweigert. Read-only-Beleg engine-policy-12/receipt.json: Windows PowerShell5.1.26100.10248, effektive ExecutionPolicy Restricted. Keine Umgehung oder Richtlinienänderung. Frühere03-Teilresultate ersetzen keine vollständige04B-Abgabe; Rohfehler bleiben erhalten.
 - Native Runnerursache konkret unbekannt; kein dritter blinder Retry oder Konto-/Runnerwechsel. Alte FAILs/Veto aktiv; Kandidaten-/Merge-/Releasefreigaben false. Phase1 nicht autorisiert.
