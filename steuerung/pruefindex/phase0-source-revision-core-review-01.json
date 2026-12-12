@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "question": "Exakter Quellrevisionskern: vollstaendiger K1-K3-Quellenreview",
+  "round": 1,
+  "target": {
+    "commit": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+    "base": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+    "parent": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+    "path": "produkt/werkzeuge/ci/phase0_source_revision.py",
+    "mode": "100644",
+    "blob": "7b7e4bc358efcbce8e02d7d31c7ed5cdc7350227",
+    "sha256": "cdc7dfb4942c132696a61a75eb77250104bd06c247e9760958666fe29e4749ce",
+    "bytes": 47149
+  },
+  "role": "INDEPENDENT_EXACT_CORE_SOURCE_REVIEW",
+  "result": "REJECT",
+  "complete": true,
+  "voteCounted": true,
+  "componentSourceAccepted": false,
+  "findings": [
+    "K1/K2 negativ wegen eachFrozenIdentityRecord und beforeAfterUnchanged; Originalvotum bleibt unveraendert.",
+    "24 von554 statischen Einzelchecks nicht bestaetigt; ihre deklarierten Spannen sind bytegleich und zeigen dynamische Registrierungen.",
+    "Eine Skilldatei driftete; Produktinventare vor/nach gleich, keine beobachtete Produktaenderung.",
+    "Werkzeug-/Formabweichungen nach25.C erfasst, kein neuer Ungueltigkeitsgrund.",
+    "K3 enger Schnittstellenbefund vollstaendig; Pflichtverbraucher BLOCKED_NOT_WIRED.",
+    "Folgeauftrag nur begrenzte Quellen-/Datenreproduktion S1-S2, keine Wiederholung des Gesamtvotums.",
+    "Keine Produktausfuehrung oder Kandidaten-/Merge-/Releasefreigabe."
+  ],
+  "privateArchive": {"repository": "mrdevn4ever-sys/chnobel-archiv", "commit": "5c561e66beec42c3be68ccb32b670e5a5e8f37f0", "index": "additions/phase0-close-1f5e824-core-review-19.json", "remoteVerified": true},
+  "raw": [
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/review.md",
+      "sha256": "f6da97de77beee86bf99a3ba6f4ed7d850dc4fda228048b0192ef7107bd6058c",
+      "bytes": 12310
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/handoff.json",
+      "sha256": "badf3f30078112efeb6bfa10e8564b7e05bfcb3c497a913cbe207ba6fcc9ddf5",
+      "bytes": 4902
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/verification.json",
+      "sha256": "efb81b6258b9b6d14bb6566d61970707142c6184a63d1cb88483cc7c8e7fd9c7",
+      "bytes": 11858
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/artifact-manifest.json",
+      "sha256": "499e35f9752f7a4950a7c682e117e33b9105544a6242511660a422a3ee397462",
+      "bytes": 3057
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/input-bindings.json",
+      "sha256": "9896d1cd62f1a5d260ea39d3896ff07fa312ac259a95d9f3d67d7a52f689c536",
+      "bytes": 222339
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-parent-19/binding-diagnosis.json",
+      "sha256": "84f103bb5f2eb80dce1543cc80dbd58f244de8e3331c1dea9936de342b5817de",
+      "bytes": 15613
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-parent-19/verification.json",
+      "sha256": "616640473ef3ca5c66dc353384bd3c25b500964a173464974ebb274849c6cd8b",
+      "bytes": 3325
+    }
+  ],
+  "productTestsRun": false,
+  "wholeCandidateVote": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "nativeRunner": "NOT_RUN"
+}

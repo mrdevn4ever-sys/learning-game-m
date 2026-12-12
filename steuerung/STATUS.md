@@ -14,7 +14,7 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 - Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
 - Drei-Pfade-Baustein fc400b34980be3c3e14b9715e10c061a892e122e nach unabhängiger vollständiger R1–R3-Prüfung eng angenommen;38/38 Tests,223 Guardfälle/10 Strukturkontrollen ohne Fehler/Skips. Auftrag und Review done, Index phase0-imageos-implementation-01.json. Vier frühere enge Spezifikationsvoten bleiben separat. Nächster Quellenauftrag: geschlossener Quellrevisionskern, genau ein Pfad. Keine Gesamt-Kandidatenabnahme.
 - Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
-- Guardreview terminal aufgenommen; aktuell kein Kind/Produktwriter. Folgeauftrag führt den nächsten frischen Dispatch. Interaktiver Cron26647d618052 bleibt aus; kein zweiter Steuerungsschreiber.
+- Kernimplementer02 und Quellenreview01 terminal; Baustein1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f publiziert. Vollständiges enges REJECT unverändert aufgenommen, keine Quellenannahme/Produktausführung. Zwei Verifikationsabweichungen:24 generierte Definitionszuordnungen und eine Verfahrensdatei; beide Produktinventare unverändert. Frischer begrenzter Folgeauftrag P0-SOURCE-REVISION-CORE-CHECKS-02 für S1–S2 vorbereitet, keine Wiederholung von K3/Gesamtreview. Index phase0-source-revision-core-review-01.json. Cron26647d618052 aus.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

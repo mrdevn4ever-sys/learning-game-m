@@ -27,8 +27,8 @@
   "candidateState": "CI_RECOVERY_CONTRACT_BLOCKED_NATIVE_HOSTED_ACQUISITION_FAILED",
   "latestCompletedEvidenceBackup": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "68d906ee60ee3812de02a5de6cb184ba95fc09e5",
-    "index": "additions/phase0-close-1f5e824-guard-acceptance-17.json",
+    "commit": "5c561e66beec42c3be68ccb32b670e5a5e8f37f0",
+    "index": "additions/phase0-close-1f5e824-core-review-19.json",
     "retainedCoverageIndexes": [
       "additions/phase0-close-1f5e824-completed-08.json",
       "additions/phase0-close-1f5e824-paused-08.json",
@@ -39,11 +39,13 @@
       "additions/phase0-close-1f5e824-chain-disposition-13.json",
       "additions/phase0-close-1f5e824-owner-continuation-14.json",
       "additions/phase0-close-1f5e824-dynamic-completion-15.json",
-      "additions/phase0-close-1f5e824-guard-component-16.json"
+      "additions/phase0-close-1f5e824-guard-component-16.json",
+      "additions/phase0-close-1f5e824-guard-acceptance-17.json",
+      "additions/phase0-close-1f5e824-revision-core-component-18.json"
     ],
-    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-17/archive-receipt.json",
-    "files": 78,
-    "bytes": 2837452,
+    "receipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/checkpoint-19/archive-receipt.json",
+    "files": 47,
+    "bytes": 2141705,
     "rawBytesVerified": true,
     "remoteVerified": true,
     "activeWorkerOutputsIncluded": false
@@ -737,7 +739,7 @@
     },
     {
       "id": "P0-SOURCE-REVISION-CORE-IMPLEMENT-02",
-      "state": "ready",
+      "state": "verifying",
       "role": "IMPLEMENTER_EXACT_CLOSED_REPLACEMENT_CORE",
       "sourceSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
       "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-implementation-02/order.md",
@@ -752,7 +754,93 @@
       "candidateApproved": false,
       "mergeAuthorized": false,
       "releaseAuthorized": false,
-      "guardComponentAcceptance": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-parent-17/accepted-component.json"
+      "guardComponentAcceptance": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/guard-parent-17/accepted-component.json",
+      "workerState": "completed",
+      "delegation": "deleg_453a1039",
+      "subagentId": "sa-0-3a9ce67f",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-implementation-02/input-bindings.json",
+        "sha256": "88e9351afc2cb21078e172e2afab3f2bdd6799e6a3ce9fb95eb418e368dc6a1b",
+        "bytes": 547474
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-dispatch-17/dispatch-receipt.json",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-publication-18/source-freeze.json",
+      "workerResult": "IMPLEMENTED_COMMITTED_NOT_ACCEPTED",
+      "commit": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+      "handoff": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-implementation-02/handoff.json",
+      "handoffSha256": "e07f279df3678a3be4d68c5845fd372d28aec587635162dc2fba606d817dc559",
+      "sourcePublication": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-publication-18/publication.json",
+      "remoteVerified": true,
+      "parentResult": "PASS_EXACT_SINGLE_BLOB_PRESERVATION_PUBLICATION_ONLY",
+      "independentAcceptance": "REJECT_RETAINED_SOURCE_CHECK_REPRODUCTION_PENDING",
+      "productTestsRun": false,
+      "parentSourceReview": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-parent-19/verification.json"
+    },
+    {
+      "id": "P0-SOURCE-REVISION-CORE-REVIEW-01",
+      "state": "done",
+      "role": "INDEPENDENT_EXACT_CORE_SOURCE_REVIEW",
+      "sourceSha": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+      "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/order.md",
+      "scope": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "reviewRound": 1,
+      "maxRevisionRounds": 1,
+      "maxReviewRounds": 2,
+      "workerState": "completed",
+      "productWrites": false,
+      "productTestsRunAllowed": false,
+      "wholeCandidateVote": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "delegation": "deleg_d4cad9e3",
+      "subagentId": "sa-0-06310d10",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-01/input-bindings.json",
+        "sha256": "9896d1cd62f1a5d260ea39d3896ff07fa312ac259a95d9f3d67d7a52f689c536",
+        "bytes": 222339
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-review-dispatch-18/dispatch-receipt.json",
+      "parentVerification": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-parent-19/verification.json",
+      "declaredVerdict": "REJECT",
+      "voteCounted": true,
+      "componentSourceAccepted": false,
+      "wholeReadSetUnchanged": false,
+      "failedReviewChecks": [
+        "eachFrozenIdentityRecord",
+        "beforeAfterUnchanged"
+      ],
+      "nextScope": "P0-SOURCE-REVISION-CORE-CHECKS-02"
+    },
+    {
+      "id": "P0-SOURCE-REVISION-CORE-CHECKS-02",
+      "state": "ready",
+      "role": "INDEPENDENT_BOUNDED_IDENTITY_SOURCE_REPRODUCTION",
+      "sourceSha": "1d8ccc2910f32353e4e69eeb97688a5ff4cd9e0f",
+      "originalSha": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/revision-core-checks-02/order.md",
+      "scope": [
+        "S1",
+        "S2"
+      ],
+      "detailIdentities": 24,
+      "populationBinding": 554,
+      "reviewRound": 2,
+      "maxReviewRounds": 2,
+      "maxRevisionRounds": 1,
+      "workerState": "not_started",
+      "productWrites": false,
+      "productTestsRunAllowed": false,
+      "wholeCoreReview": false,
+      "componentSourceAccepted": false,
+      "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false
     }
   ]
 }

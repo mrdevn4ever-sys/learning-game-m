@@ -28,7 +28,7 @@
     "localProbePolicy": "RemoteSigned_PROCESS_ONLY_NO_MANAGED_POLICY_OVERRIDE",
     "hostStorage": "NOT_AUTHORISED"
   },
-  "nextOrder": "P0-SOURCE-REVISION-CORE-IMPLEMENT-02",
+  "nextOrder": "P0-SOURCE-REVISION-CORE-CHECKS-02",
   "milestones": [
     {
       "phase": 0,
