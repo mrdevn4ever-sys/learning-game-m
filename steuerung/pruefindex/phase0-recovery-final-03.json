@@ -13,7 +13,7 @@
     "sha256": "3be90cc71e7ed3b55e11a24e71231ae402c69bf359d57e232fd3043004107b64",
     "bytes": 5431
   },
-  "status": "INCOMPLETE_SECOND_ROUND_REPLACEMENTS_PENDING",
+  "status": "NARROW_ACCEPTS_DYNAMIC_BLOCKED_CHAIN_PENDING",
   "attempts": [
     {
       "attempt": "03A",
@@ -44,24 +44,71 @@
       "eligibility": "INELIGIBLE_SUBSTANTIVE_INCOMPLETE",
       "voteCounted": false,
       "wholeRoleVote": false
+    },
+    {
+      "attempt": "P0-RECOVERY-04A-STATIC",
+      "roleScope": "STATIC",
+      "declaredResult": "ACCEPT",
+      "completeness": "COMPLETE",
+      "coverage": {
+        "S1": "COMPLETE",
+        "S2": "COMPLETE",
+        "S3": "COMPLETE"
+      },
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "wholeRoleVote": false
+    },
+    {
+      "attempt": "P0-RECOVERY-04B-PROBE",
+      "roleScope": "PROBE",
+      "declaredResult": "CHANGES_REQUIRED",
+      "completeness": "INCOMPLETE",
+      "coverage": {
+        "D1": "COMPLETE",
+        "D2": "INCOMPLETE",
+        "D3": "INCOMPLETE"
+      },
+      "eligibility": "INELIGIBLE_SUBSTANTIVE_INCOMPLETE",
+      "voteCounted": false,
+      "wholeRoleVote": false
+    },
+    {
+      "attempt": "P0-RECOVERY-04C-IDENTITIES",
+      "roleScope": "IDENTITIES",
+      "declaredResult": "ACCEPT",
+      "completeness": "COMPLETE",
+      "coverage": {
+        "I1": "COMPLETE",
+        "I2": "COMPLETE",
+        "I3": "COMPLETE"
+      },
+      "eligibility": "ELIGIBLE_NARROW_COMPLETE",
+      "voteCounted": true,
+      "wholeRoleVote": false
     }
   ],
-  "eligibleCompleteVotes": 0,
+  "eligibleCompleteVotes": 2,
+  "voteCountScope": "Complete independently dispatched narrow scopes only; not whole-role or whole-candidate votes",
+  "wholeRoleVotes": 0,
   "findings": [
-    "03A: erforderliche statische Schliessung/Originalfallübernahme blieb unvollständig; kein vollständiges A-Votum.",
-    "03A:446/446 reine If-Auswertungen und10/10 Strukturkontrollen als abgegrenzte Evidenz erhalten, nicht als vollständige Annahme.",
-    "03B: vollständige554-ID-Herleitung und Gitobjektkette nicht abgeschlossen; kein vollständiges B-Votum.",
-    "Neun negative B-Helferkontrollen bleiben als ungeklärte Befunde erhalten; daraus werden keine Produktfehler oder PASS abgeleitet.",
-    "Fassung/Quellenbindungen unverändert, Unabhängigkeit erklärt; Ausschlussgrund ist inhaltliche Unvollständigkeit, nicht Form-/Werkzeugfehler allein.",
-    "Frische kleinere04-Scopes auf exakt derselben Fassung innerhalb Runde2; keine dritte Beratung, Autorenrevision oder Wiederholung gültiger Negativvoten.",
-    "Explizite Test-/Fixture-Ausnahmeautorisierung weiterhin nicht vorhanden; alte FAILs/Veto aktiv."
+    "03A/03B bleiben INCOMPLETE/nicht gewertet; negative Helferkontrollen bleiben erhalten, keine behaupteten Produktfehler.",
+    "04A: S1–S3 vollständig/wertbar ACCEPT nur statische Guard-/Originalfallerhaltung; keine dynamische Ausführung.",
+    "04C: I1–I3/B2 vollständig/wertbar ACCEPT,554 aktuelle IDs und Quellenzuordnung; keine Produktsuite oder Fixture-/Callchainannahme.",
+    "04B: D1 vollständig, D2/D3 INCOMPLETE;0/446 echte Paarresultate, deklariertes CHANGES_REQUIRED nicht als vollständiges Votum gezählt.",
+    "Verwendete Windows PowerShell5.1.26100.10248: effektive ExecutionPolicy Restricted read-only bestätigt; keine Umgehung oder Änderung.",
+    "Unveränderte Fassung374c26bd, gleiche zweite/letzte Runde; nur bisher ungestarteter04D-Chain K1–K3/B1/B3/B4 noch bereit, vollständige Teilvoten nicht wiederholen.",
+    "Worker-/Eltern-Anzeige-, Zitier- und Bereichsvergleichsfehler separat erhalten; keine zusätzliche Ungültigkeitsregel nach25.C.",
+    "Guard-Test-/Fixture-Ausnahmen, externe Untergrenzenannahme und künftige Implementierungsblobs bleiben offen; keine Umsetzung freigegeben.",
+    "Keine Ganzrollen-/Kandidaten-/Merge-/Release-/Phase1-Freigabe; nativeRunner NOT_RUN."
   ],
   "archive": {
     "repository": "mrdevn4ever-sys/chnobel-archiv",
-    "commit": "c122d3999c8e6e6d6cf1e93e8b93e22d977a5763",
-    "index": "additions/phase0-close-1f5e824-incomplete-reviews-11.json",
+    "commit": "afd354325656147bc8794306d065cd98a49faa3e",
+    "index": "additions/phase0-close-1f5e824-narrow-returns-12.json",
     "retainedIndexes": [
-      "additions/phase0-close-1f5e824-correction-10.json"
+      "additions/phase0-close-1f5e824-correction-10.json",
+      "additions/phase0-close-1f5e824-incomplete-reviews-11.json"
     ]
   },
   "raw": [
@@ -99,6 +146,46 @@
       "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-final-review-03b-source/handoff.json",
       "sha256": "c63abd30175bd1cdba478408f6373504a7608185c5991fae452a3b9f8a3bea2f",
       "bytes": 22931
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/review-parent-12/verification.json",
+      "sha256": "5ae5136847840832878841f8560a74265e32b8fcd181b8d4b351487e0c6c4d34",
+      "bytes": 11666
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04a-static/review.md",
+      "sha256": "31842b5ecc554ec0233081d503aa87dbbec01be3b8b43acc7d91f42e8db607fb",
+      "bytes": 3333
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04a-static/handoff.json",
+      "sha256": "287669b0d84000ed6b26cce4618a7ea87ebfe4c9e2ab83311396630c1eee3d2e",
+      "bytes": 28463
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04b-probe/review.md",
+      "sha256": "9611c9d1d735210f68574d1214361a7499850c64613acce9a047d87e17194418",
+      "bytes": 3287
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04b-probe/handoff.json",
+      "sha256": "3719c30086dc39a47d27fefe02fc2231a51872e396eeab0a407e2c3e18aab568",
+      "bytes": 5734
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04c-identities/review.md",
+      "sha256": "d921a477ae343c572f198da7efd2d18a69d57df41a42c307b67221385e2bfa6d",
+      "bytes": 3219
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/recovery-review-04c-identities/handoff.json",
+      "sha256": "01e734bb4e28a3f8bb1ef27a36dcd1c7f20f355206b9820f694236d3099f9bc2",
+      "bytes": 21762
+    },
+    {
+      "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/engine-policy-12/receipt.json",
+      "sha256": "2d16186bf5a7ba4ea99a922038de7f6d4000fc3e02db6462ef44458bcf89580d",
+      "bytes": 1072
     }
   ],
   "implementationAuthorized": false,
