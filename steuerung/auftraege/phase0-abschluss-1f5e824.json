@@ -1173,7 +1173,10 @@
     {
       "id": "P0-EXTERNAL-INPUT-TRANSPORT",
       "state": "blocked",
-      "reason": "BLOCKED_NOT_WIRED: separately authorised snapshot and workflow transport and externally protected evidence required",
+      "reason": "Local synthetic transport verified. Protected hosted provisioning and independent acceptance remain open.",
+      "diagnostics": "steuerung/pruefindex/phase0-transport-28.json",
+      "separateSessionFix": "bed86762a5949958350af66b2f31c6dda9afb5f0",
+      "includedInCandidate": false,
       "mergeAuthorized": false,
       "releaseAuthorized": false
     }

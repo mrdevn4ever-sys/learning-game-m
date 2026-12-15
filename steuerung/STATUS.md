@@ -8,7 +8,9 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 
 ## Aktueller Ausführungsstand
 
-- Am Fixturestand aadf7a4 haben alle 132 synthetischen Kernproben unter Linux bestanden. Die Identitäten stimmen vollständig. Alle acht vorab gebundenen Registry-Gegenfälle erreichten den erwarteten semantischen Fehler. Die 564 Fälle der integrierten CI, Windows und die native Abnahme stehen aus. Nächster Schritt ist der separate Entscheid über die sichere Versorgung des Snapshot-Aufrufs. Beleg im privaten Archiv unter fa5810f896a6fcdaf2e37e83975ab8e1ee6dac69 und im Phase0-Auftrag.
+- Der lokale Preflight auf einer synthetischen Kopie mit Transport 91f17c4 bestand alle fünf Gruppen mit 1’374 von 1’374 Identitäten. Darin sind die 564 aktuellen CI-Fälle enthalten. Zwölf Zusatzproben zur Bereitstellung bestanden. Für den echten Workflow fehlt die geschützte externe Versorgung. Die Quittung aus dem lokalen Versuch ist ausschliesslich synthetisch.
+- Getrennte App-Korrektur bed8676 auf fix/phase0-speichergrenze-11. Schlägt die Bestätigung nach einem Datenbank-Commit fehl, sperrt die laufende Sitzung die Eingabe bis zu einem neuen Versuch. Vollständiger Rollback bleibt wiederholbar. Linux mit Speicherattrappe bestand 19 Sitzungsproben. 102 statische Tests bestanden. SwiftData, Schlüsselbund und iPad sind offen. Die Korrektur ist im obigen Preflight noch nicht enthalten.
+- Gemeinsamer Index für beide getrennten Stände unter steuerung/pruefindex/phase0-transport-28.json. Belege privat gesichert. Für die anschliessende Integration sind neue Quellenbindungen und die vollständige kandidatengültige Abnahme erforderlich.
 
 - Neuer ausdrücklicher Auftraggeberentscheid: steuerung/auftraege/release-fertigstellung-20261212.json. Der frühere Halt nach Phase0 ist aufgehoben; Produktgates bleiben vollständig.
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
@@ -16,7 +18,7 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 - Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
 - Guard fc400b3 eng angenommen. Gesamtannahme des Kerns und der Fixture offen. Zweite Quellenprüfung dfc58f8 CHANGES_REQUIRED wegen Alias und Git-Arbeitsverzeichnis. Folgekorrektur aadf7a4 mit 26 bestandenen POSIX-Komponentenproben, keine unabhängige Gesamtfreigabe.
 - Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
-- Der alte F02-Auftrag endete laut Übergabe interrupted. Die sechs Originaldateien sind separat gesichert. F02 c4c266f, F03 dfc58f8, Nacharbeit aadf7a4. Wiring-Entwurf dc2ea77, externe Testquellen freeze08. BLOCKED_NOT_WIRED gilt weiter. Auf dem alten C b8580c2 bestanden lokal unter Linux 435 Swift-Pakettests, 232 und 424 Referenztests und 102 statische App-Prüfungen. 365 übereinstimmende Swift/Python-Ausgaben einschliesslich D08 mit nicht angenommenem historischem Soll. Keine Übertragung dieser Ergebnisse auf neue Quellen.
+- F02 laut Übergabe interrupted. Sechs Originaldateien separat gesichert. F02 c4c266f, F03 dfc58f8, Nacharbeit aadf7a4 und Wiring dc2ea77. Die 132 Kernproben und acht Registry-Gegenfälle sind im synthetischen Preflight enthalten. Der frühere Linux-Lauf mit 435 Swift-Pakettests und 365 Swift/Python-Ausgaben einschliesslich D08 gehört nur zum alten C b8580c2. Keine Übertragung auf neue Quellen.
 
 ## Historischer technischer Auftrag zu ADR 0008
 

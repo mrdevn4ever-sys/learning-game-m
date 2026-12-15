@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL_DIAGNOSTICS_SEPARATE_SOURCES",
+  "phase": 0,
+  "prospectiveScope": "docs/adr/0011-externe-revisionsbindung.md",
+  "archive": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "02986fa7697c2a19434801c5c110b2e37ba1c844",
+    "path": "additions/phase0-close-1f5e824-transport-28.json",
+    "sha256": "07853b8c8882e7e9839faa3791e91e61e54d9d2b9f159a4e7813f622b3697fd6",
+    "filesVerified": 87
+  },
+  "transport": {
+    "source": "91f17c40d737ca14ed15457f995166ccb3f2a615",
+    "fixtureSource": "aadf7a4e6dbc5bb412e86c47c33142840ca210b1",
+    "wiringSource": "dc2ea779aeba1e6225d1b593f0e00c473b42b94f",
+    "inventorySha256": "9a16c78263afe9d52ac90b4565f3b12f224ad6fc65a559880e4da13b2f1c6f14",
+    "replacements": 8,
+    "initialReview": {
+      "commit": "21728b8b9fb4cb0eb4dce1cbe09b0fe8bd30daa9",
+      "verdict": "CHANGES_REQUIRED",
+      "finding": "Checkout alias on case-insensitive volumes"
+    },
+    "remediation": "Ancestor device/inode checks and simulated alias probe. Real macOS volume and independent final verification pending.",
+    "workflowChanged": false,
+    "hostedProvisioning": "BLOCKED",
+    "platform": "Linux, Python 3.14.10, Swift 6.2",
+    "checks": 12,
+    "preflight": {
+      "historical-ci": 52,
+      "phase0-ci": 564,
+      "reference-legacy": 232,
+      "reference-phase0": 424,
+      "swift-static": 102
+    },
+    "identitiesMatched": true,
+    "staticAndProjectPassed": true,
+    "syntheticOnly": true
+  },
+  "session": {
+    "source": "bed86762a5949958350af66b2f31c6dda9afb5f0",
+    "productionChange": "705b66a1606a7c1866292c110a69e434abcc60fd",
+    "isolated": true,
+    "before": "FAIL unconfirmed-write-locks-live-session",
+    "after": 19,
+    "mode": "IN_MEMORY_NO_SWIFTDATA_OR_KEYCHAIN",
+    "staticPassed": 102,
+    "sourceReview": "No findings for the narrow commit boundary at 705b66a. Later assertion additions bed8676 not reviewed.",
+    "includedInPreflight": false,
+    "swiftData": "NOT_RUN",
+    "ui": "NOT_RUN"
+  },
+  "tooling": "ab8df32330cfcb33041b943529d5459632c268cd",
+  "authenticated": false,
+  "fullSourceAcceptance": false,
+  "windows": "NOT_RUN",
+  "native": "NOT_RUN",
+  "phase0Complete": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}
