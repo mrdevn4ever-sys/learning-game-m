@@ -22,8 +22,9 @@ private struct Leserunde: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Fokus?
     @State private var heft = Leseprobe()
-    @State private var sprecher = AVSpeechSynthesizer()
-    @State private var stimme: AVSpeechSynthesisVoice?
+    @State private var sprecher: AVSpeechSynthesizer?
+    @State private var stimmenID: String?
+    @State private var stimmenGeprüft = false
 
     private enum Fokus: Hashable { case titel, tipp, antwort }
     private let farbe = Color.indigo
@@ -74,13 +75,21 @@ private struct Leserunde: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Laute und Lesen")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            laden()
-            let stimmen = AVSpeechSynthesisVoice.speechVoices().filter {
-                $0.quality == .default && $0.voiceTraits.isEmpty
-            }
-            stimme = stimmen.first { $0.language == "de-CH" }
-                ?? stimmen.first { $0.language == "de-DE" }
+        .onAppear { laden() }
+        .task {
+            // Nur die Kennung der installierten Standardstimme verlässt die Suche.
+            // Der erste Bildschirm bleibt während der Systemabfrage bedienbar.
+            let identifier = await Task.detached(priority: .utility) { () -> String? in
+                let stimmen = AVSpeechSynthesisVoice.speechVoices().filter {
+                    $0.quality == .default && $0.voiceTraits.isEmpty
+                }
+                let lokal = stimmen.first { $0.language == "de-CH" }
+                    ?? stimmen.first { $0.language == "de-DE" }
+                return lokal?.identifier
+            }.value
+            guard !Task.isCancelled else { return }
+            stimmenID = identifier
+            stimmenGeprüft = true
         }
         .onDisappear { stoppeTon() }
         .onChange(of: phase) { if phase != .active { stoppeTon() } }
@@ -108,7 +117,7 @@ private struct Leserunde: View {
             Text(karte.frage)
                 .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
-            if stimme != nil {
+            if stimmenID != nil {
                 Button {
                     sprich(karte.auftrag)
                 } label: {
@@ -123,9 +132,10 @@ private struct Leserunde: View {
                             .frame(minHeight: 44)
                     }
                 }
-            } else {
+            } else if stimmenGeprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst alle Wörter hier lesen.")
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("leseprobe-ohne-stimme")
             }
         }
         .padding(20)
@@ -168,7 +178,7 @@ private struct Leserunde: View {
                 .accessibilityIdentifier("leseprobe-antwort")
                 .id(Fokus.antwort)
                 .accessibilityFocused($fokus, equals: .antwort)
-            if stimme != nil {
+            if stimmenID != nil {
                 Button { sprich(antwort.rückmeldung) } label: {
                     Label("Antwort hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
                 }
@@ -189,15 +199,22 @@ private struct Leserunde: View {
                 Label(karte.tipp, systemImage: "lightbulb")
                     .accessibilityIdentifier("leseprobe-tipptext")
                     .accessibilityFocused($fokus, equals: .tipp)
+                if stimmenID != nil {
+                    Button { sprich(karte.tipp) } label: {
+                        Label("Tipp hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("leseprobe-tipp-hoeren")
+                }
+            } else {
+                Button {
+                    stoppeTon()
+                    guard ändern({ $0.zeigeTipp() }) else { return }
+                    fokus = .tipp
+                } label: {
+                    Label("Tipp", systemImage: "lightbulb").frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("leseprobe-tipp")
             }
-            Button {
-                guard ändern({ $0.zeigeTipp() }) else { return }
-                sprich(karte.tipp)
-                fokus = .tipp
-            } label: {
-                Label("Tipp", systemImage: "lightbulb").frame(minHeight: 44)
-            }
-            .accessibilityIdentifier("leseprobe-tipp")
             Button {
                 stoppeTon()
                 guard ändern({ $0.prüfe() }) else { return }
@@ -304,15 +321,21 @@ private struct Leserunde: View {
     }
 
     private func sprich(_ text: String) {
-        guard let stimme else { return }
+        guard phase == .active, let stimmenID else { return }
+        guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else {
+            self.stimmenID = nil
+            return
+        }
+        let ausgabe = sprecher ?? AVSpeechSynthesizer()
+        sprecher = ausgabe
         stoppeTon()
         let satz = AVSpeechUtterance(string: text)
         satz.voice = stimme
         satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
-        sprecher.speak(satz)
+        ausgabe.speak(satz)
     }
 
     private func stoppeTon() {
-        sprecher.stopSpeaking(at: .immediate)
+        sprecher?.stopSpeaking(at: .immediate)
     }
 }

@@ -72,6 +72,28 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(tip.waitForExistence(timeout: 8))
     }
 
+    @MainActor func testReadingHintCanBeRepeatedOrReadWithoutAVoice() {
+        let app = start()
+        tap("station-lesen", in: app)
+        tap("leseprobe-tipp", in: app)
+        let tip = app.staticTexts["leseprobe-tipptext"]
+        XCTAssertTrue(tip.waitForExistence(timeout: 8))
+        let text = tip.label
+        XCTAssertFalse(text.isEmpty)
+        let listen = app.buttons["leseprobe-tipp-hoeren"]
+        let unavailable = app.staticTexts["leseprobe-ohne-stimme"]
+        if listen.waitForExistence(timeout: 8) {
+            XCTAssertFalse(unavailable.exists)
+            tap("leseprobe-tipp-hoeren", in: app)
+            tap("leseprobe-tipp-hoeren", in: app)
+        } else {
+            XCTAssertTrue(unavailable.exists)
+        }
+        XCTAssertEqual(tip.label, text)
+        XCTAssertFalse(app.buttons["leseprobe-pruefen"].isEnabled)
+        XCTAssertFalse(app.staticTexts["leseprobe-antwort"].exists)
+    }
+
     @MainActor func testReadingBookmarkRestoresOwnPage() {
         let app = start()
         tap("station-lesen", in: app)
