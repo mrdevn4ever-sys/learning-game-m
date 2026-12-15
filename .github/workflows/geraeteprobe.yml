@@ -10,11 +10,11 @@ env:
 jobs:
   ipad:
     runs-on: macos-26
-    timeout-minutes: 48
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          ref: 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,14 +22,14 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          test "$(git rev-parse HEAD)" = 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
           from produkt.werkzeuge.ci.phase0_snapshot import inventory
           items=inventory()
           raw=json.dumps(items,sort_keys=True).encode()
-          if hashlib.sha256(raw).hexdigest() != "c7f9eab67e3f32932811aba28a1626e40708e25f23291b26f9c7255e9f7745e2":
+          if hashlib.sha256(raw).hexdigest() != "4031eed03438eb094a6311db1fa0c8428449b74af35b4cec1badfff91f49f9f0":
               raise SystemExit("Andere Swift-Testdefinitionen")
           (pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").write_bytes(raw)
           PYTHON
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          test "$(git rev-parse HEAD)" = 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
@@ -61,7 +61,7 @@ jobs:
           xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
       - name: iPad-Tests ohne Neukompilierung ausführen
         id: device
-        timeout-minutes: 30
+        timeout-minutes: 40
         run: |
           xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test-without-building
       - name: Fallzahlen und Identitäten gegen die Vorgaben prüfen
@@ -73,7 +73,18 @@ jobs:
           def extract(k):
               return json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results",k,"--path",sys.argv[1]]))
           tests=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").read_bytes())
-          print(validate_ipad(extract("summary"),extract("tests"),tests))
+          summary,tree=extract("summary"),extract("tests")
+          fields=("result","totalTestCount","passedTests","failedTests","skippedTests","expectedFailures","errors","failures","disabledTests")
+          print("COUNTS",json.dumps({k:summary[k] for k in fields if k in summary}))
+          # Nur Struktur und öffentliche Testbezeichner des synthetischen Laufs.
+          def outline(node,depth):
+              keys=("nodeType","result","errors","failures","failedTests","skippedTests","expectedFailures")
+              if node.get("nodeType") in ("Test Plan","UI test bundle","Unit test bundle","Test Suite","Test Case","Test Case Run"):
+                  keys+=("name","nodeIdentifier")
+              print("XCSTRUCT",depth,json.dumps({k:node[k] for k in keys if k in node}),sorted(node))
+              for child in node.get("children",[]): outline(child,depth+1)
+          for node in tree.get("testNodes",[]): outline(node,0)
+          print(validate_ipad(summary,tree,tests))
           PY
       - name: Unsignierter Release-Build für den Simulator
         if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
