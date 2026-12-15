@@ -8,6 +8,8 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 
 ## Aktueller Ausführungsstand
 
+- Am Fixturestand aadf7a4 haben alle 132 synthetischen Kernproben unter Linux bestanden. Die Identitäten stimmen vollständig. Alle acht vorab gebundenen Registry-Gegenfälle erreichten den erwarteten semantischen Fehler. Die 564 Fälle der integrierten CI, Windows und die native Abnahme stehen aus. Nächster Schritt ist der separate Entscheid über die sichere Versorgung des Snapshot-Aufrufs. Beleg im privaten Archiv unter fa5810f896a6fcdaf2e37e83975ab8e1ee6dac69 und im Phase0-Auftrag.
+
 - Neuer ausdrücklicher Auftraggeberentscheid: steuerung/auftraege/release-fertigstellung-20261212.json. Der frühere Halt nach Phase0 ist aufgehoben; Produktgates bleiben vollständig.
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
 - ADR0010 ist für die acht vereinbarten Pfade wirksam. Die unabhängige Aufnahme des Dynamiknachweises steht in review-parent-15. Die Nutzerpause ist durch die ausdrückliche Fortsetzung bis zur fertigen App aufgehoben. Cron bleibt aus.

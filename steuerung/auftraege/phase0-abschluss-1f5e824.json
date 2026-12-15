@@ -1155,6 +1155,18 @@
         "path": "raw/phase0-close-1f5e824/fortsetzung-26/DirectoryTests/run-aadf7a4.txt",
         "sha256": "d54eb79d087d30c323deeb8b06600be50ffc5239693b640b1df2a346a790899b"
       },
+      "coreProbe": {
+        "platform": "Linux",
+        "scope": "SYNTHETIC_FIXTURE_ONLY",
+        "expected": 132,
+        "passed": 132,
+        "registrySemanticRejections": 8,
+        "identityMatch": true,
+        "repository": "mrdevn4ever-sys/chnobel-archiv",
+        "commit": "fa5810f896a6fcdaf2e37e83975ab8e1ee6dac69",
+        "path": "additions/phase0-close-1f5e824-kernprobe-27.json",
+        "sha256": "7bdd06db345924161e54f765b3e22603075c1f4ecfd2657df31720c2a12bbe9e"
+      },
       "candidateApproved": false,
       "componentSourceAccepted": false
     },
