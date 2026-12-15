@@ -10,7 +10,10 @@ import os
 from pathlib import Path
 import re
 import shutil
-import tempfile
+import secrets
+import stat
+import sys
+from contextlib import ExitStack
 import unittest
 
 from produkt.werkzeuge.ci import phase0_source_revision as core
@@ -114,6 +117,139 @@ def _receipt_bytes(root, candidate, payload, manifest_raw, authority_pin):
                                         + b"\0" + manifest_raw).hexdigest())))
 
 
+class _BuildDirectories:
+    """Hält die vorhandene Verzeichniskette ab load bis zum letzten Build-Schritt.
+
+    POSIX verwendet relative Zugriffe über offene Verzeichnisdeskriptoren.
+    Unter Windows verhindern Handles ohne FILE_SHARE_DELETE das Umbenennen
+    der geprüften Verzeichnisse. Das Arbeitsverzeichnis ist pro Lauf privat.
+    """
+
+    def __init__(self, runtime, source):
+        self.runtime = runtime
+        self.source = source
+        self.stack = ExitStack()
+        self.closed = False
+        self.dirs = {}
+        self.missing = []
+        try:
+            for part in reversed((runtime, *runtime.parents)):
+                try:
+                    info = core._stat(part)
+                except FileNotFoundError:
+                    self.missing.append(part)
+                else:
+                    core._need(not self.missing, "Runtimevorfahr fehlt")
+                    self.pin(part, info)
+            self.check()
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        self.closed = True
+        self.stack.close()
+
+    @staticmethod
+    def _windows_lock(path):
+        import ctypes
+        from ctypes import wintypes as w
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        create = kernel.CreateFileW
+        create.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE]
+        create.restype = w.HANDLE
+        # FILE_READ_ATTRIBUTES, share READ|WRITE, OPEN_EXISTING,
+        # FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT.
+        handle = create(str(core._fs(path)), 0x80, 3, None, 3, 0x02200000, None)
+        if handle == w.HANDLE(-1).value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        close = kernel.CloseHandle
+        close.argtypes = [w.HANDLE]
+        close.restype = w.BOOL
+        return close, handle
+
+    def pin(self, path, before):
+        core._need(stat.S_ISDIR(before.st_mode) and before.st_ino != 0, "Keine Verzeichnisidentitaet")
+        if os.name == "nt":
+            close, handle = self._windows_lock(path)
+            self.stack.callback(close, handle)
+            fd = None
+        else:
+            parent = self.dirs[path.parent][1] if path.parent != path else None
+            fd = os.open(path.name if parent is not None else path,
+                         os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            self.stack.callback(os.close, fd)
+            core._need(os.path.samestat(before, os.fstat(fd)), "Fremdes Verzeichnishandle")
+        core._need(os.path.samestat(before, core._stat(path)), "Verzeichnis beim Binden ersetzt")
+        self.dirs[path] = before, fd
+
+    def check(self):
+        for path, (before, _) in self.dirs.items():
+            now = core._stat(path)
+            core._need(stat.S_ISDIR(now.st_mode) and os.path.samestat(before, now),
+                       "Verzeichnisidentitaet abweichend: " + str(path))
+        real = self.runtime.resolve(strict=not self.missing)
+        source = self.source.resolve(strict=True)
+        core._need(not real.is_relative_to(source) and not source.is_relative_to(real)
+                   and (os.name != "nt" or real.drive.upper() == "F:"), "Runtime ausserhalb der Grenze")
+
+    def mkdir(self, path):
+        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        self.check()
+        parent = self.dirs[path.parent][1]
+        if parent is None:
+            os.mkdir(core._fs(path), 0o700)
+        else:
+            os.mkdir(path.name, 0o700, dir_fd=parent)
+        self.pin(path, core._stat(path))
+        self.check()
+
+    def prepare(self):
+        core._need(not self.closed, "Runtime bereits geschlossen")
+        for path in tuple(self.missing):
+            self.mkdir(path)  # Auch ein zwischenzeitlich angelegtes Verzeichnis sperrt.
+            self.missing.pop(0)
+        self.check()
+        evidence = self.runtime / ("source-revision-" + secrets.token_hex(16))
+        self.mkdir(evidence)
+        self.mkdir(evidence / "checkout")
+        return evidence
+
+    def run_git(self, directory, *args):
+        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        self.check()
+        fd = self.dirs[directory][1]
+        # subprocess wechselt vor dem Schliessen der Deskriptoren ins Ziel.
+        cwd = Path("/proc/self/fd") / str(fd) if sys.platform.startswith("linux") else directory
+        git(cwd, *args)
+        self.check()
+
+    def write(self, path, raw, *, replace=False):
+        core._need(not self.closed and path.is_relative_to(self.runtime), "Kein Fixtureziel")
+        self.check()
+        for part in reversed(path.parents):
+            if part not in self.dirs:
+                core._need(part.parent in self.dirs, "Ausserhalb des Fixturebaums")
+                self.pin(part, core._stat(part))
+        self.check()
+        fd = self.dirs[path.parent][1]
+        target = core._fs(path) if fd is None else path.name
+        if replace:
+            core._read(path)  # Nur bestehende regulaere Einzeldateien ersetzen.
+        # Niemals ein vorgefundenes Ziel zum Schreiben oeffnen oder kuerzen.
+        name = ".revision-" + secrets.token_hex(16)
+        tmp = (core._fs(path.parent / name) if fd is None else name) if replace else target
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+        self.check()
+        with os.fdopen(os.open(tmp, flags, 0o600, dir_fd=fd), "wb") as stream:
+            stream.write(raw)
+        if replace:
+            self.check()
+            os.replace(tmp, target, src_dir_fd=fd, dst_dir_fd=fd)
+        self.check()
+        core._need(core._read(path) == raw, "Abweichende Fixturedatei")
+
+
 class CurrentRevisionFixture:
     """Gemeinsamer Fixturebau fuer Kern und spaetere Wiringgegenproben.
 
@@ -144,41 +280,46 @@ class CurrentRevisionFixture:
                        and not runtime.resolve().is_relative_to(value.source_root.resolve())
                        and (os.name != "nt" or runtime.resolve().drive.upper() == "F:"),
                        "Isolierte echte F:-Runtime erforderlich")
-            for part in reversed((runtime, *runtime.parents)):
-                if part.exists() or part.is_symlink():
-                    core._stat(part)
             value.runtime = runtime
-            config_path = _external_path(config_path, value.source_root)
-            config_raw = core._read(config_path)
-            config = core._trusted_json(config_raw, config_pin, "Fixture-Elternfreeze")
-            core._shape(config, {"schemaVersion", "kind", "replacementAuthority", "preservation"},
-                        "Fixture-Elternfreeze")
-            core._need(type(config["schemaVersion"]) is int and config["schemaVersion"] == 1
-                       and config["kind"] == "phase0-current-core-fixture-input", "Fremder Fixture-Elternfreeze")
-            keys = ("replacementAuthority", "preservation")
-            for key in keys:
-                row = config[key]
-                core._shape(row, {"path", "sha256", "bytes"}, "Externe Fixturedatei")
-                core._hex(row["sha256"], 64)
-                core._need(type(row["bytes"]) is int and row["bytes"] > 0, "Fixturelaenge muss positiv int sein")
-                _absolute_path_token(row["path"])
-            inputs = {}
-            for key in keys:
-                row = config[key]
-                path = _external_path(row["path"], value.source_root)
-                raw = core._read(path)
-                core._need(len(raw) == row["bytes"] and core._hash(raw) == row["sha256"],
-                           "Externe Fixturedatei abweichend: " + key)
-                inputs[key] = raw
-            value.authority_raw = inputs["replacementAuthority"]
-            value.authority_pin = config["replacementAuthority"]["sha256"]
-            value.preservation_raw = inputs["preservation"]
-            value.config_raw, value.config_pin = config_raw, config_pin
-            value._validate_sources()
-            value._load_registry_negatives(registry_path, registry_pin)
+            value.directories = _BuildDirectories(runtime, value.source_root)
+            try:
+                value._load_inputs(config_path, config_pin, registry_path, registry_pin)
+            except BaseException:
+                value.close()
+                raise
             return value
         except (OSError, KeyError, TypeError, UnicodeError, IndexError, RecursionError) as error:
             raise ValueError("Ungueltige externe Fixtureversorgung: " + str(error)) from error
+
+    def _load_inputs(self, config_path, config_pin, registry_path, registry_pin):
+        config_path = _external_path(config_path, self.source_root)
+        config_raw = core._read(config_path)
+        config = core._trusted_json(config_raw, config_pin, "Fixture-Elternfreeze")
+        core._shape(config, {"schemaVersion", "kind", "replacementAuthority", "preservation"},
+                    "Fixture-Elternfreeze")
+        core._need(type(config["schemaVersion"]) is int and config["schemaVersion"] == 1
+                   and config["kind"] == "phase0-current-core-fixture-input", "Fremder Fixture-Elternfreeze")
+        keys = ("replacementAuthority", "preservation")
+        for key in keys:
+            row = config[key]
+            core._shape(row, {"path", "sha256", "bytes"}, "Externe Fixturedatei")
+            core._hex(row["sha256"], 64)
+            core._need(type(row["bytes"]) is int and row["bytes"] > 0, "Fixturelaenge muss positiv int sein")
+            _absolute_path_token(row["path"])
+        inputs = {}
+        for key in keys:
+            row = config[key]
+            path = _external_path(row["path"], self.source_root)
+            raw = core._read(path)
+            core._need(len(raw) == row["bytes"] and core._hash(raw) == row["sha256"],
+                       "Externe Fixturedatei abweichend: " + key)
+            inputs[key] = raw
+        self.authority_raw = inputs["replacementAuthority"]
+        self.authority_pin = config["replacementAuthority"]["sha256"]
+        self.preservation_raw = inputs["preservation"]
+        self.config_raw, self.config_pin = config_raw, config_pin
+        self._validate_sources()
+        self._load_registry_negatives(registry_path, registry_pin)
 
     def _validate_sources(self):
         repo = str(self.source_root)
@@ -323,32 +464,58 @@ class CurrentRevisionFixture:
                    and case_id in self.registry_negatives, "Registry-Negativversorgung fehlt/fremd")
         return copy.deepcopy(self.registry_negatives[case_id])
 
+    def close(self):
+        self.directories.close()
+
+    def __del__(self):
+        if hasattr(self, "directories"):
+            self.close()
+
     def build(self):
         """Erzeugt einen neuen vollstaendigen synthetischen S/C, nie eine Freigabe."""
         core._need(not hasattr(self, "root"), "Fixture bereits materialisiert")
-        self.runtime.mkdir(parents=True, exist_ok=True)
-        self.evidence = Path(tempfile.mkdtemp(prefix="source-revision-", dir=self.runtime))
+        dirs = self.directories
+        core._need(self.runtime == dirs.runtime and self.source_root == dirs.source
+                   and not hasattr(self, "_started"), "Fremde oder verbrauchte Runtime")
+        self._started = True
+        try:
+            return self._build(dirs)
+        finally:
+            self.close()
+
+    def _build(self, dirs):
+        self.evidence = dirs.prepare()
         self.root = self.evidence / "checkout"
-        git(self.source_root, "clone", "--shared", "--no-checkout", str(self.source_root), str(self.root))
-        git(self.root, "checkout", "--detach", core.COMPATIBILITY_S)
+        dirs.run_git(self.root, "clone", "--shared", "--no-checkout", str(self.source_root), ".")
+        dirs.pin(self.root / ".git", core._stat(self.root / ".git"))
+        dirs.run_git(self.root, "config", "core.longpaths", "true")
+        dirs.run_git(self.root, "checkout", "--detach", core.COMPATIBILITY_S)
         for path, raw in self.replacement_bytes.items():
-            core._fs(self.root / path).write_bytes(raw)
-        self.payload = commit(self.root, "Synthetischer vollstaendiger aktueller Payload [skip ci]")
+            core._need(path in core.REPLACEMENT_PATHS, "Unbekannte Ersatzdatei")
+            dirs.write(self.root / path, raw, replace=True)
+        self.payload = self._commit(dirs, "Synthetischer vollstaendiger aktueller Payload [skip ci]")
         core._need(core._inventory(str(self.root), self.payload) == self.expected,
                    "Vollstaendiger Fixturepayload weicht vom Elternfreeze ab")
         self.manifest = self.make_manifest(self.payload)
         self.original_manifest_bytes = json_bytes(self.manifest)
-        (self.root / core.MANIFEST).write_bytes(self.original_manifest_bytes)
-        self.candidate = commit(self.root, "Synthetische einzelne Manifestaddition [skip ci]")
+        dirs.write(self.root / core.MANIFEST, self.original_manifest_bytes)
+        self.candidate = self._commit(dirs, "Synthetische einzelne Manifestaddition [skip ci]")
         current = core._inventory(str(self.root), self.candidate)
         core._need(len(current) == 707 and set(current) == set(self.expected) | {core.MANIFEST}
                    and all(current[p] == row for p, row in self.expected.items()), "Fixture-C-Rahmen abweichend")
         for name, raw in (("input.json", self.config_raw), ("sources.json", self.authority_raw),
                           ("preservation.json", self.preservation_raw)):
-            (self.evidence / name).write_bytes(raw)
+            dirs.write(self.evidence / name, raw)
         self.receipt = self.synthetic_receipt(candidate=self.candidate, payload=self.payload,
-                                             manifest_raw=self.original_manifest_bytes, purpose="positive-fixture")
+                                             manifest_raw=self.original_manifest_bytes, purpose="positive-fixture",
+                                             build_dirs=dirs)
+        dirs.check()
         return self
+
+    def _commit(self, dirs, message):
+        dirs.run_git(self.root, "add", "-A")
+        dirs.run_git(self.root, "commit", "-m", message)
+        return git(self.root, "rev-parse", "HEAD").decode().strip()
 
     def make_manifest(self, payload, *, registry_case_id=None):
         files = core._inventory(str(self.root), payload)
@@ -379,7 +546,7 @@ class CurrentRevisionFixture:
                     currentFileInventory=[files[p] for p in sorted(files)], deltaFiles=deltas,
                     testAdditions=copy.deepcopy(self.additions), controlFiles=[dict(path=core.MANIFEST, mode="100644")])
 
-    def synthetic_receipt(self, *, candidate, payload, manifest_raw, purpose, registry_case_id=None):
+    def synthetic_receipt(self, *, candidate, payload, manifest_raw, purpose, registry_case_id=None, build_dirs=None):
         """Expliziter Testtransport ausserhalb des mutierten Checkouts.
 
         Die Probe benennt C/S und die vorgesehenen Manifestbytes, damit nicht eine
@@ -395,9 +562,22 @@ class CurrentRevisionFixture:
             authority_pin = negative["authority_pin"]
         raw = _receipt_bytes(self.root, candidate, payload, manifest_raw, authority_pin)
         receipt = dict(raw=raw, sha256=core._hash(raw))
-        with (self.evidence / "synthetic-receipts.jsonl").open("a", encoding="utf-8", newline="\n") as stream:
-            stream.write(json.dumps(dict(purpose=purpose, synthetic=True, authenticated=False,
-                                         receipt=core._json(raw), sha256=receipt["sha256"]), sort_keys=True) + "\n")
+        record = json.dumps(dict(purpose=purpose, synthetic=True, authenticated=False,
+                                 receipt=core._json(raw), sha256=receipt["sha256"]), sort_keys=True) + "\n"
+        log = self.evidence / "synthetic-receipts.jsonl"
+        if build_dirs is not None:
+            build_dirs.write(log, record.encode("utf-8"))
+            self.receipt_identity = core._stat(log)
+        else:
+            self.directories.check()
+            core._need(os.path.samestat(core._stat(log), self.receipt_identity), "Fremdes Quittungsziel")
+            flags = os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
+            with os.fdopen(os.open(core._fs(log), flags), "a", encoding="utf-8", newline="\n") as stream:
+                opened = os.fstat(stream.fileno())
+                core._need(opened.st_nlink == 1 and os.path.samestat(opened, self.receipt_identity),
+                           "Umgeleitete Quittungsdatei")
+                self.directories.check()
+                stream.write(record)
         return receipt
 
 
