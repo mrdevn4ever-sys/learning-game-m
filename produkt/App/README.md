@@ -1,70 +1,29 @@
-# Chnobel: iPad-Entwicklungsdurchstich
+# Chnobel auf dem iPad
 
-**Entwicklungs-App, keine Phase-0-Abnahme und keine TestFlight-Freigabe.**
-Nur ein synthetisches lokales Profil und die eigene Aufgabe 8 + 7. Keine
-Konten, echte Kinderprofile, Netzwerkfunktionen, Erkennungsleistung oder
-Aussagen über Lernwirksamkeit. Signing bleibt ausgeschaltet.
+Das Reiseheft ist ein lokaler Entwicklungsstand für synthetische Beispiele. Die unabhängige Abnahme und TestFlight stehen aus. Für die Entwicklung sind keine echten Kinderprofile vorgesehen.
 
-## Bedienung
+## Eine Runde ausprobieren
 
-- Das Heft beginnt mit acht Kreisen in Feld A und sieben Quadraten in Feld B.
-  Feld C ist frei. Kein Zehnerrahmen, keine vorausgewählten Plättchen, kein
-  automatisch gelegter Lösungsweg.
-- Ein oder mehrere Plättchen desselben Feldes antippen, dann im Zielfeld
-  **Hier ablegen**. Farbe und Form unterscheiden die ursprünglichen Gruppen.
-  So sind unter anderem 10 und 5 sowie 7, 7 und 1 selbst darstellbar.
-- Der **Ziffernblock** bleibt im unteren sicheren Bereich. Es gibt keine
-  Antwortvorbelegung. Zifferntasten unterstützen auch Hardware-Tastenkürzel.
-  **Abgeben** schreibt Eingabe und definitive Antwort in einer Transaktion.
-- **Hilfe** zeigt den zum aktuellen Materialzustand gewählten `Support.text`. Genau diese
-  Hilfe wird als `support.presented` protokolliert, vor der UI-Freigabe
-  gespeichert und nicht als Materialzug ausgeführt. Solange der Zustand passt,
-  erzeugt ein erneuter Knopfdruck keine Scheinpräsentation. Ein Materialzug oder
-  Undo blendet den alten Tipp aus; danach kann eine neue, passende Hilfe gewählt
-  werden. Beide Hilfen bleiben unverändert im Protokoll, Hilfewissen bleibt erhalten.
-- **Rückgängig** nimmt die zeitlich letzte noch wirksame Antwort oder Bewegung
-  zurück. Die Historie wird nicht gelöscht. Hilfewissen wird nicht rückgängig
-  gemacht. Eine spätere Hilfe entwertet keinen bereits wirksamen freien Zug.
-- **Bericht** zeigt Ergebnis, engen Materialnachweis und die Ereignisnamen.
-  Aktuelle Darstellung und früherer eigener Zehnerschritt sind getrennt.
-  Eine Antwort vor einer späteren Lücke wird als historisch beobachtet mit
-  offener Aktualität angezeigt, nicht als aktueller Erfolg oder Fehler.
-  **Zum Ziffernblock** führt jederzeit zurück. Der Bericht ist ausdrücklich
-  kein gesicherter Erwachsenenbereich; die Rollen sind synthetisch.
-- **Runde beenden** schliesst einen abgegebenen Versuch. Er bleibt nach Neustart
-  lesbar. **Neues Heft** ersetzt nach Bestätigung nur diese synthetische Seite.
+Wähle oben das Bildprofil Fuchs, Hase oder Vogel. Entscheide dich für den Zug oder das Schiff nach Luzern. Die Wahl ändert die Illustration und die Beobachtungsfrage. Alle Aufgaben und Hilfen bleiben auf beiden Wegen erreichbar. «Weiterlernen» führt zur letzten Seite dieses Tiers.
 
-## Speicherung und Fehler
+| Seite | Was du ausprobieren kannst | Was festgehalten wird |
+|---|---|---|
+| 8 + 7 | Lege Plättchen um oder gib direkt eine Zahl ein. Tippe auf «Zahl übernehmen» und dann «Versuch abgeben». | Bestätigte Ereignisse, Hilfen und der offene Entwurf. Ein Ergebnis allein belegt keinen Rechenweg. |
+| Laute und Lesen | Bearbeite vier Karten. Mit einer passenden lokalen Systemstimme kannst du Wörter oder Fragen hören. | Kartenstand, Auswahl und genutzte Hilfen. Das Heft hört nicht mit. |
+| Berggruss | Stelle eine Folge aus Handzeichen zusammen und probiere sie aus. | Die freiwillige Notiz ist eine Selbstauskunft. Es gibt keine Bewegungserkennung. |
+| Schreibblatt | Zeichne mit Finger oder Stift. Bestätige die vermutete Ziffer oder ändere sie über die Tasten. Du kannst eine zweite Ziffer ergänzen. Beide Felder bleiben einzeln änderbar. | Das Blatt wird beim Verlassen verworfen. Keine Aufgabe wird damit bewertet. |
 
-`NotebookStore` speichert eine atomare SwiftData-Zeile mit Ereignissen und
-noch nicht abgegebenem Ziffernentwurf. Berichte werden nie gespeichert,
-sondern nach jedem Start neu aus dem Log berechnet. CloudKit ist explizit
-`none`; das lokale Verzeichnis wird von Backups ausgeschlossen. Ein einziges
-Fenster verhindert konkurrierende Schreibadapter in dieser Entwicklungsstufe.
-Die Hauptansicht übernimmt einen neuen Zustand erst nach erfolgreichem Save.
-Bei Schreibfehlern bleibt die vorherige Seite gültig. Beschädigte, unbekannte
-oder semantisch ungültige Archive werden nicht still gelöscht oder ersetzt.
+## Speichern und fortsetzen
 
-Der Debug-Startparameter `--uitest-store <UUID>` wählt einen isolierten
-synthetischen Store im App-Sandbox-Verzeichnis, ohne automatische Löschung.
-Release ignoriert diesen Parameter. Tests verwenden pro Test eine neue UUID
-und beim Relaunch dieselbe UUID. UI-/Unit-Teststores verschwinden mit der
-Deinstallation der Entwicklungs-App. Es gibt keine Exportfunktion.
+«Neuer Versuch» fragt bei einem offenen Entwurf oder begonnenen Versuch nach. «Weiterarbeiten» erhält die Eingabe. Bei einem unklaren Speicherabschluss bleibt die letzte bestätigte Seite erhalten. Die Rechenaufgabe bindet ein lokales SwiftData-Archiv über den Schlüsselbund an einen geschützten Prüfwert. Bei fehlender oder widersprüchlicher Bindung wird eine vorhandene Seite nicht stillschweigend durch einen leeren Versuch ersetzt.
 
-Das lokale Codable-Format trägt `localFormat = 1`, die lokale Ereignisrevision
-ist `local-draft-1`. Beides ist **kein gemeinsamer v1-Vertrag**. Format 0 und
-alte Revisionen werden sichtbar als inkompatibel zurückgewiesen; vorhandene
-Seiten bleiben unangetastet. Eine Migration ist nicht implementiert, und der
-neue Kandidat behauptet keine rückwirkende Heilung alter Berichte.
-Vertragsabgleich, Adapter und Migrationen folgen nach der Vertragsentwicklung;
-Details stehen in [../Packages/README.md](../Packages/README.md).
+Die Startargumente der UI-Tests wählen im Debug-Build einen isolierten Speicher. Mit `--uitest-store <UUID> --reiseheft` startet die aktuelle Oberfläche. Mit `--uitest-store <UUID> --phase0` startet die Rechenseite. Ohne die beiden Ansichtsargumente öffnet ein Test mit `--uitest-store` das ältere Heft für Regressionstests. Der normale Start öffnet das Reiseheft.
 
 ## Build und Tests auf macOS
 
 Voraussetzung: Swift 6, Xcode mit iPadOS-SDK und ein verfügbarer iPad-Simulator
 ab iPadOS 18. Der Deployment Target ist 18.0; die tatsächlich verwendete
-Xcode-/SDK-Version muss der native Lauf selbst ausweisen. Kein Apple-Konto,
-kein Team, kein Provisioning-Profil und keine Signatur erforderlich.
+Xcode-/SDK-Version muss der native Lauf selbst ausweisen. Für die Tests im Simulator genügt eine lokale Ad-hoc-Signatur. Ein unsignierter Build kann am Schlüsselbund mit Fehler -34018 scheitern. Die Simulatorbefehle benötigen keine Apple-Entwickleridentität und kein Provisioning-Profil.
 Die kanonische App-ID ist `ch.chnobel.app`, das UI-Test-Target verwendet
 `ch.chnobel.app.uitests`; das zusätzliche lokale Unit-Test-Bundle verwendet
 `ch.chnobel.app.tests`. Keine Team-ID und keine Secrets werden eingecheckt.
@@ -102,7 +61,7 @@ xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel \
   -derivedDataPath "$CHNOBEL_RUNTIME/DerivedData" \
   -clonedSourcePackagesDirPath "$CHNOBEL_RUNTIME/SourcePackages" \
   -resultBundlePath "$CHNOBEL_RUNTIME/$RUN_LABEL.xcresult" \
-  CODE_SIGNING_ALLOWED=NO test
+  CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test
 
 xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel \
   -configuration Release -sdk iphonesimulator \
@@ -125,8 +84,7 @@ Nur Python-Standardbibliothek für diese Quellprüfungen erforderlich:
 
 ```bash
 python produkt/App/Tools/generate_project.py --check
-python -m unittest discover -s produkt/App/Tools -p test_static.py -v
-python -m unittest discover -s produkt/App/Tools -p test_repair_static.py -v
+python -m unittest discover -s produkt/App/Tools -v
 python produkt/App/Tools/verify_static.py
 ```
 
@@ -154,24 +112,11 @@ Die Grammatikprüfung ersetzt weder Swift-Testing-Ausführung noch SwiftUI- und
 SwiftData-Typecheck. Das Werkzeug gibt vorbereitete Testanzahlen ausdrücklich
 unter `prepared_tests_not_executed` aus.
 
-## Offene native Gates
+## Offene Nachweise
 
-Auf dem Windows-Host sind `swift` und `xcodebuild` nicht vorhanden; beide
-Aufrufe liefern `command not found` (127). Deshalb **NOT RUN**:
+Eine aktuelle, gemeinsam gebundene Freigabe muss neben den Tests den unabhängigen Bildschirmabgleich, den Vergleich mit dem Referenzprüfer und die Prüfung der Zugangswege umfassen. VoiceOver, Schaltersteuerung, Dynamic Type, schmale Fenster, Hardwaretastatur, Offlinebetrieb bei gesperrtem Netz und reale Pencil-Eingaben bleiben separat zu prüfen. Die geometrische Ziffernvorschau erfüllt allein keine Abnahme für automatische Handschriftbewertung.
 
-- Package-Tests im echten Swift-6-Compiler;
-- unsigned Debug-/Release-Build, Projektauflösung und Apple-SDK-Typecheck;
-- native SwiftData-Tests und XCUITests;
-- installierte Oberfläche, VoiceOver, Schaltersteuerung, Dynamic Type,
-  schmale iPad-Fenster, Hardware-Tastatur und visuelle Prüfung;
-- Offline-Lauf bei gesperrtem Netz, Storagefehler/Absturz und Geräteschutz;
-- unabhängiger Bildschirm-/Log-Abgleich und Abgleich mit dem Referenzprüfer.
-
-Die Entwicklungs-App hat keinen Store-App-Icon-Satz und keine signierte
-Release-/TestFlight-Pipeline. Handschrift ist nicht implementiert, Pencil- und
-Kinderleistungsnachweise bleiben offen. Der lokale Source-Check ist kein
-Freigabebeleg. Signing, Upload, Personenverwaltung, CI-Dispatch, Statusdateien,
-Steuerungswerkzeug und Vertragsdateien wurden hier nicht verändert.
+Im Projekt gibt es ein eigenes App-Icon im Assetkatalog. Das lokale Testen erteilt keine Berechtigung zum Signieren für Geräte oder zum Verteilen.
 
 ## Datenschutz und Herkunft
 

@@ -214,6 +214,7 @@ private struct Ziffernfeld: UIViewRepresentable {
 
     func makeUIView(context: Context) -> PKCanvasView {
         let view = PKCanvasView()
+        view.isAccessibilityElement = true
         view.overrideUserInterfaceStyle = .light
         view.backgroundColor = .white
         view.drawingPolicy = .anyInput

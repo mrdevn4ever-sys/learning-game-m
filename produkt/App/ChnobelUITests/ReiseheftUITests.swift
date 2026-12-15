@@ -1,3 +1,4 @@
+import CoreGraphics
 import XCTest
 
 final class ReiseheftUITests: XCTestCase {
@@ -99,6 +100,32 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["blatt-bestaetigt"].label.contains("5"))
         tap("blatt-neu", in: app)
         XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+    }
+
+    @MainActor func testFingerStrokeStaysUnconfirmedAndCanBeCorrected() {
+        let app = start()
+        tap("station-schreiben", in: app)
+        let canvas = app.descendants(matching: .any).matching(identifier: "blatt-feld").firstMatch
+        let read = app.buttons["blatt-lesen"]
+        let result = app.staticTexts["blatt-bestaetigt"]
+        XCTAssertTrue(canvas.waitForExistence(timeout: 10))
+        XCTAssertFalse(read.isEnabled)
+        let top = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+        let bottom = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+        top.press(forDuration: 0.15, thenDragTo: bottom)
+        XCTAssertTrue(read.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+        tap("blatt-lesen", in: app)
+        XCTAssertEqual(app.staticTexts["blatt-wahl"].label, "Deine Wahl: 1")
+        XCTAssertFalse(result.exists)
+        tap("blatt-ziffer-7", in: app)
+        XCTAssertFalse(result.exists)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(result.label, "Du hast die Ziffer 7 gewählt.")
+        XCTAssertTrue(read.isEnabled)
+        tap("blatt-leeren", in: app)
+        XCTAssertFalse(read.isEnabled)
+        XCTAssertFalse(result.exists)
     }
 
     @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {
