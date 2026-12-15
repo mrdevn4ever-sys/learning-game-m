@@ -1,9 +1,23 @@
 import AVFoundation
+import CryptoKit
 import SwiftUI
 import TaskEngine
 
 @MainActor
 struct LeseprobeView: View {
+    let profileID: String
+
+    var body: some View {
+        Leserunde(profileID: profileID).id(profileID)
+    }
+}
+
+@MainActor
+private struct Leserunde: View {
+    let profileID: String
+    private enum Zustand { case laden, bereit, beschädigt, fehler }
+    @State private var zustand = Zustand.laden
+    @State private var neustart = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Fokus?
@@ -14,16 +28,29 @@ struct LeseprobeView: View {
     private enum Fokus: Hashable { case titel, tipp, antwort }
     private let farbe = Color.indigo
 
-    init() {}
-
     var body: some View {
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    if let karte = heft.aufgabe {
-                        seite(karte)
-                    } else {
-                        ende
+                    switch zustand {
+                    case .laden:
+                        ProgressView("Lesekarte laden …")
+                    case .bereit:
+                        if let karte = heft.aufgabe {
+                            seite(karte)
+                            Divider()
+                            neustartKnopf
+                        } else {
+                            ende
+                        }
+                    case .beschädigt, .fehler:
+                        Label("Lesekarte nicht verfügbar", systemImage: "exclamationmark.triangle")
+                            .font(.title2.bold())
+                        Text(zustand == .beschädigt
+                             ? "Die gespeicherte Runde passt nicht. Sie bleibt erhalten, bis du sie löschst."
+                             : "Der letzte Schritt ist nicht bestätigt. Lade die gespeicherte Runde erneut.")
+                        Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
+                        if zustand == .beschädigt { neustartKnopf }
                     }
                 }
                 .fontDesign(.rounded)
@@ -48,6 +75,7 @@ struct LeseprobeView: View {
         .navigationTitle("Laute und Lesen")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+            laden()
             let stimmen = AVSpeechSynthesisVoice.speechVoices().filter {
                 $0.quality == .default && $0.voiceTraits.isEmpty
             }
@@ -89,7 +117,7 @@ struct LeseprobeView: View {
                 }
                 if !karte.anlaut && heft.abgabe == nil {
                     Button {
-                        if let text = heft.lesetextAnfordern() { sprich(text) }
+                        if ändern({ _ = $0.lesetextAnfordern() }) { sprich(karte.text) }
                     } label: {
                         Label("Text vorlesen lassen", systemImage: "text.bubble")
                             .frame(minHeight: 44)
@@ -107,7 +135,7 @@ struct LeseprobeView: View {
         ForEach(Array(karte.wörter.enumerated()), id: \.offset) { index, wort in
             let gewählt = heft.auswahl == wort
             Button {
-                heft.wähle(wort)
+                ändern { $0.wähle(wort) }
             } label: {
                 HStack {
                     Image(systemName: gewählt ? "checkmark.circle.fill" : "circle")
@@ -137,6 +165,7 @@ struct LeseprobeView: View {
             let passt = antwort.passt == .yes
             Label(antwort.rückmeldung, systemImage: passt ? "checkmark.seal" : "magnifyingglass")
                 .font(.title3.bold())
+                .accessibilityIdentifier("leseprobe-antwort")
                 .id(Fokus.antwort)
                 .accessibilityFocused($fokus, equals: .antwort)
             if stimme != nil {
@@ -147,7 +176,7 @@ struct LeseprobeView: View {
             if !passt {
                 Button {
                     stoppeTon()
-                    heft.erneut()
+                    guard ändern({ $0.erneut() }) else { return }
                     fokus = .titel
                 } label: {
                     Label("Noch einmal versuchen", systemImage: "arrow.counterclockwise")
@@ -158,18 +187,20 @@ struct LeseprobeView: View {
         } else {
             if heft.hilfen.contains(.tipp) {
                 Label(karte.tipp, systemImage: "lightbulb")
+                    .accessibilityIdentifier("leseprobe-tipptext")
                     .accessibilityFocused($fokus, equals: .tipp)
             }
             Button {
-                heft.zeigeTipp()
+                guard ändern({ $0.zeigeTipp() }) else { return }
                 sprich(karte.tipp)
                 fokus = .tipp
             } label: {
                 Label("Tipp", systemImage: "lightbulb").frame(minHeight: 44)
             }
+            .accessibilityIdentifier("leseprobe-tipp")
             Button {
                 stoppeTon()
-                heft.prüfe()
+                guard ändern({ $0.prüfe() }) else { return }
                 fokus = .antwort
             } label: {
                 Label("Prüfen", systemImage: "checkmark")
@@ -177,12 +208,13 @@ struct LeseprobeView: View {
                     .frame(maxWidth: .infinity, minHeight: 50)
             }
             .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("leseprobe-pruefen")
             .keyboardShortcut(.defaultAction)
             .disabled(!heft.darfPrüfen)
         }
         Button {
             stoppeTon()
-            heft.weiter()
+            ändern { $0.weiter() }
         } label: {
             Label(heft.abgabe == nil ? "Überspringen" : (nummer == karten.count ? "Fertig" : "Weiter"),
                   systemImage: "arrow.right.circle")
@@ -190,6 +222,7 @@ struct LeseprobeView: View {
                 .frame(maxWidth: .infinity, minHeight: 48)
         }
         .buttonStyle(.bordered)
+        .accessibilityIdentifier("leseprobe-weiter")
     }
 
     private var ende: some View {
@@ -201,18 +234,73 @@ struct LeseprobeView: View {
             Text("Die Runde ist zu Ende.")
                 .font(.title.bold())
                 .accessibilityFocused($fokus, equals: .titel)
-            Button {
-                heft = Leseprobe()
-            } label: {
-                Label("Noch eine Runde", systemImage: "arrow.counterclockwise").frame(minHeight: 44)
-            }
-            .buttonStyle(.borderedProminent)
+            neustartKnopf
             Button { dismiss() } label: {
                 Label("Zurück", systemImage: "chevron.left").frame(minHeight: 44)
             }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)
+    }
+
+    private var neustartKnopf: some View {
+        Button {
+            stoppeTon()
+            neustart = true
+        } label: {
+            Label("Runde löschen und neu starten", systemImage: "arrow.counterclockwise")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("leseprobe-neu")
+        .confirmationDialog("Diese Leserunde mit allen Antworten löschen?",
+                            isPresented: $neustart, titleVisibility: .visible) {
+            Button("Löschen", role: .destructive) {
+                do {
+                    try speicher().löschen(zustand == .beschädigt ? nil : heft)
+                    heft = Leseprobe()
+                    zustand = .bereit
+                    fokus = .titel
+                } catch {
+                    zustand = .fehler
+                }
+            }
+            Button("Behalten", role: .cancel) {}
+        }
+    }
+
+    private func speicher() throws -> Lesespeicher {
+        let basis = try NotebookStore.applicationURL().deletingLastPathComponent()
+        return try Lesespeicher(basis: basis, profileID: profileID) {
+            Data(SHA256.hash(data: $0)).base64EncodedString()
+        }
+    }
+
+    private func laden() {
+        do {
+            heft = try speicher().laden()
+            zustand = .bereit
+        } catch Lesespeicher.Fehler.beschädigt {
+            zustand = .beschädigt
+        } catch {
+            zustand = .fehler
+        }
+    }
+
+    /// Vorlesen und Rückmeldung erst nach dem lokalen Speichern auslösen.
+    @discardableResult
+    private func ändern(_ aktion: (inout Leseprobe) -> Void) -> Bool {
+        guard zustand == .bereit else { return false }
+        var neu = heft
+        aktion(&neu)
+        do {
+            try speicher().speichern(neu, nach: heft)
+            heft = neu
+            return true
+        } catch {
+            stoppeTon()
+            zustand = .fehler
+            return false
+        }
     }
 
     private func sprich(_ text: String) {

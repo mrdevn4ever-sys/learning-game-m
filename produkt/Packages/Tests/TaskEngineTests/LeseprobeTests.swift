@@ -1,4 +1,5 @@
 import CoreDomain
+import Foundation
 import TaskEngine
 import Testing
 
@@ -92,5 +93,99 @@ struct LeseprobeTests {
             #expect(heft.passt == .yes)
             heft.weiter()
         }
+    }
+}
+
+extension LeseprobeTests {
+    // Deterministischer Ersatz für den SHA-256-Adapter der iPad-App.
+    @MainActor private func speicher(_ basis: URL, _ profil: String = "hase") throws -> Lesespeicher {
+        try Lesespeicher(basis: basis, profileID: profil) { $0.base64EncodedString() }
+    }
+
+    @MainActor @Test func jedeEingabeÜberstehtErneutesÖffnen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let store = try speicher(basis)
+        var heft = try store.laden()
+        @MainActor func schritt(_ aktion: (inout Leseprobe) -> Void) throws {
+            let vorher = heft
+            aktion(&heft)
+            try store.speichern(heft, nach: vorher)
+            #expect(try speicher(basis).laden() == heft)
+        }
+        try schritt { $0.wähle("Haus") }
+        try schritt { $0.prüfe() }
+        try schritt { $0.erneut() }
+        try schritt { $0.zeigeTipp() }
+        try schritt { $0.wähle("Mond") }
+        try schritt { $0.prüfe() }
+        try schritt { $0.weiter() }
+        #expect(try store.laden().aufgabe == .schiff)
+        try schritt { $0.weiter() }
+        try schritt { _ = $0.lesetextAnfordern() }
+        try schritt { $0.wähle("Vera") }
+        try schritt { $0.prüfe() }
+        try schritt { $0.weiter() }
+        try schritt { $0.weiter() }
+        let ende = try store.laden()
+        #expect(ende.aufgabe == nil)
+        #expect(ende.abgaben.map(\.wort) == ["Haus", "Mond", "Vera"])
+        #expect(ende.abgaben.map(\.hilfen) == [[], [.rückmeldung, .tipp], [.vorlesenAngefordert]])
+        try store.löschen(ende)
+        #expect(try store.laden() == Leseprobe())
+    }
+
+    @MainActor @Test func fremdesProfilOderVeralteterStandWirdNichtÜberschrieben() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        for profil in ["", "..", "A", "../hase", "hase/vogel"] {
+            #expect(throws: Lesespeicher.Fehler.profil) { try speicher(basis, profil) }
+        }
+        let hase = try speicher(basis)
+        let vogel = try speicher(basis, "vogel")
+        var heft = Leseprobe()
+        heft.weiter()
+        try hase.speichern(heft, nach: Leseprobe())
+        #expect(throws: Lesespeicher.Fehler.geändert) { try hase.speichern(heft, nach: Leseprobe()) }
+        #expect(throws: Lesespeicher.Fehler.geändert) { try hase.löschen(nil) }
+        #expect(try vogel.laden() == Leseprobe())
+        let ordner = basis.appendingPathComponent("Leseprobe")
+        try FileManager.default.copyItem(at: ordner.appendingPathComponent("hase.json"),
+                                         to: ordner.appendingPathComponent("vogel.json"))
+        #expect(throws: Lesespeicher.Fehler.beschädigt) { try vogel.laden() }
+        try vogel.löschen(nil)
+        #expect(try hase.laden() == heft)
+        #expect(try vogel.laden() == Leseprobe())
+    }
+
+    @MainActor @Test func manipulierteSchritteWerdenAuchMitNeuerPrüfsummeAbgewiesen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let store = try speicher(basis)
+        var heft = Leseprobe()
+        heft.wähle("Haus")
+        heft.prüfe()
+        try store.speichern(heft, nach: Leseprobe())
+        let datei = basis.appendingPathComponent("Leseprobe/hase.json")
+        let original = try JSONDecoder().decode([String: Data].self, from: Data(contentsOf: datei))
+        let text = String(decoding: try #require(original["inhalt"]), as: UTF8.self)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        var proben = [Data("kaputt".utf8), try encoder.encode(["inhalt": original["inhalt"], "prüfsumme": Data()])]
+        for (alt, neu) in [("Haus", "Vera"), ("maus", "schiff"), ("prüfen", "erneut"),
+                           ("wortwahl-v1", "wortwahl-v2")] {
+            let anders = text.replacingOccurrences(of: alt, with: neu)
+            #expect(anders != text)
+            let inhalt = Data(anders.utf8)
+            proben.append(try encoder.encode(["inhalt": inhalt, "prüfsumme": inhalt]))
+        }
+        for bytes in proben {
+            try bytes.write(to: datei)
+            #expect(throws: Lesespeicher.Fehler.beschädigt) { try store.laden() }
+            #expect(throws: Lesespeicher.Fehler.geändert) { try store.speichern(heft, nach: Leseprobe()) }
+            #expect(try Data(contentsOf: datei) == bytes)
+        }
+        try store.löschen(nil)
+        #expect(try store.laden() == Leseprobe())
     }
 }
