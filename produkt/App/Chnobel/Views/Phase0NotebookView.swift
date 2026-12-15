@@ -180,10 +180,34 @@ struct Phase0NotebookView:View {
                     } else { session.newAttempt() }
                 }
                 .accessibilityIdentifier("phase0-new")
-                .confirmationDialog("Deine offene Seite durch einen neuen Versuch ersetzen?", isPresented: $confirmRestart, titleVisibility: .visible) {
-                    Button("Neu beginnen", role: .destructive) { session.newAttempt() }
-                        .accessibilityIdentifier("phase0-confirm-new")
-                    Button("Weiterarbeiten", role: .cancel) {}
+                .sheet(isPresented: $confirmRestart) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 22) {
+                            Label("Neu beginnen?", systemImage: "book.closed")
+                                .font(.title.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            Text("Bei einem neuen Versuch verschwinden deine Zahl und die gelegten Plättchen von dieser Seite.")
+                                .font(.title3)
+                            Button("Weiterarbeiten", role: .cancel) {
+                                confirmRestart = false
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .keyboardShortcut(.cancelAction)
+                            .accessibilityIdentifier("phase0-keep-page")
+                            Button("Neu beginnen", role: .destructive) {
+                                confirmRestart = false
+                                session.newAttempt()
+                            }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("phase0-confirm-new")
+                        }
+                        .controlSize(.large)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(28)
+                    }
+                    .fontDesign(.rounded)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
                 }
                 #if DEBUG
                 if testControls {
