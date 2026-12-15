@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 355155cf30b0d229b6e94f9ceddc2e5704ea48ad
+          ref: 7fd31fc26270aac59a258328b7726286b1745cca
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,7 +22,7 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 355155cf30b0d229b6e94f9ceddc2e5704ea48ad
+          test "$(git rev-parse HEAD)" = 7fd31fc26270aac59a258328b7726286b1745cca
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 355155cf30b0d229b6e94f9ceddc2e5704ea48ad
+          test "$(git rev-parse HEAD)" = 7fd31fc26270aac59a258328b7726286b1745cca
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
