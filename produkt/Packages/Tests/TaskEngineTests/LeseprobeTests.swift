@@ -35,7 +35,7 @@ struct LeseprobeTests {
         #expect(heft.abgaben.count == 4)
     }
 
-    @Test func änderungAbwahlUndLeereAbgabeBleibenOffen() {
+    @Test func aenderungAbwahlUndLeereAbgabeBleibenOffen() {
         var heft = Leseprobe()
         heft.wähle("Haus")
         heft.wähle("Mond")
@@ -51,7 +51,7 @@ struct LeseprobeTests {
         #expect(heft.abgaben.isEmpty)
     }
 
-    @Test func rückmeldungBleibtBeimNeuenAnlaufAlsHilfeErhalten() {
+    @Test func rueckmeldungBleibtBeimNeuenAnlaufAlsHilfeErhalten() {
         var heft = Leseprobe()
         heft.wähle("Haus")
         heft.prüfe()
@@ -102,7 +102,7 @@ extension LeseprobeTests {
         try Lesespeicher(basis: basis, profileID: profil) { $0.base64EncodedString() }
     }
 
-    @MainActor @Test func jedeEingabeÜberstehtErneutesÖffnen() throws {
+    @MainActor @Test func jedeEingabeUeberstehtErneutesOeffnen() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }
         let store = try speicher(basis)
@@ -135,7 +135,7 @@ extension LeseprobeTests {
         #expect(try store.laden() == Leseprobe())
     }
 
-    @MainActor @Test func fremdesProfilOderVeralteterStandWirdNichtÜberschrieben() throws {
+    @MainActor @Test func fremdesProfilOderVeralteterStandWirdNichtUeberschrieben() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }
         for profil in ["", "..", "A", "../hase", "hase/vogel"] {
@@ -158,7 +158,7 @@ extension LeseprobeTests {
         #expect(try vogel.laden() == Leseprobe())
     }
 
-    @MainActor @Test func manipulierteSchritteWerdenAuchMitNeuerPrüfsummeAbgewiesen() throws {
+    @MainActor @Test func manipulierteSchritteWerdenAuchMitNeuerPruefsummeAbgewiesen() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }
         let store = try speicher(basis)
