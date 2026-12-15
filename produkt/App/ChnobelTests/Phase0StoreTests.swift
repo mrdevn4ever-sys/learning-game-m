@@ -100,6 +100,19 @@ struct Phase0StoreTests {
         restored.newAttempt()
         #expect(!restored.requiresNewContext)
         #expect(restored.events.contains { $0["type"].text == "condition.observed" && $0["payload"]["kind"].text == "interruption" })
+
+        // Auch ohne erneutes Laden muss ein fehlgeschlagener Neustart gesperrt bleiben.
+        let confirmed=restored.snapshot
+        let stream=try #require(restored.events.first?["streamId"])
+        vault.failPublish=true
+        restored.digit(3)
+        restored.newAttempt()
+        #expect(restored.snapshot == confirmed && !restored.canEdit)
+        vault.failPublish=false
+        restored.newAttempt()
+        #expect(restored.canEdit && restored.draft.isEmpty)
+        #expect(restored.events.first?["streamId"] != stream)
+        #expect(restored.events.contains { $0["type"].text == "condition.observed" && $0["payload"]["kind"].text == "interruption" })
     }
     @Test func snapshotWithoutProtectedCheckpointNeverBecomesEmptyNotebook() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
