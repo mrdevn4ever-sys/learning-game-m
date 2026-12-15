@@ -37,8 +37,7 @@ struct Phase0RootView: View {
                 directory.appendPathComponent(profile.rawValue, isDirectory: true)
             }
             let url = directory.appendingPathComponent("phase0.store")
-            let vault=Phase0KeychainCheckpoint(account:url.path)
-            let store=try Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault)
+            let store = try Phase0ArchiveStore.open(url: url, candidate: Phase0Session.candidate, profile: profile.rawValue)
             session=try Phase0Session(store:store); failed=false
         } catch { failed=true }
     }
@@ -47,6 +46,7 @@ struct Phase0RootView: View {
 @MainActor
 struct Phase0NotebookView:View {
     @Bindable var session:Phase0Session
+    @State private var confirmRestart = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
     private var row: AnyLayout {
@@ -57,6 +57,11 @@ struct Phase0NotebookView:View {
     private var lastAnswer: Int? {
         guard session.report.facts["answer.activity"].text == "wahr" else { return nil }
         return session.events.last { $0["type"].text == "answer.committed" }?["payload"]["value"].integer
+    }
+    private func canPlace(in zone: String) -> Bool {
+        let positions = session.positions
+        guard session.canEdit, let id = session.selected.first, let start = positions[id], start != zone else { return false }
+        return session.selected.allSatisfy { positions[$0] == start }
     }
     private var testControls:Bool {
         #if DEBUG
@@ -97,7 +102,7 @@ struct Phase0NotebookView:View {
                                 }
                             }
                             Button("Hier ablegen") { session.place(zone) }
-                                .accessibilityIdentifier("phase0-place-" + zone).disabled(!session.canEdit)
+                                .accessibilityIdentifier("phase0-place-" + zone).disabled(!canPlace(in: zone))
                         }
                         .padding(12).frame(maxWidth: .infinity)
                         .background(.background, in: RoundedRectangle(cornerRadius: 22))
@@ -105,8 +110,8 @@ struct Phase0NotebookView:View {
                 }
                 row {
                     Button("Hinweis") { session.help() }.accessibilityIdentifier("phase0-help")
-                    Button("App zeigt vor") { session.demo() }.accessibilityIdentifier("phase0-demo")
-                    Button("Rückgängig") { session.undo() }.accessibilityIdentifier("phase0-undo")
+                    Button("App zeigt vor") { session.demo() }.disabled(!session.canDemonstrate).accessibilityIdentifier("phase0-demo")
+                    Button("Rückgängig") { session.undo() }.disabled(session.activeMoves.isEmpty).accessibilityIdentifier("phase0-undo")
                 }.buttonStyle(.bordered).disabled(!session.canEdit)
                 if let text=session.visibleHelp { Text(text).accessibilityIdentifier("phase0-help-text").accessibilityLabel(text) }
                 #if DEBUG
@@ -131,7 +136,7 @@ struct Phase0NotebookView:View {
                 row {
                     Button("Eingabe leeren") { session.clear() }.accessibilityIdentifier("phase0-clear")
                     Button("Zahl übernehmen") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
-                    Button("Versuch abgeben") { session.finish() }.disabled(!session.draft.isEmpty).accessibilityIdentifier("phase0-finish")
+                    Button("Versuch abgeben") { session.finish() }.disabled(!session.draft.isEmpty || session.events.count == 1).accessibilityIdentifier("phase0-finish")
                     Button("Abbrechen") { session.finish(aborted:true) }.accessibilityIdentifier("phase0-abort")
                 }.buttonStyle(.borderedProminent).disabled(!session.canEdit)
                 if session.canEdit && !session.draft.isEmpty {
@@ -153,7 +158,17 @@ struct Phase0NotebookView:View {
                 }
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background(.background, in: RoundedRectangle(cornerRadius: 22))
-                Button("Neuer Versuch") { session.newAttempt() }.accessibilityIdentifier("phase0-new")
+                Button("Neuer Versuch") {
+                    if session.canEdit && (!session.draft.isEmpty || session.events.count > 1) {
+                        confirmRestart = true
+                    } else { session.newAttempt() }
+                }
+                .accessibilityIdentifier("phase0-new")
+                .confirmationDialog("Deine offene Seite durch einen neuen Versuch ersetzen?", isPresented: $confirmRestart, titleVisibility: .visible) {
+                    Button("Neu beginnen", role: .destructive) { session.newAttempt() }
+                        .accessibilityIdentifier("phase0-confirm-new")
+                    Button("Weiterarbeiten", role: .cancel) {}
+                }
                 #if DEBUG
                 if testControls {
                     Text("Expliziter synthetischer Testadapter; keine echte Erkennung.")

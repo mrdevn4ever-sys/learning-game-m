@@ -21,13 +21,14 @@ enum Reiseprofil: String, CaseIterable, Codable {
 }
 
 private enum Station: String, CaseIterable, Codable {
-    case rechnen, lesen, zeigen
+    case rechnen, lesen, zeigen, schreiben
 
     var title: String {
         switch self {
         case .rechnen: "8 + 7"
         case .lesen: "Laute und Lesen"
         case .zeigen: "Berggruss"
+        case .schreiben: "Schreibblatt"
         }
     }
 
@@ -35,6 +36,7 @@ private enum Station: String, CaseIterable, Codable {
         switch self {
         case .rechnen: "Lege die Plättchen auf deine Art."
         case .lesen: "Entdecke Laute und Wörter."
+        case .schreiben: "Schreibe mit dem Finger oder Stift."
         case .zeigen: "Erfinde einen Gruss mit deinen Händen."
         }
     }
@@ -44,6 +46,7 @@ private enum Station: String, CaseIterable, Codable {
         case .rechnen: "circle.grid.3x3.fill"
         case .lesen: "book.fill"
         case .zeigen: "hand.wave.fill"
+        case .schreiben: "pencil.tip"
         }
     }
 
@@ -51,6 +54,7 @@ private enum Station: String, CaseIterable, Codable {
         switch self {
         case .rechnen: Color(red: 0.99, green: 0.82, blue: 0.42)
         case .lesen: Color(red: 0.57, green: 0.84, blue: 0.74)
+        case .schreiben: Color(red: 0.78, green: 0.76, blue: 0.98)
         case .zeigen: Color(red: 1, green: 0.71, blue: 0.59)
         }
     }
@@ -87,6 +91,7 @@ struct ReiseheftView: View {
     @State private var path: [Station] = []
     @State private var profiles = false
     @State private var loaded = false
+    @State private var profileChosen = false
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -103,14 +108,14 @@ struct ReiseheftView: View {
                     if let warning {
                         Label(warning, systemImage: "exclamationmark.circle")
                     }
-                    panorama
+                    panorama.disabled(!profileChosen)
                     Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 310 : 225), spacing: 18)],
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
                               alignment: .leading, spacing: 18) {
                         ForEach(Station.allCases, id: \.self) { station in
                             page(station)
                         }
-                    }
+                    }.disabled(!profileChosen)
                 }
                 .frame(maxWidth: 1120)
                 .padding(compact ? 18 : 34)
@@ -124,7 +129,8 @@ struct ReiseheftView: View {
                 Group {
                     switch station {
                     case .rechnen: Phase0RootView(profile: profile)
-                    case .lesen: LeseprobeView()
+                    case .lesen: LeseprobeView(profileID: profile.rawValue)
+                    case .schreiben: SchreibblattView()
                     case .zeigen: PraxisprobeView(profileID: profile.rawValue)
                     }
                 }
@@ -134,12 +140,14 @@ struct ReiseheftView: View {
                 .toolbar(.visible, for: .navigationBar)
             }
             .task {
-                guard !loaded else { return }
+                guard !profileChosen else { return }
                 do {
                     bookmark = try Lesezeichen.load()
                     loaded = true
+                    profileChosen = true
                 } catch {
-                    warning = "Dein Lesezeichen konnte nicht geladen werden. Es bleibt unverändert."
+                    warning = "Dein Lesezeichen konnte nicht geladen werden. Wähle dein Bildprofil. Das Lesezeichen bleibt unverändert."
+                    profiles = true
                 }
             }
         }
@@ -152,14 +160,14 @@ struct ReiseheftView: View {
             Spacer()
             Button { profiles = true } label: {
                 HStack {
-                    Text(profile.icon).font(.title)
-                    if !compact { Text(profile.name).font(.headline) }
+                    Text(profileChosen ? profile.icon : "👤").font(.title)
+                    if !compact { Text(profileChosen ? profile.name : "Profil wählen").font(.headline) }
                     Image(systemName: "chevron.down").font(.footnote.bold())
                 }
                 .padding(.horizontal, 15).frame(minHeight: 54)
                 .background(.white, in: Capsule())
             }
-            .accessibilityLabel("Bildprofil wechseln, gerade aktiv ist \(profile.name)")
+            .accessibilityLabel(profileChosen ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
             .accessibilityIdentifier("profil-wechseln")
             .popover(isPresented: $profiles) {
                 VStack(alignment: .leading) {
@@ -167,6 +175,7 @@ struct ReiseheftView: View {
                     ForEach(Reiseprofil.allCases, id: \.self) { item in
                         Button {
                             bookmark.profil = item
+                            profileChosen = true
                             persist()
                             profiles = false
                         } label: {
@@ -174,7 +183,7 @@ struct ReiseheftView: View {
                                 Text(item.icon).font(.title)
                                 Text(item.name).font(.headline)
                                 Spacer()
-                                if profile == item { Image(systemName: "checkmark") }
+                                if profileChosen && profile == item { Image(systemName: "checkmark") }
                             }.frame(minHeight: 58).contentShape(Rectangle())
                         }
                         .accessibilityIdentifier("profil-" + item.rawValue)
@@ -245,6 +254,7 @@ struct ReiseheftView: View {
     }
 
     private func open(_ station: Station) {
+        guard profileChosen else { return }
         bookmark.seiten[profile] = station
         persist()
         path.append(station)

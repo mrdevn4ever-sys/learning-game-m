@@ -177,7 +177,7 @@ private struct Berggruss: View {
     }
 
     private func heft() throws -> Praxisheft {
-        try Praxisheft(basis: URL.applicationSupportDirectory.appendingPathComponent("Chnobel"),
+        try Praxisheft(basis: NotebookStore.applicationURL().deletingLastPathComponent(),
                        profileID: profileID)
     }
 

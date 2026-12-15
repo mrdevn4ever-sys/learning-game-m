@@ -76,6 +76,62 @@ struct Phase0StoreTests {
     @Test func phase0_restore_P0_B16() throws { try roundtrip("P0-B16") }
     @Test func phase0_restore_P0_B17() throws { try roundtrip("P0-B17") }
 
+    @Test func protectedAnchorSurvivesFolderChangeAndRejectsOtherProfile() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let old = root.appendingPathComponent("old/phase0.store")
+        let moved = root.appendingPathComponent("new/phase0.store")
+        let candidate = Phase0Session.candidate
+        let legacy = MemoryPhase0Checkpoint()
+        let current = MemoryPhase0Checkpoint()
+        var key: String?
+        do {
+            let initial = try Phase0ArchiveStore(url: old, candidate: candidate, checkpoints: legacy)
+            let session = try Phase0Session(store: initial)
+            session.digit(8)
+            #expect(session.draft == "8")
+        }
+        do {
+            let migrated = try Phase0ArchiveStore.open(url: old, candidate: candidate, profile: "original") { name in
+                if name == old.path { return legacy }
+                key = name
+                return current
+            }
+            #expect(try migrated.load()?.snapshot.draft == "8")
+            #expect(current.data == legacy.data)
+        }
+        let stable = try #require(key)
+        try FileManager.default.moveItem(at: old.deletingLastPathComponent(), to: moved.deletingLastPathComponent())
+        let reopened = try Phase0ArchiveStore.open(url: moved, candidate: candidate, profile: "original") { name in
+            name == stable ? current : MemoryPhase0Checkpoint()
+        }
+        #expect(try reopened.load()?.snapshot.draft == "8")
+        let foreign = try Phase0ArchiveStore.open(url: moved, candidate: candidate, profile: "hase") { name in
+            name == stable ? current : MemoryPhase0Checkpoint()
+        }
+        #expect(throws: Phase0ArchiveError.self) { try foreign.load() }
+    }
+
+    @Test func missingOrCorruptAnchorNeverCreatesAnEmptyPage() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let url = root.appendingPathComponent("phase0.store")
+        let vault = MemoryPhase0Checkpoint()
+        let candidate = Phase0Session.candidate
+        let old = try Phase0ArchiveStore(url: url, candidate: candidate, checkpoints: vault)
+        _ = try Phase0Session(store: old)
+        let marker = root.appendingPathComponent("checkpoint-id")
+        #expect(throws: Phase0ArchiveError.self) {
+            try Phase0ArchiveStore.open(url: url, candidate: candidate, profile: "original") { _ in MemoryPhase0Checkpoint() }
+        }
+        #expect(!FileManager.default.fileExists(atPath: marker.path))
+        try Data("invalid".utf8).write(to: marker)
+        #expect(throws: Phase0ArchiveError.self) {
+            try Phase0ArchiveStore.open(url: url, candidate: candidate, profile: "original") { _ in vault }
+        }
+        #expect(try Data(contentsOf: marker) == Data("invalid".utf8))
+    }
+
     @Test func checkpointFailurePreservesPriorPageAndBlocksContinuation() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
         defer { try? FileManager.default.removeItem(at:root) }

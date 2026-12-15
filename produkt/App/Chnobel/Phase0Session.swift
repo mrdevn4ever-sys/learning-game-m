@@ -121,8 +121,12 @@ final class Phase0Session {
         change { next in Self.append(type:"support.presented",actor:"app",payload:.obj(["supportId":Self.uuid(),"kind":.string("teilschritt"),"target":.string("ten.step"),"effect":.string("hinweis"),"channel":.string("visuell"),"textKey":.string(key),"displayedText":.string(text)]),to:&next,signal:"ten.step") }
         if errorText == nil { visibleHelp=text }
     }
+    var canDemonstrate: Bool {
+        let board = positions
+        return canEdit && board.values.filter { $0 == "left" }.count == 8 && board.values.filter { $0 == "right" }.count == 7
+    }
     func demo() {
-        guard canEdit, positions.values.filter({ $0 == "left" }).count == 8, positions.values.filter({ $0 == "right" }).count == 7 else { return }
+        guard canDemonstrate else { return }
         let names=material.filter { positions[$0["itemId"].text] == "right" }.prefix(2).map { $0["itemId"].text }
         change { next in Self.append(type:"material.moved",actor:"app",payload:.obj(["moveId":Self.uuid(),"items":.strings(names),"fromZone":.string("right"),"toZone":.string("left"),"via":.string("app_demo")]),to:&next,signal:"ten.step") }
     }

@@ -14,6 +14,7 @@ final class ReiseheftUITests: XCTestCase {
         let button = app.buttons[id]
         XCTAssertTrue(button.waitForExistence(timeout: 10), id)
         for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+        for _ in 0..<4 where !button.isHittable { app.swipeDown() }
         XCTAssertTrue(button.isHittable, id)
         button.tap()
     }
@@ -22,10 +23,30 @@ final class ReiseheftUITests: XCTestCase {
         let app = start()
         tap("station-lesen", in: app)
         XCTAssertTrue(app.staticTexts["leseprobe-text"].waitForExistence(timeout: 8))
+        tap("leseprobe-wahl-1", in: app)
+        tap("leseprobe-pruefen", in: app)
+        tap("leseprobe-weiter", in: app)
+        tap("leseprobe-tipp", in: app)
+        XCTAssertTrue(app.staticTexts["leseprobe-tipptext"].waitForExistence(timeout: 6))
         app.terminate()
         app.launch()
         tap("weiterlernen", in: app)
         XCTAssertTrue(app.staticTexts["leseprobe-text"].waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts["leseprobe-text"].label, "Schiff")
+        XCTAssertTrue(app.staticTexts["leseprobe-tipptext"].exists)
+    }
+
+    @MainActor func testSchreibblattChoiceAndCorrection() {
+        let app = start()
+        tap("station-schreiben", in: app)
+        XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+        tap("blatt-ziffer-6", in: app)
+        tap("blatt-ziffer-5", in: app)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertTrue(app.staticTexts["blatt-bestaetigt"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["blatt-bestaetigt"].label.contains("5"))
+        tap("blatt-neu", in: app)
+        XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
     }
 
     @MainActor func testIndependentProfileDrafts() {

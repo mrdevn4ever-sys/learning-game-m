@@ -68,6 +68,49 @@ final class Phase0ArchiveStore {
         container=try ModelContainer(for:schema,configurations:[configuration])
         context=ModelContext(container); context.autosaveEnabled=false
     }
+    /// Der Containerpfad kann sich bei einem App-Update ändern. Der zufällige
+    /// Bezeichner enthält keine Lerndaten und ist nur ein Schlüsselbund-Verweis.
+    static func open(
+        url: URL, candidate: Phase0JSON, profile: String,
+        checkpoint: @MainActor (String) -> any Phase0CheckpointStorage = { Phase0KeychainCheckpoint(account: $0) }
+    ) throws -> Phase0ArchiveStore {
+        let folder = url.deletingLastPathComponent()
+        let marker = folder.appendingPathComponent("checkpoint-id")
+        let existing = FileManager.default.fileExists(atPath: marker.path)
+        let identifier: String
+        if existing {
+            identifier = try String(contentsOf: marker, encoding: .utf8)
+            guard let uuid = UUID(uuidString: identifier), identifier == uuid.uuidString else {
+                throw Phase0ArchiveError.ambiguous
+            }
+        } else {
+            identifier = UUID().uuidString
+        }
+
+        let vault = checkpoint("heft.v1." + profile + "." + identifier)
+        if !existing {
+            // Ein früherer Pfadanker darf nur nach vollständigem Replay und
+            // erneuter Prüfung derselben geschützten Rohbytes übernommen werden.
+            let previous = checkpoint(url.path)
+            let prior = try previous.read()
+            if let prior {
+                let oldStore = try Phase0ArchiveStore(url: url, candidate: candidate, checkpoints: previous)
+                guard try oldStore.load() != nil, try previous.read() == prior else {
+                    throw Phase0ArchiveError.foreignCheckpoint
+                }
+                try vault.publish(prior)
+                guard try vault.read() == prior else { throw Phase0ArchiveError.checkpointUnavailable }
+            }
+        }
+        let store = try Phase0ArchiveStore(url: url, candidate: candidate, checkpoints: vault)
+        if !existing {
+            // Ohne Anker muss die Datenbank nachweislich leer sein.
+            _ = try store.load()
+            try Data(identifier.utf8).write(to: marker, options: [.withoutOverwriting, .completeFileProtection])
+        }
+        return store
+    }
+
     struct Loaded {
         let snapshot:Phase0Snapshot
         let revision:Int
