@@ -19,6 +19,58 @@ final class ReiseheftUITests: XCTestCase {
         button.tap()
     }
 
+    @MainActor func testLuzernRouteBelongsToProfileAfterRestart() {
+        let app = start()
+        let train = app.buttons["reiseweg-zug"]
+        let boat = app.buttons["reiseweg-schiff"]
+        let prompt = app.staticTexts["reiseweg-impuls"]
+        XCTAssertTrue(train.waitForExistence(timeout: 8))
+        XCTAssertFalse(train.isSelected)
+        XCTAssertFalse(boat.isSelected)
+        tap("reiseweg-zug", in: app)
+        XCTAssertTrue(train.isSelected)
+        XCTAssertTrue(prompt.label.contains("Brücke"))
+
+        tap("profil-wechseln", in: app)
+        tap("profil-hase", in: app)
+        XCTAssertFalse(train.isSelected)
+        XCTAssertFalse(boat.isSelected)
+        tap("reiseweg-schiff", in: app)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(boat.waitForExistence(timeout: 10))
+        XCTAssertTrue(boat.isSelected)
+        XCTAssertFalse(train.isSelected)
+        XCTAssertTrue(prompt.label.contains("Wellen"))
+
+        tap("profil-wechseln", in: app)
+        tap("profil-original", in: app)
+        XCTAssertTrue(train.isSelected)
+        XCTAssertFalse(boat.isSelected)
+        XCTAssertTrue(prompt.label.contains("Brücke"))
+    }
+
+    @MainActor func testSwitchingLuzernRouteKeepsReadingHelpAndPage() {
+        let app = start()
+        tap("reiseweg-schiff", in: app)
+        tap("station-lesen", in: app)
+        let card = app.staticTexts["leseprobe-text"]
+        XCTAssertTrue(card.waitForExistence(timeout: 8))
+        let word = card.label
+        tap("leseprobe-tipp", in: app)
+        let tip = app.staticTexts["leseprobe-tipptext"]
+        XCTAssertTrue(tip.waitForExistence(timeout: 8))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["reiseweg-schiff"].isSelected)
+        tap("reiseweg-zug", in: app)
+        XCTAssertTrue(app.buttons["reiseweg-zug"].isSelected)
+        XCTAssertFalse(app.buttons["reiseweg-schiff"].isSelected)
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(card.waitForExistence(timeout: 8))
+        XCTAssertEqual(card.label, word)
+        XCTAssertTrue(tip.waitForExistence(timeout: 8))
+    }
+
     @MainActor func testReadingBookmarkRestoresOwnPage() {
         let app = start()
         tap("station-lesen", in: app)

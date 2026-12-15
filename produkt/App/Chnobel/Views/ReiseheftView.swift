@@ -20,6 +20,19 @@ enum Reiseprofil: String, CaseIterable, Codable {
     }
 }
 
+enum Reiseweg: String, CaseIterable, Codable, Sendable {
+    case zug, schiff
+
+    var title: String { self == .zug ? "Zug" : "Schiff" }
+    var symbol: String { self == .zug ? "tram.fill" : "ferry.fill" }
+    var prompt: String {
+        switch self {
+        case .zug: "Dein Zug rollt über die Brücke. Wie klingen seine Räder?"
+        case .schiff: "Dein Schiff zieht Wellen. Wie schaukelt es auf dem See?"
+        }
+    }
+}
+
 private enum Station: String, CaseIterable, Codable {
     case rechnen, lesen, zeigen, schreiben
 
@@ -63,6 +76,16 @@ private enum Station: String, CaseIterable, Codable {
 private struct Lesezeichen: Codable {
     var profil: Reiseprofil = .fuchs
     var seiten: [Reiseprofil: Station] = [:]
+    // Frühere Lesezeichen enthalten nur Profil und Seite.
+    private var wege: [Reiseprofil: Reiseweg]?
+
+    var weg: Reiseweg? {
+        get { wege?[profil] }
+        set {
+            if wege == nil { wege = [:] }
+            wege?[profil] = newValue
+        }
+    }
 
     @MainActor private static func file() throws -> URL {
         let directory = try NotebookStore.applicationURL().deletingLastPathComponent()
@@ -196,13 +219,47 @@ struct ReiseheftView: View {
         .buttonStyle(.plain)
     }
 
+    private var routeButtons: some View {
+        ForEach(Reiseweg.allCases, id: \.self) { weg in
+            let selected = bookmark.weg == weg
+            Button {
+                bookmark.weg = weg
+                persist()
+            } label: {
+                HStack(spacing: 7) {
+                    Image(systemName: weg.symbol)
+                    Text(weg.title)
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                }
+                .font(.headline)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .frame(minHeight: 48)
+                .background(selected ? Station.rechnen.color : Color.white, in: Capsule())
+                .overlay(Capsule().strokeBorder(ink.opacity(selected ? 1 : 0.3), lineWidth: 2))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Mit dem " + weg.title + " nach Luzern")
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityIdentifier("reiseweg-" + weg.rawValue)
+        }
+    }
+
     private var panorama: some View {
         VStack(spacing: 0) {
-            if compact { LuzernPanorama().aspectRatio(2.65, contentMode: .fit) }
+            if compact { LuzernPanorama(weg: bookmark.weg).aspectRatio(2.65, contentMode: .fit) }
             VStack(alignment: .leading, spacing: 16) {
-                Text("Mein Reiseheft").font(.headline)
                 Text("Auf nach Luzern!").font(.system(.largeTitle, design: .rounded, weight: .heavy))
                     .accessibilityAddTraits(.isHeader)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { routeButtons }
+                        .fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 10) { routeButtons }
+                }
+                Text(bookmark.weg?.prompt ?? "Wie möchtest du reisen? Du kannst jederzeit wechseln.")
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("reiseweg-impuls")
                 let last = bookmark.seiten[profile]
                 Button { open(last ?? .rechnen) } label: {
                     Label(last.map { "Weiterlernen · " + $0.title } ?? "Mit Rechnen starten",
@@ -218,7 +275,7 @@ struct ReiseheftView: View {
             .frame(maxWidth: .infinity, minHeight: compact ? 0 : 315, alignment: .leading)
             .background {
                 if !compact {
-                    LuzernPanorama()
+                    LuzernPanorama(weg: bookmark.weg)
                     LinearGradient(stops: [
                         .init(color: paper, location: 0), .init(color: paper, location: 0.32),
                         .init(color: .clear, location: 0.57)

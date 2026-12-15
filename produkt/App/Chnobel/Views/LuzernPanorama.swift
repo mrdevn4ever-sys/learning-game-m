@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Eigene Illustration. Sie vermittelt keine Hinweise zu einer Aufgabe.
 struct LuzernPanorama: View {
+    let weg: Reiseweg?
+
     var body: some View {
         Canvas { context, size in
             context.scaleBy(x: size.width / 1000, y: size.height / 380)
@@ -50,18 +52,42 @@ struct LuzernPanorama: View {
                 paint(Color(red: 0.74, green: 0.27, blue: 0.20), [
                     .init(x: x-4, y: y),.init(x: x+15, y: y-20),.init(x: x+34, y: y)])
             }
-            // Viadukt mit rotem Zug.
-            for i in 0..<6 {
-                let x = 360 + i*85
-                box(CGRect(x: x, y: 320, width: 24, height: 60), pine)
-            }
-            box(CGRect(x: 305, y: 311, width: 565, height: 16), pine)
-            for x in [478,560,642] {
-                box(CGRect(x: x, y: 274, width: 80, height: 37), Color(red: 0.87, green: 0.19, blue: 0.14), radius: 9)
-                for i in 0..<3 {
-                    box(CGRect(x: x+9+i*22, y: 281, width: 17, height: 14), snow, radius: 3)
+            let red = Color(red: 0.87, green: 0.19, blue: 0.14)
+            switch weg {
+            case .zug:
+                // Viadukt mit rotem Zug.
+                for i in 0..<6 {
+                    let x = 360 + i*85
+                    box(CGRect(x: x, y: 320, width: 24, height: 60), pine)
                 }
-                box(CGRect(x: x, y: 299, width: 80, height: 3), snow)
+                box(CGRect(x: 305, y: 311, width: 565, height: 16), pine)
+                for x in [549,631,713] {
+                    box(CGRect(x: x, y: 274, width: 80, height: 37), red, radius: 9)
+                    for i in 0..<3 {
+                        box(CGRect(x: x+9+i*22, y: 281, width: 17, height: 14), snow, radius: 3)
+                    }
+                    box(CGRect(x: x, y: 299, width: 80, height: 3), snow)
+                }
+            case .schiff:
+                // Wellen, Schiffsrumpf, zwei Decks und Wimpel.
+                for (x, y, width) in [(471,322,115),(520,335,84),(590,348,114),(651,330,95)] {
+                    box(CGRect(x: x, y: y, width: width, height: 5), snow, radius: 2)
+                }
+                paint(pine, [.init(x: 558, y: 292), .init(x: 802, y: 292),
+                             .init(x: 770, y: 323), .init(x: 582, y: 323)])
+                box(CGRect(x: 579, y: 265, width: 188, height: 28), snow, radius: 6)
+                box(CGRect(x: 615, y: 241, width: 106, height: 26), snow, radius: 6)
+                box(CGRect(x: 665, y: 197, width: 5, height: 45), pine)
+                paint(red, [.init(x: 667, y: 197), .init(x: 623, y: 209), .init(x: 667, y: 221)])
+                for i in 0..<8 {
+                    box(CGRect(x: 590 + i*22, y: 273, width: 13, height: 12), pine, radius: 3)
+                }
+                for i in 0..<4 {
+                    box(CGRect(x: 628 + i*22, y: 246, width: 14, height: 12), pine, radius: 3)
+                }
+                box(CGRect(x: 570, y: 291, width: 215, height: 7), red, radius: 3)
+            case nil:
+                break
             }
             paint(pine, [.init(x: 675,y: 380),.init(x: 845,y: 300),.init(x: 1000,y: 258),.init(x: 1000,y: 380)])
             for (x,y,h) in [(885,298,112),(948,302,168),(989,267,92),(827,326,76)] {
