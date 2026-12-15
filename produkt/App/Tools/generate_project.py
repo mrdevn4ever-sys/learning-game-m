@@ -46,6 +46,8 @@ def project() -> dict:
     info = add("info", "PBXFileReference", lastKnownFileType="text.plist.xml", path="Chnobel/Info.plist", sourceTree="SOURCE_ROOT")
     privacy = add("privacy", "PBXFileReference", lastKnownFileType="text.xml", path="Chnobel/PrivacyInfo.xcprivacy", sourceTree="SOURCE_ROOT")
     privacy_build = add("build:privacy", "PBXBuildFile", fileRef=privacy)
+    catalog = add("catalog", "PBXFileReference", lastKnownFileType="folder.assetcatalog", path="Chnobel/Assets.xcassets", sourceTree="SOURCE_ROOT")
+    catalog_build = add("build:catalog", "PBXBuildFile", fileRef=catalog)
     phase0_test_resources = []
     for name in ["cases", "manifest"]:
         relative = "ChnobelTests/Phase0Fixtures/" + name + ".json"
@@ -61,7 +63,7 @@ def project() -> dict:
 
     groups = []
     for target in target_files:
-        children = source_refs[target] + ([info, privacy] if target == "Chnobel" else [])
+        children = source_refs[target] + ([info, privacy, catalog] if target == "Chnobel" else [])
         groups.append(add("group:" + target, "PBXGroup", children=children, name=target, sourceTree="<group>"))
     products_group = add("products", "PBXGroup", children=list(products.values()), name="Products", sourceTree="<group>")
     main_group = add("main-group", "PBXGroup", children=groups + [products_group], sourceTree="<group>")
@@ -100,7 +102,7 @@ def project() -> dict:
             frameworks.append(add("framework:" + target + product, "PBXBuildFile", productRef=dependency))
         sources = add("sources:" + target, "PBXSourcesBuildPhase", buildActionMask="2147483647", files=source_builds[target], runOnlyForDeploymentPostprocessing="0")
         framework_phase = add("frameworks:" + target, "PBXFrameworksBuildPhase", buildActionMask="2147483647", files=frameworks, runOnlyForDeploymentPostprocessing="0")
-        resource_files = [privacy_build] if target == "Chnobel" else (phase0_test_resources if target == "ChnobelTests" else [])
+        resource_files = [privacy_build, catalog_build] if target == "Chnobel" else (phase0_test_resources if target == "ChnobelTests" else [])
         resources = add("resources:" + target, "PBXResourcesBuildPhase", buildActionMask="2147483647", files=resource_files, runOnlyForDeploymentPostprocessing="0")
         bundle_ids = {
             "Chnobel": "ch.chnobel.app",
@@ -113,7 +115,7 @@ def project() -> dict:
         }
         target_dependencies = []
         if target == "Chnobel":
-            settings.update({"GENERATE_INFOPLIST_FILE": "NO", "INFOPLIST_FILE": "Chnobel/Info.plist", "PRODUCT_MODULE_NAME": "Chnobel"})
+            settings.update({"ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon", "GENERATE_INFOPLIST_FILE": "NO", "INFOPLIST_FILE": "Chnobel/Info.plist", "PRODUCT_MODULE_NAME": "Chnobel"})
             product_type = "com.apple.product-type.application"
         else:
             settings.update({"GENERATE_INFOPLIST_FILE": "YES"})

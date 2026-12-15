@@ -62,6 +62,15 @@ def check_graph(graph):
     require(visited == {"RecognitionKit", "InputKit"}, "Erkennung erreicht fachlichen Kern")
 
 
+def check_icon(catalog):
+    icon = catalog / "AppIcon.appiconset"
+    data = json.loads((icon / "Contents.json").read_bytes())
+    require(data["images"] == [{"filename": "Chnobel.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}], "Unerwartetes Icon-Set")
+    raw = (icon / "Chnobel.png").read_bytes()
+    require(raw[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" and
+            raw[16:26] == b"\x00\x00\x04\x00" * 2 + b"\x08\x02", "Icon muss 1024 x 1024 RGB ohne Alphakanal sein")
+
+
 def check_project(model):
     objects = model["objects"]
     require(model["rootObject"] in objects, "Projektwurzel fehlt")
@@ -80,7 +89,11 @@ def check_project(model):
             for key, expected in {"SWIFT_VERSION": "6.0", "SWIFT_STRICT_CONCURRENCY": "complete", "TARGETED_DEVICE_FAMILY": "2", "IPHONEOS_DEPLOYMENT_TARGET": "18.0", "CODE_SIGNING_ALLOWED": "NO", "DEVELOPMENT_TEAM": ""}.items():
                 require(settings.get(key) == expected, "Build-Grenze verletzt: " + key)
         if item["isa"] == "PBXFileReference" and item["sourceTree"] == "SOURCE_ROOT":
-            require((APP / item["path"]).is_file(), "Xcode-Datei fehlt: " + item["path"])
+            if item["path"] == "Chnobel/Assets.xcassets":
+                require(item.get("lastKnownFileType") == "folder.assetcatalog", "Assetkatalog nicht eingebunden")
+                check_icon(APP / item["path"])
+            else:
+                require((APP / item["path"]).is_file(), "Xcode-Datei fehlt: " + item["path"])
     targets = [item for item in objects.values() if item["isa"] == "PBXNativeTarget"]
     require({target["name"] for target in targets} == {"Chnobel", "ChnobelTests", "ChnobelUITests"}, "Unvollstaendige Targets")
     for target in targets:
@@ -98,7 +111,9 @@ def check_project(model):
     require(linked == set(PRODUCTS), "Package-Produkte fehlen im App-Target")
     resources = next(objects[key] for key in app["buildPhases"] if objects[key]["isa"] == "PBXResourcesBuildPhase")
     resource_paths = {objects[objects[key]["fileRef"]]["path"] for key in resources["files"]}
-    require(resource_paths == {"Chnobel/PrivacyInfo.xcprivacy"}, "Privacy Manifest fehlt im Build")
+    require(resource_paths == {"Chnobel/PrivacyInfo.xcprivacy", "Chnobel/Assets.xcassets"} and len(resources["files"]) == 2, "Privacy Manifest oder App-Icon fehlt im Build")
+    configs = objects[app["buildConfigurationList"]]["buildConfigurations"]
+    require(all(objects[key]["buildSettings"].get("ASSETCATALOG_COMPILER_APPICON_NAME") == "AppIcon" for key in configs), "App-Icon nicht aktiviert")
     packages = [item for item in objects.values() if item["isa"] == "XCLocalSwiftPackageReference"]
     require(len(packages) == 1 and (APP / packages[0]["relativePath"]).resolve() == PACKAGES.resolve(), "Falscher lokaler Package-Pfad")
 

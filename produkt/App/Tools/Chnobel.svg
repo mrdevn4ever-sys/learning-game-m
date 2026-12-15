@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Chnobel · Der Lesefuchs</title>
+  <defs>
+    <linearGradient id="see" x2="0" y2="1">
+      <stop stop-color="#46cfbd"/><stop offset="1" stop-color="#04626d"/>
+    </linearGradient>
+    <linearGradient id="fell" x2="0" y2="1">
+      <stop stop-color="#ffb342"/><stop offset="1" stop-color="#f36023"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#see)" d="M0 0h1024v1024H0z"/>
+  <circle cx="512" cy="306" r="187" fill="#ffdf76"/>
+  <path fill="#137f80" d="M0 504L168 325 493 691 780 318 1024 549V1024H0Z"/>
+  <path fill="#09575d" d="M0 545L512 761 1024 545V1024H0Z"/>
+  <g id="ohr">
+    <path fill="#f57b28" d="M195 472Q119 322 153 156Q164 109 208 127Q356 180 404 307Z"/>
+    <path fill="#783122" d="M235 387Q186 292 200 193Q285 225 340 308Z"/>
+  </g>
+  <use href="#ohr" transform="translate(1024) scale(-1 1)"/>
+  <path fill="url(#fell)" d="M122 565Q173 522 190 426C224 286 369 228 512 228S800 286 834 426Q851 522 902 565Q807 761 512 781Q217 761 122 565Z"/>
+  <path fill="#fff5d9" d="M122 565Q354 467 512 648Q670 467 902 565Q831 757 512 805Q193 757 122 565Z"/>
+  <g fill="#17353a">
+    <g id="auge">
+      <ellipse cx="355" cy="464" rx="39" ry="54"/>
+      <circle cx="345" cy="444" r="12" fill="white"/>
+    </g>
+    <use href="#auge" x="314"/>
+    <path d="M452 591C452 554 572 554 572 591C572 615 530 648 512 648S452 615 452 591Z"/>
+  </g>
+  <path fill="#ffd25c" d="M117 656Q309 618 512 753Q715 618 907 656V875Q682 852 512 937Q342 852 117 875Z"/>
+  <path fill="#fffef6" d="M154 608Q362 602 512 726V885Q358 779 154 810Z"/>
+  <path fill="#ffefd3" d="M870 608Q662 602 512 726V885Q666 779 870 810Z"/>
+  <path fill="#f05a38" d="M724 627L789 614V759L756 733 724 769Z"/>
+</svg>
