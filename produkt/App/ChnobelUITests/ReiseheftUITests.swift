@@ -1,0 +1,58 @@
+import XCTest
+
+final class ReiseheftUITests: XCTestCase {
+    @MainActor private func start() -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        app.launch()
+        XCTAssertTrue(app.buttons["profil-wechseln"].waitForExistence(timeout: 20))
+        return app
+    }
+
+    @MainActor private func tap(_ id: String, in app: XCUIApplication) {
+        let button = app.buttons[id]
+        XCTAssertTrue(button.waitForExistence(timeout: 10), id)
+        for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+        XCTAssertTrue(button.isHittable, id)
+        button.tap()
+    }
+
+    @MainActor func testReadingBookmarkRestoresOwnPage() {
+        let app = start()
+        tap("station-lesen", in: app)
+        XCTAssertTrue(app.staticTexts["leseprobe-text"].waitForExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(app.staticTexts["leseprobe-text"].waitForExistence(timeout: 8))
+    }
+
+    @MainActor func testIndependentProfileDrafts() {
+        let app = start()
+        tap("station-rechnen", in: app)
+        tap("phase0-digit-1", in: app)
+        XCTAssertEqual(app.staticTexts["phase0-draft"].label, "Antwort: 1")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("profil-wechseln", in: app)
+        tap("profil-hase", in: app)
+        tap("station-rechnen", in: app)
+        XCTAssertTrue(app.staticTexts["phase0-draft"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["phase0-draft"].label, "Antwort: —")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("profil-wechseln", in: app)
+        tap("profil-original", in: app)
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(app.staticTexts["phase0-draft"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["phase0-draft"].label, "Antwort: 1")
+    }
+
+    @MainActor func testFinishBerggrussWithoutNote() {
+        let app = start()
+        tap("station-zeigen", in: app)
+        for id in ["hand", "faust", "hand", "check", "skip"] {
+            tap("praxis-" + id, in: app)
+        }
+        XCTAssertTrue(app.buttons["praxis-nochmals"].waitForExistence(timeout: 8))
+    }
+}

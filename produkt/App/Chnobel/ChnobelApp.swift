@@ -5,14 +5,18 @@ struct ChnobelApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            // Die unveränderten Altregressionen wählen ausdrücklich ihr altes
-            // lokales Testformat. Ohne diesen Testparameter läuft Phase0-03.
-            if ProcessInfo.processInfo.arguments.contains("--uitest-store") &&
-                !ProcessInfo.processInfo.arguments.contains("--phase0") {
-                LegacyNotebookRootView()
-            } else { Phase0RootView() }
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("--uitest-store") && !arguments.contains("--reiseheft") {
+                if arguments.contains("--phase0") {
+                    Phase0RootView()
+                } else {
+                    LegacyNotebookRootView()
+                }
+            } else {
+                ReiseheftView()
+            }
             #else
-            Phase0RootView()
+            ReiseheftView()
             #endif
         }
     }

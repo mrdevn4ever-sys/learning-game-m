@@ -55,6 +55,26 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "0E97728060B161DB94B87ED8";
 		};
+		"20BD60117B98F6B330DFFA3B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/LeseprobeView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"6E1FF1FD6CA755F9887C1204" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "20BD60117B98F6B330DFFA3B";
+		};
+		"C8909F55245C13CF83D33CA0" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/LuzernPanorama.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"486B5A9F0E450491D76E5E3C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C8909F55245C13CF83D33CA0";
+		};
 		"83E4A1764214EF1902584FE9" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -94,6 +114,26 @@
 		"CF2B83DC4BF9383DFE8291A4" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "28B3153D586B65181D81D3E4";
+		};
+		"CD6E460320DA430FAF15BC74" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/PraxisprobeView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"0A7AC02D70BB0856DB4179B6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CD6E460320DA430FAF15BC74";
+		};
+		"D4C2BC94A3227AB8F3C07DC4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/ReiseheftView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"1F1876E274C368722D54217E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D4C2BC94A3227AB8F3C07DC4";
 		};
 		"1455B443DA263AFF50C30A03" = {
 			"isa" = "PBXFileReference";
@@ -154,6 +194,16 @@
 		"4715C6A67DB410303E952E6D" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "1A6974216F1BC6FF03FAF4B8";
+		};
+		"5F06F31C911952D9905BBCBF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelUITests/ReiseheftUITests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"102A70C369353F85E9892371" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5F06F31C911952D9905BBCBF";
 		};
 		"82796DD34EB3D1E9D7CBEBC6" = {
 			"isa" = "PBXFileReference";
@@ -234,10 +284,14 @@
 				"8A906B13395C8A36D9043D43",
 				"CF95081E34F22162DFF2F631",
 				"0E97728060B161DB94B87ED8",
+				"20BD60117B98F6B330DFFA3B",
+				"C8909F55245C13CF83D33CA0",
 				"83E4A1764214EF1902584FE9",
 				"6C22458DE392F0770E0E6B76",
 				"8537C754D9B77766AABF1AD1",
 				"28B3153D586B65181D81D3E4",
+				"CD6E460320DA430FAF15BC74",
+				"D4C2BC94A3227AB8F3C07DC4",
 				"1455B443DA263AFF50C30A03",
 				"06271BAF49532C879AA3C58B",
 				"A4CC6BC01A927E2A78FD3BEC",
@@ -262,6 +316,7 @@
 			"children" = (
 				"7BDF09AFC2DCB62AD28112AB",
 				"1A6974216F1BC6FF03FAF4B8",
+				"5F06F31C911952D9905BBCBF",
 				"82796DD34EB3D1E9D7CBEBC6",
 			);
 			"name" = "ChnobelUITests";
@@ -419,10 +474,14 @@
 				"6BC70A3202369A2229F8BD46",
 				"C897785E3FDBFDB765E9263A",
 				"02A6447ED6DBB977092F4630",
+				"6E1FF1FD6CA755F9887C1204",
+				"486B5A9F0E450491D76E5E3C",
 				"0FAAD50B4F5A34993B8B2535",
 				"2D66B7F78AD0CE02209BE9FB",
 				"6FC05C81DB92BAE7D3F63E0F",
 				"CF2B83DC4BF9383DFE8291A4",
+				"0A7AC02D70BB0856DB4179B6",
+				"1F1876E274C368722D54217E",
 				"683EAEF56D71A5ED7C940F56",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
@@ -743,6 +802,7 @@
 			"files" = (
 				"E84973106416D1FBAF7B4C76",
 				"4715C6A67DB410303E952E6D",
+				"102A70C369353F85E9892371",
 				"36B6803F6827C60DFE124822",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";

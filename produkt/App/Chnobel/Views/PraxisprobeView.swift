@@ -56,6 +56,7 @@ private struct Berggruss: View {
                         Label("Neuer Gruss", systemImage: "arrow.counterclockwise")
                     }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("praxis-nochmals")
                 }
                 if speicherfehler {
                     Label("Die Notiz ist gerade nicht verfügbar. Du kannst ohne Notiz weitermachen.",

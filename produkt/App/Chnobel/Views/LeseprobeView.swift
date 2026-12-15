@@ -73,7 +73,7 @@ struct LeseprobeView: View {
             Text(karte.anlaut ? "Sag die Wörter leise mit." : "Lies den Text.")
                 .font(.headline)
             Text(karte.text)
-                .font(karte.anlaut ? .largeTitle.bold() : .title2.medium())
+                .font(karte.anlaut ? .largeTitle.bold() : .title2.weight(.medium))
                 .lineSpacing(6)
                 .accessibilityIdentifier("leseprobe-text")
             Divider()

@@ -3,6 +3,7 @@ import SwiftUI
 
 @MainActor
 struct Phase0RootView: View {
+    var profile: Reiseprofil = .fuchs
     @State private var session:Phase0Session?
     @State private var failed=false
     @State private var legacy=false
@@ -20,13 +21,22 @@ struct Phase0RootView: View {
         }
         .task { if session == nil && !failed { load() } }
         .safeAreaInset(edge:.bottom) {
-            if !legacy { Button("Früheres Entwicklungsheft ausdrücklich öffnen") { legacy=true }.font(.footnote) }
+            #if DEBUG
+            if !legacy && profile == .fuchs && ProcessInfo.processInfo.arguments.contains("--phase0") {
+                Button("Früheres Entwicklungsheft ausdrücklich öffnen") { legacy=true }.font(.footnote)
+            }
+            #endif
         }
     }
     private func load() {
         do {
             let original=try NotebookStore.applicationURL()
-            let url=original.deletingLastPathComponent().appendingPathComponent("phase0.store")
+            // Der bestehende Heftpfad bleibt beim ersten Bildprofil erhalten.
+            var directory = original.deletingLastPathComponent()
+            if profile != .fuchs {
+                directory.appendPathComponent(profile.rawValue, isDirectory: true)
+            }
+            let url = directory.appendingPathComponent("phase0.store")
             let vault=Phase0KeychainCheckpoint(account:url.path)
             let store=try Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault)
             session=try Phase0Session(store:store); failed=false
@@ -37,6 +47,17 @@ struct Phase0RootView: View {
 @MainActor
 struct Phase0NotebookView:View {
     @Bindable var session:Phase0Session
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var width
+    private var row: AnyLayout {
+        width == .compact || typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+    }
+    private var lastAnswer: Int? {
+        guard session.report.facts["answer.activity"].text == "wahr" else { return nil }
+        return session.events.last { $0["type"].text == "answer.committed" }?["payload"]["value"].integer
+    }
     private var testControls:Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("--phase0-test-controls")
@@ -47,17 +68,19 @@ struct Phase0NotebookView:View {
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:18) {
-                Text("Chnobel · 8 + 7").font(.largeTitle.bold())
-                Text("Synthetisches Entwicklungsheft. Die Handschrifterkennung ist ausgeschaltet.").font(.footnote)
+                Text("Wie viel ist 8 + 7?").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                Text("Tippe Plättchen an und wähle «Hier ablegen». Du kannst auch direkt eine Zahl eingeben.")
+                    .font(.title3)
+                Text("Die Handschrifterkennung ist ausgeschaltet.").font(.footnote).foregroundStyle(.secondary)
                 if session.requiresNewContext {
-                    Text("Die letzte bestätigte Seite ist sichtbar. Eine neuere Speichergrenze ist unklar. Fahre in einem neuen Versuch fort.").accessibilityIdentifier("phase0-uncertain-commit")
+                    Text("Du siehst den letzten sicheren Stand. Wähle «Neuer Versuch», um weiterzumachen.").accessibilityIdentifier("phase0-uncertain-commit")
                 }
-                HStack(alignment:.top) {
+                row {
                     ForEach(["left","right","spare"],id:\.self) { zone in
                         VStack {
                             let count=session.positions.values.filter { $0 == zone }.count
                             Text("\(zone == "left" ? "A" : zone == "right" ? "B" : "Ablage"): \(count) Plättchen")
-                                .accessibilityIdentifier("phase0-count-" + zone)
+                                .font(.headline).accessibilityIdentifier("phase0-count-" + zone)
                             LazyVGrid(columns:[GridItem(.adaptive(minimum:48))]) {
                                 ForEach(Array(session.material.enumerated()),id:\.offset) { index,item in
                                     let id=item["itemId"].text
@@ -67,6 +90,7 @@ struct Phase0NotebookView:View {
                                                 .font(.title).frame(minWidth:44,minHeight:44)
                                         }
                                         .accessibilityLabel("Plättchen \(index + 1), \(zone == "left" ? "A" : zone == "right" ? "B" : "Ablage")")
+                                        .accessibilityAddTraits(session.selected.contains(id) ? .isSelected : [])
                                         .accessibilityIdentifier("phase0-item-\(index)")
                                         .disabled(!session.canEdit)
                                     }
@@ -74,10 +98,12 @@ struct Phase0NotebookView:View {
                             }
                             Button("Hier ablegen") { session.place(zone) }
                                 .accessibilityIdentifier("phase0-place-" + zone).disabled(!session.canEdit)
-                        }.frame(maxWidth:.infinity)
+                        }
+                        .padding(12).frame(maxWidth: .infinity)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 22))
                     }
                 }
-                HStack {
+                row {
                     Button("Hinweis") { session.help() }.accessibilityIdentifier("phase0-help")
                     Button("App zeigt vor") { session.demo() }.accessibilityIdentifier("phase0-demo")
                     Button("Rückgängig") { session.undo() }.accessibilityIdentifier("phase0-undo")
@@ -89,25 +115,32 @@ struct Phase0NotebookView:View {
                         .accessibilityIdentifier("phase0-unlogged-hint")
                 }
                 #endif
+                if let lastAnswer {
+                    Label("Übernommene Zahl: \(lastAnswer)", systemImage: "pencil")
+                        .font(.headline).accessibilityIdentifier("phase0-saved-number")
+                }
                 Text("Antwort: \(session.draft.isEmpty ? "—":session.draft)")
                     .font(.title2).accessibilityIdentifier("phase0-draft")
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:5)) {
                     ForEach(0..<10,id:\.self) { digit in
                         Button(String(digit)) { session.digit(digit) }
-                            .frame(minWidth:44,minHeight:44).buttonStyle(.bordered)
+                            .font(.title2.bold()).frame(minWidth:44,minHeight:44).buttonStyle(.bordered)
                             .accessibilityIdentifier("phase0-digit-\(digit)").disabled(!session.canEdit)
                     }
                 }
-                HStack {
+                row {
                     Button("Eingabe leeren") { session.clear() }.accessibilityIdentifier("phase0-clear")
-                    Button("Zahl übernehmen") { session.submit() }.accessibilityIdentifier("phase0-submit")
-                    Button("Versuch abgeben") { session.finish() }.accessibilityIdentifier("phase0-finish")
+                    Button("Zahl übernehmen") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
+                    Button("Versuch abgeben") { session.finish() }.disabled(!session.draft.isEmpty).accessibilityIdentifier("phase0-finish")
                     Button("Abbrechen") { session.finish(aborted:true) }.accessibilityIdentifier("phase0-abort")
                 }.buttonStyle(.borderedProminent).disabled(!session.canEdit)
+                if session.canEdit && !session.draft.isEmpty {
+                    Text("Wähle «Zahl übernehmen», bevor du abgibst.").font(.callout)
+                }
                 if let error=session.errorText { Text(error).foregroundStyle(.red).accessibilityIdentifier("phase0-error") }
                 VStack(alignment:.leading) {
-                    Text("Bericht").font(.title2)
-                    if session.report.claims.isEmpty { Text("Noch keine Leistungsbehauptung belegt.").accessibilityIdentifier("phase0-no-claim") }
+                    Text("Deine Rückmeldung").font(.title2.bold())
+                    if session.report.claims.isEmpty { Text("Hier ist noch keine Rückmeldung möglich.").accessibilityIdentifier("phase0-no-claim") }
                     ForEach(session.report.claims,id:\.selfIdentity) { claim in
                         Text(claim["text"].text).accessibilityIdentifier("phase0-claim-" + claim["claimId"].text)
                     }
@@ -118,6 +151,8 @@ struct Phase0NotebookView:View {
                     Text("Antwortaktivität: \(session.report.facts["answer.activity"].text)")
                         .accessibilityIdentifier("phase0-answer-activity")
                 }
+                .padding(18).frame(maxWidth: .infinity, alignment: .leading)
+                .background(.background, in: RoundedRectangle(cornerRadius: 22))
                 Button("Neuer Versuch") { session.newAttempt() }.accessibilityIdentifier("phase0-new")
                 #if DEBUG
                 if testControls {
@@ -129,8 +164,11 @@ struct Phase0NotebookView:View {
                     Button("Synthetische Lücke") { session.syntheticGap() }.accessibilityIdentifier("phase0-gap")
                 }
                 #endif
-            }.padding(24).controlSize(.large)
+            }.frame(maxWidth: 980).padding(24).controlSize(.large).fontDesign(.rounded)
         }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .tint(.teal)
+
     }
 }
 
