@@ -8,6 +8,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -51,8 +52,45 @@ def source_row(row, source):
                 **{k: row[k] for k in ("mode", "blob", "sha256", "bytes")})
 
 
-def _external_path(value, source_root):
+def _absolute_path_token(value):
+    """Prueft nur den Originaltoken, ohne Path, Normalisierung oder Lookup.
+
+    Windows: ASCII-Laufwerk, Doppelpunkt und / oder Rueckstrich als Trenner.
+    POSIX: genau ein fuehrender /; Rueckstriche sind bewusst nicht unterstuetzt.
+    Die nackten Wurzeln sind zulaessig, sonst keine leeren/Punktkomponenten
+    oder Endtrenner. Unicode und innere Leerzeichen bleiben unveraendert.
+    Windows verbietet zusaetzlich Win32-Sonderzeichen, Endpunkte/-leerzeichen,
+    DOS-Geraetenamen (auch mit Erweiterung, Leerzeichen oder Hochziffern)
+    und ~ als konservativen Ausschluss von 8.3-Kurznamensaliasen.
+    UNC, Device-/Extended-Praefixe und relative Formen werden nicht umgedeutet.
+    """
     core._need(type(value) is str and bool(value), "Externer absoluter Pfad fehlt")
+    core._need(not any(ord(c) < 32 or 127 <= ord(c) <= 159 or 0xD800 <= ord(c) <= 0xDFFF
+                       for c in value), "Steuerzeichen/Surrogate im externen Pfad")
+    if os.name == "nt":
+        core._need(len(value) >= 3 and value[0] in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+                   and value[1] == ":" and value[2] in "/\\", "Absoluter Laufwerkspfad erforderlich")
+        separator = value[2]
+        core._need((separator == "/" and "\\" not in value)
+                   or (separator == "\\" and "/" not in value), "Gemischte Pfadtrenner")
+        parts = value[3:].split(separator) if len(value) > 3 else ()
+        for part in parts:
+            core._need(not any(c in '<>:"|?*~' for c in part) and not part.endswith((".", " ")),
+                       "Windows-Pfadalias/Sonderzeichen")
+            core._need(re.fullmatch(
+                r" *(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|CLOCK\$|(?:COM|LPT)[1-9¹²³]) *(?:\..*)?",
+                part, flags=re.IGNORECASE | re.ASCII) is None, "Windows-Geraetename")
+    elif os.name == "posix":
+        core._need(value.startswith("/") and "\\" not in value, "Absoluter POSIX-Pfad erforderlich")
+        parts = value[1:].split("/") if len(value) > 1 else ()
+    else:
+        raise ValueError("Nicht unterstuetzte Pfadplattform")
+    core._need(all(part not in ("", ".", "..") for part in parts), "Leere/Punkt-Pfadkomponente")
+    return value
+
+
+def _external_path(value, source_root):
+    value = _absolute_path_token(value)
     path = Path(value)
     core._need(path.is_absolute() and ".." not in path.parts, "Externer absoluter Pfad erforderlich")
     core._need(not path.is_relative_to(source_root), "Fixtureeingabe liegt in der Quellwurzel")
@@ -89,10 +127,16 @@ class CurrentRevisionFixture:
     @classmethod
     def load(cls):
         try:
-            value = cls()
-            value.source_root = core._safe_root(SOURCE_ROOT)
+            # Alle bekannten Originaltokens vor der ersten Lookup-Phase binden.
             runtime_value = os.environ.get("CHNOBEL_REVISION_RUNTIME")
             core._need(bool(runtime_value), "CHNOBEL_REVISION_RUNTIME muss explizit extern gesetzt sein")
+            runtime_value = _absolute_path_token(runtime_value)
+            config_path = _absolute_path_token(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT"))
+            config_pin = core._hex(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT_SHA256"), 64)
+            registry_path = _absolute_path_token(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT"))
+            registry_pin = core._hex(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT_SHA256"), 64)
+            value = cls()
+            value.source_root = core._safe_root(SOURCE_ROOT)
             runtime = Path(runtime_value)
             core._need(runtime.is_absolute() and ".." not in runtime.parts,
                        "Absolute isolierte Runtime erforderlich")
@@ -104,20 +148,23 @@ class CurrentRevisionFixture:
                 if part.exists() or part.is_symlink():
                     core._stat(part)
             value.runtime = runtime
-            config_path = _external_path(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT"), value.source_root)
-            config_pin = core._hex(os.environ.get("CHNOBEL_REVISION_FIXTURE_INPUT_SHA256"), 64)
+            config_path = _external_path(config_path, value.source_root)
             config_raw = core._read(config_path)
             config = core._trusted_json(config_raw, config_pin, "Fixture-Elternfreeze")
             core._shape(config, {"schemaVersion", "kind", "replacementAuthority", "preservation"},
                         "Fixture-Elternfreeze")
             core._need(type(config["schemaVersion"]) is int and config["schemaVersion"] == 1
                        and config["kind"] == "phase0-current-core-fixture-input", "Fremder Fixture-Elternfreeze")
-            inputs = {}
-            for key in ("replacementAuthority", "preservation"):
+            keys = ("replacementAuthority", "preservation")
+            for key in keys:
                 row = config[key]
                 core._shape(row, {"path", "sha256", "bytes"}, "Externe Fixturedatei")
                 core._hex(row["sha256"], 64)
                 core._need(type(row["bytes"]) is int and row["bytes"] > 0, "Fixturelaenge muss positiv int sein")
+                _absolute_path_token(row["path"])
+            inputs = {}
+            for key in keys:
+                row = config[key]
                 path = _external_path(row["path"], value.source_root)
                 raw = core._read(path)
                 core._need(len(raw) == row["bytes"] and core._hash(raw) == row["sha256"],
@@ -128,7 +175,7 @@ class CurrentRevisionFixture:
             value.preservation_raw = inputs["preservation"]
             value.config_raw, value.config_pin = config_raw, config_pin
             value._validate_sources()
-            value._load_registry_negatives()
+            value._load_registry_negatives(registry_path, registry_pin)
             return value
         except (OSError, KeyError, TypeError, UnicodeError, IndexError, RecursionError) as error:
             raise ValueError("Ungueltige externe Fixtureversorgung: " + str(error)) from error
@@ -190,16 +237,16 @@ class CurrentRevisionFixture:
                                      copy.deepcopy(self.historical), dict(testAdditions=self.additions),
                                      self.expected, self.replacements)
 
-    def _load_registry_negatives(self):
+    def _load_registry_negatives(self, path_value, pin):
         """Vorabquellen fuer genau acht Negativfaelle, keine Quellenannahmen.
 
         Separater Elternfreeze bindet den positiven Eingabefreeze und je Fall
         eine eigene Registry-Gitquelle samt rohgepinnten Autoritaetsbytes.
         Kein negativer Endpunkt wird aus einem erzeugten Payload abgeleitet.
-        Pfad-/Runtimehaertung bleibt der separate Folgeauftrag.
+        Originaltokenpruefung vor Lookup; Runtime-Schreibbindung bleibt offen.
         """
-        pin = core._hex(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT_SHA256"), 64)
-        path = _external_path(os.environ.get("CHNOBEL_REVISION_REGISTRY_INPUT"), self.source_root)
+        pin = core._hex(pin, 64)
+        path = _external_path(path_value, self.source_root)
         raw = core._read(path)
         config = core._trusted_json(raw, pin, "Registry-Negativfreeze")
         core._shape(config, {"schemaVersion", "kind", "positiveInputSha256", "cases"}, "Registry-Negativfreeze")
@@ -218,6 +265,7 @@ class CurrentRevisionFixture:
             core._hex(binding["sha256"], 64)
             core._need(type(binding["bytes"]) is int and binding["bytes"] > 0,
                        "Registry-Negativautoritaetslaenge muss positiv int sein")
+            _absolute_path_token(binding["path"])
         core._need([row["id"] for row in config["cases"]] == sorted(REGISTRY_NEGATIVE_IDS),
                    "Genau acht eindeutige geordnete Registry-Negativfaelle erforderlich")
         repo = str(self.source_root)
