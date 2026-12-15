@@ -1,6 +1,7 @@
 import EvidenceKit
 import Foundation
 import SwiftData
+import Security
 import Testing
 @testable import Chnobel
 
@@ -75,6 +76,23 @@ struct Phase0StoreTests {
     @Test func phase0_restore_P0_B15() throws { try roundtrip("P0-B15") }
     @Test func phase0_restore_P0_B16() throws { try roundtrip("P0-B16") }
     @Test func phase0_restore_P0_B17() throws { try roundtrip("P0-B17") }
+
+    @Test func platformCheckpointWritesAndReadsOwnTestValue() throws {
+        let account = "probe." + UUID().uuidString
+        let vault = Phase0KeychainCheckpoint(account: account)
+        #expect(try vault.read() == nil)
+        defer {
+            let item: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                      kSecAttrService as String: "ch.chnobel.phase0.checkpoint",
+                                      kSecAttrAccount as String: account]
+            SecItemDelete(item as CFDictionary)
+        }
+        for value in ["first", "second"] {
+            let data = Data(value.utf8)
+            try vault.publish(data)
+            #expect(try vault.read() == data)
+        }
+    }
 
     @Test func protectedAnchorSurvivesFolderChangeAndRejectsOtherProfile() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

@@ -17,7 +17,9 @@ final class Phase0UITests:XCTestCase {
         let app=XCUIApplication()
         app.launchArguments=["--uitest-store",UUID().uuidString,"--phase0","--phase0-test-controls"] + (mutation ? ["--phase0-hidden-hint-mutation"]:[])
         app.launch()
-        XCTAssertTrue(app.buttons["phase0-digit-1"].waitForExistence(timeout:20))
+        let loaded = app.buttons["phase0-digit-1"].waitForExistence(timeout:20)
+        let failure = app.staticTexts["phase0-load-error"]
+        XCTAssertTrue(loaded, failure.exists ? failure.label : "Ziffernblock beim Start nicht erreichbar")
         return app
     }
     @MainActor private func reveal(_ e:XCUIElement,_ app:XCUIApplication) {

@@ -6,6 +6,7 @@ struct Phase0RootView: View {
     var profile: Reiseprofil = .fuchs
     @State private var session:Phase0Session?
     @State private var failed=false
+    @State private var diagnostic = ""
     @State private var legacy=false
     var body:some View {
         Group {
@@ -16,6 +17,11 @@ struct Phase0RootView: View {
                     Label("Heft nicht geladen",systemImage:"exclamationmark.triangle")
                 } description: {
                     Text("Die gespeicherte Seite bleibt unverändert. Ohne gültigen geschützten Checkpoint wird sie nicht als leeres Heft ersetzt.")
+                    #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("--uitest-store") {
+                        Text(diagnostic).accessibilityIdentifier("phase0-load-error")
+                    }
+                    #endif
                 } actions: { Button("Erneut laden",action:load) }
             } else { ProgressView("Heft öffnen …") }
         }
@@ -39,7 +45,17 @@ struct Phase0RootView: View {
             let url = directory.appendingPathComponent("phase0.store")
             let store = try Phase0ArchiveStore.open(url: url, candidate: Phase0Session.candidate, profile: profile.rawValue)
             session=try Phase0Session(store:store); failed=false
-        } catch { failed=true }
+        } catch {
+            failed = true
+            #if DEBUG
+            // Nur die Fehlerklasse bzw. der Systemcode, nie Dateinamen oder Eingaben.
+            switch error {
+            case let Phase0ArchiveError.keychainRead(code): diagnostic = "Keychain read " + String(code)
+            case let Phase0ArchiveError.keychainWrite(code): diagnostic = "Keychain write " + String(code)
+            default: diagnostic = String(describing: type(of: error))
+            }
+            #endif
+        }
     }
 }
 

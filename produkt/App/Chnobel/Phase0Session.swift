@@ -145,11 +145,16 @@ final class Phase0Session {
             let saved=try store.save(request:request,draft:draft)
             snapshot=saved; self.draft=draft; selected=[]; errorText=nil; visibleHelp=nil
         } catch Phase0ArchiveError.unconfirmedCommit {
-            requiresNewContext=true
-            selected=[]
-            visibleHelp=nil
-            errorText="Die letzte Handlung konnte nicht bestätigt werden."
+            markUnconfirmed()
+        } catch Phase0ArchiveError.keychainWrite {
+            markUnconfirmed()
         } catch { errorText="Die Handlung wurde nicht bestätigt. Die vorherige Seite bleibt erhalten." }
+    }
+    private func markUnconfirmed() {
+        requiresNewContext=true
+        selected=[]
+        visibleHelp=nil
+        errorText="Die letzte Handlung konnte nicht bestätigt werden."
     }
     #if DEBUG
     func syntheticCorrection() {

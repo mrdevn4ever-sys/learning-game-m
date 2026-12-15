@@ -29,7 +29,8 @@ final class Phase0KeychainCheckpoint: Phase0CheckpointStorage {
         var value:CFTypeRef?
         let status=SecItemCopyMatching(q as CFDictionary,&value)
         if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess, let data=value as? Data else { throw Phase0ArchiveError.checkpointUnavailable }
+        guard status == errSecSuccess else { throw Phase0ArchiveError.keychainRead(status) }
+        guard let data=value as? Data else { throw Phase0ArchiveError.checkpointUnavailable }
         return data
     }
     func publish(_ data: Data) throws {
@@ -41,13 +42,14 @@ final class Phase0KeychainCheckpoint: Phase0CheckpointStorage {
             q[kSecAttrSynchronizable as String]=false
             status=SecItemAdd(q as CFDictionary,nil)
         }
-        guard status == errSecSuccess else { throw Phase0ArchiveError.checkpointUnavailable }
+        guard status == errSecSuccess else { throw Phase0ArchiveError.keychainWrite(status) }
     }
 }
 
 enum Phase0ArchiveError: Error {
     case checkpointUnavailable, ambiguous, foreignCheckpoint, unboundArchive
     case unconfirmedCommit
+    case keychainRead(OSStatus), keychainWrite(OSStatus)
 }
 
 @MainActor
@@ -161,6 +163,7 @@ final class Phase0ArchiveStore {
         catch {
             // Die Datenbank ist bereits geschrieben. Auch die laufende Sitzung
             // muss diese Grenze von einem vollständigen Rollback unterscheiden.
+            if case Phase0ArchiveError.keychainWrite = error { throw error }
             throw Phase0ArchiveError.unconfirmedCommit
         }
         return valid
