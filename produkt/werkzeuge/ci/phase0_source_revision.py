@@ -59,7 +59,8 @@ WIRING_TEST = CI + "tests/test_phase0_revision_wiring.py"
 CONTEXT_TEST = CI + "tests/test_recovery_runner_context.py"
 ROUTING_TEST = CI + "tests/test_phase0_recovery_routing.py"
 REPLACEMENT_PATHS = frozenset((CI + "recovery_volume.ps1", CONTEXT_TEST, ROUTING_TEST,
-                               CI + "phase0_source_revision.py", CORE_TEST, WIRING_TEST, REGISTRY))
+                               CI + "phase0_snapshot.py", CI + "phase0_source_revision.py",
+                               CORE_TEST, WIRING_TEST, REGISTRY))
 GUARD_SOURCE = "fc400b34980be3c3e14b9715e10c061a892e122e"
 GUARD_PINS = {
     CI + "recovery_volume.ps1": ("d3f703198012cdab57f7d57a4e6223b7edcfe4e5",
@@ -506,7 +507,7 @@ def _external_inputs(authority_raw, authority_pin, preservation_raw, receipt_raw
     preservation = _trusted_json(preservation_raw, authority["preservation"]["sha256"], "Erhaltung")
     _need(len(preservation_raw) == authority["preservation"]["bytes"], "Erhaltungslaenge abweichend")
     replacements = _rows(authority["replacements"], _replacement_shape, "Externe Ersatzquellen")
-    _need(set(replacements) == REPLACEMENT_PATHS, "Genau sieben benannte Ersatzquellen erforderlich")
+    _need(set(replacements) == REPLACEMENT_PATHS, "Genau die benannten Ersatzquellen erforderlich")
     population = authority["population"]
     _shape(population, {"idEncoding", "files", "additionSources"}, "Externe Gesamtpopulation")
     _need(population["idEncoding"] == ID_ENCODING, "Fremde Identitaetsserialisierung")

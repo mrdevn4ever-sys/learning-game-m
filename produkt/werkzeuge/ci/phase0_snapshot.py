@@ -3,8 +3,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -170,7 +172,50 @@ def coverage(root: Path, tests: dict) -> dict:
             "runContracts": manifest["runContracts"], "policyPrecedence": manifest["policyPrecedence"]}
 
 
-def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: bool = False) -> dict:
+def _transport_directory(token: str, root: Path) -> Path:
+    """Require a canonical local directory before the first filesystem lookup."""
+    if not token or any(ord(c) < 32 or 127 <= ord(c) <= 159 or 0xD800 <= ord(c) <= 0xDFFF
+                        for c in token):
+        raise ValueError("Ungueltiger Revisionspfad")
+    if os.name == "nt":
+        if (not re.match(r"^[a-zA-Z]:\\", token) or "/" in token or "~" in token
+                or any(os.path.isreserved(part) for part in token[3:].split("\\"))):
+            raise ValueError("Lokaler Windows-Pfad erforderlich")
+        parts = token[3:].split("\\")
+    elif os.name == "posix" and token.startswith("/") and "\\" not in token:
+        parts = token[1:].split("/")
+    else:
+        raise ValueError("Absoluter lokaler Revisionspfad erforderlich")
+    if any(part in ("", ".", "..") for part in parts):
+        raise ValueError("Leere oder relative Pfadkomponente")
+    folder = Path(token)
+    for parent in reversed((folder, *folder.parents)):
+        if not stat.S_ISDIR(phase0_source_revision._stat(parent).st_mode):
+            raise ValueError("Revisionspfad ist kein Verzeichnis")
+    if any(folder.resolve(strict=True).is_relative_to(source.resolve(strict=True))
+           for source in (ROOT, root)):
+        raise ValueError("Revisionsdaten im Checkout")
+    return folder
+
+
+def _revision_inputs(root: Path) -> dict:
+    """Transport only. Both pins must originate outside candidate write authority."""
+    core = phase0_source_revision
+    try:
+        sources = core._hex(os.environ["CHNOBEL_REVISION_SOURCES_SHA256"], 64)
+        receipt = core._hex(os.environ["CHNOBEL_REVISION_RECEIPT_SHA256"], 64)
+        folder = _transport_directory(os.environ["CHNOBEL_REVISION_DIRECTORY"], root)
+        return dict(replacement_authority=core._read(folder / "sources.json"),
+                    replacement_authority_sha256=sources,
+                    preservation=core._read(folder / "preservation.json"),
+                    candidate_receipt=core._read(folder / "receipt.json"),
+                    candidate_receipt_sha256=receipt)
+    except (KeyError, OSError) as error:
+        raise ValueError("Externe Revisionsdaten fehlen oder sind nicht lesbar") from error
+
+
+def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: bool = False,
+           revision_inputs: dict | None = None) -> dict:
     frozen = contract()
     binding = frozen if binding is None else binding
     if binding != frozen:
@@ -199,7 +244,15 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
     _bound_paths(binding["preservedFiles"], preserved)
     # Originalpins bleiben historisch bindend; nur der strikte Kern autorisiert
     # die aktuelle vollstaendige S->C-Quelle. Kein optionaler Altpfad.
-    source_report = phase0_source_revision.verify_revision(binding, root, require_clean=require_clean)
+    if revision_inputs is None:
+        revision_inputs = _revision_inputs(root)
+    elif (root.samefile(ROOT) or type(revision_inputs) is not dict
+          or set(revision_inputs) != {"replacement_authority", "replacement_authority_sha256",
+                                     "preservation", "candidate_receipt", "candidate_receipt_sha256"}
+          or any(value is None for value in revision_inputs.values())):
+        raise ValueError("Explizite Eingaben nur vollstaendig fuer separate Pruefkopien")
+    source_report = phase0_source_revision.verify_revision(binding, root, require_clean=require_clean,
+                                                           **revision_inputs)
     for row in binding["preservedFiles"] + binding["normativeFiles"]:
         if sha256(_regular_file(root, row["path"]).read_bytes()) != row["sha256"]:
             raise ValueError("Historische/Normquelle veraendert: " + row["path"])
