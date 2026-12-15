@@ -8,6 +8,12 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 
 ## Aktueller Ausführungsstand
 
+- Entwicklungs-App auf feat/schreibblatt-14 bei 1ce15ff. Zwei Felder für einzeln bestätigte Ziffern, ein Fingerstrich durch das echte Simulator-Zeichenfeld und eine getrennte Systemstimme für die Lesekarten. Das Schreibblatt speichert und bewertet keine Zeichnung. 104 statische Tests und vier lokale Proben mit nachgebildetem Sprachdienst bestanden.
+- Bei 19644ff meldete Xcode 26.6 alle 65 iPad-Fälle und 456 Pakettests bestanden. Der unsignierte Release-Build für den Simulator war erfolgreich. Die Berichtsprüfung sperrte wegen einer Laufzeitwarnung zur Priorität beim Vorlesen. 1ce15ff verlegt die Ausgabe in einen eigenen Actor. Unter Xcode 27.1 bestanden die 65 Simulatorfälle auf 1ce15ff. Die Leseseite blieb ohne Warnung. Eine Prioritätswarnung trat beim Fingerstrich auf. Den Paketbericht mit sieben Gruppen und zusammen 456 Tests erkannte der Prüfer nicht. Beide Berichtsschritte sperren. Der Vergleich mit Xcode 26.6 ist am Sicherungspunkt offen.
+- Nachweise und frühere Fehler sind unter steuerung/pruefindex/phase0-geraete-31.json getrennt gebunden. Alle Ergebnisse gelten nur für die jeweiligen Entwicklungsstände. Die unabhängige Kandidatenprüfung und die kontrollierte TestFlight-Bereitstellung stehen aus.
+
+## Stand vor der zusammengeführten Geräteprobe
+
 - Das iPad-Reiseheft liegt auf feat/schreibblatt-14 bei 4d8aa2a. Es enthält die Wahl Zug oder Schiff je Bildprofil, ein eigenes App-Icon, die Ziffernkorrektur und ein neues Dialogblatt für offene Versuche. 104 statische Prüfungen bestanden. Die native Prüfung 49625556980 ist beim Sicherungspunkt noch offen.
 - Bei 1a59955 hat Xcode im Simulator alle 35 Speicherfälle und die sechs Reisehefttests bestanden. Die 41 gemeldeten Namen stimmen. Der Job blieb wegen der Struktur des Xcode-Berichts rot. Unter Linux bestanden 452 Pakettests. Bei 2f78a1b bestanden 35 Speicherfälle, 23 von 25 UI-Fällen, der Release-Build für den Simulator und alle 452 Pakettests. Die Quellen bleiben getrennt.
 - Die lokale Uploadsperre bestand 13 synthetische Proben. Die reale Apple-Wirkung und die unabhängige Freigabe sind offen. Einzelheiten unter steuerung/pruefindex/phase0-geraete-30.json.

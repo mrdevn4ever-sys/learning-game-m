@@ -1,0 +1,183 @@
+{
+  "scope": "DEVELOPMENT_DIAGNOSTICS_ONLY",
+  "date": "2026-12-15",
+  "previous": "steuerung/pruefindex/phase0-geraete-30.json",
+  "evidence": {
+    "privateRepository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "d15e7c5bcde3743626818c46a688e730cd5d80f7",
+    "index": "additions/phase0-close-1f5e824-geraete-31.json",
+    "sha256": "95f6e8c857db1ece2513b362d24928787281a5f436374ab59cfc03e043c17092",
+    "filesVerified": 39,
+    "fullJobLogs": false
+  },
+  "branch": "feat/schreibblatt-14",
+  "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+  "inventorySha256": "b18ed1c920e161902ba7ac699ec4506a462d2d0636e9c17d3c7276e4c0ea1bcb",
+  "expected": {
+    "packages": 456,
+    "swiftdata": 35,
+    "ui": 30
+  },
+  "staticTests": 104,
+  "localSpeechStandInTests": 4,
+  "linuxPackageTests": {
+    "source": "680b5c1ccc30ad9afbe32f13bf19514372599849",
+    "passed": 456,
+    "reportVerified": true
+  },
+  "diagnosticJobs": [
+    {
+      "run": 49625556980,
+      "job": 152832238256,
+      "workflow": "8e188c6082488422882862a66e295f41681b190c",
+      "source": "4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002145,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "step": "App und Testpakete kompilieren",
+          "outcome": "success"
+        },
+        {
+          "step": "iPad-Tests ohne Neukompilierung ausf\u00fchren",
+          "outcome": "success"
+        },
+        {
+          "step": "Fallzahlen und Identit\u00e4ten gegen die Vorgaben pr\u00fcfen",
+          "outcome": "failure"
+        },
+        {
+          "step": "Unsignierter Release-Build f\u00fcr den Simulator",
+          "outcome": "success"
+        },
+        {
+          "step": "Swift-Pakettests",
+          "outcome": "success"
+        }
+      ],
+      "observation": "Xcode 26.6 passed 35 storage, 27 UI, 452 package tests and unsigned simulator Release build. 62 names matched. Runtime warnings on two reading paths blocked validation."
+    },
+    {
+      "run": 49627888777,
+      "job": 152840645731,
+      "workflow": "bf6d64c536be240eea9374fd4d887f651d29ca45",
+      "source": "40d4a86d2a11f33fb4c38cfade1a8bbcb5014297",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002147,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "step": "App und Testpakete kompilieren",
+          "outcome": "success"
+        },
+        {
+          "step": "SwiftData und Reiseheft einschliesslich Reisewahl",
+          "outcome": "success"
+        },
+        {
+          "step": "Fallzahlen und Identit\u00e4ten gegen die Vorgaben pr\u00fcfen",
+          "outcome": "failure"
+        }
+      ],
+      "observation": "Xcode 26.6 passed 35 storage, eight notebook UI cases including actual simulated finger drag and two-digit correction. 43 names matched. Targeted reporter mistakenly supplied six as expected count. Corrected prospectively in 04516ad. Two reading warnings."
+    },
+    {
+      "run": 49632477877,
+      "job": 152857039208,
+      "workflow": "2c0502262e2077f5223f36c0ec83f736e73d43bb",
+      "source": "19644ffd6fde830c720cc0d895e2797142bb31be",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002148,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "step": "App und Testpakete kompilieren",
+          "outcome": "success"
+        },
+        {
+          "step": "iPad-Tests ohne Neukompilierung ausf\u00fchren",
+          "outcome": "success"
+        },
+        {
+          "step": "Fallzahlen und Identit\u00e4ten gegen die Vorgaben pr\u00fcfen",
+          "outcome": "failure"
+        },
+        {
+          "step": "Unsignierter Release-Build f\u00fcr den Simulator",
+          "outcome": "success"
+        },
+        {
+          "step": "Swift-Pakettests",
+          "outcome": "success"
+        }
+      ],
+      "observation": "Xcode 26.6 passed 35 storage, 30 UI, 456 package tests and unsigned simulator Release build. 65 names matched. Runtime warning on repeated speech blocked validation. Priority inversion reported by Xcode."
+    },
+    {
+      "run": 49639582370,
+      "job": 152882528225,
+      "workflow": "83fbeff861d868ccd55df1c54e9d044bc60df877",
+      "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 0,
+      "conclusion": "cancelled",
+      "steps": [],
+      "observation": "No hosted runner acquired on macOS 26. No step executed."
+    },
+    {
+      "run": 49642748694,
+      "job": 152893824022,
+      "workflow": "832b08ab418fd36cf09c4f80c62f312dba5ba107",
+      "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "platform": [
+        "xcode-27"
+      ],
+      "runner": 1000002154,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "step": "App und Testpakete kompilieren",
+          "outcome": "success"
+        },
+        {
+          "step": "iPad-Tests ohne Neukompilierung ausf\u00fchren",
+          "outcome": "success"
+        },
+        {
+          "step": "Fallzahlen und Identit\u00e4ten gegen die Vorgaben pr\u00fcfen",
+          "outcome": "failure"
+        },
+        {
+          "step": "Unsignierter Release-Build f\u00fcr den Simulator",
+          "outcome": "success"
+        },
+        {
+          "step": "Swift-Pakettests",
+          "outcome": "failure"
+        }
+      ],
+      "observation": "Xcode 27.1. Passed all 65 simulator tests with 65 matching identities. Runtime warning on simulated finger drag, none on the reading tests. Swift 6.4 reported seven passing groups totalling 456 but the xUnit aggregate shape failed validation. Unsigned simulator Release build passed."
+    }
+  ],
+  "sharedCandidate": false,
+  "independentApproval": false,
+  "phase0Complete": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false,
+  "pendingComparison": {
+    "run": 49652574030,
+    "job": 152929094784,
+    "workflow": "6739d5460828d456487a88aa5e0645c7d17189d2",
+    "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9"
+  }
+}
