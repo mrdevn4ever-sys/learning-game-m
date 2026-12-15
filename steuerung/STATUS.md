@@ -8,6 +8,12 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 
 ## Aktueller Ausführungsstand
 
+- Das iPad-Reiseheft liegt auf feat/schreibblatt-14 bei 4d8aa2a. Es enthält die Wahl Zug oder Schiff je Bildprofil, ein eigenes App-Icon, die Ziffernkorrektur und ein neues Dialogblatt für offene Versuche. 104 statische Prüfungen bestanden. Die native Prüfung 49625556980 ist beim Sicherungspunkt noch offen.
+- Bei 1a59955 hat Xcode im Simulator alle 35 Speicherfälle und die sechs Reisehefttests bestanden. Die 41 gemeldeten Namen stimmen. Der Job blieb wegen der Struktur des Xcode-Berichts rot. Unter Linux bestanden 452 Pakettests. Bei 2f78a1b bestanden 35 Speicherfälle, 23 von 25 UI-Fällen, der Release-Build für den Simulator und alle 452 Pakettests. Die Quellen bleiben getrennt.
+- Die lokale Uploadsperre bestand 13 synthetische Proben. Die reale Apple-Wirkung und die unabhängige Freigabe sind offen. Einzelheiten unter steuerung/pruefindex/phase0-geraete-30.json.
+
+## Früherer Stand vor den Simulatorproben
+
 - Produktentwicklung auf feat/schreibblatt-14 bei 355155c. Luzerner Reiseheft mit drei Bildprofilen, 8 + 7, vier Lese- und Lautkarten, Berggruss und isoliertem Schreibblatt. Lesestand und Hilfe werden pro Profil wiederhergestellt. Die freie Ziffernvorschau bewertet keine Aufgabe. Unter Linux sind 452 Pakettests mitsamt XML-Identitäten und 102 statische Prüfungen bestanden. 34 SwiftData- und 25 UI-Definitionen sind noch kein Ausführungsnachweis.
 - Gemeinsame synthetische Minimalprobe für Speicherstand bed8676 und CI a553d9c mit elf gebundenen Ersatzquellen vollständig bestanden. 1’374 Testidentitäten plus zwölf Transport- und fünf Speicherproben. Frühere Fehlversuche bleiben erhalten.
 - Echter Windows-Runner 1000002128 bestand die 46 und 83 Tests sowie Einrichtung und Bereinigung auf fc400b3. Die getrennten Geräteproben sind im Index steuerung/pruefindex/phase0-geraete-29.json ihren jeweiligen Quellen zugeordnet. Keine Freigabe, keine Zusammenrechnung, kein Apple-Upload.

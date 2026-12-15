@@ -2,7 +2,7 @@ import EvidenceKit
 import Foundation
 
 // Memory-only adapter. Keep validation and replay in the original EvidenceKit.
-enum Phase0ArchiveError: Error { case unconfirmedCommit }
+enum Phase0ArchiveError: Error { case unconfirmedCommit, keychainWrite(Int32) }
 @MainActor final class Phase0ArchiveStore {
   struct Loaded {
     let snapshot: Phase0Snapshot
@@ -11,6 +11,7 @@ enum Phase0ArchiveError: Error { case unconfirmedCommit }
   var entry: (Data, Phase0JSON)?
   var reject = false
   var rejectAfterCommit = false
+  var rejectKeychain = false
   var uncertain = false
   func load() throws -> Loaded? {
     guard let (bytes, binding) = entry else { return nil }
@@ -31,6 +32,7 @@ enum Phase0ArchiveError: Error { case unconfirmedCommit }
     ])
     let bytes = try Phase0JCS.canonical(snapshot)
     let valid = try Phase0Store.restore(data: bytes, binding: .init(value: binding))
+    if rejectKeychain { throw Phase0ArchiveError.keychainWrite(-1) }
     if rejectAfterCommit {
       uncertain = true
       throw Phase0ArchiveError.unconfirmedCommit
@@ -116,6 +118,10 @@ enum Phase0ArchiveError: Error { case unconfirmedCommit }
     try check(
       s.canEdit && s.draft.isEmpty && s.events.last?["payload"]["kind"].text == "interruption",
       "explicit-restart")
+    store.rejectKeychain = true
+    s.digit(4)
+    try check(!s.canEdit && s.requiresNewContext && s.draft.isEmpty, "keychain-write-failure-locks-session")
+    store.rejectKeychain = false
     store.entry?.0[0] ^= 1
     var rejected = false
     do { _ = try Phase0Session(store: store) } catch { rejected = true }

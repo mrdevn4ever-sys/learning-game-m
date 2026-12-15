@@ -1,0 +1,145 @@
+{
+  "scope": "DEVELOPMENT_DIAGNOSTICS_ONLY",
+  "date": "2026-12-15",
+  "previous": "steuerung/pruefindex/phase0-geraete-29.json",
+  "evidence": {
+    "privateRepository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "dc3ca8d0fa83105a72180fac13b32739ad775aa6",
+    "index": "additions/phase0-close-1f5e824-geraete-30.json",
+    "sha256": "7df8b8500370b73123fce9fd62205bcba205e0f5c550ce5d5baddb24e726b10d",
+    "filesVerified": 41,
+    "fullJobLogs": false
+  },
+  "appleDiagnostics": [
+    {
+      "run": 49608654742,
+      "job": 152771569025,
+      "workflow": "c7e1c641c289b083ba29de733799713264625c97",
+      "source": "bed86762a5949958350af66b2f31c6dda9afb5f0",
+      "platform": [
+        "macos-latest"
+      ],
+      "runner": 1000002131,
+      "conclusion": "failure",
+      "observation": "32 SwiftData and 11 legacy UI passed, 10 Phase0 UI start failures unsigned"
+    },
+    {
+      "run": 49609935714,
+      "job": 152776136187,
+      "workflow": "252cdb3d3a0a3ddd422eba8da333a530db5cd68a",
+      "source": "e4f8419e52bb64ed85c767e17ce1c082e951fb37",
+      "platform": [
+        "xcode-27"
+      ],
+      "runner": 0,
+      "conclusion": "cancelled",
+      "observation": "No runner acquired"
+    },
+    {
+      "run": 49611370418,
+      "job": 152781300099,
+      "workflow": "0067d5b948f29cb5ef1aab47b135fc21123bb188",
+      "source": "e05ab75dc037635785be59a3f31c1be8854f7893",
+      "platform": [
+        "xcode-27"
+      ],
+      "runner": 1000002137,
+      "conclusion": "failure",
+      "observation": "Xcode 27 MainActor compile error and test identifier report mismatch"
+    },
+    {
+      "run": 49613266007,
+      "job": 152788117069,
+      "workflow": "28642340bf350149b331c0776897d5f2da929bf2",
+      "source": "355155cf30b0d229b6e94f9ceddc2e5704ea48ad",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002136,
+      "conclusion": "failure",
+      "observation": "Xcode 26.6 MainActor compile error. Package checks including report passed 452"
+    },
+    {
+      "run": 49614039470,
+      "job": 152790904970,
+      "workflow": "d7ec6dc130635886d4f54f2891c59f79946e1dec",
+      "source": "7fd31fc26270aac59a258328b7726286b1745cca",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 0,
+      "conclusion": "cancelled",
+      "observation": "No runner acquired"
+    },
+    {
+      "run": 49615955923,
+      "job": 152797818348,
+      "workflow": "2257333e821d4b6df47830f56774ed2b1051d29e",
+      "source": "2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db",
+      "platform": [
+        "macos-15-intel"
+      ],
+      "runner": 1000002140,
+      "conclusion": "cancelled",
+      "observation": "Unsigned Phase0StoreTests 21/22, keychainRead(-34018). Ad-hoc comparison timed out."
+    },
+    {
+      "run": 49618307393,
+      "job": 152806282108,
+      "workflow": "b920fe7e350ae4e26065da2ede2f5aeb2b3a0359",
+      "source": "2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002143,
+      "conclusion": "failure",
+      "observation": "Ad-hoc simulator 35/35 storage, 23/25 UI. Restart and digit confirmation failed. Unsigned simulator Release build and 452 package tests with report passed."
+    },
+    {
+      "run": 49621528611,
+      "job": 152817871304,
+      "workflow": "62123291651a2edbf930def5c23cd115227a2d28",
+      "source": "1a59955a299ee0a1e49bf3abac8c3907fe7d8d39",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 1000002144,
+      "conclusion": "failure",
+      "observation": "Ad-hoc simulator 35/35 storage and 6/6 travel UI passed including digit confirmation. Public name comparison 41/41. Structural xcresult validation failed on children of Test Case."
+    }
+  ],
+  "sessionProbe": {
+    "source": "2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db",
+    "syntheticPassed": 20
+  },
+  "uploadGuard": {
+    "source": "2b50de222bc15bc769351301b3758eb3db040647",
+    "syntheticPassed": 13,
+    "externalUpload": false
+  },
+  "linux": {
+    "source": "1a59955a299ee0a1e49bf3abac8c3907fe7d8d39",
+    "staticTests": 104,
+    "swiftPackageTests": 452,
+    "inventorySha256": "8f083d1f9923aaa573c220ebea892a1fd0ed1db3cd29bd138628beae982842dd"
+  },
+  "restart": {
+    "branch": "feat/schreibblatt-14",
+    "source": "4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c",
+    "staticTests": 104,
+    "run": 49625556980,
+    "job": 152832238256,
+    "workflow": "8e188c6082488422882862a66e295f41681b190c",
+    "inventorySha256": "4031eed03438eb094a6311db1fa0c8428449b74af35b4cec1badfff91f49f9f0",
+    "expected": {
+      "packages": 452,
+      "swiftdata": 35,
+      "ui": 27
+    },
+    "conclusionAtCheckpoint": "PENDING"
+  },
+  "phase0Complete": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}

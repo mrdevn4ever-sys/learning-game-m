@@ -4,6 +4,8 @@ Stand: 2026-12-15. BETRIEB: IN_ARBEIT. Fortsetzung bis zur fertigen App gemäss 
 
 ## Aktuelle Sperren
 
+- Auf Intel konnte die unsignierte Simulator-App den Schlüsselbund nicht lesen. Beim lokal signierten Simulator auf macOS 26 bestand dieselbe Speicherprobe. Der Berichtleser verlangt blattförmige Testfälle und lehnte den Xcode-Bericht der Reiseprobe trotz 41 bestandenen Fällen ab. Die korrekte Behandlung der zusätzlichen Knoten, ein vollständiger gemeinsamer Prüflauf und die separate Freigabe sind offen.
+
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen: Recovery/Veto FAIL, native Akquisition ohne Teststart; übrige Kandidaten-/Betriebs-/Releasegates offen.
 - Dynamische Prüfung04B bleibt historisch INCOMPLETE;05B schliesst D1–D3 separat vollständig mit446/446 bestandenen Paaren. Diese Nachweislücke ist aufgenommen, Produkt-/Native-/Storagegates bleiben offen.
 - ADR0011 erlaubt die externe Versorgung. Snapshot, Preflight und Treiber wurden lokal mit gebundenen Eingaben geprüft. GitHub verweigert diesem Zugang die Abfrage der Actions-Variablen mit HTTP 403. Der öffentliche Workflow hat keine geschützte Bereitstellung für den privaten Erhaltungsbeleg, die Registry-Gegenquellen und die unabhängig gepinnten Eingaben. Keine privaten Rohdaten oder Schlüssel in öffentliche Jobs kopieren. Die gemeinsame kandidatengültige Windows- und Apple-Abnahme bleibt offen.
