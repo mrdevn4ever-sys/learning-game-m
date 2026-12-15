@@ -87,7 +87,13 @@ struct Phase0StoreTests {
         vault.failPublish=true
         session.digit(5)
         #expect(session.snapshot == prior); #expect(session.errorText != nil)
+        #expect(session.requiresNewContext && !session.canEdit)
         vault.failPublish=false
+        session.digit(6)
+        session.submit()
+        #expect(session.draft == "1")
+        #expect(session.snapshot == prior)
+        #expect(try store.load()?.uncertainNewerCommit == true)
         let restored=try Phase0Session(store:Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault))
         #expect(restored.draft == "1")
         #expect(restored.requiresNewContext)
@@ -120,6 +126,11 @@ struct Phase0StoreTests {
         #expect(vault.data == checkpoint)
         #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == before)
         #expect(try store.load()?.uncertainNewerCommit == false)
+        #expect(session.canEdit && !session.requiresNewContext)
+        fail=false
+        session.digit(2)
+        #expect(session.draft == "2")
+        #expect(session.errorText == nil)
     }
     @Test func changedDraftCannotBorrowTheOldRequestBinding() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)

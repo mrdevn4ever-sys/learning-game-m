@@ -45,7 +45,10 @@ final class Phase0KeychainCheckpoint: Phase0CheckpointStorage {
     }
 }
 
-enum Phase0ArchiveError: Error { case checkpointUnavailable, ambiguous, foreignCheckpoint, unboundArchive }
+enum Phase0ArchiveError: Error {
+    case checkpointUnavailable, ambiguous, foreignCheckpoint, unboundArchive
+    case unconfirmedCommit
+}
 
 @MainActor
 final class Phase0ArchiveStore {
@@ -100,7 +103,7 @@ final class Phase0ArchiveStore {
         let bytes=try Phase0JCS.canonical(snapshot)
         let valid=try Phase0Store.restore(data:bytes,binding:.init(value:binding))
         let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
-        let previous=try checkpoints.read().map { try Phase0JCS.parse($0) }
+        _ = try checkpoints.read().map { try Phase0JCS.parse($0) }
         // Nur die neue, vom aktiven Controller erzeugte Transaktion wird publiziert.
         let last=rows.map(\.revision).max() ?? 0
         guard last >= 0 && last < 9_007_199_254_740_991 else { throw Phase0ArchiveError.ambiguous }
@@ -113,10 +116,9 @@ final class Phase0ArchiveStore {
         } catch { context.rollback(); throw error }
         do { try checkpoints.publish(Phase0JCS.canonical(checkpoint)) }
         catch {
-            // Keine behauptete Rücknahme eines bereits dauerhaften DB-Commits.
-            // Der alte geschützte Zeiger bleibt gültig; load erkennt den Rest.
-            _ = previous
-            throw error
+            // Die Datenbank ist bereits geschrieben. Auch die laufende Sitzung
+            // muss diese Grenze von einem vollständigen Rollback unterscheiden.
+            throw Phase0ArchiveError.unconfirmedCommit
         }
         return valid
     }

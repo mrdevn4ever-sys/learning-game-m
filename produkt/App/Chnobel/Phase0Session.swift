@@ -140,6 +140,11 @@ final class Phase0Session {
         do {
             let saved=try store.save(request:request,draft:draft)
             snapshot=saved; self.draft=draft; selected=[]; errorText=nil; visibleHelp=nil
+        } catch Phase0ArchiveError.unconfirmedCommit {
+            requiresNewContext=true
+            selected=[]
+            visibleHelp=nil
+            errorText="Die letzte Handlung konnte nicht bestätigt werden."
         } catch { errorText="Die Handlung wurde nicht bestätigt. Die vorherige Seite bleibt erhalten." }
     }
     #if DEBUG
