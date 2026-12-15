@@ -166,6 +166,25 @@
         }
       ],
       "observation": "Xcode 27.1. Passed all 65 simulator tests with 65 matching identities. Runtime warning on simulated finger drag, none on the reading tests. Swift 6.4 reported seven passing groups totalling 456 but the xUnit aggregate shape failed validation. Unsigned simulator Release build passed."
+    },
+    {
+      "run": 49652574030,
+      "job": 152929094784,
+      "workflow": "6739d5460828d456487a88aa5e0645c7d17189d2",
+      "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "platform": [
+        "macos-26"
+      ],
+      "runner": 0,
+      "conclusion": "cancelled",
+      "started": "2026-12-15T21:32:18Z",
+      "completed": "2026-12-15T21:47:19Z",
+      "steps": [],
+      "annotations": [
+        "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+      ],
+      "observation": "Second macOS 26 acquisition failed, zero steps. No tests started."
     }
   ],
   "sharedCandidate": false,
@@ -174,10 +193,15 @@
   "candidateApproved": false,
   "mergeAuthorized": false,
   "releaseAuthorized": false,
-  "pendingComparison": {
-    "run": 49652574030,
-    "job": 152929094784,
-    "workflow": "6739d5460828d456487a88aa5e0645c7d17189d2",
-    "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9"
+  "comparisonEvidence": {
+    "commit": "726c4e849dceff44d8e791edfb4594bb3112c49e",
+    "index": "additions/phase0-close-1f5e824-geraete-31-vergleich.json",
+    "sha256": "b9f1e89fe869a543ef4897d9dbccb4169abca8b9a7ca45980ddfb8acffdfc4c0"
+  },
+  "sourcePackage": {
+    "source": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+    "sha256": "f5149e0e79f487b922c2204a87be55b99a82272f086870d2656d403a773e8a4a",
+    "gitFilesVerified": 96,
+    "launcherTest": "SHELL_SYNTAX_AND_SIMULATED_CLI_ONLY"
   }
 }

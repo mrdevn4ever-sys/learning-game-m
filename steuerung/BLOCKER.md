@@ -4,7 +4,7 @@ Stand: 2026-12-15. BETRIEB: IN_ARBEIT. Fortsetzung bis zur fertigen App gemäss 
 
 ## Aktuelle Sperren
 
-- Die zusätzlichen Knoten im Xcode-Bericht waren Laufzeitwarnungen der Leseseite. Die Prüfung bleibt unverändert streng. Unter Xcode 27.1 bestanden die 65 Simulatorfälle auf 1ce15ff. Die Leseseite blieb ohne Warnung. Eine Prioritätswarnung trat beim Fingerstrich auf. Den Paketbericht mit sieben Gruppen und zusammen 456 Tests erkannte der Prüfer nicht. Beide Berichtsschritte sperren. Der Vergleich mit Xcode 26.6 ist am Sicherungspunkt offen. Der aktuelle Status je Quelle steht in phase0-geraete-31.json. Der reale Hardwaretest und die geschützte Bereitstellung fehlen.
+- Die zusätzlichen Knoten im Xcode-Bericht waren Laufzeitwarnungen der Leseseite. Die Prüfung bleibt unverändert streng. Unter Xcode 27.1 bestanden die 65 Simulatorfälle auf 1ce15ff. Die Leseseite blieb ohne Warnung. Eine Prioritätswarnung trat beim Fingerstrich auf. Den Paketbericht mit sieben Gruppen und zusammen 456 Tests erkannte der Prüfer nicht. Beide Berichtsschritte sperren. Die beiden macOS-26-Läufe für 1ce15ff erhielten keinen Runner. Lauf 49652574030 endete nach 15 Minuten mit null Schritten. Kein aktiver Lauf. Der aktuelle Status je Quelle steht in phase0-geraete-31.json. Der reale Hardwaretest und die geschützte Bereitstellung fehlen.
 
 - Auf Intel konnte die unsignierte Simulator-App den Schlüsselbund nicht lesen. Beim lokal signierten Simulator auf macOS 26 bestand dieselbe Speicherprobe. Der Berichtleser verlangt blattförmige Testfälle und lehnte den Xcode-Bericht der Reiseprobe trotz 41 bestandenen Fällen ab. Die korrekte Behandlung der zusätzlichen Knoten, ein vollständiger gemeinsamer Prüflauf und die separate Freigabe sind offen.
 
