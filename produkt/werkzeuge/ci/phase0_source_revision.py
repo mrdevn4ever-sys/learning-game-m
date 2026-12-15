@@ -58,9 +58,21 @@ CORE_TEST = CI + "tests/test_phase0_source_revision.py"
 WIRING_TEST = CI + "tests/test_phase0_revision_wiring.py"
 CONTEXT_TEST = CI + "tests/test_recovery_runner_context.py"
 ROUTING_TEST = CI + "tests/test_phase0_recovery_routing.py"
+STORE_SOURCE = "bed86762a5949958350af66b2f31c6dda9afb5f0"
+STORE_PINS = {
+    "produkt/App/Chnobel/Persistence/Phase0ArchiveStore.swift": (
+        "f3ec0a723070f2c1b4657b1f47e963bed6ba338f",
+        "9aa6d9fd4e362eedec8b8aaa826e5d77d2703a1f3a3fdb763ac0041e2e38aa53", 6813),
+    "produkt/App/Chnobel/Phase0Session.swift": (
+        "c8156cfbc96b2f971474e58dbc1e8603aa5a692d",
+        "c26275a8fbf5beecfc05e9cadab0fb3e9d4b98983e76960db8b1e087063bc1d3", 11669),
+    "produkt/App/ChnobelTests/Phase0StoreTests.swift": (
+        "2aa19b31a68e44094b980cfbcaa484d796bdb24b",
+        "fb5e5217bb30824006b32e1c1dfd991d942f989263e7cc9473156c22fa960bb6", 9336),
+}
 REPLACEMENT_PATHS = frozenset((CI + "recovery_volume.ps1", CONTEXT_TEST, ROUTING_TEST,
                                CI + "phase0_snapshot.py", CI + "phase0_source_revision.py",
-                               CORE_TEST, WIRING_TEST, REGISTRY))
+                               CORE_TEST, WIRING_TEST, REGISTRY, *STORE_PINS))
 GUARD_SOURCE = "fc400b34980be3c3e14b9715e10c061a892e122e"
 GUARD_PINS = {
     CI + "recovery_volume.ps1": ("d3f703198012cdab57f7d57a4e6223b7edcfe4e5",
@@ -508,6 +520,9 @@ def _external_inputs(authority_raw, authority_pin, preservation_raw, receipt_raw
     _need(len(preservation_raw) == authority["preservation"]["bytes"], "Erhaltungslaenge abweichend")
     replacements = _rows(authority["replacements"], _replacement_shape, "Externe Ersatzquellen")
     _need(set(replacements) == REPLACEMENT_PATHS, "Genau die benannten Ersatzquellen erforderlich")
+    for path, (blob, sha256, size) in STORE_PINS.items():
+        _need(_same(replacements[path]["new"], dict(sourceCommit=STORE_SOURCE, sourcePath=path,
+                    mode="100644", blob=blob, sha256=sha256, bytes=size)), "Fremde Speicherquelle: " + path)
     population = authority["population"]
     _shape(population, {"idEncoding", "files", "additionSources"}, "Externe Gesamtpopulation")
     _need(population["idEncoding"] == ID_ENCODING, "Fremde Identitaetsserialisierung")
