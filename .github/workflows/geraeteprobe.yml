@@ -76,7 +76,7 @@ jobs:
           cases=[row for row in tests["ui"]["definitions"] if row["suite"]=="ReiseheftUITests"]
           if len(cases)!=8 or tests["swiftdata"]["expected"]!=35:
               raise SystemExit("Falscher Diagnoseumfang")
-          tests["ui"]={"expected":6,"definitions":cases}
+          tests["ui"]={"expected":len(cases),"definitions":cases}
           summary,tree=extract("summary"),extract("tests")
           fields=("result","totalTestCount","passedTests","failedTests","skippedTests","expectedFailures","errors","failures","disabledTests")
           print("COUNTS",json.dumps({k:summary[k] for k in fields if k in summary}))
