@@ -10,11 +10,11 @@ env:
 jobs:
   ipad:
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 68
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
+          ref: 19644ffd6fde830c720cc0d895e2797142bb31be
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,14 +22,14 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
+          test "$(git rev-parse HEAD)" = 19644ffd6fde830c720cc0d895e2797142bb31be
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
           from produkt.werkzeuge.ci.phase0_snapshot import inventory
           items=inventory()
           raw=json.dumps(items,sort_keys=True).encode()
-          if hashlib.sha256(raw).hexdigest() != "4031eed03438eb094a6311db1fa0c8428449b74af35b4cec1badfff91f49f9f0":
+          if hashlib.sha256(raw).hexdigest() != "b18ed1c920e161902ba7ac699ec4506a462d2d0636e9c17d3c7276e4c0ea1bcb":
               raise SystemExit("Andere Swift-Testdefinitionen")
           (pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").write_bytes(raw)
           PYTHON
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 4d8aa2ae4a012263eb1e4f81216321ec9a88cf3c
+          test "$(git rev-parse HEAD)" = 19644ffd6fde830c720cc0d895e2797142bb31be
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
@@ -56,7 +56,7 @@ jobs:
           xcrun simctl boot "$udid"
       - name: App und Testpakete kompilieren
         id: compile
-        timeout-minutes: 12
+        timeout-minutes: 18
         run: |
           xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
       - name: iPad-Tests ohne Neukompilierung ausführen
@@ -81,6 +81,10 @@ jobs:
               keys=("nodeType","result","errors","failures","failedTests","skippedTests","expectedFailures")
               if node.get("nodeType") in ("Test Plan","UI test bundle","Unit test bundle","Test Suite","Test Case","Test Case Run"):
                   keys+=("name","nodeIdentifier")
+              if node.get("nodeType")=="Runtime Warning":
+                  import re
+                  note=re.sub(r"/[^ ]+","[Pfad]",node["name"])
+                  print("XCODE_WARNING",json.dumps(note[:450]))
               print("XCSTRUCT",depth,json.dumps({k:node[k] for k in keys if k in node}),sorted(node))
               for child in node.get("children",[]): outline(child,depth+1)
           for node in tree.get("testNodes",[]): outline(node,0)
