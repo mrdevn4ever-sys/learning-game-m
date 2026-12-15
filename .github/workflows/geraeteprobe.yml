@@ -1,4 +1,4 @@
-name: Reiseheft · Speicher und sechs Reisewege ohne Freigabe
+name: Reiseheft · Speicher und acht Reisehefttests ohne Freigabe
 on:
   push:
     branches: [ci/reisewahl-probe-17]
@@ -10,11 +10,11 @@ env:
 jobs:
   ipad:
     runs-on: macos-26
-    timeout-minutes: 36
+    timeout-minutes: 44
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
+          ref: 40d4a86d2a11f33fb4c38cfade1a8bbcb5014297
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,14 +22,14 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
+          test "$(git rev-parse HEAD)" = 40d4a86d2a11f33fb4c38cfade1a8bbcb5014297
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
           from produkt.werkzeuge.ci.phase0_snapshot import inventory
           items=inventory()
           raw=json.dumps(items,sort_keys=True).encode()
-          if hashlib.sha256(raw).hexdigest() != "8f083d1f9923aaa573c220ebea892a1fd0ed1db3cd29bd138628beae982842dd":
+          if hashlib.sha256(raw).hexdigest() != "e5a2c77dc4d1eb98a2f056ac66cc09d2aafcd6feab0516c069317909288ecba9":
               raise SystemExit("Andere Swift-Testdefinitionen")
           (pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").write_bytes(raw)
           PYTHON
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
+          test "$(git rev-parse HEAD)" = 40d4a86d2a11f33fb4c38cfade1a8bbcb5014297
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
@@ -56,7 +56,7 @@ jobs:
           xcrun simctl boot "$udid"
       - name: App und Testpakete kompilieren
         id: compile
-        timeout-minutes: 12
+        timeout-minutes: 18
         run: |
           xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
       - name: SwiftData und Reiseheft einschliesslich Reisewahl
@@ -74,17 +74,19 @@ jobs:
               return json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results",k,"--path",sys.argv[1]]))
           tests=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").read_bytes())
           cases=[row for row in tests["ui"]["definitions"] if row["suite"]=="ReiseheftUITests"]
-          if len(cases)!=6 or tests["swiftdata"]["expected"]!=35:
+          if len(cases)!=8 or tests["swiftdata"]["expected"]!=35:
               raise SystemExit("Falscher Diagnoseumfang")
           tests["ui"]={"expected":6,"definitions":cases}
-          summary=extract("summary")
-          print({k:summary.get(k) for k in ("result","totalTestCount","passedTests","failedTests","skippedTests")})
-          tree=extract("tests")
-          def outline(node):
-              print({k:node.get(k) for k in ("nodeType","name","nodeIdentifier","result")})
-              for child in node.get("children",[]):
-                  if child.get("nodeType") in {"Test Plan","Unit test bundle","UI test bundle","Test Suite","Test Case","Test Bundle","Test Plan Configuration"}:
-                      outline(child)
-          for node in tree.get("testNodes",[]): outline(node)
+          summary,tree=extract("summary"),extract("tests")
+          fields=("result","totalTestCount","passedTests","failedTests","skippedTests","expectedFailures","errors","failures","disabledTests")
+          print("COUNTS",json.dumps({k:summary[k] for k in fields if k in summary}))
+          # Nur Struktur und öffentliche Testbezeichner des synthetischen Laufs.
+          def outline(node,depth):
+              keys=("nodeType","result","errors","failures","failedTests","skippedTests","expectedFailures")
+              if node.get("nodeType") in ("Test Plan","UI test bundle","Unit test bundle","Test Suite","Test Case","Test Case Run"):
+                  keys+=("name","nodeIdentifier")
+              print("XCSTRUCT",depth,json.dumps({k:node[k] for k in keys if k in node}),sorted(node))
+              for child in node.get("children",[]): outline(child,depth+1)
+          for node in tree.get("testNodes",[]): outline(node,0)
           print(validate_ipad(summary,tree,tests))
           PY
