@@ -1,6 +1,7 @@
 """Prospektive Phase0-03-Bindung. Historischer Vertrag bleibt unveraendert."""
 from __future__ import annotations
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -128,6 +129,30 @@ def inventory(root: Path = ROOT) -> dict:
             raise ValueError("Leeres/doppeltes qualifiziertes Inventar")
         result[lane] = {"expected": len(rows), "definitions": sorted(rows, key=lambda r: r["id"])}
     return result
+
+
+def _store_test_inventory(historical: dict, sources: list) -> dict:
+    """Bind only the two extended test bodies in the verified bed8676 app tree."""
+    if [row["tree"] for row in sources if row["path"] == "produkt/App"] != [
+            "298a44464680b02f5b0e101dd1a31eaa522ccf50"]:
+        raise ValueError("Fremder App-Quellbaum fuer Speicherrevision")
+    pins = {
+        "ChnobelTests.Phase0StoreTests.checkpointFailurePreservesPriorPageAndBlocksContinuation": (
+            "7aeee2779a758a4108c37ff427a7744f37acc5b6ab7d0656613ebc52ef9fad7e",
+            "f33a2d478fde3bd9004c796ad0d443fa128db1340f892658ed576c6d0615e7bf"),
+        "ChnobelTests.Phase0StoreTests.failureBeforeCommitRollsBackDraftAndDatabase": (
+            "80659101c52fd2c040006a79b90d1faf394779aa221ac1907a6f587268db5787",
+            "fd5793790a50fc630468607fcdfcdfb28b034dfc32ab7d3afca4acedcd24a0b3"),
+    }
+    expected = deepcopy(historical)
+    definitions = expected["swiftdata"]["definitions"]
+    for identity, (old, new) in pins.items():
+        rows = [row for row in definitions if row["id"] == identity]
+        if (len(rows) != 1 or rows[0]["file"] != "produkt/App/ChnobelTests/Phase0StoreTests.swift"
+                or rows[0]["definitionSha256"] != old):
+            raise ValueError("Historische Speicherprobe abweichend: " + identity)
+        rows[0]["definitionSha256"] = new
+    return expected
 
 
 def coverage(root: Path, tests: dict) -> dict:
@@ -266,7 +291,8 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
     tests = inventory(root)
     if {k: v["expected"] for k, v in tests.items()} != EXPECTED_COUNTS:
         raise ValueError("Native Definitionsnenner abweichend")
-    if tests != binding["tests"] or coverage(root, tests) != binding["coverage"]:
+    expected_tests = _store_test_inventory(binding["tests"], source_report["sources"])
+    if tests != expected_tests or coverage(root, tests) != binding["coverage"]:
         raise ValueError("Vorab gebundene Test-/Policyinventur abweichend")
     reviews = archived_verdicts(historical_contract(), root)
     dirty = bool(git("status", "--porcelain", root=root).strip())
