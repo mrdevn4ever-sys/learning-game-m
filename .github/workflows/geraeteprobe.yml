@@ -1,20 +1,21 @@
-name: Reiseheft · Simulator-Diagnose ohne Freigabe
+name: Reiseheft · Schlüsselbund-Test ohne Freigabe
 on:
   push:
-    branches: [ci/heft-simulator-15]
+    branches: [ci/heft-speicherprobe-16]
 permissions:
   contents: read
 env:
   PYTHONDONTWRITEBYTECODE: '1'
   PYTHONUTF8: '1'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
 jobs:
   ipad:
-    runs-on: macos-26
-    timeout-minutes: 40
+    runs-on: macos-15-intel
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 7fd31fc26270aac59a258328b7726286b1745cca
+          ref: 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,14 +23,14 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 7fd31fc26270aac59a258328b7726286b1745cca
+          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
           from produkt.werkzeuge.ci.phase0_snapshot import inventory
           items=inventory()
           raw=json.dumps(items,sort_keys=True).encode()
-          if hashlib.sha256(raw).hexdigest() != "aab1c38c74203d86fc5304fab81116d55edbf202f810e72c99a5edbf8e285ec4":
+          if hashlib.sha256(raw).hexdigest() != "c7f9eab67e3f32932811aba28a1626e40708e25f23291b26f9c7255e9f7745e2":
               raise SystemExit("Andere Swift-Testdefinitionen")
           (pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").write_bytes(raw)
           PYTHON
@@ -37,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 7fd31fc26270aac59a258328b7726286b1745cca
+          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
@@ -53,39 +54,18 @@ jobs:
           PY
           )
           echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
-      - name: App und Testpakete kompilieren
-        id: compile
-        timeout-minutes: 12
+      - name: Simulator-Tests kompilieren
+        id: build
         run: |
-          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO build-for-testing
-      - name: iPad-Tests ohne Neukompilierung ausführen
-        id: device
-        timeout-minutes: 20
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/Unsigned" CODE_SIGNING_ALLOWED=NO build-for-testing
+      - name: SwiftData mit echtem Simulator-Schlüsselbund ohne Signatur
         run: |
-          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO test-without-building
-      - name: Fallzahlen und Identitäten gegen die Vorgaben prüfen
-        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/Unsigned" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO -only-testing:ChnobelTests/Phase0StoreTests -resultBundlePath "$RUNNER_TEMP/Unsigned.xcresult" test-without-building
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Unsigned.xcresult" > "$RUNNER_TEMP/Unsigned.json"
+          grep -q platformCheckpointWritesAndReadsOwnTestValue "$RUNNER_TEMP/Unsigned.json"
+      - name: Vergleich mit lokaler Ad-hoc-Signatur nur im Simulator
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
-          python3 - "$RUNNER_TEMP/iPad.xcresult" <<'PY'
-          import os, pathlib, json, subprocess, sys
-          from produkt.werkzeuge.ci.phase0_evidence import validate_ipad
-          def extract(k):
-              return json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results",k,"--path",sys.argv[1]]))
-          tests=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").read_bytes())
-          print(validate_ipad(extract("summary"),extract("tests"),tests))
-          PY
-      - name: Unsignierter Release-Build für den Simulator
-        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
-        run: |
-          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
-      - name: Swift-Pakettests
-        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
-        run: |
-          xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages" --parallel --num-workers 1 --xunit-output "$RUNNER_TEMP/swift.xml"
-          python - <<'PYTHON'
-          import json, pathlib, os
-          from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
-          folder = pathlib.Path(os.environ["RUNNER_TEMP"])
-          tests = json.loads((folder/"inventory.json").read_bytes())
-          print(validate_swiftpm(folder/"swift.xml",folder/"swift-swift-testing.xml",tests["packages"]))
-          PYTHON
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/Local" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelTests/Phase0StoreTests -resultBundlePath "$RUNNER_TEMP/Local.xcresult" test
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Local.xcresult" > "$RUNNER_TEMP/Local.json"
+          grep -q platformCheckpointWritesAndReadsOwnTestValue "$RUNNER_TEMP/Local.json"
