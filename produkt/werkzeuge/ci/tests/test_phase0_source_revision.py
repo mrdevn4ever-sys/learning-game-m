@@ -729,9 +729,24 @@ class SourceRevisionCoreTests(unittest.TestCase):
         self.assertEqual(set(result), {"sources", "rawFilesScope", "revision"})
         self.assertEqual(result["rawFilesScope"], "HISTORICAL_ORIGINAL_BINDING_ROWS")
         revision = result["revision"]
+        original = {row["path"] for row in self.original["rawFiles"]}
+        def replaced(payload):
+            paths = git(self.root, "diff", "--no-renames", "--name-only", "-z", core.BASE, payload)
+            return original.intersection(paths.decode().split("\0"))
+        historical = replaced(core.COMPATIBILITY_S)
+        self.assertEqual((len(original - historical), len(historical)), (220, 2))
+        self.assertEqual(historical, {
+            "produkt/App/Tools/verify_phase0_static.py",
+            "produkt/Packages/Sources/EvidenceKit/Phase0JSON.swift",
+        })
+        self.assertEqual(replaced(self.payload), historical | {
+            "produkt/App/Chnobel/Persistence/Phase0ArchiveStore.swift",
+            "produkt/App/Chnobel/Phase0Session.swift",
+            "produkt/App/ChnobelTests/Phase0StoreTests.swift",
+        })
         self.assertEqual(revision, dict(manifestSha256=core._hash(self.original_manifest_bytes), payloadCommit=self.payload,
-            candidateCommit=self.candidate, legacyOriginalBindings=222, originalPathsUnchanged=220,
-            originalPathsReplaced=2, originalPathsDeleted=0, newFilesInSixRoots=2, currentFilesInSixRoots=224,
+            candidateCommit=self.candidate, legacyOriginalBindings=222, originalPathsUnchanged=217,
+            originalPathsReplaced=5, originalPathsDeleted=0, newFilesInSixRoots=2, currentFilesInSixRoots=224,
             payloadTrackedFiles=706, controlFiles=1, currentTrackedFiles=707, native="NOT_RUN", authenticated=False))
         self.assertEqual(len(result["sources"]), 6)
         for row, (path, source, tree) in zip(result["sources"], core.ORIGINS):
