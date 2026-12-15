@@ -59,8 +59,18 @@ def _unique_object(pairs):
     return result
 
 
+def _original_contract() -> dict:
+    raw = CONTRACT.read_bytes()
+    original = json.loads(raw, object_pairs_hook=_unique_object)
+    if sha256(raw) != phase0_source_revision.CONTRACT_SHA256:
+        raise ValueError("Originalvertrag nicht unveraendert")
+    return original
+
+
 def contract() -> dict:
-    return json.loads(CONTRACT.read_bytes(), object_pairs_hook=_unique_object)
+    """Prospective expectations for all consumers, including the native driver."""
+    original = _original_contract()
+    return original | {"tests": _store_test_inventory(original["tests"])}
 
 
 def _bound_paths(rows: list, expected: set[str]) -> None:
@@ -131,11 +141,8 @@ def inventory(root: Path = ROOT) -> dict:
     return result
 
 
-def _store_test_inventory(historical: dict, sources: list) -> dict:
-    """Bind only the two extended test bodies in the verified bed8676 app tree."""
-    if [row["tree"] for row in sources if row["path"] == "produkt/App"] != [
-            "298a44464680b02f5b0e101dd1a31eaa522ccf50"]:
-        raise ValueError("Fremder App-Quellbaum fuer Speicherrevision")
+def _store_test_inventory(historical: dict) -> dict:
+    """Bind only the two extended test bodies for the bed8676 app tree."""
     pins = {
         "ChnobelTests.Phase0StoreTests.checkpointFailurePreservesPriorPageAndBlocksContinuation": (
             "7aeee2779a758a4108c37ff427a7744f37acc5b6ab7d0656613ebc52ef9fad7e",
@@ -247,7 +254,9 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
            revision_inputs: dict | None = None) -> dict:
     frozen = contract()
     binding = frozen if binding is None else binding
-    if binding != frozen:
+    original = _original_contract()
+    expected = original | {"tests": _store_test_inventory(original["tests"])}
+    if not phase0_source_revision._same(binding, expected) or not phase0_source_revision._same(frozen, expected):
         raise ValueError("Abweichung vom vorab eingefrorenen Vertrag")
     if (type(binding.get("schemaVersion")) is not int or binding["schemaVersion"] != 1
             or binding.get("assemblyCommit") != ASSEMBLY
@@ -280,8 +289,11 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
                                      "preservation", "candidate_receipt", "candidate_receipt_sha256"}
           or any(value is None for value in revision_inputs.values())):
         raise ValueError("Explizite Eingaben nur vollstaendig fuer separate Pruefkopien")
-    source_report = phase0_source_revision.verify_revision(binding, root, require_clean=require_clean,
+    source_report = phase0_source_revision.verify_revision(original, root, require_clean=require_clean,
                                                            **revision_inputs)
+    if [row["tree"] for row in source_report["sources"] if row["path"] == "produkt/App"] != [
+            "298a44464680b02f5b0e101dd1a31eaa522ccf50"]:
+        raise ValueError("Fremder App-Quellbaum fuer Speicherrevision")
     for row in binding["preservedFiles"] + binding["normativeFiles"]:
         if sha256(_regular_file(root, row["path"]).read_bytes()) != row["sha256"]:
             raise ValueError("Historische/Normquelle veraendert: " + row["path"])
@@ -291,8 +303,7 @@ def verify(binding: dict | None = None, root: Path = ROOT, *, require_clean: boo
     tests = inventory(root)
     if {k: v["expected"] for k, v in tests.items()} != EXPECTED_COUNTS:
         raise ValueError("Native Definitionsnenner abweichend")
-    expected_tests = _store_test_inventory(binding["tests"], source_report["sources"])
-    if tests != expected_tests or coverage(root, tests) != binding["coverage"]:
+    if tests != binding["tests"] or coverage(root, tests) != binding["coverage"]:
         raise ValueError("Vorab gebundene Test-/Policyinventur abweichend")
     reviews = archived_verdicts(historical_contract(), root)
     dirty = bool(git("status", "--porcelain", root=root).strip())
