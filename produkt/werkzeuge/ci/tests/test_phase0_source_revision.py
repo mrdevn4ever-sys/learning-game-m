@@ -12,6 +12,7 @@ import re
 import shutil
 import secrets
 import stat
+import subprocess
 import sys
 from contextlib import ExitStack
 import unittest
@@ -34,10 +35,13 @@ REGISTRY_NEGATIVE_IDS = frozenset((
 REGISTRY_SEMANTIC_ERROR = "Registrydateien/Nenner/uebrige Lanes abweichend"
 
 
+GIT_OPTIONS = ("-c", "core.autocrlf=false", "-c", "commit.gpgsign=false",
+               "-c", "core.hooksPath=/dev/null", "-c", "user.name=Quellrevision-Kernprobe",
+               "-c", "user.email=synthetic@invalid.example")
+
+
 def git(root, *args, data=None):
-    return core._git(root, "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false",
-                     "-c", "core.hooksPath=/dev/null", "-c", "user.name=Quellrevision-Kernprobe",
-                     "-c", "user.email=synthetic@invalid.example", *args, data=data)
+    return core._git(root, *GIT_OPTIONS, *args, data=data)
 
 
 def commit(root, message):
@@ -128,6 +132,8 @@ class _BuildDirectories:
     def __init__(self, runtime, source):
         self.runtime = runtime
         self.source = source
+        self.source_info = core._stat(source)
+        self.source_dirs = self._source_directories()
         self.stack = ExitStack()
         self.closed = False
         self.dirs = {}
@@ -150,6 +156,24 @@ class _BuildDirectories:
         self.closed = True
         self.stack.close()
 
+    def _source_directories(self):
+        # Auch ein Alias auf ein Unterverzeichnis der Quelle ist kein Laufziel.
+        seen = set()
+        pending = [self.source]
+        while pending:
+            path = pending.pop()
+            item = core._stat(path)
+            key = (item.st_dev, item.st_ino)
+            core._need(stat.S_ISDIR(item.st_mode) and item.st_ino, "Quellverzeichnis nicht identifizierbar")
+            if key in seen:
+                continue
+            seen.add(key)
+            with os.scandir(core._fs(path)) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        pending.append(path / entry.name)
+        return seen
+
     @staticmethod
     def _windows_lock(path):
         import ctypes
@@ -170,6 +194,7 @@ class _BuildDirectories:
 
     def pin(self, path, before):
         core._need(stat.S_ISDIR(before.st_mode) and before.st_ino != 0, "Keine Verzeichnisidentitaet")
+        core._need((before.st_dev, before.st_ino) not in self.source_dirs, "Verzeichnisalias in die Quelle")
         if os.name == "nt":
             close, handle = self._windows_lock(path)
             self.stack.callback(close, handle)
@@ -184,8 +209,10 @@ class _BuildDirectories:
         self.dirs[path] = before, fd
 
     def check(self):
+        core._need(os.path.samestat(self.source_info, core._stat(self.source)), "Quellwurzel ersetzt")
         for path, (before, _) in self.dirs.items():
             now = core._stat(path)
+            core._need((now.st_dev, now.st_ino) not in self.source_dirs, "Umleitung in die Quelle")
             core._need(stat.S_ISDIR(now.st_mode) and os.path.samestat(before, now),
                        "Verzeichnisidentitaet abweichend: " + str(path))
         real = self.runtime.resolve(strict=not self.missing)
@@ -206,6 +233,8 @@ class _BuildDirectories:
 
     def prepare(self):
         core._need(not self.closed, "Runtime bereits geschlossen")
+        self.source_dirs.update(self._source_directories())
+        self.check()
         for path in tuple(self.missing):
             self.mkdir(path)  # Auch ein zwischenzeitlich angelegtes Verzeichnis sperrt.
             self.missing.pop(0)
@@ -219,9 +248,20 @@ class _BuildDirectories:
         core._need(not self.closed, "Verzeichnishandles geschlossen")
         self.check()
         fd = self.dirs[directory][1]
-        # subprocess wechselt vor dem Schliessen der Deskriptoren ins Ziel.
-        cwd = Path("/proc/self/fd") / str(fd) if sys.platform.startswith("linux") else directory
-        git(cwd, *args)
+        if fd is None:
+            git(directory, *args)  # Windows hält die Kette gegen Umbenennen gesperrt.
+        else:
+            # fchdir nur im Kindprozess. Kein Pfadlookup des Arbeitsverzeichnisses
+            # und keine Abhängigkeit von Linux-procfs oder einem globalen chdir.
+            env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            env.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+            child = ("import os,sys; fd=int(sys.argv[1]); os.fchdir(fd); os.close(fd); "
+                     "os.execvp('git',sys.argv[2:])")
+            result = subprocess.run(
+                [sys.executable, "-I", "-B", "-S", "-c", child, str(fd), "git",
+                 "--no-replace-objects", "-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false",
+                 *GIT_OPTIONS, *args], env=env, pass_fds=(fd,), capture_output=True, check=False)
+            core._need(result.returncode == 0, "Git-Schreiboperation fehlgeschlagen: " + args[0])
         self.check()
 
     def write(self, path, raw, *, replace=False):
