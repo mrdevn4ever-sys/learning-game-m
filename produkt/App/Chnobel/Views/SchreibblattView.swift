@@ -3,15 +3,16 @@ import PencilKit
 import RecognitionKit
 import SwiftUI
 
-/// Freie Einzelziffern ohne Aufgabenbezug. Weder Zeichnung noch Lesart verlassen diese Seite.
+/// Eine oder zwei freie Ziffern ohne Aufgabenbezug. Weder Zeichnung noch Lesart verlassen diese Seite.
 @MainActor
 struct SchreibblattView: View {
-    @State private var drawing = PKDrawing()
-    @State private var suggestion: Int?
-    @State private var chosen: Int?
-    @State private var previewed = false
-    @State private var confirmed = false
-    @State private var page = UUID()
+    private struct Ink {
+        let id = UUID()
+        var drawing = PKDrawing()
+    }
+
+    @State private var sheet = DigitSheet()
+    @State private var pages = [Ink(), Ink()]
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
 
@@ -24,20 +25,20 @@ struct SchreibblattView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Label("Deine Ziffer", systemImage: "pencil.tip").font(.largeTitle.bold())
+                Label("Dein Schreibblatt", systemImage: "pencil.tip").font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("Schreibe eine Ziffer mit dem Finger oder dem Stift ins Feld. Du kannst auch direkt eine Taste wählen.")
+                Text("Schreibe mit dem Finger oder Stift ins Feld oder tippe eine Ziffer an. Bestätige jede Ziffer einzeln.")
                     .font(.title3)
                 layout {
                     writingArea
                     keypad
                 }
-                if confirmed, let chosen {
-                    Text("Du hast die Ziffer \(chosen) gewählt.")
+                if let text = sheet.confirmedText {
+                    Text(text.count == 1 ? "Du hast die Ziffer \(text) gewählt." : "Deine Ziffern: \(text)")
                         .font(.title2.bold())
                         .accessibilityIdentifier("blatt-bestaetigt")
                 }
-                Text("Hier wird nichts bewertet. Wenn du das Blatt verlässt, verschwindet deine Zeichnung.")
+                Text("Hier wird nichts bewertet. Wenn du das Blatt verlässt, verschwinden deine Zeichnungen.")
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: 860, alignment: .leading)
@@ -49,50 +50,107 @@ struct SchreibblattView: View {
 
     private var writingArea: some View {
         VStack(spacing: 14) {
-            Ziffernfeld { value in
-                drawing = value
-                suggestion = nil
-                chosen = nil
-                previewed = false
-                confirmed = false
+            HStack(alignment: .top, spacing: 12) {
+                field(at: 0)
+                if sheet.fields.count == 2 {
+                    field(at: 1)
+                } else {
+                    Button { sheet.addSecond() } label: {
+                        VStack(spacing: 12) {
+                            Image(systemName: "plus.circle").font(.largeTitle)
+                            Text("Zweite Ziffer").font(.headline)
+                            Text("Wenn du magst").font(.callout)
+                        }
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: 220)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 20))
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(!sheet.current.confirmed)
+                    .accessibilityIdentifier("blatt-zweite")
+                }
             }
-            .id(page)
-            .frame(maxWidth: .infinity)
-            .frame(height: 280)
-            .clipShape(RoundedRectangle(cornerRadius: 20))
-            .overlay {
-                RoundedRectangle(cornerRadius: 20).stroke(.secondary, style: StrokeStyle(lineWidth: 2, dash: [7]))
-                    .allowsHitTesting(false)
-            }
-            .accessibilityLabel("Zeichenfeld für eine Ziffer")
-            .accessibilityIdentifier("blatt-feld")
             Button {
-                suggestion = Self.read(drawing)
-                chosen = suggestion
-                previewed = true
-                confirmed = false
+                let reading = Self.read(pages[sheet.active].drawing)
+                sheet.preview(reading)
             } label: {
                 Label("Ziffer lesen", systemImage: "eye").frame(minHeight: 44)
             }
-            .disabled(drawing.strokes.isEmpty)
+            .disabled(pages[sheet.active].drawing.strokes.isEmpty)
             .accessibilityIdentifier("blatt-lesen")
+            Button("Feld leeren") {
+                let index = sheet.active
+                pages[index] = Ink()
+                sheet.drawingChanged(at: index)
+            }
+            .disabled(pages[sheet.active].drawing.strokes.isEmpty && sheet.current.choice == nil)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("blatt-leeren")
             Button("Neues Blatt") {
-                drawing = PKDrawing()
-                suggestion = nil
-                chosen = nil
-                previewed = false
-                confirmed = false
-                page = UUID()
+                pages = [Ink(), Ink()]
+                sheet = DigitSheet()
             }
             .frame(minHeight: 44)
             .accessibilityIdentifier("blatt-neu")
         }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func field(at index: Int) -> some View {
+        let field = sheet.fields[index]
+        let selected = index == sheet.active
+        let id = pages[index].id
+        let title = index == 0 ? "Erste Ziffer" : "Zweite Ziffer"
+        return VStack(spacing: 8) {
+            Ziffernfeld(original: pages[index].drawing) { value in
+                // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
+                guard pages[index].id == id else { return }
+                pages[index].drawing = value
+                sheet.drawingChanged(at: index)
+            }
+            .id(id)
+            .frame(maxWidth: .infinity)
+            .frame(height: 220)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(selected ? Color.indigo : Color.secondary,
+                            style: StrokeStyle(lineWidth: selected ? 3 : 2, dash: selected ? [] : [7]))
+                    .allowsHitTesting(false)
+            }
+            .accessibilityLabel("Zeichenfeld für die " + (index == 0 ? "erste" : "zweite") + " Ziffer")
+            .accessibilityIdentifier(index == 0 ? "blatt-feld" : "blatt-feld-2")
+            Button { sheet.select(index) } label: {
+                VStack {
+                    Text(title)
+                    Label(field.choice.map(String.init) ?? "—",
+                          systemImage: field.confirmed ? "checkmark.circle.fill" : "pencil")
+                        .font(.title3.bold())
+                }
+                .frame(maxWidth: .infinity, minHeight: 48)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(title + ", " + (field.choice.map(String.init) ?? "leer"))
+            .accessibilityValue(field.confirmed ? "Bestätigt" : "Noch offen")
+            .accessibilityHint("Zum Ändern auswählen")
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityIdentifier("blatt-feldwahl-" + String(index + 1))
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var keypad: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            if previewed {
-                if let suggestion {
+        let chosen = sheet.current.choice
+        return VStack(alignment: .leading, spacing: 14) {
+            if sheet.fields.count == 2 {
+                Text(sheet.active == 0 ? "Erste Ziffer ändern" : "Zweite Ziffer wählen")
+                    .font(.headline)
+                Text("Tippe zum Ändern unter ein Feld.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            if sheet.current.previewed {
+                if let suggestion = chosen {
                     Text("Ich lese vielleicht \(suggestion). Stimmt das?")
                 } else {
                     Text("Ich bin mir nicht sicher. Welche Ziffer meinst du?")
@@ -104,8 +162,7 @@ struct SchreibblattView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach([1,2,3,4,5,6,7,8,9,0], id: \.self) { number in
                     Button {
-                        chosen = number
-                        confirmed = false
+                        sheet.choose(number)
                     } label: {
                         Text(String(number)).font(.title2.bold())
                             .frame(maxWidth: .infinity, minHeight: 50)
@@ -122,10 +179,10 @@ struct SchreibblattView: View {
                     .keyboardShortcut(KeyEquivalent(Character(String(number))), modifiers: [])
                 }
             }
-            Button("Das meine ich") { confirmed = true }
+            Button("Das meine ich") { sheet.confirm() }
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 .keyboardShortcut(.defaultAction)
-                .disabled(chosen == nil || confirmed)
+                .disabled(chosen == nil || sheet.current.confirmed)
                 .accessibilityIdentifier("blatt-bestaetigen")
         }
         .padding(18)
@@ -152,6 +209,7 @@ struct SchreibblattView: View {
 }
 
 private struct Ziffernfeld: UIViewRepresentable {
+    let original: PKDrawing
     let changed: (PKDrawing) -> Void
 
     func makeUIView(context: Context) -> PKCanvasView {
@@ -161,6 +219,7 @@ private struct Ziffernfeld: UIViewRepresentable {
         view.drawingPolicy = .anyInput
         view.tool = PKInkingTool(.pen, color: .black, width: 7)
         view.isScrollEnabled = false
+        if !original.strokes.isEmpty { view.drawing = original }
         view.delegate = context.coordinator
         return view
     }

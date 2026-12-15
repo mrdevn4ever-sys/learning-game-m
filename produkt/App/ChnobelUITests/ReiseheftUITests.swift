@@ -101,6 +101,44 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
     }
 
+    @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {
+        let app = start()
+        tap("station-schreiben", in: app)
+        let result = app.staticTexts["blatt-bestaetigt"]
+        let add = app.buttons["blatt-zweite"]
+        let confirm = app.buttons["blatt-bestaetigen"]
+        XCTAssertTrue(add.waitForExistence(timeout: 8))
+        tap("blatt-ziffer-1", in: app)
+        XCTAssertFalse(add.isEnabled)
+        tap("blatt-bestaetigen", in: app)
+        tap("blatt-zweite", in: app)
+        XCTAssertFalse(result.exists)
+        XCTAssertFalse(confirm.isEnabled)
+        tap("blatt-ziffer-5", in: app)
+        XCTAssertFalse(result.exists)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(result.label, "Deine Ziffern: 15")
+
+        tap("blatt-feldwahl-1", in: app)
+        tap("blatt-ziffer-5", in: app)
+        XCTAssertFalse(result.exists)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(result.label, "Deine Ziffern: 55")
+        tap("blatt-feldwahl-2", in: app)
+        tap("blatt-leeren", in: app)
+        XCTAssertFalse(result.exists)
+        XCTAssertFalse(confirm.isEnabled)
+        tap("blatt-ziffer-1", in: app)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(result.label, "Deine Ziffern: 51")
+
+        tap("blatt-neu", in: app)
+        XCTAssertFalse(result.exists)
+        XCTAssertFalse(app.buttons["blatt-feldwahl-2"].exists)
+        XCTAssertFalse(add.isEnabled)
+        XCTAssertFalse(confirm.isEnabled)
+    }
+
     @MainActor func testIndependentProfileDrafts() {
         let app = start()
         tap("station-rechnen", in: app)
