@@ -189,9 +189,13 @@ def _transport_directory(token: str, root: Path) -> Path:
     if any(part in ("", ".", "..") for part in parts):
         raise ValueError("Leere oder relative Pfadkomponente")
     folder = Path(token)
+    roots = tuple(phase0_source_revision._stat(source) for source in (ROOT, root))
     for parent in reversed((folder, *folder.parents)):
-        if not stat.S_ISDIR(phase0_source_revision._stat(parent).st_mode):
+        info = phase0_source_revision._stat(parent)
+        if not stat.S_ISDIR(info.st_mode) or not info.st_ino:
             raise ValueError("Revisionspfad ist kein Verzeichnis")
+        if any(os.path.samestat(info, source) for source in roots):
+            raise ValueError("Revisionsdaten im Checkout")
     if any(folder.resolve(strict=True).is_relative_to(source.resolve(strict=True))
            for source in (ROOT, root)):
         raise ValueError("Revisionsdaten im Checkout")
