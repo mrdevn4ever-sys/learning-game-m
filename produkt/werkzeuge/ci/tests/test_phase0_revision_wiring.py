@@ -10,7 +10,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -25,106 +24,135 @@ from produkt.werkzeuge.ci.tests import test_phase0_source_revision as fixture_to
 
 SOURCE_ROOT = Path(__file__).resolve().parents[4]
 OWN_PATHS = (core.CI + "phase0_snapshot.py", core.CI + "phase0_preflight.py",
-             core.CI + "tests/test_phase0_revision_wiring.py")
+             core.CI + "tests/test_phase0_revision_wiring.py", core.CI + "phase0_run.py")
 
 
-def build_fixture(source_root, evidence):
-    """Aktuelle Quelle, nie historische Testumlenkung; Freeze vor verify/Lauf."""
-    evidence.mkdir(parents=True, exist_ok=False)
-    root = evidence / "c"
-    git = fixture_tools.git
-    source_sha = git(source_root, "rev-parse", "HEAD").decode().strip()
-    git(source_root, "clone", "--shared", "--no-checkout", str(source_root), str(root))
-    git(root, "config", "core.longpaths", "true")
-    git(root, "checkout", "--detach", source_sha)
-    for path in OWN_PATHS:
-        (root / path).write_bytes((source_root / path).read_bytes())
-    # Ein aktuelles C darf Quelle sein; das neue S enthaelt kein Manifest.
-    (root / core.MANIFEST).unlink(missing_ok=True)
-    registry = core._json(git(root, "show", core.BASE + ":" + core.REGISTRY))
-    additions, discovered = {}, {}
-    for lane, extras in (("swift-static", [core.STATIC_TEST]),
-                         ("phase0-ci", sorted(core.NEW_TESTS))):
-        row = registry["suites"][lane]
-        files = [r["path"] for r in row["files"]] + extras
-        found = fixture_tools.identities(root, files)
-        discovered.update(found)
-        original_ids = sorted(i for r in row["files"] for i in found[r["path"]])
-        if len(original_ids) != row["expected"] or core._id_digest(original_ids) != row["idsSha256"]:
-            raise ValueError("Originale Testpopulation veraendert")
-        added = [dict(path=p, sha256=core._hash((root / p).read_bytes()), ids=found[p]) for p in extras]
-        additions[lane] = dict(originalIds=original_ids, files=added)
-        ids = sorted(original_ids + [i for r in added for i in r["ids"]])
-        row.update(expected=len(ids), idsSha256=core._id_digest(ids),
-                   files=sorted(row["files"] + [dict(path=r["path"], sha256=r["sha256"]) for r in added],
-                                key=lambda r: r["path"]))
-    (root / core.REGISTRY).write_bytes(fixture_tools.json_bytes(registry))
-    payload = fixture_tools.commit(root, "Synthetischer aktueller Verdrahtungspayload [skip ci]")
-    state = SimpleNamespace(root=root, base=core._inventory(str(root), core.BASE), additions=additions)
-    manifest = fixture_tools.SourceRevisionCoreTests.make_manifest.__func__(state, payload)
-    manifest_bytes = fixture_tools.json_bytes(manifest)
-    (root / core.MANIFEST).write_bytes(manifest_bytes)
-    candidate = fixture_tools.commit(root, "Synthetische separate Manifestaddition [skip ci]")
-    original = core._json(git(root, "show", core.BASE + ":" + core.CONTRACT))
-    frozen = dict(scope="SYNTHETIC_ONLY_NOT_PRODUCT_CANDIDATE", sourceHead=source_sha,
-                  payload=payload, candidate=candidate, manifestSha256=core._hash(manifest_bytes),
-                  inventory=core._inventory(str(root), candidate), additions=additions,
-                  identitiesByFile=discovered, registry=registry, native="NOT_RUN",
+def bind_source(fixture):
+    """Nur ein bereits gebundener Kandidat darf die aktuellen Gegenproben liefern."""
+    source = fixture.source_root
+    core._need(source == SOURCE_ROOT, "Abweichende Wiring-Quellwurzel")
+    for path, loaded in zip(OWN_PATHS, (snapshot.__file__, preflight.__file__, __file__, driver.__file__)):
+        core._need(Path(loaded).resolve() == source / path
+                   and core._read(source / path) == core._blob(str(source), fixture.expected[path]),
+                   "Geladene Wiring-Quelle ist nicht gebunden: " + path)
+    head = fixture_tools.git(source, "rev-parse", "HEAD").decode().strip()
+    # Die echte Abnahmequelle darf hier nur mit dem externen CI-Transport
+    # geprueft werden. Keine synthetische Quittung fuer den echten Checkout.
+    actual = snapshot.verify(root=source, require_clean=True)
+    revision = actual["revision"]
+    inventory = core._inventory(str(source), head)
+    core._need(head == actual["checkoutSha"] == revision["candidateCommit"]
+               and inventory == {**fixture.expected, core.MANIFEST: inventory[core.MANIFEST]}
+               and core._inventory(str(source), revision["payloadCommit"]) == fixture.expected,
+               "Quelle stimmt nicht mit dem vollstaendigen aktuellen S/C ueberein")
+    return head
+
+
+def build_fixture(add_cleanup):
+    with contextlib.closing(fixture_tools.CurrentRevisionFixture.load()) as fixture:
+        head = bind_source(fixture)
+        fixture.build()
+    # build() schliesst seine Handles. Die Gegenproben arbeiten ausschliesslich
+    # mit erneut gebundenen Verzeichnissen derselben Identitaet bis tearDown.
+    original = fixture.directories
+    original.check()
+    dirs = fixture_tools._BuildDirectories(fixture.runtime, fixture.source_root)
+    add_cleanup(dirs.close)
+    for path, (before, _) in original.dirs.items():
+        if path not in dirs.dirs:
+            dirs.pin(path, before)
+    original.check()
+    dirs.check()
+    fixture.directories = dirs
+    frozen = dict(scope="SYNTHETIC_ONLY_NOT_PRODUCT_CANDIDATE", sourceHead=head,
+                  payload=fixture.payload, candidate=fixture.candidate,
+                  manifestSha256=core._hash(fixture.original_manifest_bytes),
+                  inventory=core._inventory(str(fixture.root), fixture.candidate),
+                  additions=fixture.additions, authoritySha256=fixture.authority_pin,
+                  identitiesByFile={r["path"]: r["ids"] for r in fixture.authority["population"]["files"]},
+                  registry=core._json(fixture.replacement_bytes[core.REGISTRY]), native="NOT_RUN",
                   candidateApproved=False, mergeAuthorized=False, releaseAuthorized=False)
-    (evidence / "freeze.json").write_bytes(fixture_tools.json_bytes(frozen))
-    return SimpleNamespace(root=root, evidence=evidence, payload=payload, candidate=candidate,
-                           manifest=manifest, original=original, frozen=frozen)
+    dirs.write(fixture.evidence / "freeze.json", fixture_tools.json_bytes(frozen))
+    probes = fixture.evidence / "probes.jsonl"
+    dirs.write(probes, b"")
+    fixture.probes_identity = core._stat(probes)
+    return fixture
+
+
+def synthetic_inputs(fixture, receipt):
+    """Nur fuer den isolierten Klon. Niemals an den echten Driver weiterreichen."""
+    return dict(replacement_authority=fixture.authority_raw,
+                replacement_authority_sha256=fixture.authority_pin,
+                preservation=fixture.preservation_raw,
+                candidate_receipt=receipt["raw"], candidate_receipt_sha256=receipt["sha256"])
 
 
 class RevisionWiringTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        value = os.environ.get("CHNOBEL_REVISION_RUNTIME")
-        if not value:
-            raise ValueError("Explizite Preflight-Quellrevisionsruntime fehlt")
-        runtime = Path(value).resolve()
-        if runtime.is_relative_to(SOURCE_ROOT) or (os.name == "nt" and runtime.drive.upper() != "F:"):
-            raise ValueError("Echte externe Quellrevisionsruntime erforderlich")
-        parent = Path(tempfile.mkdtemp(prefix="wiring-", dir=runtime))
-        cls.fixture = build_fixture(SOURCE_ROOT, parent / "f")
+        cls.fixture = build_fixture(cls.addClassCleanup)
         cls.root = cls.fixture.root
 
     def setUp(self):
-        fixture_tools.git(self.root, "reset", "--hard", self.fixture.candidate)
-        fixture_tools.git(self.root, "clean", "-fdx")
+        self.fixture.directories.run_git(self.root, "reset", "--hard", self.fixture.candidate)
+        self.fixture.directories.run_git(self.root, "clean", "-fdx")
 
     def tearDown(self):
-        fixture_tools.git(self.root, "reset", "--hard", self.fixture.candidate)
-        fixture_tools.git(self.root, "clean", "-fdx")
+        self.fixture.directories.run_git(self.root, "reset", "--hard", self.fixture.candidate)
+        self.fixture.directories.run_git(self.root, "clean", "-fdx")
 
     def record(self, **data):
-        with (self.fixture.evidence / "probes.jsonl").open("a", encoding="utf-8") as stream:
+        dirs = self.fixture.directories
+        dirs.check()
+        path = self.fixture.evidence / "probes.jsonl"
+        identity = self.fixture.probes_identity
+        core._need(os.path.samestat(core._stat(path), identity), "Fremdes Probenziel")
+        flags = os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
+        with os.fdopen(os.open(core._fs(path), flags), "a", encoding="utf-8", newline="\n") as stream:
+            opened = os.fstat(stream.fileno())
+            core._need(os.path.samestat(opened, identity) and opened.st_nlink == 1, "Umgeleitete Probendatei")
+            dirs.check()
             stream.write(json.dumps(dict(id=self.id(), **data), sort_keys=True) + "\n")
+        dirs.check()
 
-    def rejected(self):
+    def rejected(self, *, payload=None, reason=None):
         # Jede Mutation vor Pruefung extern binden; Rohmanifest nicht ueberschreiben.
         manifest = self.root / core.MANIFEST
         raw = manifest.read_bytes() if manifest.exists() else None
         if raw is not None:
-            (self.fixture.evidence / (self._testMethodName + ".manifest")).write_bytes(raw)
+            self.fixture.directories.write(self.fixture.evidence / (self._testMethodName + ".manifest"), raw)
         self.record(event="negative-freeze", head=fixture_tools.git(self.root, "rev-parse", "HEAD").decode().strip(),
                     manifestSha256=core._hash(raw) if raw is not None else None,
                     status=fixture_tools.git(self.root, "status", "--porcelain", "--untracked-files=all").decode())
+        receipt = self.fixture.synthetic_receipt(
+            candidate=fixture_tools.git(self.root, "rev-parse", "HEAD").decode().strip(),
+            payload=self.fixture.payload if payload is None else payload,
+            manifest_raw=self.fixture.original_manifest_bytes if raw is None else raw,
+            purpose="wiring-negative:" + self.id())
+        inputs = synthetic_inputs(self.fixture, receipt)
         with self.assertRaises(ValueError) as caught:
-            snapshot.verify(root=self.root)
+            snapshot.verify(root=self.root, revision_inputs=inputs)
+        if reason is not None:
+            self.assertEqual(str(caught.exception), reason)
         self.record(event="negative", error=str(caught.exception))
 
-    def manifest_mutation(self, change):
+    def manifest_mutation(self, change, *, reason=None):
         manifest = copy.deepcopy(self.fixture.manifest)
         change(manifest)
-        (self.root / core.MANIFEST).write_bytes(fixture_tools.json_bytes(manifest))
-        fixture_tools.git(self.root, "add", core.MANIFEST)
-        fixture_tools.git(self.root, "commit", "--amend", "--no-edit")
-        self.rejected()
+        self.assertNotEqual(manifest, self.fixture.manifest)
+        dirs = self.fixture.directories
+        dirs.write(self.root / core.MANIFEST, fixture_tools.json_bytes(manifest), replace=True)
+        dirs.run_git(self.root, "add", core.MANIFEST)
+        dirs.run_git(self.root, "commit", "--amend", "--no-edit")
+        self.rejected(reason=reason)
 
     def test_positive_current_s_to_c_retains_every_boundary(self):
-        result = snapshot.verify(root=self.root, require_clean=True)
-        report = core.verify_revision(self.fixture.original, self.root, require_clean=True)
+        inputs = synthetic_inputs(self.fixture, self.fixture.receipt)
+        result = snapshot.verify(root=self.root, require_clean=True, revision_inputs=inputs)
+        report = core.verify_revision(self.fixture.original, self.root, require_clean=True, **inputs)
+        self.assertEqual(result["revision"]["payloadTrackedFiles"], 706)
+        self.assertEqual(result["revision"]["currentTrackedFiles"], 707)
+        self.assertEqual(result["revision"]["controlFiles"], 1)
         self.assertEqual(result["revision"], report["revision"])
         self.assertEqual(result["rawFilesScope"], "HISTORICAL_ORIGINAL_BINDING_ROWS")
         self.assertEqual(result["rawFiles"], 222)
@@ -188,7 +216,7 @@ class RevisionWiringTests(unittest.TestCase):
         original = copy.deepcopy(self.fixture.original)
         original["revision"] = self.fixture.manifest
         with patch.object(snapshot, "contract", return_value=original), self.assertRaises(ValueError):
-            snapshot.verify(root=self.root)
+            snapshot.verify(root=self.root, revision_inputs=synthetic_inputs(self.fixture, self.fixture.receipt))
 
     def test_real_driver_binding_failure_precedes_all_native_commands(self):
         (self.root / core.MANIFEST).unlink()
@@ -221,6 +249,117 @@ class RevisionWiringTests(unittest.TestCase):
                 preflight.main()
         child.assert_not_called()
         self.record(event="unit/synthetic-preflight-nonexecution", children=0, native="NOT_RUN")
+
+
+    def population_mutation(self, change):
+        # Die Untergrenze umfasst auch alle 31 bisherigen Wiring-IDs.
+        target = "test_phase0_revision_wiring.RevisionWiringTests.test_missing_manifest_has_no_fallback"
+
+        def mutate(manifest):
+            rows = {row["path"]: row["ids"] for row in manifest["testAdditions"]["phase0-ci"]["files"]}
+            wiring, other = rows[core.WIRING_TEST], rows[core.CORE_TEST]
+            self.assertEqual(wiring.count(target), 1)
+            self.assertNotIn(target, core.PROPOSED_ADDITION_IDS)
+            self.assertNotIn(target, other)
+            change(wiring, other, target)
+            wiring.sort()
+            other.sort()
+
+        self.manifest_mutation(mutate, reason="Manifestpopulation abweichend von externer Untergrenze")
+
+    def test_preservation02b_current_id_deleted(self):
+        self.population_mutation(lambda ids, other, target: ids.remove(target))
+
+    def test_preservation02b_current_id_duplicate(self):
+        self.population_mutation(lambda ids, other, target: ids.append(target))
+
+    def test_preservation02b_current_id_replaced_same_count(self):
+        def replace(ids, other, target):
+            foreign = target + "_synthetic"
+            self.assertNotIn(foreign, ids + other)
+            before = len(ids)
+            ids[ids.index(target)] = foreign
+            self.assertEqual(len(set(ids)), before)
+        self.population_mutation(replace)
+
+    def test_preservation02b_current_id_wrong_source_file(self):
+        def move(ids, other, target):
+            before = sorted(ids + other)
+            other.append(ids.pop(ids.index(target)))
+            self.assertEqual(sorted(ids + other), before)
+        self.population_mutation(move)
+
+    def test_preservation02b_foreign_replacement_blob(self):
+        def substitute(manifest):
+            rows = {r["path"]: r for r in manifest["deltaFiles"]}
+            target = rows[core.WIRING_TEST]["new"]
+            foreign = rows[core.CORE_TEST]["new"]["blob"]
+            self.assertNotEqual(target["blob"], foreign)
+            target["blob"] = foreign
+        self.manifest_mutation(substitute, reason="BASE-Delta ohne angenommene Ersatzquelle")
+
+    def test_preservation02b_missing_compatibility_receipt(self):
+        inputs = synthetic_inputs(self.fixture, self.fixture.receipt)
+        del inputs["candidate_receipt"]
+        del inputs["candidate_receipt_sha256"]
+        self.record(event="negative-freeze", candidate=self.fixture.candidate,
+                    supplied=sorted(inputs), authoritySha256=self.fixture.authority_pin)
+        with self.assertRaisesRegex(ValueError, "^Unvollstaendige externe Ersatzautorisierung$"):
+            core.verify_revision(self.fixture.original, self.root, require_clean=True, **inputs)
+        with self.assertRaises(ValueError):
+            snapshot.verify(root=self.root, require_clean=True, revision_inputs=inputs)
+
+    def payload_mutation(self, path, raw, reason):
+        # Die Vorabquelle bleibt unveraendert. Nur die negativen Zielbytes
+        # aendern sich. Die Quittung bindet genau das mutierte neue S/C-Paar.
+        old = self.fixture.replacement_bytes[path]
+        self.assertNotEqual(old, raw)
+        self.record(event="negative-payload-plan", path=path, before=core._hash(old),
+                    after=core._hash(raw), authoritySha256=self.fixture.authority_pin)
+        dirs = self.fixture.directories
+        dirs.run_git(self.root, "reset", "--hard", self.fixture.payload)
+        self.assertEqual(core._read(self.root / path), old)
+        dirs.write(self.root / path, raw, replace=True)
+        payload = self.fixture._commit(dirs, "Synthetische Wiring-Gegenprobe [skip ci]")
+        inventory = core._inventory(str(self.root), payload)
+        self.assertEqual(set(inventory), set(self.fixture.expected))
+        self.assertEqual([p for p in inventory if inventory[p] != self.fixture.expected[p]], [path])
+        self.assertEqual(inventory[path]["sha256"], core._hash(raw))
+        manifest = self.fixture.make_manifest(payload)
+        dirs.write(self.root / core.MANIFEST, fixture_tools.json_bytes(manifest))
+        self.fixture._commit(dirs, "Kontrolldatei der Gegenprobe [skip ci]")
+        self.rejected(payload=payload, reason=reason)
+
+    def test_preservation02b_old_helper_rebinding(self):
+        path = core.CI + "recovery_volume.ps1"
+        old = fixture_tools.git(self.root, "show", core.COMPATIBILITY_C + ":" + path)
+        self.payload_mutation(path, old, "C0-Payload->S nicht exakt autorisiert")
+
+    def test_preservation02b_unauthorized_registry_replacement(self):
+        raw = self.fixture.replacement_bytes[core.REGISTRY]
+        changed = raw + b"\n"
+        # Gleiches JSON ohne autorisierte Rohbindung ist unzulaessig.
+        self.assertTrue(core._same(core._json(raw), core._json(changed)))
+        self.payload_mutation(core.REGISTRY, changed, "Ersatzblob/Modus abweichend")
+
+    def test_preservation02b_unbound_added_span(self):
+        path = core.WIRING_TEST
+        old = fixture_tools.git(self.root, "show", core.COMPATIBILITY_C + ":" + path)
+        raw = self.fixture.replacement_bytes[path]
+        edits = self.fixture.replacements[path]["edits"]
+        core._edits(old, raw, edits)
+        changed = raw + b"\n# Nicht gebundene synthetische Zusatzspanne.\n"
+        with self.assertRaisesRegex(ValueError, "^Ungebundene Aenderung nach Ersatzspanne$"):
+            core._edits(old, changed, edits)
+        self.payload_mutation(path, changed, "Ersatzblob/Modus abweichend")
+
+    def test_preservation02b_wrong_context_pin(self):
+        path = core.ROUTING_TEST
+        raw = self.fixture.replacement_bytes[path]
+        pin = core.GUARD_PINS[core.CONTEXT_TEST][1].encode("ascii")
+        self.assertEqual(raw.count(pin), 1)
+        changed = raw.replace(pin, b"0" * 64)
+        self.payload_mutation(path, changed, "Ersatzblob/Modus abweichend")
 
 
 def manifest_case(name, change):
