@@ -1,7 +1,7 @@
-name: Reiseheft · Simulator-Diagnose ohne Freigabe
+name: Reiseheft · Speicher und sechs Reisewege ohne Freigabe
 on:
   push:
-    branches: [ci/heft-simulator-15]
+    branches: [ci/reisewahl-probe-17]
 permissions:
   contents: read
 env:
@@ -10,11 +10,11 @@ env:
 jobs:
   ipad:
     runs-on: macos-26
-    timeout-minutes: 48
+    timeout-minutes: 36
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          ref: 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -22,14 +22,14 @@ jobs:
       - name: Vorab gebundene Swift-Testdefinitionen
         id: binding
         run: |
-          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          test "$(git rev-parse HEAD)" = 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
           python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
           python - <<'PYTHON'
           import os,json,hashlib,pathlib
           from produkt.werkzeuge.ci.phase0_snapshot import inventory
           items=inventory()
           raw=json.dumps(items,sort_keys=True).encode()
-          if hashlib.sha256(raw).hexdigest() != "c7f9eab67e3f32932811aba28a1626e40708e25f23291b26f9c7255e9f7745e2":
+          if hashlib.sha256(raw).hexdigest() != "8f083d1f9923aaa573c220ebea892a1fd0ed1db3cd29bd138628beae982842dd":
               raise SystemExit("Andere Swift-Testdefinitionen")
           (pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").write_bytes(raw)
           PYTHON
@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 2f78a1b26d32d1dc5dc6e3ec5339081fd5a966db
+          test "$(git rev-parse HEAD)" = 1a59955a299ee0a1e49bf3abac8c3907fe7d8d39
           xcodebuild -version
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
@@ -59,11 +59,11 @@ jobs:
         timeout-minutes: 12
         run: |
           xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
-      - name: iPad-Tests ohne Neukompilierung ausführen
+      - name: SwiftData und Reiseheft einschliesslich Reisewahl
         id: device
-        timeout-minutes: 30
+        timeout-minutes: 22
         run: |
-          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test-without-building
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelTests -only-testing:ChnobelUITests/ReiseheftUITests test-without-building
       - name: Fallzahlen und Identitäten gegen die Vorgaben prüfen
         if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
         run: |
@@ -73,20 +73,18 @@ jobs:
           def extract(k):
               return json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results",k,"--path",sys.argv[1]]))
           tests=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"inventory.json").read_bytes())
-          print(validate_ipad(extract("summary"),extract("tests"),tests))
+          cases=[row for row in tests["ui"]["definitions"] if row["suite"]=="ReiseheftUITests"]
+          if len(cases)!=6 or tests["swiftdata"]["expected"]!=35:
+              raise SystemExit("Falscher Diagnoseumfang")
+          tests["ui"]={"expected":6,"definitions":cases}
+          summary=extract("summary")
+          print({k:summary.get(k) for k in ("result","totalTestCount","passedTests","failedTests","skippedTests")})
+          tree=extract("tests")
+          def outline(node):
+              print({k:node.get(k) for k in ("nodeType","name","nodeIdentifier","result")})
+              for child in node.get("children",[]):
+                  if child.get("nodeType") in {"Test Plan","Unit test bundle","UI test bundle","Test Suite","Test Case","Test Bundle","Test Plan Configuration"}:
+                      outline(child)
+          for node in tree.get("testNodes",[]): outline(node)
+          print(validate_ipad(summary,tree,tests))
           PY
-      - name: Unsignierter Release-Build für den Simulator
-        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
-        run: |
-          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
-      - name: Swift-Pakettests
-        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
-        run: |
-          xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages" --parallel --num-workers 1 --xunit-output "$RUNNER_TEMP/swift.xml"
-          python - <<'PYTHON'
-          import json, pathlib, os
-          from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
-          folder = pathlib.Path(os.environ["RUNNER_TEMP"])
-          tests = json.loads((folder/"inventory.json").read_bytes())
-          print(validate_swiftpm(folder/"swift.xml",folder/"swift-swift-testing.xml",tests["packages"]))
-          PYTHON
