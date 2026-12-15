@@ -1,0 +1,79 @@
+{
+  "scope": "PREPARATION_AND_DIAGNOSTICS",
+  "date": "2026-12-15",
+  "decision": "docs/adr/0012-geraeteproben-und-lernheft.md",
+  "evidence": {
+    "privateRepository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "c279d7b5377f65a5d32b5791577f6fc8d1286b64",
+    "index": "additions/phase0-close-1f5e824-geraete-29.json",
+    "sha256": "2d139bbb93c1884625e5f5b09e28964441baf7a05e0d88e67640cc86f4e175db",
+    "filesVerified": 71
+  },
+  "syntheticOnly": {
+    "ci": "a553d9ce9c11c027acf0635418c86dc90e7349a7",
+    "app": "bed86762a5949958350af66b2f31c6dda9afb5f0",
+    "fixture": "5744d0674acdf624be327768109745bbfc70a5ca",
+    "replacementCount": 11,
+    "inventorySha256": "789376886b9a4be974b5afbb423131831ba86835ab792304a9dad12d9312085b",
+    "tests": 1374,
+    "transportProbes": 12,
+    "storageProbes": 5,
+    "allIdentitiesVerified": true,
+    "failedTrialsPreserved": [
+      2,
+      3
+    ]
+  },
+  "windows": {
+    "run": 49608654742,
+    "job": 152771569656,
+    "workflow": "c7e1c641c289b083ba29de733799713264625c97",
+    "source": "fc400b34980be3c3e14b9715e10c061a892e122e",
+    "platform": "windows-latest",
+    "runner": 1000002128,
+    "passing": [
+      46,
+      83
+    ],
+    "setup": true,
+    "cleanup": true,
+    "scope": "SEPARATE_GUARD_SOURCE"
+  },
+  "learningNotebook": {
+    "branch": "feat/schreibblatt-14",
+    "source": "355155cf30b0d229b6e94f9ceddc2e5704ea48ad",
+    "linuxSwift": 452,
+    "verifiedReport": true,
+    "staticTests": 102,
+    "inventorySha256": "aab1c38c74203d86fc5304fab81116d55edbf202f810e72c99a5edbf8e285ec4",
+    "swiftDataDefinitions": 34,
+    "uiDefinitions": 25,
+    "phase1Accepted": false,
+    "phase2Accepted": false
+  },
+  "appleDiagnostics": [
+    {
+      "run": 49608654742,
+      "job": 152771569025,
+      "workflow": "c7e1c641c289b083ba29de733799713264625c97",
+      "source": "bed86762a5949958350af66b2f31c6dda9afb5f0"
+    },
+    {
+      "run": 49609935714,
+      "job": 152776136187,
+      "workflow": "252cdb3d3a0a3ddd422eba8da333a530db5cd68a",
+      "source": "e4f8419e52bb64ed85c767e17ce1c082e951fb37"
+    },
+    {
+      "run": 49611370418,
+      "job": 152781300099,
+      "workflow": "0067d5b948f29cb5ef1aab47b135fc21123bb188",
+      "source": "e05ab75dc037635785be59a3f31c1be8854f7893"
+    }
+  ],
+  "phase0Complete": false,
+  "authenticated": false,
+  "candidateApproved": false,
+  "mergeAuthorized": false,
+  "releaseAuthorized": false
+}

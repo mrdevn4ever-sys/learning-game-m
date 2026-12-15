@@ -29,7 +29,7 @@
     "hostStorage": "NOT_AUTHORISED"
   },
   "nextOrder": "P0-EXTERNAL-INPUT-TRANSPORT",
-  "latestPhase0Diagnostics": "steuerung/pruefindex/phase0-transport-28.json",
+  "latestPhase0Diagnostics": "steuerung/pruefindex/phase0-geraete-29.json",
   "milestones": [
     {
       "phase": 0,

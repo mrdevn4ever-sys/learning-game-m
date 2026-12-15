@@ -1175,6 +1175,7 @@
       "state": "blocked",
       "reason": "Local synthetic transport verified. Protected hosted provisioning and independent acceptance remain open.",
       "diagnostics": "steuerung/pruefindex/phase0-transport-28.json",
+      "combinedDiagnostics": "steuerung/pruefindex/phase0-geraete-29.json",
       "separateSessionFix": "bed86762a5949958350af66b2f31c6dda9afb5f0",
       "includedInCandidate": false,
       "mergeAuthorized": false,

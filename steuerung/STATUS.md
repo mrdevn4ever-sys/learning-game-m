@@ -8,6 +8,12 @@ AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen Ap
 
 ## Aktueller Ausführungsstand
 
+- Produktentwicklung auf feat/schreibblatt-14 bei 355155c. Luzerner Reiseheft mit drei Bildprofilen, 8 + 7, vier Lese- und Lautkarten, Berggruss und isoliertem Schreibblatt. Lesestand und Hilfe werden pro Profil wiederhergestellt. Die freie Ziffernvorschau bewertet keine Aufgabe. Unter Linux sind 452 Pakettests mitsamt XML-Identitäten und 102 statische Prüfungen bestanden. 34 SwiftData- und 25 UI-Definitionen sind noch kein Ausführungsnachweis.
+- Gemeinsame synthetische Minimalprobe für Speicherstand bed8676 und CI a553d9c mit elf gebundenen Ersatzquellen vollständig bestanden. 1’374 Testidentitäten plus zwölf Transport- und fünf Speicherproben. Frühere Fehlversuche bleiben erhalten.
+- Echter Windows-Runner 1000002128 bestand die 46 und 83 Tests sowie Einrichtung und Bereinigung auf fc400b3. Die getrennten Geräteproben sind im Index steuerung/pruefindex/phase0-geraete-29.json ihren jeweiligen Quellen zugeordnet. Keine Freigabe, keine Zusammenrechnung, kein Apple-Upload.
+
+## Vorheriger Stand der getrennten Prüfungen
+
 - Der lokale Preflight auf einer synthetischen Kopie mit Transport 91f17c4 bestand alle fünf Gruppen mit 1’374 von 1’374 Identitäten. Darin sind die 564 aktuellen CI-Fälle enthalten. Zwölf Zusatzproben zur Bereitstellung bestanden. Für den echten Workflow fehlt die geschützte externe Versorgung. Die Quittung aus dem lokalen Versuch ist ausschliesslich synthetisch.
 - Getrennte App-Korrektur bed8676 auf fix/phase0-speichergrenze-11. Schlägt die Bestätigung nach einem Datenbank-Commit fehl, sperrt die laufende Sitzung die Eingabe bis zu einem neuen Versuch. Vollständiger Rollback bleibt wiederholbar. Linux mit Speicherattrappe bestand 19 Sitzungsproben. 102 statische Tests bestanden. SwiftData, Schlüsselbund und iPad sind offen. Die Korrektur ist im obigen Preflight noch nicht enthalten.
 - Gemeinsamer Index für beide getrennten Stände unter steuerung/pruefindex/phase0-transport-28.json. Belege privat gesichert. Für die anschliessende Integration sind neue Quellenbindungen und die vollständige kandidatengültige Abnahme erforderlich.
