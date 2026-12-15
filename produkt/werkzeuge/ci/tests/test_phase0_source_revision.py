@@ -193,6 +193,7 @@ class _BuildDirectories:
         return close, handle
 
     def pin(self, path, before):
+        core._need(".." not in path.parts and path.is_absolute(), "Kein kanonisches Verzeichnis")
         core._need(stat.S_ISDIR(before.st_mode) and before.st_ino != 0, "Keine Verzeichnisidentitaet")
         core._need((before.st_dev, before.st_ino) not in self.source_dirs, "Verzeichnisalias in die Quelle")
         if os.name == "nt":
@@ -221,7 +222,8 @@ class _BuildDirectories:
                    and (os.name != "nt" or real.drive.upper() == "F:"), "Runtime ausserhalb der Grenze")
 
     def mkdir(self, path):
-        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        core._need(not self.closed and ".." not in path.parts and
+                   (path in self.missing or path.is_relative_to(self.runtime)), "Kein Fixtureverzeichnis")
         self.check()
         parent = self.dirs[path.parent][1]
         if parent is None:
@@ -245,7 +247,8 @@ class _BuildDirectories:
         return evidence
 
     def run_git(self, directory, *args):
-        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        core._need(not self.closed and directory.is_relative_to(self.runtime)
+                   and ".." not in directory.parts, "Kein Git-Arbeitsverzeichnis")
         self.check()
         fd = self.dirs[directory][1]
         if fd is None:
@@ -265,7 +268,8 @@ class _BuildDirectories:
         self.check()
 
     def write(self, path, raw, *, replace=False):
-        core._need(not self.closed and path.is_relative_to(self.runtime), "Kein Fixtureziel")
+        core._need(not self.closed and path != self.runtime and path.is_relative_to(self.runtime)
+                   and ".." not in path.parts, "Kein Fixtureziel")
         self.check()
         for part in reversed(path.parents):
             if part not in self.dirs:
