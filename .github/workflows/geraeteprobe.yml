@@ -9,7 +9,7 @@ env:
   PYTHONUTF8: '1'
 jobs:
   ipad:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 68
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -39,6 +39,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 1ce15ff878cd82b2d4e39aab701671ce758a55f9
           xcodebuild -version
+          test "$(xcodebuild -version | head -1)" = "Xcode 26.6"
           xcrun swift --version
           python produkt/App/Tools/generate_project.py --check
           xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
@@ -103,5 +104,9 @@ jobs:
           from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
           folder = pathlib.Path(os.environ["RUNNER_TEMP"])
           tests = json.loads((folder/"inventory.json").read_bytes())
+          import xml.etree.ElementTree as ET
+          for report in sorted(folder.glob("swift*.xml")):
+              root = ET.parse(report).getroot()
+              print("REPORT",report.name,root.tag,sorted(root.attrib),[(c.tag,sorted(c.attrib),len(c)) for c in root][:12])
           print(validate_swiftpm(folder/"swift.xml",folder/"swift-swift-testing.xml",tests["packages"]))
           PYTHON
