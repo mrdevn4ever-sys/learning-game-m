@@ -33,7 +33,7 @@ struct SchreibblattView: View {
                     keypad
                 }
                 if confirmed, let chosen {
-                    Label("Du hast die Ziffer \\(chosen) gewählt.", systemImage: "checkmark.circle.fill")
+                    Text("Du hast die Ziffer \(chosen) gewählt.")
                         .font(.title2.bold())
                         .accessibilityIdentifier("blatt-bestaetigt")
                 }
@@ -93,7 +93,7 @@ struct SchreibblattView: View {
         VStack(alignment: .leading, spacing: 14) {
             if previewed {
                 if let suggestion {
-                    Text("Ich lese vielleicht \\(suggestion). Stimmt das?")
+                    Text("Ich lese vielleicht \(suggestion). Stimmt das?")
                 } else {
                     Text("Ich bin mir nicht sicher. Welche Ziffer meinst du?")
                 }
