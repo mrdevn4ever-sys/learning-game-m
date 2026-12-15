@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "question": "Stimmen die extern vorbereiteten Prüfdaten mit ihren Git-Quellen und den Testidentitäten überein?",
+  "role": "INDEPENDENT_SOURCE_BINDING",
+  "target": {
+    "name": "freeze08/inventory.json",
+    "sha256": "c89541a75108d6f69ebcf267238992a574c8b84e21ecc486c85b89eaf64ebd95"
+  },
+  "result": "ACCEPT",
+  "scope": "STATIC_RAW_BINDINGS_ONLY",
+  "findings": [
+    "Sieben Ersatzquellen und acht Registry-Gegenquellen stimmen mit den Rohbindungen überein.",
+    "554 bestehende und zehn weitere IDs sind separat gebunden.",
+    "Wiring dc2ea77 benötigt die noch fehlende Snapshot-Schnittstelle. Die zehn neuen Tests sind aktuell nicht erreichbar.",
+    "Kein Votum über die vollständige Fixture, keinen Kandidaten integriert."
+  ],
+  "raw": {
+    "repository": "mrdevn4ever-sys/chnobel-archiv",
+    "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+    "path": "raw/phase0-close-1f5e824/fortsetzung-26/Quellenbindung/freeze08.md",
+    "sha256": "3a3feb15482272f2f2a825b04c912acf70830a9962d6d52b1073175a7c40c5d2"
+  },
+  "candidateApproved": false,
+  "releaseAuthorized": false,
+  "mergeAuthorized": false
+}

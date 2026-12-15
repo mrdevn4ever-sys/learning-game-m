@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "question": "Vollständige aktuelle Fixturequelle R1–R3",
+  "round": 2,
+  "role": "INDEPENDENT_CURRENT_CORE_FIXTURE_SOURCE_REVIEW",
+  "target": {
+    "blob": "be1975f8ee755b4b9ecdab75b945d50be1902c55",
+    "bytes": 54688,
+    "commit": "dfc58f80f2e9d6922b574e7e96e51a8a46f735f5",
+    "mode": "100644",
+    "path": "produkt/werkzeuge/ci/tests/test_phase0_source_revision.py",
+    "sha256": "9b4b657c5dc92daf759aa0aea0cec5ca58fe7d73f961b1ae71f746da034e6256",
+    "tree": "dcac287d297de98b69b92ddca6cd772d7c1a6a05"
+  },
+  "result": "CHANGES_REQUIRED",
+  "complete": true,
+  "voteCounted": true,
+  "findings": [
+    "Ein Verzeichnisalias der Produktquelle kann die namensbasierte Abgrenzung der Runtime bestehen. Die erste Erstellung kann somit in der Quelle liegen.",
+    "Auf POSIX ausserhalb Linux startet schreibendes Git mit erneut aufgelöstem Verzeichnisnamen. Ein Austausch nach der Prüfung kann vor der Nachkontrolle wirken.",
+    "R1 und R2 statisch günstig. Keine Annahme der Folgekorrektur.",
+    "Vergleichsbasis 194aad0 kumulativ, direkter Parent c4c266f. Hilfsskript korrigiert, Fehler erhalten."
+  ],
+  "raw": [
+    {
+      "repository": "mrdevn4ever-sys/chnobel-archiv",
+      "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+      "path": "raw/phase0-close-1f5e824/fortsetzung-26/Review02/review.md",
+      "sha256": "9667d2b4252a72ba435cbdeaad7383c12f8023c36647593f69e0a950cbbc6c4c"
+    },
+    {
+      "repository": "mrdevn4ever-sys/chnobel-archiv",
+      "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+      "path": "raw/phase0-close-1f5e824/fortsetzung-26/Review02/decision.json",
+      "sha256": "f78ceef33a1628384686ae98e1005613df5001ec7745bdfd409cceee0ff87160"
+    },
+    {
+      "repository": "mrdevn4ever-sys/chnobel-archiv",
+      "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+      "path": "raw/phase0-close-1f5e824/fortsetzung-26/Review02/verification.json",
+      "sha256": "b0d4446d3438700777f5815557eef8c1b98fd04c09c63a2786e55ca36b842827"
+    },
+    {
+      "repository": "mrdevn4ever-sys/chnobel-archiv",
+      "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+      "path": "raw/phase0-close-1f5e824/fortsetzung-26/Review02/artifact-manifest.json",
+      "sha256": "e8df84c2023ad3e0219de53fee721213074b147161913fb3e5add01ea57ff678"
+    }
+  ],
+  "candidateApproved": false,
+  "productTestsRun": false
+}

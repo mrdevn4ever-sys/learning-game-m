@@ -1,19 +1,19 @@
 # Blocker
 
-Stand: 2026-12-12. BETRIEB: IN_ARBEIT. Neue Auftraggeberfreigabe ADR0010 hebt den Phase0-Halt und die dort bezeichneten Autorisierungslücken auf, nicht die ausstehenden Nachweise.
+Stand: 2026-12-15. BETRIEB: IN_ARBEIT. Fortsetzung bis zur fertigen App gemäss ADR0010.
 
 ## Aktuelle Sperren
 
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 nicht abgenommen: Recovery/Veto FAIL, native Akquisition ohne Teststart; übrige Kandidaten-/Betriebs-/Releasegates offen.
 - Dynamische Prüfung04B bleibt historisch INCOMPLETE;05B schliesst D1–D3 separat vollständig mit446/446 bestandenen Paaren. Diese Nachweislücke ist aufgenommen, Produkt-/Native-/Storagegates bleiben offen.
-- Guardquelle fc400b34980be3c3e14b9715e10c061a892e122e eng angenommen; Kern/Fixture nicht angenommen. Vollständiges Fixturequellen-CHANGES_REQUIRED am54ff92fc98d63fb506ce2dfdae66c99bf1a31d67 bleibt. F01-Reparatur d3fd881d8ce53ff35834ebb08df3e8a276a543ae publiziert, unabhängige Prüfung/Ausführung offen. F02 lexikalische Pfad-/Hashformen vor Lookup und F03 Runtime-/Vorfahrenidentität an Schreibgrenze noch nicht repariert. Positive/negative Ersatzquellen, Elternfreeze, Pflichtverbraucherversorgung und vollständige Tests weiter offen/BLOCKED_NOT_WIRED.
+- BLOCKED_NOT_WIRED. Die sieben Ersatzpfade und acht Registry-Gegenquellen sind vorbereitet. Der Kern verlangt fünf externe Eingaben. phase0_snapshot.py übergibt sie noch nicht. Workflow und Sicherheitsprüfung sind im bisherigen Änderungsumfang festgeschrieben. Die Anbindung braucht einen separaten Änderungsentscheid mit unabhängiger Prüfung. Die Quellprüfung für dfc58f8 bleibt CHANGES_REQUIRED. Aktuelle Windows-Prüfung und Gesamtannahme fehlen.
 - PowerShell Restricted bleibt dauerhaft unverändert. Prozessbezogenes RemoteSigned für die reine AST-Prüfung wurde ausdrücklich freigegeben und vorgeprüft. Keine verwaltete Policyänderung und keine Host-Storageaktion.
 - Native Runnerursache weiterhin unbelegt. Keine blinde Wiederholung; nächste Ausführung nur nach aktueller Diagnose und gebundener Hypothese. Alte Läufe bleiben erhalten.
 - Kein Kandidaten-ACCEPT, Merge oder Release. Apple ist nicht der einzige Blocker; keine abgeschlossene Phase und kein BLOCKIERT_STARTPAKET.
 
 ## Apple-Startpaket und isolierter Release-Kontext
 
-- Live-GitHub-Abfrage: Produktrepository hat null Repository-Secrets und null Environments; `release-internal` fehlt dort. Belege: `F:/ChnobelRuntime/implementation/phase0-close-1f5e824/live-02/`. Dies beweist keine fehlende Apple-Mitgliedschaft, aber keine nutzbare Release-Konfiguration.
+- GitHub meldet am 15.12.2026 keine Environments. Der Zugriff auf die Secret-Metadaten, Runnerliste und den Branchschutz mit der aktuellen Integration antwortet HTTP 403. Der frühere Nullbestand an Repository-Secrets ist damit nicht aktuell bestätigt. Kein Nachweis für einen isolierten Releaseweg.
 - Erforderliche Werte ausschliesslich im technisch isolierten Release-Kontext: **GitHub → mrdevn4ever-sys/learning-game-m → Settings → Environments → release-internal → Environment secrets**: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64`, `APPLE_TEAM_ID`, `CHNOBEL_BUNDLE_ID`. Nicht breit als Repository-Secrets eintragen; Werte nie in Chat, Logs oder Code. Environment und Rechte müssen zuvor wirksam isoliert sein.
 - Falls verwaltetes Signing nicht möglich ist: am selben Ort zusätzlich `DIST_CERT_P12_BASE64`, `DIST_CERT_PASSWORD`, `PROVISIONING_PROFILE_BASE64`. Ein Namenseintrag allein beweist keine gültige Signierung.
 - Historisch nachgewiesen: Chnobel-App-Datensatz `6838908211`, Bundle-ID `ch.chnobel.app`; aktuelle Mitgliedschaft, Verträge und API-Zugriff noch nicht live bestätigt. Vertragliche Zustimmung bleibt beim Kontoinhaber. Vor Upload müssen Team, App-ID, Bundle-ID und Signing exakt übereinstimmen.

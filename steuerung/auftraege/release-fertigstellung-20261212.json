@@ -28,7 +28,7 @@
     "localProbePolicy": "RemoteSigned_PROCESS_ONLY_NO_MANAGED_POLICY_OVERRIDE",
     "hostStorage": "NOT_AUTHORISED"
   },
-  "nextOrder": "P0-CURRENT-FIXTURE-PATH-REPAIR-01",
+  "nextOrder": "P0-EXTERNAL-INPUT-TRANSPORT",
   "milestones": [
     {
       "phase": 0,

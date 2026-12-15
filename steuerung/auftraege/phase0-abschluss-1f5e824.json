@@ -1095,7 +1095,7 @@
     },
     {
       "id": "P0-CURRENT-FIXTURE-PATH-REPAIR-01",
-      "state": "ready",
+      "state": "superseded",
       "role": "IMPLEMENTER_LEXICAL_FIXTURE_INPUT_SOURCE_ONLY",
       "sourceSha": "d3fd881d8ce53ff35834ebb08df3e8a276a543ae",
       "order": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-path-repair-01/order.md",
@@ -1111,11 +1111,57 @@
       "remainingFixtureFindings": [
         "F03"
       ],
-      "workerState": "not_dispatched",
+      "workerState": "interrupted",
       "productTestsRunAllowed": false,
       "storageExecutionAllowed": false,
       "componentSourceAccepted": false,
       "candidateApproved": false,
+      "mergeAuthorized": false,
+      "releaseAuthorized": false,
+      "delegation": "deleg_d77204d5",
+      "subagentId": "sa-0-e6f9b324",
+      "inputBindings": {
+        "path": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-path-repair-01/input-bindings.json",
+        "sha256": "de821cfffb662fc1521be0f2dcaef3f140b7ee0a1f59b2e12942c237e3647f14",
+        "bytes": 654393
+      },
+      "dispatchReceipt": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/current-core-fixture-path-dispatch-25/dispatch-receipt.json",
+      "parentVerification": "HANDOVER_BYTES_ONLY",
+      "stopRequested": false,
+      "pauseRequest": "F:/ChnobelRuntime/implementation/phase0-close-1f5e824/owner-pause-26/request.json",
+      "terminalSource": "Owner handover 2026-12-15",
+      "originalSha256": "8f96bf81e4b8bee3d4249a8496c3b8242e5bd16ed89fbbeb34b9004624f43547"
+    },
+    {
+      "id": "P0-FIXTURE-RESUME-26",
+      "state": "verifying",
+      "sourceCommits": [
+        "c4c266f328cf3b6e711ad928be7a95db2eb37b74",
+        "dfc58f80f2e9d6922b574e7e96e51a8a46f735f5",
+        "aadf7a4e6dbc5bb412e86c47c33142840ca210b1"
+      ],
+      "wiringDraft": "dc2ea779aeba1e6225d1b593f0e00c473b42b94f",
+      "review": "steuerung/pruefindex/phase0-current-core-fixture-review-02.json",
+      "archive": {
+        "repository": "mrdevn4ever-sys/chnobel-archiv",
+        "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+        "path": "raw/phase0-close-1f5e824/fortsetzung-26/diagnostics.json",
+        "sha256": "6095f2e719b898d8fdbe3bfef2a9d2b4ee34e4bf9f8b44f3bf06539f2f289ed6"
+      },
+      "registryInventorySha256": "c89541a75108d6f69ebcf267238992a574c8b84e21ecc486c85b89eaf64ebd95",
+      "runtimeChecks": {
+        "repository": "mrdevn4ever-sys/chnobel-archiv",
+        "commit": "656f2b4c06d62fcd1a374844ae506d03d0803c4b",
+        "path": "raw/phase0-close-1f5e824/fortsetzung-26/DirectoryTests/run-aadf7a4.txt",
+        "sha256": "d54eb79d087d30c323deeb8b06600be50ffc5239693b640b1df2a346a790899b"
+      },
+      "candidateApproved": false,
+      "componentSourceAccepted": false
+    },
+    {
+      "id": "P0-EXTERNAL-INPUT-TRANSPORT",
+      "state": "blocked",
+      "reason": "BLOCKED_NOT_WIRED: separately authorised snapshot and workflow transport and externally protected evidence required",
       "mergeAuthorized": false,
       "releaseAuthorized": false
     }

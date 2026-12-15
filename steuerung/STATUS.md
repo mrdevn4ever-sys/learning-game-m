@@ -3,18 +3,18 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-12
+LETZTE_AKTUALISIERUNG: 2026-12-15
 AKTUELLER_AUFTRAG: ADR0010 – autonom bis zur vollständigen releasefertigen App; Phase0 nur Meilenstein, danach Phasen1–7. Keine öffentliche Veröffentlichung.
 
 ## Aktueller Ausführungsstand
 
 - Neuer ausdrücklicher Auftraggeberentscheid: steuerung/auftraege/release-fertigstellung-20261212.json. Der frühere Halt nach Phase0 ist aufgehoben; Produktgates bleiben vollständig.
 - C b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 unverändert, Draft-PR4; keine Kandidaten-, Merge- oder Releaseabnahme. Alte FAILs und Veto bleiben.
-- Die dokumentierten Guard-Test-/Fixture-Ausnahmen sind prospektiv autorisiert, Umsetzung erst nach vollständigem bestandenem Dynamiknachweis und dessen unabhängiger Aufnahme. Exakte Grenze: ADR0010, unveränderte Fassung374c26bd und Acht-Pfade-Rahmen.
+- ADR0010 ist für die acht vereinbarten Pfade wirksam. Die unabhängige Aufnahme des Dynamiknachweises steht in review-parent-15. Die Nutzerpause ist durch die ausdrückliche Fortsetzung bis zur fertigen App aufgehoben. Cron bleibt aus.
 - Frühere02A/02B-CHANGES_REQUIRED und unvollständige03A/03B/04B bleiben unverändert archiviert.04A/04C/04D behalten ausschliesslich ihre vollständigen engen Teilvoten; keine Wiederholung.
-- Drei-Pfade-Baustein fc400b34980be3c3e14b9715e10c061a892e122e nach unabhängiger vollständiger R1–R3-Prüfung eng angenommen;38/38 Tests,223 Guardfälle/10 Strukturkontrollen ohne Fehler/Skips. Auftrag und Review done, Index phase0-imageos-implementation-01.json. Vier frühere enge Spezifikationsvoten bleiben separat. Nächster Quellenauftrag: geschlossener Quellrevisionskern, genau ein Pfad. Keine Gesamt-Kandidatenabnahme.
+- Guard fc400b3 eng angenommen. Gesamtannahme des Kerns und der Fixture offen. Zweite Quellenprüfung dfc58f8 CHANGES_REQUIRED wegen Alias und Git-Arbeitsverzeichnis. Folgekorrektur aadf7a4 mit 26 bestandenen POSIX-Komponentenproben, keine unabhängige Gesamtfreigabe.
 - Native Abnahme, Windows-Recovery, Parität, Gesamt-Code-Review, authentische Freigabe, Merge/main-CI, Betriebsproben und TestFlight bleiben offen. Phase0 ist nicht abgeschlossen.
-- F01-Registryreparatur d3fd881d8ce53ff35834ebb08df3e8a276a543ae publiziert: ein Fixturepfad,132 IDs/Assertions und706 andere Dateien statisch erhalten; keine Ausführung oder unabhängige Annahme. F02-Pfadprüfung vorbereitet, danach F03-Schreibgrenze und höchstens zweite ganze Fixturequellenrunde. Das vollständige CHANGES_REQUIRED an54ff92fc98d63fb506ce2dfdae66c99bf1a31d67 und alle alten FAILs bleiben erhalten; Pflichtverbraucherversorgung offen. Cron26647d618052 aus.
+- Der alte F02-Auftrag endete laut Übergabe interrupted. Die sechs Originaldateien sind separat gesichert. F02 c4c266f, F03 dfc58f8, Nacharbeit aadf7a4. Wiring-Entwurf dc2ea77, externe Testquellen freeze08. BLOCKED_NOT_WIRED gilt weiter. Auf dem alten C b8580c2 bestanden lokal unter Linux 435 Swift-Pakettests, 232 und 424 Referenztests und 102 statische App-Prüfungen. 365 übereinstimmende Swift/Python-Ausgaben einschliesslich D08 mit nicht angenommenem historischem Soll. Keine Übertragung dieser Ergebnisse auf neue Quellen.
 
 ## Historischer technischer Auftrag zu ADR 0008
 
