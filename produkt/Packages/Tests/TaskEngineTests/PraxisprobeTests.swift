@@ -77,8 +77,16 @@ struct PraxisprobeTests {
         #expect(runde.ausfuehrungBeobachtet == .unknown)
     }
 
-    @Test(arguments: Praxisprobe.Notiz.allCases)
-    func notizBleibtSelbstauskunft(_ notiz: Praxisprobe.Notiz) throws {
+    // Eigene, stabil benannte XML-Identität für jede der beiden Aussagen.
+    @Test func ausprobiertBleibtSelbstauskunft() throws {
+        try notizBleibtSelbstauskunft(.ausprobiert)
+    }
+
+    @Test func vorgestelltBleibtSelbstauskunft() throws {
+        try notizBleibtSelbstauskunft(.vorgestellt)
+    }
+
+    private func notizBleibtSelbstauskunft(_ notiz: Praxisprobe.Notiz) throws {
         var runde = pruefe([.daumen, .hand, .daumen])
         runde.abschliessen(notiz)
         let eintrag = try #require(runde.eintrag)
