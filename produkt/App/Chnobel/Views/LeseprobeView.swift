@@ -22,7 +22,8 @@ private struct Leserunde: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Fokus?
     @State private var heft = Leseprobe()
-    @State private var sprecher: AVSpeechSynthesizer?
+    @State private var sprecher = Lesestimme()
+    @State private var tonAuftrag: Task<Void, Never>?
     @State private var stimmenID: String?
     @State private var stimmenGeprüft = false
 
@@ -322,20 +323,48 @@ private struct Leserunde: View {
 
     private func sprich(_ text: String) {
         guard phase == .active, let stimmenID else { return }
-        guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else {
+        tonAuftrag?.cancel()
+        let ausgabe = sprecher
+        let meldeFehlendeStimme: @MainActor @Sendable () -> Void = {
+            guard !Task.isCancelled, self.stimmenID == stimmenID else { return }
             self.stimmenID = nil
-            return
         }
-        let ausgabe = sprecher ?? AVSpeechSynthesizer()
-        sprecher = ausgabe
-        stoppeTon()
-        let satz = AVSpeechUtterance(string: text)
-        satz.voice = stimme
-        satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
-        ausgabe.speak(satz)
+        tonAuftrag = Task.detached(priority: .medium) {
+            let verfügbar = await ausgabe.sprich(text, stimmenID: stimmenID)
+            if !verfügbar { await meldeFehlendeStimme() }
+        }
     }
 
     private func stoppeTon() {
+        tonAuftrag?.cancel()
+        let ausgabe = sprecher
+        tonAuftrag = Task.detached(priority: .medium) {
+            await ausgabe.stoppe()
+        }
+    }
+}
+
+/// Der Systemdienst für Sprache kann beim ersten Zugriff synchron warten.
+/// Der Actor behält alle AVFoundation-Objekte und führt Start und Stopp
+/// seriell aus. Ein überholter Auftrag darf keinen neueren Ton unterbrechen.
+private actor Lesestimme {
+    private var sprecher: AVSpeechSynthesizer?
+
+    func sprich(_ text: String, stimmenID: String) -> Bool {
+        guard !Task.isCancelled else { return true }
+        stoppe()
+        guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
+        let ausgabe = sprecher ?? AVSpeechSynthesizer()
+        sprecher = ausgabe
+        let satz = AVSpeechUtterance(string: text)
+        satz.voice = stimme
+        satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
+        if !Task.isCancelled { ausgabe.speak(satz) }
+        return true
+    }
+
+    func stoppe() {
+        guard !Task.isCancelled else { return }
         sprecher?.stopSpeaking(at: .immediate)
     }
 }
