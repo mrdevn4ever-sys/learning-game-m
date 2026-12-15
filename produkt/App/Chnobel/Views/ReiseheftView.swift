@@ -64,7 +64,7 @@ private struct Lesezeichen: Codable {
     var profil: Reiseprofil = .fuchs
     var seiten: [Reiseprofil: Station] = [:]
 
-    private static func file() throws -> URL {
+    @MainActor private static func file() throws -> URL {
         let directory = try NotebookStore.applicationURL().deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         var folder = directory
@@ -74,13 +74,13 @@ private struct Lesezeichen: Codable {
         return directory.appendingPathComponent("lesezeichen-v1.json")
     }
 
-    static func load() throws -> Self {
+    @MainActor static func load() throws -> Self {
         let url = try file()
         guard FileManager.default.fileExists(atPath: url.path) else { return Self() }
         return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
     }
 
-    func save() throws {
+    @MainActor func save() throws {
         try JSONEncoder().encode(self).write(to: Self.file(), options: [.atomic, .completeFileProtection])
     }
 }
