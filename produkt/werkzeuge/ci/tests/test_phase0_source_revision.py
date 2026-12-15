@@ -222,7 +222,8 @@ class _BuildDirectories:
                    and (os.name != "nt" or real.drive.upper() == "F:"), "Runtime ausserhalb der Grenze")
 
     def mkdir(self, path):
-        core._need(not self.closed and ".." not in path.parts and
+        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        core._need(".." not in path.parts and
                    (path in self.missing or path.is_relative_to(self.runtime)), "Kein Fixtureverzeichnis")
         self.check()
         parent = self.dirs[path.parent][1]
@@ -247,7 +248,8 @@ class _BuildDirectories:
         return evidence
 
     def run_git(self, directory, *args):
-        core._need(not self.closed and directory.is_relative_to(self.runtime)
+        core._need(not self.closed, "Verzeichnishandles geschlossen")
+        core._need(directory.is_relative_to(self.runtime)
                    and ".." not in directory.parts, "Kein Git-Arbeitsverzeichnis")
         self.check()
         fd = self.dirs[directory][1]
