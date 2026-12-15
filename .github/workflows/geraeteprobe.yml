@@ -1,0 +1,81 @@
+name: Offene Geräteprobe ohne Freigabe
+on:
+  push:
+    branches: [ci/phase0-geraeteprobe-12]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  ipad:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bed86762a5949958350af66b2f31c6dda9afb5f0
+          persist-credentials: false
+      - name: Swift und iPad-Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = bed86762a5949958350af66b2f31c6dda9afb5f0
+          xcodebuild -version
+          xcrun swift --version
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python3 - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices=json.load(open(sys.argv[1]))["devices"]
+          pads=[(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                for v,items in devices.items() if re.search(r"iOS-\d+(-\d+)*$",v)
+                for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads: raise SystemExit("Kein verfügbarer iPad-Simulator")
+          print(max(pads)[1])
+          PY
+          )
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO test
+          python3 - "$RUNNER_TEMP/iPad.xcresult" <<'PY'
+          import json, subprocess, sys
+          from produkt.werkzeuge.ci.phase0_evidence import validate_ipad
+          def extract(k):
+              return json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results",k,"--path",sys.argv[1]]))
+          contract=json.load(open("produkt/werkzeuge/ci/phase0-contract.json"))
+          print(validate_ipad(extract("summary"),extract("tests"),contract["tests"]))
+          PY
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
+      - name: Swift-Pakettests
+        run: xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages"
+  recovery-drill:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fc400b34980be3c3e14b9715e10c061a892e122e
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Gebundenes Testvolume vorbereiten
+        id: volume
+        run: |
+          if ((git rev-parse HEAD) -cne 'fc400b34980be3c3e14b9715e10c061a892e122e') { throw 'Fremde Quelle' }
+          & ./produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Prepare
+      - name: Windows-Wiederherstellung
+        run: |
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s produkt/werkzeuge/ci/tests -p "test_recovery_*.py" -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python produkt/werkzeuge/ci/run_suite.py produkt/werkzeuge/steuerung/tests
+      - name: Nur das eigene Volume entfernen
+        if: ${{ always() && steps.volume.outputs.owner != '' }}
+        env:
+          RECOVERY_VOLUME_OWNER: ${{ steps.volume.outputs.owner }}
+          RECOVERY_DISK_ID: ${{ steps.volume.outputs.disk-id }}
+        run: |
+          & ./produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Cleanup -OwnerToken $env:RECOVERY_VOLUME_OWNER -DiskId $env:RECOVERY_DISK_ID
