@@ -9,7 +9,7 @@ env:
   PYTHONUTF8: '1'
 jobs:
   ipad:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 68
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
