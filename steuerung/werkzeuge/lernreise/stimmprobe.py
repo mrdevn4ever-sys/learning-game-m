@@ -126,7 +126,11 @@ final class AVSpeechSynthesizer {
 }
 final class AVAudioPlayer {
     enum Schritt: Sendable { case aufbau, zurücksetzen, start, stopp }
-    @TaskLocal static var beobachte: (@Sendable (Schritt) -> Void)?
+    // Die sechs synthetischen Abbrüche laufen nacheinander. Ein eigener
+    // Beobachter pro Versuch registriert auch kurz gestartete Player.
+    typealias Beobachtung = @Sendable (Schritt) -> Void
+    static let beobachter = Mutex<Beobachtung?>(nil)
+    static var beobachte: Beobachtung? { beobachter.withLock { $0 } }
     let daten: Data
     var currentTime: Double = 0 {
         didSet { Self.beobachte?(.zurücksetzen) }
@@ -283,10 +287,13 @@ extension Lesestimme {
             if schritt == punkt { withUnsafeCurrentTask { $0?.cancel() } }
         }
         let auftrag = Task.detached { [self] in
-            await AVAudioPlayer.$beobachte.withValue(beobachten) {
-                if weg == .klang { return await self.spielen { Data("Klang".utf8) } }
-                return await self.sprich("Tipp", stimmenID: "de-CH")
+            AVAudioPlayer.beobachter.withLock { aktiv in
+                precondition(aktiv == nil)
+                aktiv = beobachten
             }
+            defer { AVAudioPlayer.beobachter.withLock { $0 = nil } }
+            if weg == .klang { return await self.spielen { Data("Klang".utf8) } }
+            return await self.sprich("Tipp", stimmenID: "de-CH")
         }
         let beendet = await auftrag.value
         protokoll.finish()
@@ -398,7 +405,9 @@ if __name__ == "__main__":
         datei = Path(d) / "Stimme.swift"
         tool = Path(d) / "probe"
         datei.write_text(mock + actor + test, encoding="utf-8")
-        subprocess.run(["swiftc", "-swift-version", "6", "-parse-as-library",
-                        "-strict-concurrency=complete", "-warnings-as-errors",
-                        datei, "-o", tool], check=True)
-        subprocess.run([tool], check=True, timeout=15)
+        for modus in ("-Onone", "-O"):
+            print("Sprachprobe mit", modus, flush=True)
+            subprocess.run(["swiftc", modus, "-swift-version", "6", "-parse-as-library",
+                            "-strict-concurrency=complete", "-warnings-as-errors",
+                            datei, "-o", tool], check=True)
+            subprocess.run([tool], check=True, timeout=15)

@@ -1,0 +1,657 @@
+{
+  "basis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "freigegeben": false,
+  "heft": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+  "mergeberechtigt": false,
+  "quelle": "57208f84ff992bdf1136a4c55af2618650d454d0",
+  "tests": {
+    "basis": 488,
+    "gruppen": {
+      "packages": 524,
+      "swiftdata": 35,
+      "ui": 39
+    },
+    "heft": 521,
+    "inventarSha256": "bb1881d4af75ead15cdd258551315f8edada3983a00da533def1f4f3da9af04f",
+    "lernreise": 598,
+    "vorherGeändert": [
+      "ChnobelTests.Phase0StoreTests.checkpointFailurePreservesPriorPageAndBlocksContinuation",
+      "ChnobelTests.Phase0StoreTests.failureBeforeCommitRollsBackDraftAndDatabase",
+      "ChnobelUITests.Phase0UITests.phase0AbortAndRestart"
+    ],
+    "zusätzlichZumHeft": [
+      "ChnobelUITests.LernmaterialUITests.testCardLessonReturnsToSameUngradedQuestion",
+      "ChnobelUITests.LernmaterialUITests.testLearnFromLibraryBeforeStartingARound",
+      "ChnobelUITests.LernmaterialUITests.testMusicAlsoOffersAReadablePattern",
+      "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart",
+      "ChnobelUITests.LernreiseUITests.testMoreCardsKeepTheirOwnPause",
+      "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn",
+      "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate",
+      "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited",
+      "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts",
+      "InputKitTests.SymbolSheetTests.allAllowedSymbolsRequireConfirmationOnBothPaths",
+      "InputKitTests.SymbolSheetTests.correctionsKeepOtherFieldsAndBlockAddingAcrossAGap",
+      "InputKitTests.SymbolSheetTests.fullSheetKeepsAnArbitrarySequenceWithoutEvaluation",
+      "InputKitTests.SymbolSheetTests.invalidIndicesAndRemovingTheOnlyFieldAreHarmless",
+      "InputKitTests.SymbolSheetTests.unknownSymbolsCannotReuseAnOldConfirmation",
+      "RecognitionKitTests.SymbolFormTests.detachedOverlappingClippedAndInvalidLoopsStayOpen",
+      "RecognitionKitTests.SymbolFormTests.fineJitterCanBeSmoothedWithoutOpeningTheDigitAlphabet",
+      "RecognitionKitTests.SymbolFormTests.oneNeedsItsUpstrokeEvenWhenTheFootIsSmoothed",
+      "RecognitionKitTests.SymbolFormTests.stackedClosedLoopsAreOneEightInEitherOrder",
+      "RecognitionKitTests.SymbolFormTests.zigzagsOverdrawingAndTimingErrorsCannotBeSmoothedAway",
+      "RecognitionKitTests.SymbolReaderTests.digitsRemainReadableInBothAlphabets",
+      "RecognitionKitTests.SymbolReaderTests.doubtfulCrossingsBarsAndCorrectionsStayOpen",
+      "RecognitionKitTests.SymbolReaderTests.fieldOrderAndLeadingZerosSurviveCorrections",
+      "RecognitionKitTests.SymbolReaderTests.incompleteOrUnclearFieldsNeverProducePartialText",
+      "RecognitionKitTests.SymbolReaderTests.inkProposalAndConfirmedTextRemainIndependent",
+      "RecognitionKitTests.SymbolReaderTests.onlyPairedDotsBelongToDivision",
+      "RecognitionKitTests.SymbolReaderTests.operatorsRequireTheMixedAlphabet",
+      "RecognitionKitTests.SymbolReaderTests.rejectNonfiniteCoordinatesAndExcessInk",
+      "RecognitionKitTests.SymbolReaderTests.timestampsAreCheckedPerStrokeEvenForDots",
+      "TaskEngineTests.KlassenfolgeTests.alteUndNeueRundenBleibenNachNeustartGetrennt",
+      "TaskEngineTests.KlassenfolgeTests.regulaereRundenVermeidenVorgriffeOhneLuecken",
+      "TaskEngineTests.LernmaterialTests.alleFestenKartenUndFruehereFassungen",
+      "TaskEngineTests.LernmaterialTests.hoerbeispieleInBeidenFremdsprachenSindVollstaendig",
+      "TaskEngineTests.LernmaterialTests.jedesAngebotHatGrundlagenUndVertiefung",
+      "TaskEngineTests.LernmaterialTests.keineFremdeHilfeBeiUngueltigerZuordnung",
+      "TaskEngineTests.LernmaterialTests.mitTippUebenBleibtFreiwilligUndVeraendertDieWahlNicht",
+      "TaskEngineTests.LernmaterialTests.rechnenAuchBeiAelterenSpielstaenden",
+      "TaskEngineTests.LernmaterialTests.vorlesenUndHilfenVerratenNichtsVorzeitig",
+      "TaskEngineTests.LernmaterialTests.zehnerAufloesenUndBuendelnBewahrtDieMenge",
+      "TaskEngineTests.LernreiseTests.fortlaufendeMatheaufgabenJeKlasse",
+      "TaskEngineTests.LernreiseTests.fortsetzungNachJedemSchrittMitProfiltrennungUndLoeschung",
+      "TaskEngineTests.LernreiseTests.fremderUndBeschaedigterStandWirdNichtErsetzt",
+      "TaskEngineTests.LernreiseTests.fremdsprachenNachKantonUndKlasse",
+      "TaskEngineTests.LernreiseTests.jedeFachrundeBisZumZielUndAlleWahlmoeglichkeiten",
+      "TaskEngineTests.LernreiseTests.nurBestaetigteAntwortenUndKeineDoppelteWirkung",
+      "TaskEngineTests.LernreiseTests.pausenBehaltenAntwortenUndKanton",
+      "TaskEngineTests.LernreiseTests.wiederholenNachTippOderUnpassenderWahlOhneSprachuebertrag",
+      "TaskEngineTests.MusikbeispielTests.alleKlaengeSindKurzeMonoWellenOhneClipping",
+      "TaskEngineTests.MusikbeispielTests.jedeMusiklektionHatEineEigeneKlangspur",
+      "TaskEngineTests.NeueVertiefungTests.alleNeuenRundenVerwendenDieAktuellenAntworten",
+      "TaskEngineTests.NeueVertiefungTests.alteZusatzpauseBleibtUndNeueRundeNutztPraeziseFrage",
+      "TaskEngineTests.NeueVertiefungTests.nurDieDreizehnPraezisiertenAufgabenWechselnDieKennung",
+      "TaskEngineTests.RechenwahlTests.alleDreiAntwortenGleichwertigUndUnbestaetigt",
+      "TaskEngineTests.RechenwahlTests.nurEindeutigeZahlenMitVollstaendigerEinheit",
+      "TaskEngineTests.ReiseKartenTests.dreiVerschiedeneAntwortenMitTippUndErklaerung",
+      "TaskEngineTests.ReiseKartenTests.fachlicheBeispieleSichernDieAntwortzuordnung",
+      "TaskEngineTests.ReiseKartenTests.jedeKarteKommtMitDerselbenLoesungZurWiederholung",
+      "TaskEngineTests.ReiseKartenTests.jedeStufeHatEigeneAuftraege",
+      "TaskEngineTests.ReiseMatheTests.alleFamilienMitOffenenVonHandGeloestenBeispielen",
+      "TaskEngineTests.ReiseMatheTests.reproduzierbareAufgabenAuchAnSeedgrenzen",
+      "TaskEngineTests.ReiseMatheTests.rundenBietenDreiFragenUndWechselndeLoesungspositionen",
+      "TaskEngineTests.ReiseMatheTests.ungueltigeKlassenLiefernKeineKarte",
+      "TaskEngineTests.ReiseVertiefungTests.antwortenUndHilfenSindEigenstaendig",
+      "TaskEngineTests.ReiseVertiefungTests.jedeKlasseBekommtDreiNeueKartenJeFach",
+      "TaskEngineTests.ReiseVertiefungTests.loesungenDerErgaenzungenZuOffenenFachbezuegen",
+      "TaskEngineTests.ReiseablageTests.zweiGleichzeitigeSchritteVerlierenKeinenBestaetigtenStand",
+      "TaskEngineTests.ReiseberichtTests.nurBestaetigteWahlenMitHerkunftUndEnthaltung",
+      "TaskEngineTests.ReisezeitTests.altePauseDarfNeuenTagNichtEntlasten",
+      "TaskEngineTests.ReisezeitTests.fehlerhafterZaehlerWirdNichtAlsNeustartGelesen",
+      "TaskEngineTests.ReisezeitTests.hintergrundUndKurzeSchlusszeit",
+      "TaskEngineTests.ReisezeitTests.keinLimitAlsVorgabeUndProfileGetrennt",
+      "TaskEngineTests.ReisezeitTests.neustartVerlaengertZeitNicht",
+      "TaskEngineTests.ReisezeitTests.pausierenNachZurueckgestelltemDatumBerechnetNurAktiveZeit",
+      "TaskEngineTests.ReisezugangTests.exportVerweigertAlteUndGeloeschteStaende",
+      "TaskEngineTests.ReisezugangTests.hoerbareRechenzeichenLueckenUndEinheiten",
+      "TaskEngineTests.ReisezugangTests.vorlesenBewahrtSichtbareReihenfolgeOhneLoesung",
+      "TaskEngineTests.VertiefungsrundeTests.jedeVertiefungInBeidenKantonenSpielbar",
+      "TaskEngineTests.VertiefungsrundeTests.zweiGleichzeitigePausenUndWiederholungNachNeustart"
+    ]
+  },
+  "änderungen": [
+    {
+      "blob": "dc1f8c452e9ff2a3a50d9c52f5fbe80ea79ad6e5",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel.xcodeproj/project.pbxproj",
+      "seitHeftGeändert": true,
+      "sha256": "a41f5d2fb4e7135fabc4983abe8fbc1eae93945af643c65d069cab4a0f9884ce"
+    },
+    {
+      "blob": "70402852ccc80f4f68f265f109f7dd8c9d11ad67",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Assets.xcassets/AppIcon.appiconset/Chnobel.png",
+      "seitHeftGeändert": false,
+      "sha256": "156573442103d2232b6fae7bc224b19f528572ee794fa6156e255454655bf6bd"
+    },
+    {
+      "blob": "bedd4b0780e8386d8d45b66b3d70313f1343f03b",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "seitHeftGeändert": false,
+      "sha256": "4c483a74723e54c860732328ec63f7736ef60a2d072d54c274849b600905a4df"
+    },
+    {
+      "blob": "319a86bd082ca125c73ceba82fcbad2e10959db8",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Assets.xcassets/Contents.json",
+      "seitHeftGeändert": false,
+      "sha256": "2320eb3e02f9e3419d35676c6fd470ec13d5aa314c0d29700e09ec76d8e2360a"
+    },
+    {
+      "blob": "95c02a49de74106b8b9c0aa2fadaa44839384008",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/ChnobelApp.swift",
+      "seitHeftGeändert": false,
+      "sha256": "14f1ae7ef7cca7e4fa4161cfc40a61bf2eb17a6eaa3fa6fe3a1b038f2662d8da"
+    },
+    {
+      "blob": "8a63b3dc3e2f9e093b69abf953d7ef6be0cd45b9",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Info.plist",
+      "seitHeftGeändert": true,
+      "sha256": "b933b64d2b3af1a423a8ff8e7311e80f4daa17103549a14922925fa7b5dd813c"
+    },
+    {
+      "blob": "65ff3e1986a529aca1c1dc62b72f8c1ec4e1db33",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Persistence/Phase0ArchiveStore.swift",
+      "seitHeftGeändert": false,
+      "sha256": "47e6a9f9170905ca98e47d95e3c6fcf949ad135a6e97a83b4289ebe729344d4d"
+    },
+    {
+      "blob": "4d7ba080f82e839e27dd1b0814acf502df63f18d",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Phase0Session.swift",
+      "seitHeftGeändert": false,
+      "sha256": "597b680299322b5cb7ba65f7bf1d9f1d50f91f15dfb05b9870e7ccc77a31a9a2"
+    },
+    {
+      "blob": "da5fc7cdfd455fbd836e75867a123d5ec62f6878",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/LernmaterialView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "fe0f7446367c57ac6de90be443335aa492989153172f7bb5d17f19000adddbd5"
+    },
+    {
+      "blob": "689142400701141f89aaed0822bf9eb4a702d1f8",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/LernreiseView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "b150f2d4eed0cf7cf2dd80c0017a9701b247adc085c799f20a0c98ce692bd271"
+    },
+    {
+      "blob": "0a71690906997c2bf28e1e54fd791ccf05609a2b",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/LeseprobeView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "c96f37494b163381191540f88e09733846c9de3a8bbc6753b2dcfd36ea7a24bf"
+    },
+    {
+      "blob": "398e0bf6e3454d06b9eefad321b7c3a8d4fdf617",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/LuzernPanorama.swift",
+      "seitHeftGeändert": false,
+      "sha256": "681ceee3c7b2dfc69f73258fa313fda33e3e2ef0dd24e8333b2b91410ab2407e"
+    },
+    {
+      "blob": "b2444dd15d92e1dab5de0210fea43a44ec26903a",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/Phase0NotebookView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "10a94bb519d158146feb93e0c38b4f39e6a3b55c37cf2d1d8a38bc21db2a32f2"
+    },
+    {
+      "blob": "4ed7e520d7ad21574e64406ad610ab8fc959be9c",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/PraxisprobeView.swift",
+      "seitHeftGeändert": false,
+      "sha256": "69d4e8ef6877cc91fd8fa76a1d534ee572c1463b00452299fadded0f65d1b025"
+    },
+    {
+      "blob": "68202230cbd2f55bc82c2730670aa94c43edf24c",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/ReiseheftView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "d40f23cc4c2d20b2a3c7c8209d83be22db20277092adf795160f13bdfcdac7b4"
+    },
+    {
+      "blob": "edc479c931c2934886fe7bd699372988da4c5b69",
+      "modus": "100644",
+      "pfad": "produkt/App/Chnobel/Views/SchreibblattView.swift",
+      "seitHeftGeändert": true,
+      "sha256": "bd06cafcf48f9348c5e3a2723ff8ea4119f337d53e89e64edc14401295148030"
+    },
+    {
+      "blob": "0bd33cd4c812336da69ddc513332eb65820e7162",
+      "modus": "100644",
+      "pfad": "produkt/App/ChnobelTests/Phase0StoreTests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "ec328ce899bf4ad3b5cd7aefb74dcdd5c9750286cfb455ea3d78513dcc1d8faa"
+    },
+    {
+      "blob": "6a8d628f50a654765861f64526123806cf05ab0a",
+      "modus": "100644",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "164f77feb332ce740c43b8bfb598c1a3c265f98ba77a75e9af189508ff0147b8"
+    },
+    {
+      "blob": "b996a5027a254b970427482ccce0231666cfbe8e",
+      "modus": "100644",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "24f1e95f9be6e01d1e49630a4b4fdee054e7d90fb34862eacad9f73d855c08a4"
+    },
+    {
+      "blob": "ee8ca73d5750fe0bdfa9fcc88d03057da4815137",
+      "modus": "100644",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "7a837a53b5d38e02be67a85b71a195fb8baf1fe3fb3a4864e75bca49e25849a7"
+    },
+    {
+      "blob": "33f5309c3e394aa2c737d68b2ea94872cc84ba51",
+      "modus": "100644",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "7a15126d2e9f2beb33f76dcff971c46b96ec07d1141a8d6f00a633e1bf217220"
+    },
+    {
+      "blob": "f360cf62a5997e5496966150b8bd1cb8de6d8b11",
+      "modus": "100644",
+      "pfad": "produkt/App/README.md",
+      "seitHeftGeändert": false,
+      "sha256": "ec27764afc529e82aeeda5017b61095f6b13d487f09c909b339d567e7a8ecf03"
+    },
+    {
+      "blob": "30e84981310401fc3d595d444994b098a8962fb0",
+      "modus": "100644",
+      "pfad": "produkt/App/RECHTE.md",
+      "seitHeftGeändert": false,
+      "sha256": "f8ea4ec2a65124882ec064eccf870172bcdaec91d55a47ae8ecc2771991192a2"
+    },
+    {
+      "blob": "515d1e416482226fed3d287e1e0603d86cc45883",
+      "modus": "100644",
+      "pfad": "produkt/App/Tools/Chnobel.svg",
+      "seitHeftGeändert": false,
+      "sha256": "b8ae695f907df8ed6aad1939382eaf402c8cadd892c59ad3342834f8b8c32408"
+    },
+    {
+      "blob": "9565aa09ece4bce77d0d7791f56b140e7c285bd4",
+      "modus": "100644",
+      "pfad": "produkt/App/Tools/generate_project.py",
+      "seitHeftGeändert": true,
+      "sha256": "0f3cafc06175b92d7270faa3567d082d104bed617a925c333f1b127c7f59e4ae"
+    },
+    {
+      "blob": "060719fee6aba30035b42b3aa97dde947f55af3d",
+      "modus": "100644",
+      "pfad": "produkt/App/Tools/test_app_icon.py",
+      "seitHeftGeändert": false,
+      "sha256": "7dd73f370bbfb4849ac3406705d32cce4a0c9f30685e0c2d731ea5cf4b4b9ecb"
+    },
+    {
+      "blob": "68dc1e23d833da94af8b5d953d2558dbbbb33213",
+      "modus": "100644",
+      "pfad": "produkt/App/Tools/test_release_settings.py",
+      "seitHeftGeändert": true,
+      "sha256": "cc9ef7484cd4ba4b4d30480b0f76b55ddee12535c8ac6f6af2788588e22ae1cc"
+    },
+    {
+      "blob": "67023c0dd0e4b5678c9233bfeb5d6988b90f1ba9",
+      "modus": "100644",
+      "pfad": "produkt/App/Tools/verify_static.py",
+      "seitHeftGeändert": true,
+      "sha256": "98805cb313a02b0513438843d343d746a48997bcc141b2430441ceb6a6648d0d"
+    },
+    {
+      "blob": "1b5fdec99563daa071376aee34aa647b1bc74a27",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/InputKit/DigitSheet.swift",
+      "seitHeftGeändert": false,
+      "sha256": "f50a1560ae4b70ff5f1445dcbc4dcf1d7115840ace5a52bd9f95ba6c3fdc0f39"
+    },
+    {
+      "blob": "80c82cbdd8994c1ea25f9f3266f090167056c3bb",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/InputKit/SymbolSheet.swift",
+      "seitHeftGeändert": true,
+      "sha256": "54b889493473f908e20b1ef4c7201924c46238f41cf7535c7a96c0a17417b9a5"
+    },
+    {
+      "blob": "72126cf9424e99b1d331328b0bc8c88f6f7806f7",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/RecognitionKit/DigitReader.swift",
+      "seitHeftGeändert": false,
+      "sha256": "fa2be8df85c0f33d4e644f5d1c17a5df8eb299999665f6fc44035b157458625b"
+    },
+    {
+      "blob": "754ae8e708a920cecb80b6faf7e57a016e9b13d5",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/RecognitionKit/SymbolReader.swift",
+      "seitHeftGeändert": true,
+      "sha256": "fa1116d32a8edc75dda68997cfe1ab974bc59ef6e4c6bfad1991ce88ca2dbd9b"
+    },
+    {
+      "blob": "c8f52144810120d3432a525beb2308ca6eb743bd",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Lernmaterial.swift",
+      "seitHeftGeändert": true,
+      "sha256": "5950fcf9e16a953573c9754405d380f861b6e32cf794aee095cd6468cc33b27a"
+    },
+    {
+      "blob": "cc03cd2f9bbb62a73ac749799180ccbb361b64d2",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Lernreise.swift",
+      "seitHeftGeändert": true,
+      "sha256": "b116c1c8f01ed71f68b24955c0180f7ebfa9ef0dc977b0485583764509fc2172"
+    },
+    {
+      "blob": "ef301e39f897678cb63e936e0e46b2c0c4de12c0",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauKunst.swift",
+      "seitHeftGeändert": true,
+      "sha256": "2cc30eb5385e4b4cde493d691a59db7b198d7da9377ac4a878785409ff9cf022"
+    },
+    {
+      "blob": "7b91ab331bee44fc12a1ee677ebc38205822a140",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauPraxis.swift",
+      "seitHeftGeändert": true,
+      "sha256": "ad5f6536e391bd133fb3faac1bce304f4408a8ec673e8d4f2ef829faa8d9da4f"
+    },
+    {
+      "blob": "baa9b18244a0553d1fe898624cbcab3938d8a9eb",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauWelt.swift",
+      "seitHeftGeändert": true,
+      "sha256": "6847eeef02b5a10e1bb60726d472b45d1c9f50e272f5a86c30459644acc81651"
+    },
+    {
+      "blob": "4e456c5f07e78a59d6e13a122c4cf4bb4a54616a",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteMathe.swift",
+      "seitHeftGeändert": true,
+      "sha256": "0592377493eeb468e9f24e61ff037b6233bfa185f18cef0261a3c167b69fbfd6"
+    },
+    {
+      "blob": "1303e8f02ff98b5c9d618ac416eb60b538dd1112",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntextePraxis.swift",
+      "seitHeftGeändert": true,
+      "sha256": "a7f743ee630f66baf85f56819e045d7751eb25d13bdb89f09d57774a84a4ab9a"
+    },
+    {
+      "blob": "d6d1fe2d074cc3c90d74c2d5b7fb776c9c826229",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteSprachen.swift",
+      "seitHeftGeändert": true,
+      "sha256": "6bbcd986019e7c4c7efc4c85679c8c85376399b06da74449dccfcc56b784bdf9"
+    },
+    {
+      "blob": "cde8fa7a3f8f07631aac244dbdcf415019d7fee0",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteUmwelt.swift",
+      "seitHeftGeändert": true,
+      "sha256": "f048d9dcae63b75258f2d514bf84978fd71a4290b338fd1f3e3b49db3e36e113"
+    },
+    {
+      "blob": "1ed2fe3e38adbe057a2e83c54f334e3fd45586ec",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzBNE.swift",
+      "seitHeftGeändert": true,
+      "sha256": "6f3b8c4155a42397361f47ff3a3ce3474b40366b1461f284e3c11cdb6f70d9f8"
+    },
+    {
+      "blob": "aa730f646b497ae55e77b0dc5b1ff02d71d6730c",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzMathe.swift",
+      "seitHeftGeändert": true,
+      "sha256": "63bf662a36a9f65464d179879421d2f0c6cbb03e274c58e3f253ae79bebfd930"
+    },
+    {
+      "blob": "42cee7b8ef5194c8fb6def4c6fdd1dfbbb907ff7",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzSprache.swift",
+      "seitHeftGeändert": true,
+      "sha256": "50be5396089c3fea5fd23de06da7e34588f1975e4de3c091687a897cd47a479f"
+    },
+    {
+      "blob": "a9120b8b19f34d1f79be5aab7e54e51f22c9ce0a",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Leseprobe.swift",
+      "seitHeftGeändert": false,
+      "sha256": "015c4fd9c3b2d33ac2b7338a9f32878fb05efc8acac86ffcddafc2200fe70739"
+    },
+    {
+      "blob": "5ba8bc80ad041bb0f95a3114673dc277c7c80ae6",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Musikbeispiel.swift",
+      "seitHeftGeändert": true,
+      "sha256": "a63a3ef29ee7802c53f4d1707947daec5515a6fe3ca6ca2e2e7126a5c57473dc"
+    },
+    {
+      "blob": "b20cbfd2677f6c9a95cf25c3d12ec242bc549948",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/NeueVertiefung.swift",
+      "seitHeftGeändert": true,
+      "sha256": "05377ca1d0fbabbc076612b2601c2ad6342c9a6623affec552fa37e297ec0781"
+    },
+    {
+      "blob": "ec912b1f9471465ced7d915a35c2254487d27212",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Praxisprobe.swift",
+      "seitHeftGeändert": false,
+      "sha256": "e3a590e175539c48ec4a5e83e661cf804345f162fa16865817272fa621bc8a91"
+    },
+    {
+      "blob": "4faeef3b9758b18740547e211af8cfcee898860b",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Punktefeld.swift",
+      "seitHeftGeändert": true,
+      "sha256": "f527a72cf0eca4ef80646fff943c506e84e67e4ae8240d5e417d77b123a20cf1"
+    },
+    {
+      "blob": "ae093b726d9f10bf109dc2fb52a95db80341d094",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Rechenwahl.swift",
+      "seitHeftGeändert": true,
+      "sha256": "e8cfca621c58b03c3a43e5600dc1b3d63b465a137422dfcd06805ce04fe5e52f"
+    },
+    {
+      "blob": "fd0ae44b24febcf2718a2d0f2ab9b96174588b8b",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/ReiseKarten.swift",
+      "seitHeftGeändert": true,
+      "sha256": "bf4360a0ab99e5fcea32733c814c3bd4f1b8addbac405f8e0e673e2e30b19eae"
+    },
+    {
+      "blob": "f525f303524b6791dc92e4e4e5089c6d5be4ee2e",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/ReiseMathe.swift",
+      "seitHeftGeändert": true,
+      "sha256": "f113c3ec00dc3efd66cc960aeffa276a7874bfa6bb655983f5102abaa1071aae"
+    },
+    {
+      "blob": "86c855d2a8f62fbe15bd624d0dfcf8e9847d2a2e",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/ReiseVertiefung.swift",
+      "seitHeftGeändert": true,
+      "sha256": "6c5f5fd7235cb5b310cf4fefb534a435bc2854ffcdd57f703bc4864af46b7193"
+    },
+    {
+      "blob": "7d445cf667158042dcdddb65614e141d20dbd320",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Reisebericht.swift",
+      "seitHeftGeändert": true,
+      "sha256": "59023bd09a67127d6d30260405fefaf5e48003864a7f47c8644d37ab0640a9d2"
+    },
+    {
+      "blob": "6794a2224c78f1aef635e5d27cdca5ec1750274d",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Reisekarte.swift",
+      "seitHeftGeändert": true,
+      "sha256": "d928ca8750f469a3d9854933bc439b8bca4e15e819da4639437ac7a63cc53e32"
+    },
+    {
+      "blob": "1fd93d128bc6daf5aea22fc2714b6b7d29f059e5",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Reisespeicher.swift",
+      "seitHeftGeändert": true,
+      "sha256": "eb5a5206168e8d157675ad477ba24241d358d2d10c295786d73d42ce198950ea"
+    },
+    {
+      "blob": "2be6039d3e543a529045f30a5ce35b44b7771083",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Reisezeit.swift",
+      "seitHeftGeändert": true,
+      "sha256": "9c17cf9d38ff79534148bb569854ca51c608e27e5c553d4ee344114d3f7f9ad3"
+    },
+    {
+      "blob": "ca579494f8c217150438f866175de9d129d38ffa",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Sources/TaskEngine/Sprachbeispiel.swift",
+      "seitHeftGeändert": true,
+      "sha256": "94a222b6b123548ec67dcd6012666d16d7091a31fcc95dcf2fddb689e00d9827"
+    },
+    {
+      "blob": "f62cc686dcf20c01912f33620309684dc91ecdbe",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/InputKitTests/DigitSheetTests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "224aea4690e6e5245b104b881a696a37ff4f59d626caacde9eb2d8a6d171e659"
+    },
+    {
+      "blob": "efd4ed6f63a163fb4ebb0d2942fd052b106a83a2",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/InputKitTests/SymbolSheetTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "06b6df4c9e37d214fd0b21216d60f1ed22ef9913836944fa4428e01e06471407"
+    },
+    {
+      "blob": "ce1a7ab055aa164d3a0cbc7b24f8bfc2a81adb58",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/RecognitionKitTests/DigitReaderTests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "c6b13f5cbaf1bf8799a218d0417be3687570ad07583c8322d005ecb36051a66b"
+    },
+    {
+      "blob": "c8ce4ffa265d83339e5681337edf68e4194f08e0",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/RecognitionKitTests/SymbolFormTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "6ecf6cd5e521ab73ba598d9767781e894b26ee359b2f154ea6ccc861a11c8de8"
+    },
+    {
+      "blob": "2af1a4a02a7faa490b16ccfc333c4654b409c03f",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/RecognitionKitTests/SymbolReaderTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "d2362b200cd16e3e453159699e0f522e23cfe779528344f8d7ddb9d532f93797"
+    },
+    {
+      "blob": "409e4bc6ed71af70fb71a2e06a157ded772c2bca",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/LernmaterialTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "c28deec8cfccb062c31acd6ebfc706ec7b92dc5b7994af2a1d985cd100692f6b"
+    },
+    {
+      "blob": "a50de9a8b6f091a1627468243d0e11f3dd322ccb",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/LernreiseTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "8e8ecdadc12da758ff5ace4b61d6aae5c484e56559c60b060699fb0eb1e49ee2"
+    },
+    {
+      "blob": "74312ecea840388e60e1ef2f18dc5047ba36f60c",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/LeseprobeTests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "dcd2c385af82e539513926662cbd501da45e160c15ed5f80ee136cf65728ee56"
+    },
+    {
+      "blob": "ff58eeeb05737febdb3795bb6ab9d127c0972794",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/MusikbeispielTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "5f393833b71569ba2be279b1cd6341986d9be4ad7b03b9e83f93085b1d850d20"
+    },
+    {
+      "blob": "b51cf5407f5169c75f046f79322d8d1091f99e87",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/PraxisprobeTests.swift",
+      "seitHeftGeändert": false,
+      "sha256": "0a61fe0766fa5f26d48a93f3d9e2d550d597472bdc9f3f5ba866d59d03cb3c10"
+    },
+    {
+      "blob": "dca93fbe6dff88b43b43e9147c5d854014561b1b",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/RechenwahlTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "b4994dce1c1d15423324ce311f2a47597c3c799da809b0c09dcd326de96a45ba"
+    },
+    {
+      "blob": "06ee47b351ccf6106fcf6452e8bc2ba50496892c",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/ReiseKartenTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "e1b48b10b10123ebb0a8ed2868eb31fe22fe7437bdd15e20d49a51d9d87a06b4"
+    },
+    {
+      "blob": "828da4fcfbc2f6c9403bf2286ae726b85e52479c",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/ReiseMatheTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "397e3a47520dd2c42e8ea5179cfa5b307cf3d8b2148cd77432519bba24295988"
+    },
+    {
+      "blob": "8c928a09160aeff901ced24b928e31b21772ebb7",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/ReiseVertiefungTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "fd8cd0e4ac03c4845e9e7829732de97419051fa077596db0f0ab2d5e295e4ade"
+    },
+    {
+      "blob": "458cc7c2a65f4372556b420c28c8e35f05771869",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/ReisezeitTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "b86ed3b354179c042769f550d8e4a64a58405edd4d8a9d3b6157381804be239a"
+    },
+    {
+      "blob": "4497fdc505c5073f50723359af0d8a78d9357fdd",
+      "modus": "100644",
+      "pfad": "produkt/Packages/Tests/TaskEngineTests/VertiefungsrundeTests.swift",
+      "seitHeftGeändert": true,
+      "sha256": "b1c641d68e26f122b1fbeb252a492614d92ff61c23e646e7c0f980ae383813a0"
+    },
+    {
+      "blob": "242530b4d85dafa2dd95b0dc68a3b8ba0ddff8dc",
+      "modus": "100644",
+      "pfad": "produkt/inhalte/lernreise/karten-v1.json",
+      "seitHeftGeändert": true,
+      "sha256": "ef39228cbf20dc4df759f4ef1ca196d6ba708163d3617f7e28510bb05d0d9d6b"
+    },
+    {
+      "blob": "d2681efb0e749f78c8cd873726d20873c96876d5",
+      "modus": "100644",
+      "pfad": "produkt/inhalte/lernreise/mathe-v1.json",
+      "seitHeftGeändert": true,
+      "sha256": "dc0249fbb881084d2f016ea67ef2e0633b8ce51ca8edb05db69814946ede6ecc"
+    },
+    {
+      "blob": "a2514d223ae00e667fad258e7f9cf31719808f66",
+      "modus": "100644",
+      "pfad": "produkt/werkzeuge/lernreise/inventar.py",
+      "seitHeftGeändert": true,
+      "sha256": "c545eca2dcdf6d600a8c691d8f98190f69305e25ed008c98773251b0b4863015"
+    },
+    {
+      "blob": "1e4b51587fe2768a34b5cbff7cc02cc115d1caf0",
+      "modus": "100644",
+      "pfad": "produkt/werkzeuge/reisemath/Pruefung.swift",
+      "seitHeftGeändert": true,
+      "sha256": "8370fafc2cb34f26eec3c88d4861f8c55c180c4725efd1c56b3059ba3c1fa2a9"
+    },
+    {
+      "blob": "07961be65eeccaa88193720802643062ca2908ca",
+      "modus": "100644",
+      "pfad": "produkt/werkzeuge/reisemath/million.sh",
+      "seitHeftGeändert": true,
+      "sha256": "d00cafa3ffc653908687fcfaaa326f8cc22b8d47cf756d0e2f8e3443609258be"
+    }
+  ]
+}
