@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-STAND = "3f7c3a892f2c9d4072d3edacf01415617c6cec0c"
+STAND = "17afdec961f7b71924f6f12035446851e1bd01d8"
 PFAD = "produkt/Packages/Sources/TaskEngine/Reisezeit.swift"
 DIGEST = "9c17cf9d38ff79534148bb569854ca51c608e27e5c553d4ee344114d3f7f9ad3"
 FÄLLE = ["neustart", "sommerzeit-23h", "winterzeit-25h", "datum-zurueck", "tagessprung",

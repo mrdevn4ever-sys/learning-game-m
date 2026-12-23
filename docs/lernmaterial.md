@@ -1,0 +1,61 @@
+# Lernmaterial in Chnobel
+
+## Was bringt es einem Kind, das noch nicht weiterweiss?
+
+Im bisherigen Spiel konnte ein Kind drei Antworten vergleichen, einen Tipp öffnen und nach der Auswahl eine Begründung lesen. Wer gerade erst mit einem Thema beginnt, braucht oft schon davor einen Weg ins Thema. Ausserdem kann ein bekanntes Antwortmuster beim Wiederholen den Eindruck erwecken, dass das Kind einen neuen Fall bereits selbst lösen könnte.
+
+Darum lassen sich die Lektionen im **Reiseheft → Lernreise → Lernen mit Beispielen** ohne Spielrunde öffnen. Der Klassenwechsel in dieser Ansicht gilt nur fürs Nachschlagen. In einer offenen Runde führt **Beispiel mit Tipp öffnen** zur passenden Methode. Die Spielkarte bleibt offen. Nach einer Abgabe kann das Kind den Lösungsweg nochmals ansehen.
+
+1. **Verstehen.** Ein kurzer Sachtext und ein ausgearbeitetes Beispiel führen in das Thema ein.
+2. **Mitmachen.** Zuerst ist nur die neue Aufgabe zu sehen. Das Kind kann einen Tipp, den nächsten Schritt und dann einen begründeten Lösungsvorschlag aufdecken. Es kann auch gleich selbst weiterprobieren.
+3. **Selbst probieren.** Die Situation wechselt. Der Vergleich erscheint erst nach einem eigenen Tastendruck. Bei offenen Aufgaben kann eine andere gute Antwort ebenfalls passen.
+
+Die Bibliothek erzeugt keine Bewertung. Eine vor der Abgabe angeforderte Kartenhilfe wird wie der bisherige Tipp gespeichert. Die Karte kann damit auch nach einer passenden Wahl nochmals ohne Hilfe geübt werden. Nach der Abgabe ändert Nachlesen keine frühere Leistung. Wer vorgängig in der Bibliothek übt, wird dort nicht verfolgt. Ein Eintrag ohne Kartentipp sagt daher nichts darüber aus, welche Hilfe das Kind anderswo erhalten hat.
+
+## Umfang am 23. Dezember 2026
+
+Jede Zahl steht für eine eigene Lektion mit eigenem Beispiel und zwei verschiedenen Übungsanlässen. Die beiden Kantone werden zusammengezählt, gemeinsame Lektionen nur einmal. «Zusammenleben und Umwelt» ist der Zugang zu überfachlichen Themen und Bildung für nachhaltige Entwicklung.
+
+| Lernbereich | 1. | 2. | 3. | 4. | 5. | 6. | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mathematik | 7 | 8 | 8 | 7 | 12 | 12 | 54 |
+| Deutsch | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Englisch | – | – | 6 LU | 6 LU | 6 | 6 | 24 |
+| Französisch | – | – | 6 BE | 6 BE | 6 | 6 | 24 |
+| Natur, Mensch, Gesellschaft | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Medien und Informatik | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Musik | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Bildnerisches Gestalten | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Textiles und Technisches Gestalten | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Bewegung und Sport | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Zusammenleben und Umwelt | 6 | 6 | 6 | 6 | 6 | 6 | 36 |
+| Gesamt über beide Profile | 55 | 56 | 68 | 67 | 72 | 72 | 390 |
+| Je Profil | 55 | 56 | 62 | 61 | 72 | 72 | 378 |
+
+Die Bibliothek umfasst 276 Lernseiten zu bestehenden Karten, 42 aktive Kombinationen aus Klasse und Rechenverfahren und 72 zusätzliche Lektionen. Zehn weitere Mathebeispiele stehen für alte Spielstände bereit. Die Zahl der möglichen Rechenwerte, Antwortanordnungen und Spielwiederholungen zählt nicht als zusätzliche Lektionen.
+
+## Wie sich die Hilfe unterscheiden lässt
+
+| Situation | Was das Kind tun kann | Woran sich der Nutzen prüfen lässt |
+|---|---|---|
+| Es liest erst einzelne Wörter. | Mit installierter deutscher Stimme die sichtbare Seite anhören, den Leseabstand erhöhen oder die Aufgabe zusammen mit jemandem lesen. | Findet es das Beispiel? Kann es in eigenen Worten oder mit einer Zeichnung zeigen, was zu tun ist? |
+| Es rechnet noch mit Material. | Punkte legen, ab Klasse 2 Zehner bündeln und auflösen. Beim Beispiel 54 − 9 zuerst fünf Zehner und vier Einer legen, einen Zehner auflösen und neun Punkte entfernen. | Bleibt die Zahl beim Tausch 54? Kann es den Weg bei 63 − 7 nochmals zeigen? |
+| Ein Bruch ist zu abstrakt. | Zwei gleich lange Streifen verschieden unterteilen und färben. | Kann es erklären, wieso ein halber und zwei Viertel gleich lang sind, und eine weitere Darstellung finden? |
+| Es lernt eine Fremdsprache. | Für jede der 48 Lektionen einen kurzen Zusatzsatz in der Zielsprache hören, bei Bedarf den Wortlaut und danach die deutsche Bedeutung öffnen. Lesbar auch ohne installierte Stimme. | Kann es den Inhalt mit eigenen Worten wiedergeben? Freiwilliges Mitlesen ist kein isolierter Hörnachweis. |
+| Es lernt Rhythmus und Melodie. | In allen 36 Musiklektionen kurze, lokal erzeugte Tonfolgen wiederholen oder eine Beschreibung der Klangspur aufklappen. | Kann es das Muster zeigen, klopfen oder beschreiben? Eine gelesene Spur belegt keine Hörleistung. |
+| Es kann oder möchte nicht mit Stift schreiben. | Die eigene Idee tippen, eine Skizze mit dem Finger zeichnen, laut antworten oder eine Handlung ausserhalb der App ausführen. | Kommt es ohne Handschrifterkennung, Kamera und Mikrofon bis zum Vergleich? |
+| Es beherrscht die Grundlagen schon. | Die Mitmachhilfe überspringen, unter **Weiterdenken** ein anderes Problem wählen oder eine höhere Klasse ansehen. | Kann es seinen Weg in einer veränderten Situation begründen? |
+
+Die App braucht für dieses Material keinen Netzzugriff. Eingaben und Skizzen in der Lektion sind Entwürfe für die aktuelle Seite. Was beim Schliessen verschwindet und was in einer Spielrunde erhalten bleibt, steht im [Datenfluss](datenschutz/lernreise.md).
+
+## Fachliche Grenzen und nötige Erprobung
+
+Das Angebot ist als Einstieg und zum Wiederholen sinnvoll. Sechs Lektionen sind ein Mindestumfang im Katalog. Ob ein Thema damit hinreichend geübt wird, hängt vom Vorwissen und der Unterstützung ab. Die Inhalte bilden keinen vollständigen Jahreskurs. Besonders Leseanfänger können trotz Vorlesefunktion Begleitung brauchen. Sport, Musik und Gestalten setzen eigene praktische Erfahrungen voraus. Die App stellt keine Diagnose und beurteilt die freie Ausführung nicht.
+
+Für die Auswahl der Lernwege waren die Grundlagen des Lehrplans 21 in [Luzern](https://lu.lehrplan.ch/index.php?code=e%7C200%7C2) und [Bern](https://be.lehrplan.ch/container/BE_Grundlagen.pdf#page=11) sowie die Anregungen der [Education Endowment Foundation zu ausgearbeiteten Beispielen](https://educationendowmentfoundation.org.uk/news/supporting-pupils-with-worked-examples/) hilfreich. Der bisherige [Zuordnungsstand der Aufgaben](lernreise.md) bleibt separat. Aus den Quellen lässt sich keine geprüfte Wirksamkeit der App oder vollständige Übereinstimmung jeder Lektion mit einer Kompetenzstufe ableiten.
+
+Für eine spätere beaufsichtigte Erprobung nach Freigabe eignen sich drei Beobachtungen je Lernweg. Findet das Kind die passende Hilfe selbst? Kann es den Weg erklären oder vormachen? Gelingt ein anders formuliertes Beispiel auch später noch? Bei Hindernissen zwischen Sprachverständnis, Bedienung und fachlichem Verständnis unterscheiden. Bis dahin werden nur synthetische Profile verwendet.
+
+## Technische Nachweise
+
+Die [Zuordnung](../produkt/Packages/Sources/TaskEngine/Lernmaterial.swift) nutzt feste Kartenkennungen und bei Mathematik die gespeicherte Generatorfolge. Der [Katalogtest](../produkt/Packages/Tests/TaskEngineTests/LernmaterialTests.swift) prüft beide Kantone einschliesslich nicht angebotener Kombinationen, frühere Kartenfassungen, die schrittweise Sichtbarkeit, das Zehnertauschen und die Fremdsprachenbeispiele. Der [Audiotest](../produkt/Packages/Tests/TaskEngineTests/MusikbeispielTests.swift) prüft die synthetisierten Dateien. Die [iPad-Tests](../produkt/App/ChnobelUITests/LernmaterialUITests.swift) prüfen den Einstieg aus dem Katalog und einer offenen Frage sowie den lesbaren Zugang zur Musik. Für Resultate und Einschränkungen siehe [Prüfprotokoll](lernreise.md).

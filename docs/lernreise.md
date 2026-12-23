@@ -2,6 +2,10 @@
 
 Stand 23. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
 
+## Vor dem ersten Spiel
+
+Öffne im Reiseheft **Lernreise → Lernen mit Beispielen**. Die [Lernmaterialübersicht](lernmaterial.md) beschreibt die 390 Lektionen nach Klasse und Fach, die Hilfen und die Grenzen der bisherigen Erprobung.
+
 ## Eine Runde ausprobieren
 
 1. Starte das [Reiseheft](../produkt/App/README.md), wähle den Fuchs und öffne **Lernreise**. Die Wahl zwischen Zug und Schiff ändert die angebotenen Fächer nicht.
@@ -32,6 +36,17 @@ Die [zusätzlichen 108 Karten](lehrplan/vertiefung-v1.json) decken Natur, Mensch
 [Mathematik](../produkt/inhalte/lernreise/mathe-v1.json) verwendet 16 Aufgabenfamilien im Generator. Neue reguläre Runden nutzen davon 15. Prozentualer Rabatt bleibt früheren Spielständen vorbehalten. Uhr, Umfang, Fläche, Bruchteil und Ausgleich kommen frühestens ab Klasse 5 vor. Die altersbezogene Auswahl ist eine Empfehlung der Entwicklung. Der Abgleich deckt auch den getrennten Leitfall 8 + 7 ab. Die Vorschau im Schreibblatt übernimmt keine Ziffer als automatisch benotete Antwort.
 
 Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien.
+
+## Lernmaterial und Hörbeispiele
+
+Der [Produktstand 17afdec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/17afdec961f7b71924f6f12035446851e1bd01d8) enthält die Lektionen samt Sprach- und Musikbeispielen, dem Zehnertausch und der durchgehenden Schliessen-Taste. Das [Inventar für Stand 29](../steuerung/werkzeuge/lernreise/stand-29.json) erfasst 524 Paket-, 35 Speicher- und 38 Oberflächentests. 77 Pfade haben sich gegenüber der festen Phase-0-Basis geändert. Das [vorherige Inventar](../steuerung/werkzeuge/lernreise/stand-28.json) umfasst noch 523 Pakettests.
+
+- Alle 524 Swift-Pakettests bestanden unter Swift 6.3.1 auf Linux. Der Identitätsabgleich mit den beiden Ergebnisdateien war vollständig. Die 104 lokalen App-Werkzeugtests bestanden auch aus isolierten Quellen. Die Referenzreihen bestanden mit 232 und 424 Tests, die Lernreise-Werkzeuge mit 16 und die Quellen-Gegenproben mit zehn Tests.
+- Die sechs Millionen erzeugten Mathematikvarianten bestanden die Rechenprobe. Der Durchlauf mit synthetischen Bildprofilen prüfte 192 Fachrunden, 192 Wiederholungen, 960 Abgaben und 4’821 Speicherschritte. Die Zuordnung der Lernseiten wird getrennt geprüft, einschliesslich früherer Rechenverfahren und Kartenfassungen.
+- Die Zeitprobe bestand alle neun Fälle. Auch der synthetische Sprachdienst und der Vergleich der Strichproben liefen durch. Die WAV-Prüfung umfasst alle 36 Musikbeispiele. Eine Hörprobe am Gerät bleibt erforderlich.
+- In der getrennten Phase-0-Prüfung auf 17afdec liefen alle 554 Tests. 551 bestanden. Bei zwei Prüfungen weicht der App-Baum von der alten Bindung ab, bei einer die Liste zulässiger Änderungen. Keine Anpassung am Vertrag oder an den alten Sollwerten.
+- Der [frühere Xcode-26.6-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51415256970) auf 3f7c3a8 brach beim Typisieren der Feldauswahl ab. Der Schalter ist nun eine eigene Funktion. Im [ersten Lauf mit Lernseiten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51426625940) auf 535aefe gelangen der Simulatorbau, die gezielten Einstiege über Bibliothek und Karte, der Rechenblatttest sowie der unsignierte Simulator-Release-Build. Alle 520 damaligen Pakettests bestanden unter Xcode. Der nachgelagerte Identitätsabgleich scheiterte an vier neuen Testnamen mit Umlauten. Stand 28 ersetzt nur in diesen vier Namen die Umlaute durch ASCII-Folgen. Alle zugehörigen Prüfbedingungen bleiben erhalten.
+- Die Diagnosen für [4abe02e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51427784306) und [17afdec](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51428512198) verwenden getrennte Testlisten. Der frühe Lernseitentest prüft weder die später hinzugefügte Musik noch das geänderte Punktefeld. Nur ein vollständig erfolgreicher Lauf einschliesslich der Warnungsprüfung gilt für den jeweils angegebenen Stand. Für 17afdec liegt noch kein vollständiges iPad-Ergebnis vor.
 
 ## Zeitlimit und Vorlesen
 
@@ -134,17 +149,17 @@ python -I -B steuerung/werkzeuge/lernreise/reisezeit/pruefen.py
 python steuerung/werkzeuge/lernreise/uebergang.py
 python -I -B steuerung/werkzeuge/lernreise/lesezeichen/pruefen.py
 python -I -B steuerung/werkzeuge/lernreise/quellen/test_pruefen.py
-python -I -B steuerung/werkzeuge/lernreise/quellen/pruefen.py 3f7c3a892f2c9d4072d3edacf01415617c6cec0c
-python -I -B steuerung/werkzeuge/lernreise/striche/replay.py --vergleich 3f7c3a892f2c9d4072d3edacf01415617c6cec0c
+python -I -B steuerung/werkzeuge/lernreise/quellen/pruefen.py 17afdec961f7b71924f6f12035446851e1bd01d8
+python -I -B steuerung/werkzeuge/lernreise/striche/replay.py --vergleich 17afdec961f7b71924f6f12035446851e1bd01d8
 python steuerung/werkzeuge/lernreise/vergleich.py \
-  3f7c3a892f2c9d4072d3edacf01415617c6cec0c \
-  --prüfen steuerung/werkzeuge/lernreise/stand-26.json
+  17afdec961f7b71924f6f12035446851e1bd01d8 \
+  --prüfen steuerung/werkzeuge/lernreise/stand-29.json
 ```
 
 Die getrennte Prüfreihe für Phase 0 verlangt einen sauberen Checkout des geprüften Commits und ein frisches externes Ausgabeverzeichnis. Die formalen Sperren sind erwartbar und bleiben Fehler. Die historische Testreihe benötigt ihren eigenen Quellstand. Die Wiederherstellung läuft ausschliesslich in der dafür vorgesehenen Windows-Umgebung.
 
 ```bash
-export EXPECTED_SOURCE_SHA=3f7c3a892f2c9d4072d3edacf01415617c6cec0c
+export EXPECTED_SOURCE_SHA=17afdec961f7b71924f6f12035446851e1bd01d8
 python -B produkt/werkzeuge/ci/phase0_preflight.py --suite phase0-ci \
   --output "$CHNOBEL_RUNTIME/phase0-ci.json"
 ```

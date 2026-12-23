@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-REV = "3f7c3a892f2c9d4072d3edacf01415617c6cec0c"
+REV = "17afdec961f7b71924f6f12035446851e1bd01d8"
 SOURCES = ("Lernreise", "ReiseKarten", "ReiseMathe", "Reisebericht", "Reisekarte",
            "Reisespeicher", "ReiseVertiefung", "NeueVertiefung")
 
