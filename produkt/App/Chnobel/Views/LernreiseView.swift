@@ -534,7 +534,7 @@ struct LernreiseView: View {
             guard !Task.isCancelled, self.stimmenID == stimmenID else { return }
             self.stimmenID = nil
         }
-        ton = Task.detached(priority: .medium) {
+        ton = Task.detached(priority: .utility) {
             if !(await dienst.sprich(text, stimmenID: stimmenID)) { await fehlt() }
         }
     }
@@ -542,7 +542,7 @@ struct LernreiseView: View {
     private func stoppen() {
         ton?.cancel()
         let dienst = stimme
-        ton = Task.detached(priority: .medium) { await dienst.stoppe() }
+        ton = Task.detached(priority: .utility) { await dienst.stoppe() }
     }
 }
 
