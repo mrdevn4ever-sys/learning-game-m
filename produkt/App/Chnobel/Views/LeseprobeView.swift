@@ -455,18 +455,36 @@ actor Lesestimme {
         return spur
     }
 
+    // Aufbau, Zurückspulen und play() können synchron warten. Ein währenddessen
+    // abgebrochener Auftrag darf keinen Ton hinterlassen. Wie bei der Synthese
+    // ist Abbruch kein Fehler. Der Auftrag verwirft die Rückmeldung in diesem Fall.
+    private func starten(_ ton: AVAudioPlayer, mit kennung: [String]) -> Bool {
+        let gestartet = !Task.isCancelled && ton.play()
+        guard !Task.isCancelled else {
+            if gestartet { ton.stop() }
+            player = nil
+            schlüssel = []
+            return true
+        }
+        guard gestartet else { return false }
+        player = ton
+        schlüssel = kennung
+        return true
+    }
+
     func sprich(_ text: String, stimmenID: String) async -> Bool {
         guard !Task.isCancelled else { return true }
         abbrechen()
         let id = nummer
         if let player, schlüssel == [text, stimmenID] {
             player.currentTime = 0
-            if player.play() { return true }
+            if starten(player, mit: schlüssel) { return true }
             // Der Audioweg kann sich seit der letzten Wiedergabe geändert haben.
             // Ein nicht mehr nutzbarer Player wird unten neu erstellt.
         }
         player = nil
         schlüssel = []
+        guard !Task.isCancelled else { return true }
         guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
         let satz = AVSpeechUtterance(string: text)
         satz.voice = stimme
@@ -490,6 +508,7 @@ actor Lesestimme {
             if !Task.isCancelled { ende.finish() }
         }
         defer { frist.cancel() }
+        guard !Task.isCancelled else { return true }
         // Ein leerer Endpuffer ist der einzige erfolgreiche Abschluss.
         dienst.write(satz) { @Sendable buffer in
             guard let pcm = buffer as? AVAudioPCMBuffer else { ende.finish(); return }
@@ -512,10 +531,7 @@ actor Lesestimme {
         }
         guard nummer == id, !Task.isCancelled else { return true }
         guard fertig, let rate, let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
-        guard neu.play() else { return false }
-        player = neu
-        schlüssel = [text, stimmenID]
-        return true
+        return starten(neu, mit: [text, stimmenID])
     }
 
     /// Klang und Sprache teilen einen Player und dieselbe Abbruchlogik.
@@ -527,9 +543,7 @@ actor Lesestimme {
         let daten = klang()
         guard !Task.isCancelled else { return true }
         guard let neu = try? AVAudioPlayer(data: daten) else { return false }
-        guard neu.play() else { return false }
-        player = neu
-        return true
+        return starten(neu, mit: [])
     }
 
     private func abbrechen() {

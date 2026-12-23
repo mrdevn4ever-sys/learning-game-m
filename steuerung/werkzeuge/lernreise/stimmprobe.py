@@ -89,22 +89,33 @@ final class AVSpeechSynthesizer {
     }
 }
 final class AVAudioPlayer {
+    enum Schritt: Sendable { case aufbau, zurücksetzen, start, stopp }
+    @TaskLocal static var beobachte: (@Sendable (Schritt) -> Void)?
     let daten: Data
-    var currentTime: Double = 0
+    var currentTime: Double = 0 {
+        didSet { Self.beobachte?(.zurücksetzen) }
+    }
     var läuft = false
     var stopps = 0
     var starts = 0
     var ausfall = false
-    init(data: Data) throws { daten = data }
+    init(data: Data) throws {
+        daten = data
+        Self.beobachte?(.aufbau)
+    }
     func play() -> Bool {
         precondition(!läuft && currentTime == 0)
         if ausfall { return false }
         läuft = true
         starts += 1
+        Self.beobachte?(.start)
         return true
     }
     func stop() {
-        if läuft { stopps += 1 }
+        if läuft {
+            stopps += 1
+            Self.beobachte?(.stopp)
+        }
         läuft = false
     }
 }
@@ -203,6 +214,37 @@ extension Lesestimme {
         let alt = await sprich("alt", stimmenID: "de-CH")
         precondition(alt && player == nil && sprecher == nil)
     }
+
+    enum Weg: Sendable { case sprache, wiederholung, klang }
+
+    // Die Attrappe bricht den Auftrag im gewählten synchronen Aufruf ab.
+    // Die unabhängige Aufzeichnung sieht auch kurz gestartete, verworfene Player.
+    func abbruch(_ weg: Weg, bei punkt: AVAudioPlayer.Schritt) async {
+        if weg == .wiederholung {
+            let bereit = await sprich("Tipp", stimmenID: "de-CH")
+            prüfen(bereit && player?.läuft == true)
+        }
+        let (folge, protokoll) = AsyncStream<AVAudioPlayer.Schritt>.makeStream()
+        let beobachten: @Sendable (AVAudioPlayer.Schritt) -> Void = { schritt in
+            protokoll.yield(schritt)
+            if schritt == punkt { withUnsafeCurrentTask { $0?.cancel() } }
+        }
+        let auftrag = Task.detached { [self] in
+            await AVAudioPlayer.$beobachte.withValue(beobachten) {
+                if weg == .klang { return await self.spielen { Data("Klang".utf8) } }
+                return await self.sprich("Tipp", stimmenID: "de-CH")
+            }
+        }
+        let beendet = await auftrag.value
+        protokoll.finish()
+        var ist = [AVAudioPlayer.Schritt]()
+        for await schritt in folge { ist.append(schritt) }
+        var soll: [AVAudioPlayer.Schritt] = weg == .wiederholung ? [.stopp, .zurücksetzen] : [.aufbau]
+        if punkt == .start { soll += [.start, .stopp] }
+        prüfen(auftrag.isCancelled && beendet)
+        prüfen(ist == soll)
+        prüfen(player == nil && schlüssel.isEmpty && sprecher == nil && lauf == nil)
+    }
 }
 extension Lesestimme {
     func wartet() -> Bool { sprecher?.offen != nil }
@@ -288,6 +330,11 @@ extension Vorleseauftrag {
         await vortrag.rueckmeldung()
         withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
+        for weg in [Lesestimme.Weg.sprache, .wiederholung, .klang] {
+            await dienst.abbruch(weg, bei: weg == .wiederholung ? .zurücksetzen : .aufbau)
+            await dienst.abbruch(weg, bei: .start)
+        }
+        print("Sechs Abbrüche bei Aufbau, Zurücksetzen und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
