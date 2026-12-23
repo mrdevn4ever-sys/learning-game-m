@@ -1,0 +1,224 @@
+name: Chnobel · Xcode 26.6 · iPadOS, Release und Exportoptionen ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-export-32]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+jobs:
+  pakete:
+    runs-on: macos-26
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | head -1)" = 'Xcode 26.6'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          tests = inventory()
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 524, "swiftdata": 35, "ui": 38} or hashlib.sha256(raw).hexdigest() != "fddeebb12f3aba3357a6d4d07b9b91a530ae6009a08eeedd5eb33b72e68f8394":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 1bc669441611e53e9a98b277ccd7852bcb935ec5", counts, "fddeebb12f3aba3357a6d4d07b9b91a530ae6009a08eeedd5eb33b72e68f8394")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: SDK und unterstützte Exportoptionen für interne Builds feststellen
+        run: |
+          python - <<'PY'
+          import subprocess, re
+          sdk=subprocess.check_output(["xcrun","--sdk","iphoneos","--show-sdk-version"],text=True).strip()
+          print("iPadOS SDK",sdk)
+          if int(sdk.split(".")[0])<26:
+              raise SystemExit("SDK zu alt")
+          cli=subprocess.check_output(["xcodebuild","-help"],stderr=subprocess.STDOUT,text=True)
+          for key in ("testFlightInternalTestingOnly","destination","manageAppVersionAndBuildNumber","method","uploadSymbols"):
+              hit=re.search(r"(?m)^\s*"+key+r"\s*:\s*([A-Za-z]+)",cli)
+              if not hit:
+                  raise SystemExit("Fehlende Exportoption "+key)
+              print("Exportoption",key,hit.group(1))
+          PY
+      - name: Release-Einstellungen und Gegenproben für den Gerätebuild
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          export APP_SOURCE_SHA=1bc669441611e53e9a98b277ccd7852bcb935ec5
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
+          python - <<'PY'
+          import tempfile,pathlib
+          t=pathlib.Path(tempfile.gettempdir())
+          if t != t.resolve(strict=True):
+              raise SystemExit("Umgeleitetes Verzeichnis")
+          PY
+          plutil -lint steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist
+          python -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight -v
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python produkt/App/Tools/generate_project.py --check
+          python produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+      - name: Gerätebuild ohne Signatur für iPadOS prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          test "$(git rev-parse HEAD)" = '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/Chnobel.app"
+          xcrun vtool -show-build "$app/Chnobel"
+          xcrun lipo -archs "$app/Chnobel"
+          python - "$app" <<'PY'
+          import pathlib,plistlib,sys
+          app=pathlib.Path(sys.argv[1])
+          info=plistlib.loads((app/"Info.plist").read_bytes())
+          for key in ("UIDeviceFamily","MinimumOSVersion","CFBundleIcons~ipad","CFBundleIcons","DTSDKName","CFBundleShortVersionString","CFBundleVersion"):
+              print(key,info.get(key))
+          print([x.name for x in app.glob("*.png")])
+          PY
+          python steuerung/werkzeuge/lernreise/geraet.py "$app"
+      - name: Doppeltipp mit verzögerter Tonspur im Speicher prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: python steuerung/werkzeuge/lernreise/stimmprobe.py
+      - name: Offene Swift-Pakete mit vollständiger Identitätsprüfung
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages" --parallel --num-workers 1 --xunit-output "$RUNNER_TEMP/swift.xml"
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, xml.etree.ElementTree as ET
+          from leser import pakete
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "fddeebb12f3aba3357a6d4d07b9b91a530ae6009a08eeedd5eb33b72e68f8394":
+              raise SystemExit("Geändertes Paket-Inventar")
+          for path in sorted(temp.glob("swift*.xml")):
+              root = ET.parse(path).getroot()
+              print(path.name, root.tag, sorted(root.attrib), [(s.tag, sorted(s.attrib), len(s)) for s in root][:16])
+          result = pakete(temp / "swift.xml", temp / "swift-swift-testing.xml", json.loads(raw)["packages"])
+          print("Vollständig geprüfte Swift-Pakete", result["executed"], result["frameworks"])
+          PY
+      - name: Unsignierter Release-Build nur für den Simulator
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          echo "Projekt wird gebaut"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '1bc669441611e53e9a98b277ccd7852bcb935ec5'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
