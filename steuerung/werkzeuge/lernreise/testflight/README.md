@@ -41,6 +41,23 @@ Die UUID ist eine Kennung und kann auch nach Änderungen am Programm unveränder
 5. Vor der einmaligen Übermittlung die unabhängigen Freigaben, beide Artefaktdigests, das tatsächlich signierende Team, Export-Compliance und die unveränderte Uploadabsicht prüfen. Erneut bei Apple nach der vorgesehenen Buildnummer suchen. Unklare Antworten und bestehende Reservierungen sperren einen weiteren Upload. Die [automatische Zuweisung an interne Gruppen](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) vorab ausschliessen. Keine Gruppen oder Einladungen anlegen.
 6. Erst ein gültiger, verarbeiteter Apple-Build der erwarteten App mit identischer Buildnummer, `INTERNAL_ONLY`, zulässigem internem Bereitschaftsstatus, geklärter Compliance und künftigem Ablaufdatum erfüllt den Apple-Teil der Abnahme. Echte Quittungen bleiben beim isolierten Dienst.
 
+## Signatur der exportierten App auf dem Mac
+
+Der folgende zusätzliche Prüfschritt ist für eine geschützte, unveränderliche Eingabe beim getrennten Release-Dienst vorgesehen. Er signiert nichts und überträgt nichts an Apple. Der öffentliche Entwicklungsworkflow verwendet nur künstliche Testdaten und baut keine signierte IPA.
+
+```sh
+python3 -I -B steuerung/werkzeuge/lernreise/testflight/signatur.py \
+    "$ARCHIV" "$IPA" --team-id "$APPLE_TEAM_ID" --version "$VERSION" --build "$BUILD"
+```
+
+Nach den Prüfungen von `binaer.py` wird nur der Inhalt von `Payload/Chnobel.app/` in ein privates temporäres Verzeichnis kopiert. Dazu muss Platz für die App vorhanden sein. Das Werkzeug begrenzt die entpackten Dateien zusammen auf 1 GiB und entfernt den Ordner auch bei einer Fehlermeldung. Es startet die App nicht. Die IPA muss vor und nach der Kontrolle dieselbe SHA-256-Prüfsumme haben. Die ausgegebene Prüfsumme ist mit dem unabhängigen Freigabebeleg abzugleichen.
+
+- `codesign` prüft die Signatur, die Verankerung bei Apple, die Chnobel-Kennung und das Team im Zertifikat. Ein fehlendes Werkzeug, ein Zeitablauf oder ein fehlerhafter Befund bricht die Prüfung ab.
+- Die Prüfung vergleicht die signierten Berechtigungen mit dem ausgelesenen Profil. Sie verlangt einen eindeutigen App-ID-Präfix, die exakte App-Kennung, das erwartete Team und die Beta-Berechtigung. Ein abgelaufenes, gerätegebundenes oder unternehmensweit gültiges Profil sowie Debugzugriff sperren den Vorgang.
+- Das Auslesen einzelner Felder mit `security cms` ersetzt weder die vollständige Profilvalidierung durch Apple noch den unabhängigen Vergleich des Signierzertifikats mit den zulässigen Zertifikaten. Auch ein erfolgreiches Ergebnis lässt `freigegeben` auf `false`. Die Einstellung für ausschliesslich interne Builds, die Gruppen, der tatsächliche Status bei Apple und die übrigen Freigaben sind separat nachzuweisen.
+
+[Apple zu Signaturanforderungen](https://developer.apple.com/library/archive/technotes/tn2318/), [Profilen](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles) und [Beta-Berechtigungen](https://developer.apple.com/library/archive/qa/qa1830/_index.html). Die lokale Prüfung verwendet simulierte Werkzeugantworten. Ein Test mit einer echten signierten Chnobel-IPA steht aus.
+
 ## Lokale Gegenproben
 
 ```sh
