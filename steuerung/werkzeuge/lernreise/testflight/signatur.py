@@ -79,6 +79,23 @@ def werkzeug(*argumente):
         raise paket.Abweichung("Apple-Werkzeug meldet einen Fehler oder ist nicht verfügbar") from None
 
 
+def signierzertifikat(app, profil):
+    """Vergleicht nur das Blattzertifikat mit den Binärdaten der Profil-Plist."""
+    erlaubt = profil.get("DeveloperCertificates")
+    verlange(isinstance(erlaubt, list) and erlaubt
+             and all(type(wert) is bytes and wert for wert in erlaubt),
+             "Zertifikate im Profil fehlen oder sind keine Binärdaten")
+    # TN3161: Index 0 ist das Blatt, höhere Indizes gehören zur Zertifikatskette.
+    with TemporaryDirectory(prefix="zertifikate-", dir=app.parent) as tmp:
+        prefix = Path(tmp) / "cert"
+        werkzeug("/usr/bin/codesign", "-d", f"--extract-certificates={prefix}", app)
+        blatt = paket.datei(prefix.with_name("cert0"))
+        with blatt.open("rb") as quelle:
+            daten = quelle.read(paket.LIMIT + 1)
+        verlange(0 < len(daten) <= paket.LIMIT and daten in erlaubt,
+                 "Signierzertifikat fehlt im Profil oder weicht ab")
+
+
 def pruefen(archiv, ipa, team_id, version, build):
     verlange(sys.platform == "darwin", "macOS mit Apple-Werkzeugen erforderlich")
     ipa = paket.datei(Path(ipa))
@@ -91,13 +108,15 @@ def pruefen(archiv, ipa, team_id, version, build):
                      f'and certificate leaf[subject.OU] = "{team_id}"')
         werkzeug("/usr/bin/codesign", "--verify", "--strict", "--deep", "-R", bedingung, app)
         rechte = werkzeug("/usr/bin/codesign", "--display", "--entitlements", "-", "--xml", app)
-        profil = werkzeug("/usr/bin/security", "cms", "-D", "-i", app / PROFIL)
-        entitlements(paket.plist(io.BytesIO(rechte)), paket.plist(io.BytesIO(profil)),
-                     team_id, datetime.now(timezone.utc))
+        inhalt = werkzeug("/usr/bin/security", "cms", "-D", "-i", app / PROFIL)
+        profil = paket.plist(io.BytesIO(inhalt))
+        entitlements(paket.plist(io.BytesIO(rechte)), profil, team_id, datetime.now(timezone.utc))
+        signierzertifikat(app, profil)
     with ipa.open("rb") as datei:
         verlange(vorher == hashlib.file_digest(datei, "sha256").hexdigest(), "IPA während Prüfung geändert")
     return ergebnis | {"signatur": "codesign geprüft", "teamInIPA": "übereinstimmend",
-                       "profil": "ausgewählte Felder geprüft", "ipaSha256": vorher,
+                       "profil": "ausgewählte Felder geprüft", "signierzertifikat": "im Profil enthalten",
+                       "ipaSha256": vorher,
                        "freigegeben": False}
 
 

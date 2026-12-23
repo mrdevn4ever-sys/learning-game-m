@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+from pathlib import Path
 import plistlib
 from subprocess import CalledProcessError, TimeoutExpired
 import unittest
@@ -24,7 +25,9 @@ class Signatur(unittest.TestCase):
         self.zeit = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
         self.rechte = {s.TEAM: probe.team, s.APP_ID: "PREFIX0001." + s.paket.BUNDLE,
                        "beta-reports-active": True, "get-task-allow": False}
-        self.profil = {"TeamIdentifier": [probe.team], "ApplicationIdentifierPrefix": ["PREFIX0001"],
+        self.blatt = b"\x30\x06\x00\xffTEST"
+        self.profil = {"DeveloperCertificates": [b"anderes", self.blatt],
+                       "TeamIdentifier": [probe.team], "ApplicationIdentifierPrefix": ["PREFIX0001"],
                        "CreationDate": self.zeit - timedelta(days=1),
                        "ExpirationDate": self.zeit + timedelta(days=1),
                        "Entitlements": self.rechte.copy()}
@@ -47,21 +50,80 @@ class Signatur(unittest.TestCase):
         return s.entitlements(kwargs.get("rechte", self.rechte), kwargs.get("profil", self.profil),
                               self.p.team, kwargs.get("jetzt", self.zeit.replace(tzinfo=timezone.utc)))
 
+    def werkzeug(self, *args):
+        if args[0] == "/usr/bin/security":
+            return plistlib.dumps(self.profil)
+        if args[1] == "--verify":
+            return b""
+        if args[1] == "--display":
+            return plistlib.dumps(self.rechte)
+        self.assertEqual(args[:2], ("/usr/bin/codesign", "-d"))
+        self.assertTrue(args[2].startswith("--extract-certificates="))
+        prefix = Path(args[2].split("=", 1)[1])
+        self.assertTrue(prefix.is_absolute())
+        self.assertEqual(prefix.parent.parent, args[-1].parent)
+        self.assertNotEqual(prefix.parent, args[-1])
+        self.assertEqual(prefix.parent.stat().st_mode & 0o077, 0)
+        self.assertEqual(list(prefix.parent.iterdir()), [])
+        Path(str(prefix) + "0").write_bytes(self.blatt)
+        Path(str(prefix) + "1").write_bytes(b"Aussteller")
+        return b""
+
     def test_kontrolle_bindet_signatur_und_raeumt_auf(self):
-        antworten = [b"", plistlib.dumps(self.rechte), plistlib.dumps(self.profil)]
-        with patch.object(s.sys, "platform", "darwin"), patch.object(s, "werkzeug", side_effect=antworten) as tool:
+        with patch.object(s.sys, "platform", "darwin"), patch.object(s, "werkzeug", side_effect=self.werkzeug) as tool:
             ergebnis = s.pruefen(*self.argumente)
-        pruefung, rechte, profil = [r.args for r in tool.call_args_list]
+        pruefung, rechte, profil, blatt = [r.args for r in tool.call_args_list]
         self.assertEqual(pruefung[:5], ("/usr/bin/codesign", "--verify", "--strict", "--deep", "-R"))
         self.assertIn("anchor apple generic", pruefung[5])
         self.assertIn(self.p.team, pruefung[5])
         self.assertIn(s.paket.BUNDLE, pruefung[5])
         self.assertEqual(pruefung[-1], rechte[-1])
         self.assertEqual(profil[-1], rechte[-1] / s.PROFIL)
+        self.assertEqual(blatt[-1], rechte[-1])
+        self.assertFalse(Path(blatt[2].split("=", 1)[1]).parent.exists())
+        self.assertEqual(ergebnis["signierzertifikat"], "im Profil enthalten")
+        self.assertNotIn(self.blatt.hex(), json.dumps(ergebnis))
         self.assertFalse(rechte[-1].exists())
         self.assertIs(ergebnis["freigegeben"], False)
         self.assertNotIn(self.p.team, json.dumps(ergebnis))
         self.assertEqual(ergebnis["ipaSha256"], hashlib.sha256(self.p.ipa.read_bytes()).hexdigest())
+
+    def test_profil_braucht_eine_liste_nichtleerer_binaerdaten(self):
+        for wert in (None, [], self.blatt, self.blatt.hex(), {}, [self.blatt.hex()],
+                     [self.blatt, b""], [self.blatt, 1], [bytearray(self.blatt)]):
+            with self.subTest(typ=type(wert)), patch.object(s, "werkzeug") as tool:
+                profil = {} if wert is None else {"DeveloperCertificates": wert}
+                with self.assertRaises(s.paket.Abweichung):
+                    s.signierzertifikat(self.p.app, profil)
+                tool.assert_not_called()
+
+    def test_nur_exaktes_blatt_zaehlt_kein_aussteller_oder_teiltreffer(self):
+        for wert in (b"Aussteller", self.blatt[:-1], self.blatt + b"x", self.blatt[:-1] + b"X"):
+            self.profil["DeveloperCertificates"] = [wert]
+            with self.subTest(laenge=len(wert)), patch.object(s.sys, "platform", "darwin"), patch.object(
+                    s, "werkzeug", side_effect=self.werkzeug) as tool:
+                with self.assertRaisesRegex(s.paket.Abweichung, "Signierzertifikat"):
+                    s.pruefen(*self.argumente)
+                self.assertFalse(tool.call_args.args[-1].parent.exists())
+
+    def test_kein_ersatz_fuer_fehlendes_leeres_oder_verlinktes_blatt(self):
+        def extrahieren(*args):
+            prefix = args[2].split("=", 1)[1]
+            blatt = Path(prefix + "0")
+            Path(prefix + "1").write_bytes(self.blatt)
+            if fall == "leer":
+                blatt.touch()
+            elif fall == "verlinkt":
+                blatt.symlink_to(prefix + "1")
+            elif fall == "fehler":
+                raise s.paket.Abweichung("Fehler beim Extrahieren")
+            return self.blatt
+
+        for fall in ("fehlt", "leer", "verlinkt", "fehler"):
+            with self.subTest(fall=fall), patch.object(s, "werkzeug", side_effect=extrahieren) as tool:
+                with self.assertRaises(s.paket.Abweichung):
+                    s.signierzertifikat(self.p.app, self.profil)
+                self.assertFalse(Path(tool.call_args.args[2].split("=", 1)[1]).parent.exists())
 
     def test_fremde_oder_entwicklungsrechte_sperren(self):
         for feld, wert in ((s.TEAM, "FALSCH0000"), (s.APP_ID, "PREFIX0001.*"),
@@ -118,8 +180,7 @@ class Signatur(unittest.TestCase):
         def wechseln(*args):
             if args[0] == "/usr/bin/security":
                 self.p.ipa.write_bytes(b"ersetzt")
-                return plistlib.dumps(self.profil)
-            return plistlib.dumps(self.rechte)
+            return self.werkzeug(*args)
         with patch.object(s.sys, "platform", "darwin"), patch.object(s, "werkzeug", side_effect=wechseln):
             with self.assertRaisesRegex(s.paket.Abweichung, "IPA während Prüfung geändert"):
                 s.pruefen(*self.argumente)
