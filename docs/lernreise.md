@@ -36,7 +36,7 @@ Geprüfter Produktstand [2862756](https://github.com/mrdevn4ever-sys/learning-ga
 |---|---|
 | Swift-Pakete unter Linux, Swift 6.3.1 | 479 von 479 bestanden. Testnamen und Menge mit den XML-Berichten abgeglichen. |
 | [Swift-Pakete auf dem Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620659), Xcode 26.3, Swift 6.2.4 | 479 von 479 bestanden, einschliesslich Identitätsabgleich. |
-| [iPad-Simulator und Release-Konfiguration](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620296) | Auswertung folgt getrennt. |
+| [iPad-Simulator und Release-Konfiguration](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620296) | Testprojekt für den Simulator erfolgreich gebaut. Die Auswertung der 68 Simulatorfälle und der unsignierten Release-Konfiguration steht aus. |
 | Quellprüfung | Xcode-Projekt und Schema reproduzierbar. 70 Swift-Dateien syntaktisch geprüft. Alle 104 lokalen statischen Tests bestanden. |
 | Referenzprüfungen mit Python 3.14.11 | 232 und 424 Fälle bestanden. Die 52 historischen Selbsttests liefen separat auf ihrem ursprünglichen Stand 48db40f. |
 | Linux-Vergleich der Referenzausgaben mit Swift | 239 Vektoren, 110 Fälle und 16 vorgemerkte Enthaltungen ohne unerwartete Abweichung. Der dokumentierte D08-Sonderfall bleibt erhalten. Diese Entwicklungsprobe umfasst keinen Apple-Nachweis. |

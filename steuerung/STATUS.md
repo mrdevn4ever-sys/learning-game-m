@@ -1,12 +1,20 @@
 # Status
 
 ZUSTAND: IN_ARBEIT
-BETRIEB: INTERAKTIV_AKTIV
-PHASE: 0 – Betriebsfaehigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-10
-FORTSETZUNGSAUFTRAG: Ausdrückliche Fortsetzung ab ace488a vom 2026-12-10: neue Swift-/Referenzumsetzung Phase0-03, Windows-Recovery gemäss ADR0009, danach25.F; bestehende Gates unverändert.
+BETRIEB: IN_ARBEIT
+PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
+LETZTE_AKTUALISIERUNG: 2026-12-23
 
-## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+## Entwicklungszweig für die Lernreise
+
+Der Auftrag ist die vollständige, intern testbereite iPad-App einschliesslich Tests. Phase 0 bleibt offen. Die Weiterentwicklung am Lernheft erfolgt separat gemäss ADR 0010–0012. Das [Prüfprotokoll](../docs/lernreise.md) und die [Blocker](BLOCKER.md) beschreiben den Stand auf diesem Zweig. Der vorherige übergreifende Stand liegt in [ci/entwicklungspruefung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/f3b58f0c0c86d07207b8eb413bc962f32364891e/steuerung/STATUS.md) vom 15. Dezember. Ältere Abschnitte unten dokumentieren die Vorgeschichte des Produktzweigs.
+
+- Implementiert auf `feat/chnobel-lernwege-18` ausgehend von 1ce15ff. Drei Karten pro Runde, Fächer für Luzern und Bern nach Klasse, Tipps, Wiederholen, Pausen, lokale Bildprofile und geschützter Export der Lernreise. Das separate Schreibblatt bewertet weiterhin keine Ziffer automatisch.
+- Geprüfter App-Stand `2862756d6580184964632a054957bf9464eb459f`. [Stand 20](werkzeuge/lernreise/stand-20.json) dokumentiert 479 Paket-, 35 Speicher- und 33 UI-Testdefinitionen. Die 479 Pakettests sind unter Linux und auf dem Mac mit Identitätsabgleich bestanden. Hinzu kommen 104 lokale statische und 656 Referenzprüfungen. Die 52 alten Selbsttests gehören ausschliesslich zu 48db40f. Der Übergangstest aus b752cc5 hat 360 Antworten und zwei offene Runden erhalten.
+- Die aktuelle [Geräteprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178) und die frühere [Klassenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51342154106) sind getrennt zu bewerten. Auf beiden Ständen hat Xcode 26.3 das Testprojekt erfolgreich gebaut. Die 68 Simulatorfälle sind pro Stand separat gestartet. Der ältere Lauf 51340981506 wurde ohne zugeteilten Runner abgebrochen.
+- Nächster Schritt ist die Auswertung der Simulatorergebnisse, anschliessend eine unabhängige Quellenbindung und eine gemeinsame unveränderte Kandidatenprüfung. Kein Merge, kein Apple-Upload, keine Einladung. Kein alter Auftrag oder Zeitplan wurde reaktiviert.
+
+## Historischer Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
 
 - Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
 - Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.

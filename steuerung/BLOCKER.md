@@ -1,8 +1,20 @@
 # Blocker
 
-Stand: 2026-12-10. Aktueller Fortsetzungsauftrag und ADR0009 stehen zuerst; ältere Abschnitte sind Historie. MASTERPROMPT25/ADR0006–0008 bleiben verbindlich. Höchstens drei Subagenten, Checkpointpflicht, Cron aus.
+## Offene Punkte vom 23. Dezember 2026
 
-## Aktueller Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
+Die folgenden Angaben gelten für den Entwicklungszweig `feat/chnobel-lernwege-18`. [Prüfprotokoll mit exaktem App-Stand](../docs/lernreise.md). Frühere Entscheidungen und Fehlversuche bleiben erhalten.
+
+| Bereich | Stand und konkrete Bedingung für die Fortsetzung |
+|---|---|
+| Integration | Der fest gebundene Phase-0-Lauf unter Python 3.14.11 hat 554 Tests ausgeführt. 551 bestanden. Zwei Fehler betreffen den anderen Quellbaum der App. Der dritte betrifft die Änderungsliste des alten Vertrags. Die Registry für die statische Prüfung umfasst nur 102 der 104 lokalen Tests. Die separate Änderungsübersicht dokumentiert den Unterschied, erteilt keine Freigabe und ersetzt keine externe Bindung nach ADR 0011. Eine gemeinsame unabhängige Abnahme und vollständige Wiederherstellungsprobe auf dem Kandidaten stehen aus. |
+| Mac und iPad | macOS mit Xcode 26.3 ist für die offene Diagnose verfügbar. Die [Geräteprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178) muss separat ausgewertet werden. Zusätzlich sind echte Geräte, Schlüsselbund, Schutz und Löschung, Bedienungshilfen, Offlinebetrieb, Handschrift und die aktuelle Toolchain für den Upload zu prüfen. |
+| GitHub und unabhängige Abnahme | Der Produktzweig und der lesende Diagnoselauf sind erreichbar. Eine nachweislich getrennte Prüfidentität, der Branchschutz, die externe Versorgung und die unabhängige Entscheidung für den vollständigen Kandidaten stehen aus. Verdecktes Material gehört ausschliesslich in den dafür geschützten Bereich. |
+| Apple-Konto | Mitgliedschaft, gültige Verträge und ein passender Datensatz für `ch.chnobel.app` sind für diesen Lauf nicht verifiziert. Ohne diese Nachweise bleibt die Bereitstellung gesperrt. |
+| Signierung | Eine lokale Ad-hoc-Signatur im Simulator bindet keine Apple-Identität. Zertifikat und Profil bzw. verwaltetes Signing, die isolierte Uploadberechtigung, interne Gruppensperren und die nachgewiesene Verarbeitung in TestFlight stehen aus. Kein Signiermaterial im Produktzweig. |
+| Lernumfang | Die 168 Auswahlaufgaben und die Mathematikfamilien bilden Ausschnitte ab. Die [Zuordnung](../docs/lehrplan/lernreise-v1.json) ist vorläufig. Vollständige Kompetenzen und Gegenproben, altersspezifische Aufgabenvielfalt, praktische Lernwege, eigene Lösungsdarstellungen und die geschützte Handschriftprüfung bleiben offen. |
+| Schutz und Qualität | Der Gerätecode kann Kindern bekannt sein. Bericht und Löschung betreffen nur die Lernreise des gewählten Bildprofils. Ein gesicherter Erwachsenenbereich für alle Heftseiten, Zeitlimiten, profilweite Löschung, abschliessende Rechte- und Datenschutzprüfung sowie Zugänglichkeitsnachweise fehlen. |
+
+## Historischer Auftrag 2026-12-10 – neue Phase0-03-Umsetzung
 
 - Ausdrückliches «Chnobel weiter» ab `ace488af01609acb45cac2b91e4945aeb5f5a7aa` hebt die Nutzerpause auf. `implementationAuthorized=true` nur25.D.1 mit allen16 Enthaltungsregressionen; MASTERPROMPT25/ADR0006–0008 und D08-Policy unverändert.
 - Live-Abgleich: fünf alte Worktrees sauber, lokale/Remote-SHAs identisch, main `9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61`. Keine aktiven alten Subagenten. Drei frische getrennte Worktrees vorbereitet; keine alten Dispatches wiederverwendet. Beleg: `F:/ChnobelRuntime/implementation/phase0-03-20261210/startup.json`.
