@@ -271,3 +271,58 @@ struct ReiseberichtTests {
         #expect(!text.contains("Die Wahl passt."))
     }
 }
+
+struct KlassenfolgeTests {
+    @Test func regulaereRundenVermeidenVorgriffeOhneLuecken() throws {
+        // Die Positionen stammen aus dem öffentlichen, reproduzierbaren v1-Generator.
+        let perioden = [5, 7, 9, 10, 10, 11]
+        let auslassen: [Set<Int>] = [[], [2], [0,2,5], [0,2,3,4,6], [], [0]]
+        for klasse in 1...6 {
+            let periode = perioden[klasse - 1]
+            let sperre = auslassen[klasse - 1]
+            let erwartet = (0..<300).filter { !sperre.contains($0 % periode) }
+            var buch = Lernreise()
+            buch.anwenden(.profil(.luzern, klasse))
+            var i = 0
+            for _ in 0..<30 {
+                let start = buch.anwenden(.klassenmathe)
+                try #require(start)
+                for _ in 0..<3 {
+                    let karte = try #require(buch.runde?.karte)
+                    #expect(karte.id == "ma-v1-\(klasse)-\(erwartet[i])")
+                    #expect(!karte.frage.contains("Rabatt"))
+                    if klasse < 5 { #expect(!karte.frage.contains("Minuten")) }
+                    i += 1
+                    buch.anwenden(.wählen(karte.richtig))
+                    buch.anwenden(.prüfen)
+                    buch.anwenden(.weiter)
+                }
+                buch.anwenden(.beenden)
+            }
+            #expect(buch.verlauf.count == 90)
+        }
+    }
+
+    @Test func alteUndNeueRundenBleibenNachNeustartGetrennt() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        var heft = Lernreise()
+        let aktionen: [Lernreise.Aktion] = [.profil(.bern, 6), .starten(.mathematik), .beenden,
+            .profil(.luzern, 6), .klassenmathe, .wählen(2), .tipp, .beenden, .fortsetzen(1)]
+        for a in aktionen {
+            let alt = heft
+            let ok = heft.anwenden(a)
+            try #require(ok)
+            try ort.speichern(heft, nach: alt)
+        }
+        var neu = try ort.laden()
+        #expect(neu == heft)
+        #expect(neu.runde?.karte?.frage.contains("Rabatt") == true)
+        neu.anwenden(.beenden)
+        neu.anwenden(.fortsetzen(2))
+        #expect(neu.runde?.karte?.id == "ma-v1-6-3")
+        #expect(neu.runde?.tipp == true)
+        #expect(neu.runde?.wahl == 2)
+    }
+}

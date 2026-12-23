@@ -1,0 +1,497 @@
+{
+  "version": "1.0.0",
+  "stand": "2026-12-23",
+  "fach": "Mathematik",
+  "schulsprache": "de",
+  "geltung": "LU und BE (deutschsprachig), Primarklassen 1 bis 6. Teilbezüge der offenen Entwicklungskarten. Keine vollständige Lehrplanmatrix oder Freigabe.",
+  "quellen": {
+    "LU": {
+      "herausgeber": "Bildungs- und Kulturdepartement des Kantons Luzern",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf",
+      "sha256": "935a0bab8874abeb64e248700033caea39a5734c1e6bce5532d676666ee03c02"
+    },
+    "BE": {
+      "herausgeber": "Erziehungsdirektion des Kantons Bern",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf",
+      "sha256": "a3a41ceace9f6d741c090650c246f3506ff2ea35156edd0f3bf87e4e083424ca"
+    }
+  },
+  "produkt": {
+    "generator": "produkt/Packages/Sources/TaskEngine/ReiseMathe.swift",
+    "generatorSha256": "c106a14cd736bdb15e79d0bc253c9fd493bfb48f5cadcff83147636229ae4ccd",
+    "kartenformat": "ma-v1-<Klasse>-<Startwert>",
+    "leitfall": "produkt/Packages/Sources/TaskEngine/TaskEngine.swift",
+    "leitfallSha256": "eaa79b9d3e68a8be25ed1fc8a82c00d44a760902ffc1b31bc13bfaf6def3806c"
+  },
+  "lesehilfe": {
+    "fundstelle": "Die acht Aufbauten und ihre Markierungen wurden in beiden Ausgaben verglichen. Die PDF-Seiten zählen ab Deckblatt und lassen sich mit #page=N an beide URLs anhängen. Die Legende steht jeweils auf PDF-Seite 2.",
+    "marken": "Die Buchstaben bezeichnen die grau hinterlegte Stufe am Ende der Zyklen 1 und 2 sowie die letzte Stufe vor dem Orientierungspunkt Ende Klasse 4. Farbige Auftragsbereiche können sich überschneiden.",
+    "klassen": "Die Klassen in den Bezügen bezeichnen den technischen Vorrat des Generators und sind keine amtlichen Jahresziele. reguläreKlassen beschreibt die in neuen Runden ausgewählten Familien. Die Grenze Ende der vierten Klasse ist eine konservative Empfehlung für dieses Heft. Alte Runden behalten ihre Aufgaben.",
+    "nachweis": "Bei Auswahlkarten ist nur die bestätigte Wahl beobachtbar. Ein Tipp, eine angeforderte Lesung und ein erneuter Versuch sind gesondert zu beachten. Selbstständigkeit, Rechenweg und dauerhafte Beherrschung bleiben offen."
+  },
+  "aufbauten": {
+    "MA.1.A.3": {
+      "pdfSeite": 14,
+      "grundanspruch1": "b",
+      "orientierungBis": "e",
+      "grundanspruch2": "f"
+    },
+    "MA.1.A.4": {
+      "pdfSeite": 15,
+      "grundanspruch1": "c",
+      "orientierungBis": "f",
+      "grundanspruch2": "g"
+    },
+    "MA.1.C.1": {
+      "pdfSeite": 20,
+      "grundanspruch1": "c",
+      "orientierungBis": "e",
+      "grundanspruch2": "f"
+    },
+    "MA.2.A.3": {
+      "pdfSeite": 24,
+      "grundanspruch1": "b",
+      "orientierungBis": "d",
+      "grundanspruch2": "e"
+    },
+    "MA.3.A.2": {
+      "pdfSeite": 32,
+      "grundanspruch1": "c",
+      "orientierungBis": "f",
+      "grundanspruch2": "h"
+    },
+    "MA.3.A.3": {
+      "pdfSeite": 33,
+      "grundanspruch1": "b",
+      "orientierungBis": "d",
+      "grundanspruch2": "e"
+    },
+    "MA.3.C.1": {
+      "pdfSeite": 37,
+      "grundanspruch1": "b",
+      "orientierungBis": "d",
+      "grundanspruch2": "f"
+    },
+    "MA.3.C.2": {
+      "pdfSeite": 38,
+      "grundanspruch1": "b",
+      "orientierungBis": "d",
+      "grundanspruch2": "e"
+    }
+  },
+  "familien": [
+    {
+      "id": "summe",
+      "beobachtung": "Zu zwei vorgegebenen Summanden eine Ergebniszahl wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            1
+          ],
+          "code": "MA.1.A.3.a"
+        },
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.1.A.3.c"
+        },
+        {
+          "klassen": [
+            3,
+            4
+          ],
+          "code": "MA.1.A.3.e"
+        }
+      ],
+      "offen": "Ob das Kind zählt, im Kopf rechnet oder eine schriftliche Hilfe nutzt, ist nicht sichtbar.",
+      "reguläreKlassen": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "differenz",
+      "beobachtung": "Zu einer Subtraktion eine von drei Zahlen bestätigen.",
+      "bezüge": [
+        {
+          "klassen": [
+            1
+          ],
+          "code": "MA.1.A.3.a"
+        },
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.1.A.3.c"
+        },
+        {
+          "klassen": [
+            3,
+            4
+          ],
+          "code": "MA.1.A.3.e"
+        }
+      ],
+      "offen": "Die Eingabe zeigt weder die verwendete Strategie noch eine eigene Probe.",
+      "reguläreKlassen": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "ergänzen",
+      "beobachtung": "Den fehlenden zweiten Summanden einer vorgegebenen Summe auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            1
+          ],
+          "code": "MA.1.A.4.b"
+        },
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.1.A.3.c"
+        },
+        {
+          "klassen": [
+            3
+          ],
+          "code": "MA.1.A.3.e"
+        }
+      ],
+      "offen": "Nur eine Zerlegung ist gefragt. Eine bewusste Umkehrrechnung oder das Ergänzen auf einen Zehner folgt daraus nicht.",
+      "reguläreKlassen": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "doppelt",
+      "beobachtung": "Das Doppelte einer natürlichen Zahl aus drei Vorschlägen bestimmen.",
+      "bezüge": [
+        {
+          "klassen": [
+            1
+          ],
+          "code": "MA.1.A.3.a"
+        },
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.1.A.3.c"
+        }
+      ],
+      "offen": "Halbieren und das Verdoppeln ohne Zählen werden nicht separat geprüft.",
+      "reguläreKlassen": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "enten",
+      "beobachtung": "Nach dem Wegfliegen eines Teils der Enten die verbleibende Anzahl wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            1
+          ],
+          "code": "MA.3.C.2.b"
+        }
+      ],
+      "offen": "Eine selbst notierte Rechnung und die Deutung des Ergebnisses fehlen.",
+      "reguläreKlassen": [
+        1
+      ]
+    },
+    {
+      "id": "reihen",
+      "beobachtung": "Bei gleich vielen Plätzen pro Zugwagen die Gesamtzahl auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.1.A.3.c"
+        },
+        {
+          "klassen": [
+            3
+          ],
+          "code": "MA.1.A.3.d"
+        },
+        {
+          "klassen": [
+            4,
+            5,
+            6
+          ],
+          "code": "MA.1.A.3.e"
+        }
+      ],
+      "offen": "Ein Treffer belegt weder einen automatisierten Abruf noch die selbstständige Modellierung der Zugaufgabe.",
+      "reguläreKlassen": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "teilen",
+      "beobachtung": "Bei gleichmässiger Verteilung ohne Rest eine Gruppengrösse auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.3.C.2.b"
+        },
+        {
+          "klassen": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.1.A.3.e",
+          "nurWenn": "Die Anzahl Gruppen ist einstellig."
+        }
+      ],
+      "offen": "Zweistellige Divisoren sind vom zweiten Bezug ausgenommen. Divisionsverfahren und Umgang mit Resten bleiben offen.",
+      "reguläreKlassen": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "uhr",
+      "beobachtung": "Zu Abfahrtszeit und Dauer einer Schifffahrt eine digitale Ankunftszeit wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            2
+          ],
+          "code": "MA.3.A.2.b",
+          "nurWenn": "Teilanforderung der halbstündlichen Uhrzeit, ohne isolierten Ablesetest."
+        },
+        {
+          "klassen": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.3.A.2.g"
+        }
+      ],
+      "offen": "Die Zeitrechnung gehört zu Zyklus 2 und liegt nach dem Orientierungspunkt. In Klasse 2 ist sie ein Vorgriff. Analoge Uhren und das Messen einer Dauer fehlen.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "geld",
+      "beobachtung": "Beim Billettkauf aus drei Beträgen in Franken und Rappen das Rückgeld wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.3.A.2.d"
+        }
+      ],
+      "offen": "Es gibt keine Beobachtung zur eigenen Zusammenstellung mit Münzen oder Noten.",
+      "reguläreKlassen": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "umfang",
+      "beobachtung": "Die Weglänge am Rand eines rechteckigen Gartens anhand zweier Masse auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.2.A.3.e"
+        }
+      ],
+      "offen": "Die Stufe folgt auf den Orientierungspunkt. Eine eigene Messung und andere Vielecke fehlen.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "anteil",
+      "beobachtung": "Aus Gesamtstrecke und Bruchteil der Velotour die gefahrenen Kilometer wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "code": "MA.3.A.3.f"
+        }
+      ],
+      "offen": "Diese Stufe liegt über dem Grundanspruch des zweiten Zyklus. Die Karte verlangt weder einen Anteilsvergleich noch ein selbst erstelltes Bruchmodell.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "fläche",
+      "beobachtung": "Zu den Seiten eines rechteckigen Beets eine Quadratmeterzahl wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            4,
+            5,
+            6
+          ],
+          "code": "MA.2.A.3.e"
+        }
+      ],
+      "offen": "Die Stufe folgt auf den Orientierungspunkt. Flächenformel, Einheitenwahl und Zerlegung werden nicht selbst produziert.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "ausgleich",
+      "beobachtung": "Eine Zahl wählen, damit die beiden Seiten einer Plusgleichung gleich viel ergeben.",
+      "bezüge": [
+        {
+          "klassen": [
+            4,
+            5,
+            6
+          ],
+          "code": "MA.1.A.4.h"
+        }
+      ],
+      "offen": "Die Lücke ist ein einzelner Platzhalter. Allgemeine Variablen und angewandte Lösungsverfahren bleiben offen. Der Bezug liegt über dem Grundanspruch des zweiten Zyklus.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "preise",
+      "beobachtung": "Den Gesamtpreis für eine neue Anzahl Hefte bei unverändertem Stückpreis auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            5,
+            6
+          ],
+          "code": "MA.3.A.3.e"
+        }
+      ],
+      "offen": "Das konstante Preisverhältnis ist vorgegeben. Ob es selbst erkannt oder tabellarisch dargestellt werden kann, bleibt offen.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "mittelwert",
+      "beobachtung": "Für drei vorgegebene Fahrtdauern die durchschnittliche Minutenzahl auswählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            5,
+            6
+          ],
+          "code": "MA.3.C.1.f"
+        }
+      ],
+      "offen": "Die Mittelwerte sind ganzzahlig. Datenerhebung, Extremwerte und Interpretation sind nicht Teil der Wahl.",
+      "reguläreKlassen": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "rabatt",
+      "beobachtung": "Den Endpreis eines Rucksacks nach einem prozentualen Preisnachlass wählen.",
+      "bezüge": [
+        {
+          "klassen": [
+            6
+          ],
+          "code": "MA.3.A.3.g",
+          "zyklus": 3,
+          "primarziel": false
+        }
+      ],
+      "offen": "Ausblick ausserhalb des Primarschulziels. Die Prozentrechnung dieser Stufe ist erst Zyklus 3 zugeordnet. Kein Nachweis für den Grundanspruch in Klasse 6.",
+      "reguläreKlassen": []
+    }
+  ],
+  "leitfall": {
+    "id": "development.sum-8-7",
+    "klassen": [
+      1
+    ],
+    "teilbezüge": [
+      {
+        "code": "MA.1.A.3.a",
+        "beobachtung": "Die bestätigte Zahl stimmt mit 15 überein.",
+        "offen": "Zählen oder Raten ist nicht ausgeschlossen. Eine Lesart allein ist keine Antwort."
+      },
+      {
+        "code": "MA.1.A.3.b",
+        "beobachtung": "Zwei Plättchen ergänzen die Acht sichtbar zu zehn.",
+        "offen": "Nur dieser Teilschritt ist zuordenbar. Die Aufgabe als Ganzes überschreitet den Zehner."
+      },
+      {
+        "code": "MA.1.C.1.b",
+        "beobachtung": "Eine eigene gültige Anordnung zeigt dieselbe Gesamtmenge.",
+        "offen": "Die anfängliche App-Anordnung allein zählt nicht. Das Verstehen einer fremden Darstellung ist ungetestet."
+      },
+      {
+        "code": "MA.1.C.1.c",
+        "beobachtung": "Eine wirksame Bewegung des Kindes zeigt eine Umgruppierung.",
+        "offen": "Anleitung, App-Demo, Rücknahme und Beobachtungslücken getrennt prüfen. Eine eigene Erklärung und das Nachvollziehen fremder Wege fehlen."
+      }
+    ]
+  }
+}

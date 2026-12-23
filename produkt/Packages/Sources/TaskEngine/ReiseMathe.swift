@@ -18,6 +18,31 @@ public enum ReiseMathe {
         }
     }
 
+    /// Der bisherige Generator samt Startwerten bleibt für ältere Spielstände
+    /// reproduzierbar. Für neue Runden werden Vorgriffe ausgelassen.
+    static func klassenfolge(stufe: Int, ab start: UInt64) -> (karten: [Reisekarte], danach: UInt64)? {
+        guard (1...6).contains(stufe) else { return nil }
+        let plan = familien(stufe)
+        var seed = start
+        var auswahl = [Reisekarte]()
+        // Eine Periode muss mindestens drei geeignete Familien enthalten.
+        for _ in plan {
+            guard seed < UInt64.max else { return nil }
+            let familie = plan[Int(seed % UInt64(plan.count))]
+            defer { seed += 1 }
+            switch familie {
+            case .rabatt: continue
+            case .uhr, .umfang, .fläche, .anteil, .ausgleich:
+                if stufe < 5 { continue }
+            default: break
+            }
+            guard let k = karte(stufe: stufe, seed: seed) else { return nil }
+            auswahl.append(k)
+            if auswahl.count == 3 { return (auswahl, seed + 1) }
+        }
+        return nil
+    }
+
     // Die obere Hälfte der Folge liefert auch für benachbarte Seeds verschiedene Werte.
     // Kein hashValue und kein Systemzufall, damit alte Seiten reproduzierbar bleiben.
     private struct Folge {

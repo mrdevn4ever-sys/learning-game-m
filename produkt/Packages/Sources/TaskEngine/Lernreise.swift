@@ -33,6 +33,8 @@ public struct Lernreise: Equatable, Sendable {
     public enum Aktion: Codable, Equatable, Sendable {
         case profil(Reisekanton, Int)
         case starten(Reisefach)
+        // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
+        case klassenmathe
         case wiederholen
         case wählen(Int)
         case tipp
@@ -129,6 +131,11 @@ public struct Lernreise: Equatable, Sendable {
             guard runde == nil, (1...6).contains(klasse), ort != kanton || klasse != stufe else { return false }
             kanton = ort
             stufe = klasse
+        case .klassenmathe:
+            guard runde == nil, pause(fach: .mathematik) == nil,
+                  let folge = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0]),
+                  starten(folge.karten, wiederholung: false) else { return false }
+            matheSeeds[stufe] = folge.danach
         case .starten(let fach):
             guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil else { return false }
             let neu = karten(fach: fach)

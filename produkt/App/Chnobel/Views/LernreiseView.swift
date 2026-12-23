@@ -404,6 +404,7 @@ struct LernreiseView: View {
 
     private func starten(_ fach: Reisefach?) {
         if let runde = heft.pause(fach: fach) { ändern(.fortsetzen(runde.nummer)) }
+        else if fach == .mathematik { ändern(.klassenmathe) }
         else if let fach { ändern(.starten(fach)) }
         else { ändern(.wiederholen) }
     }
