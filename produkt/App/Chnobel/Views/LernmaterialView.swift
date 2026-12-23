@@ -32,17 +32,9 @@ struct LernmaterialView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                switch start {
-                case .bibliothek: katalog
-                case .aufgabe(let l): LernlektionView(lektion: l)
-                }
-            }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Schliessen") { schliessen() }
-                        .accessibilityIdentifier("lernen-schliessen")
-                }
+            switch start {
+            case .bibliothek: katalog.toolbar { Heftabschluss(ende: schliessen) }
+            case .aufgabe(let l): LernlektionView(lektion: l, ende: schliessen)
             }
         }
         .fontDesign(.rounded)
@@ -75,7 +67,7 @@ struct LernmaterialView: View {
     private func fachZeile(_ fach: Reisefach) -> some View {
         let themen = Lernmaterial.themen(fach: fach, stufe: stufe, kanton: kanton)
         return NavigationLink {
-            Themenliste(fach: fach, stufe: stufe, lektionen: themen)
+            Themenliste(fach: fach, stufe: stufe, lektionen: themen, ende: schliessen)
         } label: {
             HStack(spacing: 16) {
                 Fachbild(fach: fach)
@@ -86,6 +78,16 @@ struct LernmaterialView: View {
             }.padding(.vertical, 4)
         }
         .accessibilityIdentifier("lernen-fach-" + fach.rawValue)
+    }
+}
+
+private struct Heftabschluss: ToolbarContent {
+    let ende: DismissAction
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Schliessen") { ende() }
+                .accessibilityIdentifier("lernen-schliessen")
+        }
     }
 }
 
@@ -103,6 +105,7 @@ private struct Themenliste: View {
     let fach: Reisefach
     let stufe: Int
     let lektionen: [Lernlektion]
+    let ende: DismissAction
 
     var body: some View {
         List {
@@ -113,12 +116,13 @@ private struct Themenliste: View {
         }
         .navigationTitle("\(fach.titel) · \(stufe). Klasse")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { Heftabschluss(ende: ende) }
     }
 
     private func zeilen(_ aufbau: Bool) -> some View {
         ForEach(lektionen.filter { $0.aufbau == aufbau }) { l in
             NavigationLink {
-                LernlektionView(lektion: l)
+                LernlektionView(lektion: l, ende: ende)
             } label: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(l.titel).font(.headline)
@@ -134,12 +138,14 @@ private struct Themenliste: View {
 @MainActor
 private struct LernlektionView: View {
     let lektion: Lernlektion
+    let ende: DismissAction
     @State private var seite = Lernseite()
     @State private var stimme: String?
     @State private var gelesen = Vorleseauftrag()
     @State private var geprüft = false
     @State private var locker = false
     @State private var klangFehlt = false
+    @State private var spurOffen = false
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
@@ -180,6 +186,7 @@ private struct LernlektionView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { Heftabschluss(ende: ende) }
         .onDisappear { gelesen.stoppe() }
         .onChange(of: phase) { if phase != .active { gelesen.stoppe() } }
         .task {
@@ -312,11 +319,15 @@ private struct LernlektionView: View {
                 .frame(minHeight: 44).buttonStyle(.bordered)
                 .accessibilityIdentifier("lernen-klang")
                 if klangFehlt { Text("Gerade ist kein Ton verfügbar. Die Klangspur zeigt dir die Folge.") }
-                DisclosureGroup("Klangspur lesen") {
+                Button(spurOffen ? "Klangspur ausblenden" : "Klangspur lesen") {
+                    spurOffen.toggle()
+                }
+                .frame(minHeight: 44).accessibilityIdentifier("lernen-spur-oeffnen")
+                if spurOffen || klangFehlt {
                     Text(klang.spur).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
                         .accessibilityIdentifier("lernen-spur")
-                }.padding(.vertical, 5)
+                }
             }
             .padding(18).background(.background, in: RoundedRectangle(cornerRadius: 18))
         }
@@ -324,7 +335,9 @@ private struct LernlektionView: View {
 
     @ViewBuilder private var werkzeug: some View {
         if lektion.fach == .mathematik {
-            if lektion.stufe <= 2 { Punktefeld() }
+            if lektion.stufe <= 2 && !lektion.id.contains("-spiegel-") && !lektion.id.hasSuffix("-uhr") {
+                PunktefeldView(mitZehnern: lektion.stufe == 2)
+            }
             if lektion.id.hasSuffix("-anteil") || lektion.id.contains("-streifen-") {
                 BrücheVergleichen()
             }
@@ -426,15 +439,35 @@ private struct Lernentwurf: View {
 /// Zwei Zehnerfelder zum freien Legen. Die Beschriftung und das Symbol
 /// unterscheiden belegte Plätze auch ohne Farbwahrnehmung.
 @MainActor
-private struct Punktefeld: View {
+private struct PunktefeldView: View {
+    let mitZehnern: Bool
     @State private var offen = false
-    @State private var punkte = Set<Int>()
+    @State private var feld = Punktefeld()
 
     var body: some View {
         DisclosureGroup("Mit Punkten rechnen", isExpanded: $offen) {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Tippe in ein Feld, um einen Punkt zu legen oder wegzunehmen. Eine volle Reihe hat fünf Punkte.")
                     .font(.body)
+                if mitZehnern {
+                    Text("Ein Zehner steht für zehn Punkte. Du kannst ihn in einzelne Punkte auflösen.")
+                    Stepper("Zehner · \(feld.zehner)", value: Binding(
+                        get: { feld.zehner }, set: { feld.setzen($0) }
+                    ), in: 0...10)
+                    if feld.zehner > 0 {
+                        ForEach(0..<feld.zehner, id: \.self) { _ in
+                            HStack(spacing: 3) {
+                                ForEach(0..<10, id: \.self) { _ in
+                                    Circle().fill(Color.indigo).frame(width: 11, height: 11)
+                                }
+                            }.padding(3).background(Color.indigo.opacity(0.12), in: Capsule())
+                        }.accessibilityHidden(true)
+                    }
+                    Button("Zehner in zehn Punkte auflösen") { feld.auflösen() }
+                        .disabled(!feld.kannAuflösen).frame(minHeight: 44)
+                    Button("Zehn Punkte bündeln") { feld.bündeln() }
+                        .disabled(!feld.kannBündeln).frame(minHeight: 44)
+                }
                 ForEach(0..<4, id: \.self) { zeile in
                     HStack(spacing: 4) {
                         ForEach(0..<5, id: \.self) { spalte in
@@ -443,20 +476,19 @@ private struct Punktefeld: View {
                     }
                     .padding(.bottom, zeile == 1 ? 8 : 0)
                 }
-                Text("Punkte insgesamt · \(punkte.count)").font(.headline)
+                Text("Punkte insgesamt · \(feld.wert)").font(.headline)
                     .accessibilityIdentifier("lernen-anzahl")
-                Button("Alle Punkte wegnehmen") { punkte.removeAll() }
-                    .frame(minHeight: 44).disabled(punkte.isEmpty)
+                Button("Alle Punkte wegnehmen") { feld = Punktefeld() }
+                    .frame(minHeight: 44).disabled(feld.wert == 0)
             }.padding(.top, 12)
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func platz(_ nummer: Int) -> some View {
-        let aktiv = punkte.contains(nummer)
+        let aktiv = feld.einer.contains(nummer)
         return Button {
-            if aktiv { punkte.remove(nummer) }
-            else { punkte.insert(nummer) }
+            feld.tippen(nummer)
         } label: {
             Image(systemName: aktiv ? "circle.fill" : "circle")
                 .font(.system(size: 30))

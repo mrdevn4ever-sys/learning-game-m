@@ -16,7 +16,10 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
         let ziel = element(id, app)
-        XCTAssertTrue(ziel.waitForExistence(timeout: 12), id)
+        if !ziel.waitForExistence(timeout: 5) {
+            for _ in 0..<4 where !ziel.exists { app.swipeUp() }
+        }
+        XCTAssertTrue(ziel.waitForExistence(timeout: 7), id)
         for _ in 0..<4 where !ziel.isHittable { app.swipeUp() }
         for _ in 0..<4 where !ziel.isHittable { app.swipeDown() }
         XCTAssertTrue(ziel.isHittable, id)
@@ -47,6 +50,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("lernen-vergleich", app).waitForExistence(timeout: 8))
         tippe("lernen-vergleichen", app)
         XCTAssertTrue(element("lernen-vergleich", app).waitForNonExistence(timeout: 8))
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
     }
 
     @MainActor func testCardLessonReturnsToSameUngradedQuestion() {
@@ -71,10 +76,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-fach-musik", app)
         tippe("lernen-thema-musik-1-klang-v1", app)
         tippe("lernen-klang", app)
-        let lesen = app.buttons["Klangspur lesen"]
-        XCTAssertTrue(lesen.waitForExistence(timeout: 10))
-        for _ in 0..<4 where !lesen.isHittable { app.swipeUp() }
-        lesen.tap()
+        tippe("lernen-spur-oeffnen", app)
         XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 10))
     }
 }

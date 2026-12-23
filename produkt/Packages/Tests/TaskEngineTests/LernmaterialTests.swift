@@ -145,4 +145,26 @@ struct LernmaterialTests {
         #expect(sätze.count == 48)
         #expect(Sprachbeispiel.beispiel(id: "deutsch-1-reim-v1") == nil)
     }
+
+    @Test func zehnerAufloesenUndBuendelnBewahrtDieMenge() {
+        var feld = Punktefeld()
+        feld.setzen(5)
+        for i in [2, 7, 13, 19] { feld.tippen(i) }
+        #expect(feld.wert == 54)
+        feld.auflösen()
+        #expect(feld.wert == 54 && feld.zehner == 4 && feld.einer.count == 14)
+        feld.auflösen()
+        #expect(feld.wert == 54 && feld.zehner == 4)
+        for i in feld.einer.sorted().prefix(9) { feld.tippen(i) }
+        #expect(feld.wert == 45)
+        feld.bündeln()
+        #expect(feld.zehner == 4)
+        for i in (0..<20).filter({ !feld.einer.contains($0) }).prefix(5) { feld.tippen(i) }
+        feld.bündeln()
+        #expect(feld.wert == 50 && feld.zehner == 5 && feld.einer.isEmpty)
+        feld.tippen(-1)
+        feld.tippen(20)
+        feld.setzen(11)
+        #expect(feld.wert == 50)
+    }
 }

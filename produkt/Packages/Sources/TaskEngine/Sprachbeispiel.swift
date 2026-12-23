@@ -60,7 +60,7 @@ public struct Sprachbeispiel: Sendable {
     franzoesisch-5-aide-zusatz|Je n’ai pas compris. Tu peux répéter ?|Ich habe es nicht verstanden. Kannst du es wiederholen?
     franzoesisch-5-ville-zusatz|J’habite à Lausanne, près du lac.|Ich wohne in Lausanne, in der Nähe des Sees.
     franzoesisch-6-verneinung-v1|Je joue du piano. Je ne joue pas de guitare.|Ich spiele Klavier. Ich spiele keine Gitarre.
-    franzoesisch-6-folge-v1|Après le repas, je fais mes devoirs.|Nach dem Essen mache ich meine Hausaufgaben.
+    franzoesisch-6-folge-v1|Avant de sortir, je fais mes devoirs.|Bevor ich nach draussen gehe, mache ich meine Hausaufgaben.
     franzoesisch-6-verschoben-v1|La visite du mardi est reportée au jeudi.|Der Besuch vom Dienstag wird auf Donnerstag verschoben.
     franzoesisch-6-meteo-zusatz|Il pleut. Je prends mon parapluie.|Es regnet. Ich nehme meinen Regenschirm mit.
     franzoesisch-6-raison-zusatz|Je marche doucement parce que le bébé dort.|Ich gehe leise, weil das Baby schläft.
