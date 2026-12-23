@@ -100,37 +100,79 @@ final class AVAudioPlayer {
 '''
 test='''
 extension Lesestimme {
+    // Werte direkt im Actor lesen. Die Autoclosure der Vorbedingung
+    // bekommt nur den fertigen Bool und keine Referenz auf den Player.
+    private func prüfen(_ erfüllt: Bool, zeile: UInt = #line) {
+        precondition(erfüllt, line: zeile)
+    }
+
     func pruefen() async {
         let leer = await sprich("nichts", stimmenID: "")
-        precondition(!leer && sprecher == nil && player == nil)
+        prüfen(!leer)
+        prüfen(sprecher == nil)
+        prüfen(player == nil)
         let erster = await sprich("Tipp", stimmenID: "de-CH")
         guard let a = player else { fatalError() }
-        precondition(erster && a.stopps == 0 && a.läuft && a.starts == 1)
-        precondition(a.daten.count == 52 && a.daten.prefix(4) == Data("RIFF".utf8))
-        precondition(a.daten.suffix(8) == Data([1,128,0,0,255,127,255,31]))
+        prüfen(erster)
+        prüfen(a.stopps == 0)
+        prüfen(a.läuft)
+        prüfen(a.starts == 1)
+        prüfen(a.daten.count == 52)
+        prüfen(a.daten.prefix(4) == Data("RIFF".utf8))
+        prüfen(a.daten.suffix(8) == Data([1,128,0,0,255,127,255,31]))
         a.currentTime = 0.5
         let zweiter = await sprich("Tipp", stimmenID: "de-CH")
-        precondition(zweiter && player === a && a.stopps == 1 && a.starts == 2)
+        prüfen(zweiter)
+        prüfen(player === a)
+        prüfen(a.stopps == 1)
+        prüfen(a.starts == 2)
         a.läuft = false
         let dritter = await sprich("Frage", stimmenID: "de-DE")
         guard let b = player else { fatalError() }
-        precondition(dritter && b !== a && a.stopps == 1 && schlüssel == ["Frage","de-DE"])
+        prüfen(dritter)
+        prüfen(b !== a)
+        prüfen(a.stopps == 1)
+        prüfen(schlüssel == ["Frage","de-DE"])
         stoppe()
         stoppe()
-        precondition(!b.läuft && b.stopps == 1 && player == nil && schlüssel.isEmpty)
+        prüfen(!b.läuft)
+        prüfen(b.stopps == 1)
+        prüfen(player == nil)
+        prüfen(schlüssel.isEmpty)
+        let klang = spielen { Data("Testklang".utf8) }
+        guard let ton = player else { fatalError() }
+        prüfen(klang)
+        prüfen(ton.daten == Data("Testklang".utf8))
+        prüfen(ton.läuft)
+        prüfen(schlüssel.isEmpty)
+        let nachKlang = await sprich("Frage", stimmenID: "de-DE")
+        prüfen(nachKlang)
+        prüfen(ton.stopps == 1)
+        prüfen(!ton.läuft)
+        prüfen(player !== ton)
+        prüfen(player?.läuft == true)
+        stoppe()
         for text in ["Formatwechsel", "defekt"] {
             let ok = await sprich(text, stimmenID: "de-CH")
-            precondition(!ok && player == nil)
+            prüfen(!ok)
+            prüfen(player == nil)
         }
         let laufend = Task { await sprich("warten", stimmenID: "de-CH") }
         while sprecher == nil { await Task.yield() }
         guard let alt = sprecher else { fatalError() }
         let neu = await sprich("Tipp", stimmenID: "de-CH")
         let erledigt = await laufend.value
-        precondition(neu && erledigt && alt.stopps == 1 && alt.texte == ["warten"])
-        precondition(alt.stimmen.first?.identifier == "de-CH" && player?.läuft == true)
+        prüfen(neu)
+        prüfen(erledigt)
+        prüfen(alt.stopps == 1)
+        prüfen(alt.texte == ["warten"])
+        prüfen(alt.stimmen.first?.identifier == "de-CH")
+        prüfen(player?.läuft == true)
         let fehlt = await sprich("ignorieren", stimmenID: "")
-        precondition(!fehlt && player == nil && schlüssel.isEmpty && sprecher == nil)
+        prüfen(!fehlt)
+        prüfen(player == nil)
+        prüfen(schlüssel.isEmpty)
+        prüfen(sprecher == nil)
     }
     func abgebrochen() async {
         withUnsafeCurrentTask { $0?.cancel() }
@@ -193,7 +235,7 @@ extension Vorleseauftrag {
         await vortrag.doppeltipp()
         withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
-        print("Doppeltipp, verzögerte Synthese, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
+        print("Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
 '''
