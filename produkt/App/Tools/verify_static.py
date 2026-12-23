@@ -86,6 +86,12 @@ def check_project(model):
             settings = item["buildSettings"]
             expected_arch = "YES" if item["name"] == "Debug" else "NO"
             require(settings.get("ONLY_ACTIVE_ARCH") == expected_arch, "App-/Package-Architekturpolitik weicht ab")
+            if item["name"] == "Release":
+                # Auch die Projektebene muss frei von DEBUG bleiben, da das App-Target erbt.
+                require(settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS") == ["$(inherited)"],
+                        "Unerwartete Swift-Bedingung im Release")
+                require(not any(key.startswith(("SWIFT_ACTIVE_COMPILATION_CONDITIONS[", "OTHER_SWIFT_FLAGS"))
+                                for key in settings), "Zusaetzliche Swift-Flags im Release")
             for key, expected in {"SWIFT_VERSION": "6.0", "SWIFT_STRICT_CONCURRENCY": "complete", "TARGETED_DEVICE_FAMILY": "2", "IPHONEOS_DEPLOYMENT_TARGET": "18.0", "CODE_SIGNING_ALLOWED": "NO", "DEVELOPMENT_TEAM": ""}.items():
                 require(settings.get(key) == expected, "Build-Grenze verletzt: " + key)
         if item["isa"] == "PBXFileReference" and item["sourceTree"] == "SOURCE_ROOT":
@@ -113,12 +119,38 @@ def check_project(model):
     resource_paths = {objects[objects[key]["fileRef"]]["path"] for key in resources["files"]}
     require(resource_paths == {"Chnobel/PrivacyInfo.xcprivacy", "Chnobel/Assets.xcassets"} and len(resources["files"]) == 2, "Privacy Manifest oder App-Icon fehlt im Build")
     configs = objects[app["buildConfigurationList"]]["buildConfigurations"]
+    require(sorted(objects[key]["name"] for key in configs) == ["Debug", "Release"],
+            "App braucht je eine Debug- und Release-Konfiguration")
+    # Die Quellvorgaben sind keine Vergabe einer TestFlight-Buildnummer.
+    defaults = {
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "INFOPLIST_FILE": "Chnobel/Info.plist",
+        "GENERATE_INFOPLIST_FILE": "NO",
+        "MARKETING_VERSION": "0.0.1",
+        "CURRENT_PROJECT_VERSION": "1",
+    }
+    for key in configs:
+        settings = objects[key]["buildSettings"]
+        for setting, expected in defaults.items():
+            require(settings.get(setting) == expected, "App-Vorgabe weicht ab: " + setting)
+        for setting in settings:
+            base, conditional, _ = setting.partition("[")
+            require(not conditional or base not in {*defaults, "PRODUCT_BUNDLE_IDENTIFIER"},
+                    "Bedingte App-Vorgabe: " + setting)
     require(all(objects[key]["buildSettings"].get("ASSETCATALOG_COMPILER_APPICON_NAME") == "AppIcon" for key in configs), "App-Icon nicht aktiviert")
     packages = [item for item in objects.values() if item["isa"] == "XCLocalSwiftPackageReference"]
     require(len(packages) == 1 and (APP / packages[0]["relativePath"]).resolve() == PACKAGES.resolve(), "Falscher lokaler Package-Pfad")
 
 
 def check_plists(info, privacy):
+    for key, expected in {
+        "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+        "CFBundleDisplayName": "$(PRODUCT_NAME)",
+        "CFBundleName": "$(PRODUCT_NAME)",
+        "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+        "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+    }.items():
+        require(info.get(key) == expected, "Info.plist verwendet falsche Build-Vorgabe: " + key)
     require(not any("UsageDescription" in key for key in info), "Unerwartete Permission")
     require("NSAppTransportSecurity" not in info, "Unerwartete Netzwerkausnahme")
     require(info.get("UIApplicationSceneManifest", {}).get("UIApplicationSupportsMultipleScenes") is False, "Mehrfenster-Schreibkonflikt nicht ausgeschlossen")
@@ -127,14 +159,25 @@ def check_plists(info, privacy):
 
 
 def check_scheme(root):
+    actions = root.findall("./ArchiveAction")
+    require(len(actions) == 1 and actions[0].get("buildConfiguration") == "Release",
+            "Archivierung erfordert genau eine Release-Aktion")
+    entries = root.findall("./BuildAction/BuildActionEntries/BuildActionEntry")
+    archived = [entry for entry in entries if entry.get("buildForArchiving") == "YES"]
+    require(len(archived) == 1, "Genau ein Target muss ins Archiv")
+    references = archived[0].findall("./BuildableReference")
+    require(len(references) == 1 and references[0].get("BlueprintName") == "Chnobel"
+            and references[0].get("BuildableName") == "Chnobel.app"
+            and references[0].get("ReferencedContainer") == "container:Chnobel.xcodeproj",
+            "Falsches App-Target fuer die Archivierung")
     testables = root.findall("./TestAction/Testables/TestableReference")
     require(len(testables) == 2, "Testtargets fehlen im Scheme")
     require(all(item.attrib.get("skipped") == "NO" for item in testables), "Testtarget wird uebersprungen")
     names = {item.find("BuildableReference").attrib["BlueprintName"] for item in testables}
     require(names == {"ChnobelTests", "ChnobelUITests"}, "Falsche Testtargets im Scheme")
     for reference in root.findall(".//BuildableReference"):
-        name = reference.attrib["BlueprintName"]
-        require(reference.attrib["BlueprintIdentifier"] == identifier("target:" + name), "Falsche Target-ID im Scheme")
+        name = reference.get("BlueprintName", "")
+        require(reference.get("BlueprintIdentifier") == identifier("target:" + name), "Falsche Target-ID im Scheme")
 
 
 def syntax_checks(files):

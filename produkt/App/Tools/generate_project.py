@@ -115,7 +115,11 @@ def project() -> dict:
         }
         target_dependencies = []
         if target == "Chnobel":
-            settings.update({"ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon", "GENERATE_INFOPLIST_FILE": "NO", "INFOPLIST_FILE": "Chnobel/Info.plist", "PRODUCT_MODULE_NAME": "Chnobel"})
+            settings.update({
+                "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon", "GENERATE_INFOPLIST_FILE": "NO",
+                "INFOPLIST_FILE": "Chnobel/Info.plist", "PRODUCT_MODULE_NAME": "Chnobel",
+                "MARKETING_VERSION": "0.0.1", "CURRENT_PROJECT_VERSION": "1",
+            })
             product_type = "com.apple.product-type.application"
         else:
             settings.update({"GENERATE_INFOPLIST_FILE": "YES"})

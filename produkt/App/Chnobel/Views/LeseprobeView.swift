@@ -429,11 +429,12 @@ actor Lesestimme {
         sprecher = dienst
         let (stream, ende) = AsyncStream<Ereignis>.makeStream(bufferingPolicy: .bufferingOldest(128))
         lauf = ende
+        var fertig = false
         defer {
             ende.finish()
             if nummer == id {
                 lauf = nil
-                if dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
+                if !fertig && dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
                 sprecher = nil
             }
         }
@@ -454,7 +455,6 @@ actor Lesestimme {
         }
         var rate: UInt32?
         var daten = Data()
-        var fertig = false
         for await ereignis in stream {
             guard case .daten(let block) = ereignis else { fertig = true; break }
             guard nummer == id, !Task.isCancelled else { return true }
@@ -522,7 +522,7 @@ final class Vorleseauftrag {
             self.auftrag = nil
             if !verfügbar { fehlt() }
         }
-        auftrag = Task.detached(priority: .utility) { [dienst] in
+        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
             let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)
             await fertig(verfügbar)
         }
@@ -531,7 +531,7 @@ final class Vorleseauftrag {
     func spielen(_ klang: @escaping @Sendable () -> Data, fehlt: @escaping @MainActor @Sendable () -> Void) {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .utility) { [dienst] in
+        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
             let hörbar = await dienst.spielen(klang)
             if !Task.isCancelled && !hörbar {
                 await MainActor.run { if !Task.isCancelled { fehlt() } }
@@ -542,7 +542,7 @@ final class Vorleseauftrag {
     func stoppe() {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .utility) { [dienst] in
+        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
             await dienst.stoppe()
         }
     }

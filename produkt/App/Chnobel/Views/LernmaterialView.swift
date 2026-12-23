@@ -22,7 +22,6 @@ struct LernmaterialView: View {
     let start: Lernstart
     let kanton: Reisekanton
     @State private var stufe: Int
-    @Environment(\.dismiss) private var schliessen
 
     init(start: Lernstart, kanton: Reisekanton, stufe: Int) {
         self.start = start
@@ -33,12 +32,11 @@ struct LernmaterialView: View {
     var body: some View {
         NavigationStack {
             switch start {
-            case .bibliothek: katalog.toolbar { Heftabschluss(ende: schliessen) }
-            case .aufgabe(let l): LernlektionView(lektion: l, ende: schliessen)
+            case .bibliothek: katalog
+            case .aufgabe(let l): LernlektionView(lektion: l)
             }
         }
         .fontDesign(.rounded)
-        .presentationDetents([.large])
     }
 
     private var katalog: some View {
@@ -67,7 +65,7 @@ struct LernmaterialView: View {
     private func fachZeile(_ fach: Reisefach) -> some View {
         let themen = Lernmaterial.themen(fach: fach, stufe: stufe, kanton: kanton)
         return NavigationLink {
-            Themenliste(fach: fach, stufe: stufe, lektionen: themen, ende: schliessen)
+            Themenliste(fach: fach, stufe: stufe, lektionen: themen)
         } label: {
             HStack(spacing: 16) {
                 Fachbild(fach: fach)
@@ -78,16 +76,6 @@ struct LernmaterialView: View {
             }.padding(.vertical, 4)
         }
         .accessibilityIdentifier("lernen-fach-" + fach.rawValue)
-    }
-}
-
-private struct Heftabschluss: ToolbarContent {
-    let ende: DismissAction
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .confirmationAction) {
-            Button("Schliessen") { ende() }
-                .accessibilityIdentifier("lernen-schliessen")
-        }
     }
 }
 
@@ -105,7 +93,6 @@ private struct Themenliste: View {
     let fach: Reisefach
     let stufe: Int
     let lektionen: [Lernlektion]
-    let ende: DismissAction
 
     var body: some View {
         List {
@@ -116,13 +103,12 @@ private struct Themenliste: View {
         }
         .navigationTitle("\(fach.titel) · \(stufe). Klasse")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { Heftabschluss(ende: ende) }
     }
 
     private func zeilen(_ aufbau: Bool) -> some View {
         ForEach(lektionen.filter { $0.aufbau == aufbau }) { l in
             NavigationLink {
-                LernlektionView(lektion: l, ende: ende)
+                LernlektionView(lektion: l)
             } label: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(l.titel).font(.headline)
@@ -138,7 +124,6 @@ private struct Themenliste: View {
 @MainActor
 private struct LernlektionView: View {
     let lektion: Lernlektion
-    let ende: DismissAction
     @State private var seite = Lernseite()
     @State private var stimme: String?
     @State private var gelesen = Vorleseauftrag()
@@ -187,7 +172,6 @@ private struct LernlektionView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { Heftabschluss(ende: ende) }
         .onDisappear { gelesen.stoppe() }
         .onChange(of: phase) { if phase != .active { gelesen.stoppe() } }
         .task {

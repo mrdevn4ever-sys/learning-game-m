@@ -158,7 +158,23 @@ struct LernreiseView: View {
             }
         }
         .sheet(item: $lernstart) { start in
-            LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+            // Nur das präsentierende Heft schliesst das Blatt. Die Lernseiten
+            // im NavigationStack bleiben unabhängig von der Präsentation.
+            VStack(spacing: 0) {
+                LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+                Divider()
+                HStack {
+                    Spacer()
+                    Button { lernstart = nil } label: {
+                        Label("Schliessen", systemImage: "xmark.circle")
+                            .font(.headline).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lernen-schliessen")
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 4)
+            }
+            .presentationDetents([.large])
         }
         .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                       defaultFilename: "Chnobel-Lernreise") { ergebnis in

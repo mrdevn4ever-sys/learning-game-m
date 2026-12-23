@@ -604,6 +604,8 @@
 				"GENERATE_INFOPLIST_FILE" = "NO";
 				"INFOPLIST_FILE" = "Chnobel/Info.plist";
 				"PRODUCT_MODULE_NAME" = "Chnobel";
+				"MARKETING_VERSION" = "0.0.1";
+				"CURRENT_PROJECT_VERSION" = "1";
 				"ONLY_ACTIVE_ARCH" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
@@ -641,6 +643,8 @@
 				"GENERATE_INFOPLIST_FILE" = "NO";
 				"INFOPLIST_FILE" = "Chnobel/Info.plist";
 				"PRODUCT_MODULE_NAME" = "Chnobel";
+				"MARKETING_VERSION" = "0.0.1";
+				"CURRENT_PROJECT_VERSION" = "1";
 				"ONLY_ACTIVE_ARCH" = "NO";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
