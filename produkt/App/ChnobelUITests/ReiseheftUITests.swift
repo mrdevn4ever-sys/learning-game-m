@@ -94,6 +94,35 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["leseprobe-antwort"].exists)
     }
 
+    /// Die Doppelberührung oben kann noch in die Vorbereitung fallen.
+    /// Hier muss der Player jeden Start einzeln bestätigen.
+    @MainActor func testReadingHintReportsTwoPlaybackStarts() {
+        let app = start()
+        tap("station-lesen", in: app)
+        tap("leseprobe-tipp", in: app)
+        let tip = app.staticTexts["leseprobe-tipptext"]
+        XCTAssertTrue(tip.waitForExistence(timeout: 8))
+        let original = tip.label
+        let listen = app.buttons["leseprobe-tipp-hoeren"]
+        if !listen.waitForExistence(timeout: 8) {
+            XCTAssertTrue(app.staticTexts["leseprobe-ohne-stimme"].exists)
+            XCTAssertFalse(original.isEmpty)
+            print("Lesetipp ohne installierte Stimme. Nur Textalternative geprüft.")
+        } else {
+            for status in ["Tipp gestartet", "Tipp erneut gestartet"] {
+                tap("leseprobe-tipp-hoeren", in: app)
+                let started = app.buttons.matching(identifier: "leseprobe-tipp-hoeren")
+                    .matching(NSPredicate(format: "value == %@", status)).firstMatch
+                XCTAssertTrue(started.waitForExistence(timeout: 25), status)
+                XCTAssertFalse(app.staticTexts["vorlesen-erneut"].exists)
+            }
+            print("Lesetipp mit zwei bestätigten Wiedergabestarts")
+        }
+        XCTAssertEqual(tip.label, original)
+        XCTAssertFalse(app.buttons["leseprobe-pruefen"].isEnabled)
+        XCTAssertFalse(app.staticTexts["leseprobe-antwort"].exists)
+    }
+
     @MainActor func testReadingBookmarkRestoresOwnPage() {
         let app = start()
         tap("station-lesen", in: app)

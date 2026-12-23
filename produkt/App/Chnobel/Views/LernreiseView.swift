@@ -1,4 +1,3 @@
-import AVFoundation
 import CryptoKit
 import LocalAuthentication
 import Security
@@ -119,13 +118,7 @@ struct LernreiseView: View {
         .navigationTitle("Lernreise · " + profil.name)
         .onAppear { sichtbar = true; if status == .start { laden() } }
         .task {
-            let id = await Task.detached(priority: .utility) {
-                let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
-                    $0.quality == .default && $0.voiceTraits.isEmpty
-                }
-                return lokal.first { $0.language == "de-CH" }?.identifier
-                    ?? lokal.first { $0.language == "de-DE" }?.identifier
-            }.value
+            let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
             if !Task.isCancelled { stimmenID = id; geprüft = true }
         }
         .onDisappear {

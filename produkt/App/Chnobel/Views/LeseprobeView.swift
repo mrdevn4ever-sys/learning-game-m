@@ -27,6 +27,14 @@ private struct Leserunde: View {
     @State private var stimmenID: String?
     @State private var wiedergabeFehlt = false
     @State private var stimmenGeprüft = false
+    @State private var tippStarts = 0
+    @State private var tippWartet = false
+
+    private var tippStatus: String {
+        if tippWartet { return "Ton wird vorbereitet" }
+        if tippStarts > 1 { return "Tipp erneut gestartet" }
+        return tippStarts == 1 ? "Tipp gestartet" : ""
+    }
 
     private enum Fokus: Hashable { case titel, tipp, antwort }
     private let farbe = Color.indigo
@@ -81,14 +89,7 @@ private struct Leserunde: View {
         .task {
             // Nur die Kennung der installierten Standardstimme verlässt die Suche.
             // Der erste Bildschirm bleibt während der Systemabfrage bedienbar.
-            let identifier = await Task.detached(priority: .utility) { () -> String? in
-                let stimmen = AVSpeechSynthesisVoice.speechVoices().filter {
-                    $0.quality == .default && $0.voiceTraits.isEmpty
-                }
-                let lokal = stimmen.first { $0.language == "de-CH" }
-                    ?? stimmen.first { $0.language == "de-DE" }
-                return lokal?.identifier
-            }.value
+            let identifier = await vortrag.stimme(für: ["de-CH", "de-DE"])
             guard !Task.isCancelled else { return }
             stimmenID = identifier
             stimmenGeprüft = true
@@ -205,10 +206,12 @@ private struct Leserunde: View {
                     .accessibilityIdentifier("leseprobe-tipptext")
                     .accessibilityFocused($fokus, equals: .tipp)
                 if stimmenID != nil {
-                    Button { sprich(karte.tipp) } label: {
-                        Label("Tipp hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
+                    Button { sprich(karte.tipp, istTipp: true) } label: {
+                        Label("Tipp hören", systemImage: tippWartet ? "hourglass" : "speaker.wave.2")
+                            .frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("leseprobe-tipp-hoeren")
+                    .accessibilityValue(Text(tippStatus))
                     if wiedergabeFehlt { Tonhinweis() }
                 }
             } else {
@@ -326,15 +329,25 @@ private struct Leserunde: View {
         }
     }
 
-    private func sprich(_ text: String) {
+    private func sprich(_ text: String, istTipp: Bool = false) {
         guard phase == .active, let stimmenID else { return }
         wiedergabeFehlt = false
-        vortrag.sprich(text, stimmenID: stimmenID) {
+        if !istTipp { tippStarts = 0 }
+        tippWartet = istTipp
+        vortrag.sprich(text, stimmenID: stimmenID, gestartet: {
+            guard istTipp else { return }
+            tippWartet = false
+            tippStarts += 1
+        }, fehlt: {
+            tippWartet = false
+            tippStarts = 0
             if self.stimmenID == stimmenID { wiedergabeFehlt = true }
-        }
+        })
     }
 
     private func stoppeTon() {
+        tippStarts = 0
+        tippWartet = false
         wiedergabeFehlt = false
         vortrag.stoppe()
     }
@@ -372,6 +385,21 @@ actor Lesestimme {
 
     private nonisolated let arbeit = TonExecutor()
     nonisolated var unownedExecutor: UnownedSerialExecutor { arbeit.asUnownedSerialExecutor() }
+
+    // Auch die Abfrage der installierten Stimmen kann synchron warten.
+    // Nur die ausgewählte Kennung verlässt die serielle Audio-Queue.
+    func stimme(für sprachen: [String]) -> String? {
+        guard !Task.isCancelled, !sprachen.isEmpty else { return nil }
+        let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.quality == .default && $0.voiceTraits.isEmpty
+        }
+        for code in sprachen {
+            if let gefunden = lokal.first(where: { $0.language == code }) {
+                return gefunden.identifier
+            }
+        }
+        return nil
+    }
 
     private var sprecher: AVSpeechSynthesizer?
     private var player: AVAudioPlayer?
@@ -530,7 +558,17 @@ final class Vorleseauftrag {
     private var auftrag: Task<Void, Never>?
     private var inArbeit: [String] = []
 
+    func stimme(für sprachen: [String]) async -> String? {
+        await dienst.stimme(für: sprachen)
+    }
+
     func sprich(_ text: String, stimmenID: String, fehlt: @escaping @MainActor @Sendable () -> Void) {
+        sprich(text, stimmenID: stimmenID, gestartet: {}, fehlt: fehlt)
+    }
+
+    func sprich(_ text: String, stimmenID: String,
+                gestartet: @escaping @MainActor @Sendable () -> Void,
+                fehlt: @escaping @MainActor @Sendable () -> Void) {
         let schlüssel = [text, stimmenID]
         guard inArbeit != schlüssel else { return }
         auftrag?.cancel()
@@ -539,7 +577,7 @@ final class Vorleseauftrag {
             guard !Task.isCancelled, let self else { return }
             self.inArbeit = []
             self.auftrag = nil
-            if !verfügbar { fehlt() }
+            if verfügbar { gestartet() } else { fehlt() }
         }
         auftrag = Task.detached(priority: .background) { [dienst] in
             let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)

@@ -14,7 +14,16 @@ actor = TEXT[TEXT.index(anfang):]
 mock='''
 import Foundation
 final class AVSpeechSynthesisVoice {
+    enum Quality { case `default`, enhanced }
     let identifier: String
+    var language: String { String(identifier.prefix(5)) }
+    var voiceTraits: [Int] { identifier.hasSuffix("-privat") ? [1] : [] }
+    var quality: Quality { identifier.hasSuffix("-extra") ? .enhanced : .default }
+    static func speechVoices() -> [AVSpeechSynthesisVoice] {
+        ["de-DE", "de-CH-privat", "de-CH-extra", "de-CH", "en-US", "fr-FR"].compactMap {
+            AVSpeechSynthesisVoice(identifier: $0)
+        }
+    }
     init?(identifier: String) {
         guard !identifier.isEmpty else { return nil }
         self.identifier = identifier
@@ -109,6 +118,11 @@ extension Lesestimme {
     }
 
     func pruefen() async {
+        let deutsch = stimme(für: ["de-CH", "de-DE"])
+        let franzoesisch = stimme(für: ["fr-CH", "fr-FR"])
+        let englisch = stimme(für: ["en-GB", "en-US"])
+        prüfen(deutsch == "de-CH" && franzoesisch == "fr-FR" && englisch == "en-US")
+        prüfen(stimme(für: []) == nil && stimme(für: ["it-CH"]) == nil)
         let leer = await sprich("nichts", stimmenID: "")
         prüfen(!leer)
         prüfen(sprecher == nil)
@@ -201,6 +215,34 @@ extension Lesestimme {
 }
 
 extension Vorleseauftrag {
+    func rueckmeldung() async {
+        var starts = 0
+        var fehler = 0
+        let ok: @MainActor @Sendable () -> Void = { starts += 1 }
+        let fehlt: @MainActor @Sendable () -> Void = { fehler += 1 }
+        for _ in 0..<2 {
+            sprich("warten", stimmenID: "de-CH", gestartet: ok, fehlt: fehlt)
+        }
+        while !(await dienst.wartet()) { await Task.yield() }
+        precondition(starts == 0 && fehler == 0)
+        await dienst.fortsetzen()
+        await auftrag?.value
+        precondition(starts == 1 && fehler == 0)
+        sprich("warten", stimmenID: "de-CH", gestartet: ok, fehlt: fehlt)
+        await auftrag?.value
+        precondition(starts == 2 && fehler == 0)
+        sprich("defekt", stimmenID: "de-CH", gestartet: ok, fehlt: fehlt)
+        await auftrag?.value
+        precondition(starts == 2 && fehler == 1)
+        sprich("warten", stimmenID: "de-CH", gestartet: ok, fehlt: fehlt)
+        while !(await dienst.wartet()) { await Task.yield() }
+        let alt = auftrag
+        stoppe()
+        await auftrag?.value
+        await alt?.value
+        precondition(starts == 2 && fehler == 1)
+    }
+
     func doppeltipp() async {
         let fehler: @MainActor @Sendable () -> Void = { fatalError("Falsche Fehlermeldung") }
         sprich("warten", stimmenID: "de-CH", fehlt: fehler)
@@ -243,9 +285,10 @@ extension Vorleseauftrag {
         await dienst.pruefen()
         let vortrag = Vorleseauftrag()
         await vortrag.doppeltipp()
+        await vortrag.rueckmeldung()
         withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
-        print("Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
+        print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
 '''

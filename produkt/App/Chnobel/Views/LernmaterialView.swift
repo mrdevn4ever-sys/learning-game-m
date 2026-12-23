@@ -1,4 +1,3 @@
-import AVFoundation
 import PencilKit
 import SwiftUI
 import TaskEngine
@@ -181,14 +180,7 @@ private struct LernlektionView: View {
             case .franzoesisch: sprachen = ["fr-CH", "fr-FR"]
             default: sprachen = ["de-CH", "de-DE"]
             }
-            let id = await Task.detached(priority: .utility) {
-                let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
-                    $0.quality == .default && $0.voiceTraits.isEmpty
-                }
-                return sprachen.compactMap { code in
-                    lokal.first { $0.language == code }?.identifier
-                }.first
-            }.value
+            let id = await gelesen.stimme(für: sprachen)
             if !Task.isCancelled { stimme = id; geprüft = true }
         }
     }
