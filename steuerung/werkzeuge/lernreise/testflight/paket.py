@@ -120,8 +120,8 @@ def pruefen(archiv, ipa, team_id, version, build):
             "teamImArchiv": "übereinstimmend", "teamInIPA": "ungeprüft"}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, pruefung=pruefen, beschreibung=__doc__):
+    parser = argparse.ArgumentParser(description=beschreibung)
     parser.add_argument("archiv", type=Path)
     parser.add_argument("ipa", type=Path)
     parser.add_argument("--team-id", required=True)
@@ -129,7 +129,7 @@ def main():
     parser.add_argument("--build", required=True)
     args = parser.parse_args()
     try:
-        ergebnis = pruefen(args.archiv, args.ipa, args.team_id, args.version, args.build)
+        ergebnis = pruefung(args.archiv, args.ipa, args.team_id, args.version, args.build)
     except Abweichung as fehler:
         print(f"Metadatenprüfung fehlgeschlagen. {fehler}", file=sys.stderr)
         return 1
