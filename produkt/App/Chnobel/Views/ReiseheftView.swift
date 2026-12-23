@@ -34,10 +34,11 @@ enum Reiseweg: String, CaseIterable, Codable, Sendable {
 }
 
 private enum Station: String, CaseIterable, Codable {
-    case rechnen, lesen, zeigen, schreiben
+    case rechnen, lesen, zeigen, schreiben, lernreise
 
     var title: String {
         switch self {
+        case .lernreise: "Lernreise"
         case .rechnen: "8 + 7"
         case .lesen: "Laute und Lesen"
         case .zeigen: "Berggruss"
@@ -47,6 +48,7 @@ private enum Station: String, CaseIterable, Codable {
 
     var prompt: String {
         switch self {
+        case .lernreise: "Wähle deine Klasse und ein Fach."
         case .rechnen: "Lege die Plättchen auf deine Art."
         case .lesen: "Entdecke Laute und Wörter."
         case .schreiben: "Schreibe mit dem Finger oder Stift."
@@ -56,6 +58,7 @@ private enum Station: String, CaseIterable, Codable {
 
     var symbol: String {
         switch self {
+        case .lernreise: "map.fill"
         case .rechnen: "circle.grid.3x3.fill"
         case .lesen: "book.fill"
         case .zeigen: "hand.wave.fill"
@@ -65,6 +68,7 @@ private enum Station: String, CaseIterable, Codable {
 
     var color: Color {
         switch self {
+        case .lernreise: Color(red: 0.73, green: 0.89, blue: 0.97)
         case .rechnen: Color(red: 0.99, green: 0.82, blue: 0.42)
         case .lesen: Color(red: 0.57, green: 0.84, blue: 0.74)
         case .schreiben: Color(red: 0.78, green: 0.76, blue: 0.98)
@@ -132,10 +136,28 @@ struct ReiseheftView: View {
                         Label(warning, systemImage: "exclamationmark.circle")
                     }
                     panorama.disabled(!profileChosen)
+                    Button { open(.lernreise) } label: {
+                        HStack(spacing: 16) {
+                            Image(systemName: Station.lernreise.symbol).font(.largeTitle)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Lernreise").font(.title2.bold())
+                                Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").accessibilityHidden(true)
+                        }
+                        .multilineTextAlignment(.leading)
+                        .padding(20)
+                        .background(Station.lernreise.color, in: RoundedRectangle(cornerRadius: 22))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("station-lernreise")
+                    .disabled(!profileChosen)
                     Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
                               alignment: .leading, spacing: 18) {
-                        ForEach(Station.allCases, id: \.self) { station in
+                        ForEach(Station.allCases.filter { $0 != .lernreise }, id: \.self) { station in
                             page(station)
                         }
                     }.disabled(!profileChosen)
@@ -151,6 +173,7 @@ struct ReiseheftView: View {
             .navigationDestination(for: Station.self) { station in
                 Group {
                     switch station {
+                    case .lernreise: LernreiseView(profil: profile)
                     case .rechnen: Phase0RootView(profile: profile)
                     case .lesen: LeseprobeView(profileID: profile.rawValue)
                     case .schreiben: SchreibblattView()

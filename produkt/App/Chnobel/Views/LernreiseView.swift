@@ -1,0 +1,532 @@
+import AVFoundation
+import CryptoKit
+import LocalAuthentication
+import Security
+import UniformTypeIdentifiers
+import SwiftUI
+import TaskEngine
+
+private extension Reisefach {
+    var symbol: String {
+        switch self {
+        case .mathematik: "plus.forwardslash.minus"
+        case .deutsch: "book.fill"
+        case .englisch: "bubble.left.fill"
+        case .franzoesisch: "bubble.right.fill"
+        case .nmg: "leaf.fill"
+        case .informatik: "chevron.left.forwardslash.chevron.right"
+        case .musik: "music.note"
+        case .gestalten: "paintpalette.fill"
+        case .technik: "scissors"
+        case .sport: "figure.run"
+        case .bne: "globe.europe.africa.fill"
+        }
+    }
+
+    var farbe: Color {
+        switch self {
+        case .mathematik, .technik, .musik: .orange
+        case .deutsch, .gestalten, .franzoesisch: .purple
+        case .englisch, .informatik, .sport: .blue
+        case .nmg, .bne: .teal
+        }
+    }
+}
+
+@MainActor
+struct LernreiseView: View {
+    let profil: Reiseprofil
+    private enum Laden { case start, bereit, beschädigt, fehler }
+    private enum Fokus: Hashable { case titel, tipp, antwort }
+    @State private var heft = Lernreise()
+    @State private var status = Laden.start
+    @State private var löschen = false
+    @State private var buch = false
+    @State private var beschäftigt = false
+    @State private var meldung = ""
+    @State private var meldungZeigen = false
+    @State private var export: Reisedokument?
+    @State private var exportieren = false
+    @State private var sichtbar = false
+    @State private var stimme = Lesestimme()
+    @State private var stimmenID: String?
+    @State private var geprüft = false
+    @State private var ton: Task<Void, Never>?
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var schrift
+    @AccessibilityFocusState private var fokus: Fokus?
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    switch status {
+                    case .start:
+                        ProgressView("Lernreise laden …")
+                    case .bereit:
+                        if let runde = heft.runde {
+                            if let karte = runde.karte { aufgabe(runde, karte) }
+                            else { ziel(runde) }
+                        } else {
+                            auswahl
+                        }
+                    case .beschädigt, .fehler:
+                        Label("Lernreise nicht verfügbar", systemImage: "exclamationmark.triangle")
+                            .font(.title2.bold())
+                        Text(status == .beschädigt
+                             ? "Die gespeicherten Karten passen nicht zu diesem Heft. Sie bleiben erhalten."
+                             : "Der letzte Schritt ist unklar. Lade zuerst deinen gespeicherten Stand.")
+                        Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
+                        if status == .beschädigt { löschenKnopf }
+                    }
+                }
+                .disabled(beschäftigt)
+                .fontDesign(.rounded)
+                .frame(maxWidth: heft.runde == nil ? 950 : 700, alignment: .leading)
+                .padding(22)
+                .frame(maxWidth: .infinity)
+                .id(Fokus.titel)
+            }
+            .onChange(of: heft.runde?.karte?.id) {
+                scroll.scrollTo(Fokus.titel, anchor: .top)
+                fokus = .titel
+            }
+            .onChange(of: heft.runde?.abgabe != nil) { _, neu in
+                if neu {
+                    scroll.scrollTo(Fokus.antwort, anchor: .center)
+                    fokus = .antwort
+                }
+            }
+            .onChange(of: heft.runde?.tipp) { _, neu in
+                if neu == true && heft.runde?.abgabe == nil {
+                    scroll.scrollTo(Fokus.tipp, anchor: .center)
+                    fokus = .tipp
+                }
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Lernreise · " + profil.name)
+        .onAppear { sichtbar = true; if status == .start { laden() } }
+        .task {
+            let id = await Task.detached(priority: .utility) {
+                let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
+                    $0.quality == .default && $0.voiceTraits.isEmpty
+                }
+                return lokal.first { $0.language == "de-CH" }?.identifier
+                    ?? lokal.first { $0.language == "de-DE" }?.identifier
+            }.value
+            if !Task.isCancelled { stimmenID = id; geprüft = true }
+        }
+        .onDisappear { sichtbar = false; stoppen() }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
+                            isPresented: $löschen, titleVisibility: .visible) {
+            Button("Lernreise löschen", role: .destructive) {
+                geschützt(entfernen: true)
+            }
+            Button("Behalten", role: .cancel) {}
+        } message: {
+            Text("Alle Fächer, Pausen und Antworten der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten bleiben erhalten.")
+        }
+        .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
+                      defaultFilename: "Chnobel-Lernreise") { ergebnis in
+            export = nil
+            if case .failure = ergebnis { melde("Der Bericht konnte nicht exportiert werden.") }
+        }
+        .alert("Lernreise", isPresented: $meldungZeigen) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(meldung) }
+    }
+
+    private var auswahl: some View {
+        Group {
+            Label("Wohin geht die Reise?", systemImage: "map.fill").font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: .titel)
+            Text("Wähle ein Fach. Du bekommst drei Karten und kannst jederzeit eine Pause machen.")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) { einstellungen }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading) { einstellungen }
+            }
+            Text(sprachen).font(.callout).foregroundStyle(.secondary)
+                .accessibilityIdentifier("lernreise-sprachen")
+            if !heft.pausen.isEmpty {
+                Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                if heft.pausen.count > 3 {
+                    Text("Weitere Pausen findest du bei der jeweiligen Klasse und dem Fach.")
+                        .font(.callout)
+                }
+                ForEach(heft.pausen.suffix(3).reversed(), id: \.nummer) { r in
+                    Button {
+                        ändern(.fortsetzen(r.nummer))
+                    } label: {
+                        let titel = r.wiederholung ? "Wiederholen" : (r.karten.first?.fach.titel ?? "Karten")
+                        Label("\(titel) · \(r.kanton.rawValue), \(r.stufe). Klasse · Karte \(r.index + 1) von \(r.karten.count)",
+                              systemImage: "play.circle.fill")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lernreise-pause-\(r.nummer)")
+                }
+            }
+            if !heft.merkliste.isEmpty || heft.pause(fach: nil) != nil {
+                Button { starten(nil) } label: {
+                    Label("Wiederholen", systemImage: "arrow.clockwise.circle.fill").frame(minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("lernreise-wiederholen")
+                Text("Hier findest du Karten mit Tipp oder mit einer anderen als der passenden Antwort.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: schrift.isAccessibilitySize ? 270 : 220), spacing: 14)],
+                      alignment: .leading, spacing: 14) {
+                ForEach(heft.fächer, id: \.self) { fach in
+                    fachKnopf(fach)
+                }
+            }
+            Divider()
+            DisclosureGroup("Mein Reisebuch", isExpanded: $buch) {
+                VStack(alignment: .leading, spacing: 12) {
+                    if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Antworten.") }
+                    else {
+                        Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")
+                            .foregroundStyle(.secondary)
+                        ForEach(Array(heft.verlauf.suffix(20).reversed().enumerated()), id: \.offset) { _, eintrag in
+                            zeile(eintrag, datum: true)
+                        }
+                    }
+                    Divider()
+                    Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
+                    Text("Zum Exportieren oder Löschen braucht es den Gerätecode. Der Bericht enthält alle bestätigten Antworten der Lernreise dieses Bildprofils, mit Datum und Hilfen. Wähle zum Speichern einen geschützten Ort.")
+                        .font(.body)
+                    if !heft.verlauf.isEmpty {
+                        Button("Bericht sichern") { geschützt(entfernen: false) }
+                            .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
+                    }
+                    löschenKnopf
+                }.padding(.vertical, 12)
+            }.font(.headline)
+        }
+    }
+
+    private var sprachen: String {
+        if heft.stufe < 3 { return "Ab der 3. Klasse kommt die erste Fremdsprache dazu." }
+        if heft.stufe >= 5 { return "Du kannst Englisch und Französisch entdecken." }
+        return heft.kanton == .luzern ? "Englisch · Französisch ab der 5. Klasse"
+                                      : "Französisch · Englisch ab der 5. Klasse"
+    }
+
+    @ViewBuilder private var einstellungen: some View {
+        Menu {
+            ForEach(Reisekanton.allCases, id: \.self) { ort in
+                Button(ort.rawValue) { ändern(.profil(ort, heft.stufe)) }
+            }
+        } label: {
+            Label(heft.kanton.rawValue, systemImage: "mappin.and.ellipse").frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered).accessibilityIdentifier("lernreise-kanton")
+        Menu {
+            ForEach(1...6, id: \.self) { stufe in
+                Button("\(stufe). Klasse") { ändern(.profil(heft.kanton, stufe)) }
+            }
+        } label: {
+            Label("\(heft.stufe). Klasse", systemImage: "graduationcap.fill").frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered).accessibilityIdentifier("lernreise-klasse")
+    }
+
+    private func fachKnopf(_ fach: Reisefach) -> some View {
+        let fortsetzen = heft.pause(fach: fach) != nil
+        return Button { starten(fach) } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: fach.symbol).font(.title2)
+                        .frame(width: 48, height: 48)
+                        .background(fach.farbe.opacity(0.21), in: RoundedRectangle(cornerRadius: 15))
+                    Spacer()
+                    Image(systemName: fortsetzen ? "play.circle.fill" : "arrow.up.right")
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityHidden(true)
+                Text(fach.titel).font(.title3.bold())
+                Text(fortsetzen ? "Weiterlernen" : "3 Karten").font(.callout).foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .padding(18).frame(maxWidth: .infinity, minHeight: 155, alignment: .topLeading)
+            .background(.background, in: RoundedRectangle(cornerRadius: 22))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("lernreise-fach-" + fach.rawValue)
+    }
+
+    @ViewBuilder
+    private func aufgabe(_ runde: Lernreise.Runde, _ karte: Reisekarte) -> some View {
+        Label(karte.fach.titel, systemImage: karte.fach.symbol)
+            .font(.title2.bold()).accessibilityFocused($fokus, equals: .titel)
+        Text("Karte \(runde.index + 1) von \(runde.karten.count) · \(runde.stufe). Klasse · \(runde.kanton.rawValue)")
+            .font(.headline).accessibilityIdentifier("lernreise-stand")
+        ProgressView(value: Double(runde.index + 1), total: Double(runde.karten.count))
+            .tint(.teal).accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(karte.frage)
+                .font(.title.bold()).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("lernreise-frage")
+            if stimmenID != nil && karte.fach != .englisch && karte.fach != .franzoesisch {
+                Button {
+                    var satz = karte.frage + " " + karte.antworten.joined(separator: ". ")
+                    if runde.tipp { satz += ". Tipp. " + karte.tipp }
+                    if let abgabe = runde.abgabe { satz += ". " + rückmeldung(abgabe) + " " + karte.grund }
+                    if !runde.ton && runde.abgabe == nil { ändern(.vorlesen, danach: satz) }
+                    else { vorlesen(satz) }
+                } label: {
+                    Label("Karte hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
+                }
+            } else if geprüft && stimmenID == nil && karte.fach != .englisch && karte.fach != .franzoesisch {
+                Text("Keine deutsche Stimme verfügbar. Du kannst die Karte lesen.")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20).background(karte.farbeHintergrund, in: RoundedRectangle(cornerRadius: 24))
+        ForEach(karte.antworten.indices, id: \.self) { i in
+            wahlKnopf(runde, karte, i)
+        }
+        if runde.tipp {
+            Label(karte.tipp, systemImage: "lightbulb.fill")
+                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                .id(Fokus.tipp).accessibilityFocused($fokus, equals: .tipp)
+                .accessibilityIdentifier("lernreise-hilfe")
+        }
+        if let antwort = runde.abgabe {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(rückmeldung(antwort), systemImage: antwort.passt ? "checkmark.circle.fill" : "magnifyingglass")
+                    .font(.title2.bold()).accessibilityFocused($fokus, equals: .antwort)
+                    .accessibilityIdentifier("lernreise-feedback")
+                Text(karte.grund).font(.title3).fixedSize(horizontal: false, vertical: true)
+                Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
+                    stoppen()
+                    ändern(.weiter)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(20)
+            .background(.background, in: RoundedRectangle(cornerRadius: 18)).id(Fokus.antwort)
+        } else {
+            if !runde.tipp {
+                Button {
+                    stoppen()
+                    ändern(.tipp)
+                } label: {
+                    Label("Tipp zeigen", systemImage: "lightbulb").frame(minHeight: 44)
+                }.accessibilityIdentifier("lernreise-tipp")
+            }
+            Button("Auswahl prüfen") {
+                stoppen()
+                ändern(.prüfen)
+            }
+            .disabled(runde.wahl == nil)
+            .buttonStyle(.borderedProminent).controlSize(.large)
+            .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-pruefen")
+        }
+        Button {
+            stoppen()
+            ändern(.beenden)
+        } label: {
+            Label("Pause und zurück zu den Fächern", systemImage: "pause.circle").frame(minHeight: 44)
+        }.accessibilityIdentifier("lernreise-pausieren")
+    }
+
+    private func wahlKnopf(_ runde: Lernreise.Runde, _ karte: Reisekarte, _ i: Int) -> some View {
+        let gewählt = runde.wahl == i
+        let passt = runde.abgabe != nil && karte.richtig == i
+        return Button { ändern(.wählen(i)) } label: {
+            HStack(spacing: 16) {
+                Image(systemName: gewählt ? "largecircle.fill.circle" : "circle").accessibilityHidden(true)
+                Text(karte.antworten[i])
+                    .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if passt {
+                    Image(systemName: "checkmark.seal.fill").accessibilityLabel("Passende Antwort")
+                }
+            }
+            .font(.title3.bold())
+            .padding(.horizontal, 18).padding(.vertical, 12).frame(minHeight: 62)
+            .background(.background, in: RoundedRectangle(cornerRadius: 18))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(gewählt ? Color.accentColor : Color.secondary.opacity(0.3),
+                                  lineWidth: gewählt ? 3 : 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).disabled(runde.abgabe != nil)
+        .accessibilityAddTraits(gewählt ? .isSelected : [])
+        .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
+        .accessibilityIdentifier("lernreise-wahl-\(i)")
+    }
+
+    private func rückmeldung(_ antwort: Lernreise.Antwort) -> String {
+        if antwort.passt { return antwort.mitTipp ? "Mit Tipp passend gewählt." : "Deine Auswahl passt." }
+        return "Hier passt «" + antwort.karte.antworten[antwort.karte.richtig] + "»."
+    }
+
+    @ViewBuilder private func ziel(_ runde: Lernreise.Runde) -> some View {
+        Label("Am Ziel!", systemImage: "flag.checkered")
+            .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($fokus, equals: .titel).accessibilityIdentifier("lernreise-ziel")
+        Text("Du hast alle Karten dieser Runde angeschaut. Hier sind deine Antworten.")
+        Button("Zurück zu den Fächern") { ändern(.beenden) }
+            .buttonStyle(.borderedProminent).controlSize(.large)
+            .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-ende")
+        ForEach(runde.antworten, id: \.karte.id) { antwort in zeile(antwort, datum: false) }
+    }
+
+    private func zeile(_ a: Lernreise.Antwort, datum: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if datum {
+                Text("\(a.karte.fach.titel) · \(a.kanton.rawValue) · \(a.karte.stufe). Klasse")
+                Text(Date(timeIntervalSince1970: TimeInterval(a.zeit)), style: .date)
+                    .foregroundStyle(.secondary)
+            }
+            Text(a.karte.frage).font(.headline)
+            Text("Deine Wahl war «" + a.karte.antworten[a.wahl] + "».")
+            Text(rückmeldung(a)).font(.headline)
+            Text(a.karte.grund)
+            if a.mitTipp { Label("Tipp geöffnet", systemImage: "lightbulb") }
+            if a.tonAngefordert { Label("Vorlesen gewählt", systemImage: "speaker.wave.2") }
+        }
+        .font(.body).frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16).background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var löschenKnopf: some View {
+        Button("Lernreise zurücksetzen", role: .destructive) { löschen = true }
+            .frame(minHeight: 44).accessibilityIdentifier("lernreise-loeschen")
+    }
+
+    private func starten(_ fach: Reisefach?) {
+        if let runde = heft.pause(fach: fach) { ändern(.fortsetzen(runde.nummer)) }
+        else if let fach { ändern(.starten(fach)) }
+        else { ändern(.wiederholen) }
+    }
+
+    private func speicher() throws -> Reisespeicher {
+        let basis = try NotebookStore.applicationURL().deletingLastPathComponent()
+        return try Reisespeicher(basis: basis, profileID: profil.rawValue) {
+            Data(SHA256.hash(data: $0)).base64EncodedString()
+        }
+    }
+
+    private func laden() {
+        guard !beschäftigt else { return }
+        beschäftigt = true
+        Task { @MainActor in
+            defer { beschäftigt = false }
+            do {
+                let ort = try speicher()
+                heft = try await Reiseablage.gemeinsam.laden(ort)
+                status = .bereit
+            } catch Reisespeicher.Fehler.beschädigt {
+                status = .beschädigt
+            } catch { status = .fehler }
+        }
+    }
+
+    /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
+    private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil) {
+        guard status == .bereit, !beschäftigt else { return }
+        let alt = heft
+        var neu = alt
+        guard neu.anwenden(aktion) else { return }
+        beschäftigt = true
+        Task { @MainActor [neu] in
+            defer { beschäftigt = false }
+            do {
+                let ort = try speicher()
+                try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
+                heft = neu
+                if let danach, sichtbar { vorlesen(danach) }
+            } catch {
+                stoppen()
+                status = .fehler
+            }
+        }
+    }
+
+    private func melde(_ text: String) {
+        meldung = text
+        meldungZeigen = true
+    }
+
+    private func geschützt(entfernen: Bool) {
+        guard !beschäftigt else { return }
+        beschäftigt = true
+        Task { @MainActor in
+            defer { beschäftigt = false }
+            let zweck = entfernen ? "Lernreise löschen" : "Bericht der Lernreise sichern"
+            guard await Gerätecode.erlaubt(zweck) else {
+                melde("Der Gerätecode wurde nicht bestätigt. Die Lernreise bleibt unverändert.")
+                return
+            }
+            guard sichtbar else { return }
+            if entfernen {
+                do {
+                    let ort = try speicher()
+                    try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
+                    heft = Lernreise()
+                    buch = false
+                    status = .bereit
+                } catch { status = .fehler }
+            } else {
+                export = Reisedokument(text: heft.bericht())
+                exportieren = true
+            }
+        }
+    }
+
+    private func vorlesen(_ text: String) {
+        guard phase == .active, let stimmenID else { return }
+        ton?.cancel()
+        let dienst = stimme
+        let fehlt: @MainActor @Sendable () -> Void = {
+            guard !Task.isCancelled, self.stimmenID == stimmenID else { return }
+            self.stimmenID = nil
+        }
+        ton = Task.detached(priority: .medium) {
+            if !(await dienst.sprich(text, stimmenID: stimmenID)) { await fehlt() }
+        }
+    }
+
+    private func stoppen() {
+        ton?.cancel()
+        let dienst = stimme
+        ton = Task.detached(priority: .medium) { await dienst.stoppe() }
+    }
+}
+
+private extension Reisekarte {
+    var farbeHintergrund: Color { fach.farbe.opacity(0.12) }
+}
+
+private enum Gerätecode {
+    static func erlaubt(_ zweck: String) async -> Bool {
+        guard let schutz = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                                                            .devicePasscode, nil) else { return false }
+        let kontext = LAContext()
+        defer { kontext.invalidate() }
+        return (try? await kontext.evaluateAccessControl(schutz, operation: .useItem,
+                                                         localizedReason: zweck)) == true
+    }
+}
+
+private struct Reisedokument: FileDocument {
+    static var readableContentTypes: [UTType] { [.plainText] }
+    let daten: Data
+
+    init(text: String) { daten = Data(text.utf8) }
+    init(configuration: ReadConfiguration) throws {
+        guard let daten = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
+        self.daten = daten
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: daten)
+    }
+}

@@ -8,7 +8,8 @@ import SwiftUI
 struct SchreibblattView: View {
     private struct Ink {
         let id = UUID()
-        var drawing = PKDrawing()
+        var drawing: PKDrawing?
+        var hatTinte = false
     }
 
     @State private var sheet = DigitSheet()
@@ -71,19 +72,20 @@ struct SchreibblattView: View {
                 }
             }
             Button {
-                let reading = Self.read(pages[sheet.active].drawing)
+                guard let original = pages[sheet.active].drawing else { return }
+                let reading = Self.read(original)
                 sheet.preview(reading)
             } label: {
                 Label("Ziffer lesen", systemImage: "eye").frame(minHeight: 44)
             }
-            .disabled(pages[sheet.active].drawing.strokes.isEmpty)
+            .disabled(!pages[sheet.active].hatTinte)
             .accessibilityIdentifier("blatt-lesen")
             Button("Feld leeren") {
                 let index = sheet.active
                 pages[index] = Ink()
                 sheet.drawingChanged(at: index)
             }
-            .disabled(pages[sheet.active].drawing.strokes.isEmpty && sheet.current.choice == nil)
+            .disabled(!pages[sheet.active].hatTinte && sheet.current.choice == nil)
             .frame(minHeight: 44)
             .accessibilityIdentifier("blatt-leeren")
             Button("Neues Blatt") {
@@ -105,7 +107,10 @@ struct SchreibblattView: View {
             Ziffernfeld(original: pages[index].drawing) { value in
                 // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
                 guard pages[index].id == id else { return }
+                // Keine Strichlisten während der Geste für die Aktualisierung
+                // der Schaltflächen erstellen. Erst «Ziffer lesen» benötigt sie.
                 pages[index].drawing = value
+                pages[index].hatTinte = !value.bounds.isEmpty
                 sheet.drawingChanged(at: index)
             }
             .id(id)
@@ -209,7 +214,7 @@ struct SchreibblattView: View {
 }
 
 private struct Ziffernfeld: UIViewRepresentable {
-    let original: PKDrawing
+    let original: PKDrawing?
     let changed: (PKDrawing) -> Void
 
     func makeUIView(context: Context) -> PKCanvasView {
@@ -220,7 +225,7 @@ private struct Ziffernfeld: UIViewRepresentable {
         view.drawingPolicy = .anyInput
         view.tool = PKInkingTool(.pen, color: .black, width: 7)
         view.isScrollEnabled = false
-        if !original.strokes.isEmpty { view.drawing = original }
+        if let original { view.drawing = original }
         view.delegate = context.coordinator
         return view
     }

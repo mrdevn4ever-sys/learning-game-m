@@ -55,6 +55,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "0E97728060B161DB94B87ED8";
 		};
+		"6E2422BC7028AB03D4FD476D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/LernreiseView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"41052B241D4AABF1DFDFBAC7" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6E2422BC7028AB03D4FD476D";
+		};
 		"20BD60117B98F6B330DFFA3B" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -185,6 +195,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F3EB5A452FFD071C8286436C";
 		};
+		"106274A034EF6FC89CEEA7FF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelUITests/LernreiseUITests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"3AB86C57087644B7FE42958B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "106274A034EF6FC89CEEA7FF";
+		};
 		"7BDF09AFC2DCB62AD28112AB" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -304,6 +324,7 @@
 				"8A906B13395C8A36D9043D43",
 				"CF95081E34F22162DFF2F631",
 				"0E97728060B161DB94B87ED8",
+				"6E2422BC7028AB03D4FD476D",
 				"20BD60117B98F6B330DFFA3B",
 				"C8909F55245C13CF83D33CA0",
 				"83E4A1764214EF1902584FE9",
@@ -336,6 +357,7 @@
 		"A9523B7476C16651C59F3E80" = {
 			"isa" = "PBXGroup";
 			"children" = (
+				"106274A034EF6FC89CEEA7FF",
 				"7BDF09AFC2DCB62AD28112AB",
 				"1A6974216F1BC6FF03FAF4B8",
 				"5F06F31C911952D9905BBCBF",
@@ -496,6 +518,7 @@
 				"6BC70A3202369A2229F8BD46",
 				"C897785E3FDBFDB765E9263A",
 				"02A6447ED6DBB977092F4630",
+				"41052B241D4AABF1DFDFBAC7",
 				"6E1FF1FD6CA755F9887C1204",
 				"486B5A9F0E450491D76E5E3C",
 				"0FAAD50B4F5A34993B8B2535",
@@ -826,6 +849,7 @@
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
+				"3AB86C57087644B7FE42958B",
 				"E84973106416D1FBAF7B4C76",
 				"4715C6A67DB410303E952E6D",
 				"102A70C369353F85E9892371",

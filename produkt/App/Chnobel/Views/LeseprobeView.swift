@@ -347,7 +347,7 @@ private struct Leserunde: View {
 /// Der Systemdienst für Sprache kann beim ersten Zugriff synchron warten.
 /// Der Actor behält alle AVFoundation-Objekte und führt Start und Stopp
 /// seriell aus. Ein überholter Auftrag darf keinen neueren Ton unterbrechen.
-private actor Lesestimme {
+actor Lesestimme {
     private var sprecher: AVSpeechSynthesizer?
 
     func sprich(_ text: String, stimmenID: String) -> Bool {
