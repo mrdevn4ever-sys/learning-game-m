@@ -55,4 +55,38 @@ struct ReisezeitTests {
         let roh = Data(#"{"handschrift":false,"grenze":5,"sekunden":-1}"#.utf8)
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(Reisezeit.self, from: roh) }
     }
+
+    @Test func pausierenNachZurueckgestelltemDatumBerechnetNurAktiveZeit() throws {
+        var zeit = Reisezeit()
+        zeit.grenze = .fünf
+        _ = zeit.reservieren(am: jetzt)
+        let gestern = jetzt.addingTimeInterval(-86400)
+        let start = zeit.reservieren(am: gestern)
+        let lauf = try #require(start)
+        zeit.pausieren(lauf, aktiv: 1)
+        #expect(zeit.rest == 294)
+
+        zeit = try JSONDecoder().decode(Reisezeit.self, from: JSONEncoder().encode(zeit))
+        let weiter = zeit.reservieren(am: gestern)
+        let zweiter = try #require(weiter)
+        zeit.pausieren(zweiter, aktiv: 0.25)
+        #expect(zeit.rest == 293.75)
+        _ = zeit.reservieren(am: jetzt)
+        #expect(zeit.rest == 288.75)
+        _ = zeit.reservieren(am: jetzt.addingTimeInterval(86400))
+        #expect(zeit.rest == 295)
+    }
+
+    @Test func altePauseDarfNeuenTagNichtEntlasten() throws {
+        var zeit = Reisezeit()
+        zeit.grenze = .fünf
+        let start = zeit.reservieren(am: jetzt)
+        let erster = try #require(start)
+        let weiter = zeit.reservieren(am: jetzt.addingTimeInterval(86400))
+        let zweiter = try #require(weiter)
+        zeit.pausieren(erster, aktiv: 0)
+        #expect(zeit.rest == 295)
+        zeit.pausieren(zweiter, aktiv: 1)
+        #expect(zeit.rest == 299)
+    }
 }

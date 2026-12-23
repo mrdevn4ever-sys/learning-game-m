@@ -40,11 +40,13 @@ public struct Reisezeit: Codable, Equatable, Sendable {
             tag = heute
             sekunden = 0
         }
-        guard let rest, rest > 0 else { return nil }
+        // Auch bei einer zurückgestellten Uhr gehört die Reservierung zum
+        // gespeicherten Tag. Nur so kann eine Pause den Rest zurückbuchen.
+        guard let buchungstag = tag, let rest, rest > 0 else { return nil }
         let dauer = min(5, rest)
         let vorher = sekunden
         sekunden += dauer
-        return Abschnitt(dauer: dauer, vorher: vorher, tag: heute)
+        return Abschnitt(dauer: dauer, vorher: vorher, tag: buchungstag)
     }
 
     public struct Abschnitt: Sendable {
