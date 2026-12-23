@@ -9,10 +9,13 @@ Stand 23. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://gi
 3. Öffne den Tipp und verlasse die Lernreise vor der Abgabe. **Weiterlernen** soll dieselbe Frage, den Tipp und die unbestätigte Wahl wieder zeigen. Pausiere eine weitere Runde. Die drei jüngsten Pausen erscheinen oben, weitere sind über Kanton, Klasse und Fach erreichbar.
 4. In der 3. Klasse erscheint für Luzern Englisch und für Bern Französisch. Ab Klasse 5 sind beide Sprachen verfügbar. Ein Wechsel erhält die früheren Einträge mit dem ursprünglichen Kanton.
 5. **Wiederholen** bietet bis zu drei passende Karten der gewählten Klasse an. Entscheidend ist die jüngste Abgabe pro Karte. Eine passende Antwort ohne Tipp entfernt sie aus der Merkliste. Das ist keine Messung des langfristigen Behaltens.
+6. Unter **Vertiefen · weitere Karten** bietet jedes der sechs zusätzlichen Fächer drei Aufgaben pro Klasse. Starte eine Zusatzrunde, pausiere und öffne eine Grundrunde im selben Fach. Beide lassen sich getrennt fortsetzen.
+7. Bei einer Mathekarte öffnet **Auf dem Blatt rechnen** ein Blatt mit bis zu acht Feldern für Ziffern und die Zeichen +, −, ×, = und ÷. Bestätige die Zeichen einzeln und ändere eine Stelle über ihre Feldtaste. Die Tastaturkürzel für Minus, Mal und Geteilt sind `-`, `*` und `/`. Für eine ganze Zahl, die genau einer Option entspricht, lässt sich die Wahl zur Karte übernehmen. Preise mit Rappen, Uhrzeiten oder ganze Rechnungen werden auf dem Blatt nicht automatisch ausgewertet. Die direkte Wahl auf der Karte steht immer zur Verfügung.
+8. Auf der Startseite sind unter **Für Erwachsene** die Handschriftvorschau und das Tageslimit je Bildprofil einstellbar. Die Vorgabe ist unbegrenzte Zeit. Nach Bestätigung des Gerätecodes sind 5, 10, 15, 30 oder 60 Minuten wählbar. Zeichnen und Tippen bleiben bei ausgeschalteter Erkennung möglich.
 
 ## Inhalt und Grenzen
 
-Die [Kartenliste](../produkt/inhalte/lernreise/karten-v1.json) enthält 168 eigene Aufgaben. Pro verfügbarer Fach- und Klassenkombination ausserhalb Mathematik gibt es drei Karten. Bei weiteren Runden ändern sich die Reihenfolge und die Anordnung der Antworten. Praktisches Tun, freies Sprechen, eigenes Gestalten, Lesen ohne Hilfe und selbst entwickelte Lösungen lassen sich aus einer Auswahl allein nicht ableiten.
+Es gibt 276 feste Aufgaben neben den generierten Matheaufgaben. Die [Kartenliste](../produkt/inhalte/lernreise/karten-v1.json) enthält 168 eigene Aufgaben. Pro verfügbarer Fach- und Klassenkombination ausserhalb Mathematik gibt es drei Karten. Bei weiteren Runden ändern sich die Reihenfolge und die Anordnung der Antworten. Praktisches Tun, freies Sprechen, eigenes Gestalten, Lesen ohne Hilfe und selbst entwickelte Lösungen lassen sich aus einer Auswahl allein nicht ableiten.
 
 Der [offene Lehrplanabgleich](lehrplan/lernreise-v1.json) führt jede dieser Karten mit einer fachlichen Begründung und einer Grenze auf. Die Quellen enthalten Ausgabe und Abrufdatum für [Luzern](https://lu.lehrplan.ch/downloads.php) und [Bern](https://be.lehrplan.ch/downloads.php). Die Angaben ohne Stufenbuchstaben sind Suchhilfen. Das Inventar lässt den Freigabestatus jeder Karte ausdrücklich offen.
 
@@ -22,13 +25,44 @@ Der [offene Lehrplanabgleich](lehrplan/lernreise-v1.json) führt jede dieser Kar
 | Noch keine belastbare Zuordnung | 25 | 25 |
 | Bildung für nachhaltige Entwicklung als Querschnitt | 18 | 18 |
 | Im Profil für die betreffende Klasse nicht angeboten | 6 | 6 |
-| Alle festen Karten | 168 | 168 |
+| Grundkarten | 168 | 168 |
+
+Die [zusätzlichen 108 Karten](lehrplan/vertiefung-v1.json) decken Natur, Mensch, Gesellschaft, Medien und Informatik, Musik, beide Gestaltungsfächer und Sport ab. Pro Klasse sind es 18. Für die 25 Grundkarten ohne belastbare Zuordnung ist je eine Alternative im selben Fach und Schuljahr benannt. Die bisherigen 25 Karten bleiben fachlich offen. Beispielsweise ist die Auswahl einer beschriebenen Tonfolge kein Nachweis, dass ein Kind sie hören, spielen oder aufschreiben kann.
 
 [Mathematik](../produkt/inhalte/lernreise/mathe-v1.json) verwendet 16 Aufgabenfamilien im Generator. Neue reguläre Runden nutzen davon 15. Prozentualer Rabatt bleibt früheren Spielständen vorbehalten. Uhr, Umfang, Fläche, Bruchteil und Ausgleich kommen frühestens ab Klasse 5 vor. Die altersbezogene Auswahl ist eine Empfehlung der Entwicklung. Der Abgleich deckt auch den getrennten Leitfall 8 + 7 ab. Die Vorschau im Schreibblatt übernimmt keine Ziffer als automatisch benotete Antwort.
 
 Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien.
 
-## Aktueller Stand der Sprachausgabe
+## Prüfung des überarbeiteten Stands
+
+[Produktstand 7e384fd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7e384fdaf22fe0c39695bd23450c5bbd6b675f80) mit dem Produktbaum `5abd34eae47dbcaca3ef3e1d659ba94bfbdaecf3` und [582 Testdefinitionen](../steuerung/werkzeuge/lernreise/stand-23.json). Unter Swift 6.3.1 auf Linux bestanden alle 512 Pakettests in 24 Gruppen. Der Vergleich der Ergebnisdateien mit sämtlichen erwarteten Testnamen ergab keine Abweichung. Die 70 iPad-Fälle haben eine eigene Prüfung. Das [Quellenwerkzeug](../steuerung/werkzeuge/lernreise/quellen/README.md) hat die 104 statischen Tests direkt aus diesem Git-Stand wiederholt. Die beiden Referenzreihen bestanden mit 232 und 424 Fällen. Die Syntaxprüfung erfasste 83 Swift-Dateien. Die zusätzliche Änderungsübersicht umfasst 59 geänderte Produktpfade gegenüber dem alten Vertrag.
+
+Eine offene Zweitlösung hat die 108 zusätzlichen Aufgaben ohne Antwortschlüssel bearbeitet. Alle gewählten Antworten stimmten überein. Für 13 Aufgaben führten die Hinweise zu klareren Anweisungen oder präziseren Antwortoptionen. Zum Beispiel nennt die Roboterkarte jetzt die Vierteldrehung nach links. Die App verwendet für neue Zusatzrunden die [überarbeiteten Fassungen](lehrplan/vertiefung-v2.json). Eine weitere Lösung in einem getrennten Kontext mit neu gemischten Fragen und Optionen stimmte in 108 von 108 Fällen überein. Beide Vergleiche sind Entwicklungstests. Die fachliche Abnahme und das praktische Können bleiben offen.
+
+Die [Strichprobe](../steuerung/werkzeuge/lernreise/striche/README.md) vergleicht zwei Stände mit denselben synthetischen Eingaben. Jede unklare Lesart bleibt im Nenner. Es gab 430 passende Vorschläge für 480 Ziffern, 657 für 720 Einzelzeichen und 175 für 288 vollständige Zeichenfolgen. Die übrigen Eingaben blieben offen. Bei 586 Gegenproben erschien kein Vorschlag. Die Gruppen nutzen mehrfach dieselben Grundformen. Die Probe wurde für die Entwicklung verwendet und belegt weder die verdeckten Zielwerte noch die Genauigkeit bei Kindern. Es gibt weiterhin kein freigegebenes Core-ML-Modell.
+
+Die Phase-0-Reihe auf 7e384fd führte alle 554 Fälle aus. 551 bestanden. Die Fehler in `test_real_snapshot_and_all_qualified_definitions` und `test_actual_candidate_and_current_snapshot` betreffen den historischen Baum von `produkt/App`. Die Prüfung `test_positive_current_s_to_c_retains_every_boundary` meldet eine unvollständige oder unzulässige Änderungsliste. Der separate Lauf `swift-static` stoppt bei der nicht übereinstimmenden Dateiliste. Das historische Register kennt 102 der 104 statischen Tests. Die aktuelle Gegenüberstellung kann die unabhängig bereitgestellte Quellenbindung nicht ersetzen.
+
+Eine weitere Prüfung der Integrationssperre mit dem unveränderten `review_gate.py` auf 7e384fd stoppte vor dem Lesen der drei historischen Urteile, weil schon der Baum `produkt/werkzeuge/steuerung` der älteren Bindung widerspricht. Dieser separate Abbruch mit Exitcode 2 ist kein zusätzlicher Fall in der Reihe von 554 Tests.
+
+Der [Versionsvergleich](../steuerung/werkzeuge/lernreise/uebergang.py) hat den älteren Spielstand mit 360 Antworten auf Stand 22 eingelesen, zwei weitere Antworten bestätigt und das Testjournal wieder entfernt. Zusätzlich erzeugte die echte Fassung 452fbf0 ein Testjournal mit 72 Pausen für alle Zusatzrunden in beiden Kantonen. 7e384fd las den identischen Bericht und sämtliche 216 Karten einschliesslich Auswahlpositionen, Hilfen und Erklärungen. Alle 102’839 Vergleichsbytes stimmten überein. Erst nach Abschluss der alten Informatikrunde erhielt die neue Runde die überarbeitete Roboterfrage. Die anderen beiden Testprofile blieben leer.
+
+Der [GitHub-Lauf für Stand 23](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51375308974) ist vom [vorherigen Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51373484588) getrennt zu bewerten. Keiner der beiden ist ein TestFlight-Upload.
+
+## Entwicklung und Tests auf Stand 22
+
+Im [Produktstand 452fbf0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/452fbf011a1b796d87c475906e33c84801e27fc9) schreibt die Systemstimme die angeforderte Sprache in kurze Audiopuffer. Erst nach Abschluss der Synthese wird die Tonspur abgespielt. Eine Wiederholung verwendet den vorhandenen Player. Abbruch, Wechsel der Stimme, fehlerhafte Daten und die korrekte Übergabe der Audiodaten wurden lokal mit einer Attrappe geprüft. Ein hörbares Ergebnis und die Aussprache lassen sich daraus nicht ableiten.
+
+Das [Inventar](../steuerung/werkzeuge/lernreise/stand-22.json) umfasst 504 Paket-, 35 Speicher- und 35 Bedienungstests. Der Baum unter `produkt/` hat die Git-ID `5980c7c423c0d4a0ad96387646b36ada39588c16`. Die [separate Quellenprüfung](../steuerung/werkzeuge/lernreise/quellen/README.md) weist alle 102 ursprünglich registrierten statischen Prüfungen und die beiden ergänzenden Icon-Tests einzeln nach. Sie verändert keine Vorgabe der Pflichtprüfung.
+
+| Lokaler Test | Beobachtung |
+|---|---|
+| Swift 6.3.1 unter Linux | 504 Tests in 22 Gruppen bestanden. Alle 108 Zusatzkarten in beiden Kantonen durchgespielt, Pausen sowie Wiederholung geprüft. |
+| Projekt und Referenz | Xcode-Projekt und Schema reproduzierbar. 81 Swift-Dateien syntaktisch geprüft. Alle 104 statischen Tests sowie 232 und 424 Referenzfälle bestanden. |
+| Zuordnung | Die IDs aller 108 Aufgaben, die 25 Alternativen, die 12 Quellenangaben und die Zuordnung zu beiden Kantonen wurden abgeglichen. |
+| [Lesezeichen](../steuerung/werkzeuge/lernreise/lesezeichen/README.md) | 15 Fälle mit zwei früheren Speicherformaten, drei Profilen, schadhaften Dateien und beiden Schweizer Zeitumstellungen bestanden. |
+
+## Frühere Sprachausgabe auf Stand 21
 
 Der [Produktstand f8da2cd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f8da2cd39f6c0fc78df2c2d6906dd36013bf1463) passt die Sprachausgabe der Lesekarte und der Lernreise an. Der Sprachdienst benutzt eine separate, durch das System verwaltete Audiositzung. Er behält die installierte Stimme für Wiederholungen und beendet nur aktive Sprachausgaben. Die App führt die Aufträge ausserhalb der Oberfläche aus. Es gibt keine neuen Audioaufnahmen.
 
@@ -78,15 +112,19 @@ bash produkt/werkzeuge/reisemath/million.sh
 python -m unittest discover -s steuerung/werkzeuge/lernreise
 python steuerung/werkzeuge/lernreise/stimmprobe.py
 python steuerung/werkzeuge/lernreise/uebergang.py
+python -I -B steuerung/werkzeuge/lernreise/lesezeichen/pruefen.py
+python -I -B steuerung/werkzeuge/lernreise/quellen/test_pruefen.py
+python -I -B steuerung/werkzeuge/lernreise/quellen/pruefen.py 7e384fdaf22fe0c39695bd23450c5bbd6b675f80
+python -I -B steuerung/werkzeuge/lernreise/striche/replay.py --vergleich 7e384fdaf22fe0c39695bd23450c5bbd6b675f80
 python steuerung/werkzeuge/lernreise/vergleich.py \
-  2862756d6580184964632a054957bf9464eb459f \
-  --prüfen steuerung/werkzeuge/lernreise/stand-20.json
+  7e384fdaf22fe0c39695bd23450c5bbd6b675f80 \
+  --prüfen steuerung/werkzeuge/lernreise/stand-23.json
 ```
 
 Die getrennte Prüfreihe für Phase 0 verlangt einen sauberen Checkout des geprüften Commits und ein frisches externes Ausgabeverzeichnis. Die formalen Sperren sind erwartbar und bleiben Fehler. Die historische Testreihe benötigt ihren eigenen Quellstand. Die Wiederherstellung läuft ausschliesslich in der dafür vorgesehenen Windows-Umgebung.
 
 ```bash
-export EXPECTED_SOURCE_SHA=2862756d6580184964632a054957bf9464eb459f
+export EXPECTED_SOURCE_SHA=7e384fdaf22fe0c39695bd23450c5bbd6b675f80
 python -B produkt/werkzeuge/ci/phase0_preflight.py --suite phase0-ci \
   --output "$CHNOBEL_RUNTIME/phase0-ci.json"
 ```
@@ -94,5 +132,5 @@ python -B produkt/werkzeuge/ci/phase0_preflight.py --suite phase0-ci \
 ## Vor der Freigabe
 
 - Zwei Prüfungen beanstanden den gegenüber dem alten Vertrag geänderten Baum `produkt/App`. Eine dritte beanstandet den nicht vollständig durch den alten Vertrag gedeckten Änderungsumfang. Die statische Registry erwartet 102 Tests und kennt die beiden zusätzlichen Icon-Tests nicht. Es braucht eine neue, unabhängig bestätigte Zuordnung der Quellen und eine vollständige Prüfung desselben Kandidaten gemäss [ADR 0011](adr/0011-externe-revisionsbindung.md). Der alte Vertrag bleibt erhalten.
-- Es fehlen unter anderem vollständige Lehrplanabdeckung, praktische und alternative Lernwege mit Gegenproben, Handschriftabnahme, Nachweise für die Barrierefreiheit, geschützte Zeitlimiten, profilweite Löschung sowie der Datenschutz- und Rechteabschluss. Der [Gerätetestplan](lehrplan/geraetecheck.md) hält noch ausstehende Prüfungen fest.
+- Es fehlen unter anderem vollständige Lehrplanabdeckung, praktische und alternative Lernwege mit Gegenproben, Handschriftabnahme, Nachweise für die Barrierefreiheit, native Prüfung der Zeitlimiten, profilweite Löschung sowie der Datenschutz- und Rechteabschluss. Der [Gerätetestplan](lehrplan/geraetecheck.md) hält noch ausstehende Prüfungen fest.
 - Ein Simulatorlauf ersetzt weder den geschützten unabhängigen Prüfbereich noch den Betrieb auf einem echten iPad. Die gesicherte Apple-Signierung und der interne TestFlight-Weg sind offen. Keine Einladungen, Verteilung oder Veröffentlichung.

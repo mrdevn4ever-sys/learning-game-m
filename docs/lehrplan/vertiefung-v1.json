@@ -1,0 +1,888 @@
+{
+  "stand": "2026-12-23",
+  "sprache": "de",
+  "fachlicheFreigabe": false,
+  "vollständig": false,
+  "hinweis": "Thematische Suchhilfen für die Auswahlaufgaben im Zusatzangebot. Jede Klasse ist eine Empfehlung der App. Die Kürzel bezeichnen Fachbezüge ohne verbindliche Kompetenzstufe. Eine Stufenzuordnung, Grundanspruch, Orientierungspunkt und unabhängige Prüfung bleiben offen. Beobachtbar ist allein die gewählte Antwort mit dem jeweiligen Hilfestatus.",
+  "alternativen": "Das Feld alternativeZu verknüpft eine neue Fachaufgabe mit einer bisherigen Karte ohne Zuordnung in lernreise-v1.json. Die alte Aufgabe, ihr offener Status und ihr Verlauf bleiben unverändert. Der Bezug gilt dem Fach und der Klassenempfehlung. Das genaue Lernziel kann abweichen.",
+  "herkunft": "Alle Aufgaben, Optionen, Tipps und Begründungen sind eigene Texte für die Offline-Lernreise. Die Lehrplanquellen dienen nur zur thematischen Einordnung.",
+  "datei": "produkt/Packages/Sources/TaskEngine/ReiseVertiefung.swift",
+  "dateiSha256": "6c5f5fd7235cb5b310cf4fefb534a435bc2854ffcdd57f703bc4864af46b7193",
+  "quellen": [
+    {
+      "kanton": "BE",
+      "fach": "gestalten",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "gestalten",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "informatik",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?fb_id=10&k=1",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "informatik",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&fb_id=10&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "musik",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "musik",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "nmg",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_NMG.pdf#page=3",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23",
+      "zusatz": [
+        "https://be.lehrplan.ch/container/BE_DE_Poster_NMG_Zyklus_1.pdf",
+        "https://be.lehrplan.ch/container/BE_DE_Poster_NMG_Zyklus_2.pdf"
+      ]
+    },
+    {
+      "kanton": "LU",
+      "fach": "nmg",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_NMG.pdf#page=3",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23",
+      "zusatz": [
+        "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=1&fb_id=6&k=1&z=12#page=4",
+        "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=1&fb_id=6&k=1#page=42"
+      ]
+    },
+    {
+      "kanton": "BE",
+      "fach": "sport",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "sport",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "technik",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "technik",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    }
+  ],
+  "karten": [
+    {
+      "id": "musik-1-vertiefung-klangspur-v1",
+      "alternativeZu": "musik-1-paar-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Tondauern vergleichen",
+      "grenze": "Das Muster ist in Worten vorgegeben. Das Hören oder Spielen bleibt offen."
+    },
+    {
+      "id": "musik-1-vertiefung-berg-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Tonhöhe deuten",
+      "grenze": "Das Muster ist in Worten vorgegeben. Das Hören oder Spielen bleibt offen."
+    },
+    {
+      "id": "musik-1-vertiefung-regen-v1",
+      "LU": "MU.5.A.1",
+      "BE": "MU.5.A.1",
+      "bezug": "Eine Klanggeschichte planen",
+      "grenze": "Eine Klangidee wird ausgewählt. Eine eigene Vertonung wird nicht erfasst."
+    },
+    {
+      "id": "musik-2-vertiefung-schritte-v1",
+      "LU": "MU.4.A.1",
+      "BE": "MU.4.A.1",
+      "bezug": "Gemeinsames Tempo planen",
+      "grenze": "Die Abstimmung mit einer Gruppe wird nur gedanklich vorbereitet. Das Zusammenspiel bleibt offen."
+    },
+    {
+      "id": "musik-2-vertiefung-punkte-v1",
+      "LU": "MU.6.B.1",
+      "BE": "MU.6.B.1",
+      "bezug": "Klangzeichen lesen",
+      "grenze": "Die Lösung beruht auf beschriebenen Zeichen. Eigenes Notieren und Spielen bleiben offen."
+    },
+    {
+      "id": "musik-2-vertiefung-rassel-v1",
+      "LU": "MU.4.C.1",
+      "BE": "MU.4.C.1",
+      "bezug": "Eine Klangquelle wählen",
+      "grenze": "Die Wahl einer Klangquelle zeigt weder den Bau noch das Spielen eines Instruments."
+    },
+    {
+      "id": "musik-3-vertiefung-antwort-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Einen Melodieverlauf umkehren",
+      "grenze": "Das Muster ist in Worten vorgegeben. Das Hören oder Spielen bleibt offen."
+    },
+    {
+      "id": "musik-3-vertiefung-begleitung-v1",
+      "LU": "MU.4.A.1",
+      "BE": "MU.4.A.1",
+      "bezug": "Lautstärke im Zusammenspiel planen",
+      "grenze": "Die Abstimmung mit einer Gruppe wird nur gedanklich vorbereitet. Das Zusammenspiel bleibt offen."
+    },
+    {
+      "id": "musik-3-vertiefung-ruf-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Wiederkehrende Teile erkennen",
+      "grenze": "Grundlage ist eine Beschreibung. Für das Erkennen nach Gehör fehlt eine Hörprobe."
+    },
+    {
+      "id": "musik-4-vertiefung-takt-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Betonungen im Takt planen",
+      "grenze": "Das Muster ist in Worten vorgegeben. Das Hören oder Spielen bleibt offen."
+    },
+    {
+      "id": "musik-4-vertiefung-zeichen-v1",
+      "LU": "MU.6.B.1",
+      "BE": "MU.6.B.1",
+      "bezug": "Die Tonhöhe grafisch darstellen",
+      "grenze": "Die Lösung beruht auf beschriebenen Zeichen. Eigenes Notieren und Spielen bleiben offen."
+    },
+    {
+      "id": "musik-4-vertiefung-wald-v1",
+      "LU": "MU.5.A.1",
+      "BE": "MU.5.A.1",
+      "bezug": "Einen Klangverlauf gestalten",
+      "grenze": "Eine Klangidee wird ausgewählt. Eine eigene Vertonung wird nicht erfasst."
+    },
+    {
+      "id": "musik-5-vertiefung-dynamik-v1",
+      "alternativeZu": "musik-5-begriffe-v1",
+      "LU": "MU.4.A.1",
+      "BE": "MU.4.A.1",
+      "bezug": "Lautstärke und Tempo trennen",
+      "grenze": "Die Abstimmung mit einer Gruppe wird nur gedanklich vorbereitet. Das Zusammenspiel bleibt offen."
+    },
+    {
+      "id": "musik-5-vertiefung-noten-v1",
+      "LU": "MU.6.B.1",
+      "BE": "MU.6.B.1",
+      "bezug": "Noten gleicher Gesamtdauer wählen",
+      "grenze": "Die Lösung beruht auf beschriebenen Zeichen. Eigenes Notieren und Spielen bleiben offen."
+    },
+    {
+      "id": "musik-5-vertiefung-rondo-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Die Form eines Rondos ergänzen",
+      "grenze": "Grundlage ist eine Beschreibung. Für das Erkennen nach Gehör fehlt eine Hörprobe."
+    },
+    {
+      "id": "musik-6-vertiefung-puls-v1",
+      "alternativeZu": "musik-6-tempozahl-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Tempo und Rhythmus unterscheiden",
+      "grenze": "Das Muster ist in Worten vorgegeben. Das Hören oder Spielen bleibt offen."
+    },
+    {
+      "id": "musik-6-vertiefung-vergleich-v1",
+      "alternativeZu": "musik-6-aufnahme-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Mehrstimmigkeit erkennen",
+      "grenze": "Grundlage ist eine Beschreibung. Für das Erkennen nach Gehör fehlt eine Hörprobe."
+    },
+    {
+      "id": "musik-6-vertiefung-muster-v1",
+      "LU": "MU.4.A.1",
+      "BE": "MU.4.A.1",
+      "bezug": "Eine wiederholte Begleitung fortführen",
+      "grenze": "Die Abstimmung mit einer Gruppe wird nur gedanklich vorbereitet. Das Zusammenspiel bleibt offen."
+    },
+    {
+      "id": "gestalten-1-vertiefung-schnee-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Punkte über eine Fläche verteilen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-1-vertiefung-schaf-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine Oberfläche mit Linien darstellen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-1-vertiefung-stempel-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Eine Druckfläche auswählen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-2-vertiefung-fenster-v1",
+      "alternativeZu": "gestalten-2-bildteil-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Eine Collage in Schichten planen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-2-vertiefung-fluss-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine durchgehende Spur wählen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-2-vertiefung-blatt-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Das Abreiben einer Struktur planen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-3-vertiefung-igel-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Stachelige Strukturen darstellen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-3-vertiefung-spielzeug-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Einen fotografischen Blickwinkel wählen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-3-vertiefung-schablone-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Eine Schablone passend einsetzen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-4-vertiefung-sprung-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Einen Bewegungsmoment ergänzen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-4-vertiefung-himmel-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Farbtöne abgestuft anordnen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-4-vertiefung-felsen-v1",
+      "LU": "BG.2.D.1",
+      "BE": "BG.2.D.1",
+      "bezug": "Den Bildträger wählen",
+      "grenze": "Die Materialprobe ist beschrieben. Das eigene Erproben bleibt offen."
+    },
+    {
+      "id": "gestalten-5-vertiefung-kulisse-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Räumliche Staffelung planen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-5-vertiefung-negativ-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine Form aus dem Bildgrund gewinnen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-5-vertiefung-film-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Bewegung in einer Bildfolge planen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "gestalten-6-vertiefung-berge-v1",
+      "alternativeZu": "gestalten-6-perspektive-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Tiefenwirkung durch Überdeckung einschätzen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-6-vertiefung-plakate-v1",
+      "alternativeZu": "gestalten-6-beleg-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Zwei Entwürfe an einer Bildvorgabe messen",
+      "grenze": "Die Wahl betrifft ein beschriebenes Bildmerkmal. Die eigene Gestaltung und ihre Wirkung bleiben offen."
+    },
+    {
+      "id": "gestalten-6-vertiefung-spiegel-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Einen Ausschnitt für ein Spiegelbild planen",
+      "grenze": "Ein Verfahren wird gedanklich angewandt. Eine praktische Umsetzung ist nicht dokumentiert."
+    },
+    {
+      "id": "technik-1-vertiefung-dose-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Einen Behälter wählen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-1-vertiefung-turm-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Eine Standfläche wählen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-1-vertiefung-band-v1",
+      "LU": "TTG.2.E.1",
+      "BE": "TTG.2.E.1",
+      "bezug": "Material für eine Schleife wählen",
+      "grenze": "Materialeigenschaften werden auf eine Vorgabe bezogen. Eine eigene Materialprüfung bleibt offen."
+    },
+    {
+      "id": "technik-2-vertiefung-bahn-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Eine Kugelbahn ergänzen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-2-vertiefung-tasche-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Eine Naht planen",
+      "grenze": "Die Wahl betrifft den Arbeitsablauf. Eine fachgerechte Ausführung ist nicht beobachtbar."
+    },
+    {
+      "id": "technik-2-vertiefung-dach-v1",
+      "LU": "TTG.2.E.1",
+      "BE": "TTG.2.E.1",
+      "bezug": "Materialeigenschaften nutzen",
+      "grenze": "Materialeigenschaften werden auf eine Vorgabe bezogen. Eine eigene Materialprüfung bleibt offen."
+    },
+    {
+      "id": "technik-3-vertiefung-saum-v1",
+      "alternativeZu": "technik-3-messen-v1",
+      "LU": "TTG.2.A.3",
+      "BE": "TTG.2.A.3",
+      "bezug": "Stoff für einen Saum einplanen",
+      "grenze": "Eine Planungsentscheidung wird ausgewählt. Ein selbst entwickelter und erprobter Entwurf fehlt."
+    },
+    {
+      "id": "technik-3-vertiefung-bruecke-v1",
+      "alternativeZu": "technik-3-modell-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Eine Stütze einplanen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-3-vertiefung-webrahmen-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Einen Webfehler finden",
+      "grenze": "Die Wahl betrifft den Arbeitsablauf. Eine fachgerechte Ausführung ist nicht beobachtbar."
+    },
+    {
+      "id": "technik-4-vertiefung-rad-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Bewegliche Teile prüfen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-4-vertiefung-lasche-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Eine Verbindung entwerfen",
+      "grenze": "Die Wahl betrifft den Arbeitsablauf. Eine fachgerechte Ausführung ist nicht beobachtbar."
+    },
+    {
+      "id": "technik-4-vertiefung-kissen-v1",
+      "LU": "TTG.2.A.3",
+      "BE": "TTG.2.A.3",
+      "bezug": "Arbeitsschritte planen",
+      "grenze": "Eine Planungsentscheidung wird ausgewählt. Ein selbst entwickelter und erprobter Entwurf fehlt."
+    },
+    {
+      "id": "technik-5-vertiefung-stoff-v1",
+      "alternativeZu": "technik-5-muster-v1",
+      "LU": "TTG.2.C.1",
+      "BE": "TTG.2.C.1",
+      "bezug": "Motivrichtung berücksichtigen",
+      "grenze": "Die Anordnung wird in Worten gewählt. Die tatsächliche Arbeit am Stoff bleibt offen."
+    },
+    {
+      "id": "technik-5-vertiefung-bank-v1",
+      "alternativeZu": "technik-5-massstab-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Eine Konstruktion aussteifen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-5-vertiefung-gummi-v1",
+      "LU": "TTG.2.A.2",
+      "BE": "TTG.2.A.2",
+      "bezug": "Einen Antrieb erproben",
+      "grenze": "Ein Vergleich wird vorbereitet. Es fehlen Durchführung und Auswertung."
+    },
+    {
+      "id": "technik-6-vertiefung-verschnitt-v1",
+      "alternativeZu": "technik-6-verbrauch-v1",
+      "LU": "TTG.2.A.3",
+      "BE": "TTG.2.A.3",
+      "bezug": "Einen Zuschnitt planen",
+      "grenze": "Eine Planungsentscheidung wird ausgewählt. Ein selbst entwickelter und erprobter Entwurf fehlt."
+    },
+    {
+      "id": "technik-6-vertiefung-wechsel-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Drehrichtungen übertragen",
+      "grenze": "Die Wahl erklärt einen möglichen Aufbau. Die Funktion eines echten Werkstücks ist ungeprüft."
+    },
+    {
+      "id": "technik-6-vertiefung-flicken-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Einen Flicken befestigen",
+      "grenze": "Die Wahl betrifft den Arbeitsablauf. Eine fachgerechte Ausführung ist nicht beobachtbar."
+    },
+    {
+      "id": "sport-1-vertiefung-ball-v1",
+      "alternativeZu": "sport-1-richtung-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Ballführung am Hindernis planen",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "sport-1-vertiefung-treffer-v1",
+      "alternativeZu": "sport-1-punkte-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Eine Trefferregel anwenden",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "sport-1-vertiefung-spiegel-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Gegensätze im Tanz erkennen",
+      "grenze": "Die Wahl betrifft eine beschriebene Bewegung. Eine Ausführung im Takt wird nicht erfasst."
+    },
+    {
+      "id": "sport-2-vertiefung-fangen-v1",
+      "alternativeZu": "sport-2-wechsel-v1",
+      "LU": "BS.4.A.1",
+      "BE": "BS.4.A.1",
+      "bezug": "Einen Rollenwechsel erkennen",
+      "grenze": "Eine Spielregel oder Rolle wird gedanklich angewandt. Die Teilnahme am Spiel bleibt offen."
+    },
+    {
+      "id": "sport-2-vertiefung-trommel-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Den Schritt dem Puls anpassen",
+      "grenze": "Die Wahl betrifft eine beschriebene Bewegung. Eine Ausführung im Takt wird nicht erfasst."
+    },
+    {
+      "id": "sport-2-vertiefung-platz-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Einen Posten im Raum finden",
+      "grenze": "Eine Laufsituation wird beschrieben. Die Bewegung und Orientierung im Gelände bleiben ungeprüft."
+    },
+    {
+      "id": "sport-3-vertiefung-stab-v1",
+      "alternativeZu": "sport-3-staffel-v1",
+      "LU": "BS.4.A.1",
+      "BE": "BS.4.A.1",
+      "bezug": "Eine Staffelübergabe planen",
+      "grenze": "Eine Spielregel oder Rolle wird gedanklich angewandt. Die Teilnahme am Spiel bleibt offen."
+    },
+    {
+      "id": "sport-3-vertiefung-foto-v1",
+      "alternativeZu": "sport-3-bogen-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Einen Posten mit einem Foto finden",
+      "grenze": "Eine Laufsituation wird beschrieben. Die Bewegung und Orientierung im Gelände bleiben ungeprüft."
+    },
+    {
+      "id": "sport-3-vertiefung-pass-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Auf ein Zuspiel reagieren",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "sport-4-vertiefung-duett-v1",
+      "alternativeZu": "sport-4-beobachtung-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Ein Tanzmerkmal beobachten",
+      "grenze": "Die Wahl betrifft eine beschriebene Bewegung. Eine Ausführung im Takt wird nicht erfasst."
+    },
+    {
+      "id": "sport-4-vertiefung-freilauf-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Sich zum Zuspiel anbieten",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "sport-4-vertiefung-gleichmass-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Ein Lauftempo vergleichen",
+      "grenze": "Eine Laufsituation wird beschrieben. Die Bewegung und Orientierung im Gelände bleiben ungeprüft."
+    },
+    {
+      "id": "sport-5-vertiefung-akzent-v1",
+      "alternativeZu": "sport-5-rhythmus-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Bewegungen zu Betonungen planen",
+      "grenze": "Die Wahl betrifft eine beschriebene Bewegung. Eine Ausführung im Takt wird nicht erfasst."
+    },
+    {
+      "id": "sport-5-vertiefung-deckung-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Einen freien Raum verteidigen",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "sport-5-vertiefung-route-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Eine Route auf dem Schulgelände wählen",
+      "grenze": "Eine Laufsituation wird beschrieben. Die Bewegung und Orientierung im Gelände bleiben ungeprüft."
+    },
+    {
+      "id": "sport-6-vertiefung-felder-v1",
+      "alternativeZu": "sport-6-teilung-v1",
+      "LU": "BS.4.A.1",
+      "BE": "BS.4.A.1",
+      "bezug": "Ein Spiel für mehr Beteiligung anpassen",
+      "grenze": "Eine Spielregel oder Rolle wird gedanklich angewandt. Die Teilnahme am Spiel bleibt offen."
+    },
+    {
+      "id": "sport-6-vertiefung-folge-v1",
+      "alternativeZu": "sport-6-plan-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Eine Tanzfolge überprüfen",
+      "grenze": "Die Wahl betrifft eine beschriebene Bewegung. Eine Ausführung im Takt wird nicht erfasst."
+    },
+    {
+      "id": "sport-6-vertiefung-linienball-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Eine Spielregel bei einer Grenzsituation anwenden",
+      "grenze": "Die Auswahl betrifft eine Spielsituation. Die Bewegung und das Verhalten im Spiel bleiben offen."
+    },
+    {
+      "id": "informatik-1-vertiefung-kisten-v1",
+      "alternativeZu": "informatik-1-muster-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Nach einer Eigenschaft ordnen",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-1-vertiefung-weg-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Eine Folge planen",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-1-vertiefung-ton-v1",
+      "LU": "MI.1.2",
+      "BE": "MI.1.2",
+      "bezug": "Ein Medienzeichen deuten",
+      "grenze": "Die Auswahl betrifft einen kurzen Medienbeitrag. Eine eigene Recherche oder Begründung bleibt offen."
+    },
+    {
+      "id": "informatik-2-vertiefung-folge-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Die Reihenfolge der Stiftbefehle bestimmen",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-2-vertiefung-bild-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Ein Symbol zuordnen",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-2-vertiefung-plakat-v1",
+      "LU": "MI.1.2",
+      "BE": "MI.1.2",
+      "bezug": "Werbung erkennen",
+      "grenze": "Die Auswahl betrifft einen kurzen Medienbeitrag. Eine eigene Recherche oder Begründung bleibt offen."
+    },
+    {
+      "id": "informatik-3-vertiefung-werbung-v1",
+      "alternativeZu": "informatik-3-quelle-v1",
+      "LU": "MI.1.2",
+      "BE": "MI.1.2",
+      "bezug": "Ein Werbeziel erkennen",
+      "grenze": "Die Auswahl betrifft einen kurzen Medienbeitrag. Eine eigene Recherche oder Begründung bleibt offen."
+    },
+    {
+      "id": "informatik-3-vertiefung-regel-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Einen Block wiederholen",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-3-vertiefung-datei-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Eine Darstellung auswählen",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-4-vertiefung-raster-v1",
+      "alternativeZu": "informatik-4-pixel-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Eine Bildzeile codieren",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-4-vertiefung-weiche-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Eine Bedingung am Grenzwert prüfen",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-4-vertiefung-ablage-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Eine Ordnerstruktur lesen",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-5-vertiefung-quelle-v1",
+      "LU": "MI.1.2",
+      "BE": "MI.1.2",
+      "bezug": "Angaben zur Herkunft prüfen",
+      "grenze": "Die Auswahl betrifft einen kurzen Medienbeitrag. Eine eigene Recherche oder Begründung bleibt offen."
+    },
+    {
+      "id": "informatik-5-vertiefung-fehler-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Einen Ablauf korrigieren",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-5-vertiefung-tabelle-v1",
+      "LU": "MI.2.1",
+      "BE": "MI.2.1",
+      "bezug": "Daten eindeutig zuordnen",
+      "grenze": "Die Ordnung oder Darstellung ist vorgegeben. Eine selbst entworfene Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-6-vertiefung-test-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Programme am Grenzwert unterscheiden",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "informatik-6-vertiefung-auswahl-v1",
+      "LU": "MI.1.2",
+      "BE": "MI.1.2",
+      "bezug": "Die Wirkung einer Auswahl beurteilen",
+      "grenze": "Die Auswahl betrifft einen kurzen Medienbeitrag. Eine eigene Recherche oder Begründung bleibt offen."
+    },
+    {
+      "id": "informatik-6-vertiefung-schleife-v1",
+      "LU": "MI.2.2",
+      "BE": "MI.2.2",
+      "bezug": "Die Reihenfolge von Befehlen prüfen",
+      "grenze": "Es wird ein beschriebener Ablauf betrachtet. Ein selbst erstelltes und ausgeführtes Programm fehlt."
+    },
+    {
+      "id": "nmg-1-vertiefung-ich-v1",
+      "LU": "NMG.1",
+      "BE": "NMG.1",
+      "bezug": "Eine persönliche Vorliebe erkennen",
+      "grenze": "Die Wahl betrifft eine fiktive Person. Eine eigene Beschreibung bleibt offen."
+    },
+    {
+      "id": "nmg-1-vertiefung-nest-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Einen Lebensraum zuordnen",
+      "grenze": "Eine Naturbeobachtung ist vorgegeben. Eigene Beobachtungen und eine Überarbeitung von Vermutungen bleiben offen."
+    },
+    {
+      "id": "nmg-1-vertiefung-mittag-v1",
+      "LU": "NMG.9",
+      "BE": "NMG.9",
+      "bezug": "Ereignisse zeitlich ordnen",
+      "grenze": "Die zeitlichen Angaben sind vorgegeben. Eigenes Erheben oder Prüfen von Quellen bleibt offen."
+    },
+    {
+      "id": "nmg-2-vertiefung-wind-v1",
+      "LU": "NMG.4",
+      "BE": "NMG.4",
+      "bezug": "Wind an Spuren erkennen",
+      "grenze": "Die Wahl stützt sich auf eine Beschreibung. Eine eigene Wetterbeobachtung bleibt offen."
+    },
+    {
+      "id": "nmg-2-vertiefung-weg-v1",
+      "LU": "NMG.8",
+      "BE": "NMG.8",
+      "bezug": "Eine Wegskizze lesen",
+      "grenze": "Die Wahl betrifft eine beschriebene räumliche Situation. Die eigene Erkundung vor Ort bleibt offen."
+    },
+    {
+      "id": "nmg-2-vertiefung-helfen-v1",
+      "LU": "NMG.10",
+      "BE": "NMG.10",
+      "bezug": "Eine Gruppenregel anwenden",
+      "grenze": "Die Wahl betrifft einen Vorschlag. Verhalten und Mitwirkung in einer wirklichen Gruppe bleiben offen."
+    },
+    {
+      "id": "nmg-3-vertiefung-sand-v1",
+      "LU": "NMG.3",
+      "BE": "NMG.3",
+      "bezug": "Ein Stoffgemisch trennen",
+      "grenze": "Die Materialeigenschaften sind gegeben. Eine selbst durchgeführte Trennung ist nicht erfasst."
+    },
+    {
+      "id": "nmg-3-vertiefung-milch-v1",
+      "LU": "NMG.6",
+      "BE": "NMG.6",
+      "bezug": "Die Herstellung eines Produkts ordnen",
+      "grenze": "Der Weg eines Produkts ist verkürzt dargestellt. Eine selbstständige Erkundung des Betriebs bleibt offen."
+    },
+    {
+      "id": "nmg-3-vertiefung-schulweg-v1",
+      "LU": "NMG.7",
+      "BE": "NMG.7",
+      "bezug": "Zwei Alltagswege vergleichen",
+      "grenze": "Die Auswahl betrifft zwei fiktive Wege. Andere Lebenssituationen lassen sich daraus nicht ableiten."
+    },
+    {
+      "id": "nmg-4-vertiefung-bohnen-v1",
+      "alternativeZu": "nmg-4-vergleich-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Eine Beobachtung zur Wasserversorgung deuten",
+      "grenze": "Eine Naturbeobachtung ist vorgegeben. Eigene Beobachtungen und eine Überarbeitung von Vermutungen bleiben offen."
+    },
+    {
+      "id": "nmg-4-vertiefung-antrieb-v1",
+      "LU": "NMG.5",
+      "BE": "NMG.5",
+      "bezug": "Eine Bewegungsübertragung beschreiben",
+      "grenze": "Die Funktion wird am beschriebenen Beispiel überlegt. Ein eigenes technisches Modell fehlt."
+    },
+    {
+      "id": "nmg-4-vertiefung-fest-v1",
+      "LU": "NMG.12",
+      "BE": "NMG.12",
+      "bezug": "Den Ablauf eines Festes erkunden",
+      "grenze": "Eine mögliche Frage wird ausgewählt. Wissen über konkrete Feste oder die eigene Religion wird nicht erfasst."
+    },
+    {
+      "id": "nmg-5-vertiefung-brunnen-v1",
+      "LU": "NMG.9",
+      "BE": "NMG.9",
+      "bezug": "Veränderungen mit Quellen untersuchen",
+      "grenze": "Die zeitlichen Angaben sind vorgegeben. Eigenes Erheben oder Prüfen von Quellen bleibt offen."
+    },
+    {
+      "id": "nmg-5-vertiefung-wert-v1",
+      "LU": "NMG.11",
+      "BE": "NMG.11",
+      "bezug": "Eine Begründung für Gerechtigkeit erkennen",
+      "grenze": "Eine vorgegebene Begründung wird erkannt. Eigene Werte und Urteile lassen sich daraus nicht ableiten."
+    },
+    {
+      "id": "nmg-5-vertiefung-wetter-v1",
+      "LU": "NMG.4",
+      "BE": "NMG.4",
+      "bezug": "Messwerte angemessen deuten",
+      "grenze": "Die Wahl stützt sich auf eine Beschreibung. Eine eigene Wetterbeobachtung bleibt offen."
+    },
+    {
+      "id": "nmg-6-vertiefung-wiese-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Einen Zusammenhang im Lebensraum prüfen",
+      "grenze": "Eine Naturbeobachtung ist vorgegeben. Eigene Beobachtungen und eine Überarbeitung von Vermutungen bleiben offen."
+    },
+    {
+      "id": "nmg-6-vertiefung-quartier-v1",
+      "LU": "NMG.8",
+      "BE": "NMG.8",
+      "bezug": "Nutzungen eines Raumes abstimmen",
+      "grenze": "Die Wahl betrifft eine beschriebene räumliche Situation. Die eigene Erkundung vor Ort bleibt offen."
+    },
+    {
+      "id": "nmg-6-vertiefung-rat-v1",
+      "LU": "NMG.10",
+      "BE": "NMG.10",
+      "bezug": "Eine demokratische Entscheidung vorbereiten",
+      "grenze": "Die Wahl betrifft einen Vorschlag. Verhalten und Mitwirkung in einer wirklichen Gruppe bleiben offen."
+    }
+  ]
+}
