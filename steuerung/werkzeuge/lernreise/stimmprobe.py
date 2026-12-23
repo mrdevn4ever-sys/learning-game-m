@@ -13,6 +13,7 @@ actor = TEXT[TEXT.index(anfang):]
 
 mock='''
 import Foundation
+import Synchronization
 final class AVSpeechSynthesisVoice {
     enum Quality { case `default`, enhanced }
     let identifier: String
@@ -74,10 +75,27 @@ final class AVSpeechSynthesizer {
         liefern(callback, text: satz.string)
     }
     func liefern(_ callback: @Sendable (AVAudioBuffer) -> Void, text: String) {
+        if text == "60 Sekunden" || text == "zu lang" {
+            var samples = [Float](repeating: 0.25, count: 8000)
+            samples.withUnsafeMutableBufferPointer { start in
+                var basis = start.baseAddress!
+                withUnsafePointer(to: &basis) { ptr in
+                    for _ in 0..<60 { callback(AVAudioPCMBuffer(ptr, rate: 8000, anzahl: 8000)) }
+                    if text == "zu lang" { callback(AVAudioPCMBuffer(ptr, rate: 8000, anzahl: 1)) }
+                }
+            }
+            callback(AVAudioPCMBuffer(nil))
+            isSpeaking = false
+            return
+        }
         var daten: [Float] = [-1, 0, 1, 0.25]
         daten.withUnsafeMutableBufferPointer { werte in
             var start = werte.baseAddress!
             withUnsafePointer(to: &start) { pointer in
+                if text == "Schnellfolge" {
+                    for _ in 0..<4096 { callback(AVAudioPCMBuffer(pointer)) }
+                    return
+                }
                 if text == "abgebrochen" || text == "nur Einzelwert" || text == "mit Abschluss" {
                     if text != "nur Einzelwert" { callback(AVAudioPCMBuffer(pointer)) }
                     callback(AVAudioPCMBuffer(pointer, anzahl: 1))
@@ -95,6 +113,7 @@ final class AVSpeechSynthesizer {
             delegate?.speechSynthesizer(self, didFinish: AVSpeechUtterance(string: text))
         } else {
             callback(AVAudioPCMBuffer(nil))
+            if text == "Schnellfolge" { callback(AVAudioPCMBuffer(nil)) }
         }
         isSpeaking = false
     }
@@ -204,6 +223,18 @@ extension Lesestimme {
         prüfen(player?.läuft == true)
         prüfen(schlüssel == ["Frage", "de-DE"])
         stoppe()
+        // Die gesamte Aufnahme kommt synchron, bevor sprich() warten kann.
+        // Auch bei einem doppelten Endpuffer darf nur ein Player starten.
+        let lang = await sprich("Schnellfolge", stimmenID: "de-CH")
+        prüfen(lang && player?.starts == 1)
+        let block: [UInt8] = [1,128,0,0,255,127,255,31]
+        prüfen(player?.daten.dropFirst(44) == Data(Array(repeating: block, count: 4096).joined()))
+        stoppe()
+        let grenze = await sprich("60 Sekunden", stimmenID: "de-CH")
+        prüfen(grenze && player?.daten.count == 960044)
+        stoppe()
+        let zuLang = await sprich("zu lang", stimmenID: "de-CH")
+        prüfen(!zuLang && player == nil)
         for text in ["mit Abschluss", "Zwischenwert"] {
             let ok = await sprich(text, stimmenID: "de-CH")
             prüfen(ok && player?.läuft == true && player?.daten.count == 54)
@@ -356,6 +387,7 @@ extension Vorleseauftrag {
             await dienst.abbruch(weg, bei: weg == .wiederholung ? .zurücksetzen : .aufbau)
             await dienst.abbruch(weg, bei: .start)
         }
+        print("4096 synchrone Puffer bytegenau, doppelter Endpuffer, 60 Sekunden und ein Sample über der Grenze bestanden")
         print("Puffer mit Einzelwert, eigener Abschluss und sechs Abbrüche bei Aufbau, Zurücksetzen und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }

@@ -2,6 +2,7 @@ import AVFoundation
 import CryptoKit
 import Dispatch
 import SwiftUI
+import Synchronization
 import TaskEngine
 
 @MainActor
@@ -435,24 +436,78 @@ actor Lesestimme {
     private var sprecher: AVSpeechSynthesizer?
     private var player: AVAudioPlayer?
     private var schlüssel: [String] = []
-    private enum Ereignis: Sendable { case daten(Abschnitt), fertig, gesprochen }
+    private struct Aufnahme: Sendable {
+        var rate: UInt32?
+        var daten = Data()
+        var letzterEinzelwert = false
+        var beendet = false
+    }
 
-    // Ein einzelnes Sample kann Nutzsignal sein. Es reicht allein nie
-    // für eine Freigabe der Aufnahme. Manche Stimmen melden das Ende
-    // separat über das Delegate, ohne einen leeren Puffer zu schicken.
-    private final class Abschluss: NSObject, AVSpeechSynthesizerDelegate {
-        let ziel: AsyncStream<Ereignis>.Continuation
-        init(_ ziel: AsyncStream<Ereignis>.Continuation) { self.ziel = ziel }
-        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-            Lesestimme.probe("Fertigmeldung")
-            if case .dropped = ziel.yield(.gesprochen) { ziel.finish() }
+    // Der Systemdienst kann mehr als hundert kurze Puffer liefern, bevor
+    // write() zurückkehrt. Die Zahl der Rückrufe darf den Ton nicht kürzen.
+    // Die Grenze von 60 Sekunden gilt bereits beim Kopieren. Nur das fertige
+    // Ergebnis wechselt einmal von AVFoundation zum wartenden Actor.
+    private final class Abschluss: NSObject, AVSpeechSynthesizerDelegate, Sendable {
+        private let spur = Mutex(Aufnahme())
+        private let ziel: AsyncStream<Aufnahme>.Continuation
+
+        init(_ ziel: AsyncStream<Aufnahme>.Continuation) { self.ziel = ziel }
+
+        func anfügen(_ block: Abschnitt) {
+            let ungültig = spur.withLock { ton in
+                guard !ton.beendet else { return false }
+                guard ton.rate == nil || ton.rate == block.rate,
+                      ton.daten.count + block.daten.count <= Int(block.rate) * 120 else {
+                    ton.beendet = true
+                    ton.daten = Data()
+                    return true
+                }
+                ton.rate = block.rate
+                ton.letzterEinzelwert = block.daten.count == 2
+                ton.daten.append(block.daten)
+                return false
+            }
+            if ungültig {
+                Lesestimme.probe("FormatOderLaenge")
+                ziel.finish()
+            }
         }
-        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-            Lesestimme.probe("Abbruch")
+
+        // Der Endpuffer und der Delegate können beide eintreffen. Ein
+        // Einzelwert ohne anschliessende Abschlussmeldung bleibt Nutzsignal.
+        func fertig(nurNachEinzelwert: Bool = false) {
+            let aufnahme: Aufnahme? = spur.withLock { ton in
+                guard !ton.beendet, !nurNachEinzelwert || ton.letzterEinzelwert else { return nil }
+                ton.beendet = true
+                return ton
+            }
+            guard let aufnahme else { return }
+            ziel.yield(aufnahme)
             ziel.finish()
         }
+
+        func verwerfen() {
+            let aktiv = spur.withLock { ton in
+                guard !ton.beendet else { return false }
+                ton.beendet = true
+                ton.daten = Data()
+                return true
+            }
+            if aktiv { ziel.finish() }
+        }
+
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+            Lesestimme.probe("Fertigmeldung")
+            fertig(nurNachEinzelwert: true)
+        }
+
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+            Lesestimme.probe("Abbruch")
+            verwerfen()
+        }
     }
-    private var lauf: AsyncStream<Ereignis>.Continuation?
+
+    private var lauf: Abschluss?
     private var nummer = 0
 
     private struct Abschnitt: Sendable {
@@ -543,15 +598,14 @@ actor Lesestimme {
         let dienst = AVSpeechSynthesizer()
         dienst.usesApplicationAudioSession = false
         sprecher = dienst
-        let (stream, ende) = AsyncStream<Ereignis>.makeStream(bufferingPolicy: .bufferingOldest(128))
-        lauf = ende
+        let (stream, ende) = AsyncStream<Aufnahme>.makeStream(bufferingPolicy: .bufferingOldest(1))
         let abschluss = Abschluss(ende)
+        lauf = abschluss
         dienst.delegate = abschluss
         var fertig = false
         defer {
             dienst.delegate = nil
-            withExtendedLifetime(abschluss) {}
-            ende.finish()
+            abschluss.verwerfen()
             if nummer == id {
                 lauf = nil
                 if !fertig && dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
@@ -562,57 +616,34 @@ actor Lesestimme {
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled {
                 Self.probe("Frist")
-                ende.finish()
+                abschluss.verwerfen()
             }
         }
         defer { frist.cancel() }
         guard !Task.isCancelled else { return true }
         Self.probe("Schreiben")
         dienst.write(satz) { @Sendable buffer in
-            guard let pcm = buffer as? AVAudioPCMBuffer else { ende.finish(); return }
+            guard let pcm = buffer as? AVAudioPCMBuffer else { abschluss.verwerfen(); return }
             if pcm.frameLength == 0 {
                 Self.probe("Endpuffer")
-                ende.yield(.fertig)
-                ende.finish()
+                abschluss.fertig()
             } else if let block = Abschnitt(pcm) {
-                if case .dropped = ende.yield(.daten(block)) {
-                    Self.probe("Ueberlauf")
-                    ende.finish()
-                }
+                abschluss.anfügen(block)
             } else {
                 Self.probe("Format")
-                ende.finish()
+                abschluss.verwerfen()
             }
         }
-        var rate: UInt32?
-        var daten = Data()
-        var abgeschlossen = false
-        var einzelnesSample = false
-        for await ereignis in stream {
-            guard nummer == id, !Task.isCancelled else { return true }
-            switch ereignis {
-            case .fertig:
-                fertig = true
-            case .gesprochen:
-                abgeschlossen = true
-            case .daten(let block):
-                guard rate == nil || rate == block.rate,
-                      daten.count + block.daten.count <= Int(block.rate) * 120 else { return false }
-                if rate == nil { Self.probe("Daten") }
-                rate = block.rate
-                einzelnesSample = block.daten.count == 2
-                if einzelnesSample { Self.probe("Einzelwert") }
-                daten.append(block.daten)
-            }
-            if fertig || (abgeschlossen && einzelnesSample) {
-                fertig = true
-                break
-            }
-        }
+        var iterator = stream.makeAsyncIterator()
+        let aufnahme = await iterator.next()
         guard nummer == id, !Task.isCancelled else { return true }
-        guard fertig, let rate, daten.count > 2 else { Self.probe("Unvollstaendig"); return false }
+        guard let aufnahme, let rate = aufnahme.rate, aufnahme.daten.count > 2 else {
+            Self.probe("Unvollstaendig")
+            return false
+        }
+        fertig = true
         Self.probe("Aufbau")
-        guard let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
+        guard let neu = try? AVAudioPlayer(data: wav(aufnahme.daten, rate: rate)) else { return false }
         return starten(neu, mit: [text, stimmenID])
     }
 
@@ -630,7 +661,7 @@ actor Lesestimme {
 
     private func abbrechen() {
         nummer &+= 1
-        lauf?.finish()
+        lauf?.verwerfen()
         lauf = nil
         if let sprecher, sprecher.isSpeaking { sprecher.stopSpeaking(at: .immediate) }
         sprecher = nil
