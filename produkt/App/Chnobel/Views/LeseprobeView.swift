@@ -1,5 +1,6 @@
 import AVFoundation
 import CryptoKit
+import Dispatch
 import SwiftUI
 import TaskEngine
 
@@ -354,6 +355,24 @@ struct Tonhinweis: View {
 /// gelangt in den Player. Wiederholen braucht keine zweite Synthese.
 /// Keine Sprachdatei wird geschrieben. Beim Verlassen wird die Spur verworfen.
 actor Lesestimme {
+    // Sprachsynthese und Audioaufbau können synchron auf den Systemdienst
+    // warten. Eine eigene serielle Queue behält über jedes await hinweg
+    // dieselbe Priorität und belegt keinen kooperativen Swift-Worker.
+    private final class TonExecutor: SerialExecutor {
+        private let queue = DispatchQueue(label: "ch.chnobel.app.vorlesen", qos: .background,
+                                          autoreleaseFrequency: .workItem)
+
+        func enqueue(_ job: consuming ExecutorJob) {
+            let aufgabe = UnownedJob(job)
+            queue.async(qos: .background, flags: .enforceQoS) {
+                aufgabe.runSynchronously(on: self.asUnownedSerialExecutor())
+            }
+        }
+    }
+
+    private nonisolated let arbeit = TonExecutor()
+    nonisolated var unownedExecutor: UnownedSerialExecutor { arbeit.asUnownedSerialExecutor() }
+
     private var sprecher: AVSpeechSynthesizer?
     private var player: AVAudioPlayer?
     private var schlüssel: [String] = []
@@ -522,7 +541,7 @@ final class Vorleseauftrag {
             self.auftrag = nil
             if !verfügbar { fehlt() }
         }
-        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
+        auftrag = Task.detached(priority: .background) { [dienst] in
             let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)
             await fertig(verfügbar)
         }
@@ -531,7 +550,7 @@ final class Vorleseauftrag {
     func spielen(_ klang: @escaping @Sendable () -> Data, fehlt: @escaping @MainActor @Sendable () -> Void) {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
+        auftrag = Task.detached(priority: .background) { [dienst] in
             let hörbar = await dienst.spielen(klang)
             if !Task.isCancelled && !hörbar {
                 await MainActor.run { if !Task.isCancelled { fehlt() } }
@@ -542,7 +561,7 @@ final class Vorleseauftrag {
     func stoppe() {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .userInitiated) { [dienst] in
+        auftrag = Task.detached(priority: .background) { [dienst] in
             await dienst.stoppe()
         }
     }
