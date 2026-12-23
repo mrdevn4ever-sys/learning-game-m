@@ -6,12 +6,22 @@ public struct SymbolReader: Sendable {
     public init() {}
 
     public func suggest(_ input: StrokeInput, expected: ExpectedSymbols) -> String? {
+        guard let marks = Self.marks(input) else { return nil }
         let digit = DigitReader().suggest(input)
-        if expected == .digitsAndOperators, let symbol = Self.operation(input) {
+        if expected == .digitsAndOperators, let symbol = Self.operation(marks) {
             // Bei zwei möglichen Lesarten bleibt auch die Vorschau offen.
             return digit == nil ? symbol : nil
         }
-        return digit.map(String.init)
+        if let digit { return String(digit) }
+        if Self.gestapelteOvale(input) { return "8" }
+        let geglaettet = StrokeInput(strokes: input.strokes.map(Self.gerade))
+        guard geglaettet != input else { return nil }
+        // Der Aufstrich und der Fuss müssen weiterhin zur bisherigen Eins passen.
+        let eins = input.strokes.count == 2 && DigitReader().suggest(geglaettet) == 1
+        if expected == .digitsAndOperators, let neu = Self.marks(geglaettet), let symbol = Self.operation(neu) {
+            return eins ? nil : symbol
+        }
+        return eins ? "1" : nil
     }
 
     /// Kein Überspringen von Lücken und keine Zahlenumwandlung, auch bei führenden Nullen.
@@ -25,7 +35,55 @@ public struct SymbolReader: Sendable {
         return text
     }
 
-    private static func operation(_ input: StrokeInput) -> String? {
+    // Zwei einzeln geschriebene Schleifen dürfen sich nur in der Mitte berühren.
+    // Beide müssen nach einer reinen Achsenskalierung die Ovalprüfung bestehen.
+    private static func gestapelteOvale(_ input: StrokeInput) -> Bool {
+        guard input.strokes.count == 2 else { return false }
+        var ovale = [(x: Double, oben: Double, unten: Double, breite: Double)]()
+        for spur in input.strokes {
+            let xs = spur.map(\.x), ys = spur.map(\.y)
+            guard spur.count >= 9, let links = xs.min(), let rechts = xs.max(),
+                  let oben = ys.min(), let unten = ys.max() else { return false }
+            let w = rechts - links, h = unten - oben
+            guard (14...1100).contains(h), (0.65...1.65).contains(w/h) else { return false }
+            let oval = spur.map { p in
+                StrokePoint(x: 66 * (p.x - links) / w, y: 100 * (p.y - oben) / h, elapsed: p.elapsed)
+            }
+            guard DigitReader().suggest(StrokeInput(strokes: [oval])) == 0 else { return false }
+            ovale.append(((links + rechts) / 2, oben, unten, w))
+        }
+        ovale.sort { $0.oben < $1.oben }
+        let a = ovale[0], b = ovale[1]
+        let h = b.unten - a.oben
+        return h <= 2048 && (-0.04...0.08).contains((a.unten - b.oben) / h) &&
+            abs(a.x - b.x) <= 0.12 * h && (0.55...1.38).contains(a.breite / b.breite) &&
+            (0.56...1.40).contains((a.unten - a.oben) / (b.unten - b.oben))
+    }
+
+    // Nur dichte, fast gerade Spuren glätten. Die Endpunkte bleiben unverändert.
+    private static func gerade(_ spur: [StrokePoint]) -> [StrokePoint] {
+        guard spur.count >= 12, let a = spur.first, let b = spur.last else { return spur }
+        let dx = b.x - a.x, dy = b.y - a.y
+        let laenge = (dx*dx + dy*dy).squareRoot()
+        guard (18...130).contains(laenge) else { return spur }
+        var maximum = 0.0
+        var neu = spur
+        for i in spur.indices {
+            let p = spur[i]
+            let lage = ((p.x - a.x) * dx + (p.y - a.y) * dy) / laenge
+            guard lage >= maximum - 3, abs((p.x-a.x)*dy - (p.y-a.y)*dx) <= 3.5 * laenge else { return spur }
+            maximum = max(maximum, lage)
+            guard i > 0, i < spur.count - 1 else { continue }
+            let gruppe = spur[max(0,i-2)...min(spur.count-1,i+2)]
+            let x = gruppe.reduce(0.0) { $0 + $1.x } / Double(gruppe.count)
+            let y = gruppe.reduce(0.0) { $0 + $1.y } / Double(gruppe.count)
+            guard abs(p.x - x) <= 2.5, abs(p.y - y) <= 2.5 else { return spur }
+            neu[i] = StrokePoint(x: x, y: y, elapsed: p.elapsed)
+        }
+        return neu
+    }
+
+    private static func marks(_ input: StrokeInput) -> [Mark]? {
         guard (1...3).contains(input.strokes.count) else { return nil }
         var remaining = 2048
         var marks = [Mark]()
@@ -35,6 +93,10 @@ public struct SymbolReader: Sendable {
             marks.append(mark)
         }
 
+        return marks
+    }
+
+    private static func operation(_ marks: [Mark]) -> String? {
         switch marks.count {
         case 1:
             return marks[0].horizontal ? "−" : nil
@@ -50,6 +112,7 @@ public struct SymbolReader: Sendable {
             return nil
         case 3:
             guard let index = marks.firstIndex(where: { $0.horizontal }) else { return nil }
+            var marks = marks
             let bar = marks.remove(at: index)
             return bar.hasDivisionDots(marks[0], marks[1]) ? "÷" : nil
         default:

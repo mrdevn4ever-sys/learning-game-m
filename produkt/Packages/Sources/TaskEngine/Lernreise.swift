@@ -40,6 +40,7 @@ public struct Lernreise: Equatable, Sendable {
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
         case vertiefen(Reisefach)
+        case zusatzrunde(Reisefach)
         case wiederholen
         case wählen(Int)
         case tipp
@@ -69,7 +70,7 @@ public struct Lernreise: Equatable, Sendable {
 
     public var fächer: [Reisefach] { kanton.fächer(stufe: stufe) }
 
-    private static let zusatzIDs = Set(ReiseVertiefung.alle.map(\.id))
+    private static let zusatzIDs = Set((ReiseVertiefung.alle + ReiseVertiefung.aktuell).map(\.id))
 
     public var vertiefungsfächer: [Reisefach] {
         let verfügbar = Set(ReiseVertiefung.alle.filter { $0.stufe == stufe }.map(\.fach))
@@ -148,10 +149,11 @@ public struct Lernreise: Equatable, Sendable {
                   let folge = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0]),
                   starten(folge.karten, wiederholung: false) else { return false }
             matheSeeds[stufe] = folge.danach
-        case .vertiefen(let fach):
+        case .vertiefen(let fach), .zusatzrunde(let fach):
             guard runde == nil, vertiefungsfächer.contains(fach),
                   pause(fach: fach, vertiefung: true) == nil else { return false }
-            let neu = ReiseVertiefung.alle.filter { $0.stufe == stufe && $0.fach == fach }
+            let quelle = aktion == .zusatzrunde(fach) ? ReiseVertiefung.aktuell : ReiseVertiefung.alle
+            let neu = quelle.filter { $0.stufe == stufe && $0.fach == fach }
             guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
         case .starten(let fach):
             guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil else { return false }

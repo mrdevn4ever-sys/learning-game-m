@@ -209,7 +209,9 @@ struct SchreibblattView: View {
     }
 
     private static func read(_ drawing: PKDrawing) -> Int? {
-        eingabe(drawing).flatMap { DigitReader().suggest($0) }
+        guard let daten = eingabe(drawing),
+              let text = SymbolReader().suggest(daten, expected: .digits) else { return nil }
+        return Int(text)
     }
 
     fileprivate static func eingabe(_ drawing: PKDrawing, punkte: Bool = false) -> StrokeInput? {

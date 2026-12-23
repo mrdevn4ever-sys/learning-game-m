@@ -461,7 +461,7 @@ struct LernreiseView: View {
     private func starten(_ fach: Reisefach?) {
         let extra = fach != nil && vertiefung
         if let runde = heft.pause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
-        else if let fach, extra { ändern(.vertiefen(fach)) }
+        else if let fach, extra { ändern(.zusatzrunde(fach)) }
         else if fach == .mathematik { ändern(.klassenmathe) }
         else if let fach { ändern(.starten(fach)) }
         else { ändern(.wiederholen) }

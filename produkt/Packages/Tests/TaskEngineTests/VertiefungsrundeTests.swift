@@ -63,3 +63,82 @@ struct VertiefungsrundeTests {
         #expect(heft.pause(fach: .musik) == nil)
     }
 }
+
+struct NeueVertiefungTests {
+    @Test func nurDieDreizehnPraezisiertenAufgabenWechselnDieKennung() throws {
+        let neu = ReiseVertiefung.aktuell
+        let alt = ReiseVertiefung.alle
+        #expect(neu.count == 108)
+        #expect(Set(neu.map(\.id)).count == 108)
+        #expect(Set(neu.map(\.frage)).count == 108)
+        var ersetzt = Set<Int>()
+        for (index, paar) in zip(alt, neu).enumerated() {
+            let (a, b) = paar
+            if a.id == b.id {
+                #expect(a == b)
+                continue
+            }
+            ersetzt.insert(index + 1)
+            #expect(b.id == String(a.id.dropLast()) + "2")
+            #expect(a.stufe == b.stufe && a.fach == b.fach)
+            #expect(a.frage != b.frage || a.antworten != b.antworten)
+            #expect(Set(b.antworten).count == 3)
+            #expect(b.richtig == a.richtig)
+            #expect(!b.tipp.lowercased().contains(b.antworten[b.richtig].lowercased()))
+        }
+        #expect(ersetzt == [2, 3, 4, 5, 21, 27, 30, 36, 52, 66, 80, 89, 100])
+        #expect(neu[79].frage.contains("Vierteldrehung"))
+        #expect(neu[20].frage.contains("weisses Papier"))
+        #expect(neu[65].frage.contains("Stoppuhr"))
+    }
+
+    @Test func alteZusatzpauseBleibtUndNeueRundeNutztPraeziseFrage() throws {
+        var heft = Lernreise()
+        heft.anwenden(.profil(.bern, 3))
+        heft.anwenden(.vertiefen(.informatik))
+        let alt = try #require(heft.runde)
+        #expect(alt.karten[1].id.hasSuffix("-v1"))
+        heft.anwenden(.beenden)
+        #expect(heft.anwenden(.zusatzrunde(.informatik)) == false)
+        heft.anwenden(.fortsetzen(alt.nummer))
+        #expect(heft.runde == alt)
+        for _ in 0..<3 {
+            heft.anwenden(.wählen(1))
+            heft.anwenden(.prüfen)
+            heft.anwenden(.weiter)
+        }
+        heft.anwenden(.beenden)
+        heft.anwenden(.zusatzrunde(.informatik))
+        let neu = try #require(heft.runde)
+        #expect(neu.karten[1].id.hasSuffix("-v2"))
+        #expect(neu.vertiefung)
+        #expect(heft.verlauf[1].karte == alt.karten[1])
+        heft.anwenden(.beenden)
+        #expect(heft.pause(fach: .informatik, vertiefung: true) == neu)
+        #expect(heft.anwenden(.vertiefen(.informatik)) == false)
+    }
+
+    @Test func alleNeuenRundenVerwendenDieAktuellenAntworten() throws {
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                var heft = Lernreise()
+                heft.anwenden(.profil(ort, stufe))
+                for fach in heft.vertiefungsfächer {
+                    heft.anwenden(.zusatzrunde(fach))
+                    let runde = try #require(heft.runde)
+                    #expect(runde.karten.count == 3)
+                    for karte in runde.karten {
+                        let vorlage = try #require(ReiseVertiefung.aktuell.first { $0.id == karte.id })
+                        #expect(vorlage.frage == karte.frage && vorlage.fach == fach && vorlage.stufe == stufe)
+                        #expect(vorlage.antworten[vorlage.richtig] == karte.antworten[karte.richtig])
+                        heft.anwenden(.wählen(karte.richtig))
+                        heft.anwenden(.prüfen)
+                        heft.anwenden(.weiter)
+                    }
+                    heft.anwenden(.beenden)
+                }
+                #expect(heft.verlauf.count == 18 && heft.merkliste.isEmpty)
+            }
+        }
+    }
+}
