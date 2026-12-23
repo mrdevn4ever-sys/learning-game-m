@@ -47,6 +47,7 @@ final class AVSpeechSynthesizer {
     enum Grenze { case immediate }
     var usesApplicationAudioSession = true
     var isSpeaking = false
+    var offen: (@Sendable (AVAudioBuffer) -> Void)?
     var stopps = 0
     var texte: [String] = []
     var stimmen: [AVSpeechSynthesisVoice] = []
@@ -55,14 +56,17 @@ final class AVSpeechSynthesizer {
         stimmen.append(satz.voice!)
         texte.append(satz.string)
         isSpeaking = true
-        if satz.string == "warten" { return }
+        if satz.string == "warten" { offen = callback; return }
+        liefern(callback, text: satz.string)
+    }
+    func liefern(_ callback: @Sendable (AVAudioBuffer) -> Void, text: String) {
         var daten: [Float] = [-1, 0, 1, 0.25]
         daten.withUnsafeMutableBufferPointer { werte in
             var start = werte.baseAddress!
             withUnsafePointer(to: &start) { pointer in
                 callback(AVAudioPCMBuffer(pointer))
-                if satz.string == "Formatwechsel" { callback(AVAudioPCMBuffer(pointer, rate: 48000)) }
-                if satz.string == "defekt" { callback(AVAudioBuffer()) }
+                if text == "Formatwechsel" { callback(AVAudioPCMBuffer(pointer, rate: 48000)) }
+                if text == "defekt" { callback(AVAudioBuffer()) }
             }
         }
         callback(AVAudioPCMBuffer(nil))
@@ -134,12 +138,62 @@ extension Lesestimme {
         precondition(alt && player == nil && sprecher == nil)
     }
 }
+extension Lesestimme {
+    func wartet() -> Bool { sprecher?.offen != nil }
+    func fortsetzen() {
+        guard let s = sprecher, let callback = s.offen else { fatalError() }
+        s.offen = nil
+        s.liefern(callback, text: "warten")
+    }
+    func starts() -> Int { player?.starts ?? 0 }
+}
+
+extension Vorleseauftrag {
+    func doppeltipp() async {
+        let fehler: @MainActor @Sendable () -> Void = { fatalError("Falsche Fehlermeldung") }
+        sprich("warten", stimmenID: "de-CH", fehlt: fehler)
+        while !(await dienst.wartet()) { await Task.yield() }
+        let original = auftrag
+        sprich("warten", stimmenID: "de-CH", fehlt: fehler)
+        precondition(original == auftrag && original?.isCancelled == false)
+        await dienst.fortsetzen()
+        await original?.value
+        let ersteZahl = await dienst.starts()
+        precondition(ersteZahl == 1 && auftrag == nil && inArbeit.isEmpty)
+        sprich("warten", stimmenID: "de-CH", fehlt: fehler)
+        await auftrag?.value
+        let wiederholt = await dienst.starts()
+        precondition(wiederholt == 2)
+        sprich("warten", stimmenID: "de-DE", fehlt: fehler)
+        while !(await dienst.wartet()) { await Task.yield() }
+        let pausiert = auftrag
+        stoppe()
+        await auftrag?.value
+        await pausiert?.value
+        let nachPause = await dienst.starts()
+        precondition(nachPause == 0 && inArbeit.isEmpty)
+        sprich("warten", stimmenID: "de-CH", fehlt: fehler)
+        while !(await dienst.wartet()) { await Task.yield() }
+        let verworfen = auftrag
+        sprich("Andere Frage", stimmenID: "de-CH", fehlt: fehler)
+        await auftrag?.value
+        await verworfen?.value
+        let neueFrage = await dienst.starts()
+        precondition(neueFrage == 1 && inArbeit.isEmpty)
+        stoppe()
+        await auftrag?.value
+    }
+}
+
 @main struct Probe {
     static func main() async {
         let dienst = Lesestimme()
         await dienst.pruefen()
+        let vortrag = Vorleseauftrag()
+        await vortrag.doppeltipp()
+        withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
-        print("Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
+        print("Doppeltipp, verzögerte Synthese, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
 '''
@@ -151,4 +205,4 @@ if __name__ == "__main__":
         subprocess.run(["swiftc", "-swift-version", "6", "-parse-as-library",
                         "-strict-concurrency=complete", "-warnings-as-errors",
                         datei, "-o", tool], check=True)
-        subprocess.run([tool], check=True)
+        subprocess.run([tool], check=True, timeout=15)

@@ -22,8 +22,7 @@ private struct Leserunde: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Fokus?
     @State private var heft = Leseprobe()
-    @State private var sprecher = Lesestimme()
-    @State private var tonAuftrag: Task<Void, Never>?
+    @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
     @State private var stimmenGeprüft = false
 
@@ -323,24 +322,13 @@ private struct Leserunde: View {
 
     private func sprich(_ text: String) {
         guard phase == .active, let stimmenID else { return }
-        tonAuftrag?.cancel()
-        let ausgabe = sprecher
-        let meldeFehlendeStimme: @MainActor @Sendable () -> Void = {
-            guard !Task.isCancelled, self.stimmenID == stimmenID else { return }
-            self.stimmenID = nil
-        }
-        tonAuftrag = Task.detached(priority: .utility) {
-            let verfügbar = await ausgabe.sprich(text, stimmenID: stimmenID)
-            if !verfügbar { await meldeFehlendeStimme() }
+        vortrag.sprich(text, stimmenID: stimmenID) {
+            if self.stimmenID == stimmenID { self.stimmenID = nil }
         }
     }
 
     private func stoppeTon() {
-        tonAuftrag?.cancel()
-        let ausgabe = sprecher
-        tonAuftrag = Task.detached(priority: .utility) {
-            await ausgabe.stoppe()
-        }
+        vortrag.stoppe()
     }
 }
 
@@ -476,5 +464,40 @@ actor Lesestimme {
         abbrechen()
         player = nil
         schlüssel = []
+    }
+}
+
+/// Eine Instanz pro Seite. Während die Stimme noch arbeitet, lässt ein
+/// zweites Tippen auf denselben Text die laufende Synthese ungestört.
+/// Nach dem Start der Wiedergabe ist Wiederholen sofort wieder möglich.
+@MainActor
+final class Vorleseauftrag {
+    private let dienst = Lesestimme()
+    private var auftrag: Task<Void, Never>?
+    private var inArbeit: [String] = []
+
+    func sprich(_ text: String, stimmenID: String, fehlt: @escaping @MainActor @Sendable () -> Void) {
+        let schlüssel = [text, stimmenID]
+        guard inArbeit != schlüssel else { return }
+        auftrag?.cancel()
+        inArbeit = schlüssel
+        let fertig: @MainActor @Sendable (Bool) -> Void = { [weak self] verfügbar in
+            guard !Task.isCancelled, let self else { return }
+            self.inArbeit = []
+            self.auftrag = nil
+            if !verfügbar { fehlt() }
+        }
+        auftrag = Task.detached(priority: .utility) { [dienst] in
+            let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)
+            await fertig(verfügbar)
+        }
+    }
+
+    func stoppe() {
+        auftrag?.cancel()
+        inArbeit = []
+        auftrag = Task.detached(priority: .utility) { [dienst] in
+            await dienst.stoppe()
+        }
     }
 }

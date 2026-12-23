@@ -51,10 +51,9 @@ struct LernreiseView: View {
     @State private var exportieren = false
     @State private var sichtbar = false
     @State private var abfrage: LAContext?
-    @State private var stimme = Lesestimme()
+    @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
     @State private var geprüft = false
-    @State private var ton: Task<Void, Never>?
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var schrift
     @AccessibilityFocusState private var fokus: Fokus?
@@ -569,21 +568,13 @@ struct LernreiseView: View {
 
     private func vorlesen(_ text: String) {
         guard phase == .active, let stimmenID else { return }
-        ton?.cancel()
-        let dienst = stimme
-        let fehlt: @MainActor @Sendable () -> Void = {
-            guard !Task.isCancelled, self.stimmenID == stimmenID else { return }
-            self.stimmenID = nil
-        }
-        ton = Task.detached(priority: .utility) {
-            if !(await dienst.sprich(text, stimmenID: stimmenID)) { await fehlt() }
+        vortrag.sprich(text, stimmenID: stimmenID) {
+            if self.stimmenID == stimmenID { self.stimmenID = nil }
         }
     }
 
     private func stoppen() {
-        ton?.cancel()
-        let dienst = stimme
-        ton = Task.detached(priority: .utility) { await dienst.stoppe() }
+        vortrag.stoppe()
     }
 }
 
