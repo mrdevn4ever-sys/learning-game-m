@@ -344,44 +344,137 @@ private struct Leserunde: View {
     }
 }
 
-/// Der Systemdienst für Sprache kann beim ersten Zugriff synchron warten.
-/// Der Actor behält alle AVFoundation-Objekte und führt Start und Stopp
-/// seriell aus. Ein überholter Auftrag darf keinen neueren Ton unterbrechen.
+/// Die Systemstimme liefert zuerst PCM. Nur die fertige, kurze Tonspur
+/// gelangt in den Player. Wiederholen braucht keine zweite Synthese.
+/// Keine Sprachdatei wird geschrieben. Beim Verlassen wird die Spur verworfen.
 actor Lesestimme {
     private var sprecher: AVSpeechSynthesizer?
-    private var letzteStimme: AVSpeechSynthesisVoice?
+    private var player: AVAudioPlayer?
+    private var schlüssel: [String] = []
+    private enum Ereignis: Sendable { case daten(Abschnitt), fertig }
+    private var lauf: AsyncStream<Ereignis>.Continuation?
+    private var nummer = 0
 
-    private func stimme(für id: String) -> AVSpeechSynthesisVoice? {
-        if let letzteStimme, letzteStimme.identifier == id { return letzteStimme }
-        letzteStimme = AVSpeechSynthesisVoice(identifier: id)
-        return letzteStimme
+    private struct Abschnitt: Sendable {
+        let rate: UInt32
+        let daten: Data
+
+        // AVFoundation besitzt den Puffer nur bis zur Rückkehr des Callbacks.
+        // Nur kopierte, einkanalige Samples verlassen diesen Aufruf.
+        init?(_ buffer: AVAudioPCMBuffer) {
+            let hz = buffer.format.sampleRate
+            let count = Int(buffer.frameLength)
+            guard buffer.format.channelCount == 1, (8_000...96_000).contains(hz),
+                  hz.rounded() == hz, (1...192_000).contains(count) else { return nil }
+            rate = UInt32(hz)
+            if let start = buffer.int16ChannelData?.pointee {
+                daten = Data(bytes: start, count: count * 2)
+            } else if let start = buffer.floatChannelData?.pointee {
+                var werte = [Int16]()
+                werte.reserveCapacity(count)
+                for i in 0..<count {
+                    guard start[i].isFinite else { return nil }
+                    werte.append(Int16(max(-1, min(1, start[i])) * 32767).littleEndian)
+                }
+                daten = werte.withUnsafeBytes { Data($0) }
+            } else { return nil }
+        }
     }
 
-    private func ausgabe() -> AVSpeechSynthesizer {
-        if let sprecher { return sprecher }
-        let neu = AVSpeechSynthesizer()
-        // Die App hat weder eigene Aufnahmen noch eine gemeinsame Tonspur.
-        // Das System koordiniert die Sprachsitzung und Unterbrechungen.
-        neu.usesApplicationAudioSession = false
-        sprecher = neu
-        return neu
+    private func wav(_ bytes: Data, rate: UInt32) -> Data {
+        var spur = Data()
+        func wort<T: FixedWidthInteger>(_ zahl: T) {
+            withUnsafeBytes(of: zahl.littleEndian) { spur.append(contentsOf: $0) }
+        }
+        spur.append(contentsOf: "RIFF".utf8)
+        wort(UInt32(bytes.count + 36))
+        spur.append(contentsOf: "WAVEfmt ".utf8)
+        wort(UInt32(16))
+        wort(UInt16(1))
+        wort(UInt16(1))
+        wort(rate)
+        wort(rate * 2)
+        wort(UInt16(2))
+        wort(UInt16(16))
+        spur.append(contentsOf: "data".utf8)
+        wort(UInt32(bytes.count))
+        spur.append(bytes)
+        return spur
     }
 
-    func sprich(_ text: String, stimmenID: String) -> Bool {
+    func sprich(_ text: String, stimmenID: String) async -> Bool {
         guard !Task.isCancelled else { return true }
-        stoppe()
-        guard let stimme = stimme(für: stimmenID) else { return false }
-        guard !Task.isCancelled else { return true }
-        let dienst = ausgabe()
+        abbrechen()
+        let id = nummer
+        if let player, schlüssel == [text, stimmenID] {
+            player.currentTime = 0
+            return player.play()
+        }
+        player = nil
+        schlüssel = []
+        guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
         let satz = AVSpeechUtterance(string: text)
         satz.voice = stimme
         satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
-        if !Task.isCancelled { dienst.speak(satz) }
-        return true
+        let dienst = AVSpeechSynthesizer()
+        dienst.usesApplicationAudioSession = false
+        sprecher = dienst
+        let (stream, ende) = AsyncStream<Ereignis>.makeStream(bufferingPolicy: .bufferingOldest(128))
+        lauf = ende
+        defer {
+            ende.finish()
+            if nummer == id {
+                lauf = nil
+                if dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
+                sprecher = nil
+            }
+        }
+        let frist = Task.detached {
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { ende.finish() }
+        }
+        defer { frist.cancel() }
+        // Ein leerer Endpuffer ist der einzige erfolgreiche Abschluss.
+        dienst.write(satz) { @Sendable buffer in
+            guard let pcm = buffer as? AVAudioPCMBuffer else { ende.finish(); return }
+            if pcm.frameLength == 0 {
+                ende.yield(.fertig)
+                ende.finish()
+            } else if let block = Abschnitt(pcm) {
+                if case .dropped = ende.yield(.daten(block)) { ende.finish() }
+            } else { ende.finish() }
+        }
+        var rate: UInt32?
+        var daten = Data()
+        var fertig = false
+        for await ereignis in stream {
+            guard case .daten(let block) = ereignis else { fertig = true; break }
+            guard nummer == id, !Task.isCancelled else { return true }
+            guard rate == nil || rate == block.rate,
+                  daten.count + block.daten.count <= Int(block.rate) * 120 else { return false }
+            rate = block.rate
+            daten.append(block.daten)
+        }
+        guard nummer == id, !Task.isCancelled else { return true }
+        guard fertig, let rate, let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
+        player = neu
+        schlüssel = [text, stimmenID]
+        return neu.play()
+    }
+
+    private func abbrechen() {
+        nummer &+= 1
+        lauf?.finish()
+        lauf = nil
+        if let sprecher, sprecher.isSpeaking { sprecher.stopSpeaking(at: .immediate) }
+        sprecher = nil
+        player?.stop()
     }
 
     func stoppe() {
-        guard !Task.isCancelled, let sprecher, sprecher.isSpeaking else { return }
-        sprecher.stopSpeaking(at: .immediate)
+        guard !Task.isCancelled else { return }
+        abbrechen()
+        player = nil
+        schlüssel = []
     }
 }

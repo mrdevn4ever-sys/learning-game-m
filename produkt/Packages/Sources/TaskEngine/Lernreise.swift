@@ -28,6 +28,10 @@ public struct Lernreise: Equatable, Sendable {
         public var karte: Reisekarte? { karten.indices.contains(index) ? karten[index] : nil }
         public var abgabe: Antwort? { antworten.indices.contains(index) ? antworten[index] : nil }
         public var fertig: Bool { index == karten.count }
+        public var vertiefung: Bool {
+            guard !wiederholung, let erste = karten.first else { return false }
+            return Lernreise.zusatzIDs.contains(erste.id)
+        }
     }
 
     public enum Aktion: Codable, Equatable, Sendable {
@@ -35,6 +39,7 @@ public struct Lernreise: Equatable, Sendable {
         case starten(Reisefach)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
+        case vertiefen(Reisefach)
         case wiederholen
         case wählen(Int)
         case tipp
@@ -64,9 +69,16 @@ public struct Lernreise: Equatable, Sendable {
 
     public var fächer: [Reisefach] { kanton.fächer(stufe: stufe) }
 
-    public func pause(fach: Reisefach?) -> Runde? {
+    private static let zusatzIDs = Set(ReiseVertiefung.alle.map(\.id))
+
+    public var vertiefungsfächer: [Reisefach] {
+        let verfügbar = Set(ReiseVertiefung.alle.filter { $0.stufe == stufe }.map(\.fach))
+        return fächer.filter { verfügbar.contains($0) }
+    }
+
+    public func pause(fach: Reisefach?, vertiefung: Bool = false) -> Runde? {
         pausen.first { r in
-            r.kanton == kanton && r.stufe == stufe &&
+            r.kanton == kanton && r.stufe == stufe && r.vertiefung == vertiefung &&
             (fach == nil ? r.wiederholung : !r.wiederholung && r.karten.first?.fach == fach)
         }
     }
@@ -136,6 +148,11 @@ public struct Lernreise: Equatable, Sendable {
                   let folge = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0]),
                   starten(folge.karten, wiederholung: false) else { return false }
             matheSeeds[stufe] = folge.danach
+        case .vertiefen(let fach):
+            guard runde == nil, vertiefungsfächer.contains(fach),
+                  pause(fach: fach, vertiefung: true) == nil else { return false }
+            let neu = ReiseVertiefung.alle.filter { $0.stufe == stufe && $0.fach == fach }
+            guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
         case .starten(let fach):
             guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil else { return false }
             let neu = karten(fach: fach)

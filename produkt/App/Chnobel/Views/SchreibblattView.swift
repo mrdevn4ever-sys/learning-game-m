@@ -2,6 +2,7 @@ import InputKit
 import PencilKit
 import RecognitionKit
 import SwiftUI
+import TaskEngine
 
 /// Eine oder zwei freie Ziffern ohne Aufgabenbezug. Weder Zeichnung noch Lesart verlassen diese Seite.
 @MainActor
@@ -13,6 +14,8 @@ struct SchreibblattView: View {
     }
 
     @State private var sheet = DigitSheet()
+    @State private var rechnen = false
+    @Environment(\.handschriftAktiv) private var handschrift
     @State private var pages = [Ink(), Ink()]
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -39,6 +42,12 @@ struct SchreibblattView: View {
                         .font(.title2.bold())
                         .accessibilityIdentifier("blatt-bestaetigt")
                 }
+                Button {
+                    rechnen = true
+                } label: {
+                    Label("Zahlen und Rechenzeichen", systemImage: "plus.forwardslash.minus").frame(minHeight: 44)
+                }.buttonStyle(.bordered).accessibilityIdentifier("blatt-rechnen")
+                .sheet(isPresented: $rechnen) { Rechenblatt() }
                 Text("Hier wird nichts bewertet. Wenn du das Blatt verlässt, verschwinden deine Zeichnungen.")
                     .foregroundStyle(.secondary)
             }
@@ -73,13 +82,17 @@ struct SchreibblattView: View {
             }
             Button {
                 guard let original = pages[sheet.active].drawing else { return }
+                guard handschrift else { return }
                 let reading = Self.read(original)
                 sheet.preview(reading)
             } label: {
                 Label("Ziffer lesen", systemImage: "eye").frame(minHeight: 44)
             }
-            .disabled(!pages[sheet.active].hatTinte)
+            .disabled(!handschrift || !pages[sheet.active].hatTinte)
             .accessibilityIdentifier("blatt-lesen")
+            if !handschrift {
+                Text("Das Lesen der Handschrift ist ausgeschaltet. Du kannst zeichnen und mit den Tasten wählen.")
+            }
             Button("Feld leeren") {
                 let index = sheet.active
                 pages[index] = Ink()
@@ -196,20 +209,24 @@ struct SchreibblattView: View {
     }
 
     private static func read(_ drawing: PKDrawing) -> Int? {
+        eingabe(drawing).flatMap { DigitReader().suggest($0) }
+    }
+
+    fileprivate static func eingabe(_ drawing: PKDrawing, punkte: Bool = false) -> StrokeInput? {
         let strokes = drawing.strokes
         guard (1...3).contains(strokes.count) else { return nil }
         var remaining = 2048
         var samples: [[StrokePoint]] = []
         for stroke in strokes {
             let path = stroke.path
-            guard path.count >= 2, path.count <= remaining else { return nil }
+            guard path.count >= (punkte ? 1 : 2), path.count <= remaining else { return nil }
             remaining -= path.count
             samples.append(path.map { point in
                 let p = point.location.applying(stroke.transform)
                 return StrokePoint(x: Double(p.x), y: Double(p.y), elapsed: point.timeOffset)
             })
         }
-        return DigitReader().suggest(StrokeInput(strokes: samples))
+        return StrokeInput(strokes: samples)
     }
 }
 
@@ -245,5 +262,201 @@ private struct Ziffernfeld: UIViewRepresentable {
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
             changed(canvasView.drawing)
         }
+    }
+}
+
+/// Die Striche bleiben in dieser Ansicht. Nur die ausdrücklich gewählte
+/// Position kann an die Lernkarte zurückgehen, nie eine erkannte Lösung.
+@MainActor
+struct Rechenblatt: View {
+    var frage: String? = nil
+    var frageGesprochen: String? = nil
+    var auswahl: [String] = []
+    var übernehmen: ((Int) -> Void)? = nil
+
+    private struct Feld {
+        let id = UUID()
+        var original: PKDrawing?
+    }
+
+    @State private var blatt = SymbolSheet()
+    @State private var felder = (0..<SymbolSheet.maximumFields).map { _ in Feld() }
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.handschriftAktiv) private var handschrift
+    @Environment(\.dynamicTypeSize) private var grösse
+    @Environment(\.horizontalSizeClass) private var breite
+
+    private var layout: AnyLayout {
+        breite == .compact || grösse.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 18))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 15) {
+                    if let frage {
+                        Text(frage).font(.title3.bold()).accessibilityLabel(Text(frageGesprochen ?? frage))
+                    }
+                    Text("Schreibe ein Zeichen pro Feld oder tippe es an. Du kannst jedes Feld nochmals öffnen.")
+                    feldauswahl
+                    if let text = blatt.confirmedText {
+                        Text(text).font(.title.bold().monospacedDigit())
+                            .accessibilityLabel(text.map { wort(String($0)) }.joined(separator: ", "))
+                            .accessibilityIdentifier("zeichen-folge")
+                        if let übernehmen {
+                            if let index = Rechenwahl.index(für: text, unter: auswahl) {
+                                Button("«" + auswahl[index] + "» auswählen") {
+                                    übernehmen(index)
+                                    schliessen()
+                                }
+                                .buttonStyle(.borderedProminent).controlSize(.large)
+                                .accessibilityIdentifier("zeichen-uebernehmen")
+                                Text("Auf der Karte kannst du deine Auswahl ändern und prüfen.")
+                            } else {
+                                Text("Du kannst weiterzeichnen oder auf der Karte selbst eine Antwort wählen.")
+                            }
+                        }
+                    }
+                    layout {
+                        zeichnung
+                        tasten
+                    }
+                    Button("Letztes Feld entfernen") {
+                        felder[blatt.fields.count - 1] = Feld()
+                        blatt.removeLast()
+                    }.disabled(blatt.fields.count == 1).frame(minHeight: 44)
+                    Text("Beim Schliessen verschwinden deine Zeichnungen. Das Blatt bewertet keine Rechnungen.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .fontDesign(.rounded).padding(18)
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Rechenblatt")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("zeichen-schliessen")
+                }
+            }
+        }
+        .presentationDetents([.large])
+    }
+
+    private var feldauswahl: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: grösse.isAccessibilitySize ? 90 : 52))],
+                  alignment: .leading, spacing: 8) {
+            ForEach(blatt.fields.indices, id: \.self) { i in
+                let feld = blatt.fields[i]
+                Button { blatt.select(i) } label: {
+                    VStack(spacing: 3) {
+                        Text(feld.choice ?? "·").font(.title2.bold())
+                        Image(systemName: feld.confirmed ? "checkmark.circle.fill" : "pencil")
+                    }.frame(maxWidth: .infinity, minHeight: 56)
+                }
+                .buttonStyle(.bordered).tint(i == blatt.active ? Color.indigo : Color.secondary)
+                .overlay {
+                    if i == blatt.active {
+                        RoundedRectangle(cornerRadius: 10).strokeBorder(Color.indigo, lineWidth: 3)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .accessibilityLabel("Feld \(i + 1), " + (feld.choice.map(wort) ?? "leer"))
+                .accessibilityValue(feld.confirmed ? "Bestätigt" : "Offen")
+                .accessibilityAddTraits(i == blatt.active ? .isSelected : [])
+                .accessibilityIdentifier("zeichen-feld-\(i)")
+            }
+            if blatt.fields.count < SymbolSheet.maximumFields {
+                Button { blatt.add() } label: {
+                    Image(systemName: "plus.square.dashed").font(.title2).frame(minWidth: 44, minHeight: 56)
+                }
+                .disabled(blatt.confirmedText == nil)
+                .accessibilityLabel("Nächstes Feld").accessibilityIdentifier("zeichen-weiter")
+            }
+        }
+    }
+
+    private var zeichnung: some View {
+        let i = blatt.active
+        let id = felder[i].id
+        return VStack(spacing: 10) {
+            Text("Feld \(i + 1) von \(blatt.fields.count)").font(.headline)
+            Ziffernfeld(original: felder[i].original) { wert in
+                guard i == blatt.active, id == felder[i].id,
+                      wert != felder[i].original else { return }
+                felder[i].original = wert
+                blatt.drawingChanged(at: i)
+            }
+            .id(id).frame(maxWidth: .infinity).frame(height: 200)
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Color.indigo, lineWidth: 2).allowsHitTesting(false) }
+            .accessibilityLabel("Schreibfeld \(i + 1)").accessibilityIdentifier("zeichen-stift")
+            if handschrift {
+                Button("Zeichen lesen") {
+                    guard handschrift, i == blatt.active, id == felder[i].id, let bild = felder[i].original else { return }
+                    let daten = SchreibblattView.eingabe(bild, punkte: true)
+                    blatt.preview(daten.flatMap { SymbolReader().suggest($0, expected: .digitsAndOperators) })
+                }
+                .disabled(felder[i].original?.bounds.isEmpty != false)
+                .frame(minHeight: 44).accessibilityIdentifier("zeichen-lesen")
+            } else {
+                Text("Das Lesen der Handschrift ist ausgeschaltet. Du kannst die Tasten benutzen.")
+            }
+            Button("Feld leeren") {
+                guard i == blatt.active, id == felder[i].id else { return }
+                felder[i] = Feld()
+                blatt.drawingChanged(at: i)
+            }.frame(minHeight: 44).accessibilityIdentifier("zeichen-leeren")
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func wort(_ zeichen: String) -> String {
+        switch zeichen {
+        case "+": "plus"
+        case "−": "minus"
+        case "×": "mal"
+        case "÷": "geteilt durch"
+        case "=": "gleich"
+        default: zeichen
+        }
+    }
+
+    private func taste(_ zeichen: String) -> KeyEquivalent {
+        let kürzel = ["−": "-", "×": "*", "÷": "/"]
+        return KeyEquivalent(Character(kürzel[zeichen] ?? zeichen))
+    }
+
+    private var tasten: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if blatt.current.previewed && !blatt.current.confirmed {
+                Text(blatt.current.choice.map { "Ich lese vielleicht " + wort($0) + ". Stimmt das?" }
+                     ?? "Was meinst du? Wähle ein Zeichen.")
+            } else {
+                Text(blatt.current.choice.map { "Gewählt · " + wort($0) } ?? "Wähle ein Zeichen").font(.headline)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: grösse.isAccessibilitySize ? 82 : 48))], spacing: 8) {
+                ForEach(SymbolSheet.symbols, id: \.self) { zeichen in
+                    Button { blatt.choose(zeichen) } label: {
+                        Text(zeichen).font(.title2.bold()).frame(maxWidth: .infinity, minHeight: 48)
+                            .background(.background, in: RoundedRectangle(cornerRadius: 12))
+                            .overlay {
+                                if blatt.current.choice == zeichen {
+                                    RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 3)
+                                }
+                            }
+                    }
+                    .buttonStyle(.plain).accessibilityLabel(wort(zeichen))
+                    .accessibilityAddTraits(blatt.current.choice == zeichen ? .isSelected : [])
+                    .accessibilityIdentifier("zeichen-taste-" + zeichen)
+                    .keyboardShortcut(taste(zeichen), modifiers: [])
+                }
+            }
+            Button("Das meine ich") { blatt.confirm() }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .disabled(blatt.current.choice == nil || blatt.current.confirmed)
+                .keyboardShortcut(.defaultAction).accessibilityIdentifier("zeichen-bestaetigen")
+        }.frame(maxWidth: .infinity)
     }
 }

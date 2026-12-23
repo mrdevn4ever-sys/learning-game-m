@@ -27,6 +27,22 @@ final class AVSpeechUtterance {
     let string: String
     init(string: String) { self.string = string }
 }
+class AVAudioBuffer {}
+final class AVAudioPCMBuffer: AVAudioBuffer {
+    struct Format {
+        let channelCount = 1
+        let sampleRate: Double
+    }
+    let format: Format
+    let frameLength: UInt32
+    let floatChannelData: UnsafePointer<UnsafeMutablePointer<Float>>?
+    var int16ChannelData: UnsafePointer<UnsafeMutablePointer<Int16>>? { nil }
+    init(_ ptr: UnsafePointer<UnsafeMutablePointer<Float>>?, rate: Double = 22050) {
+        format = Format(sampleRate: rate)
+        frameLength = ptr == nil ? 0 : 4
+        floatChannelData = ptr
+    }
+}
 final class AVSpeechSynthesizer {
     enum Grenze { case immediate }
     var usesApplicationAudioSession = true
@@ -34,11 +50,23 @@ final class AVSpeechSynthesizer {
     var stopps = 0
     var texte: [String] = []
     var stimmen: [AVSpeechSynthesisVoice] = []
-    func speak(_ satz: AVSpeechUtterance) {
+    func write(_ satz: AVSpeechUtterance, toBufferCallback callback: @escaping @Sendable (AVAudioBuffer) -> Void) {
         precondition(!isSpeaking && !usesApplicationAudioSession)
         stimmen.append(satz.voice!)
         texte.append(satz.string)
         isSpeaking = true
+        if satz.string == "warten" { return }
+        var daten: [Float] = [-1, 0, 1, 0.25]
+        daten.withUnsafeMutableBufferPointer { werte in
+            var start = werte.baseAddress!
+            withUnsafePointer(to: &start) { pointer in
+                callback(AVAudioPCMBuffer(pointer))
+                if satz.string == "Formatwechsel" { callback(AVAudioPCMBuffer(pointer, rate: 48000)) }
+                if satz.string == "defekt" { callback(AVAudioBuffer()) }
+            }
+        }
+        callback(AVAudioPCMBuffer(nil))
+        isSpeaking = false
     }
     @discardableResult func stopSpeaking(at: Grenze) -> Bool {
         precondition(isSpeaking)
@@ -47,30 +75,63 @@ final class AVSpeechSynthesizer {
         return true
     }
 }
+final class AVAudioPlayer {
+    let daten: Data
+    var currentTime: Double = 0
+    var läuft = false
+    var stopps = 0
+    var starts = 0
+    init(data: Data) throws { daten = data }
+    func play() -> Bool {
+        precondition(!läuft && currentTime == 0)
+        läuft = true
+        starts += 1
+        return true
+    }
+    func stop() {
+        if läuft { stopps += 1 }
+        läuft = false
+    }
+}
 '''
 test='''
 extension Lesestimme {
-    func pruefen() {
-        precondition(!sprich("nichts", stimmenID: ""))
-        precondition(sprecher == nil)
-        precondition(sprich("Tipp", stimmenID: "de-CH"))
-        guard let a = sprecher else { fatalError() }
-        precondition(a.stopps == 0 && a.isSpeaking)
-        precondition(sprich("Tipp", stimmenID: "de-CH"))
-        precondition(sprecher === a && a.stopps == 1 && a.stimmen[0] === a.stimmen[1])
-        a.isSpeaking = false
-        precondition(sprich("Frage", stimmenID: "de-DE"))
-        precondition(a.stopps == 1 && a.stimmen[2].identifier == "de-DE")
+    func pruefen() async {
+        let leer = await sprich("nichts", stimmenID: "")
+        precondition(!leer && sprecher == nil && player == nil)
+        let erster = await sprich("Tipp", stimmenID: "de-CH")
+        guard let a = player else { fatalError() }
+        precondition(erster && a.stopps == 0 && a.läuft && a.starts == 1)
+        precondition(a.daten.count == 52 && a.daten.prefix(4) == Data("RIFF".utf8))
+        precondition(a.daten.suffix(8) == Data([1,128,0,0,255,127,255,31]))
+        a.currentTime = 0.5
+        let zweiter = await sprich("Tipp", stimmenID: "de-CH")
+        precondition(zweiter && player === a && a.stopps == 1 && a.starts == 2)
+        a.läuft = false
+        let dritter = await sprich("Frage", stimmenID: "de-DE")
+        guard let b = player else { fatalError() }
+        precondition(dritter && b !== a && a.stopps == 1 && schlüssel == ["Frage","de-DE"])
         stoppe()
         stoppe()
-        precondition(!a.isSpeaking && a.stopps == 2 && a.texte == ["Tipp", "Tipp", "Frage"])
-        precondition(!sprich("ignorieren", stimmenID: ""))
-        precondition(a.texte.count == 3 && letzteStimme == nil)
+        precondition(!b.läuft && b.stopps == 1 && player == nil && schlüssel.isEmpty)
+        for text in ["Formatwechsel", "defekt"] {
+            let ok = await sprich(text, stimmenID: "de-CH")
+            precondition(!ok && player == nil)
+        }
+        let laufend = Task { await sprich("warten", stimmenID: "de-CH") }
+        while sprecher == nil { await Task.yield() }
+        guard let alt = sprecher else { fatalError() }
+        let neu = await sprich("Tipp", stimmenID: "de-CH")
+        let erledigt = await laufend.value
+        precondition(neu && erledigt && alt.stopps == 1 && alt.texte == ["warten"])
+        precondition(alt.stimmen.first?.identifier == "de-CH" && player?.läuft == true)
+        let fehlt = await sprich("ignorieren", stimmenID: "")
+        precondition(!fehlt && player == nil && schlüssel.isEmpty && sprecher == nil)
     }
-    func abgebrochen() {
+    func abgebrochen() async {
         withUnsafeCurrentTask { $0?.cancel() }
-        precondition(sprich("alt", stimmenID: "de-CH"))
-        precondition(sprecher?.texte.count == 3)
+        let alt = await sprich("alt", stimmenID: "de-CH")
+        precondition(alt && player == nil && sprecher == nil)
     }
 }
 @main struct Probe {
@@ -78,11 +139,10 @@ extension Lesestimme {
         let dienst = Lesestimme()
         await dienst.pruefen()
         await Task.detached { await dienst.abgebrochen() }.value
-        print("Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme und getrennte Sitzung bestanden")
+        print("Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
 '''
-
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="sprachausgabe-") as d:
         datei = Path(d) / "Stimme.swift"

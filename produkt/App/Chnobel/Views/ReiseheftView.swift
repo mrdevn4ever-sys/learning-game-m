@@ -1,4 +1,10 @@
 import SwiftUI
+import LocalAuthentication
+import TaskEngine
+
+extension EnvironmentValues {
+    @Entry var handschriftAktiv: Bool = true
+}
 
 enum Reiseprofil: String, CaseIterable, Codable {
     case fuchs = "original", hase = "hase", vogel = "vogel"
@@ -83,6 +89,16 @@ private struct Lesezeichen: Codable {
     // Frühere Lesezeichen enthalten nur Profil und Seite.
     private var wege: [Reiseprofil: Reiseweg]?
 
+    private var vorgaben: [Reiseprofil: Reisezeit]?
+
+    var zeit: Reisezeit {
+        get { vorgaben?[profil] ?? Reisezeit() }
+        set {
+            if vorgaben == nil { vorgaben = [:] }
+            vorgaben?[profil] = newValue
+        }
+    }
+
     var weg: Reiseweg? {
         get { wege?[profil] }
         set {
@@ -103,8 +119,8 @@ private struct Lesezeichen: Codable {
 
     @MainActor static func load() throws -> Self {
         let url = try file()
-        guard FileManager.default.fileExists(atPath: url.path) else { return Self() }
-        return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        do { return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url)) }
+        catch CocoaError.fileReadNoSuchFile { return Self() }
     }
 
     @MainActor func save() throws {
@@ -118,7 +134,14 @@ struct ReiseheftView: View {
     @State private var path: [Station] = []
     @State private var profiles = false
     @State private var loaded = false
-    @State private var profileChosen = false
+    @Environment(\.scenePhase) private var phase
+    @State private var anfrage: LAContext?
+    @State private var eltern = false
+    @State private var entwurf = Reisezeit()
+    @State private var abschnitt: Reisezeit.Abschnitt?
+    @State private var beginn: ContinuousClock.Instant?
+    private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
+    private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern }
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -135,32 +158,20 @@ struct ReiseheftView: View {
                     if let warning {
                         Label(warning, systemImage: "exclamationmark.circle")
                     }
-                    panorama.disabled(!profileChosen)
-                    Button { open(.lernreise) } label: {
-                        HStack(spacing: 16) {
-                            Image(systemName: Station.lernreise.symbol).font(.largeTitle)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Lernreise").font(.title2.bold())
-                                Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").accessibilityHidden(true)
-                        }
-                        .multilineTextAlignment(.leading)
-                        .padding(20)
-                        .background(Station.lernreise.color, in: RoundedRectangle(cornerRadius: 22))
+                    if !loaded {
+                        Button("Erneut laden", action: laden).buttonStyle(.bordered)
+                    } else if erschöpft {
+                        ContentUnavailableView("Für heute ist Pause", systemImage: "moon.stars.fill",
+                            description: Text("Deine Seite wartet morgen auf dich."))
+                            .accessibilityIdentifier("reisezeit-pause")
+                    } else {
+                        angebote
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("station-lernreise")
-                    .disabled(!profileChosen)
-                    Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
-                              alignment: .leading, spacing: 18) {
-                        ForEach(Station.allCases.filter { $0 != .lernreise }, id: \.self) { station in
-                            page(station)
-                        }
-                    }.disabled(!profileChosen)
+                    Button(action: entsperren) {
+                        Label("Für Erwachsene", systemImage: "lock.fill").frame(minHeight: 48)
+                    }
+                    .disabled(!loaded || anfrage != nil)
+                    .accessibilityIdentifier("reise-erwachsene")
                 }
                 .frame(maxWidth: 1120)
                 .padding(compact ? 18 : 34)
@@ -180,21 +191,67 @@ struct ReiseheftView: View {
                     case .zeigen: PraxisprobeView(profileID: profile.rawValue)
                     }
                 }
+                .environment(\.handschriftAktiv, bookmark.zeit.handschrift)
+                .disabled(!bereit)
                 .id(profile.rawValue)
                 .navigationTitle(station.title)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar(.visible, for: .navigationBar)
             }
-            .task {
-                guard !profileChosen else { return }
-                do {
-                    bookmark = try Lesezeichen.load()
-                    loaded = true
-                    profileChosen = true
-                } catch {
-                    warning = "Dein Lesezeichen konnte nicht geladen werden. Wähle dein Bildprofil. Das Lesezeichen bleibt unverändert."
-                    profiles = true
+        }
+        .task { if !loaded { laden() } }
+        .task(id: beginn) {
+            guard let start = beginn, let abschnitt else { return }
+            let ziel = start.advanced(by: .seconds(abschnitt.dauer))
+            do { try await Task.sleep(until: ziel, clock: .continuous) }
+            catch { return }
+            guard !Task.isCancelled, beginn == start else { return }
+            beginn = nil
+            self.abschnitt = nil
+            starten()
+        }
+        .onChange(of: phase) { _, neu in
+            if neu == .background {
+                anfrage?.invalidate()
+                anfrage = nil
+                eltern = false
+            }
+            if neu == .active { starten() } else { pausieren() }
+        }
+        .task(id: erschöpft) {
+            while erschöpft && !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                if erschöpft { starten() }
+            }
+        }
+        .sheet(isPresented: $eltern, onDismiss: starten) { einstellungen }
+    }
+
+    @ViewBuilder private var angebote: some View {
+        panorama
+        Button { open(.lernreise) } label: {
+            HStack(spacing: 16) {
+                Image(systemName: Station.lernreise.symbol).font(.largeTitle)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Lernreise").font(.title2.bold())
+                    Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
                 }
+                Spacer()
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(20)
+            .background(Station.lernreise.color, in: RoundedRectangle(cornerRadius: 22))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("station-lernreise")
+
+        Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
+                  alignment: .leading, spacing: 18) {
+            ForEach(Station.allCases.filter { $0 != .lernreise }, id: \.self) { station in
+                page(station)
             }
         }
     }
@@ -206,30 +263,34 @@ struct ReiseheftView: View {
             Spacer()
             Button { profiles = true } label: {
                 HStack {
-                    Text(profileChosen ? profile.icon : "👤").font(.title)
-                    if !compact { Text(profileChosen ? profile.name : "Profil wählen").font(.headline) }
+                    Text(loaded ? profile.icon : "👤").font(.title)
+                    if !compact { Text(loaded ? profile.name : "Profil wählen").font(.headline) }
                     Image(systemName: "chevron.down").font(.footnote.bold())
                 }
                 .padding(.horizontal, 15).frame(minHeight: 54)
                 .background(.white, in: Capsule())
             }
-            .accessibilityLabel(profileChosen ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
+            .accessibilityLabel(loaded ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
+            .disabled(!loaded || anfrage != nil)
             .accessibilityIdentifier("profil-wechseln")
             .popover(isPresented: $profiles) {
                 VStack(alignment: .leading) {
                     Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
                     ForEach(Reiseprofil.allCases, id: \.self) { item in
                         Button {
-                            bookmark.profil = item
-                            profileChosen = true
-                            persist()
                             profiles = false
+                            guard item != profile, phase == .active, anfrage == nil, !eltern else { return }
+                            pausieren()
+                            guard loaded else { return }
+                            bookmark.profil = item
+                            persist()
+                            starten()
                         } label: {
                             HStack {
                                 Text(item.icon).font(.title)
                                 Text(item.name).font(.headline)
                                 Spacer()
-                                if profileChosen && profile == item { Image(systemName: "checkmark") }
+                                if loaded && profile == item { Image(systemName: "checkmark") }
                             }.frame(minHeight: 58).contentShape(Rectangle())
                         }
                         .accessibilityIdentifier("profil-" + item.rawValue)
@@ -334,10 +395,10 @@ struct ReiseheftView: View {
     }
 
     private func open(_ station: Station) {
-        guard profileChosen else { return }
+        guard bereit, phase == .active else { return }
         bookmark.seiten[profile] = station
         persist()
-        path.append(station)
+        if loaded { path.append(station) }
     }
 
     private func persist() {
@@ -346,7 +407,124 @@ struct ReiseheftView: View {
             try bookmark.save()
             warning = nil
         } catch {
-            warning = "Dein Lesezeichen konnte nicht gespeichert werden."
+            sperren("Dein Lesezeichen konnte nicht gespeichert werden.")
+        }
+    }
+
+    private func laden() {
+        do {
+            bookmark = try Lesezeichen.load()
+            loaded = true
+            warning = nil
+            starten()
+        } catch {
+            sperren("Das Lesezeichen ist nicht lesbar. Es bleibt unverändert.")
+        }
+    }
+
+    private func sperren(_ grund: String) {
+        loaded = false
+        anfrage?.invalidate()
+        anfrage = nil
+        eltern = false
+        profiles = false
+        path = []
+        abschnitt = nil
+        beginn = nil
+        warning = grund
+    }
+
+    private func starten() {
+        guard loaded, phase == .active, !eltern, abschnitt == nil,
+              bookmark.zeit.grenze != .unbegrenzt else { return }
+        guard let neu = bookmark.zeit.reservieren(am: Date()) else {
+            path = []
+            return
+        }
+        // Erst dauerhaft verbuchen, dann das Profil freigeben.
+        persist()
+        guard loaded else { return }
+        abschnitt = neu
+        beginn = .now
+    }
+
+    private func pausieren() {
+        guard let start = beginn, let lauf = abschnitt else { return }
+        let dauer = start.duration(to: .now).components
+        let aktiv = Double(dauer.seconds) + Double(dauer.attoseconds) / 1e18
+        bookmark.zeit.pausieren(lauf, aktiv: aktiv)
+        abschnitt = nil
+        beginn = nil
+        persist()
+        if erschöpft { path = [] }
+    }
+
+    private func entsperren() {
+        guard loaded, !eltern, anfrage == nil, phase == .active, path.isEmpty else { return }
+        let kontext = LAContext()
+        let gewählt = profile
+        anfrage = kontext
+        Task { @MainActor in
+            defer {
+                if anfrage === kontext { anfrage = nil }
+                kontext.invalidate()
+            }
+            let ok = await Gerätecode.erlaubt("Einstellungen für " + gewählt.name, kontext: kontext)
+            for _ in 0..<20 where phase == .inactive && anfrage === kontext {
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+            guard anfrage === kontext, gewählt == profile, phase == .active, loaded else { return }
+            guard ok else {
+                warning = "Der Gerätecode wurde nicht bestätigt. Die Einstellungen bleiben unverändert."
+                return
+            }
+            pausieren()
+            guard loaded else { return }
+            entwurf = bookmark.zeit
+            eltern = true
+        }
+    }
+
+    private var einstellungen: some View {
+        NavigationStack {
+            Form {
+                Section("Schreibblatt") {
+                    Toggle("Handschrift erkennen", isOn: $entwurf.handschrift)
+                        .accessibilityIdentifier("reise-handschrift")
+                    Text("Freies Zeichnen und die Eingabe mit Tasten bleiben möglich.")
+                }
+                Section("Tägliche Zeit im Reiseheft") {
+                    Picker("Zeitlimit", selection: $entwurf.grenze) {
+                        ForEach(Reisezeit.Grenze.allCases, id: \.self) { wert in
+                            Text(wert == .unbegrenzt ? "Ohne Limit" : "\(wert.rawValue) Minuten").tag(wert)
+                        }
+                    }.accessibilityIdentifier("reise-limit")
+                    if let rest = entwurf.rest {
+                        Text("Heute noch \(Int(ceil(rest / 60))) Minuten.")
+                    }
+                    Text("Es zählt die aktive Zeit mit diesem Bildprofil. Im Hintergrund und in den Einstellungen pausiert die Uhr. Bei einem abrupten Ende können bis zu fünf Sekunden zusätzlich zählen.")
+                    Text("Der Tag wechselt um Mitternacht Schweizer Zeit. Eine vorgestellte Geräteuhr kann das Limit umgehen. Andere Bildprofile bleiben zugänglich. Wer den Gerätecode kennt, kann diese Einstellungen ändern.")
+                }
+            }
+            .navigationTitle("Einstellungen · " + profile.name)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") { eltern = false }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Sichern") {
+                        guard eltern, loaded, phase == .active else { return }
+                        bookmark.zeit = entwurf
+                        persist()
+                        eltern = false
+                    }
+                }
+            }
+        }
+        .disabled(phase != .active)
+        .task {
+            do { try await Task.sleep(for: .seconds(60)) } catch { return }
+            eltern = false
         }
     }
 }

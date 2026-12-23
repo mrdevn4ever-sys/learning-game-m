@@ -42,6 +42,8 @@ struct LernreiseView: View {
     @State private var status = Laden.start
     @State private var löschen = false
     @State private var buch = false
+    @State private var vertiefung = false
+    @State private var schreiben = false
     @State private var beschäftigt = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
@@ -174,7 +176,8 @@ struct LernreiseView: View {
                     Button {
                         ändern(.fortsetzen(r.nummer))
                     } label: {
-                        let titel = r.wiederholung ? "Wiederholen" : (r.karten.first?.fach.titel ?? "Karten")
+                        let titel = r.wiederholung ? "Wiederholen" :
+                            (r.vertiefung ? "Vertiefen · " : "") + (r.karten.first?.fach.titel ?? "Karten")
                         Label("\(titel) · \(r.kanton.rawValue), \(r.stufe). Klasse · Karte \(r.index + 1) von \(r.karten.count)",
                               systemImage: "play.circle.fill")
                             .multilineTextAlignment(.leading).frame(minHeight: 44)
@@ -190,9 +193,21 @@ struct LernreiseView: View {
                 Text("Hier findest du Karten mit Tipp oder mit einer anderen als der passenden Antwort.")
                     .font(.callout).foregroundStyle(.secondary)
             }
+            Button {
+                vertiefung.toggle()
+            } label: {
+                Label(vertiefung ? "Zurück zu allen Fächern" : "Vertiefen · weitere Karten",
+                      systemImage: vertiefung ? "square.grid.2x2" : "square.stack.3d.up.fill")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("lernreise-wechsel")
+            if vertiefung {
+                Text("Vertiefen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text("Wähle eines dieser Fächer für drei zusätzliche Karten. Deine erste Runde bleibt erhalten.")
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: schrift.isAccessibilitySize ? 270 : 220), spacing: 14)],
                       alignment: .leading, spacing: 14) {
-                ForEach(heft.fächer, id: \.self) { fach in
+                ForEach(vertiefung ? heft.vertiefungsfächer : heft.fächer, id: \.self) { fach in
                     fachKnopf(fach)
                 }
             }
@@ -248,7 +263,7 @@ struct LernreiseView: View {
     }
 
     private func fachKnopf(_ fach: Reisefach) -> some View {
-        let fortsetzen = heft.pause(fach: fach) != nil
+        let fortsetzen = heft.pause(fach: fach, vertiefung: vertiefung) != nil
         return Button { starten(fach) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
@@ -268,12 +283,12 @@ struct LernreiseView: View {
             .background(.background, in: RoundedRectangle(cornerRadius: 22))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityIdentifier("lernreise-fach-" + fach.rawValue)
+        .buttonStyle(.plain).accessibilityIdentifier((vertiefung ? "lernreise-vertiefen-" : "lernreise-fach-") + fach.rawValue)
     }
 
     @ViewBuilder
     private func aufgabe(_ runde: Lernreise.Runde, _ karte: Reisekarte) -> some View {
-        Label(karte.fach.titel, systemImage: karte.fach.symbol)
+        Label((runde.vertiefung ? "Vertiefen · " : "") + karte.fach.titel, systemImage: karte.fach.symbol)
             .font(.title2.bold()).accessibilityFocused($fokus, equals: .titel)
         Text("Karte \(runde.index + 1) von \(runde.karten.count) · \(runde.stufe). Klasse · \(runde.kanton.rawValue)")
             .font(.headline).accessibilityIdentifier("lernreise-stand")
@@ -329,6 +344,22 @@ struct LernreiseView: View {
             .frame(maxWidth: .infinity, alignment: .leading).padding(20)
             .background(.background, in: RoundedRectangle(cornerRadius: 18)).id(Fokus.antwort)
         } else {
+            if karte.fach == .mathematik {
+                Button {
+                    stoppen()
+                    schreiben = true
+                } label: {
+                    Label("Auf dem Blatt rechnen", systemImage: "pencil.and.scribble").frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("lernreise-schreiben")
+                .sheet(isPresented: $schreiben) {
+                    Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
+                                 auswahl: karte.antworten) { index in
+                        guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
+                        ändern(.wählen(index))
+                    }
+                }
+            }
             if !runde.tipp {
                 Button {
                     stoppen()
@@ -428,7 +459,9 @@ struct LernreiseView: View {
     }
 
     private func starten(_ fach: Reisefach?) {
-        if let runde = heft.pause(fach: fach) { ändern(.fortsetzen(runde.nummer)) }
+        let extra = fach != nil && vertiefung
+        if let runde = heft.pause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
+        else if let fach, extra { ändern(.vertiefen(fach)) }
         else if fach == .mathematik { ändern(.klassenmathe) }
         else if let fach { ändern(.starten(fach)) }
         else { ändern(.wiederholen) }
@@ -449,6 +482,7 @@ struct LernreiseView: View {
             do {
                 let ort = try speicher()
                 heft = try await Reiseablage.gemeinsam.laden(ort)
+                vertiefung = heft.runde?.vertiefung ?? false
                 status = .bereit
             } catch Reisespeicher.Fehler.beschädigt {
                 status = .beschädigt
@@ -469,6 +503,7 @@ struct LernreiseView: View {
                 let ort = try speicher()
                 try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
                 heft = neu
+                if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
                 if let danach, sichtbar { vorlesen(danach) }
             } catch {
                 stoppen()
@@ -515,6 +550,7 @@ struct LernreiseView: View {
                     try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
                     heft = Lernreise()
                     buch = false
+                    vertiefung = false
                     status = .bereit
                 } else {
                     let text = try await Reiseablage.gemeinsam.bericht(ort, erwartet: heft)
@@ -550,7 +586,7 @@ private extension Reisekarte {
     var farbeHintergrund: Color { fach.farbe.opacity(0.12) }
 }
 
-private enum Gerätecode {
+enum Gerätecode {
     @MainActor static func erlaubt(_ zweck: String, kontext: LAContext) async -> Bool {
         guard let schutz = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
                                                             .devicePasscode, nil) else { return false }

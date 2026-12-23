@@ -89,4 +89,48 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertEqual(frage.label, wortlaut)
         XCTAssertTrue(app.staticTexts["lernreise-stand"].label.contains("Luzern"))
     }
+
+    @MainActor func testMoreCardsKeepTheirOwnPause() {
+        let app = start()
+        tap("lernreise-wechsel", app)
+        tap("lernreise-vertiefen-nmg", app)
+        let frage = app.staticTexts["lernreise-frage"]
+        XCTAssertTrue(frage.waitForExistence(timeout: 10))
+        let wortlaut = frage.label
+        tap("lernreise-wahl-2", app)
+        tap("lernreise-pausieren", app)
+        tap("lernreise-wechsel", app)
+        tap("lernreise-fach-nmg", app)
+        XCTAssertTrue(frage.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(frage.label, wortlaut)
+        XCTAssertFalse(app.buttons["lernreise-pruefen"].isEnabled)
+        tap("lernreise-pausieren", app)
+        tap("lernreise-pause-1", app)
+        XCTAssertTrue(frage.waitForExistence(timeout: 10))
+        XCTAssertEqual(frage.label, wortlaut)
+        XCTAssertTrue(app.buttons["lernreise-wahl-2"].isSelected)
+    }
+
+    @MainActor func testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn() {
+        let app = start()
+        tap("lernreise-fach-mathematik", app)
+        tap("lernreise-schreiben", app)
+        tap("zeichen-taste-1", app)
+        XCTAssertFalse(app.buttons["zeichen-weiter"].isEnabled)
+        tap("zeichen-bestaetigen", app)
+        tap("zeichen-weiter", app)
+        tap("zeichen-taste-+", app)
+        tap("zeichen-bestaetigen", app)
+        XCTAssertFalse(app.buttons["zeichen-uebernehmen"].exists)
+        tap("zeichen-taste-0", app)
+        XCTAssertFalse(app.buttons["zeichen-uebernehmen"].exists)
+        tap("zeichen-bestaetigen", app)
+        tap("zeichen-uebernehmen", app)
+        XCTAssertTrue(app.buttons["lernreise-pruefen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
+        tap("lernreise-pruefen", app)
+        let text = app.staticTexts["lernreise-feedback"]
+        XCTAssertTrue(text.waitForExistence(timeout: 8))
+        XCTAssertEqual(text.label, "Deine Auswahl passt.")
+    }
 }
