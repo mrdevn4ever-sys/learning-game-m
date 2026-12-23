@@ -46,13 +46,18 @@ final class AVAudioPCMBuffer: AVAudioBuffer {
     let frameLength: UInt32
     let floatChannelData: UnsafePointer<UnsafeMutablePointer<Float>>?
     var int16ChannelData: UnsafePointer<UnsafeMutablePointer<Int16>>? { nil }
-    init(_ ptr: UnsafePointer<UnsafeMutablePointer<Float>>?, rate: Double = 22050) {
+    init(_ ptr: UnsafePointer<UnsafeMutablePointer<Float>>?, rate: Double = 22050, anzahl: UInt32 = 4) {
         format = Format(sampleRate: rate)
-        frameLength = ptr == nil ? 0 : 4
+        frameLength = ptr == nil ? 0 : anzahl
         floatChannelData = ptr
     }
 }
+protocol AVSpeechSynthesizerDelegate: AnyObject {
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance)
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance)
+}
 final class AVSpeechSynthesizer {
+    weak var delegate: AVSpeechSynthesizerDelegate?
     enum Grenze { case immediate }
     var usesApplicationAudioSession = true
     var isSpeaking = false
@@ -73,12 +78,24 @@ final class AVSpeechSynthesizer {
         daten.withUnsafeMutableBufferPointer { werte in
             var start = werte.baseAddress!
             withUnsafePointer(to: &start) { pointer in
+                if text == "abgebrochen" || text == "nur Einzelwert" || text == "mit Abschluss" {
+                    if text != "nur Einzelwert" { callback(AVAudioPCMBuffer(pointer)) }
+                    callback(AVAudioPCMBuffer(pointer, anzahl: 1))
+                    return
+                }
+                if text == "Zwischenwert" { callback(AVAudioPCMBuffer(pointer, anzahl: 1)) }
                 callback(AVAudioPCMBuffer(pointer))
                 if text == "Formatwechsel" { callback(AVAudioPCMBuffer(pointer, rate: 48000)) }
                 if text == "defekt" { callback(AVAudioBuffer()) }
             }
         }
-        callback(AVAudioPCMBuffer(nil))
+        if text == "abgebrochen" {
+            delegate?.speechSynthesizer(self, didCancel: AVSpeechUtterance(string: text))
+        } else if text == "mit Abschluss" || text == "nur Einzelwert" {
+            delegate?.speechSynthesizer(self, didFinish: AVSpeechUtterance(string: text))
+        } else {
+            callback(AVAudioPCMBuffer(nil))
+        }
         isSpeaking = false
     }
     @discardableResult func stopSpeaking(at: Grenze) -> Bool {
@@ -187,7 +204,12 @@ extension Lesestimme {
         prüfen(player?.läuft == true)
         prüfen(schlüssel == ["Frage", "de-DE"])
         stoppe()
-        for text in ["Formatwechsel", "defekt"] {
+        for text in ["mit Abschluss", "Zwischenwert"] {
+            let ok = await sprich(text, stimmenID: "de-CH")
+            prüfen(ok && player?.läuft == true && player?.daten.count == 54)
+            stoppe()
+        }
+        for text in ["Formatwechsel", "defekt", "abgebrochen", "nur Einzelwert"] {
             let ok = await sprich(text, stimmenID: "de-CH")
             prüfen(!ok)
             prüfen(player == nil)
@@ -334,7 +356,7 @@ extension Vorleseauftrag {
             await dienst.abbruch(weg, bei: weg == .wiederholung ? .zurücksetzen : .aufbau)
             await dienst.abbruch(weg, bei: .start)
         }
-        print("Sechs Abbrüche bei Aufbau, Zurücksetzen und Start von Sprache und Klang bestanden")
+        print("Puffer mit Einzelwert, eigener Abschluss und sechs Abbrüche bei Aufbau, Zurücksetzen und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }

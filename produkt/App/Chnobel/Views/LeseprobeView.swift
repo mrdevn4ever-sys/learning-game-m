@@ -29,6 +29,7 @@ private struct Leserunde: View {
     @State private var stimmenGeprüft = false
     @State private var tippStarts = 0
     @State private var tippWartet = false
+    @State private var vorgemerkterTipp: Leseprobe.Aufgabe?
 
     private var tippStatus: String {
         if tippWartet { return "Ton wird vorbereitet" }
@@ -93,6 +94,16 @@ private struct Leserunde: View {
             guard !Task.isCancelled else { return }
             stimmenID = identifier
             stimmenGeprüft = true
+            // Beim ersten Öffnen kann die Stimmenliste länger brauchen als
+            // das Kind bis zum Tipp. Nur die noch geöffnete Karte darf sprechen.
+            if let karte = vorgemerkterTipp {
+                vorgemerkterTipp = nil
+                tippWartet = false
+                guard identifier != nil, heft.aufgabe == karte,
+                      heft.hilfen.contains(.tipp), heft.abgabe == nil,
+                      zustand == .bereit, phase == .active else { return }
+                sprich(karte.tipp, istTipp: true)
+            }
         }
         .onDisappear { stoppeTon() }
         .onChange(of: phase) { if phase != .active { stoppeTon() } }
@@ -205,8 +216,16 @@ private struct Leserunde: View {
                 Label(karte.tipp, systemImage: "lightbulb")
                     .accessibilityIdentifier("leseprobe-tipptext")
                     .accessibilityFocused($fokus, equals: .tipp)
-                if stimmenID != nil {
-                    Button { sprich(karte.tipp, istTipp: true) } label: {
+                if !stimmenGeprüft || stimmenID != nil {
+                    Button {
+                        guard phase == .active else { return }
+                        if stimmenGeprüft {
+                            sprich(karte.tipp, istTipp: true)
+                        } else {
+                            vorgemerkterTipp = karte
+                            tippWartet = true
+                        }
+                    } label: {
                         Label("Tipp hören", systemImage: tippWartet ? "hourglass" : "speaker.wave.2")
                             .frame(minHeight: 44)
                     }
@@ -346,6 +365,7 @@ private struct Leserunde: View {
     }
 
     private func stoppeTon() {
+        vorgemerkterTipp = nil
         tippStarts = 0
         tippWartet = false
         wiedergabeFehlt = false
@@ -386,10 +406,21 @@ actor Lesestimme {
     private nonisolated let arbeit = TonExecutor()
     nonisolated var unownedExecutor: UnownedSerialExecutor { arbeit.asUnownedSerialExecutor() }
 
+    // Nur feste Ereignisnamen der synthetischen Probe, ohne Stimme, Text,
+    // Profil oder Eingaben. Release-Builds protokollieren keine Tondaten.
+    private nonisolated static func probe(_ schritt: StaticString) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("--uitest-store") else { return }
+        NSLog("ChnobelTon %@", schritt.description)
+        #endif
+    }
+
     // Auch die Abfrage der installierten Stimmen kann synchron warten.
     // Nur die ausgewählte Kennung verlässt die serielle Audio-Queue.
     func stimme(für sprachen: [String]) -> String? {
         guard !Task.isCancelled, !sprachen.isEmpty else { return nil }
+        Self.probe("Suche")
+        defer { Self.probe("SucheBeendet") }
         let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
             $0.quality == .default && $0.voiceTraits.isEmpty
         }
@@ -404,7 +435,23 @@ actor Lesestimme {
     private var sprecher: AVSpeechSynthesizer?
     private var player: AVAudioPlayer?
     private var schlüssel: [String] = []
-    private enum Ereignis: Sendable { case daten(Abschnitt), fertig }
+    private enum Ereignis: Sendable { case daten(Abschnitt), fertig, gesprochen }
+
+    // Ein einzelnes Sample kann Nutzsignal sein. Es reicht allein nie
+    // für eine Freigabe der Aufnahme. Manche Stimmen melden das Ende
+    // separat über das Delegate, ohne einen leeren Puffer zu schicken.
+    private final class Abschluss: NSObject, AVSpeechSynthesizerDelegate {
+        let ziel: AsyncStream<Ereignis>.Continuation
+        init(_ ziel: AsyncStream<Ereignis>.Continuation) { self.ziel = ziel }
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+            Lesestimme.probe("Fertigmeldung")
+            if case .dropped = ziel.yield(.gesprochen) { ziel.finish() }
+        }
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+            Lesestimme.probe("Abbruch")
+            ziel.finish()
+        }
+    }
     private var lauf: AsyncStream<Ereignis>.Continuation?
     private var nummer = 0
 
@@ -459,7 +506,9 @@ actor Lesestimme {
     // abgebrochener Auftrag darf keinen Ton hinterlassen. Wie bei der Synthese
     // ist Abbruch kein Fehler. Der Auftrag verwirft die Rückmeldung in diesem Fall.
     private func starten(_ ton: AVAudioPlayer, mit kennung: [String]) -> Bool {
+        Self.probe("Player")
         let gestartet = !Task.isCancelled && ton.play()
+        Self.probe(gestartet ? "Gestartet" : "KeinStart")
         guard !Task.isCancelled else {
             if gestartet { ton.stop() }
             player = nil
@@ -485,17 +534,23 @@ actor Lesestimme {
         player = nil
         schlüssel = []
         guard !Task.isCancelled else { return true }
+        Self.probe("Stimme")
         guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
         let satz = AVSpeechUtterance(string: text)
         satz.voice = stimme
         satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
+        Self.probe("Synthesizer")
         let dienst = AVSpeechSynthesizer()
         dienst.usesApplicationAudioSession = false
         sprecher = dienst
         let (stream, ende) = AsyncStream<Ereignis>.makeStream(bufferingPolicy: .bufferingOldest(128))
         lauf = ende
+        let abschluss = Abschluss(ende)
+        dienst.delegate = abschluss
         var fertig = false
         defer {
+            dienst.delegate = nil
+            withExtendedLifetime(abschluss) {}
             ende.finish()
             if nummer == id {
                 lauf = nil
@@ -505,32 +560,59 @@ actor Lesestimme {
         }
         let frist = Task.detached {
             try? await Task.sleep(for: .seconds(20))
-            if !Task.isCancelled { ende.finish() }
+            if !Task.isCancelled {
+                Self.probe("Frist")
+                ende.finish()
+            }
         }
         defer { frist.cancel() }
         guard !Task.isCancelled else { return true }
-        // Ein leerer Endpuffer ist der einzige erfolgreiche Abschluss.
+        Self.probe("Schreiben")
         dienst.write(satz) { @Sendable buffer in
             guard let pcm = buffer as? AVAudioPCMBuffer else { ende.finish(); return }
             if pcm.frameLength == 0 {
+                Self.probe("Endpuffer")
                 ende.yield(.fertig)
                 ende.finish()
             } else if let block = Abschnitt(pcm) {
-                if case .dropped = ende.yield(.daten(block)) { ende.finish() }
-            } else { ende.finish() }
+                if case .dropped = ende.yield(.daten(block)) {
+                    Self.probe("Ueberlauf")
+                    ende.finish()
+                }
+            } else {
+                Self.probe("Format")
+                ende.finish()
+            }
         }
         var rate: UInt32?
         var daten = Data()
+        var abgeschlossen = false
+        var einzelnesSample = false
         for await ereignis in stream {
-            guard case .daten(let block) = ereignis else { fertig = true; break }
             guard nummer == id, !Task.isCancelled else { return true }
-            guard rate == nil || rate == block.rate,
-                  daten.count + block.daten.count <= Int(block.rate) * 120 else { return false }
-            rate = block.rate
-            daten.append(block.daten)
+            switch ereignis {
+            case .fertig:
+                fertig = true
+            case .gesprochen:
+                abgeschlossen = true
+            case .daten(let block):
+                guard rate == nil || rate == block.rate,
+                      daten.count + block.daten.count <= Int(block.rate) * 120 else { return false }
+                if rate == nil { Self.probe("Daten") }
+                rate = block.rate
+                einzelnesSample = block.daten.count == 2
+                if einzelnesSample { Self.probe("Einzelwert") }
+                daten.append(block.daten)
+            }
+            if fertig || (abgeschlossen && einzelnesSample) {
+                fertig = true
+                break
+            }
         }
         guard nummer == id, !Task.isCancelled else { return true }
-        guard fertig, let rate, let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
+        guard fertig, let rate, daten.count > 2 else { Self.probe("Unvollstaendig"); return false }
+        Self.probe("Aufbau")
+        guard let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
         return starten(neu, mit: [text, stimmenID])
     }
 
