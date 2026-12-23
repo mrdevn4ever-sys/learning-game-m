@@ -2,6 +2,8 @@
 
 Chnobel ist ein digitales Arbeitsheft für das iPad. Es richtet sich an die 1. bis 6. Primarklasse in der Deutschschweiz. Die App befindet sich in Entwicklung und ist noch nicht für TestFlight freigegeben. Verwende zum Testen ausschliesslich synthetische Profile.
 
+Der [letzte Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51356497446) hat 479 Swift- und 68 iPad-Tests bestanden. Eine Prioritätswarnung beim erneuten Vorlesen eines Lesetipps blockiert den iPad-Job. Die [weiteren Freigabepunkte](steuerung/BLOCKER.md) bleiben offen.
+
 ## Eine Lernreise starten
 
 Öffne das [Xcode-Projekt](produkt/App/Chnobel.xcodeproj) mit dem Schema **Chnobel** und wähle einen iPad-Simulator ab iPadOS 18. Die [Bauanleitung](produkt/App/README.md) beschreibt die lokale Ad-hoc-Signatur für den Schlüsselbund.
