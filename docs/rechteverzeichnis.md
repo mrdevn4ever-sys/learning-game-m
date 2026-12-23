@@ -22,3 +22,14 @@ sonstigen Assetdateien importiert; keine Personenabbildungen, externe Bild-/
 Sprachgenerierung, zusaetzliche Stimmen oder Drittanbieter-SDKs. Diese enge
 Uebernahme erfasst nur den gebundenen Entwicklungsanteil. Sie ersetzt weder
 das spaetere vollstaendige Buildinventar noch eine unabhaengige Rechtsfreigabe.
+
+## Lernreise und iPad-Heft vom 23. Dezember 2026
+
+Die neuen Dateien gehören zum separaten Entwicklungskandidaten auf `feat/chnobel-lernwege-18`. Die unabhängige Rechteprüfung und der Abgleich mit dem endgültigen Archiv stehen aus.
+
+| Kennung | Herkunft | Verwendung |
+|---|---|---|
+| lernreise-karten-v1 | Eigene Texte, Antwortmöglichkeiten und Tipps in `produkt/Packages/Sources/TaskEngine/ReiseKarten.swift` | 168 Auswahlaufgaben, Inventar unter `produkt/inhalte/lernreise/karten-v1.json` |
+| lernreise-mathe-v1 | Eigene Rechenbeispiele, Generator, Lösungen und Erklärungen in `ReiseMathe.swift` | Teilbezüge mit Ausgaben und Quellen in `produkt/inhalte/lernreise/mathe-v1.json`. Keine Verteilung der kantonalen PDF-Dateien. |
+| lernreise-ansicht | Eigene SwiftUI-Ansicht, Systemschrift, SF Symbols und über das System aufgerufene installierte Stimmen | Navigation und optionales Vorlesen. Keine mitgelieferten Sprachaufnahmen oder Schriftdateien. |
+| reiseheft-bestand | Eigene Vektorzeichnung des Fuchses, SwiftUI-Panorama, Bildprofile und Texte gemäss `produkt/App/RECHTE.md` | Bestehendes Icon und Heftseiten. Die Erklärungen des App-Verzeichnisses bleiben erhalten. |
