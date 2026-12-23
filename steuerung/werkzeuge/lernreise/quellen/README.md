@@ -21,3 +21,16 @@ Die Ausgabe auf stdout ist eine lokale Diagnose. Rohdaten bei Bedarf separat und
 Gemäss ADR 0010–0012 muss die Prüfgruppe den Umfang künftiger Änderungen vorab bestimmen. Die enge bisherige Ausnahme umfasst die zusätzlichen Lernheftpfade nicht. Die externen Quellen einschliesslich der Änderungsbereiche, der unabhängig gebundene Erhaltungsbeleg und die separate Quittung für den späteren Kandidaten bleiben erforderlich. Ein eigener Hash aus diesem Bericht kann diese Belege nicht ersetzen.
 
 Danach sind die Pflichtläufe am selben eingefrorenen Stand, die native Prüfung einschliesslich der Sprachwarnung, die echte Wiederherstellung, der Fremdreview, der unabhängige Freigabebeleg und der gesonderte interne Apple-Prozess weiterhin offen. Frühere Fehlurteile und Sperren bleiben bestehen.
+
+## Zusätzlicher Vergleich für den iPad-Gerätebuild
+
+Ab [2f419ac](https://github.com/mrdevn4ever-sys/learning-game-m/commit/2f419ac99bf06232ad1492ab36e2a8d35fc1845a) gibt es drei einzeln gebundene Werkzeugänderungen. Sie betreffen die Vorgaben im Projektgenerator, die statische Prüfung des Release-Ziels und acht neue Tests. Der bisherige Vergleich bleibt für die früheren Quellen erhalten. Der zusätzliche Prüfer verlangt die genauen neuen Werkzeugbytes, die bisherigen 104 Testidentitäten und alle acht neuen Fälle. Er bricht bei einer Abweichung ab.
+
+Aus dem Stamm des Repositorys mit der vollständigen Git-Historie und Python 3.14 samt den Abhängigkeiten aus `produkt/werkzeuge/ci/phase0-requirements.txt` ausführen. Das temporäre Verzeichnis muss über einen direkten, nicht verlinkten Pfad erreichbar sein. Die historischen Proben lehnen bewusst Pfade mit Umleitung ab. In der Bash kann beispielsweise `export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)"` den physischen Pfad wählen.
+
+```sh
+python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py 2f419ac99bf06232ad1492ab36e2a8d35fc1845a
+```
+
+Der separate Abgleich der 112 Fälle ändert weder die historische Registry mit 102 IDs noch die externe Bindung. Die Angaben zu `phase0CI` und `native` beziehen sich nur auf die Arbeit dieses Skripts. Der [Prüfbericht](../../../../docs/lernreise.md) nennt die gesonderten Läufe.

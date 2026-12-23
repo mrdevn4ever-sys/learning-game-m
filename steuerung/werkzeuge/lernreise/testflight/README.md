@@ -1,0 +1,48 @@
+# Interne TestFlight-Vorbereitung für Chnobel
+
+Die Dateien hier lesen Metadaten. Sie erstellen keine Signatur, reservieren keine Buildnummer und setzen keine externe Aktion ab. Das Exportprofil ist eine Vorlage für den getrennten Release-Dienst gemäss [ADR 0002](../../../../docs/adr/0002-entwicklungsgrenze-und-identitaeten.md). In der öffentlichen CI bleiben alle Schlüssel und die fertigen Artefakte ausgeschlossen.
+
+## Entwicklung auf dem Mac
+
+Dieser Aufruf baut eine unsignierte App für die Geräteplattform und verwirft das temporäre Verzeichnis am Ende. Aus dem Projektstamm in einer eigenen Shell mit Xcode und Python 3.14 ausführen.
+
+```sh
+(
+    set -eu
+    tmp="$(mktemp -d)"
+    trap 'rm -rf -- "$tmp"' EXIT
+    python3 produkt/App/Tools/generate_project.py --check
+    xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel \
+        -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+        -derivedDataPath "$tmp/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+    python3 -B steuerung/werkzeuge/lernreise/geraet.py \
+        "$tmp/Device/Build/Products/Release-iphoneos/Chnobel.app"
+)
+```
+
+`geraet.py` erwartet aktuell den Namen Chnobel, die Kennung `ch.chnobel.app`, nur iPad, arm64, iPadOS ab 18.0, alle vier Ausrichtungen, den Assetkatalog und das Datenschutzmanifest. Der Prüfer vergleicht die Plattformangaben aus der Info.plist mit dem Mach-O-Programm. Die Projektvorgaben `0.0.1` und `1` sind ausschliesslich die Entwicklungswerte. Für einen anderweitig vorgegebenen Build müssen die Sollwerte aus derselben unabhängigen Vergabe wie `MARKETING_VERSION` und `CURRENT_PROJECT_VERSION` kommen.
+
+## Vorbereitung der internen Verteilung
+
+1. Vor einem Release müssen der integrierte Stand, die externe Abnahme und die technischen Berechtigungen feststehen. Die [Apple-Anforderungen](https://developer.apple.com/support/upcoming-requirements/) erneut prüfen. Am 23. Dezember 2026 nennt Apple Xcode 26 oder neuer und das iPadOS-26-SDK oder neuer. Das projektinterne Xcode-27-Kriterium für den Pflichtlauf gilt weiterhin.
+2. Der isolierte Build-Dienst muss genau ein freigegebenes Archiv erzeugen. Die vom Entwicklungssystem gesetzte Signatursperre bleibt im öffentlichen Projekt bestehen. Im geschützten Kontext das zulässige Apple-Team, ausschliesslich `ch.chnobel.app` und die zuvor auf Verfügbarkeit geprüften Versionsdaten binden. Archiv und dessen Digest getrennt sichern.
+3. `ExportOptions.plist` ist für [TestFlight Internal Only](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases) und verwaltetes Signing vorgesehen. `destination=export` erzeugt bei Verwendung im geschützten Export eine lokale IPA. Ein erneutes Kompilieren, automatisches Verändern der Nummern und Symbolupload sind nicht Teil dieses Schritts. Die tatsächlich verfügbare Xcode-Version, Exportoptionen, Teamzuordnung und Autorisierung vor der Verwendung prüfen. Die öffentliche Vorlage allein ist keine vertrauenswürdige Vorgabe.
+4. Der getrennte Dienst kann die folgende zusätzliche Lesekontrolle im geschützten Arbeitsverzeichnis einsetzen. Keine Werte in öffentliche Protokolle oder dieses Repository schreiben. Die aus dem Auftrag stammenden Sollwerte werden vorausgesetzt.
+
+```sh
+python3 -B steuerung/werkzeuge/lernreise/testflight/paket.py \
+    "$ARCHIV" "$IPA" --team-id "$APPLE_TEAM_ID" --version "$VERSION" --build "$BUILD"
+```
+
+`paket.py` prüft die Team-ID nur im Archiv. Es vergleicht Identität, Versionspaar und Plattform in den Metadaten von Archiv und IPA. Es gibt keine Aussage über tatsächliche Signatur, Profil, Entitlements, gleiche Binärherkunft, Artefaktdigests, Export-Compliance oder Zustand bei Apple ab. Die IPA bleibt auf dem Datenträger unverändert.
+
+5. Vor der einmaligen Übermittlung die unabhängigen Freigaben, beide Artefaktdigests, das tatsächlich signierende Team, Export-Compliance und die unveränderte Uploadabsicht prüfen. Erneut bei Apple nach der vorgesehenen Buildnummer suchen. Unklare Antworten und bestehende Reservierungen sperren einen weiteren Upload. Die [automatische Zuweisung an interne Gruppen](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) vorab ausschliessen. Keine Gruppen oder Einladungen anlegen.
+6. Erst ein gültiger, verarbeiteter Apple-Build der erwarteten App mit identischer Buildnummer, `INTERNAL_ONLY`, zulässigem internem Bereitschaftsstatus, geklärter Compliance und künftigem Ablaufdatum erfüllt den Apple-Teil der Abnahme. Echte Quittungen bleiben beim isolierten Dienst.
+
+## Lokale Gegenproben
+
+```sh
+python3 -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight
+```
+
+Die Tests verwenden temporäre synthetische Dateien. Sie prüfen auch ein fremdes Team, unpassende Archiv- und IPA-Werte, zwei Apps, verlinkte Pfade und unzulässige Exportoptionen.
