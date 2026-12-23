@@ -1,8 +1,20 @@
 # Chnobel
 
-Chnobel ist eine iPad-Lern-App für die 1. bis 6. Primarklasse in der Deutschschweiz und folgt dem Lehrplan 21. Sie funktioniert wie ein digitales Arbeitsheft: Kinder zeigen ihren Denkweg mit Handschrift, Material oder Ziffernblock, und die App gibt ehrliche Rückmeldungen. Sie sagt nur, was sie tatsächlich beobachtet hat.
+Chnobel ist ein digitales Arbeitsheft für das iPad. Es richtet sich an die 1. bis 6. Primarklasse in der Deutschschweiz. Die App befindet sich in Entwicklung und ist noch nicht für TestFlight freigegeben. Verwende zum Testen ausschliesslich synthetische Profile.
 
-KI-Agenten entwickeln dieses Repository vollständig autonom, bis ein intern testbereiter TestFlight-Build vorliegt. Danach warten sie auf einen neuen Auftrag.
+## Eine Lernreise starten
+
+Öffne das [Xcode-Projekt](produkt/App/Chnobel.xcodeproj) mit dem Schema **Chnobel** und wähle einen iPad-Simulator ab iPadOS 18. Die [Bauanleitung](produkt/App/README.md) beschreibt die lokale Ad-hoc-Signatur für den Schlüsselbund.
+
+1. Wähle ein Bildprofil. Die Reise mit Zug oder Schiff steht allen offen.
+2. Tippe **Lernreise** an. Wähle Luzern oder Bern, die Klasse und ein Fach.
+3. Pro Runde erhältst du drei Karten. Eine Auswahl lässt sich bis zu **Auswahl prüfen** ändern. Erst dann erscheint die Erklärung.
+4. Über **Pause** kommst du zu anderen Fächern. **Weiterlernen** öffnet die letzte Seite. **Wiederholen** bietet bis zu drei Karten an, bei denen du einen Tipp genutzt oder eine andere Antwort gewählt hast.
+5. **Mein Reisebuch** zeigt bis zu 20 bestätigte Antworten des aktuellen Bildprofils. Zum Sichern des vollständigen Lernreiseberichts oder zum Löschen dieser Lernreise verlangt die App den Gerätecode. Wer den Code kennt, kann diese Funktionen nutzen. Für die übrigen Heftseiten gelten eigene Speicherregeln.
+
+Die [168 Auswahlkarten](produkt/inhalte/lernreise/karten-v1.json) umfassen zehn Fachbereiche neben Mathematik. Pro angebotener Kombination aus Fach und Klasse gibt es drei Karten. Sie wiederholen sich mit wechselnder Reihenfolge. Der [offene Lehrplanabgleich](docs/lehrplan/lernreise-v1.json) nennt für jede Karte die Grenzen der Aussage. Die Mathematikaufgaben werden mit einem reproduzierbaren Startwert erzeugt. Der [Mathematikabgleich](produkt/inhalte/lernreise/mathe-v1.json) hält die geprüften Teilbezüge und die Grenzen der Klassenauswahl fest.
+
+Das eigenständige Schreibblatt dient der Vorschau und Korrektur einzelner Ziffern. Die App verwendet diese Vorschau nicht zur automatischen Benotung. Die [Entwicklungsprüfung](docs/lernreise.md) erklärt die Aussagegrenzen sowie die noch offenen Schritte.
 
 ## Für den Agenten
 

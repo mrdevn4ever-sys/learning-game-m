@@ -1,0 +1,1328 @@
+{
+  "stand": "2026-12-23",
+  "sprache": "de",
+  "fachlicheFreigabe": false,
+  "vollständig": false,
+  "hinweis": "Thematische Zuordnung von Auswahlaufgaben. Eine Klassenempfehlung folgt der App. Sie ist kein kantonaler Kompetenznachweis. Ein Code ohne Stufenbuchstaben ist nur eine Suchhilfe für die weitere Ausarbeitung. null bezeichnet ein fehlendes Angebot oder eine offene Zuordnung. BNE bleibt ein Querschnittsthema.",
+  "kartenSha256": "ef39228cbf20dc4df759f4ef1ca196d6ba708163d3617f7e28510bb05d0d9d6b",
+  "quellen": [
+    {
+      "kanton": "BE",
+      "fach": "bne",
+      "url": "https://be.lehrplan.ch/index.php?code=e%7C200%7C4",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "bne",
+      "url": "https://lu.lehrplan.ch/index.php?code=e%7C200%7C4",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "deutsch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "deutsch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "englisch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=34&fb_id=1&k=1",
+      "ausgabe": "2022-08-01",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "englisch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=21&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "franzoesisch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=23&fb_id=1&k=1",
+      "ausgabe": "2022-08-01",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "franzoesisch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=32&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "gestalten",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "gestalten",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "informatik",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?fb_id=10&k=1",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "informatik",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&fb_id=10&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "musik",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "musik",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "nmg",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_NMG.pdf#page=3",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "nmg",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_NMG.pdf#page=3",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "sport",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "sport",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "BE",
+      "fach": "technik",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-23"
+    },
+    {
+      "kanton": "LU",
+      "fach": "technik",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-23"
+    }
+  ],
+  "karten": [
+    {
+      "id": "deutsch-1-reim-v1",
+      "LU": "D.5.A.1.a",
+      "BE": "D.5.A.1.a",
+      "bezug": "Aus drei Wörtern das zum Klangende passende auswählen.",
+      "grenze": "Die Auswahl zeigt weder das eigene Vorgehen noch ausschliesslich gehörtes Reimen."
+    },
+    {
+      "id": "deutsch-1-silben-v1",
+      "LU": "D.5.C.1.b",
+      "BE": "D.5.C.1.b",
+      "bezug": "Ein Wort nach der Anzahl seiner Sprechsilben auswählen.",
+      "grenze": "Die eigene Silbentrennung ist nicht zu hören."
+    },
+    {
+      "id": "deutsch-1-spur-v1",
+      "LU": "D.2.C.1.c",
+      "BE": "D.2.C.1.c",
+      "bezug": "Eine ausdrücklich genannte Handlung der richtigen Figur zuordnen.",
+      "grenze": "Zwei kurze Sätze belegen kein selbstständiges Lesen einer Geschichte."
+    },
+    {
+      "id": "deutsch-2-mehrzahl-v1",
+      "LU": "D.5.C.1",
+      "BE": "D.5.C.1",
+      "bezug": "Für ein Nomen die im Satz passende Mehrzahl auswählen.",
+      "grenze": "Nur Bezug zur Wortform. Für diese Auswahl ist keine bestimmte Stufe abgesichert."
+    },
+    {
+      "id": "deutsch-2-ablauf-v1",
+      "LU": "D.2.C.1.c",
+      "BE": "D.2.C.1.c",
+      "bezug": "Aus einer kurzen Erzählung den ersten von zwei Schritten herausfinden.",
+      "grenze": "Eine vollständige Nacherzählung und eigene Leseflüssigkeit bleiben offen."
+    },
+    {
+      "id": "deutsch-2-frage-v1",
+      "LU": "D.5.E.1",
+      "BE": "D.5.E.1",
+      "bezug": "Zum gegebenen Fragesatz ein Schlusszeichen wählen.",
+      "grenze": "Nur Bezug zur Zeichensetzung. Keine gesicherte Stufe für diese Satzschlussübung."
+    },
+    {
+      "id": "deutsch-3-verb-v1",
+      "LU": "D.5.D.1.b",
+      "BE": "D.5.D.1.b",
+      "bezug": "Das Tätigkeitswort mit einer inhaltlichen Frage finden.",
+      "grenze": "Wortartbenennung und formale Verbprobe bleiben offen."
+    },
+    {
+      "id": "deutsch-3-wortbau-v1",
+      "LU": "D.5.D.1",
+      "BE": "D.5.D.1",
+      "bezug": "Ein zusammengesetztes Nomen seiner Bedeutung zuordnen.",
+      "grenze": "Die beiden Wortstämme müssen nicht selbst herausgelöst werden."
+    },
+    {
+      "id": "deutsch-3-perspektive-v1",
+      "LU": "D.2.C.1",
+      "BE": "D.2.C.1",
+      "bezug": "Das erzählende Ich anhand seiner Sitzposition bestimmen.",
+      "grenze": "Die Auswahl verlangt weder einen Perspektivwechsel noch eine eigene Erzählung."
+    },
+    {
+      "id": "deutsch-4-zeit-v1",
+      "LU": "D.5.D.1.c",
+      "BE": "D.5.D.1.c",
+      "bezug": "Die vorgegebene Zeitform unter drei Satzfassungen erkennen.",
+      "grenze": "Das Kind muss die Verbform weder frei bilden noch selbst benennen."
+    },
+    {
+      "id": "deutsch-4-hinweis-v1",
+      "LU": "D.2.C.1",
+      "BE": "D.2.C.1",
+      "bezug": "Eine plausible Ursache zu zwei Hinweisen in einer kurzen Szene wählen.",
+      "grenze": "Nur eine naheliegende Folgerung. Keine eigene Begründung oder umfassende Deutung."
+    },
+    {
+      "id": "deutsch-4-synonym-v1",
+      "LU": "D.2.A.1",
+      "BE": "D.2.A.1",
+      "bezug": "Eine passende Umschreibung für ein Wort aus einem Satz auswählen.",
+      "grenze": "Vorwissen und Erschliessen aus dem Zusammenhang lassen sich nicht trennen."
+    },
+    {
+      "id": "deutsch-5-bezug-v1",
+      "LU": "D.5.C.1.d",
+      "BE": "D.5.C.1.d",
+      "bezug": "Den Bezug eines Pronomens auf die erwähnte Person erkennen.",
+      "grenze": "Die Wahl zeigt keine selbstständige grammatische Analyse."
+    },
+    {
+      "id": "deutsch-5-komma-v1",
+      "LU": "D.5.E.1.d",
+      "BE": "D.5.E.1.d",
+      "bezug": "Das Komma zwischen zwei leicht unterscheidbaren Satzteilen erkennen.",
+      "grenze": "Ein vorbereiteter Einzelfall belegt keine freie Zeichensetzung oder Regelbegründung."
+    },
+    {
+      "id": "deutsch-5-vergleich-v1",
+      "LU": "D.6.C.1.e",
+      "BE": "D.6.C.1.e",
+      "bezug": "Einen bildhaften Vergleich von zwei wörtlichen Aussagen unterscheiden.",
+      "grenze": "Die Wirkung des Vergleichs im literarischen Zusammenhang bleibt offen."
+    },
+    {
+      "id": "deutsch-6-indirekt-v1",
+      "LU": "D.5.C.1.d",
+      "BE": "D.5.C.1.d",
+      "bezug": "Die Bedeutung einer abgeschwächten Verneinung an einer Umschreibung erkennen.",
+      "grenze": "Die Wahl zeigt nicht, ob die einzelnen Wörter und ihre Wirkung erklärt werden können."
+    },
+    {
+      "id": "deutsch-6-sicht-v1",
+      "LU": "D.2.C.1",
+      "BE": "D.2.C.1",
+      "bezug": "Zwischen dem Berichteten und unbekannten Gedanken einer Figur unterscheiden.",
+      "grenze": "Die Motive der Figur und eine begründete Deutung bleiben offen."
+    },
+    {
+      "id": "deutsch-6-argument-v1",
+      "LU": "D.2.B.1",
+      "BE": "D.2.B.1",
+      "bezug": "Den sachlich passenden Grund für einen Sitzplatz auswählen.",
+      "grenze": "Nur Bezug zum Verstehen von Sachinformationen. Eigenes Argumentieren ist nicht beobachtbar."
+    },
+    {
+      "id": "englisch-3-farbe-v1",
+      "LU": "FS1E.2.A.1",
+      "BE": null,
+      "bezug": "Das Farbmerkmal aus einem kurzen Suchauftrag auswählen.",
+      "grenze": "Auch das Erkennen nur eines Farbworts kann genügen. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-3-tiere-v1",
+      "LU": "FS1E.2.A.1",
+      "BE": null,
+      "bezug": "Ein Tier aus einem englischen Satz der deutschen Bezeichnung zuordnen.",
+      "grenze": "Die Satzbeziehung und eine eigene Übersetzung bleiben offen. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-3-gruss-v1",
+      "LU": "FS1E.5.B.1",
+      "BE": null,
+      "bezug": "Die passende englische Morgenbegrüssung wiedererkennen.",
+      "grenze": "Ein Gruss wird gewählt und nicht selbst gesprochen. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-4-lage-v1",
+      "LU": "FS1E.2.A.1.a",
+      "BE": null,
+      "bezug": "Die Ortsangabe in einer einfachen Mitteilung finden.",
+      "grenze": "Das selbstständige Formulieren einer Ortsangabe wird nicht geprüft. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-4-zahl-v1",
+      "LU": "FS1E.2.A.1.a",
+      "BE": null,
+      "bezug": "Die verlangte Billetanzahl aus einer kurzen Nachricht herauslesen.",
+      "grenze": "Das isolierte Zahlwort kann für die Auswahl genügen. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-4-wunsch-v1",
+      "LU": "FS1E.5.B.1",
+      "BE": null,
+      "bezug": "Die passende Wendung zu einem Getränkewunsch auswählen.",
+      "grenze": "Keine freie Bitte und kein beobachtetes Gespräch. In Bern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "englisch-5-uhr-v1",
+      "LU": "FS1E.2.A.1.a",
+      "BE": "FS2E.2.A.1.a",
+      "bezug": "Einem kurzen Treffvorschlag eine Uhrzeit zuordnen.",
+      "grenze": "Die Umrechnung ins 24-Stunden-Format beeinflusst die Wahl ebenfalls."
+    },
+    {
+      "id": "englisch-5-weg-v1",
+      "LU": "FS1E.2.A.1.b",
+      "BE": "FS2E.2.A.1.b",
+      "bezug": "Den zweiten Auftrag einer kurzen Weganweisung auswählen.",
+      "grenze": "Ob der ganze Weg verstanden oder umgesetzt wurde, bleibt offen."
+    },
+    {
+      "id": "englisch-5-vergleich-v1",
+      "LU": "FS1E.2.A.1",
+      "BE": "FS2E.2.A.1",
+      "bezug": "Die Richtung eines Geschwindigkeitsvergleichs identifizieren.",
+      "grenze": "Das Bilden eigener Vergleichsformen ist nicht zu sehen."
+    },
+    {
+      "id": "englisch-6-ausnahme-v1",
+      "LU": "FS1E.2.A.1.b",
+      "BE": "FS2E.2.A.1.b",
+      "bezug": "Die Ausnahme in der Öffnungsregel eines Museums finden.",
+      "grenze": "Ein einzelner Wochentag kann die Wahl verraten."
+    },
+    {
+      "id": "englisch-6-einladung-v1",
+      "LU": "FS1E.2.A.1.b",
+      "BE": "FS2E.2.A.1.b",
+      "bezug": "Mitnehmen und Zurücklassen in einer kurzen Aufforderung unterscheiden.",
+      "grenze": "Die Auswahl zeigt keine selbst formulierte Sprachmittlung."
+    },
+    {
+      "id": "englisch-6-zeitfolge-v1",
+      "LU": "FS1E.2.A.1",
+      "BE": "FS2E.2.A.1",
+      "bezug": "Aus einer vorangestellten Zeitangabe die erste Handlung ableiten.",
+      "grenze": "Ein einzelnes Satzgefüge erlaubt keine Aussage über das Verstehen längerer Geschichten."
+    },
+    {
+      "id": "franzoesisch-3-gruss-v1",
+      "LU": null,
+      "BE": "FS1F.5.B.1",
+      "bezug": "Die passende französische Tagesbegrüssung auswählen.",
+      "grenze": "Kein eigener mündlicher oder schriftlicher Gruss. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-3-farbe-v1",
+      "LU": null,
+      "BE": "FS1F.2.A.1",
+      "bezug": "Einer kurzen Nomengruppe ein Farbwort zuordnen.",
+      "grenze": "Die Wortwahl alleine zeigt kein Satzverständnis oder Bildverstehen. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-3-familie-v1",
+      "LU": null,
+      "BE": "FS1F.2.A.1",
+      "bezug": "Die im Vorstellungssatz bezeichnete Verwandtschaft erkennen.",
+      "grenze": "Eine selbst formulierte Vorstellung bleibt offen. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-4-ort-v1",
+      "LU": null,
+      "BE": "FS1F.2.A.1.a",
+      "bezug": "Die Position des Buches in einer kurzen Mitteilung bestimmen.",
+      "grenze": "Die eigene Verwendung der Ortspräposition ist nicht beobachtbar. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-4-snack-v1",
+      "LU": null,
+      "BE": "FS1F.2.A.1",
+      "bezug": "Einer höflichen Bitte das gewünschte Lebensmittel zuordnen.",
+      "grenze": "Das Erkennen eines Nomens kann genügen. Die Höflichkeitsform bleibt ungeprüft. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-4-monat-v1",
+      "LU": null,
+      "BE": "FS1F.2.A.1.a",
+      "bezug": "Den Monat aus einer persönlichen Datumsangabe auswählen.",
+      "grenze": "Das Benennen eines eigenen Geburtstags wird nicht geprüft. In Luzern wird diese Klassenkarte nicht angeboten."
+    },
+    {
+      "id": "franzoesisch-5-einladung-v1",
+      "LU": "FS2F.2.A.1.b",
+      "BE": "FS1F.2.A.1.b",
+      "bezug": "Tag und Uhrzeit einer Einladung gemeinsam zuordnen.",
+      "grenze": "Die Auswahl prüft keine eigene Antwort auf die Einladung."
+    },
+    {
+      "id": "franzoesisch-5-weg-v1",
+      "LU": "FS2F.2.A.1.b",
+      "BE": "FS1F.2.A.1.b",
+      "bezug": "Wegmarke und Abbiegerichtung einer Anweisung zuordnen.",
+      "grenze": "Weder Ausführung noch freie Wegbeschreibung sind zu beobachten."
+    },
+    {
+      "id": "franzoesisch-5-menge-v1",
+      "LU": "FS2F.2.A.1.a",
+      "BE": "FS1F.2.A.1.a",
+      "bezug": "Die Zahl freier Plätze einer kurzen Mitteilung entnehmen.",
+      "grenze": "Die Zuordnung eines Zahlworts kann bereits ausreichen."
+    },
+    {
+      "id": "franzoesisch-6-verneinung-v1",
+      "LU": "FS2F.2.A.1.b",
+      "BE": "FS1F.2.A.1.b",
+      "bezug": "Eine verneinte Abfahrtsmeldung dem passenden Zeitraum zuordnen.",
+      "grenze": "Das selbstständige Bilden der Verneinung bleibt offen."
+    },
+    {
+      "id": "franzoesisch-6-folge-v1",
+      "LU": "FS2F.2.A.1",
+      "BE": "FS1F.2.A.1",
+      "bezug": "Die frühere der genannten Handlungen auswählen.",
+      "grenze": "Keine eigenständige Nacherzählung oder Bestimmung einer Zeitform."
+    },
+    {
+      "id": "franzoesisch-6-verschoben-v1",
+      "LU": "FS2F.2.A.1.b",
+      "BE": "FS1F.2.A.1.b",
+      "bezug": "Aus einer Terminänderung den neuen Tag samt Uhrzeit auswählen.",
+      "grenze": "Eine frei formulierte Mitteilung oder Kalendereintragung bleibt offen."
+    },
+    {
+      "id": "nmg-1-tier-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Das Gefieder dient als Merkmal, um die Amsel zu erkennen.",
+      "grenze": "Ob das Kind weitere Vögel anhand eigener Beobachtungen ordnen kann, bleibt offen."
+    },
+    {
+      "id": "nmg-1-pflanze-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Das Kind ordnet die Wurzel dem unterirdischen Teil der Bohnenpflanze zu.",
+      "grenze": "Die Aufgabe verlangt weder eine Beobachtung der Wurzel noch eine Erklärung ihrer Funktion."
+    },
+    {
+      "id": "nmg-1-sinn-v1",
+      "LU": "NMG.4",
+      "BE": "NMG.4",
+      "bezug": "Das Kind verbindet den Glockenton mit dem Ohr als Sinnesorgan.",
+      "grenze": "Wie das Hören funktioniert, bleibt offen."
+    },
+    {
+      "id": "nmg-2-wasser-v1",
+      "LU": "NMG.3",
+      "BE": "NMG.3",
+      "bezug": "Beim Erwärmen geht das Wasser im Eiswürfel vom festen in den flüssigen Zustand über.",
+      "grenze": "Die Auswahl erfasst das Ergebnis des Schmelzens. Den Verlauf untersucht das Kind hier nicht."
+    },
+    {
+      "id": "nmg-2-jahr-v1",
+      "LU": "NMG.9",
+      "BE": "NMG.9",
+      "bezug": "Das Kind ordnet den Dezember am Ende des Kalenderjahres ein.",
+      "grenze": "Daraus lässt sich nicht ableiten, ob es Zeitspannen im Kalender bestimmen kann."
+    },
+    {
+      "id": "nmg-2-karte-v1",
+      "LU": "NMG.8",
+      "BE": "NMG.8",
+      "bezug": "Das Kind erkennt den Stern als vorgegebenes Planzeichen für den Bahnhof.",
+      "grenze": "Das Zeichen ist im Text erklärt. Einen Ort auf einem Plan zu finden, bleibt offen."
+    },
+    {
+      "id": "nmg-3-schatten-v1",
+      "LU": "NMG.4",
+      "BE": "NMG.4",
+      "bezug": "Die Lage der Lichtquelle hilft, den Schatten des Holzklotzes zu verorten.",
+      "grenze": "Die Aufgabe zeigt nicht, ob das Kind die Wirkung einer verschobenen Lampe untersuchen kann."
+    },
+    {
+      "id": "nmg-3-beruf-v1",
+      "LU": "NMG.6",
+      "BE": "NMG.6",
+      "bezug": "Das Kind verbindet die Billettkontrolle mit einem Beruf im Zug.",
+      "grenze": "Weitere Aufgaben des Berufs oder die Arbeitsbedingungen kommen nicht vor."
+    },
+    {
+      "id": "nmg-3-zeit-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Das Kind erkennt den Keimling als frühes Stadium der Eiche.",
+      "grenze": "Die Wahl eines Stadiums belegt keine eigene Beobachtung des Wachstums."
+    },
+    {
+      "id": "nmg-4-vergleich-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Kind erkennt im Vergleich zweier Töpfe die unterschiedliche Wassergabe.",
+      "grenze": "Ohne genannte Pflanze, untersuchte Stoffeigenschaft oder Messgrösse bleibt der fachliche Bereich offen."
+    },
+    {
+      "id": "nmg-4-gemeinde-v1",
+      "LU": "NMG.8",
+      "BE": "NMG.8",
+      "bezug": "Wer einen Quartierplatz plant, kann verschiedene Nutzungswünsche bei der Bevölkerung erfragen.",
+      "grenze": "Die Aufgabe fragt nur nach der Auswahl der Personen. Wie das Kind Wünsche in einen Plan einbezieht, bleibt offen."
+    },
+    {
+      "id": "nmg-4-richtung-v1",
+      "LU": "NMG.8",
+      "BE": "NMG.8",
+      "bezug": "Das Kind leitet aus der Nordausrichtung einer Karte die Richtung Osten ab.",
+      "grenze": "Die Orientierung im Gelände oder auf einer gedrehten Karte wird nicht geprüft."
+    },
+    {
+      "id": "nmg-5-versuch-v1",
+      "LU": "NMG.3",
+      "BE": "NMG.3",
+      "bezug": "Das schwimmende Holzstück widerlegt die Vermutung, dass alle schweren Gegenstände sinken.",
+      "grenze": "Die Auswahl zeigt, ob das Kind das Gegenbeispiel erkennt. Eine Erklärung des Auftriebs steht aus."
+    },
+    {
+      "id": "nmg-5-arbeit-v1",
+      "LU": "NMG.6",
+      "BE": "NMG.6",
+      "bezug": "Das Kind ordnet das Mahlen des Getreides der Mühle zu.",
+      "grenze": "Aus diesem Produktionsschritt lässt sich keine Kenntnis des ganzen Wegs vom Korn zum Brot ableiten."
+    },
+    {
+      "id": "nmg-5-quellen-v1",
+      "LU": "NMG.9",
+      "BE": "NMG.9",
+      "bezug": "Das Kind erkennt eine Aufnahme vom Bahnhofbau als Quelle aus der Bauzeit.",
+      "grenze": "Das Aufnahmedatum ergibt sich aus dem Text. Herkunft und Aussagekraft des Fotos prüft das Kind nicht selbst."
+    },
+    {
+      "id": "nmg-6-daten-v1",
+      "LU": "NMG.4",
+      "BE": "NMG.4",
+      "bezug": "Das Kind vergleicht die Angaben zum Niederschlag an zwei Tagen in Bern.",
+      "grenze": "Zwei Tage reichen für einen Wettervergleich. Ob das Kind Klimadaten auswerten kann, bleibt offen."
+    },
+    {
+      "id": "nmg-6-versuchgrenze-v1",
+      "LU": "NMG.2",
+      "BE": "NMG.2",
+      "bezug": "Beim Vergleich zweier Pflanzen erkennt das Kind, dass sich neben dem Licht auch die Wassergabe unterscheidet.",
+      "grenze": "Die Aufgabe liefert keine getrennten Ergebnisse zu beiden Einflüssen und verlangt keinen eigenen Versuchsplan."
+    },
+    {
+      "id": "nmg-6-mitreden-v1",
+      "LU": "NMG.10",
+      "BE": "NMG.10",
+      "bezug": "Die Befragung der Kinder bringt deren Ideen in die Planung der Gemeinde ein.",
+      "grenze": "Die Wahl einer Befragung belegt weder eigene Mitwirkung noch einen Einfluss auf den Entscheid."
+    },
+    {
+      "id": "informatik-1-muster-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Kind setzt einen Farbwechsel fort.",
+      "grenze": "Die Folge lässt sich durch Mustererkennung lösen. Ein Bezug zu einer formalen Anweisung oder Datenstruktur bleibt offen."
+    },
+    {
+      "id": "informatik-1-ablauf-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind verfolgt zwei entgegengesetzte Roboterschritte bis zur Endposition.",
+      "grenze": "Die Bewegungen sind gegeben. Eine eigene Befehlsfolge entsteht dabei nicht."
+    },
+    {
+      "id": "informatik-1-sortieren-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Die Form bestimmt, welche Gegenstände trotz verschiedener Farben zusammengehören.",
+      "grenze": "Das Merkmal steht fest. Ob das Kind selbst ein geeignetes Ordnungskriterium findet, bleibt offen."
+    },
+    {
+      "id": "informatik-2-zeichen-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind übersetzt zwei Zeichen mit einer vorgegebenen Zuordnung in Handlungen.",
+      "grenze": "Eine eigene Darstellung der Handlungen entwickelt das Kind dabei nicht."
+    },
+    {
+      "id": "informatik-2-folge-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind verfolgt von einem Startfeld aus eine zweimal ausgeführte Bewegung.",
+      "grenze": "Die Endposition lässt sich auch durch Weiterzählen finden. Das Verständnis von Programmschleifen bleibt offen."
+    },
+    {
+      "id": "informatik-2-medium-v1",
+      "LU": "MI.1",
+      "BE": "MI.1",
+      "bezug": "Das Kind erkennt eine Tonaufnahme als geeignetes Medium für eine Melodie.",
+      "grenze": "Eine Aufnahme herzustellen oder abzuspielen gehört nicht zur Aufgabe."
+    },
+    {
+      "id": "informatik-3-schleife-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind erkennt die Reihenfolge der Schritte, wenn ein ganzer Befehlsblock zweimal abläuft.",
+      "grenze": "Die Anzahl der Durchläufe steht fest. Eine eigene Schleife wird nicht programmiert."
+    },
+    {
+      "id": "informatik-3-filter-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Bei der Auswahl einer Form gelten Grösse und Farbe gleichzeitig als Filter.",
+      "grenze": "Die Aufgabe verlangt keine eigene Filterregel und keinen Test an weiteren Daten."
+    },
+    {
+      "id": "informatik-3-quelle-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Kind erkennt ein persönliches Urteil über einen Bus.",
+      "grenze": "Die Sätze haben keinen erkennbaren Medienkontext. Eine Zuordnung zur Beurteilung von Medienbeiträgen wäre unsicher."
+    },
+    {
+      "id": "informatik-4-verzweigung-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Bei ausbleibendem Regen bestimmt das Kind die Ausgabe des Sonst-Zweigs.",
+      "grenze": "Die Aufgabe behandelt nur einen Fall. Ob das Kind beide Zweige selbst formulieren kann, bleibt offen."
+    },
+    {
+      "id": "informatik-4-daten-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind erkennt den Buchtitel als nötige Angabe für die gewünschte Sortierung.",
+      "grenze": "Die Bücher müssen weder geordnet noch in einer Datenstruktur erfasst werden."
+    },
+    {
+      "id": "informatik-4-pixel-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Kind berechnet die Anzahl Kästchen eines rechteckigen Rasters.",
+      "grenze": "Die Bezeichnung Pixel ist vorgegeben. Die Rechnung allein zeigt kein Verständnis der digitalen Bilddarstellung."
+    },
+    {
+      "id": "informatik-5-testfall-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind wählt eine Eingabe, bei der zwei Rechenprogramme verschiedene Ergebnisse liefern.",
+      "grenze": "Ein einzelner Testfall zeigt einen Unterschied. Eine systematische Prüfung beider Programme bleibt offen."
+    },
+    {
+      "id": "informatik-5-beleg-v1",
+      "LU": "MI.1",
+      "BE": "MI.1",
+      "bezug": "Das Kind erkennt den Verweis auf eine datierte Messreihe als Möglichkeit, einen Pegelstand zu prüfen.",
+      "grenze": "Die Aufgabe verlangt weder das Aufrufen der Quelle noch einen Abgleich der Werte."
+    },
+    {
+      "id": "informatik-5-fehler-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Beim Nachvollziehen einer Schrittfolge erkennt das Kind den zusätzlichen Schritt vor der Wiederholung.",
+      "grenze": "Ob das Kind den Ablauf korrigieren und die Änderung testen kann, bleibt offen."
+    },
+    {
+      "id": "informatik-6-bedingung-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind wendet zwei strenge Vergleiche gemeinsam auf eine mögliche Programmeingabe an.",
+      "grenze": "Die Aufgabe lässt sich auch als Zahlenvergleich lösen. Eine eigene Bedingung in einem Programm ist nicht verlangt."
+    },
+    {
+      "id": "informatik-6-schleifen-v1",
+      "LU": "MI.2",
+      "BE": "MI.2",
+      "bezug": "Das Kind zählt, wie oft das lange Signal in einer wiederholten Gruppe vorkommt.",
+      "grenze": "Ein langes Signal pro Gruppe genügt zum Zählen. Das Verständnis verschachtelter Schleifen bleibt offen."
+    },
+    {
+      "id": "informatik-6-ausschnitt-v1",
+      "LU": "MI.1",
+      "BE": "MI.1",
+      "bezug": "Das Kind erkennt, dass ein Foto des vorderen Zugteils nur über diesen Ausschnitt Auskunft gibt.",
+      "grenze": "Die Bildgrenze steht im Text. Die Wirkung selbst gewählter Bildausschnitte wird nicht untersucht."
+    },
+    {
+      "id": "musik-1-klang-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Die Karte fragt nach dem Lautstärkeverlauf eines ausklingenden Tons.",
+      "grenze": "Das Glöckchen erklingt nicht. Die Wahl belegt keine Hörunterscheidung."
+    },
+    {
+      "id": "musik-1-pause-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Die beschriebene Stille gehört zur zeitlichen Gliederung eines Liedes.",
+      "grenze": "Das Kind hält keine Pause im gemeinsamen Puls ein."
+    },
+    {
+      "id": "musik-1-paar-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Gezählt werden geschriebene Klatschimpulse. Eine musikalische Unterscheidung ist dafür nicht erforderlich.",
+      "grenze": "Weder das Klatschen noch die Länge der Pause wird beobachtet."
+    },
+    {
+      "id": "musik-2-tempo-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Der Ausdruck «schneller» wird der musikalischen Grösse Tempo zugeordnet.",
+      "grenze": "Ein Tempowechsel wird weder gehört noch ausgeführt."
+    },
+    {
+      "id": "musik-2-saite-v1",
+      "LU": "MU.4.C.1",
+      "BE": "MU.4.C.1",
+      "bezug": "Die Wahl verbindet ein Instrument mit der Klangerzeugung durch Zupfen.",
+      "grenze": "Spieltechnik und Klangunterscheidung bleiben offen."
+    },
+    {
+      "id": "musik-2-echo-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Die Abfolge kurzer und langer Töne wird als beschriebenes Muster verglichen.",
+      "grenze": "Ein Textvergleich genügt. Das Kind gibt kein gehörtes Motiv wieder."
+    },
+    {
+      "id": "musik-3-melodie-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Die Reihenfolge zweier Tonhöhen wird mit der Richtung einer Melodie verbunden.",
+      "grenze": "Ein höherer Ton wird sprachlich vorgegeben, weder erkannt noch gesungen."
+    },
+    {
+      "id": "musik-3-lautstaerke-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Lautstärke und Höhe werden in einer beschriebenen Klangänderung unterschieden.",
+      "grenze": "Die App beobachtet weder das Hören noch das Steuern der eigenen Stimme."
+    },
+    {
+      "id": "musik-3-form-v1",
+      "LU": "MU.2.A.1",
+      "BE": "MU.2.A.1",
+      "bezug": "Die Wiederkehr eines Liedteils wird an einer Buchstabenfolge bestimmt.",
+      "grenze": "Die Buchstaben reichen aus. Ein Formteil wird nicht hörend erkannt."
+    },
+    {
+      "id": "musik-4-puls-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Die Dauer eines Tons wird auf die Schläge eines Takts bezogen.",
+      "grenze": "Die Zahl kann durch Subtraktion gefunden werden. Taktgefühl bleibt offen."
+    },
+    {
+      "id": "musik-4-kanon-v1",
+      "LU": "MU.1.A.1",
+      "BE": "MU.1.A.1",
+      "bezug": "Die Wahl benennt das versetzte Einsetzen derselben Melodie im Kanon.",
+      "grenze": "Die eigene Stimme in einer Gruppe zu halten wird nicht erprobt."
+    },
+    {
+      "id": "musik-4-rhythmus-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Die Karte trennt das Verhältnis von Tondauern vom Spieltempo.",
+      "grenze": "Das rhythmische Muster wird nicht in zwei Tempi ausgeführt."
+    },
+    {
+      "id": "musik-5-werte-v1",
+      "LU": "MU.6.B.1",
+      "BE": "MU.6.B.1",
+      "bezug": "Die Wahl setzt zwei benannte Notenwerte in Beziehung.",
+      "grenze": "Sie zeigt weder das Lesen einer Notenzeile noch das Spielen der Werte."
+    },
+    {
+      "id": "musik-5-gruppe-v1",
+      "LU": "MU.6.A.1",
+      "BE": "MU.6.A.1",
+      "bezug": "Eine Folge betonter und unbetonter Schläge wird dem Dreiertakt zugeordnet.",
+      "grenze": "Die Betonung wird nicht gehört oder selbst gesetzt."
+    },
+    {
+      "id": "musik-5-begriffe-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Dynamikangabe ist als Wort gefragt. Der engere Bezug zur Notation liegt im späteren Zyklus.",
+      "grenze": "Keine Zuordnung als Primarstufenbeleg. Das Kind liest kein Notenbild und spielt kein Crescendo."
+    },
+    {
+      "id": "musik-6-tempozahl-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Der Rechenschritt wandelt eine Häufigkeit in einen Zeitabstand um. Musik dient als Kontext.",
+      "grenze": "Ein vorgegebener Puls wird weder aufgenommen noch gehalten."
+    },
+    {
+      "id": "musik-6-aufnahme-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Frage trennt die Übereinstimmung einer Aufnahme von der Person am Instrument. Kein eindeutiger Musikcode.",
+      "grenze": "Die Wahl belegt keine eigene Aufführung oder Urheberschaft."
+    },
+    {
+      "id": "musik-6-variation-v1",
+      "LU": "MU.4.C.1",
+      "BE": "MU.4.C.1",
+      "bezug": "Bei unverändertem Thema wird der Instrumentenwechsel mit der Klangfarbe verbunden.",
+      "grenze": "Es erklingen keine Instrumente. Das Erkennen von Klangfarben nach Gehör bleibt offen."
+    },
+    {
+      "id": "gestalten-1-linie-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Die Rundung eines Rands wird als Eigenschaft einer Linie benannt.",
+      "grenze": "Eine Kontur wird weder betrachtet noch eigenständig gezeichnet."
+    },
+    {
+      "id": "gestalten-1-hell-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine helle Linie wird zu einem dunklen Bildgrund in Beziehung gesetzt.",
+      "grenze": "Es gibt keine sichtbare Materialprobe und keine eigene Kontrastgestaltung."
+    },
+    {
+      "id": "gestalten-1-form-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine geometrische Grundform wird über ihre Eckenzahl bestimmt.",
+      "grenze": "Die Wortwahl gelingt auch mit Geometriewissen. Eine Form wird nicht gestaltet."
+    },
+    {
+      "id": "gestalten-2-spur-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Die Form einer Stempelfläche wird mit ihrem erwarteten Abdruck verbunden.",
+      "grenze": "Es gibt keine Druckprobe und keine Beobachtung der Werkzeugführung."
+    },
+    {
+      "id": "gestalten-2-mischung-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Die Auswahl sagt die Helligkeitsänderung beim Mischen voraus.",
+      "grenze": "Weder Farbauftrag noch Mischverhältnis oder tatsächliches Farbergebnis werden geprüft."
+    },
+    {
+      "id": "gestalten-2-bildteil-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Ortsangabe in der Frage wird sprachlich wiederholt. Eine bildnerische Entscheidung ist nicht nötig.",
+      "grenze": "Keine beobachtbare Bildaufteilung oder Platzierung auf dem Blatt."
+    },
+    {
+      "id": "gestalten-3-davor-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Die beschriebene Verdeckung dient als Hinweis auf räumliche Tiefe.",
+      "grenze": "Die Karte enthält keine Abbildung und prüft keine eigene Raumdarstellung."
+    },
+    {
+      "id": "gestalten-3-muster-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Eine Reihung aus Punkten und Strichen wird im Text fortgesetzt.",
+      "grenze": "Eine regelmässige Folge genügt zur Lösung. Bildwirkung und Ausführung bleiben offen."
+    },
+    {
+      "id": "gestalten-3-flaeche-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Die Karte ordnet ein zusammengesetztes Bild dem Verfahren der Collage zu.",
+      "grenze": "Kein Zusammenstellen von Materialien oder Gestalten von Übergängen."
+    },
+    {
+      "id": "gestalten-4-sicht-v1",
+      "LU": "BG.1.A.2",
+      "BE": "BG.1.A.2",
+      "bezug": "Die Wahl bezieht die Blickrichtung von oben auf sichtbare Gebäudeteile.",
+      "grenze": "Eine reale Ansicht wird weder untersucht noch gezeichnet."
+    },
+    {
+      "id": "gestalten-4-kontrast-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Die Karte fragt nach dem Helligkeitsunterschied zweier Farben.",
+      "grenze": "Sie zeigt nur Farbnamen. Das Kind vergleicht keine Farbflächen und setzt keinen Kontrast ein."
+    },
+    {
+      "id": "gestalten-4-kriterium-v1",
+      "LU": "BG.2.B.1",
+      "BE": "BG.2.B.1",
+      "bezug": "Beschriebene Formgruppen werden auf eine Vorgabe für runde Elemente geprüft.",
+      "grenze": "Die Wahl belegt weder eine eigene Komposition noch die Beurteilung eines fertigen Werks."
+    },
+    {
+      "id": "gestalten-5-ausschnitt-v1",
+      "LU": "BG.3.B.1",
+      "BE": "BG.3.B.1",
+      "bezug": "Ein enger Bildausschnitt begrenzt die Information über den dargestellten Fuchs.",
+      "grenze": "Es wird kein Foto bearbeitet. Die Wirkung verschiedener Ausschnitte bleibt ungeprüft."
+    },
+    {
+      "id": "gestalten-5-tiefe-v1",
+      "LU": "BG.1.A.2",
+      "BE": "BG.1.A.2",
+      "bezug": "Die Karte verknüpft Entfernung und scheinbare Grösse im Bild.",
+      "grenze": "Die Wahl ersetzt weder den Vergleich realer Bilder noch eine perspektivische Zeichnung."
+    },
+    {
+      "id": "gestalten-5-druck-v1",
+      "LU": "BG.2.C.1",
+      "BE": "BG.2.C.1",
+      "bezug": "Die Anordnung eines Buchstabens wird auf den späteren Stempelabdruck bezogen.",
+      "grenze": "Nur thematische Nähe zum Drucken. Die Spiegelung ist später ausdrücklich benannt. Kein eigener Druck."
+    },
+    {
+      "id": "gestalten-6-perspektive-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Benennen des Fluchtpunkts ist im Fachlehrplan erst im späteren Zyklus ausdrücklich verankert.",
+      "grenze": "Keine Zuordnung als Primarstufenbeleg. Ein Fluchtpunkt wird nicht konstruiert."
+    },
+    {
+      "id": "gestalten-6-beleg-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Frage betrifft die Urheberschaft. Für diesen Schluss aus Ähnlichkeit allein ist kein eindeutiger Fachbezug belegt.",
+      "grenze": "Die Wahl liefert keinen Nachweis über die Entstehung oder Qualität eines eigenen Werks."
+    },
+    {
+      "id": "gestalten-6-entwurf-v1",
+      "LU": "BG.3.B.1",
+      "BE": "BG.3.B.1",
+      "bezug": "Die beabsichtigte Wirkung eines Plakats wird mit einer Prüfung seiner Lesbarkeit verbunden.",
+      "grenze": "Es werden weder Plakate verglichen noch Schrift und Bild selbst gestaltet."
+    },
+    {
+      "id": "technik-1-falten-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Die Wahl beschreibt die sichtbare Folge des Papierfaltens.",
+      "grenze": "Die App sieht weder das Falten noch die Genauigkeit einer Kante."
+    },
+    {
+      "id": "technik-1-stoff-v1",
+      "LU": "TTG.2.E.1",
+      "BE": "TTG.2.E.1",
+      "bezug": "Ein Material wird nach seiner Biegsamkeit für das Umhüllen ausgewählt.",
+      "grenze": "Materialgefühl und tatsächliche Verarbeitung bleiben offen."
+    },
+    {
+      "id": "technik-1-rollen-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Das Rad wird als beweglicher Teil eines Fahrzeugs erkannt.",
+      "grenze": "Ein Modell wird weder gebaut noch auf seine Rollfähigkeit geprüft."
+    },
+    {
+      "id": "technik-2-verbinden-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Die Wahl unterscheidet eine lösbare von einer festen Verbindung.",
+      "grenze": "Die Verbindung wird nicht hergestellt. Haltbarkeit und Handhabung bleiben offen."
+    },
+    {
+      "id": "technik-2-faden-v1",
+      "LU": "TTG.2.C.1",
+      "BE": "TTG.2.C.1",
+      "bezug": "Die farbige Streifenfolge eines Textils wird fortgeführt.",
+      "grenze": "Ein sprachliches Muster reicht zur Lösung. Die Gestaltung eines Schals bleibt offen."
+    },
+    {
+      "id": "technik-2-plan-v1",
+      "LU": "TTG.2.A.3",
+      "BE": "TTG.2.A.3",
+      "bezug": "Ein Entwurf wird als Möglichkeit zum Prüfen der Fensteranordnung gewählt.",
+      "grenze": "Das Kind erstellt keinen Plan und baut kein Haus."
+    },
+    {
+      "id": "technik-3-weben-v1",
+      "LU": "TTG.2.D.1",
+      "BE": "TTG.2.D.1",
+      "bezug": "Die nächste Fadenlage wird aus einem beschriebenen Webmuster bestimmt.",
+      "grenze": "Die Wahl zeigt keine tatsächliche Fadenführung oder Gewebequalität."
+    },
+    {
+      "id": "technik-3-messen-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Der Vergleich zweier Längen ist auch ohne textile Kenntnisse lösbar. Das Band gibt nur den Kontext.",
+      "grenze": "Die App beobachtet weder das Ausrichten noch ein exaktes Abmessen."
+    },
+    {
+      "id": "technik-3-modell-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Frage trennt sichtbare Modellmerkmale von unbelegten Aussagen zum Bauwerk. Eine Konstruktionsaufgabe fehlt.",
+      "grenze": "Weder Modellbau noch Stabilität oder Tragkraft werden geprüft."
+    },
+    {
+      "id": "technik-4-schnitt-v1",
+      "LU": "TTG.2.A.3",
+      "BE": "TTG.2.A.3",
+      "bezug": "Die geforderte Nahtzugabe fliesst in die Planung der Zuschnittbreite ein.",
+      "grenze": "Die Rechnung ergibt keine Probe für Schnittmuster, Zuschnitt oder Naht."
+    },
+    {
+      "id": "technik-4-vergleich-v1",
+      "LU": "TTG.2.A.2",
+      "BE": "TTG.2.A.2",
+      "bezug": "Die Wahl hält das Material beim Vergleich zweier Brückenformen konstant.",
+      "grenze": "Die Varianten werden nicht gebaut, belastet oder nach Versuchen verbessert."
+    },
+    {
+      "id": "technik-4-bewegung-v1",
+      "LU": "TTG.2.B.1",
+      "BE": "TTG.2.B.1",
+      "bezug": "Die Drehrichtung zweier gekoppelter Zahnräder betrifft die Bewegungsübertragung.",
+      "grenze": "Die Auswahl zeigt keine eigene Konstruktion und keinen Versuch mit einem Getriebe."
+    },
+    {
+      "id": "technik-5-muster-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Ausbeute eines Stoffrests ist bereits gegeben. Das Kind bestimmt bloss die Anzahl Reste.",
+      "grenze": "Keine eigene Schablonenanordnung oder Prüfung des Materialverbrauchs."
+    },
+    {
+      "id": "technik-5-protokoll-v1",
+      "LU": "TTG.1.B.2",
+      "BE": "TTG.1.B.2",
+      "bezug": "Ein Journaleintrag wird als Dokumentation einer Anpassung am Taschenentwurf erkannt.",
+      "grenze": "Das Kind hat die Änderung weder selbst vorgenommen noch dokumentiert."
+    },
+    {
+      "id": "technik-5-massstab-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Umrechnung des Massstabs erfordert keinen Entwurf. Die Modellbank ist hier ein Rechenkontext.",
+      "grenze": "Kein Vermessen, Zeichnen oder Herstellen eines Modells."
+    },
+    {
+      "id": "technik-6-verbrauch-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Bei vorgegebenen Schnittlängen wird eine Restmenge berechnet. Eine technische Entscheidung fehlt.",
+      "grenze": "Schnittführung, tatsächlicher Verschnitt und Materialplanung bleiben offen."
+    },
+    {
+      "id": "technik-6-nachweis-v1",
+      "LU": "TTG.1.B.2",
+      "BE": "TTG.1.B.2",
+      "bezug": "Als Beleg für das Herstellungsverfahren werden Aufnahmen der Arbeitsschritte gewählt.",
+      "grenze": "Es liegt keine eigene Dokumentation vor. Kleben und Nähen werden nicht beobachtet."
+    },
+    {
+      "id": "technik-6-test-v1",
+      "LU": "TTG.2.A.2",
+      "BE": "TTG.2.A.2",
+      "bezug": "Eine Versuchsanordnung für den Vergleich von Modellrädern wird ausgewählt.",
+      "grenze": "Keine reale Rollprobe, Zeitmessung oder konstruktive Verbesserung."
+    },
+    {
+      "id": "sport-1-folge-v1",
+      "LU": "BS.3.A.1",
+      "BE": "BS.3.A.1",
+      "bezug": "Die erste Bewegung wird in einer kurzen Anweisung identifiziert.",
+      "grenze": "Die Reihenfolge wird sprachlich erkannt. Die Gesten werden nicht ausgeführt."
+    },
+    {
+      "id": "sport-1-richtung-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die beschriebene Richtung lässt sich am Satz ablesen. Ein Ziel aus der Ballführung wird nicht angesprochen.",
+      "grenze": "Kein Ball wird verfolgt, geführt oder angenommen."
+    },
+    {
+      "id": "sport-1-punkte-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Anzahl Treffer entsteht durch einfaches Zählen. Eine Spielregel muss nicht angewandt werden.",
+      "grenze": "Treffsicherheit und Teilnahme am Spiel bleiben offen."
+    },
+    {
+      "id": "sport-2-wechsel-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die nächste Person ergibt sich aus einer Namensfolge. Spiel und Rollen sind nicht beschrieben.",
+      "grenze": "Das Einhalten einer Reihenfolge im gemeinsamen Spiel wird nicht beobachtet."
+    },
+    {
+      "id": "sport-2-signal-v1",
+      "LU": "BS.4.A.1",
+      "BE": "BS.4.A.1",
+      "bezug": "Ein vereinbartes Zeichen wird der Startregel eines Spiels zugeordnet.",
+      "grenze": "Erkennen der Regel zeigt noch keine Reaktion im Spiel."
+    },
+    {
+      "id": "sport-2-muster-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Die Position einer Pause in einer kurzen Tanzfolge wird bestimmt.",
+      "grenze": "Die Reihenfolge ist vorgegeben. Die App sieht keine Bewegung zur Musik."
+    },
+    {
+      "id": "sport-3-staffel-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Gefragt wird nach dem vorhergehenden Namen auf einer Liste. Es gibt keinen sportlichen Handlungsschritt.",
+      "grenze": "Eine Staffelübergabe oder ein Lauf wird nicht geprüft."
+    },
+    {
+      "id": "sport-3-bogen-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Endposition auf einer Kreisbahn folgt aus der Form. Es braucht keine Orientierung im Gelände.",
+      "grenze": "Keine Wegfindung während des Laufens."
+    },
+    {
+      "id": "sport-3-spielregel-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Für zwei beschriebene Treffer gilt eine konkrete Wertungsregel.",
+      "grenze": "Nur die angegebene Wertung wird angewandt. Kein Wurf oder Regelverhalten im Spiel wird erfasst."
+    },
+    {
+      "id": "sport-4-zeit-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Die Wahl verknüpft eine kürzere Laufzeit bei gleicher Strecke mit höherer Geschwindigkeit.",
+      "grenze": "Die Zeiten sind vorgegeben. Lauftechnik und eigene Leistung bleiben offen."
+    },
+    {
+      "id": "sport-4-choreo-v1",
+      "LU": "BS.3.C.1",
+      "BE": "BS.3.C.1",
+      "bezug": "Die räumliche Wirkung gleicher Tanzschritte in Gegenrichtungen wird bestimmt.",
+      "grenze": "Die Folge wird nicht getanzt. Gleichgewicht und Rhythmus bleiben offen."
+    },
+    {
+      "id": "sport-4-beobachtung-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Gefragt ist die Herkunft einer Aussage. Der Satz über das Tanzen ist keine beobachtete Bewegung.",
+      "grenze": "Nur die Einordnung als Selbstbericht ist möglich. Üben oder Können sind nicht belegt."
+    },
+    {
+      "id": "sport-5-taktik-v1",
+      "LU": "BS.4.B.1",
+      "BE": "BS.4.B.1",
+      "bezug": "Die Wahl betrifft eine freie Anspielstation gemäss Spielvorgabe.",
+      "grenze": "Die Deckung ist bereits beschrieben. Wahrnehmung im laufenden Spiel und Passgenauigkeit bleiben offen."
+    },
+    {
+      "id": "sport-5-orientierung-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Zwei beschriebene Wegabschnitte werden zur Zielrichtung auf einem Plan verbunden.",
+      "grenze": "Ein Orientierungslauf oder die Nutzung einer echten Karte im Gelände wird nicht beobachtet."
+    },
+    {
+      "id": "sport-5-rhythmus-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Zahl der Wiederholungen ergibt sich durch Division. Ein musikalisches Signal oder eine Bewegung ist nicht erforderlich.",
+      "grenze": "Taktgefühl und das Tanzen einer Folge bleiben offen."
+    },
+    {
+      "id": "sport-6-vergleich-v1",
+      "LU": "BS.1.A.1",
+      "BE": "BS.1.A.1",
+      "bezug": "Die Wahl bestimmt, wann Laufzeiten über dieselbe Strecke verglichen werden können.",
+      "grenze": "Weder eigenes Laufen noch eine Messung oder Trainingssteuerung wird beobachtet."
+    },
+    {
+      "id": "sport-6-teilung-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Aufgabe verteilt eine Zahl gleichmässig. Das Spielfeld ist nur der Rahmen der Rechnung.",
+      "grenze": "Keine Spielorganisation oder sportliche Ausführung wird beobachtet."
+    },
+    {
+      "id": "sport-6-plan-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Frage trennt eine geplante Folge von der tatsächlichen Ausführung. Eine konkrete sportliche Fachentscheidung fehlt.",
+      "grenze": "Nur der Plan liegt vor. Die Drehung und die Qualität des Passes bleiben offen."
+    },
+    {
+      "id": "bne-1-teilen-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die gleiche Verteilung der Äpfel kann ein Gespräch über Gerechtigkeit anregen.",
+      "grenze": "Der BNE-Bezug bleibt indirekt. Die Rechnung erfasst keine Begründung dafür, was fair ist."
+    },
+    {
+      "id": "bne-1-nochmal-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Eine waschbare Znünidose veranschaulicht die mehrfache Nutzung eines Produkts.",
+      "grenze": "BNE ist hier ein Querschnittsthema. Wie oft die Dose genutzt wird und welche Umweltfolgen entstehen, bleibt offen."
+    },
+    {
+      "id": "bne-1-reden-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Zuhören kann anderen die Teilnahme an einem Gespräch erleichtern.",
+      "grenze": "Der Bezug zur Beteiligung ist indirekt. Eine Antwort zeigt nicht, wie das Kind anderen tatsächlich zuhört."
+    },
+    {
+      "id": "bne-2-papier-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Wer die Rückseite für eine Skizze nutzt, spart in dieser Situation ein neues Blatt.",
+      "grenze": "Der Querschnittsbezug betrifft den Papierverbrauch im Einzelfall. Über dauerhafte Gewohnheiten sagt die Wahl nichts aus."
+    },
+    {
+      "id": "bne-2-wunsch-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Zuordnung eines Wunsches kann ein Gespräch über Mitsprache bei der Hofgestaltung vorbereiten.",
+      "grenze": "Der BNE-Bezug bleibt indirekt. Gefragt ist, wer lesen will. Die Kinder handeln keine Lösung aus."
+    },
+    {
+      "id": "bne-2-tausch-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Durch Ausleihen können mehrere Kinder dasselbe Buch nutzen.",
+      "grenze": "Der Querschnittsbezug betrifft die gemeinsame Nutzung. Ob dadurch ein Kauf entfällt, bleibt offen."
+    },
+    {
+      "id": "bne-3-verpackung-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Der Vergleich gleich schwerer Hüllen macht Unterschiede im Verpackungsaufwand sichtbar.",
+      "grenze": "Der Vergleich betrifft nur die Menge. Eine ökologische Bewertung müsste etwa auch das Material berücksichtigen."
+    },
+    {
+      "id": "bne-3-platz-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Der Plan für den Hof berücksichtigt zwei Gruppen mit unterschiedlichen Interessen.",
+      "grenze": "Die Auswahl berührt Mitsprache als Querschnittsthema. Wie die Gruppen gemeinsam entscheiden, bleibt offen."
+    },
+    {
+      "id": "bne-3-wasser-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Differenz zweier Tageswerte kann ein Gespräch über den Umgang mit Wasser eröffnen.",
+      "grenze": "Die Rechnung zeigt nur eine Verbrauchsänderung. Ursache und längerfristige Wirkung bleiben offen."
+    },
+    {
+      "id": "bne-4-teilenfair-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die gleiche Nutzungszeit ist eine mögliche Regel für die Verteilung eines knappen Raums.",
+      "grenze": "Der Bezug zu Gerechtigkeit ist indirekt. Die Aufgabe gibt die Regel vor und fragt nicht nach den Bedürfnissen beider Gruppen."
+    },
+    {
+      "id": "bne-4-reparatur-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Das Befestigen eines Knopfs ermöglicht die weitere Nutzung des Rucksacks.",
+      "grenze": "Der Querschnittsbezug betrifft die Nutzungsdauer. Ob eine Reparatur gelingt oder wie lange sie hält, bleibt offen."
+    },
+    {
+      "id": "bne-4-wege-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Eine zeitlich begrenzte Verkehrszählung kann eine Diskussion über Mobilität vorbereiten.",
+      "grenze": "Der BNE-Bezug bleibt indirekt. Die Zählung erfasst nur eine Stunde und liefert keine Angaben zu Umweltfolgen."
+    },
+    {
+      "id": "bne-5-verteilung-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Standortwahl verbindet die Bedürfnisse von Pflanzen und Menschen bei der Gestaltung eines Platzes.",
+      "grenze": "Die Aufgabe gibt beide Anforderungen vor. Welche Folgen der Plan für weitere Nutzungen hat, bleibt offen."
+    },
+    {
+      "id": "bne-5-vergleich-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Papiermenge pro Kind ermöglicht einen Vergleich des Abfalls in verschieden grossen Klassen.",
+      "grenze": "Der Durchschnitt sagt nichts über einzelne Kinder oder Ursachen aus. Massnahmen zur Abfallvermeidung sind nicht gefragt."
+    },
+    {
+      "id": "bne-5-zweck-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Sitzbank macht das Bedürfnis älterer Gäste nach einer Pause zum Thema der Platzgestaltung.",
+      "grenze": "Der Bezug zur Teilhabe ist indirekt. Das Kind erkennt den genannten Zweck. Die Gäste kommen selbst nicht zu Wort."
+    },
+    {
+      "id": "bne-6-konflikt-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Aufteilung des Wegs verbindet die Interessen zweier Verkehrsgruppen mit dem verfügbaren Platz.",
+      "grenze": "Das Kind erkennt zwei Folgen eines Vorschlags. Wie es diese gewichtet und einen Entscheid begründet, bleibt offen."
+    },
+    {
+      "id": "bne-6-stimmen-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Eine Befragung im Veloclub macht sichtbar, wessen Sicht bei der Beteiligung ausser Betracht bleibt.",
+      "grenze": "Der Querschnittsbezug betrifft die Mitsprache. Die Antworten erlauben keine Aussage über die gesamte Bevölkerung."
+    },
+    {
+      "id": "bne-6-zukunft-v1",
+      "LU": null,
+      "BE": null,
+      "bezug": "Die Frage zum Papierverbrauch verbindet eine bisherige Einsparung mit der Prüfung ihrer Dauer.",
+      "grenze": "Der Querschnittsbezug betrifft den künftigen Verbrauch. Die Aufgabe verlangt keine eigene Messung oder Prognose."
+    }
+  ]
+}
