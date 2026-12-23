@@ -36,7 +36,7 @@ struct LernmaterialTests {
         #expect(alle.count == 390)
     }
 
-    @Test func alleFestenKartenUndFrühereFassungen() throws {
+    @Test func alleFestenKartenUndFruehereFassungen() throws {
         let karten = ReiseKarten.alle + ReiseVertiefung.aktuell
         #expect(karten.count == 276)
         for karte in karten {
@@ -54,7 +54,7 @@ struct LernmaterialTests {
         }
     }
 
-    @Test func rechnenAuchBeiÄlterenSpielständen() throws {
+    @Test func rechnenAuchBeiAelterenSpielstaenden() throws {
         var alle = Set<String>()
         var heute = Set<String>()
         for stufe in 1...6 {
@@ -76,7 +76,7 @@ struct LernmaterialTests {
         #expect(l.sprechtext("2 + 8 = ?") == "2 plus 8 gleich wie viel?")
     }
 
-    @Test func keineFremdeHilfeBeiUngültigerZuordnung() {
+    @Test func keineFremdeHilfeBeiUngueltigerZuordnung() {
         for id in ["", "ma-v1-1", "ma-v1-2-0", "ma-v1-1--2", "ma-v1-1-999999999999999999999", "deutsch-1-reim-v1"] {
             let karte = Reisekarte(id: id, fach: .mathematik, stufe: 1, frage: "?", antworten: ["a","b","c"],
                                    richtig: 0, tipp: "?", grund: "?")
@@ -111,7 +111,7 @@ struct LernmaterialTests {
         #expect(seite.lesestoff(l) == [l.anwenden])
     }
 
-    @Test func mitTippÜbenBleibtFreiwilligUndVerändertDieWahlNicht() throws {
+    @Test func mitTippUebenBleibtFreiwilligUndVeraendertDieWahlNicht() throws {
         var heft = Lernreise()
         try #require(heft.anwenden(.klassenmathe) == true)
         let karte = try #require(heft.runde?.karte)
@@ -127,5 +127,22 @@ struct LernmaterialTests {
         heft.anwenden(.prüfen)
         #expect(heft.runde?.abgabe?.passt == true)
         #expect(heft.merkliste.map(\.id) == [karte.id])
+    }
+
+    @Test func hoerbeispieleInBeidenFremdsprachenSindVollstaendig() throws {
+        var sätze = Set<String>()
+        for fach in [Reisefach.englisch, .franzoesisch] {
+            let ort = fach == .englisch ? Reisekanton.luzern : Reisekanton.bern
+            for stufe in 3...6 {
+                for l in Lernmaterial.themen(fach: fach, stufe: stufe, kanton: ort) {
+                    let satz = try #require(Sprachbeispiel.beispiel(id: l.id))
+                    #expect(sätze.insert(satz.original).inserted)
+                    #expect(!satz.deutsch.isEmpty && satz.original != satz.deutsch)
+                    #expect(satz.original != l.versuchen && satz.original != l.anwenden)
+                }
+            }
+        }
+        #expect(sätze.count == 48)
+        #expect(Sprachbeispiel.beispiel(id: "deutsch-1-reim-v1") == nil)
     }
 }

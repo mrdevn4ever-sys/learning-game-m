@@ -450,6 +450,19 @@ actor Lesestimme {
         return neu.play()
     }
 
+    /// Klang und Sprache teilen einen Player und dieselbe Abbruchlogik.
+    func spielen(_ klang: @Sendable () -> Data) -> Bool {
+        guard !Task.isCancelled else { return true }
+        abbrechen()
+        player = nil
+        schlüssel = []
+        let daten = klang()
+        guard !Task.isCancelled else { return true }
+        guard let neu = try? AVAudioPlayer(data: daten) else { return false }
+        player = neu
+        return neu.play()
+    }
+
     private func abbrechen() {
         nummer &+= 1
         lauf?.finish()
@@ -490,6 +503,17 @@ final class Vorleseauftrag {
         auftrag = Task.detached(priority: .utility) { [dienst] in
             let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)
             await fertig(verfügbar)
+        }
+    }
+
+    func spielen(_ klang: @escaping @Sendable () -> Data, fehlt: @escaping @MainActor @Sendable () -> Void) {
+        auftrag?.cancel()
+        inArbeit = []
+        auftrag = Task.detached(priority: .utility) { [dienst] in
+            let hörbar = await dienst.spielen(klang)
+            if !Task.isCancelled && !hörbar {
+                await MainActor.run { if !Task.isCancelled { fehlt() } }
+            }
         }
     }
 

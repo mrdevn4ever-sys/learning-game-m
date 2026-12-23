@@ -64,4 +64,17 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(app.buttons["lernreise-pruefen"].isEnabled)
         XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
     }
+
+    @MainActor func testMusicAlsoOffersAReadablePattern() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-musik", app)
+        tippe("lernen-thema-musik-1-klang-v1", app)
+        tippe("lernen-klang", app)
+        let lesen = app.buttons["Klangspur lesen"]
+        XCTAssertTrue(lesen.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !lesen.isHittable { app.swipeUp() }
+        lesen.tap()
+        XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 10))
+    }
 }

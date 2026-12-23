@@ -139,6 +139,7 @@ private struct LernlektionView: View {
     @State private var gelesen = Vorleseauftrag()
     @State private var geprüft = false
     @State private var locker = false
+    @State private var klangFehlt = false
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
@@ -182,12 +183,19 @@ private struct LernlektionView: View {
         .onDisappear { gelesen.stoppe() }
         .onChange(of: phase) { if phase != .active { gelesen.stoppe() } }
         .task {
-            guard !fremdsprache else { return }
+            let sprachen: [String]
+            switch lektion.fach {
+            case .englisch: sprachen = ["en-GB", "en-US"]
+            case .franzoesisch: sprachen = ["fr-CH", "fr-FR"]
+            default: sprachen = ["de-CH", "de-DE"]
+            }
             let id = await Task.detached(priority: .utility) {
                 let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
                     $0.quality == .default && $0.voiceTraits.isEmpty
                 }
-                return (lokal.first { $0.language == "de-CH" } ?? lokal.first { $0.language == "de-DE" })?.identifier
+                return sprachen.compactMap { code in
+                    lokal.first { $0.language == code }?.identifier
+                }.first
             }.value
             if !Task.isCancelled { stimme = id; geprüft = true }
         }
@@ -210,7 +218,7 @@ private struct LernlektionView: View {
                 .tint(.teal).accessibilityHidden(true)
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
-            if let stimme {
+            if !fremdsprache, let stimme {
                 Button {
                     guard phase == .active else { return }
                     let satz = ([lektion.titel, seite.teil.titel] + texte).joined(separator: ". ")
@@ -218,7 +226,7 @@ private struct LernlektionView: View {
                 } label: {
                     Label("Seite hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-hoeren")
-            } else if geprüft {
+            } else if !fremdsprache && geprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst die Seite lesen.")
                     .font(.callout).foregroundStyle(.secondary)
             }
@@ -263,6 +271,57 @@ private struct LernlektionView: View {
         .id(id)
     }
 
+    @ViewBuilder private var hören: some View {
+        if let satz = Sprachbeispiel.beispiel(id: lektion.id) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Hör mal hin", systemImage: "ear").font(.headline)
+                if let stimme {
+                    Text("Was verstehst du? Hör den Satz noch einmal oder lies mit.")
+                    Button("Auf " + lektion.fach.titel + " hören") {
+                        guard phase == .active else { return }
+                        gelesen.sprich(satz.original, stimmenID: stimme) { self.stimme = nil }
+                    }
+                    .frame(minHeight: 44).buttonStyle(.bordered)
+                    .accessibilityIdentifier("lernen-sprache")
+                } else if geprüft {
+                    Text("Keine passende Stimme auf diesem Gerät. Lies selbst oder lass dir den Satz vorlesen.")
+                        .foregroundStyle(.secondary)
+                }
+                DisclosureGroup("Mitlesen") {
+                    Text(satz.original).font(.title3).fixedSize(horizontal: false, vertical: true)
+                        .environment(\.locale, Locale(identifier: lektion.fach == .englisch ? "en_GB" : "fr_CH"))
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        .accessibilityIdentifier("lernen-original")
+                }.padding(.vertical, 5)
+                DisclosureGroup("Auf Deutsch") {
+                    Text(satz.deutsch).font(.title3).fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        .accessibilityIdentifier("lernen-uebersetzung")
+                }.padding(.vertical, 5)
+            }
+            .padding(18).background(.background, in: RoundedRectangle(cornerRadius: 18))
+        } else if let klang = Musikbeispiel.beispiel(id: lektion.id) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("So klingt es", systemImage: "music.note").font(.headline)
+                Text(klang.anleitung).font(.title3)
+                Button("Klang abspielen") {
+                    guard phase == .active else { return }
+                    klangFehlt = false
+                    gelesen.spielen({ klang.wav }) { klangFehlt = true }
+                }
+                .frame(minHeight: 44).buttonStyle(.bordered)
+                .accessibilityIdentifier("lernen-klang")
+                if klangFehlt { Text("Gerade ist kein Ton verfügbar. Die Klangspur zeigt dir die Folge.") }
+                DisclosureGroup("Klangspur lesen") {
+                    Text(klang.spur).font(.title3).fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        .accessibilityIdentifier("lernen-spur")
+                }.padding(.vertical, 5)
+            }
+            .padding(18).background(.background, in: RoundedRectangle(cornerRadius: 18))
+        }
+    }
+
     @ViewBuilder private var werkzeug: some View {
         if lektion.fach == .mathematik {
             if lektion.stufe <= 2 { Punktefeld() }
@@ -277,6 +336,7 @@ private struct LernlektionView: View {
         case .verstehen:
             block("So geht es", lektion.wissen, "lightbulb.fill", "wissen")
             block("Ein Beispiel", lektion.beispiel, "book.fill", "beispiel")
+            hören
         case .mitmachen:
             block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
             werkzeug
