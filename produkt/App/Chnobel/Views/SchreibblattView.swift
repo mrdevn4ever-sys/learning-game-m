@@ -47,7 +47,6 @@ struct SchreibblattView: View {
                 } label: {
                     Label("Zahlen und Rechenzeichen", systemImage: "plus.forwardslash.minus").frame(minHeight: 44)
                 }.buttonStyle(.bordered).accessibilityIdentifier("blatt-rechnen")
-                .sheet(isPresented: $rechnen) { Rechenblatt() }
                 Text("Hier wird nichts bewertet. Wenn du das Blatt verlässt, verschwinden deine Zeichnungen.")
                     .foregroundStyle(.secondary)
             }
@@ -56,6 +55,7 @@ struct SchreibblattView: View {
             .fontDesign(.rounded)
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .fullScreenCover(isPresented: $rechnen) { Rechenblatt() }
     }
 
     private var writingArea: some View {
@@ -322,8 +322,8 @@ struct Rechenblatt: View {
                         }
                     }
                     layout {
-                        zeichnung
                         tasten
+                        zeichnung
                     }
                     Button("Letztes Feld entfernen") {
                         felder[blatt.fields.count - 1] = Feld()
@@ -343,7 +343,6 @@ struct Rechenblatt: View {
                 }
             }
         }
-        .presentationDetents([.large])
     }
 
     private var feldauswahl: some View {
@@ -438,27 +437,48 @@ struct Rechenblatt: View {
             } else {
                 Text(blatt.current.choice.map { "Gewählt · " + wort($0) } ?? "Wähle ein Zeichen").font(.headline)
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: grösse.isAccessibilitySize ? 82 : 48))], spacing: 8) {
-                ForEach(SymbolSheet.symbols, id: \.self) { zeichen in
-                    Button { blatt.choose(zeichen) } label: {
-                        Text(zeichen).font(.title2.bold()).frame(maxWidth: .infinity, minHeight: 48)
-                            .background(.background, in: RoundedRectangle(cornerRadius: 12))
-                            .overlay {
-                                if blatt.current.choice == zeichen {
-                                    RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 3)
-                                }
-                            }
-                    }
-                    .buttonStyle(.plain).accessibilityLabel(wort(zeichen))
-                    .accessibilityAddTraits(blatt.current.choice == zeichen ? .isSelected : [])
-                    .accessibilityIdentifier("zeichen-taste-" + zeichen)
-                    .keyboardShortcut(taste(zeichen), modifiers: [])
-                }
+            // Alle Tasten liegen von Anfang an im Bedienungsbaum, auch
+            // wenn der untere Teil des Blatts gerade ausser Sicht liegt.
+            if grösse.isAccessibilitySize {
+                tastenreihe(["1", "2", "3"])
+                tastenreihe(["4", "5", "6"])
+                tastenreihe(["7", "8", "9"])
+                tastenreihe(["0", "+", "−"])
+                tastenreihe(["×", "÷", "="])
+            } else {
+                tastenreihe(["1", "2", "3", "+", "−"])
+                tastenreihe(["4", "5", "6", "×", "÷"])
+                tastenreihe(["7", "8", "9", "0", "="])
             }
             Button("Das meine ich") { blatt.confirm() }
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 .disabled(blatt.current.choice == nil || blatt.current.confirmed)
                 .keyboardShortcut(.defaultAction).accessibilityIdentifier("zeichen-bestaetigen")
         }.frame(maxWidth: .infinity)
+    }
+
+    private func tastenreihe(_ zeichen: [String]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(zeichen, id: \.self) { wert in
+                Button {
+                    blatt.choose(wert)
+                } label: {
+                    Text(wert).font(.title2.bold()).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 12))
+                        .overlay {
+                            if blatt.current.choice == wert {
+                                RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 3)
+                                    .allowsHitTesting(false)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityLabel(Text(wort(wert)))
+                .accessibilityAddTraits(blatt.current.choice == wert ? .isSelected : [])
+                .accessibilityIdentifier("zeichen-taste-" + wert)
+                .keyboardShortcut(taste(wert), modifiers: [])
+            }
+        }
     }
 }

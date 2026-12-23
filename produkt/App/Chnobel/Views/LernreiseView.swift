@@ -145,6 +145,17 @@ struct LernreiseView: View {
         } message: {
             Text("Alle Fächer, Pausen und Antworten der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten bleiben erhalten.")
         }
+        .fullScreenCover(isPresented: $schreiben) {
+            if let karte = heft.runde?.karte, karte.fach == .mathematik {
+                Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
+                             auswahl: karte.antworten) { index in
+                    guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
+                    ändern(.wählen(index))
+                }
+            } else {
+                Button("Zurück zur Lernreise") { schreiben = false }
+            }
+        }
         .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                       defaultFilename: "Chnobel-Lernreise") { ergebnis in
             export = nil
@@ -352,13 +363,7 @@ struct LernreiseView: View {
                     Label("Auf dem Blatt rechnen", systemImage: "pencil.and.scribble").frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("lernreise-schreiben")
-                .sheet(isPresented: $schreiben) {
-                    Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
-                                 auswahl: karte.antworten) { index in
-                        guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
-                        ändern(.wählen(index))
-                    }
-                }
+
             }
             if !runde.tipp {
                 Button {
