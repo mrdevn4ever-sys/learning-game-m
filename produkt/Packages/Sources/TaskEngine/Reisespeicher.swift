@@ -97,6 +97,14 @@ public actor Reiseablage {
         try ort.speichern(neu, nach: alt)
     }
 
+    /// Einen gelöschten oder in einem anderen Fenster geänderten Stand nie
+    /// über den noch sichtbaren alten Bericht weitergeben.
+    public func bericht(_ ort: Reisespeicher, erwartet: Lernreise) throws -> String {
+        let aktuell = try ort.laden()
+        guard aktuell == erwartet else { throw Reisespeicher.Fehler.geändert }
+        return aktuell.bericht()
+    }
+
     public func löschen(_ ort: Reisespeicher, erwartet: Lernreise?) throws {
         try ort.löschen(erwartet)
     }

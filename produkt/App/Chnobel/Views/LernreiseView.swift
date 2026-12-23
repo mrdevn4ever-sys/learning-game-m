@@ -48,6 +48,7 @@ struct LernreiseView: View {
     @State private var export: Reisedokument?
     @State private var exportieren = false
     @State private var sichtbar = false
+    @State private var abfrage: LAContext?
     @State private var stimme = Lesestimme()
     @State private var stimmenID: String?
     @State private var geprüft = false
@@ -55,6 +56,13 @@ struct LernreiseView: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var schrift
     @AccessibilityFocusState private var fokus: Fokus?
+
+    private enum Seite: Equatable { case auswahl, karte(String), ziel }
+    private var seite: Seite {
+        guard let runde = heft.runde else { return .auswahl }
+        if let karte = runde.karte { return .karte(karte.id) }
+        return .ziel
+    }
 
     var body: some View {
         ScrollViewReader { scroll in
@@ -87,18 +95,18 @@ struct LernreiseView: View {
                 .frame(maxWidth: .infinity)
                 .id(Fokus.titel)
             }
-            .onChange(of: heft.runde?.karte?.id) {
+            .onChange(of: seite) {
                 scroll.scrollTo(Fokus.titel, anchor: .top)
                 fokus = .titel
             }
-            .onChange(of: heft.runde?.abgabe != nil) { _, neu in
-                if neu {
+            .onChange(of: heft.runde.map { $0.abgabe != nil }) { alt, neu in
+                if alt == false && neu == true {
                     scroll.scrollTo(Fokus.antwort, anchor: .center)
                     fokus = .antwort
                 }
             }
-            .onChange(of: heft.runde?.tipp) { _, neu in
-                if neu == true && heft.runde?.abgabe == nil {
+            .onChange(of: heft.runde?.tipp) { alt, neu in
+                if alt == false && neu == true && heft.runde?.abgabe == nil {
                     scroll.scrollTo(Fokus.tipp, anchor: .center)
                     fokus = .tipp
                 }
@@ -117,8 +125,15 @@ struct LernreiseView: View {
             }.value
             if !Task.isCancelled { stimmenID = id; geprüft = true }
         }
-        .onDisappear { sichtbar = false; stoppen() }
-        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onDisappear {
+            sichtbar = false
+            abbrechen()
+            stoppen()
+        }
+        .onChange(of: phase) {
+            if phase != .active { stoppen() }
+            if phase == .background { abbrechen() }
+        }
         .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
                             isPresented: $löschen, titleVisibility: .visible) {
             Button("Lernreise löschen", role: .destructive) {
@@ -267,12 +282,15 @@ struct LernreiseView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(karte.frage)
                 .font(.title.bold()).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(karte.sprechtext(karte.frage)))
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("lernreise-frage")
             if stimmenID != nil && karte.fach != .englisch && karte.fach != .franzoesisch {
                 Button {
-                    var satz = karte.frage + " " + karte.antworten.joined(separator: ". ")
-                    if runde.tipp { satz += ". Tipp. " + karte.tipp }
-                    if let abgabe = runde.abgabe { satz += ". " + rückmeldung(abgabe) + " " + karte.grund }
+                    var satz = karte.vorlesetext
+                    if runde.tipp { satz += " Tipp. " + karte.tipp }
+                    if let abgabe = runde.abgabe {
+                        satz += " " + karte.sprechtext(rückmeldung(abgabe) + " " + karte.grund)
+                    }
                     if !runde.ton && runde.abgabe == nil { ändern(.vorlesen, danach: satz) }
                     else { vorlesen(satz) }
                 } label: {
@@ -300,6 +318,7 @@ struct LernreiseView: View {
                     .font(.title2.bold()).accessibilityFocused($fokus, equals: .antwort)
                     .accessibilityIdentifier("lernreise-feedback")
                 Text(karte.grund).font(.title3).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text(karte.sprechtext(karte.grund)))
                 Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
                     stoppen()
                     ändern(.weiter)
@@ -338,14 +357,18 @@ struct LernreiseView: View {
         let gewählt = runde.wahl == i
         let passt = runde.abgabe != nil && karte.richtig == i
         return Button { ändern(.wählen(i)) } label: {
-            HStack(spacing: 16) {
-                Image(systemName: gewählt ? "largecircle.fill.circle" : "circle").accessibilityHidden(true)
+            let layout = schrift.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                HStack(spacing: 8) {
+                    Image(systemName: gewählt ? "largecircle.fill.circle" : "circle")
+                    if passt { Image(systemName: "checkmark.seal.fill") }
+                }
+                .accessibilityHidden(true)
                 Text(karte.antworten[i])
                     .fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                if passt {
-                    Image(systemName: "checkmark.seal.fill").accessibilityLabel("Passende Antwort")
-                }
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .font(.title3.bold())
             .padding(.horizontal, 18).padding(.vertical, 12).frame(minHeight: 62)
@@ -358,6 +381,7 @@ struct LernreiseView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain).disabled(runde.abgabe != nil)
+        .accessibilityLabel(Text(karte.sprechtext(karte.antworten[i]) + (passt ? ". Passende Antwort" : "")))
         .accessibilityAddTraits(gewählt ? .isSelected : [])
         .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
         .accessibilityIdentifier("lernreise-wahl-\(i)")
@@ -387,9 +411,10 @@ struct LernreiseView: View {
                     .foregroundStyle(.secondary)
             }
             Text(a.karte.frage).font(.headline)
+                .accessibilityLabel(Text(a.karte.sprechtext(a.karte.frage)))
             Text("Deine Wahl war «" + a.karte.antworten[a.wahl] + "».")
             Text(rückmeldung(a)).font(.headline)
-            Text(a.karte.grund)
+            Text(a.karte.grund).accessibilityLabel(Text(a.karte.sprechtext(a.karte.grund)))
             if a.mitTipp { Label("Tipp geöffnet", systemImage: "lightbulb") }
             if a.tonAngefordert { Label("Vorlesen gewählt", systemImage: "speaker.wave.2") }
         }
@@ -457,29 +482,47 @@ struct LernreiseView: View {
         meldungZeigen = true
     }
 
+    private func abbrechen() {
+        abfrage?.invalidate()
+        abfrage = nil
+    }
+
     private func geschützt(entfernen: Bool) {
-        guard !beschäftigt else { return }
+        guard !beschäftigt, sichtbar, phase == .active else { return }
+        let kontext = LAContext()
+        abfrage = kontext
         beschäftigt = true
         Task { @MainActor in
-            defer { beschäftigt = false }
+            defer {
+                if abfrage === kontext { abbrechen() }
+                beschäftigt = false
+            }
             let zweck = entfernen ? "Lernreise löschen" : "Bericht der Lernreise sichern"
-            guard await Gerätecode.erlaubt(zweck) else {
+            let erlaubt = await Gerätecode.erlaubt(zweck, kontext: kontext)
+            // Der Systemdialog kann die App kurz inaktiv machen. Ein Wechsel
+            // in den Hintergrund entwertet die Anfrage auch nach der Rückkehr.
+            for _ in 0..<20 where phase == .inactive && abfrage === kontext {
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+            guard sichtbar, abfrage === kontext, phase == .active else { return }
+            guard erlaubt else {
                 melde("Der Gerätecode wurde nicht bestätigt. Die Lernreise bleibt unverändert.")
                 return
             }
-            guard sichtbar else { return }
-            if entfernen {
-                do {
-                    let ort = try speicher()
+            do {
+                let ort = try speicher()
+                if entfernen {
                     try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
                     heft = Lernreise()
                     buch = false
                     status = .bereit
-                } catch { status = .fehler }
-            } else {
-                export = Reisedokument(text: heft.bericht())
-                exportieren = true
-            }
+                } else {
+                    let text = try await Reiseablage.gemeinsam.bericht(ort, erwartet: heft)
+                    guard sichtbar, abfrage === kontext, phase == .active else { return }
+                    export = Reisedokument(text: text)
+                    exportieren = true
+                }
+            } catch { status = .fehler }
         }
     }
 
@@ -508,13 +551,14 @@ private extension Reisekarte {
 }
 
 private enum Gerätecode {
-    static func erlaubt(_ zweck: String) async -> Bool {
+    @MainActor static func erlaubt(_ zweck: String, kontext: LAContext) async -> Bool {
         guard let schutz = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
                                                             .devicePasscode, nil) else { return false }
-        let kontext = LAContext()
-        defer { kontext.invalidate() }
-        return (try? await kontext.evaluateAccessControl(schutz, operation: .useItem,
-                                                         localizedReason: zweck)) == true
+        return await withCheckedContinuation { antwort in
+            kontext.evaluateAccessControl(schutz, operation: .useItem, localizedReason: zweck) { ok, fehler in
+                antwort.resume(returning: ok && fehler == nil)
+            }
+        }
     }
 }
 

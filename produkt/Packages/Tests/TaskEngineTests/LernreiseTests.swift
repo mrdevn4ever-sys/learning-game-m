@@ -326,3 +326,58 @@ struct KlassenfolgeTests {
         #expect(neu.runde?.wahl == 2)
     }
 }
+
+struct ReisezugangTests {
+    @Test func exportVerweigertAlteUndGeloeschteStaende() async throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        let ablage = Reiseablage.gemeinsam
+        var heft = Lernreise()
+        for a: Lernreise.Aktion in [.klassenmathe, .wählen(1), .prüfen] {
+            let alt = heft
+            heft.anwenden(a)
+            try await ablage.sichern(ort, neu: heft, nach: alt)
+        }
+        let fest = heft
+        let text = try await ablage.bericht(ort, erwartet: fest)
+        #expect(text == fest.bericht())
+        heft.anwenden(.weiter)
+        try await ablage.sichern(ort, neu: heft, nach: fest)
+        await #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try await ablage.bericht(ort, erwartet: fest)
+        }
+        try await ablage.löschen(ort, erwartet: heft)
+        await #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try await ablage.bericht(ort, erwartet: fest)
+        }
+    }
+
+    @Test func hoerbareRechenzeichenLueckenUndEinheiten() throws {
+        let k = try #require(ReiseMathe.karte(stufe: 1, seed: 0))
+        #expect(k.sprechtext("2'000 + □ = 3'000.") == "2000 plus Lücke gleich 3000.")
+        #expect(k.sprechtext("3 × 4 − 2 ÷ 2 = 11") == "3 mal 4 minus 2 geteilt durch 2 gleich 11")
+        #expect(k.sprechtext("25 % von Fr. 3.20") == "25 Prozent von 3 Franken und 20 Rappen")
+        #expect(k.sprechtext("3/4 des Weges") == "3 von 4 Teilen des Weges")
+        #expect(k.sprechtext("12 m², 8 m, 9 km, 10 min") == "12 Quadratmeter, 8 Meter, 9 Kilometer, 10 Minuten")
+        #expect(k.sprechtext("Um 13:45 Uhr") == "Um 13 Uhr 45")
+        let d = try #require(ReiseKarten.alle.first { $0.fach == .deutsch })
+        #expect(d.sprechtext("□ = +") == "□ = +")
+    }
+
+    @Test func vorlesenBewahrtSichtbareReihenfolgeOhneLoesung() throws {
+        var buch = Lernreise()
+        buch.anwenden(.klassenmathe)
+        let k = try #require(buch.runde?.karte)
+        let a = k.antworten
+        #expect(k.vorlesetext == "6 plus 4 gleich wie viel? Antwort 1. \(a[0]). Antwort 2. \(a[1]). Antwort 3. \(a[2]).")
+        for stufe in 1...6 {
+            for seed in 0...25 {
+                let karte = try #require(ReiseMathe.karte(stufe: stufe, seed: UInt64(seed)))
+                let wortlaut = karte.vorlesetext
+                #expect(wortlaut.allSatisfy { !"□+−÷×=%²/".contains($0) })
+                #expect(!wortlaut.contains(karte.grund))
+            }
+        }
+    }
+}
