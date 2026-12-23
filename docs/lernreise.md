@@ -33,6 +33,24 @@ Die [zusätzlichen 108 Karten](lehrplan/vertiefung-v1.json) decken Natur, Mensch
 
 Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien.
 
+## Zeitlimit und Vorlesen
+
+Auf [514901c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/514901c5238304f69e2460c954431994aecbe498) wird ein laufender Zeitabschnitt auch nach einer Rückstellung der Geräteuhr dem bisherigen Buchungstag zugeordnet. Zuvor blieben bei fünf Minuten Zeitlimit nach fünf aktiven Sekunden, Rückstellung um einen Tag und einer weiteren aktiven Sekunde nur 290 statt 294 Sekunden. Mit der Korrektur bleiben 294 Sekunden. Der Fehler liess sich vor der Korrektur mit denselben Eingaben auslösen. Eine alte Pause darf keinen Abschnitt des nächsten Tags entlasten. Beide Fälle haben eigene Swift-Tests. Die [zusätzliche Zeitprobe](../steuerung/werkzeuge/lernreise/reisezeit/README.md) prüft unter anderem 23- und 25-Stunden-Tage in Zürich sowie einen erzwungenen Prozessabbruch.
+
+Auf [3f7c3a8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3f7c3a892f2c9d4072d3edacf01415617c6cec0c) benutzen Lernreise und Laute und Lesen dieselbe Vorlesesteuerung mit einer Instanz je Ansicht. Ein zweiter Tastendruck für denselben Text und dieselbe Stimme lässt die laufende Erzeugung der Tonspur bestehen. Nach dem Wiedergabestart kann die Aufnahme wieder von vorn beginnen. Ein Wechsel des Textes oder der Stimme und das Verlassen der Seite brechen den bisherigen Auftrag ab. Die [synthetische Tonprobe](../steuerung/werkzeuge/lernreise/stimmprobe.py) hält den ersten Puffer bis nach dem Doppeltipp zurück. Sie prüft den Erhalt des Auftrags, die Anzahl der Wiedergabestarts und den Abbruch. Diese Probe ersetzt keine Prüfung von AVFoundation.
+
+Der Quellvergleich für [Stand 25](../steuerung/werkzeuge/lernreise/stand-25.json) und [Stand 26](../steuerung/werkzeuge/lernreise/stand-26.json) umfasst je 514 Swift-Pakettests, 35 Speicher- und 35 Bedienungsfälle. Der Produktbaum für 3f7c3a8 ist `38fea4e171027ebbe3e652a26cd2adafcf4772e6`. Unter Linux bestanden alle 514 Pakettests mit Identitätsabgleich, die 104 statischen Tests, beide Referenzreihen mit 232 und 424 Fällen sowie 16 Prüfungen zur Zuordnung von Aufgaben und Quellen. Der [Durchlauf durch alle Klassen](../steuerung/werkzeuge/lernreise/durchlauf/README.md) umfasste 192 Fachrunden, 192 Wiederholungen, 960 Antworten und 4’821 gespeicherte Schritte mit erneuter Prüfung nach dem Laden. Die [Übersicht der Heftseiten](datenschutz/heftseiten.md) grenzt die Löschung einzelner Journale von einer vollständigen Profillöschung ab.
+
+Die [Mac-Diagnose für 3f7c3a8](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51409013734) bindet die Produktquellen und alle 584 Testdefinitionen vor der Ausführung. Nur vollständige ausgewertete Läufe zählen. Der ursprüngliche Vertrag ist unverändert. Auf beiden neuen Ständen bleiben 551 von 554 Phase-0-Tests erfolgreich. Das separate historische Integrationsveto stoppt beim abweichenden Baum für `produkt/werkzeuge/steuerung`.
+
+## Rechenblatt im Vollbild
+
+Der [erste Simulatorlauf mit der überarbeiteten Auswahl](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51375308974/job/158742429351) auf 7e384fd bestand alle 35 Speichertests und 34 von 35 Bedienungstests. Nach dem Öffnen des Rechenblatts fand der Test `testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn` die Taste `zeichen-taste-1` innerhalb von zwölf Sekunden nicht. Das Ergebnis enthielt ausserdem eine Laufzeitwarnung. Die Zusammenfassung erlaubt keine Zuordnung dieser Meldung zu einem bestimmten Test. Der Lesetipp selbst bestand seine funktionalen Assertions.
+
+Auf [88e6ac6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/88e6ac664779196351e655e05d2a449c7d58800f) öffnet das Blatt von der Hauptansicht aus im Vollbild. Die Eingabetasten werden sofort in festen Zeilen erzeugt und stehen vor der Zeichenfläche. Damit hängt ihre Erzeugung nicht mehr vom sichtbaren Scrollausschnitt ab. Gegenüber 7e384fd änderten sich unter `produkt/` ausschliesslich `LernreiseView.swift` und `SchreibblattView.swift`. Das [Inventar](../steuerung/werkzeuge/lernreise/stand-24.json) umfasst dieselben 582 Definitionen mit identischen Prüfsummen. Der Git-Baum unter `produkt/` ist `6d932ed570f5943c1b04b930da1ddce3492a8ab6`.
+
+Alle 512 Swift-Tests bestanden mit Identitätsabgleich lokal und [unter Xcode 26.3](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51390034067/job/158781919735). Auch der unsignierte Release-Build für den Simulator, die 104 statischen Tests, 656 Referenzfälle und 16 Prüfungen zu Inventar und Lehrplan bestanden. Der unveränderte Phase-0-Lauf führte wieder 554 Fälle aus und meldete dieselben drei Fehler. Beim [erneuten Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51390034067) sind die Einzelprobe des Rechenblatts und die vollständige Ausführung aller 70 Fälle getrennte Schritte. Ein Abbruch in der Warteschlange hat keine Aussagekraft für die Bedienung.
+
 ## Prüfung des überarbeiteten Stands
 
 [Produktstand 7e384fd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7e384fdaf22fe0c39695bd23450c5bbd6b675f80) mit dem Produktbaum `5abd34eae47dbcaca3ef3e1d659ba94bfbdaecf3` und [582 Testdefinitionen](../steuerung/werkzeuge/lernreise/stand-23.json). Unter Swift 6.3.1 auf Linux bestanden alle 512 Pakettests in 24 Gruppen. Der Vergleich der Ergebnisdateien mit sämtlichen erwarteten Testnamen ergab keine Abweichung. Die 70 iPad-Fälle haben eine eigene Prüfung. Das [Quellenwerkzeug](../steuerung/werkzeuge/lernreise/quellen/README.md) hat die 104 statischen Tests direkt aus diesem Git-Stand wiederholt. Die beiden Referenzreihen bestanden mit 232 und 424 Fällen. Die Syntaxprüfung erfasste 83 Swift-Dateien. Die zusätzliche Änderungsübersicht umfasst 59 geänderte Produktpfade gegenüber dem alten Vertrag.
@@ -111,20 +129,22 @@ python produkt/werkzeuge/lernreise/inventar.py --self-test
 bash produkt/werkzeuge/reisemath/million.sh
 python -m unittest discover -s steuerung/werkzeuge/lernreise
 python steuerung/werkzeuge/lernreise/stimmprobe.py
+python -I -B steuerung/werkzeuge/lernreise/durchlauf/pruefen.py
+python -I -B steuerung/werkzeuge/lernreise/reisezeit/pruefen.py
 python steuerung/werkzeuge/lernreise/uebergang.py
 python -I -B steuerung/werkzeuge/lernreise/lesezeichen/pruefen.py
 python -I -B steuerung/werkzeuge/lernreise/quellen/test_pruefen.py
-python -I -B steuerung/werkzeuge/lernreise/quellen/pruefen.py 7e384fdaf22fe0c39695bd23450c5bbd6b675f80
-python -I -B steuerung/werkzeuge/lernreise/striche/replay.py --vergleich 7e384fdaf22fe0c39695bd23450c5bbd6b675f80
+python -I -B steuerung/werkzeuge/lernreise/quellen/pruefen.py 3f7c3a892f2c9d4072d3edacf01415617c6cec0c
+python -I -B steuerung/werkzeuge/lernreise/striche/replay.py --vergleich 3f7c3a892f2c9d4072d3edacf01415617c6cec0c
 python steuerung/werkzeuge/lernreise/vergleich.py \
-  7e384fdaf22fe0c39695bd23450c5bbd6b675f80 \
-  --prüfen steuerung/werkzeuge/lernreise/stand-23.json
+  3f7c3a892f2c9d4072d3edacf01415617c6cec0c \
+  --prüfen steuerung/werkzeuge/lernreise/stand-26.json
 ```
 
 Die getrennte Prüfreihe für Phase 0 verlangt einen sauberen Checkout des geprüften Commits und ein frisches externes Ausgabeverzeichnis. Die formalen Sperren sind erwartbar und bleiben Fehler. Die historische Testreihe benötigt ihren eigenen Quellstand. Die Wiederherstellung läuft ausschliesslich in der dafür vorgesehenen Windows-Umgebung.
 
 ```bash
-export EXPECTED_SOURCE_SHA=7e384fdaf22fe0c39695bd23450c5bbd6b675f80
+export EXPECTED_SOURCE_SHA=3f7c3a892f2c9d4072d3edacf01415617c6cec0c
 python -B produkt/werkzeuge/ci/phase0_preflight.py --suite phase0-ci \
   --output "$CHNOBEL_RUNTIME/phase0-ci.json"
 ```
