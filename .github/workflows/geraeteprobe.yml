@@ -1,0 +1,201 @@
+name: Chnobel · Vollbild-Rechenblatt und 70 iPad-Fälle auf macOS 26 ohne Freigabe
+on:
+  push:
+    branches: [ci/lernreise-ipad26-24]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+jobs:
+  ipad:
+    runs-on: macos-26
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '88e6ac664779196351e655e05d2a449c7d58800f'
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '88e6ac664779196351e655e05d2a449c7d58800f'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | head -1)" = 'Xcode 26.6'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          tests = inventory()
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 512, "swiftdata": 35, "ui": 35} or hashlib.sha256(raw).hexdigest() != "589f8d003987d28be8e34f6c1b41af5b47850d6519d7d978be4ee328170548ed":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 88e6ac664779196351e655e05d2a449c7d58800f", counts, "589f8d003987d28be8e34f6c1b41af5b47850d6519d7d978be4ee328170548ed")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Verfügbares iPad und ungekürztes Testprojekt
+        id: compile
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 22
+        run: |
+          test "$(git rev-parse HEAD)" = '88e6ac664779196351e655e05d2a449c7d58800f'
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$udid" -b
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Zusätzliche Rechenblattprobe mit unveränderten Assertions
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 8
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/einzel.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernreiseUITests/testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn test-without-building
+      - name: Alle Speicher- und Oberflächentests auf dem Simulator
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 59
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test-without-building
+      - name: Jede iPad-Identität und alle Laufzeitwarnungen prüfen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          from leser import ipad
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "589f8d003987d28be8e34f6c1b41af5b47850d6519d7d978be4ee328170548ed":
+              raise SystemExit("Geändertes iPad-Inventar")
+          def extract(part):
+              return json.loads(subprocess.check_output([
+                  "xcrun", "xcresulttool", "get", "test-results", part, "--path", str(temp / "iPad.xcresult")]))
+          summary = extract("summary")
+          print({k: summary.get(k) for k in ("result", "totalTestCount", "passedTests", "failedTests", "skippedTests", "expectedFailures")})
+          tree = extract("tests")
+          import re
+          def diagnose(node, test=""):
+              if node.get("nodeType") == "Test Case":
+                  test = node.get("nodeIdentifier",node.get("name",""))
+              if node.get("nodeType") == "Runtime Warning":
+                  msg = node.get("name","")
+                  grund = "Priorität" if re.search("priority inversion|quality-of-service",msg,re.I) else "Andere"
+                  if re.fullmatch(r"[a-zA-Z0-9_.()/]+",test):
+                      print("Betroffener Test", test, grund)
+                  tokens = re.findall(r"(?:AVSpeech|AVAudio|AudioToolbox|CoreAudio|AXSpeech|Lesestimme|AVFoundation|dispatch_)[a-zA-Z0-9_.]{0,64}", msg)
+                  print("Audio- und Threadsymbole der Laufzeitwarnung", sorted(set(tokens))[:32])
+              for child in node.get("children", []):
+                  diagnose(child, test)
+          for node in tree.get("testNodes", []):
+              diagnose(node)
+          result = ipad(summary, tree, json.loads(raw))
+          print("Vollständig geprüfte iPad-Fälle", {k: v["executed"] for k, v in result.items()})
+          PY
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '88e6ac664779196351e655e05d2a449c7d58800f'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
