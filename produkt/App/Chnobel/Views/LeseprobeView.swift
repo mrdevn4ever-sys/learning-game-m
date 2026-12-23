@@ -24,6 +24,7 @@ private struct Leserunde: View {
     @State private var heft = Leseprobe()
     @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
+    @State private var wiedergabeFehlt = false
     @State private var stimmenGeprüft = false
 
     private enum Fokus: Hashable { case titel, tipp, antwort }
@@ -132,6 +133,9 @@ private struct Leserunde: View {
                             .frame(minHeight: 44)
                     }
                 }
+                if wiedergabeFehlt && (!heft.hilfen.contains(.tipp) || heft.abgabe != nil) {
+                    Tonhinweis()
+                }
             } else if stimmenGeprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst alle Wörter hier lesen.")
                     .foregroundStyle(.secondary)
@@ -204,6 +208,7 @@ private struct Leserunde: View {
                         Label("Tipp hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("leseprobe-tipp-hoeren")
+                    if wiedergabeFehlt { Tonhinweis() }
                 }
             } else {
                 Button {
@@ -322,13 +327,26 @@ private struct Leserunde: View {
 
     private func sprich(_ text: String) {
         guard phase == .active, let stimmenID else { return }
+        wiedergabeFehlt = false
         vortrag.sprich(text, stimmenID: stimmenID) {
-            if self.stimmenID == stimmenID { self.stimmenID = nil }
+            if self.stimmenID == stimmenID { wiedergabeFehlt = true }
         }
     }
 
     private func stoppeTon() {
+        wiedergabeFehlt = false
         vortrag.stoppe()
+    }
+}
+
+/// Ein Abspielfehler sagt nichts darüber aus, ob die installierte Stimme
+/// beim nächsten Versuch angesprochen werden kann.
+struct Tonhinweis: View {
+    var body: some View {
+        Text("Der Ton konnte nicht starten. Tippe noch einmal auf die Vorlesetaste oder lies den Text.")
+            .font(.callout).foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("vorlesen-erneut")
     }
 }
 
@@ -396,7 +414,9 @@ actor Lesestimme {
         let id = nummer
         if let player, schlüssel == [text, stimmenID] {
             player.currentTime = 0
-            return player.play()
+            if player.play() { return true }
+            // Der Audioweg kann sich seit der letzten Wiedergabe geändert haben.
+            // Ein nicht mehr nutzbarer Player wird unten neu erstellt.
         }
         player = nil
         schlüssel = []
@@ -445,9 +465,10 @@ actor Lesestimme {
         }
         guard nummer == id, !Task.isCancelled else { return true }
         guard fertig, let rate, let neu = try? AVAudioPlayer(data: wav(daten, rate: rate)) else { return false }
+        guard neu.play() else { return false }
         player = neu
         schlüssel = [text, stimmenID]
-        return neu.play()
+        return true
     }
 
     /// Klang und Sprache teilen einen Player und dieselbe Abbruchlogik.
@@ -459,8 +480,9 @@ actor Lesestimme {
         let daten = klang()
         guard !Task.isCancelled else { return true }
         guard let neu = try? AVAudioPlayer(data: daten) else { return false }
+        guard neu.play() else { return false }
         player = neu
-        return neu.play()
+        return true
     }
 
     private func abbrechen() {

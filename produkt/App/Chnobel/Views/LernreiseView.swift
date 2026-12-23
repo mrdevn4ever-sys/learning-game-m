@@ -54,6 +54,7 @@ struct LernreiseView: View {
     @State private var abfrage: LAContext?
     @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
+    @State private var wiedergabeFehlt = false
     @State private var geprüft = false
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var schrift
@@ -333,6 +334,7 @@ struct LernreiseView: View {
                 } label: {
                     Label("Karte hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }
+                if wiedergabeFehlt { Tonhinweis() }
             } else if geprüft && stimmenID == nil && karte.fach != .englisch && karte.fach != .franzoesisch {
                 Text("Keine deutsche Stimme verfügbar. Du kannst die Karte lesen.")
                     .foregroundStyle(.secondary)
@@ -598,12 +600,14 @@ struct LernreiseView: View {
 
     private func vorlesen(_ text: String) {
         guard phase == .active, let stimmenID else { return }
+        wiedergabeFehlt = false
         vortrag.sprich(text, stimmenID: stimmenID) {
-            if self.stimmenID == stimmenID { self.stimmenID = nil }
+            if self.stimmenID == stimmenID { wiedergabeFehlt = true }
         }
     }
 
     private func stoppen() {
+        wiedergabeFehlt = false
         vortrag.stoppe()
     }
 }

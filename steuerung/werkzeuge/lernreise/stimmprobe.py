@@ -85,9 +85,11 @@ final class AVAudioPlayer {
     var läuft = false
     var stopps = 0
     var starts = 0
+    var ausfall = false
     init(data: Data) throws { daten = data }
     func play() -> Bool {
         precondition(!läuft && currentTime == 0)
+        if ausfall { return false }
         läuft = true
         starts += 1
         return true
@@ -151,6 +153,14 @@ extension Lesestimme {
         prüfen(!ton.läuft)
         prüfen(player !== ton)
         prüfen(player?.läuft == true)
+        guard let ersterPlayer = player else { fatalError() }
+        ersterPlayer.ausfall = true
+        let erholt = await sprich("Frage", stimmenID: "de-DE")
+        prüfen(erholt)
+        prüfen(player !== ersterPlayer)
+        prüfen(ersterPlayer.stopps == 1)
+        prüfen(player?.läuft == true)
+        prüfen(schlüssel == ["Frage", "de-DE"])
         stoppe()
         for text in ["Formatwechsel", "defekt"] {
             let ok = await sprich(text, stimmenID: "de-CH")

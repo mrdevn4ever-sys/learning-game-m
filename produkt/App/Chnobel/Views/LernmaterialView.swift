@@ -145,6 +145,7 @@ private struct LernlektionView: View {
     @State private var geprüft = false
     @State private var locker = false
     @State private var klangFehlt = false
+    @State private var wiedergabeFehlt = false
     @State private var spurOffen = false
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -229,10 +230,12 @@ private struct LernlektionView: View {
                 Button {
                     guard phase == .active else { return }
                     let satz = ([lektion.titel, seite.teil.titel] + texte).joined(separator: ". ")
-                    gelesen.sprich(lektion.sprechtext(satz), stimmenID: stimme) { self.stimme = nil }
+                    wiedergabeFehlt = false
+                    gelesen.sprich(lektion.sprechtext(satz), stimmenID: stimme) { wiedergabeFehlt = true }
                 } label: {
                     Label("Seite hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-hoeren")
+                if wiedergabeFehlt { Tonhinweis() }
             } else if !fremdsprache && geprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst die Seite lesen.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -286,10 +289,12 @@ private struct LernlektionView: View {
                     Text("Was verstehst du? Hör den Satz noch einmal oder lies mit.")
                     Button("Auf " + lektion.fach.titel + " hören") {
                         guard phase == .active else { return }
-                        gelesen.sprich(satz.original, stimmenID: stimme) { self.stimme = nil }
+                        wiedergabeFehlt = false
+                        gelesen.sprich(satz.original, stimmenID: stimme) { wiedergabeFehlt = true }
                     }
                     .frame(minHeight: 44).buttonStyle(.bordered)
                     .accessibilityIdentifier("lernen-sprache")
+                    if wiedergabeFehlt { Tonhinweis() }
                 } else if geprüft {
                     Text("Keine passende Stimme auf diesem Gerät. Lies selbst oder lass dir den Satz vorlesen.")
                         .foregroundStyle(.secondary)
@@ -385,6 +390,7 @@ private struct LernlektionView: View {
 
     private func wechseln(_ teil: Lernseite.Teil) {
         gelesen.stoppe()
+        wiedergabeFehlt = false
         seite.wechseln(teil)
     }
 
