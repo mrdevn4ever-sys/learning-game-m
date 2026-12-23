@@ -1,0 +1,273 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct LernreiseTests {
+    @Test func fremdsprachenNachKantonUndKlasse() {
+        for stufe in 1...6 {
+            let lu = Reisekanton.luzern.fächer(stufe: stufe)
+            let be = Reisekanton.bern.fächer(stufe: stufe)
+            #expect(lu.contains(.englisch) == (stufe >= 3))
+            #expect(be.contains(.englisch) == (stufe >= 5))
+            #expect(lu.contains(.franzoesisch) == (stufe >= 5))
+            #expect(be.contains(.franzoesisch) == (stufe >= 3))
+            #expect(lu.count == be.count)
+        }
+        #expect(Reisekanton.bern.fächer(stufe: 0).isEmpty)
+        #expect(Reisekanton.luzern.fächer(stufe: 7).isEmpty)
+    }
+
+    @Test func jedeFachrundeBisZumZielUndAlleWahlmoeglichkeiten() throws {
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    var heft = Lernreise()
+                    heft.anwenden(.profil(ort, stufe))
+                    try #require(heft.anwenden(.starten(fach)) == true)
+                    for i in 0..<3 {
+                        let karte = try #require(heft.runde?.karte)
+                        #expect(karte.stufe == stufe)
+                        #expect(karte.fach == fach)
+                        let original = try #require(fach == .mathematik
+                            ? ReiseMathe.karte(stufe: stufe, seed: UInt64(i))
+                            : ReiseKarten.alle.first { $0.id == karte.id })
+                        let ziel = original.antworten[original.richtig]
+                        for wahl in 0..<3 {
+                            var probe = heft
+                            probe.anwenden(.wählen(wahl))
+                            #expect(probe.runde?.abgabe == nil)
+                            #expect(probe.verlauf.count == i)
+                            probe.anwenden(.prüfen)
+                            #expect(probe.runde?.abgabe?.passt == (karte.antworten[wahl] == ziel))
+                        }
+                        heft.anwenden(.wählen(karte.richtig))
+                        heft.anwenden(.prüfen)
+                        heft.anwenden(.weiter)
+                    }
+                    #expect(heft.runde?.fertig == true)
+                    #expect(heft.verlauf.count == 3)
+                    #expect(heft.merkliste.isEmpty)
+                    heft.anwenden(.beenden)
+                    #expect(heft.runde == nil)
+                    #expect(heft.pausen.isEmpty)
+                }
+            }
+        }
+    }
+
+    @Test func nurBestaetigteAntwortenUndKeineDoppelteWirkung() throws {
+        var heft = Lernreise()
+        for aktion: Lernreise.Aktion in [.prüfen, .wählen(0), .weiter, .wiederholen, .tipp, .beenden,
+                                        .profil(.bern, 7), .starten(.englisch), .fortsetzen(1)] {
+            #expect(heft.anwenden(aktion) == false)
+        }
+        #expect(heft == Lernreise())
+        heft.anwenden(.starten(.mathematik))
+        #expect(heft.anwenden(.wählen(-1)) == false)
+        #expect(heft.anwenden(.wählen(3)) == false)
+        #expect(heft.anwenden(.prüfen) == false)
+        #expect(heft.anwenden(.weiter) == false)
+        #expect(heft.anwenden(.profil(.bern, 6)) == false)
+        let k = try #require(heft.runde?.karte)
+        heft.anwenden(.wählen((k.richtig + 1) % 3))
+        heft.anwenden(.wählen(k.richtig))
+        heft.anwenden(.tipp)
+        heft.anwenden(.vorlesen)
+        #expect(heft.verlauf.isEmpty)
+        heft.anwenden(.prüfen, zeit: 123)
+        let alt = heft
+        for aktion: Lernreise.Aktion in [.prüfen, .wählen(1), .vorlesen, .tipp] {
+            #expect(heft.anwenden(aktion) == false)
+        }
+        #expect(heft == alt)
+        #expect(heft.verlauf.count == 1)
+        #expect(heft.verlauf.first?.passt == true)
+        #expect(heft.verlauf.first?.mitTipp == true)
+        #expect(heft.verlauf.first?.tonAngefordert == true)
+        #expect(heft.verlauf.first?.zeit == 123)
+        heft.anwenden(.weiter)
+        #expect(heft.runde?.wahl == nil)
+        #expect(heft.runde?.tipp == false)
+        #expect(heft.runde?.ton == false)
+        #expect(heft.runde?.abgabe == nil)
+    }
+
+    @Test func pausenBehaltenAntwortenUndKanton() throws {
+        var heft = Lernreise()
+        heft.anwenden(.profil(.bern, 3))
+        heft.anwenden(.starten(.franzoesisch))
+        heft.anwenden(.tipp)
+        heft.anwenden(.wählen(1))
+        let vorher = try #require(heft.runde)
+        heft.anwenden(.beenden)
+        #expect(heft.anwenden(.starten(.franzoesisch)) == false)
+        heft.anwenden(.profil(.luzern, 3))
+        #expect(heft.anwenden(.starten(.franzoesisch)) == false)
+        heft.anwenden(.starten(.englisch))
+        heft.anwenden(.beenden)
+        #expect(heft.pausen.count == 2)
+        #expect(heft.anwenden(.fortsetzen(99)) == false)
+        heft.anwenden(.fortsetzen(vorher.nummer))
+        #expect(heft.runde == vorher)
+        #expect(heft.kanton == .bern)
+        #expect(heft.pausen.count == 1)
+        #expect(heft.verlauf.isEmpty)
+    }
+
+    @Test func wiederholenNachTippOderUnpassenderWahlOhneSprachuebertrag() throws {
+        var heft = Lernreise()
+        heft.anwenden(.profil(.bern, 3))
+        heft.anwenden(.starten(.franzoesisch))
+        var ids = [String]()
+        for n in 0..<3 {
+            let karte = try #require(heft.runde?.karte)
+            ids.append(karte.id)
+            if n == 1 { heft.anwenden(.tipp) }
+            heft.anwenden(.wählen((karte.richtig + (n == 0 ? 1 : 0)) % 3))
+            heft.anwenden(.prüfen)
+            heft.anwenden(.weiter)
+        }
+        heft.anwenden(.beenden)
+        #expect(heft.merkliste.map(\.id) == Array(ids.prefix(2)))
+        heft.anwenden(.profil(.luzern, 3))
+        #expect(heft.merkliste.isEmpty)
+        #expect(heft.verlauf.count == 3)
+        #expect(heft.anwenden(.wiederholen) == false)
+        heft.anwenden(.profil(.bern, 3))
+        heft.anwenden(.wiederholen)
+        #expect(heft.runde?.karten.map(\.id) == Array(ids.prefix(2)))
+        for _ in 0..<2 {
+            let karte = try #require(heft.runde?.karte)
+            let original = try #require(heft.verlauf.first { $0.karte.id == karte.id }?.karte)
+            #expect(karte.antworten[karte.richtig] == original.antworten[original.richtig])
+            heft.anwenden(.wählen(karte.richtig))
+            heft.anwenden(.prüfen)
+            heft.anwenden(.weiter)
+        }
+        #expect(heft.merkliste.isEmpty)
+        #expect(heft.verlauf.count == 5)
+        #expect(heft.verlauf.first?.passt == false)
+    }
+
+    @Test func fortlaufendeMatheaufgabenJeKlasse() throws {
+        var heft = Lernreise()
+        for (klasse, seed) in [(1,0), (2,0), (1,3), (1,6)] {
+            heft.anwenden(.profil(.bern, klasse))
+            heft.anwenden(.starten(.mathematik))
+            for n in seed..<(seed + 3) {
+                let karte = try #require(heft.runde?.karte)
+                #expect(karte.id == "ma-v1-\(klasse)-\(n)")
+                heft.anwenden(.wählen(0))
+                heft.anwenden(.prüfen)
+                heft.anwenden(.weiter)
+            }
+            heft.anwenden(.beenden)
+        }
+    }
+
+    @Test @MainActor func fortsetzungNachJedemSchrittMitProfiltrennungUndLoeschung() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let fuchs = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        let hase = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var heft = try fuchs.laden()
+        for a: Lernreise.Aktion in [.profil(.bern, 4), .starten(.franzoesisch), .wählen(2), .tipp, .vorlesen, .prüfen,
+                                    .beenden, .profil(.luzern, 1), .starten(.mathematik), .beenden,
+                                    .fortsetzen(1), .weiter, .wählen(0), .prüfen, .weiter, .wählen(1),
+                                    .prüfen, .weiter, .beenden, .wiederholen] {
+            let alt = heft
+            try #require(heft.anwenden(a) == true)
+            try fuchs.speichern(heft, nach: alt)
+            #expect(try fuchs.laden() == heft)
+            #expect(try hase.laden() == Lernreise())
+        }
+        let alt = heft
+        heft.anwenden(.wählen(1))
+        try fuchs.speichern(heft, nach: alt)
+        #expect(throws: Reisespeicher.Fehler.geändert) { try fuchs.speichern(heft, nach: alt) }
+        #expect(throws: Reisespeicher.Fehler.geändert) { try fuchs.löschen(alt) }
+        #expect(throws: Reisespeicher.Fehler.geändert) { try fuchs.löschen(nil) }
+        var neu = Lernreise()
+        neu.anwenden(.starten(.musik))
+        try hase.speichern(neu, nach: Lernreise())
+        try fuchs.löschen(heft)
+        #expect(try fuchs.laden() == Lernreise())
+        #expect(try hase.laden() == neu)
+    }
+
+    @Test @MainActor func fremderUndBeschaedigterStandWirdNichtErsetzt() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        #expect(throws: Reisespeicher.Fehler.profil) {
+            _ = try Reisespeicher(basis: basis, profileID: "../original") { _ in "" }
+        }
+        let fuchs = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        let vogel = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        var neu = Lernreise()
+        neu.anwenden(.starten(.deutsch))
+        try fuchs.speichern(neu, nach: Lernreise())
+        let pfad = basis.appendingPathComponent("Lernreise")
+        let datei = pfad.appendingPathComponent("vogel.json")
+        try FileManager.default.copyItem(at: pfad.appendingPathComponent("original.json"), to: datei)
+        #expect(throws: Reisespeicher.Fehler.beschädigt) { _ = try vogel.laden() }
+        try Data([0xff]).write(to: datei)
+        #expect(throws: Reisespeicher.Fehler.beschädigt) { _ = try vogel.laden() }
+        #expect(throws: Reisespeicher.Fehler.geändert) { try vogel.speichern(neu, nach: Lernreise()) }
+        #expect(try Data(contentsOf: datei) == Data([0xff]))
+        try vogel.löschen(nil)
+        #expect(try vogel.laden() == Lernreise())
+        #expect(try fuchs.laden() == neu)
+    }
+}
+
+struct ReiseablageTests {
+    @Test func zweiGleichzeitigeSchritteVerlierenKeinenBestaetigtenStand() async throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        let anfang = Lernreise()
+        let akzeptiert = await withTaskGroup(of: Bool.self, returning: Int.self) { gruppe in
+            for fach: Reisefach in [.mathematik, .deutsch] {
+                gruppe.addTask {
+                    var neu = anfang
+                    neu.anwenden(.starten(fach))
+                    do {
+                        try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: anfang)
+                        return true
+                    } catch { return false }
+                }
+            }
+            var anzahl = 0
+            for await ok in gruppe where ok { anzahl += 1 }
+            return anzahl
+        }
+        #expect(akzeptiert == 1)
+        let gespeichert = try await Reiseablage.gemeinsam.laden(ort)
+        #expect(gespeichert.runde != nil)
+        try await Reiseablage.gemeinsam.löschen(ort, erwartet: gespeichert)
+        let gelöscht = try await Reiseablage.gemeinsam.laden(ort)
+        #expect(gelöscht == anfang)
+    }
+}
+
+struct ReiseberichtTests {
+    @Test func nurBestaetigteWahlenMitHerkunftUndEnthaltung() throws {
+        var heft = Lernreise()
+        heft.anwenden(.starten(.mathematik))
+        let karte = try #require(heft.runde?.karte)
+        heft.anwenden(.wählen((karte.richtig + 1) % 3))
+        heft.anwenden(.tipp)
+        heft.anwenden(.vorlesen)
+        #expect(!heft.bericht().contains(karte.id))
+        heft.anwenden(.prüfen, zeit: 10)
+        heft.anwenden(.weiter)
+        let text = heft.bericht()
+        #expect(text.contains("Hier passt «10»."))
+        #expect(text.contains("1970-01-01T00:00:10Z"))
+        #expect(text.contains("Tipp geöffnet."))
+        #expect(text.contains("Vorlesen angefordert."))
+        #expect(text.contains("Luzern · 1. Klasse · Mathematik · " + karte.id))
+        #expect(!text.contains("ma-v1-1-1"))
+        #expect(!text.contains("Die Wahl passt."))
+    }
+}

@@ -1,0 +1,183 @@
+import Foundation
+
+/// Die inhaltliche und technische Version steht zusätzlich in den Karten-IDs.
+/// Änderungen am Zeichnen von Karten oder an der Permutation brauchen eine Migration.
+public struct Lernreise: Equatable, Sendable {
+    public struct Antwort: Equatable, Sendable {
+        public let karte: Reisekarte
+        public let kanton: Reisekanton
+        public let wahl: Int
+        public let mitTipp: Bool
+        public let tonAngefordert: Bool
+        public let zeit: Int64
+        public var passt: Bool { wahl == karte.richtig }
+    }
+
+    public struct Runde: Equatable, Sendable {
+        public let kanton: Reisekanton
+        public let stufe: Int
+        public let karten: [Reisekarte]
+        public let wiederholung: Bool
+        public let nummer: Int
+        public fileprivate(set) var index = 0
+        public fileprivate(set) var wahl: Int?
+        public fileprivate(set) var tipp = false
+        public fileprivate(set) var ton = false
+        public fileprivate(set) var antworten = [Antwort]()
+
+        public var karte: Reisekarte? { karten.indices.contains(index) ? karten[index] : nil }
+        public var abgabe: Antwort? { antworten.indices.contains(index) ? antworten[index] : nil }
+        public var fertig: Bool { index == karten.count }
+    }
+
+    public enum Aktion: Codable, Equatable, Sendable {
+        case profil(Reisekanton, Int)
+        case starten(Reisefach)
+        case wiederholen
+        case wählen(Int)
+        case tipp
+        case vorlesen
+        case prüfen
+        case weiter
+        case beenden
+        case fortsetzen(Int)
+    }
+
+    struct Schritt: Codable, Equatable, Sendable {
+        let aktion: Aktion
+        let zeit: Int64
+        let karte: String?
+    }
+
+    public private(set) var kanton = Reisekanton.luzern
+    public private(set) var stufe = 1
+    public private(set) var runde: Runde?
+    public private(set) var verlauf = [Antwort]()
+    public private(set) var pausen = [Runde]()
+    public private(set) var rundenZahl = 0
+    private var matheSeeds = [Int: UInt64]()
+    private(set) var schritte = [Schritt]()
+
+    public init() {}
+
+    public var fächer: [Reisefach] { kanton.fächer(stufe: stufe) }
+
+    public func pause(fach: Reisefach?) -> Runde? {
+        pausen.first { r in
+            r.kanton == kanton && r.stufe == stufe &&
+            (fach == nil ? r.wiederholung : !r.wiederholung && r.karten.first?.fach == fach)
+        }
+    }
+
+    /// Neueste Beobachtung pro Karte zählt für die Wiedervorlage. Wer nach
+    /// einer Hilfe erneut üben mag, darf denselben Auftrag wieder aufrufen.
+    public var merkliste: [Reisekarte] {
+        let erlaubt = Set(fächer)
+        var gesehen = Set<String>()
+        var erneut = [Reisekarte]()
+        for eintrag in verlauf.reversed() {
+            let karte = eintrag.karte
+            guard karte.stufe == stufe, erlaubt.contains(karte.fach),
+                  gesehen.insert(karte.id).inserted else { continue }
+            if !eintrag.passt || eintrag.mitTipp { erneut.append(karte) }
+        }
+        return erneut.reversed()
+    }
+
+    private func karten(fach: Reisefach) -> [Reisekarte] {
+        if fach == .mathematik {
+            let seed = matheSeeds[stufe, default: 0]
+            return (0..<3).compactMap { ReiseMathe.karte(stufe: stufe, seed: seed + UInt64($0)) }
+        }
+        let auswahl = ReiseKarten.alle.filter { $0.fach == fach && $0.stufe == stufe }
+        guard auswahl.count >= 3 else { return [] }
+        let start = rundenZahl % auswahl.count
+        return (0..<3).map { auswahl[(start + $0) % auswahl.count] }
+    }
+
+    /// Aus einer Option wird an allen Stellen dieselbe sichtbare und
+    /// gesprochene Wahl. Die gespeicherte Auswahl ist der sichtbare Index.
+    private func mischen(_ karte: Reisekarte, platz: Int) -> Reisekarte {
+        let folgen = [[0,2,1], [1,0,2], [2,1,0], [2,0,1], [1,2,0], [0,1,2]]
+        var n = UInt64(platz) &+ UInt64(rundenZahl) &* 17
+        for byte in karte.id.utf8 { n = n &* 31 &+ UInt64(byte) }
+        let folge = folgen[Int(n % 6)]
+        return Reisekarte(id: karte.id, fach: karte.fach, stufe: karte.stufe, frage: karte.frage,
+                          antworten: folge.map { karte.antworten[$0] },
+                          richtig: folge.firstIndex(of: karte.richtig) ?? -1,
+                          tipp: karte.tipp, grund: karte.grund)
+    }
+
+    private mutating func starten(_ karten: [Reisekarte], wiederholung: Bool) -> Bool {
+        guard (1...3).contains(karten.count), Set(karten.map(\.id)).count == karten.count,
+              karten.allSatisfy({ $0.antworten.count == 3 && Set($0.antworten).count == 3
+                  && $0.antworten.indices.contains($0.richtig) }) else { return false }
+        let sortiert = karten.enumerated().map { mischen($0.element, platz: $0.offset) }
+        rundenZahl += 1
+        runde = Runde(kanton: kanton, stufe: stufe, karten: sortiert, wiederholung: wiederholung, nummer: rundenZahl)
+        return true
+    }
+
+    /// Ohne ausdrückliche Abgabe entsteht kein Eintrag. Die Uhr wird für
+    /// den Verlauf gespeichert, nie als Beleg für Behalten verwendet.
+    @discardableResult
+    public mutating func anwenden(_ aktion: Aktion, zeit: Int64 = Int64(Date().timeIntervalSince1970)) -> Bool {
+        let vor = runde?.karte?.id
+        guard (0...253402300799).contains(zeit) else { return false }
+        switch aktion {
+        case .profil(let ort, let klasse):
+            guard runde == nil, (1...6).contains(klasse), ort != kanton || klasse != stufe else { return false }
+            kanton = ort
+            stufe = klasse
+        case .starten(let fach):
+            guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil else { return false }
+            let neu = karten(fach: fach)
+            guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
+            if fach == .mathematik { matheSeeds[stufe, default: 0] += 3 }
+        case .wiederholen:
+            guard runde == nil, pause(fach: nil) == nil, starten(Array(merkliste.prefix(3)), wiederholung: true) else { return false }
+        case .fortsetzen(let nummer):
+            guard runde == nil, let i = pausen.firstIndex(where: { $0.nummer == nummer }) else { return false }
+            let alt = pausen.remove(at: i)
+            kanton = alt.kanton
+            stufe = alt.stufe
+            runde = alt
+        case .beenden:
+            guard let alt = runde else { return false }
+            if !alt.fertig { pausen.append(alt) }
+            runde = nil
+        case .wählen, .tipp, .vorlesen, .prüfen, .weiter:
+            guard var aktuell = runde, let karte = aktuell.karte else { return false }
+            if aktion == .weiter {
+                guard aktuell.abgabe != nil else { return false }
+                aktuell.index += 1
+                aktuell.wahl = nil
+                aktuell.tipp = false
+                aktuell.ton = false
+            } else {
+                guard aktuell.abgabe == nil else { return false }
+                switch aktion {
+                case .wählen(let position):
+                    guard karte.antworten.indices.contains(position), aktuell.wahl != position else { return false }
+                    aktuell.wahl = position
+                case .tipp:
+                    guard !aktuell.tipp else { return false }
+                    aktuell.tipp = true
+                case .vorlesen:
+                    guard !aktuell.ton else { return false }
+                    aktuell.ton = true
+                case .prüfen:
+                    guard let wahl = aktuell.wahl else { return false }
+                    let antwort = Antwort(karte: karte, kanton: kanton, wahl: wahl, mitTipp: aktuell.tipp,
+                                          tonAngefordert: aktuell.ton, zeit: zeit)
+                    aktuell.antworten.append(antwort)
+                    verlauf.append(antwort)
+                default: return false
+                }
+            }
+            runde = aktuell
+        }
+        schritte.append(Schritt(aktion: aktion, zeit: zeit, karte: vor))
+        return true
+    }
+}
