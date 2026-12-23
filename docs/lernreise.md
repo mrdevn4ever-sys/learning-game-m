@@ -28,7 +28,13 @@ Der [offene Lehrplanabgleich](lehrplan/lernreise-v1.json) führt jede dieser Kar
 
 Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien.
 
-## Entwicklungstests
+## Aktueller Stand der Sprachausgabe
+
+Der [Produktstand f8da2cd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f8da2cd39f6c0fc78df2c2d6906dd36013bf1463) passt die Sprachausgabe der Lesekarte und der Lernreise an. Der Sprachdienst benutzt eine separate, durch das System verwaltete Audiositzung. Er behält die installierte Stimme für Wiederholungen und beendet nur aktive Sprachausgaben. Die App führt die Aufträge ausserhalb der Oberfläche aus. Es gibt keine neuen Audioaufnahmen.
+
+Das [Inventar für Stand 21](../steuerung/werkzeuge/lernreise/stand-21.json) hat gegenüber Stand 20 dieselben 547 Testdefinitionen. Alle 104 statischen Prüfungen sowie die lokalen Entwicklungsproben bestanden. Die Einzelprobe des Sprachdienstes prüft Wiederholung, Abbruch, Ende, Stimmenwechsel und fehlende Stimme mit einer Attrappe. Sie prüft keine Audioqualität. Der [vollständige neue Simulatorlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51356497446) prüft die Wirkung auf Xcode. Die Warnung im Vorgängerlauf bleibt dokumentiert.
+
+## Entwicklungstests vor der Anpassung der Sprachsitzung
 
 Geprüfter Produktstand [2862756](https://github.com/mrdevn4ever-sys/learning-game-m/commit/2862756d6580184964632a054957bf9464eb459f), Git-Baum unter `produkt/` gleich `c74a5d5e793df12ea3348cd0eddac25310375b39`. Die [Inventarliste](../steuerung/werkzeuge/lernreise/stand-20.json) enthält 547 Swift-Testidentitäten, darunter 35 Speicher- und 33 Oberflächentests. Die 521 Definitionen des unmittelbaren Vorgängers 1ce15ff blieben erhalten. Gegenüber dem historischen Stand b8580c2 sind drei Definitionen bereits im Vorgänger unterschiedlich. Die Inventarliste erteilt keine Freigabe.
 
@@ -36,7 +42,7 @@ Geprüfter Produktstand [2862756](https://github.com/mrdevn4ever-sys/learning-ga
 |---|---|
 | Swift-Pakete unter Linux, Swift 6.3.1 | 479 von 479 bestanden. Testnamen und Menge mit den XML-Berichten abgeglichen. |
 | [Swift-Pakete auf dem Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620659), Xcode 26.3, Swift 6.2.4 | 479 von 479 bestanden, einschliesslich Identitätsabgleich. |
-| [iPad-Simulator und Release-Konfiguration](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620296) | Testprojekt für den Simulator erfolgreich gebaut. Die Auswertung der 68 Simulatorfälle und der unsignierten Release-Konfiguration steht aus. |
+| [iPad-Simulator und Release-Konfiguration](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/51344098178/job/158622620296) | 68 von 68 bestanden und namentlich geprüft. 35 Speicherfälle, 33 Bedienfälle, keine Auslassungen. Unsignierter Simulator-Release-Build und abschliessender Quellabgleich bestanden. Der Bericht sperrt wegen einer Laufzeitwarnung bei der Wiederholung des gesprochenen Tipps im Test `testReadingHintCanBeRepeatedOrReadWithoutAVoice`. Die genaue Warnungskategorie wurde in dieser Probe nicht protokolliert. |
 | Quellprüfung | Xcode-Projekt und Schema reproduzierbar. 70 Swift-Dateien syntaktisch geprüft. Alle 104 lokalen statischen Tests bestanden. |
 | Referenzprüfungen mit Python 3.14.11 | 232 und 424 Fälle bestanden. Die 52 historischen Selbsttests liefen separat auf ihrem ursprünglichen Stand 48db40f. |
 | Linux-Vergleich der Referenzausgaben mit Swift | 239 Vektoren, 110 Fälle und 16 vorgemerkte Enthaltungen ohne unerwartete Abweichung. Der dokumentierte D08-Sonderfall bleibt erhalten. Diese Entwicklungsprobe umfasst keinen Apple-Nachweis. |
@@ -66,6 +72,7 @@ python produkt/werkzeuge/lernreise/inventar.py --check
 python produkt/werkzeuge/lernreise/inventar.py --self-test
 bash produkt/werkzeuge/reisemath/million.sh
 python -m unittest discover -s steuerung/werkzeuge/lernreise
+python steuerung/werkzeuge/lernreise/stimmprobe.py
 python steuerung/werkzeuge/lernreise/uebergang.py
 python steuerung/werkzeuge/lernreise/vergleich.py \
   2862756d6580184964632a054957bf9464eb459f \

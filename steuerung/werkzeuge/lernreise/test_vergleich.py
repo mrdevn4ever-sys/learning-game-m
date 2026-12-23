@@ -21,6 +21,18 @@ class Inventarvergleich(unittest.TestCase):
         self.assertIs(bericht["freigegeben"], False)
         self.assertIs(bericht["mergeberechtigt"], False)
 
+    def test_sprachsitzung_mit_unveraenderten_tests(self):
+        neu = json.loads(Path(__file__).with_name("stand-21.json").read_text(encoding="utf-8"))
+        self.assertEqual(v.bericht(neu["quelle"]), neu)
+        self.assertEqual(neu["tests"], self.stand["tests"])
+        vorher = v.dateien(self.stand["quelle"])
+        nachher = v.dateien(neu["quelle"])
+        delta = {p for p in vorher.keys() | nachher.keys() if vorher.get(p) != nachher.get(p)}
+        self.assertEqual(delta, {
+            "produkt/App/Chnobel/Views/LeseprobeView.swift",
+            "produkt/App/Chnobel/Views/LernreiseView.swift",
+        })
+
     def test_klassenrunde_bleibt_nachpruefbar(self):
         stand = json.loads(Path(__file__).with_name("stand-19.json").read_text(encoding="utf-8"))
         self.assertEqual(v.bericht(stand["quelle"]), stand)
