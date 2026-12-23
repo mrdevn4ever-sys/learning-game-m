@@ -1,0 +1,458 @@
+import AVFoundation
+import PencilKit
+import SwiftUI
+import TaskEngine
+
+enum Lernstart: Identifiable {
+    case bibliothek
+    case aufgabe(Lernlektion)
+
+    var id: String {
+        switch self {
+        case .bibliothek: "bibliothek"
+        case .aufgabe(let l): l.id
+        }
+    }
+}
+
+/// Ein eigenes Fenster hält die offene Spielkarte, ihre Wahl und den
+/// Scrollstand im Heft intakt. Kein Zugriff auf die Bewertung der Karte.
+@MainActor
+struct LernmaterialView: View {
+    let start: Lernstart
+    let kanton: Reisekanton
+    @State private var stufe: Int
+    @Environment(\.dismiss) private var schliessen
+
+    init(start: Lernstart, kanton: Reisekanton, stufe: Int) {
+        self.start = start
+        self.kanton = kanton
+        _stufe = State(initialValue: stufe)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                switch start {
+                case .bibliothek: katalog
+                case .aufgabe(let l): LernlektionView(lektion: l)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Schliessen") { schliessen() }
+                        .accessibilityIdentifier("lernen-schliessen")
+                }
+            }
+        }
+        .fontDesign(.rounded)
+        .presentationDetents([.large])
+    }
+
+    private var katalog: some View {
+        List {
+            Section {
+                Picker("Im Lernmaterial blättern", selection: $stufe) {
+                    ForEach(1...6, id: \.self) { zahl in
+                        Text("\(zahl). Klasse").tag(zahl)
+                    }
+                }.accessibilityIdentifier("lernen-klasse")
+            } header: {
+                Text("Lernmaterial · \(kanton.rawValue)")
+            } footer: {
+                Text("Du kannst eine andere Klasse anschauen. Deine Aufgaben bleiben gleich.")
+            }
+            Section("Wähle ein Fach") {
+                ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
+                    fachZeile(fach)
+                }
+            }
+        }
+        .navigationTitle("Lernen mit Beispielen")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func fachZeile(_ fach: Reisefach) -> some View {
+        let themen = Lernmaterial.themen(fach: fach, stufe: stufe, kanton: kanton)
+        return NavigationLink {
+            Themenliste(fach: fach, stufe: stufe, lektionen: themen)
+        } label: {
+            HStack(spacing: 16) {
+                Fachbild(fach: fach)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(fach.titel).font(.headline)
+                    Text("\(themen.count) Themen").font(.subheadline).foregroundStyle(.secondary)
+                }
+            }.padding(.vertical, 4)
+        }
+        .accessibilityIdentifier("lernen-fach-" + fach.rawValue)
+    }
+}
+
+private struct Fachbild: View {
+    let fach: Reisefach
+    var body: some View {
+        Image(systemName: fach.symbol)
+            .font(.title2.bold()).frame(width: 50, height: 50)
+            .background(fach.farbe.opacity(0.2), in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityHidden(true)
+    }
+}
+
+private struct Themenliste: View {
+    let fach: Reisefach
+    let stufe: Int
+    let lektionen: [Lernlektion]
+
+    var body: some View {
+        List {
+            Section("Grundlagen") { zeilen(false) }
+            if lektionen.contains(where: \.aufbau) {
+                Section("Weiterdenken") { zeilen(true) }
+            }
+        }
+        .navigationTitle("\(fach.titel) · \(stufe). Klasse")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func zeilen(_ aufbau: Bool) -> some View {
+        ForEach(lektionen.filter { $0.aufbau == aufbau }) { l in
+            NavigationLink {
+                LernlektionView(lektion: l)
+            } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(l.titel).font(.headline)
+                    Text(l.wissen).font(.body).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }.padding(.vertical, 8)
+            }
+            .accessibilityIdentifier("lernen-thema-" + l.id)
+        }
+    }
+}
+
+@MainActor
+private struct LernlektionView: View {
+    let lektion: Lernlektion
+    @State private var seite = Lernseite()
+    @State private var stimme: String?
+    @State private var gelesen = Vorleseauftrag()
+    @State private var geprüft = false
+    @State private var locker = false
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    private var texte: [String] { seite.lesestoff(lektion) }
+    private var fremdsprache: Bool { lektion.fach == .englisch || lektion.fach == .franzoesisch }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    kopf.id("kopf")
+                    abschnitte
+                    inhalt
+                    navigation
+                }
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .onChange(of: seite.teil) {
+                scroll.scrollTo("kopf", anchor: .top)
+                fokus = "titel"
+            }
+            .onChange(of: seite.hilfen) { _, zahl in
+                if zahl > 0 {
+                    let ziel = "hilfe-\(zahl)"
+                    scroll.scrollTo(ziel, anchor: .center)
+                    fokus = ziel
+                }
+            }
+            .onChange(of: seite.verglichen) {
+                if seite.verglichen {
+                    scroll.scrollTo("vergleich", anchor: .center)
+                    fokus = "vergleich"
+                }
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(lektion.fach.titel)
+        .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { gelesen.stoppe() }
+        .onChange(of: phase) { if phase != .active { gelesen.stoppe() } }
+        .task {
+            guard !fremdsprache else { return }
+            let id = await Task.detached(priority: .utility) {
+                let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
+                    $0.quality == .default && $0.voiceTraits.isEmpty
+                }
+                return (lokal.first { $0.language == "de-CH" } ?? lokal.first { $0.language == "de-DE" })?.identifier
+            }.value
+            if !Task.isCancelled { stimme = id; geprüft = true }
+        }
+    }
+
+    private var kopf: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 14) {
+                Fachbild(fach: lektion.fach)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("\(lektion.stufe). Klasse · \(seite.teil.rawValue + 1) von 3")
+                        .font(.headline).foregroundStyle(.secondary)
+                    Text(lektion.titel).font(.title.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($fokus, equals: "titel")
+                        .accessibilityIdentifier("lernen-titel")
+                }
+            }
+            ProgressView(value: Double(seite.teil.rawValue + 1), total: 3)
+                .tint(.teal).accessibilityHidden(true)
+            Toggle("Mehr Leseabstand", isOn: $locker)
+                .font(.callout).accessibilityIdentifier("lernen-abstand")
+            if let stimme {
+                Button {
+                    guard phase == .active else { return }
+                    let satz = ([lektion.titel, seite.teil.titel] + texte).joined(separator: ". ")
+                    gelesen.sprich(lektion.sprechtext(satz), stimmenID: stimme) { self.stimme = nil }
+                } label: {
+                    Label("Seite hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
+                }.accessibilityIdentifier("lernen-hoeren")
+            } else if geprüft {
+                Text("Keine deutsche Stimme verfügbar. Du kannst die Seite lesen.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var abschnitte: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { teile }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 8) { teile }
+        }
+    }
+
+    private var teile: some View {
+        ForEach(Lernseite.Teil.allCases, id: \.rawValue) { teil in
+            Button {
+                wechseln(teil)
+            } label: {
+                Label(teil.titel, systemImage: teil == seite.teil ? "circle.inset.filled" : "circle")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityAddTraits(teil == seite.teil ? .isSelected : [])
+            .accessibilityIdentifier("lernen-teil-\(teil.rawValue)")
+        }
+    }
+
+    private func block(_ titel: String, _ text: String, _ bild: String, _ id: String) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Label(titel, systemImage: bild).font(.headline)
+            Text(text).tracking(locker ? 1.1 : 0).font(.title3)
+                .lineSpacing(locker ? 11 : 4)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(lektion.sprechtext(text)))
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("lernen-" + id)
+        .accessibilityFocused($fokus, equals: id)
+        .id(id)
+    }
+
+    @ViewBuilder private var werkzeug: some View {
+        if lektion.fach == .mathematik {
+            if lektion.stufe <= 2 { Punktefeld() }
+            if lektion.id.hasSuffix("-anteil") || lektion.id.contains("-streifen-") {
+                BrücheVergleichen()
+            }
+        }
+    }
+
+    @ViewBuilder private var inhalt: some View {
+        switch seite.teil {
+        case .verstehen:
+            block("So geht es", lektion.wissen, "lightbulb.fill", "wissen")
+            block("Ein Beispiel", lektion.beispiel, "book.fill", "beispiel")
+        case .mitmachen:
+            block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
+            werkzeug
+            Lernentwurf().id("begleitet")
+            if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
+            if seite.hilfen >= 2 { block("Ein Schritt", lektion.schritt, "arrow.turn.down.right", "hilfe-2") }
+            if seite.hilfen >= 3 { block("So kannst du es lösen", lektion.lösung, "checkmark.circle", "hilfe-3") }
+            if seite.hilfen < 3 {
+                Button {
+                    gelesen.stoppe()
+                    seite.aufdecken()
+                } label: {
+                    Label(["Tipp zeigen", "Nächsten Schritt zeigen", "Lösungsweg zeigen"][min(2, seite.hilfen)],
+                          systemImage: "lightbulb").frame(minHeight: 44)
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("lernen-hilfe")
+            }
+        case .selbst:
+            block("Jetzt ohne Hilfe", lektion.anwenden, "pencil", "selbst")
+            werkzeug
+            Lernentwurf().id("eigen")
+            if seite.verglichen {
+                block("Vergleiche selbst", lektion.vergleich, "checkmark.circle", "vergleich")
+            }
+            Button(seite.verglichen ? "Vergleich ausblenden" : "Mit Lösung vergleichen") {
+                gelesen.stoppe()
+                seite.aufdecken()
+            }
+            .frame(minHeight: 44).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("lernen-vergleichen")
+        }
+    }
+
+    private func wechseln(_ teil: Lernseite.Teil) {
+        gelesen.stoppe()
+        seite.wechseln(teil)
+    }
+
+    @ViewBuilder private var navigation: some View {
+        if seite.teil != .selbst {
+            Button {
+                wechseln(seite.teil == .verstehen ? .mitmachen : .selbst)
+            } label: {
+                Label(seite.teil == .verstehen ? "Mitmachen" : "Selbst probieren", systemImage: "arrow.right")
+                    .font(.headline).frame(maxWidth: .infinity, minHeight: 38)
+            }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("lernen-weiter")
+        } else {
+            Text("Du entscheidest, ob du noch einmal üben möchtest. Dieses Beispiel wird nicht bewertet.")
+                .foregroundStyle(.secondary)
+            Button("Noch einmal anschauen") { wechseln(.verstehen) }
+                .frame(minHeight: 44).accessibilityIdentifier("lernen-neu")
+        }
+    }
+}
+
+@MainActor
+private struct Lernentwurf: View {
+    @State private var offen = false
+    @State private var blatt: PKDrawing?
+    @State private var nummer = 0
+    @State private var text = ""
+
+    var body: some View {
+        DisclosureGroup("Schreiben oder zeichnen", isExpanded: $offen) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Du kannst auch laut antworten. Dein Entwurf verschwindet beim Seitenwechsel.")
+                    .font(.callout).foregroundStyle(.secondary)
+                TextField("Deine Idee", text: $text, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .accessibilityIdentifier("lernen-entwurf")
+                Ziffernfeld(original: blatt) { wert in blatt = wert }
+                    .id(nummer).frame(height: 210).frame(maxWidth: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .accessibilityLabel("Platz zum Zeichnen")
+                Button("Entwurf leeren") { text = ""; blatt = nil; nummer += 1 }
+                    .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
+            }.padding(.vertical, 8)
+        }
+        .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .privacySensitive()
+    }
+}
+
+/// Zwei Zehnerfelder zum freien Legen. Die Beschriftung und das Symbol
+/// unterscheiden belegte Plätze auch ohne Farbwahrnehmung.
+@MainActor
+private struct Punktefeld: View {
+    @State private var offen = false
+    @State private var punkte = Set<Int>()
+
+    var body: some View {
+        DisclosureGroup("Mit Punkten rechnen", isExpanded: $offen) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Tippe in ein Feld, um einen Punkt zu legen oder wegzunehmen. Eine volle Reihe hat fünf Punkte.")
+                    .font(.body)
+                ForEach(0..<4, id: \.self) { zeile in
+                    HStack(spacing: 4) {
+                        ForEach(0..<5, id: \.self) { spalte in
+                            platz(zeile * 5 + spalte)
+                        }
+                    }
+                    .padding(.bottom, zeile == 1 ? 8 : 0)
+                }
+                Text("Punkte insgesamt · \(punkte.count)").font(.headline)
+                    .accessibilityIdentifier("lernen-anzahl")
+                Button("Alle Punkte wegnehmen") { punkte.removeAll() }
+                    .frame(minHeight: 44).disabled(punkte.isEmpty)
+            }.padding(.top, 12)
+        }
+        .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func platz(_ nummer: Int) -> some View {
+        let aktiv = punkte.contains(nummer)
+        return Button {
+            if aktiv { punkte.remove(nummer) }
+            else { punkte.insert(nummer) }
+        } label: {
+            Image(systemName: aktiv ? "circle.fill" : "circle")
+                .font(.system(size: 30))
+                .frame(maxWidth: .infinity, minHeight: 46)
+                .background(Color.indigo.opacity(0.10), in: RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Platz \(nummer + 1)"))
+        .accessibilityValue(Text(aktiv ? "Mit Punkt" : "Leer"))
+        .accessibilityIdentifier("lernen-punkt-\(nummer)")
+    }
+}
+
+/// Zwei gleich lange Streifen mit unabhängig wählbarer Unterteilung.
+@MainActor
+private struct Bruchstreifen: View {
+    @State private var teile: Int
+    @State private var markiert: Int
+
+    init(teile: Int, markiert: Int) {
+        _teile = State(initialValue: teile)
+        _markiert = State(initialValue: markiert)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 1) {
+                ForEach(0..<teile, id: \.self) { index in
+                    Rectangle()
+                        .fill(index < markiert ? Color.indigo : Color.clear)
+                        .border(.primary, width: 1)
+                }
+            }
+            .frame(height: 40)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("\(markiert) von \(teile) Teilen gefärbt"))
+            Stepper("Teile · \(teile)", value: $teile, in: 1...12)
+                .onChange(of: teile) { markiert = min(teile, markiert) }
+            Stepper("Gefärbt · \(markiert)", value: $markiert, in: 0...teile)
+        }
+    }
+}
+
+@MainActor
+private struct BrücheVergleichen: View {
+    @State private var offen = false
+
+    var body: some View {
+        DisclosureGroup("Bruchstreifen ausprobieren", isExpanded: $offen) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Beide Streifen sind gleich lang. Ändere die Anzahl Teile und färbe einige davon. Wann ist gleich viel gefärbt?")
+                Bruchstreifen(teile: 2, markiert: 1)
+                Divider()
+                Bruchstreifen(teile: 4, markiert: 2)
+            }.padding(.vertical, 10)
+        }
+        .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+}

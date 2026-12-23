@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 import SwiftUI
 import TaskEngine
 
-private extension Reisefach {
+extension Reisefach {
     var symbol: String {
         switch self {
         case .mathematik: "plus.forwardslash.minus"
@@ -44,6 +44,7 @@ struct LernreiseView: View {
     @State private var buch = false
     @State private var vertiefung = false
     @State private var schreiben = false
+    @State private var lernstart: Lernstart?
     @State private var beschäftigt = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
@@ -155,6 +156,9 @@ struct LernreiseView: View {
                 Button("Zurück zur Lernreise") { schreiben = false }
             }
         }
+        .sheet(item: $lernstart) { start in
+            LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+        }
         .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                       defaultFilename: "Chnobel-Lernreise") { ergebnis in
             export = nil
@@ -169,13 +173,21 @@ struct LernreiseView: View {
         Group {
             Label("Wohin geht die Reise?", systemImage: "map.fill").font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: .titel)
-            Text("Wähle ein Fach. Du bekommst drei Karten und kannst jederzeit eine Pause machen.")
+            Text("Schau dir zuerst ein Beispiel an oder starte direkt mit drei Karten. Du kannst jederzeit pausieren.")
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 18) { einstellungen }.fixedSize(horizontal: true, vertical: false)
                 VStack(alignment: .leading) { einstellungen }
             }
             Text(sprachen).font(.callout).foregroundStyle(.secondary)
                 .accessibilityIdentifier("lernreise-sprachen")
+            Button {
+                stoppen()
+                lernstart = .bibliothek
+            } label: {
+                Label("Lernen mit Beispielen", systemImage: "books.vertical.fill")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
             if !heft.pausen.isEmpty {
                 Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 if heft.pausen.count > 3 {
@@ -380,12 +392,29 @@ struct LernreiseView: View {
             .buttonStyle(.borderedProminent).controlSize(.large)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-pruefen")
         }
+        if let lektion = Lernmaterial.zurKarte(karte) {
+            beispielKnopf(runde, lektion)
+        }
         Button {
             stoppen()
             ändern(.beenden)
         } label: {
             Label("Pause und zurück zu den Fächern", systemImage: "pause.circle").frame(minHeight: 44)
         }.accessibilityIdentifier("lernreise-pausieren")
+    }
+
+    private func beispielKnopf(_ runde: Lernreise.Runde, _ lektion: Lernlektion) -> some View {
+        let mitTipp = runde.abgabe == nil && !runde.tipp
+        return Button {
+            stoppen()
+            if mitTipp { ändern(.tipp, lernhilfe: lektion) }
+            else { lernstart = .aufgabe(lektion) }
+        } label: {
+            Label(mitTipp ? "Beispiel mit Tipp öffnen" : "Beispiel anschauen", systemImage: "book.fill")
+                .frame(minHeight: 44)
+        }
+        .accessibilityHint(mitTipp ? "Öffnet die Lernseite und merkt den Tipp für diese Karte." : "Öffnet die Lernseite.")
+        .accessibilityIdentifier("lernreise-beispiel")
     }
 
     private func wahlKnopf(_ runde: Lernreise.Runde, _ karte: Reisekarte, _ i: Int) -> some View {
@@ -495,7 +524,7 @@ struct LernreiseView: View {
     }
 
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
-    private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil) {
+    private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil) {
         guard status == .bereit, !beschäftigt else { return }
         let alt = heft
         var neu = alt
@@ -509,6 +538,7 @@ struct LernreiseView: View {
                 heft = neu
                 if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
                 if let danach, sichtbar { vorlesen(danach) }
+                if let lernhilfe, sichtbar, phase == .active { lernstart = .aufgabe(lernhilfe) }
             } catch {
                 stoppen()
                 status = .fehler

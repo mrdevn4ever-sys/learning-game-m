@@ -32,6 +32,10 @@ public extension Reisekarte {
     /// Rechenzeichen sind bei Systemstimmen und VoiceOver abhängig von der
     /// Einstellung für Satzzeichen. Auch die Leerstelle muss hörbar bleiben.
     func sprechtext(_ text: String) -> String {
+        Self.sprechtext(text, fach: fach)
+    }
+
+    static func sprechtext(_ text: String, fach: Reisefach) -> String {
         guard fach == .mathematik else { return text }
         var satz = text.replacingOccurrences(of: "'", with: "")
         for (zeichen, wort) in [("= ?", "gleich wie viel?"), ("□", "Lücke"), ("+", "plus"), ("−", "minus"), ("=", "gleich"),

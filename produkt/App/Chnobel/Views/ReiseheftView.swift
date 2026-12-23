@@ -236,6 +236,7 @@ struct ReiseheftView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Lernreise").font(.title2.bold())
                     Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
+                    Text("Lernmaterial und Aufgaben").font(.subheadline)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").accessibilityHidden(true)

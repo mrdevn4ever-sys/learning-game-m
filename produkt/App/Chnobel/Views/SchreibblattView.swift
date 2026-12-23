@@ -232,7 +232,7 @@ struct SchreibblattView: View {
     }
 }
 
-private struct Ziffernfeld: UIViewRepresentable {
+struct Ziffernfeld: UIViewRepresentable {
     let original: PKDrawing?
     let changed: (PKDrawing) -> Void
 
@@ -348,25 +348,8 @@ struct Rechenblatt: View {
     private var feldauswahl: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: grösse.isAccessibilitySize ? 90 : 52))],
                   alignment: .leading, spacing: 8) {
-            ForEach(blatt.fields.indices, id: \.self) { i in
-                let feld = blatt.fields[i]
-                Button { blatt.select(i) } label: {
-                    VStack(spacing: 3) {
-                        Text(feld.choice ?? "·").font(.title2.bold())
-                        Image(systemName: feld.confirmed ? "checkmark.circle.fill" : "pencil")
-                    }.frame(maxWidth: .infinity, minHeight: 56)
-                }
-                .buttonStyle(.bordered).tint(i == blatt.active ? Color.indigo : Color.secondary)
-                .overlay {
-                    if i == blatt.active {
-                        RoundedRectangle(cornerRadius: 10).strokeBorder(Color.indigo, lineWidth: 3)
-                            .allowsHitTesting(false)
-                    }
-                }
-                .accessibilityLabel("Feld \(i + 1), " + (feld.choice.map(wort) ?? "leer"))
-                .accessibilityValue(feld.confirmed ? "Bestätigt" : "Offen")
-                .accessibilityAddTraits(i == blatt.active ? .isSelected : [])
-                .accessibilityIdentifier("zeichen-feld-\(i)")
+            ForEach(0..<blatt.fields.count, id: \.self) { i in
+                feldKnopf(i)
             }
             if blatt.fields.count < SymbolSheet.maximumFields {
                 Button { blatt.add() } label: {
@@ -376,6 +359,30 @@ struct Rechenblatt: View {
                 .accessibilityLabel("Nächstes Feld").accessibilityIdentifier("zeichen-weiter")
             }
         }
+    }
+
+    private func feldKnopf(_ i: Int) -> some View {
+        let feld = blatt.fields[i]
+        let aktiv = i == blatt.active
+        let name = "Feld \(i + 1), " + (feld.choice.map(wort) ?? "leer")
+        let farbe: Color = aktiv ? .indigo : .secondary
+        return Button { blatt.select(i) } label: {
+            VStack(spacing: 3) {
+                Text(feld.choice ?? "·").font(.title2.bold())
+                Image(systemName: feld.confirmed ? "checkmark.circle.fill" : "pencil")
+            }.frame(maxWidth: .infinity, minHeight: 56)
+        }
+        .buttonStyle(.bordered).tint(farbe)
+        .overlay {
+            if aktiv {
+                RoundedRectangle(cornerRadius: 10).strokeBorder(Color.indigo, lineWidth: 3)
+                    .allowsHitTesting(false)
+            }
+        }
+        .accessibilityLabel(Text(name))
+        .accessibilityValue(Text(feld.confirmed ? "Bestätigt" : "Offen"))
+        .accessibilityAddTraits(aktiv ? .isSelected : [])
+        .accessibilityIdentifier("zeichen-feld-\(i)")
     }
 
     private var zeichnung: some View {

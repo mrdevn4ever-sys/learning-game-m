@@ -1,7 +1,7 @@
 /// Version 1. Die Klasse und der Startwert bestimmen Aufgabe und Anordnung.
 /// Eine Auswahl belegt weder einen Rechenweg noch eine freie Antwort.
 public enum ReiseMathe {
-    private enum Familie {
+    private enum Familie: String {
         case summe, differenz, ergänzen, doppelt, enten
         case reihen, teilen, uhr, geld, umfang, anteil, fläche
         case ausgleich, preise, mittelwert, rabatt
@@ -18,6 +18,24 @@ public enum ReiseMathe {
         }
     }
 
+    /// Die Materialverweise folgen exakt der gespeicherten Generatorfolge.
+    static func lernthema(stufe: Int, seed: UInt64) -> String {
+        let plan = familien(stufe)
+        return plan[Int(seed % UInt64(plan.count))].rawValue
+    }
+
+    private static func zugelassen(_ familie: Familie, stufe: Int) -> Bool {
+        switch familie {
+        case .rabatt: false
+        case .uhr, .umfang, .fläche, .anteil, .ausgleich: stufe >= 5
+        default: true
+        }
+    }
+
+    static func aktiveLernthemen(stufe: Int) -> [String] {
+        familien(stufe).filter { zugelassen($0, stufe: stufe) }.map(\.rawValue)
+    }
+
     /// Der bisherige Generator samt Startwerten bleibt für ältere Spielstände
     /// reproduzierbar. Für neue Runden werden Vorgriffe ausgelassen.
     static func klassenfolge(stufe: Int, ab start: UInt64) -> (karten: [Reisekarte], danach: UInt64)? {
@@ -30,12 +48,7 @@ public enum ReiseMathe {
             guard seed < UInt64.max else { return nil }
             let familie = plan[Int(seed % UInt64(plan.count))]
             defer { seed += 1 }
-            switch familie {
-            case .rabatt: continue
-            case .uhr, .umfang, .fläche, .anteil, .ausgleich:
-                if stufe < 5 { continue }
-            default: break
-            }
+            guard zugelassen(familie, stufe: stufe) else { continue }
             guard let k = karte(stufe: stufe, seed: seed) else { return nil }
             auswahl.append(k)
             if auswahl.count == 3 { return (auswahl, seed + 1) }
