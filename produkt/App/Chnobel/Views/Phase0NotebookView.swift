@@ -70,6 +70,33 @@ struct Phase0NotebookView:View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
     }
+    // Bei der Drehung bleiben alle zehn Tasten im Ansichtsbaum, auch
+    // wenn die neue Scrollposition gerade eine Zeile verdeckt.
+    private var ziffernblock: some View {
+        let spalten = typeSize.isAccessibilitySize ? 2 : 5
+        return VStack(spacing: 8) {
+            ForEach(0..<(10 / spalten), id: \.self) { zeile in
+                HStack(spacing: 8) {
+                    ForEach(0..<spalten, id: \.self) { spalte in
+                        let ziffer = zeile * spalten + spalte
+                        Button {
+                            session.digit(ziffer)
+                        } label: {
+                            Text(String(ziffer))
+                                .font(.title2.bold().monospacedDigit())
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("phase0-digit-\(ziffer)")
+                    }
+                }
+            }
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.regular)
+        .disabled(!session.canEdit)
+    }
+
     private var lastAnswer: Int? {
         guard session.report.facts["answer.activity"].text == "wahr" else { return nil }
         return session.events.last { $0["type"].text == "answer.committed" }?["payload"]["value"].integer
@@ -142,13 +169,7 @@ struct Phase0NotebookView:View {
                 }
                 Text("Antwort: \(session.draft.isEmpty ? "—":session.draft)")
                     .font(.title2).accessibilityIdentifier("phase0-draft")
-                LazyVGrid(columns:Array(repeating:GridItem(.flexible()),count:5)) {
-                    ForEach(0..<10,id:\.self) { digit in
-                        Button(String(digit)) { session.digit(digit) }
-                            .font(.title2.bold()).frame(minWidth:44,minHeight:44).buttonStyle(.bordered)
-                            .accessibilityIdentifier("phase0-digit-\(digit)").disabled(!session.canEdit)
-                    }
-                }
+                ziffernblock
                 row {
                     Button("Eingabe leeren") { session.clear() }.accessibilityIdentifier("phase0-clear")
                     Button("Zahl übernehmen") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
