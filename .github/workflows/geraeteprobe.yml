@@ -1,0 +1,95 @@
+name: Chnobel · Windows-Wiederherstellung mit separatem Volume-Helfer ohne Freigabe
+on:
+  push:
+    branches: [ci/lernreise-recovery-historie-32]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  EXPECTED_SOURCE_SHA: '2f419ac99bf06232ad1492ab36e2a8d35fc1845a'
+  PYTHONUTF8: '1'
+jobs:
+  recovery-drill:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: hilfe
+          ref: fc400b34980be3c3e14b9715e10c061a892e122e
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: quelle
+          fetch-depth: 0
+          ref: 2f419ac99bf06232ad1492ab36e2a8d35fc1845a
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Gebundenes Testvolume vorbereiten
+        id: volume
+        run: |
+          if ((git -C quelle rev-parse HEAD) -cne $env:EXPECTED_SOURCE_SHA) { throw 'Fremde Appquelle' }
+          if ((git -C hilfe rev-parse HEAD:produkt/werkzeuge/ci/recovery_volume.ps1) -cne 'd3f703198012cdab57f7d57a4e6223b7edcfe4e5') { throw 'Fremdes Volume-Werkzeug' }
+          if ((git -C hilfe rev-parse HEAD) -cne 'fc400b34980be3c3e14b9715e10c061a892e122e') { throw 'Fremde Quelle' }
+          & ./hilfe/produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Prepare
+      - name: Prüfpakete für die gebundene Quelle
+        working-directory: quelle
+        run: |
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Echte Windows-Pfad- und Schreibprobe
+        working-directory: quelle
+        run: |
+          @'
+          import json, os, sys, tempfile
+          from pathlib import Path
+          from produkt.werkzeuge.steuerung.contracts import runtime_path
+          if os.name != 'nt' or sys.platform != 'win32':
+              raise SystemExit('Recovery verlangt echtes Windows, kein Plattform-Spoofing.')
+          paths = {key: Path(os.environ[key]) for key in ('TEMP', 'TMP', 'TMPDIR', 'PYTHONPYCACHEPREFIX', 'PIP_CACHE_DIR')}
+          paths['runtime'] = Path('F:/ChnobelRuntime/steuerung')
+          paths['tempfile'] = Path(tempfile.gettempdir())
+          resolved = {key: str(path.resolve()) for key, path in paths.items()}
+          for path in set(paths.values()):
+              with tempfile.TemporaryFile(dir=path) as probe:
+                  probe.write(b'chnobel-recovery-path-probe')
+                  probe.flush()
+                  probe.seek(0)
+                  if probe.read() != b'chnobel-recovery-path-probe':
+                      raise SystemExit('Windows-Schreibprobe fehlgeschlagen.')
+          print(json.dumps({'os': os.name, 'platform': sys.platform, 'resolvedPaths': resolved, 'writeRead': True}), flush=True)
+          # SUBST kann auf das physische Ziellaufwerk aufgeloest werden.
+          # Diese Grenze bleibt fail-closed; der Produktguard wird nicht ersetzt.
+          if any(not path.is_absolute() or path.resolve().drive.lower() != 'f:' for path in paths.values()):
+              raise SystemExit('F:-Pfadvertrag verletzt: SUBST wird auf ein anderes Laufwerk aufgeloest.')
+          runtime_path(paths['runtime'] / 'ci-path-probe.sqlite')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: 8 Volume-, 38 Kontext- und 83 Steuerungstests vorab binden
+        working-directory: quelle
+        run: |
+          foreach ($lane in @('recovery-volume','recovery-context','recovery-controller')) {
+            python -B produkt/werkzeuge/ci/phase0_preflight.py --suite $lane --bind-only --output "$env:TEMP/$lane-bind.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Alle drei offenen Wiederherstellungsreihen auf dem Arbeitsstand ausführen
+        working-directory: quelle
+        run: |
+          $errorsFound = 0
+          foreach ($lane in @('recovery-volume','recovery-context','recovery-controller')) {
+            python -B produkt/werkzeuge/ci/phase0_preflight.py --suite $lane --output "$env:TEMP/$lane-result.json"
+            if ($LASTEXITCODE -ne 0) { $errorsFound++ }
+          }
+          if ($errorsFound -ne 0) { throw 'Wiederherstellungsprobe unvollstaendig oder fehlerhaft' }
+      - name: Nur das eigene Volume entfernen
+        if: ${{ always() && steps.volume.outputs.owner != '' }}
+        env:
+          RECOVERY_VOLUME_OWNER: ${{ steps.volume.outputs.owner }}
+          RECOVERY_DISK_ID: ${{ steps.volume.outputs.disk-id }}
+        run: |
+          & ./hilfe/produkt/werkzeuge/ci/recovery_volume.ps1 -Mode Cleanup -OwnerToken $env:RECOVERY_VOLUME_OWNER -DiskId $env:RECOVERY_DISK_ID
