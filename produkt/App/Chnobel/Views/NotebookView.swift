@@ -31,12 +31,7 @@ struct NotebookView: View {
                 }
                 .accessibilityIdentifier("new-notebook")
                 Spacer()
-                Button { showingReport = true } label: {
-                    Label("Bericht", systemImage: "list.bullet.rectangle")
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("show-report")
+                Text("Chnobel").font(.headline)
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 4)
@@ -92,7 +87,9 @@ struct NotebookView: View {
                     .frame(maxWidth: .infinity)
             }
             .background(Color(uiColor: .systemGroupedBackground))
-            .safeAreaInset(edge: .bottom, spacing: 0) { NumberPadView(session: session) }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                NumberPadView(session: session) { showingReport = true }
+            }
         }
         .confirmationDialog("Aktuelle synthetische Seite ersetzen?", isPresented: $confirmingReset, titleVisibility: .visible) {
             Button("Neue synthetische Seite", role: .destructive, action: session.startNewAttempt)

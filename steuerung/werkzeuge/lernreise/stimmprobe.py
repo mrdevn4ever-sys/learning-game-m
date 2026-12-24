@@ -96,6 +96,12 @@ final class AVSpeechSynthesizer {
                     for _ in 0..<4096 { callback(AVAudioPCMBuffer(pointer)) }
                     return
                 }
+                if text == "frühe Meldung" {
+                    callback(AVAudioPCMBuffer(pointer))
+                    delegate?.speechSynthesizer(self, didFinish: AVSpeechUtterance(string: text))
+                    callback(AVAudioPCMBuffer(pointer, anzahl: 1))
+                    return
+                }
                 if text == "abgebrochen" || text == "nur Einzelwert" || text == "mit Abschluss" {
                     if text != "nur Einzelwert" { callback(AVAudioPCMBuffer(pointer)) }
                     callback(AVAudioPCMBuffer(pointer, anzahl: 1))
@@ -107,6 +113,7 @@ final class AVSpeechSynthesizer {
                 if text == "defekt" { callback(AVAudioBuffer()) }
             }
         }
+        if text == "frühe Meldung" { isSpeaking = false; return }
         if text == "abgebrochen" {
             delegate?.speechSynthesizer(self, didCancel: AVSpeechUtterance(string: text))
         } else if text == "mit Abschluss" || text == "nur Einzelwert" {
@@ -148,14 +155,18 @@ final class AVAudioPlayer {
         Self.beobachte?(.aufbau)
     }
     var vorbereitet = false
+    var vorbereitungVersucht = false
+    var vorbereitungFehlt = false
     func prepareToPlay() -> Bool {
         precondition(!läuft && currentTime == 0)
         Self.beobachte?(.vorbereiten)
-        vorbereitet = true
-        return true
+        vorbereitungVersucht = true
+        vorbereitet = !vorbereitungFehlt
+        return vorbereitet
     }
     func play() -> Bool {
-        precondition(vorbereitet && !läuft && currentTime == 0)
+        precondition(vorbereitungVersucht && (vorbereitet || vorbereitungFehlt) && !läuft && currentTime == 0)
+        vorbereitungVersucht = false
         if ausfall { return false }
         läuft = true
         starts += 1
@@ -163,6 +174,7 @@ final class AVAudioPlayer {
         return true
     }
     func stop() {
+        vorbereitungVersucht = false
         vorbereitet = false
         if läuft {
             stopps += 1
@@ -205,12 +217,15 @@ extension Lesestimme {
         prüfen(player === a)
         prüfen(a.stopps == 1)
         prüfen(a.starts == 2)
+        a.vorbereitungFehlt = true
+        let nachFehlstart = await sprich("Tipp", stimmenID: "de-CH")
+        prüfen(nachFehlstart && a.starts == 3 && a.stopps == 2 && a.läuft)
         a.läuft = false
         let dritter = await sprich("Frage", stimmenID: "de-DE")
         guard let b = player else { fatalError() }
         prüfen(dritter)
         prüfen(b !== a)
-        prüfen(a.stopps == 1)
+        prüfen(a.stopps == 2)
         prüfen(schlüssel == ["Frage","de-DE"])
         stoppe()
         stoppe()
@@ -251,9 +266,11 @@ extension Lesestimme {
         stoppe()
         let zuLang = await sprich("zu lang", stimmenID: "de-CH")
         prüfen(!zuLang && player == nil)
-        for text in ["mit Abschluss", "Zwischenwert"] {
+        for text in ["mit Abschluss", "Zwischenwert", "frühe Meldung"] {
             let ok = await sprich(text, stimmenID: "de-CH")
             prüfen(ok && player?.läuft == true && player?.daten.count == 54)
+            let samples = text == "Zwischenwert" ? [1,128] + block : block + [1,128]
+            prüfen(player?.daten.dropFirst(44) == Data(samples))
             stoppe()
         }
         for text in ["Formatwechsel", "defekt", "abgebrochen", "nur Einzelwert"] {
@@ -409,7 +426,7 @@ extension Vorleseauftrag {
             await dienst.abbruch(weg, bei: .start)
         }
         print("4096 synchrone Puffer bytegenau, doppelter Endpuffer, 60 Sekunden und ein Sample über der Grenze bestanden")
-        print("Puffer mit Einzelwert, eigener Abschluss und neun Abbrüche bei Aufbau, Zurücksetzen, Vorbereitung und Start von Sprache und Klang bestanden")
+        print("Puffer mit Einzelwert, Abschluss in beiden Reihenfolgen und neun Abbrüche bei Aufbau, Zurücksetzen, Vorbereitung und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }

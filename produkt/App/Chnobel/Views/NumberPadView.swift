@@ -3,6 +3,7 @@ import SwiftUI
 @MainActor
 struct NumberPadView: View {
     @Bindable var session: NotebookSession
+    let berichtÖffnen: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -13,7 +14,18 @@ struct NumberPadView: View {
         VStack(spacing: 8) {
             HStack {
                 Text("Ziffernblock").font(.headline).accessibilityIdentifier("number-pad-title")
-                Spacer()
+                Spacer(minLength: 4)
+                Button(action: berichtÖffnen) {
+                    Label("Bericht", systemImage: "list.bullet.rectangle")
+                        .labelStyle(.titleAndIcon)
+                        .padding(.horizontal, 8)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+                .accessibilityIdentifier("show-report")
+                Spacer(minLength: 4)
                 Text(session.draft.text.isEmpty ? "Antwort: —" : "Antwort: \(session.draft.text)")
                     .font(.title3.monospacedDigit()).accessibilityIdentifier("answer-draft")
             }
@@ -27,6 +39,7 @@ struct NumberPadView: View {
                     Button("Leeren", action: session.clearDigits)
                         .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("digit-clear")
                 }.buttonStyle(.bordered)
+                .disabled(session.state.isClosed)
                 Button(action: session.submit) {
                     Label("Abgeben", systemImage: "checkmark")
                         .labelStyle(.titleAndIcon).frame(minWidth: 90, minHeight: 48)
@@ -36,7 +49,6 @@ struct NumberPadView: View {
                 .accessibilityIdentifier("submit-answer")
             }
         }
-        .disabled(session.state.isClosed)
         .padding(.horizontal, 20).padding(.vertical, 12)
         .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : 760)
         .frame(maxWidth: .infinity)

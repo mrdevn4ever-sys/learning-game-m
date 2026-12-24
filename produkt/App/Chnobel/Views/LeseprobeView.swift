@@ -444,6 +444,12 @@ actor Lesestimme {
     // Nur die ausgewählte Kennung verlässt die serielle Audio-Queue.
     func stimme(für sprachen: [String]) -> String? {
         guard !Task.isCancelled, !sprachen.isEmpty else { return nil }
+        // Schon beim Laden der Stimmen die Referenz auf die Audiositzung
+        // auf der Ton-Queue holen. Damit wird weder Ton gestartet noch
+        // die Kategorie verändert. Die Aktivierung erfolgt erst beim Hören.
+        Self.probe("Sitzung")
+        _ = AVAudioSession.sharedInstance()
+        guard !Task.isCancelled else { return nil }
         Self.probe("Suche")
         defer { Self.probe("SucheBeendet") }
         let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
@@ -464,6 +470,7 @@ actor Lesestimme {
         var rate: UInt32?
         var daten = Data()
         var letzterEinzelwert = false
+        var abschlussGemeldet = false
         var beendet = false
     }
 
@@ -478,30 +485,41 @@ actor Lesestimme {
         init(_ ziel: AsyncStream<Aufnahme>.Continuation) { self.ziel = ziel }
 
         func anfügen(_ block: Abschnitt) {
-            let ungültig = spur.withLock { ton in
-                guard !ton.beendet else { return false }
+            let ergebnis: (ungültig: Bool, aufnahme: Aufnahme?) = spur.withLock { ton in
+                guard !ton.beendet else { return (false, nil) }
                 guard ton.rate == nil || ton.rate == block.rate,
                       ton.daten.count + block.daten.count <= Int(block.rate) * 120 else {
                     ton.beendet = true
                     ton.daten = Data()
-                    return true
+                    return (true, nil)
                 }
                 ton.rate = block.rate
                 ton.letzterEinzelwert = block.daten.count == 2
                 ton.daten.append(block.daten)
-                return false
+                guard ton.abschlussGemeldet && ton.letzterEinzelwert else { return (false, nil) }
+                ton.beendet = true
+                return (false, ton)
             }
-            if ungültig {
+            if ergebnis.ungültig {
                 Lesestimme.probe("FormatOderLaenge")
+                ziel.finish()
+            } else if let aufnahme = ergebnis.aufnahme {
+                Lesestimme.probe("Einzelwert")
+                ziel.yield(aufnahme)
                 ziel.finish()
             }
         }
 
-        // Der Endpuffer und der Delegate können beide eintreffen. Ein
-        // Einzelwert ohne anschliessende Abschlussmeldung bleibt Nutzsignal.
+        // Abschlussmeldung und letzter Einzelwert kommen aus verschiedenen
+        // Rückrufen. Beide Reihenfolgen gelten. Ohne Meldung bleibt ein
+        // Einzelwert Nutzsignal. Ein leerer Endpuffer genügt immer allein.
         func fertig(nurNachEinzelwert: Bool = false) {
             let aufnahme: Aufnahme? = spur.withLock { ton in
-                guard !ton.beendet, !nurNachEinzelwert || ton.letzterEinzelwert else { return nil }
+                guard !ton.beendet else { return nil }
+                if nurNachEinzelwert {
+                    ton.abschlussGemeldet = true
+                    guard ton.letzterEinzelwert else { return nil }
+                }
                 ton.beendet = true
                 return ton
             }
@@ -589,10 +607,13 @@ actor Lesestimme {
         // Die Audio-Queue bereitet die Ausgabe vor. Während des
         // Hardwarezugriffs kann die Lesekarte schon geschlossen werden.
         let bereit = !Task.isCancelled && ton.prepareToPlay()
-        let gestartet = bereit && !Task.isCancelled && ton.play()
+        // play() kann die Hardware selbst anfordern, auch wenn die
+        // vorgezogene Vorbereitung vorübergehend nicht möglich war.
+        if !bereit && !Task.isCancelled { Self.probe("NichtVorbereitet") }
+        let gestartet = !Task.isCancelled && ton.play()
         Self.probe(gestartet ? "Gestartet" : "KeinStart")
         guard !Task.isCancelled else {
-            if bereit { ton.stop() }
+            if bereit || gestartet { ton.stop() }
             player = nil
             schlüssel = []
             return true
@@ -615,10 +636,6 @@ actor Lesestimme {
         }
         player = nil
         schlüssel = []
-        guard !Task.isCancelled else { return true }
-        // Erst beim konkreten Hörwunsch auf der seriellen Ton-Queue
-        // initialisieren. Kategorie und Mischverhalten des Systems bleiben.
-        _ = AVAudioSession.sharedInstance()
         guard !Task.isCancelled else { return true }
         Self.probe("Stimme")
         guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
