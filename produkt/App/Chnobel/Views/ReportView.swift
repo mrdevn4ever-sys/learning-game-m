@@ -4,11 +4,21 @@ import SwiftUI
 @MainActor
 struct ReportView: View {
     @Bindable var session: NotebookSession
-    @Environment(\.dismiss) private var dismiss
+    let zurück: () -> Void
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            Button(action: zurück) {
+                Label("Zum Ziffernblock", systemImage: "chevron.backward")
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .padding(.horizontal, 20)
+            .accessibilityIdentifier("return-to-number-pad")
+            .keyboardShortcut(.cancelAction)
+            Divider()
             List {
+                Text("Entwicklungsbericht").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 Section("Nur dieser synthetische Versuch") {
                     Text(session.evidence.report.resultText).accessibilityIdentifier("report-result")
                     Text(session.evidence.report.pathText).accessibilityIdentifier("report-path")
@@ -39,13 +49,6 @@ struct ReportView: View {
                             }
                         }
                     }
-                }
-            }
-            .navigationTitle("Entwicklungsbericht")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Zum Ziffernblock") { dismiss() }.accessibilityIdentifier("return-to-number-pad")
                 }
             }
         }

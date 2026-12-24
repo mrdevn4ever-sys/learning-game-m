@@ -9,7 +9,38 @@ struct NotebookView: View {
     @State private var confirmingReset = false
 
     var body: some View {
-        NavigationStack {
+        // Bericht und Heft teilen dieselbe Sitzung. Der Seitenwechsel
+        // benötigt keine zweite Präsentation eines iPad-Blatts nach dem Drehen.
+        Group {
+            if showingReport {
+                ReportView(session: session) { showingReport = false }
+            } else {
+                blatt
+            }
+        }
+        .tint(.indigo)
+    }
+
+    private var blatt: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Button { confirmingReset = true } label: {
+                    Label("Neues Heft", systemImage: "plus")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("new-notebook")
+                Spacer()
+                Button { showingReport = true } label: {
+                    Label("Bericht", systemImage: "list.bullet.rectangle")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("show-report")
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 4)
+            Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Synthetisches Profil · Entwicklungsheft")
@@ -62,26 +93,12 @@ struct NotebookView: View {
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .safeAreaInset(edge: .bottom, spacing: 0) { NumberPadView(session: session) }
-            .navigationTitle("Chnobel")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Neues Heft", systemImage: "plus") { confirmingReset = true }
-                        .accessibilityIdentifier("new-notebook")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Bericht", systemImage: "list.bullet.rectangle") { showingReport = true }
-                        .accessibilityIdentifier("show-report")
-                }
-            }
-            .sheet(isPresented: $showingReport) { ReportView(session: session) }
-            .confirmationDialog("Aktuelle synthetische Seite ersetzen?", isPresented: $confirmingReset, titleVisibility: .visible) {
-                Button("Neue synthetische Seite", role: .destructive, action: session.startNewAttempt)
-            } message: { Text("Material, Eingaben und Protokoll dieser Seite werden lokal ersetzt.") }
-            .alert("Nicht gespeichert", isPresented: Binding(get: { session.errorText != nil }, set: { if !$0 { session.errorText = nil } })) {
-                Button("Verstanden") { session.errorText = nil }
-            } message: { Text(session.errorText ?? "") }
         }
-        .tint(.indigo)
+        .confirmationDialog("Aktuelle synthetische Seite ersetzen?", isPresented: $confirmingReset, titleVisibility: .visible) {
+            Button("Neue synthetische Seite", role: .destructive, action: session.startNewAttempt)
+        } message: { Text("Material, Eingaben und Protokoll dieser Seite werden lokal ersetzt.") }
+        .alert("Nicht gespeichert", isPresented: Binding(get: { session.errorText != nil }, set: { if !$0 { session.errorText = nil } })) {
+            Button("Verstanden") { session.errorText = nil }
+        } message: { Text(session.errorText ?? "") }
     }
 }

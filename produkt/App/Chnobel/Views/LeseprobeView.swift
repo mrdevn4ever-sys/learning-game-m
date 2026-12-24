@@ -586,10 +586,13 @@ actor Lesestimme {
     // ist Abbruch kein Fehler. Der Auftrag verwirft die Rückmeldung in diesem Fall.
     private func starten(_ ton: AVAudioPlayer, mit kennung: [String]) -> Bool {
         Self.probe("Player")
-        let gestartet = !Task.isCancelled && ton.play()
+        // Die Audio-Queue bereitet die Ausgabe vor. Während des
+        // Hardwarezugriffs kann die Lesekarte schon geschlossen werden.
+        let bereit = !Task.isCancelled && ton.prepareToPlay()
+        let gestartet = bereit && !Task.isCancelled && ton.play()
         Self.probe(gestartet ? "Gestartet" : "KeinStart")
         guard !Task.isCancelled else {
-            if gestartet { ton.stop() }
+            if bereit { ton.stop() }
             player = nil
             schlüssel = []
             return true
@@ -612,6 +615,10 @@ actor Lesestimme {
         }
         player = nil
         schlüssel = []
+        guard !Task.isCancelled else { return true }
+        // Erst beim konkreten Hörwunsch auf der seriellen Ton-Queue
+        // initialisieren. Kategorie und Mischverhalten des Systems bleiben.
+        _ = AVAudioSession.sharedInstance()
         guard !Task.isCancelled else { return true }
         Self.probe("Stimme")
         guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
@@ -677,6 +684,8 @@ actor Lesestimme {
         abbrechen()
         player = nil
         schlüssel = []
+        _ = AVAudioSession.sharedInstance()
+        guard !Task.isCancelled else { return true }
         let daten = klang()
         guard !Task.isCancelled else { return true }
         guard let neu = try? AVAudioPlayer(data: daten) else { return false }

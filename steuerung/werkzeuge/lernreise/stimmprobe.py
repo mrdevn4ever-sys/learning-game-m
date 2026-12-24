@@ -124,9 +124,13 @@ final class AVSpeechSynthesizer {
         return true
     }
 }
+final class AVAudioSession: Sendable {
+    private static let sitzung = AVAudioSession()
+    static func sharedInstance() -> AVAudioSession { sitzung }
+}
 final class AVAudioPlayer {
-    enum Schritt: Sendable { case aufbau, zurücksetzen, start, stopp }
-    // Die sechs synthetischen Abbrüche laufen nacheinander. Ein eigener
+    enum Schritt: Sendable { case aufbau, zurücksetzen, vorbereiten, start, stopp }
+    // Die neun synthetischen Abbrüche laufen nacheinander. Ein eigener
     // Beobachter pro Versuch registriert auch kurz gestartete Player.
     typealias Beobachtung = @Sendable (Schritt) -> Void
     static let beobachter = Mutex<Beobachtung?>(nil)
@@ -143,8 +147,15 @@ final class AVAudioPlayer {
         daten = data
         Self.beobachte?(.aufbau)
     }
-    func play() -> Bool {
+    var vorbereitet = false
+    func prepareToPlay() -> Bool {
         precondition(!läuft && currentTime == 0)
+        Self.beobachte?(.vorbereiten)
+        vorbereitet = true
+        return true
+    }
+    func play() -> Bool {
+        precondition(vorbereitet && !läuft && currentTime == 0)
         if ausfall { return false }
         läuft = true
         starts += 1
@@ -152,6 +163,7 @@ final class AVAudioPlayer {
         return true
     }
     func stop() {
+        vorbereitet = false
         if läuft {
             stopps += 1
             Self.beobachte?(.stopp)
@@ -300,6 +312,7 @@ extension Lesestimme {
         var ist = [AVAudioPlayer.Schritt]()
         for await schritt in folge { ist.append(schritt) }
         var soll: [AVAudioPlayer.Schritt] = weg == .wiederholung ? [.stopp, .zurücksetzen] : [.aufbau]
+        if punkt == .vorbereiten || punkt == .start { soll.append(.vorbereiten) }
         if punkt == .start { soll += [.start, .stopp] }
         prüfen(auftrag.isCancelled && beendet)
         prüfen(ist == soll)
@@ -392,10 +405,11 @@ extension Vorleseauftrag {
         await Task.detached { await dienst.abgebrochen() }.value
         for weg in [Lesestimme.Weg.sprache, .wiederholung, .klang] {
             await dienst.abbruch(weg, bei: weg == .wiederholung ? .zurücksetzen : .aufbau)
+            await dienst.abbruch(weg, bei: .vorbereiten)
             await dienst.abbruch(weg, bei: .start)
         }
         print("4096 synchrone Puffer bytegenau, doppelter Endpuffer, 60 Sekunden und ein Sample über der Grenze bestanden")
-        print("Puffer mit Einzelwert, eigener Abschluss und sechs Abbrüche bei Aufbau, Zurücksetzen und Start von Sprache und Klang bestanden")
+        print("Puffer mit Einzelwert, eigener Abschluss und neun Abbrüche bei Aufbau, Zurücksetzen, Vorbereitung und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
 }
