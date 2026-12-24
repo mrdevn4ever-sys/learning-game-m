@@ -76,6 +76,12 @@ private struct Leserunde: View {
                 scroll.scrollTo("leseprobe", anchor: .top)
                 fokus = .titel
             }
+            .onChange(of: heft.hilfen.contains(.tipp)) { _, sichtbar in
+                if sichtbar && heft.abgabe == nil {
+                    scroll.scrollTo(Fokus.tipp, anchor: .center)
+                    fokus = .tipp
+                }
+            }
             .onChange(of: heft.abgabe != nil) { _, bestätigt in
                 if bestätigt {
                     scroll.scrollTo(Fokus.antwort, anchor: .center)
@@ -132,28 +138,40 @@ private struct Leserunde: View {
             Text(karte.frage)
                 .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
-            if stimmenID != nil {
-                Button {
-                    sprich(karte.auftrag)
-                } label: {
-                    Label(karte.anlaut ? "Wörter hören" : "Frage hören", systemImage: "speaker.wave.2")
-                        .frame(minHeight: 44)
-                }
-                if !karte.anlaut && heft.abgabe == nil {
+            // Die Stimmenabfrage darf die Karte unter einem bereits
+            // aufgesetzten Finger nicht verschieben. Beide Darstellungen
+            // belegen von Anfang an denselben Platz, auch bei grosser Schrift.
+            let ohneStimme = stimmenGeprüft && stimmenID == nil
+            ZStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: 14) {
                     Button {
-                        if ändern({ _ = $0.lesetextAnfordern() }) { sprich(karte.text) }
+                        sprich(karte.auftrag)
                     } label: {
-                        Label("Text vorlesen lassen", systemImage: "text.bubble")
+                        Label(karte.anlaut ? "Wörter hören" : "Frage hören", systemImage: "speaker.wave.2")
                             .frame(minHeight: 44)
                     }
+                    if !karte.anlaut && heft.abgabe == nil {
+                        Button {
+                            if ändern({ _ = $0.lesetextAnfordern() }) { sprich(karte.text) }
+                        } label: {
+                            Label("Text vorlesen lassen", systemImage: "text.bubble")
+                                .frame(minHeight: 44)
+                        }
+                    }
                 }
-                if wiedergabeFehlt && (!heft.hilfen.contains(.tipp) || heft.abgabe != nil) {
-                    Tonhinweis()
-                }
-            } else if stimmenGeprüft {
+                .disabled(stimmenID == nil)
+                .opacity(ohneStimme ? 0 : 1)
+                .accessibilityHidden(ohneStimme)
+
                 Text("Keine deutsche Stimme verfügbar. Du kannst alle Wörter hier lesen.")
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("leseprobe-ohne-stimme")
+                    .opacity(ohneStimme ? 1 : 0)
+                    .accessibilityHidden(!ohneStimme)
+                    .allowsHitTesting(false)
+            }
+            if wiedergabeFehlt && (!heft.hilfen.contains(.tipp) || heft.abgabe != nil) {
+                Tonhinweis()
             }
         }
         .padding(20)
@@ -214,9 +232,14 @@ private struct Leserunde: View {
             }
         } else {
             if heft.hilfen.contains(.tipp) {
-                Label(karte.tipp, systemImage: "lightbulb")
-                    .accessibilityIdentifier("leseprobe-tipptext")
-                    .accessibilityFocused($fokus, equals: .tipp)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "lightbulb").accessibilityHidden(true)
+                    Text(karte.tipp)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("leseprobe-tipptext")
+                        .accessibilityFocused($fokus, equals: .tipp)
+                }
+                .id(Fokus.tipp)
                 if !stimmenGeprüft || stimmenID != nil {
                     Button {
                         guard phase == .active else { return }
@@ -237,10 +260,11 @@ private struct Leserunde: View {
             } else {
                 Button {
                     stoppeTon()
-                    guard ändern({ $0.zeigeTipp() }) else { return }
-                    fokus = .tipp
+                    ändern { $0.zeigeTipp() }
                 } label: {
-                    Label("Tipp", systemImage: "lightbulb").frame(minHeight: 44)
+                    Label("Tipp", systemImage: "lightbulb")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("leseprobe-tipp")
             }
