@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Gestalten und Stufenabgleich am 27. Dezember 2026
+
+Aktueller Produktstand [95d92df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/95d92dfb377204cf4e7b332c00761c858d64f68a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
+- [Werkmappe](../docs/lehrplan/gestalten-entdecken.md) mit 54 Stationen im Bildnerischen und 41 im Textilen und Technischen Gestalten. Zwei konkrete Ideen je Auftrag und freie Alternative, Merkmal zum eigenen Werk, Hilfezeitpunkt, gewählter Grund, Überarbeitung und Rückblick. 84 Stichwörter und 129 zusätzliche Antwortformen. Bei der Schere nur Planung, Beobachtung und vorbereitete Teile.
+- [Paketprüfungen](../produkt/Packages/Tests/TaskEngineTests/GestaltungsstationTests.swift) für 3’000 Kombinationen aus Feldpositionen und Farben, zwei verschiedene passende Bilder, exakte fremde Vorlage und 576 Reihen mit je drei Faltungen. Vergleich bei geänderten Bedingungen gesperrt. Bei unklarer Angabe oder reinem Plan bleibt das Beobachtungsergebnis offen.
+- 56 Fragen oder Antwortpaare seit der ersten Prüffassung geändert. Die [maschinelle Gegenprobe](werkzeuge/lernreise/gestaltenvergleich.py) stimmt mit allen 95 aktuellen Lösungen überein. Alle 95 einzeln vertauschten Schlüssel erkannt.
+- Beide [Einzellisten](../docs/lehrplan/abdeckung.md) aus einem frischen App-Register bytegenau erzeugt. Pro Kanton 1’281 Stufencodes. In Luzern 1’208 mit Teilbezug und 73 ausschliesslich mit Vorschlag. In Bern 1’207 mit Teilbezug und 74 ausschliesslich mit Vorschlag. Keine leeren Stufen. Neuer Filter im Reisebuch. 62 Codes ausschliesslich mit Vorschlag sind gemeinsam, 23 weitere betreffen die kantonalen Fremdsprachen. Für diese 85 verschiedenen Codes und für die Tiefe der bestehenden Teilaufgaben fehlen weitere Nachweise.
+- 843 von 843 Pakettests in 85 Suites unter Linux bestanden, beide XML-Berichte mit dem Inventar abgeglichen. 292 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 118 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die synthetischen Altstände mit 47 Leseständen und 276 Heften, acht Schreibkorrekturen, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton erneut geprüft.
+- Die [Apple-Diagnose 52171432897](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52171432897) bindet 843 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 95 Oberflächenfälle an 95d92df. Die [Apple- und Fachprüfung](BLOCKER.md) ist offen.
+
 ## Musik am 27. Dezember 2026
 
-Aktueller Produktstand [000b09b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/000b09b52f54728fe09e5248042d4e9bc7987e2e). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+Vorheriger Produktstand [000b09b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/000b09b52f54728fe09e5248042d4e9bc7987e2e). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
 
 - [110 neue Musikstationen](../docs/lehrplan/musik-entdecken.md) in sechs Bereichen mit je einer eigenen Tonfolge. Die [Zuordnungsprüfung](../docs/lehrplan/abdeckung.md) findet je Kanton 1’186 von 1’281 Stufen mit Bezug oder Vorschlag. Offen sind dieselben 54 Stufen im Bildnerischen und 41 im Textilen und Technischen Gestalten. Zuordnung und fachliche Tiefe sind getrennt zu prüfen.
 - Acht Schläge bei 80 und 120 Schlägen pro Minute, getrennte Zeichenansicht, Rhythmuswahl, Raster, Hilfen, Überarbeitung und freie Variante im Archiv. 102 Musikwörter und 222 weitere kurze Antwortformen. Die [Pakettests](../produkt/Packages/Tests/TaskEngineTests/MusikstationTests.swift) messen auch die fünf erzeugten Frequenzen und die Pausen. Die App beurteilt weder das eigene Singen noch das Hören oder die Aufführung.

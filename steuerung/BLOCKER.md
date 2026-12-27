@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 95d92df am 27. Dezember 2026
+
+Die [Apple-Diagnose 52171432897](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52171432897) für [95d92df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/95d92dfb377204cf4e7b332c00761c858d64f68a) ist eingereiht. Der vollständige Nachweis der 135 nativen Fälle unter Xcode fehlt. Die Diagnose prüft Werkmappe, Bildwirkung nach Bearbeitung und Faltvergleich zusätzlich vor der ungekürzten Prüfung. Frühere Befunde zu Leseübung, Rechenaufgaben, Drehung und Schreibprobe gelten erst nach Bestätigung am aktuellen Stand als erledigt. Auf dem physischen Gerät bleiben unter anderem Bedienung bei grosser Schrift, VoiceOver, Eingabe, Ton, Mehrfensterbetrieb und Wiederaufnahme offen.
+
+Die [Zuordnungstabellen](../docs/lehrplan/abdeckung.md) enthalten keine leeren Stufen mehr. 73 Stufen in Luzern und 74 im deutschsprachigen Bern haben ausschliesslich einen Vorschlag. Teilbezüge und Vorschläge belegen keine vollständige Abdeckung. Werkentscheidungen, Änderungen und eigene Beobachtungen ersetzen keine unabhängige Beurteilung der Ausführung. Fachliche, pädagogische, sicherheitsbezogene und datenschutzrechtliche Prüfung bleiben offen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Für die App fehlen ein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und der App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 000b09b am 27. Dezember 2026
 
 Die [Apple-Diagnose 52168928698](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52168928698) für [000b09b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/000b09b52f54728fe09e5248042d4e9bc7987e2e) ist eingereiht. Der vollständige Nachweis der 132 nativen Fälle unter Xcode fehlt. Die Diagnose prüft drei Musikfälle, die Streifenhilfe und die beiden Rechenabläufe zusätzlich vor dem ungekürzten Lauf. Im [älteren iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52148025830) fehlten die erwarteten Anzeigen für die Bruchrechnung nach «Neue Rechnung» und für den Rechenweg nach «48 ÷ 6». Der Lauf brach nach 85 Minuten ab. Der aktuelle Stand springt zu den betreffenden Zeilen. Auch die [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52139398366), Drehung und der korrigierte Lesespur-Aufruf benötigen einen vollständigen Nachweis am selben Stand.
