@@ -23,6 +23,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
         case abgeben(Lernstation.Eingabe)
+        case zweiteÖffnen, zweiteAngabe(Anwendung)
     }
 
     public struct Blatt: Equatable, Identifiable, Sendable {
@@ -68,6 +69,7 @@ public struct Stationsjournal: Equatable, Sendable {
     public struct Beleg: Equatable, Sendable, Identifiable {
         public let blatt: Blatt
         public let eingabe: Lernstation.Eingabe
+        public fileprivate(set) var zweite: ZweiteAufgabe = .verdeckt
         public let passt: Bool
         public let zeit: Int64
         public var id: Kennung { blatt.id }
@@ -133,7 +135,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public var bericht: String {
             let s = blatt.station
             let zeilen = ["\(id.kanton.rawValue) · \(s.klasse). Klasse · \(s.code) · \(s.titel) · Versuch \(id.nummer)",
-                          s.frage, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze]
+                          s.frage, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze, zweite.beschreibung]
             return zeilen.joined(separator: "\n")
         }
     }
@@ -164,9 +166,20 @@ public struct Stationsjournal: Equatable, Sendable {
 
     mutating func anwenden(_ id: Kennung, _ schritt: Schritt, kanton: Reisekanton, klasse: Int, zeit: Int64) -> Bool {
         guard id.kanton == kanton, id.code.utf8.count <= 64, let s = Lernstation.finden(id.code),
-              s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach),
-              id == nächste(kanton, id.code) else { return false }
+              s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach) else { return false }
         let key = Schlüssel(kanton, id.code)
+        switch schritt {
+        case .zweiteÖffnen:
+            guard istAktuell(id), let i = letzte[key], belege[i].zweite == .verdeckt else { return false }
+            belege[i].zweite = .verglichen
+            return true
+        case .zweiteAngabe(let wert):
+            guard istAktuell(id), let i = letzte[key], belege[i].zweite == .verglichen else { return false }
+            belege[i].zweite = .eigeneAngabe(wert)
+            return true
+        default: break
+        }
+        guard id == nächste(kanton, id.code) else { return false }
         if case .forschen(let token) = schritt {
             guard s.forschen, offen[key] == nil else { return false }
             var neu = Blatt(id: id, station: s, start: zeit)
@@ -267,17 +280,17 @@ public struct Stationsjournal: Equatable, Sendable {
         }
     }
 
+    func zeitGültig(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Bool {
+        guard let i = letzte[Schlüssel(k, code)] else { return false }
+        return i >= veraltetBis && belege[i].zeit > 0 && jetzt >= letzteZeit
+    }
+
     public func stand(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Stand {
         if blatt(k, code) != nil { return .offen }
-        guard let i = letzte[Schlüssel(k, code)] else { return .neu }
-        let b = belege[i]
-        guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
-        // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
-        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true || b.blatt.musik?.wiederholen == true || b.blatt.werk?.wiederholen == true
-        let ab = b.zeit + (nochmals ? 86_400 : 259_200)
-        if ab > 253_402_300_799 { return .zeitUnklar }
+        guard let b = letzter(k, code) else { return .neu }
+        guard let ab = termin(k, code, jetzt: jetzt) else { return .zeitUnklar }
         if jetzt >= ab { return .fällig }
-        return nochmals ? .nochmals : .warten(ab)
+        return b.frühWiederholen ? .nochmals : .warten(ab)
     }
 
     public func werkarchiv(_ kanton: Reisekanton, klasse: Int, fach: Reisefach) -> [Beleg] {

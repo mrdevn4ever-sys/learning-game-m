@@ -1,6 +1,31 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testZweiteAufgabeMitUebungswunschUndNeustart() {
+        let app = start()
+        tippe("lernreise-stationen", app)
+        tippe("station-vorschlag", app)
+        tippe("station-weiter", app)
+        tippe("station-optionen", app)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        XCTAssertFalse(element("station-zweit-unsicher", app).exists)
+        tippe("station-vergleich", app)
+        tippe("station-zweit-unsicher", app)
+        XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
+        XCTAssertTrue(finde("station-weg-grund", app).label.contains("Beispiel"))
+        let vorher = finde("station-termin", app).label
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-stationen", app)
+        tippe("station-rueckblick-MA.1.A.1.b", app)
+        XCTAssertEqual(finde("station-termin", app).label, vorher)
+        XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
+        XCTAssertFalse(element("station-zweit-passt", app).exists)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
+    }
+
     @MainActor func testMedienstationDerZweitenKlasseMitEigenemBeleg() {
         let app = start()
         tippe("lernreise-klasse", app)

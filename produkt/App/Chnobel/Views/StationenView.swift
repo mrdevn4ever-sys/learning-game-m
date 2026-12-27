@@ -106,6 +106,7 @@ struct StationenView: View {
         let beleg = journal.belege.last { $0.id == nr }
         if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
+                          journal: journal,
                           senden: { schritt in
                 guard !beschäftigt, phase == .active, seite == nr else { return }
                 senden(.stationV1(nr, schritt))
@@ -159,6 +160,7 @@ struct StationenView: View {
     private func übersicht(_ alle: [Lernstation], _ jetzt: Int64) -> some View {
         let liste = alle.filter { (bereich.isEmpty || $0.bereich == bereich) && $0.enthält(suche) }
         let gruppen = Set(alle.map(\.bereich)).sorted()
+        let fällig = journal.wiederholen(liste, kanton: kanton, jetzt: jetzt)
         return List {
             Section {
                 if let s = journal.vorschlag(liste, kanton, jetzt: jetzt) {
@@ -184,6 +186,16 @@ struct StationenView: View {
                 }
                 if liste.isEmpty { Text("Kein Treffer. Versuche ein einzelnes Wort oder wähle «Alles».") }
             } header: { Text("\(kanton.rawValue) · \(heft.stufe). Klasse") }
+            if !fällig.isEmpty {
+                Section("Jetzt wiederholen · \(fällig.count)") {
+                    Text("Hier stehen bekannte Fragen aus deiner Auswahl. Der älteste Termin kommt zuerst.").font(.callout)
+                    ForEach(fällig.prefix(3)) { s in
+                        Button { öffnen(s) } label: {
+                            Label(s.titel, systemImage: "arrow.clockwise").frame(minHeight: 44)
+                        }.accessibilityIdentifier("station-faellig-" + s.code)
+                    }
+                }
+            }
             if fach == .deutsch {
                 Section("Eigene Wege") {
                     if let spur = Lesespur.für(heft.stufe) {
@@ -323,7 +335,7 @@ struct StationenView: View {
                                     Text(s.titel).font(.headline)
                                     Text(s.ziel).foregroundStyle(.primary)
                                     Text(stand.titel).font(.callout.bold())
-                                    if case .warten(let zeit) = stand {
+                                    if let zeit = journal.termin(kanton, s.code, jetzt: jetzt), zeit > jetzt {
                                         Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
                                             .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
                                     }
@@ -340,7 +352,7 @@ struct StationenView: View {
             }
             Section {
                 Text("Die Geräteuhr erinnert dich nach einem oder drei Tagen an bekannte Fragen. Bei einem unsicheren Zeitpunkt entscheidest du selbst.")
-                Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Deine Eingabe in die Kontrollfrage und Zeichnungen bleiben nur im Blatt. Lass persönliche Angaben weg.")
+                Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Bei der zweiten Aufgabe merkt es sich das Öffnen des Vergleichs und deine freiwillige Einschätzung. Deine Eingabe in die Kontrollfrage und Zeichnungen bleiben nur im Blatt. Lass persönliche Angaben weg.")
                 if fach == .deutsch {
                     Text("Das Heft unterscheidet Tonstart und Lesefassung. Im Schreibheft kannst du einen eigenen Text separat sichern.")
                 }
@@ -354,6 +366,7 @@ private struct Stationsblatt: View {
     let blatt: Stationsjournal.Blatt
     let beleg: Stationsjournal.Beleg?
     let nachbar: Lernstation?
+    let journal: Stationsjournal
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
     @Binding var ungesichert: Bool
@@ -362,7 +375,8 @@ private struct Stationsblatt: View {
     @State private var antwort = ""
     @State private var wahl: Int?
     @State private var unklar = false
-    @State private var zeigen = false
+    @State private var archivVergleich = false
+    private var zeigen: Bool { archivVergleich || beleg?.zweite.sichtbar == true }
     @State private var materialOffen = false
     @State private var leselupe = false
     @State private var ton = Vorleseauftrag()
@@ -383,7 +397,11 @@ private struct Stationsblatt: View {
         var teile = [s.titel]
         if let beleg {
             teile += [s.frage, beleg.ergebnis, beleg.erklärung, s.wechsel]
-            if zeigen { teile.append(s.pruefen) }
+            if zeigen {
+                teile.append(s.pruefen)
+                if let angabe = beleg.zweite.angabe { teile.append(angabe.titel) }
+            }
+            if let plan = journal.nächsterSchritt(beleg.id) { teile.append(plan.text) }
         } else if blatt.prüft {
             teile.append(s.frage)
             if blatt.auswahl { teile += blatt.antworten }
@@ -620,6 +638,54 @@ private struct Stationsblatt: View {
         Button("Zurück zum Auftrag") { anhalten(); senden(.zurück) }.accessibilityIdentifier("station-zurueck")
     }
 
+    @ViewBuilder private func einschätzung(_ b: Stationsjournal.Beleg) -> some View {
+        if let wert = b.zweite.angabe {
+            Text("Deine Einschätzung · " + wert.titel)
+                .font(.headline).accessibilityIdentifier("station-zweitwahl")
+        } else if journal.istAktuell(b.id) {
+            Text("Wie ging es dir mit der zweiten Aufgabe?").font(.headline)
+            Text("Deine Wahl ist freiwillig. Sie bleibt im Heft und erscheint im Bericht. Chnobel kann deinen Weg hier nicht prüfen.")
+                .font(.callout)
+            ForEach(Stationsjournal.Anwendung.allCases, id: \.self) { wert in
+                Button(wert.titel) {
+                    anhalten()
+                    senden(.zweiteAngabe(wert))
+                }.frame(minHeight: 44).accessibilityIdentifier("station-zweit-" + wert.rawValue)
+            }
+        } else {
+            Text("Du siehst einen früheren Versuch. Du kannst hier vergleichen, aber keine Einschätzung mehr eintragen.")
+        }
+    }
+
+    private func lernschritt(_ plan: Stationsjournal.Lernschritt, _ b: Stationsjournal.Beleg) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Label("Dein nächster Schritt", systemImage: "signpost.right")
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            Text(plan.grund).accessibilityIdentifier("station-weg-grund")
+            if plan.auftrag != s.wechsel {
+                Text(plan.auftrag).font(.body.bold()).accessibilityIdentifier("station-weg-auftrag")
+            }
+            if s.fremdsprache { nachhören("Nächster Schritt", plan.text) }
+            if journal.istAktuell(b.id) {
+                TimelineView(.periodic(from: .now, by: 60)) { zeit in
+                    termin(b.id, jetzt: Int64(zeit.date.timeIntervalSince1970))
+                }
+            }
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    @ViewBuilder private func termin(_ id: Stationsjournal.Kennung, jetzt: Int64) -> some View {
+        if let ab = journal.termin(id.kanton, id.code, jetzt: jetzt) {
+            let datum = Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened)
+            let hinweis = ab <= jetzt ? "Du kannst die Frage jetzt wiederholen." : "Erneut ab " + datum
+            Text(hinweis).font(.callout).accessibilityIdentifier("station-termin")
+        } else {
+            Text("Der Zeitpunkt ist unklar. Du kannst selbst entscheiden, wann du weiterübst.").font(.callout)
+        }
+    }
+
     @ViewBuilder private func rückmeldung(_ b: Stationsjournal.Beleg) -> some View {
         Text(s.frage).font(.headline)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
@@ -663,7 +729,15 @@ private struct Stationsblatt: View {
             Text(s.pruefen).id(Ort.wechsel).accessibilityFocused($fokus, equals: .wechsel)
                 .accessibilityIdentifier("station-kontrolle")
         } else {
-            Button("Selbst vergleichen") { zeigen = true }.accessibilityIdentifier("station-vergleich")
+            Button("Selbst vergleichen") {
+                anhalten()
+                if journal.istAktuell(b.id) { senden(.zweiteÖffnen) }
+                else { archivVergleich = true }
+            }.accessibilityIdentifier("station-vergleich")
+        }
+        if zeigen { einschätzung(b) }
+        if let plan = journal.nächsterSchritt(b.id) {
+            lernschritt(plan, b)
         }
         if let nachbar {
             Button("Zum selben Thema · " + nachbar.titel) { öffnen(nachbar) }
