@@ -3,7 +3,16 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-23
+LETZTE_AKTUALISIERUNG: 2026-12-27
+
+## Lernmaterial, Fachaufgaben und Familie am 27. Dezember 2026
+
+- Der Auftrag umfasst alle elf Lernbereiche, Klassen 1 bis 6 in Luzern und im deutschsprachigen Bern und die 13 Kriterien des Masterprompts. Die Entwicklung bleibt auf `feat/chnobel-lernwege-18` isoliert. Es gibt keine Freigabe.
+- [Produktstand 22c3732](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22c3732765cd15d410b9d524d157947fcbc5c681) integriert 25 neue Karten und zugehörige Lektionen, 50 Werkstattpläne, 64 offene Anwendungen, die Plättchenprobe, 219 Wortpaare, Fragehilfe und Lernkompass. Frühere Karten bleiben im Replay. Entwürfe bleiben in der geöffneten Lektion. Die [fachliche Matrix](../docs/lehrplan/ersatz-v2.md) bleibt zur unabhängigen Prüfung offen.
+- Die Profilverwaltung schützt das Reisebuch, den wählbaren Familienschutz und das gezielte Entfernen lokaler Profildaten. Es wurden nur temporäre Daten getestet. Grenzen sind im [Datenfluss](../docs/datenschutz/lernreise.md) dokumentiert.
+- Linux, Swift 6.2, Paketlauf mit 564 Tests in 33 Suites bestanden. 112 Prüfungen aus produkt/App/Tools, Sprachprobe mit und ohne Optimierung, Projektgenerator und Swift-Syntaxprüfung bestanden. Dies ist ein offener Entwicklungsbefund.
+- [Xcode-Diagnose der Sprachkarten und Tonpuffer](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52120384253) prüft e9ac543. [Integrierte Xcode-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52122200666) prüft 22c3732 mit 564 Paket-, 37 Speicher- und 41 UI-Identitäten, Inventar-SHA-256 `eeb3e358c301643a7a5e021af43abe0f87b5fb4084bccb87523c142e99557d8a`. Bei Eintrag lagen noch keine Gesamtergebnisse vor. Beide Diagnosen sind ohne Upload und ohne Freigabewirkung.
+- Die alte Integrationssperre, unabhängige Fach- und Freigabeprüfung, Handschriftgruppen, Gerätedurchläufe und der Apple-Endzustand sind offen. Status und [Blocker](BLOCKER.md) bleiben getrennt von historischen Prüfungen.
 
 ## Entwicklungszweig für die Lernreise
 

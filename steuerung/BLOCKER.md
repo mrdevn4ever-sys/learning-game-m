@@ -1,6 +1,15 @@
 # Blocker
 
-## Offene Punkte vom 23. Dezember 2026
+## Entwicklungsbefund vom 27. Dezember 2026
+
+Der Stand 22c3732 ist ein Entwicklungskandidat. Die Linux-Paketprüfung und die statischen Prüfungen sind grün. Die [native Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52122200666) prüft einen gesondert gebundenen Produktstand. Für eine Freigabe fehlen folgende Belege.
+
+- Zwei historische Snapshottests prüfen alte Bäume, die dritte Prüfung das damals festgelegte Pfadverzeichnis eines Eltern- und Kindcommits. Der Vergleich am Zwischenstand e9ac543 fand zwei abweichende Teilbäume und 157 weitere Pfade ausserhalb der alten Zehnerliste. Die spätere App enthält zusätzliche Dateien. Ein neuer, vorab unabhängig gebundener Prüfumfang muss alle bisherigen Identitäten erhalten und die Erweiterungen einschliessen. Die drei Prüfer und ihre bisherigen Grenzwerte bleiben unverändert.
+- Die Zuordnung der neuen 25 Karten bezeichnet Teilhandlungen. Die unabhängige Prüfung der Kompetenzstufen, aller weiteren Inhalte und der offenen Leistungsbeispiele ist ausstehend. Die Bild- und Strichtests an synthetischen Daten ergeben keine verdeckte Abnahme.
+- Die profilweite Löschung, die Vorschau beim Systemwechsel, der Gerätecode, fremde Profildaten, Wiederanlauf und der Schlüsselbund müssen auf Geräten geprüft werden. Ein geteilter Gerätecode erlaubt auch Erwachsenenfunktionen. Fremde Exporte bleiben ausserhalb der App.
+- Signiertes Archiv, passende Identität und Profil, geprüfter Export und verarbeiteter interner Build mit Apple-Status sind nicht nachgewiesen. Keine automatischen Einladungen oder externe Verteilung.
+
+## Historische offene Punkte vom 23. Dezember 2026
 
 Die folgenden Angaben gelten für den Entwicklungszweig `feat/chnobel-lernwege-18`. [Prüfprotokoll mit exaktem App-Stand](../docs/lernreise.md). Frühere Entscheidungen und Fehlversuche bleiben erhalten.
 
