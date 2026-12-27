@@ -54,7 +54,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
         let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, mitLabor: true)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, mitLabor: true, mitStationen: true)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
@@ -113,6 +113,17 @@ struct PrimarstufenView: View {
                 Text("Die Vorschläge beziehen sich jeweils auf eine einzelne Handlung. Auch bei einem Eintrag kann ein Teil der Stufe fehlen.")
             }
         }
+        if fach == .mathematik {
+            let stationen = gruppe.flatMap { z in
+                register.plan.stufen(z, zyklus: zyklus).compactMap { register.station(z.verweis($0)) }
+            }
+            if Lernstation.alle.isEmpty {
+                Text("Die Lernstationen fehlen. Die Übersicht ist unvollständig.")
+            } else if !stationen.isEmpty {
+                Text("Mathe entdecken · \(stationen.count) Lernstationen").font(.headline)
+                Text("Die Klasse ist eine Empfehlung. Der Auftrag greift eine Teilhandlung auf. Die Kontrollfrage erfasst einen Ausschnitt.")
+            }
+        }
         if register.kapitel.isEmpty {
             Text("Die zusätzlichen Kapitelverweise konnten nicht geladen werden. Die Übersicht ist unvollständig.")
         } else if !aufgaben.isEmpty {
@@ -125,7 +136,7 @@ struct PrimarstufenView: View {
             let art = angebote.allSatisfy(\.praxis) ? "Praktische Reihen" : "Forscherfälle"
             let umfang = meldungen == 0 ? art + " · \(angebote.count)" : "Nachrichtenpaare · \(angebote.count) mit insgesamt \(meldungen) Nachrichten"
             Text(umfang).font(.headline)
-            Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag, Werkstatt, Kapitelaufgabe oder Laborauftrag.")
+            Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag, Werkstatt, Kapitelaufgabe, Laborauftrag oder Lernstation.")
                 .font(.subheadline)
         }
     }
@@ -187,7 +198,8 @@ private struct Aufbauzeile: View {
         let werkstätten = stufen.filter { !register.werkstätten(aufbau.verweis($0)).isEmpty }.count
         let kapitel = stufen.filter { !register.anwendungen(aufbau.verweis($0)).isEmpty }.count
         let labor = stufen.filter { register.labor(aufbau.verweis($0)) != nil }.count
-        let lücken = stufen.filter { register.ohneLaborbezug(aufbau.verweis($0)) }.count
+        let stationen = stufen.filter { register.station(aufbau.verweis($0)) != nil }.count
+        let lücken = stufen.filter { register.ohneStationsbezug(aufbau.verweis($0)) }.count
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 8) {
@@ -208,7 +220,20 @@ private struct Aufbauzeile: View {
                                       aufbau.stufen2.contains(stufe) ? "2" : ""].filter { !$0.isEmpty }
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
-                        if register.ohneLaborbezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        if register.ohneStationsbezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        if let s = register.station(code) {
+                            DisclosureGroup {
+                                Text(s.ziel).font(.headline)
+                                Text(s.auftrag)
+                                Text("Kontrollfrage").font(.headline)
+                                Text(s.frage)
+                                Text(s.grenze)
+                                Text("Zweite Anwendung").font(.headline)
+                                Text(s.wechsel)
+                            } label: {
+                                Text("Mathe entdecken · \(s.klasse). Klasse · " + s.titel).frame(minHeight: 44)
+                            }
+                        }
                         if let a = register.labor(code) {
                             DisclosureGroup {
                                 Text(a.ziel)
@@ -241,6 +266,7 @@ private struct Aufbauzeile: View {
                 Text(aufbau.code + (aufbau.strang.map { " · Strang " + $0 } ?? ""))
                 Text("\(zahl) im Register · \(ergänzend) ergänzend · \(lücken) offen")
                     .font(.subheadline)
+                if stationen > 0 { Text("Stufen mit Lernstationen · \(stationen)").font(.subheadline) }
                 if labor > 0 { Text("Stufen mit Medienlabor · \(labor)").font(.subheadline) }
                 if kapitel > 0 {
                     Text("Stufen mit Kapitelaufgaben · \(kapitel)").font(.subheadline)

@@ -4,7 +4,16 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand mit Medienlabor am 27. Dezember 2026
+## Stand mit Mathe entdecken am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 407 | 874 |
+| Deutschsprachiges Bern | 1’281 | 408 | 873 |
+
+Die [144 neuen Stationen](mathe-entdecken.md) betreffen genau die bisher offenen Mathematikstufen in beiden Profilen. Zusammen mit den 37 bisherigen Bezügen sind nun alle 181 Mathematikstufen der ersten beiden Zyklen im Register mit mindestens einer Teilhandlung oder einem Vorschlag verknüpft. Das ist eine Zählung von Verweisen. Es bleibt für jede Stufe zu prüfen, welche Teilhandlungen fehlen, wie viel Übung vorhanden ist und was Kinder selbständig zeigen können. Die [Paketprüfung](../../produkt/Packages/Tests/TaskEngineTests/LernstationTests.swift) berechnet die Mengen aus den einzelnen Codes. Für Medien und Informatik gilt die folgende Zwischenbilanz. Bei allen übrigen Fächern gelten weiter die Zahlen der Vergleichsbasis.
+
+## Zwischenstand mit Medienlabor vor den Mathematikstationen
 
 | Profil | Stufen in den ersten beiden Zyklen | Mit Teilbezug oder Vorschlag | Weiterhin offen |
 |---|---:|---:|---:|

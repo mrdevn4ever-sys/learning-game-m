@@ -11,6 +11,7 @@ struct TransferView: View {
     @State private var eigeneAngabe: Kapitelnotiz.Art?
     @State private var entwurf = Lernnotiz()
     @State private var weiter = Lernnotiz()
+    @State private var garten = Gartenvergleich()
     @State private var prüfung = Transfervergleich()
     @State private var tippOffen = false
     @State private var lösungOffen = false
@@ -195,7 +196,12 @@ struct TransferView: View {
                 prüfung.tipp()
                 tippOffen.toggle()
             }.frame(minHeight: 44).accessibilityIdentifier("transfer-tipp-taste")
-            if tippOffen { hinweis("Tipp", aufgabe.tipp, "tipp") }
+            if tippOffen {
+                hinweis("Tipp", aufgabe.tipp, "tipp")
+                if aufgabe.id == "mathematik-5-garten-v1" {
+                    GartenView(entwurf: $garten, zaun: true)
+                }
+            }
             Text("Prüfe deinen Weg").font(.headline).accessibilityAddTraits(.isHeader)
             Text(aufgabe.prüfpunkt).font(.title3)
             Button(lösungOffen ? "Beispiel zudecken" : "Mit einem Beispiel vergleichen") {

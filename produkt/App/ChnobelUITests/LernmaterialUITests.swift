@@ -1,6 +1,53 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testMatheOffeneHilfeBleibtNachNeustartUndVergleichFolgtErstNachAbgabe() {
+        let app = start()
+        tippe("lernreise-stationen", app)
+        XCTAssertTrue(finde("station-vorschlag", app).label.contains("Am Teich"))
+        tippe("station-vorschlag", app)
+        tippe("station-tipp", app)
+        XCTAssertTrue(finde("station-hilfe-1", app).label.contains("Hilfe 1 von 3"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-stationen", app)
+        XCTAssertTrue(finde("station-vorschlag", app).label.contains("Fortsetzen"))
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("station-hilfe-1", app).label.contains("Hilfe 1 von 3"))
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "Andere Idee", app)
+        tippe("station-pruefen", app)
+        XCTAssertTrue(finde("station-offen", app).label.contains("bleibt offen"))
+        XCTAssertFalse(element("station-ergebnis", app).exists)
+        tippe("station-optionen", app)
+        tippe("station-wahl-1", app)
+        XCTAssertFalse(element("station-vergleich", app).exists)
+        tippe("station-bestaetigen", app)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
+        tippe("station-vergleich", app)
+        XCTAssertTrue(finde("station-kontrolle", app).label.contains("vier Finger"))
+    }
+
+    @MainActor func testMatheSucheWerkzeugUndEigeneZahlOhneWahl() {
+        let app = start()
+        tippe("lernreise-stationen", app)
+        eingeben("station-suche", "MA.2.A.1.b", app)
+        XCTAssertTrue(finde("station-vorschlag", app).label.contains("Drei Brücken"))
+        tippe("station-vorschlag", app)
+        tippe("station-werkzeug", app)
+        XCTAssertTrue(finde("material-auswahl", app).exists)
+        tippe("station-weiter", app)
+        XCTAssertTrue(finde("station-frage", app).label.contains("längste Weg"))
+        eingeben("station-eingabe", "7", app)
+        tippe("station-pruefen", app)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Zahl passt"))
+        XCTAssertFalse(element("station-wahl-0", app).exists)
+        tippe("station-erneut", app)
+        XCTAssertTrue(finde("station-werkzeug", app).exists)
+        XCTAssertFalse(element("material-auswahl", app).exists)
+    }
+
     @MainActor func testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort() {
         let app = start()
         tippe("lernreise-labor", app)

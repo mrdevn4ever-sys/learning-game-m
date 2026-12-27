@@ -50,6 +50,7 @@ public struct Lernreise: Equatable, Sendable {
         case werkstattzeitNeuV1
         case zielwegV1(Zielkennung, Zielweg.Schritt)
         case medienlaborV1(String, Int, Laborjournal.Schritt)
+        case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
@@ -81,6 +82,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
     public private(set) var zieljournal = Zieljournal()
     public private(set) var laborjournal = Laborjournal()
+    public private(set) var stationen = Stationsjournal()
     public private(set) var pausen = [Runde]()
     public private(set) var legeweg: Legeweg?
     public private(set) var legeeinträge = [Legeweg.Eintrag]()
@@ -181,6 +183,9 @@ public struct Lernreise: Equatable, Sendable {
             guard case .legewegV1 = aktion else { return false }
         }
         switch aktion {
+        case .stationV1(let id, let schritt):
+            guard runde == nil, stationen.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
+                else { return false }
         case .medienlaborV1(let id, let nr, let schritt):
             guard runde == nil, laborjournal.anwenden(id, ort: kanton, klasse: stufe, nummer: nr,
                                                       schritt: schritt, zeit: zeit) else { return false }
@@ -311,6 +316,7 @@ public struct Lernreise: Equatable, Sendable {
             runde = aktuell
         }
         zieljournal.gerätezeit(zeit)
+        stationen.gerätezeit(zeit)
         spätesteGerätezeit = max(spätesteGerätezeit, zeit)
         schritte.append(Schritt(aktion: aktion, zeit: zeit, karte: vor))
         return true

@@ -79,3 +79,7 @@ Die [147 Übungswege](lehrplan/uebungswege.md) mit 588 Aufträgen, alternativen 
 ## Medienlabor
 
 Die [21 Aufträge im Medienlabor](lehrplan/medienlabor.md) einschliesslich Rollen, Beispiele, Antworttexte, Kontrollhinweise und des lokalen Übungsgeräts sind für Chnobel formuliert und programmiert. Das [kantonale Register](lehrplan/primarstufe/MI.json) liefert Stufencodes und Fundstellen. Die App bindet keine fremden Lehrplanseiten, Konten, Vorlagen oder Schulunterlagen in die Aufgaben ein. Die fachliche und rechtliche Freigabe bleibt offen.
+
+## Mathe entdecken
+
+Die [144 Lernstationen](lehrplan/mathe-entdecken.md), ihre Beispiele, Aufgaben, alternativen Wortlaute, Hilfen und alle Darstellungen zu Kästchen, Gärten, Geld, Uhr, Wertetabelle, Zahlenreihen, Diagramm und Faltung sind für Chnobel erstellte Texte und Programmzeichnungen. Für das Punktefeld wird die bestehende App-Komponente genutzt. Das Geldmodell verwendet Zahlen und geometrische Zeichen. Es enthält keine Abbildungen von Banknoten. Die originalen Lehrplan-PDFs werden nicht eingebettet. Die Zuordnung verwendet die Kennungen und Quellen des [kantonalen Registers](lehrplan/primarstufe/MA.json). Die gesonderten Zweitantworten sind maschinell ausgewählte Texte aus diesen eigenen Aufgaben und bleiben bei den Prüfwerkzeugen. Eine unabhängige Rechteprüfung steht aus.

@@ -10,7 +10,7 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty {
+        if verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -29,6 +29,14 @@ public extension Lernreise {
             zeilen.append(k.grund)
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+        }
+        if !stationen.belege.isEmpty {
+            zeilen += ["", "Lernstationen · Kontrollfragen",
+                       "Das Heft unterscheidet Eingabe und Auswahl. Werkzeugnutzung, eigener Lösungsweg und Übertragung bleiben offen."]
+            for b in stationen.belege {
+                let zeit = b.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(b.zeit)))
+                zeilen += ["", zeit, b.bericht]
+            }
         }
         if !laborjournal.belege.isEmpty {
             zeilen += ["", "Medienlabor · Verständnisfragen",
@@ -95,7 +103,8 @@ public extension Reisekarte {
         guard fach == .mathematik else { return text }
         var satz = text.replacingOccurrences(of: "'", with: "")
         for (zeichen, wort) in [("= ?", "gleich wie viel?"), ("□", "Lücke"), ("+", "plus"), ("−", "minus"), ("=", "gleich"),
-                                ("÷", "geteilt durch"), ("×", "mal"), ("cm²", "Quadratzentimeter"),
+                                ("÷", "geteilt durch"), ("×", "mal"), (" · ", " mal "), (" : ", " geteilt durch "),
+                                (" < ", " kleiner als "), (" > ", " grösser als "), ("cm²", "Quadratzentimeter"),
                                 ("mm²", "Quadratmillimeter"), ("km²", "Quadratkilometer"), ("m²", "Quadratmeter"),
                                 (" %", " Prozent")] {
             satz = satz.replacingOccurrences(of: zeichen, with: wort)

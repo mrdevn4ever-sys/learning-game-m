@@ -1,0 +1,211 @@
+import Foundation
+
+public struct Stationsjournal: Equatable, Sendable {
+    public struct Kennung: Codable, Hashable, Sendable {
+        public let code: String
+        public let kanton: Reisekanton
+        public let nummer: Int
+        public init(_ code: String, _ kanton: Reisekanton, _ nummer: Int) {
+            self.code = code
+            self.kanton = kanton
+            self.nummer = nummer
+        }
+    }
+
+    public enum Schritt: Codable, Equatable, Sendable {
+        case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
+        case abgeben(Lernstation.Eingabe)
+    }
+
+    public struct Blatt: Equatable, Identifiable, Sendable {
+        public let id: Kennung
+        public let station: Lernstation
+        public let start: Int64
+        public fileprivate(set) var tipps = 0
+        public fileprivate(set) var prüft = false
+        public fileprivate(set) var auswahl = false
+        public fileprivate(set) var ton = false
+        public fileprivate(set) var material = false
+        public var antworten: [String] {
+            id.nummer.isMultiple(of: 2) ? Array(station.antworten.reversed()) : station.antworten
+        }
+        fileprivate func passt(_ eingabe: Lernstation.Eingabe) -> Bool? {
+            switch eingabe {
+            case .wahl(let index):
+                guard auswahl, antworten.indices.contains(index) else { return nil }
+                return antworten[index] == station.antworten[station.richtig]
+            case .wort(let index):
+                guard !station.zahlenfrage, !auswahl, station.antworten.indices.contains(index) else { return nil }
+                return index == station.richtig
+            case .zahl(let wert):
+                guard station.zahlenfrage, !auswahl else { return nil }
+                return wert == .passend
+            }
+        }
+    }
+
+    public struct Beleg: Equatable, Sendable, Identifiable {
+        public let blatt: Blatt
+        public let eingabe: Lernstation.Eingabe
+        public let passt: Bool
+        public let zeit: Int64
+        public var id: Kennung { blatt.id }
+        public var art: String {
+            switch eingabe {
+            case .wahl: "Gewählte Antwort"
+            case .wort: "Eingegebener Wortlaut"
+            case .zahl: "Eingegebener Zahlenwert"
+            }
+        }
+        public var ergebnis: String {
+            switch eingabe {
+            case .wahl: passt ? "Deine Wahl passt." : "Vergleiche die beiden Antworten."
+            case .wort: passt ? "Deine Eingabe passt." : "Schau dir den Unterschied an."
+            case .zahl: passt ? "Deine Zahl passt." : "Deine Zahl hat einen anderen Wert."
+            }
+        }
+        public var erklärung: String {
+            let s = blatt.station
+            var zeilen = [String]()
+            if case .wahl(let i) = eingabe { zeilen.append("Gewählt wurde «\(blatt.antworten[i])».") }
+            zeilen.append("Hier passt «\(s.antworten[s.richtig])». " + s.warum)
+            if !passt {
+                switch eingabe {
+                case .zahl(.anderer):
+                    zeilen.append("Lies noch einmal, welche Zahl gesucht ist. Prüfe auch die Eingabe und die Einheit.")
+                default:
+                    zeilen.append("Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel.")
+                }
+            }
+            return zeilen.joined(separator: " ")
+        }
+        public var hilfen: String {
+            var teile = ["Geöffnete Hilfen zum Auftrag · \(blatt.tipps) von 3."]
+            if blatt.material { teile.append("Werkzeug geöffnet.") }
+            if blatt.ton { teile.append("Vorlesen angefordert.") }
+            teile.append("Weitere Hilfen sind unbekannt.")
+            return teile.joined(separator: " ")
+        }
+        public var bericht: String {
+            let s = blatt.station
+            let zeilen = ["\(id.kanton.rawValue) · \(s.klasse). Klasse · \(s.code) · \(s.titel) · Versuch \(id.nummer)",
+                          s.frage, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze]
+            return zeilen.joined(separator: "\n")
+        }
+    }
+
+    private struct Schlüssel: Hashable, Sendable {
+        let kanton: Reisekanton
+        let code: String
+        init(_ k: Reisekanton, _ c: String) { kanton = k; code = c }
+    }
+    private var offen = [Schlüssel: Blatt]()
+    private var letzte = [Schlüssel: Int]()
+    public private(set) var belege = [Beleg]()
+    private var letzteZeit: Int64 = 0
+    private var veraltetBis = 0
+
+    public func blatt(_ k: Reisekanton, _ code: String) -> Blatt? { offen[Schlüssel(k, code)] }
+    public func letzter(_ k: Reisekanton, _ code: String) -> Beleg? {
+        letzte[Schlüssel(k, code)].map { belege[$0] }
+    }
+    public func nächste(_ k: Reisekanton, _ code: String) -> Kennung {
+        Kennung(code, k, (letzter(k, code)?.id.nummer ?? 0) + 1)
+    }
+
+    mutating func gerätezeit(_ zeit: Int64) {
+        if zeit < letzteZeit { veraltetBis = belege.count }
+        letzteZeit = zeit
+    }
+
+    mutating func anwenden(_ id: Kennung, _ schritt: Schritt, kanton: Reisekanton, klasse: Int, zeit: Int64) -> Bool {
+        guard id.kanton == kanton, id.code.utf8.count <= 64, let s = Lernstation.finden(id.code),
+              s.klasse == klasse, kanton.fächer(stufe: klasse).contains(s.fach),
+              id == nächste(kanton, id.code) else { return false }
+        let key = Schlüssel(kanton, id.code)
+        if schritt == .öffnen {
+            guard offen[key] == nil else { return false }
+            offen[key] = Blatt(id: id, station: s, start: zeit)
+            return true
+        }
+        guard var b = offen[key], b.id == id else { return false }
+        switch schritt {
+        case .hilfe(let stufe) where !b.prüft && (1...3).contains(stufe) && stufe == b.tipps + 1:
+            b.tipps = stufe
+        case .zurFrage where !b.prüft: b.prüft = true
+        case .zurück where b.prüft: b.prüft = false
+        case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
+        case .vorlesen where !b.ton: b.ton = true
+        case .material where !b.material: b.material = true
+        case .abgeben(let e):
+            guard b.prüft, let passt = b.passt(e) else { return false }
+            letzte[key] = belege.count
+            belege.append(Beleg(blatt: b, eingabe: e, passt: passt, zeit: zeit))
+            offen.removeValue(forKey: key)
+            return true
+        default: return false
+        }
+        offen[key] = b
+        return true
+    }
+
+    public enum Stand: Equatable, Sendable {
+        case neu, offen, nochmals, zeitUnklar, warten(Int64), fällig
+        public var titel: String {
+            switch self {
+            case .neu: "Entdecken"
+            case .offen: "Fortsetzen"
+            case .nochmals: "Noch einmal anschauen"
+            case .zeitUnklar: "Zeitpunkt offen"
+            case .warten: "Schon ausprobiert"
+            case .fällig: "Wiederholen"
+            }
+        }
+        fileprivate var rang: Int {
+            switch self {
+            case .offen: 0
+            case .fällig: 1
+            case .neu: 2
+            case .nochmals: 3
+            case .zeitUnklar: 4
+            case .warten: 5
+            }
+        }
+    }
+
+    public func stand(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Stand {
+        if blatt(k, code) != nil { return .offen }
+        guard let i = letzte[Schlüssel(k, code)] else { return .neu }
+        let b = belege[i]
+        guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
+        // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
+        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material
+        let ab = b.zeit + (nochmals ? 86_400 : 259_200)
+        if ab > 253_402_300_799 { return .zeitUnklar }
+        if jetzt >= ab { return .fällig }
+        return nochmals ? .nochmals : .warten(ab)
+    }
+
+    public func vorschlag(_ auswahl: [Lernstation], _ k: Reisekanton, jetzt: Int64) -> Lernstation? {
+        auswahl.min {
+            let links = stand(k, $0.code, jetzt: jetzt).rang
+            let rechts = stand(k, $1.code, jetzt: jetzt).rang
+            if links != rechts { return links < rechts }
+            if links == 0 { return (blatt(k, $0.code)?.start ?? 0) > (blatt(k, $1.code)?.start ?? 0) }
+            return (letzter(k, $0.code)?.zeit ?? 0) < (letzter(k, $1.code)?.zeit ?? 0)
+        }
+    }
+
+    /// Zweite Aufgabe zum selben Aufbau, falls in der Klasse vorhanden.
+    /// Keine automatische Zuschreibung einer Fehlerursache.
+    public func nachbar(_ beleg: Beleg) -> Lernstation? {
+        let s = beleg.blatt.station
+        let ähnlich = Lernstation.angebot(beleg.id.kanton, s.klasse).filter {
+            $0.aufbau == s.aufbau && $0.code != s.code
+        }
+        let richtung = ähnlich.filter { beleg.passt ? $0.code > s.code : $0.code < s.code }
+        let gruppe = richtung.isEmpty ? ähnlich : richtung
+        let geordnet = gruppe.sorted { beleg.passt ? $0.code < $1.code : $0.code > $1.code }
+        return geordnet.first { letzter(beleg.id.kanton, $0.code) == nil } ?? geordnet.first
+    }
+}
