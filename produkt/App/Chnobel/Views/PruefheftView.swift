@@ -13,6 +13,21 @@ struct PrüfheftView: View {
     @State private var offen = false
     @State private var fach: Reisefach?
 
+    private func fachübersicht(_ fach: Reisefach) -> some View {
+        TimelineView(.periodic(from: .now, by: 60)) { _ in
+            if let bilanz = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
+                FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden,
+                               mappe: heft.jahresmappe, prüfen: prüfen) {
+                    if let aktuell = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
+                        starten(aktuell.start)
+                    }
+                }
+            } else {
+                Text("Diese Fragen konnten nicht geladen werden. Du kannst die Lernseiten weiter benutzen.")
+            }
+        }
+    }
+
     var body: some View {
         DisclosureGroup(isExpanded: $offen) {
             if offen {
@@ -34,12 +49,7 @@ struct PrüfheftView: View {
                         .accessibilityValue(fach == f ? "geöffnet" : "geschlossen")
                         .accessibilityIdentifier("pruefheft-" + f.rawValue)
                         if fach == f {
-                            if let bilanz = Jahresbilanz(heft: heft, fach: f) {
-                                FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden,
-                                                 mappe: heft.jahresmappe, prüfen: prüfen)
-                            } else {
-                                Text("Diese Fragen konnten nicht geladen werden. Du kannst die Lernseiten weiter benutzen.")
-                            }
+                            fachübersicht(f)
                         }
                     }
                 }
@@ -64,6 +74,7 @@ private struct FachbilanzView: View {
     let anwenden: (Transferaufgabe) -> Void
     let mappe: Jahresmappe
     let prüfen: (Jahresauftrag) -> Void
+    let modulstart: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -77,10 +88,12 @@ private struct FachbilanzView: View {
                 Text("Eine Frage pro Abschnitt. Jeder Tipp gilt nur für die aktuelle Frage.")
                 Text("Zuerst · " + bilanz.vorschlag.ziel.titel).font(.headline)
                 Text(bilanz.vorschlag.grund)
-                if bilanz.vorschlag.schonGezeigt { Text("Zu dieser Frage hast du hier schon einmal eine Wahl bestätigt.") }
+                if let plan = bilanz.vorschlag.plan {
+                    Text(plan.wechsel).font(.callout).accessibilityIdentifier("modul-wechsel")
+                }
             }
             Button {
-                starten(bilanz.start)
+                modulstart()
             } label: {
                 Text(bilanz.pause == nil ? "Modultest starten" : "Modultest fortsetzen").frame(minHeight: 44)
             }
@@ -120,10 +133,15 @@ private struct FachbilanzView: View {
         DisclosureGroup {
             VStack(alignment: .leading, spacing: 12) {
                 Text(stand.hinweis)
+                if let plan = stand.plan, plan.übersprungen > 0 {
+                    Text("Hier übersprungen · \(plan.übersprungen). Das zählt nicht als Antwort.")
+                }
                 if let früher = stand.ausAnderemKanton {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Auch geübt · " + früher.kanton.rawValue).font(.headline)
-                        Text(Date(timeIntervalSince1970: TimeInterval(früher.zeit)), style: .date)
+                        if früher.zeit > 0 {
+                            Text(Date(timeIntervalSince1970: TimeInterval(früher.zeit)), style: .date)
+                        } else { Text("Zeit unbekannt") }
                         Text(früher.karte.frage)
                         Text(früher.mitTipp ? "Der Kartentipp war offen." : "Der Kartentipp blieb zu.")
                         Text("Diese frühere Wahl bleibt im anderen Kanton und zählt hier nicht mit.")
@@ -146,6 +164,7 @@ private struct FachbilanzView: View {
                 }
                 if let aktion = bilanz.einzelfrage(stand.id) {
                     Text(stand.grund)
+                    if let plan = stand.plan { Text(plan.wechsel).font(.callout) }
                     Button(stand.schonGezeigt ? "Eine Frage wiederholen" : "Eine Frage ausprobieren") {
                         starten(aktion)
                     }.buttonStyle(.bordered).frame(minHeight: 44)
@@ -180,6 +199,15 @@ struct GegenfrageView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if !antwort.passt {
+                if let schritt = frage.prüfschritt(für: antwort) {
+                    Text("Prüfe deine Wahl").font(.headline).accessibilityAddTraits(.isHeader)
+                    Text(schritt)
+                        .accessibilityLabel(Text(antwort.karte.sprechtext(schritt)))
+                        .accessibilityIdentifier("modul-pruefschritt")
+                    if let hören {
+                        Button("Hinweis hören") { hören(schritt) }.frame(minHeight: 44)
+                    }
+                }
                 Text("Was ist passiert?").font(.headline)
                 Text("Du darfst wählen oder die kleine Frage direkt probieren. Diese Angabe bleibt hier.")
                 ForEach(Anlass.allCases, id: \.self) { wahl in

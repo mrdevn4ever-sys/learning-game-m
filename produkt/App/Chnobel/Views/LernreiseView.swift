@@ -973,8 +973,11 @@ struct LernreiseView: View {
         VStack(alignment: .leading, spacing: 8) {
             if datum {
                 Text("\(a.karte.fach.titel) · \(a.kanton.rawValue) · \(a.karte.stufe). Klasse")
-                Text(Date(timeIntervalSince1970: TimeInterval(a.zeit)), style: .date)
-                    .foregroundStyle(.secondary)
+                if a.zeit == 0 { Text("Zeit unbekannt").foregroundStyle(.secondary) }
+                else {
+                    Text(Date(timeIntervalSince1970: TimeInterval(a.zeit)), style: .date)
+                        .foregroundStyle(.secondary)
+                }
             }
             Text(a.karte.frage).font(.headline)
                 .accessibilityLabel(Text(a.karte.sprechtext(a.karte.frage)))

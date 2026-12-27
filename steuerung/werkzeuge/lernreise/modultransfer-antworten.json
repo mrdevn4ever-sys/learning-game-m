@@ -1,0 +1,1325 @@
+[
+ {
+  "frage": "Für ein Fest stehen 7 Becher bereit. In 4 steckt schon je ein Halm. Wie viele Halme fehlen, damit in jedem einer steckt?",
+  "antworten": [
+   "2",
+   "4",
+   "3"
+  ],
+  "wahl": "3"
+ },
+ {
+  "frage": "Auf dem Teich sind 5 gelbe Enten. Es sind gleich viele braune Enten da. Wie viele Enten siehst du im Ganzen?",
+  "antworten": [
+   "9",
+   "10",
+   "5"
+  ],
+  "wahl": "10"
+ },
+ {
+  "frage": "Du hast 7 Rollen mit je 10 Aufklebern und 2 lose Aufkleber. Du brauchst 9 lose. Was liegt vor dir, wenn du alle 10 Aufkleber von einer Rolle ablöst?",
+  "antworten": [
+   "6 Rollen und 12 lose",
+   "6 Rollen und 9 lose",
+   "7 Rollen und 12 lose"
+  ],
+  "wahl": "6 Rollen und 12 lose"
+ },
+ {
+  "frage": "20 Kinder spielen in 4 gleich grossen Gruppen. In jeder Gruppe liegt für jedes Kind ein Ball bereit. Wie viele Bälle braucht eine Gruppe?",
+  "antworten": [
+   "5",
+   "4",
+   "6"
+  ],
+  "wahl": "5"
+ },
+ {
+  "frage": "Du malst einen Schmetterling im Kästchenheft. Die senkrechte Linie in der Mitte ist die Spiegelachse. Ein Punkt ist rechts davon 4 Kästchen entfernt. Wo liegt sein Spiegelbild?",
+  "antworten": [
+   "4 Kästchen links der Linie, gleich hoch",
+   "4 Kästchen links vom ersten Punkt, gleich hoch",
+   "4 Kästchen links der Linie, ein Kästchen höher"
+  ],
+  "wahl": "4 Kästchen links der Linie, gleich hoch"
+ },
+ {
+  "frage": "Auf 10 Blechen liegen je 7 Brötli. Das sind 70 Brötli. Die Brötli von 2 Blechen sind schon verkauft. Welche Rechnung zeigt den Rest?",
+  "antworten": [
+   "70 − 7",
+   "70 − 2",
+   "70 − 7 − 7"
+  ],
+  "wahl": "70 − 7 − 7"
+ },
+ {
+  "frage": "Am Kiosk kostet ein Heft Fr. 2.65. Du gibst 3 Franken. Welches Rückgeld stimmt?",
+  "antworten": [
+   "50, 10 und 5 Rappen",
+   "20, 20 und 5 Rappen",
+   "20, 10 und 5 Rappen"
+  ],
+  "wahl": "20, 10 und 5 Rappen"
+ },
+ {
+  "frage": "Ein Balkendiagramm zeigt gesammelte Dosen. Ein Kästchen steht für 5 Dosen. Am Montag ist der Balken 9 Kästchen lang, am Dienstag 6. Wie viele Dosen hat die Klasse am Dienstag weniger gesammelt?",
+  "antworten": [
+   "15 Dosen",
+   "3 Dosen",
+   "30 Dosen"
+  ],
+  "wahl": "15 Dosen"
+ },
+ {
+  "frage": "Am Schulfest kamen morgens 786 Gäste und nachmittags 612 weitere. Runde jede Zahl auf Hunderter. Mit welcher Gästezahl kannst du ungefähr rechnen?",
+  "antworten": [
+   "1'300",
+   "1'500",
+   "1'400"
+  ],
+  "wahl": "1'400"
+ },
+ {
+  "frage": "Für eine Fahrt wählst du genau einen von 3 Velowegen und genau einen von 6 Picknickplätzen. Von jedem Weg erreichst du jeden Platz. Wie viele verschiedene Paare aus Weg und Platz gibt es?",
+  "antworten": [
+   "18",
+   "12",
+   "9"
+  ],
+  "wahl": "18"
+ },
+ {
+  "frage": "Im Schulgarten wachsen 45 Setzlinge. Vier Neuntel davon sind Tomatenpflanzen. Reichen 18 Stäbe für je einen Stab pro Tomatenpflanze?",
+  "antworten": [
+   "Nein, 2 Stäbe fehlen.",
+   "Ja, 13 Stäbe bleiben übrig.",
+   "Nein, 7 Stäbe fehlen."
+  ],
+  "wahl": "Nein, 2 Stäbe fehlen."
+ },
+ {
+  "frage": "Für zwei rechteckige Bühnen werden Teppich für den ganzen Boden und Leisten für den ganzen Rand bestellt. Eine Bühne misst 9 m mal 3 m, die andere 7 m mal 5 m. Was braucht man in gleicher Menge?",
+  "antworten": [
+   "Nur die Leisten",
+   "Teppich und Leisten",
+   "Nur den Teppich"
+  ],
+  "wahl": "Nur die Leisten"
+ },
+ {
+  "frage": "9 Klassen legen je 51 Franken in die Reisekasse. Wie kannst du mit der runden Zahl 50 die genaue Summe berechnen?",
+  "antworten": [
+   "9 × 50 + 9",
+   "9 × 50 − 9",
+   "9 × 50 + 1"
+  ],
+  "wahl": "9 × 50 + 9"
+ },
+ {
+  "frage": "Dein Schwimmkurs beginnt um 16.47 Uhr und endet um 17.25 Uhr. Ein Kurs dauert laut Plan 40 Minuten. Wie passt das zu den Uhrzeiten?",
+  "antworten": [
+   "Der Kurs ist 2 Minuten kürzer als geplant.",
+   "Der Kurs ist 2 Minuten länger als geplant.",
+   "Der Kurs ist 38 Minuten länger als geplant."
+  ],
+  "wahl": "Der Kurs ist 2 Minuten kürzer als geplant."
+ },
+ {
+  "frage": "Ein Velokurier fährt an fünf Tagen 12 km, 16 km, 19 km, 0 km und 23 km. Wie weit fährt er im Mittel pro Tag, wenn alle fünf Tage zählen?",
+  "antworten": [
+   "17,5 km",
+   "14 km",
+   "16 km"
+  ],
+  "wahl": "14 km"
+ },
+ {
+  "frage": "Im Bauplan ist ein rechteckiger Pausenplatz 5 cm lang und 3 cm breit. 1 cm entspricht 2 m. Für wie viele Quadratmeter muss der Belag reichen?",
+  "antworten": [
+   "32 m²",
+   "60 m²",
+   "30 m²"
+  ],
+  "wahl": "60 m²"
+ },
+ {
+  "frage": "Im ersten Lager stehen 940 Kisten, im zweiten 385. Zusammen sind das 1'325 Kisten. Nach einer Lieferung vom ersten zum zweiten Lager sind im ersten noch 875. Wie viele stehen jetzt im zweiten?",
+  "antworten": [
+   "385",
+   "320",
+   "450"
+  ],
+  "wahl": "450"
+ },
+ {
+  "frage": "Für eine Radiosendung ab 18.36 Uhr sind 28 Minuten Musik, 9 Minuten Nachrichten und 32 Minuten Hörspiel ohne Pause geplant. Um welche Uhrzeit ist alles vorbei?",
+  "antworten": [
+   "Um 19.36 Uhr",
+   "Um 19.45 Uhr",
+   "Um 19.15 Uhr"
+  ],
+  "wahl": "Um 19.45 Uhr"
+ },
+ {
+  "frage": "Ein Reim für dein Lied fehlt. «Im hohen Gras sitzt eine Maus. Sie schaut aus ihrem Loch …» Welches Wort passt und reimt sich auf «Maus»?",
+  "antworten": [
+   "raus",
+   "hoch",
+   "hervor"
+  ],
+  "wahl": "raus"
+ },
+ {
+  "frage": "Im Zoo trommelst du zu jeder Silbe einen Schlag. Für welches Tier brauchst du genau zwei Schläge?",
+  "antworten": [
+   "Bär",
+   "Löwe",
+   "Elefant"
+  ],
+  "wahl": "Löwe"
+ },
+ {
+  "frage": "Auf dem Tisch steht ein Glas. Du holst noch zwei. Wie heisst es nun? «Auf dem Tisch stehen drei …»",
+  "antworten": [
+   "Glas",
+   "Gläsern",
+   "Gläser"
+  ],
+  "wahl": "Gläser"
+ },
+ {
+  "frage": "«Erst nachdem ich den Teig geknetet habe, forme ich kleine Kugeln.» Was tut das Kind mit dem Teig zuerst?",
+  "antworten": [
+   "Es backt ihn.",
+   "Es knetet ihn.",
+   "Es formt Kugeln."
+  ],
+  "wahl": "Es knetet ihn."
+ },
+ {
+  "frage": "Beim Basteln fehlt ein Schritt. «Lege ein Blatt flach hin. … Jetzt liegt die untere Kante genau auf der oberen und das Blatt hat eine Falte.» Was ergänzt du?",
+  "antworten": [
+   "Falte die linke Kante auf die rechte.",
+   "Falte die untere Kante auf die obere.",
+   "Schiebe das ganze Blatt nach oben."
+  ],
+  "wahl": "Falte die untere Kante auf die obere."
+ },
+ {
+  "frage": "Auf einer Karte steht «Liebe Mia, heute zeige ich meinem Bruder den See. Bis bald, Lio». Wer erzählt auf der Karte von einem eigenen Erlebnis?",
+  "antworten": [
+   "Lios Bruder",
+   "Lio",
+   "Mia"
+  ],
+  "wahl": "Lio"
+ },
+ {
+  "frage": "Dir fehlt der letzte Buchstabe von «Bro…» für etwas, das du beim Bäcker kaufst. Mit welchem Wort hörst du, ob dort d oder t steht?",
+  "antworten": [
+   "Kruste",
+   "Bäcker",
+   "Brote"
+  ],
+  "wahl": "Brote"
+ },
+ {
+  "frage": "«Wir sammelten Ideen für ein Hörspiel. Dann schrieben wir die Rollen und nahmen die Stimmen auf. Am Freitag hörte die Klasse die fertige Aufnahme.» Welche Überschrift umfasst alle Schritte?",
+  "antworten": [
+   "Die Klasse hört am Freitag zu",
+   "Von der Idee zum fertigen Hörspiel",
+   "Wie wir ein Bühnenstück aufführten"
+  ],
+  "wahl": "Von der Idee zum fertigen Hörspiel"
+ },
+ {
+  "frage": "«Die Musikerin nimmt den Bogen und streicht damit über die Saiten ihrer Geige.» Was meint «Bogen» hier?",
+  "antworten": [
+   "Ein Gerät zum Abschiessen von Pfeilen",
+   "Den Stab mit gespannten Haaren zum Spielen",
+   "Eine gebogene Linie auf dem Papier"
+  ],
+  "wahl": "Den Stab mit gespannten Haaren zum Spielen"
+ },
+ {
+  "frage": "Zum Klassenlager sagt Jo «Die Nachtwanderung würde ich gern wieder machen.» Ava sagt «Ich hätte gern mehr Zeit zum Zeichnen.» Welche Notiz gibt beide Wünsche genau wieder?",
+  "antworten": [
+   "Jo möchte nachts wandern, Ava möchte gar nicht wandern.",
+   "Beide wünschen eine längere Nachtwanderung.",
+   "Jo möchte wieder nachts wandern, Ava länger zeichnen."
+  ],
+  "wahl": "Jo möchte wieder nachts wandern, Ava länger zeichnen."
+ },
+ {
+  "frage": "«Die Spielerinnen danken der Trainerin. Sie nimmt den Blumenstrauss entgegen.» Wer nimmt laut der Verbform den Strauss entgegen?",
+  "antworten": [
+   "Die Trainerin und die Spielerinnen zusammen",
+   "Die Trainerin",
+   "Die Spielerinnen"
+  ],
+  "wahl": "Die Trainerin"
+ },
+ {
+  "frage": "Die Bibliothek meldet für Mittwoch eine Ausnahme. Auf der alten Karte steht 17 Uhr als Schliesszeit, im heutigen Hinweis der Bibliothek für Mittwoch 15 Uhr. Ein Freund vermutet 16 Uhr. Welche Zeit gilt am Mittwoch?",
+  "antworten": [
+   "15 Uhr",
+   "16 Uhr",
+   "17 Uhr"
+  ],
+  "wahl": "15 Uhr"
+ },
+ {
+  "frage": "«Die Ärztin gibt der Läuferin ihre Flasche zurück.» Die Flasche gehört der Läuferin. Welcher Satz aus Sicht der Läuferin macht den Besitz und die Handlung eindeutig?",
+  "antworten": [
+   "Ich gebe der Ärztin meine Flasche zurück.",
+   "Die Ärztin gibt mir ihre Flasche zurück.",
+   "Die Ärztin gibt mir meine Flasche zurück."
+  ],
+  "wahl": "Die Ärztin gibt mir meine Flasche zurück."
+ },
+ {
+  "frage": "Beim Turnen steht auf deiner Karte «Hop four times!» Welche Bewegung führst du aus?",
+  "antworten": [
+   "Ich hüpfe viermal auf einem Bein.",
+   "Ich hüpfe zweimal auf einem Bein.",
+   "Ich klatsche viermal."
+  ],
+  "wahl": "Ich hüpfe viermal auf einem Bein."
+ },
+ {
+  "frage": "Für das Picknick sagt Sam «I like carrots and grapes.» Welche beiden Dinge packst du für Sam ein?",
+  "antworten": [
+   "Gurken und Trauben",
+   "Rüebli und Äpfel",
+   "Rüebli und Trauben"
+  ],
+  "wahl": "Rüebli und Trauben"
+ },
+ {
+  "frage": "Beim Staffellauf sollst du die Karte «sixteen» zur passenden Startnummer bringen. Welche Startnummer suchst du?",
+  "antworten": [
+   "16",
+   "60",
+   "6"
+  ],
+  "wahl": "16"
+ },
+ {
+  "frage": "Bei der Schatzsuche liest du «The coin is behind the clock.» Wo suchst du die Münze?",
+  "antworten": [
+   "Unter der Uhr",
+   "Vor der Uhr",
+   "Hinter der Uhr"
+  ],
+  "wahl": "Hinter der Uhr"
+ },
+ {
+  "frage": "Die Spielleiterin hat einen langen Namen gesagt. Du möchtest ausdrücklich wissen, wie man ihn buchstabiert. Wie bittest du sie auf Englisch darum?",
+  "antworten": [
+   "Could you spell the name, please?",
+   "Could you say the name more quietly, please?",
+   "Could you say the name again, please?"
+  ],
+  "wahl": "Could you spell the name, please?"
+ },
+ {
+  "frage": "In der Nachricht steht «Art club on Thursday at half past six in the evening.» Welchen Termin trägst du in den Kalender ein?",
+  "antworten": [
+   "Donnerstag um 18.30 Uhr",
+   "Donnerstag um 17.30 Uhr",
+   "Dienstag um 18.30 Uhr"
+  ],
+  "wahl": "Donnerstag um 18.30 Uhr"
+ },
+ {
+  "frage": "Für den Ausflug kommt eine Änderung. «On Saturday, bring a bath towel but leave your swimsuit at home.» Welche Nachricht stimmt mit dem ganzen Satz überein?",
+  "antworten": [
+   "Am Samstag Badeanzug einpacken und Badetuch daheim lassen.",
+   "Am Samstag Badetuch einpacken und Badeanzug daheim lassen.",
+   "Am Samstag Badetuch und Badeanzug einpacken."
+  ],
+  "wahl": "Am Samstag Badetuch einpacken und Badeanzug daheim lassen."
+ },
+ {
+  "frage": "«We set the table after we made the soup.» Welche Reihenfolge ergibt sich aus dem Satz?",
+  "antworten": [
+   "Wir assen die Suppe vor dem Tischdecken.",
+   "Wir deckten den Tisch vor dem Kochen.",
+   "Wir kochten die Suppe vor dem Tischdecken."
+  ],
+  "wahl": "Wir kochten die Suppe vor dem Tischdecken."
+ },
+ {
+  "frage": "Lou zeigt auf eine Person auf dem Foto und sagt «Voici mon grand-père.» Wer ist das?",
+  "antworten": [
+   "Lous Grossvater",
+   "Lous Vater",
+   "Lous Grossmutter"
+  ],
+  "wahl": "Lous Grossvater"
+ },
+ {
+  "frage": "Beim Bewegungsspiel sagt Noé «Montre tes mains !» Was zeigst du ihm?",
+  "antworten": [
+   "Meine Augen",
+   "Meine Füsse",
+   "Meine Hände"
+  ],
+  "wahl": "Meine Hände"
+ },
+ {
+  "frage": "Am Stand möchtest du höflich ein Glas Wasser bestellen. Was sagst du zur Verkäuferin?",
+  "antworten": [
+   "Je voudrais un verre de jus, s’il vous plaît.",
+   "J’aime l’eau.",
+   "Je voudrais un verre d’eau, s’il vous plaît."
+  ],
+  "wahl": "Je voudrais un verre d’eau, s’il vous plaît."
+ },
+ {
+  "frage": "Im Zeichenkurs liest du «Prends un crayon, puis dessine un arbre.» «Puis» bedeutet dann, «un arbre» ist ein Baum. Was machst du als zweiten Schritt?",
+  "antworten": [
+   "Ich nehme einen Stift.",
+   "Ich zeichne einen Stift.",
+   "Ich zeichne einen Baum."
+  ],
+  "wahl": "Ich zeichne einen Baum."
+ },
+ {
+  "frage": "Zwei Feste finden im selben Jahr statt. Auf den Plakaten steht «la fête de novembre» und «la fête de septembre». Welches Fest kommt zuerst?",
+  "antworten": [
+   "Das Fest im September",
+   "Das Fest im November",
+   "Beide finden im selben Monat statt."
+  ],
+  "wahl": "Das Fest im September"
+ },
+ {
+  "frage": "Deine Partnerin spricht beim Spiel zu schnell. Du möchtest ausdrücklich, dass sie langsamer spricht. Wie bittest du sie auf Französisch darum?",
+  "antworten": [
+   "Tu peux écrire le mot, s’il te plaît ?",
+   "Tu peux parler plus lentement, s’il te plaît ?",
+   "Tu peux parler plus fort, s’il te plaît ?"
+  ],
+  "wahl": "Tu peux parler plus lentement, s’il te plaît ?"
+ },
+ {
+  "frage": "Bei der Schatzsuche steht «Avant la fontaine, tourne à droite.» «La fontaine» heisst der Brunnen. Du gehst gerade auf ihn zu. Wo zweigst du ab?",
+  "antworten": [
+   "Vor dem Brunnen nach rechts",
+   "Nach dem Brunnen nach rechts",
+   "Vor dem Brunnen nach links"
+  ],
+  "wahl": "Vor dem Brunnen nach rechts"
+ },
+ {
+  "frage": "In der Ferienwoche gilt «Nous ne visitons pas le musée mercredi. Nous y allons samedi.» An welchem Tag geht die Gruppe ins Museum?",
+  "antworten": [
+   "Am Mittwoch",
+   "Am Samstag",
+   "Am Mittwoch und am Samstag"
+  ],
+  "wahl": "Am Samstag"
+ },
+ {
+  "frage": "«Nous jouons dans la salle parce qu’il y a beaucoup de vent.» Die Gruppe spielt in der Halle. Welchen Grund nennt sie dafür?",
+  "antworten": [
+   "Es ist sehr windig.",
+   "Es regnet stark.",
+   "Es ist sehr heiss."
+  ],
+  "wahl": "Es ist sehr windig."
+ },
+ {
+  "frage": "Auf den Karten hat der Igel vier Beine. Die Ente hat zwei. Der Hase hat vier. Wer hat weniger Beine als der Igel?",
+  "antworten": [
+   "Der Hase",
+   "Die Ente",
+   "Keines der Tiere"
+  ],
+  "wahl": "Die Ente"
+ },
+ {
+  "frage": "Am Morgen sind alle Äpfel am Baum. Am Mittag liegt einer im Gras. Am Abend liegen zwei dort. Zu welcher Zeit passt ein Bild mit nur einem Apfel im Gras?",
+  "antworten": [
+   "Zum Abend",
+   "Zum Mittag",
+   "Zum Morgen"
+  ],
+  "wahl": "Zum Mittag"
+ },
+ {
+  "frage": "Du siehst dreimal nach der Fahne. Beim ersten und letzten Mal weht sie. Dazwischen hängt sie still. Du schaust um 9, 11 und 13 Uhr. Wann hängt sie still?",
+  "antworten": [
+   "Um 13 Uhr",
+   "Um 9 Uhr",
+   "Um 11 Uhr"
+  ],
+  "wahl": "Um 11 Uhr"
+ },
+ {
+  "frage": "Auf dem Plan liegt der Kiosk drei Felder links vom Spielplatz. Das Bad liegt zwei Felder rechts vom Kiosk. Wo ist das Bad vom Spielplatz aus?",
+  "antworten": [
+   "Ein Feld rechts",
+   "Fünf Felder links",
+   "Ein Feld links"
+  ],
+  "wahl": "Ein Feld links"
+ },
+ {
+  "frage": "Du willst wissen, welche Papierform langsamer fällt. Du hast ein flaches Blatt und eine Kugel aus einem zweiten, gleichen Blatt. Welcher Vergleich ist fair?",
+  "antworten": [
+   "Beides gleichzeitig loslassen, die Kugel weiter oben",
+   "Beides gleichzeitig aus gleicher Höhe loslassen",
+   "Beides aus gleicher Höhe starten, die Kugel nach unten werfen"
+  ],
+  "wahl": "Beides gleichzeitig aus gleicher Höhe loslassen"
+ },
+ {
+  "frage": "Die Buchbinderin bindet bedruckte Seiten. Der Zeichner liefert Bilder an die Druckerei. Dort werden die Seiten gedruckt. Die Bilder sind fertig, doch die Seiten sind noch leer. Welcher Schritt fehlt vor dem Binden?",
+  "antworten": [
+   "Die Seiten binden",
+   "Die Seiten bedrucken",
+   "Die Bilder zeichnen"
+  ],
+  "wahl": "Die Seiten bedrucken"
+ },
+ {
+  "frage": "Ein Foto von 1972 zeigt die ganze Wand der Turnhalle ohne Uhr. Auf einem Foto von 1978 hängt dort eine Uhr. Welche Überschrift trifft sicher zu?",
+  "antworten": [
+   "1978 ist eine Uhr zu sehen.",
+   "1972 geht die Uhr kaputt.",
+   "1978 wird die Uhr montiert."
+  ],
+  "wahl": "1978 ist eine Uhr zu sehen."
+ },
+ {
+  "frage": "Eine Klasse prüft, ob Wäsche im Wind schneller trocknet. Im Plan hängt ein feuchtes Tuch im Wind in der Sonne, das andere im Schatten ohne Wind. Die Tücher sind gleich nass und gleich gross. Was verbessert den Vergleich?",
+  "antworten": [
+   "Beide im Schatten, eines im Wind",
+   "Beide im Schatten ohne Wind",
+   "Beide im Wind, eines im Schatten"
+  ],
+  "wahl": "Beide im Schatten, eines im Wind"
+ },
+ {
+  "frage": "Auf der Karte ist Norden oben. Der Weg vom Steg zur Post geht nach links und dann nach oben. Welche Richtungen nimmst du auf demselben Weg von der Post zum Steg?",
+  "antworten": [
+   "Erst Osten, dann Süden",
+   "Erst Westen, dann Norden",
+   "Erst Süden, dann Osten"
+  ],
+  "wahl": "Erst Süden, dann Osten"
+ },
+ {
+  "frage": "Beim Dorffest spielt jedes Jahr eine Musikgruppe. Jana vermutet, dass das Konzert früher am Nachmittag begann und jetzt am Abend beginnt. Welche Unterlagen helfen ihr, die angekündigten Zeiten zu prüfen?",
+  "antworten": [
+   "Alte und neue Listen der Musikerinnen und Musiker",
+   "Zwei Kopien des heutigen Konzertplans",
+   "Festprogramme aus früheren Jahren und von heute"
+  ],
+  "wahl": "Festprogramme aus früheren Jahren und von heute"
+ },
+ {
+  "frage": "2010 nennt eine Liste alle fünf Brunnen im Dorf. 2025 zeigt ein Heft nur die drei Brunnen mit Tierfiguren. Welche Aussage ist belegt?",
+  "antworten": [
+   "2010 hatten alle fünf Brunnen Tierfiguren.",
+   "Für 2025 sind mindestens drei Brunnen genannt.",
+   "Seit 2010 sind genau zwei Brunnen verschwunden."
+  ],
+  "wahl": "Für 2025 sind mindestens drei Brunnen genannt."
+ },
+ {
+  "frage": "Eine Vermutung lautet, dass es an sonnigen Tagen mittags im Hof immer wärmer ist als im Garten. An drei sonnigen Tagen misst du mittags im Hof 22, 25 und 23 Grad, im Garten 20, 25 und 21 Grad. Was fällt auf?",
+  "antworten": [
+   "Nur am ersten Tag passt die Vermutung nicht.",
+   "An allen drei Tagen passt die Vermutung.",
+   "Am zweiten Tag passt die Vermutung nicht."
+  ],
+  "wahl": "Am zweiten Tag passt die Vermutung nicht."
+ },
+ {
+  "frage": "Eine Weberei liefert Stoff an eine Schneiderei. Für einen Vorhang erhält die Schneiderei 90 Franken. Davon gehen 36 an die Weberei. Diese überweist ein Drittel davon für Garn. Was bleibt der Weberei vor weiteren Kosten?",
+  "antworten": [
+   "24 Franken",
+   "12 Franken",
+   "54 Franken"
+  ],
+  "wahl": "24 Franken"
+ },
+ {
+  "frage": "In den Beeten Nord und Süd zählen zwei Teams Blüten, jeweils gleich lange pro Quadratmeter. In Nord sind es 42 auf 6 Quadratmetern, in Süd 32 auf 4 Quadratmetern. Welcher Vergleich pro Quadratmeter stimmt im Durchschnitt?",
+  "antworten": [
+   "Nord hat zehn Blüten mehr.",
+   "Süd hat eine Blüte mehr.",
+   "Nord hat eine Blüte mehr."
+  ],
+  "wahl": "Süd hat eine Blüte mehr."
+ },
+ {
+  "frage": "Für ein Fest gibt es 12 Tische. Das Bastelteam braucht von 9 bis 11 Uhr acht davon, der Chor von 10 bis 12 Uhr sechs. Der Chor kann seinen Einsatz um eine Stunde verschieben. Alle Tische sind sofort frei nach Gebrauch. Welcher Plan passt?",
+  "antworten": [
+   "Chor von 11 bis 13 Uhr, Basteln wie geplant",
+   "Beide Zeiten beibehalten, dem Chor vier Tische geben",
+   "Chor von 9 bis 11 Uhr, Basteln wie geplant"
+  ],
+  "wahl": "Chor von 11 bis 13 Uhr, Basteln wie geplant"
+ },
+ {
+  "frage": "Ein Band zeigt immer zwei Kreise und dann ein Herz. Du siehst Kreis, Kreis, Herz, Kreis. Welche zwei Zeichen folgen?",
+  "antworten": [
+   "Kreis, Kreis",
+   "Herz, Kreis",
+   "Kreis, Herz"
+  ],
+  "wahl": "Kreis, Herz"
+ },
+ {
+  "frage": "In der Schale sollen nur Dinge mit genau einem Loch liegen. Darin sind ein Ring mit einem Loch, ein Knopf mit zwei Löchern und eine Perle mit einem Loch. Was nimmst du heraus?",
+  "antworten": [
+   "Die Perle",
+   "Den Knopf",
+   "Den Ring"
+  ],
+  "wahl": "Den Knopf"
+ },
+ {
+  "frage": "Der Vogel macht «piep». Der Frosch macht «quak». Du hörst im Spiel «quak, piep, quak». Welche Tasten wurden gedrückt?",
+  "antworten": [
+   "Frosch, Frosch, Vogel",
+   "Frosch, Vogel, Frosch",
+   "Vogel, Frosch, Vogel"
+  ],
+  "wahl": "Frosch, Vogel, Frosch"
+ },
+ {
+  "frage": "Ein Plakat zeigt drei Sorten Glace. Darüber steht «Jede Sorte schmeckt allen!». Was müsste man die Leute fragen, weil das Bild es nicht zeigt?",
+  "antworten": [
+   "Welche Sorte ihnen schmeckt",
+   "Was über dem Bild steht",
+   "Wie viele Sorten abgebildet sind"
+  ],
+  "wahl": "Welche Sorte ihnen schmeckt"
+ },
+ {
+  "frage": "Auf einem Schatzplan heisst Fisch «rechts» und Boot «hinunter». Ein Zeichen fehlt zwischen Fisch und Boot. Der Weg geht rechts, hinunter, hinunter. Welches Zeichen fehlt?",
+  "antworten": [
+   "Ein Fisch und ein Boot",
+   "Ein Boot",
+   "Ein Fisch"
+  ],
+  "wahl": "Ein Boot"
+ },
+ {
+  "frage": "Ein Roboter legt zuerst einen Stein hin. Dann legt er viermal die Gruppe «zwei Muscheln und ein Stein». Was liegt am Ende da?",
+  "antworten": [
+   "8 Muscheln und 5 Steine",
+   "8 Muscheln und 4 Steine",
+   "8 Muscheln und 8 Steine"
+  ],
+  "wahl": "8 Muscheln und 5 Steine"
+ },
+ {
+  "frage": "Im Radio liest Lino einen Satz aus der Schülerzeitung vor. Dort steht bei dem Satz «geschrieben von Ela, Bild von Jo». Wer hat den Satz verfasst?",
+  "antworten": [
+   "Jo",
+   "Lino",
+   "Ela"
+  ],
+  "wahl": "Ela"
+ },
+ {
+  "frage": "Eine Eins ist ein dunkles Feld, eine Null ein helles. In der Reihe 1 1 0 1 0 wird jedes dunkle Feld hell und jedes helle dunkel. Welche Reihe entsteht?",
+  "antworten": [
+   "0 1 0 1 1",
+   "0 0 0 0 0",
+   "0 0 1 0 1"
+  ],
+  "wahl": "0 0 1 0 1"
+ },
+ {
+  "frage": "Ein Spiel zeigt bei weniger als 20 Punkten einen Stern und sonst einen Kometen. Kim hat 22 Punkte und verliert erst 2, dann 1. Was zeigt das Spiel nach jedem Verlust?",
+  "antworten": [
+   "Erst Komet, dann Stern",
+   "Zweimal Stern",
+   "Zweimal Komet"
+  ],
+  "wahl": "Erst Komet, dann Stern"
+ },
+ {
+  "frage": "In «Mai» liegen «Regen» und «Wind». In «Juni» liegen «Regen» und «Hagel». Alle vier Dateien sind Töne. Welche Angabe allein führt genau zu einer Datei?",
+  "antworten": [
+   "Der Name «Wind»",
+   "Der Ordner «Juni»",
+   "Der Name «Regen»"
+  ],
+  "wahl": "Der Name «Wind»"
+ },
+ {
+  "frage": "Programm A verdreifacht die Startzahl. Programm B addiert 8 zur Startzahl. Bei 4 liefern beide 12. Welche Änderung am Test macht den Unterschied sichtbar?",
+  "antworten": [
+   "Beide Programme mit 5 starten",
+   "Beide nochmals mit 4 starten",
+   "Mit 4 starten und die Programme in umgekehrter Reihenfolge testen"
+  ],
+  "wahl": "Beide Programme mit 5 starten"
+ },
+ {
+  "frage": "Die Schulküche meldet 75 verkaufte Portionen Suppe an zwei Tagen zusammen. Am Montag verkaufte sie 32 Portionen Suppe und 18 Salate, am Dienstag 43 Portionen Suppe und 20 Salate. Welche Rechnung prüft die Meldung?",
+  "antworten": [
+   "32 plus 18",
+   "32 plus 43",
+   "43 plus 20"
+  ],
+  "wahl": "32 plus 43"
+ },
+ {
+  "frage": "80 Kinder einer Schule können ein freiwilliges Musikwahlfach besuchen. Nur die 20 Teilnehmenden werden nach ihrem Lieblingsfach gefragt. 15 nennen Musik. Welche Schlagzeile gibt den Anteil für die befragte Gruppe korrekt wieder?",
+  "antworten": [
+   "Drei Viertel der Befragten nennen Musik.",
+   "Ein Viertel aller 80 Kinder nennt Musik.",
+   "Drei Viertel der 80 Kinder nennen Musik."
+  ],
+  "wahl": "Drei Viertel der Befragten nennen Musik."
+ },
+ {
+  "frage": "Ein Archiv hat zwei Filter. A sucht kurze und lustige Filme. B sucht kurze oder lustige Filme, auch beides. Welcher Film erscheint bei A und bei B?",
+  "antworten": [
+   "Ein kurzer lustiger Film",
+   "Ein langer lustiger Film",
+   "Ein kurzer ernster Film ohne lustige Stellen"
+  ],
+  "wahl": "Ein kurzer lustiger Film"
+ },
+ {
+  "frage": "Ein Zähler startet bei 20. In jeder Runde zieht er zuerst 3 ab, zeigt dann seinen Wert und zählt danach 1 dazu. Welche Zahlen siehst du in den ersten drei Runden?",
+  "antworten": [
+   "17, 15, 13",
+   "18, 16, 14",
+   "17, 14, 11"
+  ],
+  "wahl": "17, 15, 13"
+ },
+ {
+  "frage": "Lea will im Spiel den Mond halten. Sam will die Sonne halten. Beide bekommen das andere Bild. Was hilft beiden?",
+  "antworten": [
+   "Sam hält beide Bilder.",
+   "Lea behält die Sonne.",
+   "Sie tauschen die Bilder."
+  ],
+  "wahl": "Sie tauschen die Bilder."
+ },
+ {
+  "frage": "Du suchst ein Blatt zum Malen. Beim ersten Blatt sind beide Seiten voll. Beim zweiten ist nur die Rückseite frei. Wo kannst du gleich malen, ohne ein Bild zu verdecken?",
+  "antworten": [
+   "Hinten auf dem ersten Blatt",
+   "Hinten auf dem zweiten Blatt",
+   "Vorne auf dem zweiten Blatt"
+  ],
+  "wahl": "Hinten auf dem zweiten Blatt"
+ },
+ {
+  "frage": "Fina sagt «Ich möchte heute mit dir lesen.» Du weisst noch nicht, wann. Welche Frage klärt genau das?",
+  "antworten": [
+   "Wann möchtest du heute mit mir lesen?",
+   "Wo möchtest du heute mit mir lesen?",
+   "Welches Buch möchtest du heute lesen?"
+  ],
+  "wahl": "Wann möchtest du heute mit mir lesen?"
+ },
+ {
+  "frage": "Vor der Pause brauchen drei Kinder gleichzeitig je eine Lupe. Nach der Pause brauchen zwei andere Kinder je eine. Die Lupen werden weitergegeben. Wie viele Lupen braucht es mindestens?",
+  "antworten": [
+   "Zwei",
+   "Drei",
+   "Fünf"
+  ],
+  "wahl": "Drei"
+ },
+ {
+  "frage": "Für 24 Kreiden gibt es schon zwei Schachteln mit Platz für je 6 Kreiden. Der Rest kommt in Tüten zu je 3 Kreiden. Wie viele Tüten braucht es, wenn die Schachteln voll sind?",
+  "antworten": [
+   "8 Tüten",
+   "6 Tüten",
+   "4 Tüten"
+  ],
+  "wahl": "4 Tüten"
+ },
+ {
+  "frage": "Auf dem Parkplan heisst Blatt «Schatten» und Tropfen «Brunnen». Beim Tor stehen beide Zeichen, beim Teich nur das Blatt, am Turm nur der Tropfen. Wo zeigt der Plan Schatten und einen Brunnen zusammen?",
+  "antworten": [
+   "Beim Tor",
+   "Beim Teich",
+   "Am Turm"
+  ],
+  "wahl": "Beim Tor"
+ },
+ {
+  "frage": "Drei Teams teilen sich einen Stand von 14 bis 15 Uhr. Der Aufbau beginnt um 14 Uhr und dauert 12 Minuten. Beim Wechsel geht keine Zeit verloren. Wie lange kann jedes Team bei gleicher Verteilung am Stand sein?",
+  "antworten": [
+   "12 Minuten",
+   "16 Minuten",
+   "20 Minuten"
+  ],
+  "wahl": "16 Minuten"
+ },
+ {
+  "frage": "Ein Team zählt am Bach von 9 bis 11 Uhr Brückenüberquerungen, ein anderes im Park von 10 bis 12 Uhr. Für jede Stunde gibt es einen eigenen Eintrag. Welches Zeitfenster kannst du an beiden Orten vergleichen?",
+  "antworten": [
+   "9 bis 10 Uhr",
+   "11 bis 12 Uhr",
+   "10 bis 11 Uhr"
+  ],
+  "wahl": "10 bis 11 Uhr"
+ },
+ {
+  "frage": "Für eine Girlande braucht die Klasse 18 Fähnchen. Sie findet 16 alte, davon drei mit einem kleinen Riss. Alle drei lassen sich flicken. Welcher Plan nutzt alle alten Fähnchen und ergibt genau 18 ganze?",
+  "antworten": [
+   "Zwei flicken und drei ergänzen",
+   "Drei flicken und zwei ergänzen",
+   "Drei flicken und fünf ergänzen"
+  ],
+  "wahl": "Drei flicken und zwei ergänzen"
+ },
+ {
+  "frage": "Beim Klassenlager mietet Gruppe A für 9 Kinder Material für 63 Franken. Gruppe B zahlt für 12 Kinder 72 Franken und zusätzlich 24 Franken für Lieferung. Bei A ist die Lieferung dabei. Wie viel kostet es je Kind bei gleicher Teilung?",
+  "antworten": [
+   "A 7 Franken, B 6 Franken",
+   "A 8 Franken, B 7 Franken",
+   "A 7 Franken, B 8 Franken"
+  ],
+  "wahl": "A 7 Franken, B 8 Franken"
+ },
+ {
+  "frage": "Vier Kinder schreiben je ein Gedicht. Alle erlauben Vorlesen im Zimmer. Zwei erlauben eine Aufnahme und nur eines davon auch das Abspielen am Fest. Für wie viele Gedichte gibt es Zusagen für Aufnahme und Abspielen am Fest?",
+  "antworten": [
+   "Zwei",
+   "Vier",
+   "Eines"
+  ],
+  "wahl": "Eines"
+ },
+ {
+  "frage": "Für den Schulgarten wünschen 15 Kinder Kräuter, 10 Kinder Beeren. Von 12 gleich grossen Beeten sind zwei für Blumen reserviert. Wie verteilt ihr die übrigen Beete im Verhältnis der Wünsche?",
+  "antworten": [
+   "6 für Kräuter und 4 für Beeren",
+   "5 für Kräuter und 5 für Beeren",
+   "7 für Kräuter und 5 für Beeren"
+  ],
+  "wahl": "6 für Kräuter und 4 für Beeren"
+ },
+ {
+  "frage": "Eine Schule bestellt gleich viele Hefte wie zuvor. Bei der Herstellung fallen 5 kg weniger Papierabfall an, beim Verpacken 8 kg mehr und in der Schule 3 kg weniger. Wie ändert sich die Gesamtmenge an Papierabfall dieser drei Orte?",
+  "antworten": [
+   "Sie steigt um 3 kg.",
+   "Sie bleibt gleich.",
+   "Sie sinkt um 8 kg."
+  ],
+  "wahl": "Sie bleibt gleich."
+ },
+ {
+  "frage": "Stern heisst Ton. Leer heisst still. Du siehst «leer, Stern, Stern». Was spielt die Flöte?",
+  "antworten": [
+   "Still, still, Ton",
+   "Still, Ton, Ton",
+   "Ton, still, Ton"
+  ],
+  "wahl": "Still, Ton, Ton"
+ },
+ {
+  "frage": "Die Tonspur geht hinauf und wieder hinab. Wo ist der höchste der drei Töne?",
+  "antworten": [
+   "In der Mitte",
+   "Am Ende",
+   "Am Anfang"
+  ],
+  "wahl": "In der Mitte"
+ },
+ {
+  "frage": "Grosse Punkte heissen laut, kleine leise. Du hörst vier Schläge. Nur die beiden in der Mitte sind laut. Wie malst du sie alle?",
+  "antworten": [
+   "Gross, klein, klein, gross",
+   "Klein, gross, klein, klein",
+   "Klein, gross, gross, klein"
+  ],
+  "wahl": "Klein, gross, gross, klein"
+ },
+ {
+  "frage": "Die Hupe macht «lang, kurz, lang». Ihr Echo klingt «lang, kurz, kurz». Welcher Ton im Echo muss sich ändern, damit es genau passt?",
+  "antworten": [
+   "Der dritte",
+   "Der zweite",
+   "Der erste"
+  ],
+  "wahl": "Der dritte"
+ },
+ {
+  "frage": "Die Liedkarte zeigt A B B A. A ist ein Pfeifen, B ein Summen. Zwei gleiche Buchstaben bedeuten denselben Teil. Was hörst du zwischen den beiden Pfeifteilen?",
+  "antworten": [
+   "Zweimal denselben Summteil",
+   "Einen Pfeifteil und einen Summteil",
+   "Zwei verschiedene Summteile"
+  ],
+  "wahl": "Zweimal denselben Summteil"
+ },
+ {
+  "frage": "Ein Donner im Hörspiel wird von leise bis laut in drei Stufen immer stärker. Im Plan steht «leise, laut, laut». Was änderst du, damit jede Stufe stärker ist als die davor?",
+  "antworten": [
+   "Am Anfang mittel statt leise",
+   "In der Mitte mittel statt laut",
+   "Am Schluss mittel statt laut"
+  ],
+  "wahl": "In der Mitte mittel statt laut"
+ },
+ {
+  "frage": "Im Kanon setzt das erste Team auf Schlag 3 ein, das zweite auf Schlag 9. Wie viele ganze Schläge wartet das zweite Team ab dem Einsatz des ersten?",
+  "antworten": [
+   "6",
+   "7",
+   "8"
+  ],
+  "wahl": "6"
+ },
+ {
+  "frage": "Die Höhe eines Sterns zeigt die Tonhöhe, seine Grösse die Lautstärke. Die Sterne steigen an und werden kleiner. Welche Regieanweisung passt zum Klang eines Zauberspruchs?",
+  "antworten": [
+   "Tiefer und leiser werden",
+   "Höher und leiser werden",
+   "Höher und lauter werden"
+  ],
+  "wahl": "Höher und leiser werden"
+ },
+ {
+  "frage": "Ein Takt umfasst drei Schläge. Ein Viertel dauert einen Schlag, ein Achtel einen halben. Nach einem Viertel und einem Achtel ist der Rest für die Trommel frei. Wie viele Achtel kann sie noch spielen?",
+  "antworten": [
+   "Vier",
+   "Zwei",
+   "Drei"
+  ],
+  "wahl": "Drei"
+ },
+ {
+  "frage": "Bei einer Probe bleibt der Puls immer gleich schnell. Die Streicher spielen ein Crescendo. Die Aufnahme endet laut. Welche Spur passt zum ganzen Crescendo?",
+  "antworten": [
+   "Leise, mittel, laut",
+   "Laut, laut, laut",
+   "Laut, mittel, laut"
+  ],
+  "wahl": "Leise, mittel, laut"
+ },
+ {
+  "frage": "Im selben Abschnitt spielen zwei Geigen dieselbe Melodie. Eine Oboe und eine Flöte spielen gemeinsam eine andere. Beide Paare beginnen gleichzeitig. Die Oboe wird stumm geschaltet. Wie viele verschiedene Melodien bleiben hörbar?",
+  "antworten": [
+   "Eine",
+   "Drei",
+   "Zwei"
+  ],
+  "wahl": "Zwei"
+ },
+ {
+  "frage": "In der Schnittliste liegt zwischen dem Beginn von Schlag 2 und dem Beginn von Schlag 8 eine Lücke von 3 Sekunden. Welches gleichmässige Tempo passt dazu?",
+  "antworten": [
+   "120 Schläge pro Minute",
+   "60 Schläge pro Minute",
+   "140 Schläge pro Minute"
+  ],
+  "wahl": "120 Schläge pro Minute"
+ },
+ {
+  "frage": "Die Schnur am Drachen hat im Bild drei spitze Knicke. Welche Linie passt?",
+  "antworten": [
+   "Ein Zickzack mit drei Knicken",
+   "Ein gerader Strich",
+   "Ein runder Bogen"
+  ],
+  "wahl": "Ein Zickzack mit drei Knicken"
+ },
+ {
+  "frage": "Du stempelst ein Dach mit genau drei geraden Seiten. Welche Form passt?",
+  "antworten": [
+   "Quadrat",
+   "Kreis",
+   "Dreieck"
+  ],
+  "wahl": "Dreieck"
+ },
+ {
+  "frage": "Von links siehst du Pilz, Baum, Haus auf einem Streifen. Ein Fenster zeigt nur den Baum. Du ziehst den Streifen ein Bild nach links. Was zeigt das feste Fenster jetzt?",
+  "antworten": [
+   "Den Baum",
+   "Das Haus",
+   "Den Pilz"
+  ],
+  "wahl": "Das Haus"
+ },
+ {
+  "frage": "Du möchtest ein rotes Quadrat mit weisser Mitte auf weisses Papier drucken. Wo braucht der quadratische Stempel rote Farbe?",
+  "antworten": [
+   "Auf der ganzen Fläche",
+   "Nur auf dem Rand ringsum",
+   "Nur in der Mitte"
+  ],
+  "wahl": "Nur auf dem Rand ringsum"
+ },
+ {
+  "frage": "Im Papierbild soll ein Schilfhalm einen Teil der Ente verdecken. Die Ente soll vor einem Stein schwimmen. Bisher liegt unten der Stein, darauf der Halm und oben die Ente. Welche zwei Nachbarn tauschst du?",
+  "antworten": [
+   "Halm und Ente",
+   "Ich lasse die Reihenfolge so.",
+   "Stein und Halm"
+  ],
+  "wahl": "Halm und Ente"
+ },
+ {
+  "frage": "Für einen Bilderrahmen wiederholst du «Kreis, Kreuz, Punkt». Eine Stelle ist leer. Du siehst «Kreis, Kreuz, Punkt, Kreis, Lücke, Punkt». Welche Form ergänzt du?",
+  "antworten": [
+   "Kreuz",
+   "Punkt",
+   "Kreis"
+  ],
+  "wahl": "Kreuz"
+ },
+ {
+  "frage": "In einer Bilderfolge schiebt sich ein Vorhang vor einen Tisch. Im ersten Bild sieht man den ganzen Tisch, im dritten ist er ganz verdeckt. Was passt dazwischen, wenn er langsam von links verschwindet?",
+  "antworten": [
+   "Die linke Tischhälfte verdeckt den Vorhang.",
+   "Der Vorhang verdeckt die linke Tischhälfte.",
+   "Der Vorhang verdeckt nur die rechte Tischhälfte."
+  ],
+  "wahl": "Der Vorhang verdeckt die linke Tischhälfte."
+ },
+ {
+  "frage": "Das Logo einer Bücherei ist weiss und liegt halb auf schwarzem, halb auf weissem Papier. Ein Teil verschwindet. Welche einfarbige Fläche direkt hinter dem ganzen Logo macht den Helligkeitsunterschied am grössten?",
+  "antworten": [
+   "Hellgrau",
+   "Schwarz",
+   "Weiss"
+  ],
+  "wahl": "Schwarz"
+ },
+ {
+  "frage": "Drei gleich hohe Pfosten stehen hintereinander auf dem Weg. Auf dem Bild ist der vorderste 8 cm hoch, der hinterste 2 cm. Welches Mass für den mittleren passt zur Wirkung «je weiter weg, desto kleiner»?",
+  "antworten": [
+   "5 cm",
+   "2 cm",
+   "9 cm"
+  ],
+  "wahl": "5 cm"
+ },
+ {
+  "frage": "Ein Bild soll einen gelben Mond auf grünem Grund zeigen. Die Druckplatte trägt nur um den ausgesparten Mond herum grüne Farbe. Auf welchem einfarbigen Papier klappt das mit einem Abdruck?",
+  "antworten": [
+   "Auf gelbem Papier",
+   "Auf grünem Papier",
+   "Auf weissem Papier"
+  ],
+  "wahl": "Auf gelbem Papier"
+ },
+ {
+  "frage": "Im Trickfilm rollt ein Ball nach links. Die Zahlen auf dem Boden steigen nach rechts. Im ersten Bild liegt er bei 15, im vierten bei 3. Welche Marken passen zu den beiden Bildern dazwischen bei gleich grossen Schritten?",
+  "antworten": [
+   "9 und 6",
+   "12 und 6",
+   "11 und 7"
+  ],
+  "wahl": "11 und 7"
+ },
+ {
+  "frage": "Beim Schulhausplan soll ein Pfeil den Eingang schneller auffindbar machen. Zwei gleich grosse Gruppen suchen auf sonst gleichen Plänen. Ohne Pfeil brauchen sie im Mittel 8 Sekunden, mit Pfeil 5. Welche Aussage ist belegt?",
+  "antworten": [
+   "Jedes Kind war mit Pfeil genau 3 Sekunden schneller.",
+   "Ohne Pfeil war die Gruppe im Mittel 3 Sekunden schneller.",
+   "Mit Pfeil lag die mittlere Suchzeit in diesem Vergleich 3 Sekunden tiefer."
+  ],
+  "wahl": "Mit Pfeil lag die mittlere Suchzeit in diesem Vergleich 3 Sekunden tiefer."
+ },
+ {
+  "frage": "Auf einem Foto sieht eine winzige Modellbank wie eine echte Bank aus. Womit zeigst du ihre Grösse im gleichen Foto möglichst verlässlich?",
+  "antworten": [
+   "Ein Lineal mit gut lesbaren Zentimetern direkt neben der Bank auf gleicher Höhe",
+   "Ein enger Ausschnitt nur um die Bank ohne Vergleichsgegenstand",
+   "Ein Lineal ganz nah vor der Kamera, die Bank weit hinten"
+  ],
+  "wahl": "Ein Lineal mit gut lesbaren Zentimetern direkt neben der Bank auf gleicher Höhe"
+ },
+ {
+  "frage": "Das Mondzelt ist im Plan drei Kästchen breit. Das Sonnenzelt ist ein Kästchen breit. Welches Zelt ist schmaler?",
+  "antworten": [
+   "Beide gleich schmal",
+   "Das mit der Sonne",
+   "Das mit dem Mond"
+  ],
+  "wahl": "Das mit der Sonne"
+ },
+ {
+  "frage": "Der Deckel ist zu klein. Am Rand ist noch Platz. Welcher Deckel macht den Becher ganz zu?",
+  "antworten": [
+   "Ein passender Ring mit einem Loch in der Mitte",
+   "Ein grösserer, der genau passt und kein Loch hat",
+   "Ein noch kleinerer Deckel"
+  ],
+  "wahl": "Ein grösserer, der genau passt und kein Loch hat"
+ },
+ {
+  "frage": "Eine Tasche bekommt Klett. Die kleinen Haken sind schon an der Klappe. Wo kommt das weiche Stück hin, damit die Klappe hält?",
+  "antworten": [
+   "Genau unter die Haken bei geschlossener Klappe",
+   "Aussen auf die Klappe, weg von den Haken",
+   "Neben die Haken, ohne sie zu berühren"
+  ],
+  "wahl": "Genau unter die Haken bei geschlossener Klappe"
+ },
+ {
+  "frage": "Im Bild soll Regen vom Dach links in die Rinne laufen. Jetzt ist das Dach flach. Welchen Rand zeichnest du höher, damit es zur Rinne abfällt?",
+  "antworten": [
+   "Den linken Rand",
+   "Den rechten Rand",
+   "Beide gleich viel höher"
+  ],
+  "wahl": "Den rechten Rand"
+ },
+ {
+  "frage": "Das Band beginnt mit «blau, gelb, gelb» und wiederholt dieses Stück. Ein Faden fehlt. Du siehst «blau, gelb, Lücke, blau, gelb, gelb». Was gehört in die Lücke?",
+  "antworten": [
+   "Ein gelber Faden",
+   "Zwei gelbe Fäden",
+   "Ein blauer Faden"
+  ],
+  "wahl": "Ein gelber Faden"
+ },
+ {
+  "frage": "Von einer Webreihe siehst du «oben, Lücke, oben, unten». Darunter verläuft die Gegenreihe «unten, oben, unten, oben». An jedem Platz ist sie umgekehrt. Wie liegt der Faden in der Lücke?",
+  "antworten": [
+   "Über und unter demselben Faden zugleich",
+   "Unten",
+   "Oben"
+  ],
+  "wahl": "Unten"
+ },
+ {
+  "frage": "Auf dem Lineal beginnt ein Stoffstreifen bei 4 cm und endet bei 25 cm. Fertig soll er 17 cm lang sein. Beide Enden werden gleich weit umgelegt. Wie viel ist es an jedem Ende?",
+  "antworten": [
+   "4 cm",
+   "8 cm",
+   "2 cm"
+  ],
+  "wahl": "2 cm"
+ },
+ {
+  "frage": "Die freien Enden einer Lücke liegen auf der Zeichnung an den Marken 4 und 18. Eine Stütze soll die Lücke in zwei gleiche Teile teilen. An welche Marke gehört ihre Mitte?",
+  "antworten": [
+   "9",
+   "7",
+   "11"
+  ],
+  "wahl": "11"
+ },
+ {
+  "frage": "Im Plan ist zwischen Radmitte und Wand 5 cm Platz. Das runde Rad soll bei fester Mitte mindestens 1 cm Abstand zur Wand haben. Wie gross darf der Abstand von der Mitte zum Rand höchstens sein?",
+  "antworten": [
+   "5 cm",
+   "4 cm",
+   "6 cm"
+  ],
+  "wahl": "4 cm"
+ },
+ {
+  "frage": "Ein Schnittteil ist mit Zugaben 23 cm breit. Links sind 2 cm Zugabe, rechts 1 cm. Wie breit ist der Stoff zwischen den beiden Nahtlinien?",
+  "antworten": [
+   "20 cm",
+   "26 cm",
+   "21 cm"
+  ],
+  "wahl": "20 cm"
+ },
+ {
+  "frage": "Zwei Stoffstücke haben dieselbe Grösse und Form. Welcher Plan zeigt am besten, welcher Stoff schneller trocknet?",
+  "antworten": [
+   "Gleich viel Wasser, gleicher Ort, Zeit bis zum Trocknen messen",
+   "Gleich viel Wasser, eine Probe im Wind und eine geschützt",
+   "Gleicher Ort, eine Probe mit doppelt so viel Wasser"
+  ],
+  "wahl": "Gleich viel Wasser, gleicher Ort, Zeit bis zum Trocknen messen"
+ },
+ {
+  "frage": "Ein rechteckiger Stoffrest ist 18 cm breit und 10 cm hoch. Alle Teile sind 6 cm breit und 5 cm hoch. Eine ganze Spalte von 6 cm Breite bleibt als Reserve frei. Wie viele Teile passen ohne Lücken auf den Rest daneben?",
+  "antworten": [
+   "Vier",
+   "Zwei",
+   "Sechs"
+  ],
+  "wahl": "Vier"
+ },
+ {
+  "frage": "Ein Modellboot bekommt ein breiteres Unterteil. Im Plan sind zwei gleich lange Tests vermerkt. Vorher kippte das Modell dreimal, danach einmal. Welcher Eintrag beschreibt nur das Beobachtete?",
+  "antworten": [
+   "In der zweiten Probe kippte das Modell zweimal weniger.",
+   "Das Boot kippt in Zukunft nie mehr.",
+   "Nur das breitere Unterteil kann die Änderung erklären."
+  ],
+  "wahl": "In der zweiten Probe kippte das Modell zweimal weniger."
+ },
+ {
+  "frage": "Für eine Stoffhülle sind mindestens vier von fünf bestandenen Prüfungen nötig. Dann zählt der kleinste Materialeinsatz. Modell L besteht fünf mit 90 cm², M vier mit 75 cm² und N drei mit 60 cm². Welches Modell wählst du?",
+  "antworten": [
+   "M",
+   "L",
+   "N"
+  ],
+  "wahl": "M"
+ },
+ {
+  "frage": "Auf einer Skizze greifen drei Aussenzahnräder nacheinander ineinander. Von vorn dreht sich das letzte gegen den Uhrzeigersinn. Wie drehen sich aus gleicher Sicht das erste und das mittlere Rad?",
+  "antworten": [
+   "Das erste im, das mittlere gegen den Uhrzeigersinn",
+   "Beide gegen den Uhrzeigersinn",
+   "Das erste gegen, das mittlere im Uhrzeigersinn"
+  ],
+  "wahl": "Das erste gegen, das mittlere im Uhrzeigersinn"
+ },
+ {
+  "frage": "Im Plan gehen zwei Wege um den See. Nur oben ist ein Tor zu. Wo ist der Weg frei?",
+  "antworten": [
+   "Oben herum",
+   "Mitten durch den See",
+   "Unten herum"
+  ],
+  "wahl": "Unten herum"
+ },
+ {
+  "frage": "Ein Punkt pro Marke ganz im Feld. Im Plan liegen zwei ganz drin und eine halb. Wie viele Punkte gibt es?",
+  "antworten": [
+   "Zwei",
+   "Einen",
+   "Drei"
+  ],
+  "wahl": "Zwei"
+ },
+ {
+  "frage": "Zwei Karten zeigen «Drehen, winken». Nur der Schluss soll neu sein. Was passt?",
+  "antworten": [
+   "Nicken, winken",
+   "Winken, drehen",
+   "Drehen, nicken"
+  ],
+  "wahl": "Drehen, nicken"
+ },
+ {
+  "frage": "Auf dem Spielplan zeigt zuerst der Fuchs vor. Der Hase macht nach. Bei jeder Glocke tauschen sie die Rollen. Wer zeigt nach zwei Glocken vor?",
+  "antworten": [
+   "Der Fuchs",
+   "Der Hase",
+   "Beide zusammen"
+  ],
+  "wahl": "Der Fuchs"
+ },
+ {
+  "frage": "Auf dem Plan steht für den Hinweg «Pause, Schritt, Schritt, Pause, Schritt». Für den Rückweg liest du von hinten. Was steht auf den ersten drei Karten des Rückwegs?",
+  "antworten": [
+   "Schritt, Pause, Schritt",
+   "Pause, Schritt, Schritt",
+   "Schritt, Schritt, Pause"
+  ],
+  "wahl": "Schritt, Pause, Schritt"
+ },
+ {
+  "frage": "Die Staffelkarte verlangt eine Übergabe beim gelben Stern direkt am Tor. Plan A zeigt dort ein gelbes Dreieck und am Baum einen gelben Stern. Plan B zeigt einen gelben Stern am Tor. Wo passt die Übergabe?",
+  "antworten": [
+   "Nur auf Plan B",
+   "Nur auf Plan A",
+   "Auf beiden Plänen"
+  ],
+  "wahl": "Nur auf Plan B"
+ },
+ {
+  "frage": "Auf dem Spielplan muss die Figur vom Start zum Mond und zurück. Links zeigt ein Pfeil nur zum Mond. Rechts zeigt ein Pfeil nur zurück. Welcher Weg hält beide Pfeile ein?",
+  "antworten": [
+   "Links hin, rechts zurück",
+   "Rechts hin, links zurück",
+   "Links hin und links zurück"
+  ],
+  "wahl": "Links hin, rechts zurück"
+ },
+ {
+  "frage": "Auf der ersten Tafel ist die Linie vom Ball zu X frei, die zu Y durch eine Figur gesperrt. Auf der zweiten Tafel steht diese Figur mitten auf der Linie zu X und die zu Y ist frei. Was hat sich beim direkten Pass geändert?",
+  "antworten": [
+   "X ist jetzt frei anspielbar, Y nicht mehr.",
+   "Y ist jetzt frei anspielbar, X nicht mehr.",
+   "Beide Linien sind jetzt frei."
+  ],
+  "wahl": "Y ist jetzt frei anspielbar, X nicht mehr."
+ },
+ {
+  "frage": "In einer Tanzskizze öffnet die erste Figur auf den Schlägen 2, 3 und 4 die Arme. Die zweite öffnet sie nur auf 3 und 4. Was stimmt für beide Bewegungen?",
+  "antworten": [
+   "Sie enden gleichzeitig.",
+   "Sie beginnen gleichzeitig.",
+   "Sie dauern gleich lang."
+  ],
+  "wahl": "Sie enden gleichzeitig."
+ },
+ {
+  "frage": "Eine Zeitkarte zeigt bei vier aufeinanderfolgenden Marken 5, 16, 27 und 40 Sekunden. Die Abstände auf dem Plan sind gleich weit. Welche Abschnitte dauerten gleich lang?",
+  "antworten": [
+   "Alle drei",
+   "Der erste und der zweite",
+   "Der zweite und der dritte"
+  ],
+  "wahl": "Der erste und der zweite"
+ },
+ {
+  "frage": "Auf dem Spielfeld sind drei Ziele markiert. Nur die Wege zu Rot und Gelb sind frei. Eine Mitspielerin steht bei Rot und eine bei Blau. Welcher einzelne Zug schafft zwei verschiedene frei anspielbare Ziele?",
+  "antworten": [
+   "Von Blau nach Rot",
+   "Von Rot nach Gelb",
+   "Von Blau nach Gelb"
+  ],
+  "wahl": "Von Blau nach Gelb"
+ },
+ {
+  "frage": "Auf der Karte des Orientierungsspiels zeigt der Nordpfeil zum unteren Blattrand. Die nächste Marke liegt genau westlich vom Start. Zu welchem Rand führt die Linie vom Start zur Marke?",
+  "antworten": [
+   "Zum linken Rand",
+   "Zum oberen Rand",
+   "Zum rechten Rand"
+  ],
+  "wahl": "Zum rechten Rand"
+ },
+ {
+  "frage": "Im Bewegungsplan beginnt das erste Dreiermuster auf Schlag 2. Immer der zweite Schlag eines Musters ist betont. Auf welchen Schlägen liegen die ersten drei Akzente?",
+  "antworten": [
+   "3, 6 und 9",
+   "3, 5 und 7",
+   "2, 5 und 8"
+  ],
+  "wahl": "3, 6 und 9"
+ },
+ {
+  "frage": "Für 18 Spielfiguren sind drei gleich grosse Gruppen geplant. Jede Gruppe besteht aus Paaren. Jedes Paar braucht eine eigene Ballkarte. Sieben Karten liegen bereit. Wie viele fehlen für alle Paare zusammen?",
+  "antworten": [
+   "Neun",
+   "Drei",
+   "Zwei"
+  ],
+  "wahl": "Zwei"
+ },
+ {
+  "frage": "Auf dem Spielblatt zählen Fänge innen zwei Punkte, alle anderen einen. Rot hat zwei Linienfänge, Blau einen Innenfang und einen Aussenfang. Die Linie zählt neu als innen statt als aussen. Wie verändert sich die Führung?",
+  "antworten": [
+   "Sie wechselt von Blau zu Rot.",
+   "Blau bleibt vorne.",
+   "Beide sind nun gleichauf."
+  ],
+  "wahl": "Sie wechselt von Blau zu Rot."
+ },
+ {
+  "frage": "Im Ablaufplan beginnt das zweite Standbild auf Schlag 12. Die Figur braucht direkt davor vier ganze Schläge, um die Hände von den Hüften zu den Schultern zu führen. Wann beginnt der Übergang?",
+  "antworten": [
+   "Auf Schlag 9",
+   "Auf Schlag 8",
+   "Auf Schlag 7"
+  ],
+  "wahl": "Auf Schlag 8"
+ }
+]

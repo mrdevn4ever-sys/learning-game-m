@@ -96,6 +96,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var rundenZahl = 0
     private var matheSeeds = [Int: UInt64]()
     private(set) var schritte = [Schritt]()
+    private(set) var modulspuren = [Modulspur]()
 
     public init() {}
 
@@ -324,6 +325,22 @@ public struct Lernreise: Equatable, Sendable {
                 }
             }
             runde = aktuell
+        }
+        if let runde, runde.istModultest {
+            if let vor {
+                if aktion == .prüfen {
+                    modulspuren.append(Modulspur(id: vor, kanton: kanton, art: .bestätigt(verlauf.count - 1), zeit: zeit))
+                } else if aktion == .modulAuslassenV1 {
+                    modulspuren.append(Modulspur(id: vor, kanton: kanton, art: .übersprungen, zeit: zeit))
+                }
+            }
+            switch aktion {
+            case .modultestV1, .modulAuslassenV1, .weiter:
+                if let karte = runde.karte {
+                    modulspuren.append(Modulspur(id: karte.id, kanton: kanton, art: .gezeigt, zeit: zeit))
+                }
+            default: break
+            }
         }
         jahresmappe.gerätezeit(zeit)
         zieljournal.gerätezeit(zeit)

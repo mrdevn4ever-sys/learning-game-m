@@ -2,6 +2,46 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl() {
+        let app = start()
+        func öffnen() {
+            tippe("pruefheft-oeffnen", app)
+            tippe("pruefheft-mathematik", app)
+        }
+        func neuLaden() {
+            XCTAssertTrue(element("lernreise-ende", app).waitForNonExistence(timeout: 8))
+            app.terminate()
+            app.launch()
+            tippe("station-lernreise", app)
+            öffnen()
+        }
+        öffnen()
+        for wort in ["Dosen", "Eier"] {
+            XCTAssertTrue(finde("modul-wechsel", app).label.contains("noch nicht"))
+            tippe("pruefheft-start-mathematik", app)
+            XCTAssertTrue(finde("lernreise-frage", app).label.contains(wort))
+            tippe("modul-auslassen", app)
+            tippe("modul-auslassen", app)
+            XCTAssertTrue(finde("modul-anzahl", app).label.contains("Bestätigte Antworten · 0"))
+            tippe("lernreise-ende", app)
+            neuLaden()
+        }
+        tippe("pruefheft-start-mathematik", app)
+        XCTAssertTrue(finde("lernreise-frage", app).label.contains("Becher"))
+        XCTAssertFalse(element("modul-pruefschritt", app).exists)
+        // Dritte Ziehung im neuen Profil. Der erste Knopf zeigt zwei Halme.
+        XCTAssertEqual(finde("lernreise-wahl-0", app).label, "2")
+        tippe("lernreise-wahl-0", app)
+        tippe("lernreise-pruefen", app)
+        XCTAssertTrue(finde("modul-pruefschritt", app).label.contains("siebte"))
+        tippe("lernreise-weiter", app)
+        XCTAssertTrue(element("modul-pruefschritt", app).waitForNonExistence(timeout: 8))
+        tippe("modul-auslassen", app)
+        tippe("lernreise-ende", app)
+        neuLaden()
+        XCTAssertTrue(finde("modul-wechsel", app).label.contains("Wiederholung"))
+    }
+
     @MainActor func testJahresauftragMitTeilschrittUndNeustartVorBestaetigung() {
         let app = start()
         let id = "mathematik-1-praxis-v1"

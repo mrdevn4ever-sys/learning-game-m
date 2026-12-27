@@ -1,6 +1,6 @@
 import Foundation
 
-/// Zwei Aufgaben zu jedem Abschnitt. Die Anschlussfrage ist offen. Sie wird
+/// Grundpaar und Anwendungsfrage je Abschnitt. Die Anschlussfrage ist offen. Sie wird
 /// getrennt von der vorherigen Wahl bearbeitet und erhält keine automatische Note.
 public struct Modulfrage: Equatable, Sendable, Identifiable {
     public var id: String { karte.id }
@@ -13,7 +13,8 @@ public struct Modulfrage: Equatable, Sendable, Identifiable {
     public let lektion: Lernlektion
 
     public static func finden(_ id: String) -> Self? {
-        id.hasPrefix("modul-v1-") ? bestand[id] : nil
+        if id.hasPrefix("modul-v1-C-") { return anwendungen[id] }
+        return id.hasPrefix("modul-v1-") ? bestand[id] : nil
     }
 
     public static func paar(_ abschnitt: String) -> [Self] {

@@ -7,7 +7,12 @@ public extension Modulfrage {
         public let beispiel: String
     }
 
-    var hilfe: Hilfe? { Self.hilfen[id] }
+    var hilfe: Hilfe? {
+        if variante == "C", let t = Modultransfer.alle[abschnitt] {
+            return Hilfe(seite: lektion, beispiel: t.beispiel)
+        }
+        return Self.hilfen[id]
+    }
 
     private static let hilfen: [String: Hilfe] = {
         var seiten = [String: [Lernlektion]]()

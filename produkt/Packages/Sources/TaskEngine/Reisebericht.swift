@@ -16,7 +16,7 @@ public extension Lernreise {
         let format = ISO8601DateFormatter()
         for a in verlauf {
             let k = a.karte
-            let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(a.zeit)))
+            let zeit = a.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(a.zeit)))
             zeilen.append("")
             zeilen.append("\(zeit) · \(a.kanton.rawValue) · \(k.stufe). Klasse · \(k.fach.titel) · \(k.id)")
             if let frage = Modulfrage.finden(k.id) {
@@ -27,6 +27,9 @@ public extension Lernreise {
             zeilen.append("Gewählt wurde «" + k.antworten[a.wahl] + "».")
             zeilen.append(a.passt ? "Die Wahl passt." : "Hier passt «" + k.antworten[k.richtig] + "».")
             zeilen.append(k.grund)
+            if let schritt = Modulfrage.finden(k.id)?.prüfschritt(für: a) {
+                zeilen.append("Zum Nachprüfen · " + schritt)
+            }
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
         }

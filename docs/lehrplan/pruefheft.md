@@ -2,7 +2,7 @@
 
 [Produktstand 252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) · [Lauf auf dem Apple-Runner](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) · [Abnahmebedingungen](abnahme.md)
 
-Die Jahresbilanz enthält seit der [Ergänzung um 64 praktische Jahresaufträge](jahresaufgaben.md) auch eigene Aufgaben mit jeweils einer separaten Kontrollfrage, einer freiwilligen Selbstauskunft und einer veränderten Folgeaufgabe. Die bisherigen vier Zugänge bleiben erhalten.
+Im [aktuellen Modultest](modultransfer.md) gibt es je Abschnitt drei Fragen und eine zeitabhängige Auswahl. Die Jahresbilanz enthält seit der [Ergänzung um 64 praktische Jahresaufträge](jahresaufgaben.md) auch eigene Aufgaben mit jeweils einer separaten Kontrollfrage, einer freiwilligen Selbstauskunft und einer veränderten Folgeaufgabe. Die bisherigen vier Zugänge bleiben erhalten.
 
 ## Eine Frage vom ersten Versuch bis zur Wiederholung
 
@@ -21,33 +21,35 @@ In der Lernreise den Kanton und die Klasse wählen. **Lernchecks und Jahresbilan
 2. **Sechste Klasse, Mathematik.** Die freiwillige Medianfrage überspringen. Auch nach einem Tipp oder einer angefangenen Auswahl gibt es dafür keine Antwort im Bericht. Die nächste Karte startet ohne übernommenen Tipp. Eine bereits bestätigte Wahl lässt sich durch Überspringen nicht entfernen.
 3. **Wechsel LU → BE, dritte Klasse.** Zuerst Deutsch und Englisch in Luzern üben. In Bern bleibt eine frühere Wahl im gleichen Deutschabschnitt separat mit Datum sichtbar. Der nächste Versuch greift dort zuerst zur anderen Variante. Englisch wird nicht auf Französisch angerechnet. Der Bericht erhält die ursprünglichen Fach- und Kantonsangaben.
 4. **Unklare Antwort.** Eine unpassende Modulwahl bestätigen. Die eigene Erklärung zu Tippfehler, Auftrag oder Hilfebedarf bleibt im aktuellen Blatt. Der kleine Anschlussauftrag kann ohne Auswahl bearbeitet werden. Die erste Wahl wird dadurch weder widerrufen noch in eine freie Lösung umgedeutet.
-5. **Zeitvergleich.** Eine passende Wahl mit Kartentipp erzeugt einen neuen Versuch. Unpassende und unterstützte Wahlen haben Vorrang. Darauf folgen nach mindestens 86’400 Sekunden erneut angebotene Abschnitte, solche ohne Abgabe und übrige Wiederholungen. Eine zurückgestellte Uhr kann einen verlässlichen Vergleich verhindern. Zwei verschiedene Aufgaben je Abschnitt begrenzen die Aussage zu Neuheit.
+5. **Zeitvergleich.** Unpassende und unterstützte Wahlen sowie übersprungene Aufgaben erhalten Vorrang. Nach einer passenden Wahl ohne Kartentipp folgt eine Pause von einem Tag. Neue passende Aufgaben nach Ablauf können die Frist auf drei und sieben Tage verlängern. Eine früh geöffnete Frage verschiebt bei einer passenden Wahl ohne Kartentipp den bisherigen Termin nicht. Eine zurückgestellte Uhr kann einen verlässlichen Vergleich verhindern.
 6. **Freitext.** In Deutsch, Englisch oder Französisch eine Zusatzlektion öffnen. Bei «Selbst probieren» die eigenen Wörter eingeben. Für die Aussage zur Tanzfähigkeit des Roboters werden Verneinung und Satzart getrennt betrachtet. «I can dance?» soll einen Hinweis zur Frageform auslösen. Bei unbekanntem Wortlaut bleibt die Lösung zur eigenen Prüfung offen. Die deutsche Vorleseanweisung verwendet einen festen Text ohne die Eingabe.
 
 ## Zählweise
 
-Die 390 Lernseiten und 276 festen Spielkarten sind im [Katalog](abgleich.md) aufgeschlüsselt. Die 147 Abschnitte enthalten jeweils zwei zusätzliche Modulfragen. Die 294 zugehörigen Beispiele und die 294 offenen Anschlussaufträge sind Bestandteile dieser Fragen. Eine neu gemischte Reihenfolge ergibt keine weitere Aufgabe.
+Die 390 Lernseiten und 276 festen Spielkarten sind im [Katalog](abgleich.md) aufgeschlüsselt. Die 147 Abschnitte enthalten jeweils drei zusätzliche Modulfragen. Die 441 zugehörigen Beispiele und die 441 offenen Anschlussaufträge sind Bestandteile dieser Fragen. Eine neu gemischte Reihenfolge ergibt keine weitere Aufgabe.
 
 | Bereich | Auswahlfragen | Gelöste Beispiele | Offene Anschlussaufträge |
 |---|---:|---:|---:|
-| Mathematik | 36 | 36 | 36 |
-| Deutsch | 26 | 26 | 26 |
-| Englisch | 16 | 16 | 16 |
-| Französisch | 18 | 18 | 18 |
-| Natur, Mensch, Gesellschaft | 30 | 30 | 30 |
-| Medien und Informatik | 30 | 30 | 30 |
-| Zusammenleben und Umwelt | 26 | 26 | 26 |
-| Musik | 24 | 24 | 24 |
-| Gestalten | 26 | 26 | 26 |
-| Technik | 30 | 30 | 30 |
-| Bewegung und Sport | 32 | 32 | 32 |
-| Gesamt | 294 | 294 | 294 |
+| Mathematik | 54 | 54 | 54 |
+| Deutsch | 39 | 39 | 39 |
+| Englisch | 24 | 24 | 24 |
+| Französisch | 27 | 27 | 27 |
+| Natur, Mensch, Gesellschaft | 45 | 45 | 45 |
+| Medien und Informatik | 45 | 45 | 45 |
+| Zusammenleben und Umwelt | 39 | 39 | 39 |
+| Musik | 36 | 36 | 36 |
+| Gestalten | 39 | 39 | 39 |
+| Technik | 45 | 45 | 45 |
+| Bewegung und Sport | 48 | 48 | 48 |
+| Gesamt | 441 | 441 | 441 |
 
-Die Profile teilen einen grossen Teil des Bestands. In Luzern sind es 284 Modulfragen, im deutschsprachigen Bern 286. In 174 Fällen öffnet die zugeordnete Lernhilfe eine andere Seite als den Einstieg des Abschnitts. Die Seite gehört zum gleichen Abschnitt und kann ein verwandtes Thema behandeln. Das kleine gelöste Beispiel bezieht sich unmittelbar auf die Variante. Seine fachliche Einzelprüfung bleibt offen.
+Die Profile teilen einen grossen Teil des Bestands. In Luzern sind es 426 Modulfragen, im deutschsprachigen Bern 429. In 259 Fällen öffnet die zugeordnete Lernhilfe eine andere Seite als den Einstieg des Abschnitts. Die Seite gehört zum gleichen Abschnitt und kann ein verwandtes Thema behandeln. Das kleine gelöste Beispiel bezieht sich unmittelbar auf die Variante. Seine fachliche Einzelprüfung bleibt offen.
 
 Die 42 zusätzlichen Schreibaufträge umfassen 18 deutsche und je 12 englische und französische Fälle. Je Profil sind 36 sichtbar. Es gibt 155 hinterlegte passende Formulierungen und 53 konkrete Gegenbeispiele. Die Schreibprüfung kennt keine beliebigen Umschreibungen. Sie bewertet weder die Handschrift noch die Aussprache.
 
 ## Was geprüft wurde
+
+Für das Grundpaar A und B gilt der nachstehende Abgleich. Die [Kontrolle der dritten Fragen](modultransfer.md) ist separat dokumentiert.
 
 In einem offenen ersten Durchgang erhielten getrennte Prüfagenten nur Fragen, gemischte Optionen und Anschlussaufträge. Alle 294 Wahlen entsprachen dem Schlüssel. Nach Hinweisen zu mehrdeutigen Formulierungen wurden 20 Aufgaben bearbeitet und neu gemischt einem weiteren Agenten vorgelegt. Alle 20 Auswahlantworten stimmten wieder überein. Bei der Webaufgabe wurde im Anschluss der Bezug zum fünften Faden verdeutlicht.
 

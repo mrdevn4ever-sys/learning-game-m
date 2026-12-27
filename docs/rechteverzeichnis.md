@@ -141,3 +141,7 @@ Die [48 Textaufgaben](lehrplan/hausaufgaben.md) mit eigenen Zahlenrollen, Hinwei
 ## Praktische Jahresaufträge
 
 Die [64 Jahresaufträge](lehrplan/jahresaufgaben.md) mit Kontrollfragen, Hinweisen, Teilschritten, Beispielen, Prüfpunkten und veränderten Folgeaufträgen sind eigene Unterrichtssituationen. Die bestehenden Kapitelkennungen verknüpfen sie mit einem fachlichen Teilbezug. Sprache und Skizzen verwenden die vorhandenen Systemfunktionen. Es werden keine fremden Musikaufnahmen, Lehrmitteltexte oder Abbildungen übernommen. Die unabhängige Rechteprüfung bleibt offen.
+
+## Anwendungsfragen im Modultest am 28. Dezember 2026
+
+Die [147 dritten Varianten](../produkt/inhalte/lernreise/modultransfer-v1.json) einschliesslich Beispielen, Anschlussaufträgen, Vergleichstexten und 294 wahlbezogenen Hinweisen wurden für Chnobel synthetisch erstellt. Sie sind den bestehenden Abschnitten und Lernseiten zugeordnet. Die [technische Gegenprobe](lehrplan/modultransfer.md) verwendet dieselben eigenen Fragen mit geänderter Reihenfolge der Optionen. Keine neuen Medien, externen Aufnahmen, Buchseiten oder personenbezogenen Daten. Die unabhängige Rechteprüfung bleibt offen.
