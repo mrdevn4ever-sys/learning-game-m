@@ -10,7 +10,7 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty {
+        if verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -29,6 +29,14 @@ public extension Lernreise {
             zeilen.append(k.grund)
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+        }
+        if !sprache.einträge.isEmpty {
+            zeilen += ["", "Wortkarten und Nachrichten",
+                       "Ein Wortvergleich erfasst die Form auf der Karte. Ein Tonstart belegt kein Zuhören. Weitere Hilfen sind unbekannt."]
+            for e in sprache.einträge {
+                let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
+                zeilen += ["", zeit, e.bericht]
+            }
         }
         if !stationen.belege.isEmpty {
             zeilen += ["", "Lernstationen · Kontrollfragen",

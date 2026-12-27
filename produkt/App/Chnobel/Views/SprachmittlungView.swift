@@ -20,7 +20,10 @@ struct SprachmittlungView: View {
     @Environment(\.scenePhase) private var phase
     private enum Feld: Hashable { case start, antwort, ende }
 
-    init(_ start: Nachrichtenrunde) {
+    private let eintragen: ((Sprachjournal.Inhalt) -> Void)?
+
+    init(_ start: Nachrichtenrunde, eintragen: ((Sprachjournal.Inhalt) -> Void)? = nil) {
+        self.eintragen = eintragen
         _runde = State(initialValue: start)
     }
 
@@ -144,6 +147,9 @@ struct SprachmittlungView: View {
         Text("Deine kurze Nachricht auf Deutsch").font(.headline)
         Text("Schreibe nur die Angaben aus der Aufgabe. Lass persönliche Daten weg. Dein Text bleibt auf dieser Seite.")
             .font(.callout)
+        if eintragen != nil {
+            Text("Beim ersten Vergleich pro Nachricht merkt sich das Heft das Ergebnis, geöffnete Hilfen, Tonstart und Mitlesen.").font(.callout)
+        }
         TextField("Deine Nachricht", text: $entwurf, axis: .vertical)
             .focused($schreibt).lineLimit(2...5)
             .autocorrectionDisabled().privacySensitive()
@@ -153,7 +159,11 @@ struct SprachmittlungView: View {
         Button("Mit der Nachricht vergleichen") {
             schreibt = false
             stoppen()
-            vergleich = runde.prüfen(entwurf)?.stand ?? runde.aktuell.vergleichen(entwurf)
+            let vergleichswert = runde.prüfen(entwurf)
+            vergleich = vergleichswert?.stand ?? runde.aktuell.vergleichen(entwurf)
+            if let v = vergleichswert, !v.nachRückmeldung {
+                eintragen?(.nachricht(runde.serie.id, runde.nummer, v))
+            }
             bewegen(.antwort, scroll)
         }
         .buttonStyle(.borderedProminent).controlSize(.large)
@@ -204,6 +214,7 @@ struct SprachmittlungView: View {
                 }
             }.frame(minHeight: 44)
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("post-ende")
     }
 

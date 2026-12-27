@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand mit Deutsch entdecken am 27. Dezember 2026
+## Mit Englisch und Französisch am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 622 | 659 |
+| Deutschsprachiges Bern | 1’281 | 622 | 659 |
+
+[Englisch und Französisch entdecken](sprachen-entdecken.md) ergänzt 101 präzise Verweise für Luzern und 100 für das deutschsprachige Bern. Das sind jeweils 62 Stufen in der ersten und 62 in der zweiten Fremdsprache mit mindestens einem Bezug einschliesslich der früheren Verweise. Die [Mengenprüfung](../../produkt/Packages/Tests/TaskEngineTests/SprachstationTests.swift) vergleicht die einzelnen Codes. Die Daten zur ersten und zweiten Fremdsprache sind getrennt. Eine Umstellung der Kantonsauswahl überträgt keine Beherrschung.
+
+Die insgesamt 659 noch nicht genau zugeordneten Stufen je Profil entfallen auf Natur, Mensch, Gesellschaft (304), Bewegung und Sport (150), Musik (110), Bildnerisches Gestalten (54) sowie Textiles und Technisches Gestalten (41). Diese Zählung umfasst die ersten beiden Zyklen einschliesslich des Kindergartens. Sie zählt weder fehlende Lektionen noch erreichte Lernziele. Auch bei einem vorhandenen Eintrag bleiben Tiefe, selbständige Anwendung und längerfristige Wiederholung pro Teilhandlung zu belegen.
+
+## Zwischenstand mit Deutsch vor den Fremdsprachen
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

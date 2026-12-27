@@ -14,7 +14,7 @@ public struct Stationsjournal: Equatable, Sendable {
 
     public enum Schritt: Codable, Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
-        case lesefassung
+        case lesefassung, worthilfe
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
         case abgeben(Lernstation.Eingabe)
@@ -29,6 +29,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var auswahl = false
         public fileprivate(set) var ton = false
         public fileprivate(set) var lesefassung = false
+        public fileprivate(set) var worthilfe = false
         public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
         public var antworten: [String] {
@@ -39,6 +40,9 @@ public struct Stationsjournal: Equatable, Sendable {
             case .wahl(let index):
                 guard auswahl, antworten.indices.contains(index) else { return nil }
                 return antworten[index] == station.antworten[station.richtig]
+            case .umschreibung:
+                guard !auswahl, station.varianten?.isEmpty == false else { return nil }
+                return true
             case .wort(let index):
                 guard !station.zahlenfrage, !auswahl, station.antworten.indices.contains(index) else { return nil }
                 return index == station.richtig
@@ -58,6 +62,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public var art: String {
             switch eingabe {
             case .wahl: "Gewählte Antwort"
+            case .umschreibung: "Andere passende Formulierung"
             case .wort: "Eingegebener Wortlaut"
             case .zahl: "Eingegebener Zahlenwert"
             }
@@ -65,6 +70,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public var ergebnis: String {
             switch eingabe {
             case .wahl: passt ? "Deine Wahl passt." : "Vergleiche die beiden Antworten."
+            case .umschreibung: "Auch deine Formulierung passt."
             case .wort: passt ? "Deine Eingabe passt." : "Schau dir den Unterschied an."
             case .zahl: passt ? "Deine Zahl passt." : "Deine Zahl hat einen anderen Wert."
             }
@@ -74,6 +80,9 @@ public struct Stationsjournal: Equatable, Sendable {
             var zeilen = [String]()
             if case .wahl(let i) = eingabe { zeilen.append("Gewählt wurde «\(blatt.antworten[i])».") }
             zeilen.append("Hier passt «\(s.antworten[s.richtig])». " + s.warum)
+            if let weitere = s.varianten, !weitere.isEmpty {
+                zeilen.append("Auch möglich · " + weitere.joined(separator: " · "))
+            }
             if !passt {
                 switch eingabe {
                 case .zahl(.anderer):
@@ -88,7 +97,8 @@ public struct Stationsjournal: Equatable, Sendable {
             var teile = ["Geöffnete Hilfen zum Auftrag · \(blatt.tipps) von 3."]
             if blatt.material { teile.append("Werkzeug geöffnet.") }
             if blatt.ton { teile.append("Vorlesen angefordert.") }
-            if blatt.station.fach == .deutsch {
+            if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
+            if blatt.station.fach == .deutsch || blatt.station.fremdsprache {
                 if blatt.station.hörtext {
                     teile.append(blatt.lesefassung ? "Lesefassung des Hörtexts geöffnet." : "Lesefassung im Blatt nicht geöffnet.")
                 }
@@ -132,7 +142,7 @@ public struct Stationsjournal: Equatable, Sendable {
 
     mutating func anwenden(_ id: Kennung, _ schritt: Schritt, kanton: Reisekanton, klasse: Int, zeit: Int64) -> Bool {
         guard id.kanton == kanton, id.code.utf8.count <= 64, let s = Lernstation.finden(id.code),
-              s.klasse == klasse, kanton.fächer(stufe: klasse).contains(s.fach),
+              s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach),
               id == nächste(kanton, id.code) else { return false }
         let key = Schlüssel(kanton, id.code)
         if schritt == .öffnen {
@@ -149,12 +159,13 @@ public struct Stationsjournal: Equatable, Sendable {
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
         case .material where s.fach == .mathematik && !b.material: b.material = true
+        case .worthilfe where s.fremdsprache && !b.prüft && !b.worthilfe: b.worthilfe = true
         case .lesefassung where s.hörtext && !b.lesefassung && !b.prüft: b.lesefassung = true
         case .anfragen(let ziel):
             guard b.vorlesetext(ziel) != nil else { return false }
             b.stimme.beginnen(ziel)
         case .rückmeldung(let nr, let status):
-            guard s.fach == .deutsch, b.stimme.melden(nr, status) else { return false }
+            guard s.fach == .deutsch || s.fremdsprache, b.stimme.melden(nr, status) else { return false }
         case .abgeben(let e):
             guard b.prüft, let passt = b.passt(e) else { return false }
             letzte[key] = belege.count
@@ -202,7 +213,7 @@ public struct Stationsjournal: Equatable, Sendable {
         let b = belege[i]
         guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
         // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
-        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material
+        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe
         let ab = b.zeit + (nochmals ? 86_400 : 259_200)
         if ab > 253_402_300_799 { return .zeitUnklar }
         if jetzt >= ab { return .fällig }

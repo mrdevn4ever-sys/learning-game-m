@@ -1,0 +1,1331 @@
+[
+  {
+    "code": "FS1F.1.A.1.a",
+    "klasse": 3,
+    "titel": "Auf zur Zauberschule",
+    "ziel": "Du verstehst zwei kurze Fragen an eine Spielfigur.",
+    "wissen": "«Tu as» heisst du hast. «Un chapeau» ist ein Hut und «un balai» ein Besen.",
+    "impuls": "Bonjour ! Tu as un chapeau ? Tu as un balai ?",
+    "wort": "un balai",
+    "sinn": "ein Besen",
+    "auftrag": "Deine Spielfigur kommt mit einem Hut und ohne Besen zur Zauberschule. Hör die Fragen. Zeige beim passenden Wort auf deinen gedachten Hut und schüttle bei der anderen Frage den Kopf. Worum ging es?",
+    "tipp": "Höre auf die Gegenstände am Ende der Fragen.",
+    "schritt": "Warte auf «chapeau», bevor du auf deinen Kopf zeigst.",
+    "beispiel": "Bei der Frage nach dem Hut zeige ich auf meinen Kopf. Bei der Frage nach dem Besen schüttle ich den Kopf. Es geht um die Ausrüstung der Figur.",
+    "frage": "Was möchte jemand mit «Tu as un livre ?» wissen? «Un livre» ist ein Buch.",
+    "antworten": [
+      "Ob ich ein Buch habe.",
+      "Ob ich ein Buch suche."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Ob ich ein Buch dabeihabe."
+    ],
+    "warum": "«Tu as» fragt danach, was du hast. Von einer Suche ist keine Rede.",
+    "wechsel": "Deine Figur hat nur einen Stift. Antworte mit Gesten auf «Tu as une gomme ? Tu as un crayon ?» «Une gomme» ist ein Radiergummi, «un crayon» ein Stift.",
+    "pruefen": "Erst schüttle ich den Kopf. Bei der Frage nach dem Stift nicke ich. Der Radiergummi wird zuerst genannt.",
+    "grenze": "Fragen mit längeren Beschreibungen der Gegenstände bleiben offen."
+  },
+  {
+    "code": "FS1F.1.A.1.c",
+    "klasse": 6,
+    "titel": "Das letzte Schiff",
+    "ziel": "Du hörst aus einer Durchsage heraus, was sich ändert.",
+    "wissen": "«Au lieu de» heisst statt. Bei «mardi au lieu de lundi» ersetzt der Dienstag den Montag.",
+    "impuls": "Attention, le dernier bateau pour Montreux part à cinq heures au lieu de six heures. Rendez-vous devant la caisse à quatre heures et demie. Gardez votre billet !",
+    "wort": "devant la caisse",
+    "sinn": "vor der Kasse",
+    "auftrag": "Deine Reisegruppe möchte nach Montreux. Höre die Durchsage. Teile der Gruppe die neue Abfahrtszeit, den Treffpunkt mit Uhrzeit und den Hinweis zum Billett mit.",
+    "tipp": "Eine der drei Zeiten gilt nicht mehr.",
+    "schritt": "Hör nochmals auf die Zeit vor «au lieu de». «Gardez» heisst behaltet.",
+    "beispiel": "Das Schiff fährt um fünf statt um sechs Uhr. Um halb fünf treffen wir uns vor der Kasse. Das Billett müssen wir behalten.",
+    "frage": "Wann öffnet das Bad laut «La piscine ouvre à huit heures. Le cours commence à neuf heures»?",
+    "antworten": [
+      "Um neun Uhr.",
+      "Um acht Uhr."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Morgens um acht."
+    ],
+    "warum": "«Ouvre» nennt die Öffnung um acht. Erst um neun beginnt der Kurs.",
+    "wechsel": "Eine Stimme sagt «Le train part à midi. On se retrouve à onze heures devant la gare.» Sag, wann und wo du warten sollst und wann der Zug fährt.",
+    "pruefen": "Um elf vor dem Bahnhof warten. Der Zug fährt um zwölf Uhr mittags. «À midi» gehört zur Abfahrt.",
+    "grenze": "Eine Durchsage mit Nebengeräuschen kann zusätzlich fordern."
+  },
+  {
+    "code": "FS1F.1.A.2.a",
+    "klasse": 3,
+    "titel": "Licht in der Nuss",
+    "ziel": "Du stellst dir beim Zuhören eine winzige Nachtwelt vor.",
+    "wissen": "«La nuit» bedeutet die Nacht. «Une noix» ist eine Nuss. Forme sie mit beiden Händen.",
+    "impuls": "C’est la nuit. Un hibou trouve une noix. Toc, toc ! La noix s’ouvre. Une étoile brille dans la noix.",
+    "wort": "Une étoile",
+    "sinn": "Ein Stern",
+    "auftrag": "Schliesse beim Zuhören die Augen. Spiele mit deinen Händen den Moment vor und nach dem Klopfen. Was sieht der Uhu?",
+    "tipp": "Stell dir die Nuss von innen vor.",
+    "schritt": "Bilde vor «Toc, toc» mit deinen Fäusten eine geschlossene Schale.",
+    "beispiel": "Ich halte die Hände zusammen. Nach dem Klopfen öffne ich sie und spreize die Finger wie Strahlen. Der Uhu entdeckt einen leuchtenden Stern in der Nuss.",
+    "frage": "Welches Bild entsteht bei «Un poisson dort dans une tasse»? «Une tasse» ist eine Tasse.",
+    "antworten": [
+      "Ein Fisch schläft in einer Tasse.",
+      "Ein Fisch schwimmt um eine Tasse."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "In einer Tasse schläft ein Fisch."
+    ],
+    "warum": "«Dort» heisst schläft und «dans» bedeutet hier in der Tasse.",
+    "wechsel": "Stelle dir «La lune tombe dans mon sac» vor. «La lune» ist der Mond und «tombe» heisst fällt. Zeige die Szene.",
+    "pruefen": "Eine runde Hand wandert von oben in eine offene Hand. Der Mond fällt in meine Tasche.",
+    "grenze": "Wie lange das Kind einer längeren Erzählung folgen kann, zeigt die kurze Szene kaum."
+  },
+  {
+    "code": "FS1F.1.B.1.a",
+    "klasse": 4,
+    "titel": "Zweimal durchs Labyrinth",
+    "ziel": "Du nutzt das wiederholte Hören, um eine Wegfolge zu behalten.",
+    "wissen": "Wie bei einem deutschen Wegbeschrieb kannst du zuerst das Ziel beachten und dann den Weg mit dem Finger nachfahren. «À droite» ist rechts, «à gauche» links.",
+    "impuls": "Va à droite. Puis à gauche. Encore à gauche. Voilà le trésor !",
+    "wort": "Encore à gauche",
+    "sinn": "Nochmals nach links",
+    "auftrag": "Höre zuerst, was du am Ziel findest. Fahre beim zweiten Hören jede Richtung mit dem Finger auf dem Tisch nach. Was hat dir die zweite Runde gebracht?",
+    "tipp": "«Le trésor» ist der Schatz.",
+    "schritt": "Starte in der Tischmitte und zeige bei «à droite» nach rechts.",
+    "beispiel": "Am Ziel wartet ein Schatz. Mein Finger zeigt nach rechts, nach links und nochmals nach links. Beim zweiten Hören bemerkte ich die doppelte Linkswendung.",
+    "frage": "Du hörst «Un pas en avant. Deux pas en arrière». Du weisst, dass es um Schritte geht. Welche Wörter verraten beim zweiten Hören die Richtung? Antworte auf Französisch.",
+    "antworten": [
+      "un pas, deux pas",
+      "en avant, en arrière"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«En avant» und «en arrière» bedeuten vorwärts und rückwärts. «Un pas» und «deux pas» nennen die Anzahl Schritte.",
+    "wechsel": "Sprich «En haut, en bas, en bas» zweimal. «En haut» bedeutet oben, «en bas» unten. Fahre beim zweiten Mal die Folge nach. Was wiederholt sich?",
+    "pruefen": "Ich zeige hoch, runter und nochmals runter. Beim zweiten Hören achte ich besonders auf das doppelte «en bas».",
+    "grenze": "Ob das Kind selbst einen geeigneten Hörschwerpunkt wählt, bleibt offen."
+  },
+  {
+    "code": "FS1F.1.B.1.b",
+    "klasse": 4,
+    "titel": "Ein seltsamer Tanzabend",
+    "ziel": "Du erkennst beim Hören Wörter, die ähnlich klingen wie auf Deutsch.",
+    "wissen": "Bei «musique» kannst du Musik heraushören. Bekannte Klänge können helfen, auch wenn ein ganzer Satz noch schwer ist.",
+    "impuls": "Au bal des animaux, le crocodile danse avec la girafe. Le kangourou danse avec l’éléphant.",
+    "wort": "Le kangourou",
+    "sinn": "das Känguru",
+    "auftrag": "Du hörst von einem erfundenen Tierball. Mache bei jedem bekannten Tier einen kleinen Tanzschritt. Nenne drei französische Tiernamen und ihre ähnlich klingenden deutschen Partner.",
+    "tipp": "Achte auf die Namen vor und nach «danse».",
+    "schritt": "Beim ersten Tier klingt der Anfang wie beim deutschen Krokodil.",
+    "beispiel": "Ich erkenne «crocodile», «girafe» und «kangourou». Dazu passen Krokodil, Giraffe und Känguru. Auch «éléphant» klingt wie Elefant. Die Wortanfänge haben mir besonders geholfen.",
+    "frage": "Du hörst «J’écoute la flûte». Welcher deutsche Instrumentenname klingt ähnlich wie «flûte»?",
+    "antworten": [
+      "Die Flöte.",
+      "Die Harfe."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Eine Flöte.",
+      "Flöte"
+    ],
+    "warum": "Bei «flûte» hörst du wie bei Flöte den Anfang mit f und l. Harfe beginnt anders.",
+    "wechsel": "Lausche dem Satz «Le pirate mange une banane». Welche zwei bekannten Wörter entdeckst du? Nenne die deutschen Partner.",
+    "pruefen": "«Pirate» klingt wie Pirat, «banane» wie Banane. Die Reihenfolge hilft beim Prüfen.",
+    "grenze": "Das Erkennen der Tiernamen zeigt noch nicht, ob das Kind die Tanzpaare zuordnen kann."
+  },
+  {
+    "code": "FS1F.1.B.1.c",
+    "klasse": 5,
+    "titel": "Spuren im Wetterbericht",
+    "ziel": "Du prüfst beim Hören eine Vermutung und erklärst deine Hörhilfe.",
+    "wissen": "Vorwissen hilft beim Raten. «Il fait froid» heisst es ist kalt. Ob es auch schneit, muss der Bericht zeigen.",
+    "impuls": "Ce matin, il fait froid en montagne. Il neige au sommet. Dans la vallée, il pleut. Cet après-midi, le soleil revient dans la vallée.",
+    "wort": "Dans la vallée",
+    "sinn": "Im Tal",
+    "auftrag": "Vermute vor dem Hören, wie das Wetter in den Bergen sein könnte. Höre auf bekannte Wetterwörter. Vergleiche Gipfel und Tal am Morgen. Welche Hilfe hat sich bewährt?",
+    "tipp": "Auch ein Ort kann dein Hörzeichen sein.",
+    "schritt": "«Au sommet» meint den Gipfel. Achte auf den Satz davor und den nächsten Satz.",
+    "beispiel": "Ich erwartete überall Schnee. Am Gipfel schneit es, im Tal regnet es. Die Ortswörter halfen mir, «il neige» und «il pleut» zu trennen.",
+    "frage": "Du vermutest beim Hören einen Schultag. Welcher Teil von «Le matin, je pars en vacances avec ma famille» spricht für eine Ferienreise? Antworte auf Französisch.",
+    "antworten": [
+      "Le matin.",
+      "Je pars en vacances."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "En vacances."
+    ],
+    "warum": "«En vacances» weist auf Ferien hin. «Le matin» gibt bloss die Tageszeit an.",
+    "wechsel": "Bei «Je prends mon vélo. Il pleut. Je laisse mon vélo à la maison» vermutest du zuerst eine Velofahrt. Prüfe die Idee mit «je laisse», ich lasse, und erkläre die Hilfe.",
+    "pruefen": "Das Velo bleibt zu Hause. Das letzte Verb ändert meine Vermutung. Mir half, bis zum Ende zuzuhören.",
+    "grenze": "Offen bleibt, wie sicher die Strategie bei einem ganz neuen Thema gelingt."
+  },
+  {
+    "code": "FS1F.2.A.1.c",
+    "klasse": 5,
+    "titel": "Die Spur aus Krümeln",
+    "ziel": "Du liest eine Geschichte und erklärst, wie eine Suche endet.",
+    "wissen": "«Une trace» ist eine Spur. «Des miettes» sind Krümel. Eine Spur aus Krümeln kann einen Weg zeigen.",
+    "impuls": "Où est le pain du goûter ? Marius cherche dans la cuisine. Il voit des miettes sur le sol. Les miettes vont jusqu’au canapé. Derrière le canapé, le chien dort sur le sac de pain.",
+    "wort": "Derrière le canapé",
+    "sinn": "Hinter dem Sofa",
+    "auftrag": "Erzähle auf Deutsch, was Marius sucht und wo die Suche beginnt. Welche Spur verfolgt er? Beschreibe das überraschende Ende.",
+    "tipp": "Trenne den ersten Suchort und das Versteck.",
+    "schritt": "«Sur le sol» bedeutet auf dem Boden. Was liegt dort?",
+    "beispiel": "Marius sucht in der Küche das Brot fürs Zvieri. Krümel auf dem Boden führen zum Sofa. Dahinter schläft der Hund auf dem Brotsack.",
+    "frage": "Was findet das Kind in «Je cherche ma gomme sous le lit. Je trouve mon ballon»?",
+    "antworten": [
+      "Seinen Ball.",
+      "Seinen Radiergummi."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Den Ball."
+    ],
+    "warum": "«Je trouve» nennt den Fund. Nach dem Radiergummi sucht das Kind.",
+    "wechsel": "Lies «Deux chats suivent Tom. Le chat gris entre dans la maison. Le chat noir reste dehors.» Beschreibe, wo die beiden am Ende sind.",
+    "pruefen": "Die graue Katze geht ins Haus. Die schwarze bleibt draussen. Kontrolliere die Farbwörter vor den Verben.",
+    "grenze": "Das Erschliessen einer Geschichte mit Rückblenden bleibt offen."
+  },
+  {
+    "code": "FS1F.2.A.2.a",
+    "klasse": 4,
+    "titel": "Der Wal im Springbrunnen",
+    "ziel": "Du entdeckst beim Lesen einen Reim und eine Wiederholung.",
+    "wissen": "«Chat» und «rat» reimen sich beim Sprechen. Die letzten Buchstaben müssen dafür nicht gleich sein.",
+    "impuls": "Belle baleine, où vas-tu ? Belle baleine, dans la fontaine !",
+    "wort": "dans la fontaine",
+    "sinn": "in den Springbrunnen",
+    "auftrag": "Lies den Vers. Tippe auf den wiederholten Anfang. Nenne die beiden Wörter für Wal und Springbrunnen, die sich reimen. Wie klingt ihr Ende?",
+    "tipp": "Schau vor die beiden Kommas.",
+    "schritt": "Vergleiche «baleine» mit dem letzten Wort des Verses.",
+    "beispiel": "Beide Teile beginnen mit «Belle baleine». Bei «baleine» und «fontaine» höre ich denselben Schlussklang. Die Buchstaben vor dem n sind verschieden.",
+    "frage": "Welches Wort aus «Dans la rue, une tortue» reimt sich auf «rue»? Antworte auf Französisch.",
+    "antworten": [
+      "dans",
+      "tortue"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Tortue» und «rue» enden auf denselben ü-Laut. «Dans» klingt am Ende anders.",
+    "wechsel": "Finde in «Vole, vole, papillon ! Danse, danse, petit lion !» die doppelt gesetzten Wörter und das Reimpaar.",
+    "pruefen": "«Vole» und «danse» kommen jeweils zweimal direkt hintereinander. «Papillon» reimt sich auf «lion».",
+    "grenze": "Ob das Kind selbst passende Reimwörter findet, bleibt offen."
+  },
+  {
+    "code": "FS1F.2.A.2.b",
+    "klasse": 5,
+    "titel": "Ein Schatten mit Ohren",
+    "ziel": "Du folgst einer kurzen Bildgeschichte und versetzt dich in die Hauptfigur.",
+    "wissen": "Im Comic zeigt ein Bild den Moment vor der Überraschung. «Une ombre» ist ein Schatten.",
+    "impuls": "Mila entre dans sa chambre. Sur le mur, une ombre énorme ! Deux longues oreilles bougent. Mila allume la lampe. Son petit lapin saute sur le lit.",
+    "wort": "Deux longues oreilles",
+    "sinn": "Zwei lange Ohren",
+    "auftrag": "Betrachte erst das Bild mit der dunklen Wand. Was vermutest du? Lies die Geschichte und vergleiche mit dem zweiten Bild. Zeichne zwei Gedankenblasen für Mila und fülle sie auf Deutsch aus.",
+    "tipp": "Was weiss Mila vor dem Einschalten des Lichts?",
+    "schritt": "Halte beim Lesen nach «bougent» an und betrachte nur die Wand.",
+    "beispiel": "Beim Wandbild könnte Mila denken, dass ein Riese im Zimmer ist. Beim Bettbild denkt sie erleichtert, dass es nur ihr Häschen ist. Das Licht löst das Rätsel.",
+    "frage": "Zu «Un bruit dans le jardin ! Ah, c’est le vent !» passt welches Schlussbild?",
+    "antworten": [
+      "Bäume biegen sich im Wind.",
+      "Ein Hund bellt im Zimmer."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Der Wind bewegt die Bäume."
+    ],
+    "warum": "«Le vent» erklärt das Geräusch im Garten. Ein Hund kommt nicht vor.",
+    "wechsel": "Skizziere einen grossen Schuhabdruck. Lies «Un géant ? Non, deux souris dans une grande chaussure !» Gib der Figur vor und nach der Entdeckung einen Gedanken. «Chaussure» heisst Schuh.",
+    "pruefen": "Etwa zuerst die Sorge vor einem Riesen, dann Staunen über zwei Mäuse in einem grossen Schuh. Prüfe den Wechsel nach «Non».",
+    "grenze": "Die Gefühle der Figur sind eine mögliche Deutung. Längere illustrierte Texte bleiben offen."
+  },
+  {
+    "code": "FS1F.2.B.1.a",
+    "klasse": 3,
+    "titel": "Wer wartet wo?",
+    "ziel": "Du nutzt zwei deutsche Lesefragen für einen französischen Zettel.",
+    "wissen": "Mit Wer suchst du eine Figur. Mit Wo suchst du einen Ort. «À la porte» bedeutet an der Tür.",
+    "impuls": "Léo attend dans le jardin. Nina attend devant la maison.",
+    "wort": "devant la maison",
+    "sinn": "vor dem Haus",
+    "auftrag": "Stelle zu jedem Satz die Fragen Wer und Wo. Ordne jedem Kind seinen Warteort zu. Erkläre, welche Frage dir besser half.",
+    "tipp": "Achte auf die Namen am Satzanfang.",
+    "schritt": "Suche nach «attend», das heisst wartet. Dahinter steht der Ort.",
+    "beispiel": "Léo wartet im Garten, Nina vor dem Haus. Mir half Wo, weil ich nach «attend» direkt zum Ort springen konnte.",
+    "frage": "Welche Frage beantwortet in «Le chien dort sous la table» der Teil «sous la table», also unter dem Tisch?",
+    "antworten": [
+      "Wann schläft der Hund?",
+      "Wo schläft der Hund?"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "An welchem Ort schläft der Hund?"
+    ],
+    "warum": "Unter dem Tisch ist ein Ort. Eine Zeit steht dort nicht.",
+    "wechsel": "Lies «Mardi, Zoé chante. Jeudi, Paul chante.» Suche mit Wer und Wann die Auftritte. «Mardi» ist Dienstag und «jeudi» Donnerstag.",
+    "pruefen": "Zoé singt am Dienstag, Paul am Donnerstag. Die Frage Wann führt hier zum Satzanfang.",
+    "grenze": "Wie eigenständig neue Lesefragen entstehen, bleibt offen."
+  },
+  {
+    "code": "FS1F.2.B.1.b",
+    "klasse": 4,
+    "titel": "Welcher Becher passt?",
+    "ziel": "Du findest mit deutschen Wortbildern die Zutaten eines Fruchtsalats.",
+    "wissen": "Bei «citron» und Zitrone helfen ähnliche Buchstaben. Der erste Buchstabe kann anders aussehen.",
+    "impuls": "Salade du soleil avec ananas, mangue et banane. Salade du jardin avec pommes et poires.",
+    "wort": "Salade du soleil",
+    "sinn": "Sonnensalat",
+    "auftrag": "Suche den Becher mit Ananas, Mango und Banane. Lege gedanklich die deutschen Fruchtnamen neben die französischen. Welcher Name hat im Französischen eine andere Endung?",
+    "tipp": "Vergleiche die Wörter nach «avec».",
+    "schritt": "Beide Becher enthalten Früchte. Suche zuerst «ananas».",
+    "beispiel": "Ich nehme «Salade du soleil». «Ananas» und «banane» sehen den deutschen Namen sehr ähnlich. Bei «mangue» steht hinten «ue», bei Mango ein o.",
+    "frage": "Welches Wort aus «La limonade et le sirop» sieht dem deutschen Wort Sirup ähnlich? Antworte auf Französisch.",
+    "antworten": [
+      "sirop",
+      "limonade"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Sirop» und Sirup unterscheiden sich beim zweiten Vokal. «Limonade» sieht dem deutschen Namen Limonade ähnlich.",
+    "wechsel": "Suche in «La tomate et le concombre» das Gegenstück zu Tomate. Woran erkennst du es? Was bleibt offen?",
+    "pruefen": "«Tomate» hat dieselben Buchstaben. Nur durch den Vergleich mit dem deutschen Wort weiss ich noch nicht, dass «concombre» Gurke heisst.",
+    "grenze": "Ähnliche Wortbilder können in anderen Texten auch in die Irre führen."
+  },
+  {
+    "code": "FS1F.2.B.1.c",
+    "klasse": 6,
+    "titel": "Was bedeutet das Schild?",
+    "ziel": "Du erschliesst ein unbekanntes Wort aus zwei Hinweisen im Text.",
+    "wissen": "Manchmal erklärt ein zweiter Satz den ersten. Bei «Il a soif. Il boit de l’eau» hilft das Trinken, den Durst zu erkennen.",
+    "impuls": "Au théâtre, le vestiaire est à gauche. Déposez vos manteaux et vos sacs ici. Après le spectacle, revenez chercher vos affaires.",
+    "wort": "vos manteaux",
+    "sinn": "eure Mäntel",
+    "auftrag": "Vermute, was «vestiaire» bedeutet. Nutze die Gegenstände und das Geschehen nach der Vorstellung. Erkläre, welcher Hinweis dir mehr hilft.",
+    "tipp": "Was lässt man vor einer Vorstellung zurück?",
+    "schritt": "«Déposez» heisst hier gebt ab. Lies danach den letzten Satz erneut.",
+    "beispiel": "Es ist die Garderobe. Dort gibt man Mäntel und Taschen ab und holt sie später wieder. Das Abholen bestätigt meine Idee.",
+    "frage": "In «Voici la sortie. Par ici, vous quittez le musée» bedeutet «vous quittez» ihr verlasst. Was ist «la sortie»?",
+    "antworten": [
+      "Der Eingang.",
+      "Der Ausgang."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Der Weg hinaus."
+    ],
+    "warum": "Wer das Museum verlässt, sucht den Weg hinaus. Der Eingang führt hinein.",
+    "wechsel": "Erschliesse «emprunter» in «Tu peux emprunter trois livres. Rapporte-les dans deux semaines.» «Rapporte-les» heisst bring sie zurück. Begründe.",
+    "pruefen": "Es bedeutet ausleihen. Die Bücher kommen nach zwei Wochen zurück. Das spricht gegen Kaufen.",
+    "grenze": "Bei Texten ohne erklärenden Nachbarsatz ist die Strategie schwerer zu prüfen."
+  },
+  {
+    "code": "FS1F.2.C.1.a",
+    "klasse": 4,
+    "titel": "Heute kein Eintritt",
+    "ziel": "Du gibst die wichtigste Nachricht eines Aushangs auf Deutsch weiter.",
+    "wissen": "«Ouvert» heisst offen, «fermé» geschlossen. Bei Aushängen ist auch der Tag wichtig.",
+    "impuls": "Musée fermé lundi. Mardi, entrée gratuite pour les enfants.",
+    "wort": "entrée gratuite",
+    "sinn": "freier Eintritt",
+    "auftrag": "Eine Gruppe Kinder plant den Museumsbesuch am Montag. Lies den Aushang. Erkläre auf Deutsch, was am Montag gilt und welchen Vorteil der Dienstag hat.",
+    "tipp": "Vergleiche die beiden Tage.",
+    "schritt": "Beginne mit dem Satz über «lundi», den Montag.",
+    "beispiel": "Am Montag ist das Museum geschlossen. Am Dienstag dürfen Kinder gratis hinein. Prüfe Tag und Personengruppe.",
+    "frage": "Was gibst du für «Jardin ouvert le matin seulement» auf Deutsch weiter? «Seulement» bedeutet nur.",
+    "antworten": [
+      "Der Garten ist nur morgens offen.",
+      "Der Garten ist nur abends offen."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Nur am Vormittag ist der Garten geöffnet.",
+      "Nur am Morgen darf man in den Garten."
+    ],
+    "warum": "«Le matin» bedeutet morgens. Für abends stünde «le soir».",
+    "wechsel": "Auf der Tür steht «Bibliothèque fermée samedi. Retour des livres vendredi.» Sag auf Deutsch, wann die Bibliothek zu ist und wann Bücher zurück sollen. «Vendredi» ist Freitag.",
+    "pruefen": "Die Bibliothek ist am Samstag geschlossen. Bücher bitte am Freitag zurückgeben. «Retour» gehört zur Rückgabe.",
+    "grenze": "Ob auch längere schriftliche Mitteilungen vollständig übertragen werden, bleibt offen."
+  },
+  {
+    "code": "FS1F.3.B.1.c",
+    "klasse": 6,
+    "titel": "Die kleine Zirkusnummer",
+    "ziel": "Du beschreibst vor einem Auftritt, was dir gut und weniger gut gelingt.",
+    "wissen": "«Je sais» vor einem Verb bedeutet ich kann. Mit «moins bien» stufst du dein Können ab.",
+    "impuls": "Bienvenue au cirque ! Je sais jongler avec trois balles. Je danse très bien. Je saute moins bien.",
+    "wort": "Je sais jongler",
+    "sinn": "Ich kann jonglieren",
+    "auftrag": "Spiele die Zirkusfigur. Begrüsse das Publikum und stelle zwei Fähigkeiten vor. Tausche die Stärken aus dem Beispiel, sodass Springen besser gelingt als Tanzen. Sprich möglichst frei.",
+    "tipp": "Überlege zuerst, welche Bewegung du betonen willst.",
+    "schritt": "Verbinde «Je saute» mit dem Ausdruck für sehr gut.",
+    "beispiel": "Zum Beispiel «Bienvenue au cirque ! Je saute très bien. Je danse moins bien.» Beim Springen hört man die Stärke, beim Tanzen die Einschränkung.",
+    "frage": "Wie sagst du auf Französisch, dass du gut schwimmen kannst?",
+    "antworten": [
+      "Je sais bien chanter.",
+      "Je sais bien nager."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Je nage bien."
+    ],
+    "warum": "«Nager» bedeutet schwimmen, «chanter» singen.",
+    "wechsel": "Stelle als Kunstfigur deine Stärke Zeichnen und deine Schwäche Malen vor. Nutze «je dessine» und «je peins».",
+    "pruefen": "Etwa «Je dessine très bien. Je peins moins bien.» Hör auf den Unterschied zwischen sehr gut und weniger gut.",
+    "grenze": "Ein längerer freier Vortrag erfordert weitere Beobachtung."
+  },
+  {
+    "code": "FS1F.3.B.2.a",
+    "klasse": 3,
+    "titel": "Popcorn in der Pfanne",
+    "ziel": "Du spielst beim Sprechen eines Verses mit kurzen Lauten.",
+    "wissen": "Bei «papa» hörst du zweimal ein kurzes p. Schliess die Lippen dafür kurz und öffne sie wieder.",
+    "impuls": "Papa prépare du pop-corn. Pif, paf, pouf !",
+    "wort": "Papa prépare du pop-corn",
+    "sinn": "Papa bereitet Popcorn zu",
+    "auftrag": "Sprich den Vers zuerst wie Maiskörner, die einzeln aufspringen, danach wie viele Körner auf einmal. Begleite die letzten drei Wörter mit passenden Handbewegungen.",
+    "tipp": "Das Tempo verändert, wie wild es in der Pfanne klingt.",
+    "schritt": "Lass nach «Pif» und «paf» zuerst etwas Zeit.",
+    "beispiel": "Ich sage «Papa prépare du pop-corn.» Dann spreche ich «Pif, paf, pouf !» mit drei langsamen Handbewegungen. Beim zweiten Mal lasse ich die Finger schnell aufspringen.",
+    "frage": "Bei welchen Wörtern aus «Sara saute dans la cour» kannst du zweimal denselben Zischlaut am Wortanfang dehnen? Antworte auf Französisch.",
+    "antworten": [
+      "Sara saute",
+      "la cour"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Sara» und «saute» beginnen mit demselben Zischlaut. Bei «la cour» hörst du l und k.",
+    "wechsel": "Sprich «Le vent va vite» wie einen kurzen und einen langen Windstoss. Welche Wortanfänge trägst du länger?",
+    "pruefen": "Bei «vent», «va» und «vite» kann ich den summenden Anfang dehnen. Alle Wörter bleiben erkennbar.",
+    "grenze": "Der spielerische Vortrag zeigt noch keine sichere Aussprache im Gespräch."
+  },
+  {
+    "code": "FS1F.3.B.2.b",
+    "klasse": 5,
+    "titel": "Theater aus einer Schublade",
+    "ziel": "Du gibst zwei Figuren beim Vorlesen eigene Stimmen.",
+    "wissen": "Tempo und Pausen können eine Szene spannend machen. Ein leises «Qui est là ?» fragt vorsichtig, wer da ist.",
+    "impuls": "Qui gratte dans le tiroir ? C’est moi, la petite clé ! Tu parles ? Oui, et je chante aussi !",
+    "wort": "dans le tiroir",
+    "sinn": "in der Schublade",
+    "auftrag": "Spiele beide Rollen. Lass ein staunendes Kind fragen und einen fröhlichen Schlüssel antworten. Gestalte das Ende wie einen kleinen Gesang. Wo passt eine Pause?",
+    "tipp": "Ein Schritt zur Seite zeigt den Rollenwechsel.",
+    "schritt": "Halte nach «Qui gratte dans le tiroir ?» kurz inne.",
+    "beispiel": "Ich flüstere die erste Frage und warte. Hell antworte ich «C’est moi, la petite clé !» Nach einem erstaunten «Tu parles ?» singe ich «Oui, et je chante aussi !»",
+    "frage": "Der König klopft an die Tür. Jemand fragt «Qui frappe ?» Wie antwortet der König auf Französisch?",
+    "antworten": [
+      "Qui frappe ?",
+      "C’est le roi !"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "C’est moi, le roi !",
+      "Le roi !"
+    ],
+    "warum": "«C’est le roi» verrät, wer da ist. Die Frage stellt die andere Figur.",
+    "wechsel": "Mach aus «Ouvre la porte ! Je dors !» eine Szene mit einer eiligen und einer schläfrigen Figur. Zeige den Unterschied mit dem Tempo.",
+    "pruefen": "Ich rufe rasch «Ouvre la porte !» und antworte gedehnt «Je dors !» Die zweite Figur schläft.",
+    "grenze": "Die Wirkung auf ein echtes Publikum bleibt zu erproben."
+  },
+  {
+    "code": "FS1F.3.C.1.b",
+    "klasse": 4,
+    "titel": "Ein Stichwort gibt Halt",
+    "ziel": "Du nutzt kurze Notizen als Hilfe beim Sprechen.",
+    "wissen": "Für ein Gespräch am Schalter genügen manchmal Stichwörter. Zu «deux billets» kannst du dir zwei Finger als Gedächtnishilfe vorstellen.",
+    "impuls": "Bonjour ! Je voudrais deux billets pour le cirque. Pour samedi ? Oui, pour samedi. Merci !",
+    "wort": "deux billets",
+    "sinn": "zwei Eintrittskarten",
+    "auftrag": "Sprich am Zirkusschalter mit den Gedächtnishilfen zwei Finger, Zirkus und Samstag. Spiele beide Rollen ohne Ablesen. Welche Angabe ist dir dank der Hilfe eingefallen?",
+    "tipp": "Stelle dir den Samstag auf einem Kalender vor.",
+    "schritt": "Hebe zwei Finger und beginne mit «Je voudrais».",
+    "beispiel": "«Bonjour ! Je voudrais deux billets pour le cirque. Pour samedi ? Oui, pour samedi. Merci !» Die Finger erinnerten mich an die Anzahl der Karten.",
+    "frage": "Beim Vortragen möchtest du nur mithilfe von Stichwörtern frei sprechen. Welche Notiz passt zu «Mon chat dort sur le canapé»? Antworte auf Französisch.",
+    "antworten": [
+      "chat, dort, canapé",
+      "chat, mange, table"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "chat, dormir, canapé"
+    ],
+    "warum": "«Dort» und «canapé» erinnern an das Schlafen auf dem Sofa. «Mange» und «table» würden zum Essen am Tisch passen.",
+    "wechsel": "Präge dir «Je voudrais trois pommes et une poire» ein. Sprich die Bitte dann nur mit der Hilfe «trois, pommes, poire». Was musst du selbst ergänzen?",
+    "pruefen": "Ich sage «Je voudrais trois pommes et une poire.» Ich ergänze den Wunsch am Anfang und «et une» vor der Birne.",
+    "grenze": "Wie das Kind ohne Vorbereitung auf spontane Rückfragen reagiert, bleibt offen."
+  },
+  {
+    "code": "FS1F.3.C.1.c",
+    "klasse": 5,
+    "titel": "Noch ein Versuch am Kiosk",
+    "ziel": "Du wagst eine Bestellung und verbesserst selbst eine Verwechslung.",
+    "wissen": "«Pardon, je voulais dire» hilft dir, dich zu berichtigen. Es bedeutet entschuldige, ich meinte.",
+    "impuls": "Je voudrais un jus de pomme. Pardon, je voulais dire un jus de poire. Voilà ! Merci !",
+    "wort": "un jus de poire",
+    "sinn": "ein Birnensaft",
+    "auftrag": "Bestelle laut. Du möchtest Apfelsaft, hast aber Birnensaft gesagt. Korrigiere den Wunsch mitten im Gespräch. Spiele dann die ganze Bestellung noch einmal ohne Umweg.",
+    "tipp": "Ein Versprecher muss das Gespräch nicht beenden.",
+    "schritt": "Beginne mit «Je voudrais un jus de poire.»",
+    "beispiel": "«Je voudrais un jus de poire. Pardon, je voulais dire un jus de pomme.» Beim zweiten Versuch sage ich direkt «Je voudrais un jus de pomme.»",
+    "frage": "Du hast «lundi» gesagt und meinst Dienstag. Wie berichtigst du dich auf Französisch?",
+    "antworten": [
+      "Pardon, je voulais dire jeudi.",
+      "Pardon, je voulais dire mardi."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Pardon, mardi.",
+      "Je voulais dire mardi."
+    ],
+    "warum": "«Mardi» ist Dienstag. «Jeudi» würde den Tag auf Donnerstag ändern.",
+    "wechsel": "Du wünschst dir «un ballon» und sagst aus Versehen «un bateau». Sprich die Korrektur und danach den ganzen Wunsch.",
+    "pruefen": "Möglich ist «Pardon, je voulais dire un ballon. Je voudrais un ballon.» Das Boot wird zum Ball.",
+    "grenze": "Wie wohl sich das Kind vor anderen beim Korrigieren fühlt, bleibt offen."
+  },
+  {
+    "code": "FS1F.3.D.1.a",
+    "klasse": 4,
+    "titel": "Nachricht vom Eisfeld",
+    "ziel": "Du erzählst einem Gast auf Französisch, was auf einem deutschen Plakat steht.",
+    "wissen": "«La patinoire» ist das Eisfeld. «À deux heures» heisst um zwei Uhr.",
+    "impuls": "La patinoire ouvre samedi à deux heures. L’entrée coûte trois francs.",
+    "wort": "L’entrée coûte",
+    "sinn": "Der Eintritt kostet",
+    "auftrag": "Auf dem neuen Plakat steht, dass das Eisfeld am Sonntag um drei Uhr öffnet. Der Eintritt kostet zwei Franken. Sag einem Gast auf Französisch alle drei Angaben. Sonntag heisst «dimanche».",
+    "tipp": "Übernimm das Satzgerüst vom alten Plakat.",
+    "schritt": "Setze nach «ouvre» den neuen Tag ein. Tausche dann die Zahlen.",
+    "beispiel": "«La patinoire ouvre dimanche à trois heures. L’entrée coûte deux francs.» Prüfe Tag, Öffnungszeit und Preis.",
+    "frage": "Wie sagst du auf Französisch, dass der Eintritt vier Franken kostet?",
+    "antworten": [
+      "L’entrée coûte quatre francs.",
+      "L’entrée coûte cinq francs."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "C’est quatre francs l’entrée.",
+      "Quatre francs pour l’entrée."
+    ],
+    "warum": "«Quatre» bedeutet vier, «cinq» fünf. Beide Sätze sprechen vom Eintritt.",
+    "wechsel": "Laut Schild öffnet der Zoo am Mittwoch um neun Uhr. Kinder zahlen nichts. Nutze «mercredi» und «gratuit pour les enfants» für eine mündliche Nachricht.",
+    "pruefen": "Etwa «Le zoo ouvre mercredi à neuf heures. C’est gratuit pour les enfants.» Die Gratisangabe gilt für Kinder.",
+    "grenze": "Bei einer mündlichen deutschen Durchsage entfällt die Hilfe des lesbaren Plakats."
+  },
+  {
+    "code": "FS1F.4.A.2.a",
+    "klasse": 3,
+    "titel": "Buchstaben im Regen",
+    "ziel": "Du zeichnest mit einem französischen Wort, was es bedeutet.",
+    "wissen": "«La pluie» ist der Regen. Eine Reihe von Buchstaben kann wie ein fallender Tropfen aussehen.",
+    "impuls": "La pluie tombe. Une fleur pousse.",
+    "wort": "Une fleur",
+    "sinn": "Eine Blume",
+    "auftrag": "Schreibe «pluie» mehrmals so, dass Regen auf eine Blume fällt. Forme die Blume aus dem Wort «fleur». Lies deine Wörter zur Probe.",
+    "tipp": "Probiere verschiedene Schreibrichtungen aus.",
+    "schritt": "Setze die Buchstaben von «pluie» von oben nach unten.",
+    "beispiel": "Ich schreibe drei senkrechte Reihen «pluie». Darunter schreibe ich «fleur» im Bogen um die Blütenmitte. Die Buchstaben bleiben in der richtigen Reihenfolge.",
+    "frage": "Wie kannst du «la vague», die Welle, so schreiben, dass die Bewegung des Wassers sichtbar wird?",
+    "antworten": [
+      "In einer geraden Spalte.",
+      "Auf einer geschwungenen Linie."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "In einem Wellenbogen."
+    ],
+    "warum": "Eine Linie, die steigt und fällt, zeigt das Auf und Ab der Welle. Eine gerade Spalte verläuft in eine Richtung.",
+    "wechsel": "Schreibe «le soleil», die Sonne, als Wortbild mit Strahlen. Lies die Wörter danach vor.",
+    "pruefen": "Ich setze «le soleil» in einen Kreis und schreibe «soleil» mehrmals von innen nach aussen. Die Wörter bilden die Strahlen.",
+    "grenze": "Das Wortbild zeigt wenig über das selbstständige Schreiben von Versen."
+  },
+  {
+    "code": "FS1F.4.B.1.a",
+    "klasse": 3,
+    "titel": "Mein Fantasiebeutel",
+    "ziel": "Du kombinierst vertraute Satzteile zu einer eigenen Notiz.",
+    "wissen": "Beim Schreiben kannst du Bausteine wie im Deutschen austauschen. «Dans ma boîte» bedeutet in meiner Schachtel.",
+    "impuls": "Dans mon sac, il y a une pomme. Dans ma boîte, il y a une plume.",
+    "wort": "une plume",
+    "sinn": "eine Feder",
+    "auftrag": "Schreibe zwei Sätze, in denen Apfel und Feder die Plätze tauschen. Erkläre, welche Teile der Vorlage du unverändert übernehmen konntest.",
+    "tipp": "Tausche nur die Dinge am Satzende.",
+    "schritt": "Schreibe «Dans mon sac, il y a» ab und suche die Feder.",
+    "beispiel": "«Dans mon sac, il y a une plume. Dans ma boîte, il y a une pomme.» Die beiden Satzanfänge helfen mir, den Ort anzugeben.",
+    "frage": "Ersetze in «Je vois une étoile» den Ausdruck «une étoile» durch «un soleil». Welche beiden Wörter bleiben am Anfang stehen? Antworte auf Französisch.",
+    "antworten": [
+      "Je vois",
+      "une étoile"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Je vois» bedeutet ich sehe. «Une étoile» bezeichnet den Stern und wird ersetzt.",
+    "wechsel": "Forme mit «Sur la table, il y a un livre» und «un dé», ein Würfel, einen neuen Satz. Was hast du ausgetauscht?",
+    "pruefen": "«Sur la table, il y a un dé.» Nur das Buch wird durch den Würfel ersetzt.",
+    "grenze": "Ein eigener Satzanfang ohne Vorlage bleibt zu erproben."
+  },
+  {
+    "code": "FS1F.4.B.1.b",
+    "klasse": 4,
+    "titel": "Einladung zum Schattenspiel",
+    "ziel": "Du schreibst mit einem Beispielsatz und einer Wortliste eine Einladung.",
+    "wissen": "Ein Satzmuster zeigt dir die Reihenfolge. Eine Wortliste liefert passende neue Angaben. «Viens» bedeutet komm.",
+    "impuls": "Viens au concert lundi ! On commence à cinq heures.",
+    "wort": "On commence",
+    "sinn": "Wir beginnen",
+    "auftrag": "Lade auf Französisch zum Schattenspiel am Freitag um vier ein. Nutze «au théâtre d’ombres», «vendredi» und «quatre». Welche Hilfe brauchtest du für den Anlass, welche für die Uhrzeit?",
+    "tipp": "Ordne jeder neuen Angabe ihre Stelle im Muster zu.",
+    "schritt": "Ersetze zuerst «au concert» durch den passenden Ausdruck.",
+    "beispiel": "«Viens au théâtre d’ombres vendredi ! On commence à quatre heures.» Die Liste liefert mir den Anlass. Das Muster zeigt, wo «quatre» steht.",
+    "frage": "Du kennst die Wörter für einen neuen Treffpunkt. Was zeigt dir bei «On se retrouve au parc» direkt, wo du ihn einsetzen kannst?",
+    "antworten": [
+      "Eine Liste einzelner Ortsnamen.",
+      "Der Beispielsatz mit dem alten Ort."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Das Satzmuster mit dem bisherigen Treffpunkt."
+    ],
+    "warum": "Im Satz siehst du die Stelle nach «On se retrouve». Eine reine Ortsliste zeigt diese Stelle nicht.",
+    "wechsel": "Schreibe mit «Apporte une lampe !» und «un coussin», ein Kissen, eine neue Bitte. Erkläre deine Schreibstrategie.",
+    "pruefen": "«Apporte un coussin !» Ich übernehme den Anfang und das Satzzeichen. Aus der Liste nehme ich den ganzen Ausdruck samt Begleiter.",
+    "grenze": "Wie hilfreich die Liste bei einem längeren Brief wäre, bleibt offen."
+  },
+  {
+    "code": "FS1F.4.C.1.a",
+    "klasse": 4,
+    "titel": "Notiz fürs Fundbüro",
+    "ziel": "Du notierst die Angaben eines deutschen Fundzettels auf Französisch.",
+    "wissen": "Für eine Merkliste reichen Wörter. «Lundi, parc, sac» erinnert an Montag, Park und Tasche.",
+    "impuls": "Mardi, école, bonnet bleu.",
+    "wort": "bonnet bleu",
+    "sinn": "blaue Mütze",
+    "auftrag": "Auf dem Fundzettel steht, dass am Montag in der Schule eine blaue Mütze gefunden wurde. Schreibe die wichtigsten Angaben auf Französisch. Nutze beide Wortreihen.",
+    "tipp": "Suche zuerst Tag und Ort.",
+    "schritt": "Nimm den Tag aus der Merkliste mit der Tasche.",
+    "beispiel": "«Lundi, école, bonnet bleu.» Ich prüfe Montag, Schule, Mütze und Farbe. Die Tasche gehört zu einer anderen Notiz.",
+    "frage": "Wie notierst du Dienstag und Park auf Französisch als Stichwörter?",
+    "antworten": [
+      "mardi, parc",
+      "jeudi, parc"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "parc, mardi",
+      "mardi au parc"
+    ],
+    "warum": "«Mardi» meint Dienstag. Mit «jeudi» würdest du Donnerstag notieren.",
+    "wechsel": "Auf einem zweiten Fundzettel steht, dass am Dienstag eine rote Tasche im Park gefunden wurde. Schreibe die französischen Stichwörter auf. Rot heisst «rouge».",
+    "pruefen": "«Mardi, parc, sac rouge.» Kontrolliere Tag, Ort, Fundstück und Farbe.",
+    "grenze": "Aus den Stichwörtern ergibt sich noch keine vollständige französische Fundmeldung."
+  },
+  {
+    "code": "FS1F.5.A.1.a",
+    "klasse": 3,
+    "titel": "Zwei Sprachen beim Würfeln",
+    "ziel": "Du entdeckst und benennst zwei Sprachen in einer Spielrunde.",
+    "wissen": "In einer Spielrunde kann die Sprache wechseln. «À moi» heisst ich bin dran.",
+    "impuls": "À toi ! Lance le dé !",
+    "wort": "Lance le dé",
+    "sinn": "Wirf den Würfel",
+    "auftrag": "Ein Kind ruft auf Deutsch, dass du an der Reihe bist. Ein anderes sagt dasselbe im französischen Spielruf und nennt noch eine Aktion. Benenne die Sprachen und zeige die Aktion.",
+    "tipp": "Achte auf die beiden kurzen Teile.",
+    "schritt": "«À toi» bedeutet du bist dran. «Le dé» ist der Würfel.",
+    "beispiel": "Beim ersten Kind höre ich Deutsch, beim zweiten Französisch. «À toi» wiederholt, wer dran ist. Ich spiele das Würfeln nach.",
+    "frage": "Am Ausgang steht oben „Auf Wiedersehen“ und unten «Au revoir». Welche zwei Sprachen siehst du?",
+    "antworten": [
+      "Deutsch und Englisch.",
+      "Deutsch und Französisch."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Französisch und Deutsch."
+    ],
+    "warum": "«Au revoir» ist ein französischer Abschied. Die Zeile darüber ist deutsch.",
+    "wechsel": "Im Zug liest du Bahnhof und hörst «La gare». Sage, welche Sprache wo vorkommt und was beide Ausdrücke bezeichnen.",
+    "pruefen": "Bahnhof lese ich auf Deutsch. «La gare» höre ich auf Französisch. Beide bezeichnen denselben Ort.",
+    "grenze": "Welche weiteren Sprachen das Kind im Alltag wahrnimmt, bleibt offen."
+  },
+  {
+    "code": "FS1F.5.A.2.a",
+    "klasse": 4,
+    "titel": "Wo steht die Farbe?",
+    "ziel": "Du vergleichst die Reihenfolge von Farbe und Ding in zwei Sprachen.",
+    "wissen": "Bei einem gelben Stern nennst du die Farbe vor dem Stern. «Une étoile jaune» nennt zuerst den Stern.",
+    "impuls": "Un ballon rouge, une voiture rouge, un vélo bleu.",
+    "wort": "une voiture rouge",
+    "sinn": "ein rotes Auto",
+    "auftrag": "Vergleiche die Reihe mit ein roter Ball, ein rotes Auto, ein blaues Velo. Zeige in jedem Paar auf die Farbe. Was fällt dir auf Deutsch und Französisch auf?",
+    "tipp": "Das gleiche Rot taucht zweimal auf.",
+    "schritt": "Suche «rouge» und lies das Wort direkt davor.",
+    "beispiel": "Bei «ballon rouge» und «voiture rouge» folgt Rot auf das Ding. Auch «bleu» steht nach «vélo». In den deutschen Beispielen steht die Farbe vor dem Ding.",
+    "frage": "Wo steht bei «une porte verte», einer grünen Tür, das französische Farbwort?",
+    "antworten": [
+      "Nach dem Wort für Tür.",
+      "Vor dem Wort für Tür."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Hinter dem Nomen."
+    ],
+    "warum": "«Porte» nennt die Tür. Erst danach kommt «verte», also grün.",
+    "wechsel": "Vergleiche ein kleines Haus mit «une petite maison». Steht die Grösse in beiden Ausdrücken gleich? Zeige die Wörter.",
+    "pruefen": "Ja, klein und «petite» stehen vor Haus und «maison». Die Beobachtung zu den Farben gilt also nicht für jedes Eigenschaftswort.",
+    "grenze": "Andere Stellungen von Eigenschaftswörtern brauchen weitere Beispiele."
+  },
+  {
+    "code": "FS1F.5.B.1.b",
+    "klasse": 5,
+    "titel": "Was passt in den Rucksack?",
+    "ziel": "Du nutzt Wörter für Ausrüstung, um beim Packen zu helfen.",
+    "wissen": "«Il me faut» heisst ich brauche. Mit «J’ai déjà» sagst du, was du schon hast.",
+    "impuls": "Il me faut une gourde et une casquette. J’ai déjà une veste. Tu as une carte ?",
+    "wort": "une gourde",
+    "sinn": "eine Trinkflasche",
+    "auftrag": "Stell dir eine Wanderung vor. Schreibe auf Französisch, was noch fehlt und was schon da ist. Frage danach laut nach der Trinkflasche. Nutze alle vier Dinge anders als im Beispiel.",
+    "tipp": "Verteile die Dinge auf Brauchen, Haben und Fragen.",
+    "schritt": "Beginne mit «Il me faut une carte».",
+    "beispiel": "Möglich ist «Il me faut une carte et une veste. J’ai déjà une casquette. Tu as une gourde ?» Alle vier Dinge kommen vor.",
+    "frage": "Wie fragst du auf Französisch nach einem Regenschirm?",
+    "antworten": [
+      "Tu as un chapeau ?",
+      "Tu as un parapluie ?"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Est-ce que tu as un parapluie ?",
+      "As-tu un parapluie ?"
+    ],
+    "warum": "«Parapluie» ist der Regenschirm. «Chapeau» ist ein Hut.",
+    "wechsel": "Für den Sport hast du schon einen Ball und brauchst Schuhe. Frage nach einer Tasche. Nutze «un ballon», «des chaussures» und «un sac».",
+    "pruefen": "Zum Beispiel «J’ai déjà un ballon. Il me faut des chaussures. Tu as un sac ?» Prüfe die Zuordnung zu den drei Satzanfängen.",
+    "grenze": "Der Umfang des frei verfügbaren Wortschatzes bleibt offen."
+  },
+  {
+    "code": "FS1F.5.B.2.a",
+    "klasse": 3,
+    "titel": "Obst zum Merken",
+    "ziel": "Du lernst Obstnamen mit selbst gezeichneten Merkbildern.",
+    "wissen": "Ein Bild erinnert an ein ganzes Wort mit Begleiter. Zeichne etwa für «une cerise» eine Kirsche mit Stiel.",
+    "impuls": "Une pomme, une poire et un citron.",
+    "wort": "un citron",
+    "sinn": "eine Zitrone",
+    "auftrag": "Zeichne einen Apfel, eine Birne und eine Zitrone. Schreibe zu jedem Bild das französische Wort mit Begleiter. Decke den Text ab und sage die Wörter mit Blick auf deine Bilder.",
+    "tipp": "Behalte zuerst die Reihenfolge der Früchte bei.",
+    "schritt": "Der Apfel heisst «une pomme». Zeichne ihn rund.",
+    "beispiel": "Unter die Bilder schreibe ich «une pomme», «une poire» und «un citron». Beim Aufdecken prüfe ich besonders «une» und «un».",
+    "frage": "Du lernst mit einem Hundebild den Ausdruck «un chien». Wie prüfst du, ob das Bild als Erinnerung genügt?",
+    "antworten": [
+      "Ich verdecke den Ausdruck und nenne ihn zum Bild.",
+      "Ich verdecke das Bild und lese den Ausdruck vor."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Ich schaue nur das Bild an und sage den Ausdruck dazu."
+    ],
+    "warum": "Bei verdecktem Ausdruck musst du die Wörter selbst zum Bild finden. Vorlesen prüft etwas anderes.",
+    "wechsel": "Zeichne «un arbre», einen Baum, und «une feuille», ein Blatt. Decke beide Wörter ab und benenne zuerst das Blatt.",
+    "pruefen": "Zuerst «une feuille», dann «un arbre». Prüfe auch die Begleiter.",
+    "grenze": "Ob die Bildhilfe nach einigen Tagen noch wirkt, bleibt offen."
+  },
+  {
+    "code": "FS1F.5.B.2.b",
+    "klasse": 6,
+    "titel": "Wörter wachsen am Baum",
+    "ziel": "Du erweiterst deinen Wortschatz und vergleichst zwei Merkhilfen.",
+    "wissen": "Ein Wörternetz verbindet passende Wörter. Beim Abfragen verdeckst du ein Wort und holst es aus dem Gedächtnis.",
+    "impuls": "Sur la branche, il y a un nid. Dans le nid, trois œufs. Au pied de l’arbre, un écureuil mange une noisette.",
+    "wort": "une noisette",
+    "sinn": "eine Haselnuss",
+    "auftrag": "Lerne «une branche» für Ast und «un nid» für Nest. Verbinde beide mit «un arbre» in einem Netz. Frage dich danach ohne Netz ab. Sage einen neuen Satz und erkläre, welche Hilfe dir eher liegt.",
+    "tipp": "Stelle dir vor, wo am Baum das Nest liegt.",
+    "schritt": "Beginne dein Netz mit «un arbre» in der Mitte.",
+    "beispiel": "Ich verbinde Baum, Ast und Nest. Danach sage ich frei «Le nid est sur la branche.» Das Netz hilft mir beim Ordnen. Beim Abfragen merke ich, ob ich den Begleiter weiss.",
+    "frage": "Du willst Wörter nach ihren Beziehungen ordnen. Welche Übung zeigt direkt, dass «le savon», die Seife, zu «la douche», der Dusche, passt?",
+    "antworten": [
+      "Ich sortiere beide nach dem Alphabet.",
+      "Ich verbinde beide im Wörternetz."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ich zeichne eine Verbindung zwischen den Wörtern."
+    ],
+    "warum": "Eine Verbindung zeigt den sachlichen Bezug. Die alphabetische Reihenfolge richtet sich nach Buchstaben.",
+    "wechsel": "Ergänze um «un écureuil», ein Eichhörnchen, und «une noisette». Sprich aus dem Gedächtnis einen Satz über beide. Prüfe ihn am Text.",
+    "pruefen": "Etwa «Un écureuil mange une noisette.» Das Tier und sein Futter bilden ein weiteres Wortpaar.",
+    "grenze": "Die langfristig wirksamere Lerntechnik zeigt sich erst nach mehreren Versuchen."
+  },
+  {
+    "code": "FS1F.5.C.1.a",
+    "klasse": 3,
+    "titel": "Ein freundlicher Gruss",
+    "ziel": "Du sprichst eine Begrüssung und einen Dank deutlich nach.",
+    "wissen": "«Bonjour» ist ein Gruss am Tag. Bei «merci» hörst du am Schluss ein deutliches i.",
+    "impuls": "Bonjour ! Une pomme, s’il vous plaît. Merci beaucoup !",
+    "wort": "Merci beaucoup",
+    "sinn": "Vielen Dank",
+    "auftrag": "Hör die drei Teile einzeln im Kopf nach. Sprich sie langsam und dann in normalem Tempo als Kunde am Markt. Klopfe nach jedem Teil einmal.",
+    "tipp": "Lass zwischen Gruss, Wunsch und Dank eine kurze Pause.",
+    "schritt": "Beginne mit «Bonjour» und sprich den ganzen Wunsch vor dem nächsten Klopfen.",
+    "beispiel": "Ich sage «Bonjour !» Dann «Une pomme, s’il vous plaît.» Zum Schluss «Merci beaucoup !» Ich höre bei «merci» das i und klopfe insgesamt dreimal.",
+    "frage": "Welches Wort in «Salut, Lili !» endet beim Sprechen auf einen i-Laut? Antworte auf Französisch.",
+    "antworten": [
+      "Lili",
+      "Salut"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Lili» endet hörbar auf i. Am Ende von «Salut» hörst du einen ü-Laut.",
+    "wechsel": "Sprich «Bonsoir ! Un jus, s’il vous plaît. Merci !» mit denselben Pausen. Wo hörst du am Schluss ein i?",
+    "pruefen": "Ich mache nach «Bonsoir» und nach der Bitte eine Pause. Das i klingt am Ende von «Merci».",
+    "grenze": "Wie verständlich die Aussprache für andere klingt, lässt sich nur beim Zuhören beurteilen."
+  },
+  {
+    "code": "FS1F.5.C.1.b",
+    "klasse": 5,
+    "titel": "Eine Brücke aus Lauten",
+    "ziel": "Du bindest beim Vorlesen einen Begleiter an das nächste Wort.",
+    "wissen": "Bei «les amis» hörst du zwischen den Wörtern ein stimmhaftes s wie ein leises Summen. Bei «les livres» fehlt diese Brücke.",
+    "impuls": "Les enfants regardent les oiseaux et les lapins.",
+    "wort": "les oiseaux",
+    "sinn": "die Vögel",
+    "auftrag": "Sprich jede Gruppe mit «les» allein und danach den ganzen Satz. Zeige mit einer Bogenbewegung, wo du ein summendes s mit dem nächsten Wort verbindest.",
+    "tipp": "Prüfe den Anfang des nächsten Wortes.",
+    "schritt": "Ziehe bei «les enfants» beide Wörter ohne Pause zusammen.",
+    "beispiel": "Ich verbinde «les enfants» und «les oiseaux» mit einem stimmhaften s. Bei «les lapins» beginne ich nach dem Begleiter direkt mit dem l.",
+    "frage": "Bei welcher Gruppe sprichst du zwischen den Wörtern ein stimmhaftes s? Antworte auf Französisch.",
+    "antworten": [
+      "les fleurs",
+      "les arbres"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Arbres» beginnt mit einem Vokallaut. Vor dem f von «fleurs» bleibt das s von «les» stumm.",
+    "wechsel": "Lies «Mes amis aiment mes dessins» laut. Vergleiche beide Gruppen mit «mes» und zeige die Lautbrücke.",
+    "pruefen": "Ich binde «mes amis» mit einem summenden s. Vor «dessins» folgt direkt der d-Laut.",
+    "grenze": "Lautverbindungen in anderen Satzstellungen sind damit noch nicht geklärt."
+  },
+  {
+    "code": "FS1F.5.C.2.a",
+    "klasse": 4,
+    "titel": "So klingt der König",
+    "ziel": "Du hörst, wie der französische Laut in «roi» klingt.",
+    "wissen": "«Roi» heisst König. Bei «oi» gleitet der Mund von einer runden Lippenstellung zu einem offenen a. Das klingt anders als das deutsche eu in neu.",
+    "impuls": "Le roi voit trois chats noirs.",
+    "wort": "trois chats noirs",
+    "sinn": "drei schwarze Katzen",
+    "auftrag": "Höre den Satz mit Blick auf die Wörter. Tippe bei jedem Wort mit dem Gleitlaut auf den Tisch. Sprich die Wörter langsam nach und vergleiche mit neu.",
+    "tipp": "Suche denselben Klang auch mitten im Wort.",
+    "schritt": "Achte zuerst auf «roi» und dann auf das folgende Verb.",
+    "beispiel": "Ich tippe bei «roi», «voit», «trois» und «noirs». Am Ende der Lautfolge öffnet sich mein Mund zum a. Bei neu endet der Laut anders.",
+    "frage": "In welchem Wort hörst du denselben Gleitlaut wie in «bois»? Antworte auf Französisch.",
+    "antworten": [
+      "poisson",
+      "poussin"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Poisson» enthält den Klang von «oi». Bei «poussin» hörst du für «ou» ein u.",
+    "wechsel": "Höre in Gedanken «Moi, je bois du lait». Sprich die Wörter mit dem Gleitlaut noch einmal und prüfe ihre Buchstaben.",
+    "pruefen": "«Moi» und «bois» enthalten beide «oi». «Lait» klingt am Ende anders.",
+    "grenze": "Das Erkennen mit sichtbarer Schrift belegt noch keine sichere Unterscheidung allein nach Gehör."
+  },
+  {
+    "code": "FS1F.5.C.2.b",
+    "klasse": 4,
+    "titel": "Frage mit denselben Wörtern",
+    "ziel": "Du zeigst mit der Stimme, ob du etwas fragst oder feststellst.",
+    "wissen": "Bei einer kurzen Frage kann die Stimme am Schluss steigen. Wenn du etwas feststellst, kannst du sie senken. Probiere beides selbst.",
+    "impuls": "Tu viens avec nous ? Tu viens avec nous.",
+    "wort": "avec nous",
+    "sinn": "mit uns",
+    "auftrag": "Sprich die Frage mit steigender Stimme, danach die Feststellung mit fallender Stimme. Zeichne den Verlauf mit der Hand nach. Erkläre, wann du auf eine Antwort wartest.",
+    "tipp": "Der Wortlaut bleibt gleich.",
+    "schritt": "Hebe beim ersten «nous» die Hand und die Stimme.",
+    "beispiel": "Bei «Tu viens avec nous ?» gehe ich nach oben und erwarte eine Antwort. Bei «Tu viens avec nous.» geht meine Hand abwärts. Ich stelle fest, dass du mitkommst.",
+    "frage": "Du sagst «Tu as fini» und hebst am Ende fragend die Stimme. Was möchtest du wissen?",
+    "antworten": [
+      "Wann die andere Person anfängt.",
+      "Ob die andere Person fertig ist."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ob mein Gegenüber schon fertig ist."
+    ],
+    "warum": "Der Ton macht aus «Tu as fini» eine Frage zum Fertigsein. Ein Beginn kommt im Satz nicht vor.",
+    "wechsel": "Sprich «Il dort» so, dass jemand mit Ja antworten könnte. Sage es danach als ruhige Feststellung. Was verändert sich?",
+    "pruefen": "«Il dort ?» spreche ich am Schluss höher. Bei «Il dort.» lasse ich die Stimme sinken. Es geht beide Male ums Schlafen.",
+    "grenze": "Wie das Kind feine Unterschiede fremder Stimmen deutet, bleibt offen."
+  },
+  {
+    "code": "FS1F.5.C.2.c",
+    "klasse": 6,
+    "titel": "Zwei Buchstaben für einen Laut",
+    "ziel": "Du stellst eine Vermutung auf, wie eine Buchstabengruppe klingt.",
+    "wissen": "Bei «roue», Rad, hörst du einen Laut wie das u in Hut. Lies und höre die nächsten Wörter im Vergleich.",
+    "impuls": "Une poule rouge court dans la cour.",
+    "wort": "Une poule rouge",
+    "sinn": "Ein rotes Huhn",
+    "auftrag": "Suche die gemeinsame Buchstabengruppe in den vier Wörtern für Huhn, rot, rennt und Hof. Sprich sie und vergleiche mit Hut. Formuliere eine Vermutung auf Deutsch.",
+    "tipp": "Achte auf den Laut nach dem ersten Mitlaut.",
+    "schritt": "Vergleiche «poule» und «rouge» Buchstabe für Buchstabe.",
+    "beispiel": "In «poule», «rouge», «court» und «cour» steht «ou». Hier höre ich dafür jeweils ein u wie in Hut. Zwei Buchstaben stehen für einen Laut.",
+    "frage": "In welchem Wort klingt der Vokal wie das u in Hut? Antworte auf Französisch.",
+    "antworten": [
+      "soupe",
+      "jupe"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Ou» in «soupe» klingt wie deutsches u. Das einzelne «u» in «jupe» klingt wie ü.",
+    "wechsel": "Prüfe deine Vermutung an «La souris joue sur le lit». Welche beiden Wörter passen und welches Wort mit einzelnem «u» klingt anders?",
+    "pruefen": "«Souris» und «joue» bestätigen den u-Laut. Bei «sur» höre ich einen ü-Laut.",
+    "grenze": "Wie gut die Vermutung auf weitere Lautfolgen übertragbar ist, bleibt offen."
+  },
+  {
+    "code": "FS1F.5.D.1.b",
+    "klasse": 5,
+    "titel": "Wo probt die Band?",
+    "ziel": "Du fragst nach Ort und Zeit und antwortest in ganzen Sätzen.",
+    "wissen": "«Où» fragt nach einem Ort, «quand» nach einem Zeitpunkt. «Je joue» heisst ich spiele und «tu joues» du spielst.",
+    "impuls": "Où joues-tu ? Je joue dans la salle de musique. Quand joues-tu ? Je joue le mercredi.",
+    "wort": "dans la salle de musique",
+    "sinn": "im Musikzimmer",
+    "auftrag": "Schreibe beide Fragen auf. Antworte als Musikerin oder Musiker, die oder der am Freitag im Hof spielt. Nutze «le vendredi» und «dans la cour». Lies den Dialog vor.",
+    "tipp": "Unterscheide die beiden Fragewörter.",
+    "schritt": "Beginne die Antwort auf «Où joues-tu ?» mit «Je joue dans».",
+    "beispiel": "«Où joues-tu ? Je joue dans la cour. Quand joues-tu ? Je joue le vendredi.» Prüfe das s bei «joues» in beiden Fragen.",
+    "frage": "Welche Frage passt zur Antwort «Je lis le soir», also ich lese am Abend? Antworte auf Französisch.",
+    "antworten": [
+      "Où lis-tu ?",
+      "Quand lis-tu ?"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Tu lis quand ?",
+      "Quand est-ce que tu lis ?"
+    ],
+    "warum": "«Le soir» ist eine Zeitangabe. «Où» würde einen Ort verlangen.",
+    "wechsel": "Nutze «Tu chantes» und «Je chante». Frage auf Französisch nach dem Ort und antworte, dass du in der Küche singst. Küche heisst «cuisine».",
+    "pruefen": "«Où chantes-tu ? Je chante dans la cuisine.» In der Frage passt «tu» zu «chantes».",
+    "grenze": "Das freie Bilden von Fragen mit weiteren Verben bleibt offen."
+  },
+  {
+    "code": "FS1F.5.D.2.a",
+    "klasse": 4,
+    "titel": "Ein Tuch, viele Tücher",
+    "ziel": "Du vergleichst Einzahl und Mehrzahl und beschreibst eine Vermutung.",
+    "wissen": "Ein Begleiter kann eine Menge zeigen. «La table» steht für den Tisch und «les tables» für mehrere Tische.",
+    "impuls": "La serviette, les serviettes. Le verre, les verres. La tasse, les tasses.",
+    "wort": "les verres",
+    "sinn": "die Gläser",
+    "auftrag": "Vergleiche das Tuch und die Tücher, das Glas und die Gläser, die Tasse und die Tassen mit den französischen Paaren. Was ändert sich bei den französischen Begleitern und Wortenden?",
+    "tipp": "Betrachte alle Wörter für mehrere Dinge zusammen.",
+    "schritt": "Lege «le verre» neben «les verres». Suche zwei Veränderungen.",
+    "beispiel": "Ich vermute, dass hier aus «le» und «la» bei mehreren Dingen «les» wird. An den drei Nomen steht hinten ein s. Im Deutschen ändern sich die Enden verschieden.",
+    "frage": "Welches Wortpaar zeigt einen Wechsel von einem zu mehreren Dingen? Antworte auf Französisch.",
+    "antworten": [
+      "la porte, les portes",
+      "la porte, la fenêtre"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Les portes» meint mehrere Türen. «La fenêtre» ist ein einzelnes Fenster.",
+    "wechsel": "Prüfe die Vermutung an «le jeu, les jeux». Welcher Teil stimmt und was ist anders?",
+    "pruefen": "Der Begleiter wird wie erwartet zu «les». Am Ende von «jeux» steht ein x statt eines s.",
+    "grenze": "Die Regel für weitere unregelmässige Mehrzahlformen bleibt offen."
+  },
+  {
+    "code": "FS1F.5.E.1.a",
+    "klasse": 3,
+    "titel": "Ein Etikett fürs Znüni",
+    "ziel": "Du schreibst kurze Wörter mit allen Zeichen genau ab.",
+    "wissen": "Ein kleiner Strich über einem Buchstaben gehört zum Wort. In «café» steht er über dem letzten Buchstaben.",
+    "impuls": "Du thé, du miel et de l’eau.",
+    "wort": "Du thé",
+    "sinn": "Tee",
+    "auftrag": "Beschrifte drei gedachte Gläser. Schreibe die Ausdrücke für Tee, Honig und Wasser im Wortlaut ab. Kontrolliere jedes Zeichen von hinten nach vorn.",
+    "tipp": "Auch der kleine Strich oben zwischen zwei Buchstaben zählt.",
+    "schritt": "Schreibe «du thé» und prüfe das letzte Zeichen.",
+    "beispiel": "Auf den Etiketten steht «du thé», «du miel» und «de l’eau». Ich sehe den Akzent über dem e beim Tee und den Apostroph beim Wasser.",
+    "frage": "Welcher Ausdruck aus «Du lait et du café» enthält einen Akzent? Antworte auf Französisch.",
+    "antworten": [
+      "du lait",
+      "du café"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "Nur «café» endet mit einem e mit Akzent. In «lait» steht kein Akzent.",
+    "wechsel": "Schreibe aus «Le vélo et l’école» beide Dinge mit Begleiter ab. Wo stehen Akzent und Apostroph?",
+    "pruefen": "«Le vélo» und «l’école». Beide Wörter haben ein «é». Vor «école» steht zusätzlich der Apostroph nach dem l.",
+    "grenze": "Die Schreibweise aus dem Gedächtnis wird beim Abschreiben kaum geprüft."
+  },
+  {
+    "code": "FS1F.5.E.1.b",
+    "klasse": 6,
+    "titel": "Frage an die Reisegruppe",
+    "ziel": "Du schreibst eine kurze Nachricht mit passenden Satzzeichen.",
+    "wissen": "Eine Frage endet mit einem Fragezeichen. «J’arrive.» ist eine Mitteilung, «Tu arrives ?» eine Frage.",
+    "impuls": "J’arrive à la gare. Tu viens aussi ? Super !",
+    "wort": "Tu viens aussi",
+    "sinn": "Kommst du auch",
+    "auftrag": "Schreibe eine Nachricht über deine Ankunft im Park. Frage, ob die andere Person auch kommt, und füge einen freudigen Ausruf an. Nutze «au parc». Vergleiche mit der Vorlage.",
+    "tipp": "Drei Absichten brauchen drei passende Satzenden.",
+    "schritt": "Beginne mit «J’arrive» samt Apostroph und ergänze den Ort.",
+    "beispiel": "Möglich ist «J’arrive au parc. Tu viens aussi ? Super !» Ich prüfe Apostroph, Punkt, Fragezeichen und Ausrufezeichen.",
+    "frage": "Du willst bei «On part demain» ausdrücklich nachfragen, ob es morgen losgeht. Wie schreibst du auf Französisch?",
+    "antworten": [
+      "On part demain ?",
+      "On part demain !"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "Est-ce qu’on part demain ?",
+      "Part-on demain ?"
+    ],
+    "warum": "Das Fragezeichen zeigt die Nachfrage. Mit Ausrufezeichen wird die Reise angekündigt oder ausgerufen.",
+    "wechsel": "Schreibe mit «J’aime le cinéma» eine Aussage und mit «et toi» eine Rückfrage. Kontrolliere Grossschreibung und Akzent.",
+    "pruefen": "«J’aime le cinéma. Et toi ?» Der zweite Satz beginnt gross. In «cinéma» steht ein «é».",
+    "grenze": "Die Rechtschreibung in einem längeren freien Text bleibt offen."
+  },
+  {
+    "code": "FS1F.5.E.2.a",
+    "klasse": 4,
+    "titel": "Die Spur des Akzents",
+    "ziel": "Du entdeckst, wo der Akzent in mehreren Wörtern steht.",
+    "wissen": "In «étoile» steigt der kleine Strich über dem e nach rechts oben. Dieses Zeichen nennt man Akut.",
+    "impuls": "Un éléphant regarde la télé en été.",
+    "wort": "en été",
+    "sinn": "im Sommer",
+    "auftrag": "Schreibe die Wörter für Elefant, Fernseher und Sommer ab. Tippe bei jedem «é» auf den Tisch. Was fällt dir bei den drei Wörtern auf?",
+    "tipp": "Manche Wörter tragen den Strich mehrmals.",
+    "schritt": "Beginne mit «éléphant» und suche auch nach dem l.",
+    "beispiel": "Ich schreibe «éléphant», «télé» und «été». Bei jedem Wort tippe ich zweimal. Alle sechs Striche steigen nach rechts an.",
+    "frage": "In welchem Wort stehen zwei nach rechts ansteigende Akzente? Antworte auf Französisch.",
+    "antworten": [
+      "vélo",
+      "bébé"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "Bei «bébé» tragen beide e einen Akut. In «vélo» kommt er einmal vor.",
+    "wechsel": "Vergleiche «école» und «élève». Schreibe beide ab. Was siehst du beim e nach dem l in «élève»?",
+    "pruefen": "Beide Wörter beginnen mit «é». In «élève» folgt nach dem l ein «è». Dieser Strich fällt nach rechts ab.",
+    "grenze": "Ob das Kind Akzente beim freien Schreiben selbst setzt, bleibt offen."
+  },
+  {
+    "code": "FS1F.5.E.2.b",
+    "klasse": 6,
+    "titel": "Die kleine Lücke verschwindet",
+    "ziel": "Du prüfst deine Schreibweise an einer Vorlage und suchst ein Muster.",
+    "wissen": "Ein Apostroph kann einen ausgelassenen Buchstaben anzeigen. Aus dem Begleiter vor «ami» wird in «l’ami» eine kurze Form.",
+    "impuls": "Le train, la gare, l’avion, l’école, l’île.",
+    "wort": "l’île",
+    "sinn": "die Insel",
+    "auftrag": "Lies die Reihe und decke sie ab. Schreibe alle fünf Ausdrücke aus dem Gedächtnis. Vergleiche und verbessere sie. Vermute, wann hier ein Apostroph steht.",
+    "tipp": "Prüfe zuerst den Anfang jedes Nomens.",
+    "schritt": "Vergleiche den Anfang von «train» mit dem von «avion».",
+    "beispiel": "Meine Kontrollreihe ist «le train, la gare, l’avion, l’école, l’île». Vor a, é und î finde ich hier den Apostroph direkt nach dem l. Ich ergänze fehlende Zeichen.",
+    "frage": "Welcher Ausdruck zeigt denselben verkürzten Begleiter wie «l’auto»? Antworte auf Französisch.",
+    "antworten": [
+      "l’orange",
+      "la banane"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Orange» beginnt mit einem Vokal und hat hier «l’» als Begleiter. Vor b bleibt «la» stehen.",
+    "wechsel": "Schreibe aus dem Gedächtnis die beiden Gruppen «l’image, le livre». Prüfe am Muster, wo die Lücke verschwindet.",
+    "pruefen": "«L’image» hat einen Apostroph ohne Zwischenraum vor dem i. In «le livre» bleibt der Abstand nach dem Begleiter.",
+    "grenze": "Was bei Wörtern mit h geschieht, lässt sich aus dieser Reihe nicht ableiten."
+  },
+  {
+    "code": "FS1F.5.F.1.a",
+    "klasse": 3,
+    "titel": "Mein erster Hörfortschritt",
+    "ziel": "Du hältst fest, was dir nach einer zweiten Runde besser gelingt.",
+    "wissen": "Ein Lerntagebuch zeigt einen kleinen Schritt. Du kannst zum Beispiel festhalten, dass du heute einen Gruss ohne Hilfe erkennst.",
+    "impuls": "Bonjour, petit chat ! Bonne nuit, petit chien !",
+    "wort": "Bonne nuit",
+    "sinn": "Gute Nacht",
+    "auftrag": "Höre zu und sage, welches Tier welchen Gruss bekommt. Nutze danach die Hilfe «chat» für Katze und «chien» für Hund. Hör nochmals. Halte fest, was zuerst ging und was jetzt gelingt.",
+    "tipp": "Auch ein Wort, das du zweimal sicher weisst, zählt.",
+    "schritt": "Halte zuerst fest, was du beim ersten Hören erkannt hast.",
+    "beispiel": "Mein Eintrag könnte so beginnen. Zuerst erkannte ich nur den Tagesgruss. Jetzt weiss ich, dass die Katze begrüsst wird und der Hund eine gute Nacht gewünscht bekommt.",
+    "frage": "Welcher Eintrag beschreibt nach dem Üben eines Lieds genau einen Lernfortschritt?",
+    "antworten": [
+      "Das Lied hat drei Strophen.",
+      "Jetzt singe ich den Anfang ohne Hilfe."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ich kann den Anfang jetzt allein singen."
+    ],
+    "warum": "Allein singen zeigt neues Können. Die Zahl der Strophen beschreibt das Lied.",
+    "wechsel": "Lies «Merci, maman ! Merci, papa !» zweimal. Sage es dann ohne Hinsehen und halte fest, welche Teile du behalten hast.",
+    "pruefen": "Möglicher Eintrag. Ich wusste beide Dankeswörter und die Reihenfolge von «maman» und «papa». Vergleiche mit deinem Versuch.",
+    "grenze": "Ein einzelner Eintrag zeigt noch keinen längerfristigen Lernverlauf."
+  },
+  {
+    "code": "FS1F.5.F.1.b",
+    "klasse": 6,
+    "titel": "Mein nächstes Sprachziel",
+    "ziel": "Du schätzt deinen Lernstand ein und formulierst ein überprüfbares Ziel.",
+    "wissen": "Ein kleines Ziel nennt eine Handlung und eine Probe. Etwa morgen ohne Vorlage zwei Farben nennen und danach vergleichen.",
+    "impuls": "Je voudrais une soupe et un verre d’eau. Combien ça coûte ?",
+    "wort": "Combien ça coûte",
+    "sinn": "Wie viel kostet das",
+    "auftrag": "Lies die Bestellung. Versuche sie danach ohne Hinsehen. Prüfe Suppe, Wasser und Preisfrage einzeln. Wähle ein Ziel für die nächste Runde und sage, wie du es prüfen willst.",
+    "tipp": "Beginne bei einem Teil, für den du noch Hilfe brauchtest.",
+    "schritt": "Falls alles gelingt, tausche bei der nächsten Probe die Suppe gegen «une salade».",
+    "beispiel": "Beispiel nach zwei sicheren Teilen. Suppe und Wasser konnte ich bestellen. Morgen möchte ich «Combien ça coûte ?» ohne Hilfe anschliessen. Ich prüfe das mit einem zweiten Versuch.",
+    "frage": "Du kannst Tiere benennen, brauchst aber noch Hilfe bei ihren Farben. Welches Ziel passt genau zu dieser Lücke?",
+    "antworten": [
+      "Morgen beschreibe ich zwei Tiere und nenne ihre Farben ohne Hilfe.",
+      "Morgen lese ich fünf weitere Tiernamen."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Morgen bei zwei Tieren ohne Hilfe die Farbe nennen."
+    ],
+    "warum": "Die Beschreibung schliesst Farben ein. Zusätzliche Tiernamen allein prüfen diese Lücke nicht.",
+    "wechsel": "Teste «Où est la gare ? À gauche.» Du kannst die Frage schon und vergisst «à gauche», links. Formuliere ein Ziel mit einer Probe.",
+    "pruefen": "Morgen will ich auf die Frage ohne Hinsehen «À gauche» antworten und nach links zeigen. Danach vergleiche ich mit der Vorlage.",
+    "grenze": "Das Erreichen des Ziels lässt sich erst bei der nächsten Probe beurteilen."
+  },
+  {
+    "code": "FS1F.6.A.1.a",
+    "klasse": 3,
+    "titel": "Postkarte vom Genfersee",
+    "ziel": "Du ordnest eine Stadt und einen See der französischsprachigen Schweiz zu.",
+    "wissen": "Genf heisst auf Französisch «Genève». Die Stadt liegt in der französischsprachigen Schweiz. «Un lac» ist ein See.",
+    "impuls": "Bonjour de Genève ! Je suis au bord du lac Léman. Je vois le Jet d’eau.",
+    "wort": "au bord du lac",
+    "sinn": "am Seeufer",
+    "auftrag": "Zeichne für die Postkarte einen See mit einem hohen Wasserstrahl. Beschrifte Stadt und See auf Französisch. Sage auf Deutsch, wo du bist und was du siehst.",
+    "tipp": "Der Wasserstrahl ist ein Wahrzeichen von Genf.",
+    "schritt": "Nach «Bonjour de» steht der Stadtname. «Lac Léman» ist der Genfersee.",
+    "beispiel": "Ich schreibe «Genève» ans Ufer und «Lac Léman» ins Wasser. In Genf am Genfersee sehe ich den hohen Wasserstrahl «Jet d’eau».",
+    "frage": "Auf einer Karte des Genfersees steht «Lausanne, ville au bord du lac Léman». «Ville» bedeutet Stadt. Welche Stadt nennt die Karte?",
+    "antworten": [
+      "Genf.",
+      "Lausanne."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Die Stadt Lausanne.",
+      "Lausanne"
+    ],
+    "warum": "«Lausanne» nennt hier die Stadt, «lac Léman» den See. Genf ist eine andere Stadt am See.",
+    "wechsel": "Auf der Rückseite einer Karte steht «De Genève à Lausanne sur le lac Léman». «De» heisst hier von und «à» nach. Zeichne die Fahrtrichtung und nenne das Gewässer.",
+    "pruefen": "Der Pfeil beginnt bei Genf und endet bei Lausanne. Die Reise führt über den Genfersee.",
+    "grenze": "Andere Regionen der französischsprachigen Schweiz kommen auf der Karte noch nicht vor."
+  },
+  {
+    "code": "FS1F.6.A.1.b",
+    "klasse": 4,
+    "titel": "Ein Bild zum Abschied",
+    "ziel": "Du vergleichst zwei Rituale zum Abschluss eines Schuljahres.",
+    "wissen": "Eine Erinnerung kann viele Formen haben. «Un souvenir» ist ein Andenken. Die beiden beschriebenen Schulklassen sind erfunden.",
+    "impuls": "À Lausanne, le dernier jour d’école, chaque enfant dessine une fleur. On colle toutes les fleurs sur une grande affiche.",
+    "wort": "une grande affiche",
+    "sinn": "ein grosses Plakat",
+    "auftrag": "In einer Berner Klasse schreibt am letzten Schultag jedes Kind einen guten Wunsch. Alle Wünsche kommen in ein Heft. Vergleiche Anlass, Beitrag und gemeinsames Ergebnis mit der Klasse in Lausanne.",
+    "tipp": "Was machen die Kinder einzeln, was entsteht aus allen Teilen?",
+    "schritt": "«On colle» bedeutet wir kleben. Wo landen die Blumen?",
+    "beispiel": "Beide Klassen schaffen am letzten Schultag etwas zusammen. In Lausanne zeichnen die Kinder Blumen für ein Plakat. In Bern schreiben sie Wünsche für ein Heft.",
+    "frage": "In einer Klasse winken die Kinder zum Abschied. In der anderen sagen sie am Schluss «Au revoir». Was haben die beiden beschriebenen Rituale gemeinsam?",
+    "antworten": [
+      "Sie beenden die gemeinsame Zeit.",
+      "Sie beginnen die gemeinsame Zeit."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Beide dienen dem Abschied."
+    ],
+    "warum": "Winken zum Abschied und «Au revoir» gehören hier zum Schluss. Eine Begrüssung wäre ein Beginn.",
+    "wechsel": "Eine Klasse sagt vor dem Essen «Bon appétit !», eine andere wünscht sich auf Deutsch guten Appetit. Vergleiche Anlass, Sinn und Sprache.",
+    "pruefen": "Beide wünschen sich vor dem Essen guten Appetit. Die eine Klasse sagt es auf Französisch, die andere auf Deutsch.",
+    "grenze": "Aus zwei Beispielen lassen sich keine festen Gewohnheiten ganzer Regionen ableiten."
+  },
+  {
+    "code": "FS1F.6.A.1.c",
+    "klasse": 6,
+    "titel": "Mögen alle Fussball?",
+    "ziel": "Du prüfst eine pauschale Behauptung an Gegenbeispielen.",
+    "wissen": "«Tout le monde» bedeutet alle. Eine Aussage über alle gerät schon durch eine einzige Ausnahme ins Wanken.",
+    "impuls": "Dans notre quartier à Genève, je joue au foot. Mon voisin n’aime pas le foot. Il préfère le vélo. Ma sœur n’aime pas le foot non plus. Elle danse.",
+    "wort": "Il préfère le vélo",
+    "sinn": "Er fährt lieber Velo",
+    "auftrag": "Jemand behauptet, alle Figuren in dieser Geschichte aus Genf mögen Fussball. Nenne zwei Gegenbeispiele. Formuliere eine vorsichtige Aussage über die Gruppe.",
+    "tipp": "Achte darauf, welche Figur gerade beschrieben wird.",
+    "schritt": "«Mon voisin» heisst mein Nachbar. «N’aime pas» bedeutet mag nicht.",
+    "beispiel": "Der Nachbar mag Fussball nicht und fährt lieber Velo. Die Schwester mag Fussball ebenfalls nicht und tanzt. Die drei haben unterschiedliche Freizeitinteressen.",
+    "frage": "In einer Geschichte aus Lyon wohnt ein Kind in einem Einfamilienhaus und ein anderes in einer Wohnung in einem Mehrfamilienhaus. Welche Aussage folgt daraus sicher?",
+    "antworten": [
+      "Alle Kinder dort wohnen im selben Haustyp.",
+      "Die Geschichte zeigt zwei Wohnformen."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Im Text kommen unterschiedliche Wohnformen vor."
+    ],
+    "warum": "Die Geschichte nennt zwei Beispiele. Sie beschreibt nicht die Wohnform aller Kinder in Lyon.",
+    "wechsel": "Lies «À Fribourg, Luc va à pied. Ana prend le bus.» Berichtige die Behauptung, beide gingen zu Fuss. «À pied» heisst zu Fuss.",
+    "pruefen": "Luc geht zu Fuss und Ana fährt im Bus. Über andere Kinder in Freiburg wissen wir dadurch nichts.",
+    "grenze": "Wie das Kind eigene feste Vorstellungen im Alltag überprüft, bleibt offen."
+  },
+  {
+    "code": "FS1F.6.B.1.a",
+    "klasse": 3,
+    "titel": "Zum ersten Mal im Sprachspiel",
+    "ziel": "Du beschreibst, wie ein französischer Spielvorschlag auf dich wirkt.",
+    "wissen": "Ein Eindruck gehört dir. Ein anderes Kind darf anders empfinden. «À toi» heisst du bist dran.",
+    "impuls": "Bienvenue dans notre classe à Genève ! On joue avec les mots. À toi !",
+    "wort": "On joue avec les mots",
+    "sinn": "Wir spielen mit Wörtern",
+    "auftrag": "Stell dir den Besuch in der Klasse vor. Welche Worte machen dich neugierig oder unsicher? Beschreibe dein Gefühl und was du jetzt gern tun würdest.",
+    "tipp": "Du darfst auch zwei Gefühle nennen.",
+    "schritt": "Beginne mit dem Moment, in dem du an die Reihe kommst.",
+    "beispiel": "Zum Beispiel macht mich «À toi» etwas nervös. Ich möchte das Spiel trotzdem ausprobieren und zuerst einmal zuschauen. Mein Eindruck bezieht sich auf die Einladung.",
+    "frage": "Welcher Satz beschreibt einen persönlichen Eindruck nach einem französischen Lied?",
+    "antworten": [
+      "Der Refrain macht mir Mut zum Mitsingen.",
+      "Das Lied enthält einen Refrain."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Ich bekomme Lust, den Refrain mitzusingen."
+    ],
+    "warum": "Mut oder Lust beschreibt ein eigenes Gefühl. Das Vorhandensein des Refrains beschreibt nur das Lied.",
+    "wechsel": "Eine Klasse ruft «Viens danser avec nous !», also komm zu uns tanzen. Nenne deinen Eindruck und einen Wunsch für den Anfang.",
+    "pruefen": "Möglich ist Freude über die Einladung und der Wunsch, zuerst die Schritte zu sehen. Andere Gefühle passen mit Bezug zur Szene ebenfalls.",
+    "grenze": "Die Reaktion auf einen vorgestellten Besuch kann sich bei einer echten Begegnung ändern."
+  },
+  {
+    "code": "FS1F.6.C.1.a",
+    "klasse": 4,
+    "titel": "Das Tauschfest",
+    "ziel": "Du beschreibst einen erfundenen Festbrauch einer Klasse in der Westschweiz.",
+    "wissen": "Wenn du einen Brauch beobachtest, achte auf Gegenstände, Handlungen und Reihenfolge. «Un jouet» ist ein Spielzeug.",
+    "impuls": "Pour notre fête à Neuchâtel, chaque enfant apporte un jouet. On présente les jouets. Puis on échange les jouets.",
+    "wort": "on échange les jouets",
+    "sinn": "wir tauschen die Spielsachen",
+    "auftrag": "Stelle den Festablauf in drei Standbildern dar. Erkläre auf Deutsch, was die Kinder mitbringen und was danach nacheinander passiert.",
+    "tipp": "Nutze für jedes Bild eine andere Handbewegung.",
+    "schritt": "«On présente» bedeutet wir stellen vor. Was zeigen die Kinder?",
+    "beispiel": "Zuerst trage ich ein gedachtes Spielzeug herein. Dann zeige ich es allen. Zuletzt gebe ich es ab und nehme dafür ein anderes. So sieht man den Tausch.",
+    "frage": "Beim beschriebenen Fest gilt «On danse avant le repas». «Avant» bedeutet vor und «le repas» das Essen. Wann wird getanzt?",
+    "antworten": [
+      "Nach dem Essen.",
+      "Vor dem Essen."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Bevor gegessen wird."
+    ],
+    "warum": "«Avant» legt den Tanz vor das Essen. Danach hiesse «après».",
+    "wechsel": "Lies «À notre fête, on décore les tables. Puis on partage un gâteau.» Beschreibe die beiden Handlungen. «Partager» bedeutet teilen.",
+    "pruefen": "Zuerst schmücken sie die Tische. Anschliessend teilen sie einen Kuchen. «Puis» zeigt die Reihenfolge.",
+    "grenze": "Die erfundene Szene belegt keinen örtlich verbreiteten Festbrauch."
+  },
+  {
+    "code": "FS1F.6.C.1.b",
+    "klasse": 5,
+    "titel": "Ein Samstag auf dem Markt",
+    "ziel": "Du vergleichst eine Geschichte aus Lausanne mit einem eigenen Einkauf.",
+    "wissen": "Beim Vergleichen hilft eine feste Frage wie Was kaufen wir wo ein? «Au marché» bedeutet auf dem Markt.",
+    "impuls": "À Lausanne, le samedi, je vais au marché avec mon oncle. Nous achetons du pain et des tomates.",
+    "wort": "avec mon oncle",
+    "sinn": "mit meinem Onkel",
+    "auftrag": "Beschreibe den Einkauf aus der Geschichte. Vergleiche ihn mit einem eigenen oder erfundenen Einkauf. Nenne eine Gemeinsamkeit und einen Unterschied.",
+    "tipp": "Vergleiche zum Beispiel Ort, Tag oder Lebensmittel.",
+    "schritt": "«Nous achetons» bedeutet wir kaufen. Schau auf die Wörter danach.",
+    "beispiel": "Das Kind kauft samstags mit seinem Onkel auf dem Markt Brot und Tomaten. Beim erfundenen Einkauf hole ich Brot im Laden. Gleich ist das Brot, verschieden ist der Einkaufsort.",
+    "frage": "Eine Klasse schreibt «On joue aux échecs dehors.» Sie spielt Schach im Freien. Die Vergleichsklasse spielt Schach im Zimmer. Was ist gleich?",
+    "antworten": [
+      "Das Spiel.",
+      "Der Spielort."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Beide spielen Schach."
+    ],
+    "warum": "Beide Klassen spielen Schach. Draussen und im Zimmer sind unterschiedliche Orte.",
+    "wechsel": "«Le mercredi, je vais à la bibliothèque à pied.» Vergleiche mit einem Bibliotheksbesuch am Mittwoch mit dem Velo. Was ist gleich und was anders?",
+    "pruefen": "Tag und Ziel sind gleich. Die Figur geht zu Fuss, das andere Kind fährt mit dem Velo. «À pied» zeigt den Unterschied.",
+    "grenze": "Ein einzelner Einkauf zeigt noch keine festen Gewohnheiten einer Region."
+  },
+  {
+    "code": "FS1F.6.C.1.c",
+    "klasse": 6,
+    "titel": "Antwort an die Zeichenklasse",
+    "ziel": "Du verfasst eine erste Nachricht und fragst nach einer Gewohnheit einer französischsprachigen Klasse.",
+    "wissen": "Eine passende Rückfrage zeigt Interesse. «Et chez vous ?» bedeutet und bei euch? Hier übst du mit erfundenen Klassen.",
+    "impuls": "Bonjour de Sion ! Chaque vendredi, on dessine dehors. Et chez vous, que faites-vous le vendredi ?",
+    "wort": "on dessine dehors",
+    "sinn": "wir zeichnen draussen",
+    "auftrag": "Entwirf auf Französisch eine Antwort für das Rollenspiel. Grüsse, berichte von einem erfundenen Freitag und frage, was die Klasse draussen zeichnet. Nutze «on lit» für wir lesen. Verschicke nichts.",
+    "tipp": "Nimm die Zeichnung als Thema für deine Frage.",
+    "schritt": "Beginne mit «Bonjour ! Le vendredi, on lit.» Frage mit «Que dessinez-vous».",
+    "beispiel": "Etwa «Bonjour ! Le vendredi, on lit. Que dessinez-vous dehors ?» Ich beantworte die Freitagsfrage und greife den Zeichenunterricht auf.",
+    "frage": "Eine Klasse schreibt «On prépare une fête». Wie fragst du auf Französisch, wann ihr Fest ist?",
+    "antworten": [
+      "Où a lieu votre fête ?",
+      "Quand a lieu votre fête ?"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "C’est quand, votre fête ?",
+      "Quand est votre fête ?"
+    ],
+    "warum": "«Quand» fragt nach dem Zeitpunkt. «Où» würde nach dem Ort fragen.",
+    "wechsel": "Antworte im Spiel auf «On chante le matin. Et vous ?» mit einer Begrüssung, eurer erfundenen Musikzeit am Abend und einer Frage nach dem Lied. Verwende «quelle chanson».",
+    "pruefen": "Möglich ist «Salut ! On chante le soir. Quelle chanson chantez-vous ?» Der Abend und die Frage nach dem Lied gehören beide hinein.",
+    "grenze": "Die Station übt eine Kontaktaufnahme. Ein echter Austausch und das Reagieren auf Antworten bleiben offen."
+  }
+]

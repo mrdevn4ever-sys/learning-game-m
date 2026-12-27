@@ -71,15 +71,16 @@ public struct Werkstattregister: Sendable {
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
     /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
     public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "", mitLabor: Bool = false,
-                          mitStationen: Bool = false, mitDeutsch: Bool = false) -> [Primarstufen.Aufbau] {
+                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false) -> [Primarstufen.Aufbau] {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         if nurLücken {
             func fehlt(_ code: String) -> Bool {
+                if mitSprachen { return ohneSprachbezug(code) }
                 if mitDeutsch { return ohneLernangebot(code) }
                 if mitStationen { return ohneStationsbezug(code) }
                 return mitLabor ? ohneLaborbezug(code) : ohneBezug(code)
             }
-            return aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text, mitLabor: mitLabor, mitStationen: mitStationen, mitDeutsch: mitDeutsch).filter { zeile in
+            return aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text, mitLabor: mitLabor, mitStationen: mitStationen, mitDeutsch: mitDeutsch, mitSprachen: mitSprachen).filter { zeile in
                 let codes = plan.stufen(zeile, zyklus: zyklus).map(zeile.verweis)
                 if let genau = codes.first(where: { $0.uppercased() == text.uppercased() }) {
                     return fehlt(genau)
@@ -97,12 +98,16 @@ public struct Werkstattregister: Sendable {
             $0.aufgabe.fach == fach && ($0.aufgabe.titel.localizedStandardContains(text)
                 || $0.ziel.localizedStandardContains(text) || $0.id.localizedStandardContains(text))
         }.map(\.code))
-        if (mitLabor || mitStationen || mitDeutsch) && fach == .informatik {
+        if (mitLabor || mitStationen || mitDeutsch || mitSprachen) && fach == .informatik {
             passend.formUnion(Medienauftrag.alle.filter {
                 labor($0.code) != nil && ($0.titel.localizedStandardContains(text) || $0.ziel.localizedStandardContains(text))
             }.map(\.code))
         }
-        if mitStationen || mitDeutsch {
+        if mitSprachen {
+            passend.formUnion(Lernstation.liste(fach).filter {
+                $0.passt(in: kanton) && $0.enthält(text) && mitSprachstation($0.code) != nil
+            }.map(\.code))
+        } else if mitStationen || mitDeutsch {
             let liste = mitDeutsch && fach == .deutsch ? Lernstation.deutsch : Lernstation.alle
             passend.formUnion(liste.filter {
                 $0.fach == fach && $0.enthält(text) && lernangebot($0.code) != nil

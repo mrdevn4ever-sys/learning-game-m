@@ -3,11 +3,26 @@ import Foundation
 /// Nur die feste Passage wird an die lokale Stimme übergeben. Das Journal
 /// enthält weder den abgespielten Text noch eine Aufnahme oder eine Stimme.
 public struct Stationsstimme: Sendable, Equatable {
+    public enum Passage: Codable, Hashable, Sendable {
+        case auftrag, hilfe(Int), frage
+        public var ziel: Ziel {
+            switch self {
+            case .auftrag: .auftrag
+            case .hilfe(let i): .hilfe(i)
+            case .frage: .frage
+            }
+        }
+    }
+
     public enum Ziel: Codable, Hashable, Sendable {
         case auftrag, vorlage, hilfe(Int), frage, antwort(Int)
 
+        case abschnitt(Passage, Int), wort
+
         public var titel: String {
             switch self {
+            case .abschnitt(let p, let i): p.ziel.titel + " · Teil \(i + 1)"
+            case .wort: "Ausdruck"
             case .auftrag: "Auftrag"
             case .vorlage: "Textvorlage"
             case .hilfe(let i): "Hilfe \(i)"
@@ -72,13 +87,29 @@ public struct Stationsstimme: Sendable, Equatable {
     }
 }
 
+public struct Sprachstück: Equatable, Sendable {
+    public let text: String
+    public let fach: Reisefach
+
+    /// Die Redaktion setzt zielsprachliche Teile paarweise in «…».
+    public static func teilen(_ s: String, fach: Reisefach) -> [Self] {
+        let teile = s.split(omittingEmptySubsequences: false) { $0 == "«" || $0 == "»" }
+        return teile.enumerated().compactMap { i, teil in
+            let text = String(teil).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return nil }
+            return Self(text: text, fach: i.isMultiple(of: 2) ? .deutsch : fach)
+        }
+    }
+}
+
 public extension Stationsjournal.Blatt {
-    func vorlesetext(_ ziel: Stationsstimme.Ziel) -> String? {
-        guard station.fach == .deutsch else { return nil }
+    private func grundtext(_ ziel: Stationsstimme.Ziel) -> String? {
+        guard station.fach == .deutsch || station.fremdsprache else { return nil }
         switch ziel {
         case .auftrag where !prüft:
             return [station.titel, station.ziel, station.wissen, station.auftrag].joined(separator: " … ")
         case .vorlage where !prüft: return station.impuls
+        case .wort where worthilfe && !prüft: return station.wort
         case .hilfe(let nummer) where !prüft && nummer > 0 && nummer <= tipps:
             return [station.tipp, station.schritt, station.beispiel][nummer - 1]
         case .frage where prüft: return station.frage
@@ -86,4 +117,26 @@ public extension Stationsjournal.Blatt {
         default: return nil
         }
     }
+
+    func teile(_ p: Stationsstimme.Passage) -> [Sprachstück] {
+        guard station.fremdsprache, let text = grundtext(p.ziel), text.contains("«") else { return [] }
+        return Sprachstück.teilen(text, fach: station.fach)
+    }
+
+    func passage(_ ziel: Stationsstimme.Ziel) -> Sprachstück? {
+        if case .abschnitt(let p, let i) = ziel {
+            let gruppe = teile(p)
+            return gruppe.indices.contains(i) ? gruppe[i] : nil
+        }
+        guard let text = grundtext(ziel) else { return nil }
+        switch ziel {
+        case .wort, .vorlage: return Sprachstück(text: text, fach: station.fach)
+        case .antwort: return Sprachstück(text: text, fach: station.zielsprache == true ? station.fach : .deutsch)
+        default:
+            guard !station.fremdsprache || !text.contains("«") else { return nil }
+            return Sprachstück(text: text, fach: .deutsch)
+        }
+    }
+
+    func vorlesetext(_ ziel: Stationsstimme.Ziel) -> String? { passage(ziel)?.text }
 }

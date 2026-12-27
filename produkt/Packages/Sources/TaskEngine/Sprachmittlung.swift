@@ -108,7 +108,7 @@ public struct Sprachmittlung: Decodable, Sendable, Identifiable {
         }
     }
 
-    public enum Vergleich: Hashable, Sendable {
+    public enum Vergleich: Hashable, Sendable, Codable {
         case leer, zuLang, offen, passend, teilweise([Int]), vergleichen(Int), reihenfolge
     }
 
@@ -125,14 +125,14 @@ public struct Sprachmittlung: Decodable, Sendable, Identifiable {
 /// Der Zustand der ersten Abgabe wird durch spätere Hilfe oder eine nachträglich
 /// geöffnete Lesefassung nicht umgeschrieben. Rohtexte werden nicht gespeichert.
 public struct Nachrichtenrunde: Sendable {
-    public enum Zugang: String, Sendable {
+    public enum Zugang: String, Sendable, Codable {
         case ohneTon = "Kein Wiedergabestart bestätigt"
         case ton = "Ton gestartet, Lesefassung blieb zu"
         case mitlesen = "Ton gestartet und Lesefassung geöffnet"
         case lesen = "Lesefassung geöffnet, kein Tonstart bestätigt"
     }
 
-    public struct Versuch: Equatable, Sendable {
+    public struct Versuch: Equatable, Sendable, Codable {
         public let stand: Sprachmittlung.Vergleich
         public let zugang: Zugang
         public let hilfen: Int

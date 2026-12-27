@@ -15,6 +15,7 @@ struct LernsucheView: View {
     @State private var ergebnis = Lernsuche.Ergebnis.leer
     @State private var bruchaufgabe: Bruchwerkstatt?
     @State private var nummer = 0
+    @State private var karten = [Lernstation]()
     private var profil: String { "\(kanton.rawValue)-\(stufe)" }
 
     var body: some View {
@@ -29,7 +30,7 @@ struct LernsucheView: View {
                     .privacySensitive()
                     .submitLabel(.search)
                     .onChange(of: frage) {
-                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil }
+                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = [] }
                     }
                     .onSubmit { suchen(frage) }
                     .accessibilityIdentifier("lernsuche-frage")
@@ -56,6 +57,21 @@ struct LernsucheView: View {
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
             } else {
+                if !karten.isEmpty {
+                    Section("Aus deinem Wortschatz") {
+                        ForEach(karten) { s in
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(s.wort ?? "").font(.title2.bold()).environment(\.locale, s.fach.sprachort)
+                                    .accessibilityIdentifier("lernsuche-ausdruck-" + s.code)
+                                Text(s.sinn ?? "").font(.title3)
+                                DisclosureGroup("Im Beispiel lesen") {
+                                    Text(s.impuls ?? "").environment(\.locale, s.fach.sprachort)
+                                }
+                                Text("Chnobel · \(s.fach.titel) · \(s.klasse). Klasse · \(s.titel) · \(s.code)").font(.footnote)
+                            }.padding(.vertical, 6)
+                        }
+                    }
+                }
                 antwort.id(nummer)
             }
             if ergebnis != .leer {
@@ -102,7 +118,10 @@ struct LernsucheView: View {
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
                 beispiel("Vermuten und nachforschen", "lightbulb")
                 beispiel("Praktisch üben", "hand.tap")
-                if stufe >= 3 { beispiel("Hören und weitergeben", "ear") }
+                if stufe >= 3 {
+                    beispiel("Hören und weitergeben", "ear")
+                    beispiel(kanton == .luzern ? "Was bedeutet touch?" : "Was bedeutet un balai?", "character.book.closed")
+                }
             }
         case .zuLang:
             Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
@@ -127,13 +146,14 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchrechnung")
                 }
-            } else {
+            } else if karten.isEmpty {
                 Section("Das weiss ich aus diesen Lernseiten nicht.") {
                     Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
                     beispiel("Wasser", "drop")
                 }
                 .accessibilityIdentifier("lernsuche-offen")
             }
+        case .ähnlich where !karten.isEmpty: EmptyView()
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -228,6 +248,7 @@ struct LernsucheView: View {
         schreibt = false
         frage = ""
         ergebnis = index.frage(text)
+        karten = index.sprachkarten(text)
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
         bruchaufgabe = ergebnis == .unbekannt ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
@@ -236,6 +257,7 @@ struct LernsucheView: View {
     private func zurücksetzen() {
         frage = ""
         ergebnis = .leer
+        karten = []
         bruchaufgabe = nil
         nummer += 1
     }

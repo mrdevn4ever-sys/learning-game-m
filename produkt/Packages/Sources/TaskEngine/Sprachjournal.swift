@@ -1,0 +1,134 @@
+import Foundation
+
+/// Die Richtung gehört zur Karte. Dieselbe Wendung auf Deutsch zu erklären
+/// und sie selbst zu schreiben sind zwei getrennte Beobachtungen.
+public struct Sprachjournal: Equatable, Sendable {
+    public enum Richtung: String, Codable, CaseIterable, Sendable {
+        case verstehen, schreiben
+
+        public var titel: String { self == .verstehen ? "Verstehen" : "Selbst schreiben" }
+        public func aufgabe(_ s: Lernstation) -> String { (self == .verstehen ? s.wort : s.sinn) ?? "" }
+        public func erwartung(_ s: Lernstation) -> String { (self == .verstehen ? s.sinn : s.wort) ?? "" }
+        public func vergleich(_ eingabe: String, mit s: Lernstation) -> Abgleich? {
+            guard s.fremdsprache, eingabe.utf8.count <= 600 else { return nil }
+            let ziel = Lernstation.schreibform(erwartung(s))
+            let text = Lernstation.schreibform(eingabe)
+            guard !text.isEmpty else { return nil }
+            if text == ziel { return .gleich }
+            if text.lowercased() == ziel.lowercased() { return .schreibung }
+            if text.folding(options: .diacriticInsensitive, locale: nil) ==
+                ziel.folding(options: .diacriticInsensitive, locale: nil) { return .zeichen }
+            return .offen
+        }
+    }
+
+    public enum Abgleich: String, Codable, Sendable {
+        case gleich, schreibung, zeichen, offen, aufgedeckt
+
+        public var text: String {
+            switch self {
+            case .gleich: "Der Wortlaut stimmt mit der Karte überein."
+            case .schreibung: "Prüfe die grossen und kleinen Buchstaben."
+            case .zeichen: "Schau auf die Zeichen an den Buchstaben."
+            case .offen: "Anderer Wortlaut. Eine andere Formulierung kann auch passen. Vergleiche die Bedeutung im Satz."
+            case .aufgedeckt: "Karte zum Nachschauen geöffnet."
+            }
+        }
+    }
+
+    public enum Inhalt: Equatable, Codable, Sendable {
+        case karte(String, Richtung, Abgleich)
+        case nachricht(String, Int, Nachrichtenrunde.Versuch)
+    }
+
+    public struct Eintrag: Equatable, Sendable {
+        public let kanton: Reisekanton
+        public let klasse: Int
+        public let zeit: Int64
+        public let inhalt: Inhalt
+        public let bericht: String
+    }
+
+    public private(set) var einträge = [Eintrag]()
+    private struct Schlüssel: Hashable, Sendable {
+        let code: String
+        let richtung: Richtung
+    }
+    private var karte = [Schlüssel: Int]()
+    private var zeitgrenze = 0
+    private var zuletzt: Int64 = 0
+
+    mutating func gerätezeit(_ zeit: Int64) {
+        if zeit < zuletzt { zeitgrenze = einträge.count }
+        zuletzt = zeit
+    }
+
+    mutating func eintragen(_ inhalt: Inhalt, ort: Reisekanton, klasse: Int, nummer: Int, zeit: Int64) -> Bool {
+        guard nummer == einträge.count + 1 else { return false }
+        var text = "\(ort.rawValue) · \(klasse). Klasse · "
+        switch inhalt {
+        case .karte(let code, let richtung, let stand):
+            guard let s = Lernstation.finden(code), s.kanton == ort, s.klasse <= klasse,
+                  ort.fächer(stufe: klasse).contains(s.fach) else { return false }
+            text += "\(s.fach.titel) · \(code) · Wortkarte aus Klasse \(s.klasse)\n"
+            text += richtung.titel + " · " + richtung.aufgabe(s) + " → " + richtung.erwartung(s) + "\n" + stand.text
+            karte[Schlüssel(code: code, richtung: richtung)] = einträge.count
+        case .nachricht(let id, let nr, let v):
+            guard let serie = Sprachmittlung.alle.first(where: { $0.id == id }), serie.stufe == klasse,
+                  let fach = Reisefach(rawValue: serie.fach), ort.fächer(stufe: klasse).contains(fach),
+                  let code = serie.code(ort), serie.meldungen.indices.contains(nr),
+                  v.zugang != .ohneTon, !v.nachRückmeldung, (0...(nr == 0 ? 3 : 2)).contains(v.hilfen) else { return false }
+            let aufgabe = serie.meldungen[nr]
+            switch v.stand {
+            case .leer, .zuLang: return false
+            case .teilweise(let fehlt):
+                guard !fehlt.isEmpty, fehlt.count < aufgabe.teile.count,
+                      fehlt == Array(Set(fehlt)).sorted(), fehlt.allSatisfy(aufgabe.teile.indices.contains)
+                else { return false }
+            case .vergleichen(let i):
+                guard aufgabe.teile.indices.contains(i), !aufgabe.teile[i].verwechselt.isEmpty else { return false }
+            case .reihenfolge:
+                guard aufgabe.reihenfolge else { return false }
+            case .passend, .offen: break
+            }
+            text += "\(fach.titel) · \(code) · \(serie.titel) · Nachricht \(nr + 1)\n"
+            text += "Erster Vergleich · \(v.zugang.rawValue) · Geöffnete Hilfen \(v.hilfen). "
+            if v.nachBeispiel { text += "Beispiel geöffnet. " }
+            text += aufgabe.erkläre(v.stand)
+        }
+        einträge.append(Eintrag(kanton: ort, klasse: klasse, zeit: zeit, inhalt: inhalt, bericht: text))
+        return true
+    }
+
+    public static func vorrat(_ ort: Reisekanton, _ klasse: Int, _ fach: Reisefach) -> [Lernstation] {
+        guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
+        return Lernstation.fremd.filter { $0.kanton == ort && $0.fach == fach && $0.klasse <= klasse }
+    }
+
+    public func stand(_ s: Lernstation, _ richtung: Richtung, jetzt: Int64) -> Stationsjournal.Stand {
+        guard let i = karte[Schlüssel(code: s.code, richtung: richtung)] else { return .neu }
+        let e = einträge[i]
+        guard i >= zeitgrenze, jetzt >= zuletzt, e.zeit > 0,
+              case .karte(_, _, let wert) = e.inhalt else { return .zeitUnklar }
+        let ab = e.zeit + (wert == .gleich ? 259_200 : 86_400)
+        guard ab <= 253_402_300_799 else { return .zeitUnklar }
+        if jetzt >= ab { return .fällig }
+        return wert == .gleich ? .warten(ab) : .nochmals
+    }
+
+    public func sortieren(_ liste: [Lernstation], _ richtung: Richtung, jetzt: Int64) -> [Lernstation] {
+        func rang(_ s: Lernstation) -> Int {
+            switch stand(s, richtung, jetzt: jetzt) {
+            case .fällig: 0
+            case .neu: 1
+            case .nochmals: 2
+            case .zeitUnklar: 3
+            default: 4
+            }
+        }
+        func platz(_ s: Lernstation) -> Int { karte[Schlüssel(code: s.code, richtung: richtung)] ?? -1 }
+        return liste.sorted {
+            (rang($0), platz($0), $0.klasse, $0.code) < (rang($1), platz($1), $1.klasse, $1.code)
+        }
+    }
+}

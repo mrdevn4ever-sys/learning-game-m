@@ -1,0 +1,1329 @@
+[
+  {
+    "code": "FS1E.1.A.1.a",
+    "klasse": 3,
+    "titel": "Die Hände tanzen",
+    "ziel": "Du hörst zwei Befehle und zeigst die Bewegungen.",
+    "wissen": "Mit «your» sind hier deine eigenen Körperteile gemeint. «Your feet» sind deine Füsse.",
+    "impuls": "Show me your hands. Now touch your nose.",
+    "wort": "touch",
+    "sinn": "berühren",
+    "auftrag": "Hör zu. Halte deine Hände bereit und führe die beiden Aufträge der Reihe nach aus.",
+    "tipp": "Achte auf den Körperteil am Satzende.",
+    "schritt": "Öffne bei «show me» die Hände, als würdest du etwas zeigen.",
+    "beispiel": "Ich zeige beide Hände. Danach berühre ich meine Nase. Beim zweiten Hören prüfe ich die Reihenfolge.",
+    "frage": "Welche Bewegung verlangt «Point to your ears.»?",
+    "antworten": [
+      "Auf deine Ohren zeigen",
+      "Auf deine Augen zeigen"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Mit dem Finger auf die Ohren zeigen"
+    ],
+    "warum": "«Ears» sind die Ohren. Augen heissen «eyes».",
+    "wechsel": "Was machst du bei «Clap your hands. Show me your feet.»? Zeige es oder erkläre es.",
+    "pruefen": "Ich klatsche in die Hände und zeige dann meine Füsse. Das Klatschen kommt zuerst.",
+    "grenze": "Das Befolgen längerer Anweisungen ohne Gesten bleibt offen."
+  },
+  {
+    "code": "FS1E.1.A.2.a",
+    "klasse": 4,
+    "titel": "Eine Nacht im Schuh",
+    "ziel": "Du stellst dir beim Zuhören eine kleine Szene vor und spielst sie nach.",
+    "wissen": "«A mouse» ist eine Maus. Stell dir vor, wie gross ein Schuh für sie wäre.",
+    "impuls": "It is dark. A little mouse finds a shoe. In she goes. What a warm bed!",
+    "wort": "a warm bed",
+    "sinn": "ein warmes Bett",
+    "auftrag": "Mach aus einer Hand einen Schuh. Lass beim Zuhören einen Finger die Maus spielen. Erzähl, wie sie sich am Ende fühlen könnte.",
+    "tipp": "Was passiert, wenn die Maus den Schuh findet?",
+    "schritt": "Höre nochmals ab «In she goes» und bewege den Finger.",
+    "beispiel": "Mein Finger kriecht in die Hand und ruht dort. Vielleicht fühlt sich die Maus geborgen, weil ihr Bett warm ist.",
+    "frage": "Welches Bild passt zum Schluss von «A frog sits on a leaf. The leaf floats away.»?",
+    "antworten": [
+      "Ein Blatt sinkt zu Boden.",
+      "Ein Blatt treibt davon."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Das Blatt schwimmt weg."
+    ],
+    "warum": "«Floats away» beschreibt ein Wegtreiben. Vom Sinken ist keine Rede.",
+    "wechsel": "Stell dir «A cloud covers the moon. The garden goes dark.» vor. Spiele die Wolke mit der Hand.",
+    "pruefen": "Ich schiebe die Hand vor einen gedachten Mond. Danach liegt der Garten im Dunkeln.",
+    "grenze": "Wie intensiv ein Kind in eine Hörgeschichte eintaucht, lässt sich aus einer Bildwahl nicht ablesen."
+  },
+  {
+    "code": "FS1E.1.B.1.a",
+    "klasse": 3,
+    "titel": "Zweimal hinhören",
+    "ziel": "Du nutzt einen Hörtrick aus dem Deutschen und sagst, was er dir bringt.",
+    "wissen": "Auch bei einem deutschen Rätsel kannst du zuerst auf das Tier und dann auf die Farbe achten. «Red» heisst rot.",
+    "impuls": "Look at the bird. It has a yellow tail and blue wings.",
+    "wort": "wings",
+    "sinn": "Flügel",
+    "auftrag": "Höre zuerst auf das Tier. Höre noch einmal auf die Farben. Erkläre, was du beim zweiten Mal entdeckt oder bestätigt hast.",
+    "tipp": "Gib jedem Hördurchgang nur eine Aufgabe.",
+    "schritt": "Beginne mit «Look at» und lausche auf das nächste Tierwort.",
+    "beispiel": "Möglich ist, dass ich zuerst einen Vogel erkenne. Beim zweiten Mal höre ich Gelb für den Schwanz und Blau für die Flügel. Die getrennten Fragen helfen mir.",
+    "frage": "Du hörst «The boat is green. The flag is white.» nochmals, um die Farbe der Fahne zu finden. Bei welchem englischen Wort weisst du, dass gleich die Farbe der Fahne folgt?",
+    "antworten": [
+      "flag",
+      "boat"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Flag» nennt die Fahne, «boat» das Boot. Die Farbe folgt jeweils danach.",
+    "wechsel": "Probiere zwei Durchgänge im Kopf bei «The bag is big. The key is small.» Was ist gross, was klein?",
+    "pruefen": "Der Tasche ordne ich «big» zu, dem Schlüssel «small». Beim zweiten Durchgang prüfe ich gezielt die Grösse.",
+    "grenze": "Ob das Kind von sich aus nochmals hinhört, bleibt offen."
+  },
+  {
+    "code": "FS1E.1.B.1.b",
+    "klasse": 4,
+    "titel": "Das Konzert im Ohr",
+    "ziel": "Du erkennst im Englischen Wörter, die dir auf Deutsch ähnlich begegnen.",
+    "wissen": "Ein bekannter Klang hilft oft. «Banana» erinnert an Banane, auch wenn der Schluss anders klingt.",
+    "impuls": "Come to our concert! We have a guitar, a piano and a big drum.",
+    "wort": "guitar",
+    "sinn": "Gitarre",
+    "auftrag": "Höre die Einladung. Nenne zwei Wörter, die dich an deutsche Wörter erinnern. Was ist wohl geplant?",
+    "tipp": "Suche nach Klängen aus der Musik.",
+    "schritt": "Hör auf das Wort am Ende der Einladung im ersten Satz.",
+    "beispiel": "Ich höre «concert» wie Konzert und «guitar» wie Gitarre. Es ist ein Konzert mit Instrumenten geplant.",
+    "frage": "Welches englische Wort aus «Our hotel has a garden.» klingt ähnlich wie der deutsche Name für die Unterkunft?",
+    "antworten": [
+      "garden",
+      "hotel"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Hotel» klingt in beiden Sprachen ähnlich und bezeichnet die Unterkunft. «Garden» ist der Garten.",
+    "wechsel": "Hör dir beim Sprechen von «A tiger and a zebra» selbst zu. Welche zwei Tiernamen erkennst du wieder?",
+    "pruefen": "«Tiger» und «zebra» erinnern an Tiger und Zebra. Sprich sie einmal in jeder Sprache.",
+    "grenze": "Das Erkennen ähnlicher Wörter bei raschem Sprechen bleibt offen."
+  },
+  {
+    "code": "FS1E.1.B.1.c",
+    "klasse": 5,
+    "titel": "Durchsage vor dem Match",
+    "ziel": "Du vermutest ein Thema, hörst gezielt zu und prüfst deinen Hörtrick.",
+    "wissen": "Bei Sportdurchsagen sind Ort und Zeitpunkt oft wichtig. Nach «after» erfährst du, worauf du warten musst.",
+    "impuls": "The football field is wet. Our game starts after lunch. Please meet in the gym.",
+    "wort": "after lunch",
+    "sinn": "nach dem Mittagessen",
+    "auftrag": "Überlege vor dem Hören, was du als Teammitglied erfahren möchtest. Sage dann, wann es losgeht und wo ihr euch trefft. Welcher Hörtrick half dir?",
+    "tipp": "Trenne den Zustand des Platzes vom Treffpunkt.",
+    "schritt": "Höre noch einmal gezielt auf den Satz mit «meet».",
+    "beispiel": "Ich vermute, dass sich etwas ändert. Das Spiel beginnt nach dem Mittagessen. Wir treffen uns in der Turnhalle. Das gezielte Hören auf «meet» klärt den Ort.",
+    "frage": "Du suchst die Abfahrtszeit in «Meet at nine. The bus leaves at ten.» Auf welche englische Stelle hörst du gezielt?",
+    "antworten": [
+      "leaves at ten",
+      "meet at nine"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "The bus leaves at ten."
+    ],
+    "warum": "«Leaves» nennt hier die Abfahrt um zehn. Um neun ist das Treffen.",
+    "wechsel": "Bei «The show ends at four. Doors open at two.» interessiert dich der Einlass. Sag, welches Wort dich zur Zeit führt.",
+    "pruefen": "«Open» weist auf das Öffnen der Türen um zwei. Mit «ends» finde ich dagegen das Ende.",
+    "grenze": "Ob die Strategie auch bei einer ungewohnten Durchsage hilft, bleibt offen."
+  },
+  {
+    "code": "FS1E.2.A.1.c",
+    "klasse": 5,
+    "titel": "Die vertauschten Mappen",
+    "ziel": "Du liest eine Nachricht und findest heraus, wem welche Mappe gehört.",
+    "wissen": "«Mine» bedeutet hier meine eigene. «Yours» steht für deine. Achte darauf, wer die Nachricht schreibt.",
+    "impuls": "I took your green folder by mistake. Mine is green too, but it has a fox on it. Please bring mine tomorrow. I will bring yours.",
+    "wort": "by mistake",
+    "sinn": "aus Versehen",
+    "auftrag": "Lies die Nachricht aus der Sicht des Kindes, das sie erhält. Welche Mappe bringst du wann mit? Was bekommst du zurück?",
+    "tipp": "Beide Mappen sind grün. Suche ein weiteres Merkmal.",
+    "schritt": "Ersetze im Kopf «mine» durch die Mappe des schreibenden Kindes.",
+    "beispiel": "Ich bringe morgen die grüne Mappe mit dem Fuchs mit. Dafür bekomme ich meine eigene grüne Mappe zurück. Der Fuchs gehört zur Mappe des anderen Kindes.",
+    "frage": "Ein anderes Kind schreibt dir «I have your cap. Please bring my scarf on Monday.» Was sollst du am Montag mitbringen?",
+    "antworten": [
+      "Deine eigene Mütze",
+      "Den Schal des anderen Kindes"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Den fremden Schal"
+    ],
+    "warum": "«My scarf» ist der Schal des schreibenden Kindes. Deine Mütze hat es bereits.",
+    "wechsel": "Lies «My lunch box has stars. Yours has spots. Please keep yours.» Welche Dose behältst du? Begründe.",
+    "pruefen": "Ich behalte die Dose mit Punkten. Auf meine Dose verweist «yours», die andere trägt Sterne.",
+    "grenze": "Das Lesen längerer Nachrichten mit mehreren Beteiligten bleibt offen."
+  },
+  {
+    "code": "FS1E.2.A.2.a",
+    "klasse": 3,
+    "titel": "Der Hut der Katze",
+    "ziel": "Du findest in einem kurzen Vers einen Reim und eine Wiederholung.",
+    "wissen": "Bei «sun» und «fun» klingt das Ende gleich. So hörst du einen Reim.",
+    "impuls": "Hop, hop, little cat! Hop, hop, find your hat!",
+    "wort": "hat",
+    "sinn": "Hut",
+    "auftrag": "Lies beide Sätze laut. Tippe bei jedem wiederholten Hüpfwort auf den Tisch und sage das Reimpaar.",
+    "tipp": "Vergleiche den Anfang und das Ende der Sätze getrennt.",
+    "schritt": "Beginne mit zwei kleinen Schlägen zum ersten «Hop, hop».",
+    "beispiel": "Ich tippe insgesamt viermal zu «hop». Am Schluss reimen sich «cat» und «hat».",
+    "frage": "Welches englische Wort aus «A bee in a tree can see me.» reimt sich auf «bee» und nennt eine Pflanze?",
+    "antworten": [
+      "tree",
+      "me"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "Auch «me» klingt am Ende gleich. Nur «tree» bezeichnet einen Baum.",
+    "wechsel": "Finde in «Run, run in the sun!» den Reim. Wie oft hörst du das Wort fürs Rennen?",
+    "pruefen": "«Run» kommt zweimal vor und reimt sich auf «sun». Prüfe den Klang beim Vorlesen.",
+    "grenze": "Ob eigene Reime gelingen, bleibt offen."
+  },
+  {
+    "code": "FS1E.2.A.2.b",
+    "klasse": 6,
+    "titel": "Ein Schiff aus Papier",
+    "ziel": "Du zeichnest zu einer kleinen Geschichte und liest sie aus der Sicht einer Figur.",
+    "wissen": "«A puddle» ist eine Pfütze. Für eine Ameise kann sie wie ein Meer aussehen.",
+    "impuls": "An ant stands by a puddle. A paper boat comes close. The ant steps on board. A drop of rain rocks the boat.",
+    "wort": "on board",
+    "sinn": "an Bord",
+    "auftrag": "Betrachte beide Bilder und lies die Geschichte. Was erlebt die Ameise im letzten Moment? Zeichne, wie das vom Boot aus aussieht.",
+    "tipp": "Wähle die Sicht der winzigen Ameise.",
+    "schritt": "Setze den ersten Punkt für die Ameise neben deine Pfütze.",
+    "beispiel": "Auf dem ersten Bild wartet die Ameise am Rand. Auf dem zweiten steht sie an Bord. Ich zeichne den riesigen Tropfen über mir. Gleich wird er mein Boot schaukeln lassen.",
+    "frage": "Welche Szene passt zu «The snail looks up. A huge leaf keeps the rain off its shell.»?",
+    "antworten": [
+      "Die Schnecke sitzt oben auf dem nassen Blatt.",
+      "Die Schnecke ist unter dem Blatt geschützt."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ein Blatt schützt die Schnecke vor Regen."
+    ],
+    "warum": "«Looks up» lenkt den Blick nach oben. Dort hält das Blatt den Regen ab.",
+    "wechsel": "Zeichne die letzte Szene zu «A feather falls into a nest. A chick hides under the feather.» Was sieht das Küken vielleicht?",
+    "pruefen": "Die Feder liegt im Nest über dem Küken. Vielleicht sieht es von unten nur noch feine Federäste. Prüfe die Lage mit «under».",
+    "grenze": "Die Sicht der Figur wird in einer kurzen Bildfolge erprobt. Das Verstehen einer längeren Erzählung bleibt offen."
+  },
+  {
+    "code": "FS1E.2.B.1.a",
+    "klasse": 3,
+    "titel": "Was und wo im Park",
+    "ziel": "Du stellst beim Lesen zwei Fragen, die du schon aus deutschen Texten kennst.",
+    "wissen": "Frage zuerst nach dem Ereignis und dann nach dem Ort. «At school» bedeutet in der Schule.",
+    "impuls": "Puppet show today! Come to the park. Look for the red tent.",
+    "wort": "red tent",
+    "sinn": "rotes Zelt",
+    "auftrag": "Lies das Plakat. Frage dich, was stattfindet und wo du es findest. Welche Frage hilft dir beim Suchen am meisten?",
+    "tipp": "Ein Ort kann noch genauer beschrieben sein.",
+    "schritt": "Suche zuerst den Platz hinter «come to».",
+    "beispiel": "Heute gibt es ein Puppentheater im Park. Die Wo-Frage hilft mir, denn das rote Zelt zeigt den genauen Ort.",
+    "frage": "Welche Frage beantwortet «On Friday» im Aushang «Dance class. On Friday. In the hall.»?",
+    "antworten": [
+      "Wann ist der Tanzkurs?",
+      "Wo ist der Tanzkurs?"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "An welchem Tag ist der Tanzkurs?"
+    ],
+    "warum": "«Friday» ist der Freitag. Den Ort nennt erst «in the hall».",
+    "wechsel": "Lies «Book sale. At the school gate.» Stelle zwei deutsche Fragen und antworte.",
+    "pruefen": "Was wird verkauft? Bücher. Wo? Am Schultor. Die Wörter «book» und «gate» helfen bei der Zuordnung.",
+    "grenze": "Eine selbstständige Wahl von Lesefragen bei unbekannten Textsorten bleibt offen."
+  },
+  {
+    "code": "FS1E.2.B.1.b",
+    "klasse": 4,
+    "titel": "Fundstücke im Museum",
+    "ziel": "Du erkennst englische Wörter an ihrer Ähnlichkeit mit deutschen Wörtern.",
+    "wissen": "«Music» und Musik sehen ähnlich aus. Auch ein anderer letzter Buchstabe kann zur gleichen Bedeutung passen.",
+    "impuls": "Welcome to the museum. See the old radio and the little robot.",
+    "wort": "the little robot",
+    "sinn": "der kleine Roboter",
+    "auftrag": "Finde zwei ausgestellte Dinge, deren Namen dir bekannt vorkommen. Nenne auch ihre deutschen Namen. Wo ändert sich die Schreibweise?",
+    "tipp": "Die gesuchten Wörter stehen nach «See».",
+    "schritt": "Vergleiche bei «radio» die Buchstaben mit dem deutschen Wort.",
+    "beispiel": "Ich lese «radio» und «robot». Radio hat auf Deutsch einen grossen Anfangsbuchstaben. Bei Roboter kommen hinten noch zwei Buchstaben dazu.",
+    "frage": "Welches englische Wort aus «The lemon and the melon» ähnelt dem deutschen Wort Melone und meint dasselbe?",
+    "antworten": [
+      "lemon",
+      "melon"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "Bei «melon» passt die Buchstabenfolge zu Melone. «Lemon» bedeutet Zitrone.",
+    "wechsel": "Lies «A pilot in a helicopter.» Suche zwei ähnliche deutsche Wörter. Welcher Buchstabe wechselt im langen Wort?",
+    "pruefen": "Pilot und Helikopter passen. Beim Vergleich von «helicopter» und Helikopter steht anstelle des «c» ein k.",
+    "grenze": "Wie sicher ähnlich geschriebene Wörter beim Hören erkannt werden, bleibt offen."
+  },
+  {
+    "code": "FS1E.2.B.1.c",
+    "klasse": 6,
+    "titel": "Ein Wort im Schnee",
+    "ziel": "Du erschliesst ein unbekanntes Wort aus mehreren Hinweisen und erklärst dein Vorgehen.",
+    "wissen": "Ein Beispiel hilft beim Raten. Bei «It was freezing. The lake turned to ice.» weist das Eis auf grosse Kälte hin.",
+    "impuls": "We walked through deep snow. My boots left tracks. I looked back and saw the shape of each boot in the snow.",
+    "wort": "tracks",
+    "sinn": "Spuren",
+    "auftrag": "Lies zuerst ohne Wortkarte. Was könnten die Stiefel hinterlassen haben? Finde zwei Anhaltspunkte. Prüfe mit der Karte und erkläre, welcher Hinweis dir half.",
+    "tipp": "Stell dir vor, du drehst dich im Schnee um.",
+    "schritt": "Vergleiche «boots» im zweiten Satz mit «shape» im letzten.",
+    "beispiel": "Ich vermute Spuren. Im tiefen Schnee bleibt die Form jedes Stiefels sichtbar. Das erneute Lesen des letzten Satzes hat mir geholfen. Die Karte bestätigt meine Idee.",
+    "frage": "Welche Bedeutung hat «lid» in «I took the lid off the jar. Now the jar was open.»?",
+    "antworten": [
+      "Deckel",
+      "Boden"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Verschluss"
+    ],
+    "warum": "Nach dem Abnehmen ist das Glas offen. Das passt zum abnehmbaren Deckel oben auf dem Glas.",
+    "wechsel": "Erschliesse «empty» aus «The bowl was empty. There was no soup left.» Erkläre deine Spur.",
+    "pruefen": "Die Schüssel war leer. «No soup left» sagt, dass keine Suppe mehr da war. Damit lässt sich «empty» erklären.",
+    "grenze": "Der Umgang mit unbekannten Wörtern ohne erklärenden Folgesatz bleibt offen."
+  },
+  {
+    "code": "FS1E.2.C.1.a",
+    "klasse": 4,
+    "titel": "Ein Schild beim Eingang",
+    "ziel": "Du erklärst einem Kind auf Deutsch, was auf einem englischen Schild steht.",
+    "wissen": "Beim Weitergeben zählt, was jemand wissen muss. «Bags here» kannst du mit Taschen hier ablegen erklären.",
+    "impuls": "Please leave your shoes at the door. Socks are fine inside.",
+    "wort": "at the door",
+    "sinn": "bei der Tür",
+    "auftrag": "Lies den Hinweis für einen Spielraum. Erkläre auf Deutsch, was mit den Schuhen passiert und was drinnen erlaubt ist.",
+    "tipp": "Trenne die beiden Kleidungsstücke.",
+    "schritt": "Suche bei «leave» den Ort, an dem etwas bleiben soll.",
+    "beispiel": "Du kannst sagen, dass die Schuhe bei der Tür bleiben und man drinnen Socken tragen darf. Beide Hinweise sind wichtig.",
+    "frage": "Wie gibst du «Please put wet coats outside.» auf Deutsch weiter?",
+    "antworten": [
+      "Bitte bringt die trockenen Mäntel nach draussen.",
+      "Bitte bringt die nassen Mäntel nach draussen."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Nasse Mäntel bitte nach draussen bringen.",
+      "Bringt die nassen Mäntel bitte nach draussen."
+    ],
+    "warum": "«Wet» bedeutet nass. Für trocken stünde «dry». Der Ort ist draussen.",
+    "wechsel": "Erkläre das Schild «No food in the library. Water is OK.» kurz auf Deutsch.",
+    "pruefen": "In der Bibliothek ist Essen verboten. Wasser ist erlaubt. Prüfe, ob du die Ausnahme erwähnt hast.",
+    "grenze": "Ob das Kind den Hinweis spontan für eine andere Person umformulieren kann, bleibt offen."
+  },
+  {
+    "code": "FS1E.3.A.1.c",
+    "klasse": 6,
+    "titel": "Am Stand für Spielzeug",
+    "ziel": "Du führst ein Verkaufsgespräch und fragst nach einem Preis.",
+    "wissen": "«How much is it?» fragt nach dem Preis eines einzelnen Gegenstands. Mit «I'll take it.» sagst du zu.",
+    "impuls": "Can I help you? Yes, I'm looking for a toy train. We have a blue one and a red one.",
+    "wort": "I'm looking for",
+    "sinn": "Ich suche",
+    "auftrag": "Sprich beide Rollen. Wähle einen Zug, frage nach seinem Preis und erfinde eine Antwort. Reagiere als kaufendes Kind.",
+    "tipp": "Du kannst die Farbe mit «one» verbinden.",
+    "schritt": "Beginne mit «The blue one, please.» oder wähle Rot.",
+    "beispiel": "Eine Möglichkeit ist «The red one, please. How much is it? It's five francs. I'll take it, thank you.» Farbe, Preis und Entscheidung sind klar.",
+    "frage": "Du hörst «We have small and large kites.» Wie fragst du auf Englisch nach dem Preis des grossen Drachens?",
+    "antworten": [
+      "How much is the large kite?",
+      "How big is the large kite?"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "What does the large kite cost?",
+      "How much does the large kite cost?"
+    ],
+    "warum": "«How much» erfragt hier den Preis. «How big» bezieht sich auf die Grösse.",
+    "wechsel": "Spiele eine Ausleihe. Frage nach einem Ball, reagiere auf «We only have a small ball.» und beende das Gespräch.",
+    "pruefen": "Zum Beispiel «Do you have a ball? We only have a small ball. That's fine. Thank you!» Die Antwort greift das Angebot auf.",
+    "grenze": "Wie spontan das Kind bei einer unerwarteten Rückfrage spricht, bleibt offen."
+  },
+  {
+    "code": "FS1E.3.B.2.a",
+    "klasse": 3,
+    "titel": "Sechs flinke Schnecken",
+    "ziel": "Du spielst beim Vortragen mit Anfangslauten und Tempo.",
+    "wissen": "Bei «pink pens» beginnen beide Wörter mit demselben Laut. Sprich diesen Anfang deutlich.",
+    "impuls": "Six small snails slide slowly. Six small snails stop.",
+    "wort": "snails",
+    "sinn": "Schnecken",
+    "auftrag": "Sprich den Vers einmal im Schneckentempo und einmal etwas schneller. Lass die Schnecken beim letzten Wort plötzlich anhalten.",
+    "tipp": "Lausche beim Sprechen auf das Zischen.",
+    "schritt": "Übe zuerst «six small» ganz langsam.",
+    "beispiel": "Ich spreche «Six small snails slide slowly.» langsam und «Six small snails stop.» etwas schneller. Nach «stop» werde ich sofort still. Ich prüfe, ob jeder Anfang hörbar bleibt.",
+    "frage": "In welcher englischen Wortgruppe beginnen beide Wörter mit dem gleichen Laut wie «sun»?",
+    "antworten": [
+      "seven hats",
+      "seven socks"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Seven» und «socks» beginnen beide mit dem Zischlaut von «sun». «Hats» beginnt mit einem Hauchlaut.",
+    "wechsel": "Trage «Big bears bounce.» vor. Klopfe für jeden gleichen Wortanfang einmal leicht mit dem Finger.",
+    "pruefen": "Bei «big», «bears» und «bounce» setze ich je einen Schlag. Alle drei Wörter beginnen mit dem gleichen Laut.",
+    "grenze": "Die Deutlichkeit beim schnellen Vortragen wird hier nicht gemessen."
+  },
+  {
+    "code": "FS1E.3.B.2.b",
+    "klasse": 5,
+    "titel": "Das Gewitter auf der Bühne",
+    "ziel": "Du gestaltest einen kurzen Wettervers mit Rhythmus, Lautstärke und Pausen.",
+    "wissen": "Ein leises «tap» kann einen Tropfen darstellen. Viele schnelle Schläge machen einen Schauer hörbar.",
+    "impuls": "One drop, two drops, rain on the street. Thunder rolls under my feet. A flash of light. A quiet night.",
+    "wort": "Thunder rolls",
+    "sinn": "Donner grollt",
+    "auftrag": "Trage den Vers als Wetterstück vor. Baue einen Höhepunkt und eine Stille ein. Sage, wie du die Nacht hörbar machst.",
+    "tipp": "Die Wörter liefern dir Geräusche und Bilder.",
+    "schritt": "Beginne leise und tippe zu jedem der ersten zwei Tropfen.",
+    "beispiel": "Ich tippe zweimal, werde bei «Thunder rolls» laut und halte nach «light» inne. «A quiet night» flüstere ich. Die Pause trennt Blitz und Ruhe.",
+    "frage": "Nach «The drums fall silent.» soll vor «A bird sings.» wirklich Stille entstehen. Was passt dazu?",
+    "antworten": [
+      "Eine Pause ohne Klopfen",
+      "Eine Pause mit leisem Klopfen"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Kurz ganz still bleiben"
+    ],
+    "warum": "«Silent» heisst still. Auch leises Klopfen wäre in der Pause noch zu hören.",
+    "wechsel": "Mach aus «The train rolls in. The train stops.» einen Sprechgesang, der am Ende langsamer wird.",
+    "pruefen": "Ich spreche «The train rolls in» im Takt und dehne dann «train» im letzten Satz. Nach «stops» endet der Takt. Das Bremsen wird hörbar.",
+    "grenze": "Ob das Publikum den gestalteten Spannungsbogen wahrnimmt, bleibt offen."
+  },
+  {
+    "code": "FS1E.3.C.1.b",
+    "klasse": 4,
+    "titel": "Noch einmal, bitte",
+    "ziel": "Du zeigst beim Sprechen, was du verstanden hast und wo du Hilfe brauchst.",
+    "wissen": "«Sorry?» kann zum Wiederholen auffordern. Mit «Did you say» kannst du ein einzelnes Wort prüfen.",
+    "impuls": "Put the star next to the moon. Can you do that?",
+    "wort": "next to",
+    "sinn": "neben",
+    "auftrag": "Spiele beide Rollen. Tu so, als ob du den letzten Gegenstand nicht verstanden hättest. Frage nach, wiederhole die Antwort und erkläre den Nutzen der Rückfrage.",
+    "tipp": "Nenne das Wort, das du vermutest.",
+    "schritt": "Beginne deine Nachfrage mit «Did you say».",
+    "beispiel": "Zum Beispiel «Did you say moon? Yes, the moon. OK, next to the moon.» Die Nachfrage sichert den Ort, bevor ich den Stern lege.",
+    "frage": "Du hast bei «Bring the large box.» die Grösse nicht verstanden. Wie fragst du auf Englisch gezielt nach der Grösse?",
+    "antworten": [
+      "What colour box?",
+      "What size box?"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Which size do you mean?",
+      "What size should the box be?"
+    ],
+    "warum": "«Size» erfragt die Grösse. «Colour» würde dir eine Farbe liefern.",
+    "wechsel": "Du verstehst «Meet me at the gate.» zunächst nicht. Bitte um Wiederholung und bestätige dann den Ort.",
+    "pruefen": "Du könntest sagen «Can you say that again, please? Meet me at the gate. OK, at the gate.» Zum Schluss ist das Tor bestätigt.",
+    "grenze": "Der Einsatz einer Rückfrage in einem echten Gespräch bleibt offen."
+  },
+  {
+    "code": "FS1E.3.C.1.c",
+    "klasse": 6,
+    "titel": "Versprochen und verbessert",
+    "ziel": "Du sprichst nach einem Versprecher weiter und nutzt eine Korrektur.",
+    "wissen": "Mit «Sorry, I mean» kannst du eine Angabe berichtigen. Bei «Monday. Sorry, I mean Tuesday.» gilt Dienstag.",
+    "impuls": "We need three chairs for the play. Sorry, I mean four chairs. One for each actor.",
+    "wort": "I mean",
+    "sinn": "ich meine",
+    "auftrag": "Sprich die Berichtigung nach. Erfinde dann selbst eine Ansage für die Bühne, in der du zwei Hüte auf fünf korrigierst. Was half dir beim Weitersprechen?",
+    "tipp": "Bei einem Fehler kannst du mitten im Satz neu ansetzen.",
+    "schritt": "Sage erst «We need two hats.» und hole kurz Luft.",
+    "beispiel": "Möglich ist «We need two hats. Sorry, I mean five hats.» Die vertraute Wendung gibt mir Zeit. Am Ende sollen es fünf Hüte sein.",
+    "frage": "Du hast im Spiel links gesagt, meinst aber rechts. Wie korrigierst du dich auf Englisch?",
+    "antworten": [
+      "Sorry, I mean right.",
+      "Sorry, I mean left."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "I meant right.",
+      "Sorry, I meant right."
+    ],
+    "warum": "Nach «I mean» folgt die Korrektur. «Right» heisst rechts, «left» wiederholt die alte Richtung.",
+    "wechsel": "Sag im Rollenspiel, das Boot sei blau. Verbessere dich dann zu grün, ohne ganz von vorne anzufangen.",
+    "pruefen": "Zum Beispiel «The boat is blue. Sorry, green!» Prüfe, ob die neue Farbe am Schluss klar ist.",
+    "grenze": "Wie ein Kind mit Sprechhemmungen in einer Gruppe umgeht, bleibt offen."
+  },
+  {
+    "code": "FS1E.3.D.1.a",
+    "klasse": 4,
+    "titel": "Die Malstunde zieht um",
+    "ziel": "Du gibst einen deutschen Aushang mündlich auf Englisch weiter.",
+    "wissen": "Mit «in» und einem Raum sagst du, wo etwas ist. «In the hall» bedeutet in der Halle.",
+    "impuls": "Where is our art class today? Is it in our classroom?",
+    "wort": "art class",
+    "sinn": "Kunstunterricht",
+    "auftrag": "Auf dem Zettel steht, dass der Kunstunterricht heute im Garten ist. Antworte dem fragenden Kind auf Englisch. Sage auch, für welchen Tag die Änderung gilt.",
+    "tipp": "Du kannst Teile der Frage übernehmen.",
+    "schritt": "Beginne mit «Today» und denke an das englische Wort für Garten.",
+    "beispiel": "Zum Beispiel «Today our art class is in the garden.» Auch «In the garden today.» gibt Ort und Tag weiter.",
+    "frage": "Auf dem Plan steht, dass der Chor am Freitag probt. Wie sagst du das auf Englisch?",
+    "antworten": [
+      "Choir practice is on Thursday.",
+      "Choir practice is on Friday."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "The choir practises on Friday.",
+      "We have choir practice on Friday."
+    ],
+    "warum": "«Friday» ist Freitag. «Thursday» würde die Probe auf Donnerstag legen.",
+    "wechsel": "Das Schild meldet, dass die Turnhalle heute geschlossen ist. Sage es dem Team auf Englisch. Nutze «gym» für Turnhalle.",
+    "pruefen": "«The gym is closed today.» oder «Today the gym is closed.» enthält den Ort, die Schliessung und den Tag.",
+    "grenze": "Das spontane Vermitteln eines längeren mündlichen Gesprächs bleibt offen."
+  },
+  {
+    "code": "FS1E.4.A.1.b",
+    "klasse": 4,
+    "titel": "Gesucht wird ein Rucksack",
+    "ziel": "Du beschreibst einen verlorenen Gegenstand in zwei englischen Sätzen.",
+    "wissen": "Grösse und Farbe stehen oft vor dem Ding. «A small green bag» ist eine kleine grüne Tasche.",
+    "impuls": "My bag is big and red. It has two pockets.",
+    "wort": "two pockets",
+    "sinn": "zwei Fächer",
+    "auftrag": "Schreibe eine Meldung für das Fundbüro. Dein erfundener Rucksack ist klein, blau und hat drei Fächer. Nutze «backpack» für Rucksack.",
+    "tipp": "Nimm für die Merkmale und die Fächer je einen Satz.",
+    "schritt": "Ersetze in «My bag» das letzte Wort durch «backpack».",
+    "beispiel": "Möglich ist «My backpack is small and blue. It has three pockets.» Prüfe Grösse, Farbe und Anzahl.",
+    "frage": "Welche englische Meldung beschreibt einen grossen gelben Ball mit Sternen?",
+    "antworten": [
+      "My ball is big and yellow. It has stars.",
+      "My ball is big and yellow. It has stripes."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "My big yellow ball has stars on it."
+    ],
+    "warum": "«Stars» meint Sterne. «Stripes» würde Streifen beschreiben. Grösse und Farbe stimmen in beiden Meldungen.",
+    "wechsel": "Schreibe über einen langen roten Schal mit weissen Punkten. Nutze «scarf» und «spots».",
+    "pruefen": "Ein Beispiel ist «My scarf is long and red. It has white spots.» Der Schal ist rot, die Punkte sind weiss.",
+    "grenze": "Das freie Verfassen einer vollständigen Verlustmeldung bleibt offen."
+  },
+  {
+    "code": "FS1E.4.A.2.a",
+    "klasse": 3,
+    "titel": "Ein Wort steigt hoch",
+    "ziel": "Du veränderst die Form eines englischen Wortes passend zu seiner Bedeutung.",
+    "wissen": "Mit der Schrift kannst du ein Bild machen. Bei «big» könnten die Buchstaben besonders gross sein.",
+    "impuls": "Up goes my kite. Down comes the rain.",
+    "wort": "Down",
+    "sinn": "nach unten",
+    "auftrag": "Schreibe «up» und «down» so, dass die Buchstaben die Bewegung zeigen. Beschreibe dein Wortbild.",
+    "tipp": "Lass den Blick von links nach rechts wandern.",
+    "schritt": "Setze beim ersten Wort das «p» höher als das «u».",
+    "beispiel": "Bei mir steigt «up» wie ein Drachen. Bei «down» setze ich jeden nächsten Buchstaben tiefer wie einen Regentropfen. Beide Wörter bleiben lesbar.",
+    "frage": "Wie kannst du beim englischen Wort «tiny» für winzig die Bedeutung mit der Grösse der Schrift zeigen?",
+    "antworten": [
+      "Mit riesigen Buchstaben",
+      "Mit sehr kleinen Buchstaben"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Mit winziger Schrift"
+    ],
+    "warum": "Kleine Schrift zeigt die geringe Grösse von «tiny». Riesige Buchstaben würden das Gegenteil darstellen.",
+    "wechsel": "Schreibe «wave» für Welle so, dass eine Wellenform sichtbar wird.",
+    "pruefen": "Zum Beispiel stehen «w» und «v» unten, «a» und «e» oben. Beim Lesen wechselt die Höhe.",
+    "grenze": "Die gestalterische Wirkung der eigenen Schrift wird nicht ausgewertet."
+  },
+  {
+    "code": "FS1E.4.B.1.a",
+    "klasse": 3,
+    "titel": "Das farbige Traumtier",
+    "ziel": "Du baust aus bekannten Wörtern einen neuen Satz und beschreibst deinen Schreibtrick.",
+    "wissen": "Wie im Deutschen kannst du Wörter austauschen. Aus einer roten Blume wird mit einer neuen Farbe eine blaue Blume.",
+    "impuls": "I see a pink fish. I see a green cat.",
+    "wort": "I see",
+    "sinn": "Ich sehe",
+    "auftrag": "Schreibe beide englischen Sätze mit vertauschten Farben. Was musstest du dabei nicht neu erfinden?",
+    "tipp": "Achte auf die Wörter, die sich wiederholen.",
+    "schritt": "Beginne deinen Fischsatz mit «I see a» und hole die Farbe aus dem anderen Satz.",
+    "beispiel": "Ich schreibe «I see a green fish. I see a pink cat.» Den Satzanfang konnte ich beide Male übernehmen. Nur die Farben wechseln.",
+    "frage": "Du hast «I like pears.» und «I see apples.» gelesen. Wie schreibst du mit diesen Wörtern auf Englisch, dass du Äpfel magst?",
+    "antworten": [
+      "I like apples.",
+      "I see pears."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Like» bedeutet mögen, «apples» sind Äpfel. «I see pears.» sagt, dass du Birnen siehst.",
+    "wechsel": "Kombiniere «A fox runs.» und «A bear sleeps.» so, dass jetzt der Fuchs schläft. Schreibe nur diesen Satz.",
+    "pruefen": "«A fox sleeps.» behält das Tier aus dem einen Satz und erhält die Tätigkeit aus dem anderen.",
+    "grenze": "Das Finden eigener Wörter ohne Beispielsätze bleibt offen."
+  },
+  {
+    "code": "FS1E.4.B.1.b",
+    "klasse": 4,
+    "titel": "Post aus dem Baumhaus",
+    "ziel": "Du schreibst mithilfe einer Wortliste und entscheidest, was dir beim Schreiben hilft.",
+    "wissen": "Eine Liste liefert Wörter, der Modellsatz zeigt ihre Plätze. «There is a lamp.» sagt, dass es eine Lampe gibt.",
+    "impuls": "There is a table in my tree house. There are two chairs.",
+    "wort": "tree house",
+    "sinn": "Baumhaus",
+    "auftrag": "Schreibe über ein Baumhaus mit einem Bett und zwei Kissen. Zur Wahl stehen «bed», «pillows» und «rug» für Bett, Kissen und Teppich. Welche Hilfe nutzt du wofür?",
+    "tipp": "Ordne die Dinge nach ihrer Anzahl.",
+    "schritt": "Suche zuerst das Wort für Bett und übernimm den Anfang «There is a».",
+    "beispiel": "Zum Beispiel «There is a bed in my tree house. There are two pillows.» Die Liste gibt mir die Dinge, die Vorlage hilft mir bei Einzahl und Mehrzahl.",
+    "frage": "Du siehst drei Bücher auf einem Regalbrett. Ein Regalbrett heisst «shelf». Welcher englische Satz passt?",
+    "antworten": [
+      "There is a book on the shelf.",
+      "There are three books on the shelf."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "Three books are on the shelf."
+    ],
+    "warum": "«There are» passt zu mehreren Büchern. «A book» nennt nur ein Buch.",
+    "wechsel": "Ein Zelt enthält eine Tasche und vier Decken. Schreibe zwei Sätze mithilfe von «tent», «bag» und «blankets».",
+    "pruefen": "Möglich ist «There is a bag in the tent. There are four blankets.» Prüfe, ob jede Anzahl beim passenden Ding steht.",
+    "grenze": "Das selbstständige Beschaffen fehlender Wörter bleibt offen."
+  },
+  {
+    "code": "FS1E.4.C.1.a",
+    "klasse": 4,
+    "titel": "Merkliste fürs Picknick",
+    "ziel": "Du machst aus einer deutschen Einladung eine englische Stichwortliste.",
+    "wissen": "Kurze Notizen reichen zum Erinnern. Für Montag im Park genügen «Monday» und «park».",
+    "impuls": "When is the picnic? Where is it? What do we need?",
+    "wort": "What do we need",
+    "sinn": "Was brauchen wir",
+    "auftrag": "Auf der Einladung steht, dass das Picknick am Sonntag am See stattfindet. Bringt Brot mit. Notiere auf Englisch je ein Stichwort zu den drei Fragen.",
+    "tipp": "Sortiere die Angaben nach Tag, Ort und Essen.",
+    "schritt": "Beginne für Sonntag mit «Sunday».",
+    "beispiel": "Eine mögliche Liste lautet «Sunday, lake, bread». Zu allen drei Fragen steht nun eine passende Angabe da.",
+    "frage": "Ein Zettel nennt Samstag, den Wald und Wasser zum Mitnehmen. Welche englische Notiz gibt das wieder?",
+    "antworten": [
+      "Saturday, forest, bring water",
+      "Saturday, forest, bring juice"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "Saturday, woods, bring water",
+      "Saturday, in the forest, bring water"
+    ],
+    "warum": "«Water» steht für Wasser. «Juice» würde Saft auf die Liste setzen.",
+    "wechsel": "Eine Einladung nennt Mittwoch, den Garten und Äpfel. Mache daraus eine englische Notiz mit drei Stichwörtern.",
+    "pruefen": "«Wednesday, garden, apples» passt. Auch eine andere Reihenfolge ist möglich, wenn Tag, Ort und Obst klar sind.",
+    "grenze": "Ob das Kind aus längeren Einladungen Wichtiges auswählen kann, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.A.1.a",
+    "klasse": 3,
+    "titel": "Zwei Sprachen an einer Tür",
+    "ziel": "Du entdeckst verschiedene Sprachen an einem erfundenen Ort und benennst sie.",
+    "wissen": "Ein Hinweis kann zweimal das Gleiche sagen. Auf einer Tür kann Eingang neben «Entrance» stehen.",
+    "impuls": "Welcome! Please come in.",
+    "wort": "Please come in",
+    "sinn": "Bitte komm herein",
+    "auftrag": "Stell dir am Eingang einer Ausstellung neben dem englischen Text auch Willkommen und Bitte eintreten vor. Nenne die Sprachen. Wozu stehen beide dort?",
+    "tipp": "Achte auf zwei verschiedene Arten der Begrüssung.",
+    "schritt": "Suche das deutsche Gegenstück zu «Welcome».",
+    "beispiel": "Ich lese Englisch und Deutsch. «Welcome» passt zu Willkommen. So können Kinder mit verschiedenen Sprachkenntnissen die Einladung verstehen.",
+    "frage": "Am Bahnhof stehen Ausgang und «Exit» nebeneinander. Welche beiden Sprachen sind damit vertreten?",
+    "antworten": [
+      "Deutsch und Französisch",
+      "Deutsch und Englisch"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Englisch und Deutsch"
+    ],
+    "warum": "Ausgang ist Deutsch. «Exit» ist hier der englische Hinweis. Auf Französisch stünde dort ein anderes Wort.",
+    "wechsel": "Erfinde einen zweisprachigen Abschied an einem Schultor. Verwende «Goodbye» und eine deutsche Formulierung.",
+    "pruefen": "Zum Beispiel «Goodbye» und Auf Wiedersehen. Beide verabschieden die Kinder in je einer Sprache.",
+    "grenze": "Das Erkennen von Sprachen in einem echten mehrsprachigen Gespräch bleibt offen."
+  },
+  {
+    "code": "FS1E.5.A.2.a",
+    "klasse": 4,
+    "titel": "Grüsse rund um die Uhr",
+    "ziel": "Du vergleichst Grussformeln auf Deutsch und Englisch.",
+    "wissen": "Viele Grüsse nennen eine Tageszeit. Bei Guten Morgen erkennst du sie am zweiten Wort.",
+    "impuls": "Good morning! Good afternoon! Good evening!",
+    "wort": "Good evening",
+    "sinn": "Guten Abend",
+    "auftrag": "Vergleiche die drei Grüsse mit Guten Morgen, Guten Tag und Guten Abend. Was wiederholt sich in jeder Sprache? Welcher englische Gruss nennt den Nachmittag genauer?",
+    "tipp": "Sieh dir jeweils das zweite Wort an.",
+    "schritt": "Lege im Kopf «morning» und Morgen nebeneinander.",
+    "beispiel": "Im Englischen steht jedes Mal «Good», im Deutschen Guten. «Good afternoon» nennt den Nachmittag genauer als Guten Tag.",
+    "frage": "Was haben «Good night» und der deutsche Gruss Gute Nacht in ihrer Wortfolge gemeinsam?",
+    "antworten": [
+      "Das Wort für die Tageszeit steht am Schluss.",
+      "Das Wort für die Tageszeit steht am Anfang."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Beide enden mit der Tageszeit."
+    ],
+    "warum": "«Night» und Nacht bezeichnen die Zeit. Beide folgen dem Wort für gut.",
+    "wechsel": "Vergleiche «Happy birthday» mit Alles Gute zum Geburtstag. Welche Form hat weniger Wörter? Was wünschen beide?",
+    "pruefen": "Die englische Form zählt zwei Wörter, die deutsche vier. Beide sind Glückwünsche zum Geburtstag.",
+    "grenze": "Welche Grüsse in einer bestimmten Begegnung üblich sind, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.B.1.b",
+    "klasse": 5,
+    "titel": "Am Zmorgentisch",
+    "ziel": "Du verwendest beim Frühstück passende englische Bitten und Antworten.",
+    "wissen": "«Could I have» beginnt eine höfliche Bitte. «Here you are.» passt beim Überreichen.",
+    "impuls": "Could I have some milk, please? Here you are. Thank you. Would you like some toast?",
+    "wort": "Would you like",
+    "sinn": "Möchtest du",
+    "auftrag": "Spiele das Frühstück nach. Nimm das Toastangebot an und bitte zusätzlich um Butter. Übernimm auch die Antwort der zweiten Rolle.",
+    "tipp": "Unterscheide zwischen einer Antwort und einer neuen Bitte.",
+    "schritt": "Für die Zusage kannst du mit «Yes, please.» beginnen.",
+    "beispiel": "Eine Fortsetzung wäre «Yes, please. Could I have some butter too? Here you are. Thank you.» Ich nehme den Toast an und bitte noch um Butter.",
+    "frage": "Wie lehnst du das Angebot «Would you like some tea?» auf Englisch höflich ab?",
+    "antworten": [
+      "Yes, please.",
+      "No, thank you."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "No, thanks.",
+      "No tea for me, thanks."
+    ],
+    "warum": "«No» lehnt ab, «thank you» bedankt sich trotzdem. «Yes» wäre eine Zusage.",
+    "wechsel": "Schreibe eine kurze englische Bitte um etwas Wasser. Formuliere auch die Antwort beim Überreichen.",
+    "pruefen": "Etwa «Could I have some water, please? Here you are.» Kontrolliere, ob Bitte und Übergabe verschiedene Rollen haben.",
+    "grenze": "Der aktive Wortschatz beim freien Erzählen über andere Mahlzeiten bleibt offen."
+  },
+  {
+    "code": "FS1E.5.B.2.a",
+    "klasse": 3,
+    "titel": "Wörter zum Anziehen",
+    "ziel": "Du merkst dir Wörter für Kleider mit einer vorgestellten Bewegung.",
+    "wissen": "Wort und Bewegung können ein Paar bilden. Bei «hat» kannst du so tun, als setzt du einen Hut auf.",
+    "impuls": "A scarf, a coat and a pair of gloves.",
+    "wort": "a pair of gloves",
+    "sinn": "ein Paar Handschuhe",
+    "auftrag": "Stell dir vor, du ziehst Schal, Mantel und Handschuhe an. Sprich dazu die englischen Wörter. Schau weg und versuche es nochmals nur mit den Gesten.",
+    "tipp": "Denke an Hals, Schultern und Hände.",
+    "schritt": "Lege einen gedachten Schal um und sprich «scarf».",
+    "beispiel": "Ich sage beim Umlegen «scarf», beim Hineinschlüpfen «coat» und bei meinen Händen «gloves». Danach prüfe ich die drei Wörter an der Vorlage.",
+    "frage": "Wie kannst du mit einer Bewegung zeigen, was «socks» bedeutet?",
+    "antworten": [
+      "Ich tue so, als würde ich etwas über die Füsse ziehen.",
+      "Ich tue so, als würde ich etwas über die Hände ziehen."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Socken über die Füsse ziehen",
+      "Eine Socke an den Fuss ziehen"
+    ],
+    "warum": "«Socks» gehören an die Füsse. Die Geste an den Händen würde an Handschuhe erinnern.",
+    "wechsel": "Lerne «cap» für Kappe und «shoes» für Schuhe mit zwei neuen Gesten. Sage sie dann in umgekehrter Reihenfolge.",
+    "pruefen": "Ich schlüpfe in Schuhe und sage «shoes». Dann setze ich eine Kappe auf und sage «cap». Die zweite Runde beginnt unten.",
+    "grenze": "Ob die neuen Wörter nach mehreren Tagen noch abrufbar sind, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.B.2.b",
+    "klasse": 6,
+    "titel": "Ein Netz aus Wörtern",
+    "ziel": "Du probierst zwei Lernwege aus und verwendest ein neues Wort selbst.",
+    "wissen": "Ein Wortnetz verbindet Dinge mit Tätigkeiten, etwa «ball» mit «throw». Du kannst die Tätigkeit auch vorspielen.",
+    "impuls": "We plant seeds in spring. We water them every day. In summer we pick the beans.",
+    "wort": "pick the beans",
+    "sinn": "die Bohnen pflücken",
+    "auftrag": "Verbinde im Kopf Samen und Bohnen mit den passenden englischen Tätigkeiten. Spiele dann beide Tätigkeiten vor. Welcher Weg hilft dir? Verwende eine Wendung in einem neuen Satz.",
+    "tipp": "Suche das Wort direkt vor «seeds».",
+    "schritt": "Verbinde «plant» mit «seeds» und stelle dir dazu eine Handbewegung vor.",
+    "beispiel": "Ich verbinde «plant seeds» und «pick the beans» mit Gesten. Mir hilft das Pflücken mit den Fingern. Mein neuer Satz ist «We pick the beans on Monday.»",
+    "frage": "«Cut» bedeutet schneiden. Welche englische Wortgruppe enthält ein Werkzeug und die passende Tätigkeit?",
+    "antworten": [
+      "paper and scissors",
+      "cut with scissors"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "use scissors to cut"
+    ],
+    "warum": "«Scissors» bezeichnet die Schere. «Cut» nennt, was man damit tut. «Paper» ist das Material.",
+    "wechsel": "Teste ein Wortnetz und eine Geste für «stir the soup», die Suppe umrühren. Sage dazu einen neuen Satz.",
+    "pruefen": "Ich verbinde «stir» mit «soup» und kreise mit der Hand. Zum Beispiel «I stir the soup slowly.» Prüfe, ob dein Satz die Tätigkeit enthält.",
+    "grenze": "Die langfristige Wirkung der gewählten Lerntechnik bleibt offen."
+  },
+  {
+    "code": "FS1E.5.C.1.a",
+    "klasse": 3,
+    "titel": "Ein Ruf für den Hund",
+    "ziel": "Du sprichst kurze englische Rufe deutlich und in kleinen Gruppen.",
+    "wissen": "Übe erst einzelne Wörter, dann die ganze Wendung. Aus «sit» und «please» wird «Sit, please.»",
+    "impuls": "Come here, little dog! Sit down. Good dog!",
+    "wort": "Sit down",
+    "sinn": "Setz dich",
+    "auftrag": "Sprich den Text für einen Stoffhund nach. Lass zwischen den Rufen Platz, damit der Hund reagieren kann. Zeige, wann er sich setzt.",
+    "tipp": "Sprich jedes letzte Wort fertig aus.",
+    "schritt": "Übe zuerst «come here» und füge dann die Anrede hinzu.",
+    "beispiel": "Ich rufe «Come here, little dog!» und mache eine Pause. Nach «Sit down.» setze ich den gedachten Hund hin. Dann lobe ich ihn mit «Good dog!»",
+    "frage": "Du bittest jemanden, hereinzukommen. Welche englischen Wörter sprichst du dafür zusammen?",
+    "antworten": [
+      "Come in.",
+      "Go out."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [
+      "Come inside."
+    ],
+    "warum": "«Come in» ruft jemanden herein. «Go out» schickt jemanden hinaus.",
+    "wechsel": "Sprich «Stand up. Turn around.» in zwei klaren Gruppen und spiele die Befehle mit zwei Fingern.",
+    "pruefen": "Die Finger richten sich bei «Stand up» auf. Nach der Pause drehen sie sich zu «Turn around». Prüfe die beiden Pausen am Satzende.",
+    "grenze": "Ob andere die Aussprache der Rufe verstehen, bleibt ungeprüft."
+  },
+  {
+    "code": "FS1E.5.C.1.b",
+    "klasse": 6,
+    "titel": "Wer trägt den Korb",
+    "ziel": "Du betonst beim Vorlesen das Wort, das eine falsche Vermutung berichtigt.",
+    "wissen": "Bei «A red cup, please.» kann die Stimme die Farbe hervorheben, wenn gerade eine blaue Tasse angeboten wurde.",
+    "impuls": "Who is carrying the basket? The little bear is carrying it. Is it heavy? No, it's light.",
+    "wort": "is carrying",
+    "sinn": "trägt",
+    "auftrag": "Sprich die Szene mit beiden Rollen. Betone in der Antwort das Tier und in der letzten Antwort das Gewicht. Welche Wörter hebst du hervor?",
+    "tipp": "Suche zu jeder Frage die neue Information.",
+    "schritt": "Lies «The little bear» und gib dem Tiernamen etwas mehr Gewicht.",
+    "beispiel": "Ich hebe «bear» und dann «light» hervor. So hört man, dass der Bär den Korb trägt und dass dieser leicht ist.",
+    "frage": "Ein Kind vermutet, der Bus sei gelb. Welches englische Wort in «The bus is purple.» betonst du, um nur die Farbe zu korrigieren?",
+    "antworten": [
+      "bus",
+      "purple"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Purple» ersetzt Gelb durch Violett. Mit «bus» würdest du das Fahrzeug hervorheben.",
+    "wechsel": "Jemand glaubt, eine Ente singe. Du antwortest «A duck is swimming.» Lies die Antwort mit Betonung auf der tatsächlichen Tätigkeit.",
+    "pruefen": "Ich betone «swimming», denn die Ente schwimmt. Das Tier ist beiden schon bekannt.",
+    "grenze": "Ob die eigene Betonung den Kontrast hörbar macht, kann die Wortwahl allein nicht zeigen."
+  },
+  {
+    "code": "FS1E.5.C.2.a",
+    "klasse": 4,
+    "titel": "Wo liegt die Zunge",
+    "ziel": "Du hörst und spürst den Unterschied zwischen zwei Anfangslauten.",
+    "wissen": "Beim englischen «thin» liegt die Zungenspitze leicht an den oberen Schneidezähnen. Beim deutschen Tisch beginnt der Laut mit einem kurzen Verschluss.",
+    "impuls": "Three thin sticks. Two tall trees.",
+    "wort": "thin",
+    "sinn": "dünn",
+    "auftrag": "Höre und sprich «three» und «two» langsam. Bei welchem Wort kann die Luft am Anfang gleich fliessen? Vergleiche es mit dem Anfang von Tisch.",
+    "tipp": "Achte nur auf den allerersten Laut.",
+    "schritt": "Lass bei «three» die Luft sanft an der Zungenspitze vorbeiströmen.",
+    "beispiel": "Bei «three» kann ich den Anfangslaut ziehen. Bei «two» stoppt die Zunge die Luft kurz wie am Anfang von Tisch.",
+    "frage": "Welches englische Wort beginnt mit dem gleichen Laut wie «thin»?",
+    "antworten": [
+      "thumb",
+      "tent"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Thumb» beginnt mit fliessender Luft an der Zungenspitze. «Tent» beginnt mit einem kurzen Verschluss.",
+    "wechsel": "Sprich «thank» und «tank» nacheinander. Ordne den Anfang von «tank» einem der beiden Wörter «three» oder «two» zu.",
+    "pruefen": "«Tank» und «two» beginnen beide mit einem kurzen Verschluss. Bei «thank» strömt die Luft wie bei «three».",
+    "grenze": "Ob der Laut beim freien Sprechen gelingt, bleibt ohne Hörprobe offen."
+  },
+  {
+    "code": "FS1E.5.C.2.b",
+    "klasse": 4,
+    "titel": "Das erstaunte Echo",
+    "ziel": "Du untersuchst mit deiner eigenen Stimme, wie aus einer Feststellung eine Rückfrage wird.",
+    "wissen": "Bei einer erstaunten Rückfrage kann die Stimme am Ende steigen. Eine ruhige Feststellung endet oft tiefer.",
+    "impuls": "You found it. You found it?",
+    "wort": "You found it",
+    "sinn": "Du hast es gefunden",
+    "auftrag": "Sprich dieselben Wörter zweimal. Senke deine Stimme beim Punkt und hebe sie beim Fragezeichen. Wann erwartest du eine Bestätigung?",
+    "tipp": "Lass die Wörter gleich. Verändere nur die Stimme.",
+    "schritt": "Ziehe die Hand beim zweiten «it» leicht nach oben und folge ihr mit der Stimme.",
+    "beispiel": "Ich sage «You found it.» ruhig und tiefer am Ende. Bei «You found it?» gehe ich höher und warte auf ein Ja oder Nein.",
+    "frage": "Du sagst «It's snowing?» mit steigender Stimme, weil du es kaum glaubst. Was tust du dabei?",
+    "antworten": [
+      "Du gibst einen Befehl.",
+      "Du fragst erstaunt nach."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ich bitte überrascht um Bestätigung."
+    ],
+    "warum": "Die steigende Stimme und das Staunen passen hier zur Rückfrage. Niemand soll eine Handlung ausführen.",
+    "wechsel": "Sprich «You're ready.» erst als Feststellung, dann mit denselben Wörtern als überraschte Rückfrage. Beschreibe den Wechsel.",
+    "pruefen": "Ich senke die Stimme bei «You're ready.» und hebe sie bei «You're ready?» an. Nur die zweite Fassung bittet hier um Bestätigung.",
+    "grenze": "Das Erkennen von Absichten allein aus einem fremden Tonfall bleibt offen."
+  },
+  {
+    "code": "FS1E.5.C.2.c",
+    "klasse": 6,
+    "titel": "Das stumme Licht",
+    "ziel": "Du vergleichst die Schreibung und den Klang einer englischen Buchstabenfolge.",
+    "wissen": "Beim englischen «kite» hörst du am Schluss den Laut für t. Der letzte geschriebene Buchstabe e bleibt stumm.",
+    "impuls": "A bright light shines at night. A kite flies high.",
+    "wort": "bright light",
+    "sinn": "helles Licht",
+    "auftrag": "Suche drei Wörter mit «ight». Sprich sie und vergleiche den Schluss mit «kite». Formuliere auf Deutsch eine Vermutung über «gh».",
+    "tipp": "Hör auf den Teil ab dem betonten Selbstlaut.",
+    "schritt": "Schreibe «light» und «kite» untereinander und lies beide laut.",
+    "beispiel": "«Bright», «light» und «night» reimen sich auf «kite». Ich vermute, dass «gh» in diesen drei Wörtern stumm bleibt. Die Schreibung ist verschieden.",
+    "frage": "Welches englische Wort enthält wie «night» die Folge «ight» und reimt sich darauf?",
+    "antworten": [
+      "flight",
+      "gift"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "Bei «flight» bleibt «gh» stumm und der Ausklang passt. Bei «gift» hörst du einen kurzen Selbstlaut und den Laut für «f».",
+    "wechsel": "Vergleiche «right» und «write» beim Sprechen und Schreiben. Was fällt dir an «gh» auf?",
+    "pruefen": "Beide Wörter klingen gleich. In «right» höre ich keinen zusätzlichen Laut für «gh». In «write» fehlt diese Folge ganz.",
+    "grenze": "Eine allgemeine Regel für alle Wörter mit «gh» ergibt sich daraus nicht."
+  },
+  {
+    "code": "FS1E.5.D.1.b",
+    "klasse": 5,
+    "titel": "Wer wartet vor der Tür",
+    "ziel": "Du ersetzt Namen durch passende englische Pronomen und stellst eine Ortsfrage.",
+    "wissen": "Bei mehreren Personen steht «they» für sie. «Where are they?» fragt, wo sie sind.",
+    "impuls": "The twins are outside. They are waiting by the door. Their dog is inside.",
+    "wort": "by the door",
+    "sinn": "bei der Tür",
+    "auftrag": "Frage auf Englisch nach den Zwillingen und dann nach dem Hund. Antworte beide Male mit einem Pronomen und dem genauen Ort.",
+    "tipp": "Bei einem einzelnen Tier kannst du «it» verwenden.",
+    "schritt": "Stelle zuerst die Frage «Where are the twins?» und antworte mit «They».",
+    "beispiel": "Möglich ist «Where are the twins? They are by the door. Where is the dog? It is inside.» Achte auf «are» bei den beiden Kindern und «is» beim Tier.",
+    "frage": "Wie antwortest du auf «Where are the keys?» auf Englisch mit einem Pronomen, wenn die Schlüssel in der Tasche sind?",
+    "antworten": [
+      "It is in the bag.",
+      "They are in the bag."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "They're in the bag."
+    ],
+    "warum": "«Keys» nennt mehrere Schlüssel. Dazu passt «they are». «It is» steht hier für einen einzelnen Gegenstand.",
+    "wechsel": "Ersetze in «The book is on the desk. The pencils are under it.» beide Namen der Dinge am Satzanfang durch Pronomen.",
+    "pruefen": "«It is on the desk. They are under it.» Das Buch ist einzeln, die Stifte sind mehrere.",
+    "grenze": "Die sichere Verwendung von Pronomen über längere Texte hinweg bleibt offen."
+  },
+  {
+    "code": "FS1E.5.D.2.a",
+    "klasse": 4,
+    "titel": "Ein Boot, viele Boote",
+    "ziel": "Du untersuchst, wie sich ein Nomen bei mehreren Dingen verändert.",
+    "wissen": "Vergleiche die Wörter genau. Aus «one pen» wird «two pens». Auf Deutsch sagt man ein Stift und zwei Stifte.",
+    "impuls": "One boat, two boats. One star, three stars.",
+    "wort": "three stars",
+    "sinn": "drei Sterne",
+    "auftrag": "Stelle die englischen Einzahlwörter neben die Mehrzahl. Was kommt dazu? Vergleiche mit Boot und Boote sowie Stern und Sterne.",
+    "tipp": "Suche ganz am Wortende.",
+    "schritt": "Decke in Gedanken bei «boats» das Wort «boat» ab.",
+    "beispiel": "Bei «boats» und «stars» kommt jeweils ein s dazu. In den deutschen Beispielen kommt ein e dazu. Meine Vermutung gilt erst für diese Wörter.",
+    "frage": "Welches englische Wortpaar zeigt dieselbe Mehrzahlbildung wie «cup» und «cups»?",
+    "antworten": [
+      "book and books",
+      "foot and feet"
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "An «book» hängt sich ein s an. Bei «foot» verändert sich dagegen die Mitte zu «feet».",
+    "wechsel": "Überprüfe deine Vermutung an «one lamp, two lamps» und «one mouse, two mice». Was entdeckst du?",
+    "pruefen": "«Lamps» hat ein angehängtes s. «Mice» sieht anders aus als «mouse». Das s passt also nur zu einem der beiden Beispiele.",
+    "grenze": "Das selbstständige Bilden unbekannter Mehrzahlformen bleibt offen."
+  },
+  {
+    "code": "FS1E.5.E.1.a",
+    "klasse": 3,
+    "titel": "Genau wie auf dem Etikett",
+    "ziel": "Du schreibst englische Wörter ab und prüfst jeden Buchstaben.",
+    "wissen": "Bei «green» stehen zwei e nebeneinander. Sprich beim Prüfen die Buchstaben leise für dich durch.",
+    "impuls": "Green boots. Yellow socks. A blue coat.",
+    "wort": "Yellow socks",
+    "sinn": "Gelbe Socken",
+    "auftrag": "Schreibe die beiden ersten Etiketten genau ab. Prüfe bei Farbe und Kleidung, wo ein Buchstabe doppelt steht.",
+    "tipp": "Fahre beim Vergleichen Wort für Wort mit dem Finger mit.",
+    "schritt": "Suche zuerst in «Green boots» nach zwei gleichen Buchstaben nebeneinander.",
+    "beispiel": "Meine Abschrift ist «Green boots. Yellow socks.» Ich prüfe das doppelte e in «Green», das doppelte o in «boots» und das doppelte l in «Yellow».",
+    "frage": "Du sollst «A red bell.» genau abschreiben. Welche Abschrift stimmt Buchstabe für Buchstabe?",
+    "antworten": [
+      "A red belt.",
+      "A red bell."
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Bell» endet mit zwei l und meint Glocke. «Belt» endet mit t und bedeutet Gürtel.",
+    "wechsel": "Schreibe «A small spoon.» ab. Nenne anschliessend die beiden Doppelbuchstaben.",
+    "pruefen": "«A small spoon.» enthält zwei l in «small» und zwei o in «spoon». Vergleiche auch den Punkt.",
+    "grenze": "Ob die Wörter ohne Vorlage richtig geschrieben werden, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.E.1.b",
+    "klasse": 5,
+    "titel": "Frage aus dem Zelt",
+    "ziel": "Du schreibst eine kurze Nachricht mit einer Aussage und einer Frage.",
+    "wissen": "Ein Punkt beendet eine Aussage. Eine direkte Frage endet mit einem Fragezeichen, etwa «Is it sunny?»",
+    "impuls": "It is cold in the tent. Is the blanket in your bag?",
+    "wort": "blanket",
+    "sinn": "Decke",
+    "auftrag": "Schreibe die Nachricht ab. Verfasse dann eine eigene englische Nachricht über Regen mit einer Frage nach einem Schirm. Schirm heisst «umbrella».",
+    "tipp": "Prüfe den Anfang und das Ende jedes Satzes.",
+    "schritt": "Deine eigene Nachricht kann mit «It is raining» anfangen.",
+    "beispiel": "Die Abschrift ist «It is cold in the tent. Is the blanket in your bag?» Mein Text ist «It is raining. Do you have an umbrella?» Aussage und Frage haben verschiedene Schlusszeichen.",
+    "frage": "Welche englische Zeile ist als direkte Frage mit dem passenden Satzzeichen geschrieben?",
+    "antworten": [
+      "Can you see the stars?",
+      "You can see the stars."
+    ],
+    "richtig": 0,
+    "zielsprache": true,
+    "varianten": [],
+    "warum": "«Can you» leitet hier die Frage ein. Am Schluss braucht sie ein Fragezeichen. Die Aussage beginnt mit «You» und endet mit einem Punkt.",
+    "wechsel": "Schreibe aus «We are late» und «Where is the bus» eine Nachricht mit passenden Schlusszeichen.",
+    "pruefen": "«We are late. Where is the bus?» Der Punkt beendet die Mitteilung, das Fragezeichen die Suche nach dem Bus.",
+    "grenze": "Die Rechtschreibung in längeren selbst verfassten Nachrichten bleibt offen."
+  },
+  {
+    "code": "FS1E.5.E.2.a",
+    "klasse": 3,
+    "titel": "Das grosse Ich",
+    "ziel": "Du entdeckst, wie das englische Wort für ich mitten im Satz geschrieben wird.",
+    "wissen": "Im Deutschen schreibst du ich mitten im Satz meistens klein. Vergleiche damit «Today I sing.»",
+    "impuls": "I can sing. Sometimes I dance. My friend and I clap.",
+    "wort": "Sometimes",
+    "sinn": "Manchmal",
+    "auftrag": "Finde jedes englische Wort für ich. Schreibe die drei Sätze ab und erkläre, was am Anfang und in der Mitte gleich bleibt.",
+    "tipp": "Achte auch auf das einzelne Zeichen nach «and».",
+    "schritt": "Suche zuerst im Tanzsatz zwischen «Sometimes» und «dance».",
+    "beispiel": "Ich schreibe «I can sing. Sometimes I dance. My friend and I clap.» Für ich steht dreimal das grosse «I», auch mitten im Satz.",
+    "frage": "Welche Schreibung des englischen Wortes für ich ist in einem Satz nach «Today» richtig?",
+    "antworten": [
+      "Ein kleines i",
+      "Ein grosses I"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [],
+    "warum": "Das englische Wort «I» für ich bleibt gross, auch nach «Today». Ein kleines i wäre hier falsch.",
+    "wechsel": "Schreibe auf Englisch, dass du heute schwimmen kannst. Beginne mit «Today» und verwende «can swim».",
+    "pruefen": "«Today I can swim.» Kontrolliere besonders das grosse «I» zwischen den anderen Wörtern.",
+    "grenze": "Ob die Grossschreibung beim freien Schreiben schon gelingt, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.E.2.b",
+    "klasse": 6,
+    "titel": "Tage als Schreibvorbild",
+    "ziel": "Du leitest aus einer Vorlage eine Schreibregel ab und prüfst deine eigene Notiz.",
+    "wissen": "Vergleiche denselben Worttyp an verschiedenen Stellen. In «We meet on Monday.» steht der Tag mitten im Satz.",
+    "impuls": "We draw on Tuesday. On Friday we paint. We rest on Sunday.",
+    "wort": "on Tuesday",
+    "sinn": "am Dienstag",
+    "auftrag": "Lies die Sätze. Schreibe dann aus dem Gedächtnis, wann ihr zeichnet und wann ihr malt. Prüfe die Tage mit der Vorlage. Was vermutest du über ihren Anfang?",
+    "tipp": "Vergleiche die Anfangsbuchstaben der drei Tage.",
+    "schritt": "Finde zuerst «Tuesday» und suche das gleiche Wort in deinem Text.",
+    "beispiel": "Bei mir steht «We draw on Tuesday. We paint on Friday.» Ich prüfe T und F und ändere kleine Anfänge, falls nötig. Englische Wochentage beginnen gross.",
+    "frage": "Welche Schreibregel erkennst du an «We read on Monday and Thursday.»?",
+    "antworten": [
+      "Beide Wochentage beginnen gross.",
+      "Nur der erste Wochentag beginnt gross."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Beide Tagesnamen haben einen grossen Anfangsbuchstaben."
+    ],
+    "warum": "«Monday» beginnt mit M und «Thursday» mit T. Auch nach «and» bleibt der zweite Tag gross.",
+    "wechsel": "Schreibe auf Englisch, dass du samstags spielst. Verwende «I play» und prüfe den Tag am Muster «We sing on Saturdays.»",
+    "pruefen": "«I play on Saturdays.» Auch in dieser Form bleibt das S gross. Vergleiche den ganzen Tagesnamen mit der Vorlage.",
+    "grenze": "Ob beim selbstständigen Überarbeiten auch andere Fehler auffallen, bleibt offen."
+  },
+  {
+    "code": "FS1E.5.F.1.a",
+    "klasse": 4,
+    "titel": "Heute kann ich schon mehr",
+    "ziel": "Du hältst fest, was dir beim Englischlernen schon gelingt und wobei du Hilfe nutzt.",
+    "wissen": "Ein kurzer Eintrag kann genau sein. Zum Beispiel kann ich drei Farben sagen, bei einer vierten schaue ich nach.",
+    "impuls": "I can name four animals. A fox, a duck, a bear and a frog.",
+    "wort": "I can name four animals",
+    "sinn": "Ich kann vier Tiere nennen",
+    "auftrag": "Lies die Tiere und schaue weg. Nenne so viele wie möglich auf Englisch. Prüfe mit dem Text. Halte auf Deutsch fest, was allein ging und was mit Hilfe.",
+    "tipp": "Zähle nur Tiere aus der Vorlage.",
+    "schritt": "Beginne deinen Eintrag mit der Zahl der Tiere, die dir ohne Nachsehen einfielen.",
+    "beispiel": "Zum Beispiel wusste ich für Fuchs und Ente «fox» und «duck» sofort. Für «bear» und «frog» brauchte ich die Vorlage. Bei dir kann das anders sein.",
+    "frage": "Ein Kind sagt «red» und «blue» auswendig. Für «green» liest es nach. Welcher Eintrag passt?",
+    "antworten": [
+      "Alle drei Farben ohne Hilfe",
+      "Zwei Farben ohne Hilfe, eine mit Vorlage"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Zwei Farben auswendig, eine nachgelesen"
+    ],
+    "warum": "Rot und Blau gelangen aus dem Gedächtnis. Für Grün war die Vorlage nötig. Das zählt als Hilfe.",
+    "wechsel": "Teste dich mit «bread, milk, rice». Notiere, welche Wörter du nach einer kurzen Pause noch selbst nennen kannst.",
+    "pruefen": "Zum Beispiel erinnere ich mich an «milk» und «rice» und lese «bread» nach. Vergleiche deine eigene Liste mit den drei Wörtern.",
+    "grenze": "Der Eintrag gibt die eigene Einschätzung wieder. Dauerhafter Lernfortschritt bleibt offen."
+  },
+  {
+    "code": "FS1E.5.F.1.b",
+    "klasse": 6,
+    "titel": "Mein nächstes Gesprächsziel",
+    "ziel": "Du vergleichst zwei eigene Versuche und leitest ein überprüfbares Lernziel ab.",
+    "wissen": "Ein kleines Ziel ist prüfbar. Zum Beispiel möchte ich beim nächsten Üben ohne Vorlage nach der Uhrzeit fragen.",
+    "impuls": "Where is the station? How far is it? Can I walk there?",
+    "wort": "How far is it",
+    "sinn": "Wie weit ist es",
+    "auftrag": "Schau weg und versuche, nach Bahnhof, Entfernung und Fussweg zu fragen. Vergleiche mit dem Text. Übe einen schwierigen Teil erneut und notiere dein nächstes Ziel.",
+    "tipp": "Markiere für dich, ob du eine Frage selbst formuliert oder abgelesen hast.",
+    "schritt": "Prüfe die Frage zur Entfernung mit «How far».",
+    "beispiel": "Zum Beispiel konnte ich schon frei nach dem Bahnhof fragen. Für die Entfernung brauchte ich zuerst die Vorlage. Danach gelang «How far is it?» Mein Ziel für morgen ist, diese Frage gleich ohne Hilfe zu stellen.",
+    "frage": "Ein Kind kann Essen bestellen, liest aber die Bitte um die Rechnung ab. Was sollte das Kind als Nächstes üben?",
+    "antworten": [
+      "Die Rechnung ohne Vorlage verlangen",
+      "Zwei weitere Gerichte bestellen"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Ohne abzulesen um die Rechnung bitten"
+    ],
+    "warum": "Beim Bitten um die Rechnung braucht das Kind bisher Hilfe. Mehr Gerichte üben eine bereits gelungene Handlung.",
+    "wechsel": "Ein Kind schreibt «I like pears.» selbst und übernimmt «Do you like pears?» aus der Vorlage. Formuliere ein passendes nächstes Ziel.",
+    "pruefen": "Zum Beispiel möchte ich beim nächsten Mal selbst eine Frage zu Äpfeln schreiben. «Do you like apples?» dient danach zum Prüfen.",
+    "grenze": "Das Setzen eines Ziels zeigt noch nicht, ob es später erreicht wird."
+  },
+  {
+    "code": "FS1E.6.A.1.a",
+    "klasse": 3,
+    "titel": "Die Brücke mit zwei Türmen",
+    "ziel": "Du lernst ein Bauwerk in London kennen und ordnest es einem Fluss zu.",
+    "wissen": "«Bridge» bedeutet Brücke und «tower» Turm. Beides kann in einem englischen Namen stecken.",
+    "impuls": "This is Tower Bridge in London. It has two towers. The River Thames flows under it.",
+    "wort": "two towers",
+    "sinn": "zwei Türme",
+    "auftrag": "Zeichne mit dem Finger eine Brücke mit ihren Türmen. Nenne den Namen der Brücke, die Stadt und den Fluss auf Deutsch oder Englisch.",
+    "tipp": "Der letzte Satz verrät, was unter der Brücke fliesst.",
+    "schritt": "Suche nach dem Stadtnamen hinter «in».",
+    "beispiel": "Ich zeichne zwei Türme und einen Weg dazwischen. Die «Tower Bridge» steht in London über der Themse. Auf Englisch heisst der Fluss «the River Thames».",
+    "frage": "Auf einer Reisekarte steht «London sits on the River Thames.» Was bezeichnet «Thames» hier?",
+    "antworten": [
+      "Die Stadt",
+      "Den Fluss"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Die Themse"
+    ],
+    "warum": "«River» kündigt einen Flussnamen an. London ist die Stadt an diesem Fluss.",
+    "wechsel": "Entwirf zur Aufschrift «Tall ships can pass when Tower Bridge opens.» zwei kleine Bilder. «Ships» sind Schiffe. Was verändert sich?",
+    "pruefen": "Im ersten Bild ist die Brücke geschlossen. Im zweiten sind die beweglichen Teile oben, sodass ein hohes Schiff hindurchpasst.",
+    "grenze": "Weitere Kenntnisse über London lassen sich aus der Zuordnung eines Bauwerks nicht ableiten."
+  },
+  {
+    "code": "FS1E.6.A.1.b",
+    "klasse": 4,
+    "titel": "Zwei Morgenkreise",
+    "ziel": "Du vergleichst den Tagesbeginn zweier Klassen und findest Gemeinsames.",
+    "wissen": "Rituale sind wiederkehrende Handlungen. «Every morning» zeigt, dass etwas jeden Morgen passiert.",
+    "impuls": "In our class in York, we sit in a circle every morning. We say hello and sing a song.",
+    "wort": "in a circle",
+    "sinn": "im Kreis",
+    "auftrag": "Eine Klasse in Luzern sitzt morgens im Kreis, begrüsst sich und erzählt eine Neuigkeit. Vergleiche sie mit der Klasse im Text. Was ist gleich, was verschieden?",
+    "tipp": "Vergleiche zuerst, wie die Kinder sitzen.",
+    "schritt": "Suche im englischen Text die Tätigkeit nach der Begrüssung.",
+    "beispiel": "Beide Klassen sitzen im Kreis und begrüssen sich. Die beschriebene Klasse in York singt danach, die in Luzern erzählt etwas Neues. Das gilt für diese Beispiele.",
+    "frage": "Eine Klasse liest vor der Pause, eine andere sagt «We read after the break.» Was haben beide gemeinsam?",
+    "antworten": [
+      "Beide lesen.",
+      "Beide lesen vor der Pause."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Lesen gehört zu beiden Schultagen."
+    ],
+    "warum": "«Read» nennt die gleiche Tätigkeit. «After» bedeutet nachher, also unterscheiden sich die Zeiten.",
+    "wechsel": "Vergleiche Winken zum Abschied mit «We wave and say goodbye.» Was kommt im englischen Beispiel zum Winken dazu?",
+    "pruefen": "Die Kinder winken ebenfalls. Dazu sagen sie Auf Wiedersehen. «And» verbindet hier die Geste und die Worte.",
+    "grenze": "Wie verbreitet diese Rituale in anderen Klassen sind, bleibt offen."
+  },
+  {
+    "code": "FS1E.6.A.1.c",
+    "klasse": 6,
+    "titel": "Nicht alle frühstücken gleich",
+    "ziel": "Du prüfst eine Behauptung über eine ganze Gruppe an einzelnen Beispielen.",
+    "wissen": "Ein einziges Gegenbeispiel reicht, um eine Aussage mit alle zu widerlegen. «Some» bedeutet einige.",
+    "impuls": "In London, one child eats toast every day. Another child usually has rice and never eats toast.",
+    "wort": "never",
+    "sinn": "nie",
+    "auftrag": "Ein Reiseführer behauptet, alle Kinder in London ässen täglich Toast. Prüfe das mit den beiden Beispielen und formuliere eine genauere Aussage.",
+    "tipp": "Ein Wort schliesst Toast für eines der Kinder aus.",
+    "schritt": "Vergleiche «every day» mit «never».",
+    "beispiel": "Die Behauptung passt zum Kind mit Toast. Das andere isst nie Toast. Ich kann sagen, dass die beiden Kinder unterschiedlich frühstücken. Über alle anderen weiss ich nichts.",
+    "frage": "Zwei Kinder einer Schule berichten «I walk to school.» und «I take the bus to school.» Welche Aussage ist damit belegt?",
+    "antworten": [
+      "Alle gehen zu Fuss zur Schule.",
+      "Die Kinder kommen auf verschiedene Arten zur Schule."
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Ein Kind geht zu Fuss, eines fährt mit dem Bus."
+    ],
+    "warum": "Das Busbeispiel widerlegt die Behauptung über alle. Die beiden Aussagen zeigen verschiedene Arten der Anreise.",
+    "wechsel": "Ein Kind in Dublin schreibt «I play chess after school.» Darf man daraus schliessen, dass die meisten Kinder dort Schach spielen? Formuliere genau.",
+    "pruefen": "Ich weiss nur von diesem Kind, dass es nach der Schule Schach spielt. Für eine Aussage über die Mehrheit fehlen weitere Angaben.",
+    "grenze": "Die Prüfung eines Beispiels zeigt keine dauerhafte Haltung gegenüber Klischees."
+  },
+  {
+    "code": "FS1E.6.B.1.a",
+    "klasse": 4,
+    "titel": "Ein stiller Gruss",
+    "ziel": "Du beschreibst deinen Eindruck von einem Schulritual und äusserst deine eigene Haltung.",
+    "wissen": "Ein Eindruck kann neugierig machen oder ungewohnt sein. «We wave» heisst wir winken.",
+    "impuls": "At our school in Bristol, we welcome new pupils with a silent wave. Everyone waves at once.",
+    "wort": "a silent wave",
+    "sinn": "ein stilles Winken",
+    "auftrag": "Stell dir den beschriebenen Empfang vor. Spiele ihn nach. Was fällt dir daran auf und wie würdest du dich als neues Kind fühlen?",
+    "tipp": "Unterscheide das Geschehen von deinem Gefühl dabei.",
+    "schritt": "Probiere, ohne ein Wort zu winken. Stelle dir die ganze Klasse dabei vor.",
+    "beispiel": "Zum Beispiel fällt mir auf, dass alle zugleich schweigend winken. Ich wäre vielleicht erleichtert, weil ich noch nichts sagen müsste. Andere Gefühle sind möglich.",
+    "frage": "Ein Kind liest «We share stories at lunch.» Welcher Satz beschreibt einen persönlichen Eindruck statt nur die Handlung?",
+    "antworten": [
+      "Das gemeinsame Erzählen macht mich neugierig.",
+      "Beim Mittagessen erzählen wir einander Geschichten."
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Ich finde diese Erzählrunde spannend."
+    ],
+    "warum": "Neugier beschreibt die eigene Reaktion. Der andere Satz gibt nur das Geschehen aus dem Text wieder.",
+    "wechsel": "Lies «We greet each other with a song.» Beschreibe zuerst den Gruss und dann deinen Eindruck davon.",
+    "pruefen": "Zum Beispiel begrüssen sich die Kinder mit einem Lied. Ich fände das ungewohnt, würde aber gern zuhören. Beobachtung und Gefühl sind getrennt.",
+    "grenze": "Eine vorgestellte Reaktion ersetzt keine Erfahrung bei einer wirklichen Begegnung."
+  },
+  {
+    "code": "FS1E.6.C.1.a",
+    "klasse": 3,
+    "titel": "Sterne am Gartenbaum",
+    "ziel": "Du beschreibst die Reihenfolge eines Festbrauchs aus einer kleinen Erzählung.",
+    "wissen": "Bei einem Fest können Dinge immer gleich ablaufen. «First» leitet den Anfang ein, «then» den nächsten Schritt.",
+    "impuls": "At our garden party, we hang paper stars in a tree. Then we sing under the stars.",
+    "wort": "paper stars",
+    "sinn": "Papiersterne",
+    "auftrag": "Stelle dir dieses Fest einer Familie in England vor. Zeichne in die Luft, was sie aufhängt. Beschreibe, was die Familie danach tut.",
+    "tipp": "Suche nach einem Gegenstand und einer Tätigkeit.",
+    "schritt": "Beobachte, was im Text vor «then» passiert.",
+    "beispiel": "Ich zeichne Papiersterne an einem Baum. Danach singt die Familie unter den Sternen. Die Reihenfolge passt zu «then».",
+    "frage": "Eine Familie erzählt «We make masks. Then we dance.» Wann tanzt sie?",
+    "antworten": [
+      "Vor dem Basteln der Masken",
+      "Nach dem Basteln der Masken"
+    ],
+    "richtig": 1,
+    "zielsprache": false,
+    "varianten": [
+      "Nachdem sie die Masken gemacht hat"
+    ],
+    "warum": "«Then» führt den nächsten Schritt ein. Erst werden die Masken gebastelt, danach wird getanzt.",
+    "wechsel": "Spiele die Handlung in «Every year we plant a tree and give it a name.» nach. Was wiederholt sich?",
+    "pruefen": "Ich spiele das Pflanzen und denke mir einen Namen aus. Die Familie pflanzt jedes Jahr einen Baum und gibt ihm einen Namen.",
+    "grenze": "Das Beobachten eines realen Festes bleibt offen."
+  },
+  {
+    "code": "FS1E.6.C.1.b",
+    "klasse": 5,
+    "titel": "Pause auf dem Schulhof",
+    "ziel": "Du vergleichst eine englische Pausengeschichte mit einem dir vertrauten Ablauf.",
+    "wissen": "«During the break» bedeutet während der Pause. Beim Vergleichen hilft es, Ort und Tätigkeit zu trennen.",
+    "impuls": "During the break at our school in Leeds, we go outside. Some of us draw with chalk. Others play a ball game.",
+    "wort": "draw with chalk",
+    "sinn": "mit Kreide zeichnen",
+    "auftrag": "Vergleiche die Geschichte mit einer Pause, die du kennst. Du darfst dir auch eine Pause draussen mit Seilspringen vorstellen. Nenne eine Gemeinsamkeit und einen Unterschied.",
+    "tipp": "Denke getrennt an den Ort und an die Spiele.",
+    "schritt": "Vergleiche «outside» mit dem Ort deiner gewählten Pause.",
+    "beispiel": "Mein Beispiel ist die Pause mit Seilspringen. Beide Pausen finden draussen statt. Im Bericht wird mit Kreide gezeichnet oder Ball gespielt. In meinem Beispiel springe ich Seil.",
+    "frage": "In einem Bericht steht «We eat lunch in the garden.» Du vergleichst dieses Mittagessen mit einem Mittagessen drinnen. Was unterscheidet sich sicher?",
+    "antworten": [
+      "Der Ort des Essens",
+      "Das Essen auf dem Teller"
+    ],
+    "richtig": 0,
+    "zielsprache": false,
+    "varianten": [
+      "Wo gegessen wird"
+    ],
+    "warum": "«In the garden» beschreibt einen Ort draussen. Welche Speisen es gibt, steht in keinem der Beispiele.",
+    "wechsel": "Vergleiche «We read quietly on the bus.» mit einer stillen Busfahrt, bei der du aus dem Fenster schaust. Was bleibt gleich?",
+    "pruefen": "Beide Fahrten sind still und finden im Bus statt. Die Tätigkeit wechselt vom Lesen zum Hinausschauen.",
+    "grenze": "Ein kurzer Bericht erlaubt keinen Schluss auf den Alltag aller Schulen in England."
+  },
+  {
+    "code": "FS1E.6.C.1.c",
+    "klasse": 6,
+    "titel": "Post an eine Klasse in Wales",
+    "ziel": "Du entwirfst eine englische Antwort, die Interesse an einem Brauch zeigt.",
+    "wissen": "Mit «What do you do» fragst du nach einer Tätigkeit. Eine passende Rückfrage knüpft an die Nachricht an.",
+    "impuls": "Hello from our class in Cardiff! Every spring we have a day for stories. We make a little book together. What about your class?",
+    "wort": "together",
+    "sinn": "gemeinsam",
+    "auftrag": "Schreibe für einen erfundenen Austausch eine kurze Antwort. Begrüsse die Klasse, schildere eine eigene erfundene Tradition und frage nach ihrem Buch. Der Entwurf bleibt hier.",
+    "tipp": "Nimm ein Wort aus der Nachricht in deiner Frage auf.",
+    "schritt": "Du kannst mit «Hello! In our class» beginnen.",
+    "beispiel": "Eine Antwort wäre «Hello! In our class we tell stories on Fridays. What stories are in your book?» Sie enthält Gruss, eigenen Beitrag und eine Frage zum Buch.",
+    "frage": "Du erhältst die Nachricht «We have a school festival in May.» Wie fragst du auf Englisch nach den Aktivitäten beim Fest?",
+    "antworten": [
+      "When is the festival?",
+      "What do you do at the festival?"
+    ],
+    "richtig": 1,
+    "zielsprache": true,
+    "varianten": [
+      "What happens at the festival?",
+      "What activities do you have at the festival?"
+    ],
+    "warum": "«What do you do» bittet um Tätigkeiten. «When» fragt nach dem Zeitpunkt, der Monat ist schon genannt.",
+    "wechsel": "Entwirf eine englische Antwort auf «We grow flowers at school.» Bedanke dich und frage nach den Blumenarten.",
+    "pruefen": "Zum Beispiel «Thanks for your message! What kinds of flowers do you grow?» Prüfe, ob die Frage sich auf die Blumen bezieht.",
+    "grenze": "Der Entwurf übt eine Kontaktaufnahme. Ein wirklicher Austausch und die Reaktion der Klasse bleiben offen."
+  }
+]

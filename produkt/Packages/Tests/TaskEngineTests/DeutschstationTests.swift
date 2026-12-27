@@ -33,7 +33,15 @@ struct DeutschstationTests {
             #expect(offen.count == (k == .luzern ? 760 : 759))
             #expect(r.aufbauten(fach: .deutsch, zyklus: nil, nurLücken: true, mitDeutsch: true).isEmpty)
             #expect(Lernstation.angebot(k, 0, fach: .deutsch).isEmpty)
-            #expect(Lernstation.angebot(k, 3, fach: .englisch).isEmpty)
+            // Ab der dritten Klasse kommt im jeweiligen Profil die erste Fremdsprache dazu.
+            let en = Lernstation.angebot(k, 3, fach: .englisch)
+            let fr = Lernstation.angebot(k, 3, fach: .franzoesisch)
+            #expect(en.count == (k == .luzern ? 14 : 0))
+            #expect(fr.count == (k == .bern ? 13 : 0))
+            #expect(en.allSatisfy { $0.fach == .englisch && $0.kanton == k && $0.klasse == 3 })
+            #expect(fr.allSatisfy { $0.fach == .franzoesisch && $0.kanton == k && $0.klasse == 3 })
+            #expect(Lernstation.angebot(k, 2, fach: .englisch).isEmpty)
+            #expect(Lernstation.angebot(k, 2, fach: .franzoesisch).isEmpty)
             for s in alle {
                 #expect(r.lernangebot(s.code) == s)
                 #expect(s.fach == .deutsch && !s.zahlenfrage)

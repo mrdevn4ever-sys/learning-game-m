@@ -6,13 +6,41 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public let code, titel, ziel, wissen, auftrag, tipp, schritt, beispiel: String
     public let frage, warum, wechsel, pruefen, grenze: String
     public let impuls: String?
+    public let wort, sinn: String?
+    public let varianten: [String]?
+    public let zielsprache: Bool?
     public let antworten: [String]
     public let klasse, richtig: Int
     public var id: String { "station-" + code + "-v1" }
-    public var fach: Reisefach { code.hasPrefix("D.") ? .deutsch : .mathematik }
-    public var hörtext: Bool { code.hasPrefix("D.1.") }
+    public var fach: Reisefach {
+        switch code.prefix(4) {
+        case "FS1E", "FS2E": .englisch
+        case "FS1F", "FS2F": .franzoesisch
+        default: code.hasPrefix("D.") ? .deutsch : .mathematik
+        }
+    }
+    public var kanton: Reisekanton? {
+        switch code.prefix(4) {
+        case "FS1E", "FS2F": .luzern
+        case "FS2E", "FS1F": .bern
+        default: nil
+        }
+    }
+    public var fremdsprache: Bool { kanton != nil }
+    public func passt(in ort: Reisekanton) -> Bool { kanton == nil || kanton == ort }
+    public var hörtext: Bool { code.hasPrefix("D.1.") || (fremdsprache && code.dropFirst(4).hasPrefix(".1.")) }
     public var aufbau: String { String(code.dropLast(2)) }
     public var bereich: String {
+        if fremdsprache {
+            switch code.dropFirst(5).first {
+            case "1": return "Hören"
+            case "2": return "Lesen"
+            case "3": return "Sprechen"
+            case "4": return "Schreiben"
+            case "5": return "Sprache untersuchen"
+            default: return "Kulturen im Fokus"
+            }
+        }
         if fach == .deutsch {
             switch code.prefix(3) {
             case "D.1": return "Hören"
@@ -50,22 +78,44 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
               }) else { return [] }
         return daten
     }()
-    private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch).map { ($0.code, $0) })
+    public static let fremd: [Self] = {
+        let decoder = JSONDecoder()
+        guard let en = try? decoder.decode([Self].self, from: Data(englischV1.utf8)),
+              let fr = try? decoder.decode([Self].self, from: Data(franzoesischV1.utf8))
+        else { return [] }
+        let daten = en + fr
+        guard daten.count == 201, Set(daten.map(\.code)).count == daten.count,
+              daten.allSatisfy({ s in
+                  s.kanton?.fächer(stufe: s.klasse).contains(s.fach) == true &&
+                  s.impuls?.isEmpty == false && s.wort?.isEmpty == false && s.sinn?.isEmpty == false &&
+                  s.antworten.count == 2 && s.antworten.indices.contains(s.richtig) && !s.zahlenfrage &&
+                  s.zielsprache != nil && s.varianten != nil
+              }) else { return [] }
+        return daten
+    }()
+    public static func liste(_ fach: Reisefach) -> [Self] {
+        switch fach {
+        case .mathematik: alle
+        case .deutsch: deutsch
+        case .englisch, .franzoesisch: fremd.filter { $0.fach == fach }
+        default: []
+        }
+    }
+    private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch + fremd).map { ($0.code, $0) })
     public static func finden(_ code: String) -> Self? { index[code] }
     public static func angebot(_ ort: Reisekanton, _ klasse: Int, fach: Reisefach = .mathematik) -> [Self] {
         guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
-        let liste = fach == .deutsch ? deutsch : alle
-        return liste.filter { $0.klasse == klasse && $0.fach == fach }
+        return liste(fach).filter { $0.klasse == klasse && $0.passt(in: ort) }
     }
 
     public func enthält(_ suche: String) -> Bool {
         let s = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        return s.isEmpty || [titel, bereich, ziel, wissen, auftrag, code].contains { $0.localizedStandardContains(s) }
+        return s.isEmpty || [titel, bereich, ziel, wissen, auftrag, code, wort ?? "", sinn ?? ""].contains { $0.localizedStandardContains(s) }
     }
 
     public enum Eingabe: Codable, Equatable, Sendable {
         case wahl(Int)
-        case wort(Int)
+        case wort(Int), umschreibung
         case zahl(Treffer)
         public enum Treffer: String, Equatable, Codable, Sendable { case passend, gegenwert, anderer }
     }
@@ -96,6 +146,14 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         guard let a = Self.zahl(antworten[0]), let b = Self.zahl(antworten[1]) else { return false }
         return a != b
     }
+    /// Apostroph und typografische Abstände vereinheitlichen. Bei Formfragen
+    /// können Satzzeichen, Grossschreibung oder Akzente entscheidend sein.
+    public static func schreibform(_ text: String) -> String {
+        text.replacingOccurrences(of: "’", with: "'").split(whereSeparator: \.isWhitespace)
+            .joined(separator: " ").replacingOccurrences(of: " ?", with: "?")
+            .replacingOccurrences(of: " !", with: "!")
+    }
+
     public func lesen(_ text: String) -> Eingabe? {
         guard text.utf8.count <= 600 else { return nil }
         if zahlenfrage {
@@ -105,6 +163,11 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             return .zahl(.anderer)
         }
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if fremdsprache {
+            let gesucht = Self.schreibform(s)
+            if let i = antworten.firstIndex(where: { Self.schreibform($0) == gesucht }) { return .wort(i) }
+            return varianten?.contains(where: { Self.schreibform($0) == gesucht }) == true ? .umschreibung : nil
+        }
         guard let i = antworten.firstIndex(of: s) else { return nil }
         return .wort(i)
     }
@@ -115,7 +178,11 @@ public extension Werkstattregister {
         code.hasPrefix("MA.") ? lernangebot(code) : nil
     }
     func lernangebot(_ code: String) -> Lernstation? {
-        guard let auftrag = Lernstation.finden(code),
+        code.hasPrefix("FS") ? nil : mitSprachstation(code)
+    }
+    func ohneSprachbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitSprachstation(code) == nil }
+    func mitSprachstation(_ code: String) -> Lernstation? {
+        guard let auftrag = Lernstation.finden(code), auftrag.passt(in: kanton),
               let zeile = plan.zeilen.first(where: { $0.code == auftrag.aufbau }),
               plan.passt(zeile.fach, zu: auftrag.fach),
               plan.stufen(zeile, zyklus: auftrag.klasse <= 2 ? 1 : 2).contains(where: { zeile.verweis($0) == code }),

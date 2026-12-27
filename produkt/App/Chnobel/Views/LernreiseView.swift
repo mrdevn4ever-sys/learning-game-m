@@ -49,9 +49,16 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var zielwege = false
     private enum Stationsfach: String, Identifiable {
-        case deutsch, mathe
+        case deutsch, mathe, englisch, franzoesisch
         var id: String { rawValue }
-        var fach: Reisefach { self == .deutsch ? .deutsch : .mathematik }
+        var fach: Reisefach {
+            switch self {
+            case .deutsch: .deutsch
+            case .mathe: .mathematik
+            case .englisch: .englisch
+            case .franzoesisch: .franzoesisch
+            }
+        }
     }
     @State private var stationen: Stationsfach?
     private var schreibrahmen: Schreibrahmen { Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil) }
@@ -341,6 +348,18 @@ struct LernreiseView: View {
                 Label("Deutsch entdecken", systemImage: "text.book.closed.fill")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-deutsch")
+            ForEach([Stationsfach.englisch, .franzoesisch]) { sprache in
+                if heft.kanton.fächer(stufe: heft.stufe).contains(sprache.fach) {
+                    Button {
+                        stoppen()
+                        buch = false
+                        stationen = sprache
+                    } label: {
+                        Label(sprache.fach.titel + " entdecken", systemImage: sprache.fach.symbol)
+                            .font(.headline).frame(minHeight: 44)
+                    }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-" + sprache.rawValue)
+                }
+            }
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -427,6 +446,15 @@ struct LernreiseView: View {
                     if !heft.alleVormerkungen.isEmpty {
                         Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
                     }
+                    if !heft.sprache.einträge.isEmpty {
+                        DisclosureGroup("Wortkarten und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
+                            Text("Bis zu 20 Einträge. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
+                            ForEach(Array(heft.sprache.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
+                                if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
+                                Text(e.bericht)
+                            }
+                        }
+                    }
                     if !heft.stationen.belege.isEmpty {
                         DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
                             Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe.")
@@ -460,9 +488,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }

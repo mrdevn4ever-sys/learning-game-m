@@ -75,6 +75,7 @@ public struct Lernsuche: Sendable {
         let inhalt: Set<String>
     }
     private let klasse: Int
+    private let ort: Reisekanton
     private let seiten: [Eintrag]
     private let wörter: [String: [Treffer]]
     private let vorschläge: [String]
@@ -82,6 +83,7 @@ public struct Lernsuche: Sendable {
 
     public init(kanton: Reisekanton, stufe: Int) {
         self.klasse = stufe
+        ort = kanton
         // Erst die eigene Stufe, dann nahe Stufen. In einer noch nicht
         // angebotenen Fremdsprache erscheinen auch keine Übersetzungen.
         let fächer = kanton.fächer(stufe: stufe)
@@ -151,6 +153,28 @@ public struct Lernsuche: Sendable {
         seiten = liste
         wörter = paare
         vorschläge = begriffe.filter { $0.count >= 4 && !Self.füllwörter.contains($0) }.sorted()
+    }
+
+    /// Ergänzt die Fragehilfe um vollständige, fest hinterlegte Ausdrücke.
+    /// Die Bedingungen der Fragehilfe gelten auch beim isolierten Aufruf.
+    public func sprachkarten(_ roh: String) -> [Lernstation] {
+        switch frage(roh) {
+        case .unbekannt, .ähnlich, .nachfragen, .gefunden: break
+        default: return []
+        }
+        let anfrage = Lernstation.schreibform(roh).lowercased()
+        func passt(_ s: String) -> Bool { anfrage == s || anfrage == s + "?" }
+        return Lernstation.fremd.filter { s in
+            guard s.kanton == ort, s.klasse <= klasse, let wort = s.wort, let sinn = s.sinn else { return false }
+            let o = Lernstation.schreibform(wort).lowercased()
+            let ausdruck = o.hasSuffix("?") ? String(o.dropLast()) : o
+            let bedeutung = Lernstation.schreibform(sinn).lowercased()
+            let deutsch = bedeutung.hasSuffix("?") ? String(bedeutung.dropLast()) : bedeutung
+            let ziel = deutsch + " auf " + s.fach.titel.lowercased()
+            return passt(ausdruck) || passt(deutsch) || passt("was heisst " + ausdruck) ||
+                passt("was bedeutet " + ausdruck) || passt("was heisst " + ausdruck + " auf deutsch") ||
+                passt("wie heisst " + ziel) || passt("was heisst " + ziel) || passt("wie sagt man " + ziel)
+        }
     }
 
     public func frage(_ roh: String) -> Ergebnis {

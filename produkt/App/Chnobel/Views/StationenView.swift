@@ -36,7 +36,7 @@ struct StationenView: View {
                     }
                 } else { ProgressView("Lernstationen ordnen …") }
             }
-            .navigationTitle(fach == .deutsch ? "Deutsch entdecken" : "Mathe entdecken")
+            .navigationTitle(fach == .mathematik ? "Mathe entdecken" : fach.titel + " entdecken")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -87,6 +87,11 @@ struct StationenView: View {
         }
     }
 
+    private func eintragen(_ inhalt: Sprachjournal.Inhalt) {
+        guard !beschäftigt, phase == .active, verfügbar else { return }
+        senden(.spracheV1(kanton, heft.stufe, heft.sprache.einträge.count + 1, inhalt))
+    }
+
     private func übersicht(_ alle: [Lernstation], _ jetzt: Int64) -> some View {
         let liste = alle.filter { (bereich.isEmpty || $0.bereich == bereich) && $0.enthält(suche) }
         let gruppen = Set(alle.map(\.bereich)).sorted()
@@ -125,6 +130,24 @@ struct StationenView: View {
                         }.accessibilityIdentifier("deutsch-lesespuren")
                     }
                     Schreibknopf()
+                }
+            }
+            if fach == .englisch || fach == .franzoesisch {
+                Section("Wörter und Nachrichten") {
+                    NavigationLink {
+                        WortkartenView(ort: kanton, klasse: heft.stufe, fach: fach, journal: heft.sprache, eintragen: eintragen)
+                    } label: {
+                        Label("Mein Wortschatz", systemImage: "rectangle.on.rectangle.angled")
+                    }.accessibilityIdentifier("sprache-wortschatz")
+                    if let serie = Sprachmittlung.angebot(fach, klasse: heft.stufe, kanton: kanton),
+                       let start = Nachrichtenrunde(serie) {
+                        NavigationLink {
+                            SprachmittlungView(start, eintragen: eintragen)
+                        } label: {
+                            Label("Zwei Nachrichten · " + serie.titel, systemImage: "envelope")
+                        }.accessibilityIdentifier("sprache-nachrichten")
+                    }
+                    Text("Das Heft merkt sich Tonstart, geöffnete Lesefassungen und Wortkarten in einer Station. Der Wortschatz enthält auch Ausdrücke aus früheren Klassen.").font(.callout)
                 }
             }
             ForEach(gruppen, id: \.self) { g in
@@ -180,6 +203,7 @@ private struct Stationsblatt: View {
     @State private var leselupe = false
     @State private var ton = Vorleseauftrag()
     @State private var stimmenID: String?
+    @State private var zielspracheID: String?
     @State private var geprüft = false
     @State private var geplant: Int?
     @State private var meldung = ""
@@ -213,7 +237,7 @@ private struct Stationsblatt: View {
                     Text(s.bereich + " · Versuch \(blatt.id.nummer)").font(.callout)
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
-                    if s.fach == .mathematik || beleg != nil {
+                    if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
                         Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
                     } else {
                         sprechleiste
@@ -223,6 +247,8 @@ private struct Stationsblatt: View {
                     else { auftrag }
                     if s.fach == .deutsch {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
+                    } else if s.fremdsprache {
+                        if !handschrift { Schreibknopf() }
                     } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($fokus, equals: .material).id(Ort.material)
@@ -246,7 +272,12 @@ private struct Stationsblatt: View {
             .background(Color(uiColor: .systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
             .task {
-                guard s.fach == .deutsch else { return }
+                guard s.fach != .mathematik else { return }
+                if s.fremdsprache {
+                    let ziel = await ton.stimme(für: s.fach.sprachstimmen)
+                    guard !Task.isCancelled else { return }
+                    zielspracheID = ziel
+                }
                 let id = await ton.stimme(für: ["de-CH", "de-DE"])
                 if !Task.isCancelled { stimmenID = id; geprüft = true }
             }
@@ -283,8 +314,18 @@ private struct Stationsblatt: View {
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
         if let impuls = s.impuls {
-            hören(.auftrag)
+            abschnitte(.auftrag)
             vorlage(impuls)
+            if let wort = s.wort, let sinn = s.sinn {
+                if blatt.worthilfe {
+                    Text(wort).font(.headline).environment(\.locale, s.fach.sprachort)
+                    Text(sinn).accessibilityIdentifier("station-wort")
+                    hören(.wort)
+                } else {
+                    Button("Wortkarte als Hilfe öffnen") { anhalten(); senden(.worthilfe) }
+                        .accessibilityIdentifier("station-worthilfe")
+                }
+            }
         }
         if s.code == "MA.2.C.2.d" { FaltbildView() }
         if blatt.tipps > 0 {
@@ -297,8 +338,8 @@ private struct Stationsblatt: View {
             .accessibilityElement(children: .combine)
             .accessibilityFocused($fokus, equals: .hilfe).id(Ort.hilfe)
             .accessibilityIdentifier("station-hilfe-\(blatt.tipps)")
-            if s.fach == .deutsch {
-                ForEach(1..<(blatt.tipps + 1), id: \.self) { i in hören(.hilfe(i)) }
+            if s.fach != .mathematik {
+                ForEach(1..<(blatt.tipps + 1), id: \.self) { i in abschnitte(.hilfe(i)) }
             }
         }
         if blatt.tipps < 3 {
@@ -316,7 +357,7 @@ private struct Stationsblatt: View {
     @ViewBuilder private var frage: some View {
         Text(s.frage).font(.title2.bold()).accessibilityIdentifier("station-frage")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: s.fach)))
-        if s.fach == .deutsch { hören(.frage) }
+        if s.fach != .mathematik { abschnitte(.frage) }
         if blatt.auswahl {
             Text("Wähle eine Antwort").font(.headline).id(Ort.auswahl)
                 .accessibilityFocused($fokus, equals: .auswahl)
@@ -328,7 +369,7 @@ private struct Stationsblatt: View {
                 .accessibilityAddTraits(wahl == i ? .isSelected : [])
                 .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.antworten[i], fach: s.fach)))
                 .accessibilityIdentifier("station-wahl-\(i)")
-                if s.fach == .deutsch { hören(.antwort(i)) }
+                if s.fach != .mathematik { hören(.antwort(i)) }
             }
             Button("Wahl bestätigen") { if let wahl { anhalten(); senden(.abgeben(.wahl(wahl))) } }
                 .disabled(wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("station-bestaetigen")
@@ -366,6 +407,12 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if s.fremdsprache {
+            nachhören("Rückmeldung", s.frage + " " + b.ergebnis + " " + s.warum)
+            Button("Passende Antwort hören") {
+                nachspielen(s.antworten[s.richtig], s.zielsprache == true ? s.fach : .deutsch)
+            }
+        }
         DisclosureGroup("Den ursprünglichen Auftrag vergleichen") {
             if let impuls = s.impuls { Text(impuls).italic() }
             Text(s.auftrag)
@@ -374,7 +421,9 @@ private struct Stationsblatt: View {
         Divider()
         Text("In einer anderen Situation").font(.title2.bold())
         Text(s.wechsel)
+        if s.fremdsprache { nachhören("Zweite Aufgabe", s.wechsel) }
         if zeigen {
+            if s.fremdsprache { nachhören("Kontrolle", s.pruefen) }
             Text(s.pruefen).id(Ort.wechsel).accessibilityFocused($fokus, equals: .wechsel)
                 .accessibilityIdentifier("station-kontrolle")
         } else {
@@ -393,6 +442,9 @@ extension Stationsblatt {
         if geprüft && stimmenID == nil {
             Text("Hier fehlt die deutsche Stimme. Du kannst den Text öffnen oder dir von jemandem vorlesen lassen.").font(.callout)
         }
+        if geprüft && s.fremdsprache && zielspracheID == nil {
+            Text("Die Stimme für " + s.fach.titel + " fehlt. Lies mit oder bitte jemanden, dir vorzulesen.").font(.callout)
+        }
         if geplant != nil || !meldung.isEmpty {
             Button("Ton stoppen") { anhalten() }.accessibilityIdentifier("station-ton-stopp")
             if !meldung.isEmpty {
@@ -402,10 +454,42 @@ extension Stationsblatt {
     }
 
     fileprivate func anhalten() {
-        guard s.fach == .deutsch else { return }
+        guard s.fach != .mathematik else { return }
         geplant = nil
         meldung = ""
         ton.stoppe()
+    }
+
+    @ViewBuilder fileprivate func abschnitte(_ p: Stationsstimme.Passage) -> some View {
+        let teile = blatt.teile(p)
+        if teile.isEmpty { hören(p.ziel) }
+        else {
+            DisclosureGroup(p.ziel.titel + " in Teilen hören") {
+                ForEach(teile.indices, id: \.self) { i in
+                    hören(.abschnitt(p, i))
+                    Text(teile[i].text).environment(\.locale, teile[i].fach.sprachort)
+                }
+            }.accessibilityIdentifier("station-teile-" + p.ziel.titel)
+        }
+    }
+
+    fileprivate func nachhören(_ titel: String, _ text: String) -> some View {
+        let teile = Sprachstück.teilen(text, fach: s.fach)
+        return DisclosureGroup(titel + " hören") {
+            ForEach(teile.indices, id: \.self) { i in
+                Button { nachspielen(teile[i].text, teile[i].fach) } label: {
+                    Label("Teil \(i + 1) · " + teile[i].fach.titel, systemImage: "speaker.wave.2")
+                }
+            }
+        }
+    }
+
+    fileprivate func nachspielen(_ text: String, _ fach: Reisefach) {
+        guard phase == .active, beleg != nil else { return }
+        anhalten()
+        guard let id = fach == .deutsch ? stimmenID : zielspracheID else { meldung = "Keine passende Stimme"; return }
+        meldung = "Bereite den Ton vor …"
+        ton.sprich(text, stimmenID: id, gestartet: { meldung = "Ton gestartet" }, fehlt: { meldung = "Ton fehlt" })
     }
 
     fileprivate func hören(_ ziel: Stationsstimme.Ziel) -> some View {
@@ -418,7 +502,8 @@ extension Stationsblatt {
             meldung = "Bereite den Ton vor …"
             senden(.anfragen(ziel))
         } label: {
-            Label(titel + " hören", systemImage: "speaker.wave.2")
+            let fach = blatt.passage(ziel)?.fach ?? .deutsch
+            Label(titel + " hören" + (s.fremdsprache ? " · " + fach.titel : ""), systemImage: "speaker.wave.2")
         }.disabled(!geprüft).accessibilityIdentifier("station-ton-" + titel)
     }
 
@@ -427,7 +512,8 @@ extension Stationsblatt {
     fileprivate func starteTon() {
         guard let nr = geplant, nr == blatt.stimme.nummer, let ziel = blatt.stimme.wartet,
               let text = blatt.vorlesetext(ziel), phase == .active, beleg == nil else { return }
-        guard let id = stimmenID else { tonantwort(nr, .keineStimme); return }
+        let fremd = blatt.passage(ziel)?.fach != .deutsch
+        guard let id = fremd ? zielspracheID : stimmenID else { tonantwort(nr, .keineStimme); return }
         ton.sprich(text, stimmenID: id, gestartet: { tonantwort(nr, .gestartet) },
                    fehlt: { tonantwort(nr, .ausfall) })
     }
@@ -451,11 +537,12 @@ extension Stationsblatt {
                 }.accessibilityIdentifier("station-mitlesen")
                 Text("Du kannst den Text auch lesen. Das Heft merkt sich, ob du ihn aufklappst.").font(.callout)
             } else {
-                Stationsbild(code: s.code)
+                if s.fremdsprache { Sprachbilder(code: s.code) } else { Stationsbild(code: s.code) }
                 Text(impuls)
                     .font(leselupe ? .title : .title3)
                     .tracking(leselupe ? 1.1 : 0).lineSpacing(leselupe ? 11 : 5)
                     .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, s.fach.sprachort)
                     .accessibilityIdentifier("station-vorlage")
                 Toggle("Grössere Schrift und mehr Abstand", isOn: $leselupe)
                     .accessibilityIdentifier("station-lupe")
