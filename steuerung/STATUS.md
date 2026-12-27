@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Dritte Modulfragen und Wiederholungsabstände am 28. Dezember 2026
+
+Aktueller Produktstand [f70e4f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f70e4f4bfa441a9014ed2812d155d1da1330281b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Das [Prüfheft](../docs/lehrplan/modultransfer.md) enthält 441 Modulfragen in 147 Abschnitten. 426 sind in Luzern und 429 im deutschsprachigen Bern zugänglich. Die 147 neuen Aufgaben haben je ein eigenes Beispiel, eine offene Anschlussfrage, eine mögliche Lösung und zwei von der tatsächlich gewählten Option abhängige Prüfschritte.
+- Die Auswahl berücksichtigt erreichte Fragen und Auslassungen im lokalen Bildprofil. Eine Pause behält die aktuelle Aufgabe. Die Fristen von einem, drei oder sieben Tagen hängen von der Gerätezeit, dem Zeitpunkt der ersten Anzeige und der Abgabe ohne Kartentipp ab. Zeitfehler und die Grenzen des Vergleichs sind dokumentiert.
+- Die technische Gegenprobe stimmte bei 147 von 147 Fragen mit dem Schlüssel überein. 147 einzeln vertauschte Schlüssel wurden erkannt. Die Pakettests spielten für die neuen Fragen jede Wahl in gemischten Runden durch.
+- 942 Swift-Tests in 101 Suites lokal bestanden, beide Berichte abgeglichen. 339 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 164 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die zwei Stufenlisten mit je 1’281 Teilbezügen, 276 Hefte und 47 Lesestände sind abgeglichen.
+- Die [Apple-Diagnose 52186819265](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52186819265) bindet 942 Pakettests, 39 Speicherfälle, drei Tonprüfungen und 109 Oberflächenfälle an f70e4f4. [Apple-Ausführung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Praktische Jahresaufträge am 28. Dezember 2026
 
-Aktueller Produktstand [d476ff6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d476ff627f6808d8bcbe9acd8797658a9c6ed93b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [d476ff6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d476ff627f6808d8bcbe9acd8797658a9c6ed93b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Die [64 Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) enthalten jeweils eine eigene praktische Aufgabe, drei Hilfestufen, eine Kontrollfrage, einen Prüfpunkt und einen veränderten Folgeauftrag mit Vergleich. Pro Kanton sind 62 in den 60 vorgesehenen Fach- und Klassenkombinationen verfügbar. Die neuen Texte ergänzen die bestehenden 64 Kapitelaufgaben.
 - Die Jahresmappe speichert den Verlauf im lokalen Reisejournal. Die bestätigte Antwort, die Angaben des Kindes zum Vorgehen und die beiden Einschätzungen sind getrennt. Zeitvergleich, Tonbeleg und Grenzen werden ausgewiesen. Freie Entwürfe bleiben flüchtig.
