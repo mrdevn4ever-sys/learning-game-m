@@ -12,7 +12,7 @@ Beim Verdoppeln geht es zuerst um zwei rote Steine und gleich viele blaue Steine
 | Das Kind tippt «6». | Die App bestätigt den Zahlenwert und bietet die Sprünge der Figur an. |
 | Das Kind gibt bei der Sprungaufgabe «7» ein. | Die Zahl hat einen anderen Wert. Die App zeigt den begründeten Vergleich und bietet eine kurze Frage zu den beiden Gruppen an. Eine einzelne Abweichung erklärt weder Ursache noch Fähigkeit. |
 | Das Kind öffnet die andere Erklärung. | Die Knöpfe in zwei Reihen zeigen die Paarung auf eine andere Art. Unabhängig davon gibt es Aufmerksamkeitshinweis, Teilschritt und vollständige Erklärung. |
-| Ein Versuch bleibt offen. | Der Einstieg «Heute» kann diesen Versuch wieder anbieten. Nach einer gerade bestätigten Abweichung hat die passende Rückfrage Vorrang, auch wenn eine andere Aufgabe begonnen ist. |
+| Ein Versuch bleibt offen. | Der Einstieg «Dein Vorschlag» kann diesen Versuch wieder anbieten. Nach einer gerade bestätigten Abweichung hat die passende Rückfrage Vorrang, auch wenn eine andere Aufgabe begonnen ist. |
 | Die Geräteuhr springt zurück. | Vor dem Sprung liegende Antworten bleiben im Bericht erhalten. Aus dem alten Zeitpunkt wird kein neuer Abstand abgeleitet. |
 
 ## Umfang und Grenzen

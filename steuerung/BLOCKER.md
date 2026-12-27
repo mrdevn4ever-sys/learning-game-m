@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 7960522 am 27. Dezember 2026
+
+Für [7960522](https://github.com/mrdevn4ever-sys/learning-game-m/commit/796052269b2286ab052b5b63196be7195c1f354e) ist die [Apple-Diagnose 52150695544](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52150695544) eingereiht. Die 110 nativen Prüfungen, insbesondere die Rückkehr zum Übungsweg mit geöffneter Hilfe, sind auf diesem Stand noch unbestätigt. Das gilt auch für die Systemstimme, Fokuswechsel, Bildschirmdrehung und Eingaben mit der Bildschirmtastatur. Ältere Durchläufe beziehen sich auf andere Versionen.
+
+Die [Übungswege](../docs/lehrplan/uebungswege.md) liefern weitere Anwendungen auf den vorhandenen Jahreswegen. Der [Rückvergleich zum Lehrplan](../docs/lehrplan/abdeckung.md) bleibt für 1’039 Stufen in Luzern und 1’038 im deutschsprachigen Bern ohne präzise Zuordnung. Die Zuordnung und die Tiefe pro Stufe sind fachlich zu prüfen. Die offenen Lösungsproben belegen weder Lernwirkung noch eine unabhängige Freigabe nach den [13 Kriterien](../docs/lehrplan/abnahme.md).
+
+Ein nutzbarer geschützter Signierweg und der zugehörige App-Store-Connect-Zugang sind hier nicht nachgewiesen. Kein signiertes Archiv, kein verarbeiteter interner TestFlight-Build für diesen Stand und keine externe Verteilung.
+
 ## Entwicklungsstand 66b41e0 am 27. Dezember 2026
 
 Für [66b41e0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/66b41e062e721d76092d0404611002bedc911b42) fehlt das Ergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52148025830) mit 40 nativen Tests und 68 Bedienfällen. Der aktuelle SwiftPM-Lauf und die [offenen Gegenproben](../docs/lehrplan/hausaufgaben.md) bestätigen weder die Bedienung auf einem iPad noch das Ausbleiben von Laufzeitwarnungen. Die älteren Läufe betreffen jeweils andere Produktstände. Keine Übernahme einer früheren Freigabe.

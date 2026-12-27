@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Übungswege mit Wiederaufnahme am 27. Dezember 2026
+
+Aktueller Produktstand [7960522](https://github.com/mrdevn4ever-sys/learning-game-m/commit/796052269b2286ab052b5b63196be7195c1f354e). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+
+- Im Reiseheft führt [Meine Übungswege](../docs/lehrplan/uebungswege.md) zu 147 Abschnitten. Jeder hat eine kurze Vorfrage, eine Übung, eine neue Situation und eine Wiederholung. Von 588 Fragen sind in Luzern 568 und im deutschsprachigen Bern 572 zugänglich. Das Material ergänzt die 294 Modulfragen. Es verändert die Zahl zugeordneter Lehrplanstufen nicht.
+- Direkt nach einem Fehler wird die passende Rückfrage angeboten. Das Journal trennt unerledigte Aufgaben, wahrgenommene Hilfen und zeitversetzte Versuche. Abstände steigen bei passenden Voraussetzungen von einem bis auf 28 Tage. Unklare Texte bleiben offen. Der Bericht enthält keine Eingabetexte oder Skizzen des Übungsblatts.
+- Bei zwei offenen Lösungsproben wichen je eine von 588 Entscheidungen ab. 38 Aufgaben wurden präzisiert. Die Nachprüfungen von 39 und anschliessend drei Entscheidungen passten vollständig. Neun Manipulationen am [Vergleich](werkzeuge/lernreise/zielvergleich.py) fielen auf. Die fachliche Abnahme ist offen.
+- 757 von 757 Pakettests in 68 Suites mit Swift 6.2 auf Linux und Abgleich beider XML-Berichte. 225 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests und 25 Tests der Lernwerkzeuge bestanden. Wiederholte Gegenproben unter anderem mit 47 Leseständen, 276 Heften und 171 Hausaufgabenfällen bestanden.
+- Die [Apple-Diagnose 52150695544](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52150695544) ist an diesen Produktstand gebunden. 37 Speicherprüfungen, drei Tonprüfungen und 70 Bedienfälle sind am Apple-Ziel zu bestätigen. Laufzeitwarnungen und Befunde zur Drehung und Eingabe weiter auswerten. Unabhängige Abnahmen und geschützter Upload bleiben im [Blockerregister](BLOCKER.md).
+
 ## Tageswechsel, Geldbeträge und Gegenproben am 27. Dezember 2026
 
-Aktueller Produktstand [66b41e0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/66b41e062e721d76092d0404611002bedc911b42). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+Vorheriger Produktstand [66b41e0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/66b41e062e721d76092d0404611002bedc911b42). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
 
 - [Geld und Ankunft](../docs/lehrplan/hausaufgaben.md) verlangen auch im direkten Weg einen passenden Satz zur Zahl. Derselbe Betrag kann Rückgeld oder Fehlbetrag sein. Dieselbe Uhrzeit kann am Folgetag liegen. Bei einer Abweichung wird getrennt nach Wert und Bedeutung zurückgemeldet. Eigener Bedienfall für die Unterscheidung an der Kasse.
 - Die [offene Gegenprüfung](werkzeuge/lernreise/hausprobe.py) mit getrennt erstellten Referenzen bestand für 56 Rechnungen über 193 Wege, 87 Sachaufgaben mit 44 Umrechnungsrichtungen und 28 zweite Wortentscheidungen. Die erste Runde beanstandete vier Fälle. Zahlenvergleich, Gefässwahl, Spielauto und Papierdach wurden präzisiert. In der zweiten Runde blieben keine Einwände. Acht Manipulationen der Prüfdaten wurden an den vorgesehenen Stellen erkannt. Kein Ersatz für verdeckte Prüfungen.
