@@ -17,6 +17,7 @@ struct LernsucheView: View {
     @State private var nummer = 0
     @State private var karten = [Lernstation]()
     @State private var sachwissen = [Lernstation]()
+    @State private var stellen = [Lernsuche.Lesestelle]()
     private var profil: String { "\(kanton.rawValue)-\(stufe)" }
 
     var body: some View {
@@ -45,7 +46,7 @@ struct LernsucheView: View {
                     .privacySensitive()
                     .submitLabel(.search)
                     .onChange(of: frage) {
-                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = []; sachwissen = [] }
+                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = []; sachwissen = []; stellen = [] }
                     }
                     .onSubmit { suchen(frage) }
                     .accessibilityIdentifier("lernsuche-frage")
@@ -96,6 +97,7 @@ struct LernsucheView: View {
                     }
                 }
                 antwort.id(nummer)
+                if !stellen.isEmpty { passendeTexte }
             }
             if ergebnis != .leer {
                 Button("Neue Frage") { zurücksetzen(); schreibt = true }
@@ -113,11 +115,34 @@ struct LernsucheView: View {
             let k = kanton
             let klasse = stufe
             let katalog = await Task.detached(priority: .medium) {
-                Lernsuche(kanton: k, stufe: klasse)
+                Lernsuche.lerntexteOrdnen()
+                return Lernsuche(kanton: k, stufe: klasse)
             }.value
             if !Task.isCancelled { index = katalog; geladen = profil }
         }
         .onChange(of: phase) { if phase == .background { zurücksetzen() } }
+    }
+
+    private var passendeTexte: some View {
+        Section {
+            ForEach(stellen) { fund in
+                DisclosureGroup {
+                    Text(fund.text).font(.title3).lineSpacing(4)
+                        .accessibilityIdentifier("lernsuche-stelle-" + fund.code)
+                    Text(fund.quelle).font(.footnote).accessibilityIdentifier("lernsuche-quelle-" + fund.code)
+                    Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {})
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(fund.titel).font(.headline)
+                        Text("\(fund.fach.titel) · \(fund.klasse). Klasse").font(.callout)
+                    }.frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-text-" + fund.code)
+            }
+        } header: {
+            Text("Passende Stellen zum Nachlesen")
+        } footer: {
+            Text("Hier findest du bis zu fünf Texte mit deinen Suchwörtern. Lies nach, welcher Text deine Frage beantwortet. Mit dem Code findest du die Stelle wieder.")
+        }
     }
 
     @ViewBuilder private var antwort: some View {
@@ -170,14 +195,14 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchrechnung")
                 }
-            } else if karten.isEmpty && sachwissen.isEmpty {
+            } else if karten.isEmpty && sachwissen.isEmpty && stellen.isEmpty {
                 Section("Das weiss ich aus diesen Lernseiten nicht.") {
                     Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
                     beispiel("Wasser", "drop")
                 }
                 .accessibilityIdentifier("lernsuche-offen")
             }
-        case .ähnlich where !karten.isEmpty || !sachwissen.isEmpty: EmptyView()
+        case .ähnlich where !karten.isEmpty || !sachwissen.isEmpty || !stellen.isEmpty: EmptyView()
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -275,6 +300,7 @@ struct LernsucheView: View {
         ergebnis = fund.antwort
         karten = fund.sprache
         sachwissen = fund.sachwissen
+        stellen = fund.stellen
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
         bruchaufgabe = ergebnis == .unbekannt ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
@@ -285,6 +311,7 @@ struct LernsucheView: View {
         ergebnis = .leer
         karten = []
         sachwissen = []
+        stellen = []
         bruchaufgabe = nil
         nummer += 1
     }

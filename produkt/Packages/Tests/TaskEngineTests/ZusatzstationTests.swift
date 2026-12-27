@@ -2,25 +2,17 @@ import Foundation
 import Testing
 @testable import TaskEngine
 
-struct ZusatzstationTests {
-    typealias ID = Stationsjournal.Kennung
-    typealias Schritt = Stationsjournal.Schritt
-
-    private func setze(_ h: inout Lernreise, _ id: ID, _ schritt: Schritt, ok: Bool = true) throws {
-        let vor = h
-        let angenommen = h.anwenden(.stationV1(id, schritt), zeit: 100)
-        try #require(angenommen == ok, "\(id.code) · \(schritt)")
-        if !ok { #expect(h == vor) }
-    }
-
+struct ZusatzstationTests: Stationsprobe {
     @Test func ergaenzungenFuerGenauDieBisherigenVorschlaegeUndDreiMedienauftraege() throws {
         let neu = Lernstation.zusatz
         try #require(neu.count == 88 && Set(neu.map(\.code)).count == 88)
         let plus: Set<String> = ["MI.1.2.a", "MI.1.2.c", "MI.1.2.d"]
         let alle = Reisefach.allCases.flatMap { Lernstation.liste($0) }
-        #expect(alle.count == 1206)
+        #expect(alle.filter { !$0.parallel }.count == 1206)
+        #expect(alle.count == 1405)
         #expect(Set(alle.map(\.id)).count == alle.count)
-        #expect(Set(alle.compactMap(\.motiv)).count == 115)
+        #expect(Set(alle.filter { !$0.parallel }.compactMap(\.motiv)).count == 115)
+        #expect(Set(alle.compactMap(\.motiv)).count == 128)
         var union = Set<String>()
         for k in Reisekanton.allCases {
             let r = try #require(Werkstattregister(k))
@@ -71,55 +63,6 @@ struct ZusatzstationTests {
                 #expect(r.aufbauten(fach: s.fach, zyklus: nil, nurLücken: true,
                                     suche: s.code, aktuell: true, nurZusätze: true).isEmpty)
             }
-        }
-    }
-
-    private func vorbereiten(_ h: inout Lernreise, _ id: ID, _ s: Lernstation) throws {
-        if s.forschen {
-            try setze(&h, id, .öffnen, ok: false)
-            try setze(&h, id, .forschen(UUID()))
-            try setze(&h, id, .zurFrage, ok: false)
-            try setze(&h, id, .hilfe(1), ok: false)
-            try setze(&h, id, .anfragen(.befund), ok: false)
-            try setze(&h, id, .aufdecken(.ohneText))
-            try setze(&h, id, .einschätzen(.ändern))
-        } else {
-            try setze(&h, id, .öffnen)
-        }
-        let b = try #require(h.stationen.blatt(id.kanton, id.code))
-        if s.impuls != nil { #expect(b.vorlesetext(.vorlage) == s.impuls) }
-        if s.forschen {
-            let befund = try #require(s.befund)
-            #expect(b.vorlesetext(.befund)?.contains(befund) == true)
-            #expect(b.passage(.vorlage)?.fach == .deutsch)
-        }
-        if s.werkstation {
-            try setze(&h, id, .zurFrage, ok: false)
-            try setze(&h, id, .werk(.beginnen(1)))
-            try setze(&h, id, .werk(.einschätzen(.offen)))
-            try setze(&h, id, .werk(.ändern(2, .eigener)))
-            try setze(&h, id, .werk(.einschätzen(.ja)))
-            try setze(&h, id, .werk(.beenden))
-        }
-        if s.musikstation {
-            let raster = try #require(b.musik)
-            try setze(&h, id, .zurFrage, ok: false)
-            try setze(&h, id, .musik(.zeichen))
-            try setze(&h, id, .musik(.wählen(raster.gleich)))
-            for (i, ton) in raster.spur(.vorlage).enumerated() {
-                try setze(&h, id, .musik(.legen(i, ton)))
-            }
-            try setze(&h, id, .musik(.prüfen))
-        }
-        if s.sportplanung {
-            let plan = try #require(b.plan)
-            try setze(&h, id, .zurFrage, ok: false)
-            let folge = try #require(s.folge)
-            for teil in folge {
-                let platz = try #require(plan.angebot.firstIndex(of: teil))
-                try setze(&h, id, .planen(.legen(platz)))
-            }
-            try setze(&h, id, .planen(.prüfen))
         }
     }
 
@@ -176,7 +119,8 @@ struct ZusatzstationTests {
     }
 
     @Test func lexikonQuellenUndBeideRichtungenDesWortschatzes() throws {
-        #expect(Lernstation.wortschatz.count == 224)
+        #expect(Lernstation.wortschatz.filter { !$0.parallel }.count == 224)
+        #expect(Lernstation.wortschatz.count == 248)
         let probe = Lernsuche(kanton: .luzern, stufe: 3)
         #expect(probe.sprachkarten("Wie heisst mein Zug auf Englisch?").contains { $0.code == "FS1E.5.B.1.a" })
         #expect(probe.sprachkarten("Ich bin dran").isEmpty)
@@ -201,7 +145,8 @@ struct ZusatzstationTests {
 
     @Test func medienInAllenKlassenOhneVorgriffImZweitenZyklus() throws {
         let mi = Lernstation.liste(.informatik)
-        try #require(mi.count == 7)
+        try #require(mi.filter { !$0.parallel }.count == 7)
+        try #require(mi.count == 41)
         #expect(mi.allSatisfy { $0.forschen && $0.bereich != "Grössen, Daten und Zufall" })
         for k in Reisekanton.allCases {
             for klasse in 1...6 {

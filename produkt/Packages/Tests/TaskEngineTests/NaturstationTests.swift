@@ -31,7 +31,7 @@ struct NaturstationTests {
             #expect(r.aufbauten(fach: .nmg, zyklus: nil, nurLücken: true, mitForschung: true).isEmpty)
             for kls in 1...6 {
                 let liste = Lernstation.angebot(k, kls, fach: .nmg)
-                let zusatz = Lernstation.zusatz.filter { $0.fach == .nmg && $0.klasse == kls }
+                let zusatz = Lernstation.weitere.filter { $0.fach == .nmg && $0.klasse == kls }
                 #expect(liste == alle.filter { $0.klasse == kls } + zusatz)
                 #expect(Set(liste.map(\.bereich)).count == 12)
             }

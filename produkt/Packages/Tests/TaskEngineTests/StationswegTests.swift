@@ -17,6 +17,20 @@ struct StationswegTests {
         }
     }
 
+    @Test func ungueltigeAnzeigezeitMachtKeinenVersuchFaellig() throws {
+        let s = try #require(Lernstation.finden(code))
+        var h = Lernreise()
+        _ = h.anwenden(.profil(.luzern, 1), zeit: 80)
+        let id = ID(code, .luzern, 1)
+        try anwenden(&h, id, [.öffnen, .zurFrage, .abgeben(.zahl(.passend))])
+        for zeit: Int64 in [.min, -1, 0, 99, 253_402_300_800, .max] {
+            #expect(h.stationen.termin(.luzern, code, jetzt: zeit) == nil)
+            #expect(h.stationen.stand(.luzern, code, jetzt: zeit) == .zeitUnklar)
+            #expect(h.stationen.wiederholen([s], kanton: .luzern, jetzt: zeit).isEmpty)
+        }
+        #expect(h.stationen.stand(.luzern, code, jetzt: 253_402_300_799) == .fällig)
+    }
+
     @Test func zweiteAufgabeBleibtEineEigeneAngabeOhneWeiterePunkte() throws {
         for angabe in Stationsjournal.Anwendung.allCases {
             for ort in Reisekanton.allCases {

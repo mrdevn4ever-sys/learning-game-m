@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand mit 88 Zusatzstationen am 27. Dezember 2026
+## Stand mit einer Station je Stufencode am 27. Dezember 2026
+
+| Profil und Einzelnachweis | Stufencodes | Mit eigener Station | Nur andere Aufgabenformen | Ausschliesslich Vorschlag | Ohne Bezug |
+|---|---:|---:|---:|---:|---:|
+| [Luzern](stufen-LU.tsv) | 1’281 | 1’281 | 0 | 0 | 0 |
+| [Deutschsprachiges Bern](stufen-BE.tsv) | 1’281 | 1’281 | 0 | 0 | 0 |
+
+Die [Verteilung nach Fach und Klasse](parallelstationen.md) weist die unterschiedlichen Sprachfolgen aus. Von den 199 weiteren Stationen betreffen 175 beide Kantone und je zwölf nur einen Kanton. Die bisherigen Angebote bleiben verfügbar. Die Zuordnungstabellen werden aus den gebauten Registern erzeugt. Sie verlangen jetzt zusätzlich zum Quellblatt eine zur Stufe passende Stationskennung, eine Klasse von 1 bis 6 und einen Titel.
+
+**Die Zuordnung belegt jeweils eine Teilhandlung. Die unabhängige Prüfung der fachlichen Tiefe, der Wiederholung und der selbstständigen Anwendung steht aus.**
+
+## Vorheriger Stand mit 88 Zusatzstationen am 27. Dezember 2026
 
 | Profil und Einzelnachweis | Stufencodes | Mindestens ein Teilbezug | Davon mit Lernstation | Ausschliesslich Vorschlag | Ohne Bezug |
 |---|---:|---:|---:|---:|---:|

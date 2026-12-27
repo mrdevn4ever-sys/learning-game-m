@@ -55,7 +55,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
         let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true, nurVorschläge: beleg == 2, nurZusätze: beleg == 3)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true, nurVorschläge: beleg == 2, nurZusätze: beleg == 3, nurParallel: beleg == 4)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
@@ -69,9 +69,13 @@ struct PrimarstufenView: View {
         Picker("Aufbauten", selection: $beleg) {
             Text("Alle").tag(0)
             Text("Mit zusätzlichen Lernstationen").tag(3)
+            Text("Mit Station und früherem Lernangebot").tag(4)
             Text("Mit offenen Stufen").tag(1)
             Text("Mit Stufen, die nur einen Vorschlag haben").tag(2)
         }.accessibilityIdentifier("stufen-bezug")
+        if beleg == 4 {
+            Text("Hier gibt es zu einem früheren Eintrag, einer Werkstatt, einer Kapitelaufgabe oder einem Laborauftrag eine eigene Station. Die anderen Stufen im selben Aufbau bleiben zum Vergleichen sichtbar.").font(.subheadline)
+        }
         if beleg == 3 {
             Text("Die ergänzenden Stationen haben einen eigenen Auftrag und eine Kontrollfrage. Auch hier bleibt die fachliche Prüfung der ganzen Stufe offen.").font(.subheadline)
         }
@@ -247,7 +251,9 @@ private struct Aufbauzeile: View {
                         if let s = register.zuordnung(code) {
                             DisclosureGroup {
                                 if s.ergänzt { Label("Zusätzliche Lernstation", systemImage: "book.closed") }
+                                if s.parallel { Label("Station zum früheren Lernangebot", systemImage: "books.vertical") }
                                 Text(s.ziel).font(.headline)
+                                Text(s.wissen)
                                 if let voraussetzung = s.vorwissen { Text("Voraussetzung · " + voraussetzung) }
                                 if let impuls = s.impuls { Text(impuls).italic() }
                                 if let befund = s.befund { Text("Beispielbeobachtung · " + befund) }

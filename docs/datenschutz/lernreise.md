@@ -73,6 +73,12 @@ Das Zurücksetzen im Reisebuch lässt Hausaufgabenblatt, Schreibheft und Forsche
 
 Die Einstellungen verlangen den Gerätecode. Die Sitzung endet im Hintergrund oder nach einer Minute. Das freiwillige Zeitlimit gilt pro Bildprofil einschliesslich der Startseite. Unbegrenzte Profile erfassen keine weitere Nutzungszeit. Die App verbucht höchstens fünf Sekunden im Voraus. Ein erzwungenes Ende kann diesen Rest kosten. Bei einem regulären Wechsel in den Hintergrund oder zu einem anderen Profil rechnet die App den ungenutzten Anteil zurück. Der Tageswechsel richtet sich nach der Schweizer Zeit. Zurückstellen der Uhr erzeugt kein zusätzliches Zeitbudget. Eine vorgestellte Uhr oder die Kenntnis des Gerätecodes begrenzen den Schutz. Gleichzeitige Fenster und die Dateisperre des Geräts sind separat zu prüfen.
 
+## Nachschlagen in den Lernstationen
+
+Der gemeinsame Index besteht ausschliesslich aus fest hinterlegten Titeln, Wissenstexten und ihren Fach-, Klassen-, Kantons- und Codeangaben. Die Suche liest dazu keine Journale, Beobachtungen, Zeichnungen, Aufnahmen oder Texte aus dem Aufgabenheft. Die Profilwahl begrenzt das fremdsprachige Angebot. Bei einem ungültigen Schuljahr gibt es keine Stations- oder Wortkartentreffer.
+
+Suchwörter, Treffer und Tonwunsch zu einer Lesestelle werden nicht ins Journal geschrieben. Neue Fragen, der Profilwechsel und der Hintergrundwechsel leeren die Ergebnisse. Die lokalen Wortlisten für Hilferufe und Kontaktangaben werden auch bei der Schreibprüfung verwendet. Sie erkennen nur bestimmte Formulierungen. Die App sendet keinen Hilferuf und stellt keine Verbindung zu Dritten her. Die Vorlesefunktion erhält nur vorformulierte Texte.
+
 ## Versionswechsel
 
 Das Journal rekonstruiert die sichtbare Auswahl aus Aktionsfolge, Kartennummer und Index. Ändern sich Reihenfolge, Lösung, Texte oder der Algorithmus für eine vorhandene Kennung, kann eine alte Auswahl ihre Bedeutung verlieren. Deshalb brauchen solche Änderungen eine neue Version und einen expliziten Übergang. Die alte Mathematikaktion bleibt für wiederhergestellte Runden verfügbar. Neue Runden verwenden die Klassenauswahl. Die Zusatzrunden haben eine eigene Aktion. Die bisherigen Karten, Antwortpositionen und Pausen behalten ihre Bedeutung. Die Einstellungen und Zeitangaben sind ein optionaler Teil des Lesezeichens. Alte Bildprofile beginnen ohne Limit und mit eingeschalteter Vorschau.

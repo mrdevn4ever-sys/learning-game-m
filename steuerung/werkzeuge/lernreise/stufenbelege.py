@@ -20,6 +20,9 @@ def auswerten(datei, ort):
     for z in daten:
         if z["Kanton"] != ort or not z["Quelle"] or not z["PDF-Blatt"]:
             raise ValueError("Fundstelle " + z["Stufencode"])
+        if (z["Station"] != "station-" + z["Stufencode"] + "-v1" or not z["Stationstitel"].strip()
+                or z["Stationsklasse"] not in {"1", "2", "3", "4", "5", "6"}):
+            raise ValueError("Fehlende oder unpassende Station " + z["Stufencode"])
         eintrag = any(z[k] for k in ("Grundregister", "Werkstatt", "Kapitel", "Medienlabor", "Station"))
         stand = "Teilbezug" if eintrag else "Nur Vorschlag" if z["Vorschlag"] else "Offen"
         if z["Zuordnung"] != stand:

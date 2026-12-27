@@ -30,7 +30,7 @@ struct MusikstationTests {
             #expect(r.aufbauten(fach: .musik, zyklus: nil, nurLücken: true, aktuell: true).isEmpty)
             for klasse in 1...6 {
                 let liste = Lernstation.angebot(k, klasse, fach: .musik)
-                let zusatz = Lernstation.zusatz.filter { $0.fach == .musik && $0.klasse == klasse }
+                let zusatz = Lernstation.weitere.filter { $0.fach == .musik && $0.klasse == klasse }
                 #expect(liste == neu.filter { $0.klasse == klasse } + zusatz)
                 #expect(Set(liste.map(\.bereich)).count == 6)
             }

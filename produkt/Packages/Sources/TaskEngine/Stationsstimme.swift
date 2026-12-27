@@ -107,6 +107,22 @@ public struct Sprachstück: Equatable, Sendable {
 }
 
 public extension Stationsjournal.Blatt {
+    /// Der Matheauftrag wird zusammenhängend vorgelesen. Der Ton folgt
+    /// dem sichtbaren Stand. Freie Eingaben gehören nie zur Vorlage.
+    var mathematischerLesetext: String? {
+        let s = station
+        guard s.fach == .mathematik else { return nil }
+        var zeilen = [s.titel]
+        if prüft {
+            zeilen.append(s.frage)
+            if auswahl { zeilen += antworten }
+        } else {
+            zeilen += [s.ziel, s.wissen, s.auftrag]
+            zeilen += [s.tipp, s.schritt, s.beispiel].prefix(tipps)
+        }
+        return zeilen.joined(separator: " … ")
+    }
+
     private func grundtext(_ ziel: Stationsstimme.Ziel) -> String? {
         guard station.fach != .mathematik else { return nil }
         switch ziel {

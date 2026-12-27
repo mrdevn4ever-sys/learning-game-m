@@ -238,7 +238,13 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
 
     private var gültigerZusatz: Bool {
         guard (1...6).contains(klasse), antworten.count == 2, antworten.indices.contains(richtig),
-              antworten[0] != antworten[1], !zahlenfrage, Self.bisher(code) == nil else { return false }
+              antworten[0] != antworten[1], Self.bisher(code) == nil else { return false }
+        if fach == .mathematik {
+            guard code.hasPrefix("MA.") else { return false }
+            let zahlen = antworten.compactMap(Self.zahl)
+            return zahlen.isEmpty || (zahlen.count == 2 && zahlen[0] != zahlen[1])
+        }
+        guard !zahlenfrage else { return false }
         if fach == .deutsch { return impuls?.isEmpty == false }
         if fremdsprache {
             return kanton?.fächer(stufe: klasse).contains(fach) == true && impuls?.isEmpty == false &&
@@ -259,11 +265,30 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         }
         return false
     }
-    public static let wortschatz = fremd + zusatz.filter(\.fremdsprache)
-    static let sachwissen = natur + bewegung + musik + gestaltung + zusatz.filter { $0.begriff != nil }
-    private static let neu = Dictionary(uniqueKeysWithValues: zusatz.map { ($0.code, $0) })
-    private static let ergänzungen = Dictionary(grouping: zusatz, by: \.fach)
-    public var ergänzt: Bool { Self.neu[code] != nil }
+    /// Stufen mit einer weiteren Lernform im Register. Die Reihenfolge
+    /// aller bisherigen Stationen bleibt auch bei offenen Versuchen erhalten.
+    public static let parallelangebote: [Self] = {
+        var daten = [Self]()
+        let quellen = [parallel1, parallel2, parallel3, parallel4, parallel5, parallel6, parallel7]
+        let anzahl = [37, 24, 24, 26, 34, 26, 28]
+        for (text, soll) in zip(quellen, anzahl) {
+            guard let teil = try? JSONDecoder().decode([Self].self, from: Data(text.utf8)),
+                  teil.count == soll else { return [] }
+            daten += teil
+        }
+        let codes = Set(daten.map(\.code))
+        guard codes.count == 199, codes.isDisjoint(with: zusatz.map(\.code)),
+              daten.allSatisfy({ $0.gültigerZusatz }) else { return [] }
+        return daten
+    }()
+    static let weitere = zusatz + parallelangebote
+    public static let wortschatz = fremd + weitere.filter(\.fremdsprache)
+    static let sachwissen = natur + bewegung + musik + gestaltung + weitere.filter { $0.begriff != nil }
+    private static let neu = Dictionary(uniqueKeysWithValues: weitere.map { ($0.code, $0) })
+    private static let ergänzungen = Dictionary(grouping: weitere, by: \.fach)
+    private static let parallelcodes = Set(parallelangebote.map(\.code))
+    public var ergänzt: Bool { Self.neu[code] != nil && !parallel }
+    public var parallel: Bool { Self.parallelcodes.contains(code) }
     public static func liste(_ fach: Reisefach) -> [Self] {
         grundliste(fach) + (ergänzungen[fach] ?? [])
     }
@@ -408,7 +433,7 @@ public extension Werkstattregister {
         code.hasPrefix("BG.") || code.hasPrefix("TTG.") ? nil : mitGestaltung(code)
     }
     func mitGestaltung(_ code: String) -> Lernstation? {
-        guard let s = zuordnung(code), !s.ergänzt else { return nil }
+        guard let s = zuordnung(code), !s.ergänzt && !s.parallel else { return nil }
         return s
     }
     func ohneZuordnung(_ code: String) -> Bool { ohneLaborbezug(code) && zuordnung(code) == nil }

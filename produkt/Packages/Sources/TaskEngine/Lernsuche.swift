@@ -161,11 +161,26 @@ public struct Lernsuche: Sendable {
         sprachkarten(roh, nach: frage(roh))
     }
 
-    /// Die Klassifikation einschliesslich Schutzprüfungen für alle drei
-    /// Ergebnisgruppen einmal ausführen. Rohtext verlässt die Suche nicht.
-    public func nachschlagen(_ roh: String) -> (antwort: Ergebnis, sprache: [Lernstation], sachwissen: [Lernstation]) {
+    /// Schutzprüfungen vor allen vier Ergebnisgruppen ausführen.
+    /// Rohtext wird weder in Treffer übernommen noch gespeichert.
+    public func nachschlagen(_ roh: String) -> (antwort: Ergebnis, sprache: [Lernstation],
+                                                sachwissen: [Lernstation], stellen: [Lesestelle]) {
+        // Nur exakte, bereits im Katalog vorhandene Stufencodes. Ein
+        // Zusatz vor oder nach dem Code durchläuft die volle Frageprüfung.
+        if roh.utf8.count <= 64, roh.contains("."), let s = Lernstation.finden(roh), s.code == roh {
+            let fund = Textregister.gemeinsam.finden(roh, ort: ort, klasse: klasse, auslassen: [])
+            return (.unbekannt, [], [], fund)
+        }
         let e = frage(roh)
-        return (e, sprachkarten(roh, nach: e), sachbegriffe(roh, nach: e))
+        let sprache = sprachkarten(roh, nach: e)
+        let lexikon = sachbegriffe(roh, nach: e)
+        switch e {
+        case .unbekannt, .ähnlich, .gefunden, .nachfragen:
+            let duplikate = Set((sprache + lexikon).map(\.code))
+            let stellen = Textregister.gemeinsam.finden(roh, ort: ort, klasse: klasse, auslassen: duplikate)
+            return (e, sprache, lexikon, stellen)
+        default: return (e, sprache, lexikon, [])
+        }
     }
 
     private func sprachkarten(_ roh: String, nach antwort: Ergebnis) -> [Lernstation] {
@@ -173,6 +188,7 @@ public struct Lernsuche: Sendable {
         case .unbekannt, .ähnlich, .nachfragen, .gefunden: break
         default: return []
         }
+        guard (1...6).contains(klasse) else { return [] }
         let anfrage = Lernstation.schreibform(roh).lowercased()
         func passt(_ s: String) -> Bool { anfrage == s || anfrage == s + "?" }
         return Lernstation.wortschatz.filter { s in
@@ -224,14 +240,8 @@ public struct Lernsuche: Sendable {
         let teile = Self.teile(text)
         let alle = Set(teile)
         let satz = teile.joined(separator: " ")
-        if !alle.isDisjoint(with: Self.gefahr) || satz.contains("mir weh") || satz.contains("nicht mehr leben") {
-            return .hilfe
-        }
-        if text.contains("@") || text.contains("://") || text.contains("www.") ||
-           !alle.isDisjoint(with: Self.privat) || teile.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
-           text.filter(\.isNumber).count >= 8 {
-            return .persönlich
-        }
+        if Self.brauchtHilfe(alle, satz) { return .hilfe }
+        if Self.enthältKontaktdaten(alle, text) { return .persönlich }
         guard !seiten.isEmpty else { return .unbekannt }
         if let ids = werkstätten[satz] { return .werkstatt(ids) }
         if let weg = Rechenweg(text) { return .rechnung(weg) }
@@ -486,6 +496,17 @@ public struct Lernsuche: Sendable {
         "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto"]
     private static let privat: Set<String> = ["passwort", "passworter", "telefon", "telefonnummer", "handynummer",
         "adresse", "wohnort", "strasse", "postleitzahl", "email", "mailadresse", "nachname", "familienname", "pin"]
+    private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
+        !wörter.isDisjoint(with: gefahr) || satz.contains("mir weh") || satz.contains("nicht mehr leben")
+            || satz.contains("mich umbringen") || satz.contains("mir etwas antun") || satz.contains("mir was antun")
+    }
+
+    private static func enthältKontaktdaten(_ wörter: Set<String>, _ text: String) -> Bool {
+        !wörter.isDisjoint(with: privat) || text.contains("@") || text.contains("://") ||
+            text.lowercased().contains("www.") || wörter.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
+            text.filter(\.isNumber).count >= 8
+    }
+
     // Lokale Vorsichtsprüfung für kurze Texte. Sie erkennt auffällige
     // Eingaben, keine beliebigen Namen oder Inhalte einer Zeichnung.
     static func schreibschutz(_ texte: [String]) -> Hausblatt.Hinweis? {
@@ -494,11 +515,8 @@ public struct Lernsuche: Sendable {
             let teile = Self.teile(text)
             let satz = teile.joined(separator: " ")
             let wörter = Set(teile)
-            if !wörter.isDisjoint(with: gefahr) || satz.contains("mir weh") ||
-                satz.contains("nicht mehr leben") || satz.contains("mich umbringen") { return .hilfe }
-            if !wörter.isDisjoint(with: privat) || text.contains("@") || text.contains("://") ||
-                text.lowercased().contains("www.") || teile.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
-                text.filter(\.isNumber).count >= 8 || ["ich heisse", "mein name", "ich wohne", "ich bin",
+            if brauchtHilfe(wörter, satz) { return .hilfe }
+            if enthältKontaktdaten(wörter, text) || ["ich heisse", "mein name", "ich wohne", "ich bin",
                     "mein geburtstag", "meine schule", "my name is", "i live", "je m appelle", "j habite"]
                     .contains(where: { (" " + satz + " ").contains(" " + $0 + " ") }) {
                 privatGefunden = true

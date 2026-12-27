@@ -1,6 +1,8 @@
 # Eigene Lernstationen zu den bisherigen Vorschlägen
 
-Die [beiden Stufenlisten](abdeckung.md) enthalten pro Kanton 1’281 verschiedene Codes der Zyklen 1 und 2 einschliesslich Kindergarten. Davon haben 1’094 eine Lernstation. Bei den übrigen 187 stammt der konkrete Bezug aus dem Grundregister, einer Werkstatt, einer Kapitelaufgabe oder dem Medienlabor. Die Zuordnung allein sagt weder etwas über den Umfang der Kompetenz noch über das Können eines Kindes aus.
+Dieser Abschnitt beschreibt den Zwischenstand nach den 88 Ergänzungen. Die [aktuelle Verteilung](parallelstationen.md) berücksichtigt auch die 199 weiteren Stationen.
+
+Die [beiden Stufenlisten](abdeckung.md) enthalten pro Kanton 1’281 verschiedene Codes der Zyklen 1 und 2 einschliesslich Kindergarten. Davon hatten damals 1’094 eine Lernstation. Bei den übrigen 187 stammte der konkrete Bezug aus dem Grundregister, einer Werkstatt, einer Kapitelaufgabe oder dem Medienlabor. Die Zuordnung allein sagt weder etwas über den Umfang der Kompetenz noch über das Können eines Kindes aus.
 
 Vor der Ergänzung waren 73 Stufen in Luzern und 74 im deutschsprachigen Bern ausschliesslich mit einem redaktionellen Vorschlag verknüpft. 62 dieser Codes sind gemeinsam. In den Fremdsprachen unterscheiden sich die Codes der Kantone. Für alle 85 verschiedenen Codes ist eine neue Station vorhanden. Die früheren Vorschläge bleiben im Register getrennt sichtbar.
 

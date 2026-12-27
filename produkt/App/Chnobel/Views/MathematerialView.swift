@@ -28,14 +28,16 @@ struct MathematerialView: View {
         self.code = code
         let passend: Werkzeug
         switch code {
-        case "MA.1.B.3.e": passend = .reihe
-        case "MA.1.B.3.f": passend = .tabelle
-        case "MA.3.A.1.b", "MA.3.A.1.d", "MA.3.B.1.b": passend = .geld
-        case "MA.3.A.1.e", "MA.3.A.2.b", "MA.3.B.1.c", "MA.3.B.1.d": passend = .uhr
-        case "MA.3.C.1.a", "MA.3.C.1.b", "MA.3.C.1.c", "MA.3.B.1.e": passend = .säulen
+        case "MA.1.B.3.e", "MA.1.A.2.b", "MA.1.A.3.c", "MA.1.A.4.d", "MA.1.A.4.e", "MA.1.B.2.d": passend = .reihe
+        case "MA.1.B.3.f", "MA.3.A.3.e": passend = .tabelle
+        case "MA.3.A.1.b", "MA.3.A.1.d", "MA.3.B.1.b", "MA.3.A.2.d": passend = .geld
+        case "MA.3.A.1.e", "MA.3.A.2.b", "MA.3.B.1.c", "MA.3.B.1.d", "MA.3.A.2.g": passend = .uhr
+        case "MA.3.C.1.a", "MA.3.C.1.b", "MA.3.C.1.c", "MA.3.B.1.e",
+             "MA.3.C.1.d", "MA.3.C.1.e", "MA.3.C.1.f": passend = .säulen
         case "MA.2.A.3.c", "MA.2.A.3.d", "MA.2.B.1.e", "MA.2.B.1.f", "MA.2.B.1.g",
-             "MA.1.B.1.f", "MA.3.A.2.c": passend = .garten
-        case "MA.3.A.1.h", "MA.3.A.2.a", "MA.1.A.3.f", "MA.1.C.1.g", "MA.3.C.3.c": passend = .raster
+             "MA.1.B.1.f", "MA.3.A.2.c", "MA.2.A.3.e", "MA.2.B.2.d": passend = .garten
+        case "MA.3.A.1.h", "MA.3.A.2.a", "MA.1.A.3.f", "MA.1.C.1.g", "MA.3.C.3.c",
+             "MA.1.C.2.g", "MA.3.A.3.f", "MA.3.B.2.b": passend = .raster
         default: passend = code.hasPrefix("MA.2") ? .raster : .punkte
         }
         _auswahl = State(initialValue: passend)

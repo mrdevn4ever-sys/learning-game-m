@@ -80,13 +80,15 @@ public struct Werkstattregister: Sendable {
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
     /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
     public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "", mitLabor: Bool = false,
-                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false, nurVorschläge: Bool = false, nurZusätze: Bool = false) -> [Primarstufen.Aufbau] {
+                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false, nurVorschläge: Bool = false, nurZusätze: Bool = false,
+                          nurParallel: Bool = false) -> [Primarstufen.Aufbau] {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        if nurLücken || nurVorschläge || nurZusätze {
-            if [nurLücken, nurVorschläge, nurZusätze].filter({ $0 }).count > 1 { return [] }
+        if nurLücken || nurVorschläge || nurZusätze || nurParallel {
+            if [nurLücken, nurVorschläge, nurZusätze, nurParallel].filter({ $0 }).count > 1 { return [] }
             func fehlt(_ code: String) -> Bool {
                 if nurVorschläge { return nurVorschlag(code) }
                 if nurZusätze { return mitZusatz(code) }
+                if nurParallel { return zuordnung(code)?.parallel == true }
                 if aktuell { return ohneZuordnung(code) }
                 if mitForschung { return ohneForschungsbezug(code) }
                 if mitSprachen { return ohneSprachbezug(code) }

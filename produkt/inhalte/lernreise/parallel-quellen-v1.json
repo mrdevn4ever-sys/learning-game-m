@@ -1,0 +1,1624 @@
+{
+  "MA.1.A.1.a": {
+    "teil": "Anzahlen bei verschiedenem Abstand paarweise vergleichen.",
+    "grenze": "Die Antwort zeigt deinen Vergleich. Wie du die Paare findest, kannst du an einem Bild erklären.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=12",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=12"
+    ]
+  },
+  "MA.1.A.2.b": {
+    "teil": "In Zweierschritten bis zwanzig zählen.",
+    "grenze": "Die Frage prüft eine Stelle in der Reihe. Die ganze Folge kannst du laut vorsprechen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=13"
+    ]
+  },
+  "MA.1.A.2.g": {
+    "teil": "Über die Einergrenze in Hundertsteln vorwärts und rückwärts zählen.",
+    "grenze": "Du prüfst hier einen Rückwärtsschritt über eine Grenze. Die Zeichnung und andere Schrittweiten gehören nicht zur Kontrolle.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=13"
+    ]
+  },
+  "MA.1.A.3.a": {
+    "teil": "Einfache Verdoppelungen und Halbierungen im Zwanzigerraum mit Zahlbildern begründen.",
+    "grenze": "Ob du das Bild sofort erkannt oder einzeln gezählt hast, lässt die Antwort offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=14"
+    ]
+  },
+  "MA.1.A.3.b": {
+    "teil": "Zweistellige Zahlen in Zehner und Einer zerlegen und zum nächsten Zehner ergänzen.",
+    "grenze": "Die Zahl nennt die fehlenden Stifte. Ob deine Zeichnung die Zehner zeigt, prüfst du selbst.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=14"
+    ]
+  },
+  "MA.1.A.3.c": {
+    "teil": "Produkte mit fünf und zehn als Reihenbilder darstellen und in Faktoren zerlegen.",
+    "grenze": "Die Antwort betrifft die Gesamtzahl. Deine verschiedenen Anordnungen kannst du mit einem Bild zeigen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=14"
+    ]
+  },
+  "MA.1.A.3.e": {
+    "teil": "Natürliche Zahlen durch einstellige Zahlen teilen und einen Teilungsweg festhalten.",
+    "grenze": "Die Kontrolle erfasst das Ergebnis der Verteilung. Andere passende Bündel sind möglich.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=14"
+    ]
+  },
+  "MA.1.A.4.b": {
+    "teil": "Eine Anzahl bis zwanzig auf verschiedene Weise zerlegen und die Teile vertauschen.",
+    "grenze": "Die Frage prüft einen fehlenden Teil. Deine anderen Zerlegungen vergleichst du selbst.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=15"
+    ]
+  },
+  "MA.1.A.4.d": {
+    "teil": "Benachbarte Produkte durch Hinzufügen oder Wegnehmen einer ganzen Reihe verbinden.",
+    "grenze": "Die Frage zeigt, welches Produkt du gefunden hast. Wie du die Nachbarreihe nutzt, zeigst du am Bild.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=15"
+    ]
+  },
+  "MA.1.A.4.e": {
+    "teil": "Division mit Multiplikation und wiederholter Addition verbinden.",
+    "grenze": "Die Bündelzahl allein zeigt noch keine Verbindung zwischen den drei Schreibweisen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=15"
+    ]
+  },
+  "MA.1.A.4.h": {
+    "teil": "Eine Gleichung mit Klammer durch Umkehren und Einsetzen lösen.",
+    "grenze": "Der Zahlenwert beantwortet eine Gleichung. Die Reihenfolge deiner Schritte ist damit noch nicht belegt.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=15"
+    ]
+  },
+  "MA.1.B.2.d": {
+    "teil": "Ein Divisionsergebnis mit der Multiplikation überprüfen.",
+    "grenze": "Du erkennst hier eine passende Probe. Ob du selbst eine Probe aufstellen kannst, zeigt erst dein eigener Weg.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=18"
+    ]
+  },
+  "MA.1.B.2.f": {
+    "teil": "Produkte durch Überschlag und Rechengrenzen auf ihre Grössenordnung prüfen.",
+    "grenze": "Der Überschlag prüft die Grössenordnung. Für die genaue Zahl braucht es eine genauere Rechnung.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=18"
+    ]
+  },
+  "MA.1.C.1.c": {
+    "teil": "Addition und Subtraktion durch gerichtete Sprünge darstellen und lesen.",
+    "grenze": "Die Kontrolle prüft die Zielzahl. Richtung und Grösse deiner gezeichneten Bögen bleiben zum Besprechen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=20",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=20"
+    ]
+  },
+  "MA.1.C.1.e": {
+    "teil": "Zwei Darstellungen einer Differenz einander gegenüberstellen.",
+    "grenze": "Ob eine andere Person deinen Weg versteht, könnt ihr nur im Austausch prüfen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=20",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=20"
+    ]
+  },
+  "MA.1.C.2.c": {
+    "teil": "Zehner und Einer an zwei verschiedenen Darstellungen derselben Zahl deuten.",
+    "grenze": "Der Vergleich prüft nur die Zahl aus der Beschreibung. Dein eigenes Tauschbild kannst du getrennt erklären.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=21",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=21"
+    ]
+  },
+  "MA.1.C.2.d": {
+    "teil": "Malaufgaben mit gleich grossen Gruppen als Bild und Geschichte darstellen.",
+    "grenze": "Die Kontrolle erfasst nur die Rechnungswahl. Deine eigene Geschichte kann anders aussehen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=21",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=21"
+    ]
+  },
+  "MA.1.C.2.g": {
+    "teil": "Bruchteile am gleichen Ganzen darstellen und miteinander vergleichen.",
+    "grenze": "Die Frage prüft einen Bruchvergleich. Die gleichmässige Einteilung deiner Streifen bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=21",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=21"
+    ]
+  },
+  "MA.2.A.2.c": {
+    "teil": "Punkte im Raster an einer senkrechten Achse spiegeln.",
+    "grenze": "Die Antwort prüft nur den Abstand. Die richtige Höhe der Punkte kannst du auf dem Papier vergleichen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=23"
+    ]
+  },
+  "MA.2.A.3.b": {
+    "teil": "Zentimeterabstände mit verschiedenen Anfangsmarken zählen.",
+    "grenze": "Die Frage prüft das Ablesen der beschriebenen Strecke. Wie genau du das Lineal anlegst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=24"
+    ]
+  },
+  "MA.2.A.3.e": {
+    "teil": "Umfang und Flächeninhalt rechteckiger Figuren berechnen und die Einheiten unterscheiden.",
+    "grenze": "Die Frage prüft den Umfang. Deine Skizze und die Berechnung der Fläche sind eigene Schritte.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=24"
+    ]
+  },
+  "MA.2.B.2.d": {
+    "teil": "Eine Behauptung zur Veränderung des Umfangs mit einem Gegenbeispiel prüfen.",
+    "grenze": "Die Zahl belegt einen Einzelfall. Deine allgemeine Begründung besprichst du anhand der Seiten.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=26"
+    ]
+  },
+  "MA.2.C.2.a": {
+    "teil": "Ein Rechteck durch deckungsgleiches Falten halbieren.",
+    "grenze": "Die Antwort zählt die Teile. Ob deine Ecken wirklich passen, kannst du beim Falten sehen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=28",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=28"
+    ]
+  },
+  "MA.2.C.4.d": {
+    "teil": "Eine Figur waagrecht und senkrecht verschieben und die Eckkoordinaten bestimmen.",
+    "grenze": "Die Wahl betrifft einen Punkt. Ob die ganze Figur richtig verschoben ist, zeigt dein Gitter.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=29",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=29"
+    ]
+  },
+  "MA.2.C.4.g": {
+    "teil": "Einen einfachen Raumplan nach vorgegebener Verkleinerung zeichnen und lesen.",
+    "grenze": "Die Frage prüft eine umgerechnete Länge. Die Lage des Regals und die Zeichengenauigkeit bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=30",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=30"
+    ]
+  },
+  "MA.3.A.2.d": {
+    "teil": "Franken und Rappen addieren und durch Ergänzen Rückgeld ermitteln.",
+    "grenze": "Die Frage prüft einen Gesamtbetrag in Rappen. Dein Bild mit den Münzen kannst du separat prüfen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=32",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=32"
+    ]
+  },
+  "MA.3.A.2.e": {
+    "teil": "Strecken schätzen, in Millimeter umwandeln, addieren und durch Messung prüfen.",
+    "grenze": "Die Rechnung zeigt die Gesamtlänge. Wie genau du schätzt und misst, prüfst du mit dem Lineal.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=32",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=32"
+    ]
+  },
+  "MA.3.A.2.g": {
+    "teil": "Zeiten über Stundengrenzen hinweg berechnen und Minuten in Sekunden umwandeln.",
+    "grenze": "Die Dauer ist hier überprüfbar. Ob du eine Uhr auch selbstständig abliest, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=32",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=32"
+    ]
+  },
+  "MA.3.A.3.e": {
+    "teil": "Eine proportionale Zuordnung zwischen Zeit und Weg tabellarisch darstellen.",
+    "grenze": "Der Treffer prüft den Weg nach einer festen Zeit. Die vollständige Tabelle und ihre Deutung bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=33",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=33"
+    ]
+  },
+  "MA.3.A.3.f": {
+    "teil": "Relative Anteile durch Erweitern auf eine gemeinsame Bezugsmenge vergleichen.",
+    "grenze": "Die Wahl prüft den Vergleich zweier Anteile. Wie du die Ganzen gleich gross gemacht hast, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=33",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=33"
+    ]
+  },
+  "MA.3.B.2.b": {
+    "teil": "Eine zweistufige Auswahl durch systematisches Festhalten einer Eigenschaft ausschöpfen.",
+    "grenze": "Die Zahl verrät noch nicht, wie du alle Kombinationen ohne Wiederholung aufgelistet hast.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=36",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=36"
+    ]
+  },
+  "MA.3.C.1.d": {
+    "teil": "Zeitdauern mit einer Skala in Balken übersetzen und Unterschiede ablesen.",
+    "grenze": "Die Antwort prüft die Skala eines beschriebenen Diagramms. Ob deine Balken richtig beschriftet sind, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=37"
+    ]
+  },
+  "MA.3.C.1.e": {
+    "teil": "Eine Häufigkeitstabelle mit zwei Merkmalen anlegen und Zeilen sowie Spalten deuten.",
+    "grenze": "Ein Tagesergebnis beschreibt diese Liste. Es zeigt keine dauerhafte Vorliebe der Kinder.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=37"
+    ]
+  },
+  "MA.3.C.1.f": {
+    "teil": "Daten mit mehrfach vorkommenden Werten ordnen und Mittelwert sowie Extremwerte bestimmen.",
+    "grenze": "Die Kontrolle prüft einen Mittelwert. Ob du auch Minimum und Maximum richtig bestimmt hast, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=37"
+    ]
+  },
+  "MA.3.C.1.g": {
+    "teil": "Wahrscheinlichkeiten bei gleich möglichen Einzelereignissen über die Anteile vergleichen.",
+    "grenze": "Die Antwort vergleicht Chancen in diesem Modell. Sie ist keine Vorhersage für den nächsten Zug.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=37"
+    ]
+  },
+  "MA.3.C.2.a": {
+    "teil": "Weglängen aus gleich langen Teilstücken in einer Sachsituation vergleichen.",
+    "grenze": "Die Wahl vergleicht zwei Wege mit gleich langen Stücken. Dein gezeichneter Verlauf kann anders aussehen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=38",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=38"
+    ]
+  },
+  "MA.3.C.2.b": {
+    "teil": "Für eine Malgeschichte relevante Anzahlen von einer Längenangabe unterscheiden.",
+    "grenze": "Die Zahl zeigt das Ergebnis. Welche Angaben du ausgewählt hast, kannst du mit deinem Bild erklären.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf#page=38",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf#page=38"
+    ]
+  },
+  "D.2.B.1.e": {
+    "teil": "Vorwissen nutzen und passende Wörter sowie unklare Angaben in einem Sachtext markieren.",
+    "grenze": "Geprüft wird eine Textstelle. Deine Markierungen, Vorfragen und die Arbeit mit Abbildungen bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=24"
+    ]
+  },
+  "D.2.C.1.c": {
+    "teil": "Eine Figur über ihre Handlung beschreiben und Ort und Geschehen verbinden.",
+    "grenze": "Die Frage prüft einen Hinweis auf eine Eigenschaft. Andere Deutungen deiner Geschichte bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=26"
+    ]
+  },
+  "D.2.C.1.e": {
+    "teil": "Einen Textausschnitt anhand seiner Stimmung auswählen und die Wirkung an Wörtern erläutern.",
+    "grenze": "Die Kontrolle betrifft die Wortwahl. Deine eigene Stimmung und die Auswahl eines ganzen Buches bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=26"
+    ]
+  },
+  "D.4.B.1.c": {
+    "teil": "Ein Briefmuster mit Anrede, Anliegen und Gruss für einen eigenen Text verwenden.",
+    "grenze": "Die Anrede lässt sich vergleichen. Den selbst geschriebenen Brief besprichst du mit jemandem.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=35",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=35"
+    ]
+  },
+  "D.4.D.1.c": {
+    "teil": "Ideen in eine verständliche Reihenfolge bringen und für ein anderes Kind formulieren.",
+    "grenze": "Die Frage prüft, ob der Gegenstand benannt ist. Der Aufbau deiner Anleitung bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=37"
+    ]
+  },
+  "D.4.E.1.d": {
+    "teil": "Einen positiven Aspekt und eine Unklarheit anhand vereinbarter Merkmale erkennen und gezielt überarbeiten.",
+    "grenze": "Die Kontrolle gilt einer gezielten Ergänzung. Eine selbstständige Überarbeitung des ganzen Texts bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=38",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=38"
+    ]
+  },
+  "D.5.A.1.a": {
+    "teil": "Wörter nach dem Anlaut ordnen und die Sortierregel erklären.",
+    "grenze": "Die Wahl betrifft einen Wortanfang. Wie du die Laute sprichst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=41",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=41"
+    ]
+  },
+  "D.5.C.1.b": {
+    "teil": "Wortgrenzen setzen und Wörter in Sätzen zählen.",
+    "grenze": "Die Frage zählt Wörter in einem gedruckten Satz. Deine eigenen Wortabstände werden nicht geprüft.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=43",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=43"
+    ]
+  },
+  "D.5.C.1.d": {
+    "teil": "Wirkung eines Wortes durch gezieltes Weglassen im Satz untersuchen.",
+    "grenze": "Verglichen wird eine einzelne Streichung. Das Erklären der Wirkung in eigenen Sätzen bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=43",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=43"
+    ]
+  },
+  "D.5.D.1.b": {
+    "teil": "Zusammengesetzte Nomen in zwei Wortstämme zerlegen und deuten.",
+    "grenze": "Die Kontrolle gilt zwei erkennbaren Nomen. Andere Wortarten und schwierigere Wortstämme bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=44",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=44"
+    ]
+  },
+  "D.5.D.1.c": {
+    "teil": "Personalform und Infinitiv durch einen Personenwechsel bestimmen.",
+    "grenze": "Verglichen wird eine Personalform im Satz. Freie Verbformen und andere Zeitformen bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=44",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=44"
+    ]
+  },
+  "D.5.E.1.d": {
+    "teil": "Verwandte Wörter zur e-ä- und eu-äu-Schreibung heranziehen und eine Ausnahme abgrenzen.",
+    "grenze": "Verglichen wird ein Beispiel der Stammregel. Die eigene Fehlersuche und der Umgang mit weiteren Ausnahmen bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=45",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=45"
+    ]
+  },
+  "D.6.A.1.d": {
+    "teil": "Zwei Sichtweisen einer Szene im Rollenspiel auseinanderhalten.",
+    "grenze": "Die Frage prüft, wer etwas beobachten konnte. Wie du die Rollen darstellst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=46",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=46"
+    ]
+  },
+  "D.6.A.2.b": {
+    "teil": "Eine Figur mit einer Handlung beschreiben und eine persönliche Vorliebe ausdrücken.",
+    "grenze": "Die Frage betrifft eine Handlung. Für deinen eigenen Geschmack gibt es keine Musterlösung.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=47",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=47"
+    ]
+  },
+  "D.6.A.2.d": {
+    "teil": "Gelesenes im Gespräch umschreiben und mit der Textvorlage vergleichen.",
+    "grenze": "Die Wahl betrifft eine Abfolge. Wie verständlich du nacherzählst, muss jemand beim Zuhören beurteilen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=47",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=47"
+    ]
+  },
+  "D.6.A.2.f": {
+    "teil": "Verschiedene Lesarten einer Figur mit konkreten Textstellen stützen.",
+    "grenze": "Verglichen wird ein möglicher Textbeleg. Ein offenes Gespräch kann weitere begründete Lesarten ergeben.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=47",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=47"
+    ]
+  },
+  "D.6.A.2.g": {
+    "teil": "Eine Empfehlung auf den Lesegeschmack beziehen und mit einem konkreten Textdetail begründen.",
+    "grenze": "Die Wahl zeigt einen konkreten Hinweis. Die Qualität deiner eigenen Empfehlung und deine Lesefreude bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=47",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=47"
+    ]
+  },
+  "D.6.B.1.a": {
+    "teil": "Autorenschaft an einem erfundenen Buch erkennen und über die Geschichte sprechen.",
+    "grenze": "Verglichen wird eine Rollenangabe. Deine Erfahrungen mit Geschichten aus verschiedenen Kulturen bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=48",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=48"
+    ]
+  },
+  "D.6.B.1.d": {
+    "teil": "Erzählmuster in zwei zeitlich verschiedenen Szenen vergleichen, übernehmen und das eigene Schreiben reflektieren.",
+    "grenze": "Die Kontrolle erkennt ein wiederkehrendes Satzmuster. Die beiden Miniaturen sind erfunden und keine historischen Quellen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=48",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=48"
+    ]
+  },
+  "D.6.C.1.c": {
+    "teil": "Eine typische märchenhafte Handlung erkennen und selbst ausgestalten.",
+    "grenze": "Geprüft wird eine zauberhafte Handlung. Der eigene Märchenanfang und andere Erzählarten bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=49",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=49"
+    ]
+  },
+  "D.6.C.1.d": {
+    "teil": "Das beabsichtigte Ziel einer Figur mit ihrem Rat und ihrem Handeln verbinden.",
+    "grenze": "Die Frage prüft ein ausdrücklich genanntes Ziel. Deine Vermutung über die geänderte Szene kann mehrere Lösungen haben.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=49",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=49"
+    ]
+  },
+  "D.6.C.1.e": {
+    "teil": "Den Gleichklang am Ende zweier Verse bestimmen und ein Reimpaar verwenden.",
+    "grenze": "Die Frage vergleicht einen Reim. Rhythmus, Vortrag und die Wirkung eigener Verse bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=49",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=49"
+    ]
+  },
+  "D.6.C.1.f": {
+    "teil": "Dialog, Spielanweisung und Erzählform an derselben Szene unterscheiden.",
+    "grenze": "Die Frage prüft eine Spielanweisung. Ob dein Dialog gut spielbar ist, zeigt erst eine Aufführung.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=49",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=49"
+    ]
+  },
+  "D.6.C.1.g": {
+    "teil": "Wörtliche und übertragene Bedeutung im Kontext unterscheiden und eine bildliche Wendung umschreiben.",
+    "grenze": "Die Kontrolle gilt einer Redewendung. Eigene Deutungen brauchen den Zusammenhang des jeweiligen Textes.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=49",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf#page=49"
+    ]
+  },
+  "FS1E.1.A.1.b": {
+    "teil": "Einer kurzen Spielanleitung bei deutlicher Wiedergabe die Reihenfolge zweier Schritte entnehmen.",
+    "grenze": "Die Antwort betrifft die Reihenfolge. Ob du die Anleitung allein durch Hören verstanden und ausgeführt hast, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=52"
+    ]
+  },
+  "FS1E.1.A.1.c": {
+    "teil": "Die Hauptinformation einer kurzen Durchsage von einem bisherigen Plan unterscheiden.",
+    "grenze": "Der Vergleich betrifft den aktuellen Ort. Hörverstehen ohne Lesefassung und die eigene Ansage bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=52"
+    ]
+  },
+  "FS1E.1.C.1.a": {
+    "teil": "Zahl, Gegenstand und Ziel einer kurzen Bitte sinngemäss ins Deutsche übertragen.",
+    "grenze": "Die Wahl vergleicht zwei Nachrichten. Die eigene mündliche Wiedergabe und das Hören ohne Text bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=55"
+    ]
+  },
+  "FS1E.2.A.1.a": {
+    "teil": "Grundangaben zu Tag und Ort auf einem kurzen englischen Schild lesen.",
+    "grenze": "Verglichen wird der Wochentag. Ob das ganze Schild verstanden und selbst verfasst wurde, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=56"
+    ]
+  },
+  "FS1E.2.A.1.b": {
+    "teil": "Aus einer Mitteilung vorhandene Vorräte und eine Bitte zum Mitbringen herauslesen.",
+    "grenze": "Die Antwort benennt einen Gegenstand der Bitte. Deine eigene Mitteilung wird nicht bewertet.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=56"
+    ]
+  },
+  "FS1E.3.B.1.a": {
+    "teil": "Alltägliche Gegenstände mit einem einfachen englischen Satzmuster benennen.",
+    "grenze": "Die Frage vergleicht eine Bezeichnung. Deine Stimme, Aussprache und freie Reihenfolge bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=61"
+    ]
+  },
+  "FS1E.3.B.1.c": {
+    "teil": "Eine kurze vorbereitete Beschreibung mit Merkmal und Fähigkeit sprechen.",
+    "grenze": "Die Wahl erkennt die sprachliche Form einer Fähigkeit. Ein freier Vortrag und die Aussprache bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=61"
+    ]
+  },
+  "FS2F.1.A.1.b": {
+    "teil": "Zwei Schritte und eine Farbangabe aus einer kurzen französischen Anleitung entnehmen.",
+    "grenze": "Die Frage prüft die Farbe in einer Anweisung. Die Zeichnung und das Hören ohne Text bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=80"
+    ]
+  },
+  "FS2F.1.C.1.a": {
+    "teil": "Eine Terminänderung sinngemäss auf Deutsch mitteilen und die gültige Zeit erkennen.",
+    "grenze": "Die Frage prüft eine Zeitangabe. Ob du die gesprochene Nachricht ohne Lesefassung verstanden und vollständig weitergegeben hast, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=83"
+    ]
+  },
+  "FS2F.2.A.1.a": {
+    "teil": "Ort, Tag und Ereignis aus einfachen Plakatzeilen erschliessen.",
+    "grenze": "Die Frage betrifft eine Ortsangabe. Die selbst geschriebene Fassung bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=84"
+    ]
+  },
+  "FS2F.2.A.1.b": {
+    "teil": "Preise und ein Gratisangebot aus einer kurzen französischen Angebotsliste lesen.",
+    "grenze": "Die Kontrolle betrifft einen Preis im Text. Das eigene Angebot und freies Einkaufen werden nicht beurteilt.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=84"
+    ]
+  },
+  "FS2F.3.A.1.b": {
+    "teil": "In einer Spielszene nach einer Farbe fragen, kurz antworten und die Frage zurückgeben.",
+    "grenze": "Die Kontrolle erkennt eine kurze Rückfrage. Ein echtes Gespräch, die Reaktion und die Aussprache bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf#page=88"
+    ]
+  },
+  "FS1F.1.A.1.b": {
+    "teil": "Einem kurzen französischen Gespräch eine Ortsangabe entnehmen und zwei Dinge unterscheiden.",
+    "grenze": "Die Ortsangabe lässt sich vergleichen. Das Hören ohne Text und die eigene Aussprache bleiben offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1#page=1"
+    ]
+  },
+  "FS1F.1.C.1.a": {
+    "teil": "Die Hauptangaben einer kurzen französischen Bitte auf Deutsch weitergeben.",
+    "grenze": "Die Frage betrifft einen Gegenstand in einer Mitteilung. Hören ohne Text und die eigene Übersetzung bleiben offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1#page=4"
+    ]
+  },
+  "FS1F.2.A.1.a": {
+    "teil": "Wochentag und Uhrzeit in einer einfachen Öffnungsangabe erkennen.",
+    "grenze": "Die Antwort vergleicht eine Zeitangabe auf einem erfundenen Schild. Dein eigener Text bleibt offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2#page=1"
+    ]
+  },
+  "FS1F.2.A.1.b": {
+    "teil": "Ziel, mitzubringenden Gegenstand und Zeit einer Einladung auf Französisch unterscheiden.",
+    "grenze": "Die Frage vergleicht die Bitte in einer kurzen Einladung. Eine eigene Einladung braucht eine separate Rückmeldung.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2#page=1"
+    ]
+  },
+  "FS1F.3.A.1.a": {
+    "teil": "Eine einfache Bestellung mit Begrüssung und Dank als Rollenspiel sprechen.",
+    "grenze": "Die Kontrolle gilt der Dankesformel. Das freie Gespräch und die Aussprache werden nicht bewertet.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3#page=1"
+    ]
+  },
+  "FS1F.3.A.1.b": {
+    "teil": "Bei einer Spielverabredung mit einfachen Fragen und Antworten Uhrzeiten austauschen.",
+    "grenze": "Verglichen wird eine Zeitangabe. Ob du ohne Hilfen fragst und spontan antwortest, bleibt offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3#page=1"
+    ]
+  },
+  "FS1F.3.A.1.c": {
+    "teil": "Beim Einkauf eine Preisfrage stellen, die Antwort kommentieren und eine Alternative erfragen.",
+    "grenze": "Die Frage prüft die Form einer Preisfrage. Ob du im Gespräch passend nachfragst und reagierst, bleibt offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3#page=1"
+    ]
+  },
+  "FS2E.1.A.1.c": {
+    "teil": "Eine Richtungsänderung aus einer kurzen englischen Wegbeschreibung herauslösen.",
+    "grenze": "Die Wahl prüft eine Richtung. Ob du den ganzen Weg hörend verstanden oder nachgezeichnet hast, bleibt offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1#page=1"
+    ]
+  },
+  "FS2E.1.C.1.a": {
+    "teil": "Eine Bitte und einen Ort einer englischen Mitteilung sinngemäss auf Deutsch wiedergeben.",
+    "grenze": "Die Wahl gilt zwei vorgegebenen Fassungen. Hörverstehen und freie Formulierung sind getrennt zu prüfen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1#page=4"
+    ]
+  },
+  "FS2E.2.A.1.a": {
+    "teil": "Eine kurze wiederkehrende Anweisung lesen und Farbe und Ziel zuordnen.",
+    "grenze": "Die Kontrolle vergleicht eine Farbzuordnung. Das Lesen eines echten Plans und die Orientierung vor Ort bleiben offen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2#page=1"
+    ]
+  },
+  "FS2E.2.A.1.b": {
+    "teil": "Aus einer kurzen Preisinformation enthaltenes und zusätzlich zu bezahlendes Material unterscheiden.",
+    "grenze": "Die Frage betrifft eine einzelne Angebotsbedingung. Eine Kaufentscheidung wird nicht verlangt.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2#page=1"
+    ]
+  },
+  "FS2E.3.B.1.c": {
+    "teil": "Einen vertrauten Ablauf mit Reihenfolgewörtern in einer kurzen vorbereiteten Erklärung vorstellen.",
+    "grenze": "Verglichen wird ein Satzanfang. Ob du den ganzen Ablauf verständlich erklärst, kann jemand beim Zuhören prüfen.",
+    "quellen": [
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3#page=2"
+    ]
+  },
+  "NMG.1.3.a": {
+    "teil": "Lebensmittel nach sichtbaren Merkmalen ordnen und die Sortierregel wechseln.",
+    "grenze": "Wie die Früchte schmecken oder wie sie riechen, lässt sich aus dem Bild nicht ablesen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1#page=2"
+    ]
+  },
+  "NMG.10.1.a": {
+    "teil": "Rücksichtnahme an einem konkreten Hindernis für die Teilnahme beschreiben.",
+    "grenze": "Die Wahl betrifft den erfundenen Tisch. Wie ihr einander Platz macht, könnt ihr gemeinsam besprechen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1"
+    ]
+  },
+  "NMG.10.1.b": {
+    "teil": "Gefühle und Bedürfnisse der Beteiligten in einer Konfliktgeschichte getrennt benennen.",
+    "grenze": "Dein eigener Wunsch und das Zuhören im echten Gespräch bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1"
+    ]
+  },
+  "NMG.10.1.c": {
+    "teil": "Eine faire Wechselregel aushandeln und an einer Spielabfolge nachvollziehen.",
+    "grenze": "Ob alle die Abmachung einhalten, zeigt erst das gemeinsame Spiel.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1"
+    ]
+  },
+  "NMG.10.1.e": {
+    "teil": "Mehrheitsentscheid und eine von allen mitgetragene Lösung unterscheiden.",
+    "grenze": "Die Frage prüft einen beschriebenen Entscheid. Eigene Vermittlung und Zusammenarbeit bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1"
+    ]
+  },
+  "NMG.10.1.f": {
+    "teil": "Die Sicht einer Figur aufnehmen und Unterstützung mit ihrem geäusserten Willen abstimmen.",
+    "grenze": "Welche Haltung jemand hat oder wie eine Gruppe wirklich reagiert, lässt sich aus dieser Wahl nicht ableiten.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=1"
+    ]
+  },
+  "NMG.10.3.f": {
+    "teil": "Aufgaben in einem Gemeindemodell Ressorts zuordnen und eine Abhängigkeit erklären.",
+    "grenze": "Der Plan ist erfunden. Die tatsächliche Zuständigkeit in einer bestimmten Gemeinde bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10#page=2"
+    ]
+  },
+  "NMG.11.4.c": {
+    "teil": "Hinweise auf eine Benachteiligung auswerten und konkrete Alternativen gegeneinander prüfen.",
+    "grenze": "Eine einzelne Wahl belegt keine allgemeine Gerechtigkeit und keine tatsächliche Zugänglichkeit einer Ausstellung.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11#page=2"
+    ]
+  },
+  "NMG.12.3.a": {
+    "teil": "Wiederkehrende Handlungen im Tagesablauf in einer Geschichte erkennen.",
+    "grenze": "Du erkennst das Zeichen der Geschichte. Welche Rituale dir selbst etwas bedeuten, bleibt bei dir.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12#page=2"
+    ]
+  },
+  "NMG.2.1.d": {
+    "teil": "Eine Abhängigkeit im Nahrungsgefüge darstellen und eine Vermutung als solche kennzeichnen.",
+    "grenze": "Die Wahl belegt die Pfeilrichtung. Ob eine bestimmte Larve die Veränderung verursacht hat, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=1",
+      "https://www.umweltbundesamt.de/marienkaefer"
+    ]
+  },
+  "NMG.2.2.e": {
+    "teil": "Eine mehrmonatige Pflanzenbeobachtung darstellen und Grenzen einer Ursachenaussage benennen.",
+    "grenze": "Die Reihe ist erfunden. Eine eigene mehrwöchige Beobachtung und die Ursache des Rückgangs sind damit nicht belegt.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=2",
+      "https://naturdetektive.bfn.de/lexikon/zum-lesen/pflanzen/fruehblueher.html"
+    ]
+  },
+  "NMG.2.4.b": {
+    "teil": "Laubbaum und Nadelbaum anhand der Blattform unterscheiden und eine Ausnahme beim Blattfall beachten.",
+    "grenze": "Die Beschreibungen helfen bei den beiden Beispielen. Das Bestimmen unbekannter Arten bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=3",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=3",
+      "https://www.waldwissen.net/de/lebensraum-wald/baeume-und-waldpflanzen/nadelbaeume/die-laerche"
+    ]
+  },
+  "NMG.2.6.a": {
+    "teil": "Wertschätzung eines Lebewesens in einer erzählten Begegnung wahrnehmen und ausdrücken.",
+    "grenze": "Die Wahl zeigt eine Handlung in der Geschichte. Wie du Tiere und Pflanzen selbst erlebst, kannst du frei beschreiben.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=6&kb_id=2#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=4",
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2#page=4",
+      "https://www.pronatura.ch/sites/pronatura.ch/files/UH_Wald.pdf#page=12"
+    ]
+  },
+  "NMG.3.2.b": {
+    "teil": "Die Rolle elektrischer Energie für die Beleuchtung einer Alltagsszene benennen.",
+    "grenze": "Die Aufgabe handelt von Bildern. Du brauchst kein Gerät anzufassen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2",
+      "https://www.energie-umwelt.ch/beleuchtung-haushaltsstrom/gluehbirnen-und-lampen?id=1147"
+    ]
+  },
+  "NMG.3.2.e": {
+    "teil": "Den Dynamo als Energiewandler zwischen Bewegung und elektrischer Versorgung beschreiben.",
+    "grenze": "Die Erklärung betrifft die Energieformen. Bauweise, Wirkungsgrad und eigene Versuche bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2",
+      "https://klexikon.zum.de/wiki/Dynamo"
+    ]
+  },
+  "NMG.3.3.a": {
+    "teil": "Alltagsgegenstände anhand beschriebener Materialeigenschaften vergleichen.",
+    "grenze": "Du vergleichst Beschreibungen. Wie sich ein echter Gegenstand anfühlt, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3#page=2"
+    ]
+  },
+  "NMG.4.2.a": {
+    "teil": "Geräusche und ihre Quellen in einer Alltagsszene unterscheiden.",
+    "grenze": "Du ordnest Wörter zu. Dein Hören wird bei dieser Textaufgabe nicht beurteilt.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=2&kb_id=4#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=1",
+      "https://www.leifiphysik.de/akustik/akustische-phaenomene/grundwissen/schall-schallquellen-und-schallempfaenger"
+    ]
+  },
+  "NMG.4.3.b": {
+    "teil": "An einer Bilderfolge die Schattenlage bei veränderter Beleuchtungsrichtung vergleichen.",
+    "grenze": "Du vergleichst ein Modell mit einer Lampe. Wie sich mehrere Lichtquellen auswirken, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=2",
+      "https://www.leifiphysik.de/optik/lichtausbreitung/grundwissen/schatten"
+    ]
+  },
+  "NMG.4.4.1e": {
+    "teil": "Temperaturwerte einer Messreihe zeitlich ordnen und Veränderungen im Diagramm beschreiben.",
+    "grenze": "Das Diagramm nutzt Beispieldaten. Eine eigene Wetterbeobachtung oder Vorhersage ist damit nicht geprüft.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=3",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4#page=3",
+      "https://www.meteoschweiz.admin.ch/dam/jcr%3A9200bd1a-2f3e-411c-bae9-22d4fd98a882/hitzesommer_2015_v5_final_CD.pdf#page=60"
+    ]
+  },
+  "NMG.5.2.2c": {
+    "teil": "Magnetwirkungen bei verschiedenen Materialien und Abständen anhand vorgegebener Beobachtungen vergleichen.",
+    "grenze": "Hier genügt der Bericht. Eine eigene Messung oder die Stärke eines Magneten lässt sich daraus nicht beurteilen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5#page=2",
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_NMG.pdf#page=44",
+      "https://www.leifiphysik.de/elektrizitaetslehre/permanentmagnetismus/grundwissen/magnetische-influenz"
+    ]
+  },
+  "NMG.6.3.e": {
+    "teil": "Stationen und Tätigkeiten auf zwei Warenwegen vergleichen.",
+    "grenze": "Die Zettel sind erfunden. Sie belegen keine wirkliche Lieferstrecke und keine Umweltwirkung.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=2"
+    ]
+  },
+  "NMG.6.4.c": {
+    "teil": "Die Akzeptanz eines Tauschmittels anhand einer modellierten Tauschfolge erläutern.",
+    "grenze": "Das Modell zeigt eine Funktion von Geld. Ein echter Kauf oder die Echtheit von Münzen wird nicht geprüft.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=2",
+      "https://www.snb.ch/de/publications/communication/speeches/2020/ref_20201008_tjn"
+    ]
+  },
+  "NMG.6.5.g": {
+    "teil": "Kauf, Leihe und Eigenherstellung in Bezug auf verfügbare Mittel und Zeit abwägen.",
+    "grenze": "Die Entscheidung gilt für die genannten Spielpreise. Eigene Wünsche und Geldverhältnisse bleiben privat.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=3",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6#page=3"
+    ]
+  },
+  "NMG.7.3.c": {
+    "teil": "Transportmittel, Weg und Ziel einer Reise von Gütern unterscheiden.",
+    "grenze": "Die Geschichte zeigt einen erfundenen Weg. Deine eigenen Wege und Orte brauchst du nicht anzugeben.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7#page=2",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7#page=2",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_NMG.pdf#page=50"
+    ]
+  },
+  "NMG.8.3.d": {
+    "teil": "Veränderungen in einem Modellort anhand zeitlich geordneter Bildbeschreibungen und eines Berichts erfassen.",
+    "grenze": "Die Materialien sind erfunden. Sie belegen keine Geschichte eines realen Wohnorts.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8#page=3",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8#page=3"
+    ]
+  },
+  "NMG.9.1.f": {
+    "teil": "Ereignisse dreier Generationen auf einem massstäblichen Zeitstrahl darstellen.",
+    "grenze": "Du ordnest eine erfundene Familiengeschichte. Eigene Familienangaben sind dafür nicht nötig.",
+    "quellen": [
+      "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9#page=1",
+      "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9#page=1"
+    ]
+  },
+  "MI.1.1.a": {
+    "teil": "Eine Erfahrung vor Ort und ein Bilderbuch anhand ihrer unterschiedlichen Eindrücke beschreiben.",
+    "grenze": "Wie du von einem eigenen Erlebnis erzählst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=13"
+    ]
+  },
+  "MI.1.1.b": {
+    "teil": "Stärken und Grenzen einer direkten Beobachtung gegenüber einer Filmaufnahme abwägen.",
+    "grenze": "Die Wahl allein erklärt deine persönliche Mediennutzung noch nicht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=13"
+    ]
+  },
+  "MI.1.1.c": {
+    "teil": "Reichweite einer Nachricht und mögliche Wirkungen des Weitergebens unterscheiden.",
+    "grenze": "Die Antwort belegt nur, welche Folge im Beispiel sicher ist. Gefühle anderer lassen sich daraus nicht ablesen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=13",
+      "https://jugendundmedien.ch/themen/soziale-netzwerke",
+      "https://jugendundmedien.ch/aufwachsen-mit-medien/kinder-von-6-bis-10-jahren"
+    ]
+  },
+  "MI.1.2.b": {
+    "teil": "Eine ausdrücklich benannte Gefühlsreaktion von der Handlung eines Beitrags trennen.",
+    "grenze": "Die Wortwahl verrät der App nichts über dein eigenes Gefühl.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=14"
+    ]
+  },
+  "MI.1.2.e": {
+    "teil": "Quellen nach Zeitpunkt, Erhebungsweg, Abdeckung und Nutzen für eine konkrete Mengenfrage prüfen.",
+    "grenze": "Die Kontrollfrage betrifft zwei vorgegebene Belege. Eine eigene Quellenprüfung in unbekanntem Material bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=14",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=14"
+    ]
+  },
+  "MI.1.3.a": {
+    "teil": "Mit der Position eines Zeichens auf der Bildfläche eine Bewegung andeuten.",
+    "grenze": "Deine eigenen Bilder bleiben bei dir. Die Frage betrifft die beschriebene Folge.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.3.b": {
+    "teil": "Ein Bild und einen ergänzenden Satz für eine kleine Vorstellung kombinieren.",
+    "grenze": "Die App beurteilt weder deine Zeichnung noch deinen Vortrag.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.3.c": {
+    "teil": "Einen kurzen Hörbeitrag planen und mit passenden sprachlichen Hinweisen vortragen.",
+    "grenze": "Die Wahl zeigt nur, welcher Satz den Startort nennt. Die Verständlichkeit deines Beitrags bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.3.d": {
+    "teil": "Bei einem fiktiven Medienbeitrag sachfremde personenbezogene Angaben ausschliessen.",
+    "grenze": "Die Kontrolle betrifft eine vorgegebene Entscheidung. Dein eigener Text wird dabei nicht auf private Angaben untersucht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15",
+      "https://jugendundmedien.ch/themen/soziale-netzwerke",
+      "https://jugendundmedien.ch/aufwachsen-mit-medien/kinder-von-6-bis-10-jahren"
+    ]
+  },
+  "MI.1.3.e": {
+    "teil": "Eine vorgegebene Sachangabe in eigene Worte fassen und ihre Herkunft kenntlich machen.",
+    "grenze": "Geprüft wird die Fundstelle im Beispiel. Ob ein fremder Beitrag verwendet werden darf, klärt die Frage nicht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.3.f": {
+    "teil": "Einen geplanten Beitrag mit Rückmeldungen überarbeiten und für ein anderes Publikum neu ausrichten.",
+    "grenze": "Wie ein echtes Publikum auf deinen Auftritt reagiert, lässt sich aus der Satzwahl nicht ableiten.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.4.a": {
+    "teil": "Zwei erfundene Briefe aufeinander beziehen und eine Anschlussfrage formulieren.",
+    "grenze": "Die App prüft die Antwort im Briefspiel. Sie beobachtet kein echtes Gespräch.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15"
+    ]
+  },
+  "MI.1.4.b": {
+    "teil": "Ein gemeinsames Aufgabenblatt um einen sachbezogenen, getrennten Kommentar erweitern.",
+    "grenze": "Die Tastenwahl prüft eine vereinbarte Regel. Sie belegt keine tatsächlich gelungene Zusammenarbeit.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15",
+      "https://jugendundmedien.ch/themen/soziale-netzwerke",
+      "https://jugendundmedien.ch/aufwachsen-mit-medien/kinder-von-6-bis-10-jahren"
+    ]
+  },
+  "MI.1.4.c": {
+    "teil": "In einem fiktiven Gruppenraum eine respektvolle Nachricht ohne private Angaben verfassen.",
+    "grenze": "Eine einzelne Wahl zeigt keine Gewohnheiten in echten Unterhaltungen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=15",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=15",
+      "https://jugendundmedien.ch/themen/soziale-netzwerke",
+      "https://jugendundmedien.ch/aufwachsen-mit-medien/kinder-von-6-bis-10-jahren"
+    ]
+  },
+  "MI.2.1.b": {
+    "teil": "Zwischen tabellarischer Anzahl und beschrifteten Mehrfachsymbolen wechseln.",
+    "grenze": "Die Antwort prüft einen Wert. Die Vollständigkeit deiner Tabelle und der Legende bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=17",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=17"
+    ]
+  },
+  "MI.2.1.c": {
+    "teil": "Für eine erfundene Nachricht eine eigene Symbolzuordnung entwickeln und gleichbleibend verwenden.",
+    "grenze": "Der Vergleich betrifft nur eine Spielschrift. Sie ist zum Schutz von privaten Nachrichten ungeeignet.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=17",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=17"
+    ]
+  },
+  "MI.2.1.e": {
+    "teil": "Typische Medienprodukte anhand ihrer Gliederung benennen.",
+    "grenze": "Die Wahl prüft einen Dokumentnamen. Das Anlegen einer echten Datei bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=17",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=17",
+      "https://support.microsoft.com/de-de/education/learning-accelerators/file-type"
+    ]
+  },
+  "MI.2.1.g": {
+    "teil": "Einen einfachen Wiederholungscode zur Erkennung und Korrektur eines Einzelfehlers nutzen und seine Grenze zeigen.",
+    "grenze": "Der Schluss gilt nur für dieses Wiederholungsmodell und die angegebene Fehlergrenze.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=17",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=17",
+      "https://www.csfieldguide.org.nz/en/chapters/coding-error-control/"
+    ]
+  },
+  "MI.2.2.a": {
+    "teil": "Eine formale Bildanleitung mit Ortsbezug Schritt für Schritt ausführen.",
+    "grenze": "Die Wahl zeigt den ersten Schritt. Die Zeichnung bleibt bei dir.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=18",
+      "https://www.csunplugged.org/en/topics/kidbots/fitness-unplugged/"
+    ]
+  },
+  "MI.2.2.c": {
+    "teil": "Eine Alltagsschleife mit Abbruchbedingung und zwei sich wieder treffenden Zweigen darstellen.",
+    "grenze": "Die Kontrollfrage prüft nur den leeren Korb. Dein ganzes Ablaufbild wird nicht automatisch beurteilt.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=18",
+      "https://resources.scratch.mit.edu/www/posters-printables/en/ScratchDebuggingStrategies-1pgPoster.pdf#page=1"
+    ]
+  },
+  "MI.2.2.d": {
+    "teil": "Eine Schleife mit Parameter und wiederholter Bedingungsprüfung von Hand ausführen.",
+    "grenze": "Geprüft wird ein Endwert. Dein genauer Weg lässt sich daraus nicht sicher erkennen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=18",
+      "https://resources.scratch.mit.edu/www/posters-printables/en/ScratchDebuggingStrategies-1pgPoster.pdf#page=1"
+    ]
+  },
+  "MI.2.2.e": {
+    "teil": "Eine gewünschte Wirkung mit einer festen Befehlsmenge und passender Reihenfolge formulieren.",
+    "grenze": "Die Frage prüft eine kurze Folge im Modell. Dein eigenes Programm läuft hier nicht auf einem Gerät.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=18",
+      "https://www.csunplugged.org/en/topics/kidbots/fitness-unplugged/"
+    ]
+  },
+  "MI.2.2.f": {
+    "teil": "Einen eigenen Ablauf mit Wiederholung, Verzweigung und Eingabe formulieren und abweichende Ergebnisse eines zweiten Testfalls begründen.",
+    "grenze": "Die Antwort vergleicht zwei vorgegebene Programme. Sie beweist weder die Korrektheit deines Entwurfs noch einen Lauf auf einem Computer.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=18",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=18",
+      "https://resources.scratch.mit.edu/www/posters-printables/en/ScratchDebuggingStrategies-1pgPoster.pdf#page=1"
+    ]
+  },
+  "MI.2.3.a": {
+    "teil": "Starten, Auswählen und Beenden eines Programms anhand einer erfundenen Oberfläche nachspielen.",
+    "grenze": "Die Frage betrifft ein Spiel aus Papier. Wie du ein echtes Gerät bedienst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19"
+    ]
+  },
+  "MI.2.3.b": {
+    "teil": "Den vorgesehenen eigenen Lernzugang im Papiermodell wiedererkennen und eine Verwechslung bemerken.",
+    "grenze": "Die Antwort zeigt eine Wahl am Modell. Sie bestätigt keine Anmeldung an einem echten Gerät.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://jugendundmedien.ch/themen/soziale-netzwerke",
+      "https://jugendundmedien.ch/aufwachsen-mit-medien/kinder-von-6-bis-10-jahren"
+    ]
+  },
+  "MI.2.3.c": {
+    "teil": "Ablageort und unterscheidbaren Dateinamen planen und beim Wiederfinden verbinden.",
+    "grenze": "Die App prüft hier die Mappe im Beispiel. Sie öffnet und speichert keine Bilddatei für dich.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19"
+    ]
+  },
+  "MI.2.3.d": {
+    "teil": "In einer modellierten Bedienoberfläche zwischen Fenstern wechseln und die Wirkung einer Funktion vorhersagen.",
+    "grenze": "Der dicke Rand ist eine Regel dieses Spiels. Andere Geräte können die Auswahl anders anzeigen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19"
+    ]
+  },
+  "MI.2.3.e": {
+    "teil": "Systemweite Speicherverwaltung und konkrete Werkzeuge einer Anwendung auseinanderhalten.",
+    "grenze": "Die Wahl gilt für die beschriebene Funktion. Die Rollen aller Teile einer Software werden damit nicht geprüft.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://www.ibm.com/think/topics/operating-systems"
+    ]
+  },
+  "MI.2.3.f": {
+    "teil": "Dauer und Zweck zweier Speicherarten modellieren und eine dezimale Grössenangabe auswerten.",
+    "grenze": "Die Kontrollfrage betrifft die Einheit MB. Ob du beide Speicherarten erklären kannst, bleibt separat zu zeigen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://www.ibm.com/de-de/think/topics/primary-storage",
+      "https://physics.nist.gov/cuu/Units/binary.html"
+    ]
+  },
+  "MI.2.3.g": {
+    "teil": "Einen Hilfetext auf eine beobachtete Abweichung beziehen und eine passende Probe planen.",
+    "grenze": "Eine passende Prüfung im Papiermodell ist noch keine erfolgreiche Reparatur.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19"
+    ]
+  },
+  "MI.2.3.h": {
+    "teil": "Verlustszenarien mit getrennten Dateifassungen und dem Stand der letzten Sicherung prüfen.",
+    "grenze": "Die Planung prüft kein echtes Sicherungssystem. Ob eine Wiederherstellung gelingt, muss eigens getestet werden.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://www.bacs.admin.ch/de/ks23s-1-de"
+    ]
+  },
+  "MI.2.3.i": {
+    "teil": "Ein eigenes Schlagwortverzeichnis führen und die Wirkung einer fehlenden Indexierung erklären.",
+    "grenze": "Die App prüft das einfache Suchmodell. Echte Suchmaschinen berücksichtigen viele weitere Merkmale.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://developers.google.com/search/docs/fundamentals/how-search-works?hl=de"
+    ]
+  },
+  "MI.2.3.j": {
+    "teil": "Lokalen Speicher, Schulnetz und Internetdienst von einem festgelegten Lesekreis unterscheiden.",
+    "grenze": "Die Antwort deutet eine fiktive Leseliste. Sie ist keine Prüfung wirklicher Zugriffsrechte.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://www.ibm.com/think/topics/network-infrastructure",
+      "https://www.bacs.admin.ch/de/externe-datentraeger-und-cloud-dienste-es-bleibt-ein-restrisiko"
+    ]
+  },
+  "MI.2.3.k": {
+    "teil": "Speicherbedarf von Übertragungsrate unterscheiden und die Dauer unter festen Bedingungen schätzen.",
+    "grenze": "Die berechnete Modellzeit ist keine Messung der Geschwindigkeit eines echten Geräts.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf#page=19",
+      "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf#page=19",
+      "https://physics.nist.gov/cuu/Units/binary.html"
+    ]
+  },
+  "BG.2.A.2.1a": {
+    "teil": "Formen nach einem Merkmal sammeln und für ein eigenes Bild neu anordnen.",
+    "grenze": "Geprüft wird eine Sortierregel. Deine Bildidee bleibt deine eigene.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=20",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=20"
+    ]
+  },
+  "BG.2.A.2.1c": {
+    "teil": "Eigene Skizzen nach zwei Kriterien sammeln, umordnen und für eine neue Bildidee verwenden.",
+    "grenze": "Die Kontrolle betrifft eine Ordnung. Dein Experiment und die daraus entwickelte Szene bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=20",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=20"
+    ]
+  },
+  "BG.2.A.2.2b": {
+    "teil": "Eine vorgegebene Bildwirkung prüfen und eine einzelne Überarbeitung daraus ableiten.",
+    "grenze": "Die Wahl betrifft eine einzelne Änderung. Die App sieht deine Bilder und die Blickrichtung anderer Personen nicht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=21",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=21"
+    ]
+  },
+  "BG.2.B.1.1a": {
+    "teil": "Mit der Verteilung von Punkten und kurzen Linien verschiedene Spuren erzeugen.",
+    "grenze": "Geprüft wird die Bedeutung von dicht. Die Wirkung deiner Punkte besprichst du am Bild.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=22",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=22"
+    ]
+  },
+  "BG.2.B.1.3a": {
+    "teil": "Einen Raum mit einfachem Material einrichten und seine Anordnung auf der Fläche zeigen.",
+    "grenze": "Die Frage prüft eine Lageangabe. Deinen Raum kannst du mit der Zeichnung vergleichen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=22",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=22"
+    ]
+  },
+  "BG.2.B.1.3b": {
+    "teil": "Vorne und hinten durch gestaffelte, teilweise verdeckte Formen auf einer Fläche zeigen.",
+    "grenze": "Die Frage prüft die beschriebene Überdeckung. Ob deine Zeichnung räumlich wirkt, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=22",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=22"
+    ]
+  },
+  "BG.2.B.1.5b": {
+    "teil": "Bewegungsmomente eines Gegenstands in aufeinander bezogenen Bildern festhalten.",
+    "grenze": "Die Frage vergleicht drei beschriebene Momente. Deine eigene Darstellung der Bewegung bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=23"
+    ]
+  },
+  "BG.2.C.1.3c": {
+    "teil": "Durch Anordnen und Überlagern von Bildteilen einen Übergang gestalten.",
+    "grenze": "Die Wahl prüft eine Verschieberichtung. Das Zusammenfügen der Bildteile bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=24"
+    ]
+  },
+  "BG.2.C.1.3d": {
+    "teil": "Ein Bild im Bild als Montage mit gewähltem Ausschnitt und zwei Ebenen entwerfen.",
+    "grenze": "Die Kontrolle betrifft die Platzierung. Eine digitale Montage am Gerät und die fertige Collage bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=24"
+    ]
+  },
+  "BG.2.C.2.a": {
+    "teil": "Eine Form durch Drehung und Wiederholung zu einer neuen Bildidee weiterentwickeln.",
+    "grenze": "Verglichen wird eine Drehrichtung. Die neue Figur beurteilst du selbst.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=26"
+    ]
+  },
+  "BG.2.C.2.c": {
+    "teil": "Eine Form spiegeln und durch ergänzte Merkmale als neues Motiv deuten.",
+    "grenze": "Die Wahl vergleicht einen Abstand. Die zeichnerische Genauigkeit und die Umdeutung bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=26",
+      "https://pikas.dzlm.de/sites/default/files/pikasfiles/uploads/upload/Material/Haus_2_-_Kontinuitaet_von_Klasse_1_bis_6/FM/Haus_2_3_FM/Haus2_3_FM_ppt/2.3_langfristiger_kompetenzaufbau_an_fundamentaler_idee_symmetrie.pdf#page=19"
+    ]
+  },
+  "BG.3.B.1.1b": {
+    "teil": "Eine Bildwirkung gezielt durch den Ausschnitt verändern und von einer sicheren Beobachtung abgrenzen.",
+    "grenze": "Die Frage prüft eine Aussage über Bildgrenzen. Welche Absicht jemand beim Auswählen hatte, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=30",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=30"
+    ]
+  },
+  "BG.3.B.1.2a": {
+    "teil": "Die erzählende Funktion zweier aufeinander bezogener Bilder mit einer sichtbaren Änderung nutzen.",
+    "grenze": "Die Kontrolle benennt eine sichtbare Änderung. Ob andere deine Geschichte verstehen, zeigt ihr Gespräch.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=30",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=30"
+    ]
+  },
+  "TTG.1.A.1.a": {
+    "teil": "Die Form eines Alltagsgegenstands beschreiben und einer Funktion zuordnen.",
+    "grenze": "Die Frage prüft das Erkennen des Griffs. Die Form und Wirkung deiner Zeichnung kannst du selbst beschreiben.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=32",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=32"
+    ]
+  },
+  "TTG.1.A.1.b": {
+    "teil": "Herstellungsverfahren und Funktion einer sichtbaren Verbindung mit ihrer Farbwirkung in Beziehung setzen.",
+    "grenze": "Das Beispiel prüft ein sichtbares Merkmal des Nähens. Ob eine echte Verbindung hält, muss eine Lehrperson mit dir prüfen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=32",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=32"
+    ]
+  },
+  "TTG.1.B.1.1b": {
+    "teil": "Den eigenen Gestaltungsweg mit einem zweiten vergleichen und einen nächsten Lernschritt nennen.",
+    "grenze": "Die Auswahl prüft einen Vergleich vorgegebener Schritte. Was du selbst dazugelernt hast, besprichst du an deinem Entwurf.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=33",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=33"
+    ]
+  },
+  "TTG.1.B.1.2a": {
+    "teil": "Eine Vorliebe begründen und eine konkrete Verbesserung für den Gebrauch vorschlagen.",
+    "grenze": "Die Frage betrifft die Sichtbarkeit eines Zeichens. Über dein Lieblingsdetail entscheidest du selbst.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=33",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=33"
+    ]
+  },
+  "TTG.2.A.1.b": {
+    "teil": "Anforderungen eines Auftrags erkennen und Ideen zu ihrer Lösung nach Kriterien ordnen.",
+    "grenze": "Die Wahl betrifft die Zuordnung einer Funktion. Ob dein Entwurf beide Wünsche erfüllt, ist im Modell zu prüfen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=34",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=34"
+    ]
+  },
+  "TTG.2.A.3.b": {
+    "teil": "Eine Gestaltung mit vorgegebener Form, Funktion und Konstruktion in Ansichten und Arbeitsschritten planen.",
+    "grenze": "Die Aufgabe prüft einen Planungsschritt. Herstellung und Standfestigkeit gehören in ein begleitetes Werkprojekt mit der Lehrperson.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=35",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=35"
+    ]
+  },
+  "TTG.2.B.1.3a": {
+    "teil": "Einem vorhandenen Gegenstand im Spiel eine erfundene räumliche Funktion geben.",
+    "grenze": "Die Frage prüft, wo die Öffnung liegt. Was daraus in deinem Spiel wird, bestimmst du.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=37"
+    ]
+  },
+  "TTG.2.B.1.3b": {
+    "teil": "Für unterschiedlich hohe Gegenstände eine eigene Aufbewahrung mit passenden Rändern entwerfen.",
+    "grenze": "Geprüft wird die Höhe im Vergleich. Die Standfestigkeit deiner Ablage ist damit noch offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=37"
+    ]
+  },
+  "TTG.2.B.1.3c": {
+    "teil": "Eine diagonale Verstrebung erkennen und zur Aussteifung eines ebenen Modellrahmens einplanen.",
+    "grenze": "Die Kontrolle betrifft die Lage der Strebe im Plan. Ein gebautes Modell und seine Belastbarkeit prüft die Lehrperson mit dir.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=37",
+      "https://cms.bayika.de/bayika-wAssets/docs/beratung-und-service/download/architektur_in_der_grundschule_treppe_dach_A4.pdf#page=52"
+    ]
+  },
+  "TTG.2.B.1.4c": {
+    "teil": "Die Umkehr der Drehrichtung bei aussen verzahnten Rädern in einem Modellplan nutzen.",
+    "grenze": "Die Frage prüft eine Bewegungsrichtung im Plan. Montage und Betrieb eines Modells erfolgen nur unter Anleitung einer Lehrperson.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=37",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=37",
+      "https://www.clementoni.com/media/manuali/V37399_69382N_Lab_Mecc_MANUALE_1_DE_xeJw0zg.pdf#page=21"
+    ]
+  },
+  "TTG.2.D.1.4b": {
+    "teil": "Die Fadenfolge der Leinwandbindung im Webplan üben und auf eine neue Breite übertragen.",
+    "grenze": "Die Frage prüft das Webmuster auf Papier. Das Führen und Spannen echter Fäden übst du mit einer Lehrperson.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=41",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=41",
+      "https://www.hep-verlag.ch/downloads/gesamte_lernhilfen.pdf#page=63"
+    ]
+  },
+  "TTG.2.E.1.1b": {
+    "teil": "Werkstoffe anhand gegebener Versuchsergebnisse einem Verwendungszweck zuordnen und die Wahl begründen.",
+    "grenze": "Die Auswahl bezieht sich auf beschriebene Proben. Echte Stoffe können sich je nach Dicke und Verarbeitung anders verhalten.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=42",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=42"
+    ]
+  },
+  "TTG.3.B.1.a": {
+    "teil": "Bei einem Textilbeispiel wirtschaftliche, ökologische und soziale Gesichtspunkte unterscheiden und Wissenslücken benennen.",
+    "grenze": "Die Kontrolle trennt bekannte und fehlende Informationen in einem erfundenen Fall. Sie bewertet weder einen Kauf noch die gesamten Umweltfolgen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=44",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=44"
+    ]
+  },
+  "BS.1.A.1.3c": {
+    "teil": "Einen auffälligen Bildhinweis auf einem fiktiven Geländeplan wiedererkennen.",
+    "grenze": "Die Karten zeigen eine geplante Suche. Das Orientieren beim Laufen bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=13"
+    ]
+  },
+  "BS.1.A.1.3d": {
+    "teil": "Standort und Blickrichtung auf einem Schulplan für eine Richtungswahl nutzen.",
+    "grenze": "Die Seitenwahl auf Papier sagt nichts darüber aus, wie du dich beim Laufen auf dem Schulgelände orientierst.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=13"
+    ]
+  },
+  "BS.1.A.1.3e": {
+    "teil": "Eine Route auf einem fiktiven Gemeindeplan über ein vorgegebenes Zwischenziel legen.",
+    "grenze": "Ein Kartenentwurf belegt keine Orientierung oder sichere Fortbewegung draussen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=13"
+    ]
+  },
+  "BS.3.B.1.1e": {
+    "teil": "Raum, Zeit und Energie an einer geplanten Ausdrucksfolge einzeln verändern.",
+    "grenze": "Aus den Bildern lässt sich eine Gestaltungsidee ablesen. Die körperliche Ausführung bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=22",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=22"
+    ]
+  },
+  "BS.3.C.1.1c": {
+    "teil": "Eine im Musikplan betonte Zählzeit mit einem besonderen Bewegungszeichen verbinden.",
+    "grenze": "Die Zuordnung zeigt einen Rhythmusplan. Ob eine Bewegung zur Musik gelingt, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=23"
+    ]
+  },
+  "BS.3.C.1.2a": {
+    "teil": "Ein Gegensatzpaar in einer gezeichneten Tanzverwandlung erkennen.",
+    "grenze": "Die Antwort betrifft einen Gegensatz. Du brauchst nichts vorzumachen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=23"
+    ]
+  },
+  "BS.3.C.1.2c": {
+    "teil": "Einen diagonalen Tanzweg und eine Drehung zeitlich und räumlich verbinden.",
+    "grenze": "Der Plan hält Wege und Drehungen fest. Die Bewegung selbst wird nicht beobachtet.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=23"
+    ]
+  },
+  "BS.4.A.1.a": {
+    "teil": "Rollen und zugehörige Aufgaben in einem einfachen Suchspiel erkennen.",
+    "grenze": "Die Antwort benennt eine Rolle. Du musst niemanden suchen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=24"
+    ]
+  },
+  "BS.4.A.1.b": {
+    "teil": "Beide Rollen in einem Ratespiel mit vereinbartem Freigabesignal planen.",
+    "grenze": "Die Auswahl zeigt eine Regelentscheidung im Plan. Wie du dich im Spiel verhältst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=24"
+    ]
+  },
+  "BS.4.A.1.c": {
+    "teil": "Bei geändertem Ballbesitz den Wechsel von Angriff zu Abwehr planen.",
+    "grenze": "Ob du den Rollenwechsel im Spiel schnell genug erkennst, kann der Papierplan nicht zeigen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=24"
+    ]
+  },
+  "BS.4.A.1.d": {
+    "teil": "Eine Spielbedingung verändern und ihre Wirkung anhand zweier Papierdurchgänge vergleichen.",
+    "grenze": "Die Antwort nennt einen veränderten Teil des Modells. Die Durchführung eines Spiels mit anderen bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=24",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=24"
+    ]
+  },
+  "BS.4.B.1.2a": {
+    "teil": "Am Modell einer Ballführung die Nähe von Figur und Spielobjekt zeigen.",
+    "grenze": "Die Frage betrifft die Lage des Balls. Sie prüft keine Ballführung mit Hand oder Fuss.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=25"
+    ]
+  },
+  "BS.4.B.1.4b": {
+    "teil": "Sich anbieten und die Wahl eines passenden Zuspiels als gemeinsame Folge planen.",
+    "grenze": "Das Modell legt eine Passwahl fest. Ein gelungener Pass und die Verständigung im echten Spiel bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=26"
+    ]
+  },
+  "BS.4.B.1.4c": {
+    "teil": "Räumlichen Schnittpunkt und gleichzeitiges Eintreffen bei einem Pass in den Lauf unterscheiden.",
+    "grenze": "Das Planbild zeigt nur den gedachten Treffpunkt. Das richtige Timing eines echten Zuspiels bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=26"
+    ]
+  },
+  "BS.4.B.1.5a": {
+    "teil": "Eine einfache Regel zum Zählen eines Treffers benennen und vom Grenzfall unterscheiden.",
+    "grenze": "Die Antwort gilt nur für diese Spielregel. Ob jemand sie im Spiel einhält, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=26",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=26"
+    ]
+  },
+  "MU.2.A.1.b": {
+    "teil": "Einen gehörten oder gelesenen Tonverlauf mit Bewegung und Punkten darstellen.",
+    "grenze": "Dein Klangbild bleibt bei dir. Die Frage prüft nur die Lage eines Punktes.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=13"
+    ]
+  },
+  "MU.2.A.1.d": {
+    "teil": "Anstieg, Umkehr und Höhepunkte zweier Melodieteile verfolgen.",
+    "grenze": "Der Vergleich der Tonzeichen zeigt keine sichere Hörleistung. Wie du allein mit dem Ohr folgst, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=13"
+    ]
+  },
+  "MU.2.A.1.e": {
+    "teil": "Drei kurze Abschnitte vergleichen und eine Form durch Wiederkehr eines Rufs erkennen.",
+    "grenze": "Die Frage prüft ein sehr kurzes Formmodell. Das hörende Erkennen eines vollständigen Musikstücks bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=13",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=13",
+      "https://musictheory.pugetsound.edu/mt21c/TernaryForm.html"
+    ]
+  },
+  "MU.5.B.1.c": {
+    "teil": "Eigene Mitspielaktionen gezielt in Lücken und auf den Beginn von Gruppen setzen.",
+    "grenze": "Ob deine eigene Begleitung im richtigen Moment klingt, kann die App nicht hören.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=23",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=23"
+    ]
+  },
+  "MU.6.A.1.1a": {
+    "teil": "Unterschiedliche Geschwindigkeiten bei gleicher Schlagzahl unterscheiden und bewusst verändern.",
+    "grenze": "Die App misst dein eigenes Tempo und deine Lautstärke nicht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://openmusictheory.github.io/meter.html"
+    ]
+  },
+  "MU.6.A.1.1c": {
+    "teil": "Silben auf gleichmässige Schläge verteilen und das Sprechtempo verändern.",
+    "grenze": "Die richtige Silbenzahl zeigt noch nicht, ob die Wörter beim Sprechen genau in den Takt passen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://openmusictheory.github.io/meter.html"
+    ]
+  },
+  "MU.6.A.1.1d": {
+    "teil": "Den Grundschlag über Pausen fortführen und wiederkehrende Schwerpunkte in Vierergruppen zeigen.",
+    "grenze": "Das Zählen im Beispiel und dein tatsächlich gehaltener Puls sind zwei verschiedene Beobachtungen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://openmusictheory.github.io/meter.html"
+    ]
+  },
+  "MU.6.A.1.1e": {
+    "teil": "Dieselben gleichmässigen Schläge stimmlich und grafisch in unterschiedlichen Taktarten gruppieren.",
+    "grenze": "Die Kontrolle prüft das Einteilen. Wie genau du die Schwerpunkte setzt, bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://openmusictheory.github.io/meter.html",
+      "https://www.musictheory.net/lessons/15"
+    ]
+  },
+  "MU.6.A.1.1f": {
+    "teil": "Vorgegebene Tonpaare mit einer erklärten Rhythmussprache umsetzen und die Zuordnung umkehren.",
+    "grenze": "Die App vergleicht das Raster. Das Halten der langen Silbe und der Sprechrhythmus bleiben offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://openmusictheory.github.io/meter.html"
+    ]
+  },
+  "MU.6.A.1.1g": {
+    "teil": "Zweierunterteilung und Achteltriole über demselben Grundschlag lesen und sprechen.",
+    "grenze": "Die Antwort betrifft die Anzahl der Unterteilungen. Die zeitliche Genauigkeit deiner Triolen bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=25",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=25",
+      "https://www.bromberg.ch/bal.ch.vu/musikunterricht/26_wahlkurs/Theorie_Grundlagen/00_Notenschrift.pdf#page=14"
+    ]
+  },
+  "MU.6.B.1.a": {
+    "teil": "Eine kurze Tonfolge in eigene Klangzeichen übersetzen und aus Zeichen wiedergeben.",
+    "grenze": "Dein eigenes Zeichnen und Klingen kann die App nicht prüfen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=27",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=27"
+    ]
+  },
+  "MU.6.B.1.d": {
+    "teil": "Eine kurze Melodie mit Buchstaben festhalten und eine gezielte Veränderung wiedererkennen.",
+    "grenze": "Die Auswahl prüft einen Unterschied der Zeichen. Das Erkennen nur mit dem Gehör bleibt offen.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=27",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=27"
+    ]
+  },
+  "MU.6.B.1.g": {
+    "teil": "Sechzehntel und punktierte Achtel in einem Zeitraster lesen und eigene Notenanfänge eintragen.",
+    "grenze": "Die Frage prüft den Notenwert. Das Raster spielt hier keine verlängerte Note und prüft deine Notenschrift nicht.",
+    "quellen": [
+      "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf#page=27",
+      "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf#page=27",
+      "https://www.musictheory.net/lessons/14",
+      "https://openmusictheory.github.io/rhythmicValues.html"
+    ]
+  }
+}

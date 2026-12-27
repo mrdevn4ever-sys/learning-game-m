@@ -394,6 +394,7 @@ private struct Stationsblatt: View {
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
     private var gelesen: String {
+        if beleg == nil, let mathe = blatt.mathematischerLesetext { return mathe }
         var teile = [s.titel]
         if let beleg {
             teile += [s.frage, beleg.ergebnis, beleg.erklärung, s.wechsel]

@@ -282,7 +282,8 @@ public struct Stationsjournal: Equatable, Sendable {
 
     func zeitGültig(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Bool {
         guard let i = letzte[Schlüssel(k, code)] else { return false }
-        return i >= veraltetBis && belege[i].zeit > 0 && jetzt >= letzteZeit
+        return (1...253_402_300_799).contains(jetzt) &&
+            i >= veraltetBis && belege[i].zeit > 0 && jetzt >= letzteZeit
     }
 
     public func stand(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Stand {

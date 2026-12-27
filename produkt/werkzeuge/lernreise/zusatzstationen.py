@@ -28,6 +28,7 @@ NMG.9.1.a NMG.9.2.d TTG.1.B.2.b TTG.2.A.2.b TTG.2.A.3.a TTG.2.B.1.1a TTG.2.C.1.2
 TTG.2.C.1.2b TTG.2.D.1.2a TTG.2.D.1.3a TTG.2.D.1.3b TTG.2.E.1.1a""".split())
 MEDIEN = {"MI.1.2.a", "MI.1.2.c", "MI.1.2.d"}
 FELDER_PRO_FACH = {
+    "MA": "",
     "D": "impuls", "FS": "impuls wort sinn varianten zielsprache",
     "NMG": "befund impuls vorwissen begriff varianten", "MI": "befund impuls vorwissen begriff varianten",
     "BG": "ideen merkmal begriff varianten", "TTG": "ideen merkmal begriff varianten",
@@ -39,14 +40,14 @@ def fassungen():
     return [z for name in REG for z in laden(STUFEN / (name + ".json"))["eintraege"]]
 
 
-def index(zeilen):
-    prüfe(hashlib.sha256(json.dumps(zeilen, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == REGISTER,
+def stufenindex(zeilen, bindung, zielcodes):
+    prüfe(hashlib.sha256(json.dumps(zeilen, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == bindung,
           "Lehrplanfassung, Ausgaben, Seiten und Zuordnungen erneut prüfen")
     result = {}
     for z in zeilen:
         for stufe in set(z["stufen1"] + z["stufen2"]):
             c = z["code"] + "." + z.get("strang", "") + stufe
-            if c not in VORSCHLÄGE | MEDIEN:
+            if c not in zielcodes:
                 continue
             klassen = {1, 2} if stufe in z["stufen1"] else set()
             if stufe in z["stufen2"]:
@@ -60,11 +61,16 @@ def index(zeilen):
             gruppe = result.setdefault(c, {})
             prüfe(z["kanton"] not in gruppe, c)
             gruppe[z["kanton"]] = (klassen, z["url"], z["seiten"])
-    prüfe(len(VORSCHLÄGE) == 85 and len(result) == 88 and set(result) == VORSCHLÄGE | MEDIEN, "Stufen fehlen")
+    prüfe(set(result) == zielcodes, "Stufen fehlen")
     for c, gruppe in result.items():
         erwartet = {"LU"} if c.startswith(("FS1E", "FS2F")) else {"BE"} if c.startswith(("FS1F", "FS2E")) else {"LU", "BE"}
         prüfe(set(gruppe) == erwartet, c + " · Kanton")
     return result
+
+
+def index(zeilen):
+    prüfe(len(VORSCHLÄGE) == 85 and len(VORSCHLÄGE | MEDIEN) == 88, "Stufen fehlen")
+    return stufenindex(zeilen, REGISTER, VORSCHLÄGE | MEDIEN)
 
 
 def norm(s):
@@ -77,18 +83,17 @@ def text(s, ort):
     prüfe(not any(x in s for x in ('"""', "\\#(", "ß", "://", ";", "<", ">", "@")), ort)
 
 
-def prüfen(gruppen, zeilen, belege):
-    plan = index(zeilen)
+def stationen(gruppen, plan, belege, namen, anzahl, gruppeFür):
     prüfe(type(belege) is dict and set(belege) == set(plan), "Quellenverzeichnis")
-    prüfe([len(g) for g in gruppen] == [33, 25, 27, 3], "Bestand je Gruppe")
+    prüfe([len(g) for g in gruppen] == list(anzahl), "Bestand je Gruppe")
     gesehen, codes, daten = set(), set(), []
-    for gruppe, name in zip(gruppen, NAMES, strict=True):
+    for gruppe, name in zip(gruppen, namen, strict=True):
         for t in gruppe:
             c = t["code"]
             prüfe(type(c) is str and c in plan and c not in codes, "Fremde oder doppelte Stufe " + str(c))
             codes.add(c)
             fach = "FS" if c.startswith("FS") else c.split(".")[0]
-            soll = "medien" if c in MEDIEN else "welt" if fach in {"NMG", "MI"} else "sprache" if fach in {"D", "FS"} else "atelier"
+            soll = gruppeFür(c, fach)
             prüfe(type(t) is dict and name == soll and set(t) == FELDER | set(FELDER_PRO_FACH[fach].split()), c + " · Felder")
             prüfe(type(t["klasse"]) is int and all(t["klasse"] in k[0] for k in plan[c].values()), c + " · Klasse")
             prüfe(type(t["richtig"]) is int and t["richtig"] in (0, 1), c + " · Lösung")
@@ -100,14 +105,21 @@ def prüfen(gruppen, zeilen, belege):
                 for wort in s if f in ("ideen", "folge", "antworten", "varianten") else [s]:
                     text(wort, c + " · " + f)
             for s in a + v:
+                if fach == "MA":
+                    prüfe(len(s.encode()) <= 600, c)
+                    continue
                 prüfe(len(s.encode()) <= 600 and (isinstance(wert(s), str) or
                       (c == "MI.2.2.b" and s == "5" and s in v and s not in a and a[t["richtig"]] == "Er endet bei 5.")), c + " · Freitext")
-            if fach in ("D", "FS"):
+            if fach == "MA":
+                formen = [wert(x) for x in a]
+                prüfe(len(set(formen)) == 2 and all(isinstance(x, str) for x in formen) ==
+                      any(isinstance(x, str) for x in formen), c + " · Numerisches Antwortpaar")
+            elif fach in ("D", "FS"):
                 formen = [norm(x) for x in a + v]
             else:
                 prüfe(v and t["begriff"].casefold() in t["wissen"].casefold(), c + " · Begriff oder Kurzform")
                 formen = [norm(x).lower().removesuffix(".") for x in a + v]
-            prüfe(len(set(formen)) == len(formen) and all(formen), c + " · Doppeldeutige Antwort")
+            prüfe(len(set(formen)) == len(formen) and all(x != "" for x in formen), c + " · Doppeldeutige Antwort")
             if fach == "FS":
                 prüfe(type(t["zielsprache"]) is bool and norm(t["wort"]).casefold() in norm(t["impuls"]).casefold(), c + " · Wort")
                 for f in ("impuls", "sinn", "wort"):
@@ -139,6 +151,14 @@ def prüfen(gruppen, zeilen, belege):
                 prüfe(any(url + "#page=" + str(n) in q["quellen"] for n in seiten), c + " · Fundstelle " + url)
             daten.append(t)
     prüfe(codes == set(plan), "Unvollständiger Bestand")
+    return daten
+
+
+def prüfen(gruppen, zeilen, belege):
+    def gruppeFür(c, fach):
+        return "medien" if c in MEDIEN else "welt" if fach in {"NMG", "MI"} else "sprache" if fach in {"D", "FS"} else "atelier"
+
+    daten = stationen(gruppen, index(zeilen), belege, NAMES, (33, 25, 27, 3), gruppeFür)
     prüfe({t["klasse"] for t in daten if t["code"].startswith("MI.")} == set(range(1, 7)), "Medienklassen")
     return daten
 

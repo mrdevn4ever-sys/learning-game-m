@@ -125,3 +125,7 @@ Das [Register](lehrplan/primarstufe/gestalten.json) verweist auf die beiden Lehr
 Die [88 zusätzlichen Lernstationen](lehrplan/zusatzstationen.md) enthalten eigens erstellte Texte und Fragen, fünf selbst gesetzte Tonmuster, drei Bewegungskarten und 42 eigene Gestaltungsideen. Die vier Dateien `produkt/inhalte/lernreise/zusatz-*-v1.json` mit Aufgaben sind in den entsprechenden vier Swift-Dateien eingebettet. Der Kiosk, das Inselheft und die Geschichte zur Zahlensuppe sind erfundene Unterrichtsbeispiele.
 
 Das [Quellenverzeichnis](../produkt/inhalte/lernreise/zusatz-quellen-v1.json) nennt Fachverweise und Fundstellen für den Abgleich. Die App lädt keine Lehrplanseiten, Aufnahmen oder Inhalte anderer Webseiten nach. Quellenangaben sind keine unabhängige Freigabe von Inhalt, Datenschutz oder Nutzungsrechten.
+
+## Lernstationen zu früheren Lernangeboten
+
+Die [199 Stationen](lehrplan/parallelstationen.md) enthalten eigene Erklärungen, Kontrollfragen, Aufgaben, deutsche und fremdsprachige Texte, 52 Gestaltungsideen, 45 Planungskarten und 13 selbst gesetzte Tonmuster. Die sieben eingebetteten Gruppen werden zusammen mit dem [Quellenverzeichnis](../produkt/inhalte/lernreise/parallel-quellen-v1.json) geprüft. Der lokale Suchindex nutzt Titel und Wissenstexte aus den vorhandenen Aufgaben. Er bindet keine fremde Suchmaschine ein. Die unabhängige fachliche Prüfung und Rechteprüfung stehen aus.

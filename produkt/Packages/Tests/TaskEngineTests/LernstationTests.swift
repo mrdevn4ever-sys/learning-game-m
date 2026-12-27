@@ -27,7 +27,8 @@ struct LernstationTests {
             #expect(Lernstation.angebot(k, 0).isEmpty && Lernstation.angebot(k, 7).isEmpty)
             for klasse in 1...6 {
                 let angebot = Lernstation.angebot(k, klasse)
-                #expect(angebot == alle.filter { $0.klasse == klasse })
+                let ergänzung = Lernstation.parallelangebote.filter { $0.klasse == klasse && $0.fach == .mathematik }
+                #expect(angebot == alle.filter { $0.klasse == klasse } + ergänzung)
                 #expect(Set(angebot.map(\.bereich)).count == 3)
             }
             for s in alle {

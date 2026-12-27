@@ -1,6 +1,20 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testStationsstelleNachCodeMitQuellennachweisUndLeeren() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "MA.1.A.1.b", app)
+        tippe("lernsuche-suchen", app)
+        tippe("lernsuche-text-MA.1.A.1.b", app)
+        XCTAssertTrue(finde("lernsuche-stelle-MA.1.A.1.b", app).label.contains("Enten"))
+        XCTAssertTrue(finde("lernsuche-quelle-MA.1.A.1.b", app).label.contains("Mathematik"))
+        XCTAssertFalse(element("station-ergebnis", app).exists)
+        tippe("lernsuche-neu", app)
+        XCTAssertTrue(element("lernsuche-stelle-MA.1.A.1.b", app).waitForNonExistence(timeout: 5))
+    }
+
     @MainActor func testZweiteAufgabeMitUebungswunschUndNeustart() {
         let app = start()
         tippe("lernreise-stationen", app)

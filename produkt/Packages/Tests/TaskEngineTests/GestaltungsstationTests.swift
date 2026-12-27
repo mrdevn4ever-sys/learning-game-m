@@ -28,8 +28,10 @@ struct GestaltungsstationTests {
                 let liste = Lernstation.liste(fach)
                 let bisher = neu.filter { $0.fach == fach }
                 #expect(bisher.count == (bild ? 54 : 41))
-                #expect(liste == bisher + Lernstation.zusatz.filter { $0.fach == fach })
-                #expect(liste.count == (bild ? 65 : 51))
+                #expect(liste.filter { !$0.parallel } == bisher + Lernstation.zusatz.filter { $0.fach == fach })
+                #expect(liste == bisher + Lernstation.weitere.filter { $0.fach == fach })
+                #expect(liste.filter { !$0.parallel }.count == (bild ? 65 : 51))
+                #expect(liste.count == (bild ? 78 : 64))
                 #expect(Set(liste.map(\.bereich)).count == 3)
                 #expect(codes.filter { $0.hasPrefix(bild ? "BG." : "TTG.") }.count == (bild ? 78 : 64))
                 #expect(r.aufbauten(fach: fach, zyklus: nil, nurLücken: true, aktuell: true).isEmpty)
