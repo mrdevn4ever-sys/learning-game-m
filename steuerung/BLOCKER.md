@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 0fbbaf7 am 27. Dezember 2026
+
+Die [Apple-Diagnose 52166743507](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52166743507) für [0fbbaf7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0fbbaf76333dce0c4c918139d4f6c29d09c42bea) ist eingereiht. Der vollständige Nachweis der 128 nativen Fälle unter Xcode fehlt. Die Diagnose prüft drei neue Abläufe aus den Sportstationen und dem Freilaufen zusätzlich vor dem ungekürzten Lauf. Am physischen iPad sind insbesondere Eingabe, Drehung, Mehrfensterbetrieb, VoiceOver, grosse Bedienungshilfenschriften, Ton und Neustart zu prüfen. Die [Diagnose des vorherigen Stands 0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) war beim letzten Abruf ebenfalls in der Warteschlange. Der korrigierte Xcode-Aufruf für die Lesespuren gilt bis zum Nachweis auf dem aktuellen Stand als offen.
+
+[Bewegung und Sport planen](../docs/lehrplan/sport-planen.md) benötigt unabhängige Fachprüfung einschliesslich Altersangemessenheit und Sicherheit der Darstellungen an Geräten, auf Rollen und im Wasser. Die sportliche Durchführung wird weder aus dem Plan noch aus der eigenen Angabe abgeleitet. Für Musik, Bildnerisches Gestalten und Textiles und Technisches Gestalten fehlen [205 genaue Stufenbezüge je Profil](../docs/lehrplan/abdeckung.md). Die Tiefe aller Stufen bleibt separat zu prüfen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Für die App fehlen ein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und der App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 0702edc am 27. Dezember 2026
 
 Die [Apple-Diagnose 52164506537](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) für [0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0702edcd4e56677dfa1ae04d7464208dbed86729) ist eingereiht. Der vollständige Nachweis der 125 nativen Fälle, die SwiftUI-Typprüfung unter Xcode und die Prüfung mit physischem iPad einschliesslich Ton, VoiceOver, Profilwechsel, Tastatur und Drehung fehlen für diesen Stand.

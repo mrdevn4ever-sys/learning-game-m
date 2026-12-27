@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Bewegung und Sport am 27. Dezember 2026
+
+Aktueller Produktstand [0fbbaf7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0fbbaf76333dce0c4c918139d4f6c29d09c42bea). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
+- [150 Sportstationen](../docs/lehrplan/sport-planen.md) in allen sechs Bereichen in jeder Klasse. Je Profil [1’076 von 1’281 Stufen mit einem Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md). 166 Sportstufen verknüpft, in Musik und Gestalten noch 205 ohne genauen Verweis. Auch eine verknüpfte Stufe kann zusätzliche Lerngelegenheiten benötigen.
+- Selbst gelegte Reihenfolge, erste Abweichung, passende Teilschritte, Hilfe und Überarbeitung. Separate freiwillige Selbstauskunft, Kontrollfrage und Anschlussauftrag. 248 weitere Antwortformen und 146 Sportwörter. Die Bewegung bleibt unbeobachtet. Kein Kamerazugriff.
+- Beim [Freilaufen](../produkt/Packages/Tests/TaskEngineTests/TaktikTests.swift) 55 zulässige erste Wege zu 29 Zielen auf sechs Spielfeldern. Jede mögliche zweite Deckung durchgespielt. Ein späterer Hinweis verändert den ersten Vergleich nicht. Spielfeld und Liste bieten dieselben Züge an.
+- In der ersten Gegenprobe 149 von 150 Reihenfolgen und 150 Kontrollfragen übereinstimmend. Die Situation beim Kurvenweg in BS.5.1.3d wurde präzisiert. Insgesamt änderten sich 73 vorgelegte Fälle. Bei erneuter getrennter Prüfung 150 von 150 Folgen und Fragen übereinstimmend. Der [Vergleich](werkzeuge/lernreise/sportvergleich.py) erkennt alle 450 einzelnen Vertauschungen. Die maschinellen Gegenproben sind keine unabhängige Fachabnahme.
+- 826 von 826 Pakettests in 83 Suites unter Linux bestanden, beide XML-Berichte mit dem Inventar abgeglichen. 276 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 90 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die synthetischen Altstände mit 47 Leseständen und 276 Heften, acht Schreibkorrekturen, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton erneut geprüft.
+- Die [Apple-Diagnose 52166743507](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52166743507) bindet 826 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 88 Oberflächenfälle an 0fbbaf7. Die [Apple- und Fachprüfung](BLOCKER.md) ist offen.
+
 ## Natur, Mensch, Gesellschaft am 27. Dezember 2026
 
-Aktueller Produktstand [0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0702edcd4e56677dfa1ae04d7464208dbed86729). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind noch nicht gemeinsam nachgewiesen.
+Vorheriger Produktstand [0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0702edcd4e56677dfa1ae04d7464208dbed86729). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind noch nicht gemeinsam nachgewiesen.
 
 - [304 Stationen](../docs/lehrplan/natur-entdecken.md) in zwölf Bereichen der Klassen 1 bis 6. Je Profil jetzt [926 von 1’281 Stufencodes mit Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md), darunter 351 in NMG. Noch 355 ohne Zuordnung je Profil. Das Register umfasst die ersten beiden Zyklen einschliesslich Kindergarten. Eine Verknüpfung ist kein Nachweis einer vollständig vermittelten Kompetenz.
 - Vorwissen, Startfrage, einzeln aufdeckbare Beobachtung, getrennte Hilfen, eigene Einordnung, neue Kontrollfrage, begründete Rückmeldung und Selbstvergleich an einer anderen Situation. Die 304 Erklärungen zu 286 Begriffen sind über das Sachlexikon und die lokale Fragehilfe auffindbar. Drei eigene Texte im [Forscherheft](../docs/datenschutz/lernreise.md) nach ausdrücklicher Sicherung, ohne Übernahme in den Bericht. Getrennte Versuche, Profilwechsel und Löschung geprüft.
