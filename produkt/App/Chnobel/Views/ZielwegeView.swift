@@ -80,7 +80,7 @@ struct ZielwegeView: View {
             (fach == nil || fach == weg.fach) && (sucht.isEmpty || weg.titel.localizedCaseInsensitiveContains(sucht)
                 || weg.fach.titel.localizedCaseInsensitiveContains(sucht))
         }
-        let heute = journal.tagesziel(wege, jetzt: jetzt, modul: heft.verlauf)
+        let heute = journal.tagesziel(wege, jetzt: jetzt, modul: heft.verlauf, kanton: heft.kanton)
         let fällig = wege.filter { journal.empfehlung($0.id, jetzt: jetzt).fällig }
         return List {
             if let heute {
@@ -130,7 +130,9 @@ struct ZielwegeView: View {
                             } label: {
                                 VStack(alignment: .leading, spacing: 5) {
                                     Label(weg.titel, systemImage: fach.symbol).font(.headline)
-                                    if !journal.spur(weg.id).offen.isEmpty { Text("Fortsetzen") }
+                                    if journal.fortsetzen(weg.id, kanton: heft.kanton) != nil {
+                                        Text("Zusatzfrage fortsetzen")
+                                    } else if !journal.spur(weg.id).offen.isEmpty { Text("Fortsetzen") }
                                     else if let b = journal.spur(weg.id).letzte {
                                         Text(b.ergebnis).font(.callout)
                                     }
@@ -151,8 +153,8 @@ struct ZielwegeView: View {
                     Text(weg.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($kopf).id("anfang")
                     if let seite {
-                        if let b = journal.beobachtung(seite) {
-                            rückmeldung(weg, b)
+                        if let b = journal.beobachtung(seite, kanton: heft.kanton) {
+                            antwortbereich(weg, b, proxy)
                         } else if let v = journal.versuch(seite) {
                             Zielblatt(weg: weg, versuch: v, scroll: proxy) { aktion in
                                 guard !beschäftigt, phase == .active, self.seite == v.id else { return }
@@ -190,6 +192,11 @@ struct ZielwegeView: View {
 
     private func starten(_ weg: Zielweg, _ teil: Zielweg.Teil) {
         guard phase == .active, verfügbar, !beschäftigt else { return }
+        if let b = journal.spur(weg.id).letzteAntwort(teil, kanton: heft.kanton),
+           journal.rückfrage(b.id, kanton: heft.kanton)?.offen != nil {
+            seite = b.id
+            return
+        }
         let id = journal.nächste(weg.id, teil)
         if journal.versuch(id) == nil { senden(.zielwegV1(id, .beginnen)) }
         seite = id
@@ -199,8 +206,12 @@ struct ZielwegeView: View {
         let plan = journal.empfehlung(weg.id, jetzt: jetzt)
         let spur = journal.spur(weg.id)
         VStack(alignment: .leading, spacing: 14) {
-            Label("Das hilft dir beim Einstieg", systemImage: "lightbulb").font(.headline)
+            Label("Prüfe, ob das für dich schon stimmt", systemImage: "lightbulb").font(.headline)
             Text(weg.vorwissen)
+            if let offen = journal.fortsetzen(weg.id, kanton: heft.kanton) {
+                Button("Offene Zusatzfrage fortsetzen") { seite = offen }
+                    .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-weiter")
+            }
             Text(plan.grund)
             Button {
                 starten(weg, plan.teil)
@@ -216,8 +227,13 @@ struct ZielwegeView: View {
                 } label: {
                     Label((offen ? "Fortsetzen · " : "") + teil.titel, systemImage: teil.symbol)
                 }.accessibilityIdentifier("ziel-teil-" + teil.rawValue)
-                if let b = spur.zuletzt[teil] {
+                if let b = spur.letzteAntwort(teil, kanton: heft.kanton) {
                     Text(b.ergebnis + " " + b.hilfetext).font(.callout)
+                    if let p = journal.rückfrage(b.id, kanton: heft.kanton) {
+                        Button(p.offen == nil ? "Rückblick und Zusatzfragen" : "Zusatzfrage fortsetzen") {
+                            seite = b.id
+                        }.accessibilityIdentifier("probe-rueckblick-" + teil.rawValue)
+                    }
                 }
             }
             Text("Ein Klick zeigt die Wahl. Ob du etwas erklären, zeichnen oder vormachen kannst, probierst du selbst aus.")
@@ -237,8 +253,34 @@ struct ZielwegeView: View {
         }
     }
 
+    private func probeSenden(_ id: Zielkennung, _ aktion: Zielprobe.Schritt) {
+        guard phase == .active, !beschäftigt, verfügbar, seite == id else { return }
+        senden(.zielwegV1(id, .probeV1(aktion)))
+    }
+
+    @ViewBuilder private func antwortbereich(_ weg: Zielweg, _ b: Zielweg.Beobachtung, _ proxy: ScrollViewProxy) -> some View {
+        let prüfung = journal.rückfrage(b.id, kanton: heft.kanton)
+        if let blatt = prüfung?.offen {
+            ProbeAufgabeView(blatt: blatt, fach: weg.fach, scroll: proxy) { aktion in
+                probeSenden(b.id, aktion)
+            }.id(blatt.art)
+        } else {
+            rückmeldung(weg, b)
+            if let prüfung {
+                ProbeWegView(probe: prüfung) { aktion in
+                    probeSenden(b.id, aktion)
+                }
+                .id(b.id)
+                .onAppear {
+                    if !prüfung.blätter.isEmpty { proxy.scrollTo("probe-vergleich", anchor: .top) }
+                }
+            }
+        }
+    }
+
     @ViewBuilder private func rückmeldung(_ weg: Zielweg, _ b: Zielweg.Beobachtung) -> some View {
         let fall = weg.fall(b.id.teil)
+        let aktuell = journal.spur(weg.id).letzte?.id == b.id
         let plan = journal.empfehlung(weg.id, jetzt: Int64(Date().timeIntervalSince1970), fortsetzen: false)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title3.bold()).accessibilityIdentifier("ziel-ergebnis")
@@ -254,16 +296,22 @@ struct ZielwegeView: View {
             Label("Anders erklärt", systemImage: "eye").font(.headline)
             Text(weg.darstellung)
         }
-        Text(plan.grund)
-        Button {
-            starten(weg, plan.teil)
-        } label: {
-            Label(plan.teil.titel, systemImage: plan.teil.symbol)
-        }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-folge")
+        if aktuell {
+            Text(plan.grund)
+            Button {
+                starten(weg, plan.teil)
+            } label: {
+                Label(plan.teil.titel, systemImage: plan.teil.symbol)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-folge")
+            termin(plan)
+        } else {
+            Text("Rückblick auf einen früheren Versuch. Den aktuellen Vorschlag findest du beim Ziel.")
+                .accessibilityIdentifier("ziel-frueher")
+        }
         Button("Zurück zu diesem Ziel") { seite = nil }.accessibilityIdentifier("ziel-uebersicht")
-        termin(plan)
-        Zielton(text: b.ergebnis + " " + fall.auflösung + " " + (zeigen ? weg.darstellung : "")
-                 + " " + plan.grund, fach: weg.fach, freigegeben: true) {}
+        let zusatz = journal.rückfrage(b.id, kanton: heft.kanton)?.rückblickZumHören ?? ""
+        let lesetext = [b.ergebnis, fall.auflösung, zeigen ? weg.darstellung : "", aktuell ? plan.grund : "", zusatz]
+        Zielton(text: lesetext.joined(separator: " "), fach: weg.fach, freigegeben: true) {}
     }
 }
 
@@ -281,7 +329,7 @@ private struct Zielblatt: View {
     @AccessibilityFocusState private var fokus: Ort?
     @Environment(\.handschriftAktiv) private var handschrift
     @Environment(\.scenePhase) private var phase
-    private enum Ort: Hashable { case tipp, unsicher, bild, optionen }
+    private enum Ort: Hashable { case tipp, unsicher, bild, optionen, eingabe }
 
     private var fall: Zielweg.Fall { weg.fall(versuch.id.teil) }
     private var sichtbar: String {
@@ -315,7 +363,11 @@ private struct Zielblatt: View {
         }
         .onChange(of: versuch.tipps) { zeigen(.tipp) }
         .onChange(of: versuch.darstellung) { zeigen(.bild) }
-        .onChange(of: versuch.auswahl) { zeigen(.optionen) }
+        .onChange(of: versuch.auswahl) {
+            wahl = nil
+            offen = false
+            zeigen(versuch.auswahl ? .optionen : .eingabe)
+        }
         .onChange(of: offen) { if offen { zeigen(.unsicher) } }
         .onChange(of: phase) { if phase != .active { schreibt = false } }
     }
@@ -344,6 +396,7 @@ private struct Zielblatt: View {
             if let wahl { ausführen(.abgeben(.auswahl(wahl))) }
         }.disabled(wahl == nil).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("ziel-wahl-pruefen")
+        Button("Zur Tastatureingabe") { ausführen(.tastaturV1) }.accessibilityIdentifier("ziel-zur-tastatur")
     }
 
     @ViewBuilder private var tastatur: some View {
@@ -355,7 +408,11 @@ private struct Zielblatt: View {
             .lineLimit(1...5)
             .focused($schreibt)
             .onChange(of: eingabe) { offen = false }
+            .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
             .accessibilityIdentifier("ziel-eingabe")
+        if versuch.zurückZurEingabe {
+            Text("Du hast die Antworten schon gesehen. Das bleibt beim Versuch vermerkt.").font(.callout)
+        }
         Button("Meine Eingabe prüfen") {
             schreibt = false
             if let art = fall.vergleichen(eingabe) {
@@ -480,5 +537,205 @@ struct ZielberichtView: View {
                 }.padding(.vertical, 8)
             }
         }
+    }
+}
+
+/// Der offene Teil zeigt nur die gewählte Rückfrage. Weder die
+/// Musterlösung noch ein vorher angeklickter Wert werden vorgegeben.
+@MainActor
+private struct ProbeAufgabeView: View {
+    let blatt: Zielprobe.Blatt
+    let fach: Reisefach
+    let scroll: ScrollViewProxy
+    let senden: (Zielprobe.Schritt) -> Void
+    @State private var text = ""
+    @State private var wahl: Int?
+    @State private var unklar = false
+    @State private var verlassen = false
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: Ort?
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.handschriftAktiv) private var handschrift
+    @State private var notiz = Lernnotiz()
+    private enum Ort: Hashable { case frage, hinweis, wählen, offen, eingabe }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Label(blatt.art.titel, systemImage: blatt.art.symbol)
+                .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: .frage).id(Ort.frage)
+            if blatt.begegnung > 1 { Text("Diese Frage hast du schon einmal geöffnet.") }
+            Text(blatt.aufgabe.frage).font(.title3.bold())
+                .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.aufgabe.frage, fach: fach)))
+                .accessibilityIdentifier("probe-frage")
+            Zielton(text: blatt.vorlage, fach: fach, freigegeben: blatt.vorlesen) {
+                schreibt = false
+                senden(.vorlesen(blatt.art))
+            }
+            if blatt.tipp {
+                Label(blatt.aufgabe.tipp, systemImage: "lightbulb")
+                    .padding().background(.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+                    .accessibilityFocused($fokus, equals: .hinweis).id(Ort.hinweis)
+                    .accessibilityIdentifier("probe-hinweis")
+            } else {
+                Button("Kleiner Tipp") { schreibt = false; senden(.tipp(blatt.art)) }
+                    .accessibilityIdentifier("probe-tipp")
+            }
+            if blatt.auswahl { optionen } else { eingeben }
+            if handschrift { Lernentwurf(notiz: $notiz) }
+            Text("Lass Namen und private Angaben weg. Wir merken uns den Vergleich und die geöffneten Hilfen. Dein Text und deine Skizze verschwinden beim Verlassen des Blatts.")
+                .font(.callout).foregroundStyle(.secondary)
+            Button("Frage ohne Antwort auslassen") { schreibt = false; verlassen = true }
+                .accessibilityIdentifier("probe-auslassen")
+                .confirmationDialog("Diese Frage für diesen Versuch auslassen?", isPresented: $verlassen, titleVisibility: .visible) {
+                    Button("Ohne Antwort auslassen") { senden(.auslassen(blatt.art)) }
+                    Button("Weiterarbeiten", role: .cancel) {}
+                } message: {
+                    Text("Wenn du nur eine Pause möchtest, wähle oben «Zum Ziel».")
+                }
+        }
+        .onAppear { zeigen(.frage) }
+        .onChange(of: blatt.tipp) { zeigen(.hinweis) }
+        .onChange(of: blatt.auswahl) {
+            wahl = nil
+            unklar = false
+            zeigen(blatt.auswahl ? .wählen : .eingabe)
+        }
+        .onChange(of: unklar) { if unklar { zeigen(.offen) } }
+        .onChange(of: phase) { if phase != .active { schreibt = false } }
+    }
+
+    private func zeigen(_ ort: Ort) {
+        scroll.scrollTo(ort, anchor: .center)
+        fokus = ort
+    }
+
+    @ViewBuilder private var eingeben: some View {
+        Text(blatt.aufgabe.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort eingeben. Ich kenne nur wenige genaue Formulierungen.")
+            .font(.callout)
+        TextField("Meine Antwort", text: $text, axis: .vertical)
+            .textFieldStyle(.roundedBorder).focused($schreibt)
+            .autocorrectionDisabled().textInputAutocapitalization(.never).lineLimit(1...5)
+            .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
+            .accessibilityIdentifier("probe-text")
+            .onChange(of: text) { unklar = false }
+        if blatt.zurückZurEingabe {
+            Text("Du hast die Antworten schon gesehen. Das bleibt beim Versuch vermerkt.").font(.callout)
+                .accessibilityIdentifier("probe-wechselhinweis")
+        }
+        Button("Eingabe bestätigen") {
+            schreibt = false
+            if let wert = blatt.aufgabe.vergleichen(text) { senden(.antwort(blatt.art, .tastatur(wert))) }
+            else { unklar = true }
+        }.disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-pruefen")
+        if unklar {
+            Text(blatt.aufgabe.ganzeZahlen
+                 ? "Ich kann keine eindeutige ganze Zahl lesen. Prüfe deine Eingabe oder wähle unten aus."
+                 : "Diese Formulierung kann ich nicht sicher prüfen. Sie bleibt offen. Du kannst neu schreiben oder eine Antwort wählen.")
+                .accessibilityFocused($fokus, equals: .offen).id(Ort.offen)
+                .accessibilityIdentifier("probe-offen")
+        }
+        Button("Antworten zur Wahl zeigen") {
+            schreibt = false
+            senden(.auswahl(blatt.art))
+        }.accessibilityIdentifier("probe-optionen")
+    }
+
+    @ViewBuilder private var optionen: some View {
+        Text("Welche Antwort passt?").font(.headline)
+            .accessibilityFocused($fokus, equals: .wählen).id(Ort.wählen)
+        let liste = blatt.optionen
+        ForEach(liste.indices, id: \.self) { i in
+            Button {
+                wahl = i
+            } label: {
+                Label(liste[i], systemImage: wahl == i ? "checkmark.circle.fill" : "circle")
+                    .frame(minHeight: 44)
+            }.accessibilityAddTraits(wahl == i ? .isSelected : [])
+                .accessibilityLabel(Text(Reisekarte.sprechtext(liste[i], fach: fach)))
+                .accessibilityIdentifier("probe-wahl-\(i)")
+        }
+        Button("Wahl bestätigen") {
+            if let wahl { senden(.antwort(blatt.art, .auswahl(wahl))) }
+        }.disabled(wahl == nil).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("probe-bestaetigen")
+        Button("Zur Tastatureingabe") { senden(.tastatur(blatt.art)) }
+            .accessibilityIdentifier("probe-zur-tastatur")
+    }
+}
+
+@MainActor
+private struct ProbeWegView: View {
+    let probe: Zielprobe
+    let senden: (Zielprobe.Schritt) -> Void
+    @State private var angabe: Zielprobe.Angabe?
+    @AccessibilityFocusState private var kopf: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Deine Zusatzfragen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($kopf).id("probe-vergleich")
+            if let b = probe.blätter.last {
+                ergebnis(b)
+                if probe.blätter.count > 1 {
+                    DisclosureGroup("Bisherige Fragen ansehen") {
+                        ForEach(Array(probe.blätter.dropLast())) { vorher in
+                            ergebnis(vorher)
+                            Divider()
+                        }
+                    }
+                }
+            }
+            if let a = probe.angabe {
+                Text("Deine Angabe · " + a.text).accessibilityIdentifier("probe-angabe")
+            } else if probe.darfEinschätzen { einschätzen }
+            Text(probe.hinweis).accessibilityIdentifier("probe-grund")
+            if let art = probe.vorschlag {
+                Button {
+                    senden(.öffnen(art))
+                } label: {
+                    Label(art.titel, systemImage: art.symbol).frame(minHeight: 44)
+                }.buttonStyle(.borderedProminent).accessibilityIdentifier("probe-start-" + art.rawValue)
+                let andere = probe.verfügbar.filter { $0 != art }
+                ForEach(andere, id: \.self) { teil in
+                    Button(teil.titel) { senden(.öffnen(teil)) }
+                        .accessibilityIdentifier("probe-start-" + teil.rawValue)
+                }
+            }
+            Text("Du kannst die Fragen auslassen. Deine erste Antwort bleibt erhalten. Eine einzelne Antwort verrät nicht, wie du auf deine Idee gekommen bist.")
+                .font(.callout).foregroundStyle(.secondary)
+        }.padding(14).background(.background, in: RoundedRectangle(cornerRadius: 16))
+            .onAppear { if !probe.blätter.isEmpty { kopf = true } }
+    }
+
+    @ViewBuilder private var einschätzen: some View {
+        DisclosureGroup("Wie ging es dir bei der Aufgabe? · freiwillig") {
+            ForEach(Zielprobe.Angabe.allCases, id: \.self) { wert in
+                Button {
+                    angabe = wert
+                } label: {
+                    Label(wert.text, systemImage: angabe == wert ? "checkmark.circle.fill" : "circle")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("probe-meinung-" + wert.rawValue)
+                    .accessibilityAddTraits(angabe == wert ? .isSelected : [])
+            }
+            Button("Meine Angabe bestätigen") {
+                if let angabe { senden(.einschätzen(angabe)) }
+            }.disabled(angabe == nil).accessibilityIdentifier("probe-meinung-speichern")
+            Text("Deine Angabe steht dann im Reisebuch. Nur die letzte Übung, Anwendung oder Wiederholung kann den nächsten Termin vorziehen.").font(.callout)
+        }.accessibilityIdentifier("probe-meinung")
+    }
+
+    @ViewBuilder private func ergebnis(_ b: Zielprobe.Blatt) -> some View {
+        Text(b.art.titel).font(.headline)
+        Text(b.aufgabe.frage)
+        if let ergebnis = b.ergebnis, let lösung = b.erklärung {
+            Text(ergebnis).bold().accessibilityIdentifier("probe-ergebnis-" + b.art.rawValue)
+            Text(lösung).accessibilityIdentifier("probe-loesung-" + b.art.rawValue)
+        } else if b.ausgelassen {
+            Text("Ohne Antwort ausgelassen.").accessibilityIdentifier("probe-ausgelassen")
+        }
+        Text(b.hilfetext).font(.callout).foregroundStyle(.secondary)
     }
 }

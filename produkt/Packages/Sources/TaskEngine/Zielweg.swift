@@ -48,7 +48,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
         // Nur ganze Zahlen ohne vorgeschriebene Schreibweise. Kommas,
         // Brüche und Einheiten werden nie durch Entfernen von Zeichen geraten.
-        private func ganz(_ text: String) -> Int? {
+        private static func ganz(_ text: String) -> Int? {
             var s = text
             let negativ = s.hasPrefix("−") || s.hasPrefix("-")
             if negativ || s.hasPrefix("+") { s.removeFirst() }
@@ -60,7 +60,9 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
             return negativ ? -n : n
         }
 
-        public var ganzeZahlen: Bool {
+        public var ganzeZahlen: Bool { Self.zahlenpaar(lösung, abweichung) }
+
+        static func zahlenpaar(_ lösung: String, _ abweichung: String) -> Bool {
             guard let a = ganz(lösung), let b = ganz(abweichung) else { return false }
             return a != b
         }
@@ -72,14 +74,24 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         /// Bei unbekanntem Wortlaut ist eine eigene Formulierung möglich.
         /// Eine solche Eingabe wird weder gespeichert noch als Fehler gezählt.
         public func vergleichen(_ roh: String) -> Vergleich? {
-            guard roh.utf8.count <= 960 else { return nil }
-            let text = roh.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            Self.vergleichen(roh, lösung: lösung, abweichung: abweichung)
+        }
+
+        static func vergleichen(_ roh: String, lösung: String, abweichung: String) -> Vergleich? {
+            guard roh.utf8.count <= 960,
+                  let start = roh.firstIndex(where: { !$0.isWhitespace }),
+                  let ende = roh.lastIndex(where: { !$0.isWhitespace }) else { return nil }
+            let sauber = String(roh[start...ende])
+            if zahlenpaar(lösung, abweichung) {
+                guard let n = ganz(sauber) else { return nil }
+                if n == ganz(lösung) { return .ziel }
+                if n == ganz(abweichung) { return .alternative }
+                return .andererWert
+            }
+            let text = sauber.split(whereSeparator: \.isWhitespace).joined(separator: " ")
             if text == lösung { return .ziel }
             if text == abweichung { return .alternative }
-            guard ganzeZahlen, let n = ganz(text) else { return nil }
-            if n == ganz(lösung) { return .ziel }
-            if n == ganz(abweichung) { return .alternative }
-            return .andererWert
+            return nil
         }
     }
 
@@ -127,6 +139,8 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
     public enum Schritt: Codable, Equatable, Sendable {
         case beginnen, auswahl, darstellung, tipp, vorlesen, abgeben(Eingabe)
+        case probeV1(Zielprobe.Schritt)
+        case tastaturV1
     }
 
     /// Ein angefangener Versuch bleibt auf diesem Blatt geparkt. Beim
@@ -142,11 +156,12 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public let start: Int64
         fileprivate let abschnitt: Int
         public fileprivate(set) var auswahl = false
+        public fileprivate(set) var zurückZurEingabe = false
         public fileprivate(set) var darstellung = false
         public fileprivate(set) var tipps = 0
         public fileprivate(set) var vorlesen = false
 
-        public var hilfe: Bool { tipps > 0 || darstellung || vorlesen }
+        public var hilfe: Bool { tipps > 0 || darstellung || vorlesen || zurückZurEingabe }
         fileprivate var rechts: Bool {
             var mix = UInt64(id.teil.stelle + 1)
             for zeichen in id.ziel.utf8 { mix = mix &* 131 &+ UInt64(zeichen) }
@@ -195,6 +210,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
         public var hilfetext: String {
             var teile = [String]()
+            if versuch.zurückZurEingabe { teile.append("Antworten vor der Rückkehr zur Eingabe gesehen") }
             if versuch.darstellung { teile.append("Andere Erklärung geöffnet") }
             if versuch.tipps > 0 { teile.append("Hilfe \(versuch.tipps) von 3 geöffnet") }
             if versuch.vorlesen { teile.append("Vorlesen angefordert") }
@@ -224,6 +240,11 @@ public struct Zieljournal: Equatable, Sendable {
         public fileprivate(set) var zuletzt = [Zielweg.Teil: Zielweg.Beobachtung]()
         public fileprivate(set) var letzte: Zielweg.Beobachtung?
         fileprivate var anker: Zielweg.Beobachtung?
+        fileprivate var jeKanton = [Reisekanton: [Zielweg.Teil: Zielweg.Beobachtung]]()
+
+        public func letzteAntwort(_ teil: Zielweg.Teil, kanton: Reisekanton) -> Zielweg.Beobachtung? {
+            jeKanton[kanton]?[teil]
+        }
 
         fileprivate func nächste(_ id: String, teil: Zielweg.Teil) -> Zielkennung {
             offen[teil]?.id ?? Zielkennung(ziel: id, teil: teil, nummer: (zuletzt[teil]?.id.nummer ?? 0) + 1)
@@ -232,6 +253,8 @@ public struct Zieljournal: Equatable, Sendable {
 
     private var spuren = [String: Spur]()
     public private(set) var belege = [Zielweg.Beobachtung]()
+    private var proben = [Zielkennung: Zielprobe]()
+    private var begegnungen = [String: [Zielprobe.Art: Int]]()
     private var abschnitt = 0
     private var zeit: Int64?
     private static let tag: Int64 = 86_400
@@ -249,6 +272,41 @@ public struct Zieljournal: Equatable, Sendable {
         return b
     }
 
+    public func probe(_ id: Zielkennung) -> Zielprobe? { proben[id] }
+
+    public func beobachtung(_ id: Zielkennung, kanton: Reisekanton) -> Zielweg.Beobachtung? {
+        guard let b = spur(id.ziel).letzteAntwort(id.teil, kanton: kanton), b.id == id else { return nil }
+        return b
+    }
+
+    /// Eine offene Rückfrage bleibt auch erreichbar, wenn im anderen
+    /// Kanton eine Aufgabe desselben Teils bearbeitet wird.
+    public func rückfrage(_ id: Zielkennung, kanton: Reisekanton) -> Zielprobe? {
+        guard let b = beobachtung(id, kanton: kanton),
+              spur(id.ziel).offen[id.teil] == nil || proben[id]?.offen != nil,
+              Zielprobe.aufgabe(id.ziel, .auftrag) != nil else { return nil }
+        return proben[id] ?? Zielprobe(b)
+    }
+
+    public func fortsetzen(_ ziel: String, kanton: Reisekanton) -> Zielkennung? {
+        for teil in Zielweg.Teil.allCases {
+            if let b = spur(ziel).letzteAntwort(teil, kanton: kanton),
+               proben[b.id]?.offen != nil { return b.id }
+        }
+        return nil
+    }
+
+    private mutating func ergänzen(_ id: Zielkennung, _ aktion: Zielprobe.Schritt, kanton: Reisekanton) -> Bool {
+        guard var p = rückfrage(id, kanton: kanton) else { return false }
+        let nummer: Int
+        if case .öffnen(let art) = aktion { nummer = (begegnungen[id.ziel]?[art] ?? 0) + 1 }
+        else { nummer = 0 }
+        guard p.anwenden(aktion, begegnung: nummer) else { return false }
+        if case .öffnen(let art) = aktion { begegnungen[id.ziel, default: [:]][art] = nummer }
+        proben[id] = p
+        return true
+    }
+
     /// Eine zurückgestellte Uhr trennt alle Zeitreihen, auch wenn der
     /// Wechsel etwa beim Öffnen einer anderen Klasse protokolliert wurde.
     mutating func gerätezeit(_ neu: Int64) {
@@ -260,10 +318,12 @@ public struct Zieljournal: Equatable, Sendable {
                            klasse: Int, jetzt: Int64) -> Bool {
         guard let weg = Zielweg.finden(id.ziel), weg.klasse == klasse,
               kanton.fächer(stufe: klasse).contains(weg.fach) else { return false }
+        if case .probeV1(let aktion) = schritt { return ergänzen(id, aktion, kanton: kanton) }
         var spur = spur(id.ziel)
         // Geprüft wird vor dem Übernehmen der Uhr. Ein abgelehnter Schritt
         // darf auch die zeitliche Einordnung nicht ändern.
         let epoche = abschnitt + (jetzt == 0 || jetzt < (zeit ?? 0) ? 1 : 0)
+        if let b = spur.letzteAntwort(id.teil, kanton: kanton), proben[b.id]?.offen != nil { return false }
         if schritt == .beginnen {
             guard spur.offen[id.teil] == nil, spur.nächste(id.ziel, teil: id.teil) == id else { return false }
             spur.offen[id.teil] = Zielweg.Versuch(id: id, kanton: kanton, start: jetzt, abschnitt: epoche)
@@ -272,10 +332,14 @@ public struct Zieljournal: Equatable, Sendable {
         }
         guard var v = spur.offen[id.teil], v.id == id else { return false }
         switch schritt {
-        case .beginnen: return false
+        case .beginnen, .probeV1: return false
         case .auswahl:
             guard !v.auswahl else { return false }
             v.auswahl = true
+        case .tastaturV1:
+            guard v.auswahl else { return false }
+            v.auswahl = false
+            v.zurückZurEingabe = true
         case .darstellung:
             guard !v.darstellung else { return false }
             v.darstellung = true
@@ -297,7 +361,8 @@ public struct Zieljournal: Equatable, Sendable {
                 // Erst eine andere Aufgabe nach der vorgesehenen Pause darf
                 // den Übungsabstand erhöhen. Eine am Vortag geöffnete Aufgabe
                 // wird durch späteres Absenden nicht zu einer neuen Begegnung.
-                if befund == .ziel && !v.hilfe && vorher.passt && !vorher.versuch.hilfe {
+                if befund == .ziel && !v.hilfe && vorher.passt && !vorher.versuch.hilfe &&
+                    proben[vorher.id]?.früherÜben != true {
                     tage = vorher.tage
                     if id.teil != vorher.id.teil, id.teil != .üben,
                        pause >= Int64(tage) * Self.tag {
@@ -309,6 +374,7 @@ public struct Zieljournal: Equatable, Sendable {
                 vergleich: befund, zeit: jetzt, abschnitt: epoche, pause: abstand, tage: tage,
                 früherBearbeitet: spur.zuletzt[id.teil] != nil)
             spur.zuletzt[id.teil] = eintrag
+            spur.jeKanton[kanton, default: [:]][id.teil] = eintrag
             spur.letzte = eintrag
             if id.teil != .einstieg { spur.anker = eintrag }
             spur.offen[id.teil] = nil
@@ -327,11 +393,17 @@ public struct Zieljournal: Equatable, Sendable {
         let anker = spur.anker
         let zuverlässig = !uhrUnsicher && (1...253_402_300_799).contains(jetzt)
             && (zeit ?? 0) <= jetzt && anker?.abschnitt == abschnitt && (anker?.zeit ?? 0) > 0
-        let termin = zuverlässig ? anker.map { $0.zeit + Int64($0.tage) * Self.tag } : nil
+        // Eine Rückfrage kann verkürzen, nie verlängern. Als Beginn
+        // gilt weiter die ursprüngliche Abgabe, auch bei späterem Öffnen.
+        let kurz = anker.map { proben[$0.id]?.früherÜben == true } ?? false
+        let termin: Int64? = zuverlässig ? anker.flatMap { b -> Int64? in
+            let datum = b.zeit + Int64(kurz ? 1 : b.tage) * Self.tag
+            return datum <= 253_402_300_799 ? datum : nil
+        } : nil
         let fällig = termin.map { $0 <= jetzt } ?? false
         func vorschlag(_ teil: Zielweg.Teil, _ text: String) -> Empfehlung {
             Empfehlung(teil: teil, grund: text, fällig: fällig,
-                       zeitOffen: anker != nil && !zuverlässig, ab: termin)
+                       zeitOffen: anker != nil && termin == nil, ab: termin)
         }
         if fortsetzen, let teil = Zielweg.Teil.allCases.first(where: { spur.offen[$0] != nil }) {
             return vorschlag(teil, "Hier hast du schon angefangen. Deine geöffneten Hilfen bleiben erhalten.")
@@ -351,6 +423,9 @@ public struct Zieljournal: Equatable, Sendable {
             }
             return vorschlag(.einstieg, "Die Antwort passte noch nicht. Mit der kleinen Frage kannst du prüfen, ob der erste Schritt klar ist.")
         }
+        if kurz && anker?.id == letzte.id {
+            return vorschlag(.üben, "Bei den Zusatzfragen gab es eine eigene Angabe, eine Hilfe oder eine abweichende Antwort. Probiere den Übungsschritt erneut.")
+        }
         if letzte.versuch.hilfe {
             let teil: Zielweg.Teil = letzte.id.teil == .anwenden ? .wiederholen : .anwenden
             return vorschlag(teil, "Auf dem letzten Blatt war eine Hilfe oder das Vorlesen geöffnet. Versuche einen anderen Fall. Die Tipps bleiben zunächst zu.")
@@ -359,7 +434,7 @@ public struct Zieljournal: Equatable, Sendable {
             return vorschlag(.anwenden, "Der Schritt passt. Finde heraus, ob du ihn in einer anderen Situation wiedererkennst.")
         }
         let nächster: Zielweg.Teil = letzte.id.teil == .anwenden ? .wiederholen : .anwenden
-        if !zuverlässig {
+        if termin == nil {
             return vorschlag(nächster, "Die Zeit ist unklar. Du kannst üben. Wir wissen nicht, wie lang die Pause war.")
         }
         return vorschlag(nächster, fällig
@@ -380,10 +455,15 @@ public extension Zieljournal {
     /// Schwierigkeit noch Punkte. Zuerst offene Versuche, dann fällige
     /// Begegnungen und konkrete Fragen, zu denen ein Tipp geöffnet wurde.
     func tagesziel(_ angebot: [Zielweg], jetzt: Int64,
-                   modul: [Lernreise.Antwort] = [], uhrUnsicher: Bool = false) -> Vorschlag? {
+                   modul: [Lernreise.Antwort] = [], uhrUnsicher: Bool = false,
+                   kanton: Reisekanton? = nil) -> Vorschlag? {
         let vorschläge = angebot.map { weg in
             let wahl = empfehlung(weg.id, jetzt: jetzt, uhrUnsicher: uhrUnsicher)
             return Vorschlag(weg: weg, wahl: wahl, hinweis: wahl.grund)
+        }
+        if let kanton, let treffer = vorschläge.first(where: { fortsetzen($0.id, kanton: kanton) != nil }) {
+            return Vorschlag(weg: treffer.weg, wahl: treffer.wahl,
+                             hinweis: "Zu diesem Ziel hast du noch eine Zusatzfrage offen.")
         }
         if let offen = vorschläge.first(where: { !spur($0.id).offen.isEmpty }) { return offen }
         if let fällig = vorschläge.filter({ $0.wahl.fällig }).min(by: { ($0.wahl.ab ?? 0) < ($1.wahl.ab ?? 0) }) {
@@ -434,6 +514,7 @@ public extension Zieljournal {
         } else {
             teile.append("Kein zeitlicher Vergleich.")
         }
+        if let zusatz = proben[b.id] { teile += ["", zusatz.bericht] }
         return teile.joined(separator: "\n")
     }
 }

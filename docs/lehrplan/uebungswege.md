@@ -2,6 +2,8 @@
 
 Entwicklungsstand 27. Dezember 2026. Im Reiseheft unter **Lernreise → Meine Übungswege**. Ein Kind kann ein Tagesziel übernehmen oder über Fach und Suche einen anderen Abschnitt wählen. Es darf den Einstieg überspringen, einen anderen Teil wählen und pausieren. Geöffnete Aufgaben sind pro Ziel und Teil getrennt. Derselbe Versuch bleibt auch nach dem Schliessen der App erkennbar.
 
+Zu jeder der 147 Zielkennungen gibt es zusätzlich [drei freiwillige Fragen](zusatzfragen.md). Sie betreffen den Auftrag, einen einzelnen Schritt und eine andere Situation. Das sind 441 weitere Aufgaben neben den 588 unten beschriebenen Fragen. Die ursprüngliche Antwort bleibt erhalten.
+
 ## Beispiel für die 1. Klasse
 
 Beim Verdoppeln geht es zuerst um zwei rote Steine und gleich viele blaue Steine. Die erste Frage lautet, wie viele Steine blau sind. Die Übung fragt nach den Fenstern von zwei Häusern mit je drei Fenstern. Die nächste Situation wechselt das Bild. Eine Spielfigur springt zweimal vier Felder vorwärts. Die vierte Frage handelt von hellen und dunklen Speichen eines Rads.
@@ -31,7 +33,7 @@ Das [Übungsblatt](../../produkt/App/Chnobel/Views/ZielwegeView.swift) bietet ei
 
 ## Abstände und Lernstand
 
-Die [Regel](../../produkt/Packages/Sources/TaskEngine/Zielweg.swift) nutzt 1, 3, 7, 14 und 28 Tage. Die Zeitspanne reicht vom Absenden der vorherigen Antwort bis zum Öffnen des nächsten Versuchs. Der kurze Einstieg ist eine Voraussetzung und verlängert die Frist nicht. Erst bei einer anderen Anwendungs- oder Wiederholungsaufgabe nach Ablauf der Frist und zwei passenden Antworten ohne auf diesem Blatt geöffnete Hilfen kann der Abstand wachsen. Der Wunsch, sich die Frage vorlesen zu lassen, wird vorsichtig als Unterstützung behandelt. Ein falscher Wert oder eine geöffnete Hilfe setzt den Abstand auf einen Tag zurück. Eine wiederholt gestellte Aufgabe bleibt als bekannt erkennbar. Eine offene Hilfe bleibt im selben Versuch sichtbar.
+Die [Regel](../../produkt/Packages/Sources/TaskEngine/Zielweg.swift) nutzt 1, 3, 7, 14 und 28 Tage. Die Zeitspanne reicht vom Absenden der vorherigen Antwort bis zum Öffnen des nächsten Versuchs. Der kurze Einstieg ist eine Voraussetzung und verlängert die Frist nicht. Erst bei einer anderen Anwendungs- oder Wiederholungsaufgabe nach Ablauf der Frist und zwei passenden Antworten ohne auf diesem Blatt geöffnete Hilfen kann der Abstand wachsen. Der Wunsch, sich die Frage vorlesen zu lassen, wird vorsichtig als Unterstützung behandelt. Bei der Übung, Anwendung oder Wiederholung setzt ein falscher Wert oder eine geöffnete Hilfe den Abstand auf einen Tag zurück. Der Einstieg hat keinen eigenen Termin und verändert den Abstand nicht. Die eigene Angabe, eine Hilfe oder eine Abweichung bei den Zusatzfragen zur letzten terminbestimmenden Aufgabe verkürzen die Frist ebenfalls. Die Rückkehr von der Wahl zur Tastatur gilt als Unterstützung. Eine wiederholt gestellte Aufgabe bleibt als bekannt erkennbar. Eine offene Hilfe bleibt im selben Versuch sichtbar.
 
 Die Zeit stammt von der Geräteuhr. Die App kann eine manuell vorgestellte Uhr nicht von einer echten Pause unterscheiden. Weder eine Frist noch eine richtige Wahl ist ein Beleg für dauerhaftes Behalten. Das geschützte Reisebuch zeigt die letzten 20 Einträge und der bewusst angeforderte Bericht alle bestätigten Beobachtungen. Details zur [lokalen Speicherung und Löschung](../datenschutz/lernreise.md).
 

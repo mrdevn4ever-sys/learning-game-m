@@ -129,3 +129,7 @@ Das [Quellenverzeichnis](../produkt/inhalte/lernreise/zusatz-quellen-v1.json) ne
 ## Lernstationen zu früheren Lernangeboten
 
 Die [199 Stationen](lehrplan/parallelstationen.md) enthalten eigene Erklärungen, Kontrollfragen, Aufgaben, deutsche und fremdsprachige Texte, 52 Gestaltungsideen, 45 Planungskarten und 13 selbst gesetzte Tonmuster. Die sieben eingebetteten Gruppen werden zusammen mit dem [Quellenverzeichnis](../produkt/inhalte/lernreise/parallel-quellen-v1.json) geprüft. Der lokale Suchindex nutzt Titel und Wissenstexte aus den vorhandenen Aufgaben. Er bindet keine fremde Suchmaschine ein. Die unabhängige fachliche Prüfung und Rechteprüfung stehen aus.
+
+## Zusatzfragen zu den Übungswegen
+
+Die [441 Zusatzfragen](lehrplan/zusatzfragen.md) mit jeweils zwei Optionen, einem Tipp und einer Erklärung sind eigenständig formulierte Situationen zu den 147 vorhandenen Zielen. Sie verwenden die vorhandene Systemstimme und die vorhandene Skizzenfunktion. Es sind keine fremden Buchtexte, Abbildungen oder Tonaufnahmen eingebettet. Die drei Fragebanken in der App sind von den separat gewählten Antworten in den Prüfwerkzeugen getrennt. Die Rechteprüfung bleibt offen.
