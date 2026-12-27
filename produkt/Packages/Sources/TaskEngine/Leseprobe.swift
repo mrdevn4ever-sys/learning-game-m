@@ -38,7 +38,7 @@ public struct Leseprobe: Sendable, Equatable {
         /// Wiederholbarer Auftrag. Der Lesetext hat eine eigene, bewusste Vorleseaktion.
         public var auftrag: String {
             if anlaut {
-                return "Sag die Wörter leise mit. \(text). \(frage) \(wörter.joined(separator: ". "))."
+                return "Sag das Wort leise mit. \(text). \(frage)"
             }
             return "Lies den Text. \(frage) Wähle einen Namen."
         }
@@ -72,13 +72,45 @@ public struct Leseprobe: Sendable, Equatable {
     }
 
     public enum Hilfe: Hashable, Sendable {
-        case tipp, vorlesenAngefordert, rückmeldung
+        case tipp, vorlesenAngefordert, rückmeldung, auftragAngefordert, auswahlAngefordert
+    }
+
+    public enum Ton: String, CaseIterable, Codable, Sendable {
+        case auftrag, lesetext, auswahl
+
+        public var titel: String {
+            switch self {
+            case .auftrag: "Auftrag"
+            case .lesetext: "Lesetext"
+            case .auswahl: "Antwortmöglichkeiten"
+            }
+        }
+        fileprivate var merkmal: Hilfe {
+            switch self {
+            case .auftrag: .auftragAngefordert
+            case .lesetext: .vorlesenAngefordert
+            case .auswahl: .auswahlAngefordert
+            }
+        }
     }
 
     public struct Abgabe: Sendable, Equatable {
         public let aufgabe: Aufgabe
         public let wort: String
         public let hilfen: Set<Hilfe>
+        public let gestarteteTöne: Set<Ton>
+
+        /// Nur die Bestätigung des Players. Zuhören, selbstständiges Lesen
+        /// und die Nutzung anderer Bedienungshilfen sind nicht beobachtbar.
+        public var zugang: String {
+            let teile = Ton.allCases.compactMap { ton -> String? in
+                guard hilfen.contains(ton.merkmal) else { return nil }
+                return ton.titel + (gestarteteTöne.contains(ton)
+                    ? " – Ton gestartet" : " – angefordert, Start offen")
+            }
+            let art = teile.isEmpty ? "Kein getrennter Vorlesewunsch vermerkt." : teile.joined(separator: ". ") + "."
+            return art + " Die Wortwahl zeigt nicht, was du selbst gelesen oder gehört hast."
+        }
 
         public var passt: Truth {
             ClaimRule(
@@ -106,6 +138,7 @@ public struct Leseprobe: Sendable, Equatable {
     // wird als Beleg übernommen. Jede Antwort entsteht beim Abspielen neu.
     fileprivate enum Aktion: Codable, Equatable, Sendable {
         case wahl(String), tipp, vorlesen, prüfen, erneut, weiter
+        case auftragHören, auswahlHören, tonstart(Ton)
     }
 
     fileprivate struct Schritt: Codable, Equatable, Sendable {
@@ -117,6 +150,7 @@ public struct Leseprobe: Sendable, Equatable {
     public private(set) var aufgabe: Aufgabe? = .maus
     public private(set) var auswahl: String?
     public private(set) var hilfen: Set<Hilfe> = []
+    public private(set) var gestarteteTöne: Set<Ton> = []
     public private(set) var abgaben: [Abgabe] = []
     public private(set) var abgabe: Abgabe?
 
@@ -137,17 +171,41 @@ public struct Leseprobe: Sendable, Equatable {
     }
 
     public mutating func lesetextAnfordern() -> String? {
-        guard let aufgabe, !aufgabe.anlaut, abgabe == nil else { return nil }
-        if hilfen.insert(.vorlesenAngefordert).inserted {
-            schritte.append(.init(karte: aufgabe, aktion: .vorlesen))
+        anfordern(.lesetext)
+    }
+
+    public mutating func anfordern(_ ton: Ton) -> String? {
+        guard let aufgabe, abgabe == nil else { return nil }
+        let text: String
+        let aktion: Aktion
+        switch ton {
+        case .auftrag:
+            text = aufgabe.auftrag
+            aktion = .auftragHören
+        case .lesetext:
+            guard !aufgabe.anlaut else { return nil }
+            text = aufgabe.text
+            aktion = .vorlesen
+        case .auswahl:
+            text = aufgabe.wörter.joined(separator: ". ") + "."
+            aktion = .auswahlHören
         }
-        return aufgabe.text
+        if hilfen.insert(ton.merkmal).inserted {
+            schritte.append(.init(karte: aufgabe, aktion: aktion))
+        }
+        return text
+    }
+
+    public mutating func wiedergabestart(_ ton: Ton, karte: Aufgabe) {
+        guard aufgabe == karte, abgabe == nil, hilfen.contains(ton.merkmal),
+              gestarteteTöne.insert(ton).inserted else { return }
+        schritte.append(.init(karte: karte, aktion: .tonstart(ton)))
     }
 
     public mutating func prüfe() {
         guard let aufgabe, let auswahl, darfPrüfen else { return }
         schritte.append(.init(karte: aufgabe, aktion: .prüfen))
-        let antwort = Abgabe(aufgabe: aufgabe, wort: auswahl, hilfen: hilfen)
+        let antwort = Abgabe(aufgabe: aufgabe, wort: auswahl, hilfen: hilfen, gestarteteTöne: gestarteteTöne)
         abgaben.append(antwort)
         abgabe = antwort
     }
@@ -166,6 +224,7 @@ public struct Leseprobe: Sendable, Equatable {
         schritte.append(.init(karte: aufgabe, aktion: .weiter))
         self.aufgabe = Aufgabe.allCases.dropFirst(index + 1).first
         hilfen.removeAll()
+        gestarteteTöne.removeAll()
         auswahl = nil
         abgabe = nil
     }
@@ -232,6 +291,9 @@ public struct Lesespeicher {
             case .wahl(let wort): heft.wähle(wort)
             case .tipp: heft.zeigeTipp()
             case .vorlesen: _ = heft.lesetextAnfordern()
+            case .auftragHören: _ = heft.anfordern(.auftrag)
+            case .auswahlHören: _ = heft.anfordern(.auswahl)
+            case .tonstart(let ton): heft.wiedergabestart(ton, karte: schritt.karte)
             case .prüfen: heft.prüfe()
             case .erneut: heft.erneut()
             case .weiter: heft.weiter()

@@ -189,3 +189,94 @@ extension LeseprobeTests {
         #expect(try store.laden() == Leseprobe())
     }
 }
+
+extension LeseprobeTests {
+    @Test func dreiTonspurenOhneVerratVonWortwahlOderLesetext() throws {
+        var heft = Leseprobe()
+        for karte in Leseprobe.Aufgabe.allCases {
+            #expect(heft.aufgabe == karte)
+            let anweisung = heft.anfordern(.auftrag)
+            let auftrag = try #require(anweisung)
+            #expect(auftrag.contains(karte.frage))
+            #expect(karte.wörter.allSatisfy { !auftrag.contains($0) })
+            #expect(heft.hilfen == [.auftragAngefordert])
+            let vorschläge = heft.anfordern(.auswahl)
+            let wahl = try #require(vorschläge)
+            #expect(wahl == karte.wörter.joined(separator: ". ") + ".")
+            #expect(!wahl.contains(karte.frage))
+            #expect(heft.auswahl == nil && heft.passt == .unknown)
+            if karte.anlaut {
+                #expect(heft.anfordern(.lesetext) == nil)
+                #expect(auftrag.contains(karte.text))
+            } else {
+                #expect(!auftrag.contains(karte.text))
+                #expect(!wahl.contains(karte.text))
+                #expect(!heft.hilfen.contains(.vorlesenAngefordert))
+                #expect(heft.anfordern(.lesetext) == karte.text)
+            }
+            heft.weiter()
+            #expect(heft.hilfen.isEmpty && heft.gestarteteTöne.isEmpty)
+        }
+    }
+
+    @Test func veralteterFehlenderOderDoppelterStartBleibtOhneWirkung() throws {
+        var heft = Leseprobe()
+        heft.wiedergabestart(.auftrag, karte: .maus)
+        #expect(heft == Leseprobe())
+        _ = heft.anfordern(.auswahl)
+        let bitte = heft
+        heft.wiedergabestart(.auftrag, karte: .maus)
+        heft.wiedergabestart(.auswahl, karte: .schiff)
+        #expect(heft == bitte)
+        heft.wiedergabestart(.auswahl, karte: .maus)
+        let gestartet = heft
+        _ = heft.anfordern(.auswahl)
+        heft.wiedergabestart(.auswahl, karte: .maus)
+        #expect(heft == gestartet)
+        _ = heft.anfordern(.auftrag)
+        heft.wähle("Haus")
+        heft.prüfe()
+        let antwort = try #require(heft.abgabe)
+        #expect(antwort.gestarteteTöne == [.auswahl])
+        #expect(antwort.zugang.contains("Antwortmöglichkeiten – Ton gestartet"))
+        #expect(antwort.zugang.contains("Auftrag – angefordert, Start offen"))
+        #expect(!antwort.zugang.contains("Lesetext"))
+        let abgegeben = heft
+        heft.wiedergabestart(.auftrag, karte: .maus)
+        #expect(heft.anfordern(.auswahl) == nil)
+        #expect(heft == abgegeben)
+        heft.erneut()
+        #expect(heft.gestarteteTöne == [.auswahl])
+        heft.weiter()
+        _ = heft.anfordern(.auswahl)
+        heft.wiedergabestart(.auswahl, karte: .maus)
+        #expect(heft.gestarteteTöne.isEmpty)
+    }
+
+    @MainActor @Test func lesewunschUndPlayerstartGetrenntNachNeuladen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let store = try speicher(basis)
+        var heft = Leseprobe()
+        heft.weiter()
+        heft.weiter()
+        _ = heft.anfordern(.auftrag)
+        _ = heft.anfordern(.lesetext)
+        _ = heft.anfordern(.auswahl)
+        try store.speichern(heft, nach: Leseprobe())
+        let vorher = try store.laden()
+        #expect(vorher == heft && vorher.gestarteteTöne.isEmpty)
+        heft.wiedergabestart(.lesetext, karte: .reise)
+        heft.wiedergabestart(.auswahl, karte: .reise)
+        heft.wähle("Vera")
+        heft.prüfe()
+        try store.speichern(heft, nach: vorher)
+        let neu = try store.laden()
+        #expect(heft == neu)
+        #expect(neu.abgabe?.gestarteteTöne == [.auswahl, .lesetext])
+        #expect(neu.abgabe?.zugang.contains("Lesetext – Ton gestartet") == true)
+        #expect(neu.abgabe?.zugang.contains("Auftrag – angefordert, Start offen") == true)
+        #expect(neu.abgabe?.passt == .yes)
+        #expect(try speicher(basis, "igel").laden() == Leseprobe())
+    }
+}

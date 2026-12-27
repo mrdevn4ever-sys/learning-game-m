@@ -144,19 +144,10 @@ private struct Leserunde: View {
             let ohneStimme = stimmenGeprüft && stimmenID == nil
             ZStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: 14) {
-                    Button {
-                        sprich(karte.auftrag)
-                    } label: {
-                        Label(karte.anlaut ? "Wörter hören" : "Frage hören", systemImage: "speaker.wave.2")
-                            .frame(minHeight: 44)
-                    }
-                    if !karte.anlaut && heft.abgabe == nil {
-                        Button {
-                            if ändern({ _ = $0.lesetextAnfordern() }) { sprich(karte.text) }
-                        } label: {
-                            Label("Text vorlesen lassen", systemImage: "text.bubble")
-                                .frame(minHeight: 44)
-                        }
+                    if heft.abgabe == nil {
+                        tonwahl(.auftrag, karte: karte)
+                        if !karte.anlaut { tonwahl(.lesetext, karte: karte) }
+                        tonwahl(.auswahl, karte: karte)
                     }
                 }
                 .disabled(stimmenID == nil)
@@ -214,6 +205,8 @@ private struct Leserunde: View {
                 .accessibilityIdentifier("leseprobe-antwort")
                 .id(Fokus.antwort)
                 .accessibilityFocused($fokus, equals: .antwort)
+            Text(antwort.zugang).font(.callout).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("leseprobe-zugang")
             if stimmenID != nil {
                 Button { sprich(antwort.rückmeldung) } label: {
                     Label("Antwort hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
@@ -373,12 +366,31 @@ private struct Leserunde: View {
         }
     }
 
-    private func sprich(_ text: String, istTipp: Bool = false) {
+    private func tonwahl(_ ton: Leseprobe.Ton, karte: Leseprobe.Aufgabe) -> some View {
+        Button {
+            guard phase == .active, karte == heft.aufgabe, heft.abgabe == nil, stimmenID != nil else { return }
+            var text: String?
+            guard ändern({ text = $0.anfordern(ton) }), let text else { return }
+            sprich(text, quelle: ton)
+        } label: {
+            Label(ton.titel + " hören", systemImage: "speaker.wave.2")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("leseprobe-ton-" + ton.rawValue)
+        .accessibilityValue(heft.gestarteteTöne.contains(ton) ? "Ton gestartet" : "")
+    }
+
+    private func sprich(_ text: String, istTipp: Bool = false, quelle: Leseprobe.Ton? = nil) {
         guard phase == .active, let stimmenID else { return }
         wiedergabeFehlt = false
         if !istTipp { tippStarts = 0 }
         tippWartet = istTipp
+        let karte = heft.aufgabe
         vortrag.sprich(text, stimmenID: stimmenID, gestartet: {
+            if let quelle, let karte, phase == .active, karte == heft.aufgabe, heft.abgabe == nil,
+               !heft.gestarteteTöne.contains(quelle) {
+                ändern { $0.wiedergabestart(quelle, karte: karte) }
+            }
             guard istTipp else { return }
             tippWartet = false
             tippStarts += 1

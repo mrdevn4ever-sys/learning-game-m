@@ -123,6 +123,34 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["leseprobe-antwort"].exists)
     }
 
+    @MainActor func testReadingChoicesDoNotRequestTheProtectedText() {
+        let app = start()
+        tap("station-lesen", in: app)
+        tap("leseprobe-weiter", in: app)
+        tap("leseprobe-weiter", in: app)
+        let karte = app.staticTexts["leseprobe-text"]
+        XCTAssertTrue(karte.waitForExistence(timeout: 8))
+        XCTAssertTrue(karte.label.contains("im Boot"))
+        let wahl = app.buttons["leseprobe-ton-auswahl"]
+        let verfügbar = wahl.waitForExistence(timeout: 10)
+            && wahl.wait(for: \.isEnabled, toEqual: true, timeout: 15)
+        if verfügbar {
+            XCTAssertTrue(app.buttons["leseprobe-ton-auftrag"].exists)
+            XCTAssertTrue(app.buttons["leseprobe-ton-lesetext"].exists)
+            tap("leseprobe-ton-auswahl", in: app)
+            XCTAssertFalse(app.buttons["leseprobe-pruefen"].isEnabled)
+        } else {
+            XCTAssertTrue(app.staticTexts["leseprobe-ohne-stimme"].waitForExistence(timeout: 8))
+        }
+        tap("leseprobe-wahl-2", in: app)
+        tap("leseprobe-pruefen", in: app)
+        let bericht = app.staticTexts["leseprobe-zugang"]
+        XCTAssertTrue(bericht.waitForExistence(timeout: 8))
+        XCTAssertTrue(bericht.label.contains(verfügbar ? "Antwortmöglichkeiten" : "Kein getrennter Vorlesewunsch"))
+        XCTAssertFalse(bericht.label.contains("Lesetext –"))
+        XCTAssertTrue(bericht.label.contains("selbst gelesen oder gehört"))
+    }
+
     @MainActor func testReadingBookmarkRestoresOwnPage() {
         let app = start()
         tap("station-lesen", in: app)
