@@ -127,6 +127,33 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(probe.waitForNonExistence(timeout: 6))
     }
 
+    @MainActor func testRightAmountAloneDoesNotSettleChangeDirection() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-messen", app)
+        tippe("mess-art", app)
+        let wechsel = app.buttons["Rückgeld oder Fehlbetrag"]
+        XCTAssertTrue(wechsel.waitForExistence(timeout: 8))
+        wechsel.tap()
+        tippe("mess-beispiel", app)
+        tippe("mess-start", app)
+        tippe("mess-direkt", app)
+        eingeben("mess-antwort", "6.25", app)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("Wähle einen Satz"))
+        XCTAssertFalse(element("mess-weiter", app).exists)
+        tippe("mess-satz-fehlt", app)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("Etwas fehlt nur dann"))
+        XCTAssertFalse(element("mess-weiter", app).exists)
+        tippe("mess-satz-zurück", app)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("Ich bekomme Geld zurück."))
+        tippe("mess-weiter", app)
+        tippe("mess-direkt", app)
+        XCTAssertFalse(element("mess-status", app).exists)
+    }
+
     @MainActor func testTimeAcrossMidnightAndIndependentFollowup() {
         let app = start()
         tippe("lernreise-hausaufgaben", app)

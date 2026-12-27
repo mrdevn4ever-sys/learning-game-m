@@ -23,6 +23,46 @@ struct MesshilfeTests {
         }
     }
 
+    @Test func richtungAnDerKasseNichtAusDemAbstandErraten() throws {
+        let daten: [(String, String, String, Messhilfe.Deutung.Wahl)] = [
+            ("3.75","10","6.25",.zurück), ("10","3.75","6.25",.fehlt), ("0","0","0",.genau),
+            ("2.5","2.50","0",.genau), ("0.01","0","0.01",.fehlt), ("0","0.01","0.01",.zurück)
+        ]
+        for (preis, bezahlt, differenz, wahl) in daten {
+            let fall = try aufgabe(.wechsel, preis, bezahlt)
+            let frage = try #require(fall.deutung)
+            #expect(frage.auswahl == [.zurück, .fehlt, .genau])
+            #expect(!fall.abschliessen(differenz, mit: nil).passend)
+            #expect(fall.abschliessen("", mit: wahl) == .leer)
+            for versuch in Messhilfe.Deutung.Wahl.allCases {
+                #expect(fall.abschliessen(differenz, mit: versuch).passend == (versuch == wahl))
+                #expect(!fall.abschliessen("3.42", mit: versuch).passend)
+            }
+        }
+        let summe = try aufgabe(.zusammen, "3.75", "10")
+        #expect(summe.deutung == nil && summe.abschliessen("13.75", mit: nil).passend)
+    }
+
+    @Test func ankunftSamtTagAuchBeimDirekteinstieg() throws {
+        let aufträge: [(String, String, String, Messhilfe.Deutung.Wahl)] = [
+            ("00:00","0","00:00",.heute), ("00:00","1440","00:00",.morgen),
+            ("23:55","4","23:59",.heute), ("23:55","5","00:00",.morgen),
+            ("23:55","6","00:01",.morgen), ("08:00","0","08:00",.heute),
+            ("08:00","24 h","08:00",.morgen)
+        ]
+        for (start, minuten, ende, tag) in aufträge {
+            let fall = try aufgabe(.ankunft, start, minuten)
+            #expect(fall.deutung?.auswahl == [.heute, .morgen])
+            #expect(!fall.abschliessen(ende, mit: nil).passend)
+            for versuch in Messhilfe.Deutung.Wahl.allCases {
+                #expect(fall.abschliessen(ende, mit: versuch).passend == (versuch == tag))
+                #expect(!fall.abschliessen("12:30", mit: versuch).passend)
+            }
+        }
+        let dauer = try aufgabe(.dauer, "23:55", "00:00", morgen: true)
+        #expect(dauer.deutung == nil && dauer.abschliessen("5", mit: nil).passend)
+    }
+
     @Test func zeitUndDatumSindGetrennt() throws {
         #expect(throws: Messhilfe.Fehler.tag) { try aufgabe(.dauer, "9.15", "9.30") }
         #expect(throws: Messhilfe.Fehler.reihenfolge) { try aufgabe(.dauer, "22:00", "00:01", morgen: false) }

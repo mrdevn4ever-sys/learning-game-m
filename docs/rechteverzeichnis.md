@@ -69,3 +69,5 @@ Eigene Lernaufträge, Modelle und Versuchsbeispiele für die [24 Reihen](lehrpla
 ## Hausaufgaben und eigene Lösungswege
 
 Die [14 Auftragswörter](lehrplan/hausaufgaben.md), ihre 28 Beispiele, die Fragen und Gegenbeispiele der Argumenthilfe, Zeitangaben, Grössen, Preise sowie die Zahlen- und Stellenwertdarstellungen sind für Chnobel erstellt, Fassung 1. Die App zeichnet mit Systemformen und verwendet die bereits erfassten Systemstimmen und Symbole. Die persönlichen Fassungen und Skizzen gehören nicht zum ausgelieferten Material. Die App nimmt keine Inhalte aus Lehrmitteln auf. Eine unabhängige Rechteprüfung ist offen.
+
+Die vier [offenen Gegenprüfungen](lehrplan/hausaufgaben.md) der Fassung 2 enthalten eigene Rechenfälle, Fehlerbeispiele, Begründungen und Prüfnotizen. Sie liegen nur bei den Entwicklungswerkzeugen. Vier Auftragsbeispiele der App wurden nach der ersten Prüfung sprachlich oder sachlich präzisiert. Die Rückfragen zu Ankunft und Geld sind eigens geschriebene Texte.

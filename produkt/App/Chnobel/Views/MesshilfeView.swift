@@ -11,6 +11,7 @@ struct MesshilfeView: View {
     @State private var problem: String?
     @State private var antwort = ""
     @State private var status: Messhilfe.Abgleich?
+    @State private var bedeutung: Messhilfe.Deutung.Wahl?
     @State private var stufe = 0
     @State private var bild = false
     @State private var folge = false
@@ -201,6 +202,9 @@ struct MesshilfeView: View {
         feld("Dein Wert · \(s.einheit)", s.einheit, "antwort", $antwort)
             .onChange(of: antwort) { status = nil; ton.stoppe() }
             .onSubmit { prüfen(s) }
+        if ende, let deutung = a.deutung {
+            wahlfeld(deutung)
+        }
         if s.einheit == "Tageswechsel" {
             Text("Gib 0 für denselben Tag oder 1 für den nächsten Tag ein.")
         }
@@ -237,7 +241,8 @@ struct MesshilfeView: View {
             if bild { zeige("darstellung") }
         }
         if bild { darstellung(a) }
-        let sprechteile: [String?] = [a.frage, s.frage, s.einheit, status?.text,
+        let entscheidung = ende ? a.deutung.map { [$0.frage] + $0.auswahl.map(\.text) } : nil
+        let sprechteile: [String?] = [a.frage, s.frage, s.einheit, entscheidung?.joined(separator: " "), status?.text,
                                       stufe >= 1 ? s.tipp : nil, stufe >= 2 ? s.ansatz : nil, enthüllt ? s.lösung : nil,
                                       bild ? ([a.regel] + a.bild).joined(separator: ". ") : nil]
         vorlesen(sprechteile.compactMap { $0 }.joined(separator: " "))
@@ -245,6 +250,21 @@ struct MesshilfeView: View {
             taste("Einen Schritt zurück", "zurueck", "arrow.backward") { wählen(i - 1) }
         }
         taste("Meinen Weg wählen", "weg", "arrow.triangle.branch") { wählen(nil) }
+    }
+
+    private func wahlfeld(_ deutung: Messhilfe.Deutung) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(deutung.frage).font(.headline)
+            ForEach(deutung.auswahl, id: \.self) { wahl in
+                let gewählt = bedeutung == wahl
+                taste(wahl.text, "satz-" + wahl.rawValue, gewählt ? "checkmark.circle.fill" : "circle") {
+                    schreibt = nil
+                    ton.stoppe()
+                    if bedeutung != wahl { status = nil; bedeutung = wahl }
+                }
+                .accessibilityAddTraits(gewählt ? .isSelected : [])
+            }
+        }
     }
 
     private func darstellung(_ a: Messhilfe) -> some View {
@@ -359,6 +379,7 @@ struct MesshilfeView: View {
 
     private func wählen(_ index: Int?) {
         nummer = index
+        bedeutung = nil
         antwort = ""
         status = nil
         stufe = 0
@@ -367,7 +388,11 @@ struct MesshilfeView: View {
     }
 
     private func prüfen(_ s: Messhilfe.Schritt) {
-        status = s.prüfen(antwort)
+        if let a = aufgabe, nummer == a.schritte.count - 1 {
+            status = a.abschliessen(antwort, mit: bedeutung)
+        } else {
+            status = s.prüfen(antwort)
+        }
         zeige("status")
     }
 

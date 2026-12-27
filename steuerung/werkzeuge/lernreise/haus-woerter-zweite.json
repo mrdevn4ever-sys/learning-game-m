@@ -1,0 +1,170 @@
+[
+  {
+    "frage": "Nenne zwei Dinge aus Papier.",
+    "soll": "Heft und Zeitung.",
+    "grund": "Heft und Zeitung sind zwei Gegenstände aus Papier.",
+    "einwand": ""
+  },
+  {
+    "frage": "Nenne zwei gerade Zahlen.",
+    "soll": "Vier und acht.",
+    "grund": "Vier und acht lassen sich beide ohne Rest durch zwei teilen.",
+    "einwand": ""
+  },
+  {
+    "frage": "Beschreibe eine Fahne mit einem gelben Kreis in der Mitte auf blauem Grund.",
+    "soll": "In der Mitte des blauen Tuchs ist ein gelber Kreis.",
+    "grund": "Die Antwort nennt die blaue Grundfarbe und die Lage des gelben Kreises.",
+    "einwand": ""
+  },
+  {
+    "frage": "Beschreibe eine Tonfolge mit drei gleich lauten, immer höheren Tönen.",
+    "soll": "Drei Töne werden höher. Die Lautstärke bleibt gleich.",
+    "grund": "Die Beschreibung erfasst die drei steigenden Tonhöhen und die gleichbleibende Lautstärke.",
+    "einwand": ""
+  },
+  {
+    "frage": "Erkläre, warum der Turm mit einem zusätzlichen Stein höher wird.",
+    "soll": "Der neue Stein liegt oben. Seine Höhe kommt dazu.",
+    "grund": "Der oben aufgesetzte Stein vergrössert die Höhe des Turms um seine eigene Höhe.",
+    "einwand": ""
+  },
+  {
+    "frage": "Erkläre, warum ein Würfel im Licht eine Schattenseite hat.",
+    "soll": "Das Licht kommt von einer Seite. Der Würfel hält es von der Rückseite ab.",
+    "grund": "Bei einseitigem Lichteinfall versperrt der Würfel dem Licht den Weg zur Rückseite.",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Gefäss fasst einen Liter, das andere drei Liter. Welches wählst du für zwei Liter Wasser? Begründe.",
+    "soll": "Das mit drei Litern, weil zwei Liter darin Platz haben.",
+    "grund": "Die Antwort begründet die Wahl mit dem Fassungsvermögen. Nur das grössere Gefäss fasst die ganze Wassermenge.",
+    "einwand": ""
+  },
+  {
+    "frage": "Begründe, warum eine Gruppe von neun Kindern nicht nur Zweiergruppen bilden kann.",
+    "soll": "Nach vier Paaren bleibt ein Kind übrig.",
+    "grund": "Vier Paare umfassen acht Kinder. Dem neunten Kind fehlt ein Partner.",
+    "einwand": ""
+  },
+  {
+    "frage": "Vergleiche die Länge eines roten und eines blauen Bandes. Beide sind 8 cm lang.",
+    "soll": "Beide Bänder sind gleich lang.",
+    "grund": "Die Bänder haben mit je acht Zentimetern dieselbe Länge.",
+    "einwand": ""
+  },
+  {
+    "frage": "Vergleiche die Dauer von 60 Minuten und einer Stunde.",
+    "soll": "Beide dauern gleich lang.",
+    "grund": "Eine Stunde entspricht genau 60 Minuten.",
+    "einwand": ""
+  },
+  {
+    "frage": "Ordne 7, 2 und 5 von klein nach gross.",
+    "soll": "2, 5, 7",
+    "grund": "In dieser Reihenfolge ist jede Zahl grösser als die vorherige.",
+    "einwand": ""
+  },
+  {
+    "frage": "Ordne Mittag, Morgen, Abend vom frühesten zum spätesten Zeitpunkt eines Tages.",
+    "soll": "Morgen, Mittag, Abend",
+    "grund": "Der Morgen liegt vor dem Mittag und dieser vor dem Abend.",
+    "einwand": ""
+  },
+  {
+    "frage": "Skizziere die Lage der Bank links neben dem Baum. Was braucht dein Bild?",
+    "soll": "Ein Zeichen für die Bank links und eines für den Baum rechts.",
+    "grund": "Die beiden Zeichen zeigen, dass die Bank links vom Baum steht.",
+    "einwand": ""
+  },
+  {
+    "frage": "Zeichne zwei Gruppen mit je drei Punkten. Welcher Plan passt?",
+    "soll": "Zwei Kreise, in jedem drei Punkte.",
+    "grund": "Die Kreise trennen die sechs Punkte sichtbar in zwei Dreiergruppen.",
+    "einwand": ""
+  },
+  {
+    "frage": "Berechne den Preis von drei Heften zu je 2 Franken.",
+    "soll": "3 × 2 Franken = 6 Franken.",
+    "grund": "Dreimal der Einzelpreis von zwei Franken ergibt sechs Franken.",
+    "einwand": ""
+  },
+  {
+    "frage": "Berechne die Hälfte von 18 Metern.",
+    "soll": "9 Meter.",
+    "grund": "18 Meter geteilt durch zwei ergibt genau neun Meter.",
+    "einwand": ""
+  },
+  {
+    "frage": "Schätze, ob 19 + 22 näher bei 40 oder bei 80 liegt.",
+    "soll": "Beide Zahlen sind nahe bei 20. Zusammen etwa 40.",
+    "grund": "Beide Summanden lassen sich auf 20 runden. Das ergibt zusammen etwa 40.",
+    "einwand": ""
+  },
+  {
+    "frage": "Schätze den Preis von fünf Brötchen zu je 95 Rappen.",
+    "soll": "Knapp fünf Franken, weil jedes fast einen Franken kostet.",
+    "grund": "Fünf Preise von jeweils etwas weniger als einem Franken ergeben zusammen knapp fünf Franken.",
+    "einwand": ""
+  },
+  {
+    "frage": "Prüfe die Aussage «Alle geraden Zahlen enden auf 2».",
+    "soll": "Vier ist gerade und endet auf 4. Das widerlegt die Aussage.",
+    "grund": "Die Vier ist ein Gegenbeispiel und widerlegt damit die Aussage über alle geraden Zahlen.",
+    "einwand": ""
+  },
+  {
+    "frage": "Prüfe, ob 24 : 6 = 4 stimmt.",
+    "soll": "4 × 6 = 24, die Probe passt.",
+    "grund": "Die Multiplikation von Quotient und Divisor ergibt wieder den Dividenden 24.",
+    "einwand": ""
+  },
+  {
+    "frage": "Markiere in «Der rote Ball rollt» das Wort für die Farbe.",
+    "soll": "rote",
+    "grund": "Das Wort «rote» gibt die Farbe des Balls an.",
+    "einwand": ""
+  },
+  {
+    "frage": "Unterstreiche in «Mila singt leise» das Wort für die Tätigkeit.",
+    "soll": "singt",
+    "grund": "«Singt» sagt, was Mila tut. «Leise» beschreibt, wie sie es tut.",
+    "einwand": ""
+  },
+  {
+    "frage": "Übersetze «The bag is red» ins Deutsche.",
+    "soll": "Die Tasche ist rot.",
+    "grund": "«Red» bedeutet «rot». Die Übersetzung gibt Gegenstand und Farbe richtig wieder.",
+    "einwand": ""
+  },
+  {
+    "frage": "Übersetze «Le vélo est bleu» ins Deutsche.",
+    "soll": "Das Velo ist blau.",
+    "grund": "«Vélo» bezeichnet das Fahrrad und «bleu» bedeutet «blau».",
+    "einwand": ""
+  },
+  {
+    "frage": "Untersuche, wie weit ein Spielauto nach der Rampe rollt. Wechsle nur den Boden nach der Rampe von Karton zu Stoff. Was hältst du gleich?",
+    "soll": "Dasselbe Auto und dieselbe Starthöhe.",
+    "grund": "Bei gleichem Auto und gleicher Starthöhe wechselt wie vorgegeben nur der Boden nach der Rampe.",
+    "einwand": ""
+  },
+  {
+    "frage": "Untersuche einen flachen Papierstreifen auf dem Tisch. Falte ihn in der Mitte zu einem Dach. Was misst du, um den senkrechten Abstand vom Tisch zum höchsten Punkt zu vergleichen?",
+    "soll": "Die Höhe vor und nach dem Falten bei gleicher Papierart.",
+    "grund": "Die Höhe über dem Tisch misst den gesuchten senkrechten Abstand in beiden Zuständen desselben Streifens.",
+    "einwand": ""
+  },
+  {
+    "frage": "«Der Bus kam zu spät. Deshalb verpasste das Team den Zug.» Fasse kurz zusammen.",
+    "soll": "Wegen der Busverspätung erreichte das Team den Zug nicht.",
+    "grund": "Die Zusammenfassung verbindet die Verspätung des Busses mit ihrer Folge, dem verpassten Zug.",
+    "einwand": ""
+  },
+  {
+    "frage": "«Es regnete. Das Fest fand in der Turnhalle statt. An der Tür hing ein grünes Schild.» Was ist der Kern?",
+    "soll": "Das Fest war bei Regen in der Halle.",
+    "grund": "Die Antwort nennt das Fest, den Veranstaltungsort und den Regen. Die Schildfarbe ist ein Nebendetail.",
+    "einwand": ""
+  }
+]

@@ -320,11 +320,67 @@ public struct Messhilfe: Sendable, Equatable {
     public let bild: [String]
     public let regel: String
 
+    /// Der reine Abstand zweier Preise sagt noch nicht, wer wem Geld gibt.
+    /// Dieselbe Uhrzeit kann heute oder morgen liegen. Erst beide Antworten
+    /// zusammen schliessen die jeweilige Sachaufgabe ab.
+    public struct Deutung: Sendable, Equatable {
+        public enum Wahl: String, CaseIterable, Sendable {
+            case zurück, fehlt, genau, heute, morgen
+
+            public var text: String {
+                switch self {
+                case .zurück: "Ich bekomme Geld zurück."
+                case .fehlt: "Ich muss noch etwas bezahlen."
+                case .genau: "Ich habe genau bezahlt."
+                case .heute: "Ich komme am selben Tag an."
+                case .morgen: "Ich komme am nächsten Tag an."
+                }
+            }
+        }
+
+        public let frage: String
+        public let auswahl: [Wahl]
+        fileprivate let richtig: Wahl
+        fileprivate let vergleich: String
+
+        public func prüfen(_ antwort: Wahl?) -> Abgleich {
+            guard let antwort, auswahl.contains(antwort) else {
+                return .prüfen("Die Zahl passt. " + frage + " Wähle einen Satz aus.")
+            }
+            if antwort == richtig {
+                return .passt("Zahl und Satz passen zusammen. " + vergleich + " " + antwort.text)
+            }
+            switch antwort {
+            case .heute, .morgen:
+                return .prüfen("Die Uhrzeit passt. Prüfe noch den Tag. Rechne aus, wie viele Minuten bis zur nächsten Mitternacht fehlen. Wenn die Fahrt genau so lange oder länger dauert, erreichst du den nächsten Tag.")
+            case .genau:
+                return .prüfen("Der Unterschied stimmt. Wäre genau bezahlt, müsste der Unterschied null sein. Vergleiche die beiden Beträge.")
+            case .zurück:
+                return .prüfen("Der Unterschied stimmt. Geld gibt es nur zurück, wenn du mehr gibst, als die Ware kostet. Vergleiche deinen Betrag mit dem Preis.")
+            case .fehlt:
+                return .prüfen("Der Unterschied stimmt. Etwas fehlt nur dann, wenn der Preis höher ist als dein Betrag. Lege für beides gleich viele Rappen zur Seite. Wo bleiben Rappen übrig?")
+            }
+        }
+    }
+
+    public let deutung: Deutung?
+
+    public func abschliessen(_ text: String, mit wahl: Deutung.Wahl?) -> Abgleich {
+        guard let letzter = schritte.last else { return .leer }
+        let zahl = letzter.prüfen(text)
+        guard zahl.passend, let deutung else { return zahl }
+        return deutung.prüfen(wahl)
+    }
+
     private init(preis a: Int, zweitwert b: Int, art: Art) {
         self.art = art
         let links = Self.geld(a), rechts = Self.geld(b)
         let plus = art == .zusammen
         let ziel = plus ? a + b : abs(a - b)
+        let verhältnis = a == b ? "gleich hoch wie" : (b > a ? "höher als" : "tiefer als")
+        deutung = plus ? nil : Deutung(frage: "Was bedeutet der Unterschied an der Kasse?",
+            auswahl: [.zurück, .fehlt, .genau], richtig: a == b ? .genau : (b > a ? .zurück : .fehlt),
+            vergleich: "Dein Betrag von \(rechts) ist \(verhältnis) der Preis von \(links).")
         frage = plus ? "Wie viel kosten \(links) und \(rechts) zusammen?" :
             "Der Preis ist \(links). Du gibst \(rechts). Wie viel bekommst du zurück oder wie viel fehlt?"
         regel = "Ein Franken besteht aus 100 Rappen. Der Punkt trennt die Franken von den Rappen."
@@ -358,6 +414,11 @@ public struct Messhilfe: Sendable, Equatable {
         let dauer = ende - start, wechsel = ende / 1_440
         let tag = wechsel == 1 ? "am nächsten Tag" : "am selben Tag"
         let reise = art == .ankunft
+        let abstand = 1_440 - start
+        let vergleich = dauer == abstand ? "genau so lange wie" : (dauer < abstand ? "kürzer als" : "länger als")
+        deutung = reise ? Deutung(frage: "An welchem Tag kommst du an?",
+            auswahl: [.heute, .morgen], richtig: wechsel == 1 ? .morgen : .heute,
+            vergleich: "Bis Mitternacht sind es \(abstand) Minuten. Die Fahrt dauert \(vergleich) die Zeit bis Mitternacht.") : nil
         frage = reise ? "Du startest um \(von) Uhr. Wann kommst du nach \(dauer) Minuten an?" :
             "Start um \(von) Uhr. Ende \(tag) um \(bis) Uhr. Wie viele Minuten vergehen?"
         regel = "Eine Stunde hat 60 Minuten. Hier rechnen wir mit 24 Stunden pro Tag ohne Zeitumstellung."
@@ -413,6 +474,7 @@ public struct Messhilfe: Sendable, Equatable {
 
     private init(wert: Int, von: Einheit, nach: Einheit) {
         art = von.familie
+        deutung = nil
         let kleiner = von.grösse > nach.grösse
         let gross = kleiner ? von : nach, klein = kleiner ? nach : von
         let faktor = gross.grösse / klein.grösse

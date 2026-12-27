@@ -1,0 +1,394 @@
+[
+  {
+    "aufgabe": "0 + 714’582",
+    "soll": 714582,
+    "rest": 0,
+    "falsch": 0,
+    "grund": "Die Null wurde wie ein Faktor behandelt. Beim Addieren bleibt die andere Zahl unverändert."
+  },
+  {
+    "aufgabe": "999’999 + 1",
+    "soll": 1000000,
+    "rest": 0,
+    "falsch": 999990,
+    "grund": "Bei den Einern ergeben 9 und 1 zusammen 10. Der Übertrag muss bis zur Millionenstelle weitergehen."
+  },
+  {
+    "aufgabe": "999’999 + 999’999",
+    "soll": 1999998,
+    "rest": 0,
+    "falsch": 999998,
+    "grund": "Der letzte Übertrag fehlt. Zwei Zahlen knapp unter einer Million ergeben zusammen fast zwei Millionen."
+  },
+  {
+    "aufgabe": "8 + 7",
+    "soll": 15,
+    "rest": 0,
+    "falsch": 14,
+    "grund": "Das Doppelte von 7 ist 14. Der erste Summand ist um 1 grösser als 7."
+  },
+  {
+    "aufgabe": "47 + 86",
+    "soll": 133,
+    "rest": 0,
+    "falsch": 123,
+    "grund": "Aus 7 und 6 werden 13 Einer. Der zusätzliche Zehner fehlt."
+  },
+  {
+    "aufgabe": "383 + 617",
+    "soll": 1000,
+    "rest": 0,
+    "falsch": 990,
+    "grund": "Die 3 und die 7 ergeben zusammen einen Zehner. Dieser muss zu den 8 und 1 Zehnern dazukommen."
+  },
+  {
+    "aufgabe": "8’051 + 794",
+    "soll": 8845,
+    "rest": 0,
+    "falsch": 8755,
+    "grund": "Von 794 wurden nur 700 und 4 addiert. Die 9 Zehner fehlen."
+  },
+  {
+    "aufgabe": "54’802 + 305",
+    "soll": 55107,
+    "rest": 0,
+    "falsch": 57852,
+    "grund": "Die 305 wurde beim Aufschreiben um eine Stelle nach links verschoben und so als 3’050 addiert."
+  },
+  {
+    "aufgabe": "72’968 + 19’074",
+    "soll": 92042,
+    "rest": 0,
+    "falsch": 91042,
+    "grund": "Die letzten drei Stellen ergeben zusammen 1’042. Der Übertrag von einem Tausender fehlt."
+  },
+  {
+    "aufgabe": "342’109 + 457’891",
+    "soll": 800000,
+    "rest": 0,
+    "falsch": 790000,
+    "grund": "Die letzten vier Ziffern stehen für 2’109 und 7’891. Zusammen ergeben sie einen zusätzlichen Zehntausender."
+  },
+  {
+    "aufgabe": "606’060 + 60’606",
+    "soll": 666666,
+    "rest": 0,
+    "falsch": 666066,
+    "grund": "Bei 60’606 wurde die mittlere 6 übersehen. Sie steht für 600."
+  },
+  {
+    "aufgabe": "900’003 + 9’997",
+    "soll": 910000,
+    "rest": 0,
+    "falsch": 910003,
+    "grund": "Wer 10’000 addiert, muss danach 3 abziehen, denn 9’997 ist um 3 kleiner."
+  },
+  {
+    "aufgabe": "100’004 + 100’040",
+    "soll": 200044,
+    "rest": 0,
+    "falsch": 200008,
+    "grund": "Die 4 in 100’040 steht für vier Zehner. Sie wurde als vier Einer gezählt."
+  },
+  {
+    "aufgabe": "95’975 + 7’026",
+    "soll": 103001,
+    "rest": 0,
+    "falsch": 103000,
+    "grund": "Mit 7’025 wäre die Summe genau 103’000. Bei 7’026 kommt noch ein Einer dazu."
+  },
+  {
+    "aufgabe": "574’013 − 0",
+    "soll": 574013,
+    "rest": 0,
+    "falsch": 0,
+    "grund": "Beim Abziehen von null wird nichts weggenommen. Die Ausgangszahl bleibt erhalten."
+  },
+  {
+    "aufgabe": "0 − 999’999",
+    "soll": -999999,
+    "rest": 0,
+    "falsch": 999999,
+    "grund": "Wer von null aus 999’999 Schritte zurückgeht, landet im negativen Bereich."
+  },
+  {
+    "aufgabe": "999’999 − 999’999",
+    "soll": 0,
+    "rest": 0,
+    "falsch": 1,
+    "grund": "Zwischen zwei gleichen Zahlen liegen null Schritte. Der Startpunkt zählt nicht als Schritt."
+  },
+  {
+    "aufgabe": "15 − 18",
+    "soll": -3,
+    "rest": 0,
+    "falsch": 3,
+    "grund": "Der Abstand beträgt 3. Da die grössere Zahl abgezogen wird, ist das Ergebnis negativ."
+  },
+  {
+    "aufgabe": "61 − 27",
+    "soll": 34,
+    "rest": 0,
+    "falsch": 46,
+    "grund": "Bei den Einern wurde 7 minus 1 gerechnet. Für 1 minus 7 muss zuerst ein Zehner in zehn Einer getauscht werden."
+  },
+  {
+    "aufgabe": "407 − 189",
+    "soll": 218,
+    "rest": 0,
+    "falsch": 228,
+    "grund": "Für 17 minus 9 wurde ein Zehner in Einer getauscht. Von den zehn Zehnern bleiben deshalb nur neun übrig."
+  },
+  {
+    "aufgabe": "2’048 − 2’050",
+    "soll": -2,
+    "rest": 0,
+    "falsch": -12,
+    "grund": "Von 2’048 bis 2’050 sind es nur zwei Schritte. Ein zusätzlicher Zehner wurde abgezogen."
+  },
+  {
+    "aufgabe": "8’000 − 3’476",
+    "soll": 4524,
+    "rest": 0,
+    "falsch": 5524,
+    "grund": "Ein Tausender wurde in zehn Hunderter getauscht. Danach stehen auf der Tausenderstelle nur noch sieben Tausender."
+  },
+  {
+    "aufgabe": "59’021 − 4’999",
+    "soll": 54022,
+    "rest": 0,
+    "falsch": 54020,
+    "grund": "Wer zuerst 5’000 abzieht, hat 1 zu viel abgezogen und muss sie wieder dazuzählen."
+  },
+  {
+    "aufgabe": "70’000 − 69’998",
+    "soll": 2,
+    "rest": 0,
+    "falsch": 3,
+    "grund": "Von 69’998 bis 70’000 sind es zwei Schritte. Wer beide Endpunkte mitzählt, zählt drei Zahlen."
+  },
+  {
+    "aufgabe": "316’807 − 316’808",
+    "soll": -1,
+    "rest": 0,
+    "falsch": 1,
+    "grund": "Die zweite Zahl ist um 1 grösser. Die Differenz hat deshalb ein Minuszeichen."
+  },
+  {
+    "aufgabe": "500’005 − 499’995",
+    "soll": 10,
+    "rest": 0,
+    "falsch": 0,
+    "grund": "Die erste Zahl liegt 5 über 500’000, die zweite 5 darunter. Für den Abstand werden beide Teilstrecken addiert."
+  },
+  {
+    "aufgabe": "120’304 − 872’916",
+    "soll": -752612,
+    "rest": 0,
+    "falsch": 752612,
+    "grund": "Die Zahlen wurden vertauscht. Dadurch bleibt der Betrag gleich, aber das Vorzeichen ändert sich."
+  },
+  {
+    "aufgabe": "999’999 − 90’207",
+    "soll": 909792,
+    "rest": 0,
+    "falsch": 909793,
+    "grund": "Wer mit einer Million beginnt, startet um 1 zu hoch. Am Schluss muss dieser Einer wieder weg."
+  },
+  {
+    "aufgabe": "830’419 × 0",
+    "soll": 0,
+    "rest": 0,
+    "falsch": 830419,
+    "grund": "Null Gruppen enthalten zusammen null Stück. Das Ergebnis 830’419 entspräche einer Gruppe."
+  },
+  {
+    "aufgabe": "1 × 999’999",
+    "soll": 999999,
+    "rest": 0,
+    "falsch": 1000000,
+    "grund": "Hier wurde 1 addiert. Beim Multiplizieren mit 1 bleibt der andere Faktor gleich."
+  },
+  {
+    "aufgabe": "7 × 8",
+    "soll": 56,
+    "rest": 0,
+    "falsch": 54,
+    "grund": "54 gehört zur Rechnung 6 × 9. Sieben Achter sind ein Achter weniger als acht Achter, also 64 minus 8."
+  },
+  {
+    "aufgabe": "23 × 4",
+    "soll": 92,
+    "rest": 0,
+    "falsch": 82,
+    "grund": "Viermal 3 ergibt 12. Der Zehner aus diesen 12 fehlt beim Addieren der Teilprodukte."
+  },
+  {
+    "aufgabe": "86 × 30",
+    "soll": 2580,
+    "rest": 0,
+    "falsch": 258,
+    "grund": "Die 3 in 30 steht für drei Zehner. Nach dem Multiplizieren mit 3 fehlt noch der Faktor 10."
+  },
+  {
+    "aufgabe": "125 × 48",
+    "soll": 6000,
+    "rest": 0,
+    "falsch": 6250,
+    "grund": "Wer mit 50 rechnet, muss zwei Gruppen zu je 125 wieder abziehen."
+  },
+  {
+    "aufgabe": "604 × 207",
+    "soll": 125028,
+    "rest": 0,
+    "falsch": 16308,
+    "grund": "Die Null trennt die Hunderter von den Einern. Ohne sie wird mit 27 gerechnet."
+  },
+  {
+    "aufgabe": "4’205 × 106",
+    "soll": 445730,
+    "rest": 0,
+    "falsch": 420500,
+    "grund": "Zum Hundertfachen von 4’205 kommt noch das Sechsfache hinzu."
+  },
+  {
+    "aufgabe": "9’801 × 99",
+    "soll": 970299,
+    "rest": 0,
+    "falsch": 980001,
+    "grund": "Vom Hundertfachen muss eine ganze Gruppe von 9’801 abgezogen werden. Hier wurden nur 99 abgezogen."
+  },
+  {
+    "aufgabe": "37’000 × 2’400",
+    "soll": 88800000,
+    "rest": 0,
+    "falsch": 8880000,
+    "grund": "Die beiden Faktoren haben zusammen fünf Endnullen. Hinter das Produkt von 37 und 24 gehören deshalb fünf Nullen."
+  },
+  {
+    "aufgabe": "123’456 × 11",
+    "soll": 1358016,
+    "rest": 0,
+    "falsch": 1234560,
+    "grund": "Elf Gruppen sind zehn Gruppen und eine weitere. Die letzte Gruppe von 123’456 fehlt."
+  },
+  {
+    "aufgabe": "501’002 × 500",
+    "soll": 250501000,
+    "rest": 0,
+    "falsch": 25050100,
+    "grund": "500 ist das Fünffache von 100. Mit nur einer angehängten Null ergibt sich das Fünfzigfache."
+  },
+  {
+    "aufgabe": "999’998 × 999’999",
+    "soll": 999997000002,
+    "rest": 0,
+    "falsch": 999998000000,
+    "grund": "Der zweite Faktor ist um 1 kleiner als eine Million. Vom Millionenfachen muss deshalb einmal 999’998 abgezogen werden."
+  },
+  {
+    "aufgabe": "999’999 × 999’999",
+    "soll": 999998000001,
+    "rest": 0,
+    "falsch": 999998000000,
+    "grund": "Das Millionenfache von 999’999 ist 999’999’000’000. Davon muss man 999’999 abziehen. Wer eine ganze Million abzieht, zieht 1 zu viel ab."
+  },
+  {
+    "aufgabe": "0 ÷ 491",
+    "soll": 0,
+    "rest": 0,
+    "falsch": 491,
+    "grund": "Wenn null Stück auf 491 Gruppen verteilt werden, erhält jede Gruppe null Stück."
+  },
+  {
+    "aufgabe": "999’999 ÷ 1",
+    "soll": 999999,
+    "rest": 0,
+    "falsch": 1,
+    "grund": "Bei Gruppen der Grösse 1 gibt es so viele Gruppen wie einzelne Stücke."
+  },
+  {
+    "aufgabe": "999’999 ÷ 999’999",
+    "soll": 1,
+    "rest": 0,
+    "falsch": 0,
+    "grund": "Die ganze Zahl passt genau einmal in sich selbst. Null ist hier der Rest."
+  },
+  {
+    "aufgabe": "4 ÷ 9",
+    "soll": 0,
+    "rest": 4,
+    "falsch": 1,
+    "grund": "Für eine volle Neunergruppe reichen 4 Stück noch nicht aus. Alle 4 bleiben als Rest."
+  },
+  {
+    "aufgabe": "59 ÷ 6",
+    "soll": 9,
+    "rest": 5,
+    "falsch": 10,
+    "grund": "Zehn Sechsergruppen bräuchten 60 Stück. Es zählen nur volle Gruppen."
+  },
+  {
+    "aufgabe": "91 ÷ 9",
+    "soll": 10,
+    "rest": 1,
+    "falsch": 11,
+    "grund": "Zehn Neunergruppen brauchen 90 Stück. Der einzelne Rest ergibt keine weitere Gruppe."
+  },
+  {
+    "aufgabe": "812 ÷ 8",
+    "soll": 101,
+    "rest": 4,
+    "falsch": 11,
+    "grund": "Nach dem ersten Achter bleibt an der Zehnerstelle nur ein Zehner. Die Null im Quotienten hält diese Stelle frei."
+  },
+  {
+    "aufgabe": "1’001 ÷ 10",
+    "soll": 100,
+    "rest": 1,
+    "falsch": 10,
+    "grund": "Beim Teilen durch 10 wird nur die letzte Ziffer zum Rest. Beide Nullen davor gehören zum Quotienten."
+  },
+  {
+    "aufgabe": "12’346 ÷ 123",
+    "soll": 100,
+    "rest": 46,
+    "falsch": 101,
+    "grund": "Hundert Gruppen brauchen 12’300 Stück. Die übrigen 46 reichen für keine weitere Gruppe."
+  },
+  {
+    "aufgabe": "45’045 ÷ 45",
+    "soll": 1001,
+    "rest": 0,
+    "falsch": 101,
+    "grund": "45’000 sind bereits tausend Gruppen zu 45. Die letzten 45 ergeben genau eine weitere Gruppe."
+  },
+  {
+    "aufgabe": "310’003 ÷ 31",
+    "soll": 10000,
+    "rest": 3,
+    "falsch": 1000,
+    "grund": "31 passt in 310’000 genau zehntausendmal. Die übrigen 3 verändern die Anzahl voller Gruppen nicht."
+  },
+  {
+    "aufgabe": "400’001 ÷ 200’000",
+    "soll": 2,
+    "rest": 1,
+    "falsch": 1,
+    "grund": "Zweimal 200’000 ergibt 400’000. Es bleibt nur ein Einer übrig."
+  },
+  {
+    "aufgabe": "999’998 ÷ 999’999",
+    "soll": 0,
+    "rest": 999998,
+    "falsch": 1,
+    "grund": "Für eine volle Gruppe fehlt genau 1. Darum bleibt die gesamte Ausgangszahl als Rest."
+  },
+  {
+    "aufgabe": "999’999 ÷ 333’332",
+    "soll": 3,
+    "rest": 3,
+    "falsch": 4,
+    "grund": "Drei Gruppen brauchen 999’996 Stück. Die übrigen 3 reichen für keine vierte Gruppe."
+  }
+]
