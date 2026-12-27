@@ -505,6 +505,7 @@ struct Lernnotiz {
 @MainActor
 struct Lernentwurf: View {
     @Binding var notiz: Lernnotiz
+    var mitSchreibknopf = true
     @State private var offen = false
     @State private var nummer = 0
 
@@ -518,6 +519,9 @@ struct Lernentwurf: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .accessibilityIdentifier("lernen-entwurf")
+                if mitSchreibknopf && !notiz.text.isEmpty {
+                    Schreibknopf(text: notiz.text, titel: "Text ins Schreibheft mitnehmen")
+                }
                 Ziffernfeld(original: notiz.blatt) { wert in notiz.blatt = wert }
                     .id(nummer).frame(height: 210).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14))

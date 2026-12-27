@@ -5,13 +5,25 @@ import Foundation
 public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public let code, titel, ziel, wissen, auftrag, tipp, schritt, beispiel: String
     public let frage, warum, wechsel, pruefen, grenze: String
+    public let impuls: String?
     public let antworten: [String]
     public let klasse, richtig: Int
     public var id: String { "station-" + code + "-v1" }
-    public var fach: Reisefach { .mathematik }
+    public var fach: Reisefach { code.hasPrefix("D.") ? .deutsch : .mathematik }
+    public var hörtext: Bool { code.hasPrefix("D.1.") }
     public var aufbau: String { String(code.dropLast(2)) }
     public var bereich: String {
-        switch code.prefix(4) {
+        if fach == .deutsch {
+            switch code.prefix(3) {
+            case "D.1": return "Hören"
+            case "D.2": return "Lesen"
+            case "D.3": return "Sprechen"
+            case "D.4": return "Schreiben"
+            case "D.5": return "Sprache untersuchen"
+            default: return "Literatur"
+            }
+        }
+        return switch code.prefix(4) {
         case "MA.1": "Zahlen und Variablen"
         case "MA.2": "Form und Raum"
         default: "Grössen, Daten und Zufall"
@@ -28,11 +40,22 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
               }) else { return [] }
         return daten
     }()
-    private static let index = Dictionary(uniqueKeysWithValues: alle.map { ($0.code, $0) })
+    public static let deutsch: [Self] = {
+        guard let daten = try? JSONDecoder().decode([Self].self, from: Data(deutschV1.utf8)),
+              daten.count == 114, Set(daten.map(\.code)).count == daten.count,
+              daten.allSatisfy({ a in
+                  a.fach == .deutsch && (1...6).contains(a.klasse)
+                    && a.impuls?.isEmpty == false && a.antworten.count == 2 && Set(a.antworten).count == 2
+                    && a.antworten.indices.contains(a.richtig) && !a.zahlenfrage
+              }) else { return [] }
+        return daten
+    }()
+    private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch).map { ($0.code, $0) })
     public static func finden(_ code: String) -> Self? { index[code] }
-    public static func angebot(_ ort: Reisekanton, _ klasse: Int) -> [Self] {
-        let fächer = ort.fächer(stufe: klasse)
-        return alle.filter { $0.klasse == klasse && fächer.contains($0.fach) }
+    public static func angebot(_ ort: Reisekanton, _ klasse: Int, fach: Reisefach = .mathematik) -> [Self] {
+        guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
+        let liste = fach == .deutsch ? deutsch : alle
+        return liste.filter { $0.klasse == klasse && $0.fach == fach }
     }
 
     public func enthält(_ suche: String) -> Bool {
@@ -89,6 +112,9 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
 
 public extension Werkstattregister {
     func station(_ code: String) -> Lernstation? {
+        code.hasPrefix("MA.") ? lernangebot(code) : nil
+    }
+    func lernangebot(_ code: String) -> Lernstation? {
         guard let auftrag = Lernstation.finden(code),
               let zeile = plan.zeilen.first(where: { $0.code == auftrag.aufbau }),
               plan.passt(zeile.fach, zu: auftrag.fach),
@@ -96,5 +122,6 @@ public extension Werkstattregister {
               kanton.fächer(stufe: auftrag.klasse).contains(auftrag.fach) else { return nil }
         return auftrag
     }
+    func ohneLernangebot(_ code: String) -> Bool { ohneLaborbezug(code) && lernangebot(code) == nil }
     func ohneStationsbezug(_ code: String) -> Bool { ohneLaborbezug(code) && station(code) == nil }
 }

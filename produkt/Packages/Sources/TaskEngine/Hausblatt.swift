@@ -97,6 +97,11 @@ public struct Hausblatt: Codable, Sendable, Equatable {
 /// Stand darf ersetzt oder entfernt werden. Löschungen sperren alte Fenster
 /// auch dann, wenn vor und nach der Löschung keine Datei vorhanden ist.
 public struct Hausablage: Sendable {
+    public enum Fach: String, Codable, Sendable, CaseIterable {
+        case hausaufgaben = "Hausblatt"
+        case deutsch = "Schreibheft"
+    }
+    fileprivate let fach: Fach
     public enum Fehler: Error, Equatable { case profil, konflikt, inhalt, datei, beschädigt }
     public struct Stand: Sendable {
         public let blatt: Hausblatt?
@@ -110,13 +115,17 @@ public struct Hausablage: Sendable {
     fileprivate let profil: Bildprofil
     fileprivate let summe: @Sendable (Data) -> String
 
-    public init(basis: URL, profil: Bildprofil, summe: @escaping @Sendable (Data) -> String) {
+    public init(basis: URL, profil: Bildprofil, fach: Fach = .hausaufgaben,
+                summe: @escaping @Sendable (Data) -> String) {
+        self.fach = fach
         self.basis = basis.standardizedFileURL
         self.profil = profil
         self.summe = summe
     }
 
     private struct Inhalt: Codable {
+        // Alte Hausblätter tragen keine Fachangabe.
+        let fach: Fach?
         let profil: Bildprofil
         let version: Int
         let blatt: Hausblatt
@@ -126,11 +135,11 @@ public struct Hausablage: Sendable {
         let summe: String
     }
 
-    static func datei(in basis: URL, profil: Bildprofil) -> URL {
-        basis.standardizedFileURL.appendingPathComponent("Hausblatt", isDirectory: true)
+    static func datei(in basis: URL, profil: Bildprofil, fach: Fach = .hausaufgaben) -> URL {
+        basis.standardizedFileURL.appendingPathComponent(fach.rawValue, isDirectory: true)
             .appendingPathComponent(profil.rawValue + ".json")
     }
-    fileprivate var ziel: URL { Self.datei(in: basis, profil: profil) }
+    fileprivate var ziel: URL { Self.datei(in: basis, profil: profil, fach: fach) }
 
     private func existiert(_ pfad: URL, _ typ: FileAttributeType) throws -> Bool {
         do {
@@ -168,13 +177,28 @@ public struct Hausablage: Sendable {
     }
 
     fileprivate func kodieren(_ blatt: Hausblatt) throws -> Data {
-        guard blatt.hinweis == nil else { throw Fehler.inhalt }
+        guard blatt.hinweis == nil, passt(blatt) else { throw Fehler.inhalt }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        let roh = try encoder.encode(Inhalt(profil: profil, version: 1, blatt: blatt))
+        let roh = try encoder.encode(Inhalt(fach: fach == .hausaufgaben ? nil : fach, profil: profil, version: 1, blatt: blatt))
         let hülle = try encoder.encode(Hülle(daten: roh, summe: summe(roh)))
         guard hülle.count <= 3_000_000 else { throw Fehler.inhalt }
         return hülle
+    }
+
+    private func passt(_ blatt: Hausblatt, lesen: Bool = false) -> Bool {
+        if fach == .hausaufgaben { return true }
+        guard blatt.skizze == nil, blatt.schlüssel == nil, blatt.thema == nil,
+              ![blatt.weg, blatt.fassung].allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+        else { return false }
+        if blatt.auftrag == "Schreibheft" { return true }
+        if lesen {
+            // Ein historischer Text bleibt bei einer neuen Klassenzuordnung
+            // lesbar. Nur beim Schreiben muss die Aufgabe noch existieren.
+            return blatt.auftrag.range(of: #"^D\.[1-6]\.[A-G]\.[1-9]\.[a-z]$"#, options: .regularExpression) != nil
+        }
+        guard let s = Lernstation.finden(blatt.auftrag) else { return false }
+        return s.klasse == blatt.klasse && s.fach == .deutsch
     }
 
     fileprivate func stand(_ bytes: Data?, generation: UUID) -> Stand {
@@ -186,11 +210,11 @@ public struct Hausablage: Sendable {
         guard let bytes, let hülle = try? leser.decode(Hülle.self, from: bytes),
               hülle.summe == summe(hülle.daten),
               let inhalt = try? leser.decode(Inhalt.self, from: hülle.daten),
-              inhalt.version == 1, inhalt.profil == profil, (1...6).contains(inhalt.blatt.klasse),
+              (inhalt.fach ?? .hausaufgaben) == fach, inhalt.version == 1, inhalt.profil == profil, (1...6).contains(inhalt.blatt.klasse),
               (inhalt.blatt.thema?.utf8.count ?? 0) <= 128,
               inhalt.blatt.auftrag.utf8.count <= 640, inhalt.blatt.weg.utf8.count <= 2_400,
               inhalt.blatt.fassung.utf8.count <= 2_400,
-              (inhalt.blatt.skizze?.count ?? 0) <= 1_048_576 else { return ergebnis(nil) }
+              (inhalt.blatt.skizze?.count ?? 0) <= 1_048_576, passt(inhalt.blatt, lesen: true) else { return ergebnis(nil) }
         // Auch wenn die zugehörige Lernseite einmal zurückgezogen wird,
         // muss sich der eigene Entwurf noch öffnen lassen.
         return ergebnis(inhalt.blatt)

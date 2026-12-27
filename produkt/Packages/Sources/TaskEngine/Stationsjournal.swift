@@ -14,6 +14,9 @@ public struct Stationsjournal: Equatable, Sendable {
 
     public enum Schritt: Codable, Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
+        case lesefassung
+        case anfragen(Stationsstimme.Ziel)
+        case rückmeldung(Int, Stationsstimme.Status)
         case abgeben(Lernstation.Eingabe)
     }
 
@@ -25,6 +28,8 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var prüft = false
         public fileprivate(set) var auswahl = false
         public fileprivate(set) var ton = false
+        public fileprivate(set) var lesefassung = false
+        public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
         public var antworten: [String] {
             id.nummer.isMultiple(of: 2) ? Array(station.antworten.reversed()) : station.antworten
@@ -83,6 +88,13 @@ public struct Stationsjournal: Equatable, Sendable {
             var teile = ["Geöffnete Hilfen zum Auftrag · \(blatt.tipps) von 3."]
             if blatt.material { teile.append("Werkzeug geöffnet.") }
             if blatt.ton { teile.append("Vorlesen angefordert.") }
+            if blatt.station.fach == .deutsch {
+                if blatt.station.hörtext {
+                    teile.append(blatt.lesefassung ? "Lesefassung des Hörtexts geöffnet." : "Lesefassung im Blatt nicht geöffnet.")
+                }
+                teile.append(blatt.stimme.bericht(antworten: blatt.antworten))
+                teile.append("Ob das Kind selbst gelesen, zugehört, gesprochen oder geschrieben hat, bleibt offen.")
+            }
             teile.append("Weitere Hilfen sind unbekannt.")
             return teile.joined(separator: " ")
         }
@@ -135,8 +147,14 @@ public struct Stationsjournal: Equatable, Sendable {
         case .zurFrage where !b.prüft: b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
-        case .vorlesen where !b.ton: b.ton = true
-        case .material where !b.material: b.material = true
+        case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
+        case .material where s.fach == .mathematik && !b.material: b.material = true
+        case .lesefassung where s.hörtext && !b.lesefassung && !b.prüft: b.lesefassung = true
+        case .anfragen(let ziel):
+            guard b.vorlesetext(ziel) != nil else { return false }
+            b.stimme.beginnen(ziel)
+        case .rückmeldung(let nr, let status):
+            guard s.fach == .deutsch, b.stimme.melden(nr, status) else { return false }
         case .abgeben(let e):
             guard b.prüft, let passt = b.passt(e) else { return false }
             letzte[key] = belege.count
@@ -144,6 +162,11 @@ public struct Stationsjournal: Equatable, Sendable {
             offen.removeValue(forKey: key)
             return true
         default: return false
+        }
+        // Beim Wechsel bleibt ein noch nicht bestätigter Start ungeklärt.
+        switch schritt {
+        case .anfragen, .rückmeldung: break
+        default: b.stimme.abbrechen()
         }
         offen[key] = b
         return true
@@ -200,7 +223,7 @@ public struct Stationsjournal: Equatable, Sendable {
     /// Keine automatische Zuschreibung einer Fehlerursache.
     public func nachbar(_ beleg: Beleg) -> Lernstation? {
         let s = beleg.blatt.station
-        let ähnlich = Lernstation.angebot(beleg.id.kanton, s.klasse).filter {
+        let ähnlich = Lernstation.angebot(beleg.id.kanton, s.klasse, fach: s.fach).filter {
             $0.aufbau == s.aufbau && $0.code != s.code
         }
         let richtung = ähnlich.filter { beleg.passt ? $0.code > s.code : $0.code < s.code }

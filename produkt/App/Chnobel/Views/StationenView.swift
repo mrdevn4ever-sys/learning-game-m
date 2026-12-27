@@ -3,6 +3,7 @@ import TaskEngine
 
 @MainActor
 struct StationenView: View {
+    let fach: Reisefach
     let heft: Lernreise
     let beschäftigt: Bool
     let verfügbar: Bool
@@ -27,7 +28,7 @@ struct StationenView: View {
                     detail(seite)
                 } else if let themen {
                     if themen.isEmpty {
-                        Text("Die Lernstationen konnten nicht geladen werden. Die anderen Matheaufgaben bleiben verfügbar.")
+                        Text("Die Lernstationen konnten nicht geladen werden. Die übrigen Aufgaben bleiben verfügbar.")
                     } else {
                         TimelineView(.periodic(from: .now, by: 60)) { zeit in
                             übersicht(themen, Int64(zeit.date.timeIntervalSince1970))
@@ -35,7 +36,7 @@ struct StationenView: View {
                     }
                 } else { ProgressView("Lernstationen ordnen …") }
             }
-            .navigationTitle("Mathe entdecken")
+            .navigationTitle(fach == .deutsch ? "Deutsch entdecken" : "Mathe entdecken")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -50,8 +51,8 @@ struct StationenView: View {
         }
         .task {
             guard themen == nil else { return }
-            let ort = kanton, klasse = heft.stufe
-            let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse) }.value
+            let ort = kanton, klasse = heft.stufe, bereich = fach
+            let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
             if !Task.isCancelled { themen = daten }
         }
         .interactiveDismissDisabled(beschäftigt)
@@ -114,6 +115,18 @@ struct StationenView: View {
                 }
                 if liste.isEmpty { Text("Kein Treffer. Versuche ein einzelnes Wort oder wähle «Alles».") }
             } header: { Text("\(kanton.rawValue) · \(heft.stufe). Klasse") }
+            if fach == .deutsch {
+                Section("Eigene Wege") {
+                    if let spur = Lesespur.für(heft.stufe) {
+                        NavigationLink {
+                            LesespurView(spur: spur)
+                        } label: {
+                            Label("Zwei Lesarten · " + spur.titel, systemImage: "books.vertical")
+                        }.accessibilityIdentifier("deutsch-lesespuren")
+                    }
+                    Schreibknopf()
+                }
+            }
             ForEach(gruppen, id: \.self) { g in
                 let passend = liste.filter { $0.bereich == g }
                 if !passend.isEmpty {
@@ -142,7 +155,10 @@ struct StationenView: View {
             }
             Section {
                 Text("Die Geräteuhr erinnert dich nach einem oder drei Tagen an bekannte Fragen. Bei einem unsicheren Zeitpunkt entscheidest du selbst.")
-                Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Die Zeichnung, die Werkzeugwerte und dein getippter Text bleiben nur im Blatt. Lass persönliche Angaben weg.")
+                Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Deine Eingabe in die Kontrollfrage und Zeichnungen bleiben nur im Blatt. Lass persönliche Angaben weg.")
+                if fach == .deutsch {
+                    Text("Das Heft unterscheidet Tonstart und Lesefassung. Im Schreibheft kannst du einen eigenen Text separat sichern.")
+                }
             }
         }.scrollDismissesKeyboard(.interactively)
     }
@@ -161,6 +177,13 @@ private struct Stationsblatt: View {
     @State private var unklar = false
     @State private var zeigen = false
     @State private var materialOffen = false
+    @State private var leselupe = false
+    @State private var ton = Vorleseauftrag()
+    @State private var stimmenID: String?
+    @State private var geprüft = false
+    @State private var geplant: Int?
+    @State private var meldung = ""
+    @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @Environment(\.handschriftAktiv) private var handschrift
     @AccessibilityFocusState private var fokus: Ort?
@@ -190,11 +213,17 @@ private struct Stationsblatt: View {
                     Text(s.bereich + " · Versuch \(blatt.id.nummer)").font(.callout)
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
-                    Zielton(text: gelesen, fach: .mathematik, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                    if s.fach == .mathematik || beleg != nil {
+                        Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                    } else {
+                        sprechleiste
+                    }
                     if let beleg { rückmeldung(beleg) }
                     else if blatt.prüft { frage }
                     else { auftrag }
-                    if (blatt.material || beleg != nil) && materialOffen {
+                    if s.fach == .deutsch {
+                        Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
+                    } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($fokus, equals: .material).id(Ort.material)
                         MathematerialView(code: s.code)
@@ -207,8 +236,8 @@ private struct Stationsblatt: View {
                             Label("Werkzeug öffnen", systemImage: "ruler")
                         }.accessibilityIdentifier("station-werkzeug")
                     }
-                    if handschrift { Lernentwurf(notiz: $notiz) }
-                    Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden Zeichnung, Werkzeugwerte und Eingabetext.")
+                    if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch) }
+                    Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.bordered).controlSize(.large)
@@ -216,6 +245,14 @@ private struct Stationsblatt: View {
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
+            .task {
+                guard s.fach == .deutsch else { return }
+                let id = await ton.stimme(für: ["de-CH", "de-DE"])
+                if !Task.isCancelled { stimmenID = id; geprüft = true }
+            }
+            .onDisappear { anhalten() }
+            .onChange(of: phase) { if phase != .active { anhalten() } }
+            .onChange(of: blatt.stimme.nummer) { starteTon() }
             .onChange(of: blatt.tipps) { gehe(.hilfe, proxy) }
             .onChange(of: blatt.prüft) { gehe(.start, proxy) }
             .onChange(of: blatt.auswahl) { gehe(.auswahl, proxy) }
@@ -244,7 +281,11 @@ private struct Stationsblatt: View {
         .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
         Text("Jetzt du").font(.title2.bold())
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
-            .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: .mathematik)))
+            .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
+        if let impuls = s.impuls {
+            hören(.auftrag)
+            vorlage(impuls)
+        }
         if s.code == "MA.2.C.2.d" { FaltbildView() }
         if blatt.tipps > 0 {
             VStack(alignment: .leading, spacing: 10) {
@@ -256,13 +297,17 @@ private struct Stationsblatt: View {
             .accessibilityElement(children: .combine)
             .accessibilityFocused($fokus, equals: .hilfe).id(Ort.hilfe)
             .accessibilityIdentifier("station-hilfe-\(blatt.tipps)")
+            if s.fach == .deutsch {
+                ForEach(1..<(blatt.tipps + 1), id: \.self) { i in hören(.hilfe(i)) }
+            }
         }
         if blatt.tipps < 3 {
             Button(["Einen Tipp holen", "Ersten Schritt zeigen", "Mit einem Lösungsweg vergleichen"][blatt.tipps]) {
+                anhalten()
                 senden(.hilfe(blatt.tipps + 1))
             }.accessibilityIdentifier("station-tipp")
         }
-        Button("Neue Frage zum Thema") { senden(.zurFrage) }
+        Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
             .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
         Text("Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
             .font(.callout)
@@ -270,7 +315,8 @@ private struct Stationsblatt: View {
 
     @ViewBuilder private var frage: some View {
         Text(s.frage).font(.title2.bold()).accessibilityIdentifier("station-frage")
-            .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: .mathematik)))
+            .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: s.fach)))
+        if s.fach == .deutsch { hören(.frage) }
         if blatt.auswahl {
             Text("Wähle eine Antwort").font(.headline).id(Ort.auswahl)
                 .accessibilityFocused($fokus, equals: .auswahl)
@@ -280,10 +326,11 @@ private struct Stationsblatt: View {
                         .frame(minHeight: 44)
                 }
                 .accessibilityAddTraits(wahl == i ? .isSelected : [])
-                .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.antworten[i], fach: .mathematik)))
+                .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.antworten[i], fach: s.fach)))
                 .accessibilityIdentifier("station-wahl-\(i)")
+                if s.fach == .deutsch { hören(.antwort(i)) }
             }
-            Button("Wahl bestätigen") { if let wahl { senden(.abgeben(.wahl(wahl))) } }
+            Button("Wahl bestätigen") { if let wahl { anhalten(); senden(.abgeben(.wahl(wahl))) } }
                 .disabled(wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("station-bestaetigen")
         } else {
             Text(s.zahlenfrage
@@ -296,7 +343,7 @@ private struct Stationsblatt: View {
                 .accessibilityIdentifier("station-eingabe")
             Button("Antwort prüfen") {
                 schreibt = false
-                if let e = s.lesen(antwort) { senden(.abgeben(e)) }
+                if let e = s.lesen(antwort) { anhalten(); senden(.abgeben(e)) }
                 else { unklar = true }
             }.disabled(antwort.isEmpty).buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("station-pruefen")
@@ -307,10 +354,11 @@ private struct Stationsblatt: View {
             }
             Button("Zwei Antworten zur Wahl") {
                 schreibt = false
+                anhalten()
                 senden(.auswahl)
             }.accessibilityIdentifier("station-optionen")
         }
-        Button("Zurück zum Auftrag") { senden(.zurück) }.accessibilityIdentifier("station-zurueck")
+        Button("Zurück zum Auftrag") { anhalten(); senden(.zurück) }.accessibilityIdentifier("station-zurueck")
     }
 
     @ViewBuilder private func rückmeldung(_ b: Stationsjournal.Beleg) -> some View {
@@ -319,6 +367,7 @@ private struct Stationsblatt: View {
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
         DisclosureGroup("Den ursprünglichen Auftrag vergleichen") {
+            if let impuls = s.impuls { Text(impuls).italic() }
             Text(s.auftrag)
             Text(s.beispiel)
         }
@@ -336,5 +385,82 @@ private struct Stationsblatt: View {
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("station-nachbar")
         }
         Button("Bekannte Frage erneut üben") { öffnen(s) }.accessibilityIdentifier("station-erneut")
+    }
+}
+
+extension Stationsblatt {
+    @ViewBuilder fileprivate var sprechleiste: some View {
+        if geprüft && stimmenID == nil {
+            Text("Hier fehlt die deutsche Stimme. Du kannst den Text öffnen oder dir von jemandem vorlesen lassen.").font(.callout)
+        }
+        if geplant != nil || !meldung.isEmpty {
+            Button("Ton stoppen") { anhalten() }.accessibilityIdentifier("station-ton-stopp")
+            if !meldung.isEmpty {
+                Text(meldung).font(.callout).accessibilityIdentifier("station-ton-status")
+            }
+        }
+    }
+
+    fileprivate func anhalten() {
+        guard s.fach == .deutsch else { return }
+        geplant = nil
+        meldung = ""
+        ton.stoppe()
+    }
+
+    fileprivate func hören(_ ziel: Stationsstimme.Ziel) -> some View {
+        let titel = ziel == .vorlage && s.hörtext ? "Hörtext" : ziel.titel
+        return Button {
+            guard phase == .active, beleg == nil, blatt.vorlesetext(ziel) != nil else { return }
+            schreibt = false
+            anhalten()
+            geplant = blatt.stimme.nummer + 1
+            meldung = "Bereite den Ton vor …"
+            senden(.anfragen(ziel))
+        } label: {
+            Label(titel + " hören", systemImage: "speaker.wave.2")
+        }.disabled(!geprüft).accessibilityIdentifier("station-ton-" + titel)
+    }
+
+    /// Erst nach dem Speichern der Anfrage starten. Beim erneuten Öffnen
+    /// führt ein alter Journalstand nie von sich aus zur Tonwiedergabe.
+    fileprivate func starteTon() {
+        guard let nr = geplant, nr == blatt.stimme.nummer, let ziel = blatt.stimme.wartet,
+              let text = blatt.vorlesetext(ziel), phase == .active, beleg == nil else { return }
+        guard let id = stimmenID else { tonantwort(nr, .keineStimme); return }
+        ton.sprich(text, stimmenID: id, gestartet: { tonantwort(nr, .gestartet) },
+                   fehlt: { tonantwort(nr, .ausfall) })
+    }
+
+    fileprivate func tonantwort(_ nr: Int, _ status: Stationsstimme.Status) {
+        guard geplant == nr, phase == .active else { return }
+        geplant = nil
+        meldung = status.text
+        senden(.rückmeldung(nr, status))
+    }
+
+    @ViewBuilder fileprivate func vorlage(_ impuls: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(s.hörtext ? "Zum Zuhören" : "Dein Text", systemImage: s.hörtext ? "ear" : "text.book.closed")
+                .font(.headline)
+            hören(.vorlage)
+            if s.hörtext && !blatt.lesefassung {
+                Button("Zum Mitlesen öffnen") {
+                    anhalten()
+                    senden(.lesefassung)
+                }.accessibilityIdentifier("station-mitlesen")
+                Text("Du kannst den Text auch lesen. Das Heft merkt sich, ob du ihn aufklappst.").font(.callout)
+            } else {
+                Stationsbild(code: s.code)
+                Text(impuls)
+                    .font(leselupe ? .title : .title3)
+                    .tracking(leselupe ? 1.1 : 0).lineSpacing(leselupe ? 11 : 5)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("station-vorlage")
+                Toggle("Grössere Schrift und mehr Abstand", isOn: $leselupe)
+                    .accessibilityIdentifier("station-lupe")
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(14)
+            .background(.background, in: RoundedRectangle(cornerRadius: 15))
     }
 }

@@ -1,6 +1,64 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testDeutschHoertextBleibtBisZumMitlesenVerdeckt() {
+        let app = start()
+        tippe("lernreise-deutsch", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("station-auftrag", app).label.contains("Mina"))
+        XCTAssertFalse(element("station-vorlage", app).exists)
+        XCTAssertTrue(finde("station-ton-Hörtext", app).exists)
+        tippe("station-mitlesen", app)
+        XCTAssertTrue(finde("station-vorlage", app).label.contains("Löffel"))
+        tippe("station-lupe", app)
+        tippe("station-weiter", app)
+        XCTAssertFalse(element("station-vorlage", app).exists)
+        XCTAssertTrue(finde("station-ton-Kontrollfrage", app).exists)
+        tippe("station-optionen", app)
+        XCTAssertTrue(finde("station-ton-Erste Antwort", app).exists)
+        XCTAssertTrue(finde("station-ton-Zweite Antwort", app).exists)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
+        XCTAssertTrue(finde("station-grund", app).label.contains("Nuss"))
+    }
+
+    @MainActor func testDeutschSchreibheftZweiFassungenNachNeustart() {
+        let app = start()
+        tippe("lernreise-deutsch", app)
+        tippe("schreibheft-oeffnen", app)
+        eingeben("schreibheft-text-1", "Das Boot", app)
+        eingeben("schreibheft-text-2", "Das rote Boot", app)
+        XCTAssertTrue(finde("schreibheft-vergleich", app).label.contains("Wort 2"))
+        tippe("schreibheft-sichern", app)
+        XCTAssertTrue(finde("schreibheft-status", app).label.contains("gesichert"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-deutsch", app)
+        tippe("schreibheft-oeffnen", app)
+        tippe("schreibheft-laden", app)
+        XCTAssertEqual(finde("schreibheft-text-1", app).value as? String, "Das Boot")
+        XCTAssertEqual(finde("schreibheft-text-2", app).value as? String, "Das rote Boot")
+        XCTAssertTrue(finde("schreibheft-vergleich", app).label.contains("Wort 2"))
+    }
+
+    @MainActor func testZweiLesartenUndErneuteWahlEntferntVorigenHinweis() {
+        let app = start()
+        tippe("lernreise-deutsch", app)
+        tippe("deutsch-lesespuren", app)
+        tippe("lesespur-idee-0-0", app)
+        tippe("lesespur-text-0-1", app)
+        tippe("lesespur-idee-1-2", app)
+        tippe("lesespur-text-1-2", app)
+        tippe("lesespur-pruefen", app)
+        XCTAssertTrue(finde("lesespur-vergleich", app).label.contains("Für beide Ideen"))
+        tippe("lesespur-idee-1-0", app)
+        XCTAssertTrue(element("lesespur-vergleich", app).waitForNonExistence(timeout: 5))
+        tippe("lesespur-pruefen", app)
+        XCTAssertTrue(finde("lesespur-vergleich", app).label.contains("dieselbe Idee"))
+    }
+
     @MainActor func testMatheOffeneHilfeBleibtNachNeustartUndVergleichFolgtErstNachAbgabe() {
         let app = start()
         tippe("lernreise-stationen", app)

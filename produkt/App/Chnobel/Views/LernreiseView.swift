@@ -48,7 +48,13 @@ struct LernreiseView: View {
     @State private var lernstart: Lernstart?
     @State private var hausaufgaben = false
     @State private var zielwege = false
-    @State private var stationen = false
+    private enum Stationsfach: String, Identifiable {
+        case deutsch, mathe
+        var id: String { rawValue }
+        var fach: Reisefach { self == .deutsch ? .deutsch : .mathematik }
+    }
+    @State private var stationen: Stationsfach?
+    private var schreibrahmen: Schreibrahmen { Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil) }
     @State private var medienlabor = false
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
@@ -163,7 +169,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen, Antworten, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -181,6 +187,7 @@ struct LernreiseView: View {
             // im NavigationStack bleiben unabhängig von der Präsentation.
             VStack(spacing: 0) {
                 LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+                    .environment(\.schreibrahmen, schreibrahmen)
                 Divider()
                 HStack {
                     Spacer()
@@ -195,11 +202,11 @@ struct LernreiseView: View {
             }
             .presentationDetents([.large])
         }
-        .sheet(isPresented: $stationen) {
-            StationenView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
-                guard phase == .active, stationen, !beschäftigt else { return }
+        .sheet(item: $stationen) { wahl in
+            StationenView(fach: wahl.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                guard phase == .active, stationen == wahl, !beschäftigt else { return }
                 ändern(aktion)
-            }
+            }.environment(\.schreibrahmen, schreibrahmen)
         }
         .sheet(isPresented: $medienlabor) {
             MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -321,11 +328,19 @@ struct LernreiseView: View {
             Button {
                 stoppen()
                 buch = false
-                stationen = true
+                stationen = .mathe
             } label: {
                 Label("Mathe entdecken", systemImage: "square.grid.3x3.fill")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-stationen")
+            Button {
+                stoppen()
+                buch = false
+                stationen = .deutsch
+            } label: {
+                Label("Deutsch entdecken", systemImage: "text.book.closed.fill")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-deutsch")
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -413,7 +428,7 @@ struct LernreiseView: View {
                         Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
                     }
                     if !heft.stationen.belege.isEmpty {
-                        DisclosureGroup("Mathe entdecken · \(heft.stationen.belege.count) bestätigte Antworten") {
+                        DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
                             Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe.")
                             ForEach(Array(heft.stationen.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
                                 if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }

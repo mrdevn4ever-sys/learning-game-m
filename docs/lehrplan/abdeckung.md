@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand mit Mathe entdecken am 27. Dezember 2026
+## Stand mit Deutsch entdecken am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 521 | 760 |
+| Deutschsprachiges Bern | 1’281 | 522 | 759 |
+
+[Deutsch entdecken](deutsch-entdecken.md) ergänzt in beiden Profilen die 114 bisher offenen Deutschstufen. Mit den 34 bestehenden Bezügen ergeben sich 148 verschiedene Deutschstufen mit mindestens einem Eintrag. Die [Paketprüfung](../../produkt/Packages/Tests/TaskEngineTests/DeutschstationTests.swift) vergleicht die Mengen vor und nach der Erweiterung. Die sechs Deutschbereiche haben für jede Klasse mindestens einen eigenen Auftrag. Das lässt offen, welche weiteren Aufgaben, Unterstützungen und selbständigen Nachweise pro Teilhandlung erforderlich sind. Die drei Geschichten mit zwei möglichen Lesarten werden nicht noch einmal als Stufen gezählt.
+
+Für Mathematik und Medien und Informatik gelten die folgenden Zwischenstände. Bei den übrigen Fächern gelten die Zahlen der Vergleichsbasis. Die Berechnung über die ersten beiden Zyklen schliesst den Kindergarten ein.
+
+## Zwischenstand mit Mathe entdecken vor den Deutschstationen
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

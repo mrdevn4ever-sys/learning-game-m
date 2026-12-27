@@ -94,6 +94,9 @@ struct SchreibprobeView: View {
                     }
                 }
                 if mitHilfe { Text("Hier war eine Hilfe offen.").font(.callout) }
+                if !eingabe.isEmpty {
+                    Schreibknopf(text: eingabe, titel: "Im Schreibheft überarbeiten")
+                }
                 Text("Du übst für dich. Der Text wird nicht ins Reisebuch geschrieben.")
                     .font(.callout).foregroundStyle(.secondary)
             }

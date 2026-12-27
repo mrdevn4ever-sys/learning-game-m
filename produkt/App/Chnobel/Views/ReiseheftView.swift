@@ -551,7 +551,7 @@ struct ReiseheftView: View {
                             Button("Mit Gerätecode löschen", role: .destructive) { entsperren(.löschen) }
                             Button("Behalten", role: .cancel) {}
                         } message: {
-                            Text("Dazu gehören Lernreise, Hausaufgabenblatt mit Skizze, Lesen, Rechenheft mit Entwürfen, Berggruss, Zeitlimit, Handschriftwahl und Lesezeichen. Die Bildfigur bleibt für einen leeren Neustart erhalten.")
+                            Text("Dazu gehören Lernreise, Hausaufgabenblatt mit Skizze, Schreibheft, Lesen, Rechenheft mit Entwürfen, Berggruss, Zeitlimit, Handschriftwahl und Lesezeichen. Die Bildfigur bleibt für einen leeren Neustart erhalten.")
                         }
                 }
             }
