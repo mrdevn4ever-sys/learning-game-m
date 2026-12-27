@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Tageswechsel, Geldbeträge und Gegenproben am 27. Dezember 2026
+
+Aktueller Produktstand [66b41e0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/66b41e062e721d76092d0404611002bedc911b42). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+
+- [Geld und Ankunft](../docs/lehrplan/hausaufgaben.md) verlangen auch im direkten Weg einen passenden Satz zur Zahl. Derselbe Betrag kann Rückgeld oder Fehlbetrag sein. Dieselbe Uhrzeit kann am Folgetag liegen. Bei einer Abweichung wird getrennt nach Wert und Bedeutung zurückgemeldet. Eigener Bedienfall für die Unterscheidung an der Kasse.
+- Die [offene Gegenprüfung](werkzeuge/lernreise/hausprobe.py) mit getrennt erstellten Referenzen bestand für 56 Rechnungen über 193 Wege, 87 Sachaufgaben mit 44 Umrechnungsrichtungen und 28 zweite Wortentscheidungen. Die erste Runde beanstandete vier Fälle. Zahlenvergleich, Gefässwahl, Spielauto und Papierdach wurden präzisiert. In der zweiten Runde blieben keine Einwände. Acht Manipulationen der Prüfdaten wurden an den vorgesehenen Stellen erkannt. Kein Ersatz für verdeckte Prüfungen.
+- 747 von 747 Pakettests in 67 Suites mit Swift 6.2 auf Linux und vollständigem Abgleich beider XML-Berichte. 221 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests bestanden. [Apple-Diagnose 52148025830](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52148025830) ist an diesen Stand gebunden. 40 native und 68 Oberflächentests einschliesslich der zehn ausdrücklich registrierten Fälle bleiben unbestätigt. Kein signierter Build und keine Verteilung.
+- Als Nächstes die Voraussetzungen, Fehlerhilfen, Transfer und erneuten Begegnungen je Lernziel auf weitere konkrete Fälle ausweiten und die offenen Lehrplanstufen prüfen. Apple-Befunde zu Drehung, Schreibprobe und Ton bei Abschluss der jeweiligen Läufe auswerten. Die fehlenden unabhängigen Prüfungen und der geschützte Upload bleiben im [Blockerregister](BLOCKER.md).
+
 ## Eigene Hausaufgaben und Rechenwege am 27. Dezember 2026
 
-Aktueller Produktstand [344970e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/344970e08251918d617249945b67bd020c8f62bc) mit [Hausaufgaben](../docs/lehrplan/hausaufgaben.md). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+Vorheriger Produktstand [344970e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/344970e08251918d617249945b67bd020c8f62bc) mit [Hausaufgaben](../docs/lehrplan/hausaufgaben.md). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
 
 - Auftrag, erste und überarbeitete Fassung, Skizze, Auftragswort und Thema wahlweise je Bildprofil lokal speichern. Kein automatisches Speichern oder Übernehmen ins Reisebuch. Sieben Tests der Ablage einschliesslich einer alten Ansicht nach dem Löschen, fremder Profile und defekter Dateien. Dateischutz, aktive Fenster und echte Stifte bleiben auf dem iPad zu prüfen.
 - 14 Auftragswörter mit drei Schritten, 28 geschlossenen Beispielen, Korrektur und einer weiteren Situation. Lokale Themenwahl an 390 Lernseiten in beiden Profilen geprüft. Wortlautvergleich und Begründungshilfe ohne freie Benotung. Zahlenhilfe mit alternativen Wegen, Stellenwert und Gegenfrage, sieben Zeit-, Geld- und Messaufträge mit 44 Umrechnungsrichtungen. Diese Hilfen belegen keine allgemeine Freitextkorrektur oder Lernwirkung.

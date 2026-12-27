@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand 66b41e0 am 27. Dezember 2026
+
+Für [66b41e0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/66b41e062e721d76092d0404611002bedc911b42) fehlt das Ergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52148025830) mit 40 nativen Tests und 68 Bedienfällen. Der aktuelle SwiftPM-Lauf und die [offenen Gegenproben](../docs/lehrplan/hausaufgaben.md) bestätigen weder die Bedienung auf einem iPad noch das Ausbleiben von Laufzeitwarnungen. Die älteren Läufe betreffen jeweils andere Produktstände. Keine Übernahme einer früheren Freigabe.
+
+Der [Rückvergleich zum Lehrplan](../docs/lehrplan/abdeckung.md), die inhaltliche Tiefe und die unabhängige Prüfung aller [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen. Es gibt keinen Nachweis eines geschützten Signierwegs mit passendem App-Store-Connect-Zugang und verarbeiteten internen TestFlight-Build für diesen Stand. Kein Upload und keine externe Verteilung.
+
 ## Entwicklungsstand 344970e am 27. Dezember 2026
 
 Für [344970e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/344970e08251918d617249945b67bd020c8f62bc) ist die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52147192425) eingereiht. Ein bestandener Build mit allen 107 nativen Fällen, ohne Prioritätswarnungen und ohne Ausfälle nach Drehung oder Tastatureingabe, fehlt. Die früheren Paketläufe ersetzen diese Prüfung nicht. Die [Hausaufgabenhilfe](../docs/lehrplan/hausaufgaben.md) braucht die Sichtprüfung auf dem iPad, einschliesslich Fokus, Stifteingabe, Neustart und Löschung. Private Entwürfe werden nicht exportiert, die tatsächlichen Dateischutzklassen und Systemvorschauen auf Geräten sind offen.
