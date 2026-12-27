@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand ec9cd77 am 27. Dezember 2026
+
+Für [ec9cd77](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec9cd77701134850232f749467840322f83b95bd) steht die bestandene [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52142414512) aus. Bei [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52136370134) und [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839) scheiterte die gesonderte Warnungsprüfung der Lesetipps. Die isolierte Drehprobe gelang dort, schlug aber bei [184d5e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134) fehl. Eine einzelne erfolgreiche Wiederholung schliesst den Fehler nicht aus.
+
+Die [praktischen Reihen](../docs/lehrplan/praxis.md) prüfen Eingaben anhand offener Beispiele. Import fremder Aufnahmen, Umsetzung mit echtem Material, Bewegung, selbstständige Anwendung und die unabhängige inhaltliche Prüfung sämtlicher Zuordnungen sind damit nicht nachgewiesen. Geräte- und Zugänglichkeitsprüfungen, die historischen Konflikte und die [übrigen Kriterien](../docs/lehrplan/abnahme.md) bleiben offen. Für diesen Stand fehlen die nachgewiesene Rollentrennung, ein geprüfter geschützter Zugang zu Signierung und App Store Connect, ein signiertes Archiv und die bestätigte Verarbeitung für den internen Test. Der historische App-Datensatz allein genügt nicht. Keine Einladung oder Veröffentlichung.
+
 ## Entwicklungsstand 977f4ac am 27. Dezember 2026
 
 Für [977f4ac](https://github.com/mrdevn4ever-sys/learning-game-m/commit/977f4ac831469c80322fb2b6e21ccee3680662df) fehlt der bestandene [gebundene Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52139398366). Der [Lauf 6d71efe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52123705516) endete trotz 81 von 81 bestandenen Funktionsfällen mit einer Zeitüberschreitung bei der gesonderten Abfrage der gedrehten Oberfläche und zwei Prioritätswarnungen in der Sprachprobe. Die Pakete von [184d5e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134) bestanden, seine isolierte Drehprüfung schlug fehl. Die Laufzeitwarnung oder eine fehlerfreie Drehung lässt sich daraus für den aktuellen Stand nicht ableiten.

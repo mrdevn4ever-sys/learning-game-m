@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Praktische Aufgaben und Wiedervorlage am 27. Dezember 2026
+
+Aktueller Produktstand [ec9cd77](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec9cd77701134850232f749467840322f83b95bd) im Entwicklungszweig. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) und die Sperren der Phase 0 bleiben verbindlich.
+
+- [24 praktische Reihen mit je zwei Aufgaben](../docs/lehrplan/praxis.md) für alle Klassen in Musik, Bildnerischem Gestalten, Textil und Technik sowie Bewegung und Sport. Das Reisebuch verzeichnet damit pro Profil 66 Werkstattangebote auf 62 unterschiedlichen Stufen. Nach dem Abgleich mit bisherigen Einträgen und Vorschlägen haben 21 weitere Stufen je Kanton einen direkten Teilbezug. 1’054 in LU und 1’052 in BE bleiben ohne diesen Bezug. Die Vollständigkeit des Unterrichts lässt sich daraus nicht ableiten.
+- «Meine Werkstätten» öffnet Aufgaben der gewählten Klasse. Kinder können eine Wiederholung nach 24, 72 oder 168 Stunden wählen und wieder entfernen. Eine bestätigte Korrektur der Gerätezeit erhält Wünsche ohne alte Frist. Profil, Lernergebnisse und Tageslimit bleiben getrennt. Keine Nachricht nach aussen. [Speicherung](../docs/datenschutz/lernreise.md) und [Herkunft](../docs/rechteverzeichnis.md) sind ergänzt.
+- Bei der praktischen Prüfung wurden unlösbare Restwege nach einer Sportkorrektur und schleichende Rhythmusverschiebungen korrigiert. Die Modellproben decken u. a. 64 Passvarianten, Routen, mehrere Bildlösungen und 36 erzeugte Tonfolgen ab. Sie beobachten keine Ausführung ausserhalb der App.
+- 695 Pakettests in 58 Suites unter Linux mit Swift 6.2 bestanden. Die beiden XML-Berichte entsprechen dem Inventar. Der letzte Test zur Uhrkorrektur benötigte eine Korrektur am Testausdruck vor dem erfolgreichen Gesamtlauf. Projektdateien und Syntax der 198 Swift-Dateien geprüft. 112 App-Werkzeugtests und 18 Tests der Lernwerkzeuge bestanden. Der Katalogvergleich bestätigte 390 Lektionen und 64 Anwendungen und wies acht Verfälschungen zurück. Die Übernahme von 276 synthetischen Heften und 47 Leseständen sowie acht Korrekturen auf dem Rechenblatt bestanden.
+- [Apple-Diagnose 52142414512](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52142414512) ist mit dem Quellstand und dem [Prüfinventar](../docs/lehrplan/abnahme.md) verknüpft. Die 37 Speicher- und 61 Oberflächentests sind hier noch nicht bestätigt. Kein signierter Build, kein Upload und keine Verteilung.
+
 ## Forscherfälle und Sprachmittlung am 27. Dezember 2026
 
-Aktueller Produktstand [977f4ac](https://github.com/mrdevn4ever-sys/learning-game-m/commit/977f4ac831469c80322fb2b6e21ccee3680662df) im unfreigegebenen Entwicklungszweig. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) und die Phase-0-Sperren bleiben unverändert.
+Vorheriger Produktstand [977f4ac](https://github.com/mrdevn4ever-sys/learning-game-m/commit/977f4ac831469c80322fb2b6e21ccee3680662df) im unfreigegebenen Entwicklungszweig. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) und die Phase-0-Sperren bleiben unverändert.
 
 - [36 Forscherfälle und 16 Nachrichten](../docs/lehrplan/werkstaetten.md) sind über die Fächer und die lokale Fragehilfe erreichbar. Die Beobachtung kommt erst nach der unbewerteten Vermutung. Der Vergleich im neuen Fall bleibt getrennt. Sprachmittlung bietet eine Lesefassung und kurze deutsche Antworten mit abgestuften Hilfen.
 - Pro Kanton ergänzen 42 Angebote das Elternregister. Von 38 verschiedenen angesprochenen Stufen hatten zwei schon eine Zuordnung. 1’075 Stufen in LU und 1’073 in BE bleiben im gemeinsamen Register ohne direkten Bezug. Das ist eine Zählung von Verweisen. Die inhaltliche Abdeckung und die unabhängige fachliche Prüfung sind offen.

@@ -40,7 +40,9 @@ Die Antworten stammen aus zwei offenen, unabhängig formulierten Modellproben. Z
 
 ## Welche Lehrplanbezüge hinzukommen
 
-Das [ursprüngliche Register](primarstufe/README.md) bleibt getrennt nachprüfbar. Die Ansicht im Reisebuch ergänzt je Profil 42 Angebote zu 38 verschiedenen Stufen. Die Codes MI.1.2.e und MI.2.2.a waren bereits vertreten. 36 zusätzliche Stufen erhalten einen konkreten Teilbezug. Dazu gehören zwei Vorgriffe in MI.2 in Klasse 3 und 4. Die genauen Grenzen stehen beim jeweiligen Eintrag.
+Die folgende Tabelle zählt die Forscherfälle und die Sprachmittlung getrennt von den [24 praktischen Reihen und der gemeinsamen Bilanz](praxis.md).
+
+Das [ursprüngliche Register](primarstufe/README.md) bleibt getrennt nachprüfbar. Forscherfälle und Sprachmittlung ergänzen im Reisebuch je Profil 42 Angebote zu 38 verschiedenen Stufen. Die Codes MI.1.2.e und MI.2.2.a waren bereits vertreten. 36 zusätzliche Stufen erhalten einen konkreten Teilbezug. Dazu gehören zwei Vorgriffe in MI.2 in Klasse 3 und 4. Die genauen Grenzen stehen beim jeweiligen Eintrag.
 
 | Profil | Bisher zugeordnete Stufen einschliesslich Vorschlägen | Neu | Noch ohne Eintrag | Gesamt |
 |---|---:|---:|---:|---:|
