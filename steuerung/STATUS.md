@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Forscherfälle und Sprachmittlung am 27. Dezember 2026
+
+Aktueller Produktstand [977f4ac](https://github.com/mrdevn4ever-sys/learning-game-m/commit/977f4ac831469c80322fb2b6e21ccee3680662df) im unfreigegebenen Entwicklungszweig. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) und die Phase-0-Sperren bleiben unverändert.
+
+- [36 Forscherfälle und 16 Nachrichten](../docs/lehrplan/werkstaetten.md) sind über die Fächer und die lokale Fragehilfe erreichbar. Die Beobachtung kommt erst nach der unbewerteten Vermutung. Der Vergleich im neuen Fall bleibt getrennt. Sprachmittlung bietet eine Lesefassung und kurze deutsche Antworten mit abgestuften Hilfen.
+- Pro Kanton ergänzen 42 Angebote das Elternregister. Von 38 verschiedenen angesprochenen Stufen hatten zwei schon eine Zuordnung. 1’075 Stufen in LU und 1’073 in BE bleiben im gemeinsamen Register ohne direkten Bezug. Das ist eine Zählung von Verweisen. Die inhaltliche Abdeckung und die unabhängige fachliche Prüfung sind offen.
+- Swift 6.2 auf Linux mit 658 bestandenen Tests in 52 Suites. Beide SwiftPM-Berichte stimmen mit dem Inventar überein. 180 Swift-Dateien syntaktisch geprüft. 112 Tests der App-Werkzeuge und 18 Tests für Register und Werkstätten bestanden. Die erste Prüfung des Registertests deckte eine zufällige Reihenfolge zweier Stufencodes auf. Der Test vergleicht jetzt die sortierten Codes mit denselben beiden Sollwerten.
+- Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52139398366) bindet den unveränderlichen Produktstand, 37 Speicher- und 56 Oberflächentests. Eine Ausführung aller Fälle auf Apple-Systemen ist noch nicht bestätigt. Kein TestFlight-Upload, keine Verteilung.
+
 ## Lehrplanregister, Geschichten und Lesezugänge am 27. Dezember 2026
 
-Aktueller Produktstand [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3f335bc4d41ff129c336233ec742f6291a625480) im unfreigegebenen Entwicklungszweig. Die verbindlichen Hürden für Phase 0 und die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben bestehen.
+Vorheriger Produktstand [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3f335bc4d41ff129c336233ec742f6291a625480) im unfreigegebenen Entwicklungszweig. Die verbindlichen Hürden für Phase 0 und die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben bestehen.
 
 - Der [Rückvergleich](../docs/lehrplan/primarstufe/README.md) umfasst je Profil 239 Codes, 298 Aufbauten und 1’281 verschiedene Stufen in den Zyklen 1 und 2. Das bisherige Register nennt bei 77 Stufen konkrete Beispiele. Bei 93 weiteren in LU und 95 in BE gibt es redaktionelle Vorschläge. Offene Stufenzuordnungen betreffen 1’111 in LU und 1’109 in BE. Ein Eintrag bestätigt weder einen vollständigen Unterricht noch eine Kompetenz. Alle 402 bisherigen Tätigkeiten je Profil sind über den Rückvergleich erreichbar.
 - [Zwölf Geschichten](../docs/lehrplan/geschichten.md) eröffnen in Klasse 1 bis 6 je zwei Wege zu Rollenbildern und weltweiter Zusammenarbeit. Auftrag, Lesetext und Antwortoptionen der separaten Leseprobe lassen sich nun getrennt abspielen. Anforderung und bestätigter Start werden je Karte unterschieden.
