@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand 344970e am 27. Dezember 2026
+
+Für [344970e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/344970e08251918d617249945b67bd020c8f62bc) ist die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52147192425) eingereiht. Ein bestandener Build mit allen 107 nativen Fällen, ohne Prioritätswarnungen und ohne Ausfälle nach Drehung oder Tastatureingabe, fehlt. Die früheren Paketläufe ersetzen diese Prüfung nicht. Die [Hausaufgabenhilfe](../docs/lehrplan/hausaufgaben.md) braucht die Sichtprüfung auf dem iPad, einschliesslich Fokus, Stifteingabe, Neustart und Löschung. Private Entwürfe werden nicht exportiert, die tatsächlichen Dateischutzklassen und Systemvorschauen auf Geräten sind offen.
+
+Die 14 Auftragswörter mit Auswahl und die Rechenprüfungen sind begrenzte Hilfen. Beliebige Sachaufgaben, frei gezeichnete Lösungswege und die inhaltliche Güte eines freien Texts sind damit nicht automatisch geprüft. Die [Lehrplanlücken](../docs/lehrplan/abdeckung.md), unabhängigen Prüfungen und übrigen [Abnahmebedingungen](../docs/lehrplan/abnahme.md) bestehen fort. Geschützter Signierweg und dazu passender App-Store-Connect-Zugang sind für diesen Stand nicht nachgewiesen. Ein signierter, verarbeiteter interner TestFlight-Build fehlt. Keine externe Verteilung.
+
 ## Entwicklungsstand e86a79c am 27. Dezember 2026
 
 Für [e86a79c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e86a79c1952d59d1d379be0834c67a4a85e9bfa0) steht die vollständige fehler- und warnungsfreie [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52144948904) aus. Die [frühere Probe 2c1a548](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52128704957) meldete trotz zweier Starts je Lesefall zwei Prioritätswarnungen. Beim Schreibversuch «SF» blieb die erwartete Rückmeldung für den Oberflächentest aus. Der Gesamtschritt überschritt 85 Minuten. Die Anpassung an unveränderte Feldeingaben und die Rückkehr zur Meldung müssen im aktuellen iPad-Lauf bestätigt werden. Ebenso offen sind die sporadischen Drehfehler. Die einzelnen Tonprüfungen und der Gesamtlauf bleiben getrennte Bedingungen.

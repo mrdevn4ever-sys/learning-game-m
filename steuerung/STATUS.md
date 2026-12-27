@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Eigene Hausaufgaben und Rechenwege am 27. Dezember 2026
+
+Aktueller Produktstand [344970e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/344970e08251918d617249945b67bd020c8f62bc) mit [Hausaufgaben](../docs/lehrplan/hausaufgaben.md). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+
+- Auftrag, erste und überarbeitete Fassung, Skizze, Auftragswort und Thema wahlweise je Bildprofil lokal speichern. Kein automatisches Speichern oder Übernehmen ins Reisebuch. Sieben Tests der Ablage einschliesslich einer alten Ansicht nach dem Löschen, fremder Profile und defekter Dateien. Dateischutz, aktive Fenster und echte Stifte bleiben auf dem iPad zu prüfen.
+- 14 Auftragswörter mit drei Schritten, 28 geschlossenen Beispielen, Korrektur und einer weiteren Situation. Lokale Themenwahl an 390 Lernseiten in beiden Profilen geprüft. Wortlautvergleich und Begründungshilfe ohne freie Benotung. Zahlenhilfe mit alternativen Wegen, Stellenwert und Gegenfrage, sieben Zeit-, Geld- und Messaufträge mit 44 Umrechnungsrichtungen. Diese Hilfen belegen keine allgemeine Freitextkorrektur oder Lernwirkung.
+- Swift 6.2 auf Linux, 745 von 745 Pakettests in 67 Suites bestanden. Die beiden XML-Berichte stimmen mit allen erwarteten Identitäten überein. 221 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests, 22 Lernwerkzeugtests, 11 Geräte- und 26 TestFlight-Werkzeugtests bestanden. Stimmenprobe mit und ohne Optimierung, 47 Lesestände und 276 Hefte aus Vorversionen, acht korrigierte Plättchenfolgen, 48 passende und 32 abweichende Antworten zur Sprachmittlung sowie acht absichtlich fehlerhafte Kataloge geprüft.
+- [Apple-Diagnose 52147192425](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52147192425) ist an den Produktstand und das vollständige Inventar gebunden. 40 native Tests und 67 Oberflächentests einschliesslich zehn ausdrücklich registrierter Fälle sind unbestätigt. Die reine Suche nach Funktionsnamen mit test-Präfix zählt nur 57. Kein signiertes Archiv, kein Upload, keine Verteilung.
+- Als Nächstes die unabhängigen Gegenproben der neuen Hilfen und das adaptive Üben auf weiteren Beispielen bearbeiten. Die laufenden Apple-Diagnosen auf Drehung, Textfelder und Prioritätswarnungen auswerten. Lehrplan und Abnahme bleiben offen.
+
 ## Kapitelaufgaben, Vorwissen und Tonausgabe am 27. Dezember 2026
 
-Aktueller Produktstand [e86a79c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e86a79c1952d59d1d379be0834c67a4a85e9bfa0) mit den [Korrekturen 0a4dd66](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0a4dd660894ff737e5da896245a5fc7ee1ea4b3d). Entwicklung läuft weiter. [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md).
+Vorheriger Produktstand [e86a79c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e86a79c1952d59d1d379be0834c67a4a85e9bfa0) mit den [Korrekturen 0a4dd66](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0a4dd660894ff737e5da896245a5fc7ee1ea4b3d). Entwicklung läuft weiter. [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md).
 
 - [Alle 25 Ersatzkarten](../docs/lehrplan/ersatz-v2.md) mit 50 Plänen und fünf Klangbeispielen geprüft. 61 passende, 542 zu korrigierende und 1’174 unvollständige Eingaben. Vorwissen zu Bildverdeckung und Materialeigenschaften ergänzt und der Zeitbezug der Tonlücke ab dem ersten Ton geklärt. Die Tests verwenden offengelegte Erwartungen.
 - [64 Anwendungen](../docs/lehrplan/kapitel.md) auf 62 Fach- und Klassenpaaren. 320 Merkmale, acht fremdsprachige Hörtexte mit passender Deutung und sechs musikalische Aufträge in den Gegenproben. In Englisch 4 und 5 verrät die Nachricht die gesuchte Bestätigung bzw. den Umweg nicht mehr. Der Quellvergleich erkannte den geänderten Stand von Transferaufgabe.swift. Nach Prüfung der fünf geänderten Zeilen in den englischen Aufträgen wurde die Prüfsumme aktualisiert. Die sechs BNE-Aufgaben blieben unverändert.
