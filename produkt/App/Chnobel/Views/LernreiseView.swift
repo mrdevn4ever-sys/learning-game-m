@@ -102,6 +102,7 @@ struct LernreiseView: View {
     @State private var abfrage: LAContext?
     @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
+    @State private var kartenstimmen = [Reisefach: String]()
     @State private var wiedergabeFehlt = false
     @State private var geprüft = false
     @Environment(\.scenePhase) private var phase
@@ -232,7 +233,16 @@ struct LernreiseView: View {
             .task {
                 guard sitzung == nil else { return }
                 let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
-                if !Task.isCancelled { stimmenID = id; geprüft = true }
+                guard !Task.isCancelled else { return }
+                stimmenID = id
+                kartenstimmen[.deutsch] = id
+                let e = await vortrag.stimme(für: ["en-GB", "en-US"])
+                guard !Task.isCancelled else { return }
+                kartenstimmen[.englisch] = e
+                let f = await vortrag.stimme(für: ["fr-CH", "fr-FR"])
+                guard !Task.isCancelled else { return }
+                kartenstimmen[.franzoesisch] = f
+                geprüft = true
             }
             .onDisappear {
                 sichtbar = false
@@ -629,7 +639,7 @@ struct LernreiseView: View {
             }
             Divider()
             Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                 .font(.body)
             if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                 Button("Bericht sichern") { geschützt(.exportieren) }
@@ -779,31 +789,11 @@ struct LernreiseView: View {
             .font(.headline).accessibilityIdentifier("lernreise-stand")
         ProgressView(value: Double(runde.index + 1), total: Double(runde.karten.count))
             .tint(.teal).accessibilityHidden(true)
-        VStack(alignment: .leading, spacing: 12) {
-            Text(karte.frage)
-                .font(.title.bold()).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
-                .accessibilityLabel(Text(karte.sprechtext(karte.frage)))
-                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("lernreise-frage")
-            if stimmenID != nil && karte.fach != .englisch && karte.fach != .franzoesisch {
-                Button {
-                    var satz = karte.vorlesetext
-                    if runde.tipp { satz += " Tipp. " + karte.tipp }
-                    if let abgabe = runde.abgabe {
-                        satz += " " + karte.sprechtext(rückmeldung(abgabe) + " " + karte.grund)
-                    }
-                    if !runde.ton && runde.abgabe == nil { ändern(.vorlesen, danach: satz) }
-                    else { vorlesen(satz) }
-                } label: {
-                    Label("Karte hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
-                }
-                if wiedergabeFehlt { Tonhinweis() }
-            } else if geprüft && stimmenID == nil && karte.fach != .englisch && karte.fach != .franzoesisch {
-                Text("Keine deutsche Stimme verfügbar. Du kannst die Karte lesen.")
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20).background(karte.farbeHintergrund, in: RoundedRectangle(cornerRadius: 24))
+        Kartenkopf(karte: karte, runde: runde, stimmen: kartenstimmen, bereit: geprüft,
+                   fehlt: wiedergabeFehlt, abspielen: { feld, id in
+                       karteHören(feld, stimme: id, in: runde)
+                   }, anhalten: stoppen)
+            .id(karte.id)
         ForEach(karte.antworten.indices, id: \.self) { i in
             wahlKnopf(runde, karte, i)
         }
@@ -914,6 +904,9 @@ struct LernreiseView: View {
     }
 
     private func wahlKnopf(_ runde: Lernreise.Runde, _ karte: Reisekarte, _ i: Int) -> some View {
+        let plätze: [Kartenstimme.Teil] = [.erste, .zweite, .dritte]
+        let ansage = karte.lesefelder(tipp: false).first { $0.id == plätze[i] }?.gesprochen
+            ?? karte.sprechtext(karte.antworten[i])
         let gewählt = runde.wahl == i
         let passt = runde.abgabe != nil && karte.richtig == i
         return Button { ändern(.wählen(i)) } label: {
@@ -941,7 +934,7 @@ struct LernreiseView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain).disabled(runde.abgabe != nil)
-        .accessibilityLabel(Text(karte.sprechtext(karte.antworten[i]) + (passt ? ". Passende Antwort" : "")))
+        .accessibilityLabel(Text(ansage + (passt ? ". Passende Antwort" : "")))
         .accessibilityAddTraits(gewählt ? .isSelected : [])
         .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
         .accessibilityIdentifier("lernreise-wahl-\(i)")
@@ -985,7 +978,10 @@ struct LernreiseView: View {
             Text(rückmeldung(a)).font(.headline)
             Text(a.karte.grund).accessibilityLabel(Text(a.karte.sprechtext(a.karte.grund)))
             if a.mitTipp { Label("Tipp geöffnet", systemImage: "lightbulb") }
-            if a.tonAngefordert { Label("Vorlesen gewählt", systemImage: "speaker.wave.2") }
+            if a.tonAngefordert {
+                Label("Vorlesen gewählt", systemImage: "speaker.wave.2")
+                Text(a.kartenstimme.bericht).font(.callout)
+            }
         }
         .font(.body).frame(maxWidth: .infinity, alignment: .leading)
         .padding(16).background(.background, in: RoundedRectangle(cornerRadius: 18))
@@ -1030,7 +1026,8 @@ struct LernreiseView: View {
     }
 
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
-    private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil) {
+    private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil,
+                        ton: (Kartenstimme.Bezug, String, String)? = nil) {
         guard sitzung == nil, status == .bereit, !beschäftigt, let ort = schreibort else {
             if case .kapitelfrageV1 = aktion { kapitelFehler = true }
             return
@@ -1050,6 +1047,7 @@ struct LernreiseView: View {
                 if case .kapitelfrageV1 = aktion { kapitel = nil }
                 if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
                 if let danach, sichtbar { vorlesen(danach) }
+                if let ton { tonStarten(ton.0, text: ton.1, stimme: ton.2) }
                 if let lernhilfe, sichtbar, phase == .active { lernstart = .aufgabe(lernhilfe) }
             } catch {
                 stoppen()
@@ -1128,6 +1126,37 @@ struct LernreiseView: View {
         }
     }
 
+    private func karteHören(_ feld: Kartenstimme.Feld, stimme: String, in runde: Lernreise.Runde) {
+        guard phase == .active, sichtbar, !beschäftigt, heft.runde == runde, let karte = runde.karte else { return }
+        var text = feld.gesprochen
+        if let abgabe = runde.abgabe, feld.id == .ganzeKarte {
+            text += " " + karte.sprechtext(rückmeldung(abgabe) + " " + karte.grund)
+        }
+        if vortrag.bearbeitet(text, stimmenID: stimme) { return }
+        stoppen()
+        if runde.abgabe != nil {
+            vortrag.sprich(text, stimmenID: stimme) { wiedergabeFehlt = true }
+        } else if let bezug = runde.bezug(feld.id) {
+            ändern(.kartentonV1(bezug, .anfragen), ton: (bezug, text, stimme))
+        }
+    }
+
+    private func tonStarten(_ bezug: Kartenstimme.Bezug, text: String, stimme: String) {
+        guard sichtbar, phase == .active else { return }
+        vortrag.sprich(text, stimmenID: stimme, gestartet: {
+            tonAntwort(bezug, start: true)
+        }, fehlt: {
+            tonAntwort(bezug, start: false)
+        })
+    }
+
+    private func tonAntwort(_ bezug: Kartenstimme.Bezug, start: Bool) {
+        guard phase == .active, sichtbar, !beschäftigt, let r = heft.runde, r.nummer == bezug.runde,
+              r.karte?.id == bezug.karte, r.abgabe == nil, r.kartenstimme.einträge.count == bezug.nummer else { return }
+        wiedergabeFehlt = !start
+        ändern(.kartentonV1(bezug, .rückmeldung(gestartet: start)))
+    }
+
     private func vorlesen(_ text: String) {
         guard phase == .active, let stimmenID else { return }
         wiedergabeFehlt = false
@@ -1139,6 +1168,96 @@ struct LernreiseView: View {
     private func stoppen() {
         wiedergabeFehlt = false
         vortrag.stoppe()
+    }
+}
+
+/// Die gedruckte Fassung bleibt unverändert. Mit VoiceOver sind Auftrag
+/// und Lerntext einzeln erreichbar. Die Wahl wird erst unten bestätigt.
+@MainActor
+private struct Kartenkopf: View {
+    let karte: Reisekarte
+    let runde: Lernreise.Runde
+    let stimmen: [Reisefach: String]
+    let bereit: Bool
+    let fehlt: Bool
+    let abspielen: (Kartenstimme.Feld, String) -> Void
+    let anhalten: () -> Void
+    @State private var auswahl = false
+
+    var body: some View {
+        let felder = karte.lesefelder(tipp: runde.tipp)
+        VStack(alignment: .leading, spacing: 12) {
+            frage(felder)
+            if let auftrag = felder.first {
+                taste(auftrag)
+                DisclosureGroup(isExpanded: $auswahl) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        lesefassung(felder)
+                        ForEach(felder.dropFirst()) { feld in taste(feld) }
+                        if bereit && felder.contains(where: { stimmen[$0.sprache] == nil }) {
+                            Text("Für einzelne Teile fehlt eine Stimme. Du kannst sie auf der Karte lesen.")
+                                .font(.callout).accessibilityIdentifier("karte-stimme-fehlt")
+                        }
+                        if runde.abgabe == nil && !runde.kartenstimme.einträge.isEmpty {
+                            Text(runde.kartenstimme.bericht).font(.callout)
+                                .accessibilityIdentifier("karte-tonstand")
+                        }
+                    }
+                } label: {
+                    Label("Einzeln hören", systemImage: "list.bullet").frame(minHeight: 44)
+                        .accessibilityIdentifier("karte-einzeln")
+                }
+                if let ganz = felder.last, ganz.id == .ganzeKarte, !auswahl {
+                    taste(ganz)
+                }
+                if !bereit { Text("Stimmen werden gesucht.").font(.callout) }
+                if fehlt { Tonhinweis() }
+                Button("Ton stoppen", action: anhalten)
+                    .frame(minHeight: 44).accessibilityIdentifier("karte-ton-stopp")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20).background(karte.farbeHintergrund, in: RoundedRectangle(cornerRadius: 24))
+    }
+
+    @ViewBuilder private func frage(_ felder: [Kartenstimme.Feld]) -> some View {
+        let text = Text(karte.frage).font(.title.bold()).lineSpacing(5)
+            .fixedSize(horizontal: false, vertical: true)
+        if let auftrag = felder.first, let wort = felder.first(where: { $0.id == .lesetext }) {
+            text.accessibilityRepresentation {
+                VStack {
+                    Text(auftrag.gesprochen).accessibilityAddTraits(.isHeader).accessibilityIdentifier("lernreise-frage")
+                    Text(wort.gesprochen).accessibilityIdentifier("karte-lesetext")
+                }
+            }
+        } else {
+            text.accessibilityLabel(Text(karte.sprechtext(karte.frage)))
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("lernreise-frage")
+        }
+    }
+
+    @ViewBuilder private func lesefassung(_ felder: [Kartenstimme.Feld]) -> some View {
+        if let auftrag = felder.first, let wort = felder.first(where: { $0.id == .lesetext }) {
+            Text(auftrag.text).font(.headline).accessibilityIdentifier("karte-auftrag-text")
+            Text(wort.text).accessibilityLabel(Text(wort.gesprochen))
+                .accessibilityIdentifier("karte-lesen-text")
+            DisclosureGroup("Frage im Wortlaut") { Text(karte.frage) }.frame(minHeight: 44)
+        }
+        Text("Die Antwortknöpfe zum Auswählen findest du unter der Karte.").font(.callout)
+    }
+
+    private func taste(_ feld: Kartenstimme.Feld) -> some View {
+        let id = stimmen[feld.sprache]
+        let titel = feld.id == .ganzeKarte ? "Karte hören" : feld.id.titel + " hören"
+        return Button {
+            if let id { abspielen(feld, id) }
+        } label: {
+            Label(titel, systemImage: "speaker.wave.2.fill")
+                .multilineTextAlignment(.leading).frame(minHeight: 44)
+        }
+        .disabled(id == nil)
+        .accessibilityValue(id != nil ? feld.sprache.titel : (bereit ? "Keine Stimme verfügbar" : "Wird geladen"))
+        .accessibilityIdentifier("karte-ton-" + feld.id.rawValue)
     }
 }
 

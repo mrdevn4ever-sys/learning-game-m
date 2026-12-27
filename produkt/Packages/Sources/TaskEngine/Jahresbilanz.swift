@@ -43,7 +43,7 @@ public struct Jahresbilanz: Sendable {
             guard let letzte else { return "Noch keine bestätigte Wahl im Modultest." }
             var satz = letzte.passt ? "Die letzte Wahl passte." : "Die letzte Wahl passte noch nicht."
             satz += letzte.mitTipp ? " Der Kartentipp war offen." : " Der Kartentipp blieb zu."
-            if letzte.tonAngefordert { satz += " Vorlesen wurde angefragt." }
+            if letzte.tonAngefordert { satz += " Vorlesen wurde angefragt. " + letzte.kartenstimme.bericht }
             if abgaben > 1 {
                 satz += letzteWarNeu ? " Das war hier die erste bestätigte Wahl zu dieser Frage." : " Zu dieser Frage hast du hier schon früher eine Wahl bestätigt."
                 if let abstand {

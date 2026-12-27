@@ -2,6 +2,8 @@
 
 [Produktstand 252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) · [Lauf auf dem Apple-Runner](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) · [Abnahmebedingungen](abnahme.md)
 
+Die [Vorlesefunktion](kartenstimme.md) trennt Auftrag, Lesetext und Antworten. Alle 441 Modulfragen bieten nach einer unpassenden Wahl einen passenden Prüfschritt an.
+
 Im [aktuellen Modultest](modultransfer.md) gibt es je Abschnitt drei Fragen und eine zeitabhängige Auswahl. Die Jahresbilanz enthält seit der [Ergänzung um 64 praktische Jahresaufträge](jahresaufgaben.md) auch eigene Aufgaben mit jeweils einer separaten Kontrollfrage, einer freiwilligen Selbstauskunft und einer veränderten Folgeaufgabe. Die bisherigen vier Zugänge bleiben erhalten.
 
 ## Eine Frage vom ersten Versuch bis zur Wiederholung

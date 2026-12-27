@@ -689,7 +689,7 @@ actor Lesestimme {
             if bereit || gestartet { ton.stop() }
             player = nil
             schlüssel = []
-            return true
+            return false
         }
         guard gestartet else { return false }
         player = ton
@@ -698,7 +698,7 @@ actor Lesestimme {
     }
 
     func sprich(_ text: String, stimmenID: String) async -> Bool {
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return false }
         abbrechen()
         let id = nummer
         if let player, schlüssel == [text, stimmenID] {
@@ -710,9 +710,9 @@ actor Lesestimme {
         }
         player = nil
         schlüssel = []
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return false }
         let spur = await synthetisieren(text, stimmenID: stimmenID, id: id)
-        guard id == nummer, !Task.isCancelled else { return true }
+        guard id == nummer, !Task.isCancelled else { return false }
         guard let spur else { return false }
         Self.probe("Aufbau")
         guard let neu = try? AVAudioPlayer(data: spur) else { return false }
@@ -781,14 +781,14 @@ actor Lesestimme {
 
     /// Klang und Sprache teilen einen Player und dieselbe Abbruchlogik.
     func spielen(_ klang: @Sendable () -> Data) -> Bool {
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return false }
         abbrechen()
         player = nil
         schlüssel = []
         _ = AVAudioSession.sharedInstance()
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return false }
         let daten = klang()
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return false }
         guard let neu = try? AVAudioPlayer(data: daten) else { return false }
         return starten(neu, mit: [])
     }
@@ -824,6 +824,10 @@ final class Vorleseauftrag {
 
     func stimme(für sprachen: [String]) async -> String? {
         await dienst.stimme(für: sprachen)
+    }
+
+    func bearbeitet(_ text: String, stimmenID: String) -> Bool {
+        inArbeit == [text, stimmenID]
     }
 
     func sprich(_ text: String, stimmenID: String, fehlt: @escaping @MainActor @Sendable () -> Void) {

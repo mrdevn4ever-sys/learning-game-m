@@ -145,3 +145,7 @@ Die [64 Jahresaufträge](lehrplan/jahresaufgaben.md) mit Kontrollfragen, Hinweis
 ## Anwendungsfragen im Modultest am 28. Dezember 2026
 
 Die [147 dritten Varianten](../produkt/inhalte/lernreise/modultransfer-v1.json) einschliesslich Beispielen, Anschlussaufträgen, Vergleichstexten und 294 wahlbezogenen Hinweisen wurden für Chnobel synthetisch erstellt. Sie sind den bestehenden Abschnitten und Lernseiten zugeordnet. Die [technische Gegenprobe](lehrplan/modultransfer.md) verwendet dieselben eigenen Fragen mit geänderter Reihenfolge der Optionen. Keine neuen Medien, externen Aufnahmen, Buchseiten oder personenbezogenen Daten. Die unabhängige Rechteprüfung bleibt offen.
+
+## Getrennte Lesefassungen und Prüfschritte am 28. Dezember 2026
+
+Die [132 Sprechfassungen](../produkt/Packages/Sources/TaskEngine/Kartentexte.swift) beruhen auf den eigenen Chnobel-Karten. Die [588 Prüfschritte](../produkt/inhalte/lernreise/modulhinweise-v1.json) sind eigene synthetische Texte zu den vorhandenen Optionen. Die App verwendet die auf dem Gerät verfügbaren Systemstimmen. Es werden keine neuen Audiodateien oder Stimmen verteilt. Für die unabhängige Prüfung gelten die [offenen Abschlussbedingungen](lehrplan/abnahme.md).

@@ -4,7 +4,7 @@ import Testing
 @testable import Chnobel
 
 /// Für Kaltstarts jeden Fall in einem eigenen Testprozess ausführen.
-/// Im Gesamtlauf greifen die drei Fälle nacheinander auf die Tondienste zu.
+/// Im Gesamtlauf greifen die Fälle nacheinander auf die Tondienste zu.
 @Suite(.serialized)
 struct TonpfadTests {
     private func deutscheStimme(_ dienst: Lesestimme) async throws -> String {
@@ -63,6 +63,59 @@ struct TonpfadTests {
         }
         #expect(positiv >= rate / 100)
         #expect(negativ >= rate / 100)
+    }
+
+    @Test func abbruchVorSyntheseErzeugtKeineStartbestaetigung() async throws {
+        let dienst = Lesestimme()
+        let storniert = Task.detached {
+            withUnsafeCurrentTask { aufgabe in aufgabe?.cancel() }
+            let sprache = await dienst.sprich("Wer malt?", stimmenID: "nicht-verwendet")
+            let musik = await dienst.spielen { Data() }
+            return [sprache, musik]
+        }
+        let starts = await storniert.value
+        try Task.checkCancellation()
+        #expect(starts == [false, false])
+    }
+
+    @Test func getrennteSprachspurenFuerAuftragLesetextUndAntworten() async throws {
+        let dienst = Lesestimme()
+        let namen: [Reisefach: [String]] = [
+            .deutsch: ["de-CH", "de-DE"], .englisch: ["en-GB", "en-US"], .franzoesisch: ["fr-CH", "fr-FR"]
+        ]
+        var stimmen = [Reisefach: String]()
+        for (fach, codes) in namen {
+            let kennung = await dienst.stimme(für: codes)
+            try Task.checkCancellation()
+            let id: String = try #require(kennung, "Systemstimme für \(fach.titel) fehlt.")
+            stimmen[fach] = id
+        }
+        let aufgaben: [(String, [Kartenstimme.Teil])] = [
+            ("deutsch-1-spur-v1", [.auftrag, .lesetext, .erste, .zweite, .dritte]),
+            ("englisch-3-farbe-v1", [.lesetext]), ("franzoesisch-5-menge-v1", [.lesetext])
+        ]
+        var spuren = Set<Data>()
+        for (id, teile) in aufgaben {
+            let karte = try #require(ReiseKarten.aktuell.first { $0.id == id })
+            for teil in teile {
+                let feld = try #require(karte.lesefelder(tipp: false).first { $0.id == teil })
+                let stimme = try #require(stimmen[feld.sprache])
+                let daten = await dienst.sprachspur(feld.gesprochen, stimmenID: stimme)
+                try Task.checkCancellation()
+                let spur = try #require(daten)
+                try #require(spur.count > 44 && spur.count.isMultiple(of: 2))
+                #expect(String(decoding: spur.prefix(4), as: UTF8.self) == "RIFF")
+                var bewegt = 0
+                for i in stride(from: 44, to: spur.count, by: 2) {
+                    let wert = Int16(bitPattern: UInt16(spur[i]) | (UInt16(spur[i + 1]) << 8))
+                    if abs(Int(wert)) > 32 { bewegt += 1 }
+                }
+                #expect(bewegt > 100)
+                #expect(!spuren.contains(spur))
+                spuren.insert(spur)
+            }
+        }
+        #expect(spuren.count == 7)
     }
 
     @Test func musikMitZweiStartsOhneStimme() async throws {

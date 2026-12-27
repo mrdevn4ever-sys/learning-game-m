@@ -31,7 +31,10 @@ public extension Lernreise {
                 zeilen.append("Zum Nachprüfen · " + schritt)
             }
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
-            if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+            if a.tonAngefordert {
+                zeilen.append("Vorlesen angefordert.")
+                zeilen.append(a.kartenstimme.bericht)
+            }
         }
         if !sprache.einträge.isEmpty {
             zeilen += ["", "Wortkarten und Nachrichten",

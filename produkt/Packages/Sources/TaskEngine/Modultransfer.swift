@@ -50,10 +50,15 @@ extension Modulfrage {
     /// Die Lage der Antwortknöpfe ändert sich bei der Ziehung. Entscheidend
     /// ist der Text der bestätigten Wahl. Der Hinweis ist keine Diagnose.
     public func prüfschritt(für antwort: Lernreise.Antwort) -> String? {
-        guard variante == "C", antwort.karte.id == id, !antwort.passt,
-              antwort.karte.antworten.indices.contains(antwort.wahl),
-              let t = Modultransfer.alle[abschnitt] else { return nil }
-        switch antwort.karte.antworten[antwort.wahl] {
+        let k = antwort.karte
+        guard k.id == id, k.frage == karte.frage, k.fach == karte.fach, k.stufe == karte.stufe,
+              k.antworten.indices.contains(antwort.wahl), k.antworten.indices.contains(k.richtig),
+              k.antworten[k.richtig] == karte.antworten[karte.richtig], !antwort.passt,
+              k.antworten.sorted() == karte.antworten.sorted() else { return nil }
+        let text = k.antworten[antwort.wahl]
+        if variante != "C" { return Modulhinweis.alle[id]?[text] }
+        guard let t = Modultransfer.alle[abschnitt] else { return nil }
+        switch text {
         case t.falsch1: return t.hinweis1
         case t.falsch2: return t.hinweis2
         default: return nil

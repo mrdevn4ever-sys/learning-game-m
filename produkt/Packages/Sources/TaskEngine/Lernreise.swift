@@ -9,6 +9,7 @@ public struct Lernreise: Equatable, Sendable {
         public let wahl: Int
         public let mitTipp: Bool
         public let tonAngefordert: Bool
+        public let kartenstimme: Kartenstimme
         public let zeit: Int64
         public var passt: Bool { wahl == karte.richtig }
     }
@@ -23,6 +24,7 @@ public struct Lernreise: Equatable, Sendable {
         public fileprivate(set) var wahl: Int?
         public fileprivate(set) var tipp = false
         public fileprivate(set) var ton = false
+        public fileprivate(set) var kartenstimme = Kartenstimme()
         public fileprivate(set) var antworten = [Antwort]()
 
         public var karte: Reisekarte? { karten.indices.contains(index) ? karten[index] : nil }
@@ -64,6 +66,7 @@ public struct Lernreise: Equatable, Sendable {
         case wählen(Int)
         case tipp
         case vorlesen
+        case kartentonV1(Kartenstimme.Bezug, Kartenstimme.Schritt)
         case prüfen
         case weiter
         case modulAuslassenV1
@@ -287,9 +290,16 @@ public struct Lernreise: Equatable, Sendable {
             stufe = alt.stufe
             runde = alt
         case .beenden:
-            guard let alt = runde else { return false }
+            guard var alt = runde else { return false }
+            alt.kartenstimme.unterbrechen()
             if !alt.fertig { pausen.append(alt) }
             runde = nil
+        case .kartentonV1(let bezug, let schritt):
+            guard var aktuell = runde, let karte = aktuell.karte, aktuell.abgabe == nil,
+                  aktuell.kartenstimme.anwenden(schritt, bezug: bezug, runde: aktuell.nummer,
+                                                karte: karte, tipp: aktuell.tipp) else { return false }
+            aktuell.ton = true
+            runde = aktuell
         case .wählen, .tipp, .vorlesen, .prüfen, .weiter, .modulAuslassenV1:
             guard var aktuell = runde, let karte = aktuell.karte else { return false }
             if aktion == .weiter || aktion == .modulAuslassenV1 {
@@ -303,8 +313,10 @@ public struct Lernreise: Equatable, Sendable {
                 aktuell.wahl = nil
                 aktuell.tipp = false
                 aktuell.ton = false
+                aktuell.kartenstimme = Kartenstimme()
             } else {
                 guard aktuell.abgabe == nil else { return false }
+                aktuell.kartenstimme.unterbrechen()
                 switch aktion {
                 case .wählen(let position):
                     guard karte.antworten.indices.contains(position), aktuell.wahl != position else { return false }
@@ -315,10 +327,11 @@ public struct Lernreise: Equatable, Sendable {
                 case .vorlesen:
                     guard !aktuell.ton else { return false }
                     aktuell.ton = true
+                    aktuell.kartenstimme.frühereAnfrage = true
                 case .prüfen:
                     guard let wahl = aktuell.wahl else { return false }
                     let antwort = Antwort(karte: karte, kanton: kanton, wahl: wahl, mitTipp: aktuell.tipp,
-                                          tonAngefordert: aktuell.ton, zeit: zeit)
+                                          tonAngefordert: aktuell.ton, kartenstimme: aktuell.kartenstimme, zeit: zeit)
                     aktuell.antworten.append(antwort)
                     verlauf.append(antwort)
                 default: return false

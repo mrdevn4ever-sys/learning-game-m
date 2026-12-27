@@ -2,6 +2,49 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testLesetextAuftragUndAntwortenBleibenGetrennt() {
+        let app = start()
+        tippe("lernreise-fach-deutsch", app)
+        for _ in 0..<2 {
+            tippe("lernreise-wahl-0", app)
+            tippe("lernreise-pruefen", app)
+            tippe("lernreise-weiter", app)
+            XCTAssertTrue(element("lernreise-feedback", app).waitForNonExistence(timeout: 8))
+        }
+        tippe("karte-einzeln", app)
+        XCTAssertEqual(finde("karte-auftrag-text", app).label, "Wer malt?")
+        XCTAssertEqual(finde("karte-lesen-text", app).label, "Mia malt. Ueli singt.")
+        for teil in ["auftrag", "lesetext", "erste", "zweite", "dritte", "ganzeKarte"] {
+            XCTAssertTrue(finde("karte-ton-" + teil, app).exists)
+        }
+        XCTAssertFalse(element("karte-ton-tipp", app).exists)
+        XCTAssertFalse(element("karte-tonstand", app).exists)
+        XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+        tippe("lernreise-tipp", app)
+        XCTAssertTrue(finde("karte-ton-tipp", app).exists)
+        XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+        XCTAssertFalse(element("karte-tonstand", app).exists)
+        tippe("karte-einzeln", app)
+        tippe("lernreise-wahl-0", app)
+        tippe("lernreise-pruefen", app)
+        XCTAssertTrue(finde("lernreise-feedback", app).exists)
+    }
+
+    @MainActor func testModulhinweisPasstZurWahlImGrundpaar() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("pruefheft-start-mathematik", app)
+        XCTAssertTrue(finde("lernreise-frage", app).label.contains("Dosen"))
+        XCTAssertFalse(element("modul-pruefschritt", app).exists)
+        tippe("lernreise-wahl-1", app)
+        XCTAssertEqual(finde("lernreise-wahl-1", app).label, "3")
+        tippe("lernreise-pruefen", app)
+        XCTAssertTrue(finde("modul-pruefschritt", app).label.contains("offenen Dosen"))
+        tippe("lernreise-weiter", app)
+        XCTAssertTrue(element("modul-pruefschritt", app).waitForNonExistence(timeout: 8))
+    }
+
     @MainActor func testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl() {
         let app = start()
         func öffnen() {
