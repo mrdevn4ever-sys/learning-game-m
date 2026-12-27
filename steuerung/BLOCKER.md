@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand d476ff6 am 28. Dezember 2026
+
+Für [d476ff6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d476ff627f6808d8bcbe9acd8797658a9c6ed93b) wurde die [Apple-Diagnose 52185085503](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503) angefordert. Für diese Fassung sind die 150 nativen Fälle noch nicht bestätigt. Die neuen Bedienwege prüfen die Wiederaufnahme einer offenen Kontrollwahl und den zweiten Auftrag mit getrennter eigener Einschätzung. Die auf 73e7da9 abgebrochene Typprüfung in LernreiseView.swift und frühere Gerätebefunde sind erst durch erfolgreiche aktuelle Läufe geschlossen.
+
+Die [Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) verwenden die bisherigen Kapitel als fachlichen Bezug. Die Gleichwertigkeit der neuen Tätigkeiten und ihre inhaltliche Tiefe sind noch nicht unabhängig geprüft. In Musik entstehen Klänge durch das Kind. Die Bildschirmaufgaben im Sport betreffen das Planen. Ob gesungen, gebaut oder eine Bewegung ausgeführt wurde, kann die App nicht aus einer Antwort ableiten. Die Wiederholungsabstände und die eigene Einschätzung erlauben keine Aussage über dauerhafte Beherrschung.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Die unabhängigen Prüfungen einschliesslich Sicherheit, Datenschutz, Rechten und Barrierefreiheit, der geschützte Signierzugang mit passender App-ID und der App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand ed4ae5c am 27. Dezember 2026
 
 Für [ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ed4ae5cc1ca5490eebccacde7ac78613b9a337cf) wurde die [Apple-Diagnose 52183455298](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298) angefordert. Für diese Fassung sind die 148 nativen Fälle noch nicht bestätigt. Die neuen Bedienwege betreffen Darstellungswechsel, Quellen, die Korrektur einer falschen Annahme und persönliche Eingaben.

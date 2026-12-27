@@ -3,11 +3,21 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-27
+LETZTE_AKTUALISIERUNG: 2026-12-28
+
+## Praktische Jahresaufträge am 28. Dezember 2026
+
+Aktueller Produktstand [d476ff6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d476ff627f6808d8bcbe9acd8797658a9c6ed93b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Die [64 Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) enthalten jeweils eine eigene praktische Aufgabe, drei Hilfestufen, eine Kontrollfrage, einen Prüfpunkt und einen veränderten Folgeauftrag mit Vergleich. Pro Kanton sind 62 in den 60 vorgesehenen Fach- und Klassenkombinationen verfügbar. Die neuen Texte ergänzen die bestehenden 64 Kapitelaufgaben.
+- Die Jahresmappe speichert den Verlauf im lokalen Reisejournal. Die bestätigte Antwort, die Angaben des Kindes zum Vorgehen und die beiden Einschätzungen sind getrennt. Zeitvergleich, Tonbeleg und Grenzen werden ausgewiesen. Freie Entwürfe bleiben flüchtig.
+- Alle 64 Zweitantworten stimmten nach den beiden Nachprüfungen überein. 64 einzeln vertauschte Schlüssel fielen auf. Die Ablauftests prüften 992 Kombinationen, zusätzlich Neustart, Löschung, konkurrierende Speicherung, Sprachwechsel und Uhrfehler.
+- 931 Swift-Tests in 99 Suites lokal bestanden, beide Berichte abgeglichen. 334 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 157 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die zwei Stufenlisten, 276 Hefte und 47 Lesestände sind abgeglichen.
+- Die [Apple-Diagnose 52185085503](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503) bindet 931 Pakettests, 39 Speicherfälle, drei Tonprüfungen und 108 Oberflächenfälle an d476ff6. [Apple-Ausführung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
 
 ## Quellen und Anschlussfragen am 27. Dezember 2026
 
-Aktueller Produktstand [ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ed4ae5cc1ca5490eebccacde7ac78613b9a337cf). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ed4ae5cc1ca5490eebccacde7ac78613b9a337cf). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Die [Offline-Fragehilfe](../docs/lehrplan/fragehilfe.md) bietet 24 datierte Wissenskarten, 134 Suchformen, 48 Querverweise, drei Erklärungstiefen, typische Irrtümer, Zeichenaufträge und verdeckte Vergleiche. Im geschützten Bericht stehen alle Quellen ohne Nutzungsbezug. Fragen und Skizzen werden nicht in den Lernstand übernommen.
 - Eine gewählte Lernseite unterstützt Anschlussfragen. Bei «teilen» fragt die Suche nach der Bedeutung. Die Schutzregeln berücksichtigen weitere Hilferufe und Kontaktangaben. Die umgekehrte Formfrage, Zahleneigenschaften und mehrdeutige Übersetzungen haben eigene Kontrollen.
