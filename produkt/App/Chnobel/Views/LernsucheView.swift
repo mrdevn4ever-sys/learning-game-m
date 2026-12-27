@@ -93,6 +93,7 @@ struct LernsucheView: View {
                 beispiel("Ist 7 eine gerade Zahl?", "number")
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
                 beispiel("Vermuten und nachforschen", "lightbulb")
+                beispiel("Praktisch üben", "hand.tap")
                 if stufe >= 3 { beispiel("Hören und weitergeben", "ear") }
             }
         case .zuLang:
@@ -174,7 +175,9 @@ struct LernsucheView: View {
     private func werkstätten(_ ids: [String]) -> some View {
         Section {
             ForEach(ids, id: \.self) { id in
-                if let fall = Forscherfall.alle.first(where: { $0.id == id }) {
+                if let praxis = Praxisangebot.auswahl(kanton, klasse: stufe).first(where: { $0.id == id }) {
+                    Praxislink(angebot: praxis, suche: true)
+                } else if let fall = Forscherfall.alle.first(where: { $0.id == id }) {
                     NavigationLink { ForscherView(fall) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             Label(fall.titel, systemImage: "lightbulb").font(.headline)

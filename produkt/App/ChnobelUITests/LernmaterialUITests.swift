@@ -27,6 +27,131 @@ final class LernmaterialUITests: XCTestCase {
         ziel.tap()
     }
 
+    @MainActor private func praxis(_ fach: String, _ klasse: Int, _ app: XCUIApplication) {
+        if klasse != 1 {
+            tippe("lernreise-klasse", app)
+            let stufe = app.buttons["\(klasse). Klasse"]
+            XCTAssertTrue(stufe.waitForExistence(timeout: 8))
+            stufe.tap()
+        }
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-" + fach, app)
+        tippe("praxis-\(fach)-\(klasse)-praxisweg-v1", app)
+    }
+
+    @MainActor func testRhythmGridSeparatesPatternFromTiming() {
+        let app = start()
+        praxis("musik", 1, app)
+        tippe("puls-legen", app)
+        for art in ["stark", "leicht", "stark", "leicht"] { tippe("puls-" + art, app) }
+        tippe("puls-pruefen", app)
+        let vergleich = element("puls-vergleich", app)
+        XCTAssertTrue(vergleich.waitForExistence(timeout: 8))
+        XCTAssertTrue(vergleich.label.contains("Die Abstände passen."))
+        XCTAssertTrue(vergleich.label.contains("Die Betonungen passen."))
+        XCTAssertTrue(vergleich.label.contains("keine Zeitmessung"))
+        tippe("puls-weiter", app)
+        XCTAssertTrue(vergleich.waitForNonExistence(timeout: 8))
+    }
+
+    @MainActor func testWorkshopDateSurvivesRelaunchAndCanBeRemoved() {
+        let app = start()
+        let id = "deutsch-1-tor-forschen-v1"
+        tippe("lernreise-termine", app)
+        tippe("termine-wahl-" + id, app)
+        let morgen = app.buttons["In 24 Stunden"]
+        XCTAssertTrue(morgen.waitForExistence(timeout: 8))
+        morgen.tap()
+        let datum = element("termine-datum-" + id, app)
+        XCTAssertTrue(datum.waitForExistence(timeout: 8))
+        XCTAssertTrue(datum.label.contains("Wiederholen ab"))
+        let wann = datum.label
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-termine", app)
+        XCTAssertTrue(datum.waitForExistence(timeout: 8))
+        XCTAssertEqual(datum.label, wann)
+        tippe("termine-wahl-" + id, app)
+        let weg = app.buttons["Von der Liste nehmen"]
+        XCTAssertTrue(weg.waitForExistence(timeout: 8))
+        weg.tap()
+        XCTAssertTrue(datum.waitForNonExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-termine", app)
+        XCTAssertTrue(element("termine-start-" + id, app).waitForExistence(timeout: 8))
+        XCTAssertFalse(datum.exists)
+    }
+
+    @MainActor func testThreeShapesAndNextBlankCanvas() {
+        let app = start()
+        praxis("gestalten", 1, app)
+        let auftrag = element("bild-auftrag", app)
+        XCTAssertTrue(auftrag.waitForExistence(timeout: 8))
+        let vorher = auftrag.label
+        for i in 0..<3 { tippe("bild-feld-\(i)", app) }
+        tippe("bild-pruefen", app)
+        let vergleich = element("bild-ergebnis", app)
+        XCTAssertTrue(vergleich.waitForExistence(timeout: 8))
+        XCTAssertTrue(vergleich.label.contains("Drei gleiche Formen"))
+        tippe("bild-weiter", app)
+        XCTAssertTrue(vergleich.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(auftrag.waitForExistence(timeout: 8))
+        XCTAssertNotEqual(auftrag.label, vorher)
+        XCTAssertFalse(element("bild-rueckgaengig", app).isEnabled)
+    }
+
+    @MainActor func testSameEnvelopeWithAChangedPlan() {
+        let app = start()
+        praxis("technik", 2, app)
+        tippe("bau-feld-0-1", app)
+        tippe("bau-feld-1-0", app)
+        tippe("bau-pruefen", app)
+        let bericht = element("bau-ergebnis", app)
+        XCTAssertTrue(bericht.waitForExistence(timeout: 8))
+        XCTAssertTrue(bericht.label.contains("Karte bleibt"))
+        tippe("bau-feld-0-2", app)
+        tippe("bau-pruefen", app)
+        let änderung = element("bau-aenderung", app)
+        XCTAssertTrue(änderung.waitForExistence(timeout: 8))
+        XCTAssertTrue(änderung.label.contains("Boden"))
+        XCTAssertTrue(bericht.label.contains("Karte bleibt"))
+        tippe("bau-weiter", app)
+        XCTAssertTrue(bericht.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(änderung.exists)
+    }
+
+    @MainActor func testSportPlanAndOptionalReportStaySeparate() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-beispiel-hand.tap", app)
+        tippe("lernsuche-sport-1-praxisweg-v1", app)
+        for i in [0, 1, 0, 0] { tippe("sportplan-wahl-\(i)", app) }
+        tippe("sportplan-pruefen", app)
+        let text = element("sportplan-antwort", app)
+        XCTAssertTrue(text.waitForExistence(timeout: 8))
+        XCTAssertTrue(text.label.contains("Schritt 4"))
+        XCTAssertFalse(element("sportplan-gemacht", app).exists)
+        tippe("sportplan-verbessern", app)
+        tippe("sportplan-wahl-1", app)
+        tippe("sportplan-pruefen", app)
+        XCTAssertTrue(text.waitForExistence(timeout: 8))
+        XCTAssertTrue(text.label.contains("Höhe nach jedem Bild"))
+        tippe("sportplan-gemacht", app)
+        tippe("sportplan-weiter", app)
+        for i in [1, 1, 0, 0] { tippe("sportplan-wahl-\(i)", app) }
+        tippe("sportplan-pruefen", app)
+        tippe("sportplan-weiter", app)
+        let grenze = element("sportplan-grenze", app)
+        XCTAssertTrue(grenze.waitForExistence(timeout: 8))
+        XCTAssertTrue(grenze.label.contains("keine Bewegung"))
+        XCTAssertTrue(app.staticTexts["Deine Angabe · Ausprobiert"].exists)
+        XCTAssertTrue(app.staticTexts["Deine Angabe · Keine Angabe"].exists)
+    }
+
     @MainActor func testEnglishMessageSeparatesReadingHelpAndTheNextAttempt() {
         let app = start()
         tippe("lernreise-klasse", app)

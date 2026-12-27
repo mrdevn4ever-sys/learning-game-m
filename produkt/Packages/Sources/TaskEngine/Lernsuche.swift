@@ -136,6 +136,17 @@ public struct Lernsuche: Sendable {
                                 "Sprachmittlung " + fach.titel] { eintragen(begriff, serie.id) }
             }
         }
+        for p in Praxisangebot.auswahl(kanton, klasse: stufe) {
+            for name in [p.titel, "Praxis", "Selber machen", "Praktisch üben",
+                         p.fach.titel + " üben", p.fach.rawValue + " üben"] { eintragen(name, p.id) }
+            switch p.fach {
+            case .sport: eintragen("Sportplan", p.id)
+            case .musik: eintragen("Rhythmus üben", p.id)
+            case .technik: eintragen("Bauatelier", p.id)
+            case .gestalten: eintragen("Bildatelier", p.id)
+            default: break
+            }
+        }
         werkstätten = übungen
         seiten = liste
         wörter = paare

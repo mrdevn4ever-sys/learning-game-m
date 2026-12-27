@@ -1,5 +1,14 @@
 import Foundation
 
+extension Praxisangebot {
+    public static let alle = Pulswerkstatt.angebote + Bildatelier.angebote + Bauatelier.angebote + Sportplan.angebote
+
+    public static func auswahl(_ ort: Reisekanton, klasse: Int) -> [Self] {
+        let aktiv = ort.fächer(stufe: klasse)
+        return alle.filter { $0.klasse == klasse && aktiv.contains($0.fach) }
+    }
+}
+
 /// Eine gemeinsame Suche für das unveränderte Stufenregister und die
 /// zusätzlichen Teilaufgaben. Kein Zugriff auf Hefte oder Lernstände.
 public struct Werkstattregister: Sendable {
@@ -10,6 +19,7 @@ public struct Werkstattregister: Sendable {
         public let nachrichten: Int
 
         public let vorgriff: Bool
+        public var praxis: Bool { id.hasSuffix("-praxisweg-v1") }
     }
 
     public let kanton: Reisekanton
@@ -36,6 +46,10 @@ public struct Werkstattregister: Sendable {
                 grenze: "Chnobel vergleicht bekannte deutsche Formulierungen. Mit der Lesefassung lässt sich Hörverstehen allein nicht beurteilen. Ein Tonstart belegt kein Zuhören. Die Aussprache bleibt offen.",
                 klasse: serie.stufe, fach: fach, nachrichten: serie.meldungen.count, vorgriff: false
             ))
+        }
+        for p in Praxisangebot.alle where kanton.fächer(stufe: p.klasse).contains(p.fach) {
+            auswahl.append(.init(id: p.id, code: p.code, titel: p.titel, ziel: p.ziel, grenze: p.grenze,
+                                 klasse: p.klasse, fach: p.fach, nachrichten: 0, vorgriff: false))
         }
         angebote = auswahl
         gruppen = Dictionary(grouping: auswahl, by: \.code)

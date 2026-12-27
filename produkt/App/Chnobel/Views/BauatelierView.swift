@@ -1,0 +1,383 @@
+import SwiftUI
+import TaskEngine
+
+@MainActor
+struct BauatelierView: View {
+    let klasse: Int
+
+    var body: some View {
+        if let start = Bauatelier(klasse: klasse) {
+            Werkbank(start).id(klasse)
+        } else {
+            Text("Für diese Klasse gibt es hier keinen Bauplan.")
+        }
+    }
+}
+
+@MainActor
+private struct Werkbank: View {
+    @State private var runde: Bauatelier
+    @State private var stimme: String?
+    @State private var gesucht = false
+    @State private var fehler = false
+    @State private var ton = Vorleseauftrag()
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: Ort?
+    private enum Ort: Hashable { case oben, plan, tipp, bericht }
+
+    init(_ start: Bauatelier) {
+        _runde = State(initialValue: start)
+    }
+
+    var body: some View {
+        ScrollViewReader { seite in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(runde.fertig ? "Dein letzter Vergleich" : runde.zweite ? "2 von 2 · Neuer Auftrag" : "1 von 2 · Mein Entwurf")
+                        .font(.headline).foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader).id(Ort.oben)
+                        .accessibilityFocused($fokus, equals: .oben)
+                    if gesucht && stimme == nil {
+                        Text("Keine Stimme gefunden. Lies zusammen mit jemandem.").font(.callout)
+                    } else if fehler { Tonhinweis() }
+                    if !runde.fertig {
+                        Text(runde.auftrag).font(.title2.bold())
+                        Text(runde.wissen)
+                        vorlesen("Auftrag hören", runde.auftrag + " " + runde.wissen)
+                    }
+                    skizze
+                    if !runde.fertig {
+                        bearbeiten(seite)
+                    }
+                    if let ergebnis = runde.aktuell {
+                        bericht(ergebnis, seite)
+                    }
+                }
+                .font(.title3)
+                .frame(maxWidth: 650, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(runde.angebot.titel)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { ton.stoppe() } label: { Label("Ton stoppen", systemImage: "stop.circle") }
+            }
+        }
+        .task {
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            gesucht = true
+        }
+        .onDisappear { ton.stoppe() }
+        .onChange(of: phase) { if phase != .active { ton.stoppe() } }
+    }
+
+    private var skizzenton: String {
+        var text = ""
+        if runde.klasse == 3 {
+            let erste = runde.obererFaden.map { $0 == 0 ? "darüber" : "darunter" }
+            let gruppe = runde.fremderFaden.map { $0 == 0 ? "darüber" : "darunter" }
+            text = "Erste Reihe. " + erste.joined(separator: ", ") + ". Andere Gruppe. " + gruppe.joined(separator: ", ") + ". "
+        } else if runde.klasse == 6 {
+            for (i, probe) in runde.proben.enumerated() {
+                text += runde.felder[1].werte[i] + ". " + probe.text + ". "
+            }
+        }
+        return text + "Dein Plan. " + runde.beschreibung(runde.wahl)
+    }
+
+    private var skizze: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Meine Skizze", systemImage: "pencil.and.ruler").font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: .plan).id(Ort.plan)
+            Bauzeichnung(runde: runde)
+            Text(runde.beschreibung(runde.wahl)).font(.callout)
+            vorlesen("Skizze hören", skizzenton)
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    @ViewBuilder private func bearbeiten(_ seite: ScrollViewProxy) -> some View {
+        ForEach(runde.felder.indices, id: \.self) { i in
+            let feld = runde.felder[i]
+            VStack(alignment: .leading, spacing: 8) {
+                Text(feld.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                vorlesen("Möglichkeiten hören", feld.titel + ". " + feld.werte.joined(separator: ". "))
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 8)], alignment: .leading) {
+                    ForEach(feld.werte.indices, id: \.self) { j in
+                        let gewählt = runde.wahl[i] == j
+                        Button {
+                            ton.stoppe()
+                            runde.wählen(i, j)
+                        } label: {
+                            Label(feld.werte[j], systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                                .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityLabel(Text(feld.titel + ", " + feld.werte[j]))
+                        .accessibilityAddTraits(gewählt ? .isSelected : [])
+                        .accessibilityIdentifier("bau-feld-\(i)-\(j)")
+                    }
+                }
+            }
+        }
+        Button { zeige(.plan, seite) } label: {
+            Label("Zur Skizze", systemImage: "arrow.up.circle").frame(minHeight: 44)
+        }
+        Button {
+            ton.stoppe()
+            runde.zurück()
+        } label: { Label("Rückgängig", systemImage: "arrow.uturn.backward").frame(minHeight: 44) }
+            .disabled(!runde.zurückMöglich).accessibilityIdentifier("bau-zurueck")
+        if runde.hilfen > 0 {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Denkhilfe").font(.headline).accessibilityFocused($fokus, equals: .tipp).id(Ort.tipp)
+                let hilfe = runde.hilfetexte.prefix(runde.hilfen).joined(separator: "\n")
+                Text(hilfe)
+                vorlesen("Hilfe hören", hilfe)
+                if runde.hilfen == 3 {
+                    let beispiel = runde.beschreibung(runde.beispiel)
+                    Text("Ein möglicher Plan").font(.headline)
+                    Text(beispiel)
+                    vorlesen("Beispiel hören", beispiel)
+                    Button("Vorlage in meine Skizze laden") {
+                        runde.laden()
+                        zeige(.plan, seite)
+                    }.frame(minHeight: 44).accessibilityIdentifier("bau-vorlage")
+                }
+            }
+        }
+        if runde.hilfen < 3 {
+            Button(["Gib mir einen Tipp", "Zeig mir einen Schritt", "Zeig mir ein Beispiel"][runde.hilfen]) {
+                runde.helfen()
+                zeige(.tipp, seite)
+            }.frame(minHeight: 44).accessibilityIdentifier("bau-hilfe")
+        }
+        if !runde.vollständig { Text("Wähle für jedes Feld eine Möglichkeit.").font(.callout) }
+        Button("Plan prüfen") {
+            runde.prüfen()
+            zeige(.bericht, seite)
+        }
+        .buttonStyle(.borderedProminent).controlSize(.large)
+        .disabled(!runde.vollständig || runde.aktuell != nil)
+        .accessibilityIdentifier("bau-pruefen")
+    }
+
+    @ViewBuilder private func bericht(_ probe: Bauatelier.Probe, _ seite: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(probe.text).font(.title2.bold()).accessibilityIdentifier("bau-ergebnis")
+                .accessibilityFocused($fokus, equals: .bericht).id(Ort.bericht)
+            Text(probe.herkunft).font(.callout)
+            if let änderung = runde.änderung {
+                Text(änderung).accessibilityIdentifier("bau-aenderung")
+            }
+            Text(runde.frage)
+            vorlesen("Vergleich hören", [probe.text, probe.herkunft, runde.änderung, runde.frage]
+                .compactMap { $0 }.joined(separator: " "))
+            if !runde.fertig {
+                Button(probe.passt ? "Einen anderen Weg ausprobieren" : "Den Plan überarbeiten") {
+                    zeige(.plan, seite)
+                }.frame(minHeight: 44)
+                Text("Wenn du magst, erzähle hier von deinem Versuch. Die Notiz bleibt nur bei diesem Plan.")
+                    .font(.callout)
+                ForEach(Bauatelier.Notiz.allCases, id: \.self) { n in
+                    let gewählt = n == runde.notiz
+                    Button { runde.berichten(gewählt ? nil : n) } label: {
+                        Label(n.rawValue, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                            .frame(minHeight: 44).multilineTextAlignment(.leading)
+                    }.accessibilityAddTraits(gewählt ? .isSelected : [])
+                }
+            }
+            if let n = runde.notiz { Text("Deine eigene Angabe · " + n.rawValue).font(.headline) }
+            Text("Hier sehen wir deinen Plan. Was du gebaut hast und wie gut es hält, kann die App nicht prüfen.")
+                .font(.callout)
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        if runde.fertig {
+            Button("Noch einmal planen") {
+                if let neu = Bauatelier(klasse: runde.klasse) { runde = neu }
+                zeige(.oben, seite)
+            }.buttonStyle(.borderedProminent).controlSize(.large)
+        } else {
+            Button(runde.zweite ? "Runde abschliessen" : "Einen neuen Auftrag lösen") {
+                runde.weiter()
+                zeige(.oben, seite)
+            }
+            .buttonStyle(.borderedProminent).controlSize(.large)
+            .accessibilityIdentifier("bau-weiter")
+        }
+    }
+
+    @ViewBuilder private func vorlesen(_ titel: String, _ text: String) -> some View {
+        if let stimme {
+            Button {
+                guard phase == .active else { return }
+                fehler = false
+                ton.sprich(text, stimmenID: stimme) { fehler = true }
+            } label: { Label(titel, systemImage: "speaker.wave.2").font(.body).frame(minHeight: 44) }
+        }
+    }
+
+    private func zeige(_ ort: Ort, _ seite: ScrollViewProxy) {
+        ton.stoppe()
+        Task { @MainActor in
+            await Task.yield()
+            guard phase == .active else { return }
+            seite.scrollTo(ort, anchor: .top)
+            fokus = ort
+        }
+    }
+}
+/// Alle Symbole haben dieselbe Benennung wie die Tasten. Bei der Hülle
+/// zeigt der Blick von aussen nur die Kanten. Der Plan benennt das Verfahren.
+private struct Bauzeichnung: View {
+    let runde: Bauatelier
+    private var werte: [Int?] { runde.wahl }
+
+    @ViewBuilder var body: some View {
+        switch runde.klasse {
+        case 1:
+            HStack(spacing: 12) {
+                ForEach(0..<2, id: \.self) { i in
+                    let breite: CGFloat = werte[i] == 1 ? 100 : werte[i] == 2 ? 68 : 32
+                    VStack(spacing: 0) {
+                        Image(systemName: werte[2] == i ? "checkmark.circle.fill" : "circle.dotted")
+                            .font(.headline).padding(.bottom, 6)
+                        Image(systemName: "star.fill").font(.title).foregroundStyle(.orange)
+                            .frame(width: 58, height: 44).background(.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
+                        Rectangle().fill(.secondary).frame(width: 6, height: 36)
+                        if werte[i] == nil { Image(systemName: "questionmark.circle") }
+                        else { Capsule().fill(.blue).frame(width: breite, height: 7) }
+                        Capsule().fill(.secondary).frame(width: runde.zweite ? 82 : 116, height: 5)
+                        Text("\(i + 1)").font(.headline).padding(.top, 6)
+                    }.frame(maxWidth: .infinity)
+                }
+            }
+            .accessibilityHidden(true)
+        case 2:
+            VStack(spacing: 0) {
+                kante(runde.aussenansicht[1])
+                ZStack {
+                    Rectangle().fill(.blue.opacity(0.1))
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(Color(uiColor: .secondarySystemGroupedBackground))
+                        .padding(12).overlay { Image(systemName: "envelope").font(.largeTitle) }
+                    HStack { Rectangle().frame(width: 6); Spacer(); Rectangle().frame(width: 6) }.foregroundStyle(.blue)
+                }.frame(height: 106)
+                kante(runde.aussenansicht[0])
+            }
+            .frame(maxWidth: 200)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Von vorne. Boden " + randtext(runde.aussenansicht[0]) + ", Deckel " + randtext(runde.aussenansicht[1]))
+            .accessibilityIdentifier("bau-huelle")
+        case 3:
+            band("Erste Reihe", runde.obererFaden)
+            band("Andere Gruppe", runde.fremderFaden)
+            band("Meine zweite Reihe", werte)
+        case 4:
+            HStack(spacing: 0) {
+                rad(werte[0])
+                if runde.zweite { rad(nil) }
+                if werte[1] == 0 { Spacer().frame(width: 32) }
+                if werte[1] == nil { Image(systemName: "questionmark").frame(width: 22) }
+                rad(werte[2])
+            }
+            .frame(maxWidth: 310).accessibilityHidden(true)
+            Text("Die Pfeile zeigen deine Vermutung.").font(.callout)
+        case 5:
+            VStack(spacing: 3) {
+                ForEach(0..<3, id: \.self) { reihe in
+                    let a = werte[0] == reihe
+                    let b = werte[2] == reihe
+                    HStack {
+                        if a { tasche("A", werte[1]) }
+                        if a && b { Image(systemName: "exclamationmark.triangle.fill") }
+                        if b { tasche("B", werte[3]) }
+                        if !a && !b { Text("Frei").foregroundStyle(.secondary) }
+                    }
+                    .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
+                    .background(a && b ? Color.orange.opacity(0.2) : Color.teal.opacity(0.15))
+                }
+            }
+            .frame(maxWidth: 320)
+            .accessibilityHidden(true)
+        default:
+            ForEach(runde.proben.indices, id: \.self) { i in
+                let probe = runde.proben[i]
+                let weg = runde.felder[1].werte[i]
+                VStack(alignment: .leading, spacing: 6) {
+                    Label(weg, systemImage: werte[1] == i ? "checkmark.circle.fill" : "circle")
+                        .font(.headline)
+                    Text(probe.text).font(.callout)
+                    ProgressView(value: Double(probe.runden), total: 25)
+                        .tint(.teal).accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private func randtext(_ rand: Bauatelier.Rand) -> String {
+        switch rand {
+        case .unbekannt: "noch frei"
+        case .offen: "offen"
+        case .zu: "geschlossen"
+        }
+    }
+
+    @ViewBuilder private func kante(_ rand: Bauatelier.Rand) -> some View {
+        switch rand {
+        case .unbekannt: Image(systemName: "questionmark.circle").frame(height: 24)
+        case .offen: Text("Offen").font(.callout.bold()).frame(minHeight: 24)
+        case .zu: Rectangle().fill(.blue).frame(height: 7)
+        }
+    }
+
+    private func band(_ titel: String, _ streifen: [Int?]) -> some View {
+        let zeile = streifen.map { $0 == nil ? "frei" : $0 == 0 ? "darüber" : "darunter" }.joined(separator: ", ")
+        return VStack(alignment: .leading, spacing: 5) {
+            Text(titel).font(.headline)
+            HStack(spacing: 0) {
+                ForEach(streifen.indices, id: \.self) { i in
+                    ZStack {
+                        if let wert = streifen[i] {
+                            RoundedRectangle(cornerRadius: 3).fill(.blue).frame(width: 18, height: 44)
+                            Rectangle().fill(.orange).frame(height: 15).zIndex(wert == 0 ? 1 : -1)
+                        } else {
+                            Image(systemName: "questionmark.circle")
+                        }
+                    }.frame(maxWidth: .infinity, minHeight: 44)
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(titel + ". " + zeile))
+    }
+
+    private func rad(_ richtung: Int?) -> some View {
+        let pfeil = richtung == 0 ? "arrow.clockwise" : richtung == 1 ? "arrow.counterclockwise" : richtung == 2 ? "pause.fill" : "questionmark"
+        return Image(systemName: "gearshape.fill")
+            .resizable().scaledToFit().foregroundStyle(.teal)
+            .overlay {
+                GeometryReader { geo in
+                    Image(systemName: pfeil).resizable().scaledToFit().padding(5)
+                        .frame(width: geo.size.width * 0.55, height: geo.size.width * 0.55)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: Circle())
+                        .position(x: geo.size.width / 2, y: geo.size.height / 2)
+                }
+            }
+    }
+
+    private func tasche(_ name: String, _ richtung: Int?) -> some View {
+        Label(name, systemImage: richtung == 0 ? "arrow.up" : richtung == 1 ? "arrow.down" : "questionmark")
+    }
+}

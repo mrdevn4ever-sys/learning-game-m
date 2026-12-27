@@ -46,6 +46,7 @@ struct LernreiseView: View {
     @State private var vertiefung = false
     @State private var schreiben = false
     @State private var lernstart: Lernstart?
+    @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
     @State private var beschäftigt = false
@@ -158,7 +159,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen, Antworten, Plättchenwege und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -189,6 +190,12 @@ struct LernreiseView: View {
                 .padding(.vertical, 4)
             }
             .presentationDetents([.large])
+        }
+        .sheet(isPresented: $werkstattliste) {
+            Werkstattliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                guard phase == .active, werkstattliste, !beschäftigt else { return }
+                ändern(aktion)
+            }
         }
         .sheet(item: $kapitel) { aufgabe in
             kapitelblatt(aufgabe)
@@ -249,6 +256,18 @@ struct LernreiseView: View {
                     .font(.headline).frame(minHeight: 44)
             }
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
+            Button {
+                stoppen()
+                buch = false
+                werkstattliste = true
+            } label: {
+                TimelineView(.periodic(from: .now, by: 60)) { _ in
+                    let bereit = heft.werkstattplan().filter(\.fällig).count
+                    Label(bereit > 0 ? "Meine Werkstätten · \(bereit) zum Wiederholen" : "Meine Werkstätten",
+                          systemImage: "calendar")
+                        .font(.headline).frame(minHeight: 44)
+                }
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -332,6 +351,9 @@ struct LernreiseView: View {
                     Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                         .font(.callout)
                     familienbericht
+                    if !heft.alleVormerkungen.isEmpty {
+                        Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
+                    }
                     if !heft.kapitelnotizen.isEmpty { kapitelbericht }
                     if !heft.legeeinträge.isEmpty { legebericht }
                     LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
@@ -346,9 +368,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }

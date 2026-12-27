@@ -122,6 +122,9 @@ private struct Themenliste: View {
                             .frame(minHeight: 44)
                     }.accessibilityIdentifier("lernen-post-" + serie.id)
                 }
+                if let praxis = Praxisangebot.auswahl(kanton, klasse: stufe).first(where: { $0.fach == fach }) {
+                    Praxislink(angebot: praxis, suche: false)
+                }
                 if fach == .mathematik {
                     NavigationLink { MatheatelierView(klasse: stufe) } label: {
                         Label("Matheatelier", systemImage: "number.square").frame(minHeight: 44)

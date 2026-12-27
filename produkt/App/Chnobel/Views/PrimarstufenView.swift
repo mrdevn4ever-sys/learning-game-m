@@ -101,7 +101,8 @@ struct PrimarstufenView: View {
         }
         if !angebote.isEmpty {
             let meldungen = angebote.reduce(0) { $0 + $1.nachrichten }
-            let umfang = meldungen == 0 ? "Forscherfälle · \(angebote.count)" : "Nachrichtenpaare · \(angebote.count) mit insgesamt \(meldungen) Nachrichten"
+            let art = angebote.allSatisfy(\.praxis) ? "Praktische Reihen" : "Forscherfälle"
+            let umfang = meldungen == 0 ? art + " · \(angebote.count)" : "Nachrichtenpaare · \(angebote.count) mit insgesamt \(meldungen) Nachrichten"
             Text(umfang).font(.headline)
             Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag oder Werkstatt.")
                 .font(.subheadline)
@@ -223,7 +224,7 @@ private struct Werkstattzeile: View {
             Text("Im Kinderbereich unter «Lernen mit Beispielen» die \(angebot.klasse). Klasse und «\(angebot.fach.titel)» wählen. Dort steht «\(angebot.titel)».")
             Text(verbatim: angebot.id).font(.footnote).foregroundStyle(.secondary)
         } label: {
-            let art = angebot.nachrichten == 0 ? "Forscherfall" : "Nachrichtenpaar"
+            let art = angebot.praxis ? "Praktische Reihe" : angebot.nachrichten == 0 ? "Forscherfall" : "Nachrichtenpaar"
             let status = angebot.vorgriff ? "Vorgriff" : "Empfehlung"
             Text("\(art) · \(status) \(angebot.klasse). Klasse · \(angebot.titel)").frame(minHeight: 44)
         }

@@ -7,9 +7,12 @@ struct WerkstattregisterTests {
             let r = try #require(Werkstattregister(ort))
             let p = r.plan
             let codes = p.zeilen.flatMap { z in z.stufen.map(z.verweis) }
-            let sichtbar = codes.flatMap(r.werkstätten)
+            let gesamt = codes.flatMap(r.werkstätten)
+            let sichtbar = gesamt.filter { !$0.praxis }
+            #expect(gesamt.count == 66 && Set(gesamt.map(\.id)).count == 66)
+            #expect(Set(gesamt.map(\.id)) == Set(r.angebote.map(\.id)))
             #expect(sichtbar.count == 42)
-            #expect(Set(sichtbar.map(\.id)) == Set(r.angebote.map(\.id)))
+            #expect(Set(sichtbar.map(\.id)) == Set(r.angebote.filter { !$0.praxis }.map(\.id)))
             #expect(Set(sichtbar.map(\.id)).count == 42)
             #expect(sichtbar.filter { $0.nachrichten == 0 }.count == 36)
             #expect(sichtbar.reduce(0) { $0 + $1.nachrichten } == 12)
@@ -17,7 +20,11 @@ struct WerkstattregisterTests {
             #expect(stufen.count == 38)
             #expect(stufen.filter { !p.ohneZuordnung($0) }.sorted() == ["MI.1.2.e", "MI.2.2.a"])
             #expect(codes.filter { p.ohneZuordnung($0) }.count == (ort == .luzern ? 1111 : 1109))
-            #expect(codes.filter { r.ohneBezug($0) }.count == (ort == .luzern ? 1075 : 1073))
+            #expect(codes.filter { p.ohneZuordnung($0) && !stufen.contains($0) }.count == (ort == .luzern ? 1075 : 1073))
+            let praxis = Set(gesamt.filter(\.praxis).map(\.code))
+            #expect(praxis.count == 24 && praxis.isDisjoint(with: stufen))
+            #expect(praxis.filter { !p.ohneZuordnung($0) }.sorted() == ["BS.1.A.1.3d", "BS.4.B.1.4c", "MU.6.A.1.1f"])
+            #expect(codes.filter { r.ohneBezug($0) }.count == (ort == .luzern ? 1054 : 1052))
             #expect(sichtbar.filter(\.vorgriff).map(\.klasse).sorted() == [3, 4])
             #expect(sichtbar.filter(\.vorgriff).allSatisfy { $0.grenze.contains("Vorgriff") })
         }
@@ -55,7 +62,11 @@ struct WerkstattregisterTests {
             for klasse in 1...6 {
                 let suche = Lernsuche(kanton: ort, stufe: klasse)
                 let aktiv = r.angebote.filter { $0.klasse == klasse }
-                let fälle = aktiv.filter { $0.nachrichten == 0 }.map(\.id)
+                let praxis = aktiv.filter(\.praxis)
+                #expect(Set(praxis.map(\.fach)) == Set([.musik, .gestalten, .technik, .sport]))
+                #expect(praxis.count == 4)
+                #expect(suche.frage("Praktisch üben") == .werkstatt(praxis.map(\.id)))
+                let fälle = aktiv.filter { $0.nachrichten == 0 && !$0.praxis }.map(\.id)
                 let paare = aktiv.filter { $0.nachrichten == 2 }.map(\.id)
                 #expect(suche.frage("Vermuten und nachforschen") == .werkstatt(fälle))
                 for a in aktiv {

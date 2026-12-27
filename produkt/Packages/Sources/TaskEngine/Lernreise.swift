@@ -46,6 +46,8 @@ public struct Lernreise: Equatable, Sendable {
         case fachrunde(Reisefach)
         case modultestV1(Reisefach, [String])
         case kapitelfrageV1(Kapitelnotiz.Angabe)
+        case werkstattV1(String, Werkstattabstand)
+        case werkstattzeitNeuV1
         case legewegV1(Legeweg.Aktion)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
@@ -78,6 +80,8 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var pausen = [Runde]()
     public private(set) var legeweg: Legeweg?
     public private(set) var legeeinträge = [Legeweg.Eintrag]()
+    private(set) var vormerkungen = [Werkstatttermin]()
+    private(set) var spätesteGerätezeit: Int64 = 0
     private var geöffneteHilfen = Set<Legeweg.Aufgabe>()
     public private(set) var rundenZahl = 0
     private var matheSeeds = [Int: UInt64]()
@@ -173,6 +177,24 @@ public struct Lernreise: Equatable, Sendable {
             guard case .legewegV1 = aktion else { return false }
         }
         switch aktion {
+        case .werkstattzeitNeuV1:
+            // Nur für den Terminplan. Die bisherige Zeitleiste, das
+            // Tageslimit und der Lernkompass werden nicht zurückgesetzt.
+            guard runde == nil, zeit > 0, zeit < spätesteGerätezeit else { return false }
+            vormerkungen = vormerkungen.map { $0.ohneFrist() }
+            spätesteGerätezeit = zeit
+        case .werkstattV1(let id, let abstand):
+            guard runde == nil, zeit > 0, zeit >= spätesteGerätezeit,
+                  Werkstatttermin.erlaubt(id, kanton, stufe),
+                  zeit <= 253_402_300_799 - abstand.sekunden else { return false }
+            if let i = vormerkungen.firstIndex(where: { $0.kanton == kanton && $0.klasse == stufe && $0.id == id }) {
+                vormerkungen.remove(at: i)
+            } else if abstand == .entfernen {
+                return false
+            }
+            if abstand != .entfernen {
+                vormerkungen.append(Werkstatttermin(id: id, kanton: kanton, klasse: stufe, zeit: zeit, abstand: abstand))
+            }
         case .legewegV1(let schritt):
             guard runde == nil, stufe == 1 else { return false }
             switch schritt {
@@ -278,6 +300,7 @@ public struct Lernreise: Equatable, Sendable {
             }
             runde = aktuell
         }
+        spätesteGerätezeit = max(spätesteGerätezeit, zeit)
         schritte.append(Schritt(aktion: aktion, zeit: zeit, karte: vor))
         return true
     }

@@ -55,6 +55,15 @@ public extension Lernreise {
                 zeilen.append(n.angabe.hilfen)
             }
         }
+        if !vormerkungen.isEmpty {
+            zeilen.append("")
+            zeilen.append("Wiedervorlage · selbst gewählte Termine laut Geräteuhr. Daraus folgt keine Aussage über die Ausführung oder das Behalten.")
+            for v in vormerkungen {
+                let wann = v.uhrUnsicher ? "Frist nach Uhrwechsel offen" :
+                    format.string(from: Date(timeIntervalSince1970: TimeInterval(v.fälligAb)))
+                zeilen.append("\(wann) · \(v.kanton.rawValue) · \(v.klasse). Klasse · \(v.id)")
+            }
+        }
         return zeilen.joined(separator: "\n")
     }
 }
