@@ -2,6 +2,30 @@ import Testing
 @testable import TaskEngine
 
 struct WasserprobeTests {
+    @Test func vorlesenGibtDiePaketgruendeErstNachDemVergleichFrei() throws {
+        for links in Wasserprobe.Lage.allCases {
+            for rechts in Wasserprobe.Lage.allCases {
+                var probe = Wasserprobe()
+                for _ in 0...3 {
+                    probe.vermuten(links, links: true)
+                    probe.vermuten(rechts, links: false)
+                    probe.eintauchen()
+                    let v = try #require(probe.vergleich)
+                    #expect(v.vorlesetext(probe.einschätzung) == v.rückmeldung)
+                    for wahl in Forschervergleich.allCases {
+                        let text = v.vorlesetext(wahl)
+                        #expect(text.hasPrefix(v.rückmeldung))
+                        #expect(text.contains(v.nachfragen(wahl)))
+                        #expect(text.contains(v.schluss))
+                        #expect(text.hasSuffix("A. \(v.a.erklärung) B. \(v.b.erklärung)"))
+                    }
+                    probe.vergleichen(.offen)
+                    probe.weiter()
+                }
+            }
+        }
+    }
+
     @Test func gegenbeispielBewahrtBeideVermutungenUndZeigtSchweben() throws {
         var v = Wasserprobe()
         v.eintauchen()

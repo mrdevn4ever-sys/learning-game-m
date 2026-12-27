@@ -63,28 +63,40 @@ struct WasserprobeView: View {
     private func auswahl(_ links: Bool) -> some View {
         let name = links ? "A" : "B"
         let paket = links ? probe.a : probe.b
-        let tipp = links ? probe.ideeA : probe.ideeB
+        let grund: Color = links ? .orange : .indigo
+        let titel = "Paket \(name)"
+        let beschreibung = "\(paket.masse) Gramm, \(paket.raum) Kubikzentimeter"
         return VStack(alignment: .leading, spacing: 10) {
-            Label("Paket " + name, systemImage: "shippingbox.fill").font(.title2.bold())
-            Text(paket.daten).font(.title2.monospacedDigit())
-                .accessibilityLabel("\(paket.masse) Gramm, \(paket.raum) Kubikzentimeter")
+            Label(titel, systemImage: "shippingbox.fill").font(.title2.bold())
+            Text(paket.daten).font(.title2.monospacedDigit()).accessibilityLabel(beschreibung)
             if probe.frei {
                 regler(true, links, paket)
                 regler(false, links, paket)
             }
             Text("Was vermutest du?").font(.headline)
             ForEach(Wasserprobe.Lage.allCases, id: \.self) { wert in
-                Button {
-                    probe.vermuten(wert, links: links)
-                } label: {
-                    Label(wert.titel, systemImage: wert == tipp ? "checkmark.circle.fill" : "circle")
-                        .frame(minHeight: 44)
-                }.accessibilityLabel("Paket " + name + " · " + wert.titel)
-                    .accessibilityAddTraits(wert == tipp ? .isSelected : [])
-                    .accessibilityIdentifier("wasser-" + name + "-" + wert.rawValue)
+                vermutung(wert, links: links, name: name)
             }
-        }.frame(maxWidth: .infinity, alignment: .leading).padding(14)
-            .background((links ? Color.orange : Color.indigo).opacity(0.1), in: RoundedRectangle(cornerRadius: 16))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(14)
+        .background(grund.opacity(0.1), in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func vermutung(_ wert: Wasserprobe.Lage, links: Bool, name: String) -> some View {
+        let tipp: Wasserprobe.Lage? = links ? probe.ideeA : probe.ideeB
+        let gewählt = tipp == wert
+        let symbol = gewählt ? "checkmark.circle.fill" : "circle"
+        let beschreibung = "Paket \(name) · \(wert.titel)"
+        let kennung = "wasser-\(name)-\(wert.rawValue)"
+        let merkmale: AccessibilityTraits = gewählt ? .isSelected : []
+        return Button {
+            probe.vermuten(wert, links: links)
+        } label: {
+            Label(wert.titel, systemImage: symbol).frame(minHeight: 44)
+        }
+        .accessibilityLabel(beschreibung)
+        .accessibilityAddTraits(merkmale)
+        .accessibilityIdentifier(kennung)
     }
 
     private func regler(_ masse: Bool, _ links: Bool, _ paket: Wasserprobe.Paket) -> some View {
@@ -111,33 +123,40 @@ struct WasserprobeView: View {
     @ViewBuilder private func beobachtung(_ v: Wasserprobe.Vergleich) -> some View {
         Text("Was ist passiert?").font(.title2.bold()).id(Stelle.spur).accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus, equals: .spur)
-        let reihe = schrift.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout(alignment: .top))
-        reihe {
-            becken("A", v.a, v.ideeA, .orange)
-            becken("B", v.b, v.ideeB, .indigo)
-        }
+        beideBecken(v)
         Text(v.rückmeldung).font(.headline).accessibilityIdentifier("wasser-rueckmeldung")
         Text("Erkläre den Unterschied mit deinen Worten.")
         if let wahl = probe.einschätzung {
-            Text(v.nachfragen(wahl)).id(Stelle.schluss).accessibilityFocused($fokus, equals: .schluss)
-            Text(v.schluss).font(.headline).accessibilityIdentifier("wasser-schluss")
-            DisclosureGroup("Warum liegt das Paket dort?") {
-                Text("A · " + v.a.erklärung)
-                Text("B · " + v.b.erklärung)
-                Text("Die Masse pro Volumen heisst Dichte. Vergleiche jedes Paket mit Wasser von gleichem Volumen.")
-            }
-            Button(probe.nummer < 2 ? "Nächster Versuch" : "Selbst einstellen") { probe.weiter() }
-                .buttonStyle(.borderedProminent).accessibilityIdentifier("wasser-weiter")
+            erklärung(v, wahl)
         } else {
             ForEach(Forschervergleich.allCases, id: \.self) { wahl in
                 Button(wahl.titel) { probe.vergleichen(wahl) }
-                    .accessibilityIdentifier("wasser-vergleich-" + wahl.rawValue)
+                    .accessibilityIdentifier("wasser-vergleich-\(wahl.rawValue)")
             }
         }
-        let schluss = probe.einschätzung.map { wahl in
-            " … " + v.nachfragen(wahl) + " … " + v.schluss + " … A. " + v.a.erklärung + " B. " + v.b.erklärung
-        } ?? ""
-        Zielton(text: v.rückmeldung + schluss, fach: .nmg, freigegeben: true, anfragen: {})
+        Zielton(text: v.vorlesetext(probe.einschätzung), fach: .nmg, freigegeben: true, anfragen: {})
+    }
+
+    private func beideBecken(_ v: Wasserprobe.Vergleich) -> some View {
+        let reihe: AnyLayout = schrift.isAccessibilitySize
+            ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout(alignment: .top))
+        return reihe {
+            becken("A", v.a, v.ideeA, .orange)
+            becken("B", v.b, v.ideeB, .indigo)
+        }
+    }
+
+    @ViewBuilder private func erklärung(_ v: Wasserprobe.Vergleich, _ wahl: Forschervergleich) -> some View {
+        Text(v.nachfragen(wahl)).id(Stelle.schluss).accessibilityFocused($fokus, equals: .schluss)
+        Text(v.schluss).font(.headline).accessibilityIdentifier("wasser-schluss")
+        DisclosureGroup("Warum liegt das Paket dort?") {
+            Text("A · \(v.a.erklärung)")
+            Text("B · \(v.b.erklärung)")
+            Text("Die Masse pro Volumen heisst Dichte. Vergleiche jedes Paket mit Wasser von gleichem Volumen.")
+        }
+        let weiter = probe.nummer < 2 ? "Nächster Versuch" : "Selbst einstellen"
+        Button(weiter) { probe.weiter() }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("wasser-weiter")
     }
 
     private func becken(_ name: String, _ paket: Wasserprobe.Paket, _ idee: Wasserprobe.Lage, _ farbe: Color) -> some View {

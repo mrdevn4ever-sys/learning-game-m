@@ -81,6 +81,13 @@ public struct Wasserprobe: Sendable, Equatable {
             return wahl.frage
         }
 
+        /// Erst nach der eigenen Einschätzung auch die Erklärungen aussprechen.
+        public func vorlesetext(_ wahl: Forschervergleich?) -> String {
+            guard let wahl else { return rückmeldung }
+            let pakete = "A. \(a.erklärung) B. \(b.erklärung)"
+            return [rückmeldung, nachfragen(wahl), schluss, pakete].joined(separator: " … ")
+        }
+
         public var schluss: String {
             if a == b { return "Beide Pakete sind gleich eingestellt. Ändere nur einen Wert und vergleiche nochmals." }
             if a.masse == b.masse {
