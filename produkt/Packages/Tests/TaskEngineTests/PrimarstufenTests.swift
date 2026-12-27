@@ -2,7 +2,7 @@ import Testing
 import TaskEngine
 
 struct PrimarstufenTests {
-    @Test func vollständigeBeideProfileOhneDoppelteUebergaenge() throws {
+    @Test func beideProfileVollstaendigOhneDoppelteUebergaenge() throws {
         for ort in Reisekanton.allCases {
             let p = try #require(Primarstufen.für(ort))
             #expect(p.zeilen.count == 298)
