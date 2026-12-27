@@ -63,8 +63,9 @@ struct LernreiseView: View {
     @Environment(\.dynamicTypeSize) private var schrift
     @AccessibilityFocusState private var fokus: Fokus?
 
-    private enum Seite: Equatable { case auswahl, karte(String), ziel }
+    private enum Seite: Equatable { case auswahl, karte(String), ziel, legen(Bool) }
     private var seite: Seite {
+        if let blatt = heft.legeweg { return .legen(blatt.abgabe != nil) }
         guard let runde = heft.runde else { return .auswahl }
         if let karte = runde.karte { return .karte(karte.id) }
         return .ziel
@@ -78,7 +79,12 @@ struct LernreiseView: View {
                     case .start:
                         ProgressView("Lernreise laden …")
                     case .bereit:
-                        if let runde = heft.runde {
+                        if let blatt = heft.legeweg {
+                            LegewegView(weg: blatt, senden: { aktion, text in
+                                stoppen()
+                                ändern(.legewegV1(aktion), danach: text)
+                            }, hören: vorlesen, ton: stimmenID != nil, fehlt: wiedergabeFehlt, stoppen: stoppen)
+                        } else if let runde = heft.runde {
                             if let karte = runde.karte { aufgabe(runde, karte) }
                             else { ziel(runde) }
                         } else {
@@ -152,7 +158,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen, Antworten und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten, Plättchenwege und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -255,6 +261,12 @@ struct LernreiseView: View {
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
             }
+            if !vertiefung && heft.stufe == 1 {
+                LegeangebotView(heft: heft) { aufgabe in
+                    stoppen()
+                    ändern(.legewegV1(.öffnen(aufgabe)))
+                }
+            }
             if !heft.pausen.isEmpty {
                 Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 if heft.pausen.count > 3 {
@@ -321,9 +333,10 @@ struct LernreiseView: View {
                         .font(.callout)
                     familienbericht
                     if !heft.kapitelnotizen.isEmpty { kapitelbericht }
+                    if !heft.legeeinträge.isEmpty { legebericht }
                     LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
                         .id("\(heft.kanton.rawValue)-\(heft.stufe)")
-                    if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Antworten.") }
+                    if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Auswahlantworten.") }
                     else {
                         Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")
                             .foregroundStyle(.secondary)
@@ -333,9 +346,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten und selbst eingetragene Kapitelangaben mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }
@@ -365,6 +378,23 @@ struct LernreiseView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityIdentifier("lernreise-kapitelbericht")
+    }
+
+    private var legebericht: some View {
+        DisclosureGroup("Rechenwege · letzte 20 Einträge") {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(heft.legeeinträge.suffix(20).reversed().enumerated()), id: \.offset) { _, eintrag in
+                    Divider()
+                    Text(eintrag.aufgabe.titel + " · " + eintrag.kanton.rawValue).font(.headline)
+                    Text(Date(timeIntervalSince1970: TimeInterval(eintrag.zeit)), style: .date)
+                    Text(eintrag.aufgabe.runde.auftrag)
+                    Text(eintrag.text)
+                    Text("Zum Besprechen · " + eintrag.rückfrage).font(.callout)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityIdentifier("lernreise-legebericht")
     }
 
     @ViewBuilder private var familienbericht: some View {

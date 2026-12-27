@@ -96,6 +96,49 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(stand.label, "Übersprungen · 1. Bestätigte Antworten · 1.")
     }
 
+    @MainActor func testOpenNumberSheetDoesNotChooseTheStrategy() {
+        let app = start()
+        tippe("legeweg-vorschlag", app)
+        tippe("legeweg-blatt", app)
+        tippe("zeichen-taste-1", app)
+        tippe("zeichen-bestaetigen", app)
+        tippe("zeichen-weiter", app)
+        tippe("zeichen-taste-5", app)
+        tippe("zeichen-bestaetigen", app)
+        tippe("zeichen-zahl-uebernehmen", app)
+        XCTAssertTrue(element("legeweg-zahl", app).waitForExistence(timeout: 8))
+        XCTAssertEqual(element("legeweg-zahl", app).value as? String, "15")
+        XCTAssertFalse(element("legeweg-ergebnis", app).exists)
+        tippe("legeweg-bestaetigen", app)
+        let zeile = element("legeweg-ergebnis", app)
+        XCTAssertTrue(zeile.waitForExistence(timeout: 8))
+        XCTAssertTrue(zeile.label.contains("Deine Zahl stimmt"))
+        XCTAssertTrue(zeile.label.contains("zeigen"))
+        XCTAssertFalse(zeile.label.contains("zehn"))
+        tippe("legeweg-schliessen", app)
+        tippe("legeweg-vorschlag", app)
+        let frage = element("legeweg-frage", app)
+        XCTAssertTrue(frage.waitForExistence(timeout: 8))
+        XCTAssertTrue(frage.label.contains("9 und 6"))
+        XCTAssertFalse(element("legeweg-bestaetigen", app).isEnabled)
+        XCTAssertFalse(element("legeweg-demo", app).exists)
+    }
+
+    @MainActor func testTwoSevensAndOneRemainDifferentFromTheModel() {
+        let app = start()
+        tippe("legeweg-vorschlag", app)
+        tippe("legeweg-mengen", app)
+        tippe("legeweg-daneben", app)
+        tippe("legeweg-vormachen", app)
+        XCTAssertTrue(element("legeweg-demo", app).waitForExistence(timeout: 8))
+        tippe("legeweg-bestaetigen", app)
+        let zeile = element("legeweg-ergebnis", app)
+        XCTAssertTrue(zeile.waitForExistence(timeout: 8))
+        XCTAssertTrue(zeile.label.contains("Zweimal 7 und noch 1"))
+        XCTAssertFalse(zeile.label.contains("Deine Zahl stimmt"))
+        XCTAssertFalse(element("lernreise-legebericht", app).exists)
+    }
+
     @MainActor func testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause() {
         let app = start()
         tippe("pruefheft-oeffnen", app)

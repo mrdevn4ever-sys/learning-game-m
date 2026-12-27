@@ -46,6 +46,7 @@ public struct Lernreise: Equatable, Sendable {
         case fachrunde(Reisefach)
         case modultestV1(Reisefach, [String])
         case kapitelfrageV1(Kapitelnotiz.Angabe)
+        case legewegV1(Legeweg.Aktion)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
@@ -75,6 +76,9 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var verlauf = [Antwort]()
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
     public private(set) var pausen = [Runde]()
+    public private(set) var legeweg: Legeweg?
+    public private(set) var legeeinträge = [Legeweg.Eintrag]()
+    private var geöffneteHilfen = Set<Legeweg.Aufgabe>()
     public private(set) var rundenZahl = 0
     private var matheSeeds = [Int: UInt64]()
     private(set) var schritte = [Schritt]()
@@ -165,7 +169,28 @@ public struct Lernreise: Equatable, Sendable {
     public mutating func anwenden(_ aktion: Aktion, zeit: Int64 = Int64(Date().timeIntervalSince1970)) -> Bool {
         let vor = runde?.karte?.id
         guard (0...253402300799).contains(zeit) else { return false }
+        if legeweg != nil {
+            guard case .legewegV1 = aktion else { return false }
+        }
         switch aktion {
+        case .legewegV1(let schritt):
+            guard runde == nil, stufe == 1 else { return false }
+            switch schritt {
+            case .öffnen(let aufgabe):
+                guard legeweg == nil else { return false }
+                legeweg = Legeweg(aufgabe: aufgabe, hilfeZuvor: geöffneteHilfen.contains(aufgabe))
+            case .nochmals:
+                guard let alt = legeweg, alt.abgabe != nil else { return false }
+                legeweg = Legeweg(aufgabe: alt.aufgabe, hilfeZuvor: geöffneteHilfen.contains(alt.aufgabe))
+            case .schliessen:
+                guard legeweg != nil else { return false }
+                legeweg = nil
+            default:
+                guard var blatt = legeweg, blatt.ändern(schritt, kanton: kanton, zeit: zeit) else { return false }
+                if blatt.tipp || blatt.vorgezeigt || blatt.bereitgestellt { geöffneteHilfen.insert(blatt.aufgabe) }
+                if let abgabe = blatt.abgabe { legeeinträge.append(abgabe) }
+                legeweg = blatt
+            }
         case .profil(let ort, let klasse):
             guard runde == nil, (1...6).contains(klasse), ort != kanton || klasse != stufe else { return false }
             kanton = ort

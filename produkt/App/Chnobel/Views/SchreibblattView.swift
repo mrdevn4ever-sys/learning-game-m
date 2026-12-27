@@ -267,18 +267,35 @@ struct Ziffernfeld: UIViewRepresentable {
     }
 }
 
-/// Die Striche bleiben in dieser Ansicht. Nur die ausdrücklich gewählte
-/// Position kann an die Lernkarte zurückgehen, nie eine erkannte Lösung.
+/// Die Striche bleiben in dieser Ansicht. Nach Bestätigung übernimmt die
+/// Lernkarte eine Position oder das freie Plättchenblatt eine kurze Zahl.
 @MainActor
 struct Rechenblatt: View {
     var frage: String? = nil
     var frageGesprochen: String? = nil
     var auswahl: [String] = []
     var übernehmen: ((Int) -> Void)? = nil
+    var zahlÜbernehmen: ((String, Bool, Bool) -> Void)? = nil
+
+    init(frage: String? = nil, frageGesprochen: String? = nil, auswahl: [String] = [],
+         übernehmen: ((Int) -> Void)? = nil) {
+        self.frage = frage
+        self.frageGesprochen = frageGesprochen
+        self.auswahl = auswahl
+        self.übernehmen = übernehmen
+    }
+
+    init(frage: String? = nil, frageGesprochen: String? = nil,
+         zahlÜbernehmen: @escaping (String, Bool, Bool) -> Void) {
+        self.frage = frage
+        self.frageGesprochen = frageGesprochen
+        self.zahlÜbernehmen = zahlÜbernehmen
+    }
 
     private struct Feld {
         let id = UUID()
         var original: PKDrawing?
+        var zifferGezeigt = false
     }
 
     @State private var blatt = SymbolSheet()
@@ -287,6 +304,16 @@ struct Rechenblatt: View {
     @Environment(\.handschriftAktiv) private var handschrift
     @Environment(\.dynamicTypeSize) private var grösse
     @Environment(\.horizontalSizeClass) private var breite
+
+    // Keine zweite Kopie der vorgeschlagenen Zahl. Bei der Übernahme nur
+    // zuvor tatsächlich angezeigte Lesarten derselben Zeichnung vergleichen.
+    private var blattzahl: Blattzahl? {
+        Blattzahl(bestätigt: blatt.confirmedText, ausVorschau: blatt.fields.map(\.previewed)) { i in
+            guard handschrift, felder[i].zifferGezeigt, let bild = felder[i].original,
+                  let daten = SchreibblattView.eingabe(bild, punkte: true) else { return nil }
+            return SymbolReader().suggest(daten, expected: .digits)
+        }
+    }
 
     private var layout: AnyLayout {
         breite == .compact || grösse.isAccessibilitySize
@@ -301,13 +328,24 @@ struct Rechenblatt: View {
                     if let frage {
                         Text(frage).font(.title3.bold()).accessibilityLabel(Text(frageGesprochen ?? frage))
                     }
-                    Text("Schreibe ein Zeichen pro Feld oder tippe es an. Du kannst jedes Feld nochmals öffnen.")
+                    Text(zahlÜbernehmen == nil
+                         ? "Schreibe ein Zeichen pro Feld oder tippe es an. Du kannst jedes Feld nochmals öffnen."
+                         : "Schreibe oder tippe eine Ziffer pro Feld. Bestätige jede Ziffer. Du kannst ein zweites Feld hinzufügen.")
                     feldauswahl
                     if let text = blatt.confirmedText {
                         Text(text).font(.title.bold().monospacedDigit())
                             .accessibilityLabel(text.map { wort(String($0)) }.joined(separator: ", "))
                             .accessibilityIdentifier("zeichen-folge")
-                        if let übernehmen {
+                        if let zahlÜbernehmen {
+                            Button("Zahl ins Feld übernehmen") {
+                                guard let zahl = blattzahl, zahl.text == text else { return }
+                                zahlÜbernehmen(zahl.text, zahl.vorschlagBestätigt, zahl.vorschlagKorrigiert)
+                                schliessen()
+                            }
+                            .buttonStyle(.borderedProminent).controlSize(.large)
+                            .accessibilityIdentifier("zeichen-zahl-uebernehmen")
+                            Text("Du kannst die Zahl dort noch ändern. Erst beim Prüfen vergleichst du dein Ergebnis.")
+                        } else if let übernehmen {
                             if let index = Rechenwahl.index(für: text, unter: auswahl) {
                                 Button("«" + auswahl[index] + "» auswählen") {
                                     übernehmen(index)
@@ -335,6 +373,17 @@ struct Rechenblatt: View {
                 .fontDesign(.rounded).padding(18)
             }
             .background(Color(uiColor: .systemGroupedBackground))
+            .onChange(of: handschrift) { _, aktiv in
+                guard !aktiv, zahlÜbernehmen != nil else { return }
+                // Auch bei einer Änderung im offenen Blatt keine neue
+                // Auswertung. Die Zeichnungen und Tastenwahl bleiben sichtbar.
+                let vorher = blatt.active
+                for i in blatt.fields.indices {
+                    felder[i].zifferGezeigt = false
+                    if blatt.fields[i].previewed { blatt.drawingChanged(at: i) }
+                }
+                blatt.select(vorher)
+            }
             .navigationTitle("Rechenblatt")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -351,7 +400,7 @@ struct Rechenblatt: View {
             ForEach(0..<blatt.fields.count, id: \.self) { i in
                 feldKnopf(i)
             }
-            if blatt.fields.count < SymbolSheet.maximumFields {
+            if blatt.fields.count < (zahlÜbernehmen == nil ? SymbolSheet.maximumFields : 2) {
                 Button { blatt.add() } label: {
                     Image(systemName: "plus.square.dashed").font(.title2).frame(minWidth: 44, minHeight: 56)
                 }
@@ -394,6 +443,7 @@ struct Rechenblatt: View {
                 guard i == blatt.active, id == felder[i].id,
                       wert != felder[i].original else { return }
                 felder[i].original = wert
+                felder[i].zifferGezeigt = false
                 blatt.drawingChanged(at: i)
             }
             .id(id).frame(maxWidth: .infinity).frame(height: 200)
@@ -404,7 +454,9 @@ struct Rechenblatt: View {
                 Button("Zeichen lesen") {
                     guard handschrift, i == blatt.active, id == felder[i].id, let bild = felder[i].original else { return }
                     let daten = SchreibblattView.eingabe(bild, punkte: true)
-                    blatt.preview(daten.flatMap { SymbolReader().suggest($0, expected: .digitsAndOperators) })
+                    let art: ExpectedSymbols = zahlÜbernehmen == nil ? .digitsAndOperators : .digits
+                    blatt.preview(daten.flatMap { SymbolReader().suggest($0, expected: art) })
+                    felder[i].zifferGezeigt = blatt.current.choice != nil
                 }
                 .disabled(felder[i].original?.bounds.isEmpty != false)
                 .frame(minHeight: 44).accessibilityIdentifier("zeichen-lesen")
@@ -446,7 +498,12 @@ struct Rechenblatt: View {
             }
             // Alle Tasten liegen von Anfang an im Bedienungsbaum, auch
             // wenn der untere Teil des Blatts gerade ausser Sicht liegt.
-            if grösse.isAccessibilitySize {
+            if zahlÜbernehmen != nil {
+                tastenreihe(["1", "2", "3"])
+                tastenreihe(["4", "5", "6"])
+                tastenreihe(["7", "8", "9"])
+                tastenreihe(["0"])
+            } else if grösse.isAccessibilitySize {
                 tastenreihe(["1", "2", "3"])
                 tastenreihe(["4", "5", "6"])
                 tastenreihe(["7", "8", "9"])

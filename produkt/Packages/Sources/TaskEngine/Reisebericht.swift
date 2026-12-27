@@ -10,7 +10,9 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if verlauf.isEmpty { zeilen.append("Noch keine bestätigten Antworten.") }
+        if verlauf.isEmpty {
+            zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
+        }
         let format = ISO8601DateFormatter()
         for a in verlauf {
             let k = a.karte
@@ -27,6 +29,18 @@ public extension Lernreise {
             zeilen.append(k.grund)
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+        }
+        if !legeeinträge.isEmpty {
+            zeilen.append("")
+            zeilen.append("Rechnen mit Plättchen · Bestätigte Zahlen und Bilder")
+            for e in legeeinträge {
+                let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
+                zeilen.append("")
+                zeilen.append("\(zeit) · \(e.kanton.rawValue) · 1. Klasse · \(e.aufgabe.titel)")
+                zeilen.append(e.aufgabe.runde.auftrag)
+                zeilen.append(e.text)
+                zeilen.append("Zum Besprechen · " + e.rückfrage)
+            }
         }
         if !kapitelnotizen.isEmpty {
             zeilen.append("")
