@@ -28,6 +28,7 @@ public struct Lernreise: Equatable, Sendable {
         public var karte: Reisekarte? { karten.indices.contains(index) ? karten[index] : nil }
         public var abgabe: Antwort? { antworten.indices.contains(index) ? antworten[index] : nil }
         public var fertig: Bool { index == karten.count }
+        public var istModultest: Bool { karten.first?.id.hasPrefix("modul-v1-") == true }
         public var vertiefung: Bool {
             guard !wiederholung, let erste = karten.first else { return false }
             return Lernreise.zusatzIDs.contains(erste.id)
@@ -39,6 +40,8 @@ public struct Lernreise: Equatable, Sendable {
         case starten(Reisefach)
         // Eigene Ereignisse erhalten die v1-Ziehung samt Antworten in alten Journalen.
         case fachrunde(Reisefach)
+        case modultestV1(Reisefach, [String])
+        case kapitelfrageV1(Kapitelnotiz.Angabe)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
@@ -65,6 +68,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var stufe = 1
     public private(set) var runde: Runde?
     public private(set) var verlauf = [Antwort]()
+    public private(set) var kapitelnotizen = [Kapitelnotiz]()
     public private(set) var pausen = [Runde]()
     public private(set) var rundenZahl = 0
     private var matheSeeds = [Int: UInt64]()
@@ -83,8 +87,14 @@ public struct Lernreise: Equatable, Sendable {
 
     public func pause(fach: Reisefach?, vertiefung: Bool = false) -> Runde? {
         pausen.first { r in
-            r.kanton == kanton && r.stufe == stufe && r.vertiefung == vertiefung &&
+            !r.istModultest && r.kanton == kanton && r.stufe == stufe && r.vertiefung == vertiefung &&
             (fach == nil ? r.wiederholung : !r.wiederholung && r.karten.first?.fach == fach)
+        }
+    }
+
+    public func modulpause(_ fach: Reisefach) -> Runde? {
+        pausen.first { r in
+            r.istModultest && r.kanton == kanton && r.stufe == stufe && r.karten.first?.fach == fach
         }
     }
 
@@ -101,7 +111,7 @@ public struct Lernreise: Equatable, Sendable {
         var erneut = [Reisekarte]()
         for eintrag in verlauf.reversed() {
             let karte = eintrag.karte
-            guard karte.stufe == stufe, erlaubt.contains(karte.fach),
+            guard !karte.id.hasPrefix("modul-v1-"), karte.stufe == stufe, erlaubt.contains(karte.fach),
                   !aktuell || (eintrag.kanton == kanton && Lernkompass.aktiv(karte)),
                   gesehen.insert(karte.id).inserted else { continue }
             if !eintrag.passt || eintrag.mitTipp { erneut.append(karte) }
@@ -134,7 +144,8 @@ public struct Lernreise: Equatable, Sendable {
     }
 
     private mutating func starten(_ karten: [Reisekarte], wiederholung: Bool) -> Bool {
-        guard (1...3).contains(karten.count), Set(karten.map(\.id)).count == karten.count,
+        let maxAnzahl = karten.allSatisfy { $0.id.hasPrefix("modul-v1-") } ? 4 : 3
+        guard (1...maxAnzahl).contains(karten.count), Set(karten.map(\.id)).count == karten.count,
               karten.allSatisfy({ $0.antworten.count == 3 && Set($0.antworten).count == 3
                   && $0.antworten.indices.contains($0.richtig) }) else { return false }
         let sortiert = karten.enumerated().map { mischen($0.element, platz: $0.offset) }
@@ -154,6 +165,13 @@ public struct Lernreise: Equatable, Sendable {
             guard runde == nil, (1...6).contains(klasse), ort != kanton || klasse != stufe else { return false }
             kanton = ort
             stufe = klasse
+        case .modultestV1(let fach, let ids):
+            guard runde == nil, modulpause(fach) == nil,
+                  let karten = Modulfrage.kartenV1(ids, fach: fach, stufe: stufe, kanton: kanton),
+                  starten(karten, wiederholung: false) else { return false }
+        case .kapitelfrageV1(let angabe):
+            guard runde == nil, let notiz = Kapitelnotiz(angabe, heft: self, zeit: zeit) else { return false }
+            kapitelnotizen.append(notiz)
         case .klassenmathe:
             guard runde == nil, pause(fach: .mathematik) == nil,
                   let folge = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0]),

@@ -235,6 +235,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "CD6E460320DA430FAF15BC74";
 		};
+		"DA2DBC8B76B8ABAA6F00188A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/PruefheftView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"952A45A21B9ECCF96831F73A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "DA2DBC8B76B8ABAA6F00188A";
+		};
 		"D4C2BC94A3227AB8F3C07DC4" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -264,6 +274,16 @@
 		"2EE231CAE919C33A470F08A0" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "681344285B1448A3E072F94F";
+		};
+		"457DEBD43F4DCCB70A0534EA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Chnobel/Views/SchreibprobeView.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"940BF75607BBC6AEAAE6D1E4" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "457DEBD43F4DCCB70A0534EA";
 		};
 		"4080508B2C7D1D80C891D814" = {
 			"isa" = "PBXFileReference";
@@ -314,6 +334,16 @@
 		"53C8ADE8658B6F231E5AF8E1" = {
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F3EB5A452FFD071C8286436C";
+		};
+		"AE7EE1AA2C27A62A9FE78DC8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelUITests/KorrekturUITests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"24A6AEEC400BE055206A0FBF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "AE7EE1AA2C27A62A9FE78DC8";
 		};
 		"E107F58533EE27B88B890C64" = {
 			"isa" = "PBXFileReference";
@@ -472,9 +502,11 @@
 				"8537C754D9B77766AABF1AD1",
 				"28B3153D586B65181D81D3E4",
 				"CD6E460320DA430FAF15BC74",
+				"DA2DBC8B76B8ABAA6F00188A",
 				"D4C2BC94A3227AB8F3C07DC4",
 				"1455B443DA263AFF50C30A03",
 				"681344285B1448A3E072F94F",
+				"457DEBD43F4DCCB70A0534EA",
 				"4080508B2C7D1D80C891D814",
 				"06271BAF49532C879AA3C58B",
 				"A4CC6BC01A927E2A78FD3BEC",
@@ -499,6 +531,7 @@
 		"A9523B7476C16651C59F3E80" = {
 			"isa" = "PBXGroup";
 			"children" = (
+				"AE7EE1AA2C27A62A9FE78DC8",
 				"E107F58533EE27B88B890C64",
 				"106274A034EF6FC89CEEA7FF",
 				"7BDF09AFC2DCB62AD28112AB",
@@ -679,9 +712,11 @@
 				"6FC05C81DB92BAE7D3F63E0F",
 				"CF2B83DC4BF9383DFE8291A4",
 				"0A7AC02D70BB0856DB4179B6",
+				"952A45A21B9ECCF96831F73A",
 				"1F1876E274C368722D54217E",
 				"683EAEF56D71A5ED7C940F56",
 				"2EE231CAE919C33A470F08A0",
+				"940BF75607BBC6AEAAE6D1E4",
 				"981697903ADEF0D4F17F75CC",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
@@ -1008,6 +1043,7 @@
 			"isa" = "PBXSourcesBuildPhase";
 			"buildActionMask" = "2147483647";
 			"files" = (
+				"24A6AEEC400BE055206A0FBF",
 				"290F8AF84F0A039B65A77B19",
 				"3AB86C57087644B7FE42958B",
 				"E84973106416D1FBAF7B4C76",

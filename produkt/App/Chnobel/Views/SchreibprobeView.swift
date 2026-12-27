@@ -1,0 +1,73 @@
+import SwiftUI
+import TaskEngine
+
+@MainActor
+struct SchreibprobeView: View {
+    let probe: Schreibprobe
+    @Binding var eingabe: String
+    @Binding var mitHilfe: Bool
+    @State private var ergebnis: Schreibprobe.Ergebnis?
+    @State private var tipp = false
+    @State private var muster = false
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var antwort: Bool
+
+    var body: some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(probe.frage).font(.title3).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("schreibprobe-frage")
+                Text(probe.genau ? "Achte auch auf Grossschreibung, Abstände und Satzzeichen." :
+                    "Verglichen werden die Wörter. Achte auch auf Akzente.")
+                    .font(.callout)
+                TextField("Dein Text ohne persönliche Angaben", text: Binding(
+                    get: { eingabe },
+                    set: { wert in
+                        eingabe = String(wert.prefix(241))
+                        ergebnis = nil
+                    }
+                ), axis: .vertical)
+                    .lineLimit(2...6).textFieldStyle(.roundedBorder).focused($schreibt)
+                    .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .accessibilityIdentifier("schreibprobe-text")
+                Button("Text vergleichen") {
+                    schreibt = false
+                    ergebnis = probe.prüfen(eingabe)
+                    antwort = true
+                }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("schreibprobe-pruefen")
+                if let ergebnis {
+                    Text(probe.hinweis(ergebnis)).font(.headline).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityFocused($antwort)
+                        .accessibilityIdentifier("schreibprobe-antwort")
+                }
+                Button(tipp ? "Tipp zudecken" : "Tipp zum Schreiben") {
+                    mitHilfe = true
+                    tipp.toggle()
+                }.frame(minHeight: 44)
+                if tipp { Text(probe.tipp) }
+                Button(muster ? "Beispiel zudecken" : "Eine mögliche Antwort zeigen") {
+                    mitHilfe = true
+                    muster.toggle()
+                }.frame(minHeight: 44).accessibilityIdentifier("schreibprobe-mustertaste")
+                if muster {
+                    Text(probe.muster).font(.title3.bold())
+                        .accessibilityIdentifier("schreibprobe-muster")
+                    if let weitere = probe.varianten.first {
+                        Text("Auch möglich · " + weitere)
+                    }
+                }
+                if mitHilfe { Text("Hier war eine Hilfe offen.").font(.callout) }
+                Text("Du übst für dich. Der Text wird nicht ins Reisebuch geschrieben.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12)
+        } label: {
+            Label("Eigene Wörter schreiben", systemImage: "pencil.line")
+                .frame(minHeight: 44).accessibilityIdentifier("schreibprobe-oeffnen")
+        }
+        .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .privacySensitive()
+    }
+}

@@ -82,7 +82,7 @@ public struct Lernkompass: Equatable, Sendable {
 
     /// Bei einem Uhrenrücksprung beginnt ein neuer Zeitabschnitt. Alte
     /// Antworten bleiben sichtbar, liefern aber keinen zeitlichen Vergleich.
-    private static func zeitbeginn(_ heft: Lernreise, jetzt: Int64, unsicher: Bool) -> Int {
+    static func zeitbeginn(_ heft: Lernreise, jetzt: Int64, unsicher: Bool) -> Int {
         guard !unsicher, (1...253_402_300_799).contains(jetzt) else { return heft.verlauf.count }
         var abgaben = 0, beginn = 0
         var vorher: Int64 = 0

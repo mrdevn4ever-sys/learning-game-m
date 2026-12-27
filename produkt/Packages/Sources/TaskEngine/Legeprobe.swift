@@ -2,13 +2,14 @@
 /// auf eine Strategie aus der eingegebenen Zahl. Die Skizze wird nicht gelesen.
 public struct Legeprobe: Sendable, Equatable {
     public enum Runde: Int, CaseIterable, Sendable {
-        case punkte, knöpfe, wechsel, zug
+        case punkte, knöpfe, wechsel, zug, anschluss
         public var mengen: (Int, Int) {
             switch self {
             case .punkte: (7, 5)
             case .knöpfe: (8, 7)
             case .wechsel: (9, 6)
             case .zug: (8, 5)
+            case .anschluss: (8, 6)
             }
         }
         public var auftrag: String {
@@ -17,6 +18,7 @@ public struct Legeprobe: Sendable, Equatable {
             case .knöpfe: "Wie zählst du 8 und 7 zusammen?"
             case .wechsel: "Zeige jetzt deinen Weg für 9 und 6."
             case .zug: "Eine Gruppe mit 8 Kindern und eine mit 5 Kindern steigen ein. Wie viele Plätze brauchen sie zusammen?"
+            case .anschluss: "Zeige deinen Weg für 8 und 6. Wie viele sind es zusammen?"
             }
         }
     }

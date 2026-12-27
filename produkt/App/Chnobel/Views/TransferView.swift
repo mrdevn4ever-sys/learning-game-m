@@ -6,6 +6,9 @@ import TaskEngine
 @MainActor
 struct TransferView: View {
     let aufgabe: Transferaufgabe
+    var eintragen: ((Kapitelnotiz.Angabe) -> Void)? = nil
+    @State private var lesefassungGeöffnet = false
+    @State private var eigeneAngabe: Kapitelnotiz.Art?
     @State private var entwurf = Lernnotiz()
     @State private var weiter = Lernnotiz()
     @State private var prüfung = Transfervergleich()
@@ -45,6 +48,7 @@ struct TransferView: View {
                     Lernentwurf(notiz: $entwurf)
                     vergleich
                     rückblick
+                    if let eintragen { eintrag(eintragen) }
                 }
                 .frame(maxWidth: 680, alignment: .leading).padding(20)
                 .frame(maxWidth: .infinity)
@@ -69,7 +73,38 @@ struct TransferView: View {
             }
         }
         .onDisappear { ton.stoppe() }
+        .onChange(of: schrift) { if schrift { lesefassungGeöffnet = true } }
         .onChange(of: phase) { if phase != .active { ton.stoppe() } }
+    }
+
+    private func eintrag(_ speichern: @escaping (Kapitelnotiz.Angabe) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Divider()
+            Text("Deine Jahresbilanz").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Text("Du kannst eine eigene Angabe ins Reisebuch eintragen. Erwachsene können sie lesen und exportieren. Deine Zeichnung und dein Text bleiben auf dieser Seite.")
+            ForEach(Kapitelnotiz.Art.allCases, id: \.self) { art in
+                Button {
+                    eigeneAngabe = eigeneAngabe == art ? nil : art
+                } label: {
+                    Label(art.text, systemImage: eigeneAngabe == art ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }
+                .accessibilityAddTraits(eigeneAngabe == art ? .isSelected : [])
+                .accessibilityIdentifier("kapitel-angabe-" + art.rawValue)
+            }
+            if let art = eigeneAngabe {
+                let eintrag = Kapitelnotiz.Angabe(id: aufgabe.id, art: art, tipp: prüfung.tippGenutzt,
+                      beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift)
+                Text(eintrag.hilfen).font(.callout)
+                Button("Angabe eintragen und schliessen") {
+                    ton.stoppe()
+                    speichern(eintrag)
+                }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("kapitel-eintragen")
+            }
+        }
+        .privacySensitive()
     }
 
     private func verschiebe(_ scroll: ScrollViewProxy, _ ziel: String) {

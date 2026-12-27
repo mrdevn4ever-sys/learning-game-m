@@ -46,6 +46,8 @@ struct LernreiseView: View {
     @State private var vertiefung = false
     @State private var schreiben = false
     @State private var lernstart: Lernstart?
+    @State private var kapitel: Transferaufgabe?
+    @State private var kapitelFehler = false
     @State private var beschäftigt = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
@@ -150,7 +152,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen und Antworten der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -182,6 +184,9 @@ struct LernreiseView: View {
             }
             .presentationDetents([.large])
         }
+        .sheet(item: $kapitel) { aufgabe in
+            kapitelblatt(aufgabe)
+        }
         .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                       defaultFilename: "Chnobel-Lernreise") { ergebnis in
             export = nil
@@ -190,6 +195,33 @@ struct LernreiseView: View {
         .alert("Lernreise", isPresented: $meldungZeigen) {
             Button("OK", role: .cancel) {}
         } message: { Text(meldung) }
+    }
+
+    private func kapitelblatt(_ aufgabe: Transferaufgabe) -> some View {
+        NavigationStack {
+            TransferView(aufgabe: aufgabe) { angabe in
+                guard kapitel?.id == angabe.id, phase == .active, !beschäftigt else { return }
+                ändern(.kapitelfrageV1(angabe))
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { kapitel = nil }
+                        .accessibilityIdentifier("kapitel-schliessen")
+                }
+            }
+        }
+        .fontDesign(.rounded)
+        .disabled(beschäftigt)
+        .interactiveDismissDisabled(beschäftigt)
+        .alert("Der Eintrag konnte nicht bestätigt werden.", isPresented: $kapitelFehler) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Dein Entwurf ist noch auf dieser Seite. Nach dem Schliessen kannst du den gespeicherten Stand im Heft prüfen.")
+        }
+        .accessibilityHidden(phase != .active)
+        .overlay {
+            if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() }
+        }
     }
 
     private var auswahl: some View {
@@ -211,6 +243,18 @@ struct LernreiseView: View {
                     .font(.headline).frame(minHeight: 44)
             }
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
+            if !vertiefung {
+                PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
+                    stoppen()
+                    buch = false
+                    lernstart = .aufgabe(lektion)
+                }, anwenden: { aufgabe in
+                    stoppen()
+                    buch = false
+                    kapitel = aufgabe
+                })
+                .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
+            }
             if !heft.pausen.isEmpty {
                 Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 if heft.pausen.count > 3 {
@@ -222,7 +266,7 @@ struct LernreiseView: View {
                         ändern(.fortsetzen(r.nummer))
                     } label: {
                         let titel = r.wiederholung ? "Wiederholen" :
-                            (r.vertiefung ? "Vertiefen · " : "") + (r.karten.first?.fach.titel ?? "Karten")
+                            (r.istModultest ? "Modultest · " : (r.vertiefung ? "Vertiefen · " : "")) + (r.karten.first?.fach.titel ?? "Karten")
                         Label("\(titel) · \(r.kanton.rawValue), \(r.stufe). Klasse · Karte \(r.index + 1) von \(r.karten.count)",
                               systemImage: "play.circle.fill")
                             .multilineTextAlignment(.leading).frame(minHeight: 44)
@@ -276,6 +320,7 @@ struct LernreiseView: View {
                     Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                         .font(.callout)
                     familienbericht
+                    if !heft.kapitelnotizen.isEmpty { kapitelbericht }
                     LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
                         .id("\(heft.kanton.rawValue)-\(heft.stufe)")
                     if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Antworten.") }
@@ -288,9 +333,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten und selbst eingetragene Kapitelangaben mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }
@@ -301,6 +346,25 @@ struct LernreiseView: View {
                 .accessibilityIdentifier("lernreise-elternbericht")
             }
         }
+    }
+
+    private var kapitelbericht: some View {
+        DisclosureGroup("Kapitelaufgaben · Selbstauskünfte") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Die letzten 20 eigenen Angaben. Die App hat die Ausführung und den Inhalt nicht geprüft.")
+                ForEach(Array(heft.kapitelnotizen.suffix(20).reversed().enumerated()), id: \.offset) { _, notiz in
+                    Divider()
+                    Text("\(notiz.kanton.rawValue) · \(notiz.aufgabe.stufe). Klasse · \(notiz.aufgabe.fach.titel)")
+                    Text(notiz.aufgabe.titel).font(.headline)
+                    Text(Date(timeIntervalSince1970: TimeInterval(notiz.zeit)), style: .date)
+                    Text("Selbstauskunft · «" + notiz.angabe.art.text + "»")
+                    Text(notiz.angabe.hilfen)
+                    Text("Zum Besprechen · " + notiz.aufgabe.weiter).font(.callout)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityIdentifier("lernreise-kapitelbericht")
     }
 
     @ViewBuilder private var familienbericht: some View {
@@ -387,7 +451,7 @@ struct LernreiseView: View {
 
     @ViewBuilder
     private func aufgabe(_ runde: Lernreise.Runde, _ karte: Reisekarte) -> some View {
-        Label((runde.vertiefung ? "Vertiefen · " : "") + karte.fach.titel, systemImage: karte.fach.symbol)
+        Label((runde.istModultest ? "Modultest · " : (runde.vertiefung ? "Vertiefen · " : "")) + karte.fach.titel, systemImage: karte.fach.symbol)
             .font(.title2.bold()).accessibilityFocused($fokus, equals: .titel)
         Text("Karte \(runde.index + 1) von \(runde.karten.count) · \(runde.stufe). Klasse · \(runde.kanton.rawValue)")
             .font(.headline).accessibilityIdentifier("lernreise-stand")
@@ -434,15 +498,19 @@ struct LernreiseView: View {
                     .accessibilityIdentifier("lernreise-feedback")
                 Text(karte.grund).font(.title3).fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(Text(karte.sprechtext(karte.grund)))
-                Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
-                    stoppen()
-                    ändern(.weiter)
-                }
-                .buttonStyle(.borderedProminent).controlSize(.large)
-                .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(20)
             .background(.background, in: RoundedRectangle(cornerRadius: 18)).id(Fokus.antwort)
+            if let frage = Modulfrage.finden(karte.id) {
+                GegenfrageView(frage: frage, antwort: antwort, hören: leser(karte))
+                    .id(karte.id)
+            }
+            Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
+                stoppen()
+                ändern(.weiter)
+            }
+            .buttonStyle(.borderedProminent).controlSize(.large)
+            .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
         } else {
             if karte.fach == .mathematik {
                 Button {
@@ -479,6 +547,11 @@ struct LernreiseView: View {
         } label: {
             Label("Pause und zurück zu den Fächern", systemImage: "pause.circle").frame(minHeight: 44)
         }.accessibilityIdentifier("lernreise-pausieren")
+    }
+
+    private func leser(_ karte: Reisekarte) -> ((String) -> Void)? {
+        guard stimmenID != nil, karte.fach != .englisch, karte.fach != .franzoesisch else { return nil }
+        return { text in vorlesen(karte.sprechtext(text)) }
     }
 
     private func beispielKnopf(_ runde: Lernreise.Runde, _ lektion: Lernlektion) -> some View {
@@ -604,23 +677,31 @@ struct LernreiseView: View {
 
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
     private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil) {
-        guard status == .bereit, !beschäftigt, let ort = schreibort else { return }
+        guard status == .bereit, !beschäftigt, let ort = schreibort else {
+            if case .kapitelfrageV1 = aktion { kapitelFehler = true }
+            return
+        }
         buch = false
         let alt = heft
         var neu = alt
-        guard neu.anwenden(aktion) else { return }
+        guard neu.anwenden(aktion) else {
+            if case .kapitelfrageV1 = aktion { kapitelFehler = true }
+            return
+        }
         beschäftigt = true
         Task { @MainActor [neu] in
             defer { beschäftigt = false }
             do {
                 try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
                 heft = neu
+                if case .kapitelfrageV1 = aktion { kapitel = nil }
                 if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
                 if let danach, sichtbar { vorlesen(danach) }
                 if let lernhilfe, sichtbar, phase == .active { lernstart = .aufgabe(lernhilfe) }
             } catch {
                 stoppen()
                 status = .fehler
+                if case .kapitelfrageV1 = aktion { kapitelFehler = true }
             }
         }
     }

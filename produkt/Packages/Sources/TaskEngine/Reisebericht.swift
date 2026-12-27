@@ -1,7 +1,7 @@
 import Foundation
 
-/// Exportiert nur die bewusst bestätigten Wahlen der Lernreise ohne
-/// Profilnamen, Handschrift, Stimmdaten, offene Entwürfe oder Ranglisten.
+/// Bestätigte Wahlen und getrennt davon ausdrücklich eingetragene
+/// Selbstauskünfte. Keine Entwürfe, Profilnamen, Fotos oder Aufnahmen.
 public extension Lernreise {
     func bericht() -> String {
         var zeilen = [
@@ -17,12 +17,29 @@ public extension Lernreise {
             let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(a.zeit)))
             zeilen.append("")
             zeilen.append("\(zeit) · \(a.kanton.rawValue) · \(k.stufe). Klasse · \(k.fach.titel) · \(k.id)")
+            if let frage = Modulfrage.finden(k.id) {
+                zeilen.append("Modultest · " + frage.titel + " · Frage " + frage.variante)
+                zeilen.append(a.mitTipp ? "Mit Kartentipp." : "Ohne geöffneten Kartentipp. Andere Hilfen sind unbekannt.")
+            }
             zeilen.append(k.frage)
             zeilen.append("Gewählt wurde «" + k.antworten[a.wahl] + "».")
             zeilen.append(a.passt ? "Die Wahl passt." : "Hier passt «" + k.antworten[k.richtig] + "».")
             zeilen.append(k.grund)
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+        }
+        if !kapitelnotizen.isEmpty {
+            zeilen.append("")
+            zeilen.append("Kapitelaufgaben · Eigene Angaben des Kindes")
+            zeilen.append("Die App hat die Arbeit und ihren Inhalt nicht bewertet.")
+            for n in kapitelnotizen {
+                let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(n.zeit)))
+                zeilen.append("")
+                zeilen.append("\(zeit) · \(n.kanton.rawValue) · \(n.aufgabe.stufe). Klasse · \(n.aufgabe.fach.titel) · \(n.aufgabe.id)")
+                zeilen.append(n.aufgabe.titel)
+                zeilen.append("Selbstauskunft · «" + n.angabe.art.text + "»")
+                zeilen.append(n.angabe.hilfen)
+            }
         }
         return zeilen.joined(separator: "\n")
     }
@@ -39,7 +56,8 @@ public extension Reisekarte {
         guard fach == .mathematik else { return text }
         var satz = text.replacingOccurrences(of: "'", with: "")
         for (zeichen, wort) in [("= ?", "gleich wie viel?"), ("□", "Lücke"), ("+", "plus"), ("−", "minus"), ("=", "gleich"),
-                                ("÷", "geteilt durch"), ("×", "mal"), ("m²", "Quadratmeter"),
+                                ("÷", "geteilt durch"), ("×", "mal"), ("cm²", "Quadratzentimeter"),
+                                ("mm²", "Quadratmillimeter"), ("km²", "Quadratkilometer"), ("m²", "Quadratmeter"),
                                 (" %", " Prozent")] {
             satz = satz.replacingOccurrences(of: zeichen, with: wort)
         }
@@ -48,7 +66,9 @@ public extension Reisekarte {
         satz = satz.replacingOccurrences(of: #"Fr\. (\d+)\.(\d\d)"#, with: "$1 Franken und $2 Rappen",
                                          options: .regularExpression)
         satz = satz.replacingOccurrences(of: #"Fr\. (\d+)"#, with: "$1 Franken", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"(\d+):(\d+) Uhr"#, with: "$1 Uhr $2", options: .regularExpression)
+        satz = satz.replacingOccurrences(of: #"\b(\d{1,2})[.:](\d\d) Uhr"#, with: "$1 Uhr $2", options: .regularExpression)
+        satz = satz.replacingOccurrences(of: #"(\d+) cm\b"#, with: "$1 Zentimeter", options: .regularExpression)
+        satz = satz.replacingOccurrences(of: #"(\d+) mm\b"#, with: "$1 Millimeter", options: .regularExpression)
         satz = satz.replacingOccurrences(of: #"(\d+) m\b"#, with: "$1 Meter", options: .regularExpression)
         satz = satz.replacingOccurrences(of: #"(\d+) km\b"#, with: "$1 Kilometer", options: .regularExpression)
         return satz.replacingOccurrences(of: #"(\d+) min\b"#, with: "$1 Minuten", options: .regularExpression)

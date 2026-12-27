@@ -130,6 +130,10 @@ public enum Lernmaterial {
     }()
 
     public static func zurKarte(_ karte: Reisekarte) -> Lernlektion? {
+        if let frage = Modulfrage.finden(karte.id) {
+            guard frage.karte.stufe == karte.stufe, frage.karte.fach == karte.fach else { return nil }
+            return frage.lektion
+        }
         if let aufgabe = Fachaufgaben.nachID[karte.id] {
             guard aufgabe.karte.fach == karte.fach, aufgabe.karte.stufe == karte.stufe else { return nil }
             return aufgabe.lektion

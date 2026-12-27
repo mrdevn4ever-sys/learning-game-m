@@ -4,21 +4,29 @@ import TaskEngine
 @MainActor
 struct LegeprobeView: View {
     let punkte: Bool
-    @State private var auswahl = Legeprobe.Runde.knöpfe
+    @State private var auswahl: Legeprobe.Runde
     @State private var offen = false
     @State private var blätter = Legeprobe.Runde.allCases.map { Legeblatt($0) }
+
+    init(punkte: Bool) {
+        self.punkte = punkte
+        _auswahl = State(initialValue: punkte ? .punkte : .knöpfe)
+    }
 
     var body: some View {
         DisclosureGroup("Mit Plättchen oder mit einer Zahl", isExpanded: $offen) {
             VStack(alignment: .leading, spacing: 14) {
-                if !punkte {
-                    Picker("Aufgabe", selection: $auswahl) {
+                Picker("Aufgabe", selection: $auswahl) {
+                    if punkte {
+                        Text("7 + 5").tag(Legeprobe.Runde.punkte)
+                        Text("8 + 6").tag(Legeprobe.Runde.anschluss)
+                    } else {
                         Text("8 + 7").tag(Legeprobe.Runde.knöpfe)
                         Text("9 + 6").tag(Legeprobe.Runde.wechsel)
                         Text("Im Zug").tag(Legeprobe.Runde.zug)
-                    }.pickerStyle(.menu)
-                }
-                Plättchenblatt(blatt: $blätter[(punkte ? Legeprobe.Runde.punkte : auswahl).rawValue])
+                    }
+                }.pickerStyle(.menu).accessibilityIdentifier("legeprobe-aufgabe")
+                Plättchenblatt(blatt: $blätter[auswahl.rawValue]).id(auswahl.rawValue)
             }.padding(.vertical, 10)
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
@@ -41,7 +49,7 @@ private struct Plättchenblatt: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(bild.runde.auftrag).font(.headline)
+            Text(bild.runde.auftrag).font(.headline).accessibilityIdentifier("legeprobe-auftrag")
             Text("Lege die erste Menge mit Kreisen und die zweite mit Vierecken. Oder gib nur eine Zahl ein.")
             Stepper("Kreise · \(bild.kreise)", value: Binding(
                 get: { bild.kreise }, set: { wert in ändere { $0.lege(kreise: wert, ecken: $0.ecken) } }
