@@ -108,6 +108,14 @@ public enum Lernmaterial {
         }
     }
 
+    /// Aktiver Katalog für neue Sitzungen. Archivfassungen sind über ihre
+    /// eigene Karte erreichbar und werden hier nicht doppelt gezählt.
+    public static func fachthemen(fach: Reisefach, stufe: Int, kanton: Reisekanton) -> [Lernlektion] {
+        themen(fach: fach, stufe: stufe, kanton: kanton).map { alt in
+            Fachaufgaben.nachVorgänger[alt.id]?.lektion ?? alt
+        }
+    }
+
     // Auch wenn ein alter Spielstand ein inzwischen zurückgestelltes Thema
     // enthält, bleibt seine Erklärung erreichbar. Die Bibliothek zeigt nur
     // Lernziele, die der heutige Generator wirklich anbietet.
@@ -122,6 +130,10 @@ public enum Lernmaterial {
     }()
 
     public static func zurKarte(_ karte: Reisekarte) -> Lernlektion? {
+        if let aufgabe = Fachaufgaben.nachID[karte.id] {
+            guard aufgabe.karte.fach == karte.fach, aufgabe.karte.stufe == karte.stufe else { return nil }
+            return aufgabe.lektion
+        }
         var id = karte.id
         if karte.fach == .mathematik {
             let teile = id.split(separator: "-", omittingEmptySubsequences: false)

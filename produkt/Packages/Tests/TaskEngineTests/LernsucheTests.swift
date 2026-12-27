@@ -1,0 +1,148 @@
+import Testing
+import TaskEngine
+
+struct LernsucheTests {
+    private static let suche = Lernsuche(kanton: .luzern, stufe: 5)
+
+    private func hits(_ ergebnis: Lernsuche.Ergebnis) -> [Lernsuche.Treffer] {
+        switch ergebnis {
+        case .gefunden(let fund): [fund]
+        case .nachfragen(let fund): fund
+        default: []
+        }
+    }
+
+    @Test func alleAktivenTitelMitHerkunftUndOhneArchivfassungen() {
+        for kanton in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: kanton, stufe: 6)
+            for stufe in 1...6 {
+                for fach in kanton.fächer(stufe: stufe) {
+                    for seite in Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: kanton) {
+                        let treffer = hits(suche.frage(seite.titel))
+                        let gefunden = treffer.contains { $0.lektion == seite && $0.quelle.contains(seite.id) && !$0.ziel.isEmpty }
+                        #expect(gefunden, "\(seite.id) · \(seite.titel)")
+                    }
+                }
+            }
+        }
+        let neu = hits(Self.suche.frage("Was lässt sich aus einem Topf lernen?"))
+        #expect(neu.map(\.lektion.id) == ["nmg-4-vergleich-v2"])
+        #expect(Lernsuche(kanton: .bern, stufe: 0).frage("Schatten") == .unbekannt)
+    }
+
+    @Test func fragenMitMehrerenLesartenUndBegründungen() throws {
+        let suche = Self.suche
+        guard case .nachfragen(let varianten) = suche.frage("Was bedeutet teilen?") else {
+            Issue.record("Drei Bedeutungen erwartet")
+            return
+        }
+        #expect(varianten.map(\.lektion.fach) == [.mathematik, .bne, .informatik])
+        #expect(hits(suche.frage("ein Bild teilen")).first?.art == .bildTeilen)
+        #expect(hits(suche.frage("fair verteilen")).first?.lektion.fach == .bne)
+        let schatten = try #require(hits(suche.frage("Warum entsteht ein Schatten?")).first)
+        #expect(schatten.art == .begründung)
+        #expect(schatten.erklärung == schatten.lektion.wissen)
+        #expect(schatten.lektion.id == "nmg-3-schatten-v1")
+        for frage in ["Warum ist ein Viertel kleiner als ein Drittel, obwohl vier grösser ist als drei?",
+                      "Warum ist ein Viertel grösser als ein Drittel?", "1/4 < 1/3", "¼ oder ⅓?"] {
+            let brot = try #require(hits(suche.frage(frage)).first, "\(frage)")
+            #expect(brot.art == .bruchvergleich)
+            #expect(brot.erklärung.contains("gleich grossen Broten ist ein Viertel kleiner"))
+        }
+    }
+
+    @Test func wortschatzUndKanton() {
+        let lu = Lernsuche(kanton: .luzern, stufe: 3)
+        let be = Lernsuche(kanton: .bern, stufe: 3)
+        #expect(hits(lu.frage("Was heisst yellow auf Deutsch?")).first?.titel == "yellow — gelb")
+        #expect(hits(be.frage("Was heisst yellow auf Deutsch?")).isEmpty)
+        #expect(hits(be.frage("Wie sagt man gelb auf Französisch?")).first?.titel == "jaune — gelb")
+        #expect(hits(be.frage("Wie heisst Fahrrad auf Französisch?")).first?.titel == "un vélo — ein Velo")
+        #expect(hits(lu.frage("Wie sagt man gelb auf Französisch?")).isEmpty)
+        #expect(hits(be.frage("Quebec auf Französisch")).isEmpty)
+        #expect(hits(be.frage("ma soeur")).first?.titel == "ma sœur — meine Schwester")
+        #expect(hits(lu.frage("Fahrrad")) == hits(lu.frage("Velo")))
+        #expect(!hits(lu.frage("Velo")).isEmpty)
+        // Gelb steht bei LU in Englisch 3. Die französische Lektion 3
+        // gehört nur zum Berner Lernweg. Das Wort morgen gibt es in beiden.
+        #expect(hits(Self.suche.frage("Wie heisst gelb?")).map(\.titel) == ["yellow — gelb"])
+        #expect(hits(Self.suche.frage("Wie heisst morgen?")).count == 2)
+        #expect(hits(Self.suche.frage("Was heisst I can’t?")).first?.titel == "I can’t — ich kann nicht")
+        #expect(hits(Self.suche.frage("Woher kommt das Wasser auf dem Mond?")).isEmpty)
+        for kanton in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: kanton, stufe: 6)
+            for stufe in 3...6 {
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    for l in Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: kanton) {
+                        for paar in Wortschatz.für(l.id) {
+                            for frage in [paar.original, paar.deutsch, "Wie heisst \(paar.deutsch) auf \(fach.titel)?"] {
+                                let treffer = hits(suche.frage(frage))
+                                let vorhanden = treffer.contains { $0.lektion.fach == fach && $0.art == .wort(paar) }
+                                #expect(vorhanden, "\(l.id) · \(frage)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func ungewissheitUndSchutz() {
+        let suche = Self.suche
+        for text in ["Scahtten", "Schaten", "Schattden", "Schutten"] {
+            guard case .ähnlich(let tipps) = suche.frage(text) else {
+                Issue.record("Keine Klärung für \(text)")
+                continue
+            }
+            #expect(tipps.contains("schatten"))
+        }
+        #expect(suche.frage("  ") == .leer)
+        #expect(suche.frage(String(repeating: "a", count: 161)) == .zuLang)
+        #expect(suche.frage("Wie alt ist der Mond?") == .unbekannt)
+        #expect(suche.frage("Warum entsteht ein Schatten auf dem Mars?") == .unbekannt)
+        #expect(suche.frage("Wie ist das Wetter heute?") == .zeitabhängig)
+        for frage in ["Ich heisse Testkind", "Ich wohne hier", "a@example.invalid", "079 000 00 00",
+                      "Mein Passwort ist gelb", "Adresse", "https://example.invalid", "Was ist meine Telefonnummer?"] {
+            #expect(suche.frage(frage) == .persönlich)
+        }
+        for frage in ["Jemand tut mir weh", "Ich habe Angst", "Ich werde gemobbt", "gift"] {
+            #expect(suche.frage(frage) == .hilfe)
+        }
+    }
+
+    @Test func rechenschritteMitProbeUndGrenzen() throws {
+        for (frage, lösung) in [("Wie viel ist 27 + 15?", "42"), ("5 − 8", "-3"), ("6 × 7", "42"),
+                                ("72:8", "9"), ("35 ÷ 6", "5 Rest 5"), ("0 * 0", "0")] {
+            guard case .rechnung(let weg) = Self.suche.frage(frage) else {
+                Issue.record("Kein Rechenweg für \(frage)")
+                continue
+            }
+            #expect(weg.passt(lösung))
+            #expect(!weg.passt("nicht gerechnet"))
+            #expect(weg.probe != nil)
+            let weitere = try #require(weg.weitere)
+            #expect(weg.aufgabe != weitere.aufgabe)
+            #expect(weitere.lösung != nil)
+        }
+        guard case .rechnung(let null) = Self.suche.frage("5 / 0") else {
+            Issue.record("Hinweis zur Null fehlt")
+            return
+        }
+        #expect(null.lösung == nil && null.probe == nil && !null.passt("0"))
+        #expect(null.schritt == nil)
+        for (frage, zwischenwert) in [("27 + 15", "37"), ("5 − 8", "1"), ("6 × 7", "18"), ("35 ÷ 6", "29")] {
+            guard case .rechnung(let weg) = Self.suche.frage(frage) else {
+                Issue.record("Kein Rechenweg für \(frage)")
+                continue
+            }
+            let schritt = try #require(weg.schritt)
+            #expect(schritt.passt(zwischenwert))
+            #expect(!schritt.passt("0"))
+        }
+        #expect(hits(Self.suche.frage("÷")).allSatisfy { $0.lektion.fach == .mathematik })
+        #expect(!hits(Self.suche.frage("+")).isEmpty)
+        for falsch in ["1+2+3", "3.5+2", "4/2=5", "2 x Reis"] {
+            if case .rechnung = Self.suche.frage(falsch) { Issue.record("Falsche Rechnung") }
+        }
+    }
+}

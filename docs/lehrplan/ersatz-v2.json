@@ -1,0 +1,917 @@
+{
+  "stand": "2026-12-27",
+  "sprache": "de-CH",
+  "grundlage": "lernreise-v1.json",
+  "fachlicheFreigabe": false,
+  "vollständig": false,
+  "hinweis": "25 geänderte Grundkarten mit zwei Übungsplänen pro Lernlektion. Frühere Kennungen behalten ihren Wortlaut und ihre Lernhilfe. Die Codes markieren fachliche Anknüpfungspunkte in den kantonalen Fassungen. Die Klassenwahl ist eine Empfehlung der App. Sie legt weder einen Lehrplantermin noch die Erreichung einer Kompetenz fest. null steht für eine offene Prüfung.",
+  "auswertung": "Die Spielrunde prüft genau eine abgegebene Auswahl. Im Lernmaterial prüft die Werkstatt den vollständigen Plan auf zulässige Kombinationen. Offene Entwürfe und Erklärungen werden anhand eines Beispiels selbst verglichen. Weder eine Hörleistung noch eine praktische Ausführung oder längerfristiges Behalten wird daraus abgeleitet.",
+  "unabhängigeFachprüfung": null,
+  "grundanspruch": null,
+  "orientierungspunkt": null,
+  "quellstand": {
+    "produkt/Packages/Sources/TaskEngine/Fachaufgaben.swift": "0be8453e29776a322e764d5ad428d9b402649b8efb46c0fc9c3446b70a9e517e",
+    "produkt/Packages/Sources/TaskEngine/Fachversuch.swift": "72fdc37bf5985379661800201c18a9c893f23c80cc690a59a1246a24fff074e4"
+  },
+  "quellen": [
+    {
+      "id": "LU-NMG",
+      "kanton": "LU",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=2&kb_id=2",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-MI",
+      "kanton": "LU",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-GES",
+      "kanton": "LU",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-MU",
+      "kanton": "LU",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-BS",
+      "kanton": "LU",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-NMG",
+      "kanton": "BE",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=2&kb_id=2",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-MI",
+      "kanton": "BE",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-GES",
+      "kanton": "BE",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-MU",
+      "kanton": "BE",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-BS",
+      "kanton": "BE",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    }
+  ],
+  "ersatz": {
+    "nmg-4-vergleich-v1": "nmg-4-vergleich-v2",
+    "informatik-1-muster-v1": "informatik-1-muster-v2",
+    "informatik-3-quelle-v1": "informatik-3-quelle-v2",
+    "informatik-4-pixel-v1": "informatik-4-pixel-v2",
+    "musik-1-paar-v1": "musik-1-paar-v2",
+    "musik-5-begriffe-v1": "musik-5-begriffe-v2",
+    "musik-6-tempozahl-v1": "musik-6-tempozahl-v2",
+    "musik-6-aufnahme-v1": "musik-6-aufnahme-v2",
+    "gestalten-2-bildteil-v1": "gestalten-2-bildteil-v2",
+    "gestalten-6-perspektive-v1": "gestalten-6-perspektive-v2",
+    "gestalten-6-beleg-v1": "gestalten-6-beleg-v2",
+    "technik-3-messen-v1": "technik-3-messen-v2",
+    "technik-3-modell-v1": "technik-3-modell-v2",
+    "technik-5-muster-v1": "technik-5-muster-v2",
+    "technik-5-massstab-v1": "technik-5-massstab-v2",
+    "technik-6-verbrauch-v1": "technik-6-verbrauch-v2",
+    "sport-1-richtung-v1": "sport-1-richtung-v2",
+    "sport-1-punkte-v1": "sport-1-punkte-v2",
+    "sport-2-wechsel-v1": "sport-2-wechsel-v2",
+    "sport-3-staffel-v1": "sport-3-staffel-v2",
+    "sport-3-bogen-v1": "sport-3-bogen-v2",
+    "sport-4-beobachtung-v1": "sport-4-beobachtung-v2",
+    "sport-5-rhythmus-v1": "sport-5-rhythmus-v2",
+    "sport-6-teilung-v1": "sport-6-teilung-v2",
+    "sport-6-plan-v1": "sport-6-plan-v2"
+  },
+  "karten": [
+    {
+      "id": "nmg-4-vergleich-v2",
+      "klasse": 4,
+      "fach": "nmg",
+      "teilhandlung": "Versuchsbedingungen zur Keimung vergleichen",
+      "grenze": "Ein eigenes Experiment und seine Wiederholung bleiben offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-NMG",
+        "pdfSeite": 1,
+        "stufenbezug": "NMG.2.2.e",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-NMG",
+        "pdfSeite": 1,
+        "stufenbezug": "NMG.2.2.e",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "informatik-1-muster-v2",
+      "klasse": 1,
+      "fach": "informatik",
+      "teilhandlung": "Einen Befehl wiederholen und den ersten Fehler finden",
+      "grenze": "Das Erfinden eines eigenen Programms bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 4,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 4,
+          "zulässigePläne": 2
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-MI",
+        "pdfSeite": 18,
+        "stufenbezug": "MI.2.2.a",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MI",
+        "pdfSeite": 18,
+        "stufenbezug": "MI.2.2.a",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "informatik-3-quelle-v2",
+      "klasse": 3,
+      "fach": "informatik",
+      "teilhandlung": "Eine passende Quelle zur Prüfung einer Zeitangabe wählen",
+      "grenze": "Die eigene Recherche über mehrere Medien bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 3,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-MI",
+        "pdfSeite": 14,
+        "stufenbezug": "MI.1.2.e",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MI",
+        "pdfSeite": 14,
+        "stufenbezug": "MI.1.2.e",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "informatik-4-pixel-v2",
+      "klasse": 4,
+      "fach": "informatik",
+      "teilhandlung": "Ein Bild an einer geänderten Codestelle korrigieren",
+      "grenze": "Das Entwerfen eines eigenen Codes bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 3,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 4,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-MI",
+        "pdfSeite": 17,
+        "stufenbezug": "MI.2.1.b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MI",
+        "pdfSeite": 17,
+        "stufenbezug": "MI.2.1.b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "musik-1-paar-v2",
+      "klasse": 1,
+      "fach": "musik",
+      "teilhandlung": "Die Pause einer beschriebenen Klangfolge zuordnen",
+      "grenze": "Eine Textwahl belegt keine Hörleistung.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 4,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 4,
+          "zulässigePläne": 3
+        }
+      ],
+      "zugang": "Klangspur und lesbare Beschreibung, beschriftete Auswahl",
+      "LU": {
+        "quelle": "LU-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "musik-5-begriffe-v2",
+      "klasse": 5,
+      "fach": "musik",
+      "teilhandlung": "Eine Lautstärkeänderung von einem Tempowechsel trennen",
+      "grenze": "Eine beschriebene Spur belegt keine eigene musikalische Ausführung.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 4,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Klangspur und lesbare Beschreibung, beschriftete Auswahl",
+      "LU": {
+        "quelle": "LU-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "musik-6-tempozahl-v2",
+      "klasse": 6,
+      "fach": "musik",
+      "teilhandlung": "Ein rhythmisches Verhältnis beim Tempowechsel erhalten",
+      "grenze": "Eine richtige Zuordnung belegt kein sicheres Halten des Pulses.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 3,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 3,
+          "zulässigePläne": 3
+        }
+      ],
+      "zugang": "Klangspur und lesbare Beschreibung, beschriftete Auswahl",
+      "LU": {
+        "quelle": "LU-MU",
+        "pdfSeite": 25,
+        "stufenbezug": "MU.6.A.1.1f",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MU",
+        "pdfSeite": 25,
+        "stufenbezug": "MU.6.A.1.1f",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "musik-6-aufnahme-v2",
+      "klasse": 6,
+      "fach": "musik",
+      "teilhandlung": "Die Stelle einer geänderten Phrasierung erkennen",
+      "grenze": "Die Urheberschaft und das eigene Spiel bleiben offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Klangspur und lesbare Beschreibung, beschriftete Auswahl",
+      "LU": {
+        "quelle": "LU-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-MU",
+        "pdfSeite": 13,
+        "stufenbezug": "MU.2.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "gestalten-2-bildteil-v2",
+      "klasse": 2,
+      "fach": "gestalten",
+      "teilhandlung": "Bildteile verschieben und eine Wirkung beschreiben",
+      "grenze": "Der erste Blick kann je nach Person verschieden sein.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 2
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 22,
+        "stufenbezug": "BG.2.B.1.3a",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 22,
+        "stufenbezug": "BG.2.B.1.3a",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "gestalten-6-perspektive-v2",
+      "klasse": 6,
+      "fach": "gestalten",
+      "teilhandlung": "Mit Überdeckung und Grössenunterschieden Tiefe darstellen",
+      "grenze": "Das eigene Erzeugen der Bildwirkung wird getrennt geübt.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 22,
+        "stufenbezug": "BG.2.B.1.3b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 22,
+        "stufenbezug": "BG.2.B.1.3b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "gestalten-6-beleg-v2",
+      "klasse": 6,
+      "fach": "gestalten",
+      "teilhandlung": "Zwischenstände an der Bildabsicht prüfen und eine Alternative begründen",
+      "grenze": "Selbstständige Bildentwicklung bleibt am eigenen Werk zu prüfen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 3,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 2
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 21,
+        "stufenbezug": "BG.2.A.2.2b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 21,
+        "stufenbezug": "BG.2.A.2.2b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "technik-3-messen-v2",
+      "klasse": 3,
+      "fach": "technik",
+      "teilhandlung": "Textile Eigenschaften für eine Schlaufe beurteilen",
+      "grenze": "Materialgefühl und Halt der eigenen Verbindung sind nicht geprüft.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 42,
+        "stufenbezug": "TTG.2.E.1.1b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 42,
+        "stufenbezug": "TTG.2.E.1.1b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "technik-3-modell-v2",
+      "klasse": 3,
+      "fach": "technik",
+      "teilhandlung": "Die Wirkung einer Längsfalte an einem Papiermodell prüfen",
+      "grenze": "Ein Plan ersetzt den eigenen Belastungsversuch nicht.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 3,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 37,
+        "stufenbezug": "TTG.2.B.1.3c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 37,
+        "stufenbezug": "TTG.2.B.1.3c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "technik-5-muster-v2",
+      "klasse": 5,
+      "fach": "technik",
+      "teilhandlung": "Vier Zuschnitte unter Beachtung der Musterrichtung platzsparend anordnen",
+      "grenze": "Eine brauchbare Restfläche hängt vom nächsten Schnittmuster ab.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 3,
+          "zulässigePläne": 2
+        },
+        {
+          "teil": "selbst",
+          "felder": 3,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 35,
+        "stufenbezug": "TTG.2.A.3.b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 35,
+        "stufenbezug": "TTG.2.A.3.b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "technik-5-massstab-v2",
+      "klasse": 5,
+      "fach": "technik",
+      "teilhandlung": "Verbindungen einer Modellbank nach Funktion vergleichen",
+      "grenze": "Vom Papiermodell lässt sich keine Traglast einer echten Bank ableiten.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 37,
+        "stufenbezug": "TTG.2.B.1.3c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 37,
+        "stufenbezug": "TTG.2.B.1.3c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "technik-6-verbrauch-v2",
+      "klasse": 6,
+      "fach": "technik",
+      "teilhandlung": "Zugaben und Verbindungsart im Zuschnitt berücksichtigen",
+      "grenze": "Die Qualität einer Naht oder Klebung bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-GES",
+        "pdfSeite": 35,
+        "stufenbezug": "TTG.2.A.3.b",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-GES",
+        "pdfSeite": 35,
+        "stufenbezug": "TTG.2.A.3.b",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-1-richtung-v2",
+      "klasse": 1,
+      "fach": "sport",
+      "teilhandlung": "Den freien Laufweg des Balls neu wählen",
+      "grenze": "Ein geplanter Weg ist noch kein gerollter Ball.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 2
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 25,
+        "stufenbezug": "BS.4.B.1.2a",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 25,
+        "stufenbezug": "BS.4.B.1.2a",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-1-punkte-v2",
+      "klasse": 1,
+      "fach": "sport",
+      "teilhandlung": "Zwei Lagen nach einer veränderten Trefferregel beurteilen",
+      "grenze": "Das Treffen selbst wird hier nicht beobachtet.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.5a",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.5a",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-2-wechsel-v2",
+      "klasse": 2,
+      "fach": "sport",
+      "teilhandlung": "Ein vereinbartes Signal für den Rollenwechsel anwenden",
+      "grenze": "Die tatsächliche Zusammenarbeit im Spiel bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 24,
+        "stufenbezug": "BS.4.A.1.c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 24,
+        "stufenbezug": "BS.4.A.1.c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-3-staffel-v2",
+      "klasse": 3,
+      "fach": "sport",
+      "teilhandlung": "Eine Staffelübergabe nach einer Spielvereinbarung planen",
+      "grenze": "Die flüssige Übergabe in Bewegung bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 24,
+        "stufenbezug": "BS.4.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 24,
+        "stufenbezug": "BS.4.A.1.d",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-3-bogen-v2",
+      "klasse": 3,
+      "fach": "sport",
+      "teilhandlung": "Einen Plan ausrichten und eine offene Ersatzroute bestimmen",
+      "grenze": "Die Orientierung draussen braucht eine eigene Beobachtung.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 13,
+        "stufenbezug": "BS.1.A.1.3d",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 13,
+        "stufenbezug": "BS.1.A.1.3d",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-4-beobachtung-v2",
+      "klasse": 4,
+      "fach": "sport",
+      "teilhandlung": "Richtung und Höhe zweier Bewegungsfolgen vergleichen",
+      "grenze": "Eine Wahl zeigt keine ausgeführte Bewegung.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 23,
+        "stufenbezug": "BS.3.C.1.2c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 23,
+        "stufenbezug": "BS.3.C.1.2c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-5-rhythmus-v2",
+      "klasse": 5,
+      "fach": "sport",
+      "teilhandlung": "Eine betonte Bewegung einem veränderten Akzent zuordnen",
+      "grenze": "Die Übereinstimmung mit der Musik in Bewegung bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 4,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 4,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Klangspur und lesbare Beschreibung, beschriftete Auswahl",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 23,
+        "stufenbezug": "BS.3.C.1.1c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 23,
+        "stufenbezug": "BS.3.C.1.1c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-6-teilung-v2",
+      "klasse": 6,
+      "fach": "sport",
+      "teilhandlung": "Freie Passwege nach einer Positionsänderung erkennen",
+      "grenze": "Die erfolgreiche Ausführung des Passes bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 2
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 2
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.4c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.4c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    },
+    {
+      "id": "sport-6-plan-v2",
+      "klasse": 6,
+      "fach": "sport",
+      "teilhandlung": "Zwischen zwei Spielzügen nach Lage der Deckung entscheiden",
+      "grenze": "Das rechtzeitige Wahrnehmen und Passen im Spiel bleibt offen.",
+      "varianten": [
+        {
+          "teil": "mitmachen",
+          "felder": 2,
+          "zulässigePläne": 1
+        },
+        {
+          "teil": "selbst",
+          "felder": 2,
+          "zulässigePläne": 1
+        }
+      ],
+      "zugang": "Text und beschriftete Auswahl, ohne Ziehen oder Bewegung",
+      "LU": {
+        "quelle": "LU-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.4c",
+        "status": "Teilbezug zur Prüfung"
+      },
+      "BE": {
+        "quelle": "BE-BS",
+        "pdfSeite": 26,
+        "stufenbezug": "BS.4.B.1.4c",
+        "status": "Teilbezug zur Prüfung"
+      }
+    }
+  ]
+}

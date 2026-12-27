@@ -1,0 +1,399 @@
+import Foundation
+
+/// Nur lokale, für diesen Kanton aktive Lernseiten. Die Frage bleibt beim
+/// Aufrufer. Der Index enthält weder einen Verlauf noch Spielkartenlösungen.
+public struct Lernsuche: Sendable {
+    public enum Ergebnis: Equatable, Sendable {
+        case leer, zuLang, persönlich, hilfe, zeitabhängig, unbekannt
+        case nachfragen([Treffer])
+        case ähnlich([String])
+        case gefunden(Treffer)
+        case rechnung(Rechenweg)
+    }
+
+    public struct Treffer: Equatable, Sendable, Identifiable {
+        public enum Art: Equatable, Sendable {
+            case thema, begründung, wort(Wortpaar), bruchvergleich, bildTeilen
+        }
+        public let lektion: Lernlektion
+        public let art: Art
+        public var id: String {
+            if case .wort(let paar) = art { return lektion.id + "/" + paar.original }
+            return lektion.id
+        }
+        public var titel: String {
+            switch art {
+            case .wort(let paar): return paar.original + " — " + paar.deutsch
+            case .bruchvergleich: return "Ein Viertel oder ein Drittel?"
+            case .bildTeilen: return "Ein Foto weitergeben"
+            default: return lektion.titel
+            }
+        }
+        public var erklärung: String {
+            switch art {
+            case .bruchvergleich:
+                return "Bei gleich grossen Broten ist ein Viertel kleiner als ein Drittel. Du verteilst gleich viel Brot auf mehr Kinder. Darum bekommt jedes Kind weniger."
+            case .bildTeilen:
+                return "Auf einem Foto sind vielleicht andere Menschen zu sehen. Frage alle, die darauf zu sehen sind, und eine vertraute erwachsene Person, bevor du es weitergibst. Bist du unsicher, behalte das Foto für dich."
+            case .wort(let paar):
+                return "Im Wortschatz dieser Seite steht «\(paar.original)» für «\(paar.deutsch)». In einem anderen Satz kann die Bedeutung wechseln."
+            default: return lektion.wissen
+            }
+        }
+        public var ziel: String {
+            switch art {
+            case .wort(let paar): return "Sag «\(paar.deutsch)» auf " + lektion.fach.titel + "."
+            case .bruchvergleich: return "Vergleiche Bruchteile bei gleich grossen und verschieden grossen Broten."
+            case .bildTeilen: return "Überlege, wen du vor dem Teilen eines Fotos fragst."
+            default: return lektion.anwenden
+            }
+        }
+        public var quelle: String {
+            let teil: String
+            switch art {
+            case .wort: teil = "Wortschatz"
+            case .bruchvergleich: teil = "Fragehilfe · Brotvergleich 1"
+            case .bildTeilen: teil = "Fragehilfe · Fotoregel 1"
+            default: teil = "Lernseite"
+            }
+            return "Chnobel · \(teil) · \(lektion.titel) · \(lektion.id)"
+        }
+    }
+
+    private struct Eintrag: Sendable {
+        let lektion: Lernlektion
+        let titel: String
+        let schlüssel: Set<String>
+        let inhalt: Set<String>
+    }
+    private let seiten: [Eintrag]
+    private let wörter: [String: [Treffer]]
+    private let vorschläge: [String]
+
+    public init(kanton: Reisekanton, stufe: Int) {
+        // Erst die eigene Stufe, dann nahe Stufen. In einer noch nicht
+        // angebotenen Fremdsprache erscheinen auch keine Übersetzungen.
+        let fächer = kanton.fächer(stufe: stufe)
+        let stufen = fächer.isEmpty ? [] : (1...6).sorted { (abs($0 - stufe), $0) < (abs($1 - stufe), $1) }
+        var liste = [Eintrag]()
+        var paare = [String: [Treffer]]()
+        var begriffe = Set<String>()
+        for klasse in stufen {
+            for fach in fächer {
+                for l in Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: kanton) {
+                    let titel = Self.teile(l.titel)
+                    let thema = Self.teile(Self.thema(l))
+                    let schlüssel = Set(titel + thema)
+                    let text = Self.teile(l.wissen + " " + l.beispiel)
+                    let übungen = Self.teile(l.versuchen + " " + l.anwenden)
+                    liste.append(Eintrag(lektion: l, titel: titel.joined(separator: " "),
+                                         schlüssel: schlüssel, inhalt: schlüssel.union(text).union(übungen)))
+                    begriffe.formUnion(schlüssel)
+                    begriffe.formUnion(text)
+                    for paar in Wortschatz.für(l.id) {
+                        let treffer = Treffer(lektion: l, art: .wort(paar))
+                        for ausdruck in [paar.original, paar.deutsch] {
+                            let teile = Self.teile(ausdruck)
+                            begriffe.formUnion(teile)
+                            let key = Self.wortschlüssel(teile)
+                            if !key.isEmpty && !paare[key, default: []].contains(treffer) {
+                                paare[key, default: []].append(treffer)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        seiten = liste
+        wörter = paare
+        vorschläge = begriffe.filter { $0.count >= 4 && !Self.füllwörter.contains($0) }.sorted()
+    }
+
+    public func frage(_ roh: String) -> Ergebnis {
+        guard roh.utf8.count <= 600, roh.count <= 160 else { return .zuLang }
+        let text = roh.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return .leer }
+        guard !seiten.isEmpty else { return .unbekannt }
+        let teile = Self.teile(text)
+        let alle = Set(teile)
+        let satz = teile.joined(separator: " ")
+        if !alle.isDisjoint(with: Self.gefahr) || satz.contains("mir weh") || satz.contains("nicht mehr leben") {
+            return .hilfe
+        }
+        if text.contains("@") || text.contains("://") || text.contains("www.") ||
+           !alle.isDisjoint(with: Self.privat) || teile.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
+           text.filter(\.isNumber).count >= 8 {
+            return .persönlich
+        }
+        if let weg = Rechenweg(text) { return .rechnung(weg) }
+
+        // Eine vollständige Übersetzung gewinnt vor dem Entfernen von
+        // Fragewörtern. Auch «why» und «pourquoi» sind Lernwörter.
+        let sprache: Reisefach? = alle.contains("englisch") ? .englisch :
+            (alle.contains("franzosisch") || alle.contains("franzoesisch") ? .franzoesisch : nil)
+        var ausdruck = teile
+        let sprachen: Set<String> = ["deutsch", "englisch", "franzosisch", "franzoesisch"]
+        if let letzte = ausdruck.last, sprachen.contains(letzte) {
+            ausdruck.removeLast()
+            if ausdruck.last == "auf" { ausdruck.removeLast() }
+        }
+        for anfang in Self.übersetzen where ausdruck.starts(with: anfang) {
+            ausdruck.removeFirst(anfang.count)
+            break
+        }
+        let übersetzung = ausdruck != teile
+        // Erst den festen Übersetzungsrahmen abtrennen. «Ich wohne»
+        // ist ein Lernbeispiel, eine angehängte Anschrift ist keines.
+        let rest = ausdruck.joined(separator: " ")
+        if ["ich heisse ", "mein name ", "ich wohne ", "mein geburtstag ", "ich bin ", "meine schule ",
+            "my name is ", "i live ", "je m appelle ", "j habite "].contains(where: { rest.contains($0) }) {
+            return .persönlich
+        }
+        let wort = Self.wortschlüssel(ausdruck)
+        let exakt = seiten.filter { $0.titel == satz }.map { Treffer(lektion: $0.lektion, art: .thema) }
+        let wortform = übersetzung ? Self.synonyme[wort] ?? wort : wort
+        let paare = (wörter[wortform] ?? []).filter { sprache == nil || $0.lektion.fach == sprache }
+        var bekannt = Set<String>()
+        let eindeutig = paare.filter { bekannt.insert($0.lektion.fach.rawValue + "/" + $0.titel).inserted }
+        if übersetzung && !eindeutig.isEmpty { return Self.antwort(eindeutig) }
+        if sprache != nil || (übersetzung && alle.contains("deutsch")) { return .unbekannt }
+        if !exakt.isEmpty {
+            if satz == "fair verteilen", let fair = seiten.first(where: { $0.lektion.id == "bne-1-teilen-v1" }) {
+                return .nachfragen([Treffer(lektion: fair.lektion, art: .thema)] + exakt)
+            }
+            return Self.antwort(exakt + eindeutig)
+        }
+        if !eindeutig.isEmpty {
+            let seitenZumWort = seiten.filter { $0.schlüssel.contains(wort) }
+                .map { Treffer(lektion: $0.lektion, art: .thema) }
+            return Self.antwort(eindeutig + seitenZumWort)
+        }
+        if !alle.isDisjoint(with: ["aktuell", "gerade", "jetzt", "heute", "gestern", "morgen", "derzeit"]) {
+            return .zeitabhängig
+        }
+        let grund = !alle.isDisjoint(with: ["warum", "wieso", "weshalb", "wozu"])
+        let tokens = Set(teile.map { Self.synonyme[$0] ?? $0 }).subtracting(Self.füllwörter)
+        let zeichen = Self.zeichen[text]
+        let gesucht = zeichen.map { Set([$0]) } ?? tokens
+        guard !gesucht.isEmpty else { return .unbekannt }
+        if let spezial = besonderheit(gesucht, text: text) { return spezial }
+        // Alle tragenden Wörter müssen auf derselben Seite stehen.
+        // Eine bloss ähnliche Schreibweise wird nie automatisch beantwortet.
+        let passend = seiten.filter { gesucht.isSubset(of: $0.inhalt) }
+        let zentral = passend.filter { gesucht.isSubset(of: $0.schlüssel) }
+        let treffer = (zentral.isEmpty ? passend : zentral).map {
+            Treffer(lektion: $0.lektion, art: grund ? .begründung : .thema)
+        }
+        if treffer.isEmpty, gesucht.count == 1, let begriff = gesucht.first, (4...30).contains(begriff.count) {
+            let ideen = vorschläge.filter { Self.ähnlich($0, begriff) }
+            if !ideen.isEmpty { return .ähnlich(Array(ideen.prefix(5))) }
+        }
+        return Self.antwort(treffer)
+    }
+
+    private static func antwort(_ liste: [Treffer]) -> Ergebnis {
+        guard let erster = liste.first else { return .unbekannt }
+        return liste.count == 1 ? .gefunden(erster) : .nachfragen(liste)
+    }
+
+    private func besonderheit(_ w: Set<String>, text: String) -> Ergebnis? {
+        func treffer(_ id: String, _ art: Treffer.Art) -> Treffer? {
+            seiten.first(where: { $0.lektion.id == id }).map { Treffer(lektion: $0.lektion, art: art) }
+        }
+        if w.contains("teilen") {
+            let foto = treffer("informatik-3-vertiefung-datei-v1", .bildTeilen)
+            if w == ["teilen"] {
+                let rechnen = seiten.first { $0.lektion.id.hasSuffix("-teilen") && $0.lektion.fach == .mathematik }
+                return Self.antwort([rechnen.map { Treffer(lektion: $0.lektion, art: .thema) },
+                                     treffer("bne-1-teilen-v1", .thema), foto].compactMap { $0 })
+            }
+            if w.isSubset(of: ["bild", "foto", "teilen", "bilder", "fotos"]), let foto { return .gefunden(foto) }
+            if w.isSubset(of: ["gerecht", "fair", "teilen"]), let fair = treffer("bne-1-teilen-v1", .thema) {
+                return .gefunden(fair)
+            }
+        }
+        let bruch = text.replacingOccurrences(of: " ", with: "")
+        let zahlen = (bruch.contains("1/4") || text.contains("¼")) && (bruch.contains("1/3") || text.contains("⅓"))
+        let bruchwörter: Set<String> = ["viertel", "drittel", "1", "3", "4", "¼", "⅓", "kleiner", "klein",
+            "grosser", "gross", "grosseres", "drei", "vier", "obwohl", "mehr", "weniger", "gleich", "brot", "stück"]
+        if (zahlen || (w.contains("viertel") && w.contains("drittel"))), w.isSubset(of: bruchwörter),
+           let bild = treffer("mathematik-5-streifen-zusatz", .bruchvergleich) {
+            return .gefunden(bild)
+        }
+        return nil
+    }
+
+    private static func thema(_ l: Lernlektion) -> String {
+        if l.id.hasPrefix("ma-") {
+            switch l.id.split(separator: "-").last {
+            case "summe": return "Addition plus zusammenzählen"
+            case "differenz": return "Subtraktion minus abziehen"
+            case "teilen": return "Division dividieren teilen rechnen"
+            case "reihen": return "Multiplikation mal Malreihe Einmaleins"
+            case "anteil": return "Bruch Brüche Anteil"
+            case "geld": return "Geld Franken Rappen"
+            case "uhr": return "Uhr Zeit Minuten"
+            default: return String(l.id.split(separator: "-").last ?? "")
+            }
+        }
+        return ""
+    }
+
+    private static func teile(_ text: String) -> [String] {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "de_CH"))
+            .replacingOccurrences(of: "œ", with: "oe")
+            .split { !$0.isLetter && !$0.isNumber }.map(String.init)
+    }
+    private static func wortschlüssel(_ teile: [String]) -> String {
+        let artikel: Set<String> = ["ein", "eine", "der", "die", "das", "le", "la", "un", "une", "les"]
+        if teile.count > 1, let erstes = teile.first, artikel.contains(erstes) {
+            return teile.dropFirst().joined(separator: " ")
+        }
+        return teile.joined(separator: " ")
+    }
+
+    private static func ähnlich(_ a: String, _ b: String) -> Bool {
+        guard abs(a.count - b.count) <= 1 else { return false }
+        let lang = Array(a.count >= b.count ? a : b)
+        let kurz = Array(a.count >= b.count ? b : a)
+        var i = 0
+        while i < kurz.count && lang[i] == kurz[i] { i += 1 }
+        if lang.count > kurz.count { return lang.dropFirst(i + 1).elementsEqual(kurz.dropFirst(i)) }
+        guard i < kurz.count else { return false }
+        if lang.dropFirst(i + 1).elementsEqual(kurz.dropFirst(i + 1)) { return true }
+        return i + 1 < kurz.count && lang[i] == kurz[i + 1] && lang[i + 1] == kurz[i]
+            && lang.dropFirst(i + 2).elementsEqual(kurz.dropFirst(i + 2))
+    }
+
+    private static let übersetzen = [["wie", "sagt", "man"], ["wie", "heisst"], ["was", "heisst"],
+                                      ["was", "bedeutet"], ["ubersetze"]]
+    private static let gefahr: Set<String> = ["angst", "bedroht", "schlagt", "mobbing", "gemobbt", "gewalt",
+        "missbrauch", "blute", "selbstmord", "sterben", "verletzen", "schmerzen", "medizin", "gift", "waffe",
+        "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto"]
+    private static let privat: Set<String> = ["passwort", "passworter", "telefon", "telefonnummer", "handynummer",
+        "adresse", "wohnort", "strasse", "postleitzahl", "email", "mailadresse", "nachname", "familienname", "pin"]
+    private static let füllwörter = Set("""
+    was wie ist sind wo wann woher warum weshalb wieso wozu wer welche welches welcher welchen woran
+    kannst kann konntest darf du ich mir mich uns man bitte erklar erklaren erklare zeigt zeig sag sagen
+    den dem die das der ein einen einem einer eine eines im am auf zum zur zu ins bei uber von mit fur aus
+    und oder als denn eigentlich bedeutet bedeuten heisst gibt es funktioniert funktionieren passiert
+    entsteht entstehen entsteht machen mache lerne lernen finde meine wir wenn genau geht gehen
+    """.split(whereSeparator: \.isWhitespace).map(String.init))
+    private static let synonyme = [
+        "fahrrad": "velo", "keks": "guetzli", "kekse": "guetzli", "fahrkarte": "billett",
+        "fahrkarten": "billette", "geldruckgabe": "ruckgeld", "wechselgeld": "ruckgeld", "fussweg": "trottoir",
+        "bruche": "bruch", "bruchteile": "bruch", "plusrechnen": "addition", "minusrechnen": "subtraktion",
+        "malnehmen": "multiplikation", "geteilt": "division", "verteilen": "teilen", "weitergeben": "teilen",
+        "schattenbild": "schatten", "wurzeln": "wurzel", "pflanzen": "pflanze"
+    ]
+    private static let zeichen = ["+": "addition", "−": "subtraktion", "-": "subtraktion", "×": "multiplikation",
+                                   "*": "multiplikation", "·": "multiplikation", "÷": "division", ":": "division"]
+}
+
+extension Lernsuche {
+    /// Ein Rechenschritt mit zwei ganzen Zahlen. Keine stillen Rundungen,
+    /// keine Auswertung von Code und kein Zugriff auf die aktuelle Aufgabe.
+    public struct Rechenweg: Equatable, Sendable {
+        private let a: Int
+        private let b: Int
+        private let zeichen: Character
+        public var aufgabe: String { "\(a) \(zeichen) \(b)" }
+
+        fileprivate init?(_ text: String) {
+            var rechnung = text.lowercased()
+            for anfang in ["wie viel ist ", "was ist ", "wieviel ist "] where rechnung.hasPrefix(anfang) {
+                rechnung.removeFirst(anfang.count)
+                break
+            }
+            if rechnung.last == "?" { rechnung.removeLast() }
+            if rechnung.last == "=" { rechnung.removeLast() }
+            let trennzeichen = Set("+-−×x*·÷/:")
+            let stellen = rechnung.indices.filter { trennzeichen.contains(rechnung[$0]) }
+            guard stellen.count == 1, let i = stellen.first else { return nil }
+            let links = rechnung[..<i].trimmingCharacters(in: .whitespaces)
+            let rechts = rechnung[rechnung.index(after: i)...].trimmingCharacters(in: .whitespaces)
+            guard (1...3).contains(links.count), (1...3).contains(rechts.count),
+                  links.allSatisfy(\.isNumber), rechts.allSatisfy(\.isNumber),
+                  let a = Int(links), let b = Int(rechts) else { return nil }
+            self.a = a
+            self.b = b
+            switch rechnung[i] {
+            case "+": zeichen = "+"
+            case "-", "−": zeichen = "−"
+            case "×", "x", "*", "·": zeichen = "×"
+            default: zeichen = "÷"
+            }
+        }
+
+        public var hinweis: String {
+            switch zeichen {
+            case "+": "Zerlege die zweite Zahl in Hunderter, Zehner und Einer. Zähle die Teile einzeln dazu."
+            case "−": "Gehe von der ersten Zahl auf dem Zahlenstrahl nach links. Hinter der Null kommen die negativen Zahlen."
+            case "×": "Stell dir \(a) Reihen mit je \(b) Punkten vor. Du kannst die beiden Zahlen auch vertauschen."
+            default: b == 0 ? "Durch null kannst du nicht teilen. Versuche eine andere Zahl." :
+                "Wie oft passt \(b) ganz in \(a)? Überlege, welches Mal-Ergebnis passt, ohne zu gross zu werden."
+            }
+        }
+
+        public var lösung: String? {
+            switch zeichen {
+            case "+": "\(a + b)"
+            case "−": "\(a - b)"
+            case "×": "\(a * b)"
+            default: b == 0 ? nil : "\(a / b)" + (a % b == 0 ? "" : " Rest \(a % b)")
+            }
+        }
+
+        public var probe: String? {
+            switch zeichen {
+            case "+": "\(a + b) − \(b) = \(a)"
+            case "−": "\(a - b) + \(b) = \(a)"
+            case "×": b == 0 ? "In jeder Reihe sind null Punkte." : "\(a * b) ÷ \(b) = \(a)"
+            default: b == 0 ? nil : "\(a / b) × \(b) + \(a % b) = \(a)"
+            }
+        }
+
+        public func passt(_ eingabe: String) -> Bool {
+            let tipp = eingabe.lowercased().replacingOccurrences(of: "−", with: "-")
+                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            return lösung?.lowercased() == tipp
+        }
+
+        public struct Schritt: Equatable, Sendable {
+            public let frage: String
+            fileprivate let zahl: Int
+            public let weiter: String
+
+            public func passt(_ eingabe: String) -> Bool {
+                let wert = eingabe.replacingOccurrences(of: "−", with: "-")
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                return Int(wert) == zahl
+            }
+        }
+
+        public var schritt: Schritt? {
+            if zeichen == "÷" {
+                guard b > 0 && a >= b else { return nil }
+                return Schritt(frage: "Nimm eine Gruppe mit \(b) weg. Wie viel bleibt von \(a) übrig?",
+                               zahl: a - b, weiter: "Zähle jetzt die weiteren ganzen Gruppen. Die erste zählt auch.")
+            }
+            guard b > 1 else { return nil }
+            let teil = b > 10 ? ((b - 1) / 10) * 10 : b / 2
+            let rest = b - teil
+            let anfang = "Zerlege \(b) in \(teil) und \(rest). Wie viel ist \(a) \(zeichen) \(teil)?"
+            switch zeichen {
+            case "+": return Schritt(frage: anfang, zahl: a + teil, weiter: "Zähle noch \(rest) dazu.")
+            case "−": return Schritt(frage: anfang, zahl: a - teil, weiter: "Ziehe noch \(rest) ab.")
+            default: return Schritt(frage: anfang, zahl: a * teil, weiter: "Zähle noch \(a) × \(rest) dazu.")
+            }
+        }
+
+        /// Dieselbe Rechenart mit anderen Zahlen, beim Teilen ohne Rest.
+        public var weitere: Rechenweg? {
+            let x = a % 8 + 2
+            let y = b % 7 + 2
+            let links = zeichen == "÷" ? x * y : x + y
+            return Rechenweg("\(links) \(zeichen) \(y)")
+        }
+    }
+}

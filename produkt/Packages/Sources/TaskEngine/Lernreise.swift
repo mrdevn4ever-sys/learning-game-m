@@ -37,11 +37,15 @@ public struct Lernreise: Equatable, Sendable {
     public enum Aktion: Codable, Equatable, Sendable {
         case profil(Reisekanton, Int)
         case starten(Reisefach)
+        // Eigene Ereignisse erhalten die v1-Ziehung samt Antworten in alten Journalen.
+        case fachrunde(Reisefach)
+        case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
         case vertiefen(Reisefach)
         case zusatzrunde(Reisefach)
         case wiederholen
+        case fachwiederholen
         case wählen(Int)
         case tipp
         case vorlesen
@@ -84,27 +88,33 @@ public struct Lernreise: Equatable, Sendable {
         }
     }
 
-    /// Neueste Beobachtung pro Karte zählt für die Wiedervorlage. Wer nach
-    /// einer Hilfe erneut üben mag, darf denselben Auftrag wieder aufrufen.
-    public var merkliste: [Reisekarte] {
+    /// Die ursprüngliche Liste bleibt für die Wiedergabe alter Journale erhalten.
+    public var merkliste: [Reisekarte] { wiedervorlage(aktuell: false) }
+
+    /// Für neue Wiederholungen gilt nur die letzte Beobachtung im aktuellen
+    /// Kanton und nur eine Kennung aus dem aktiven Themenbestand.
+    public var fachmerkliste: [Reisekarte] { wiedervorlage(aktuell: true) }
+
+    private func wiedervorlage(aktuell: Bool) -> [Reisekarte] {
         let erlaubt = Set(fächer)
         var gesehen = Set<String>()
         var erneut = [Reisekarte]()
         for eintrag in verlauf.reversed() {
             let karte = eintrag.karte
             guard karte.stufe == stufe, erlaubt.contains(karte.fach),
+                  !aktuell || (eintrag.kanton == kanton && Lernkompass.aktiv(karte)),
                   gesehen.insert(karte.id).inserted else { continue }
             if !eintrag.passt || eintrag.mitTipp { erneut.append(karte) }
         }
         return erneut.reversed()
     }
 
-    private func karten(fach: Reisefach) -> [Reisekarte] {
+    private func karten(fach: Reisefach, grundkarten: [Reisekarte]) -> [Reisekarte] {
         if fach == .mathematik {
             let seed = matheSeeds[stufe, default: 0]
             return (0..<3).compactMap { ReiseMathe.karte(stufe: stufe, seed: seed + UInt64($0)) }
         }
-        let auswahl = ReiseKarten.alle.filter { $0.fach == fach && $0.stufe == stufe }
+        let auswahl = grundkarten.filter { $0.fach == fach && $0.stufe == stufe }
         guard auswahl.count >= 3 else { return [] }
         let start = rundenZahl % auswahl.count
         return (0..<3).map { auswahl[(start + $0) % auswahl.count] }
@@ -155,13 +165,25 @@ public struct Lernreise: Equatable, Sendable {
             let quelle = aktion == .zusatzrunde(fach) ? ReiseVertiefung.aktuell : ReiseVertiefung.alle
             let neu = quelle.filter { $0.stufe == stufe && $0.fach == fach }
             guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
-        case .starten(let fach):
-            guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil else { return false }
-            let neu = karten(fach: fach)
+        case .starten(let fach), .fachrunde(let fach):
+            let aktuell = aktion == .fachrunde(fach)
+            guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil,
+                  !aktuell || fach != .mathematik else { return false }
+            let neu = karten(fach: fach, grundkarten: aktuell ? ReiseKarten.aktuell : ReiseKarten.alle)
             guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
             if fach == .mathematik { matheSeeds[stufe, default: 0] += 3 }
-        case .wiederholen:
-            guard runde == nil, pause(fach: nil) == nil, starten(Array(merkliste.prefix(3)), wiederholung: true) else { return false }
+        case .kompass(let id):
+            guard runde == nil, pause(fach: nil) == nil,
+                  let karte = verlauf.last(where: {
+                      $0.kanton == kanton && $0.karte.stufe == stufe &&
+                      $0.karte.id == id && fächer.contains($0.karte.fach)
+                  })?.karte,
+                  Lernkompass.aktiv(karte),
+                  starten([Lernkompass.übung(zu: karte, verlauf: verlauf)], wiederholung: true) else { return false }
+        case .wiederholen, .fachwiederholen:
+            guard runde == nil, pause(fach: nil) == nil else { return false }
+            let liste = aktion == .fachwiederholen ? fachmerkliste : merkliste
+            guard starten(Array(liste.prefix(3)), wiederholung: true) else { return false }
         case .fortsetzen(let nummer):
             guard runde == nil, let i = pausen.firstIndex(where: { $0.nummer == nummer }) else { return false }
             let alt = pausen.remove(at: i)

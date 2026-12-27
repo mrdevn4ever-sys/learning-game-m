@@ -41,6 +41,75 @@ public struct Musikbeispiel: Sendable {
         }
 
         switch id {
+        case "musik-1-praxis-v1":
+            ton(65, 0, 0.25)
+            ton(65, 0.55, 0.25)
+            ton(65, 1.10, 0.90)
+            ton(65, 2.3, 0.25)
+            return stück("Kurz · kurz · lang · kurz", "Achte auf die Dauer jedes Tons.")
+        case "musik-2-praxis-v1":
+            reihe([64, 64, 64, 64], 0, 0.52, .flöte, 0.38)
+            for i in 0..<4 { ton(64, 2.86 + Double(i) * 0.52, 0.52, .flöte, 0.14 + Double(i) * 0.19) }
+            return stück("Vier gleich starke Töne. Pause. Leise, etwas lauter, mittel, kräftig. Gleiche Abstände.",
+                         "Vergleiche beide Folgen.")
+        case "musik-3-praxis-v1":
+            reihe([60, 64, 67], 0, 0.4)
+            reihe([67, 64, 60], 1.48, 0.4)
+            reihe([60, 64, 67], 2.96, 0.4)
+            return stück("Tief, mittel, hoch. Hoch, mittel, tief. Tief, mittel, hoch.", "Höre die Dreiergruppen.")
+        case "musik-4-praxis-v1":
+            reihe([65, 65, 0, 65], 0, 0.57, .holz)
+            reihe([65, 65, 65, 65], 2.85, 0.57, .holz)
+            reihe([65, 65], 5.7, 0.57, .holz)
+            reihe([65, 65], 6.84, 0.285, .holz)
+            ton(65, 7.41, 0.57, .holz)
+            return stück("Dritter Schlag zuerst still, dann einmal, dann zweimal kurz. Die vier Schläge dauern gleich lang.",
+                         "Spiele mit der Lücke im ersten Takt.")
+        case "musik-5-praxis-v1":
+            for start in [0.0, 2.8, 5.6] { reihe([60, 67, 60], start, 0.34) }
+            reihe([63, 63, 63], 1.4, 0.34, .holz)
+            reihe([72, 69, 65], 4.2, 0.34, .glocke)
+            return stück("Tief, hoch, tief. Dreimal gleich. Tief, hoch, tief. Drei abwärts. Tief, hoch, tief.",
+                         "Finde die gleichen Teile.")
+        case "musik-6-praxis-v1":
+            let motiv = [60, 64, 67, 62, 60]
+            reihe(motiv, 0, 0.44, .flöte)
+            reihe(motiv, 2.85, 0.44, .saite)
+            return stück("Beide Male C, E, G, D, C im gleichen Puls. Zuerst gehalten, dann gezupft.",
+                         "Was ändert sich beim zweiten Hören?")
+        case "musik-1-paar-v2":
+            reihe([67, 67, 0, 67, 67, 0, 67, 67], 0, 0.51, .holz)
+            return stück("Ton · Ton · still · Ton, dann Ton · still · Ton · Ton",
+                         "Zähle zweimal bis vier. Zeige bei der Pause deine offene Hand.")
+        case "musik-5-begriffe-v2":
+            let melodie = [60, 64, 67, 64]
+            reihe(melodie, 0, 0.48, .flöte, 0.42)
+            for (i, note) in melodie.enumerated() {
+                ton(note, 2.4 + Double(i) * 0.48, 0.48, .flöte, 0.15 + Double(i) * 0.19)
+            }
+            return stück("Vier gleich starke Töne. Dieselbe Melodie im gleichen Tempo, leise bis kräftig.",
+                         "Zeichne für jeden Ton einen Punkt. Wie verändern sich Grösse und Abstand?")
+        case "musik-6-tempozahl-v2":
+            for (start, puls) in [(0.0, 0.64), (3.2, 0.32)] {
+                reihe([69, 67], start, puls)
+                ton(64, start + 2 * puls, 2 * puls)
+            }
+            return stück("Ein Schlag, ein Schlag, zwei Schläge. Dann dieselbe Figur im doppelten Tempo.",
+                         "Tippe unter jeder Gruppe den Puls. Wie viele Schläge dauert ihr letzter Ton?")
+        case "musik-6-aufnahme-v2":
+            for start in [0.0, 3.0] {
+                ton(62, start, 0.6)
+                ton(65, start + 0.6, start == 0 ? 0.6 : 0.2)
+                reihe([69, 67], start + 1.2, 0.6)
+            }
+            return stück("Vier verbundene Töne. Ab Sekunde drei dieselbe Folge, diesmal mit einer Lücke nach Ton zwei.",
+                         "Achte in beiden Gruppen auf den Übergang vom zweiten zum dritten Ton.")
+        case "sport-5-rhythmus-v2":
+            for i in 0..<8 {
+                ton(51, Double(i) * 0.52, 0.35, .trommel, i == 0 || i == 6 ? 0.74 : 0.21)
+            }
+            return stück("Stark · leicht · leicht · leicht, dann leicht · leicht · stark · leicht",
+                         "Zeige für jeden kräftigen Schlag eine grosse Bewegung im Raster.")
         case "musik-1-klang-v1":
             ton(76, 0, 2.8, .glocke)
             return stück("Kling … immer leiser … still", "Zeige mit der Hand, wie der Klang kleiner wird.")
