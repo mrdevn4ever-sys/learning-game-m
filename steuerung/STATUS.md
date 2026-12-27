@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
-## Lernziele und lokales Nachschlagen am 27. Dezember 2026
+## Prüfheft und Lernhilfen am 27. Dezember 2026
 
-[Produktstand b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) auf `feat/chnobel-lernwege-18` ist der aktuelle Entwicklungsstand. Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben verbindlich. Es liegt keine Freigabe vor.
+Aktueller Produktstand [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) im Entwicklungszweig `feat/chnobel-lernwege-18`. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen. Es gibt keine Verteilung.
+
+- Das [Prüfheft](../docs/lehrplan/pruefheft.md) aus [2c1a548](https://github.com/mrdevn4ever-sys/learning-game-m/commit/2c1a5482d302d62561cccad405675c47ddfcf809) verbindet 147 Abschnitte, 294 Modulfragen mit je einem offenen Anschlussauftrag, 64 Kapitelaufgaben und die Jahresbilanz. Freiwillige Selbstauskünfte sind von Auswahlantworten getrennt. Die offene Zweitlösung stimmt bei allen 294 Auswahlfragen überein. Vier Veränderungen der Vergleichsdaten fallen auf.
+- 252e321 ergänzt 294 gelöste Fälle, ordnet in 174 Fällen eine andere Hilfeseite zu und erlaubt das Überspringen einer Modulfrage ohne Abgabe. Die Jahresbilanz kann nach einem Kantonswechsel die datierte frühere Wahl im gleichen Fach separat anzeigen. 42 Schreibproben mit 155 passenden Formulierungen, 53 Gegenbeispielen und je einer separaten deutschen Vorleseanweisung. Tests unterscheiden unter anderem «I can dance?» von einer Aussage.
+- Lokal mit Swift 6.2 unter Linux bestanden 615 Tests in 44 Suites. Beide SwiftPM-Berichte sind mit der vollständigen Liste verglichen. Projektgenerator, statische Prüfung aller 157 Swift-Dateien und 112 Werkzeugtests bestanden. 276 synthetische Hefte der älteren Version ebc4019 wurden geladen, fortgesetzt und erneut gespeichert. Das eingebaute Register stimmt mit allen 414 Einträgen überein. Nach Aktualisierung der dokumentierten Quellprüfsumme für den Beispieltext zum Median bestanden auch der reale Katalog und alle acht Gegenproben.
+- Die [Plattformdiagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) ist an 252e321 gebunden. Sie umfasst 615 Pakettests, 37 Speicher- und 50 Oberflächentests. Beim Eintrag stehen beide Jobs noch aus. Die ursprünglichen Prüfungen und historischen Konflikte bleiben erhalten. Die [Blocker](BLOCKER.md) enthalten die Einzelheiten zu den Vorläufen. Kein TestFlight-Upload.
+
+## Vorherige Lernziele und lokales Nachschlagen am 27. Dezember 2026
+
+[Produktstand b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) auf `feat/chnobel-lernwege-18` war der vorangehende Entwicklungsstand. Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben verbindlich. Es liegt keine Freigabe vor.
 
 - [Katalog und Herkunft](../docs/lehrplan/abgleich.md) für Luzern und das deutschsprachige Bern mit acht bestandenen Gegenproben. Die App enthält 390 verschiedene Lektionen, 147 Abschnitte, 64 offene Anwendungen und 108 Aufgaben im Matheatelier. Pro Profil sind 378 Lektionen, 62 Anwendungen und 270 feste Karten erreichbar. Das Reisebuch für Erwachsene enthält 402 Einträge je Kanton mit Tätigkeiten, Grenzen und Quellen. Das erzeugte Register stimmt bytegenau mit den Ausgangsdaten überein.
 - Die Fragehilfe unterscheidet weitere Schweizer Ausdrücke, falsche Voraussetzungen und Übersetzungsrichtungen. Das Matheatelier erkennt Schweizer Zahlen- und Geldangaben. Ergänzende Inhalte der sechsten Klasse sind gekennzeichnet.

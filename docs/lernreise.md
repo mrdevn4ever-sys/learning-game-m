@@ -4,6 +4,7 @@ Stand 27. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://gi
 
 ## Wo finde ich was?
 
+- **Lernreise → Lernchecks und Jahresbilanz** führt zum [Prüfheft](lehrplan/pruefheft.md). Je Fach gibt es Lernseiten, einzelne und gemischte Modulfragen und offene Kapitelaufgaben. Überspringen zählt nicht als Antwort. Angefangene Runden lassen sich wieder aufnehmen.
 - **Lernreise → Lernen mit Beispielen** bietet die Fragehilfe, Fachseiten, offene Aufgaben und die Jahreswege. «Meine Themen» bezieht sich auf bestätigte Spielkarten.
 - **Reisebuch für Erwachsene → Lernziele und Quellen** zeigt nach Gerätefreigabe Ziele, Grenzen und Lehrplanverweise zur aktuellen Klasse. Das Reisebuch schliesst beim Verlassen der App oder nach einer Minute. Auf einem gemeinsam genutzten iPad kann jede Person mit dem Gerätecode öffnen.
 - Der [Katalogabgleich](lehrplan/abgleich.md) zeigt den aktiven Bestand. Die [13 Kriterien](lehrplan/abnahme.md) unterscheiden Entwicklungsprüfungen und Abschlussbelege.

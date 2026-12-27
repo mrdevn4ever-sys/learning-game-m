@@ -1,6 +1,16 @@
 # Blocker
 
-## Aktueller Entwicklungsstand b900d8e am 27. Dezember 2026
+## Entwicklungsstand 252e321 am 27. Dezember 2026
+
+Die [Kriterienliste](../docs/lehrplan/abnahme.md) und der [Datenfluss](../docs/datenschutz/lernreise.md) beziehen sich auf das aktuelle Prüfheft. Die folgenden Punkte verhindern eine Freigabe.
+
+- Die [neue Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) mit 87 nativen Fällen für [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) wartet bei Eintrag auf Ausführung. Der [vorangehende Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52128704957) für 2c1a548 ist separat gebunden. Kein älterer Befund wird übertragen.
+- [e9ac543](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52120384253) bestand im vollständigen Simulatorlauf 74 von 74 funktionalen Fällen. Die beiden Vorleseproben erzeugten jedoch Prioritätswarnungen. Die Prüfung schlug deshalb fehl. Der erste Test prüft die wiederholte Anforderung, der zweite die zwei Wiedergabestarts. Die bisher verfügbaren gekürzten Symbole identifizieren den blockierenden Aufruf nicht. Bei [6d71efe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52123705516) scheiterte zusätzlich die Drehprobe. Bei [b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52125861030) bestand die isolierte Drehprobe, die Warnungsprüfung zur Sprachausgabe schlug erneut fehl.
+- Offen bleiben die unabhängige Prüfung jeder geforderten Lehrplanstufe in beiden Kantonen, Tiefe und Lernwege aller Aufgabenfamilien, belegte praktische Leistungen, Übertragung auf andere Darstellungen, Antwortgrenzen der Fragehilfe und unabhängige Gegenproben für Hilfen und Rückmeldungen. Die Übereinstimmung der offenen Zweitlösungen genügt keiner dieser Freigaben.
+- Ausstehend sind die drei historischen Integrationskonflikte, der unabhängige Prüfbereich, verdeckte Handschriftgruppen, die reale iPad-Prüfung, die Datenschutz-, Rechte- und Kinderbereichsprüfung und der offene Stand des Red-Team-Registers. Kenntnis des Gerätecodes genügt für die Erwachsenenfunktionen.
+- Für den Apple-Endzustand fehlen verifizierter Zugriff auf die aktuelle App in App Store Connect, gültige Signierung mit passendem Team und Profil im geschützten Ausführungsbereich, ein gebundenes Archiv mit Export sowie der bestätigte Verarbeitungsstatus des internen Builds. Es erfolgten weder Upload noch Einladung oder Verteilung.
+
+## Früherer Entwicklungsstand b900d8e am 27. Dezember 2026
 
 Für [b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) fehlen die in der [Abnahmetabelle](../docs/lehrplan/abnahme.md) aufgeführten Belege. Alle älteren Ergebnisse unten sind ihrem jeweiligen Stand zugeordnet.
 

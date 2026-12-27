@@ -14,6 +14,12 @@ Am 27. Dezember 2026 wurde für den [Produktstand 6d71efe](https://github.com/mr
 
 Luzern beginnt in Klasse 3 mit Englisch, das deutschsprachige Bern mit Französisch. Die zweite Sprache kommt in beiden Profilen in Klasse 5 dazu. 166 Wortpaare in Luzern und 162 in Bern ergeben nach Abzug gemeinsam verwendeter Paare 219 Einträge. Für beide Profile zusammen sind 390 verschiedene Lektionen, 276 feste Karten, 147 Abschnitte und 64 offene Anwendungen enthalten. Im Matheatelier gibt es zusätzlich 108 Aufgaben in 18 Reihen. Generierte Rechnungen zählen dabei nicht als zusätzliche Lektionen.
 
+## Fragen und Anwendungen
+
+Für [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) wurden der vollständige aktive Katalog und die Übereinstimmung des Registers erneut geprüft. Zu den 142 oder 143 Abschnitten pro Kanton kommen im [Prüfheft](pruefheft.md) jeweils zwei Modulfragen mit Hilfen und einer offenen Gegenfrage. Zusammengenommen sind das 294 eindeutige Auswahlfragen. Die Zuordnung zu einem Abschnitt liefert noch keinen unabhängigen Nachweis einer Lehrplanstufe. Die 64 Anwendungen sind auch über den Kapiteltest erreichbar.
+
+Die Quellenprüfung meldete die geänderte Datei mit den offenen Anwendungen. Beim Vergleich mit 2c1a548 war ausschliesslich der Beispieltext zur Mathematikaufgabe in Klasse 6 verändert. Er kennzeichnet den Median als freiwilligen Zusatz und erklärt seine Berechnung. Die sechs BNE-Anwendungen blieben identisch. Die Prüfsumme der gemeinsamen Quelldatei wurde im BNE-Register aktualisiert, die Prüflogik blieb unverändert. Danach bestanden der Abgleich, alle acht Gegenproben und der Vergleich des eingebauten Registers.
+
 ## Nachschlagen im Reisebuch
 
 Die Prüfung wurde für [b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) mit gleichem Bestand wiederholt. Unter **Reisebuch für Erwachsene → Lernziele und Quellen** erscheint die gewählte Klasse. Je Kanton umfasst das Register über alle Klassen 402 Einträge. Das sind 378 Lektionen, die 18 Reihen des Matheateliers und die sechs zusätzlichen BNE-Anwendungen. Zusammen ergeben sich 414 verschiedene Kennungen. Die übrigen offenen Anwendungen sind über den Jahresweg erreichbar. Eintrag, Lehrplanstufe und erreichter Lernstand sind verschiedene Grössen.

@@ -1,5 +1,11 @@
 # Lernmaterial in Chnobel
 
+## Lernchecks und Jahresbilanz
+
+Das [Prüfheft](lehrplan/pruefheft.md) verbindet alle 147 Abschnitte mit insgesamt 294 eigenen Auswahlfragen. Der Kartentipp öffnet auf Wunsch einen anderen, gelösten Fall. Zum Abschnitt gehört zusätzlich eine verlinkte Lernseite. Nach der Abgabe kann das Kind eine verwandte Aufgabe mit eigenen Worten oder einer Skizze bearbeiten und selbst vergleichen. Eine unpassende Auswahl kann an der Eingabe, am Auftrag oder am Rechenweg liegen. Das Kind entscheidet, welche Hilfe es braucht.
+
+In «Selbst probieren» enthalten 42 Sprachlektionen ein weiteres Schreibfeld. Eine feste deutsche Anweisung ist mit installierter Stimme hörbar. Das Kind kann über die Tastatur schreiben, einen Tipp einblenden und nach eigenem Entscheid eine Vorlage aufdecken. Es gibt für diese Texte weder eine Note noch einen Eintrag im Reisebuch. Bei den Kapitelaufgaben im Prüfheft ist eine gesondert bestätigte Selbstauskunft möglich.
+
 ## Was bringt es einem Kind, das noch nicht weiterweiss?
 
 Im bisherigen Spiel konnte ein Kind drei Antworten vergleichen, einen Tipp öffnen und nach der Auswahl eine Begründung lesen. Wer gerade erst mit einem Thema beginnt, braucht oft schon davor einen Weg ins Thema. Ausserdem kann ein bekanntes Antwortmuster beim Wiederholen den Eindruck erwecken, dass das Kind einen neuen Fall bereits selbst lösen könnte.
