@@ -1,6 +1,15 @@
 # Blocker
 
-## Entwicklungsbefund vom 27. Dezember 2026
+## Aktueller Entwicklungsstand b900d8e am 27. Dezember 2026
+
+Für [b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) fehlen die in der [Abnahmetabelle](../docs/lehrplan/abnahme.md) aufgeführten Belege. Alle älteren Ergebnisse unten sind ihrem jeweiligen Stand zugeordnet.
+
+- Die [gebundene Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52125861030) ist offen. Der Paketlauf mit 595 deutschen und englischen Testkennungen ist lokal geprüft. Die 82 nativen Fälle sind separat nachzuweisen.
+- Beim früheren Stand e9ac543 schlug die Laufzeitwarnungsprüfung nach zwei isolierten Vorleseproben fehl. Eine erfolgreiche Wiedergabe allein klärt diese Warnung nicht. Bei 22c3732 beanstandete der Mac-Lauf den nicht zugelassenen Import in Reisespeicher und widersprüchliche Sollidentitäten. Beide Prüfungen haben bei 6d71efe bestanden. Der verbindliche Prüfbestand wurde nicht verringert.
+- Mit den neuen Registereinträgen sind die aktiven Lektionen zugeordnet. Die inhaltliche Beurteilung jeder Lehrplanstufe, die selbstständige Transferleistung, die fachlichen Quellen der einzelnen Sachantworten und die unabhängige Freigabe bleiben offen. Die Fragehilfe hat einen begrenzten lokalen Wort- und Wissensbestand.
+- Historische Integrationskonflikte, unabhängiger Prüfbereich, offene Befunde im Red-Team-Register, verdeckte Handschriftgruppen, echte Geräte, Datenschutz- und Rechteprüfung sowie der vollständige Apple-Nachweis bleiben offen. Keine Signierung für die Verteilung, kein Upload und keine Testerzuweisung.
+
+## Früherer Entwicklungsbefund vom 27. Dezember 2026
 
 Der Stand 22c3732 ist ein Entwicklungskandidat. Die Linux-Paketprüfung und die statischen Prüfungen sind grün. Die [native Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52122200666) prüft einen gesondert gebundenen Produktstand. Für eine Freigabe fehlen folgende Belege.
 

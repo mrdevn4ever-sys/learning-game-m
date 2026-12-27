@@ -5,6 +5,17 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Lernziele und lokales Nachschlagen am 27. Dezember 2026
+
+[Produktstand b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) auf `feat/chnobel-lernwege-18` ist der aktuelle Entwicklungsstand. Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben verbindlich. Es liegt keine Freigabe vor.
+
+- [Katalog und Herkunft](../docs/lehrplan/abgleich.md) für Luzern und das deutschsprachige Bern mit acht bestandenen Gegenproben. Die App enthält 390 verschiedene Lektionen, 147 Abschnitte, 64 offene Anwendungen und 108 Aufgaben im Matheatelier. Pro Profil sind 378 Lektionen, 62 Anwendungen und 270 feste Karten erreichbar. Das Reisebuch für Erwachsene enthält 402 Einträge je Kanton mit Tätigkeiten, Grenzen und Quellen. Das erzeugte Register stimmt bytegenau mit den Ausgangsdaten überein.
+- Die Fragehilfe unterscheidet weitere Schweizer Ausdrücke, falsche Voraussetzungen und Übersetzungsrichtungen. Das Matheatelier erkennt Schweizer Zahlen- und Geldangaben. Ergänzende Inhalte der sechsten Klasse sind gekennzeichnet.
+- Linux, Swift 6.2, 595 Testfälle in 40 Suites zweimal bestanden. Der zweite Lauf mit beiden SwiftPM-Berichten stimmt mit allen 595 erwarteten Kennungen überein. Projektgenerator, statische Prüfung von 140 Swift-Dateien sowie 112 Werkzeugtests der App bestanden. 276 synthetische Spielstände aus ebc4019 wurden mit getrennten Programmen geprüft, einschliesslich Pausen, Karteninhalt, Bericht, Fortsetzung und erneutem Speichern. Im lokalen Vergleich wurden die unveränderten 75 Swift-Dateien der Ausgangsversion über ihre Git-Objektkennungen abgeglichen.
+- Die offene [Strichprobe](werkzeuge/lernreise/striche/README.md) bestätigt 470 von 480 Ziffern und 266 von 288 ganzen Folgen unter synthetischen Bedingungen. 586 Gegenproben blieben ohne Vorschlag. Prüfungen der Werkzeuge für Gerätebuild und TestFlight mit Testdaten ergaben 11 und 26 bestandene Fälle.
+- Die [neue Xcode-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52125861030) bindet den Produktstand b900d8e und die vollständigen Inventare mit 595 Paket-, 37 SwiftData- und 45 Oberflächentests. Sie ist bei Eintrag noch offen. Für [6d71efe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52123705516) sind Einstellungen, unsignierter Gerätebuild, verzögerte Sprachprobe und die Identitätsprüfung für 582 Pakettests bereits erfolgreich. Diese Resultate gehören nur zu diesem früheren Stand.
+- Der [Blockerstand](BLOCKER.md) gilt weiterhin. Kein interner Upload und keine Verteilung.
+
 ## Lernmaterial, Fachaufgaben und Familie am 27. Dezember 2026
 
 - Der Auftrag umfasst alle elf Lernbereiche, Klassen 1 bis 6 in Luzern und im deutschsprachigen Bern und die 13 Kriterien des Masterprompts. Die Entwicklung bleibt auf `feat/chnobel-lernwege-18` isoliert. Es gibt keine Freigabe.

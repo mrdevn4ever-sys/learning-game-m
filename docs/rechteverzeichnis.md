@@ -40,6 +40,8 @@ Die neuen Dateien gehören zum separaten Entwicklungskandidaten auf `feat/chnobe
 
 ## Ergänzungen vom 27. Dezember 2026
 
+Die Jahreswege, Aufgaben der Bruchwerkstatt, 108 Zahlenvarianten des Matheateliers und Erläuterungen zu Schweizer Wörtern sind eigene Übungstexte. Das lokal erzeugte [Register](../produkt/werkzeuge/lernreise/heimregister.py) übernimmt die redaktionellen Formulierungen aus den [Zuordnungen](lehrplan/abgleich.md) sowie Kompetenzkennungen, Fundstellen und Ausgabedaten. Die App zeigt die Adressen als Text. Sie enthält keine Lehrplan-PDFs oder Kopien von Lehrplanseiten.
+
 Die 25 neuen Karten mit ihren Lernseiten, 50 Werkstattpläne, 64 offenen Aufträge mit Musterwegen, 219 Wortpaare und die Texte der Fragehilfe sind für das Projekt verfasst. Zahlen, Szenen, Zählungen und Preise der Anwendungsaufträge sind Übungsdaten. Die [Fachmatrix](lehrplan/ersatz-v2.md) verweist auf die zugehörigen Lehrplanstellen. Die referenzierten Lehrplandokumente werden nicht mit der App ausgeliefert.
 
 Die elf ergänzten Klangbeispiele entstehen mit der vorhandenen Signalsynthese aus eigenen Folgen. Für Hörtexte werden installierte Stimmen zur Laufzeit angefragt. Es werden keine Stimmdateien kopiert oder verteilt. Diagramme und Plättchen bestehen aus SwiftUI-Formen und Systemzeichen. Es wurden keine Foto-, Schulbuch- oder Musikdateien Dritter eingebunden. Die unabhängige Rechteprüfung für die Freigabe bleibt offen.

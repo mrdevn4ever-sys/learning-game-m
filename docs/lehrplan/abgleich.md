@@ -14,6 +14,10 @@ Am 27. Dezember 2026 wurde für den [Produktstand 6d71efe](https://github.com/mr
 
 Luzern beginnt in Klasse 3 mit Englisch, das deutschsprachige Bern mit Französisch. Die zweite Sprache kommt in beiden Profilen in Klasse 5 dazu. 166 Wortpaare in Luzern und 162 in Bern ergeben nach Abzug gemeinsam verwendeter Paare 219 Einträge. Für beide Profile zusammen sind 390 verschiedene Lektionen, 276 feste Karten, 147 Abschnitte und 64 offene Anwendungen enthalten. Im Matheatelier gibt es zusätzlich 108 Aufgaben in 18 Reihen. Generierte Rechnungen zählen dabei nicht als zusätzliche Lektionen.
 
+## Nachschlagen im Reisebuch
+
+Die Prüfung wurde für [b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b900d8e67b47b9da936e20d7f7a16aba03fd2cfc) mit gleichem Bestand wiederholt. Unter **Reisebuch für Erwachsene → Lernziele und Quellen** erscheint die gewählte Klasse. Je Kanton umfasst das Register über alle Klassen 402 Einträge. Das sind 378 Lektionen, die 18 Reihen des Matheateliers und die sechs zusätzlichen BNE-Anwendungen. Zusammen ergeben sich 414 verschiedene Kennungen. Die übrigen offenen Anwendungen sind über den Jahresweg erreichbar. Eintrag, Lehrplanstufe und erreichter Lernstand sind verschiedene Grössen.
+
 ## Zuordnung und Grenzen
 
 - Die [168 Grundkarten](lernreise-v1.json) werden über [25 Ersetzungen](ersatz-v2.json) und die [108 Vertiefungskarten](vertiefung-v1.json) über [13 Ersetzungen](vertiefung-v2.json) dem aktiven Katalog zugeordnet. Pro Kanton sind davon 270 Karten aktiv. Die alten Kennungen bleiben für bereits gestartete Runden erhalten.
@@ -29,6 +33,9 @@ Im vollständigen Arbeitsbaum mit Swift 6.2 und Python 3 ausführen.
 ```sh
 python3 -B produkt/werkzeuge/lernreise/lernziele.py --gegenproben
 bash steuerung/werkzeuge/lernreise/heftwechsel.sh
+python3 -B produkt/werkzeuge/lernreise/heimregister.py
 ```
+
+Die dritte Prüfung vergleicht die eingebauten Daten bytegenau mit den redaktionellen Quellen. Der Schalter `--schreiben` erzeugt die Daten nach einer Änderung der Quellen neu.
 
 Die erste Prüfung baut die TaskEngine neu, vergleicht die aktiven Kennungen mit den Registern und erkennt acht absichtlich falsche Eingaben. Der zweite Test baut zwei getrennte Programme. Er übernimmt 276 synthetische Hefte aus ebc4019 inklusive gespeicherter Auswahl, Tonwunsch, Tipp, Kartenreihenfolge, Bericht und Pause. Er beendet die angefangenen Runden im neuen Stand, speichert eine weitere Antwort und liest die Hefte erneut ein. Die injizierte Testprüfsumme enthält hier nur die kodierten Testdaten. Geräteschutz und Schlüsselbund gehören in die [Geräteprüfung](geraetecheck.md).

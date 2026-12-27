@@ -1,6 +1,12 @@
 # Lernreise auf dem iPad
 
-Stand 23. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
+Stand 27. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
+
+## Wo finde ich was?
+
+- **Lernreise → Lernen mit Beispielen** bietet die Fragehilfe, Fachseiten, offene Aufgaben und die Jahreswege. «Meine Themen» bezieht sich auf bestätigte Spielkarten.
+- **Reisebuch für Erwachsene → Lernziele und Quellen** zeigt nach Gerätefreigabe Ziele, Grenzen und Lehrplanverweise zur aktuellen Klasse. Das Reisebuch schliesst beim Verlassen der App oder nach einer Minute. Auf einem gemeinsam genutzten iPad kann jede Person mit dem Gerätecode öffnen.
+- Der [Katalogabgleich](lehrplan/abgleich.md) zeigt den aktiven Bestand. Die [13 Kriterien](lehrplan/abnahme.md) unterscheiden Entwicklungsprüfungen und Abschlussbelege.
 
 ## Vor dem ersten Spiel
 
@@ -19,11 +25,11 @@ Stand 23. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://gi
 
 ## Inhalt und Grenzen
 
-Es gibt 276 feste Aufgaben neben den generierten Matheaufgaben. Die [Kartenliste](../produkt/inhalte/lernreise/karten-v1.json) enthält 168 eigene Aufgaben. Pro verfügbarer Fach- und Klassenkombination ausserhalb Mathematik gibt es drei Karten. Bei weiteren Runden ändern sich die Reihenfolge und die Anordnung der Antworten. Praktisches Tun, freies Sprechen, eigenes Gestalten, Lesen ohne Hilfe und selbst entwickelte Lösungen lassen sich aus einer Auswahl allein nicht ableiten.
+Es gibt 276 feste Aufgaben neben den generierten Matheaufgaben. Die [Kartenliste](../produkt/inhalte/lernreise/karten-v1.json) enthält die 168 ursprünglichen Aufgaben. In neuen Runden gelten [25 fachliche Ersetzungen](lehrplan/ersatz-v2.md) und bei der Vertiefung [13 überarbeitete Karten](lehrplan/vertiefung-v2.json). Pro verfügbarer Fach- und Klassenkombination ausserhalb Mathematik gibt es drei Karten. Bei weiteren Runden ändern sich die Reihenfolge und die Anordnung der Antworten. Praktisches Tun, freies Sprechen, eigenes Gestalten, Lesen ohne Hilfe und selbst entwickelte Lösungen lassen sich aus einer Auswahl allein nicht ableiten.
 
 Der [offene Lehrplanabgleich](lehrplan/lernreise-v1.json) führt jede dieser Karten mit einer fachlichen Begründung und einer Grenze auf. Die Quellen enthalten Ausgabe und Abrufdatum für [Luzern](https://lu.lehrplan.ch/downloads.php) und [Bern](https://be.lehrplan.ch/downloads.php). Die Angaben ohne Stufenbuchstaben sind Suchhilfen. Das Inventar lässt den Freigabestatus jeder Karte ausdrücklich offen.
 
-| Zuordnung | Luzern | Bern |
+| Ursprüngliche Karten vor dem Austausch | Luzern | Bern |
 |---|---:|---:|
 | Thematischer Teilbezug, teils bis zur Kompetenzstufe | 119 | 119 |
 | Noch keine belastbare Zuordnung | 25 | 25 |
@@ -31,11 +37,11 @@ Der [offene Lehrplanabgleich](lehrplan/lernreise-v1.json) führt jede dieser Kar
 | Im Profil für die betreffende Klasse nicht angeboten | 6 | 6 |
 | Grundkarten | 168 | 168 |
 
-Die [zusätzlichen 108 Karten](lehrplan/vertiefung-v1.json) decken Natur, Mensch, Gesellschaft, Medien und Informatik, Musik, beide Gestaltungsfächer und Sport ab. Pro Klasse sind es 18. Für die 25 Grundkarten ohne belastbare Zuordnung ist je eine Alternative im selben Fach und Schuljahr benannt. Die bisherigen 25 Karten bleiben fachlich offen. Beispielsweise ist die Auswahl einer beschriebenen Tonfolge kein Nachweis, dass ein Kind sie hören, spielen oder aufschreiben kann.
+Die [zusätzlichen 108 Karten](lehrplan/vertiefung-v1.json) decken Natur, Mensch, Gesellschaft, Medien und Informatik, Musik, beide Gestaltungsfächer und Sport ab. Pro Klasse sind es 18. Für die 25 Grundkarten ohne belastbare Zuordnung ist je eine Alternative im selben Fach und Schuljahr benannt. Die ursprünglichen 25 Karten bleiben in alten Runden erhalten. Alle 25 neuen Karten sind mit Teilhandlungen verknüpft. Die unabhängige Fachprüfung steht aus. Beispielsweise ist die Auswahl einer beschriebenen Tonfolge kein Nachweis, dass ein Kind sie hören, spielen oder aufschreiben kann.
 
 [Mathematik](../produkt/inhalte/lernreise/mathe-v1.json) verwendet 16 Aufgabenfamilien im Generator. Neue reguläre Runden nutzen davon 15. Prozentualer Rabatt bleibt früheren Spielständen vorbehalten. Uhr, Umfang, Fläche, Bruchteil und Ausgleich kommen frühestens ab Klasse 5 vor. Die altersbezogene Auswahl ist eine Empfehlung der Entwicklung. Der Abgleich deckt auch den getrennten Leitfall 8 + 7 ab. Die Vorschau im Schreibblatt übernimmt keine Ziffer als automatisch benotete Antwort.
 
-Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien.
+Der [Datenfluss](datenschutz/lernreise.md) beschreibt die getrennten Bildprofile, Gerätecodeabfrage, den Umfang der Berichte und die Grenzen der Löschung. Im Journal stehen auch Zwischenwahlen. Ein Bericht enthält nur bestätigte Antworten. Das Löschen einer Lernreise entfernt keine übrigen Heftseiten oder bereits gesicherten Dateien. Die profilweite Löschung ist eine eigene Funktion und kann ebenfalls keine extern gespeicherten Kopien zurückholen.
 
 ## Lernmaterial und Hörbeispiele
 
