@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand 6eabf79 am 27. Dezember 2026
+
+Für [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6eabf79887d7bec8c415dd7f87979269dae26763) fehlen der vollständige [gebundene Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839), echte iPad-Versuche sowie die in der [Abnahmetabelle](../docs/lehrplan/abnahme.md) aufgeführten Nachweise. Die synthetische Korrektur prüft die Übernahme des vom Kind bestätigten Zeichens. Eine echte Fehllesung oder Erkennungsrate wird damit nicht nachgewiesen. Die neue Ansicht und die Daten zu Materialbewegungen und Eingabearten sind in die Datenschutzprüfung einzubeziehen.
+
+Beim Vorlauf [2c1a548](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52128704957) haben der Paketjob und die isolierte Drehprobe bestanden. Die Ergebnisse gehören ausschliesslich zu diesem Stand. Die unten dokumentierten offenen Befunde zur Laufzeitwarnung, zur formalen Integration, zur fachlichen Prüfung und zum geschützten Apple-Zugang bleiben bestehen. Kein TestFlight-Build.
+
 ## Entwicklungsstand 252e321 am 27. Dezember 2026
 
 Die [Kriterienliste](../docs/lehrplan/abnahme.md) und der [Datenfluss](../docs/datenschutz/lernreise.md) beziehen sich auf das aktuelle Prüfheft. Die folgenden Punkte verhindern eine Freigabe.

@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Freies Rechnen am 27. Dezember 2026
+
+Aktueller Produktstand [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6eabf79887d7bec8c415dd7f87979269dae26763) im Entwicklungszweig `feat/chnobel-lernwege-18`. Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) ist offen. Keine Signierung zur Verteilung, kein Upload, keine Einladung.
+
+- [Dein Rechenweg](../docs/lehrplan/rechenweg.md) ergänzt die Lernreise der ersten Klasse. Freie Zahlen und Plättchen bleiben getrennt. Das Heft unterscheidet die Anforderung eines Beispiels vor und nach der letzten Verschiebung, automatische Bereitstellung und eine frühere Hilfe. Eine geänderte Übernahme und eine ausdrücklich berichtigte Ziffer sind verschiedene Beobachtungen. Die Vorschläge berücksichtigen einen erkannten Rücksprung der Uhr und ungelöste Widersprüche der Ausgangsaufgabe.
+- Der vollständige Swift-6.2-Lauf unter Linux ergab 630 bestandene Tests in 47 Suites. Beide SwiftPM-Berichte stimmen mit dem Inventar überein. Die Projektprüfung, die Syntaxprüfung von 163 Swift-Dateien und alle 112 Werkzeugtests der App bestanden. Die [Blattprobe](werkzeuge/lernreise/Blattprobe.swift) hat mit synthetischen Strichen acht Kombinationen aus Grösse und Kanton bis zum Bericht durchlaufen. Die Paketgrenze zwischen Eingabe, Erkennung und Auswertung blieb erhalten.
+- Migrationsprobe mit 276 wiederhergestellten Heften aus ebc4019, Katalog mit 390 verschiedenen Lernseiten und acht erkannten Gegenproben, 414 Registereinträge sowie 294 offene Zweitlösungen mit vier erkannten Gegenproben bestanden erneut.
+- Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839) prüft ausschliesslich den Produktstand 6eabf79. Die Inventare umfassen 630 Paket-, 37 Speicher- und 52 Oberflächentests. Bei Eintrag noch kein Gesamtergebnis. Siehe [Blocker](BLOCKER.md).
+
 ## Prüfheft und Lernhilfen am 27. Dezember 2026
 
-Aktueller Produktstand [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) im Entwicklungszweig `feat/chnobel-lernwege-18`. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen. Es gibt keine Verteilung.
+Vorheriger Produktstand [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) im Entwicklungszweig `feat/chnobel-lernwege-18`. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen. Es gibt keine Verteilung.
 
 - Das [Prüfheft](../docs/lehrplan/pruefheft.md) aus [2c1a548](https://github.com/mrdevn4ever-sys/learning-game-m/commit/2c1a5482d302d62561cccad405675c47ddfcf809) verbindet 147 Abschnitte, 294 Modulfragen mit je einem offenen Anschlussauftrag, 64 Kapitelaufgaben und die Jahresbilanz. Freiwillige Selbstauskünfte sind von Auswahlantworten getrennt. Die offene Zweitlösung stimmt bei allen 294 Auswahlfragen überein. Vier Veränderungen der Vergleichsdaten fallen auf.
 - 252e321 ergänzt 294 gelöste Fälle, ordnet in 174 Fällen eine andere Hilfeseite zu und erlaubt das Überspringen einer Modulfrage ohne Abgabe. Die Jahresbilanz kann nach einem Kantonswechsel die datierte frühere Wahl im gleichen Fach separat anzeigen. 42 Schreibproben mit 155 passenden Formulierungen, 53 Gegenbeispielen und je einer separaten deutschen Vorleseanweisung. Tests unterscheiden unter anderem «I can dance?» von einer Aussage.

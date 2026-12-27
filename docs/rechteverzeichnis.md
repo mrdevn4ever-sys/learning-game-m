@@ -49,3 +49,7 @@ Die elf ergänzten Klangbeispiele entstehen mit der vorhandenen Signalsynthese a
 ## Prüfheft und Schreibaufträge
 
 Die Modulfragen in drei Fachdateien, die 294 gelösten Beispiele in [Modulbeispiele.swift](../produkt/Packages/Sources/TaskEngine/Modulbeispiele.swift), offenen Anschlussaufträge und Erläuterungen sind eigene Übungstexte für Chnobel. Die 42 Schreibaufträge, Antwortvarianten und Gegenbeispiele sowie die gesonderten Anweisungen zum Vorlesen wurden im Projekt erstellt. Situationen, Preise und Figuren sind Übungsbeispiele. Für diese Ergänzungen kamen keine Medien- oder Sprachdateien hinzu. Symbole und Laufzeitstimmen stammen aus den bereits verwendeten Systemfunktionen. Die Prüfung der Rechte am Gesamtkandidaten bleibt offen.
+
+## Offene Zahl und Plättchen
+
+Die zusätzlichen Beispiele, Aufgabentexte und Rückfragen des [Rechenwegs](lehrplan/rechenweg.md) wurden für Chnobel verfasst. Die Plättchen verwenden Systemformen und SwiftUI. Die offenen Strichvorlagen in der Korrekturprobe stammen aus den [synthetischen Zifferntests des Projekts](../produkt/Packages/Tests/RecognitionKitTests/SymbolReaderTests.swift). Sie sind Testdaten und werden nicht als echte Kinderhandschrift ausgegeben.
