@@ -5,9 +5,21 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Deutsch entdecken am 27. Dezember 2026
+
+Aktueller Produktstand [4623690](https://github.com/mrdevn4ever-sys/learning-game-m/commit/46236903b639eb14b363d6bf76a9db9bc6f5324d). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
+
+- [114 Deutschstationen](../docs/lehrplan/deutsch-entdecken.md) ergänzen die 34 bisherigen Bezüge. Alle sechs Deutschbereiche haben mindestens einen eigenen Auftrag in jeder Klasse. Beide Profile verweisen bei 148 verschiedenen Deutschstufen auf mindestens eine Teilhandlung oder einen Vorschlag. Der [Abgleich](../docs/lehrplan/abdeckung.md) ergibt noch 760 Stufen ohne solchen Bezug in Luzern und 759 im deutschsprachigen Bern.
+- 22 Hörstationen mit zunächst verdeckter Lesefassung. Getrennte Wiedergabe von Auftrag, Vorlage, Hilfen, Kontrollfrage und eingeblendeten Antworten mit Unterscheidung von Start, fehlender Stimme, Fehler und ungeklärtem Versuch. Drei Lesegeschichten erlauben je zwei begründete Deutungen in beliebiger Reihenfolge. Die Rückmeldung bewertet keine persönliche Deutung oder wirkliche Sprechleistung.
+- [Schreibheft](../docs/datenschutz/lernreise.md) mit zwei Fassungen, Wortvergleich und Fragen zur Überarbeitung. Bewusste lokale Ablage, Ersatzbestätigung, getrennter Speicherort je Profil, getrennte Prüfung des Dateiinhalts und profilweite Löschung. Keine Freitexte im Bericht.
+- Zwei maschinelle Durchgänge ohne sichtbaren Antwortindex mit je 114 übereinstimmenden Entscheidungen. 28 Fragen oder deren Optionen zwischen beiden Durchgängen geändert. Alle 114 einzelnen Schlüsselvertauschungen und alle 36 einzeln fehlenden Kombinationen aus Klasse und Bereich erkannt.
+- 795 von 795 Pakettests in 75 Suites unter Linux bestanden. Beide XML-Berichte abgeglichen. 247 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 53 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die synthetischen Altstände mit 47 Leseständen und 276 Heften, acht Schreibkorrekturen am Rechenweg, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton in zwei Optimierungsstufen wurden erneut geprüft.
+- Die [Apple-Diagnose 52157902441](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52157902441) bindet 37 Speicherfälle, drei Tonprüfungen und 77 Oberflächenfälle an 4623690. Ausführung und Auswertung ausstehend. Die neue Probe des Speicherverlaufs verwendete beim ersten Durchgang den Figurennamen statt der Bildprofilkennung. Mit der tatsächlichen Kennung im Test blieb der gesamte Ablauf bis zum Bericht nach jedem Speicherschritt erhalten.
+- Bei den verbleibenden Fremdsprachen die verschiedenen Eintrittsklassen, die Zuordnung als erste beziehungsweise zweite Fremdsprache, Abruf, eigene Formulierung, Lesefassung und Audio getrennt behandeln. Parallel bleiben die [Blocker](BLOCKER.md) der Apple- und unabhängigen Prüfungen offen.
+
 ## Mathe entdecken am 27. Dezember 2026
 
-Aktueller Produktstand [50a7a16](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50a7a1681afb1e3ca274bd7a09690852ec7a1aed). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
+Vorheriger Produktstand [50a7a16](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50a7a1681afb1e3ca274bd7a09690852ec7a1aed). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
 
 - [144 neue Lernstationen](../docs/lehrplan/mathe-entdecken.md) in den Klassen 1 bis 6. Jede Station enthält einen eigenen Auftrag mit Erklärung, drei Hilfen, eine getrennte Kontrollfrage und einen zweiten Auftrag mit Selbstvergleich. Zu den acht Werkzeugen gehören ein dreh- und spiegelbares Kästchenblatt, die Uhr und ein veränderbarer Vergleich zweier Rechtecke. Die Gartenaufgabe im fünften Schuljahr enthält das Modell als Hilfe.
 - Der [Rückvergleich](../docs/lehrplan/abdeckung.md) erfasst in beiden Profilen je 181 Mathematikstufen mit mindestens einem Teilbezug oder Vorschlag. Über alle Fächer bleiben 874 Stufen in Luzern und 873 im deutschsprachigen Bern ohne solchen Bezug. Die Zuordnung einzelner Handlungen bestätigt weder die Tiefe noch die vollständige Behandlung einer Stufe.

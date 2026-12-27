@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 4623690 am 27. Dezember 2026
+
+Die [Apple-Diagnose 52157902441](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52157902441) für [4623690](https://github.com/mrdevn4ever-sys/learning-game-m/commit/46236903b639eb14b363d6bf76a9db9bc6f5324d) ist eingereiht. 117 native Fälle sind ausstehend. Beim letzten Abruf liefen frühere Simulatorproben oder warteten auf einen Runner. Ein vollständiger Nachweis für Drehung, Texteingabe, Sprachwiedergabe und Fortsetzung nach Neustart ist für den aktuellen Stand nicht vorhanden. Die lokalen Werkzeugtests umfassen weder SwiftUI-Typprüfung unter Xcode noch einen physischen iPad-Lauf.
+
+[Deutsch entdecken](../docs/lehrplan/deutsch-entdecken.md) benötigt die fachliche und sprachliche Abnahme, insbesondere für die Hörbeispiele bei fehlender oder ungeeigneter Stimme, Mundart, Lautbildung und selbständiges Lesen. Mehrere Lesarten werden angeboten. Die freie Begründung, der Schreibfluss, tatsächliches Zuhören und das Gelingen einer Gesprächsführung sind nicht automatisch beurteilt. Das lokale Schreibheft erfordert weiterhin Geräte- und Datenschutzprüfung einschliesslich Mehrfensterbetrieb.
+
+Über alle Fächer fehlen [760 beziehungsweise 759 präzise Stufenbezüge](../docs/lehrplan/abdeckung.md). Die Breite innerhalb der bereits verknüpften Stufen ist separat zu beurteilen. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind noch nicht gemeinsam nachgewiesen. Es gibt hier keinen bestätigten geschützten Signierweg und App-Store-Connect-Zugang für Chnobel, kein signiertes Archiv und keinen bei Apple verarbeiteten internen TestFlight-Build für 4623690. Keine externe Verteilung.
+
 ## Entwicklungsstand 50a7a16 am 27. Dezember 2026
 
 Die [Apple-Diagnose 52155281620](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52155281620) für [50a7a16](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50a7a1681afb1e3ca274bd7a09690852ec7a1aed) wurde eingereiht. Für die 114 nativen Fälle fehlt der vollständige Nachweis. Die Paketprüfung und die maschinellen Gegenproben ersetzen keine iPad-Prüfung mit Bedienungshilfen, Handschrift und Ton. Die [Lernstationen](../docs/lehrplan/mathe-entdecken.md) benötigen zusätzlich die fachliche Prüfung von Tiefe, Eignung und Aufgabenverständnis.
