@@ -413,22 +413,26 @@ struct Tonhinweis: View {
 /// gelangt in den Player. Wiederholen braucht keine zweite Synthese.
 /// Keine Sprachdatei wird geschrieben. Beim Verlassen wird die Spur verworfen.
 actor Lesestimme {
-    // Sprachsynthese und Audioaufbau können synchron auf den Systemdienst
-    // warten. Eine eigene serielle Queue behält über jedes await hinweg
-    // dieselbe Priorität und belegt keinen kooperativen Swift-Worker.
+    // AVFoundation kann auch nach dem letzten PCM-Rückruf noch synchron
+    // arbeiten. Synthese und Player erhalten getrennte serielle Queues.
+    // Die angeforderte Wiedergabe läuft wie die Systemdienste mit normaler
+    // Priorität, ohne den Hauptthread oder einen Swift-Worker zu blockieren.
     private final class TonExecutor: SerialExecutor {
-        private let queue = DispatchQueue(label: "ch.chnobel.app.vorlesen", qos: .background,
-                                          autoreleaseFrequency: .workItem)
+        private let queue: DispatchQueue
+
+        init(_ name: String) {
+            queue = DispatchQueue(label: name, qos: .default, autoreleaseFrequency: .workItem)
+        }
 
         func enqueue(_ job: consuming ExecutorJob) {
             let aufgabe = UnownedJob(job)
-            queue.async(qos: .background, flags: .enforceQoS) {
+            queue.async(qos: .default, flags: .enforceQoS) {
                 aufgabe.runSynchronously(on: self.asUnownedSerialExecutor())
             }
         }
     }
 
-    private nonisolated let arbeit = TonExecutor()
+    private nonisolated let arbeit = TonExecutor("ch.chnobel.app.vorlesen")
     nonisolated var unownedExecutor: UnownedSerialExecutor { arbeit.asUnownedSerialExecutor() }
 
     // Nur feste Ereignisnamen der synthetischen Probe, ohne Stimme, Text,
@@ -463,10 +467,10 @@ actor Lesestimme {
         return nil
     }
 
-    private var sprecher: AVSpeechSynthesizer?
+    private var sprecher: Schreiber?
     private var player: AVAudioPlayer?
     private var schlüssel: [String] = []
-    private struct Aufnahme: Sendable {
+    fileprivate struct Aufnahme: Sendable {
         var rate: UInt32?
         var daten = Data()
         var letzterEinzelwert = false
@@ -478,7 +482,7 @@ actor Lesestimme {
     // write() zurückkehrt. Die Zahl der Rückrufe darf den Ton nicht kürzen.
     // Die Grenze von 60 Sekunden gilt bereits beim Kopieren. Nur das fertige
     // Ergebnis wechselt einmal von AVFoundation zum wartenden Actor.
-    private final class Abschluss: NSObject, AVSpeechSynthesizerDelegate, Sendable {
+    fileprivate final class Abschluss: NSObject, AVSpeechSynthesizerDelegate, Sendable {
         private let spur = Mutex(Aufnahme())
         private let ziel: AsyncStream<Aufnahme>.Continuation
 
@@ -549,10 +553,60 @@ actor Lesestimme {
         }
     }
 
+    // Der Schreiber besitzt sämtliche nicht sendbaren Sprachobjekte. Nur
+    // der kopierte Ton wechselt zum Player. Jeder Auftrag hat einen eigenen
+    // Abbruchzustand. Die gemeinsame Queue begrenzt synchrone Systemaufrufe.
+    fileprivate actor Schreiber {
+        private static let arbeit = TonExecutor("ch.chnobel.app.sprachsynthese")
+        nonisolated var unownedExecutor: UnownedSerialExecutor {
+            Self.arbeit.asUnownedSerialExecutor()
+        }
+        private var dienst: AVSpeechSynthesizer?
+        private var geschlossen = false
+
+        func senden(_ text: String, stimmenID: String, an abschluss: Abschluss) {
+            guard !geschlossen, !Task.isCancelled else { return }
+            Lesestimme.probe("Stimme")
+            guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { abschluss.verwerfen(); return }
+            let satz = AVSpeechUtterance(string: text)
+            satz.voice = stimme
+            satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
+            guard !Task.isCancelled else { return }
+            Lesestimme.probe("Synthesizer")
+            let dienst = AVSpeechSynthesizer()
+            dienst.usesApplicationAudioSession = false
+            self.dienst = dienst
+            dienst.delegate = abschluss
+            guard !Task.isCancelled else { return }
+            Lesestimme.probe("Schreiben")
+            dienst.write(satz) { @Sendable buffer in
+                guard let pcm = buffer as? AVAudioPCMBuffer else { abschluss.verwerfen(); return }
+                if pcm.frameLength == 0 {
+                    Lesestimme.probe("Endpuffer")
+                    abschluss.fertig()
+                } else if let block = Abschnitt(pcm) {
+                    abschluss.anfügen(block)
+                } else {
+                    Lesestimme.probe("Format")
+                    abschluss.verwerfen()
+                }
+            }
+            Lesestimme.probe("SchreibenBeendet")
+        }
+
+        func schliessen(abbrechen: Bool) {
+            geschlossen = true
+            guard let dienst else { return }
+            dienst.delegate = nil
+            if abbrechen && dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
+            self.dienst = nil
+        }
+    }
+
     private var lauf: Abschluss?
     private var nummer = 0
 
-    private struct Abschnitt: Sendable {
+    fileprivate struct Abschnitt: Sendable {
         let rate: UInt32
         let daten: Data
 
@@ -637,30 +691,30 @@ actor Lesestimme {
         player = nil
         schlüssel = []
         guard !Task.isCancelled else { return true }
-        Self.probe("Stimme")
-        guard let stimme = AVSpeechSynthesisVoice(identifier: stimmenID) else { return false }
-        let satz = AVSpeechUtterance(string: text)
-        satz.voice = stimme
-        satz.rate = AVSpeechUtteranceDefaultSpeechRate * 0.86
-        Self.probe("Synthesizer")
-        let dienst = AVSpeechSynthesizer()
-        dienst.usesApplicationAudioSession = false
-        sprecher = dienst
+        let schreiber = Schreiber()
+        sprecher = schreiber
         let (stream, ende) = AsyncStream<Aufnahme>.makeStream(bufferingPolicy: .bufferingOldest(1))
         let abschluss = Abschluss(ende)
         lauf = abschluss
-        dienst.delegate = abschluss
+        let schreiben = Task.detached(priority: .medium) {
+            await schreiber.senden(text, stimmenID: stimmenID, an: abschluss)
+        }
         var fertig = false
         defer {
-            dienst.delegate = nil
+            schreiben.cancel()
             abschluss.verwerfen()
             if nummer == id {
                 lauf = nil
-                if !fertig && dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
                 sprecher = nil
             }
+            // Weder eine abgebrochene Lesekarte noch ein fertiger Player
+            // müssen auf die Rückkehr des synchronen Schreibaufrufs warten.
+            let abbrechen = !fertig
+            Task.detached(priority: .medium) {
+                await schreiber.schliessen(abbrechen: abbrechen)
+            }
         }
-        let frist = Task.detached {
+        let frist = Task.detached(priority: .medium) {
             try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled {
                 Self.probe("Frist")
@@ -669,21 +723,11 @@ actor Lesestimme {
         }
         defer { frist.cancel() }
         guard !Task.isCancelled else { return true }
-        Self.probe("Schreiben")
-        dienst.write(satz) { @Sendable buffer in
-            guard let pcm = buffer as? AVAudioPCMBuffer else { abschluss.verwerfen(); return }
-            if pcm.frameLength == 0 {
-                Self.probe("Endpuffer")
-                abschluss.fertig()
-            } else if let block = Abschnitt(pcm) {
-                abschluss.anfügen(block)
-            } else {
-                Self.probe("Format")
-                abschluss.verwerfen()
-            }
-        }
+        Self.probe("Empfang")
         var iterator = stream.makeAsyncIterator()
         let aufnahme = await iterator.next()
+        frist.cancel()
+        Self.probe("Empfangen")
         guard nummer == id, !Task.isCancelled else { return true }
         guard let aufnahme, let rate = aufnahme.rate, aufnahme.daten.count > 2 else {
             Self.probe("Unvollstaendig")
@@ -713,7 +757,6 @@ actor Lesestimme {
         nummer &+= 1
         lauf?.verwerfen()
         lauf = nil
-        if let sprecher, sprecher.isSpeaking { sprecher.stopSpeaking(at: .immediate) }
         sprecher = nil
         player?.stop()
     }
@@ -756,7 +799,7 @@ final class Vorleseauftrag {
             self.auftrag = nil
             if verfügbar { gestartet() } else { fehlt() }
         }
-        auftrag = Task.detached(priority: .background) { [dienst] in
+        auftrag = Task.detached(priority: .medium) { [dienst] in
             let verfügbar = await dienst.sprich(text, stimmenID: stimmenID)
             await fertig(verfügbar)
         }
@@ -765,7 +808,7 @@ final class Vorleseauftrag {
     func spielen(_ klang: @escaping @Sendable () -> Data, fehlt: @escaping @MainActor @Sendable () -> Void) {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .background) { [dienst] in
+        auftrag = Task.detached(priority: .medium) { [dienst] in
             let hörbar = await dienst.spielen(klang)
             if !Task.isCancelled && !hörbar {
                 await MainActor.run { if !Task.isCancelled { fehlt() } }
@@ -776,7 +819,7 @@ final class Vorleseauftrag {
     func stoppe() {
         auftrag?.cancel()
         inArbeit = []
-        auftrag = Task.detached(priority: .background) { [dienst] in
+        auftrag = Task.detached(priority: .medium) { [dienst] in
             await dienst.stoppe()
         }
     }

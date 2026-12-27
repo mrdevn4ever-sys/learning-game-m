@@ -13,6 +13,7 @@ actor = TEXT[TEXT.index(anfang):]
 
 mock='''
 import Foundation
+import Dispatch
 import Synchronization
 final class AVSpeechSynthesisVoice {
     enum Quality { case `default`, enhanced }
@@ -58,6 +59,9 @@ protocol AVSpeechSynthesizerDelegate: AnyObject {
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance)
 }
 final class AVSpeechSynthesizer {
+    static let schreibpause = DispatchSemaphore(value: 0)
+    static let zurückgekehrt = Mutex(false)
+    static let abbrüche = Mutex([(stopps: Int, texte: [String], stimme: String?)]())
     weak var delegate: AVSpeechSynthesizerDelegate?
     enum Grenze { case immediate }
     var usesApplicationAudioSession = true
@@ -73,6 +77,10 @@ final class AVSpeechSynthesizer {
         isSpeaking = true
         if satz.string == "warten" { offen = callback; return }
         liefern(callback, text: satz.string)
+        if satz.string == "späte Rückkehr" {
+            precondition(Self.schreibpause.wait(timeout: .now() + 4) == .success)
+            Self.zurückgekehrt.withLock { $0 = true }
+        }
     }
     func liefern(_ callback: @Sendable (AVAudioBuffer) -> Void, text: String) {
         if text == "60 Sekunden" || text == "zu lang" {
@@ -128,6 +136,7 @@ final class AVSpeechSynthesizer {
         precondition(isSpeaking)
         stopps += 1
         isSpeaking = false
+        Self.abbrüche.withLock { $0.append((stopps, texte, stimmen.first?.identifier)) }
         return true
     }
 }
@@ -254,14 +263,24 @@ extension Lesestimme {
         prüfen(player?.läuft == true)
         prüfen(schlüssel == ["Frage", "de-DE"])
         stoppe()
-        // Die gesamte Aufnahme kommt synchron, bevor sprich() warten kann.
+        // Die gesamte Aufnahme kommt synchron im Aufruf von write().
         // Auch bei einem doppelten Endpuffer darf nur ein Player starten.
         let lang = await sprich("Schnellfolge", stimmenID: "de-CH")
         prüfen(lang && player?.starts == 1)
         let block: [UInt8] = [1,128,0,0,255,127,255,31]
         prüfen(player?.daten.dropFirst(44) == Data(Array(repeating: block, count: 4096).joined()))
         stoppe()
+        // Alle Puffer sind da, doch write() kehrt erst nach dem zweiten
+        // bestätigten Start zurück. Kein Start darf auf diesen Aufruf warten.
+        let ersterStart = await sprich("späte Rückkehr", stimmenID: "de-CH")
+        prüfen(ersterStart && player?.läuft == true && player?.starts == 1)
+        let wiederholt = await sprich("späte Rückkehr", stimmenID: "de-CH")
+        prüfen(wiederholt && player?.läuft == true && player?.starts == 2)
+        prüfen(!AVSpeechSynthesizer.zurückgekehrt.withLock { $0 })
+        AVSpeechSynthesizer.schreibpause.signal()
+        stoppe()
         let grenze = await sprich("60 Sekunden", stimmenID: "de-CH")
+        prüfen(AVSpeechSynthesizer.zurückgekehrt.withLock { $0 })
         prüfen(grenze && player?.daten.count == 960044)
         stoppe()
         let zuLang = await sprich("zu lang", stimmenID: "de-CH")
@@ -279,15 +298,18 @@ extension Lesestimme {
             prüfen(player == nil)
         }
         let laufend = Task { await sprich("warten", stimmenID: "de-CH") }
-        while sprecher == nil { await Task.yield() }
+        while !(await wartet()) { await Task.yield() }
         guard let alt = sprecher else { fatalError() }
         let neu = await sprich("Tipp", stimmenID: "de-CH")
         let erledigt = await laufend.value
         prüfen(neu)
         prüfen(erledigt)
-        prüfen(alt.stopps == 1)
-        prüfen(alt.texte == ["warten"])
-        prüfen(alt.stimmen.first?.identifier == "de-CH")
+        while !(await alt.istGeschlossen()) { await Task.yield() }
+        let abbrüche = AVSpeechSynthesizer.abbrüche.withLock { $0 }
+        prüfen(abbrüche.count == 1)
+        prüfen(abbrüche.first?.stopps == 1)
+        prüfen(abbrüche.first?.texte == ["warten"])
+        prüfen(abbrüche.first?.stimme == "de-CH")
         prüfen(player?.läuft == true)
         let fehlt = await sprich("ignorieren", stimmenID: "")
         prüfen(!fehlt)
@@ -336,12 +358,23 @@ extension Lesestimme {
         prüfen(player == nil && schlüssel.isEmpty && sprecher == nil && lauf == nil)
     }
 }
-extension Lesestimme {
-    func wartet() -> Bool { sprecher?.offen != nil }
+extension Lesestimme.Schreiber {
+    func istGeschlossen() -> Bool { geschlossen && dienst == nil }
+    func wartet() -> Bool { dienst?.offen != nil }
     func fortsetzen() {
-        guard let s = sprecher, let callback = s.offen else { fatalError() }
+        guard let s = dienst, let callback = s.offen else { fatalError() }
         s.offen = nil
         s.liefern(callback, text: "warten")
+    }
+}
+extension Lesestimme {
+    func wartet() async -> Bool {
+        guard let sprecher else { return false }
+        return await sprecher.wartet()
+    }
+    func fortsetzen() async {
+        guard let sprecher else { fatalError() }
+        await sprecher.fortsetzen()
     }
     func starts() -> Int { player?.starts ?? 0 }
 }
@@ -426,6 +459,7 @@ extension Vorleseauftrag {
             await dienst.abbruch(weg, bei: .start)
         }
         print("4096 synchrone Puffer bytegenau, doppelter Endpuffer, 60 Sekunden und ein Sample über der Grenze bestanden")
+        print("Zwei bestätigte Starts vor der Rückkehr des blockierten Schreibaufrufs bestanden")
         print("Puffer mit Einzelwert, Abschluss in beiden Reihenfolgen und neun Abbrüche bei Aufbau, Zurücksetzen, Vorbereitung und Start von Sprache und Klang bestanden")
         print("Sprachwahl, bestätigte Starts, Doppeltipp, verzögerte Synthese, Wechsel zwischen Musik und Sprache, Wiederholen, Abbrechen, Ende, Stimmenwechsel, fehlende Stimme, getrennte Sitzung, WAV und defekte Puffer bestanden")
     }
