@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// Ein Journal pro lokalem Bildprofil. Die Prüfsumme erkennt beschädigte
 /// Bytes. Nur eine zulässige Folge von Eingaben erzeugt einen Spielstand.
@@ -20,12 +21,26 @@ public struct Reisespeicher: Sendable {
     private let datei: URL
     private let prüfsumme: @Sendable (Data) -> String
     private let version = "lernreise-v1"
+    // Leeres Journal vor und nach einer Löschung hat denselben Dateiinhalt.
+    // Diese nur im Prozess gültige Kennung trennt die beiden Schreibsitzungen.
+    private static let generationen = Mutex<[String: UUID]>([:])
+    private let generation: UUID?
+
+    static func entwerten(_ datei: URL) {
+        generationen.withLock { $0[datei.standardizedFileURL.path] = UUID() }
+    }
+
+    private var gültig: Bool {
+        Self.generationen.withLock { $0[datei.standardizedFileURL.path] == generation }
+    }
 
     public init(basis: URL, profileID: String, prüfsumme: @escaping @Sendable (Data) -> String) throws {
         guard ["original", "hase", "vogel"].contains(profileID) else { throw Fehler.profil }
         profil = profileID
-        datei = basis.appendingPathComponent("Lernreise", isDirectory: true)
+        let ziel = basis.appendingPathComponent("Lernreise", isDirectory: true)
             .appendingPathComponent(profileID + ".json")
+        datei = ziel
+        generation = Self.generationen.withLock { $0[ziel.standardizedFileURL.path] }
         self.prüfsumme = prüfsumme
     }
 
@@ -59,7 +74,7 @@ public struct Reisespeicher: Sendable {
     }
 
     public func speichern(_ neu: Lernreise, nach alt: Lernreise) throws {
-        guard neu.schritte.count == alt.schritte.count + 1, neu.schritte.starts(with: alt.schritte),
+        guard gültig, neu.schritte.count == alt.schritte.count + 1, neu.schritte.starts(with: alt.schritte),
               try bytes() == kodieren(alt), let roh = try kodieren(neu) else { throw Fehler.geändert }
         var ordner = datei.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
@@ -74,14 +89,16 @@ public struct Reisespeicher: Sendable {
     /// Die aufrufende Ansicht verlangt eine Bestätigung. Bei Konflikten
     /// bleibt ein neuerer Stand erhalten. nil gilt nur für unlesbare Inhalte.
     public func löschen(_ erwartet: Lernreise?) throws {
+        guard gültig else { throw Fehler.geändert }
         if let erwartet {
             guard try bytes() == kodieren(erwartet) else { throw Fehler.geändert }
-            if erwartet.schritte.isEmpty { return }
+            if erwartet.schritte.isEmpty { Self.entwerten(datei); return }
         } else {
             do { _ = try laden(); throw Fehler.geändert }
             catch Fehler.beschädigt { }
         }
         try FileManager.default.removeItem(at: datei)
+        Self.entwerten(datei)
     }
 }
 

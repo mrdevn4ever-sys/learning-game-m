@@ -38,8 +38,10 @@ struct LernreiseView: View {
     private enum Laden { case start, bereit, beschädigt, fehler }
     private enum Fokus: Hashable { case titel, tipp, antwort }
     @State private var heft = Lernreise()
+    @State private var schreibort: Reisespeicher?
     @State private var status = Laden.start
     @State private var löschen = false
+    private enum Freigabe { case lesen, exportieren, löschen }
     @State private var buch = false
     @State private var vertiefung = false
     @State private var schreiben = false
@@ -123,21 +125,32 @@ struct LernreiseView: View {
         }
         .onDisappear {
             sichtbar = false
+            buch = false
             abbrechen()
             stoppen()
         }
         .onChange(of: phase) {
-            if phase != .active { stoppen() }
-            if phase == .background { abbrechen() }
+            if phase != .active { stoppen(); buch = false }
+            if phase == .background {
+                abbrechen()
+                löschen = false
+                exportieren = false
+                export = nil
+            }
+        }
+        .task(id: buch) {
+            guard buch else { return }
+            do { try await Task.sleep(for: .seconds(60)) } catch { return }
+            buch = false
         }
         .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
                             isPresented: $löschen, titleVisibility: .visible) {
             Button("Lernreise löschen", role: .destructive) {
-                geschützt(entfernen: true)
+                geschützt(.löschen)
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen und Antworten der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten bleiben erhalten.")
+            Text("Alle Fächer, Pausen und Antworten der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -217,7 +230,7 @@ struct LernreiseView: View {
                     .accessibilityIdentifier("lernreise-pause-\(r.nummer)")
                 }
             }
-            if !heft.merkliste.isEmpty || heft.pause(fach: nil) != nil {
+            if !heft.fachmerkliste.isEmpty || heft.pause(fach: nil) != nil {
                 Button { starten(nil) } label: {
                     Label("Wiederholen", systemImage: "arrow.clockwise.circle.fill").frame(minHeight: 44)
                 }
@@ -243,9 +256,26 @@ struct LernreiseView: View {
                     fachKnopf(fach)
                 }
             }
+            if !vertiefung {
+                LernkompassView(heft: heft, starten: { ändern($0) }, beispiel: { lektion in
+                    stoppen()
+                    lernstart = .aufgabe(lektion)
+                })
+            }
             Divider()
-            DisclosureGroup("Mein Reisebuch", isExpanded: $buch) {
+            Button {
+                if buch { buch = false } else { geschützt(.lesen) }
+            } label: {
+                Label(buch ? "Reisebuch schliessen" : "Reisebuch für Erwachsene",
+                      systemImage: buch ? "lock.open.fill" : "lock.fill")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("lernreise-reisebuch")
+            if buch && phase == .active {
                 VStack(alignment: .leading, spacing: 12) {
+                    Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
+                        .font(.callout)
+                    familienbericht
                     if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Antworten.") }
                     else {
                         Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")
@@ -256,15 +286,50 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Zum Exportieren oder Löschen braucht es den Gerätecode. Der Bericht enthält alle bestätigten Antworten der Lernreise dieses Bildprofils, mit Datum und Hilfen. Wähle zum Speichern einen geschützten Ort.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten mit Datum und Hilfen. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
                     if !heft.verlauf.isEmpty {
-                        Button("Bericht sichern") { geschützt(entfernen: false) }
+                        Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }
                     löschenKnopf
-                }.padding(.vertical, 12)
-            }.font(.headline)
+                }
+                .padding(.vertical, 12)
+                .privacySensitive()
+                .accessibilityIdentifier("lernreise-elternbericht")
+            }
+        }
+    }
+
+    @ViewBuilder private var familienbericht: some View {
+        let kompass = Lernkompass(heft: heft)
+        if !kompass.themen.isEmpty {
+            DisclosureGroup("Zu Hause üben · \(heft.kanton.rawValue) · \(heft.stufe). Klasse") {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Die Auswahl zeigt keinen Lösungsweg. Weitere Hilfe ausserhalb der Karte bleibt unbekannt.")
+                    if kompass.zeitUnklar {
+                        Text("Zeitangaben sind teilweise unklar. Für diese Antworten gibt es keinen verlässlichen Abstand.")
+                    }
+                    ForEach(kompass.themen) { thema in
+                        Divider()
+                        Text(thema.lektion.fach.titel + " · " + thema.lektion.titel)
+                            .font(.headline)
+                        Text("Kartentipp geöffnet \(thema.mitTipp) · Vorlesen angefragt \(thema.mitVorlesewunsch)")
+                        if let a = thema.letzteOhneKartentipp {
+                            Text("Letzte Wahl ohne Kartentipp").font(.subheadline.bold())
+                            Text(a.karte.frage)
+                            Text("«" + a.karte.antworten[a.wahl] + "»" + (a.passt ? " passte." : " passte noch nicht."))
+                            if a.tonAngefordert { Text("Vorlesen wurde angefragt.") }
+                        } else {
+                            Text("Bisher war bei jeder Wahl der Kartentipp geöffnet.")
+                        }
+                        Text("Gemeinsam ausprobieren").font(.subheadline.bold())
+                        Text(thema.lektion.anwenden)
+                        DisclosureGroup("Beispiel zum Vergleichen") { Text(thema.lektion.vergleich) }
+                    }
+                }
+                .padding(.vertical, 12)
+            }
         }
     }
 
@@ -507,8 +572,8 @@ struct LernreiseView: View {
         if let runde = heft.pause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
         else if let fach, extra { ändern(.zusatzrunde(fach)) }
         else if fach == .mathematik { ändern(.klassenmathe) }
-        else if let fach { ändern(.starten(fach)) }
-        else { ändern(.wiederholen) }
+        else if let fach { ändern(.fachrunde(fach)) }
+        else { ändern(.fachwiederholen) }
     }
 
     private func speicher() throws -> Reisespeicher {
@@ -526,6 +591,7 @@ struct LernreiseView: View {
             do {
                 let ort = try speicher()
                 heft = try await Reiseablage.gemeinsam.laden(ort)
+                schreibort = ort
                 vertiefung = heft.runde?.vertiefung ?? false
                 status = .bereit
             } catch Reisespeicher.Fehler.beschädigt {
@@ -536,7 +602,8 @@ struct LernreiseView: View {
 
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
     private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil) {
-        guard status == .bereit, !beschäftigt else { return }
+        guard status == .bereit, !beschäftigt, let ort = schreibort else { return }
+        buch = false
         let alt = heft
         var neu = alt
         guard neu.anwenden(aktion) else { return }
@@ -544,7 +611,6 @@ struct LernreiseView: View {
         Task { @MainActor [neu] in
             defer { beschäftigt = false }
             do {
-                let ort = try speicher()
                 try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
                 heft = neu
                 if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
@@ -567,8 +633,8 @@ struct LernreiseView: View {
         abfrage = nil
     }
 
-    private func geschützt(entfernen: Bool) {
-        guard !beschäftigt, sichtbar, phase == .active else { return }
+    private func geschützt(_ aktion: Freigabe) {
+        guard !beschäftigt, sichtbar, phase == .active, abfrage == nil else { return }
         let kontext = LAContext()
         abfrage = kontext
         beschäftigt = true
@@ -577,7 +643,11 @@ struct LernreiseView: View {
                 if abfrage === kontext { abbrechen() }
                 beschäftigt = false
             }
-            let zweck = entfernen ? "Lernreise löschen" : "Bericht der Lernreise sichern"
+            let zweck = switch aktion {
+            case .lesen: "Reisebuch öffnen"
+            case .exportieren: "Bericht der Lernreise sichern"
+            case .löschen: "Lernreise löschen"
+            }
             let erlaubt = await Gerätecode.erlaubt(zweck, kontext: kontext)
             // Der Systemdialog kann die App kurz inaktiv machen. Ein Wechsel
             // in den Hintergrund entwertet die Anfrage auch nach der Rückkehr.
@@ -591,13 +661,20 @@ struct LernreiseView: View {
             }
             do {
                 let ort = try speicher()
-                if entfernen {
+                switch aktion {
+                case .lesen:
+                    let aktuell = try await Reiseablage.gemeinsam.laden(ort)
+                    guard sichtbar, abfrage === kontext, phase == .active else { return }
+                    guard aktuell == heft else { throw Reisespeicher.Fehler.geändert }
+                    buch = true
+                case .löschen:
                     try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
+                    schreibort = try speicher()
                     heft = Lernreise()
                     buch = false
                     vertiefung = false
                     status = .bereit
-                } else {
+                case .exportieren:
                     let text = try await Reiseablage.gemeinsam.bericht(ort, erwartet: heft)
                     guard sichtbar, abfrage === kontext, phase == .active else { return }
                     export = Reisedokument(text: text)

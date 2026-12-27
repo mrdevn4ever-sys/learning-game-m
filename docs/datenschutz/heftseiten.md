@@ -1,6 +1,6 @@
 # Lokale Daten der Heftseiten
 
-Quellprüfung für `3f7c3a8`, ergänzend zum [Datenfluss der Lernreise](lernreise.md). **Das Löschen der Lernreise entfernt nur ihr Journal.** Eine gemeinsame Löschfunktion für ein Bildprofil fehlt. Die tatsächlichen Schutzklassen und das Verhalten bei Gerätesperre wurden hier nicht am iPad geprüft.
+Entwicklungsstand 27. Dezember 2026, ergänzend zum [Datenfluss der Lernreise](lernreise.md). **Das Löschen der Lernreise entfernt nur ihr Journal.** In den Einstellungen des Reisehefts gibt es zusätzlich eine profilweite Löschung. Die tatsächlichen Schutzklassen und das Verhalten bei Gerätesperre wurden hier nicht am iPad geprüft.
 
 ## Welche Daten bleiben erhalten?
 
@@ -8,7 +8,7 @@ Die [App](../../produkt/App/Chnobel/ChnobelApp.swift#L6-L20) startet regulär im
 
 | Bereich | Daten und Speicherort | Löschgrenze |
 |---|---|---|
-| [Reiseheft](../../produkt/App/Chnobel/Views/ReiseheftView.swift#L86-L129) | `lesezeichen-v1.json` enthält die aktive Kennung sowie letzte Station, Reisemittel, Handschrifteinstellung und Zeitdaten je Profil. | Alle Profile teilen die Datei. Beim Zurücksetzen eines Profils müssen die Einträge der anderen erhalten bleiben. |
+| [Reiseheft](../../produkt/Packages/Sources/TaskEngine/Profilverwaltung.swift) | `lesezeichen-v1.json` enthält die aktive Kennung sowie letzte Station, Reisemittel, Handschrifteinstellung und Zeitdaten je Profil, die Revisionskennung, den Schutz beim Profilwechsel und bei Bedarf einen Löschauftrag. | Alle Profile teilen die Datei. Beim Zurücksetzen eines Profils müssen die Einträge der anderen erhalten bleiben. |
 | [Laute und Lesen](../../produkt/Packages/Sources/TaskEngine/Leseprobe.swift#L197-L270) | `Leseprobe/<Kennung>.json` enthält die Abfolge von Karten, Wortwahlen, Tipps, Vorlesewünschen, Prüfungen und Wiederholungen. | [Runde löschen](../../produkt/App/Chnobel/Views/LeseprobeView.swift#L263-L285) verlangt eine Bestätigung ohne Gerätecode. Ein beschädigter Stand ist separat löschbar. |
 | [Berggruss](../../produkt/Packages/Sources/TaskEngine/Praxisprobe.swift#L79-L147) | `Praxisprobe/<Kennung als UTF-8-Hexwert>.json` enthält freiwillig einen Plan aus drei Zeichen und die Selbstauskunft «ausprobiert» oder «vorgestellt». | [Notiz löschen](../../produkt/App/Chnobel/Views/PraxisprobeView.swift#L61-L77) verlangt eine Bestätigung ohne Gerätecode. Bei einem Lesefehler bietet die Ansicht nur erneutes Laden an. |
 | [Schreibblatt und Rechenblatt](../../produkt/App/Chnobel/Views/SchreibblattView.swift) | Zeichnungen, Vorschläge und ausgewählte Zeichen liegen im Speicher der Ansicht. Bei einer Lernkarte kann die bestätigte Auswahl als Antwortposition ins [Journal](../../produkt/App/Chnobel/Views/LernreiseView.swift#L147-L154) gelangen. | Schliessen verwirft das Blatt. Eine bereits übernommene Wahl bleibt im Journal. |
@@ -22,14 +22,21 @@ Der [Schlüsselbund](../../produkt/App/Chnobel/Persistence/Phase0ArchiveStore.sw
 
 ## Gerätecode und ausstehende Schreibvorgänge
 
-Die [Einstellungen](../../produkt/App/Chnobel/Views/ReiseheftView.swift#L462-L528) sowie [Export und Löschen der Lernreise](../../produkt/App/Chnobel/Views/LernreiseView.swift#L529-L595) verlangen den Gerätecode. Profilwechsel und [Anzeige der letzten 20 Antworten](../../produkt/App/Chnobel/Views/LernreiseView.swift#L225-L245) sind frei zugänglich. Exportierte Kopien liegen ausserhalb der Löschfunktion.
+Die [Einstellungen](../../produkt/App/Chnobel/Views/ReiseheftView.swift), das [Reisebuch, der Export und das Löschen der Lernreise](../../produkt/App/Chnobel/Views/LernreiseView.swift) verlangen jeweils den Gerätecode. Der Profilwechsel ist bei entsprechendem Elternwunsch oder einem aktiven Zeitlimit ebenfalls geschützt. Wer den Gerätecode kennt, kann die Freigabe erteilen. Auf dem zuletzt aktiven Profil bleibt Lernen direkt möglich.
 
-Die [Lernreiseansicht](../../produkt/App/Chnobel/Views/LernreiseView.swift#L497-L517) sperrt gleichzeitige Aktionen über `beschäftigt`. Beim [Verlassen](../../produkt/App/Chnobel/Views/LernreiseView.swift#L129-L137) bricht sie die Codeabfrage und das Vorlesen ab. Ein laufender Speicherauftrag kann weiterarbeiten. Die [gemeinsame Ablage](../../produkt/Packages/Sources/TaskEngine/Reisespeicher.swift#L32-L110) serialisiert die Zugriffe und vergleicht die erwarteten alten Dateibytes. Nach dem Löschen scheitert eine verspätete Fortsetzung eines gefüllten Journals an diesem Vergleich.
+Die [gemeinsame Ablage](../../produkt/Packages/Sources/TaskEngine/Reisespeicher.swift) serialisiert die Zugriffe auf das Journal und vergleicht die erwarteten alten Dateibytes. Beim Laden übernimmt die Ansicht eine Schreibsitzung. Beim Löschen der Lernreise oder des ganzen Profils verlieren ältere Schreibsitzungen dieses Journals ihre Gültigkeit. So kann ein verspäteter erster Schritt die gelöschte Datei auch bei zuvor leerem Journal nicht erneut anlegen. Die Sitzungskennung bleibt im Arbeitsspeicher. Bei einem Neustart bestehen keine alten Schreibaufträge des Prozesses mehr.
 
-Ein verspäteter **erster Schritt** kann hingegen die Datei neu anlegen. Ein leerer Ausgangsstand und eine gelöschte Datei ergeben beide `nil`. Das folgt aus der Speicherlogik. Eine solche Abfolge über die Oberfläche ist offen. Die [Parallelitätsprobe](../../produkt/Packages/Tests/TaskEngineTests/LernreiseTests.swift#L223-L250) wartet vor der Löschung auf beide Schreibaufträge.
+## Alle lokalen Daten einer Figur löschen
+
+1. Im Reiseheft das betreffende Bildprofil auswählen und «Für Erwachsene» öffnen. Die Aktion «Alle Profildaten löschen» verlangt eine ausdrückliche Bestätigung und eine weitere Freigabe mit dem Gerätecode.
+2. Die [Profilverwaltung](../../produkt/Packages/Sources/TaskEngine/Profilverwaltung.swift) prüft die festen Dateipfade, Dateitypen, den aktuellen Lesezeichenstand und einen vorhandenen Schlüsselbundverweis. Vor dem Entfernen vermerkt sie den Auftrag im Lesezeichen. Ein Abbruch der Freigabe vor diesem Schritt belässt die Daten.
+3. Die App entfernt die eigenen JSON-Dateien für Lernreise, Leseprobe und Berggruss, die Rechendatenbank und ihre bekannten SQLite-Begleitdateien `-wal`, `-shm` und `-journal`. Sie löscht beim Fuchs niemals das gemeinsame Stammverzeichnis. Das separate synthetische Entwicklungsheft `notebook.store` gehört keinem Bildprofil.
+4. Der [Schlüsselbundzugriff](../../produkt/App/Chnobel/Persistence/Profilverwaltung.swift) verwendet den aktuellen Archivpfad und bei vorhandenem Verweis das genaue Konto der Figur. Er überprüft für beide die Abwesenheit des jeweiligen Eintrags. Danach folgen der Verweis und die eigenen Einträge im Lesezeichen. Die Bildfigur bleibt leer auswählbar. Andere Figuren und der gemeinsame Schutz bleiben erhalten.
+5. Bei einem Abbruch nach Beginn können einzelne Daten bereits fehlen. Ein offener Auftrag sperrt den normalen Einstieg. «Löschung fortsetzen» verlangt erneut den Gerätecode. Es gibt keine automatische Wiederherstellung entfernter Daten. Externe Exporte sind selbst am Speicherort zu löschen.
 
 ## Offene Prüfungen
 
 - Auf dem iPad Backup-Ausschluss und Schutzklassen nach Anlage, Ersetzung, Migration und Gerätesperre prüfen, einschliesslich Datenbank und Begleitdateien.
-- Alte Erstschreibaufträge gezielt bis nach der Löschung verzögern. Für eine profilweite Löschung auch Zeitbuchungen und offene Sitzungen sperren und überholte Aufträge verwerfen.
-- Abbruch und Neustart zwischen Datei- und Schlüsselbundänderungen prüfen. Alle Revisionen und eindeutig zugeordneten alten Einträge erfassen. Die anderen Profile müssen unverändert lesbar bleiben.
+- Schutz mit und ohne Gerätecode, unterbrochene Systemdialoge, Hintergrundwechsel, zeitgleiche Zugriffe, knappen Speicher und erzwungene Neustarts auf dem Gerät prüfen.
+- Den echten Schlüsselbund einschliesslich früherer, inzwischen nicht mehr zuordenbarer Containerpfade prüfen. Verwaiste alte Pfadanker können nach einem Verzeichniswechsel zurückbleiben. Eine pauschale Löschung fremder Konten findet nicht statt.
+- [Automatisierte Paketproben](../../produkt/Packages/Tests/TaskEngineTests/ProfilverwaltungTests.swift) verwenden temporäre Verzeichnisse und simulieren den Schlüsselbund. Die [nativen Tests](../../produkt/App/ChnobelTests/ProfilfreigabeTests.swift) benötigen eine iOS-Testumgebung.

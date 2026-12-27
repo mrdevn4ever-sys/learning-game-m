@@ -12,7 +12,19 @@ Darum lassen sich die Lektionen im **Reiseheft → Lernreise → Lernen mit Beis
 
 Die Bibliothek erzeugt keine Bewertung. Eine vor der Abgabe angeforderte Kartenhilfe wird wie der bisherige Tipp gespeichert. Die Karte kann damit auch nach einer passenden Wahl nochmals ohne Hilfe geübt werden. Nach der Abgabe ändert Nachlesen keine frühere Leistung. Wer vorgängig in der Bibliothek übt, wird dort nicht verfolgt. Ein Eintrag ohne Kartentipp sagt daher nichts darüber aus, welche Hilfe das Kind anderswo erhalten hat.
 
-## Umfang am 23. Dezember 2026
+## Lernen und Nachschlagen am 27. Dezember 2026
+
+Im Katalog öffnet **Stell eine Frage** lokale Lernseiten. Im gewählten Kanton und in der gewählten Klasse verfügbare Fächer begrenzen die Suche. Eine Fundstelle führt zur genauen Lektion und kann eine andere Klassenstufe haben. «Teilen» kann etwa Rechnen oder den Umgang mit einem Foto meinen. Die Auswahl zwischen Fundstellen verhindert hier eine vorschnelle Antwort. Die Suche kennt feste Erklärungen, Wortpaare und eine kleine Menge von Synonymen. Unbekannte und tagesaktuelle Fragen sowie persönliche Angaben sind Gegenproben. Eine vollständige Erkennung aller Formulierungen ist offen.
+
+Die Rechenhilfe zeigt Schritte für zwei nichtnegative ganze Eingaben bis 999. Sie lässt ein Zwischenergebnis und eine Probe zu. Der Wortschatz umfasst 219 Paare in 48 Lektionen. Der Wechsel der Richtung, die Wiederholung und das Anhören sind unabhängig von einer Spielrunde.
+
+**Selbst ausprobieren** enthält 62 verschiedene Aufträge aus den Fach- und Klassentabellen sowie zwei zusätzliche Mathematikaufgaben. Pro Kanton sind 62 der 64 Aufträge sichtbar. Die andere erste Fremdsprache beginnt dort erst in Klasse 5. Diese Aufgaben zählen separat von den 390 aktiven Lektionen. Sechs Musikbeispiele sind hörbar und lesbar, acht Fremdsprachenaufträge haben einen fremdsprachigen Text. Prüffrage, Tipp, Vergleichsbeispiel und Weiterarbeit sind getrennt. Das Kind entscheidet über die eigene Einschätzung. Sie erzeugt keine Fremdbewertung.
+
+Für **Plätze im Zug** sind 8 + 7, die zweite Aufgabe 9 + 6 und die Textaufgabe 8 + 5 auf demselben Blatt getrennt bearbeitbar. In den Ausgangsmengen lassen sich Plättchen verschieben oder zur Seite legen. Die App beschreibt die sichtbare Anordnung. Eine richtige Zahl allein belegt weder ein Ergänzen auf zehn noch ein Verdoppeln. Die Bearbeitung auf dieser Seite ist kein Nachweis über einen zeitversetzten Abruf oder einen selbst gewählten Weg.
+
+Die [25 fachlich überarbeiteten Karten](lehrplan/ersatz-v2.md) besitzen je eine neue Kennung und zwei interaktive Planaufgaben. Neue Fachrunden, Suche, Katalog und neue Wiederholungen verwenden die aktuelle Zuordnung. Für gespeicherte Runden bleiben die bisherigen Fassungen lesbar. Der Lernkompass schlägt aus bestätigten Antworten eine Übung vor. Die freie Wahl bleibt erhalten. Die letzte Antwort ohne geöffneten Kartentipp, die beobachteten Hilfen und ein Beispiel für zu Hause stehen im geschützten Reisebuch.
+
+## Umfang der aktiven Lektionen am 27. Dezember 2026
 
 Jede Zahl steht für eine eigene Lektion mit eigenem Beispiel und zwei verschiedenen Übungsanlässen. Die beiden Kantone werden zusammengezählt, gemeinsame Lektionen nur einmal. «Zusammenleben und Umwelt» ist der Zugang zu überfachlichen Themen und Bildung für nachhaltige Entwicklung.
 
@@ -46,7 +58,7 @@ Die Bibliothek umfasst 276 Lernseiten zu bestehenden Karten, 42 aktive Kombinati
 | Es kann oder möchte nicht mit Stift schreiben. | Die eigene Idee tippen, eine Skizze mit dem Finger zeichnen, laut antworten oder eine Handlung ausserhalb der App ausführen. | Kommt es ohne Handschrifterkennung, Kamera und Mikrofon bis zum Vergleich? |
 | Es beherrscht die Grundlagen schon. | Die Mitmachhilfe überspringen, unter **Weiterdenken** ein anderes Problem wählen oder eine höhere Klasse ansehen. | Kann es seinen Weg in einer veränderten Situation begründen? |
 
-Die App braucht für dieses Material keinen Netzzugriff. Eingaben und Skizzen in der Lektion sind Entwürfe für die aktuelle Seite. Was beim Schliessen verschwindet und was in einer Spielrunde erhalten bleibt, steht im [Datenfluss](datenschutz/lernreise.md).
+Die App braucht für dieses Material keinen Netzzugriff. Mitmachen und Selbst probieren behalten je einen eigenen Text und eine eigene Skizze, solange die Lektion geöffnet ist. Beim Verlassen der Lektion endet dieser Entwurf. Was beim Schliessen verschwindet und was in einer Spielrunde erhalten bleibt, steht im [Datenfluss](datenschutz/lernreise.md).
 
 ## Fachliche Grenzen und nötige Erprobung
 

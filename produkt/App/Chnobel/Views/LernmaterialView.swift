@@ -18,6 +18,7 @@ enum Lernstart: Identifiable {
 /// Scrollstand im Heft intakt. Kein Zugriff auf die Bewertung der Karte.
 @MainActor
 struct LernmaterialView: View {
+    @Environment(\.scenePhase) private var phase
     let start: Lernstart
     let kanton: Reisekanton
     @State private var stufe: Int
@@ -36,6 +37,12 @@ struct LernmaterialView: View {
             }
         }
         .fontDesign(.rounded)
+        .accessibilityHidden(phase != .active)
+        .overlay {
+            if phase != .active {
+                Color(uiColor: .systemBackground).ignoresSafeArea()
+            }
+        }
     }
 
     private var katalog: some View {
@@ -51,6 +58,12 @@ struct LernmaterialView: View {
             } footer: {
                 Text("Du kannst eine andere Klasse anschauen. Deine Aufgaben bleiben gleich.")
             }
+            NavigationLink {
+                LernsucheView(kanton: kanton, stufe: stufe)
+            } label: {
+                Label("Stell eine Frage", systemImage: "magnifyingglass")
+                    .font(.headline).frame(minHeight: 44)
+            }.accessibilityIdentifier("lernen-suche")
             Section("Wähle ein Fach") {
                 ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
                     fachZeile(fach)
@@ -62,7 +75,7 @@ struct LernmaterialView: View {
     }
 
     private func fachZeile(_ fach: Reisefach) -> some View {
-        let themen = Lernmaterial.themen(fach: fach, stufe: stufe, kanton: kanton)
+        let themen = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: kanton)
         return NavigationLink {
             Themenliste(fach: fach, stufe: stufe, lektionen: themen)
         } label: {
@@ -95,6 +108,15 @@ private struct Themenliste: View {
 
     var body: some View {
         List {
+            ForEach(Transferaufgabe.angebote(fach, stufe: stufe)) { probe in
+                Section("Selbst ausprobieren") {
+                    NavigationLink {
+                        TransferView(aufgabe: probe)
+                    } label: {
+                        Label(probe.titel, systemImage: "pencil.and.outline").frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernen-transfer-" + probe.id)
+                }
+            }
             Section("Grundlagen") { zeilen(false) }
             if lektionen.contains(where: \.aufbau) {
                 Section("Weiterdenken") { zeilen(true) }
@@ -121,9 +143,11 @@ private struct Themenliste: View {
 }
 
 @MainActor
-private struct LernlektionView: View {
+struct LernlektionView: View {
     let lektion: Lernlektion
     @State private var seite = Lernseite()
+    @State private var zusammen = Lernnotiz()
+    @State private var allein = Lernnotiz()
     @State private var stimme: String?
     @State private var gelesen = Vorleseauftrag()
     @State private var geprüft = false
@@ -134,7 +158,14 @@ private struct LernlektionView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
-    private var texte: [String] { seite.lesestoff(lektion) }
+    private var texte: [String] {
+        var stoff = seite.lesestoff(lektion)
+        if let plan = Fachversuch.für(lektion.id, teil: seite.teil) {
+            stoff.append(plan.auftrag)
+            for feld in plan.felder { stoff.append(feld.titel + ". " + feld.auswahl.joined(separator: ". ")) }
+        }
+        return stoff
+    }
     private var fremdsprache: Bool { lektion.fach == .englisch || lektion.fach == .franzoesisch }
 
     var body: some View {
@@ -322,6 +353,8 @@ private struct LernlektionView: View {
     }
 
     @ViewBuilder private var werkzeug: some View {
+        FachwerkstattView(lektion: lektion, teil: seite.teil)
+            .id(lektion.id + "-" + String(seite.teil.rawValue))
         if lektion.fach == .mathematik {
             if lektion.stufe <= 2 && !lektion.id.contains("-spiegel-") && !lektion.id.hasSuffix("-uhr") {
                 PunktefeldView(mitZehnern: lektion.stufe == 2)
@@ -341,7 +374,7 @@ private struct LernlektionView: View {
         case .mitmachen:
             block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
             werkzeug
-            Lernentwurf().id("begleitet")
+            Lernentwurf(notiz: $zusammen).id("begleitet")
             if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
             if seite.hilfen >= 2 { block("Ein Schritt", lektion.schritt, "arrow.turn.down.right", "hilfe-2") }
             if seite.hilfen >= 3 { block("So kannst du es lösen", lektion.lösung, "checkmark.circle", "hilfe-3") }
@@ -358,7 +391,7 @@ private struct LernlektionView: View {
         case .selbst:
             block("Jetzt ohne Hilfe", lektion.anwenden, "pencil", "selbst")
             werkzeug
-            Lernentwurf().id("eigen")
+            Lernentwurf(notiz: $allein).id("eigen")
             if seite.verglichen {
                 block("Vergleiche selbst", lektion.vergleich, "checkmark.circle", "vergleich")
             }
@@ -395,28 +428,32 @@ private struct LernlektionView: View {
     }
 }
 
+struct Lernnotiz {
+    var text = ""
+    var blatt: PKDrawing?
+}
+
 @MainActor
-private struct Lernentwurf: View {
+struct Lernentwurf: View {
+    @Binding var notiz: Lernnotiz
     @State private var offen = false
-    @State private var blatt: PKDrawing?
     @State private var nummer = 0
-    @State private var text = ""
 
     var body: some View {
         DisclosureGroup("Schreiben oder zeichnen", isExpanded: $offen) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Du kannst auch laut antworten. Dein Entwurf verschwindet beim Seitenwechsel.")
+                Text("Du kannst auch laut antworten. Dein Entwurf bleibt hier, bis du diese Aufgabe verlässt.")
                     .font(.callout).foregroundStyle(.secondary)
-                TextField("Deine Idee", text: $text, axis: .vertical)
+                TextField("Deine Idee", text: $notiz.text, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .accessibilityIdentifier("lernen-entwurf")
-                Ziffernfeld(original: blatt) { wert in blatt = wert }
+                Ziffernfeld(original: notiz.blatt) { wert in notiz.blatt = wert }
                     .id(nummer).frame(height: 210).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .accessibilityLabel("Platz zum Zeichnen")
-                Button("Entwurf leeren") { text = ""; blatt = nil; nummer += 1 }
+                Button("Entwurf leeren") { notiz = Lernnotiz(); nummer += 1 }
                     .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
             }.padding(.vertical, 8)
         }
@@ -428,7 +465,7 @@ private struct Lernentwurf: View {
 /// Zwei Zehnerfelder zum freien Legen. Die Beschriftung und das Symbol
 /// unterscheiden belegte Plätze auch ohne Farbwahrnehmung.
 @MainActor
-private struct PunktefeldView: View {
+struct PunktefeldView: View {
     let mitZehnern: Bool
     @State private var offen = false
     @State private var feld = Punktefeld()

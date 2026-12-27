@@ -1,15 +1,17 @@
 # Datenfluss der Lernreise
 
-Stand 23. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
+Stand 27. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
 ## Was wird gespeichert?
 
 | Daten | Ort | Zweck und Grenzen |
 |---|---|---|
-| Aktives Bildprofil, letzte Station und Reisemittel | Bestehendes lokales Lesezeichen | Rückkehr in das Heft. Die Station Lernreise hat eine eigene Kennung. |
+| Aktives Bildprofil, letzte Station, Reisemittel, Schutz beim Wechsel, Revisionskennung und gegebenenfalls ein unterbrochener Löschauftrag | Bestehendes lokales Lesezeichen | Rückkehr in das Heft, Konflikterkennung und sichere Fortsetzung nach Abbruch. |
 | Kanton, Klasse, Runden, Auswahl einschliesslich später geänderter Zwischenwahlen, Tipps, Vorlesewunsch, Abgaben und Gerätezeit jedes Schritts | Im lokalen Anwendungsordner unter `Lernreise/<Bildprofil>.json` | Offene Runden wiederherstellen und bestätigte Antworten anzeigen. Drei feste Bildkennungen, keine Klarnamen. |
 | Einstellung zur Handschrift, gewähltes Zeitlimit, bei aktiver Begrenzung auch Schweizer Kalendertag und verbrauchte Sekunden | Im geschützten Lesezeichen je Bildprofil | Tageslimit beim Neustart erhalten. Keine Standortabfrage. Rückbuchung des unverbrauchten Anteils beim Pausieren. |
 | Handschrift und erkannte Zeichen | Zeichnungen, Vorschläge und bestätigte Zeichen im Arbeitsspeicher der Blattansicht | Beim Schliessen wird das Blatt verworfen. Die Lernreise erhält nur auf Wunsch die Position einer der angebotenen Antworten. Das Journal unterscheidet daher keine Eingabemethoden. |
+| Fragehilfe, Wortkarten und Rechenhilfe | Flüchtige Eingabe und ausgewählte Lernseite | Keine Speicherung durch Chnobel, keine Übermittlung, keine Verwendung im Reisebuch. Beim Hintergrundwechsel leert die Fragehilfe die aktuelle Frage. Systemtastatur und Diktat gehören zum Betriebssystem. |
+| Offene Anwendung, Werkstatt und Plättchen | Zeichnungen, Zahlen, sichtbare Anordnungen, Hilfe und Selbsteinschätzung nur in der Ansicht | Beim Verlassen wird keine Note oder Abgabe erzeugt. Für das Aufgabenblatt gibt es keine Wiederherstellung. |
 | Bibliothek, Lektion und Entwürfe | Klassenwahl im Katalog, Leseabstand, Text, Zeichnung, Punkte und Bruchstreifen im Zustand der Ansicht | Kein Speichern dieser Eingaben durch die Lernreise. Seitenwechsel verwirft den Entwurf. Die Wahl einer anderen Klasse im Katalog lässt das Spielprofil unverändert. |
 | Hilfe aus der Spielkarte | Vor einer Abgabe wird die vorhandene Tippaktion gespeichert, wenn noch kein Tipp offen ist. | Die Lektion erfährt weder die Auswahl noch die Bewertung. Keine einzelnen Öffnungen von Teilschritten, Klangspuren oder Vergleichen im Bericht. Nachträgliches Nachschlagen ändert die Abgabe nicht. |
 | Musik und Fremdsprachen | Lokale Tonsynthese und installierte Systemstimmen | Nur die festen Vorlagen werden wiedergegeben. Die Entwürfe werden weder vorgelesen noch als Aufnahme gespeichert. Keine automatische Aussprachebewertung. |
@@ -18,17 +20,23 @@ Stand 23. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprof
 
 Das Journal wird nach jedem angenommenen Schritt in einer gemeinsamen Warteschlange gespeichert. Der iOS-Pfad verlangt vollständigen Dateischutz und schliesst den Ordner vom Backup aus. Vor der Auswertung werden Profil, Format, Prüfsumme und die Folge der Aktionen geprüft. Die Prüfsumme dient der Erkennung beschädigter Daten. Ein widersprüchlicher Stand blockiert die Fortsetzung, bis der Nutzer erneut lädt oder das betroffene Journal ausdrücklich löscht.
 
+Die Lernseiten halten Mitmachtext und eigene Lösung während der geöffneten Lektion getrennt vor. Wird die Szene inaktiv, liegt eine deckende Fläche über der Lernmaterialansicht. Ob die Systemvorschau bei jedem Wechsel tatsächlich frei von privaten Eingaben bleibt, gehört zur Geräteprüfung.
+
 ## Zugriff und Löschung
 
-Das Bildprofil ist eine Auswahlhilfe. Alle Nutzer desselben entsperrten iPads können die Profile wechseln und die letzten 20 Antworten ansehen. Die Anzeigebegrenzung kürzt weder das Journal noch den vollständigen Bericht. Für Löschen und Export ruft die App die Systemabfrage des Gerätecodes auf. Der Code selbst wird nicht von Chnobel verarbeitet. Ein gemeinsam bekannter Code unterscheidet Kinder und Erwachsene nicht. Ohne bestätigten Code gibt es keinen Export und keine Löschung über diese Funktionen.
+Das Bildprofil ist eine Auswahlhilfe. Zu Beginn ist der Wechsel zwischen Figuren frei. Erwachsene können den Wechsel für alle Figuren mit dem Gerätecode schützen. Bei einem aktiven Zeitlimit eines beliebigen Bildprofils greift dieser Schutz automatisch. Das zuletzt aktive Bildprofil öffnet sich beim Start. Jede Person mit Zugriff auf dieses Profil sieht den Lernkompass und die zum Lernen nötigen Rückmeldungen.
 
-Beim Verlassen der Lernreise oder beim Wechsel in den Hintergrund wird die laufende Codeabfrage verworfen. Der Export liest das Journal erneut und bricht ab, wenn sich der Stand inzwischen geändert hat. Die Übergabe an den Dateidialog und das Verhalten beim App-Wechsel sind auf dem Gerät noch zu prüfen.
+Der Lernkompass berechnet die Vorschläge aus dem lokalen Journal. Er trennt die aktuelle Klasse und den Kanton sowie gleiche und unterschiedliche Fragen. Eine neue Zahlenfolge ist kein Beleg für einen eigenständigen Lösungsweg. Bei erkannten Zeitproblemen unterbleibt der betroffene Zeitvergleich. Die App führt dafür keine zweite Verlaufsdatei.
 
-Das Zurücksetzen betrifft nur die Lernreise des gewählten Bildprofils einschliesslich Pausen und früherer Klassen. Die eigenständigen Heftseiten, das allgemeine Lesezeichen sowie bereits exportierte Dateien sind davon getrennt. Wer einen Cloudspeicher im Dateidialog auswählt, kann damit den Bericht ausserhalb des Geräts ablegen. Der Dateidialog muss auf einem realen Gerät geprüft werden.
+Das Reisebuch mit den letzten 20 Antworten, der letzten Wahl ohne geöffneten Kartentipp je aktuellem Thema, Hilfen und Übungen für zu Hause erfordert den Gerätecode. Andere Hilfen können unbekannt sein. Vor dem Anzeigen wird der gespeicherte Stand erneut geprüft. Die Ansicht schliesst nach einer Minute, beim Verlassen oder wenn die App inaktiv wird. Die Anzeigegrenze kürzt weder das Journal noch den Bericht.
+
+Export und Löschen lösen eine eigene Systemabfrage aus. Chnobel verarbeitet den Gerätecode selbst nicht. Wer ihn kennt, kann die Freigabe erteilen. Insbesondere bei gemeinsam bekanntem Code ist keine Trennung zwischen Kind und Erwachsenen gewährleistet. Bei Abbruch, fehlendem Gerätecode oder Hintergrundwechsel gilt die Anfrage als nicht bestätigt. Das Verhalten des Systemdialogs und der Übergabe an den Dateidialog auf dem Gerät ist noch zu prüfen.
+
+Das Zurücksetzen im Reisebuch betrifft nur die Lernreise des Bildprofils einschliesslich Pausen und früherer Klassen. Die [profilweite Löschung](heftseiten.md) in den Einstellungen erfasst auch die anderen Heftseiten und die eigenen Lesezeicheneinträge. Exportierte Berichte bleiben an ihrem Speicherort und müssen dort separat gelöscht werden. Ein gewählter Cloudspeicher kann eine externe Kopie enthalten. Der Textbericht kann nicht wieder als Spielstand eingelesen werden.
 
 ## Einstellungen für Erwachsene
 
-Der Einstieg im Reiseheft prüft den Gerätecode. Die Sitzung für Einstellungen endet im Hintergrund oder nach einer Minute. Das freiwillige Zeitlimit gilt für das jeweils gewählte Bildprofil, einschliesslich der Startseite. Unbegrenzte Profile erfassen keine weitere Zeit. Die App verbucht höchstens fünf Sekunden im Voraus. Ein erzwungenes Ende kann diesen Rest kosten. Bei einem regulären Wechsel in den Hintergrund oder zu einem anderen Profil rechnet die App den ungenutzten Anteil zurück. Der Tageswechsel richtet sich nach der Schweizer Zeit. Zurückstellen der Uhr erzeugt kein zusätzliches Zeitbudget. Eine vorgestellte Uhr, die Wahl eines anderen Bildprofils oder die Kenntnis des Gerätecodes begrenzen den Schutz. Gleichzeitige Fenster und die Dateisperre des Geräts sind separat zu prüfen.
+Die Einstellungen verlangen den Gerätecode. Die Sitzung endet im Hintergrund oder nach einer Minute. Das freiwillige Zeitlimit gilt pro Bildprofil einschliesslich der Startseite. Unbegrenzte Profile erfassen keine weitere Nutzungszeit. Die App verbucht höchstens fünf Sekunden im Voraus. Ein erzwungenes Ende kann diesen Rest kosten. Bei einem regulären Wechsel in den Hintergrund oder zu einem anderen Profil rechnet die App den ungenutzten Anteil zurück. Der Tageswechsel richtet sich nach der Schweizer Zeit. Zurückstellen der Uhr erzeugt kein zusätzliches Zeitbudget. Eine vorgestellte Uhr oder die Kenntnis des Gerätecodes begrenzen den Schutz. Gleichzeitige Fenster und die Dateisperre des Geräts sind separat zu prüfen.
 
 ## Versionswechsel
 
@@ -38,5 +46,5 @@ Das Journal rekonstruiert die sichtbare Auswahl aus Aktionsfolge, Kartennummer u
 
 - Wiederherstellung älterer App-Daten, gesperrtes Gerät, Gerätecode deaktiviert, Dialogabbruch und App-Wechsel während der Abfrage.
 - Backup-Ausschluss, lokale Dateirechte, Vorschauen, Diagnoseprotokolle, Testberichte und auf dem Gerät vorhandene Sprachressourcen bei ausgeschaltetem Netz.
-- Vollständige Löschfunktion für alle zu einem Profil gehörenden Daten, einschliesslich Schlüsselbund und aller getrennten Heftseiten. Schutz der Berichte und der Zeitlimiten für den Erwachsenenbereich.
+- Profilweite Löschung mit realem Schlüsselbund, alten Pfadankern und allen Heftseiten unter iOS. Schutz der Berichte und der Zeitlimiten für den Erwachsenenbereich.
 - Gesamte Datenschutz- und Rechteprüfung vor dem internen Build. Die vorliegende Liste enthält keine Rechtsfreigabe.

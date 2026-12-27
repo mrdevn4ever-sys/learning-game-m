@@ -6,8 +6,11 @@ extension EnvironmentValues {
     @Entry var handschriftAktiv: Bool = true
 }
 
-enum Reiseprofil: String, CaseIterable, Codable {
-    case fuchs = "original", hase = "hase", vogel = "vogel"
+typealias Reiseprofil = Bildprofil
+typealias Reiseweg = Heftroute
+private typealias Station = Heftseite
+
+extension Bildprofil {
 
     var name: String {
         switch self {
@@ -26,8 +29,7 @@ enum Reiseprofil: String, CaseIterable, Codable {
     }
 }
 
-enum Reiseweg: String, CaseIterable, Codable, Sendable {
-    case zug, schiff
+extension Heftroute {
 
     var title: String { self == .zug ? "Zug" : "Schiff" }
     var symbol: String { self == .zug ? "tram.fill" : "ferry.fill" }
@@ -39,8 +41,7 @@ enum Reiseweg: String, CaseIterable, Codable, Sendable {
     }
 }
 
-private enum Station: String, CaseIterable, Codable {
-    case rechnen, lesen, zeigen, schreiben, lernreise
+private extension Heftseite {
 
     var title: String {
         switch self {
@@ -83,54 +84,18 @@ private enum Station: String, CaseIterable, Codable {
     }
 }
 
-private struct Lesezeichen: Codable {
-    var profil: Reiseprofil = .fuchs
-    var seiten: [Reiseprofil: Station] = [:]
-    // Frühere Lesezeichen enthalten nur Profil und Seite.
-    private var wege: [Reiseprofil: Reiseweg]?
-
-    private var vorgaben: [Reiseprofil: Reisezeit]?
-
-    var zeit: Reisezeit {
-        get { vorgaben?[profil] ?? Reisezeit() }
-        set {
-            if vorgaben == nil { vorgaben = [:] }
-            vorgaben?[profil] = newValue
-        }
-    }
-
-    var weg: Reiseweg? {
-        get { wege?[profil] }
-        set {
-            if wege == nil { wege = [:] }
-            wege?[profil] = newValue
-        }
-    }
-
-    @MainActor private static func file() throws -> URL {
-        let directory = try NotebookStore.applicationURL().deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        var folder = directory
-        var flags = URLResourceValues()
-        flags.isExcludedFromBackup = true
-        try folder.setResourceValues(flags)
-        return directory.appendingPathComponent("lesezeichen-v1.json")
-    }
-
-    @MainActor static func load() throws -> Self {
-        let url = try file()
-        do { return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url)) }
-        catch CocoaError.fileReadNoSuchFile { return Self() }
-    }
-
-    @MainActor func save() throws {
-        try JSONEncoder().encode(self).write(to: Self.file(), options: [.atomic, .completeFileProtection])
-    }
-}
-
 @MainActor
 struct ReiseheftView: View {
-    @State private var bookmark = Lesezeichen()
+    private enum Anliegen: Equatable {
+        case einstellungen, wechseln(Reiseprofil), löschen
+    }
+
+    @State private var bookmark = Reisezeichen()
+    @State private var schutz = false
+    @State private var bestätigen = false
+    @State private var entfernen = false
+    @State private var hinweis: String?
+    private var unterbrochen: Bool { bookmark.löschauftrag != nil }
     @State private var path: [Station] = []
     @State private var profiles = false
     @State private var loaded = false
@@ -141,7 +106,7 @@ struct ReiseheftView: View {
     @State private var abschnitt: Reisezeit.Abschnitt?
     @State private var beginn: ContinuousClock.Instant?
     private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
-    private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern }
+    private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !unterbrochen && !entfernen }
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -160,6 +125,12 @@ struct ReiseheftView: View {
                     }
                     if !loaded {
                         Button("Erneut laden", action: laden).buttonStyle(.bordered)
+                    } else if entfernen {
+                        ProgressView("Profildaten werden entfernt …")
+                    } else if unterbrochen {
+                        Text("Die Löschung von " + profile.name + " wurde unterbrochen. Einige Daten können bereits fehlen. Zum Fortsetzen braucht es den Gerätecode.")
+                        Button("Löschung fortsetzen", role: .destructive) { entsperren(.löschen) }
+                            .buttonStyle(.bordered).accessibilityIdentifier("profil-loeschung-fortsetzen")
                     } else if erschöpft {
                         ContentUnavailableView("Für heute ist Pause", systemImage: "moon.stars.fill",
                             description: Text("Deine Seite wartet morgen auf dich."))
@@ -167,16 +138,17 @@ struct ReiseheftView: View {
                     } else {
                         angebote
                     }
-                    Button(action: entsperren) {
+                    Button { entsperren(.einstellungen) } label: {
                         Label("Für Erwachsene", systemImage: "lock.fill").frame(minHeight: 48)
                     }
-                    .disabled(!loaded || anfrage != nil)
+                    .disabled(!loaded || anfrage != nil || unterbrochen || entfernen)
                     .accessibilityIdentifier("reise-erwachsene")
                 }
                 .frame(maxWidth: 1120)
                 .padding(compact ? 18 : 34)
                 .frame(maxWidth: .infinity)
             }
+            .disabled(anfrage != nil || entfernen)
             .foregroundStyle(ink)
             .fontDesign(.rounded)
             .background(paper.ignoresSafeArea())
@@ -214,6 +186,8 @@ struct ReiseheftView: View {
             if neu == .background {
                 anfrage?.invalidate()
                 anfrage = nil
+                bestätigen = false
+                profiles = false
                 eltern = false
             }
             if neu == .active { starten() } else { pausieren() }
@@ -272,20 +246,21 @@ struct ReiseheftView: View {
                 .background(.white, in: Capsule())
             }
             .accessibilityLabel(loaded ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
-            .disabled(!loaded || anfrage != nil)
+            .disabled(!loaded || anfrage != nil || unterbrochen || entfernen)
             .accessibilityIdentifier("profil-wechseln")
             .popover(isPresented: $profiles) {
                 VStack(alignment: .leading) {
                     Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
+                    Text(bookmark.wechselGeschützt
+                         ? "Zum Wechseln brauchst du den Gerätecode."
+                         : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
                     ForEach(Reiseprofil.allCases, id: \.self) { item in
                         Button {
                             profiles = false
                             guard item != profile, phase == .active, anfrage == nil, !eltern else { return }
-                            pausieren()
-                            guard loaded else { return }
-                            bookmark.profil = item
-                            persist()
-                            starten()
+                            if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
+                            else { wechseln(item) }
                         } label: {
                             HStack {
                                 Text(item.icon).font(.title)
@@ -405,7 +380,7 @@ struct ReiseheftView: View {
     private func persist() {
         guard loaded else { return }
         do {
-            try bookmark.save()
+            try bookmark.speichern(in: Profilverwaltung.basis())
             warning = nil
         } catch {
             sperren("Dein Lesezeichen konnte nicht gespeichert werden.")
@@ -414,7 +389,7 @@ struct ReiseheftView: View {
 
     private func laden() {
         do {
-            bookmark = try Lesezeichen.load()
+            bookmark = try Reisezeichen.laden(in: Profilverwaltung.basis())
             loaded = true
             warning = nil
             starten()
@@ -436,7 +411,8 @@ struct ReiseheftView: View {
     }
 
     private func starten() {
-        guard loaded, phase == .active, !eltern, abschnitt == nil,
+        guard loaded, phase == .active, !eltern, !unterbrochen, !entfernen,
+              anfrage == nil, abschnitt == nil,
               bookmark.zeit.grenze != .unbegrenzt else { return }
         guard let neu = bookmark.zeit.reservieren(am: Date()) else {
             path = []
@@ -460,35 +436,94 @@ struct ReiseheftView: View {
         if erschöpft { path = [] }
     }
 
-    private func entsperren() {
-        guard loaded, !eltern, anfrage == nil, phase == .active, path.isEmpty else { return }
-        let kontext = LAContext()
+    private func wechseln(_ ziel: Reiseprofil) {
+        guard loaded, !unterbrochen, !entfernen, phase == .active, path.isEmpty else { return }
+        pausieren()
+        guard loaded else { return }
+        bookmark.profil = ziel
+        persist()
+        starten()
+    }
+
+    /// Jede Anfrage ist an genau einen Zweck und das sichtbare Bildprofil
+    /// gebunden. Eine Hintergrundphase macht auch einen späten Erfolg ungültig.
+    private func entsperren(_ zweck: Anliegen) {
+        guard loaded, !entfernen, anfrage == nil, phase == .active, path.isEmpty else { return }
         let gewählt = profile
+        let grund: String
+        switch zweck {
+        case .einstellungen:
+            guard !eltern, !unterbrochen else { return }
+            grund = "Einstellungen für " + gewählt.name
+        case .wechseln(let neu):
+            guard !eltern, !unterbrochen, neu != gewählt else { return }
+            grund = "Bildprofil zu " + neu.name + " wechseln"
+        case .löschen:
+            guard eltern || unterbrochen else { return }
+            grund = "Alle lokalen Heftseiten von " + gewählt.name + " löschen"
+        }
+        let kontext = LAContext()
         anfrage = kontext
         Task { @MainActor in
             defer {
                 if anfrage === kontext { anfrage = nil }
                 kontext.invalidate()
+                starten()
             }
-            let ok = await Gerätecode.erlaubt("Einstellungen für " + gewählt.name, kontext: kontext)
+            let ok = await Gerätecode.erlaubt(grund, kontext: kontext)
             for _ in 0..<20 where phase == .inactive && anfrage === kontext {
                 try? await Task.sleep(for: .milliseconds(50))
             }
-            guard anfrage === kontext, gewählt == profile, phase == .active, loaded else { return }
+            guard anfrage === kontext, gewählt == profile, phase == .active, loaded, path.isEmpty else { return }
             guard ok else {
-                warning = "Der Gerätecode wurde nicht bestätigt. Die Einstellungen bleiben unverändert."
+                let text = "Der Gerätecode wurde nicht bestätigt. Es wurde nichts geändert."
+                if eltern { hinweis = text } else { warning = text }
                 return
             }
-            pausieren()
-            guard loaded else { return }
-            entwurf = bookmark.zeit
-            eltern = true
+            switch zweck {
+            case .wechseln(let neu):
+                wechseln(neu)
+            case .einstellungen:
+                pausieren()
+                guard loaded else { return }
+                entwurf = bookmark.zeit
+                schutz = bookmark.familienschutz
+                hinweis = nil
+                eltern = true
+            case .löschen:
+                guard eltern || unterbrochen else { return }
+                await löschen(gewählt)
+            }
+        }
+    }
+
+    private func löschen(_ gewählt: Reiseprofil) async {
+        entfernen = true
+        defer { entfernen = false }
+        do {
+            let basis = try Profilverwaltung.basis()
+            try bookmark.zumLöschenVormerken(in: basis, erwartet: gewählt)
+            eltern = false
+            bookmark = try await Reiseablage.gemeinsam.profildatenEntfernen(
+                in: basis, erwartet: bookmark, ankerEntfernen: Profilverwaltung.ankerEntfernen
+            )
+            entwurf = Reisezeit()
+            warning = "Die lokalen Heftseiten von " + gewählt.name + " wurden gelöscht. Externe Kopien bleiben erhalten."
+        } catch {
+            sperren("Die Profillöschung konnte nicht bestätigt werden. Lade den Stand erneut. Bereits entfernte Daten lassen sich nicht wiederherstellen.")
         }
     }
 
     private var einstellungen: some View {
         NavigationStack {
             Form {
+                if let hinweis { Text(hinweis) }
+                Section("Alle Bildprofile") {
+                    Toggle("Gerätecode beim Profilwechsel", isOn: $schutz)
+                        .accessibilityIdentifier("profil-schutz")
+                    Text("Sobald ein Zeitlimit gesetzt ist, erfordert jeder Wechsel den Gerätecode. Das zuletzt aktive Bildprofil öffnet sich beim Start.")
+                    Text("Alle, die den Gerätecode kennen, können auch Berichte, Einstellungen und Löschung freigeben. Die App kann Erwachsene und Kinder mit demselben Code nicht unterscheiden.")
+                }
                 Section("Schreibblatt") {
                     Toggle("Handschrift erkennen", isOn: $entwurf.handschrift)
                         .accessibilityIdentifier("reise-handschrift")
@@ -504,7 +539,20 @@ struct ReiseheftView: View {
                         Text("Heute noch \(Int(ceil(rest / 60))) Minuten.")
                     }
                     Text("Es zählt die aktive Zeit mit diesem Bildprofil. Im Hintergrund und in den Einstellungen pausiert die Uhr. Bei einem abrupten Ende können bis zu fünf Sekunden zusätzlich zählen.")
-                    Text("Der Tag wechselt um Mitternacht Schweizer Zeit. Eine vorgestellte Geräteuhr kann das Limit umgehen. Andere Bildprofile bleiben zugänglich. Wer den Gerätecode kennt, kann diese Einstellungen ändern.")
+                    Text("Der Tag wechselt um Mitternacht Schweizer Zeit. Eine vorgestellte Geräteuhr kann das Limit umgehen.")
+                }
+                Section("Lokale Daten · " + profile.name) {
+                    Text("Die Heftseiten bleiben auf diesem iPad und sind vom Gerätebackup ausgenommen. Nach dem Löschen oder Verlust des iPads gibt es in der App keine Wiederherstellung. Ein Bericht ist keine Sicherung zum Einlesen.")
+                    Text("Externe Berichte bleiben am Speicherort. Lösche diese Kopien dort separat. Die anderen Bildprofile behalten ihre Daten.")
+                    Button("Alle Profildaten löschen", role: .destructive) { bestätigen = true }
+                        .accessibilityIdentifier("profil-loeschen")
+                        .confirmationDialog("Alle lokalen Daten von " + profile.name + " unwiderruflich löschen?",
+                                            isPresented: $bestätigen, titleVisibility: .visible) {
+                            Button("Mit Gerätecode löschen", role: .destructive) { entsperren(.löschen) }
+                            Button("Behalten", role: .cancel) {}
+                        } message: {
+                            Text("Dazu gehören Lernreise, Lesen, Rechenheft mit Entwürfen, Berggruss, Zeitlimit, Handschriftwahl und Lesezeichen. Die Bildfigur bleibt für einen leeren Neustart erhalten.")
+                        }
                 }
             }
             .navigationTitle("Einstellungen · " + profile.name)
@@ -514,7 +562,8 @@ struct ReiseheftView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
-                        guard eltern, loaded, phase == .active else { return }
+                        guard eltern, loaded, phase == .active, anfrage == nil, !entfernen else { return }
+                        bookmark.familienschutz = schutz
                         bookmark.zeit = entwurf
                         persist()
                         eltern = false
@@ -522,7 +571,9 @@ struct ReiseheftView: View {
                 }
             }
         }
-        .disabled(phase != .active)
+        .disabled(phase != .active || anfrage != nil || entfernen)
+        .interactiveDismissDisabled(anfrage != nil || entfernen)
+        .privacySensitive()
         .task {
             do { try await Task.sleep(for: .seconds(60)) } catch { return }
             eltern = false

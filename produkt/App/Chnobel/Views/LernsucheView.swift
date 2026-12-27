@@ -1,0 +1,301 @@
+import SwiftUI
+import TaskEngine
+
+/// Die Eingabe ist flüchtig. Nur Lernseiten und feste Hinweise erscheinen
+/// als Ergebnisse, auch bei einer unbekannten oder privaten Frage.
+@MainActor
+struct LernsucheView: View {
+    let kanton: Reisekanton
+    let stufe: Int
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var schreibt: Bool
+    @State private var index: Lernsuche?
+    @State private var geladen: String?
+    @State private var frage = ""
+    @State private var ergebnis = Lernsuche.Ergebnis.leer
+    @State private var nummer = 0
+    private var profil: String { "\(kanton.rawValue)-\(stufe)" }
+
+    var body: some View {
+        List {
+            Section {
+                TextField("Ein Wort, eine Frage oder 12 ÷ 3", text: $frage, axis: .vertical)
+                    .lineLimit(1...3)
+                    .focused($schreibt)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .privacySensitive()
+                    .submitLabel(.search)
+                    .onChange(of: frage) { if !frage.isEmpty { ergebnis = .leer } }
+                    .onSubmit { suchen(frage) }
+                    .accessibilityIdentifier("lernsuche-frage")
+                Button { suchen(frage) } label: {
+                    Label("Im Lernmaterial suchen", systemImage: "magnifyingglass")
+                        .frame(minHeight: 44)
+                }
+                .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityIdentifier("lernsuche-suchen")
+            } header: {
+                Text("Was möchtest du wissen?")
+            } footer: {
+                Text("Lass Namen, Adressen und Geheimnisse weg. Chnobel sucht auf diesem Gerät in deinen Fächern. Passende Seiten aus anderen Klassen stehen auch dabei.")
+            }
+
+            if index == nil {
+                ProgressView("Lernseiten ordnen …")
+            } else {
+                antwort.id(nummer)
+            }
+            if ergebnis != .leer {
+                Button("Neue Frage") { zurücksetzen(); schreibt = true }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lernsuche-neu")
+            }
+        }
+        .navigationTitle("Fragehilfe")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: profil) {
+            guard geladen != profil else { return }
+            zurücksetzen()
+            geladen = nil
+            index = nil
+            let k = kanton
+            let klasse = stufe
+            let katalog = await Task.detached(priority: .medium) {
+                Lernsuche(kanton: k, stufe: klasse)
+            }.value
+            if !Task.isCancelled { index = katalog; geladen = profil }
+        }
+        .onChange(of: phase) { if phase == .background { zurücksetzen() } }
+    }
+
+    @ViewBuilder private var antwort: some View {
+        switch ergebnis {
+        case .leer:
+            Section("Probier eine Frage aus") {
+                beispiel("Warum entsteht ein Schatten?", "sun.max")
+                beispiel("Teilen", "arrow.triangle.branch")
+                beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
+                beispiel("48 ÷ 6", "divide")
+            }
+        case .zuLang:
+            Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
+        case .persönlich:
+            Text("Lass persönliche Angaben weg. Frage zum Beispiel nach einem Wort aus der Aufgabe.")
+                .accessibilityIdentifier("lernsuche-privat")
+        case .hilfe:
+            Text("Wenn dir etwas Angst macht oder gefährlich sein könnte, sprich jetzt mit einer erwachsenen Person, der du vertraust. Du musst hier nichts dazu schreiben.")
+        case .zeitabhängig:
+            Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
+        case .unbekannt:
+            Section("Das weiss ich aus diesen Lernseiten nicht.") {
+                Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
+                beispiel("Wasser", "drop")
+            }
+            .accessibilityIdentifier("lernsuche-offen")
+        case .ähnlich(let wörter):
+            Section("Hast du eines dieser Wörter gemeint?") {
+                ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
+            }
+        case .nachfragen(let treffer):
+            Section("Was meinst du genau?") {
+                ForEach(treffer) { fund in
+                    NavigationLink {
+                        List { Fundstelle(fund: fund) }
+                            .navigationTitle("Dein Thema")
+                            .navigationBarTitleDisplayMode(.inline)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(fund.titel).font(.headline)
+                            Text("\(fund.lektion.fach.titel) · \(fund.lektion.stufe). Klasse")
+                                .foregroundStyle(.secondary)
+                        }.padding(.vertical, 6)
+                    }
+                    .accessibilityIdentifier("lernsuche-wahl-" + fund.id)
+                }
+            }
+        case .gefunden(let treffer):
+            Fundstelle(fund: treffer)
+        case .rechnung(let weg):
+            RechnungProbieren(start: weg)
+        }
+    }
+
+    private func beispiel(_ text: String, _ symbol: String) -> some View {
+        Button { suchen(text) } label: {
+            Label(text, systemImage: symbol).frame(minHeight: 44)
+        }.accessibilityIdentifier("lernsuche-beispiel-" + symbol)
+    }
+
+    private func suchen(_ text: String) {
+        guard let index else { return }
+        schreibt = false
+        frage = ""
+        ergebnis = index.frage(text)
+        nummer += 1
+    }
+
+    private func zurücksetzen() {
+        frage = ""
+        ergebnis = .leer
+        nummer += 1
+    }
+}
+
+@MainActor
+private struct Fundstelle: View {
+    let fund: Lernsuche.Treffer
+
+    var body: some View {
+        Section {
+            Text(fund.titel).font(.title2.bold())
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lernsuche-fund")
+            if fund.art == .begründung {
+                Text("Passt diese Erklärung zu deiner Frage? Prüfe mit dem Beispiel, ob deine Vermutung stimmt.")
+                    .foregroundStyle(.secondary)
+            }
+            Text(fund.erklärung).font(.title3).lineSpacing(5)
+            if fund.art == .bruchvergleich { Brotvergleich() }
+            if fund.art == .bildTeilen {
+                Text("Zum Beispiel möchte ein Kind auf dem Klassenfoto nicht im Gruppenchat zu sehen sein. Dann schickst du es nicht weiter.")
+            } else if case .wort(let paar) = fund.art {
+                DisclosureGroup("In der anderen Richtung") {
+                    Text("Was heisst «\(paar.deutsch)» auf \(fund.lektion.fach.titel)?")
+                    Text(paar.original).font(.headline)
+                        .environment(\.locale, Locale(identifier: fund.lektion.fach == .englisch ? "en_GB" : "fr_CH"))
+                }
+            } else {
+                DisclosureGroup("Zeig mir ein Beispiel") {
+                    Text(fund.lektion.beispiel).lineSpacing(5)
+                }
+            }
+            DisclosureGroup("Das kannst du selbst probieren") {
+                Text(fund.ziel)
+            }
+            NavigationLink {
+                LernlektionView(lektion: fund.lektion)
+            } label: {
+                Label("Zur Lernseite mit Übungen", systemImage: "book")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("lernsuche-lernen")
+        } header: {
+            Text("\(fund.lektion.fach.titel) · \(fund.lektion.stufe). Klasse")
+        } footer: {
+            Text("Quelle · " + fund.quelle)
+        }
+    }
+}
+
+@MainActor
+private struct Brotvergleich: View {
+    @State private var lang = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Wer bekommt mehr?").font(.headline)
+            Text("Das erste Brot ist 12 cm lang. Drei Kinder teilen es gleich auf.")
+            brot(teile: 3, länge: 12)
+            Text("Vier andere Kinder teilen das zweite Brot.")
+            brot(teile: 4, länge: lang ? 24 : 12)
+            Toggle("Mach das zweite Brot doppelt so lang", isOn: $lang)
+                .accessibilityIdentifier("lernsuche-brot")
+            Text(lang ? "Jetzt ist ein Viertel des langen Brots mit 6 cm grösser als ein Drittel des kurzen Brots mit 4 cm. Achte also immer auf das Ganze." :
+                    "Jedes Kind der ersten Gruppe bekommt 4 cm. In der zweiten Gruppe sind es nur 3 cm.")
+        }.padding(.vertical, 8)
+    }
+
+    private func brot(teile: Int, länge: Int) -> some View {
+        GeometryReader { feld in
+            HStack(spacing: 0) {
+                ForEach(0..<teile, id: \.self) { i in
+                    Rectangle()
+                        .fill(i == 0 ? Color.indigo : Color.orange.opacity(0.35))
+                        .overlay { Rectangle().strokeBorder(Color.primary, lineWidth: 1) }
+                        .frame(width: feld.size.width * CGFloat(länge / teile) / 24)
+                }
+            }
+        }
+        .frame(height: 38)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(länge) Zentimeter in \(teile) gleiche Stücke. Ein Stück ist \(länge / teile) Zentimeter lang.")
+    }
+}
+
+@MainActor
+private struct RechnungProbieren: View {
+    let start: Lernsuche.Rechenweg
+    @State private var neue: Lernsuche.Rechenweg?
+    @State private var tipp = ""
+    @State private var passt: Bool?
+    @State private var offen = false
+    private var weg: Lernsuche.Rechenweg { neue ?? start }
+
+    var body: some View {
+        Section {
+            Text(weg.aufgabe).font(.title.bold()).accessibilityIdentifier("lernsuche-rechnung")
+            if let lösung = weg.lösung, let probe = weg.probe {
+                Text("Wie weit bist du schon gekommen? Probiere zuerst selbst.")
+                if let schritt = weg.schritt {
+                    Rechenschritt(schritt: schritt).id("schritt-" + weg.aufgabe)
+                }
+                TextField("Deine Zahl, bei Bedarf mit Rest", text: $tipp)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .privacySensitive()
+                    .onChange(of: tipp) { passt = nil; offen = false }
+                Button("Ergebnis prüfen") { passt = weg.passt(tipp) }
+                    .disabled(tipp.isEmpty)
+                if let passt {
+                    Text(passt ? "Das passt. Erkläre, wie du gerechnet hast." : "Schau den Rechenweg noch einmal an.")
+                    if !passt && lösung.contains(" Rest ") {
+                        Text("Schreibe den Rest dazu, zum Beispiel «3 Rest 1».")
+                    }
+                }
+                DisclosureGroup("Ein Tipp") { Text(weg.hinweis) }.id("tipp-" + weg.aufgabe)
+                DisclosureGroup("Mit der Probe vergleichen", isExpanded: $offen) {
+                    Text(weg.aufgabe + " = " + lösung).font(.headline).accessibilityIdentifier("lernsuche-lösung")
+                    Text("So kannst du es prüfen")
+                    Text(probe)
+                }
+                Button("Eine ähnliche Aufgabe") {
+                    neue = weg.weitere
+                    tipp = ""
+                    passt = nil
+                    offen = false
+                }
+            } else {
+                Text(weg.hinweis)
+            }
+        } header: {
+            Text("Dein Rechenweg")
+        } footer: {
+            Text("Chnobel · Grundrechenarten mit zwei ganzen Zahlen bis 999 · Bei Divisionen zeige ich den Rest.")
+        }
+    }
+}
+
+@MainActor
+private struct Rechenschritt: View {
+    let schritt: Lernsuche.Rechenweg.Schritt
+    @State private var eingabe = ""
+    @State private var passt: Bool?
+
+    var body: some View {
+        DisclosureGroup("Mit einem Schritt anfangen") {
+            Text(schritt.frage)
+            TextField("Zwischenergebnis", text: $eingabe)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .privacySensitive()
+                .onChange(of: eingabe) { passt = nil }
+            Button("Schritt prüfen") { passt = schritt.passt(eingabe) }
+                .disabled(eingabe.isEmpty)
+            if let passt {
+                Text(passt ? schritt.weiter : "Probiere die kleine Rechnung noch einmal.")
+            }
+        }
+    }
+}

@@ -37,3 +37,9 @@ Die neuen Dateien gehören zum separaten Entwicklungskandidaten auf `feat/chnobe
 | rechenblatt-v1 | PencilKit, eigene Erkennungsregeln und selbst entworfene synthetische Striche für die offenen Tests | Lokale Vorschau im Schreib- und Rechenblatt. Keine übernommenen Handschriftproben oder Modelldateien. |
 | sprachspur-v1 | Auf dem Gerät installierte Systemstimme, zur Laufzeit erzeugte PCM-Daten, eigener WAV-Adapter | Kurzzeitige Wiedergabe und Wiederholung im Speicher, keine ausgelieferten oder exportierten Tondateien. |
 | lernreise-vertiefung-v2 | Eigene Überarbeitung von 13 Aufgaben in `NeueVertiefung.swift`. | [Bezüge und Zuordnung](lehrplan/vertiefung-v2.json). Die älteren Fassungen bleiben für bestehende Spielstände lesbar. |
+
+## Ergänzungen vom 27. Dezember 2026
+
+Die 25 neuen Karten mit ihren Lernseiten, 50 Werkstattpläne, 64 offenen Aufträge mit Musterwegen, 219 Wortpaare und die Texte der Fragehilfe sind für das Projekt verfasst. Zahlen, Szenen, Zählungen und Preise der Anwendungsaufträge sind Übungsdaten. Die [Fachmatrix](lehrplan/ersatz-v2.md) verweist auf die zugehörigen Lehrplanstellen. Die referenzierten Lehrplandokumente werden nicht mit der App ausgeliefert.
+
+Die elf ergänzten Klangbeispiele entstehen mit der vorhandenen Signalsynthese aus eigenen Folgen. Für Hörtexte werden installierte Stimmen zur Laufzeit angefragt. Es werden keine Stimmdateien kopiert oder verteilt. Diagramme und Plättchen bestehen aus SwiftUI-Formen und Systemzeichen. Es wurden keine Foto-, Schulbuch- oder Musikdateien Dritter eingebunden. Die unabhängige Rechteprüfung für die Freigabe bleibt offen.

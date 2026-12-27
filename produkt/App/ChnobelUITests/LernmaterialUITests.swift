@@ -79,4 +79,37 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-spur-oeffnen", app)
         XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 10))
     }
+
+    @MainActor func testOpenApplicationKeepsHelpAndSolutionSeparate() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-transfer-deutsch-1-praxis-v1", app)
+        XCTAssertTrue(element("transfer-frage", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("transfer-tipp", app).exists)
+        XCTAssertFalse(element("transfer-lösung", app).exists)
+        tippe("transfer-tipp-taste", app)
+        XCTAssertTrue(element("transfer-tipp", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("transfer-lösung", app).exists)
+        tippe("transfer-lösung-taste", app)
+        XCTAssertTrue(element("transfer-lösung", app).waitForExistence(timeout: 8))
+        tippe("transfer-lösung-taste", app)
+        XCTAssertTrue(element("transfer-lösung", app).waitForNonExistence(timeout: 8))
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
+        XCTAssertFalse(element("lernreise-feedback", app).exists)
+    }
+
+    @MainActor func testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-beispiel-divide", app)
+        XCTAssertTrue(element("lernsuche-rechnung", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("lernsuche-lösung", app).exists)
+        tippe("lernsuche-neu", app)
+        XCTAssertTrue(element("lernsuche-rechnung", app).waitForNonExistence(timeout: 8))
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
+    }
 }
