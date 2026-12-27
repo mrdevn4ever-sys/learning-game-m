@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Eigene Stationen zu den bisherigen Vorschlägen am 27. Dezember 2026
+
+Aktueller Produktstand [578165f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/578165f9b72dd4423f75cd1bef4a230847b33d72). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [88 zusätzliche Stationen](../docs/lehrplan/zusatzstationen.md) zu den vorher ausschliesslich mit Vorschlägen belegten 85 verschiedenen Codes und drei weiteren Medienaufträgen. Die 1’206 Stationen beider Profile sind im Fachangebot und im Register auffindbar. 187 zusätzliche Formulierungen und 23 Wortpaare in beiden Lernrichtungen.
+- [Beide Stufenlisten](../docs/lehrplan/abdeckung.md) aus dem gebauten Register bytegenau reproduziert. In beiden Profilen 1’281 Stufen mit konkretem Teilbezug, jeweils 1’094 mit Lernstation. 187 je Kanton mit anderen Aufgabenformen. Alle älteren Vorschläge bleiben als solche erkennbar. Kein Nachweis der vollständigen Lehrplantiefe.
+- [Getrennte Lösungskontrolle](werkzeuge/lernreise/zusatzvergleich.py) ohne sichtbaren Lösungsschlüssel. Zehn Fragen oder Antwortpaare nachgeschärft und erneut gelöst. 88 Übereinstimmungen, alle 88 einzeln veränderten Schlüssel erkannt. Der Filter für persönliche Angaben bleibt aktiv.
+- Die Apple-Diagnose eines früheren Produktstands meldete beim Wasserexperiment zwei Zeitüberschreitungen des Swift-Typprüfers. [Ansichten und Vorlesetext getrennt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7260f0c2fb344533ba6da6bb7c8abaec3d448377). Die neue Vorleseprobe prüft die neun Paare von Vermutungen bis zum freien Vergleich.
+- 850 von 850 Swift-Pakettests in 86 Suites unter Linux bestanden. Beide XML-Berichte gegen das Inventar geprüft. 297 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests und 126 Lernwerkzeugtests bestanden. Je 47 synthetische Lesestände und 276 Hefte vor und nach dem Wechsel geprüft. Weitere Proben für Handschrift, Lernziele, Hausaufgaben, Sprachmittlung und Ton bestanden.
+- Die [Apple-Diagnose 52173498376](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52173498376) bindet 850 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 96 Oberflächenfälle an 578165f. [Native Ergebnisse, Fachprüfung und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Gestalten und Stufenabgleich am 27. Dezember 2026
 
-Aktueller Produktstand [95d92df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/95d92dfb377204cf4e7b332c00761c858d64f68a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+Vorheriger Produktstand [95d92df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/95d92dfb377204cf4e7b332c00761c858d64f68a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
 
 - [Werkmappe](../docs/lehrplan/gestalten-entdecken.md) mit 54 Stationen im Bildnerischen und 41 im Textilen und Technischen Gestalten. Zwei konkrete Ideen je Auftrag und freie Alternative, Merkmal zum eigenen Werk, Hilfezeitpunkt, gewählter Grund, Überarbeitung und Rückblick. 84 Stichwörter und 129 zusätzliche Antwortformen. Bei der Schere nur Planung, Beobachtung und vorbereitete Teile.
 - [Paketprüfungen](../produkt/Packages/Tests/TaskEngineTests/GestaltungsstationTests.swift) für 3’000 Kombinationen aus Feldpositionen und Farben, zwei verschiedene passende Bilder, exakte fremde Vorlage und 576 Reihen mit je drei Faltungen. Vergleich bei geänderten Bedingungen gesperrt. Bei unklarer Angabe oder reinem Plan bleibt das Beobachtungsergebnis offen.

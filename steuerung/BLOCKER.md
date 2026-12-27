@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 578165f am 27. Dezember 2026
+
+Die [Apple-Diagnose 52173498376](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52173498376) für [578165f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/578165f9b72dd4423f75cd1bef4a230847b33d72) ist eingereiht. Die Ergebnisse der 136 nativen Tests sind nicht bestätigt. Der [ältere Apple-Lauf 52164506537](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) meldete in der Wasserprobe bei Auswahl und Beobachtung zweimal eine Zeitüberschreitung des Typprüfers. Die Aufteilung in kleinere Ansichten und die getrennte Vorlesefunktion benötigen eine erneute Xcode-Bestätigung. Frühere Befunde bei Leseübung, Rechenaufgaben, Drehung und Schreibprobe bleiben bis zur Gegenprobe am aktuellen Stand offen. Auf dem physischen Gerät fehlen unter anderem Nachweise für grosse Schrift, VoiceOver, Eingabe, Ton, Mehrfensterbetrieb und Wiederaufnahme.
+
+Die [Zuordnungstabellen](../docs/lehrplan/abdeckung.md) enthalten für jeden Code eine konkrete Teilaufgabe. Die Belege ersetzen keine unabhängige Prüfung der fachlichen Tiefe und der selbstständigen Anwendung. Für 187 Stufen pro Kanton stammen sie nur aus anderen Aufgabenformen als Lernstationen. Die Prüfung der Fachinhalte, pädagogischen Eignung, Sicherheit und Datenverarbeitung ist offen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Für die App fehlen ein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und der App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 95d92df am 27. Dezember 2026
 
 Die [Apple-Diagnose 52171432897](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52171432897) für [95d92df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/95d92dfb377204cf4e7b332c00761c858d64f68a) ist eingereiht. Der vollständige Nachweis der 135 nativen Fälle unter Xcode fehlt. Die Diagnose prüft Werkmappe, Bildwirkung nach Bearbeitung und Faltvergleich zusätzlich vor der ungekürzten Prüfung. Frühere Befunde zu Leseübung, Rechenaufgaben, Drehung und Schreibprobe gelten erst nach Bestätigung am aktuellen Stand als erledigt. Auf dem physischen Gerät bleiben unter anderem Bedienung bei grosser Schrift, VoiceOver, Eingabe, Ton, Mehrfensterbetrieb und Wiederaufnahme offen.
