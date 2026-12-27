@@ -1,0 +1,812 @@
+[
+  {
+    "code": "BS.4.A.1.e",
+    "klasse": 5,
+    "titel": "Punkt trotz Aus?",
+    "ziel": "Du erkennst im Plan, wie Noa einen eigenen Regelverstoss meldet und die Gegenseite fair reagiert.",
+    "wissen": "Die Auslinie gehört hier zum Feld. Liegt der Ball ganz draussen, ist er im Aus. Ein Punkt aus diesem Spielzug verfällt. Das andere Team bekommt den Ball. Beide Teams dürfen ein Aus melden.",
+    "auftrag": "Im Bildschirmspiel bekommt Noas Team einen Punkt. Im Standbild sieht Noa, dass der eigene Ball ganz draussen war. Noa meldet das Aus selbst. Die Gegenseite bestätigt es.",
+    "folge": [
+      "Noa erkennt den Abstand zwischen Ball und Auslinie.",
+      "Noa meldet das eigene Aus und gibt den Punkt zurück.",
+      "Die Gegenseite bestätigt das Aus und übernimmt den Ball."
+    ],
+    "tipp": "Was belegt, dass der Ball ganz draussen war?",
+    "schritt": "Erst nach Noas Meldung reagiert die Gegenseite.",
+    "beispiel": "Zwischen Ball und Linie bleibt Platz. Noa meldet das Aus und gibt den Punkt zurück. Das andere Team bestätigt das Aus und übernimmt.",
+    "frage": "Sias Ball berührt die Linie. Im Spiel zählt die Linie zum Feld. Welche Meldung passt?",
+    "antworten": [
+      "Sia meldet ein Aus.",
+      "Sia meldet, dass der Ball noch im Feld ist."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Ball ist noch drin."
+    ],
+    "warum": "Sias Ball berührt die Auslinie. Er liegt also noch nicht ganz ausserhalb des Feldes.",
+    "wechsel": "Wie könnte Noa reagieren, wenn die Gegenseite selbst ein Aus zugibt?",
+    "pruefen": "Noa bedankt sich für die ehrliche Meldung und übernimmt den Ball gemäss Regel.",
+    "grenze": "Einen Fall richtig zu beurteilen beweist noch kein faires Verhalten im Spiel.",
+    "begriff": "Auslinie"
+  },
+  {
+    "code": "BS.4.B.1.1a",
+    "klasse": 1,
+    "titel": "Post für den Igel",
+    "ziel": "Du planst, wie die Maus den Ball fängt und weitergibt.",
+    "wissen": "Beim Fangen nimmt die Figur einen fliegenden Ball an. Sie kann den Ball danach an eine andere Figur weitergeben.",
+    "auftrag": "Im Spiel hat der Hase den Postball. Die Maus steht in der Mitte. Nur sie kann dem wartenden Igel den Ball bringen. Der Ball fliegt über beide Strecken.",
+    "folge": [
+      "Der Hase wirft der Maus den Ball zu.",
+      "Die Maus fängt den Ball.",
+      "Die Maus wirft den Ball zum Igel."
+    ],
+    "tipp": "Wer hat die Post zu Beginn?",
+    "schritt": "Die Maus kann erst werfen, wenn sie den Ball hat.",
+    "beispiel": "Der Hase schickt die Post los. Die Maus fängt sie. So kann sie den Ball dem Igel zuwerfen.",
+    "frage": "Die Eule wirft dem Dachs den Ball zu. Was macht der Dachs, um ihn anzunehmen?",
+    "antworten": [
+      "Er wirft den Ball weg.",
+      "Er fängt den Ball."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Dachs nimmt den Ball mit den Pfoten auf."
+    ],
+    "warum": "Der Ball ist beim Dachs, wenn der Fang gelingt.",
+    "wechsel": "Wie kommt die Post vom Igel über die Maus zurück?",
+    "pruefen": "Der Igel wirft zur Maus. Sie fängt und wirft zum Hasen.",
+    "grenze": "Der Plan zeigt den Ballweg. Ob die Maus den Ball fängt, lässt sich damit nicht prüfen.",
+    "begriff": "Fangen"
+  },
+  {
+    "code": "BS.4.B.1.1b",
+    "klasse": 2,
+    "titel": "Der Ball fährt mit",
+    "ziel": "Du planst, wie eine laufende Figur einen Ball übernimmt und weitergibt.",
+    "wissen": "Ein Pass ist ein Zuspiel. Beim Pass im Lauf bewegt sich die Figur während des Fangens und beim Weiterwerfen weiter.",
+    "auftrag": "Auf dem Bildschirm laufen drei Figuren nebeneinander. Liv hat den Ball. Der Weg führt über Tim zu Zoe. Die Gruppe bleibt in Bewegung.",
+    "folge": [
+      "Liv passt im Lauf zu Tim.",
+      "Tim fängt den Ball beim Weiterlaufen.",
+      "Im Lauf wirft Tim weiter zu Zoe."
+    ],
+    "tipp": "Bei wem beginnt der Ballweg?",
+    "schritt": "Tim übernimmt und spielt ab, ohne stehen zu bleiben.",
+    "beispiel": "Liv eröffnet den Pass. Tim läuft beim Fangen weiter und gibt den Ball noch im Lauf an Zoe ab.",
+    "frage": "Jon soll im Lauf fangen. Welcher Spielzug passt?",
+    "antworten": [
+      "Jon läuft beim Fang weiter.",
+      "Jon wartet im Stand auf den Ball."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Jon fängt den Ball laufend."
+    ],
+    "warum": "Wer beim Fang steht, macht einen Fang im Stand.",
+    "wechsel": "Wie kann Zoe den Ball im Lauf über Tim zurückgeben?",
+    "pruefen": "Zoe spielt laufend zu Tim. Tim fängt und passt im Weiterlaufen zu Liv.",
+    "grenze": "Ob Fangen und Laufen zusammen gelingen, zeigt der Weg auf dem Plan nicht.",
+    "begriff": "Pass"
+  },
+  {
+    "code": "BS.4.B.1.1c",
+    "klasse": 3,
+    "titel": "Dreieck ohne Pause",
+    "ziel": "Du planst, wie drei Figuren den Ball im Spiel halten.",
+    "wissen": "Ein Rückpass geht an die Figur, von der der Ball kam. Ist er verboten, bleibt in einer Dreiergruppe nach dem Fang nur die dritte Figur als Ziel.",
+    "auftrag": "Im Spiel startet Ada mit einem Pass zu Bea. Cem ist der Dritte. Jeder Fang führt direkt zum nächsten Pass. Rückpässe sind gesperrt. Der Ball soll wieder bei Ada ankommen.",
+    "folge": [
+      "Ada spielt zu Bea. Bea fängt.",
+      "Bea passt zu Cem. Cem nimmt den Ball an.",
+      "Cem wirft zu Ada. Ada fängt."
+    ],
+    "tipp": "Wer hat noch keinen Ball erhalten, wenn Bea fängt?",
+    "schritt": "Bea darf Ada noch nicht wieder anspielen.",
+    "beispiel": "Bea fängt von Ada und braucht deshalb Cem als Ziel. Cem darf nicht zu Bea zurück. Sein Pass schliesst das Dreieck bei Ada.",
+    "frage": "Im Trio mit Kim, Ali und Jan kommt der Ball von Jan zu Kim. Rückpässe sind verboten. Wer folgt?",
+    "antworten": [
+      "Jan erhält den Pass.",
+      "Ali erhält den Pass."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Kim passt zu Ali."
+    ],
+    "warum": "Jan hat gerade abgespielt. Nur Ali ist als nächste Figur erlaubt.",
+    "wechsel": "Wie verläuft die Runde, wenn Ada zuerst Cem anspielt?",
+    "pruefen": "Cem fängt und passt zu Bea. Bea fängt und passt zu Ada.",
+    "grenze": "Eine lückenlose Passfolge auf dem Plan garantiert keinen gelungenen Fang.",
+    "begriff": "Rückpass"
+  },
+  {
+    "code": "BS.4.B.1.1d",
+    "klasse": 4,
+    "titel": "Ein Pass hinter die Linie",
+    "ziel": "Du planst eine Ballannahme und ein Zuspiel im kleinen Teamspiel.",
+    "wissen": "Im Linienball dieses Plans zählt ein Fang hinter der Ziellinie. Wer den Ball hält, bleibt am Ort. Ein freier Mitspieler kann hinter der Linie auf den Pass warten.",
+    "auftrag": "Im Modell spielt Rot gegen Blau. Die rote Lia empfängt vor der Linie. Erst ihr Fang ist für den roten Ben das Zeichen, hinter die Linie zu laufen. Dort soll er den Punkt holen.",
+    "folge": [
+      "Lia fängt den roten Pass und bleibt stehen.",
+      "Ben läuft frei hinter die Ziellinie.",
+      "Lia spielt zu Ben. Er fängt im Ziel."
+    ],
+    "tipp": "Welches Zeichen braucht Ben?",
+    "schritt": "Der Punkt zählt erst bei einem Fang jenseits der Linie.",
+    "beispiel": "Lias Fang löst Bens Lauf aus. Nach dem Platzwechsel steht Ben im Ziel. Lias Zuspiel ermöglicht dort den Punkt.",
+    "frage": "Tom aus Team Blau fängt knapp vor der Ziellinie. Nur Fänge dahinter zählen. Wie steht es um diesen Fang?",
+    "antworten": [
+      "Der Fang bringt noch keinen Punkt.",
+      "Der Fang zählt als Punkt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Blau hat damit noch keinen Punkt erzielt."
+    ],
+    "warum": "Die Regel verlangt einen Fang hinter der Linie.",
+    "wechsel": "Wie könnte Tom ohne eigenen Schritt einen Punkt vorbereiten?",
+    "pruefen": "Er bleibt stehen und passt zu einer freien blauen Figur hinter der Linie.",
+    "grenze": "Die Karten zeigen die Passidee. Sie prüfen keine Wurfgenauigkeit unter Zeitdruck.",
+    "begriff": "Ziellinie"
+  },
+  {
+    "code": "BS.4.B.1.1e",
+    "klasse": 6,
+    "titel": "Minifussball mit zwei Kontakten",
+    "ziel": "Du planst die Annahme und den nächsten Pass nach einer vereinfachten Spielregel.",
+    "wissen": "Ein Ballkontakt ist eine Berührung des Balls. In diesem Minifussball gibt es pro Ballbesitz einer Figur genau zwei Kontakte. Die Annahme zählt mit. Der zweite Kontakt muss ein Pass sein.",
+    "auftrag": "Auf dem kleinen Feld spielt Gelb zu dritt gegen Violett. Gelb hat den Ball bei Malin. Sie passt zu Ali. Erst bei Alis Annahme öffnet sich rechts der freie Weg zur gelben Kim. Links bleibt der Weg gesperrt.",
+    "folge": [
+      "Malin spielt den Ball zu Ali.",
+      "Ali nimmt den Ball mit dem Fuss rechts von sich an.",
+      "Mit dem nächsten Kontakt passt Ali rechts zu Kim."
+    ],
+    "tipp": "Welcher Pass bringt Ali ins Spiel?",
+    "schritt": "Die Annahme verbraucht bereits einen Kontakt. Rechts ist danach der Weg frei.",
+    "beispiel": "Malins Zuspiel erreicht Ali. Er legt den Ball bei der Annahme nach rechts. Über den freien Weg folgt direkt der zweite Kontakt zu Kim.",
+    "frage": "Zoe hat einen Pass mit dem Fuss gestoppt. Es gelten zwei Kontakte und dann muss der Ball weg sein. Was passt?",
+    "antworten": [
+      "Zoe passt beim nächsten Kontakt.",
+      "Zoe tippt den Ball vor und passt beim dritten Kontakt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Zoe spielt sofort weiter."
+    ],
+    "warum": "Das Stoppen war bereits der erste Kontakt.",
+    "wechsel": "Wie ändert Ali seinen Plan bei einem freien Weg links zu Malin und einer gesperrten rechten Seite?",
+    "pruefen": "Ali nimmt nach links an und passt mit dem zweiten Kontakt wieder zu Malin.",
+    "grenze": "Eine geplante Ballannahme belegt keine Ballkontrolle mit dem Fuss.",
+    "begriff": "Ballkontakt"
+  },
+  {
+    "code": "BS.4.B.1.2b",
+    "klasse": 3,
+    "titel": "Zwei Bälle auf Reisen",
+    "ziel": "Du legst fest, wie zwei laufende Figuren ihre Bälle nebeneinander führen.",
+    "wissen": "Beim Ballführen bewegt jede Figur ihren eigenen Ball in kleinen Abschnitten mit. Auf getrennten Bahnen bleibt zwischen beiden Platz.",
+    "auftrag": "Auf dem Plan starten Ena links und Reto rechts mit je einem Ball. Nur in der Mitte wird Enas Bahn schmal. Dort soll sie den Ball enger führen. Erst hinter der Engstelle erreichen beide ihre Tore.",
+    "folge": [
+      "Beide laufen mit ihrem Ball auf der eigenen Bahn los.",
+      "In der Enge hält Ena den Ball besonders nah am Fuss.",
+      "Beide führen ihre Bälle durch die getrennten Tore."
+    ],
+    "tipp": "Wo beginnt die schmale Stelle?",
+    "schritt": "Ena verändert die Ballführung auf dem Weg vom Start zu den Toren.",
+    "beispiel": "Die Figuren starten getrennt. Eng am Fuss bleibt Enas Ball in der schmalen Spur. Danach erreicht jede Figur ihr eigenes Tor.",
+    "frage": "Lio und Fin haben eigene Bahnen. Fins Ball rollt weit zu Lio hinüber. Was passt besser zur Regel?",
+    "antworten": [
+      "Fin schickt den Ball weiter zu Lio.",
+      "Fin führt den Ball näher bei sich."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Fin hält den Ball in seiner eigenen Spur."
+    ],
+    "warum": "Nur in der eigenen Spur bleibt Fins Ball aus Lios Laufweg.",
+    "wechsel": "Was verändert sich, wenn nur Retos Bahn schmal wird?",
+    "pruefen": "Reto führt seinen Ball bei der Engstelle näher am Fuss. Ena bleibt links.",
+    "grenze": "Ob genügend Platz zum Führen bleibt, hängt auch von den wirklichen Laufwegen ab.",
+    "begriff": "Ballführen"
+  },
+  {
+    "code": "BS.4.B.1.2c",
+    "klasse": 4,
+    "titel": "Der Schlüssel im Labyrinth",
+    "ziel": "Du planst eine Ballführung durch ein Feld mit wechselnden Wegen.",
+    "wissen": "Beim Dribbeln in diesem Spiel bewegt die Figur den Ball mit kurzen Fusskontakten. So kann sie seine Richtung an einer Abzweigung ändern.",
+    "auftrag": "Im Plan öffnet Yaras Ball ein Tor, wenn er über den Stern rollt. Dahinter führt nur die linke Spur zum Schatz. Der Ball muss bei Yara bleiben.",
+    "folge": [
+      "Yara dribbelt mit dem Ball über den Stern.",
+      "Sie führt ihn durch das nun offene Tor.",
+      "Hinter dem Tor lenkt sie ihn links zum Schatz."
+    ],
+    "tipp": "Was öffnet das Tor?",
+    "schritt": "Der Weg teilt sich erst hinter dem Tor.",
+    "beispiel": "Der Stern reagiert auf den Ball. Yara dribbelt durch das geöffnete Tor und wechselt an der Abzweigung nach links.",
+    "frage": "Im neuen Feld öffnet nur ein Ball auf dem Mond die Brücke. Was muss die Figur tun?",
+    "antworten": [
+      "Sie führt den Ball über den Mond.",
+      "Sie läuft ohne Ball über den Mond."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Figur dribbelt über das Mondfeld."
+    ],
+    "warum": "Die Brücke öffnet sich nur für den Ball. Ein Fuss ohne Ball löst nichts aus.",
+    "wechsel": "Wie ändert sich der Spielzug, wenn der Schatz rechts vom Tor liegt?",
+    "pruefen": "Yara bleibt mit dem Ball auf dem Sternweg. Nach dem Tor dribbelt sie rechts weiter.",
+    "grenze": "Der Plan zeigt die Richtung. Er misst nicht, wie eng der Ball am Fuss bleibt.",
+    "begriff": "Dribbeln"
+  },
+  {
+    "code": "BS.4.B.1.3a",
+    "klasse": 1,
+    "titel": "Der Tunnel im Garten",
+    "ziel": "Du planst, wie eine Figur im Stand ein Ziel trifft.",
+    "wissen": "Im Stand bleiben die Füsse am Platz. Im Spiel trifft ein Ball das Ziel, wenn er durch den Tunnel rollt.",
+    "auftrag": "Im Spiel steht Bär Bo am roten Fleck. Der Ball liegt in seinen Pfoten. Vor dem Rollen schaut Bo zur Mitte des Tunnels. Seine Füsse bleiben am Fleck.",
+    "folge": [
+      "Bo schaut zur Tunnelmitte.",
+      "Er rollt den Ball vom Fleck aus gerade los.",
+      "Der Ball rollt durch den Tunnel."
+    ],
+    "tipp": "Wohin schaut Bo vor dem Rollen?",
+    "schritt": "Der Ball muss die Pfoten verlassen, bevor er im Tunnel ist.",
+    "beispiel": "Bo schaut zur Mitte. Er rollt den Ball im Stand dorthin. Der Ball passt durch die Öffnung.",
+    "frage": "Igel Ina soll den Ball im Stand vom blauen Fleck aus rollen. Wo bleiben ihre Füsse?",
+    "antworten": [
+      "Sie laufen bis zum Tunnel.",
+      "Sie bleiben am blauen Fleck."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ina bleibt am Startfleck stehen."
+    ],
+    "warum": "Im Stand bewegt sich Ina nicht zum Ziel hin.",
+    "wechsel": "Wohin schaut Bo, wenn der Tunnel weiter links steht?",
+    "pruefen": "Bo schaut nach links zur neuen Tunnelmitte.",
+    "grenze": "Eine geplante Richtung allein macht noch keinen Treffer.",
+    "begriff": "Stand"
+  },
+  {
+    "code": "BS.4.B.1.3b",
+    "klasse": 3,
+    "titel": "Der Korb am Weg",
+    "ziel": "Du wählst im Spielplan den passenden Moment für einen Wurf aus dem Lauf.",
+    "wissen": "Beim Wurf aus dem Lauf bewegt sich die Figur beim Abwurf noch vorwärts. Eine Wurfzone markiert, wo der Ball die Hand verlassen darf.",
+    "auftrag": "Im Modell läuft Em mit dem Ball auf ein gelbes Feld zu. Nur ein Wurf im Laufen auf diesem Feld zählt. Der Ball soll in den leeren Korb fliegen.",
+    "folge": [
+      "Em läuft mit dem Ball ins gelbe Feld.",
+      "Noch im Feld wirft Em im Laufen zum Korb.",
+      "Der Ball landet im Korb."
+    ],
+    "tipp": "Wo muss Em beim Loslassen sein?",
+    "schritt": "Der Ball verlässt die Hand zwischen dem Eintritt ins Feld und dem Treffer.",
+    "beispiel": "Em erreicht laufend die Zone. Von dort wirft Em ohne anzuhalten. Damit erfüllt der Korbtreffer beide Bedingungen.",
+    "frage": "Toni hält im blauen Wurffeld an und wirft erst dann. Zählt das als Wurf aus dem Lauf?",
+    "antworten": [
+      "Es ist ein Wurf aus dem Stand.",
+      "Es ist ein Wurf aus dem Lauf."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, Toni steht beim Abwurf still."
+    ],
+    "warum": "Entscheidend ist die Bewegung beim Loslassen. Das Anlaufen allein genügt nicht.",
+    "wechsel": "Wie könnte Toni die Aufgabe im blauen Feld lösen?",
+    "pruefen": "Toni läuft hinein und wirft vor dem Verlassen des Feldes im Weiterlaufen zum Ziel.",
+    "grenze": "Der richtige Zeitpunkt auf der Karte sagt nichts über die Trefferquote.",
+    "begriff": "Wurfzone"
+  },
+  {
+    "code": "BS.4.B.1.3c",
+    "klasse": 4,
+    "titel": "Welches Tor zählt?",
+    "ziel": "Du wählst für die Figur am Ball das gültige Ziel im Spielplan.",
+    "wissen": "In diesem Farbenspiel zählt nur ein Treffer im beleuchteten Tor. Ein Lichtwechsel kann das Ziel noch vor dem Schuss verändern.",
+    "auftrag": "Im Plan erhält Milu den Ball für Grün. Bei der Annahme wechselt das Licht von links nach rechts und bleibt dort. Beide Tore sind frei. Milu will einen gültigen Treffer.",
+    "folge": [
+      "Milu nimmt den Ball an. Das rechte Tor leuchtet auf.",
+      "Milu spielt den Ball ins rechte Tor.",
+      "Grün erhält den Punkt für das leuchtende Ziel."
+    ],
+    "tipp": "Wann steht das gültige Tor fest?",
+    "schritt": "Für den Punkt zählt das Licht beim Treffer.",
+    "beispiel": "Die Annahme schaltet das rechte Licht ein. Milu trifft rechts. Weil das Licht dort bleibt, zählt der Treffer.",
+    "frage": "Im nächsten Spiel leuchtet nur das linke Tor. Ein Ball rollt rechts hinein. Was wird gezählt?",
+    "antworten": [
+      "Das Team erhält keinen Punkt.",
+      "Das Team erhält einen Punkt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Treffer zählt nicht."
+    ],
+    "warum": "Rechts war beim Treffer kein Licht zu sehen.",
+    "wechsel": "Wie könnte Milu auf ein neues Licht in der Mitte reagieren, bevor der Ball weg ist?",
+    "pruefen": "Milu wählt das beleuchtete mittlere Tor, sofern der Weg frei ist.",
+    "grenze": "Das Erkennen des Ziels zeigt noch keine Schussgenauigkeit im Spiel.",
+    "begriff": "Treffer"
+  },
+  {
+    "code": "BS.4.B.1.4a",
+    "klasse": 2,
+    "titel": "Die Lücke am Flügel",
+    "ziel": "Du passt den Plan an die Wege beider Teams an.",
+    "wissen": "Eine Lücke ist ein freier Platz. Läuft eine andere Figur weg, kann dort ein Weg für einen Pass entstehen.",
+    "auftrag": "Im Spiel steht ein blauer Fuchs vor dem rechten Tor. Erst wenn er nach links läuft, darf der rote Hase in die rechte Lücke. Das rote Reh spielt ihm dort den Ball zu.",
+    "folge": [
+      "Der blaue Fuchs läuft nach links.",
+      "Der rote Hase läuft in die freie Lücke rechts.",
+      "Das rote Reh passt zum Hasen."
+    ],
+    "tipp": "Wer besetzt zuerst die rechte Seite?",
+    "schritt": "Das Reh wartet, bis der Hase rechts angekommen ist.",
+    "beispiel": "Der Fuchs gibt rechts Platz frei. Der Hase nutzt ihn. Jetzt hat das Reh rechts ein Ziel für den Pass.",
+    "frage": "Es gibt zwei Plätze und nur eine Figur. Sie wechselt vom linken auf den rechten Platz. Welcher Platz ist jetzt frei?",
+    "antworten": [
+      "Der rechte Platz ist frei.",
+      "Der linke Platz ist frei."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Links ist jetzt Platz."
+    ],
+    "warum": "Die einzige Figur steht jetzt rechts. Links steht niemand mehr.",
+    "wechsel": "Wie könnte das Reh reagieren, wenn der Hase links frei steht?",
+    "pruefen": "Das Reh könnte den Ball über den freien Weg nach links spielen.",
+    "grenze": "Das Ordnen von Wegen prüft keine schnelle Reaktion auf andere Figuren.",
+    "begriff": "Lücke"
+  },
+  {
+    "code": "BS.4.B.1.5b",
+    "klasse": 1,
+    "titel": "Der grüne Wimpel",
+    "ziel": "Du wählst für die Spielfigur den Start nach der Regel.",
+    "wissen": "Ein Startzeichen zeigt, wann das Spiel beginnt. Hier gilt nur der grüne Wimpel. Ein Stopp beendet das Spiel sofort.",
+    "auftrag": "Im Spiel wartet Ente Eni mit dem Ball. Erst sieht sie einen gelben Wimpel. Dann erscheint Grün. Erst jetzt darf der Ball rollen.",
+    "folge": [
+      "Eni wartet bei Gelb.",
+      "Der grüne Wimpel erscheint.",
+      "Eni rollt den Ball los."
+    ],
+    "tipp": "Welche Farbe erlaubt den Start?",
+    "schritt": "Bei Gelb bleibt der Ball noch liegen.",
+    "beispiel": "Eni wartet auf Grün. Der Wimpel gibt das Zeichen. Jetzt darf sie rollen.",
+    "frage": "Im Waldspiel gilt nur die Glocke als Startzeichen. Es klingt eine Flöte. Was macht der Fuchs?",
+    "antworten": [
+      "Er läuft schon los.",
+      "Er wartet noch."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er bleibt stehen."
+    ],
+    "warum": "Die Flöte ist hier kein Startzeichen.",
+    "wechsel": "Wie sieht der Start aus, wenn im Spiel nur die blaue Fahne gilt?",
+    "pruefen": "Eni wartet auf die blaue Fahne und rollt erst dann den Ball.",
+    "grenze": "Die Karten zeigen die Regel. Sie prüfen keine Reaktion auf ein echtes Zeichen.",
+    "begriff": "Startzeichen"
+  },
+  {
+    "code": "BS.4.B.1.5c",
+    "klasse": 3,
+    "titel": "Alle am Ball",
+    "ziel": "Du wendest im Plan eine Gruppenregel auf drei Spielrollen an.",
+    "wissen": "Eine Gruppenregel gilt für alle Beteiligten. Hier darf erst ein Torversuch folgen, wenn jede Figur den Ball hatte. Nur die Figur, die zuletzt zum ersten Mal den Ball bekommt, darf schiessen.",
+    "auftrag": "Eda, Jon und Tia bilden ein Dreierteam. Eda beginnt die Runde mit einem Pass zu Jon. Das Team will so schnell wie erlaubt aufs Tor schiessen.",
+    "folge": [
+      "Eda passt zu Jon.",
+      "Jon gibt den Ball an Tia weiter.",
+      "Tia versucht, das Tor zu treffen."
+    ],
+    "tipp": "Wessen Ballkontakt fehlt nach Edas Pass noch?",
+    "schritt": "Jon passt zu der Person, die in dieser Runde noch nicht am Ball war.",
+    "beispiel": "Eda passt zu Jon. Nur Tia fehlt noch. Nach Jons Pass zu Tia waren alle am Ball. Jetzt darf Tia schiessen.",
+    "frage": "Nils und Ava waren schon am Ball. Nur Lia fehlt. Vor dem Schuss müssen alle am Ball gewesen sein. Was gilt?",
+    "antworten": [
+      "Lia muss den Ball noch bekommen.",
+      "Ava darf jetzt schon schiessen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Team braucht noch einen Pass zu Lia."
+    ],
+    "warum": "Erst wenn Lia den Ball bekommt, waren alle drei am Ball.",
+    "wechsel": "Wie könnte eine Runde mit Tia am Start und Jon als letztem Spieler aussehen?",
+    "pruefen": "Tia passt zu Eda. Eda passt zu Jon. Nun darf Jon schiessen.",
+    "grenze": "Der Plan zeigt die Beteiligung. Er belegt keine gelungenen Pässe in der Gruppe.",
+    "begriff": "Gruppenregel"
+  },
+  {
+    "code": "BS.4.B.1.5d",
+    "klasse": 4,
+    "titel": "Zwei Teams entscheiden",
+    "ziel": "Du planst, wie zwei Teams ohne Schiedsrichterin fair entscheiden.",
+    "wissen": "Bei einer strittigen Szene können beide Teams ihre Sicht schildern. Eine gemeinsame Regel hilft bei der Entscheidung. Bei Stopp ruht das Spiel sofort.",
+    "auftrag": "Im Plan streiten Rot und Blau über einen Ball auf der Linie. Das Spiel ruht. Beide wollen vor der Entscheidung ihre Sicht nennen. Die Regel zählt die Linie zum Feld. Erst nach Einigung geht es weiter.",
+    "folge": [
+      "Beide Teams schildern in Ruhe, wo der Ball lag.",
+      "Sie prüfen die Regel und einigen sich auf «im Feld».",
+      "Die Teams setzen das Spiel gemeinsam fort."
+    ],
+    "tipp": "Was möchten beide Seiten vor dem Entscheid sagen?",
+    "schritt": "Die vereinbarte Linie entscheidet, sobald der Ort des Balls feststeht.",
+    "beispiel": "Beide Seiten nennen den Ort. Sie wenden die Linienregel an und einigen sich. Erst dann läuft das Spiel weiter.",
+    "frage": "Zwei Teams haben bei unklarem Aus eine Wiederholung vereinbart. Niemand hat gesehen, wo der Ball war. Was ist fair?",
+    "antworten": [
+      "Das Team am Ball erhält automatisch den Punkt.",
+      "Die Teams wiederholen den Spielzug."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Beide Seiten beginnen den Spielzug nochmals."
+    ],
+    "warum": "Die vorherige Abmachung gilt für beide Teams gleich.",
+    "wechsel": "Wie kann Rot eine andere Sicht von Blau respektvoll erfragen?",
+    "pruefen": "Rot könnte fragen «Wo habt ihr den Ball gesehen?» und die Antwort abwarten.",
+    "grenze": "Eine passende Antwort im Spiel zeigt noch nicht, wie jemand bei Streit zuhört.",
+    "begriff": "Regel"
+  },
+  {
+    "code": "BS.4.B.1.6a",
+    "klasse": 1,
+    "titel": "Frosch Fio gewinnt",
+    "ziel": "Du hilfst einer Spielfigur, ihr eigenes Gefühl zu erkennen.",
+    "wissen": "Ein Gefühl merkt die Figur bei sich selbst. Ein Sieg kann Freude auslösen. Wie eine Figur sich wirklich fühlt, sagt sie selbst.",
+    "auftrag": "Fio liest im Spiel, dass sein Team gewonnen hat. Erst jetzt merkt er, wie gern er jubeln würde. Für dieses Gefühl sucht er ein Wort.",
+    "folge": [
+      "Fio entdeckt den Sieg auf der Tafel.",
+      "Er merkt, dass er jubeln möchte.",
+      "Fio sagt «Ich freue mich.»"
+    ],
+    "tipp": "Was erfährt Fio auf der Tafel?",
+    "schritt": "Das Wort passt zu Fios Wunsch zu jubeln.",
+    "beispiel": "Die Tafel zeigt den Sieg. Fio spürt Lust zu jubeln. Er nennt dieses Gefühl Freude.",
+    "frage": "Maus Mina sagt «Ich bin traurig über die Niederlage.» Was fühlt sie?",
+    "antworten": [
+      "Sie fühlt Traurigkeit.",
+      "Sie fühlt Freude."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Mina ist traurig."
+    ],
+    "warum": "Mina sagt selbst, wie ihr zumute ist.",
+    "wechsel": "Was könnte Fio sagen, wenn er vor einem Spiel aufgeregt ist?",
+    "pruefen": "Fio könnte sagen «Ich bin ganz aufgeregt.»",
+    "grenze": "Ein Spielstand allein verrät kein persönliches Gefühl.",
+    "begriff": "Gefühl"
+  },
+  {
+    "code": "BS.4.B.1.6b",
+    "klasse": 2,
+    "titel": "Zwei Stimmen nach dem Spiel",
+    "ziel": "Du ordnest im Plan eigene und fremde Gefühle den Figuren zu.",
+    "wissen": "Ein Ich-Satz beschreibt das eigene Gefühl. Beim Zuhören erfährt die Figur, wie es dem Gegenüber geht. Beide dürfen verschieden fühlen.",
+    "auftrag": "Im Spiel möchte Eli zuerst die eigene Freude über den Sieg nennen. Danach fragt Eli die andere Figur, wie es ihr geht. Luan will auf die Frage antworten.",
+    "folge": [
+      "Eli sagt «Ich freue mich über den Sieg.»",
+      "Eli fragt Luan «Wie geht es dir?»",
+      "Luan sagt «Ich bin enttäuscht.»"
+    ],
+    "tipp": "Wer spricht zuerst über sich selbst?",
+    "schritt": "Luan antwortet erst auf Elis Frage.",
+    "beispiel": "Eli benennt die Freude. Dann fragt Eli nach. Durch Luans Antwort erfährt Eli von der Enttäuschung.",
+    "frage": "Mia sagt «Ich bin erleichtert.» Ben sagt «Ich bin traurig.» Wer ist erleichtert?",
+    "antworten": [
+      "Mia ist erleichtert.",
+      "Ben ist erleichtert."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Mia fühlt sich erleichtert."
+    ],
+    "warum": "Mit «ich» spricht Mia über ihr eigenes Gefühl.",
+    "wechsel": "Wie könnte Eli zeigen, dass Luans Antwort angekommen ist?",
+    "pruefen": "Eli könnte sagen «Ich höre, dass du enttäuscht bist.»",
+    "grenze": "Die Karten geben die Worte vor. Sie zeigen nicht, wie gut jemand im Gespräch zuhört.",
+    "begriff": "Ich-Satz"
+  },
+  {
+    "code": "BS.4.B.1.6c",
+    "klasse": 3,
+    "titel": "Warum war Jo enttäuscht?",
+    "ziel": "Du ordnest im Plan die Antworten einer Figur auf die Fragen ihres Trainers.",
+    "wissen": "Beim Nachdenken hilft es, ein Ereignis vom Gefühl zu trennen. Die Frage nach dem Grund verbindet beides. Ein Wunsch kann zeigen, was der Figur wichtig war.",
+    "auftrag": "Im Modell fragt Trainer Leo nach der Teambildung. Er möchte erst das Ereignis hören, dann Jos Gefühl und zuletzt den Grund dafür. Jo wollte gern mit Uma spielen.",
+    "folge": [
+      "Jo erzählt «Uma und ich kamen in verschiedene Teams.»",
+      "Jo sagt «Das hat mich enttäuscht.»",
+      "Jo erklärt «Ich hatte mich auf unser Zusammenspiel gefreut.»"
+    ],
+    "tipp": "Welche Aussage könnte man auch auf der Teamliste prüfen?",
+    "schritt": "Die Liste zeigt die Einteilung. Nur Jo kann den eigenen Wunsch erklären.",
+    "beispiel": "Die Trennung ist das Ereignis. Jo nennt Enttäuschung als Gefühl. Der Wunsch nach gemeinsamem Spiel erklärt diese Enttäuschung.",
+    "frage": "Ina sagt «Ich bekam einen Pass und war erleichtert.» Welcher Teil nennt das Gefühl?",
+    "antworten": [
+      "Ina war erleichtert.",
+      "Ina bekam einen Pass."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ina spürte Erleichterung."
+    ],
+    "warum": "Der Pass ist das Ereignis. Erleichterung beschreibt, wie Ina es erlebt hat.",
+    "wechsel": "Was könnte der Trainer fragen, um den Grund für Inas Gefühl zu erfahren?",
+    "pruefen": "Er könnte fragen «Was hat dich an diesem Pass erleichtert?»",
+    "grenze": "Aus derselben Teameinteilung können bei verschiedenen Menschen andere Gefühle entstehen.",
+    "begriff": "Ereignis"
+  },
+  {
+    "code": "BS.4.B.1.6d",
+    "klasse": 5,
+    "titel": "Der Pfiff vor dem Tor",
+    "ziel": "Du planst, wie eine Figur trotz Ärger auf einen Spielentscheid reagiert.",
+    "wissen": "Ärger darf da sein. Eine Pause hilft der Figur, eine Reaktion zu wählen. Auch bei Enttäuschung kann sie einen gültigen Entscheid akzeptieren.",
+    "auftrag": "Im Spiel stoppt ein Pfiff die Partie. Der Treffer zählt nicht. Rio hält sofort an und merkt Ärger. Rio will vor der Antwort kurz zur Ruhe kommen. Erst nach der Antwort gibt die Spielleitung den Neustart frei.",
+    "folge": [
+      "Rio nimmt sich im unterbrochenen Spiel einen ruhigen Moment.",
+      "Rio sagt «Ich bin enttäuscht und akzeptiere den Entscheid.»",
+      "Nach der Freigabe spielt Rio weiter."
+    ],
+    "tipp": "Was braucht Rio vor der Antwort?",
+    "schritt": "Solange die Spielleitung noch wartet, bleibt das Spiel unterbrochen.",
+    "beispiel": "Rio nutzt die Pause. Dann benennt Rio die Enttäuschung und akzeptiert den Entscheid. Erst die Freigabe erlaubt den Neustart.",
+    "frage": "Die Spielleitung entscheidet, dass Mikas Tor nicht zählt. Mika ärgert sich. Welche Antwort akzeptiert den Entscheid?",
+    "antworten": [
+      "«Ich ärgere mich. Der Entscheid gilt trotzdem.»",
+      "«Ich ärgere mich. Darum zählt mein Tor trotzdem.»"
+    ],
+    "richtig": 0,
+    "varianten": [
+      "«Ich bin enttäuscht und nehme den Entscheid an.»"
+    ],
+    "warum": "Mika darf den Ärger zeigen und zugleich anerkennen, dass das Tor nicht zählt.",
+    "wechsel": "Wie könnte Rio bei einer unklaren Begründung ruhig nachfragen?",
+    "pruefen": "Rio könnte in der Pause fragen «Welche Regel war hier wichtig?» und die Antwort abwarten.",
+    "grenze": "Eine bedachte Wortwahl im Plan zeigt keine tatsächlich gelungene Selbstkontrolle.",
+    "begriff": "Pause"
+  },
+  {
+    "code": "BS.4.C.1.1a",
+    "klasse": 2,
+    "titel": "Die wackelnde Spielfigur",
+    "ziel": "Du planst, wie ein Lichtpunkt die Balance eines Spielsteins verändert.",
+    "wissen": "Balance bedeutet Gleichgewicht. Liegt der Lichtpunkt in der Mitte, steht der Stein ruhig. Daneben wackelt er, bis der Punkt von selbst zurückspringt. Bei Stopp endet das Spiel sofort.",
+    "auftrag": "Die Lehrerin betreut das Bildschirmspiel. Der blaue Stein steht ruhig. Rot darf den Lichtpunkt von Blau einmal verschieben. Wackelt der blaue Stein kurz, bekommt Rot einen Stern.",
+    "folge": [
+      "Rot verschiebt den Lichtpunkt von Blau aus der Mitte.",
+      "Der blaue Stein wackelt kurz. Das Licht springt zurück.",
+      "Rot erhält für das Wackeln einen Stern."
+    ],
+    "tipp": "Wo liegt das Licht, wenn der Stein ruhig steht?",
+    "schritt": "Erst das Wackeln löst den Stern aus.",
+    "beispiel": "Rot verschiebt das Licht aus der Mitte. Der blaue Stein wackelt kurz, bis der Punkt zurückspringt. Rot bekommt einen Stern.",
+    "frage": "Der Lichtpunkt bleibt genau in der Mitte des Spielsteins. Was passiert?",
+    "antworten": [
+      "Der Stein bleibt ruhig.",
+      "Der Stein wackelt los."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er bleibt im Gleichgewicht."
+    ],
+    "warum": "Der Stein wackelt nur, wenn der Lichtpunkt neben der Mitte liegt.",
+    "wechsel": "Wo könnte der Lichtpunkt liegen, wenn der Spielstein wackelt?",
+    "pruefen": "Er könnte etwas links von der Mitte liegen.",
+    "grenze": "Der Lichtpunkt wirkt nur im Spiel. Die Balance eines Menschen lässt sich so nicht prüfen.",
+    "begriff": "Balance"
+  },
+  {
+    "code": "BS.4.C.1.1b",
+    "klasse": 4,
+    "titel": "Der freie Stern im Duell",
+    "ziel": "Du erkennst im Plan, wie eine Figur auf die Bewegung ihres Gegenübers reagiert.",
+    "wissen": "Beim Duell um zwei Sterne beobachtet jede Figur die andere. Ein besetzter Stern ist gesperrt. Beide Figuren bleiben auf getrennten Wegen. Stopp gilt jederzeit und sofort.",
+    "auftrag": "Die Lehrerin begleitet das Bildschirmspiel. Blau darf zuerst einen Stern wählen. Blau bewegt sich zum linken Stern. Rot darf erst nach der Wahl auf dem eigenen Weg zum freien Stern ziehen. Dort leuchtet sein Zeichen.",
+    "folge": [
+      "Blau bewegt sich nach links und besetzt den linken Stern.",
+      "Rot reagiert und wählt rechts den freien Stern.",
+      "Am rechten Stern erscheint das rote Zeichen."
+    ],
+    "tipp": "Wer darf zuerst die Seite wählen?",
+    "schritt": "Blau sperrt mit der Bewegung genau einen Stern.",
+    "beispiel": "Blau belegt links. Rot weicht auf dem eigenen Weg nach rechts aus. Am freien Ziel erscheint das Zeichen.",
+    "frage": "Von zwei Sternen ist nur der rechte durch Gelb besetzt. Welcher Weg bleibt für Grün frei?",
+    "antworten": [
+      "Grün nimmt den linken Weg.",
+      "Grün nimmt den rechten Weg."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Grün zieht nach links."
+    ],
+    "warum": "Mit der Wahl von Gelb ist rechts besetzt. Links ist noch frei.",
+    "wechsel": "Wie reagiert Rot, wenn Blau noch keine Seite gewählt hat?",
+    "pruefen": "Rot wartet auf die Wahl und bleibt auf dem eigenen Weg.",
+    "grenze": "Die Entscheidung auf dem Plan zeigt keine körperliche Reaktion im Zweikampf.",
+    "begriff": "Duell"
+  },
+  {
+    "code": "BS.4.C.1.1c",
+    "klasse": 6,
+    "titel": "Die Spur im Lehrfilm",
+    "ziel": "Du erkennst im Plan die Richtung und die runde Form einer Abrollbewegung.",
+    "wissen": "Beim Abrollen im Lehrfilm wandert der Bodenkontakt in einer fliessenden Bewegung weiter. Ein Pfeil zeigt die Richtung. Die runde Spur allein verrät die Richtung noch nicht. Stopp gilt jederzeit und sofort.",
+    "auftrag": "Eine Fachlehrerin betreut die Auswertung am Bildschirm. Sie sucht eine Aufnahme mit rundem Abrollen nach hinten. Nuri soll zuerst über den Pfeil alle anderen Richtungen ausschliessen. Erst die Form erlaubt die endgültige Auswahl.",
+    "folge": [
+      "Nuri behält nur Aufnahmen mit Pfeil nach hinten.",
+      "Darin sucht Nuri die fliessende, runde Abrollbewegung.",
+      "Nuri markiert den Film, der beide Merkmale zeigt."
+    ],
+    "tipp": "Was kann der Pfeil allein klären?",
+    "schritt": "Ein Rückwärtspfeil genügt noch nicht. Die Form fehlt bei dieser Prüfung.",
+    "beispiel": "Der Pfeil grenzt die Richtung ein. Die runde Spur zeigt die gesuchte Bewegung. Nur die Kombination passt zum Auftrag.",
+    "frage": "Ein Film zeigt eine runde Bewegung nach vorn. Genügt das für die Auswahl «rund rückwärts»?",
+    "antworten": [
+      "Ja, die runde Form genügt.",
+      "Nein, die Richtung passt nicht."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Film zeigt die falsche Richtung."
+    ],
+    "warum": "Auch vorwärts kann eine Spur rund sein. Gesucht ist ausdrücklich rückwärts.",
+    "wechsel": "Was bleibt bei einer runden Spur ohne sichtbare Richtung ungeklärt?",
+    "pruefen": "Es fehlt der Hinweis, ob die Bewegung nach vorn oder nach hinten führt.",
+    "grenze": "Die Filmauswahl ist keine Anleitung zum Fallen. Sie belegt kein sicheres Abrollen.",
+    "begriff": "Abrollen"
+  },
+  {
+    "code": "BS.4.C.1.2a",
+    "klasse": 1,
+    "titel": "Gruss mit der Pfote",
+    "ziel": "Du zeigst im Spielplan, wann zwei Figuren einen Gruss mit Berührung wählen dürfen.",
+    "wissen": "Eine Berührung braucht ein klares Ja von beiden. Ein Nein ist immer in Ordnung. Jede Figur darf jederzeit Stopp sagen. Dann ist sofort Schluss.",
+    "auftrag": "Im Bildschirmspiel der Lehrerin möchte Beni zur Begrüssung Majas Pfote kurz berühren. Er fragt zuerst. Maja möchte das auch. Beide bleiben bei ihrem Ja.",
+    "folge": [
+      "Beni fragt «Ich möchte deine Pfote kurz berühren. Darf ich?»",
+      "Maja sagt «Ja, gern.»",
+      "Die beiden Pfoten berühren sich kurz."
+    ],
+    "tipp": "Wer darf über Majas Pfote entscheiden?",
+    "schritt": "Majas Antwort kommt vor dem Gruss.",
+    "beispiel": "Beni sagt, was er möchte, und fragt Maja. Sie sagt Ja. Jetzt berühren sich ihre Pfoten kurz.",
+    "frage": "Der Fuchs möchte nur winken. Ist das ein Ja zu einem Gruss mit Berührung?",
+    "antworten": [
+      "Ja, jeder Gruss erlaubt eine Berührung.",
+      "Nein, er möchte nur winken."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, der Fuchs möchte keine Berührung."
+    ],
+    "warum": "Der Fuchs möchte winken. Zu einer Berührung hat er nicht Ja gesagt.",
+    "wechsel": "Wie könnte Beni grüssen, wenn Maja keine Berührung möchte?",
+    "pruefen": "Beni könnte ihr von seinem Platz aus zuwinken.",
+    "grenze": "Das Ja der Spielfigur gilt nur für diesen Gruss im Bild.",
+    "begriff": "Berührung"
+  },
+  {
+    "code": "BS.4.C.1.2b",
+    "klasse": 2,
+    "titel": "Die rote Karte von Leni",
+    "ziel": "Du planst, wie eine Spielfigur Stopp zeigt und die andere darauf reagiert.",
+    "wissen": "Ein Stoppsignal beendet die Bewegung sofort. Hier gelten das Wort «Stopp» und die rote Karte gleich. Jede Figur darf jederzeit eines davon wählen.",
+    "auftrag": "Auf dem Bildschirm betreut die Lehrerin ein Spiel mit Abstand. Leni möchte aufhören und wählt das stille Zeichen. Nilo reagiert sofort. Erst in der Pause fragt die Lehrerin, was Leni braucht.",
+    "folge": [
+      "Leni zeigt die rote Karte.",
+      "Nilo hält sofort an.",
+      "In der Pause fragt die Lehrerin nach Lenis Wunsch."
+    ],
+    "tipp": "Welches Zeichen braucht keine Stimme?",
+    "schritt": "Vor jeder Frage steht das sofortige Anhalten.",
+    "beispiel": "Leni zeigt lautlos Rot. Nilo stoppt sofort. Nun ist Zeit für die Frage der Lehrerin.",
+    "frage": "Miro ruft «Stopp», hat aber keine Karte. Gilt sein Zeichen?",
+    "antworten": [
+      "Nur Wort und Karte zusammen gelten.",
+      "Ja, das Wort allein gilt sofort."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Spiel endet sofort."
+    ],
+    "warum": "Ein einziges Stoppsignal genügt. Niemand muss einen Grund nennen.",
+    "wechsel": "Wie kann Nilo selbst ohne Worte eine Pause verlangen?",
+    "pruefen": "Nilo zeigt die rote Karte. Dann halten alle sofort an.",
+    "grenze": "Die richtige Karte zu kennen sagt nichts darüber, wie schnell jemand tatsächlich anhält.",
+    "begriff": "Stoppsignal"
+  },
+  {
+    "code": "BS.4.C.1.2c",
+    "klasse": 3,
+    "titel": "Gruss vor dem Farbduell",
+    "ziel": "Du ordnest im Plan ein Ritual und eine Spielregel den passenden Momenten zu.",
+    "wissen": "Ein Ritual ist ein wiederkehrender Brauch. Im Farbduell begrüssen sich die Figuren vor dem Start durch Nicken. Sie bleiben in eigenen Feldern. Stopp ist jederzeit möglich und beendet das Duell sofort.",
+    "auftrag": "Die Lehrerin begleitet das Duell am Bildschirm. Erst nach dem Gruss gibt sie das Startzeichen. Wer danach im eigenen Feld den Farbpunkt erreicht, beendet die Runde. Beide möchten spielen.",
+    "folge": [
+      "Beide Figuren nicken einander von ihrem Platz aus zu.",
+      "Die Lehrerin gibt das Startzeichen.",
+      "Sina erreicht den Punkt in ihrem eigenen Feld."
+    ],
+    "tipp": "Welche Handlung ist hier der Gruss?",
+    "schritt": "Die Lehrerin wartet auf das Nicken beider Figuren.",
+    "beispiel": "Das Nicken gehört vor das Zeichen. Danach erreicht Sina ihren Punkt, ohne das eigene Feld zu verlassen. So endet die Runde.",
+    "frage": "Beim Mondduell winken beide jedes Mal zum Abschluss. Welche Handlung ist das Schlussritual?",
+    "antworten": [
+      "Beide warten auf das Startzeichen.",
+      "Beide winken einander zu."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das gemeinsame Winken beendet die Runde."
+    ],
+    "warum": "Das wiederkehrende Winken gehört zum Abschluss. Ein Startzeichen betrifft den Anfang.",
+    "wechsel": "Wie könnte ein anderes Begrüssungsritual mit Abstand aussehen?",
+    "pruefen": "Beide sagen vor der Freigabe von ihrem Platz aus «Hallo».",
+    "grenze": "Das Nicken im Spiel ist ein Gruss. Es gibt keine Erlaubnis für eine Berührung.",
+    "begriff": "Ritual"
+  },
+  {
+    "code": "BS.4.C.1.2d",
+    "klasse": 4,
+    "titel": "Eine Runde weniger",
+    "ziel": "Du planst, wie eine Figur den Ausstieg ihres Gegenübers respektiert.",
+    "wissen": "Respekt heisst auch, einen Ausstieg ohne Drängen anzunehmen. Ein Stopp gilt jederzeit und sofort. Niemand schuldet eine weitere Runde oder eine Erklärung.",
+    "auftrag": "Ada hat das betreute Bildschirmduell gestoppt. Beide stehen still. Ada möchte nur noch zuschauen. Nino soll ihren Wunsch zuerst bestätigen und danach der Aufsicht mitteilen. Diese bietet Ada einen Platz an.",
+    "folge": [
+      "Nino sagt «In Ordnung, du kannst zuschauen.»",
+      "Nino teilt der Aufsicht Adas Wunsch mit.",
+      "Die Aufsicht bietet Ada einen Platz zum Zuschauen an."
+    ],
+    "tipp": "Was hat Ada selbst gewählt?",
+    "schritt": "Die Aufsicht kann erst nach der Nachricht auf Adas Wunsch reagieren.",
+    "beispiel": "Nino akzeptiert Adas Wunsch und informiert die Aufsicht. Sie bietet Ada einen Platz zum Zuschauen an. Ada entscheidet selbst.",
+    "frage": "Leo möchte nach dem Stopp gar nicht mehr mitmachen. Muss Leo das begründen?",
+    "antworten": [
+      "Ja, Leo muss den Ausstieg zuerst erklären.",
+      "Nein, Leo darf ohne Erklärung aufhören."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Leos Nein genügt."
+    ],
+    "warum": "Die Entscheidung gehört Leo. Die anderen müssen sie respektieren.",
+    "wechsel": "Was könnte Nino sagen, wenn Ada auch nicht zuschauen möchte?",
+    "pruefen": "Nino könnte sagen «Das ist in Ordnung. Du entscheidest selbst.»",
+    "grenze": "Die Geschichte zeigt eine mögliche Antwort. Sie ersetzt keine Aufsicht im Sport.",
+    "begriff": "Ausstieg"
+  },
+  {
+    "code": "BS.4.C.1.2e",
+    "klasse": 6,
+    "titel": "Die gesperrte Aktionskarte",
+    "ziel": "Du erkennst im Regelplan eine gefährliche Aktion und schliesst sie aus.",
+    "wissen": "Ein Würgegriff ist gefährlich und verboten. Auch Hebelgriffe sind verboten. Das gilt selbst dann, wenn beide einverstanden sind. Bei Stopp endet jede Runde sofort.",
+    "auftrag": "Vor dem Bildschirmduell liest Sam die Karte «Würgegriff». Sam soll zuerst die Gefahr benennen und dann die Karte aussortieren. Erst danach prüft Lehrerin Alva die übrigen Karten. Es gibt keinen Körperkontakt.",
+    "folge": [
+      "Sam sagt «Ein Würgegriff ist gefährlich.»",
+      "Sam nimmt die verbotene Karte aus dem Spiel.",
+      "Alva kontrolliert die verbliebenen Karten."
+    ],
+    "tipp": "Welches Wort bezeichnet die gefährliche Aktion?",
+    "schritt": "Alva prüft den Rest erst, wenn die verbotene Karte fehlt.",
+    "beispiel": "Sam sagt, dass ein Würgegriff gefährlich ist, und nimmt die Karte aus dem Spiel. Alva prüft die übrigen Karten.",
+    "frage": "Auf einer zweiten Schachtel steht «Hebelgriffe». Sind diese Karten erlaubt, wenn beide Figuren zustimmen?",
+    "antworten": [
+      "Ja, beide dürfen das Verbot durch Zustimmung aufheben.",
+      "Nein, das Verbot bleibt bestehen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Karten bleiben gesperrt."
+    ],
+    "warum": "Das Verbot schützt beide Figuren. Es gilt auch, wenn beide zustimmen.",
+    "wechsel": "Wie könnte Sam auf eine Karte mit unklarer Bedeutung reagieren?",
+    "pruefen": "Sam lässt sie ausserhalb des Spiels und fragt die Fachlehrerin, bevor etwas freigegeben wird.",
+    "grenze": "Das Erkennen eines Verbots ersetzt keine fachkundige Aufsicht. Die Karten zeigen keine Griffe.",
+    "begriff": "Würgegriff"
+  }
+]

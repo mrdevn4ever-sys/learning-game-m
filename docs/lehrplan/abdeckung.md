@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Mit Natur, Mensch, Gesellschaft am 27. Dezember 2026
+## Mit Bewegung und Sport am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 1’076 | 205 |
+| Deutschsprachiges Bern | 1’281 | 1’076 | 205 |
+
+Für [Bewegung und Sport](sport-planen.md) ergänzen 150 Stationen die bisherigen 16 genauen Zuordnungen. In jedem Kanton sind damit 166 Stufen mit mindestens einem Angebot oder Vorschlag verknüpft. Die [Mengenprüfung](../../produkt/Packages/Tests/TaskEngineTests/SportstationTests.swift) vergleicht die vollständigen Codes einschliesslich Teilstrang und Stufe. Ein Schritt am Bildschirm belegt keine Körperbewegung.
+
+Die noch offenen 205 Verweise je Profil betreffen Musik (110), Bildnerisches Gestalten (54) sowie Textiles und Technisches Gestalten (41). Der Vergleich umfasst beide ersten Zyklen einschliesslich Kindergarten. Tiefe, Lernwirkung und selbständige Anwendung sind separat zu beurteilen.
+
+## Vorheriger Stand mit Natur, Mensch, Gesellschaft
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

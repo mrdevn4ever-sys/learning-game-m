@@ -16,6 +16,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
         case lesefassung, worthilfe
         case forschen(UUID)
+        case planen(Bewegungsfolge.Schritt)
         case aufdecken(Forscherstart), einschätzen(Forschervergleich)
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
@@ -33,6 +34,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var lesefassung = false
         public fileprivate(set) var worthilfe = false
         public fileprivate(set) var forschungsID: UUID?
+        public fileprivate(set) var plan: Bewegungsfolge?
         public fileprivate(set) var ersteIdee: Forscherstart?
         public fileprivate(set) var vergleich: Forschervergleich?
         public fileprivate(set) var hilfenBeimVergleich: Int?
@@ -104,6 +106,7 @@ public struct Stationsjournal: Equatable, Sendable {
             if blatt.material { teile.append("Werkzeug geöffnet.") }
             if blatt.ton { teile.append("Vorlesen angefordert.") }
             if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
+            if let plan = blatt.plan { teile.append(plan.bericht) }
             if blatt.station.forschen {
                 teile.append(blatt.ersteIdee?.bericht ?? "Keine erste Idee vermerkt.")
                 if let v = blatt.vergleich, let anzahl = blatt.hilfenBeimVergleich {
@@ -167,11 +170,19 @@ public struct Stationsjournal: Equatable, Sendable {
         }
         if schritt == .öffnen {
             guard !s.forschen, offen[key] == nil else { return false }
-            offen[key] = Blatt(id: id, station: s, start: zeit)
+            var neu = Blatt(id: id, station: s, start: zeit)
+            if s.sportplanung {
+                guard let plan = Bewegungsfolge(s, versuch: id.nummer) else { return false }
+                neu.plan = plan
+            }
+            offen[key] = neu
             return true
         }
         guard var b = offen[key], b.id == id else { return false }
         switch schritt {
+        case .planen(let aktion) where s.sportplanung && !b.prüft:
+            guard var plan = b.plan, plan.anwenden(aktion, hilfen: b.tipps) else { return false }
+            b.plan = plan
         case .aufdecken(let wert) where s.forschen && !b.prüft && b.ersteIdee == nil:
             b.ersteIdee = wert
         case .einschätzen(let wert) where s.forschen && !b.prüft && b.ersteIdee != nil && b.vergleich == nil:
@@ -180,7 +191,7 @@ public struct Stationsjournal: Equatable, Sendable {
             b.hilfenBeimVergleich = b.tipps
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil): b.prüft = true
+        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (!s.sportplanung || b.plan?.fertig == true): b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
@@ -239,7 +250,7 @@ public struct Stationsjournal: Equatable, Sendable {
         let b = belege[i]
         guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
         // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
-        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe
+        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true
         let ab = b.zeit + (nochmals ? 86_400 : 259_200)
         if ab > 253_402_300_799 { return .zeitUnklar }
         if jetzt >= ab { return .fällig }

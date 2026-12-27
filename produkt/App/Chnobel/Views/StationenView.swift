@@ -163,6 +163,31 @@ struct StationenView: View {
                     Schreibknopf()
                 }
             }
+            if fach == .sport {
+                Section("In der Sporthalle am Bildschirm") {
+                    if let feld = Taktikfeld(klasse: heft.stufe) {
+                        NavigationLink {
+                            TaktikfeldView(feld)
+                        } label: {
+                            Label("Freilaufen · Die Abwehr wechselt", systemImage: "sportscourt")
+                        }.accessibilityIdentifier("sport-taktik")
+                    }
+                    if let runde = Sportplan(klasse: heft.stufe) {
+                        NavigationLink {
+                            SportplanView(runde)
+                        } label: {
+                            Label("Zwei Spielpläne · " + runde.angebot.titel, systemImage: "figure.run")
+                        }.accessibilityIdentifier("sport-werkstatt")
+                    }
+                    NavigationLink {
+                        Sachlexikon(klasse: heft.stufe, fach: .sport)
+                    } label: {
+                        Label("Sportwörter", systemImage: "text.book.closed")
+                    }.accessibilityIdentifier("sport-lexikon")
+                    Text("Die Stationen merken sich deine gelegten Karten, Vergleiche und freiwilligen Angaben. Diese stehen nach der Kontrollfrage auch im Bericht. Niemand muss etwas vormachen. Beim Freilaufen und bei den zwei Spielplänen bleiben deine Züge nur in der offenen Ansicht.")
+                        .font(.callout)
+                }
+            }
             if fach == .nmg {
                 Section("Entdecken und festhalten") {
                     NavigationLink {
@@ -314,7 +339,7 @@ private struct Stationsblatt: View {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
                     } else if s.fremdsprache {
                         if !handschrift { Schreibknopf() }
-                    } else if s.forschen {
+                    } else if s.forschen || s.sportplanung {
                         EmptyView()
                     } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -330,8 +355,15 @@ private struct Stationsblatt: View {
                         }.accessibilityIdentifier("station-werkzeug")
                     }
                     if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen) }
-                    Text(s.forschen ? "Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen." : "Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                    Group {
+                        if s.sportplanung {
+                            Text("Das Heft merkt sich Karten, Vergleich und freiwillige Angaben. Deine Skizze und der getippte Antworttext verschwinden beim Verlassen.")
+                        } else if s.forschen {
+                            Text("Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen.")
+                        } else {
+                            Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
+                        }
+                    }.font(.footnote).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 680, alignment: .leading).padding(20).frame(maxWidth: .infinity)
@@ -380,6 +412,10 @@ private struct Stationsblatt: View {
         }
         .padding(15).frame(maxWidth: .infinity, alignment: .leading)
         .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+        if s.sportplanung {
+            Label(s.planhinweis, systemImage: "person.2").font(.callout.bold())
+                .accessibilityIdentifier("plan-begleitung")
+        }
         Text("Jetzt du").font(.title2.bold())
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
@@ -396,6 +432,10 @@ private struct Stationsblatt: View {
                         .accessibilityIdentifier("station-worthilfe")
                 }
             }
+        }
+        if let plan = blatt.plan {
+            abschnitte(.auftrag)
+            BewegungsfolgeView(plan: plan, senden: { aktion in anhalten(); senden(.planen(aktion)) }, hören: hören)
         }
         if s.code == "MA.2.C.2.d" { FaltbildView() }
         hilfsweg
@@ -422,10 +462,12 @@ private struct Stationsblatt: View {
                 senden(.hilfe(blatt.tipps + 1))
             }.accessibilityIdentifier("station-tipp")
         }
-        Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
-            .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
-        Text("Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
-            .font(.callout)
+        if blatt.plan?.fertig != false {
+            Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
+            Text(s.sportplanung ? "Der Plan und die nächste Frage zählen getrennt. Wie du dich bewegst, kann Chnobel nicht sehen." : "Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
+                .font(.callout)
+        }
     }
 
     @ViewBuilder private var frage: some View {
@@ -450,7 +492,7 @@ private struct Stationsblatt: View {
         } else {
             Text(s.zahlenfrage
                  ? "Schreibe nur die Zahl. Punkt und Komma trennen die Nachkommastellen."
-                 : s.forschen ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
+                 : (s.forschen || s.sportplanung) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
                  : "Du kannst eine kurze Antwort versuchen. Ich erkenne nur einzelne Formulierungen.")
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
@@ -482,6 +524,10 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if let plan = b.blatt.plan {
+            Text("Getrennt davon · dein Plan").font(.headline)
+            Text(plan.bericht).accessibilityIdentifier("plan-bericht")
+        }
         if s.fremdsprache {
             nachhören("Rückmeldung", s.frage + " " + b.ergebnis + " " + s.warum)
             Button("Passende Antwort hören") {

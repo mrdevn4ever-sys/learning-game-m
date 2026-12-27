@@ -8,7 +8,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public let impuls: String?
     public let vorwissen, befund, begriff: String?
     public let wort, sinn: String?
-    public let varianten: [String]?
+    public let varianten, folge: [String]?
     public let zielsprache: Bool?
     public let antworten: [String]
     public let klasse, richtig: Int
@@ -16,6 +16,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var fach: Reisefach {
         switch code.prefix(4) {
         case "NMG.": .nmg
+        case _ where code.hasPrefix("BS."): .sport
         case "FS1E", "FS2E": .englisch
         case "FS1F", "FS2F": .franzoesisch
         default: code.hasPrefix("D.") ? .deutsch : .mathematik
@@ -35,6 +36,16 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var forschen: Bool { fach == .nmg }
     public var strang: String { String(code.dropLast()) }
     public var bereich: String {
+        if sportplanung {
+            switch code.dropFirst(3).first {
+            case "1": return "Laufen, Springen, Werfen"
+            case "2": return "Bewegen an Geräten"
+            case "3": return "Darstellen und Tanzen"
+            case "4": return "Spielen"
+            case "5": return "Gleiten, Rollen, Fahren"
+            default: return "Bewegen im Wasser"
+            }
+        }
         if forschen {
             switch code.dropFirst(4).prefix(while: { $0 != "." }) {
             case "1": return "Körper und Identität"
@@ -129,9 +140,26 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         return daten
     }()
 
+    public static let bewegung: [Self] = {
+        var daten = [Self]()
+        for text in [sport1, sport2, sport3] {
+            guard let teil = try? JSONDecoder().decode([Self].self, from: Data(text.utf8)) else { return [] }
+            daten += teil
+        }
+        guard daten.count == 150, Set(daten.map(\.code)).count == daten.count,
+              daten.allSatisfy({ s in
+                  guard let folge = s.folge, folge.count == 3, Set(folge).count == 3 else { return false }
+                  return s.sportplanung && (1...6).contains(s.klasse) && s.begriff?.isEmpty == false &&
+                      folge.allSatisfy { !$0.isEmpty && $0.count <= 64 } && s.antworten.count == 2 &&
+                      s.antworten.indices.contains(s.richtig) && !s.zahlenfrage && s.eindeutigeSachantworten
+              }) else { return [] }
+        return daten
+    }()
+
     public static func liste(_ fach: Reisefach) -> [Self] {
         switch fach {
         case .nmg: natur
+        case .sport: bewegung
         case .mathematik: alle
         case .deutsch: deutsch
         case .englisch, .franzoesisch: fremd.filter { $0.fach == fach }
@@ -140,8 +168,10 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     }
     private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch + fremd).map { ($0.code, $0) })
     private static let nmgIndex = Dictionary(uniqueKeysWithValues: natur.map { ($0.code, $0) })
+    private static let sportIndex = Dictionary(uniqueKeysWithValues: bewegung.map { ($0.code, $0) })
     public static func finden(_ code: String) -> Self? {
-        code.hasPrefix("NMG.") ? nmgIndex[code] : index[code]
+        if code.hasPrefix("BS.") { return sportIndex[code] }
+        return code.hasPrefix("NMG.") ? nmgIndex[code] : index[code]
     }
     public static func angebot(_ ort: Reisekanton, _ klasse: Int, fach: Reisefach = .mathematik) -> [Self] {
         guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
@@ -219,7 +249,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             return .zahl(.anderer)
         }
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if forschen {
+        if forschen || sportplanung {
             let gesucht = Self.sachform(s)
             if let i = antworten.firstIndex(where: { Self.sachform($0) == gesucht }) { return .wort(i) }
             return varianten?.contains(where: { Self.sachform($0) == gesucht }) == true ? .umschreibung : nil
@@ -247,6 +277,10 @@ public extension Werkstattregister {
     }
     func ohneForschungsbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitForschung(code) == nil }
     func mitForschung(_ code: String) -> Lernstation? {
+        code.hasPrefix("BS.") ? nil : zuordnung(code)
+    }
+    func ohneZuordnung(_ code: String) -> Bool { ohneLaborbezug(code) && zuordnung(code) == nil }
+    func zuordnung(_ code: String) -> Lernstation? {
         guard let auftrag = Lernstation.finden(code), auftrag.passt(in: kanton),
               let zeile = plan.zeilen.first(where: { z in z.code == auftrag.aufbau && z.stufen.contains { z.verweis($0) == code } }),
               plan.passt(zeile.fach, zu: auftrag.fach),

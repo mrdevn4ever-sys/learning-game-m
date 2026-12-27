@@ -14,20 +14,22 @@ struct Sachbeleg: View {
                 .accessibilityIdentifier("nmg-erklaerung-" + station.code)
             Text("Chnobel · \(station.klasse). Klasse · " + station.titel + " · " + station.code)
                 .font(.footnote)
-            Zielton(text: station.wissen, fach: .nmg, freigegeben: true, anfragen: {})
+            if station.sportplanung { Text(station.planhinweis).font(.callout) }
+            Zielton(text: station.wissen, fach: station.fach, freigegeben: true, anfragen: {})
         }.padding(.vertical, 6)
     }
 }
 
 struct Sachlexikon: View {
     let klasse: Int
+    var fach: Reisefach = .nmg
     @State private var suche = ""
     @State private var nurKlasse = true
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        let treffer = Lernstation.natur.filter { s in
+        let treffer = Lernstation.liste(fach).filter { s in
             (!nurKlasse || klasse == s.klasse) && (text.isEmpty ||
                 (s.begriff ?? "").localizedStandardContains(text) ||
                 s.titel.localizedStandardContains(text) || s.code.localizedStandardContains(text))
@@ -56,7 +58,7 @@ struct Sachlexikon: View {
                     }.accessibilityIdentifier("nmg-lexikon-" + s.code)
                 }
             }
-        }.navigationTitle("Sachlexikon").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(fach == .sport ? "Sportwörter" : "Sachlexikon").navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: phase) { if phase == .background { suche = "" } }
     }

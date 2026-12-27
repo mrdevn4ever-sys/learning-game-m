@@ -1,0 +1,692 @@
+[
+  {
+    "code": "BS.3.A.1.a",
+    "klasse": 1,
+    "titel": "Das Glöcklein im Gras",
+    "ziel": "Du ordnest der Maus im Plan den passenden Körperteil zum Hören, Sehen oder Fühlen zu.",
+    "wissen": "Ein Geräusch hört Mia mit den Ohren. Ihre Augen sehen Farben. Mit der Haut an den Fingern spürt sie, wie sich etwas anfühlt.",
+    "auftrag": "Auf dem Spielplan klingelt etwas im Gras. Mia entdeckt so ein rotes Glöcklein. Sie möchte wissen, ob es glatt ist.",
+    "folge": [
+      "Mia hört mit den Ohren, wo es klingelt.",
+      "Mit den Augen entdeckt sie den roten Fleck.",
+      "Ihre Finger spüren das glatte Glöcklein."
+    ],
+    "tipp": "Was lockt Mia ins Gras?",
+    "schritt": "Erst wenn Mia weiss, wo das Glöcklein liegt, kann sie es fühlen.",
+    "beispiel": "Der Klang lockt Mia an. Die Farbe verrät den Ort. Dort fühlt Mia die glatte Fläche.",
+    "frage": "Ein Blatt raschelt hinter dem Zaun. Womit bemerkt Mia den Ton?",
+    "antworten": [
+      "Sie hört ihn mit den Ohren.",
+      "Sie spürt ihn mit den Fingern."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Mia braucht ihre Ohren."
+    ],
+    "warum": "Rascheln ist ein Geräusch. Mia kann es auch hinter dem Zaun hören.",
+    "wechsel": "Wie erkennt Mia im Bild einen blauen, weichen Schal?",
+    "pruefen": "Mia sieht das Blau mit den Augen. Ihre Finger fühlen die weiche Wolle.",
+    "grenze": "Im Bild ist die Farbe des Schals zu sehen. Die Wolle lässt sich am Bildschirm nicht fühlen.",
+    "begriff": "Ohren"
+  },
+  {
+    "code": "BS.3.A.1.b",
+    "klasse": 2,
+    "titel": "Ein Platz im Mondkreis",
+    "ziel": "Du planst, wo Fina steht und wohin sie schaut.",
+    "wissen": "Im Kreis sind alle Plätze gleich weit vom Mittelpunkt entfernt. Schauen alle nach innen, sehen sie die Mitte vor sich.",
+    "auftrag": "Im Spiel steht Fina ausserhalb des Kreises. Eine Lücke liegt beim Mond. Erst dort richtet sich Fina wie die anderen zur Mitte aus. Dort leuchtet ein Stern auf, wenn alle richtig stehen.",
+    "folge": [
+      "Fina geht auf den freien Mondplatz.",
+      "Sie wendet sich zur Kreismitte.",
+      "Der Stern leuchtet vor Fina auf."
+    ],
+    "tipp": "Welcher Platz gehört noch zum Kreis?",
+    "schritt": "Fina kann sich erst am Mond zur Mitte wenden.",
+    "beispiel": "Der Mond schliesst die Lücke. Fina blickt von dort nach innen. Jetzt sieht sie den Stern vor sich.",
+    "frage": "Ein Fuchs steht im Kreis mit dem Rücken zur Mitte. Wohin schaut er?",
+    "antworten": [
+      "Er schaut nach aussen.",
+      "Er schaut zur Mitte."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sein Blick geht aus dem Kreis hinaus."
+    ],
+    "warum": "Die Mitte liegt hinter dem Fuchs.",
+    "wechsel": "Wo liegt der Stern für eine Figur, die nach innen schaut?",
+    "pruefen": "Der Stern liegt vor ihr in der Kreismitte.",
+    "grenze": "Der Plan zeigt die Blickrichtung. Er prüft kein Raumgefühl beim Gehen.",
+    "begriff": "Kreis"
+  },
+  {
+    "code": "BS.3.A.1.c",
+    "klasse": 3,
+    "titel": "Der Zeiger am Roboter",
+    "ziel": "Du steuerst auf dem Plan gezielt Arm und Finger einer Figur.",
+    "wissen": "Der Ellbogen verbindet Oberarm und Unterarm. Ein Finger kann sich strecken, auch wenn der Arm seine Stellung behält.",
+    "auftrag": "Im Plan hält Roboter Oli den rechten Arm unten und die Hand geschlossen. Seine Hand soll auf Schulterhöhe einen Punkt zeigen. Der Finger darf erst dort heraus. Das Licht reagiert auf den Finger.",
+    "folge": [
+      "Oli hebt die geschlossene rechte Hand auf Schulterhöhe.",
+      "Er streckt nur den rechten Zeigefinger aus.",
+      "Das Licht am Punkt leuchtet auf."
+    ],
+    "tipp": "Welche Teile sollen am Anfang zusammenbleiben?",
+    "schritt": "Die Hand erreicht die Höhe noch als Faust.",
+    "beispiel": "Oli hebt die Faust. Dort streckt er nur den Zeigefinger aus. Dadurch leuchtet der Punkt.",
+    "frage": "Olis linker Unterarm soll sich zum Oberarm bewegen. Welches Gelenk beugt er dazu?",
+    "antworten": [
+      "Er beugt den linken Ellbogen.",
+      "Er beugt das linke Handgelenk."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Oli bewegt den linken Unterarm im Ellbogen."
+    ],
+    "warum": "Das Handgelenk verbindet die Hand mit dem Unterarm. Der Ellbogen verbindet beide Armteile.",
+    "wechsel": "Wie könnte Oli mit derselben Hand von einem auf zwei Finger wechseln?",
+    "pruefen": "Der Zeigefinger bleibt gestreckt. Oli nimmt den Mittelfinger dazu.",
+    "grenze": "Die Karten zeigen eine Absicht. Sie messen keine Fingerbewegung.",
+    "begriff": "Ellbogen"
+  },
+  {
+    "code": "BS.3.A.1.d",
+    "klasse": 3,
+    "titel": "Ein Schritt zu weit",
+    "ziel": "Du übersetzt einen Bewegungstipp in eine Änderung am Plan.",
+    "wissen": "Bei gleicher Richtung führt ein kürzerer Schritt weniger weit. Eine Korrektur verändert hier nur das genannte Merkmal.",
+    "auftrag": "Auf dem Bildschirm macht Ila einen Schritt nach rechts. Sie tritt über den Stern hinaus. Die Tanzlehrerin rät ihr zu einem kürzeren Schritt. Nur ein Abdruck auf dem Stern öffnet das nächste Bild.",
+    "folge": [
+      "Ila sieht den Abdruck rechts vom Stern.",
+      "Sie verkürzt den Schritt nach rechts bis zum Stern.",
+      "Der passende Abdruck öffnet das nächste Bild."
+    ],
+    "tipp": "Woran lässt sich der Fehler erkennen?",
+    "schritt": "Die Richtung stimmt schon. Nur die Länge ändert sich.",
+    "beispiel": "Der Abdruck liegt zu weit rechts. Ila verkürzt den Schritt um den Abstand zum Stern. Nun erscheint das nächste Bild.",
+    "frage": "Noes Schritt nach links ist zu kurz. Der Tipp lautet «Weiter nach links». Was ändert Noe?",
+    "antworten": [
+      "Er macht den Schritt nach links länger.",
+      "Er lässt die Schrittlänge gleich."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Noe macht einen grösseren Schritt nach links."
+    ],
+    "warum": "Die Richtung stimmt. Mit einem längeren Schritt kommt Noe weiter nach links.",
+    "wechsel": "Welcher Tipp hilft, wenn die Figur zu weit nach vorn tritt?",
+    "pruefen": "Die Figur soll einen kürzeren Schritt nach vorn machen.",
+    "grenze": "Ob die Figur die neue Schrittlänge beim Tanzen trifft, bleibt offen.",
+    "begriff": "Korrektur"
+  },
+  {
+    "code": "BS.3.A.1.e",
+    "klasse": 4,
+    "titel": "Die stille Marionette",
+    "ziel": "Du planst eine Bewegung, bei der nur ein Körperteil seine Lage ändert.",
+    "wissen": "Eine isolierte Bewegung betrifft hier nur einen Körperteil. Der Rest der Figur bleibt ruhig. Ein fester Punkt im Hintergrund hilft beim Vergleichen.",
+    "auftrag": "Auf dem Plan liegen beide Hände der Puppe am Tisch. Nur die rechte Hand soll sich heben und wieder sinken. Ein kleiner Mond erscheint unter der Hand, solange sie oben ist.",
+    "folge": [
+      "Die rechte Hand hebt sich. Der Unterarm bleibt liegen.",
+      "Unter der Hand ist der Mond zu sehen.",
+      "Die rechte Hand sinkt zurück und verdeckt den Mond."
+    ],
+    "tipp": "Was darf sich vom Tisch lösen?",
+    "schritt": "Der Mond passt nur zwischen das Heben und das Senken.",
+    "beispiel": "Beim Heben bleibt der Unterarm liegen. So wird der Mond sichtbar. Die sinkende Hand verdeckt ihn wieder.",
+    "frage": "Nur der Kopf der Figur soll sich drehen. Welche Aufnahme passt?",
+    "antworten": [
+      "Nase und Schultern zeigen zusammen zur Seite.",
+      "Die Nase zeigt zur Seite. Die Schultern bleiben vorn."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nur der Kopf ändert seine Richtung."
+    ],
+    "warum": "An den unveränderten Schultern erkennt man, dass der Oberkörper ruhig blieb.",
+    "wechsel": "Wie liesse sich im Bild prüfen, ob nur der linke Fuss wippt?",
+    "pruefen": "Die linke Fussspitze wechselt die Höhe. Das linke Knie und der rechte Fuss bleiben am gleichen Ort.",
+    "grenze": "Bilder verraten kleine ungewollte Mitbewegungen nur teilweise.",
+    "begriff": "isolierte Bewegung"
+  },
+  {
+    "code": "BS.3.A.1.f",
+    "klasse": 6,
+    "titel": "Ein Bogen ohne Ruck",
+    "ziel": "Du vergleichst die Haltung und den Bewegungsfluss einer Tanzfigur mit ihrem Plan.",
+    "wissen": "Die Haltung beschreibt, wie Körperteile zueinander stehen. Für den Bewegungsfluss zählt auch, ob die Bewegung stockt oder durchgehend weiterläuft.",
+    "auftrag": "Im Modell soll Jo aufrecht einen weichen Armkreis zeigen. Die Aufnahme zeigt einen Knick zur Seite und eine Pause oben. Jo prüft am Standbild die Haltung und danach im Film den Ablauf. Beide Befunde bestimmen die neue Fassung.",
+    "folge": [
+      "Jo erkennt am Standbild die seitliche Neigung.",
+      "Im Film entdeckt Jo die Pause am höchsten Punkt.",
+      "Jo plant den Kreis ohne Pause und mit aufrechtem Rumpf."
+    ],
+    "tipp": "Welches Merkmal zeigt schon ein einzelnes Bild?",
+    "schritt": "Erst der laufende Film zeigt, wie lange der Arm oben bleibt.",
+    "beispiel": "Das Standbild verrät die Neigung. Der Film zeigt das Stocken. Jo ändert die Haltung und verbindet beide Kreishälften fliessend.",
+    "frage": "Una soll aufrecht eine fliessende Welle zeigen. Sie bleibt aufrecht, hält aber mitten in der Welle inne. Was muss sie ändern?",
+    "antworten": [
+      "Sie verbindet die Teile ohne Pause.",
+      "Sie verändert nur die Neigung des Rumpfs."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Una lässt die Welle durchlaufen."
+    ],
+    "warum": "Die Haltung stimmt bereits. Das Innehalten stört den Verlauf.",
+    "wechsel": "Wie sähe die Prüfung aus, wenn eine Pause ausdrücklich gewünscht wäre?",
+    "pruefen": "Jo könnte im Film prüfen, ob die Figur genau am vereinbarten Ort anhält und danach weich weiterführt.",
+    "grenze": "Wie sich der Armkreis anfühlt, geht aus dem Filmplan nicht hervor.",
+    "begriff": "Bewegungsfluss"
+  },
+  {
+    "code": "BS.3.B.1.1a",
+    "klasse": 1,
+    "titel": "Vom Kern zum Baum",
+    "ziel": "Du wählst für jedes Bild im Lied eine Bewegung der Spielfigur.",
+    "wissen": "Ein Vers kann ein Bild erzählen. Eine Figur kann mit ihren Armen zeigen, wie etwas wächst oder im Wind schwingt.",
+    "auftrag": "Auf dem Bildschirm singt Mo vom kleinen Kern. Aus ihm wächst ein Baum. Jetzt kommt Wind in die Äste. Mo spielt die Geschichte mit den Armen.",
+    "folge": [
+      "Mo formt mit den Händen einen kleinen Kern.",
+      "Die Arme wachsen wie Äste nach oben.",
+      "Die hohen Äste wiegen sich im Wind."
+    ],
+    "tipp": "Was ist am Anfang noch winzig?",
+    "schritt": "Äste können erst im Wind schwingen, wenn sie da sind.",
+    "beispiel": "Mo formt den kleinen Kern. Die Arme wachsen zu Ästen. Der Wind bewegt diese Äste.",
+    "frage": "Ein Lied erzählt von einem Vogel, der seine Flügel öffnet. Was passt dazu?",
+    "antworten": [
+      "Mo breitet die Arme aus.",
+      "Mo legt die Arme eng an."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Mo öffnet beide Arme wie Flügel."
+    ],
+    "warum": "Ausgebreitete Arme zeigen die offenen Flügel.",
+    "wechsel": "Wie kann Mo im Bild den schlafenden Vogel zeigen?",
+    "pruefen": "Mo legt den Kopf an die gefalteten Hände.",
+    "grenze": "Die Karten zeigen eine Idee zum Vers. Ein freier Tanz entsteht erst beim Spielen.",
+    "begriff": "Vers"
+  },
+  {
+    "code": "BS.3.B.1.1b",
+    "klasse": 2,
+    "titel": "Die Bäckerei ohne Teig",
+    "ziel": "Du planst, wie Lio eine Rolle ohne Worte nachahmt.",
+    "wissen": "Bei der Pantomime zeigt eine Bewegung, was jemand tut. Auch unsichtbare Dinge haben dabei eine Form und einen Platz.",
+    "auftrag": "Im Bildschirmtheater rollt eine Bäckerin eine Teigkugel flach. Dann sticht sie Sterne aus. Lio spielt das ohne Teig und Geräte nach.",
+    "folge": [
+      "Lio rundet die Hände um eine Teigkugel.",
+      "Er bewegt eine unsichtbare Rolle über den Teig.",
+      "Er sticht mit einer unsichtbaren Form einen Stern aus."
+    ],
+    "tipp": "Welche Form hat der Teig vor dem Rollen?",
+    "schritt": "Für die Sterne braucht Lio flachen Teig.",
+    "beispiel": "Lio formt mit den Händen eine Kugel. Er rollt den Teig flach. Nun sticht er einen Stern aus.",
+    "frage": "Eine Dirigentin zeigt mit kleinen Handbewegungen den Takt. Wie spielt Lio die Dirigentin nach?",
+    "antworten": [
+      "Er bewegt die Hand im Takt.",
+      "Er rollt mit beiden Händen Teig aus."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Lio zeigt den Takt mit der Hand."
+    ],
+    "warum": "Die Dirigentin gibt mit der Hand den Takt an. Lio ahmt diese Bewegung nach.",
+    "wechsel": "Wie könnte Lio eine Person mit einer Giesskanne nachspielen?",
+    "pruefen": "Er fasst einen gedachten Griff und neigt die Kanne zu einer Blume.",
+    "grenze": "Der Plan zeigt die Rolle. Ob das Publikum die Pantomime erkennt, bleibt offen.",
+    "begriff": "Pantomime"
+  },
+  {
+    "code": "BS.3.B.1.1c",
+    "klasse": 3,
+    "titel": "Der Brief aus dem All",
+    "ziel": "Du findest im Plan eine passende Geste für jedes Gefühl einer Figur.",
+    "wissen": "Eine Geste kann ein Gefühl zeigen. Welche Geste passt, hängt auch von der Geschichte und der Figur ab.",
+    "auftrag": "Im Spiel wartet Elin ungeduldig auf Post. Sie staunt über einen silbernen Brief. Beim Lesen freut sie sich über die Einladung. Bei Elin bedeutet ein offener Mund Staunen.",
+    "folge": [
+      "Elin tippt beim Warten rasch mit dem Fuss.",
+      "Sie öffnet beim Anblick des Briefs den Mund.",
+      "Sie drückt die Einladung froh ans Herz."
+    ],
+    "tipp": "Welches Gefühl entsteht schon vor der Post?",
+    "schritt": "Elin sieht die Hülle, bevor sie den Inhalt kennt.",
+    "beispiel": "Der Fuss zeigt das Warten. Der silberne Brief lässt Elin staunen. Erst die Einladung löst ihre Freude aus.",
+    "frage": "Nuri zeigt im Spiel Freude mit offenen Armen und Ärger mit verschränkten Armen. Er freut sich über Besuch. Was passt?",
+    "antworten": [
+      "Er verschränkt die Arme.",
+      "Er öffnet die Arme."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nuri breitet die Arme aus."
+    ],
+    "warum": "Die Geschichte verrät, welche Geste bei Nuri für Freude steht.",
+    "wechsel": "Welche andere Bewegung könnte bei Elin Ungeduld zeigen?",
+    "pruefen": "Elin könnte kurz auf und ab gehen und immer wieder zur Tür schauen.",
+    "grenze": "Eine einzelne Geste beweist kein Gefühl eines Menschen.",
+    "begriff": "Geste"
+  },
+  {
+    "code": "BS.3.B.1.1d",
+    "klasse": 4,
+    "titel": "Die Welle am Strand",
+    "ziel": "Du verknüpfst Bewegungen der Figur zu einer ausdrucksvollen Szene.",
+    "wissen": "Ein Übergang verbindet das Ende einer Bewegung mit dem Anfang der nächsten. Tempo und Grösse helfen, eine Geschichte zu erzählen.",
+    "auftrag": "Im Spiel stellt Tara eine Welle dar. Sie entsteht knapp über dem Sand, baut sich langsam auf und bricht am höchsten Punkt plötzlich zusammen. Die Hände folgen der Welle ohne Pause.",
+    "folge": [
+      "Taras Hände zeichnen tief ein kleines Kräuseln.",
+      "Aus dem Kräuseln wächst langsam ein hoher Bogen.",
+      "Vom höchsten Punkt sausen die Hände nach unten."
+    ],
+    "tipp": "Wo beginnt die Welle?",
+    "schritt": "Der hohe Bogen muss bis zum Beginn des Absturzes reichen.",
+    "beispiel": "Tara startet klein am Boden. Der Bogen wächst daraus empor. Der schnelle Wechsel nach unten zeigt das Brechen der Welle.",
+    "frage": "Eine Blüte öffnet sich in Zeitlupe. Welche Fortsetzung passt zu eng anliegenden Händen?",
+    "antworten": [
+      "Die Hände gleiten langsam auseinander.",
+      "Die Hände schnellen ruckartig auseinander."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Tara öffnet die Hände ganz allmählich."
+    ],
+    "warum": "Eine Bewegung in Zeitlupe braucht viel Zeit. Das Gleiten macht das Öffnen sichtbar.",
+    "wechsel": "Wie könnte Taras Welle leise auslaufen, statt plötzlich zu brechen?",
+    "pruefen": "Vom höchsten Punkt sinken die Hände langsam und werden am Boden ganz ruhig.",
+    "grenze": "Wie weich der Übergang tatsächlich gelingt, ist am Plan nicht zu erkennen.",
+    "begriff": "Übergang"
+  },
+  {
+    "code": "BS.3.B.1.2a",
+    "klasse": 1,
+    "titel": "Das schwebende Tuch",
+    "ziel": "Du planst, wie ein leichtes Tuch bei der Spielfigur in der Luft bleibt.",
+    "wissen": "Ein leichtes, offenes Tuch sinkt langsam. Ein kleiner Schubs von unten kann es wieder anheben.",
+    "auftrag": "Im Spiel hält Nia ein offenes Tuch hoch. Sie lässt es frei. Wenn es bis zur wartenden Hand gesunken ist, soll es wieder steigen.",
+    "folge": [
+      "Nia lässt das Tuch los.",
+      "Das Tuch schwebt zur Hand hinab.",
+      "Die Hand gibt dem Tuch einen Schubs nach oben."
+    ],
+    "tipp": "Was hält das Tuch noch fest?",
+    "schritt": "Die Hand wartet unten, bis das Tuch bei ihr ist.",
+    "beispiel": "Nia gibt das Tuch frei. Es sinkt langsam zur Hand. Von dort hebt der Schubs es wieder an.",
+    "frage": "Ein Ballon sinkt zur Pfote eines Bären. Wohin soll die Pfote ihn leicht antippen, damit er steigt?",
+    "antworten": [
+      "Sie tippt ihn nach unten.",
+      "Sie tippt ihn nach oben."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Pfote bewegt den Ballon aufwärts."
+    ],
+    "warum": "Der Ballon soll höher in die Luft gelangen.",
+    "wechsel": "Wie könnte das Tuch im Spiel in der Hand landen?",
+    "pruefen": "Nia lässt das Tuch sinken und fängt es mit der offenen Hand auf.",
+    "grenze": "Der Plan verrät nicht, wie stark der Schubs ausfällt.",
+    "begriff": "Tuch"
+  },
+  {
+    "code": "BS.3.B.1.2b",
+    "klasse": 2,
+    "titel": "Das Säckli wechselt die Hand",
+    "ziel": "Du ordnest Würfe und Fänge der linken und rechten Hand im Plan.",
+    "wissen": "Beim Handwechsel fängt die andere Hand das Säckli. Ein neuer Wurf ist erst nach dem Fang möglich.",
+    "auftrag": "Auf dem Plan hat Lu das Säckli rechts. Es fliegt einmal hin und wieder zurück. Bei jedem Flug wechselt es die Hand.",
+    "folge": [
+      "Lu wirft das Säckli von rechts zur linken Hand.",
+      "Links fängt Lu es und wirft es zurück.",
+      "Die rechte Hand fängt das Säckli auf."
+    ],
+    "tipp": "Welche Hand hat das Säckli am Start?",
+    "schritt": "Nur die linke Hand kann hier den Rückflug beginnen.",
+    "beispiel": "Das Säckli startet rechts. Links folgt auf den Fang der Rückwurf. Rechts endet die Reise.",
+    "frage": "Mila wirft mit links und wechselt die Hand genau einmal. Wo landet das Säckli?",
+    "antworten": [
+      "Es landet links.",
+      "Es landet rechts."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die rechte Hand fängt es."
+    ],
+    "warum": "Links wirft Mila ab. Nur rechts ist die andere Hand.",
+    "wechsel": "Wie kann Mila nach einem Fang rechts dort auch den nächsten Fang planen?",
+    "pruefen": "Ihre rechte Hand wirft das Säckli gerade hoch und fängt es selbst wieder.",
+    "grenze": "Die Reihenfolge prüft weder Wurfhöhe noch Fangsicherheit.",
+    "begriff": "Handwechsel"
+  },
+  {
+    "code": "BS.3.B.1.2c",
+    "klasse": 4,
+    "titel": "Spuren aus Stoff und Gummi",
+    "ziel": "Du wählst auf dem Bühnenplan für jedes Material eine passende Bewegung.",
+    "wissen": "Ein Band kann beim Schwingen eine Wellenlinie in der Luft zeichnen. Ein Ball rollt auf dem Boden. Ein offenes Tuch kann herabschweben.",
+    "auftrag": "Im Bühnenplan spielt Zora einen Fluss. Zuerst schwebt eine Wolke herab. Daraus entstehen Wellen in der Luft. Zum Schluss rollt ein Kiesel ans Ufer.",
+    "folge": [
+      "Zora lässt das offene Tuch zur Bühne schweben.",
+      "Sie zeichnet mit dem Band Wellen.",
+      "Sie lässt den Ball zum Ufer rollen."
+    ],
+    "tipp": "Welcher Gegenstand passt zur Wolke?",
+    "schritt": "Die Wellen entstehen zwischen Wolke und Kiesel.",
+    "beispiel": "Das Tuch sinkt wie eine Wolke. Das bewegliche Band zeichnet die Wellen. Der runde Ball rollt wie der Kiesel davon.",
+    "frage": "Ein Weg soll als lange Wellenlinie in der Luft erscheinen. Was passt besser?",
+    "antworten": [
+      "Die Figur rollt einen Ball über den Boden.",
+      "Die Figur schwingt ein langes Band."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ein Band folgt den Wellen der Hand."
+    ],
+    "warum": "Der Bandstreifen bleibt als Linie hinter der Hand sichtbar.",
+    "wechsel": "Wie könnte Zora mit zwei Materialien einen fallenden Vorhang und einen rollenden Mond darstellen?",
+    "pruefen": "Das Tuch sinkt als Vorhang. Ein heller Ball rollt als Mond vorbei.",
+    "grenze": "Der Plan lässt offen, wie deutlich die Wellen beim Schwingen sichtbar sind.",
+    "begriff": "Band"
+  },
+  {
+    "code": "BS.3.B.1.2d",
+    "klasse": 4,
+    "titel": "Der Ring im Rampenlicht",
+    "ziel": "Du planst, wie eine Figur ein Kunststück mit einem Reif vorführt.",
+    "wissen": "Eine Startpose zeigt das Material in Ruhe. Eine deutliche Schlusspose macht dem Publikum klar, dass die Vorführung endet.",
+    "auftrag": "Im Modell möchte Ana den Reif vom Stern bis zum Mond rollen lassen. Das Publikum soll ihn vor dem Rollen am Stern und danach am Mond in Ruhe sehen.",
+    "folge": [
+      "Ana zeigt den ruhenden Reif am Stern.",
+      "Sie lässt den Reif zum Mond rollen.",
+      "Dort hält sie ihn in der Schlusspose still."
+    ],
+    "tipp": "Wo soll das Publikum den Reif zuerst sehen?",
+    "schritt": "Nur die rollende Bewegung verbindet die beiden Orte.",
+    "beispiel": "Am Stern zeigt Ana das Material. Der rollende Reif führt zum Mond. Das ruhige Ende macht den Abschluss deutlich.",
+    "frage": "Sam zeigt im Spiel Bandkreise. Die Schlusspose soll Ruhe zeigen. Was passt?",
+    "antworten": [
+      "Sam hält das Band still.",
+      "Sam beginnt einen neuen Bandkreis."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Band kommt zur Ruhe."
+    ],
+    "warum": "Ein neuer Kreis wäre ein weiterer Teil des Kunststücks.",
+    "wechsel": "Welche Startpose könnte einen Ball vor dem Rollen gut zeigen?",
+    "pruefen": "Die Figur hält den Ball sichtbar vor sich und wartet einen Moment.",
+    "grenze": "Die Karten sagen nichts darüber, wie sicher der Reif rollt.",
+    "begriff": "Schlusspose"
+  },
+  {
+    "code": "BS.3.B.1.2e",
+    "klasse": 5,
+    "titel": "Drei Farben in der Luft",
+    "ziel": "Du verfolgst die Handwechsel einer Jonglierfigur über mehrere Würfe.",
+    "wissen": "Bei einer Kaskade fliegen die Bälle abwechselnd von rechts nach links und von links nach rechts. Der nächste Ball startet, während der vorige noch in der Luft ist.",
+    "auftrag": "Im Modell hält Nel rechts Rot und Grün, links Blau. Rot ist der Startball. Alle drei Farben sollen einmal die Seite wechseln. Welche Abwürfe passen?",
+    "folge": [
+      "Nel wirft Rot von rechts zur linken Seite.",
+      "Blau startet links, während Rot noch fliegt.",
+      "Grün startet rechts, während Blau noch fliegt."
+    ],
+    "tipp": "Welche Hand muss nach dem Start werfen?",
+    "schritt": "Nach dem rechten Start ist links nur Blau verfügbar. Rechts bleibt eine unbenutzte Farbe.",
+    "beispiel": "Rot startet rechts. Weil die Hände abwechseln, folgt links Blau. Für den nächsten rechten Wurf bleibt Grün.",
+    "frage": "Bei der Kaskade werfen die Hände abwechselnd. Eine Runde beginnt links mit Gelb. Welche Seite wirft als Nächstes?",
+    "antworten": [
+      "Die rechte Hand ist am Zug.",
+      "Die linke Hand wirft nochmals."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Rechts folgt der nächste Wurf."
+    ],
+    "warum": "Beim Wechsel folgt auf links die rechte Seite.",
+    "wechsel": "Wie verläuft die Folge, wenn Nel rechts Grün statt Rot zuerst wählt?",
+    "pruefen": "Grün startet rechts, Blau links und zuletzt Rot rechts. Die Seiten wechseln weiterhin.",
+    "grenze": "Das Planen der Würfe belegt keine gelungene Jonglage mit drei Bällen.",
+    "begriff": "Kaskade"
+  },
+  {
+    "code": "BS.3.C.1.1a",
+    "klasse": 1,
+    "titel": "Musik für die Schnecke",
+    "ziel": "Du passt im Plan die Schritte einer Figur an die Musik an.",
+    "wissen": "Das Tempo sagt, wie schnell die Musik geht. Im Spiel geht die Figur bei langsamer Musik langsam und bei schneller Musik schnell. In der Stille ruht sie.",
+    "auftrag": "Schnecke Sina hat im Spiel Tanzschuhe. Das Lied fängt langsam an, wird flink und verstummt am Ende.",
+    "folge": [
+      "Sina macht gemütliche Schritte.",
+      "Ihre Füsse trippeln schnell.",
+      "Sina bleibt still stehen."
+    ],
+    "tipp": "Wie klingt der Anfang?",
+    "schritt": "Die flinken Füsse gehören zum schnellen Teil.",
+    "beispiel": "Zum langsamen Anfang geht Sina gemütlich. Sie trippelt, wenn die Musik schneller wird. In der Stille wartet sie.",
+    "frage": "Der Käfer tanzt schnell. Die Musik wird jetzt langsam. Was passt zum neuen Tempo?",
+    "antworten": [
+      "Er wird schneller.",
+      "Er wird langsamer."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Käfer bremst seine Schritte ab."
+    ],
+    "warum": "Die Musik lässt jetzt mehr Zeit zwischen den Schritten.",
+    "wechsel": "Wie bewegt sich Sina bei einer Pause mitten im Lied?",
+    "pruefen": "Sina wartet still. Wenn die Musik wieder klingt, tanzt sie weiter.",
+    "grenze": "Die Karten zeigen das Tempo in Worten. Sie messen keine Tanzschritte.",
+    "begriff": "Tempo"
+  },
+  {
+    "code": "BS.3.C.1.1b",
+    "klasse": 2,
+    "titel": "Trommel unter den Sternen",
+    "ziel": "Du planst für jeden Schlag einen Schritt der Tänzerin.",
+    "wissen": "Der Grundschlag ist wie ein gleichmässiges Ticken unter der Melodie. Auch ein leiser Schlag zählt mit.",
+    "auftrag": "Im Tanzspiel hört Liv einen lauten Trommelschlag, einen leisen und wieder einen lauten. Pro Schlag setzt sie einen Fuss auf. Sie startet links und wechselt bei jedem Schlag. Am Schluss hält sie die Pose.",
+    "folge": [
+      "Beim ersten lauten Schlag setzt Liv den linken Fuss auf.",
+      "Zum leisen Schlag setzt sie den rechten Fuss auf.",
+      "Beim letzten Schlag tritt Liv links auf und hält die Pose."
+    ],
+    "tipp": "Geht der Grundschlag auch leise weiter?",
+    "schritt": "Der rechte Fuss ist genau zwischen den beiden linken Schritten dran.",
+    "beispiel": "Liv beginnt mit dem linken Fuss. Beim leisen Schlag folgt der rechte. Beim letzten Schlag ist wieder der linke Fuss dran.",
+    "frage": "Fips macht einen Schritt pro Schlag. Er hört vier gleichmässige Schläge. Einer ist leise. Wie viele Schritte passen?",
+    "antworten": [
+      "Es passen drei Schritte.",
+      "Es passen vier Schritte."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Fips plant vier Schritte."
+    ],
+    "warum": "Jeder Schlag zählt. Die Lautstärke ändert die Anzahl nicht.",
+    "wechsel": "Wie verändert sich Livs Plan, wenn der rechte Fuss beginnt?",
+    "pruefen": "Liv beginnt rechts. Beim leisen Schlag tritt sie mit links auf, beim letzten mit rechts.",
+    "grenze": "Ob die Schritte genau zur Trommel erklingen, prüft der Plan nicht.",
+    "begriff": "Grundschlag"
+  },
+  {
+    "code": "BS.3.C.1.2b",
+    "klasse": 1,
+    "titel": "Der Tanz der Tiere",
+    "ziel": "Du wählst verschiedene Tanzschritte für eine Spielfigur.",
+    "wissen": "Beim Gehen bleibt immer ein Fuss am Boden. Beim Hüpfen hebt die Figur kurz ab. Beim Seitenschritt geht es zur Seite.",
+    "auftrag": "Im Spiel tanzt Pia bis zum Bach, ohne abzuheben. Auf dem blauen Punkt hüpft sie wie ein Frosch auf der Stelle. Dann folgt sie dem Pfeil nach rechts.",
+    "folge": [
+      "Pia geht zum blauen Punkt.",
+      "Pia hüpft auf dem Punkt.",
+      "Pia tanzt mit Schritten zur Seite weiter."
+    ],
+    "tipp": "Wo wohnt der Frosch im Spiel?",
+    "schritt": "Pia erreicht den Punkt, bevor sie dort hüpft.",
+    "beispiel": "Pia geht bis zum Bach. Dort hüpft sie wie der Frosch. Der Pfeil zeigt den Weg zur Seite.",
+    "frage": "Der Tanzhase soll kurz mit beiden Füssen in der Luft sein. Welche Bewegung passt?",
+    "antworten": [
+      "Er hüpft.",
+      "Er geht gemütlich."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Hase macht einen Hüpfer."
+    ],
+    "warum": "Beim Gehen bleibt ein Fuss am Boden.",
+    "wechsel": "Wie könnte Pia auf einem Weg mit einem Pfeil nach links tanzen?",
+    "pruefen": "Pia tanzt mit Seitenschritten nach links.",
+    "grenze": "Die Karten sagen nichts darüber, wie die Figur nach dem Hüpfen landet.",
+    "begriff": "Seitenschritt"
+  },
+  {
+    "code": "BS.3.C.1.2d",
+    "klasse": 5,
+    "titel": "Der freie Fuss",
+    "ziel": "Du verbindest Tanzmuster im Plan so, dass der passende Fuss frei ist.",
+    "wissen": "Bei einem Schritt übernimmt der Fuss, der aufsetzt, das Gewicht. Beim Tap tippt ein Fuss kurz auf den Boden, ohne Gewicht zu übernehmen. Er bleibt frei für den nächsten Schritt.",
+    "auftrag": "Im Tanzplan steht Kai auf dem linken Fuss. Er beginnt mit einem Schritt nach rechts und einem Tap links. Das gleiche Muster folgt zur anderen Seite. Zum Schluss geht Kai mit dem freien Fuss einen Schritt vor.",
+    "folge": [
+      "Kai tritt nach rechts und tippt mit links an.",
+      "Er tritt nach links und tippt mit rechts an.",
+      "Der rechte Fuss macht den Schritt nach vorn."
+    ],
+    "tipp": "Welcher Fuss trägt nach dem ersten Tap das Gewicht?",
+    "schritt": "Nach dem ersten Tap ist der linke Fuss frei. Mit ihm beginnt Kai den Rückweg.",
+    "beispiel": "Kai steht nach dem ersten Schritt auf dem rechten Fuss. Links tippt er an und tritt zurück nach links. Nun ist rechts frei.",
+    "frage": "Ria steht nach einem Seitenschritt auf dem linken Fuss und tippt mit rechts an. Welcher Fuss ist jetzt frei für einen Schritt?",
+    "antworten": [
+      "Der linke Fuss ist frei.",
+      "Der rechte Fuss ist frei."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ria kann mit dem rechten Fuss einen Schritt machen."
+    ],
+    "warum": "Beim Tap bleibt das Gewicht links. Der rechte Fuss ist frei beweglich.",
+    "wechsel": "Wie endet die Folge, wenn Kai auf dem rechten Fuss steht und alle Seiten vertauscht?",
+    "pruefen": "Links trägt, rechts tippt. Rechts trägt, links tippt. Der linke Fuss geht vor.",
+    "grenze": "Der Plan prüft den Fusswechsel. Er zeigt keine tatsächliche Gewichtsverlagerung.",
+    "begriff": "Tap"
+  },
+  {
+    "code": "BS.3.C.1.2e",
+    "klasse": 6,
+    "titel": "Wechsel auf der Tanzbühne",
+    "ziel": "Du erkennst im Plan Bewegungsmuster aus zwei Tanzstilen.",
+    "wissen": "Im Walzer schwingt die Figur weich im Dreiertakt. Im Rock ’n’ Roll zeigt sie hier kurze, federnde Kicks. Ein Kick ist eine betonte Beinbewegung in die Luft.",
+    "auftrag": "In Adas Tanzfilm beginnt ein Walzer. Nach einem Rock-’n’-Roll-Teil kehrt der Walzer zurück. Ada beginnt ihre weichen Bögen nach links und beendet den Film mit einem Bogen nach rechts.",
+    "folge": [
+      "Ada schwingt über drei Schläge nach links.",
+      "Sie zeigt eine Folge federnder Kicks.",
+      "Ein weicher Dreierbogen nach rechts schliesst den Film."
+    ],
+    "tipp": "Welches Muster gehört zum mittleren Stil?",
+    "schritt": "Die beiden Bögen gehören zum selben Stil. Die Richtung unterscheidet Anfang und Schluss.",
+    "beispiel": "Links beginnt der Walzer. Die Kicks markieren den Stilwechsel. Mit dem rechten Bogen kehrt der Dreiertakt zurück.",
+    "frage": "Ein Duo wechselt im Tanzspiel zwischen Walzerbögen und Rock-’n’-Roll-Kicks. Zu welchem Teil gehören die schnellen Kicks?",
+    "antworten": [
+      "Es zeigt den Rock ’n’ Roll.",
+      "Es zeigt den Walzer."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Duo übernimmt den Teil mit Rock ’n’ Roll."
+    ],
+    "warum": "Die Kicks waren das Erkennungszeichen des mittleren Teils. Andere Tänze können ebenfalls Kicks enthalten.",
+    "wechsel": "Wie könnte Ada in ihrem Film vom Rock ’n’ Roll zum Walzer wechseln?",
+    "pruefen": "Auf den letzten federnden Kick folgt ein weich geschwungener Bogen über drei Schläge.",
+    "grenze": "Ein beschriebenes Muster belegt keine Beherrschung des ganzen Tanzstils.",
+    "begriff": "Walzer"
+  },
+  {
+    "code": "BS.3.C.1.3a",
+    "klasse": 2,
+    "titel": "Platz für den Kometen",
+    "ziel": "Du planst, wie eine Figur in der Gruppe Platz lässt.",
+    "wissen": "Beim Gruppentanz brauchen alle Platz. Ein freier Weg hilft den Figuren, einander auszuweichen. Bei Stopp halten alle sofort an.",
+    "auftrag": "Im Spiel wartet Leni am Rand. Komet Mio tanzt noch über ihren Weg. Sobald er vorbei ist, darf sie zum freien Stern. Erst dort beginnt ihr Tanz mit der Gruppe.",
+    "folge": [
+      "Leni wartet, solange Mio den Weg kreuzt.",
+      "Sie geht auf dem freien Weg zum Stern.",
+      "Am Stern tanzt sie mit der Gruppe."
+    ],
+    "tipp": "Wer braucht den Weg gerade?",
+    "schritt": "Die Gruppe beginnt Lenis Teil erst an ihrem Platz.",
+    "beispiel": "Leni lässt Mio vorbei. Dann erreicht sie ohne Gedränge den Stern. Von dort tanzt sie mit.",
+    "frage": "Am Mond tanzt schon eine Figur. Eine Sonne daneben ist frei. Wo hat Ela Platz für ihre eigenen Schritte?",
+    "antworten": [
+      "Sie wählt die freie Sonne.",
+      "Sie wählt den besetzten Mond."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ela tanzt bei der Sonne."
+    ],
+    "warum": "Am Mond braucht die andere Figur ihren Platz.",
+    "wechsel": "Was könnte Leni planen, falls der Weg länger besetzt bleibt?",
+    "pruefen": "Sie kann am Rand warten und der Gruppe ein Zeichen geben.",
+    "grenze": "Abstände im Plan zeigen nicht, wie viel Raum beim Tanzen tatsächlich nötig ist.",
+    "begriff": "Gruppentanz"
+  },
+  {
+    "code": "BS.3.C.1.3b",
+    "klasse": 2,
+    "titel": "Samis kleine Welle",
+    "ziel": "Du wählst für Sami Worte, die den Wert der eigenen Tanzidee zeigen.",
+    "wissen": "Eine eigene Idee darf klein und ruhig sein. Die Figur kann genau sagen, was ihr an der Bewegung gefällt. Sie braucht dafür keinen Vergleich.",
+    "auftrag": "Im Spiel erfindet Sami eine Welle mit der Hand. Erst beim Anschauen der Wiederholung entdeckt Sami, wie weich sie endet. Genau das möchte Sami loben.",
+    "folge": [
+      "Sami erfindet eine kleine Handwelle.",
+      "In der Wiederholung sieht Sami das weiche Ende.",
+      "Sami sagt «Mir gefällt, wie sanft meine Welle endet.»"
+    ],
+    "tipp": "Welche Idee stammt von Sami?",
+    "schritt": "Das Lob nennt etwas, das Sami erst in der Wiederholung sieht.",
+    "beispiel": "Sami denkt sich die Welle aus. Die Wiederholung zeigt das Ende. Jetzt kann Sami den eigenen Einfall genau loben.",
+    "frage": "Nia mag an ihrem Tanz die leisen Schritte. Welcher Satz nennt ihre eigene Stärke?",
+    "antworten": [
+      "Nia sagt «Ich mag meine leisen Schritte.»",
+      "Nia sagt «Alle anderen gehen lauter.»"
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nia freut sich über ihre leisen Schritte."
+    ],
+    "warum": "Nia sagt direkt, was ihr am eigenen Tanz gefällt.",
+    "wechsel": "Was könnte Sami über einen selbst erfundenen lustigen Schluss sagen?",
+    "pruefen": "Sami könnte sagen «Mein kleiner Wackler am Ende bringt mich zum Lachen.»",
+    "grenze": "Ein Satz im Spiel lässt offen, wie sich ein Mensch beim Tanzen fühlt.",
+    "begriff": "Idee"
+  },
+  {
+    "code": "BS.3.C.1.3c",
+    "klasse": 3,
+    "titel": "Was hat Noor gezeigt?",
+    "ziel": "Du planst eine wertschätzende Rückmeldung zu einem fremden Tanz.",
+    "wissen": "Respekt zeigt sich beim Zuschauen und beim Sprechen. Eine genaue Beobachtung hilft mehr als ein Urteil über die Person. Eine Frage lässt der Tänzerin Raum für ihre Sicht.",
+    "auftrag": "Im Modell tanzt Noor bis zur Schlusspose. Erst danach nennt Ava eine Bewegung, die ihr gefiel. Sie fragt nach deren Bedeutung. Noor möchte antworten.",
+    "folge": [
+      "Ava schaut bis zu Noors Schlusspose zu.",
+      "Ava sagt «Der langsame Bogen gefällt mir. Was zeigt er?»",
+      "Noor erklärt, dass ihr Bogen einen Regenbogen zeigt."
+    ],
+    "tipp": "Wann ist Noor bereit für eine Frage?",
+    "schritt": "Ohne Avas Frage gäbe es hier noch keine Antwort.",
+    "beispiel": "Ava wartet das Ende ab. Sie nennt den Bogen und fragt nach. Noor kann nun ihre Idee erklären.",
+    "frage": "Kim zeigt absichtlich winzige Schritte. Welche Rückmeldung lässt Kim die eigene Idee erklären?",
+    "antworten": [
+      "«Deine Schritte müssen grösser sein.»",
+      "«Was bedeuten deine kleinen Schritte?»"
+    ],
+    "richtig": 1,
+    "varianten": [
+      "«Was möchtest du mit den kleinen Schritten zeigen?»"
+    ],
+    "warum": "Eine offene Frage legt keine bessere Schrittgrösse fest.",
+    "wechsel": "Wie könnte Ava respektvoll reagieren, wenn Noor nichts erklären möchte?",
+    "pruefen": "Ava akzeptiert das und bedankt sich fürs Zeigen.",
+    "grenze": "Die Wortwahl ist planbar. Tonfall und echtes Zuhören bleiben offen.",
+    "begriff": "Respekt"
+  }
+]

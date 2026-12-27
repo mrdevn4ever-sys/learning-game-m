@@ -1,0 +1,1116 @@
+[
+  {
+    "code": "BS.2.A.1.1a",
+    "klasse": 1,
+    "titel": "Die schmale Brücke",
+    "ziel": "Du planst, wie Mila auf der schmalen Spur bleibt.",
+    "wissen": "Beim Balancieren hält Mila das Gleichgewicht. Auf der schmalen Bank ist seitlich wenig Platz.",
+    "auftrag": "Im Spiel begleitet die Turnlehrerin Mila. Die Bank führt vom breiten Platz über den Stern zur Insel. Nur auf dem Stern hält Mila an.",
+    "folge": [
+      "Mila kommt vom Platz auf die schmale Bank.",
+      "Auf dem Stern steht Mila still.",
+      "Mila geht auf der Bank weiter zur Insel."
+    ],
+    "tipp": "Wo wird der Weg eng?",
+    "schritt": "Der Halt liegt zwischen Platz und Insel.",
+    "beispiel": "Vom Platz kommt Mila auf die Bank. Sie hält auf dem Stern. Erst danach geht sie zur Insel weiter.",
+    "frage": "Pino vergleicht einen breiten und einen schmalen Steg. Wo hat er weniger Platz zur Seite?",
+    "antworten": [
+      "Auf dem schmalen Steg hat er weniger Platz.",
+      "Auf dem breiten Steg hat er weniger Platz."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der schmale Steg lässt weniger Platz."
+    ],
+    "warum": "Auf dem schmalen Steg ist der Rand näher an der Mitte.",
+    "wechsel": "Erfinde für Milas Rückweg einen Ort zum Anhalten.",
+    "pruefen": "Mila hält wieder auf dem Stern und geht dann zum Platz.",
+    "grenze": "Die Karten zeigen den Weg. Sie prüfen kein echtes Gleichgewicht.",
+    "begriff": "Balancieren"
+  },
+  {
+    "code": "BS.2.A.1.1b",
+    "klasse": 2,
+    "titel": "Das Fenster neben der Bank",
+    "ziel": "Du ordnest verschiedene Gangarten auf einer schmalen Bahn.",
+    "wissen": "Beim Vorwärtsgehen zeigt die Brust zum Ziel. Beim Seitwärtsgehen zeigt sie zum Rand des Wegs. Beim Rückwärtsgehen zeigt der Rücken zum Ziel.",
+    "auftrag": "Im Spiel begleitet der Turnlehrer Jo auf der schmalen Bank. Jo geht immer zum Ziel. Die Brust zeigt erst zum Ziel, dann zum Fenster neben der Bank und zuletzt zum Start.",
+    "folge": [
+      "Jo balanciert vorwärts.",
+      "Jo bewegt sich seitwärts am Fenster vorbei.",
+      "Jo balanciert rückwärts zum Ziel."
+    ],
+    "tipp": "Jo bleibt auf derselben Bahn.",
+    "schritt": "Am Fenster zeigt die Brust zur Seite.",
+    "beispiel": "Jo beginnt vorwärts. Am Fenster zeigt die Brust zur Seite. Jo geht dort seitwärts. Am Schluss zeigt der Rücken zum Ziel. Jo geht rückwärts.",
+    "frage": "Nina geht zum Ziel. Ihr Rücken zeigt zum Ziel. Wie geht Nina?",
+    "antworten": [
+      "Nina geht seitwärts.",
+      "Nina geht rückwärts."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie geht rückwärts.",
+      "Sie bewegt sich rückwärts."
+    ],
+    "warum": "Ninas Rücken zeigt in die Richtung, in die sie geht.",
+    "wechsel": "Beschreibe einen anderen Schluss für Jos Film mit der Brust zum Ziel.",
+    "pruefen": "Nach dem Fenster geht Jo vorwärts zum Ziel.",
+    "grenze": "Die Bildfolge zeigt keine sichere Ausführung auf der Bank.",
+    "begriff": "Seitwärtsgehen"
+  },
+  {
+    "code": "BS.2.A.1.1c",
+    "klasse": 3,
+    "titel": "Das kippende Brett",
+    "ziel": "Du erkennst am Modell, wann das Brett wieder im Gleichgewicht ist.",
+    "wissen": "Ein Wackelbrett kann kippen. Bleiben beide Ränder gleich hoch, liegt es waagrecht. Die Figur kann dabei weiter kleine Bewegungen machen.",
+    "auftrag": "Im Spiel beaufsichtigt die Turnlehrerin Ben. Sein Brett liegt ruhig und waagrecht. Es kippt einmal nach links. Am Ende ruht es wieder mit beiden Rändern auf gleicher Höhe.",
+    "folge": [
+      "Ben steht auf dem noch waagrechten Brett.",
+      "Unter Ben sinkt der linke Rand.",
+      "Beide Ränder stehen wieder gleich hoch."
+    ],
+    "tipp": "Welcher Rand bewegt sich nach unten?",
+    "schritt": "Das Kippen trennt zwei ruhige Bilder.",
+    "beispiel": "Zuerst ist das Brett ruhig. Dann fällt der linke Rand ab. Wenn beide Ränder wieder gleich hoch stehen, ist das Brett waagrecht.",
+    "frage": "Bei Ana ist der rechte Rand des Bretts tiefer als der linke. Zu welcher Seite neigt sich das Brett?",
+    "antworten": [
+      "Das Brett neigt sich nach rechts.",
+      "Das Brett neigt sich nach links."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Rechts ist das Brett tiefer.",
+      "Es kippt nach rechts."
+    ],
+    "warum": "Der rechte Rand liegt tiefer. Das Brett ist also nach rechts geneigt.",
+    "wechsel": "Beschreibe Bens Endbild, falls das Brett nach links geneigt bleibt.",
+    "pruefen": "Links ist der Rand am Schluss noch tiefer als rechts.",
+    "grenze": "Die Anzeige verrät nicht, wie sicher ein Kind auf einem beweglichen Gerät steht.",
+    "begriff": "Wackelbrett"
+  },
+  {
+    "code": "BS.2.A.1.1d",
+    "klasse": 4,
+    "titel": "Eine Farbe mehr",
+    "ziel": "Du planst, wie sich eine Balanceaufgabe schrittweise erschweren lässt.",
+    "wissen": "Eine schmalere Spur bietet weniger Platz. Eine Zusatzaufgabe wie das Erkennen von Farben verlangt zugleich Aufmerksamkeit.",
+    "auftrag": "Im Spiel führt die Sportlehrerin Ali durch drei Bilder. Die Bahn wird zuerst enger. Nur im letzten Bild kommt eine Farbfrage dazu. Die Bahn bleibt dann gleich schmal.",
+    "folge": [
+      "Ali balanciert auf der breiten Bank.",
+      "Ali wechselt auf die schmale Bank.",
+      "Auf der schmalen Bank nennt Ali eine Farbe."
+    ],
+    "tipp": "Was verändert sich an der Bahn?",
+    "schritt": "In den letzten beiden Bildern ist die Bank gleich schmal.",
+    "beispiel": "Ali beginnt auf der breiten Bank. Dann wechselt er auf die schmale Bank. Erst dort nennt er eine Farbe.",
+    "frage": "Lia bleibt auf derselben Bahn. Nun nennt sie beim Balancieren auch Tiernamen. Was macht die Aufgabe schwerer?",
+    "antworten": [
+      "Die geringere Breite macht sie schwerer.",
+      "Die zusätzliche Denkaufgabe macht sie schwerer."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Tiernamen kommen dazu.",
+      "Lia hat eine Zusatzaufgabe."
+    ],
+    "warum": "Die Bahn ist unverändert. Lia muss ihre Aufmerksamkeit nun teilen.",
+    "wechsel": "Wie könnte Alis Spiel nur die Breite verändern?",
+    "pruefen": "Ali wechselt von der breiten zur schmalen Bank. Die Farbfrage fällt weg.",
+    "grenze": "Ob eine schwerere Bahn für ein Kind passt, beurteilt die Sportlehrperson vor Ort.",
+    "begriff": "Zusatzaufgabe"
+  },
+  {
+    "code": "BS.2.A.1.1e",
+    "klasse": 5,
+    "titel": "Ein Halt verbindet zwei Wege",
+    "ziel": "Du verbindest zwei Arten des Balancierens zu einer Folge mit einem Halt.",
+    "wissen": "Bei einer Bewegungsfolge passt das Ende eines Teils zum Anfang des nächsten. Ein ruhiger Halt kann den Wechsel der Richtung sichtbar machen.",
+    "auftrag": "Im Spiel betreut der Turnlehrer Nora auf einer niedrigen Bank. Nora geht mit der Seite voran bis zum Mond. Dort hält sie an. Dann zeigt ihre Brust zum Ziel und sie geht darauf zu.",
+    "folge": [
+      "Nora balanciert seitwärts zum Mond.",
+      "Auf dem Mond hält Nora kurz an.",
+      "Nora balanciert vorwärts zum Ziel."
+    ],
+    "tipp": "Wohin führt der erste Weg?",
+    "schritt": "Beide Wege treffen sich beim Halt auf dem Mond.",
+    "beispiel": "Nora erreicht den Mond seitwärts. Dort hält sie kurz an. Anschliessend geht sie vorwärts zum Ziel.",
+    "frage": "Im Film endet ein Vorwärtsgang am Stern. Der nächste Weg führt seitwärts von der Sonne zum Tor. Wo fehlt ein Stück?",
+    "antworten": [
+      "Zwischen Stern und Sonne fehlt ein Weg.",
+      "Zwischen Sonne und Tor fehlt ein Weg."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Übergang vom Stern zur Sonne fehlt."
+    ],
+    "warum": "Der erste Weg endet am Stern. Bis zum Start des zweiten Wegs an der Sonne fehlt ein Stück.",
+    "wechsel": "Schliesse die Lücke in der Geschichte am Stern mit einem weiteren Teil.",
+    "pruefen": "Die Figur balanciert vom Stern vorwärts zur Sonne. Dort beginnt der Seitwärtsgang.",
+    "grenze": "Ein passender Übergang im Plan belegt keine sichere Balance beim Richtungswechsel.",
+    "begriff": "Bewegungsfolge"
+  },
+  {
+    "code": "BS.2.A.1.2a",
+    "klasse": 1,
+    "titel": "Auf der schrägen Matte",
+    "ziel": "Du ordnest die Bilder einer Rolle auf einer Schräge.",
+    "wissen": "Eine Schräge hat ein hohes und ein tiefes Ende. Beim Rollen dreht sich die Figur und kommt weiter.",
+    "auftrag": "Im Spiel zeigt die Turnlehrerin, wie Flo auf der Matte hinabrollt. Oben liegt ein Mond. In der Mitte ist ein Stern. Unten ist eine Wolke.",
+    "folge": [
+      "Flo ist beim Mond.",
+      "Flo rollt am Stern vorbei.",
+      "Bei der Wolke endet die Rolle."
+    ],
+    "tipp": "Wo liegt das hohe Ende?",
+    "schritt": "Es geht vom Mond aus bergab.",
+    "beispiel": "Oben ist der Mond. Beim Rollen kommt Flo am Stern vorbei. Unten bei der Wolke ist Schluss.",
+    "frage": "Auf einer anderen Matte ist oben ein Ball aufgemalt und unten ein Herz. Wohin rollt die Figur bergab?",
+    "antworten": [
+      "Sie rollt zum Herzen.",
+      "Sie rollt zum Ball."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Herz ist ihr Ziel.",
+      "Sie rollt nach unten zum Herzen."
+    ],
+    "warum": "Bergab geht es zum tiefen Ende der Matte.",
+    "wechsel": "Erfinde Zeichen für den Anfang und das Ende eines neuen Rollfilms bergab.",
+    "pruefen": "Eine Sonne ist oben am Anfang. Ein Fisch ist unten am Ende.",
+    "grenze": "Die Bilder zeigen die Richtung. Rollen auf Matten braucht fachliche Aufsicht.",
+    "begriff": "Schräge"
+  },
+  {
+    "code": "BS.2.A.1.2b",
+    "klasse": 2,
+    "titel": "Wohin rollt Lio?",
+    "ziel": "Du erkennst eine Rolle vorwärts an der Richtung im Film.",
+    "wissen": "Bei der Rolle vorwärts bewegt sich die Figur zu der Seite, die beim Start vor ihr liegt. Dabei dreht sie sich einmal über den Rücken.",
+    "auftrag": "Im Spiel zeigt der Turnlehrer Lios Rolle vorwärts. Der Fuchs ist weit vor Lio, der Hase hinter ihm. Ordne die Bilder vom Start bis zum Ende.",
+    "folge": [
+      "Beim Start schaut Lio zum Fuchs.",
+      "Lios Rolle ist in vollem Gang.",
+      "Am Ende ist Lio dem Fuchs näher als zuvor."
+    ],
+    "tipp": "Welches Tier sieht Lio am Anfang?",
+    "schritt": "Beim Rollen vorwärts kommt der Fuchs näher.",
+    "beispiel": "Lio blickt zum Fuchs. Die Drehung bringt ihn vorwärts. Daher ist er am Ende näher beim Fuchs.",
+    "frage": "Weit vor Ina steht ein Baum, weit hinter ihr ein Haus. Welchem Ziel kommt Ina bei der Rolle vorwärts näher?",
+    "antworten": [
+      "Ina kommt dem Haus näher.",
+      "Ina kommt dem Baum näher."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie kommt dem Baum näher.",
+      "Sie rollt auf den Baum zu."
+    ],
+    "warum": "Der Baum steht vor Ina. Bei der Rolle vorwärts bewegt sie sich auf ihn zu.",
+    "wechsel": "Ina dreht sich vor der Rolle zum Haus. Welchem Ziel kommt sie nun näher?",
+    "pruefen": "Ina rollt auf das Haus zu und kommt ihm näher.",
+    "grenze": "Der Film erklärt die Rollrichtung. Er zeigt keine Griffe oder Turntechnik zum Nachmachen.",
+    "begriff": "Rolle vorwärts"
+  },
+  {
+    "code": "BS.2.A.1.2c",
+    "klasse": 3,
+    "titel": "Zwei Geräte im Trickfilm",
+    "ziel": "Du unterscheidest eine seitliche Rolle von einer Drehung am Gerät.",
+    "wissen": "Bei einer seitlichen Rolle wandert die Figur zur Seite. Bei einer Drehung am Ort ändert sich die Blickrichtung, der Platz bleibt gleich.",
+    "auftrag": "Auf der Spielmatte rollt Kim unter Aufsicht der Turnlehrerin seitlich zur blauen Linie. Dort wechselt der Film zu den Ringen. An den Ringen dreht sich Kim zum Fenster.",
+    "folge": [
+      "Kim rollt auf der Matte zur Seite.",
+      "An der blauen Linie endet das Mattenbild.",
+      "An den Ringen dreht sich Kim zum Fenster."
+    ],
+    "tipp": "Welches Gerät zeigt der Film zuerst?",
+    "schritt": "Die Linie trennt die Bilder von Matte und Ringen.",
+    "beispiel": "Kim kommt rollend zur Linie. Dort endet die Szene auf der Matte. Erst an den Ringen ändert Kim die Blickrichtung.",
+    "frage": "Eine Figur bleibt am gleichen Ort. Erst zeigt ihre Brust zum Fenster, dann zur Tür gegenüber. Was zeigt der Film?",
+    "antworten": [
+      "Er zeigt eine Drehung am Ort.",
+      "Er zeigt eine seitliche Rolle über die Matte."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Figur dreht sich am Platz.",
+      "Sie dreht sich am Ort."
+    ],
+    "warum": "Die Figur bleibt am gleichen Ort und wendet den Körper zur anderen Seite.",
+    "wechsel": "Beschreibe einen Bildwechsel, bei dem die seitliche Rolle zuletzt kommt.",
+    "pruefen": "Kim dreht sich an den Ringen zum Fenster. Danach zeigt der Film die Rolle auf der Matte.",
+    "grenze": "Der Schnitt zwischen zwei Geräten erklärt keinen echten Gerätewechsel.",
+    "begriff": "Drehung"
+  },
+  {
+    "code": "BS.2.A.1.2d",
+    "klasse": 4,
+    "titel": "Halb oder ganz gedreht?",
+    "ziel": "Du verfolgst im Modell, wie sich die Blickrichtung beim Drehen ändert.",
+    "wissen": "Eine halbe Drehung richtet den Blick zur Gegenseite. Nach einer ganzen Drehung schaut die Figur wieder in dieselbe Richtung wie am Anfang.",
+    "auftrag": "Der Turnlehrer zeigt im Spiel eine ganze Drehung an den Ringen. Lea schaut beim Start zur Uhr. Gegenüber hängt ein Bild. Die Kamera bleibt stehen.",
+    "folge": [
+      "Lea sieht die Uhr vor der Drehung.",
+      "Mitten in der Drehung sieht Lea das Bild.",
+      "Die Uhr ist wieder vor Lea."
+    ],
+    "tipp": "Suche die beiden Dinge, die einander gegenüberliegen.",
+    "schritt": "Eine halbe Drehung führt von der Uhr zum Bild.",
+    "beispiel": "Die Uhr markiert den Anfang. Nach der Hälfte schaut Lea zum Bild. Die zweite Hälfte bringt die Uhr wieder in Sicht.",
+    "frage": "Sami blickt zur Tür. Gegenüber ist ein Tor. Was sieht er nach einer halben Drehung?",
+    "antworten": [
+      "Er schaut zur Tür.",
+      "Er schaut zum Tor."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sami sieht das Tor.",
+      "Das Tor ist vor ihm."
+    ],
+    "warum": "Das Tor liegt der Tür gegenüber. Eine halbe Drehung richtet Samis Blick auf das Tor.",
+    "wechsel": "Beschreibe Leas Film mit dem Bild als Startpunkt.",
+    "pruefen": "Lea schaut zum Bild, dann zur Uhr und am Ende wieder zum Bild.",
+    "grenze": "Die Blickrichtung im Modell zeigt weder den Griff noch die Sicherheit an Ringen.",
+    "begriff": "halbe Drehung"
+  },
+  {
+    "code": "BS.2.A.1.2e",
+    "klasse": 6,
+    "titel": "Das Ziel hinter dem Start",
+    "ziel": "Du planst eine Folge aus zwei Rollen und einer Drehung.",
+    "wissen": "Eine halbe Drehung kehrt die Blickrichtung um. So führt die nächste Rolle vorwärts in die Gegenrichtung. Nach einer ganzen Drehung schaut die Figur wieder in die ursprüngliche Richtung.",
+    "auftrag": "Im beaufsichtigten Mattenfilm der Turnlehrerin blickt Ari vom Kreis zum Stern. Zwei gleich lange Rollen vorwärts sollen Ari zum Kreis zurückbringen. Eine halbe Drehung verbindet sie.",
+    "folge": [
+      "Ari rollt vom Kreis vorwärts zum Stern.",
+      "Ari dreht sich am Stern zum Kreis.",
+      "Ari rollt vorwärts zum Kreis zurück."
+    ],
+    "tipp": "Was muss sich vor dem Rückweg ändern?",
+    "schritt": "Ari soll auch auf dem Rückweg vorwärts rollen.",
+    "beispiel": "Die erste Rolle führt zum Stern. Die halbe Drehung richtet Ari zum Kreis aus. So führt die zweite Rolle zurück.",
+    "frage": "Luz rollt vorwärts in Richtung der noch weit entfernten Wand. Nach einer ganzen Drehung folgt eine weitere Rolle vorwärts. Wohin führt sie?",
+    "antworten": [
+      "Die Rolle führt zurück zum Start.",
+      "Die Rolle führt weiter zur Wand."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Luz kommt der Wand näher.",
+      "Sie rollt weiter zur Wand."
+    ],
+    "warum": "Eine ganze Drehung lässt die Blickrichtung am Ende unverändert.",
+    "wechsel": "Ändere Aris Geschichte so, dass der Weg am Stern geradeaus weiterführt.",
+    "pruefen": "Am Stern zeigt der Film eine ganze Drehung. Die nächste Rolle führt vom Kreis weg.",
+    "grenze": "Die Zeichnung nimmt gleiche Wege an. Sie berechnet keinen sicheren Platzbedarf für echte Rollen.",
+    "begriff": "Blickrichtung"
+  },
+  {
+    "code": "BS.2.A.1.3a",
+    "klasse": 1,
+    "titel": "Die Schaukelpost",
+    "ziel": "Du erkennst das Hin und Her auf zwei Geräten.",
+    "wissen": "Beim Schaukeln geht es hin und wieder zurück. Das geht auf einem Sitz oder an Ringen.",
+    "auftrag": "Im Spiel betreut der Turnlehrer Mio. Auf dem Sitz geht es zum Baum und zurück zur Bank. Erst dann zeigt der Film die Ringe.",
+    "folge": [
+      "Mio schaukelt auf dem Sitz zum Baum.",
+      "Der Sitz schaukelt zurück zur Bank.",
+      "Mio schaukelt an den Ringen."
+    ],
+    "tipp": "Welches Gerät zeigt der Film vor den Ringen?",
+    "schritt": "Hinweg und Rückweg gehören zum Sitz.",
+    "beispiel": "Mio schaukelt auf dem Sitz zum Baum. Derselbe Sitz kommt zurück. Danach beginnt der Film mit den Ringen.",
+    "frage": "Mara schaukelt vom Tor zum Zaun. Wohin führt das Zurückschaukeln?",
+    "antworten": [
+      "Es geht zum Zaun.",
+      "Es geht zum Tor."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Mara kommt wieder zum Tor.",
+      "Sie schaukelt zum Tor zurück."
+    ],
+    "warum": "Beim Zurückschaukeln nähert sich Mara wieder dem Start.",
+    "wechsel": "Erfinde zwei Orte für eine Fahrt hin und zurück im Spiel.",
+    "pruefen": "Vom Haus geht es zur Wiese und zurück zum Haus.",
+    "grenze": "Der Film zeigt das Hin und Her. Echtes Schaukeln am Turngerät braucht Aufsicht.",
+    "begriff": "Schaukeln"
+  },
+  {
+    "code": "BS.2.A.1.3b",
+    "klasse": 2,
+    "titel": "Der Pfeil dreht um",
+    "ziel": "Du findest den Umkehrpunkt einer Schaukel im Spiel.",
+    "wissen": "Am Umkehrpunkt hält die Schaukel für einen kurzen Moment an. Dann bewegt sie sich zurück.",
+    "auftrag": "Im Spiel begleitet die Turnlehrerin Ela an den Ringen. Vor Ela ist ein Fenster. Die Pfeile zeigen erst zum Fenster und dann davon weg. Dazwischen fehlt kurz der Pfeil.",
+    "folge": [
+      "Ela schaukelt zum Fenster.",
+      "Am vorderen Ende ruht Ela einen Moment.",
+      "Ela schaukelt vom Fenster weg."
+    ],
+    "tipp": "Achte auf den Wechsel der Richtung.",
+    "schritt": "Ohne Pfeil bewegt sich die Schaukel gerade nicht.",
+    "beispiel": "Der erste Pfeil führt zum Fenster. Dann ruht Ela kurz am Umkehrpunkt. Der neue Pfeil zeigt zurück.",
+    "frage": "Tims Schaukel schwingt zur Tür. Dort wechselt sie die Richtung. Wo liegt der Umkehrpunkt?",
+    "antworten": [
+      "Er liegt in der Mitte des Wegs.",
+      "Er liegt bei der Tür."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Schaukel kehrt an der Tür um.",
+      "Der Umkehrpunkt ist an der Tür."
+    ],
+    "warum": "Erst an der Tür wechselt die Schaukel ihre Richtung.",
+    "wechsel": "Beschreibe den Pfeil nach der Wende am blauen Vorhang.",
+    "pruefen": "Der Pfeil zeigt vom blauen Vorhang weg.",
+    "grenze": "Der Pfeil zeigt einen Moment im Spiel. Ob ein Kind ihn beim Schaukeln spürt, bleibt offen.",
+    "begriff": "Umkehrpunkt"
+  },
+  {
+    "code": "BS.2.A.1.3c",
+    "klasse": 3,
+    "titel": "Glocken an den Ringen",
+    "ziel": "Du ordnest Klänge dem Rhythmus an den Ringen zu.",
+    "wissen": "Beim gleichmässigen Schaukeln folgen die beiden Umkehrpunkte in gleichen Zeitabständen aufeinander. Vorn und hinten wechseln sich ab.",
+    "auftrag": "Im Spiel begleitet der Sportlehrer Liv an den Ringen. Vorn klingt eine Glocke, hinten eine Trommel. Der Film beginnt vorn und endet, sobald Liv wieder vorn ist.",
+    "folge": [
+      "Die Glocke klingt zum Auftakt.",
+      "Liv hört hinten die Trommel.",
+      "Vorn erklingt die Glocke erneut."
+    ],
+    "tipp": "Welcher Klang gehört zum hinteren Ende?",
+    "schritt": "Zwischen zwei Besuchen vorn liegt eine Wende hinten.",
+    "beispiel": "Der Auftakt ist vorn bei der Glocke. Hinten schlägt die Trommel. Beim nächsten Schwung nach vorn erklingt wieder die Glocke.",
+    "frage": "Bei Noa erklingt hinten ein Gong und vorn eine Flöte. Welcher Ton folgt beim nächsten Umkehrpunkt auf den Gong?",
+    "antworten": [
+      "Die Flöte erklingt.",
+      "Der Gong erklingt erneut."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Noa hört die Flöte.",
+      "Es folgt der Flötenton."
+    ],
+    "warum": "Nach der hinteren Wende kommt die vordere Wende mit der Flöte.",
+    "wechsel": "Erfinde eine Tonfolge für Liv, die hinten beginnt und hinten endet.",
+    "pruefen": "Trommel, Glocke und Trommel erklingen in gleichen Abständen.",
+    "grenze": "Die Tonfolge prüft kein echtes Rhythmusgefühl an den Ringen.",
+    "begriff": "Umkehrpunkte"
+  },
+  {
+    "code": "BS.2.A.1.3d",
+    "klasse": 4,
+    "titel": "Der Blick zur anderen Wand",
+    "ziel": "Du erkennst, was eine zusätzliche Drehung beim Schaukeln verändert.",
+    "wissen": "Eine halbe Drehung ändert den Blick zur Gegenseite. Die Schaukelbahn kann dabei dieselbe bleiben.",
+    "auftrag": "Im Spiel zeigt die Turnlehrerin Mo an den Ringen. Mo blickt beim Schaukeln anfangs zur roten Wand. Gegenüber ist die gelbe Wand. Im Film kommt eine halbe Drehung hinzu.",
+    "folge": [
+      "Mo schaukelt mit Blick zur roten Wand.",
+      "Das Zusatzbild zeigt die halbe Drehung.",
+      "Mo schaukelt mit Blick zur gelben Wand."
+    ],
+    "tipp": "Die Farbe kennzeichnet das Blickziel.",
+    "schritt": "Das neue Bild liegt zwischen zwei verschiedenen Blickzielen.",
+    "beispiel": "Vor der Drehung sieht Mo Rot. Die halbe Drehung ändert den Blick. Beim weiteren Schaukeln sieht Mo Gelb.",
+    "frage": "Im neuen Film schaut Nina zu Beginn zum Fenster. Sie schaukelt hin und her, ohne sich zu drehen. Wohin schaut sie am Ende?",
+    "antworten": [
+      "Sie blickt zur Wand gegenüber dem Fenster.",
+      "Sie blickt weiterhin zum Fenster."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nina sieht noch das Fenster.",
+      "Ihr Blick bleibt zum Fenster gerichtet."
+    ],
+    "warum": "Ohne Drehung bleibt Ninas Blick beim Schaukeln zum Fenster gerichtet.",
+    "wechsel": "Beschreibe Mos Blickfolge mit der gelben Wand als Start und derselben Drehung.",
+    "pruefen": "Mo sieht zuerst Gelb. Nach der halben Drehung sieht Mo Rot.",
+    "grenze": "Das Modell verrät nicht, wie eine Drehung an den Ringen ausgeführt oder gesichert wird.",
+    "begriff": "Schaukelbahn"
+  },
+  {
+    "code": "BS.2.A.1.4a",
+    "klasse": 1,
+    "titel": "Am Kasten und an der Leiter",
+    "ziel": "Du unterscheidest Stützen und Hangeln auf dem Bild.",
+    "wissen": "Beim Stützen drücken die Hände auf das Gerät. Beim Hangeln hängt die Figur an den Händen und kommt weiter.",
+    "auftrag": "Im Spiel betreut die Turnlehrerin Lia. Zuerst drückt Lia die Hände auf den Kasten. Dann zeigt der Film die Leiter. Unter ihr bewegt sich Lia von Griff zu Griff.",
+    "folge": [
+      "Lia stützt sich auf dem Kasten.",
+      "Das Bild wechselt zur Leiter.",
+      "Lia hangelt an der Leiter entlang."
+    ],
+    "tipp": "Was ist über Lias Kopf?",
+    "schritt": "Unter der Leiter hängt Lia an den Händen.",
+    "beispiel": "Der Film beginnt mit dem Stützen am Kasten. Dann kommt die Leiter ins Bild. Dort hangelt Lia.",
+    "frage": "Leo hängt an den Händen und kommt von Griff zu Griff weiter. Was macht Leo?",
+    "antworten": [
+      "Leo stützt sich auf dem Gerät.",
+      "Leo hangelt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er hangelt sich weiter.",
+      "Leo bewegt sich hangelnd fort."
+    ],
+    "warum": "Leo hängt unter den Griffen und wechselt den Ort.",
+    "wechsel": "Erfinde einen Satz zum Stützen im Kastenbild.",
+    "pruefen": "Lias Hände drücken auf den Kasten.",
+    "grenze": "Die Bilder zeigen keine sichere Art, sich an einer Leiter zu halten.",
+    "begriff": "Hangeln"
+  },
+  {
+    "code": "BS.2.A.1.4b",
+    "klasse": 2,
+    "titel": "Das ruhige Schlussbild",
+    "ziel": "Du erkennst im Spiel das Ende eines kontrollierten Niedersprungs.",
+    "wissen": "Ein Niedersprung führt von einem Gerät nach unten. Nach einer kontrollierten Landung kann die Figur ruhig stehen bleiben.",
+    "auftrag": "Im Spiel zeigt der Turnlehrer eine gesicherte Szene mit Pia. Der Film reicht vom niedrigen Gerät bis zum ruhigen Stand auf der Matte.",
+    "folge": [
+      "Pia ist noch auf dem Gerät.",
+      "Pia erreicht die Matte.",
+      "Nach der Landung steht Pia ruhig."
+    ],
+    "tipp": "Wann berührt Pia zum ersten Mal die Matte?",
+    "schritt": "Der ruhige Stand folgt der Landung.",
+    "beispiel": "Zuerst ist Pia oben. Dann erreicht sie unten die Matte. Der ruhige Stand zeigt das Ende der Bewegung.",
+    "frage": "Ein Film zeigt Jan bis zur ersten Berührung der Matte. Welches Bild fehlt für den ruhigen Schluss?",
+    "antworten": [
+      "Es fehlt ein Bild vom Start auf dem Gerät.",
+      "Es fehlt der Stand nach der Landung."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Bild vom ruhigen Stand fehlt.",
+      "Jan müsste danach ruhig stehen."
+    ],
+    "warum": "Beim ersten Kontakt ist noch offen, ob Jan ruhig stehen bleibt.",
+    "wechsel": "Erfinde einen Filmtitel, der Pias Schlussbild beschreibt.",
+    "pruefen": "Pia steht ruhig auf der Matte.",
+    "grenze": "Ein ruhiges Schlussbild allein belegt keine sichere Sprungtechnik.",
+    "begriff": "Landung"
+  },
+  {
+    "code": "BS.2.A.1.4c",
+    "klasse": 2,
+    "titel": "Zwei Lichter am Brett",
+    "ziel": "Du erkennst einen beidbeinigen Absprung und eine ruhige Landung.",
+    "wissen": "Beidbeinig bedeutet hier, dass beide Füsse zur gleichen Zeit das Sprungbrett verlassen. Erst nach dem Flug folgt die Landung.",
+    "auftrag": "Im Spiel begleitet die Turnlehrerin Yasins Sprung. Für jeden Fuss blinkt ein Licht, sobald er das Brett verlässt. Yasin springt beidbeinig ab und landet ruhig.",
+    "folge": [
+      "Beide Lichter blinken zugleich.",
+      "Yasin ist zwischen Brett und Matte in der Luft.",
+      "Nach der Landung steht Yasin ruhig."
+    ],
+    "tipp": "Was zeigen die Lichter an?",
+    "schritt": "Das Blinken gehört noch zum Brett.",
+    "beispiel": "Beide Füsse verlassen das Brett zugleich. Darum blinken beide Lichter gemeinsam. Nach dem Flug folgt der ruhige Stand.",
+    "frage": "Bei Bea blinkt für jeden Fuss ein Licht, sobald er das Brett verlässt. Die Lichter blinken nacheinander. Was zeigt das über den Absprung?",
+    "antworten": [
+      "Beide Füsse verlassen das Brett gleichzeitig.",
+      "Die Füsse verlassen das Brett nacheinander."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ein Fuss löst sich früher.",
+      "Die Füsse starten zu verschiedenen Zeiten."
+    ],
+    "warum": "Jedes Licht blinkt, wenn der zugehörige Fuss abhebt. Bei Bea hebt ein Fuss früher ab als der andere.",
+    "wechsel": "Erfinde zwei Töne für Yasins Lichter und beschreibe, wann sie klingen.",
+    "pruefen": "Eine Glocke und eine Flöte klingen beim Absprung zugleich.",
+    "grenze": "Die Lichter erklären keine Sprungtechnik. Am echten Sprungbrett braucht es fachkundige Aufsicht.",
+    "begriff": "Beidbeinig"
+  },
+  {
+    "code": "BS.2.A.1.4d",
+    "klasse": 3,
+    "titel": "Der Weg zum Baumhaus",
+    "ziel": "Du ordnest Stützen und Klettern den Hindernissen auf einem Plan zu.",
+    "wissen": "Beim Stützen tragen die Hände einen Teil des Gewichts. Beim Klettern wechselt die Figur zwischen verschiedenen Griffen und Tritten.",
+    "auftrag": "Im Spiel begleitet die Turnlehrerin Ada. Der Weg zum Baumhaus führt über einen Kasten zum Netz. Hinter dem Netz liegt die Plattform mit der Fahne.",
+    "folge": [
+      "Ada stützt sich auf dem Kasten ab.",
+      "Ada klettert am Netz weiter.",
+      "Ada erreicht die Fahne auf der Plattform."
+    ],
+    "tipp": "Wo kann Ada zwischen Griffen wechseln?",
+    "schritt": "Das Netz liegt zwischen Kasten und Fahne.",
+    "beispiel": "Am Kasten stützt sich Ada ab. Das Netz bietet Griffe und Tritte zum Klettern. Erst dahinter liegt die Fahne.",
+    "frage": "In einem anderen Plan drückt Eli die Hände oben auf einen Block. Sie tragen einen Teil seines Gewichts. Was zeigt das Bild?",
+    "antworten": [
+      "Eli stützt sich ab.",
+      "Eli hängt unter dem Block."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er stützt sich auf den Block.",
+      "Seine Hände dienen als Stütze."
+    ],
+    "warum": "Die Hände liegen oben und tragen Gewicht. Beim Hängen wäre Eli unter den Griffen.",
+    "wechsel": "Vertausche im Spiel die beiden Hindernisse und beschreibe den neuen Weg.",
+    "pruefen": "Ada klettert am Netz. Es folgt der Stütz am Kasten. Dahinter liegt die Fahne.",
+    "grenze": "Der Plan prüft keine Abstände oder Sicherungen an echten Hindernissen.",
+    "begriff": "Stützen"
+  },
+  {
+    "code": "BS.2.A.1.4e",
+    "klasse": 4,
+    "titel": "Die Form im Flug",
+    "ziel": "Du findest in einer Bildfolge den Moment der Flugfigur.",
+    "wissen": "Beim Absprung vom Gerät erhält die Figur Schwung. In der Flugphase berührt sie weder das Gerät noch die Matte. Danach folgt die Landung.",
+    "auftrag": "Im Spiel zeigt der Turnlehrer einen gesicherten Sprung von Len. Der kräftige Absprung ist zu sehen. Eine Sternform erscheint nur im Flug. Nach der Landung steht Len ruhig.",
+    "folge": [
+      "Len verlässt das Sprunggerät mit Schwung.",
+      "Len bildet in der Luft einen Stern.",
+      "Len steht nach der Landung ruhig auf der Matte."
+    ],
+    "tipp": "Wann berührt Len keine Unterlage?",
+    "schritt": "Das Sternbild liegt zwischen Gerät und Matte.",
+    "beispiel": "Der Absprung bringt Len in die Luft. Dort erscheint der Stern. Erst auf der Matte ist die Landung abgeschlossen.",
+    "frage": "Auf einem Foto hält Eva den Körper gerade. Beide Füsse sind noch auf dem Sprungbrett. Welche Phase zeigt das Foto?",
+    "antworten": [
+      "Es zeigt Eva vor dem Flug.",
+      "Es zeigt Eva mitten im Flug."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Foto zeigt noch keinen Flug.",
+      "Eva steht noch auf dem Brett."
+    ],
+    "warum": "Eva berührt noch das Brett. In der Flugphase berührt sie weder Brett noch Matte.",
+    "wechsel": "Wie müsste ein Foto aussehen, das Evas gerade Form in der Luft belegt?",
+    "pruefen": "Eva ist gestreckt und berührt weder Brett noch Matte.",
+    "grenze": "Ein Standbild verrät weder die Kraft beim Absprung noch die Qualität der Landung.",
+    "begriff": "Flugphase"
+  },
+  {
+    "code": "BS.2.A.1.4f",
+    "klasse": 5,
+    "titel": "Der Weg ohne Umweg",
+    "ziel": "Du wählst für die Spielfigur eine günstige Hindernisfolge ohne unnötige Wege.",
+    "wissen": "Ein direkter Anschluss spart Wege. Dafür muss der Ausgang eines Hindernisses zum Eingang des nächsten passen. Die Turnlehrperson bestimmt die erlaubten Wege.",
+    "auftrag": "Im geprüften Spielplan der Turnlehrerin startet Sam beim Haus und endet am See. Alle Hindernisse gehören einmal dazu. Ein Rückweg kostet Kraft.",
+    "folge": [
+      "Die Bank führt Sam vom Haus zum Brunnen.",
+      "Das Netz verbindet Brunnen und Turm.",
+      "Der Kasten führt Sam vom Turm zum See."
+    ],
+    "tipp": "Welches Hindernis beginnt am Start?",
+    "schritt": "Der Ausgang der Bank ist der Eingang zum Netz.",
+    "beispiel": "Die Bank endet am Brunnen. Dort beginnt das Netz zum Turm. Von da führt der Kasten ohne Rückweg zum See.",
+    "frage": "Der bisherige Weg endet am Stern. Zwei Wege führen zur Fahne. Einer beginnt am Stern, der andere am entfernten Mond. Welcher spart den Umweg?",
+    "antworten": [
+      "Der Weg ab dem Mond spart den Umweg.",
+      "Der Weg ab dem Stern spart den Umweg."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Weg vom Stern ist direkt.",
+      "Am Stern geht es direkt weiter."
+    ],
+    "warum": "Am Stern geht es direkt weiter. Zum Mond wäre ein zusätzlicher Weg nötig.",
+    "wechsel": "Das Netz endet neu am Tor. Wo müsste der Kasten beginnen, damit die Wege wieder anschliessen?",
+    "pruefen": "Der Weg über den Kasten müsste am Tor beginnen.",
+    "grenze": "Weniger Weg im Plan bedeutet noch keinen geringeren Kraftaufwand an echten Geräten.",
+    "begriff": "Anschluss"
+  },
+  {
+    "code": "BS.2.A.1.5a",
+    "klasse": 1,
+    "titel": "Ein mulmiges Gefühl",
+    "ziel": "Du findest Worte für das Gefühl einer Spielfigur vor einer Mutprobe.",
+    "wissen": "Angst kann vor Gefahr warnen. Eine Figur darf Stopp sagen und bei der Lehrerin bleiben.",
+    "auftrag": "Im Spiel sieht Lia bei der Turnlehrerin eine hohe Bank. Lia denkt, sie könnte fallen. Nach ihrem Stopp ist sie froh.",
+    "folge": [
+      "Lia sieht die hohe Bank.",
+      "Lia hat Angst und sagt Stopp.",
+      "Lia ist froh, am Boden zu bleiben."
+    ],
+    "tipp": "Was macht Lia Angst?",
+    "schritt": "Das gute Gefühl kommt nach dem Stopp.",
+    "beispiel": "Lia sieht die Höhe. Sie hat Angst vor einem Fall und sagt Stopp. Danach ist sie froh.",
+    "frage": "Tim freut sich im Spiel auf das Fest und lacht. Welches Gefühl passt dazu?",
+    "antworten": [
+      "Tim fühlt Angst.",
+      "Tim fühlt Freude."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er ist froh.",
+      "Tim freut sich."
+    ],
+    "warum": "Tim freut sich auf das Fest. Sein Lachen passt zu dieser Freude.",
+    "wechsel": "Erfinde einen Satz, mit dem Lia der Lehrerin ihre Angst erklärt.",
+    "pruefen": "Ich habe Angst vor der hohen Bank. Ich bleibe hier.",
+    "grenze": "Nur Lia im Spiel sagt, wie sie sich fühlt. Das Spiel bewertet keinen Mut.",
+    "begriff": "Angst"
+  },
+  {
+    "code": "BS.2.A.1.5b",
+    "klasse": 2,
+    "titel": "Die Lücke zwischen den Matten",
+    "ziel": "Du erklärst mit der Turnlehrerin eine Gefahr im Spiel.",
+    "wissen": "Ein Risiko ist die Möglichkeit, dass etwas schiefgeht. Eine Lücke zwischen Matten kann zum Stolpern führen.",
+    "auftrag": "Im Spiel bleibt das Gerät gesperrt. Die Turnlehrerin fragt Jan, was er bei den Matten sieht, was passieren könnte und wer die Stelle prüfen muss.",
+    "folge": [
+      "Jan sieht einen Spalt zwischen den Matten.",
+      "Jan denkt an eine Stolpergefahr.",
+      "Jan bittet die Turnlehrerin, die Stelle zu prüfen."
+    ],
+    "tipp": "Was sieht Jan wirklich?",
+    "schritt": "Der Spalt ist sichtbar. Das Stolpern könnte erst passieren.",
+    "beispiel": "Jan sieht den Spalt. Er erkennt, dass dort jemand stolpern könnte. Die Turnlehrerin soll die Stelle prüfen.",
+    "frage": "Auf dem Weg liegt ein Ball. Niemand ist dort. Was ist auf dem Bild zu sehen?",
+    "antworten": [
+      "Der Ball liegt auf dem Weg.",
+      "Eine Figur ist über den Ball gefallen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Man sieht den Ball auf dem Weg.",
+      "Auf dem Weg liegt ein Ball."
+    ],
+    "warum": "Der Ball ist zu sehen. Dass jemand darüber stolpert, ist nur eine Möglichkeit.",
+    "wechsel": "Was könnte Jan beim Ball zur Turnlehrerin sagen?",
+    "pruefen": "Da liegt ein Ball im Weg. Wir warten, bis du den Weg geprüft hast.",
+    "grenze": "Die Zeichnung zeigt nur eine mögliche Gefahr. Geräte gibt die Turnlehrperson frei.",
+    "begriff": "Risiko"
+  },
+  {
+    "code": "BS.2.A.1.5c",
+    "klasse": 4,
+    "titel": "Welche Bahn passt zu Uma?",
+    "ziel": "Du vergleichst die Erfahrung der Spielfigur mit einer neuen Aufgabe.",
+    "wissen": "Für eine realistische Einschätzung zählt, was schon sicher gelingt und was neu ist. Eine Pause oder eine einfachere Wahl ist jederzeit möglich.",
+    "auftrag": "Im Spiel kennt Uma nur eine feste Bank. Vor dem Wackelbrett ist sie unsicher. Die Turnlehrerin fragt erst nach Vertrautem, dann nach dem Unterschied und schliesslich nach Umas Wunsch.",
+    "folge": [
+      "Uma kennt die feste Bank.",
+      "Das Kippen des Bretts ist für Uma neu.",
+      "Uma wünscht sich die vertraute Bank."
+    ],
+    "tipp": "Was hat Uma schon erlebt?",
+    "schritt": "Das Kippen erklärt Umas Wunsch.",
+    "beispiel": "Uma kennt eine feste Unterlage. Das Kippen wäre neu. Deshalb bittet sie um die Bank, die sie schon kennt.",
+    "frage": "Reto kennt bisher nur die breite Spur. Auf der schmalen fühlt er sich unsicher. Welche Wahl passt zu seiner Erfahrung?",
+    "antworten": [
+      "Reto wählt die schmale Spur, weil sie neu ist.",
+      "Reto bittet um die breite Spur."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er wählt die breite Spur.",
+      "Reto bleibt bei der breiten Bahn."
+    ],
+    "warum": "Nur die breite Spur ist Reto vertraut. Er darf seine Unsicherheit ernst nehmen.",
+    "wechsel": "Wie kann Uma reagieren, wenn sie auch die Bank heute nicht möchte?",
+    "pruefen": "Sie sagt der Turnlehrerin, dass sie heute lieber zuschaut.",
+    "grenze": "Die Wahl im Spiel stellt keine Eignung für eine echte Gerätebahn fest.",
+    "begriff": "Einschätzung"
+  },
+  {
+    "code": "BS.2.A.1.5d",
+    "klasse": 6,
+    "titel": "Ein Stopp trotz Jubel",
+    "ziel": "Du begründest, wann eine Figur einen riskanten Plan unterbricht.",
+    "wissen": "Eine verrutschte Matte kann eine Lücke im Schutzbereich hinterlassen. Die Turnlehrperson muss den Aufbau prüfen und neu freigeben. Anfeuern ändert daran nichts.",
+    "auftrag": "Im Spiel wartet Niki vor dem Gerät. Die Gruppe jubelt. Niki bemerkt eine verschobene Matte. Die Turnlehrerin kann den Mangel erst nach Nikis Meldung prüfen.",
+    "folge": [
+      "Niki entdeckt die verschobene Matte.",
+      "Niki bleibt stehen und meldet den Mangel sofort.",
+      "Die Turnlehrerin prüft den gesperrten Aufbau."
+    ],
+    "tipp": "Was hat sich am Aufbau verändert?",
+    "schritt": "Die Prüfung setzt Nikis Meldung voraus.",
+    "beispiel": "Niki sieht die verschobene Matte und meldet sie vom Warteplatz aus. Daraufhin prüft die Turnlehrerin den Aufbau.",
+    "frage": "Bei Dan fehlt nach einer Reparatur noch die Freigabe. Sein Team ruft zum Start. Was passt zum Sicherheitsplan?",
+    "antworten": [
+      "Dan wertet den Zuruf als Freigabe.",
+      "Dan wartet auf die Freigabe der Turnlehrperson."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Dan bleibt am Warteplatz.",
+      "Er wartet auf die Lehrperson."
+    ],
+    "warum": "Die Gruppe kann die fachliche Prüfung und Freigabe nicht ersetzen.",
+    "wechsel": "Formuliere Nikis Antwort, wenn jemand die Meldung unnötig findet.",
+    "pruefen": "Die Matte ist verrutscht. Wir warten, bis die Turnlehrerin den Aufbau geprüft und freigegeben hat.",
+    "grenze": "Der Spielentscheid ersetzt keine Prüfung der Geräte oder des Schutzbereichs vor Ort.",
+    "begriff": "Schutzbereich"
+  },
+  {
+    "code": "BS.2.A.1.6a",
+    "klasse": 1,
+    "titel": "Ein Wink für Jo",
+    "ziel": "Du ordnest die Zeichen, mit denen Mia Jo im Spiel führt.",
+    "wissen": "Ein Zeichen kann eine Richtung zeigen. Mia und Jo kennen die gleiche Regel. Eine offene Hand heisst Halt.",
+    "auftrag": "Die Sportlehrerin betreut das Spiel. Mia führt Jo zur Blume und hält ihn dort mit einem Zeichen an. Dann geht es zum Baum.",
+    "folge": [
+      "Mia zeigt zur Blume.",
+      "Bei der Blume zeigt Mia die offene Hand.",
+      "Mia zeigt zum Baum."
+    ],
+    "tipp": "Wo hält Jo an?",
+    "schritt": "Mia zeigt die offene Hand, bevor es zum Baum weitergeht.",
+    "beispiel": "Mia zeigt zur Blume. Dort hebt sie die offene Hand und Jo hält an. Dann zeigt Mia zum Baum.",
+    "frage": "In Bens Spiel ist die offene Hand das Zeichen für Halt. Vor dem Tor sieht er sie. Was bedeutet sie?",
+    "antworten": [
+      "Ben soll anhalten.",
+      "Ben soll zum Tor gehen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das heisst Halt.",
+      "Ben bleibt stehen."
+    ],
+    "warum": "Für alle Figuren gilt das gleiche Zeichen für Halt.",
+    "wechsel": "Erfinde ein Geräusch für Halt und erkläre es den Figuren.",
+    "pruefen": "Beim Klang der Glocke halten alle an.",
+    "grenze": "Ein bekanntes Zeichen im Spiel garantiert keine sichere Führung im Turnraum.",
+    "begriff": "Zeichen"
+  },
+  {
+    "code": "BS.2.A.1.6b",
+    "klasse": 2,
+    "titel": "Ein Ja und ein Nein",
+    "ziel": "Du planst, was die Figuren vor einer Trageszene klären müssen.",
+    "wissen": "Beim Tragen zählt das Einverständnis aller. Auch nach einem Ja darf jede Figur Stopp sagen. Die Turnlehrperson leitet und sichert die Szene.",
+    "auftrag": "Die Turnlehrerin fragt im Spiel zuerst die Figur, die getragen würde. Dann fragt sie das Tragteam. Ein Nein beendet den Plan vor dem Start.",
+    "folge": [
+      "Ari sagt Ja und möchte getragen werden.",
+      "Mia aus dem Tragteam sagt Nein.",
+      "Die Turnlehrerin streicht die Trageszene."
+    ],
+    "tipp": "Wessen Wunsch kommt zuerst?",
+    "schritt": "Mias Nein beendet die Planung.",
+    "beispiel": "Ari stimmt zu. Danach sagt Mia Nein. Weil alle einverstanden sein müssen, fällt die Trageszene aus.",
+    "frage": "Vor dem Start ändert Leni ihr Ja in ein Nein. Was gilt jetzt?",
+    "antworten": [
+      "Ihr Nein gilt jetzt.",
+      "Das erste Ja gilt weiter."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Leni darf Nein sagen.",
+      "Es gilt das Nein."
+    ],
+    "warum": "Leni darf ihre Meinung ändern. Ohne ihr Ja beginnt die Szene nicht.",
+    "wechsel": "Welche andere Rolle könnte Mia im Spiel freiwillig übernehmen?",
+    "pruefen": "Mia könnte auf dem Plan die Namen der Figuren vorlesen.",
+    "grenze": "Ein Ja allein macht Tragen nicht sicher. Die Karten zeigen keine Tragetechnik.",
+    "begriff": "Einverständnis"
+  },
+  {
+    "code": "BS.2.A.1.6c",
+    "klasse": 3,
+    "titel": "Die Bank im Hallenplan",
+    "ziel": "Du verknüpfst Gerätenamen, Transport und Standort auf einem Plan.",
+    "wissen": "Ein Aufbauplan zeigt, welches Gerät an welchen Ort gehört. Für den Transport legt die Turnlehrperson Team und Weg fest. Sie prüft den fertigen Aufbau.",
+    "auftrag": "Im Hallenspiel soll eine Langbank auf das grüne Feld. Der Turnlehrer erteilt den Transportauftrag erst, wenn das Team das richtige Gerät benannt hat.",
+    "folge": [
+      "Das Team erkennt die Langbank und nennt ihren Namen.",
+      "Das Team bringt die Langbank unter Anleitung zum Feld.",
+      "Der Turnlehrer prüft den Aufbau am grünen Feld."
+    ],
+    "tipp": "Was muss das Team vor dem Auftrag wissen?",
+    "schritt": "Die Bank muss für die letzte Prüfung schon am Ziel sein.",
+    "beispiel": "Das Team nennt die Langbank. Erst jetzt folgt der angeleitete Transport. Der Turnlehrer prüft den Standort und die Sicherung.",
+    "frage": "Der neue Plan zeigt einen Kasten im roten Feld. Welches Gerät gehört auf die rote Fläche?",
+    "antworten": [
+      "Dort steht der Kasten.",
+      "Dort steht die Langbank."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Kasten gehört dorthin.",
+      "Auf Rot gehört ein Kasten."
+    ],
+    "warum": "Das rote Feld ist im neuen Plan dem Kasten zugeordnet.",
+    "wechsel": "Das grüne Feld ist gesperrt. Wie kann das Team vor dem Transport reagieren?",
+    "pruefen": "Es wartet auf einen neuen Plan des Turnlehrers.",
+    "grenze": "Der Spielplan legt weder die Tragweise noch die Teamgrösse für echte Geräte fest.",
+    "begriff": "Aufbauplan"
+  },
+  {
+    "code": "BS.2.A.1.6d",
+    "klasse": 4,
+    "titel": "Hilfe oder Sicherung?",
+    "ziel": "Du unterscheidest im Spiel zwischen Helfen und Sichern.",
+    "wissen": "Beim Helfen unterstützt jemand die Bewegung direkt. Beim Sichern ist eine geschulte Person bereit, bei Gefahr einzugreifen. Beides braucht Anleitung und Aufsicht.",
+    "auftrag": "Im Spiel betreut die Turnlehrerin ein eingewiesenes Paar. Beim ersten Bild braucht Ida aktive Hilfe. Im zweiten reicht Bereitschaft. Die Aufgabe endet erst mit dem sicheren Stand.",
+    "folge": [
+      "Idas Partnerin unterstützt die Bewegung direkt.",
+      "Die Partnerin bleibt zum Eingreifen bereit.",
+      "Ida steht sicher und die Szene endet."
+    ],
+    "tipp": "Wann ist direkte Unterstützung gewünscht?",
+    "schritt": "Die Bereitschaft bleibt bis zum Schluss nötig.",
+    "beispiel": "Zuerst hilft die Partnerin aktiv. Dann sichert sie aufmerksam weiter. Erst beim sicheren Stand endet die Szene.",
+    "frage": "Im Film ist die Turnlehrerin bereit, bei Gefahr einzugreifen. Tom führt die Bewegung ohne ihre Hilfe aus. Welche Rolle hat sie?",
+    "antworten": [
+      "Die Turnlehrerin sichert Tom.",
+      "Die Turnlehrerin unterstützt Toms Bewegung direkt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie übernimmt die Sicherung.",
+      "Sie sichert Tom."
+    ],
+    "warum": "Sie ist zum Eingreifen bereit. Tom braucht keine direkte Unterstützung.",
+    "wechsel": "Erfinde einen Satz, der aktive Hilfe im Spiel erkennbar macht.",
+    "pruefen": "Die Turnlehrerin unterstützt Toms Bewegung direkt.",
+    "grenze": "Das Unterscheiden der Rollen befähigt niemanden, eine echte Turnbewegung zu sichern.",
+    "begriff": "Sichern"
+  },
+  {
+    "code": "BS.2.A.1.6e",
+    "klasse": 5,
+    "titel": "Der passende Hilfsgriff",
+    "ziel": "Du ordnest eine geprüfte Hilfe der richtigen Geräteszene zu.",
+    "wissen": "Ein Hilfsgriff passt jeweils zu einer bestimmten Bewegung. Die Turnlehrperson wählt ihn aus. Passende Matten und freie Flächen bleiben zusätzlich nötig.",
+    "auftrag": "Im Spiel ist die Hilfe für den Handstand bestätigt. Der Film wechselt zum Reck. Der Turnlehrer kontrolliert jetzt die Fläche, bevor er die passende neue Hilfe zeigt.",
+    "folge": [
+      "Der Film wechselt vom Handstand zum Reck.",
+      "Der Turnlehrer prüft Matten und freie Fläche am Reck.",
+      "Er zeigt die passende Hilfe für die Reckübung."
+    ],
+    "tipp": "Welcher Wechsel macht eine neue Prüfung nötig?",
+    "schritt": "Vor der neuen Hilfe kontrolliert der Lehrer den Raum.",
+    "beispiel": "Am Reck beginnt eine andere Aufgabe. Der Turnlehrer prüft zuerst die Umgebung. Dann zeigt er die Hilfe für genau diese Bewegung.",
+    "frage": "Ein zweiter Film zeigt eine andere Bewegung am gleichen Gerät. Wer entscheidet über den passenden Griff?",
+    "antworten": [
+      "Die Spielfigur bestimmt das allein.",
+      "Die Turnlehrperson trifft die neue Wahl."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Turnlehrperson entscheidet.",
+      "Die Lehrperson wählt den Griff."
+    ],
+    "warum": "Auch am selben Gerät kann sich die nötige Unterstützung ändern.",
+    "wechsel": "Was bleibt nötig, wenn die Hilfe bereits geklärt ist?",
+    "pruefen": "Die Lehrperson prüft zusätzlich die Matten und den freien Bereich.",
+    "grenze": "Die Karten beschreiben keinen Griff und ersetzen die praktische Einweisung nicht.",
+    "begriff": "Hilfsgriff"
+  },
+  {
+    "code": "BS.2.B.1.1a",
+    "klasse": 1,
+    "titel": "Der Arm der Holzfigur",
+    "ziel": "Du vergleichst, wie weit der Arm einer Spielfigur gebeugt ist.",
+    "wissen": "Der Ellbogen ist ein Gelenk. Beim Beugen kommt die Hand näher zur Schulter. Der Oberarm bleibt im Spiel ruhig.",
+    "auftrag": "Die Holzfigur beugt den Arm immer weiter. Ordne die Bilder vom geraden bis zum stark gebeugten Arm.",
+    "folge": [
+      "Der Arm ist noch gerade.",
+      "Die Hand kommt der Schulter näher.",
+      "Die Hand ist der Schulter am nächsten."
+    ],
+    "tipp": "Achte auf den Abstand zur Schulter.",
+    "schritt": "Der Abstand wird im Film kleiner.",
+    "beispiel": "Der gerade Arm steht am Anfang. Die Hand kommt näher. Zum Schluss ist der Abstand am kleinsten.",
+    "frage": "Bei einer anderen Figur wird der gebeugte Arm wieder gerade. Was passiert mit der Hand?",
+    "antworten": [
+      "Sie kommt der Schulter näher.",
+      "Sie entfernt sich von der Schulter."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Hand ist weiter weg.",
+      "Der Abstand zur Schulter wächst."
+    ],
+    "warum": "Beim Strecken wird der Abstand wieder grösser.",
+    "wechsel": "Beschreibe den Arm der Holzfigur in der Mitte des Films.",
+    "pruefen": "Der Arm ist schon etwas gebeugt.",
+    "grenze": "Das Gelenk der Holzfigur zeigt keine persönliche Bewegungsgrenze.",
+    "begriff": "Gelenk"
+  },
+  {
+    "code": "BS.2.B.1.1b",
+    "klasse": 2,
+    "titel": "Die Hände tragen mit",
+    "ziel": "Du erkennst im Modell, wann aus einer Berührung ein Stütz wird.",
+    "wissen": "Beim Stütz tragen die Hände Gewicht. Die Fläche im Spiel leuchtet nur dann, wenn die Hände Gewicht tragen. Die Arme können dabei gerade oder gebeugt sein.",
+    "auftrag": "Im Spiel der Turnlehrerin berühren die Hände zuerst nur die Fläche. Dann tragen sie Gewicht. Erst jetzt beugt die Figur den Ellbogen und stützt sich weiter ab.",
+    "folge": [
+      "Die Hände berühren die dunkle Fläche.",
+      "Die Hände tragen mit und das Licht geht an.",
+      "Der Ellbogen ist gebeugt und das Licht bleibt an."
+    ],
+    "tipp": "Wofür steht das Licht?",
+    "schritt": "Bei der blossen Berührung bleibt es dunkel.",
+    "beispiel": "Zuerst berühren die Hände die Fläche. Sobald sie Gewicht tragen, leuchtet sie. Beim Beugen bleibt der Stütz erhalten.",
+    "frage": "Die Fläche leuchtet nur, wenn die Hände Gewicht tragen. Im neuen Bild leuchtet sie trotz gerader Arme. Tragen die Hände mit?",
+    "antworten": [
+      "Nein, gerade Arme zeigen nur eine Berührung.",
+      "Ja, das Licht zeigt den Stütz."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ja, die Hände tragen Gewicht.",
+      "Die Hände stützen die Figur."
+    ],
+    "warum": "Das Licht zeigt, dass die Hände Gewicht tragen. Das geht auch mit geraden Armen.",
+    "wechsel": "Beschreibe ein Bild mit gebeugtem Arm ohne Stütz.",
+    "pruefen": "Der Arm ist gebeugt und die Fläche unter den Händen bleibt dunkel.",
+    "grenze": "Das Licht zeigt keine echte Belastung der Handgelenke.",
+    "begriff": "Stütz"
+  },
+  {
+    "code": "BS.2.B.1.1c",
+    "klasse": 3,
+    "titel": "Zwei Zeichen für den Handstütz",
+    "ziel": "Du prüfst in einem Modell, ob Handstütz und Körperspannung zusammenkommen.",
+    "wissen": "Beim Handstütz tragen die Hände Gewicht. Dafür steht im Spiel das Handzeichen. Körperspannung hilft der Figur, ihre Form zu halten. Die Linie zeigt die stabile Form.",
+    "auftrag": "Die Turnlehrerin zeigt im Spiel eine gesicherte Stützfigur. Das Handzeichen ist schon da. Eine Linie kommt dazu, sobald die Form stabil ist. Danach friert das Bild ein.",
+    "folge": [
+      "Das Handzeichen leuchtet allein.",
+      "Die Linie erscheint neben dem Handzeichen.",
+      "Beide Zeichen bleiben im Standbild sichtbar."
+    ],
+    "tipp": "Was bedeutet die Linie?",
+    "schritt": "Zuerst ist nur das Tragen auf den Händen markiert.",
+    "beispiel": "Das Handzeichen meldet den Stütz. Die Linie ergänzt die stabile Form. Im Standbild sieht man beide Merkmale zusammen.",
+    "frage": "Bei einer Bodenfigur markiert eine Linie die stabile Form. Weitere Zeichen fehlen. Welcher Hinweis fehlt für einen Handstütz?",
+    "antworten": [
+      "Das Zeichen für tragende Hände fehlt.",
+      "Die Linie für eine stabile Form fehlt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Handzeichen fehlt.",
+      "Es fehlt der Hinweis auf die Hände."
+    ],
+    "warum": "Eine stabile Form ist auch ohne Handstütz möglich.",
+    "wechsel": "Wie sähe das Standbild aus, wenn nur der Stütz gemeldet würde?",
+    "pruefen": "Das Handzeichen wäre zu sehen. Die Linie würde fehlen.",
+    "grenze": "Das Modell kann weder Muskelspannung messen noch einen Handstand absichern.",
+    "begriff": "Körperspannung"
+  },
+  {
+    "code": "BS.2.B.1.1d",
+    "klasse": 3,
+    "titel": "Zwei Ziele im Wochenplan",
+    "ziel": "Du ordnest Aufgaben für Kraft und Beweglichkeit in einem Wochenplan.",
+    "wissen": "Die Beweglichkeit bestimmt mit, wie weit sich ein Gelenk bewegen lässt. Kraft hilft beim Halten einer Form. Die Sportlehrperson passt Aufgaben nach Rückmeldungen an.",
+    "auftrag": "Eve möchte im Spiel beweglich und kräftig bleiben. Ihr Sportlehrer zeigt zuerst eine Armbewegung und dann eine Aufgabe zum Halten. Am Schluss besprechen beide, was gut passte.",
+    "folge": [
+      "Eve sieht den Bogen der Armbewegung.",
+      "Eve sieht, wie die Figur eine Form hält.",
+      "Eve und der Lehrer besprechen, was gut passte."
+    ],
+    "tipp": "Welches Ziel passt zum Bogen?",
+    "schritt": "Das Halten steht nach der Bewegung.",
+    "beispiel": "Der Bogen zeigt die Beweglichkeit. Das Halten fordert Kraft. Danach besprechen Eve und der Lehrer, wie die Aufgaben zu Eve passen.",
+    "frage": "In Finns Plan fehlt eine Aufgabe für die Kraft. Welches Bild passt dazu?",
+    "antworten": [
+      "Ein Pfeil zeigt den Bewegungsumfang am Knie.",
+      "Eine Figur hält eine Form gegen die Schwerkraft."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Halten einer Form passt.",
+      "Die Figur hält ihre Position."
+    ],
+    "warum": "Das Halten gegen die Schwerkraft braucht Muskelkraft. Der Pfeil zeigt die Beweglichkeit des Knies.",
+    "wechsel": "Welche Frage könnte Eve vor einer Änderung des Plans stellen?",
+    "pruefen": "Welche Aufgabe passt zu mir, wenn mir das Halten noch schwerfällt?",
+    "grenze": "Der Wochenplan gibt keine Belastung vor. Fortschritte lassen sich daraus nicht ablesen.",
+    "begriff": "Beweglichkeit"
+  },
+  {
+    "code": "BS.2.B.1.2a",
+    "klasse": 1,
+    "titel": "Die Stoffpuppe wird wach",
+    "ziel": "Du erkennst im Spiel eine lockere und eine gespannte Figur.",
+    "wissen": "Eine lockere Stoffpuppe hängt schlaff. Mit Spannung kann die Spielfigur eine feste Form halten.",
+    "auftrag": "Im Spiel schläft Pina als schlaffe Puppe. Die Musik weckt sie. Beim letzten Ton wird sie wieder locker.",
+    "folge": [
+      "Pinas Arme hängen im Schlaf herunter.",
+      "Pina ist wach und hält eine feste Form.",
+      "Pinas Arme hängen wieder locker."
+    ],
+    "tipp": "Wie sehen Pinas Arme im Schlaf aus?",
+    "schritt": "Nur in der Mitte hält Pina die Form.",
+    "beispiel": "Schlafend ist Pina locker. Zur Musik hält sie ihre Form. Am Ende lässt die Spannung wieder nach.",
+    "frage": "Max hält im Spiel die Arme seitlich ausgestreckt. Wie gelingt ihm das?",
+    "antworten": [
+      "Max spannt seine Muskeln an.",
+      "Max lässt die Arme schlaff hängen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Max spannt die Muskeln an.",
+      "Max hält die Arme mit Spannung."
+    ],
+    "warum": "Mit Muskelspannung kann Max die Arme ausgestreckt halten.",
+    "wechsel": "Erfinde ein Bild für die lockere Pina nach der Musik.",
+    "pruefen": "Pina sitzt da und ihre Arme hängen locker herab.",
+    "grenze": "Die Puppe zeigt zwei Formen. Sie spürt keine Muskeln.",
+    "begriff": "Spannung"
+  },
+  {
+    "code": "BS.2.B.1.2b",
+    "klasse": 3,
+    "titel": "Ein stilles I",
+    "ziel": "Du unterscheidest eine gehaltene I-Pose von einem kurzen geraden Moment.",
+    "wissen": "In der I-Pose bildet der gespannte Körper eine gerade Linie. Statisch heisst, dass die Figur die Form eine Weile ohne Bewegung hält.",
+    "auftrag": "Im Spiel der Turnlehrerin wechselt Noa von einer runden Form in ein gerades I. Die Kamera zeigt, wie Noa das I erreicht und eine Weile still hält.",
+    "folge": [
+      "Noas Rücken ist noch rund.",
+      "Noa erreicht die gerade Linie.",
+      "Noa hält das I immer noch unverändert."
+    ],
+    "tipp": "Welcher Buchstabe hat eine gerade Form?",
+    "schritt": "Das erste gerade Bild allein zeigt noch kein Halten.",
+    "beispiel": "Noa beginnt mit rundem Rücken. Dann bildet der Körper eine gerade Linie. Noa hält diese Form eine Weile.",
+    "frage": "Luz bewegt sich ohne Halt durch eine gerade Form und wird sofort wieder rund. Was fehlt für eine statische I-Pose?",
+    "antworten": [
+      "Die gerade Form kommt gar nicht vor.",
+      "Die gerade Form wird nicht gehalten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es fehlt das Halten.",
+      "Luz bleibt nicht im I."
+    ],
+    "warum": "Luz ist kurz gerade. Für eine statische Pose müsste die Form eine Weile gleich bleiben.",
+    "wechsel": "Beschreibe zwei Bilder, die ein gehaltenes I zeigen sollen.",
+    "pruefen": "Beide zeigen dieselbe gerade Form. Im Spiel steht dabei, dass Noa dazwischen still bleibt.",
+    "grenze": "Ein einzelnes Bild beweist weder die Dauer noch die Spannung einer echten Pose.",
+    "begriff": "I-Pose"
+  },
+  {
+    "code": "BS.2.B.1.2c",
+    "klasse": 4,
+    "titel": "Drei Formen im Schwung",
+    "ziel": "Du erkennst drei Körperformen in einer bewegten Spielfigur.",
+    "wissen": "Die Kernpose I ist gerade. Beim C+ rundet sich der Rücken. Beim C− zeigt sich der Bogen zur anderen Seite. Die Zeichen beschreiben Formen im Film.",
+    "auftrag": "Die Turnlehrerin zeigt im Spiel einen Schwung an den Ringen in Zeitlupe. Der Rücken der Figur ist zuerst rund, dann gerade. Am Ende bildet er einen Bogen zur anderen Seite.",
+    "folge": [
+      "Die Figur zeigt das C+.",
+      "Der Körper bildet kurz ein I.",
+      "Die Figur erreicht das C−."
+    ],
+    "tipp": "Welche Form zeigt den runden Rücken?",
+    "schritt": "Zwischen den beiden Bögen liegt die gerade Form.",
+    "beispiel": "Der runde Rücken gehört zum C+. Auf dem Weg zum anderen Bogen erscheint das I. Der Gegenbogen ist das C−.",
+    "frage": "Ein Film läuft rückwärts vom C− über eine gerade Form zum C+. Welche Pose liegt in der Mitte?",
+    "antworten": [
+      "In der Mitte liegt das I.",
+      "In der Mitte liegt das C+."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das ist die I-Pose.",
+      "Die mittlere Form ist das I."
+    ],
+    "warum": "Die Laufrichtung ändert sich. Die gerade Form zwischen den Bögen bleibt das I.",
+    "wechsel": "Beschreibe einen Ausschnitt, der beim I beginnt und über den runden Rücken zum I zurückführt.",
+    "pruefen": "Die Figur wechselt vom I zum C+ und zurück ins I.",
+    "grenze": "Die Bilder erklären die Formen. Der richtige Zeitpunkt beim echten Schwingen braucht fachliche Anleitung.",
+    "begriff": "Kernpose"
+  }
+]

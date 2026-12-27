@@ -1,6 +1,74 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage() {
+        let app = start()
+        tippe("lernreise-sport", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("station-auftrag", app).label.contains("Fina"))
+        XCTAssertFalse(element("station-weiter", app).exists)
+        tippe("plan-karte-2", app)
+        tippe("plan-karte-1", app)
+        tippe("plan-karte-0", app)
+        tippe("plan-pruefen", app)
+        XCTAssertTrue(finde("plan-ergebnis", app).label.contains("Anfang passt"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-sport", app)
+        tippe("station-vorschlag", app)
+        tippe("plan-verbessern", app)
+        XCTAssertFalse(finde("plan-karte-2", app).isEnabled)
+        tippe("plan-karte-0", app)
+        tippe("plan-karte-1", app)
+        tippe("plan-pruefen", app)
+        XCTAssertTrue(finde("plan-ergebnis", app).label.contains("drei Karten passen"))
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "Er wartet noch", app)
+        tippe("station-pruefen", app)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Formulierung passt"))
+        let bericht = finde("plan-bericht", app).label
+        XCTAssertTrue(bericht.contains("Erster Plan") && bericht.contains("Letzter Plan"))
+        XCTAssertTrue(bericht.contains("Keine Angabe zur Ausführung"))
+    }
+
+    @MainActor func testFreilaufenWechselSperrtDasErsteZielAuchInDerListe() {
+        let app = start()
+        tippe("lernreise-sport", app)
+        tippe("sport-taktik", app)
+        tippe("taktik-B1", app)
+        tippe("taktik-pruefen", app)
+        XCTAssertTrue(finde("taktik-antwort", app).label.contains("Freier Pass"))
+        tippe("taktik-wechsel", app)
+        XCTAssertTrue(finde("taktik-alt", app).label.contains("B1"))
+        if element("taktik-liste", app).exists { tippe("taktik-liste", app) }
+        XCTAssertTrue(finde("taktik-listenanfang", app).exists)
+        XCTAssertTrue(finde("taktik-B1", app).label.contains("Abwehr"))
+        tippe("taktik-C2", app)
+        tippe("taktik-C1", app)
+        tippe("taktik-pruefen", app)
+        XCTAssertTrue(finde("taktik-antwort", app).label.contains("Abwehr auf B1"))
+        tippe("taktik-leeren", app)
+        tippe("taktik-A2", app)
+        tippe("taktik-pruefen", app)
+        XCTAssertTrue(finde("taktik-vergleich", app).exists)
+    }
+
+    @MainActor func testSportPlanungOhneAngabeOderBewegungsnachweis() {
+        let app = start()
+        tippe("lernreise-sport", app)
+        tippe("station-vorschlag", app)
+        tippe("plan-auslassen", app)
+        tippe("station-weiter", app)
+        tippe("station-optionen", app)
+        tippe("station-wahl-0", app)
+        tippe("station-bestaetigen", app)
+        let bericht = finde("plan-bericht", app).label
+        XCTAssertTrue(bericht.contains("Planvergleiche · 0"))
+        XCTAssertTrue(bericht.contains("nicht beobachtet"))
+        XCTAssertFalse(bericht.contains("Eigene Angabe"))
+    }
+
     @MainActor func testVermutungVorBefundUndErklaerungImForscherheft() {
         let app = start()
         tippe("lernreise-nmg", app)

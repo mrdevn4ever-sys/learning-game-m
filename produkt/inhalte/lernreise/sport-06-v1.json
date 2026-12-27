@@ -1,0 +1,622 @@
+[
+  {
+    "code": "BS.6.A.1.a",
+    "klasse": 1,
+    "titel": "Der Ball im kleinen Hafen",
+    "ziel": "Du planst den Weg einer Spielfigur im Wasser.",
+    "wissen": "Beim Waten berührt immer mindestens ein Fuss den Boden. Im Spiel reicht das Wasser der Figur bis zur Brust. Die Schwimmlehrerin bleibt bei ihr.",
+    "auftrag": "Im Spiel liegt der Ball beim Stern. Nela watet zum Ball und bringt ihn zum Boot. Die Schwimmlehrerin bleibt bei Nela.",
+    "folge": [
+      "Nela watet zum Stern.",
+      "Nela nimmt dort den Ball.",
+      "Nela bringt den Ball zum Boot."
+    ],
+    "tipp": "Wo liegt der Ball?",
+    "schritt": "Nela braucht den Ball für den Weg zum Boot.",
+    "beispiel": "Nela watet erst zum Stern. Dort liegt der Ball. Nun kann sie ihn zum Boot bringen.",
+    "frage": "Milo geht durch das Wasser. Dabei berührt immer ein Fuss den Boden. Was zeigt das Spiel?",
+    "antworten": [
+      "Milo schwebt ohne Bodenkontakt.",
+      "Milo watet."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er watet.",
+      "Milo geht im Wasser."
+    ],
+    "warum": "Milo geht durch das Wasser und behält dabei Kontakt zum Boden.",
+    "wechsel": "Erfinde im Spiel ein neues Ziel für den Ball.",
+    "pruefen": "Nela bringt den Ball zum gelben Fisch.",
+    "grenze": "Die Tiefe im Spiel sagt nichts über ein echtes Becken aus. Kinder brauchen immer Aufsicht am Wasser.",
+    "begriff": "Waten"
+  },
+  {
+    "code": "BS.6.A.1.b",
+    "klasse": 2,
+    "titel": "Die Spur des kleinen Fischs",
+    "ziel": "Du erkennst Schweben, Antrieb und Gleiten im Spiel.",
+    "wissen": "Beim Schweben bleibt die Figur fast am Ort. Ein Beinschlag gibt Antrieb. Beim Gleiten trägt der Schwung sie ohne neuen Schlag weiter. Eine Sprechblase meldet das Atmen.",
+    "auftrag": "Die Schwimmlehrerin begleitet Fin im Spiel. Fin schwebt ruhig und atmet. Ein Beinschlag setzt Fin in Bewegung. Der Schwung reicht bis zum Fisch.",
+    "folge": [
+      "Fin schwebt mit der Sprechblase am Ort.",
+      "Fins Beinschlag sorgt für Antrieb.",
+      "Fin gleitet bis zum Fisch."
+    ],
+    "tipp": "Was bringt Fin vom Ort weg?",
+    "schritt": "Ohne neuen Schlag kommt Fin am Ende trotzdem weiter.",
+    "beispiel": "Am Anfang schwebt Fin und atmet. Der Beinschlag bringt Schwung. Mit diesem Schwung gleitet Fin zum Fisch.",
+    "frage": "Lara bewegt sich im Spiel ohne neuen Schlag vorwärts. Der Schwung trägt sie noch ein Stück. Was zeigt das Bild?",
+    "antworten": [
+      "Lara gleitet.",
+      "Lara schwebt am Ort."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie gleitet weiter.",
+      "Lara ist im Gleiten."
+    ],
+    "warum": "Lara kommt durch den Schwung weiter. Beim Schweben bliebe sie fast am selben Ort.",
+    "wechsel": "Wie könnte ein Bild vom Schweben mit dem Zeichen für Atmen aussehen?",
+    "pruefen": "Fin bleibt am gleichen Ort und die Sprechblase erscheint.",
+    "grenze": "Im Spiel sind Atmung und Auftrieb nur Zeichen. Sie belegen keine Schwimmfähigkeit.",
+    "begriff": "Gleiten"
+  },
+  {
+    "code": "BS.6.A.1.c",
+    "klasse": 3,
+    "titel": "Die Minute am Stern",
+    "ziel": "Du erkennst den Abschnitt des Wasser-Sicherheits-Checks, in dem die Figur am Ort bleibt.",
+    "wissen": "Beim Wasser-Sicherheits-Check bleibt die Figur nach der Rolle eine Minute an derselben Stelle über Wasser. Diese Zeit hilft bei der Orientierung. Erst danach folgt die Schwimmstrecke.",
+    "auftrag": "Im Spiel begleitet die Schwimmlehrerin Juri. Gleich nach der Rolle startet beim Stern eine Uhr. Juri bleibt dort eine Minute über Wasser. Dann beginnt die Schwimmstrecke.",
+    "folge": [
+      "Gleich nach der Rolle startet beim Stern die Uhr.",
+      "Juri bleibt eine Minute beim Stern über Wasser.",
+      "Juri beginnt die Schwimmstrecke."
+    ],
+    "tipp": "Welche Aufgabe gehört zum Uhrzeichen?",
+    "schritt": "Die Minute liegt zwischen Rolle und Strecke.",
+    "beispiel": "Nach der Rolle startet die Uhr. Juri bleibt beim Stern über Wasser. Nach einer Minute schwimmt er los.",
+    "frage": "Mia bleibt im Film zum Wasser-Sicherheits-Check nur eine halbe Minute am Ort. Ist der Zeitabschnitt vollständig?",
+    "antworten": [
+      "Nein, eine halbe Minute fehlt.",
+      "Ja, eine halbe Minute genügt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, es fehlen noch dreissig Sekunden.",
+      "Die Minute ist noch nicht voll."
+    ],
+    "warum": "Zwei halbe Minuten ergeben eine ganze Minute.",
+    "wechsel": "Erfinde ein Bildzeichen für die Orientierung während der Minute.",
+    "pruefen": "Ein kleiner Kompass erscheint bei der Uhr über dem Stern.",
+    "grenze": "Das Zeitzeichen ist keine Prüfung. Auch nach bestandenem Check brauchen Kinder Aufsicht.",
+    "begriff": "Orientierung"
+  },
+  {
+    "code": "BS.6.A.1.d",
+    "klasse": 4,
+    "titel": "Zwei Längen bis zum Ausstieg",
+    "ziel": "Du prüfst, ob die Spielstrecke des Wasser-Sicherheits-Checks bis zum Ausstieg reicht.",
+    "wissen": "Beim Wasser-Sicherheits-Check folgen auf die Minute am Ort 50 Meter Schwimmen in frei gewählter Technik und der Ausstieg. Die Teile schliessen ohne Pause aneinander an.",
+    "auftrag": "Die Schwimmlehrerin zeigt im Spiel eine Bahn von 25 Metern. Janas Strecke beginnt nach der Minute bei der Sonne. Am anderen Ende ist ein Mond. Der Ausstieg liegt bei der Sonne.",
+    "folge": [
+      "Jana schwimmt von der Sonne zum Mond.",
+      "Jana schwimmt ohne Pause zur Sonne zurück.",
+      "Jana steigt bei der Sonne aus."
+    ],
+    "tipp": "Wie weit ist es auf der Bahn zum Mond und zurück?",
+    "schritt": "Nach dem Hinweg fehlt noch eine ganze Länge.",
+    "beispiel": "Einmal hin und zurück sind zweimal 25 Meter. Nach diesen 50 Metern steigt Jana bei der Sonne aus.",
+    "frage": "Edis Spielbahn ist 50 Meter lang. Wie viele ganze Längen ergeben die verlangten 50 Meter?",
+    "antworten": [
+      "Zwei Längen ergeben die Strecke.",
+      "Eine Länge ergibt die Strecke."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Eine Länge genügt.",
+      "Edi braucht eine Bahnlänge."
+    ],
+    "warum": "Der Weg bis zum anderen Ende misst bereits 50 Meter.",
+    "wechsel": "Edi startet an der roten Seite. Gegenüber ist die blaue Seite. Wo liegt sein Ziel?",
+    "pruefen": "Das Ziel und der Ausstieg liegen nach einer Länge auf der blauen Seite.",
+    "grenze": "Eine gerechnete Strecke ist kein bestandener Check. Kinder brauchen weiterhin Wasseraufsicht.",
+    "begriff": "Ausstieg"
+  },
+  {
+    "code": "BS.6.A.1.e",
+    "klasse": 5,
+    "titel": "Zwei Arten zu crawlen",
+    "ziel": "Du unterscheidest Brustcrawl und Rückencrawl im Modell an der Lage und der Atmung.",
+    "wissen": "Bei beiden Crawlarten wechseln sich die Arme ab, ebenso die Beine. Der Körper dreht sich leicht um die Längsachse. Beim Brustcrawl in Bauchlage atmet die Figur seitlich ein. Beim Rückencrawl zeigt das Gesicht nach oben.",
+    "auftrag": "Die Schwimmlehrerin zeigt im Spiel zuerst Lotta in Bauchlage, dann in Rückenlage. Erst nach beiden Filmen vergleicht Lotta die Beinbewegung.",
+    "folge": [
+      "Lotta atmet beim Brustcrawl seitlich ein.",
+      "Beim Rückencrawl zeigt Lottas Gesicht nach oben.",
+      "Lotta erkennt in beiden Filmen wechselnde Beinschläge."
+    ],
+    "tipp": "Welcher Film beginnt in Bauchlage?",
+    "schritt": "Der Vergleich braucht beide Ausschnitte.",
+    "beispiel": "Der seitliche Atemzug gehört zum Brustcrawl in Bauchlage. Dann zeigt das Gesicht nach oben. In beiden Filmen wechseln die Beine.",
+    "frage": "Im Film von Fadi wechseln die Arme. Sein Gesicht zeigt durchgehend nach oben. Welche Crawlart ist zu sehen?",
+    "antworten": [
+      "Fadi schwimmt Rückencrawl.",
+      "Fadi schwimmt Brustcrawl."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Es ist Rückencrawl.",
+      "Er ist in Rückenlage und krault."
+    ],
+    "warum": "Die Arme wechseln bei beiden Arten. Die Gesichtslage spricht für Rückencrawl.",
+    "wechsel": "Welche zwei gemeinsamen Merkmale könnte Lotta ausser dem Beinschlag nennen?",
+    "pruefen": "Die Arme wechseln sich ab und der Körper dreht sich leicht um die Längsachse.",
+    "grenze": "Das Zuordnen der Merkmale belegt keine sichere Atmung im Wasser.",
+    "begriff": "Längsachse"
+  },
+  {
+    "code": "BS.6.A.1.f",
+    "klasse": 6,
+    "titel": "Der Takt beim Brustschwimmen",
+    "ziel": "Du ordnest Armzug, Atmung, Beinschlag und Gleiten im Modell des Brustgleichschlags.",
+    "wissen": "Beim Brustgleichschlag ziehen die Arme als Paar. Gegen Ende des Zugs ist das Einatmen sichtbar. Beide Beine geben gemeinsam den nächsten Antrieb. Es folgt eine Gleitphase.",
+    "auftrag": "Im beaufsichtigten Modellfilm der Schwimmlehrerin startet Rosa mit dem Armzug. Die Szene endet vor dem nächsten Armzug. Die Karten zeigen die Hauptmomente.",
+    "folge": [
+      "Rosa zieht mit beiden Armen. Gegen Ende atmet sie ein.",
+      "Rosas Beine geben zusammen Schwung.",
+      "Rosa gleitet mit gestrecktem Körper weiter."
+    ],
+    "tipp": "Welches Paar gibt den zweiten Antrieb?",
+    "schritt": "Nach dem Beinschlag trägt der Schwung Rosa weiter.",
+    "beispiel": "Zum Armzug gehört das Einatmen. Die Beine übernehmen den Antrieb. Beim anschliessenden Gleiten reicht der vorhandene Schwung.",
+    "frage": "Im Modell von Yusuf folgt auf den gemeinsamen Beinschlag ein Abschnitt ohne neuen Antrieb. Wie heisst er?",
+    "antworten": [
+      "Das ist die Gleitphase.",
+      "Das ist der nächste Armzug."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Yusuf gleitet.",
+      "Es ist die Phase des Gleitens."
+    ],
+    "warum": "Ein Armzug würde neuen Antrieb geben. Im beschriebenen Abschnitt wirkt nur der Schwung weiter.",
+    "wechsel": "Wie beginnt die nächste Runde des Modells nach dem Gleiten?",
+    "pruefen": "Beide Arme ziehen wieder gemeinsam. Gegen Ende des Armzugs ist das Einatmen sichtbar.",
+    "grenze": "Die Karten vereinfachen den zeitlichen Ablauf. Sie prüfen keine echte Koordination im Wasser.",
+    "begriff": "Brustgleichschlag"
+  },
+  {
+    "code": "BS.6.A.1.g",
+    "klasse": 6,
+    "titel": "Zwei Filme über 50 Meter",
+    "ziel": "Du vergleichst die Bewegungsmuster von Wechsel- und Gleichschlag auf zwei Spielstrecken.",
+    "wissen": "Beim Brustcrawl arbeiten Arme und Beine im Wechselschlag. Links und rechts wechseln sich ab. Beim Brustgleichschlag bewegen sich beide Arme zusammen, dann beide Beine. Die Strecke verrät die Technik nicht.",
+    "auftrag": "Der Schwimmlehrer zeigt im Spiel zwei Filme von Dan über je 50 Meter. Der Film mit den wechselnden Armen läuft zuerst. Zum Schluss vergleicht Dan die Beinschläge.",
+    "folge": [
+      "Dan zeigt auf 50 Metern Brustcrawl.",
+      "Dan zeigt auf 50 Metern Brustgleichschlag.",
+      "Dan vergleicht wechselnde und gemeinsame Beinschläge."
+    ],
+    "tipp": "Welche Technik zeigt abwechselnde Armzüge?",
+    "schritt": "Die gleiche Strecke hilft beim Unterscheiden nicht.",
+    "beispiel": "Beim Brustcrawl wechseln die Arme. Darum beginnt dieser Film. Nach dem Brustgleichschlag vergleicht Dan die beiden Beinbewegungen.",
+    "frage": "Emma zieht auf ihrer Bahn jeweils mit beiden Armen zugleich. Dann gibt sie mit beiden Beinen zusammen Schwung. Welchen Stil zeigt der Film?",
+    "antworten": [
+      "Emma zeigt Brustgleichschlag.",
+      "Emma zeigt Brustcrawl."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie schwimmt Brustgleichschlag.",
+      "Es ist der Brustgleichschlag."
+    ],
+    "warum": "Bei Emma arbeiten die Arme paarweise. Beim Brustcrawl würden sie sich abwechseln.",
+    "wechsel": "Wie könnte Dan die Arme in beiden Filmen mit zwei Lampen darstellen?",
+    "pruefen": "Beim Brustcrawl blinken die Lampen abwechselnd. Beim Brustgleichschlag blinken beide zugleich.",
+    "grenze": "Die Modellstrecken bestätigen weder Ausdauer noch eine sichere Technik über 50 Meter.",
+    "begriff": "Wechselschlag"
+  },
+  {
+    "code": "BS.6.B.1.a",
+    "klasse": 1,
+    "titel": "Was berührt das Wasser zuerst?",
+    "ziel": "Du erkennst im Trickfilm, was fusswärts bedeutet.",
+    "wissen": "Fusswärts heisst im Film, dass die Füsse zuerst ins Wasser kommen. Die Schwimmlehrerin hat den Ort geprüft und ist direkt dabei.",
+    "auftrag": "Im Trickfilm hat die Schwimmlehrerin den Ort für den Sprung geprüft und freigegeben. Sie bleibt bei der Figur. Die Figur springt fusswärts und steht am Ende bis zur Brust im Wasser.",
+    "folge": [
+      "Die Figur ist ganz in der Luft.",
+      "Die Füsse berühren zuerst das Wasser.",
+      "Im Stand reicht das Wasser bis zur Brust."
+    ],
+    "tipp": "Was bedeutet fusswärts?",
+    "schritt": "Das Bild mit den Füssen liegt vor dem Stand.",
+    "beispiel": "Zuerst ist die Figur in der Luft. Dann berühren die Füsse das Wasser. Am Ende steht sie im Becken.",
+    "frage": "Ein anderer Film zeigt nur eine Figur, die schon im Wasser steht. Erkennt man daran, ob die Füsse zuerst im Wasser waren?",
+    "antworten": [
+      "Nein, man sieht den ersten Kontakt nicht.",
+      "Ja, das letzte Bild reicht."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, der Anfang fehlt.",
+      "Das sieht man nicht."
+    ],
+    "warum": "Das letzte Bild zeigt nur den Stand im Wasser.",
+    "wechsel": "Welchen Satz könnte die Figur zum mittleren Bild sagen?",
+    "pruefen": "Meine Füsse berühren zuerst das Wasser.",
+    "grenze": "Der Film erlaubt keinen Sprung. Den Ort und die Tiefe prüft die Schwimmlehrperson.",
+    "begriff": "Fusswärts"
+  },
+  {
+    "code": "BS.6.B.1.b",
+    "klasse": 2,
+    "titel": "Woher kommen die Blasen?",
+    "ziel": "Du erkennst im Spiel das Ausatmen unter Wasser.",
+    "wissen": "Beim Ausatmen ins Wasser entstehen Luftblasen. Luft holt die Figur über Wasser. Die Schwimmlehrerin ist im Spiel direkt dabei.",
+    "auftrag": "Im Film ist Ninos Gesicht nur kurz unter Wasser. Vorher und nachher ist es über Wasser. Die Blasen kommen im Film aus Ninos Mund.",
+    "folge": [
+      "Ninos Gesicht ist noch über Wasser.",
+      "Unter Wasser sind beim Ausatmen Blasen zu sehen.",
+      "Ninos Gesicht ist wieder über Wasser."
+    ],
+    "tipp": "Wo entstehen die Blasen?",
+    "schritt": "Die Blasen gehören zwischen die Bilder über Wasser.",
+    "beispiel": "Am Anfang sieht man Ninos Gesicht über Wasser. Beim Ausatmen unter Wasser entstehen Blasen. Dann ist sein Gesicht wieder oben.",
+    "frage": "Im Spiel strömt Luft aus Minas Mund ins Wasser. Was macht Mina?",
+    "antworten": [
+      "Mina atmet aus.",
+      "Mina atmet ein."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie atmet aus.",
+      "Sie gibt Luft ab."
+    ],
+    "warum": "Die Luft verlässt den Mund. Das ist Ausatmen.",
+    "wechsel": "Erfinde ein Zeichen für das Ausatmen im Film.",
+    "pruefen": "Ein kleiner Pfeil führt vom Mund zu den Blasen.",
+    "grenze": "Die Szene ist kein Atemtest. Sie gibt weder eine Tauchzeit noch eine Atemübung vor.",
+    "begriff": "Luftblasen"
+  },
+  {
+    "code": "BS.6.B.1.c",
+    "klasse": 3,
+    "titel": "Die Kappe unter der Linie",
+    "ziel": "Du erkennst den Moment des vollständigen Untertauchens im Modell.",
+    "wissen": "Die Wasserlinie trennt Luft und Wasser. Vollständig untergetaucht ist die Figur erst, wenn auch ihr höchster Punkt unter der Linie liegt.",
+    "auftrag": "Die Schwimmlehrerin beaufsichtigt im Spiel eine Sprungszene im tiefen Becken. Die Figur bleibt aufrecht. Die Kappe ist der höchste Punkt. Der Ausschnitt endet ganz unter Wasser.",
+    "folge": [
+      "Die ganze Figur ist noch in der Luft.",
+      "Nur noch ein Teil der Kappe ragt aus dem Wasser.",
+      "Auch die ganze Kappe liegt unter der Linie."
+    ],
+    "tipp": "Welcher Teil liegt am höchsten?",
+    "schritt": "Die Kappe verschwindet zuletzt unter der Wasserlinie.",
+    "beispiel": "Die Figur ist anfangs über Wasser. Solange ein Teil der Kappe herausragt, fehlt noch ein Stück. Erst im letzten Bild ist alles unter Wasser.",
+    "frage": "Auf einem anderen Bild ragt nur eine Hand aus dem Wasser. Ist die ganze Figur untergetaucht?",
+    "antworten": [
+      "Nein, die Hand ragt noch heraus.",
+      "Ja, der Kopf ist schon unter Wasser."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, ein Teil fehlt noch.",
+      "Nein, die Hand ist noch über Wasser."
+    ],
+    "warum": "Die Hand gehört zur Figur. Auch sie müsste unter der Wasserlinie liegen.",
+    "wechsel": "Wie könnte die Wasserlinie im letzten Bild im Verhältnis zur Kappe verlaufen?",
+    "pruefen": "Sie verläuft oberhalb der ganzen Kappe.",
+    "grenze": "Die Linie zeigt keine sichere Sprungtiefe und gibt keine Erlaubnis zum Tauchen.",
+    "begriff": "Wasserlinie"
+  },
+  {
+    "code": "BS.6.B.1.d",
+    "klasse": 4,
+    "titel": "Das Muster auf dem Ring",
+    "ziel": "Du verbindest das Sehen unter Wasser mit dem Wiedererkennen eines Gegenstands.",
+    "wissen": "Mit offenen Augen erkennt die Figur unter Wasser Formen und Muster. Zwei rote Ringe lassen sich an der Farbe allein nicht unterscheiden.",
+    "auftrag": "Im Spiel ist der Schwimmlehrer bei Evi im brusttiefen Becken. Von zwei roten Ringen ist einer gestreift. Erst nach dem Blick unter Wasser wählt Evi den gestreiften Ring. Oben vergleicht sie ihn mit dem Bild.",
+    "folge": [
+      "Evi sieht unter Wasser mit offenen Augen die Streifen.",
+      "Im Film nimmt Evi den gestreiften Ring.",
+      "Über Wasser vergleicht Evi das Muster mit dem Bild."
+    ],
+    "tipp": "Worin unterscheiden sich die roten Ringe?",
+    "schritt": "Die Streifen sind schon vor der Wahl sichtbar.",
+    "beispiel": "Mit offenen Augen erkennt Evi die Streifen. Dadurch kann sie den gesuchten Ring wählen. Oben prüft sie das Muster am Bild.",
+    "frage": "Zwei blaue Steine sind im Spiel gleich gross. Nur der gesuchte trägt einen Punkt. Woran erkennt ihn die Figur?",
+    "antworten": [
+      "Sie erkennt ihn an der blauen Farbe.",
+      "Sie erkennt ihn am Punkt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Punkt macht ihn erkennbar.",
+      "Der gesuchte Stein hat einen Punkt."
+    ],
+    "warum": "Beide Steine sind blau. Nur einer hat den Punkt.",
+    "wechsel": "Erfinde zwei gelbe Formen, die Evi im Film sicher unterscheiden kann.",
+    "pruefen": "Eine gelbe Scheibe ist rund. Ein gelbes Dreieck hat drei Ecken.",
+    "grenze": "Die Aufgabe prüft das Erkennen von Mustern. Sie fordert kein echtes Tauchen nach Dingen.",
+    "begriff": "Formen"
+  },
+  {
+    "code": "BS.6.B.1.e",
+    "klasse": 4,
+    "titel": "Die Rolle eröffnet den Check",
+    "ziel": "Du ordnest die Rolle in den Wasser-Sicherheits-Check ein.",
+    "wissen": "Die Rolle vom Rand ins tiefe Wasser verändert die Körperlage. Im Check folgt eine Minute zur Orientierung am Ort. Dann schwimmt die Figur 50 Meter und steigt aus. Alle Teile folgen ohne Pause.",
+    "auftrag": "Die Schwimmlehrerin zeigt im Spiel einen Modellfilm. Selma erkennt den Anfang am Wechsel der Körperlage, die Mitte an der Uhr und das Ende am Ausstieg.",
+    "folge": [
+      "Die Rolle ins tiefe Wasser verändert die Lage.",
+      "Die Figur bleibt eine Minute am selben Ort über Wasser.",
+      "Sie schwimmt 50 Meter und steigt aus."
+    ],
+    "tipp": "Welches Bild stellt den Lagewechsel dar?",
+    "schritt": "Die Uhr liegt zwischen Rolle und Strecke.",
+    "beispiel": "Die Rolle ändert die Lage. Die Minute am Ort dient der Orientierung. Erst dann folgen die 50 Meter und der Ausstieg.",
+    "frage": "Ein Film über den Wasser-Sicherheits-Check beginnt mit der Minute am Ort. Welcher Anfang fehlt?",
+    "antworten": [
+      "Die Schwimmstrecke fehlt vor der Minute.",
+      "Die Rolle ins tiefe Wasser fehlt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es fehlt die Rolle.",
+      "Der Lagewechsel durch die Rolle fehlt."
+    ],
+    "warum": "Der Check beginnt mit der Rolle ins tiefe Wasser. Danach folgt die Minute zur Orientierung.",
+    "wechsel": "Weshalb könnte die Uhr als Zeichen für den mittleren Teil dienen?",
+    "pruefen": "An der Uhr sieht Selma, wann die Minute zur Orientierung vorbei ist.",
+    "grenze": "Die Reihenfolge erklärt keine Rolltechnik. Den Check beurteilt eine qualifizierte Fachperson vor Ort.",
+    "begriff": "Körperlage"
+  },
+  {
+    "code": "BS.6.B.1.f",
+    "klasse": 5,
+    "titel": "Die kurze Spur unter der Oberfläche",
+    "ziel": "Du unterscheidest im Modell eine kurze Tauchstrecke vom Verweilen am Ort.",
+    "wissen": "Eine Tauchstrecke verbindet zwei Orte unter Wasser. Die Spur im Modell zeigt den Weg. Kleine Wellen darauf kennzeichnen die wenigen Schwimmzüge der Figur.",
+    "auftrag": "Die Schwimmlehrerin überwacht im Spiel die Figur direkt. Die kurze Tauchspur beginnt unter der Sonne und endet unter der Blume. Nur zwischen den Zeichen sind Wellen eingezeichnet.",
+    "folge": [
+      "Unter der Sonne beginnt die Spur der Figur.",
+      "Wellen markieren unterwegs die Schwimmzüge.",
+      "Unter der Blume endet die kurze Spur."
+    ],
+    "tipp": "Welche Markierung steht für den Weg?",
+    "schritt": "Die Wellen liegen zwischen Sonne und Blume.",
+    "beispiel": "Die Sonne bezeichnet den Start. Die Wellen auf dem Weg stehen für die Züge. Die Blume markiert das Ende der Strecke.",
+    "frage": "Ein neuer Film zeigt eine Figur unter Wasser immer am selben Fleck. Belegt das eine Strecke von der Sonne zum Mond?",
+    "antworten": [
+      "Nein, der Ortswechsel fehlt.",
+      "Ja, das Bild unter Wasser genügt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, die Figur bleibt am Ort.",
+      "Die Figur legt keine Strecke zurück."
+    ],
+    "warum": "Von der Sonne zum Mond müsste die Figur den Ort wechseln. Im Film bleibt sie an derselben Stelle.",
+    "wechsel": "Welche Zeichen könnten im Film eine kurze Strecke ohne Uhr darstellen?",
+    "pruefen": "Ein Punkt und ein Stern sind durch eine kurze Spur verbunden.",
+    "grenze": "Der Plan gibt keine Tauchdauer oder Zugzahl vor. Er ist kein Wettbewerb und ersetzt keine direkte fachliche Aufsicht.",
+    "begriff": "Tauchstrecke"
+  },
+  {
+    "code": "BS.6.C.1.1a",
+    "klasse": 1,
+    "titel": "Der Ast im See",
+    "ziel": "Du benennst eine Gefahr, die im Wasser verborgen sein kann.",
+    "wissen": "In trübem Wasser ist der Grund kaum zu sehen. Ein Ast unter Wasser kann verborgen bleiben.",
+    "auftrag": "Im Spiel steht Mia bei der Schwimmlehrerin auf dem Weg am See. Zuerst sieht Mia trübes Wasser. Ein Zauberbild zeigt ihr den Grund. Nun kann Mia die Gefahr nennen.",
+    "folge": [
+      "Mia sieht den Grund noch nicht.",
+      "Das Zauberbild zeigt einen Ast unter Wasser.",
+      "Mia nennt den Ast als Gefahr."
+    ],
+    "tipp": "Was zeigt das Zauberbild neu?",
+    "schritt": "Mia kann den Ast erst nach dem Zauberbild nennen.",
+    "beispiel": "Zuerst sieht Mia nur trübes Wasser. Das Bild zeigt einen Ast. Jetzt kennt Mia die verborgene Gefahr.",
+    "frage": "Im Spiel liegt ein Stein in trübem Wasser. Ist er von oben immer gut zu sehen?",
+    "antworten": [
+      "Nein, er kann verborgen sein.",
+      "Ja, jeder Stein ist gut sichtbar."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein, der Stein kann versteckt sein.",
+      "Man sieht ihn nicht immer."
+    ],
+    "warum": "Trübes Wasser kann die Sicht auf den Stein verdecken.",
+    "wechsel": "Was könnte Mia der Lehrerin über den See sagen?",
+    "pruefen": "Ich sehe den Grund nicht. Dort könnte ein Ast liegen.",
+    "grenze": "Ein Zauberbild gibt es nur im Spiel. Mia bleibt bei der Lehrerin an Land.",
+    "begriff": "Grund"
+  },
+  {
+    "code": "BS.6.C.1.1b",
+    "klasse": 2,
+    "titel": "Das aufblasbare Krokodil",
+    "ziel": "Du wählst im Spiel eine Baderegel für tiefes Wasser.",
+    "wissen": "Ein aufblasbares Tier kann Luft verlieren. Solche Schwimmhilfen gehören nicht ins tiefe Wasser. Kinder brauchen am Wasser aufmerksame Erwachsene.",
+    "auftrag": "Jona ist mit der Schwimmlehrerin an Land. Auf der Spielkarte sieht er ein aufblasbares Krokodil im tiefen Wasser. Er überlegt, was passieren kann. Dann erklärt er, warum er an Land bleibt.",
+    "folge": [
+      "Jona entdeckt das Krokodil im tiefen Wasser.",
+      "Jona erinnert sich an die Gefahr durch Luftverlust.",
+      "Jona erklärt der Lehrerin, warum er an Land bleibt."
+    ],
+    "tipp": "Was kann mit dem Spieltier passieren?",
+    "schritt": "Die Luft im Krokodil kann entweichen.",
+    "beispiel": "Jona sieht das Tier im tiefen Wasser. Es kann Luft verlieren. Darum vertraut er dem Tier nicht und bleibt an Land.",
+    "frage": "Im nächsten Spiel sieht Kira eine grosse Luftmatratze. Warum gehört auch diese nicht ins tiefe Wasser?",
+    "antworten": [
+      "Die Matratze kann Luft verlieren.",
+      "Nur kleine Matratzen können Luft verlieren."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Auch eine grosse Matratze kann Luft verlieren.",
+      "Die Luft kann aus der Matratze entweichen."
+    ],
+    "warum": "Auch eine grosse Luftmatratze kann Luft verlieren. Ihre Grösse schützt nicht davor.",
+    "wechsel": "Was könnte Jona zum aufblasbaren Ring auf der Spielkarte sagen?",
+    "pruefen": "Auch ein Ring kann Luft verlieren und gehört nicht ins tiefe Wasser.",
+    "grenze": "Die Spielregel allein erlaubt kein Baden. Eine Schwimmhilfe ersetzt keine erwachsene Aufsicht.",
+    "begriff": "Schwimmhilfen"
+  },
+  {
+    "code": "BS.6.C.1.1c",
+    "klasse": 3,
+    "titel": "Der See ist anders",
+    "ziel": "Du vergleichst das Können einer Spielfigur mit einer neuen Gefahr.",
+    "wissen": "Im See können Wind, Wellen und Strömung den Weg erschweren. Eine bekannte Strecke im Becken sagt wenig über dieselbe Strecke im See aus.",
+    "auftrag": "Im Spiel steht Ivo am Ufer bei der Schwimmlehrerin. Zuerst besprechen sie seine Erfahrung im ruhigen Becken. Dann sehen sie hohe Wellen im See und treffen eine Entscheidung.",
+    "folge": [
+      "Ivo kennt bisher nur ruhiges Beckenwasser.",
+      "Im See entdeckt Ivo hohe Wellen.",
+      "Ivo verzichtet auf die Strecke und bleibt an Land."
+    ],
+    "tipp": "Was war bisher anders?",
+    "schritt": "Die Wellen gehören zur neuen Situation.",
+    "beispiel": "Ivo kennt ruhiges Wasser. Die hohen Wellen sind neu und erschweren den Weg. Ivo bleibt deshalb bei der Lehrerin an Land.",
+    "frage": "Eva kennt nur ein Becken. Belegt ein Erfolg dort, dass sie bei Strömung gleich gut zurechtkommt?",
+    "antworten": [
+      "Ja, die gleiche Entfernung genügt als Beleg.",
+      "Nein, Strömung verändert die Aufgabe."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, die Bedingungen sind anders.",
+      "Das lässt sich daraus nicht schliessen."
+    ],
+    "warum": "Strömung kann die Figur vom geplanten Weg abbringen. Die Entfernung allein sagt zu wenig.",
+    "wechsel": "Wie kann Ivo seinen Entscheid einem Freund erklären?",
+    "pruefen": "Ich kenne nur ruhiges Wasser. Bei diesen Wellen bleibe ich an Land.",
+    "grenze": "Die Geschichte schätzt keine echte Schwimmfähigkeit und keine sichere Strecke im See ein.",
+    "begriff": "Wellen"
+  },
+  {
+    "code": "BS.6.C.1.1d",
+    "klasse": 5,
+    "titel": "Zwei Regeln für den Badetag",
+    "ziel": "Du unterscheidest die Regeln für eine Schwimmhilfe und für das Tauchen.",
+    "wissen": "Eine Luftmatratze gehört nicht ins tiefe Wasser. Beim Tauchen gilt, dass niemand allein taucht. Kinder brauchen eine qualifizierte Aufsicht, die sie direkt beobachtet.",
+    "auftrag": "Die Schwimmlehrerin prüft mit Ela an Land einen Spielplan. Zuerst geht es um die Luftmatratze im tiefen Feld. Dann entdeckt Ela eine einzelne Tauchfigur ohne Aufsicht. Erst danach ändern sie beide Einträge.",
+    "folge": [
+      "Ela erkennt die ungeeignete Schwimmhilfe im tiefen Feld.",
+      "Ela bemerkt die fehlende Aufsicht beim Tauchen.",
+      "Beide streichen die zwei unsicheren Szenen."
+    ],
+    "tipp": "Welche Regel betrifft den Gegenstand?",
+    "schritt": "Die einzelne Figur gehört zur zweiten Regel.",
+    "beispiel": "Die Luftmatratze gehört nicht ins tiefe Feld. Danach erkennt Ela die fehlende Tauchaufsicht. Beide Szenen fallen aus.",
+    "frage": "Im neuen Plan ist ein Kind allein am Becken. Es hat eine Taucherbrille und ein Badetuch dabei. Was fehlt für die Sicherheit?",
+    "antworten": [
+      "Eine qualifizierte Aufsicht fehlt.",
+      "Es fehlt noch ein Badetuch."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Dem Kind fehlt die Aufsicht.",
+      "Eine geschulte Aufsichtsperson fehlt."
+    ],
+    "warum": "Eine Brille und ein Badetuch können weder Gefahren erkennen noch Hilfe organisieren.",
+    "wechsel": "Wie könnte Ela begründen, warum beide Szenen gestrichen wurden?",
+    "pruefen": "Die Matratze bietet im tiefen Wasser keinen sicheren Schutz. Die Tauchfigur wäre allein.",
+    "grenze": "Die Regeln ersetzen keine fachliche Beurteilung von Gewässer, Gruppe oder Ausrüstung.",
+    "begriff": "Aufsicht"
+  },
+  {
+    "code": "BS.6.C.1.1e",
+    "klasse": 6,
+    "titel": "Nach dem Gewitter",
+    "ziel": "Du planst, wie eine Figur auf eine veränderte Gefahr am Ufer reagiert.",
+    "wissen": "Nach einem Unwetter können Äste oder andere Hindernisse unter Wasser liegen. Auch ein vertrauter Badeplatz kann sich verändert haben. Trübes Wasser erschwert den Blick auf den Grund.",
+    "auftrag": "Im Spiel bleibt Elif bei der Schwimmlehrerin auf dem Uferweg. Nach dem Gewitter sieht Elif treibende Äste und trübes Wasser. Als Elif das meldet, ändert die Lehrerin den Gruppenplan.",
+    "folge": [
+      "Elif bemerkt Äste und trübes Wasser am Badeplatz.",
+      "Elif meldet die Veränderung vom sicheren Weg aus.",
+      "Die Lehrerin sagt den Badebesuch für die Gruppe ab."
+    ],
+    "tipp": "Was ist seit dem letzten Besuch neu?",
+    "schritt": "Die Lehrerin ändert den Plan nach der Meldung.",
+    "beispiel": "Elif sieht die Äste im trüben Wasser. Sie meldet beides vom sicheren Weg aus. Die Lehrerin sagt den Badebesuch ab.",
+    "frage": "Nach einem Unwetter wirkt die Oberfläche wieder glatt. Belegt das, dass unter Wasser alle Äste verschwunden sind?",
+    "antworten": [
+      "Ja, eine glatte Oberfläche zeigt einen freien Grund.",
+      "Nein, Hindernisse können verborgen bleiben."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, Äste können noch da sein.",
+      "Das lässt sich von oben nicht feststellen."
+    ],
+    "warum": "Eine ruhige Oberfläche zeigt nicht, was darunter liegt.",
+    "wechsel": "Ein Freund verweist auf den letzten Besuch. Wie könnte Elif antworten?",
+    "pruefen": "Seit dem Unwetter hat sich der Platz verändert. Wir bleiben bei der Lehrerin an Land.",
+    "grenze": "Eine Bildschirmansicht genügt nie, um einen echten Badeplatz freizugeben.",
+    "begriff": "Hindernisse"
+  },
+  {
+    "code": "BS.6.C.1.2a",
+    "klasse": 1,
+    "titel": "Hilfe bei der Leiter",
+    "ziel": "Du ordnest einen Hilferuf im Spiel nach einer klaren Bitte.",
+    "wissen": "Bei Gefahr im Wasser zählt ein sofortiger Alarm. Der Badmeister muss wissen, wo jemand Hilfe braucht. Die Kinder bleiben an Land.",
+    "auftrag": "Im Spiel ist jemand bei der Leiter in Gefahr. Ava steht an Land. Die Schwimmlehrerin bittet sie, sofort laut den Badmeister zu rufen. Er ist in Rufweite und antwortet.",
+    "folge": [
+      "Die Lehrerin bittet Ava, den Badmeister zu rufen.",
+      "«Hilfe! Bei der Leiter ist jemand in Not!», ruft Ava sofort.",
+      "Der Badmeister hört Ava und antwortet."
+    ],
+    "tipp": "Wer hört Avas Ruf?",
+    "schritt": "Der Badmeister antwortet erst auf den Ruf.",
+    "beispiel": "Die Lehrerin bittet Ava um Hilfe. Ava ruft sofort von Land aus und nennt die Leiter. Der Badmeister antwortet.",
+    "frage": "Im neuen Spiel braucht jemand beim roten Tor Hilfe. Welcher Ort gehört in den Ruf?",
+    "antworten": [
+      "Ava nennt das rote Tor.",
+      "Ava nennt die Leiter."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie nennt das rote Tor.",
+      "Sie ruft «Hilfe beim roten Tor!»"
+    ],
+    "warum": "Das rote Tor zeigt dem Badmeister die richtige Stelle.",
+    "wechsel": "Erfinde Avas Hilferuf für die blaue Treppe im Spiel.",
+    "pruefen": "Hilfe! Bei der blauen Treppe ist jemand in Gefahr!",
+    "grenze": "Das Spiel löst keinen Alarm aus. Bei echter Gefahr zählt sofortige Hilfe durch Erwachsene.",
+    "begriff": "Alarm"
+  },
+  {
+    "code": "BS.6.C.1.2b",
+    "klasse": 4,
+    "titel": "Der stille Notfall",
+    "ziel": "Du erkennst ein Warnzeichen im Wasser und planst einen sofortigen Alarm.",
+    "wissen": "Menschen in Wassernot können lautlos untergehen. Schon beim Verdacht ist sofortige Hilfe nötig. In der Schweiz erreicht man den Rettungsdienst unter 144.",
+    "auftrag": "Im Spiel sieht Ben vom Ufer aus eine Figur bei der gelben Boje lautlos absinken. Die Badmeisterin ist in Rufweite. Sie reagiert auf Bens Alarm und lässt sofort 144 rufen.",
+    "folge": [
+      "Ben bemerkt das lautlose Absinken bei der Boje.",
+      "Ben ruft der Badmeisterin sofort die Gefahr und den Ort zu.",
+      "Die Badmeisterin veranlasst den Notruf 144."
+    ],
+    "tipp": "Auch wenn die Figur im Wasser nicht ruft, braucht sie sofort Hilfe.",
+    "schritt": "Die Badmeisterin reagiert auf Bens sofortigen Ruf.",
+    "beispiel": "Ben erkennt die Gefahr auch ohne Schrei. Er meldet sie sofort von Land aus und nennt die Boje. Die Badmeisterin lässt den Rettungsdienst alarmieren.",
+    "frage": "Ben sieht eine Figur reglos beim Steg treiben. Niemand hört einen Hilferuf. Welches Warnzeichen gehört sofort in die Meldung?",
+    "antworten": [
+      "Die Figur treibt reglos beim Steg.",
+      "Die Figur ruft laut beim Steg."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Beim Steg treibt jemand reglos im Wasser.",
+      "Eine Person bewegt sich beim Steg nicht mehr."
+    ],
+    "warum": "Ben meldet sofort, was er sieht. Eine Person in Not kann unter Umständen gar nicht mehr rufen.",
+    "wechsel": "Welche Notrufnummer ergänzt Bens Meldung für den Rettungsdienst in der Schweiz?",
+    "pruefen": "Die Nummer für den Rettungsdienst ist 144.",
+    "grenze": "Das Spiel ruft niemanden an. Bei echter Wassernot zählt sofortiger Alarm von einem sicheren Ort aus.",
+    "begriff": "Wassernot"
+  }
+]

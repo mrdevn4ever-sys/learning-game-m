@@ -17,13 +17,15 @@ public struct Stationsstimme: Sendable, Equatable {
     public enum Ziel: Codable, Hashable, Sendable {
         case auftrag, vorlage, hilfe(Int), frage, antwort(Int)
 
-        case abschnitt(Passage, Int), wort, befund
+        case abschnitt(Passage, Int), wort, befund, karte(Int), plan
 
         public var titel: String {
             switch self {
             case .abschnitt(let p, let i): p.ziel.titel + " · Teil \(i + 1)"
             case .wort: "Ausdruck"
             case .befund: "Beobachtung und Auftrag"
+            case .karte(let i): (0..<3).contains(i) ? "Karte " + String(i + 1) : "Unbekannte Karte"
+            case .plan: "Mein Plan"
             case .auftrag: "Auftrag"
             case .vorlage: "Textvorlage"
             case .hilfe(let i): "Hilfe \(i)"
@@ -107,6 +109,14 @@ public extension Stationsjournal.Blatt {
     private func grundtext(_ ziel: Stationsstimme.Ziel) -> String? {
         guard station.fach != .mathematik else { return nil }
         switch ziel {
+        case .karte(let i) where !prüft:
+            guard let plan, plan.angebot.indices.contains(i) else { return nil }
+            return plan.angebot[i]
+        case .plan where !prüft:
+            guard let plan, !plan.gelegt.isEmpty else { return nil }
+            return (plan.entwurf + [plan.rückmeldung].compactMap { $0 }).joined(separator: " … ")
+        case .auftrag where station.sportplanung && !prüft:
+            return [station.titel, station.planhinweis, station.ziel, station.wissen, station.auftrag].joined(separator: " … ")
         case .befund where station.forschen && !prüft && ersteIdee != nil:
             return [station.befund, station.auftrag].compactMap { $0 }.joined(separator: " … ")
         case .auftrag where station.forschen && !prüft:

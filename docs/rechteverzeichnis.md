@@ -101,3 +101,9 @@ Der [Stufenkatalog](lehrplan/primarstufe/FS.json) nennt Ausgaben, Codes und Fund
 Die 304 [Stationen](lehrplan/natur-entdecken.md), Geschichten, Worterklärungen, Vergleiche und Aufträge sind eigens für Chnobel geschrieben. Der Aufbau des Sachlexikons und das [Wasserbecken](../produkt/App/Chnobel/Views/WasserprobeView.swift) mit selbst gezeichneten geometrischen Formen gehören zum Projekt. Keine fremden Fotos, Lehrbuchtexte, Aufnahmen oder Karten eingebettet. Die App verwendet Systemstimmen und Symbole des Betriebssystems.
 
 Die [Lehrplanverweise](lehrplan/primarstufe/NMG.json) und der [zusätzliche Quellenindex](../produkt/inhalte/lernreise/natur-quellen-v1.json) dienen der redaktionellen Nachprüfung. Die Aufgaben beruhen auf eigenen Beispielen, Modellen und fachlichen Sachverhalten. Die Quellen sind keine Freigabe durch die verlinkten Stellen. Unabhängige Prüfung der Redaktionsarbeit, der Rechte und der Eignung für die einzelnen Klassen steht aus.
+
+## Bewegung und Sport planen
+
+Die [150 Stationen und das Freilaufspiel](lehrplan/sport-planen.md) verwenden selbst verfasste Szenen, Figuren, Aufträge, Karten und Erläuterungen. Das Spielfeld wird aus einem eigenen Raster mit Systemzeichen und gezeichneten Linien erzeugt. Es wurden keine fremden Abbildungen, Sportvideos, Kursunterlagen oder Aufnahmen eingebettet.
+
+Das [Register](lehrplan/primarstufe/sport.json) nennt die beiden Lehrplanausgaben, Kompetenzaufbauten und PDF-Blätter. Das [ergänzende Quellenverzeichnis](../produkt/inhalte/lernreise/sport-quellen-v1.json) ordnet Fachquellen den jeweiligen Codes zu. Die Formulierungen und Kombinationen der Pläne sind redaktionelle Entscheidungen. Fachliche, sicherheitsbezogene und rechtliche Freigaben stehen aus.

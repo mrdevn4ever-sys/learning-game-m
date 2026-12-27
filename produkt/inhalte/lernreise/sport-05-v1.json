@@ -1,0 +1,405 @@
+[
+  {
+    "code": "BS.5.1.1a",
+    "klasse": 1,
+    "titel": "Das Trotti im Hof",
+    "ziel": "Du planst eine freie Rollspur für Tia.",
+    "wissen": "Ein geschützter Übungsplatz ist vom Verkehr getrennt. Auf der Rollspur braucht die Figur Platz bis zum Halt.",
+    "auftrag": "Im Spiel wartet Tia mit Helm und Schonern am Tor. Die Lehrerin prüft den geschlossenen Hof. Nur ihr Zeichen öffnet die Spur zur Sonne.",
+    "folge": [
+      "Tia wartet am Tor auf die Prüfung.",
+      "Die Lehrerin prüft die Spur und gibt das Zeichen.",
+      "Tia rollt mit dem Trotti langsam zur Sonne."
+    ],
+    "tipp": "Wer schaut nach der Spur?",
+    "schritt": "Vor dem Rollen braucht Tia das Zeichen der Lehrerin.",
+    "beispiel": "Tia wartet. Die Lehrerin schaut nach und gibt das Zeichen. Jetzt führt die freie Spur im Hof zur Sonne.",
+    "frage": "Im Hof von Lou liegt ein Ball auf der Spur. Das Zeichen fehlt. Was plant Lou?",
+    "antworten": [
+      "Lou rollt schon bis zum Ball.",
+      "Lou wartet am Start."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Lou bleibt stehen.",
+      "Lou wartet noch."
+    ],
+    "warum": "Der Ball versperrt die Spur. Die Lehrerin hat noch kein Zeichen gegeben.",
+    "wechsel": "Nun ist die Sonne das Startfeld. Was braucht Tia für den Weg zum Tor?",
+    "pruefen": "Die Spur zum Tor muss frei sein. Tia wartet auf das Zeichen der Lehrerin.",
+    "grenze": "Ein Spielzeichen gibt keinen echten Platz zum Fahren frei.",
+    "begriff": "Übungsplatz"
+  },
+  {
+    "code": "BS.5.1.1b",
+    "klasse": 2,
+    "titel": "Der Bogen um den Hut",
+    "ziel": "Du planst eine langsame Kurve und einen Halt mit dem Trotti.",
+    "wissen": "Zum Bremsen braucht die Figur Platz. Der Bremsweg reicht vom Beginn des Bremsens bis zum Stillstand.",
+    "auftrag": "Im betreuten Spielhof trägt Malo Helm und Schoner. Seine freie Spur führt langsam um einen gelben Hut. Danach beginnt ein langes Bremsfeld. Vor der roten Linie soll Malo stehen.",
+    "folge": [
+      "Malo rollt langsam im Bogen um den Hut.",
+      "Im freien Bremsfeld wird Malo langsamer.",
+      "Das Trotti steht vor der roten Linie."
+    ],
+    "tipp": "Wo beginnt das Bremsfeld?",
+    "schritt": "Zuerst liegt der Hut auf dem Plan. Vor Rot muss das Rollen enden.",
+    "beispiel": "Malo folgt dem freien Bogen. Im Feld bleibt Raum zum Bremsen. Vor Rot stehen die Räder still.",
+    "frage": "Bei Eva beginnt das Bremsfeld erst an der Linie, vor der sie stehen soll. Passt das?",
+    "antworten": [
+      "Ja, das Feld kann an der Linie beginnen.",
+      "Nein, das Feld muss vor der Linie liegen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, es fehlt der Platz zum Bremsen.",
+      "Das Bremsfeld beginnt zu spät."
+    ],
+    "warum": "Das Trotti rollt beim Bremsen noch weiter. Eva braucht den Platz schon vorher.",
+    "wechsel": "Im Spiel liegt ein Ball im Bremsfeld. Plane Malos Entscheidung vor dem Start.",
+    "pruefen": "Malo wartet und meldet den Ball der Lehrperson. Die Spur braucht wieder ein freies Bremsfeld.",
+    "grenze": "Die Karten geben keine sichere Länge für einen echten Bremsweg an.",
+    "begriff": "Bremsweg"
+  },
+  {
+    "code": "BS.5.1.1c",
+    "klasse": 4,
+    "titel": "Das achteckige Schild",
+    "ziel": "Du planst im Strassenmodell einen kontrollierten Halt mit dem Velo.",
+    "wissen": "Ein Stoppsignal verlangt einen vollständigen Halt. Langsames Rollen reicht nicht. Schon davor braucht das Velo Platz zum Bremsen.",
+    "auftrag": "Die Verkehrslehrerin zeigt im geschlossenen Strassenmodell eine Zufahrt mit Stoppsignal und Haltelinie. Enya trägt einen Helm. Der Film endet beim Halt.",
+    "folge": [
+      "Enya erkennt das Stoppsignal auf der Zufahrt.",
+      "Sie bremst rechtzeitig vor der Linie.",
+      "An der Haltelinie stehen die Räder vollständig still."
+    ],
+    "tipp": "Woran erkennt man auf dem Bild einen ganzen Halt?",
+    "schritt": "Solange sich die Räder noch drehen, ist der Film nicht zu Ende.",
+    "beispiel": "Enya erkennt das Schild früh. Sie bremst. An der Linie steht das Velo ganz still, ohne sie zu überfahren.",
+    "frage": "Am nächsten Stoppsignal sieht Nevio keinen anderen Verkehr. Was verlangt das Signal?",
+    "antworten": [
+      "Langsames Rollen reicht bei freier Sicht aus.",
+      "Nevio muss trotzdem ganz anhalten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er muss vollständig stoppen.",
+      "Nevio hält ganz an."
+    ],
+    "warum": "Auch auf einer leeren Zufahrt verlangt das Stoppsignal einen vollständigen Halt.",
+    "wechsel": "Der letzte Film zeigt drehende Räder direkt an der Haltelinie. Was muss die Planung ändern?",
+    "pruefen": "Die Bremsphase beginnt früher. So zeigt das letzte Bild ein stehendes Velo vor der Linie.",
+    "grenze": "Der Film zeigt nur den Halt und bestätigt keine Sicherheit im Strassenverkehr.",
+    "begriff": "Stoppsignal"
+  },
+  {
+    "code": "BS.5.1.2a",
+    "klasse": 1,
+    "titel": "Zwei Haltungen im Rutschspiel",
+    "ziel": "Du erkennst zwei Sitzhaltungen beim Rutschen.",
+    "wissen": "Die Körperhaltung kann sich beim Rutschen unterscheiden. Im Spiel sitzt die Figur einmal aufrecht und einmal leicht zurückgelehnt.",
+    "auftrag": "Die Lehrerin zeigt zwei Fahrten im Rutschspiel. Ida sitzt zuerst aufrecht. Erst nach dem Halt beginnt ein neuer Film mit anderer Haltung.",
+    "folge": [
+      "Ida sitzt beim Rutschen aufrecht.",
+      "Ida kommt am Ende der Fahrt zum Halt.",
+      "Im neuen Film sitzt Ida leicht zurückgelehnt."
+    ],
+    "tipp": "Wie sitzt Ida im ersten Film?",
+    "schritt": "Der Halt trennt die beiden Fahrten.",
+    "beispiel": "Ida sitzt zuerst aufrecht. Die Fahrt endet. Erst der neue Film zeigt Ida leicht nach hinten gelehnt.",
+    "frage": "Bo sitzt auf beiden Bildern aufrecht. Nur die Farbe der Bahn wechselt. Was bleibt gleich?",
+    "antworten": [
+      "Bos Haltung bleibt gleich.",
+      "Die Farbe der Bahn bleibt gleich."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Bo sitzt in beiden Bildern gleich.",
+      "Bo bleibt aufrecht."
+    ],
+    "warum": "Beide Bilder zeigen denselben Sitz. Nur die Bahn hat eine neue Farbe.",
+    "wechsel": "Erzähle die beiden Filme von Ida in der anderen Reihenfolge.",
+    "pruefen": "Ida sitzt zuerst leicht zurückgelehnt. Nach dem Halt zeigt der neue Film den aufrechten Sitz.",
+    "grenze": "Die Bilder legen keine sichere Haltung für eine echte Rutschbahn fest.",
+    "begriff": "Körperhaltung"
+  },
+  {
+    "code": "BS.5.1.2b",
+    "klasse": 2,
+    "titel": "Das Teppichfeld",
+    "ziel": "Du planst eine Rutschspur bis zum Halt im Zielfeld.",
+    "wissen": "Nach dem letzten Schub rutscht der Teppich noch weiter. Der Weg bis zum Halt heisst im Spiel Auslauf.",
+    "auftrag": "Die Lehrerin zeigt im Hallenspiel ein freies Feld. Noa sitzt auf einem Teppichstück. Der Schub endet an der Wolke. Dahinter liegt das breite Zielfeld mit dem Mond.",
+    "folge": [
+      "Bis zur Wolke bekommt Noas Teppich noch Schub.",
+      "Ohne neuen Schub rutscht Noa langsamer zum Mond.",
+      "Der Teppich bleibt im Zielfeld liegen."
+    ],
+    "tipp": "Wo endet der Schub?",
+    "schritt": "Erst hinter der Wolke beginnt der Auslauf.",
+    "beispiel": "Der Teppich erhält bis zur Wolke Schub. Dann gleitet er noch zum Mond. Im Zielfeld kommt er zur Ruhe.",
+    "frage": "Im zweiten Film endet der Schub am Stern. Der Teppich hält erst bei der Sonne. Wo endet der Auslauf?",
+    "antworten": [
+      "Er endet beim Stern.",
+      "Er endet bei der Sonne."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "An der Sonne ist Schluss.",
+      "Der Teppich hält bei der Sonne."
+    ],
+    "warum": "Am Stern beginnt der Auslauf. Er endet bei der Sonne, wo der Teppich anhält.",
+    "wechsel": "Noas Teppich rutscht im Film über das Zielfeld hinaus. Was sollte die Lehrerin am Spielplan ändern?",
+    "pruefen": "Die Lehrerin plant weniger Schub ein und prüft im Modell, ob der Teppich im freien Zielfeld hält.",
+    "grenze": "Die Spielspur sagt nichts über die Rutschweite auf einem echten Boden aus.",
+    "begriff": "Auslauf"
+  },
+  {
+    "code": "BS.5.1.2c",
+    "klasse": 3,
+    "titel": "Die Spur auf dem Eis",
+    "ziel": "Du verbindest im Film den Abstoss mit dem Gleiten auf der anderen Kufe.",
+    "wissen": "Die Kufe ist die schmale Schiene unter dem Schlittschuh. Beim Wechselschritt stösst ein Fuss ab. Die Figur gleitet auf dem anderen Fuss weiter.",
+    "auftrag": "Die Trainerin zeigt eine freie Eisbahn im Modell. Sina trägt Helm und Handschuhe. Der linke Schlittschuh gibt den ersten Schub. Die Zeitlupe endet mit dem nächsten Abstoss.",
+    "folge": [
+      "Sina stösst sich links ab.",
+      "Sie gleitet auf der rechten Kufe vorwärts.",
+      "Nun gibt der rechte Fuss den nächsten Schub."
+    ],
+    "tipp": "Auf welcher Seite gleitet Sina nach dem linken Schub?",
+    "schritt": "Der Gleitfuss wird beim Wechsel zum nächsten Schubfuss.",
+    "beispiel": "Links beginnt der Abstoss. Die rechte Kufe trägt Sina beim Gleiten. Nun kann rechts der nächste Abstoss folgen.",
+    "frage": "Bei Finn ist gerade die linke Kufe allein auf dem Eis. Welche Seite gab davor den Schub?",
+    "antworten": [
+      "Finn stiess sich rechts ab.",
+      "Finn stiess sich links ab."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Schub kam von rechts.",
+      "Der rechte Fuss gab den Schub."
+    ],
+    "warum": "Auf den rechten Abstoss folgt im Modell das Gleiten auf der linken Kufe.",
+    "wechsel": "Setze Sinas Film nach dem rechten Schub um zwei Bilder fort.",
+    "pruefen": "Sina gleitet auf der linken Kufe. Dann stösst sie sich links ab.",
+    "grenze": "Das Modell prüft kein Gleichgewicht auf wirklichem Eis.",
+    "begriff": "Kufe"
+  },
+  {
+    "code": "BS.5.1.2d",
+    "klasse": 5,
+    "titel": "Drei Spuren im Skifilm",
+    "ziel": "Du ordnest sichtbare Änderungen beim Gleiten den passenden Bewegungen zu.",
+    "wissen": "Beim Beugen wird die Figur kleiner, beim Strecken wieder grösser. Drehen ändert die Ausrichtung. Beim Kippen neigt sich der Körper seitlich.",
+    "auftrag": "Die Skilehrerin zeigt drei Ausschnitte von Nils mit Helm. Sie beginnt mit einem reinen Höhenwechsel. Der letzte Film zeigt nur eine seitliche Neigung. Dazwischen ändert sich die Richtung.",
+    "folge": [
+      "Nils beugt und streckt die Beine beim Gleiten.",
+      "Nils dreht die Ski in eine neue Richtung.",
+      "Nils kippt im Bild leicht zur Seite."
+    ],
+    "tipp": "Vergleiche Höhe, Richtung und Neigung.",
+    "schritt": "Das seitliche Kippen gehört ans Ende. Was lässt Nils kleiner und wieder grösser wirken?",
+    "beispiel": "Beugen und Strecken ändern die Höhe. Drehen erklärt die neue Richtung. Das seitliche Neigen erkennt man im letzten Film.",
+    "frage": "Im Zusatzfilm bleiben die Ski gleich ausgerichtet. Die Knie beugen sich und die Figur sinkt tiefer. Was zeigt der Film?",
+    "antworten": [
+      "Er zeigt eine Beugung.",
+      "Er zeigt eine Drehung."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Figur beugt die Beine.",
+      "Es ist das Beugen."
+    ],
+    "warum": "Die Höhe ändert sich. Die Richtung bleibt gleich.",
+    "wechsel": "Nils wird aus einer tiefen Haltung grösser und neigt sich dann seitlich. Benenne beide Bewegungen.",
+    "pruefen": "Nils streckt sich zuerst. Danach kippt er zur Seite.",
+    "grenze": "Einzelbilder erklären keine sichere Kurvenfahrt auf Ski.",
+    "begriff": "Kippen"
+  },
+  {
+    "code": "BS.5.1.3a",
+    "klasse": 1,
+    "titel": "Regen im Waldspiel",
+    "ziel": "Du wählst für Mio bei Regen einen passenden Weg.",
+    "wissen": "Regen kann den Boden glatt machen. Im Spiel prüft eine erwachsene Person den Weg neu, wenn das Wetter wechselt.",
+    "auftrag": "Im Waldspiel beginnt es zu regnen. Erst als Mio bei der Lehrerin anhält, prüft sie beide Wege. Der Lehmweg ist glatt. Nur der feste Rückweg bleibt offen.",
+    "folge": [
+      "Mio hält bei der Lehrerin an.",
+      "Die Lehrerin prüft den Boden und sperrt den Lehmweg.",
+      "Mio geht mit ihr auf dem festen Weg zurück."
+    ],
+    "tipp": "Was hat der Regen verändert?",
+    "schritt": "Erst nach der Prüfung steht der Rückweg fest.",
+    "beispiel": "Mio hält bei der Lehrerin an. Sie prüft die Wege und sperrt den glatten Lehmweg. Zusammen gehen sie auf dem festen Weg zurück.",
+    "frage": "Im Spiel von Aki und seiner Lehrerin liegt plötzlich Eis auf dem Pfad. Wer prüft den Weg neu?",
+    "antworten": [
+      "Aki prüft ihn allein beim Rennen.",
+      "Die erwachsene Begleitung prüft ihn."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Lehrerin schaut nach.",
+      "Ein Erwachsener prüft den Pfad."
+    ],
+    "warum": "Auch Eis verändert den Boden. Aki wartet bei der Begleitung.",
+    "wechsel": "Nun ist auch der Rückweg glatt. Was macht Mio im Spiel?",
+    "pruefen": "Mio bleibt bei der Lehrerin am sicheren Platz. Sie sucht eine andere Lösung.",
+    "grenze": "Ein Bild sagt nicht, wie rutschig ein echter Weg ist.",
+    "begriff": "Boden"
+  },
+  {
+    "code": "BS.5.1.3b",
+    "klasse": 2,
+    "titel": "Das Tor zum Eis",
+    "ziel": "Du setzt die Regeln einer Eisbahn im Spiel um.",
+    "wissen": "Eine Platzregel legt fest, was auf einer Anlage gilt. Hier prüft die Lehrerin Helm und feste Handschuhe. Erst ihr Zeichen erlaubt den Eintritt.",
+    "auftrag": "Im Eisspiel steht Lea mit Helm, aber ohne Handschuhe vor dem Tor. Die Lehrerin prüft nur die fertige Ausrüstung und gibt danach das Zeichen.",
+    "folge": [
+      "Lea zieht die fehlenden Handschuhe an.",
+      "Die Lehrerin prüft Leas Helm und Handschuhe.",
+      "Beim Zeichen betritt Lea die freie Eisbahn."
+    ],
+    "tipp": "Was fehlt Lea vor der Kontrolle?",
+    "schritt": "Die Lehrerin schaut erst nach, wenn Lea alles trägt.",
+    "beispiel": "Lea ergänzt die Handschuhe. Dann kontrolliert die Lehrerin beides. Erst ihr Zeichen öffnet den Weg aufs Eis.",
+    "frage": "Matti trägt alles. Die Kontrolle ist fertig, das Zeichen fehlt. Was gilt für ihn?",
+    "antworten": [
+      "Matti wartet noch am Tor.",
+      "Matti darf schon aufs Eis."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er wartet auf das Zeichen.",
+      "Matti bleibt vor dem Tor."
+    ],
+    "warum": "Die Kontrolle allein ist noch kein Startzeichen.",
+    "wechsel": "Auf einer zweiten Bahn muss auch ein farbiges Band vor der Kontrolle am Arm sein. Was ändert sich für Lea?",
+    "pruefen": "Lea braucht vor der Kontrolle zusätzlich das Band. Sie wartet danach weiter auf das Zeichen.",
+    "grenze": "Die erfundene Platzregel ersetzt keine Regeln einer echten Eisbahn.",
+    "begriff": "Platzregel"
+  },
+  {
+    "code": "BS.5.1.3c",
+    "klasse": 3,
+    "titel": "Was die Hecke verdeckt",
+    "ziel": "Du erkennst eine Gefahr an einer verdeckten Kreuzung im Spiel.",
+    "wissen": "Das Sichtfeld zeigt, was die Figur sehen kann. Hinter einer Hecke können andere Personen verborgen sein.",
+    "auftrag": "Im betreuten Velospiel steht Iva mit Helm am Start. Eine Hecke verdeckt den Querweg. Wenn Iva die Lücke im Sichtfeld meldet, öffnet sich die Ansicht von oben.",
+    "folge": [
+      "Iva bemerkt, dass ein Teil des Querwegs fehlt.",
+      "Sie meldet der Lehrerin die verdeckte Stelle.",
+      "Von oben sieht Iva ein Kind hinter der Hecke."
+    ],
+    "tipp": "Was fehlt in Ivas erster Ansicht?",
+    "schritt": "Die Meldung öffnet die Ansicht von oben.",
+    "beispiel": "Die Hecke verdeckt den Querweg zum Teil. Iva meldet das. Von oben erkennt sie das zuvor verborgene Kind.",
+    "frage": "Eine Mauer verdeckt einen Teil des Seitenwegs. Die sichtbare Spur ist leer. Was weiss Timo?",
+    "antworten": [
+      "Der ganze Seitenweg ist sicher leer.",
+      "Hinter der Mauer könnte jemand unterwegs sein."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Seitenweg ist nur teilweise sichtbar.",
+      "Timo kann den Seitenweg nicht ganz sehen."
+    ],
+    "warum": "Die Mauer verdeckt einen Teil des Wegs. Über diesen Teil sagt das leere Bild nichts aus.",
+    "wechsel": "Ersetze die Hecke durch eine Kuppe. Welcher Teil des Weges kann jetzt verborgen bleiben?",
+    "pruefen": "Hinter der Kuppe kann eine andere Person verdeckt sein.",
+    "grenze": "Ein Sichtfeld am Bildschirm entscheidet nie, ob eine echte Kreuzung frei ist.",
+    "begriff": "Sichtfeld"
+  },
+  {
+    "code": "BS.5.1.3d",
+    "klasse": 4,
+    "titel": "Helm und Kurven",
+    "ziel": "Du vergleichst das Können einer Figur mit den Anforderungen einer Rollstrecke.",
+    "wissen": "Ein Helm schützt den Kopf bei einem Sturz. Er verbessert die Fahrtechnik nicht. Für die Wahl einer Strecke zählen auch Lenken und Bremsen.",
+    "auftrag": "Ada trägt im betreuten Trottispiel Helm und Schoner. Zuerst liest sie ihre Karte. Sie bremst geradeaus sicher. Enge Kurven hat sie noch nie geübt. Dann prüft sie den Kurvenweg.",
+    "folge": [
+      "Ada liest auf ihrer Karte, was sie schon beherrscht.",
+      "Sie erkennt, dass der Kurvenweg mehr Lenkkönnen verlangt.",
+      "Sie wählt mit der Lehrerin die freie gerade Übungsspur."
+    ],
+    "tipp": "Was sagt die Karte über Kurven?",
+    "schritt": "Vergleiche den Eintrag auf der Karte mit den engen Kurven.",
+    "beispiel": "Ada liest, dass sie geradeaus sicher bremst. Für die engen Kurven fehlt ihr Übung im Lenken. Mit der Lehrerin wählt sie die gerade Spur.",
+    "frage": "Yves hat neue Knieschoner. Zeigen sie, dass er sicher bremsen kann?",
+    "antworten": [
+      "Ja, mit Schonern kann er automatisch sicher bremsen.",
+      "Nein, sie schützen seine Knie bei einem Sturz."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, das Bremsen bleibt zu prüfen.",
+      "Nein, Schutz ersetzt keine Fahrtechnik."
+    ],
+    "warum": "Die Schoner schützen die Knie. Sie zeigen nicht, wie gut Yves bremsen kann.",
+    "wechsel": "Adas Karte zeigt jetzt Kurven, aber kein kontrolliertes Anhalten. Was muss die Lehrerin beachten?",
+    "pruefen": "Das Anhalten ist ungeklärt. Die Lehrerin gibt die Strecke noch nicht frei.",
+    "grenze": "Die Spielkarte bescheinigt niemandem echtes Fahrkönnen.",
+    "begriff": "Helm"
+  },
+  {
+    "code": "BS.5.1.3e",
+    "klasse": 5,
+    "titel": "Der Halt am Pistenrand",
+    "ziel": "Du wendest zwei FIS-Regeln auf eine Pause im Pistenmodell an.",
+    "wissen": "Die FIS-Regeln helfen, Unfälle zu vermeiden. Für Pausen eignet sich ein gut sichtbarer Pistenrand. Vor dem Anfahren schaut man hangaufwärts und hangabwärts.",
+    "auftrag": "Im Modell trägt Lia einen Helm. Sie hält mit der Skilehrerin für eine Pause an. Von oben kommt eine Gruppe. Die Szene endet, während die Gruppe vorbeifährt.",
+    "folge": [
+      "Lia hält mit der Lehrerin am gut sichtbaren Rand.",
+      "Vor dem Weiterfahren schaut Lia den Hang hinauf und hinunter.",
+      "Lia bleibt mit der Lehrerin stehen und lässt die Gruppe vorbei."
+    ],
+    "tipp": "Welche Regel gilt für den Ort der Pause?",
+    "schritt": "Beim Blick den Hang hinauf entdeckt Lia die Gruppe.",
+    "beispiel": "Lia hält am gut sichtbaren Rand. Sie schaut den Hang hinauf und hinunter. Oben sieht sie eine Gruppe und wartet, bis diese vorbei ist.",
+    "frage": "Nando schaut vor dem Anfahren nur ins Tal. Welche Prüfung fehlt?",
+    "antworten": [
+      "Es fehlt der Blick hangaufwärts.",
+      "Es fehlt nur ein zweiter Blick ins Tal."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nando muss auch nach oben schauen.",
+      "Der Blick bergwärts fehlt."
+    ],
+    "warum": "Nando hat nur den Hang hinuntergeschaut. Er muss auch prüfen, wer von oben kommt.",
+    "wechsel": "Vergleiche einen Halt mitten hinter einer Kuppe mit einem gut sichtbaren Randplatz.",
+    "pruefen": "Der Randplatz eignet sich besser. Hinter der Kuppe könnten andere die Gruppe zu spät sehen.",
+    "grenze": "Zwei Regeln aus dem Modell reichen für eine echte Pistenfahrt nicht aus.",
+    "begriff": "FIS-Regeln"
+  },
+  {
+    "code": "BS.5.1.3f",
+    "klasse": 6,
+    "titel": "Nebel vor dem Start",
+    "ziel": "Du bewertest eine veränderte Gefahr und passt den Fahrplan der Figur an.",
+    "wissen": "Bei schlechter Sicht erkennt man Gefahren später. Reicht die Sicht nicht aus, wartet die Gruppe am geschützten Startplatz. Eine Sperre gilt auch bei guter Sicht.",
+    "auftrag": "Im Skispiel wartet Ron mit Helm bei der Lehrerin. Nebel verdeckt die nächste Markierung. Erst nach Rons Begründung streicht die Lehrerin den Start.",
+    "folge": [
+      "Ron bemerkt die fehlende Sicht zur Markierung.",
+      "Er erklärt, warum der Weg nicht mehr zu überblicken ist.",
+      "Die Lehrerin sagt den Start ab."
+    ],
+    "tipp": "Welche neue Beobachtung fehlt im alten Plan?",
+    "schritt": "Ron muss die Folge des Nebels erklären, bevor der Plan wechselt.",
+    "beispiel": "Die Markierung ist im Nebel verborgen. Ron fehlt der Überblick über den Weg. Er bleibt mit der Lehrerin am Startplatz.",
+    "frage": "Bei Svea klart es auf. Ein Schild sperrt die geplante Piste. Darf die Gruppe dort starten?",
+    "antworten": [
+      "Ja, die Sicht ist jetzt gut genug.",
+      "Nein, die Piste bleibt gesperrt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, die Sperre gilt weiterhin.",
+      "Nein, Sveas Gruppe darf dort nicht starten."
+    ],
+    "warum": "Das Schild sperrt die Piste. Die bessere Sicht hebt diese Sperre nicht auf.",
+    "wechsel": "Die Sicht ist gut, aber eine Gruppe blockiert den Einstieg. Was ändert das?",
+    "pruefen": "Ron wartet mit der Lehrerin. Es fehlt Platz für einen Einstieg ohne Gefahr für die Gruppe.",
+    "grenze": "Das Spiel kann keine reale Piste beurteilen oder freigeben.",
+    "begriff": "Sicht"
+  }
+]

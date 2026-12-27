@@ -1,0 +1,963 @@
+[
+  {
+    "code": "BS.1.A.1.1a",
+    "klasse": 1,
+    "titel": "Der Pfiff am Fuchsbau",
+    "ziel": "Du planst, wann Fina schnell losläuft.",
+    "wissen": "Ein Signal gibt den Start frei. Es kann ein Ton oder ein Zeichen sein.",
+    "auftrag": "Füchsin Fina wartet im Spiel am Bau. Nur der Pfiff zählt. Das Blatt liegt auf halbem Weg zum Zielstern.",
+    "folge": [
+      "Fina spitzt am Bau die Ohren.",
+      "Beim Pfiff saust Fina zum Blatt.",
+      "Fina flitzt vom Blatt bis zum Stern."
+    ],
+    "tipp": "Wo wartet Fina?",
+    "schritt": "Der Pfiff führt Fina bis zum Blatt. Wo geht es weiter?",
+    "beispiel": "Fina wartet am Bau. Der Pfiff gibt den Start frei. Sie läuft schnell am Blatt vorbei bis zum Stern.",
+    "frage": "Bei Ivo zählt nur der Gong. Eine Glocke klingelt. Was macht Ivo?",
+    "antworten": [
+      "Er rennt beim Klingeln los.",
+      "Er wartet auf den Gong."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ivo bleibt am Start.",
+      "Er wartet noch."
+    ],
+    "warum": "Für Ivo gilt ein anderer Ton. Der Gong fehlt noch.",
+    "wechsel": "Im neuen Spiel gilt ein Blitz. Vorher rumpelt es. Plane Finas Start.",
+    "pruefen": "Fina wartet beim Rumpeln. Beim Blitz läuft sie schnell los.",
+    "grenze": "Der Plan zeigt keine echte Reaktion auf einen Ton.",
+    "begriff": "Signal"
+  },
+  {
+    "code": "BS.1.A.1.1b",
+    "klasse": 2,
+    "titel": "Die leuchtende Sohle",
+    "ziel": "Du ordnest die Fussspuren eines schnellen Laufs.",
+    "wissen": "Der Fussballen ist das Polster an der Fusssohle direkt hinter den Zehen. Im Spiel leuchtet er kurz auf, wenn er den Boden berührt.",
+    "auftrag": "Im Film läuft Lio schnell. Der linke Fuss setzt zuerst auf. Ordne die Bilder bis zum nächsten Kontakt mit dem rechten Fuss.",
+    "folge": [
+      "Der linke Ballen leuchtet auf.",
+      "Beide Füsse sind kurz in der Luft.",
+      "Der rechte Ballen leuchtet auf."
+    ],
+    "tipp": "Wann ist kein Fuss am Boden?",
+    "schritt": "Zwischen den beiden Lichtern liegt ein kurzer Flug.",
+    "beispiel": "Links beginnt der Schritt. Im Flug bleibt alles dunkel. Dann setzt der rechte Ballen auf.",
+    "frage": "Bei Mia leuchtet das Polster direkt hinter den Zehen. Welcher Teil des Fusses ist das?",
+    "antworten": [
+      "Das ist die Ferse.",
+      "Das ist der Ballen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das ist der Fussballen.",
+      "Der Ballen leuchtet."
+    ],
+    "warum": "Hinter den Zehen liegt der Fussballen. Die Ferse ist ganz hinten am Fuss.",
+    "wechsel": "Nun beginnt Lio mit rechts. Beschreibe die Lichter bis zum nächsten Kontakt.",
+    "pruefen": "Rechts leuchtet der Ballen. Im Flug bleibt es dunkel. Dann leuchtet es links.",
+    "grenze": "Die Lichtspur verrät nichts über deinen eigenen Laufstil.",
+    "begriff": "Fussballen"
+  },
+  {
+    "code": "BS.1.A.1.1c",
+    "klasse": 3,
+    "titel": "Zwei Starts für Nuri",
+    "ziel": "Du planst zwei kurze Sprints aus verschiedenen Startlagen.",
+    "wissen": "Die Startlage ist die Haltung vor dem Signal. Beim Sprint über eine kurze Bahn zählt danach das höchstmögliche Tempo.",
+    "auftrag": "Im Spiel startet Nuri einmal im Stehen und einmal im Sitzen. Der Sitz ist erst nach dem Ziel im ersten Lauf frei. Beide Läufe beginnen mit einem Gong.",
+    "folge": [
+      "Nuri wartet im Stehen auf den Gong.",
+      "Sie sprintet beim Ton so schnell sie kann ins Ziel.",
+      "Beim neuen Gong sprintet sie aus dem Sitz los."
+    ],
+    "tipp": "Welche Lage ist sofort möglich?",
+    "schritt": "Erst das erste Ziel schaltet den Sitz frei.",
+    "beispiel": "Nuri wartet im Stand. Beim Gong läuft sie mit vollem Tempo ins Ziel. Nun kann sie den nächsten Sprint aus dem Sitz beginnen.",
+    "frage": "Ben startet zweimal stehend, einmal bei Licht und einmal bei Ton. Was hat gewechselt?",
+    "antworten": [
+      "Die Startlage wechselt.",
+      "Das Startsignal wechselt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nur das Zeichen ändert sich.",
+      "Ben wechselt das Signal."
+    ],
+    "warum": "Beide Male steht Ben. Nur der Auslöser ist anders.",
+    "wechsel": "Entwirf zwei Starts bei gleichem Signal mit verschiedenen Startlagen.",
+    "pruefen": "Nuri startet im einen Lauf beim Gong stehend, im anderen beim Gong sitzend. Beide Sprints sind kurz und schnell.",
+    "grenze": "Zwei Startkarten messen keine Sprintzeit.",
+    "begriff": "Startlage"
+  },
+  {
+    "code": "BS.1.A.1.1d",
+    "klasse": 4,
+    "titel": "Die fehlenden Arme",
+    "ziel": "Du ergänzt im Sprintfilm die passende Armbewegung.",
+    "wissen": "Der Armschwung gibt den Schritten Rhythmus. Die gebeugten Arme pendeln vor und zurück. Zum linken Knie kommt der rechte Arm nach vorn und umgekehrt.",
+    "auftrag": "Im Sprintfilm von Tami sind die Arme nur als Schatten sichtbar. Zuerst ist das linke Knie vorn. Ordne die Bilder bis zum rechten Knie vorn.",
+    "folge": [
+      "Links ist das Knie vorn, rechts der Arm.",
+      "Beide Arme pendeln zur Mitte ihrer Bahn.",
+      "Rechts ist das Knie vorn, links der Arm."
+    ],
+    "tipp": "Vergleiche immer Knie und anderen Arm.",
+    "schritt": "Das Bild mit dem rechten Arm vorn gehört zum linken Knie.",
+    "beispiel": "Zum linken Knie gehört der rechte Arm. Beim Wechsel pendeln beide Arme weiter. Zum rechten Knie kommt der linke Arm vor.",
+    "frage": "Im Zielfoto ist der linke Arm vorn. Welches Knie passt dazu?",
+    "antworten": [
+      "Das linke Knie ist vorn.",
+      "Das rechte Knie ist vorn."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Rechts ist das Knie vorne.",
+      "Das rechte Knie passt."
+    ],
+    "warum": "Arm und Knie auf den gegenüberliegenden Seiten bewegen sich gemeinsam vorwärts.",
+    "wechsel": "Beschreibe den nächsten Wechsel ab diesem Zielfoto.",
+    "pruefen": "Die gebeugten Arme pendeln weiter. Dann sind rechter Arm und linkes Knie vorne.",
+    "grenze": "Das Ordnen zeigt nicht, wie locker deine Arme beim Sprint pendeln.",
+    "begriff": "Armschwung"
+  },
+  {
+    "code": "BS.1.A.1.1e",
+    "klasse": 5,
+    "titel": "Die flache Welle",
+    "ziel": "Du planst den Laufschritt über eine niedrige Hürde.",
+    "wissen": "Beim schnellen Überlaufen bleibt die Flugbahn flach. Kurze Kontakte auf dem Fussballen vor und nach der Hürde helfen, den Lauftakt zu halten.",
+    "auftrag": "Eine Trainerin zeigt Elins Spielbahn. Eine niedrige Schaumhürde trennt das blaue vom gelben Feld. Elin läuft von Blau nach Gelb. Ordne die Zeitlupe.",
+    "folge": [
+      "Elins Ballen setzt im blauen Feld kurz auf.",
+      "Elin überquert die Hürde in einem flachen Laufschritt.",
+      "Im gelben Feld läuft sie auf den Ballen weiter."
+    ],
+    "tipp": "Wo endet der Boden vor der Hürde im Bild?",
+    "schritt": "Blau zeigt den letzten Kontakt vor dem flachen Flug.",
+    "beispiel": "Elin kommt über Blau. Mit einem flachen Schritt überquert sie die Hürde. Der kurze Ballenkontakt auf Gelb setzt den Lauf fort.",
+    "frage": "Was passt zum Lauftakt über die nächste niedrige Hürde?",
+    "antworten": [
+      "Der Schritt bleibt flach und die Bodenkontakte kurz.",
+      "Eine lange Pause trennt Anlauf und Absprung."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Schritt bleibt flach und zügig.",
+      "Die Figur läuft ohne Pause darüber."
+    ],
+    "warum": "Die Pause unterbricht den Takt. Ein flacher Schritt passt zum schnellen Weiterlaufen.",
+    "wechsel": "Nun läuft Elin in der anderen Richtung. Beschreibe ihre Spur.",
+    "pruefen": "Auf Gelb setzt der Ballen kurz auf. Es folgt ein flacher Schritt über die Hürde. Auf Blau geht der Lauf weiter.",
+    "grenze": "Ein Bildplan belegt keine sichere Hürdenüberquerung.",
+    "begriff": "Flugbahn"
+  },
+  {
+    "code": "BS.1.A.1.2a",
+    "klasse": 1,
+    "titel": "Maus Miras Atemwolken",
+    "ziel": "Du erkennst, wann Mira sich im Spiel erholt.",
+    "wissen": "Viele schnelle Atemwolken zeigen im Spiel viel Mühe. In der Erholung werden die Abstände wieder grösser.",
+    "auftrag": "Mira läuft einmal vom Tor zum Baum. Sie startet aus der Ruhe. Am Baum macht sie Pause. Ordne ihre Sprechblasen.",
+    "folge": [
+      "«Am Tor atme ich ruhig.»",
+      "«Beim Rennen schnaufe ich schnell.»",
+      "«Meine Atemwolken kommen wieder seltener.»"
+    ],
+    "tipp": "Wo strengt sich Mira an?",
+    "schritt": "Das Wort «wieder» verrät die Pause nach dem Rennen.",
+    "beispiel": "Am Tor ist Mira ruhig. Auf dem Weg strengt sie sich an. Am Baum atmet sie wieder langsamer.",
+    "frage": "Bär Beni sitzt nach dem Lauf im Gras. Die Wolken kommen langsamer. Was zeigt das Spiel?",
+    "antworten": [
+      "Beni erholt sich.",
+      "Beni rennt schneller."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Beni ruht sich aus.",
+      "Er kommt zur Ruhe."
+    ],
+    "warum": "Die Wolken liegen weiter auseinander. Das ist Benis Zeichen für Ruhe nach dem Lauf.",
+    "wechsel": "Erfinde ein anderes Zeichen für Miras Pause.",
+    "pruefen": "Ein wild blinkender Punkt blinkt in der Pause immer langsamer.",
+    "grenze": "Die Wolken zeigen nur Miras erfundenen Atem.",
+    "begriff": "Erholung"
+  },
+  {
+    "code": "BS.1.A.1.2b",
+    "klasse": 2,
+    "titel": "Die zweite Post",
+    "ziel": "Du setzt eine kurze Pause zwischen zwei schnelle Läufe.",
+    "wissen": "Eine Laufpause gibt der Figur Zeit zum Erholen. Erst wenn sie wieder bereit ist, beginnt der nächste schnelle Lauf.",
+    "auftrag": "Posthase Tio bringt im Spiel einen Brief zum Turm. Dort wartet ein Paket für den See. Am Turm braucht Tio eine kurze Pause und das grüne Zeichen für «bereit».",
+    "folge": [
+      "Tio saust mit dem Brief zum Turm.",
+      "Tio ruht am Turm kurz aus und wartet auf Grün.",
+      "Bei Grün flitzt er mit dem Paket zum See."
+    ],
+    "tipp": "Wo liegt das Paket?",
+    "schritt": "Der Brief muss am Turm sein, bevor Tio dort wartet.",
+    "beispiel": "Tio rennt mit dem Brief zum Turm. Dort erholt er sich kurz. Bei Grün läuft er mit dem Paket wieder schnell los.",
+    "frage": "Nach dem ersten Botengang bleibt das Zeichen grau. Was plant Eda?",
+    "antworten": [
+      "Sie wartet noch auf Grün.",
+      "Sie sprintet gleich wieder los."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Eda verlängert die Pause.",
+      "Sie ruht noch aus."
+    ],
+    "warum": "Grau zeigt im Spiel noch keine Bereitschaft für den zweiten Lauf.",
+    "wechsel": "Der Rückweg führt vom See über den Turm zur Post. Plane zwei Läufe mit Pause.",
+    "pruefen": "Tio läuft schnell zum Turm. Dort wartet er in der Pause auf Grün. Dann rennt er zur Post.",
+    "grenze": "Die Spielampel legt keine echte Pausenlänge fest.",
+    "begriff": "Laufpause"
+  },
+  {
+    "code": "BS.1.A.1.2c",
+    "klasse": 3,
+    "titel": "Das vertauschte Hörspiel",
+    "ziel": "Du ordnest Berichte über Anstrengung und Erholung.",
+    "wissen": "Nach einem schnellen Lauf kann der Herzschlag noch kräftig spürbar sein. Während der Erholung beruhigen sich Atmung und Herzschlag meist nach und nach.",
+    "auftrag": "Im Hörspiel berichtet Nia ab dem Ziel bis zum Ende der Pause. Zuerst ist sie noch ganz ausser Atem. Ordne ihre drei Meldungen.",
+    "folge": [
+      "«Ich atme noch schnell. Mein Herz pocht stark.»",
+      "«Ich atme schon ruhiger. Das Pochen ist noch deutlich.»",
+      "«Jetzt sind Atem und Herzschlag wieder ruhig.»"
+    ],
+    "tipp": "Beachte beide Zeichen in jeder Meldung.",
+    "schritt": "Nur in einer Meldung ist der Atem schon ruhiger und das Herz noch deutlich zu spüren.",
+    "beispiel": "Am Ziel sind beide Zeichen stark. Bei Nia wird zuerst der Atem ruhiger. Am Schluss klingt auch das Pochen ab.",
+    "frage": "Tims Herz pocht schon weniger. Er atmet noch genauso schnell wie direkt nach dem Lauf. Was ist zuerst ruhiger geworden?",
+    "antworten": [
+      "Der Atem ist ruhiger geworden.",
+      "Der Herzschlag ist ruhiger geworden."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Tims Herz pocht weniger.",
+      "Sein Herz schlägt ruhiger."
+    ],
+    "warum": "Tims Herz pocht weniger stark. Sein Atem hat sich noch nicht verändert.",
+    "wechsel": "Erfinde eine letzte Meldung für Tim, wenn er sich erholt hat.",
+    "pruefen": "«Ich atme wieder ruhig und das starke Pochen ist vorbei.»",
+    "grenze": "Die Berichte der Figuren sagen nichts über deinen Herzschlag aus.",
+    "begriff": "Herzschlag"
+  },
+  {
+    "code": "BS.1.A.1.2d",
+    "klasse": 4,
+    "titel": "Die lange Inselrunde",
+    "ziel": "Du änderst das Lauftempo passend zum Abschnitt.",
+    "wissen": "Bergauf kostet dasselbe Tempo oft mehr Kraft als auf flachem Boden. Langsameres Laufen kann Kräfte für den Rest der Runde sparen.",
+    "auftrag": "Jo startet locker am flachen Ufer. Hinter dem Steg steigt der Weg an. Oben beim Leuchtturm wird er flach. Erst dort fühlt Jo sich wieder bereit für das Anfangstempo.",
+    "folge": [
+      "Jo läuft locker am Ufer entlang.",
+      "Am Hang verringert Jo das Tempo.",
+      "Beim Leuchtturm findet Jo ins Anfangstempo zurück."
+    ],
+    "tipp": "Wo kostet das gleiche Tempo mehr Kraft?",
+    "schritt": "Zwischen Steg und Leuchtturm liegt der Anstieg.",
+    "beispiel": "Jo beginnt locker. Am Hang spart er mit langsamerem Laufen Kraft. Oben kann er zum lockeren Anfangstempo zurückkehren.",
+    "frage": "Idas Spielweg bleibt flach. Gegenwind macht ihr das bisherige Tempo zu anstrengend. Was passt zur langen Reststrecke?",
+    "antworten": [
+      "Ida erhöht ihr Tempo.",
+      "Ida läuft etwas langsamer."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie nimmt Tempo heraus.",
+      "Sie senkt das Lauftempo."
+    ],
+    "warum": "Auch Wind kann einen Lauf anstrengender machen. Weniger Tempo schont Idas Kräfte für den übrigen Weg.",
+    "wechsel": "Hinter einer Hecke endet der Wind. Plane Idas Tempo vor und hinter der Hecke.",
+    "pruefen": "Im Wind läuft sie langsamer. Hinter der Hecke kann sie wieder ihr altes Tempo wählen, falls es gut passt.",
+    "grenze": "Der Plan bestimmt kein passendes Lauftempo für dich.",
+    "begriff": "Tempo"
+  },
+  {
+    "code": "BS.1.A.1.2e",
+    "klasse": 6,
+    "titel": "Minuten für den Mondlauf",
+    "ziel": "Du leitest ein Laufziel ab und planst regelmässige Spielrunden.",
+    "wissen": "Ausdauer hilft, lange in Bewegung zu bleiben. Regelmässige Läufe mit Erholung dazwischen können sie verbessern. Im Mondspiel zählt pro Lebensjahr der Figur eine Laufminute.",
+    "auftrag": "Ari ist im Spiel elf Jahre alt. Nur das passende Ziel öffnet den Kalender. Nach mehreren Wochen zeigt er einen Rückblick.",
+    "folge": [
+      "Ari setzt das Ziel auf elf Minuten.",
+      "Der Kalender verteilt Läufe mit Pausen auf mehrere Wochen.",
+      "Ari prüft im Rückblick, ob das Ziel leichter fällt."
+    ],
+    "tipp": "Was lässt sich aus Aris Alter ableiten?",
+    "schritt": "Elf Minuten öffnen den Kalender. Erst sein Verlauf erlaubt einen Rückblick.",
+    "beispiel": "Elf Jahre ergeben elf Minuten. Auf mehrere Wochen mit regelmässigen Läufen folgt der Rückblick.",
+    "frage": "Bo ist zehn. Welcher Plan verbindet das Altersziel mit regelmässigem Laufen?",
+    "antworten": [
+      "Bo plant einen einzigen Lauf von zehn Minuten.",
+      "Bo plant immer wieder Läufe mit einem Ziel von zehn Minuten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Bo kehrt regelmässig zum Zehn-Minuten-Ziel zurück.",
+      "Bo plant mehrere Läufe mit je zehn Minuten als Ziel."
+    ],
+    "warum": "Die Dauer stimmt in beiden Plänen. Für regelmässiges Laufen braucht es mehrere Läufe.",
+    "wechsel": "Was wären Ziel und Rückblickfrage für die neunjährige Kim?",
+    "pruefen": "Kims Ziel sind neun Minuten. Fällt ihr der Lauf nach mehreren Wochen leichter?",
+    "grenze": "Die Spielregel ist kein persönlicher Trainingsplan und verspricht keinen Erfolg.",
+    "begriff": "Ausdauer"
+  },
+  {
+    "code": "BS.1.A.1.3a",
+    "klasse": 1,
+    "titel": "Vom Hallentor zur Linde",
+    "ziel": "Du findest für Ela den Weg durch die Halle und über den Hof.",
+    "wissen": "Ein Merkpunkt ist ein Ort, den man gut erkennt. Er hilft beim Finden des Wegs.",
+    "auftrag": "Ela steht im Hallenspiel beim Tor. Nur die blaue Tür führt zum Hof. Draussen steht die Bank zwischen Tür und Linde. Die Linde ist das Ziel.",
+    "folge": [
+      "Ela geht vom Tor zur blauen Tür.",
+      "Auf dem Hof findet Ela die Bank.",
+      "Von der Bank geht Ela zur Linde."
+    ],
+    "tipp": "Was verbindet Halle und Hof?",
+    "schritt": "Die Bank kommt erst nach der Tür.",
+    "beispiel": "Ela verlässt die Halle durch die blaue Tür. Draussen kommt sie an der Bank vorbei. Dahinter ist die Linde.",
+    "frage": "Auf Bos Hof liegt der Brunnen zwischen Tor und Baum. Bo geht vom Baum zum Tor. Was sieht er unterwegs?",
+    "antworten": [
+      "Er kommt am Brunnen vorbei.",
+      "Er erreicht das Tor vor dem Brunnen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Bo sieht den Brunnen.",
+      "Der Brunnen liegt auf dem Weg."
+    ],
+    "warum": "Die Mitte bleibt auch auf dem Rückweg die Mitte.",
+    "wechsel": "Nenne Elas Weg von der Linde zurück zum Hallentor.",
+    "pruefen": "Ela geht zur Bank, durch die blaue Tür und zum Tor.",
+    "grenze": "Der Spielhof zeigt keinen Weg in deiner Schule.",
+    "begriff": "Merkpunkt"
+  },
+  {
+    "code": "BS.1.A.1.3b",
+    "klasse": 2,
+    "titel": "Der Brunnenlauf",
+    "ziel": "Du planst, woran Sami beim Laufen die Abzweigung erkennt.",
+    "wissen": "Eine Abzweigung teilt den Weg. Ein gut sichtbarer Ort hilft der Figur, den richtigen Weg zu wählen.",
+    "auftrag": "Sami läuft im Schulspiel ab der Turnhalle zum Garten. Am Brunnen teilt sich der Weg. Nur am roten Schopf vorbei kommt Sami zum Garten.",
+    "folge": [
+      "Sami läuft von der Halle bis zum Brunnen.",
+      "Dort wählt Sami den Weg zum roten Schopf.",
+      "Sami läuft am Schopf vorbei in den Garten."
+    ],
+    "tipp": "Wo muss Sami einen Weg wählen?",
+    "schritt": "Erst am Brunnen führt eine Spur zum Schopf.",
+    "beispiel": "Sami erreicht den Brunnen. Hier weist der Schopf den richtigen Weg. Hinter dem Schopf liegt der Garten.",
+    "frage": "Ava will zum Spielplatz. Zwei Wege führen vom Schulhaus weg. Nur der Weg an der Uhr führt dorthin. Welchen wählt Ava?",
+    "antworten": [
+      "Sie nimmt den Weg ohne Uhr.",
+      "Sie nimmt den Weg mit der Uhr."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ava folgt dem Weg an der Uhr.",
+      "Sie wählt den Weg zur Uhr."
+    ],
+    "warum": "Die Uhr zeigt Ava, welcher Weg zum Spielplatz führt.",
+    "wechsel": "Ersetze den roten Schopf durch eine Fahne. Beschreibe Samis Entscheidung.",
+    "pruefen": "Sami nimmt am Brunnen den Weg zur Fahne. Dahinter geht es zum Garten.",
+    "grenze": "Die Lösung zeigt nicht, wie gut du dich beim Laufen draussen orientierst.",
+    "begriff": "Abzweigung"
+  },
+  {
+    "code": "BS.1.B.1.1a",
+    "klasse": 1,
+    "titel": "Der Hasentakt",
+    "ziel": "Du ordnest Hüpfbilder zu einem Takt.",
+    "wissen": "Im Rhythmus kehrt ein Muster wieder. Hier heisst «dum» ein Hüpfer auf beiden Füssen. «Ti» heisst ein Hüpfer auf einem Fuss.",
+    "auftrag": "Pip hört im Spiel immer «dum, ti, ti». Beim ersten «ti» hüpft er links, beim zweiten rechts. Beginne bei «dum».",
+    "folge": [
+      "Pip hüpft auf beiden Füssen.",
+      "Pip hüpft auf dem linken Fuss.",
+      "Pip hüpft auf dem rechten Fuss."
+    ],
+    "tipp": "Welcher Ton gehört zu zwei Füssen?",
+    "schritt": "Das linke «ti» kommt vor dem rechten.",
+    "beispiel": "Bei «dum» hüpft Pip auf beiden Füssen. Die zwei «ti» verteilen sich auf links und rechts. Dann beginnt das Muster neu.",
+    "frage": "Luz hört «ti, dum, dum». Wie hüpft sie beim letzten Ton?",
+    "antworten": [
+      "Sie hüpft auf einem Fuss.",
+      "Sie hüpft auf beiden Füssen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie hüpft beidbeinig.",
+      "Beide Füsse hüpfen mit."
+    ],
+    "warum": "Am Schluss klingt «dum». Dieser Ton steht für beide Füsse.",
+    "wechsel": "Wie geht Pips Muster direkt nach dem rechten Fuss weiter?",
+    "pruefen": "Pip hüpft auf beiden Füssen und dann auf dem linken Fuss.",
+    "grenze": "Der Plan zeigt nicht, ob du beim Hüpfen im Takt bleibst.",
+    "begriff": "Rhythmus"
+  },
+  {
+    "code": "BS.1.B.1.1b",
+    "klasse": 2,
+    "titel": "Reifen auf der Blumenwiese",
+    "ziel": "Du wählst für eine Figur Hüpfarten zu einem Reifenmuster.",
+    "wissen": "In diesem Spiel zeigt jeder Reifen einen Platz für einen Fuss. Ein Paar nebeneinander bedeutet einen Sprung mit beiden Füssen zugleich.",
+    "auftrag": "Auf dem Bildschirm führt eine Spur vom Klee zur Rose. Sie beginnt mit einem Reifen links. Ein Paar liegt zwischen diesem und dem einzelnen Reifen rechts.",
+    "folge": [
+      "Malin hüpft auf dem linken Fuss ins erste Feld.",
+      "Malin landet mit je einem Fuss in einem der beiden Reifen.",
+      "Malin hüpft auf dem rechten Fuss zur Rose."
+    ],
+    "tipp": "Suche das Feld mit zwei Plätzen.",
+    "schritt": "Das Paar trennt den linken vom rechten Hüpfer.",
+    "beispiel": "Links ist nur ein Platz frei. Das Paar bietet beiden Füssen Platz. Rechts endet die Spur mit einem Hüpfer auf einem Fuss.",
+    "frage": "Bei Noor liegen zwei Reifen hintereinander, jeder einzeln auf der Spur. Wie viele Hüpfer sieht der Plan vor?",
+    "antworten": [
+      "Noor macht zwei einzelne Hüpfer.",
+      "Noor macht einen Sprung auf beide Felder zugleich."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Noor hüpft zweimal.",
+      "Es sind zwei Hüpfer."
+    ],
+    "warum": "Nur nebeneinander zählen zwei Reifen als gemeinsames Feld.",
+    "wechsel": "Die Spur startet nun rechts, dann kommt ein Paar, dann ein Reifen links. Erzähle Malins Folge.",
+    "pruefen": "Malin hüpft rechts, springt mit beiden Füssen und hüpft links.",
+    "grenze": "Der Plan zeigt keine Landung in echten Reifen.",
+    "begriff": "Reifen"
+  },
+  {
+    "code": "BS.1.B.1.1c",
+    "klasse": 3,
+    "titel": "Das Seil in Zeitlupe",
+    "ziel": "Du ordnest den Seilschwung und den Sprung im Film.",
+    "wissen": "Beim Seilspringen passen Sprung und Schwung zusammen. Wenn das Seil unter den Füssen durchzieht, sind beide Füsse in der Luft.",
+    "auftrag": "Im betreuten Spielmodell schwingt Jasmin ihr Seil von hinten über den Kopf nach vorn. Ordne den Film vom höchsten Punkt des Seils bis zur Landung.",
+    "folge": [
+      "Das Seil wölbt sich über Jasmins Kopf.",
+      "Unter Jasmins Füssen saust das Seil durch.",
+      "Jasmin landet. Das Seil ist schon hinter ihr."
+    ],
+    "tipp": "Suche den Moment, in dem das Seil am tiefsten ist.",
+    "schritt": "Das Seil kommt von oben. Es muss vor der Landung unter den Füssen durch.",
+    "beispiel": "Das Seil kommt über den Kopf nach vorn. Im Sprung wird der Weg unter den Füssen frei. Erst danach landet Jasmin.",
+    "frage": "Liv steht im Film auf dem Seil. Was fehlt in diesem Moment?",
+    "antworten": [
+      "Unter den Füssen fehlt Platz für das Seil.",
+      "Über dem Kopf fehlt Platz für das Seil."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Seil braucht unten Platz.",
+      "Der Fuss blockiert den Weg."
+    ],
+    "warum": "Unten muss das Seil zwischen Füssen und Boden hindurchpassen.",
+    "wechsel": "Erzähle den Film vom Seil unter den Füssen bis zum nächsten hohen Bogen.",
+    "pruefen": "Das Seil zieht unten durch. Jasmin landet. Hinter ihr steigt das Seil zum nächsten Bogen auf.",
+    "grenze": "Die Bilder prüfen kein echtes Zusammenspiel von Schwung und Sprung.",
+    "begriff": "Seilspringen"
+  },
+  {
+    "code": "BS.1.B.1.1d",
+    "klasse": 4,
+    "titel": "Der Kreuztrick",
+    "ziel": "Du erkennst den Wechsel zwischen Grundsprung und Kreuzsprung.",
+    "wissen": "Beim Grundsprung bleiben die Unterarme offen. Beim Kreuzsprung liegen sie vor dem Körper über Kreuz. Das Seil bildet dabei eine Schlaufe für den Sprung.",
+    "auftrag": "Die Trainerin zeigt Elifs Film. Er beginnt mit einem Grundsprung. Zwischen ihm und dem letzten Grundsprung mit Stern liegt ein Kreuzsprung.",
+    "folge": [
+      "Elif springt mit offenen Armen ohne Stern.",
+      "Elif kreuzt die Unterarme und springt durch die Seilschlaufe.",
+      "Elifs Arme sind wieder offen. Der Stern leuchtet."
+    ],
+    "tipp": "Achte auf die Unterarme und das Schlusszeichen.",
+    "schritt": "Beim Sprung mit dem Stern sind Elifs Arme wieder offen.",
+    "beispiel": "Elif beginnt offen. Für den Trick kreuzen sich die Unterarme. Zum Schluss öffnen sie sich wieder und der Stern erscheint.",
+    "frage": "Im Film von Flo kreuzen sich nur die Füsse. Die Arme bleiben offen. Ist der Kreuztrick zu sehen?",
+    "antworten": [
+      "Ja, gekreuzte Füsse reichen aus.",
+      "Nein, die Arme müssten sich kreuzen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein, die Unterarme bleiben offen.",
+      "Der Kreuzsprung fehlt."
+    ],
+    "warum": "Für diesen Seiltrick zählen die Unterarme. Die Fussstellung allein verrät ihn nicht.",
+    "wechsel": "Plane zwei Kreuzsprünge mit genau einem Grundsprung dazwischen. Beschreibe die Arme.",
+    "pruefen": "Die Arme sind zuerst gekreuzt, dann offen und zum Schluss erneut gekreuzt.",
+    "grenze": "Der Film bestätigt keine sichere Ausführung eines Seiltricks.",
+    "begriff": "Kreuzsprung"
+  },
+  {
+    "code": "BS.1.B.1.2a",
+    "klasse": 1,
+    "titel": "Frosch Lups Spur",
+    "ziel": "Du erkennst, wie viele Füsse Lup beim Sprung nach vorn nutzt.",
+    "wissen": "Beim Absprung löst sich die Figur vom Boden. Ein Punkt zeigt einen Fuss beim Absprung. Zwei Punkte zeigen beide Füsse zugleich.",
+    "auftrag": "Im Spiel springt Lup von Blatt zu Blatt zur Blume. Am Start sind zwei Punkte. Auf dem gelben Blatt ist nur ein Punkt. Dahinter liegt die Blume.",
+    "folge": [
+      "Lup springt mit beiden Füssen zum gelben Blatt.",
+      "Dort springt Lup mit einem Fuss weiter.",
+      "Lup landet bei der Blume."
+    ],
+    "tipp": "Welche Punkte sind am Start?",
+    "schritt": "Am gelben Blatt fehlt der zweite Punkt.",
+    "beispiel": "Lup startet mit beiden Füssen. Vom gelben Blatt springt er mit einem Fuss ab. So erreicht er die Blume.",
+    "frage": "Uli springt mit einem Fuss ab und landet auf beiden. Wie viele Punkte hat sein Startfeld?",
+    "antworten": [
+      "Es hat einen Punkt.",
+      "Es hat zwei Punkte."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ein Punkt passt.",
+      "Am Start ist ein Punkt."
+    ],
+    "warum": "Nur der Absprung zählt für die Punkte. Die Landung kommt später.",
+    "wechsel": "Vertausche die Punkte von Start und Blatt. Wie springt Lup nun ab?",
+    "pruefen": "Er springt zuerst mit einem Fuss ab. Am gelben Blatt nimmt er beide Füsse.",
+    "grenze": "Die Punkte zeigen nicht, wie weit du springen kannst.",
+    "begriff": "Absprung"
+  },
+  {
+    "code": "BS.1.B.1.2b",
+    "klasse": 2,
+    "titel": "Spuren vor dem Sand",
+    "ziel": "Du wählst nach dem Anlauf das passende Bein für einen weiten Sprung.",
+    "wissen": "Das Sprungbein drückt die Figur vom Boden weg. Die letzte Spur vor dem Flug verrät die Seite.",
+    "auftrag": "Im betreuten Sandspiel läuft Juri an. Die letzte Spur vor dem Sprung ist links. Im zweiten Film wechselt er das Sprungbein.",
+    "folge": [
+      "Juri läuft an. Den letzten Schritt macht er mit links.",
+      "Juri springt mit links weit in den Sand.",
+      "Im neuen Film springt er nach dem Anlauf mit rechts ab."
+    ],
+    "tipp": "Suche die letzte Spur vor dem Sand.",
+    "schritt": "Die letzte Spur zeigt, mit welchem Fuss Juri abspringt. Dann wechselt er die Seite.",
+    "beispiel": "Beim ersten Sprung drückt sich Juri mit links ab. Beim zweiten Sprung drückt er sich mit rechts ab.",
+    "frage": "Ada beginnt den Anlauf links. Die letzte Spur vor dem Flug ist rechts. Welches Bein ist das Sprungbein?",
+    "antworten": [
+      "Ada springt links ab.",
+      "Ada springt rechts ab."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das rechte Bein ist es.",
+      "Sie nutzt das rechte Bein."
+    ],
+    "warum": "Die letzte Spur gehört zum Absprung. Die erste gehört zum Beginn des Anlaufs.",
+    "wechsel": "Juri springt zuerst mit rechts ab und wechselt dann das Bein. Wo liegt jeweils die letzte Spur?",
+    "pruefen": "Beim ersten Anlauf ist die letzte Spur rechts. Beim nächsten ist sie links.",
+    "grenze": "Die Spur zeigt keine wirkliche Sprungweite mit rechts oder links.",
+    "begriff": "Sprungbein"
+  },
+  {
+    "code": "BS.1.B.1.2c",
+    "klasse": 3,
+    "titel": "Die Sprungkette zum Nest",
+    "ziel": "Du verbindest mehrere Sprünge zu einer durchgehenden Strecke.",
+    "wissen": "Bei einem Mehrfachsprung schliessen die Sprünge direkt aneinander an. Ein Landeplatz wird gleich zum nächsten Absprungort.",
+    "auftrag": "Im beaufsichtigten Spiel führt eine Sprungspur vom Ufer zum Nest. Dazwischen liegen Moos und Sand. Der letzte Sprung beginnt im Sand. Alle Felder zählen einmal.",
+    "folge": [
+      "Tara springt vom Ufer aufs Moos.",
+      "Tara springt vom Moos in den Sand.",
+      "Tara springt vom Sand zum Nest."
+    ],
+    "tipp": "Welche Karte endet dort, wo die nächste beginnt?",
+    "schritt": "Der Sand muss direkt vor dem Nest liegen. Was bleibt fürs Moos?",
+    "beispiel": "Vom Ufer geht es aufs Moos. Nur vom Moos führt der nächste Sprung in den Sand. Von dort erreicht Tara das Nest.",
+    "frage": "Miro landet auf Blau. Er geht bis Rot und springt dort wieder ab. Was unterbricht seine Sprungfolge?",
+    "antworten": [
+      "Die Landung auf Blau unterbricht sie immer.",
+      "Die Gehstrecke zwischen Blau und Rot unterbricht sie."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Gehweg trennt die Sprünge.",
+      "Miro macht Gehschritte dazwischen."
+    ],
+    "warum": "Eine Landung gehört zur Folge. Zusätzliche Gehschritte trennen die Sprünge.",
+    "wechsel": "Plane die Rückkehr vom Nest auf derselben Spur in umgekehrter Richtung.",
+    "pruefen": "Tara springt zum Sand, weiter aufs Moos und direkt ans Ufer.",
+    "grenze": "Die Spielspur prüft keine echten Absprünge nach einer Landung.",
+    "begriff": "Mehrfachsprung"
+  },
+  {
+    "code": "BS.1.B.1.2d",
+    "klasse": 4,
+    "titel": "Der Schritt in der Luft",
+    "ziel": "Du ordnest die Beine beim Schrittsprung und spiegelst die Seiten.",
+    "wissen": "Beim Schrittsprung führt das freie Bein nach vorn. Das Sprungbein bleibt im Flug zunächst hinten. Zur Landung kommen beide Beine nach vorn.",
+    "auftrag": "Die Trainerin zeigt im Spiel einen Weitsprung von Jan. Das rechte Bein drückt ihn vom Boden weg. Ordne die Bilder vom Abdruck bis zur Landung im Sand.",
+    "folge": [
+      "Rechts streckt sich das Sprungbein am Boden.",
+      "Im Flug ist das linke Bein vor dem rechten.",
+      "Beide Beine kommen zur Landung nach vorn."
+    ],
+    "tipp": "Welches Bein war beim Abdruck frei?",
+    "schritt": "Rechts gibt den Abdruck. Das andere Bein führt im Flug.",
+    "beispiel": "Jan drückt sich rechts ab. Links führt im weiten Schritt. Zur Landung kommt das rechte Bein nach vorn zum linken.",
+    "frage": "Im Film von Aylin führt im Flug das rechte Bein. Welches Bein hat den Absprung übernommen?",
+    "antworten": [
+      "Sie ist links abgesprungen.",
+      "Sie ist rechts abgesprungen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie sprang vom linken Bein ab.",
+      "Links war das Sprungbein."
+    ],
+    "warum": "Das führende Bein war frei. Das linke Bein gab den Abdruck.",
+    "wechsel": "Erzähle Jans Film mit linkem Absprung bis zur Landung.",
+    "pruefen": "Jan drückt sich links ab. Rechts führt im Flug. Vor der Landung kommen beide Beine nach vorn.",
+    "grenze": "Die Reihenfolge belegt keine sichere Landung im Sand.",
+    "begriff": "Schrittsprung"
+  },
+  {
+    "code": "BS.1.B.1.2e",
+    "klasse": 5,
+    "titel": "Schwung bis in den Sand",
+    "ziel": "Du planst, wie die Figur Anlauftempo für einen weiten Sprung nutzt.",
+    "wissen": "Der Anlauf bringt Schwung nach vorn. Der Absprung verbindet ihn mit einer Bewegung nach oben. Ein Halt davor kostet Schwung.",
+    "auftrag": "Im betreuten Sprungfilm läuft Bea zur Zone vor dem Sand. Je schneller sie läuft, desto länger wird der Pfeil. Er wächst bis zur Zone. Dort springt sie ohne Halt ab.",
+    "folge": [
+      "Beas Tempo nimmt auf der Bahn zu.",
+      "Bea springt in der Zone aus dem Lauf heraus ab.",
+      "Der Pfeil begleitet Beas weiten Flug nach vorn."
+    ],
+    "tipp": "Wo wechselt der Bodenkontakt zum Flug?",
+    "schritt": "In der Zone endet der Anlauf. Der Schwung bleibt für den Flug erhalten.",
+    "beispiel": "Bea baut Tempo auf und springt direkt aus dem Lauf ab. So nimmt sie den Schwung mit in den Flug über den Sand.",
+    "frage": "Zwei Figuren laufen gleich schnell an. Eine hält vor dem Sprung, die andere springt gleich ab. Wer nutzt mehr Schwung?",
+    "antworten": [
+      "Die Figur ohne Halt nutzt mehr Schwung.",
+      "Die Figur mit Halt nutzt mehr Schwung."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Wer direkt abspringt, nimmt mehr Tempo mit.",
+      "Der Sprung ohne Stopp nutzt mehr Schwung."
+    ],
+    "warum": "Wer direkt abspringt, nimmt den Schwung aus dem Anlauf mit. Beim Halt geht er verloren.",
+    "wechsel": "Kurz vor der Zone wird der Pfeil plötzlich kürzer. Was könnte das bedeuten?",
+    "pruefen": "Die Figur bremst vor dem Absprung. Dadurch bleibt weniger Vorwärtstempo für den Flug.",
+    "grenze": "Aus dem Pfeil lässt sich keine wirkliche Sprungweite berechnen.",
+    "begriff": "Anlauf"
+  },
+  {
+    "code": "BS.1.B.1.3a",
+    "klasse": 1,
+    "titel": "Der Stern über Neli",
+    "ziel": "Du vergleichst zwei Arten, nach oben abzuspringen.",
+    "wissen": "Ein Hochsprung führt nach oben. Die Figur kann sich mit einem Fuss oder mit beiden Füssen zugleich vom Boden abdrücken.",
+    "auftrag": "Im Spiel hängt ein Stern über Neli. Der erste Sprung beginnt auf zwei Fussbildern. Der Stern wechselt erst nach der Landung zu einem einzelnen Fussbild.",
+    "folge": [
+      "Neli springt mit beiden Füssen nach oben.",
+      "Neli landet. Der Stern wechselt den Platz.",
+      "Neli springt mit einem Fuss zum Stern hoch."
+    ],
+    "tipp": "Wann wandert der Stern?",
+    "schritt": "Vor dem Wechsel sind zwei Füsse auf dem Bild.",
+    "beispiel": "Neli springt mit beiden Füssen hoch. Nach der Landung wandert der Stern. Nun zeigt nur ein Fuss den Absprung.",
+    "frage": "Otto will zum Mond hoch. Er drückt sich nur mit links ab. Welches Bild passt?",
+    "antworten": [
+      "Ein Fuss passt.",
+      "Zwei Füsse passen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Otto springt einbeinig ab.",
+      "Ein Fussbild ist richtig."
+    ],
+    "warum": "Der linke Fuss allein gibt den Schwung nach oben.",
+    "wechsel": "Nun zeigt der Mond zwei Füsse. Was ändert sich für Otto?",
+    "pruefen": "Otto springt jetzt mit beiden Füssen zugleich hoch.",
+    "grenze": "Die Sternbilder messen keine Sprunghöhe.",
+    "begriff": "Hochsprung"
+  },
+  {
+    "code": "BS.1.B.1.3b",
+    "klasse": 2,
+    "titel": "Die Flockenspur",
+    "ziel": "Du ordnest zwei Sprünge mit Anlauf über ein tiefes Hindernis.",
+    "wissen": "Nach dem Anlauf drückt sich die Figur mit dem Sprungbein ab. Über der tiefen Schaumleiste sind beide Füsse kurz in der Luft.",
+    "auftrag": "Im betreuten Winterspiel zeigt eine rechte Spur den ersten Absprung. Erst wenn Pia über der Leiste war, öffnet sich eine neue Bahn mit dem anderen Sprungbein.",
+    "folge": [
+      "Pia läuft an und springt mit rechts ab.",
+      "Pia schwebt über der ersten Schaumleiste.",
+      "Auf der neuen Bahn springt Pia nach dem Anlauf links ab."
+    ],
+    "tipp": "Welcher Fuss ist auf der Startbahn zu sehen?",
+    "schritt": "Rechts gehört zur ersten Leiste. Die neue Bahn zeigt den Wechsel.",
+    "beispiel": "Pia läuft zur rechten Spur. Sie springt über die erste Leiste. Auf der neuen Bahn folgt nach dem Anlauf der linke Absprung.",
+    "frage": "Im Spiel von Nael zeigt die erste Spur links. Auch er wechselt die Seite. Welchen Fuss nimmt er zum zweiten Absprung?",
+    "antworten": [
+      "Nael nimmt den rechten Fuss.",
+      "Nael nimmt den linken Fuss."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er springt rechts ab.",
+      "Der rechte Fuss passt."
+    ],
+    "warum": "Der Wechsel führt von links nach rechts.",
+    "wechsel": "Pia soll am Ende rechts abspringen. Wie muss die erste Bahn aussehen?",
+    "pruefen": "Die erste Bahn zeigt links vor der Leiste. Pia springt dort nach dem Anlauf mit links ab.",
+    "grenze": "Die Bahnfolge zeigt nicht, ob ein echtes Hindernis sicher überwunden wird.",
+    "begriff": "Sprungbein"
+  },
+  {
+    "code": "BS.1.B.1.3c",
+    "klasse": 3,
+    "titel": "Das freie Knie",
+    "ziel": "Du ordnest beim Hochspringen Sprungbein und Schwungbein zu.",
+    "wissen": "Das Schwungbein ist das freie Bein. Beim Absprung nach oben hebt sich sein Knie deutlich. Der Oberkörper bleibt dabei aufrecht.",
+    "auftrag": "Die Trainerin zeigt im Spielfilm Linas Sprung. Ihr linker Fuss kommt an die Absprungmarke. Rechts hebt sich das Knie. Ordne die Bilder vom Anlauf bis zum höchsten Punkt.",
+    "folge": [
+      "Lina läuft auf die Marke zu.",
+      "Links drückt Lina ab. Aufrecht hebt sie das rechte Knie.",
+      "Lina erreicht den höchsten Punkt über der Marke."
+    ],
+    "tipp": "Welcher Fuss kommt an die Marke?",
+    "schritt": "Das rechte Knie schwingt hoch, während links der Abdruck beginnt.",
+    "beispiel": "Lina läuft an. Am linken Abdruck erkennt man das rechte Schwungbein. Mit aufrechtem Oberkörper steigt sie bis zum höchsten Punkt.",
+    "frage": "Omar springt mit rechts ab. Welches Bild zeigt den passenden Schwung?",
+    "antworten": [
+      "Das rechte Knie führt die Schwungbewegung an.",
+      "Das linke Knie hebt sich bei aufrechtem Oberkörper."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Links schwingt das Knie hoch.",
+      "Omar hebt aufrecht das linke Knie."
+    ],
+    "warum": "Beim rechten Abdruck ist das linke Bein frei und kann hochschwingen.",
+    "wechsel": "Im Modell ist das linke Knie hoch, der Oberkörper aber stark nach vorn geneigt. Wie passt du das Bild an?",
+    "pruefen": "Das linke Knie bleibt hoch. Der Oberkörper ist nun aufrecht.",
+    "grenze": "Die Bilder prüfen keine Körperhaltung in einem echten Sprung.",
+    "begriff": "Schwungbein"
+  },
+  {
+    "code": "BS.1.B.1.3d",
+    "klasse": 4,
+    "titel": "Die Schere über dem Band",
+    "ziel": "Du unterscheidest beim Schersprung, welches Bein zuerst über das Band kommt.",
+    "wissen": "Beim Schersprung überqueren die Beine das Band nacheinander. Das freie Schwungbein führt. Das Sprungbein folgt. Der Oberkörper bleibt aufrecht.",
+    "auftrag": "Im beaufsichtigten Modell zeigt die Trainerin einen Sprung über ein weiches Band. Kai springt links ab. Ordne die Bilder bis beide Beine das Band passiert haben.",
+    "folge": [
+      "Kais linker Fuss gibt den Abdruck.",
+      "Das rechte Bein überquert das Band zuerst.",
+      "Das linke Bein folgt über das Band."
+    ],
+    "tipp": "Welches Bein war beim Abdruck frei?",
+    "schritt": "Links trägt noch am Boden. Rechts kann schon führen.",
+    "beispiel": "Kai drückt sich links ab. Rechts ist frei und überquert das Band zuerst. Wie bei einer Schere folgt das andere Bein.",
+    "frage": "Im Film von Len geht das linke Bein zuerst über das Band. Wo war der Abdruck?",
+    "antworten": [
+      "Len sprang mit links ab.",
+      "Len sprang mit rechts ab."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das rechte Bein gab den Abdruck.",
+      "Rechts war das Sprungbein."
+    ],
+    "warum": "Das linke Bein führte als Schwungbein. Das rechte Bein gab zuvor den Abdruck.",
+    "wechsel": "Im gespiegelten Film springt Kai rechts ab. Beschreibe Beine und Oberkörper.",
+    "pruefen": "Zuerst überquert das linke Bein das Band. Das rechte folgt. Kai bleibt aufrecht.",
+    "grenze": "Die Bildfolge reicht nicht zum sicheren Erlernen eines Schersprungs.",
+    "begriff": "Schersprung"
+  },
+  {
+    "code": "BS.1.B.1.3e",
+    "klasse": 6,
+    "titel": "Die Pfeile des Hochsprungs",
+    "ziel": "Du verbindest schneller werdende Schritte mit einem Absprung nach oben.",
+    "wissen": "Ein Steigerungslauf wird allmählich schneller. Beim Hochsprung setzt der Abdruck einen Teil des Schwungs in Höhe um. Ein Halt davor kostet Schwung.",
+    "auftrag": "Im Modell der Trainerin zeigen längere Pfeile mehr Tempo. Luan läuft locker an. Erst an der Absprungstelle weist ein neuer Pfeil nach oben.",
+    "folge": [
+      "Kurze Pfeile zeigen Luans lockeren Beginn.",
+      "Die Bodenpfeile werden bis zur Marke länger.",
+      "An der Marke führt der Abdruck Luan nach oben."
+    ],
+    "tipp": "Was bedeutet die Länge eines Bodenpfeils?",
+    "schritt": "Die längsten Bodenpfeile liegen gleich vor dem Pfeil nach oben.",
+    "beispiel": "Die Pfeile zeigen Luans lockeren Beginn und die Steigerung. Beim Abdruck am Boden geht der Schwung nach oben.",
+    "frage": "Ein anderer Film zeigt gleich lange Bodenpfeile bis zum Absprung. Was fehlt für einen Steigerungslauf?",
+    "antworten": [
+      "Ein langer Halt vor dem Absprung fehlt.",
+      "Die Zunahme des Tempos fehlt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Figur müsste nach und nach schneller werden.",
+      "Das Tempo steigt nicht."
+    ],
+    "warum": "Gleich lange Pfeile zeigen gleiches Tempo. Ein Halt wäre ein Verlust an Schwung.",
+    "wechsel": "Der Film markiert den Abdruck mitten im Flug. Berichtige den Plan.",
+    "pruefen": "Die Markierung gehört zum letzten Bodenkontakt. Im Flug ist der Fuss schon vom Boden weg.",
+    "grenze": "Die Pfeile sagen keine tatsächliche Sprunghöhe voraus.",
+    "begriff": "Steigerungslauf"
+  },
+  {
+    "code": "BS.1.C.1.1a",
+    "klasse": 1,
+    "titel": "Der fliegende Stoffball",
+    "ziel": "Du verfolgst im Bild, wie weit ein Ball fliegt.",
+    "wissen": "Die Wurfweite endet dort, wo der Ball zum ersten Mal den Boden berührt. Das Rollen danach zählt nicht zur Wurfweite.",
+    "auftrag": "Im betreuten Wurfspiel wirft Oda in ein freies Feld. Der Stoffball fliegt über den Klee. Im Sand berührt er den Boden. Dann rollt er zum Gras.",
+    "folge": [
+      "Oda wirft den Ball vom Strich weg.",
+      "Der Ball fliegt über den Klee.",
+      "Der Ball landet im Sand."
+    ],
+    "tipp": "Wo berührt der Ball zuerst den Boden?",
+    "schritt": "Der Ball fliegt über den Klee. Wo landet er?",
+    "beispiel": "Oda wirft am Strich. Der Ball fliegt über den Klee. Im Sand endet der Flug und damit die Wurfweite.",
+    "frage": "Pias Ball landet auf Blau und rollt bis Rot. Wo endet seine Wurfweite?",
+    "antworten": [
+      "Sie endet auf Rot.",
+      "Sie endet auf Blau."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Blau zählt.",
+      "Der Flug endet auf Blau."
+    ],
+    "warum": "Auf Blau berührt der Ball zuerst den Boden. Bis Rot rollt er nur noch.",
+    "wechsel": "Ein Ball fliegt über Blau und landet auf Rot. Wo endet die Wurfweite?",
+    "pruefen": "Die Wurfweite endet auf Rot. Hier berührt der Ball zuerst den Boden.",
+    "grenze": "Der Spielball misst keine eigene Wurfkraft.",
+    "begriff": "Wurfweite"
+  },
+  {
+    "code": "BS.1.C.1.1b",
+    "klasse": 2,
+    "titel": "Der Handwechsel",
+    "ziel": "Du ordnest zwei weite Würfe aus dem Stand verschiedenen Händen zu.",
+    "wissen": "Beim Standwurf gibt es keinen Anlauf. Im Modell steht der Fuss gegenüber der Wurfhand vorne. Zur rechten Hand gehört der linke Fuss.",
+    "auftrag": "Im beaufsichtigten Spiel wirft Zora zwei weiche Bälle ins leere Feld. Der linke Fuss steht zuerst vorne. Erst nach dem blauen Wurf tauscht Zora für Gelb die Hand und den vorderen Fuss.",
+    "folge": [
+      "Zora steht mit dem linken Fuss vorne bereit.",
+      "Sie wirft Blau aus dem Stand mit rechts weit weg.",
+      "Sie wirft Gelb mit links. Der rechte Fuss ist vorne."
+    ],
+    "tipp": "Welcher Fuss steht für Blau vorne?",
+    "schritt": "Zum linken Fuss gehört die rechte Hand. Gelb folgt nach dem Wechsel.",
+    "beispiel": "Zora steht links vorne. Sie wirft Blau mit rechts. Für Gelb wechselt sie zu linker Hand und rechtem Fuss vorne.",
+    "frage": "Emil wirft im gleichen Modell mit der linken Hand. Welcher Fuss steht vorne?",
+    "antworten": [
+      "Der linke Fuss steht vorne.",
+      "Der rechte Fuss steht vorne."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Rechts ist vorne.",
+      "Emil steht rechts vorne."
+    ],
+    "warum": "Linke Hand und rechter Fuss liegen auf verschiedenen Seiten.",
+    "wechsel": "Zora beginnt nun mit links zu werfen. Nenne für beide Würfe den vorderen Fuss.",
+    "pruefen": "Beim linken Wurf ist rechts vorne. Beim rechten Wurf ist links vorne.",
+    "grenze": "Die Zuordnung zeigt nicht, wie weit jede Hand wirklich wirft.",
+    "begriff": "Standwurf"
+  },
+  {
+    "code": "BS.1.C.1.1c",
+    "klasse": 4,
+    "titel": "Der Wurf im Dreiertakt",
+    "ziel": "Du verbindest im Film den Dreischritt mit der Wurfhand.",
+    "wissen": "Beim Dreischritt im Wurfmodell wechseln die Füsse. Der letzte Fuss liegt gegenüber der Wurfhand. Der Wurfarm holt vor dem Abwurf nach hinten aus.",
+    "auftrag": "Die Trainerin zeigt im Spiel eine freie Wurfbahn. Yara wirft rechts. Beim mittleren Schritt ist der Ball noch hinten. Ordne die drei Bilder vom Beginn des Anlaufs bis zum Wurf.",
+    "folge": [
+      "Yara beginnt links und holt mit rechts aus.",
+      "Der rechte Fuss setzt auf. Der Ball ist noch hinten.",
+      "Links steht vorne. Yara wirft mit rechts."
+    ],
+    "tipp": "Welcher Fuss passt zum Abwurf mit rechts?",
+    "schritt": "Am Schluss steht links vorne. Der Schritt davor gehört nach rechts.",
+    "beispiel": "Yara beginnt links mit dem Ausholen. Beim rechten Schritt bleibt der Ball hinten. Mit links vorne folgt der Wurf aus der rechten Hand.",
+    "frage": "Reto wirft links. Welcher Fuss setzt beim mittleren seiner drei Schritte auf?",
+    "antworten": [
+      "Der rechte Fuss setzt auf.",
+      "Der linke Fuss setzt auf."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Links ist der mittlere Schritt.",
+      "In der Mitte kommt links."
+    ],
+    "warum": "Rechts muss zum Schluss vorne stehen. Davor setzt links auf.",
+    "wechsel": "Plane Retos ganzen Dreischritt mit linkem Wurfarm.",
+    "pruefen": "Reto beginnt rechts und holt links aus. Links folgt der mittlere Schritt. Mit rechts vorne wirft er links.",
+    "grenze": "Die Karten prüfen weder den echten Wurfrhythmus noch die Wurfsicherheit.",
+    "begriff": "Dreischritt"
+  },
+  {
+    "code": "BS.1.C.1.1d",
+    "klasse": 6,
+    "titel": "Der Bogen vor dem Flug",
+    "ziel": "Du unterscheidest beim Schleuderwurf aus dem Stand die Spur am Arm vom freien Flug.",
+    "wissen": "Beim Schleuderwurf führt der Arm den Ring in einem weiten Bogen. Mit dem Loslassen endet diese Führung. Beim Wurf aus dem Stand gibt es keinen Anlauf.",
+    "auftrag": "Eine Trainerin zeigt Nicos Wurf im abgesperrten Spielbereich. Solange Nico den weichen Ring hält, ist die Spur blau. Im freien Flug ist sie gelb.",
+    "folge": [
+      "Nico steht ohne Anlauf mit dem Ring bereit.",
+      "Der Ring zieht an Nicos Arm einen blauen Bogen.",
+      "Der gelöste Ring fliegt mit gelber Spur ins leere Feld."
+    ],
+    "tipp": "Was bestimmt den Farbwechsel?",
+    "schritt": "Der blaue Bogen braucht noch die Verbindung zur Hand.",
+    "beispiel": "Nico beginnt im Stand. Seine Hand führt den Ring im Bogen. Erst mit dem Loslassen beginnt die gelbe Flugspur.",
+    "frage": "Die Spur ist gelb, obwohl Nico den Ring hält. Wie muss der Film sich ändern?",
+    "antworten": [
+      "Der Wechsel gehört zum Loslassen.",
+      "Der Wechsel gehört zum Ausholen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Spur bleibt bis zum Loslassen blau.",
+      "Erst der freie Flug ist gelb."
+    ],
+    "warum": "Solange die Hand den Ring hält, führt sie seine Bahn. Das zeigt die blaue Spur.",
+    "wechsel": "Nico nimmt vor dem Bogen Anlauf. Welcher Teil von «Schleuderwurf aus dem Stand» passt noch?",
+    "pruefen": "Der Bogen passt zum Schleuderwurf. Wegen des Anlaufs fällt «aus dem Stand» weg.",
+    "grenze": "Der Film ist keine Anleitung zum Schleudern und prüft keine Wurfsicherheit.",
+    "begriff": "Schleuderwurf"
+  },
+  {
+    "code": "BS.1.C.1.2a",
+    "klasse": 5,
+    "titel": "Der Ball vor der Brust",
+    "ziel": "Du erkennst, wie beim weiten Stoss Beine und Arme zusammenwirken.",
+    "wissen": "Bei der Ganzkörperstreckung beginnt der Schub in den Beinen. Der Körper richtet sich auf. Die Arme vollenden den Stoss vom Körper weg.",
+    "auftrag": "Im betreuten Modell zeigt Suri einen beidarmigen Stoss mit einem weichen Ball in ein freies Feld. Am Anfang sind die Beine gebeugt. Der Film endet beim freien Flug.",
+    "folge": [
+      "Mit gebeugten Beinen hält Suri den Ball vor der Brust.",
+      "Die Beine strecken sich. Suri richtet sich auf.",
+      "Die Arme vollenden den Stoss. Der Ball fliegt weit."
+    ],
+    "tipp": "Wo beginnt der Schub?",
+    "schritt": "Der Ball bleibt nahe am Körper, bis die Streckung begonnen hat.",
+    "beispiel": "Suri hält den Ball vor der Brust. Sie streckt die Beine und richtet sich auf. Zum Schluss stösst sie den Ball mit beiden Armen weg.",
+    "frage": "Im zweiten Film bleiben die Beine gebeugt. Die Arme stossen den Ball wie zuvor von der Brust weg. Welcher Schub fehlt?",
+    "antworten": [
+      "Der Schub aus den Beinen fehlt.",
+      "Der Schub aus den Armen fehlt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Es fehlt der Schub aus der Beinstreckung.",
+      "Die Beine geben keinen Schub."
+    ],
+    "warum": "Die Beine bleiben gebeugt. So fehlt der Schub aus der Beinstreckung.",
+    "wechsel": "Die Kamera zeigt nur die Arme. Wie könnte der Beginn des Schubs sichtbar werden?",
+    "pruefen": "Eine Seitenansicht zeigt auch die Beine. So sieht man, wie sie sich strecken und Suri sich aufrichtet.",
+    "grenze": "Das Modell misst weder Stosskraft noch echte Flugweite.",
+    "begriff": "Ganzkörperstreckung"
+  }
+]
