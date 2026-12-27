@@ -39,6 +39,14 @@ struct LernsucheView: View {
                 }
                 .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityIdentifier("lernsuche-suchen")
+                if let zahl = Zahlenhilfe(frage) {
+                    NavigationLink {
+                        ZahlenhilfeView(start: zahl.aufgabe)
+                    } label: {
+                        Label("Als Rechnung öffnen", systemImage: "plus.forwardslash.minus")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernsuche-grosse-rechnung")
+                }
             } header: {
                 Text("Was möchtest du wissen?")
             } footer: {
@@ -169,6 +177,14 @@ struct LernsucheView: View {
             }
         case .rechnung(let weg):
             RechnungProbieren(start: weg)
+            if Zahlenhilfe(weg.aufgabe) != nil {
+                NavigationLink {
+                    ZahlenhilfeView(start: weg.aufgabe)
+                } label: {
+                    Label("Andere Rechenwege probieren", systemImage: "arrow.triangle.branch")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-zahlenhilfe")
+            }
         }
     }
 

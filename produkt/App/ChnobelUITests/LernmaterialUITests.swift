@@ -49,6 +49,118 @@ final class LernmaterialUITests: XCTestCase {
         tippe("praxis-\(fach)-\(klasse)-praxisweg-v1", app)
     }
 
+    @MainActor private func eingeben(_ id: String, _ text: String, _ app: XCUIApplication) {
+        tippe(id, app)
+        element(id, app).typeText(text)
+    }
+
+    @MainActor func testHomeworkSheetRequiresExplicitSavingOpeningAndDeletion() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        eingeben("haus-auftrag", "Nenne zwei Farben", app)
+        tippe("haus-tastatur", app)
+        tippe("haus-wort-nennen", app)
+        tippe("haus-sichern", app)
+        XCTAssertTrue(finde("haus-status", app).label.contains("gespeichert"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-hausaufgaben", app)
+        XCTAssertTrue(finde("haus-oeffnen", app).exists)
+        XCTAssertFalse(element("haus-probe", app).exists)
+        tippe("haus-oeffnen", app)
+        XCTAssertTrue(finde("haus-probe", app).exists)
+        let feld = finde("haus-auftrag", app)
+        XCTAssertEqual(feld.value as? String, "Nenne zwei Farben")
+        tippe("haus-loeschen", app)
+        let löschen = app.alerts.buttons["Blatt löschen"]
+        XCTAssertTrue(löschen.waitForExistence(timeout: 7))
+        löschen.tap()
+        XCTAssertTrue(finde("haus-status-unten", app).label.contains("gelöscht"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-hausaufgaben", app)
+        XCTAssertTrue(finde("haus-auftrag", app).exists)
+        XCTAssertFalse(element("haus-oeffnen", app).exists)
+        XCTAssertNotEqual(element("haus-auftrag", app).value as? String, "Nenne zwei Farben")
+    }
+
+    @MainActor func testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        eingeben("haus-auftrag", "Nenne zwei Tiere", app)
+        tippe("haus-tastatur", app)
+        tippe("haus-wort-nennen", app)
+        tippe("haus-probe", app)
+        XCTAssertTrue(finde("auftrag-frage", app).label.contains("Papier"))
+        tippe("auftrag-wahl-0", app)
+        tippe("auftrag-pruefen", app)
+        XCTAssertTrue(finde("auftrag-rueckmeldung", app).label.contains("noch einmal"))
+        XCTAssertFalse(element("auftrag-weiter", app).exists)
+        tippe("auftrag-wahl-1", app)
+        tippe("auftrag-pruefen", app)
+        tippe("auftrag-weiter", app)
+        XCTAssertTrue(finde("auftrag-frage", app).label.contains("gerade Zahlen"))
+        XCTAssertFalse(element("auftrag-rueckmeldung", app).exists)
+        XCTAssertFalse(finde("auftrag-pruefen", app).isEnabled)
+        tippe("auftrag-wahl-1", app)
+        tippe("auftrag-pruefen", app)
+        tippe("auftrag-zurueck", app)
+        XCTAssertTrue(finde("haus-probe", app).exists)
+    }
+
+    @MainActor func testCompensatedSubtractionAndReverseCheck() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-zahlen", app)
+        tippe("zahlhilfe-bsp-minus", app)
+        tippe("zahlhilfe-runden", app)
+        for wert in ["6151", "34", "6185"] {
+            eingeben("zahlhilfe-wert", wert, app)
+            tippe("zahlhilfe-pruefen", app)
+            tippe("zahlhilfe-weiter", app)
+        }
+        let probe = finde("zahlhilfe-probe", app)
+        XCTAssertTrue(probe.label.contains("6'185 + 2'966 = 9'151"))
+        tippe("zahlhilfe-folge", app)
+        XCTAssertTrue(probe.waitForNonExistence(timeout: 6))
+    }
+
+    @MainActor func testTimeAcrossMidnightAndIndependentFollowup() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-messen", app)
+        tippe("mess-beispiel", app)
+        tippe("mess-start", app)
+        tippe("mess-direkt", app)
+        eingeben("mess-antwort", "35", app)
+        tippe("mess-pruefen", app)
+        let status = finde("mess-status", app)
+        XCTAssertTrue(status.label.contains("35 min passt zu diesem Schritt."))
+        tippe("mess-weiter", app)
+        XCTAssertTrue(status.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(finde("mess-frage", app).exists)
+    }
+
+    @MainActor func testOpinionAloneAndRepeatedReasonDoNotCountAsProof() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-argument", app)
+        eingeben("argument-meinung", "Wir wollen Ruhe.", app)
+        tippe("argument-pruefen", app)
+        XCTAssertTrue(finde("argument-hinweis-grund", app).label.contains("Was spricht dafür?"))
+        tippe("argument-merken", app)
+        eingeben("argument-grund", "Wir wollen Ruhe.", app)
+        tippe("argument-pruefen", app)
+        XCTAssertTrue(finde("argument-hinweis-grund", app).label.contains("Die Wörter stehen in derselben Reihenfolge"))
+        XCTAssertEqual(finde("argument-vergleich-grund", app).label, "Neu")
+        tippe("argument-weiter", app)
+        XCTAssertFalse(element("argument-vergleich-grund", app).exists)
+        tippe("argument-zurueck", app)
+        XCTAssertEqual(finde("argument-vergleich-grund", app).label, "Neu")
+    }
+
     @MainActor func testRhythmGridSeparatesPatternFromTiming() {
         let app = start()
         praxis("musik", 1, app)

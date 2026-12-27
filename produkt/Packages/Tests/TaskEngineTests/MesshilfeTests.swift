@@ -1,0 +1,168 @@
+import Testing
+import TaskEngine
+
+struct MesshilfeTests {
+    typealias Eingabe = Messhilfe.Eingabe
+
+    private func aufgabe(_ art: Messhilfe.Art, _ eins: String, _ zwei: String, morgen: Bool? = nil) throws -> Messhilfe {
+        var e = Eingabe(art)
+        e.eins = eins
+        e.zwei = zwei
+        e.morgen = morgen
+        return try e.aufgabe()
+    }
+
+    private func prüfe(_ weg: Messhilfe, _ antworten: [String]) throws {
+        try #require(weg.schritte.count == antworten.count)
+        for (schritt, antwort) in zip(weg.schritte, antworten) {
+            #expect(schritt.prüfen(antwort).passend, "\(schritt.frage) · \(antwort)")
+            #expect(schritt.prüfen("  ") == .leer)
+            #expect(!schritt.prüfen("Keine Zahl").passend)
+            #expect(!schritt.prüfen(String(repeating: "9", count: 100)).passend)
+            #expect(!schritt.tipp.isEmpty && !schritt.ansatz.isEmpty && !schritt.lösung.isEmpty)
+        }
+    }
+
+    @Test func zeitUndDatumSindGetrennt() throws {
+        #expect(throws: Messhilfe.Fehler.tag) { try aufgabe(.dauer, "9.15", "9.30") }
+        #expect(throws: Messhilfe.Fehler.reihenfolge) { try aufgabe(.dauer, "22:00", "00:01", morgen: false) }
+        #expect(throws: Messhilfe.Fehler.zeit("Ende")) { try aufgabe(.dauer, "8 Uhr", "24:00", morgen: true) }
+        for start in ["", "\u{200C}", "-1:20", "9:5", "08:60", "24.00", "1:15:00", "12,45"] {
+            #expect(throws: Messhilfe.Fehler.zeit("Start")) { try aufgabe(.dauer, start, "2 Uhr", morgen: true) }
+        }
+        try prüfe(aufgabe(.dauer, "8 Uhr", "08:00", morgen: false), ["480", "480", "0"])
+        try prüfe(aufgabe(.dauer, "8 Uhr", "08:00", morgen: true), ["480", "1'920", "24 h"])
+        try prüfe(aufgabe(.dauer, "00:00", "23:59", morgen: true), ["0", "2879", "47 h 59 min"])
+        let nacht = try Eingabe(.dauer).andere().aufgabe()
+        try prüfe(nacht, ["1’425", "1'460", "35 min"])
+        #expect(nacht.bild.contains("Bis 00:00 Uhr sind es 15 Minuten."))
+        #expect(nacht.schritte[2].prüfen("75").text.contains("100 je Stunde"))
+        let kurz = try aufgabe(.dauer, "08:55", "9.10", morgen: false)
+        try prüfe(kurz, ["535", "550", "15 Minuten"])
+        #expect(kurz.schritte[2].prüfen("55").text.contains("100 je Stunde"))
+        #expect(!kurz.schritte[2].prüfen("16").text.contains("100 je Stunde"))
+    }
+
+    @Test func uhrzeitNachDauer() throws {
+        try prüfe(aufgabe(.ankunft, "23:59", "1 min"), ["1439", "1'440", "1", "00:00"])
+        try prüfe(aufgabe(.ankunft, "23:59", "1'440"), ["1439", "2879", "1", "23.59 Uhr"])
+        try prüfe(aufgabe(.ankunft, "9.47", "1 h 15 min"), ["587", "662", "0", "11:02"])
+        try prüfe(aufgabe(.ankunft, "00:00", "0"), ["0", "0", "0", "0 Uhr"])
+        for dauer in ["", "-1", "1.50", "1:15", "1 h 60 min", "1h15", "24 h 1 min", "1441", "5 kg", "9999999999999999"] {
+            #expect(throws: Messhilfe.Fehler.dauer) { try aufgabe(.ankunft, "8 Uhr", dauer) }
+        }
+        let weg = try aufgabe(.ankunft, "23.30", "30")
+        #expect(!weg.schritte[2].prüfen("0").passend)
+        #expect(!weg.schritte[3].prüfen("24:00").passend)
+        #expect(weg.schritte[3].lösung.contains("am nächsten Tag"))
+    }
+
+    @Test func schweizerGeld() throws {
+        let weg = try aufgabe(.zusammen, "3 Fr. 5 Rp.", "CHF 2,5")
+        try prüfe(weg, ["305 Rp.", "250 Rappen", "555", "Fr. 5.55"])
+        #expect(weg.schritte[0].prüfen("185").text.contains("60 Rappen"))
+        #expect(!weg.schritte[0].prüfen("186").text.contains("60 Rappen"))
+        #expect(!weg.schritte[0].prüfen("3.05").passend)
+        #expect(weg.schritte[0].prüfen("CHF 3.05").text.contains("Geldbetrag stimmt"))
+        #expect(!weg.schritte[0].prüfen("CHF 3.50").text.contains("Geldbetrag stimmt"))
+        #expect(weg.schritte[3].prüfen("555 Rp.").text.contains("Geldbetrag stimmt"))
+        #expect(!weg.schritte[3].prüfen("555 Rp.").passend)
+        #expect(!weg.schritte[3].prüfen("555").passend)
+        try prüfe(aufgabe(.zusammen, "99'999.99", "99’999,99"),
+                  ["9'999'999", "9'999'999", "19'999'998", "199'999.98"])
+        for betrag in ["", "-5", "1,001", "3 Fr. 100 Rp.", "100'000", "0.1.2", "4 Euro", "9'99", "1e4"] {
+            #expect(throws: Messhilfe.Fehler.betrag("Preis")) { try aufgabe(.wechsel, betrag, "10") }
+        }
+    }
+
+    @Test func gegebenOderZuWenig() throws {
+        let zuViel = try aufgabe(.wechsel, "3,75", "10")
+        let zuWenig = try aufgabe(.wechsel, "10", "3,75")
+        let passend = try aufgabe(.wechsel, "50 Rp.", "0.50")
+        try prüfe(zuViel, ["375", "1'000", "625", "6,25"])
+        try prüfe(zuWenig, ["1000", "375", "625", "6 Fr. 25 Rp."])
+        try prüfe(passend, ["50", "50", "0", "0"])
+        #expect(zuViel.schritte[3].lösung.contains("Zurück"))
+        #expect(zuWenig.schritte[3].lösung.contains("fehlen"))
+        #expect(passend.schritte[3].lösung.contains("Genau bezahlt"))
+    }
+
+    @Test func jedeRichtungMitUnabhaengigenFaktoren() throws {
+        let gruppen: [(Messhilfe.Art, [(Messhilfe.Einheit, Int)])] = [
+            (.laenge, [(.km, 1_000_000), (.m, 1000), (.dm, 100), (.cm, 10), (.mm, 1)]),
+            (.gewicht, [(.t, 1_000_000_000), (.kg, 1_000_000), (.g, 1000), (.mg, 1)]),
+            (.inhalt, [(.l, 1000), (.dl, 100), (.cl, 10), (.ml, 1)])
+        ]
+        var paare = 0
+        for (art, einheiten) in gruppen {
+            for (von, a) in einheiten {
+                for (nach, b) in einheiten where a != b {
+                    var e = Eingabe(art)
+                    e.von = von
+                    e.nach = nach
+                    e.eins = "1"
+                    let faktor = max(a,b) / min(a,b)
+                    let ziel = a > b ? String(faktor) : "0," + String(repeating: "0", count: String(faktor).count - 2) + "1"
+                    try prüfe(e.aufgabe(), [String(faktor), ziel + " " + nach.rawValue])
+                    let folge = try e.andere().aufgabe()
+                    #expect(folge.art == art)
+                    paare += 1
+                }
+            }
+        }
+        #expect(paare == 44)
+    }
+
+    @Test func gleicherWertUndAndereEinheit() throws {
+        let weg = try aufgabe(.laenge, "1,25", "")
+        try prüfe(weg, ["100 cm", "125 Zentimeter"])
+        let schritt = weg.schritte[1]
+        guard case .andereEinheit(let text) = schritt.prüfen("1.25 m") else {
+            Issue.record("Gleiche Länge in anderer Einheit unerkannt")
+            return
+        }
+        #expect(text.contains("Menge stimmt"))
+        #expect(!schritt.prüfen("1.2 m").text.contains("Menge stimmt"))
+        #expect(!schritt.prüfen("125 g").passend)
+        #expect(!schritt.prüfen("1.25").passend)
+        try prüfe(aufgabe(.inhalt, "0,025 L", ""), ["10 dl", "0,25 dl"])
+        try prüfe(aufgabe(.gewicht, "0.000001", ""), ["1000 g", "0,001 g"])
+    }
+
+    @Test func einheitenUndGrenzen() throws {
+        var e = Eingabe(.gewicht)
+        e.eins = "999'999.999999999"
+        e.von = .t
+        e.nach = .mg
+        try prüfe(e.aufgabe(), ["1'000'000'000", "999'999'999'999'999 mg"])
+        e.nach = .l
+        let gemischt = e
+        #expect(throws: Messhilfe.Fehler.einheit) { try gemischt.aufgabe() }
+        e.nach = .t
+        let gleich = e
+        #expect(throws: Messhilfe.Fehler.einheit) { try gleich.aufgabe() }
+        for wert in ["", "1 L", "0,0001", "3.0.1", "3'", "1000000", "12'34", "-1", "1 2", "999999999999999"] {
+            #expect(throws: Messhilfe.Fehler.mass("Millimetern")) { try aufgabe(.laenge, wert, "") }
+        }
+    }
+
+    @Test func neueAufgabenOhneAltesErgebnis() throws {
+        #expect(Messhilfe.Art.allCases.count == 7)
+        for art in Messhilfe.Art.allCases {
+            let e = Eingabe(art).andere()
+            let a = try e.aufgabe()
+            let b = try e.andere().aufgabe()
+            #expect(!a.bild.isEmpty && !b.regel.isEmpty)
+            #expect(a.frage != b.frage)
+            #expect(a.art == b.art)
+            var aktuell = e
+            for _ in 0..<25 {
+                let neu = aktuell.andere()
+                let vorher = try aktuell.aufgabe()
+                let nachher = try neu.aufgabe()
+                #expect(vorher.frage != nachher.frage)
+                aktuell = neu
+            }
+        }
+    }
+}

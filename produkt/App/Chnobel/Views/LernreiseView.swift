@@ -46,6 +46,7 @@ struct LernreiseView: View {
     @State private var vertiefung = false
     @State private var schreiben = false
     @State private var lernstart: Lernstart?
+    @State private var hausaufgaben = false
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
@@ -159,7 +160,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen, Antworten, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -190,6 +191,9 @@ struct LernreiseView: View {
                 .padding(.vertical, 4)
             }
             .presentationDetents([.large])
+        }
+        .sheet(isPresented: $hausaufgaben) {
+            HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
         }
         .sheet(isPresented: $werkstattliste) {
             Werkstattliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -256,6 +260,15 @@ struct LernreiseView: View {
                     .font(.headline).frame(minHeight: 44)
             }
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
+            Button {
+                stoppen()
+                buch = false
+                hausaufgaben = true
+            } label: {
+                Label("Hausaufgaben", systemImage: "pencil.and.list.clipboard")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("lernreise-hausaufgaben")
             Button {
                 stoppen()
                 buch = false

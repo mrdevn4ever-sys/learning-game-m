@@ -119,6 +119,7 @@ private struct Profilauftrag {
         return [
             basis.appendingPathComponent("Lernreise").appendingPathComponent(id + ".json"),
             basis.appendingPathComponent("Leseprobe").appendingPathComponent(id + ".json"),
+            Hausablage.datei(in: basis, profil: profil),
             basis.appendingPathComponent("Praxisprobe").appendingPathComponent(hex + ".json")
         ] + ["", "-wal", "-shm", "-journal"].map { ordner.appendingPathComponent("phase0.store" + $0) }
     }
@@ -174,6 +175,7 @@ extension Reiseablage {
         var neu = try Reisezeichen.laden(in: basis)
         guard neu == erwartet, neu.löschauftrag == neu.profil else { throw Reisezeichen.Fehler.auftrag }
         let auftrag = Profilauftrag(basis: basis, profil: neu.profil)
+        hausgenerationen[Hausablage.datei(in: basis, profil: neu.profil)] = UUID()
         try auftrag.ausführen(ankerEntfernen: ankerEntfernen)
         try neu.abschliessen(in: basis)
         return neu

@@ -1,0 +1,226 @@
+import Foundation
+
+/// Ein freiwillig gesichertes Arbeitsblatt. Es ist von den Lernereignissen
+/// getrennt und wird nie in das Reisebuch oder seinen Bericht übernommen.
+public struct Hausblatt: Codable, Sendable, Equatable {
+    public let kanton: Reisekanton
+    public let klasse: Int
+    public var auftrag = ""
+    public var weg = ""
+    public var fassung = ""
+    public var skizze: Data?
+    public var schlüssel: Auftragswort?
+    public var thema: String?
+
+    public init(kanton: Reisekanton, klasse: Int) {
+        self.kanton = kanton
+        self.klasse = klasse
+    }
+
+    public var leer: Bool {
+        skizze == nil && [auftrag, weg, fassung].allSatisfy {
+            $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+    }
+
+    public var lektion: Lernlektion? {
+        guard let thema else { return nil }
+        for fach in kanton.fächer(stufe: klasse) {
+            if let fund = Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: kanton)
+                .first(where: { $0.id == thema }) { return fund }
+        }
+        return nil
+    }
+
+    public enum Hinweis: Sendable, Equatable {
+        case leer, privat, hilfe, zuLang, zuGross, ungültig
+        public var text: String {
+            switch self {
+            case .leer: "Schreibe zuerst etwas oder zeichne deine Idee."
+            case .privat: "Lass Namen, Kontaktdaten und Geheimnisse weg. Es genügen die Wörter aus der Aufgabe."
+            case .hilfe: "Wenn dir etwas Angst macht oder gefährlich sein könnte, sprich mit einer vertrauten erwachsenen Person. Du musst hier nichts dazu schreiben."
+            case .zuLang: "Halte den Auftrag kurz. Er hat Platz für 160 Zeichen, die beiden anderen Felder für je 600."
+            case .zuGross: "Die Skizze braucht zu viel Platz. Entferne Striche oder starte die Skizze neu."
+            case .ungültig: "Wähle noch einmal ein Thema aus deiner Klasse."
+            }
+        }
+    }
+
+    public var hinweis: Hinweis? {
+        guard (1...6).contains(klasse), thema == nil || lektion != nil else { return .ungültig }
+        if leer { return .leer }
+        guard auftrag.utf8.count <= 640, auftrag.count <= 160,
+              weg.utf8.count <= 2_400, weg.count <= 600,
+              fassung.utf8.count <= 2_400, fassung.count <= 600 else { return .zuLang }
+        if let skizze, !(1...1_048_576).contains(skizze.count) { return .zuGross }
+        return Lernsuche.schreibschutz([auftrag, weg, fassung])
+    }
+
+    public var auftragswörter: [Auftragswort] {
+        guard hinweis == nil else { return [] }
+        return Auftragswort.ideen(auftrag)
+    }
+
+    /// Die Fragehilfe kennt auch benachbarte Jahrgänge. Ein Hausblatt
+    /// bietet nur Seiten an, die sich hier tatsächlich auswählen lassen.
+    public func themenvorschläge(in suche: Lernsuche) -> [Lernlektion] {
+        guard hinweis == nil, !auftrag.isEmpty else { return [] }
+        let funde: [Lernsuche.Treffer]
+        switch suche.frage(auftrag) {
+        case .gefunden(let fund): funde = [fund]
+        case .nachfragen(let liste): funde = liste
+        default: return []
+        }
+        var gesehen = Set<String>()
+        return funde.compactMap {
+            let thema = $0.lektion
+            guard thema.stufe == klasse, gesehen.insert(thema.id).inserted,
+                  kanton.fächer(stufe: klasse).contains(thema.fach),
+                  Lernmaterial.fachthemen(fach: thema.fach, stufe: klasse, kanton: kanton).contains(thema)
+            else { return nil }
+            return thema
+        }
+    }
+
+    /// Keine Behauptung zum Inhalt. Verglichen wird ausschliesslich der Wortlaut.
+    public var vergleich: String? {
+        let a = weg.split(whereSeparator: \.isWhitespace)
+        let b = fassung.split(whereSeparator: \.isWhitespace)
+        guard !a.isEmpty, !b.isEmpty else { return nil }
+        if a == b { return "Die beiden Fassungen enthalten dieselben Wörter in derselben Reihenfolge." }
+        let stelle = zip(a, b).prefix(while: { $0 == $1 }).count + 1
+        return "Ab Wort \(stelle) unterscheiden sich die Fassungen. Erkläre, warum du diese Stelle geändert hast."
+    }
+}
+
+/// Eine neue Sitzung liest zuerst den Stand auf dem Gerät. Nur derselbe
+/// Stand darf ersetzt oder entfernt werden. Löschungen sperren alte Fenster
+/// auch dann, wenn vor und nach der Löschung keine Datei vorhanden ist.
+public struct Hausablage: Sendable {
+    public enum Fehler: Error, Equatable { case profil, konflikt, inhalt, datei, beschädigt }
+    public struct Stand: Sendable {
+        public let blatt: Hausblatt?
+        public let beschädigt: Bool
+        fileprivate let ziel: URL
+        fileprivate let generation: UUID
+        fileprivate let vergleich: Data?
+    }
+
+    fileprivate let basis: URL
+    fileprivate let profil: Bildprofil
+    fileprivate let summe: @Sendable (Data) -> String
+
+    public init(basis: URL, profil: Bildprofil, summe: @escaping @Sendable (Data) -> String) {
+        self.basis = basis.standardizedFileURL
+        self.profil = profil
+        self.summe = summe
+    }
+
+    private struct Inhalt: Codable {
+        let profil: Bildprofil
+        let version: Int
+        let blatt: Hausblatt
+    }
+    private struct Hülle: Codable {
+        let daten: Data
+        let summe: String
+    }
+
+    static func datei(in basis: URL, profil: Bildprofil) -> URL {
+        basis.standardizedFileURL.appendingPathComponent("Hausblatt", isDirectory: true)
+            .appendingPathComponent(profil.rawValue + ".json")
+    }
+    fileprivate var ziel: URL { Self.datei(in: basis, profil: profil) }
+
+    private func existiert(_ pfad: URL, _ typ: FileAttributeType) throws -> Bool {
+        do {
+            let werte = try FileManager.default.attributesOfItem(atPath: pfad.path)
+            guard werte[.type] as? FileAttributeType == typ else { throw Fehler.datei }
+            if typ == .typeRegular {
+                guard let grösse = werte[.size] as? NSNumber, grösse.int64Value <= 3_000_000 else {
+                    throw Fehler.datei
+                }
+            }
+            return true
+        } catch CocoaError.fileReadNoSuchFile { return false }
+        catch CocoaError.fileNoSuchFile { return false }
+    }
+
+    fileprivate func lesen() throws -> Data? {
+        guard try existiert(basis, .typeDirectory) else { throw Fehler.datei }
+        let zeichen = try Reisezeichen.laden(in: basis)
+        guard zeichen.profil == profil, zeichen.löschauftrag == nil else { throw Fehler.profil }
+        guard try existiert(ziel.deletingLastPathComponent(), .typeDirectory),
+              try existiert(ziel, .typeRegular) else { return nil }
+        return try Data(contentsOf: ziel)
+    }
+
+    fileprivate func sichern(_ daten: Data) throws {
+        var ordner = ziel.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+        guard try existiert(ordner, .typeDirectory) else { throw Fehler.datei }
+        #if os(iOS)
+        var flags = URLResourceValues()
+        flags.isExcludedFromBackup = true
+        try ordner.setResourceValues(flags)
+        #endif
+        try daten.write(to: ziel, options: [.atomic, .completeFileProtection])
+    }
+
+    fileprivate func kodieren(_ blatt: Hausblatt) throws -> Data {
+        guard blatt.hinweis == nil else { throw Fehler.inhalt }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let roh = try encoder.encode(Inhalt(profil: profil, version: 1, blatt: blatt))
+        let hülle = try encoder.encode(Hülle(daten: roh, summe: summe(roh)))
+        guard hülle.count <= 3_000_000 else { throw Fehler.inhalt }
+        return hülle
+    }
+
+    fileprivate func stand(_ bytes: Data?, generation: UUID) -> Stand {
+        func ergebnis(_ blatt: Hausblatt?) -> Stand {
+            Stand(blatt: blatt, beschädigt: bytes != nil && blatt == nil, ziel: ziel,
+                  generation: generation, vergleich: bytes)
+        }
+        let leser = JSONDecoder()
+        guard let bytes, let hülle = try? leser.decode(Hülle.self, from: bytes),
+              hülle.summe == summe(hülle.daten),
+              let inhalt = try? leser.decode(Inhalt.self, from: hülle.daten),
+              inhalt.version == 1, inhalt.profil == profil, (1...6).contains(inhalt.blatt.klasse),
+              (inhalt.blatt.thema?.utf8.count ?? 0) <= 128,
+              inhalt.blatt.auftrag.utf8.count <= 640, inhalt.blatt.weg.utf8.count <= 2_400,
+              inhalt.blatt.fassung.utf8.count <= 2_400,
+              (inhalt.blatt.skizze?.count ?? 0) <= 1_048_576 else { return ergebnis(nil) }
+        // Auch wenn die zugehörige Lernseite einmal zurückgezogen wird,
+        // muss sich der eigene Entwurf noch öffnen lassen.
+        return ergebnis(inhalt.blatt)
+    }
+}
+
+public extension Reiseablage {
+    func hausblatt(_ ort: Hausablage) throws -> Hausablage.Stand {
+        let generation = hausgenerationen[ort.ziel] ?? UUID()
+        hausgenerationen[ort.ziel] = generation
+        return ort.stand(try ort.lesen(), generation: generation)
+    }
+
+    @discardableResult
+    func hausblatt(_ ort: Hausablage, ersetzen durch: Hausblatt?, nach alt: Hausablage.Stand) throws -> Hausablage.Stand {
+        guard ort.ziel == alt.ziel, hausgenerationen[ort.ziel] == alt.generation,
+              try ort.lesen() == alt.vergleich else { throw Hausablage.Fehler.konflikt }
+        let neu: Data?
+        if let durch {
+            guard !alt.beschädigt else { throw Hausablage.Fehler.beschädigt }
+            let daten = try ort.kodieren(durch)
+            try ort.sichern(daten)
+            neu = daten
+        } else {
+            guard alt.vergleich != nil else { throw Hausablage.Fehler.inhalt }
+            try FileManager.default.removeItem(at: ort.ziel)
+            neu = nil
+        }
+        hausgenerationen[ort.ziel] = UUID()
+        guard try ort.lesen() == neu else { throw Hausablage.Fehler.konflikt }
+        return try hausblatt(ort)
+    }
+}

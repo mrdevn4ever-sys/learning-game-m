@@ -123,6 +123,7 @@ public struct Reisespeicher: Sendable {
 /// Prüfsumme werden ausserhalb der Oberfläche gelesen und neu berechnet.
 public actor Reiseablage {
     public static let gemeinsam = Reiseablage()
+    var hausgenerationen = [URL: UUID]()
     private init() {}
 
     public func laden(_ ort: Reisespeicher) throws -> Lernreise { try ort.laden() }

@@ -65,3 +65,7 @@ Die [36 Forscherfälle](../produkt/inhalte/lernreise/forschen-v1.json), [16 Nach
 ## Praktische Reihen und Wiederholungsliste
 
 Eigene Lernaufträge, Modelle und Versuchsbeispiele für die [24 Reihen](lehrplan/praxis.md) in der Fassung 1. Die Schul- und Ortspläne im Sport sind erfunden. Die vier Motive und die Farbmarken im Bildatelier wurden für Chnobel mit SwiftUI-Pfaden und Systemformen gezeichnet. Bauatelier und Sportplan nutzen Systemformen und SF Symbols. Die Musikpraxis verwendet selbst entworfene Schlagfolgen und erzeugt die Klangspur im Speicher. Die App enthält keine fremden Aufnahmen, Songtexte oder Melodiekopien. Stufencodes und Fundstellen gehören zum [Primarstufenregister](lehrplan/primarstufe/README.md). In der Wiederholungsliste erscheinen nur die lokalen Aufgaben und Angaben des Bildprofils. Keine Freigabe durch eine externe Rechteprüfung.
+
+## Hausaufgaben und eigene Lösungswege
+
+Die [14 Auftragswörter](lehrplan/hausaufgaben.md), ihre 28 Beispiele, die Fragen und Gegenbeispiele der Argumenthilfe, Zeitangaben, Grössen, Preise sowie die Zahlen- und Stellenwertdarstellungen sind für Chnobel erstellt, Fassung 1. Die App zeichnet mit Systemformen und verwendet die bereits erfassten Systemstimmen und Symbole. Die persönlichen Fassungen und Skizzen gehören nicht zum ausgelieferten Material. Die App nimmt keine Inhalte aus Lehrmitteln auf. Eine unabhängige Rechteprüfung ist offen.

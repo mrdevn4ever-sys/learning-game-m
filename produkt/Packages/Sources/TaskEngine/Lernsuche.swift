@@ -422,6 +422,27 @@ public struct Lernsuche: Sendable {
         "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto"]
     private static let privat: Set<String> = ["passwort", "passworter", "telefon", "telefonnummer", "handynummer",
         "adresse", "wohnort", "strasse", "postleitzahl", "email", "mailadresse", "nachname", "familienname", "pin"]
+    // Lokale Vorsichtsprüfung für kurze Texte. Sie erkennt auffällige
+    // Eingaben, keine beliebigen Namen oder Inhalte einer Zeichnung.
+    static func schreibschutz(_ texte: [String]) -> Hausblatt.Hinweis? {
+        var privatGefunden = false
+        for text in texte {
+            let teile = Self.teile(text)
+            let satz = teile.joined(separator: " ")
+            let wörter = Set(teile)
+            if !wörter.isDisjoint(with: gefahr) || satz.contains("mir weh") ||
+                satz.contains("nicht mehr leben") || satz.contains("mich umbringen") { return .hilfe }
+            if !wörter.isDisjoint(with: privat) || text.contains("@") || text.contains("://") ||
+                text.lowercased().contains("www.") || teile.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
+                text.filter(\.isNumber).count >= 8 || ["ich heisse", "mein name", "ich wohne", "ich bin",
+                    "mein geburtstag", "meine schule", "my name is", "i live", "je m appelle", "j habite"]
+                    .contains(where: { (" " + satz + " ").contains(" " + $0 + " ") }) {
+                privatGefunden = true
+            }
+        }
+        return privatGefunden ? .privat : nil
+    }
+
     private static let füllwörter = Set("""
     was wie ist sind wo wann woher warum weshalb wieso wozu wer welche welches welcher welchen woran
     kannst kann konntest darf du ich mir mich uns man bitte erklar erklaren erklare zeigt zeig sag sagen
