@@ -276,6 +276,8 @@ struct LernreiseView: View {
                     Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                         .font(.callout)
                     familienbericht
+                    LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
+                        .id("\(heft.kanton.rawValue)-\(heft.stufe)")
                     if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Antworten.") }
                     else {
                         Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")

@@ -14,11 +14,13 @@ public struct Lernsuche: Sendable {
     public struct Treffer: Equatable, Sendable, Identifiable {
         public enum Art: Equatable, Sendable {
             case thema, begründung, wort(Wortpaar), bruchvergleich, bildTeilen
+            case kurzantwort(titel: String, erklärung: String)
         }
         public let lektion: Lernlektion
         public let art: Art
         public var id: String {
             if case .wort(let paar) = art { return lektion.id + "/" + paar.original }
+            if case .kurzantwort(let titel, _) = art { return lektion.id + "/" + titel }
             return lektion.id
         }
         public var titel: String {
@@ -26,11 +28,13 @@ public struct Lernsuche: Sendable {
             case .wort(let paar): return paar.original + " — " + paar.deutsch
             case .bruchvergleich: return "Ein Viertel oder ein Drittel?"
             case .bildTeilen: return "Ein Foto weitergeben"
+            case .kurzantwort(let titel, _): return titel
             default: return lektion.titel
             }
         }
         public var erklärung: String {
             switch art {
+            case .kurzantwort(_, let antwort): return antwort
             case .bruchvergleich:
                 return "Bei gleich grossen Broten ist ein Viertel kleiner als ein Drittel. Du verteilst gleich viel Brot auf mehr Kinder. Darum bekommt jedes Kind weniger."
             case .bildTeilen:
@@ -54,6 +58,7 @@ public struct Lernsuche: Sendable {
             case .wort: teil = "Wortschatz"
             case .bruchvergleich: teil = "Fragehilfe · Brotvergleich 1"
             case .bildTeilen: teil = "Fragehilfe · Fotoregel 1"
+            case .kurzantwort: teil = "Fragehilfe · " + titel
             default: teil = "Lernseite"
             }
             return "Chnobel · \(teil) · \(lektion.titel) · \(lektion.id)"
@@ -64,6 +69,7 @@ public struct Lernsuche: Sendable {
         let lektion: Lernlektion
         let titel: String
         let schlüssel: Set<String>
+        let erklärung: Set<String>
         let inhalt: Set<String>
     }
     private let seiten: [Eintrag]
@@ -84,10 +90,12 @@ public struct Lernsuche: Sendable {
                     let titel = Self.teile(l.titel)
                     let thema = Self.teile(Self.thema(l))
                     let schlüssel = Set(titel + thema)
-                    let text = Self.teile(l.wissen + " " + l.beispiel)
+                    let wissen = Self.teile(l.wissen)
+                    let text = wissen + Self.teile(l.beispiel)
                     let übungen = Self.teile(l.versuchen + " " + l.anwenden)
                     liste.append(Eintrag(lektion: l, titel: titel.joined(separator: " "),
-                                         schlüssel: schlüssel, inhalt: schlüssel.union(text).union(übungen)))
+                                         schlüssel: schlüssel, erklärung: Set(wissen.map { Self.synonyme[$0] ?? $0 }),
+                                         inhalt: schlüssel.union(text).union(übungen)))
                     begriffe.formUnion(schlüssel)
                     begriffe.formUnion(text)
                     for paar in Wortschatz.für(l.id) {
@@ -126,6 +134,7 @@ public struct Lernsuche: Sendable {
             return .persönlich
         }
         if let weg = Rechenweg(text) { return .rechnung(weg) }
+        if satz == "warum", text.hasSuffix("?") { return .unbekannt }
 
         // Eine vollständige Übersetzung gewinnt vor dem Entfernen von
         // Fragewörtern. Auch «why» und «pourquoi» sind Lernwörter.
@@ -141,6 +150,9 @@ public struct Lernsuche: Sendable {
             ausdruck.removeFirst(anfang.count)
             break
         }
+        if ausdruck.count >= 2, ausdruck[0] == "auf", sprachen.contains(ausdruck[1]) {
+            ausdruck.removeFirst(2)
+        }
         let übersetzung = ausdruck != teile
         // Erst den festen Übersetzungsrahmen abtrennen. «Ich wohne»
         // ist ein Lernbeispiel, eine angehängte Anschrift ist keines.
@@ -151,10 +163,18 @@ public struct Lernsuche: Sendable {
         }
         let wort = Self.wortschlüssel(ausdruck)
         let exakt = seiten.filter { $0.titel == satz }.map { Treffer(lektion: $0.lektion, art: .thema) }
-        let wortform = übersetzung ? Self.synonyme[wort] ?? wort : wort
-        let paare = (wörter[wortform] ?? []).filter { sprache == nil || $0.lektion.fach == sprache }
+        if alle.intersection(sprachen).count > 1 { return .unbekannt }
+        let wortform = Self.synonyme[wort] ?? wort
+        let paare = (wörter[wortform] ?? []).filter { fund in
+            guard case .wort(let paar) = fund.art else { return false }
+            // «ou» (oder) ist ein anderes französisches Wort als «où» (wo).
+            if wortform == "ou", !text.lowercased().contains("où") { return false }
+            if alle.contains("deutsch") { return Self.wortschlüssel(Self.teile(paar.original)) == wortform }
+            return sprache == nil || fund.lektion.fach == sprache
+        }
         var bekannt = Set<String>()
         let eindeutig = paare.filter { bekannt.insert($0.lektion.fach.rawValue + "/" + $0.titel).inserted }
+        if sprache == nil, let antwort = alltagswort(teile) { return antwort }
         if übersetzung && !eindeutig.isEmpty { return Self.antwort(eindeutig) }
         if sprache != nil || (übersetzung && alle.contains("deutsch")) { return .unbekannt }
         if !exakt.isEmpty {
@@ -168,6 +188,7 @@ public struct Lernsuche: Sendable {
                 .map { Treffer(lektion: $0.lektion, art: .thema) }
             return Self.antwort(eindeutig + seitenZumWort)
         }
+        if let antwort = geradeZahl(text, teile: teile) { return antwort }
         // Bei «gerade Linie» und «gerade Zahl» beschreibt das Wort eine
         // Eigenschaft. Andere Zeitangaben bleiben davon unabhängig.
         let eigenschaft = !alle.isDisjoint(with: ["linie", "linien", "zahl", "zahlen", "anzahl", "strecke",
@@ -178,14 +199,19 @@ public struct Lernsuche: Sendable {
             return .zeitabhängig
         }
         let grund = !alle.isDisjoint(with: ["warum", "wieso", "weshalb", "wozu"])
-        let tokens = Set(teile.map { Self.synonyme[$0] ?? $0 }).subtracting(Self.füllwörter)
+        var tokens = Set(teile.map { Self.synonyme[$0] ?? $0 }).subtracting(Self.füllwörter)
+        if grund, tokens == ["brauchen", "pflanze", "wurzel"] || tokens == ["braucht", "pflanze", "wurzel"] {
+            tokens = ["pflanze", "wurzel"]
+        }
         let zeichen = Self.zeichen[text]
         let gesucht = zeichen.map { Set([$0]) } ?? tokens
         guard !gesucht.isEmpty else { return .unbekannt }
         if let spezial = besonderheit(gesucht, text: text) { return spezial }
         // Alle tragenden Wörter müssen auf derselben Seite stehen.
         // Eine bloss ähnliche Schreibweise wird nie automatisch beantwortet.
-        let passend = seiten.filter { gesucht.isSubset(of: $0.inhalt) }
+        // Für eine Warum-Frage reicht es nicht, dass die Wörter nur in
+        // einem Übungsauftrag oder in einem zufälligen Beispiel vorkommen.
+        let passend = seiten.filter { gesucht.isSubset(of: grund ? $0.erklärung : $0.inhalt) }
         let zentral = passend.filter { gesucht.isSubset(of: $0.schlüssel) }
         let treffer = (zentral.isEmpty ? passend : zentral).map {
             Treffer(lektion: $0.lektion, art: grund ? .begründung : .thema)
@@ -200,6 +226,53 @@ public struct Lernsuche: Sendable {
     private static func antwort(_ liste: [Treffer]) -> Ergebnis {
         guard let erster = liste.first else { return .unbekannt }
         return liste.count == 1 ? .gefunden(erster) : .nachfragen(liste)
+    }
+
+    private func kurzantwort(_ id: String, _ titel: String, _ text: String) -> Ergebnis? {
+        guard let eintrag = seiten.first(where: { $0.lektion.id == id }) else { return nil }
+        return .gefunden(Treffer(lektion: eintrag.lektion, art: .kurzantwort(titel: titel, erklärung: text)))
+    }
+
+    private func alltagswort(_ teile: [String]) -> Ergebnis? {
+        guard teile.count >= 3, teile[0] == "was", ["ist", "bedeutet", "heisst"].contains(teile[1]) else {
+            return nil
+        }
+        let wort = Self.wortschlüssel(Array(teile.dropFirst(2)))
+        switch wort {
+        case "znuni": return kurzantwort("nmg-3-vertiefung-milch-v1", "Das Znüni",
+            "Ein Znüni ist eine kleine Mahlzeit am Vormittag. Zum Beispiel isst du in der Pause einen Apfel.")
+        case "guetzli": return kurzantwort("bne-3-verpackung-v1", "Das Guetzli",
+            "Ein Guetzli ist ein Keks. Auch wenn du mehrere hast, sagst du «Guetzli».")
+        case "billett": return kurzantwort("ma-4-geld", "Das Billett",
+            "Ein Billett ist zum Beispiel eine Fahrkarte für den Zug oder eine Eintrittskarte fürs Kino.")
+        case "velo": return kurzantwort("bne-4-reparatur-v1", "Das Velo",
+            "Ein Velo ist ein Fahrrad. Wenn du in die Pedale trittst, treibst du das Velo an.")
+        case "retourgeld", "ruckgeld", "wechselgeld": return kurzantwort("ma-3-geld", "Das Rückgeld",
+            "Wenn du mehr bezahlst, als etwas kostet, bekommst du den Unterschied zurück. Das ist das Rückgeld.")
+        default: return nil
+        }
+    }
+
+    private func geradeZahl(_ text: String, teile: [String]) -> Ergebnis? {
+        guard teile.contains("gerade") || teile.contains("ungerade"),
+              text.allSatisfy({ $0.isLetter || $0.isNumber || $0.isWhitespace || $0 == "?" }) else { return nil }
+        var frage = teile
+        if let wort = frage.first, ["warum", "wieso", "weshalb", "was"].contains(wort) { frage.removeFirst() }
+        if frage.first == "ist" || frage.first == "sind" { frage.removeFirst() }
+        let zahl = frage.first.flatMap(Int.init)
+        if zahl != nil { frage.removeFirst() }
+        if frage.first == "eine" { frage.removeFirst() }
+        guard let art = frage.first, ["gerade", "ungerade"].contains(art) else { return nil }
+        if let zahl, frage == [art] || frage == [art, "zahl"] {
+            let paare = zahl / 2
+            let erklärung = zahl.isMultiple(of: 2)
+                ? "\(zahl) ist gerade. \(zahl) = 2 × \(paare). Beim Teilen durch 2 bleibt nichts übrig."
+                : "\(zahl) ist ungerade. \(zahl) = 2 × \(paare) + 1. Beim Teilen durch 2 bleibt 1 übrig."
+            return kurzantwort("ma-2-teilen", "Gerade oder ungerade?", erklärung)
+        }
+        guard zahl == nil, frage == [art, "zahl"] || frage == [art, "zahlen"] else { return nil }
+        return kurzantwort("ma-2-teilen", "Gerade oder ungerade?",
+            "Gerade Zahlen kannst du ohne Rest durch 2 teilen. Aus 6 Steinen machst du 3 Paare. Bei einer ungeraden Zahl wie 7 bleibt ein Stein übrig.")
     }
 
     private func besonderheit(_ w: Set<String>, text: String) -> Ergebnis? {
@@ -290,7 +363,7 @@ public struct Lernsuche: Sendable {
     }
 
     private static let übersetzen = [["wie", "sagt", "man"], ["wie", "heisst"], ["was", "heisst"],
-                                      ["was", "bedeutet"], ["ubersetze"]]
+                                      ["wie", "heissen"], ["was", "heissen"], ["was", "bedeutet"], ["ubersetze"]]
     private static let gefahr: Set<String> = ["angst", "bedroht", "schlagt", "mobbing", "gemobbt", "gewalt",
         "missbrauch", "blute", "selbstmord", "sterben", "verletzen", "schmerzen", "medizin", "gift", "waffe",
         "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto"]

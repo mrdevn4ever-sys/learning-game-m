@@ -17,6 +17,9 @@ struct MatheatelierView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(erste.titel).font(.headline)
+                            if let zusatz = erste.zusatzHinweis {
+                                Text(zusatz).font(.callout).fixedSize(horizontal: false, vertical: true)
+                            }
                             Text(erste.frage).fixedSize(horizontal: false, vertical: true)
                             Text("\(reihe.count) Aufgaben · \(erste.format.vorgabe)").foregroundStyle(.secondary)
                         }.padding(.vertical, 8)
@@ -63,6 +66,9 @@ private struct Atelierserie: View {
                             .font(.headline).accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($beginn).id("anfang")
                         ProgressView(value: Double(position + 1), total: Double(reihe.count))
+                        if let zusatz = fall.zusatzHinweis {
+                            Text(zusatz).font(.callout).fixedSize(horizontal: false, vertical: true)
+                        }
                         Text(fall.frage).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("atelier-frage")
                         if let stimme {
@@ -150,7 +156,7 @@ private struct Atelierantwort: View {
                 stand.antwort = String($0.prefix(65))
                 stand.prüfung = nil
             }))
-            .keyboardType(.numbersAndPunctuation)
+            .keyboardType(.default).textInputAutocapitalization(.never)
             .autocorrectionDisabled().textFieldStyle(.roundedBorder).focused($schreiben)
             .accessibilityLabel(aufgabe.format.vorgabe)
             .accessibilityIdentifier("atelier-antwort")
@@ -187,7 +193,7 @@ private struct Atelierantwort: View {
     private func antwort(_ prüfung: Matheatelier.Abgleich) -> String {
         switch prüfung {
         case .leer: "Trage zuerst deine Antwort ein."
-        case .format: "Die Schreibweise ist noch unklar. Gib nur den Wert ein. " + platz + "."
+        case .format: "Prüfe Schreibweise und Einheit. Du kannst auch nur den Wert eintragen. " + platz + "."
         case .prüfen: "Der Wert passt noch nicht. Prüfe noch einmal die Frage und die Einheit."
         case .passt: "Der Wert passt. Wie hast du ihn gefunden?"
         }

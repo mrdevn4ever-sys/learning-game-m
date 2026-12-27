@@ -3,11 +3,12 @@
   "umfang": "54 aktive Mathematiklektionen und 18 Reihen mit je 6 Aufgaben für die Klassen 1 bis 6 in Luzern und im deutschsprachigen Bern.",
   "quellstand": {
     "basis": "6d71efe93765402511e36d92c3bfe50aca49bc2b",
+    "änderung": "Schweizer Eingabevarianten und Anzeige der Zusatzthemen im Matheatelier. Die Aufgabenkennungen bleiben gleich.",
     "verzeichnis": "produkt/Packages/Sources/TaskEngine",
     "sha256": {
       "LerntexteMathe.swift": "bb9ad57e710b161b01bad157d1a0865d1566f1cc5bc458568e9eef1a77c2c6b3",
       "LerntexteZusatzMathe.swift": "63bf662a36a9f65464d179879421d2f0c6cbb03e274c58e3f253ae79bebfd930",
-      "Matheatelier.swift": "75ffea8055b8104cc2f695c713fbe028fd93989cc95b46e7254706c219ac1a27",
+      "Matheatelier.swift": "d4ddbbb8d7b8aa17b59063bcef7a7304c2c5d046f813c07e5409f20f482a4f84",
       "Lernpfad.swift": "f74b1fdd78f6bfdd5b9e122a1a1c7d3f2afcf734280bcbcd8e01d0c342cfbc62"
     }
   },

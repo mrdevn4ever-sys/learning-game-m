@@ -90,6 +90,7 @@ struct LernsucheView: View {
                 beispiel("Teilen", "arrow.triangle.branch")
                 beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
                 beispiel("48 ÷ 6", "divide")
+                beispiel("Ist 7 eine gerade Zahl?", "number")
             }
         case .zuLang:
             Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
@@ -187,6 +188,7 @@ private struct Fundstelle: View {
                     .foregroundStyle(.secondary)
             }
             Text(fund.erklärung).font(.title3).lineSpacing(5)
+                .accessibilityIdentifier("lernsuche-erklaerung")
             if fund.art == .bruchvergleich { Brotvergleich() }
             if fund.art == .bildTeilen {
                 Text("Zum Beispiel möchte ein Kind auf dem Klassenfoto nicht im Gruppenchat zu sehen sein. Dann schickst du es nicht weiter.")
@@ -195,6 +197,10 @@ private struct Fundstelle: View {
                     Text("Was heisst «\(paar.deutsch)» auf \(fund.lektion.fach.titel)?")
                     Text(paar.original).font(.headline)
                         .environment(\.locale, Locale(identifier: fund.lektion.fach == .englisch ? "en_GB" : "fr_CH"))
+                }
+            } else if case .kurzantwort = fund.art {
+                DisclosureGroup("Ein Beispiel aus der Lernseite «\(fund.lektion.titel)»") {
+                    Text(fund.lektion.beispiel).lineSpacing(5)
                 }
             } else {
                 DisclosureGroup("Zeig mir ein Beispiel") {

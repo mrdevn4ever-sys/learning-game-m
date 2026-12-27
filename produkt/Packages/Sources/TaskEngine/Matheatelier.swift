@@ -34,29 +34,6 @@ public struct Matheatelier: Identifiable, Equatable, Sendable {
             zahl < 10 ? "0" + String(zahl) : String(zahl)
         }
 
-        private func ziffern(_ teil: Substring, bis: Int = 6) -> Int? {
-            guard (1...bis).contains(teil.utf8.count), teil.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
-            return Int(teil)
-        }
-
-        public func lesen(_ eingabe: String) -> Int? {
-            guard eingabe.utf8.count <= 64 else { return nil }
-            let t = eingabe.trimmingCharacters(in: .whitespacesAndNewlines)
-            switch self {
-            case .zahl: return ziffern(t[...])
-            case .hundertstel:
-                let felder = t.split(omittingEmptySubsequences: false) { $0 == "," || $0 == "." }
-                guard (1...2).contains(felder.count), let ganz = ziffern(felder[0]) else { return nil }
-                if felder.count == 1 { return ganz * 100 }
-                guard let rest = ziffern(felder[1], bis: 2) else { return nil }
-                return ganz * 100 + (felder[1].count == 1 ? rest * 10 : rest)
-            case .uhrzeit:
-                let felder = t.split(omittingEmptySubsequences: false) { $0 == ":" || $0 == "." }
-                guard felder.count == 2, let std = ziffern(felder[0], bis: 2), std < 24,
-                      felder[1].count == 2, let min = ziffern(felder[1], bis: 2), min < 60 else { return nil }
-                return std * 60 + min
-            }
-        }
     }
 
     public enum Abgleich: Equatable, Sendable { case leer, format, passt, prüfen }
@@ -67,6 +44,7 @@ public struct Matheatelier: Identifiable, Equatable, Sendable {
     public let tipp: String
     public let weg: String
     public let vertiefung: String
+    public private(set) var zusatzHinweis: String?
     public let bild: Darstellung
     public let nummer: Int
     private let wert: Int
@@ -88,9 +66,11 @@ public struct Matheatelier: Identifiable, Equatable, Sendable {
 
     private static func aufgabe(_ klasse: Int, _ thema: Int, _ i: Int) -> Self {
         func bau(_ titel: String, _ frage: String, _ format: Format, _ wert: Int,
-                 _ tipp: String, _ weg: String, _ weiter: String, _ bild: Darstellung = .ohne) -> Self {
+                 _ tipp: String, _ weg: String, _ weiter: String, _ bild: Darstellung = .ohne,
+                 zusatz: String? = nil) -> Self {
             Self(id: "atelier-\(klasse)-\(thema)-\(i)-v1", titel: titel, frage: frage,
-                 format: format, tipp: tipp, weg: weg, vertiefung: weiter, bild: bild, nummer: i + 1, wert: wert)
+                 format: format, tipp: tipp, weg: weg, vertiefung: weiter, zusatzHinweis: zusatz,
+                 bild: bild, nummer: i + 1, wert: wert)
         }
         func komma(_ wert: Int) -> String { Format.hundertstel("").zeigen(wert) }
         func zeit(_ wert: Int) -> String { Format.uhrzeit.zeigen(wert) }
@@ -190,19 +170,22 @@ public struct Matheatelier: Identifiable, Equatable, Sendable {
             return bau("Massstab", "Auf einer Karte im Massstab 1 zu \(massstab) misst ein Weg \(a) cm. Wie viele Meter sind es in Wirklichkeit?",
                        .zahl("m"), a * massstab / 100, "Ein Zentimeter auf der Karte steht für \(massstab) Zentimeter. Wandle am Schluss in Meter um.",
                        "\(a) mal \(massstab) ergibt \(a * massstab) cm. Je 100 cm sind ein Meter. Der Weg misst \(a * massstab / 100) m.",
-                       "Welche Länge hätte derselbe Weg auf einer Karte mit doppelt so grosser Massstabszahl?")
+                       "Welche Länge hätte derselbe Weg auf einer Karte mit doppelt so grosser Massstabszahl?",
+                       zusatz: "Freiwilliger Ausblick auf den 3. Zyklus. Hier rechnest du mit dem Massstab einer Karte.")
         case (6, 1):
             let m = 8 + i, hoch = 40 + i * 4
             return bau("Median und Ausreisser", "Die fünf Werte lauten \(m + 1), \(hoch), \(m - 3), \(m), \(m - 1). Bestimme den Median.",
                        .zahl("Mittlerer Wert"), m, "Ordne die Werte. Streiche jeweils den grössten und kleinsten Wert.",
                        "Geordnet sind es \(m - 3), \(m - 1), \(m), \(m + 1), \(hoch). In der Mitte steht \(m).",
-                       "Verdopple nur den grössten Wert. Wie verändern sich Mittelwert und Median?")
+                       "Verdopple nur den grössten Wert. Wie verändern sich Mittelwert und Median?",
+                       zusatz: "Freiwillige Zusatzaufgabe. Hier lernst du neben dem Durchschnitt auch den Median kennen.")
         default:
             let gute = i + 1
             return bau("Zufall im Beutel", "Im Beutel sind \(gute) gestreifte und \(10 - gute) gepunktete Kugeln. Alle werden gleich wahrscheinlich gezogen. Wie gross ist die Chance für eine gestreifte Kugel in Prozent?",
                        .zahl("Prozent"), gute * 10, "Zähle alle Kugeln. Wie viele von 100 entsprechen einem von zehn?",
                        "Von zehn Kugeln sind \(gute) gestreift. Das entspricht \(10 * gute) von 100 und damit \(10 * gute) Prozent.",
-                       "Lege nach jedem Zug die Kugel zurück. Müssen bei zehn Zügen genau \(gute) gestreifte kommen?")
+                       "Lege nach jedem Zug die Kugel zurück. Müssen bei zehn Zügen genau \(gute) gestreifte kommen?",
+                       zusatz: "Freiwillige Zusatzaufgabe. Hier gibst du die Chance auf einen Treffer genau in Prozent an.")
         }
     }
 }

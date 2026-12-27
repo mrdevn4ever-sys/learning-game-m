@@ -113,6 +113,21 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
     }
 
+    @MainActor func testQuestionCorrectsOddNumberAndClearsAnswer() {
+        let app = start()
+        XCTAssertFalse(element("reisebuch-lernziele", app).exists)
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-beispiel-number", app)
+        let text = element("lernsuche-erklaerung", app)
+        XCTAssertTrue(text.waitForExistence(timeout: 8))
+        XCTAssertTrue(text.label.contains("7 ist ungerade."))
+        XCTAssertTrue(text.label.contains("2 × 3 + 1"))
+        tippe("lernsuche-neu", app)
+        XCTAssertTrue(text.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("reisebuch-lernziele", app).exists)
+    }
+
     @MainActor func testAtelierSeparatesBlankEntryFromAnIncorrectAnswer() {
         let app = start()
         tippe("lernreise-material", app)
