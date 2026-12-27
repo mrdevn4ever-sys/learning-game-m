@@ -25,6 +25,17 @@ struct PrimarstufenTests {
                 }
             }
             #expect(referenzen.count == 1281)
+            #expect(referenzen.filter { p.ohneZuordnung($0) }.count == (ort == .luzern ? 1111 : 1109))
+            #expect(referenzen.flatMap { p.vorschläge($0) }.count == 187)
+            for code in referenzen {
+                for v in p.vorschläge(code) {
+                    let b = try #require(Lehrplanbezug.für(v.id, kanton: ort))
+                    let alt = try #require(b.code)
+                    #expect(alt.split(separator: " · ").contains { code.hasPrefix(String($0) + ".") })
+                    #expect(!v.taetigkeit.isEmpty && !v.grenze.isEmpty)
+                    #expect(!p.kennungen(code).contains(v.id))
+                }
+            }
             #expect(referenzen.filter { !p.kennungen($0).isEmpty }.count == 77)
         }
     }
@@ -55,7 +66,7 @@ struct PrimarstufenTests {
             for fach in Reisefach.allCases {
                 let lücken = p.aufbauten(fach: fach, zyklus: 2, nurLücken: true)
                 #expect(lücken.isEmpty == (fach == .bne))
-                #expect(lücken.allSatisfy { z in z.stufen2.contains { p.kennungen(z.verweis($0)).isEmpty } })
+                #expect(lücken.allSatisfy { z in z.stufen2.contains { p.ohneZuordnung(z.verweis($0)) } })
             }
         }
     }

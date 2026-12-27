@@ -20,7 +20,7 @@ struct PrimarstufenView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     if let plan {
                         Text("Alle Klassen · \(kanton.rawValue)").font(.headline)
-                        Text("Die Übersicht zeigt, welche Teilaufgaben Chnobel zu einer Stufe nennt. Sie bewertet kein Kind. Ein fehlender genauer Verweis kann auch bedeuten, dass erst ein allgemeiner Bezug bekannt ist.")
+                        Text("Die Übersicht zeigt, welche Teilaufgaben Chnobel zu einer Stufe nennt. Sie bewertet kein Kind. Ergänzende Vorschläge beziehen sich auf einzelne Aufträge und sind fachlich noch zu prüfen. Für Stufen ohne Zuordnung können verwandte Aufgaben vorhanden sein.")
                         Picker("Fach", selection: $fach) {
                             ForEach(Reisefach.allCases, id: \.self) { f in Text(f.titel).tag(f) }
                         }
@@ -63,7 +63,7 @@ struct PrimarstufenView: View {
             .textInputAutocapitalization(.never).autocorrectionDisabled()
             .textFieldStyle(.roundedBorder).privacySensitive()
             .accessibilityIdentifier("stufen-suche")
-        Toggle("Nur Aufbauten mit fehlendem Stufenverweis", isOn: $lücken)
+        Toggle("Nur Aufbauten mit offenen Stufen", isOn: $lücken)
         if gruppe.isEmpty {
             Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
         }
@@ -127,6 +127,7 @@ private struct Aufbauzeile: View {
     var body: some View {
         let stufen = plan.stufen(aufbau, zyklus: zyklus)
         let zahl = stufen.filter { !plan.kennungen(aufbau.verweis($0)).isEmpty }.count
+        let lücken = stufen.filter { plan.ohneZuordnung(aufbau.verweis($0)) }.count
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 8) {
@@ -144,7 +145,10 @@ private struct Aufbauzeile: View {
                                       aufbau.stufen2.contains(stufe) ? "2" : ""].filter { !$0.isEmpty }
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
-                        if ids.isEmpty { Text("Ohne genauen Verweis").foregroundStyle(.secondary) }
+                        if plan.ohneZuordnung(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        ForEach(plan.vorschläge(code)) { v in
+                            Vorschlagzeile(vorschlag: v)
+                        }
                         ForEach(ids, id: \.self) { id in Teilbezug(id: id, kanton: kanton) }
                     }
                     let allgemein = plan.kennungen(aufbau.code)
@@ -161,7 +165,8 @@ private struct Aufbauzeile: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(aufbau.thema).font(.headline)
                 Text(aufbau.code + (aufbau.strang.map { " · Strang " + $0 } ?? ""))
-                Text("\(zahl) von \(stufen.count) Stufen mit Verweis").font(.subheadline)
+                Text("\(zahl) im Register · \(stufen.count - zahl - lücken) ergänzend · \(lücken) offen")
+                    .font(.subheadline)
             }.padding(.vertical, 6)
         }
         .accessibilityIdentifier("stufen-" + aufbau.id)
@@ -181,6 +186,20 @@ private struct Teilbezug: View {
             } label: {
                 Text("Empfehlung \(klasse). Klasse · " + fund.ziel).frame(minHeight: 44)
             }
+        }
+    }
+}
+
+private struct Vorschlagzeile: View {
+    let vorschlag: Primarstufen.Teilhandlung
+
+    var body: some View {
+        let klasse = vorschlag.id.split(separator: "-").dropFirst().first.map(String.init) ?? "?"
+        DisclosureGroup {
+            Text(vorschlag.grenze)
+            Text(verbatim: vorschlag.id).font(.footnote).foregroundStyle(.secondary)
+        } label: {
+            Text("Vorschlag · \(klasse). Klasse · " + vorschlag.taetigkeit).frame(minHeight: 44)
         }
     }
 }

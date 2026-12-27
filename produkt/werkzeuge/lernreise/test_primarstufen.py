@@ -62,3 +62,29 @@ class PrimarstufenTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Anwendung"):
             bne_und_medien("LU", klassen, self.index, bne, mi)
 
+
+    def test_aenderung_des_bisherigen_bezugs_und_fremder_zyklus(self):
+        from primarstufen import material, teilhandlungen
+        beispiele = [z for z in material() if z["kanton"] == "LU"]
+        _, klassen = verweise(self.daten, "LU", self.index, self.codes)
+        teilhandlungen(beispiele, "LU", klassen, self.index, self.daten)
+        eintrag = next(z for z in beispiele if z["id"] == "nmg-1-sinn-v1")
+        self.assertEqual(eintrag["stufe"], "NMG.4.1.b")
+        with self.assertRaisesRegex(ValueError, "doppelte Teilhandlung"):
+            teilhandlungen(beispiele + [eintrag], "LU", klassen, self.index, self.daten)
+        for key, wert, meldung in (("vorher", "NMG.9", "Bezug"),
+                                   ("grenze", "", "Grenze"),
+                                   ("stufe", "NMG.4.1.e", "Zyklus"),
+                                   ("stufe", "MA.1.A.1.b", "Bezug"),
+                                   ("kanton", "BE", "Fremde")):
+            with self.subTest(key=key, wert=wert), self.assertRaisesRegex(ValueError, meldung):
+                teilhandlungen([dict(eintrag, **{key: wert})], "LU", klassen, self.index, self.daten)
+
+    def test_summen_reproduzieren_ohne_mehrfachzaehlung(self):
+        from primarstufen import ZIEL_SWIFT, bericht
+        profile = json.loads(ZIEL_SWIFT.read_text().split('"""')[1])
+        text = bericht(profile)
+        self.assertIn("| Gesamt | 239 | 298 | 1281 | 77 | 93 | 1111 | 4 |", text)
+        self.assertIn("| Gesamt | 239 | 298 | 1281 | 77 | 95 | 1109 | 4 |", text)
+        self.assertEqual(len(profile["LU"]["beispiele"]), 113)
+        self.assertEqual(len(profile["BE"]["beispiele"]), 115)

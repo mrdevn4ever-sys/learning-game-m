@@ -39,7 +39,19 @@ public struct Primarstufen: Decodable, Sendable {
     public let zeilen: [Aufbau]
     public let bne: [Thema]
     public let anwendungen: [Anwendung]
+    public struct Teilhandlung: Decodable, Identifiable, Sendable {
+        public let id, taetigkeit, grenze: String
+    }
     private let funde: [String: [String]]
+    private let beispiele: [String: [Teilhandlung]]
+
+    /// Zusätzliche redaktionelle Vorschläge bleiben von den ursprünglichen
+    /// Registerverweisen auch bei gleichem Stufencode unterscheidbar.
+    public func vorschläge(_ code: String) -> [Teilhandlung] { beispiele[code] ?? [] }
+
+    public func ohneZuordnung(_ code: String) -> Bool {
+        kennungen(code).isEmpty && vorschläge(code).isEmpty
+    }
     private static let bestand = try? JSONDecoder().decode(
         [String: Self].self, from: Data(register.utf8)
     )
@@ -59,7 +71,7 @@ public struct Primarstufen: Decodable, Sendable {
                 || z.code.localizedCaseInsensitiveContains(suchtext)
             return auswahl.contains { b in
                 let key = z.verweis(b)
-                return (!nurLücken || kennungen(key).isEmpty)
+                return (!nurLücken || ohneZuordnung(key))
                     && (themaPasst || key.localizedCaseInsensitiveContains(suchtext))
             }
         }

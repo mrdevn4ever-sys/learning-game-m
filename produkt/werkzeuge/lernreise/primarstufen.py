@@ -1,5 +1,7 @@
 """Der Weg vom amtlichen Aufbau zur App. Keine Aussage über Leistungen von Kindern."""
 import argparse
+import hashlib
+from pathlib import Path
 from collections import Counter, defaultdict
 import json
 import re
@@ -124,13 +126,45 @@ def sollwerte(ort):
             **{s: (31, 31, 62, 0, 62) for s in sprachen}}
 
 
-def profil(ort, zeilen, daten, bne, medien):
+def teilhandlungen(vorschläge, ort, klassen, index, daten):
+    paare, auswahl = set(), defaultdict(list)
+    for v in vorschläge:
+        id_, stufe = v["id"], v["stufe"]
+        fordere(v["kanton"] == ort and id_ in klassen and stufe in index
+                and (id_, stufe) not in paare, "Fremde oder doppelte Teilhandlung " + id_)
+        aufbau = index[stufe]
+        vorher = daten[id_][ort]["code"]
+        fordere(v["vorher"] == vorher and any(stufe.startswith(t + ".") for t in vorher.split(" · ")),
+                "Geänderter Bezug " + id_)
+        zyklus = "stufen1" if klassen[id_] <= 2 else "stufen2"
+        fordere(stufe[-1] in aufbau[zyklus] and v["taetigkeit"].strip() and v["grenze"].strip()
+                and v["taetigkeit"] != v["grenze"], "Zyklus oder Grenze " + id_)
+        paare.add((id_, stufe))
+        auswahl[stufe].append({key: v[key] for key in ("id", "taetigkeit", "grenze")})
+    fordere(len(paare) == 187 and len(auswahl) == (113 if ort == "LU" else 115),
+            "Teilhandlungen " + ort)
+    return auswahl
+
+
+def material():
+    quelle = lesen("primarstufe/teilhandlungen")
+    fordere(quelle["fachlichFreigegeben"] is False and quelle["abgleich"] == "redaktionell"
+            and len(quelle["sha256"]) == 15 and len(quelle["beispiele"]) == 374, "Prüfstatus")
+    for datei, soll in quelle["sha256"].items():
+        fordere(Path(datei).name == datei and datei.endswith(".swift")
+                and hashlib.sha256((ZIEL_SWIFT.parent / datei).read_bytes()).hexdigest() == soll,
+                "Teilhandlungen mit dem geänderten Material vergleichen: " + datei)
+    return quelle["beispiele"]
+
+
+def profil(ort, zeilen, daten, bne, medien, beispiele):
     index, codes = kontrolliere(zeilen, ort, sollwerte(ort))
     funde, klassen = verweise(daten, ort, index, codes)
     bne_und_medien(ort, klassen, index, bne, medien)
     # Stränge bleiben eigene Datensätze. Die App baut ihre Auswahl ausschliesslich
     # aus dem eingebetteten Register auf, ohne persönliche Lernereignisse.
-    return dict(zeilen=zeilen, bne=bne, anwendungen=medien, funde=funde)
+    return dict(zeilen=zeilen, bne=bne, anwendungen=medien, funde=funde,
+                beispiele=teilhandlungen(beispiele, ort, klassen, index, daten))
 
 
 def bericht(profile):
@@ -140,24 +174,32 @@ def bericht(profile):
               "Tätigkeiten des jeweiligen Profils. Weder die Breite des Unterrichts noch der Lernerfolg "
               "eines Kindes lassen sich daraus ableiten. Jede Stufe zählt pro Profil einmal, auch im "
               "Übergang zwischen den Zyklen. Zyklus 1 umfasst auch den Kindergarten.", "",
+              "Die Spalte «Ergänzt» zählt ausschliesslich weitere Stufen, für die sich aus den Lernseiten "
+              "oder Spielkarten ein engerer Teilbezug ergibt. Die [374 Zuordnungen](teilhandlungen.json) "
+              "enthalten jeweils den Ausgangscode, eine konkrete Handlung und deren Grenzen. "
+              "Sie sind redaktionelle Vorschläge ohne externe Fachfreigabe. Mehrere Verweise auf dieselbe "
+              "Stufe vergrössern die Summe nicht. Auch ein präziser Auftrag zum Sprechen oder Bewegen "
+              "belegt keine tatsächliche Ausführung.", "",
               "Die Spalte «Nur Code» zählt Kompetenzen mit einem allgemeinen Verweis und ohne "
-              "genaueren Stufenverweis. «Offen» zählt Stufen ohne exakten Verweis. Dazu können "
+              "genaueren Stufenverweis. «Offen» zählt Stufen ohne Verweis oder Vorschlag. Dazu können "
               "bereits verwandte Angebote vorliegen.", ""]
     for k, p in profile.items():
         zeilen += ["## " + ("Luzern" if k == "LU" else "Bern"), "",
-                   "| Fach | Codes | Aufbauten | Stufen | Verknüpft | Offen | Nur Code |",
-                   "|---|---:|---:|---:|---:|---:|---:|"]
+                   "| Fach | Codes | Aufbauten | Stufen | Register | Ergänzt | Offen | Nur Code |",
+                   "|---|---:|---:|---:|---:|---:|---:|---:|"]
         summen = Counter()
         for fach in sollwerte(k):
             gruppe = [z for z in p["zeilen"] if z["code"].split(".")[0] == fach]
             codes = {z["code"] for z in gruppe}
             aufbau = {stufencode(z, b): z["code"] for z in gruppe for b in buchstaben(z)}
             exakt = set(aufbau) & p["funde"].keys()
-            nur = (codes & p["funde"].keys()) - {aufbau[e] for e in exakt}
-            zahlen = [len(codes), len(gruppe), len(aufbau), len(exakt), len(aufbau)-len(exakt), len(nur)]
+            zusätzlich = (set(aufbau) & p["beispiele"].keys()) - exakt
+            nur = (codes & p["funde"].keys()) - {aufbau[e] for e in exakt | zusätzlich}
+            zahlen = [len(codes), len(gruppe), len(aufbau), len(exakt), len(zusätzlich),
+                      len(aufbau)-len(exakt)-len(zusätzlich), len(nur)]
             summen.update(dict(enumerate(zahlen)))
             zeilen.append("| " + fach + " | " + " | ".join(map(str, zahlen)) + " |")
-        zeilen += ["| Gesamt | " + " | ".join(str(summen[i]) for i in range(6)) + " |", ""]
+        zeilen += ["| Gesamt | " + " | ".join(str(summen[i]) for i in range(7)) + " |", ""]
     zeilen += [
         "## Die Zuordnung lesen", "",
         "Als Quelle dienen die in den JSON-Dateien angegebenen kantonalen Veröffentlichungen. "
@@ -198,12 +240,12 @@ def main():
     daten = json.loads(text.split('"""')[1], object_pairs_hook=eindeutig)["daten"]
     alle = [x for name in ("MA", "D", "MI", "gestalten", "sport", "musik", "FS", "NMG")
             for x in laden(name)]
-    themen, quer = laden("bne_matrix"), laden("MI_anwendungen")
+    themen, quer, beispiele = laden("bne_matrix"), laden("MI_anwendungen"), material()
     profile = {}
     for k in PROFILE:
         def auswahl(eintraege):
             return [e for e in eintraege if e["kanton"] == k]
-        profile[k] = profil(k, auswahl(alle), daten, auswahl(themen), auswahl(quer))
+        profile[k] = profil(k, auswahl(alle), daten, auswahl(themen), auswahl(quer), auswahl(beispiele))
     roh = json.dumps(profile, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     fordere('"""' not in roh and "\\#" not in roh, "Unzulässige Markierung")
     swift = ('// Erzeugt mit produkt/werkzeuge/lernreise/primarstufen.py --schreiben\n'
@@ -222,7 +264,8 @@ def main():
             if z["code"] != args.code:
                 continue
             keys = [z["code"]] + [stufencode(z, b) for b in buchstaben(z)]
-            print(json.dumps(dict(z, treffer={key: p["funde"].get(key, []) for key in keys}),
+            print(json.dumps(dict(z, treffer={key: p["funde"].get(key, []) for key in keys},
+                                  ergänzungen={key: p["beispiele"][key] for key in keys if key in p["beispiele"]}),
                              ensure_ascii=False))
             treffer += 1
     if not treffer:

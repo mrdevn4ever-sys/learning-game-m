@@ -4,39 +4,41 @@ Luzern und deutschsprachiges Bern · Abruf 27. Dezember 2026 · Unterrichtssprac
 
 Eine verknüpfte Stufe bezeichnet einen Teilbezug in mindestens einer der 402 registrierten Tätigkeiten des jeweiligen Profils. Weder die Breite des Unterrichts noch der Lernerfolg eines Kindes lassen sich daraus ableiten. Jede Stufe zählt pro Profil einmal, auch im Übergang zwischen den Zyklen. Zyklus 1 umfasst auch den Kindergarten.
 
-Die Spalte «Nur Code» zählt Kompetenzen mit einem allgemeinen Verweis und ohne genaueren Stufenverweis. «Offen» zählt Stufen ohne exakten Verweis. Dazu können bereits verwandte Angebote vorliegen.
+Die Spalte «Ergänzt» zählt ausschliesslich weitere Stufen, für die sich aus den Lernseiten oder Spielkarten ein engerer Teilbezug ergibt. Die [374 Zuordnungen](teilhandlungen.json) enthalten jeweils den Ausgangscode, eine konkrete Handlung und deren Grenzen. Sie sind redaktionelle Vorschläge ohne externe Fachfreigabe. Mehrere Verweise auf dieselbe Stufe vergrössern die Summe nicht. Auch ein präziser Auftrag zum Sprechen oder Bewegen belegt keine tatsächliche Ausführung.
+
+Die Spalte «Nur Code» zählt Kompetenzen mit einem allgemeinen Verweis und ohne genaueren Stufenverweis. «Offen» zählt Stufen ohne Verweis oder Vorschlag. Dazu können bereits verwandte Angebote vorliegen.
 
 ## Luzern
 
-| Fach | Codes | Aufbauten | Stufen | Verknüpft | Offen | Nur Code |
-|---|---:|---:|---:|---:|---:|---:|
-| MA | 26 | 26 | 181 | 34 | 147 | 0 |
-| D | 28 | 28 | 148 | 8 | 140 | 7 |
-| MI | 7 | 7 | 41 | 4 | 37 | 0 |
-| BG | 12 | 29 | 78 | 3 | 75 | 4 |
-| TTG | 16 | 28 | 64 | 3 | 61 | 4 |
-| BS | 15 | 38 | 166 | 8 | 158 | 1 |
-| MU | 17 | 22 | 128 | 3 | 125 | 5 |
-| NMG | 56 | 58 | 351 | 10 | 341 | 0 |
-| FS1E | 31 | 31 | 62 | 2 | 60 | 6 |
-| FS2F | 31 | 31 | 62 | 2 | 60 | 4 |
-| Gesamt | 239 | 298 | 1281 | 77 | 1204 | 31 |
+| Fach | Codes | Aufbauten | Stufen | Register | Ergänzt | Offen | Nur Code |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MA | 26 | 26 | 181 | 34 | 0 | 147 | 0 |
+| D | 28 | 28 | 148 | 8 | 12 | 128 | 1 |
+| MI | 7 | 7 | 41 | 4 | 6 | 31 | 0 |
+| BG | 12 | 29 | 78 | 3 | 14 | 61 | 0 |
+| TTG | 16 | 28 | 64 | 3 | 14 | 47 | 0 |
+| BS | 15 | 38 | 166 | 8 | 2 | 156 | 1 |
+| MU | 17 | 22 | 128 | 3 | 9 | 116 | 2 |
+| NMG | 56 | 58 | 351 | 10 | 24 | 317 | 0 |
+| FS1E | 31 | 31 | 62 | 2 | 7 | 53 | 0 |
+| FS2F | 31 | 31 | 62 | 2 | 5 | 55 | 0 |
+| Gesamt | 239 | 298 | 1281 | 77 | 93 | 1111 | 4 |
 
 ## Bern
 
-| Fach | Codes | Aufbauten | Stufen | Verknüpft | Offen | Nur Code |
-|---|---:|---:|---:|---:|---:|---:|
-| MA | 26 | 26 | 181 | 34 | 147 | 0 |
-| D | 28 | 28 | 148 | 8 | 140 | 7 |
-| MI | 7 | 7 | 41 | 4 | 37 | 0 |
-| BG | 12 | 29 | 78 | 3 | 75 | 4 |
-| TTG | 16 | 28 | 64 | 3 | 61 | 4 |
-| BS | 15 | 38 | 166 | 8 | 158 | 1 |
-| MU | 17 | 22 | 128 | 3 | 125 | 5 |
-| NMG | 56 | 58 | 351 | 10 | 341 | 0 |
-| FS1F | 31 | 31 | 62 | 2 | 60 | 6 |
-| FS2E | 31 | 31 | 62 | 2 | 60 | 5 |
-| Gesamt | 239 | 298 | 1281 | 77 | 1204 | 32 |
+| Fach | Codes | Aufbauten | Stufen | Register | Ergänzt | Offen | Nur Code |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MA | 26 | 26 | 181 | 34 | 0 | 147 | 0 |
+| D | 28 | 28 | 148 | 8 | 12 | 128 | 1 |
+| MI | 7 | 7 | 41 | 4 | 6 | 31 | 0 |
+| BG | 12 | 29 | 78 | 3 | 14 | 61 | 0 |
+| TTG | 16 | 28 | 64 | 3 | 14 | 47 | 0 |
+| BS | 15 | 38 | 166 | 8 | 2 | 156 | 1 |
+| MU | 17 | 22 | 128 | 3 | 9 | 116 | 2 |
+| NMG | 56 | 58 | 351 | 10 | 24 | 317 | 0 |
+| FS1F | 31 | 31 | 62 | 2 | 9 | 51 | 0 |
+| FS2E | 31 | 31 | 62 | 2 | 5 | 55 | 0 |
+| Gesamt | 239 | 298 | 1281 | 77 | 95 | 1109 | 4 |
 
 ## Die Zuordnung lesen
 
