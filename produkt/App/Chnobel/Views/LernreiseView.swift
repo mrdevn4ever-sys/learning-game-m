@@ -49,12 +49,13 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var zielwege = false
     private enum Stationsfach: String, Identifiable {
-        case deutsch, mathe, englisch, franzoesisch, nmg, sport, musik, gestalten, technik
+        case deutsch, mathe, englisch, franzoesisch, nmg, informatik, sport, musik, gestalten, technik
         var id: String { rawValue }
         var fach: Reisefach {
             switch self {
             case .deutsch: .deutsch
             case .nmg: .nmg
+            case .informatik: .informatik
             case .sport: .sport
             case .musik: .musik
             case .gestalten: .gestalten
@@ -337,6 +338,14 @@ struct LernreiseView: View {
                 Label("Medienlabor", systemImage: "rectangle.on.rectangle")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-labor")
+            Button {
+                stoppen()
+                buch = false
+                stationen = .informatik
+            } label: {
+                Label("Medien und Informatik entdecken", systemImage: "rectangle.and.text.magnifyingglass")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-informatik")
             Button {
                 stoppen()
                 buch = false

@@ -55,7 +55,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
         let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true, nurVorschläge: beleg == 2)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true, nurVorschläge: beleg == 2, nurZusätze: beleg == 3)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
@@ -68,16 +68,26 @@ struct PrimarstufenView: View {
             .accessibilityIdentifier("stufen-suche")
         Picker("Aufbauten", selection: $beleg) {
             Text("Alle").tag(0)
+            Text("Mit zusätzlichen Lernstationen").tag(3)
             Text("Mit offenen Stufen").tag(1)
             Text("Mit Stufen, die nur einen Vorschlag haben").tag(2)
         }.accessibilityIdentifier("stufen-bezug")
+        if beleg == 3 {
+            Text("Die ergänzenden Stationen haben einen eigenen Auftrag und eine Kontrollfrage. Auch hier bleibt die fachliche Prüfung der ganzen Stufe offen.").font(.subheadline)
+        }
         if beleg == 2 {
             Text("Gezeigt werden Aufbauten, in denen mindestens eine Stufe ausschliesslich einen redaktionellen Vorschlag hat. Die übrigen Stufen bleiben zum Vergleichen sichtbar.")
                 .font(.subheadline)
         }
         zusätze(register, gruppe, filter)
         if gruppe.isEmpty && (beleg != 0 || ergänzungen.isEmpty) {
-            Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
+            if suche.isEmpty && beleg == 2 {
+                Text("Keine Stufe hat hier ausschliesslich einen Vorschlag. Die vorhandenen Aufgaben decken jeweils einen Teil ab.")
+            } else if suche.isEmpty && beleg == 1 {
+                Text("Jede Stufe in dieser Auswahl hat mindestens einen Verweis. Das sagt noch nichts über die Lerntiefe aus.")
+            } else {
+                Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
+            }
         }
         Text("Bei gemeinsamen Stufen zeigen wir die Aufgaben beider Zyklen. Der Grundanspruch gilt zum Ende des jeweiligen Zyklus. Der Orientierungspunkt betrifft das Ende der 4. Klasse.")
             .font(.subheadline)
@@ -122,7 +132,7 @@ struct PrimarstufenView: View {
                 Text("Die Vorschläge beziehen sich jeweils auf eine einzelne Handlung. Auch bei einem Eintrag kann ein Teil der Stufe fehlen.")
             }
         }
-        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg, .sport, .musik, .gestalten, .technik].contains(fach) {
+        if fach != .bne {
             let stationen = gruppe.flatMap { z in
                 register.plan.stufen(z, zyklus: zyklus).compactMap { register.zuordnung(z.verweis($0)) }
             }
@@ -236,6 +246,7 @@ private struct Aufbauzeile: View {
                         }
                         if let s = register.zuordnung(code) {
                             DisclosureGroup {
+                                if s.ergänzt { Label("Zusätzliche Lernstation", systemImage: "book.closed") }
                                 Text(s.ziel).font(.headline)
                                 if let voraussetzung = s.vorwissen { Text("Voraussetzung · " + voraussetzung) }
                                 if let impuls = s.impuls { Text(impuls).italic() }

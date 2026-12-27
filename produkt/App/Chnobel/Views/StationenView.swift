@@ -251,6 +251,22 @@ struct StationenView: View {
                         .font(.callout)
                 }
             }
+            if fach == .informatik {
+                Section("Vorhersagen und prüfen") {
+                    NavigationLink {
+                        Sachlexikon(klasse: heft.stufe, fach: .informatik)
+                    } label: {
+                        Label("Medien und Daten von A bis Z", systemImage: "text.book.closed")
+                    }.accessibilityIdentifier("mi-lexikon")
+                    NavigationLink {
+                        Forscherarchiv()
+                    } label: {
+                        Label("Mein Forscherheft", systemImage: "book.closed")
+                    }.accessibilityIdentifier("mi-heft")
+                    Text("Im selben Heft findest du deine gespeicherten Texte aus Natur, Mensch, Gesellschaft und aus Medien und Informatik. Du kannst auch ohne Speichern mitmachen.")
+                        .font(.callout)
+                }
+            }
             if fach == .nmg {
                 Section("Entdecken und festhalten") {
                     NavigationLink {

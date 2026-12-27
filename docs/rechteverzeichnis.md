@@ -119,3 +119,9 @@ Das [Register](lehrplan/primarstufe/musik.json) enthält Ausgaben, Teilstränge 
 Die [95 Gestaltungsstationen](lehrplan/gestalten-entdecken.md) enthalten eigens formulierte Aufträge, je zwei mögliche Einstiege, Betrachtungsfragen und Beispiele. Die App zeichnet das Raster und die vier schematischen Faltlinien selbst. Sie enthält dafür keine eingescannten Werkstücke, Buchseiten oder Bildreproduktionen. Bei Aufgaben mit Werken aus dem Unterricht wählt die Lehrperson die dafür benötigten Beispiele aus.
 
 Das [Register](lehrplan/primarstufe/gestalten.json) verweist auf die beiden Lehrpläne. Die [zusätzlichen Fachquellen](../produkt/inhalte/lernreise/gestalten-quellen-v1.json) sind nach Code geordnet. Das Prinzip einer Brücke aus Papier zwischen zwei Auflagen findet sich unter anderem bei [SimplyScience](https://www.simplyscience.ch/fileadmin/user_upload/files/content/Kids/Experimente/Bruecken_aus_Papier/Bruecken_aus_Papier_Anleitung.pdf). Die eigene Variante vergleicht leichte Spielkarten und kommt ohne Klebstoff und Schneiden aus. Unabhängige Fach-, Sicherheits- und Rechteprüfung stehen aus.
+
+## Zusatzstationen in den beiden Kantonsprofilen
+
+Die [88 zusätzlichen Lernstationen](lehrplan/zusatzstationen.md) enthalten eigens erstellte Texte und Fragen, fünf selbst gesetzte Tonmuster, drei Bewegungskarten und 42 eigene Gestaltungsideen. Die vier Dateien `produkt/inhalte/lernreise/zusatz-*-v1.json` mit Aufgaben sind in den entsprechenden vier Swift-Dateien eingebettet. Der Kiosk, das Inselheft und die Geschichte zur Zahlensuppe sind erfundene Unterrichtsbeispiele.
+
+Das [Quellenverzeichnis](../produkt/inhalte/lernreise/zusatz-quellen-v1.json) nennt Fachverweise und Fundstellen für den Abgleich. Die App lädt keine Lehrplanseiten, Aufnahmen oder Inhalte anderer Webseiten nach. Quellenangaben sind keine unabhängige Freigabe von Inhalt, Datenschutz oder Nutzungsrechten.

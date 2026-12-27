@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand mit beiden Gestaltungsfächern am 27. Dezember 2026
+## Stand mit 88 Zusatzstationen am 27. Dezember 2026
+
+| Profil und Einzelnachweis | Stufencodes | Mindestens ein Teilbezug | Davon mit Lernstation | Ausschliesslich Vorschlag | Ohne Bezug |
+|---|---:|---:|---:|---:|---:|
+| [Luzern](stufen-LU.tsv) | 1’281 | 1’281 | 1’094 | 0 | 0 |
+| [Deutschsprachiges Bern](stufen-BE.tsv) | 1’281 | 1’281 | 1’094 | 0 | 0 |
+
+Die [Zusatzstationen](zusatzstationen.md) betreffen genau die 85 verschiedenen Codes, die zuvor ausschliesslich einen Vorschlag hatten, und drei weitere Medienaufträge. Die Spalte «Vorschlag» bewahrt die älteren Verweise. Die Einstufung «Teilbezug» erfordert mindestens eine konkrete Kennung zusätzlich zum Vorschlag. 187 Stufen je Kanton haben ihren Teilbezug über andere Aufgabenformen. Angegeben sind die ersten beiden Zyklen einschliesslich Kindergarten. Eine Stufe in beiden Zyklen zählt einmal.
+
+**Der technische Abgleich prüft die Zuordnung. Die unabhängige Bestätigung der fachlichen Tiefe, der Wiederholung und der selbstständigen Anwendung je Stufe steht aus.** Das gilt auch für die 1’094 Stufen mit eigener Lernstation. Die Tabellen unten beschreiben frühere Stände. Die verlinkten Einzelnachweise zeigen den aktuellen Stand.
+
+## Vorheriger Stand mit beiden Gestaltungsfächern am 27. Dezember 2026
 
 | Profil und Einzelnachweis | Stufencodes | Mindestens ein Teilbezug | Ausschliesslich Vorschlag | Ohne Bezug |
 |---|---:|---:|---:|---:|
@@ -15,7 +26,7 @@ Die Listen zählen Stufen der ersten beiden Zyklen einschliesslich Kindergarten,
 
 Die [95 neuen Stationen](gestalten-entdecken.md) betreffen die bisher offenen 54 Stufen im Bildnerischen Gestalten und 41 im Textilen und Technischen Gestalten. Nun hat jeder erfasste Code mindestens einen Bezug oder einen Vorschlag. **Das ist keine Bestätigung, dass alle Lehrplanziele in der erforderlichen Tiefe geübt und geprüft werden.** Die Vorschläge und die Abgrenzung der einzelnen Teilhandlungen müssen fachlich geprüft werden.
 
-### Ausschliesslich redaktionelle Vorschläge
+### Bis zur Ergänzung ausschliesslich redaktionelle Vorschläge
 
 | Bereich | LU | BE |
 |---|---:|---:|

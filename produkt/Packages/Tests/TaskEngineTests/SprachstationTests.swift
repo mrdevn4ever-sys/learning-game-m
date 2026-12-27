@@ -28,9 +28,10 @@ struct SprachstationTests {
                     let liste = Lernstation.angebot(ort, klasse, fach: fach)
                     let erlaubt = ort.fächer(stufe: klasse).contains(fach)
                     #expect(liste.isEmpty != erlaubt)
-                    #expect(liste == hier.filter { $0.klasse == klasse })
+                    let neuHier = Lernstation.zusatz.filter { $0.kanton == ort && $0.fach == fach }
+                    #expect(liste == (hier + neuHier).filter { $0.klasse == klasse })
                     let vorrat = Sprachjournal.vorrat(ort, klasse, fach)
-                    #expect(vorrat == hier.filter { $0.klasse <= klasse })
+                    #expect(vorrat == (hier + neuHier).filter { $0.klasse <= klasse })
                 }
             }
             for s in alle {

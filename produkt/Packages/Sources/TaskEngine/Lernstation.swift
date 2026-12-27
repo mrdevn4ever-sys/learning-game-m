@@ -17,6 +17,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var fach: Reisefach {
         switch code.prefix(4) {
         case "NMG.": .nmg
+        case _ where code.hasPrefix("MI."): .informatik
         case _ where code.hasPrefix("BG."): .gestalten
         case "TTG.": .technik
         case _ where code.hasPrefix("MU."): .musik
@@ -37,7 +38,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public func passt(in ort: Reisekanton) -> Bool { kanton == nil || kanton == ort }
     public var hörtext: Bool { code.hasPrefix("D.1.") || (fremdsprache && code.dropFirst(4).hasPrefix(".1.")) }
     public var aufbau: String { String(code.prefix(upTo: code.lastIndex(of: ".") ?? code.endIndex)) }
-    public var forschen: Bool { fach == .nmg }
+    public var forschen: Bool { fach == .nmg || fach == .informatik }
     public var strang: String { String(code.dropLast()) }
     public var musikstation: Bool { fach == .musik }
     public var werkstation: Bool { fach == .gestalten || fach == .technik }
@@ -71,6 +72,10 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             case "5": return "Gleiten, Rollen, Fahren"
             default: return "Bewegen im Wasser"
             }
+        }
+        if fach == .informatik {
+            if code.hasPrefix("MI.1.") { return "Medien verstehen" }
+            return code.hasPrefix("MI.2.1.") ? "Daten ordnen" : "Lösungswege vergleichen"
         }
         if forschen {
             switch code.dropFirst(4).prefix(while: { $0 != "." }) {
@@ -218,7 +223,51 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         return daten
     }()
 
+    /// Eigene Aufgaben zu früheren redaktionellen Verweisen und drei
+    /// zusätzliche Medienaufträge. Die ursprünglichen IDs bleiben erhalten.
+    public static let zusatz: [Self] = {
+        var daten = [Self]()
+        for text in [ergänzung1, ergänzung2, ergänzung3, ergänzung4] {
+            guard let teil = try? JSONDecoder().decode([Self].self, from: Data(text.utf8)) else { return [] }
+            daten += teil
+        }
+        guard daten.count == 88, Set(daten.map(\.code)).count == daten.count,
+              daten.allSatisfy({ $0.gültigerZusatz }) else { return [] }
+        return daten
+    }()
+
+    private var gültigerZusatz: Bool {
+        guard (1...6).contains(klasse), antworten.count == 2, antworten.indices.contains(richtig),
+              antworten[0] != antworten[1], !zahlenfrage, Self.bisher(code) == nil else { return false }
+        if fach == .deutsch { return impuls?.isEmpty == false }
+        if fremdsprache {
+            return kanton?.fächer(stufe: klasse).contains(fach) == true && impuls?.isEmpty == false &&
+                   wort?.isEmpty == false && sinn?.isEmpty == false && varianten != nil && zielsprache != nil
+        }
+        guard eindeutigeSachantworten, begriff?.isEmpty == false else { return false }
+        if forschen {
+            return impuls?.isEmpty == false && vorwissen?.isEmpty == false && befund?.isEmpty == false
+        }
+        if sportplanung {
+            guard let folge else { return false }
+            return folge.count == 3 && Set(folge).count == 3 && folge.allSatisfy { !$0.isEmpty && $0.count <= 64 }
+        }
+        if musikstation, let motiv { return Klangraster(motiv: motiv, versuch: 1) != nil }
+        if werkstation, let ideen {
+            return ideen.count == 2 && Set(ideen).count == 2 && merkmal?.hasSuffix("?") == true &&
+                   ideen.allSatisfy { !$0.isEmpty && $0.count <= 112 }
+        }
+        return false
+    }
+    public static let wortschatz = fremd + zusatz.filter(\.fremdsprache)
+    static let sachwissen = natur + bewegung + musik + gestaltung + zusatz.filter { $0.begriff != nil }
+    private static let neu = Dictionary(uniqueKeysWithValues: zusatz.map { ($0.code, $0) })
+    private static let ergänzungen = Dictionary(grouping: zusatz, by: \.fach)
+    public var ergänzt: Bool { Self.neu[code] != nil }
     public static func liste(_ fach: Reisefach) -> [Self] {
+        grundliste(fach) + (ergänzungen[fach] ?? [])
+    }
+    static func grundliste(_ fach: Reisefach) -> [Self] {
         switch fach {
         case .nmg: natur
         case .sport: bewegung
@@ -236,6 +285,9 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     private static let musikIndex = Dictionary(uniqueKeysWithValues: musik.map { ($0.code, $0) })
     private static let werkIndex = Dictionary(uniqueKeysWithValues: gestaltung.map { ($0.code, $0) })
     public static func finden(_ code: String) -> Self? {
+        bisher(code) ?? neu[code]
+    }
+    private static func bisher(_ code: String) -> Self? {
         if code.hasPrefix("BG.") || code.hasPrefix("TTG.") { return werkIndex[code] }
         if code.hasPrefix("MU.") { return musikIndex[code] }
         if code.hasPrefix("BS.") { return sportIndex[code] }
@@ -353,7 +405,11 @@ public extension Werkstattregister {
     }
     func ohneMusikbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitMusik(code) == nil }
     func mitMusik(_ code: String) -> Lernstation? {
-        code.hasPrefix("BG.") || code.hasPrefix("TTG.") ? nil : zuordnung(code)
+        code.hasPrefix("BG.") || code.hasPrefix("TTG.") ? nil : mitGestaltung(code)
+    }
+    func mitGestaltung(_ code: String) -> Lernstation? {
+        guard let s = zuordnung(code), !s.ergänzt else { return nil }
+        return s
     }
     func ohneZuordnung(_ code: String) -> Bool { ohneLaborbezug(code) && zuordnung(code) == nil }
     func zuordnung(_ code: String) -> Lernstation? {

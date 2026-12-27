@@ -1,6 +1,25 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testMedienstationDerZweitenKlasseMitEigenemBeleg() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let klasse = app.buttons["2. Klasse"]
+        XCTAssertTrue(klasse.waitForExistence(timeout: 8))
+        klasse.tap()
+        tippe("lernreise-informatik", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("nmg-start", app).label.contains("Flitzball"))
+        XCTAssertFalse(element("nmg-befund", app).exists)
+        tippe("nmg-kopf", app)
+        XCTAssertTrue(finde("nmg-befund", app).label.contains("Kiosk"))
+        tippe("nmg-vergleich-offen", app)
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "Grau", app)
+        tippe("station-pruefen", app)
+        XCTAssertTrue(finde("station-grund", app).label.contains("graue Zettel"))
+    }
+
     @MainActor func testWerkmappeZweiIdeenUndGetrennteEinschaetzung() {
         let app = start()
         tippe("lernreise-gestalten", app)

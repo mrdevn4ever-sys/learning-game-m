@@ -175,7 +175,7 @@ public struct Lernsuche: Sendable {
         }
         let anfrage = Lernstation.schreibform(roh).lowercased()
         func passt(_ s: String) -> Bool { anfrage == s || anfrage == s + "?" }
-        return Lernstation.fremd.filter { s in
+        return Lernstation.wortschatz.filter { s in
             guard s.kanton == ort, s.klasse <= klasse, let wort = s.wort, let sinn = s.sinn else { return false }
             let o = Lernstation.schreibform(wort).lowercased()
             let ausdruck = o.hasSuffix("?") ? String(o.dropLast()) : o
@@ -211,7 +211,7 @@ public struct Lernsuche: Sendable {
                 wörter.insert(String(kurz.dropFirst(artikel.count)))
             }
         }
-        return (Lernstation.natur + Lernstation.bewegung + Lernstation.musik + Lernstation.gestaltung).filter { s in
+        return Lernstation.sachwissen.filter { s in
             guard let begriff = s.begriff else { return false }
             return wörter.contains(begriff.lowercased()) || gesucht == s.titel.lowercased()
         }.sorted { (abs(klasse - $0.klasse), $0.code) < (abs(klasse - $1.klasse), $1.code) }

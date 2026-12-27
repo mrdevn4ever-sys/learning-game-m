@@ -25,6 +25,7 @@ struct Sachlexikon: View {
     var fach: Reisefach = .nmg
     private var titel: String {
         switch fach {
+        case .informatik: "Medien und Daten"
         case .musik: "Musikwörter"
         case .sport: "Sportwörter"
         case .gestalten: "Bildwörter"

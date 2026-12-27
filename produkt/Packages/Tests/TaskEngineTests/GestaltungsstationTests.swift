@@ -26,7 +26,10 @@ struct GestaltungsstationTests {
             for fach in [Reisefach.gestalten, .technik] {
                 let bild = fach == .gestalten
                 let liste = Lernstation.liste(fach)
-                #expect(liste.count == (bild ? 54 : 41))
+                let bisher = neu.filter { $0.fach == fach }
+                #expect(bisher.count == (bild ? 54 : 41))
+                #expect(liste == bisher + Lernstation.zusatz.filter { $0.fach == fach })
+                #expect(liste.count == (bild ? 65 : 51))
                 #expect(Set(liste.map(\.bereich)).count == 3)
                 #expect(codes.filter { $0.hasPrefix(bild ? "BG." : "TTG.") }.count == (bild ? 78 : 64))
                 #expect(r.aufbauten(fach: fach, zyklus: nil, nurLücken: true, aktuell: true).isEmpty)
@@ -338,7 +341,13 @@ struct GestaltungsstationTests {
                 !r.plan.vorschläge(c).isEmpty && r.plan.kennungen(c).isEmpty &&
                 r.werkstätten(c).isEmpty && r.anwendungen(c).isEmpty && r.labor(c) == nil && r.zuordnung(c) == nil
             })
-            #expect(allein.count == (k == .luzern ? 73 : 74))
+            let zuvor = Set(alle.filter { c in
+                !r.plan.vorschläge(c).isEmpty && r.plan.kennungen(c).isEmpty &&
+                r.werkstätten(c).isEmpty && r.anwendungen(c).isEmpty && r.labor(c) == nil && r.mitGestaltung(c) == nil
+            })
+            #expect(zuvor.count == (k == .luzern ? 73 : 74))
+            #expect(zuvor.allSatisfy(r.mitZusatz))
+            #expect(allein.isEmpty)
             #expect(allein == Set(alle.filter(r.nurVorschlag)))
             #expect(!r.nurVorschlag("BG.99.X"))
             var gefunden = Set<String>()
@@ -359,12 +368,14 @@ struct GestaltungsstationTests {
             }
             #expect(gefunden == allein)
             let zeile = try #require(r.plan.zeilen.first { z in
-                z.fach == "BG" && z.stufen.contains { allein.contains(z.verweis($0)) } &&
-                z.stufen.contains { !allein.contains(z.verweis($0)) }
+                z.fach == "BG" && z.stufen.contains { zuvor.contains(z.verweis($0)) } &&
+                z.stufen.contains { !zuvor.contains(z.verweis($0)) }
             })
             for c in zeile.stufen.map(zeile.verweis) {
                 let f = r.aufbauten(fach: .gestalten, zyklus: nil, nurLücken: false, suche: c, aktuell: true, nurVorschläge: true)
                 #expect(f.contains { $0.id == zeile.id } == allein.contains(c))
+                let neu = r.aufbauten(fach: .gestalten, zyklus: nil, nurLücken: false, suche: c, aktuell: true, nurZusätze: true)
+                #expect(neu.contains { $0.id == zeile.id } == zuvor.contains(c))
             }
         }
     }

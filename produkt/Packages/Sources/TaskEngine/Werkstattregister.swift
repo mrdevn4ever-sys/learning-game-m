@@ -75,15 +75,18 @@ public struct Werkstattregister: Sendable {
         werkstätten(code).isEmpty && anwendungen(code).isEmpty && labor(code) == nil && zuordnung(code) == nil
     }
 
+    public func mitZusatz(_ code: String) -> Bool { zuordnung(code)?.ergänzt == true }
+
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
     /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
     public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "", mitLabor: Bool = false,
-                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false, nurVorschläge: Bool = false) -> [Primarstufen.Aufbau] {
+                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false, nurVorschläge: Bool = false, nurZusätze: Bool = false) -> [Primarstufen.Aufbau] {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        if nurLücken || nurVorschläge {
-            if nurLücken && nurVorschläge { return [] }
+        if nurLücken || nurVorschläge || nurZusätze {
+            if [nurLücken, nurVorschläge, nurZusätze].filter({ $0 }).count > 1 { return [] }
             func fehlt(_ code: String) -> Bool {
                 if nurVorschläge { return nurVorschlag(code) }
+                if nurZusätze { return mitZusatz(code) }
                 if aktuell { return ohneZuordnung(code) }
                 if mitForschung { return ohneForschungsbezug(code) }
                 if mitSprachen { return ohneSprachbezug(code) }

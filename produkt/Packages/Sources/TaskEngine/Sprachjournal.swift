@@ -102,7 +102,7 @@ public struct Sprachjournal: Equatable, Sendable {
 
     public static func vorrat(_ ort: Reisekanton, _ klasse: Int, _ fach: Reisefach) -> [Lernstation] {
         guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
-        return Lernstation.fremd.filter { $0.kanton == ort && $0.fach == fach && $0.klasse <= klasse }
+        return Lernstation.wortschatz.filter { $0.kanton == ort && $0.fach == fach && $0.klasse <= klasse }
     }
 
     public func stand(_ s: Lernstation, _ richtung: Richtung, jetzt: Int64) -> Stationsjournal.Stand {
