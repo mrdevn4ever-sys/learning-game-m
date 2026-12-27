@@ -2,6 +2,7 @@ import EvidenceKit
 import Foundation
 import Security
 import SwiftData
+import TaskEngine
 
 @Model
 final class Phase0Archive {
@@ -59,6 +60,7 @@ final class Phase0ArchiveStore {
     private let checkpoints:any Phase0CheckpointStorage
     private let candidate:Phase0JSON
     private let beforeSave:(@MainActor () throws -> Void)?
+    private var bindung: (basis: URL, profil: Bildprofil, marke: URL, id: String)?
     init(url: URL, candidate: Phase0JSON, checkpoints: any Phase0CheckpointStorage,
          beforeSave: (@MainActor () throws -> Void)? = nil) throws {
         self.candidate=candidate; self.checkpoints=checkpoints; self.beforeSave=beforeSave
@@ -70,27 +72,43 @@ final class Phase0ArchiveStore {
         container=try ModelContainer(for:schema,configurations:[configuration])
         context=ModelContext(container); context.autosaveEnabled=false
     }
+    private static func kennung(_ url: URL) throws -> String? {
+        let werte: [FileAttributeKey: Any]
+        do { werte = try FileManager.default.attributesOfItem(atPath: url.path) }
+        catch CocoaError.fileReadNoSuchFile { return nil }
+        catch CocoaError.fileNoSuchFile { return nil }
+        guard werte[.type] as? FileAttributeType == .typeRegular else { throw Phase0ArchiveError.ambiguous }
+        let id = try String(contentsOf: url, encoding: .utf8)
+        guard UUID(uuidString: id)?.uuidString == id else { throw Phase0ArchiveError.ambiguous }
+        return id
+    }
+
+    private func prüfeBindung() throws {
+        guard let bindung else { return }
+        guard try Reisezeichen.laden(in: bindung.basis).löschauftrag != bindung.profil,
+              try Self.kennung(bindung.marke) == bindung.id else { throw Phase0ArchiveError.foreignCheckpoint }
+    }
+
     /// Der Containerpfad kann sich bei einem App-Update ändern. Der zufällige
     /// Bezeichner enthält keine Lerndaten und ist nur ein Schlüsselbund-Verweis.
     static func open(
         url: URL, candidate: Phase0JSON, profile: String,
         checkpoint: @MainActor (String) -> any Phase0CheckpointStorage = { Phase0KeychainCheckpoint(account: $0) }
     ) throws -> Phase0ArchiveStore {
+        guard let profil = Bildprofil(rawValue: profile) else { throw Phase0ArchiveError.foreignCheckpoint }
         let folder = url.deletingLastPathComponent()
+        let basis = profil == .fuchs ? folder : folder.deletingLastPathComponent()
+        guard try Reisezeichen.laden(in: basis).löschauftrag != profil else { throw Phase0ArchiveError.foreignCheckpoint }
         let marker = folder.appendingPathComponent("checkpoint-id")
-        let existing = FileManager.default.fileExists(atPath: marker.path)
-        let identifier: String
-        if existing {
-            identifier = try String(contentsOf: marker, encoding: .utf8)
-            guard let uuid = UUID(uuidString: identifier), identifier == uuid.uuidString else {
-                throw Phase0ArchiveError.ambiguous
-            }
-        } else {
-            identifier = UUID().uuidString
-        }
+        let pending = folder.appendingPathComponent("checkpoint-id.pending")
+        let existing = try kennung(marker)
+        let planned = try kennung(pending)
+        guard existing == nil || planned == nil else { throw Phase0ArchiveError.ambiguous }
+        let identifier = existing ?? planned ?? UUID().uuidString
+        var migrating = planned != nil
 
         let vault = checkpoint("heft.v1." + profile + "." + identifier)
-        if !existing {
+        if existing == nil {
             // Ein früherer Pfadanker darf nur nach vollständigem Replay und
             // erneuter Prüfung derselben geschützten Rohbytes übernommen werden.
             let previous = checkpoint(url.path)
@@ -100,16 +118,33 @@ final class Phase0ArchiveStore {
                 guard try oldStore.load() != nil, try previous.read() == prior else {
                     throw Phase0ArchiveError.foreignCheckpoint
                 }
-                try vault.publish(prior)
+                // Die Zuordnung vor dem ersten Schlüsselbundzugriff dauerhaft
+                // sichern. Ein Neustart übernimmt genau diese UUID.
+                if !migrating {
+                    try Data(identifier.utf8).write(to: pending, options: [.atomic, .completeFileProtection])
+                    migrating = true
+                }
+                if let copied = try vault.read() {
+                    guard copied == prior else { throw Phase0ArchiveError.foreignCheckpoint }
+                } else {
+                    try vault.publish(prior)
+                }
                 guard try vault.read() == prior else { throw Phase0ArchiveError.checkpointUnavailable }
             }
         }
         let store = try Phase0ArchiveStore(url: url, candidate: candidate, checkpoints: vault)
-        if !existing {
-            // Ohne Anker muss die Datenbank nachweislich leer sein.
-            _ = try store.load()
-            try Data(identifier.utf8).write(to: marker, options: [.withoutOverwriting, .completeFileProtection])
+        if existing == nil {
+            let restored = try store.load()
+            if migrating {
+                guard restored != nil, try kennung(pending) == identifier else { throw Phase0ArchiveError.ambiguous }
+                try FileManager.default.moveItem(at: pending, to: marker)
+            } else {
+                // Ohne Anker muss die Datenbank nachweislich leer sein.
+                guard restored == nil else { throw Phase0ArchiveError.ambiguous }
+                try Data(identifier.utf8).write(to: marker, options: [.withoutOverwriting, .completeFileProtection])
+            }
         }
+        store.bindung = (basis, profil, marker, identifier)
         return store
     }
 
@@ -119,6 +154,7 @@ final class Phase0ArchiveStore {
         let uncertainNewerCommit:Bool
     }
     func load() throws -> Loaded? {
+        try prüfeBindung()
         let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
         guard rows.allSatisfy({ $0.revision > 0 }), Set(rows.map(\.revision)).count == rows.count else { throw Phase0ArchiveError.ambiguous }
         guard let raw=try checkpoints.read() else {
@@ -143,6 +179,7 @@ final class Phase0ArchiveStore {
     /// publizieren. Bei Tod dazwischen bleibt der vorige Zeiger massgebend; der
     /// verwaiste Datensatz wird weder adoptiert noch als leeres Heft verworfen.
     func save(request:Phase0JSON,draft:String) throws -> Phase0Snapshot {
+        try prüfeBindung()
         let snapshot=Phase0JSON.obj(["localFormat":.string("p0-3"),"request":request,"draft":.string(draft),"commitState":.string("committed")])
         let binding=Phase0JSON.obj(["candidate":candidate,"contractSha256":.string(Phase0Contract.contractSha256),"inputSha256":.string(try Phase0JCS.hash(request)),"transportSha256":.string(try Phase0JCS.hash(snapshot))])
         let bytes=try Phase0JCS.canonical(snapshot)

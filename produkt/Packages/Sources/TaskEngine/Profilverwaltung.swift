@@ -12,6 +12,68 @@ public enum Heftroute: String, CaseIterable, Codable, Sendable {
     case zug, schiff
 }
 
+/// Selbst ein leeres Heft muss nach der Löschung eine alte Schreibsitzung
+/// abweisen. Nur die kurzen Dateizugriffe und die Übergänge im Lesezeichen
+/// teilen diese Sperre. Replay, Prüfsummen und Schlüsselbund laufen ausserhalb.
+struct Heftsitzung: Sendable {
+    /// Das Wörterbuch ist ausschliesslich unter derselben Sperre sichtbar.
+    private final class Generationen: @unchecked Sendable {
+        private let sperre = NSLock()
+        private var werte = [String: UUID]()
+
+        func withLock<T>(_ aktion: (inout [String: UUID]) throws -> T) rethrows -> T {
+            try sperre.withLock { try aktion(&werte) }
+        }
+    }
+
+    private static let generationen = Generationen()
+    private let basis: URL
+    private let profil: String
+    private let pfad: String
+    private let generation: UUID?
+
+    init(basis: URL, profil: String, datei: URL) {
+        let pfad = datei.standardizedFileURL.path
+        self.basis = basis
+        self.profil = profil
+        self.pfad = pfad
+        generation = Self.generationen.withLock { $0[pfad] }
+    }
+
+    func prüfen() throws {
+        guard try Reisezeichen.laden(in: basis).löschauftrag?.rawValue != profil else {
+            throw Reisezeichen.Fehler.auftrag
+        }
+    }
+
+    func ändern(beiKonflikt fehler: any Error, entwerten: Bool = false, _ schreiben: () throws -> Void) throws {
+        try Self.generationen.withLock { stände in
+            guard stände[pfad] == generation else { throw fehler }
+            try prüfen()
+            try schreiben()
+            if entwerten { stände[pfad] = UUID() }
+        }
+    }
+
+    /// Für Blätter mit eigener Sitzungsprüfung in der Reiseablage.
+    static func schreiben(_ aktion: () throws -> Void) throws {
+        try generationen.withLock { _ in try aktion() }
+    }
+
+    static func wechseln(_ dateien: [URL], _ schreiben: () throws -> Void) throws {
+        try generationen.withLock { stände in
+            for datei in dateien { stände[datei.standardizedFileURL.path] = UUID() }
+            try schreiben()
+        }
+    }
+}
+
+/// Auch ein bei der Vormerkung nachweislich fehlender Anker ist ein
+/// gebundener Stand. Ältere Aufträge ohne diesen Eintrag werden nachgetragen.
+fileprivate struct Löschanker: Codable, Equatable, Sendable {
+    let id: UUID?
+}
+
 public struct Reisezeichen: Codable, Equatable, Sendable {
     public enum Fehler: Error { case konflikt, profil, auftrag, dateityp, anker, prüfung }
 
@@ -22,6 +84,7 @@ public struct Reisezeichen: Codable, Equatable, Sendable {
     private var schützen: Bool?
     private var revision: UUID?
     public private(set) var löschauftrag: Bildprofil?
+    fileprivate var löschanker: Löschanker?
 
     public init() {}
 
@@ -56,16 +119,19 @@ public struct Reisezeichen: Codable, Equatable, Sendable {
         do {
             let zeichen = try JSONDecoder().decode(Self.self, from: Data(contentsOf: datei(basis)))
             guard zeichen.löschauftrag == nil || zeichen.löschauftrag == zeichen.profil else { throw Fehler.profil }
+            guard zeichen.löschanker == nil || zeichen.löschauftrag != nil else { throw Fehler.anker }
             return zeichen
         } catch CocoaError.fileReadNoSuchFile { return Self() }
     }
 
     /// Auf dem Hauptakteur darf eine alte Ansicht keine neuere aufheben.
     @MainActor public mutating func speichern(in basis: URL) throws {
-        let alt = try Self.laden(in: basis)
-        guard alt.revision == revision else { throw Fehler.konflikt }
-        guard löschauftrag == nil, alt.löschauftrag == nil else { throw Fehler.auftrag }
-        try schreiben(in: basis)
+        try Heftsitzung.schreiben {
+            let alt = try Self.laden(in: basis)
+            guard alt.revision == revision else { throw Fehler.konflikt }
+            guard löschauftrag == nil, alt.löschauftrag == nil else { throw Fehler.auftrag }
+            try schreiben(in: basis)
+        }
     }
 
     private mutating func schreiben(in basis: URL) throws {
@@ -83,11 +149,14 @@ public struct Reisezeichen: Codable, Equatable, Sendable {
         let aktuell = try Self.laden(in: basis)
         guard aktuell == self else { throw Fehler.konflikt }
         let auftrag = Profilauftrag(basis: basis, profil: profil)
-        _ = try auftrag.prüfen()
-        if löschauftrag == nil {
+        let id = try auftrag.prüfen()
+        if let löschanker {
+            guard id == nil || id == löschanker.id else { throw Fehler.anker }
+        } else {
             var neu = self
             neu.löschauftrag = profil
-            try neu.schreiben(in: basis)
+            neu.löschanker = Löschanker(id: id)
+            try Heftsitzung.wechseln(auftrag.heftdateien) { try neu.schreiben(in: basis) }
             self = neu
         }
     }
@@ -98,6 +167,7 @@ public struct Reisezeichen: Codable, Equatable, Sendable {
         wege?[profil] = nil
         vorgaben?[profil] = nil
         löschauftrag = nil
+        löschanker = nil
         try schreiben(in: basis)
     }
 }
@@ -111,18 +181,24 @@ private struct Profilauftrag {
         profil == .fuchs ? basis : basis.appendingPathComponent(profil.rawValue, isDirectory: true)
     }
     private var marke: URL { ordner.appendingPathComponent("checkpoint-id") }
+    private var migration: URL { ordner.appendingPathComponent("checkpoint-id.pending") }
     private var archiv: URL { ordner.appendingPathComponent("phase0.store") }
 
-    private var dateien: [URL] {
+    var heftdateien: [URL] {
         let id = profil.rawValue
         let hex = id.utf8.map { String(format: "%02x", $0) }.joined()
         return [
             basis.appendingPathComponent("Lernreise").appendingPathComponent(id + ".json"),
             basis.appendingPathComponent("Leseprobe").appendingPathComponent(id + ".json"),
+            basis.appendingPathComponent("Praxisprobe").appendingPathComponent(hex + ".json")
+        ]
+    }
+
+    private var dateien: [URL] {
+        heftdateien + [
             Hausablage.datei(in: basis, profil: profil),
             Hausablage.datei(in: basis, profil: profil, fach: .deutsch),
-            Forschermappe.ziel(in: basis, profil: profil),
-            basis.appendingPathComponent("Praxisprobe").appendingPathComponent(hex + ".json")
+            Forschermappe.ziel(in: basis, profil: profil)
         ] + ["", "-wal", "-shm", "-journal"].map { ordner.appendingPathComponent("phase0.store" + $0) }
     }
 
@@ -137,16 +213,18 @@ private struct Profilauftrag {
         catch CocoaError.fileNoSuchFile { return false }
     }
 
-    func prüfen() throws -> String? {
+    func prüfen() throws -> UUID? {
         guard try vorhanden(basis, typ: .typeDirectory) else { throw Reisezeichen.Fehler.dateityp }
-        for ziel in dateien + [marke] {
+        for ziel in dateien + [marke, migration] {
             _ = try vorhanden(ziel.deletingLastPathComponent(), typ: .typeDirectory)
             _ = try vorhanden(ziel, typ: .typeRegular)
         }
-        guard try vorhanden(marke, typ: .typeRegular) else { return nil }
-        let id = try String(contentsOf: marke, encoding: .utf8)
-        guard UUID(uuidString: id)?.uuidString == id else { throw Reisezeichen.Fehler.anker }
-        return "heft.v1." + profil.rawValue + "." + id
+        let quellmarken = try [marke, migration].filter { try vorhanden($0, typ: .typeRegular) }
+        guard let quelle = quellmarken.first else { return nil }
+        let text = try String(contentsOf: quelle, encoding: .utf8)
+        guard quellmarken.count == 1, let id = UUID(uuidString: text), id.uuidString == text
+        else { throw Reisezeichen.Fehler.anker }
+        return id
     }
 
     private func entfernen(_ url: URL) throws {
@@ -154,17 +232,17 @@ private struct Profilauftrag {
         guard try !vorhanden(url, typ: .typeRegular) else { throw Reisezeichen.Fehler.prüfung }
     }
 
-    func ausführen(ankerEntfernen: (String) throws -> Void) throws {
-        let konto = try prüfen()
-        let journal = basis.appendingPathComponent("Lernreise").appendingPathComponent(profil.rawValue + ".json")
-        Reisespeicher.entwerten(journal)
+    func ausführen(anker: Löschanker, ankerEntfernen: (String) throws -> Void) throws {
+        let aktuell = try prüfen()
+        guard aktuell == nil || aktuell == anker.id else { throw Reisezeichen.Fehler.anker }
         for url in dateien { try entfernen(url) }
         // Frühe Stände verwendeten den Pfad als Konto. Erst wenn beide Anker
         // geprüft entfernt sind, darf der einzige Verweis darauf verschwinden.
         try ankerEntfernen(archiv.path)
-        if let konto { try ankerEntfernen(konto) }
-        guard try prüfen() == konto else { throw Reisezeichen.Fehler.konflikt }
+        if let id = anker.id { try ankerEntfernen("heft.v1." + profil.rawValue + "." + id.uuidString) }
+        guard try prüfen() == aktuell else { throw Reisezeichen.Fehler.konflikt }
         for url in dateien where try vorhanden(url, typ: .typeRegular) { throw Reisezeichen.Fehler.prüfung }
+        try entfernen(migration)
         try entfernen(marke)
     }
 }
@@ -175,14 +253,16 @@ extension Reiseablage {
     public func profildatenEntfernen(in basis: URL, erwartet: Reisezeichen,
         ankerEntfernen: @Sendable (String) throws -> Void) throws -> Reisezeichen {
         var neu = try Reisezeichen.laden(in: basis)
-        guard neu == erwartet, neu.löschauftrag == neu.profil else { throw Reisezeichen.Fehler.auftrag }
+        guard neu == erwartet, neu.löschauftrag == neu.profil, let anker = neu.löschanker
+        else { throw Reisezeichen.Fehler.auftrag }
         let auftrag = Profilauftrag(basis: basis, profil: neu.profil)
         hausgenerationen[Forschermappe.ziel(in: basis, profil: neu.profil)] = UUID()
         for fach in Hausablage.Fach.allCases {
             hausgenerationen[Hausablage.datei(in: basis, profil: neu.profil, fach: fach)] = UUID()
         }
-        try auftrag.ausführen(ankerEntfernen: ankerEntfernen)
-        try neu.abschliessen(in: basis)
+        try auftrag.ausführen(anker: anker, ankerEntfernen: ankerEntfernen)
+        // Auch während eines unterbrochenen Auftrags geöffnete Sitzungen sperren.
+        try Heftsitzung.wechseln(auftrag.heftdateien) { try neu.abschliessen(in: basis) }
         return neu
     }
 }

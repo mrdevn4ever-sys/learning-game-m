@@ -100,6 +100,127 @@ struct ProfilverwaltungTests {
         #expect(try andere.laden() == ersterSchritt)
     }
 
+    @Test func offenerAuftragSperrtAlteUndNeueSchreibsitzungenBisZumNeustart() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        var zeichen = Reisezeichen()
+        zeichen.profil = .hase
+        try zeichen.speichern(in: basis)
+        let queue = Reiseablage.gemeinsam
+        typealias Hefte = (reise: Reisespeicher, lesen: Lesespeicher, praxis: Praxisheft)
+        func hefte(_ id: String = "hase") throws -> Hefte {
+            try (Reisespeicher(basis: basis, profileID: id) { $0.base64EncodedString() },
+                 Lesespeicher(basis: basis, profileID: id) { $0.base64EncodedString() },
+                 Praxisheft(basis: basis, profileID: id))
+        }
+        var schritt = Lernreise()
+        schritt.anwenden(.klassenmathe)
+        var text = Leseprobe()
+        text.zeigeTipp()
+        var gruss = Praxisprobe()
+        for zeichen in [Praxisprobe.Zeichen.hand, .faust, .hand] { gruss.anhaengen(zeichen) }
+        gruss.pruefen()
+        gruss.abschliessen(.ausprobiert)
+        let notiz = try #require(gruss.eintrag)
+        let alt = try hefte()
+        let andere = try hefte("vogel")
+        try zeichen.zumLöschenVormerken(in: basis, erwartet: .hase)
+        let während = try hefte()
+        for ort in [alt, während] {
+            #expect(throws: Reisezeichen.Fehler.auftrag) { try ort.reise.laden() }
+            #expect(throws: Reisezeichen.Fehler.auftrag) { try ort.lesen.laden() }
+            #expect(throws: Reisezeichen.Fehler.auftrag) { try ort.praxis.lesen() }
+        }
+        #expect(throws: Reisespeicher.Fehler.geändert) { try alt.reise.speichern(schritt, nach: Lernreise()) }
+        #expect(throws: Lesespeicher.Fehler.geändert) { try alt.lesen.speichern(text, nach: Leseprobe()) }
+        #expect(throws: CocoaError.self) { try alt.praxis.aendern(von: nil, zu: notiz) }
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try während.reise.speichern(schritt, nach: Lernreise()) }
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try während.lesen.speichern(text, nach: Leseprobe()) }
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try während.praxis.aendern(von: nil, zu: notiz) }
+        try andere.reise.speichern(schritt, nach: Lernreise())
+        try andere.lesen.speichern(text, nach: Leseprobe())
+        try andere.praxis.aendern(von: nil, zu: notiz)
+        await #expect(throws: CocoaError.self) {
+            _ = try await queue.profildatenEntfernen(in: basis, erwartet: zeichen) { _ in
+                throw CocoaError(.fileWriteNoPermission)
+            }
+        }
+        let erneut = try hefte()
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try erneut.reise.speichern(schritt, nach: Lernreise()) }
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try erneut.lesen.speichern(text, nach: Leseprobe()) }
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try erneut.praxis.aendern(von: nil, zu: notiz) }
+        #expect(dateien(.hase, in: basis).allSatisfy { !FileManager.default.fileExists(atPath: $0.path) })
+        var geladen = try Reisezeichen.laden(in: basis)
+        try geladen.zumLöschenVormerken(in: basis, erwartet: .hase)
+        _ = try await queue.profildatenEntfernen(in: basis, erwartet: geladen) { _ in }
+        for ort in [alt, während, erneut] {
+            #expect(throws: Reisespeicher.Fehler.geändert) { try ort.reise.speichern(schritt, nach: Lernreise()) }
+            #expect(throws: Lesespeicher.Fehler.geändert) { try ort.lesen.speichern(text, nach: Leseprobe()) }
+            #expect(throws: CocoaError.self) { try ort.praxis.aendern(von: nil, zu: notiz) }
+        }
+        let frisch = try hefte()
+        try frisch.reise.speichern(schritt, nach: Lernreise())
+        try frisch.lesen.speichern(text, nach: Leseprobe())
+        try frisch.praxis.aendern(von: nil, zu: notiz)
+        #expect(try andere.reise.laden() == schritt)
+        #expect(try andere.lesen.laden() == text)
+        #expect(try andere.praxis.lesen() == notiz)
+    }
+
+    @Test func bestaetigteKennungBleibtBeiAbbruchGebunden() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let marke = basis.appendingPathComponent("checkpoint-id")
+        let id = UUID().uuidString
+        try Data(id.utf8).write(to: marke)
+        var zeichen = Reisezeichen()
+        try zeichen.zumLöschenVormerken(in: basis, erwartet: .fuchs)
+        let queue = Reiseablage.gemeinsam
+        await #expect(throws: CocoaError.self) {
+            _ = try await queue.profildatenEntfernen(in: basis, erwartet: zeichen) { konto in
+                if konto == "heft.v1.original." + id { throw CocoaError(.fileWriteNoPermission) }
+            }
+        }
+        var geladen = try Reisezeichen.laden(in: basis)
+        try Data(UUID().uuidString.utf8).write(to: marke)
+        #expect(throws: Reisezeichen.Fehler.anker) { try geladen.zumLöschenVormerken(in: basis, erwartet: .fuchs) }
+        let konten = Mutex(Set<String>())
+        await #expect(throws: Reisezeichen.Fehler.anker) {
+            _ = try await queue.profildatenEntfernen(in: basis, erwartet: geladen) { konto in
+                konten.withLock { _ = $0.insert(konto) }
+            }
+        }
+        #expect(konten.withLock { $0.isEmpty })
+        try FileManager.default.removeItem(at: marke)
+        try geladen.zumLöschenVormerken(in: basis, erwartet: .fuchs)
+        let fertig = try await queue.profildatenEntfernen(in: basis, erwartet: geladen) { konto in
+            konten.withLock { _ = $0.insert(konto) }
+        }
+        let erwartet: Set<String> = [basis.appendingPathComponent("phase0.store").path, "heft.v1.original." + id]
+        #expect(konten.withLock { $0 } == erwartet)
+        #expect(try Reisezeichen.laden(in: basis) == fertig)
+        #expect(fertig.löschauftrag == nil)
+    }
+
+    @Test func alterAuftragUebernimmtDieKennungEinerOffenenMigration() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let alt = #"{"profil":"original","seiten":[],"löschauftrag":"original"}"#
+        try Data(alt.utf8).write(to: basis.appendingPathComponent("lesezeichen-v1.json"))
+        let pending = basis.appendingPathComponent("checkpoint-id.pending")
+        let id = UUID().uuidString
+        try Data(id.utf8).write(to: pending)
+        var geladen = try Reisezeichen.laden(in: basis)
+        try geladen.zumLöschenVormerken(in: basis, erwartet: .fuchs)
+        let konten = Mutex(Set<String>())
+        let neu = try await Reiseablage.gemeinsam.profildatenEntfernen(in: basis, erwartet: geladen) { konto in
+            konten.withLock { _ = $0.insert(konto) }
+        }
+        #expect(konten.withLock { $0.contains("heft.v1.original." + id) })
+        #expect(!FileManager.default.fileExists(atPath: pending.path))
+        #expect(neu.löschauftrag == nil)
+    }
+
     private func dateien(_ profil: Bildprofil, in basis: URL) -> [URL] {
         let id = profil.rawValue
         let hex: String = switch profil {

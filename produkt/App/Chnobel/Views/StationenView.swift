@@ -387,7 +387,6 @@ private struct Stationsblatt: View {
     @State private var meldung = ""
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
-    @Environment(\.handschriftAktiv) private var handschrift
     @AccessibilityFocusState private var fokus: Ort?
     private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, wechsel }
     private var s: Lernstation { blatt.station }
@@ -440,7 +439,7 @@ private struct Stationsblatt: View {
                     if s.fach == .deutsch {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
                     } else if s.fremdsprache {
-                        if !handschrift { Schreibknopf() }
+                        if notiz.text.isEmpty { Schreibknopf() }
                     } else if s.forschen || s.sportplanung || s.musikstation || s.werkstation {
                         EmptyView()
                     } else if (blatt.material || beleg != nil) && materialOffen {
@@ -456,7 +455,7 @@ private struct Stationsblatt: View {
                             Label("Werkzeug öffnen", systemImage: "ruler")
                         }.accessibilityIdentifier("station-werkzeug")
                     }
-                    if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen) }
+                    Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen)
                     Group {
                         if s.werkstation {
                             Text("Die einzelnen Schritte der Werkmappe bleiben im Heft, auch wenn du etwas änderst oder rückgängig machst. Freie Notizen und der Antworttext verschwinden beim Verlassen.")

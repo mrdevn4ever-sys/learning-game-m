@@ -1,0 +1,121 @@
+import Foundation
+
+/// Redaktionelles Material ohne Bezug zu einem gespeicherten Profil.
+public struct Familienübung: Identifiable, Decodable, Sendable, Equatable {
+    public let id, idee, beobachten: String
+
+    private static let register: [String: Self] = {
+        guard let zeilen = try? JSONDecoder().decode([Self].self, from: Data(inhalt.utf8)),
+              zeilen.count == 147 else { return [:] }
+        var liste = [String: Self]()
+        for z in zeilen {
+            guard liste[z.id] == nil, Zielweg.finden(z.id) != nil,
+                  !z.idee.isEmpty, z.beobachten.hasSuffix("?") else { return [:] }
+            liste[z.id] = z
+        }
+        return liste
+    }()
+
+    public static func finden(_ id: String) -> Self? { register[id] }
+}
+
+/// Letzte Beobachtungen im ausgewählten Profil, getrennt nach Aufgabe,
+/// Eingabeart und Kanton der Abgabe. Die Journalreihenfolge bleibt auch
+/// dann massgeblich, wenn die Geräteuhr zurückgestellt wurde.
+public struct Zielblick: Identifiable, Sendable, Equatable {
+    public var id: String { ziel.id }
+    public let ziel: Zielweg
+    public let kanton: Reisekanton
+    public var daheim: Familienübung? { Familienübung.finden(id) }
+    public let letzte: Zielweg.Beobachtung?
+    public let eingetippt: Zielweg.Beobachtung?
+    public let anwendung: Zielweg.Beobachtung?
+    public let zusatz: Zielprobe?
+    public let eigeneAngabe: Zielweg.Beobachtung?
+    public let einschätzung: Zielprobe.Angabe?
+    public let modul: Lernreise.Antwort?
+    public let aufgaben: Int
+
+    public var hatEintrag: Bool { letzte != nil || modul != nil }
+
+    public var fortschritt: String { Self.fortschritt(aufgaben) }
+
+    public static func fortschritt(_ aufgaben: Int) -> String {
+        switch aufgaben {
+        case 0: "Du kannst mit einer kleinen Frage starten."
+        case 1: "Du hast eine von vier Aufgaben ausprobiert."
+        case 2: "Du hast zwei verschiedene Aufgaben ausprobiert."
+        case 3: "Du hast drei verschiedene Aufgaben ausprobiert."
+        default: "Du hast alle vier Aufgaben ausprobiert."
+        }
+    }
+
+    /// Jeweils nur das jüngste Blatt berücksichtigen. Eine alte
+    /// Unsicherheit ist keine Einschätzung der heutigen Antwort.
+    public var gemeinsam: String {
+        guard let letzte else {
+            if let modul, !modul.passt || modul.mitTipp {
+                return "Beginnt mit der Idee unten. Lasst das Kind zuerst in eigenen Worten sagen, was es herausfinden möchte."
+            }
+            return "Lasst das Kind zuerst selbst eine Idee zeigen. Fragt erst danach nach seinem Weg."
+        }
+        if let angabe = zusatz?.angabe {
+            switch angabe {
+            case .eingabe: return "Fragt, was das Kind eigentlich eingeben wollte. Vergleicht danach seine Idee mit dem Ergebnis."
+            case .auftrag: return "Lasst das Kind den Auftrag in eigenen Worten sagen und zeigen, was gesucht ist."
+            case .schritt: return "Haltet nach dem ersten Schritt an. Lasst euch zeigen, wie es von dort aus weitergehen könnte."
+            case .unsicher: return "Fragt, welcher Teil schon klar ist. Probiert gemeinsam nur den nächsten Schritt."
+            }
+        }
+        if let b = zusatz?.blätter.last(where: { $0.vergleich != nil && $0.vergleich != .ziel }) {
+            switch b.art {
+            case .auftrag: return "Klärt zuerst, welche Information für die Aufgabe wichtig ist."
+            case .schritt: return "Lasst euch den ersten Schritt zeigen und vergleicht ihn mit der Frage."
+            case .wechsel: return "Legt beide Situationen nebeneinander. Was bleibt gleich, was ändert sich?"
+            }
+        }
+        if letzte.vergleich == .andererWert { return "Lasst die Zahl vorlesen. Prüft dann gemeinsam, wie sie zustande kam." }
+        if !letzte.passt { return "Lasst euch zuerst den Auftrag zeigen. Besprecht eine Stelle, an der ihr anders vorgehen könnt." }
+        if letzte.versuch.hilfe || zusatz?.früherÜben == true {
+            return "Gebt bei der gemeinsamen Aufgabe zuerst Zeit für eine eigene Idee. Bietet bei Bedarf einen Hinweis an."
+        }
+        if case .auswahl = letzte.eingabe {
+            return "Probiert es einmal ohne Antwortmöglichkeiten. Lasst euch den Weg zeigen."
+        }
+        return "Ändert ein Detail der Übung. Fragt, was das für den Lösungsweg bedeutet."
+    }
+}
+
+public extension Lernreise {
+    /// Rein lesend. Die Filter im Reisebuch verändern die Klassenauswahl
+    /// des Kindes und damit offene Aufgaben nicht.
+    func zielübersicht(kanton: Reisekanton, klasse: Int) -> [Zielblick] {
+        guard (1...6).contains(klasse) else { return [] }
+        let angebot = Zielweg.angebot(kanton, klasse)
+        let ziele = Set(angebot.map(\.id))
+        var gruppen = [String: [Zielweg.Beobachtung]]()
+        for b in zieljournal.belege where b.kanton == kanton && ziele.contains(b.id.ziel) {
+            gruppen[b.id.ziel, default: []].append(b)
+        }
+        var module = [String: Lernreise.Antwort]()
+        for a in verlauf.reversed() where a.kanton == kanton && a.karte.stufe == klasse {
+            if let frage = Modulfrage.finden(a.karte.id), module[frage.abschnitt] == nil {
+                module[frage.abschnitt] = a
+            }
+        }
+        return angebot.map { ziel in
+            let reihe = gruppen[ziel.id] ?? []
+            let eigen = reihe.last { b in
+                if case .tastatur = b.eingabe { return !b.versuch.hilfe }
+                return false
+            }
+            let angabe = reihe.last { zieljournal.probe($0.id)?.angabe != nil }
+            return Zielblick(ziel: ziel, kanton: kanton, letzte: reihe.last, eingetippt: eigen,
+                anwendung: reihe.last { $0.id.teil == .anwenden },
+                zusatz: reihe.last.flatMap { zieljournal.probe($0.id) },
+                eigeneAngabe: angabe,
+                einschätzung: angabe.flatMap { zieljournal.probe($0.id)?.angabe },
+                modul: module[ziel.id], aufgaben: Set(reihe.map(\.id.teil)).count)
+        }
+    }
+}

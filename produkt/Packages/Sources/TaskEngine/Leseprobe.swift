@@ -251,6 +251,7 @@ public struct Lesespeicher {
     private let profil: String
     private let ordner: URL
     private let datei: URL
+    private let sitzung: Heftsitzung
     private let prüfsumme: (Data) -> String
 
     public init(basis: URL, profileID: String, prüfsumme: @escaping (Data) -> String) throws {
@@ -260,6 +261,7 @@ public struct Lesespeicher {
         profil = profileID
         ordner = basis.appendingPathComponent("Leseprobe", isDirectory: true)
         datei = ordner.appendingPathComponent(profileID + ".json")
+        sitzung = Heftsitzung(basis: basis, profil: profileID, datei: datei)
         self.prüfsumme = prüfsumme
     }
 
@@ -276,6 +278,7 @@ public struct Lesespeicher {
     }
 
     public func laden() throws -> Leseprobe {
+        try sitzung.prüfen()
         guard let roh = try daten() else { return Leseprobe() }
         let decoder = JSONDecoder()
         guard let hülle = try? decoder.decode(Datei.self, from: roh),
@@ -305,29 +308,36 @@ public struct Lesespeicher {
     }
 
     public func speichern(_ neu: Leseprobe, nach alt: Leseprobe) throws {
-        guard !neu.schritte.isEmpty, neu.schritte.starts(with: alt.schritte),
-              try daten() == (alt.schritte.isEmpty ? nil : kodieren(alt)) else { throw Fehler.geändert }
-        var ziel = ordner
-        try FileManager.default.createDirectory(at: ziel, withIntermediateDirectories: true)
-        #if os(iOS)
-        var werte = URLResourceValues()
-        werte.isExcludedFromBackup = true
-        try ziel.setResourceValues(werte)
-        #endif
-        try kodieren(neu).write(to: datei, options: [.atomic, .completeFileProtection])
+        guard !neu.schritte.isEmpty, neu.schritte.starts(with: alt.schritte) else { throw Fehler.geändert }
+        let erwartet = try alt.schritte.isEmpty ? nil : kodieren(alt)
+        let roh = try kodieren(neu)
+        try sitzung.ändern(beiKonflikt: Fehler.geändert) {
+            guard try daten() == erwartet else { throw Fehler.geändert }
+            var ziel = ordner
+            try FileManager.default.createDirectory(at: ziel, withIntermediateDirectories: true)
+            #if os(iOS)
+            var werte = URLResourceValues()
+            werte.isExcludedFromBackup = true
+            try ziel.setResourceValues(werte)
+            #endif
+            try roh.write(to: datei, options: [.atomic, .completeFileProtection])
+        }
     }
 
     /// Nur nach Rückfrage aufrufen. nil bezeichnet einen nicht lesbaren Stand.
     public func löschen(_ erwartet: Leseprobe?) throws {
+        let vergleich = try daten()
         if let erwartet {
             guard try laden() == erwartet else { throw Fehler.geändert }
-            if erwartet.schritte.isEmpty { return }
         } else {
             do {
                 _ = try laden()
                 throw Fehler.geändert
             } catch Fehler.beschädigt { }
         }
-        try FileManager.default.removeItem(at: datei)
+        try sitzung.ändern(beiKonflikt: Fehler.geändert, entwerten: true) {
+            guard try daten() == vergleich else { throw Fehler.geändert }
+            if vergleich != nil { try FileManager.default.removeItem(at: datei) }
+        }
     }
 }

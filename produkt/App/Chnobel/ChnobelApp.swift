@@ -1,7 +1,35 @@
 import SwiftUI
+#if DEBUG
+import TaskEngine
+#endif
 
 @main
 struct ChnobelApp: App {
+    #if DEBUG
+    // Nur ein neuer, isolierter UI-Testordner erhält diese Profilvorgabe.
+    init() {
+        let argumente = ProcessInfo.processInfo.arguments
+        let pause = argumente.contains("--uitest-zeitpause")
+        guard argumente.contains("--reiseheft"), pause || argumente.contains("--uitest-ohne-erkennung"),
+              let index = argumente.firstIndex(of: "--uitest-store"),
+              argumente.indices.contains(index + 1), let id = UUID(uuidString: argumente[index + 1]) else { return }
+        do {
+            let basis = try Profilverwaltung.basis()
+            guard basis.lastPathComponent == "ui-test-" + id.uuidString,
+                  try FileManager.default.contentsOfDirectory(atPath: basis.path).isEmpty else { return }
+            var zeichen = Reisezeichen()
+            if pause {
+                zeichen.zeit.grenze = .fünf
+                let jetzt = Date()
+                for _ in 0..<60 { _ = zeichen.zeit.reservieren(am: jetzt) }
+            } else { zeichen.zeit.handschrift = false }
+            try zeichen.speichern(in: basis)
+        } catch {
+            assertionFailure("Das leere Testprofil konnte nicht vorbereitet werden.")
+        }
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             #if DEBUG

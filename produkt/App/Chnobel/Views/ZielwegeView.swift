@@ -135,6 +135,7 @@ struct ZielwegeView: View {
                                     } else if !journal.spur(weg.id).offen.isEmpty { Text("Fortsetzen") }
                                     else if let b = journal.spur(weg.id).letzte {
                                         Text(b.ergebnis).font(.callout)
+                                        if b.kanton != heft.kanton { Text("Abgabe in " + b.kanton.rawValue).font(.callout) }
                                     }
                                 }.frame(minHeight: 44)
                             }.accessibilityIdentifier("ziel-liste-" + weg.id)
@@ -208,6 +209,13 @@ struct ZielwegeView: View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Prüfe, ob das für dich schon stimmt", systemImage: "lightbulb").font(.headline)
             Text(weg.vorwissen)
+            let anzahl = Zielweg.Teil.allCases.filter { spur.letzteAntwort($0, kanton: heft.kanton) != nil }.count
+            Label(Zielblick.fortschritt(anzahl), systemImage: "list.bullet")
+                .accessibilityIdentifier("ziel-fortschritt")
+            if let letzte = spur.letzte, letzte.kanton != heft.kanton {
+                Text("Deine letzte Antwort war in " + letzte.kanton.rawValue + ". Sie kann den Vorschlag mitbestimmen.")
+                    .font(.callout)
+            }
             if let offen = journal.fortsetzen(weg.id, kanton: heft.kanton) {
                 Button("Offene Zusatzfrage fortsetzen") { seite = offen }
                     .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-weiter")
@@ -327,7 +335,6 @@ private struct Zielblatt: View {
     @State private var notiz = Lernnotiz()
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    @Environment(\.handschriftAktiv) private var handschrift
     @Environment(\.scenePhase) private var phase
     private enum Ort: Hashable { case tipp, unsicher, bild, optionen, eingabe }
 
@@ -352,11 +359,7 @@ private struct Zielblatt: View {
                 ausführen(.vorlesen)
             }
             if versuch.auswahl { antworten } else { tastatur }
-            if handschrift {
-                Lernentwurf(notiz: $notiz)
-            } else {
-                Text("Erkläre deinen Weg laut oder notiere ihn auf Papier. Deine Antwort kannst du hier tippen oder auswählen.")
-            }
+            Lernentwurf(notiz: $notiz)
             hilfen
             Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und dein getippter Text.")
                 .font(.callout).foregroundStyle(.secondary)
@@ -555,7 +558,6 @@ private struct ProbeAufgabeView: View {
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
     @Environment(\.scenePhase) private var phase
-    @Environment(\.handschriftAktiv) private var handschrift
     @State private var notiz = Lernnotiz()
     private enum Ort: Hashable { case frage, hinweis, wählen, offen, eingabe }
 
@@ -582,7 +584,7 @@ private struct ProbeAufgabeView: View {
                     .accessibilityIdentifier("probe-tipp")
             }
             if blatt.auswahl { optionen } else { eingeben }
-            if handschrift { Lernentwurf(notiz: $notiz) }
+            Lernentwurf(notiz: $notiz)
             Text("Lass Namen und private Angaben weg. Wir merken uns den Vergleich und die geöffneten Hilfen. Dein Text und deine Skizze verschwinden beim Verlassen des Blatts.")
                 .font(.callout).foregroundStyle(.secondary)
             Button("Frage ohne Antwort auslassen") { schreibt = false; verlassen = true }
@@ -737,5 +739,198 @@ private struct ProbeWegView: View {
             Text("Ohne Antwort ausgelassen.").accessibilityIdentifier("probe-ausgelassen")
         }
         Text(b.hilfetext).font(.callout).foregroundStyle(.secondary)
+    }
+}
+
+/// Eigene Filter im Reisebuch. Die Klasse des Kindes und angefangene
+/// Aufgaben bleiben beim Nachschauen in einem anderen Jahrgang erhalten.
+@MainActor
+struct FamilienzieleView: View {
+    let heft: Lernreise
+    @State private var kanton: Reisekanton
+    @State private var klasse: Int
+    @State private var fach: Reisefach?
+    @State private var nurBesucht = false
+    @State private var auswahl: String?
+    @State private var geladen: String?
+    @State private var zeilen = [Zielblick]()
+
+    init(heft: Lernreise) {
+        self.heft = heft
+        _kanton = State(initialValue: heft.kanton)
+        _klasse = State(initialValue: heft.stufe)
+    }
+
+    private var filter: String { "\(kanton.rawValue) · \(klasse). Klasse" }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Lernziele und Ideen für zu Hause", systemImage: "person.2")
+                .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Text("Die Auswahl gilt nur für diesen Bericht. Jede Antwort zählt beim Kanton der Abgabe.")
+                .font(.callout)
+            Picker("Kanton", selection: $kanton) {
+                ForEach(Reisekanton.allCases, id: \.self) { wert in
+                    Text(wert.rawValue).tag(wert)
+                }
+            }.pickerStyle(.segmented).accessibilityIdentifier("familie-kanton")
+            Picker("Klasse", selection: $klasse) {
+                ForEach(1...6, id: \.self) { stufe in
+                    Text("\(stufe). Klasse").tag(stufe)
+                }
+            }.accessibilityIdentifier("familie-klasse")
+            if geladen == filter {
+                übersicht
+            } else {
+                ProgressView("Lernziele werden geordnet …")
+            }
+        }
+        .padding(16)
+        .background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .task(id: filter) {
+            let ort = kanton
+            let stufe = klasse
+            let schlüssel = filter
+            let stand = heft
+            fach = nil
+            auswahl = nil
+            let wert = await Task.detached(priority: .userInitiated) {
+                stand.zielübersicht(kanton: ort, klasse: stufe)
+            }.value
+            guard !Task.isCancelled, filter == schlüssel else { return }
+            zeilen = wert
+            geladen = schlüssel
+        }
+    }
+
+    @ViewBuilder private var übersicht: some View {
+        let liste = zeilen.filter { (fach == nil || $0.ziel.fach == fach) && (!nurBesucht || $0.hatEintrag) }
+        Picker("Fach", selection: $fach) {
+            Text("Alle Fächer").tag(nil as Reisefach?)
+            ForEach(kanton.fächer(stufe: klasse), id: \.self) { gebiet in
+                Text(gebiet.titel).tag(Optional(gebiet))
+            }
+        }.accessibilityIdentifier("familie-fach")
+        Toggle("Nur Ziele mit Übungsantwort oder Modultest", isOn: $nurBesucht)
+        if zeilen.isEmpty {
+            Text("Die Lernziele konnten nicht geladen werden.")
+        } else if liste.isEmpty {
+            Text("In dieser Auswahl gibt es noch keine bestätigte Antwort. Schalte den Filter aus, um die Übungen für zu Hause zu sehen.")
+        } else {
+            let aktiv = liste.first(where: { $0.id == auswahl }) ?? liste.first(where: \.hatEintrag) ?? liste[0]
+            Picker("Lernziel", selection: Binding<String>(get: { aktiv.id }, set: { auswahl = $0 })) {
+                ForEach(liste) { eintrag in
+                    Text(eintrag.ziel.fach.titel + " · " + eintrag.ziel.titel).tag(eintrag.id)
+                }
+            }.accessibilityIdentifier("familie-ziel")
+            Familienkarte(blick: aktiv).id(filter + aktiv.id)
+        }
+    }
+}
+
+@MainActor
+private struct Familienkarte: View {
+    let blick: Zielblick
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Divider()
+            Label(blick.ziel.fach.titel + " · " + blick.ziel.titel, systemImage: blick.ziel.fach.symbol)
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            if let b = blick.letzte {
+                beobachtung("Letzte Übungsantwort", b)
+                if let probe = blick.zusatz, !probe.blätter.isEmpty {
+                    zusatz(probe)
+                }
+                if let eigen = blick.eingetippt {
+                    if eigen.id == b.id {
+                        Text("Diese Antwort wurde ohne geöffnete Hilfe eingetippt.").font(.subheadline.bold())
+                    } else {
+                        beobachtung("Zuletzt ohne geöffnete Hilfe eingetippt", eigen)
+                    }
+                } else {
+                    Text("Bisher keine bestätigte Tastatureingabe ohne geöffnete Hilfe.")
+                }
+                if let transfer = blick.anwendung {
+                    if transfer.id != b.id && transfer.id != blick.eingetippt?.id {
+                        beobachtung("Letzte Aufgabe in neuer Situation", transfer)
+                    }
+                } else {
+                    Text("Im Teil «In einer neuen Situation» ist noch keine Antwort bestätigt.")
+                }
+                einschätzung
+            } else {
+                Text("Noch keine bestätigte Antwort im Übungsweg.")
+            }
+            if let a = blick.modul {
+                Text("Letzte Auswahl im Modultest").font(.subheadline.bold())
+                datum(a.zeit)
+                Text(a.karte.frage)
+                Text(a.passt ? "Die Wahl passte." : "Die Wahl passte noch nicht.")
+                Text(a.mitTipp ? "Kartentipp geöffnet" : "Kein Kartentipp geöffnet")
+                if a.tonAngefordert { Text("Vorlesen angefordert") }
+            }
+            Text("Andere Hilfen sind unbekannt. Eine passende Antwort zeigt noch nicht, ob das Kind den Weg selbst erklären oder vormachen kann.")
+                .font(.callout).foregroundStyle(.secondary)
+            daheim
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var einschätzung: some View {
+        if let angabe = blick.einschätzung, let b = blick.eigeneAngabe {
+            Text(b.id == blick.letzte?.id ? "Eigene Angabe zur letzten Antwort" : "Eigene Angabe zu einer früheren Antwort")
+                .font(.subheadline.bold())
+            Text("«" + angabe.text + "»")
+            Text("Zur Abgabe · " + b.id.teil.titel + " · Versuch \(b.id.nummer)").font(.callout)
+            datum(b.zeit)
+        } else {
+            Text("Das Kind hat keine eigene Einschätzung angegeben.")
+        }
+    }
+
+    private func beobachtung(_ titel: String, _ b: Zielweg.Beobachtung) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(titel).font(.subheadline.bold())
+            Text("\(b.id.teil.titel) · Versuch \(b.id.nummer)")
+            datum(b.zeit)
+            if b.kanton != b.versuch.kanton { Text("Begonnen in " + b.versuch.kanton.rawValue) }
+            Text(blick.ziel.fall(b.id.teil).frage)
+            Text(b.ergebnis)
+            Text(b.hilfetext).font(.callout)
+        }
+    }
+
+    @ViewBuilder private func datum(_ zeit: Int64) -> some View {
+        if zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(zeit)).formatted()).font(.callout) }
+        else { Text("Gerätezeit unklar").font(.callout) }
+    }
+
+    private func zusatz(_ probe: Zielprobe) -> some View {
+        DisclosureGroup("Zusatzfragen zur letzten Abgabe") {
+            ForEach(probe.blätter) { blatt in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(blatt.art.titel).font(.subheadline.bold())
+                    Text(blatt.aufgabe.frage)
+                    Text(blatt.ergebnis ?? (blatt.ausgelassen ? "Ausgelassen" : "Noch offen"))
+                    Text(blatt.hilfetext).font(.callout)
+                }.padding(.vertical, 8)
+            }
+        }
+    }
+
+    @ViewBuilder private var daheim: some View {
+        if let idee = blick.daheim {
+            VStack(alignment: .leading, spacing: 9) {
+                Label("Gemeinsam ausprobieren", systemImage: "house").font(.headline)
+                Text(idee.idee).accessibilityIdentifier("familie-idee")
+                Text(blick.gemeinsam)
+                Text(idee.beobachten).font(.headline).accessibilityIdentifier("familie-beobachten")
+                Zielton(text: [idee.idee, blick.gemeinsam, idee.beobachten].joined(separator: " "),
+                        fach: blick.ziel.fach, freigegeben: true) {}
+            }
+            .padding(14)
+            .background(blick.ziel.fach.farbe.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+        } else { Text("Die Übung für zu Hause konnte nicht geladen werden.") }
     }
 }

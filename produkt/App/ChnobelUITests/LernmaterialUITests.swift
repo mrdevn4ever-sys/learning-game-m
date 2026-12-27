@@ -1,6 +1,55 @@
+import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-ohne-erkennung"]
+        app.launch()
+        let elemente = app.descendants(matching: .any)
+        tippe("station-schreiben", app)
+        let feld = finde("blatt-feld", app)
+        let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+        let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        XCTAssertTrue(finde("blatt-leeren", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertFalse(finde("blatt-lesen", app).isEnabled)
+        tippe("blatt-ziffer-7", app)
+        tippe("blatt-bestaetigen", app)
+        XCTAssertTrue(finde("blatt-bestaetigt", app).label.contains("7"))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        tippe("station-lernreise", app)
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-zeichnen", app)
+        let skizze = elemente.matching(NSPredicate(format: "label == %@", "Platz für deine eigene Skizze")).firstMatch
+        XCTAssertTrue(skizze.waitForExistence(timeout: 8))
+        tippe("haus-schliessen", app)
+
+        for (bereich, aufgabe, schliessen) in [
+            ("lernreise-stationen", "station-vorschlag", "station-schliessen"),
+            ("lernreise-labor", "labor-MI.2.3.a", "labor-schliessen"),
+            ("lernreise-ziele", "ziel-liste-ma-1-doppelt", "ziel-schliessen")
+        ] {
+            tippe(bereich, app)
+            tippe(aufgabe, app)
+            if bereich == "lernreise-ziele" { tippe("ziel-teil-üben", app) }
+            let öffnen = elemente.matching(NSPredicate(format: "label == %@", "Schreiben oder zeichnen")).firstMatch
+            XCTAssertTrue(öffnen.waitForExistence(timeout: 8), bereich)
+            for _ in 0..<4 {
+                if öffnen.isHittable { break }
+                app.swipeUp()
+            }
+            XCTAssertTrue(öffnen.wait(for: \.isEnabled, toEqual: true, timeout: 5), bereich)
+            öffnen.tap()
+            XCTAssertTrue(finde("lernen-entwurf", app).isEnabled, bereich)
+            let blatt = elemente.matching(NSPredicate(format: "label == %@", "Platz zum Zeichnen")).firstMatch
+            XCTAssertTrue(blatt.waitForExistence(timeout: 8), bereich)
+            tippe(schliessen, app)
+        }
+    }
+
     @MainActor func testStationsstelleNachCodeMitQuellennachweisUndLeeren() {
         let app = start()
         tippe("lernreise-material", app)
@@ -636,32 +685,39 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor private func finde(_ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let ziel = element(id, app)
-        if !ziel.waitForExistence(timeout: 5) {
+        var vorhanden = ziel.exists || ziel.waitForExistence(timeout: 5)
+        if !vorhanden {
             for _ in 0..<4 {
-                if ziel.exists { break }
+                if vorhanden { break }
                 app.swipeUp()
+                vorhanden = ziel.exists
             }
             for _ in 0..<8 {
-                if ziel.exists { break }
+                if vorhanden { break }
                 app.swipeDown()
+                vorhanden = ziel.exists
             }
+            if !vorhanden { vorhanden = ziel.waitForExistence(timeout: 7) }
         }
-        XCTAssertTrue(ziel.waitForExistence(timeout: 7), id, file: file, line: line)
+        XCTAssertTrue(vorhanden, id, file: file, line: line)
         return ziel
     }
 
     @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
         let ziel = finde(id, app)
+        var erreichbar = ziel.isHittable
         for _ in 0..<4 {
-            if ziel.isHittable { break }
+            if erreichbar { break }
             app.swipeUp()
+            erreichbar = ziel.isHittable
         }
         for _ in 0..<4 {
-            if ziel.isHittable { break }
+            if erreichbar { break }
             app.swipeDown()
+            erreichbar = ziel.isHittable
         }
-        XCTAssertTrue(ziel.isHittable, id)
-        XCTAssertTrue(ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
+        XCTAssertTrue(erreichbar, id)
+        XCTAssertTrue(ziel.isEnabled || ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
         ziel.tap()
     }
 

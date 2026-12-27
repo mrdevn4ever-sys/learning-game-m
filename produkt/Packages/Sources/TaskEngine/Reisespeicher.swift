@@ -20,36 +20,7 @@ public struct Reisespeicher: Sendable {
     private let datei: URL
     private let prüfsumme: @Sendable (Data) -> String
     private let version = "lernreise-v1"
-    // Leeres Journal vor und nach einer Löschung hat denselben Dateiinhalt.
-    // Diese nur im Prozess gültige Kennung trennt die beiden Schreibsitzungen.
-    // Jede Abfrage und jede Änderung am privaten Wörterbuch hält denselben
-    // NSLock. Nur die kopierte UUID wird nach aussen gegeben. Die eigentlichen
-    // Speicheroperationen aller Fenster sind in Reiseablage serialisiert.
-    private final class Sitzungen: @unchecked Sendable {
-        private let sperre = NSLock()
-        private var kennungen = [String: UUID]()
-
-        func lesen(_ datei: URL) -> UUID? {
-            let pfad = datei.standardizedFileURL.path
-            return sperre.withLock { kennungen[pfad] }
-        }
-
-        func entwerten(_ datei: URL) {
-            let pfad = datei.standardizedFileURL.path
-            sperre.withLock { kennungen[pfad] = UUID() }
-        }
-    }
-
-    private static let generationen = Sitzungen()
-    private let generation: UUID?
-
-    static func entwerten(_ datei: URL) {
-        generationen.entwerten(datei)
-    }
-
-    private var gültig: Bool {
-        Self.generationen.lesen(datei) == generation
-    }
+    private let sitzung: Heftsitzung
 
     public init(basis: URL, profileID: String, prüfsumme: @escaping @Sendable (Data) -> String) throws {
         guard ["original", "hase", "vogel"].contains(profileID) else { throw Fehler.profil }
@@ -57,7 +28,7 @@ public struct Reisespeicher: Sendable {
         let ziel = basis.appendingPathComponent("Lernreise", isDirectory: true)
             .appendingPathComponent(profileID + ".json")
         datei = ziel
-        generation = Self.generationen.lesen(ziel)
+        sitzung = Heftsitzung(basis: basis, profil: profileID, datei: ziel)
         self.prüfsumme = prüfsumme
     }
 
@@ -75,6 +46,7 @@ public struct Reisespeicher: Sendable {
     }
 
     public func laden() throws -> Lernreise {
+        try sitzung.prüfen()
         guard let roh = try bytes() else { return Lernreise() }
         let decoder = JSONDecoder()
         guard let hülle = try? decoder.decode(Hülle.self, from: roh),
@@ -91,31 +63,37 @@ public struct Reisespeicher: Sendable {
     }
 
     public func speichern(_ neu: Lernreise, nach alt: Lernreise) throws {
-        guard gültig, neu.schritte.count == alt.schritte.count + 1, neu.schritte.starts(with: alt.schritte),
-              try bytes() == kodieren(alt), let roh = try kodieren(neu) else { throw Fehler.geändert }
-        var ordner = datei.deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
-        #if os(iOS)
-        var flags = URLResourceValues()
-        flags.isExcludedFromBackup = true
-        try ordner.setResourceValues(flags)
-        #endif
-        try roh.write(to: datei, options: [.atomic, .completeFileProtection])
+        guard neu.schritte.count == alt.schritte.count + 1, neu.schritte.starts(with: alt.schritte),
+              let roh = try kodieren(neu) else { throw Fehler.geändert }
+        let erwartet = try kodieren(alt)
+        try sitzung.ändern(beiKonflikt: Fehler.geändert) {
+            guard try bytes() == erwartet else { throw Fehler.geändert }
+            var ordner = datei.deletingLastPathComponent()
+            try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+            #if os(iOS)
+            var flags = URLResourceValues()
+            flags.isExcludedFromBackup = true
+            try ordner.setResourceValues(flags)
+            #endif
+            try roh.write(to: datei, options: [.atomic, .completeFileProtection])
+        }
     }
 
     /// Die aufrufende Ansicht verlangt eine Bestätigung. Bei Konflikten
     /// bleibt ein neuerer Stand erhalten. nil gilt nur für unlesbare Inhalte.
     public func löschen(_ erwartet: Lernreise?) throws {
-        guard gültig else { throw Fehler.geändert }
+        let vergleich: Data?
         if let erwartet {
-            guard try bytes() == kodieren(erwartet) else { throw Fehler.geändert }
-            if erwartet.schritte.isEmpty { Self.entwerten(datei); return }
+            vergleich = try kodieren(erwartet)
         } else {
+            vergleich = try bytes()
             do { _ = try laden(); throw Fehler.geändert }
             catch Fehler.beschädigt { }
         }
-        try FileManager.default.removeItem(at: datei)
-        Self.entwerten(datei)
+        try sitzung.ändern(beiKonflikt: Fehler.geändert, entwerten: true) {
+            guard try bytes() == vergleich else { throw Fehler.geändert }
+            if vergleich != nil { try FileManager.default.removeItem(at: datei) }
+        }
     }
 }
 

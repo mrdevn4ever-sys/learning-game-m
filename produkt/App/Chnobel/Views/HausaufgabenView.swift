@@ -33,7 +33,6 @@ struct HausaufgabenView: View {
     @FocusState private var schreibt: String?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
-    @Environment(\.handschriftAktiv) private var handschrift
 
     init(kanton: Reisekanton, klasse: Int, profil: Bildprofil) {
         let start = Hausblatt(kanton: kanton, klasse: klasse)
@@ -237,24 +236,20 @@ struct HausaufgabenView: View {
     private var entwürfe: some View {
         Section {
             feld("Mein erster Weg", $blatt.weg, "haus-weg", 600)
-            if handschrift {
-                DisclosureGroup("Meine Skizze") {
-                    Text("Zeichne hier mit dem Finger oder Stift. Du kannst deine Idee auch in Worten erklären.")
-                    let id = generation
-                    Ziffernfeld(original: zeichnung) { bild in
-                        guard id == generation, phase == .active, !beschäftigt else { return }
-                        zeichnung = bild
-                        blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
-                    }.id(id).frame(width: 240, height: 220)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .accessibilityLabel("Platz für deine eigene Skizze")
-                    if blatt.skizze != nil {
-                        Button("Skizze entfernen", role: .destructive) { aktion = .skizze }
-                    }
-                }.accessibilityIdentifier("haus-zeichnen")
-            } else if blatt.skizze != nil {
-                Text("Deine gespeicherte Skizze bleibt erhalten. Handschrift ist gerade ausgeschaltet.")
-            }
+            DisclosureGroup("Meine Skizze") {
+                Text("Zeichne hier mit dem Finger oder Stift. Du kannst deine Idee auch in Worten erklären.")
+                let id = generation
+                Ziffernfeld(original: zeichnung) { bild in
+                    guard id == generation, phase == .active, !beschäftigt else { return }
+                    zeichnung = bild
+                    blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
+                }.id(id).frame(width: 240, height: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityLabel("Platz für deine eigene Skizze")
+                if blatt.skizze != nil {
+                    Button("Skizze entfernen", role: .destructive) { aktion = .skizze }
+                }
+            }.accessibilityIdentifier("haus-zeichnen")
             if let wort = blatt.schlüssel { Text(wort.plan.kontrolle).font(.headline) }
             feld("Mein zweiter Weg", $blatt.fassung, "haus-fassung", 600)
             if let vergleich = blatt.vergleich {

@@ -113,6 +113,7 @@ public struct Praxisprobe: Sendable, Equatable {
 public struct Praxisheft {
     private let ordner: URL
     private let datei: URL
+    private let sitzung: Heftsitzung
 
     public init(basis: URL, profileID: String) throws {
         guard (1...100).contains(profileID.utf8.count) else { throw CocoaError(.fileWriteInvalidFileName) }
@@ -120,9 +121,11 @@ public struct Praxisheft {
         let name = profileID.utf8.map { String(format: "%02x", $0) }.joined()
         ordner = basis.appendingPathComponent("Praxisprobe", isDirectory: true)
         datei = ordner.appendingPathComponent(name + ".json")
+        sitzung = Heftsitzung(basis: basis, profil: profileID, datei: datei)
     }
 
     public func lesen() throws -> Praxisprobe.Eintrag? {
+        try sitzung.prüfen()
         do {
             return try JSONDecoder().decode(Praxisprobe.Eintrag.self, from: Data(contentsOf: datei))
         } catch CocoaError.fileReadNoSuchFile {
@@ -131,18 +134,20 @@ public struct Praxisheft {
     }
 
     public func aendern(von vorher: Praxisprobe.Eintrag?, zu nachher: Praxisprobe.Eintrag?) throws {
-        guard try lesen() == vorher else { throw CocoaError(.fileWriteFileExists) }
-        if let nachher {
-            var ziel = ordner
-            try FileManager.default.createDirectory(at: ziel, withIntermediateDirectories: true)
-            #if os(iOS)
-            var werte = URLResourceValues()
-            werte.isExcludedFromBackup = true
-            try ziel.setResourceValues(werte)
-            #endif
-            try JSONEncoder().encode(nachher).write(to: datei, options: [.atomic, .completeFileProtection])
-        } else if vorher != nil {
-            try FileManager.default.removeItem(at: datei)
+        try sitzung.ändern(beiKonflikt: CocoaError(.fileWriteFileExists), entwerten: nachher == nil) {
+            guard try lesen() == vorher else { throw CocoaError(.fileWriteFileExists) }
+            if let nachher {
+                var ziel = ordner
+                try FileManager.default.createDirectory(at: ziel, withIntermediateDirectories: true)
+                #if os(iOS)
+                var werte = URLResourceValues()
+                werte.isExcludedFromBackup = true
+                try ziel.setResourceValues(werte)
+                #endif
+                try JSONEncoder().encode(nachher).write(to: datei, options: [.atomic, .completeFileProtection])
+            } else if vorher != nil {
+                try FileManager.default.removeItem(at: datei)
+            }
         }
     }
 }

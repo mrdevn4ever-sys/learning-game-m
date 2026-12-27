@@ -34,15 +34,35 @@ extension Reisefach {
 
 @MainActor
 struct LernreiseView: View {
+    enum Auftrag {
+        case lernen(() -> Void)
+        case lesen(Buchfreigabe.Sitzung, vorEntfernung: () -> Bool, schliessen: () -> Void)
+    }
+
     let profil: Reiseprofil
+    let auftrag: Auftrag
+    @State private var verdeckt = false
+    private var sitzung: Buchfreigabe.Sitzung? {
+        if case .lesen(let wert, _, _) = auftrag { return wert }
+        return nil
+    }
+
+    private func schliessen() {
+        guard case .lesen(_, _, let ende) = auftrag else { return }
+        verdeckt = true
+        abbrechen()
+        exportieren = false
+        export = nil
+        löschen = false
+        ende()
+    }
     private enum Laden { case start, bereit, beschädigt, fehler }
     private enum Fokus: Hashable { case titel, tipp, antwort }
     @State private var heft = Lernreise()
     @State private var schreibort: Reisespeicher?
     @State private var status = Laden.start
     @State private var löschen = false
-    private enum Freigabe { case lesen, exportieren, löschen }
-    @State private var buch = false
+    private enum Freigabe { case exportieren, löschen }
     @State private var vertiefung = false
     @State private var schreiben = false
     @State private var lernstart: Lernstart?
@@ -103,7 +123,11 @@ struct LernreiseView: View {
                     case .start:
                         ProgressView("Lernreise laden …")
                     case .bereit:
-                        if let blatt = heft.legeweg {
+                        if let sitzung {
+                            if phase == .active && !verdeckt && sitzung.gültig(für: profil) {
+                                bericht
+                            }
+                        } else if let blatt = heft.legeweg {
                             LegewegView(weg: blatt, senden: { aktion, text in
                                 stoppen()
                                 ändern(.legewegV1(aktion), danach: text)
@@ -149,31 +173,56 @@ struct LernreiseView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle("Lernreise · " + profil.name)
-        .onAppear { sichtbar = true; if status == .start { laden() } }
+        .navigationTitle((sitzung == nil ? "Lernreise · " : "Reisebuch · ") + profil.name)
+        .toolbar {
+            if sitzung != nil {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }
+                        .disabled(beschäftigt)
+                        .accessibilityIdentifier("reisebuch-schliessen")
+                }
+            }
+        }
+        .interactiveDismissDisabled(sitzung != nil && beschäftigt)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .onAppear {
+            sichtbar = true
+            if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
+            if status == .start { laden() }
+        }
         .task {
+            guard sitzung == nil else { return }
             let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
             if !Task.isCancelled { stimmenID = id; geprüft = true }
         }
         .onDisappear {
             sichtbar = false
-            buch = false
             abbrechen()
             stoppen()
         }
         .onChange(of: phase) {
-            if phase != .active { stoppen(); buch = false }
+            if phase != .active {
+                stoppen()
+                if sitzung != nil {
+                    verdeckt = true
+                    // Während der zweiten Systemabfrage bleibt die Ansicht
+                    // verdeckt. Sie darf danach nicht erneut sichtbar werden.
+                    if abfrage == nil && !exportieren { schliessen() }
+                }
+            }
             if phase == .background {
                 abbrechen()
+                schliessen()
                 löschen = false
                 exportieren = false
                 export = nil
             }
         }
-        .task(id: buch) {
-            guard buch else { return }
-            do { try await Task.sleep(for: .seconds(60)) } catch { return }
-            buch = false
+        .task(id: sitzung?.id) {
+            guard let sitzung else { return }
+            do { try await Task.sleep(until: sitzung.ende, clock: .continuous) } catch { return }
+            if !Task.isCancelled { schliessen() }
         }
         .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
                             isPresented: $löschen, titleVisibility: .visible) {
@@ -249,9 +298,16 @@ struct LernreiseView: View {
                       defaultFilename: "Chnobel-Lernreise") { ergebnis in
             export = nil
             if case .failure = ergebnis { melde("Der Bericht konnte nicht exportiert werden.") }
+            else if verdeckt { schliessen() }
+        }
+        .onChange(of: exportieren) { _, offen in
+            if !offen {
+                export = nil
+                if verdeckt && !meldungZeigen { schliessen() }
+            }
         }
         .alert("Lernreise", isPresented: $meldungZeigen) {
-            Button("OK", role: .cancel) {}
+            Button("OK", role: .cancel) { if verdeckt { schliessen() } }
         } message: { Text(meldung) }
     }
 
@@ -272,7 +328,7 @@ struct LernreiseView: View {
         .disabled(beschäftigt)
         .interactiveDismissDisabled(beschäftigt)
         .alert("Der Eintrag konnte nicht bestätigt werden.", isPresented: $kapitelFehler) {
-            Button("OK", role: .cancel) {}
+            Button("OK", role: .cancel) { if verdeckt { schliessen() } }
         } message: {
             Text("Dein Entwurf ist noch auf dieser Seite. Nach dem Schliessen kannst du den gespeicherten Stand im Heft prüfen.")
         }
@@ -303,7 +359,6 @@ struct LernreiseView: View {
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
             Button {
                 stoppen()
-                buch = false
                 hausaufgaben = true
             } label: {
                 Label("Hausaufgaben", systemImage: "pencil.and.list.clipboard")
@@ -312,7 +367,6 @@ struct LernreiseView: View {
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-hausaufgaben")
             Button {
                 stoppen()
-                buch = false
                 werkstattliste = true
             } label: {
                 TimelineView(.periodic(from: .now, by: 60)) { _ in
@@ -324,7 +378,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
             Button {
                 stoppen()
-                buch = false
                 zielwege = true
             } label: {
                 Label("Meine Übungswege", systemImage: "signpost.right.and.left.fill")
@@ -332,7 +385,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ziele")
             Button {
                 stoppen()
-                buch = false
                 medienlabor = true
             } label: {
                 Label("Medienlabor", systemImage: "rectangle.on.rectangle")
@@ -340,7 +392,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-labor")
             Button {
                 stoppen()
-                buch = false
                 stationen = .informatik
             } label: {
                 Label("Medien und Informatik entdecken", systemImage: "rectangle.and.text.magnifyingglass")
@@ -348,7 +399,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-informatik")
             Button {
                 stoppen()
-                buch = false
                 stationen = .mathe
             } label: {
                 Label("Mathe entdecken", systemImage: "square.grid.3x3.fill")
@@ -356,7 +406,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-stationen")
             Button {
                 stoppen()
-                buch = false
                 stationen = .deutsch
             } label: {
                 Label("Deutsch entdecken", systemImage: "text.book.closed.fill")
@@ -364,7 +413,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-deutsch")
             Button {
                 stoppen()
-                buch = false
                 stationen = .nmg
             } label: {
                 Label("Natur, Mensch, Gesellschaft entdecken", systemImage: "leaf.fill")
@@ -372,7 +420,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-nmg")
             Button {
                 stoppen()
-                buch = false
                 stationen = .sport
             } label: {
                 Label("Bewegung und Sport planen", systemImage: "figure.run")
@@ -380,7 +427,6 @@ struct LernreiseView: View {
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-sport")
             Button {
                 stoppen()
-                buch = false
                 stationen = .musik
             } label: {
                 Label("Musik hören und gestalten", systemImage: "music.note.list")
@@ -389,7 +435,6 @@ struct LernreiseView: View {
             ForEach([Stationsfach.gestalten, .technik]) { bereich in
                 Button {
                     stoppen()
-                    buch = false
                     stationen = bereich
                 } label: {
                     Label(bereich.fach.titel, systemImage: bereich == .gestalten ? "paintpalette" : "ruler")
@@ -400,7 +445,6 @@ struct LernreiseView: View {
                 if heft.kanton.fächer(stufe: heft.stufe).contains(sprache.fach) {
                     Button {
                         stoppen()
-                        buch = false
                         stationen = sprache
                     } label: {
                         Label(sprache.fach.titel + " entdecken", systemImage: sprache.fach.symbol)
@@ -411,11 +455,9 @@ struct LernreiseView: View {
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
-                    buch = false
                     lernstart = .aufgabe(lektion)
                 }, anwenden: { aufgabe in
                     stoppen()
-                    buch = false
                     kapitel = aufgabe
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
@@ -478,77 +520,80 @@ struct LernreiseView: View {
                 })
             }
             Divider()
-            Button {
-                if buch { buch = false } else { geschützt(.lesen) }
-            } label: {
-                Label(buch ? "Reisebuch schliessen" : "Reisebuch für Erwachsene",
-                      systemImage: buch ? "lock.open.fill" : "lock.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }
-            .accessibilityIdentifier("lernreise-reisebuch")
-            if buch && phase == .active {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
-                        .font(.callout)
-                    familienbericht
-                    if !heft.alleVormerkungen.isEmpty {
-                        Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
-                    }
-                    if !heft.sprache.einträge.isEmpty {
-                        DisclosureGroup("Wortkarten und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
-                            Text("Bis zu 20 Einträge. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
-                            ForEach(Array(heft.sprache.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
-                                if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
-                                Text(e.bericht)
-                            }
-                        }
-                    }
-                    if !heft.stationen.belege.isEmpty {
-                        DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
-                            Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Einschätzungen zur ersten Idee und zur zweiten Aufgabe stammen vom Kind. Auch das Öffnen des zweiten Vergleichs steht im Bericht. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet. Bei Musik erscheinen Rhythmuswahl und Rastervergleich. Hören und Aufführung bleiben offen. Beim Gestalten erscheinen gewählte Ideen, Änderungen, eigene Einschätzungen und Vergleiche.")
-                            ForEach(Array(heft.stationen.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
-                                if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
-                                Text(b.bericht)
-                            }
-                        }
-                    }
-                    if !heft.laborjournal.belege.isEmpty {
-                        DisclosureGroup("Medienlabor · \(heft.laborjournal.belege.count) bestätigte Antworten") {
-                            Text("Bis zu 20 Verständnisfragen. Die praktische Ausführung bleibt offen.")
-                            ForEach(Array(heft.laborjournal.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
-                                if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
-                                Text(b.bericht)
-                            }
-                        }
-                    }
-                    if !heft.zieljournal.belege.isEmpty { ZielberichtView(journal: heft.zieljournal) }
-                    if !heft.kapitelnotizen.isEmpty { kapitelbericht }
-                    if !heft.legeeinträge.isEmpty { legebericht }
-                    LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
-                        .id("\(heft.kanton.rawValue)-\(heft.stufe)")
-                    if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Auswahlantworten.") }
-                    else {
-                        Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")
-                            .foregroundStyle(.secondary)
-                        ForEach(Array(heft.verlauf.suffix(20).reversed().enumerated()), id: \.offset) { _, eintrag in
-                            zeile(eintrag, datum: true)
-                        }
-                    }
-                    Divider()
-                    Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
-                        .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
-                        Button("Bericht sichern") { geschützt(.exportieren) }
-                            .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
-                    }
-                    löschenKnopf
-                }
-                .padding(.vertical, 12)
-                .privacySensitive()
-                .accessibilityIdentifier("lernreise-elternbericht")
+            if case .lernen(let öffnen) = auftrag {
+                Button {
+                    stoppen()
+                    öffnen()
+                } label: {
+                    Label("Reisebuch für Erwachsene", systemImage: "lock.fill")
+                        .font(.headline).frame(minHeight: 44)
+                }.accessibilityIdentifier("lernreise-reisebuch")
             }
         }
+    }
+
+    private var bericht: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
+                .font(.callout)
+            FamilienzieleView(heft: heft)
+            familienbericht
+            if !heft.alleVormerkungen.isEmpty {
+                Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
+            }
+            if !heft.sprache.einträge.isEmpty {
+                DisclosureGroup("Wortkarten und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
+                    Text("Bis zu 20 Einträge. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
+                    ForEach(Array(heft.sprache.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
+                        if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
+                        Text(e.bericht)
+                    }
+                }
+            }
+            if !heft.stationen.belege.isEmpty {
+                DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
+                    Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Einschätzungen zur ersten Idee und zur zweiten Aufgabe stammen vom Kind. Auch das Öffnen des zweiten Vergleichs steht im Bericht. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet. Bei Musik erscheinen Rhythmuswahl und Rastervergleich. Hören und Aufführung bleiben offen. Beim Gestalten erscheinen gewählte Ideen, Änderungen, eigene Einschätzungen und Vergleiche.")
+                    ForEach(Array(heft.stationen.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                        if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
+                        Text(b.bericht)
+                    }
+                }
+            }
+            if !heft.laborjournal.belege.isEmpty {
+                DisclosureGroup("Medienlabor · \(heft.laborjournal.belege.count) bestätigte Antworten") {
+                    Text("Bis zu 20 Verständnisfragen. Die praktische Ausführung bleibt offen.")
+                    ForEach(Array(heft.laborjournal.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                        if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
+                        Text(b.bericht)
+                    }
+                }
+            }
+            if !heft.zieljournal.belege.isEmpty { ZielberichtView(journal: heft.zieljournal) }
+            if !heft.kapitelnotizen.isEmpty { kapitelbericht }
+            if !heft.legeeinträge.isEmpty { legebericht }
+            LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
+                .id("\(heft.kanton.rawValue)-\(heft.stufe)")
+            if heft.verlauf.isEmpty { Text("Hier erscheinen deine bestätigten Auswahlantworten.") }
+            else {
+                Text("Bis zu 20 Antworten aus allen Klassen und Kantonen mit Erklärungen und Hilfen.")
+                    .foregroundStyle(.secondary)
+                ForEach(Array(heft.verlauf.suffix(20).reversed().enumerated()), id: \.offset) { _, eintrag in
+                    zeile(eintrag, datum: true)
+                }
+            }
+            Divider()
+            Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                .font(.body)
+            if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
+                Button("Bericht sichern") { geschützt(.exportieren) }
+                    .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
+            }
+            löschenKnopf
+        }
+        .padding(.vertical, 12)
+        .privacySensitive()
+        .accessibilityIdentifier("lernreise-elternbericht")
     }
 
     private var kapitelbericht: some View {
@@ -937,11 +982,10 @@ struct LernreiseView: View {
 
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
     private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil) {
-        guard status == .bereit, !beschäftigt, let ort = schreibort else {
+        guard sitzung == nil, status == .bereit, !beschäftigt, let ort = schreibort else {
             if case .kapitelfrageV1 = aktion { kapitelFehler = true }
             return
         }
-        buch = false
         let alt = heft
         var neu = alt
         guard neu.anwenden(aktion) else {
@@ -977,7 +1021,10 @@ struct LernreiseView: View {
     }
 
     private func geschützt(_ aktion: Freigabe) {
-        guard !beschäftigt, sichtbar, phase == .active, abfrage == nil else { return }
+        guard !beschäftigt, sichtbar, phase == .active, abfrage == nil, !verdeckt else { return }
+        if let sitzung {
+            guard sitzung.gültig(für: profil) else { schliessen(); return }
+        } else if aktion != .löschen || status != .beschädigt { return }
         let kontext = LAContext()
         abfrage = kontext
         beschäftigt = true
@@ -987,7 +1034,6 @@ struct LernreiseView: View {
                 beschäftigt = false
             }
             let zweck = switch aktion {
-            case .lesen: "Reisebuch öffnen"
             case .exportieren: "Bericht der Lernreise sichern"
             case .löschen: "Lernreise löschen"
             }
@@ -997,7 +1043,11 @@ struct LernreiseView: View {
             for _ in 0..<20 where phase == .inactive && abfrage === kontext {
                 try? await Task.sleep(for: .milliseconds(50))
             }
-            guard sichtbar, abfrage === kontext, phase == .active else { return }
+            guard sichtbar, abfrage === kontext, phase == .active else {
+                if verdeckt { schliessen() }
+                return
+            }
+            if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
             guard erlaubt else {
                 melde("Der Gerätecode wurde nicht bestätigt. Die Lernreise bleibt unverändert.")
                 return
@@ -1005,25 +1055,27 @@ struct LernreiseView: View {
             do {
                 let ort = try speicher()
                 switch aktion {
-                case .lesen:
-                    let aktuell = try await Reiseablage.gemeinsam.laden(ort)
-                    guard sichtbar, abfrage === kontext, phase == .active else { return }
-                    guard aktuell == heft else { throw Reisespeicher.Fehler.geändert }
-                    buch = true
                 case .löschen:
+                    // Die vorherige Kinderansicht darf auch bei Sitzungsende
+                    // während des Wartens keinen veralteten Stand zeigen.
+                    if case .lesen(_, let vorbereiten, _) = auftrag, !vorbereiten() { schliessen(); return }
                     try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
+                    if sitzung != nil { schliessen(); return }
                     schreibort = try speicher()
                     heft = Lernreise()
-                    buch = false
                     vertiefung = false
                     status = .bereit
                 case .exportieren:
                     let text = try await Reiseablage.gemeinsam.bericht(ort, erwartet: heft)
-                    guard sichtbar, abfrage === kontext, phase == .active else { return }
+                    guard sichtbar, abfrage === kontext, phase == .active else { schliessen(); return }
+                    guard let sitzung, sitzung.gültig(für: profil) else { schliessen(); return }
                     export = Reisedokument(text: text)
                     exportieren = true
                 }
-            } catch { status = .fehler }
+            } catch {
+                status = .fehler
+                if verdeckt { melde("Aktion nicht bestätigt. Lade den Stand erneut.") }
+            }
         }
     }
 

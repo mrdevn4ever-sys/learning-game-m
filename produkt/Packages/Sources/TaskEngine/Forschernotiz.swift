@@ -208,11 +208,8 @@ public extension Reiseablage {
         } else if !alt.beschädigt {
             throw Hausablage.Fehler.inhalt
         }
-        if liste.isEmpty {
-            try FileManager.default.removeItem(at: ziel)
-        } else {
-            try ort.datei.sichern(ort.kodieren(liste))
-        }
+        let daten = try liste.isEmpty ? nil : ort.kodieren(liste)
+        try ort.datei.ersetzen(durch: daten, nach: alt.vorher)
         hausgenerationen[ziel] = UUID()
         let neu = try forscherheft(ort)
         guard !neu.beschädigt, neu.blätter == liste else { throw Hausablage.Fehler.konflikt }

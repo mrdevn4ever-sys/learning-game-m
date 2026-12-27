@@ -20,6 +20,7 @@ private struct Berggruss: View {
     let profileID: String
     @State private var runde = Praxisprobe()
     @State private var notiz: Praxisprobe.Eintrag?
+    @State private var schreibort: Praxisheft?
     @State private var speicherfehler = false
     @State private var loeschen = false
     @Environment(\.horizontalSizeClass) private var breite
@@ -183,9 +184,12 @@ private struct Berggruss: View {
 
     private func laden() {
         do {
-            notiz = try heft().lesen()
+            let ort = try heft()
+            notiz = try ort.lesen()
+            schreibort = ort
             speicherfehler = false
         } catch {
+            schreibort = nil
             speicherfehler = true
         }
     }
@@ -195,7 +199,8 @@ private struct Berggruss: View {
         fertig.abschliessen(antwort)
         guard let eintrag = fertig.eintrag else { return }
         do {
-            try heft().aendern(von: notiz, zu: eintrag)
+            guard let schreibort else { throw CocoaError(.fileWriteFileExists) }
+            try schreibort.aendern(von: notiz, zu: eintrag)
             notiz = eintrag
             runde = fertig
         } catch {
@@ -205,8 +210,9 @@ private struct Berggruss: View {
 
     private func entfernen() {
         do {
-            try heft().aendern(von: notiz, zu: nil)
-            notiz = nil
+            guard let schreibort else { throw CocoaError(.fileWriteFileExists) }
+            try schreibort.aendern(von: notiz, zu: nil)
+            laden()
             if runde.eintrag != nil { runde = Praxisprobe() }
         } catch {
             speicherfehler = true

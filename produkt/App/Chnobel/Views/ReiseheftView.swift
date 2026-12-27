@@ -102,11 +102,13 @@ struct ReiseheftView: View {
     @Environment(\.scenePhase) private var phase
     @State private var anfrage: LAContext?
     @State private var eltern = false
+    @State private var zugang = Buchfreigabe()
+    @State private var abgewiesen = false
     @State private var entwurf = Reisezeit()
     @State private var abschnitt: Reisezeit.Abschnitt?
     @State private var beginn: ContinuousClock.Instant?
     private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
-    private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !unterbrochen && !entfernen }
+    private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !zugang.pausiert && !unterbrochen && !entfernen }
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -138,6 +140,11 @@ struct ReiseheftView: View {
                     } else {
                         angebote
                     }
+                    Button(action: reisebuchÖffnen) {
+                        Label("Reisebuch für Erwachsene", systemImage: "book.closed.fill").frame(minHeight: 48)
+                    }
+                    .disabled(!loaded || anfrage != nil || unterbrochen || entfernen || zugang.pausiert)
+                    .accessibilityIdentifier("reise-bericht")
                     Button { entsperren(.einstellungen) } label: {
                         Label("Für Erwachsene", systemImage: "lock.fill").frame(minHeight: 48)
                     }
@@ -156,7 +163,7 @@ struct ReiseheftView: View {
             .navigationDestination(for: Station.self) { station in
                 Group {
                     switch station {
-                    case .lernreise: LernreiseView(profil: profile)
+                    case .lernreise: LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen))
                     case .rechnen: Phase0RootView(profile: profile)
                     case .lesen: LeseprobeView(profileID: profile.rawValue)
                     case .schreiben: SchreibblattView()
@@ -184,6 +191,8 @@ struct ReiseheftView: View {
         }
         .onChange(of: phase) { _, neu in
             if neu == .background {
+                zugang.abbrechen()
+                abgewiesen = false
                 anfrage?.invalidate()
                 anfrage = nil
                 bestätigen = false
@@ -199,6 +208,25 @@ struct ReiseheftView: View {
             }
         }
         .sheet(isPresented: $eltern, onDismiss: starten) { einstellungen }
+        .sheet(item: Binding<Buchfreigabe.Sitzung?>(get: { zugang.sitzung }, set: { if $0 == nil { zugang.abbrechen() } }),
+               onDismiss: starten) { sitzung in
+            NavigationStack {
+                LernreiseView(profil: profile, auftrag: .lesen(sitzung, vorEntfernung: {
+                    guard zugang.sitzung?.id == sitzung.id, profile == sitzung.profil else { return false }
+                    path = []
+                    return true
+                }, schliessen: {
+                    guard zugang.sitzung?.id == sitzung.id else { return }
+                    zugang.abbrechen()
+                }))
+            }
+            .privacySensitive()
+        }
+        .alert("Reisebuch bleibt geschlossen", isPresented: $abgewiesen) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Der Gerätecode wurde nicht bestätigt. Ohne eingerichteten Code bleibt der Bericht gesperrt.")
+        }
     }
 
     @ViewBuilder private var angebote: some View {
@@ -258,7 +286,7 @@ struct ReiseheftView: View {
                     ForEach(Reiseprofil.allCases, id: \.self) { item in
                         Button {
                             profiles = false
-                            guard item != profile, phase == .active, anfrage == nil, !eltern else { return }
+                            guard item != profile, phase == .active, anfrage == nil, !eltern, !zugang.pausiert else { return }
                             if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
                             else { wechseln(item) }
                         } label: {
@@ -381,7 +409,6 @@ struct ReiseheftView: View {
         guard loaded else { return }
         do {
             try bookmark.speichern(in: Profilverwaltung.basis())
-            warning = nil
         } catch {
             sperren("Dein Lesezeichen konnte nicht gespeichert werden.")
         }
@@ -400,6 +427,7 @@ struct ReiseheftView: View {
 
     private func sperren(_ grund: String) {
         loaded = false
+        zugang.abbrechen()
         anfrage?.invalidate()
         anfrage = nil
         eltern = false
@@ -411,7 +439,7 @@ struct ReiseheftView: View {
     }
 
     private func starten() {
-        guard loaded, phase == .active, !eltern, !unterbrochen, !entfernen,
+        guard loaded, phase == .active, !eltern, !zugang.pausiert, !unterbrochen, !entfernen,
               anfrage == nil, abschnitt == nil,
               bookmark.zeit.grenze != .unbegrenzt else { return }
         guard let neu = bookmark.zeit.reservieren(am: Date()) else {
@@ -437,18 +465,44 @@ struct ReiseheftView: View {
     }
 
     private func wechseln(_ ziel: Reiseprofil) {
-        guard loaded, !unterbrochen, !entfernen, phase == .active, path.isEmpty else { return }
+        guard loaded, !unterbrochen, !entfernen, !zugang.pausiert, phase == .active, path.isEmpty else { return }
         pausieren()
         guard loaded else { return }
+        warning = nil
         bookmark.profil = ziel
         persist()
         starten()
     }
 
+    /// Die Lesezeit wird auch bei ausgeschöpftem Kinderlimit nicht belastet.
+    private func reisebuchÖffnen() {
+        guard loaded, !entfernen, !eltern, phase == .active, anfrage == nil,
+              let auftrag = zugang.anfordern(bookmark, pfad: path) else { return }
+        pausieren()
+        guard loaded else { return }
+        warning = nil
+        let kontext = LAContext()
+        anfrage = kontext
+        Task { @MainActor in
+            defer {
+                kontext.invalidate()
+                if anfrage === kontext { anfrage = nil }
+                starten()
+            }
+            let ok = await Gerätecode.erlaubt("Reisebuch für " + profile.name + " öffnen", kontext: kontext)
+            for _ in 0..<20 where phase == .inactive && anfrage === kontext {
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+            guard anfrage === kontext, loaded else { return }
+            zugang.antwort(auftrag, bestätigt: ok, aktiv: phase == .active, stand: bookmark, pfad: path)
+            if !ok && phase == .active { abgewiesen = true }
+        }
+    }
+
     /// Jede Anfrage ist an genau einen Zweck und das sichtbare Bildprofil
     /// gebunden. Eine Hintergrundphase macht auch einen späten Erfolg ungültig.
     private func entsperren(_ zweck: Anliegen) {
-        guard loaded, !entfernen, anfrage == nil, phase == .active, path.isEmpty else { return }
+        guard loaded, !entfernen, !zugang.pausiert, anfrage == nil, phase == .active, path.isEmpty else { return }
         let gewählt = profile
         let grund: String
         switch zweck {
@@ -462,6 +516,7 @@ struct ReiseheftView: View {
             guard eltern || unterbrochen else { return }
             grund = "Alle lokalen Heftseiten von " + gewählt.name + " löschen"
         }
+        warning = nil
         let kontext = LAContext()
         anfrage = kontext
         Task { @MainActor in
@@ -538,7 +593,7 @@ struct ReiseheftView: View {
                     if let rest = entwurf.rest {
                         Text("Heute noch \(Int(ceil(rest / 60))) Minuten.")
                     }
-                    Text("Es zählt die aktive Zeit mit diesem Bildprofil. Im Hintergrund und in den Einstellungen pausiert die Uhr. Bei einem abrupten Ende können bis zu fünf Sekunden zusätzlich zählen.")
+                    Text("Es zählt die aktive Zeit mit diesem Bildprofil. Im Hintergrund, im Reisebuch und in den Einstellungen pausiert die Uhr. Bei einem abrupten Ende können bis zu fünf Sekunden zusätzlich zählen.")
                     Text("Der Tag wechselt um Mitternacht Schweizer Zeit. Eine vorgestellte Geräteuhr kann das Limit umgehen.")
                 }
                 Section("Lokale Daten · " + profile.name) {
@@ -572,6 +627,8 @@ struct ReiseheftView: View {
             }
         }
         .disabled(phase != .active || anfrage != nil || entfernen)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
         .interactiveDismissDisabled(anfrage != nil || entfernen)
         .privacySensitive()
         .task {

@@ -141,11 +141,10 @@ public struct Hausablage: Sendable {
     }
     fileprivate var ziel: URL { Self.datei(in: basis, profil: profil, fach: fach) }
 
-    private var datei: Profilblattdatei {
+    fileprivate var datei: Profilblattdatei {
         Profilblattdatei(basis: basis, profil: profil, ziel: ziel, grenze: 3_000_000)
     }
     fileprivate func lesen() throws -> Data? { try datei.lesen() }
-    fileprivate func sichern(_ daten: Data) throws { try datei.sichern(daten) }
 
     fileprivate func kodieren(_ blatt: Hausblatt) throws -> Data {
         guard blatt.hinweis == nil, passt(blatt) else { throw Fehler.inhalt }
@@ -206,14 +205,12 @@ public extension Reiseablage {
         let neu: Data?
         if let durch {
             guard !alt.beschädigt else { throw Hausablage.Fehler.beschädigt }
-            let daten = try ort.kodieren(durch)
-            try ort.sichern(daten)
-            neu = daten
+            neu = try ort.kodieren(durch)
         } else {
             guard alt.vergleich != nil else { throw Hausablage.Fehler.inhalt }
-            try FileManager.default.removeItem(at: ort.ziel)
             neu = nil
         }
+        try ort.datei.ersetzen(durch: neu, nach: alt.vergleich)
         hausgenerationen[ort.ziel] = UUID()
         guard try ort.lesen() == neu else { throw Hausablage.Fehler.konflikt }
         return try hausblatt(ort)
@@ -251,7 +248,17 @@ struct Profilblattdatei: Sendable {
         return try Data(contentsOf: ziel)
     }
 
-    func sichern(_ daten: Data) throws {
+    /// Die Vormerkung läuft auf dem Hauptakteur, die Kodierung dagegen in
+    /// der Reiseablage. Profil und Datei direkt vor dem Schreiben neu prüfen.
+    func ersetzen(durch daten: Data?, nach vorher: Data?) throws {
+        try Heftsitzung.schreiben {
+            guard try lesen() == vorher else { throw Fehler.konflikt }
+            if let daten { try sichern(daten) }
+            else { try FileManager.default.removeItem(at: ziel) }
+        }
+    }
+
+    private func sichern(_ daten: Data) throws {
         var ordner = ziel.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
         guard try existiert(ordner, .typeDirectory) else { throw Fehler.datei }

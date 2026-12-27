@@ -116,7 +116,6 @@ private struct Laborblatt: View {
     @State private var wahl: Int?
     @State private var vergleich = false
     @State private var rücksprung = 0
-    @Environment(\.handschriftAktiv) private var handschrift
     @AccessibilityFocusState private var fokus: Ort?
 
     private var tontext: String {
@@ -149,7 +148,7 @@ private struct Laborblatt: View {
                     }
                     Text("Nutze das Blatt, Papier oder erkläre deinen Weg laut. Was du zeichnest, bleibt nur hier.")
                         .font(.callout)
-                    if handschrift { Lernentwurf(notiz: $notiz) }
+                    Lernentwurf(notiz: $notiz)
                     hilfen
                     Text(a.frage).font(.title3.bold()).accessibilityIdentifier("labor-frage")
                     if let beleg {

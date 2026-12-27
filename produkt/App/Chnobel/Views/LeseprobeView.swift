@@ -24,6 +24,7 @@ private struct Leserunde: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Fokus?
     @State private var heft = Leseprobe()
+    @State private var schreibort: Lesespeicher?
     @State private var vortrag = Vorleseauftrag()
     @State private var stimmenID: String?
     @State private var wiedergabeFehlt = false
@@ -319,9 +320,9 @@ private struct Leserunde: View {
                             isPresented: $neustart, titleVisibility: .visible) {
             Button("Löschen", role: .destructive) {
                 do {
-                    try speicher().löschen(zustand == .beschädigt ? nil : heft)
-                    heft = Leseprobe()
-                    zustand = .bereit
+                    guard let schreibort else { throw Lesespeicher.Fehler.geändert }
+                    try schreibort.löschen(zustand == .beschädigt ? nil : heft)
+                    laden()
                     fokus = .titel
                 } catch {
                     zustand = .fehler
@@ -340,11 +341,14 @@ private struct Leserunde: View {
 
     private func laden() {
         do {
-            heft = try speicher().laden()
+            let ort = try speicher()
+            schreibort = ort
+            heft = try ort.laden()
             zustand = .bereit
         } catch Lesespeicher.Fehler.beschädigt {
             zustand = .beschädigt
         } catch {
+            schreibort = nil
             zustand = .fehler
         }
     }
@@ -352,11 +356,11 @@ private struct Leserunde: View {
     /// Vorlesen und Rückmeldung erst nach dem lokalen Speichern auslösen.
     @discardableResult
     private func ändern(_ aktion: (inout Leseprobe) -> Void) -> Bool {
-        guard zustand == .bereit else { return false }
+        guard zustand == .bereit, let schreibort else { return false }
         var neu = heft
         aktion(&neu)
         do {
-            try speicher().speichern(neu, nach: heft)
+            try schreibort.speichern(neu, nach: heft)
             heft = neu
             return true
         } catch {

@@ -31,6 +31,10 @@ Die [Einstellungen](../../produkt/App/Chnobel/Views/ReiseheftView.swift), das [R
 
 Die [gemeinsame Ablage](../../produkt/Packages/Sources/TaskEngine/Reisespeicher.swift) serialisiert die Zugriffe auf das Journal und vergleicht die erwarteten alten Dateibytes. Beim Laden übernimmt die Ansicht eine Schreibsitzung. Beim Löschen der Lernreise oder des ganzen Profils verlieren ältere Schreibsitzungen dieses Journals ihre Gültigkeit. So kann ein verspäteter erster Schritt die gelöschte Datei auch bei zuvor leerem Journal nicht erneut anlegen. Die Sitzungskennung bleibt im Arbeitsspeicher. Bei einem Neustart bestehen keine alten Schreibaufträge des Prozesses mehr.
 
+Bei der Vormerkung einer Löschung und beim erfolgreichen Abschluss verlieren auch die früheren Schreibsitzungen der Leseprobe und des Berggrusses ihre Gültigkeit. Eine Vormerkung sperrt Schreibvorgänge für die betroffene Figur bis zur bestätigten Entfernung. Das gilt auch für neu angelegte Sitzungen während einer Unterbrechung. Der Speicher des Rechenhefts prüft die Kennung vor dem Laden und Speichern.
+
+Bei der Übernahme eines alten Pfadankers speichert die App die vorgesehene UUID zuerst in `checkpoint-id.pending`. Eine unterbrochene Übernahme verwendet diese Kennung erneut. Erst wenn der neue Anker und das geladene Archiv übereinstimmen, zieht die Datei nach `checkpoint-id` um. Der Löschauftrag merkt sich die geprüfte Kennung auch für den Fall, dass die Datei nach einem Abbruch fehlt. Zwei gleichzeitige Marken oder eine abweichende Kennung blockieren die Fortsetzung. Frühere verwaiste Schlüsselbundeinträge ohne erhaltene Zuordnung bleiben eine Prüfgrenze.
+
 ## Alle lokalen Daten einer Figur löschen
 
 1. Im Reiseheft das betreffende Bildprofil auswählen und «Für Erwachsene» öffnen. Die Aktion «Alle Profildaten löschen» verlangt eine ausdrückliche Bestätigung und eine weitere Freigabe mit dem Gerätecode.

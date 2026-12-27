@@ -13,17 +13,40 @@ final class ReiseheftUITests: XCTestCase {
 
     @MainActor private func tap(_ id: String, in app: XCUIApplication) {
         let button = app.buttons[id]
-        XCTAssertTrue(button.waitForExistence(timeout: 10), id)
+        XCTAssertTrue(button.exists || button.waitForExistence(timeout: 10), id)
+        var erreichbar = button.isHittable
         for _ in 0..<4 {
-            if button.isHittable { break }
+            if erreichbar { break }
             app.swipeUp()
+            erreichbar = button.isHittable
         }
         for _ in 0..<4 {
-            if button.isHittable { break }
+            if erreichbar { break }
             app.swipeDown()
+            erreichbar = button.isHittable
         }
-        XCTAssertTrue(button.isHittable, id)
+        XCTAssertTrue(erreichbar, id)
         button.tap()
+    }
+
+    @MainActor func testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-zeitpause"]
+        app.launch()
+        for runde in 0..<2 {
+            if runde == 1 { app.terminate(); app.launch() }
+            let bericht = app.buttons["reise-bericht"]
+            XCTAssertTrue(bericht.waitForExistence(timeout: 15))
+            XCTAssertTrue(bericht.isEnabled)
+            XCTAssertTrue(app.buttons["reise-erwachsene"].isEnabled)
+            XCTAssertFalse(app.buttons["station-lernreise"].exists)
+            XCTAssertFalse(app.buttons["weiterlernen"].exists)
+            XCTAssertFalse(app.buttons["lernreise-export"].exists)
+            XCTAssertFalse(app.descendants(matching: .any)["familie-idee"].exists)
+            if !bericht.isHittable { app.swipeUp() }
+            XCTAssertTrue(bericht.isHittable)
+        }
     }
 
     @MainActor func testLuzernRouteBelongsToProfileAfterRestart() {
