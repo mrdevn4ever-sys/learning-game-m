@@ -1,0 +1,77 @@
+import Foundation
+
+/// Eine gemeinsame Suche für das unveränderte Stufenregister und die
+/// zusätzlichen Teilaufgaben. Kein Zugriff auf Hefte oder Lernstände.
+public struct Werkstattregister: Sendable {
+    public struct Angebot: Identifiable, Sendable {
+        public let id, code, titel, ziel, grenze: String
+        public let klasse: Int
+        public let fach: Reisefach
+        public let nachrichten: Int
+
+        public let vorgriff: Bool
+    }
+
+    public let kanton: Reisekanton
+    public let plan: Primarstufen
+    public let angebote: [Angebot]
+    private let gruppen: [String: [Angebot]]
+
+    public init?(_ kanton: Reisekanton) {
+        guard let plan = Primarstufen.für(kanton) else { return nil }
+        self.plan = plan
+        self.kanton = kanton
+        var auswahl = [Angebot]()
+        for fall in Forscherfall.alle where kanton.fächer(stufe: fall.klasse).contains(fall.fach) {
+            auswahl.append(.init(id: fall.id, code: fall.code, titel: fall.titel, ziel: fall.ziel,
+                                 grenze: fall.grenze, klasse: fall.klasse, fach: fall.fach,
+                                 nachrichten: 0, vorgriff: fall.vorgriff))
+        }
+        for serie in Sprachmittlung.alle {
+            guard let fach = Reisefach(rawValue: serie.fach),
+                  let code = serie.code(kanton),
+                  kanton.fächer(stufe: serie.stufe).contains(fach) else { continue }
+            auswahl.append(.init(
+                id: serie.id, code: code, titel: serie.titel, ziel: serie.ziel,
+                grenze: "Chnobel vergleicht bekannte deutsche Formulierungen. Mit der Lesefassung lässt sich Hörverstehen allein nicht beurteilen. Ein Tonstart belegt kein Zuhören. Die Aussprache bleibt offen.",
+                klasse: serie.stufe, fach: fach, nachrichten: serie.meldungen.count, vorgriff: false
+            ))
+        }
+        angebote = auswahl
+        gruppen = Dictionary(grouping: auswahl, by: \.code)
+    }
+
+    public func werkstätten(_ code: String) -> [Angebot] { gruppen[code] ?? [] }
+
+    public func ohneBezug(_ code: String) -> Bool {
+        plan.ohneZuordnung(code) && werkstätten(code).isEmpty
+    }
+
+    /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
+    /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
+    public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "") -> [Primarstufen.Aufbau] {
+        let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        if nurLücken {
+            return aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text).filter { zeile in
+                let codes = plan.stufen(zeile, zyklus: zyklus).map(zeile.verweis)
+                if let genau = codes.first(where: { $0.uppercased() == text.uppercased() }) {
+                    return ohneBezug(genau)
+                }
+                return codes.contains(where: ohneBezug)
+            }
+        }
+        let basis = plan.aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text)
+        let codesuche = text.contains(".") && text.first?.isLetter == true && !text.contains(where: \.isWhitespace)
+        guard !text.isEmpty, !codesuche else { return basis }
+        let passend = Set(angebote.filter {
+            $0.fach == fach && ($0.titel.localizedStandardContains(text) || $0.ziel.localizedStandardContains(text))
+        }.map(\.code))
+        guard !passend.isEmpty else { return basis }
+        let schonGefunden = Set(basis.map(\.id))
+        return plan.aufbauten(fach: fach, zyklus: zyklus, nurLücken: false).filter { zeile in
+            schonGefunden.contains(zeile.id) || plan.stufen(zeile, zyklus: zyklus).contains {
+                passend.contains(zeile.verweis($0))
+            }
+        }
+    }
+}

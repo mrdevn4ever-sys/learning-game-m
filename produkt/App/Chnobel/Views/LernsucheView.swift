@@ -92,6 +92,8 @@ struct LernsucheView: View {
                 beispiel("48 ÷ 6", "divide")
                 beispiel("Ist 7 eine gerade Zahl?", "number")
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
+                beispiel("Vermuten und nachforschen", "lightbulb")
+                if stufe >= 3 { beispiel("Hören und weitergeben", "ear") }
             }
         case .zuLang:
             Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
@@ -146,6 +148,8 @@ struct LernsucheView: View {
             }
         case .gefunden(let treffer):
             Fundstelle(fund: treffer)
+        case .werkstatt(let ids):
+            werkstätten(ids)
         case .geschichte(let g):
             Section {
                 if g.thema == .rollen {
@@ -164,6 +168,33 @@ struct LernsucheView: View {
             }
         case .rechnung(let weg):
             RechnungProbieren(start: weg)
+        }
+    }
+
+    private func werkstätten(_ ids: [String]) -> some View {
+        Section {
+            ForEach(ids, id: \.self) { id in
+                if let fall = Forscherfall.alle.first(where: { $0.id == id }) {
+                    NavigationLink { ForscherView(fall) } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(fall.titel, systemImage: "lightbulb").font(.headline)
+                            Text(fall.fach.titel + (fall.vorgriff ? " · Zum Schnuppern" : ""))
+                        }.frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernsuche-" + id)
+                } else if let serie = Sprachmittlung.alle.first(where: { $0.id == id }),
+                          let runde = Nachrichtenrunde(serie) {
+                    NavigationLink { SprachmittlungView(runde) } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(serie.titel, systemImage: "ear").font(.headline)
+                            Text(serie.fach == "englisch" ? "Englisch" : "Französisch")
+                        }.frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernsuche-" + id)
+                }
+            }
+        } header: {
+            Text("Zum Ausprobieren · \(stufe). Klasse")
+        } footer: {
+            Text("Erfundene Beispiele von Chnobel. In deinem Fach findest du sie auch unter Lernmaterial.")
         }
     }
 

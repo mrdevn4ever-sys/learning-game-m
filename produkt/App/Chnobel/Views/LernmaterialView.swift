@@ -115,10 +115,28 @@ private struct Themenliste: View {
                 } label: {
                     Label("Wo fange ich an?", systemImage: "map").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-pfad-" + fach.rawValue)
+                if let serie = Sprachmittlung.angebot(fach, klasse: stufe, kanton: kanton),
+                   let start = Nachrichtenrunde(serie) {
+                    NavigationLink { SprachmittlungView(start) } label: {
+                        Label("Hören und weitergeben · " + serie.titel, systemImage: "ear")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernen-post-" + serie.id)
+                }
                 if fach == .mathematik {
                     NavigationLink { MatheatelierView(klasse: stufe) } label: {
                         Label("Matheatelier", systemImage: "number.square").frame(minHeight: 44)
                     }.accessibilityIdentifier("lernen-atelier")
+                }
+            }
+            let fälle = Forscherfall.auswahl(fach, klasse: stufe, kanton: kanton)
+            if !fälle.isEmpty {
+                Section("Vermuten und nachforschen") {
+                    ForEach(fälle) { fall in
+                        NavigationLink { ForscherView(fall) } label: {
+                            Label(fall.titel, systemImage: "lightbulb")
+                                .frame(minHeight: 44)
+                        }.accessibilityIdentifier("forschen-" + fall.id)
+                    }
                 }
             }
             if fach == .bne {

@@ -1,0 +1,82 @@
+{
+  "englisch-3-post-v1-0": [
+    "Eine rote Tasche und ein blaues Buch.",
+    "Bring bitte das blaue Buch und die rote Tasche mit.",
+    "Eine rote Tasche und ein grünes Buch."
+  ],
+  "englisch-3-post-v1-1": [
+    "Ich brauche einen grünen Stift und ein rotes Buch.",
+    "Ein rotes Buch und ein grüner Bleistift.",
+    "Ich brauche einen blauen Stift und ein rotes Buch."
+  ],
+  "franzoesisch-3-post-v1-0": [
+    "In der Schachtel sind ein blauer Ball und ein rotes Buch.",
+    "Ein rotes Buch und ein blauer Ball.",
+    "In der Schachtel sind ein blauer Ball und ein gelbes Buch."
+  ],
+  "franzoesisch-3-post-v1-1": [
+    "Ein grüner Stift und ein roter Ball.",
+    "Auf dem Tisch liegen ein roter Ball und ein grüner Bleistift.",
+    "Ein grüner Stift und ein blauer Ball."
+  ],
+  "englisch-4-post-v1-0": [
+    "Bitte 13 Brötchen und 2 Äpfel.",
+    "Zwei Äpfel und dreizehn Brötli.",
+    "Bitte 30 Brötchen und 2 Äpfel."
+  ],
+  "englisch-4-post-v1-1": [
+    "4 Birnen und 15 Taschen.",
+    "Pack bitte fünfzehn Beutel und vier Birnen ein.",
+    "4 Birnen und 50 Taschen."
+  ],
+  "franzoesisch-4-post-v1-0": [
+    "Es sind noch zwei Äpfel und vier Birnen da.",
+    "4 Birnen und 2 Äpfel übrig.",
+    "Es sind noch drei Äpfel und vier Birnen da."
+  ],
+  "franzoesisch-4-post-v1-1": [
+    "Fürs Picknick bleiben sechs Orangen und drei Äpfel.",
+    "Wir haben noch 3 Äpfel und 6 Orangen.",
+    "Fürs Picknick bleiben sechs Orangen und zwei Äpfel."
+  ],
+  "englisch-5-post-v1-0": [
+    "Die Brücke ist gesperrt. Geh an der Bibliothek vorbei zum Park.",
+    "Lauf an der Bibliothek vorbei, dann kommst du zum Park.",
+    "Die Brücke ist gesperrt. Geh an der Schule vorbei zum Park."
+  ],
+  "englisch-5-post-v1-1": [
+    "Geh am Bahnhof vorbei zum Museum.",
+    "Erst am Bahnhof vorbei, dann weiter zum Museum. Die Strasse am See ist gesperrt.",
+    "Geh am Bahnhof vorbei zum Kino."
+  ],
+  "franzoesisch-5-post-v1-0": [
+    "Wir sechs Kinder treffen uns am Mittwoch um 16 Uhr.",
+    "Am Mittwoch um vier Uhr nachmittags treffen wir uns. Wir sind 6 Kinder.",
+    "Wir sechs Kinder treffen uns am Donnerstag um 16 Uhr."
+  ],
+  "franzoesisch-5-post-v1-1": [
+    "Sieben Kinder treffen sich am Freitag um 17 Uhr.",
+    "Wir sind 7 Kinder und treffen uns am Freitag um fünf Uhr nachmittags.",
+    "Acht Kinder treffen sich am Freitag um 17 Uhr."
+  ],
+  "englisch-6-post-v1-0": [
+    "8.40 Uhr, Gleis 3.",
+    "Der Zug fährt um 08:40 Uhr auf Gleis drei ab.",
+    "8.14 Uhr, Gleis 3."
+  ],
+  "englisch-6-post-v1-1": [
+    "Gleis 5, Abfahrt um 9.50 Uhr.",
+    "Gleis fünf, neu um 09:50 Uhr.",
+    "Gleis 5, Abfahrt um 9.15 Uhr."
+  ],
+  "franzoesisch-6-post-v1-0": [
+    "Dienstag, 16 Uhr, vor der Bibliothek.",
+    "Wir treffen uns am Dienstag um vier Uhr nachmittags vor der Bibliothek.",
+    "Dienstag, 16 Uhr, in der Bibliothek."
+  ],
+  "franzoesisch-6-post-v1-1": [
+    "Wir treffen uns neu vor dem Bahnhof, am Donnerstag um 17 Uhr.",
+    "Am Donnerstag um fünf Uhr nachmittags sehen wir uns vor dem Bahnhof.",
+    "Wir treffen uns neu vor dem Bahnhof, am Donnerstag um 16 Uhr."
+  ]
+}

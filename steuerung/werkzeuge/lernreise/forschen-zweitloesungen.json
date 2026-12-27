@@ -1,0 +1,507 @@
+{
+ "deutsch-1-tor-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   0
+  ],
+  "eingabe": "950c0e72c2a30dbd1bbe81ea4a835a20c47693e75cb1c83b73dfea2a82dd3989",
+  "redaktion": "f8f0f6940a4ecf08d498bfde9c5e02d88bd4522ae189ffeb8bb41bef398151da",
+  "neueWahl": [
+   1,
+   2,
+   0
+  ]
+ },
+ "deutsch-1-buchteam-forschen-v1": {
+  "wahl": [
+   0,
+   0,
+   1
+  ],
+  "eingabe": "05b082f71522192d89e5b0ab6dbdd4dd0c7624b5ee5fbcd20fd5b50701207d0f",
+  "redaktion": "f1e7d2af9c77b50efb77f878c604f5898485b5d79380a7c4c2efe2824e15eb56",
+  "neueWahl": [
+   0,
+   0,
+   1
+  ]
+ },
+ "deutsch-2-sternenfaden-forschen-v1": {
+  "wahl": [
+   2,
+   1,
+   1
+  ],
+  "eingabe": "828d2fbe391f6d4593be45c1d4be10a5f347e3aa2ba8f0a7f0c400fd3a9f70dd",
+  "redaktion": "828d2fbe391f6d4593be45c1d4be10a5f347e3aa2ba8f0a7f0c400fd3a9f70dd",
+  "neueWahl": [
+   2,
+   1,
+   1
+  ]
+ },
+ "deutsch-2-igelprobe-forschen-v1": {
+  "wahl": [
+   0,
+   2,
+   2
+  ],
+  "eingabe": "091c6e3e06f78ce24bd133aaa74405ac913b25614ca763b2efee2391b244bea6",
+  "redaktion": "036d0bd59e707a67a2462def1b07e42c17bd103d242825c67b91fffcf420985f",
+  "neueWahl": [
+   0,
+   2,
+   2
+  ]
+ },
+ "deutsch-3-blickwinkel-forschen-v1": {
+  "wahl": [
+   1,
+   0,
+   2
+  ],
+  "eingabe": "56df0dee563f7b700401f88b817c055f6446b9a8ed4ce547192f758e3540cbc0",
+  "redaktion": "d66870a81d738f290eb28a1d3f4bda5478653da286a28e186217aa95a95ac00e",
+  "neueWahl": [
+   1,
+   0,
+   2
+  ]
+ },
+ "deutsch-3-probe-forschen-v1": {
+  "wahl": [
+   1,
+   1,
+   0
+  ],
+  "eingabe": "6d5ecd728085444dc52f6e2f7e2e0a215dd598e84c7c5890bc43990a1d3067bb",
+  "redaktion": "71d4e84a4ad9480f4fc25afee392e2db833cd654196540eca2120553f640524c",
+  "neueWahl": [
+   1,
+   1,
+   0
+  ]
+ },
+ "deutsch-4-stimmung-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "40d891a2525b2bdf534eba78e2d4b62cc8b1ec8fc8cbe2cb0310ff143b00aa74",
+  "redaktion": "40d891a2525b2bdf534eba78e2d4b62cc8b1ec8fc8cbe2cb0310ff143b00aa74",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ },
+ "deutsch-4-zettel-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   0
+  ],
+  "eingabe": "81a2818d68c71e4c54b39365534b15aa4c7b52d940edbc66b9d0fd55b958addc",
+  "redaktion": "f4e2ba777a2fb8cfde7d844a3af7b2a83158b9480044b0fdcd0121c974ae12bb",
+  "neueWahl": [
+   1,
+   2,
+   0
+  ]
+ },
+ "deutsch-5-spieluhr-forschen-v1": {
+  "wahl": [
+   2,
+   1,
+   2
+  ],
+  "eingabe": "b25c874211c54d6b5121dd33a57b026821c85f9bcf271f18a3957b7976291ce6",
+  "redaktion": "4a9c1377212cd0dfe3253bc498785374d0532b5a115e72fed819d51c840ff681",
+  "neueWahl": [
+   2,
+   1,
+   2
+  ]
+ },
+ "deutsch-5-eis-forschen-v1": {
+  "wahl": [
+   0,
+   2,
+   0
+  ],
+  "eingabe": "10c39615bbaaf7bf3266c4683f932f57495dc64168e21d7508f8163da8e4221b",
+  "redaktion": "10c39615bbaaf7bf3266c4683f932f57495dc64168e21d7508f8163da8e4221b",
+  "neueWahl": [
+   0,
+   2,
+   0
+  ]
+ },
+ "deutsch-6-fenster-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   2
+  ],
+  "eingabe": "583f307ea7cec3093c9463fa0ba7ffba92b07116b40cde4461d9a4f24d9a3f8e",
+  "redaktion": "02c5f930338e6c6a85ec075cebab55fda0ab574bbf44b846a51f8be3c6d18117",
+  "neueWahl": [
+   0,
+   1,
+   2
+  ]
+ },
+ "deutsch-6-satzkette-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "d3b3b772aa05d4008be2522de18d2d702d29cd3e13a1af9cbb946bbf8ef69583",
+  "redaktion": "231d7b78ae1037bc1c115cfe4b28af2419774f4002444a13e0f6d62350d3e37a",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ },
+ "nmg-1-fruchtteller-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   0
+  ],
+  "eingabe": "e297ff5bbea0165c4476d5e85ebd6ec020bddbbd6b67ad587d9d4ca058e1ac5f",
+  "redaktion": "a3a985a4ffe3a4f449482fe305255519435a6a2ec6be4b9985089002deec5caa",
+  "neueWahl": [
+   1,
+   2,
+   0
+  ]
+ },
+ "nmg-1-badfahrt-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "6c7670f534b48f2b3faea12eb3beb293e246a81746f6a65e5b9cc9bb388b993b",
+  "redaktion": "cb275be36195caeb9700904f528168fe6f9c9fcc38255a2e1a35aa335f768bcb",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ },
+ "nmg-2-morgenkreis-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   2
+  ],
+  "eingabe": "f58a78add23c161749b3ed8103662fbebbf354a7ef16990735f26c736609f553",
+  "redaktion": "ce340e4a001550d58fdb5d4fa1b2ac05bcd8899a6ca730f624d10db5d87f2647",
+  "neueWahl": [
+   0,
+   1,
+   2
+  ]
+ },
+ "nmg-2-hoerspiel-forschen-v1": {
+  "wahl": [
+   0,
+   2,
+   1
+  ],
+  "eingabe": "ccef4e5600c65cb05e2e9da95b62591da1ccfddde07f7cb273e7bff84602a48c",
+  "redaktion": "12c80397d0ebdd0e1377c3e0efba55d0362c11948f3b5beae1405a4e06d58377",
+  "neueWahl": [
+   0,
+   2,
+   1
+  ]
+ },
+ "nmg-3-marktspiel-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   2
+  ],
+  "eingabe": "df8239cd2efb55754caed7c57b6fcdda7c2709935d45033f802a5b31bb9a99f4",
+  "redaktion": "e46896148eeed93aabd8aa518a0ec63d025d4d6b4e62aef9e6857ea44a1466f6",
+  "neueWahl": [
+   2,
+   0,
+   2
+  ]
+ },
+ "nmg-3-hecke-forschen-v1": {
+  "wahl": [
+   1,
+   1,
+   0
+  ],
+  "eingabe": "55d368360716ca3b32b755965d52724b1d86325ea2927d6b7a92b9e469cf4050",
+  "redaktion": "bf727e5aaf9f73e89c46d1b0ba3889f620a02bbf6655d5be9a046ede59415351",
+  "neueWahl": [
+   1,
+   1,
+   0
+  ]
+ },
+ "nmg-4-magnetprobe-forschen-v1": {
+  "wahl": [
+   2,
+   1,
+   1
+  ],
+  "eingabe": "c97c771a511ab7ccf3b94fae6c79f08c2e2d0d8fa97882750c7b810cae9e8f26",
+  "redaktion": "3c6a84f10409ec39ce2422838b45cd0ae09b0f38c2056b66090a9c4f895d8ab3",
+  "neueWahl": [
+   2,
+   1,
+   1
+  ]
+ },
+ "nmg-4-zeitband-forschen-v1": {
+  "wahl": [
+   0,
+   2,
+   2
+  ],
+  "eingabe": "b9f89b6e02eaed73bea84e4e293852702fd6272679e5254848505520bf2d3703",
+  "redaktion": "b9f89b6e02eaed73bea84e4e293852702fd6272679e5254848505520bf2d3703",
+  "neueWahl": [
+   0,
+   2,
+   2
+  ]
+ },
+ "nmg-5-energiekette-forschen-v1": {
+  "wahl": [
+   1,
+   0,
+   2
+  ],
+  "eingabe": "e01dd0d33d56d1a278d50c0a904aee83c66a47bbf72958efbe3dbdfa15667c89",
+  "redaktion": "48904b933658bebe301c60680ad5f3140444df4e5ffb49c51f1ffc49218fdae9",
+  "neueWahl": [
+   1,
+   0,
+   2
+  ]
+ },
+ "nmg-5-uferplan-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   0
+  ],
+  "eingabe": "d517f219262d157c5a9e615fbd874acdb2fae59433a86aa45c000a97f9beab9a",
+  "redaktion": "44f986af1710edf117b3fca16af554b3bc5e5dde421c93c2f64833fbbe58e78f",
+  "neueWahl": [
+   0,
+   1,
+   0
+  ]
+ },
+ "nmg-6-gemeindeteams-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "1591ac30167ab293d882c738c6eaab67d4183c989c5e7f5b38cb53327f570afb",
+  "redaktion": "581b187329ca5caa3db981d4e0729973d6df150f2346752343f2a981eb536b95",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ },
+ "nmg-6-lesezeit-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   0
+  ],
+  "eingabe": "4ce048f9ca73b8935c906b8d6b74d4bf3c4b9a44aea67a34322f0b13a29b18bd",
+  "redaktion": "ba4d2409ae55d1405ac4df0a36e5e75208e6e26692d73bccf456556f1fb2d2b8",
+  "neueWahl": [
+   1,
+   2,
+   0
+  ]
+ },
+ "informatik-1-fuchsfest-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   0
+  ],
+  "eingabe": "548835ebbd936bcd1199449ca2cd215673a1f424316d3d1313d04ae73df22398",
+  "redaktion": "8a7158cfac78deacd21af6f66e5dafe8a30edebf3d91ef7551dc98c30820f073",
+  "neueWahl": [
+   1,
+   2,
+   0
+  ]
+ },
+ "informatik-1-hasen-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "be8162904da693ca08e8b177e155e264a01686ac218cb712de3baa51241588cc",
+  "redaktion": "075a293ea1c62d951ef7de90feb3aa82622235b1a0ad238834171d03d2fd2af6",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ },
+ "informatik-2-bildzeile-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   2
+  ],
+  "eingabe": "dc0d23525e537fe6637daa889a241d3291d0b0aeaf69971b72db04335d6f78fe",
+  "redaktion": "e22df4c6ee79d280c3bce99ea34205edb4bda5c6628522ad489d7fdc88f75f5a",
+  "neueWahl": [
+   0,
+   1,
+   2
+  ],
+  "korrektur": "64f561c55c40347d3aeeb0aeafe20cf1e1c8c0f482de7d0e820c6d220f733981"
+ },
+ "informatik-2-bildermappe-forschen-v1": {
+  "wahl": [
+   0,
+   0,
+   2
+  ],
+  "eingabe": "51762f604f95c5805f88a51153d77ba13d49d845e4980e19c7dfa689613ab1f4",
+  "redaktion": "56139b51595fca600c4b58db82a090756c2b85896bb6e2942ee1b54196e94354",
+  "neueWahl": [
+   0,
+   0,
+   2
+  ]
+ },
+ "informatik-3-radioblitz-forschen-v1": {
+  "wahl": [
+   2,
+   1,
+   0
+  ],
+  "eingabe": "4ae971507394e32956e3257575c6219e83dfee6cff21bd7862626c9bfaadcdfc",
+  "redaktion": "349a4bd67f372ff6fa0678d69baf9f0db2362af146bb443f4d9bec8f65cf5c0b",
+  "neueWahl": [
+   2,
+   1,
+   0
+  ]
+ },
+ "informatik-3-saatband-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   1
+  ],
+  "eingabe": "dba8dd18ce8e08e5447db684c2041f8a97ac0c6d62fb121e6e11f3b42d042668",
+  "redaktion": "dba8dd18ce8e08e5447db684c2041f8a97ac0c6d62fb121e6e11f3b42d042668",
+  "neueWahl": [
+   1,
+   2,
+   1
+  ]
+ },
+ "informatik-4-badifest-forschen-v1": {
+  "wahl": [
+   1,
+   2,
+   2
+  ],
+  "eingabe": "95601dcc1949e99f6fa6a9853e19fb5488b79eded5957c46a891f750fa62730d",
+  "redaktion": "c271c44ef71c355f5f840ba9a310eb78601c7d757defde35891a3ef6256c7f86",
+  "neueWahl": [
+   1,
+   2,
+   2
+  ]
+ },
+ "informatik-4-lichtspur-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   0
+  ],
+  "eingabe": "ad9bfcac8fe0f4730e7f9382fb13e36ea947e7b6d6c8428940c878ec1d9def5d",
+  "redaktion": "01e121a9c8ff17da306a14f50eebb3d6df01615013e50a8683c5a86e9d2d5a70",
+  "neueWahl": [
+   0,
+   1,
+   0
+  ]
+ },
+ "informatik-5-teichseite-forschen-v1": {
+  "wahl": [
+   2,
+   2,
+   1
+  ],
+  "eingabe": "5cf9cc446ea3077d7bc4d538e69a74767dfa85b361b15eaedf315bff03661927",
+  "redaktion": "2dce8d7422116043d81c7db73614380baf67aa9b9ec73d9fdbe5441fce8eab73",
+  "neueWahl": [
+   2,
+   2,
+   1
+  ]
+ },
+ "informatik-5-suchkarten-forschen-v1": {
+  "wahl": [
+   0,
+   1,
+   2
+  ],
+  "eingabe": "986cc7a5330418602fff110c9abe5d15b26db39198864a057d51ee6265aa8204",
+  "redaktion": "f65265aafe4010efa450d10872dd5485f76753427f7c74abb6e5f66d6bc2be97",
+  "neueWahl": [
+   0,
+   1,
+   2
+  ]
+ },
+ "informatik-6-plakatprobe-forschen-v1": {
+  "wahl": [
+   1,
+   0,
+   0
+  ],
+  "eingabe": "f00a59492bf8ac4f65ce66640494a9877e60123732fee2f3d428fae84bc39673",
+  "redaktion": "d1b0ed7b80257a5cc74bd6d97b7168b73b2a5c19e7e83924478570a94d918610",
+  "neueWahl": [
+   1,
+   0,
+   0
+  ]
+ },
+ "informatik-6-paketband-forschen-v1": {
+  "wahl": [
+   2,
+   0,
+   1
+  ],
+  "eingabe": "f60250a4dc5e2d8bc9b005666f934c7a43ea9b24f51d0a8b46e8199717ecc0a0",
+  "redaktion": "76d1d6de1eee38ff0237abc4d85e3d65591916f84e6dfe90ec08bd78915bdcbc",
+  "neueWahl": [
+   2,
+   0,
+   1
+  ]
+ }
+}

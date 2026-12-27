@@ -6,6 +6,7 @@ public struct Lernsuche: Sendable {
     public enum Ergebnis: Equatable, Sendable {
         case leer, zuLang, persönlich, hilfe, zeitabhängig, unbekannt
         case geschichte(Entscheidungsgeschichte)
+        case werkstatt([String])
         case nachfragen([Treffer])
         case ähnlich([String])
         case gefunden(Treffer)
@@ -77,6 +78,7 @@ public struct Lernsuche: Sendable {
     private let seiten: [Eintrag]
     private let wörter: [String: [Treffer]]
     private let vorschläge: [String]
+    private let werkstätten: [String: [String]]
 
     public init(kanton: Reisekanton, stufe: Int) {
         self.klasse = stufe
@@ -115,6 +117,26 @@ public struct Lernsuche: Sendable {
                 }
             }
         }
+        // Nur Überschriften und Lernwege. Weder die spätere Beobachtung
+        // noch ein Lösungsbeispiel wird als Suchergebnis angeboten.
+        var übungen = [String: [String]]()
+        func eintragen(_ titel: String, _ id: String) {
+            let key = Self.teile(titel).joined(separator: " ")
+            if !übungen[key, default: []].contains(id) { übungen[key, default: []].append(id) }
+        }
+        for fall in Forscherfall.alle where fall.klasse == stufe && fächer.contains(fall.fach) {
+            for begriff in [fall.titel, "Forscherfälle", "Forschen", "Vermuten und nachforschen",
+                            fall.fach.titel + " forschen", "Forschen " + fall.fach.titel,
+                            fall.fach.rawValue + " forschen"] { eintragen(begriff, fall.id) }
+        }
+        for fach in [Reisefach.englisch, .franzoesisch] {
+            if let serie = Sprachmittlung.angebot(fach, klasse: stufe, kanton: kanton) {
+                for begriff in [serie.titel, "Sprachmittlung", "Hörverstehen", "Hören und weitergeben",
+                                fach.titel + " hören", fach.rawValue + " hören", "Hörverstehen " + fach.titel,
+                                "Sprachmittlung " + fach.titel] { eintragen(begriff, serie.id) }
+            }
+        }
+        werkstätten = übungen
         seiten = liste
         wörter = paare
         vorschläge = begriffe.filter { $0.count >= 4 && !Self.füllwörter.contains($0) }.sorted()
@@ -136,6 +158,7 @@ public struct Lernsuche: Sendable {
            text.filter(\.isNumber).count >= 8 {
             return .persönlich
         }
+        if let ids = werkstätten[satz] { return .werkstatt(ids) }
         if let weg = Rechenweg(text) { return .rechnung(weg) }
         if satz == "warum", text.hasSuffix("?") { return .unbekannt }
 

@@ -11,14 +11,14 @@ struct PrimarstufenView: View {
     @State private var zyklus = 0
     @State private var lücken = false
     @State private var suche = ""
-    @State private var plan: Primarstufen?
+    @State private var register: Werkstattregister?
     @State private var fehlend = false
 
     var body: some View {
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 12) {
-                    if let plan {
+                    if let register, register.kanton == kanton {
                         Text("Alle Klassen · \(kanton.rawValue)").font(.headline)
                         Text("Die Übersicht zeigt, welche Teilaufgaben Chnobel zu einer Stufe nennt. Sie bewertet kein Kind. Ergänzende Vorschläge beziehen sich auf einzelne Aufträge und sind fachlich noch zu prüfen. Für Stufen ohne Zuordnung können verwandte Aufgaben vorhanden sein.")
                         Picker("Fach", selection: $fach) {
@@ -26,9 +26,9 @@ struct PrimarstufenView: View {
                         }
                         .onChange(of: fach) { suche = ""; zyklus = 0; lücken = false }
                         if fach == .bne {
-                            querschnitt(plan)
+                            querschnitt(register.plan)
                         } else {
-                            auswahl(plan)
+                            auswahl(register)
                         }
                     } else if fehlend {
                         Text("Das Stufenregister ist nicht verfügbar.")
@@ -38,9 +38,9 @@ struct PrimarstufenView: View {
                 }
                 .task(id: kanton) {
                     let ort = kanton
-                    let daten = await Task.detached(priority: .medium) { Primarstufen.für(ort) }.value
+                    let daten = await Task.detached(priority: .medium) { Werkstattregister(ort) }.value
                     guard !Task.isCancelled else { return }
-                    plan = daten
+                    register = daten
                     fehlend = daten == nil
                 }
             }
@@ -51,27 +51,29 @@ struct PrimarstufenView: View {
         .accessibilityIdentifier("reisebuch-primarstufen")
     }
 
-    @ViewBuilder private func auswahl(_ plan: Primarstufen) -> some View {
+    @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
+        let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = plan.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
             Text("Kindergarten bis 2. Klasse").tag(1)
             Text("3. bis 6. Klasse").tag(2)
         }
-        TextField("Thema oder Code", text: $suche)
+        TextField("Thema, Werkstatttitel oder Code", text: $suche)
             .textInputAutocapitalization(.never).autocorrectionDisabled()
             .textFieldStyle(.roundedBorder).privacySensitive()
             .accessibilityIdentifier("stufen-suche")
         Toggle("Nur Aufbauten mit offenen Stufen", isOn: $lücken)
+        zusätze(register, gruppe, filter)
         if gruppe.isEmpty && (lücken || ergänzungen.isEmpty) {
             Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
         }
         Text("Bei gemeinsamen Stufen zeigen wir die Aufgaben beider Zyklen. Der Grundanspruch gilt zum Ende des jeweiligen Zyklus. Der Orientierungspunkt betrifft das Ende der 4. Klasse.")
             .font(.subheadline)
         ForEach(gruppe) { z in
-            Aufbauzeile(kanton: kanton, plan: plan, aufbau: z, zyklus: filter)
+            Aufbauzeile(register: register, aufbau: z, zyklus: filter)
         }
         if !lücken && !ergänzungen.isEmpty {
             Text("Weitere Verweise ausserhalb der einzelnen Stufen").font(.headline)
@@ -90,6 +92,19 @@ struct PrimarstufenView: View {
                     Text(anwendung.bereich + " · " + anwendung.thema).frame(minHeight: 44)
                 }
             }
+        }
+    }
+
+    @ViewBuilder private func zusätze(_ register: Werkstattregister, _ gruppe: [Primarstufen.Aufbau], _ zyklus: Int?) -> some View {
+        let angebote = gruppe.flatMap { z in
+            register.plan.stufen(z, zyklus: zyklus).flatMap { register.werkstätten(z.verweis($0)) }
+        }
+        if !angebote.isEmpty {
+            let meldungen = angebote.reduce(0) { $0 + $1.nachrichten }
+            let umfang = meldungen == 0 ? "Forscherfälle · \(angebote.count)" : "Nachrichtenpaare · \(angebote.count) mit insgesamt \(meldungen) Nachrichten"
+            Text(umfang).font(.headline)
+            Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag oder Werkstatt.")
+                .font(.subheadline)
         }
     }
 
@@ -137,16 +152,18 @@ struct PrimarstufenView: View {
 }
 
 private struct Aufbauzeile: View {
-    let kanton: Reisekanton
-    let plan: Primarstufen
+    let register: Werkstattregister
     let aufbau: Primarstufen.Aufbau
     let zyklus: Int?
     @State private var offen = false
 
     var body: some View {
+        let plan = register.plan
         let stufen = plan.stufen(aufbau, zyklus: zyklus)
         let zahl = stufen.filter { !plan.kennungen(aufbau.verweis($0)).isEmpty }.count
-        let lücken = stufen.filter { plan.ohneZuordnung(aufbau.verweis($0)) }.count
+        let ergänzend = stufen.filter { plan.kennungen(aufbau.verweis($0)).isEmpty && !plan.vorschläge(aufbau.verweis($0)).isEmpty }.count
+        let werkstätten = stufen.filter { !register.werkstätten(aufbau.verweis($0)).isEmpty }.count
+        let lücken = stufen.filter { register.ohneBezug(aufbau.verweis($0)) }.count
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 8) {
@@ -167,11 +184,14 @@ private struct Aufbauzeile: View {
                                       aufbau.stufen2.contains(stufe) ? "2" : ""].filter { !$0.isEmpty }
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
-                        if plan.ohneZuordnung(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        if register.ohneBezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        ForEach(register.werkstätten(code)) { angebot in
+                            Werkstattzeile(angebot: angebot)
+                        }
                         ForEach(plan.vorschläge(code)) { v in
                             Vorschlagzeile(vorschlag: v)
                         }
-                        ForEach(ids, id: \.self) { id in Teilbezug(id: id, kanton: kanton) }
+                        ForEach(ids, id: \.self) { id in Teilbezug(id: id, kanton: register.kanton) }
                     }
                     Text("Ausgabe \(aufbau.ausgabe) · Abruf 27.12.2026").font(.footnote)
                     Text("PDF-Blatt " + aufbau.seiten.map { String($0) }.joined(separator: ", "))
@@ -182,11 +202,32 @@ private struct Aufbauzeile: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(aufbau.thema).font(.headline)
                 Text(aufbau.code + (aufbau.strang.map { " · Strang " + $0 } ?? ""))
-                Text("\(zahl) im Register · \(stufen.count - zahl - lücken) ergänzend · \(lücken) offen")
+                Text("\(zahl) im Register · \(ergänzend) ergänzend · \(lücken) offen")
                     .font(.subheadline)
+                if werkstätten > 0 {
+                    Text("Stufen mit Werkstätten · \(werkstätten)").font(.subheadline)
+                }
             }.padding(.vertical, 6)
         }
         .accessibilityIdentifier("stufen-" + aufbau.id)
+    }
+}
+
+private struct Werkstattzeile: View {
+    let angebot: Werkstattregister.Angebot
+
+    var body: some View {
+        DisclosureGroup {
+            Text(angebot.ziel)
+            Text(angebot.grenze)
+            Text("Im Kinderbereich unter «Lernen mit Beispielen» die \(angebot.klasse). Klasse und «\(angebot.fach.titel)» wählen. Dort steht «\(angebot.titel)».")
+            Text(verbatim: angebot.id).font(.footnote).foregroundStyle(.secondary)
+        } label: {
+            let art = angebot.nachrichten == 0 ? "Forscherfall" : "Nachrichtenpaar"
+            let status = angebot.vorgriff ? "Vorgriff" : "Empfehlung"
+            Text("\(art) · \(status) \(angebot.klasse). Klasse · \(angebot.titel)").frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("werkstatt-" + angebot.id)
     }
 }
 

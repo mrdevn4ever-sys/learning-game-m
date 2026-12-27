@@ -1,0 +1,66 @@
+{
+  "englisch-3-post-v1-0": [
+    "Eine rote Tasche und ein blaues Buch.",
+    "Eine blaue Tasche und ein rotes Buch."
+  ],
+  "englisch-3-post-v1-1": [
+    "Einen grünen Bleistift und ein rotes Buch.",
+    "Einen roten Bleistift und ein grünes Buch."
+  ],
+  "franzoesisch-3-post-v1-0": [
+    "Ein rotes Buch und ein blauer Ball.",
+    "Ein blaues Buch und ein roter Ball."
+  ],
+  "franzoesisch-3-post-v1-1": [
+    "Da liegen ein grüner Stift und ein roter Ball.",
+    "Da liegen ein roter Stift und ein grüner Ball."
+  ],
+  "englisch-4-post-v1-0": [
+    "13 Brötchen und 2 Äpfel, bitte.",
+    "30 Brötchen und 2 Äpfel, bitte."
+  ],
+  "englisch-4-post-v1-1": [
+    "4 Birnen und 15 Tüten.",
+    "4 Birnen und 50 Tüten."
+  ],
+  "franzoesisch-4-post-v1-0": [
+    "Noch 2 Äpfel und 4 Birnen.",
+    "Noch 4 Äpfel und 2 Birnen."
+  ],
+  "franzoesisch-4-post-v1-1": [
+    "Es bleiben 3 Äpfel und 6 Orangen.",
+    "Es bleiben 6 Äpfel und 3 Orangen."
+  ],
+  "englisch-5-post-v1-0": [
+    "Geh an der Bibliothek vorbei zum Park.",
+    "Geh am Park vorbei zur Bibliothek."
+  ],
+  "englisch-5-post-v1-1": [
+    "Am Bahnhof vorbei zum Museum.",
+    "Am Museum vorbei zum Bahnhof."
+  ],
+  "franzoesisch-5-post-v1-0": [
+    "Wir 6 Kinder treffen uns am Mittwoch um 16 Uhr.",
+    "Wir 6 Kinder treffen uns am Mittwoch um 17 Uhr."
+  ],
+  "franzoesisch-5-post-v1-1": [
+    "Freitag um 17 Uhr kommen 7 Kinder.",
+    "Freitag um 17 Uhr kommen 6 Kinder."
+  ],
+  "englisch-6-post-v1-0": [
+    "8.40 Uhr, Gleis 3",
+    "8.14 Uhr, Gleis 3"
+  ],
+  "englisch-6-post-v1-1": [
+    "Gleis 5, 9.50 Uhr",
+    "Gleis 5, 9.15 Uhr"
+  ],
+  "franzoesisch-6-post-v1-0": [
+    "Dienstag um 16 Uhr vor der Bibliothek.",
+    "Dienstag um 16 Uhr vor dem Bahnhof."
+  ],
+  "franzoesisch-6-post-v1-1": [
+    "Vor dem Bahnhof, Donnerstag um 17 Uhr.",
+    "Vor der Bibliothek, Donnerstag um 17 Uhr."
+  ]
+}
