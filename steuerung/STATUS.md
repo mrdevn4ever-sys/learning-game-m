@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Eigene Eingaben in allen Abschnitten am 28. Dezember 2026
+
+Aktueller Produktstand [c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c70145f59694d1014e2d7177ac1a85cce764c402). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Das Prüfheft und die Hausaufgabenhilfe bieten [147 neue Kurzaufgaben](../docs/lehrplan/freifragen.md) an. Die 74 Zahlenfragen, 69 Wortfragen und vier Aufgaben zur genauen Schreibweise betreffen alle elf Bereiche in ihren jeweiligen Klassen. Die Hausübung verändert weder Blatt noch Lernstand.
+- Eine erkannte Abweichung erhält eine Rückfrage. Die Korrektur bleibt getrennt. Unbekannte Wörter erhalten keine Fehlerwertung. Zwei Hilfen, eigenes Zeichnen, eine Erklärung, die zugehörige Lernseite und eine zweite Aufgabe mit eigenem Vergleich sind erreichbar. Das Heft speichert bei der Eingabe nur die Zuordnung zum Schlüssel. Variantenpositionen können auf die hinterlegte Form schliessen lassen.
+- Alle 147 technischen Zweitantworten aus dem Wortlaut passen. Die Prüfung erkennt 3’087 absichtlich veränderte Einträge. Alle 345 passenden und 295 gezielt unpassenden Varianten sowie die Abläufe für 285 kantonale Zuordnungen sind geprüft.
+- 965 Swift-Tests in 106 Suites lokal bestanden. Beide Berichte abgeglichen. 351 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 178 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. 47 ältere Lesestände und 276 synthetische Hefte geprüft. Die Stufenlisten enthalten 1’281 Teilbezüge je Kanton.
+- Die [Apple-Diagnose 52190474987](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987) bindet 965 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 113 Oberflächenfälle an c70145f. [Apple-Ausführung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Vorlesen und Nachprüfen am 28. Dezember 2026
 
-Aktueller Produktstand [87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87b835d82e2a41db968d14310e1a9f4bc40e1eb4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87b835d82e2a41db968d14310e1a9f4bc40e1eb4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Die [Kartenstimme](../docs/lehrplan/kartenstimme.md) trennt den Auftrag von 111 eigenen Lesetexten, die Antwortmöglichkeiten und bei einsprachigen Karten den geöffneten Tipp. 132 Sprechfassungen sind an die Originalfragen in Deutsch, Englisch und Französisch gebunden. Für beide Kommaaufgaben wird das Satzzeichen ausgesprochen.
 - Im lokalen Reisejournal bleiben Vorlesewünsche, gemeldete Starts, Fehlschläge und fehlende Bestätigung unterscheidbar. Frühere Wünsche bleiben ohne Teilangabe. Keine Tonaufnahme und kein Nachweis über eigenständiges Lesen.

@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand c70145f am 28. Dezember 2026
+
+Die [Apple-Diagnose 52190474987](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987) für [c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c70145f59694d1014e2d7177ac1a85cce764c402) ist angefordert. Die 157 nativen Fälle für diesen Stand sind offen. Auf dem [älteren Apple-Runner für ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298/job/161366112880) ist der Schritt «Gerätebuild ohne Signatur für iPadOS prüfen» nach dem Aufteilen der grossen SwiftUI-Ansicht erfolgreich durchgelaufen. Das belegt weder die vollständigen Simulatorläufe noch den Build dieser neuen Fassung.
+
+Für die [Kurzaufgaben](../docs/lehrplan/freifragen.md) sind der iPad-Abgleich mit dem echten Tastaturverhalten, die Zugänglichkeit mit VoiceOver, die Sprechwiedergabe und die unabhängige fachliche Prüfung offen. Eine plausible alternative Antwort kann dem Wortvergleich unbekannt sein. Der Vergleich belegt keine selbstständige Anwendung. Ein Teilbezug pro Lehrplanstufe reicht für eine Vollabdeckung nicht aus.
+
+Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen gemeinsame Nachweise, darunter die unabhängige Freigabe für Pädagogik, Datenschutz, Rechte, Sicherheit und Barrierefreiheit. Geschützte Apple-Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv und kein bei Apple verarbeiteter interner TestFlight-Build für c70145f. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 87b835d am 28. Dezember 2026
 
 Für [87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87b835d82e2a41db968d14310e1a9f4bc40e1eb4) wurde die [Apple-Diagnose 52188723508](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508) angefordert. Für diese Fassung sind die 155 nativen Fälle offen. Die [iPad-Probe zu 73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52180072361/job/161355146241) und die [Einzelproben zu 24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575/job/161360688879) scheiterten ebenfalls an der Typprüfung in LernreiseView.swift, Zeile 118. Die beiden Stände liegen vor der Aufteilung in ed4ae5c. Die statische Swift-Prüfung unter Linux kann eine Korrektur auf Apple nicht bestätigen.
