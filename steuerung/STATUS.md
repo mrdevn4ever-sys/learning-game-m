@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Musik am 27. Dezember 2026
+
+Aktueller Produktstand [000b09b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/000b09b52f54728fe09e5248042d4e9bc7987e2e). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
+- [110 neue Musikstationen](../docs/lehrplan/musik-entdecken.md) in sechs Bereichen mit je einer eigenen Tonfolge. Die [Zuordnungsprüfung](../docs/lehrplan/abdeckung.md) findet je Kanton 1’186 von 1’281 Stufen mit Bezug oder Vorschlag. Offen sind dieselben 54 Stufen im Bildnerischen und 41 im Textilen und Technischen Gestalten. Zuordnung und fachliche Tiefe sind getrennt zu prüfen.
+- Acht Schläge bei 80 und 120 Schlägen pro Minute, getrennte Zeichenansicht, Rhythmuswahl, Raster, Hilfen, Überarbeitung und freie Variante im Archiv. 102 Musikwörter und 222 weitere kurze Antwortformen. Die [Pakettests](../produkt/Packages/Tests/TaskEngineTests/MusikstationTests.swift) messen auch die fünf erzeugten Frequenzen und die Pausen. Die App beurteilt weder das eigene Singen noch das Hören oder die Aufführung.
+- 30 vorgelegte Fragen oder Antwortpaare überarbeitet. Die maschinelle [Gegenprobe](werkzeuge/lernreise/musikvergleich.py) stimmt bei allen 110 endgültigen Kontrollfragen überein und erkennt alle 110 einzeln vertauschten Lösungen.
+- Nach zwei früheren iPad-Befunden erhalten Rechenergebnis und Eingabe beim Zurücksetzen eindeutige Sprungziele. Die Einteilung der Bruchstreifen wird erst auf Wunsch sichtbar.
+- 834 von 834 Pakettests in 84 Suites unter Linux bestanden, beide XML-Berichte mit dem Inventar abgeglichen. 282 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 104 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die synthetischen Altstände mit 47 Leseständen und 276 Heften, acht Schreibkorrekturen, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton erneut geprüft.
+- Die [Apple-Diagnose 52168928698](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52168928698) bindet 834 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 92 Oberflächenfälle an 000b09b. Die [Apple- und Fachprüfung](BLOCKER.md) ist offen.
+
 ## Bewegung und Sport am 27. Dezember 2026
 
-Aktueller Produktstand [0fbbaf7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0fbbaf76333dce0c4c918139d4f6c29d09c42bea). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+Vorheriger Produktstand [0fbbaf7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0fbbaf76333dce0c4c918139d4f6c29d09c42bea). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
 
 - [150 Sportstationen](../docs/lehrplan/sport-planen.md) in allen sechs Bereichen in jeder Klasse. Je Profil [1’076 von 1’281 Stufen mit einem Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md). 166 Sportstufen verknüpft, in Musik und Gestalten noch 205 ohne genauen Verweis. Auch eine verknüpfte Stufe kann zusätzliche Lerngelegenheiten benötigen.
 - Selbst gelegte Reihenfolge, erste Abweichung, passende Teilschritte, Hilfe und Überarbeitung. Separate freiwillige Selbstauskunft, Kontrollfrage und Anschlussauftrag. 248 weitere Antwortformen und 146 Sportwörter. Die Bewegung bleibt unbeobachtet. Kein Kamerazugriff.

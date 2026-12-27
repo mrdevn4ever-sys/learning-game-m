@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 000b09b am 27. Dezember 2026
+
+Die [Apple-Diagnose 52168928698](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52168928698) für [000b09b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/000b09b52f54728fe09e5248042d4e9bc7987e2e) ist eingereiht. Der vollständige Nachweis der 132 nativen Fälle unter Xcode fehlt. Die Diagnose prüft drei Musikfälle, die Streifenhilfe und die beiden Rechenabläufe zusätzlich vor dem ungekürzten Lauf. Im [älteren iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52148025830) fehlten die erwarteten Anzeigen für die Bruchrechnung nach «Neue Rechnung» und für den Rechenweg nach «48 ÷ 6». Der Lauf brach nach 85 Minuten ab. Der aktuelle Stand springt zu den betreffenden Zeilen. Auch die [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52139398366), Drehung und der korrigierte Lesespur-Aufruf benötigen einen vollständigen Nachweis am selben Stand.
+
+Am physischen iPad bleiben insbesondere Eingabe, Drehung, Mehrfensterbetrieb, VoiceOver, grosse Bedienungshilfenschriften, Neustart, Ton und das Abspielen eigener Varianten zu prüfen. Für [Musik](../docs/lehrplan/musik-entdecken.md) fehlen unabhängige fachliche Prüfung und Beobachtungen mit Kindern. Die App spielt synthetische Töne. Eine gestaltete Tonfolge belegt keine eigene Darbietung. Die [95 fehlenden Zuordnungen](../docs/lehrplan/abdeckung.md) betreffen beide Gestaltungsfächer.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Für die App fehlen ein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und der App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 0fbbaf7 am 27. Dezember 2026
 
 Die [Apple-Diagnose 52166743507](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52166743507) für [0fbbaf7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0fbbaf76333dce0c4c918139d4f6c29d09c42bea) ist eingereiht. Der vollständige Nachweis der 128 nativen Fälle unter Xcode fehlt. Die Diagnose prüft drei neue Abläufe aus den Sportstationen und dem Freilaufen zusätzlich vor dem ungekürzten Lauf. Am physischen iPad sind insbesondere Eingabe, Drehung, Mehrfensterbetrieb, VoiceOver, grosse Bedienungshilfenschriften, Ton und Neustart zu prüfen. Die [Diagnose des vorherigen Stands 0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) war beim letzten Abruf ebenfalls in der Warteschlange. Der korrigierte Xcode-Aufruf für die Lesespuren gilt bis zum Nachweis auf dem aktuellen Stand als offen.
