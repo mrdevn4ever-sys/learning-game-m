@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 403ab8d am 27. Dezember 2026
+
+Die [Apple-Diagnose 52160902114](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52160902114) für [403ab8d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/403ab8d7cec2e5a4c95277d992ad9db1f288be32) ist eingereiht. Für diesen Stand fehlen noch die nativen Ergebnisse aus 122 Fällen. Bei den älteren Läufen waren Jobs in Bearbeitung oder warteten auf einen Runner. Die [frühere iPad-Probe 52144948904](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52144948904) endete abgebrochen. Frühere Erfolge oder Fehler gelten ausschliesslich für den geprüften Stand. SwiftUI-Typprüfung, echte Ausgabe mit Systemstimmen und VoiceOver, Neustart, Drehung und Bedienung auf physischer Hardware sind für 403ab8d nicht bestätigt.
+
+[Englisch und Französisch](../docs/lehrplan/sprachen-entdecken.md) erfordern die unabhängige sprachliche und didaktische Prüfung. Zu prüfen sind insbesondere die Angemessenheit beider Einstiegsfolgen, die Tiefe der Teilhandlungen, die Qualität der Bilder und der Sprachausgabe, die Aussprache und das freie Formulieren. Eine richtige Kontrollfrage oder ein bestätigter Tonstart erlauben keine Aussage zur tatsächlichen Hör- oder Sprechleistung. Die [verbleibenden 659 fehlenden Zuordnungen](../docs/lehrplan/abdeckung.md) pro Kanton verteilen sich auf NMG, Bewegung und Sport, Musik und die beiden Gestaltungsfächer.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind für diesen Stand nicht zusammen nachgewiesen. Der geschützte Apple-Signierweg und der App-Store-Connect-Zugriff für Chnobel sind hier nicht bestätigt. Ein signiertes Archiv und ein von Apple verarbeiteter interner TestFlight-Build fehlen. Keine externe Einladung oder Veröffentlichung.
+
 ## Entwicklungsstand 4623690 am 27. Dezember 2026
 
 Die [Apple-Diagnose 52157902441](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52157902441) für [4623690](https://github.com/mrdevn4ever-sys/learning-game-m/commit/46236903b639eb14b363d6bf76a9db9bc6f5324d) ist eingereiht. 117 native Fälle sind ausstehend. Beim letzten Abruf liefen frühere Simulatorproben oder warteten auf einen Runner. Ein vollständiger Nachweis für Drehung, Texteingabe, Sprachwiedergabe und Fortsetzung nach Neustart ist für den aktuellen Stand nicht vorhanden. Die lokalen Werkzeugtests umfassen weder SwiftUI-Typprüfung unter Xcode noch einen physischen iPad-Lauf.

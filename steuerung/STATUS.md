@@ -5,9 +5,21 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Englisch und Französisch am 27. Dezember 2026
+
+Aktueller Produktstand [403ab8d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/403ab8d7cec2e5a4c95277d992ad9db1f288be32). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
+- [201 Stationen](../docs/lehrplan/sprachen-entdecken.md) in vier Sprachprofilen mit sechs Kompetenzbereichen. 101 neue Zuordnungen für Luzern und 100 für das deutschsprachige Bern. Von 1’281 Stufen der ersten beiden Zyklen einschliesslich Kindergarten haben je Profil 622 einen [Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md). Auf beiden Seiten fehlen dieselben 659 genauen Zuordnungen. Die fachliche Tiefe bleibt auch bei vorhandenen Einträgen zu prüfen.
+- 23 Hörstationen mit getrenntem Tonstart und geöffneter Lesefassung. Sprachwechsel im Auftrag und in den Hilfen über getrennt vorlesbare Teile. Vier kurze Geschichten mit acht selbst gezeichneten Szenen und Textbeschreibungen. Offene Arbeit, Kontrollfrage und neue Anwendung bleiben getrennt. 190 zusätzliche Formulierungen bei 146 Fragen.
+- [Wortschatz und Nachrichten](../docs/datenschutz/lernreise.md) im lokalen Reisejournal. 201 unterschiedliche Ausdrücke mit gezieltem Nachschlagen in der Fragehilfe und getrennter Wiederholung beider Richtungen nach einem oder drei Tagen. Beim Nachschlagen ohne Übungsabgabe in der Fragehilfe kein Eintrag. In den Sprachstationen erster Nachrichtenvergleich je Nachricht und Runde mit Zugang und Hilfen. Die 16 vorhandenen Nachrichten tragen in 24 Kombinationen aus Nachricht und Kantonsprofil zum Abgleich bei.
+- Zwei maschinelle Durchgänge ohne sichtbaren Antwortindex. Nach dem ersten wurden 54 Fragen oder Optionen überarbeitet. Beim zweiten blieben zwei Präzisierungen, die gesondert gegengelesen wurden. Alle 201 endgültigen Fragen stimmen mit den getrennt gewählten Antworten überein. Die [Gegenprobe](werkzeuge/lernreise/sprachenvergleich.py) erkennt jede einzelne Schlüsselvertauschung. Keine unabhängige pädagogische Freigabe.
+- Bei der ersten Paketprobe mit dem neuen Inhalt erwartete ein Deutschtest in beiden Kantonen eine englischfreie 3. Klasse. Er prüft jetzt die exakten Bestände der 3. Klasse pro Sprache und Kanton sowie das Fehlen beider Fremdsprachen in Klasse 2. Im Wortkartentest bleibt auch der Stationstitel vor der Auflösung verborgen, weil er den gesuchten Ausdruck verraten konnte.
+- 804 von 804 Pakettests in 77 Suites unter Linux bestanden und beide XML-Berichte mit dem Inventar abgeglichen. 254 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 63 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die synthetischen Altstände mit 47 Leseständen und 276 Heften, acht Schreibkorrekturen, die 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton in zwei Optimierungsstufen erneut geprüft.
+- Die [Apple-Diagnose 52160902114](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52160902114) bindet 804 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 82 Oberflächenfälle an 403ab8d. Die [Apple- und Fachprüfungen](BLOCKER.md) sind offen.
+
 ## Deutsch entdecken am 27. Dezember 2026
 
-Aktueller Produktstand [4623690](https://github.com/mrdevn4ever-sys/learning-game-m/commit/46236903b639eb14b363d6bf76a9db9bc6f5324d). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
+Vorheriger Produktstand [4623690](https://github.com/mrdevn4ever-sys/learning-game-m/commit/46236903b639eb14b363d6bf76a9db9bc6f5324d). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
 
 - [114 Deutschstationen](../docs/lehrplan/deutsch-entdecken.md) ergänzen die 34 bisherigen Bezüge. Alle sechs Deutschbereiche haben mindestens einen eigenen Auftrag in jeder Klasse. Beide Profile verweisen bei 148 verschiedenen Deutschstufen auf mindestens eine Teilhandlung oder einen Vorschlag. Der [Abgleich](../docs/lehrplan/abdeckung.md) ergibt noch 760 Stufen ohne solchen Bezug in Luzern und 759 im deutschsprachigen Bern.
 - 22 Hörstationen mit zunächst verdeckter Lesefassung. Getrennte Wiedergabe von Auftrag, Vorlage, Hilfen, Kontrollfrage und eingeblendeten Antworten mit Unterscheidung von Start, fehlender Stimme, Fehler und ungeklärtem Versuch. Drei Lesegeschichten erlauben je zwei begründete Deutungen in beliebiger Reihenfolge. Die Rückmeldung bewertet keine persönliche Deutung oder wirkliche Sprechleistung.
