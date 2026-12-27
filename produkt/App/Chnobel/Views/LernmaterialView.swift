@@ -261,6 +261,13 @@ private struct LernlektionView: View {
         if let satz = Sprachbeispiel.beispiel(id: lektion.id) {
             VStack(alignment: .leading, spacing: 10) {
                 Label("Hör mal hin", systemImage: "ear").font(.headline)
+                Sprachkarten(wörter: Wortschatz.für(lektion.id), fach: lektion.fach, vorlesen: stimme.map { id in
+                    { wort in
+                        guard phase == .active else { return }
+                        wiedergabeFehlt = false
+                        gelesen.sprich(wort, stimmenID: id) { wiedergabeFehlt = true }
+                    }
+                }, stoppen: { gelesen.stoppe(); wiedergabeFehlt = false })
                 if let stimme {
                     Text("Was verstehst du? Hör den Satz noch einmal oder lies mit.")
                     Button("Auf " + lektion.fach.titel + " hören") {
@@ -528,5 +535,83 @@ private struct BrücheVergleichen: View {
             }.padding(.vertical, 10)
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+/// Ein Lernversuch bleibt lokal in dieser Ansicht. Es wird keine Note erzeugt.
+@MainActor
+private struct Sprachkarten: View {
+    let wörter: [Wortpaar]
+    let fach: Reisefach
+    let vorlesen: ((String) -> Void)?
+    let stoppen: () -> Void
+    @State private var richtung = true
+    @State private var position = 0
+    @State private var eingabe = ""
+    @State private var offen = false
+    @State private var prüfung: Wortpaar.Abgleich?
+
+    var body: some View {
+        if wörter.indices.contains(position) {
+            let wort = wörter[position]
+            DisclosureGroup("Wortschatz üben · \(wörter.count)") {
+                VStack(alignment: .leading, spacing: 12) {
+                    Picker("Gesuchte Sprache", selection: $richtung) {
+                        Text("Auf Deutsch").tag(true)
+                        Text("Auf " + fach.titel).tag(false)
+                    }
+                    .pickerStyle(.menu)
+                    .onChange(of: richtung) { zurücksetzen() }
+                    Text("Wort \(position + 1) von \(wörter.count)").foregroundStyle(.secondary)
+                    Text(richtung ? wort.original : wort.deutsch)
+                        .font(.title2.bold()).accessibilityIdentifier("wort-frage")
+                    if let vorlesen, richtung || offen {
+                        Button { vorlesen(wort.original) } label: {
+                            Label("Wort hören", systemImage: "speaker.wave.2")
+                        }.frame(minHeight: 44)
+                    }
+                    TextField(richtung ? "Auf Deutsch" : "Auf " + fach.titel, text: $eingabe)
+                        .autocorrectionDisabled().textInputAutocapitalization(.never)
+                        .textFieldStyle(.roundedBorder).privacySensitive()
+                        .onChange(of: eingabe) { prüfung = nil; offen = false }
+                        .accessibilityIdentifier("wort-eingabe")
+                    Button("Vergleichen") {
+                        prüfung = wort.prüfe(eingabe, aufDeutsch: richtung)
+                        offen = prüfung != .leer
+                    }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+                    if let prüfung {
+                        switch prüfung {
+                        case .leer: Text("Schreibe zuerst deine Idee auf oder öffne das Wortpaar.")
+                        case .passend: Text("Das passt zum Wortpaar.").bold()
+                        case .schreibweise: Text("Fast gleich. Achte noch auf die Zeichen über den Buchstaben.")
+                        case .vergleichen: Text("Meine Formulierung ist anders. Prüfe, ob deine Idee dasselbe bedeutet.")
+                        }
+                    }
+                    if offen {
+                        Text(wort.original + " — " + wort.deutsch)
+                            .font(.headline).accessibilityIdentifier("wort-paar")
+                    } else {
+                        Button("Wortpaar zeigen") { prüfung = nil; offen = true }.frame(minHeight: 44)
+                    }
+                    HStack {
+                        Button("Zurück") { zurücksetzen(); position -= 1 }
+                            .disabled(position == 0)
+                        Spacer()
+                        Button(position + 1 < wörter.count ? "Weiter" : "Von vorn") {
+                            zurücksetzen()
+                            position = (position + 1) % wörter.count
+                        }
+                    }.frame(minHeight: 44)
+                }.padding(.vertical, 10)
+            }
+            .accessibilityIdentifier("wort-schatz")
+        }
+    }
+
+    private func zurücksetzen() {
+        stoppen()
+        eingabe = ""
+        prüfung = nil
+        offen = false
     }
 }
