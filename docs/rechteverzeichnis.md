@@ -53,3 +53,7 @@ Die Modulfragen in drei Fachdateien, die 294 gelösten Beispiele in [Modulbeispi
 ## Offene Zahl und Plättchen
 
 Die zusätzlichen Beispiele, Aufgabentexte und Rückfragen des [Rechenwegs](lehrplan/rechenweg.md) wurden für Chnobel verfasst. Die Plättchen verwenden Systemformen und SwiftUI. Die offenen Strichvorlagen in der Korrekturprobe stammen aus den [synthetischen Zifferntests des Projekts](../produkt/Packages/Tests/RecognitionKitTests/SymbolReaderTests.swift). Sie sind Testdaten und werden nicht als echte Kinderhandschrift ausgegeben.
+
+## Lehrplanprofile und Entscheidungsgeschichten
+
+Die [Stufentabellen](lehrplan/primarstufe/README.md) enthalten Kennungen, Zyklusmerkmale, Fundstellen und eigene Kurzbeschreibungen. Die amtlichen PDF-Seiten dienten dem Abgleich. Im App-Register werden weder PDF-Seiten noch deren Abbildungen oder Logos gespeichert. Die [Beispiele und Grenzen](lehrplan/primarstufe/teilhandlungen.json) sind eigene redaktionelle Zuordnungen ohne externe Freigabe. Für die [zwölf fiktiven Geschichten](lehrplan/geschichten.md) sind Szenen, Entscheidungen, Folgen und Anschlussfälle für Chnobel verfasst. Die Wiedergabe erfolgt über die vorhandene Systemstimme. Die unabhängige Rechteprüfung bleibt offen.

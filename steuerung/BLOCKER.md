@@ -1,5 +1,15 @@
 # Blocker
 
+## Entwicklungsstand 3f335bc am 27. Dezember 2026
+
+Für [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3f335bc4d41ff129c336233ec742f6291a625480) liegt noch kein bestandener [Apple-Gesamtlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52136370134) vor. [184d5e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134) und [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839) sind andere Stände. Im Vorlauf [252e321](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) bestand die einzelne Drehprobe, die Warnungsprüfung der Lesetipps scheiterte. [22c3732](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52122200666) meldete 78 bestandene Funktionsfälle und trotzdem zwei Prioritätswarnungen. Der synthetische Sprachdienst kann diese Laufzeitfrage nicht klären.
+
+Im [Lauf b900d8e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52125861030) bestanden 82 von 82 iPad-Funktionsfällen. Beide isolierten Leseprüfungen bestätigten Wiedergabestarts. Für beide meldete die Auswertung dennoch eine Prioritätswarnung. Der Bericht identifiziert keinen symbolisierten verursachenden Aufruf. Dieser Stand bleibt gesperrt.
+
+Der [Lehrplanvergleich](../docs/lehrplan/primarstufe/README.md) prüft interne Konsistenz. Die redaktionellen Einzelzuordnungen sind keine unabhängige Fachabnahme. Der Vergleich belegt Lücken sowohl im Register als auch in der praktischen Leistungserfassung. Das Öffnen eines Vorschlags und die Wiedergabe eines Tons erlauben keine Aussage über Erfolg oder selbstständiges Lesen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) erfordern weiterhin die getrennten Prüfrollen, echte Gerätetests und die ausstehende Datenschutz- und Rechteprüfung. Der Apple-Datensatz ist historisch dokumentiert. Für diesen Stand fehlen der überprüfte geschützte Zugriff für Signing und Upload, ein signiertes Archiv und der Beleg der Verarbeitung für die interne Testgruppe. Es erfolgte kein Upload.
+
 ## Entwicklungsstand 6eabf79 am 27. Dezember 2026
 
 Für [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6eabf79887d7bec8c415dd7f87979269dae26763) fehlen der vollständige [gebundene Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839), echte iPad-Versuche sowie die in der [Abnahmetabelle](../docs/lehrplan/abnahme.md) aufgeführten Nachweise. Die synthetische Korrektur prüft die Übernahme des vom Kind bestätigten Zeichens. Eine echte Fehllesung oder Erkennungsrate wird damit nicht nachgewiesen. Die neue Ansicht und die Daten zu Materialbewegungen und Eingabearten sind in die Datenschutzprüfung einzubeziehen.

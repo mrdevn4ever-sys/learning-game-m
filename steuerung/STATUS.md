@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Lehrplanregister, Geschichten und Lesezugänge am 27. Dezember 2026
+
+Aktueller Produktstand [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3f335bc4d41ff129c336233ec742f6291a625480) im unfreigegebenen Entwicklungszweig. Die verbindlichen Hürden für Phase 0 und die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben bestehen.
+
+- Der [Rückvergleich](../docs/lehrplan/primarstufe/README.md) umfasst je Profil 239 Codes, 298 Aufbauten und 1’281 verschiedene Stufen in den Zyklen 1 und 2. Das bisherige Register nennt bei 77 Stufen konkrete Beispiele. Bei 93 weiteren in LU und 95 in BE gibt es redaktionelle Vorschläge. Offene Stufenzuordnungen betreffen 1’111 in LU und 1’109 in BE. Ein Eintrag bestätigt weder einen vollständigen Unterricht noch eine Kompetenz. Alle 402 bisherigen Tätigkeiten je Profil sind über den Rückvergleich erreichbar.
+- [Zwölf Geschichten](../docs/lehrplan/geschichten.md) eröffnen in Klasse 1 bis 6 je zwei Wege zu Rollenbildern und weltweiter Zusammenarbeit. Auftrag, Lesetext und Antwortoptionen der separaten Leseprobe lassen sich nun getrennt abspielen. Anforderung und bestätigter Start werden je Karte unterschieden.
+- Linux mit Swift 6.2, 643 Tests in 49 Suites bestanden. Die beiden SwiftPM-Berichte stimmen mit dem offenen Inventar überein. 170 Swift-Dateien statisch geprüft, 112 Tests der App-Werkzeuge und neun Tests des Rückvergleichs bestanden. Die Sprachprobe mit Testdienst war mit und ohne Optimierung erfolgreich. Wiederherstellung und Fortschreibung von 47 Leseständen mit dem alten Modell aus 22cfeab6. Weitere 276 synthetische Hefte aus ebc4019 wurden geladen und fortgesetzt. Acht Katalog- und vier Zweitlösungsgegenproben wurden erkannt. Kein Test mit echten Kinderprofilen.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52136370134) mit dem Produktstand fest verbunden. 37 Speicher- und 54 Oberflächenfälle im Soll. Es liegt kein Freigabebeleg vor. Keine Einladung und keine Veröffentlichung.
+
 ## Freies Rechnen am 27. Dezember 2026
 
-Aktueller Produktstand [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6eabf79887d7bec8c415dd7f87979269dae26763) im Entwicklungszweig `feat/chnobel-lernwege-18`. Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) ist offen. Keine Signierung zur Verteilung, kein Upload, keine Einladung.
+Vorheriger Produktstand [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6eabf79887d7bec8c415dd7f87979269dae26763) im Entwicklungszweig `feat/chnobel-lernwege-18`. Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) ist offen. Keine Signierung zur Verteilung, kein Upload, keine Einladung.
 
 - [Dein Rechenweg](../docs/lehrplan/rechenweg.md) ergänzt die Lernreise der ersten Klasse. Freie Zahlen und Plättchen bleiben getrennt. Das Heft unterscheidet die Anforderung eines Beispiels vor und nach der letzten Verschiebung, automatische Bereitstellung und eine frühere Hilfe. Eine geänderte Übernahme und eine ausdrücklich berichtigte Ziffer sind verschiedene Beobachtungen. Die Vorschläge berücksichtigen einen erkannten Rücksprung der Uhr und ungelöste Widersprüche der Ausgangsaufgabe.
 - Der vollständige Swift-6.2-Lauf unter Linux ergab 630 bestandene Tests in 47 Suites. Beide SwiftPM-Berichte stimmen mit dem Inventar überein. Die Projektprüfung, die Syntaxprüfung von 163 Swift-Dateien und alle 112 Werkzeugtests der App bestanden. Die [Blattprobe](werkzeuge/lernreise/Blattprobe.swift) hat mit synthetischen Strichen acht Kombinationen aus Grösse und Kanton bis zum Bericht durchlaufen. Die Paketgrenze zwischen Eingabe, Erkennung und Auswertung blieb erhalten.
