@@ -47,6 +47,7 @@ struct LernreiseView: View {
     @State private var schreiben = false
     @State private var lernstart: Lernstart?
     @State private var hausaufgaben = false
+    @State private var zielwege = false
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
@@ -160,7 +161,7 @@ struct LernreiseView: View {
             }
             Button("Behalten", role: .cancel) {}
         } message: {
-            Text("Alle Fächer, Pausen, Antworten, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            Text("Alle Fächer, Pausen, Antworten, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, die anderen Heftseiten und externe Berichte bleiben erhalten.")
         }
         .fullScreenCover(isPresented: $schreiben) {
             if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -191,6 +192,12 @@ struct LernreiseView: View {
                 .padding(.vertical, 4)
             }
             .presentationDetents([.large])
+        }
+        .sheet(isPresented: $zielwege) {
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                guard phase == .active, zielwege, !beschäftigt else { return }
+                ändern(aktion)
+            }
         }
         .sheet(isPresented: $hausaufgaben) {
             HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
@@ -281,6 +288,14 @@ struct LernreiseView: View {
                         .font(.headline).frame(minHeight: 44)
                 }
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
+            Button {
+                stoppen()
+                buch = false
+                zielwege = true
+            } label: {
+                Label("Meine Übungswege", systemImage: "signpost.right.and.left.fill")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ziele")
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -367,6 +382,7 @@ struct LernreiseView: View {
                     if !heft.alleVormerkungen.isEmpty {
                         Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
                     }
+                    if !heft.zieljournal.belege.isEmpty { ZielberichtView(journal: heft.zieljournal) }
                     if !heft.kapitelnotizen.isEmpty { kapitelbericht }
                     if !heft.legeeinträge.isEmpty { legebericht }
                     LernzielregisterView(kanton: heft.kanton, stufe: heft.stufe)
@@ -381,9 +397,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }

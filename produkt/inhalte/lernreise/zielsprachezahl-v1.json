@@ -1,0 +1,1874 @@
+[
+  {
+    "id": "mathematik-1-paare-zusatz",
+    "vorwissen": "Du kannst zwei Dinge zu einem Paar zusammenlegen.",
+    "darstellung": "Male fünf Köpfe in eine Reihe. Zeichne über drei Köpfe je einen Hut. Die beiden Köpfe ohne Hut zeigen dir, wie viele Hüte noch fehlen.",
+    "fragen": [
+      [
+        "Zwei Puppen bekommen je einen Ball. Wie viele Bälle brauchst du?",
+        "2",
+        "1",
+        "Jede Puppe will einen eigenen Ball.",
+        "Gib der ersten Puppe einen Ball. Wer wartet noch?",
+        "Ein Ball pro Puppe ergibt zwei Bälle. Mit einem Ball geht eine Puppe leer aus."
+      ],
+      [
+        "Vier Tassen stehen da. Du hast drei Teller. Unter jede Tasse soll ein Teller. Wie viele fehlen?",
+        "1",
+        "3",
+        "Schau nach den Tassen ohne Teller.",
+        "Stell drei Tassen auf je einen Teller.",
+        "Von vier Tassen stehen drei auf Tellern. Nur eine wartet noch."
+      ],
+      [
+        "Im Wagen sind sechs Fensterplätze. Zwei sind besetzt. Wie viele Fensterplätze sind frei?",
+        "4",
+        "2",
+        "Zähle die freien Plätze.",
+        "Zeichne sechs Kästchen. Streiche zwei durch.",
+        "Zwei Fensterplätze sind besetzt. Vier bleiben frei. Zusammen sind es sechs."
+      ],
+      [
+        "Sieben Kinder wollen je ein Band. Es gibt vier Bänder. Eines kommt dazu. Wie viele fehlen noch?",
+        "2",
+        "3",
+        "Zähle zuerst alle Bänder.",
+        "Vier und noch eins gibt fünf. Teile sie aus.",
+        "Fünf Kinder haben ein Band. Zwei warten noch. Drei fehlten vor dem neuen Band."
+      ]
+    ]
+  },
+  {
+    "id": "ma-1-doppelt",
+    "vorwissen": "Du kannst zwei gleich grosse Gruppen legen.",
+    "darstellung": "Lege drei Knöpfe in eine Reihe. Lege unter jeden Knopf einen zweiten. Oben sind drei, unten auch. Zusammen sind es sechs.",
+    "fragen": [
+      [
+        "Neben zwei roten Steinen liegen gleich viele blaue. Wie viele sind blau?",
+        "2",
+        "4",
+        "Achte auf die Farbe in der Frage.",
+        "Lege zu jedem roten Stein einen blauen.",
+        "Zwei rote Steine brauchen zwei blaue Partner. Vier sind es zusammen."
+      ],
+      [
+        "Auf jedem von zwei Bildern ist ein Haus mit drei Fenstern. Wie viele Fenster zählst du zusammen?",
+        "6",
+        "5",
+        "Beide Häuser haben gleich viele Fenster.",
+        "Zeige drei Finger an jeder Hand.",
+        "Drei und drei sind sechs. Bei fünf fehlt ein Fenster."
+      ],
+      [
+        "Deine Figur startet auf null und springt zweimal vier Felder vor. Wo landet sie?",
+        "8",
+        "6",
+        "Beide Sprünge sind gleich lang.",
+        "Nach einem Sprung bist du auf vier. Zähle noch vier weiter.",
+        "Von vier aus geht es über fünf, sechs und sieben bis acht. Sechs wäre ein zu kurzer Sprung."
+      ],
+      [
+        "Ein Rad hat nur helle und dunkle Speichen. Fünf sind hell. Gleich viele sind dunkel. Wie viele Speichen sind es zusammen?",
+        "10",
+        "6",
+        "Eine helle und eine dunkle Speiche gehören jeweils zusammen.",
+        "Stell dir fünf Paare vor.",
+        "Fünf helle plus fünf dunkle geben zehn. Für jedes Paar kommt eine dunkle Speiche dazu."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-2-zehner-zusatz",
+    "vorwissen": "Du kannst zehn einzelne Dinge zu einem Bündel machen.",
+    "darstellung": "Tausche zehn einzelne Würfel gegen eine Zehnerstange. Bei 24 kannst du auch eine der zwei Stangen zurücktauschen. Dann hast du eine Stange und 14 Würfel.",
+    "fragen": [
+      [
+        "Wie viele einzelne Perlen stecken in zwei Zehnerpäckli?",
+        "20",
+        "12",
+        "Jedes volle Päckli enthält gleich viele Perlen.",
+        "Zähle zehn und dann nochmals zehn.",
+        "Zwei Zehner sind 20. In 12 steckt nur ein ganzer Zehner."
+      ],
+      [
+        "Du hast 27 Sterne. Sechs kommen dazu. Wie viele sind es jetzt?",
+        "33",
+        "23",
+        "Fülle zuerst einen Zehner.",
+        "Mit drei Sternen erreichst du 30. Wie viele der sechs bleiben?",
+        "Drei bis 30 und drei weiter ergibt 33. Der neue Zehner zählt mit."
+      ],
+      [
+        "Ein Kiosk hat fünf Rollen zu je zehn Marken und zwei lose Marken. Er gibt acht Marken ab. Wie viele bleiben?",
+        "44",
+        "46",
+        "Tausche eine Rolle in einzelne Marken um.",
+        "Vier Rollen bleiben ganz. Von zwölf losen Marken gehen acht weg.",
+        "Vier Rollen und vier lose Marken sind 44. Aus der geöffneten Rolle gehen sechs Marken weg, vier bleiben."
+      ],
+      [
+        "Im Spiel liegen drei Zehnerstangen und 16 Würfel. Neun Würfel kommen dazu. Welche Zahl liegt jetzt da?",
+        "55",
+        "45",
+        "Auch aus den losen Würfeln kannst du Stangen machen.",
+        "16 und neun sind 25. Wie viele Zehner passen hinein?",
+        "25 sind zwei Zehner und fünf Einer. Mit den drei Stangen macht das 55."
+      ]
+    ]
+  },
+  {
+    "id": "ma-2-doppelt",
+    "vorwissen": "Du kannst dieselbe Anzahl zweimal legen und wieder in zwei gleiche Gruppen teilen.",
+    "darstellung": "Falte ein Blatt in der Mitte. Male links sechs Punkte und rechts zu jedem Punkt einen Partner. Aufgeklappt siehst du zwölf Punkte. Jede Hälfte zeigt sechs.",
+    "fragen": [
+      [
+        "Auf zwei Bechern sind je fünf Punkte. Wie viele Punkte sind es zusammen?",
+        "10",
+        "7",
+        "«Je» heisst bei jedem Becher.",
+        "Zeige für jeden Becher fünf Finger.",
+        "Fünf und fünf sind zehn. Zwei ist die Anzahl der Becher."
+      ],
+      [
+        "Zwei Boote haben je acht Sitze. Wie viele Sitze sind das insgesamt?",
+        "16",
+        "18",
+        "Verdopple acht.",
+        "Denke an zwei Zehnerreihen. In jeder fehlen zwei Sitze.",
+        "Zehn und zehn wären 20. Zweimal zwei weniger ergibt 16."
+      ],
+      [
+        "22 Karten liegen gleich verteilt auf zwei Stapeln. Wie viele liegen auf jedem Stapel?",
+        "11",
+        "12",
+        "Denk rückwärts. Welche Zahl kommt zweimal vor?",
+        "Teile zuerst 20 Karten auf beide Stapel. Verteile dann die letzten zwei.",
+        "Jeder bekommt zehn und eine dazu. Zweimal zwölf wären schon 24."
+      ],
+      [
+        "Auf einem Bild sind zwei gleich grosse Vogelschwärme. Ein Schwarm hat 14 Vögel. Wie viele sind auf dem ganzen Bild?",
+        "28",
+        "24",
+        "Verdopple Zehner und Einer getrennt.",
+        "Zweimal zehn sind 20. Verdopple auch die vier.",
+        "Zweimal vier sind acht. Zusammen mit 20 sind es 28. Bei 24 fehlen vier Vögel."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-2-spiegel-zusatz",
+    "vorwissen": "Du kannst von einer Linie aus Kästchen zählen und die beiden Seiten unterscheiden.",
+    "darstellung": "Falte ein Blatt und öffne es. Lege links neben den Falz einen Knopf. Klappe das Papier in Gedanken zu. Der Partner liegt rechts, gleich weit vom Falz entfernt.",
+    "fragen": [
+      [
+        "Ein Punkt liegt genau auf der Faltlinie. Wo liegt sein Spiegelpunkt?",
+        "Am gleichen Ort",
+        "Ein Feld daneben",
+        "Beobachte die Linie beim Falten.",
+        "Lege einen Finger auf den Falz und klappe die Hälften zusammen.",
+        "Die Linie bleibt an ihrem Platz. Auf ihr hat ein Punkt keinen Abstand zum Falz."
+      ],
+      [
+        "Eine senkrechte Linie steht in der Mitte. Zwei Felder rechts davon ist ein Herz. Wohin kommt sein Spiegelbild?",
+        "Zwei Felder links",
+        "Zwei Felder weiter rechts",
+        "Wechsle die Seite.",
+        "Zähle vom Strich aus gleich viele Felder nach links.",
+        "Beim Falten treffen sich zwei Felder rechts und zwei Felder links auf gleicher Höhe."
+      ],
+      [
+        "Im Bild steht eine Baumspitze vier Kästchen über dem waagrechten Wasserspiegel. Wie viele Kästchen darunter liegt ihr Spiegelbild?",
+        "4",
+        "8",
+        "Miss von der Wasserlinie aus.",
+        "Die Wasserlinie teilt den Weg zwischen beiden Spitzen in zwei gleiche Teile.",
+        "Das Spiegelbild liegt vier Kästchen unter der Linie. Acht ist der ganze Abstand zwischen beiden Spitzen."
+      ],
+      [
+        "Zwei Sterne sind Spiegelbilder, zehn Kästchen auseinander und auf gleicher Höhe. Wie viele Kästchen sind es von jedem Stern bis zur senkrechten Spiegelachse?",
+        "5",
+        "10",
+        "Suche die Mitte.",
+        "Teile den Abstand in zwei gleich lange Wege.",
+        "Fünf Kästchen von links und fünf von rechts treffen sich in der Mitte. Zehn führt zum anderen Stern."
+      ]
+    ]
+  },
+  {
+    "id": "ma-3-reihen",
+    "vorwissen": "Du kannst gleich grosse Gruppen mit derselben Zahl beschreiben.",
+    "darstellung": "Zeichne drei Reihen mit je fünf Punkten. Dreh das Blatt um eine Vierteldrehung. Jetzt siehst du fünf Reihen mit je drei Punkten. Alle 15 Punkte sind noch da.",
+    "fragen": [
+      [
+        "Drei Reihen mit je zwei Lichtern leuchten. Wie viele Lichter sind es?",
+        "6",
+        "5",
+        "Zähle immer zwei weiter.",
+        "Zwei Reihen geben vier Lichter. Eine Reihe fehlt noch.",
+        "Vier und zwei sind sechs. Drei plus zwei zählt Reihen und Lichter durcheinander."
+      ],
+      [
+        "Ein Gärtner pflanzt sechs Reihen mit je sieben Blumen. Wie viele Blumen pflanzt er?",
+        "42",
+        "35",
+        "Nutze fünf Reihen als Hilfe.",
+        "Fünf Reihen sind 35 Blumen. Zähle noch eine ganze Reihe dazu.",
+        "35 plus sieben sind 42. Bei 35 ist die sechste Reihe noch leer."
+      ],
+      [
+        "Ein Blech hat Platz für 54 Guetzli. In jede Reihe kommen neun. Wie viele volle Reihen gibt es?",
+        "6",
+        "7",
+        "Suche eine passende Malrechnung.",
+        "Fünf Neuner ergeben 45. Wie viele fehlen bis 54?",
+        "Noch neun sind eine weitere Reihe. Sechs mal neun ergibt 54. Sieben Reihen bräuchten 63."
+      ],
+      [
+        "Ein Fenster hat acht Reihen zu je acht Scheiben. Eine ganze Reihe ist verdeckt. Wie viele Scheiben siehst du?",
+        "56",
+        "63",
+        "Die Abdeckung ist eine ganze Reihe breit.",
+        "Zähle die sichtbaren Reihen. In jeder siehst du acht Scheiben.",
+        "Sieben mal acht ergibt 56. Bei 63 wäre nur eine Scheibe verdeckt."
+      ]
+    ]
+  },
+  {
+    "id": "ma-3-summe",
+    "vorwissen": "Du kannst von einer kleineren Zahl zur grösseren weiterzählen.",
+    "darstellung": "Auf dem Zahlenstrahl kommst du von 68 mit zwei Schritten zur 70 und mit zehn weiteren zur 80. Die Lücke ist zwölf lang. So findest du auch 80 minus 68.",
+    "fragen": [
+      [
+        "Wie viel fehlt von 46 bis 50?",
+        "4",
+        "6",
+        "Schau auf den nächsten vollen Zehner.",
+        "Beginne bei 46. Zähle die Sprünge, bis du bei 50 bist.",
+        "47, 48, 49, 50 sind vier Sprünge. Die sechs gehört zur Startzahl."
+      ],
+      [
+        "Das Sammelziel sind 250 Marken. 168 kleben schon im Heft. Wie viele fehlen?",
+        "82",
+        "92",
+        "Mach einen Halt bei 200.",
+        "Von 168 bis 170 sind es zwei. Bis 200 kommen 30 dazu.",
+        "32 bis 200 und weitere 50 ergeben 82. Mit 92 wärst du bei 260."
+      ],
+      [
+        "Ein Band war einen Meter lang. Nach dem Basteln misst es noch 37 cm. Wie viele Zentimeter hast du verbraucht?",
+        "63",
+        "73",
+        "Rechne alles in Zentimetern.",
+        "Ein Meter hat 100 cm. Von 37 bis 40 sind es drei.",
+        "Von 40 bis 100 kommen 60 dazu. Insgesamt fehlen 63 cm."
+      ],
+      [
+        "Der Zug hat 410 Plätze. 235 sind besetzt. Wie viele sind noch frei?",
+        "175",
+        "185",
+        "Ergänze erst bis zum nächsten Hunderter.",
+        "Bis 300 fehlen 65. Bestimme dann den Weg bis 410.",
+        "65 und 110 ergeben 175. Die Probe ist 235 plus 175 gleich 410."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-3-raster-zusatz",
+    "vorwissen": "Du kannst auf einem Raster gleich grosse Abstände zählen.",
+    "darstellung": "Markiere den Start mit einem Punkt. Zeichne drei Schritte nach rechts und einen zurück. Auf einem Stück kommst du zweimal vorbei. Dein Ziel liegt nur zwei Schritte rechts vom Start.",
+    "fragen": [
+      [
+        "Vom Start gehst du drei Felder nach rechts. Dann gehst du eines nach links. Wie viele Felder bist du rechts vom Start?",
+        "2",
+        "4",
+        "Ein Schritt geht zurück.",
+        "Streiche vom Hinweg den Teil, auf dem du zurückgehst.",
+        "Drei minus eins sind zwei. Vier zählt alle gegangenen Schritte."
+      ],
+      [
+        "Eine Figur geht zwei Felder hoch, fünf nach rechts, dann eines hinunter. Wo steht sie jetzt vom Start aus gesehen?",
+        "Fünf rechts und eins oben",
+        "Fünf rechts und drei oben",
+        "Betrachte Höhe und Breite einzeln.",
+        "Rechts bleibt es bei fünf. Verrechne oben mit unten.",
+        "Zwei hoch und eins hinunter lässt ein Feld nach oben übrig. Die beiden Richtungen wirken gegeneinander."
+      ],
+      [
+        "In einem Balkenbild reicht «Velo» bis Feld neun und «Bus» bis Feld fünf. Ein Feld steht für drei Kinder. Wie viele Kinder mehr wählen das Velo?",
+        "12",
+        "4",
+        "Achte auf die Bedeutung eines Feldes.",
+        "Die Balken sind vier Felder verschieden lang. Zähle pro Feld drei Kinder.",
+        "Vier mal drei sind zwölf Kinder. Vier ist der Abstand in Feldern."
+      ],
+      [
+        "Zwei Orte liegen auf derselben Rasterlinie bei Strich 2 und Strich 8. Pro Zwischenraum sind es fünf Meter. Wie viele Meter liegen dazwischen?",
+        "30",
+        "40",
+        "Der Weg beginnt beim zweiten Strich.",
+        "Zähle die Abstände von 2 bis 8 und nimm jeden fünfmal.",
+        "Sechs Abstände zu je fünf Metern ergeben 30 Meter. 40 Meter wären es vom Nullstrich aus."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-4-schaetzen-zusatz",
+    "vorwissen": "Du kannst zu einer Zahl die nächstgelegene Zehnerzahl finden.",
+    "darstellung": "Denke an einen Weg zwischen zwei Wegweisern bei 300 und 400 Metern. Nach 380 Metern bist du nur noch 20 Meter von 400 entfernt. Bei einem Überschlag kannst du 400 nehmen.",
+    "fragen": [
+      [
+        "Welche Zehnerzahl liegt näher bei 62?",
+        "60",
+        "70",
+        "Vergleiche die beiden Abstände.",
+        "Zähle von 62 zurück zur 60 und vor zur 70.",
+        "Bis 60 sind es zwei Schritte, bis 70 acht. Darum ist 60 näher."
+      ],
+      [
+        "Runde 387 und 212 einzeln auf Hunderter. Wie gross ist dann ihre Summe?",
+        "600",
+        "500",
+        "Runde jede Zahl zur näheren Hunderterzahl.",
+        "387 ist nahe bei 400. Zwischen welchen Hundertern liegt 212?",
+        "212 wird zu 200. Mit 400 ergibt das 600. Bei 500 wäre ein Hunderter verloren gegangen."
+      ],
+      [
+        "Ein Heft kostet Fr. 4.95. Du kaufst acht. Welcher Überschlag in Franken passt besser?",
+        "40",
+        "32",
+        "Vergleiche den Stückpreis mit ganzen Franken.",
+        "Zu fünf Franken fehlen bei jedem Heft nur fünf Rappen.",
+        "Acht mal fünf gibt 40 Franken. 32 Franken würden zu vier Franken pro Heft passen."
+      ],
+      [
+        "Ein Lauf hat drei Strecken von 995 m, 508 m und 492 m. Welche Gesamtlänge in Metern liegt näher?",
+        "2000",
+        "2500",
+        "Suche zwei Strecken, die zusammen eine runde Zahl ergeben.",
+        "508 und 492 ergänzen sich zu tausend. Schätze die dritte Strecke.",
+        "Zur ersten Tausend kommen fast tausend Meter. 2000 liegt nur fünf Meter über der genauen Länge."
+      ]
+    ]
+  },
+  {
+    "id": "ma-4-reihen",
+    "vorwissen": "Du kannst für mehrere gleiche Gruppen die Gesamtzahl berechnen.",
+    "darstellung": "Zeichne für jede von drei Mützen eine Reihe. Male in jede Reihe je ein Feld für einen grünen und einen blauen Schal. Jedes der sechs Felder steht für eine mögliche Kombination.",
+    "fragen": [
+      [
+        "In vier Schachteln liegen je drei Stempel. Wie viele Stempel sind es zusammen?",
+        "12",
+        "7",
+        "Jede Schachtel zählt gleich viel.",
+        "Zwei Schachteln enthalten sechs Stempel. Verdopple diese Menge.",
+        "Zweimal sechs gibt zwölf. Vier und drei zusammenzuzählen würde die Gruppen übersehen."
+      ],
+      [
+        "Du kombinierst eines von sechs Deckbildern mit einer von vier Randfarben. Wie viele unterschiedliche Karten sind möglich?",
+        "24",
+        "10",
+        "Zu jedem Bild passen alle Randfarben.",
+        "Zeichne sechs Zeilen. Gib jeder Farbe eine eigene Spalte.",
+        "Sechs Zeilen mit vier Feldern ergeben 24 Karten. Zehn zählt nur die einzelnen Bilder und Farben."
+      ],
+      [
+        "96 Fenster verteilen sich gleichmässig auf acht Stockwerke. Wie viele Fenster hat ein Stockwerk?",
+        "12",
+        "11",
+        "Nutze die Verteilung von 80 Fenstern.",
+        "Zehn Fenster pro Stockwerk sind verteilt. Verteile auch die übrigen 16.",
+        "Zwei weitere pro Stockwerk ergeben zwölf. Mit elf je Stockwerk wären erst 88 verteilt."
+      ],
+      [
+        "Fünf Papierarten gibt es in je drei Mustern. Zu jeder Art kommen zwei neue Muster dazu. Wie viele Kombinationen gibt es nun?",
+        "25",
+        "17",
+        "Jede Papierart erhält beide neuen Muster.",
+        "Bestimme zuerst die neue Anzahl Muster pro Papierart.",
+        "Fünf Muster auf jeder der fünf Arten geben 25 Kombinationen. Die beiden neuen Muster kommen fünfmal hinzu."
+      ]
+    ]
+  },
+  {
+    "id": "ma-5-teilen",
+    "vorwissen": "Du kannst eine Menge in gleich grosse Gruppen teilen.",
+    "darstellung": "Stell dir 20 Perlen in fünf gleich grossen Schalen vor. Jede Schale ist ein Fünftel. Für zwei Fünftel nimmst du zwei Schalen, also zweimal vier Perlen.",
+    "fragen": [
+      [
+        "Zwölf Plättchen werden gleichmässig auf drei Felder verteilt. Wie viele liegen auf einem Feld?",
+        "4",
+        "3",
+        "Jedes Feld bekommt gleich viel.",
+        "Pro Runde legst du auf jedes Feld ein Plättchen. Eine Runde braucht drei Stück.",
+        "Nach vier Runden liegen alle zwölf. Drei ist die Anzahl der Felder."
+      ],
+      [
+        "Drei Viertel von 36 Aufklebern sind rund. Wie viele runde Aufkleber gibt es?",
+        "27",
+        "9",
+        "Berechne erst ein Viertel.",
+        "Teile 36 durch vier. Nimm von diesen Gruppen drei.",
+        "Ein Viertel sind neun. Drei Viertel sind dreimal neun, also 27."
+      ],
+      [
+        "Ein Streifen ist in 15 gleiche Teile geteilt. Zwei Fünftel der Länge sollen blau werden. Wie viele Teile färbst du?",
+        "6",
+        "5",
+        "Bündle die kleinen Teile zu Fünfteln.",
+        "In jedes Fünftel passen drei der kleinen Teile.",
+        "Zwei Gruppen mit je drei Teilen geben sechs. Die fünf bezeichnet alle Gruppen zusammen."
+      ],
+      [
+        "Acht grüne Karten sind zwei Drittel eines Stapels. Wie viele Karten hat der ganze Stapel?",
+        "12",
+        "24",
+        "Jetzt kennst du mehr als ein Drittel.",
+        "Teile die acht Karten in zwei gleiche Gruppen. Ergänze eine weitere Gruppe.",
+        "Ein Drittel sind vier, drei Drittel sind zwölf. 24 ergäbe sich, wenn acht ein einziges Drittel wäre."
+      ]
+    ]
+  },
+  {
+    "id": "ma-5-umfang",
+    "vorwissen": "Du kannst die vier Seiten eines Rechtecks benennen und ihre Längen addieren.",
+    "darstellung": "Lege einen Faden um ein Rechteck aus drei mal zwei Kärtchen. Der Faden folgt zehn kurzen Kanten. Innen liegen sechs Kärtchen. Der Rand und die bedeckte Fläche sind zwei verschiedene Dinge.",
+    "fragen": [
+      [
+        "Ein Quadrat hat Seiten von je 3 cm. Wie lang ist der ganze Rand in Zentimetern?",
+        "12",
+        "9",
+        "Fahre einmal ganz um das Quadrat.",
+        "Zähle vier gleich lange Seiten zusammen.",
+        "Viermal drei sind zwölf Zentimeter. Neun ist hier die Anzahl der Quadratzentimeter innen."
+      ],
+      [
+        "Ein rechteckiger Teppich ist 7 m lang und 4 m breit. Wie viele Meter Borte braucht der ganze Rand?",
+        "22",
+        "11",
+        "Die gegenüberliegenden Seiten sind gleich lang.",
+        "Eine lange und eine kurze Seite ergeben elf Meter. Was fehlt noch?",
+        "Auf der anderen Hälfte des Weges kommen nochmals elf hinzu. Der Umfang ist 22 Meter."
+      ],
+      [
+        "Ein Rechteck hat 26 cm Umfang. Die beiden langen Seiten sind je 8 cm lang. Wie lang ist eine kurze Seite in Zentimetern?",
+        "5",
+        "10",
+        "Ziehe zuerst beide bekannten Seiten ab.",
+        "26 minus 16 lässt zehn Zentimeter für zwei gleich lange Seiten.",
+        "Zehn durch zwei sind fünf Zentimeter. Zehn ist die Länge beider Seiten zusammen."
+      ],
+      [
+        "Ein rechteckiger Garten ist 5 m lang und 3 m breit. Er erhält rundherum einen Zaun. Ein 2 m breiter Eingang bleibt frei. Wie viele Meter Zaun brauchst du?",
+        "14",
+        "16",
+        "Der Eingang gehört zum Rand, bleibt aber ohne Zaun.",
+        "Addiere zweimal fünf und zweimal drei. Ziehe dann die Breite der Öffnung ab.",
+        "Der Rand ist 16 Meter lang. Zwei Meter bleiben frei, also brauchst du 14 Meter Zaun."
+      ]
+    ]
+  },
+  {
+    "id": "ma-5-reihen",
+    "vorwissen": "Du kannst mit Zehnerzahlen multiplizieren und einen Unterschied ausgleichen.",
+    "darstellung": "Male vier Reihen mit je zehn Kästchen. Decke die letzte Spalte ab. Nun hat jede Reihe neun Kästchen. Von den 40 Kästchen sind vier verdeckt, 36 bleiben sichtbar.",
+    "fragen": [
+      [
+        "Wie viel ist dreimal 20?",
+        "60",
+        "23",
+        "Zähle in Zwanzigerschritten.",
+        "Zweimal 20 sind 40. Nimm noch eine Gruppe dazu.",
+        "40 plus 20 ergibt 60. Die drei sagt, wie oft die 20 vorkommt."
+      ],
+      [
+        "Sieben Beutel enthalten je 29 Perlen. Wie viele sind es zusammen?",
+        "203",
+        "209",
+        "Nutze die Nähe zu 30.",
+        "Sieben mal 30 ergibt 210. In jedem Beutel fehlt gegenüber 30 eine Perle.",
+        "Ziehe sieben ab, eine Perle pro Beutel. Das ergibt 203. 209 berücksichtigt nur einen Beutel."
+      ],
+      [
+        "Eine rechteckige Fläche ist 12 Felder breit und 51 Felder hoch. Wie viele Felder bedecken die Fläche?",
+        "612",
+        "601",
+        "Zerlege die Höhe in zwei Teile.",
+        "Die ersten 50 Reihen haben zusammen 600 Felder. Wie breit ist die letzte Reihe?",
+        "Die weitere Reihe enthält zwölf Felder. 600 plus zwölf ergibt 612. Eine Reihe ist hier mehr als ein Feld."
+      ],
+      [
+        "Eine Maschine verpackt in neun Minuten 891 Karten. In jeder Minute schafft sie gleich viele. Wie viele Karten sind es pro Minute?",
+        "99",
+        "91",
+        "Vergleiche mit neunmal 100.",
+        "Bis 900 fehlen insgesamt neun Karten. Verteile den Unterschied auf neun Minuten.",
+        "Pro Minute ist das eines weniger als 100. Neunmal 99 ergibt 891. Neunmal 91 ergäbe nur 819."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-5-komma-zusatz",
+    "vorwissen": "Du weisst, dass ein Franken 100 Rappen hat.",
+    "darstellung": "Zwei gleich teure Bälle kosten Fr. 5.10. Denke in Rappen. Halbiere erst 500, dann zehn. Ein Ball kostet 255 Rappen. Drei kosten 765 Rappen, also Fr. 7.65.",
+    "fragen": [
+      [
+        "Wie viele Rappen sind Fr. 2.05?",
+        "205",
+        "250",
+        "Beachte die Null nach dem Punkt.",
+        "Zwei Franken sind 200 Rappen. Lies die beiden letzten Stellen als Rappen.",
+        "Zu den 200 kommen fünf Rappen. 250 Rappen wären Fr. 2.50."
+      ],
+      [
+        "Vier gleiche Karten kosten Fr. 6.40. Wie viele Rappen kostet eine Karte?",
+        "160",
+        "150",
+        "Suche den Preis für ein Stück.",
+        "Verteile 600 Rappen auf vier Karten, dann die restlichen 40 Rappen.",
+        "150 und zehn ergeben 160 Rappen pro Karte. Nur 150 würde die 40 Rappen weglassen."
+      ],
+      [
+        "An einem Stand kosten drei gleiche Brötli Fr. 4.50. Wie viele Rappen kosten sieben davon?",
+        "1050",
+        "900",
+        "Der Stückpreis bleibt gleich.",
+        "450 Rappen durch drei gibt 150. Rechne zuerst den Preis für sechs aus.",
+        "Sechs kosten 900 Rappen. Für sieben kommen 150 dazu. Das sind 1050 Rappen."
+      ],
+      [
+        "Fünf gleiche Hefte kosten Fr. 8.75. Du zahlst für zwei mit fünf Franken. Wie viele Rappen erhältst du zurück?",
+        "150",
+        "350",
+        "Gesucht ist das Rückgeld.",
+        "875 geteilt durch fünf gibt 175 Rappen pro Heft. Bestimme den Preis für zwei.",
+        "Zwei Hefte kosten 350 Rappen. Von 500 bleiben 150 Rappen als Rückgeld."
+      ]
+    ]
+  },
+  {
+    "id": "ma-6-mittelwert",
+    "vorwissen": "Du kannst mehrere Werte addieren und die Summe gleichmässig verteilen.",
+    "darstellung": "Stelle Türme aus zwei, vier und neun Würfeln nebeneinander. Gib vom höchsten Turm drei Würfel an den kleinsten und einen an den mittleren. Alle drei sind jetzt fünf Würfel hoch. Die Gesamtzahl bleibt 15.",
+    "fragen": [
+      [
+        "Zwei Kinder haben vier und acht Marken. Sie verteilen alle Marken gleich. Wie viele hat dann jedes?",
+        "6",
+        "4",
+        "Alle Marken bleiben im Spiel.",
+        "Zähle beide Mengen zusammen. Halbiere die Summe.",
+        "Zwölf geteilt durch zwei ist sechs. Vier ist nur der kleinere Ausgangswert."
+      ],
+      [
+        "In drei Runden erzielst du 11, 14 und 20 Punkte. Wie viele sind es im Durchschnitt pro Runde?",
+        "15",
+        "14",
+        "Verteile alle Punkte neu auf die drei Runden.",
+        "11 und 14 geben 25. Addiere 20 und teile durch drei.",
+        "45 geteilt durch drei ergibt 15 Punkte. 14 liegt beim Sortieren in der Mitte, ist aber nicht der Durchschnitt."
+      ],
+      [
+        "Ein Balkenbild zeigt vier Tage mit 7, 8, 10 und 11 Ausleihen. Bei welcher Höhe läge eine waagrechte Linie für die durchschnittliche Zahl pro Tag?",
+        "9",
+        "10",
+        "Stell dir vier gleich hohe Balken vor.",
+        "Sieben und elf zusammen ergeben 18. Addiere auch die beiden anderen Werte.",
+        "8 und 10 ergeben nochmals 18. Verteilt man 36 auf vier Balken, erreicht jeder neun."
+      ],
+      [
+        "Vier Wochen lang sind im Schnitt 18 Leseminuten pro Woche geplant. Bisher waren es 13, 17 und 22 Minuten. Wie viele Minuten fehlen zum Ziel?",
+        "20",
+        "18",
+        "Rechne vom geplanten Mittelwert zur Gesamtdauer zurück.",
+        "Viermal 18 sind 72 Minuten. Zähle die drei bekannten Zeiten zusammen.",
+        "52 Minuten sind erreicht. Bis 72 fehlen 20. Nur 18 weitere Minuten ergäben insgesamt 70."
+      ]
+    ]
+  },
+  {
+    "id": "mathematik-6-plaene-zusatz",
+    "vorwissen": "Du kannst eine Strecke auf dem Plan mit einer angegebenen Regel in eine echte Länge umrechnen.",
+    "darstellung": "Ein Zentimeter auf dem Plan bedeutet zwei Meter in Wirklichkeit. Ein Quadratzentimeter steht dann für ein Quadrat von zwei mal zwei Metern. Darin haben vier Quadratmeter Platz.",
+    "fragen": [
+      [
+        "Im Plan entspricht 1 cm genau 3 m. Wie viele Meter stellt eine Linie von 4 cm dar?",
+        "12",
+        "7",
+        "Jeder Zentimeter zählt gleich viel.",
+        "Zähle viermal drei Meter.",
+        "Vier Dreierschritte ergeben zwölf Meter. Die drei ist ein Faktor für jeden Zentimeter."
+      ],
+      [
+        "Ein rechteckiger Hof misst im Plan 5 cm mal 3 cm. Jeder Zentimeter bedeutet 2 m. Wie viele Quadratmeter hat der Hof?",
+        "60",
+        "30",
+        "Vergrössere beide Seiten.",
+        "Fünf Zentimeter entsprechen zehn Metern. Rechne auch die Breite um.",
+        "Zehn mal sechs sind 60 Quadratmeter. 30 erhält man, wenn nur eine Seite verdoppelt wird."
+      ],
+      [
+        "Eine Wiese füllt auf der Karte acht Rasterfelder. Jedes Feld ist in Wirklichkeit 5 m lang und 5 m breit. Wie viele Quadratmeter hat die Wiese?",
+        "200",
+        "40",
+        "Bestimme die Fläche eines Feldes.",
+        "Ein Feld enthält fünf Reihen zu je fünf Quadratmetern.",
+        "Achtmal 25 sind 200 Quadratmeter. Fünf Meter ist nur eine Seitenlänge."
+      ],
+      [
+        "Ein rechteckiger Platz misst im Plan 6 cm mal 4 cm. Ein Zentimeter steht für 3 m. Wie viele Quadratmeter sind die Hälfte des Platzes?",
+        "108",
+        "36",
+        "Erst umrechnen, dann die Fläche teilen.",
+        "Die Seiten messen 18 m und 12 m. Halbiere eine Seite für die halbe Fläche.",
+        "18 mal sechs ergibt 108 Quadratmeter. Der Massstab wirkt bei Länge und Breite."
+      ]
+    ]
+  },
+  {
+    "id": "ma-6-reihen",
+    "vorwissen": "Du weisst, dass beide Seiten einer Gleichung denselben Wert haben müssen.",
+    "darstellung": "Lege links und rechts dieselbe Menge auf eine gedachte Waage. Wenn du rechts einen Zehner von einem Stapel auf den anderen schiebst, bleibt das Gleichgewicht erhalten. Die zwei Stapel rechts verändern sich in entgegengesetzte Richtungen.",
+    "fragen": [
+      [
+        "Welche Zahl fehlt bei 9 + 6 = 10 + □?",
+        "5",
+        "15",
+        "Das Kästchen steht nur für einen Teil.",
+        "Links ergeben sich 15. Rechts gibt es bereits zehn.",
+        "Zehn plus fünf ergibt ebenfalls 15. Mit 15 in der Lücke stünde rechts 25."
+      ],
+      [
+        "Welche Zahl macht 397 + 268 = 400 + □ richtig?",
+        "265",
+        "271",
+        "Achte auf die Änderung von 397 zu 400.",
+        "Der erste Summand wächst um drei. Gleiche das beim zweiten aus.",
+        "268 minus drei ergibt 265. Würden beide Zahlen wachsen, wäre die Summe rechts zu gross."
+      ],
+      [
+        "Zwei Regale enthalten gleich viele Bücher. In einem stehen 485 oben und 329 unten. Im anderen stehen oben 500. Wie viele stehen dort unten?",
+        "314",
+        "344",
+        "Die Gesamtzahl pro Regal bleibt gleich.",
+        "Oben stehen im zweiten Regal 15 mehr. Überlege, was das für unten bedeutet.",
+        "Unten müssen es 15 weniger sein. 329 minus 15 ergibt 314. Beide Regale haben 814 Bücher."
+      ],
+      [
+        "Beide Waagschalen sollen 950 g tragen. Links liegen 625 g und 325 g. Rechts liegt ein Gewicht von 590 g. Wie viele Gramm fehlen rechts?",
+        "360",
+        "290",
+        "Vergleiche die grösseren Gewichte.",
+        "590 g sind 35 g weniger als 625 g. Gleiche den Unterschied beim kleineren Gewicht aus.",
+        "325 plus 35 gibt 360. Damit sind rechts 590 plus 360, also genau 950 Gramm."
+      ]
+    ]
+  },
+  {
+    "id": "ma-6-preise",
+    "vorwissen": "Du kannst einen Gesamtpreis in gleich grosse Einzelpreise zerlegen.",
+    "darstellung": "Zeichne sechs Kästchen für sechs gleiche Kinobillette. Über drei davon steht Fr. 27. Jedes Kästchen zählt neun Franken. Bei sechs Kästchen verdoppelt sich der Preis auf Fr. 54.",
+    "fragen": [
+      [
+        "Drei gleiche Bälle kosten 24 Franken. Wie viele Franken kostet einer?",
+        "8",
+        "21",
+        "Alle drei Bälle sind gleich teuer.",
+        "Verteile 24 Franken auf drei gleich grosse Gruppen.",
+        "Acht Franken pro Ball ergeben zusammen 24 Franken. Die drei ist eine Stückzahl, kein Rabatt."
+      ],
+      [
+        "Fünf gleiche Eintritte kosten 65 Franken. Wie viele Franken kosten acht Eintritte zum selben Stückpreis?",
+        "104",
+        "68",
+        "Suche zuerst den Preis pro Eintritt.",
+        "65 durch fünf gibt 13. Für drei weitere Eintritte kommen dreimal 13 Franken dazu.",
+        "65 plus 39 ergibt 104 Franken. Drei zusätzliche Eintritte erhöhen den Preis um mehr als drei Franken."
+      ],
+      [
+        "Ein Preisschild nennt 42 Franken für sechs gleiche Hefte. Mit 50 Franken kaufst du vier davon. Wie viele Franken bleiben dir?",
+        "22",
+        "28",
+        "Trenne den Kaufpreis vom Restbetrag.",
+        "Ein Heft kostet sieben Franken. Berechne den Preis für vier.",
+        "Vier Hefte kosten 28 Franken. Von 50 Franken bleiben 22 übrig."
+      ],
+      [
+        "Vier gleiche Billette kosten zusammen 72 Franken. Beim Kauf von sechs gibt es einmal 10 Franken Rabatt auf die Summe. Wie viele Franken kosten dann sechs?",
+        "98",
+        "48",
+        "Ziehe den Rabatt nur einmal ab.",
+        "Ein Billett kostet 18 Franken. Berechne zuerst den normalen Preis für sechs.",
+        "108 minus zehn ergibt 98 Franken. 48 würde zu zehn Franken Rabatt auf jedes einzelne Billett passen."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-1-laute-zusatz",
+    "vorwissen": "Du kannst ein Wort langsam sagen und auf seinen Klang hören.",
+    "darstellung": "Sag «Land» und «Luft». Am Anfang streckt sich die Zunge bei beiden zum gleichen L. Sag nun «Land» und «Sand». Am Ende klingen beide gleich.",
+    "fragen": [
+      [
+        "Welches Wort fängt mit dem Laut «fff» an?",
+        "Fisch",
+        "Tisch",
+        "Sprich beide Wörter langsam.",
+        "Puste die Luft sanft zwischen Zähnen und Unterlippe hervor. Welches Wort beginnt so?",
+        "Fisch beginnt mit fff. Beim Tisch hörst du zuerst ein kurzes T."
+      ],
+      [
+        "Was beginnt wie «Nase»?",
+        "Nuss",
+        "Hase",
+        "Höre nur auf den Anfang.",
+        "Halte den ersten Laut von «Nase» etwas länger.",
+        "Nase und Nuss beginnen mit N. Hase reimt sich auf Nase, beginnt aber mit H."
+      ],
+      [
+        "Ein Reim fehlt. «Schau, da ist die kleine Maus. Sie läuft in das grosse …» Was reimt sich auf «Maus»?",
+        "Haus",
+        "Mond",
+        "Jetzt zählt das Ende.",
+        "Sag «Maus» und beide Wörter laut. Was klingt ab «au» gleich?",
+        "Maus und Haus enden beide auf «aus». Mond hat nur denselben Anfang wie Maus."
+      ],
+      [
+        "Die Kiste trägt das Zeichen einer Rose. Nur Wörter mit dem gleichen ersten Laut dürfen hinein. Was passt?",
+        "Rad",
+        "Dose",
+        "Höre an den Wortanfang.",
+        "Sag zuerst «Rose» und dann jedes der beiden Wörter.",
+        "Rad beginnt wie Rose mit R. Dose klingt am Ende wie Rose."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-1-silben-v1",
+    "vorwissen": "Du kannst ein Wort langsam in Sprechstücke teilen.",
+    "darstellung": "Tippe beim Sprechen von «Tomate» dreimal auf den Tisch. To, ma, te sind drei Silben in einem Wort. In «Tomate und Reis» gehört das Wort «und» schon nicht mehr zur Tomate.",
+    "fragen": [
+      [
+        "Welches Wort sprichst du in zwei Silben?",
+        "Sofa",
+        "Schild",
+        "Klopfe beim Sprechen mit.",
+        "Sprich «So» und dann «fa». Vergleiche mit «Schild».",
+        "So und fa geben zwei Silben. Schild hat nur eine."
+      ],
+      [
+        "Im Korb liegen eine Melone und ein Apfel. Welches Wort hat drei Silben?",
+        "Melone",
+        "Apfel",
+        "Klatsche zu jedem Wort.",
+        "Sprich die Namen der Früchte langsam und zähle die Sprechstücke.",
+        "Me, lo, ne sind drei Silben. Ap, fel sind zwei."
+      ],
+      [
+        "«Das Lama ruht. Der Elefant trinkt.» Welcher Tiername hat so viele Silben wie «Papagei»?",
+        "Elefant",
+        "Lama",
+        "Zähle zuerst die Silben von «Papagei».",
+        "Pa, pa, gei hat drei Sprechstücke. Klopfe nun die Tiernamen.",
+        "E, le, fant hat auch drei Silben. La, ma hat zwei."
+      ],
+      [
+        "Auf einer Karte steht «Rote Rose». Wie viele Silben hörst du insgesamt?",
+        "4",
+        "2",
+        "Zähle alle Sprechstücke.",
+        "«Rote» hat schon zwei Silben. Klatsche auch «Rose».",
+        "Ro, te und Ro, se geben zusammen vier Silben. Zwei ist die Zahl der Wörter."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-2-nomen-zusatz",
+    "vorwissen": "Du kannst einen Gegenstand benennen und seine Farbe oder Form angeben.",
+    "darstellung": "Lege einen runden und einen eckigen Knopf vor dich. Sagst du nur «Knopf», kommen beide infrage. Mit «der runde Knopf» zeigst du genau auf einen.",
+    "fragen": [
+      [
+        "Da liegt ein weisser Stein. Welches Wort sagt, was für ein Ding da liegt?",
+        "Stein",
+        "weisser",
+        "Frage dich, was du in die Hand nehmen könntest.",
+        "Vervollständige «Da liegt ein …» mit dem Namen des Dings.",
+        "Stein nennt den Gegenstand. «Weisser» beschreibt seine Farbe."
+      ],
+      [
+        "Zwei Taschen sind blau. Nur eine hat Punkte. Welche Bitte meint genau diese Tasche?",
+        "Gib mir die gepunktete Tasche.",
+        "Gib mir die blaue Tasche.",
+        "Suche den Unterschied.",
+        "Könnte jemand nach deiner Bitte auch die andere Tasche bringen?",
+        "Nur eine Tasche hat Punkte. Blau sind beide."
+      ],
+      [
+        "Du suchst das Bild mit mehreren kleinen Booten. Welcher Text passt?",
+        "Die kleinen Boote",
+        "Das kleine Boot",
+        "Achte auf die Anzahl.",
+        "Lies zuerst den Artikel, dann das Ende des Namens.",
+        "«Die kleinen Boote» meint mehrere. «Das kleine Boot» meint eines."
+      ],
+      [
+        "In einer Schachtel liegen ein grosser Stern, ein kleiner Stern und ein kleiner Mond. Welcher Hinweis lässt nur eine Form übrig?",
+        "Der kleine Stern",
+        "Die kleine Form",
+        "Prüfe jedes Wort am Inhalt der Schachtel.",
+        "Schliesse zuerst die grosse Form aus. Was unterscheidet die beiden anderen?",
+        "Die Grösse allein passt noch zu Stern und Mond. Klein und Stern zusammen treffen nur einmal zu."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-2-ablauf-v1",
+    "vorwissen": "Du kannst sagen, was zuerst passiert und was danach kommt.",
+    "darstellung": "Zeichne zwei Kästchen. Links ist der Anfang, rechts das Ende. Bei «Nach dem Essen räume ich ab» gehört das Essen nach links und das Abräumen nach rechts.",
+    "fragen": [
+      [
+        "«Zuerst zeichne ich. Dann singe ich.» Was mache ich am Anfang?",
+        "Ich zeichne.",
+        "Ich singe.",
+        "Suche das Wort für den Anfang.",
+        "Schau direkt hinter «zuerst».",
+        "Das Zeichnen kommt zuerst. «Dann» zeigt, dass das Singen folgt."
+      ],
+      [
+        "«Nach dem Lesen lege ich das Buch weg.» Was geschieht später?",
+        "Das Buch weglegen",
+        "Das Buch lesen",
+        "Achte auf «nach».",
+        "Überlege, was schon vorbei ist, wenn das Buch weggelegt wird.",
+        "Das Lesen ist dann fertig. Das Weglegen folgt darauf."
+      ],
+      [
+        "Die Antwort ist «Bevor wir essen». Welche Frage passt?",
+        "Wann deckt ihr den Tisch?",
+        "Wer deckt den Tisch?",
+        "Die Antwort nennt eine Zeit.",
+        "Versuche, mit einem Namen zu antworten. Zu welcher Frage würde das passen?",
+        "«Wann» fragt nach der Zeit. Auf «wer» müsste jemand genannt werden."
+      ],
+      [
+        "«Bevor der Zug losfährt, schliessen sich die Türen.» Was würdest du im ersten Bild zeichnen?",
+        "Die Türen schliessen sich.",
+        "Der Zug fährt los.",
+        "Die erste Handlung im Satz muss nicht zuerst passieren.",
+        "Frage, was vor der Abfahrt passiert.",
+        "«Bevor» sagt, dass die Abfahrt später kommt. Die Türen schliessen sich zuerst."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-3-verb-v1",
+    "vorwissen": "Du erkennst ein Wort, das sagt, was jemand tut.",
+    "darstellung": "Spiele eine Bewegung vor und gib dazu einen Auftrag. Bei «Ich winke» wird das Verb im Auftrag zu «Winke!». Der Auftrag sagt der anderen Person, was sie tun soll.",
+    "fragen": [
+      [
+        "«Lio faltet ein Blatt.» Welches Wort nennt die Tätigkeit?",
+        "faltet",
+        "Blatt",
+        "Was macht Lio?",
+        "Stell dir die Bewegung mit den Händen vor.",
+        "«Faltet» sagt, was Lio tut. «Blatt» nennt das Material."
+      ],
+      [
+        "Du machst aus «Du malst einen Kreis» einen Auftrag an ein Kind. Was passt?",
+        "Male einen Kreis!",
+        "Malen einen Kreis!",
+        "Sprich das Kind direkt an.",
+        "Probiere den Auftrag nach «Bitte» aus.",
+        "«Bitte male einen Kreis» passt zur Anrede an ein Kind. «Malen» ist die Grundform."
+      ],
+      [
+        "Auf einem Bild liegt ein Bauklotz rechts vom Turm. Auf dem nächsten liegt er oben auf dem Turm. Welcher Auftrag verbindet die Bilder?",
+        "Lege den Klotz auf den Turm.",
+        "Lege den Klotz neben den Turm.",
+        "Achte auf den neuen Ort.",
+        "Zeige auf die oberste Stelle des Turms. Welches Wort führt dorthin?",
+        "«Lege» gibt die Handlung an. «Auf» führt nach oben, «neben» führt an die Seite."
+      ],
+      [
+        "Aus «Ihr dreht das Blatt um» soll ein Auftrag an mehrere Kinder werden. Was sagst du?",
+        "Dreht das Blatt um!",
+        "Dreh das Blatt um!",
+        "Wie viele Kinder spricht «ihr» an?",
+        "Streiche «ihr» und höre auf die Endung des Verbs.",
+        "«Dreht» passt zu mehreren Kindern. «Dreh» richtet sich an eines."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-3-perspektive-v1",
+    "vorwissen": "Du kannst unterscheiden, wer spricht und über wen gesprochen wird.",
+    "darstellung": "Gib einer Spielfigur eine Sprechblase. Darin steht «Ich trage einen Hut». Unter das Bild schreibst du als Betrachter «Die Figur trägt einen Hut». Der Hut bleibt gleich, die Stimme wechselt.",
+    "fragen": [
+      [
+        "Ein Hase sagt «Ich bin müde.» Wer ist hier «ich»?",
+        "Der Hase",
+        "Die Person, die vorliest",
+        "Suche die Stimme in der Geschichte.",
+        "Denk dir eine Sprechblase über dem Tier.",
+        "Der Hase spricht über sich selbst. Die vorlesende Person gibt ihm nur eine Stimme."
+      ],
+      [
+        "Ein Drachen erzählt selbst von seinem Flug. Wie beginnt sein Bericht?",
+        "Ich schwebe an einer Schnur.",
+        "Der Drachen schwebt an einer Schnur.",
+        "Schlüpfe in die Rolle des Drachens.",
+        "Stell dir vor, der Drachen beschreibt seinen eigenen Flug mit «ich».",
+        "«Ich schwebe» klingt aus seiner Sicht. «Der Drachen schwebt» beschreibt ihn von aussen."
+      ],
+      [
+        "«Liebe Klasse, ich zeige den Gästen heute unser Museum.» Wer schreibt diese Karte?",
+        "Jemand, der die Gäste führt",
+        "Jemand, der sich führen lässt",
+        "Achte darauf, wer etwas zeigt.",
+        "Ersetze «ich» gedanklich durch «die Person auf der Karte».",
+        "Wer schreibt, zeigt das Museum. Die Gäste lassen sich etwas zeigen."
+      ],
+      [
+        "«Ich stehe am Ufer. Mein Bruder sitzt im Boot und winkt mir zu.» Nun erzählt der Bruder mit «ich». Welcher Satz passt?",
+        "Vom Boot aus winke ich zum Ufer.",
+        "Vom Ufer aus winke ich zum Boot.",
+        "Wechsle in Gedanken den Standort.",
+        "Suche zuerst, wo sich der Bruder befindet.",
+        "Der Bruder ist auf dem Boot. Aus seiner Sicht geht der Gruss zum Ufer."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-3-wortbau-v1",
+    "vorwissen": "Du kannst in einem langen Wort zwei kürzere Wörter entdecken.",
+    "darstellung": "Schreibe «Schnee» und «Ball» auf zwei Zettel. Zusammen wird daraus «Schneeball». Das hintere Wort gibt die Art an. Vertauscht man die Zettel, steht hinten plötzlich «Schnee».",
+    "fragen": [
+      [
+        "Welche zwei Wörter stecken in «Baumhaus»?",
+        "Baum und Haus",
+        "Bau und Maus",
+        "Lies das ganze Wort in zwei Teilen.",
+        "Trenne es direkt vor dem H.",
+        "Vor dem H steht Baum, danach Haus. Das M gehört zu Baum."
+      ],
+      [
+        "Was für ein Gegenstand ist ein «Schuhkarton»?",
+        "Ein Karton",
+        "Ein Schuh",
+        "Achte auf das letzte Wort.",
+        "Stell dir vor, du legst die Schuhe hinein.",
+        "Ein Schuhkarton ist ein Karton für Schuhe. Das hintere Wort gibt die Art des Gegenstands an."
+      ],
+      [
+        "Die Karten «Tisch» und «Tennis» liegen vor dir. Wie legst du sie zusammen, wenn du die Sportart meinst?",
+        "Tischtennis",
+        "Tennistisch",
+        "Was steht im langen Wort ganz hinten?",
+        "Du suchst ein Spiel. Es ist eine besondere Art von Tennis.",
+        "Tischtennis endet auf Tennis und nennt das Spiel. Tennistisch endet auf Tisch und nennt einen Gegenstand."
+      ],
+      [
+        "Für «Wal…weg» suchst du den letzten Buchstaben im ersten Teil. Gemeint ist ein Weg zwischen Bäumen. Welches Wort hilft beim Prüfen?",
+        "Wälder",
+        "Wellen",
+        "Verlängere das Wort für den Ort.",
+        "Sprich die Mehrzahl von «Wald» langsam.",
+        "Bei «Wälder» hörst du ein d vor dem e. Deshalb schreibst du Waldweg. Wellen gehören zu einem anderen Wort."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-4-hinweis-v1",
+    "vorwissen": "Du kannst in einem Satz die Wörter finden, die eine Frage direkt beantworten.",
+    "darstellung": "Denke an eine Lupe und eine Denkblase. Unter die Lupe kommt der Satz «Die Strasse glänzt». In der Denkblase steht «Vielleicht hat es geregnet». Für die Vermutung sind auch andere Erklärungen möglich.",
+    "fragen": [
+      [
+        "«Neben der Bank wächst ein Ahorn.» Wo wächst der Ahorn laut Text?",
+        "Neben der Bank",
+        "Hinter der Bank",
+        "Suche die Stelle zum Ort.",
+        "Lies die drei Wörter vor «wächst».",
+        "«Neben der Bank» steht genau so im Text. Eine Stelle dahinter wird nicht genannt."
+      ],
+      [
+        "«Auf dem Tisch liegt ein angebissenes Brot. Die Tür ist offen.» Was ist sicher?",
+        "Vom Brot fehlt ein Stück.",
+        "Ein Hund war im Zimmer.",
+        "Prüfe, welche Aussage ein Wort aus dem Text erklärt.",
+        "Überlege, was «angebissen» bedeutet. Wer hat das getan?",
+        "Ein angebissenes Brot hat eine Bissstelle. Wer davon gegessen hat, steht nicht da."
+      ],
+      [
+        "Du liest drei Notizen. «Kisten füllen. Bücher nach Themen sortieren. Regale im neuen Leseraum einräumen.» Welche Überschrift deckt alle drei ab?",
+        "Bücher ziehen um",
+        "So füllt man eine Kiste",
+        "Suche etwas, das Anfang und Ende verbindet.",
+        "Vergleiche die Kisten am Anfang mit dem neuen Ort am Schluss.",
+        "Der Umzug umfasst Packen, Sortieren und Einräumen. Die Kiste beschreibt nur einen Teil."
+      ],
+      [
+        "«Wir säten Kresse. Nach wenigen Tagen wuchs das erste Grün. Erst in der zweiten Woche ernteten wir die Blättchen.» Welche Notiz passt?",
+        "Erste Ernte in Woche zwei",
+        "Erste Ernte nach zwei Tagen",
+        "Suche die Zeitangabe zur Ernte.",
+        "Unterscheide das erste Grün vom Ernten der Blätter.",
+        "Erst in der zweiten Woche wird die Kresse geerntet. Das erste Grün zeigt das Wachstum."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-4-zeit-v1",
+    "vorwissen": "Du kannst eine Geschichte so erzählen, als wäre sie schon geschehen.",
+    "darstellung": "Stelle zwei Figuren auf eine Zeitlinie. Die Figur bei «jetzt» ruft «Ich renne». Die Figur bei «damals» erzählt «Ich rannte». Ein Wechsel der Verbform zeigt die andere Zeit.",
+    "fragen": [
+      [
+        "In welchem Satz steht das Verb im Präteritum?",
+        "Der Hund bellte.",
+        "Der Hund bellt.",
+        "Welcher Satz erzählt von früher?",
+        "Vergleiche die Enden der beiden Verben.",
+        "«Bellte» ist die einfache Vergangenheit. «Bellt» steht in der Gegenwart."
+      ],
+      [
+        "«Wir erreichten den See. Dort … ein Schwan.» Welche Form führt die Erzählung im Präteritum fort?",
+        "schwamm",
+        "schwimmt",
+        "Bleibe in der Zeit des ersten Satzes.",
+        "Setze beide Wörter nach «Damals» ein und prüfe die Verbform.",
+        "«Schwamm» ist das Präteritum von «schwimmen». «Schwimmt» würde in die Gegenwart wechseln."
+      ],
+      [
+        "Auf der Bühnenkarte steht «Das Licht geht aus». Der Bericht darüber soll im Präteritum stehen. Wie lautet er?",
+        "Das Licht ging aus.",
+        "Das Licht ist ausgegangen.",
+        "Beide Sätze sprechen von früher. Achte auf die verlangte Form.",
+        "Prüfe, ob die Form mit einem Hilfsverb gebildet wird.",
+        "«Ging» ist das Präteritum von «gehen». «Ist ausgegangen» steht im Perfekt."
+      ],
+      [
+        "«Eine Tür knarrte. Ein Schatten huschte vorbei.» Du willst den zweiten Satz mit «Plötzlich» beginnen und das Präteritum behalten. Was passt?",
+        "Plötzlich huschte ein Schatten vorbei.",
+        "Plötzlich huscht ein Schatten vorbei.",
+        "Ändere nur den Satzanfang und die Wortstellung.",
+        "Suche im alten Satz das Verb. Behalte seine Form bei.",
+        "«Huschte» erzählt weiterhin von damals. «Huscht» steht im Präsens."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-5-fakten-zusatz",
+    "vorwissen": "Du kannst zwischen einer nachprüfbaren Angabe und einer persönlichen Wertung unterscheiden.",
+    "darstellung": "Stell dir einen Messstab und eine Sprechblase vor. Die Länge einer Sitzbank kannst du messen. Ob du sie bequem findest, schreibst du in die Sprechblase. Ein anderes Kind darf sie anders beurteilen.",
+    "fragen": [
+      [
+        "Welche Aussage kannst du mit einem Massband überprüfen?",
+        "Das Brett ist 80 cm lang.",
+        "Das Brett ist zu lang für meinen Geschmack.",
+        "Welche Aussage hat ein festes Mass?",
+        "Überlege, was ein Massband tatsächlich anzeigt.",
+        "80 cm ist ein überprüfbarer Wert. Das Massband verrät keine Vorlieben."
+      ],
+      [
+        "«Der Chor hat 23 Mitglieder. Das schönste Lied singt der Chor zuletzt.» Welche Angabe kannst du mit der Mitgliederliste prüfen?",
+        "Die Zahl der Mitglieder",
+        "Die Schönheit des Liedes",
+        "Was steht auf einer Mitgliederliste?",
+        "Stelle dir für jede Person einen Eintrag vor.",
+        "Du kannst die Einträge zählen und die Zahl 23 prüfen. Das schönste Lied kann für jeden anders sein."
+      ],
+      [
+        "Ein Plakat sagt «Die spannendste Ausstellung im Ort. Geöffnet von 10 bis 16 Uhr.» Was gehört ohne Werbeurteil in den Kalender?",
+        "Öffnungszeit von 10 bis 16 Uhr",
+        "Spannendste Ausstellung im Ort",
+        "Trenne die Terminangabe von der Wertung.",
+        "Prüfe, welche Wörter eine Uhrzeit beschreiben.",
+        "Die Öffnungszeit ist nachprüfbar. «Spannendste» bewertet das Erlebnis."
+      ],
+      [
+        "Zehn Kinder wurden befragt. Sechs bevorzugen den roten Ball, vier den gelben. Welcher Satz hält das Ergebnis ohne eigenes Urteil fest?",
+        "Sechs von zehn wählen Rot.",
+        "Der rote Ball ist der beste.",
+        "Was kann man am Zählblatt ablesen?",
+        "Unterscheide eine gezählte Vorliebe von der Qualität eines Balls.",
+        "Die Abstimmung zeigt sechs Stimmen für Rot. Sie bestimmt nicht, welcher Ball für jeden Zweck am besten ist."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-5-bezug-v1",
+    "vorwissen": "Du kannst ein Nomen in einem Satz durch ein passendes Pronomen ersetzen.",
+    "darstellung": "Ziehe einen Pfeil zurück. In «Das Boot schwankt. Es ist voll.» zeigt «es» auf «das Boot». Lies die Stelle noch einmal mit dem ganzen Namen. So prüfst du den Bezug.",
+    "fragen": [
+      [
+        "«Der Igel schläft. Er liegt im Laub.» Wer ist mit «er» gemeint?",
+        "Der Igel",
+        "Das Laub",
+        "Suche das passende Wort mit Artikel.",
+        "«Er» ersetzt hier ein Wort mit dem Artikel «der».",
+        "Der Igel ist gemeint. Für das Laub würde «es» passen."
+      ],
+      [
+        "«Die Sängerin begrüsst die Gäste. Sie klatschen.» Auf wen verweist «sie»?",
+        "Auf die Gäste",
+        "Auf die Sängerin",
+        "Auch die Form des Verbs hilft.",
+        "Setze beide Gruppen mit «klatschen» ein. Bei welcher stimmt die Zahl?",
+        "«Die Gäste klatschen» passt zur Mehrzahl. Eine Sängerin allein klatscht."
+      ],
+      [
+        "Auf einem Bild siehst du ein Rad und eine Kiste. Der Satz darunter lautet «Es liegt auf der Seite». Welcher Gegenstand ist gemeint?",
+        "Das Rad",
+        "Die Kiste",
+        "Ergänze die Artikel zu beiden Dingen.",
+        "Probiere «es» als Ersatz für jeden Namen.",
+        "«Es» passt zu «das Rad». Für «die Kiste» würde man «sie» verwenden."
+      ],
+      [
+        "«Mira zeigt Jana ihre Zeichnung.» Die Zeichnung gehört Jana. Welche Fassung klärt das?",
+        "Mira zeigt Jana deren Zeichnung.",
+        "Mira zeigt Jana Miras Zeichnung.",
+        "Wem gehört das Bild?",
+        "«Deren» bezieht sich hier auf die zuletzt genannte Person.",
+        "«Deren» verweist hier auf Jana. «Miras Zeichnung» würde das Bild Mira zuordnen."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-6-quellen-zusatz",
+    "vorwissen": "Du kannst eine Behauptung aufschreiben und prüfen, welche Quelle genau dazu Auskunft gibt.",
+    "darstellung": "Stelle dir ein Dreieck aus Frage, Beobachtung und Vorschlag vor. Die Frage ist, ob Bücherablagen fehlen. Ein Foto voller Tische kann ein Hinweis sein. Zähle an mehreren Tagen die Bücher ohne Platz, bevor du ein neues Regal vorschlägst.",
+    "fragen": [
+      [
+        "Du willst die Ausleihzeiten für heute nachschlagen. Welche Quelle passt besser?",
+        "Der aktuelle Plan der Bibliothek",
+        "Ein altes Foto des Eingangs",
+        "Überlege, wer die Zeiten festlegt.",
+        "Achte darauf, ob die Angabe für heute gilt.",
+        "Der aktuelle Plan nennt die geltenden Zeiten. Seit der Aufnahme des Fotos können sie sich geändert haben."
+      ],
+      [
+        "Die Schachgruppe schlägt vor, weitere Schachbretter zu kaufen. Welche Beobachtung stützt den Vorschlag?",
+        "An drei Treffen warteten vier Kinder auf ein freies Brett.",
+        "Die Figuren wurden im letzten Monat neu bemalt.",
+        "Prüfe, welche Beobachtung einen Mangel zeigt.",
+        "Könnten zusätzliche Bretter das beobachtete Problem verringern?",
+        "Wartezeiten wegen belegter Bretter sprechen für mehr Schachbretter. Die Farbe der Figuren sagt dazu nichts."
+      ],
+      [
+        "Der alte Chorplan nennt Raum 3. Die Chorleitung verlegt ausdrücklich die heutige Probe in Raum 8. Was schreibst du in den Tagesplan?",
+        "Heute Raum 8",
+        "Ab jetzt immer Raum 8",
+        "Prüfe den Zeitraum der Änderung.",
+        "Markiere, zu welcher Probe die Mitteilung gehört.",
+        "Raum 8 ist für heute belegt. Für alle weiteren Proben lässt sich das nicht ableiten."
+      ],
+      [
+        "Eine Klasse will eine spätere Rückgabezeit. Die Bibliothek war letzte Woche an vier Tagen schon vor Schulschluss zu. Welche Begründung greift den Befund auf?",
+        "Ein späterer Termin könnte die Rückgabe nach dem Unterricht ermöglichen.",
+        "Ein späterer Termin würde jedes Buch beliebter machen.",
+        "Was wurde tatsächlich verglichen?",
+        "Stelle Schulschluss und Schliesszeit nebeneinander.",
+        "Die Zeiten erklären, warum eine spätere Rückgabe nützlich sein könnte. Über die Beliebtheit der Bücher wurde nichts erhoben."
+      ]
+    ]
+  },
+  {
+    "id": "deutsch-6-sicht-v1",
+    "vorwissen": "Du kannst bei einer Beobachtung offenlassen, was jemand denkt oder beabsichtigt.",
+    "darstellung": "Stell dir vor, eine Kamera filmt ein Kind, das auf die Tür blickt. Du siehst die Blickrichtung. «Das Kind wartet auf jemanden» ist eine mögliche Deutung. Eine zweite wäre, dass es ein Geräusch gehört hat.",
+    "fragen": [
+      [
+        "Was könnte ein stummes Video unmittelbar zeigen?",
+        "Eine Hand hebt sich.",
+        "Jemand kennt die Lösung.",
+        "Unterscheide eine Bewegung von einem Gedanken.",
+        "Kannst du die Aussage im Bild mit dem Finger zeigen?",
+        "Eine gehobene Hand ist sichtbar. Ob die Person die Lösung kennt, bleibt offen."
+      ],
+      [
+        "«Nico schiebt den Teller weg.» Welche Notiz trennt Handlung und mögliche Erklärung?",
+        "Nico schiebt den Teller weg. Vielleicht ist er satt.",
+        "Nico schiebt den Teller weg, weil er das Essen hasst.",
+        "Prüfe, wie sicher der Grund ist.",
+        "Suche ein Wort, das noch andere Erklärungen zulässt.",
+        "«Vielleicht» kennzeichnet eine Vermutung. Dass Nico das Essen hasst, folgt nicht aus der Bewegung."
+      ],
+      [
+        "«Lena sah das Mädchen mit dem Fernglas.» Lena benutzte das Fernglas. Welche Neufassung macht das eindeutig?",
+        "Lena blickte durch ihr Fernglas und sah das Mädchen.",
+        "Lena sah das Mädchen, das ein Fernglas benutzte.",
+        "Wer schaut durch das Gerät?",
+        "Suche in beiden Sätzen die Person, die das Fernglas benutzt.",
+        "Beim Blick durch ihr Fernglas handelt Lena. Der Relativsatz mit «das» ordnet das Gerät dem Mädchen zu."
+      ],
+      [
+        "«Der Spieler verlässt das Feld. Die Trainerin ruft ihm etwas zu.» Was lässt sich sicher berichten?",
+        "Die Trainerin ruft dem Spieler etwas zu.",
+        "Die Trainerin ist mit ihm unzufrieden.",
+        "Achte auf den Unterschied zwischen Ruf und Stimmung.",
+        "Prüfe, ob der Wortlaut oder das Gefühl genannt wird.",
+        "Der Ruf ist beschrieben. Er könnte Kritik oder auch Lob enthalten. Die Stimmung bleibt offen."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-3-farbe-v1",
+    "vorwissen": "Du kannst einen Gegenstand und seine Farbe getrennt benennen.",
+    "darstellung": "Lege zwei Wortkarten nebeneinander. Auf einer steht «green» für grün, auf der anderen «frog» für Frosch. Tausche «green» gegen «blue». Der Frosch bleibt, die Farbe wechselt.",
+    "fragen": [
+      [
+        "Was für eine Farbe ist «red»?",
+        "Rot",
+        "Gelb",
+        "Erinnere dich an die Farben der Ampel.",
+        "Denke an «a red light», das Licht zum Anhalten.",
+        "«Red» heisst rot. Für Gelb brauchst du das Wort «yellow»."
+      ],
+      [
+        "Auf einem Bild steht «a black cat». Was ist zu sehen?",
+        "Eine schwarze Katze",
+        "Eine weisse Katze",
+        "Beide Bilder zeigen eine Katze. Prüfe die Farbe.",
+        "«Cat» bedeutet Katze. Lies das Wort davor.",
+        "«Black» heisst schwarz. Eine weisse Katze wäre «a white cat»."
+      ],
+      [
+        "Eine Spielfigur soll auf den grünen Vogel zeigen. Welcher Auftrag passt?",
+        "Point to the green bird.",
+        "Point to the green fish.",
+        "Welches Tier ist gemeint?",
+        "«Point to» bedeutet «Zeige auf». Prüfe das letzte Wort.",
+        "«Bird» bedeutet Vogel. «Fish» ist ein Fisch. Die Farbe stimmt bei beiden."
+      ],
+      [
+        "«Draw a brown dog and a blue ball.» Welche Farbe bekommt der Ball?",
+        "Blau",
+        "Braun",
+        "Suche zuerst das Wort «ball».",
+        "Lies das Farbwort direkt davor.",
+        "«Blue» gehört zum Ball. «Brown» steht beim Hund."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-3-gruss-v1",
+    "vorwissen": "Du kannst einen Gruss von einem Abschied unterscheiden.",
+    "darstellung": "Stell dir eine Tür vor. Beim Eintreten sagst du «Hello!». Im Raum stellst du dich mit «I’m Sam» vor. Beim Hinausgehen sagst du «Goodbye!».",
+    "fragen": [
+      [
+        "Du kommst zu einer Gruppe. Welches Wort ist ein Gruss zum Ankommen?",
+        "Hello!",
+        "Goodbye!",
+        "Überlege, ob du kommst oder gehst.",
+        "Denk an den Anfang eines englischen Gesprächs.",
+        "Mit «Hello» begrüsst du die Gruppe. «Goodbye» ist ein Abschied."
+      ],
+      [
+        "Du spielst die Puppe Bo. Wie sagt die Puppe nach dem Gruss ihren Namen?",
+        "Hello, I’m Bo.",
+        "Hello, you’re Bo.",
+        "Wer spricht über sich selbst?",
+        "«I» steht für ich. «You» spricht die andere Person an.",
+        "Mit «I’m Bo» stellt Bo sich vor. «You’re Bo» nennt den Namen des Gegenübers."
+      ],
+      [
+        "Im Spiel fragt jemand «What’s your name?» Welche Antwort gibt den Namen der Figur an?",
+        "My name is Sky.",
+        "I like apples.",
+        "Was möchte die andere Figur wissen?",
+        "Suche den Ausdruck, mit dem du den Namen einleitest.",
+        "«My name is Sky» nennt einen Namen. «I like apples» sagt, was die Figur mag."
+      ],
+      [
+        "«Hello, I’m Jo. I like rice.» Was könntest du über Jo weitergeben?",
+        "Jo mag Reis.",
+        "Jo heisst Rice.",
+        "Trenne die Vorstellung vom Lieblingsessen.",
+        "Lies zuerst «I’m» und dann «I like».",
+        "Nach «I’m» steht Jo. «I like rice» bedeutet «Ich mag Reis»."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-4-zahl-v1",
+    "vorwissen": "Du kannst in einer Bestellung die Anzahl und den Gegenstand finden.",
+    "darstellung": "Stell dir zwei Spalten auf einem Bestellzettel vor. In «six pens, please» kommt «six» als 6 in die Zahlenspalte und «pens» als Stifte in die andere. «Please» macht die Bitte höflich.",
+    "fragen": [
+      [
+        "Wie viele Murmeln sind «five marbles»?",
+        "5",
+        "4",
+        "Suche das Wort für die Anzahl.",
+        "Zähle mit «one, two, three, four, five» an den Fingern.",
+        "«Five» bedeutet fünf. Vier wäre «four»."
+      ],
+      [
+        "Eine Klasse bestellt «fourteen notebooks». Wie viele Hefte sind es?",
+        "14",
+        "40",
+        "Höre oder lies bis zum Wortende.",
+        "Vergleiche die Endungen «teen» und «ty».",
+        "«Fourteen» steht für vierzehn. Vierzig heisst «forty»."
+      ],
+      [
+        "Auf deiner Liste fehlen zwölf Pinsel. Wie bittest du auf Englisch genau darum?",
+        "Twelve brushes, please.",
+        "Twenty brushes, please.",
+        "«Brushes» sind hier die Pinsel.",
+        "Überlege, welches Zahlwort gleich nach «eleven» kommt.",
+        "«Twelve» sind zwölf. Mit «twenty» würdest du zwanzig bestellen."
+      ],
+      [
+        "«We need ten cups. We have six.» Welche Bitte nennt nur die fehlenden Becher?",
+        "Four cups, please.",
+        "Ten cups, please.",
+        "Trenne den Bedarf vom Vorrat.",
+        "Zehn Becher werden gebraucht. Sechs sind schon da.",
+        "Vier fehlen noch. «Four cups» ergänzt die sechs auf zehn. «Ten cups» wäre der ganze Bedarf."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-4-lage-v1",
+    "vorwissen": "Du kannst einen Ort und den Gegenstand, an dem du dich orientierst, benennen.",
+    "darstellung": "Lege einen Stift auf ein Buch. Das ist «on the book». Schiebe ihn unter das Buch für «under the book». Bei «next to the book» liegt er daneben.",
+    "fragen": [
+      [
+        "«The key is in the box.» Wo ist der Schlüssel?",
+        "In der Schachtel",
+        "Auf der Schachtel",
+        "Achte auf das kleine Wort vor «the box».",
+        "Stell dir vor, du öffnest den Deckel, um den Schlüssel zu finden.",
+        "«In» bedeutet hier in der Schachtel. Oben darauf wäre «on»."
+      ],
+      [
+        "«Our dog is behind the tree.» Wo malst du den Hund hin?",
+        "Hinter den Baum",
+        "Vor den Baum",
+        "Suche das Wort für den Ort.",
+        "Stell dir vor, der Stamm verdeckt einen Teil des Hundes.",
+        "«Behind» heisst hinter. Vor dem Baum wäre «in front of the tree»."
+      ],
+      [
+        "In der Zeichnung steht eine Bank zwischen zwei Bäumen. Welche Beschriftung passt?",
+        "A bench between two trees",
+        "A bench under a table",
+        "Suche die beiden Dinge, die die Bank einschliessen.",
+        "«Trees» sind Bäume. Welches Wort steht für die Lage dazwischen?",
+        "«Between» bedeutet zwischen. «Under a table» bedeutet unter einem Tisch."
+      ],
+      [
+        "«It’s raining. We can play inside the tent, but we can’t play outside.» Wo kann die Gruppe spielen?",
+        "Im Zelt",
+        "Draussen",
+        "Prüfe, wo «can» und wo «can’t» steht.",
+        "Ordne «inside the tent» und «outside» je einem Teil der Meldung zu.",
+        "«Can play inside» erlaubt das Spielen drinnen. Bei «outside» steht die Verneinung «can’t»."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-5-help-zusatz",
+    "vorwissen": "Du erkennst, ob jemand nach einem Ort fragt oder einen Weg erklärt.",
+    "darstellung": "Zeichne einen Plan mit zwei Wegen zum Bahnhof. «How do I get to the station?» fragt nach dem Weg. «Which way is shorter?» vergleicht die Längen. «Please show me» bittet um eine Geste.",
+    "fragen": [
+      [
+        "Du suchst das Museum. Welche Frage nennt dieses Ziel?",
+        "Where is the museum?",
+        "Where is the market?",
+        "Suche das Wort für das Gebäude.",
+        "Beide Fragen beginnen mit «Wo ist». Vergleiche das letzte Wort.",
+        "«Museum» nennt das Museum. «Market» ist der Markt."
+      ],
+      [
+        "Eine Wegerklärung war unklar. Wie bittest du um eine Wiederholung?",
+        "Could you say that again, please?",
+        "Could you wait here, please?",
+        "Suche das Wort für «noch einmal».",
+        "«Say» hat mit Sprechen zu tun. «Wait» bedeutet warten.",
+        "«Say that again» bittet ums Wiederholen. «Wait here» bittet darum, hier zu warten."
+      ],
+      [
+        "Zwei Wege auf der Karte führen zum See. Du möchtest nach der kürzeren Strecke fragen. Was sagst du?",
+        "Which route is shorter?",
+        "Which route is quieter?",
+        "Vergleiche Länge und Lautstärke.",
+        "«Short» bedeutet kurz, «quiet» ruhig. Die Endung macht daraus einen Vergleich.",
+        "«Shorter» fragt nach dem kürzeren Weg. «Quieter» würde nach dem ruhigeren fragen."
+      ],
+      [
+        "«The bridge is closed.» Du willst wissen, ob es einen anderen Weg zur Schule gibt. Welche Frage hilft?",
+        "Is there another way to school?",
+        "Is the school closed too?",
+        "Dein Ziel steht fest. Was ist noch unklar?",
+        "Suche die Wendung für «ein anderer Weg».",
+        "«Another way» bedeutet ein anderer Weg. «Is the school closed too?» fragt, ob die Schule ebenfalls geschlossen ist."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-5-days-zusatz",
+    "vorwissen": "Du kannst einen Wochentag und eine Uhrzeit in einer Einladung unterscheiden.",
+    "darstellung": "Schreibe «Tuesday at half past two» auf zwei Zettel. «Tuesday» kommt ins Feld für Dienstag. Bei «half past two» steht der Minutenzeiger auf sechs und der Stundenzeiger zwischen zwei und drei.",
+    "fragen": [
+      [
+        "An welchem Tag ist «chess on Thursday»?",
+        "Donnerstag",
+        "Dienstag",
+        "Achte auf die ersten Buchstaben des Tages.",
+        "Vergleiche «Thursday» und «Tuesday». Nur eines beginnt mit «Th».",
+        "«Thursday» ist Donnerstag. «Tuesday» ist Dienstag."
+      ],
+      [
+        "«Dance on Wednesday at half past five in the afternoon.» Welche Zeit trägst du für Mittwoch ein?",
+        "17.30 Uhr",
+        "16.30 Uhr",
+        "«Past» bedeutet nach.",
+        "Gehe von fünf Uhr am Nachmittag eine halbe Stunde weiter.",
+        "Eine halbe Stunde nach fünf ist halb sechs. Am Nachmittag ist das 17.30 Uhr."
+      ],
+      [
+        "Auf dem Kalender steht «Samstag, Viertel nach drei am Nachmittag». Welche englische Einladung stimmt?",
+        "Saturday at quarter past three in the afternoon",
+        "Saturday at quarter to three in the afternoon",
+        "Prüfe, auf welcher Seite der vollen Stunde das Treffen liegt.",
+        "«Past» zählt von drei weg. «To» zählt auf drei zu.",
+        "«Quarter past three» ist Viertel nach drei. «Quarter to three» wäre Viertel vor drei."
+      ],
+      [
+        "«Can you join us on Sunday at ten?» Du kannst erst um elf. Wie schlägst du nur eine neue Zeit vor?",
+        "Could we meet at eleven on Sunday?",
+        "Could we meet at ten on Saturday?",
+        "Behalte den Wochentag bei.",
+        "Suche den Tag aus der Frage zusammen mit «eleven».",
+        "«Eleven on Sunday» ändert die Uhrzeit auf elf. «Ten on Saturday» verschiebt den Tag."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-6-ausnahme-v1",
+    "vorwissen": "Du kannst eine allgemeine Regel und eine ausdrücklich genannte Ausnahme unterscheiden.",
+    "darstellung": "Zeichne sieben Kästchen für «every day». Bei «except Friday» streichst du nur den Freitag aus der Regel. Was am Freitag stattdessen gilt, muss eine weitere Nachricht sagen.",
+    "fragen": [
+      [
+        "«Bring a book, not a ball.» Was sollst du mitbringen?",
+        "Ein Buch",
+        "Einen Ball",
+        "Wo steht die Verneinung?",
+        "Achte auf das Wort direkt nach «not».",
+        "«A book» ist der Auftrag. «Not a ball» schliesst einen Ball aus."
+      ],
+      [
+        "«We practise at four every school day except Monday.» Was ist für Montag sicher?",
+        "Die Vier-Uhr-Regel gilt nicht.",
+        "Das Training beginnt um fünf.",
+        "Prüfe, ob eine neue Uhrzeit genannt wird.",
+        "«Except» nimmt einen Tag aus der Regel heraus.",
+        "Montag ist ausgenommen. Ob es ein Training um fünf gibt, bleibt offen."
+      ],
+      [
+        "«Meet at the lake as usual, but this week on Thursday instead of Friday.» Was änderst du im Plan für diese Woche?",
+        "Den Tag auf Donnerstag",
+        "Den Treffpunkt am See",
+        "Suche, was wie gewohnt bleibt.",
+        "«As usual» steht beim See. «Instead of» verbindet zwei Tage.",
+        "Donnerstag ersetzt Freitag. Der See bleibt der Treffpunkt."
+      ],
+      [
+        "«Everyone needs a ticket except helpers. Helpers must bring a badge.» Was gibst du an die Helfenden weiter?",
+        "Abzeichen nötig, Billett nicht nötig",
+        "Abzeichen und Billett nötig",
+        "Prüfe beide Sätze für dieselbe Gruppe.",
+        "«Helpers» sind die Helfenden. Lies, wovon sie ausgenommen sind.",
+        "Die Helfenden sind von der Billettpflicht ausgenommen. Der zweite Satz verlangt ein Abzeichen."
+      ]
+    ]
+  },
+  {
+    "id": "englisch-6-zeitfolge-v1",
+    "vorwissen": "Du kannst zwei Handlungen in eine zeitliche Reihenfolge bringen.",
+    "darstellung": "Zeichne zwei Felder für die Ereignisse. «After the game, I ate» legt das Spiel ins erste Feld. «I ate after the game» nennt das Essen zuerst, meint aber genau dieselbe Reihenfolge.",
+    "fragen": [
+      [
+        "«First we cooked. Then we ate.» Was geschah zuerst?",
+        "Wir kochten.",
+        "Wir assen.",
+        "Suche das Signalwort für den Anfang.",
+        "Lies den Satz mit «first».",
+        "«First» kündigt das Kochen an. «Then» leitet das spätere Essen ein."
+      ],
+      [
+        "«I opened the box before I read the note.» Was geschah später?",
+        "Die Notiz lesen",
+        "Die Schachtel öffnen",
+        "Achte auf «before».",
+        "Setze «bevor» ein. Die Schachtel war schon offen, als die nächste Handlung begann.",
+        "«Before» stellt das Öffnen vor das Lesen. Später wurde die Notiz gelesen."
+      ],
+      [
+        "Auf deinem Zeitstrahl kommt das Telefonat vor dem Spaziergang. Welcher Satz passt?",
+        "After I called, I went for a walk.",
+        "I called after I went for a walk.",
+        "Beide Sätze nennen dieselben Handlungen.",
+        "Was direkt auf «after» folgt, ist hier schon passiert, wenn das andere geschieht.",
+        "«After I called» setzt den Anruf zuerst. «After I went for a walk» setzt den Spaziergang zuerst."
+      ],
+      [
+        "«Please send me the map before we leave because I want to check the route.» Wann und warum wird um die Karte gebeten?",
+        "Vor dem Aufbruch zur Prüfung der Strecke",
+        "Nach dem Aufbruch zur Prüfung der Strecke",
+        "Prüfe den Zeitbezug getrennt vom Grund.",
+        "«Because» nennt den Grund. Suche davor die Stelle mit «leave».",
+        "«Before we leave» bedeutet vor dem Aufbruch. Die Strecke zu prüfen ist in beiden Antworten als Grund genannt."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-3-gruss-v1",
+    "vorwissen": "Du kannst sagen, wer sich gerade vorstellt und wer zuhört.",
+    "darstellung": "Nimm zwei Spielfiguren. Die erste sagt «Bonjour, je m’appelle Lou.» Dann dreht sie sich um und fragt «Et toi ?» Die andere nennt nun ihren eigenen Namen.",
+    "fragen": [
+      [
+        "Du kommst am Vormittag in ein Geschäft. Welcher Gruss passt?",
+        "Bonjour !",
+        "Bonne nuit !",
+        "Beachte die Tageszeit.",
+        "Stelle dir vor, du trittst am hellen Tag durch die Tür.",
+        "«Bonjour» bedeutet guten Tag. «Bonne nuit» wünscht eine gute Nacht."
+      ],
+      [
+        "Eine Figur sagt «Bonjour, Julie ! Je m’appelle Zoé.» Wer spricht?",
+        "Zoé",
+        "Julie",
+        "Höre auf das Ende des Satzes.",
+        "«Je m’appelle» bedeutet «Ich heisse». Was folgt?",
+        "Die Sprecherin sagt, dass sie Zoé heisst. Mit «Bonjour, Julie !» begrüsst sie Julie."
+      ],
+      [
+        "Eine Puppe nennt ihren Namen. Jetzt möchte sie das andere Kind nach seinem Namen fragen. Was sagt sie?",
+        "Comment tu t’appelles ?",
+        "Comment ça va ?",
+        "Suche die Frage zum Namen.",
+        "Denke an die Antwort «Je m’appelle Lou». Welches Wort klingt ähnlich?",
+        "«Comment tu t’appelles ?» fragt nach dem Namen. «Comment ça va ?» fragt nach dem Befinden."
+      ],
+      [
+        "«Bonjour, je m’appelle Jules. Voici ma sœur Anna.» Wer stellt sich selbst vor?",
+        "Jules",
+        "Anna",
+        "Achte auf zwei verschiedene Arten der Vorstellung.",
+        "«Voici» bedeutet hier «Das ist». Suche den Namen nach «je m’appelle».",
+        "Jules sagt seinen eigenen Namen. Danach stellt er seine Schwester Anna vor."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-3-animaux-zusatz",
+    "vorwissen": "Du kannst bei einer Tierbeschreibung das Tier und seine Farbe unterscheiden.",
+    "darstellung": "Male «un chat gris», eine graue Katze. Lass die Katze auf dem Blatt und tausche «gris» gegen «noir». Nun stellst du dir dieselbe Katze in Schwarz vor.",
+    "fragen": [
+      [
+        "Welches Tier ist «un lapin»?",
+        "Ein Kaninchen",
+        "Eine Katze",
+        "Denke an die Tierwörter für Katze und Kaninchen.",
+        "Eine Katze heisst «un chat». Welches Tier bleibt?",
+        "«Un lapin» ist ein Kaninchen. «Un chat» wäre eine Katze."
+      ],
+      [
+        "Ein Bild zeigt «un oiseau rouge». «Oiseau» bedeutet Vogel. Welche Farbe hat er laut Beschreibung?",
+        "Rot",
+        "Blau",
+        "Suche das Wort nach dem Tier.",
+        "Denke an ein rotes Licht mit der Beschriftung «rouge».",
+        "«Rouge» steht für Rot. Blau wäre «bleu»."
+      ],
+      [
+        "Du zeichnest einen kleinen schwarzen Vogel. «Oiseau» bedeutet Vogel. Welcher Text passt?",
+        "Un petit oiseau noir",
+        "Un petit oiseau blanc",
+        "Prüfe das Farbwort am Ende.",
+        "«Petit» und «oiseau» sind in beiden Beschreibungen gleich. Vergleiche «noir» und «blanc».",
+        "«Noir» heisst schwarz, «blanc» weiss. Das Tier ist jeweils ein kleiner Vogel."
+      ],
+      [
+        "«Le chat est blanc. Sa queue est noire.» «Queue» bedeutet Schwanz. Was ist schwarz?",
+        "Der Schwanz",
+        "Die ganze Katze",
+        "Ordne jeder Farbe das richtige Wort zu.",
+        "«Sa queue» nennt einen Teil der Katze. Suche die zugehörige Farbe.",
+        "«Noire» beschreibt den Schwanz. Die Katze selbst wird mit «blanc» als weiss beschrieben."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-4-gout-zusatz",
+    "vorwissen": "Du kannst unterscheiden, was jemand mag und was jemand kaufen möchte.",
+    "darstellung": "Stell dir eine Sprechblase über einem Marktstand vor. «J’aime les fraises» verrät, dass jemand Erdbeeren mag. Mit «Je voudrais des fraises, s’il vous plaît» bestellt die Person welche.",
+    "fragen": [
+      [
+        "Was bedeutet «J’aime les pommes»?",
+        "Ich mag Äpfel.",
+        "Ich mag Birnen.",
+        "Achte auf das Wort für die Frucht.",
+        "Denke an «une pomme», einen Apfel. Welche Frucht passt zur Mehrzahl?",
+        "«Les pommes» sind Äpfel. Birnen heissen «les poires»."
+      ],
+      [
+        "«J’aime le fromage, mais je n’aime pas le lait.» Was mag die Figur?",
+        "Käse",
+        "Milch",
+        "Prüfe, wo «pas» steht.",
+        "«Le fromage» heisst Käse, «le lait» Milch. Suche die bejahte Aussage.",
+        "«J’aime le fromage» sagt, dass die Figur Käse mag. Bei der Milch verneint «n’aime pas» die Vorliebe."
+      ],
+      [
+        "Du willst am Stand höflich um zwei Bananen bitten. Welche Aussage ist eine Bestellung?",
+        "Je voudrais deux bananes, s’il vous plaît.",
+        "J’aime les bananes.",
+        "Suche die Menge und die höfliche Bitte.",
+        "«Je voudrais» bedeutet «Ich hätte gerne». «Deux» gibt die Anzahl an.",
+        "In der Bitte stehen zwei Bananen und «s’il vous plaît». «J’aime» drückt nur eine Vorliebe aus."
+      ],
+      [
+        "«J’aime les cerises. Aujourd’hui, je voudrais des abricots.» «Aujourd’hui» heisst heute. Was soll heute in die Tüte?",
+        "Aprikosen",
+        "Kirschen",
+        "Trenne Vorliebe und Einkauf.",
+        "«Cerises» sind Kirschen. Suche die Frucht hinter «je voudrais».",
+        "Die Bitte gilt den «abricots», also Aprikosen. Die Kirschen werden als Vorliebe erwähnt."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-4-ecole-zusatz",
+    "vorwissen": "Du kannst einen Gegenstand anhand einer Ortsangabe finden.",
+    "darstellung": "Lege einen Gummi auf ein Heft. Du sagst «sur le cahier». Liegt er darunter, sagst du «sous le cahier». Tausche die Gegenstände und beschreibe ihre neuen Plätze.",
+    "fragen": [
+      [
+        "Was heisst «sur la table»?",
+        "Auf dem Tisch",
+        "Unter dem Tisch",
+        "Achte auf das erste Wort.",
+        "Die beiden Wörter «sur» und «sous» unterscheiden sich am Ende.",
+        "«Sur» bedeutet auf. «Sous» würde unter bedeuten."
+      ],
+      [
+        "«Le crayon est dans la trousse.» «Trousse» ist das Etui. Wo findest du den Stift?",
+        "Im Etui",
+        "Neben dem Etui",
+        "Suche das Wort für die Lage.",
+        "Stell dir vor, du öffnest das Etui, um den Stift zu sehen.",
+        "«Dans» bedeutet in. Neben dem Etui wäre «à côté de la trousse»."
+      ],
+      [
+        "Auf deinem Bild liegt das Buch unter dem Stuhl. Welcher Text passt?",
+        "Le livre est sous la chaise.",
+        "Le livre est sur la chaise.",
+        "Vergleiche die Wörter vor «la chaise».",
+        "Buch und Stuhl kommen in beiden Sätzen vor. Entscheide zwischen «sous» und «sur».",
+        "«Sous la chaise» heisst unter dem Stuhl. «Sur la chaise» wäre auf dem Stuhl."
+      ],
+      [
+        "«Prends la règle dans le sac, puis pose-la sur la table.» «La règle» ist das Lineal. Wo liegt es am Schluss?",
+        "Auf dem Tisch",
+        "In der Tasche",
+        "«Puis» leitet den nächsten Schritt ein.",
+        "Die Tasche ist der Startort. Lies den Teil nach «puis».",
+        "«Pose-la sur la table» fordert dich auf, das Lineal auf den Tisch zu legen. Am Anfang war es in der Tasche."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-4-semaine-zusatz",
+    "vorwissen": "Du kannst einen Tag der Woche von einem Monat unterscheiden.",
+    "darstellung": "Teile ein Kalenderblatt in Felder. In «mardi 12 mars» bezeichnet «mardi» die Spalte für Dienstag. «Mars» nennt den Monat März. Die Zahl markiert den Tag im Monat.",
+    "fragen": [
+      [
+        "Welches Wort nennt einen Wochentag?",
+        "lundi",
+        "juin",
+        "Ein Wochentag kommt jede Woche vor.",
+        "Denke an den Beginn einer Schulwoche.",
+        "«Lundi» steht für Montag. «Juin» ist der Monat Juni."
+      ],
+      [
+        "Auf einer Karte steht «vendredi 6 octobre». An welchem Wochentag ist das Treffen laut Karte?",
+        "Freitag",
+        "Donnerstag",
+        "Beachte das Wort vor der Zahl.",
+        "Vergleiche die Reihenfolge «mercredi, jeudi, vendredi».",
+        "«Vendredi» heisst Freitag. Donnerstag wäre «jeudi»."
+      ],
+      [
+        "Im Kalender suchst du den 9. Juli. Auf welches Blatt wechselst du?",
+        "juillet",
+        "juin",
+        "Verwechsle die beiden Sommermonate nicht.",
+        "«Juin» ist der sechste Monat. Der gesuchte Monat folgt direkt danach.",
+        "«Juillet» bedeutet Juli. Juni beginnt ebenfalls mit «ju», liegt aber einen Monat früher."
+      ],
+      [
+        "Eine Probe wechselt von «samedi 3 février» auf «dimanche 4 février». Was ändert sich?",
+        "Der Wochentag und die Zahl",
+        "Nur der Monat",
+        "Vergleiche die drei Teile einzeln.",
+        "An beiden Stellen steht «février». Lies die Wörter vor den Zahlen.",
+        "Samstag wird zu Sonntag, die 3 zur 4. Der Monat Februar bleibt gleich."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-5-menge-v1",
+    "vorwissen": "Du kannst in einer Einladung eine Anzahl von einer Uhrzeit unterscheiden.",
+    "darstellung": "Zeichne einen Stuhl und eine Uhr. «Cinq places» kommt zum Stuhl und meint fünf Plätze. «À cinq heures» kommt zur Uhr und meint um fünf Uhr. Die gleiche Zahl kann Verschiedenes bedeuten.",
+    "fragen": [
+      [
+        "Welche Zahl bedeutet «huit»?",
+        "8",
+        "6",
+        "Zähle auf Französisch bis zehn.",
+        "Sprich «six, sept, huit» und zähle dabei weiter.",
+        "«Huit» ist acht. «Six» steht für sechs."
+      ],
+      [
+        "«Nous avons quinze billets pour dix heures.» Wie viele Billette haben wir?",
+        "15",
+        "10",
+        "Suche das Zahlwort direkt bei «billets».",
+        "«Heures» zeigt die Uhrzeit. Nimm das Zahlwort vor «billets».",
+        "«Quinze billets» sind 15 Billette. «Dix heures» heisst zehn Uhr."
+      ],
+      [
+        "Du weisst, wann das Treffen beginnt. Unklar ist die Zahl der Gäste. Wie fragst du genau danach?",
+        "Combien de personnes viennent ?",
+        "À quelle heure commence la fête ?",
+        "Suche die Frage nach der Anzahl.",
+        "«Combien» bedeutet «wie viele». «Heure» bezieht sich auf die Zeit.",
+        "«Combien de personnes» fragt nach den Personen. Der andere Satz fragt nach dem Beginn."
+      ],
+      [
+        "«Samedi à quatorze heures. Il reste quatre places.» Welche Notiz enthält beide Angaben richtig?",
+        "14 Uhr, vier freie Plätze",
+        "4 Uhr, vierzehn freie Plätze",
+        "Vergleiche «quatre» mit «quatorze».",
+        "Das längere Zahlwort steht hier bei «heures». Suche dann das Wort direkt vor «places».",
+        "«Quatorze heures» bedeutet 14 Uhr. «Quatre places» sind vier Plätze. Das Treffen ist am Samstag."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-5-ville-zusatz",
+    "vorwissen": "Du kannst links und rechts aus der Blickrichtung einer Figur unterscheiden.",
+    "darstellung": "Lege einen Pfeil auf einen Stadtplan. Seine Spitze zeigt, wohin die Figur schaut. Für «à gauche» drehst du ihn aus ihrer Sicht nach links, für «à droite» nach rechts. Drehe den Plan mit, wenn der Pfeil zu dir zeigt.",
+    "fragen": [
+      [
+        "Wohin zeigt ein Schild mit «à droite»?",
+        "Nach rechts",
+        "Nach links",
+        "Denke an die beiden Richtungswörter.",
+        "«À gauche» wäre die Gegenrichtung.",
+        "«À droite» bedeutet rechts. Links heisst «à gauche»."
+      ],
+      [
+        "«Va tout droit, puis tourne à gauche.» Wohin biegst du nach dem geraden Stück ab?",
+        "Nach links",
+        "Nach rechts",
+        "Suche die Richtung nach «tourne».",
+        "«Tout droit» meint geradeaus. Danach kommt eine Drehung.",
+        "«À gauche» verlangt links. «Tout droit» ist hier keine Rechtskurve."
+      ],
+      [
+        "Eine Spielfigur schaut auf dem Stadtplan nach unten. Sie erhält den Auftrag «Tourne à droite». Wohin zeigt sie danach auf dem Blatt?",
+        "Zum linken Blattrand",
+        "Zum rechten Blattrand",
+        "Entscheidend ist die Blickrichtung der Figur.",
+        "Drehe den Plan um eine halbe Drehung. Führe die Rechtskurve aus und drehe den Plan zurück.",
+        "Rechts von einer nach unten schauenden Figur liegt auf dem ursprünglichen Blatt links. Der rechte Rand wäre aus ihrer Sicht links."
+      ],
+      [
+        "«Avant la gare, tourne à gauche. La poste est à droite.» «La gare» ist der Bahnhof. Wann und wohin biegst du ab?",
+        "Vor dem Bahnhof links",
+        "Nach dem Bahnhof rechts",
+        "Unterscheide die Kurve von der Lage der Post.",
+        "«Avant» bedeutet vor. Lies die Richtung direkt bei «tourne».",
+        "Die Kurve liegt vor dem Bahnhof und führt links. «À droite» beschreibt die Lage der Post."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-6-verneinung-v1",
+    "vorwissen": "Du kannst in einer Nachricht erkennen, was verneint wird.",
+    "darstellung": "Zeichne zwei Kalenderfelder. «Pas mercredi, mais jeudi» streicht den Mittwoch und setzt den Donnerstag ein. Prüfe noch, ob eine neue Uhrzeit oder ein neuer Treffpunkt genannt wird.",
+    "fragen": [
+      [
+        "«Pas lundi, mais mardi.» Welcher Tag gilt?",
+        "Dienstag",
+        "Montag",
+        "Achte auf «pas».",
+        "Das Wort nach «mais» nennt die Alternative.",
+        "«Pas lundi» schliesst Montag aus. «Mardi» ist Dienstag."
+      ],
+      [
+        "«Le concert n’est pas à six heures. Il est à sept heures.» Wann beginnt das Konzert?",
+        "Um sieben Uhr",
+        "Um sechs Uhr",
+        "Suche die verneinte Uhrzeit.",
+        "«N’est pas» gehört zur ersten Zeitangabe. Lies danach den neuen Satz.",
+        "Sechs Uhr wird verneint. «Sept heures» setzt sieben Uhr ein."
+      ],
+      [
+        "Ein Treffen am Freitag soll von 15 auf 16 Uhr verschoben werden. Welche Nachricht passt?",
+        "Vendredi à seize heures au lieu de quinze heures.",
+        "Samedi à quinze heures au lieu de vendredi.",
+        "Prüfe zuerst den Wochentag.",
+        "«Au lieu de» bedeutet «anstelle von». Der neue Zeitpunkt steht hier davor.",
+        "«Vendredi à seize heures» behält Freitag bei und setzt 16 Uhr ein. «Samedi» wäre Samstag."
+      ],
+      [
+        "«La sortie de jeudi est annulée. La nouvelle date n’est pas encore fixée.» Was kannst du zuverlässig weitergeben?",
+        "Der Ausflug am Donnerstag fällt aus. Der Ersatztermin ist offen.",
+        "Der Ausflug findet am Freitag statt.",
+        "Suche, ob die Nachricht einen neuen Tag verspricht.",
+        "«Annulée» bedeutet abgesagt. «Pas encore» heisst noch nicht.",
+        "Der neue Termin ist noch nicht festgelegt. Freitag kommt in der Nachricht nicht vor."
+      ]
+    ]
+  },
+  {
+    "id": "franzoesisch-6-meteo-zusatz",
+    "vorwissen": "Du kannst zwei Tätigkeiten zeitlich ordnen und einen Grund erkennen.",
+    "darstellung": "Zeichne drei Karten mit einer Regenwolke, einem offenen Schirm und der Tür. «Il pleut» gibt den Grund. «J’ouvre mon parapluie avant de sortir» ordnet das Öffnen vor dem Hinausgehen ein.",
+    "fragen": [
+      [
+        "Welche Wetterangabe bedeutet «Es schneit»?",
+        "Il neige.",
+        "Il pleut.",
+        "Erinnere dich an den Namen für Schnee.",
+        "«La neige» ist der Schnee. Suche das verwandte Wort.",
+        "«Il neige» bedeutet «Es schneit». «Il pleut» bedeutet «Es regnet»."
+      ],
+      [
+        "«Nous rentrons parce qu’il y a du vent.» Warum gehen wir zurück?",
+        "Weil es windig ist.",
+        "Weil es schneit.",
+        "Suche den Teil nach «parce que».",
+        "«Le vent» ist der Wind. Ordne das Wort dem passenden Wetter zu.",
+        "«Il y a du vent» bedeutet, dass es windig ist. Der Wind ist hier der Grund für die Rückkehr."
+      ],
+      [
+        "«Après la pluie, nous sortons. Avant de partir, nous mettons nos bottes.» Was geschieht zuerst von diesen beiden Dingen?",
+        "Wir ziehen die Stiefel an.",
+        "Wir gehen los.",
+        "Suche die Wörter, die eine Reihenfolge angeben.",
+        "«Avant de partir» bedeutet vor dem Losgehen. Was wird in diesem Satz getan?",
+        "Die Stiefel werden vor dem Aufbruch angezogen. Dass der Aufbruch zuerst im Satz genannt ist, ändert die Reihenfolge nicht."
+      ],
+      [
+        "Die Gruppe spielt wegen des Regens in der Halle und geht erst danach ins Café. Welche Nachricht bewahrt Grund und Reihenfolge?",
+        "Nous jouons dans la salle parce qu’il pleut, puis nous allons au café.",
+        "Nous allons au café parce qu’il pleut, puis nous jouons dans la salle.",
+        "Achte darauf, was der Regen begründet.",
+        "Suche die Tätigkeit vor «parce qu’il pleut». «Puis» leitet den nächsten Schritt ein.",
+        "Der Regen erklärt das Spiel in der Halle. Das Café folgt danach. In der anderen Fassung wird die Reihenfolge vertauscht."
+      ]
+    ]
+  }
+]

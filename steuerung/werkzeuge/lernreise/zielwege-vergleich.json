@@ -1,0 +1,756 @@
+{
+ "drei": {
+  "bne-2-wunsch-v1:3": [
+   "1",
+   "Grün nennt den Hof zum Lesen, Blau den Saal zum Tanzen."
+  ],
+  "bne-3-platz-v1:3": [
+   "0",
+   "Das Zeichen steht für einen Sitzplatz. Über die Zahl der Personen sagt es nichts aus."
+  ],
+  "bne-6-konflikt-v1:1": [
+   "1",
+   "Die Hälfte von 40 Minuten sind 20 Minuten."
+  ],
+  "deutsch-1-laute-zusatz:3": [
+   "0",
+   "«Maus» und «Haus» klingen ab dem «au» gleich."
+  ],
+  "deutsch-3-perspektive-v1:4": [
+   "0",
+   "Der Bruder sitzt im Boot und winkt der Person am Ufer zu."
+  ],
+  "deutsch-5-bezug-v1:3": [
+   "1",
+   "«Es» passt zum sächlichen Wort «das Rad». Für «die Kiste» würde man «sie» sagen."
+  ],
+  "deutsch-6-quellen-zusatz:2": [
+   "0",
+   "Mehrmals mussten Kinder auf ein freies Brett warten. Zusätzliche Bretter könnten die Wartezeit verkürzen."
+  ],
+  "franzoesisch-3-animaux-zusatz:2": [
+   "0",
+   "Das französische Wort «rouge» bedeutet «rot»."
+  ],
+  "gestalten-2-spur-v1:1": [
+   "1",
+   "An der blauen Seite haftet frische Farbe, die sich auf das Papier übertragen lässt."
+  ],
+  "gestalten-2-spur-v1:3": [
+   "1",
+   "Bei einer ganzen Umdrehung berührt jeder der drei Farbstreifen das Papier einmal. Dazwischen bleiben Lücken."
+  ],
+  "gestalten-4-sicht-v1:2": [
+   "1",
+   "In zwei gleich langen Zeitabschnitten legt der Hund gleich lange Strecken zurück. Im zweiten Bild hat er die Hälfte geschafft."
+  ],
+  "gestalten-6-vertiefung-plakate-v1:1": [
+   "1",
+   "Nur die Farbe der Buchstaben wurde geändert."
+  ],
+  "informatik-1-vertiefung-ton-v1:4": [
+   "0",
+   "Nur der Stern setzt die gestoppte Geschichte fort."
+  ],
+  "informatik-3-quelle-v2:2": [
+   "1",
+   "Die Anzeige nennt den Busbetrieb als Quelle der Mitteilung."
+  ],
+  "informatik-3-schleife-v1:4": [
+   "0",
+   "Jeder Durchlauf enthält drei Klicks. Zwölf geteilt durch drei ergibt vier."
+  ],
+  "informatik-4-daten-v1:4": [
+   "1",
+   "Vor dem Punkt steht «Frosch». Die Endung «.png» ist bei beiden Bildern gleich."
+  ],
+  "informatik-5-beleg-v1:4": [
+   "1",
+   "18 Bilddateien und 12 Tondateien ergeben zusammen 30 Dateien. Ein Kind konnte mehrere abgeben."
+  ],
+  "informatik-6-ausschnitt-v1:3": [
+   "0",
+   "Der Film zeigt nur die letzten zwei Minuten. Was vorher geschah, bleibt offen."
+  ],
+  "ma-5-reihen:3": [
+   "1",
+   "51 Reihen mit je 12 Feldern ergeben 612 Felder."
+  ],
+  "ma-5-umfang:4": [
+   "0",
+   "Der Umfang beträgt zweimal 5 m plus zweimal 3 m, also 16 m. Nach Abzug des Eingangs bleiben 14 m."
+  ],
+  "mathematik-1-paare-zusatz:3": [
+   "0",
+   "Von sechs Fensterplätzen sind zwei besetzt. Vier bleiben frei."
+  ],
+  "musik-2-tempo-v1:2": [
+   "0",
+   "Nur der dritte Schlag ist laut."
+  ],
+  "musik-4-vertiefung-zeichen-v1:2": [
+   "1",
+   "Der kleinere Stern bedeutet leiser, seine höhere Lage bedeutet höher."
+  ],
+  "musik-5-begriffe-v2:3": [
+   "0",
+   "Grössere Punkte bedeuten lautere Töne. Bei kürzeren Abständen folgen die Töne schneller aufeinander."
+  ],
+  "nmg-1-sinn-v1:2": [
+   "1",
+   "Beim Spatz und bei der Ente sind die Füsse gelb."
+  ],
+  "nmg-3-beruf-v1:1": [
+   "1",
+   "Die Mosterei braucht Äpfel, um daraus Saft zu pressen."
+  ],
+  "nmg-3-zeit-v1:3": [
+   "1",
+   "Der Plan zeigt zwei Tore. Der Brief verrät nicht, durch welches die Person ging."
+  ],
+  "nmg-6-mitreden-v1:2": [
+   "1",
+   "Die Kinder können selbst ausprobieren, ob sie den Einwurf erreichen."
+  ],
+  "nmg-6-mitreden-v1:3": [
+   "1",
+   "Um 16 Uhr wird der Saal frei und die Probe kann sofort beginnen."
+  ],
+  "sport-2-signal-v1:2": [
+   "1",
+   "Nach dem ersten Klingeln führt Kreis, nach dem zweiten wieder Stern."
+  ],
+  "sport-3-staffel-v2:2": [
+   "0",
+   "Die zweite Figur braucht das Winken als Startzeichen. Es hat noch niemand gewinkt."
+  ],
+  "sport-4-choreo-v1:3": [
+   "1",
+   "Nur die vierte Spalte ist in beiden Zeilen markiert."
+  ],
+  "sport-4-vertiefung-freilauf-v1:1": [
+   "1",
+   "Die Abwehrfigur steht auf der direkten Passlinie und sperrt sie."
+  ],
+  "sport-5-taktik-v1:2": [
+   "1",
+   "Der rote Kreis ist leer und seine Passlinie ist frei."
+  ],
+  "sport-5-taktik-v1:4": [
+   "1",
+   "Die Abwehrfigur besetzt Süd. Nord bleibt frei."
+  ],
+  "sport-6-vertiefung-folge-v1:2": [
+   "1",
+   "Das Heben dauert die ganzen Schläge vier, fünf und sechs. Zu Beginn von Schlag sieben sind die Hände oben."
+  ],
+  "technik-2-plan-v1:1": [
+   "1",
+   "Sechs gleich grosse Kästchen nebeneinander sind breiter als vier."
+  ],
+  "technik-6-test-v1:1": [
+   "1",
+   "Die Hülle reisst bei der zweiten Wäsche und verfehlt damit die Mindestanforderung."
+  ],
+  "technik-6-test-v1:2": [
+   "0",
+   "A bedeckt das ganze Loch und hält die geforderten zwei Wäschen."
+  ]
+ },
+ "eins": {
+  "bne-1-nochmal-v1": "0001",
+  "bne-1-reden-v1": "0001",
+  "bne-2-tausch-v1": "1010",
+  "bne-2-wunsch-v1": "1001",
+  "bne-3-platz-v1": "1000",
+  "bne-3-verpackung-v1": "1000",
+  "bne-4-nachfragen-zusatz": "1110",
+  "bne-4-reparatur-v1": "1111",
+  "bne-4-wege-v1": "0001",
+  "bne-5-vergleich-v1": "0100",
+  "bne-5-zweck-v1": "1010",
+  "bne-6-konflikt-v1": "0000",
+  "bne-6-quellen-zusatz": "1100",
+  "deutsch-1-laute-zusatz": "0101",
+  "deutsch-1-silben-v1": "1101",
+  "deutsch-2-ablauf-v1": "1101",
+  "deutsch-2-nomen-zusatz": "0110",
+  "deutsch-3-perspektive-v1": "0100",
+  "deutsch-3-verb-v1": "1001",
+  "deutsch-3-wortbau-v1": "1011",
+  "deutsch-4-hinweis-v1": "1100",
+  "deutsch-4-zeit-v1": "1001",
+  "deutsch-5-bezug-v1": "1001",
+  "deutsch-5-fakten-zusatz": "0111",
+  "deutsch-6-quellen-zusatz": "0010",
+  "deutsch-6-sicht-v1": "0101",
+  "englisch-3-farbe-v1": "1000",
+  "englisch-3-gruss-v1": "1011",
+  "englisch-4-lage-v1": "1001",
+  "englisch-4-zahl-v1": "1000",
+  "englisch-5-days-zusatz": "1100",
+  "englisch-5-help-zusatz": "1011",
+  "englisch-6-ausnahme-v1": "0100",
+  "englisch-6-zeitfolge-v1": "1001",
+  "franzoesisch-3-animaux-zusatz": "0110",
+  "franzoesisch-3-gruss-v1": "0101",
+  "franzoesisch-4-ecole-zusatz": "0000",
+  "franzoesisch-4-gout-zusatz": "1000",
+  "franzoesisch-4-semaine-zusatz": "1100",
+  "franzoesisch-5-menge-v1": "1100",
+  "franzoesisch-5-ville-zusatz": "1001",
+  "franzoesisch-6-meteo-zusatz": "0111",
+  "franzoesisch-6-verneinung-v1": "0110",
+  "gestalten-1-form-v1": "0101",
+  "gestalten-1-linie-v1": "1100",
+  "gestalten-2-bildteil-v2": "0111",
+  "gestalten-2-spur-v1": "0001",
+  "gestalten-3-vertiefung-schablone-v2": "1111",
+  "gestalten-3-vertiefung-spielzeug-v1": "1100",
+  "gestalten-4-sicht-v1": "1010",
+  "gestalten-4-vertiefung-himmel-v1": "1011",
+  "gestalten-5-druck-v1": "0001",
+  "gestalten-5-tiefe-v1": "1100",
+  "gestalten-5-vertiefung-film-v1": "1000",
+  "gestalten-6-perspektive-v2": "1111",
+  "gestalten-6-vertiefung-plakate-v1": "0110",
+  "informatik-1-muster-v2": "0011",
+  "informatik-1-sortieren-v1": "0011",
+  "informatik-1-vertiefung-ton-v1": "1100",
+  "informatik-2-medium-v1": "1010",
+  "informatik-2-zeichen-v1": "1110",
+  "informatik-3-quelle-v2": "0001",
+  "informatik-3-schleife-v1": "1111",
+  "informatik-4-daten-v1": "1010",
+  "informatik-4-pixel-v2": "1011",
+  "informatik-4-verzweigung-v1": "0101",
+  "informatik-5-beleg-v1": "1001",
+  "informatik-5-testfall-v1": "0111",
+  "informatik-6-ausschnitt-v1": "0000",
+  "informatik-6-bedingung-v1": "1001",
+  "informatik-6-schleifen-v1": "0101",
+  "ma-1-doppelt": "0110",
+  "ma-2-doppelt": "0001",
+  "ma-3-reihen": "1100",
+  "ma-3-summe": "0000",
+  "ma-4-reihen": "0111",
+  "ma-5-reihen": "1011",
+  "ma-5-teilen": "1010",
+  "ma-5-umfang": "0110",
+  "ma-6-mittelwert": "1111",
+  "ma-6-preise": "1001",
+  "ma-6-reihen": "1001",
+  "mathematik-1-paare-zusatz": "1010",
+  "mathematik-2-spiegel-zusatz": "0001",
+  "mathematik-2-zehner-zusatz": "1101",
+  "mathematik-3-raster-zusatz": "0100",
+  "mathematik-4-schaetzen-zusatz": "0110",
+  "mathematik-5-komma-zusatz": "0100",
+  "mathematik-6-plaene-zusatz": "0100",
+  "musik-1-klang-v1": "0000",
+  "musik-1-paar-v2": "0101",
+  "musik-2-saite-v1": "0101",
+  "musik-2-tempo-v1": "0100",
+  "musik-3-lautstaerke-v1": "0110",
+  "musik-3-melodie-v1": "0000",
+  "musik-4-puls-v1": "0001",
+  "musik-4-vertiefung-zeichen-v1": "1111",
+  "musik-5-begriffe-v2": "0111",
+  "musik-5-werte-v1": "1111",
+  "musik-6-aufnahme-v2": "0010",
+  "musik-6-tempozahl-v2": "0000",
+  "nmg-1-pflanze-v1": "0110",
+  "nmg-1-sinn-v1": "1101",
+  "nmg-2-karte-v1": "0101",
+  "nmg-2-wasser-v1": "0010",
+  "nmg-3-beruf-v1": "1000",
+  "nmg-3-schatten-v1": "0010",
+  "nmg-3-zeit-v1": "0101",
+  "nmg-4-gemeinde-v1": "1001",
+  "nmg-4-richtung-v1": "0010",
+  "nmg-4-vergleich-v2": "0001",
+  "nmg-5-arbeit-v1": "1011",
+  "nmg-5-quellen-v1": "0111",
+  "nmg-5-versuch-v1": "0010",
+  "nmg-6-mitreden-v1": "0111",
+  "nmg-6-versuchgrenze-v1": "0110",
+  "sport-1-folge-v1": "0001",
+  "sport-1-punkte-v2": "0110",
+  "sport-1-richtung-v2": "1101",
+  "sport-2-muster-v1": "1011",
+  "sport-2-signal-v1": "1011",
+  "sport-3-bogen-v2": "0111",
+  "sport-3-staffel-v2": "0101",
+  "sport-4-choreo-v1": "1001",
+  "sport-4-vertiefung-freilauf-v1": "1100",
+  "sport-4-zeit-v1": "1011",
+  "sport-5-orientierung-v1": "1010",
+  "sport-5-rhythmus-v2": "0111",
+  "sport-5-taktik-v1": "0111",
+  "sport-6-teilung-v2": "1101",
+  "sport-6-vergleich-v1": "1110",
+  "sport-6-vertiefung-folge-v1": "1100",
+  "technik-1-rollen-v1": "1010",
+  "technik-1-stoff-v1": "0010",
+  "technik-2-faden-v1": "1011",
+  "technik-2-plan-v1": "0111",
+  "technik-2-vertiefung-bahn-v1": "1011",
+  "technik-3-messen-v2": "0010",
+  "technik-3-modell-v2": "1000",
+  "technik-3-weben-v1": "0100",
+  "technik-4-schnitt-v1": "0101",
+  "technik-4-vergleich-v1": "1001",
+  "technik-4-vertiefung-rad-v1": "1110",
+  "technik-5-vertiefung-gummi-v1": "1111",
+  "technik-5-vertiefung-stoff-v1": "0011",
+  "technik-6-test-v1": "1010",
+  "technik-6-vertiefung-wechsel-v1": "1101"
+ },
+ "korrekturen": {
+  "bne-2-wunsch-v1:3": {
+   "eins": [
+    "Grün möchte im Hof lesen. Blau möchte im Saal tanzen. Welche beiden Notizen stimmen?",
+    "Grün liest im Hof. Blau tanzt im Saal.",
+    "Grün liest im Saal. Blau tanzt im Hof."
+   ]
+  },
+  "bne-3-platz-v1:3": {
+   "eins": [
+    "Auf dem Plan bedeutet eine Bank «Sitzplatz vorhanden». Neben dem Bach ist eine Bank eingezeichnet. Was belegt dieses Zeichen?",
+    "Dort ist ein Sitzplatz vorgesehen.",
+    "Dort kann genau eine Person sitzen."
+   ]
+  },
+  "bne-6-konflikt-v1:1": {
+   "zwei": [
+    "Zwei Gruppen vereinbaren gleich viel Zeit. Insgesamt sind 40 Minuten frei. Wie lange bekommt jede Gruppe?",
+    "20 Minuten",
+    "40 Minuten"
+   ]
+  },
+  "deutsch-1-laute-zusatz:3": {
+   "eins": [
+    "Ein Reim fehlt. «Auf dem Dach ist eine Maus. Sie schaut aus dem …» Was reimt sich auf «Maus»?",
+    "Haus",
+    "Mond"
+   ]
+  },
+  "deutsch-3-perspektive-v1:4": {
+   "eins": [
+    "«Am Ufer sehe ich das Boot mit meinem Bruder. Er winkt mir zu.» Nun erzählt der Bruder mit «ich». Welcher Satz passt?",
+    "Vom Boot aus winke ich zum Ufer.",
+    "Vom Ufer aus winke ich zum Boot."
+   ]
+  },
+  "deutsch-5-bezug-v1:3": {
+   "eins": [
+    "Auf einem Bild stehen ein Rad und eine Kiste. Der Satz darunter lautet «Es liegt auf der Seite». Welcher Gegenstand ist gemeint?",
+    "Das Rad",
+    "Die Kiste"
+   ]
+  },
+  "deutsch-6-quellen-zusatz:2": {
+   "eins": [
+    "Die Schachgruppe sucht mehr Bretter. Welche Beobachtung stützt den Vorschlag?",
+    "An drei Treffen warteten vier Kinder auf ein freies Brett.",
+    "Die Figuren wurden im letzten Monat neu bemalt."
+   ]
+  },
+  "franzoesisch-3-animaux-zusatz:2": {
+   "eins": [
+    "Ein Bild zeigt «un poisson rouge». «Poisson» bedeutet Fisch. Welche Farbe hat er laut Beschreibung?",
+    "Rot",
+    "Blau"
+   ]
+  },
+  "gestalten-2-spur-v1:1": {
+   "eins": [
+    "Ein Stempel hat eine blaue Seite und eine trockene Seite. Welche gibt blaue Farbe ab?",
+    "Die blaue Seite",
+    "Die trockene Seite"
+   ]
+  },
+  "gestalten-2-spur-v1:3": {
+   "eins": [
+    "Auf einem Spielzeugrad sind drei hohe Streifen. Nur sie tragen Farbe. Das Rad rollt einmal ganz über Papier. Was erscheint?",
+    "Drei farbige Streifen",
+    "Eine durchgehende Farbfläche"
+   ]
+  },
+  "gestalten-4-sicht-v1:2": {
+   "eins": [
+    "Ein Hund läuft in drei Bildern von links nach rechts an einem Zaun entlang. Zuerst steht er links, zuletzt rechts. Er läuft gleichmässig. Wo ist er im mittleren Bild?",
+    "In der Mitte",
+    "Schon ganz rechts"
+   ]
+  },
+  "gestalten-6-vertiefung-plakate-v1:1": {
+   "zwei": [
+    "Zwei Plakate sind bis auf die Buchstabenfarbe gleich. Welches Merkmal lässt sich gezielt vergleichen?",
+    "Die Buchstabenfarbe",
+    "Die Schriftgrösse"
+   ]
+  },
+  "informatik-1-vertiefung-ton-v1:4": {
+   "drei": [
+    "Eine Geschichte ist gestoppt. Nur der Stern spielt sie weiter. Die Wolke stoppt sie. Welches Zeichen startet die Geschichte wieder?",
+    "Den Stern",
+    "Die Wolke"
+   ],
+   "eins": [
+    "Der Stern spielt eine Geschichte, die Wolke macht Pause. Nach deinem Tipp geht die Geschichte weiter. Was hast du gedrückt?",
+    "Den Stern",
+    "Die Wolke"
+   ]
+  },
+  "informatik-3-quelle-v2:2": {
+   "eins": [
+    "Auf dem Schulschirm steht «Der Ausflug beginnt später, wie der Busbetrieb mitteilt». Woher stammt diese Auskunft laut Anzeige?",
+    "Vom Busbetrieb",
+    "Vom Schulschirm"
+   ]
+  },
+  "informatik-4-daten-v1:4": {
+   "drei": [
+    "Zwei Dateien im Fach «Tiere» heissen «Frosch.png» und «Kranich.png». Welcher Teil des Namens hilft dir, zuerst nach dem Bild eines Froschs zu suchen?",
+    "Am Wort vor dem Punkt",
+    "An den Buchstaben nach dem Punkt"
+   ],
+   "eins": [
+    "Zwei Dateien im Fach «Tiere» heissen «Frosch.png» und «Kranich.png». Woran erkennst du hier allein am Namen das Bild des Froschs?",
+    "Am Wort vor dem Punkt",
+    "An den Buchstaben nach dem Punkt"
+   ]
+  },
+  "informatik-5-beleg-v1:4": {
+   "zwei": [
+    "Im Klassenprojekt wurden 18 Bilder und 12 Tondateien abgegeben. Manche Kinder sandten mehrere Dateien. Was ist sicher?",
+    "Es wurden 30 Dateien abgegeben.",
+    "Es haben 30 Kinder mitgemacht."
+   ]
+  },
+  "informatik-6-ausschnitt-v1:3": {
+   "eins": [
+    "Ein Film zeigt die letzten zwei Minuten einer Stunde auf dem Pausenplatz. In diesem Ausschnitt fährt kein Velo vorbei. Was kannst du sagen?",
+    "In den gezeigten zwei Minuten ist kein Velo zu sehen.",
+    "In der ganzen Stunde fuhr dort kein Velo vorbei."
+   ]
+  },
+  "ma-5-reihen:3": {
+   "eins": [
+    "Eine Fläche ist 12 Felder breit und 51 Felder hoch. Wie viele Felder bedecken die Fläche?",
+    "612",
+    "601"
+   ]
+  },
+  "ma-5-umfang:4": {
+   "eins": [
+    "Ein 5 m langer, 3 m breiter Garten erhält rundherum einen Zaun. Ein 2 m breiter Eingang bleibt frei. Wie viele Meter Zaun brauchst du?",
+    "14",
+    "16"
+   ]
+  },
+  "mathematik-1-paare-zusatz:3": {
+   "eins": [
+    "Am Wagen sind sechs Fenster. Zwei sind besetzt. Wie viele Fenster sind frei?",
+    "4",
+    "2"
+   ]
+  },
+  "musik-2-tempo-v1:2": {
+   "eins": [
+    "Drei Schläge klingen gleich schnell. Nur der letzte ist kräftig. Wie passt die Folge?",
+    "Leise, leise, laut",
+    "Leise, laut, leise"
+   ]
+  },
+  "musik-4-vertiefung-zeichen-v1:2": {
+   "eins": [
+    "Die Grösse zeigt die Lautstärke, die Lage die Tonhöhe. Der nächste Stern ist kleiner und liegt höher. Wie klingt der Ton?",
+    "Leiser und höher",
+    "Lauter und höher"
+   ]
+  },
+  "musik-5-begriffe-v2:3": {
+   "eins": [
+    "Im Musikplan steht die Punktgrösse für die Stärke und der Abstand für die Zeit. Die Punkte wachsen und rücken enger zusammen. Was beschreibt beides?",
+    "Lauter und schneller",
+    "Lauter und langsamer"
+   ]
+  },
+  "nmg-1-sinn-v1:2": {
+   "eins": [
+    "Ein Vogel hat gelbe Füsse. Eine Ente hat gelbe Füsse und einen roten Schnabel. Was ist bei beiden gelb?",
+    "Die Füsse",
+    "Der Schnabel"
+   ]
+  },
+  "nmg-3-beruf-v1:1": {
+   "eins": [
+    "Die Mosterei presst Äpfel zu Saft. Was bekommt sie dafür vom Obsthof?",
+    "Äpfel",
+    "Saft"
+   ]
+  },
+  "nmg-3-zeit-v1:3": {
+   "eins": [
+    "Ein Brief von 1930 erzählt von einem Besuch beim Markt. Auf dem Plan von 1930 sind zwei Markttore. Was bleibt unklar?",
+    "Durch welches Tor der Besuch kam",
+    "Wie viele Tore der Plan zeigt"
+   ]
+  },
+  "nmg-6-mitreden-v1:2": {
+   "zwei": [
+    "Die Bibliothek plant einen Rückgabekasten. Das Team kennt seine Arbeitswege. Unklar ist, ob die Höhe für Kinder passt. Wer kann gerade dazu Rückmeldung geben?",
+    "Kinder, die das Modell ausprobieren",
+    "Das Team, das die Bücher sortiert"
+   ]
+  },
+  "nmg-6-mitreden-v1:3": {
+   "eins": [
+    "Eine Gruppe braucht bis 16 Uhr den ganzen Saal. Eine andere möchte dort von 16 bis 17 Uhr proben. Ein Wechsel braucht keine Zeit. Welcher Plan erfüllt beide Wünsche?",
+    "Saalwechsel um 16 Uhr",
+    "Saalwechsel um 15.30 Uhr"
+   ]
+  },
+  "sport-2-signal-v1:2": {
+   "eins": [
+    "Stern und Kreis wechseln bei jedem Klingeln die Führung. Stern beginnt. Wer führt nach zweimal Klingeln?",
+    "Stern",
+    "Kreis"
+   ]
+  },
+  "sport-3-staffel-v2:2": {
+   "eins": [
+    "Im Staffelplan ist die Übergabe am gelben Kegel. Erst beim Winken darf die zweite Figur starten. Sie steht am Kegel und hört nur einen Gong. Was gilt?",
+    "Noch warten",
+    "Jetzt starten"
+   ]
+  },
+  "sport-4-choreo-v1:3": {
+   "eins": [
+    "Ein Tanzplan hat zwei Zeilen. Oben sind die Felder 2, 3, 4 markiert, unten 4, 5, 6. Eine Markierung steht für eine Geste. Wie viele Felder enthalten gleichzeitig zwei Gesten?",
+    "Ein Feld",
+    "Zwei Felder"
+   ]
+  },
+  "sport-4-vertiefung-freilauf-v1:1": {
+   "eins": [
+    "Eine Figur steht genau auf der geraden Linie vom Ball zum Ziel. Abwehrfiguren sperren die Linie. Wie ist der Passweg?",
+    "Gesperrt",
+    "Frei"
+   ]
+  },
+  "sport-5-taktik-v1:2": {
+   "eins": [
+    "Im Spielplan sind beide Zielkreise leer. Die Linie zum blauen Kreis kreuzt eine Abwehrfigur, die zum roten nicht. Welcher Kreis erfüllt beide Bedingungen für einen freien Fang?",
+    "Der rote Kreis",
+    "Der blaue Kreis"
+   ]
+  },
+  "sport-5-taktik-v1:4": {
+   "eins": [
+    "Im Plan sind die Plätze Nord und Süd und beide Passlinien zunächst frei. Eine Abwehrfigur stellt sich direkt nach Süd. Was bleibt ohne weitere Änderungen nutzbar?",
+    "Nur Nord",
+    "Beide Plätze"
+   ]
+  },
+  "sport-6-vertiefung-folge-v1:2": {
+   "drei": [
+    "Eine Figur hat die Hände unten. Ab Schlag vier hebt sie die Hände über drei ganze Schläge. Ab wann zeigt der Plan die fertige Haltung mit Händen oben?",
+    "Ab sieben",
+    "Ab sechs"
+   ],
+   "eins": [
+    "Eine Figur hat die Hände unten. Ab Schlag vier hebt sie sie über drei ganze Schläge. Ab wann zeigt der Plan die fertige Haltung mit Händen oben?",
+    "Ab sieben",
+    "Ab sechs"
+   ]
+  },
+  "technik-2-plan-v1:1": {
+   "eins": [
+    "Welche Tür ist breiter, wenn alle Kästchen gleich gross sind?",
+    "Die Tür mit sechs Kästchen",
+    "Die Tür mit vier Kästchen"
+   ]
+  },
+  "technik-6-test-v1:1": {
+   "eins": [
+    "Eine Hülle muss zweimal halten. Ein Entwurf hält nur einmal, verbraucht aber wenig Stoff. Wie entscheidest du?",
+    "Er scheidet aus.",
+    "Er gewinnt wegen des Stoffverbrauchs."
+   ]
+  },
+  "technik-6-test-v1:2": {
+   "eins": [
+    "Ein Flicken muss das Loch vollständig bedecken und zweimal halten. A deckt alles ab und hält zweimal. B lässt eine Ecke frei und hält dreimal. Welcher Flicken erfüllt beide Bedingungen?",
+    "A",
+    "B"
+   ]
+  }
+ },
+ "version": 1,
+ "vier": {
+  "informatik-1-vertiefung-ton-v1:4": [
+   "Den Stern",
+   "Nur der Stern setzt die Geschichte fort."
+  ],
+  "informatik-4-daten-v1:4": [
+   "Am Wort vor dem Punkt",
+   "Frosch weist auf das gesuchte Bild hin. Beide Dateien haben dieselbe Endung."
+  ],
+  "sport-6-vertiefung-folge-v1:2": [
+   "Ab sieben",
+   "Die Bewegung dauert die ganzen Schläge vier, fünf und sechs. Die Endhaltung beginnt mit Schlag sieben."
+  ]
+ },
+ "zwei": {
+  "bne-1-nochmal-v1": "1110",
+  "bne-1-reden-v1": "1110",
+  "bne-2-tausch-v1": "0101",
+  "bne-2-wunsch-v1": "0110",
+  "bne-3-platz-v1": "0111",
+  "bne-3-verpackung-v1": "0111",
+  "bne-4-nachfragen-zusatz": "0001",
+  "bne-4-reparatur-v1": "0000",
+  "bne-4-wege-v1": "1110",
+  "bne-5-vergleich-v1": "1011",
+  "bne-5-zweck-v1": "0101",
+  "bne-6-konflikt-v1": "1111",
+  "bne-6-quellen-zusatz": "0011",
+  "deutsch-1-laute-zusatz": "1010",
+  "deutsch-1-silben-v1": "0010",
+  "deutsch-2-ablauf-v1": "0010",
+  "deutsch-2-nomen-zusatz": "1001",
+  "deutsch-3-perspektive-v1": "1011",
+  "deutsch-3-verb-v1": "0110",
+  "deutsch-3-wortbau-v1": "0100",
+  "deutsch-4-hinweis-v1": "0011",
+  "deutsch-4-zeit-v1": "0110",
+  "deutsch-5-bezug-v1": "0110",
+  "deutsch-5-fakten-zusatz": "1000",
+  "deutsch-6-quellen-zusatz": "1101",
+  "deutsch-6-sicht-v1": "1010",
+  "englisch-3-farbe-v1": "0111",
+  "englisch-3-gruss-v1": "0100",
+  "englisch-4-lage-v1": "0110",
+  "englisch-4-zahl-v1": "0111",
+  "englisch-5-days-zusatz": "0011",
+  "englisch-5-help-zusatz": "0100",
+  "englisch-6-ausnahme-v1": "1011",
+  "englisch-6-zeitfolge-v1": "0110",
+  "franzoesisch-3-animaux-zusatz": "1001",
+  "franzoesisch-3-gruss-v1": "1010",
+  "franzoesisch-4-ecole-zusatz": "1111",
+  "franzoesisch-4-gout-zusatz": "0111",
+  "franzoesisch-4-semaine-zusatz": "0011",
+  "franzoesisch-5-menge-v1": "0011",
+  "franzoesisch-5-ville-zusatz": "0110",
+  "franzoesisch-6-meteo-zusatz": "1000",
+  "franzoesisch-6-verneinung-v1": "1001",
+  "gestalten-1-form-v1": "1010",
+  "gestalten-1-linie-v1": "0011",
+  "gestalten-2-bildteil-v2": "1000",
+  "gestalten-2-spur-v1": "1110",
+  "gestalten-3-vertiefung-schablone-v2": "0000",
+  "gestalten-3-vertiefung-spielzeug-v1": "0011",
+  "gestalten-4-sicht-v1": "0101",
+  "gestalten-4-vertiefung-himmel-v1": "0100",
+  "gestalten-5-druck-v1": "1110",
+  "gestalten-5-tiefe-v1": "0011",
+  "gestalten-5-vertiefung-film-v1": "0111",
+  "gestalten-6-perspektive-v2": "0000",
+  "gestalten-6-vertiefung-plakate-v1": "1001",
+  "informatik-1-muster-v2": "1100",
+  "informatik-1-sortieren-v1": "1100",
+  "informatik-1-vertiefung-ton-v1": "0011",
+  "informatik-2-medium-v1": "0101",
+  "informatik-2-zeichen-v1": "0001",
+  "informatik-3-quelle-v2": "1010",
+  "informatik-3-schleife-v1": "0001",
+  "informatik-4-daten-v1": "0101",
+  "informatik-4-pixel-v2": "0100",
+  "informatik-4-verzweigung-v1": "1010",
+  "informatik-5-beleg-v1": "0110",
+  "informatik-5-testfall-v1": "1000",
+  "informatik-6-ausschnitt-v1": "1111",
+  "informatik-6-bedingung-v1": "0110",
+  "informatik-6-schleifen-v1": "1010",
+  "ma-1-doppelt": "1001",
+  "ma-2-doppelt": "1110",
+  "ma-3-reihen": "0011",
+  "ma-3-summe": "1111",
+  "ma-4-reihen": "1000",
+  "ma-5-reihen": "0100",
+  "ma-5-teilen": "0101",
+  "ma-5-umfang": "1001",
+  "ma-6-mittelwert": "0000",
+  "ma-6-preise": "0110",
+  "ma-6-reihen": "0110",
+  "mathematik-1-paare-zusatz": "0101",
+  "mathematik-2-spiegel-zusatz": "1110",
+  "mathematik-2-zehner-zusatz": "0010",
+  "mathematik-3-raster-zusatz": "1011",
+  "mathematik-4-schaetzen-zusatz": "1001",
+  "mathematik-5-komma-zusatz": "1011",
+  "mathematik-6-plaene-zusatz": "1011",
+  "musik-1-klang-v1": "1111",
+  "musik-1-paar-v2": "1010",
+  "musik-2-saite-v1": "1010",
+  "musik-2-tempo-v1": "1011",
+  "musik-3-lautstaerke-v1": "1001",
+  "musik-3-melodie-v1": "1111",
+  "musik-4-puls-v1": "1110",
+  "musik-4-vertiefung-zeichen-v1": "0000",
+  "musik-5-begriffe-v2": "1000",
+  "musik-5-werte-v1": "0000",
+  "musik-6-aufnahme-v2": "1101",
+  "musik-6-tempozahl-v2": "1111",
+  "nmg-1-pflanze-v1": "1001",
+  "nmg-1-sinn-v1": "0010",
+  "nmg-2-karte-v1": "1010",
+  "nmg-2-wasser-v1": "1101",
+  "nmg-3-beruf-v1": "0111",
+  "nmg-3-schatten-v1": "1101",
+  "nmg-3-zeit-v1": "1010",
+  "nmg-4-gemeinde-v1": "0110",
+  "nmg-4-richtung-v1": "1101",
+  "nmg-4-vergleich-v2": "1110",
+  "nmg-5-arbeit-v1": "0100",
+  "nmg-5-quellen-v1": "1000",
+  "nmg-5-versuch-v1": "1101",
+  "nmg-6-mitreden-v1": "1000",
+  "nmg-6-versuchgrenze-v1": "1001",
+  "sport-1-folge-v1": "1110",
+  "sport-1-punkte-v2": "1001",
+  "sport-1-richtung-v2": "0010",
+  "sport-2-muster-v1": "0100",
+  "sport-2-signal-v1": "0000",
+  "sport-3-bogen-v2": "1000",
+  "sport-3-staffel-v2": "1010",
+  "sport-4-choreo-v1": "0110",
+  "sport-4-vertiefung-freilauf-v1": "0011",
+  "sport-4-zeit-v1": "0100",
+  "sport-5-orientierung-v1": "0101",
+  "sport-5-rhythmus-v2": "1000",
+  "sport-5-taktik-v1": "1000",
+  "sport-6-teilung-v2": "0010",
+  "sport-6-vergleich-v1": "0001",
+  "sport-6-vertiefung-folge-v1": "0011",
+  "technik-1-rollen-v1": "0101",
+  "technik-1-stoff-v1": "1101",
+  "technik-2-faden-v1": "0100",
+  "technik-2-plan-v1": "1000",
+  "technik-2-vertiefung-bahn-v1": "0100",
+  "technik-3-messen-v2": "1101",
+  "technik-3-modell-v2": "0111",
+  "technik-3-weben-v1": "1011",
+  "technik-4-schnitt-v1": "1010",
+  "technik-4-vergleich-v1": "0110",
+  "technik-4-vertiefung-rad-v1": "0001",
+  "technik-5-vertiefung-gummi-v1": "0000",
+  "technik-5-vertiefung-stoff-v1": "1100",
+  "technik-6-test-v1": "0101",
+  "technik-6-vertiefung-wechsel-v1": "0010"
+ }
+}

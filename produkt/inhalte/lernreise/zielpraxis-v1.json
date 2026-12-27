@@ -1,0 +1,2186 @@
+[
+  {
+    "id": "musik-1-klang-v1",
+    "vorwissen": "Du erkennst, wann etwas klingt und wann es still ist.",
+    "darstellung": "Stell dir eine Reihe kleiner Zimmer vor. In jedem Zimmer mit Musik sitzt eine Maus. Bei Stille bleibt das Zimmer leer. Auch leere Zimmer zählen mit.",
+    "fragen": [
+      [
+        "Ein Stein steht für Klang. Bei Stille bleibt der Platz frei. Was legst du für ein «Bim» hin?",
+        "Einen Stein",
+        "Nichts",
+        "Hör in Gedanken auf das Bim.",
+        "Ist da etwas zu hören?",
+        "Das Bim klingt. Dafür steht der Stein."
+      ],
+      [
+        "Ein Feld für jeden Schlag. Ein Pfiff, noch ein Pfiff, dann Stille. Wo bleibt das Feld leer?",
+        "Am Ende",
+        "In der Mitte",
+        "Suche die Stille.",
+        "Zeige zuerst auf beide Pfiffe.",
+        "Beide Pfiffe bekommen ein Zeichen. Erst danach bleibt ein Platz frei."
+      ],
+      [
+        "Im Zug hat jeder Ton einen vollen Wagen. Eine Pause fährt im leeren Wagen mit. Erst ist es still, dann hört man zweimal «Ta». Welcher Wagen ist leer?",
+        "Der erste",
+        "Der letzte",
+        "Beginne beim Start.",
+        "Was kommt vor den beiden Ta?",
+        "Die Pause steht am Anfang. Die nächsten beiden Wagen sind voll."
+      ],
+      [
+        "Ein leeres Kästchen ist eine Pause. Ein Stern ist ein Ton. Du siehst ein leeres Kästchen und danach einen Stern. Wann erklingt er?",
+        "Nach der Pause",
+        "Vor der Pause",
+        "Lies von links nach rechts.",
+        "Gehe mit dem Finger vom leeren Feld zum Stern.",
+        "Das leere Feld bedeutet Stille. Erst beim Stern klingt der Ton."
+      ]
+    ]
+  },
+  {
+    "id": "musik-1-paar-v2",
+    "vorwissen": "Du kennst die Wörter hoch und tief.",
+    "darstellung": "Stell dir einen Lift für Töne vor. Das tiefe Brummen wohnt unten, das hohe Piepsen oben. Ein höherer Ton fährt ein Stockwerk hinauf.",
+    "fragen": [
+      [
+        "Ein tiefer Ton wohnt unten. Wo wohnt ein hoher Ton im Tonhaus?",
+        "Oben",
+        "Unten",
+        "Denk an die Höhe.",
+        "Zeige im Tonhaus Richtung Dach.",
+        "Der hohe Ton gehört nach oben zum Dach."
+      ],
+      [
+        "Die Flöte beginnt hoch. Der nächste Ton ist tiefer. Was macht der Tonlift?",
+        "Er fährt hinunter.",
+        "Er fährt hinauf.",
+        "Vergleiche den zweiten Ton mit dem ersten.",
+        "Starte oben und suche den tieferen Platz.",
+        "Der zweite Ton liegt tiefer. Der Lift fährt nach unten."
+      ],
+      [
+        "Ein Punkt steht auf der unteren Linie. Der nächste steht darüber. Die Höhe zeigt die Tonhöhe. Wie klingt der zweite Ton?",
+        "Höher",
+        "Tiefer",
+        "Schau auf die Linien.",
+        "Zeige vom ersten Punkt zum zweiten.",
+        "Der zweite Punkt liegt weiter oben. Darum klingt der Ton höher."
+      ],
+      [
+        "Das Lied geht vom tiefen Ton zum hohen und zurück zum tiefen. Wo endet es im Tonhaus?",
+        "Wieder unten",
+        "Ganz oben",
+        "Achte auf den letzten Ton.",
+        "Folge dem Weg vom Keller zum Dach und zurück.",
+        "Am Schluss hörst du wieder den tiefen Ton. Sein Platz ist unten."
+      ]
+    ]
+  },
+  {
+    "id": "musik-2-tempo-v1",
+    "vorwissen": "Du kannst einen lauten und einen leisen Schlag unterscheiden.",
+    "darstellung": "Stell dir drei gleich breite Kissen vor. Auf dem Kissen mit Stern sitzt der kräftige Schlag. Die Kissen bleiben gleich breit, auch wenn der Stern den Platz wechselt.",
+    "fragen": [
+      [
+        "Ein Stern bedeutet kräftig. Ein Punkt bedeutet leise. Welches Zeichen passt zu einem leisen Schlag?",
+        "Punkt",
+        "Stern",
+        "Lies die Zeichenregel.",
+        "Suche das Zeichen für wenig Kraft.",
+        "Der Punkt steht für einen leisen Schlag. Der Stern wäre kräftig."
+      ],
+      [
+        "Drei Schläge klingen gleich schnell. Nur der letzte ist kräftig. Welche Folge passt?",
+        "Leise, leise, laut",
+        "Leise, laut, leise",
+        "Achte auf den Schluss.",
+        "Zähle bis drei und merke dir den letzten Platz.",
+        "Erst Platz drei ist kräftig. Ein lauter Ton in der Mitte käme zu früh."
+      ],
+      [
+        "Eine Lok hat vier Wagen. Nur der Wagen mit dem Stern macht ein lautes Geräusch. Der Stern sitzt direkt vor dem letzten Wagen. Wann wird es laut?",
+        "Beim dritten Wagen",
+        "Beim vierten Wagen",
+        "Finde zuerst den letzten Wagen.",
+        "Gehe von Wagen vier einen Platz zurück.",
+        "Der dritte Wagen fährt direkt vor dem vierten. Sein Stern steht für laut."
+      ],
+      [
+        "Eine Gruppe spricht «TA ta ta TA». Grosse Buchstaben klingen stark. Welche Schläge sind kräftig?",
+        "Eins und vier",
+        "Zwei und drei",
+        "Suche die grossen Buchstaben.",
+        "Zähle alle vier Silben, auch die leisen.",
+        "Am Anfang und am Ende steht TA gross. In der Mitte stehen die leisen Silben."
+      ]
+    ]
+  },
+  {
+    "id": "musik-2-saite-v1",
+    "vorwissen": "Du unterscheidest kurze und lange Klänge.",
+    "darstellung": "Stell dir einen Klang als Spur im Sand vor. Ein kurzer Klang zieht eine kurze Spur, ein langer eine lange. Ein genaues Echo zeichnet die gleichen Spuren in derselben Reihenfolge.",
+    "fragen": [
+      [
+        "Ein Summen dauert länger als ein Klick. Welcher Klang erhält die längere Spur?",
+        "Das Summen",
+        "Der Klick",
+        "Achte auf die Dauer.",
+        "Vergleiche, welcher Klang zuerst aufhört, wenn beide zusammen beginnen.",
+        "Der Klick ist früher vorbei. Das Summen braucht mehr Platz."
+      ],
+      [
+        "Der Ruf klingt lang, kurz, lang. Das Echo soll genau passen. Wie antwortet es?",
+        "Lang, kurz, lang",
+        "Kurz, lang, kurz",
+        "Höre auf die Mitte.",
+        "Prüfe zuerst den ersten Ton, dann den mittleren.",
+        "Der Ruf beginnt und endet lang. Nur die Mitte ist kurz."
+      ],
+      [
+        "Nach einem langen Strich kommen zwei kurze. Die Striche zeigen die Tondauer. Wie spielt die zweite Gruppe dieses Echo?",
+        "Ein langer und zwei kurze Töne",
+        "Zwei kurze und ein langer Ton",
+        "Lies die Spur in ihrer Reihenfolge.",
+        "Finde den Strich, der vor den beiden kurzen steht.",
+        "Zuerst steht der lange Strich. Die kurzen schliessen sich an."
+      ],
+      [
+        "Die Trommel ruft kurz, lang, lang. Das Echo spielt kurz, lang, kurz. Welchen Ton muss es ändern?",
+        "Den letzten",
+        "Den ersten",
+        "Vergleiche Platz für Platz.",
+        "Beginne mit den beiden kurzen Anfangstönen.",
+        "Die ersten beiden Töne passen. Am Ende braucht das Echo einen langen Ton."
+      ]
+    ]
+  },
+  {
+    "id": "musik-3-melodie-v1",
+    "vorwissen": "Du erkennst, ob ein Ruf genau gleich wiederkommt.",
+    "darstellung": "Gib jeder Melodie eine Farbe. Ein bekannter Ruf bekommt beim Wiederkommen seine alte Farbe. Nur ein neuer Ruf braucht eine neue Farbe.",
+    "fragen": [
+      [
+        "Ein Ruf heisst A. Er kommt genau gleich wieder. Welcher Buchstabe passt beim zweiten Mal?",
+        "A",
+        "B",
+        "Achte auf das Wort «gleich».",
+        "Ein neuer Buchstabe braucht eine neue Melodie.",
+        "Der Ruf hat sich nicht verändert. Er behält das A."
+      ],
+      [
+        "Im Lied kommen zweimal dieselbe Strophe A und dann ein neuer Schluss B. Welcher Plan passt?",
+        "A A B",
+        "A B B",
+        "Zähle die gleichen Strophen.",
+        "Lege für jede Strophe einen Buchstaben hin.",
+        "Die Strophe erklingt zweimal. Nur der Schluss erhält B."
+      ],
+      [
+        "Im Hörspiel steht ein Kreis für den Regenruf und ein Stern für den Windruf. Du siehst Kreis, Stern, Stern, Kreis. Wie oft folgt der Windruf direkt auf einen Windruf?",
+        "Einmal",
+        "Zweimal",
+        "Suche Nachbarn mit demselben Zeichen.",
+        "Prüfe bei jedem Stern das Zeichen direkt davor.",
+        "Nur vor dem zweiten Stern steht schon ein Stern. Zwei Windrufe ergeben hier ein solches Paar."
+      ],
+      [
+        "Ein Stück hat den Bauplan A B C B. Der Anfang ist ein Pfiff, dann kommen ein Summen und ein Klatschen. Was kommt zum Schluss?",
+        "Das Summen",
+        "Der Pfiff",
+        "Suche den letzten Buchstaben im bisherigen Plan.",
+        "Ordne Pfiff, Summen und Klatschen der Reihe nach A, B und C zu.",
+        "B gehörte zum Summen. Dasselbe Zeichen holt es am Schluss wieder."
+      ]
+    ]
+  },
+  {
+    "id": "musik-3-lautstaerke-v1",
+    "vorwissen": "Du kannst beschreiben, welcher von zwei Klängen stärker ist.",
+    "darstellung": "Stell dir für jede Stimme einen eigenen Schieber vor. Höher bedeutet lauter. Für ein gutes Zusammenspiel kannst du einen Schieber bewegen und den anderen stehen lassen.",
+    "fragen": [
+      [
+        "Ein leiser Klang soll kräftiger werden. Welche Stärke passt als nächster Schritt?",
+        "Mittellaut",
+        "Noch leiser",
+        "Vergleiche die Stärke.",
+        "Denke an die Reihenfolge leise, mittel, laut.",
+        "Von leise zu mittel nimmt die Stärke zu."
+      ],
+      [
+        "Ein leises Gedicht geht im lauten Rasseln unter. Nur die Rasseln dürfen sich ändern. Was schlägst du vor?",
+        "Leiser rasseln",
+        "Kräftiger rasseln",
+        "Welche Stimme soll man besser verstehen?",
+        "Senke in Gedanken den Schieber der Begleitung.",
+        "Weniger kräftiges Rasseln lässt mehr vom Gedicht hören. Mehr Rasseln verdeckt es weiter."
+      ],
+      [
+        "Beim Hörspiel ist eine Türglocke kaum hörbar. Der Regen soll gleich bleiben. Welcher Plan bringt die Glocke nach vorn?",
+        "Nur die Glocke lauter machen",
+        "Nur den Regen leiser machen",
+        "Ein Klang soll gleich bleiben.",
+        "Streiche alle Pläne, die den Regen ändern.",
+        "Der Regler für den Regen bleibt stehen. Eine lautere Glocke hebt sich besser ab."
+      ],
+      [
+        "Es gibt drei Stufen. Sie heissen laut, mittel und leise. Die Begleitung soll eine Stufe leiser sein als der Chor. Was passt, wenn er mittellaut singt?",
+        "Leise spielen",
+        "Mittellaut spielen",
+        "Vergleiche beide Stimmen zur selben Zeit.",
+        "Gehe von der mittleren Stufe eine nach unten.",
+        "Leise ist eine Stufe unter mittel. Mittellaut wäre gleich stark wie der Chor."
+      ]
+    ]
+  },
+  {
+    "id": "musik-4-puls-v1",
+    "vorwissen": "Du kannst gleichmässige Schläge zählen, auch wenn gerade niemand spielt.",
+    "darstellung": "Stell dir ein Band mit nummerierten Feldern vor. Der Zeiger geht bei jedem Schlag ein Feld weiter. Auch vor einem leeren Feld bleibt er nicht stehen.",
+    "fragen": [
+      [
+        "Die ersten beiden Schläge sind still. Auf welcher Zahl erklingt der erste Ton direkt danach?",
+        "Auf drei",
+        "Auf zwei",
+        "Zähle auch die Pausen.",
+        "Decke die Felder eins und zwei ab.",
+        "Beide Felder sind still. Erst Feld drei ist frei für den Ton."
+      ],
+      [
+        "Beim Rufspiel setzt die zweite Gruppe genau zwei Schläge nach der ersten ein. Die erste beginnt auf drei. Wann folgt die zweite?",
+        "Auf fünf",
+        "Auf vier",
+        "Zähle die Abstände.",
+        "Ein Schlag nach drei ist vier. Gehe noch einen weiter.",
+        "Von drei bis fünf liegen zwei Abstände. Vier liegt nur einen Schlag später."
+      ],
+      [
+        "Ein Lauflicht zeigt die Zahlen eins bis acht. Die Stimme beginnt auf zwei und singt drei Schläge lang. Der nächste Ruf folgt ohne Pause. Wo beginnt er?",
+        "Auf fünf",
+        "Auf vier",
+        "Trenne den letzten belegten Platz vom nächsten freien.",
+        "Markiere ab zwei drei Felder.",
+        "Zwei, drei und vier gehören zum ersten Ruf. Auf fünf ist Platz für den nächsten."
+      ],
+      [
+        "Eine Band zählt von eins bis acht. Die Gitarre beginnt auf eins. Der Bass wartet fünf ganze Schläge. Wann beginnt er?",
+        "Auf sechs",
+        "Auf fünf",
+        "Wie lange dauert das Warten?",
+        "Nummeriere fünf stille Felder ab eins.",
+        "Das fünfte Feld zählt noch zur Wartezeit. Danach kommt sechs."
+      ]
+    ]
+  },
+  {
+    "id": "musik-4-vertiefung-zeichen-v1",
+    "vorwissen": "Du kannst bei einem Zeichen seine Lage und seine Grösse getrennt beschreiben.",
+    "darstellung": "Stell dir ein Haus vor. Das Stockwerk bestimmt die Tonhöhe, die Grösse des Fensters die Lautstärke. Ein kleines Fenster im Dach ist ein leiser hoher Ton.",
+    "fragen": [
+      [
+        "Die Lage eines Zeichens zeigt die Tonhöhe. Was verändert sich, wenn das Zeichen höher rutscht?",
+        "Die Tonhöhe",
+        "Die Klangdauer",
+        "Welche Regel gilt für die Lage?",
+        "Vergleiche nur den Platz auf dem Blatt.",
+        "Die Lage steht für die Tonhöhe. Über die Dauer sagt diese Regel nichts."
+      ],
+      [
+        "Ein grösserer Stern steht für einen lauteren Ton. Je höher er liegt, desto höher klingt der Ton. Der nächste Stern ist kleiner und liegt höher. Wie klingt der Ton?",
+        "Leiser und höher",
+        "Lauter und höher",
+        "Prüfe die beiden Merkmale einzeln.",
+        "Vergleiche zuerst die Grösse der Sterne.",
+        "Kleiner steht für leiser. Der höhere Platz bedeutet einen höheren Ton."
+      ],
+      [
+        "Ein Roboter liest Töne aus Häusern. Stockwerk bedeutet Tonhöhe, Fensterbreite Lautstärke. Der nächste Ton soll tiefer und gleich laut sein. Wo ist das passende Fenster?",
+        "Weiter unten und gleich breit",
+        "Gleich hoch und schmaler",
+        "Welche Eigenschaft muss bleiben?",
+        "Halte die Breite beim Vergleichen fest.",
+        "Gleiche Breite erhält die Lautstärke. Das tiefere Stockwerk senkt den Ton."
+      ],
+      [
+        "Im Klangbild steht die Höhe für die Tonhöhe und die Fläche für die Lautstärke. Zwei Dreiecke sind gleich gross. Das zweite liegt tiefer. Was hörst du?",
+        "Tiefer bei gleicher Stärke",
+        "Gleich hoch und leiser",
+        "Suche zuerst das unveränderte Merkmal.",
+        "Vergleiche die Flächen und danach die Lage.",
+        "Die Fläche bleibt gleich, also bleibt die Stärke gleich. Die tiefere Lage senkt die Tonhöhe."
+      ]
+    ]
+  },
+  {
+    "id": "musik-5-werte-v1",
+    "vorwissen": "Du kannst einen ganzen Schlag in zwei gleich lange Teile teilen.",
+    "darstellung": "Ein Papierstreifen für vier Schläge hat vier gleich grosse Felder. Ein Viertel füllt hier ein Feld. Zwei Achtel teilen sich eines. Leere Felder zeigen noch freie Zeit.",
+    "fragen": [
+      [
+        "Ein Achtel dauert einen halben Schlag. Wie viele Achtel ergeben einen Schlag?",
+        "Zwei",
+        "Vier",
+        "Denke an halbe Felder.",
+        "Füge zwei gleich grosse Hälften aneinander.",
+        "Zwei Hälften füllen einen Schlag. Vier Hälften dauern schon zwei Schläge."
+      ],
+      [
+        "Ein Viertel zählt einen Schlag, ein Achtel einen halben. Ein Takt enthält zwei Viertel und vier Achtel. Wie viele Schläge sind das?",
+        "Vier",
+        "Sechs",
+        "Unterscheide Anzahl der Töne und Dauer.",
+        "Fasse die Achtel zu Paaren zusammen.",
+        "Vier Achtel dauern zwei Schläge. Mit den zwei Vierteln sind es vier Schläge für sechs Töne."
+      ],
+      [
+        "Ein Jingle soll drei Schläge dauern. Für eine lange Note sind schon zwei Schläge reserviert. Ein kurzer Ton dauert einen halben Schlag. Wie viele kurze Töne haben noch Platz?",
+        "Zwei",
+        "Einer",
+        "Bestimme die Restzeit.",
+        "Streiche zwei der drei Felder und halbiere das letzte.",
+        "Der freie Schlag reicht für zwei halbe Schläge. Ein einzelner kurzer Ton liesse Zeit frei."
+      ],
+      [
+        "Ein Ruf dauert vier Schläge. Drei Viertel dauern je einen Schlag. Welcher Abschluss füllt die restliche Zeit genau, wenn jedes Achtel einen halben Schlag zählt?",
+        "Zwei Achtel",
+        "Ein Viertel und ein Achtel",
+        "Suche die Lücke im Takt.",
+        "Ziehe die drei belegten Schläge von vier ab.",
+        "Es fehlt ein Schlag. Zwei Achtel füllen ihn, ein Viertel mit Achtel wäre einen halben Schlag zu lang."
+      ]
+    ]
+  },
+  {
+    "id": "musik-5-begriffe-v2",
+    "vorwissen": "Du kennst den Unterschied zwischen der Stärke eines Schlags und dem Abstand zum nächsten.",
+    "darstellung": "Denke an eine Punktreihe. Die Grösse der Punkte zeigt die Lautstärke. Ihr Abstand zeigt die Zeit bis zum nächsten Schlag. Ein Crescendo lässt die Punkte wachsen.",
+    "fragen": [
+      [
+        "Eine Trommel wird kräftiger, die Abstände der Schläge bleiben gleich. Was nimmt zu?",
+        "Lautstärke",
+        "Tempo",
+        "Suche das veränderte Merkmal.",
+        "Prüfe, ob die Schläge schneller aufeinanderfolgen.",
+        "Kräftigere Schläge klingen lauter. Bei gleichen Abständen bleibt das Tempo gleich."
+      ],
+      [
+        "Eine Stimme wird allmählich lauter, ohne schneller zu werden. Welcher Begriff beschreibt die Änderung?",
+        "Crescendo",
+        "Beschleunigung",
+        "Achte auf das Wort «allmählich».",
+        "Ordne die Änderung der Stärke oder dem Tempo zu.",
+        "Ein Crescendo bedeutet allmählich lauter. Eine Beschleunigung würde die Abstände der Schläge verkürzen."
+      ],
+      [
+        "Im Musikplan bedeutet ein grösserer Punkt einen lauteren Ton. Gleiche Abstände stehen für gleich viel Zeit. Die Punkte wachsen und rücken enger zusammen. Was beschreibt beides?",
+        "Lauter und schneller",
+        "Lauter und langsamer",
+        "Lies Grösse und Abstand getrennt.",
+        "Vergleiche die Wartezeit von Punkt zu Punkt.",
+        "Wachsende Punkte zeigen mehr Stärke. Kleinere Abstände bedeuten weniger Zeit und ein höheres Tempo."
+      ],
+      [
+        "Eine Aufnahme wird leiser. Die Zahl der Schläge pro Minute steigt von 80 auf 100. Wie verändert sich das Tempo?",
+        "Es steigt.",
+        "Es sinkt.",
+        "Die Lautstärke ist hier eine eigene Grösse.",
+        "Vergleiche die Schlagzahlen für dieselbe Minute.",
+        "100 Schläge in einer Minute sind schneller als 80. Auch ein schnelleres Stück kann leiser werden."
+      ]
+    ]
+  },
+  {
+    "id": "musik-6-aufnahme-v2",
+    "vorwissen": "Du kannst bei zwei Folgen die Reihenfolge der Töne mit ihrer Dauer vergleichen.",
+    "darstellung": "Stell dir zwei durchsichtige Melodielinien übereinander vor. Die Höhe zeigt den Ton und die Länge seine Dauer. Stimmen die Linien überein, darf die eine Spur trotzdem kräftiger eingefärbt sein.",
+    "fragen": [
+      [
+        "Ein Ruf steigt von tief zu hoch. Nur die Lautstärke wird verdoppelt. Wo endet der Ruf?",
+        "Auf dem hohen Ton",
+        "Auf dem tiefen Ton",
+        "Beachte, was sich ändern darf.",
+        "Verfolge nur die Richtung der Melodie.",
+        "Ein lauterer Ruf bleibt auf denselben Tonhöhen. Sein Schluss ist weiter hoch."
+      ],
+      [
+        "Eine Aufnahme enthält drei Töne mit den Dauern kurz, lang, kurz. Nur die Klangfarbe wechselt. Welche Folge muss erhalten bleiben?",
+        "Kurz, lang, kurz",
+        "Lang, kurz, lang",
+        "Trenne Klangfarbe und Dauer.",
+        "Suche die Position des längsten Tons.",
+        "Der lange Ton bleibt in der Mitte. Ein anderes Instrument ändert für sich allein den Rhythmus nicht."
+      ],
+      [
+        "Ein Schnittplan zeigt drei gleich lange Töne auf den Höhen 2, 1, 3. Eine leisere Kopie soll sonst gleich bleiben. Welche Höhenfolge passt?",
+        "2, 1, 3",
+        "1, 0, 2",
+        "Vergleiche die genauen Höhen.",
+        "Prüfe, ob der Anfang auf demselben Wert liegt.",
+        "Leiser bedeutet hier gleiche Höhen bei geringerer Stärke. Die andere Folge verschiebt alle Töne nach unten."
+      ],
+      [
+        "Eine Geige spielt hoch, tief, tief. Eine zweite Spur soll dieselbe Folge zur gleichen Zeit verstärken. Was passt?",
+        "Beide Spuren beginnen zusammen mit hoch, tief, tief.",
+        "Die zweite Spur setzt einen Ton später mit hoch, tief, tief ein.",
+        "Prüfe Melodie und Einsatz einzeln.",
+        "Vergleiche den Zeitpunkt des ersten hohen Tons.",
+        "Nur beim gemeinsamen Beginn fallen die gleichen Töne zusammen. Der spätere Einsatz würde die Folge versetzen."
+      ]
+    ]
+  },
+  {
+    "id": "musik-6-tempozahl-v2",
+    "vorwissen": "Du kannst zwischen nummerierten Schlägen die Zeitabstände zählen.",
+    "darstellung": "Denk an Zaunpfosten als Schläge. Zwischen vier Pfosten liegen drei Lücken. Bei 60 Schlägen pro Minute dauert jede Lücke eine Sekunde, bei 120 nur eine halbe.",
+    "fragen": [
+      [
+        "Wie viele Abstände liegen zwischen Schlag zwei und Schlag fünf?",
+        "Drei",
+        "Vier",
+        "Zähle die Zwischenräume.",
+        "Gehe von zwei zu drei und dann weiter bis fünf.",
+        "Von zwei bis fünf sind es drei Schritte. Vier ist die Zahl der beteiligten Schläge."
+      ],
+      [
+        "Bei 60 Schlägen pro Minute vergeht pro Abstand eine Sekunde. Ein Ruf beginnt auf drei, der nächste beginnt auf acht. Wie viel Zeit liegt dazwischen?",
+        "5 Sekunden",
+        "6 Sekunden",
+        "Vergleiche die beiden Startpunkte.",
+        "Ziehe die erste Schlagzahl von der zweiten ab.",
+        "Acht minus drei ergibt fünf Abstände. Jeder dauert eine Sekunde."
+      ],
+      [
+        "Die Lampen einer Bühne blinken 120-mal pro Minute im gleichen Abstand. Zwischen zwei Bildern auf der Leinwand liegen sechs Blinkabstände. Wie viel Zeit ist das?",
+        "3 Sekunden",
+        "6 Sekunden",
+        "Rechne zuerst in Sekunden um.",
+        "Teile 120 Blinksignale durch die 60 Sekunden einer Minute.",
+        "Es gibt zwei Abstände pro Sekunde. Sechs Abstände dauern drei Sekunden."
+      ],
+      [
+        "Eine Aufnahme hat 90 Schläge pro Minute. Die Trommel setzt auf Schlag vier ein und die Stimme auf Schlag zehn. Wie lange wartet die Stimme ab dem Trommeleinsatz?",
+        "4 Sekunden",
+        "6 Sekunden",
+        "Bestimme die Dauer für drei Abstände.",
+        "Bei 90 Schlägen pro Minute vergehen für drei Abstände zwei Sekunden.",
+        "Von vier bis zehn sind es sechs Abstände. Zwei Gruppen zu je drei dauern zusammen vier Sekunden."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-1-linie-v1",
+    "vorwissen": "Du siehst, ob eine Linie Ecken oder runde Bögen hat.",
+    "darstellung": "Stell dir eine Ameise auf einem gemalten Weg vor. Bei jeder Ecke muss sie plötzlich abbiegen. In einer Kurve ändert sie den Weg nach und nach.",
+    "fragen": [
+      [
+        "Welche Linie hat spitze Ecken?",
+        "Eine Zickzacklinie",
+        "Eine Wellenlinie",
+        "Suche die Spitzen.",
+        "Denk an den Rand einer Krone.",
+        "Beim Zickzack trifft ein gerades Stück in einer Spitze auf das nächste. Wellen sind rund."
+      ],
+      [
+        "Auf der Karte hat ein Bach weiche Kurven. Welche Linie zeigt ihn gut?",
+        "Eine geschwungene Linie",
+        "Ein Strich mit spitzen Knicken",
+        "Achte auf die Kurven.",
+        "Stell dir einen runden Bogen vor.",
+        "Eine geschwungene Linie biegt sanft. Spitze Knicke würden den Weg eckig machen."
+      ],
+      [
+        "Ein Roboter fährt geradeaus. Er dreht sich auf der Stelle und fährt schräg weiter. Was zeigt sein Weg beim Drehen?",
+        "Einen Knick",
+        "Einen weiten Bogen",
+        "Wo ändert er die Richtung?",
+        "Zeige den Ort, an dem er stehen bleibt und dreht.",
+        "Beide geraden Strecken treffen am Drehort aufeinander. Für einen weiten Bogen müsste der Roboter beim Drehen weiterfahren."
+      ],
+      [
+        "Die Rücken von drei runden Hügeln liegen nebeneinander. Welche Spur passt dazu?",
+        "Drei Bögen",
+        "Drei Spitzen",
+        "Denk an die runden Kuppen.",
+        "Vergleiche einen Hügel mit einem Dach mit Spitze.",
+        "Die Hügel sind rund wie Bögen. Spitzen hätten scharfe Ecken."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-1-form-v1",
+    "vorwissen": "Du kannst die Ecken einer Form zählen.",
+    "darstellung": "Auf einem Formenbild sitzt an jeder Ecke ein Käfer. Bei einem Dreieck sitzen drei Käfer. Ein Kreis hat keinen Platz an einer Ecke.",
+    "fragen": [
+      [
+        "Welche Form hat drei Ecken?",
+        "Dreieck",
+        "Viereck",
+        "Zähle die Spitzen.",
+        "Beginne an der oberen Ecke eines dreieckigen Dachs.",
+        "Das Dreieck hat drei Ecken. Beim Viereck kommt noch eine dazu."
+      ],
+      [
+        "Ein Muster besteht nur aus Formen mit vier Ecken. Was passt dazu?",
+        "Ein Quadrat",
+        "Ein Kreis",
+        "Prüfe den Rand.",
+        "Stell dir die Ecken eines quadratischen Tuchs vor.",
+        "Ein Quadrat hat vier Ecken. Der Kreis hat einen runden Rand ohne Ecken."
+      ],
+      [
+        "Auf der Karte ist eine Fahne. Eine Ecke zeigt nach rechts, zwei liegen am Stock. Welche Form hat das Tuch mit genau diesen Ecken?",
+        "Dreieck",
+        "Rechteck",
+        "Zähle auch die Ecken am Stock.",
+        "Zeige auf zwei Ecken am Stock und eine Spitze rechts.",
+        "Zusammen sind es drei Ecken. Für ein Rechteck bräuchte es vier."
+      ],
+      [
+        "Ein Fenster hat die Form eines Quadrats. Im zweiten Bild steht das Quadrat auf einer Ecke. Wie viele Ecken hat es jetzt?",
+        "Vier",
+        "Drei",
+        "Achte auf das Drehen.",
+        "Denk an die Ecke ganz unten und zähle sie mit.",
+        "Durch Drehen verschwindet keine Ecke. Das Quadrat behält alle vier."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-2-bildteil-v2",
+    "vorwissen": "Du kannst links und rechts auf einem Bild unterscheiden.",
+    "darstellung": "Stell dir einen Vorhang mit einem kleinen Loch vor. Durch das Loch siehst du nur das Stück Bild direkt dahinter. Beim Schieben des Vorhangs bleibt das Bild am Platz.",
+    "fragen": [
+      [
+        "Der Ball liegt links, die Kiste rechts. Was liegt links im Bild?",
+        "Der Ball",
+        "Die Kiste",
+        "Suche die linke Seite.",
+        "Zeige zuerst an den linken Rand.",
+        "Der Ball liegt dort. Die Kiste liegt auf der anderen Seite."
+      ],
+      [
+        "Links blüht eine Rose. In der Mitte wächst Gras. Nur die Mitte ist durch einen Rahmen zu sehen. Was erscheint im Rahmen?",
+        "Gras",
+        "Eine Rose",
+        "Wo liegt der Rahmen?",
+        "Decke in Gedanken den linken und den rechten Rand ab.",
+        "Die Mitte bleibt frei. Dort wächst Gras und die Rose links ist verdeckt."
+      ],
+      [
+        "Ein Papierfenster zeigt nur die obere Hälfte eines Baums. Der Stammfuss bleibt unten versteckt. Wohin muss das Fenster, damit der Stammfuss sichtbar wird?",
+        "Nach unten",
+        "Nach oben",
+        "Suche das fehlende Stück am Baum.",
+        "Zeige von der Baumkrone zum Stammfuss.",
+        "Der Stammfuss ist weiter unten. Das Fenster muss in diese Richtung wandern."
+      ],
+      [
+        "Eine Karte zeigt links ein Boot und rechts den Steg. Der Ausschnitt zeigt zuerst nur das Boot und danach nur den Steg. Was hat sich verändert?",
+        "Der Ausschnitt liegt weiter rechts.",
+        "Der Ausschnitt liegt weiter links.",
+        "Das Bild selbst bleibt liegen.",
+        "Fahre mit dem Blick vom Boot zum Steg.",
+        "Der Steg steht rechts vom Boot. Das zweite Fenster liegt weiter rechts."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-2-spur-v1",
+    "vorwissen": "Du erkennst, welcher Teil eines Stempels das Blatt berührt.",
+    "darstellung": "Stell dir eine Kartoffelform als kleine Insel vor. Nur der obere Teil der Insel bekommt Farbe. Beim Drucken berührt er das Blatt. Die tieferen Stellen bleiben frei.",
+    "fragen": [
+      [
+        "Ein Stempel hat eine Seite mit frischer blauer Farbe und eine trockene Seite. Welche gibt blaue Farbe ab?",
+        "Die blaue Seite",
+        "Die trockene Seite",
+        "Suche die Farbe.",
+        "Stell dir vor, jede Seite berührt ein anderes Blatt.",
+        "Nur an der blauen Seite ist Farbe zum Übertragen."
+      ],
+      [
+        "Die ganze flache Unterseite eines quadratischen Stempels ist rot. Sie berührt das Blatt ganz. Welcher Abdruck entsteht?",
+        "Ein volles rotes Quadrat",
+        "Eine rote Linie nur am Rand",
+        "Prüfe die Mitte des Stempels.",
+        "Denke dir einen farbigen Punkt mitten auf der Unterseite.",
+        "Auch die Mitte gibt Farbe ab. Deshalb ist das Quadrat gefüllt."
+      ],
+      [
+        "Ein Spielzeugrad hat drei getrennte Querstreifen mit Farbe. Es startet in einer Lücke und rollt genau eine ganze Umdrehung über Papier. Was erscheint?",
+        "Drei farbige Streifen",
+        "Eine durchgehende Farbfläche",
+        "Welche Teile können Farbe abgeben?",
+        "Suche die Lücken zwischen den Streifen.",
+        "Nur die drei Streifen drucken. Die Stellen dazwischen bleiben frei."
+      ],
+      [
+        "Eine Stempelblume trägt gelbe Farbe auf den Blütenblättern. Die Mitte liegt tiefer und bleibt trocken. Wie sieht die Mitte auf weissem Papier aus?",
+        "Weiss",
+        "Gelb",
+        "Prüfe die Vertiefung.",
+        "Stell dir vor, die Blütenblätter treffen zuerst auf das Papier.",
+        "Die trockene Mitte gibt keine Farbe ab. Dort bleibt das Papier weiss."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-3-vertiefung-spielzeug-v1",
+    "vorwissen": "Du erkennst, welches von zwei Papierstücken das andere zum Teil verdeckt.",
+    "darstellung": "Stell dir zwei Bildkarten vor. Die obere Karte deckt einen Rand der unteren ab. An der Stelle, wo ein Rand verschwindet, kannst du die Reihenfolge der Karten erkennen.",
+    "fragen": [
+      [
+        "Ein Aufkleber liegt auf einem Foto. Was verdeckt ein Stück vom Foto?",
+        "Der Aufkleber",
+        "Das Foto",
+        "Prüfe, was oben liegt.",
+        "Suche die Stelle, an der beide Teile übereinanderliegen.",
+        "Der Aufkleber liegt ganz oben. Darunter sieht man das Foto nicht."
+      ],
+      [
+        "In einer Collage fehlt ein Stück des roten Balls genau hinter einer grünen Kiste. Die Kiste ist vollständig zu sehen. Was wirkt näher?",
+        "Die Kiste",
+        "Der Ball",
+        "Prüfe die sichtbaren Ränder.",
+        "Folge dem Rand des Balls bis zur Kiste.",
+        "Die Kiste verdeckt den Ball und wirkt daher weiter vorn."
+      ],
+      [
+        "Eine Papierstadt soll einen Zug vor dem Tunnel und einen Busch vor dem Zug zeigen. Welches Teil liegt ganz oben, wenn sich alle berühren und überlappen?",
+        "Der Busch",
+        "Der Tunnel",
+        "Beginne beim Hintergrund.",
+        "Lege zuerst den Tunnel und dann den Zug darauf.",
+        "Der Busch soll den Zug verdecken. Deshalb liegt er über den anderen Teilen."
+      ],
+      [
+        "Ein Bild zeigt ein Kind hinter einer Mauer. Nur die Schuhe und die Beine sollen verdeckt sein. Welcher Plan passt?",
+        "Die Mauer liegt über dem unteren Teil der Figur.",
+        "Die ganze Figur liegt auf der Mauer.",
+        "Welcher Rand soll verschwinden?",
+        "Prüfe, ob man nach dem Legen noch beide Schuhe sieht.",
+        "Die Mauer verdeckt Schuhe und Beine nur dann, wenn sie an dieser Stelle oben liegt."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-3-vertiefung-schablone-v2",
+    "vorwissen": "Du findest gleiche Zeichen in einer Reihe wieder.",
+    "darstellung": "Denk an einen kurzen Streifen mit einem Muster. Schiebst du ihn immer um seine ganze Länge weiter, kannst du ein langes Band füllen. Prüfe, ob auch am Übergang alle Zeichen stimmen.",
+    "fragen": [
+      [
+        "Das Band zeigt Stern, Kreis, Stern, Kreis. Welches Zeichen kommt zweimal vor und steht am Anfang?",
+        "Stern",
+        "Kreis",
+        "Suche den Beginn.",
+        "Vergleiche Platz eins mit Platz drei.",
+        "Dort stehen zwei Sterne. Der Kreis steht jeweils danach."
+      ],
+      [
+        "Ein Muster beginnt mit zwei Punkten und einem Blatt. Das Stück wiederholt sich genau. Was folgt nach Punkt, Punkt, Blatt, Punkt?",
+        "Ein Punkt",
+        "Ein Blatt",
+        "Beginne nach dem Blatt von vorn.",
+        "Der neue Abschnitt hat bereits seinen ersten Punkt.",
+        "Vor jedem Blatt stehen zwei Punkte. Der zweite fehlt noch."
+      ],
+      [
+        "Ein Stempelband zeigt Dreieck, Ring, Ring, Dreieck, Ring, Ring. Welcher kleinste Stempel druckt die Folge durch Wiederholung?",
+        "Dreieck, Ring, Ring",
+        "Dreieck, Ring",
+        "Achte auf den Abstand der Dreiecke.",
+        "Suche die Stelle direkt vor dem nächsten Dreieck.",
+        "Zwischen den Dreiecken stehen zwei Ringe. Ein Stempel mit einem Ring wäre zu kurz."
+      ],
+      [
+        "Eine Girlande wiederholt Rot, Blau, Gelb. An Platz vier beginnt die Folge neu. Welche Farbe hat Platz sechs?",
+        "Gelb",
+        "Blau",
+        "Ordne jeden Platz einer Farbe zu.",
+        "Lege Rot an Platz vier und gehe zwei Plätze weiter.",
+        "Blau steht an Platz fünf. Gelb schliesst die zweite Dreiergruppe ab."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-4-sicht-v1",
+    "vorwissen": "Du kannst den Ort einer Figur in zwei Bildern vergleichen.",
+    "darstellung": "Stell dir vor, der Hintergrund ist festgeklebt. Ein Papierstern wandert davor. Ein Punkt an jedem Ort zeigt dir den Weg von Bild zu Bild.",
+    "fragen": [
+      [
+        "Eine Figur steht zuerst links und dann rechts. In welche Richtung hat sie sich bewegt?",
+        "Nach rechts",
+        "Nach links",
+        "Suche den Zielort.",
+        "Folge der Figur vom ersten zum zweiten Bild.",
+        "Sie endet auf der rechten Seite. Der Weg geht von links nach rechts."
+      ],
+      [
+        "Ein Hund läuft in drei Bildern von links nach rechts an einem Zaun entlang. Zuerst steht er links, zuletzt rechts. Er läuft gleichmässig. Die Zeit zwischen den Bildern ist gleich lang. Wo ist er im mittleren Bild?",
+        "In der Mitte",
+        "Schon ganz rechts",
+        "Denke an zwei gleich grosse Schritte.",
+        "Teile den Weg zwischen Start und Ziel in zwei Hälften.",
+        "Nach der ersten Hälfte ist der Hund in der Mitte. Ganz rechts wäre er schon am Ziel."
+      ],
+      [
+        "Im Daumenkino liegt eine Münze auf dem Tisch. Sie rollt direkt hinter einer breiten Dose vorbei. Was zeigst du, wenn die Dose die ganze Münze verdeckt?",
+        "Nur die Dose an dieser Stelle",
+        "Die Münze auf der Dose",
+        "Achte auf vorn und hinten.",
+        "Verfolge den Weg der Münze vom sichtbaren Rand bis hinter die Dose.",
+        "Hinter der breiten Dose ist die Münze kurz verborgen. Auf der Dose wäre sie vorn."
+      ],
+      [
+        "In drei Bildern fährt ein Lift von oben nach unten. Beim mittleren Halt ist er genau zwischen Start und Ziel. Welche Bildfolge passt?",
+        "Oben, Mitte, unten",
+        "Oben, unten, Mitte",
+        "Beachte das Ende der Fahrt.",
+        "Ordne Start und Ziel dem ersten und dem letzten Bild zu.",
+        "Der Halt dazwischen gehört in Bild zwei. Die Fahrt endet unten."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-4-vertiefung-himmel-v1",
+    "vorwissen": "Du kannst zwei Flächen nach ihrer Helligkeit vergleichen.",
+    "darstellung": "Stell dir eine Treppe aus Grautönen vor. Oben ist Weiss, unten Schwarz. Je weiter zwei Stufen auseinanderliegen, desto grösser ist ihr Helligkeitsunterschied.",
+    "fragen": [
+      [
+        "Welches Paar zeigt den grösseren Helligkeitsunterschied?",
+        "Weiss und Schwarz",
+        "Weiss und Hellgrau",
+        "Stell dir eine Grautreppe vor.",
+        "Vergleiche die Entfernung zu Weiss.",
+        "Schwarz liegt am anderen Ende der Treppe. Hellgrau liegt nahe bei Weiss."
+      ],
+      [
+        "Ein sehr heller Papierstern soll deutlich zu sehen sein. Welche Fläche gibt ihm mehr Helligkeitskontrast?",
+        "Eine fast schwarze Fläche",
+        "Eine fast weisse Fläche",
+        "Vergleiche den Stern mit dem Grund.",
+        "Suche den Grund mit dem grösseren Helligkeitsabstand.",
+        "Der helle Stern hebt sich vom dunklen Grund deutlich stärker ab."
+      ],
+      [
+        "Auf einer Helligkeitsskala ist 0 schwarz und 10 weiss. Ein Schriftzug hat den Wert 3. Welcher Hintergrund hebt ihn stärker ab?",
+        "Wert 9",
+        "Wert 1",
+        "Vergleiche die Zahlenabstände.",
+        "Bestimme die Entfernung von 3 zu beiden Werten.",
+        "Von 3 zu 9 sind es sechs Stufen. Von 3 zu 1 sind es nur zwei."
+      ],
+      [
+        "Ein dunkles Tier soll sich im Suchbild durch seine Helligkeit kaum vom Grund unterscheiden. Wo passt es hin?",
+        "Auf einen ähnlich dunklen Stein",
+        "Auf eine helle Schneefläche",
+        "Was ist das Ziel des Suchbilds?",
+        "Suche eine Fläche mit fast gleicher Helligkeit.",
+        "Auf dem dunklen Stein ist der Unterschied klein. Schnee würde den Umriss betonen."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-5-tiefe-v1",
+    "vorwissen": "Du weisst, dass gleich grosse Dinge aus der Ferne kleiner aussehen können.",
+    "darstellung": "Stell dir eine Allee vor. Die vordersten Bäume füllen fast die Bildhöhe. Gleich grosse Bäume weiter hinten brauchen auf dem Bild weniger Platz. Die Stammhöhe auf dem Bild hilft, die Tiefe zu lesen.",
+    "fragen": [
+      [
+        "Zwei gleich grosse Kisten stehen verschieden weit von der Kamera entfernt. Welche erscheint auf dem Foto grösser?",
+        "Die nähere",
+        "Die entferntere",
+        "Vergleiche die Entfernung.",
+        "Stell dir die Kiste direkt vor der Kamera vor.",
+        "Die nähere Kiste nimmt im gleichen Foto mehr Platz ein als die weiter entfernte."
+      ],
+      [
+        "Auf dem Bild stehen drei gleich hohe Pfosten an einem geraden Weg, der in die Ferne führt. Wie zeichnest du ihre Höhe von vorn nach hinten?",
+        "Immer kleiner",
+        "Immer grösser",
+        "Die echten Pfosten sind gleich hoch.",
+        "Vergleiche den Bildplatz für den nächsten und den fernsten Pfosten.",
+        "Mit der Entfernung nimmt die gezeichnete Höhe ab. So wirkt der Weg tief."
+      ],
+      [
+        "Zwei gleich grosse Papierboote fahren auf einem See. Eins ist im Bild 6 cm lang, das andere 2 cm. Beide siehst du genau von der Seite. Welches wirkt weiter entfernt?",
+        "Das 2 cm lange Bild des Boots",
+        "Das 6 cm lange Bild des Boots",
+        "Vergleiche die Länge im Bild mit der gleichen echten Länge.",
+        "Suche das Boot, das weniger Platz im Bild einnimmt.",
+        "Bei gleicher echter Grösse und Ansicht wirkt das kleiner gezeichnete Boot ferner."
+      ],
+      [
+        "Ein Bild zeigt eine Reihe gleich grosser Tore. Ganz links ist das höchste Tor gezeichnet, ganz rechts das kleinste. Welches wirkt am nächsten?",
+        "Das Tor links",
+        "Das Tor rechts",
+        "Vergleiche die gezeichneten Höhen.",
+        "Suche das Tor, das am meisten Platz im Bild braucht.",
+        "Das grösste Bild eines gleich hohen Tors wirkt am nächsten. Das kleinste wirkt am weitesten weg."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-5-druck-v1",
+    "vorwissen": "Du kannst bei einer Form links und rechts unterscheiden.",
+    "darstellung": "Denk an ein aufgeschlagenes Buch. Auf der linken Seite liegt eine nasse Zeichnung. Schliesst du das Buch und öffnest es wieder, sitzt der Abdruck auf der rechten Seite spiegelbildlich zur Falz.",
+    "fragen": [
+      [
+        "Eine Form wird an einer senkrechten Linie gespiegelt. Was wechselt die Seite?",
+        "Links und rechts",
+        "Oben und unten",
+        "Suche die Richtung der Spiegellinie.",
+        "Denke an die Falz eines stehenden Buchs.",
+        "An der senkrechten Linie tauschen links und rechts. Die Höhe bleibt erhalten."
+      ],
+      [
+        "Auf der Druckfläche sitzt oben links ein Stern. Beim einmaligen Druck bleibt oben oben. Wo erscheint der Stern auf dem Abdruck?",
+        "Oben rechts",
+        "Unten links",
+        "Prüfe Höhe und Seite getrennt.",
+        "Behalte die obere Bildhälfte und wechsle die Seite.",
+        "Der Abdruck ist seitlich gespiegelt. Der Stern bleibt oben und wechselt nach rechts."
+      ],
+      [
+        "Das Logo auf einem Abdruck soll links einen Baum und rechts ein Haus zeigen. Du blickst auf die Druckfläche. Oben bleibt oben. Was steht links auf dieser Fläche?",
+        "Das Haus",
+        "Der Baum",
+        "Gehe vom gewünschten Druck zurück zur Platte.",
+        "Bestimme, was im fertigen Druck rechts steht.",
+        "Was rechts erscheinen soll, liegt auf der Fläche links. Das ist das Haus."
+      ],
+      [
+        "Ein Bild wird zweimal nacheinander seitlich gespiegelt. Der Punkt startet rechts unten. Wo liegt er am Ende?",
+        "Rechts unten",
+        "Links unten",
+        "Verfolge beide Wechsel.",
+        "Nach dem ersten Spiegeln liegt der Punkt links unten.",
+        "Beim zweiten Wechsel kommt der Punkt zurück nach rechts. Seine Höhe bleibt beide Male gleich."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-5-vertiefung-film-v1",
+    "vorwissen": "Du erkennst die Orte eines Gegenstands in aufeinanderfolgenden Einzelbildern.",
+    "darstellung": "Stell dir ein Raster hinter einer Papierfigur vor. Für jedes Bild schiebst du die Figur gleich viele Kästchen. Die Anzahl der Schiebewege ist um eins kleiner als die Zahl der Bilder.",
+    "fragen": [
+      [
+        "Eine Figur ist in drei Bildern zu sehen. Wie viele Übergänge gibt es von einem Bild zum nächsten?",
+        "Zwei",
+        "Drei",
+        "Zähle die Wechsel zwischen den Bildern.",
+        "Verbinde erst Bild eins mit zwei und dann zwei mit drei.",
+        "Zwei Verbindungen reichen für drei Bilder. Das erste Bild braucht noch keinen Übergang."
+      ],
+      [
+        "Ein Stern steht in Bild eins auf Feld 1. Pro Bild geht er zwei Felder nach rechts. Wo steht er in Bild vier?",
+        "Feld 7",
+        "Feld 9",
+        "Zähle die Übergänge ab dem Startbild.",
+        "Trage in Bild zwei zuerst Feld 3 ein.",
+        "Die Folge ist 1, 3, 5, 7. Bis Bild vier gibt es drei Sprünge."
+      ],
+      [
+        "Eine Filmfigur wandert über vier Bilder gleichmässig von 12 cm zu 3 cm auf einem Massband. Wie weit verschiebt sie sich nach jedem Bild?",
+        "3 cm",
+        "4 cm",
+        "Bestimme zuerst die ganze Strecke.",
+        "Teile die Strecke von 9 cm durch die Zahl der Bildwechsel.",
+        "Vier Bilder haben drei Übergänge. Je 3 cm ergeben zusammen 9 cm."
+      ],
+      [
+        "Ein Papiermond steigt in fünf Bildern gleichmässig von Reihe 2 bis Reihe 10. Die Zahlen wachsen nach oben. In welcher Reihe ist er im dritten Bild?",
+        "Reihe 6",
+        "Reihe 8",
+        "Welches Bild liegt genau in der Mitte?",
+        "Halbiere den Abstand von 2 bis 10.",
+        "Die Mitte liegt vier Reihen über dem Start. Reihe 8 wird erst im vierten Bild erreicht."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-6-vertiefung-plakate-v1",
+    "vorwissen": "Du kannst benennen, was bei zwei Entwürfen gleich bleibt und was sich ändert.",
+    "darstellung": "Denk an zwei Kopien desselben Plakats. Lege nur über die Überschrift einen neuen Schriftzug. Ein Vergleich sagt am meisten über diese Änderung, wenn Abstand, Zeit und übriges Bild gleich bleiben.",
+    "fragen": [
+      [
+        "Zwei Plakate sind bis auf die Buchstabenfarbe gleich. Welches Merkmal ist bei den beiden Plakaten verschieden?",
+        "Die Buchstabenfarbe",
+        "Die Schriftgrösse",
+        "Suche die einzige Änderung.",
+        "Prüfe, ob die Höhe der Buchstaben wechselt.",
+        "Nur die Farbe wechselt. Über die Wirkung anderer Schriftgrössen sagt der Vergleich wenig aus."
+      ],
+      [
+        "Ein Team vergleicht die Lesbarkeit von zwei Schriften. Was hält es für einen fairen Vergleich zusätzlich zu Grösse und Farbe gleich?",
+        "Wortlaut und Betrachtungsabstand",
+        "Nur das Papierformat, der Text wechselt",
+        "Welche zweite Ursache könnte das Lesen erleichtern?",
+        "Denke an ein sehr kurzes Wort im Vergleich zu einem langen.",
+        "Text und Abstand beeinflussen die Lesbarkeit. Bleiben sie gleich, lässt sich die Schrift gezielter vergleichen."
+      ],
+      [
+        "Bei zwei gleich langen Anzeigen ändert nur die Position der Uhrzeit. Unter gleichen Bedingungen finden 8 von 12 die Zeit am Anfang und 5 von 12 am Ende. Was stützen die Daten?",
+        "In dieser Probe wurde die Zeit am Anfang häufiger gefunden.",
+        "Die Zeit am Anfang wird von allen gefunden.",
+        "Unterscheide den Vergleich von einer Aussage über alle.",
+        "Vergleiche 8 mit 5 und dann mit 12.",
+        "Acht ist mehr als fünf, aber weniger als zwölf. Das Ergebnis gilt für diese Probe."
+      ],
+      [
+        "Ein Plakatvergleich prüft die Wirkung eines grösseren Bildes. In Entwurf B sind Bild und Titel grösser. Was verbessert die Aussage über die Bildgrösse?",
+        "Die Titel wieder gleich gross setzen",
+        "Zusätzlich die Hintergrundfarbe wechseln",
+        "Suche eine Änderung ausserhalb des Bildes.",
+        "Vergleiche die Höhe der Titel in beiden Entwürfen.",
+        "Gleiche Titel entfernen eine zweite mögliche Ursache. Eine neue Farbe würde noch eine hinzufügen."
+      ]
+    ]
+  },
+  {
+    "id": "gestalten-6-perspektive-v2",
+    "vorwissen": "Du kannst einen Bildausschnitt von der ganzen Szene unterscheiden.",
+    "darstellung": "Stell dir zwei Rahmen um dieselbe Szene vor. Im engen siehst du eine einzelne Muschel. Im weiten kommt eine Hand daneben zum Vorschein. Die Muschel bleibt gleich gross, aber du kannst ihre Grösse besser einordnen.",
+    "fragen": [
+      [
+        "Ein Ausschnitt zeigt nur ein Fenster eines langen Zugs. Was kommt in einen breiteren Ausschnitt bei gleicher Bildhöhe hinzu?",
+        "Weitere Teile des Zugs neben dem Fenster",
+        "Nur eine grössere Ansicht desselben Fensters",
+        "Vergleiche die seitlichen Ränder.",
+        "Schiebe beide Seiten des Rahmens nach aussen.",
+        "Ein breiterer Rahmen schliesst mehr von der Szene ein. Er vergrössert das Fenster selbst nicht."
+      ],
+      [
+        "Ein Foto zeigt eine kleine Schnecke neben einem Lineal. Der Ausschnitt soll ihre Länge abschätzbar machen. Was muss sichtbar bleiben?",
+        "Schnecke und Skala auf derselben Ebene",
+        "Nur das Schneckenhaus",
+        "Suche einen Massstab.",
+        "Prüfe, ob Anfang und Ende neben lesbaren Teilstrichen liegen.",
+        "Die Skala liefert den Vergleich. Das Haus allein verrät die tatsächliche Länge kaum."
+      ],
+      [
+        "Ein Bild zeigt zwei gleich grosse Modellautos, eines nahe an der Kamera und eines weit hinten. Warum ist das vordere Auto als Massstab für das hintere ungeeignet?",
+        "Die Entfernung zur Kamera ist verschieden.",
+        "Beide haben dieselbe echte Länge.",
+        "Vergleiche die Tiefe im Bild.",
+        "Denke an gleich grosse Dinge, die in der Ferne kleiner wirken.",
+        "Unterschiedliche Entfernung verändert die Bildgrösse. Ein Vergleich auf derselben Ebene wäre besser."
+      ],
+      [
+        "Ein Bild eines hohen Wasserfalls zeigt nur Wasser. Wie lässt sich seine Höhe durch die Bildwahl besser einschätzen?",
+        "Oberkante, Fuss und einen bekannten Grössenvergleich direkt daneben zeigen",
+        "Nur die Gischt am Fuss vergrössern",
+        "Welche Bezugspunkte fehlen?",
+        "Suche beide Enden der Strecke und etwas mit vertrauter Grösse.",
+        "Die ganze Höhe und ein naher Vergleich geben eine Vorstellung vom Massstab. Gischt allein zeigt nur einen Teil."
+      ]
+    ]
+  },
+  {
+    "id": "technik-1-stoff-v1",
+    "vorwissen": "Du erkennst, welche Kanten einer Form den Boden berühren.",
+    "darstellung": "Stell dir ein Zelt aus Papier von der Seite vor. Die beiden unteren Kanten sind seine Füsse. Je weiter die Füsse voneinander weg sind, desto breiter steht das Zelt.",
+    "fragen": [
+      [
+        "Das Papierhaus hat zwei Füsse und eine Spitze. Wo liegt es auf dem Tisch auf?",
+        "An den Füssen",
+        "An der Spitze",
+        "Suche die unterste Stelle.",
+        "Zeige, wo das Haus den Tisch berührt.",
+        "Die Füsse sind unten. Die Spitze ragt nach oben."
+      ],
+      [
+        "Ein rotes Papierdach steht auf zwei Kanten. Die Kanten rücken weiter auseinander. Wie wird sein Stand?",
+        "Breiter",
+        "Schmaler",
+        "Vergleiche die Lücke unten.",
+        "Denk an zwei Füsse, die sich voneinander entfernen.",
+        "Die Lücke wächst. Dann braucht das Dach unten mehr Platz."
+      ],
+      [
+        "Zwei Zelte stehen auf einem Plan mit gleich grossen Feldern. Zwischen den Füssen von Zelt A liegt ein Feld. Bei Zelt B sind es drei Felder. Welches steht breiter?",
+        "Zelt B",
+        "Zelt A",
+        "Schau nur auf den Abstand unten.",
+        "Vergleiche ein Feld mit drei Feldern.",
+        "Drei Felder sind mehr Platz als eines. So steht B breiter."
+      ],
+      [
+        "Ein Papierberg soll unten weniger Platz brauchen. Welche Änderung passt?",
+        "Die unteren Kanten näher zueinander schieben",
+        "Die unteren Kanten weiter auseinander schieben",
+        "Was soll unten kleiner werden?",
+        "Denke an die Lücke zwischen den Kanten.",
+        "Rücken die Kanten zusammen, wird die Lücke kleiner und der Stand schmaler."
+      ]
+    ]
+  },
+  {
+    "id": "technik-1-rollen-v1",
+    "vorwissen": "Du kannst beschreiben, ob sich ein Material gut biegen lässt.",
+    "darstellung": "Stell dir einen runden Turm vor. Eine weiche Schnur schmiegt sich um ihn. Ein gerader fester Stab berührt nur eine Stelle, wenn er am Turm anliegt.",
+    "fragen": [
+      [
+        "Was lässt sich leicht um eine Kurve legen?",
+        "Ein weicher Faden",
+        "Ein harter Holzstab",
+        "Stell dir einen Bogen vor.",
+        "Überlege, was seine Form leicht ändern kann.",
+        "Der Faden folgt einem Bogen. Der feste Stab bleibt gerade."
+      ],
+      [
+        "Eine kleine Papierrolle soll rundherum einen farbigen Streifen bekommen. Beide Streifen sind lang genug. Welcher passt sich an?",
+        "Ein biegsamer Streifen",
+        "Ein steifer gerader Streifen",
+        "Achte auf die runde Form.",
+        "Verfolge mit dem Blick den Rand der Rolle.",
+        "Der biegsame Streifen folgt dem runden Rand. Der steife Streifen steht ab."
+      ],
+      [
+        "Auf einem Bild ist ein Weg mit vielen Kurven. Ein Teil soll ohne Knick genau darauf liegen. Was ist dafür besser?",
+        "Ein weiches Wollstück",
+        "Ein gerades Lineal",
+        "Suche die Kurven.",
+        "Stelle dir vor, wie der Weg nach links und rechts geht.",
+        "Die Wolle lässt sich in beide Richtungen biegen. Ein gerades Lineal folgt nur geraden Teilen."
+      ],
+      [
+        "Ein Band soll eng um einen runden Hut liegen. Es ist lang genug, bleibt aber gerade. Was fehlt ihm?",
+        "Es muss biegsamer sein.",
+        "Es muss länger sein.",
+        "Achte darauf, was schon passt.",
+        "Die Länge reicht für den ganzen Rand.",
+        "Mehr Länge macht das Band nicht rund. Es muss der Form folgen können."
+      ]
+    ]
+  },
+  {
+    "id": "technik-2-plan-v1",
+    "vorwissen": "Du kannst zwei Breiten in gleich grossen Kästchen vergleichen.",
+    "darstellung": "Denk an eine Tür im Kästchenplan. Eine Kiste braucht beim geraden Durchgang mindestens so viele Kästchen wie ihre Breite. Für Spielraum muss die Tür etwas breiter sein.",
+    "fragen": [
+      [
+        "Eine Tür ist sechs Kästchen breit, eine andere vier Kästchen. Alle Kästchen sind gleich gross. Welche Tür ist breiter?",
+        "Die Tür mit sechs Kästchen",
+        "Die Tür mit vier Kästchen",
+        "Vergleiche die Zahl der Kästchen.",
+        "Lege vier Kästchen gedanklich unter sechs.",
+        "Bei sechs bleiben noch zwei übrig. Diese Tür ist breiter."
+      ],
+      [
+        "Ein Modellauto ist drei Kästchen breit. Es soll gerade durch ein Tor fahren. Welche Breite lässt einen freien Streifen daneben?",
+        "Vier Kästchen",
+        "Drei Kästchen",
+        "Vergleiche Auto und Tor.",
+        "Nimm für das Auto drei Kästchen weg.",
+        "Bei vier Kästchen bleibt eines frei. Bei drei bleibt kein Platz übrig."
+      ],
+      [
+        "Ein Brett im Bauplan ist 8 cm breit. Es soll gerade in eine 10 cm breite Öffnung passen. Wie viel Platz bleibt links und rechts zusammen?",
+        "2 cm",
+        "1 cm",
+        "Gesucht ist die ganze freie Breite.",
+        "Ziehe die Brettbreite von der Öffnung ab.",
+        "10 cm minus 8 cm sind 2 cm. 1 cm wäre bei mittiger Lage nur eine Seite."
+      ],
+      [
+        "Eine flache Figur ist fünf Felder breit. An jeder Seite soll im Rahmen genau ein Feld frei bleiben. Wie breit wird der Rahmen innen?",
+        "Sieben Felder",
+        "Sechs Felder",
+        "Zähle beide freien Seiten.",
+        "Plane links ein Feld, dann die Figur und rechts noch ein Feld.",
+        "Ein Feld, fünf Felder und noch eins ergeben sieben. Sechs reichen nur für eine freie Seite."
+      ]
+    ]
+  },
+  {
+    "id": "technik-2-vertiefung-bahn-v1",
+    "vorwissen": "Du siehst in einer Zeichnung, welches Ende einer schrägen Bahn tiefer liegt.",
+    "darstellung": "Denk an eine gerade Rutsche von der Seite. Der höchste Punkt ist der Start. Eine frei rollende Kugel bewegt sich auf der schrägen Fläche zum tiefen Ende.",
+    "fragen": [
+      [
+        "Ein Brett liegt links auf einem Klotz und rechts auf dem Boden. Wo liegt es tiefer?",
+        "Rechts",
+        "Links",
+        "Suche den Boden.",
+        "Der Klotz hebt eine Seite an.",
+        "Rechts ist das Brett am Boden. Links liegt es höher auf dem Klotz."
+      ],
+      [
+        "Eine glatte gerade Bahn fällt nach links ab. Eine Kugel liegt in der Mitte und darf frei rollen. Zu welchem Ende rollt sie?",
+        "Nach links",
+        "Nach rechts",
+        "Denke an das Gefälle.",
+        "Suche die Seite, die näher am Boden liegt.",
+        "Die Bahn wird nach links tiefer. Dorthin rollt die Kugel."
+      ],
+      [
+        "Eine schräge Regenrinne liegt bei A vier Steine hoch und bei B zwei Steine hoch. Alle Steine sind gleich. Wo sammelt ein Becher das ablaufende Wasser besser?",
+        "Bei B",
+        "Bei A",
+        "Vergleiche die Höhen.",
+        "Ordne die beiden Steinstapel vom tiefen zum hohen.",
+        "Zwei Steine sind tiefer als vier. Das Wasser läuft zum Ende B."
+      ],
+      [
+        "Eine Modellbahn soll von der roten Seite zur blauen hinunterführen. Welcher Plan passt?",
+        "Rot höher als Blau",
+        "Blau höher als Rot",
+        "Wo soll die Kugel ankommen?",
+        "Suche im Plan den Endpunkt und denke ihn dir unten.",
+        "Von Rot nach Blau geht es abwärts, wenn Blau tiefer liegt."
+      ]
+    ]
+  },
+  {
+    "id": "technik-2-faden-v1",
+    "vorwissen": "Du kannst eine kurze Folge farbiger Fäden wiederholen.",
+    "darstellung": "Stell dir eine Schachtel mit einem Fach für jede Farbe des Musters vor. Nach dem letzten Fach beginnt deine Suche wieder beim ersten. Zwei gleiche Farben dürfen verschiedene Fächer haben.",
+    "fragen": [
+      [
+        "Eine Reihe wechselt immer zwischen Gelb und Grün. Sie beginnt mit Gelb. Was folgt direkt danach?",
+        "Grün",
+        "Gelb",
+        "Achte auf «wechselt».",
+        "Suche die andere Farbe des Paars.",
+        "Nach Gelb kommt Grün. Zweimal Gelb wäre kein Wechsel."
+      ],
+      [
+        "Ein Band wiederholt Blau, Blau, Rot. Du siehst Blau, Blau, Rot, Blau. Welche Farbe kommt als Nächstes?",
+        "Blau",
+        "Rot",
+        "Zähle die gleichen Fäden in jeder Gruppe.",
+        "Nach Rot hat erst ein neuer blauer Faden begonnen.",
+        "Zwei blaue Fäden gehören zusammen. Einer davon fehlt noch."
+      ],
+      [
+        "Eine Kordel wiederholt einen dicken und zwei dünne Abschnitte. Abschnitt vier ist dick. Wie ist Abschnitt sechs?",
+        "Dünn",
+        "Dick",
+        "Suche den Beginn der neuen Gruppe.",
+        "Zähle nach vier zwei Plätze weiter.",
+        "Auf den dicken Abschnitt vier folgen die dünnen Abschnitte fünf und sechs."
+      ],
+      [
+        "Am Schal wechseln die Gruppen Hell, Dunkel, Dunkel. Eine vollständige Gruppe endet bei Platz sechs. Was kommt an Platz sieben?",
+        "Hell",
+        "Dunkel",
+        "Beginne nach einer ganzen Gruppe neu.",
+        "Suche die erste Farbe im Muster.",
+        "Platz sieben beginnt die nächste Gruppe wieder mit Hell."
+      ]
+    ]
+  },
+  {
+    "id": "technik-3-weben-v1",
+    "vorwissen": "Du kennst den Unterschied zwischen über einem Streifen und unter einem Streifen.",
+    "darstellung": "Denk an einen Papierfisch, der quer durch eine Reihe von Wellen schwimmt. Bei jedem Streifen taucht er auf oder ab. In der nächsten Reihe beginnt er genau andersherum.",
+    "fragen": [
+      [
+        "Ein Papierband geht über den ersten Streifen. Es soll jedes Mal wechseln. Wo liegt es beim zweiten?",
+        "Darunter",
+        "Darüber",
+        "Jeder Platz wechselt.",
+        "Suche das Gegenteil von oben.",
+        "Nach oben folgt unten. Zwei obere Plätze hintereinander würden die Regel brechen."
+      ],
+      [
+        "Eine Reihe beginnt unten und wechselt immer. Wo liegt das Band am fünften Streifen?",
+        "Unten",
+        "Oben",
+        "Betrachte die ungeraden Plätze.",
+        "Gehe von eins über drei bis fünf.",
+        "Jeder zweite Platz ist wie der Anfang. Die Plätze eins, drei und fünf liegen unten."
+      ],
+      [
+        "Ein Webplan zeigt in der oberen Reihe an Platz drei einen dunklen Faden oben. Die nächste Reihe soll dort genau anders kreuzen. Wo liegt ihr dunkler Faden?",
+        "Unter dem hellen Faden",
+        "Über dem hellen Faden",
+        "Vergleiche dieselbe Spalte.",
+        "Gehe von Platz drei genau eine Reihe weiter.",
+        "An derselben Stelle wechseln die Fäden ihre Lage. Der dunkle kommt nach unten."
+      ],
+      [
+        "Der Plan verlangt abwechselnd unten und oben. Das Band startet richtig mit unten. Es folgt oben, unten, oben, oben. Wo wird der Wechsel zuerst unterbrochen?",
+        "Am fünften Platz",
+        "Am vierten Platz",
+        "Suche zwei gleiche Nachbarn.",
+        "Prüfe, wie es nach dem dritten Platz unten weitergehen soll.",
+        "Vier ist richtig oben. Auf fünf müsste das Band wieder unten sein."
+      ]
+    ]
+  },
+  {
+    "id": "technik-3-messen-v2",
+    "vorwissen": "Du kannst eine Länge zwischen zwei Marken auf dem Lineal bestimmen.",
+    "darstellung": "Denk dir eine Papierbahn mit zwei farbigen Randstreifen. Beim Umlegen verschwinden diese Streifen nach hinten. Der sichtbare Teil dazwischen bleibt gleich lang.",
+    "fragen": [
+      [
+        "Ein Band reicht am Lineal von 2 cm bis 9 cm. Wie lang ist das Band?",
+        "7 cm",
+        "9 cm",
+        "Wo beginnt das Band?",
+        "Ziehe die Anfangsmarke von der Endmarke ab.",
+        "Zwischen 2 und 9 liegen sieben Zentimeter. 9 zeigt nur das Ende."
+      ],
+      [
+        "Ein Lesezeichen ist vor dem Umlegen 18 cm lang. Oben und unten verschwinden je 2 cm nach hinten. Was bleibt sichtbar?",
+        "14 cm",
+        "16 cm",
+        "Zähle beide Ränder.",
+        "Lege in Gedanken zweimal 2 cm zur Seite.",
+        "Insgesamt verschwinden 4 cm. Von 18 cm bleiben 14 cm."
+      ],
+      [
+        "Eine Fahne soll nach dem Falten 20 cm hoch sein. Oben sind 3 cm und unten 1 cm für den Umschlag nötig. Welche Höhe braucht das Stück zuerst?",
+        "24 cm",
+        "16 cm",
+        "Du suchst das Stück vor dem Falten.",
+        "Lege die beiden Umschläge zur sichtbaren Höhe dazu.",
+        "Zur fertigen Höhe kommen 4 cm hinzu. Abziehen würde das Stück zu kurz machen."
+      ],
+      [
+        "Ein Papierstreifen reicht von 4 cm bis 19 cm auf dem Lineal. Nur am linken Ende werden 2 cm umgelegt. Welche Länge bleibt?",
+        "13 cm",
+        "17 cm",
+        "Bestimme zuerst die Länge vor dem Umlegen.",
+        "Rechne 19 minus 4 und kürze dann um 2.",
+        "Der Streifen ist zuerst 15 cm lang. Nach dem Umlegen bleiben 13 cm."
+      ]
+    ]
+  },
+  {
+    "id": "technik-3-modell-v2",
+    "vorwissen": "Du kannst bei zwei Modellen eine einzelne Änderung erkennen.",
+    "darstellung": "Stell dir ein Bild und eine Kopie davon vor. Auf der Kopie kommt ein Papierpfeiler dazu. Alles andere bleibt an seinem Platz. Jetzt kannst du gezielt nach der Wirkung des Pfeilers fragen.",
+    "fragen": [
+      [
+        "Zwei gleich lange Papierdächer sind aus gleichem Papier. Eines hat eine Falte, das andere zwei. Was ist verschieden?",
+        "Die Zahl der Falten",
+        "Die Länge des Papiers",
+        "Suche den Unterschied in den Angaben.",
+        "Vergleiche zuerst die genannten Zahlen.",
+        "Eine und zwei Falten sind verschieden. Die Papierlänge bleibt gleich."
+      ],
+      [
+        "Ein Vergleich soll zeigen, was ein zusätzlicher Pfeiler bewirkt. Welches zweite Modell ist dafür geeignet?",
+        "Die gleiche Brücke mit einem weiteren Pfeiler",
+        "Eine längere Brücke mit einem weiteren Pfeiler",
+        "Wie viele Dinge dürfen sich ändern?",
+        "Prüfe die Länge beider Brücken.",
+        "Bei gleicher Länge ändert sich nur der Pfeiler. Sonst könnte auch die neue Länge etwas bewirken."
+      ],
+      [
+        "Zwei Kartonboote sollen mit und ohne Falten am Boden verglichen werden. Wie werden sie im Versuchsplan beladen?",
+        "Mit gleich vielen gleichen Plättchen am selben Ort",
+        "Mit schweren Steinen im einen und Papier im anderen Boot",
+        "Suche einen fairen Vergleich.",
+        "Vergleiche Gewicht und Platz der Ladung.",
+        "Bei gleicher Ladung ist der Boden der entscheidende Unterschied. Verschiedene Gewichte würden den Vergleich erschweren."
+      ],
+      [
+        "Ein Turm mit breitem Fuss steht länger als einer mit schmalem Fuss. Er ist aber auch niedriger. Welche Änderung am Plan hilft, nur die Fussbreite zu prüfen?",
+        "Beide Türme gleich hoch planen",
+        "Zusätzlich verschiedenes Papier wählen",
+        "Suche den zweiten Unterschied.",
+        "Vergleiche die Höhe der Türme.",
+        "Gleiche Höhe entfernt eine zweite mögliche Ursache. Unterschiedliches Papier würde noch eine hinzufügen."
+      ]
+    ]
+  },
+  {
+    "id": "technik-4-vertiefung-rad-v1",
+    "vorwissen": "Du erkennst, wie sich ein Uhrzeiger von der Zwölf zur Drei bewegt.",
+    "darstellung": "Stell dir zwei Zahnräder nebeneinander von vorne vor. Schiebt das linke Rad an seinem rechten Rand nach unten, muss der linke Rand des rechten Rads mit nach unten. Ihre Mittelpunkte bleiben fest. Die Räder drehen sich gegensinnig.",
+    "fragen": [
+      [
+        "Ein Pfeil geht auf einem Zifferblatt von zwölf über drei zu sechs. Welche Richtung zeigt er?",
+        "Im Uhrzeigersinn",
+        "Gegen den Uhrzeigersinn",
+        "Beginne ganz oben.",
+        "Folge dem Weg über die rechte Seite.",
+        "Ein Uhrzeiger erreicht von zwölf aus zuerst drei und dann sechs. Das ist der Uhrzeigersinn."
+      ],
+      [
+        "Zwei Zahnräder greifen aussen ineinander. Von vorn dreht sich das obere gegen den Uhrzeigersinn. Wie dreht sich das untere von vorn?",
+        "Im Uhrzeigersinn",
+        "Gegen den Uhrzeigersinn",
+        "Zähle die Kontakte.",
+        "Bei einem direkten Aussenkontakt wechselt die Richtung.",
+        "Das untere Rad dreht sich entgegengesetzt zum oberen, also im Uhrzeigersinn."
+      ],
+      [
+        "Auf einem Plan greifen zwei Zahnräder aussen ineinander. Beide Drehpfeile zeigen aus derselben Sicht im Uhrzeigersinn. Der erste Pfeil stimmt. Was änderst du?",
+        "Den zweiten Pfeil umkehren",
+        "Beide Pfeile so lassen",
+        "Prüfe die Richtung am Kontakt.",
+        "Der erste Pfeil gibt die Richtung für das erste Rad vor.",
+        "Ein Aussenkontakt verlangt verschiedene Drehrichtungen. Darum braucht der zweite Pfeil die Gegenrichtung."
+      ],
+      [
+        "Rad B treibt Rad C über genau einen äusseren Zahnkontakt an. Von derselben Seite gesehen dreht sich C im Uhrzeigersinn. Wie dreht sich B?",
+        "Gegen den Uhrzeigersinn",
+        "Im Uhrzeigersinn",
+        "Lies den Plan vom angetriebenen Rad zurück.",
+        "Vergleiche die beiden Richtungen am einzigen Kontakt.",
+        "Auch rückwärts gelesen wechseln die Richtungen. B dreht deshalb gegen den Uhrzeigersinn."
+      ]
+    ]
+  },
+  {
+    "id": "technik-4-schnitt-v1",
+    "vorwissen": "Du weisst, dass hinter einer Naht noch ein schmaler Stoffrand liegen kann.",
+    "darstellung": "Stell dir die fertige Stofffläche als farbiges Rechteck vor. Aussen an jeder geplanten Naht liegt ein schmaler weisser Streifen. Für den ganzen Zuschnitt zählen die farbige Fläche und die weissen Ränder.",
+    "fragen": [
+      [
+        "Eine Naht liegt 1 cm vom Stoffrand entfernt. Wie breit ist der Streifen zwischen Naht und Rand?",
+        "1 cm",
+        "2 cm",
+        "Zähle nur diesen einen Rand.",
+        "Suche die Strecke von der Naht bis zur Kante.",
+        "Der Abstand beträgt 1 cm. Ein zweiter Rand ist hier nicht gefragt."
+      ],
+      [
+        "Ein Kissenfeld braucht zwischen den Nähten 20 cm Breite. Links und rechts sind je 2 cm vorgesehen. Wie breit ist der Zuschnitt?",
+        "24 cm",
+        "22 cm",
+        "Beachte beide Nahtseiten.",
+        "Addiere zuerst die beiden Randbreiten.",
+        "Vier Zentimeter kommen zu den 20 cm hinzu. 22 cm würden nur einen Rand einrechnen."
+      ],
+      [
+        "Eine Stoffkarte ist zugeschnitten 17 cm breit. Die linke Naht liegt 1 cm und die rechte 2 cm vom Rand. Was bleibt zwischen den Nähten?",
+        "14 cm",
+        "16 cm",
+        "Hier kennst du schon die ganze Breite.",
+        "Nimm beide schmalen Randstreifen weg.",
+        "Die Ränder beanspruchen zusammen 3 cm. Zwischen den Nähten bleiben 14 cm."
+      ],
+      [
+        "Eine Tasche soll 15 cm hoch werden. Unten braucht die Naht 1 cm, oben der Umschlag 3 cm. Wie hoch muss das Stoffstück sein?",
+        "19 cm",
+        "17 cm",
+        "Vergleiche die verschiedenen Ränder.",
+        "Plane unten einen und oben drei zusätzliche Zentimeter.",
+        "Beide Ränder kommen hinzu. 15 cm und 4 cm ergeben 19 cm."
+      ]
+    ]
+  },
+  {
+    "id": "technik-4-vergleich-v1",
+    "vorwissen": "Du kannst Material, Grösse und Prüfzeit als verschiedene Merkmale benennen.",
+    "darstellung": "Stell dir zwei gleich grosse Stofffenster vor. Hinter jedem liegt ein anderes Gewebe. Schaut man gleich lange bei derselben Lampe hindurch, lässt sich der Lichtdurchlass der Gewebe vergleichen.",
+    "fragen": [
+      [
+        "Zwei gleich breite Streifen sind 8 cm und 12 cm lang. Welches Mass ist verschieden?",
+        "Die Länge",
+        "Die Breite",
+        "Lies die beiden Massangaben.",
+        "Prüfe, was die Wörter «gleich breit» festlegen.",
+        "Die Längen sind verschieden. Die Breite wurde gleich gewählt."
+      ],
+      [
+        "Ein Test vergleicht den Lichtdurchlass zweier Stoffarten. Was bleibt bei beiden Stoffen gleich?",
+        "Lampe und Abstand zur Lampe",
+        "Nur die Uhrzeit, die Lampen sind verschieden hell",
+        "Suche eine zweite Ursache für mehr Licht.",
+        "Denke an die Helligkeit vor dem Stoff.",
+        "Gleiche Beleuchtung erleichtert den Stoffvergleich. Eine hellere Lampe könnte selbst mehr Licht liefern."
+      ],
+      [
+        "Zwei gleich grosse Stoffproben liegen in gleich viel Wasser. Stoff A bleibt zwei Minuten darin, B fünf. Wie lässt sich die Wasseraufnahme der Stoffarten besser vergleichen?",
+        "Beide gleich lange im Wasser lassen",
+        "Für B zusätzlich mehr Wasser nehmen",
+        "Vergleiche die Dauer.",
+        "Suche die zwei verschiedenen Zahlen im Plan.",
+        "Beide Proben brauchen gleich viel Zeit. Mehr Wasser würde eine weitere Bedingung ändern."
+      ],
+      [
+        "Zwei Kartonstreifen aus verschiedenen Sorten liegen über gleich grossen Lücken. Welche Last prüft die Biegung vergleichbar?",
+        "Dasselbe Gewicht jeweils mittig",
+        "Dasselbe Gewicht einmal mittig, einmal am Rand",
+        "Achte auf den Ort der Last.",
+        "Markiere in beiden Skizzen den Punkt über der Mitte der Lücke.",
+        "Die Lage der Last beeinflusst das Biegen. Gewicht und Ort müssen übereinstimmen."
+      ]
+    ]
+  },
+  {
+    "id": "technik-5-vertiefung-stoff-v1",
+    "vorwissen": "Du kannst Breite und Höhe eines Rechtecks von seiner Musterrichtung unterscheiden.",
+    "darstellung": "Stell dir einen Stoff mit stehenden Tannen vor. Auf jedem Schnittteil zeigt ein kleiner Pfeil zur Baumspitze. Drehen ist nur erlaubt, wenn der Pfeil im fertigen Teil noch richtig zeigt.",
+    "fragen": [
+      [
+        "Ein Stoff zeigt aufrechte Blumen. Das Teil wird um eine halbe Drehung gedreht. Wohin zeigen die Blütenköpfe jetzt?",
+        "Nach unten",
+        "Weiter nach oben",
+        "Folge einem Blütenkopf.",
+        "Eine halbe Drehung tauscht oben und unten.",
+        "Der Blütenkopf wandert von oben nach unten. Erst eine ganze Drehung brächte ihn zurück."
+      ],
+      [
+        "Ein Stoff mit Pfeilen nach oben ist 12 cm breit und 6 cm hoch. Ein Teil muss 4 cm breit und 6 cm hoch bleiben. Wie viele ganze Teile passen ohne Zwischenraum nebeneinander?",
+        "Drei",
+        "Zwei",
+        "Die Musterrichtung verbietet das Drehen.",
+        "Teile die verfügbare Breite durch die Breite eines Teils.",
+        "Dreimal 4 cm füllen die 12 cm. Zwei Teile würden einen Streifen frei lassen."
+      ],
+      [
+        "Ein Schnittteil ist 5 cm breit und 8 cm hoch. Der Pfeil oben muss oben bleiben. Ein Rest mit gleichem Muster ist 8 cm breit und 5 cm hoch. Passt das Stück in der vorgeschriebenen Richtung?",
+        "Es fehlen 3 cm Höhe.",
+        "Die gleiche Fläche genügt.",
+        "Prüfe jede Seite einzeln.",
+        "Vergleiche die verlangten 8 cm Höhe mit den vorhandenen 5 cm.",
+        "Die Fläche reicht rechnerisch, die Höhe reicht nur nach einer verbotenen Drehung."
+      ],
+      [
+        "Für eine aufrechte Tierreihe werden 3 cm breite und 4 cm hohe Teile ohne Zwischenraum geplant. Der Stoff ist 9 cm breit und 8 cm hoch. Wie viele Teile passen ohne Drehung ins Raster?",
+        "Sechs",
+        "Fünf",
+        "Zähle Zeilen und Spalten getrennt.",
+        "In jeder Zeile ist Platz für drei Teile. Prüfe die Höhe für die Zahl der Zeilen.",
+        "Zwei Zeilen mit je drei Tieren ergeben sechs Teile. Fünf würde einen Platz frei lassen."
+      ]
+    ]
+  },
+  {
+    "id": "technik-5-vertiefung-gummi-v1",
+    "vorwissen": "Du kannst einen Messwert von einer Vermutung über seine Ursache unterscheiden.",
+    "darstellung": "Denk an zwei Spalten im Versuchsheft. Links stehen Zahlen oder sichtbare Veränderungen. Rechts stehen mögliche Erklärungen. Eine Zahl von der Messskala darf direkt nach links. Eine Vermutung braucht einen eigenen Test.",
+    "fragen": [
+      [
+        "Welche Aussage enthält eine abgelesene Länge?",
+        "Der Wagen rollt 42 cm.",
+        "Das Rad bremst wohl.",
+        "Suche eine Zahl mit Einheit.",
+        "Prüfe, was ein Massband zeigen kann.",
+        "42 cm ist ein Messwert. Eine vermutete Bremse kann das Massband allein nicht zeigen."
+      ],
+      [
+        "Ein Modellwagen bekommt andere Räder. Vorher rollt er 50 cm, nachher 65 cm. Was lässt sich aus diesen Beobachtungen direkt sagen?",
+        "Im zweiten Lauf rollt er 15 cm weiter.",
+        "Die neuen Räder sind auf jedem Boden besser.",
+        "Bleibe bei diesen beiden Läufen.",
+        "Berechne den Abstand der beiden Messwerte.",
+        "65 minus 50 ergibt 15 cm. Für andere Böden liegen keine Angaben vor."
+      ],
+      [
+        "Ein Bild zeigt einen Rahmen, dessen obere Kante nach einer Belastung 4 mm tiefer liegt. Was gehört ins Feld «Beobachtung»?",
+        "Die obere Kante liegt 4 mm tiefer.",
+        "Der Klebstoff ist zu schwach.",
+        "Welche Aussage lässt sich am Bild ablesen?",
+        "Vergleiche die Markierungen an der oberen Kante.",
+        "Die Verschiebung ist sichtbar. Ob der Klebstoff die Ursache ist, müsste man eigens prüfen."
+      ],
+      [
+        "Eine Modellachse wird neu eingestellt. Drei Läufe ergeben 31 cm, 33 cm und 32 cm. Welche Aussage fasst nur die Messungen zusammen?",
+        "Die drei Strecken liegen zwischen 31 und 33 cm.",
+        "Die Achse ist jetzt optimal eingestellt.",
+        "Welche Behauptung braucht einen Vergleich mit anderen Einstellungen?",
+        "Suche die kleinste und die grösste Messung.",
+        "Die Grenzen sind ablesbar. Für die beste Einstellung fehlen Messungen anderer Einstellungen."
+      ]
+    ]
+  },
+  {
+    "id": "technik-6-test-v1",
+    "vorwissen": "Du kannst eine Mussbedingung von einem zusätzlichen Wunsch unterscheiden.",
+    "darstellung": "Stell dir zwei Siebe für Entwürfe vor. Durch das erste kommen nur Entwürfe, die alle Pflichtprüfungen erfüllen. Erst im zweiten vergleichst du unter ihnen den Stoffverbrauch.",
+    "fragen": [
+      [
+        "Eine Hülle muss zwei Wäschen ohne Riss überstehen. Ein Entwurf reisst bei der zweiten Wäsche, verbraucht aber wenig Stoff. Wie entscheidest du?",
+        "Er scheidet aus.",
+        "Er gewinnt wegen des Stoffverbrauchs.",
+        "Suche das Wort «muss».",
+        "Prüfe zunächst nur die Zahl der bestandenen Versuche.",
+        "Ein Versuch reicht für die Pflicht nicht. Der geringe Verbrauch ändert das nicht."
+      ],
+      [
+        "Ein Flicken muss das Loch vollständig bedecken und mindestens zwei Wäschen halten. A deckt alles ab und hält zwei Wäschen. B lässt eine Ecke frei und hält drei Wäschen. Welcher Flicken erfüllt beide Bedingungen?",
+        "A",
+        "B",
+        "Prüfe auch die Abdeckung.",
+        "Streiche jeden Entwurf mit freier Ecke.",
+        "Nur A erfüllt Abdeckung und Halt. Ein zusätzlicher Erfolg bei B ersetzt die fehlende Ecke nicht."
+      ],
+      [
+        "Eine Tabelle vergleicht Verpackungen. Gefordert sind mindestens 4 bestandene Tests, danach zählt die kleinste Masse. X hat 3 Erfolge bei 12 g, Y hat 4 bei 18 g und Z hat 5 bei 21 g. Was gewinnt?",
+        "Y",
+        "X",
+        "Lege zuerst die Mindestzahl fest.",
+        "Vergleiche die Masse nur unter den verbleibenden Entwürfen.",
+        "X scheidet mit drei Erfolgen aus. Von Y und Z ist Y leichter."
+      ],
+      [
+        "Für eine Reparatur sind mindestens 2 cm Rand auf allen Seiten nötig. Erst danach zählt die kleinste Fläche. A hat überall 2 cm Rand bei 80 cm². B hat an einer Stelle 1 cm bei 70 cm². Was passt?",
+        "A",
+        "B",
+        "Suche den schmalsten Rand.",
+        "Vergleiche den kleinsten Rand jedes Entwurfs mit 2 cm.",
+        "B unterschreitet das Mindestmass an einer Stelle. Seine kleinere Fläche gleicht das nicht aus."
+      ]
+    ]
+  },
+  {
+    "id": "technik-6-vertiefung-wechsel-v1",
+    "vorwissen": "Du weisst, dass ein äusserer Zahnkontakt die Drehrichtung wechselt.",
+    "darstellung": "Stell dir eine Reihe mit abwechselnd roten und blauen Pfeilen vor. Rot steht für den Uhrzeigersinn und Blau für die Gegenrichtung. Jeder äussere Zahnkontakt wechselt die Farbe. Zwei Wechsel führen zurück zur Anfangsrichtung.",
+    "fragen": [
+      [
+        "Zwei aussen verzahnte Räder berühren sich direkt. Aus derselben Blickrichtung dreht das erste linksherum. Wie dreht das zweite?",
+        "Rechtsherum",
+        "Linksherum",
+        "Zähle die Wechselstelle.",
+        "Gehe über den einen Kontakt zum Nachbarrad.",
+        "Ein äusserer Zahnkontakt kehrt die Richtung um. Aus linksherum wird rechtsherum."
+      ],
+      [
+        "Drei Räder greifen in einer Reihe jeweils aussen ineinander. Wie dreht sich das letzte im Vergleich zum ersten, wenn du alle von vorn siehst?",
+        "In derselben Richtung",
+        "In der Gegenrichtung",
+        "Zähle die Kontakte zwischen den Rädern.",
+        "Kehre beim ersten Übergang die Richtung um und prüfe den zweiten.",
+        "Die zwei Wechsel heben sich auf. Darum drehen sich Anfang und Ende gleich."
+      ],
+      [
+        "Ein Plan zeigt fünf äussere Zahnkontakte nacheinander. Die Eingangswelle dreht sich von vorne im Uhrzeigersinn. Wie dreht sich der Ausgang von vorne?",
+        "Gegen den Uhrzeigersinn",
+        "Im Uhrzeigersinn",
+        "Fasse Wechsel zu Paaren zusammen.",
+        "Streiche zwei Paare von Kontakten. Zähle, wie viele übrig sind.",
+        "Ein einzelner Wechsel bleibt. Er kehrt die Richtung am Ausgang um."
+      ],
+      [
+        "Zwei Räder sollen sich von vorne gesehen gleich herum drehen. Dazwischen darf ein zusätzliches Rad liegen. Welche Skizze mit äusseren Zahnkontakten passt?",
+        "Ein Zwischenrad mit zwei Kontakten",
+        "Direkter Kontakt der beiden Räder",
+        "Prüfe, ob die Zahl der Wechsel gerade ist.",
+        "Vergleiche einen direkten Übergang mit dem Weg über ein Rad.",
+        "Über das Zwischenrad wechselt die Richtung zweimal. Ein direkter Kontakt kehrt sie nur einmal um."
+      ]
+    ]
+  },
+  {
+    "id": "sport-1-richtung-v2",
+    "vorwissen": "Du siehst, welcher Weg auf einem Plan frei ist.",
+    "darstellung": "Stell dir eine Spielmarke vor. Sie darf über helle Felder wandern. Ein dunkler Stein sperrt ein Feld. Suche mit den Augen eine Spur aus freien Feldern bis zum Ziel.",
+    "fragen": [
+      [
+        "Ein Kreuz sperrt einen Weg. Welcher Weg ist frei?",
+        "Der Weg ohne Kreuz",
+        "Der Weg mit Kreuz",
+        "Suche das Zeichen für Stopp.",
+        "Schau, wo das Kreuz liegt.",
+        "Am Kreuz ist Schluss. Ohne Kreuz ist der Weg offen."
+      ],
+      [
+        "Zwei Wege führen zum Haus. Der obere hat eine Sperre. Der untere ist frei. Wo kommt die Spielfigur zum Haus?",
+        "Unten",
+        "Oben",
+        "Prüfe beide Wege bis zum Haus.",
+        "Suche zuerst die Sperre.",
+        "Oben kann die Figur nicht vorbei. Der untere Weg ist offen."
+      ],
+      [
+        "Ein Spielplan hat zwei Tore zum Ziel. Ein Klotz sperrt das Tor mit dem Stern. Das Tor mit dem Mond ist frei. Durch welches Tor passt die Figur?",
+        "Durch das Mondtor",
+        "Durch das Sterntor",
+        "Suche das offene Tor.",
+        "Zeige auf das Tor ohne Klotz.",
+        "Der Klotz steht am Stern. Beim Mond ist Platz."
+      ],
+      [
+        "Der Plan zeigt eine kurze und eine lange Spur zum Ziel. Auf der kurzen liegt ein Stein quer. Die lange ist leer. Welche Spur ist ganz frei?",
+        "Die lange Spur",
+        "Die kurze Spur",
+        "Achte auf das Hindernis.",
+        "Prüfe, ob der Weg irgendwo zu ist.",
+        "Auf der kurzen Spur liegt der Stein. Nur die lange ist bis zum Ziel frei."
+      ]
+    ]
+  },
+  {
+    "id": "sport-1-punkte-v2",
+    "vorwissen": "Du erkennst, ob ein Ball auf einem Bild ganz in einem Feld liegt.",
+    "darstellung": "Stell dir eine Insel auf einer Karte vor. Nur ein Ball, der ganz auf der Insel liegt, bekommt einen Stern. Schau auch auf den Rand des Balls.",
+    "fragen": [
+      [
+        "Ein Bild zeigt einen Ball mitten im Feld. Der ganze Ball ist im Feld. Wo liegt er?",
+        "Ganz drin",
+        "Halb draussen",
+        "Suche den Rand des Balls.",
+        "Prüfe, ob ein Stück über die Linie ragt.",
+        "Der ganze Ball liegt innen. Kein Stück schaut hinaus."
+      ],
+      [
+        "Nur ein Ball ganz im Feld zählt. Das Bild zeigt einen Ball, der zur Hälfte draussen liegt. Was gibt es?",
+        "Keinen Punkt",
+        "Einen Punkt",
+        "Höre auf das Wort «ganz».",
+        "Suche das Stück ausserhalb des Feldes.",
+        "Ein Teil liegt draussen. Deshalb zählt der Ball nach dieser Regel nicht."
+      ],
+      [
+        "Ein ganzer Stern im Haus gibt einen Punkt. Zwei Sterne sind ganz im Haus. Ein Stern ragt hinaus. Wie viele Punkte gibt es?",
+        "Zwei",
+        "Drei",
+        "Die Form hat sich geändert. Prüfe den Rand.",
+        "Zähle nur die Sterne, die ganz hineinpassen.",
+        "Die beiden ganzen Sterne zählen. Der Stern am Rand ragt hinaus."
+      ],
+      [
+        "In einem Spiel zählt jede Scheibe ganz im Nest einen Punkt. Drei Scheiben liegen ganz drin und eine daneben. Wie viele Punkte zeigt das Bild?",
+        "Drei",
+        "Vier",
+        "Schau, wo jede Scheibe liegt.",
+        "Lass die Scheibe neben dem Nest weg.",
+        "Nur die drei Scheiben im Nest zählen. Die vierte liegt draussen."
+      ]
+    ]
+  },
+  {
+    "id": "sport-1-folge-v1",
+    "vorwissen": "Du kannst bei zwei Bildern sagen, welches zuerst kommt.",
+    "darstellung": "Denk an zwei Karten in einer Reihe. Auf der ersten ist eine Hand, auf der zweiten ein Fuss. Nur die Handkarte wird ausgetauscht. Die Fusskarte bleibt hinten liegen.",
+    "fragen": [
+      [
+        "Die Figur nickt zuerst und winkt dann. Was macht sie am Anfang?",
+        "Nicken",
+        "Winken",
+        "Suche das Wort «zuerst».",
+        "Denke an das erste Bild.",
+        "Im ersten Bild nickt die Figur. Das Winken folgt danach."
+      ],
+      [
+        "Zwei Bilder zeigen Klatschen und dann Winken. Nur der Schluss wird durch Nicken ersetzt. Was zeigen die Bilder nun?",
+        "Klatschen, Nicken",
+        "Nicken, Winken",
+        "Suche den letzten Platz.",
+        "Lass das erste Bild liegen.",
+        "Klatschen bleibt vorn. Nicken kommt an die Stelle des Winkens."
+      ],
+      [
+        "Ein Kreis bedeutet Arme hoch. Ein Stern bedeutet Arme tief. Der Plan zeigt Kreis, Stern. Nur das erste Zeichen wird durch einen Stern ersetzt. Wie sind die Arme jetzt?",
+        "Beide Male tief",
+        "Erst hoch, dann tief",
+        "Vergleiche die beiden neuen Zeichen.",
+        "Setze den Stern an die Stelle des Kreises.",
+        "Nun stehen zwei Sterne im Plan. Jeder steht für Arme tief."
+      ],
+      [
+        "Ein Spielfilm zeigt erst Drehen und dann Klatschen. Nur der Anfang soll zu Winken werden. Welche Folge passt?",
+        "Winken, Klatschen",
+        "Drehen, Winken",
+        "Welcher Teil bleibt hinten?",
+        "Merke dir das Klatschen am Ende.",
+        "Winken ersetzt das Drehen. Klatschen bleibt die letzte Bewegung."
+      ]
+    ]
+  },
+  {
+    "id": "sport-2-signal-v1",
+    "vorwissen": "Du weisst, wann zwei Spielfiguren ihre Rollen tauschen.",
+    "darstellung": "Stell dir einen kleinen Papierhut vor. Wer den Hut trägt, zeigt die Bewegung. Nur beim vereinbarten Zeichen wandert der Hut zur anderen Figur.",
+    "fragen": [
+      [
+        "Fuchs hat den Hut. Beim Pfiff wechselt der Hut zum Hasen. Wer trägt ihn nach einem Pfiff?",
+        "Hase",
+        "Fuchs",
+        "Achte auf den Wechsel.",
+        "Verfolge den Hut vom Fuchs zur anderen Figur.",
+        "Beim Pfiff wandert der Hut zum Hasen. Der Fuchs gibt ihn ab."
+      ],
+      [
+        "Vor dem ersten Klingeln führt Stern. Bei jedem Klingeln wechseln Stern und Kreis die Führung. Wer führt direkt nach dem zweiten Klingeln?",
+        "Stern",
+        "Kreis",
+        "Zähle jeden Wechsel.",
+        "Nach dem ersten Klingeln führt der Kreis.",
+        "Beim zweiten Klingeln wechselt die Führung zum Stern zurück."
+      ],
+      [
+        "Die Figuren A und B tauschen nur bei einer gelben Karte die Plätze. A steht links. Es folgen Gelb und Grün. Wer steht danach links?",
+        "B",
+        "A",
+        "Prüfe, welche Farbe etwas ändert.",
+        "Nach Gelb hat A den linken Platz verlassen.",
+        "B ist nach dem Tausch links. Grün löst keinen weiteren Tausch aus."
+      ],
+      [
+        "Ein Teamplan zeigt Hund und Katze. Die Katze führt. Nur eine Glocke wechselt die Führung. Was gilt nach Glocke, Trommel, Glocke?",
+        "Die Katze führt.",
+        "Der Hund führt.",
+        "Zähle nur die Glocken.",
+        "Lass das Trommelzeichen in Gedanken aus.",
+        "Die erste Glocke gibt dem Hund die Führung. Die zweite gibt sie der Katze zurück."
+      ]
+    ]
+  },
+  {
+    "id": "sport-2-muster-v1",
+    "vorwissen": "Du zählst auch eine Pause als Platz in einer Bewegungsfolge.",
+    "darstellung": "Ein Zeitband hat für jeden Schlag ein Fach. Ein Fuss im Fach bedeutet Schritt, ein leeres Fach bedeutet Pause. Beim Lesen von hinten dreht sich die Reihenfolge der Fächer um.",
+    "fragen": [
+      [
+        "Der Plan zeigt Schritt, Pause, Schritt. Auf welchem Platz ist die Pause?",
+        "Auf Platz zwei",
+        "Auf Platz drei",
+        "Zähle ab dem ersten Schritt.",
+        "Zeige auf das Feld zwischen den Schritten.",
+        "Die Pause liegt in der Mitte und belegt Platz zwei."
+      ],
+      [
+        "Auf vier Schlägen zeigt die Figur Schritt, Schritt, Pause, Schritt. Wo beginnt die Pause?",
+        "Auf drei",
+        "Auf zwei",
+        "Zähle die Schritte vor der Pause.",
+        "Zwei Plätze sind schon mit Schritten belegt.",
+        "Die Pause kommt direkt nach den beiden Schritten auf Platz drei."
+      ],
+      [
+        "Ein Fuss bedeutet Schritt. Die Kästchen zeigen leer, Fuss, Fuss, leer. Was zeigt das Band auf den mittleren Plätzen?",
+        "Zwei Schritte",
+        "Zwei Pausen",
+        "Suche die beiden inneren Kästchen.",
+        "Schau auf Platz zwei und drei.",
+        "Auf beiden Plätzen liegt ein Fuss. Die Pausen sind ganz aussen."
+      ],
+      [
+        "Die Reihe zeigt Pause, Schritt, Schritt, Schritt. Die Figur liest die Reihe von hinten. Auf welchem Platz liegt die Pause jetzt?",
+        "Auf Platz vier",
+        "Auf Platz eins",
+        "Wo lag die Pause vor dem Wechsel?",
+        "Beginne rechts bei den drei Schritten.",
+        "Beim Rückwärtslesen kommen zuerst drei Schritte. Die Pause folgt zuletzt."
+      ]
+    ]
+  },
+  {
+    "id": "sport-3-staffel-v2",
+    "vorwissen": "Du kannst in einem Plan einen Ort und ein Startzeichen auseinanderhalten.",
+    "darstellung": "Stell dir zwei leere Kästchen auf einer Übergabekarte vor. In eines gehört der Treffpunkt, ins andere das Zeichen fürs Weitergehen. Erst wenn beides stimmt, ist die Karte vollständig.",
+    "fragen": [
+      [
+        "Im Plan steht «Warte am Baum auf den Pfiff». Was ist der Treffpunkt?",
+        "Der Baum",
+        "Der Pfiff",
+        "Suche den Ort.",
+        "Frage dich, wo die Figur warten soll.",
+        "Der Baum nennt den Ort. Der Pfiff ist das Zeichen."
+      ],
+      [
+        "Im Staffelplan ist die Übergabe am gelben Kegel. Erst beim Winken darf die zweite Figur starten. Sie steht am Kegel. Ein Gong ertönt. Niemand winkt. Was gilt?",
+        "Noch warten",
+        "Jetzt starten",
+        "Prüfe das vereinbarte Zeichen.",
+        "Der richtige Ort ist erreicht. Vergleiche Gong und Winken.",
+        "Der Gong ersetzt das Winken nicht. Die zweite Figur wartet auf ihr Startzeichen."
+      ],
+      [
+        "Eine Bildkarte zeigt den Brunnen und eine Glocke. Der Brunnen steht für die Übergabe, die Glocke für den Start. Welcher Ablauf passt?",
+        "Am Brunnen beim Klingeln starten",
+        "Am Tor beim Klingeln starten",
+        "Prüfe zuerst das Ortsbild.",
+        "Streiche den Plan mit einem anderen Treffpunkt.",
+        "Das Klingeln stimmt bei beiden. Nur am Brunnen stimmt auch der Ort."
+      ],
+      [
+        "Zwei Zeichnungen zeigen Übergaben am gleichen Baum. In Plan A beginnt der nächste Weg beim Ruf «Jetzt», in Plan B beim Heben der Fahne. Was bleibt gleich?",
+        "Der Treffpunkt",
+        "Das Startzeichen",
+        "Vergleiche die Pläne in zwei Teilen.",
+        "Prüfe zuerst, wo die Figuren stehen.",
+        "Beide stehen am Baum. Ruf und Fahne sind verschiedene Zeichen."
+      ]
+    ]
+  },
+  {
+    "id": "sport-3-bogen-v2",
+    "vorwissen": "Du kannst bei einem Spielplan prüfen, ob ein Weg frei ist und die Regel erfüllt.",
+    "darstellung": "Denk an zwei Prüffenster. Im ersten siehst du, ob die Spielfigur eine Sperre treffen würde. Im zweiten zählst du die verlangten Zwischenhalte. Nur ein Weg mit zwei passenden Fenstern zählt.",
+    "fragen": [
+      [
+        "Eine Regel verlangt einen Halt am Stern. Welcher freie Weg erfüllt sie?",
+        "Freie Spur mit Halt am Stern",
+        "Freie Spur ohne Halt",
+        "Welche Marke nennt die Regel?",
+        "Suche den Zwischenhalt.",
+        "Nur der Halt am Stern erfüllt den Auftrag. Ein freier Weg allein genügt hier nicht."
+      ],
+      [
+        "Ein Pass muss durch ein Tor und darf keinen Kegel treffen. Auf Weg A liegt ein Kegel im Tor. Weg B geht durch ein freies Tor. Was passt?",
+        "Weg B",
+        "Weg A",
+        "Prüfe das Hindernis und das Tor.",
+        "Markiere beide Torwege und suche dann den Kegel.",
+        "Beide Wege führen durchs Tor. Nur B bleibt dabei frei."
+      ],
+      [
+        "Im Punktspiel zählt eine Spur mit genau zwei Bodenberührungen vor dem Ziel. Beide Spuren sind frei. Rot zeigt zwei kleine Punkte vor dem Ziel, Blau drei. Jeder Punkt ist eine Berührung. Welche Spur zählt?",
+        "Rot",
+        "Blau",
+        "Beachte das Wort «genau».",
+        "Vergleiche die Zahl der Punkte vor dem Ziel.",
+        "Zwei Punkte erfüllen die Regel. Drei wären eine Berührung zu viel."
+      ],
+      [
+        "Der Spielstein soll durch den freien Durchgang und über den Stern zum Ziel. Der kurze freie Weg führt am Stern vorbei, der lange freie Weg führt über ihn. Was zählt?",
+        "Der lange Weg",
+        "Der kurze Weg",
+        "Welche zweite Bedingung gilt neben dem freien Weg?",
+        "Suche den Weg mit dem Stern auf seiner Linie.",
+        "Beide Wege sind frei. Nur auf dem langen Weg wird auch der Stern erreicht."
+      ]
+    ]
+  },
+  {
+    "id": "sport-4-vertiefung-freilauf-v1",
+    "vorwissen": "Du kannst auf einem Plan eine gerade Verbindung zwischen zwei Figuren verfolgen.",
+    "darstellung": "Stell dir einen Faden zwischen Ball und Ziel vor. Liegt eine Abwehrfigur genau auf diesem Faden, ist der Passweg gesperrt. Ziehst du das Ziel zur Seite, prüfst du die neue Linie noch einmal.",
+    "fragen": [
+      [
+        "Eine Abwehrfigur steht genau auf der geraden Linie vom Ball zum Ziel. Abwehrfiguren sperren die Linie. Wie ist der Passweg?",
+        "Gesperrt",
+        "Frei",
+        "Folge der ganzen Linie.",
+        "Prüfe, ob der Weg die Figur trifft.",
+        "Die Figur liegt auf dem Weg. Eine freie Linie würde an ihr vorbeiführen."
+      ],
+      [
+        "Auf der Linie vom Ball zum Quadrat steht eine Abwehrfigur. Die Linie zum Stern ist leer. Wohin sollte die Fängerfigur ziehen, um direkt erreichbar zu sein?",
+        "Zum Stern",
+        "Zum Quadrat",
+        "Prüfe die beiden direkten Linien.",
+        "Suche den Weg ohne Figur dazwischen.",
+        "Der Stern hat eine freie Verbindung zum Ball. Vor dem Quadrat steht die Abwehrfigur."
+      ],
+      [
+        "Auf einem Raster liegt der Ball links oben, die Abwehrfigur genau in der Mitte. Welche Verbindung bleibt bei sonst leerem Feld frei?",
+        "Am oberen Rand nach rechts",
+        "Schräg zur rechten unteren Ecke",
+        "Zeichne beide Verbindungen in Gedanken.",
+        "Prüfe, welche Gerade durch die Mitte führt.",
+        "Die Diagonale läuft durch die Mitte. Der obere Rand liegt daneben und ist frei."
+      ],
+      [
+        "Die Abwehrfigur verlässt den Passweg zum Kreis und stellt sich genau auf den bisher freien Weg zum Stern. Beide Linien sind getrennt. Was ist jetzt frei?",
+        "Der Weg zum Kreis",
+        "Der Weg zum Stern",
+        "Vergleiche die neue Lage mit der alten.",
+        "Streiche die frühere Sperre und trage die neue ein.",
+        "Die Sperre liegt nun vor dem Stern. Die Verbindung zum Kreis ist wieder offen."
+      ]
+    ]
+  },
+  {
+    "id": "sport-4-choreo-v1",
+    "vorwissen": "Du kannst den ersten und den letzten Schlag einer geplanten Bewegung benennen.",
+    "darstellung": "Zeichne in Gedanken für zwei Tanzfiguren je ein Zeitband. Die Felder eins bis acht liegen genau untereinander. Wo beide Bänder markiert sind, bewegen sich die Figuren gleichzeitig.",
+    "fragen": [
+      [
+        "Eine Figur winkt auf Schlag zwei und drei. Auf welchem Schlag beginnt sie?",
+        "Auf zwei",
+        "Auf drei",
+        "Suche den ersten belegten Platz.",
+        "Lies die beiden Zahlen von links nach rechts.",
+        "Auf zwei ist das erste Winken. Drei ist schon der nächste Schlag."
+      ],
+      [
+        "Rot bewegt sich auf eins bis vier. Blau beginnt auf drei und bleibt bis fünf in Bewegung. Wann sind beide gleichzeitig in Bewegung?",
+        "Auf drei und vier",
+        "Auf vier und fünf",
+        "Suche gemeinsame Schläge.",
+        "Markiere bei Rot die vier Zahlen und suche darin die Schläge von Blau.",
+        "Drei und vier kommen in beiden Reihen vor. Auf fünf hat Rot schon aufgehört."
+      ],
+      [
+        "Ein Tanzplan hat zwei Zeilen. Oben sind die Felder 2, 3, 4 markiert, unten 4, 5, 6. Jede Spalte steht für einen Schlag. Auf wie vielen Schlägen finden beide Gesten gleichzeitig statt?",
+        "Auf einem Schlag",
+        "Auf zwei Schlägen",
+        "Suche die gleichen Feldnummern.",
+        "Lege die beiden Zeilen in Gedanken übereinander.",
+        "Nur die Nummer 4 ist zweimal markiert. Dort fallen die Gesten zusammen."
+      ],
+      [
+        "Eine Figur beginnt auf Schlag fünf und winkt drei Schläge lang. Eine zweite Figur winkt auf sieben und acht. Wann winken beide?",
+        "Auf sieben",
+        "Auf acht",
+        "Zähle den Startschlag mit.",
+        "Markiere drei Felder ab fünf.",
+        "Die erste Figur winkt auf fünf, sechs und sieben. Die zweite trifft sie nur auf sieben."
+      ]
+    ]
+  },
+  {
+    "id": "sport-4-zeit-v1",
+    "vorwissen": "Du weisst, dass eine weiterlaufende Uhr die gesamte Zeit seit dem Start zeigt.",
+    "darstellung": "Denk an ein langes Zeitband mit farbigen Abschnitten. Jede Zwischenzeit ist eine Markierung. Für die Dauer eines Abschnitts brauchst du den Abstand zwischen seinen beiden Markierungen.",
+    "fragen": [
+      [
+        "Die Uhr zeigt am Anfang 0 und am ersten Tor 9 Sekunden. Wie lange dauerte der Weg bis dorthin?",
+        "9 Sekunden",
+        "10 Sekunden",
+        "Unterscheide Startmarke und erste Sekunde.",
+        "Suche den Abstand zwischen 0 und 9.",
+        "Von null bis neun vergehen neun Sekunden. Die Startmarke zählt nicht als eigene Sekunde."
+      ],
+      [
+        "Beim ersten Tor zeigt die Uhr 14 Sekunden, beim nächsten 31 Sekunden. Wie lange dauert der Abschnitt dazwischen?",
+        "17 Sekunden",
+        "31 Sekunden",
+        "Die Uhr läuft am ersten Tor weiter.",
+        "Ziehe die erste Anzeige von der zweiten ab.",
+        "31 minus 14 ergibt 17. Die 31 Sekunden umfassen auch den Weg vor dem ersten Tor."
+      ],
+      [
+        "Eine Tabelle zeigt nach Runde eins 25 Sekunden, nach Runde zwei 49 Sekunden. Die Uhr startete bei null. Welche Runde dauerte kürzer?",
+        "Die zweite",
+        "Die erste",
+        "Bestimme beide Rundendauern.",
+        "Nimm für die zweite Runde nur die Zeit nach Sekunde 25.",
+        "Die zweite Runde dauert 24 Sekunden. Das ist eine Sekunde weniger als die erste."
+      ],
+      [
+        "Die Uhr läuft ab null. Nach drei Abschnitten stehen 16, 32 und 50 Sekunden im Protokoll. Welcher Abschnitt dauert am längsten?",
+        "Der dritte",
+        "Alle dauern gleich lang.",
+        "Vergleiche die Abstände der Anzeigen.",
+        "Bestimme zuerst die Differenz von 32 zu 50.",
+        "Die ersten beiden Abschnitte dauern je 16 Sekunden. Der dritte dauert 18 Sekunden."
+      ]
+    ]
+  },
+  {
+    "id": "sport-5-taktik-v1",
+    "vorwissen": "Du unterscheidest eine freie Passlinie von einem freien Platz am Ende der Linie.",
+    "darstellung": "Stell dir vor, eine Spielfigur braucht für den Fang eine kleine freie Insel. Ein Faden führt vom Ball bis zur Insel. Für diesen Plan müssen sowohl der Faden als auch die Insel frei von Abwehrfiguren sein.",
+    "fragen": [
+      [
+        "Eine Abwehrfigur steht am Fangort. Die Strecke davor ist frei. Was ist besetzt?",
+        "Der Fangort",
+        "Die Strecke davor",
+        "Suche die genaue Position der Abwehrfigur.",
+        "Trenne den Endpunkt von der Strecke bis dorthin.",
+        "Die Abwehr steht am Ziel selbst. Auf der Strecke davor steht niemand."
+      ],
+      [
+        "Für einen freien Fang müssen Zielkreis und Passlinie frei sein. Im Spielplan sind beide Zielkreise leer. Die Linie zum blauen Kreis kreuzt eine Abwehrfigur, die zum roten nicht. Welcher Kreis erfüllt beide Bedingungen für einen freien Fang?",
+        "Der rote Kreis",
+        "Der blaue Kreis",
+        "Prüfe auch die Verbindung zum Ball.",
+        "Beide Ziele sind frei. Vergleiche jetzt die Linien.",
+        "Rot hat ein freies Ziel und eine freie Linie. Bei Blau ist nur das Ziel frei."
+      ],
+      [
+        "Auf Karte A steht «Linie frei, Platz belegt». Karte B zeigt «Linie frei, Platz frei». Nur ein vollständig freier Weg mit Platz für die Fängerfigur zählt. Welchen Plan wählst du?",
+        "Karte B",
+        "Karte A",
+        "Suche den Unterschied der Karten.",
+        "Streiche alle besetzten Zielplätze.",
+        "Bei B sind beide Angaben frei. Eine freie Linie allein lässt bei A keinen freien Fangplatz entstehen."
+      ],
+      [
+        "Im Plan sind die Plätze Nord und Süd und beide Passlinien zunächst frei. Eine Abwehrfigur stellt sich auf den Platz Süd. Was bleibt ohne weitere Änderungen nutzbar?",
+        "Nur Nord",
+        "Beide Plätze",
+        "Prüfe die neue Lage am Ziel.",
+        "Markiere den besetzten Platz und kontrolliere die andere Linie.",
+        "Süd ist besetzt. Nord und seine Verbindung bleiben frei."
+      ]
+    ]
+  },
+  {
+    "id": "sport-5-orientierung-v1",
+    "vorwissen": "Du kennst die Reihenfolge Nord, Ost, Süd und West auf einer Windrose.",
+    "darstellung": "Stell dir eine drehbare Windrose vor. Norden und Süden liegen einander gegenüber. Von Norden nach Osten gehst du immer eine Vierteldrehung im Uhrzeigersinn, auch wenn das Blatt gedreht ist.",
+    "fragen": [
+      [
+        "Auf dem Plan zeigt Norden nach oben. Welcher Blattrand liegt im Süden?",
+        "Der untere",
+        "Der rechte",
+        "Suche die Gegenrichtung zu Norden.",
+        "Gehe vom Nordpfeil gerade durch die Mitte weiter.",
+        "Norden und Süden liegen sich gegenüber. Gegenüber von oben liegt unten."
+      ],
+      [
+        "Auf dem Plan zeigt Norden zum linken Rand. Wohin zeigt Osten?",
+        "Zum oberen Rand",
+        "Zum unteren Rand",
+        "Drehe die Windrose gedanklich mit.",
+        "Gehe von links eine Vierteldrehung im Uhrzeigersinn weiter.",
+        "Von links führt die Drehung im Uhrzeigersinn nach oben. Unten wäre Westen."
+      ],
+      [
+        "Die Karte ist gedreht. Ihr Nordpfeil zeigt nach unten. Ein Weg führt auf dem Blatt nach rechts. In welche Himmelsrichtung geht er?",
+        "Nach Westen",
+        "Nach Osten",
+        "Ermittle zuerst Osten.",
+        "Von unten geht es bei einer Vierteldrehung im Uhrzeigersinn nach links.",
+        "Bei Norden unten liegt Osten links. Die Gegenrichtung rechts ist Westen."
+      ],
+      [
+        "Auf einem Streckenplan zeigt der Nordpfeil nach rechts. Der Kontrollpunkt liegt vom Start aus genau südlich. Wo suchst du ihn auf dem Blatt?",
+        "Links vom Start",
+        "Unterhalb des Starts",
+        "Suche die zum Pfeil entgegengesetzte Richtung.",
+        "Drehe den Nordpfeil gedanklich um eine halbe Drehung.",
+        "Gegenüber von rechts ist links. Süden liegt hier links vom Start."
+      ]
+    ]
+  },
+  {
+    "id": "sport-5-rhythmus-v2",
+    "vorwissen": "Du kannst innerhalb einer Gruppe von Schlägen eine bestimmte Stelle zählen.",
+    "darstellung": "Denk an einen Stempel mit drei Feldern, von denen das mittlere einen Stern trägt. Wiederholst du den Stempel lückenlos, liegen die Sterne auf zwei, fünf und acht. Der Abstand entspricht der Gruppenlänge.",
+    "fragen": [
+      [
+        "In einer Dreiergruppe ist nur der letzte Schlag betont. Wo liegt der erste Akzent ab Schlag eins?",
+        "Auf drei",
+        "Auf zwei",
+        "Suche den letzten Platz der Gruppe.",
+        "Zähle die Plätze eins, zwei und drei.",
+        "Der dritte Platz schliesst die Gruppe ab. Die Zwei liegt in der Mitte."
+      ],
+      [
+        "Ein Tanzplan wiederholt Dreiergruppen ab Schlag eins. Immer der erste Schlag ist stark. Wo liegt der zweite Akzent?",
+        "Auf vier",
+        "Auf drei",
+        "Prüfe die Grenze der ersten Gruppe.",
+        "Markiere die ersten drei Schläge und beginne danach neu.",
+        "Die erste Gruppe endet auf drei. Die nächste beginnt auf vier mit dem neuen Akzent."
+      ],
+      [
+        "Eine Zeichnung zeigt fünf Felder pro Gruppe. Nur Feld zwei trägt jedes Mal ein grosses Zeichen für eine betonte Bewegung. Wo steht das dritte grosse Zeichen ab Feld eins?",
+        "Bei zwölf",
+        "Bei zehn",
+        "Der Abstand der Zeichen ist immer gleich.",
+        "Beginne auf zwei und gehe zweimal fünf Felder weiter.",
+        "Die Zeichen stehen auf zwei, sieben und zwölf. Zehn ist das Ende der zweiten Gruppe."
+      ],
+      [
+        "In einem Plan beginnen Vierergruppen auf Schlag eins. Die Betonung liegt jeweils auf dem zweiten Schlag. Welche Akzente liegen zwischen Schlag fünf und zwölf einschliesslich?",
+        "Sechs und zehn",
+        "Fünf und neun",
+        "Bestimme die Gruppenanfänge.",
+        "Die beiden Gruppen beginnen auf fünf und neun. Suche jeweils den zweiten Platz.",
+        "Nach jedem Anfang kommt ein Schlag später der Akzent. Das ergibt sechs und zehn."
+      ]
+    ]
+  },
+  {
+    "id": "sport-6-teilung-v2",
+    "vorwissen": "Du kannst eine Gruppe in gleich grosse Teams und jedes Team in Paare aufteilen.",
+    "darstellung": "Stell dir jedes Spielfeld als Schachtel vor. Verteile die Figuren gleichmässig. Bilde danach in jeder Schachtel Paare. Für die Zahl der benötigten Bälle zählt hier jedes Paar einmal.",
+    "fragen": [
+      [
+        "Acht Figuren werden zu Paaren zusammengelegt. Wie viele Paare entstehen?",
+        "Vier",
+        "Sechs",
+        "Wie viele Figuren gehören zu einem Paar?",
+        "Teile die acht Figuren in Zweiergruppen.",
+        "Je zwei Figuren bilden ein Paar. Acht geteilt durch zwei ergibt vier."
+      ],
+      [
+        "Sechzehn Figuren verteilen sich gleichmässig auf vier Felder. Jedes Paar im Feld braucht einen Ball. Wie viele Bälle braucht jedes Feld?",
+        "Zwei",
+        "Vier",
+        "Unterscheide Figuren und Paare.",
+        "Bestimme zuerst die Zahl der Figuren pro Feld.",
+        "Vier Figuren pro Feld ergeben zwei Paare. Pro Paar ist ein Ball nötig."
+      ],
+      [
+        "Ein Turnierplan zeigt drei gleiche Stationen mit je drei Paaren. Jedes Paar hat eine Aufgabe. Wie viele Kinder haben gleichzeitig eine Aufgabe?",
+        "18",
+        "9",
+        "Zähle Personen statt Paare.",
+        "Bestimme zuerst, wie viele Paare es an drei Stationen insgesamt gibt.",
+        "Neun Paare bestehen aus je zwei Personen. So sind alle 18 beteiligt."
+      ],
+      [
+        "Vierundzwanzig Figuren sollen auf drei gleich grosse Gruppen verteilt werden. Pro Paar ist ein Ball vorgesehen. Wie viele Bälle braucht eine Gruppe?",
+        "Vier",
+        "Acht",
+        "Teile zuerst in Gruppen und dann in Paare.",
+        "Rechne 24 geteilt durch 3 und nimm davon die Hälfte.",
+        "Acht Figuren pro Gruppe ergeben vier Paare. Acht Bälle wären einer pro Figur."
+      ]
+    ]
+  },
+  {
+    "id": "sport-6-vergleich-v1",
+    "vorwissen": "Du kannst entscheiden, ob eine Linie nach einer Spielregel zum Feld gehört.",
+    "darstellung": "Stell dir eine Markierung als schmalen farbigen Streifen vor. Im ersten Regelheft zählt dieser Streifen zum Feld, im zweiten bleibt er draussen. Dieselbe Markierung kann deshalb bei gleichem Spielzug verschieden zählen.",
+    "fragen": [
+      [
+        "Die Linie zählt zum Feld. Ein Spielstein liegt genau auf der Linie. Wie wird seine Lage gewertet?",
+        "Im Feld",
+        "Ausserhalb",
+        "Lies den Satz über den Rand.",
+        "Prüfe, ob die Linie hier eingeschlossen ist.",
+        "Die Regel zählt die Linie zum Feld. Der Stein liegt damit im Feld."
+      ],
+      [
+        "Ein Zielspiel gibt innen drei Punkte und ausserhalb einen. Die Linie zählt als ausserhalb. Welche Summe ergeben ein Treffer innen und einer auf der Linie?",
+        "Vier Punkte",
+        "Sechs Punkte",
+        "Bewerte die Orte einzeln.",
+        "Ordne der Linie den Wert für ausserhalb zu.",
+        "Innen gibt es drei Punkte, auf der Linie einen. Zusammen sind es vier."
+      ],
+      [
+        "Im Protokoll stehen zwei Fänge auf der Linie und einer ganz innen. Jeder gültige Fang gibt einen Punkt. Wie viele Punkte gehen verloren, wenn die Linie neu nicht mehr zählt?",
+        "Zwei",
+        "Einer",
+        "Nur die Randregel ändert sich.",
+        "Markiere die Fänge, die genau auf der Linie liegen.",
+        "Beide Linienfänge fallen weg. Der Fang im Inneren bleibt gültig."
+      ],
+      [
+        "Bei der Ballannahme müssen beide Füsse in der Zone stehen. Die Linie zählt dazu. Eine Figur hat einen Fuss innen und einen auf der Linie. Erst nach der Annahme geht sie hinaus. Wie wird gewertet?",
+        "Gültig",
+        "Ungültig",
+        "Prüfe Zeitpunkt und Randregel.",
+        "Betrachte nur die Stellung bei der Ballannahme.",
+        "Beide Füsse zählen im entscheidenden Moment zur Zone. Der spätere Schritt verändert die Wertung nicht."
+      ]
+    ]
+  },
+  {
+    "id": "sport-6-vertiefung-folge-v1",
+    "vorwissen": "Du unterscheidest ein ruhendes Bild von der Bewegung zum nächsten Bild.",
+    "darstellung": "Denk an zwei Fotos in einer Zeitleiste. Zwischen ihnen liegen Kästchen für die Bewegung. Wenn das letzte Bewegungskästchen vorbei ist, beginnt das nächste Standbild. Der erste Bewegungsschlag zählt mit.",
+    "fragen": [
+      [
+        "Eine Geste dauert die Schläge zwei und drei. Wann beginnt das Standbild direkt danach?",
+        "Auf vier",
+        "Auf drei",
+        "Suche den letzten Bewegungsschlag.",
+        "Gehe einen Schlag über die Drei hinaus.",
+        "Auf drei dauert die Geste noch an. Das Standbild beginnt auf vier."
+      ],
+      [
+        "Eine Figur hat die Hände unten. Ab Beginn von Schlag vier hebt sie die Hände über drei ganze Schläge. Ab wann zeigt der Plan die fertige Haltung mit Händen oben?",
+        "Ab sieben",
+        "Ab sechs",
+        "Zähle den Beginn als ersten Bewegungsschlag.",
+        "Markiere drei Kästchen ab vier.",
+        "Vier, fünf und sechs sind Bewegung. Die fertige Haltung beginnt auf sieben."
+      ],
+      [
+        "Im Ablaufplan steht bis zum Ende von Schlag drei «Arme vor dem Körper». Auf sieben soll «Arme seitlich» beginnen. Wie viele volle Schläge sind dazwischen für den Übergang frei?",
+        "Drei",
+        "Vier",
+        "Die beiden Standbilder belegen schon Zeit.",
+        "Streiche die Felder bis drei und ab sieben.",
+        "Nur vier, fünf und sechs bleiben für die Bewegung. Sieben ist bereits das Standbild."
+      ],
+      [
+        "Ein Bild zeigt Hände an den Hüften. Das nächste zeigt Hände vor der Brust. Die Bewegung füllt genau die Schläge sechs bis acht. Welche Anweisung stimmt mit beiden Bildern und der Zeit überein?",
+        "Auf sechs bis acht die Hände von den Hüften vor die Brust führen.",
+        "Auf sechs bis sieben die Hände von den Hüften vor die Brust führen.",
+        "Prüfe Anfang, Ende und Zahl der Schläge.",
+        "Vergleiche, ob auch der achte Schlag als Bewegung markiert ist.",
+        "Die Richtung passt bei beiden. Nur die Folge bis acht nutzt alle drei vorgesehenen Schläge."
+      ]
+    ]
+  }
+]

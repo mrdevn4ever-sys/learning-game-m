@@ -1,0 +1,1679 @@
+[
+  {
+    "id": "nmg-1-sinn-v1",
+    "vorwissen": "Du kannst auf einem Bild ein Tier und seine Farbe zeigen.",
+    "darstellung": "Stell dir zwei rote Käfer vor. Einer hat Punkte, der andere Streifen. Legst du beide auf ein rotes Tuch, passt die Farbe bei beiden. Das Muster ist verschieden.",
+    "fragen": [
+      [
+        "Ein Hase ist weiss. Ein Fuchs ist rot. Wer hat die Farbe von Schnee?",
+        "Der Hase",
+        "Der Fuchs",
+        "Achte auf die Farbe.",
+        "Frischer Schnee ist weiss.",
+        "Der Hase ist weiss wie Schnee. Das rote Fell passt nicht dazu."
+      ],
+      [
+        "Ein Spatz hat gelbe Füsse. Eine Ente hat gelbe Füsse und einen roten Schnabel. Was ist bei beiden gelb?",
+        "Die Füsse",
+        "Der Schnabel",
+        "Suche bei beiden dieselbe Stelle.",
+        "Zeige bei jedem Tier nach unten zu den Beinen.",
+        "Bei beiden sind die Füsse gelb. Der Schnabel der Ente ist rot."
+      ],
+      [
+        "Im Bild sitzen Igel und Maus unter dem Busch. Die Amsel sitzt oben. Wer sitzt am selben Ort wie die Maus?",
+        "Der Igel",
+        "Die Amsel",
+        "Wo sitzt die Maus?",
+        "Lege die Hand wie einen Busch über die Maus.",
+        "Der Igel ist auch unter dem Busch. Die Amsel sitzt oben."
+      ],
+      [
+        "Die Raupe hat drei Flecken. Der Falter hat zwei. Der Käfer hat drei. Wer hat so viele Flecken wie der Käfer?",
+        "Die Raupe",
+        "Der Falter",
+        "Zähle nur die Flecken.",
+        "Stell dir für den Käfer drei Punkte vor.",
+        "Die Raupe hat auch drei Flecken. Beim Falter wären es nur zwei."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-1-pflanze-v1",
+    "vorwissen": "Du kannst zeigen, welches Bild zuerst kommt.",
+    "darstellung": "Stell dir zwei Bilder vom selben Zweig vor. Auf dem ersten sitzt ein Blatt. Im zweiten Bild kommt ein kleines Blatt dazu. Decke das alte Blatt mit dem Finger ab. Jetzt siehst du nur das neue.",
+    "fragen": [
+      [
+        "Der Samen ist erst zu. Später platzt er auf. Was siehst du zuerst?",
+        "Einen geschlossenen Samen",
+        "Einen offenen Samen",
+        "Höre auf das Wort «erst».",
+        "Zeige auf das erste von zwei Bildern.",
+        "Am Anfang ist der Samen zu. Erst später öffnet er sich."
+      ],
+      [
+        "Gestern war die Knospe grün. Heute siehst du weisse Blütenblätter. Was ist neu zu sehen?",
+        "Weisse Blütenblätter",
+        "Nur eine grüne Knospe",
+        "Vergleiche gestern mit heute.",
+        "Lass das Bild von gestern kurz weg.",
+        "Die weissen Blütenblätter sind heute neu zu sehen. Die grüne Knospe war schon da."
+      ],
+      [
+        "Eine Pflanze hatte vier Blätter. Auf dem neuen Bild hat sie drei. Was hat sich verändert?",
+        "Ein Blatt weniger",
+        "Ein Blatt mehr",
+        "Vergleiche die Mengen.",
+        "Zeige vier Finger und dann drei.",
+        "Ein Finger fällt weg. Auch die Pflanze hat jetzt ein Blatt weniger."
+      ],
+      [
+        "Am Montag ist die Spitze des Halms unter dem Strich. Am Freitag ist sie über dem gleichen Strich. Wo steht die Spitze am Freitag?",
+        "Höher als am Montag",
+        "Tiefer als am Montag",
+        "Der Strich bleibt am selben Ort.",
+        "Halte eine Hand als Strich. Zeige erst darunter und dann darüber.",
+        "Von unten nach oben geht es aufwärts. Die Spitze steht höher."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-2-wasser-v1",
+    "vorwissen": "Du erkennst, ob etwas über oder unter einem Strich liegt.",
+    "darstellung": "Stell dir eine durchsichtige Flasche mit einem Band um den Bauch vor. Erst berührt das Wasser das Band. Später siehst du zwischen Wasser und Band Luft. Du kannst den tieferen Stand zeigen. Warum Wasser fehlt, bleibt offen.",
+    "fragen": [
+      [
+        "Im Becher ist das Wasser genau am roten Strich. Was siehst du?",
+        "Wasser bis zum Strich",
+        "Wasser über dem Strich",
+        "Schau auf den oberen Rand des Wassers.",
+        "Fahre in Gedanken am Strich entlang.",
+        "Wasser und Strich enden auf gleicher Höhe. Das Wasser steht nicht darüber."
+      ],
+      [
+        "Vor der Pause reicht das Wasser bis zum Strich, danach steht es darunter. Was weisst du sicher?",
+        "Der Wasserstand ist gesunken.",
+        "Ein Kind hat getrunken.",
+        "Was zeigen die beiden Bilder?",
+        "Vergleiche die Höhe, ohne eine Geschichte zu erfinden.",
+        "Man sieht den tieferen Stand. Wer etwas getan hat, zeigen die Bilder nicht."
+      ],
+      [
+        "Das Bild am Morgen zeigt eine kleine Pfütze. Am Mittag bedeckt sie auch die helle Platte. Was ist belegt?",
+        "Mehr Boden ist nass.",
+        "Es hat am Mittag geregnet.",
+        "Achte auf den Boden im Bild.",
+        "Suche die Stelle, die vorher trocken war.",
+        "Die Platte ist jetzt auch nass. Woher das Wasser kam, bleibt offen."
+      ],
+      [
+        "Am Dienstag sind zwei Tropfen am Fenster, am Mittwoch fünf. Welche Notiz passt zu beiden Blicken?",
+        "Drei Tropfen mehr",
+        "Drei Tropfen weniger",
+        "Vergleiche die beiden Zahlen.",
+        "Zähle von zwei bis fünf weiter.",
+        "Drei, vier, fünf sind drei Schritte nach oben. Du siehst drei Tropfen mehr."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-2-karte-v1",
+    "vorwissen": "Du kennst links und rechts auf einem Blatt.",
+    "darstellung": "Leg in Gedanken ein Buch, einen Stift und einen Stein in eine Reihe. Fahre vom Buch zum Stein. Auf dem Rückweg kommt der Stift vor dem Buch. Der Stein ist jetzt dein Start.",
+    "fragen": [
+      [
+        "Auf dem Blatt gehst du ein Feld nach rechts. Wie kommst du direkt zurück?",
+        "Ein Feld nach links",
+        "Ein Feld nach rechts",
+        "Du möchtest zum Start.",
+        "Stell dir eine Spur vom Start nach rechts vor.",
+        "Zurück geht es in die andere Richtung. Noch einmal rechts führt weiter weg."
+      ],
+      [
+        "Du gehst von der Schule am Kiosk vorbei zur Post und dann zur Bahn. Was kommt auf dem gleichen Rückweg direkt nach der Bahn?",
+        "Die Post",
+        "Der Kiosk",
+        "Fang beim Ziel an.",
+        "Suche den Ort gleich vor der Bahn auf dem Hinweg.",
+        "Von der Bahn gehst du zuerst zur Post zurück. Erst dann folgt der Kiosk."
+      ],
+      [
+        "Auf dem Blatt gehst du zwei Felder hoch und ein Feld nach links. Wie gehst du genau auf der Spur zurück?",
+        "Eins rechts, zwei hinunter",
+        "Zwei hinunter, eins rechts",
+        "Beginne mit dem letzten Stück.",
+        "Zuletzt ging es links. Mache diesen Schritt zuerst rückgängig.",
+        "Ein Feld rechts bringt dich zur Ecke. Erst dort gehst du hinunter. Andersherum wärst du neben der Spur."
+      ],
+      [
+        "Der Bus fährt vom See über Markt und Park zum Bad. Auf dem Rückweg bist du schon am Park. Was ist der nächste Halt?",
+        "Markt",
+        "Bad",
+        "Das Bad liegt jetzt hinter dir.",
+        "Lies die Halte vom Bad aus rückwärts.",
+        "Vom Bad geht es zum Park und dann zum Markt. Zum Bad würdest du wieder umkehren."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-3-schatten-v1",
+    "vorwissen": "Du kannst bei zwei Versuchen eine Veränderung benennen.",
+    "darstellung": "Stell dir zwei Bilder derselben Figur vor derselben Wand vor. Auf einem Bild steht die Lampe weiter weg. Auf beiden Bildern liegt ein Massstab am Schatten. So kannst du die Höhen vergleichen, ohne die Figur auszutauschen.",
+    "fragen": [
+      [
+        "Eine Lampe steht erst weit weg und dann näher an derselben Figur. Was ändert sich?",
+        "Der Abstand zur Lampe",
+        "Die Grösse der Figur",
+        "Achte auf das, was bewegt wird.",
+        "Stell dir vor, die Figur klebt auf dem Tisch.",
+        "Nur die Lampe wechselt ihren Platz. Die Figur bleibt gleich gross."
+      ],
+      [
+        "Du prüfst im Modell, ob die Höhe einer Lampe die Schattenlänge ändert. Was soll beim zweiten Bild gleich bleiben?",
+        "Die Figur am selben Ort",
+        "Die Höhe der Lampe",
+        "Was willst du gerade verändern?",
+        "Denke dir die Lampe auf zwei verschiedenen Stufen.",
+        "Die Lampe muss unterschiedlich hoch sein. Dieselbe Figur am selben Ort macht den Vergleich klarer."
+      ],
+      [
+        "Zwei Papierflieger starten gleich hoch. Du willst nur die Flügelform vergleichen. Welches Paar eignet sich besser?",
+        "Gleiches Papier, andere Flügel",
+        "Anderes Papier, andere Flügel",
+        "Zähle die Unterschiede.",
+        "Die Flügel unterscheiden sich schon. Prüfe nun das Papier.",
+        "Mit gleichem Papier bleibt die Form als Unterschied. Bei anderem Papier könnte auch das Material wirken."
+      ],
+      [
+        "Bei gleicher Lampe rückt eine Figur näher an die Wand. Der Schatten ist zuerst 12 cm lang, danach 8 cm. Welche Änderung wurde gemessen?",
+        "Der Schatten ist um 4 cm kürzer.",
+        "Die Figur ist um 4 cm kürzer.",
+        "Woran lag der Massstab?",
+        "Vergleiche 12 und 8 am Schatten.",
+        "12 minus 8 ergibt 4. Gemessen wurde der Schatten. Über die Grösse der Figur sagen diese Werte nichts aus."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-3-beruf-v1",
+    "vorwissen": "Du kannst sagen, was jemand bekommt und was danach daraus wird.",
+    "darstellung": "Denke an ein Paket auf dem Weg von Hand zu Hand. Die Schafhalterin gibt Wolle weiter. Die Spinnerei gibt Garn weiter. Die Strickerin macht daraus eine Mütze. An jeder Station ändert sich der Inhalt.",
+    "fragen": [
+      [
+        "Die Mosterei presst Äpfel zu Saft. Was liefert der Obsthof zum Pressen?",
+        "Äpfel",
+        "Saft",
+        "Was kommt vor dem Pressen?",
+        "Überlege, was in die Presse kommt.",
+        "Die Äpfel kommen vom Hof. Der Saft entsteht erst in der Mosterei."
+      ],
+      [
+        "Das Sägewerk schneidet Stämme zu Brettern. Die Schreinerei baut daraus Tische für ein Café. Was liefert das Sägewerk an die Schreinerei?",
+        "Bretter",
+        "Tische",
+        "Suche den Übergang zwischen den Betrieben.",
+        "Was ist schon gesägt, aber noch kein Möbel?",
+        "Das Sägewerk liefert Bretter. Tische verlassen erst die Schreinerei."
+      ],
+      [
+        "Ein Plakat hängt am Bahnhof. Die Druckerei erhielt die fertige Zeichnung vom Grafiker und lieferte das Plakat an die Bahn. Wer arbeitete direkt vor der Druckerei daran?",
+        "Der Grafiker",
+        "Die Bahn",
+        "Folge dem Plakat rückwärts.",
+        "Frage, woher die Druckerei das Bild bekam.",
+        "Der Grafiker lieferte die Zeichnung. Die Bahn erhielt erst den Druck."
+      ],
+      [
+        "Die Gärtnerei zieht Tulpen. Der Blumenladen bindet Sträusse. Ein Velokurier bringt sie ins Hotel. Wer erhält die losen Tulpen und gibt Sträusse weiter?",
+        "Der Blumenladen",
+        "Der Velokurier",
+        "Wo ändert sich die Ware?",
+        "Suche die Arbeit zwischen Anbau und Fahrt.",
+        "Im Laden werden die Blumen gebunden. Der Kurier übernimmt fertige Sträusse."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-3-zeit-v1",
+    "vorwissen": "Du kannst das frühere von zwei Jahren finden.",
+    "darstellung": "Stell dir zwei Fotos desselben Platzes wie die Deckel eines Buches vor. Das erste zeigt Kies, das letzte Pflastersteine. Die Seiten dazwischen fehlen. Darum kennst du den Tag des Umbaus noch nicht.",
+    "fragen": [
+      [
+        "Eine Aufnahme ist von 1980, die andere von 2000. Welche ist älter?",
+        "Die von 1980",
+        "Die von 2000",
+        "Denke an eine Zeitleiste.",
+        "Suche das Jahr, das früher beginnt.",
+        "1980 liegt zwanzig Jahre vor 2000. Die kleinere Jahreszahl gehört hier zum älteren Bild."
+      ],
+      [
+        "Ein Foto von 1970 zeigt einen Dorfbrunnen. Auf dem Bild derselben Stelle von 1990 steht eine Bank statt des Brunnens. Was ist belegt?",
+        "Die Bilder zeigen eine Veränderung.",
+        "Der Brunnen verschwand 1971.",
+        "Beide Fotos haben ein Datum.",
+        "Suche ein Bild aus dem Jahr 1971.",
+        "Brunnen und Bank unterscheiden sich. Ein Bild für 1971 fehlt. Das genaue Jahr bleibt offen."
+      ],
+      [
+        "Ein Brief von 1930 erzählt von einem Besuch beim Markt. Auf dem Plan von 1930 sind zwei Markttore. Was bleibt unklar?",
+        "Welches Tor die Person benutzte",
+        "Wie viele Tore der Plan zeigt",
+        "Brief und Plan verraten Verschiedenes.",
+        "Suche im Brief einen Hinweis auf ein Tor.",
+        "Der Plan zeigt zwei Tore. Der Brief nennt keinen Eingang."
+      ],
+      [
+        "Ein Fahrplan von 1962 nennt drei Fahrten am Sonntag. Einer von 1982 nennt fünf auf derselben Strecke. Was zeigen die Pläne?",
+        "Zwei Fahrten mehr im späteren Plan",
+        "Mehr Fahrgäste im späteren Jahr",
+        "Was wurde aufgeschrieben?",
+        "Vergleiche fünf Fahrten mit drei Fahrten.",
+        "Der Unterschied ist zwei Fahrten. Wie viele Menschen mitfuhren, steht dort nicht."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-4-vergleich-v2",
+    "vorwissen": "Du kannst die Sache benennen, die sich in einem Vergleich ändern soll.",
+    "darstellung": "Stell dir zwei fast gleiche Steckbriefe für einen Versuch vor. Unterstreiche alles, was gleich bleibt. Nur bei einer Zeile darf für die untersuchte Ursache etwas anderes stehen. Trage das Ergebnis danach getrennt ein.",
+    "fragen": [
+      [
+        "Wir vergleichen, ob Papierboote mit breitem Boden länger schwimmen. Welche Eigenschaft soll sich unterscheiden?",
+        "Die Breite des Bodens",
+        "Die Farbe des Wassers",
+        "Achte auf die Frage.",
+        "Suche die Eigenschaft, die zu «breit» passt.",
+        "Die Frage betrifft den Bootsboden. Die Wasserfarbe untersucht etwas anderes."
+      ],
+      [
+        "Welches Papier saugt in einer Minute mehr Wasser auf? Du hast gleich grosse Stücke. Was macht den Vergleich fair?",
+        "Beide genau eine Minute testen",
+        "Das dickere Papier länger testen",
+        "Prüfe die Dauer.",
+        "Wähle für beide Papiere dieselbe Sanduhr.",
+        "Beide bekommen gleich viel Zeit. Eine längere Dauer könnte die Menge beeinflussen."
+      ],
+      [
+        "Zwei Gruppen prüfen, wie viel gleichartige Pflanzen bei unterschiedlichem Licht wachsen. Welches Messprotokoll hilft?",
+        "Höhe zu Beginn und am Ende bei beiden",
+        "Nur Anzahl Blätter am Ende bei beiden",
+        "Welche Grösse willst du vergleichen?",
+        "Suche ein Mass für die Veränderung in Zentimetern.",
+        "Die Höhendifferenz zeigt den Zuwachs. Eine Blattzahl gibt die Höhe nicht an."
+      ],
+      [
+        "Auf welcher Bahn rollt die gleiche Kugel schneller bis zum Ziel? Beide Wege sind gleich lang. Wie misst du?",
+        "Jeweils die Zeit vom Start bis zum Ziel",
+        "Jeweils die Strecke vom Start bis zum Ziel",
+        "Was ist bei beiden schon gleich?",
+        "Überlege, was die Stoppuhr anzeigen würde.",
+        "Bei gleich langer Bahn bedeutet weniger Zeit eine schnellere Fahrt. Die Streckenlänge allein trennt die Fahrten nicht."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-4-richtung-v1",
+    "vorwissen": "Du kennst die vier Himmelsrichtungen auf einem Plan mit Nordpfeil nach oben.",
+    "darstellung": "Stell dir ein Kreuz auf dem Plan vor. Oben steht Norden, unten Süden. Rechts liegt Osten, links Westen. Lege nach jedem Wegstück den Finger auf das neue Feld und beginne dort den nächsten Schritt.",
+    "fragen": [
+      [
+        "Norden ist oben. In welcher Richtung liegt der rechte Blattrand von der Mitte aus?",
+        "Osten",
+        "Westen",
+        "Schau auf die waagrechte Linie.",
+        "Stell dir die Reihenfolge Nord, Ost, Süd, West wie auf einer Uhr vor.",
+        "Vom oberen Rand im Uhrzeigersinn kommst du rechts nach Osten. Westen liegt links."
+      ],
+      [
+        "Norden ist oben. Du gehst vom Brunnen ein Feld nach Westen und zwei nach Norden. Welche Spur passt?",
+        "Links, hoch, hoch",
+        "Rechts, hoch, hoch",
+        "Prüfe das erste Wegstück.",
+        "Zeige erst nach Osten. Westen liegt gegenüber.",
+        "Westen führt links, Norden hinauf. Rechts würdest du nach Osten gehen."
+      ],
+      [
+        "Ein Raster hat Norden oben. Vom Baum zum Tor geht es nach Süden und dann nach Osten. Wie gehst du auf derselben Spur zurück?",
+        "Westen, dann Norden",
+        "Osten, dann Norden",
+        "Kehre zuletzt Gelaufenes zuerst um.",
+        "Das letzte Stück führt nach Osten. Suche die Gegenrichtung.",
+        "Westen führt zurück zur Ecke. Norden führt zum Baum. Osten entfernt dich von der Ecke."
+      ],
+      [
+        "Auf der Karte zeigt der Nordpfeil nach rechts. Wo auf dem Blatt liegt Süden vom Zelt aus?",
+        "Links vom Zelt",
+        "Unter dem Zelt",
+        "Nutze den Pfeil auf dieser Karte.",
+        "Süden liegt Norden genau gegenüber.",
+        "Gegenüber von rechts liegt links. Unten wäre Süden nur bei Norden oben."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-4-gemeinde-v1",
+    "vorwissen": "Du kannst eine Aufgabe der Gruppe zuordnen, die dafür zuständig ist.",
+    "darstellung": "Stell dir im Gemeindehaus drei Fächer vor. In eines kommen Fahrpläne, ins zweite Saalbelegungen, ins dritte Konzertprogramme. Lies die Frage und suche das Fach mit genau der fehlenden Angabe.",
+    "fragen": [
+      [
+        "Die Bibliothek verleiht Bücher. Der Sportverein plant das Training. Wer führt die Liste der ausgeliehenen Bücher?",
+        "Die Bibliothek",
+        "Der Sportverein",
+        "Wozu gehört die Liste?",
+        "Suche die Gruppe, die Bücher ausgibt.",
+        "Die Bibliothek erfasst ihre Ausleihen. Der Verein plant die Trainings."
+      ],
+      [
+        "Die Musikschule probt im Saal. Das Gemeindebüro verwaltet alle Buchungen. Wo erfährst du, ob der Saal am Montag noch frei ist?",
+        "Beim Gemeindebüro",
+        "Beim Publikum der letzten Probe",
+        "Wer kennt auch die anderen Buchungen?",
+        "Suche die Stelle mit dem ganzen Kalender.",
+        "Das Büro führt den Belegungsplan. Wer bei einer Probe war, kennt damit noch keine weiteren Buchungen."
+      ],
+      [
+        "Ein Quartier möchte wissen, ob der Bus heute laut Plan häufiger hält als vor fünf Jahren. Welche Unterlagen helfen?",
+        "Zwei Fahrpläne der Haltestelle aus beiden Jahren",
+        "Zwei Fotos der Haltestelle aus beiden Jahren",
+        "Was musst du zählen?",
+        "Suche für beide Jahre die geplanten Halte am gleichen Wochentag.",
+        "In den Plänen kannst du Halte vergleichen. Fotos zeigen nur einzelne Augenblicke."
+      ],
+      [
+        "Ein Marktteam vergibt Standplätze. Die Gärtnerei liefert Pflanzen. Du brauchst die Nummer des freien Standes. Wo suchst du zuerst?",
+        "Im aktuellen Standplan des Marktteams",
+        "Im Lieferverzeichnis der Gärtnerei",
+        "Was ist gesucht, Ware oder Platz?",
+        "Suche die Gruppe, die Plätze zuweist.",
+        "Der Standplan zeigt die Verteilung. Eine Liste mit Pflanzen verrät keine freien Plätze."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-5-quellen-v1",
+    "vorwissen": "Du kannst an der Legende erkennen, was ein Plan überhaupt zeigt.",
+    "darstellung": "Lege in Gedanken zwei durchsichtige Karten aufeinander. Auf der einen sind alle Gebäude, auf der anderen nur Schulhäuser markiert. Fehlt eine Markierung auf der zweiten Karte, kann dort trotzdem ein Wohnhaus stehen.",
+    "fragen": [
+      [
+        "Eine Karte zeigt ausschliesslich Brunnen. Kannst du damit die Zahl der Bäume am Platz bestimmen?",
+        "Die Baumzahl bleibt offen.",
+        "Dort stehen keine Bäume.",
+        "Lies das Wort «ausschliesslich».",
+        "Suche in der Beschreibung ein Zeichen für Bäume.",
+        "Es werden nur Brunnen eingetragen. Fehlende Baumzeichen sagen hier nichts über echte Bäume."
+      ],
+      [
+        "Zwei Verzeichnisse erfassen alle Läden derselben Gasse. Im Jahr 1985 waren es zwölf, 2005 acht. Was ist belegt?",
+        "Vier Läden weniger im zweiten Verzeichnis",
+        "Genau vier Schliessungen und keine Eröffnung",
+        "Unterscheide Bestand und Ereignisse.",
+        "Überlege, ob in der Zwischenzeit ein Laden eröffnet und ein weiterer geschlossen haben könnte.",
+        "Zwölf minus acht ergibt vier. Wie viele einzelne Eröffnungen und Schliessungen es gab, bleibt offen."
+      ],
+      [
+        "Ein Sommerfoto zeigt den ganzen Platz mit Sonnenschirmen. Ein Winterfoto zeigt nur den Eingang ohne Schirme. Was brauchst du für eine Aussage über den ganzen Platz im Winter?",
+        "Ein Winterbild vom ganzen Platz",
+        "Das Aufnahmedatum des Sommerbildes",
+        "Achte auf den Ausschnitt.",
+        "Prüfe, welcher Teil im Winterbild fehlt.",
+        "Das Winterbild muss auch den übrigen Platz zeigen. Das Sommerdatum ergänzt diesen Bildteil nicht."
+      ],
+      [
+        "Ein altes Heft verzeichnet alle Spielplätze, ein neues nur Spielplätze mit Brunnen. Der Platz am Rain fehlt im neuen Heft. Was folgt?",
+        "Sein heutiger Bestand ist ungeklärt.",
+        "Er wurde sicher abgebaut.",
+        "Vergleiche die Auswahlregeln.",
+        "Denke an einen Spielplatz ohne Brunnen.",
+        "Auch ein bestehender Platz ohne Brunnen fehlt in der neuen Auswahl. Ein Abbau ist damit nicht bewiesen."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-5-versuch-v1",
+    "vorwissen": "Du kannst Zahlen derselben Messgrösse paarweise vergleichen.",
+    "darstellung": "Stell dir für jeden Tag ein Paar Messkarten vor. Die Vermutung lautet «Der rote Wert ist immer grösser». Schiebe alle passenden Paare weg. Ein einziges übriges Paar mit gleich grossem oder kleinerem roten Wert reicht als Gegenbeispiel.",
+    "fragen": [
+      [
+        "Der rote Balken ist 5 cm lang, der blaue 5 cm. Was gilt für «Rot ist länger»?",
+        "Die Balken sind gleich lang.",
+        "Rot ist länger.",
+        "Vergleiche die Enden.",
+        "Lege beide Balken am gleichen Nullpunkt an.",
+        "Beide enden bei 5 cm. Gleich lang erfüllt «länger» nicht."
+      ],
+      [
+        "Der Wind soll jeden Mittag stärker sein als morgens. Montag steigt die Anzeige von 2 auf 4, Dienstag bleibt sie bei 3. Welcher Tag widerspricht der Aussage?",
+        "Dienstag",
+        "Montag",
+        "Prüfe jeden Tag einzeln.",
+        "Suche ein Paar, bei dem die zweite Zahl nicht grösser ist.",
+        "Am Dienstag sind die Werte gleich. Am Montag nimmt der Wert zu."
+      ],
+      [
+        "Alle drei Modellzüge sollen weniger als 20 Sekunden brauchen. Die Zeiten sind 18, 20 und 17 Sekunden. Welche Zeit ist ein Gegenbeispiel?",
+        "20 Sekunden",
+        "18 Sekunden",
+        "Beachte die strenge Grenze.",
+        "Vergleiche «weniger als» mit «höchstens».",
+        "Genau 20 ist nicht weniger als 20. Die 18 Sekunden liegen darunter."
+      ],
+      [
+        "Eine Pumpe förderte in drei Versuchen 7, 8 und 7 Liter. Was stützen die Daten?",
+        "Bei diesen drei Versuchen waren es jeweils mindestens 7 Liter.",
+        "Bei jedem künftigen Versuch sind es mindestens 7 Liter.",
+        "Achte auf den Zeitraum.",
+        "Suche den kleinsten gemessenen Wert.",
+        "Alle drei Messwerte liegen bei 7 oder darüber. Künftige Versuche sind noch nicht gemessen."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-5-arbeit-v1",
+    "vorwissen": "Du kannst unterscheiden, welches Geld zu einem Betrieb kommt und welches ihn verlässt.",
+    "darstellung": "Stell dir eine Kasse mit zwei Schlitzen vor. Oben kommt der Verkaufspreis hinein. Seitlich gehen Zahlungen an andere Betriebe hinaus. Der Rest muss vielleicht noch Löhne und Miete decken.",
+    "fragen": [
+      [
+        "Ein Stand erhält 10 Franken und zahlt davon 4 für Material. Wie viel bleibt vor weiteren Kosten?",
+        "6 Franken",
+        "14 Franken",
+        "Achte auf die Richtung des Geldes.",
+        "Nimm von zehn Münzen vier weg.",
+        "10 minus 4 ergibt 6 Franken. Die 4 Franken verlassen den Stand."
+      ],
+      [
+        "Eine Töpferei verkauft eine Schale für 32 Franken. Sie zahlt 6 für Ton und 4 für den Transport. Wie viel bleibt vor weiteren Kosten?",
+        "22 Franken",
+        "26 Franken",
+        "Zähle alle genannten Ausgaben.",
+        "Fasse 6 und 4 zu einem Betrag zusammen.",
+        "Von 32 gehen 10 weg. Bei 26 wäre nur der Ton abgezogen."
+      ],
+      [
+        "Ein Laden nimmt für ein Buch 24 Franken ein und gibt dem Verlag 15. Der Verlag zahlt daraus 8 an die Druckerei. Was bleibt dem Verlag vor weiteren Kosten?",
+        "7 Franken",
+        "16 Franken",
+        "Betrachte nur die Kasse des Verlags.",
+        "Dort kommen 15 Franken an.",
+        "15 minus 8 ergibt 7 Franken. Die 24 Franken gehören zuerst zur Ladenkasse."
+      ],
+      [
+        "Ein Atelier erhält 50 Franken für eine Tasche. Nach Stoff und Versand sind 31 übrig. Der Stoff kostet 14. Was kostet der Versand?",
+        "5 Franken",
+        "19 Franken",
+        "Ermittle zuerst beide Ausgaben zusammen.",
+        "Von 50 sind 31 übrig. Im Unterschied steckt schon der Stoff.",
+        "19 Franken sind beide Ausgaben. Nach Abzug von 14 bleiben 5 für den Versand."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-6-versuchgrenze-v1",
+    "vorwissen": "Du kannst eine Gesamtmenge auf gleich grosse Teile verteilen.",
+    "darstellung": "Stell dir zwei Zählblätter mit unterschiedlich vielen gleich grossen Kästchen vor. Verteile die gezählten Punkte jedes Blatts gleichmässig auf seine Kästchen. Jetzt vergleichst du die mittlere Punktzahl je Kästchen.",
+    "fragen": [
+      [
+        "Auf drei gleich grossen Feldern zählst du insgesamt zwölf Punkte. Wie viele sind das im Durchschnitt je Feld?",
+        "4 Punkte",
+        "9 Punkte",
+        "Verteile gleichmässig.",
+        "Suche eine Zahl, die dreimal genommen zwölf ergibt.",
+        "12 geteilt durch 3 ergibt 4. 9 wäre die Restzahl nach dem Wegnehmen von drei Punkten."
+      ],
+      [
+        "Im Beet A stehen 18 Blüten auf 6 Quadratmetern, im Beet B 16 auf 4. Wo stehen im Schnitt mehr Blüten je Quadratmeter?",
+        "Im Beet B",
+        "Im Beet A",
+        "Vergleiche gleich grosse Flächen.",
+        "Teile bei jedem Beet die Blütenzahl durch seine Fläche.",
+        "A hat 3, B hat 4 Blüten je Quadratmeter. Die grössere Gesamtzahl in A täuscht."
+      ],
+      [
+        "An Tor A wurden in 10 Minuten 40 Eintritte gezählt, an Tor B in 6 Minuten 30. Wo lag der gemessene Durchschnitt pro Minute höher?",
+        "An Tor B",
+        "An Tor A",
+        "Bringe beide Angaben auf eine Minute.",
+        "Berechne 40 geteilt durch 10 und 30 geteilt durch 6.",
+        "An B waren es 5 pro Minute, an A nur 4. Die Zählungen dauerten unterschiedlich lange."
+      ],
+      [
+        "Ein Team findet 20 Muscheln in 5 Suchminuten, ein anderes 24 in 8. Was stimmt für diese Suche?",
+        "Das erste Team fand im Mittel mehr pro Minute.",
+        "Das zweite Team fand im Mittel mehr pro Minute.",
+        "Die Suchzeiten sind verschieden.",
+        "Prüfe für jedes Team, wie viele Muscheln auf eine Minute entfallen.",
+        "20 durch 5 ergibt 4, 24 durch 8 ergibt 3. Die grössere Gesamtzahl gehört zur längeren Suche."
+      ]
+    ]
+  },
+  {
+    "id": "nmg-6-mitreden-v1",
+    "vorwissen": "Du kannst die Wünsche zweier Gruppen getrennt wiedergeben.",
+    "darstellung": "Denke an zwei Sprechblasen und einen Plan in der Mitte. Ziehe von jedem ausgesprochenen Wunsch eine Linie zu der Stelle, an der ihn der Plan erfüllt. Bleibt eine Linie ohne Ziel, fehlt noch etwas.",
+    "fragen": [
+      [
+        "Die Lesegruppe wünscht Ruhe, das Spielteam einen grossen Tisch. Welcher Wunsch gehört zum Spielteam?",
+        "Ein grosser Tisch",
+        "Ein ruhiger Raum",
+        "Verbinde Wunsch und Gruppe.",
+        "Lies nur den zweiten Teil des Satzes.",
+        "Das Spielteam nennt den Tisch. Die Ruhe hat die Lesegruppe genannt."
+      ],
+      [
+        "Die Bibliothek plant einen Rückgabekasten. Das Team kennt seine Arbeitswege. Unklar ist, ob die Höhe für Kinder passt. Wer kann die Höhe aus eigener Sicht als Kind beurteilen?",
+        "Kinder, die das Modell ausprobieren",
+        "Das Team, das die Bücher sortiert",
+        "Welche Sicht fehlt noch?",
+        "Denke daran, wer die Öffnung erreichen soll.",
+        "Kinder können zeigen, ob sie die Öffnung erreichen. Das Sortieren im Gebäude beantwortet diese Frage nicht."
+      ],
+      [
+        "Eine Gruppe braucht bis 16 Uhr den ganzen Saal. Eine andere möchte dort von 16 bis 17 Uhr proben. Ein Wechsel braucht keine Zeit. Welcher Plan erfüllt beide Wünsche?",
+        "Die zweite Gruppe übernimmt den Saal um 16 Uhr",
+        "Die zweite Gruppe übernimmt den Saal um 15.30 Uhr",
+        "Zeichne zwei Zeitstreifen.",
+        "Markiere das Ende der ersten und den Beginn der zweiten Nutzung.",
+        "Beide Grenzen liegen bei 16 Uhr. Um 15.30 Uhr verlöre die erste Gruppe eine halbe Stunde."
+      ],
+      [
+        "Beim Umbau ist der Wunsch nach Schatten bekannt. Die Schachgruppe hat noch nichts zur Tischhöhe gesagt. Welcher Schritt ergänzt die fehlende Sicht?",
+        "Mit der Schachgruppe verschiedene Tischhöhen testen",
+        "Die Zahl der Schattenplätze nochmals ermitteln",
+        "Welche Frage ist noch unbeantwortet?",
+        "Ordne jeder Gruppe das fehlende Merkmal zu.",
+        "Der Test liefert die Sicht der Schachgruppe zur Höhe. Eine weitere Zählung betrifft nur den Schatten."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-1-muster-v2",
+    "vorwissen": "Du kannst ein Muster Stück für Stück nachsprechen.",
+    "darstellung": "Stell dir einen Stempel mit einem Kreis und einem Stern vor. Jeder Abdruck zeigt erst den Kreis, dann den Stern. Decke immer zwei Zeichen zusammen ab. So merkst du, wo ein Abdruck anders aussieht.",
+    "fragen": [
+      [
+        "Das Muster geht immer «rot, blau». Du hast gerade Rot gelegt. Was kommt jetzt?",
+        "Blau",
+        "Rot",
+        "Höre auf das Paar.",
+        "Sprich «rot, blau» langsam nach.",
+        "Blau folgt auf Rot. Zwei rote Teile hintereinander passen hier nicht."
+      ],
+      [
+        "Du willst immer «gross, klein» legen. Da liegt «gross, klein, klein, klein». Welcher Platz ist falsch?",
+        "Der dritte",
+        "Der vierte",
+        "Betrachte immer zwei Teile.",
+        "Das neue Paar fängt nach dem zweiten Teil an.",
+        "Auf Platz drei beginnt das Paar wieder gross. Der vierte Platz bleibt klein."
+      ],
+      [
+        "Du willst immer «klatschen, stampfen». Nach «klatschen, stampfen, klatschen» klatschst du noch einmal. Wie änderst du nur den letzten Ton?",
+        "Am Ende stampfen",
+        "Am Ende klatschen",
+        "Höre auf das zweite Paar.",
+        "Vergleiche den zweiten Ton mit dem vierten.",
+        "Beide Paare enden mit Stampfen. Zweimal Klatschen am Schluss würde das Muster ändern."
+      ],
+      [
+        "Die Lichter sollen immer «an, aus, aus» zeigen. Du siehst «an, aus, aus, aus, aus, aus». Welches Licht muss angehen?",
+        "Das vierte",
+        "Das dritte",
+        "Zähle Dreiergruppen.",
+        "Nach drei Lichtern fängt die Folge neu an.",
+        "Licht vier beginnt die neue Gruppe mit «an». Das dritte Licht gehört noch zur ersten Pause."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-1-sortieren-v1",
+    "vorwissen": "Du kennst den Unterschied zwischen Farbe und Form.",
+    "darstellung": "Stell dir einen blauen Kreis und ein blaues Dreieck vor. Mit einer blauen Farbkarte suchst du nur Blau. Mit einer runden Schablone suchst du nur Kreise. Je nach Regel gehören die Teile zusammen oder getrennt.",
+    "fragen": [
+      [
+        "Ein Stern ist gelb. Ein Herz ist gelb. Was ist gleich?",
+        "Die Farbe",
+        "Die Form",
+        "Sprich beide Namen mit Farbe.",
+        "Welches Wort hörst du zweimal?",
+        "Beide sind gelb. Stern und Herz sind zwei Formen."
+      ],
+      [
+        "In die Dose dürfen nur Dreiecke. Was passt?",
+        "Ein grünes Dreieck",
+        "Ein grünes Herz",
+        "Lies die Regel der Dose.",
+        "Denke dir die Farbe weg.",
+        "Das Dreieck hat die gesuchte Form. Grün allein reicht nicht."
+      ],
+      [
+        "Ein Korb hat einen grossen roten und einen grossen blauen Ball. Im anderen liegen kleine Bälle der beiden Farben. Was trennt die Körbe?",
+        "Die Grösse",
+        "Die Farbe",
+        "Vergleiche die beiden Körbe.",
+        "Rot und Blau kommen in jedem Korb vor.",
+        "Die grossen Bälle liegen zusammen und die kleinen auch. Die Farben sind gemischt."
+      ],
+      [
+        "Ein Wagen nimmt nur Teile mit zwei Punkten. Welches Teil fährt mit?",
+        "Ein Stern mit zwei Punkten",
+        "Ein Ring mit drei Punkten",
+        "Achte nur auf die Punkte.",
+        "Zähle bis zwei und prüfe, ob noch ein Punkt kommt.",
+        "Beim Stern endet das Zählen bei zwei. Der Ring hat einen Punkt zu viel."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-1-vertiefung-ton-v1",
+    "vorwissen": "Du kannst sagen, ob ein Geräusch zu hören ist oder ob es still ist.",
+    "darstellung": "Stell dir ein Spielzeugradio mit zwei grossen Tasten vor. Die grüne Taste lässt Musik spielen. Die rote Taste macht es still. Zeige mit einer Hand einen tanzenden Finger für Musik und eine ruhende Hand für Stille.",
+    "fragen": [
+      [
+        "Du hörst eine Trommel. Dann wird es ganz still. Was hörst du jetzt?",
+        "Keinen Trommelschlag",
+        "Einen leisen Schlag",
+        "Achte auf «ganz still».",
+        "Denke dir, dass die Trommel schweigt.",
+        "Auch ein leiser Schlag wäre noch zu hören. Jetzt ist alles still."
+      ],
+      [
+        "Der Hahn startet ein Lied. Der Mond macht Pause. Das Lied läuft. Welche Taste macht es still?",
+        "Der Mond",
+        "Der Hahn",
+        "Welche Taste gehört zur Pause?",
+        "Suche das Zeichen, das die Musik anhält.",
+        "Der Mond macht Pause. Der Hahn lässt das Lied beginnen."
+      ],
+      [
+        "Die Biene startet das Summen. Das Blatt hält es an. Es ist still. Du tippst auf die Biene und dann auf das Blatt. Was hörst du am Ende?",
+        "Stille",
+        "Summen",
+        "Welche Taste kam zuletzt?",
+        "Nach der Biene summt es. Denke nun an das Blatt.",
+        "Das Blatt hält das Summen wieder an. Nur nach dem ersten Tipp summt es."
+      ],
+      [
+        "Eine Geschichte ist gestoppt. Nur der Stern spielt sie weiter. Die Wolke stoppt sie. Was drückst du, damit die Geschichte weitergeht?",
+        "Den Stern",
+        "Die Wolke",
+        "Du willst wieder etwas hören.",
+        "Suche das Zeichen fürs Spielen.",
+        "Der Stern spielt die Geschichte. Mit der Wolke bliebe sie in der Pause."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-2-medium-v1",
+    "vorwissen": "Du kannst benennen, was auf einem Bild zu sehen ist.",
+    "darstellung": "Stell dir ein Bild einer Glace vor. Mit dem Finger kannst du auf eine rote Kugel zeigen. Wie die Glace schmeckt, kann der Finger auf dem Bild nicht zeigen. Trenne das, was du siehst, von dem, was du erwartest.",
+    "fragen": [
+      [
+        "Auf einer Karte ist ein grüner Apfel gemalt. Was kannst du sehen?",
+        "Die grüne Farbe",
+        "Den sauren Geschmack",
+        "Denke an deine Augen.",
+        "Überlege, worauf du im Bild zeigen kannst.",
+        "Du siehst Grün. Ob der Apfel sauer ist, verrät die Farbe allein nicht."
+      ],
+      [
+        "Auf dem Plakat steht «Der weichste Schal». Ein Bild zeigt drei Streifen am Schal. Was kannst du am Bild prüfen?",
+        "Die Zahl der Streifen",
+        "Wie weich der Schal ist",
+        "Was lässt sich mit den Augen prüfen?",
+        "Zeige im Bild auf jeden Streifen.",
+        "Du kannst drei Streifen zählen. Um die Weichheit zu vergleichen, müsstest du Schals anfassen."
+      ],
+      [
+        "Auf der Schachtel ist ein Spiel mit fünf Figuren gezeichnet. Welche Frage beantwortet allein die Zeichnung?",
+        "Wie viele Figuren sind abgebildet?",
+        "Wie viele Figuren liegen wirklich in der Schachtel?",
+        "Das Bild zeigt nur die Aussenseite.",
+        "Denke an eine geschlossene Schachtel.",
+        "Fünf Figuren sind gezeichnet. Den Inhalt müsstest du zusätzlich prüfen."
+      ],
+      [
+        "Ein Foto zeigt einen Hund mit einem Ball. Darunter steht «Sein liebstes Spiel». Was belegt das Foto allein?",
+        "Der Hund ist mit einem Ball zu sehen.",
+        "Der Hund mag dieses Spiel am liebsten.",
+        "Lass den Satz kurz weg.",
+        "Vergleiche ein Bild mit vielen Spielsituationen.",
+        "Der Ball ist im Foto sichtbar. Ein Lieblingsspiel müsste man mit anderen Spielen vergleichen."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-2-zeichen-v1",
+    "vorwissen": "Du kannst einem Zeichen eine vereinbarte Bedeutung zuordnen.",
+    "darstellung": "Stell dir eine Übersetzungstafel vor. Beim Dreieck steht «springen», beim Kreis «winken». Lege für jedes Wort sein Zeichen daneben. Beim Lesen beginnst du wieder am Anfang und tauschst jedes Zeichen zurück.",
+    "fragen": [
+      [
+        "Das Herz bedeutet «winken», der Stern «drehen». Welche Bewegung gehört zum Herz?",
+        "Winken",
+        "Drehen",
+        "Suche das passende Zeichen.",
+        "Lies nur die Regel für das Herz.",
+        "Das Herz gehört zum Winken. Drehen gehört zum Stern."
+      ],
+      [
+        "Die Sonne sagt «hoch», der Mond «tief». Was bedeutet «Sonne, Mond, Mond»?",
+        "Hoch, tief, tief",
+        "Hoch, hoch, tief",
+        "Lies Zeichen für Zeichen.",
+        "Der Mond kommt zweimal direkt nacheinander.",
+        "Beide Monde bedeuten tief. Nur die Sonne zu Beginn bedeutet hoch."
+      ],
+      [
+        "Ein Apfel steht für «laut», eine Birne für «leise». Welcher Plan sagt «leise, laut, leise»?",
+        "Birne, Apfel, Birne",
+        "Apfel, Birne, Apfel",
+        "Fange mit dem ersten Wort an.",
+        "Suche das Zeichen für die beiden leisen Töne.",
+        "Die Birne steht an beiden Enden. In der Mitte steht der Apfel für laut."
+      ],
+      [
+        "Ein Turm bedeutet «ein Feld links», ein Haus «ein Feld rechts». Die Spur geht zweimal rechts und dann links. Welche Reihe passt?",
+        "Haus, Haus, Turm",
+        "Haus, Turm, Haus",
+        "Beachte die Reihenfolge.",
+        "Die ersten beiden Schritte gehen in dieselbe Richtung.",
+        "Die zwei Häuser stehen für die beiden Schritte rechts. Der Turm kommt erst am Schluss."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-3-schleife-v1",
+    "vorwissen": "Du kannst eine Folge in gleich grosse Päckchen aufteilen.",
+    "darstellung": "Zeichne in Gedanken um einen Kreis und drei Punkte einen Rahmen. Kopiere den ganzen Rahmen zweimal auf ein leeres Blatt. Auf dem neuen Blatt sind zwei Kreise und sechs Punkte. Das Kopieren gilt für alles im Rahmen.",
+    "fragen": [
+      [
+        "Ein Paket enthält einen Ring und zwei Sterne. Wie viele Sterne enthält genau ein Paket?",
+        "Zwei Sterne",
+        "Drei Sterne",
+        "Achte auf die gesuchte Form.",
+        "Lass den Ring beim Zählen weg.",
+        "Im Paket sind zwei Sterne. Erst mit dem Ring zusammen sind es drei Teile."
+      ],
+      [
+        "Ein Roboter wiederholt «zwei Schritte vor, einmal winken» viermal. Wie viele Schritte macht er?",
+        "8 Schritte",
+        "6 Schritte",
+        "Zähle nur das Gehen.",
+        "Setze für jede der vier Runden zwei Punkte.",
+        "Vier Paare ergeben acht Schritte. Zwei und vier zusammen zählen die Runden nicht richtig."
+      ],
+      [
+        "Eine Maschine klebt dreimal nacheinander zwei blaue und einen gelben Kreis auf. Wie viele Kreise sind es insgesamt?",
+        "9 Kreise",
+        "6 Kreise",
+        "Beide Farben zählen.",
+        "Bilde zuerst eine Gruppe mit allen drei Kreisen.",
+        "Drei Gruppen mit je drei Kreisen ergeben neun. Sechs wären nur die blauen."
+      ],
+      [
+        "Ein Klangmuster besteht aus einem Gong und drei Klicks. Das Gerät spielt das ganze Muster mehrmals. Du hörst 12 Klicks. Wie oft läuft das Muster?",
+        "4 Mal",
+        "3 Mal",
+        "Gruppiere nur die Klicks.",
+        "Teile die zwölf Klicks in Dreiergruppen.",
+        "Vier Gruppen mit drei Klicks ergeben zwölf. Der Gong wird nicht als Klick gezählt."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-3-quelle-v2",
+    "vorwissen": "Du kannst unterscheiden, wer etwas mitteilt und wer es weitererzählt.",
+    "darstellung": "Stell dir einen Zettel vor, der von Hand zu Hand wandert. Oben steht, wer ihn geschrieben hat. Halte beim Zurückverfolgen jeweils fest, wer den Text verfasst hat und wer ihn nur trägt.",
+    "fragen": [
+      [
+        "Ein Museum schreibt einen Hinweis. Eine Lehrerin liest ihn vor. Wer hat ihn geschrieben?",
+        "Das Museum",
+        "Die Lehrerin",
+        "Suche das Wort «schreibt».",
+        "Denke an den Zettel vor dem Vorlesen.",
+        "Die Nachricht stammt vom Museum. Die Lehrerin gibt sie mit ihrer Stimme weiter."
+      ],
+      [
+        "Auf dem Bildschirm in der Schule steht «Der Ausflug beginnt später, wie der Busbetrieb mitteilt». Woher stammt diese Auskunft laut Anzeige?",
+        "Vom Busbetrieb",
+        "Vom Bildschirm in der Schule",
+        "Ein Bildschirm kann fremde Texte zeigen.",
+        "Achte auf die Wörter bei «mitteilt».",
+        "Der Busbetrieb meldet die Änderung. Der Schirm zeigt sie nur an."
+      ],
+      [
+        "Die Schulzeitung druckt ein Bild ab. Darunter steht «Foto vom Turnverein, Text von der Gartenklasse». Wer hat das Bild geliefert?",
+        "Der Turnverein",
+        "Die Gartenklasse",
+        "Bild und Text haben eigene Angaben.",
+        "Lies die Wörter gleich nach «Foto».",
+        "Das Foto kommt vom Turnverein. Der Beitrag der Gartenklasse ist der Text."
+      ],
+      [
+        "Ein Kind erzählt die Meldung der Trainerin weiter. Diese sagt, der Platzwart habe ihr die Sperrung gemeldet. Wo begann diese Nachrichtenkette?",
+        "Beim Platzwart",
+        "Bei der Trainerin",
+        "Gehe zwei Schritte zurück.",
+        "Das Kind hörte es von der Trainerin. Von wem hörte sie es?",
+        "Der Platzwart meldete die Sperrung an die Trainerin. Sie ist die mittlere Station."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-4-pixel-v2",
+    "vorwissen": "Du kannst Felder in einer Reihe von links nach rechts zählen.",
+    "darstellung": "Stell dir ein schmales Mosaik vor. Lege auf jedes dunkle Feld einen schwarzen Stein und auf jedes helle einen weissen. Beschrifte Schwarz mit D und Weiss mit H. Jetzt hat jedes Feld genau einen Buchstaben und jeder Buchstabe einen Platz.",
+    "fragen": [
+      [
+        "D steht für dunkel, H für hell. Welche Farbe hat das zweite Feld in «D H D»?",
+        "Hell",
+        "Dunkel",
+        "Zähle von links.",
+        "Lies nur den mittleren Buchstaben.",
+        "Auf Platz zwei steht H für hell. D steht an den Rändern."
+      ],
+      [
+        "Eine 1 färbt ein Feld, eine 0 lässt es weiss. Welche Zeile hat nur in der Mitte zwei farbige Felder und aussen je ein weisses?",
+        "0 1 1 0",
+        "1 0 0 1",
+        "Prüfe zuerst die Ränder.",
+        "Lege für beide weissen Randfelder eine Null bereit.",
+        "Die beiden Einsen zwischen den Nullen färben die Mitte. Aussen stehende Einsen würden die Ränder färben."
+      ],
+      [
+        "B steht für Blau, G für Gelb. Auf der oberen Reihe steht «B B G», unten «B G G». Welches untere Feld muss die Farbe wechseln, damit beide Reihen gleich aussehen?",
+        "Das mittlere Feld",
+        "Das linke Feld",
+        "Prüfe Spalte für Spalte.",
+        "Vergleiche zuerst die beiden B ganz links.",
+        "Links und rechts stimmen die Farben schon überein. In der Mitte steht unten G statt B."
+      ],
+      [
+        "Bei einer Lichtleiste bedeutet 1 an und 0 aus. Nur das letzte Licht von «1 0 1 1» geht aus. Welcher Code bleibt?",
+        "1 0 1 0",
+        "1 0 0 1",
+        "Die Reihenfolge bleibt gleich.",
+        "Schreibe die ersten drei Zeichen unverändert ab.",
+        "Nur die vierte Stelle wird zur Null. Eine Null an dritter Stelle würde das falsche Licht abschalten."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-4-verzweigung-v1",
+    "vorwissen": "Du kannst erklären, ob der Grenzwert bei einer Regel noch dazugehört.",
+    "darstellung": "Stell dir einen Zahlenstrahl mit einem Tor bei 6 vor. Bei «mindestens 6» steht die 6 schon hinter dem Tor. Bei «mehr als 6» bleibt sie noch davor. Prüfe die Zahl am Tor zuerst.",
+    "fragen": [
+      [
+        "Gesucht sind Zahlen unter 8. Welche passt?",
+        "7",
+        "8",
+        "Beachte «unter».",
+        "Suche die Zahl, die kleiner als 8 ist.",
+        "7 ist kleiner als 8. Genau 8 liegt auf der Grenze."
+      ],
+      [
+        "Eine Anzeige leuchtet ab 12 Punkten grün, sonst blau. Du erreichst genau 12 Punkte. Was siehst du?",
+        "Grün",
+        "Blau",
+        "Was bedeutet «ab»?",
+        "Vergleiche die Werte 11 und 12 mit der Grenze.",
+        "Ab 12 schliesst 12 ein. Blau gehört zu weniger Punkten."
+      ],
+      [
+        "Eine Maschine stempelt bei mehr als 20 Blättern einen Stern, sonst einen Kreis. Was stempelt sie bei 20 und dann bei 21 Blättern?",
+        "Kreis, dann Stern",
+        "Zweimal Stern",
+        "Entscheide für jeden Stapel einzeln.",
+        "Prüfe, welcher Stapel die Grenze wirklich überschreitet.",
+        "20 ist noch nicht mehr als 20. Erst 21 ergibt einen Stern."
+      ],
+      [
+        "Ein Spiel zeigt bei höchstens drei Fehlern die Sonne. Danach erscheint Regen. Bei wie vielen Fehlern regnet es zum ersten Mal?",
+        "Bei vier Fehlern",
+        "Bei drei Fehlern",
+        "Achte auf «höchstens».",
+        "Suche die erste ganze Zahl oberhalb der erlaubten Grenze.",
+        "Drei Fehler zählen noch zur Sonne. Vier ist die nächste Zahl."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-4-daten-v1",
+    "vorwissen": "Du kannst bei einem Dateinamen den Namen und die Endung unterscheiden.",
+    "darstellung": "Stell dir ein Regal vor. Das Fach ist der Ordner, das Etikett nennt die Datei. Ein kleines Zeichen am Ende verrät in diesem Projekt, ob ein Bild oder ein Ton erwartet wird. Prüfe, welche Angabe die gesuchten Dateien voneinander unterscheidet.",
+    "fragen": [
+      [
+        "Die Datei heisst «Welle.png». Was steht hinter dem Punkt?",
+        "png",
+        "Welle",
+        "Suche den Punkt.",
+        "Lies ab dem Zeichen nach dem Punkt.",
+        "Die Endung lautet png. Welle steht davor."
+      ],
+      [
+        "«Hof.jpg» liegt einmal im Ordner «Frühling» und einmal in «Winter». Welche Angabe brauchst du zusätzlich zum Dateinamen für das Winterbild?",
+        "Den Ordner Winter",
+        "Die Endung jpg",
+        "Suche den Unterschied.",
+        "Beide Dateinamen enden gleich.",
+        "Der Ordner Winter legt die Datei fest. Die Endung jpg haben beide."
+      ],
+      [
+        "Im Ordner «Bühne» liegen «Regen.wav» und «Regen.png». Hier bedeutet wav Ton und png Bild. Welche Datei passt in die Geräuschspur?",
+        "Regen.wav",
+        "Regen.png",
+        "Gesucht ist etwas zum Hören.",
+        "Prüfe die Bedeutung der beiden Endungen.",
+        "Die Endung wav kennzeichnet hier den Ton. Mit png würdest du das Bild auswählen."
+      ],
+      [
+        "Zwei Dateien im Fach «Tiere» heissen «Frosch.png» und «Kranich.png». Woran erkennst du, welche Datei du bei der Suche nach dem Froschbild zuerst öffnen solltest?",
+        "Am Wort vor dem Punkt",
+        "An den Buchstaben nach dem Punkt",
+        "Suche den Teil, der sich ändert.",
+        "Decke bei beiden die Endung ab.",
+        "Frosch und Kranich unterscheiden sich vorne. Beide Endungen lauten png. Erst beim Öffnen siehst du, was das Bild wirklich zeigt."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-5-testfall-v1",
+    "vorwissen": "Du kannst nach jedem einzelnen Befehl den aktuellen Wert festhalten.",
+    "darstellung": "Stell dir eine Filmrolle für jedes Programm vor. Ein Bild zeigt den Start, jedes weitere den Zustand nach genau einem Befehl. Vergleiche die Filmrollen Bild für Bild. Auch wenn das letzte Bild gleich aussieht, kann unterwegs etwas abweichen.",
+    "fragen": [
+      [
+        "Du startest mit 6, ziehst 2 ab und addierst dann 1. Welcher Wert steht nach dem ersten Befehl da?",
+        "4",
+        "5",
+        "Halte nach einem Schritt an.",
+        "Rechne nur 6 minus 2.",
+        "Der erste Zwischenwert ist 4. Die 5 entsteht nach dem zweiten Befehl."
+      ],
+      [
+        "Beide Programme starten bei 8 und halbieren zuerst. Dann addiert A zwei und B vier. Wann sind die Werte zum ersten Mal verschieden?",
+        "Nach dem zweiten Befehl",
+        "Nach dem ersten Befehl",
+        "Vergleiche die Zwischenwerte.",
+        "Nach dem Halbieren haben beide 4.",
+        "Erst beim Addieren entstehen 6 und 8. Der erste Schritt führt bei beiden zum selben Wert."
+      ],
+      [
+        "Ein Plotter soll ein Quadrat erst nach oben, dann nach rechts, unten und links zeichnen. Er fährt rechts, hoch, links und hinunter. Welche Beobachtung entdeckt die Abweichung?",
+        "Die Richtung der ersten Linie",
+        "Der Abstand vom Start am Ende",
+        "Vergleiche den Weg und den Zielpunkt getrennt.",
+        "Beide Wege führen am Ende zum Start zurück.",
+        "Die erste Linie führt rechts statt hoch. Der Endabstand beträgt in beiden Fällen null."
+      ],
+      [
+        "A addiert 2, B verdoppelt. Mit welchem Startwert zeigen beide nach dem Befehl verschiedene Ergebnisse?",
+        "3",
+        "2",
+        "Rechne beide Regeln für jeden Startwert.",
+        "Bei 2 ergibt sowohl 2 plus 2 als auch zweimal 2 den Wert 4.",
+        "Mit 3 erhältst du 5 und 6. Der Test mit 2 würde den Unterschied verdecken."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-5-beleg-v1",
+    "vorwissen": "Du kannst in einer Datentabelle erkennen, was die Zahlen zählen.",
+    "darstellung": "Stell dir einen Stempel für jeden Bibliotheksbesuch vor. Eine Person kann zwei Stempel bekommen. Die Summe der Stempel zählt Besuche. Für die Zahl verschiedener Personen brauchst du eine andere Angabe.",
+    "fragen": [
+      [
+        "Eine Anzeige zählt für jedes ausgeliehene Buch einen Strich. Ein Kind leiht drei Bücher aus. Wie viele Striche kommen dazu?",
+        "3 Striche",
+        "1 Strich",
+        "Was zählt ein Strich?",
+        "Lege für jedes Buch einen Punkt.",
+        "Drei Bücher erzeugen drei Striche. Ein Strich je Kind wäre eine andere Regel."
+      ],
+      [
+        "Eine Liste nennt für Donnerstag 14 Fahrten am Morgen und 9 am Nachmittag. Manche Kinder fahren zweimal. Welche Meldung ist belegt?",
+        "23 Fahrten in diesen beiden Zeiträumen",
+        "23 verschiedene Kinder auf diesen Fahrten",
+        "Prüfe die Einheit neben jeder Zahl.",
+        "14 plus 9 ergibt 23. Was wurde addiert?",
+        "Gezählt wurden Fahrten. Wer zweimal fuhr, kann mehrmals in der Summe vorkommen."
+      ],
+      [
+        "Ein Diagramm zeigt je einen Balken für gedruckte Seiten. Montag sind es 45, Dienstag 30. Wie prüfst du die Meldung «Am Montag wurden 15 Seiten mehr gedruckt»?",
+        "45 minus 30 rechnen",
+        "45 plus 30 rechnen",
+        "Gesucht ist ein Unterschied.",
+        "Denke an das Stück, um das ein Balken länger ist.",
+        "Die Differenz ergibt 15 Seiten. Mit der Summe 75 würdest du beide Tage zusammenfassen."
+      ],
+      [
+        "Im Klassenprojekt wurden 18 Bilddateien und 12 Tondateien abgegeben. Manche Kinder sandten mehrere Dateien. Was ist sicher?",
+        "Es wurden 30 Dateien abgegeben.",
+        "Es haben 30 Kinder mitgemacht.",
+        "Schau auf die gezählten Einheiten.",
+        "Fasse Bilder und Töne unter einem gemeinsamen Namen zusammen.",
+        "Beides sind Dateien. Aus 30 Dateien folgt keine feste Zahl von Kindern."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-6-ausschnitt-v1",
+    "vorwissen": "Du kannst die beobachtete Gruppe von einer grösseren Gruppe unterscheiden.",
+    "darstellung": "Stell dir ein Bilderfenster auf einem grossen Foto vor. Du siehst nur, was durch das Fenster passt. Verschiebst du es, kann ein ganz anderes Bild entstehen. Schreibe zu jeder Zahl dazu, welchen Ausschnitt sie beschreibt.",
+    "fragen": [
+      [
+        "Von 40 Kindern antworten 10 auf eine Frage. Wie viele Antworten liegen vor, wenn jedes dieser Kinder einmal antwortet?",
+        "10 Antworten",
+        "40 Antworten",
+        "Unterscheide Einladung und Antwort.",
+        "Zähle nur die Kinder, die geantwortet haben.",
+        "Von 10 Kindern gibt es eine Antwort. 40 bezeichnet die grössere Gruppe."
+      ],
+      [
+        "Nur beim Eingang zum Konzert wird nach der Lieblingsmusik gefragt. 16 von 20 Befragten nennen Jazz. Welche Aussage ist gedeckt?",
+        "Vier Fünftel der Befragten nennen Jazz.",
+        "Vier Fünftel der Stadtbevölkerung nennen Jazz.",
+        "Wo wurde gefragt?",
+        "Kürze 16 von 20 und behalte den Namen der Gruppe bei.",
+        "16 von 20 sind vier Fünftel. Am Konzerteingang wurden nur diese Menschen befragt."
+      ],
+      [
+        "Ein Film zeigt die letzten zwei Minuten einer Stunde auf dem Pausenplatz. In diesem Ausschnitt fährt kein Velo vorbei. Was kannst du sagen?",
+        "In den gezeigten zwei Minuten fährt kein Velo vorbei.",
+        "In der ganzen Stunde fuhr dort kein Velo vorbei.",
+        "Welche Zeit fehlt im Film?",
+        "Ziehe die gezeigten zwei Minuten von einer Stunde ab.",
+        "Über 58 Minuten fehlen Bilder. Die Beobachtung gilt nur für die zwei sichtbaren Minuten."
+      ],
+      [
+        "Eine Karte markiert ausschliesslich Brunnen, die eine Gruppe im Mai besucht hat. In einem Quartier stehen keine Markierungen. Welche Aussage passt?",
+        "Für dieses Quartier zeigt die Karte keinen Besuch.",
+        "In diesem Quartier gibt es keinen Brunnen.",
+        "Achte auf die Auswahl der Markierungen.",
+        "Überlege, was bei einem unbesuchten Brunnen auf der Karte stehen würde.",
+        "Auch ein vorhandener Brunnen ohne Besuch bleibt unmarkiert. Die Karte gibt nur die Besuche wieder."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-6-bedingung-v1",
+    "vorwissen": "Du kannst zwei Bedingungen für denselben Gegenstand einzeln prüfen.",
+    "darstellung": "Stell dir zwei Kontrolllampen vor. Eine leuchtet bei «eckig», die andere bei «blau». Bei UND müssen beide leuchten. Bei ODER genügt schon eine, auch beide sind erlaubt. Ein Gegenstand mit genau einer leuchtenden Lampe trennt die Regeln.",
+    "fragen": [
+      [
+        "Eine Karte ist gestreift und rund. Gesucht sind runde Karten mit Punkten. Welche Bedingung erfüllt die Karte, wenn sie keine Punkte hat?",
+        "Nur die Form",
+        "Beide Bedingungen",
+        "Prüfe Form und Muster getrennt.",
+        "Rund passt. Prüfe nun die Punkte.",
+        "Die Form stimmt, das Muster nicht. Für beide Bedingungen wären Punkte nötig."
+      ],
+      [
+        "A nimmt nur Teile, die gleichzeitig rot und eckig sind. B nimmt alle Teile, die rot oder eckig sind, auch beides. Welches Teil nimmt nur B?",
+        "Ein roter Kreis",
+        "Ein rotes Quadrat",
+        "Suche genau ein erfülltes Merkmal.",
+        "Prüfe zuerst bei beiden die Farbe und dann die Ecken.",
+        "Der Kreis ist rot, aber nicht eckig. Das Quadrat erfüllt beide Bedingungen und wird von beiden genommen."
+      ],
+      [
+        "Regel A verlangt mindestens 10 Punkte. Regel B verlangt mehr als 10 Punkte. Welches Ergebnis führt nur bei A zum Ziel?",
+        "10 Punkte",
+        "11 Punkte",
+        "Probiere die Grenze selbst.",
+        "Welches Wort erlaubt Gleichheit?",
+        "Mindestens 10 schliesst genau 10 ein. Mit 11 wären beide Regeln erfüllt."
+      ],
+      [
+        "Ein Filter A lässt ganze Zahlen von 2 bis 6 mit beiden Grenzen durch. Filter B lässt ganze Zahlen von 2 bis 5 mit beiden Grenzen durch. Welche Eingabe unterscheidet die Filter?",
+        "6",
+        "5",
+        "Suche das Ende der kürzeren Liste.",
+        "Streiche alle Zahlen, die beide Listen enthalten.",
+        "Die 6 bleibt nur bei A übrig. Die 5 gehört zu beiden Listen."
+      ]
+    ]
+  },
+  {
+    "id": "informatik-6-schleifen-v1",
+    "vorwissen": "Du kannst die Reihenfolge von Ändern und Anzeigen unterscheiden.",
+    "darstellung": "Stell dir ein Blatt unter einer Kamera vor. Bei «anzeigen» wird ein Foto gemacht. Alles, was du danach auf das Blatt schreibst, ändert das Foto nicht mehr. In die nächste Runde nimmst du das Blatt mit allen Änderungen mit.",
+    "fragen": [
+      [
+        "Der Wert ist 7. Das Programm zeigt ihn an und addiert danach 2. Was zeigt es bei dieser Anzeige?",
+        "7",
+        "9",
+        "Wann wird die Zahl verändert?",
+        "Halte beim Wort «anzeigen» an.",
+        "Zu diesem Zeitpunkt steht noch 7 da. Die 9 entsteht erst danach."
+      ],
+      [
+        "Ein Zähler beginnt bei 1. In jeder Runde kommt 3 dazu, dann wird der Wert angezeigt. Welche Zahlen siehst du in den ersten drei Runden?",
+        "4, 7, 10",
+        "1, 4, 7",
+        "Prüfe die erste Anzeige.",
+        "Rechne vor dem ersten Anzeigen bereits 1 plus 3.",
+        "Zuerst erscheint 4. Mit jeder Runde kommen 3 dazu. Die 1 war nur der Startwert."
+      ],
+      [
+        "Auf dem Blatt steht X. In jeder Runde wird ein O angehängt, dann fotografiert, dann ein X angehängt. Was zeigt das zweite Foto?",
+        "XOXO",
+        "XOXOX",
+        "Unterscheide das Foto vom Blatt am Rundenende.",
+        "Am Ende der ersten Runde steht XOX auf dem Blatt. Ergänze ein O.",
+        "Beim Foto steht XOXO da. Das letzte X der zweiten Runde folgt erst nach dem Foto."
+      ],
+      [
+        "Ein Vorrat beginnt bei 15. Jede Runde zeigt zuerst den Vorrat und nimmt dann 4 weg. Was erscheint bei der dritten Anzeige?",
+        "7",
+        "3",
+        "Zähle die Abzüge vor der Anzeige.",
+        "Vor dem dritten Anzeigen wurden erst zwei Runden beendet.",
+        "15 minus zweimal 4 ergibt 7. Die 3 bleibt nach dem dritten Abzug übrig."
+      ]
+    ]
+  },
+  {
+    "id": "bne-1-reden-v1",
+    "vorwissen": "Du kannst einen Wunsch der Figur zuordnen, die ihn sagt.",
+    "darstellung": "Stell dir zwei Tiere mit Sprechblasen vor. In der Blase des Hasen ist ein Ball. In der Blase der Eule ist ein Buch. Fahre mit dem Finger von jedem Bild zur passenden Figur. Eine leere Blase lässt noch Platz für einen Wunsch.",
+    "fragen": [
+      [
+        "Der Bär sagt «Ich will malen». Was will der Bär?",
+        "Malen",
+        "Singen",
+        "Höre auf «ich will».",
+        "Sprich den Wunsch des Bären nach.",
+        "Der Bär nennt Malen. Vom Singen sagt er nichts."
+      ],
+      [
+        "Die Ente will tanzen. Die Maus will trommeln. Wem gehört der Wunsch zu tanzen?",
+        "Der Ente",
+        "Der Maus",
+        "Höre auf jedes Tier einzeln.",
+        "Nenne das Tier beim Wort «tanzen».",
+        "Die Ente spricht vom Tanzen. Die Maus möchte trommeln."
+      ],
+      [
+        "Drei Tiere sitzen im Kreis. Katze und Frosch haben einen Wunsch gesagt. Der Hund war noch still. Wen kannst du jetzt fragen, damit alle zu Wort kommen?",
+        "Den Hund",
+        "Die Katze",
+        "Wer war noch still?",
+        "Zeige für jedes Tier, das schon sprach, einen Finger.",
+        "Der Hund hat noch keinen Wunsch gesagt. Die Katze war schon dran."
+      ],
+      [
+        "Der Igel zeigt auf ein Bild mit einem Boot. Das Reh zeigt auf ein Bild mit einem Zug. Wer hat das Boot gewählt?",
+        "Der Igel",
+        "Das Reh",
+        "Folge jedem Tier bis zum Bild.",
+        "Suche das Tier beim Boot.",
+        "Der Igel zeigt aufs Boot. Das Reh hat den Zug gewählt."
+      ]
+    ]
+  },
+  {
+    "id": "bne-1-nochmal-v1",
+    "vorwissen": "Du erkennst, ob etwas frei ist oder noch gebraucht wird.",
+    "darstellung": "Stell dir zwei Schachteln vor. In einer schläft der Stoffhund. Die andere ist leer. Für dein Spielzeugauto kannst du aus der leeren Schachtel eine Garage machen. Der Hund behält sein Bett.",
+    "fragen": [
+      [
+        "In der roten Dose liegen Perlen. Die blaue Dose ist leer. Welche Dose ist frei?",
+        "Die blaue",
+        "Die rote",
+        "Wo liegt noch etwas drin?",
+        "Suche eine Dose ohne Inhalt.",
+        "Die blaue Dose ist leer. In der roten liegen noch Perlen."
+      ],
+      [
+        "Du brauchst eine freie Seite zum Malen. Ein Blatt ist auf beiden Seiten voll. Beim zweiten ist hinten nichts. Welche Seite kannst du noch nutzen?",
+        "Die leere Rückseite",
+        "Die voll bemalte Seite",
+        "Drehe beide Blätter in Gedanken um.",
+        "Wo ist noch Platz für ein Bild?",
+        "Die Rückseite des zweiten Blatts ist frei. Auf dem anderen Blatt sind beide Seiten voll."
+      ],
+      [
+        "Ein Puppenbett braucht ein Tuch. Ein sauberes altes Tuch ist frei. Das andere trägt der Teddy als Schal. Welches kannst du nehmen, ohne den Teddy umzuziehen?",
+        "Das freie Tuch",
+        "Den Schal",
+        "Was wird schon gebraucht?",
+        "Schau, was der Teddy anhat.",
+        "Das freie Tuch kann ins Bett. Der Schal ist noch beim Teddy."
+      ],
+      [
+        "Für ein Schiff brauchst du einen freien Deckel. Ein Deckel liegt ungenutzt in der Spielkiste. Der andere schliesst die Farbdose. Welcher ist schon frei?",
+        "Der aus der Spielkiste",
+        "Der auf der Farbdose",
+        "Welche Dose soll zu bleiben?",
+        "Prüfe, welcher Deckel keine Aufgabe mehr hat.",
+        "Der Deckel aus der Kiste ist frei. Der andere hält die Farbdose zu."
+      ]
+    ]
+  },
+  {
+    "id": "bne-2-wunsch-v1",
+    "vorwissen": "Du kannst beim Zuhören auf eine Sache und den Zeitpunkt achten.",
+    "darstellung": "Stell dir vor, du hältst einem Wunsch einen Spiegel hin. Aus «Ich möchte nach der Pause lesen» wird die Frage «Möchtest du nach der Pause lesen?» Die Person kann prüfen, ob du sie richtig verstanden hast.",
+    "fragen": [
+      [
+        "Ein Kind sagt «Ich will später spielen». Wann möchte es spielen?",
+        "Später",
+        "Sofort",
+        "Höre auf die Zeit.",
+        "Sprich das Wort vor «spielen» mit.",
+        "«Später» meint erst nach einer Weile. Sofort wäre jetzt."
+      ],
+      [
+        "Ein Kind sagt «Ich möchte heute die Bilder zeigen». Welche Rückfrage prüft genau diesen Wunsch?",
+        "«Willst du heute die Bilder zeigen?»",
+        "«Willst du heute neue Bilder malen?»",
+        "Was möchte das Kind mit den Bildern tun?",
+        "Vergleiche die Wörter zeigen und malen.",
+        "Zeigen steht im Wunsch. Malen wäre eine andere Tätigkeit."
+      ],
+      [
+        "Grün möchte im Hof lesen. Blau möchte im Saal tanzen. Welche beiden Notizen stimmen?",
+        "Grün möchte im Hof lesen. Blau möchte im Saal tanzen.",
+        "Grün möchte im Saal lesen. Blau möchte im Hof tanzen.",
+        "Achte auf die Orte.",
+        "Prüfe zuerst, wo Grün lesen möchte.",
+        "Grün nennt den Hof und Blau den Saal. In der anderen Notiz sind die Orte vertauscht."
+      ],
+      [
+        "Ein Kind sagt zu dir «Ich möchte nach dir an die Reihe kommen». Welche Antwort zeigt, dass du die Reihenfolge verstanden hast?",
+        "«Erst ich, dann du?»",
+        "«Erst du, dann ich?»",
+        "Höre auf das Wort «nach».",
+        "Stell dir die zwei Personen in einer Reihe vor.",
+        "Das Kind möchte nach dir folgen. Es möchte also erst nach deinem Zug an die Reihe kommen."
+      ]
+    ]
+  },
+  {
+    "id": "bne-2-tausch-v1",
+    "vorwissen": "Du kannst zählen, wie viele Dinge zur gleichen Zeit gebraucht werden.",
+    "darstellung": "Stell dir zwei Kinder und einen Stempel vor. Für zwei Abdrücke hintereinander reicht der eine Stempel. Wollen beide im selben Moment stempeln, braucht jedes einen eigenen. Lege in Gedanken gleiche Zeiten nebeneinander.",
+    "fragen": [
+      [
+        "Zwei Kinder wollen gleichzeitig je einen Pinsel halten. Wie viele Pinsel brauchen sie mindestens?",
+        "Zwei Pinsel",
+        "Einen Pinsel",
+        "Achte auf «gleichzeitig».",
+        "Gib jedem Kind in Gedanken seinen eigenen Pinsel.",
+        "Beide brauchen jetzt einen. Ein einzelner Pinsel könnte nur weitergegeben werden."
+      ],
+      [
+        "Am Morgen braucht eine Gruppe drei Lupen. Am Nachmittag braucht die andere zwei. Alle Lupen kommen mittags zurück. Wie viele reichen insgesamt gerade aus?",
+        "Drei Lupen",
+        "Fünf Lupen",
+        "Prüfe, wann die Lupen frei sind.",
+        "Lege die drei Lupen nach dem Morgen auf den Tisch zurück.",
+        "Am Nachmittag können zwei der drei Lupen wieder benutzt werden. Fünf wären nur bei gleichzeitiger Nutzung nötig."
+      ],
+      [
+        "Drei Kissen liegen schon im Lesezelt. Fünf Kinder möchten dort gleichzeitig je ein Kissen. Wie viele Kissen fehlen noch?",
+        "Zwei Kissen",
+        "Fünf Kissen",
+        "Die vorhandenen Kissen zählen mit.",
+        "Gib zuerst drei Kindern je ein Kissen.",
+        "Zwei der fünf Kinder warten noch auf ein Kissen. Fünf ist der Bedarf vor dem Verteilen."
+      ],
+      [
+        "Ein Wagen ist am Montag und am Dienstag je einmal gefragt. Er kommt nach jeder Fahrt zurück. Wie viele Wagen reichen gerade aus?",
+        "Ein Wagen",
+        "Zwei Wagen",
+        "Vergleiche die Tage.",
+        "Ist der Wagen am Dienstag wieder da?",
+        "Der zurückgebrachte Wagen ist wieder frei. Die beiden Fahrten liegen an verschiedenen Tagen."
+      ]
+    ]
+  },
+  {
+    "id": "bne-3-verpackung-v1",
+    "vorwissen": "Du kannst eine Menge in gleich grosse Gruppen aufteilen.",
+    "darstellung": "Denke an acht Bausteine. Zeichne um je zwei einen Rahmen, danach um je vier. Aus vier kleinen Rahmen werden zwei grosse. Du kannst so Packungen zählen. Wie viel Material die Packungen brauchen, musst du extra prüfen.",
+    "fragen": [
+      [
+        "Sechs Stifte kommen paarweise in Hüllen. Wie viele Hüllen werden voll?",
+        "3 Hüllen",
+        "2 Hüllen",
+        "Ein Paar sind zwei Stifte.",
+        "Ordne sechs Stifte in Zweiergruppen.",
+        "Drei Paare brauchen drei Hüllen. Zwei Stifte passen jeweils in eine Hülle."
+      ],
+      [
+        "18 Samen werden zu dritt oder zu sechst verpackt. Wie viele volle Tüten braucht es bei sechs Samen pro Tüte?",
+        "3 Tüten",
+        "6 Tüten",
+        "Nutze die grössere Füllmenge.",
+        "Zähle in Schritten von sechs bis 18.",
+        "Drei Sechsergruppen ergeben 18. Sechs Tüten bräuchtest du bei drei Samen pro Tüte."
+      ],
+      [
+        "Für 24 Karten gibt es Umschläge für 4 oder für 8 Karten. Wie viele Umschläge weniger brauchst du mit den grösseren, wenn alle voll sind?",
+        "3 weniger",
+        "4 weniger",
+        "Vergleiche die Zahl der Umschläge.",
+        "24 Karten füllen 6 kleine oder 3 grosse Umschläge.",
+        "6 minus 3 ergibt 3. Die 4 ist der Unterschied der Füllmengen."
+      ],
+      [
+        "Ein Stand zeigt fünf volle Schachteln mit je vier Kreiden. Die gleiche Menge soll in volle Zehnerschachteln. Wie viele braucht es?",
+        "2 Schachteln",
+        "4 Schachteln",
+        "Ermittle zuerst die Gesamtzahl.",
+        "Fünf Vierergruppen sind 20 Kreiden.",
+        "In zwei Zehnerschachteln ist Platz für 20 Kreiden. Vier war die bisherige Zahl je Schachtel."
+      ]
+    ]
+  },
+  {
+    "id": "bne-3-platz-v1",
+    "vorwissen": "Du kannst ein Zeichen mit seiner Erklärung auf einem Plan verbinden.",
+    "darstellung": "Stell dir einen Festplan wie eine Schatzkarte vor. Ein kleiner Schlüssel am Rand erklärt jedes Zeichen. Ein Becher kann dort für eine Trinkstelle stehen. Zwei Becher als Zeichen müssen keine zwei echten Becher sein.",
+    "fragen": [
+      [
+        "Ein Baum steht im Plan für den Garten. Ein Buch steht für die Leseecke. Welches Zeichen zeigt den Garten?",
+        "Der Baum",
+        "Das Buch",
+        "Suche das Wort Garten.",
+        "Lies das Zeichen direkt beim gesuchten Ort.",
+        "Der Baum gehört zum Garten. Das Buch führt zur Leseecke."
+      ],
+      [
+        "Eine Note bedeutet Musik und ein Ball bedeutet Spiel. Am Platz beim Tor siehst du beide Zeichen. Was ist dort geplant?",
+        "Musik und Spiel",
+        "Nur Musik",
+        "Prüfe jedes Zeichen einzeln.",
+        "Zur Note kommt noch der Ball.",
+        "Die Note kündigt Musik an. Der Ball ergänzt das Spiel. Nur Musik lässt ein Zeichen weg."
+      ],
+      [
+        "Auf dem Plan bedeutet eine Bank «Sitzplatz vorhanden». Neben dem Bach ist eine Bank eingezeichnet. Was belegt dieses Zeichen?",
+        "Dort ist ein Sitzplatz vorhanden.",
+        "Dort kann genau eine Person sitzen.",
+        "Lies die Bedeutung genau.",
+        "Suche in der Erklärung eine Zahl für die Plätze.",
+        "Das Zeichen meldet eine Sitzmöglichkeit. Wie viele Menschen Platz haben, bleibt offen."
+      ],
+      [
+        "Ein Festplan zeigt bei Stand 6 einen Pinsel. Laut Plan heisst das «Malen». Welche Frage beantwortet der Plan?",
+        "Was kann man an Stand 6 machen?",
+        "Wie schön sind die Bilder an Stand 6?",
+        "Was lässt sich am Zeichen ablesen?",
+        "Ersetze den Pinsel durch das Wort Malen.",
+        "Das Zeichen nennt eine Tätigkeit. Über die Schönheit der Bilder gibt es keine Auskunft."
+      ]
+    ]
+  },
+  {
+    "id": "bne-4-nachfragen-zusatz",
+    "vorwissen": "Du kannst zwei Bedingungen für einen gemeinsamen Plan nennen.",
+    "darstellung": "Zeichne in Gedanken neben jeden Vorschlag zwei Kästchen. Eines steht für den ersten Wunsch, das andere für den zweiten. Nur wenn beide Häkchen Platz haben, ist der Plan für beide Seiten passend.",
+    "fragen": [
+      [
+        "Eine Gruppe braucht mindestens fünf Stühle. Welche Zahl reicht gerade aus?",
+        "5 Stühle",
+        "4 Stühle",
+        "Was bedeutet «mindestens»?",
+        "Setze ein Kind auf jeden der fünf gedachten Stühle.",
+        "Bei fünf reicht der Platz für alle fünf. Bei vier fehlt ein Stuhl."
+      ],
+      [
+        "Der Leseklub braucht acht Plätze und einen ruhigen Raum. Raum Rot ist ruhig mit acht Plätzen. Raum Blau ist laut mit zehn Plätzen. Welcher erfüllt beides?",
+        "Raum Rot",
+        "Raum Blau",
+        "Prüfe auch die Lautstärke.",
+        "Beide Räume bieten genug Plätze. Vergleiche das zweite Merkmal.",
+        "Rot bietet Ruhe und acht Plätze. Mehr Plätze in Blau ersetzen die fehlende Ruhe nicht."
+      ],
+      [
+        "Eine Bühne ist von 14 bis 15 Uhr frei. Das Theater braucht zuerst 40 Minuten, die Musik danach 20 Minuten. Der Wechsel dauert keine Zeit. Wann wird gewechselt?",
+        "Um 14.40 Uhr",
+        "Um 14.30 Uhr",
+        "Die beiden Auftritte sind unterschiedlich lang.",
+        "Trage ab 14 Uhr zuerst die Zeit für das Theater ein.",
+        "Um 14.40 Uhr sind 40 Minuten vorbei und 20 bleiben. Bei einer Halbierung fehlten dem Theater 10 Minuten."
+      ],
+      [
+        "Für den Ausflug soll der Weg höchstens 3 km lang sein und am See vorbeiführen. Der Uferweg ist 4 km lang. Der 3 km lange Rundweg berührt den See. Welcher passt?",
+        "Der Rundweg",
+        "Der Uferweg",
+        "Prüfe die Längengrenze.",
+        "Genau 3 km sind noch erlaubt.",
+        "Der Rundweg erfüllt beide Wünsche. Beim Uferweg ist die Strecke einen Kilometer zu lang."
+      ]
+    ]
+  },
+  {
+    "id": "bne-4-wege-v1",
+    "vorwissen": "Du kannst Beginn und Ende einer Beobachtung auf einer Zeitleiste markieren.",
+    "darstellung": "Denke an zwei Papierstreifen. Jeder Zentimeter steht für zehn Minuten Zählzeit. Lege beide Streifen auf dieselbe Uhrenskala. So siehst du Lücken und erkennst, ob beide Gruppen im gleichen Zeitraum gezählt haben.",
+    "fragen": [
+      [
+        "Eine Zählung läuft von 8 bis 9 Uhr. Wie lange dauert sie?",
+        "Eine Stunde",
+        "Zwei Stunden",
+        "Suche den Abstand der Uhrzeiten.",
+        "Gehe auf der Uhr von der 8 zur 9.",
+        "Zwischen 8 und 9 liegt eine Stunde. Zwei Uhrzeiten bedeuten noch keine zwei Stunden."
+      ],
+      [
+        "Am Schultor wird von 8 bis 9 Uhr gezählt. Am Platz von 8 bis 8.30 Uhr. Was muss für genau denselben Zeitraum am Platz ergänzt werden?",
+        "8.30 bis 9 Uhr",
+        "9 bis 9.30 Uhr",
+        "Beide Zählungen sollen zur gleichen Zeit enden.",
+        "Markiere die Lücke bis 9 Uhr.",
+        "Die fehlende halbe Stunde liegt vor 9 Uhr. Die spätere halbe Stunde wäre gleich lang, aber zu spät."
+      ],
+      [
+        "Jeden Montag im Mai soll die Klasse die Zahl der Trottinette notieren. Die Montage liegen am 4., 11., 18. und 25. Mai. Die Liste enthält den 4., 11. und 25. Welcher Eintrag fehlt?",
+        "18. Mai",
+        "25. Mai",
+        "Streiche die vorhandenen Daten ab.",
+        "Vergleiche die Montage nach dem 11. mit der Liste.",
+        "Der 18. fehlt zwischen dem 11. und dem 25. Der 25. steht bereits da."
+      ],
+      [
+        "Zwei Stationen zählen Velos. Ost zählt von 7 bis 8 Uhr, West von 8 bis 9 Uhr. Was stimmt für beide Zählungen?",
+        "Die Dauer ist gleich, die Uhrzeit verschieden.",
+        "Dauer und Uhrzeit sind gleich.",
+        "Vergleiche Länge und Lage der Zeitstreifen.",
+        "Berechne bei beiden die Dauer und prüfe dann den Start.",
+        "Beide dauern eine Stunde. West beginnt erst, wenn Ost aufhört."
+      ]
+    ]
+  },
+  {
+    "id": "bne-4-reparatur-v1",
+    "vorwissen": "Du kannst benennen, welcher Teil fehlt oder seine Aufgabe nicht mehr erfüllt.",
+    "darstellung": "Stell dir eine Zeichnung des ganzen Gegenstands vor. Markiere die Stelle, an der etwas fehlt. Neben die Markierung schreibst du, was das Teil können muss. Prüfe dann, ob der Ersatz genau diese Aufgabe übernimmt.",
+    "fragen": [
+      [
+        "Ein Spielauto hat alle Räder, aber keinen Sitz mehr. Was fehlt?",
+        "Ein Sitz",
+        "Ein Rad",
+        "Höre auf «alle».",
+        "Streiche die Teile, die noch vollständig da sind.",
+        "Die Räder sind vollständig. Der Sitz fehlt."
+      ],
+      [
+        "Am Brettspiel fehlen zwei von sechs Spielfiguren. Das Brett ist unbeschädigt. Was macht das Spiel wieder vollständig?",
+        "Zwei passende Figuren ergänzen",
+        "Ein zweites Brett hinzufügen",
+        "Zähle, was wirklich fehlt.",
+        "Auf dem vorhandenen Brett können noch vier Figuren stehen.",
+        "Vier vorhandene und zwei ergänzte Figuren ergeben sechs. Ein Brett ersetzt keine Figur."
+      ],
+      [
+        "Im Plan eines Rucksacks ist nur eine gerissene Tragschlaufe markiert. Der Reissverschluss läuft gut. Welcher Auftrag passt für die Werkstatt?",
+        "Die Tragschlaufe erneuern",
+        "Den Reissverschluss erneuern",
+        "Welche Aufgabe fällt aus?",
+        "Suche das Teil, an dem der Rucksack getragen wird.",
+        "Die Schlaufe dient zum Tragen. Ein neuer Verschluss würde die gerissene Stelle nicht beheben."
+      ],
+      [
+        "Ein Bilderlotto braucht zwölf verschiedene Motive. Der Fuchs ist doppelt, der Hase fehlt. Alle anderen Motive sind einmal da. Was stellt den Satz wieder her?",
+        "Einen Fuchs gegen einen Hasen tauschen",
+        "Beide Füchse gegen zwei Hasen tauschen",
+        "Von jedem Motiv soll genau eines bleiben.",
+        "Lege den ersten Fuchs zur Seite und prüfe nur den übrigen.",
+        "Ein Fuchs bleibt und der Hase kommt dazu. Beim Tausch beider Füchse würde nun der Fuchs fehlen."
+      ]
+    ]
+  },
+  {
+    "id": "bne-5-vergleich-v1",
+    "vorwissen": "Du kannst einen Gesamtwert durch die Anzahl gleich grosser Anteile teilen.",
+    "darstellung": "Stell dir für jede Gruppe einen Stapel Karten vor. Verteile den Stapel gleichmässig auf die Kinder dieser Gruppe. Vergleiche dann je einen Anteil. Der grössere Stapel kann bei mehr Kindern trotzdem kleinere Anteile ergeben.",
+    "fragen": [
+      [
+        "Vier Kinder teilen zwölf Marken gleichmässig. Wie viele erhält jedes?",
+        "3 Marken",
+        "8 Marken",
+        "Bilde vier gleich grosse Gruppen.",
+        "Verteile in jeder Runde eine Marke an jedes Kind.",
+        "Drei Runden verteilen zwölf Marken. Acht wäre nur der Rest nach einer Runde."
+      ],
+      [
+        "Gruppe A zahlt für 6 Plätze 54 Franken. Gruppe B zahlt für 8 Plätze 64 Franken. Wo kostet ein Platz weniger?",
+        "Bei Gruppe B",
+        "Bei Gruppe A",
+        "Vergleiche den Preis für genau einen Platz.",
+        "Teile 54 durch 6 und 64 durch 8.",
+        "Ein Platz kostet bei A 9 Franken und bei B 8. Die höhere Gesamtsumme bei B verteilt sich auf mehr Plätze."
+      ],
+      [
+        "Team Blau sammelt 15 kg Papier mit 5 Kindern. Team Gelb sammelt 24 kg mit 8 Kindern. Wie unterscheiden sich die Mittelwerte pro Kind?",
+        "Beide liegen bei 3 kg.",
+        "Gelb liegt pro Kind 9 kg höher.",
+        "Die Teams sind unterschiedlich gross.",
+        "Rechne für beide Teams getrennt in Kilogramm pro Kind.",
+        "15 durch 5 und 24 durch 8 ergeben je 3. Die Gesamtmengen unterscheiden sich um 9 kg."
+      ],
+      [
+        "Ein Heftpaket mit fünf Heften kostet 20 Franken. Das Paket mit sieben Heften kostet 35 Franken. Wie viel günstiger ist ein Heft im Fünferpaket?",
+        "1 Franken",
+        "15 Franken",
+        "Die Paketpreise beziehen sich auf verschiedene Mengen.",
+        "Berechne zunächst den Preis eines Hefts in jedem Paket.",
+        "Ein Heft kostet 4 statt 5 Franken. Die 15 Franken vergleichen nur die ganzen Pakete."
+      ]
+    ]
+  },
+  {
+    "id": "bne-5-zweck-v1",
+    "vorwissen": "Du kannst eine Zusage oder einen Test genau dem genannten Zweck zuordnen.",
+    "darstellung": "Stell dir eine Tabelle mit den Spalten «im Zimmer zeigen» und «im Heft drucken» vor. Ein Häkchen in der ersten Spalte lässt die zweite offen. Prüfe für eine Entscheidung ausschliesslich die Spalte, die zum Ziel passt.",
+    "fragen": [
+      [
+        "Die Theatergruppe sagt einer Probe im Saal zu. Wofür liegt eine Zusage vor?",
+        "Für die Probe im Saal",
+        "Für den Auftritt im Park",
+        "Suche den genannten Anlass.",
+        "Vergleiche Probe und Auftritt.",
+        "Die Zusage nennt die Probe im Saal. Zum Auftritt im Park wurde nichts gesagt."
+      ],
+      [
+        "Vier Gruppen erlauben, ihre Bilder im Schulhaus zu zeigen. Drei davon erlauben auch den Druck im Kalender. Wie viele Zusagen zum Druck fehlen für alle vier?",
+        "Eine Zusage",
+        "Keine Zusage",
+        "Welche Verwendung wird gerade geprüft?",
+        "Vergleiche für den Kalender die Zahlen vier und drei.",
+        "Vier minus drei ergibt eine fehlende Zusage. Die Ausstellung ist eine andere Nutzung."
+      ],
+      [
+        "Ein Wegweiser soll aus 15 Metern lesbar sein. Eine Klasse prüft Farbe und Schrift. Welcher Test beantwortet die Frage direkt?",
+        "Die Wörter aus 15 Metern lesen lassen",
+        "Aus der Nähe die Lieblingsfarbe wählen lassen",
+        "Suche die geforderte Leistung.",
+        "Achte auf das Wort «lesbar» und die Entfernung.",
+        "Beim Lesen aus der verlangten Distanz wird das Ziel geprüft. Eine Lieblingsfarbe misst etwas anderes."
+      ],
+      [
+        "Eine Lautsprecheransage soll im hinteren Teil des Saals verständlich sein. Welche Beobachtung stützt das Ziel besser?",
+        "Die Testgruppe hinten gibt die Ansage richtig wieder.",
+        "Die Testgruppe vorne mag die Stimme.",
+        "Prüfe Ort und Aufgabe der Gruppe.",
+        "Suche den Versuch, der hinten stattfindet und das Verstehen erfasst.",
+        "Die richtige Wiedergabe hinten passt zum Ziel. Beliebtheit vorne sagt wenig über die Verständlichkeit hinten aus."
+      ]
+    ]
+  },
+  {
+    "id": "bne-6-konflikt-v1",
+    "vorwissen": "Du kannst zwei unterschiedliche Anliegen und die vereinbarte Entscheidungsregel nennen.",
+    "darstellung": "Stell dir ein Zeitband aus sechs gleich langen Stücken vor. Beim Verhältnis zwei zu eins färbst du immer zwei Stücke für die eine und eines für die andere Gruppe. Ob diese Regel gewünscht ist, müssen die Gruppen selbst besprechen.",
+    "fragen": [
+      [
+        "Zwei Gruppen teilen 40 Minuten gleichmässig unter sich auf. Sie sind nacheinander dran. Wie lange bekommt jede Gruppe?",
+        "20 Minuten",
+        "40 Minuten",
+        "Beide teilen die gesamte Zeit.",
+        "Halbiere den freien Zeitraum.",
+        "Zweimal 20 Minuten ergeben 40. Bei 40 Minuten je Gruppe wären 80 nötig."
+      ],
+      [
+        "Zwölf Stimmen wünschen die Bühne für Musik, sechs für Theater. 90 Minuten werden nach Stimmenzahl aufgeteilt. Wie viel Zeit bekommt das Theater?",
+        "30 Minuten",
+        "45 Minuten",
+        "Vergleiche die beiden Stimmenzahlen.",
+        "Auf zwei Musikanteile kommt ein Theateranteil. Teile 90 durch drei.",
+        "Das Theater erhält einen von drei Anteilen, also 30 Minuten. 45 Minuten wären eine Halbierung."
+      ],
+      [
+        "Eine Gruppe möchte im Hof Ball spielen, eine andere dort lesen. Beide wollen beim Planen und beim Prüfen eines Versuchs mitreden. Welcher Ablauf erfüllt diese Bedingung?",
+        "Beide legen Regeln fest und besprechen danach die Erfahrungen.",
+        "Beide legen Regeln fest, nur die Ballgruppe wertet aus.",
+        "Prüfe die beiden Zeitpunkte der Mitsprache.",
+        "Markiere für jede Gruppe das Planen und das Auswerten.",
+        "Im gemeinsamen Ablauf wirken beide zweimal mit. Bei der Auswertung durch die Ballgruppe allein fehlt die Sicht der Lesenden."
+      ],
+      [
+        "Für Ausstellungen gibt es acht gleich grosse Tafeln. 15 Stimmen entfallen auf Fotos und 5 auf Zeichnungen. Wie viele Tafeln gehören den Zeichnungen bei einer Aufteilung nach Stimmen?",
+        "2 Tafeln",
+        "4 Tafeln",
+        "Betrachte den Anteil an allen Stimmen.",
+        "Von insgesamt 20 Stimmen sind 5 für Zeichnungen.",
+        "Fünf von zwanzig ist ein Viertel. Ein Viertel von acht sind zwei Tafeln. Vier wäre die Hälfte."
+      ]
+    ]
+  },
+  {
+    "id": "bne-6-quellen-zusatz",
+    "vorwissen": "Du kannst sagen, welche Orte und Zeiträume eine Zahl einschliesst.",
+    "darstellung": "Stell dir zwei verbundene Messbecher vor. In einem sinkt der Stand um fünf Striche, im anderen steigt er um zwei. Zusammen fehlen drei Striche, falls die Striche gleich viel bedeuten. Für eine Bilanz brauchst du beide Veränderungen und dieselbe Einheit.",
+    "fragen": [
+      [
+        "Beim Schulfest werden im Hof 3 kg Papier und im Saal 2 kg gesammelt. Wie viel ist es an beiden Orten zusammen?",
+        "5 kg",
+        "1 kg",
+        "Beide Mengen kommen hinzu.",
+        "Stell dir beide Stapel auf derselben Waage vor.",
+        "Drei plus zwei ergibt fünf Kilogramm. Ein Kilogramm ist nur der Abstand zwischen den Mengen."
+      ],
+      [
+        "Bei gleich vielen Paketen spart ein Laden 8 kg Karton. Die Lieferstelle braucht dafür 3 kg mehr. Was ändert sich an beiden Orten zusammen?",
+        "5 kg weniger",
+        "11 kg weniger",
+        "Beachte die Richtung jeder Änderung.",
+        "Ein Teil der Einsparung im Laden wird an der Lieferstelle wieder gebraucht.",
+        "8 kg weniger und 3 kg mehr ergeben 5 kg weniger. Für 11 kg weniger müssten beide Orte sparen."
+      ],
+      [
+        "Ein Bericht vergleicht zwei gleich grosse Anlässe. Beim zweiten wurden 30 Becher weniger weggeworfen. Was zeigt der Vergleich?",
+        "Bei diesem zweiten Anlass landeten 30 Becher weniger im Abfall.",
+        "Bei jedem kommenden Anlass werden 30 Becher weniger weggeworfen.",
+        "Prüfe, welche Anlässe gezählt wurden.",
+        "Suche nach Messungen zu künftigen Festen.",
+        "Der Bericht umfasst genau zwei Anlässe. Er liefert keine Zählung aus der Zukunft."
+      ],
+      [
+        "Im Mai braucht der Garten 40 Liter weniger Wasser als im April. Die Werkstatt braucht im Mai 55 Liter mehr als im April. Wie verändert sich der gemeinsame Verbrauch?",
+        "15 Liter mehr",
+        "15 Liter weniger",
+        "Welche Änderung ist grösser?",
+        "Verrechne die 40 gesparten Liter mit dem Mehrverbrauch von 55 Litern.",
+        "Von den 55 zusätzlichen Litern bleiben nach dem Ausgleich 15 übrig. Der gemeinsame Verbrauch steigt."
+      ]
+    ]
+  }
+]

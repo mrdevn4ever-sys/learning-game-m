@@ -1,0 +1,484 @@
+import SwiftUI
+import TaskEngine
+import PencilKit
+
+/// Die Lernreise schreibt jeden Schritt zuerst über dieselbe lokale Ablage
+/// wie bei den Karten. Der Ansichtsstatus kennt nur die gewählte Seite.
+@MainActor
+struct ZielwegeView: View {
+    let heft: Lernreise
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let senden: (Lernreise.Aktion) -> Void
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @State private var liste: [Zielweg]?
+    @State private var ziel: Zielweg?
+    @State private var seite: Zielkennung?
+    @State private var fach: Reisefach?
+    @State private var sucht = ""
+    @AccessibilityFocusState private var kopf: Bool
+    @AccessibilityFocusState private var ergebnis: Bool
+
+    private var journal: Zieljournal { heft.zieljournal }
+    private var profil: String { "\(heft.kanton.rawValue) · \(heft.stufe). Klasse" }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if !verfügbar {
+                    ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
+                        description: Text("Schliesse die Übungswege und lade die Lernreise neu."))
+                } else if let liste {
+                    if liste.isEmpty {
+                        Text("Die Übungen lassen sich nicht laden. Du kannst weiterhin mit den Lernseiten arbeiten.")
+                    } else if let ziel {
+                        detail(ziel)
+                    } else {
+                        TimelineView(.periodic(from: .now, by: 60)) { _ in
+                            übersicht(liste, jetzt: Int64(Date().timeIntervalSince1970))
+                        }
+                    }
+                } else { ProgressView("Deine Lernziele werden geordnet …") }
+            }
+            .navigationTitle("Meine Übungswege")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }
+                        .accessibilityIdentifier("ziel-schliessen")
+                }
+                if ziel != nil {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(seite == nil ? "Alle Ziele" : "Zum Ziel") {
+                            if seite != nil { seite = nil } else { ziel = nil }
+                        }.accessibilityIdentifier("ziel-zurueck")
+                    }
+                }
+            }
+        }
+        .interactiveDismissDisabled(beschäftigt)
+        .disabled(beschäftigt)
+        .fontDesign(.rounded)
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .task {
+            guard liste == nil else { return }
+            let ort = heft.kanton
+            let klasse = heft.stufe
+            let wege = await Task.detached(priority: .userInitiated) {
+                Zielweg.angebot(ort, klasse)
+            }.value
+            if !Task.isCancelled { liste = wege }
+        }
+    }
+
+    private func übersicht(_ alle: [Zielweg], jetzt: Int64) -> some View {
+        let wege = alle.filter { weg in
+            (fach == nil || fach == weg.fach) && (sucht.isEmpty || weg.titel.localizedCaseInsensitiveContains(sucht)
+                || weg.fach.titel.localizedCaseInsensitiveContains(sucht))
+        }
+        let heute = journal.tagesziel(wege, jetzt: jetzt, modul: heft.verlauf)
+        let fällig = wege.filter { journal.empfehlung($0.id, jetzt: jetzt).fällig }
+        return List {
+            if let heute {
+                Section {
+                    Button {
+                        ziel = heute.weg
+                    } label: {
+                        Label(heute.weg.titel, systemImage: heute.weg.fach.symbol)
+                            .font(.title3.bold()).frame(minHeight: 44)
+                    }.accessibilityIdentifier("ziel-heute")
+                    Text(heute.hinweis)
+                    Text("Eine Aufgabe reicht für den Anfang. Du kannst ein anderes Ziel wählen und jederzeit pausieren.")
+                } header: {
+                    Text("Dein Vorschlag · " + profil)
+                }
+            }
+            Section {
+                Picker("Fach", selection: $fach) {
+                    Text("Alle Fächer").tag(nil as Reisefach?)
+                    ForEach(heft.fächer, id: \.self) { fach in
+                        Text(fach.titel).tag(Optional(fach))
+                    }
+                }.accessibilityIdentifier("ziel-fach")
+                TextField("Thema suchen", text: $sucht)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier("ziel-suche")
+                if !sucht.isEmpty { Button("Suche leeren") { sucht = "" } }
+                if wege.isEmpty { Text("Dazu finde ich hier kein Ziel. Versuche ein einzelnes Wort.") }
+            } footer: {
+                Text("Wir merken uns geöffnete Aufgaben, Hilfen und bestätigte Antworten in deinem Bildprofil. Dein Text und deine Skizzen bleiben nur im offenen Blatt. Lass Namen und private Angaben weg.")
+            }
+            if !fällig.isEmpty {
+                Section("Wiederholen · nach der Geräteuhr") {
+                    ForEach(fällig) { weg in
+                        Button(weg.titel) { ziel = weg }
+                            .accessibilityIdentifier("ziel-faellig-" + weg.id)
+                    }
+                }
+            }
+            ForEach(heft.fächer, id: \.self) { fach in
+                let auswahl = wege.filter { $0.fach == fach }
+                if !auswahl.isEmpty {
+                    Section(fach.titel) {
+                        ForEach(auswahl) { weg in
+                            Button {
+                                ziel = weg
+                            } label: {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Label(weg.titel, systemImage: fach.symbol).font(.headline)
+                                    if !journal.spur(weg.id).offen.isEmpty { Text("Fortsetzen") }
+                                    else if let b = journal.spur(weg.id).letzte {
+                                        Text(b.ergebnis).font(.callout)
+                                    }
+                                }.frame(minHeight: 44)
+                            }.accessibilityIdentifier("ziel-liste-" + weg.id)
+                        }
+                    }
+                }
+            }
+        }.scrollDismissesKeyboard(.interactively)
+    }
+
+    private func detail(_ weg: Zielweg) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(weg.fach.titel + " · " + profil).font(.callout)
+                    Text(weg.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($kopf).id("anfang")
+                    if let seite {
+                        if let b = journal.beobachtung(seite) {
+                            rückmeldung(weg, b)
+                        } else if let v = journal.versuch(seite) {
+                            Zielblatt(weg: weg, versuch: v, scroll: proxy) { aktion in
+                                guard !beschäftigt, phase == .active, self.seite == v.id else { return }
+                                senden(.zielwegV1(v.id, aktion))
+                            }.id(v.id)
+                        } else if beschäftigt {
+                            ProgressView("Aufgabe öffnen …")
+                        } else {
+                            Text("Dein Schritt wurde nicht bestätigt. Gehe zum Ziel zurück.")
+                        }
+                    } else {
+                        TimelineView(.periodic(from: .now, by: 60)) { _ in
+                            auswahl(weg, jetzt: Int64(Date().timeIntervalSince1970))
+                        }
+                    }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: seite) {
+                proxy.scrollTo("anfang", anchor: .top)
+                kopf = true
+            }
+            .onChange(of: journal.belege.count) {
+                proxy.scrollTo("rückmeldung", anchor: .top)
+                ergebnis = true
+            }
+        }
+    }
+
+    private func starten(_ weg: Zielweg, _ teil: Zielweg.Teil) {
+        guard phase == .active, verfügbar, !beschäftigt else { return }
+        let id = journal.nächste(weg.id, teil)
+        if journal.versuch(id) == nil { senden(.zielwegV1(id, .beginnen)) }
+        seite = id
+    }
+
+    @ViewBuilder private func auswahl(_ weg: Zielweg, jetzt: Int64) -> some View {
+        let plan = journal.empfehlung(weg.id, jetzt: jetzt)
+        let spur = journal.spur(weg.id)
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Das hilft dir beim Einstieg", systemImage: "lightbulb").font(.headline)
+            Text(weg.vorwissen)
+            Text(plan.grund)
+            Button {
+                starten(weg, plan.teil)
+            } label: {
+                Label(plan.teil.titel, systemImage: plan.teil.symbol)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-start")
+            termin(plan)
+            Text("Oder wähle selbst").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+            ForEach(Zielweg.Teil.allCases, id: \.self) { teil in
+                let offen = spur.offen[teil] != nil
+                Button {
+                    starten(weg, teil)
+                } label: {
+                    Label((offen ? "Fortsetzen · " : "") + teil.titel, systemImage: teil.symbol)
+                }.accessibilityIdentifier("ziel-teil-" + teil.rawValue)
+                if let b = spur.zuletzt[teil] {
+                    Text(b.ergebnis + " " + b.hilfetext).font(.callout)
+                }
+            }
+            Text("Ein Klick zeigt die Wahl. Ob du etwas erklären, zeichnen oder vormachen kannst, probierst du selbst aus.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func termin(_ plan: Zieljournal.Empfehlung) -> some View {
+        if plan.zeitOffen {
+            Label("Gerätezeit unklar. Der Übungsabstand bleibt offen.", systemImage: "clock.badge.questionmark")
+        } else if let ab = plan.ab {
+            let datum = Date(timeIntervalSince1970: TimeInterval(ab))
+            Label("Wiederholen ab " + datum.formatted(date: .abbreviated, time: .shortened),
+                  systemImage: "calendar").accessibilityIdentifier("ziel-termin")
+            Text("Nach einer passenden Antwort auf eine andere Aufgabe ohne geöffnete Hilfe kann die Pause länger werden. Für die Uhrzeit zählt dein Gerät.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func rückmeldung(_ weg: Zielweg, _ b: Zielweg.Beobachtung) -> some View {
+        let fall = weg.fall(b.id.teil)
+        let plan = journal.empfehlung(weg.id, jetzt: Int64(Date().timeIntervalSince1970), fortsetzen: false)
+        Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
+            .font(.title3.bold()).accessibilityIdentifier("ziel-ergebnis")
+            .accessibilityFocused($ergebnis).id("rückmeldung")
+        Text(fall.frage).font(.headline)
+        if case .auswahl(let i) = b.eingabe, b.versuch.möglichkeiten.indices.contains(i) {
+            Text("Du hast «" + b.versuch.möglichkeiten[i] + "» gewählt.")
+        }
+        Text(fall.auflösung).accessibilityIdentifier("ziel-grund")
+        Text(b.hilfetext).font(.callout)
+        let zeigen = !b.passt || (b.id.teil == .einstieg && b.versuch.hilfe)
+        if zeigen {
+            Label("Anders erklärt", systemImage: "eye").font(.headline)
+            Text(weg.darstellung)
+        }
+        Text(plan.grund)
+        Button {
+            starten(weg, plan.teil)
+        } label: {
+            Label(plan.teil.titel, systemImage: plan.teil.symbol)
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-folge")
+        Button("Zurück zu diesem Ziel") { seite = nil }.accessibilityIdentifier("ziel-uebersicht")
+        termin(plan)
+        Zielton(text: b.ergebnis + " " + fall.auflösung + " " + (zeigen ? weg.darstellung : "")
+                 + " " + plan.grund, fach: weg.fach, freigegeben: true) {}
+    }
+}
+
+@MainActor
+private struct Zielblatt: View {
+    let weg: Zielweg
+    let versuch: Zielweg.Versuch
+    let scroll: ScrollViewProxy
+    let ausführen: (Zielweg.Schritt) -> Void
+    @State private var eingabe = ""
+    @State private var wahl: Int?
+    @State private var offen = false
+    @State private var notiz = Lernnotiz()
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: Ort?
+    @Environment(\.handschriftAktiv) private var handschrift
+    @Environment(\.scenePhase) private var phase
+    private enum Ort: Hashable { case tipp, unsicher, bild, optionen }
+
+    private var fall: Zielweg.Fall { weg.fall(versuch.id.teil) }
+    private var sichtbar: String {
+        var zeilen = [fall.frage]
+        if versuch.auswahl { zeilen += versuch.möglichkeiten }
+        if versuch.darstellung { zeilen.append(weg.darstellung) }
+        if versuch.tipps > 0 { zeilen.append(fall.tipp) }
+        if versuch.tipps > 1 { zeilen.append(fall.schritt) }
+        if versuch.tipps > 2 { zeilen.append(fall.auflösung) }
+        return zeilen.joined(separator: " … ")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("\(versuch.id.teil.titel) · Versuch \(versuch.id.nummer)").font(.headline)
+            Text(fall.frage).font(.title2.bold()).accessibilityIdentifier("ziel-frage")
+                .accessibilityLabel(Text(Reisekarte.sprechtext(fall.frage, fach: weg.fach)))
+            Zielton(text: sichtbar, fach: weg.fach, freigegeben: versuch.vorlesen) {
+                schreibt = false
+                ausführen(.vorlesen)
+            }
+            if versuch.auswahl { antworten } else { tastatur }
+            if handschrift {
+                Lernentwurf(notiz: $notiz)
+            } else {
+                Text("Erkläre deinen Weg laut oder notiere ihn auf Papier. Deine Antwort kannst du hier tippen oder auswählen.")
+            }
+            hilfen
+            Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und dein getippter Text.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+        .onChange(of: versuch.tipps) { zeigen(.tipp) }
+        .onChange(of: versuch.darstellung) { zeigen(.bild) }
+        .onChange(of: versuch.auswahl) { zeigen(.optionen) }
+        .onChange(of: offen) { if offen { zeigen(.unsicher) } }
+        .onChange(of: phase) { if phase != .active { schreibt = false } }
+    }
+
+    private func zeigen(_ ort: Ort) {
+        scroll.scrollTo(ort, anchor: .center)
+        fokus = ort
+    }
+
+    @ViewBuilder private var antworten: some View {
+        Text("Welche Antwort passt?").font(.headline)
+            .accessibilityFocused($fokus, equals: .optionen).id(Ort.optionen)
+        let liste = versuch.möglichkeiten
+        ForEach(liste.indices, id: \.self) { i in
+            Button {
+                wahl = i
+            } label: {
+                Label(liste[i], systemImage: wahl == i ? "checkmark.circle.fill" : "circle")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityLabel(Text(Reisekarte.sprechtext(liste[i], fach: weg.fach)))
+            .accessibilityAddTraits(wahl == i ? .isSelected : [])
+            .accessibilityIdentifier("ziel-wahl-\(i)")
+        }
+        Button("Meine Wahl bestätigen") {
+            if let wahl { ausführen(.abgeben(.auswahl(wahl))) }
+        }.disabled(wahl == nil).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("ziel-wahl-pruefen")
+    }
+
+    @ViewBuilder private var tastatur: some View {
+        Text(fall.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort versuchen. Ich erkenne hier nur einzelne vorgegebene Formulierungen.")
+            .font(.callout)
+        TextField("Meine Antwort", text: $eingabe, axis: .vertical)
+            .textFieldStyle(.roundedBorder)
+            .autocorrectionDisabled().textInputAutocapitalization(.never)
+            .lineLimit(1...5)
+            .focused($schreibt)
+            .onChange(of: eingabe) { offen = false }
+            .accessibilityIdentifier("ziel-eingabe")
+        Button("Meine Eingabe prüfen") {
+            schreibt = false
+            if let art = fall.vergleichen(eingabe) {
+                ausführen(.abgeben(.tastatur(art)))
+            } else { offen = true }
+        }.disabled(eingabe.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-eingabe-pruefen")
+        if offen {
+            Text(fall.ganzeZahlen
+                 ? "Ich kann hier keine eindeutige ganze Zahl lesen. Prüfe deine Eingabe oder wähle eine Antwort aus."
+                 : "Diesen Wortlaut kann ich nicht sicher beurteilen. Deine Antwort bleibt offen. Vergleiche die beiden Vorschläge oder besprich deine Idee.")
+                .accessibilityFocused($fokus, equals: .unsicher).id(Ort.unsicher)
+                .accessibilityIdentifier("ziel-unsicher")
+        }
+        Button {
+            schreibt = false
+            ausführen(.auswahl)
+        } label: {
+            Label("Zwei Antworten zur Wahl", systemImage: "list.bullet")
+        }.accessibilityIdentifier("ziel-optionen")
+    }
+
+    @ViewBuilder private var hilfen: some View {
+        if versuch.darstellung {
+            Text(weg.darstellung).padding(14)
+                .background(.background, in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityFocused($fokus, equals: .bild).id(Ort.bild).accessibilityIdentifier("ziel-bild")
+        } else {
+            Button {
+                schreibt = false
+                ausführen(.darstellung)
+            } label: {
+                Label("Anders erklären", systemImage: "eye")
+            }.accessibilityIdentifier("ziel-anders")
+        }
+        if versuch.tipps > 0 {
+            let tipps = [fall.tipp, fall.schritt, fall.auflösung]
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Hilfe \(versuch.tipps) von 3").font(.headline)
+                ForEach(0..<versuch.tipps, id: \.self) { i in Text(tipps[i]) }
+            }
+            .padding(14)
+            .background(.background, in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityElement(children: .combine)
+            .accessibilityFocused($fokus, equals: .tipp).id(Ort.tipp)
+            .accessibilityIdentifier("ziel-hilfe-\(versuch.tipps)")
+        }
+        if versuch.tipps < 3 {
+            let namen = ["Einen Tipp holen", "Ersten Schritt zeigen", "Lösung mit Begründung zeigen"]
+            Button(namen[versuch.tipps]) {
+                schreibt = false
+                ausführen(.tipp)
+            }.accessibilityIdentifier("ziel-tipp")
+        }
+    }
+}
+
+/// Der Vorlesewunsch wird vor der Wiedergabe verbucht. Ein durch einen
+/// Neustart wiederhergestellter Wunsch startet niemals automatisch Ton.
+@MainActor
+private struct Zielton: View {
+    let text: String
+    let fach: Reisefach
+    let freigegeben: Bool
+    let anfragen: () -> Void
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var fehlt = false
+    @State private var wartet = false
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if stimme != nil {
+                Button {
+                    if freigegeben { hören() }
+                    else { wartet = true; anfragen() }
+                } label: {
+                    Label("Vorlesen", systemImage: "speaker.wave.2")
+                }.accessibilityIdentifier("ziel-ton")
+                Button("Ton stoppen") { stoppen() }
+                if fach == .englisch || fach == .franzoesisch {
+                    Text("Die Vorlesestimme spricht Deutsch. Fremde Wörter können anders klingen.").font(.callout)
+                }
+            }
+            if fehlt { Text("Kein Ton verfügbar. Du kannst hier lesen oder dir vorlesen lassen.").font(.callout) }
+        }
+        .task {
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            fehlt = id == nil
+        }
+        .onChange(of: freigegeben) {
+            if freigegeben && wartet { wartet = false; hören() }
+        }
+        .onChange(of: text) { stoppen() }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onDisappear { stoppen() }
+    }
+
+    private func hören() {
+        guard phase == .active, let stimme else { return }
+        fehlt = false
+        ton.sprich(Reisekarte.sprechtext(text, fach: fach), stimmenID: stimme) { fehlt = true }
+    }
+
+    private func stoppen() { wartet = false; ton.stoppe() }
+}
+
+@MainActor
+struct ZielberichtView: View {
+    let journal: Zieljournal
+
+    var body: some View {
+        DisclosureGroup("Übungswege · \(journal.belege.count) bestätigte Antworten") {
+            Text("Bis zu 20 Antworten aus allen Klassen und Kantonen. Eine Wahl oder eine passende Eingabe zeigt keine freie Erklärung und keine praktische Ausführung. Andere Hilfen sind unbekannt.")
+            ForEach(Array(journal.belege.suffix(20).reversed())) { b in
+                VStack(alignment: .leading, spacing: 7) {
+                    if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()).font(.headline) }
+                    Text(journal.bericht(b))
+                }.padding(.vertical, 8)
+            }
+        }
+    }
+}

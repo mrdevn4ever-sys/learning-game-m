@@ -1,0 +1,439 @@
+import Foundation
+
+/// Die redaktionellen Fragen zum Üben gehören nicht zum Modultest.
+/// Alle Verweise beziehen sich auf einen Abschnitt des Jahreswegs.
+public struct Zielweg: Identifiable, Equatable, Sendable {
+    public enum Teil: String, CaseIterable, Codable, Sendable {
+        case einstieg, üben, anwenden, wiederholen
+        public var titel: String {
+            switch self {
+            case .einstieg: "Vorwissen ausprobieren"
+            case .üben: "Schritt für Schritt"
+            case .anwenden: "In einer neuen Situation"
+            case .wiederholen: "Noch einmal anders"
+            }
+        }
+        public var symbol: String {
+            switch self {
+            case .einstieg: "figure.walk"
+            case .üben: "pencil"
+            case .anwenden: "point.topleft.down.to.point.bottomright.curvepath"
+            case .wiederholen: "clock.arrow.circlepath"
+            }
+        }
+        fileprivate var stelle: Int {
+            switch self {
+            case .einstieg: 0
+            case .üben: 1
+            case .anwenden: 2
+            case .wiederholen: 3
+            }
+        }
+    }
+
+    public struct Fall: Sendable, Equatable {
+        public let frage, tipp, schritt, grund: String
+        fileprivate let lösung, abweichung: String
+
+        fileprivate init(_ f: [String]) {
+            frage = f[0]
+            lösung = f[1]
+            abweichung = f[2]
+            tipp = f[3]
+            schritt = f[4]
+            grund = f[5]
+        }
+
+        public var auflösung: String { "Hier passt «" + lösung + "». " + grund }
+
+        // Nur ganze Zahlen ohne vorgeschriebene Schreibweise. Kommas,
+        // Brüche und Einheiten werden nie durch Entfernen von Zeichen geraten.
+        private func ganz(_ text: String) -> Int? {
+            var s = text
+            let negativ = s.hasPrefix("−") || s.hasPrefix("-")
+            if negativ || s.hasPrefix("+") { s.removeFirst() }
+            let gruppen = s.split(omittingEmptySubsequences: false) { "'’ \u{202f}\u{00a0}\u{2009}".contains($0) }
+            guard let erste = gruppen.first, !erste.isEmpty,
+                  gruppen.count == 1 || (erste.count <= 3 && gruppen.dropFirst().allSatisfy({ $0.count == 3 })),
+                  gruppen.allSatisfy({ $0.utf8.allSatisfy { (48...57).contains($0) } }),
+                  let n = Int(gruppen.joined()) else { return nil }
+            return negativ ? -n : n
+        }
+
+        public var ganzeZahlen: Bool {
+            guard let a = ganz(lösung), let b = ganz(abweichung) else { return false }
+            return a != b
+        }
+
+        public enum Vergleich: String, Codable, Sendable {
+            case ziel, alternative, andererWert
+        }
+
+        /// Bei unbekanntem Wortlaut ist eine eigene Formulierung möglich.
+        /// Eine solche Eingabe wird weder gespeichert noch als Fehler gezählt.
+        public func vergleichen(_ roh: String) -> Vergleich? {
+            guard roh.utf8.count <= 960 else { return nil }
+            let text = roh.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            if text == lösung { return .ziel }
+            if text == abweichung { return .alternative }
+            guard ganzeZahlen, let n = ganz(text) else { return nil }
+            if n == ganz(lösung) { return .ziel }
+            if n == ganz(abweichung) { return .alternative }
+            return .andererWert
+        }
+    }
+
+    private struct Zeile: Decodable, Sendable {
+        let id, vorwissen, darstellung: String
+        let fragen: [[String]]
+    }
+
+    public let id: String
+    public let titel: String
+    public let fach: Reisefach
+    public let klasse: Int
+    public let vorwissen, darstellung: String
+    private let fragen: [Fall]
+
+    public func fall(_ teil: Teil) -> Fall { fragen[teil.stelle] }
+
+    public static func finden(_ id: String) -> Self? { katalog[id] }
+
+    public static func angebot(_ kanton: Reisekanton, _ klasse: Int) -> [Self] {
+        kanton.fächer(stufe: klasse).flatMap { fach in
+            (Lernpfad(fach: fach, stufe: klasse, kanton: kanton)?.abschnitte ?? []).compactMap { finden($0.id) }
+        }
+    }
+
+    private static let katalog: [String: Self] = {
+        guard let zeilen = try? JSONDecoder().decode([Zeile].self, from: Data(inhalt.utf8)),
+              zeilen.count == 147 else { return [:] }
+        var liste = [String: Self]()
+        for z in zeilen {
+            guard liste[z.id] == nil, let modul = Modulfrage.paar(z.id).first,
+                  z.fragen.count == Teil.allCases.count,
+                  z.fragen.allSatisfy({ $0.count == 6 && !$0.contains("") && $0[1] != $0[2] })
+            else { return [:] }
+            liste[z.id] = Self(id: z.id, titel: modul.titel, fach: modul.karte.fach, klasse: modul.karte.stufe,
+                vorwissen: z.vorwissen, darstellung: z.darstellung, fragen: z.fragen.map(Fall.init))
+        }
+        return liste
+    }()
+
+    public enum Eingabe: Codable, Equatable, Sendable {
+        case auswahl(Int)
+        case tastatur(Fall.Vergleich)
+    }
+
+    public enum Schritt: Codable, Equatable, Sendable {
+        case beginnen, auswahl, darstellung, tipp, vorlesen, abgeben(Eingabe)
+    }
+
+    /// Ein angefangener Versuch bleibt auf diesem Blatt geparkt. Beim
+    /// Wiederöffnen gelten dieselbe Reihenfolge und alle schon geöffneten Hilfen.
+    public struct Versuch: Sendable, Equatable, Identifiable {
+        public struct Kennung: Codable, Hashable, Sendable {
+            public let ziel: String
+            public let teil: Teil
+            public let nummer: Int
+        }
+        public let id: Kennung
+        public let kanton: Reisekanton
+        public let start: Int64
+        fileprivate let abschnitt: Int
+        public fileprivate(set) var auswahl = false
+        public fileprivate(set) var darstellung = false
+        public fileprivate(set) var tipps = 0
+        public fileprivate(set) var vorlesen = false
+
+        public var hilfe: Bool { tipps > 0 || darstellung || vorlesen }
+        fileprivate var rechts: Bool {
+            var mix = UInt64(id.teil.stelle + 1)
+            for zeichen in id.ziel.utf8 { mix = mix &* 131 &+ UInt64(zeichen) }
+            return ((mix >> 3) ^ mix ^ UInt64(id.nummer)) & 1 == 1
+        }
+
+        public var möglichkeiten: [String] {
+            guard auswahl, let frage = Zielweg.finden(id.ziel)?.fall(id.teil) else { return [] }
+            return rechts ? [frage.abweichung, frage.lösung] : [frage.lösung, frage.abweichung]
+        }
+
+        fileprivate func vergleich(_ eingabe: Eingabe, _ fall: Fall) -> Fall.Vergleich? {
+            switch eingabe {
+            case .auswahl(let index):
+                guard auswahl, index == 0 || index == 1 else { return nil }
+                return (index == 1) == rechts ? .ziel : .alternative
+            case .tastatur(let art):
+                guard !auswahl, art != .andererWert || fall.ganzeZahlen else { return nil }
+                return art
+            }
+        }
+    }
+
+    public struct Beobachtung: Sendable, Equatable, Identifiable {
+        public var id: Versuch.Kennung { versuch.id }
+        public let versuch: Versuch
+        public let kanton: Reisekanton
+        public let eingabe: Eingabe
+        public let vergleich: Fall.Vergleich
+        public let zeit: Int64
+        fileprivate let abschnitt: Int
+        public let pause: Int64?
+        public let tage: Int
+        public let früherBearbeitet: Bool
+        public var passt: Bool { vergleich == .ziel }
+
+        public var ergebnis: String {
+            switch (eingabe, vergleich) {
+            case (.auswahl, .ziel): "Die gewählte Antwort passt."
+            case (.auswahl, _): "Die gewählte Antwort passt hier noch nicht."
+            case (.tastatur, .ziel): "Die Eingabe passt zur hinterlegten Lösung."
+            case (.tastatur, .andererWert): "Die eingegebene Zahl hat einen anderen Wert."
+            case (.tastatur, .alternative): "Diese Eingabe passt hier noch nicht."
+            }
+        }
+
+        public var hilfetext: String {
+            var teile = [String]()
+            if versuch.darstellung { teile.append("Andere Erklärung geöffnet") }
+            if versuch.tipps > 0 { teile.append("Hilfe \(versuch.tipps) von 3 geöffnet") }
+            if versuch.vorlesen { teile.append("Vorlesen angefordert") }
+            if teile.isEmpty { teile.append("Keine Hilfe auf diesem Blatt geöffnet") }
+            if früherBearbeitet { teile.append("Aufgabe schon einmal beantwortet") }
+            return teile.joined(separator: " · ")
+        }
+    }
+}
+
+public typealias Zielkennung = Zielweg.Versuch.Kennung
+
+/// Getrennte Zustände je Abschnitt, je Teil genau ein offener Versuch.
+/// Freie Texte, Zeichnungen und nicht zuordenbare Antworten gelangen nie
+/// in das Ereignisjournal. Geschrieben wird nur ein enger Vergleichsbefund.
+public struct Zieljournal: Equatable, Sendable {
+    public struct Empfehlung: Equatable, Sendable {
+        public let teil: Zielweg.Teil
+        public let grund: String
+        public let fällig: Bool
+        public let zeitOffen: Bool
+        public let ab: Int64?
+    }
+
+    public struct Spur: Equatable, Sendable {
+        public fileprivate(set) var offen = [Zielweg.Teil: Zielweg.Versuch]()
+        public fileprivate(set) var zuletzt = [Zielweg.Teil: Zielweg.Beobachtung]()
+        public fileprivate(set) var letzte: Zielweg.Beobachtung?
+        fileprivate var anker: Zielweg.Beobachtung?
+
+        fileprivate func nächste(_ id: String, teil: Zielweg.Teil) -> Zielkennung {
+            offen[teil]?.id ?? Zielkennung(ziel: id, teil: teil, nummer: (zuletzt[teil]?.id.nummer ?? 0) + 1)
+        }
+    }
+
+    private var spuren = [String: Spur]()
+    public private(set) var belege = [Zielweg.Beobachtung]()
+    private var abschnitt = 0
+    private var zeit: Int64?
+    private static let tag: Int64 = 86_400
+
+    public func spur(_ id: String) -> Spur { spuren[id] ?? Spur() }
+    public func nächste(_ id: String, _ teil: Zielweg.Teil) -> Zielkennung { spur(id).nächste(id, teil: teil) }
+
+    public func versuch(_ id: Zielkennung) -> Zielweg.Versuch? {
+        guard let v = spuren[id.ziel]?.offen[id.teil], v.id == id else { return nil }
+        return v
+    }
+
+    public func beobachtung(_ id: Zielkennung) -> Zielweg.Beobachtung? {
+        guard let b = spuren[id.ziel]?.zuletzt[id.teil], b.id == id else { return nil }
+        return b
+    }
+
+    /// Eine zurückgestellte Uhr trennt alle Zeitreihen, auch wenn der
+    /// Wechsel etwa beim Öffnen einer anderen Klasse protokolliert wurde.
+    mutating func gerätezeit(_ neu: Int64) {
+        if neu == 0 || neu < (zeit ?? 0) { abschnitt += 1 }
+        zeit = neu
+    }
+
+    mutating func anwenden(_ id: Zielkennung, _ schritt: Zielweg.Schritt, kanton: Reisekanton,
+                           klasse: Int, jetzt: Int64) -> Bool {
+        guard let weg = Zielweg.finden(id.ziel), weg.klasse == klasse,
+              kanton.fächer(stufe: klasse).contains(weg.fach) else { return false }
+        var spur = spur(id.ziel)
+        // Geprüft wird vor dem Übernehmen der Uhr. Ein abgelehnter Schritt
+        // darf auch die zeitliche Einordnung nicht ändern.
+        let epoche = abschnitt + (jetzt == 0 || jetzt < (zeit ?? 0) ? 1 : 0)
+        if schritt == .beginnen {
+            guard spur.offen[id.teil] == nil, spur.nächste(id.ziel, teil: id.teil) == id else { return false }
+            spur.offen[id.teil] = Zielweg.Versuch(id: id, kanton: kanton, start: jetzt, abschnitt: epoche)
+            spuren[id.ziel] = spur
+            return true
+        }
+        guard var v = spur.offen[id.teil], v.id == id else { return false }
+        switch schritt {
+        case .beginnen: return false
+        case .auswahl:
+            guard !v.auswahl else { return false }
+            v.auswahl = true
+        case .darstellung:
+            guard !v.darstellung else { return false }
+            v.darstellung = true
+        case .tipp:
+            guard v.tipps < 3 else { return false }
+            v.tipps += 1
+        case .vorlesen:
+            guard !v.vorlesen else { return false }
+            v.vorlesen = true
+        case .abgeben(let antwort):
+            guard let befund = v.vergleich(antwort, weg.fall(id.teil)) else { return false }
+            var abstand: Int64?
+            var tage = 1
+            if id.teil != .einstieg, let vorher = spur.anker, jetzt > 0,
+               epoche == v.abschnitt, epoche == vorher.abschnitt, vorher.zeit > 0,
+               v.start >= vorher.zeit {
+                let pause = v.start - vorher.zeit
+                abstand = pause
+                // Erst eine andere Aufgabe nach der vorgesehenen Pause darf
+                // den Übungsabstand erhöhen. Eine am Vortag geöffnete Aufgabe
+                // wird durch späteres Absenden nicht zu einer neuen Begegnung.
+                if befund == .ziel && !v.hilfe && vorher.passt && !vorher.versuch.hilfe {
+                    tage = vorher.tage
+                    if id.teil != vorher.id.teil, id.teil != .üben,
+                       pause >= Int64(tage) * Self.tag {
+                        tage = [1: 3, 3: 7, 7: 14, 14: 28][tage] ?? 28
+                    }
+                }
+            }
+            let eintrag = Zielweg.Beobachtung(versuch: v, kanton: kanton, eingabe: antwort,
+                vergleich: befund, zeit: jetzt, abschnitt: epoche, pause: abstand, tage: tage,
+                früherBearbeitet: spur.zuletzt[id.teil] != nil)
+            spur.zuletzt[id.teil] = eintrag
+            spur.letzte = eintrag
+            if id.teil != .einstieg { spur.anker = eintrag }
+            spur.offen[id.teil] = nil
+            spuren[id.ziel] = spur
+            belege.append(eintrag)
+            return true
+        }
+        spur.offen[id.teil] = v
+        spuren[id.ziel] = spur
+        return true
+    }
+
+    public func empfehlung(_ id: String, jetzt: Int64, uhrUnsicher: Bool = false,
+                           fortsetzen: Bool = true) -> Empfehlung {
+        let spur = spur(id)
+        let anker = spur.anker
+        let zuverlässig = !uhrUnsicher && (1...253_402_300_799).contains(jetzt)
+            && (zeit ?? 0) <= jetzt && anker?.abschnitt == abschnitt && (anker?.zeit ?? 0) > 0
+        let termin = zuverlässig ? anker.map { $0.zeit + Int64($0.tage) * Self.tag } : nil
+        let fällig = termin.map { $0 <= jetzt } ?? false
+        func vorschlag(_ teil: Zielweg.Teil, _ text: String) -> Empfehlung {
+            Empfehlung(teil: teil, grund: text, fällig: fällig,
+                       zeitOffen: anker != nil && !zuverlässig, ab: termin)
+        }
+        if fortsetzen, let teil = Zielweg.Teil.allCases.first(where: { spur.offen[$0] != nil }) {
+            return vorschlag(teil, "Hier hast du schon angefangen. Deine geöffneten Hilfen bleiben erhalten.")
+        }
+        guard let letzte = spur.letzte else {
+            return vorschlag(.einstieg, "Mit einer kleinen Frage kannst du prüfen, was du schon kennst. Du darfst sie überspringen.")
+        }
+        if letzte.id.teil == .einstieg {
+            if !letzte.passt || letzte.versuch.hilfe {
+                return vorschlag(.üben, "Schau dir zuerst die andere Erklärung an. Probiere dann einen Schritt. Du kannst jederzeit einen Tipp holen.")
+            }
+            return vorschlag(.üben, "Die erste Antwort passt. Probiere das jetzt an einem anderen Beispiel.")
+        }
+        if !letzte.passt {
+            if letzte.vergleich == .andererWert {
+                return vorschlag(.einstieg, "Deine Zahl hat einen anderen Wert. Prüfe die Eingabe und versuche die kurze Frage zum Einstieg.")
+            }
+            return vorschlag(.einstieg, "Die Antwort passte noch nicht. Mit der kleinen Frage kannst du prüfen, ob der erste Schritt klar ist.")
+        }
+        if letzte.versuch.hilfe {
+            let teil: Zielweg.Teil = letzte.id.teil == .anwenden ? .wiederholen : .anwenden
+            return vorschlag(teil, "Auf dem letzten Blatt war eine Hilfe oder das Vorlesen geöffnet. Versuche einen anderen Fall. Die Tipps bleiben zunächst zu.")
+        }
+        if letzte.id.teil == .üben {
+            return vorschlag(.anwenden, "Der Schritt passt. Finde heraus, ob du ihn in einer anderen Situation wiedererkennst.")
+        }
+        let nächster: Zielweg.Teil = letzte.id.teil == .anwenden ? .wiederholen : .anwenden
+        if !zuverlässig {
+            return vorschlag(nächster, "Die Zeit ist unklar. Du kannst üben. Wir wissen nicht, wie lang die Pause war.")
+        }
+        return vorschlag(nächster, fällig
+            ? "Nach der Geräteuhr ist wieder Zeit zum Üben. Probiere die andere Aufgabe."
+            : "Eine Pause passt jetzt gut. Du kannst auch gleich eine andere Aufgabe wählen.")
+    }
+}
+
+public extension Zieljournal {
+    struct Vorschlag: Identifiable, Sendable, Equatable {
+        public var id: String { weg.id }
+        public let weg: Zielweg
+        public let wahl: Empfehlung
+        public let hinweis: String
+    }
+
+    /// Bei unterschiedlichen Fächern konkurrieren weder die geschätzte
+    /// Schwierigkeit noch Punkte. Zuerst offene Versuche, dann fällige
+    /// Begegnungen und konkrete Fragen, zu denen ein Tipp geöffnet wurde.
+    func tagesziel(_ angebot: [Zielweg], jetzt: Int64,
+                   modul: [Lernreise.Antwort] = [], uhrUnsicher: Bool = false) -> Vorschlag? {
+        let vorschläge = angebot.map { weg in
+            let wahl = empfehlung(weg.id, jetzt: jetzt, uhrUnsicher: uhrUnsicher)
+            return Vorschlag(weg: weg, wahl: wahl, hinweis: wahl.grund)
+        }
+        if let offen = vorschläge.first(where: { !spur($0.id).offen.isEmpty }) { return offen }
+        if let fällig = vorschläge.filter({ $0.wahl.fällig }).min(by: { ($0.wahl.ab ?? 0) < ($1.wahl.ab ?? 0) }) {
+            return fällig
+        }
+        if let versucht = vorschläge.first(where: {
+            guard let b = spur($0.id).letzte else { return false }
+            return !b.passt || b.versuch.hilfe
+        }) { return versucht }
+        var gesehen = Set<String>()
+        for abgabe in modul.reversed() {
+            guard let frage = Modulfrage.finden(abgabe.karte.id), gesehen.insert(frage.abschnitt).inserted,
+                  (!abgabe.passt || abgabe.mitTipp),
+                  let einstieg = vorschläge.first(where: { $0.id == frage.abschnitt }),
+                  spur(einstieg.id).letzte == nil else { continue }
+            let text = abgabe.passt ? "Bei der Modulfrage hast du einen Tipp geöffnet." :
+                "Deine letzte Wahl in diesem Abschnitt des Modultests passte noch nicht."
+            return Vorschlag(weg: einstieg.weg, wahl: einstieg.wahl,
+                hinweis: text + " Hier kannst du an einem anderen Beispiel üben.")
+        }
+        return vorschläge.first(where: {
+            guard let b = spur($0.id).letzte else { return false }
+            return b.id.teil == .einstieg || b.id.teil == .üben
+        }) ?? vorschläge.first(where: { spur($0.id).letzte == nil }) ?? vorschläge.first
+    }
+
+    /// Getrennte Berichtszeilen. Derselbe Abschnitt kann nach einem Wechsel
+    /// im anderen Kanton weiter geübt werden. Beide Ortsangaben bleiben lesbar.
+    func bericht(_ b: Zielweg.Beobachtung) -> String {
+        guard let ziel = Zielweg.finden(b.id.ziel) else { return "Das frühere Ziel ist nicht mehr im Katalog." }
+        let fall = ziel.fall(b.id.teil)
+        var teile = [
+            "\(b.kanton.rawValue) · \(ziel.klasse). Klasse · \(ziel.fach.titel) · \(ziel.titel)",
+            "\(ziel.id) · \(b.id.teil.titel) · Versuch \(b.id.nummer)",
+            fall.frage
+        ]
+        if b.versuch.kanton != b.kanton {
+            teile.append("Begonnen in " + b.versuch.kanton.rawValue + ".")
+        }
+        if case .auswahl(let i) = b.eingabe, b.versuch.möglichkeiten.indices.contains(i) {
+            teile.append("Auswahl · " + b.versuch.möglichkeiten[i])
+        } else {
+            teile.append("Tastatureingabe · Nur das Vergleichsergebnis wurde gespeichert.")
+        }
+        teile += [b.ergebnis, b.hilfetext, fall.auflösung]
+        if let pause = b.pause {
+            teile.append("Gerätezeit seit der vorherigen Übungsantwort bis zum Öffnen · \(pause) Sekunden.")
+        } else {
+            teile.append("Kein zeitlicher Vergleich.")
+        }
+        return teile.joined(separator: "\n")
+    }
+}

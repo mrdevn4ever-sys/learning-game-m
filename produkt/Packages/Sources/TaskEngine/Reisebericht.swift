@@ -10,7 +10,7 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if verlauf.isEmpty {
+        if verlauf.isEmpty && zieljournal.belege.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -29,6 +29,14 @@ public extension Lernreise {
             zeilen.append(k.grund)
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert { zeilen.append("Vorlesen angefordert.") }
+        }
+        if !zieljournal.belege.isEmpty {
+            zeilen += ["", "Meine Übungswege · Version 1",
+                "Eine passende Eingabe oder Wahl belegt keine freie Erklärung, praktische Ausführung oder dauerhafte Beherrschung. Andere Hilfen sind unbekannt."]
+            for b in zieljournal.belege {
+                let zeit = b.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(b.zeit)))
+                zeilen += ["", zeit, zieljournal.bericht(b)]
+            }
         }
         if !legeeinträge.isEmpty {
             zeilen.append("")
