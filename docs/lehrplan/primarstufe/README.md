@@ -50,6 +50,8 @@ BNE wird als eigenes Querschnittsthema geprüft. In der bisherigen Auswahl von 4
 
 ## Prüfung im Projektverzeichnis
 
+Der [Blattindex](quellenblaetter.json) enthält die verwendeten PDF-Seiten je Ausgabe. Der automatische Lauf prüft interne Konsistenz und erkennt unbekannte Fundstellen. Die inhaltliche Richtigkeit muss zusätzlich im veröffentlichten Dokument geprüft werden.
+
 Die Option `--code` zeigt auf einer Zeile je Kanton den betreffenden Aufbau samt Seiten, Grundansprüchen, Orientierung und allen verknüpften Kennungen. Ohne Filter prüft das Werkzeug sämtliche Verweise und vergleicht die Ausgabedateien. Mit `--schreiben` werden sie neu erzeugt.
 
 ```sh

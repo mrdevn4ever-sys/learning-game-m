@@ -120,7 +120,7 @@ extension Entscheidungsgeschichte {
     "wege": [
       {
         "text": "Erst raschelt es, dann wird geklatscht.",
-        "folge": "Jede Insel hat einen eigenen Moment im Lied. Die Kinder müssen auf ihren Einsatz warten.",
+        "folge": "Jede Klasse hat einen eigenen Moment im Lied. Die Kinder müssen auf ihren Einsatz warten.",
         "weiter": "Frag beide Klassen, ob die Länge ihrer Teile passt.",
         "passt": true
       },

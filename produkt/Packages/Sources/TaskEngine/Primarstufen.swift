@@ -61,6 +61,54 @@ public struct Primarstufen: Decodable, Sendable {
 
     public func kennungen(_ code: String) -> [String] { funde[code] ?? [] }
 
+    public struct Verweisgruppe: Identifiable, Sendable {
+        public let id, titel: String
+        public let kennungen: [String]
+    }
+
+    /// Bereich, ganze Kompetenz und Vorgriff erscheinen einmal, ausserhalb
+    /// der einzelnen Aufbauten. Der Filter betrifft die Klassenempfehlung.
+    public func allgemein(fach: Reisefach, zyklus: Int?, suche: String = "") -> [Verweisgruppe] {
+        let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        let codes = Set(zeilen.filter { passt($0.fach, zu: fach) }.map(\.code))
+        var gruppen: [Verweisgruppe] = []
+        for (key, ids) in funde {
+            let titel: String
+            if key == "vorgriff" && fach == .mathematik {
+                titel = "Vorgriff · MA.3.A.3.h · Massstab im dritten Zyklus"
+            } else if codes.contains(key) {
+                titel = "Kompetenz · " + key
+            } else if codes.contains(where: { $0.hasPrefix(key + ".") }) {
+                titel = "Bereich · " + key
+            } else if fach == .bne && key == "thematisch" {
+                titel = "Ohne eindeutigen Bezug zu einem der sieben Themen"
+            } else {
+                continue
+            }
+            let ziele = ids.filter { id in
+                if fach == .bne && bne.contains(where: { $0.ids.contains(id) }) { return false }
+                guard let feld = id.split(separator: "-").dropFirst().first, let klasse = Int(feld),
+                      zyklus == nil || zyklus == (klasse <= 2 ? 1 : 2) else { return false }
+                if text.isEmpty || codePasst(key, text) { return true }
+                if text.contains(".") && text.first?.isLetter == true {
+                    return key == "vorgriff" && codePasst("MA.3.A.3.h", text)
+                }
+                return titel.localizedStandardContains(text) || id.localizedStandardContains(text)
+            }
+            if !ziele.isEmpty { gruppen.append(.init(id: key, titel: titel, kennungen: ziele)) }
+        }
+        return gruppen.sorted { $0.id.localizedStandardCompare($1.id) == .orderedAscending }
+    }
+
+    private func codePasst(_ code: String, _ suche: String) -> Bool {
+        let teil = suche.uppercased()
+        if teil.contains(".") && teil.first?.isLetter == true {
+            let c = code.uppercased()
+            return c == teil || c.hasPrefix(teil.hasSuffix(".") ? teil : teil + ".")
+        }
+        return code.localizedCaseInsensitiveContains(suche)
+    }
+
     public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "") -> [Aufbau] {
         let suchtext = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         return zeilen.filter { z in
@@ -68,11 +116,11 @@ public struct Primarstufen: Decodable, Sendable {
             let auswahl = stufen(z, zyklus: zyklus)
             guard !auswahl.isEmpty else { return false }
             let themaPasst = suchtext.isEmpty || z.thema.localizedStandardContains(suchtext)
-                || z.code.localizedCaseInsensitiveContains(suchtext)
+                || codePasst(z.code, suchtext)
             return auswahl.contains { b in
                 let key = z.verweis(b)
                 return (!nurLücken || ohneZuordnung(key))
-                    && (themaPasst || key.localizedCaseInsensitiveContains(suchtext))
+                    && (themaPasst || codePasst(key, suchtext))
             }
         }
     }

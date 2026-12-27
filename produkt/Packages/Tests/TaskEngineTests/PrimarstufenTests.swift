@@ -88,3 +88,36 @@ struct PrimarstufenTests {
         }
     }
 }
+
+extension PrimarstufenTests {
+    @Test func alleAllgemeinenVerweiseEinmalJeCodeUndNachZyklus() throws {
+        for ort in Reisekanton.allCases {
+            let p = try #require(Primarstufen.für(ort))
+            let gruppen = Reisefach.allCases.flatMap { p.allgemein(fach: $0, zyklus: nil) }
+            #expect(gruppen.count == Set(gruppen.map(\.id)).count)
+            #expect(gruppen.filter { $0.id == "MU.6.A.1" }.count == 1)
+            #expect(gruppen.first { $0.id == "thematisch" }?.kennungen == ["bne-1-teilen-v1", "bne-4-wege-v1"])
+            #expect(gruppen.first { $0.id == "vorgriff" }?.kennungen == ["atelier-6-0"])
+            let basis = p.zeilen.flatMap { z in z.stufen.flatMap { p.kennungen(z.verweis($0)) } }
+            let alle = Set(basis + gruppen.flatMap(\.kennungen) + p.bne.flatMap(\.ids))
+            #expect(alle.count == 402)
+            for id in alle { #expect(Lehrplanbezug.für(id, kanton: ort) != nil) }
+            for z in [1, 2] {
+                let mix = Reisefach.allCases.flatMap { p.allgemein(fach: $0, zyklus: z) }
+                let stufen = mix.flatMap(\.kennungen).compactMap { Int($0.split(separator: "-")[1]) }
+                #expect(!stufen.isEmpty)
+                #expect(stufen.allSatisfy { ($0 <= 2) == (z == 1) })
+            }
+        }
+    }
+
+    @Test func exakterBereichEinsEnthaeltNichtZehnUndElf() throws {
+        let p = try #require(Primarstufen.für(.luzern))
+        let gruppe = p.aufbauten(fach: .nmg, zyklus: nil, nurLücken: false, suche: "NMG.1")
+        #expect(!gruppe.isEmpty)
+        #expect(gruppe.allSatisfy { $0.code.hasPrefix("NMG.1.") })
+        #expect(p.allgemein(fach: .nmg, zyklus: nil, suche: "NMG.1").map(\.id) == ["NMG.1"])
+        #expect(p.allgemein(fach: .mathematik, zyklus: 1, suche: "MA.3.A.3.h").isEmpty)
+        #expect(p.allgemein(fach: .mathematik, zyklus: 2, suche: "MA.3.A.3.h").count == 1)
+    }
+}

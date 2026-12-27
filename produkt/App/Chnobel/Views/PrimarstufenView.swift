@@ -54,6 +54,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ plan: Primarstufen) -> some View {
         let filter: Int? = zyklus == 0 ? nil : zyklus
         let gruppe = plan.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche)
+        let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
             Text("Kindergarten bis 2. Klasse").tag(1)
@@ -64,13 +65,18 @@ struct PrimarstufenView: View {
             .textFieldStyle(.roundedBorder).privacySensitive()
             .accessibilityIdentifier("stufen-suche")
         Toggle("Nur Aufbauten mit offenen Stufen", isOn: $lücken)
-        if gruppe.isEmpty {
+        if gruppe.isEmpty && (lücken || ergänzungen.isEmpty) {
             Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
         }
-        Text("Stufen können zu beiden Zyklen gehören. Der Grundanspruch gilt zum Ende des jeweiligen Zyklus. Der Orientierungspunkt betrifft das Ende der 4. Klasse.")
+        Text("Bei gemeinsamen Stufen zeigen wir die Aufgaben beider Zyklen. Der Grundanspruch gilt zum Ende des jeweiligen Zyklus. Der Orientierungspunkt betrifft das Ende der 4. Klasse.")
             .font(.subheadline)
         ForEach(gruppe) { z in
             Aufbauzeile(kanton: kanton, plan: plan, aufbau: z, zyklus: filter)
+        }
+        if !lücken && !ergänzungen.isEmpty {
+            Text("Weitere Verweise ausserhalb der einzelnen Stufen").font(.headline)
+            Text("Hier gilt die Klassenempfehlung der Redaktion. Diese Verweise betreffen die Kompetenz oder den Bereich. Eine Zuordnung zu allen Strängen oder Stufen lässt sich daraus nicht ableiten.").font(.subheadline)
+            allgemeineVerweise(ergänzungen)
         }
         if fach == .informatik && suche.isEmpty && !lücken {
             Text("Digitale Anwendungen in den Fächern").font(.headline)
@@ -87,8 +93,21 @@ struct PrimarstufenView: View {
         }
     }
 
+    @ViewBuilder private func allgemeineVerweise(_ gruppen: [Primarstufen.Verweisgruppe]) -> some View {
+        ForEach(gruppen) { gruppe in
+            DisclosureGroup {
+                ForEach(gruppe.kennungen, id: \.self) { id in
+                    Teilbezug(id: id, kanton: kanton)
+                }
+            } label: {
+                Text(gruppe.titel).frame(minHeight: 44)
+            }
+        }
+    }
+
     @ViewBuilder private func querschnitt(_ plan: Primarstufen) -> some View {
-        Text("Sieben Themen über die Fächer hinweg. Die Zuordnung betrifft die 42 Lernseiten und Anwendungen im Register sowie zwölf zusätzliche Geschichten. Sie zählt keine Kompetenzstufen.")
+        Text("Sieben Themen über die Fächer hinweg. Zu 40 der 42 Lernseiten und Anwendungen gibt es thematische Bezüge. Zwei bleiben ohne eindeutige Zuordnung. Zwölf zusätzliche Geschichten ergänzen die Themen. Hier werden keine Kompetenzstufen gezählt.")
+        allgemeineVerweise(plan.allgemein(fach: .bne, zyklus: nil))
         ForEach(plan.bne) { thema in
             DisclosureGroup {
                 Text(thema.grenze)
@@ -135,6 +154,9 @@ private struct Aufbauzeile: View {
                         Text("Grundanspruch 1 · " + aufbau.marke(aufbau.grund1))
                     }
                     if zyklus != 1 {
+                        if aufbau.code.hasPrefix("MI.2.") {
+                            Text("Im zweiten Zyklus ist Informatik ab der 5. Klasse vorgesehen. Frühere Aufgaben dazu sind ein Vorgriff.")
+                        }
                         Text("Orientierung · " + aufbau.marke(aufbau.orientierung))
                         Text("Grundanspruch 2 · " + aufbau.marke(aufbau.grund2))
                     }
@@ -150,11 +172,6 @@ private struct Aufbauzeile: View {
                             Vorschlagzeile(vorschlag: v)
                         }
                         ForEach(ids, id: \.self) { id in Teilbezug(id: id, kanton: kanton) }
-                    }
-                    let allgemein = plan.kennungen(aufbau.code)
-                    if !allgemein.isEmpty {
-                        Text("Allgemeiner Bezug zur Kompetenz ohne Stufenangabe").font(.headline)
-                        ForEach(allgemein, id: \.self) { id in Teilbezug(id: id, kanton: kanton) }
                     }
                     Text("Ausgabe \(aufbau.ausgabe) · Abruf 27.12.2026").font(.footnote)
                     Text("PDF-Blatt " + aufbau.seiten.map { String($0) }.joined(separator: ", "))

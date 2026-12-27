@@ -88,3 +88,25 @@ class PrimarstufenTest(unittest.TestCase):
         self.assertIn("| Gesamt | 239 | 298 | 1281 | 77 | 95 | 1109 | 4 |", text)
         self.assertEqual(len(profile["LU"]["beispiele"]), 113)
         self.assertEqual(len(profile["BE"]["beispiele"]), 115)
+
+    def test_fremdes_fach_und_unpassender_zyklus(self):
+        for code, grund in (("FS1E.1.A.1.a", "Fachbezug"), ("MA.1.A.3.g", "Zyklus")):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, grund):
+                self.daten["ma-1-doppelt"]["LU"]["code"] = code
+                verweise(self.daten, "LU", self.index, self.codes)
+
+    def test_fremdes_blatt_und_falscher_querverweis(self):
+        z = self.index["MA.1.A.1.a"]
+        for felder in (dict(seiten=[10000]), dict(url="https://lu.lehrplan.ch/kein.pdf")):
+            with self.subTest(felder=felder), self.assertRaisesRegex(ValueError, "Blatt"):
+                quelle(dict(z, **felder))
+        bne = [z for z in laden("bne_matrix") if z["kanton"] == "LU"]
+        _, klassen = verweise(self.daten, "LU", self.index, self.codes)
+        for falsch in ("FS1F.5.B.2.b", "FS1F.9.Z.9.x", [1, 7], [3, 2]):
+            mi = [z for z in laden("MI_anwendungen") if z["kanton"] == "LU"]
+            if isinstance(falsch, list):
+                mi[0]["zyklen"] = falsch
+            else:
+                mi[0]["verweise"][0] = falsch
+            with self.subTest(falsch=falsch), self.assertRaisesRegex(ValueError, "Anwendung"):
+                bne_und_medien("LU", klassen, self.index, bne, mi)

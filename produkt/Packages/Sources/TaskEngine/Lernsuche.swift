@@ -189,13 +189,16 @@ public struct Lernsuche: Sendable {
         // Nur ausdrücklich passende Formulierungen oder der genaue Titel.
         // Die Prüfungen für Sicherheit, persönliche Angaben und Sprache haben Vorrang.
         let thema: Entscheidungsgeschichte.Thema? = switch satz {
-        case "rollenbilder", "geschlechterrollen", "was sind rollenbilder", "wer darf was",
+        case "rollenbild", "rollenbilder", "geschlechterrollen", "was sind rollenbilder",
+             "was ist ein rollenbild", "wer darf was",
              "durfen madchen und buben das gleiche", "rollen tauschen": .rollen
         case "weltweite zusammenarbeit", "zusammenarbeit uber grenzen", "lander arbeiten zusammen",
              "wie konnen lander zusammenarbeiten", "wie teilen sich lander etwas": .welt
         default: nil
         }
-        if let spiel = Entscheidungsgeschichte.für(klasse).first(where: { $0.thema == thema })
+        if let spiel = Entscheidungsgeschichte.für(klasse).first(where: {
+            $0.thema == thema || Self.teile($0.thema.titel) == teile
+        })
             ?? Entscheidungsgeschichte.alle.first(where: { Self.teile($0.titel) == teile }) {
             return .geschichte(spiel)
         }

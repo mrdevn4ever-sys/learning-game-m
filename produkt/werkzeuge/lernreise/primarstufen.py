@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from pathlib import Path
 from collections import Counter, defaultdict
+from functools import lru_cache
 import json
 import re
 import string
@@ -25,6 +26,11 @@ SOLL = {
 }
 
 
+@lru_cache(maxsize=1)
+def blätter():
+    return lesen("primarstufe/quellenblaetter")
+
+
 def quelle(z):
     k = z["kanton"]
     fordere(k in PROFILE and z["url"].startswith("https://" + k.lower() + ".lehrplan.ch/")
@@ -33,7 +39,10 @@ def quelle(z):
             and z["thema"].strip() and "ß" not in z["thema"], "Ausgabe, Thema oder Kanton")
     if "ids" not in z:
         s = z["seiten"]
-        fordere(s and len(set(s)) == len(s) and all(type(i) is int and i > 0 for i in s), "Blattangaben")
+        fordere(s and len(set(s)) == len(s) and all(type(i) is int and i > 0 for i in s)
+                and set(s) <= set(blätter().get(z["url"], [])), "Blattangaben")
+    else:
+        fordere(z["url"].endswith("/index.php?code=e%7C200%7C4"), "BNE-Quelle")
 
 
 def laden(name):
@@ -84,6 +93,11 @@ def verweise(daten, ort, index, codes):
     # Offene, gröbere und thematische Anbindungen führen nie zu einem Stufentreffer.
     funde = defaultdict(list)
     klassen = {}
+    fächer = {"ma": {"MA"}, "mathematik": {"MA"}, "atelier": {"MA"}, "nmg": {"NMG"},
+              "deutsch": {"D"}, "englisch": {"FS1E" if ort == "LU" else "FS2E"},
+              "franzoesisch": {"FS2F" if ort == "LU" else "FS1F"}, "technik": {"TTG"},
+              "sport": {"BS"}, "gestalten": {"BG"}, "musik": {"MU"}, "informatik": {"MI"},
+              "bne": {"MI", "NMG"}}
     for id_, z in daten.items():
         if ort not in z:
             continue
@@ -102,6 +116,10 @@ def verweise(daten, ort, index, codes):
                 funde["vorgriff"].append(id_)
                 continue
             fordere(teil in index or teil in codes or teil in BEREICHE, f"Unbekannter Verweis {ort} {id_} {teil}")
+            fordere(teil.split(".")[0] in fächer.get(id_.split("-")[0], set()), "Fachbezug " + id_)
+            if teil in index:
+                zyklus = "stufen1" if klasse <= 2 else "stufen2"
+                fordere(teil[-1] in index[teil][zyklus], "Falscher Zyklus " + id_)
             funde[teil].append(id_)
     fordere(len(klassen) == 402 and funde["vorgriff"] == ["atelier-6-0"], "Katalog oder Vorgriff")
     return {key: sorted(ids) for key, ids in sorted(funde.items())}, klassen
@@ -117,8 +135,11 @@ def bne_und_medien(ort, klassen, index, bne, medien):
     fordere(len(medien) == len({z["thema"] for z in medien}) == 10
             and sum(len(z["verweise"]) for z in medien) == 41, "Anwendungen " + ort)
     for z in medien:
-        fordere(set(z["zyklen"]) & {1, 2} and z["bereich"] and z["verweise"]
-                and all(v in index for v in z["verweise"] if v.startswith("MI.")), "Anwendung " + z["thema"])
+        übergang = {"RZG.4.2.b", "RZG.4.3.b", "TTG.3.B.4.c", "WAH.1.1.b", "D.4.B.1.h"}
+        fordere(z["zyklen"] in ([1], [2], [1, 2], [2, 3], [1, 2, 3])
+                and z["bereich"] and z["verweise"] and len(z["verweise"]) == len(set(z["verweise"]))
+                and all(v in index or (3 in z["zyklen"] and v in übergang) for v in z["verweise"]),
+                "Anwendung " + z["thema"])
 
 def sollwerte(ort):
     sprachen = ("FS1E", "FS2F") if ort == "LU" else ("FS1F", "FS2E")
@@ -219,6 +240,9 @@ def bericht(profile):
         "bei bne-4-wege-v1 bleiben ohne spezifische Zuordnung. Das Atelier zum Massstab (MA.3.A.3.h) "
         "ist ein Vorgriff auf Zyklus 3. Auch Bereichsverweise wie MI.2 zählen nicht als Stufentreffer.", "",
         "## Prüfung im Projektverzeichnis", "",
+        "Der [Blattindex](quellenblaetter.json) enthält die verwendeten PDF-Seiten je Ausgabe. "
+        "Der automatische Lauf prüft interne Konsistenz und erkennt unbekannte Fundstellen. Die "
+        "inhaltliche Richtigkeit muss zusätzlich im veröffentlichten Dokument geprüft werden.", "",
         "Die Option `--code` zeigt auf einer Zeile je Kanton den betreffenden Aufbau samt Seiten, "
         "Grundansprüchen, Orientierung und allen verknüpften Kennungen. Ohne Filter prüft das Werkzeug "
         "sämtliche Verweise und vergleicht die Ausgabedateien. Mit `--schreiben` werden sie neu erzeugt.", "",
@@ -256,7 +280,7 @@ def main():
             pfad.write_bytes(inhalt.encode("utf-8"))
         fordere(pfad.read_bytes() == inhalt.encode("utf-8"), "Veraltet " + pfad.name)
     if not args.code:
-        print("Beide Profile und alle 804 Tätigkeitszuordnungen geprüft.")
+        print("Beide Profile und 804 Tätigkeitszuordnungen intern konsistent.")
         return
     treffer = 0
     for k, p in profile.items():

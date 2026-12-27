@@ -11,6 +11,10 @@ struct PerspektivenspielView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Stelle?
 
+    private let auswahlHinweis = "Wähle eine Idee. Vergleiche sie danach mit einer anderen."
+    private let transferHinweis = "Erzähle oder zeichne deinen Vorschlag. Begründe ihn. Deine Erklärung bleibt bei dir."
+    private let vergleichHinweis = "Was ist bei deiner Idee anders? Wer kommt damit gut zurecht? Wem fehlt etwas?"
+
     private enum Stelle: Hashable { case start, wirkung, auftrag, beispiel, hilfe }
     private var geschichte: Entscheidungsgeschichte { spiel.geschichte }
 
@@ -60,8 +64,8 @@ struct PerspektivenspielView: View {
     }
 
     @ViewBuilder private func szene(_ scroll: ScrollViewProxy) -> some View {
-        sprechkarte("Die Geschichte", geschichte.szene + " " + geschichte.frage, ziel: nil)
-        Text("Wähle eine Idee. Vergleiche sie danach mit einer anderen.")
+        sprechkarte("Die Geschichte", geschichte.szene + " " + geschichte.frage, ziel: nil, zusatz: " " + auswahlHinweis)
+        Text(auswahlHinweis)
             .font(.headline)
         ForEach(geschichte.wege.indices, id: \.self) { i in
             let weg = geschichte.wege[i]
@@ -76,14 +80,15 @@ struct PerspektivenspielView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityValue(spiel.reihenfolge.contains(i) ? "Schon betrachtet" : "Noch offen")
+                .accessibilityAddTraits(spiel.reihenfolge.last == i ? .isSelected : [])
                 .accessibilityIdentifier("geschichte-weg-\(i)")
                 ton("Idee \(i + 1) hören", weg.text)
             }
         }
         if let folge = spiel.folge {
             let titel = folge.passt ? "So kann es gehen" : "Was bleibt dabei offen?"
-            sprechkarte(titel, folge.folge + " " + folge.weiter, ziel: .wirkung)
-                .accessibilityIdentifier("geschichte-wirkung")
+            let wahl = "Deine Wahl war «" + folge.text + "» "
+            sprechkarte(titel, wahl + folge.folge + " " + folge.weiter, ziel: .wirkung)
             if spiel.kannÜbertragen {
                 sprechkarte("Merke dir", geschichte.wissen, ziel: nil)
                 Button("Ein neuer Fall") { spiel.übertragen(); zeigen(.auftrag, scroll) }
@@ -112,8 +117,8 @@ struct PerspektivenspielView: View {
     }
 
     @ViewBuilder private func transfer(_ scroll: ScrollViewProxy) -> some View {
-        sprechkarte("Ein neuer Fall", geschichte.auftrag, ziel: .auftrag)
-        Text("Erzähle oder zeichne deinen Vorschlag. Begründe ihn. Deine Erklärung bleibt bei dir.")
+        sprechkarte("Ein neuer Fall", geschichte.auftrag, ziel: .auftrag, zusatz: " " + transferHinweis)
+        Text(transferHinweis)
         Button(spiel.beispielSichtbar ? "Beispiel schliessen" : "Mit einem Beispiel vergleichen") {
             spiel.vergleichen()
             zeigen(spiel.beispielSichtbar ? .beispiel : .auftrag, scroll)
@@ -121,9 +126,8 @@ struct PerspektivenspielView: View {
         .buttonStyle(.borderedProminent).controlSize(.large)
         .accessibilityIdentifier("geschichte-vergleichen")
         if spiel.beispielSichtbar {
-            sprechkarte("Ein möglicher Vorschlag", geschichte.beispiel, ziel: .beispiel)
-                .accessibilityIdentifier("geschichte-beispiel")
-            Text("Was ist bei deiner Idee anders? Wer kommt damit gut zurecht? Wem fehlt etwas?")
+            sprechkarte("Ein möglicher Vorschlag", geschichte.beispiel, ziel: .beispiel, zusatz: " " + vergleichHinweis)
+            Text(vergleichHinweis)
         }
         Button("Die Ideen noch einmal vergleichen") { spiel.zurück(); zeigen(.start, scroll) }
             .frame(minHeight: 44).accessibilityIdentifier("geschichte-zurueck")
@@ -131,7 +135,7 @@ struct PerspektivenspielView: View {
             .frame(minHeight: 44).accessibilityIdentifier("geschichte-neu")
     }
 
-    private func sprechkarte(_ titel: String, _ text: String, ziel: Stelle?) -> some View {
+    private func sprechkarte(_ titel: String, _ text: String, ziel: Stelle?, zusatz: String = "") -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let ziel {
                 Text(titel).font(.headline).accessibilityAddTraits(.isHeader)
@@ -139,8 +143,13 @@ struct PerspektivenspielView: View {
             } else {
                 Text(titel).font(.headline).accessibilityAddTraits(.isHeader)
             }
-            Text(text).fixedSize(horizontal: false, vertical: true)
-            ton(titel + " hören", text)
+            if ziel == .wirkung || ziel == .beispiel {
+                Text(text).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(ziel == .wirkung ? "geschichte-wirkung" : "geschichte-beispiel")
+            } else {
+                Text(text).fixedSize(horizontal: false, vertical: true)
+            }
+            ton(titel + " hören", text + zusatz)
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
