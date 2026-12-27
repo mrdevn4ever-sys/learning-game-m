@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand e86a79c am 27. Dezember 2026
+
+Für [e86a79c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e86a79c1952d59d1d379be0834c67a4a85e9bfa0) steht die vollständige fehler- und warnungsfreie [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52144948904) aus. Die [frühere Probe 2c1a548](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52128704957) meldete trotz zweier Starts je Lesefall zwei Prioritätswarnungen. Beim Schreibversuch «SF» blieb die erwartete Rückmeldung für den Oberflächentest aus. Der Gesamtschritt überschritt 85 Minuten. Die Anpassung an unveränderte Feldeingaben und die Rückkehr zur Meldung müssen im aktuellen iPad-Lauf bestätigt werden. Ebenso offen sind die sporadischen Drehfehler. Die einzelnen Tonprüfungen und der Gesamtlauf bleiben getrennte Bedingungen.
+
+Bei den [Lehrplanverweisen](../docs/lehrplan/abdeckung.md) fehlen die unabhängige fachliche Abnahme und der Nachweis aller verlangten Lernhandlungen, Darstellungen, Wiederholungen und eigenständigen Anwendungen. Die Testdaten zu Schreib-, Sprach-, Bewegungs- und Gestaltungsaufträgen liefern keine Aussage über die tatsächliche Leistung von Kindern. Die [13 Kriterien](../docs/lehrplan/abnahme.md), Geräteprüfungen, Rollen und früheren Konflikte bleiben offen. Der historische App-Eintrag belegt weder die Verfügbarkeit der geschützten Signieridentität mit passendem Profil und App-Store-Connect-Zugang noch die Verarbeitung eines signierten internen Builds dieses Stands. Keine Einladung, keine Verteilung, keine Veröffentlichung.
+
 ## Entwicklungsstand ec9cd77 am 27. Dezember 2026
 
 Für [ec9cd77](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec9cd77701134850232f749467840322f83b95bd) steht die bestandene [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52142414512) aus. Bei [3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52136370134) und [6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839) scheiterte die gesonderte Warnungsprüfung der Lesetipps. Die isolierte Drehprobe gelang dort, schlug aber bei [184d5e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134) fehl. Eine einzelne erfolgreiche Wiederholung schliesst den Fehler nicht aus.
