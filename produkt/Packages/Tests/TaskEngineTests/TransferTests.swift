@@ -2,7 +2,7 @@ import Testing
 import TaskEngine
 
 struct TransferTests {
-    @Test func alleAktivenFächerInBeidenKantonen() throws {
+    @Test func alleAktivenFaecherInBeidenKantonen() throws {
         var alle = Set<String>()
         var titel = Set<String>()
         for kanton in [Reisekanton.luzern, .bern] {
@@ -45,7 +45,7 @@ struct TransferTests {
         }
     }
 
-    @Test func eigeneEinschätzungErzeugtKeineFremdbewertung() throws {
+    @Test func eigeneEinschaetzungErzeugtKeineFremdbewertung() throws {
         let probe = try #require(Transferaufgabe.angebote(.deutsch, stufe: 1).first)
         var v = Transfervergleich()
         #expect(v.vorschlag(zu: probe) == nil)

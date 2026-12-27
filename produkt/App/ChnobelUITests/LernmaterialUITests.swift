@@ -112,4 +112,54 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-schliessen", app)
         XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
     }
+
+    @MainActor func testAtelierSeparatesBlankEntryFromAnIncorrectAnswer() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-mathematik", app)
+        tippe("lernen-atelier", app)
+        tippe("atelier-reihe-0", app)
+        let feld = element("atelier-frage", app)
+        XCTAssertTrue(feld.waitForExistence(timeout: 8))
+        let erste = feld.label
+        XCTAssertFalse(element("atelier-weg", app).exists)
+        tippe("atelier-prüfen", app)
+        let hinweis = element("atelier-rückmeldung", app)
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
+        XCTAssertTrue(hinweis.label.contains("zuerst"))
+        XCTAssertFalse(element("atelier-weg", app).exists)
+        tippe("atelier-weiter", app)
+        XCTAssertTrue(hinweis.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(feld.waitForExistence(timeout: 8))
+        XCTAssertNotEqual(feld.label, erste)
+    }
+
+    @MainActor func testYearPathStartsWithAnUnansweredTask() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-pfad-deutsch", app)
+        XCTAssertTrue(element("lernpfad-frage", app).waitForExistence(timeout: 10))
+        let vergleich = element("lernpfad-vergleich", app)
+        XCTAssertFalse(vergleich.exists)
+        tippe("lernpfad-aufdecken", app)
+        XCTAssertTrue(vergleich.waitForExistence(timeout: 8))
+        tippe("lernpfad-aufdecken", app)
+        XCTAssertTrue(vergleich.waitForNonExistence(timeout: 8))
+        tippe("lernen-schliessen", app)
+        XCTAssertFalse(element("lernreise-feedback", app).exists)
+    }
+
+    @MainActor func testFractionExampleOpensAtFirstStepAndCanBeCleared() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-bruchwerkstatt", app)
+        tippe("bruch-beispiel-Zusammenzählen", app)
+        XCTAssertTrue(element("bruch-aufgabe", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+        tippe("bruch-neu", app)
+        XCTAssertTrue(element("bruch-aufgabe", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(element("bruch-eingabe", app).waitForExistence(timeout: 8))
+    }
 }

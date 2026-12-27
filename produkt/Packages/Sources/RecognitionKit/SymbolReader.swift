@@ -7,7 +7,7 @@ public struct SymbolReader: Sendable {
 
     public func suggest(_ input: StrokeInput, expected: ExpectedSymbols) -> String? {
         guard let marks = Self.marks(input) else { return nil }
-        let digit = DigitReader().suggest(input)
+        let (digit, erneut) = DigitReader().read(input)
         if expected == .digitsAndOperators, let symbol = Self.operation(marks) {
             // Bei zwei möglichen Lesarten bleibt auch die Vorschau offen.
             return digit == nil ? symbol : nil
@@ -15,13 +15,14 @@ public struct SymbolReader: Sendable {
         if let digit { return String(digit) }
         if Self.gestapelteOvale(input) { return "8" }
         let geglaettet = StrokeInput(strokes: input.strokes.map(Self.gerade))
-        guard geglaettet != input else { return nil }
-        // Der Aufstrich und der Fuss müssen weiterhin zur bisherigen Eins passen.
-        let eins = input.strokes.count == 2 && DigitReader().suggest(geglaettet) == 1
-        if expected == .digitsAndOperators, let neu = Self.marks(geglaettet), let symbol = Self.operation(neu) {
-            return eins ? nil : symbol
+        if geglaettet != input {
+            let eins = input.strokes.count == 2 && DigitReader().suggest(geglaettet) == 1
+            if expected == .digitsAndOperators, let neu = Self.marks(geglaettet), let symbol = Self.operation(neu) {
+                return eins ? nil : symbol
+            }
+            if eins { return "1" }
         }
-        return eins ? "1" : nil
+        return Self.nachAbtastung(input, expected, zifferErneut: erneut)
     }
 
     /// Kein Überspringen von Lücken und keine Zahlenumwandlung, auch bei führenden Nullen.
@@ -35,18 +36,96 @@ public struct SymbolReader: Sendable {
         return text
     }
 
+    // Nur für bislang offene Felder. Die Originalpunkte haben die Zeit-,
+    // Koordinaten- und Mengengrenzen von marks bereits durchlaufen.
+    private static func nachAbtastung(_ input: StrokeInput, _ expected: ExpectedSymbols,
+                                     zifferErneut: Bool) -> String? {
+        let linien = input.strokes.map(ergänzen)
+        guard linien.reduce(0, { $0 + $1.count }) <= 2048 else { return nil }
+        var lesart: String?
+        if zifferErneut {
+            let kurven = StrokeInput(strokes: linien.map(kurve))
+            if kurven.strokes != linien {
+                if let ziffer = DigitReader().suggest(kurven), ziffer != 1 || linien.count == 2 {
+                    lesart = String(ziffer)
+                }
+                if gestapelteOvale(input, leselinien: kurven) {
+                    guard lesart == nil || lesart == "8" else { return nil }
+                    lesart = "8"
+                }
+            }
+        }
+        if expected == .digitsAndOperators, linien != input.strokes {
+            let geraden = StrokeInput(strokes: linien.map(gerade))
+            if let neu = marks(geraden), let symbol = operation(neu) {
+                return lesart == nil ? symbol : nil
+            }
+        }
+        return lesart
+    }
+
+    // Die Mittelung über die Nachbarpunkte soll auf beiden Seiten
+    // vergleichbar viel Zeit erfassen. Kurze Aussetzer in einem sonst
+    // regelmässigen Takt werden auf dem vorhandenen Geradensegment
+    // unterteilt. Keine Verbindung über einen abgehobenen Stift hinweg.
+    private static func ergänzen(_ spur: [StrokePoint]) -> [StrokePoint] {
+        guard spur.count >= 12 else { return spur }
+        let abstände = zip(spur, spur.dropFirst()).map { $1.elapsed - $0.elapsed }.sorted()
+        let takt = abstände[abstände.count / 2]
+        guard takt > 0, abstände[0] >= 0.8 * takt, let längster = abstände.last,
+              längster > 1.5 * takt, längster <= 4.2 * takt else { return spur }
+        var ergebnis = [spur[0]]
+        for (a, b) in zip(spur, spur.dropFirst()) {
+            let dauer = b.elapsed - a.elapsed
+            let schritte = Int((dauer / takt).rounded())
+            guard abs(dauer / takt - Double(schritte)) <= 0.2,
+                  ergebnis.count + schritte <= 2048 else { return spur }
+            for i in 1..<schritte {
+                let f = Double(i) / Double(schritte)
+                ergebnis.append(StrokePoint(x: a.x + f * (b.x - a.x),
+                                            y: a.y + f * (b.y - a.y), elapsed: a.elapsed + f * dauer))
+            }
+            ergebnis.append(b)
+        }
+        return ergebnis
+    }
+
+    // Eng benachbarte Punkte einer Kurve mitteln. Anfang, Ende und
+    // ausgeprägte Richtungswechsel bleiben an ihrem ursprünglichen Ort.
+    private static func kurve(_ spur: [StrokePoint]) -> [StrokePoint] {
+        guard spur.count >= 12 else { return spur }
+        let takt = (spur[spur.count - 1].elapsed - spur[0].elapsed) / Double(spur.count - 1)
+        guard takt > 0 else { return spur }
+        for (a, b) in zip(spur, spur.dropFirst()) {
+            guard (0.5...1.5).contains((b.elapsed - a.elapsed) / takt) else { return spur }
+        }
+        var neu = spur
+        for i in 1..<(spur.count - 1) {
+            let p = spur[i]
+            let breite = min(i, spur.count - i - 1, 2)
+            let gruppe = spur[(i - breite)...(i + breite)]
+            let x = gruppe.reduce(0.0) { $0 + $1.x } / Double(gruppe.count)
+            let y = gruppe.reduce(0.0) { $0 + $1.y } / Double(gruppe.count)
+            guard abs(p.x - x) <= 2.5, abs(p.y - y) <= 2.5 else { continue }
+            neu[i] = StrokePoint(x: x, y: y, elapsed: p.elapsed)
+        }
+        return neu
+    }
+
     // Zwei einzeln geschriebene Schleifen dürfen sich nur in der Mitte berühren.
     // Beide müssen nach einer reinen Achsenskalierung die Ovalprüfung bestehen.
-    private static func gestapelteOvale(_ input: StrokeInput) -> Bool {
+    private static func gestapelteOvale(_ input: StrokeInput, leselinien: StrokeInput? = nil) -> Bool {
         guard input.strokes.count == 2 else { return false }
         var ovale = [(x: Double, oben: Double, unten: Double, breite: Double)]()
-        for spur in input.strokes {
+        for (i, spur) in input.strokes.enumerated() {
             let xs = spur.map(\.x), ys = spur.map(\.y)
             guard spur.count >= 9, let links = xs.min(), let rechts = xs.max(),
                   let oben = ys.min(), let unten = ys.max() else { return false }
             let w = rechts - links, h = unten - oben
             guard (14...1100).contains(h), (0.65...1.65).contains(w/h) else { return false }
-            let oval = spur.map { p in
+            // Grösse, Lage und Abstand der beiden Ringe bleiben auch bei
+            // einer zweiten Messung an die Originalstriche gebunden.
+            let oval = (leselinien?.strokes[i] ?? spur).map { p in
                 StrokePoint(x: 66 * (p.x - links) / w, y: 100 * (p.y - oben) / h, elapsed: p.elapsed)
             }
             guard DigitReader().suggest(StrokeInput(strokes: [oval])) == 0 else { return false }

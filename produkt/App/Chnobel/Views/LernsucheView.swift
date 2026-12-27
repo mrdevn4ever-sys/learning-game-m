@@ -13,6 +13,7 @@ struct LernsucheView: View {
     @State private var geladen: String?
     @State private var frage = ""
     @State private var ergebnis = Lernsuche.Ergebnis.leer
+    @State private var bruchaufgabe: Bruchwerkstatt?
     @State private var nummer = 0
     private var profil: String { "\(kanton.rawValue)-\(stufe)" }
 
@@ -27,7 +28,9 @@ struct LernsucheView: View {
                     .textInputAutocapitalization(.never)
                     .privacySensitive()
                     .submitLabel(.search)
-                    .onChange(of: frage) { if !frage.isEmpty { ergebnis = .leer } }
+                    .onChange(of: frage) {
+                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil }
+                    }
                     .onSubmit { suchen(frage) }
                     .accessibilityIdentifier("lernsuche-frage")
                 Button { suchen(frage) } label: {
@@ -73,6 +76,15 @@ struct LernsucheView: View {
     @ViewBuilder private var antwort: some View {
         switch ergebnis {
         case .leer:
+            Section {
+                NavigationLink {
+                    BruchwerkstattView()
+                } label: {
+                    Label("Brüche zeichnen, vergleichen und rechnen", systemImage: "rectangle.split.3x1")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("lernsuche-bruchwerkstatt")
+            }
             Section("Probier eine Frage aus") {
                 beispiel("Warum entsteht ein Schatten?", "sun.max")
                 beispiel("Teilen", "arrow.triangle.branch")
@@ -89,11 +101,26 @@ struct LernsucheView: View {
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
         case .unbekannt:
-            Section("Das weiss ich aus diesen Lernseiten nicht.") {
-                Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
-                beispiel("Wasser", "drop")
+            if let bruchaufgabe {
+                Section("Das können wir mit Brüchen lösen") {
+                    NavigationLink {
+                        BruchwerkstattView(start: bruchaufgabe)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(bruchaufgabe.aufgabe).font(.title2.bold())
+                                .accessibilityLabel(Text(bruchaufgabe.gesprochen))
+                            Text("In der Bruchwerkstatt Schritt für Schritt lösen")
+                        }.frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lernsuche-bruchrechnung")
+                }
+            } else {
+                Section("Das weiss ich aus diesen Lernseiten nicht.") {
+                    Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
+                    beispiel("Wasser", "drop")
+                }
+                .accessibilityIdentifier("lernsuche-offen")
             }
-            .accessibilityIdentifier("lernsuche-offen")
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -133,12 +160,15 @@ struct LernsucheView: View {
         schreibt = false
         frage = ""
         ergebnis = index.frage(text)
+        // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
+        bruchaufgabe = ergebnis == .unbekannt ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
     }
 
     private func zurücksetzen() {
         frage = ""
         ergebnis = .leer
+        bruchaufgabe = nil
         nummer += 1
     }
 }

@@ -115,8 +115,14 @@ struct ProfilverwaltungTests {
         }
     }
 
-    @Test(arguments: Bildprofil.allCases)
-    func nurGewaehltesProfilMitAllenHeftseitenEntfernen(ziel: Bildprofil) async throws {
+    @Test func nurGewaehltesProfilMitAllenHeftseitenEntfernen() async throws {
+        #expect(Set(Bildprofil.allCases) == [.fuchs, .hase, .vogel])
+        for profil in Bildprofil.allCases {
+            try await prüfeLöschung(ziel: profil)
+        }
+    }
+
+    private func prüfeLöschung(ziel: Bildprofil) async throws {
         let basis = try ordner()
         defer { try? FileManager.default.removeItem(at: basis) }
         var zeichen = Reisezeichen()

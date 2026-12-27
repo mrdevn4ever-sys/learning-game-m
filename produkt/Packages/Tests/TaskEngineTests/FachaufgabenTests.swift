@@ -139,7 +139,7 @@ struct FachaufgabenTests {
         #expect(heft.kanton == .bern)
     }
 
-    @Test func neueWiedervorlageBehältArchivUndKantoneGetrennt() throws {
+    @Test func neueWiedervorlageBehaeltArchivUndKantoneGetrennt() throws {
         var heft = Lernreise()
         func beantworten(_ aktion: Lernreise.Aktion) throws {
             try #require(heft.anwenden(aktion) == true)
@@ -177,7 +177,7 @@ struct FachaufgabenTests {
         #expect(heft.merkliste.map(\.id) == ["technik-3-modell-v1"])
     }
 
-    @Test func fünfNeueSpurenMitTextUndTon() throws {
+    @Test func fuenfNeueSpurenMitTextUndTon() throws {
         var aufnahmen = Set<Data>()
         for karte in ersatz where karte.fach == .musik || karte.id == "sport-5-rhythmus-v2" {
             let klang = try #require(Musikbeispiel.beispiel(id: karte.id))

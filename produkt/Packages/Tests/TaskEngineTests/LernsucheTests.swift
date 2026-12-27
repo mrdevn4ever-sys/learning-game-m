@@ -30,7 +30,7 @@ struct LernsucheTests {
         #expect(Lernsuche(kanton: .bern, stufe: 0).frage("Schatten") == .unbekannt)
     }
 
-    @Test func fragenMitMehrerenLesartenUndBegründungen() throws {
+    @Test func fragenMitMehrerenLesartenUndBegruendungen() throws {
         let suche = Self.suche
         guard case .nachfragen(let varianten) = suche.frage("Was bedeutet teilen?") else {
             Issue.record("Drei Bedeutungen erwartet")

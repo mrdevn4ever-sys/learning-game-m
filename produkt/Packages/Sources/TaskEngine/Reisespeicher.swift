@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// Ein Journal pro lokalem Bildprofil. Die Prüfsumme erkennt beschädigte
 /// Bytes. Nur eine zulässige Folge von Eingaben erzeugt einen Spielstand.
@@ -23,15 +22,33 @@ public struct Reisespeicher: Sendable {
     private let version = "lernreise-v1"
     // Leeres Journal vor und nach einer Löschung hat denselben Dateiinhalt.
     // Diese nur im Prozess gültige Kennung trennt die beiden Schreibsitzungen.
-    private static let generationen = Mutex<[String: UUID]>([:])
+    // Jede Abfrage und jede Änderung am privaten Wörterbuch hält denselben
+    // NSLock. Nur die kopierte UUID wird nach aussen gegeben. Die eigentlichen
+    // Speicheroperationen aller Fenster sind in Reiseablage serialisiert.
+    private final class Sitzungen: @unchecked Sendable {
+        private let sperre = NSLock()
+        private var kennungen = [String: UUID]()
+
+        func lesen(_ datei: URL) -> UUID? {
+            let pfad = datei.standardizedFileURL.path
+            return sperre.withLock { kennungen[pfad] }
+        }
+
+        func entwerten(_ datei: URL) {
+            let pfad = datei.standardizedFileURL.path
+            sperre.withLock { kennungen[pfad] = UUID() }
+        }
+    }
+
+    private static let generationen = Sitzungen()
     private let generation: UUID?
 
     static func entwerten(_ datei: URL) {
-        generationen.withLock { $0[datei.standardizedFileURL.path] = UUID() }
+        generationen.entwerten(datei)
     }
 
     private var gültig: Bool {
-        Self.generationen.withLock { $0[datei.standardizedFileURL.path] == generation }
+        Self.generationen.lesen(datei) == generation
     }
 
     public init(basis: URL, profileID: String, prüfsumme: @escaping @Sendable (Data) -> String) throws {
@@ -40,7 +57,7 @@ public struct Reisespeicher: Sendable {
         let ziel = basis.appendingPathComponent("Lernreise", isDirectory: true)
             .appendingPathComponent(profileID + ".json")
         datei = ziel
-        generation = Self.generationen.withLock { $0[ziel.standardizedFileURL.path] }
+        generation = Self.generationen.lesen(ziel)
         self.prüfsumme = prüfsumme
     }
 

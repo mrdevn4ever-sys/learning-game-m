@@ -7,7 +7,13 @@ public struct DigitReader: Sendable {
     public init() {}
 
     public func suggest(_ input: StrokeInput) -> Int? {
-        guard let ink = Self.normalise(input) else { return nil }
+        read(input).digit
+    }
+
+    /// Eine zweite Messung darf nur einen bislang unpassenden Linienverlauf
+    /// prüfen. Ungültige Eingaben und konkurrierende Lesarten bleiben offen.
+    func read(_ input: StrokeInput) -> (digit: Int?, canDenoise: Bool) {
+        guard let ink = Self.normalise(input) else { return (nil, false) }
 
         // Mehrere Schreibweisen derselben Ziffer sind keine konkurrierenden Lesarten.
         var scores = Array(repeating: Double.infinity, count: 10)
@@ -16,10 +22,10 @@ public struct DigitReader: Sendable {
             scores[model.digit] = min(scores[model.digit], distance)
         }
         guard let best = scores.indices.min(by: { scores[$0] < scores[$1] }),
-              scores[best] <= 0.115,
-              scores.indices.allSatisfy({ $0 == best || scores[$0] - scores[best] > 0.045 })
-        else { return nil }
-        return best
+              scores[best] <= 0.115 else { return (nil, true) }
+        guard scores.indices.allSatisfy({ $0 == best || scores[$0] - scores[best] > 0.045 })
+        else { return (nil, false) }
+        return (best, false)
     }
 
     private static func normalise(_ input: StrokeInput) -> [Line]? {
@@ -189,6 +195,8 @@ public struct DigitReader: Sendable {
         Model(1, [(0,0),(0,100)]),
         Model(1, [(-19,32),(19,0),(19,100)]),
         Model(1, [(-26,32),(5,0),(5,100)], [(-23,100),(26,100)]),
+        // Druckschrift mit mittigem Stamm, Aufstrich und breitem Standfuss.
+        Model(1, [(-33,33),(0,0),(0,100)], [(-33,100),(33,100)]),
         Model(2, [(-33,23),(-25,8),(-8,0),(12,2),(27,14),(28,31),(16,49),(-33,100),(33,100)]),
         Model(3, [(-30,13),(-12,1),(11,0),(26,12),(26,29),(13,43),(-7,48),(14,50),(29,63),(30,81),(15,96),(-7,100),(-30,89)]),
         Model(4, [(4,0),(-37,64),(37,64)], [(16,32),(16,100)]),

@@ -40,6 +40,18 @@ Beide Stände lieferten in diesen Gruppen keine falsche Lesart. Alle 586 Gegenpr
 
 Befund.swift misst nach der Erkennung ausgewählte Formmerkmale der offenen gemischten Einzelfelder. Am Ausgangsstand haben 24 Achten zwei Schleifen, für die nur eine durchgehende Vorlage vorhanden war. Bei 14 Einsern ist die Fusslinie zu lang. 21 Nullen liegen ausserhalb der Ovaltoleranz. 40 kleine Fingeroperatoren überschreiten die zulässige Weglänge, davon 30 auch die Querabweichung. 14 weitere Fälle sind keiner dieser Gruppen zugeordnet. Die Diagnose beobachtet die Originalstriche und liefert Hinweise auf Ursachen. Sie liest keine internen Entscheidungen des Erkenners aus.
 
+## Offene Vergleichsmessung vom 27. Dezember 2026
+
+Swift 6.2, Linux x86_64. Direkte Kompilierung beider Arbeitskopien mit denselben offenen Formen und denselben 2’074 Schlüsseln, jeweils zweimal identisch. Die Messung lief ohne Git-Bindung. Die Vorschau darf nur bestätigen lassen, nie eigenständig bewerten. Nicht eindeutig gelesene Felder bleiben leer.
+
+| Gruppe | Gesamt | Zuvor richtig | Jetzt richtig | Weiterhin offen |
+|---|---:|---:|---:|---:|
+| Ziffern | 480 | 430 | 470 | 10 |
+| Einzelzeichen samt Operatoren | 720 | 657 | 703 | 17 |
+| Vollständige Folgen | 288 | 175 | 266 | 22 |
+
+Bei allen 586 Gegenproben blieb ein Vorschlag aus. Es wurde keine bisher richtige Lesart verloren. Die Ergebniszeilen tragen vor der Änderung SHA-256 `bb2e55d7b8c5b5b2deb3ca8d0af910e50d362721ff8cdc1a4f35e476b289a34f` und danach `6291cbcb4017daab4e552b6d9092d99f5c7483b6f206bc87be18bf05f999d4ba`. Die neuen Gegenproben in [StrokeSamplingTests](../../../../produkt/Packages/Tests/RecognitionKitTests/StrokeSamplingTests.swift) prüfen die zusätzliche Geometrie. Die Messung gilt nur für diese synthetischen Formen. Die unabhängige Gruppenprüfung, statistische Obergrenze und Apple-Gerätetests sind nicht erledigt.
+
 ## Grenzen
 
 Der Vergleich nutzt dieselben offenen Beispiele, anhand derer die Weiterentwicklung erfolgte. Damit bleibt die unabhängige Abnahme offen. Die zwei Zeichenstile teilen einen Abtaster und sind keine unabhängig validierten Grundlagen. Das Programm misst weder echte Finger- oder Stiftbewegungen noch die PencilKit-Umwandlung, die iPad-Oberfläche, Hardwarelatenz oder das Verhalten von Kindern. Aus null beobachteten Fehlvorschlägen ergibt sich hier keine belastbare obere Fehlergrenze. Die Zielwerte für automatische Bewertung und Fehlbewertungen aus Abschnitt 12 des Masterprompts bleiben unbewiesen.

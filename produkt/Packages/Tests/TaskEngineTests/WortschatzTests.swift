@@ -24,7 +24,7 @@ struct WortschatzTests {
         #expect(Wortschatz.für("unbekannt").isEmpty)
     }
 
-    @Test func neueWörterVorAufgabeErreichbar() throws {
+    @Test func neueWoerterVorAufgabeErreichbar() throws {
         let rot = try #require(Wortschatz.für("englisch-3-farbe-v1").first { $0.original == "red" })
         #expect(rot.deutsch == "rot")
         let menge = try #require(Wortschatz.für("franzoesisch-5-menge-v1").first { $0.original == "seize" })

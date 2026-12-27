@@ -25,7 +25,7 @@ struct LegeprobeTests {
         #expect(p.prüfen("").zahlPasst == nil)
     }
 
-    @Test func jedeVerschiebungBehältAllePlättchen() {
+    @Test func jedeVerschiebungBehaeltAllePlaettchen() {
         for runde in Legeprobe.Runde.allCases {
             var p = Legeprobe(runde)
             #expect(p.oben == 0 && p.unten == 0)

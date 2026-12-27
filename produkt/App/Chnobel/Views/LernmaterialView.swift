@@ -77,7 +77,7 @@ struct LernmaterialView: View {
     private func fachZeile(_ fach: Reisefach) -> some View {
         let themen = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: kanton)
         return NavigationLink {
-            Themenliste(fach: fach, stufe: stufe, lektionen: themen)
+            Themenliste(fach: fach, stufe: stufe, kanton: kanton, lektionen: themen)
         } label: {
             HStack(spacing: 16) {
                 Fachbild(fach: fach)
@@ -104,12 +104,25 @@ private struct Fachbild: View {
 private struct Themenliste: View {
     let fach: Reisefach
     let stufe: Int
+    let kanton: Reisekanton
     let lektionen: [Lernlektion]
 
     var body: some View {
         List {
-            ForEach(Transferaufgabe.angebote(fach, stufe: stufe)) { probe in
-                Section("Selbst ausprobieren") {
+            Section("Lernweg") {
+                NavigationLink {
+                    LernpfadView(fach: fach, stufe: stufe, kanton: kanton)
+                } label: {
+                    Label("Wo fange ich an?", systemImage: "map").frame(minHeight: 44)
+                }.accessibilityIdentifier("lernen-pfad-" + fach.rawValue)
+                if fach == .mathematik {
+                    NavigationLink { MatheatelierView(klasse: stufe) } label: {
+                        Label("Matheatelier", systemImage: "number.square").frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernen-atelier")
+                }
+            }
+            Section("Selbst ausprobieren") {
+                ForEach(Transferaufgabe.angebote(fach, stufe: stufe)) { probe in
                     NavigationLink {
                         TransferView(aufgabe: probe)
                     } label: {

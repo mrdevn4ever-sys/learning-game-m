@@ -19,3 +19,17 @@ Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien
 | Gesperrtes Gerät und Neustart | Dateischutz und Backup-Ausschluss auf dem Gerät prüfen. Während der Sperre darf ein Lesefehler keinen vorhandenen Stand durch ein leeres Journal ersetzen. |
 
 Ein erfolgreiches Ergebnis für diese Runden deckt die Prüfung der betreffenden Bedienpfade ab. Es erlaubt keine Aussage über die Handschrift realer Kinder oder den Lernerfolg.
+
+## Ergänzende Gegenproben für Lernwege und Familie
+
+Dies sind offene Abnahmefälle. Keine Testdaten echter Kinder verwenden.
+
+| Prüfweg | Erwartete Beobachtung |
+|---|---|
+| Jahresweg im Sprachwechsel | In Luzern in Klasse 3 Englisch, in Bern in Klasse 3 Französisch öffnen. In Klasse 5 führt der Einstieg für die zweite Sprache zu keinen früheren, im Kanton gesperrten Lektionen. |
+| Zwei Entwürfe | In Mitmachen einen Text und eine Zeichnung eingeben. Im eigenen Versuch bleibt das Blatt anfangs leer. Rückkehr zeigt beide ursprünglichen Eingaben. Nach Verlassen und Wiederöffnen der Lektion ist der Entwurf leer. |
+| Vergleich ohne Note | Vor dem Vergleich erscheinen weder Musterweg noch Lösungszahl. Prüfpunkte, Häkchen, Tipp und Vergleich lassen sich unabhängig bedienen. Keine Wahl erzeugt eine Journalabgabe. |
+| Fragehilfe | «Gerade Linie», «Teilen», 48 ÷ 6 und 1/4 + 1/3 offline ausprobieren. Bei den Brüchen müssen beide Nenner, Zwischenergebnisse und das gekürzte Resultat unterscheidbar sein. Unbekannte Themen führen zu keiner erfundenen Antwort. |
+| Atelier | Bei Ankunftszeiten ein leeres Feld, 08:75, eine falsche Zeit und eine passende Zeit vergleichen. Hilfe in der nächsten Variante zunächst verdeckt. Rückkehr zeigt den Zustand der vorigen Aufgabe. |
+| Familienschutz | Zeitlimit für eine Figur einschalten, Wechsel abbrechen, mit Gerätefreigabe wechseln. Reisebuch nach Hintergrundwechsel und Ablauf der Minute geschlossen. Bei fehlendem Code bleiben Bericht und Löschung gesperrt. |
+| Unterbrochene Löschung | In der freigegebenen Prüfumgebung eine Löschung zwischen Journal und Schlüsselbund unterbrechen. Vor neuer Freigabe kein normaler Profilstart. Die getrennten Bildprofile und bereits ausserhalb gesicherten Exporte bleiben unberührt. |
