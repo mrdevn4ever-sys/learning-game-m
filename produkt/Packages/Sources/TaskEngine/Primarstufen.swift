@@ -1,0 +1,91 @@
+import Foundation
+
+/// Unabhängig vom Profilverlauf. Ein Stufentreffer ist ein Verweis auf eine
+/// Teilhandlung und niemals eine Beurteilung oder eine absolvierte Aufgabe.
+public struct Primarstufen: Decodable, Sendable {
+    public struct Aufbau: Decodable, Identifiable, Sendable {
+        public let code, thema, url, ausgabe: String
+        public let strang: String?
+        public let stufen1, stufen2: [String]
+        public let grund1, grund2, orientierung: String
+        public let seiten: [Int]
+        public var id: String { code + "/" + (strang ?? "") }
+        public var fach: String { String(code.prefix { $0 != "." }) }
+        public var stufen: [String] { stufen1 + stufen2.filter { !stufen1.contains($0) } }
+        public func verweis(_ stufe: String) -> String { code + "." + (strang ?? "") + stufe }
+        public func marke(_ stufe: String) -> String {
+            switch stufe {
+            case "fachlich_nicht_vorgesehen": "keine Stufe markiert"
+            case "quelle_fehlt": "Quelle offen"
+            default: verweis(stufe)
+            }
+        }
+    }
+
+    public struct Thema: Decodable, Identifiable, Sendable {
+        public let thema, grenze, url, ausgabe: String
+        public let ids: [String]
+        public var id: String { thema }
+    }
+
+    public struct Anwendung: Decodable, Identifiable, Sendable {
+        public let thema, bereich, url, ausgabe: String
+        public let zyklen, seiten: [Int]
+        public let verweise: [String]
+        public var id: String { thema }
+    }
+
+    public let zeilen: [Aufbau]
+    public let bne: [Thema]
+    public let anwendungen: [Anwendung]
+    private let funde: [String: [String]]
+    private static let bestand = try? JSONDecoder().decode(
+        [String: Self].self, from: Data(register.utf8)
+    )
+    public static func für(_ kanton: Reisekanton) -> Self? {
+        bestand?[kanton == .luzern ? "LU" : "BE"]
+    }
+
+    public func kennungen(_ code: String) -> [String] { funde[code] ?? [] }
+
+    public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "") -> [Aufbau] {
+        let suchtext = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        return zeilen.filter { z in
+            guard passt(z.fach, zu: fach) else { return false }
+            let auswahl = stufen(z, zyklus: zyklus)
+            guard !auswahl.isEmpty else { return false }
+            let themaPasst = suchtext.isEmpty || z.thema.localizedStandardContains(suchtext)
+                || z.code.localizedCaseInsensitiveContains(suchtext)
+            return auswahl.contains { b in
+                let key = z.verweis(b)
+                return (!nurLücken || kennungen(key).isEmpty)
+                    && (themaPasst || key.localizedCaseInsensitiveContains(suchtext))
+            }
+        }
+    }
+
+    public func stufen(_ zeile: Aufbau, zyklus: Int?) -> [String] {
+        switch zyklus {
+        case 1: zeile.stufen1
+        case 2: zeile.stufen2
+        case nil: zeile.stufen
+        default: []
+        }
+    }
+
+    private func passt(_ präfix: String, zu fach: Reisefach) -> Bool {
+        switch fach {
+        case .mathematik: präfix == "MA"
+        case .deutsch: präfix == "D"
+        case .englisch: präfix == "FS1E" || präfix == "FS2E"
+        case .franzoesisch: präfix == "FS1F" || präfix == "FS2F"
+        case .nmg: präfix == "NMG"
+        case .informatik: präfix == "MI"
+        case .musik: präfix == "MU"
+        case .gestalten: präfix == "BG"
+        case .technik: präfix == "TTG"
+        case .sport: präfix == "BS"
+        case .bne: false
+        }
+    }
+}

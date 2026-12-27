@@ -16,6 +16,7 @@ struct LernzielregisterView: View {
                     Text("Chnobel · Stand 27. Dezember 2026").font(.subheadline.bold())
                     Text("Die Klassenwahl ist eine Empfehlung der Redaktion. Die Lehrplanangaben zeigen, welche Teilhandlungen hier vorkommen. Die fachliche Prüfung ist offen.")
                     Text("Die Texte und Beispiele stammen von Chnobel. Die Quellen belegen die Einordnung im Lehrplan. Eine passende Antwort allein belegt keine Kompetenzstufe.")
+                    PrimarstufenView(kanton: kanton)
                     ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
                         Registerfach(kanton: kanton, stufe: stufe, fach: fach)
                     }
