@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Lernstation zu jeder erfassten Stufe am 27. Dezember 2026
+
+Aktueller Produktstand [8911763](https://github.com/mrdevn4ever-sys/learning-game-m/commit/891176372ee4ec8dbfef897fdc661104ada852f6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Die [beiden Zuordnungslisten](../docs/lehrplan/abdeckung.md) führen zu je 1’281 Stationen in Luzern und im deutschsprachigen Bern. 175 neue Stationen sind gemeinsam, je zwölf gelten für die jeweilige Sprachfolge. Insgesamt 1’405 verschiedene Stationen. Der fachübergreifende Bereich hat eigene Lektionen und Kapitelaufgaben.
+- [199 weitere Stationen](../docs/lehrplan/parallelstationen.md), 350 Formulierungen, 24 Wortkarten, 13 eigene Tonmuster und 45 Bewegungskarten. Alle 199 Fragen getrennt gelöst, sieben präzisiert und erneut vorgelegt. Alle Schlüssel stimmen überein, alle 199 einzelnen Vertauschungen wurden erkannt.
+- [Zweite Anwendung](../docs/lehrplan/stationsweg.md) mit freiwilliger eigener Angabe, angepasstem Hinweis und früherem Termin bei Übungswunsch. Die Fragehilfe sucht zusätzlich in festen Lerntexten. Kontaktangaben, erkannte Hilferufe, fehlende Klassen und unzulässige Anzeigezeiten sind gesondert geprüft.
+- 866 Swift-Tests in 89 Suites lokal bestanden und beide Berichte gegen das Inventar geprüft. 310 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 135 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Weitere synthetische Prüfungen für Wiederherstellung, Handschrift, Lesezeichen, Sprachmittlung, Lernziele, Hausaufgaben und Ton bestanden.
+- Die [Apple-Diagnose 52176174017](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52176174017) bindet 866 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 98 Oberflächenfälle an 8911763. [Native Ergebnisse, unabhängige Prüfungen und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Eigene Stationen zu den bisherigen Vorschlägen am 27. Dezember 2026
 
-Aktueller Produktstand [578165f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/578165f9b72dd4423f75cd1bef4a230847b33d72). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [578165f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/578165f9b72dd4423f75cd1bef4a230847b33d72). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [88 zusätzliche Stationen](../docs/lehrplan/zusatzstationen.md) zu den vorher ausschliesslich mit Vorschlägen belegten 85 verschiedenen Codes und drei weiteren Medienaufträgen. Die 1’206 Stationen beider Profile sind im Fachangebot und im Register auffindbar. 187 zusätzliche Formulierungen und 23 Wortpaare in beiden Lernrichtungen.
 - [Beide Stufenlisten](../docs/lehrplan/abdeckung.md) aus dem gebauten Register bytegenau reproduziert. In beiden Profilen 1’281 Stufen mit konkretem Teilbezug, jeweils 1’094 mit Lernstation. 187 je Kanton mit anderen Aufgabenformen. Alle älteren Vorschläge bleiben als solche erkennbar. Kein Nachweis der vollständigen Lehrplantiefe.

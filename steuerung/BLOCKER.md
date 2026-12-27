@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 8911763 am 27. Dezember 2026
+
+Für [8911763](https://github.com/mrdevn4ever-sys/learning-game-m/commit/891176372ee4ec8dbfef897fdc661104ada852f6) ist die [Apple-Diagnose 52176174017](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52176174017) gestartet. Das Ergebnis der 138 nativen Tests ist offen. Der Xcode-Abgleich der aufgeteilten Wasserprobe und der früheren Befunde zu Rechenaufgaben, Leseübung, Drehung und Schreibprobe fehlt für diesen Stand. Die neuen Fälle zur zweiten Anwendung und zur lokalen Suche sind im Inventar enthalten. Auf dem physischen iPad fehlen insbesondere die Prüfung von VoiceOver, grosser Schrift, Ton, Eingabe, Mehrfensterbetrieb und Wiederaufnahme.
+
+Die [Zuordnungslisten](../docs/lehrplan/abdeckung.md) haben für alle 1’281 erfassten Stufen je Kanton eine Station. Die unabhängige fachliche Prüfung aller Teilhandlungen, ihrer Tiefe, der Übertragung auf neue Situationen und des dauerhaften Könnens steht aus. Auch die unabhängige Prüfung der Pädagogik, Sicherheit, Rechte und Datenverarbeitung fehlt.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Kein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und kein bestätigter App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 578165f am 27. Dezember 2026
 
 Die [Apple-Diagnose 52173498376](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52173498376) für [578165f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/578165f9b72dd4423f75cd1bef4a230847b33d72) ist eingereiht. Die Ergebnisse der 136 nativen Tests sind nicht bestätigt. Der [ältere Apple-Lauf 52164506537](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) meldete in der Wasserprobe bei Auswahl und Beobachtung zweimal eine Zeitüberschreitung des Typprüfers. Die Aufteilung in kleinere Ansichten und die getrennte Vorlesefunktion benötigen eine erneute Xcode-Bestätigung. Frühere Befunde bei Leseübung, Rechenaufgaben, Drehung und Schreibprobe bleiben bis zur Gegenprobe am aktuellen Stand offen. Auf dem physischen Gerät fehlen unter anderem Nachweise für grosse Schrift, VoiceOver, Eingabe, Ton, Mehrfensterbetrieb und Wiederaufnahme.
