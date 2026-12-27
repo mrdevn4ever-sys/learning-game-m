@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand ed4ae5c am 27. Dezember 2026
+
+Für [ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ed4ae5cc1ca5490eebccacde7ac78613b9a337cf) wurde die [Apple-Diagnose 52183455298](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298) angefordert. Für diese Fassung sind die 148 nativen Fälle noch nicht bestätigt. Die neuen Bedienwege betreffen Darstellungswechsel, Quellen, die Korrektur einer falschen Annahme und persönliche Eingaben.
+
+Auf [73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52180072361/job/161355145898) brach Xcode die Typprüfung in LernreiseView.swift bei Zeile 118 ab. Die vormals zusammenhängende Ansicht ist jetzt in Inhalt, Scrollen, Rahmen, Lebenszyklus, Dialoge, Lernseiten, Werkstätten und Export unterteilt. Der Simulator muss diese Korrektur noch bestätigen. Die früheren Fehler der Stempelanzeige und der sichtbaren Rechenhilfe bleiben bis zur erfolgreichen Gegenprobe offen.
+
+Die Wissenskarten decken einen Ausschnitt ab. Ihre Quellen und eigenen Beispiele sowie die Schutzregeln sind nicht unabhängig freigegeben. Eine bestandene Suchprobe belegt keine Wirkung oder lückenlose Erkennung. Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige fachliche, pädagogische und technische Prüfungen einschliesslich Sicherheit, Datenschutz, Rechten und Barrierefreiheit fehlen. Kein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und kein bestätigter App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 24dbbcb am 27. Dezember 2026
 
 Für [24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24dbbcb5d03f0881729550be24e2fbfe3a2f38da) wurde die [Apple-Diagnose 52181767575](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575) angefordert. Die 146 nativen Fälle sind noch nicht für diesen Stand bestätigt. Die beiden neuen Wege betreffen eine Textaufgabe mit Neustart und eine eigene Teilrechnung.

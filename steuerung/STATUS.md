@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Quellen und Anschlussfragen am 27. Dezember 2026
+
+Aktueller Produktstand [ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ed4ae5cc1ca5490eebccacde7ac78613b9a337cf). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Die [Offline-Fragehilfe](../docs/lehrplan/fragehilfe.md) bietet 24 datierte Wissenskarten, 134 Suchformen, 48 Querverweise, drei Erklärungstiefen, typische Irrtümer, Zeichenaufträge und verdeckte Vergleiche. Im geschützten Bericht stehen alle Quellen ohne Nutzungsbezug. Fragen und Skizzen werden nicht in den Lernstand übernommen.
+- Eine gewählte Lernseite unterstützt Anschlussfragen. Bei «teilen» fragt die Suche nach der Bedeutung. Die Schutzregeln berücksichtigen weitere Hilferufe und Kontaktangaben. Die umgekehrte Formfrage, Zahleneigenschaften und mehrdeutige Übersetzungen haben eigene Kontrollen.
+- Die zusätzliche Gegenprobe umfasst 288 Folgen mit 2’016 Eingaben. Die anfängliche Abweichung im Vergleich zu Fakt und Meinung ist korrigiert und über alle zwölf Profile nachgeprüft. 920 Swift-Tests in 97 Suites lokal bestanden, beide Berichte abgeglichen. 330 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 151 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die zwei Stufenlisten, 276 Hefte und 47 Lesestände sind abgeglichen.
+- Der Xcode-Abbruch bei der Typprüfung der Lernreise auf 73e7da9 führte zur Aufteilung der Ansicht. Die [Apple-Diagnose 52183455298](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298) bindet 920 Pakettests, 39 Speicherfälle, drei Tonprüfungen und 106 Oberflächenfälle an ed4ae5c. [Apple-Ausführung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Textaufgaben und mehrteilige Rechenwege am 27. Dezember 2026
 
-Aktueller Produktstand [24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24dbbcb5d03f0881729550be24e2fbfe3a2f38da). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24dbbcb5d03f0881729550be24e2fbfe3a2f38da). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [48 Sachfragen](../docs/lehrplan/hausaufgaben.md) in 24 Paaren für alle sechs Klassen sowie ein eigener Weg ab Text, erster Idee oder Skizze. Trennung von Bedeutungen und Rechenzeichen, Rollen der beiden Anzahlen, Bild, Hilfen, Gegenrechnung und zweiter Situation. Ein Weg lässt sich ausdrücklich aufs Hausblatt übernehmen und mit diesem speichern. Bei eigenen Aufträgen beurteilt die App weder den Text noch die Skizze.
 - [Rechenschritte](../produkt/Packages/Sources/TaskEngine/Rechenschritte.swift) erlauben Punkt vor Strich, Klammern, exakte Dezimalwerte, eigene Teilrechnungen, Korrektur und neue Varianten. Die Messhilfe unterscheidet grosse und kleine Einheitenzeichen. Die Bruchwerkstatt fragt bei mehrdeutiger Schreibweise nach. Die Zahlenhilfe trennt die Rückmeldung zur Gegenfrage von der Auflösung.
