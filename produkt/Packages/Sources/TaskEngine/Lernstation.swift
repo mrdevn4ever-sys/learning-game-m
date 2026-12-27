@@ -6,6 +6,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public let code, titel, ziel, wissen, auftrag, tipp, schritt, beispiel: String
     public let frage, warum, wechsel, pruefen, grenze: String
     public let impuls: String?
+    public let vorwissen, befund, begriff: String?
     public let wort, sinn: String?
     public let varianten: [String]?
     public let zielsprache: Bool?
@@ -14,6 +15,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var id: String { "station-" + code + "-v1" }
     public var fach: Reisefach {
         switch code.prefix(4) {
+        case "NMG.": .nmg
         case "FS1E", "FS2E": .englisch
         case "FS1F", "FS2F": .franzoesisch
         default: code.hasPrefix("D.") ? .deutsch : .mathematik
@@ -29,8 +31,26 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var fremdsprache: Bool { kanton != nil }
     public func passt(in ort: Reisekanton) -> Bool { kanton == nil || kanton == ort }
     public var hörtext: Bool { code.hasPrefix("D.1.") || (fremdsprache && code.dropFirst(4).hasPrefix(".1.")) }
-    public var aufbau: String { String(code.dropLast(2)) }
+    public var aufbau: String { String(code.prefix(upTo: code.lastIndex(of: ".") ?? code.endIndex)) }
+    public var forschen: Bool { fach == .nmg }
+    public var strang: String { String(code.dropLast()) }
     public var bereich: String {
+        if forschen {
+            switch code.dropFirst(4).prefix(while: { $0 != "." }) {
+            case "1": return "Körper und Identität"
+            case "2": return "Tiere, Pflanzen und Lebensräume"
+            case "3": return "Stoffe, Energie und Bewegung"
+            case "4": return "Sinne und Naturphänomene"
+            case "5": return "Technik im Alltag"
+            case "6": return "Arbeit, Handel und Konsum"
+            case "7": return "Lebensweisen und Begegnungen"
+            case "8": return "Orte und Orientierung"
+            case "9": return "Zeit und Geschichte"
+            case "10": return "Gemeinschaft und Mitbestimmung"
+            case "11": return "Werte und offene Fragen"
+            default: return "Religionen und Weltanschauungen"
+            }
+        }
         if fremdsprache {
             switch code.dropFirst(5).first {
             case "1": return "Hören"
@@ -93,8 +113,25 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
               }) else { return [] }
         return daten
     }()
+    public static let natur: [Self] = {
+        var daten = [Self]()
+        for text in [natur1, natur2, natur3, natur4] {
+            guard let teil = try? JSONDecoder().decode([Self].self, from: Data(text.utf8)) else { return [] }
+            daten += teil
+        }
+        guard daten.count == 304, Set(daten.map(\.code)).count == daten.count,
+              daten.allSatisfy({ s in
+                  s.forschen && (1...6).contains(s.klasse) && s.impuls?.isEmpty == false &&
+                  s.vorwissen?.isEmpty == false && s.befund?.isEmpty == false && s.begriff?.isEmpty == false &&
+                  s.antworten.count == 2 && s.antworten.indices.contains(s.richtig) && !s.zahlenfrage &&
+                  s.eindeutigeSachantworten
+              }) else { return [] }
+        return daten
+    }()
+
     public static func liste(_ fach: Reisefach) -> [Self] {
         switch fach {
+        case .nmg: natur
         case .mathematik: alle
         case .deutsch: deutsch
         case .englisch, .franzoesisch: fremd.filter { $0.fach == fach }
@@ -102,7 +139,10 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         }
     }
     private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch + fremd).map { ($0.code, $0) })
-    public static func finden(_ code: String) -> Self? { index[code] }
+    private static let nmgIndex = Dictionary(uniqueKeysWithValues: natur.map { ($0.code, $0) })
+    public static func finden(_ code: String) -> Self? {
+        code.hasPrefix("NMG.") ? nmgIndex[code] : index[code]
+    }
     public static func angebot(_ ort: Reisekanton, _ klasse: Int, fach: Reisefach = .mathematik) -> [Self] {
         guard ort.fächer(stufe: klasse).contains(fach) else { return [] }
         return liste(fach).filter { $0.klasse == klasse && $0.passt(in: ort) }
@@ -110,7 +150,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
 
     public func enthält(_ suche: String) -> Bool {
         let s = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        return s.isEmpty || [titel, bereich, ziel, wissen, auftrag, code, wort ?? "", sinn ?? ""].contains { $0.localizedStandardContains(s) }
+        return s.isEmpty || [titel, bereich, ziel, wissen, auftrag, code, wort ?? "", sinn ?? "", begriff ?? "", vorwissen ?? ""].contains { $0.localizedStandardContains(s) }
     }
 
     public enum Eingabe: Codable, Equatable, Sendable {
@@ -154,6 +194,22 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             .replacingOccurrences(of: " !", with: "!")
     }
 
+    /// Nur bei diesen Sachfragen sind Grossschreibung, Zwischenräume
+    /// und der einfache Schlusspunkt kein Lernziel. Einheiten, Akzente,
+    /// Verneinungen und die Wortfolge werden nicht entfernt.
+    private static func sachform(_ s: String) -> String {
+        var text = schreibform(s).lowercased()
+        if text.last == "." { text.removeLast() }
+        return text
+    }
+
+    private var eindeutigeSachantworten: Bool {
+        guard let varianten, (1...3).contains(varianten.count) else { return false }
+        let formen = (antworten + varianten).map(Self.sachform)
+        return Set(formen).count == formen.count && !formen.contains("") &&
+            (antworten + varianten).allSatisfy { $0.utf8.count <= 600 }
+    }
+
     public func lesen(_ text: String) -> Eingabe? {
         guard text.utf8.count <= 600 else { return nil }
         if zahlenfrage {
@@ -163,6 +219,11 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             return .zahl(.anderer)
         }
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if forschen {
+            let gesucht = Self.sachform(s)
+            if let i = antworten.firstIndex(where: { Self.sachform($0) == gesucht }) { return .wort(i) }
+            return varianten?.contains(where: { Self.sachform($0) == gesucht }) == true ? .umschreibung : nil
+        }
         if fremdsprache {
             let gesucht = Self.schreibform(s)
             if let i = antworten.firstIndex(where: { Self.schreibform($0) == gesucht }) { return .wort(i) }
@@ -182,8 +243,12 @@ public extension Werkstattregister {
     }
     func ohneSprachbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitSprachstation(code) == nil }
     func mitSprachstation(_ code: String) -> Lernstation? {
+        code.hasPrefix("NMG.") ? nil : mitForschung(code)
+    }
+    func ohneForschungsbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitForschung(code) == nil }
+    func mitForschung(_ code: String) -> Lernstation? {
         guard let auftrag = Lernstation.finden(code), auftrag.passt(in: kanton),
-              let zeile = plan.zeilen.first(where: { $0.code == auftrag.aufbau }),
+              let zeile = plan.zeilen.first(where: { z in z.code == auftrag.aufbau && z.stufen.contains { z.verweis($0) == code } }),
               plan.passt(zeile.fach, zu: auftrag.fach),
               plan.stufen(zeile, zyklus: auftrag.klasse <= 2 ? 1 : 2).contains(where: { zeile.verweis($0) == code }),
               kanton.fächer(stufe: auftrag.klasse).contains(auftrag.fach) else { return nil }

@@ -16,6 +16,7 @@ struct LernsucheView: View {
     @State private var bruchaufgabe: Bruchwerkstatt?
     @State private var nummer = 0
     @State private var karten = [Lernstation]()
+    @State private var sachwissen = [Lernstation]()
     private var profil: String { "\(kanton.rawValue)-\(stufe)" }
 
     var body: some View {
@@ -30,7 +31,7 @@ struct LernsucheView: View {
                     .privacySensitive()
                     .submitLabel(.search)
                     .onChange(of: frage) {
-                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = [] }
+                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = []; sachwissen = [] }
                     }
                     .onSubmit { suchen(frage) }
                     .accessibilityIdentifier("lernsuche-frage")
@@ -57,6 +58,13 @@ struct LernsucheView: View {
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
             } else {
+                if !sachwissen.isEmpty {
+                    Section("Im Sachlexikon") {
+                        ForEach(sachwissen) { s in
+                            Sachbeleg(station: s)
+                        }
+                    }
+                }
                 if !karten.isEmpty {
                     Section("Aus deinem Wortschatz") {
                         ForEach(karten) { s in
@@ -115,6 +123,7 @@ struct LernsucheView: View {
                 beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
                 beispiel("48 ÷ 6", "divide")
                 beispiel("Ist 7 eine gerade Zahl?", "number")
+                beispiel("Was ist ein Merkmal?", "leaf.fill")
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
                 beispiel("Vermuten und nachforschen", "lightbulb")
                 beispiel("Praktisch üben", "hand.tap")
@@ -146,14 +155,14 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchrechnung")
                 }
-            } else if karten.isEmpty {
+            } else if karten.isEmpty && sachwissen.isEmpty {
                 Section("Das weiss ich aus diesen Lernseiten nicht.") {
                     Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
                     beispiel("Wasser", "drop")
                 }
                 .accessibilityIdentifier("lernsuche-offen")
             }
-        case .ähnlich where !karten.isEmpty: EmptyView()
+        case .ähnlich where !karten.isEmpty || !sachwissen.isEmpty: EmptyView()
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -247,8 +256,10 @@ struct LernsucheView: View {
         guard let index else { return }
         schreibt = false
         frage = ""
-        ergebnis = index.frage(text)
-        karten = index.sprachkarten(text)
+        let fund = index.nachschlagen(text)
+        ergebnis = fund.antwort
+        karten = fund.sprache
+        sachwissen = fund.sachwissen
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
         bruchaufgabe = ergebnis == .unbekannt ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
@@ -258,6 +269,7 @@ struct LernsucheView: View {
         frage = ""
         ergebnis = .leer
         karten = []
+        sachwissen = []
         bruchaufgabe = nil
         nummer += 1
     }

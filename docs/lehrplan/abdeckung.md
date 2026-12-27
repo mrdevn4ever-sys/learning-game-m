@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Mit Englisch und Französisch am 27. Dezember 2026
+## Mit Natur, Mensch, Gesellschaft am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 926 | 355 |
+| Deutschsprachiges Bern | 1’281 | 926 | 355 |
+
+In [Natur, Mensch, Gesellschaft](natur-entdecken.md) ergänzen 304 Stationen die 47 früheren Zuordnungen. Der [Stufenvergleich](../../produkt/Packages/Tests/TaskEngineTests/NaturstationTests.swift) zählt beide Kantone separat. Er vergleicht die Menge der neuen Verweise mit dem Stand vor diesen Stationen. Die Stränge Wetter und Naturgefahren sowie Elektrizität und Magnetismus werden über ihren vollständigen Code unterschieden.
+
+In jedem Profil bleiben für Bewegung und Sport 150, Musik 110, Bildnerisches Gestalten 54 sowie Textiles und Technisches Gestalten 41 Stufen ohne präzise Zuordnung. Die 1’281 Stufen umfassen die ersten beiden Zyklen einschliesslich Kindergarten. Die Zahl 926 enthält auch Vorschläge und Teilbezüge. Sie belegt weder die vollständige Bearbeitung aller Teilhandlungen noch die Lernwirkung. Die bisherige [Prüfung mit 64 Anwendungen](kapitel.md) zählt separat.
+
+## Vorheriger Stand mit Englisch und Französisch
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

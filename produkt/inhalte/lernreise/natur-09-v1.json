@@ -1,0 +1,698 @@
+[
+  {
+    "code": "NMG.9.1.b",
+    "klasse": 2,
+    "titel": "Die Uhr im Jahresrad",
+    "ziel": "Du ordnest einen Termin im Jahreskreis ein und liest eine volle Stunde ab.",
+    "vorwissen": "Du kennst die vier Jahreszeiten.",
+    "wissen": "Ein Jahreskreis zeigt das Jahr als Rad. Nach dem Winter beginnt im Rad wieder der Frühling. Zur vollen Stunde zeigt der lange Uhrzeiger auf die Zwölf.",
+    "impuls": "Das Blätterfest steht im Jahresrad. Wann könnte es beginnen?",
+    "befund": "Das Fest liegt zwischen Sommer und Winter im Herbstfeld. Auf der Uhr steht der kurze Zeiger auf der Drei und der lange auf der Zwölf.",
+    "auftrag": "Zeichne ein Rad mit den vier Jahreszeiten. Trage das Fest mit Uhrzeit ein. Was passt zu deinem Tipp?",
+    "tipp": "Lies für die Stunde den kurzen Zeiger.",
+    "schritt": "Schreibe Frühling und dann Sommer ins Rad.",
+    "beispiel": "Nach dem Sommer trage ich im Herbst das Fest um drei Uhr ein. Danach folgt der Winter.",
+    "frage": "Der kurze Zeiger zeigt auf die Acht, der lange auf die Zwölf. Welche Zeit ist es?",
+    "antworten": [
+      "Es ist zwölf Uhr.",
+      "Es ist acht Uhr."
+    ],
+    "richtig": 1,
+    "warum": "Der lange Zeiger auf der Zwölf zeigt die volle Stunde an. Die Acht gibt die Stunde an.",
+    "wechsel": "Ein Fest liegt zwischen Winter und Sommer. Der kurze Zeiger zeigt auf die Zehn, der lange auf die Zwölf. Wo und wann trägst du es ein?",
+    "pruefen": "Ich setze es um zehn Uhr in den Frühling. Der Frühling liegt zwischen Winter und Sommer.",
+    "grenze": "Das Lesen von Zwischenzeiten auf der Uhr wird nicht erfasst.",
+    "begriff": "Jahreskreis",
+    "varianten": [
+      "Die Uhr zeigt acht Uhr.",
+      "Es ist 8 Uhr."
+    ]
+  },
+  {
+    "code": "NMG.9.1.c",
+    "klasse": 1,
+    "titel": "Klatschen mit Pause",
+    "ziel": "Du führst eine kleine Folge aus und schätzt, was länger dauert.",
+    "vorwissen": "Du kannst bis drei zählen.",
+    "wissen": "Die Dauer sagt, wie lange etwas geht. Ein langer Ton braucht mehr Zeit als ein kurzer Ton.",
+    "impuls": "Im Spiel klatschst du einmal. Dann summst du langsam bis drei. Was dauert wohl länger?",
+    "befund": "Die Spielpuppe klatscht kurz und zählt dabei bis eins. Danach summt sie drei gleich lange Zählzeiten.",
+    "auftrag": "Mache die Folge nach. Vergleiche dein Zeitgefühl mit deinem Tipp und den Zählzeiten.",
+    "tipp": "Bleibe beim gleichen Takt.",
+    "schritt": "Klatsche beim ersten Zählen.",
+    "beispiel": "Ich klatsche kurz und summe danach. Das Summen fühlt sich länger an und hat drei Zählzeiten.",
+    "frage": "Ein Kind winkt vier Schläge lang. Dann nickt es zwei Schläge lang. Der Takt bleibt gleich. Was dauert länger?",
+    "antworten": [
+      "Das Winken dauert länger.",
+      "Das Nicken dauert länger."
+    ],
+    "richtig": 0,
+    "warum": "Das Kind winkt vier Schläge lang. Das ist doppelt so lange, wie es nickt.",
+    "wechsel": "Tippe einmal kurz auf den Tisch und male dann langsam einen grossen Kreis in die Luft. Was fühlt sich länger an?",
+    "pruefen": "Bei mir dauert der langsame Kreis länger. Ich bewege die Hand länger als beim kurzen Tippen.",
+    "grenze": "Ein genaues Messen in Sekunden wird nicht geprüft.",
+    "begriff": "Dauer",
+    "varianten": [
+      "Das Kind winkt länger, als es nickt.",
+      "Winken dauert doppelt so lange wie Nicken."
+    ]
+  },
+  {
+    "code": "NMG.9.1.d",
+    "klasse": 3,
+    "titel": "Zwei Tage im Stundenplan",
+    "ziel": "Du unterscheidest feste Teile eines Tages von wechselnden Tätigkeiten.",
+    "vorwissen": "Du kannst zwei Reihenfolgen vergleichen.",
+    "wissen": "Ein Tagesablauf zeigt, was im Lauf eines Tages nacheinander geschieht. Eine Pause kann jeden Tag zur gleichen Zeit stattfinden.",
+    "impuls": "Die Puppenschule vergleicht Montag und Dienstag. Welche Teile könnten jeden Tag gleich sein?",
+    "befund": "Am Montag gibt es um acht Lesen, um neun Pause und um zehn Musik. Am Dienstag gibt es um acht Lesen, um neun Pause und um zehn Sport.",
+    "auftrag": "Lege die beiden Tage als Reihen an. Markiere, was zu deiner Idee passt und was sich ändert.",
+    "tipp": "Vergleiche dieselbe Uhrzeit an beiden Tagen.",
+    "schritt": "Schreibe zuerst untereinander, was um acht geschieht.",
+    "beispiel": "An beiden Tagen wird zuerst gelesen. Auch die Pause bleibt gleich. Um zehn wechselt das Fach von Musik zu Sport.",
+    "frage": "Am Mittwoch beginnt das Ballspiel um zwei Uhr, am Donnerstag um drei Uhr. Was verändert sich?",
+    "antworten": [
+      "Die Art der Tätigkeit ändert sich.",
+      "Die Anfangszeit ändert sich."
+    ],
+    "richtig": 1,
+    "warum": "An beiden Tagen wird Ball gespielt. Am Donnerstag beginnt das Spiel eine Stunde später.",
+    "wechsel": "Im Ferienlager folgt auf das Frühstück montags Basteln, dienstags Wandern. Beide Tage enden mit Vorlesen. Stelle feste und wechselnde Teile dar.",
+    "pruefen": "Ich beginne beide Reihen mit dem Frühstück und beende sie mit Vorlesen. Nur die Mitte unterscheidet sich.",
+    "grenze": "Längerfristige Tagesmuster ausserhalb der vorgegebenen Pläne bleiben offen.",
+    "begriff": "Tagesablauf",
+    "varianten": [
+      "Am Donnerstag beginnt das Spiel eine Stunde später.",
+      "Die Uhrzeit für den Spielbeginn wechselt."
+    ]
+  },
+  {
+    "code": "NMG.9.1.e",
+    "klasse": 4,
+    "titel": "Wie lang dauert der Stern?",
+    "ziel": "Du schätzt und misst die Dauer einer Handlung in Zählzeiten und zeichnest sie ein.",
+    "vorwissen": "Du kannst gleichmässig zählen.",
+    "wissen": "Ein Zeitstrahl stellt Zeit als Linie dar. Gleich lange Abschnitte stehen für gleich viel Zeit. Drei Zählzeiten brauchen daher drei gleich lange Abschnitte.",
+    "impuls": "Zeichne gleich einen Stern in die Luft. Wie viele ruhige Zählzeiten wirst du wohl brauchen?",
+    "befund": "Im Probedurchgang der Spielfigur dauert der Stern fünf Zählzeiten. Ein Kreis dauert bei gleichem Takt drei.",
+    "auftrag": "Zeichne jetzt deinen Stern und zähle gleichmässig mit. Vergleiche Schätzung und Messung. Zeichne für deinen Stern und den Probestern je einen Zeitstrahl.",
+    "tipp": "Beginne beide Linien bei null.",
+    "schritt": "Setze für jede Zählzeit einen Strich im gleichen Abstand.",
+    "beispiel": "Bei einer Schätzung von vier und sechs gezählten Takten wäre meine Linie zwei Abschnitte länger als gedacht und einen länger als die Probe.",
+    "frage": "Auf einem Zeitstrahl steht jeder Abschnitt für zwei Zählzeiten. Eine Drehung dauert vier Zählzeiten. Wie viele Abschnitte brauchst du?",
+    "antworten": [
+      "Ich brauche zwei Abschnitte.",
+      "Ich brauche vier Abschnitte."
+    ],
+    "richtig": 0,
+    "warum": "Zwei Zählzeiten pro Abschnitt ergeben in zwei Abschnitten vier Zählzeiten. Vier Abschnitte ergäben acht.",
+    "wechsel": "Ein Spielzug dauert sechs Schläge, der nächste zwei. Zeichne beide nacheinander mit einem Abschnitt je Schlag.",
+    "pruefen": "Nach sechs Abschnitten markiere ich den Wechsel. Zwei weitere ergeben insgesamt acht.",
+    "grenze": "Die Messung mit einer Stoppuhr bleibt ungeprüft.",
+    "begriff": "Zeitstrahl",
+    "varianten": [
+      "Zwei Abschnitte reichen für die Drehung.",
+      "Ich zeichne 2 Abschnitte."
+    ]
+  },
+  {
+    "code": "NMG.9.1.g",
+    "klasse": 5,
+    "titel": "Vier Fenster in die Zeit",
+    "ziel": "Du ordnest ausgewählte Epochen der europäischen Geschichte auf einer Zeitlinie.",
+    "vorwissen": "Du kannst früher und später unterscheiden.",
+    "wissen": "Eine Epoche ist ein längerer Abschnitt der Geschichte. Die Grenzen zwischen Epochen können je nach Region verschieden sein.",
+    "impuls": "Für ein Zeitband liegen die Karten Mittelalter, Steinzeit, Neuzeit und Antike bereit. Wie würdest du sie anordnen?",
+    "befund": "Die Museumshilfe nennt die Steinzeit als früheste der vier. In dieser Übersicht folgt das Mittelalter auf die Antike und liegt vor der Neuzeit.",
+    "auftrag": "Lege die Reihenfolge gedanklich von links nach rechts. Prüfe sie an deiner ersten Ordnung. Lass Platz für ausgelassene Zeiten.",
+    "tipp": "Suche zuerst die Karte zwischen Antike und Neuzeit.",
+    "schritt": "Setze die Steinzeit ganz nach links.",
+    "beispiel": "Meine Linie beginnt mit der Steinzeit. Mit Abstand folgen Antike, Mittelalter und Neuzeit. Die vier Karten zeigen nur eine Auswahl.",
+    "frage": "Die Neuzeit folgt auf das Mittelalter. Auf der Zeitlinie stehen frühere Zeiten weiter links. Welche der beiden Karten liegt weiter links?",
+    "antworten": [
+      "Die Karte zur Neuzeit liegt weiter links.",
+      "Die Karte zum Mittelalter liegt weiter links."
+    ],
+    "richtig": 1,
+    "warum": "Das Mittelalter war vor der Neuzeit. Deshalb liegt seine Karte auf der Zeitlinie weiter links.",
+    "wechsel": "Das Museum ordnet ein römisches Theater der Antike und einen Hof der Jungsteinzeit zu. Die Jungsteinzeit liegt vor der Antike. Zeichne die Reihenfolge.",
+    "pruefen": "Ich trage links den Hof ein und weiter rechts das Theater. Ihre Epochen geben die Reihenfolge vor.",
+    "grenze": "Eine genaue Datierung der Epochengrenzen wird nicht verlangt.",
+    "begriff": "Epoche",
+    "varianten": [
+      "Links von der Neuzeit steht das Mittelalter.",
+      "Weiter links liegt das Mittelalter."
+    ]
+  },
+  {
+    "code": "NMG.9.1.h",
+    "klasse": 6,
+    "titel": "Drei Karten zur Schweiz",
+    "ziel": "Du ordnest historische Ereignisse anhand ihrer Jahreszahlen ein und vergleichst Zeitabstände.",
+    "vorwissen": "Du kannst Jahreszahlen voneinander abziehen.",
+    "wissen": "Ein Zeitabstand gibt an, wie viel Zeit zwischen zwei Punkten liegt. Zwischen 1800 und 1850 liegen fünfzig Jahre.",
+    "impuls": "Für ein Zeitband sind Bundesbrief, Gründung des Bundesstaats und Einführung des Frauenstimmrechts auf Bundesebene vorgesehen. Welches Ereignispaar liegt zeitlich näher beisammen?",
+    "befund": "Der Bundesbrief trägt das Jahr 1291. Der Bundesstaat entstand 1848. Das Frauenstimmrecht auf Bundesebene wurde 1971 angenommen.",
+    "auftrag": "Zeichne eine Zeitlinie und ordne die Karten mit ungefähr passenden Abständen ein. Prüfe die Vermutung rechnerisch.",
+    "tipp": "Vergleiche zwei Differenzen.",
+    "schritt": "Ziehe zuerst 1291 von 1848 ab.",
+    "beispiel": "Bis 1848 liegen 557 Jahre. Bis 1971 folgen 123 Jahre. Darum rücken die beiden späteren Karten näher zusammen.",
+    "frage": "Eine Abstimmung war 1959, eine zweite 1971. Welcher Abstand liegt zwischen den Jahreszahlen?",
+    "antworten": [
+      "Es sind zweiundzwanzig Jahre.",
+      "Es sind zwölf Jahre."
+    ],
+    "richtig": 1,
+    "warum": "Ein Jahr führt zu 1960, weitere elf zu 1971. Das ergibt zwölf.",
+    "wechsel": "Die erste Bundesverfassung stammt von 1848, spätere von 1874 und 1999. Platziere die mittlere Karte passend.",
+    "pruefen": "1874 liegt 26 Jahre nach 1848 und 125 vor 1999. Es liegt deshalb näher bei 1848.",
+    "grenze": "Die historischen Ursachen der Ereignisse werden nicht untersucht.",
+    "begriff": "Zeitabstand",
+    "varianten": [
+      "Der Abstand beträgt zwölf Jahre.",
+      "Zwischen den Jahreszahlen liegen 12 Jahre."
+    ]
+  },
+  {
+    "code": "NMG.9.2.a",
+    "klasse": 2,
+    "titel": "Drei Kinderbilder im Album",
+    "ziel": "Du erzählst eine erfundene Familiengeschichte über drei Generationen.",
+    "vorwissen": "Du kannst drei Ereignisse der Reihe nach erzählen.",
+    "wissen": "Eine Generation ist hier eine Stufe in einer Familie. Ein Kind, sein Vater und seine Grossmutter gehören zu drei Generationen.",
+    "impuls": "In Malis Spielalbum sind drei Kinder mit demselben Holzpferd zu sehen. Wie könnten sie verbunden sein?",
+    "befund": "Das älteste Bild zeigt Oma Liv als Kind. Später spielt ihre Tochter Ava damit. Das neueste Bild zeigt Avas Kind Mali, das zuerst krabbelte und jetzt läuft.",
+    "auftrag": "Erzähle als Mali von den drei Bildern und vom Grösserwerden. Was passte zu deiner ersten Idee?",
+    "tipp": "Die drei Bilder zeigen Kinder aus verschiedenen Zeiten.",
+    "schritt": "Beginne mit «Meine Oma Liv …»",
+    "beispiel": "Meine Oma Liv spielte als Kind mit dem Pferd. Danach kam meine Mutter Ava. Jetzt laufe ich schon und ziehe es hinter mir her.",
+    "frage": "Rin ist Leos Vater. Sam ist Rins Vater. Wer gehört zur ältesten der drei Generationen?",
+    "antworten": [
+      "Sam gehört dazu.",
+      "Leo gehört dazu."
+    ],
+    "richtig": 0,
+    "warum": "Sam ist der Vater von Leos Vater und damit Leos Grossvater.",
+    "wechsel": "Opa Tom, seine Tochter Lia und ihr Kind Kim lernen nacheinander dasselbe Lied. Erzähle als Kim.",
+    "pruefen": "Zuerst lernte Opa Tom das Lied. Danach lernte es meine Mutter Lia. Jetzt singe ich es auch.",
+    "grenze": "Die eigene Familiengeschichte des Kindes wird nicht erhoben.",
+    "begriff": "Generation",
+    "varianten": [
+      "Sam gehört zur ältesten Generation.",
+      "Das ist Sam, Leos Grossvater."
+    ]
+  },
+  {
+    "code": "NMG.9.2.b",
+    "klasse": 1,
+    "titel": "Zwei Taschen für die Schule",
+    "ziel": "Du vergleichst einen alten und einen neuen Gegenstand.",
+    "vorwissen": "Du kannst Farben und Teile benennen.",
+    "wissen": "Ein Verschluss hält etwas zu. Ein Knopf kann der Verschluss einer Tasche sein.",
+    "impuls": "Im Spielmuseum stehen eine alte und eine neue Schultasche. Was könnte bei beiden gleich sein?",
+    "befund": "Beide haben zwei Träger. Die alte hat eine Schnalle. Die neue hat einen Reissverschluss.",
+    "auftrag": "Zeige zwei Träger mit den Händen. Erzähle, was gleich blieb und was anders ist. Was hast du vermutet?",
+    "tipp": "Achte auf das Zumachen.",
+    "schritt": "Beginne mit «Beide Taschen haben …»",
+    "beispiel": "Beide Taschen haben zwei Träger. Zum Schliessen hat nur die alte eine Schnalle.",
+    "frage": "Ein alter Becher ist blau und rund. Ein neuer ist rot und rund. Was ist gleich?",
+    "antworten": [
+      "Die Farbe ist gleich.",
+      "Die Form ist gleich."
+    ],
+    "richtig": 1,
+    "warum": "Rund sind beide. Blau und Rot sind verschiedene Farben.",
+    "wechsel": "Ein alter Ball hat Streifen. Ein neuer hat Punkte. Beide rollen. Vergleiche sie.",
+    "pruefen": "Die Muster sind verschieden. Rollen können beide Bälle.",
+    "grenze": "Die zeitliche Einordnung unbekannter Gegenstände bleibt offen.",
+    "begriff": "Verschluss",
+    "varianten": [
+      "Beide Becher sind rund.",
+      "Die Becher haben dieselbe Form."
+    ]
+  },
+  {
+    "code": "NMG.9.2.c",
+    "klasse": 2,
+    "titel": "Das Sonntagslied",
+    "ziel": "Du erzählst, was beim Grösserwerden gleich bleibt und was sich verändert.",
+    "vorwissen": "Du kannst zwei Zeitpunkte vergleichen.",
+    "wissen": "Eine Gewohnheit ist etwas, das jemand immer wieder tut. Eine Familie liest zum Beispiel jeden Abend vor.",
+    "impuls": "Im Puppenhaus singt die Familie jeden Sonntag. Was könnte sich ändern, wenn das kleine Kind grösser wird?",
+    "befund": "Früher hörte Jori auf dem Schoss nur zu. Heute singt Jori selbst mit. Es ist noch immer dasselbe Lied am Sonntag.",
+    "auftrag": "Spiele Jori früher und heute. Nenne etwas Gleiches und etwas Neues. Vergleiche mit deiner Idee.",
+    "tipp": "Achte auf Lied und Stimme.",
+    "schritt": "Spiele zuerst das Zuhören vor.",
+    "beispiel": "Früher hörte ich zu, jetzt singe ich mit. Das Sonntagslied ist geblieben.",
+    "frage": "Früher sass Mika beim Essen auf einem hohen Stuhl. Heute sitzt Mika auf einem neuen, niedrigen Stuhl am selben Tisch. Was blieb gleich?",
+    "antworten": [
+      "Der Tisch blieb gleich.",
+      "Der Stuhl blieb gleich."
+    ],
+    "richtig": 0,
+    "warum": "Mika hat einen neuen Stuhl bekommen. Der Tisch ist noch derselbe.",
+    "wechsel": "Die Spielfamilie besucht jedes Jahr den See. Früher fuhr Nuri im Wagen mit, heute geht Nuri zu Fuss. Erzähle den Wandel.",
+    "pruefen": "Das Ziel bleibt der See. Nuri kommt nun auf eigenen Füssen mit.",
+    "grenze": "Die Reflexion über eigene familiäre Veränderungen bleibt offen.",
+    "begriff": "Gewohnheit",
+    "varianten": [
+      "Mika sitzt noch am selben Tisch.",
+      "Der Tisch ist derselbe geblieben."
+    ]
+  },
+  {
+    "code": "NMG.9.2.e",
+    "klasse": 4,
+    "titel": "Zwei Mahlzeiten mit Abstand",
+    "ziel": "Du vergleichst das Beschaffen von Nahrung in der Altsteinzeit und heute.",
+    "vorwissen": "Du kannst Tätigkeiten nach ihrem Zweck ordnen.",
+    "wissen": "Die Altsteinzeit ist der älteste Abschnitt der Steinzeit. Menschen lebten damals unter anderem von Jagd, Fischfang und dem Sammeln essbarer Pflanzen.",
+    "impuls": "Im Museum stehen zwei erfundene Essenskörbe aus verschiedenen Zeiten. Welche Gemeinsamkeit vermutest du?",
+    "befund": "Im Korb einer Gruppe aus der Altsteinzeit liegen gesammelte Beeren und gefangener Fisch. Im heutigen Beispiel wurden Beeren und Fisch in einem Laden gekauft.",
+    "auftrag": "Vergleiche Inhalt und Herkunft. Prüfe deine Idee und erkläre, wieso die Beispiele nur einen Ausschnitt zeigen.",
+    "tipp": "Trenne das Essen vom Weg, wie es in den Korb kam.",
+    "schritt": "Unterstreiche gedanklich die Tätigkeiten.",
+    "beispiel": "Beide Körbe enthalten Beeren und Fisch. Die erste Gruppe sammelte und fischte selbst. Heute wurde hier eingekauft. Das gilt für diese beiden Körbe.",
+    "frage": "Eine Gruppe sammelt Heidelbeeren im Wald. Eine andere kauft Heidelbeeren im Laden. Was unterscheidet sich?",
+    "antworten": [
+      "Die Gruppen beschaffen die Beeren unterschiedlich.",
+      "Die Gruppen haben verschiedene Beerensorten."
+    ],
+    "richtig": 0,
+    "warum": "Beide Gruppen haben Heidelbeeren. Die eine sammelt sie selbst, die andere kauft sie.",
+    "wechsel": "Ein früheres Lager wird nach einiger Zeit verlegt. Eine heutige Familie bleibt jahrelang in derselben Wohnung. Vergleiche die Wohnorte.",
+    "pruefen": "Beide Gruppen brauchen einen Platz zum Wohnen. Nur im Lagerbeispiel wechselt der Ort im genannten Zeitraum.",
+    "grenze": "Die Vielfalt altsteinzeitlicher Lebensweisen bleibt ausserhalb des Vergleichs.",
+    "begriff": "Altsteinzeit",
+    "varianten": [
+      "Die einen sammeln die Beeren, die anderen kaufen sie.",
+      "Eine Gruppe sammelt selbst und die andere kauft ein."
+    ]
+  },
+  {
+    "code": "NMG.9.2.f",
+    "klasse": 5,
+    "titel": "Getreide am See",
+    "ziel": "Du beschreibst, wie sich Ernährung und Wohnen in der Steinzeit wandelten.",
+    "vorwissen": "Du kannst dauerhafte und wechselnde Wohnorte unterscheiden.",
+    "wissen": "In der Jungsteinzeit verbreiteten sich in unserer Gegend Ackerbau und Tierhaltung. Viele Menschen lebten länger an einem Ort. Diese Lebensweise heisst Sesshaftigkeit.",
+    "impuls": "Im Modell eines frühen Dorfs am See stehen Häuser neben Feldern. Wie könnte der Anbau den Alltag verändert haben?",
+    "befund": "Die ältere Szene zeigt Gruppen, die Lager wechselten und Nahrung sammelten. Die jüngere zeigt Getreideanbau, Vorräte und Häuser eines Dorfs. Auch dort wurden Beeren gesammelt.",
+    "auftrag": "Erkläre zwei Veränderungen und eine Fortsetzung. Vergleiche mit deiner Vermutung. Verknüpfe Felder und Wohnort vorsichtig.",
+    "tipp": "Zwischen Aussaat und Ernte vergeht Zeit.",
+    "schritt": "Ordne jeder Szene eine Art des Wohnens zu.",
+    "beispiel": "Im Dorf konnten Menschen in der Nähe ihrer Felder bleiben und Vorräte lagern. Der Anbau kam hinzu. Das Sammeln blieb in diesem Beispiel bestehen.",
+    "frage": "In einem Dorf halten die Menschen seit Kurzem Ziegen. Sie sammeln weiterhin Beeren. Welche Aussage passt?",
+    "antworten": [
+      "Tierhaltung und Sammeln kommen zusammen vor.",
+      "Mit der Tierhaltung endet das Sammeln vollständig."
+    ],
+    "richtig": 0,
+    "warum": "Die Menschen sammeln noch immer Beeren. Die Ziegenhaltung ist hinzugekommen.",
+    "wechsel": "Ein älteres Modell zeigt Fischfang, ein jüngeres Fischfang und Getreidefelder. Beschreibe den Wandel ohne Übertreibung.",
+    "pruefen": "Im zweiten Modell ergänzt Ackerbau den Fischfang. Über andere Orte sagen die Modelle nichts Sicheres.",
+    "grenze": "Regionale Unterschiede im zeitlichen Verlauf des Wandels bleiben offen.",
+    "begriff": "Sesshaftigkeit",
+    "varianten": [
+      "Die Menschen halten Ziegen und sammeln Beeren.",
+      "Trotz der Ziegenhaltung sammeln sie weiter Beeren."
+    ]
+  },
+  {
+    "code": "NMG.9.3.a",
+    "klasse": 1,
+    "titel": "Das Ende fehlt",
+    "ziel": "Du erzählst eine Geschichte mit Anfang, Mitte und Schluss.",
+    "vorwissen": "Du kennst die Wörter zuerst und dann.",
+    "wissen": "Die Handlung ist das, was in einer Geschichte passiert. Am Anfang beginnt etwas. In der Mitte geht es weiter. Am Schluss endet es.",
+    "impuls": "Nia sucht im Puppenhaus den Schlüssel. Wie könnte die Geschichte enden?",
+    "befund": "Nia ruft den Bären. Er schaut unter den Teppich. Dort findet er den Schlüssel.",
+    "auftrag": "Erzähle die drei Teile nach. Vergleiche den Schluss mit deiner Idee.",
+    "tipp": "Wer sucht und wer hilft?",
+    "schritt": "Beginne mit Nias Suche.",
+    "beispiel": "Zuerst sucht Nia. Dann schaut der Bär unter den Teppich. Am Ende hat er den Schlüssel.",
+    "frage": "Zuerst fehlt Pia der Hut. Dann sucht sie ihn. Am Ende findet sie ihn. Was gehört zur Mitte?",
+    "antworten": [
+      "Pia sucht den Hut.",
+      "Pia findet den Hut."
+    ],
+    "richtig": 0,
+    "warum": "Pia merkt, dass ihr Hut fehlt. Sie sucht ihn, bevor sie ihn findet.",
+    "wechsel": "Ein Ball rollt weg. Ben läuft hinterher. Lea fängt ihn. Erzähle mit zuerst, dann und am Ende.",
+    "pruefen": "Zuerst rollt der Ball weg. Dann läuft Ben los. Am Ende fängt Lea den Ball.",
+    "grenze": "Eine historische Rekonstruktion aus Quellen wird hier nicht erfasst.",
+    "begriff": "Handlung",
+    "varianten": [
+      "In der Mitte sucht Pia ihren Hut.",
+      "Pia sucht nach dem fehlenden Hut."
+    ]
+  },
+  {
+    "code": "NMG.9.3.b",
+    "klasse": 2,
+    "titel": "Eine Lücke in der Mauer",
+    "ziel": "Du stellst dir anhand von Mauerresten ein früheres Gebäude vor.",
+    "vorwissen": "Du kannst Formen beschreiben.",
+    "wissen": "Eine Ruine ist ein Rest eines früheren Bauwerks. Manchmal stehen noch Teile der Wände.",
+    "impuls": "Im Modell einer alten Burg fehlt viel von der Aussenmauer. Wie könnte der Eingang ausgesehen haben?",
+    "befund": "In einer breiten Lücke stehen links und rechts zwei gleich hohe Steinpfosten. Unten liegt eine flache Schwelle.",
+    "auftrag": "Ergänze die Ruine in einer Zeichnung. Beschreibe, was du siehst und was du passend zu deiner Vermutung ergänzt.",
+    "tipp": "Achte auf die beiden Pfosten.",
+    "schritt": "Zeichne zuerst nur die erhaltenen Steine.",
+    "beispiel": "Zwischen den Pfosten könnte ein Tor gewesen sein. Ich male es gestrichelt. Seine Farbe kenne ich nicht.",
+    "frage": "Bei einer Ausgrabung liegt nur die unterste Steinreihe eines Hauses frei. Was ist direkt zu sehen?",
+    "antworten": [
+      "Die Dachfarbe ist sichtbar.",
+      "Die unterste Reihe ist sichtbar."
+    ],
+    "richtig": 1,
+    "warum": "Du kannst die freigelegten Steine sehen. Welche Farbe das Dach hatte, zeigen sie nicht.",
+    "wechsel": "Von einem Turm bleibt ein runder Mauerring. Beschreibe eine mögliche frühere Form und eine offene Frage.",
+    "pruefen": "Ein runder Turm würde auf den Ring passen. Wie hoch er war, bleibt offen.",
+    "grenze": "Das Bestimmen der ursprünglichen Bauform ist mit den Spuren allein nicht möglich.",
+    "begriff": "Ruine",
+    "varianten": [
+      "Man sieht die unterste Steinreihe des Hauses.",
+      "Nur die unterste Reihe der Steine liegt frei."
+    ]
+  },
+  {
+    "code": "NMG.9.3.c",
+    "klasse": 2,
+    "titel": "Die Schale im Boden",
+    "ziel": "Du leitest aus einem alten Gegenstand eine mögliche Alltagstätigkeit ab.",
+    "vorwissen": "Du kannst beschreiben, wozu ein Ding passt.",
+    "wissen": "Ein Fundstück ist ein entdeckter Gegenstand. Ein alter Knopf kann etwas über Kleidung verraten.",
+    "impuls": "Im Spielmuseum liegt ein Stück gebrannter Ton aus einem alten Dorf. Was könnte es einmal gewesen sein?",
+    "befund": "Das Stück passt an andere Teile. Zusammen bilden sie eine kleine Schale. Innen sind Reste von Getreide zu sehen.",
+    "auftrag": "Prüfe deine erste Idee. Erzähle, wozu Menschen die Schale gebraucht haben könnten und was unklar bleibt.",
+    "tipp": "Denke an die Reste im Inneren.",
+    "schritt": "Nenne zuerst die Form.",
+    "beispiel": "Die Schale könnte Getreide enthalten haben. Ob jemand daraus ass, weiss ich nicht.",
+    "frage": "In einer alten Tasche liegen Nähnadeln und Garn. Welche Tätigkeit passt zu diesen Spuren?",
+    "antworten": [
+      "Musizieren passt dazu.",
+      "Nähen passt dazu."
+    ],
+    "richtig": 1,
+    "warum": "Garn und Nadeln gehören zum Nähen. Ein Instrument wird im Fund nicht beschrieben.",
+    "wechsel": "Bei einer Grabung taucht ein alter Kamm auf. Was kannst du über den Alltag vermuten?",
+    "pruefen": "Jemand könnte damit Haare geordnet haben. Wem er gehörte, zeigt der Kamm allein nicht.",
+    "grenze": "Eine archäologische Datierung von Funden wird nicht geprüft.",
+    "begriff": "Fundstück",
+    "varianten": [
+      "Jemand könnte damit genäht haben.",
+      "Nadeln und Garn deuten aufs Nähen hin."
+    ]
+  },
+  {
+    "code": "NMG.9.3.d",
+    "klasse": 3,
+    "titel": "Ein Tag am alten See",
+    "ziel": "Du entwickelst aus einer Erzählung ein Bild vom Alltag einer früheren Kultur.",
+    "vorwissen": "Du kannst Tätigkeiten aus einem Text heraushören.",
+    "wissen": "Eine Siedlung ist ein Ort, an dem Menschen wohnen. In der Jungsteinzeit gab es Siedlungen an Schweizer Seen.",
+    "impuls": "In einer erfundenen Geschichte erwacht ein Kind vor langer Zeit am See. Was könnte es im Dorf sehen?",
+    "befund": "Die Erzählung spielt in der Jungsteinzeit. Neben den Häusern stehen Körbe mit Getreide. Eine Person bringt Beeren. Am Ufer liegen Fischernetze.",
+    "auftrag": "Beschreibe die Szene aus Sicht des Kindes. Was passt zu deiner Idee? Nenne eine mögliche Tätigkeit zu einem Gegenstand.",
+    "tipp": "Achte auf die Netze.",
+    "schritt": "Beginne mit «Vor den Häusern sehe ich …»",
+    "beispiel": "Ich sehe Getreidekörbe und Beeren. Die Netze könnten zum Fischfang gehören. Wer sie nutzt, erzählt die Geschichte nicht.",
+    "frage": "In einer Dorfgeschichte werden Schafe auf eine Weide geführt. Was wird erzählt?",
+    "antworten": [
+      "Menschen bauen ein Schiff.",
+      "Menschen halten Tiere."
+    ],
+    "richtig": 1,
+    "warum": "Die Schafe und die Weide zeigen Tierhaltung. Vom Schiffbau ist keine Rede.",
+    "wechsel": "Eine andere Szene erzählt von Getreide auf Feldern und Vorräten in Häusern. Beschreibe zwei Tätigkeiten im Dorf.",
+    "pruefen": "Menschen bauen Getreide an. Einen Teil ihrer Nahrung bewahren sie für später auf.",
+    "grenze": "Eine erfundene Szene belegt keinen einzelnen historischen Tagesablauf.",
+    "begriff": "Siedlung",
+    "varianten": [
+      "Die Geschichte erzählt von der Schafhaltung.",
+      "Die Menschen bringen Schafe auf die Weide."
+    ]
+  },
+  {
+    "code": "NMG.9.3.e",
+    "klasse": 4,
+    "titel": "Brot beim römischen Theater",
+    "ziel": "Du verbindest einen Fund, eine Lageangabe und einen Sachtext zu einer historischen Erklärung.",
+    "vorwissen": "Du kannst Beobachtungen von Vermutungen trennen.",
+    "wissen": "Eine historische Quelle ist eine Spur aus der Vergangenheit, etwa eine Münze. Ein heutiger Sachtext kann solche Spuren erklären.",
+    "impuls": "In der Römerstadt Augusta Raurica lag ein Gebäude nahe beim Theater. Wozu könnte es gedient haben?",
+    "befund": "Der Fundbericht nennt einen gut erhaltenen Backofen. Der vereinfachte Plan zeigt das Haus an einer Strasse beim Theater. Ein Museumstext vermutet, dass Vorbeigehende dort Essen bekamen.",
+    "auftrag": "Prüfe deine Idee mit allen drei Informationen. Trenne den gesicherten Fund von der vermuteten Kundschaft.",
+    "tipp": "Der Ofen verrät keine Namen.",
+    "schritt": "Nenne zuerst den ausgegrabenen Gegenstand.",
+    "beispiel": "Der Ofen belegt eine Möglichkeit zum Backen. Die Lage macht Gäste vom Theater denkbar. Wer tatsächlich hier ass, bleibt offen.",
+    "frage": "Ein Fundbericht nennt ein Rad. Im Sachtext steht, es könnte zu einem Wagen gehören. Was ist als Fund belegt?",
+    "antworten": [
+      "Ein Rad wurde gefunden.",
+      "Ein ganzer Wagen wurde gefunden."
+    ],
+    "richtig": 0,
+    "warum": "Das Rad ist der Fund. Der Wagen ist eine mögliche Ergänzung.",
+    "wechsel": "Im Modellarchiv steht ein Fund von Fischernetzen. Der Plan zeigt ein Dorf am See. Der Sachtext vermutet Fischfang. Erkläre die Vermutung.",
+    "pruefen": "Die Netze passen zum Fischfang, und der See liegt nahe. Wie oft gefischt wurde, bleibt offen.",
+    "grenze": "Das eigenständige Lesen eines historischen Originaldokuments wird nicht erfasst.",
+    "begriff": "historische Quelle",
+    "varianten": [
+      "Der Bericht belegt den Fund eines Rades.",
+      "Nur der Fund eines Rads ist belegt."
+    ]
+  },
+  {
+    "code": "NMG.9.3.f",
+    "klasse": 5,
+    "titel": "Zwei Stimmen zu einem Fest",
+    "ziel": "Du erklärst, wie verschiedene Personen dasselbe vergangene Ereignis unterschiedlich erzählen.",
+    "vorwissen": "Du kannst gemeinsame Fakten in zwei Aussagen erkennen.",
+    "wissen": "Eine Perspektive ist die Sicht einer Person auf etwas. Von der Bühne aus fällt anderes auf als aus der letzten Reihe.",
+    "impuls": "Im erdachten Dorfarchiv berichten zwei Menschen über die Eröffnung einer Brücke vor hundert Jahren. Wie könnten sich ihre Berichte unterscheiden?",
+    "befund": "Eine Händlerin lobt den kürzeren Weg zum Markt. Ein Fährmann erzählt, dass er danach weniger Fahrgäste hatte. Beide nennen denselben Eröffnungstag.",
+    "auftrag": "Erzähle den Tag aus beiden Rollen. Vergleiche mit deiner Idee und erkläre, warum beide Berichte zusammenpassen können.",
+    "tipp": "Überlege, was sich im jeweiligen Beruf änderte.",
+    "schritt": "Sammle zuerst den gemeinsamen Anlass.",
+    "beispiel": "Beide erleben die Brückeneröffnung. Die Händlerin spart Zeit. Der Fährmann verliert Kundschaft. Ihre Urteile können deshalb verschieden ausfallen.",
+    "frage": "Ein Zuhörer lobt den Klang beim Konzert von gestern. Eine Musikerin erzählt, wie anstrengend es war. Was unterscheidet ihre Berichte?",
+    "antworten": [
+      "Sie nennen verschiedene Tage für das Konzert.",
+      "Sie betonen verschiedene Erfahrungen."
+    ],
+    "richtig": 1,
+    "warum": "Der Zuhörer achtet auf den Klang, die Musikerin auf die Anstrengung. Beide berichten vom selben Konzert.",
+    "wechsel": "Ein alter Bericht lobt mehr Plätze im neuen Theater. Ein anderer beklagt den Verlust des Gartens am Bauort. Verbinde die Sichtweisen.",
+    "pruefen": "Der Neubau bot mehr Sitzplätze und kostete zugleich Gartenfläche. Die Berichte gewichten diese Folgen verschieden.",
+    "grenze": "Die Zuverlässigkeit echter Zeitzeugenberichte bleibt ungeprüft.",
+    "begriff": "Perspektive",
+    "varianten": [
+      "Er beschreibt den Klang, sie die Anstrengung.",
+      "Die beiden erzählen von verschiedenen Aspekten des Konzerts."
+    ]
+  },
+  {
+    "code": "NMG.9.3.g",
+    "klasse": 6,
+    "titel": "Ein Rückblick mit einem Wunsch",
+    "ziel": "Du erkennst, wie heutige Interessen den Blick auf die Vergangenheit lenken können.",
+    "vorwissen": "Du kannst eine Aussage und einen Wunsch auseinanderhalten.",
+    "wissen": "Ein Interesse ist hier ein Ziel, das jemand verfolgt. Wer ein Haus erhalten möchte, hebt vielleicht seine besondere Geschichte hervor.",
+    "impuls": "Zwei Gruppen gestalten heute Tafeln zur alten Dorfhalle. Weshalb könnten sie andere Erinnerungen auswählen?",
+    "befund": "Der Kulturverein will die Halle bewahren und erzählt von früheren Konzerten. Ein Sportverein wünscht einen Neubau und zeigt Berichte über Platzmangel. Im Archiv stehen beide Themen.",
+    "auftrag": "Ordne Aussagen und heutige Ziele einander zu. Vergleiche mit deiner Vermutung und entwirf eine gemeinsame Tafel.",
+    "tipp": "Eine Auswahl kann einseitig sein, auch wenn die Angaben stimmen.",
+    "schritt": "Frage bei jeder Erinnerung, welchen Wunsch sie unterstützt.",
+    "beispiel": "Die Konzerte sprechen für den Erhalt, der Platzmangel für mehr Raum. Meine Tafel würde beide früheren Erfahrungen nennen.",
+    "frage": "Ein Verein wirbt für die Rückkehr des Markts und zeigt nur alte Bilder voller Stände. Was lässt sich erkennen?",
+    "antworten": [
+      "Die Auswahl passt zu seinem heutigen Ziel.",
+      "Die Bilder belegen jeden früheren Markttag."
+    ],
+    "richtig": 0,
+    "warum": "Die Auswahl zeigt belebte Tage. Über alle anderen Tage gibt sie keine Auskunft.",
+    "wechsel": "Eine Bahninitiative zeigt alte volle Züge. Eine Gegengruppe zeigt leere. Welche Angaben würdest du zur Einordnung suchen?",
+    "pruefen": "Ich würde nach Uhrzeiten, Strecken und Fahrgastzahlen über längere Zeit fragen. Beide Gruppen könnten passende Einzelbilder gewählt haben.",
+    "grenze": "Die tatsächlichen Beweggründe historischer Autorinnen und Autoren bleiben offen.",
+    "begriff": "Interesse",
+    "varianten": [
+      "Die Bilder unterstützen die Werbung für den Markt.",
+      "Der Verein wählt Bilder aus, die für den Markt sprechen."
+    ]
+  },
+  {
+    "code": "NMG.9.4.a",
+    "klasse": 1,
+    "titel": "Die tanzende Bank",
+    "ziel": "Du unterscheidest ein Märchen von einem Bericht über etwas Geschehenes.",
+    "vorwissen": "Du kannst zwei kurze Geschichten verstehen.",
+    "wissen": "Ein Märchen ist eine erfundene Geschichte. Darin kann ein Schuh sprechen.",
+    "impuls": "Im Spielbuch gibt es zwei Geschichten über eine Bank. Welche könnte ausgedacht sein?",
+    "befund": "Im ersten Text tanzt die Bank allein zum Mond. Im zweiten stellen Kinder eine Bank auf. Ein Foto im Spielbuch zeigt die Kinder dabei.",
+    "auftrag": "Erzähle, was erfunden klingt und wofür es im Buch eine Spur gibt. Passt das zu deiner Idee?",
+    "tipp": "Was kann eine normale Bank?",
+    "schritt": "Spiele den Tanz der Bank mit der Hand.",
+    "beispiel": "Der Tanz zum Mond gehört ins Märchen. Zum Aufstellen gibt es im Buch ein Foto.",
+    "frage": "Ein Bleistift singt von selbst ein Lied. Ein Kind malt einen Kreis. Was kann nur in einer Fantasiegeschichte passieren?",
+    "antworten": [
+      "Der Stift singt von selbst.",
+      "Das Kind malt einen Kreis."
+    ],
+    "richtig": 0,
+    "warum": "Ein gewöhnlicher Bleistift kann nicht singen. Einen Kreis zu malen ist für ein Kind möglich.",
+    "wechsel": "Im Heft steht, dass die Klasse ein Bild malte. Das Bild hängt da. Im Märchen flog es als Vogel fort. Trenne die beiden Teile.",
+    "pruefen": "Das Bild ist eine Spur vom Malen. Der Flug als Vogel gehört zum Märchen.",
+    "grenze": "Die Echtheit von Bildern wird nicht überprüft.",
+    "begriff": "Märchen",
+    "varianten": [
+      "Der Bleistift singt ganz von allein.",
+      "Nur in der Fantasie singt der Stift selbst ein Lied."
+    ]
+  },
+  {
+    "code": "NMG.9.4.b",
+    "klasse": 2,
+    "titel": "Warum lacht der Drache?",
+    "ziel": "Du beschreibst, was eine Geschichte bewirken soll und wie sie auf dich wirkt.",
+    "vorwissen": "Du kannst Gefühle benennen.",
+    "wissen": "Die Absicht ist das, was jemand erreichen möchte. Eine Geschichte kann zum Beispiel Mut machen.",
+    "impuls": "Ein kleiner Drache hat seinen grossen Auftritt. Wie könnte die Geschichte auf dich wirken?",
+    "befund": "Der Drache niest. Statt Rauch kommen bunte Seifenblasen. Er kichert. Die Erzählerin sagt, sie wolle das Publikum zum Lachen bringen.",
+    "auftrag": "Nenne die Absicht der Erzählerin. Beschreibe deinen Eindruck und vergleiche ihn mit deiner ersten Erwartung.",
+    "tipp": "Du darfst die Geschichte anders empfinden als der Drache.",
+    "schritt": "Überlege, was am Niesen überraschend ist.",
+    "beispiel": "Die Erzählerin will unterhalten. Mich überrascht, dass Blasen kommen. Ich könnte darüber staunen, auch ohne zu lachen.",
+    "frage": "Ein Autor sagt, er möchte Kinder mit einer Geschichte beruhigen. Was ist sein Ziel?",
+    "antworten": [
+      "Er möchte Ruhe vermitteln.",
+      "Er möchte die Kinder erschrecken."
+    ],
+    "richtig": 0,
+    "warum": "Beruhigen passt zu Ruhe. Erschrecken wäre ein anderes Ziel.",
+    "wechsel": "Eine Maus wagt sich auf die Bühne und singt. Die Geschichte soll Mut machen. Wie könnte sie wirken und warum?",
+    "pruefen": "Sie könnte Mut machen, weil die kleine Maus sich traut. Jemand könnte auch über ihre Stimme staunen.",
+    "grenze": "Die Wirkung auf andere Zuhörende bleibt offen.",
+    "begriff": "Absicht",
+    "varianten": [
+      "Er will die Kinder beruhigen.",
+      "Die Kinder sollen durch die Geschichte ruhiger werden."
+    ]
+  },
+  {
+    "code": "NMG.9.4.c",
+    "klasse": 3,
+    "titel": "Die Nacht des Uhrturms",
+    "ziel": "Du begründest mit Merkmalen, welcher Text eine Erfindung und welcher ein belegter Bericht sein kann.",
+    "vorwissen": "Du kannst Hinweise in kurzen Texten suchen.",
+    "wissen": "Ein Beleg ist ein überprüfbarer Hinweis für eine Aussage. Ein altes Foto kann zum Beispiel zeigen, dass ein Turm damals schon stand.",
+    "impuls": "Zwei Texte im Spielarchiv handeln vom Uhrturm. Wie würdest du herausfinden, was wirklich geschehen sein könnte?",
+    "befund": "Text A nennt die Reparatur der Uhr im Mai. Eine Rechnung im Archiv bestätigt sie. Text B ist als Fantasiegeschichte bezeichnet. Darin zählt der Turm träumend die Sterne.",
+    "auftrag": "Prüfe deine Methode an den Texten. Nenne je einen Hinweis und erkläre seine Bedeutung.",
+    "tipp": "Suche mehr als nur den Ortsnamen.",
+    "schritt": "Ordne die Rechnung dem passenden Satz zu.",
+    "beispiel": "Die Rechnung stützt die Reparatur. Die Kennzeichnung als Fantasie und der träumende Turm zeigen die Erfindung. Beide Texte nennen denselben Ort.",
+    "frage": "In einem Roman wird ein Dorf genannt, das es wirklich gibt. Was steht damit fest?",
+    "antworten": [
+      "Der Roman nennt einen echten Ort.",
+      "Alle Ereignisse im Roman sind wirklich passiert."
+    ],
+    "richtig": 0,
+    "warum": "Ein Dorf kann echt sein, obwohl die Figuren und ihre Erlebnisse erfunden sind.",
+    "wechsel": "Eine Liste hält die Eröffnung eines Parks fest. Ein Gedicht lässt den Park sprechen. Vergleiche die Hinweise.",
+    "pruefen": "Die Liste stützt das Ereignis. Der sprechende Park ist eine dichterische Idee.",
+    "grenze": "Eine Prüfung auf gefälschte Belege bleibt offen.",
+    "begriff": "Beleg",
+    "varianten": [
+      "Das Dorf aus dem Roman gibt es wirklich.",
+      "Im Roman kommt ein echtes Dorf vor."
+    ]
+  },
+  {
+    "code": "NMG.9.4.d",
+    "klasse": 5,
+    "titel": "Die Sage vom Echo",
+    "ziel": "Du erklärst, welche Absicht hinter einer Sage stehen könnte.",
+    "vorwissen": "Du kannst eine Botschaft in einer Erzählung suchen.",
+    "wissen": "Eine Sage ist eine überlieferte Erzählung, oft mit Bezug zu einem bestimmten Ort. Sie kann erklären wollen, wie ein Ortsname entstanden ist.",
+    "impuls": "In einer neu erfundenen Sage heisst ein Hügel «Dankberg». Warum könnte man sich dort eine Geschichte erzählen?",
+    "befund": "Eine Hirtin bedankt sich bei allen, die ihr helfen. Der Berg ruft jedes Danke zurück. Seitdem heisse er Dankberg, erzählt die Sage.",
+    "auftrag": "Vergleiche deine Idee mit dem Ende. Erkläre eine mögliche Absicht anhand einer Szene.",
+    "tipp": "Achte auf den Namen und das wiederholte Wort.",
+    "schritt": "Suche, was der Berg zurückruft.",
+    "beispiel": "Die Sage bietet eine Erklärung für den Namen. Dass sogar der Berg dankt, könnte Menschen auch an Dankbarkeit erinnern.",
+    "frage": "In einer Sage fallen Sterne ins Wasser. Die Leute nennen den See deshalb Sternensee. Was will die Sage damit erklären?",
+    "antworten": [
+      "Sie erklärt, wie man die Tiefe des Sees misst.",
+      "Sie erklärt den Namen des Sees."
+    ],
+    "richtig": 1,
+    "warum": "Die Sterne in der Geschichte erklären den Namen Sternensee. Wie man die Tiefe misst, erfährst du nicht.",
+    "wechsel": "In einer erfundenen Sage entsteht eine Brücke erst, als zwei Dörfer gemeinsam singen. Welche Botschaft könnte darin liegen?",
+    "pruefen": "Die gemeinsame Stimme schafft die Verbindung. Die Sage könnte zum Zusammenhalten ermuntern.",
+    "grenze": "Die tatsächliche Entstehung und Überlieferung einer historischen Sage wird nicht nachgewiesen.",
+    "begriff": "Sage",
+    "varianten": [
+      "Sie zeigt, wie der Sternensee zu seinem Namen kam.",
+      "Die Sage erklärt, warum der See Sternensee heisst."
+    ]
+  },
+  {
+    "code": "NMG.9.4.e",
+    "klasse": 6,
+    "titel": "Zwei Anfänge einer Brücke",
+    "ziel": "Du unterscheidest eine Sage und eine historische Darstellung anhand nachvollziehbarer Kriterien.",
+    "vorwissen": "Du kannst Aussagen mit Hinweisen verbinden.",
+    "wissen": "Ein Kriterium ist ein Merkmal zum Prüfen. Bei historischen Darstellungen kannst du fragen, welche Quellen eine Aussage stützen.",
+    "impuls": "Im Ortsheft stehen zwei Erklärungen für eine alte Brücke. Wie könntest du die Texte unterscheiden?",
+    "befund": "Eine überlieferte Erzählung nennt einen Riesen, der über Nacht Steine stapelte. Die Ortsgeschichte verweist auf eine Baurechnung und einen datierten Plan für dieselbe Brücke.",
+    "auftrag": "Prüfe beide Texte auf Quellenangaben und wunderbare Ereignisse. Vergleiche mit deinem ersten Vorschlag und benenne eine offene Frage.",
+    "tipp": "Der gleiche Ort entscheidet die Textart nicht.",
+    "schritt": "Suche zuerst die überprüfbaren Unterlagen.",
+    "beispiel": "Riese und Nachtwunder passen zur Sage. Plan und Rechnung stützen eine historische Darstellung. Ob jedes Detail stimmt, müsste man an den Unterlagen prüfen.",
+    "frage": "Ein Text nennt eine Bauzeit und verweist auf datierte Briefe der Bauleitung. Was macht die Zeitangabe überprüfbar?",
+    "antworten": [
+      "Die Länge des Textes sichert die Angabe.",
+      "Die genannten Briefe helfen beim Prüfen."
+    ],
+    "richtig": 1,
+    "warum": "Briefe kann man mit der Angabe vergleichen. Eine hohe Wortzahl liefert keinen Beleg.",
+    "wechsel": "Eine Sage erklärt eine Glocke als Geschenk eines Berggeists. Ein Bericht nennt den Kauf im Rechnungsbuch. Ordne die Hinweise.",
+    "pruefen": "Der Berggeist ist ein Sagenmotiv. Der Kauf lässt sich am erwähnten Buch prüfen. Beide Texte handeln von derselben Glocke.",
+    "grenze": "Eine vollständige Quellenkritik der erwähnten Dokumente wird nicht geleistet.",
+    "begriff": "Kriterium",
+    "varianten": [
+      "Man kann die Bauzeit mit den datierten Briefen vergleichen.",
+      "Die Briefe der Bauleitung tragen ein Datum und sind prüfbar."
+    ]
+  },
+  {
+    "code": "NMG.9.4.f",
+    "klasse": 6,
+    "titel": "Die Heldin auf dem Plakat",
+    "ziel": "Du untersuchst, wie eine Sage in einer heutigen politischen Debatte eingesetzt wird.",
+    "vorwissen": "Du kannst einen Vorschlag von seiner Begründung trennen.",
+    "wissen": "Ein Argument ist ein Grund für oder gegen einen Vorschlag. Eine bekannte Figur kann Gefühle wecken, ohne die Folgen eines Plans zu belegen.",
+    "impuls": "Im Spielort wird über ein neues Gemeindehaus abgestimmt. Ein Plakat zeigt die Heldin einer alten Sage. Welche Wirkung vermutest du?",
+    "befund": "In der Sage vereint die Heldin zwei Dörfer. Das Plakat wirbt mit ihrem Bild für ein gemeinsames Haus. Kosten und Raumbedarf fehlen.",
+    "auftrag": "Prüfe deinen Eindruck. Erkläre die Verbindung von Sage und Abstimmung und stelle eine sachliche Rückfrage.",
+    "tipp": "Trenne den Wert des Zusammenhalts von der Bauentscheidung.",
+    "schritt": "Nenne zuerst, was die Heldin in der Sage tut.",
+    "beispiel": "Das Bild erinnert an Zusammenhalt und soll Zustimmung wecken. Ob die Räume ausreichen und was sie kosten, bleibt zu prüfen.",
+    "frage": "Ein Abstimmungsplakat für einen Neubau zeigt einen bekannten Sagenriesen als Zeichen für Stärke. Was ist dadurch belegt?",
+    "antworten": [
+      "Die Figur beweist die Haltbarkeit des Baus.",
+      "Die Kampagne nutzt eine bekannte Figur."
+    ],
+    "richtig": 1,
+    "warum": "Die Bildwahl ist sichtbar. Über Baumaterialien und Belastbarkeit sagt sie nichts aus.",
+    "wechsel": "Ein erfundener Rat wirbt mit einem weisen Sagenkönig für einen teuren Park. Erkläre den Zweck und nenne eine fehlende Information.",
+    "pruefen": "Die Figur soll den Plan klug erscheinen lassen. Die Kosten für Pflege und Unterhalt müsste man gesondert prüfen.",
+    "grenze": "Die Wirkung realer politischer Kampagnen wird nicht erhoben.",
+    "begriff": "Argument",
+    "varianten": [
+      "Für den Neubau wird mit einer Sagenfigur geworben.",
+      "Das Plakat wirbt mit einem Riesen aus einer Sage."
+    ]
+  }
+]

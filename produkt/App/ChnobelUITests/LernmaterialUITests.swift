@@ -1,6 +1,75 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testVermutungVorBefundUndErklaerungImForscherheft() {
+        let app = start()
+        tippe("lernreise-nmg", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("nmg-start", app).label.contains("Mützen"))
+        XCTAssertFalse(element("nmg-befund", app).exists)
+        XCTAssertFalse(element("station-tipp", app).exists)
+        eingeben("nmg-text-0", "An den Ohren", app)
+        tippe("nmg-aufdecken", app)
+        XCTAssertTrue(finde("nmg-befund", app).label.contains("Pim"))
+        XCTAssertEqual(finde("nmg-erste-idee", app).label, "An den Ohren")
+        XCTAssertFalse(element("nmg-text-0", app).exists)
+        eingeben("nmg-text-1", "Braun und weiss", app)
+        tippe("nmg-vergleich-passt", app)
+        XCTAssertTrue(finde("nmg-entscheidung", app).label.contains("passt"))
+        eingeben("nmg-text-2", "Die Farben sind verschieden", app)
+        tippe("nmg-speichern", app)
+        XCTAssertTrue(finde("nmg-status", app).label.contains("ist gesichert"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-nmg", app)
+        tippe("station-vorschlag", app)
+        XCTAssertEqual(finde("nmg-erste-idee", app).label, "An den Ohren")
+        XCTAssertEqual(finde("nmg-text-1", app).value as? String, "Braun und weiss")
+        XCTAssertEqual(finde("nmg-text-2", app).value as? String, "Die Farben sind verschieden")
+        tippe("station-liste", app)
+        tippe("nmg-heft", app)
+        tippe("nmg-archiv-NMG.1.1.a", app)
+        XCTAssertTrue(app.staticTexts["Die Farben sind verschieden"].exists)
+        tippe("nmg-entfernen-NMG.1.1.a", app)
+        let löschen = app.alerts.buttons["Löschen"]
+        XCTAssertTrue(löschen.waitForExistence(timeout: 5))
+        löschen.tap()
+        XCTAssertTrue(finde("nmg-leer", app).exists)
+    }
+
+    @MainActor func testZweiPaketeZuerstVermutenDannVergleichen() {
+        let app = start()
+        tippe("lernreise-nmg", app)
+        tippe("nmg-wasser", app)
+        XCTAssertTrue(finde("wasser-frage", app).label.contains("schwerere"))
+        tippe("wasser-A-unten", app)
+        XCTAssertFalse(finde("wasser-los", app).isEnabled)
+        tippe("wasser-B-unten", app)
+        tippe("wasser-los", app)
+        XCTAssertTrue(finde("wasser-lage-A", app).label.contains("Schwimmt"))
+        XCTAssertTrue(finde("wasser-lage-B", app).label.contains("Sinkt"))
+        XCTAssertFalse(element("wasser-schluss", app).exists)
+        tippe("wasser-vergleich-ändern", app)
+        XCTAssertTrue(finde("wasser-schluss", app).label.contains("schwerere Paket schwimmt"))
+        tippe("wasser-weiter", app)
+        XCTAssertTrue(finde("wasser-frage", app).label.contains("gleich schwer"))
+        XCTAssertFalse(finde("wasser-los", app).isEnabled)
+    }
+
+    @MainActor func testSachwortMitHerkunftOhneAufgedeckteSpur() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-beispiel-leaf.fill", app)
+        let wort = "nmg-wort-NMG.1.1.a"
+        XCTAssertEqual(finde(wort, app).label, "Merkmal")
+        XCTAssertTrue(finde("nmg-erklaerung-NMG.1.1.a", app).label.contains("rotes Fell"))
+        XCTAssertFalse(element("nmg-befund", app).exists)
+        tippe("lernsuche-neu", app)
+        XCTAssertTrue(element(wort, app).waitForNonExistence(timeout: 5))
+    }
+
     @MainActor func testWortschatzImLokalenNachschlagenMitQuelleUndZuruecksetzen() {
         let app = start()
         tippe("lernreise-klasse", app)

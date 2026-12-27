@@ -9,6 +9,19 @@ struct StationenView: View {
     let verfügbar: Bool
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
+    @State private var ungesichert = false
+    @State private var schreibtHeft = false
+    @State private var ziel: Ausgang?
+    private enum Ausgang: Identifiable {
+        case schliessen, liste, neu(Lernstation)
+        var id: String {
+            switch self {
+            case .schliessen: "schliessen"
+            case .liste: "liste"
+            case .neu(let s): s.code
+            }
+        }
+    }
     @State private var themen: [Lernstation]?
     @State private var suche = ""
     @State private var bereich = ""
@@ -40,11 +53,11 @@ struct StationenView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("station-schliessen")
+                    Button("Schliessen") { verlassen(.schliessen) }.disabled(schreibtHeft).accessibilityIdentifier("station-schliessen")
                 }
                 if seite != nil {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Alle Stationen") { seite = nil }.accessibilityIdentifier("station-liste")
+                        Button("Alle Stationen") { verlassen(.liste) }.disabled(schreibtHeft).accessibilityIdentifier("station-liste")
                     }
                 }
             }
@@ -55,7 +68,13 @@ struct StationenView: View {
             let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
             if !Task.isCancelled { themen = daten }
         }
-        .interactiveDismissDisabled(beschäftigt)
+        .interactiveDismissDisabled(beschäftigt || ungesichert || schreibtHeft)
+        .alert(item: $ziel) { ausgang in
+            Alert(title: Text("Ungesicherte Notizen verwerfen?"),
+                  message: Text("Deine Änderungen im Forscherheft sind noch nicht gesichert."),
+                  primaryButton: .destructive(Text("Verwerfen")) { verlassen(ausgang, verwerfen: true) },
+                  secondaryButton: .cancel(Text("Hier bleiben")))
+        }
         .disabled(beschäftigt)
         .fontDesign(.rounded)
         .privacySensitive()
@@ -64,11 +83,23 @@ struct StationenView: View {
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     }
 
-    private func öffnen(_ s: Lernstation) {
-        guard !beschäftigt, phase == .active, verfügbar else { return }
-        let nr = journal.nächste(kanton, s.code)
-        if journal.blatt(kanton, s.code) == nil { senden(.stationV1(nr, .öffnen)) }
-        seite = nr
+    private func öffnen(_ s: Lernstation) { verlassen(.neu(s)) }
+
+    private func verlassen(_ ausgang: Ausgang, verwerfen: Bool = false) {
+        guard phase == .active, !beschäftigt, !schreibtHeft else { return }
+        if ungesichert && !verwerfen { ziel = ausgang; return }
+        ungesichert = false
+        switch ausgang {
+        case .liste: seite = nil
+        case .schliessen: schliessen()
+        case .neu(let s):
+            guard verfügbar else { return }
+            let nr = journal.nächste(kanton, s.code)
+            if journal.blatt(kanton, s.code) == nil {
+                senden(.stationV1(nr, s.forschen ? .forschen(UUID()) : .öffnen))
+            }
+            seite = nr
+        }
     }
 
     @ViewBuilder private func detail(_ nr: Stationsjournal.Kennung) -> some View {
@@ -79,7 +110,7 @@ struct StationenView: View {
                           senden: { schritt in
                 guard !beschäftigt, phase == .active, seite == nr else { return }
                 senden(.stationV1(nr, schritt))
-            }, öffnen: öffnen).id(nr)
+            }, öffnen: öffnen, ungesichert: $ungesichert, schreibtHeft: $schreibtHeft).id(nr)
         } else if beschäftigt {
             ProgressView("Station öffnen …")
         } else {
@@ -130,6 +161,33 @@ struct StationenView: View {
                         }.accessibilityIdentifier("deutsch-lesespuren")
                     }
                     Schreibknopf()
+                }
+            }
+            if fach == .nmg {
+                Section("Entdecken und festhalten") {
+                    NavigationLink {
+                        Sachlexikon(klasse: heft.stufe)
+                    } label: {
+                        Label("Sachlexikon", systemImage: "text.book.closed")
+                    }.accessibilityIdentifier("nmg-lexikon")
+                    NavigationLink {
+                        Forscherarchiv()
+                    } label: {
+                        Label("Mein Forscherheft", systemImage: "book.closed")
+                    }.accessibilityIdentifier("nmg-heft")
+                    NavigationLink {
+                        WasserprobeView()
+                    } label: {
+                        Label("Schwimmt das schwere Paket?", systemImage: "drop")
+                    }.accessibilityIdentifier("nmg-wasser")
+                    ForEach(Forscherfall.auswahl(.nmg, klasse: heft.stufe, kanton: kanton)) { runde in
+                        NavigationLink {
+                            ForscherView(runde)
+                        } label: {
+                            Label("Mit Ideen und Gründen · " + runde.titel, systemImage: "magnifyingglass")
+                        }.accessibilityIdentifier("nmg-auswahl-" + runde.id)
+                    }
+                    Text("Eine erste Idee kann sich bestätigen oder ändern. Du darfst auch unsicher bleiben. Deine selbst gesicherten Texte liest du nur im Forscherheft.").font(.callout)
                 }
             }
             if fach == .englisch || fach == .franzoesisch {
@@ -194,6 +252,8 @@ private struct Stationsblatt: View {
     let nachbar: Lernstation?
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
+    @Binding var ungesichert: Bool
+    @Binding var schreibtHeft: Bool
     @State private var notiz = Lernnotiz()
     @State private var antwort = ""
     @State private var wahl: Int?
@@ -242,13 +302,20 @@ private struct Stationsblatt: View {
                     } else {
                         sprechleiste
                     }
+                    if s.forschen {
+                        Forschertisch(blatt: blatt, ungesichert: $ungesichert, arbeitet: $schreibtHeft,
+                                      senden: { schritt in anhalten(); senden(schritt) }, hören: hören)
+                    }
                     if let beleg { rückmeldung(beleg) }
                     else if blatt.prüft { frage }
-                    else { auftrag }
+                    else if !s.forschen { auftrag }
+                    else if blatt.ersteIdee != nil { hilfsweg }
                     if s.fach == .deutsch {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
                     } else if s.fremdsprache {
                         if !handschrift { Schreibknopf() }
+                    } else if s.forschen {
+                        EmptyView()
                     } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($fokus, equals: .material).id(Ort.material)
@@ -262,8 +329,8 @@ private struct Stationsblatt: View {
                             Label("Werkzeug öffnen", systemImage: "ruler")
                         }.accessibilityIdentifier("station-werkzeug")
                     }
-                    if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch) }
-                    Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
+                    if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen) }
+                    Text(s.forschen ? "Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen." : "Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.bordered).controlSize(.large)
@@ -284,6 +351,9 @@ private struct Stationsblatt: View {
             .onDisappear { anhalten() }
             .onChange(of: phase) { if phase != .active { anhalten() } }
             .onChange(of: blatt.stimme.nummer) { starteTon() }
+            .onChange(of: blatt.ersteIdee) {
+                if blatt.ersteIdee != nil { proxy.scrollTo("nmg-spur", anchor: .top) }
+            }
             .onChange(of: blatt.tipps) { gehe(.hilfe, proxy) }
             .onChange(of: blatt.prüft) { gehe(.start, proxy) }
             .onChange(of: blatt.auswahl) { gehe(.auswahl, proxy) }
@@ -328,6 +398,10 @@ private struct Stationsblatt: View {
             }
         }
         if s.code == "MA.2.C.2.d" { FaltbildView() }
+        hilfsweg
+    }
+
+    @ViewBuilder private var hilfsweg: some View {
         if blatt.tipps > 0 {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Hilfe \(blatt.tipps) von 3").font(.headline)
@@ -376,6 +450,7 @@ private struct Stationsblatt: View {
         } else {
             Text(s.zahlenfrage
                  ? "Schreibe nur die Zahl. Punkt und Komma trennen die Nachkommastellen."
+                 : s.forschen ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
                  : "Du kannst eine kurze Antwort versuchen. Ich erkenne nur einzelne Formulierungen.")
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
@@ -415,6 +490,7 @@ private struct Stationsblatt: View {
         }
         DisclosureGroup("Den ursprünglichen Auftrag vergleichen") {
             if let impuls = s.impuls { Text(impuls).italic() }
+            if let spur = s.befund { Text(spur) }
             Text(s.auftrag)
             Text(s.beispiel)
         }
@@ -493,7 +569,7 @@ extension Stationsblatt {
     }
 
     fileprivate func hören(_ ziel: Stationsstimme.Ziel) -> some View {
-        let titel = ziel == .vorlage && s.hörtext ? "Hörtext" : ziel.titel
+        let titel = ziel == .vorlage && s.hörtext ? "Hörtext" : (ziel == .vorlage && s.forschen ? "Startfrage" : ziel.titel)
         return Button {
             guard phase == .active, beleg == nil, blatt.vorlesetext(ziel) != nil else { return }
             schreibt = false

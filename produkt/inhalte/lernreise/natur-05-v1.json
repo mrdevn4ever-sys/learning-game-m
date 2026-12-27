@@ -1,0 +1,620 @@
+[
+  {
+    "code": "NMG.5.1.a",
+    "klasse": 1,
+    "titel": "Die Dose mit dem Klappdeckel",
+    "ziel": "Du zeigst, wie ein Teil an einer Dose funktioniert.",
+    "vorwissen": "Du kannst etwas öffnen und schliessen.",
+    "wissen": "Ein Scharnier hält zwei Teile zusammen. Dabei kann sich ein Teil drehen, wie bei einer Tür.",
+    "impuls": "Im Spiel öffnet Ben eine Dose. Wo könnte der Deckel beim Öffnen noch halten?",
+    "befund": "Auf dem Bild geht der Deckel vorn hoch. Hinten bleibt er am Scharnier mit der Dose verbunden.",
+    "auftrag": "Mache die Bewegung mit den Händen nach. Prüfe, was an deiner Idee stimmt.",
+    "tipp": "Welche Seite bleibt an der Dose?",
+    "schritt": "Lege eine Hand flach über die andere.",
+    "beispiel": "Ich lasse die Handballen zusammen und hebe die oberen Finger. Hinten hält das Scharnier den Deckel.",
+    "frage": "Links hält ein Scharnier den Deckel an der Kiste. Welche Seite des Deckels bleibt beim Öffnen mit der Kiste verbunden?",
+    "antworten": [
+      "Die linke Seite bleibt verbunden.",
+      "Die rechte Seite bleibt verbunden."
+    ],
+    "richtig": 0,
+    "warum": "Links sitzt das Scharnier. Die andere Seite kann aufklappen.",
+    "wechsel": "Im Puppenhaus klappt eine kleine Tür nach unten auf. Unten bleibt sie am Rahmen. Wo sitzt das Scharnier? Spiele es vor.",
+    "pruefen": "Ich lasse die unteren Handkanten zusammen. Dort sitzt das Scharnier, weil die Tür unten fest bleibt.",
+    "grenze": "Die Untersuchung einer echten Dose bleibt offen.",
+    "begriff": "Scharnier",
+    "varianten": [
+      "Der Deckel bleibt links mit der Kiste verbunden."
+    ]
+  },
+  {
+    "code": "NMG.5.1.b",
+    "klasse": 2,
+    "titel": "Die Brücke im Bauland",
+    "ziel": "Du stellst eine Brücke im Modell dar und erklärst ihre Teile.",
+    "vorwissen": "Du kennst oben und unten.",
+    "wissen": "Eine Stütze trägt etwas von unten. Tischbeine sind zum Beispiel Stützen.",
+    "impuls": "Im Bauland soll ein Spielzeugbus über einen Bach fahren. Wie könnte eine Brücke aus drei Klötzen aussehen?",
+    "befund": "Der Bauplan zeigt auf jeder Bachseite einen kurzen Klotz. Ein langer Klotz liegt oben quer auf beiden und reicht über das Wasser.",
+    "auftrag": "Zeichne die drei Klötze und erzähle, was die beiden kurzen tun. Welche Teile passen zu deiner Idee?",
+    "tipp": "Wo liegt das lange Stück auf?",
+    "schritt": "Zeichne links und rechts vom Bach je ein kleines Viereck.",
+    "beispiel": "Ich zeichne den langen Weg über beide Vierecke. Sie stützen ihn wie die Pfeiler einer echten Brücke.",
+    "frage": "Ein Brett ruht auf zwei Klötzen. Was trägt das Brett von unten?",
+    "antworten": [
+      "Die Klötze tragen es.",
+      "Der freie Raum dazwischen trägt es."
+    ],
+    "richtig": 0,
+    "warum": "Das Brett liegt auf den Klötzen auf. In der Lücke fehlt eine Stütze.",
+    "wechsel": "Ein Spieltisch braucht eine Platte und zwei breite Füsse. Zeige mit einer Skizze, wie die Füsse stehen könnten.",
+    "pruefen": "Ich zeichne einen Fuss links und einen rechts unter der Platte. So liegt sie auf beiden auf.",
+    "grenze": "Die Tragfähigkeit eines gebauten Modells ist nicht geprüft.",
+    "begriff": "Stütze",
+    "varianten": [
+      "Die beiden Klötze stützen das Brett."
+    ]
+  },
+  {
+    "code": "NMG.5.1.c",
+    "klasse": 3,
+    "titel": "Wippe mit zwei Bären",
+    "ziel": "Du erklärst, wie der Abstand zur Mitte das Gleichgewicht beeinflusst.",
+    "vorwissen": "Du kannst gleiche Abstände abzählen.",
+    "wissen": "Im Gleichgewicht kippt eine ruhende Wippe zu keiner Seite. Dabei zählen Gewicht und Abstand zum Drehpunkt.",
+    "impuls": "Eine leere Spielwippe ist waagrecht. Zwei gleich schwere Bären nehmen Platz. Wo könnten beide sitzen, damit die Wippe so bleibt?",
+    "befund": "Links sitzt ein Bär zwei Felder von der Mitte entfernt. Rechts bei einem Feld sinkt links die Wippe. Bei zwei Feldern rechts bleibt sie waagrecht.",
+    "auftrag": "Spiele beide Stellungen mit den Armen nach. Welche passt zu deiner Vermutung und warum?",
+    "tipp": "Nur ein Bär wechselt seinen Platz.",
+    "schritt": "Strecke beide Arme als Wippbrett aus.",
+    "beispiel": "Zuerst sitzt der linke Bär weiter aussen und seine Seite sinkt. Bei gleichen Abständen gleichen sich die gleich schweren Bären aus.",
+    "frage": "Eine leere Wippe ist im Gleichgewicht. Zwei gleich schwere Figuren setzen sich darauf. Eine sitzt links drei Felder vom Drehpunkt entfernt, die andere rechts ein Feld. Welche Seite sinkt?",
+    "antworten": [
+      "Die linke Seite sinkt.",
+      "Die rechte Seite sinkt."
+    ],
+    "richtig": 0,
+    "warum": "Beide Figuren sind gleich schwer. Die linke Figur sitzt weiter vom Drehpunkt entfernt. Daher hat sie die grössere Hebelwirkung.",
+    "wechsel": "Auf einer mittig gelagerten, gleichmässigen Wippe sitzt eine Maus vier Schritte links. Setze eine gleich schwere Maus für Gleichgewicht dazu.",
+    "pruefen": "Ich wähle vier Schritte rechts. So wirken gleiche Gewichte gleich weit vom Drehpunkt entfernt.",
+    "grenze": "Die Berechnung mit ungleichen Gewichten ist nicht erfasst.",
+    "begriff": "Gleichgewicht",
+    "varianten": [
+      "Die Wippe geht links nach unten."
+    ]
+  },
+  {
+    "code": "NMG.5.1.d",
+    "klasse": 4,
+    "titel": "Kanten im Brückenplan",
+    "ziel": "Du zeichnest die Form eines Trägers nach und erklärst ihren Zweck.",
+    "vorwissen": "Du kannst eine Form von der Seite betrachten.",
+    "wissen": "Ein Profil zeigt hier die Form eines langen Bauteils, wenn du gerade auf sein Ende blickst.",
+    "impuls": "Eine Modellbrücke aus einem flachen Streifen hängt in der Mitte durch. Welche Änderung an den Längsrändern könnte helfen?",
+    "befund": "Im zweiten Modell stehen beide langen Ränder nach oben. Von vorn sieht das Ende wie ein U aus. Bei gleicher Last biegt sich dieser Streifen weniger.",
+    "auftrag": "Zeichne beide Endansichten. Beschreibe, ob deine Idee dieselbe oder eine andere Form ergeben würde.",
+    "tipp": "Vergleiche die Höhe der Ränder.",
+    "schritt": "Zeichne für den flachen Streifen nur eine waagrechte Linie.",
+    "beispiel": "Beim zweiten Streifen zeichne ich links und rechts eine Kante nach oben. Das U trägt die Testlast mit weniger Biegung.",
+    "frage": "Eine Schiene hat einen flachen Boden. An beiden Rändern steht je eine Seitenwand senkrecht nach oben. Wie sieht die Schiene im Querschnitt aus?",
+    "antworten": [
+      "Sie hat die Form eines U.",
+      "Sie sieht aus wie ein flacher Strich."
+    ],
+    "richtig": 0,
+    "warum": "Von vorne siehst du unten den Boden und links und rechts die beiden Seitenwände. Zusammen bilden sie ein U.",
+    "wechsel": "Ein anderes Modell hat nur links einen hochstehenden Rand. Zeichne den Blick aufs Ende und benenne die Form.",
+    "pruefen": "Ich ergänze am linken Ende der Bodenlinie einen Strich nach oben. Das ergibt ein L, weil rechts keine Kante steht.",
+    "grenze": "Ein Belastungstest mit selbst gebauten Profilen fehlt.",
+    "begriff": "Profil",
+    "varianten": [
+      "Der Querschnitt sieht wie ein U aus."
+    ]
+  },
+  {
+    "code": "NMG.5.1.e",
+    "klasse": 5,
+    "titel": "Zwei Mühlen im Dorfmuseum",
+    "ziel": "Du vergleichst den Aufbau einer alten und einer neueren Maschine.",
+    "vorwissen": "Du erkennst, welches Teil sich dreht.",
+    "wissen": "Ein Antrieb setzt Teile in Bewegung. Bei einem Velo treiben die Beine über Pedale und Kette das Hinterrad an.",
+    "impuls": "Im Dorfmuseum stehen zwei Kaffeemühlen aus verschiedenen Zeiten. Welche Teile könnten geblieben sein, welche sich geändert haben?",
+    "befund": "Laut Schild dreht beim älteren Stück eine Handkurbel das Mahlwerk. Im neueren Modell übernimmt ein Motor die Drehung. Beide zerkleinern Bohnen zwischen Mahlflächen.",
+    "auftrag": "Skizziere für jede Mühle den Weg vom Antrieb zum Ergebnis. Welche deiner Vermutungen stützt das Schild?",
+    "tipp": "Unterscheide das Drehen vom Mahlen.",
+    "schritt": "Schreibe links die Handkurbel und rechts den Motor auf.",
+    "beispiel": "Früher dreht die Hand die Kurbel, im neueren Stück dreht der Motor das Mahlwerk. Die Mahlflächen zerkleinern weiterhin Bohnen.",
+    "frage": "Zwei Nähmaschinen bewegen jeweils eine Nadel. Bei der alten Maschine treibt ein Fusspedal die Mechanik an, bei der neueren ein Motor. Was unterscheidet die Maschinen?",
+    "antworten": [
+      "Die neuere Maschine kommt ohne Nadel aus.",
+      "Die Maschinen haben verschiedene Antriebe."
+    ],
+    "richtig": 1,
+    "warum": "Bei der alten Maschine liefert der Fuss die Kraft, bei der neueren der Motor. Beide nähen mit einer Nadel.",
+    "wechsel": "Ein alter Brunnen hebt Wasser mit Kurbel, Seil und Eimer. Beim neuen dreht ein Motor dieselbe Seilrolle. Vergleiche den Aufbau.",
+    "pruefen": "Der Motor ersetzt die Kurbel als Antrieb. Die Rolle wickelt weiterhin das Seil auf und hebt damit den Eimer.",
+    "grenze": "Eine zeitliche Einordnung der Erfindungen über diese Modelle hinaus fehlt.",
+    "begriff": "Antrieb",
+    "varianten": [
+      "Die alte Maschine wird mit dem Fuss angetrieben, die neuere mit einem Motor."
+    ]
+  },
+  {
+    "code": "NMG.5.2.1a",
+    "klasse": 1,
+    "titel": "Plus im Kartenfach",
+    "ziel": "Du unterscheidest die beiden Pole einer gezeichneten Batterie.",
+    "vorwissen": "Du kannst zwei Zeichen vergleichen.",
+    "wissen": "Ein Pol ist hier ein Ende der Batterie mit einem Zeichen. Es gibt einen Pluspol und einen Minuspol.",
+    "impuls": "Im Bilderrätsel passt eine Batterie als Karte in ein Fach. Wie herum könnte die Karte liegen?",
+    "befund": "Am Fach steht links Plus und rechts Minus. Die Regel verlangt gleiche Zeichen übereinander. Auf der Karte steht Plus rechts.",
+    "auftrag": "Drehe die Karte im Kopf. Male beide Zeichen und prüfe, ob deine erste Lage zum Fach passt.",
+    "tipp": "Suche zuerst das Plus.",
+    "schritt": "Male links ein kleines Kreuz für Plus.",
+    "beispiel": "Ich drehe die Karte um eine halbe Runde. Dann ist Plus links und Minus rechts wie im Bild.",
+    "frage": "Auf einer Karte ist eine Batterie abgebildet. Im Bild des Batteriefachs steht oben ein Plus und unten ein Minus. Gleiche Zeichen gehören zusammen. Wohin muss der Pluspol auf der Karte zeigen?",
+    "antworten": [
+      "Er zeigt nach unten.",
+      "Er zeigt nach oben."
+    ],
+    "richtig": 1,
+    "warum": "Das Plus auf der Karte gehört zum Plus im Bild. Dieses Zeichen steht oben.",
+    "wechsel": "Eine neue Zeichnung zeigt Minus links und Plus rechts. Beschreibe die passende Batterie im Bild.",
+    "pruefen": "Ich zeichne den Minuspol links und den Pluspol rechts. Dann stimmen beide Zeichen mit dem Fach überein.",
+    "grenze": "Das Einsetzen einer echten Batterie wird nicht geübt.",
+    "begriff": "Pol",
+    "varianten": [
+      "Der Pluspol muss nach oben zeigen."
+    ]
+  },
+  {
+    "code": "NMG.5.2.1b",
+    "klasse": 2,
+    "titel": "Eine Runde fürs Licht",
+    "ziel": "Du zeichnest einen einfachen Stromkreis und benennst seine Teile.",
+    "vorwissen": "Du kannst einer Linie mit dem Finger folgen.",
+    "wissen": "Ein Stromkreis ist ein Weg für elektrischen Strom. Damit die Lampe im Modell leuchtet, muss der Weg geschlossen sein.",
+    "impuls": "Auf einer Spielkarte sind Batterie, Lampe und Linien für Leitungen zu sehen. Wie könnte ein vollständiger Weg aussehen?",
+    "befund": "Eine Linie führt vom einen Batteriepol zur Lampe. Vom anderen Anschluss der Lampe fehlt die Linie zum zweiten Pol. Im fertigen Bild ist sie da und die Lampe leuchtet.",
+    "auftrag": "Prüfe deine Vorstellung. Male das fertige Bild und benenne jedes Teil auf dem Weg.",
+    "tipp": "Achte auf die Rückseite der Runde.",
+    "schritt": "Zeichne für die Batterie ein Kästchen mit zwei Enden.",
+    "beispiel": "Ich zeichne zwei Leitungen. Eine führt vom ersten Pol zur Lampe, die andere von der Lampe zum übrigen Pol.",
+    "frage": "In einem gezeichneten Stromkreis führt eine Leitung von der Batterie zur Lampe. Die einzige Rückleitung hat eine Lücke. Was zeigt die Zeichnung?",
+    "antworten": [
+      "Der Stromkreis ist geschlossen.",
+      "Der Stromkreis ist unterbrochen."
+    ],
+    "richtig": 1,
+    "warum": "Durch die Lücke fehlt ein Stück des Rückwegs zur Batterie. Der Strom kann nur in einem geschlossenen Kreis fliessen.",
+    "wechsel": "Im gezeichneten Zug soll ein Motor den Platz der Lampe einnehmen. Beschreibe seine Runde im Bild.",
+    "pruefen": "Vom einen Batteriepol führt eine Linie zum Motor. Die zweite Linie führt vom Motor zum anderen Pol. So ist der Weg geschlossen.",
+    "grenze": "Das Aufbauen eines wirklichen Stromkreises wird nicht geprüft.",
+    "begriff": "Stromkreis",
+    "varianten": [
+      "Die Lücke in der Rückleitung unterbricht den Stromkreis."
+    ]
+  },
+  {
+    "code": "NMG.5.2.1c",
+    "klasse": 3,
+    "titel": "Wasserpunkte und Ladungen",
+    "ziel": "Du erklärst elektrischen Strom mit einem Vergleich zum fliessenden Wasser.",
+    "vorwissen": "Du kannst zwei Kreisläufe vergleichen.",
+    "wissen": "Ein Ladungsträger ist ein Teilchen mit elektrischer Ladung. Im Metalldraht können sich solche Teilchen gerichtet bewegen. Das ist elektrischer Strom.",
+    "impuls": "Eine Zeichnerin malt Wasser in einem geschlossenen Rohr. Was könnte sie damit über Strom zeigen?",
+    "befund": "Im Wasserbild treibt eine Pumpe Wasser rundherum. Im Strombild bewegt eine Batterie Ladungsträger im geschlossenen Weg durch eine Lampe. Die Teilchen bleiben erhalten.",
+    "auftrag": "Vergleiche die Bilder mit deiner Idee. Finde zwei Paare und eine Grenze des Vergleichs.",
+    "tipp": "Was bewegt sich jeweils, was treibt es an?",
+    "schritt": "Ordne zuerst der Pumpe einen Partner zu.",
+    "beispiel": "Pumpe und Batterie sorgen für Bewegung. Das Wasser steht für bewegte Ladungsträger. Im Draht fliesst dabei kein Wasser.",
+    "frage": "In einem Modell stehen Kugeln für elektrische Ladungsträger. Sie rollen alle in dieselbe Richtung. Was stellt den elektrischen Strom dar?",
+    "antworten": [
+      "Die leere Bahn allein stellt ihn dar.",
+      "Die gerichtete Bewegung der Kugeln stellt ihn dar."
+    ],
+    "richtig": 1,
+    "warum": "Elektrischer Strom entsteht, wenn sich Ladungsträger gerichtet bewegen. Die Bahn zeigt nur den Weg.",
+    "wechsel": "Ein Rundweg zeigt Wagen, die an einem Rad vorbeifahren und weiterrollen. Erkläre damit, ob die Lampe im Modell Teilchen verbraucht.",
+    "pruefen": "Wie die Wagen weiterrollen, bewegen sich die Ladungsträger weiter. Die Lampe wandelt Energie um, die Teilchen verschwinden nicht.",
+    "grenze": "Die genaue Bewegung einzelner Elektronen bleibt offen.",
+    "begriff": "Ladungsträger",
+    "varianten": [
+      "Dass sich die Kugeln in dieselbe Richtung bewegen, stellt den Strom dar.",
+      "Die gerichtete Bewegung der Kugeln"
+    ]
+  },
+  {
+    "code": "NMG.5.2.1d",
+    "klasse": 4,
+    "titel": "Zwei Fenster im Lichterhaus",
+    "ziel": "Du zeichnest eine Serie und eine Parallelschaltung und prüfst ihre Wege.",
+    "vorwissen": "Du erkennst einen geschlossenen Stromkreis im Bild.",
+    "wissen": "Eine Parallelschaltung hat mehrere Zweige zwischen denselben zwei Stellen. In einer Serienschaltung liegen die Lampen hintereinander auf einem Weg.",
+    "impuls": "Zwei Modellfenster haben je eine Lampe. Wie könnte eine Lampe trotz einer Lücke bei der anderen weiterleuchten?",
+    "befund": "Plan A zeigt beide Lampen hintereinander. Bei einer Lücke erlöschen beide. In Plan B hat jede Lampe einen eigenen Zweig. Nur der unterbrochene Zweig bleibt dunkel.",
+    "auftrag": "Zeichne beide Pläne mit der Batterie und einer Lücke bei der linken Lampe. Welcher Plan erfüllt das Ziel und wie passt er zu deiner Idee?",
+    "tipp": "Folge dem Weg der rechten Lampe.",
+    "schritt": "Zeichne in B eine Gabelung vor den Lampen.",
+    "beispiel": "Nur in B führt ein eigener Weg durch die rechte Lampe an der Lücke vorbei. Das ist die Parallelschaltung.",
+    "frage": "In einer Schaltung führt ein einziger Weg für den Strom durch zwei Lampen hintereinander. Wie heisst diese Schaltung?",
+    "antworten": [
+      "Es ist eine Parallelschaltung.",
+      "Es ist eine Serienschaltung."
+    ],
+    "richtig": 1,
+    "warum": "In einer Serienschaltung fliesst der Strom nacheinander durch beide Lampen. In einer Parallelschaltung hat jede Lampe einen eigenen Zweig.",
+    "wechsel": "Im Spielbus haben Frontlicht und Innenlicht eigene Zweige an derselben Batterie. Nur im Zweig des Frontlichts ist eine Lücke. Erkläre die Wirkung.",
+    "pruefen": "Das Innenlicht bleibt an, weil seine Runde geschlossen ist. Das Frontlicht bleibt dunkel.",
+    "grenze": "Der praktische Aufbau beider Schaltungen ist nicht belegt.",
+    "begriff": "Parallelschaltung",
+    "varianten": [
+      "Diese Schaltung heisst Serienschaltung.",
+      "Man nennt sie Reihenschaltung."
+    ]
+  },
+  {
+    "code": "NMG.5.2.1e",
+    "klasse": 5,
+    "titel": "Die Lücke im Prüfplan",
+    "ziel": "Du liest einen Schaltplan und vergleichst die Leitfähigkeit zweier Modellproben.",
+    "vorwissen": "Du erkennst einen unterbrochenen Weg.",
+    "wissen": "Leitfähigkeit beschreibt, wie gut ein Stoff elektrischen Strom durchlässt. Im Modell zeigt die Lampe an, ob genug Strom fliesst.",
+    "impuls": "Ein Prüfplan zeigt ein B für die Batterie, ein L für die Lampe und ein Feld für eine Probe. Wie könntest du zwei Proben vergleichen?",
+    "befund": "Im Bild führt der Weg von B über L und das Feld zurück zu B. Mit Kupfer leuchtet L. Mit trockenem Kunststoff bleibt L bei sonst gleichem Aufbau dunkel.",
+    "auftrag": "Prüfe deinen Vorschlag. Zeichne beide Pläne mit den Buchstaben und deute das Ergebnis vorsichtig.",
+    "tipp": "Nur das Feld soll wechseln.",
+    "schritt": "Zeichne zuerst den Weg von B zu L.",
+    "beispiel": "Ich zeichne beide Runden gleich und ändere nur die Probe. Kupfer leitet im Modell gut. Beim Kunststoff reicht der Strom nicht zum Leuchten.",
+    "frage": "Im Prüfmodell bedeutet Licht, dass genügend Strom fliesst. Bei Probe A leuchtet die Lampe. Was zeigt das?",
+    "antworten": [
+      "A unterbricht jeden Stromfluss.",
+      "A lässt genug Strom durch."
+    ],
+    "richtig": 1,
+    "warum": "Ein völlig unterbrochener Weg würde die Lampe dunkel lassen. Hier zeigt das Licht einen leitenden Weg.",
+    "wechsel": "Ein Modelltest mit Holz bleibt dunkel. Auch mit der sonst leuchtenden Vergleichsprobe bleibt es dunkel. Erkläre die Unsicherheit.",
+    "pruefen": "Der Prüfaufbau könnte gestört sein, weil auch die Vergleichsprobe versagt. Das Holz ist so nicht sicher beurteilt.",
+    "grenze": "Ein eigener Versuch zur elektrischen Leitfähigkeit fehlt.",
+    "begriff": "Leitfähigkeit",
+    "varianten": [
+      "Probe A leitet genug Strom, damit die Lampe leuchtet."
+    ]
+  },
+  {
+    "code": "NMG.5.2.1f",
+    "klasse": 6,
+    "titel": "Zwei Lampen, weniger Licht?",
+    "ziel": "Du stellst dar, wie eine Veränderung im Stromkreismodell die Helligkeit beeinflusst.",
+    "vorwissen": "Du unterscheidest Reihen und getrennte Zweige.",
+    "wissen": "Eine Reihenschaltung führt den Strom auf einem einzigen Weg nacheinander durch alle Lampen.",
+    "impuls": "Ein Lichtmodell zeigt eine einzelne Glühlampe an einer gleichbleibenden Spannungsquelle. Was könnte eine zweite gleiche Lampe in Reihe bewirken?",
+    "befund": "Die Anzeige meldet für die einzelne Lampe acht Helligkeitsstufen. In Reihe erreicht jede Lampe drei Stufen. Die Quelle und der Lampentyp sind gleich geblieben.",
+    "auftrag": "Zeichne einen Balken je Lampe. Zeige, ob die Werte zu deiner Erwartung passen, und benenne die untersuchte Änderung.",
+    "tipp": "Vergleiche die Helligkeit pro Lampe.",
+    "schritt": "Markiere für die erste Anordnung acht Kästchen.",
+    "beispiel": "Ich zeichne einmal acht und danach zweimal drei Kästchen. In der Reihe teilen sich die gleichen Lampen die Spannung. Jede leuchtet hier schwächer.",
+    "frage": "Zwei gleiche Lampen erreichen im Modell in der Serienschaltung jeweils die Helligkeitsstufe 2. In der Parallelschaltung erreichen beide die Stufe 6. Eine höhere Stufe bedeutet helleres Licht. In welcher Schaltung leuchtet jede Lampe heller?",
+    "antworten": [
+      "In der Parallelschaltung leuchtet jede Lampe heller.",
+      "In der Serienschaltung leuchtet jede Lampe heller."
+    ],
+    "richtig": 0,
+    "warum": "Jede Lampe erreicht in der Parallelschaltung Stufe 6. Das ist mehr als Stufe 2 in der Serienschaltung.",
+    "wechsel": "Ein weiterer Test ändert gleichzeitig Quelle und Zahl der Lampen. Das Licht wird schwächer. Plane einen besseren Vergleich für die Quelle.",
+    "pruefen": "Ich lasse Zahl, Lampentyp und Schaltung gleich und ändere nur die Quelle. So kann ich ihre Wirkung zuordnen.",
+    "grenze": "Eine eigene Messung der elektrischen Spannung fehlt.",
+    "begriff": "Reihenschaltung",
+    "varianten": [
+      "Parallel geschaltet leuchten beide Lampen heller."
+    ]
+  },
+  {
+    "code": "NMG.5.2.2a",
+    "klasse": 1,
+    "titel": "Magnetwagen im Spiel",
+    "ziel": "Du beschreibst, wie sich zwei Magnetwagen bewegen.",
+    "vorwissen": "Du erkennst, ob eine Lücke grösser wird.",
+    "wissen": "Anziehung bedeutet hier, dass Magnete einander zu sich ziehen. Die Lücke zwischen frei rollenden Wagen kann dann kleiner werden.",
+    "impuls": "Zwei Wagen mit Magneten stehen im Spiel nah beieinander. Was könnten sie als Nächstes tun?",
+    "befund": "Im ersten Bild rollen die Wagen zueinander. Nach dem Drehen eines Wagens rollen sie auseinander. Ein drittes Paar weit weg bleibt stehen.",
+    "auftrag": "Spiele die Bilder mit den Händen nach. Welches passt zu deiner Idee?",
+    "tipp": "Schau auf den Platz zwischen den Wagen.",
+    "schritt": "Halte die Hände erst etwas auseinander.",
+    "beispiel": "Ich führe die Hände zusammen, dann auseinander. Beim letzten Paar lasse ich sie still. Nur im ersten Bild sehe ich Anziehung.",
+    "frage": "Zwei Spielzeugzüge mit Magneten rollen voneinander weg. Was passiert mit der Lücke zwischen ihnen?",
+    "antworten": [
+      "Sie wird grösser.",
+      "Sie wird kleiner."
+    ],
+    "richtig": 0,
+    "warum": "Die Züge entfernen sich voneinander. Dadurch wird der Abstand grösser.",
+    "wechsel": "Zwei Magnetboote schwimmen erst getrennt und berühren sich dann. Beschreibe ihre Bewegung mit den Händen.",
+    "pruefen": "Meine Hände kommen zusammen, bis sie sich berühren. Das passt zu einer Anziehung der Boote.",
+    "grenze": "Das Verhalten echter Magnete wird nicht selbst erprobt.",
+    "begriff": "Anziehung",
+    "varianten": [
+      "Die Lücke zwischen den Zügen wird grösser."
+    ]
+  },
+  {
+    "code": "NMG.5.2.2b",
+    "klasse": 2,
+    "titel": "Die Enden der Magnetbahn",
+    "ziel": "Du unterscheidest zwei Magnetpole und sagst, wann sie sich anziehen.",
+    "vorwissen": "Du kannst gleiche und verschiedene Buchstaben erkennen.",
+    "wissen": "Ein Magnetpol ist bei einem Stabmagneten ein Ende mit besonders starker Wirkung. N steht für Nordpol, S für Südpol.",
+    "impuls": "Auf zwei Spielkarten stehen N und S an den Enden jedes Magneten. Welche Enden könnten zusammenfinden?",
+    "befund": "N zieht S an. N und N stossen sich ab, ebenso S und S. Jeder der beiden Stäbe hat beide Pole.",
+    "auftrag": "Zeichne zwei Stäbe, die sich anziehen. Beschrifte alle vier Enden. Welche Paarung hast du erwartet?",
+    "tipp": "Vergleiche die Enden in der Mitte.",
+    "schritt": "Zeichne am linken Stab links S und rechts N.",
+    "beispiel": "Rechts daneben setze ich links S und rechts N. In der Mitte treffen N und S aufeinander und ziehen sich an.",
+    "frage": "Gleiche Pole stossen sich ab, verschiedene ziehen sich an. Zwei Südpole zeigen zueinander. Was geschieht?",
+    "antworten": [
+      "Sie ziehen sich an.",
+      "Sie stossen sich ab."
+    ],
+    "richtig": 1,
+    "warum": "Beide Enden sind Südpole. Für Anziehung müsste ein Nordpol dabei sein.",
+    "wechsel": "Am Magnetzug zeigt ein Nordpol zum nächsten Wagen. Beschreibe die beiden Enden von dessen Stabmagnet, damit er angezogen wird.",
+    "pruefen": "Zum Zug zeigt S, denn das passt zu N. Am anderen Ende des Stabs liegt N.",
+    "grenze": "Die Bestimmung unbekannter Pole an echten Magneten bleibt offen.",
+    "begriff": "Magnetpol",
+    "varianten": [
+      "Die beiden Südpole stossen sich ab."
+    ]
+  },
+  {
+    "code": "NMG.5.2.2d",
+    "klasse": 5,
+    "titel": "Der Kran aus drei Karten",
+    "ziel": "Du setzt ein Bildmodell eines Elektromagneten zusammen und erklärst seine Anwendung.",
+    "vorwissen": "Du weisst, dass ein Magnet Eisen anziehen kann.",
+    "wissen": "Ein Elektromagnet erzeugt durch Strom in einer Spule ein Magnetfeld. Ein Eisenkern kann diese Wirkung verstärken.",
+    "impuls": "Ein Spielkran soll ein Eisenstück aufnehmen und wieder freigeben. Wie könnte das auf einem Modellplan funktionieren?",
+    "befund": "Drei Bildkarten zeigen eine Spule mit Eisenkern, einen Schalter und eine Stromquelle. Im Modell gehören sie in eine Runde. Bei geschlossenem Schalter hebt der Kran das Stück, bei offenem lässt er los.",
+    "auftrag": "Ordne die Bildkarten in einer Zeichnung zur Runde. Erkläre beide Stellungen und prüfe, wie sie zu deinem Vorschlag passen.",
+    "tipp": "Welche Karte kann den gezeichneten Weg unterbrechen?",
+    "schritt": "Setze oben die Spulenkarte ein.",
+    "beispiel": "Ich verbinde die drei Bilder im Kreis. Der gezeichnete Schalter schliesst die Runde zum Heben und unterbricht sie zum Ablegen.",
+    "frage": "Ein Elektromagnet hält eine Eisenmarke im Modell nur so lange fest, wie Strom fliesst. Nun unterbricht der Schalter den Stromkreis. Was geschieht mit der Marke?",
+    "antworten": [
+      "Die Marke bleibt magnetisch festgehalten.",
+      "Die Marke löst sich."
+    ],
+    "richtig": 1,
+    "warum": "Durch die Spule fliesst kein Strom mehr. Deshalb lässt der Elektromagnet die Marke im Modell los.",
+    "wechsel": "Ein Sortierspiel soll Eisenplättchen über Kiste B ablegen. Beschreibe die Folge der Bilder für Anheben und Abgeben.",
+    "pruefen": "Zuerst zeigt das Spiel Stromfluss zum Festhalten. Über Kiste B endet er, damit das Plättchen dort fällt.",
+    "grenze": "Der Bau eines echten Elektromagneten ist nicht erfasst.",
+    "begriff": "Elektromagnet",
+    "varianten": [
+      "Die Eisenmarke löst sich vom Magneten."
+    ]
+  },
+  {
+    "code": "NMG.5.2.2e",
+    "klasse": 6,
+    "titel": "Zwei Arten von Türhaltern",
+    "ziel": "Du erklärst, wann ein Magnet ohne Strom und wann ein schaltbarer Magnet nützlich ist.",
+    "vorwissen": "Du kennst die Anziehung von Eisen durch Magnete.",
+    "wissen": "Ein Dauermagnet behält seine magnetische Wirkung ohne Strom. Ein Elektromagnet im Modell zieht Eisen nur bei Stromfluss an.",
+    "impuls": "Im Modellmuseum sollen eine Schranktür und eine Klappe mit Zeitsteuerung geschlossen bleiben. Welche Art Magnet passt wozu?",
+    "befund": "Die Tür hält ohne Strom an einer Eisenplatte. Bei der Klappe beendet eine Uhr im Modell den Stromfluss. Dann löst sich die Platte und die Klappe öffnet sich.",
+    "auftrag": "Prüfe deine Zuordnung. Erkläre für beide Teile, wie die gewünschte Wirkung erreicht wird.",
+    "tipp": "Welcher Verschluss soll auf ein Signal reagieren?",
+    "schritt": "Suche den Halter, der ohne Strom wirkt.",
+    "beispiel": "Der Dauermagnet hält die Tür auch ohne Strom. An der Klappe lässt sich der Elektromagnet durch die Uhr ausschalten.",
+    "frage": "Eine Halterung soll ein Stück Eisen auch bei einem Stromausfall festhalten. Zur Wahl stehen ein Dauermagnet und ein Elektromagnet, der nur mit Strom wirkt. Welcher Magnet eignet sich dafür?",
+    "antworten": [
+      "Der Elektromagnet eignet sich dafür.",
+      "Der Dauermagnet eignet sich dafür."
+    ],
+    "richtig": 1,
+    "warum": "Der Dauermagnet zieht das Eisen auch ohne Strom an. Der Elektromagnet verliert bei einem Stromausfall seine Haltekraft.",
+    "wechsel": "Ein Spielgreifer soll auf Knopfdruck eine Eisenfigur loslassen, ohne den Abstand zu ändern. Begründe deine Magnetwahl.",
+    "pruefen": "Ich wähle im Modell einen Elektromagneten. Der Knopf unterbricht den Strom und damit die Haltewirkung.",
+    "grenze": "Die Funktionsweise eines Kompasses wird nicht geprüft.",
+    "begriff": "Dauermagnet",
+    "varianten": [
+      "Ein Dauermagnet hält das Eisen auch ohne Strom fest."
+    ]
+  },
+  {
+    "code": "NMG.5.3.a",
+    "klasse": 1,
+    "titel": "Bücher auf Rädern",
+    "ziel": "Du erzählst, was ein Gerät im Alltag leichter macht.",
+    "vorwissen": "Du kennst Tragen und Schieben.",
+    "wissen": "Ein Hilfsmittel erleichtert eine Aufgabe. Eine Tasche hilft zum Beispiel beim Tragen.",
+    "impuls": "In der Spielbücherei müssen viele Bücher zum Regal. Was könnte ein Wagen dabei ändern?",
+    "befund": "Ohne Wagen trägt Ella je zwei Bücher. Auf den Wagen passen alle acht Bücher. Ella schiebt sie zusammen zum Regal.",
+    "auftrag": "Spiele das Tragen und das Schieben vor. Was wird leichter? Hast du das vermutet?",
+    "tipp": "Denke an die Zahl der Wege.",
+    "schritt": "Zeige erst zwei Bücher in deinen Händen.",
+    "beispiel": "Mit dem Wagen schiebe ich alle Bücher auf einmal. Ella kommt so mit einem Weg aus.",
+    "frage": "Jan muss dreimal gehen, um alle Bälle zu tragen. Mit einem Korb kann er alle auf einmal mitnehmen. Was spart Jan mit dem Korb?",
+    "antworten": [
+      "Er spart Wege.",
+      "Er spart Bälle."
+    ],
+    "richtig": 0,
+    "warum": "Mit dem Korb geht Jan nur einmal. So spart er zwei Wege und nimmt trotzdem alle Bälle mit.",
+    "wechsel": "Mit einem Besen erreicht eine Spielfigur den Boden im Stehen. Erkläre den Nutzen des langen Stiels.",
+    "pruefen": "Der Stiel reicht bis zur Hand. Die Figur muss sich zum Wischen nicht so tief bücken.",
+    "grenze": "Das Bedienen eines Bücherwagens bleibt ungeprüft.",
+    "begriff": "Hilfsmittel",
+    "varianten": [
+      "Jan spart mit dem Korb zwei Wege."
+    ]
+  },
+  {
+    "code": "NMG.5.3.b",
+    "klasse": 2,
+    "titel": "Wie kam die Rolle an den Koffer?",
+    "ziel": "Du vermutest, welches Problem zu einer Erfindung geführt haben könnte.",
+    "vorwissen": "Du kannst einen Wunsch und eine Lösung verbinden.",
+    "wissen": "Eine Erfindung ist eine neue Idee, die jemand umsetzt, etwa ein besonders gut faltbarer Sitz.",
+    "impuls": "Im Erfinderladen liegt ein Koffer auf Rädern. Welches Problem könnte jemanden auf diese Idee gebracht haben?",
+    "befund": "Eine Spielfigur setzt ihren schweren Koffer oft ab. Mit Rädern zieht sie ihn auf ebenem Boden ganz bis zum Ziel.",
+    "auftrag": "Vergleiche deine Vermutung mit der Szene. Erzähle eine mögliche Erfindungsgeschichte in zwei Sätzen.",
+    "tipp": "Was fällt der Figur ohne Räder schwer?",
+    "schritt": "Beginne mit dem häufigen Absetzen.",
+    "beispiel": "Vielleicht war jemand das Tragen leid. Räder könnten die Idee gewesen sein, weil der Koffer dann rollen kann.",
+    "frage": "Ein runder Stift rollt leicht vom Tisch. Der neue Stift hat eine flache Seite. Welches Problem soll die neue Form lösen?",
+    "antworten": [
+      "Der Stift rollte weg.",
+      "Dem Stift fehlte Farbe."
+    ],
+    "richtig": 0,
+    "warum": "Liegt der Stift auf der flachen Seite, rollt er nicht so leicht weg. Die Farbe hängt davon nicht ab.",
+    "wechsel": "Ein Trinkbecher im Spiel hat neu zwei Griffe. Damit kann die Figur ihn mit beiden Händen halten. Erfinde einen möglichen Anlass.",
+    "pruefen": "Vielleicht rutschte der Becher oft aus einer Hand. Zwei Griffe könnten das Halten erleichtern.",
+    "grenze": "Der historische Ursprung der Erfindung ist nicht belegt.",
+    "begriff": "Erfindung",
+    "varianten": [
+      "Der Stift soll nicht mehr vom Tisch rollen."
+    ]
+  },
+  {
+    "code": "NMG.5.3.c",
+    "klasse": 3,
+    "titel": "Die Bahn zum Bergdorf",
+    "ziel": "Du schätzt ein, was eine technische Anlage im Alltag verändert.",
+    "vorwissen": "Du kannst eine längere und eine kürzere Fahrt vergleichen.",
+    "wissen": "Eine Seilbahn bewegt Kabinen mithilfe eines Seils. Sie kann Orte im Tal und am Berg verbinden.",
+    "impuls": "Eine Seilbahn verbindet im Modell zwei Dörfer. Für wen könnte sie den Tag verändern?",
+    "befund": "Zu Fuss braucht die Spielfigur 50 Minuten zum Dorfplatz, mit der Bahn samt Warten 20 Minuten. Nach dem letzten Kurs am Abend bleibt nur der Fussweg.",
+    "auftrag": "Nenne einen Vorteil und eine Grenze für den Tagesplan. Was davon hattest du erwartet?",
+    "tipp": "Achte auf die Zeiten der Kurse.",
+    "schritt": "Bestimme die gesparten Minuten bei einer Fahrt.",
+    "beispiel": "Tagsüber spart die Figur 30 Minuten und kann länger im Dorf bleiben. Nach dem letzten Kurs entfällt dieser Vorteil.",
+    "frage": "Mit der Fähre dauert der Weg zehn Minuten weniger. Sie fährt nur am Vormittag. Wann kannst du mit der Fähre Zeit sparen?",
+    "antworten": [
+      "Ich kann am Abend Zeit sparen.",
+      "Ich kann am Vormittag Zeit sparen."
+    ],
+    "richtig": 1,
+    "warum": "Am Vormittag kannst du die Fähre nehmen. Am Abend fährt sie nicht mehr.",
+    "wechsel": "Eine Bücherei hat neu einen Rückgabekasten für Bücher, aber keine Ausleihe am Abend. Was wird für Leserinnen und Leser leichter?",
+    "pruefen": "Sie können Bücher abends zurückgeben. Für ein neues Buch sind weiterhin die Öffnungszeiten wichtig.",
+    "grenze": "Tatsächliche Veränderungen in einem Bergdorf sind nicht erhoben.",
+    "begriff": "Seilbahn",
+    "varianten": [
+      "Die Fähre spart mir am Vormittag zehn Minuten."
+    ]
+  },
+  {
+    "code": "NMG.5.3.d",
+    "klasse": 4,
+    "titel": "Eine Erfinderin im Museum",
+    "ziel": "Du stellst aus kurzen Texten eine Erfinderin und ihre technische Lösung vor.",
+    "vorwissen": "Du erkennst Person, Problem und Lösung in einem Text.",
+    "wissen": "Ein Prototyp ist ein erstes Modell, an dem eine Idee erprobt wird.",
+    "impuls": "Eine Ausstellung sucht eine Beschriftung zu Josephine Cochrans Geschirrspülmaschine. Welche Aufgabe könnte beim Entwurf wichtig gewesen sein?",
+    "befund": "Karte A berichtet, dass beim Abwasch manchmal Geschirr beschädigt wurde. Karte B beschreibt Cochrans Maschine mit passenden Drahtfächern für das Geschirr und Wasserstrahlen zur Reinigung.",
+    "auftrag": "Prüfe deinen Gedanken. Formuliere ein Museumsschild mit Name, Problem und zwei Merkmalen der Lösung.",
+    "tipp": "Nutze aus jeder Karte eine Angabe.",
+    "schritt": "Beginne mit dem Namen der Erfinderin.",
+    "beispiel": "Josephine Cochran entwickelte eine Spülmaschine. Drahtfächer hielten das Geschirr an seinem Platz. Wasserstrahlen reinigten es. Das passt zum Wunsch, das Geschirr zu schonen.",
+    "frage": "Auf einer Karte steht, dass Ria einen faltbaren Wagen entwickelt hat. Tom zeichnet das Plakat dazu. Wer hat laut Karte den Wagen entworfen?",
+    "antworten": [
+      "Ria entwarf den Wagen.",
+      "Tom entwarf den Wagen."
+    ],
+    "richtig": 0,
+    "warum": "Ria hat die technische Lösung entwickelt. Tom zeigt sie auf einem Plakat.",
+    "wechsel": "Im Erfinderspiel entwickelt Jo einen Schirm mit kurzem Klappgriff, damit er in eine Tasche passt. Verfasse eine Beschriftung.",
+    "pruefen": "Jo entwarf einen Schirm mit Klappgriff. Eingeklappt braucht er weniger Platz und passt so in die Tasche.",
+    "grenze": "Eine selbstständige Recherche zur Lebensgeschichte fehlt.",
+    "begriff": "Prototyp",
+    "varianten": [
+      "Ria hat den faltbaren Wagen entworfen."
+    ]
+  },
+  {
+    "code": "NMG.5.3.e",
+    "klasse": 5,
+    "titel": "Kleine Haken an der Jacke",
+    "ziel": "Du vergleichst ein Vorbild aus der Natur mit einer technischen Lösung.",
+    "vorwissen": "Du erkennst gleiche Formen an verschiedenen Dingen.",
+    "wissen": "Bionik nutzt Ideen aus der Natur für technische Lösungen. Entscheidend ist oft, wie ein Teil funktioniert.",
+    "impuls": "Eine Klette bleibt am Fell hängen. Was könnte sie mit einem wieder lösbaren Jackenverschluss gemeinsam haben?",
+    "befund": "Eine vergrösserte Zeichnung zeigt Häkchen an der Klette, die sich in Haaren verfangen. Beim Klettverschluss greifen kleine Haken in weiche Schlaufen.",
+    "auftrag": "Zeichne beide Hakenformen mit dem passenden Gegenstück. Erkläre die Wirkung und prüfe deine Vermutung.",
+    "tipp": "Was greift jeweils wo hinein?",
+    "schritt": "Male einen gebogenen Haken neben ein Haar.",
+    "beispiel": "Die Haken der Klette entsprechen den Haken am Band. Die Schlaufen übernehmen die Rolle der Haare. So halten beide Seiten zusammen.",
+    "frage": "Bei einem Verschluss greifen kleine Häkchen in Schlaufen. Wo findest du in der Natur ein ähnliches Prinzip?",
+    "antworten": [
+      "Die Häkchen einer Klettenfrucht verfangen sich im Tierfell.",
+      "Ein glatter Kiesel rollt über Sand."
+    ],
+    "richtig": 0,
+    "warum": "Die Häkchen der Klette halten an den Haaren eines Tiers fest. Beim Verschluss übernehmen die Schlaufen die Rolle der Haare.",
+    "wechsel": "Ein Fell und eine gefütterte Jacke halten jeweils viele kleine Luftpolster fest. Die ruhende Luft bremst Wärmeverlust. Erkläre das gemeinsame Prinzip.",
+    "pruefen": "Haare und Füllfasern halten Luft fest. Diese Luftschicht verlangsamt in beiden Fällen den Wärmeverlust.",
+    "grenze": "Die Entwicklung eines eigenen funktionierenden Verschlusses wird nicht belegt.",
+    "begriff": "Bionik",
+    "varianten": [
+      "Die Haken einer Klette bleiben im Fell eines Tiers hängen."
+    ]
+  },
+  {
+    "code": "NMG.5.3.f",
+    "klasse": 6,
+    "titel": "Der neue Aushang im Bahnhof",
+    "ziel": "Du vergleichst eine ältere mit einer neueren Technik und wägst ihre Folgen für Alltag und Umwelt ab.",
+    "vorwissen": "Du kannst Aufwand und Nutzen getrennt betrachten.",
+    "wissen": "Eine Ressource ist ein Mittel, das wir nutzen, etwa Holz für Papier oder Energie für eine Anzeige.",
+    "impuls": "Ein Modellbahnhof ersetzt Fahrplanblätter durch eine digitale Anzeige. Was ändert sich für Reisende und Umwelt?",
+    "befund": "Früher brauchte jede Änderung neue Ausdrucke. Heute erscheint sie sofort auf der Anzeige. Diese benötigt Strom und wurde aus verschiedenen Rohstoffen hergestellt.",
+    "auftrag": "Prüfe deine Annahme. Stelle Nutzen und Aufwand gegenüber und benenne eine offene Frage für das Umwelturteil.",
+    "tipp": "Nimm die Herstellung mit in den Vergleich.",
+    "schritt": "Beginne mit einer Fahrplanänderung.",
+    "beispiel": "Reisende erfahren Änderungen schneller. Der Bahnhof spart Papier, die Anzeige braucht aber Strom und Material. Für eine Gesamtbilanz fehlen Mengen und Nutzungsdauer.",
+    "frage": "Ein neues System spart Papier, braucht aber Strom. Verbrauchsmengen fehlen. Was ist belegt?",
+    "antworten": [
+      "Die gesamte Umweltbelastung sinkt sicher.",
+      "Der Papierbedarf sinkt."
+    ],
+    "richtig": 1,
+    "warum": "Die Papiereinsparung ist bekannt. Für die Gesamtwirkung fehlen unter anderem Angaben zum Strombedarf.",
+    "wechsel": "Im Café ersetzen Mehrwegbecher Wegwerfbecher. Sie müssen gespült werden. Vergleiche die Folgen für Personal und Umwelt.",
+    "pruefen": "Das Personal spült und sammelt Becher ein. Es fällt weniger Becherabfall an, dafür braucht es Wasser. Die Gesamtwirkung bleibt offen.",
+    "grenze": "Eine vollständige Umweltbilanz wird nicht berechnet.",
+    "begriff": "Ressource",
+    "varianten": [
+      "Das neue System braucht weniger Papier."
+    ]
+  },
+  {
+    "code": "NMG.5.3.g",
+    "klasse": 6,
+    "titel": "Vier Punkte neben Jupiter",
+    "ziel": "Du wählst passende Quellenhinweise aus und dokumentierst die Bedeutung eines Forschungsgeräts.",
+    "vorwissen": "Du unterscheidest eine Beobachtung von ihrer Deutung.",
+    "wissen": "Ein Fernrohr sammelt Licht und lässt entfernte Dinge grösser erscheinen. Damit lassen sich Einzelheiten am Himmel erkennen.",
+    "impuls": "Eine Ausstellung fragt, was ein Fernrohr am Bild des Weltalls verändert hat. Welche Art von Beleg würdest du suchen?",
+    "befund": "Karte A beschreibt ein langes Rohr. Karte B berichtet, dass Galileo Galilei 1610 mit einem Fernrohr vier Jupitermonde beobachtete. Karte C erklärt, dass diese Monde um Jupiter kreisen.",
+    "auftrag": "Welche Karten stützen deine erste Idee? Belege mit den Karten eine Notiz zu Gerät, Beobachtung und Folgerung.",
+    "tipp": "Eine Angabe zur Form allein erklärt die Bedeutung kaum.",
+    "schritt": "Suche auf Karte B nach dem Jahr.",
+    "beispiel": "B nennt 1610 und die vier mit dem Fernrohr beobachteten Monde. C zeigt die Bedeutung. Auch ein anderer Planet als die Erde hat Monde.",
+    "frage": "In einem Forschungsbericht stehen zwei Angaben zu einer Lupe. Ihr Griff ist blau. Mit der Lupe wurden feinste Blattadern sichtbar. Welche Angabe zeigt den Nutzen der Lupe für die Forschung?",
+    "antworten": [
+      "Mit der Lupe wurden feinste Blattadern sichtbar.",
+      "Die Lupe hat einen blauen Griff."
+    ],
+    "richtig": 0,
+    "warum": "An den sichtbaren Blattadern erkennst du, was die Lupe bei der Untersuchung ermöglicht hat. Die Farbe beschreibt nur den Griff.",
+    "wechsel": "Karte X nennt das Gewicht eines Mikroskops. Y nennt erstmals erkennbare Zellen in einer Probe. Dokumentiere den Nutzen mit Beleg.",
+    "pruefen": "Laut Y wurden Zellen der Probe sichtbar. Das Mikroskop ermöglichte hier den Blick auf feinere Strukturen.",
+    "grenze": "Die freie Suche nach verlässlichen Quellen bleibt offen.",
+    "begriff": "Fernrohr",
+    "varianten": [
+      "Dank der Lupe konnte man feine Blattadern erkennen."
+    ]
+  }
+]

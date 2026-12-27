@@ -1,0 +1,572 @@
+[
+  {
+    "code": "NMG.3.1.a",
+    "klasse": 1,
+    "titel": "Der Ball am Bühnenrand",
+    "ziel": "Du zeigst zwei Arten, einen Ball zu bewegen, und beschreibst den Unterschied.",
+    "vorwissen": "Du kennst oben und unten.",
+    "wissen": "Beim Rollen dreht sich ein Ball, während er sich auf einer Fläche weiterbewegt.",
+    "impuls": "Ein Spielball soll im Puppentheater zur anderen Seite gelangen. Wie könnte er sich bewegen?",
+    "befund": "In der ersten Szene rollt der Ball auf dem Boden. In der zweiten trägt ihn eine Puppe durch die Luft bis zum Ziel.",
+    "auftrag": "Vergleiche deine Idee. Spiele beide Wege mit der Hand vor und beschreibe den Unterschied.",
+    "tipp": "Achte auf den Boden.",
+    "schritt": "Drehe die Faust für den rollenden Ball.",
+    "beispiel": "Beim Rollen dreht sich der Ball am Boden. Beim Tragen hält die Puppe ihn darüber.",
+    "frage": "Ein Rad dreht sich und kommt dabei auf der Strasse vorwärts. Was tut das Rad?",
+    "antworten": [
+      "Es rollt auf der Strasse.",
+      "Es liegt still auf der Strasse."
+    ],
+    "richtig": 0,
+    "warum": "Das Rad dreht sich und kommt vorwärts. Ein still liegendes Rad bewegt sich nicht.",
+    "wechsel": "Eine Spielzeugkiste wird erst auf dem Boden geschoben und dann getragen. Zeige den Unterschied mit einer Hand.",
+    "pruefen": "Zuerst gleitet meine Hand flach vorwärts. Dann hebe ich sie und bewege sie über dem Boden.",
+    "grenze": "Die Geste zeigt keine praktische Kontrolle eines rollenden Balls.",
+    "begriff": "Rollen",
+    "varianten": [
+      "Es rollt",
+      "Das Rad rollt",
+      "Das Rad rollt auf der Strasse"
+    ]
+  },
+  {
+    "code": "NMG.3.1.b",
+    "klasse": 2,
+    "titel": "Die Wippe der Zwillinge",
+    "ziel": "Du sagst voraus, wann eine Modellwippe im Gleichgewicht ist, und prüfst deine Idee.",
+    "vorwissen": "Du kennst die Mitte einer Strecke.",
+    "wissen": "Im Gleichgewicht bleibt eine waagrechte Wippe aus der Ruhe gerade. Keine Seite dreht sich nach unten.",
+    "impuls": "Eine leere Modellwippe steht gerade. Zwei gleich schwere Spielmäuse steigen auf. Wo könnten beide sitzen, damit die Wippe gerade bleibt?",
+    "befund": "Links sitzt eine Maus zwei Felder von der Mitte entfernt. Rechts sitzt die andere auch zwei Felder entfernt. Die Wippe bleibt gerade.",
+    "auftrag": "Prüfe deine Idee. Zeichne die Plätze und markiere die Abstände zur Mitte.",
+    "tipp": "Zähle auf jeder Seite von der Mitte aus.",
+    "schritt": "Setze zuerst die linke Maus ein.",
+    "beispiel": "Beide Mäuse sitzen gleich weit von der Mitte weg. Bei gleichem Gewicht passt das zum Gleichgewicht.",
+    "frage": "Eine leere Wippe steht waagrecht. Ihr Drehpunkt ist in der Mitte. Zwei gleich schwere Klötze kommen auf die Wippe, einer auf jede Seite. Beide sind gleich weit von der Mitte entfernt. Was geschieht?",
+    "antworten": [
+      "Die linke Seite sinkt ab.",
+      "Die Wippe bleibt waagrecht."
+    ],
+    "richtig": 1,
+    "warum": "Die Mitte ist hier der Drehpunkt. Beide Klötze sind gleich schwer und gleich weit davon entfernt. So bleibt die Wippe im Gleichgewicht.",
+    "wechsel": "Auf derselben Wippe sitzt eine Maus links drei Felder von der Mitte. Wo passt die gleich schwere zweite Maus hin und warum?",
+    "pruefen": "Rechts drei Felder von der Mitte. So sind die Abstände wieder gleich.",
+    "grenze": "Die Anordnung erklärt noch kein Gleichgewicht mit ungleichen Gewichten.",
+    "begriff": "Gleichgewicht",
+    "varianten": [
+      "Die Wippe bleibt im Gleichgewicht",
+      "Keine Seite sinkt",
+      "Die Wippe bleibt waagerecht"
+    ]
+  },
+  {
+    "code": "NMG.3.1.c",
+    "klasse": 1,
+    "titel": "Der Zug am kleinen Wagen",
+    "ziel": "Du beschreibst mit eigenen Worten, wie eine Kraft eine Bewegung verändert.",
+    "vorwissen": "Du erkennst ein stehendes und ein fahrendes Spielzeug.",
+    "wissen": "Eine Kraft kann etwas in Bewegung bringen. Sie kann auch etwas bremsen oder verformen.",
+    "impuls": "Ein Spielwagen steht vor dem Bahnhof. Wie könnte er losfahren?",
+    "befund": "Die Spielfigur zieht vorne am Wagen. Der Wagen rollt zu ihr hin. Später hält sie ihn fest und er steht wieder.",
+    "auftrag": "Prüfe deine Idee. Zeige mit der Hand, wann sich der Wagen bewegt und wann er anhält.",
+    "tipp": "Achte auf ziehen und festhalten.",
+    "schritt": "Lass die Hand zuerst stillstehen.",
+    "beispiel": "Beim Ziehen rollt der Wagen los. Beim Festhalten kommt er wieder zum Stehen.",
+    "frage": "Eine Figur schiebt eine Kiste weg. Die Kiste rutscht von ihr fort. Welche Wirkung sieht man?",
+    "antworten": [
+      "Die Kiste bleibt am selben Ort.",
+      "Die Kiste bewegt sich weg."
+    ],
+    "richtig": 1,
+    "warum": "Die Kiste rutscht fort und wechselt den Platz. Sie bleibt also nicht stehen.",
+    "wechsel": "Im Bilderbuch drückt eine Figur auf ein weiches Kissen. Es wird flacher. Beschreibe die Wirkung.",
+    "pruefen": "Das Drücken ändert die Form des Kissens. Es ist jetzt flacher.",
+    "grenze": "Die Alltagssprache belegt keine Messung einer Kraft.",
+    "begriff": "Kraft",
+    "varianten": [
+      "Die Kiste rutscht weg",
+      "Die Kiste rutscht von der Figur weg",
+      "Die Kiste bewegt sich von der Figur weg"
+    ]
+  },
+  {
+    "code": "NMG.3.1.d",
+    "klasse": 3,
+    "titel": "Nah oder weit auf der Wippe",
+    "ziel": "Du vergleichst zwei Hebelwirkungen und beschreibst den Einfluss des Abstands.",
+    "vorwissen": "Du kannst Felder von einer Mitte aus zählen.",
+    "wissen": "Der Drehpunkt ist im Bild die Stelle, um die sich ein Hebel bewegt. Bei einer Wippe liegt er oft in der Mitte.",
+    "impuls": "Eine Modellwippe ist leer im Gleichgewicht. Links sitzt eine Spielfigur zwei Felder von der Mitte. Wo könnte eine gleich schwere Figur rechts stärker wirken?",
+    "befund": "Rechts sitzt die Figur zuerst ein Feld entfernt. Links sinkt die Wippe. Dann sitzt sie rechts drei Felder entfernt. Nun sinkt die rechte Seite.",
+    "auftrag": "Prüfe deine Idee mit zwei Skizzen. Erkläre, was sich ändert und was gleich bleibt.",
+    "tipp": "Achte auf die Abstände und das gleiche Gewicht.",
+    "schritt": "Markiere links in beiden Bildern zwei Felder.",
+    "beispiel": "Nur der rechte Abstand ändert sich. Bei drei Feldern wirkt die gleiche Figur stärker als bei einem Feld.",
+    "frage": "Die leere Wippe ist im Gleichgewicht. Links sitzt eine Figur vier Felder vom Drehpunkt entfernt. Rechts sitzt eine gleich schwere Figur zwei Felder vom Drehpunkt entfernt. Welche Seite sinkt?",
+    "antworten": [
+      "Die linke Seite sinkt.",
+      "Die rechte Seite sinkt."
+    ],
+    "richtig": 0,
+    "warum": "Die Figuren sind gleich schwer. Links ist der Abstand zum Drehpunkt grösser. Darum ist die Hebelwirkung links stärker.",
+    "wechsel": "Links sitzt eine Figur drei Felder entfernt, rechts die gleiche nur ein Feld. Wie entsteht Gleichgewicht durch Verschieben der rechten Figur?",
+    "pruefen": "Ich verschiebe sie rechts auf drei Felder Abstand. Nun wirken beide gleich.",
+    "grenze": "Die Skizzen belegen kein praktisches Erproben verschiedener Hebel.",
+    "begriff": "Drehpunkt",
+    "varianten": [
+      "Links",
+      "Die linke Seite",
+      "Die Seite mit vier Feldern Abstand"
+    ]
+  },
+  {
+    "code": "NMG.3.1.e",
+    "klasse": 4,
+    "titel": "Der Griff am Bühnenmodell",
+    "ziel": "Du nutzt die Hebelwirkung, um mit weniger Kraft dieselbe Drehwirkung zu erzielen.",
+    "vorwissen": "Du kennst eine Drehachse.",
+    "wissen": "Ein Hebel ist ein starrer Körper, der sich um eine Achse drehen kann. Bei gleichem senkrechtem Druck wirkt ein grösserer Abstand zur Achse stärker.",
+    "impuls": "Eine Modellklappe dreht sich um ein Scharnier. Wo könnte ein Griff das Öffnen erleichtern?",
+    "befund": "Die Klappe hat zwei Griffe auf derselben Seite. Einer ist zwei, der andere sechs Felder von der Achse entfernt. Im Modell zieht die Figur jeweils rechtwinklig zur Klappe.",
+    "auftrag": "Prüfe deine Idee. Zeichne die Klappe mit beiden Griffen und begründe die Wahl für weniger Kraft.",
+    "tipp": "Vergleiche nur die Abstände. Die Zugrichtung bleibt gleich.",
+    "schritt": "Markiere das Scharnier als Anfangspunkt.",
+    "beispiel": "Der Griff bei sechs Feldern wirkt mit längerem Hebelarm. Für die gleiche Drehwirkung reicht dort weniger Kraft.",
+    "frage": "Du drückst an zwei Stellen einer Tür jeweils gleich stark senkrecht zur Türfläche. Wo ist die Drehwirkung grösser?",
+    "antworten": [
+      "Näher am Scharnier ist sie grösser.",
+      "Weiter vom Scharnier entfernt ist sie grösser."
+    ],
+    "richtig": 1,
+    "warum": "Je weiter die Stelle vom Scharnier entfernt ist, desto länger ist der Hebelarm. Bei gleicher Kraft ist die Drehwirkung dort grösser.",
+    "wechsel": "Beim Modelltor sitzt der Griff direkt neben der Achse. Es gibt weiter aussen Platz. Erkläre eine hilfreiche Änderung.",
+    "pruefen": "Ich versetze den Griff weiter nach aussen. Bei gleicher Zugrichtung senkrecht zum Tor lässt es sich leichter drehen.",
+    "grenze": "Die Zeichnung belegt keinen sicheren Einsatz von Werkzeugen.",
+    "begriff": "Hebel",
+    "varianten": [
+      "Weiter weg vom Scharnier",
+      "An der Stelle mit dem grösseren Abstand zum Scharnier",
+      "Weiter vom Scharnier entfernt"
+    ]
+  },
+  {
+    "code": "NMG.3.1.f",
+    "klasse": 5,
+    "titel": "Der ungenaue Schritt",
+    "ziel": "Du liest Strecken und Zeiten ab und vergleichst die Genauigkeit zweier Messverfahren.",
+    "vorwissen": "Du kannst Meter und Sekunden unterscheiden.",
+    "wissen": "Eine Skala hat Markierungen zum Ablesen. Kleinere Abstände zwischen Teilstrichen erlauben oft ein feineres Ablesen.",
+    "impuls": "Zwei Spielfiguren vermessen dieselbe Bahn mit Schritten. Wie gut könnten ihre Ergebnisse übereinstimmen?",
+    "befund": "Uma zählt acht kurze Schritte, Kai sechs längere. Auf dem Messband beginnt die Bahn bei einem Meter und endet bei fünf Metern. Die Uhr zeigt beim Start zwei und am Ziel neun Sekunden.",
+    "auftrag": "Prüfe deine Vermutung. Zeichne Start und Ziel mit Messwerten und bestimme Strecke und Dauer.",
+    "tipp": "Ziehe jeweils den Startwert vom Endwert ab.",
+    "schritt": "Rechne für die Länge zuerst fünf minus eins.",
+    "beispiel": "Die Strecke misst vier Meter. Die Dauer beträgt sieben Sekunden. Verschiedene Schrittlängen erklären die abweichenden Anzahlen. Die Meter sind einheitlich.",
+    "frage": "Ein Messband zeigt am Start zwei und am Ende sieben Meter. Wie lang ist die Strecke?",
+    "antworten": [
+      "Die Strecke misst sieben Meter.",
+      "Die Strecke misst fünf Meter."
+    ],
+    "richtig": 1,
+    "warum": "Das Messband zeigt am Start schon zwei Meter an. Du ziehst deshalb zwei Meter von sieben Metern ab. Das ergibt fünf Meter.",
+    "wechsel": "Uhr A zeigt nur ganze Sekunden, Uhr B auch Zehntelsekunden. Welche zeigt einen Unterschied zwischen 3,1 und 3,2 Sekunden genauer und weshalb?",
+    "pruefen": "Uhr B kann die Zehntel getrennt anzeigen. Das beweist noch keine fehlerfreie Zeitmessung.",
+    "grenze": "Ablesen vorgegebener Werte belegt keine korrekte Handhabung der Messgeräte.",
+    "begriff": "Skala",
+    "varianten": [
+      "Fünf Meter",
+      "5 m",
+      "5 Meter"
+    ]
+  },
+  {
+    "code": "NMG.3.1.g",
+    "klasse": 6,
+    "titel": "Zwei Etappen der Modellbahn",
+    "ziel": "Du bestimmst mittlere Geschwindigkeiten und beschreibst, wie sich das Tempo zwischen zwei Abschnitten ändert.",
+    "vorwissen": "Du kannst eine Strecke durch eine Zeit teilen.",
+    "wissen": "Die Durchschnittsgeschwindigkeit einer Etappe ist ihre Strecke geteilt durch die benötigte Zeit. Sie beschreibt die Etappe als Ganzes.",
+    "impuls": "Eine Modellbahn fährt in zwei gleich langen Zeitabschnitten über den Tisch. Wie könnte man einen Tempowechsel erkennen?",
+    "befund": "In den ersten vier Sekunden fährt der Zug achtzig Zentimeter. In den nächsten vier Sekunden fährt er weitere vierzig Zentimeter.",
+    "auftrag": "Prüfe deine Vermutung. Zeichne für jede Etappe einen Wegbalken und berechne die Zentimeter pro Sekunde.",
+    "tipp": "Beachte, dass beide Etappen vier Sekunden dauern.",
+    "schritt": "Teile zuerst achtzig durch vier.",
+    "beispiel": "Zuerst fährt der Zug im Mittel zwanzig Zentimeter pro Sekunde, danach zehn. Das mittlere Tempo halbiert sich.",
+    "frage": "Ein Wagen fährt zwölf Meter in drei Sekunden. Welche mittlere Geschwindigkeit passt?",
+    "antworten": [
+      "Im Mittel fährt er neun Meter pro Sekunde.",
+      "Im Mittel fährt er vier Meter pro Sekunde."
+    ],
+    "richtig": 1,
+    "warum": "Teile die Strecke durch die Fahrzeit. Zwölf Meter geteilt durch drei Sekunden ergeben vier Meter pro Sekunde.",
+    "wechsel": "Auto A fährt sechs Meter in zwei Sekunden, Auto B acht Meter in vier Sekunden. Vergleiche die mittleren Geschwindigkeiten.",
+    "pruefen": "A fährt drei Meter pro Sekunde, B zwei. A ist im Mittel schneller, obwohl B weiter fährt.",
+    "grenze": "Die Mittelwerte belegen keinen genauen Zeitpunkt des Tempowechsels.",
+    "begriff": "Durchschnittsgeschwindigkeit",
+    "varianten": [
+      "Vier Meter pro Sekunde",
+      "4 m/s",
+      "4 Meter pro Sekunde"
+    ]
+  },
+  {
+    "code": "NMG.3.1.h",
+    "klasse": 6,
+    "titel": "Pfeile am Spielschlitten",
+    "ziel": "Du verbindest Stärke und Richtung zweier Kräfte zu einer gemeinsamen Wirkung.",
+    "vorwissen": "Du kannst Längen addieren und voneinander abziehen.",
+    "wissen": "Ein Kraftpfeil zeigt mit der Spitze die Richtung einer Kraft. Seine Länge steht bei gleichem Massstab für ihre Stärke.",
+    "impuls": "Am selben Punkt eines Spielschlittens ziehen zwei Figuren waagrecht. Wie könnte sich ihre gemeinsame Zugwirkung verändern, wenn eine umkehrt?",
+    "befund": "Im Modell zeigt ein Pfeil fünf Felder nach rechts, der andere drei nach links. Danach zeigen beide nach rechts. Die Längen bleiben gleich.",
+    "auftrag": "Prüfe deine Idee. Zeichne die Pfeile in beiden Fällen hintereinander und vergleiche Start und Ende.",
+    "tipp": "Bei Gegenrichtung geht ein Stück des Wegs zurück.",
+    "schritt": "Markiere zuerst fünf Felder nach rechts.",
+    "beispiel": "Anfangs bleiben zwei Felder nach rechts. Nach dem Richtungswechsel addieren sich beide Pfeile zu acht Feldern nach rechts.",
+    "frage": "Zwei gleich grosse Kräfte wirken am selben Punkt in genau entgegengesetzte Richtungen. Wie wirken sie zusammen?",
+    "antworten": [
+      "Die beiden Kräfte gleichen sich aus.",
+      "Die gemeinsame Kraft ist doppelt so gross wie eine einzelne."
+    ],
+    "richtig": 0,
+    "warum": "Die Kraftpfeile sind gleich lang und zeigen in entgegengesetzte Richtungen. Legst du sie hintereinander, kommst du zum Ausgangspunkt zurück. Die Gesamtkraft ist null.",
+    "wechsel": "Ein Pfeil zeigt sieben Felder nach links, einer vier nach rechts. Beschreibe den gemeinsamen Pfeil und begründe die Richtung.",
+    "pruefen": "Drei Felder bleiben nach links, weil der linke Pfeil um drei Felder länger ist.",
+    "grenze": "Das eindimensionale Modell erklärt keine schräg zueinander wirkenden Kräfte.",
+    "begriff": "Kraftpfeil",
+    "varianten": [
+      "Die Kräfte heben sich auf",
+      "Die Gesamtkraft ist null",
+      "Die Kräfte gleichen sich gegenseitig aus"
+    ]
+  },
+  {
+    "code": "NMG.3.2.a",
+    "klasse": 2,
+    "titel": "Das Auto mit der Feder",
+    "ziel": "Du beschreibst, wie gespeicherte Energie eine Bewegung möglich macht.",
+    "vorwissen": "Du erkennst, wann etwas losfährt.",
+    "wissen": "Eine gespannte Feder kann Energie speichern. Wenn sie sich entspannt, kann sie etwas bewegen.",
+    "impuls": "Im Spielzeugbuch steht ein Auto mit aufgezogener Feder am Start. Was könnte beim Freigeben passieren?",
+    "befund": "Im nächsten Bild entspannt sich die Feder. Die Räder drehen sich und das Auto fährt vorwärts.",
+    "auftrag": "Prüfe deine Idee. Zeige mit den Händen die ruhende und die fahrende Szene. Erkläre, woher der Antrieb kommt.",
+    "tipp": "Was war vor der Fahrt aufgezogen?",
+    "schritt": "Beginne mit dem stillen Auto.",
+    "beispiel": "In der aufgezogenen Feder war Energie gespeichert. Ein Teil davon wird beim Losfahren zu Bewegung.",
+    "frage": "Auf ein Spielzeugboot ist ein Anker gemalt. Im Boot dreht eine gespannte Feder beim Entspannen ein Rad. Was setzt das Rad in Bewegung?",
+    "antworten": [
+      "Der gemalte Anker treibt es an.",
+      "Die Feder treibt es an."
+    ],
+    "richtig": 1,
+    "warum": "Die gespannte Feder hat Energie gespeichert. Beim Entspannen treibt sie das Rad an. Der Anker ist nur aufgemalt.",
+    "wechsel": "Im Bilderbuch rollt eine Kugel eine Bahn hinunter und wird schneller. Beschreibe, was sich an Höhe und Bewegung ändert.",
+    "pruefen": "Die Kugel kommt tiefer und bewegt sich schneller. Ein Teil der Energie aus der Höhe steckt nun in der Bewegung.",
+    "grenze": "Die Bildfolge zeigt keine Messung der umgewandelten Energie.",
+    "begriff": "gespannte Feder",
+    "varianten": [
+      "Die Feder",
+      "Die gespannte Feder",
+      "Die Feder setzt das Rad in Bewegung"
+    ]
+  },
+  {
+    "code": "NMG.3.2.c",
+    "klasse": 4,
+    "titel": "Die Energie der Bergbahn",
+    "ziel": "Du ordnest Höhe und Bewegung passende Energieformen zu.",
+    "vorwissen": "Du kannst oben, unten, ruhend und fahrend unterscheiden.",
+    "wissen": "Lageenergie hat ein Körper aufgrund seiner Höhe über einem gewählten Ausgangspunkt. Ein bewegter Körper hat auch Bewegungsenergie.",
+    "impuls": "Eine Spielgondel steht oben und fährt dann ins Tal. Welche Energieformen könnten in den beiden Bildern vorkommen?",
+    "befund": "Im ersten Bild steht die Gondel hoch über der Talstation still. Im zweiten fährt sie auf halber Höhe weiter abwärts. Die Talstation gilt als Ausgangshöhe.",
+    "auftrag": "Prüfe deine Idee. Nenne alle zu Höhe und Bewegung passenden Energieformen für beide Bilder.",
+    "tipp": "Kann eine fahrende Gondel noch erhöht sein?",
+    "schritt": "Beginne mit der stillstehenden Gondel.",
+    "beispiel": "Oben besitzt die Gondel Lageenergie. Auf halber Höhe besitzt sie weiterhin Lageenergie und wegen ihrer Fahrt auch Bewegungsenergie.",
+    "frage": "Ein Ball ruht auf einem Regal über dem Boden. Welche Energieform besitzt er durch seine Höhe über dem Boden?",
+    "antworten": [
+      "Er besitzt wegen seiner Höhe Bewegungsenergie.",
+      "Er besitzt Lageenergie."
+    ],
+    "richtig": 1,
+    "warum": "Die Höhe ergibt Lageenergie. Für Bewegungsenergie müsste sich der Ball bewegen.",
+    "wechsel": "Ein Bach fliesst auf einer Hochebene oberhalb eines Sees. Begründe zwei Energieformen des Wassers gegenüber dem See.",
+    "pruefen": "Das Wasser bewegt sich und liegt höher als der See. Damit hat es Bewegungsenergie und Lageenergie.",
+    "grenze": "Die Einordnung liefert keine Grössenangabe für die einzelnen Energieformen.",
+    "begriff": "Lageenergie",
+    "varianten": [
+      "Lageenergie",
+      "Potenzielle Energie",
+      "Die Lageenergie"
+    ]
+  },
+  {
+    "code": "NMG.3.2.d",
+    "klasse": 5,
+    "titel": "Wasser als Speicher",
+    "ziel": "Du entnimmst einem Text, wie ein Modellkraftwerk Energie speichert und später bereitstellt.",
+    "vorwissen": "Du weisst, dass erhöhtes Wasser Lageenergie besitzt.",
+    "wissen": "Ein Energiespeicher hält Energie zur späteren Nutzung bereit. In einem hoch gelegenen Stausee ist Energie durch die Höhenlage des Wassers gespeichert.",
+    "impuls": "Im Bergdorf zeigt ein Modell einen See oberhalb eines Kraftwerks. Wie könnte die Höhe zur Stromerzeugung beitragen?",
+    "befund": "Die Modelltafel nennt den Ablauf. Abfliessendes Wasser dreht eine Turbine. Die Turbine treibt einen Generator an, der Bewegungsenergie in elektrische Energie umwandelt.",
+    "auftrag": "Prüfe deine Idee. Zeichne vier Stationen und unterscheide Speichern und Umwandeln.",
+    "tipp": "Beginne beim Wasser, bevor es abfliesst.",
+    "schritt": "Setze den See oben auf die Zeichnung.",
+    "beispiel": "Das Wasser im See besitzt Lageenergie. Beim Abfliessen dreht es die Turbine. Diese treibt den Generator an, der elektrische Energie liefert.",
+    "frage": "In einem Kraftwerk fliesst Wasser aus einem hoch gelegenen Speichersee zu einer Turbine. Diese treibt einen Generator an. Wo wird die mechanische Energie der Drehbewegung in elektrische Energie umgewandelt?",
+    "antworten": [
+      "Im ruhenden Speichersee wird die Energie umgewandelt.",
+      "Im Generator wird die Energie umgewandelt."
+    ],
+    "richtig": 1,
+    "warum": "Das Wasser im Speichersee besitzt Lageenergie. Die Turbine dreht sich und treibt den Generator an. Der Generator wandelt die mechanische Energie in elektrische Energie um.",
+    "wechsel": "Ein Modell hebt einen Klotz an und lässt ihn später beim Absinken ein Rad drehen. Vergleiche es mit dem See.",
+    "pruefen": "Beide speichern Lageenergie. Statt Wasser bewegt hier der sinkende Klotz ein Rad.",
+    "grenze": "Die Beschreibung belegt keine technische Auslegung eines Kraftwerks.",
+    "begriff": "Energiespeicher",
+    "varianten": [
+      "Im Generator",
+      "Der Generator",
+      "Im Generator des Kraftwerks"
+    ]
+  },
+  {
+    "code": "NMG.3.2.f",
+    "klasse": 6,
+    "titel": "Das stille Kino",
+    "ziel": "Du vergleichst den Energiebedarf zweier Betriebsarten und begründest eine sparsame Wahl.",
+    "vorwissen": "Du kannst Werte für gleich lange Zeiträume vergleichen.",
+    "wissen": "Im Bereitschaftsbetrieb wartet ein Gerät auf ein Signal und kann dabei weiter Energie benötigen, obwohl das Bild dunkel bleibt.",
+    "impuls": "Das Modellkino zeigt nach Ende des Films kein Bild mehr. Woran liesse sich erkennen, ob noch Energie benötigt wird?",
+    "befund": "Über die gleiche Nacht zählt der Modellzähler bei Bereitschaft sechs Energiepunkte, bei vollständiger Abschaltung einen. Keine Funktion wird über Nacht benötigt.",
+    "auftrag": "Prüfe deine Idee. Vergleiche die Messwerte und begründe eine passende Einstellung für das Modell.",
+    "tipp": "Ein dunkler Bildschirm ist kein Messwert.",
+    "schritt": "Berechne den Unterschied in Punkten.",
+    "beispiel": "Die Abschaltung braucht im Modell fünf Punkte weniger. Da keine Funktion gebraucht wird, passt die sparsamere Einstellung.",
+    "frage": "Im Modell verbraucht ein Gerät in einer Pause bei Einstellung A vier Energiepunkte. Bei Einstellung B braucht es in einer gleich langen Pause zwei Energiepunkte. Welche Einstellung braucht weniger Energie?",
+    "antworten": [
+      "Einstellung A braucht weniger.",
+      "Einstellung B braucht weniger."
+    ],
+    "richtig": 1,
+    "warum": "Beide Pausen dauern gleich lang. Einstellung B braucht zwei Energiepunkte weniger als Einstellung A.",
+    "wechsel": "Ein zweites Modell erfordert nachts eine Uhranzeige. Nur Modus M zeigt sie und benötigt drei Punkte. Modus N benötigt einen Punkt. Begründe eine Wahl.",
+    "pruefen": "M erfüllt die geforderte Funktion. N würde zwar zwei Punkte sparen, zeigt aber keine Uhr.",
+    "grenze": "Die Modellwerte belegen keinen Verbrauch bestimmter realer Geräte.",
+    "begriff": "Bereitschaftsbetrieb",
+    "varianten": [
+      "Einstellung B",
+      "Die Einstellung B",
+      "Einstellung B verbraucht weniger Energie"
+    ]
+  },
+  {
+    "code": "NMG.3.3.b",
+    "klasse": 2,
+    "titel": "Die Hülle für das Bilderheft",
+    "ziel": "Du beschreibst Oberflächen und erkennst, welche eine Zeichnung beschädigen könnte.",
+    "vorwissen": "Du kennst glatt und rau.",
+    "wissen": "Die Oberfläche ist die Aussenseite eines Gegenstands. Sie kann sich glatt oder körnig anfühlen.",
+    "impuls": "Ein Puppenheft soll eine Hülle bekommen. Welche Oberfläche könnte das Bild im Heft schonen?",
+    "befund": "Im Bilderbuch hat Hülle A innen harte, raue Körner. Auf dem Probebild hinterlassen sie Kratzer. Hülle B ist innen glatt. Das zweite Bild bleibt heil.",
+    "auftrag": "Prüfe deine Idee. Beschreibe beide Hüllen und begründe deine Wahl.",
+    "tipp": "Suche die Spuren auf den Probebildern.",
+    "schritt": "Beginne mit den Körnern von Hülle A.",
+    "beispiel": "A hat eine raue Innenseite und hinterlässt Kratzer. Ich wähle B, weil das Bild beim Versuch heil blieb.",
+    "frage": "Im Versuch reibt Jara mit einer rauen Fläche über eine Karte. Dabei entstehen Kratzer. Mit einer glatten Fläche bleiben keine Spuren zurück. Welche Fläche hat die Karte zerkratzt?",
+    "antworten": [
+      "Die glatte Fläche hat die Karte zerkratzt.",
+      "Die raue Fläche hat die Karte zerkratzt."
+    ],
+    "richtig": 1,
+    "warum": "Nur beim Reiben mit der rauen Fläche entstehen Kratzer auf der Karte.",
+    "wechsel": "Ein Spielkoffer hat innen eine harte Kante. Auf der Papierfigur ist dort ein Knick. Was könnte eine weiche Einlage ändern?",
+    "pruefen": "Sie könnte die Kante abdecken und so einen weiteren Knick verhindern. Das wäre noch zu prüfen.",
+    "grenze": "Die Bildwahl belegt keine praktische Prüfung von Materialrisiken.",
+    "begriff": "Oberfläche",
+    "varianten": [
+      "Die raue Fläche",
+      "Die raue Oberfläche",
+      "Die raue Fläche hat Kratzer hinterlassen"
+    ]
+  },
+  {
+    "code": "NMG.3.3.c",
+    "klasse": 3,
+    "titel": "Drei Dinge aus der Fundkiste",
+    "ziel": "Du sammelst Gegenstände aus einer Geschichte und ordnest sie nach Material und Verwendung.",
+    "vorwissen": "Du kannst Gegenstände benennen.",
+    "wissen": "Das Material ist der Stoff, aus dem etwas besteht. Ein Holzrad und ein Holzlöffel bestehen beide aus Holz.",
+    "impuls": "In der Fundkiste des Puppenhauses liegen zwei Löffel und ein Bauklotz. Welche Dinge könnten zusammengehören?",
+    "befund": "Der erste Löffel ist aus Holz, der zweite aus Metall. Der Bauklotz ist aus Holz. Beide Löffel gehören zur Spielküche.",
+    "auftrag": "Prüfe deine Idee. Stelle alle drei Dinge einmal nach Material und einmal nach Verwendung zusammen.",
+    "tipp": "Der erste Löffel kann je nach Regel einen anderen Partner haben.",
+    "schritt": "Suche zunächst beide Dinge aus Holz.",
+    "beispiel": "Nach Material passen Holzlöffel und Klotz zusammen. Nach Verwendung gehören die beiden Löffel zur Küche. Jeweils ein Ding bleibt allein.",
+    "frage": "Eine blaue Tasse und ein roter Teller sind aus Ton. Ein blauer Becher ist aus Metall. Was gehört nach Material zur Tasse?",
+    "antworten": [
+      "Der Teller gehört zur Tasse.",
+      "Der Becher gehört zur Tasse."
+    ],
+    "richtig": 0,
+    "warum": "Tasse und Teller bestehen aus Ton. Der Becher teilt nur die Farbe der Tasse.",
+    "wechsel": "Ein runder Holzknopf, ein eckiger Holzklotz und eine runde Stoffscheibe liegen bereit. Bilde ein Paar nach Form und eines nach Material.",
+    "pruefen": "Knopf und Scheibe sind rund. Knopf und Klotz sind beide aus Holz.",
+    "grenze": "Die Sortierung prüft keine selbstständige Bestimmung unbekannter Materialien.",
+    "begriff": "Material",
+    "varianten": [
+      "Der Teller",
+      "Der rote Teller",
+      "Der Teller aus Ton"
+    ]
+  },
+  {
+    "code": "NMG.3.3.e",
+    "klasse": 5,
+    "titel": "Die Karten der Werkstatt",
+    "ziel": "Du entnimmst zwei Quellen Angaben zu einem Stoff und erstellst einen Steckbrief.",
+    "vorwissen": "Du kennst Wörter für Farbe und Form.",
+    "wissen": "Eine Stoffeigenschaft beschreibt, wie ein Material beschaffen ist oder reagiert. Der Glanz ist eine solche Eigenschaft.",
+    "impuls": "Im Materialarchiv liegt ein unbekanntes Band. Welche Angaben könnten für einen Steckbrief hilfreich sein?",
+    "befund": "Die Bildkarte zeigt ein gelbes, mattes Band. Im Prüfbericht steht, dass es nach leichtem Dehnen wieder seine ursprüngliche Länge erreicht. Das Band ist zwanzig Zentimeter lang.",
+    "auftrag": "Prüfe deine Idee. Ordne die Angaben nach Aussehen, Verhalten und Abmessung. Nenne jeweils die Quelle.",
+    "tipp": "Unterscheide das einzelne Band von seinem Material.",
+    "schritt": "Trage die Farbe unter Aussehen ein.",
+    "beispiel": "Die Bildkarte liefert gelb und matt. Der Bericht beschreibt die Rückkehr zur alten Länge. Die zwanzig Zentimeter bezeichnen dieses Stück.",
+    "frage": "Ein Bericht beschreibt ein zehn Zentimeter langes Stück Metall mit glänzender Oberfläche. Welche Angabe gehört im Steckbrief zum Aussehen?",
+    "antworten": [
+      "Die Oberfläche glänzt.",
+      "Das Stück ist zehn Zentimeter lang."
+    ],
+    "richtig": 0,
+    "warum": "Der Glanz beschreibt, wie die Oberfläche aussieht. Die zehn Zentimeter geben die Länge dieses Stücks an.",
+    "wechsel": "Eine Karte nennt ein blaues, durchsichtiges Stück. Der Bericht nennt eine bleibende Biegung. Erstelle zwei kurze Einträge mit Herkunft.",
+    "pruefen": "Laut Karte ist das Stück blau und durchsichtig. Laut Bericht bleibt es nach dem Biegen verformt.",
+    "grenze": "Der Steckbrief belegt keine eigene Prüfung des Materials.",
+    "begriff": "Stoffeigenschaft",
+    "varianten": [
+      "Die glänzende Oberfläche",
+      "Das Metall glänzt",
+      "Die Oberfläche ist glänzend"
+    ]
+  },
+  {
+    "code": "NMG.3.3.f",
+    "klasse": 6,
+    "titel": "Punkte in der Eisform",
+    "ziel": "Du erklärst mit einem Teilchenmodell, warum Eis seine Form behält und Wasser fliesst.",
+    "vorwissen": "Du unterscheidest festes Eis und flüssiges Wasser.",
+    "wissen": "Ein Teilchenmodell stellt sehr kleine Bausteine eines Stoffs als Punkte dar. Die Punkte zeigen vereinfacht ihre Anordnung und Bewegung.",
+    "impuls": "Ein gezeichneter Eiswürfel behält seine Form. Das Schmelzwasser nimmt die Form einer Schale an. Was könnte sich im Innern ändern?",
+    "befund": "Im ersten Modell schwingen die Teilchen um feste Plätze. Im zweiten bleiben sie nah beieinander, können sich jedoch aneinander vorbeibewegen.",
+    "auftrag": "Prüfe deine Vermutung. Ordne die Modelle zu und zeichne passende Bewegungspfeile für einzelne Punkte.",
+    "tipp": "Wo können Teilchen ihre Nachbarn wechseln?",
+    "schritt": "Markiere zuerst einen festen Platz mit kurzen Hin- und Herpfeilen.",
+    "beispiel": "Das erste Modell passt zu Eis. Die Plätze bleiben erhalten. Im zweiten können die Teilchen ihre Lage wechseln, deshalb kann das Wasser fliessen.",
+    "frage": "In einem Modell schwingen alle Teilchen um feste Plätze. Zu welchem Zustand des Stoffes passt das?",
+    "antworten": [
+      "Es passt zum flüssigen Zustand.",
+      "Es passt zum festen Zustand."
+    ],
+    "richtig": 1,
+    "warum": "In einem festen Stoff schwingen die Teilchen um feste Plätze. In einer Flüssigkeit können sie ihre Plätze wechseln.",
+    "wechsel": "Jemand zeichnet in einem festen Stoff völlig unbewegliche Punkte. Ergänze die Skizze und erkläre deine Änderung.",
+    "pruefen": "Kleine Pfeile um die Plätze zeigen das Schwingen. Ein fester Platz bedeutet keinen völligen Stillstand.",
+    "grenze": "Das Punktbild zeigt weder die tatsächliche Teilchenform noch molekulare Bindungen.",
+    "begriff": "Teilchenmodell",
+    "varianten": [
+      "Zum festen Zustand",
+      "Fest",
+      "Zum festen Aggregatzustand"
+    ]
+  },
+  {
+    "code": "NMG.3.4.a",
+    "klasse": 1,
+    "titel": "Ein Dach aus Papier",
+    "ziel": "Du zeigst nach einer Anleitung, wie durch Falten eine neue Form entsteht.",
+    "vorwissen": "Du erkennst zwei gegenüberliegende Seiten.",
+    "wissen": "Beim Falten wird ein Teil einer Fläche umgelegt. An der Stelle kann ein Knick bleiben.",
+    "impuls": "Die Spielmaus wünscht sich ein Dach aus einem flachen Blatt. Wie könnte daraus ein Dach werden?",
+    "befund": "Im Bilderbuch liegen erst zwei gegenüberliegende Ränder aufeinander. Dann öffnet die Maus das Blatt ein Stück. Oben bleibt ein Knick.",
+    "auftrag": "Vergleiche deine Idee. Zeige den Ablauf mit beiden Händen als Dachhälften.",
+    "tipp": "Die oberen Kanten bleiben zusammen.",
+    "schritt": "Halte zuerst beide Handflächen aneinander.",
+    "beispiel": "Ich lasse die Fingerspitzen zusammen und öffne die Hände unten. Oben ist die Stelle, an der das Papier geknickt wäre.",
+    "frage": "Ein Blatt wird in der Mitte gefaltet und wieder geöffnet. Wo liegt der beschriebene Knick?",
+    "antworten": [
+      "Er liegt nur am äusseren Rand.",
+      "Er liegt in der Mitte."
+    ],
+    "richtig": 1,
+    "warum": "Das Blatt wurde in der Mitte umgelegt. Dort verläuft die Faltlinie.",
+    "wechsel": "Im Spiel bekommt eine Karte einen Knick von oben nach unten. Zeige mit den Händen, wie sie wie ein Buch aufgeht.",
+    "pruefen": "Ich stelle die Handkanten nebeneinander und öffne die Hände wie zwei Buchseiten. Die Mitte bleibt verbunden.",
+    "grenze": "Das Handmodell belegt kein genaues Falten eines Papierbogens.",
+    "begriff": "Falten",
+    "varianten": [
+      "In der Mitte",
+      "In der Mitte des Blattes",
+      "In der Blattmitte"
+    ]
+  },
+  {
+    "code": "NMG.3.4.b",
+    "klasse": 2,
+    "titel": "Die Rolle für das Fernrohr",
+    "ziel": "Du beschreibst eine Bearbeitung und stellst die Veränderung der Form dar.",
+    "vorwissen": "Du kennst flach und rund.",
+    "wissen": "Beim Einrollen biegt sich eine Fläche zu einer Rolle. Ein Blatt kann dabei aus demselben Material bleiben.",
+    "impuls": "Im Theater fehlt der Puppe ein Fernrohr. Wie könnte ein flaches Stück Papier diese Form bekommen?",
+    "befund": "Im Buch biegt die Figur das Papier rund. Die beiden langen Ränder überlappen sich. In der Mitte bleibt ein freier Durchblick.",
+    "auftrag": "Prüfe deine Idee. Stelle mit beiden Händen die Rundung dar und erzähle die Arbeitsschritte.",
+    "tipp": "Beachte die Form vor und nach dem Biegen.",
+    "schritt": "Beginne mit flachen Händen.",
+    "beispiel": "Die Figur biegt das Blatt, bis ein Rand über dem anderen liegt. Das Papier bildet eine hohle Rolle.",
+    "frage": "Ein flacher Papierstreifen wird rund gebogen. Was ändert sich laut Text?",
+    "antworten": [
+      "Der Streifen wird zu Holz.",
+      "Die Form des Streifens ändert sich."
+    ],
+    "richtig": 1,
+    "warum": "Durch Biegen entsteht eine Rundung. Das Material bleibt Papier.",
+    "wechsel": "Im Buch wird ein gerader Stoffstreifen locker eingerollt und dann wieder geöffnet. Erzähle von den drei Formen.",
+    "pruefen": "Zuerst ist der Streifen flach, dann eine Rolle und zuletzt wieder offen. Das Einrollen lässt sich hier rückgängig machen.",
+    "grenze": "Die Gesten zeigen keine selbstständig hergestellte Papierrolle.",
+    "begriff": "Einrollen",
+    "varianten": [
+      "Die Form",
+      "Die Form des Papierstreifens",
+      "Der Papierstreifen wird rund"
+    ]
+  },
+  {
+    "code": "NMG.3.4.d",
+    "klasse": 5,
+    "titel": "Die Form aus der Eishalle",
+    "ziel": "Du erklärst ein Verfahren zur Stoffveränderung und seinen Nutzen im Alltag.",
+    "vorwissen": "Du kannst fest und flüssig unterscheiden.",
+    "wissen": "Erstarren ist der Übergang vom flüssigen in den festen Zustand. Bei Wasser nennt man diesen Vorgang auch Gefrieren.",
+    "impuls": "Im Modell einer Eishalle soll eine ebene Eisfläche entstehen. Wie könnte eine flüssige Schicht dabei helfen?",
+    "befund": "Die Modellbeschreibung zeigt zuerst eine dünne Wasserschicht auf ebener Fläche. Ihr wird Wärme entzogen. Das Wasser gefriert zu einer festen Schicht.",
+    "auftrag": "Prüfe deine Idee. Beschreibe die Reihenfolge und erkläre, was der Wechsel des Zustands für die Nutzung bringt.",
+    "tipp": "Betrachte zuerst das Verteilen, dann die feste Form.",
+    "schritt": "Ordne dem Wasser vor dem Wärmeentzug einen Zustand zu.",
+    "beispiel": "Das flüssige Wasser verteilt sich. Beim Gefrieren wird die Schicht fest. So entsteht im Modell eine zusammenhängende Eisfläche.",
+    "frage": "Flüssiges Wasser wird zu festem Eis. Welcher Vorgang wird beschrieben?",
+    "antworten": [
+      "Das Wasser schmilzt.",
+      "Das Wasser erstarrt."
+    ],
+    "richtig": 1,
+    "warum": "Beim Erstarren wird eine Flüssigkeit fest. Bei Wasser heisst das auch Gefrieren. Beim Schmelzen wird Eis wieder flüssig.",
+    "wechsel": "Im Modell füllt Wasser eine sternförmige Mulde und gefriert. Erkläre den Nutzen der Mulde für einen Eisstern.",
+    "pruefen": "Die Flüssigkeit füllt die Spitzen der Mulde aus. Beim Gefrieren bleibt die Sternform im festen Eis erhalten.",
+    "grenze": "Die Bildfolge belegt keine praktische Durchführung eines Kühlverfahrens.",
+    "begriff": "Erstarren",
+    "varianten": [
+      "Gefrieren",
+      "Erstarren",
+      "Das Wasser gefriert"
+    ]
+  }
+]

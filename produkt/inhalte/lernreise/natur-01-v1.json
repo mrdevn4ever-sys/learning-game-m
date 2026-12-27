@@ -1,0 +1,1022 @@
+[
+  {
+    "code": "NMG.1.1.a",
+    "klasse": 1,
+    "titel": "Zwei Bären stellen sich vor",
+    "ziel": "Du stellst dich als Bärenkind vor und zeigst einen Unterschied.",
+    "vorwissen": "Du kennst Farben und Spiele.",
+    "wissen": "Ein Merkmal sagt etwas über dich aus. In einer Geschichte kann das ein rotes Fell sein.",
+    "impuls": "Zwei Bären tragen blaue Mützen. Woran könnte man sie erkennen?",
+    "befund": "Pim hat braune Ohren und tanzt gern. Sam hat weisse Ohren und tanzt auch gern.",
+    "auftrag": "Spiele Pim. Erzähle von dir und Sam. Passt deine Idee?",
+    "tipp": "Suche etwas Gleiches und etwas anderes.",
+    "schritt": "Beginne mit der Farbe deiner Ohren als Pim.",
+    "beispiel": "Ich habe braune Ohren. Sam hat weisse. Wir tanzen beide gern.",
+    "frage": "Ada und Eli malen gern. Nur Ada trägt einen Hut. Was unterscheidet sie?",
+    "antworten": [
+      "Der Hut unterscheidet sie.",
+      "Das Malen unterscheidet sie."
+    ],
+    "richtig": 0,
+    "warum": "Malen mögen beide. Den Hut trägt nur Ada.",
+    "wechsel": "Beide Füchse haben rote Schwänze. Fia singt gern und Jo baut gern. Stelle dich als Jo vor.",
+    "pruefen": "Ich baue gern. Fia singt gern. Unsere Schwänze sind beide rot.",
+    "grenze": "Die Vorstellung in einer Rolle zeigt noch keine Beschreibung der eigenen Person.",
+    "begriff": "Merkmal",
+    "varianten": [
+      "Der Hut",
+      "Hut",
+      "Nur Ada trägt einen Hut"
+    ]
+  },
+  {
+    "code": "NMG.1.1.c",
+    "klasse": 3,
+    "titel": "Der Musterkniff",
+    "ziel": "Du prüfst eine Fähigkeit und beschreibst, was dir bei der Aufgabe gelingt.",
+    "vorwissen": "Du kannst Formen benennen.",
+    "wissen": "Eine Fähigkeit ist etwas, das du tun kannst. Du kannst etwa Reime finden.",
+    "impuls": "Beim Rätselspiel folgen Stern, Kreis, Kreis, Stern, Kreis, Kreis. Wie könntest du die nächsten drei Formen finden?",
+    "befund": "Die Spielregel sagt, dass sich immer dieselbe Dreiergruppe wiederholt.",
+    "auftrag": "Setze die Reihe fort. Prüfe deine Idee und beschreibe, was du dabei konntest.",
+    "tipp": "Vergleiche die beiden Dreiergruppen.",
+    "schritt": "Sage die ersten drei Formen langsam auf.",
+    "beispiel": "Stern, Kreis, Kreis passt erneut. Ich erkenne die Wiederholung, indem ich beide Gruppen vergleiche.",
+    "frage": "Noa hat im Spiel alle vorgegebenen Reimpaare gefunden. Was zeigt diese Runde?",
+    "antworten": [
+      "Noa erfindet hier Reime.",
+      "Noa erkennt hier Reime."
+    ],
+    "richtig": 1,
+    "warum": "Noa hat vorhandene Paare gesucht. Eigene Reime zu erfinden war keine Aufgabe.",
+    "wechsel": "Finde den Ausreisser in Haus, Maus, Baum, Laus. Welche Fähigkeit brauchst du?",
+    "pruefen": "Baum fällt heraus. Ich vergleiche dafür den Klang am Wortende.",
+    "grenze": "Eine gelöste Aufgabe belegt kein umfassendes Bild der eigenen Stärken.",
+    "begriff": "Fähigkeit",
+    "varianten": [
+      "Noa erkennt in dieser Runde Reime",
+      "Noa hat hier alle Reimpaare gefunden",
+      "Noa findet die passenden Reimpaare im Spiel"
+    ]
+  },
+  {
+    "code": "NMG.1.1.d",
+    "klasse": 4,
+    "titel": "Drei Seiten aus Ninas Heft",
+    "ziel": "Du erzählst in einer Rolle, was sich im Leben geändert hat und was geblieben ist.",
+    "vorwissen": "Du kannst Ereignisse zeitlich ordnen.",
+    "wissen": "Ein Rückblick erzählt von früher aus heutiger Sicht. Darin kann ein Spielzeug über Jahre wichtig bleiben.",
+    "impuls": "Nina öffnet ihr altes Musikheft. Was könnte sie heute noch genauso machen wie früher?",
+    "befund": "Mit fünf sang Nina Zuglieder allein. Mit sieben sang sie im Chor. Heute singt sie dort noch immer am liebsten Zuglieder.",
+    "auftrag": "Vergleiche deine Idee mit den Einträgen. Erzähle als Nina einen Rückblick mit allen drei Zeiten.",
+    "tipp": "Achte auf die Lieder und die Gruppe.",
+    "schritt": "Starte bei der jüngsten Nina.",
+    "beispiel": "Mit fünf sang ich allein. Mit sieben kam ich in den Chor. Heute singe ich dort noch dieselben Lieblingslieder über Züge.",
+    "frage": "Bo baute früher Sandburgen. Heute baut Bo Holzburgen. Was blieb gleich?",
+    "antworten": [
+      "Bo baut Burgen.",
+      "Bo nutzt Sand."
+    ],
+    "richtig": 0,
+    "warum": "Das Bauwerk ist vom gleichen Typ. Der Baustoff hat gewechselt.",
+    "wechsel": "Lio zeichnete erst Hunde mit Kreide, jetzt Vögel mit Kreide. Erzähle als Lio, was sich geändert hat.",
+    "pruefen": "Ich zeichne weiter mit Kreide. Statt Hunden zeichne ich nun Vögel.",
+    "grenze": "Der Rückblick auf Ninas Geschichte erfasst keine eigene Lebensgeschichte.",
+    "begriff": "Rückblick",
+    "varianten": [
+      "Bo baut immer noch Burgen",
+      "Bo baut weiterhin Burgen",
+      "Früher wie heute baut Bo Burgen"
+    ]
+  },
+  {
+    "code": "NMG.1.1.e",
+    "klasse": 5,
+    "titel": "Postkarte von übermorgen",
+    "ziel": "Du entwickelst eine mögliche Zukunft für deine Rolle und erzählst davon.",
+    "vorwissen": "Du kannst einen Wunsch in Worte fassen.",
+    "wissen": "Ein Zukunftsentwurf beschreibt eine Möglichkeit. Wer heute gern liest, könnte später einen Buchklub gründen.",
+    "impuls": "Kian darf sich einen freien Samstag in zehn Jahren ausmalen. Was könnte ihm gefallen?",
+    "befund": "Kian erfindet heute Geräusche für Geschichten. Er möchte später mit anderen auf einer Bühne stehen.",
+    "auftrag": "Vergleiche deine Idee mit beiden Hinweisen. Erzähle als Kian von einem denkbaren Samstag.",
+    "tipp": "Verbinde ein heutiges Interesse mit einem Wunsch.",
+    "schritt": "Beginne mit einem Geräusch hinter dem Vorhang.",
+    "beispiel": "Vielleicht mache ich mit meiner Gruppe ein Hörspiel vor Publikum. Ich spiele den Regen auf einer Trommel.",
+    "frage": "Evi möchte später Boote entwerfen. Welche Aussage lässt die Zukunft offen?",
+    "antworten": [
+      "Evi könnte Boote entwerfen.",
+      "Evi wird sicher Boote entwerfen."
+    ],
+    "richtig": 0,
+    "warum": "Ein Wunsch lässt mehrere Wege offen. Er legt den Beruf noch nicht fest.",
+    "wechsel": "Mara mag Pflanzen und möchte anderen etwas erklären. Entwirf zwei mögliche Tätigkeiten für später.",
+    "pruefen": "Mara könnte Gartenkurse geben oder Pflanzenbücher schreiben. Beides verbindet ihre Interessen.",
+    "grenze": "Der Entwurf für Kian belegt keine persönliche Zukunftsplanung.",
+    "begriff": "Zukunftsentwurf",
+    "varianten": [
+      "Vielleicht entwirft Evi später Boote",
+      "Evi könnte später Boote entwerfen",
+      "Es ist möglich, dass Evi einmal Boote entwirft"
+    ]
+  },
+  {
+    "code": "NMG.1.2.a",
+    "klasse": 1,
+    "titel": "Ruhe im Kissenboot",
+    "ziel": "Du sagst, wann sich eine Figur wohlfühlt und woran sie das merkt.",
+    "vorwissen": "Du kennst Wörter für Gefühle.",
+    "wissen": "Wohlbefinden bedeutet, dass es jemandem gut geht. Ein Kind freut sich etwa beim Spielen.",
+    "impuls": "Lulu hat lange mit den Puppen getanzt. Was könnte ihr jetzt guttun?",
+    "befund": "Lulu sagt, dass ihr die Musik zu laut wird. Im stillen Kissenboot fühlt sie sich wieder wohl.",
+    "auftrag": "Zeige mit zwei Gesichtern, wie es Lulu geht. Vergleiche das mit deiner Idee.",
+    "tipp": "Achte auf die Worte von Lulu.",
+    "schritt": "Zeichne zuerst das Gesicht beim lauten Lied.",
+    "beispiel": "Beim Lied runzelt Lulu die Stirn. Im Boot lächelt sie, weil sie die Ruhe mag.",
+    "frage": "Mio sagt, dass er sich beim Hüpfen freut und sich beim Warten langweilt. Wann hat er Freude?",
+    "antworten": [
+      "Mio freut sich beim Warten.",
+      "Mio freut sich beim Hüpfen."
+    ],
+    "richtig": 1,
+    "warum": "Mio freut sich, wenn er hüpft. Beim Warten ist ihm langweilig.",
+    "wechsel": "Feli sitzt allein und vermisst die Gruppe. Beim gemeinsamen Malen ist Feli froh. Beschreibe den Wechsel.",
+    "pruefen": "Feli ist erst traurig und dann froh, weil nun alle zusammen malen.",
+    "grenze": "Gefühle einer Figur zu deuten zeigt keine Einschätzung des eigenen Befindens.",
+    "begriff": "Wohlbefinden",
+    "varianten": [
+      "Beim Hüpfen",
+      "Wenn er hüpft",
+      "Beim Hüpfen hat Mio Freude"
+    ]
+  },
+  {
+    "code": "NMG.1.2.b",
+    "klasse": 2,
+    "titel": "Gruss mit Abstand",
+    "ziel": "Du erkennst eine unerwünschte Berührung und gibst der Figur Worte für ihre Grenze.",
+    "vorwissen": "Du kannst zustimmen oder ablehnen.",
+    "wissen": "Eine Grenze zeigt, was jemand möchte und was zu weit geht. Auch beim Spielen zählt ein Nein.",
+    "impuls": "Die Puppen begrüssen sich nach den Ferien. Wie könnte Pia begrüsst werden wollen?",
+    "befund": "Pia möchte winken. Sie mag heute keine Umarmung. Die andere Puppe breitet schon die Arme aus.",
+    "auftrag": "Prüfe deine Idee. Spiele Pias Antwort und zeige eine passende Begrüssung.",
+    "tipp": "Pia darf selbst wählen.",
+    "schritt": "Sprich zuerst aus, was Pia nicht möchte.",
+    "beispiel": "Nein, ich möchte keine Umarmung. Ich winke dir gern. Die andere Puppe lässt Platz.",
+    "frage": "Lou sagt beim Spiel klar, dass das Kitzeln aufhören soll. Welche Reaktion achtet Lous Wunsch?",
+    "antworten": [
+      "Das Kitzeln geht kurz weiter.",
+      "Das Kitzeln endet sofort."
+    ],
+    "richtig": 1,
+    "warum": "Lou möchte, dass das Kitzeln aufhört. Wer sofort aufhört, achtet diesen Wunsch.",
+    "wechsel": "Ein Bär will kein Streicheln. Die anderen hören nicht zu. Was könnte die Lehrerin im Spiel tun?",
+    "pruefen": "Die Lehrerin kann das Streicheln stoppen und den Bären anhören. Sie sorgt für Schutz.",
+    "grenze": "Eine gespielte Abgrenzung belegt kein Verhalten in einer Gefahrensituation.",
+    "begriff": "Grenze",
+    "varianten": [
+      "Sofort aufhören",
+      "Sofort mit dem Kitzeln aufhören",
+      "Man hört gleich auf zu kitzeln"
+    ]
+  },
+  {
+    "code": "NMG.1.2.c",
+    "klasse": 3,
+    "titel": "Suris Pause",
+    "ziel": "Du schätzt das Befinden einer Figur ein und begründest eine passende Unterstützung.",
+    "vorwissen": "Du kannst Aussagen über Gefühle vergleichen.",
+    "wissen": "Eine Selbstauskunft sagt, wie jemand sich selbst erlebt. Ein leises Kind kann etwa sagen, dass es zufrieden ist.",
+    "impuls": "Suri sitzt am Rand des Pausenplatzes. Wie könnte es ihr gehen?",
+    "befund": "Suri sagt, dass sie sich körperlich fit, aber ziemlich einsam fühlt. Sie würde gern mitspielen.",
+    "auftrag": "Prüfe deine Vermutung an Suris Worten. Beschreibe zwei Seiten ihres Befindens und erfinde eine passende Einladung.",
+    "tipp": "Unterscheide den Körper und das Gefühl in der Gruppe.",
+    "schritt": "Suche das Wort für Suris körperlichen Zustand.",
+    "beispiel": "Suri ist fit und vermisst Gesellschaft. Eine Einladung zum Ballspiel passt zu ihrem Wunsch.",
+    "frage": "Jan sagt, er sei müde, aber froh über Besuch. Was passt zu Jans Worten?",
+    "antworten": [
+      "Jan freut sich trotz seiner Müdigkeit über Besuch.",
+      "Jan möchte wegen seiner Müdigkeit keinen Besuch."
+    ],
+    "richtig": 0,
+    "warum": "Jan kann gleichzeitig müde sein und sich über Besuch freuen. Er nennt beides.",
+    "wechsel": "Aya fühlt sich munter, doch der laute Chor stört sie. Sie möchte leise malen. Plane eine passende Pause.",
+    "pruefen": "Eine ruhige Malecke passt, weil Aya weniger Lärm möchte.",
+    "grenze": "Die Szene erlaubt keine verlässliche Beurteilung des Gesundheitszustands.",
+    "begriff": "Selbstauskunft",
+    "varianten": [
+      "Jan ist müde und freut sich über Besuch",
+      "Jan ist müde, aber froh über Besuch",
+      "Jan freut sich über den Besuch und ist müde"
+    ]
+  },
+  {
+    "code": "NMG.1.2.d",
+    "klasse": 6,
+    "titel": "Ein Spruch geht zu weit",
+    "ziel": "Du erkennst eine sexuelle Grenzverletzung in einer Geschichte und benennst mögliche Hilfe.",
+    "vorwissen": "Du kannst zwischen Zustimmung und Ablehnung unterscheiden.",
+    "wissen": "Sexuelle Belästigung kann auch durch Worte passieren. Die Verantwortung liegt bei der Person, die die Grenze verletzt.",
+    "impuls": "Im Theaterstück nennt eine Figur einen Spruch bloss Spass. Woran liesse sich beurteilen, ob er eine Grenze verletzt?",
+    "befund": "Die Figur macht wiederholt unerwünschte sexuelle Bemerkungen über Lins Körper. Lin schweigt erschrocken. Eine vertraute Lehrperson ist da.",
+    "auftrag": "Prüfe deine Einschätzung. Benenne die Verletzung und entwirf ein Ende, in dem die Lehrperson schützt.",
+    "tipp": "Schweigen bedeutet keine Zustimmung.",
+    "schritt": "Beschreibe zuerst, worauf sich die Bemerkungen beziehen.",
+    "beispiel": "Die unerwünschten sexuellen Sprüche sind eine Belästigung. Die Lehrperson stoppt sie und bietet Lin Hilfe an. Lin trägt keine Schuld.",
+    "frage": "Eine Person macht unerwünschte sexuelle Gesten. Ein Kind erstarrt. Wer trägt die Verantwortung für die Gesten?",
+    "antworten": [
+      "Die Person ist für ihre Gesten verantwortlich.",
+      "Das Kind ist für die Gesten verantwortlich."
+    ],
+    "richtig": 0,
+    "warum": "Wer die Gesten macht, trägt die Verantwortung dafür. Das Kind hat keine Schuld, auch wenn es erstarrt und nichts sagt.",
+    "wechsel": "Eine Romanfigur bekommt unerwünschte sexuelle Kommentare. Die Schulsozialarbeiterin hört zu. Formuliere einen möglichen Hilferuf.",
+    "pruefen": "Die Kommentare über meinen Körper sind mir unangenehm. Bitte helfen Sie mir, damit sie aufhören.",
+    "grenze": "Das Fallbeispiel prüft keine Handlungsfähigkeit bei einem tatsächlichen Übergriff.",
+    "begriff": "Sexuelle Belästigung",
+    "varianten": [
+      "Die Person, die die Gesten macht",
+      "Wer die Gesten macht, ist verantwortlich",
+      "Die Person, von der die Gesten ausgehen"
+    ]
+  },
+  {
+    "code": "NMG.1.2.e",
+    "klasse": 5,
+    "titel": "Die Lücke im Tagesplan",
+    "ziel": "Du ordnest eine vorbeugende Hygienemassnahme in einen Modellablauf ein.",
+    "vorwissen": "Du kannst Schritte in eine Reihenfolge bringen.",
+    "wissen": "Hygiene umfasst Massnahmen, die etwa die Weitergabe von Krankheitserregern erschweren. Dazu gehört Händewaschen.",
+    "impuls": "Das Ferienlager plant den Übergang vom Garten zum Zvieri. Welche Station könnte dazwischen sinnvoll sein?",
+    "befund": "Im Modell stehen die Kinder nach der Gartenarbeit vor dem Essraum. Der Lagerplan sieht Händewaschen mit Seife vor dem Essen vor.",
+    "auftrag": "Prüfe deine Idee. Zeichne den Ablauf mit drei Stationen und begründe den Platz der mittleren.",
+    "tipp": "Suche den Zeitpunkt der vorgesehenen Massnahme.",
+    "schritt": "Beginne im Garten und ende beim Zvieri.",
+    "beispiel": "Zwischen Garten und Zvieri zeichne ich ein Lavabo. Das Händewaschen kann die Weitergabe von Keimen verringern.",
+    "frage": "Im Puppenhaus gilt die Regel, sich vor dem Zubereiten von Essen die Hände zu waschen. Die Puppen wollen Brote belegen. Wann sollen sie ihre Hände waschen?",
+    "antworten": [
+      "Die Puppen waschen die Hände erst nach dem Belegen der Brote.",
+      "Die Puppen waschen die Hände vor dem Belegen der Brote."
+    ],
+    "richtig": 1,
+    "warum": "Schon das Belegen gehört zur Zubereitung. Darum müssen die Hände vorher sauber sein.",
+    "wechsel": "Ein Plan sieht Händewaschen nach dem Naseputzen vor. Im Comic folgen auf das Naseputzen gemeinsame Spiele. Ergänze ein Bild.",
+    "pruefen": "Dazwischen passt ein Bild am Lavabo, weil es die vorgegebene Regel zeigt.",
+    "grenze": "Der gezeichnete Ablauf zeigt keine praktische Durchführung der Handhygiene.",
+    "begriff": "Hygiene",
+    "varianten": [
+      "Vor dem Belegen der Brote",
+      "Bevor sie die Brote belegen",
+      "Vor der Zubereitung"
+    ]
+  },
+  {
+    "code": "NMG.1.2.f",
+    "klasse": 6,
+    "titel": "Noch eine Spielrunde",
+    "ziel": "Du beschreibst mögliche Anzeichen einer Abhängigkeit und erklärst eine vorbeugende Vereinbarung.",
+    "vorwissen": "Du kannst wiederkehrende Ereignisse von Einzelfällen unterscheiden.",
+    "wissen": "Kontrollverlust bedeutet hier, dass jemand trotz eigener Vorsätze wiederholt kaum aufhören kann. Viel Freude allein ist kein solches Zeichen.",
+    "impuls": "Eine Romanfigur liebt ein Sammelspiel. Welche Beobachtung könnte Anlass zur Sorge geben?",
+    "befund": "Seit Wochen will Timo nach einer Runde aufhören, spielt aber viel länger. Deshalb verpasst er oft seine geliebten Chorproben.",
+    "auftrag": "Vergleiche deine Idee mit dem Verlauf. Nenne zwei Hinweise und entwirf eine vorbeugende Spielregel für den Roman.",
+    "tipp": "Achte auf den Vorsatz und die Folgen.",
+    "schritt": "Stelle Timos Plan dem tatsächlichen Ende gegenüber.",
+    "beispiel": "Timo schafft das Aufhören oft nicht und verpasst den Chor. Gemeinsam vereinbarte Spielpausen könnten Raum für andere Interessen lassen.",
+    "frage": "Mia spielt gern. Sie nimmt sich vor, nach jeder Runde eine Pause zu machen, und tut das auch. Was zeigt dieses Beispiel?",
+    "antworten": [
+      "Mia hält ihren Plan ein.",
+      "Mia verliert regelmässig die Kontrolle."
+    ],
+    "richtig": 0,
+    "warum": "Mia macht die Pausen, die sie sich vorgenommen hat. Dass sie gern spielt, ist kein Zeichen für Kontrollverlust.",
+    "wechsel": "Eine Figur überspringt für Videos oft den Basteltreff. Wie könnte ein Wochenplan beide Interessen berücksichtigen?",
+    "pruefen": "Ein fester Termin für den Treff und ein eigener Zeitabschnitt für Videos schützen die Bastelzeit.",
+    "grenze": "Aus den Hinweisen lässt sich keine Suchtdiagnose ableiten.",
+    "begriff": "Kontrollverlust",
+    "varianten": [
+      "Mia hält sich an ihren Plan",
+      "Mia macht nach jeder Runde eine Pause",
+      "Mia macht die Pausen wie geplant"
+    ]
+  },
+  {
+    "code": "NMG.1.3.b",
+    "klasse": 1,
+    "titel": "Frühstück am Sonntag",
+    "ziel": "Du vergleichst zwei Essgewohnheiten und sprichst freundlich darüber.",
+    "vorwissen": "Du kennst verschiedene Speisen.",
+    "wissen": "Eine Gewohnheit ist etwas, das sich oft wiederholt. Manche Familien trinken morgens Tee.",
+    "impuls": "Zwei Familien erzählen vom Sonntagmorgen. Was könnte bei ihnen ähnlich sein?",
+    "befund": "Bei Noé gibt es sonntags oft Zopf. Bei Ina gibt es sonntags oft Reisbrei. Beide Familien sitzen dabei zusammen.",
+    "auftrag": "Prüfe deine Idee. Erzähle von beiden Tischen, ohne einen besser zu nennen.",
+    "tipp": "Schau auf das Essen und auf die Menschen.",
+    "schritt": "Beginne mit dem Tisch von Noé.",
+    "beispiel": "Bei Noé gibt es oft Zopf, bei Ina Reisbrei. Beide Familien essen gemeinsam.",
+    "frage": "In Elas Familie gibt es freitags oft Suppe. Über wessen Essgewohnheiten erfahren wir etwas?",
+    "antworten": [
+      "Wir erfahren etwas über alle Familien.",
+      "Wir erfahren etwas über Elas Familie."
+    ],
+    "richtig": 1,
+    "warum": "Wir hören nur von Elas Familie. Andere Familien können am Freitag etwas anderes essen.",
+    "wechsel": "Bei Liv teilen die Kinder ein Brot. Bei Kim hat jedes Kind ein Brötchen. Vergleiche freundlich.",
+    "pruefen": "Beide essen Brot. In einer Familie teilen sie es, in der anderen gibt es kleine Einzelstücke.",
+    "grenze": "Der Vergleich zeigt keinen Umgang mit unbekannten Essgewohnheiten bei einer Mahlzeit.",
+    "begriff": "Gewohnheit",
+    "varianten": [
+      "Über die von Elas Familie",
+      "Elas Familie",
+      "Nur über die Essgewohnheiten von Elas Familie"
+    ]
+  },
+  {
+    "code": "NMG.1.3.c",
+    "klasse": 2,
+    "titel": "Znüni für den Stoffhasen",
+    "ziel": "Du stellst nach einer Anleitung ein Znüni im Spiel zusammen.",
+    "vorwissen": "Du kennst vorher und nachher.",
+    "wissen": "Eine Anleitung beschreibt, was in welcher Reihenfolge geschieht. Beim Tischdecken kommt die Tasse auf den Unterteller.",
+    "impuls": "Für den Stoffhasen soll ein belegtes Brot entstehen. Wie könnte es aussehen?",
+    "befund": "Der Spielplan zeigt zwei Brotscheiben und ein Käseblatt aus Papier. Der Käse soll zwischen den Scheiben liegen.",
+    "auftrag": "Vergleiche deine Idee. Zeichne die drei Teile in der Reihenfolge, in der du sie stapeln würdest.",
+    "tipp": "Was muss unten und oben liegen?",
+    "schritt": "Zeichne eine Brotscheibe als flachen Streifen.",
+    "beispiel": "Unten liegt Brot. Darauf kommt Käse. Oben liegt die zweite Scheibe.",
+    "frage": "Auf das Spielbrot kommt erst ein Salatblatt und darüber eine Gurkenscheibe. Was liegt direkt auf dem Brot?",
+    "antworten": [
+      "Das Salatblatt liegt dort.",
+      "Die Gurkenscheibe liegt dort."
+    ],
+    "richtig": 0,
+    "warum": "Der Salat kommt zuerst. Die Gurke liegt auf dem Salat.",
+    "wechsel": "Im Spielbecher sollen Flocken unten, Beeren oben und Joghurt dazwischen liegen. Erzähle den Ablauf.",
+    "pruefen": "Zuerst kommen die Flocken hinein, dann das Joghurt und zuletzt die Beeren. So bleiben sie oben.",
+    "grenze": "Die Zeichnung ersetzt keine angeleitete Zubereitung mit Lebensmitteln.",
+    "begriff": "Anleitung",
+    "varianten": [
+      "Das Salatblatt",
+      "Salatblatt",
+      "Direkt auf dem Brot liegt das Salatblatt"
+    ]
+  },
+  {
+    "code": "NMG.1.3.d",
+    "klasse": 4,
+    "titel": "Der Transport im Körper",
+    "ziel": "Du erklärst, warum Wasser und verschiedene Nährstoffe gebraucht werden.",
+    "vorwissen": "Du kannst Aufgaben nach ihrer Funktion ordnen.",
+    "wissen": "Ein Nährstoff ist ein Bestandteil der Nahrung, den der Körper nutzt. Kohlenhydrate liefern zum Beispiel Energie.",
+    "impuls": "Im Körpermodell gibt es einen Lieferdienst und eine Baustelle. Welche Rolle könnte Wasser spielen?",
+    "befund": "Die Modellkarte erklärt, dass Wasser beim Transport gelöster Stoffe hilft. Eiweiss liefert Bausteine für Muskeln.",
+    "auftrag": "Prüfe deine Idee. Zeichne zwei Pfeile zu Lieferdienst und Baustelle und erkläre die Zuordnung.",
+    "tipp": "Suche nach dem Transport und dem Aufbau.",
+    "schritt": "Beginne mit dem Weg der gelösten Stoffe.",
+    "beispiel": "Wasser hilft beim Liefern. Eiweiss liefert Bausteine. Der Körper braucht beides für unterschiedliche Aufgaben.",
+    "frage": "Die Karte nennt Kohlenhydrate als Energielieferanten und Wasser als Transportmittel. Was liefert hier Energie?",
+    "antworten": [
+      "Kohlenhydrate liefern Energie.",
+      "Wasser liefert Energie."
+    ],
+    "richtig": 0,
+    "warum": "Die Karte nennt Kohlenhydrate als Energielieferanten. Wasser hilft dabei, Stoffe im Körper zu transportieren.",
+    "wechsel": "Im Modell liefert Brot Kohlenhydrate, eine Bohne Eiweiss und ein Glas Wasser Flüssigkeit. Erkläre, warum es drei Karten gibt.",
+    "pruefen": "Sie zeigen Energie, Baustoffe und Transport. Ein Lebensmittel kann dabei mehrere Nährstoffe enthalten.",
+    "grenze": "Die Zuordnung belegt keine Planung einer ausgewogenen Ernährung.",
+    "begriff": "Nährstoff",
+    "varianten": [
+      "Kohlenhydrate",
+      "Die Kohlenhydrate",
+      "Die Energie liefern die Kohlenhydrate"
+    ]
+  },
+  {
+    "code": "NMG.1.3.e",
+    "klasse": 5,
+    "titel": "Die Scheibe im Speisesaal",
+    "ziel": "Du vergleichst deine Essensidee mit einem Modell und erklärst seinen Nutzen.",
+    "vorwissen": "Du kannst Bildzeichen deuten.",
+    "wissen": "Ein Modell zeigt ausgewählte Merkmale vereinfacht. Eine Ernährungsscheibe kann zum Beispiel an Vielfalt erinnern.",
+    "impuls": "Für ein Klassenfest entsteht ein Plakat zum Essen und Trinken. Welche zwei Ideen würdest du darauf darstellen?",
+    "befund": "Die erfundene Scheibe zeigt einen Wassertropfen für Wasser und verschiedenfarbige Früchte und Gemüse für Abwechslung. Mengen fehlen.",
+    "auftrag": "Vergleiche deine Ideen mit der Scheibe. Erkläre, was sie beim Planen leistet und was offenbleibt.",
+    "tipp": "Unterscheide die Bildaussage von einer genauen Angabe.",
+    "schritt": "Übersetze zuerst den Tropfen in Worte.",
+    "beispiel": "Ein Wasserkrug würde zum Tropfen passen. Die Scheibe erinnert an Wasser, sagt aber nichts über die Grösse des Krugs.",
+    "frage": "Ein Essensplakat empfiehlt eine vielfältige Auswahl und zeigt keine Uhrzeiten. Welche Frage beantwortet es?",
+    "antworten": [
+      "Soll die Auswahl abwechslungsreich sein?",
+      "Wann beginnt das Mittagessen?"
+    ],
+    "richtig": 0,
+    "warum": "Die Vielfalt steht im Text. Eine Essenszeit müsste eigens angegeben sein.",
+    "wechsel": "Ein zweites Modell zeigt gemeinsam essende Kinder und keine Speisen. Vergleiche es mit dem Vorschlag, gemeinsam Suppe zu essen.",
+    "pruefen": "Das gemeinsame Essen ist dargestellt. Die Suppe passt als Idee, ist aber nicht vorgegeben.",
+    "grenze": "Die Bilddeutung belegt keine selbstständige Planung einer ausgewogenen Mahlzeit.",
+    "begriff": "Modell",
+    "varianten": [
+      "Soll die Auswahl vielfältig sein?",
+      "Soll das Essen abwechslungsreich sein?",
+      "Soll ich verschiedene Lebensmittel auswählen?"
+    ]
+  },
+  {
+    "code": "NMG.1.3.f",
+    "klasse": 6,
+    "titel": "Die Reise der Birnen",
+    "ziel": "Du untersuchst die Herkunft von Früchten und begründest einen sparsamen Einkauf im Spiel.",
+    "vorwissen": "Du kannst Mengen und Ortsangaben vergleichen.",
+    "wissen": "Die Herkunft gibt hier an, wo eine Frucht gewachsen ist. Der Ort der Verpackung kann ein anderer sein.",
+    "impuls": "Für ein Fest werden acht Birnen benötigt. Wie könnte der Einkauf kurze Wege und wenig Überschuss verbinden?",
+    "befund": "Los A stammt aus dem Nachbardorf, fährt vier Kilometer und ist einzeln erhältlich. Los B reist siebzig Kilometer und kommt nur in Zwölferkisten.",
+    "auftrag": "Vergleiche deinen Vorschlag mit beiden Losen. Begründe die Wahl mit Weg und Überschuss.",
+    "tipp": "Trenne den Anbauort von der angebotenen Menge.",
+    "schritt": "Berechne, wie viele Birnen aus einer Kiste übrig wären.",
+    "beispiel": "A erlaubt acht Stück und den kürzeren Weg. Bei B blieben vier übrig. Über den gesamten Umweltaufwand fehlen Daten.",
+    "frage": "Äpfel wachsen in Sion und werden in Bern verpackt. Welcher Ort ist als Anbauort belegt?",
+    "antworten": [
+      "Die Äpfel wachsen in Sion.",
+      "Die Äpfel wachsen in Bern."
+    ],
+    "richtig": 0,
+    "warum": "Der Anbauort ist der Ort, an dem die Äpfel wachsen. In Bern werden sie verpackt.",
+    "wechsel": "Ein naher Hof liefert nur zehn Kürbisse. Ein fernerer liefert die benötigten sechs. Beschreibe den Zielkonflikt.",
+    "pruefen": "Beim nahen Hof ist der Weg kürzer. Der fernere vermeidet vier überzählige Kürbisse.",
+    "grenze": "Die Auswahl ergibt keine vollständige Umweltbilanz eines Lebensmittels.",
+    "begriff": "Herkunft",
+    "varianten": [
+      "Sion",
+      "In Sion",
+      "Der Anbauort ist Sion"
+    ]
+  },
+  {
+    "code": "NMG.1.3.g",
+    "klasse": 5,
+    "titel": "Etiketten für den Spielladen",
+    "ziel": "Du liest Lagerhinweise und begründest die Wahl eines passenden Lagerorts im Modell.",
+    "vorwissen": "Du kannst Angaben auf Karten vergleichen.",
+    "wissen": "Lagerung beschreibt, wie etwas aufbewahrt wird. Auf einem Etikett kann etwa stehen, dass ein Produkt trocken bleiben soll.",
+    "impuls": "Im Spielladen müssen zwei Schachteln ihren Platz finden. Welche Angaben wären dafür wichtig?",
+    "befund": "Die Müeslikarte verlangt einen trockenen Platz. Auf der Joghurtkarte steht, dass sie ins Kühlregal gehört. Es gibt einen trockenen Vorratsschrank und ein Kühlregal.",
+    "auftrag": "Prüfe deine Idee. Ordne die Karten zu und begründe, welche Angabe jeweils entscheidet.",
+    "tipp": "Lies die Wörter zum Aufbewahren.",
+    "schritt": "Suche zuerst die Karte mit der Angabe zur Kühlung.",
+    "beispiel": "Die Joghurtkarte kommt ins Kühlregal. Der trockene Schrank erfüllt den Hinweis für das Müesli.",
+    "frage": "Auf der Karte steht, dass die Vorräte im Dunkeln gelagert werden sollen. Die Schublade ist dunkel, die Fensterbank hell. Welcher Platz passt?",
+    "antworten": [
+      "Die Schublade erfüllt die Vorgabe.",
+      "Die Fensterbank erfüllt die Vorgabe."
+    ],
+    "richtig": 0,
+    "warum": "Die Vorräte sind in der Schublade vor Licht geschützt. Auf der Fensterbank ist es zu hell.",
+    "wechsel": "Eine Spielpackung verlangt einen kühlen und trockenen Platz. Fach A ist kühl und feucht, Fach B kühl und trocken. Erkläre deine Wahl.",
+    "pruefen": "Fach B erfüllt beide Angaben. Bei A fehlt die Trockenheit.",
+    "grenze": "Das Zuordnen von Karten erlaubt keine Beurteilung der Geniessbarkeit echter Produkte.",
+    "begriff": "Lagerung",
+    "varianten": [
+      "Die Schublade",
+      "Schublade",
+      "In der dunklen Schublade"
+    ]
+  },
+  {
+    "code": "NMG.1.4.a",
+    "klasse": 1,
+    "titel": "Der fehlende Puppenteil",
+    "ziel": "Du benennst ein Körperteil, seinen Platz und seine Aufgabe.",
+    "vorwissen": "Du kennst Kopf und Arm.",
+    "wissen": "Eine Aufgabe sagt, wozu ein Körperteil dient. Mit den Ohren können wir hören.",
+    "impuls": "An einer Puppe fehlt ein Teil. Welches Teil könnte beim Greifen helfen?",
+    "befund": "Am Ende des Arms ist eine Lücke. Auf dem Bauplan steht, dass dort die Hand mit den Fingern sitzt.",
+    "auftrag": "Prüfe deine Idee. Zeichne den Arm bis zum Ende und sage, was der fehlende Teil kann.",
+    "tipp": "Wo sitzen die Finger?",
+    "schritt": "Zeichne erst den langen Arm.",
+    "beispiel": "Ich male die Hand ans Ende des Arms. Mit den Fingern kann die Puppe im Spiel etwas greifen.",
+    "frage": "Die Hand ist am Ende des Arms. Die Nase ist zwischen den Wangen. Welcher Körperteil gehört zum Gesicht?",
+    "antworten": [
+      "Die Hand gehört zum Gesicht.",
+      "Die Nase gehört zum Gesicht."
+    ],
+    "richtig": 1,
+    "warum": "Die Wangen und die Nase sind Teile des Gesichts. Die Hand gehört zum Arm.",
+    "wechsel": "Am Kopf der zweiten Puppe fehlen die Augen. Sie soll im Spiel Farben sehen. Beschreibe, was du ergänzen würdest.",
+    "pruefen": "Ich male Augen ins Gesicht. Mit ihnen kann die Figur im Spiel Farben sehen.",
+    "grenze": "Ein Teil der Puppe zeigt keine vollständige Kenntnis des Körperbaus.",
+    "begriff": "Aufgabe",
+    "varianten": [
+      "Die Nase",
+      "Nase",
+      "Zum Gesicht gehört die Nase"
+    ]
+  },
+  {
+    "code": "NMG.1.4.b",
+    "klasse": 2,
+    "titel": "Der steife Roboterarm",
+    "ziel": "Du ordnest einem Körperteil eine Eigenschaft zu und erklärst ihren Nutzen.",
+    "vorwissen": "Du kannst gerade und gebeugt unterscheiden.",
+    "wissen": "Ein Gelenk ist eine bewegliche Verbindung zwischen Knochen. So kann sich etwa das Knie beugen.",
+    "impuls": "Ein Roboter möchte seine Hand zur Schulter führen. Wo könnte sein gerader Arm beweglich sein?",
+    "befund": "Beim Menschen verbindet der Ellbogen Oberarm und Unterarm. Dort kann der Arm gebeugt werden. Beim Roboter ist die Stelle starr.",
+    "auftrag": "Vergleiche deine Idee. Zeichne die Stelle am Roboter und erkläre, was sich ändern soll.",
+    "tipp": "Suche die Mitte zwischen Hand und Schulter.",
+    "schritt": "Zeichne Oberarm und Unterarm als zwei Striche.",
+    "beispiel": "Ein bewegliches Gelenk am Ellbogen lässt den Unterarm zur Schulter schwenken.",
+    "frage": "Im Modell ist das Knie beweglich und der Schienbeinknochen starr. Wo knickt das Bein beim Beugen ab?",
+    "antworten": [
+      "Es beugt sich am Knie.",
+      "Es beugt sich mitten im Schienbein."
+    ],
+    "richtig": 0,
+    "warum": "Das Knie verbindet die Teile beweglich. Der starre Knochen ist keine Knickstelle.",
+    "wechsel": "Ein Finger aus einem Stück bleibt gerade. Ein zweiter hat zwei bewegliche Verbindungen. Welcher eignet sich im Spiel besser zum Umfassen eines Balls und warum?",
+    "pruefen": "Der zweite Finger kann sich dank der beweglichen Stellen um den Ball legen.",
+    "grenze": "Das Modell erklärt keine einzelnen Strukturen eines Gelenks.",
+    "begriff": "Gelenk",
+    "varianten": [
+      "Am Knie",
+      "Im Kniegelenk",
+      "Am Kniegelenk"
+    ]
+  },
+  {
+    "code": "NMG.1.4.c",
+    "klasse": 3,
+    "titel": "Der Zug am Unterarm",
+    "ziel": "Du erklärst, wie Muskel, Knochen und Gelenk bei einer Bewegung zusammenwirken.",
+    "vorwissen": "Du weisst, wo der Ellbogen liegt.",
+    "wissen": "Eine Sehne verbindet einen Muskel mit einem Knochen und überträgt den Zug des Muskels.",
+    "impuls": "Milo hebt im Comic die Hand zum Mund. Was könnte den Unterarm bewegen?",
+    "befund": "Auf dem nächsten Bild verkürzt sich ein Muskel vorn am Oberarm. Er zieht über eine Sehne am Unterarmknochen. Der Ellbogen beugt sich.",
+    "auftrag": "Vergleiche deine Idee mit dem Bild. Erzähle die Bewegung vom Muskel bis zur Hand.",
+    "tipp": "Was zieht und wo dreht sich etwas?",
+    "schritt": "Beginne mit dem kürzer werdenden Muskel.",
+    "beispiel": "Der Muskel zieht über die Sehne am Knochen. Der Unterarm bewegt sich am Ellbogen und die Hand kommt näher.",
+    "frage": "Im Modell verbindet ein Stoffstreifen den Muskel mit dem Knochen. Wenn der Muskel zieht, zieht der Streifen am Knochen. Was stellt der Streifen dar?",
+    "antworten": [
+      "Er stellt eine Sehne dar.",
+      "Er stellt ein Gelenk dar."
+    ],
+    "richtig": 0,
+    "warum": "Die Sehne überträgt den Zug des Muskels auf den Knochen. Am Gelenk bewegen sich die Knochen gegeneinander.",
+    "wechsel": "Ein Fingerbeuger zieht über eine Sehne am Fingerknochen. Dabei beugt sich der Finger. Beschreibe die Aufgabe der Sehne.",
+    "pruefen": "Sie leitet den Muskelzug an den Knochen weiter. So wirkt er am Finger.",
+    "grenze": "Die Bilderfolge belegt keine eigene Beobachtung der Muskelbewegung.",
+    "begriff": "Sehne",
+    "varianten": [
+      "Eine Sehne",
+      "Sehne",
+      "Der Streifen stellt die Sehne dar"
+    ]
+  },
+  {
+    "code": "NMG.1.4.d",
+    "klasse": 4,
+    "titel": "Kleine Tropfen auf der Stirn",
+    "ziel": "Du erklärst eine Reaktion der Haut mit ihrem Aufbau und ihrer Aufgabe.",
+    "vorwissen": "Du weisst, dass Wasser in die Luft übergehen kann.",
+    "wissen": "Eine Schweissdrüse ist ein kleines Gebilde in der Haut, das Schweiss herstellt. Durch einen Gang gelangt er nach aussen.",
+    "impuls": "Im Bilderbuch wird Nuri beim Tanzen warm. Was könnte an der Haut passieren?",
+    "befund": "An der Stirn erscheinen Schweisstropfen. Die Sachkarte erklärt, dass verdunstendes Wasser der Haut Wärme entzieht.",
+    "auftrag": "Vergleiche deine Idee. Zeichne den Weg eines Tropfens und erkläre die Wirkung beim Verdunsten.",
+    "tipp": "Verbinde Drüse, Oberfläche und Luft.",
+    "schritt": "Zeichne die Drüse unter der Hautoberfläche.",
+    "beispiel": "Der Schweiss kommt durch den Gang nach aussen. Wenn Wasser daraus verdunstet, kann die Haut abkühlen.",
+    "frage": "Auf einer Modellhaut verdunstet Wasser und entzieht ihr Wärme. Was geschieht dabei mit der Haut?",
+    "antworten": [
+      "Die Haut gibt Wärme ab.",
+      "Die Haut gewinnt Wärme dazu."
+    ],
+    "richtig": 0,
+    "warum": "Das Wasser nimmt Wärme von der Haut auf. Die Richtung des Wärmeflusses ist wichtig.",
+    "wechsel": "Ein Tropfen rollt sofort von der Modellhaut weg. Ein anderer verdunstet dort ganz. Bei welchem ist Kühlung durch Verdunstung auf der Haut erklärt?",
+    "pruefen": "Beim zweiten, denn nur er verdunstet auf dieser Fläche.",
+    "grenze": "Das Beispiel zeigt keine Messung der Körpertemperatur oder ihrer Regelung.",
+    "begriff": "Schweissdrüse",
+    "varianten": [
+      "Die Haut verliert Wärme",
+      "Der Haut wird Wärme entzogen",
+      "Die Haut kühlt ab"
+    ]
+  },
+  {
+    "code": "NMG.1.4.e",
+    "klasse": 6,
+    "titel": "Zwei Wege am Herzen",
+    "ziel": "Du erklärst, wie das Herz und unterschiedliche Blutgefässe im Kreislauf zusammenarbeiten.",
+    "vorwissen": "Du kannst Pfeilrichtungen lesen.",
+    "wissen": "Eine Arterie führt Blut vom Herzen weg. Eine Vene leitet Blut zum Herzen zurück. Das Herz ist eine Muskelpumpe.",
+    "impuls": "In einem Kreislaufmodell fehlen die Namen an zwei Gefässen. Wie könntest du sie zuordnen?",
+    "befund": "Beim Zusammenziehen der Herzkammer fliesst Blut durch Rohr K hinaus. Über Rohr L kommt Blut aus dem Körper am Herzen an.",
+    "auftrag": "Prüfe deine Idee. Zeichne die Pfeile für K und L und erkläre die Rolle der Pumpe.",
+    "tipp": "Betrachte die Richtung immer vom Herzen aus.",
+    "schritt": "Markiere zuerst den Ausgang der Herzkammer.",
+    "beispiel": "Das Herz drückt Blut in K, also eine Arterie. L führt zurück und stellt eine Vene dar.",
+    "frage": "In einem Modell fliesst Blut durch ein Gefäss von der Lunge zum Herzen. Was für ein Blutgefäss ist das?",
+    "antworten": [
+      "Es ist eine Arterie.",
+      "Es ist eine Vene."
+    ],
+    "richtig": 1,
+    "warum": "Venen führen Blut zum Herzen, Arterien führen es vom Herzen weg. Das Blut aus der Lunge fliesst hier durch eine Vene.",
+    "wechsel": "Ein Zeichner nennt den Weg vom Herzen zur Lunge eine Vene. Prüfe die Beschriftung und begründe eine Änderung.",
+    "pruefen": "Das Gefäss führt vom Herzen weg und ist deshalb eine Arterie.",
+    "grenze": "Das Rohrmodell erklärt weder die Herzklappen noch den gesamten doppelten Kreislauf.",
+    "begriff": "Arterie",
+    "varianten": [
+      "Eine Vene",
+      "Vene",
+      "Eine Lungenvene"
+    ]
+  },
+  {
+    "code": "NMG.1.4.f",
+    "klasse": 5,
+    "titel": "Der bunte Bewegungsplan",
+    "ziel": "Du erklärst, welche Körperfunktionen verschiedene Bewegungsformen fördern können.",
+    "vorwissen": "Du kennst unterschiedliche Bewegungsspiele.",
+    "wissen": "Ausdauer ist die Fähigkeit, eine Anstrengung längere Zeit durchzuhalten. Gleichgewicht hilft, stabil zu bleiben.",
+    "impuls": "Ein Spielfest soll mehr als eine Körperfunktion ansprechen. Welche Arten von Spielen könnten sich ergänzen?",
+    "befund": "Auf den Planungskarten steht, dass längeres Tanzen die Ausdauer fördern kann. Ein Spiel mit wechselnden Standpositionen fordert das Gleichgewicht.",
+    "auftrag": "Vergleiche deine Idee. Stelle aus den Karten ein Programm zusammen und erkläre den Nutzen der Abwechslung.",
+    "tipp": "Beachte Dauer und Stabilität.",
+    "schritt": "Ordne dem Tanz eine Fähigkeit zu.",
+    "beispiel": "Beim Tanz geht es ums Durchhalten. Beim Standspiel ist Stabilität wichtig. Zusammen sprechen sie zwei Fähigkeiten an.",
+    "frage": "Bei einem Spiel sollst du kurz auf einem Bein stehen, ohne umzukippen. Welche Fähigkeit ist dabei besonders wichtig?",
+    "antworten": [
+      "Das Gleichgewicht ist besonders wichtig.",
+      "Die Ausdauer ist besonders wichtig."
+    ],
+    "richtig": 0,
+    "warum": "Um auf einem Bein stehen zu bleiben, musst du das Gleichgewicht halten. Das Spiel verlangt nur einen kurzen Stand.",
+    "wechsel": "Ein Plan nennt zwei Ausdauerspiele. Eine dritte Karte ist der Beweglichkeit gewidmet. Welche Ergänzung erweitert die Auswahl und warum?",
+    "pruefen": "Die dritte Karte fügt Beweglichkeit als weiteres Ziel hinzu.",
+    "grenze": "Die Planung belegt weder körperliche Fitness noch regelmässige Bewegung.",
+    "begriff": "Ausdauer",
+    "varianten": [
+      "Das Gleichgewicht",
+      "Gleichgewicht",
+      "Das Gleichgewicht halten"
+    ]
+  },
+  {
+    "code": "NMG.1.5.a",
+    "klasse": 2,
+    "titel": "Striche an der Messwand",
+    "ziel": "Du bestimmst aus zwei Messwerten, wie viel eine Figur gewachsen ist.",
+    "vorwissen": "Du kannst auf einer Zahlengeraden weiterzählen.",
+    "wissen": "Die Körpergrösse ist die Höhe vom Boden bis zum höchsten Punkt des Kopfes im Stehen.",
+    "impuls": "In der Geschichte hängt eine Messlatte an der Wand. Wo könnte Leas neue Marke liegen?",
+    "befund": "Im Frühling lag Leas Marke bei 120 Zentimetern. Im Herbst liegt sie an derselben Latte bei 123 Zentimetern.",
+    "auftrag": "Prüfe deine Idee. Zeichne beide Marken mit drei kleinen Schritten dazwischen und beschreibe die Veränderung.",
+    "tipp": "Jeder Schritt zählt einen Zentimeter.",
+    "schritt": "Beginne unten bei 120.",
+    "beispiel": "Über 121 und 122 komme ich zu 123. Lea ist in dieser Zeit drei Zentimeter gewachsen.",
+    "frage": "Fin war früher 110 Zentimeter gross. Jetzt ist Fin 112 Zentimeter gross. Wie viel ist Fin gewachsen?",
+    "antworten": [
+      "Fin ist zwei Zentimeter gewachsen.",
+      "Fin ist einen Zentimeter gewachsen."
+    ],
+    "richtig": 0,
+    "warum": "Von 110 bis 111 ist es ein Zentimeter. Bis 112 kommt ein zweiter dazu.",
+    "wechsel": "Bei Iva steht im Mai 115 und im Juni wieder 115 Zentimeter. Was lässt sich sagen?",
+    "pruefen": "Die beiden Werte sind gleich. Auf der Latte ist in dieser Zeit kein Unterschied zu sehen.",
+    "grenze": "Die zwei Werte erlauben keine Vorhersage des weiteren Wachstums.",
+    "begriff": "Körpergrösse",
+    "varianten": [
+      "Zwei Zentimeter",
+      "2 cm",
+      "Um zwei Zentimeter"
+    ]
+  },
+  {
+    "code": "NMG.1.5.b",
+    "klasse": 3,
+    "titel": "Wörter für das Körperbuch",
+    "ziel": "Du benennst Unterschiede im Körperbau mit sachlichen Wörtern.",
+    "vorwissen": "Du kennst Körperteile wie Bauch und Rücken.",
+    "wissen": "Ein Geschlechtsorgan ist ein Körperteil, das zur geschlechtlichen Entwicklung oder Fortpflanzung gehört. Penis und Vulva sind sachliche Wörter für äussere Geschlechtsorgane.",
+    "impuls": "Ein erfundenes Körperbuch erklärt Unterschiede zwischen zwei Figuren. Welche Wörter wären für die Beschriftungen geeignet?",
+    "befund": "Im Entwurf steht beim Mädchen Ida das Wort Vulva und beim Knaben Ben das Wort Penis. Beide Figuren haben auch einen Bauchnabel.",
+    "auftrag": "Prüfe deine Wortwahl. Sage in einem Satz, was sich in den Beschriftungen unterscheidet und was gleich ist.",
+    "tipp": "Halte dich an die beiden Buchfiguren.",
+    "schritt": "Beginne mit dem gemeinsamen Körperteil.",
+    "beispiel": "Beide haben einen Bauchnabel. Bei Ida ist die Vulva benannt, bei Ben der Penis.",
+    "frage": "Die Wortkarte zählt Penis und Vulva zu den äusseren Geschlechtsorganen. Welches Wort gehört laut Karte dazu?",
+    "antworten": [
+      "Der Bauchnabel gehört dazu.",
+      "Die Vulva gehört dazu."
+    ],
+    "richtig": 1,
+    "warum": "Die Karte nennt Vulva und Penis. Beide Wörter passen. Der Bauchnabel gehört nicht zu dieser Gruppe.",
+    "wechsel": "Im Register stehen Vulva, Ohr und Penis. Welche Wörter würdest du unter äusseren Geschlechtsorganen eintragen und warum?",
+    "pruefen": "Vulva und Penis sind die passenden Fachwörter. Das Ohr dient dem Hören.",
+    "grenze": "Die Wortwahl für zwei Figuren erfasst keine ganze Vielfalt körperlicher Entwicklung.",
+    "begriff": "Geschlechtsorgan",
+    "varianten": [
+      "Die Vulva",
+      "Vulva",
+      "Penis"
+    ]
+  },
+  {
+    "code": "NMG.1.5.c",
+    "klasse": 4,
+    "titel": "Zwei Wege zum Erwachsenwerden",
+    "ziel": "Du beschreibst mögliche Veränderungen beim Erwachsenwerden und lässt den Zeitpunkt offen.",
+    "vorwissen": "Du kannst früher und später unterscheiden.",
+    "wissen": "Die Pubertät ist die Zeit, in der sich der Körper auf dem Weg zum Erwachsensein stark verändert. Sie beginnt nicht bei allen gleich früh.",
+    "impuls": "Zwei gleich alte Romanfiguren überlegen, wie sie sich in den nächsten Jahren entwickeln könnten. Was wäre denkbar?",
+    "befund": "Im Buch beginnt bei Lia ein Wachstumsschub. Bei Tom setzt er später ein. Bei beiden kann sich auch die Stimme verändern.",
+    "auftrag": "Vergleiche deine Vorstellung mit dem Buch. Formuliere je einen möglichen Ausblick für Lia und Tom.",
+    "tipp": "Unterscheide eine Veränderung von ihrem Beginn.",
+    "schritt": "Beschreibe zuerst, was bei Lia schon passiert.",
+    "beispiel": "Lia wächst gerade schneller. Tom könnte später stärker wachsen. Beider Stimmen können sich noch verändern.",
+    "frage": "Bei zwei gleich alten Kindern setzt der Wachstumsschub in verschiedenen Jahren ein. Was zeigt das?",
+    "antworten": [
+      "Der Beginn kann verschieden sein.",
+      "Der Beginn ist bei beiden gleichzeitig."
+    ],
+    "richtig": 0,
+    "warum": "Gleich alt zu sein bedeutet hier keinen gemeinsamen Start. Die Jahre unterscheiden sich.",
+    "wechsel": "Im Comic wird die Stimme einer Figur früher tiefer als die einer anderen. Erkläre, was beide dennoch gemeinsam haben.",
+    "pruefen": "Bei beiden wird die Stimme tiefer. Der Zeitpunkt unterscheidet sich.",
+    "grenze": "Die Beispiele erlauben keine Prognose für ein einzelnes Kind.",
+    "begriff": "Pubertät",
+    "varianten": [
+      "Der Wachstumsschub kann unterschiedlich früh beginnen",
+      "Kinder wachsen nicht alle zur gleichen Zeit schneller",
+      "Der Wachstumsschub kann zu unterschiedlichen Zeiten einsetzen"
+    ]
+  },
+  {
+    "code": "NMG.1.5.d",
+    "klasse": 5,
+    "titel": "Die Fragebox im Roman",
+    "ziel": "Du formulierst eine respektvolle Sachfrage zu einer Unsicherheit über Sexualität.",
+    "vorwissen": "Du kannst eine Frage von einer Behauptung unterscheiden.",
+    "wissen": "Eine Sachfrage zielt auf eine Erklärung. Sie kann zum Beispiel nach der Bedeutung eines Wortes fragen, ohne Privates zu erfragen.",
+    "impuls": "Für eine erfundene Schulstunde steht eine anonyme Fragebox bereit. Welche allgemeine Frage könnte darin liegen?",
+    "befund": "Eine Romanfigur ist unsicher, ob Verliebtsein immer mit dem Wunsch nach körperlicher Nähe verbunden ist. Namen sollen nicht vorkommen.",
+    "auftrag": "Vergleiche deine Idee mit der Unsicherheit. Formuliere für die Figur eine Frage, die niemanden zum Erzählen drängt.",
+    "tipp": "Frage nach der Sache und lasse einzelne Personen weg.",
+    "schritt": "Beginne mit den Worten «Kann man verliebt sein».",
+    "beispiel": "Kann man verliebt sein und sich trotzdem gerade keine körperliche Nähe wünschen? So bleibt die Frage allgemein.",
+    "frage": "Die Box erlaubt nur Fragen ohne Namen. Welche erfüllt die Regel?",
+    "antworten": [
+      "In wen ist Mara verliebt?",
+      "Was bedeutet Verliebtsein?"
+    ],
+    "richtig": 1,
+    "warum": "Die Wortfrage bleibt allgemein. Die Frage nach Mara nennt eine Person und fragt nach Privatem.",
+    "wechsel": "Eine Buchfigur versteht das Wort Einverständnis bei einer Umarmung nicht. Verfasse eine allgemeine Frage für sie.",
+    "pruefen": "Was bedeutet es, mit einer Umarmung einverstanden zu sein? Die Frage klärt einen Begriff.",
+    "grenze": "Eine Frage für eine Figur zeigt keine persönlichen Unsicherheiten des Kindes.",
+    "begriff": "Sachfrage",
+    "varianten": [
+      "Was heisst es, verliebt zu sein?",
+      "Wie fühlt sich Verliebtsein an?",
+      "Was bedeutet es, verliebt zu sein?"
+    ]
+  },
+  {
+    "code": "NMG.1.5.e",
+    "klasse": 5,
+    "titel": "Zwei Begriffe für das Lexikon",
+    "ziel": "Du benennst körperliche Veränderungen in der Pubertät mit passenden Fachwörtern.",
+    "vorwissen": "Du kennst die Pubertät als Zeit der Veränderung.",
+    "wissen": "Stimmbruch nennt man den Wandel der Stimme in der Pubertät. Wenn der Kehlkopf wächst, kann die Stimme tiefer werden.",
+    "impuls": "Im Kinderlexikon fehlen zwei Überschriften zur Pubertät. Welche Veränderungen könnten dort erklärt sein?",
+    "befund": "Abschnitt A beschreibt eine Stimme, die zwischen hohen und tiefen Tönen wechselt. Abschnitt B erklärt die Menstruation, die Regelblutung, bei der sich ein Teil der Gebärmutterschleimhaut löst.",
+    "auftrag": "Vergleiche deine Idee und gib beiden Abschnitten kurze Überschriften mit einer Erklärung.",
+    "tipp": "Ordne jedem Wort das passende Organ zu.",
+    "schritt": "Suche zuerst den Abschnitt zum Kehlkopf.",
+    "beispiel": "Zu A passt Stimmbruch, weil die Stimme sich verändert. B beschreibt mit der Regelblutung die Menstruation.",
+    "frage": "Ein Eintrag erklärt die Monatsblutung. Welcher Begriff passt zur Blutung?",
+    "antworten": [
+      "Der Eintrag erklärt die Menstruation.",
+      "Der Eintrag erklärt den Stimmbruch."
+    ],
+    "richtig": 0,
+    "warum": "Menstruation bezeichnet die Regelblutung. Beim Stimmbruch verändert sich die Stimme.",
+    "wechsel": "Ein Hörspiel beschreibt, wie durch das Wachstum des Kehlkopfs tiefere Töne entstehen. Erfinde eine sachliche Kapitelüberschrift und begründe sie.",
+    "pruefen": "Der Stimmbruch passt, weil sich die Tonhöhe der Stimme ändert.",
+    "grenze": "Die Zuordnung erfasst keine individuellen Entwicklungsverläufe.",
+    "begriff": "Stimmbruch",
+    "varianten": [
+      "Menstruation",
+      "Die Menstruation",
+      "Regelblutung"
+    ]
+  },
+  {
+    "code": "NMG.1.5.f",
+    "klasse": 6,
+    "titel": "Vom Eileiter zur Gebärmutter",
+    "ziel": "Du erklärst anhand eines Modells den Unterschied zwischen Befruchtung und Einnistung.",
+    "vorwissen": "Du kannst zwei aufeinanderfolgende Vorgänge beschreiben.",
+    "wissen": "Bei der Befruchtung verschmelzen die Zellkerne von Eizelle und Samenzelle. Das kann in einem Eileiter geschehen.",
+    "impuls": "Auf einer Modellkarte sind ein Eileiter und die Gebärmutter eingezeichnet. Welche Ereignisse könnten an diesen Orten stattfinden?",
+    "befund": "Im Eileiter vereinigt sich die Samenzelle mit der Eizelle. Auf dem Weg zur Gebärmutter teilt sich die befruchtete Eizelle mehrfach. Der frühe Embryo nistet sich in die Gebärmutterschleimhaut ein.",
+    "auftrag": "Prüfe deine Idee. Zeichne eine Weglinie und beschrifte Anfang und Ende mit dem Ereignis.",
+    "tipp": "Achte auf den Ort der Vereinigung und den der Einnistung.",
+    "schritt": "Beginne beim Eileiter.",
+    "beispiel": "An den Anfang schreibe ich Befruchtung. Später folgt im Modell die Einnistung in der Gebärmutter.",
+    "frage": "Eine Karte zeigt, wie sich der frühe Embryo in der Gebärmutterschleimhaut festsetzt. Was ist dargestellt?",
+    "antworten": [
+      "Die Karte zeigt die Einnistung.",
+      "Die Karte zeigt die Befruchtung."
+    ],
+    "richtig": 0,
+    "warum": "Beim Festsetzen besteht bereits ein Embryo. Die Vereinigung von Ei- und Samenzelle ging voraus.",
+    "wechsel": "Eine Bildreihe beginnt mit der Einnistung und zeigt danach die erste Zellteilung derselben befruchteten Eizelle. Prüfe die Reihenfolge.",
+    "pruefen": "Die erste Teilung gehört vor die Einnistung, denn der frühe Embryo besteht dann bereits aus mehreren Zellen.",
+    "grenze": "Die Modellfolge erklärt weder Verhütung noch den Verlauf einer Geburt.",
+    "begriff": "Befruchtung",
+    "varianten": [
+      "Die Einnistung",
+      "Einnistung",
+      "Die Einnistung des Embryos"
+    ]
+  },
+  {
+    "code": "NMG.1.5.g",
+    "klasse": 6,
+    "titel": "Prüfzeichen im Heft",
+    "ziel": "Du vergleichst die Verlässlichkeit zweier Auskünfte zur Sexualität anhand benannter Kriterien.",
+    "vorwissen": "Du kannst Verfasserangaben finden.",
+    "wissen": "Eine Fachprüfung bedeutet, dass eine fachkundige Person den Inhalt kontrolliert hat. Ein Prüfvermerk kann diese Person nennen.",
+    "impuls": "Zwei erfundene Hefte beantworten Fragen zur Pubertät. Worauf würdest du bei ihrer Auswahl achten?",
+    "befund": "Heft A nennt eine Fachstelle, ein Prüfdatum und Belege zu seinen Aussagen. Heft B wirbt mit vielen Lesenden und nennt weder Verfasser noch Belege.",
+    "auftrag": "Vergleiche deine Idee mit den Angaben. Prüfe, wer verantwortlich ist und ob sich Aussagen nachverfolgen lassen.",
+    "tipp": "Beliebtheit und Überprüfbarkeit sind verschiedene Kriterien.",
+    "schritt": "Suche die genannte Fachstelle.",
+    "beispiel": "A ist besser überprüfbar. Die Fachstelle ist genannt und die Belege lassen sich zuordnen. Das garantiert noch keine fehlerfreie Antwort.",
+    "frage": "Ein Faltblatt nennt die Ärztin, die den Inhalt geprüft hat. Ein Plakat nennt nur die Zahl der gedruckten Exemplare. Wo erfährst du, wer den Inhalt geprüft hat?",
+    "antworten": [
+      "Das erfahre ich im Faltblatt.",
+      "Das erfahre ich auf dem Plakat."
+    ],
+    "richtig": 0,
+    "warum": "Im Faltblatt steht der Name der Ärztin. Die Zahl der gedruckten Plakate verrät nichts darüber, wer den Inhalt geprüft hat.",
+    "wechsel": "Zwei Broschüren über Verliebtsein nennen Fachleute. Nur eine führt Quellen auf. Welchen Vorteil hat diese Angabe?",
+    "pruefen": "Damit kann man Aussagen zu ihrem Ursprung zurückverfolgen. Namen allein zeigen diesen Weg nicht.",
+    "grenze": "Die Auswahl nach formalen Merkmalen belegt keine fachliche Prüfung sämtlicher Aussagen.",
+    "begriff": "Fachprüfung",
+    "varianten": [
+      "Im Faltblatt",
+      "Auf dem Faltblatt",
+      "Das Faltblatt nennt die Ärztin"
+    ]
+  },
+  {
+    "code": "NMG.1.5.h",
+    "klasse": 6,
+    "titel": "Eine Tür zum Anklopfen",
+    "ziel": "Du beschreibst veränderte Gefühle in der Pubertät und ordnest sie als mögliche Entwicklung ein.",
+    "vorwissen": "Du kannst Wünsche und Gefühle unterscheiden.",
+    "wissen": "Privatsphäre ist der persönliche Bereich, über den ein Mensch selbst mitbestimmt. In der Pubertät kann das Bedürfnis nach Rückzug wachsen.",
+    "impuls": "Eine Romanfigur bittet neuerdings darum, vor dem Eintreten anzuklopfen. Welche Gründe könnte das haben?",
+    "befund": "Jona sagt, dass der eigene Körper sich verändert. Manche Dinge sind Jona nun peinlich, die früher ganz selbstverständlich waren.",
+    "auftrag": "Vergleiche deine Vermutung mit Jonas Erklärung. Formuliere eine wertschätzende Antwort aus der Geschichte.",
+    "tipp": "Achte auf den Wandel des Gefühls.",
+    "schritt": "Nenne zuerst den Wunsch an der Tür.",
+    "beispiel": "Jona möchte mehr Privatsphäre. Das kann beim Erwachsenwerden vorkommen. Ich klopfe an und warte auf eine Antwort.",
+    "frage": "Früher wollte Kim selten allein sein. Jetzt, in der Pubertät, möchte Kim öfter Zeit allein verbringen. Was zeigt Kims Beispiel?",
+    "antworten": [
+      "Der Wunsch nach Zeit für sich kann sich verändern.",
+      "Alle Jugendlichen möchten immer allein sein."
+    ],
+    "richtig": 0,
+    "warum": "Kim möchte heute öfter allein sein als früher. Das Beispiel zeigt, wie sich Kims Wünsche verändern können. Andere Jugendliche können sich anders fühlen.",
+    "wechsel": "Im Comic findet Alva plötzlich Liebesgeschichten spannend. Die gleich alte Freundin interessiert sich weiter für Rätsel. Beschreibe die beiden Interessen ohne Wertung.",
+    "pruefen": "Alvas Interesse verändert sich, das der Freundin bleibt gleich. Beides kann in der Pubertät vorkommen.",
+    "grenze": "Die Szene erlaubt keine Beurteilung der seelischen Entwicklung eines Kindes.",
+    "begriff": "Privatsphäre",
+    "varianten": [
+      "In der Pubertät können sich Wünsche ändern",
+      "Kim möchte jetzt öfter allein sein",
+      "Der Wunsch, allein zu sein, kann sich ändern"
+    ]
+  },
+  {
+    "code": "NMG.1.6.a",
+    "klasse": 1,
+    "titel": "Der Pfiff zum Anstoss",
+    "ziel": "Du vergleichst die Aufgaben von zwei Kindern im Spiel.",
+    "vorwissen": "Du kannst sagen, wer etwas tut.",
+    "wissen": "Eine Rolle gibt jemandem eine Aufgabe im Spiel. Ein Kind kann etwa die Punkte zählen.",
+    "impuls": "Lia und Tim spielen Fussball im Puppendorf. Wer könnte das Spiel beginnen lassen?",
+    "befund": "Heute pfeift Lia das Spiel an. Tim steht im Tor. Gestern stand Lia im Tor und Tim pfiff.",
+    "auftrag": "Prüfe deine Idee. Erzähle, wer heute welche Rolle hat und was gestern anders war.",
+    "tipp": "Höre auf den Pfiff.",
+    "schritt": "Beginne mit Lias Aufgabe heute.",
+    "beispiel": "Heute gibt Lia das Zeichen. Gestern gab Tim das Zeichen. Beide waren schon im Tor.",
+    "frage": "Am Montag trommelt nur Ina. Am Dienstag trommelt nur Ben. Wer trommelt am Dienstag?",
+    "antworten": [
+      "Ben trommelt am Dienstag.",
+      "Ina trommelt am Dienstag."
+    ],
+    "richtig": 0,
+    "warum": "Ina trommelt am Montag. Am nächsten Tag ist Ben an der Reihe.",
+    "wechsel": "Mia spielt zuerst die Köchin und Max den Gast. Dann tauschen sie. Erzähle die neue Szene.",
+    "pruefen": "Max kocht jetzt im Spiel. Mia ist zu Gast, weil sie getauscht haben.",
+    "grenze": "Der Rollentausch zeigt keine allgemeine Verteilung von Aufgaben im Alltag.",
+    "begriff": "Rolle",
+    "varianten": [
+      "Ben",
+      "Nur Ben",
+      "Am Dienstag trommelt Ben"
+    ]
+  },
+  {
+    "code": "NMG.1.6.b",
+    "klasse": 3,
+    "titel": "Zwei Plätze am Mischpult",
+    "ziel": "Du beschreibst verschiedene Rollen und erklärst gleiche Rechte bei der Auswahl.",
+    "vorwissen": "Du kannst eine gemeinsame Regel anwenden.",
+    "wissen": "Gleichberechtigung bedeutet, dass Menschen die gleichen Rechte haben. Das Geschlecht darf zum Beispiel beim Mitmachen kein Hindernis sein.",
+    "impuls": "Beim Schultheater werden Licht und Ton verteilt. Wie könnte die Gruppe die beiden Aufgaben vergeben?",
+    "befund": "Lea und Amir wollen beide den Ton übernehmen. Die Theaterregel erlaubt allen Kindern, jede Aufgabe auszuprobieren. Nach der Pause wird getauscht.",
+    "auftrag": "Prüfe deinen Vorschlag an der Regel. Erzähle zwei Proben, in denen beide zum Zug kommen.",
+    "tipp": "Verteile die Aufgaben für zwei Zeiten.",
+    "schritt": "Wähle für Lea eine erste Aufgabe.",
+    "beispiel": "Erst übernimmt Lea den Ton und Amir das Licht. Nach der Pause tauschen sie. Beide erhalten dieselbe Möglichkeit.",
+    "frage": "Im Musikverein dürfen alle Kinder ihr Instrument unabhängig vom Geschlecht frei wählen. Zur Auswahl stehen Trommel und Flöte. Wer darf die Trommel wählen?",
+    "antworten": [
+      "Alle Kinder dürfen sie wählen.",
+      "Nur Knaben dürfen sie wählen."
+    ],
+    "richtig": 0,
+    "warum": "Die Regel gilt für jedes Instrument und für jedes Kind. Deshalb dürfen alle Kinder auch die Trommel wählen.",
+    "wechsel": "Ena und Jan möchten im Spiel beide den Bus lenken. Die Regel verspricht gleiche Spielzeit. Erfinde einen Plan.",
+    "pruefen": "Beide lenken je eine gleich lange Runde. So haben sie gleich viel Zeit in der Rolle.",
+    "grenze": "Die Rollenplanung belegt keine Durchsetzung gleicher Rechte in einer Gruppe.",
+    "begriff": "Gleichberechtigung",
+    "varianten": [
+      "Alle Kinder",
+      "Jedes Kind im Musikverein",
+      "Alle Kinder im Verein"
+    ]
+  },
+  {
+    "code": "NMG.1.6.c",
+    "klasse": 4,
+    "titel": "Ein fairer Sportbericht",
+    "ziel": "Du beschreibst eine Leistung sachlich und wertschätzend, ohne sie am Geschlecht zu messen.",
+    "vorwissen": "Du kannst Beobachtung und Meinung unterscheiden.",
+    "wissen": "Wertschätzung zeigt sich darin, wie man über jemanden spricht. Man kann etwa die genaue Arbeit einer Person würdigen.",
+    "impuls": "Die Schülerzeitung berichtet über ein Rennen. Wie könnte sie eine gute Leistung anerkennen?",
+    "befund": "Im Entwurf steht, Jara sei für ein Mädchen erstaunlich schnell. Im Protokoll steht, dass Jara ihre eigene Bestzeit verbessert hat.",
+    "auftrag": "Vergleiche deine Idee mit dem Entwurf. Schreibe den Satz mit der belegten Leistung neu.",
+    "tipp": "Wozu dient der Zusatz über das Geschlecht?",
+    "schritt": "Suche im Protokoll nach dem Vergleichsmassstab.",
+    "beispiel": "Jara hat ihre persönliche Bestzeit verbessert. Das würdigt ihre Leistung ohne eine Erwartung an Mädchen.",
+    "frage": "Im Protokoll steht nur, dass Ben sauber genäht hat. Was beschreibt ausschliesslich diese Beobachtung?",
+    "antworten": [
+      "Ben hat sauber genäht.",
+      "Ben hat für einen Knaben sauber genäht."
+    ],
+    "richtig": 0,
+    "warum": "Der Zusatz über Knaben führt eine Erwartung ein. Sie steht nicht im Protokoll.",
+    "wechsel": "Ein Bericht nennt Mila für ein Mädchen mutig. Mila hat als Erste ein Gedicht vorgetragen. Formuliere eine wertschätzende Meldung.",
+    "pruefen": "Mila eröffnete die Lesung mit ihrem Gedicht. Damit würdige ich ihren konkreten Beitrag.",
+    "grenze": "Die Überarbeitung eines Satzes belegt keine durchgehend respektvolle Gesprächsführung.",
+    "begriff": "Wertschätzung",
+    "varianten": [
+      "Ben hat sauber gearbeitet, als er nähte",
+      "Ben hat die Näharbeit sauber ausgeführt",
+      "Ben nähte sauber"
+    ]
+  },
+  {
+    "code": "NMG.1.6.d",
+    "klasse": 6,
+    "titel": "Das einseitige Werbeplakat",
+    "ziel": "Du erkennst ein Geschlechterklischee in Werbung und prüfst es mit Gegenbeispielen.",
+    "vorwissen": "Du kannst eine Bildauswahl mit einer Aussage vergleichen.",
+    "wissen": "Ein Klischee ist eine stark vereinfachte Vorstellung von einer Gruppe. Unterschiede zwischen einzelnen Menschen werden dabei übersehen.",
+    "impuls": "Ein Plakat wirbt für einen Bauklub. Welche Botschaft könnte seine Auswahl von Figuren vermitteln?",
+    "befund": "Es zeigt nur Knaben und verspricht, dass ausschliesslich Knaben gern bauen. Im Klub entwirft auch Salma, ein Mädchen, begeistert Brücken.",
+    "auftrag": "Vergleiche deine Vermutung mit Bild und Text. Erkläre, welche Aussage Salmas Beispiel widerlegt. Entwirf einen anderen Werbesatz.",
+    "tipp": "Achte auf das Wort ausschliesslich.",
+    "schritt": "Stelle Salmas Interesse dem Werbeversprechen gegenüber.",
+    "beispiel": "Salma baut gern. Das widerlegt den Ausschluss aller Mädchen. Ein passender Satz wäre, dass hier alle Brückenfans willkommen sind.",
+    "frage": "Eine Anzeige behauptet, alle Mädchen mögen Rosa. Ein Mädchen mag Rosa ausdrücklich nicht. Was zeigt dies?",
+    "antworten": [
+      "Die Behauptung gilt ausnahmslos.",
+      "Die Behauptung gilt nicht für alle."
+    ],
+    "richtig": 1,
+    "warum": "Ein Gegenbeispiel widerlegt die Aussage über alle. Wie viele Rosa mögen, bleibt offen.",
+    "wechsel": "Ein Heft zeigt nur Mütter beim Trösten. Im Text tröstet auch ein Vater. Entwirf ein zusätzliches Bild und erkläre die Wirkung.",
+    "pruefen": "Ein tröstender Vater macht sichtbar, dass diese Aufgabe in der Geschichte verschieden verteilt ist.",
+    "grenze": "Ein Gegenbeispiel zeigt keine Häufigkeit von Rollenbildern in Medien.",
+    "begriff": "Klischee",
+    "varianten": [
+      "Nicht alle Mädchen mögen Rosa",
+      "Die Aussage ist falsch",
+      "Das Mädchen widerlegt die Behauptung"
+    ]
+  }
+]

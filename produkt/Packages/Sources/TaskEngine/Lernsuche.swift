@@ -158,7 +158,18 @@ public struct Lernsuche: Sendable {
     /// Ergänzt die Fragehilfe um vollständige, fest hinterlegte Ausdrücke.
     /// Die Bedingungen der Fragehilfe gelten auch beim isolierten Aufruf.
     public func sprachkarten(_ roh: String) -> [Lernstation] {
-        switch frage(roh) {
+        sprachkarten(roh, nach: frage(roh))
+    }
+
+    /// Die Klassifikation einschliesslich Schutzprüfungen für alle drei
+    /// Ergebnisgruppen einmal ausführen. Rohtext verlässt die Suche nicht.
+    public func nachschlagen(_ roh: String) -> (antwort: Ergebnis, sprache: [Lernstation], sachwissen: [Lernstation]) {
+        let e = frage(roh)
+        return (e, sprachkarten(roh, nach: e), sachbegriffe(roh, nach: e))
+    }
+
+    private func sprachkarten(_ roh: String, nach antwort: Ergebnis) -> [Lernstation] {
+        switch antwort {
         case .unbekannt, .ähnlich, .nachfragen, .gefunden: break
         default: return []
         }
@@ -177,11 +188,39 @@ public struct Lernsuche: Sendable {
         }
     }
 
+    /// Direkter Verweis auf die Erklärung in einer konkreten Station.
+    /// Keine Vermutung, Beobachtung oder Lösung aus dem Forscherheft.
+    public func sachbegriffe(_ roh: String) -> [Lernstation] {
+        sachbegriffe(roh, nach: frage(roh))
+    }
+
+    private func sachbegriffe(_ roh: String, nach antwort: Ergebnis) -> [Lernstation] {
+        switch antwort {
+        case .unbekannt, .ähnlich, .gefunden, .nachfragen: break
+        default: return []
+        }
+        let text = Lernstation.schreibform(roh).lowercased()
+        let gesucht = text.hasSuffix("?") ? String(text.dropLast()) : text
+        guard !gesucht.isEmpty, (1...6).contains(klasse) else { return [] }
+        var wörter: Set<String> = [gesucht]
+        for anfang in ["was bedeutet ", "was heisst ", "was ist ", "was sind ", "erkläre ", "erkläre mir "]
+        where gesucht.hasPrefix(anfang) {
+            let kurz = String(gesucht.dropFirst(anfang.count))
+            wörter.insert(kurz)
+            for artikel in ["der ", "die ", "das ", "ein ", "eine "] where kurz.hasPrefix(artikel) {
+                wörter.insert(String(kurz.dropFirst(artikel.count)))
+            }
+        }
+        return Lernstation.natur.filter { s in
+            guard let begriff = s.begriff else { return false }
+            return wörter.contains(begriff.lowercased()) || gesucht == s.titel.lowercased()
+        }.sorted { (abs(klasse - $0.klasse), $0.code) < (abs(klasse - $1.klasse), $1.code) }
+    }
+
     public func frage(_ roh: String) -> Ergebnis {
         guard roh.utf8.count <= 600, roh.count <= 160 else { return .zuLang }
         let text = roh.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return .leer }
-        guard !seiten.isEmpty else { return .unbekannt }
         let teile = Self.teile(text)
         let alle = Set(teile)
         let satz = teile.joined(separator: " ")
@@ -193,6 +232,7 @@ public struct Lernsuche: Sendable {
            text.filter(\.isNumber).count >= 8 {
             return .persönlich
         }
+        guard !seiten.isEmpty else { return .unbekannt }
         if let ids = werkstätten[satz] { return .werkstatt(ids) }
         if let weg = Rechenweg(text) { return .rechnung(weg) }
         if satz == "warum", text.hasSuffix("?") { return .unbekannt }

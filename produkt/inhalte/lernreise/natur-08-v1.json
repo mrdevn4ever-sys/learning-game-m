@@ -1,0 +1,844 @@
+[
+  {
+    "code": "NMG.8.1.a",
+    "klasse": 1,
+    "titel": "Das Tor mit den Ohren",
+    "ziel": "Du erkennst einen bekannten Ort an seinen Merkmalen und beschreibst ihn.",
+    "vorwissen": "Du kannst Farben und Formen nennen.",
+    "wissen": "Ein Merkmal hilft dir, etwas zu erkennen. Ein runder Turm fällt zwischen eckigen Häusern auf.",
+    "impuls": "Mia kennt das Schultor mit zwei Spitzen wie Hasenohren. Woran könnte sie es im Dorf erkennen?",
+    "befund": "Am Laden ist ein rundes Tor. Neben dem Brunnen steht ein Tor mit zwei Spitzen. Dahinter liegt der Pausenplatz.",
+    "auftrag": "Beschreibe Mias Tor und seine Umgebung. Was passt zu deiner Idee?",
+    "tipp": "Suche zuerst die zwei Spitzen.",
+    "schritt": "Beginne mit der Form des Tors.",
+    "beispiel": "Das spitze Tor am Brunnen hat die beiden Ohren. Dahinter sehe ich den Pausenplatz vor mir.",
+    "frage": "Mia sucht ein Haus mit grünen Fensterläden. Am Bach sind die Fensterläden grün, am See blau. Welches Haus passt?",
+    "antworten": [
+      "Das Haus am Bach passt.",
+      "Das Haus am See passt."
+    ],
+    "richtig": 0,
+    "warum": "Nur das Haus am Bach hat grüne Fensterläden. Am See sind sie blau.",
+    "wechsel": "Im Spiel hat die Turnhalle eine hohe Tür. Links ist eine hohe Tür mit Stern, rechts eine tiefe mit Mond. Beschreibe die Halle.",
+    "pruefen": "Die Halle liegt links. Am Stern erkenne ich ihre hohe Tür.",
+    "grenze": "Das Wiedererkennen von Orten im eigenen Wohnumfeld bleibt offen.",
+    "begriff": "Merkmal",
+    "varianten": [
+      "Mia sucht das Haus am Bach.",
+      "Das gesuchte Haus steht am Bach."
+    ]
+  },
+  {
+    "code": "NMG.8.1.b",
+    "klasse": 2,
+    "titel": "Zwei Seiten des Bachs",
+    "ziel": "Du benennst Dinge in der Natur und Bauwerke und sagst, wo sie liegen.",
+    "vorwissen": "Du kennst links und rechts.",
+    "wissen": "Ein Bauwerk ist von Menschen gebaut. Eine Brücke ist ein Bauwerk. Ein Fels kann von Natur aus dort liegen.",
+    "impuls": "Im Modelldorf teilt ein Bach den Platz. Wie könnten seine beiden Seiten aussehen?",
+    "befund": "Von oben siehst du links eine Felswand und wilde Büsche. Rechts liegen eine Treppe und ein gepflasterter Weg.",
+    "auftrag": "Zeige mit den Händen beide Seiten. Was ist dort gewachsen oder gebaut? Vergleiche mit deiner Vorstellung.",
+    "tipp": "Achte auf Spuren von Menschen.",
+    "schritt": "Halte die linke Hand für die Seite mit den Büschen hoch.",
+    "beispiel": "Links wachsen Büsche am Fels. Rechts haben Menschen Stufen und einen Weg gebaut.",
+    "frage": "Im Bild steht oben ein Aussichtsturm, unten liegt ein natürlicher See. Wo ist das Bauwerk?",
+    "antworten": [
+      "Es liegt unten.",
+      "Es steht oben."
+    ],
+    "richtig": 1,
+    "warum": "Der Turm wurde gebaut. Der See ist hier natürlich entstanden.",
+    "wechsel": "Vorne im Modell ist ein wilder Wald, hinten ein Haus mit Zaun. Wie unterscheiden sich die Orte?",
+    "pruefen": "Vorne wachsen viele Bäume. Hinten haben Menschen das Haus und den Zaun errichtet.",
+    "grenze": "Das selbstständige Erkunden eines realen Quartiers wird nicht erfasst.",
+    "begriff": "Bauwerk",
+    "varianten": [
+      "Das Bauwerk ist oben im Bild.",
+      "Oben siehst du den Aussichtsturm."
+    ]
+  },
+  {
+    "code": "NMG.8.1.c",
+    "klasse": 3,
+    "titel": "Ein Band durchs Dorf",
+    "ziel": "Du ordnest natürliche und gebaute Dinge und zeichnest ihre Lage auf.",
+    "vorwissen": "Du kannst einen Ort von oben beschreiben.",
+    "wissen": "Eine Skizze ist eine einfache Zeichnung. Darin kann ein Strich für eine Mauer stehen.",
+    "impuls": "Im Dorfmodell fehlt der Übersichtsplan. Wie könnten Wald, Fluss und Häuser verteilt sein?",
+    "befund": "Der Fluss zieht von oben nach unten durch die Mitte. Links liegt der Wald. Rechts stehen drei Häuser in einer Reihe am Fluss. Eine Brücke verbindet beide Seiten.",
+    "auftrag": "Skizziere den Ort mit zwei Farben für Natur und Bauten. Welche Anordnung stimmt mit deiner Idee überein?",
+    "tipp": "Zeichne das lange Band zuerst.",
+    "schritt": "Ziehe in der Mitte einen Strich von oben nach unten.",
+    "beispiel": "Ich male Fluss und Wald grün, die Häuser rechts in einer Reihe rot. Ein roter Strich quer über den Fluss zeigt die Brücke.",
+    "frage": "Im Plan umgeben vier Häuser einen Teich. Welche Lage trifft zu?",
+    "antworten": [
+      "Der Teich liegt zwischen den Häusern.",
+      "Der Teich liegt abseits der Häuser."
+    ],
+    "richtig": 0,
+    "warum": "Die Häuser bilden einen Ring um das Wasser. Abseits läge der Teich ausserhalb der Gruppe.",
+    "wechsel": "Ein Hügel liegt oben, zwei Ställe darunter und ein Bach ganz unten. Zeichne und ordne nach Natur und Bauten.",
+    "pruefen": "Ich zeige die beiden gebauten Ställe in der Mitte zwischen den natürlichen Formen Hügel und Bach.",
+    "grenze": "Die Aufnahme eines Gebiets vor Ort bleibt ungeprüft.",
+    "begriff": "Skizze",
+    "varianten": [
+      "Der Teich liegt mitten in der Häusergruppe.",
+      "Die vier Häuser stehen um den Teich herum."
+    ]
+  },
+  {
+    "code": "NMG.8.1.d",
+    "klasse": 4,
+    "titel": "Ein Platz, zwei Stimmen",
+    "ziel": "Du beschreibst deinen Eindruck von einem vorgestellten Platz und vergleichst ihn mit anderen Urteilen.",
+    "vorwissen": "Du kannst einen Wunsch begründen.",
+    "wissen": "Eine Bewertung sagt, wie jemand etwas findet. Ein Kind mag den Schatten einer Mauer, ein anderes vermisst dort Sonne.",
+    "impuls": "Stell dir einen Platz voller spielender Kinder und Musik vor. Wie würde dir eine Pause dort gefallen?",
+    "befund": "Noa liebt es, beim Spiel zuzusehen. Eli findet die Musik beim Lesen störend. Beide hören dieselbe Musik.",
+    "auftrag": "Vergleiche deine erste Bewertung mit beiden Stimmen. Erkläre, was dir für diese Pause wichtig wäre.",
+    "tipp": "Was möchtest du dort tun?",
+    "schritt": "Beende den Satz «Für meine Pause wünsche ich mir …»",
+    "beispiel": "Zum Zuschauen fände ich den Platz wie Noa spannend. Für eine Geschichte würde mir wie Eli die Ruhe fehlen.",
+    "frage": "Luan beschreibt den Platz als rund und wunderschön. Welcher Teil ist seine persönliche Bewertung?",
+    "antworten": [
+      "Er findet den Platz wunderschön.",
+      "Er beschreibt die runde Form."
+    ],
+    "richtig": 0,
+    "warum": "Ob der Platz rund ist, kannst du auf einem Plan prüfen. Wie schön er ist, beurteilt jeder selbst.",
+    "wechsel": "Im Hof gibt es keine Bänke. Ada hat so Platz zum Tanzen. Jo möchte sitzen. Bewerte den Hof aus einer selbst gewählten Sicht.",
+    "pruefen": "Für eine Tanzprobe teile ich Adas Freude am freien Platz. Jo fehlt dort eine Sitzgelegenheit.",
+    "grenze": "Die persönliche Bedeutung realer Orte im Wohngebiet bleibt offen.",
+    "begriff": "Bewertung",
+    "varianten": [
+      "Luan bewertet den Platz als wunderschön.",
+      "Das Wort «wunderschön» zeigt Luans Meinung."
+    ]
+  },
+  {
+    "code": "NMG.8.1.e",
+    "klasse": 5,
+    "titel": "Der Weg der Birnen",
+    "ziel": "Du zeigst, wie Anlagen in verschiedenen Gebieten zusammenwirken.",
+    "vorwissen": "Du kannst Stationen einer Lieferung ordnen.",
+    "wissen": "Eine Verbindung verknüpft zwei Orte. Eine Bahnlinie verbindet zum Beispiel ein Dorf mit einem Arbeitsort.",
+    "impuls": "Die Stadt eröffnet eine Mosterei für Birnensaft. Welche Orte könnten mit ihr zusammenhängen?",
+    "befund": "Auf dem Hügel erntet ein Hof Birnen. Ein Lastwagen bringt sie über die Talbrücke zur Mosterei. Ein Güterzug verteilt den Saft von dort an Läden im Umland.",
+    "auftrag": "Zeichne ein Netz mit beschrifteten Pfeilen. Ergänze oder ändere dabei deine ersten Verbindungen.",
+    "tipp": "Unterscheide Obst und fertigen Saft.",
+    "schritt": "Schreibe bei den Hof, was ihn verlässt.",
+    "beispiel": "Mein Pfeil für Birnen führt vom Hof über die Brücke zur Mosterei. Von dort führen Saftpfeile mit der Bahn zu mehreren Läden.",
+    "frage": "Eine Seilbahn bringt Gäste vom Bahnhof zum Berghotel. Welche Rolle spielt die Seilbahn?",
+    "antworten": [
+      "Sie verbindet den Bahnhof mit dem Hotel.",
+      "Sie bringt Gäste vom Hotel auf einen Gipfel."
+    ],
+    "richtig": 0,
+    "warum": "Die Fahrt beginnt am Bahnhof und endet beim Hotel. Von einer Fahrt zum Gipfel steht hier nichts.",
+    "wechsel": "Eine Buslinie bringt Kinder aus zwei Dörfern zum Hallenbad der Stadt. Zeichne das Beziehungsnetz und erkläre die Rolle des Bads.",
+    "pruefen": "Zwei Pfeile führen aus den Dörfern zum Bad. Es ist das gemeinsame Freizeitziel der Busfahrten.",
+    "grenze": "Eigene Erhebungen zu regionalen Verbindungen bleiben ungeprüft.",
+    "begriff": "Verbindung",
+    "varianten": [
+      "Sie fährt die Gäste vom Bahnhof zum Berghotel.",
+      "Die Seilbahn bringt die Gäste zum Hotel."
+    ]
+  },
+  {
+    "code": "NMG.8.1.f",
+    "klasse": 5,
+    "titel": "Drei Landschaftsfenster",
+    "ziel": "Du vergleichst Natur und Bauten in Beispielen aus Jura, Mittelland und Alpen.",
+    "vorwissen": "Du kannst Höhen und Formen vergleichen.",
+    "wissen": "Eine Grosslandschaft ist ein weites Gebiet mit gemeinsamen Landschaftszügen. Im Schweizer Jura fallen lange Bergrücken auf. Im Mittelland liegen viele Städte. In den Alpen gibt es besonders hohe Gipfel.",
+    "impuls": "Drei Modellfenster zeigen Schweizer Landschaften. Wo erwartest du die dichteste Häusergruppe?",
+    "befund": "Im Jurafenster stehen Höfe unter einem langen Rücken. Im Mittellandfenster gehen Stadtquartiere ineinander über. Im Alpenfenster liegt ein Dorf unter einem Gipfel von 3500 Metern.",
+    "auftrag": "Vergleiche Bauten und Gelände der drei Fenster mit deiner Erwartung. Nenne eine Grenze des Vergleichs.",
+    "tipp": "Beschreibe nur die gezeigten Ausschnitte.",
+    "schritt": "Suche zuerst die zusammenhängenden Quartiere.",
+    "beispiel": "Hier stehen im Mittelland die Häuser am dichtesten. Höfe am Rücken und Bergdorf wirken lockerer. Andere Ausschnitte können anders aussehen.",
+    "frage": "Der Schweizer Jura bleibt unter 1700 Metern. Passt ein Schweizer Gipfel von 3600 Metern zum Jura oder zu den Alpen?",
+    "antworten": [
+      "Er passt zu den Alpen.",
+      "Er passt zum Jura."
+    ],
+    "richtig": 0,
+    "warum": "Der Gipfel überragt die angegebene Obergrenze des Juras deutlich.",
+    "wechsel": "Ein Bild aus dem Mittelland zeigt Felder neben einer Stadt. Was spricht gegen die Behauptung, dort gebe es nur Häuser?",
+    "pruefen": "Die Felder im Bild sind ein Gegenbeispiel. Sie liegen in derselben Grosslandschaft wie die Stadt.",
+    "grenze": "Das Bestimmen unbekannter Landschaften im Gelände bleibt offen.",
+    "begriff": "Grosslandschaft",
+    "varianten": [
+      "Der Gipfel passt zu den Alpen.",
+      "Der 3600 Meter hohe Gipfel gehört zu den Alpen."
+    ]
+  },
+  {
+    "code": "NMG.8.1.g",
+    "klasse": 6,
+    "titel": "Hat das Dorf nur Höfe?",
+    "ziel": "Du prüfst pauschale Aussagen über Orte und ihre Bevölkerung anhand von Belegen.",
+    "vorwissen": "Du kannst zwischen allen und einigen unterscheiden.",
+    "wissen": "Ein Klischee ist ein vereinfachtes, oft wiederholtes Bild. «Alle Stadtmenschen mögen Trubel» lässt unterschiedliche Vorlieben ausser Acht.",
+    "impuls": "Ein Werbetext behauptet, im Bergdorf arbeiteten alle in der Landwirtschaft. Wie überzeugend findest du das?",
+    "befund": "Das Dorfblatt stellt drei Bewohnerinnen vor. Eine führt einen Hof, eine arbeitet ausschliesslich in der Bibliothek und eine nur als Uhrmacherin.",
+    "auftrag": "Prüfe das Wort «alle» an den Porträts. Erkläre, ob du deine Einschätzung beibehältst. Formuliere eine belegte Aussage.",
+    "tipp": "Ein Gegenbeispiel kann schon reichen.",
+    "schritt": "Vergleiche die Arbeit der Bibliothekarin mit dem Werbetext.",
+    "beispiel": "Die Bibliothekarin arbeitet ausserhalb der Landwirtschaft. Im Dorf kommen mehrere Berufe vor. Wie häufig sie sind, bleibt offen.",
+    "frage": "Ein Prospekt nennt eine Stadt völlig baumlos. Ein aktuelles Foto zeigt dort drei Linden. Was ist belegt?",
+    "antworten": [
+      "Die Stadt hat zumindest einige Bäume.",
+      "Die Stadt ist vollständig bewaldet."
+    ],
+    "richtig": 0,
+    "warum": "Die Linden widerlegen «baumlos». Aus einem Foto folgt keine flächendeckende Bewaldung.",
+    "wechsel": "«Jedes Dorf hat einen Bahnhof.» Der Plan von Moos zeigt einen, das Verzeichnis meldet für Au keinen. Beurteile den Satz.",
+    "pruefen": "Au widerlegt die Behauptung. Der Bahnhof von Moos belegt nur den Einzelfall.",
+    "grenze": "Die eigenständige Prüfung der Verlässlichkeit von Medienquellen bleibt offen.",
+    "begriff": "Klischee",
+    "varianten": [
+      "In der Stadt wachsen mindestens drei Linden.",
+      "Die Stadt ist nicht baumlos."
+    ]
+  },
+  {
+    "code": "NMG.8.2.a",
+    "klasse": 1,
+    "titel": "Vom Laden zur Wiese",
+    "ziel": "Du erzählst, wozu du verschiedene Orte in einem Spiel nutzt.",
+    "vorwissen": "Du kannst von zwei Tätigkeiten erzählen.",
+    "wissen": "Die Nutzung eines Ortes beschreibt, was du dort tust. In einer Halle kannst du turnen.",
+    "impuls": "Du bist mit einer Spielfigur im Dorf. Was könntest du im Laden und auf der Wiese machen?",
+    "befund": "Die Figur holt im Laden einen Ball. Auf der Wiese spielt sie damit.",
+    "auftrag": "Erzähle den Weg als Spielfigur mit dem Wort «ich». Was war in deiner Idee ähnlich?",
+    "tipp": "Denke an den Ball.",
+    "schritt": "Beginne mit «Im Laden hole ich …»",
+    "beispiel": "Ich hole im Laden einen Ball. Dann spiele ich damit auf der Wiese. Dafür brauche ich Platz.",
+    "frage": "Tia liest im Zimmer und tanzt im Hof. Welchen Ort nutzt sie zum Tanzen?",
+    "antworten": [
+      "Sie nutzt den Hof.",
+      "Sie nutzt das Zimmer."
+    ],
+    "richtig": 0,
+    "warum": "Tia liest in ihrem Zimmer. Zum Tanzen geht sie in den Hof.",
+    "wechsel": "Du spielst einen Bären. Er kauft am Stand Brot und isst es auf einer Bank. Erzähle aus seiner Sicht.",
+    "pruefen": "Ich kaufe am Stand ein Brot. Auf der Bank sitze ich beim Essen.",
+    "grenze": "Ein Bericht über tatsächlich genutzte Alltagsorte bleibt aus.",
+    "begriff": "Nutzung",
+    "varianten": [
+      "Tia tanzt im Hof.",
+      "Zum Tanzen geht Tia in den Hof."
+    ]
+  },
+  {
+    "code": "NMG.8.2.b",
+    "klasse": 2,
+    "titel": "Wo sitzt der Lesefuchs?",
+    "ziel": "Du wählst einen Ort nach deinen Wünschen und erklärst deine Wahl.",
+    "vorwissen": "Du kannst sagen, was du gern tust.",
+    "wissen": "Eine Vorliebe ist etwas, das du besonders magst. Wer gern singt, mag vielleicht eine Bühne.",
+    "impuls": "Du spielst einen Fuchs mit einem Buch. Was wäre dir an einem Leseplatz wichtig?",
+    "befund": "Am Kissenplatz ist es ruhig und weich. Am Fenster hörst du Musik und siehst hinaus. Beide Plätze sind hell.",
+    "auftrag": "Wähle einen Platz. Erkläre, welcher deiner Wünsche dafür spricht und was dir dort fehlen könnte.",
+    "tipp": "Beide Orte haben Licht.",
+    "schritt": "Sage zuerst, ob du beim Lesen Musik hören möchtest.",
+    "beispiel": "Zum Lesen mag ich Ruhe. Darum wähle ich das Kissen. Der Blick nach draussen fehlt mir dort.",
+    "frage": "Pia möchte beim Malen hinausblicken. Nur vom Tisch aus sieht sie hinaus. Passt der Tisch oder die Matte?",
+    "antworten": [
+      "Der Tisch passt besser.",
+      "Die Matte passt besser."
+    ],
+    "richtig": 0,
+    "warum": "Vom Tisch aus hat Pia den gewünschten Blick. Von der Matte aus sieht sie nicht hinaus.",
+    "wechsel": "Im Spiel gibt es einen sonnigen Sandplatz und eine schattige Schaukel. Wo wäre deine Figur gern und warum?",
+    "pruefen": "Meine Figur möchte schaukeln und mag Schatten. Darum wählt sie die Schaukel.",
+    "grenze": "Vorlieben für tatsächlich besuchte Orte werden nicht erhoben.",
+    "begriff": "Vorliebe",
+    "varianten": [
+      "Pia sollte am Tisch malen.",
+      "Am Tisch kann Pia beim Malen hinausschauen."
+    ]
+  },
+  {
+    "code": "NMG.8.2.c",
+    "klasse": 3,
+    "titel": "Ein Dach für vieles",
+    "ziel": "Du findest heraus, wie Menschen einen Ort nutzen und was er ihnen ermöglicht.",
+    "vorwissen": "Du kannst kurze Hinweise nach Tätigkeiten ordnen.",
+    "wissen": "Eine Markthalle ist ein Gebäude mit Verkaufsständen. Kundinnen können dort an einem Ort verschiedene Waren kaufen.",
+    "impuls": "Eine alte Markthalle hat neue Türen bekommen. Wofür könnten Menschen sie heute brauchen?",
+    "befund": "Im Aushang steht, dass morgens Gemüse verkauft wird. Nachmittags richtet die Tanzgruppe den Raum für ihre Probe ein. Der Hausdienst stellt dafür die Stände zur Seite.",
+    "auftrag": "Ordne die Hinweise nach Personen und Tätigkeiten. Vergleiche mit deiner Idee und nenne für jede Gruppe einen Nutzen.",
+    "tipp": "Achte auf den Wechsel nach dem Verkauf.",
+    "schritt": "Suche, wer die Halle zum Arbeiten braucht.",
+    "beispiel": "Verkäuferinnen arbeiten hier und Leute kaufen Gemüse. Die Tanzgruppe gewinnt durch das Verschieben der Stände eine freie Fläche zum Üben.",
+    "frage": "Am Steg legt das Kursschiff an. Fahrgäste steigen dort ein. Was ermöglicht der Steg in diesem Bericht?",
+    "antworten": [
+      "Er dient als Werkplatz für den Schiffbau.",
+      "Er ermöglicht den Einstieg ins Schiff."
+    ],
+    "richtig": 1,
+    "warum": "Der Bericht beschreibt den Einstieg. Vom Bau eines Schiffs ist keine Rede.",
+    "wechsel": "Im Park zeigt eine Tafel einen Spielplatz und einen Weg zum Bahnhof. Erkläre zwei Nutzungen.",
+    "pruefen": "Kinder spielen im Park. Reisende nutzen den Weg als Verbindung zum Bahnhof.",
+    "grenze": "Das selbstständige Recherchieren von Nutzungen vor Ort bleibt ungeprüft.",
+    "begriff": "Markthalle",
+    "varianten": [
+      "Am Steg können die Fahrgäste einsteigen.",
+      "Über den Steg gelangen die Leute aufs Schiff."
+    ]
+  },
+  {
+    "code": "NMG.8.2.e",
+    "klasse": 5,
+    "titel": "Zwei Täler im Vergleich",
+    "ziel": "Du vergleichst anhand von Ortsbeschreibungen, wie Menschen verschiedene Landschaften nutzen.",
+    "vorwissen": "Du kannst eine Tätigkeit einem Ort zuordnen.",
+    "wissen": "Landwirtschaft bedeutet zum Beispiel, Felder zu bestellen oder Tiere auf Weiden zu halten. Sie ist eine mögliche Nutzung einer Landschaft.",
+    "impuls": "Ein breites Tal am See und ein enges Bergtal planen eine gemeinsame Ausstellung. Wo vermutest du Landwirtschaft und Freizeitangebote?",
+    "befund": "Die Seetalkarte zeigt Gemüsefelder und eine Strandwiese zum Spielen. Im Bergtal beschreibt ein Heft Kuhweiden und eine Bahn für Ausflugsgäste.",
+    "auftrag": "Ordne die vier Beispiele nach Landschaft und Zweck. Welche Gemeinsamkeit passt zu deiner Vermutung oder überrascht dich?",
+    "tipp": "Vergleiche die Zwecke auch bei verschiedenen Anlagen.",
+    "schritt": "Stelle Felder und Weiden nebeneinander.",
+    "beispiel": "Beide Täler bieten Landwirtschaft und Freizeit. Das Seetal zeigt Gemüseanbau und Strandspiel. Das Bergtal bietet Weiden und eine Ausflugsbahn.",
+    "frage": "Am Stadtrand wachsen auf Äckern Kartoffeln. Im Bergdorf weiden Kühe. Was verbindet die Beispiele?",
+    "antworten": [
+      "Beide zeigen Personenverkehr.",
+      "Beide zeigen Landwirtschaft."
+    ],
+    "richtig": 1,
+    "warum": "Anbau und Weidewirtschaft gehören zur Landwirtschaft. Personen werden hier nicht befördert.",
+    "wechsel": "Ein Stadtplan nennt ein Schwimmbad und Büros. Ein Dorfplan nennt eine Spielwiese und eine Werkstatt. Vergleiche die Zwecke.",
+    "pruefen": "Schwimmbad und Spielwiese bieten Freizeit. Büros und Werkstatt zeigen unterschiedliche Arbeitsorte.",
+    "grenze": "Eine umfassende Einordnung realer Regionen wird nicht geprüft.",
+    "begriff": "Landwirtschaft",
+    "varianten": [
+      "Beide Orte werden landwirtschaftlich genutzt.",
+      "Kartoffelanbau und Viehhaltung sind Landwirtschaft."
+    ]
+  },
+  {
+    "code": "NMG.8.2.f",
+    "klasse": 6,
+    "titel": "Wem gehört der Platz im Plan?",
+    "ziel": "Du untersuchst verschiedene Ansprüche an eine Fläche und schätzt mögliche Konflikte ein.",
+    "vorwissen": "Du kannst zwei Interessen beschreiben.",
+    "wissen": "Ein Nutzungskonflikt entsteht, wenn sich Wünsche für denselben Raum in die Quere kommen. Ein ruhiger Lesegarten und eine laute Bühne können sich gegenseitig stören.",
+    "impuls": "Für eine Wiese liegen zwei Pläne vor. Unter welchen Bedingungen könnten beide Platz finden?",
+    "befund": "Der Hof möchte die ganze Wiese als Weide nutzen. Der Sportverein beantragt auf der halben Wiese einen festen Hartplatz. Beide Pläne gelten für dieselben Jahre.",
+    "auftrag": "Prüfe deine Idee mit einer geteilten Rechteckskizze. Begründe den Konflikt und schlage eine Änderung vor.",
+    "tipp": "Ein fester Belag bleibt auch ausserhalb der Trainingszeit.",
+    "schritt": "Schraffiere erst die gesamte gewünschte Weide.",
+    "beispiel": "Auf der Hälfte würden sich Weide und Hartplatz überschneiden. Der Verein könnte einen bereits befestigten Hof prüfen. Dann bliebe die Weide ganz.",
+    "frage": "Chor und Band wollen am Montag von 19 bis 20 Uhr denselben Saal jeweils allein nutzen. Wo liegt der Konflikt?",
+    "antworten": [
+      "Beide wollen den Saal gleichzeitig für sich.",
+      "Beide haben verschiedene Abende gewählt."
+    ],
+    "richtig": 0,
+    "warum": "Beide wollen zur gleichen Zeit proben. Wenn nur eine Gruppe im Saal sein darf, geht das nicht.",
+    "wechsel": "Ein Uferweg ist geplant. Ein Vogelprojekt wünscht einen ungestörten Uferstreifen. Eine zweite Route verläuft hinter den Feldern. Beurteile sie.",
+    "pruefen": "Hinter den Feldern bliebe der Uferstreifen frei. Ob dort andere Ansprüche bestehen, müsste noch geklärt werden.",
+    "grenze": "Das Aushandeln einer Lösung mit realen Beteiligten wird nicht erfasst.",
+    "begriff": "Nutzungskonflikt",
+    "varianten": [
+      "Beide Gruppen wollen zur selben Zeit allein im Saal sein.",
+      "Chor und Band wollen den Saal zur selben Zeit für sich."
+    ]
+  },
+  {
+    "code": "NMG.8.3.a",
+    "klasse": 2,
+    "titel": "Die Ecke im Wandel",
+    "ziel": "Du hältst fest, wie sich derselbe Ort über mehrere Monate verändert.",
+    "vorwissen": "Du kennst die Reihenfolge der Jahreszeiten.",
+    "wissen": "Eine Bildfolge zeigt mehrere Bilder nacheinander. So kannst du sehen, wie aus einer Knospe eine Blüte wird.",
+    "impuls": "Im März ist die Kiesecke des Schulhofs leer. Wie könnte sie im Herbst aussehen?",
+    "befund": "Im März siehst du nur Kies. Im Juni steht auf dem Kies eine Bank. Im Oktober stehen dort die Bank und zwei Pflanzkübel.",
+    "auftrag": "Zeichne drei Bilder in der richtigen Folge. Vergleiche das letzte Bild mit deiner Idee.",
+    "tipp": "Lass die Ecke auf allen Bildern gleich gross.",
+    "schritt": "Male zuerst nur den Kies.",
+    "beispiel": "Im zweiten Bild ergänze ich die Bank. Im dritten kommen die Kübel dazu. Die Bank bleibt stehen.",
+    "frage": "Im Mai steht ein Tor auf der Wiese. Im August stehen dort zwei. Was hat sich verändert?",
+    "antworten": [
+      "Ein Tor wurde entfernt.",
+      "Ein Tor kam dazu."
+    ],
+    "richtig": 1,
+    "warum": "Im August steht ein Tor mehr auf der Wiese als im Mai.",
+    "wechsel": "Ein Baum ist im Winter kahl. Im Frühling trägt er Blüten, im Sommer Früchte. Erzähle die Bildfolge.",
+    "pruefen": "Zuerst sehe ich kahle Äste. Dann kommen Blüten und später Früchte. So ändert sich der Baum über Monate.",
+    "grenze": "Eine eigene Beobachtung über mehrere Jahreszeiten steht aus.",
+    "begriff": "Bildfolge",
+    "varianten": [
+      "Im August steht ein Tor mehr auf der Wiese.",
+      "Die Zahl der Tore ist von eins auf zwei gestiegen."
+    ]
+  },
+  {
+    "code": "NMG.8.3.b",
+    "klasse": 4,
+    "titel": "Der Platz nach dem Umbau",
+    "ziel": "Du erklärst, wie Menschen einen Ort für eine bestimmte Tätigkeit verändern.",
+    "vorwissen": "Du kannst vorher und nachher vergleichen.",
+    "wissen": "Eine Umgestaltung verändert das Aussehen oder die Nutzung eines Ortes. Aus einem Parkplatz kann zum Beispiel ein Garten werden.",
+    "impuls": "Ein Quartier wünscht sich Platz für Gemüse. Wie könnten die Leute einen ungenutzten Hof dafür verändern?",
+    "befund": "Im alten Plan ist der Hof ganz gepflastert. Im neuen stehen dort sechs Kisten mit Erde. Zwischen den Kisten bleiben schmale Wege frei.",
+    "auftrag": "Zeige in zwei Skizzen, was sich für den Anbau verändert hat. Welche deiner Ideen taucht auf?",
+    "tipp": "Achte auch auf das, was bleibt.",
+    "schritt": "Zeichne das Pflaster und setze Kisten darauf.",
+    "beispiel": "Die Leute schaffen mit Erde in Kisten Platz für Gemüse. Auf dem übrigen Pflaster können sie zwischen den Kisten gehen.",
+    "frage": "Eine Gemeinde baut eine Tribüne, damit Gäste beim Spiel sitzen können. Welche Änderung dient diesem Wunsch?",
+    "antworten": [
+      "Die Spielfeldlinien werden erneuert.",
+      "Neue Sitzreihen entstehen."
+    ],
+    "richtig": 1,
+    "warum": "Die Reihen bieten Gästen Sitzplätze. Linien markieren das Spielfeld.",
+    "wechsel": "Am leeren Ufer entsteht eine Schiffstation mit Steg und Wartehäuschen. Erkläre, wie Reisen den Ort verändert.",
+    "pruefen": "Zum Einsteigen entsteht ein Steg. Das Häuschen gibt Wartenden einen geschützten Platz am Ufer.",
+    "grenze": "Wie sich ein realer Umbau langfristig auswirkt, bleibt offen.",
+    "begriff": "Umgestaltung",
+    "varianten": [
+      "Die Gemeinde schafft Sitzplätze auf der Tribüne.",
+      "Die Gäste bekommen Sitzplätze auf der Tribüne."
+    ]
+  },
+  {
+    "code": "NMG.8.3.e",
+    "klasse": 6,
+    "titel": "Mehr Weg, weniger Wiese",
+    "ziel": "Du untersuchst Folgen einer Veränderung für Menschen und Natur und entwickelst einen Vorschlag.",
+    "vorwissen": "Du kannst einen Vorteil und einen Nachteil benennen.",
+    "wissen": "Eine Auswirkung ist eine Folge einer Veränderung. Durch einen neuen Durchgang können Wege kürzer werden.",
+    "impuls": "Der Park plant einen breiteren Weg durch eine Blumenwiese. Welche Folgen erwartest du für Besuchende und Pflanzen?",
+    "befund": "Im Modell können nun zwei Kinderwagen nebeneinander fahren. Auf zwölf Quadratmetern mit Blumen liegt neu Kies. Am Rand gibt es schon einen breiten Kiesplatz.",
+    "auftrag": "Vergleiche deine Erwartungen mit beiden Folgen. Entwirf eine Variante, die Begegnungen erleichtert und Blumenfläche erhält.",
+    "tipp": "Muss der Weg überall gleich breit sein?",
+    "schritt": "Markiere den vorhandenen Platz als mögliche Ausweichstelle.",
+    "beispiel": "Der breite Weg erleichtert das Kreuzen, kostet aber Blumenfläche. Ein Anschluss an den Kiesplatz als Ausweichstelle könnte einen Teil der Wiese erhalten.",
+    "frage": "Für eine Spielwiese werden drei Bäume entfernt. Was folgt direkt aus dem Plan?",
+    "antworten": [
+      "Es werden drei weitere Bäume gepflanzt.",
+      "Am Ort stehen drei Bäume weniger."
+    ],
+    "richtig": 1,
+    "warum": "Entfernen vermindert den Bestand. Ersatzpflanzungen sind im Plan nicht erwähnt.",
+    "wechsel": "Ein neues Lesedeck würde Schilf verdrängen. Nebenan steht eine leere Terrasse. Schlage eine Lösung für Leseplätze und Schilf vor.",
+    "pruefen": "Mit Sitzplätzen auf der Terrasse könnten Menschen lesen. Das Schilf müsste für diese Lösung nicht weichen.",
+    "grenze": "Die tatsächlichen ökologischen Folgen eines Bauprojekts bleiben ungemessen.",
+    "begriff": "Auswirkung",
+    "varianten": [
+      "Auf der Fläche fehlen danach drei Bäume.",
+      "Dort wachsen nachher drei Bäume weniger."
+    ]
+  },
+  {
+    "code": "NMG.8.4.b",
+    "klasse": 2,
+    "titel": "Ein Stern im Parkplan",
+    "ziel": "Du zeigst auf einem einfachen Plan einen schon bekannten Ort und beschreibst ihn.",
+    "vorwissen": "Du kannst oben und unten zeigen.",
+    "wissen": "Ein Plan zeigt Orte verkleinert von oben. Ein Zeichen kann darin für einen ganzen Platz stehen.",
+    "impuls": "Im Spiel kennst du schon den Brunnen mit dem Stern. Wo könnte sein Zeichen im Parkplan liegen?",
+    "befund": "In der oberen Reihe liegen links ein Stern und rechts ein Baum. In der unteren Reihe liegen zwei Bänke. Der Stern meint den Brunnen.",
+    "auftrag": "Zeichne die zwei Reihen. Zeige den Brunnen und vergleiche seine Lage mit deiner Idee.",
+    "tipp": "Suche nach der bekannten Form.",
+    "schritt": "Male oben links den Stern.",
+    "beispiel": "Ich zeige auf den Stern oben links. Rechts vom Brunnen steht der Baum. Darunter liegen die Bänke.",
+    "frage": "Auf dem Plan steht ein Herz für den Garten. Links ist ein Herz, rechts ein Kreis. Wo ist der Garten?",
+    "antworten": [
+      "Er ist links.",
+      "Er ist rechts."
+    ],
+    "richtig": 0,
+    "warum": "Das Herz ist links auf dem Plan. Dort findest du den Garten.",
+    "wechsel": "Du kennst die Insel mit dem Turm. Im Seeplan ist oben eine Insel mit Turm, unten eine mit Haus. Zeige und beschreibe deine Insel.",
+    "pruefen": "Ich zeige nach oben. Dort liegt die Insel mit dem bekannten Turm.",
+    "grenze": "Die Orientierung mit einem echten Globus bleibt ungeprüft.",
+    "begriff": "Plan",
+    "varianten": [
+      "Der Garten ist links.",
+      "Links beim Herz ist der Garten."
+    ]
+  },
+  {
+    "code": "NMG.8.4.d",
+    "klasse": 3,
+    "titel": "Die Stadt zwischen den Seen",
+    "ziel": "Du findest eine Stadt und Gewässer mithilfe eines Kartenrasters.",
+    "vorwissen": "Du kannst Reihen und Spalten unterscheiden.",
+    "wissen": "Ein Kartenraster teilt eine Karte in Felder. Bei A2 suchst du die Spalte A und darin die Reihe 2.",
+    "impuls": "Die Stadt Au liegt auf der Inselkarte zwischen zwei Seen. Wo könnten sie im Raster liegen?",
+    "befund": "Die Spalten A, B und C laufen von links nach rechts. Reihe 1 ist oben, Reihe 2 unten. Au liegt in B2, die Seen liegen in A2 und C2. In B1 steht ein Turm.",
+    "auftrag": "Zeichne die sechs Felder und trage alle Orte ein. Vergleiche die Lage mit deiner ersten Idee.",
+    "tipp": "Beide Seen haben dieselbe Zahl wie Au.",
+    "schritt": "Schreibe A, B und C über drei Spalten.",
+    "beispiel": "Ich zeichne unten von links nach rechts See, Au und See. Der Turm liegt direkt über Au.",
+    "frage": "Eine Karte hat links Spalte A und rechts B. Reihe 1 ist oben. In welchem Feld liegt der Hafen oben rechts?",
+    "antworten": [
+      "Er liegt in B1.",
+      "Er liegt in A1."
+    ],
+    "richtig": 0,
+    "warum": "B bezeichnet die rechte Spalte. Die 1 steht bei beiden Feldern für oben.",
+    "wechsel": "Links liegt Spalte N, rechts M. Oben ist Reihe 1, unten 2. Finde den Wald in N2 und den Berg in M1.",
+    "pruefen": "Der Wald liegt links unten und der Berg rechts oben. Ich folge jeweils zuerst dem Buchstaben.",
+    "grenze": "Das Auffinden von Orten auf Luftbildern bleibt ungeprüft.",
+    "begriff": "Kartenraster",
+    "varianten": [
+      "Der Hafen liegt im Feld B1.",
+      "Das Hafenfeld heisst B1."
+    ]
+  },
+  {
+    "code": "NMG.8.4.e",
+    "klasse": 5,
+    "titel": "Drei Streifen durchs Land",
+    "ziel": "Du erklärst, wie sich die Schweiz nach Landschaften gliedern lässt.",
+    "vorwissen": "Du kannst eine Reihenfolge auf einer Karte beschreiben.",
+    "wissen": "Ein Ordnungsraster teilt ein Gebiet nach gewählten Merkmalen ein. Bei Landschaften helfen Geländeformen wie Ebenen und Gebirge.",
+    "impuls": "Eine Modellkarte zeigt drei breite Streifen quer durch die Schweiz. Was könnten die Grenzen zwischen ihnen bedeuten?",
+    "befund": "Vom Nordwesten Richtung Südosten zeigt das Modell zuerst die langen Rücken des Juras, dann das Mittelland mit Städten und Hügeln, zuletzt die hohen Alpen. Kantonsgrenzen fehlen.",
+    "auftrag": "Beschrifte die drei Streifen und erkläre, welche Ordnung du nun erkennst. Vergleiche mit deiner Vermutung.",
+    "tipp": "Suche den Streifen zwischen den Gebirgen.",
+    "schritt": "Trage das Mittelland in der Mitte ein.",
+    "beispiel": "Ich ordne Jura, Mittelland und Alpen nach ihrer Lage und ihren Geländeformen. Die Streifen vereinfachen die wirklichen Umrisse.",
+    "frage": "Eine Karte unterscheidet dicht und dünn besiedelte Gebiete der Schweiz. Wonach ordnet sie die Gebiete?",
+    "antworten": [
+      "Sie ordnet nach Bevölkerungsdichte.",
+      "Sie ordnet nach Gipfelhöhe."
+    ],
+    "richtig": 0,
+    "warum": "Die Bevölkerungsdichte zeigt, wie viele Menschen auf einer bestimmten Fläche leben.",
+    "wechsel": "Ein Inselplan färbt Wald grün, Wiesen gelb und Seen blau. Erkläre seine Einteilung und nenne eine fehlende Angabe.",
+    "pruefen": "Die Farben zeigen, was die Flächen bedeckt. Wie viele Menschen dort wohnen, lässt sich daraus nicht ablesen.",
+    "grenze": "Die tatsächlichen Grenzverläufe der Grosslandschaften werden nicht erfasst.",
+    "begriff": "Ordnungsraster",
+    "varianten": [
+      "Die Karte zeigt die Bevölkerungsdichte.",
+      "Sie ordnet die Gebiete danach, wie dicht sie besiedelt sind."
+    ]
+  },
+  {
+    "code": "NMG.8.4.f",
+    "klasse": 6,
+    "titel": "Wie weit ist weit?",
+    "ziel": "Du setzt Entfernungen in der Region zu grösseren Strecken ins Verhältnis.",
+    "vorwissen": "Du kannst eine Strecke mehrfach aneinanderlegen.",
+    "wissen": "Ein Grössenverhältnis zeigt, wie gross etwas im Vergleich zu etwas anderem ist. Zehn Kilometer sind fünfmal so lang wie zwei Kilometer.",
+    "impuls": "Auf zwei gleich breiten Karten wirkt der Dorfweg so lang wie eine Reise durchs Land. Wie könnte das sein?",
+    "befund": "Der Dorfweg misst 4 Kilometer, die Strecke durchs Land 240 Kilometer. Beide Linien sind im jeweiligen Plan acht Kästchen lang.",
+    "auftrag": "Vergleiche die wirklichen Strecken und die Kästchen mit deiner Erklärung. Beschreibe, wie oft der Dorfweg in die Reise passt.",
+    "tipp": "Teile beide Kilometerzahlen durch acht.",
+    "schritt": "Beim Dorfweg steht ein Kästchen für einen halben Kilometer.",
+    "beispiel": "Auf der Landeskarte bedeutet ein Kästchen 30 Kilometer. Die Reise ist 60-mal so lang wie der Dorfweg. Die Karten verkleinern verschieden stark.",
+    "frage": "Ein Ortsweg misst 3 Kilometer, eine Zugstrecke 30 Kilometer. Welches Verhältnis stimmt?",
+    "antworten": [
+      "Die Zugstrecke ist zehnmal so lang.",
+      "Die Zugstrecke ist dreimal so lang."
+    ],
+    "richtig": 0,
+    "warum": "Zehn Strecken zu je drei Kilometern ergeben dreissig. Drei ergäben neun.",
+    "wechsel": "Ein Rundgang misst 5 Kilometer, ein Fernweg 100 Kilometer. Stelle das Verhältnis mit gedachten Streifen dar.",
+    "pruefen": "Zwanzig Streifen zu je fünf Kilometern ergeben zusammen den Fernweg von hundert Kilometern.",
+    "grenze": "Das Schätzen unbekannter Entfernungen ohne Zahlenangaben bleibt offen.",
+    "begriff": "Grössenverhältnis",
+    "varianten": [
+      "Die Zugstrecke ist zehnmal so lang wie der Ortsweg.",
+      "Der Ortsweg ist ein Zehntel so lang wie die Zugstrecke."
+    ]
+  },
+  {
+    "code": "NMG.8.4.g",
+    "klasse": 6,
+    "titel": "Eine Nachricht vom See",
+    "ziel": "Du verknüpfst eine aktuelle Meldung im Planspiel mit Ortsangaben auf einer Karte.",
+    "vorwissen": "Du kennst die vier Himmelsrichtungen.",
+    "wissen": "Ein Lagebezug beschreibt, wo etwas im Verhältnis zu einem anderen Ort liegt. Ein Dorf kann zum Beispiel südlich eines Sees liegen.",
+    "impuls": "Die heutige Spielzeitung meldet eine neue Ausstellung am Westufer des Sees. Welcher Ort könnte gemeint sein?",
+    "befund": "Auf dem Plan ist Norden oben. Links am See liegt Bucht, rechts Uferau. Die Bahn hält nur in Uferau. Ein Schiff verbindet die beiden Orte.",
+    "auftrag": "Ordne die Nachricht dem Plan zu. Prüfe deine Idee und erläutere den Bezug zum Bahnhof.",
+    "tipp": "Westen liegt hier links.",
+    "schritt": "Setze ein Ausstellungszeichen an das linke Ufer.",
+    "beispiel": "Die Ausstellung liegt in Bucht. Der Bahnhof befindet sich gegenüber in Uferau. Das Schiff verbindet die Ufer.",
+    "frage": "Das Fest ist nördlich des Flusses. Auf der Karte ist Norden oben. Au liegt über dem Fluss, Moos darunter. Welcher Ort passt zur Meldung?",
+    "antworten": [
+      "Moos passt zur Meldung.",
+      "Au passt zur Meldung."
+    ],
+    "richtig": 1,
+    "warum": "Oben auf der Karte ist Norden. Au liegt nördlich des Flusses, Moos südlich davon.",
+    "wechsel": "Der Spielbericht nennt einen Markt östlich des Turms. Norden ist oben. Links liegt der Park, rechts die Halle. Verorte den Markt und beschreibe die Lage zum Park.",
+    "pruefen": "Er liegt auf der Hallenseite rechts vom Turm und damit auch östlich des Parks.",
+    "grenze": "Die Recherche und Verortung echter Tagesnachrichten wird nicht geprüft.",
+    "begriff": "Lagebezug",
+    "varianten": [
+      "Au kommt als Festort infrage.",
+      "Au liegt nördlich des Flusses und passt deshalb.",
+      "Au"
+    ]
+  },
+  {
+    "code": "NMG.8.5.a",
+    "klasse": 1,
+    "titel": "Mit dem Finger zur Halle",
+    "ziel": "Du folgst einem Weg im Schulspiel und erzählst ihn nach.",
+    "vorwissen": "Du kannst den Finger nach oben und zur Seite bewegen.",
+    "wissen": "Ein Wegpunkt ist eine Stelle auf deinem Weg. Ein Tor kann dir zeigen, wo du abbiegen sollst.",
+    "impuls": "Die Spielfigur startet unten links beim Schulhaus. Wie könnte ihr Weg zur Halle gehen?",
+    "befund": "Gehe mit dem Finger erst nach oben zum Baum. Gehe dann nach rechts zur Halle.",
+    "auftrag": "Fahre den Weg nach. Erzähle ihn von Anfang an. Was war bei deiner Idee gleich oder anders?",
+    "tipp": "Der Baum kommt vor der Halle.",
+    "schritt": "Setze den Finger unten links auf.",
+    "beispiel": "Vom Schulhaus gehe ich nach oben. Beim Baum biege ich nach rechts zur Halle ab.",
+    "frage": "Ein Spielweg führt vom Haus zur Bank und dann zum Tor. Was kommt direkt nach dem Haus?",
+    "antworten": [
+      "Die Bank kommt direkt danach.",
+      "Das Tor kommt direkt danach."
+    ],
+    "richtig": 0,
+    "warum": "Die Bank ist der nächste Punkt. Das Tor kommt am Schluss.",
+    "wechsel": "Im Spiel geht es vom Stern nach rechts zum Ball und dann nach unten zur Matte. Zeige und erzähle den Weg.",
+    "pruefen": "Ich starte beim Stern. Ich gehe nach rechts zum Ball und von dort nach unten zur Matte.",
+    "grenze": "Die Orientierung auf einem echten Schulweg bleibt ungeprüft.",
+    "begriff": "Wegpunkt",
+    "varianten": [
+      "Nach dem Haus kommt die Bank.",
+      "Die nächste Station ist die Bank."
+    ]
+  },
+  {
+    "code": "NMG.8.5.b",
+    "klasse": 2,
+    "titel": "Die freie Spielspur",
+    "ziel": "Du erkennst im Schulwegspiel eine gesperrte Stelle und wählst einen erlaubten Weg.",
+    "vorwissen": "Du kannst zwei Wege unterscheiden.",
+    "wissen": "Eine Sperre zeigt im Spiel, dass ein Weg geschlossen ist. Vor einer Sperre endet der Zug der Figur.",
+    "impuls": "Zwei Spielwege führen zur Schule. Ein kurzer geht am Turm vorbei, ein langer am Garten. Welchen würdest du wählen?",
+    "befund": "Am Turm liegt eine rote Sperrkarte. Am Garten liegt eine grüne Karte für einen freien Weg. Die Spielregel erlaubt nur grüne Wege.",
+    "auftrag": "Zeige, wo die Figur nicht weiterdarf. Prüfe deine Wahl und erzähle den erlaubten Weg.",
+    "tipp": "Die Farbe entscheidet.",
+    "schritt": "Suche die rote Karte.",
+    "beispiel": "Der kurze Weg am Turm ist gesperrt. Ich ziehe die Figur am Garten entlang zur Schule.",
+    "frage": "Wege mit Stern sind frei. Alle anderen Wege sind gesperrt. Der Weg am Teich hat einen Stern, der Weg am Haus einen Punkt. Welchen Weg darf die Figur nehmen?",
+    "antworten": [
+      "Sie darf den Weg am Haus nehmen.",
+      "Sie darf den Weg am Teich nehmen."
+    ],
+    "richtig": 1,
+    "warum": "Der Weg am Teich ist mit einem Stern markiert. Der Punkt am Haus gibt den Weg nicht frei.",
+    "wechsel": "Im Modell sind Wege mit Zaun gesperrt. Der Weg zur Bibliothek hat links einen Zaun, rechts ist er frei. Begründe deine Wahl.",
+    "pruefen": "Ich nehme rechts den freien Weg. Links hält der Zaun die Figur auf.",
+    "grenze": "Verkehrsregeln und selbstständiges Verhalten im Strassenverkehr werden nicht geprüft.",
+    "begriff": "Sperre",
+    "varianten": [
+      "Den Weg am Teich",
+      "Der Weg beim Teich ist frei."
+    ]
+  },
+  {
+    "code": "NMG.8.5.c",
+    "klasse": 2,
+    "titel": "Schatz unter dem Blatt",
+    "ziel": "Du findest mithilfe eines Bildzeichens ein Ziel und beschreibst seine Lage.",
+    "vorwissen": "Du erkennst einfache Formen.",
+    "wissen": "Ein Bildzeichen ist ein kleines Bild mit einer Bedeutung. Eine Tasse kann auf einem Plan ein Café zeigen.",
+    "impuls": "Im Spielpark liegt ein Schatz bei der Laube. Welches Zeichen könnte dich hinführen?",
+    "befund": "Das Blatt steht für die Laube. Links vom Brunnen ist ein Ball, rechts davon das Blatt. Unter dem Blatt ist eine Bank.",
+    "auftrag": "Zeige die Schatzstelle mit dem Finger und beschreibe die Lage zu Brunnen und Bank. Passte deine Zeichenidee?",
+    "tipp": "Suche das Blatt.",
+    "schritt": "Zeige zuerst auf die Mitte für den Brunnen.",
+    "beispiel": "Ich zeige nach rechts zur Laube. Der Schatz liegt rechts vom Brunnen und oberhalb der Bank im Plan.",
+    "frage": "Im Plan steht ein Apfel für den Garten. Der Apfel ist über dem Haus. Wo ist der Garten?",
+    "antworten": [
+      "Er ist oberhalb des Hauses.",
+      "Er ist unterhalb des Hauses."
+    ],
+    "richtig": 0,
+    "warum": "Der Apfel zeigt den Garten an. Er liegt im Plan oben.",
+    "wechsel": "Auf der Spielkarte zeigt ein Rad die Mühle. Das Rad liegt links vom Teich und unter der Brücke. Beschreibe die Lage der Mühle.",
+    "pruefen": "Ich finde die Mühle links vom Teich. Die Brücke liegt auf der Karte über ihr.",
+    "grenze": "Die Übertragung vom Zeichen auf einen realen Ort bleibt offen.",
+    "begriff": "Bildzeichen",
+    "varianten": [
+      "Der Garten liegt auf dem Plan über dem Haus.",
+      "Im Plan ist der Garten oberhalb des Hauses."
+    ]
+  },
+  {
+    "code": "NMG.8.5.d",
+    "klasse": 3,
+    "titel": "Der Raum von oben",
+    "ziel": "Du zeichnest einen Raum als Plan und erklärst deine Zeichen.",
+    "vorwissen": "Du kannst vorne und hinten unterscheiden.",
+    "wissen": "Die Draufsicht zeigt etwas genau von oben. So wird eine Tischplatte im Plan zu einem Rechteck.",
+    "impuls": "Ein Puppenzimmer bekommt einen Plan. Wie könntest du Bett, Tisch und Tür darin zeigen?",
+    "befund": "Die Tür ist unten in der Mitte. Das Bett steht links an der Wand. Der runde Tisch steht oben rechts. Die Zimmermitte ist frei.",
+    "auftrag": "Zeichne den Plan nach den Angaben. Erkläre deine erste Zeichenidee und wo der freie Platz bleibt.",
+    "tipp": "Verwende wenige Formen.",
+    "schritt": "Zeichne die Wände mit einer Lücke für die Tür.",
+    "beispiel": "Ich lasse unten eine Lücke. Links liegt ein langes Rechteck für das Bett, rechts oben ein Kreis für den Tisch. Die Mitte bleibt leer.",
+    "frage": "Ein Plan zeigt links einen Kreis für den Teppich. Wo liegt der Teppich im Modell bei gleicher Blickrichtung?",
+    "antworten": [
+      "Er liegt rechts.",
+      "Er liegt links."
+    ],
+    "richtig": 1,
+    "warum": "Der Kreis ersetzt den Teppich. Bei gleicher Richtung bleibt seine Seite gleich.",
+    "wechsel": "Ein Spielzimmer hat oben zwei Regale, unten rechts eine Kiste. Entwirf einen Plan und erkläre deine Formen.",
+    "pruefen": "Oben zeichne ich zwei schmale Balken für die Regale. Unten rechts steht ein Quadrat für die Kiste.",
+    "grenze": "Das massgenaue Aufnehmen eines bestehenden Zimmers bleibt ungeprüft.",
+    "begriff": "Draufsicht",
+    "varianten": [
+      "Der Teppich liegt links.",
+      "Im Modell ist der Teppich auf der linken Seite."
+    ]
+  },
+  {
+    "code": "NMG.8.5.e",
+    "klasse": 4,
+    "titel": "Der Turm auf dem Papier",
+    "ziel": "Du findest ein Bauwerk auf einer Karte anhand von Zeichen, Richtung und Entfernung.",
+    "vorwissen": "Du kannst gleiche Längen addieren.",
+    "wissen": "Der Massstab zeigt, wie stark eine Karte die Wirklichkeit verkleinert. Wenn ein Kästchen für zehn Meter steht, bedeuten zwei Kästchen zwanzig Meter.",
+    "impuls": "Im Modell steht ein Turm 60 Meter nördlich der Schule. Wo vermutest du sein Zeichen auf der Karte?",
+    "befund": "Norden ist oben. Ein Kästchen bedeutet 20 Meter. Dreiecke stehen für Türme. Von der Schule aus liegt ein Dreieck drei Kästchen oben und eines drei Kästchen rechts.",
+    "auftrag": "Zeichne die Karte und markiere den passenden Turm. Was stimmt mit deiner Vermutung überein?",
+    "tipp": "Prüfe die Richtung und die Länge getrennt.",
+    "schritt": "Zähle von der Schule in Zwanzigerschritten.",
+    "beispiel": "Drei Kästchen ergeben 60 Meter. Das obere Dreieck passt, weil es nördlich liegt.",
+    "frage": "Eine Kästchenbreite entspricht 50 Metern. Ein See liegt zwei Kästchen östlich des Hofs. Wie weit ist es vom Hof zum See?",
+    "antworten": [
+      "Der See liegt 100 Meter entfernt.",
+      "Der See liegt 25 Meter entfernt."
+    ],
+    "richtig": 0,
+    "warum": "Jedes Kästchen steht für 50 Meter. Zwei Kästchen ergeben zusammen 100 Meter.",
+    "wechsel": "Ein Kreis zeigt eine Bank vier Kästchen unter dem Tor. Oben ist Norden. Ein Kästchen bedeutet fünf Meter. Beschreibe die Lage.",
+    "pruefen": "Die Bank liegt 20 Meter südlich des Tors. Vier Schritte zu fünf Metern führen nach unten.",
+    "grenze": "Das Wiederfinden des Bauwerks im Gelände wird nicht geprüft.",
+    "begriff": "Massstab",
+    "varianten": [
+      "Es sind 100 Meter.",
+      "Vom Hof zum See sind es hundert Meter."
+    ]
+  },
+  {
+    "code": "NMG.8.5.f",
+    "klasse": 4,
+    "titel": "Der kleine Modellpark",
+    "ziel": "Du verkleinerst natürliche und gebaute Teile eines Parks im gleichen Verhältnis.",
+    "vorwissen": "Du kannst Längen in gleiche Abschnitte teilen.",
+    "wissen": "Eine Zeichnung ist proportional, wenn alle Längen im gleichen Verhältnis verkleinert werden. Ein doppelt so langer Steg bleibt dann auch im Modell doppelt so lang.",
+    "impuls": "Ein Park mit Teich und Steg soll auf ein Blatt passen. Wie könnte man die beiden Längen passend verkleinern?",
+    "befund": "Der Teich ist zwölf Meter lang, der Steg sechs Meter. Zwei Meter werden im Modell zu einem Kästchen. Der Steg verläuft neben dem Teich.",
+    "auftrag": "Zeichne beide Längen nebeneinander. Prüfe an der Zeichnung, wie gut deine Idee passt.",
+    "tipp": "Benutze für beide dieselbe Regel.",
+    "schritt": "Teile die zwölf Meter in Zweiergruppen.",
+    "beispiel": "Ich male sechs Kästchen für den Teich und drei für den Steg. Der Steg bleibt halb so lang wie der Teich.",
+    "frage": "Eine Mauer ist dreimal so lang wie eine Bank. Im Modell ist die Bank zwei Kästchen lang. Wie lang ist die Mauer im selben Modell?",
+    "antworten": [
+      "Sie misst sechs Kästchen.",
+      "Sie misst fünf Kästchen."
+    ],
+    "richtig": 0,
+    "warum": "Die Mauer ist so lang wie drei Bänke. Zwei plus zwei plus zwei ergibt sechs Kästchen.",
+    "wechsel": "Eine Wiese ist 20 Meter breit, ein Haus zehn. Fünf Meter werden ein Kästchen. Zeichne beide Breiten.",
+    "pruefen": "Die Wiese erhält vier Kästchen, das Haus zwei. Beide Breiten habe ich durch fünf geteilt.",
+    "grenze": "Ein räumliches Modell mit korrekten Höhen bleibt ungeprüft.",
+    "begriff": "proportional",
+    "varianten": [
+      "Die Mauer ist sechs Kästchen lang.",
+      "Im Modell misst die Mauer 6 Kästchen."
+    ]
+  },
+  {
+    "code": "NMG.8.5.g",
+    "klasse": 5,
+    "titel": "Velopunkt am Spielbahnhof",
+    "ziel": "Du planst im Modell eine Fahrt mit Velo und Zug unter Beachtung von Spielregeln.",
+    "vorwissen": "Du kannst Zeiten auf einem Fahrplan lesen.",
+    "wissen": "Ein Umstieg ist der Wechsel zu einem anderen Verkehrsmittel oder einer anderen Linie. Dafür braucht eine Spielfigur Zeit.",
+    "impuls": "Die Figur startet um 8 Uhr mit dem Velo zum Bahnhof. Wie viel Zeit könnte sie bis zum Einsteigen brauchen?",
+    "befund": "Die grüne Velospur zum Bahnhof dauert zehn Minuten. Der rote Weg ist gesperrt. Für Veloparkplatz und Umstieg verlangt das Spiel fünf Minuten. Züge fahren um 8 Uhr 12 und 8 Uhr 20.",
+    "auftrag": "Plane den erlaubten Weg und prüfe deinen Tipp. Nenne auch den frühesten Zeitpunkt am Zug.",
+    "tipp": "Rechne den Parkplatz mit ein.",
+    "schritt": "Markiere die Ankunft am Bahnhof um 8 Uhr 10.",
+    "beispiel": "Die Figur nimmt die freie Spur und ist um 8 Uhr 15 bereit. Der Zug um 8 Uhr 20 passt.",
+    "frage": "Eine Figur kommt um 9.10 Uhr an. Sie braucht vier Minuten zum Umsteigen. Die Busse fahren um 9.12 und 9.16 Uhr. Welchen Bus erreicht sie?",
+    "antworten": [
+      "Sie erreicht den Bus um 9.12 Uhr.",
+      "Sie erreicht den Bus um 9.16 Uhr."
+    ],
+    "richtig": 1,
+    "warum": "Die Figur ist um 9.14 Uhr bereit. Der erste Bus ist schon weg, der zweite fährt zwei Minuten später.",
+    "wechsel": "Im Spiel dauert die freie Velospur acht Minuten, das Abstellen drei. Start ist um 10 Uhr. Busse fahren um 10 Uhr 10 und 10 Uhr 15. Plane die Fahrt.",
+    "pruefen": "Nach elf Minuten ist die Figur bereit. Der Bus um 10 Uhr 15 passt.",
+    "grenze": "Reales Velofahren und sicheres Verhalten im Verkehr werden nicht überprüft.",
+    "begriff": "Umstieg",
+    "varianten": [
+      "Die Figur schafft den Bus um 9.16 Uhr.",
+      "Sie kann den zweiten Bus um 9.16 Uhr nehmen."
+    ]
+  },
+  {
+    "code": "NMG.8.5.h",
+    "klasse": 5,
+    "titel": "Zwei Pläne für einen Ausflug",
+    "ziel": "Du kombinierst einen Linienplan mit einem Ortsplan und zeichnest eine zurückgelegte Strecke ein.",
+    "vorwissen": "Du kannst Haltestellen in einer Reihe lesen.",
+    "wissen": "Ein Linienplan zeigt die Reihenfolge von Haltestellen. Die Abstände auf dem Blatt können von den echten Entfernungen abweichen.",
+    "impuls": "Eine Figur fährt vom Markt mit dem Bus los und geht das letzte Stück zum Museum zu Fuss. Wo müsste die Figur aussteigen?",
+    "befund": "Die Halte heissen der Reihe nach Markt, Post und Bad. Im Ortsplan liegt das Museum direkt über der Post. Im Wegheft steht, dass die Figur an der Post ausstieg und am Brunnen vorbei nach oben ging.",
+    "auftrag": "Zeichne Busfahrt und Fussweg verschieden. Markiere das gesehene Objekt und vergleiche die Haltestelle mit deiner Idee.",
+    "tipp": "Nutze die Post als gemeinsamen Punkt.",
+    "schritt": "Schreibe die drei Halte nebeneinander.",
+    "beispiel": "Ich zeichne die Buslinie vom Markt bis zur Post. Von dort führt meine Punktlinie am Brunnen vorbei nach oben zum Museum.",
+    "frage": "Ein Zug hält in A, B und C. Vom Bahnhof B führt ein Weg zum Zoo. Wo muss die Figur aussteigen, um diesen Weg zu nehmen?",
+    "antworten": [
+      "Sie steigt in B aus.",
+      "Sie steigt in C aus."
+    ],
+    "richtig": 0,
+    "warum": "Der Weg zum Zoo beginnt am Bahnhof B. Wer bis C fährt, ist schon einen Halt zu weit gefahren.",
+    "wechsel": "Ein Tram fährt vom Tor zur Halle. Laut Ortsplan führt der Weg von der Halle rechts zur Mühle. Auf halber Strecke liegt ein Beet. Skizziere die Reise.",
+    "pruefen": "Ich verbinde Tor und Halle. Rechts davon zeichne ich die Mühle und zwischen Halle und Mühle das Beet.",
+    "grenze": "Die Orientierung mit zwei Plänen während eines wirklichen Ausflugs bleibt offen.",
+    "begriff": "Linienplan",
+    "varianten": [
+      "Sie muss am Bahnhof B aussteigen.",
+      "Die Figur verlässt den Zug in B."
+    ]
+  },
+  {
+    "code": "NMG.8.5.i",
+    "klasse": 6,
+    "titel": "Kompass am Aussichtspunkt",
+    "ziel": "Du verbindest Kompassangaben und Kartenzeichen zu einer Ortsbeschreibung.",
+    "vorwissen": "Du kennst Norden und Osten auf einer ausgerichteten Karte.",
+    "wissen": "Eine Legende erklärt Zeichen einer Karte. Ein kleines Quadrat kann dort zum Beispiel für eine Hütte stehen.",
+    "impuls": "Im Modell blickt eine Figur vom Aussichtspunkt nach Osten. Was könnte vor ihr und was links von ihr liegen?",
+    "befund": "Der Kompass zeigt Norden zum oberen Kartenrand. Oberhalb des Punkts liegt ein Dreieck, rechts eine Wellenlinie. Laut Legende zeigt ein Dreieck einen Gipfel und die Linie einen Bach.",
+    "auftrag": "Drehe gedanklich deine Blickrichtung nach Osten. Beschreibe die Aussicht und vergleiche sie mit deiner ersten Vorstellung.",
+    "tipp": "Die linke Hand weist beim Blick nach Osten nach Norden.",
+    "schritt": "Setze die Figur in die Mitte und richte ihre Nase nach rechts.",
+    "beispiel": "Vor der Figur liegt im Osten der Bach. Links von ihr liegt im Norden der Gipfel.",
+    "frage": "Auf der Karte ist Norden oben. Ein Stern genau links von deinem Standort steht für einen Turm. In welcher Richtung liegt der Turm?",
+    "antworten": [
+      "Er liegt im Osten.",
+      "Er liegt im Westen."
+    ],
+    "richtig": 1,
+    "warum": "Wenn Norden oben ist, liegt Westen links. Der Stern zeigt dir dort den Turm.",
+    "wechsel": "Eine Figur schaut nach Süden. Norden liegt oben. Rechts auf der Karte ist ein Kreis für einen See, unten ein Kreuz für eine Kapelle. Beschreibe den Blick.",
+    "pruefen": "Geradeaus im Süden liegt die Kapelle. Der See liegt im Osten und damit links von der Figur.",
+    "grenze": "Die Bedienung eines echten Kompasses im Gelände bleibt ungeprüft.",
+    "begriff": "Legende",
+    "varianten": [
+      "Der Turm liegt westlich von mir.",
+      "Vom Standort aus geht es nach Westen zum Turm."
+    ]
+  }
+]

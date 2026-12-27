@@ -1,0 +1,792 @@
+[
+  {
+    "code": "NMG.6.1.a",
+    "klasse": 1,
+    "titel": "Die Schürze voller Mehl",
+    "ziel": "Du beschreibst einen Arbeitsort, die Arbeit dort und passende Dinge dazu.",
+    "vorwissen": "Du kennst Brot und Teig.",
+    "wissen": "Ein Arbeitsgerät hilft bei einer Aufgabe. Ein Besen hilft beim Fegen.",
+    "impuls": "In der Spielstadt öffnet eine Backstube. Was könnte man dort bei der Arbeit sehen?",
+    "befund": "Die Bäckerin trägt eine Schürze. Auf der Waage wiegt sie Mehl ab. Aus dem Teig formt sie Brötchen.",
+    "auftrag": "Welche Dinge hattest du erwartet? Spiele eine Bewegung vor und nenne Ort, Kleidung und Gerät.",
+    "tipp": "Was trägt die Person, was benutzt sie?",
+    "schritt": "Binde dir im Spiel eine Schürze um.",
+    "beispiel": "Ich spiele die Bäckerin in der Backstube. Ich trage eine Schürze und wiege Mehl auf der Waage ab.",
+    "frage": "Ein Gärtner trägt Stiefel und füllt eine Kanne mit Wasser. Welches Gefäss benutzt er zum Giessen der Pflanzen?",
+    "antworten": [
+      "Er giesst mit den Stiefeln.",
+      "Er giesst mit der Kanne."
+    ],
+    "richtig": 1,
+    "warum": "Die Kanne verteilt das Wasser. Die Stiefel trägt der Gärtner an den Füssen.",
+    "wechsel": "In der Werkstatt trägt Lia einen Kittel. Mit einem Pinsel malt sie ein Schild. Erzähle von ihrer Arbeit.",
+    "pruefen": "Lia malt in der Werkstatt. Der Kittel ist ihre Kleidung und der Pinsel ihr Gerät für das Schild.",
+    "grenze": "Eine eigene Erkundung eines Arbeitsplatzes fehlt.",
+    "begriff": "Arbeitsgerät",
+    "varianten": [
+      "Die Kanne",
+      "Die Giesskanne",
+      "Giesskanne"
+    ]
+  },
+  {
+    "code": "NMG.6.1.b",
+    "klasse": 2,
+    "titel": "Dreimal den Tisch decken",
+    "ziel": "Du vergleichst Arbeit zu Hause, gegen Lohn und im freiwilligen Einsatz.",
+    "vorwissen": "Du weisst, was Tischdecken bedeutet.",
+    "wissen": "Lohn ist Geld, das jemand für eine vereinbarte Arbeit erhält. Auch ohne Lohn kann eine Aufgabe wichtig sein.",
+    "impuls": "In drei Geschichten deckt jemand den Tisch. Was könnte an dieser Arbeit verschieden sein?",
+    "befund": "Noa hilft daheim beim Essen ohne Bezahlung. Kim arbeitet gegen Lohn im Café. Eli hilft freiwillig und ohne Lohn am Vereinsfest.",
+    "auftrag": "Ordne die drei Namen nach Ort und Bezahlung. Welche Gemeinsamkeit und welche Unterschiede passen zu deiner Idee?",
+    "tipp": "Bei zwei Personen gibt es keinen Lohn.",
+    "schritt": "Beginne mit Kim im Café.",
+    "beispiel": "Alle decken Tische. Kim bekommt Lohn. Noa hilft im Haushalt und Eli freiwillig beim Verein, beide ohne Lohn.",
+    "frage": "Uma bekommt für ihre Arbeit in der Küche Geld. Jan hilft ohne Bezahlung beim Dorffest. Wer erhält hier Lohn?",
+    "antworten": [
+      "Uma erhält Lohn.",
+      "Jan erhält Lohn."
+    ],
+    "richtig": 0,
+    "warum": "Uma wird bezahlt. Jans Hilfe ist wertvoll, auch wenn er dafür kein Geld bekommt.",
+    "wechsel": "Sami pflegt daheim Blumen ohne Lohn. Toni pflegt Blumen gegen Lohn im Park. Vergleiche die Aufgaben.",
+    "pruefen": "Beide kümmern sich um Blumen. Zu Hause ist es hier unbezahlte Hausarbeit, im Park bezahlte Arbeit.",
+    "grenze": "Die Vielfalt unbezahlter Sorgearbeit ist nicht erfasst.",
+    "begriff": "Lohn",
+    "varianten": [
+      "Uma wird für ihre Küchenarbeit bezahlt."
+    ]
+  },
+  {
+    "code": "NMG.6.1.c",
+    "klasse": 3,
+    "titel": "Vier Hände für die Bühne",
+    "ziel": "Du planst die Verteilung von Aufgaben und prüfst das Ergebnis.",
+    "vorwissen": "Du kannst kurze Arbeitszeiten zusammenzählen.",
+    "wissen": "Arbeitsteilung bedeutet, dass mehrere Personen Aufgaben unter sich aufteilen. Manche Arbeiten können gleichzeitig laufen.",
+    "impuls": "Zwei Figuren haben je zehn Minuten für die Bühne. Wie könnten sie ihre Zeit gerecht nutzen?",
+    "befund": "Die Kulisse braucht zehn Minuten, der Spielplan sechs, die Namensschilder vier. Alle Aufgaben sind unabhängig. Im ersten Plan übernimmt Ali Kulisse und Schilder, Bea nur den Spielplan.",
+    "auftrag": "Prüfe deinen Vorschlag und den ersten Plan. Verteile die Arbeit so, dass beide rechtzeitig fertig sind.",
+    "tipp": "Rechne die Zeiten für jede Person einzeln.",
+    "schritt": "Beginne mit der längsten Aufgabe.",
+    "beispiel": "Ali hätte zuerst 14 Minuten Arbeit. Ich gebe Bea die Schilder dazu. Nun braucht Ali zehn Minuten und Bea sechs plus vier. Alles wird fertig.",
+    "frage": "Ali und Bea haben je acht Minuten Zeit. Ali braucht für seine Aufgaben neun Minuten. Bea braucht sieben Minuten für ihre Aufgaben. Was passiert, wenn die Aufgaben so verteilt bleiben?",
+    "antworten": [
+      "Ali hat eine Minute zu wenig Zeit.",
+      "Beide werden rechtzeitig fertig."
+    ],
+    "richtig": 0,
+    "warum": "Ali braucht neun Minuten und hat nur acht. Bea hätte noch eine Minute Zeit und könnte eine kurze Aufgabe von Ali übernehmen.",
+    "wechsel": "Zwei Kinder teilen vier gleich lange Aufgaben am Büchertisch. Jedes Kind kann zwei erledigen. Beschreibe einen fairen Plan und die Kontrolle.",
+    "pruefen": "Ich teile jeder Figur zwei Aufgaben zu. Am Ende prüfe ich, ob alle vier einmal erledigt wurden.",
+    "grenze": "Die Zusammenarbeit in einer echten Gruppe wird nicht beurteilt.",
+    "begriff": "Arbeitsteilung",
+    "varianten": [
+      "Ali braucht eine Minute mehr als vorgesehen."
+    ]
+  },
+  {
+    "code": "NMG.6.1.d",
+    "klasse": 4,
+    "titel": "Wer darf ans Mischpult?",
+    "ziel": "Du vergleichst Arbeitsaufgaben von Frauen und Männern und entwickelst eine gerechtere Verteilung.",
+    "vorwissen": "Du erkennst, wann jemand von einer Wahl ausgeschlossen ist.",
+    "wissen": "Chancengleichheit bedeutet, dass alle eine faire Möglichkeit bekommen, etwa eine neue Aufgabe zu erlernen.",
+    "impuls": "Im Spieltheater wechseln die Teams zwischen Technik und Empfang. Was wäre für die Einteilung wichtig?",
+    "befund": "Zwei Frauen und zwei Männer sind gleich gut eingearbeitet. Bisher dürfen nur die Männer ans Mischpult. Alle vier möchten beide Aufgaben übernehmen.",
+    "auftrag": "Vergleiche deine Idee mit dem bisherigen Plan. Erkläre die Ungleichheit und entwirf zwei gerechte Schichten.",
+    "tipp": "Beachte Können und Wünsche aller vier.",
+    "schritt": "Setze für die erste Schicht je eine Frau und einen Mann an die Technik.",
+    "beispiel": "Alle haben dieselbe Vorbereitung. Der alte Plan schliesst die Frauen aus. Ich lasse zwei gemischte Teams nach einer Schicht die Plätze tauschen.",
+    "frage": "Eine Frau und ein Mann sind gleich gut ausgebildet. Beide möchten ein Team leiten. Welche Regel gibt beiden die Gelegenheit dazu?",
+    "antworten": [
+      "Nur der Mann darf leiten.",
+      "Sie wechseln sich in der Leitung ab."
+    ],
+    "richtig": 1,
+    "warum": "Der Wechsel gibt beiden eine Gelegenheit. Das Geschlecht sagt hier nichts über die Eignung aus.",
+    "wechsel": "Im Modellbetrieb dürfen nur Frauen Kundschaft beraten. Alle sind geschult und interessiert. Schlage eine Änderung vor und begründe sie.",
+    "pruefen": "Ich lasse alle abwechselnd beraten. Damit haben alle dieselbe Möglichkeit, ihre Kenntnisse zu nutzen.",
+    "grenze": "Der Umgang mit tatsächlicher Benachteiligung im Betrieb wird nicht erprobt.",
+    "begriff": "Chancengleichheit",
+    "varianten": [
+      "Die Frau und der Mann leiten das Team abwechselnd."
+    ]
+  },
+  {
+    "code": "NMG.6.1.e",
+    "klasse": 5,
+    "titel": "Zwei Schichten in der Druckerei",
+    "ziel": "Du vergleichst Arbeitszeit und Art der Tätigkeit an zwei Arbeitsplätzen.",
+    "vorwissen": "Du kannst Wochenstunden vergleichen.",
+    "wissen": "Teilzeit bedeutet, dass jemand weniger als die volle Arbeitszeit dieses Betriebs arbeitet. Die Aufgabe allein verrät die Stundenzahl nicht.",
+    "impuls": "Im Druckereispiel planen zwei Personen ihre Woche. Welche Merkmale könnten ihre Arbeitsplätze unterscheiden?",
+    "befund": "Vollzeit umfasst hier 40 Stunden. Lou plant 20 Stunden lang Seiten am Bildschirm. Nino betreut 40 Stunden die Druckmaschinen.",
+    "auftrag": "Erstelle für beide je einen Steckbrief zu Aufgabe, Hilfsmittel und Arbeitszeit. Welche Unterschiede hast du erwartet?",
+    "tipp": "Trenne die Frage nach der Dauer von der nach der Tätigkeit.",
+    "schritt": "Vergleiche Lous Stunden mit 40.",
+    "beispiel": "Lou gestaltet am Bildschirm in Teilzeit. Nino arbeitet an Maschinen in Vollzeit. Beide tragen zum Druckergebnis bei.",
+    "frage": "In einer Firma entspricht eine Vollzeitstelle 36 Stunden pro Woche. Sol arbeitet dort insgesamt 30 Stunden pro Woche am Empfang. Was trifft auf Sol zu?",
+    "antworten": [
+      "Sol arbeitet Vollzeit.",
+      "Sol arbeitet Teilzeit."
+    ],
+    "richtig": 1,
+    "warum": "30 Stunden sind sechs Stunden weniger als die volle Wochenarbeitszeit in dieser Firma. Sol arbeitet deshalb Teilzeit.",
+    "wechsel": "Zwei Personen im Hotel arbeiten je 38 Stunden, hier die volle Woche. Eine plant Zimmerbelegungen, die andere richtet Zimmer her. Vergleiche.",
+    "pruefen": "Beide arbeiten Vollzeit. Die eine Person organisiert, die andere erledigt vor allem praktische Arbeiten in den Zimmern.",
+    "grenze": "Weitere Arbeitszeitmodelle wie Arbeit auf Abruf bleiben offen.",
+    "begriff": "Teilzeit",
+    "varianten": [
+      "Sol hat eine Teilzeitstelle."
+    ]
+  },
+  {
+    "code": "NMG.6.1.f",
+    "klasse": 6,
+    "titel": "Wenn die Werkstatt schliesst",
+    "ziel": "Du unterscheidest einen Grund für Erwerbslosigkeit von möglichen Folgen für einen Haushalt.",
+    "vorwissen": "Du kannst eine Ursache und eine Folge auseinanderhalten.",
+    "wissen": "Erwerbslosigkeit bedeutet hier, dass eine Person keine bezahlte Arbeit hat, eine Stelle sucht und arbeiten könnte.",
+    "impuls": "In einer erfundenen Stadt verliert eine Figur ihre Stelle. Welche Gründe und Folgen wären denkbar?",
+    "befund": "Der Betrieb schliesst wegen fehlender Aufträge. Jules sucht eine neue Stelle und könnte sofort beginnen. Der Familie fehlt nun der bisherige Lohn. Ob sie Pläne ändert, ist offen.",
+    "auftrag": "Vergleiche deine Gedanken mit dem Bericht. Ordne Ursache, feststehende Folge und eine mögliche weitere Folge.",
+    "tipp": "Suche die Wörter, die eine Unsicherheit anzeigen.",
+    "schritt": "Beginne mit den fehlenden Aufträgen.",
+    "beispiel": "Die Schliessung beendet die Stelle. Der bisherige Lohn entfällt. Die Familie könnte einen Ausflug verschieben, muss das aber nicht tun.",
+    "frage": "Iras Abteilung wird aufgelöst. Deshalb sucht Ira eine neue Stelle. Welche Folge hat die Auflösung für Ira?",
+    "antworten": [
+      "Ira beginnt die Stellensuche.",
+      "Iras Stellensuche führt zur Auflösung der Abteilung."
+    ],
+    "richtig": 0,
+    "warum": "Die Abteilung wird aufgelöst. Das ist der Grund für die Stellensuche. Die Suche ist eine Folge davon.",
+    "wechsel": "Eine Bibliothek beendet ein befristetes Projekt. Mel hat danach keine Stelle und sucht eine neue. Nenne Anlass und eine mögliche Änderung im Alltag.",
+    "pruefen": "Mit dem Projekt endet die Arbeit. Mel könnte nun Zeit für Bewerbungen einplanen. Der weitere Verlauf ist unbekannt.",
+    "grenze": "Die Einschätzung realer Erwerbsbiografien ist nicht geprüft.",
+    "begriff": "Erwerbslosigkeit",
+    "varianten": [
+      "Ira sucht wegen der Auflösung eine neue Stelle."
+    ]
+  },
+  {
+    "code": "NMG.6.2.a",
+    "klasse": 1,
+    "titel": "Wer macht die Locken?",
+    "ziel": "Du nennst einen Beruf und erzählst, welche Arbeit du dir dazu vorstellst.",
+    "vorwissen": "Du kennst einen Kamm.",
+    "wissen": "Ein Beruf ist eine Arbeit, für die man bestimmte Dinge lernt. Ein Bäcker lernt zum Beispiel, Brot zu backen.",
+    "impuls": "In der Spielstadt öffnet ein Coiffeursalon. Was könnte dort jemand arbeiten?",
+    "befund": "Eine Coiffeuse kämmt einer Puppe die Haare und formt Locken. Neben ihr liegen Kämme und Bürsten.",
+    "auftrag": "Nenne den Beruf. Spiele eine Bewegung vor und sage, ob du sie dir so vorgestellt hast.",
+    "tipp": "Was geschieht mit den Haaren?",
+    "schritt": "Kämme in der Luft eine lange Strähne.",
+    "beispiel": "Ich spiele eine Coiffeuse. Ich kämme die Haare und drehe eine Locke ein.",
+    "frage": "Ein Florist bindet Blumensträusse. Ein Bäcker backt Brot. Wer bindet hier den Strauss?",
+    "antworten": [
+      "Der Bäcker bindet ihn.",
+      "Der Florist bindet ihn."
+    ],
+    "richtig": 1,
+    "warum": "Der Strauss gehört zur Arbeit mit Blumen. Der Bäcker arbeitet hier am Brot.",
+    "wechsel": "Im Spiel malt eine Malerin eine Wand blau. Beschreibe ihren Beruf mit einer Bewegung und einem Satz.",
+    "pruefen": "Ich streiche mit einer gedachten Rolle auf und ab. Als Malerin gebe ich der Wand eine neue Farbe.",
+    "grenze": "Berufsbilder aus dem persönlichen Umfeld werden nicht erhoben.",
+    "begriff": "Beruf",
+    "varianten": [
+      "Der Florist bindet den Blumenstrauss."
+    ]
+  },
+  {
+    "code": "NMG.6.2.b",
+    "klasse": 2,
+    "titel": "Die vertauschten Berufskarten",
+    "ziel": "Du ordnest Informationen zu zwei Berufen nach Ort, Gerät und Ergebnis.",
+    "vorwissen": "Du kannst zusammengehörende Wörter finden.",
+    "wissen": "Ein Arbeitsergebnis ist das, was durch die Arbeit entsteht. Nach dem Nähen kann das eine fertige Tasche sein.",
+    "impuls": "Im Berufsspiel liegen die Karten von Gärtnerin und Schneider durcheinander. Wie könntest du sie ordnen?",
+    "befund": "Die Gärtnerin legt im Park mit einer Schaufel ein Beet an. Der Schneider näht in der Werkstatt mit der Nähmaschine eine Jacke.",
+    "auftrag": "Prüfe deine Ordnung. Erzähle für beide Berufe, wo, womit und mit welchem Ergebnis gearbeitet wird.",
+    "tipp": "Suche zuerst die Orte.",
+    "schritt": "Beginne mit Park und Werkstatt.",
+    "beispiel": "Im Park arbeitet die Gärtnerin mit der Schaufel am Beet. In der Werkstatt entsteht mit der Nähmaschine die Jacke des Schneiders.",
+    "frage": "Eine Zeichnerin zeichnet im Büro mit einem Stift einen Plan. Was ist das Ergebnis ihrer Arbeit?",
+    "antworten": [
+      "Der Plan ist das Ergebnis.",
+      "Der Stift ist das Ergebnis."
+    ],
+    "richtig": 0,
+    "warum": "Der Stift ist das Werkzeug. Durch die Arbeit entsteht der Plan.",
+    "wechsel": "Im Atelier töpfert Lin mit einer Drehscheibe eine Schale. Ordne die drei Angaben zu Ort, Gerät und Ergebnis.",
+    "pruefen": "Das Atelier ist der Ort. Die Drehscheibe hilft als Gerät. Die Schale ist das Ergebnis.",
+    "grenze": "Die Beschaffung eigener Berufsinformationen bleibt offen.",
+    "begriff": "Arbeitsergebnis",
+    "varianten": [
+      "Das Ergebnis ist der gezeichnete Plan."
+    ]
+  },
+  {
+    "code": "NMG.6.2.c",
+    "klasse": 3,
+    "titel": "Traumberuf im Puppenrat",
+    "ziel": "Du begründest ein Berufsinteresse und hinterfragst feste Vorstellungen über Geschlechter.",
+    "vorwissen": "Du kannst Tätigkeiten nennen, die zu einem Beruf passen.",
+    "wissen": "Ein Rollenbild ist eine Vorstellung davon, wie jemand angeblich sein soll. Es kann die freie Berufswahl erschweren.",
+    "impuls": "Puppe Len will in einer Kita arbeiten. Welche Fragen würdest du im Puppenrat zu diesem Wunsch stellen?",
+    "befund": "Len erfindet gern Spiele für kleine Kinder. Eine Figur behauptet, ein Junge passe nicht in die Kita. Die Berufskarte nennt Geduld und Freude an der Arbeit mit Kindern.",
+    "auftrag": "Vergleiche deine Fragen mit der Karte. Antworte der Figur und formuliere aus einer Spielrolle einen eigenen Berufswunsch.",
+    "tipp": "Welche Tätigkeit passt zu Lens Interesse?",
+    "schritt": "Beginne mit den erfundenen Spielen.",
+    "beispiel": "Len spielt gern mit Kindern. Das passt zur Kita, unabhängig vom Geschlecht. Als zweite Puppe möchte ich zeichnen, weil ich gern Bilder entwerfe.",
+    "frage": "Eine Figur baut gern Holzmöbel und möchte in einer Schreinerei arbeiten. Welche Begründung für den Berufswunsch passt zu ihrem Interesse?",
+    "antworten": [
+      "Sie arbeitet gern mit Holz.",
+      "Ihr Geschlecht bestimmt ihre Wahl."
+    ],
+    "richtig": 0,
+    "warum": "Der Figur macht es Freude, mit Holz zu arbeiten. Das Geschlecht verrät nichts über ihre Interessen.",
+    "wechsel": "Im Spiel liebt Mira das Reparieren von Velos. Eine Figur nennt das reine Jungenarbeit. Formuliere eine Antwort.",
+    "pruefen": "Miras Freude am Reparieren passt zur Velowerkstatt. Menschen aller Geschlechter können diese Arbeit lernen.",
+    "grenze": "Persönliche Berufswünsche der Kinder werden nicht erfasst.",
+    "begriff": "Rollenbild",
+    "varianten": [
+      "Die Figur baut gern Möbel aus Holz."
+    ]
+  },
+  {
+    "code": "NMG.6.2.d",
+    "klasse": 4,
+    "titel": "Fragen an zwei Berufsleute",
+    "ziel": "Du stellst Fragen zur Berufsarbeit und deutest ihren Einfluss auf das Familienleben.",
+    "vorwissen": "Du kannst eine Frage zu einer Antwort finden.",
+    "wissen": "In einem Interview stellt jemand Fragen und sammelt Antworten. Offene Fragen laden zum Erzählen ein.",
+    "impuls": "Eine Reporterin im Spiel möchte wissen, wie Arbeitszeiten einen Familientag verändern. Was könnte sie eine Bäckerin und einen Pfleger fragen?",
+    "befund": "Die Bäckerin beginnt früh und ist zum Zvieri daheim. Der Pfleger arbeitet heute am Abend und frühstückt mit seiner Familie.",
+    "auftrag": "Spiele beide Gespräche mit deiner Frage vor. Welche Antwort passt dazu? Wann wäre Zeit für die Familie?",
+    "tipp": "Frage nach einem bestimmten Teil des Tages.",
+    "schritt": "Beginne mit «Wann beginnt deine Arbeit?».",
+    "beispiel": "Ich frage beide nach gemeinsamen Mahlzeiten. Bei der Bäckerin wäre das Zvieri möglich. Der Pfleger nennt für heute das Frühstück.",
+    "frage": "Ein Fahrer sagt, dass er erst nach dem Nachtessen heimkommt. Welche Frage passt direkt zur Antwort?",
+    "antworten": [
+      "Welches Fahrzeug fährst du?",
+      "Wann kommst du nach Hause?"
+    ],
+    "richtig": 1,
+    "warum": "Die Antwort gibt eine Zeit an. Das Fahrzeug bleibt unbekannt.",
+    "wechsel": "Eine Verkäuferin berichtet, dass sie samstags arbeitet und montags frei hat. Formuliere eine offene Frage zu gemeinsamen Aktivitäten.",
+    "pruefen": "Ich frage, wie der freie Montag gemeinsame Zeit ermöglicht. Ob andere dann frei haben, weiss ich noch nicht.",
+    "grenze": "Das Führen eines Gesprächs mit echten Berufsleuten ist nicht belegt.",
+    "begriff": "Interview",
+    "varianten": [
+      "Wann bist du wieder zu Hause?",
+      "Wann kommst du heim?"
+    ]
+  },
+  {
+    "code": "NMG.6.3.a",
+    "klasse": 1,
+    "titel": "Holz im Kinderzimmer",
+    "ziel": "Du nennst einen Rohstoff und erzählst, wofür er im Alltag dient.",
+    "vorwissen": "Du kennst Baum und Holz.",
+    "wissen": "Ein Rohstoff kommt aus der Natur. Aus ihm kann etwas Neues entstehen. Aus Ton entsteht zum Beispiel eine Schale.",
+    "impuls": "Im Puppenzimmer steckt an vielen Stellen Holz. Wo könnte es zu finden sein?",
+    "befund": "Der Tisch und die Bauklötze sind aus Holz. Auf dem Tisch steht eine Schale aus Ton.",
+    "auftrag": "Suche ein Spielzeug und ein Stück Geschirr. Woraus sind sie? Wo hattest du Holz vermutet?",
+    "tipp": "Suche zuerst, womit die Puppen bauen.",
+    "schritt": "Zeige mit den Händen einen Bauklotz.",
+    "beispiel": "Mit Holzklötzen bauen die Puppen Türme. Aus der Tonschale essen sie. Auch der Tisch ist aus Holz.",
+    "frage": "Ein Löffel ist aus Holz geschnitzt. Was war dafür der Rohstoff?",
+    "antworten": [
+      "Der fertige Löffel war der Rohstoff.",
+      "Holz war der Rohstoff."
+    ],
+    "richtig": 1,
+    "warum": "Das Holz war zuerst da. Erst daraus entstand der Löffel.",
+    "wechsel": "Im Spielgarten ist der Blumentopf aus Ton und die Bank aus Holz. Erzähle, wozu eines der Dinge da ist.",
+    "pruefen": "Die Bank aus Holz bietet einen Platz zum Sitzen. So hilft das Holz im Garten.",
+    "grenze": "Die Gewinnung der Rohstoffe wird nicht erklärt.",
+    "begriff": "Rohstoff",
+    "varianten": [
+      "Der Löffel wurde aus dem Rohstoff Holz hergestellt."
+    ]
+  },
+  {
+    "code": "NMG.6.3.b",
+    "klasse": 2,
+    "titel": "Vom Apfel in die Flasche",
+    "ziel": "Du erzählst, wie aus einem Rohstoff ein Produkt wird.",
+    "vorwissen": "Du kannst zuerst, danach und zuletzt unterscheiden.",
+    "wissen": "Beim Pressen drückt man etwas zusammen. Dabei kann Saft aus einer Frucht fliessen.",
+    "impuls": "Eine Bildergeschichte zeigt am Anfang Äpfel und am Ende Apfelsaft in Flaschen. Was könnte dazwischen passieren?",
+    "befund": "Die Obsterei wäscht die Äpfel und zerkleinert sie. Die Presse drückt Saft aus den Stücken. Später kommt der Saft in Flaschen.",
+    "auftrag": "Erzähle den Weg als Apfel. An welcher Stelle fliesst der Saft? Vergleiche das mit deiner Vermutung.",
+    "tipp": "Was kommt vor dem Füllen?",
+    "schritt": "Beginne beim Waschen der Äpfel.",
+    "beispiel": "Ich werde gewaschen und zerkleinert. Beim Pressen fliesst mein Saft aus den Stücken. Danach kommt er in eine Flasche.",
+    "frage": "In der Mühle wird Getreide gemahlen. Die Bäckerei verarbeitet das gemahlene Getreide weiter zu Teig. Was entsteht direkt beim Mahlen?",
+    "antworten": [
+      "Es entsteht Mehl.",
+      "Es entsteht fertiger Teig."
+    ],
+    "richtig": 0,
+    "warum": "Die Mühle mahlt das Getreide zu Mehl. Daraus wird in der Backstube mit weiteren Zutaten ein Teig.",
+    "wechsel": "Eine Karte zeigt Schafwolle. Daraus wird Garn gesponnen und aus dem Garn eine Mütze gestrickt. Erzähle die Folge.",
+    "pruefen": "Am Anfang ist Wolle. Erst durch das Spinnen entsteht Garn, mit dem die Mütze gestrickt wird.",
+    "grenze": "Die praktische Herstellung eines Lebensmittels wird nicht beurteilt.",
+    "begriff": "Pressen",
+    "varianten": [
+      "Beim Mahlen wird aus Getreide Mehl."
+    ]
+  },
+  {
+    "code": "NMG.6.3.c",
+    "klasse": 3,
+    "titel": "Wolle für das Winterdorf",
+    "ziel": "Du liest Angaben zu einem Rohstoff und erklärst seinen Nutzen.",
+    "vorwissen": "Du kannst Material und Gegenstand unterscheiden.",
+    "wissen": "Eine Eigenschaft beschreibt, wie ein Stoff ist. Holz kann zum Beispiel hart sein.",
+    "impuls": "Im Winterdorf fehlt Wolle für die Werkstatt. Welche Arbeiten und Dinge könnte das betreffen?",
+    "befund": "Die Rohstoffkarte nennt Wolle vom Schaf. Daraus lässt sich Garn spinnen. Gestrickte Wollmützen halten Luft zwischen den Fasern fest und bremsen den Wärmeverlust.",
+    "auftrag": "Verbinde Herkunft, Verarbeitung und Nutzen in drei Sätzen. Welche deiner Ideen stützt die Karte?",
+    "tipp": "Wer braucht die Wolle vor dem Stricken?",
+    "schritt": "Beginne mit dem Schaf.",
+    "beispiel": "Die Wolle stammt vom Schaf. Die Spinnerei braucht sie für Garn. Aus dem Garn entstehen Mützen, die warm halten.",
+    "frage": "Eine Töpferin formt einen Krug aus feuchtem Ton. Welche Aussage beschreibt eine Eigenschaft von Ton?",
+    "antworten": [
+      "Gestern hat die Töpferin aus Ton einen Krug geformt.",
+      "Feuchter Ton lässt sich gut formen."
+    ],
+    "richtig": 1,
+    "warum": "Die Formbarkeit ist eine Eigenschaft des Tons. Der Krug ist das Ergebnis der Arbeit.",
+    "wechsel": "Eine Karte nennt Kork aus Baumrinde. Kork ist leicht und schwimmt. Begründe, warum ein Modellhafen Kork für Schwimmbojen verwendet.",
+    "pruefen": "Der Kork aus der Rinde bleibt auf dem Wasser. Damit kann die Boje eine sichtbare Markierung tragen.",
+    "grenze": "Die Umweltfolgen der Rohstoffgewinnung sind nicht erfasst.",
+    "begriff": "Eigenschaft",
+    "varianten": [
+      "Ton ist gut formbar, wenn er feucht ist."
+    ]
+  },
+  {
+    "code": "NMG.6.3.f",
+    "klasse": 5,
+    "titel": "Ein Auftrag im Druckladen",
+    "ziel": "Du dokumentierst Arbeitsabläufe eines Produktionsbetriebs und eines Dienstleistungsbetriebs aus Berichten.",
+    "vorwissen": "Du kannst Aufträge zeitlich ordnen.",
+    "wissen": "Eine Dienstleistung ist Arbeit für andere, etwa die Reparatur eines Velos. Dabei muss kein neuer Gegenstand entstehen.",
+    "impuls": "Eine Spielgemeinde braucht ein Festplakat und einen reparierten Plakatständer. Wie könnten sich die beiden Aufträge unterscheiden?",
+    "befund": "Im Druckladen wird die Datei geprüft, dann das Plakat gedruckt und zugeschnitten. Die Werkstatt prüft den alten Ständer, ersetzt eine Rolle und testet den Lauf.",
+    "auftrag": "Zeichne für jeden Auftrag drei Schritte und nenne das jeweilige Ziel. Welche Unterschiede hattest du erwartet?",
+    "tipp": "Was entsteht neu, was wird wieder brauchbar?",
+    "schritt": "Starte beide Reihen mit der jeweiligen Prüfung.",
+    "beispiel": "Die Druckerei prüft, druckt und schneidet zu. Es entsteht ein Plakat. Die Werkstatt prüft, ersetzt und testet. Ihre Dienstleistung macht den Ständer wieder nutzbar.",
+    "frage": "Firma Blau stellt Tische her. Firma Grün reinigt vorhandene Tische. Wer übernimmt hier die Reinigung als Dienstleistung?",
+    "antworten": [
+      "Firma Grün reinigt die Tische.",
+      "Firma Blau reinigt die Tische."
+    ],
+    "richtig": 0,
+    "warum": "Grün kümmert sich um bestehende Tische. Blau produziert neue Möbel.",
+    "wechsel": "Ein Dorfatelier fertigt Taschen nach einem Schnittmuster. Eine Wäscherei sortiert, wäscht und faltet gebrauchte Taschen. Vergleiche die Ziele.",
+    "pruefen": "Das Atelier stellt neue Taschen her. Die Wäscherei gibt bestehende Taschen sauber und gefaltet zurück.",
+    "grenze": "Eine Erkundung vor Ort ist nicht erfolgt.",
+    "begriff": "Dienstleistung",
+    "varianten": [
+      "Die Firma Grün übernimmt die Reinigung."
+    ]
+  },
+  {
+    "code": "NMG.6.4.a",
+    "klasse": 1,
+    "titel": "Tausch am Sternentisch",
+    "ziel": "Du spielst beide Seiten eines Tauschs und benennst ihre Wünsche.",
+    "vorwissen": "Du kannst etwas geben und etwas bekommen.",
+    "wissen": "Bei einem Tausch gibt jede Seite etwas und erhält dafür etwas anderes.",
+    "impuls": "Im Kartenspiel hat Lio zwei Sterne und sucht einen Mond. Wie könnte ein Tausch gelingen?",
+    "befund": "Bea hat einen Mond und sucht einen Stern. Beide wollen je eine Karte abgeben.",
+    "auftrag": "Spiele mit beiden Händen den Tausch nach. Wer bekommt welche Karte? Passt das zu deinem Plan?",
+    "tipp": "Jede Hand gehört einer Figur.",
+    "schritt": "Lass links Lio einen Stern halten.",
+    "beispiel": "Lio gibt Bea einen Stern. Bea gibt Lio den Mond. Beide erhalten die gewünschte Karte.",
+    "frage": "Tom gibt Mia eine Blume und erhält dafür ein Blatt. Was bekommt Tom beim Tausch?",
+    "antworten": [
+      "Tom bekommt das Blatt.",
+      "Tom bekommt die Blume."
+    ],
+    "richtig": 0,
+    "warum": "Tom gibt die Blume an Mia weiter. Dafür gibt Mia ihm das Blatt.",
+    "wechsel": "Im Spielladen gibt Ida eine Spielmünze für eine Birne. Erzähle als Verkäufer, was du gibst und bekommst.",
+    "pruefen": "Ich gebe Ida die Birne. Dafür erhalte ich ihre Spielmünze. So wechseln Ware und Geld die Seite.",
+    "grenze": "Das Aushandeln eines Tauschs mit einer anderen Person wird nicht geprüft.",
+    "begriff": "Tausch",
+    "varianten": [
+      "Mia gibt Tom ein Blatt."
+    ]
+  },
+  {
+    "code": "NMG.6.4.b",
+    "klasse": 2,
+    "titel": "Eine Karte für jedes Brot",
+    "ziel": "Du erkennst eine Regel am Spielmarkt und erklärst ihren Sinn.",
+    "vorwissen": "Du kannst gleich viele Marken und Dinge zuordnen.",
+    "wissen": "Ein Preis nennt, was für eine Ware zu geben ist. Im Spiel kann das eine bestimmte Zahl von Marken sein.",
+    "impuls": "Im Marktspiel liegen Brote und kleine Karten bereit. Wie könnten die Karten beim Kaufen helfen?",
+    "befund": "Pro Brot geht eine Marke an den Stand. Erst dann wird das Brot übergeben. Für zwei Brote gibt die Figur zwei Marken.",
+    "auftrag": "Spiele beide Seiten für ein Brot. Erkläre den Sinn der Regel und sage, ob du die Marken so eingesetzt hättest.",
+    "tipp": "Suche den Preis für ein einziges Brot.",
+    "schritt": "Halte eine gedachte Marke bereit.",
+    "beispiel": "Ich gebe eine Marke ab und bekomme ein Brot. Beide Seiten wissen vorher, was sie geben müssen.",
+    "frage": "Am Spielmarkt kostet ein Apfel zwei Marken. Welcher Tausch passt zu dieser Regel?",
+    "antworten": [
+      "Ich gebe eine Marke ab und bekomme zwei Äpfel.",
+      "Ich gebe zwei Marken ab und bekomme einen Apfel."
+    ],
+    "richtig": 1,
+    "warum": "Zwei Marken sind für einen Apfel nötig. Eine einzige Marke reicht dafür noch nicht.",
+    "wechsel": "Beim Spielstand gibt es pro Becher einen Bon. Eine Figur hat drei Bons und will drei Becher. Erkläre den Ablauf.",
+    "pruefen": "Für jeden Becher gibt die Figur einen Bon ab. Drei Bons reichen genau, weil jeder nur einmal gilt.",
+    "grenze": "Preisverhandlungen auf einem echten Markt sind nicht erfasst.",
+    "begriff": "Preis",
+    "varianten": [
+      "Für zwei Marken erhalte ich einen Apfel."
+    ]
+  },
+  {
+    "code": "NMG.6.4.d",
+    "klasse": 4,
+    "titel": "Lesezeichen für den Spielbasar",
+    "ziel": "Du planst einen Verkauf und vergleichst Einnahmen und Materialkosten im Spiel.",
+    "vorwissen": "Du kannst kleine Preise malnehmen und Beträge abziehen.",
+    "wissen": "Einnahmen sind alle Beträge, die beim Verkauf hereinkommen. Kosten sind davon noch nicht abgezogen.",
+    "impuls": "Für sechs Lesezeichen kostet das Material zusammen zwölf Spielmünzen. Welche Preisidee könnte die Kosten decken?",
+    "befund": "Der Stand verlangt drei Münzen pro Stück. Fünf Lesezeichen werden verkauft. Andere Kosten gibt es im Spiel nicht.",
+    "auftrag": "Prüfe deine Preisidee für fünf Verkäufe. Vergleiche sie mit dem Stand und ziehe bei beiden die ganzen Kosten ab.",
+    "tipp": "Das übrig gebliebene Stück hat auch Material gebraucht.",
+    "schritt": "Rechne für den Stand fünfmal drei.",
+    "beispiel": "Beim Stand kommen 15 Münzen herein. Nach zwölf Münzen Kosten bleiben drei. Bei meiner Beispielidee von zwei Münzen pro Stück würden zwei fehlen.",
+    "frage": "Vier Karten werden für je zwei Münzen verkauft. Das Material kostet insgesamt drei Münzen. Wie hoch sind die Einnahmen vor Abzug der Materialkosten?",
+    "antworten": [
+      "Es sind acht Münzen.",
+      "Es sind fünf Münzen."
+    ],
+    "richtig": 0,
+    "warum": "Viermal zwei Münzen ergeben acht Münzen. Erst wenn du die drei Münzen für das Material abziehst, bleiben fünf Münzen übrig.",
+    "wechsel": "Ein Stand gibt zehn Münzen für Material aus. Vier Bänder gehen für je drei Münzen weg. Berechne das Ergebnis ohne weitere Kosten.",
+    "pruefen": "Viermal drei bringt zwölf Münzen. Nach Abzug der zehn bleiben zwei Münzen übrig.",
+    "grenze": "Die Durchführung eines echten Verkaufs bleibt offen.",
+    "begriff": "Einnahmen",
+    "varianten": [
+      "Die Einnahmen betragen acht Münzen.",
+      "Der Verkauf bringt 8 Münzen ein."
+    ]
+  },
+  {
+    "code": "NMG.6.4.e",
+    "klasse": 5,
+    "titel": "Birnen am Modellmarkt",
+    "ziel": "Du untersuchst, wie ein verändertes Angebot im Marktspiel mit dem Preis zusammenhängt.",
+    "vorwissen": "Du kannst Stückzahlen und Preise vergleichen.",
+    "wissen": "Das Angebot ist hier die Menge einer Ware, die zum Verkauf steht. Nachfrage beschreibt, wie viel die Kundschaft kaufen möchte.",
+    "impuls": "Am Modellmarkt kommen heute mehr Birnen an als gestern. Was könnte bei gleichbleibendem Kaufinteresse mit dem Preis passieren?",
+    "befund": "An beiden Tagen suchen zehn Figuren je eine Birne. Gestern lagen sechs Birnen zu vier Marken bereit. Heute liegen 16 Birnen zu zwei Marken bereit. Die Qualität ist gleich.",
+    "auftrag": "Ordne Menge und Preis je Tag zu. Passt das zu deiner Vermutung? Erkläre eine mögliche Überlegung des Stands.",
+    "tipp": "Wo bleiben selbst bei zehn Käufen Birnen übrig?",
+    "schritt": "Vergleiche beide Mengen mit zehn.",
+    "beispiel": "Heute gibt es mehr Birnen als Interessierte. Vielleicht sinkt der Preis, damit mehr gekauft wird. Die zwei Tage zeigen keine feste Regel für alle Märkte.",
+    "frage": "Im Marktspiel stehen heute zwölf statt acht Birnen zum Verkauf. Der Preis pro Birne sinkt von fünf auf drei Marken. Was hat zugenommen?",
+    "antworten": [
+      "Der Stückpreis hat zugenommen.",
+      "Die angebotene Menge hat zugenommen."
+    ],
+    "richtig": 1,
+    "warum": "Heute werden vier Birnen mehr angeboten. Der Preis pro Birne ist hingegen um zwei Marken gesunken.",
+    "wechsel": "Ein Markt meldet weniger Erdbeeren und einen höheren Preis. Auch die Qualität hat sich verbessert. Erkläre die Grenze einer Deutung.",
+    "pruefen": "Knappere Ware könnte teurer sein. Auch die bessere Qualität könnte den Preis beeinflussen. Die Angaben trennen beide Gründe nicht.",
+    "grenze": "Eine allgemeine Preisregel ist mit diesem Vergleich nicht belegt.",
+    "begriff": "Angebot",
+    "varianten": [
+      "Es werden vier Birnen mehr angeboten."
+    ]
+  },
+  {
+    "code": "NMG.6.4.f",
+    "klasse": 6,
+    "titel": "Das Brot und der Lohn",
+    "ziel": "Du stellst die Wege von Arbeit, Waren und Geld zwischen Betrieb und Haushalt dar.",
+    "vorwissen": "Du kannst Pfeile mit einer Richtung beschriften.",
+    "wissen": "Ein Wirtschaftskreislauf ist ein Modell für den Austausch zwischen Haushalten und Betrieben. Geld und Leistungen können in entgegengesetzte Richtungen fliessen.",
+    "impuls": "Eine Spielfamilie arbeitet für die Bäckerei und kauft dort Brot. Was fliesst jeweils von einer Seite zur anderen?",
+    "befund": "Der Haushalt stellt dem Betrieb Arbeitszeit zur Verfügung. Der Betrieb bezahlt Lohn. Beim Brotkauf gibt der Haushalt Geld und erhält Brot.",
+    "auftrag": "Zeichne zwei Felder und vier beschriftete Pfeile. Prüfe an jedem Geldweg, ob du auch an die Gegenleistung gedacht hast.",
+    "tipp": "Betrachte Arbeit und Einkauf nacheinander.",
+    "schritt": "Zeichne zuerst den Lohnpfeil zum Haushalt.",
+    "beispiel": "Für den Lohn geht Arbeitsleistung zur Bäckerei. Beim Kauf geht Geld zur Bäckerei und Brot zum Haushalt. Geld fliesst hier also in beide Richtungen.",
+    "frage": "Ein Betrieb zahlt einer Angestellten Lohn. Im Modell gehört sie zu einem Haushalt. In welche Richtung zeigt der Pfeil für den Lohn?",
+    "antworten": [
+      "Er zeigt vom Haushalt zum Betrieb.",
+      "Er zeigt vom Betrieb zum Haushalt."
+    ],
+    "richtig": 1,
+    "warum": "Der Betrieb überweist den Lohn an die Angestellte. So gelangt das Geld vom Betrieb zu ihrem Haushalt.",
+    "wechsel": "Eine Familie bezahlt eine Velowerkstatt für eine Reparatur. Ein Familienmitglied arbeitet dort gegen Lohn. Beschreibe beide Geldwege.",
+    "pruefen": "Der Reparaturpreis geht vom Haushalt zur Werkstatt. Für die geleistete Arbeit fliesst Lohn von der Werkstatt zum Haushalt.",
+    "grenze": "Weitere Beteiligte wie Banken sind im Modell nicht berücksichtigt.",
+    "begriff": "Wirtschaftskreislauf",
+    "varianten": [
+      "Der Lohnpfeil führt vom Betrieb zum Haushalt der Angestellten."
+    ]
+  },
+  {
+    "code": "NMG.6.4.g",
+    "klasse": 5,
+    "titel": "Der Umweg über den Dorfladen",
+    "ziel": "Du erklärst die Aufgabe des Handels auf dem Weg von einer Werkstatt zur Kundschaft.",
+    "vorwissen": "Du kannst einen Warenweg in Etappen zerlegen.",
+    "wissen": "Zum Handel gehört es, Waren einzukaufen und weiterzuverkaufen. Ein Laden kann dabei Produkte aus mehreren Betrieben anbieten.",
+    "impuls": "Im Spielort töpfert ein Atelier Schalen. Wer könnte sie zu Menschen bringen, die selten ins Atelier kommen?",
+    "befund": "Der Dorfladen kauft 20 Schalen beim Atelier, stellt sie neben Tassen einer anderen Werkstatt aus und verkauft einzelne Stücke an Haushalte.",
+    "auftrag": "Vergleiche deinen Weg mit dem Bericht. Zeichne die Stationen und erkläre zwei Aufgaben des Ladens.",
+    "tipp": "Wer kauft eine grosse Menge und gibt kleine Mengen weiter?",
+    "schritt": "Schreibe das Atelier an den Anfang.",
+    "beispiel": "Vom Atelier gelangen die Schalen über den Laden zu den Haushalten. Der Laden bündelt die Auswahl und verkauft auch einzelne Schalen.",
+    "frage": "Eine Fabrik näht Mützen. Ein Geschäft kauft sie ein und verkauft sie weiter. Wer übernimmt den Handel zwischen der Fabrik und der Kundschaft?",
+    "antworten": [
+      "Die Fabrik verkauft die Mützen direkt an die Kundschaft.",
+      "Das Geschäft verkauft die Mützen an die Kundschaft."
+    ],
+    "richtig": 1,
+    "warum": "Die Fabrik stellt her. Das Geschäft kauft die fertigen Stücke und gibt sie gegen Geld an die Kundschaft weiter.",
+    "wechsel": "Ein Hof verkauft seine Äpfel direkt an Familien. Vergleiche diesen Weg mit dem über einen Laden.",
+    "pruefen": "Beim direkten Verkauf gibt der Hof die Ware selbst an die Familien ab. Ein weiterer Betrieb für den Weiterverkauf entfällt.",
+    "grenze": "Die Preisbildung auf den einzelnen Handelsstufen bleibt offen.",
+    "begriff": "Handel",
+    "varianten": [
+      "Das Geschäft übernimmt den Handel mit den Mützen."
+    ]
+  },
+  {
+    "code": "NMG.6.4.h",
+    "klasse": 6,
+    "titel": "Zwei Ausgaben eines Hefts",
+    "ziel": "Du untersuchst den Zusammenhang zwischen Herstellungskosten, Qualität und Verkaufspreis.",
+    "vorwissen": "Du kannst Kosten pro Stück vom Stückpreis abziehen.",
+    "wissen": "Produktionskosten sind Aufwendungen für die Herstellung, etwa für Material und Arbeitszeit. Auch ein unverkauftes Heft hat solche Kosten verursacht.",
+    "impuls": "Eine Modellfirma plant eine haltbarere Bindung für ein Heft. Was könnte sich dadurch am Preis ändern?",
+    "befund": "Das einfache Heft kostet in der Herstellung drei und im Verkauf fünf Marken. Beim stabileren Heft sind es fünf und sieben. Im Test hält die neue Bindung mehr Umblättern stand.",
+    "auftrag": "Bestimme bei beiden Heften den Abstand zwischen Preis und Kosten. Wie passen Zahlen und Test zu deiner Idee?",
+    "tipp": "Rechne für jede Ausgabe einzeln.",
+    "schritt": "Ziehe zuerst drei von fünf ab.",
+    "beispiel": "Beide Preise liegen zwei Marken über den jeweiligen Produktionskosten. Die stabilere Bindung passt zum höheren Aufwand. Ohne weitere Ausgaben zu kennen, kann ich keinen endgültigen Gewinn nennen.",
+    "frage": "Die Herstellung eines Beutels kostet sechs Marken. Der Beutel wird für neun Marken verkauft. Um wie viel übersteigt der Verkaufspreis die Herstellungskosten?",
+    "antworten": [
+      "Der Preis liegt neun Marken über den Kosten.",
+      "Der Preis liegt drei Marken über den Kosten."
+    ],
+    "richtig": 1,
+    "warum": "Vom Verkaufspreis von neun Marken ziehst du die Herstellungskosten von sechs Marken ab. Die Differenz beträgt drei Marken.",
+    "wechsel": "Eine robuste Schachtel kostet eine Marke mehr in der Herstellung, ihr Preis steigt um zwei. Vergleiche den Abstand zu den Kosten.",
+    "pruefen": "Der Abstand wächst um eine Marke, weil der Preis eine Marke stärker steigt als die Kosten.",
+    "grenze": "Eine Beurteilung der tatsächlichen Zahlungsbereitschaft fehlt.",
+    "begriff": "Produktionskosten",
+    "varianten": [
+      "Der Verkaufspreis übersteigt die Herstellungskosten um drei Marken.",
+      "Der Unterschied beträgt 3 Marken."
+    ]
+  },
+  {
+    "code": "NMG.6.5.a",
+    "klasse": 1,
+    "titel": "Der Wunsch nach dem Drachenbuch",
+    "ziel": "Du vergleichst zwei Wünsche und findest verschiedene Wege, sie zu erfüllen.",
+    "vorwissen": "Du kennst Kaufen und Ausleihen.",
+    "wissen": "Ein Wunsch ist etwas, das jemand gern hätte oder tun möchte. Zum Beispiel möchte eine Figur ein neues Spiel spielen.",
+    "impuls": "Zwei Puppen wünschen sich ein Drachenbuch. Was könnten sie damit vorhaben?",
+    "befund": "Ena möchte es einmal lesen. Tilo möchte eigene Drachen hineinmalen. Ein Buch kann man ausleihen, ein leeres Heft ist schon da.",
+    "auftrag": "Vergleiche die Wünsche mit deiner Idee. Finde für jede Puppe einen Weg.",
+    "tipp": "Welche Puppe will selbst etwas zeichnen?",
+    "schritt": "Beginne mit Enas Lesewunsch.",
+    "beispiel": "Ena kann das Buch ausleihen und wieder zurückgeben. Tilo malt Drachen ins eigene leere Heft. So entstehen eigene Bilder.",
+    "frage": "Nia will ein Spiel nur einmal ausprobieren. Im Spielhaus darf sie es ausleihen. Was erfüllt ihren Wunsch ohne Kauf?",
+    "antworten": [
+      "Sie kauft ein eigenes Spiel.",
+      "Sie leiht sich das Spiel aus."
+    ],
+    "richtig": 1,
+    "warum": "Nia kann das Spiel ausprobieren und danach zurückgeben. So muss sie es nicht kaufen.",
+    "wechsel": "Zwei Bären möchten Musik. Einer will zuhören, einer einen Rhythmus erfinden. Finde für beide eine Idee.",
+    "pruefen": "Ein Bär kann dem anderen zuhören. Der andere klatscht einen eigenen Rhythmus. So haben beide Musik.",
+    "grenze": "Eigene Konsumwünsche des Kindes werden nicht erfasst.",
+    "begriff": "Wunsch",
+    "varianten": [
+      "Nia kann sich das Spiel im Spielhaus ausleihen."
+    ]
+  },
+  {
+    "code": "NMG.6.5.b",
+    "klasse": 1,
+    "titel": "Ball oder Badekarte",
+    "ziel": "Du vergleichst den Preis einer Sache mit dem Preis eines Eintritts.",
+    "vorwissen": "Du kannst bis zehn zählen und Mengen vergleichen.",
+    "wissen": "Ein Eintritt ist hier der Preis dafür, dass man einen Ort nutzen darf, zum Beispiel ein Bad.",
+    "impuls": "Eine Spielfigur schaut auf einen Ball und eine Badekarte. Wie könnte sie herausfinden, was weniger kostet?",
+    "befund": "Am Ball steht sechs Spielmünzen. Auf der Badekarte steht vier Spielmünzen für einen Eintritt.",
+    "auftrag": "Lege in Gedanken für jedes Angebot eine Münzreihe. Erkläre den Unterschied und prüfe deine erste Idee.",
+    "tipp": "Eine Münze aus jeder Reihe bildet ein Paar.",
+    "schritt": "Beginne mit vier Paaren.",
+    "beispiel": "Für den Ball bleiben nach vier Paaren zwei Münzen mehr. Die Badekarte kostet also zwei Münzen weniger.",
+    "frage": "Im Spiel kostet ein Heft drei Marken. Der Eintritt ins Schwimmbad kostet fünf Marken. Was kostet weniger?",
+    "antworten": [
+      "Der Eintritt kostet weniger.",
+      "Das Heft kostet weniger."
+    ],
+    "richtig": 1,
+    "warum": "Drei Marken sind weniger als fünf. Der Eintritt ist deshalb teurer.",
+    "wechsel": "Eine Mütze kostet sieben Spielmünzen. Eine Fahrt im Karussell kostet auch sieben. Vergleiche die Preise.",
+    "pruefen": "Die Preise sind gleich. Ich kann jeder Münze für die Mütze eine Münze für die Fahrt zuordnen.",
+    "grenze": "Ob die Angebote für eine Person gleich wertvoll sind, bleibt offen.",
+    "begriff": "Eintritt",
+    "varianten": [
+      "Das Heft ist günstiger als der Eintritt."
+    ]
+  },
+  {
+    "code": "NMG.6.5.c",
+    "klasse": 2,
+    "titel": "Vier Münzen fürs Malfest",
+    "ziel": "Du planst einen Spieleinkauf und prüfst, wie sich Geld sparen lässt.",
+    "vorwissen": "Du kannst kleine Beträge zusammenzählen.",
+    "wissen": "Sparen heisst hier, einen Teil der Spielmünzen übrig zu behalten. Man kann zum Beispiel vorhandene Dinge weiterverwenden.",
+    "impuls": "Für ein Malfest braucht die Figur Papier und Farbe. Sie hat vier Spielmünzen. Wie könnte sie damit auskommen?",
+    "befund": "Papier kostet zwei Münzen, Farbe drei. Im Spielschrank liegt noch genug Papier. Glitzer kostet eine Münze und ist freiwillig.",
+    "auftrag": "Prüfe deinen Plan. Stelle einen Einkauf zusammen, der alles Nötige bietet und eine Münze übrig lässt.",
+    "tipp": "Was liegt schon im Schrank?",
+    "schritt": "Zähle erst Papier und Farbe im Laden zusammen.",
+    "beispiel": "Beides neu kostet fünf Münzen. Ich nutze das Papier im Schrank und kaufe nur Farbe für drei. So bleibt eine Münze.",
+    "frage": "Jo hat im Spiel fünf Marken und braucht einen Stift. Er kostet vier Marken. Ein Aufkleber kostet zwei Marken. Was kann Jo kaufen, damit der Stift dabei ist und das Geld reicht?",
+    "antworten": [
+      "Jo kauft den Stift und den Aufkleber.",
+      "Jo kauft nur den Stift."
+    ],
+    "richtig": 1,
+    "warum": "Für den Stift reichen vier Marken. Zusammen mit dem Aufkleber wären es sechs Marken. Jo hat aber nur fünf.",
+    "wechsel": "Für eine Spielpostkarte sind drei Münzen da. Karte und Stift kosten je zwei. Ein Stift ist vorhanden. Plane den Einkauf.",
+    "pruefen": "Ich kaufe nur die Karte für zwei. Mit dem vorhandenen Stift kann ich sie gestalten und behalte eine Münze.",
+    "grenze": "Die Planung mit echtem Geld wird nicht überprüft.",
+    "begriff": "Sparen",
+    "varianten": [
+      "Jo kann den Stift ohne Aufkleber kaufen."
+    ]
+  },
+  {
+    "code": "NMG.6.5.d",
+    "klasse": 3,
+    "titel": "Die Znünibox im Wandel",
+    "ziel": "Du vergleichst Gewohnheiten beim Verbrauch von Dingen und erklärst eine Folge für den Alltag.",
+    "vorwissen": "Du erkennst, ob etwas einmal oder öfter benutzt wird.",
+    "wissen": "Eine Gewohnheit ist etwas, das man regelmässig tut. Dazu zählt etwa das tägliche Einpacken eines Znünis.",
+    "impuls": "In einer Schulgeschichte ändert die Klasse die Verpackung des Znünis. Was könnte sich am Ende eines Tages ändern?",
+    "befund": "Früher verwendete eine Figur täglich einen neuen Papierbeutel und warf ihn weg. Jetzt nimmt sie dieselbe Box wieder mit und reinigt sie am Abend.",
+    "auftrag": "Erzähle vom Alltag früher und heute. Zähle die Beutel für fünf Schultage und prüfe deine Erwartung.",
+    "tipp": "Was kommt abends wieder nach Hause?",
+    "schritt": "Beginne mit einem Beutel pro Tag.",
+    "beispiel": "Früher lagen nach fünf Tagen fünf Beutel im Abfall. Jetzt braucht die Figur dafür keinen Beutel, muss die Box aber reinigen.",
+    "frage": "Kim kaufte früher jede Woche ein Heft. Jetzt kauft Kim alle vier Wochen eines. Was hat sich verändert?",
+    "antworten": [
+      "Kim kauft seltener ein Heft.",
+      "Kim kauft häufiger ein Heft."
+    ],
+    "richtig": 0,
+    "warum": "In vier Wochen kaufte Kim früher vier Hefte. Jetzt kauft Kim in derselben Zeit nur eines.",
+    "wechsel": "Ein Theater druckte früher jeden Abend neue Platzkarten. Jetzt sammelt es abwaschbare Karten ein. Beschreibe eine Folge für die Arbeit.",
+    "pruefen": "Das Team muss die Karten nach der Vorstellung einsammeln und vorbereiten. Dafür entfällt der tägliche Neudruck.",
+    "grenze": "Ein allgemeiner Wandel in der ganzen Schweiz ist damit nicht belegt.",
+    "begriff": "Gewohnheit",
+    "varianten": [
+      "Kim kauft jetzt nur noch alle vier Wochen ein Heft."
+    ]
+  },
+  {
+    "code": "NMG.6.5.e",
+    "klasse": 4,
+    "titel": "Was braucht die Inselstadt zuerst?",
+    "ziel": "Du ordnest Bedürfnisse nach Dringlichkeit und unterscheidest sie von Zusatzwünschen.",
+    "vorwissen": "Du kannst begründen, weshalb etwas zuerst kommt.",
+    "wissen": "Ein Grundbedürfnis betrifft etwas, das Menschen zum Leben brauchen, etwa Nahrung oder einen geschützten Wohnplatz.",
+    "impuls": "Die Inselstadt im Brettspiel plant Wohnraum, Mahlzeiten und einen bunten Festbogen. Was sollte zuerst gesichert sein?",
+    "befund": "Die Figuren haben bereits genug Wohnraum. Für die nächste Runde fehlen noch Mahlzeiten. Der Festbogen soll nur den Platz schmücken.",
+    "auftrag": "Vergleiche deine Reihenfolge mit dem Spielstand. Begründe, was jetzt wichtig ist und was warten kann.",
+    "tipp": "Auch ein wichtiges Bedürfnis kann schon erfüllt sein.",
+    "schritt": "Markiere, was die Figuren schon haben.",
+    "beispiel": "Ich plane zuerst die fehlenden Mahlzeiten. Wohnen ist ebenfalls wichtig, aber bereits gesichert. Der Schmuck kann warten.",
+    "frage": "Eine Gruppe hat genug Essen und eine Unterkunft. Trinkwasser fehlt noch. Sie kann entweder Wasser oder neue Fähnchen kaufen. Welcher Kauf deckt ein Grundbedürfnis?",
+    "antworten": [
+      "Die Gruppe kauft Trinkwasser.",
+      "Die Gruppe kauft Fähnchen."
+    ],
+    "richtig": 0,
+    "warum": "Menschen brauchen sauberes Wasser zum Trinken. Die Fähnchen dienen hier nur als Schmuck.",
+    "wechsel": "In der nächsten Runde gibt es genug Essen und Wasser, aber noch keinen geschützten Schlafplatz. Auch ein Spielbrunnen ist gewünscht. Begründe deine Wahl.",
+    "pruefen": "Ich sichere zuerst den Schlafplatz. Er deckt den noch offenen Bedarf an Schutz. Der Spielbrunnen ist ein zusätzlicher Wunsch.",
+    "grenze": "Die tatsächliche Versorgung einzelner Kinder ist kein Gegenstand der Aufgabe.",
+    "begriff": "Grundbedürfnis",
+    "varianten": [
+      "Der Kauf von Trinkwasser deckt das Grundbedürfnis."
+    ]
+  },
+  {
+    "code": "NMG.6.5.f",
+    "klasse": 5,
+    "titel": "Das Abzeichen am Rucksack",
+    "ziel": "Du erklärst, wie Gegenstände Zugehörigkeit oder Ansehen ausdrücken können.",
+    "vorwissen": "Du kannst Aussagen verschiedener Figuren vergleichen.",
+    "wissen": "Ein Statussymbol ist ein Gegenstand, mit dem jemand Ansehen zeigen möchte. Ein teurer Gegenstand hat nicht für alle diese Bedeutung.",
+    "impuls": "Im Spielclub tragen viele Figuren dasselbe Abzeichen. Was könnte es ihnen bedeuten?",
+    "befund": "Mio trägt es als Zeichen für das Team. Alex möchte mit der seltenen Goldausgabe beeindrucken. Bo ist ebenfalls Mitglied, besitzt aber kein Abzeichen.",
+    "auftrag": "Vergleiche deine Deutung mit den drei Aussagen. Trenne Teamzeichen und Statussymbol und nenne eine Grenze deiner Deutung.",
+    "tipp": "Was sagt jede Figur über ihren eigenen Grund?",
+    "schritt": "Beginne mit Mios Team.",
+    "beispiel": "Mio zeigt Zugehörigkeit. Für Alex soll Gold Ansehen bringen. Bo zeigt, dass man auch ohne sichtbares Zeichen dazugehören kann.",
+    "frage": "Eine Figur sagt, sie trage eine seltene Uhr nur, um bewundert zu werden. Welche Deutung passt?",
+    "antworten": [
+      "Sie trägt die Uhr nur zum Ablesen der Zeit.",
+      "Die Uhr dient ihr als Statussymbol."
+    ],
+    "richtig": 1,
+    "warum": "Die Figur nennt Bewunderung als Grund. Eine Uhr kann zwar die Zeit zeigen, das ist hier aber nicht ihr Beweggrund.",
+    "wechsel": "Zwei Figuren tragen das gleiche Trikot. Eine spielt im Team, die andere mag nur die Farbe. Erkläre, was das Trikot verrät.",
+    "pruefen": "Das gleiche Aussehen kann verschiedene Gründe haben. Vom Trikot allein lässt sich die Mitgliedschaft nicht sicher ableiten.",
+    "grenze": "Persönliche Motive realer Kinder bleiben unbewertet.",
+    "begriff": "Statussymbol",
+    "varianten": [
+      "Mit der Uhr will die Figur Bewunderung gewinnen."
+    ]
+  },
+  {
+    "code": "NMG.6.5.h",
+    "klasse": 6,
+    "titel": "Wie viele Bücher hat jedes Spielhaus?",
+    "ziel": "Du untersuchst eine ungleiche Verteilung und prüfst eine Erklärung anhand von Daten.",
+    "vorwissen": "Du kannst eine Gesamtmenge auf gleich grosse Gruppen verteilen.",
+    "wissen": "Eine Verteilung zeigt, wer wie viel von etwas erhält. Zum Vergleichen kann die Menge pro Person hilfreicher sein als die Gesamtzahl.",
+    "impuls": "Zwei Spielhäuser haben unterschiedlich grosse Bibliotheken. Wie würdest du den Zugang zu Büchern vergleichen?",
+    "befund": "Haus A hat 24 Bücher für zwölf Figuren, Haus B 18 für sechs. Beide begannen mit einem Buch je Figur. A erhielt zwölf zusätzliche Bücher, B ebenfalls zwölf.",
+    "auftrag": "Erprobe deinen Vergleich. Berechne die Mengen pro Figur und erkläre den Unterschied trotz gleich grosser Zuteilung.",
+    "tipp": "Teile jede Büchersumme durch die zugehörige Zahl der Figuren.",
+    "schritt": "Berechne zuerst 24 geteilt durch zwölf.",
+    "beispiel": "A hat zwei Bücher pro Figur, B drei. Dieselben zwölf neuen Bücher verteilen sich in B auf weniger Figuren. Über den übrigen Wohlstand sagt das nichts aus.",
+    "frage": "Beide Gruppen verteilen ihre Papierrollen gleichmässig. In einer Gruppe teilen zehn Kinder 20 Rollen, in der anderen teilen fünf Kinder 15 Rollen. In welcher Gruppe bekommt jedes Kind mehr?",
+    "antworten": [
+      "In der Gruppe mit fünf Kindern bekommt jedes Kind mehr.",
+      "In der Gruppe mit zehn Kindern bekommt jedes Kind mehr."
+    ],
+    "richtig": 0,
+    "warum": "15 Rollen für fünf Kinder ergeben drei Rollen pro Kind. Bei 20 Rollen für zehn Kinder bekommt jedes Kind zwei Rollen.",
+    "wechsel": "Zwei Gruppen mit acht und vier Figuren teilen 36 Marken. Entwirf eine Regel für gleiche Mengen je Figur.",
+    "pruefen": "Für zwölf Figuren gibt es je drei Marken. Die grosse Gruppe erhält 24, die kleine zwölf. So zählt die Gruppengrösse mit.",
+    "grenze": "Ursachen realer Armut lassen sich daraus nicht bestimmen.",
+    "begriff": "Verteilung",
+    "varianten": [
+      "In der Gruppe mit fünf Kindern gibt es pro Kind drei statt zwei Rollen.",
+      "In der Gruppe mit fünf Kindern"
+    ]
+  }
+]

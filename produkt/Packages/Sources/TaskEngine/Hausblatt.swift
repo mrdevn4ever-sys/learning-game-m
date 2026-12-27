@@ -141,40 +141,11 @@ public struct Hausablage: Sendable {
     }
     fileprivate var ziel: URL { Self.datei(in: basis, profil: profil, fach: fach) }
 
-    private func existiert(_ pfad: URL, _ typ: FileAttributeType) throws -> Bool {
-        do {
-            let werte = try FileManager.default.attributesOfItem(atPath: pfad.path)
-            guard werte[.type] as? FileAttributeType == typ else { throw Fehler.datei }
-            if typ == .typeRegular {
-                guard let grösse = werte[.size] as? NSNumber, grösse.int64Value <= 3_000_000 else {
-                    throw Fehler.datei
-                }
-            }
-            return true
-        } catch CocoaError.fileReadNoSuchFile { return false }
-        catch CocoaError.fileNoSuchFile { return false }
+    private var datei: Profilblattdatei {
+        Profilblattdatei(basis: basis, profil: profil, ziel: ziel, grenze: 3_000_000)
     }
-
-    fileprivate func lesen() throws -> Data? {
-        guard try existiert(basis, .typeDirectory) else { throw Fehler.datei }
-        let zeichen = try Reisezeichen.laden(in: basis)
-        guard zeichen.profil == profil, zeichen.löschauftrag == nil else { throw Fehler.profil }
-        guard try existiert(ziel.deletingLastPathComponent(), .typeDirectory),
-              try existiert(ziel, .typeRegular) else { return nil }
-        return try Data(contentsOf: ziel)
-    }
-
-    fileprivate func sichern(_ daten: Data) throws {
-        var ordner = ziel.deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
-        guard try existiert(ordner, .typeDirectory) else { throw Fehler.datei }
-        #if os(iOS)
-        var flags = URLResourceValues()
-        flags.isExcludedFromBackup = true
-        try ordner.setResourceValues(flags)
-        #endif
-        try daten.write(to: ziel, options: [.atomic, .completeFileProtection])
-    }
+    fileprivate func lesen() throws -> Data? { try datei.lesen() }
+    fileprivate func sichern(_ daten: Data) throws { try datei.sichern(daten) }
 
     fileprivate func kodieren(_ blatt: Hausblatt) throws -> Data {
         guard blatt.hinweis == nil, passt(blatt) else { throw Fehler.inhalt }
@@ -246,5 +217,49 @@ public extension Reiseablage {
         hausgenerationen[ort.ziel] = UUID()
         guard try ort.lesen() == neu else { throw Hausablage.Fehler.konflikt }
         return try hausblatt(ort)
+    }
+}
+
+/// Für Hausblatt, Schreibheft und Forscherheft gelten dieselben Datei- und Profilprüfungen.
+struct Profilblattdatei: Sendable {
+    typealias Fehler = Hausablage.Fehler
+    let basis: URL
+    let profil: Bildprofil
+    let ziel: URL
+    let grenze: Int64
+
+    private func existiert(_ pfad: URL, _ typ: FileAttributeType) throws -> Bool {
+        do {
+            let werte = try FileManager.default.attributesOfItem(atPath: pfad.path)
+            guard werte[.type] as? FileAttributeType == typ else { throw Fehler.datei }
+            if typ == .typeRegular {
+                guard let grösse = werte[.size] as? NSNumber, grösse.int64Value <= grenze else {
+                    throw Fehler.datei
+                }
+            }
+            return true
+        } catch CocoaError.fileReadNoSuchFile { return false }
+        catch CocoaError.fileNoSuchFile { return false }
+    }
+
+    func lesen() throws -> Data? {
+        guard try existiert(basis, .typeDirectory) else { throw Fehler.datei }
+        let zeichen = try Reisezeichen.laden(in: basis)
+        guard zeichen.profil == profil, zeichen.löschauftrag == nil else { throw Fehler.profil }
+        guard try existiert(ziel.deletingLastPathComponent(), .typeDirectory),
+              try existiert(ziel, .typeRegular) else { return nil }
+        return try Data(contentsOf: ziel)
+    }
+
+    func sichern(_ daten: Data) throws {
+        var ordner = ziel.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+        guard try existiert(ordner, .typeDirectory) else { throw Fehler.datei }
+        #if os(iOS)
+        var flags = URLResourceValues()
+        flags.isExcludedFromBackup = true
+        try ordner.setResourceValues(flags)
+        #endif
+        try daten.write(to: ziel, options: [.atomic, .completeFileProtection])
     }
 }

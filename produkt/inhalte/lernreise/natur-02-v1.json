@@ -1,0 +1,962 @@
+[
+  {
+    "code": "NMG.2.1.a",
+    "klasse": 1,
+    "titel": "Am Rand des Weihers",
+    "ziel": "Du zeichnest Tiere und Pflanzen an ihren Platz in einem Lebensraum.",
+    "vorwissen": "Du kennst Wasser und Land.",
+    "wissen": "Ein Lebensraum ist der Ort, an dem Tiere oder Pflanzen leben. Eine Wiese ist ein Beispiel.",
+    "impuls": "Die kleine Ente im Bilderbuch schaut über den Weiher. Was könnte sie sehen?",
+    "befund": "Am Rand wächst Schilf. Ein Frosch sitzt davor. Weiter draussen schwimmt ein Blatt der Seerose auf dem Wasser.",
+    "auftrag": "Vergleiche deine Idee mit der Szene. Zeichne den Weiher und erzähle, wo du Tier und Pflanzen einträgst.",
+    "tipp": "Was steht am Rand und was schwimmt weiter draussen?",
+    "schritt": "Male zuerst eine Linie für das Ufer.",
+    "beispiel": "Am Ufer zeichne ich Schilf und davor den Frosch. Das Blatt liegt weiter draussen im Wasser.",
+    "frage": "Im Buch sitzt eine Schnecke unter einem Blatt. Wo hat sie ihren Platz im Bild?",
+    "antworten": [
+      "Sie sitzt auf dem Blatt.",
+      "Sie sitzt unter dem Blatt."
+    ],
+    "richtig": 1,
+    "warum": "Das Blatt ist über der Schnecke. Oben auf dem Blatt wäre ein anderer Platz.",
+    "wechsel": "Auf einer Wiese sitzt ein Käfer auf einer gelben Blume. Daneben wächst Gras. Male oder beschreibe das Bild.",
+    "pruefen": "Ich male den Käfer auf die Blume und das Gras neben die Blume. So stimmt jeder Platz.",
+    "grenze": "Die Buchszene belegt keine eigene Erkundung im Freien.",
+    "begriff": "Lebensraum",
+    "varianten": [
+      "Unter dem Blatt",
+      "Unter einem Blatt",
+      "Die Schnecke sitzt unter dem Blatt"
+    ]
+  },
+  {
+    "code": "NMG.2.1.c",
+    "klasse": 3,
+    "titel": "Besuch an der Hecke",
+    "ziel": "Du hältst Beobachtungen fest und beschreibst, wie ein Tier eine Pflanze nutzt.",
+    "vorwissen": "Du kannst Uhrzeiten ordnen.",
+    "wissen": "Ein Protokoll hält Beobachtungen möglichst genau fest. Oft stehen darin Zeit, Ort und Handlung.",
+    "impuls": "Eine erfundene Klasse beobachtet die Hecke am Pausenplatz. Wozu könnten Tiere sie nutzen?",
+    "befund": "Um neun sitzt eine Amsel auf einem Ast. Um zehn pickt eine Amsel eine Beere vom Strauch. Ob es derselbe Vogel ist, bleibt offen.",
+    "auftrag": "Prüfe deine Idee. Erstelle ein kurzes Protokoll und erkläre zwei Nutzungen der Hecke.",
+    "tipp": "Trenne eine beobachtete Handlung von ihrer Deutung.",
+    "schritt": "Beginne mit der Uhrzeit und dem Ast.",
+    "beispiel": "Um neun sitzt eine Amsel in der Hecke, um zehn pickt eine Amsel eine Beere. Die Hecke bietet Sitzplatz und Nahrung.",
+    "frage": "Im Beobachtungsheft steht, dass um acht Uhr eine Biene zu einer Blüte flog. Was wurde beobachtet?",
+    "antworten": [
+      "Eine Biene flog zu einer Blüte.",
+      "Die Biene kennt jede Blüte."
+    ],
+    "richtig": 0,
+    "warum": "Den Flug zur Blüte konnte man sehen. Ob die Biene jede Blüte kennt, lässt sich daran nicht erkennen.",
+    "wechsel": "Am Apfelbaum ruht mittags ein Spatz. Abends trägt ein Spatz einen Zweig in ein Nest im selben Baum. Schreibe zwei Zeilen in Worten und deute die Nutzung.",
+    "pruefen": "Mittags sitzt ein Spatz im Baum. Abends trägt einer einen Zweig ins Nest. Der Baum dient als Ruheplatz und hier auch als Neststandort.",
+    "grenze": "Vorgegebene Notizen belegen keine selbstständige Beobachtung mit einem Feldstecher.",
+    "begriff": "Protokoll",
+    "varianten": [
+      "Eine Biene flog um acht Uhr zu einer Blüte",
+      "Um acht Uhr flog eine Biene zur Blüte",
+      "Eine Biene flog zur Blüte"
+    ]
+  },
+  {
+    "code": "NMG.2.1.e",
+    "klasse": 5,
+    "titel": "Die Pfeile am Rosenstock",
+    "ziel": "Du stellst Nahrungsbeziehungen mit einheitlichen Pfeilen dar.",
+    "vorwissen": "Du kannst einen Pfeil vom Anfang bis zur Spitze lesen.",
+    "wissen": "Ein Nahrungsnetz verbindet mehrere Nahrungsbeziehungen. Hier zeigt die Spitze jeweils zum fressenden Lebewesen.",
+    "impuls": "Auf einem Rosenstock leben verschiedene kleine Tiere. Wie könnte ein Netz ihrer Nahrung aussehen?",
+    "befund": "Blattläuse saugen Pflanzensaft aus der Rose. Ein Siebenpunkt-Marienkäfer frisst Blattläuse. Auch eine Florfliegenlarve frisst Blattläuse.",
+    "auftrag": "Vergleiche deine Vorstellung. Zeichne alle drei Beziehungen und erkläre, wo sich der Weg verzweigt.",
+    "tipp": "Welches Tier dient zwei anderen als Nahrung?",
+    "schritt": "Zeichne den ersten Pfeil von der Rose zur Blattlaus.",
+    "beispiel": "Bei der Blattlaus beginnen zwei weitere Pfeile. Einer endet beim Käfer und einer bei der Larve. Beide fressen Blattläuse.",
+    "frage": "Eine Raupe frisst ein Blatt. Der Pfeil zeigt vom Futter zum Fresser. Wie verläuft er?",
+    "antworten": [
+      "Er führt vom Blatt zur Raupe.",
+      "Er führt von der Raupe zum Blatt."
+    ],
+    "richtig": 0,
+    "warum": "Die Raupe nimmt das Futter auf. Bei der vereinbarten Richtung zeigt die Spitze zu ihr.",
+    "wechsel": "Eine Amsel frisst einen Wurm und eine Beere. Zeichne beide Pfeile und vergleiche den Treffpunkt mit dem Netz am Rosenstock.",
+    "pruefen": "Von Wurm und Beere führt je ein Pfeil zur Amsel. Hier treffen sich zwei Pfeilspitzen bei einem Fresser.",
+    "grenze": "Das kleine Netz erfasst keine Bestandsänderungen bei veränderter Nahrung.",
+    "begriff": "Nahrungsnetz",
+    "varianten": [
+      "Vom Blatt zur Raupe",
+      "Der Pfeil zeigt vom Blatt zur Raupe",
+      "Der Pfeil beginnt beim Blatt und zeigt zur Raupe"
+    ]
+  },
+  {
+    "code": "NMG.2.2.a",
+    "klasse": 2,
+    "titel": "Die helle Fensterseite",
+    "ziel": "Du stellst dar, in welche Richtung Pflanzen an zwei Lichtplätzen wachsen.",
+    "vorwissen": "Du kannst links und rechts unterscheiden.",
+    "wissen": "Ein Trieb ist ein junger Pflanzenteil, der weiterwächst. Er kann Blätter tragen.",
+    "impuls": "Im Bilderbuch steht ein Bohnentopf am Fenster. In welche Richtung könnte sein Trieb wachsen?",
+    "befund": "Beim ersten Topf fällt das Licht von links ein. Die Spitze neigt sich nach links. Beim zweiten kommt Licht von rechts. Seine Spitze neigt sich nach rechts.",
+    "auftrag": "Vergleiche deine Vermutung mit beiden Fällen. Zeichne bei jedem Topf Licht und Spitze ein.",
+    "tipp": "Beachte die Seite des Fensters.",
+    "schritt": "Zeichne beim ersten Topf links eine Sonne.",
+    "beispiel": "Links zeigt die Spitze nach links, rechts nach rechts. In beiden Bildern neigt sich der Trieb zum Licht.",
+    "frage": "Im Bild kommt das Licht von links. Die Spitze eines Pflanzentriebs zeigt zum Licht. Wohin zeigt die Triebspitze?",
+    "antworten": [
+      "Sie zeigt nach links.",
+      "Sie zeigt nach rechts."
+    ],
+    "richtig": 0,
+    "warum": "Das Licht kommt von links. Die Triebspitze neigt sich in diese Richtung.",
+    "wechsel": "Das Licht kommt im dritten Bild von oben. Der Trieb wächst gerade hoch. Erkläre, wie das zum Muster passt.",
+    "pruefen": "Die Spitze zeigt nach oben und damit auch hier zur Lichtseite.",
+    "grenze": "Die Bilder beweisen keine allgemeine Wachstumsregel für alle Pflanzen.",
+    "begriff": "Trieb",
+    "varianten": [
+      "Nach links",
+      "Zur linken Seite",
+      "Die Triebspitze zeigt nach links"
+    ]
+  },
+  {
+    "code": "NMG.2.2.b",
+    "klasse": 1,
+    "titel": "Ein Haus aus Steinen",
+    "ziel": "Du vermutest, wozu Steine einem Tier dienen, und prüfst deine Idee.",
+    "vorwissen": "Du kannst zwischen und auf unterscheiden.",
+    "wissen": "Ein Unterschlupf ist ein Ort, an dem ein Tier Schutz findet. Das kann eine kleine Höhle sein.",
+    "impuls": "Neben einer Wiese liegt ein Haufen Steine. Wozu könnte eine Eidechse ihn brauchen?",
+    "befund": "Im Bilderbuch liegt die Eidechse auf einem warmen Stein. Als ein Schatten kommt, verschwindet sie in einer engen Lücke.",
+    "auftrag": "Vergleiche deine Idee mit der Geschichte. Erzähle, was die beiden Plätze bieten.",
+    "tipp": "Denke an oben und innen.",
+    "schritt": "Zeige mit der Hand zuerst die flache Oberseite.",
+    "beispiel": "Oben findet die Eidechse Wärme. In der Lücke kann sie sich verstecken.",
+    "frage": "Eine Maus versteckt sich in einem Loch unter einer Wurzel. Was dient als Versteck?",
+    "antworten": [
+      "Das Loch dient als Versteck.",
+      "Die freie Wiese dient als Versteck."
+    ],
+    "richtig": 0,
+    "warum": "Laut Geschichte verschwindet die Maus im Loch. Von der Wiese wird das nicht gesagt.",
+    "wechsel": "Ein Käfer kriecht unter ein trockenes Blatt. Was könnte ihm das Blatt bieten und woran denkst du dabei?",
+    "pruefen": "Das Blatt könnte ihn verdecken, denn er sitzt darunter. Sein genauer Grund bleibt offen.",
+    "grenze": "Der Bilderbuchfall zeigt keine Untersuchung der Lebensbedürfnisse eines Tiers.",
+    "begriff": "Unterschlupf",
+    "varianten": [
+      "Das Loch",
+      "Das Loch unter der Wurzel",
+      "Ein Loch unter einer Wurzel"
+    ]
+  },
+  {
+    "code": "NMG.2.2.c",
+    "klasse": 4,
+    "titel": "Blüten vor dem Laubdach",
+    "ziel": "Du ordnest Beobachtungen nach Jahreszeit und erklärst, wie frühes Blühen zum Standort passt.",
+    "vorwissen": "Du kennst den Wechsel der Jahreszeiten.",
+    "wissen": "Ein Frühblüher bildet schon früh im Jahr Blüten. Im Laubwald kann er die helle Zeit vor dem Blattaustrieb nutzen.",
+    "impuls": "Am Waldboden wächst ein Buschwindröschen. Wann könnte es dort besonders viel Licht erhalten?",
+    "befund": "Im März sind die Äste noch fast kahl. Licht erreicht das blühende Buschwindröschen. Im Mai beschatten viele Baumblätter dieselbe Stelle.",
+    "auftrag": "Vergleiche deine Idee. Zeichne eine Zeile pro Monat mit Baumkrone, Licht und Beobachtung am Boden.",
+    "tipp": "Suche den Monat mit der offenen Krone.",
+    "schritt": "Beginne bei den Ästen im März.",
+    "beispiel": "Im März lassen die kahlen Äste Licht durch. Die frühe Blüte fällt hier in die hellere Zeit am Boden.",
+    "frage": "Im März ist die Baumkrone kahl. Im April trägt sie viele Blätter. Wann lässt die Krone bei gleich starkem Sonnenlicht mehr Licht bis zum Boden durch?",
+    "antworten": [
+      "Im April kommt mehr Licht durch.",
+      "Im März kommt mehr Licht durch."
+    ],
+    "richtig": 1,
+    "warum": "Die vielen Blätter im April halten einen Teil des Lichts auf. Im März fehlen die Blätter und mehr Licht erreicht den Boden.",
+    "wechsel": "Unter einer immergrünen Hecke ist es im März und im Mai gleich schattig. Welche Erklärung aus dem Waldbeispiel passt hier schlechter?",
+    "pruefen": "Ein heller Zeitraum vor dem Blattaustrieb ist hier nicht erkennbar, weil beide Beobachtungen Schatten zeigen.",
+    "grenze": "Zwei Monatsbilder belegen keine vollständige Entwicklung über ein Jahr.",
+    "begriff": "Frühblüher",
+    "varianten": [
+      "Im März",
+      "März",
+      "Wenn die Baumkrone im März kahl ist"
+    ]
+  },
+  {
+    "code": "NMG.2.2.d",
+    "klasse": 3,
+    "titel": "Kies und Waldboden",
+    "ziel": "Du vergleichst Bodenmerkmale zweier Orte und hältst Unterschiede geordnet fest.",
+    "vorwissen": "Du kannst Dinge nach Grösse und Form beschreiben.",
+    "wissen": "Kies besteht aus kleinen Gesteinsstücken. Zwischen den Körnern können Lücken bleiben.",
+    "impuls": "Eine Bilderreise führt vom Bachufer in den Wald. Wie könnte sich der Boden verändern?",
+    "befund": "Am Ufer zeigt eine Nahaufnahme viele runde Steinchen und kaum Blätter. Unter den Bäumen liegen braune Blätter auf dunkler, feiner Erde.",
+    "auftrag": "Vergleiche deine Idee. Zeichne zwei Felder und trage je Oberfläche und sichtbare Körnung ein.",
+    "tipp": "Suche an beiden Orten nach Blättern und Steinchen.",
+    "schritt": "Beginne mit den runden Formen am Ufer.",
+    "beispiel": "Beim Bach zeichne ich grobe Steinchen. Unter den Bäumen zeichne ich Blätter und darunter feine Erde. Die Oberflächen unterscheiden sich.",
+    "frage": "Auf Platz A liegen Kieselsteine, auf Platz B liegt feiner Sand. Wo ist der Boden an der Oberfläche gröber?",
+    "antworten": [
+      "Auf Platz B ist er gröber.",
+      "Auf Platz A ist er gröber."
+    ],
+    "richtig": 1,
+    "warum": "Die Kieselsteine auf Platz A sind grösser als die feinen Sandkörner auf Platz B.",
+    "wechsel": "Auf dem Weg liegen eckige helle Steine, am Bach runde helle Steine. Vergleiche zwei Merkmale.",
+    "pruefen": "Die Farbe ist ähnlich hell. Die Form unterscheidet sich durch Ecken und Rundungen.",
+    "grenze": "Die Bildbeschreibung ersetzt keine Bodenuntersuchung an realen Standorten.",
+    "begriff": "Kies",
+    "varianten": [
+      "Auf Platz A",
+      "Platz A",
+      "Auf dem Platz mit den Kieselsteinen"
+    ]
+  },
+  {
+    "code": "NMG.2.2.f",
+    "klasse": 6,
+    "titel": "Der Weg zurück zum See",
+    "ziel": "Du verknüpfst Erwärmung, Verdunstung und Wolkenbildung in einem Wasserkreislauf.",
+    "vorwissen": "Du kennst Wasser als Flüssigkeit und als Gas.",
+    "wissen": "Kondensation ist der Übergang von Wasserdampf zu flüssigem Wasser. So können in abkühlender Luft winzige Wolkentröpfchen entstehen.",
+    "impuls": "Eine Seezeichnung zeigt Sonne und Wolken. Wie könnte Wasser aus dem See wieder als Regen dorthin gelangen?",
+    "befund": "Die Sonne erwärmt die Oberfläche. Wasser verdunstet. Feuchte Luft steigt auf und kühlt ab. Tröpfchen entstehen. Grosse Tropfen fallen als Regen in den See.",
+    "auftrag": "Prüfe deine Vorstellung. Zeichne einen Kreis mit Pfeilen und markiere die beiden Wechsel des Wasserzustands.",
+    "tipp": "Wo wird Wasser gasförmig und wo wieder flüssig?",
+    "schritt": "Beginne an der erwärmten Seeoberfläche.",
+    "beispiel": "Beim Verdunsten wird Wasser zu Wasserdampf. Bei der Kondensation entstehen Tröpfchen. Regen schliesst hier den Weg zum See.",
+    "frage": "Wasserdampf bildet an einer kühlen Scheibe Tropfen. Welcher Übergang findet statt?",
+    "antworten": [
+      "Der Wasserdampf kondensiert.",
+      "Das flüssige Wasser verdunstet."
+    ],
+    "richtig": 0,
+    "warum": "Beim Kondensieren wird aus Wasserdampf flüssiges Wasser. Beim Verdunsten geschieht das Umgekehrte.",
+    "wechsel": "Über einer Wiese verdunstet Wasser. Regen fällt auf einen Hang und fliesst durch einen Bach zum See. Ergänze zwischen Dampf und Regen einen Vorgang und begründe ihn.",
+    "pruefen": "Der Dampf muss zu Tröpfchen kondensieren, damit in diesem Modell flüssiger Regen entstehen kann.",
+    "grenze": "Der vereinfachte Kreislauf erklärt keine vollständige Wasserbilanz einer Region.",
+    "begriff": "Kondensation",
+    "varianten": [
+      "Kondensation",
+      "Der Wasserdampf wird flüssig",
+      "Der Übergang von gasförmig zu flüssig"
+    ]
+  },
+  {
+    "code": "NMG.2.2.g",
+    "klasse": 5,
+    "titel": "Ein Tümpel im Frühling",
+    "ziel": "Du wertest Auskünfte zu einer Forschungsfrage aus und formulierst eine passende Nachfrage.",
+    "vorwissen": "Du kannst Angaben aus zwei kurzen Texten verbinden.",
+    "wissen": "Eine Forschungsfrage grenzt ein, was man herausfinden will. Sie kann nach der Bedeutung eines bestimmten Ortes für ein Tier fragen.",
+    "impuls": "Eine erfundene Klasse fragt sich, warum Grasfrösche im Frühling zum Wasser kommen. Wie könnte die Antwort lauten?",
+    "befund": "Eine Fachperson erklärt im Lesetext, dass Grasfrösche ihre Eier im Wasser ablegen. Das Weiherprotokoll meldet später schwimmende Kaulquappen.",
+    "auftrag": "Prüfe deine Vermutung mit beiden Angaben. Ordne sie nach Lebensphase und formuliere eine weitere Frage.",
+    "tipp": "Welches Stadium folgt auf das Ei?",
+    "schritt": "Beginne mit der Auskunft zur Eiablage.",
+    "beispiel": "Der Weiher dient der Eiablage und später als Lebensraum der Larven. Mich würde interessieren, wann die Jungfrösche an Land gehen.",
+    "frage": "Ein Bericht erwähnt nur die Tiefe eines Teichs. Welche Frage beantwortet er?",
+    "antworten": [
+      "Wie tief ist der Teich?",
+      "Welche Tierarten leben im Teich?"
+    ],
+    "richtig": 0,
+    "warum": "Eine Tiefenangabe beschreibt das Gewässer. Sie enthält keine Artenliste.",
+    "wechsel": "Ein Text nennt Spalten in einer Mauer als Versteck für Eidechsen. Ein Protokoll meldet Tiere in sonnigen Bereichen. Entwickle eine weitere Frage.",
+    "pruefen": "Wie nutzen Eidechsen sonnige Steine im Tagesverlauf? Das ergänzt die Auskunft zu Verstecken.",
+    "grenze": "Das Formulieren einer Nachfrage belegt kein selbst geführtes Fachgespräch.",
+    "begriff": "Forschungsfrage",
+    "varianten": [
+      "Welche Tiefe hat der Teich?",
+      "Wie tief ist das Wasser im Teich?",
+      "Wie gross ist die Tiefe des Teichs?"
+    ]
+  },
+  {
+    "code": "NMG.2.3.a",
+    "klasse": 1,
+    "titel": "Ein Blatt mehr",
+    "ziel": "Du berichtest, wie eine kleine Pflanze weitergewachsen ist.",
+    "vorwissen": "Du kannst bis vier zählen.",
+    "wissen": "Wachstum bedeutet, dass etwas grösser wird. Bei einer Pflanze können auch neue Blätter dazukommen.",
+    "impuls": "Im Bilderbuch steht eine Bohne im Topf. Was könnte nach einigen Tagen anders aussehen?",
+    "befund": "Am Montag trägt die Pflanze zwei Blätter. Am Freitag sind am selben Stängel drei Blätter zu sehen.",
+    "auftrag": "Prüfe deine Idee. Male die Bohne zweimal und erzähle von dem neuen Blatt.",
+    "tipp": "Zähle die Blätter an beiden Tagen.",
+    "schritt": "Male zuerst den Stängel mit zwei Blättern.",
+    "beispiel": "Am Freitag male ich drei Blätter. Eines ist seit Montag dazugekommen.",
+    "frage": "Am Dienstag hat eine Pflanze drei Blätter. Am Samstag hat sie vier. Was hat sich verändert?",
+    "antworten": [
+      "Die Pflanze hat ein Blatt weniger.",
+      "Die Pflanze hat ein Blatt mehr."
+    ],
+    "richtig": 1,
+    "warum": "Vier sind eins mehr als drei. Am Samstag zählst du also ein Blatt mehr.",
+    "wechsel": "Ein Küken reicht im ersten Bild bis zum unteren Strich. Später reicht es am gleichen Massstab bis zum höheren Strich. Beschreibe den Wechsel.",
+    "pruefen": "Das Küken ist grösser geworden. Es reicht jetzt weiter hinauf.",
+    "grenze": "Zwei vorgegebene Bilder sind keine eigene Beobachtung über mehrere Tage.",
+    "begriff": "Wachstum",
+    "varianten": [
+      "Die Pflanze hat jetzt ein Blatt mehr",
+      "Ein Blatt ist dazugekommen",
+      "Die Zahl der Blätter steigt von drei auf vier"
+    ]
+  },
+  {
+    "code": "NMG.2.3.b",
+    "klasse": 2,
+    "titel": "Zwischen Raupe und Falter",
+    "ziel": "Du zeichnest drei Schritte in der Entwicklung eines Schmetterlings.",
+    "vorwissen": "Du kannst Bilder zeitlich ordnen.",
+    "wissen": "Die Puppe ist beim Schmetterling die Stufe zwischen Raupe und erwachsenem Falter. In ihr verändert sich der Körper stark.",
+    "impuls": "Im Gartenbuch frisst eine Raupe an einem Blatt. Wie könnte die Geschichte weitergehen?",
+    "befund": "Auf der nächsten Seite hängt eine Puppe am Zweig. Später kommt ein Falter mit Flügeln aus der Hülle.",
+    "auftrag": "Vergleiche deine Idee. Zeichne drei kleine Bilder und erkläre, was sich verändert.",
+    "tipp": "Überlege, wo die Flügel zu sehen sind.",
+    "schritt": "Beginne mit einer langen Raupe.",
+    "beispiel": "Ich male die Raupe am Blatt, dann die Puppe am Zweig und zum Schluss den Falter mit Flügeln.",
+    "frage": "Im Text kommt nach dem Ei die Raupe und nach der Raupe die Puppe. Was folgt direkt auf das Ei?",
+    "antworten": [
+      "Die Raupe folgt auf das Ei.",
+      "Die Puppe folgt auf das Ei."
+    ],
+    "richtig": 0,
+    "warum": "Zwischen Ei und Puppe liegt die Zeit als Raupe.",
+    "wechsel": "Beim Apfelbaum zeigt ein Buch zuerst eine Blüte, danach einen kleinen und später einen grossen Apfel. Zeichne die Folge und beschreibe die Veränderung.",
+    "pruefen": "Aus der Blüte entwickelt sich eine Frucht. Der kleine Apfel wächst weiter.",
+    "grenze": "Die Zeichnung belegt keine Beobachtung einer vollständigen Verwandlung in der Natur.",
+    "begriff": "Puppe",
+    "varianten": [
+      "Die Raupe",
+      "Raupe",
+      "Nach dem Ei kommt die Raupe"
+    ]
+  },
+  {
+    "code": "NMG.2.3.c",
+    "klasse": 3,
+    "titel": "Küken und Kätzchen",
+    "ziel": "Du vergleichst die Entwicklung von Jungtieren vor dem Schlüpfen oder der Geburt.",
+    "vorwissen": "Du kennst Huhn und Katze.",
+    "wissen": "Schlüpfen bedeutet, dass ein Jungtier aus seiner Eihülle herauskommt. Ein Küken öffnet dazu die Schale.",
+    "impuls": "Im Tierbuch beginnen zwei Geschichten über Nachwuchs. Wo könnten sich die jungen Tiere zuerst entwickeln?",
+    "befund": "Das Huhn legt ein Ei und brütet es aus. Das Küken schlüpft. Das Kätzchen wächst im Körper der Mutter heran und kommt lebend zur Welt.",
+    "auftrag": "Prüfe deine Idee. Lege für beide Tiere in Worten fest, wo sie heranwachsen und wie sie zur Welt kommen.",
+    "tipp": "Vergleiche das Ei im Nest mit dem Körper der Mutter.",
+    "schritt": "Beschreibe zuerst das Küken vor dem Schlüpfen.",
+    "beispiel": "Das Küken entwickelt sich im gelegten Ei. Das Kätzchen bleibt bis zur Geburt im Körper der Katze.",
+    "frage": "Eine Ente legt ein Ei ins Nest. Daraus kommt ein Junges. Was geschieht?",
+    "antworten": [
+      "Das Entenküken wird lebend aus dem Mutterleib geboren.",
+      "Das Entenküken schlüpft."
+    ],
+    "richtig": 1,
+    "warum": "Das beschriebene Junge verlässt ein gelegtes Ei. Das nennt man Schlüpfen.",
+    "wechsel": "Ein Kalb wächst bis zur Geburt in der Kuh. Ein Spatz schlüpft im Nest. Ordne beide den Beispielen zu und begründe.",
+    "pruefen": "Das Kalb ähnelt beim Start dem Kätzchen, der Spatz dem Küken. Entscheidend ist der Entwicklungsort.",
+    "grenze": "Die Beispiele decken keine weiteren Fortpflanzungsformen ab.",
+    "begriff": "Schlüpfen",
+    "varianten": [
+      "Das Küken schlüpft",
+      "Das Entenküken schlüpft aus dem Ei",
+      "Ein Junges schlüpft aus dem Ei"
+    ]
+  },
+  {
+    "code": "NMG.2.3.e",
+    "klasse": 5,
+    "titel": "Die ersten Wochen im Igelnest",
+    "ziel": "Du erstellst einen Steckbrief zur Fortpflanzung und Entwicklung eines Säugetiers.",
+    "vorwissen": "Du kannst mehrere Zeitangaben ordnen.",
+    "wissen": "Die Tragzeit reicht von der Befruchtung bis zur Geburt. Beim europäischen Igel dauert sie ungefähr vier bis fünf Wochen.",
+    "impuls": "Eine Igelgeschichte zeigt Junge auf ihrem ersten Ausflug. Was könnten sie zu dieser Zeit schon fressen?",
+    "befund": "Die Igelin bringt lebende Junge zur Welt. Nach drei bis vier Wochen erkunden sie die Umgebung und fressen dort auch kleine Tiere. Sie trinken etwa fünf bis sechs Wochen Muttermilch.",
+    "auftrag": "Prüfe deine Idee. Entwirf einen Steckbrief mit Tragzeit, Geburt und dem Wechsel der Nahrung.",
+    "tipp": "Vergleiche die Zeit des ersten Ausflugs mit der Zeit der Milch.",
+    "schritt": "Schreibe die Zeit vor der Geburt separat auf.",
+    "beispiel": "Nach etwa vier bis fünf Wochen Tragzeit werden die Jungen geboren. Beim ersten Ausflug können sie schon Insekten fressen und weiterhin Milch trinken.",
+    "frage": "Ein Jungtier trinkt in den ersten sechs Wochen Milch. Ab Woche vier frisst es zusätzlich feste Nahrung. Was gilt für Woche fünf?",
+    "antworten": [
+      "Das Tier erhält nur Milch.",
+      "Beide Nahrungsarten kommen vor."
+    ],
+    "richtig": 1,
+    "warum": "Woche fünf liegt nach dem ersten festen Futter und noch in der Milchzeit.",
+    "wechsel": "Im Nestprotokoll steht, dass ein Junges mit vier Wochen Käfer frisst. Erkläre, welche Information zum Ende der Milchzeit fehlt.",
+    "pruefen": "Es fehlt die Angabe, wann das Junge aufhört, Milch zu trinken. Käfer allein belegen kein Ende der Milchzeit.",
+    "grenze": "Ein Igelsteckbrief erfasst keine Entwicklung aller Säugetiere.",
+    "begriff": "Tragzeit",
+    "varianten": [
+      "Milch und feste Nahrung",
+      "Das Jungtier trinkt Milch und frisst feste Nahrung",
+      "Es bekommt Milch und feste Nahrung"
+    ]
+  },
+  {
+    "code": "NMG.2.3.f",
+    "klasse": 6,
+    "titel": "Wenn der Ruderschwanz schwindet",
+    "ziel": "Du beschreibst die Verwandlung des Grasfroschs und den Wechsel seiner Atemorgane.",
+    "vorwissen": "Du kannst Körpermerkmale in einer Bildfolge verfolgen.",
+    "wissen": "Metamorphose bedeutet eine tiefgreifende Verwandlung der Körperform während der Entwicklung. Dabei können sich auch innere Organe verändern.",
+    "impuls": "Im Teichalbum schwimmt eine Kaulquappe mit langem Schwanz. Wie könnte sich ihre Atmung auf dem Weg zum Frosch verändern?",
+    "befund": "Aus dem Ei schlüpft eine Larve mit Kiemen. Später wachsen Beine und die Lungen entwickeln sich. Der Schwanz bildet sich zurück. Auch die Haut hilft dem Frosch beim Atmen.",
+    "auftrag": "Prüfe deine Idee. Beschrifte in Worten drei Entwicklungsbilder mit Form und Atmung.",
+    "tipp": "Trenne sichtbare Merkmale und Angaben zu inneren Organen.",
+    "schritt": "Beginne bei der Larve nach dem Schlüpfen.",
+    "beispiel": "Die frühe Kaulquappe hat Schwanz und Kiemen. Während Beine wachsen, entwickeln sich Lungen. Der Jungfrosch atmet über Lunge und Haut.",
+    "frage": "Eine Karte nennt Kiemen für die frühe Larve und Lungen für den Jungfrosch. Welche Atemorgane nennt sie für die frühe Larve?",
+    "antworten": [
+      "Sie nennt Kiemen.",
+      "Sie nennt Lungen."
+    ],
+    "richtig": 0,
+    "warum": "Die Karte ordnet der frühen Larve Kiemen zu. Die Lungen gehören zur späteren Beschreibung.",
+    "wechsel": "Eine Zeichnung zeigt vier Beine und einen kurzen Schwanzrest. Ordne sie zwischen eine beinlose Larve und einen schwanzlosen Jungfrosch ein.",
+    "pruefen": "Die Beine sind schon da, der Schwanz ist noch nicht ganz zurückgebildet. Das ist eine Zwischenstufe.",
+    "grenze": "Die Bildfolge belegt keine Beobachtung lebender Amphibien über längere Zeit.",
+    "begriff": "Metamorphose",
+    "varianten": [
+      "Kiemen",
+      "Die Kiemen",
+      "Die frühe Larve hat Kiemen"
+    ]
+  },
+  {
+    "code": "NMG.2.4.a",
+    "klasse": 2,
+    "titel": "Federn im Tieralbum",
+    "ziel": "Du findest an zwei Tieren ein gemeinsames Merkmal und einen Unterschied.",
+    "vorwissen": "Du kennst Flügel und Schnabel.",
+    "wissen": "Das Gefieder besteht aus den Federn eines Vogels. Federn können verschiedene Farben haben.",
+    "impuls": "Im Tieralbum sind eine weisse Gans und eine schwarze Amsel abgebildet. Was könnten sie gemeinsam haben?",
+    "befund": "Bei beiden Tieren erkennt man Federn und einen Schnabel. Bei der Gans sind die Federn weiss, bei der Amsel schwarz.",
+    "auftrag": "Prüfe deine Idee. Erzähle, was bei beiden gleich und was verschieden ist.",
+    "tipp": "Schau auf die Bedeckung des Körpers.",
+    "schritt": "Sage zuerst, was du bei beiden siehst.",
+    "beispiel": "Beide haben ein Gefieder und einen Schnabel. Die Farbe des Gefieders ist hier verschieden.",
+    "frage": "Die Bilder zeigen einen Spatz mit Federn und eine Katze mit Fell. Wer hat ein Gefieder?",
+    "antworten": [
+      "Der Spatz hat ein Gefieder.",
+      "Die Katze hat ein Gefieder."
+    ],
+    "richtig": 0,
+    "warum": "Federn bilden das Gefieder. Das Fell der Katze besteht aus Haaren.",
+    "wechsel": "Eine braune und eine weisse Ente haben beide breite Schnäbel. Vergleiche Form und Farbe in diesem Beispiel.",
+    "pruefen": "Die Schnäbel sind beide breit. Die Enten haben verschiedene Farben.",
+    "grenze": "Der Bildvergleich belegt keine sichere Bestimmung unbekannter Tierarten.",
+    "begriff": "Gefieder",
+    "varianten": [
+      "Der Spatz",
+      "Spatz",
+      "Der Spatz trägt ein Gefieder"
+    ]
+  },
+  {
+    "code": "NMG.2.4.c",
+    "klasse": 4,
+    "titel": "Die Lupe im Blätterbuch",
+    "ziel": "Du vergleichst vergrösserte Blattmerkmale mit Einträgen in einem Bestimmungsbuch.",
+    "vorwissen": "Du kannst Formen genau beschreiben.",
+    "wissen": "Der Blattrand ist die äussere Begrenzung eines Blattes. Er kann glatt sein oder wie eine kleine Säge Zähne tragen.",
+    "impuls": "Zwei ovale Blätter wirken in der Ferne gleich. Welches Detail könnte eine Lupe verraten?",
+    "befund": "In der Vergrösserung hat Blatt A kleine Zähne, Blatt B eine glatte Kante. Das erfundene Buch nennt den ersten Rand gesägt, den zweiten ganzrandig.",
+    "auftrag": "Prüfe deine Idee. Zeichne beide Ränder gross und ordne die Wörter aus dem Buch zu.",
+    "tipp": "Betrachte die Kante statt der ovalen Grundform.",
+    "schritt": "Zeichne für A kurze Zacken.",
+    "beispiel": "A hat einen gesägten Rand. B ist ganzrandig. Beide Blätter bleiben in der Grundform oval.",
+    "frage": "Im Bestimmungsschlüssel steht, dass ein ganzrandiges Blatt einen glatten Rand hat. Welches Blatt ist ganzrandig?",
+    "antworten": [
+      "Das Blatt mit vielen Zähnen am Rand ist ganzrandig.",
+      "Das Blatt mit glattem Rand ist ganzrandig."
+    ],
+    "richtig": 1,
+    "warum": "Ein ganzrandiges Blatt hat einen glatten Rand ohne Zähne.",
+    "wechsel": "Ein anderes Buch nennt Haare am Rand bewimpert. Blatt C trägt dort feine Haare, Blatt D keine. Beschreibe die Zuordnung.",
+    "pruefen": "C ist laut Buch bewimpert. Bei D fehlt das dafür nötige Merkmal.",
+    "grenze": "Ein beschriebener Lupenblick belegt keinen praktischen Umgang mit dem Instrument.",
+    "begriff": "Blattrand",
+    "varianten": [
+      "Das Blatt mit glattem Rand",
+      "Das Blatt mit einem glatten, ungeteilten Rand",
+      "Das Blatt mit dem glatten Rand"
+    ]
+  },
+  {
+    "code": "NMG.2.4.d",
+    "klasse": 3,
+    "titel": "Schaufeln unter der Wiese",
+    "ziel": "Du erklärst, wie der Körperbau eines Tiers zum Leben in seinem Lebensraum passt.",
+    "vorwissen": "Du kennst Erde und unterirdische Gänge.",
+    "wissen": "Eine Anpassung ist hier ein Merkmal, das in einem Lebensraum nützlich ist. Schwimmhäute helfen etwa beim Schwimmen.",
+    "impuls": "Ein Maulwurf lebt in engen Gängen unter einer Wiese. Welche Form der Vorderfüsse könnte ihm helfen?",
+    "befund": "Die Nahansicht zeigt breite Vorderfüsse mit kräftigen Krallen. Im nächsten Bild schiebt der Maulwurf damit lockere Erde zur Seite.",
+    "auftrag": "Vergleiche deine Vorstellung. Zeichne den Fuss und erkläre, was Form und Einsatz verbindet.",
+    "tipp": "Welches Werkzeug hat ebenfalls eine breite Fläche?",
+    "schritt": "Beginne mit einer breiten Handfläche.",
+    "beispiel": "Die breiten Füsse wirken beim Graben wie Schaufeln. Sie schieben Erde für den Gang weg.",
+    "frage": "Eine Ente drückt mit den Schwimmhäuten an ihren Füssen Wasser nach hinten. Wobei helfen ihr die Schwimmhäute?",
+    "antworten": [
+      "Die Häute helfen beim Schwimmen.",
+      "Die Häute helfen beim Graben von Gängen."
+    ],
+    "richtig": 0,
+    "warum": "Wenn die Ente Wasser nach hinten drückt, bewegt sie sich im Wasser vorwärts. So helfen ihr die Schwimmhäute beim Schwimmen.",
+    "wechsel": "Ein Specht stützt sich am Baumstamm auf steife Schwanzfedern. Erkläre die Verbindung zum Standort.",
+    "pruefen": "Die steifen Federn geben dem Specht am steilen Stamm zusätzlichen Halt.",
+    "grenze": "Ein Einzelmerkmal erklärt keine Entstehung von Anpassungen über Generationen.",
+    "begriff": "Anpassung",
+    "varianten": [
+      "Beim Schwimmen",
+      "Beim Vorwärtskommen im Wasser",
+      "Sie helfen der Ente, vorwärts zu schwimmen"
+    ]
+  },
+  {
+    "code": "NMG.2.4.e",
+    "klasse": 5,
+    "titel": "Das eigene Blätterarchiv",
+    "ziel": "Du entwickelst eine Ordnung für Pflanzenproben und begründest dein Kriterium.",
+    "vorwissen": "Du kannst zwei sichtbare Eigenschaften vergleichen.",
+    "wissen": "Ein Kriterium ist ein Merkmal, nach dem man entscheidet. Die Blattform kann zum Beispiel eine Gruppe bestimmen.",
+    "impuls": "Im Schularchiv liegen drei Blattkarten durcheinander. Wie würdest du sie in zwei Gruppen aufteilen?",
+    "befund": "A ist rund und glatt berandet. B ist lang und glatt berandet. C ist rund und hat Zähne am Rand.",
+    "auftrag": "Prüfe deine Idee an allen Karten. Benenne zwei Gruppen, ordne jede Karte einmal zu und begründe deine Wahl.",
+    "tipp": "Bleibe bei einem Merkmal für beide Gruppen.",
+    "schritt": "Vergleiche zuerst A und B.",
+    "beispiel": "Nach der Form kommen A und C zu den runden Blättern. B kommt zu den langen. Die Randform spielt dabei keine Rolle.",
+    "frage": "Auf den Karten X und Y sind ovale Blätter abgebildet. Karte Z zeigt ein herzförmiges Blatt. Welche Karten gehören nach der Blattform zusammen?",
+    "antworten": [
+      "X und Z bilden ein Paar.",
+      "X und Y bilden ein Paar."
+    ],
+    "richtig": 1,
+    "warum": "Die Blätter auf X und Y sind beide oval. Das Blatt auf Z hat eine andere Form.",
+    "wechsel": "D ist rot und klein, E rot und gross, F gelb und gross. Finde zwei verschiedene Paarbildungen und nenne die Regel.",
+    "pruefen": "Nach Farbe gehören D und E zusammen, nach Grösse E und F. Das Merkmal bestimmt das Paar.",
+    "grenze": "Die eigene Sortierung belegt keine Kenntnis biologischer Verwandtschaft.",
+    "begriff": "Kriterium",
+    "varianten": [
+      "X und Y",
+      "Die Karten X und Y",
+      "Karte X und Karte Y"
+    ]
+  },
+  {
+    "code": "NMG.2.4.f",
+    "klasse": 6,
+    "titel": "Der Schlüssel für die Pflanzenkarten",
+    "ziel": "Du nutzt einen vorgegebenen botanischen Schlüssel und erklärst deine Zuordnung.",
+    "vorwissen": "Du kannst einer Regel mit zwei Möglichkeiten folgen.",
+    "wissen": "Eine krautige Pflanze bildet keine dauerhaften verholzten oberirdischen Triebe. Bei Gehölzen bleiben verholzte Teile über Jahre erhalten.",
+    "impuls": "Eine Sammlung soll Gehölze und krautige Pflanzen trennen. Welches Merkmal wäre verlässlicher als die Höhe?",
+    "befund": "Der Schlüssel fragt nach bleibenden holzigen Trieben. Der kleine Rosenstrauch besitzt solche Triebe. Die hohe Sonnenblume hat keine dauerhaft verholzten Triebe.",
+    "auftrag": "Prüfe deine Idee und ordne beide Beispiele mit dem Schlüssel ein. Erkläre, warum die Höhe täuschen kann.",
+    "tipp": "Suche das Merkmal, das über Jahre bleibt.",
+    "schritt": "Beginne mit der kleineren Pflanze.",
+    "beispiel": "Der Rosenstrauch ist trotz seiner geringen Höhe ein Gehölz. Die hohe Sonnenblume zählt hier zu den krautigen Pflanzen.",
+    "frage": "Laut Bestimmungsschlüssel zählen Pflanzen mit dauerhaft verholzten Ästen zu den Gehölzen. Eine Hasel hat solche Äste. Zu welcher Gruppe gehört sie?",
+    "antworten": [
+      "Sie gehört zu den Gehölzen.",
+      "Sie gehört zu den krautigen Pflanzen."
+    ],
+    "richtig": 0,
+    "warum": "Die verholzten Äste der Hasel bleiben über mehrere Jahre erhalten. Damit erfüllt die Hasel das Merkmal für Gehölze.",
+    "wechsel": "Eine Karte nennt nur gelbe Blüten und einen kurzen Stängel. Erkläre, welche Angabe für den Schlüssel fehlt.",
+    "pruefen": "Es fehlt die Information, ob dauerhafte holzige Triebe vorhanden sind. Die Blütenfarbe hilft dabei nicht.",
+    "grenze": "Der Zweigruppenschlüssel reicht nicht zur Bestimmung einzelner Pflanzenarten.",
+    "begriff": "krautige Pflanze",
+    "varianten": [
+      "Zu den Gehölzen",
+      "Gehölze",
+      "Die Hasel ist ein Gehölz"
+    ]
+  },
+  {
+    "code": "NMG.2.5.a",
+    "klasse": 1,
+    "titel": "Die Spur im alten Boden",
+    "ziel": "Du erzählst eine Geschichte der Erde in der richtigen Reihenfolge nach.",
+    "vorwissen": "Du verstehst die Wörter früher und heute.",
+    "wissen": "Eine Spur ist ein Zeichen, das etwas zurücklässt. Ein Fuss kann einen Abdruck im weichen Boden hinterlassen.",
+    "impuls": "Im Buch sieht ein Kind einen grossen Fussabdruck im Fels. Was könnte lange vorher passiert sein?",
+    "befund": "Vor sehr langer Zeit lief ein Dinosaurier über weichen Boden. Sein Abdruck blieb erhalten. Der Boden wurde zu festem Stein. Heute schaut das Kind die Spur an.",
+    "auftrag": "Vergleiche deine Idee. Erzähle vom Tier bis zum Kind und zeige, was lange her ist.",
+    "tipp": "Wer machte den Abdruck und wer sieht ihn heute?",
+    "schritt": "Beginne mit dem weichen Boden.",
+    "beispiel": "Zuerst lief das Tier dort. Viel später war die Spur im Stein. Heute sieht das Kind den Abdruck.",
+    "frage": "Eine Muschel lebte vor langer Zeit. Heute wird ihr Abdruck gefunden. Was geschah zuerst?",
+    "antworten": [
+      "Die Muschel lebte vor langer Zeit.",
+      "Der Abdruck wurde gefunden."
+    ],
+    "richtig": 0,
+    "warum": "Die Muschel war vor dem Fund da. Heute findet man ihre Spur.",
+    "wechsel": "Ein Blatt fällt in Schlamm. Sein Abdruck bleibt im Gestein erhalten. Später bestaunt ihn eine Klasse. Erzähle von früher bis heute.",
+    "pruefen": "Zuerst fiel das Blatt in den Schlamm. Nach langer Zeit konnte die Klasse die Spur im Stein sehen.",
+    "grenze": "Die Erzählfolge belegt keine Vorstellung von der Dauer einer Million Jahre.",
+    "begriff": "Spur",
+    "varianten": [
+      "Zuerst lebte die Muschel",
+      "Die Muschel lebte",
+      "Die Muschel lebte vor dem Fund"
+    ]
+  },
+  {
+    "code": "NMG.2.5.b",
+    "klasse": 3,
+    "titel": "Zwei Ideen zu alten Zähnen",
+    "ziel": "Du vermutest, wie sich Lebewesen verändert haben könnten, und prüfst eine zweite Erklärung.",
+    "vorwissen": "Du kannst zwei Formen vergleichen.",
+    "wissen": "Eine Vermutung ist eine mögliche Erklärung, die noch geprüft werden muss. Ein einzelner Fund kann mehrere Deutungen zulassen.",
+    "impuls": "Im erfundenen Museum liegen Tierzähne aus zwei Zeiten. Wie könnte man eine Veränderung der Zahnform erklären?",
+    "befund": "Die älteren Zähne sind spitz, die jüngeren breit. Feli vermutet eine Veränderung über viele Generationen. Noel denkt an zwei verschiedene Tiergruppen.",
+    "auftrag": "Vergleiche deine Idee mit beiden Stimmen. Sage, was die Formen zeigen und welche Frage offenbleibt.",
+    "tipp": "Unterscheide den sichtbaren Unterschied von der Verwandtschaft.",
+    "schritt": "Beschreibe zuerst die älteren Zähne.",
+    "beispiel": "Die älteren Funde sind spitz. Ob die späteren Tiere von den früheren abstammen, lässt sich damit allein nicht entscheiden.",
+    "frage": "Eine ältere Muschelschale ist glatt, eine jüngere ist gerippt. Was kann man direkt beobachten?",
+    "antworten": [
+      "Die ältere Muschel ist eine direkte Vorfahrin der jüngeren.",
+      "Die Oberflächen sind verschieden."
+    ],
+    "richtig": 1,
+    "warum": "Man kann die glatte und die gerippte Oberfläche sehen. Daraus allein lässt sich keine direkte Abstammung ableiten.",
+    "wechsel": "Im zweiten Schaukasten liegen ein kleines altes und ein grosses jüngeres Blatt. Erfinde zwei Deutungen des Unterschieds.",
+    "pruefen": "Es könnten verschiedene Pflanzenarten sein. Auch verschieden weit gewachsene Blätter derselben Art wären möglich.",
+    "grenze": "Die Prüfung zweier Ideen belegt keine Rekonstruktion einer Abstammungslinie.",
+    "begriff": "Vermutung",
+    "varianten": [
+      "Eine Schale ist glatt, die andere gerippt",
+      "Man sieht eine glatte und eine gerippte Oberfläche",
+      "Die Schalen haben unterschiedliche Oberflächen"
+    ]
+  },
+  {
+    "code": "NMG.2.5.c",
+    "klasse": 4,
+    "titel": "Die Zeit zwischen zwei Funden",
+    "ziel": "Du vergleichst deine Zeitvorstellung mit einer Museumsangabe und beschreibst den Abstand.",
+    "vorwissen": "Du kannst ganze Millionen vergleichen.",
+    "wissen": "Ein Fossil ist ein erhaltener Rest oder eine Spur eines Lebewesens aus der Erdgeschichte. Auch ein alter Fussabdruck kann ein Fossil sein.",
+    "impuls": "Eine Ausstellung zeigt Dinosaurierspuren aus dem Jura und Meeresmuscheln aus Luzern. Was könnte älter sein?",
+    "befund": "Die Spuren von Courtedoux sind etwa 152 Millionen Jahre alt. Die Luzerner Muscheln sind rund 20 Millionen Jahre alt.",
+    "auftrag": "Vergleiche deine Idee mit den Angaben. Ordne die Funde und bestimme den ungefähren Zeitabstand.",
+    "tipp": "Bei Altersangaben liegt die grössere Zahl weiter zurück.",
+    "schritt": "Ziehe die kleinere Millionenzahl von der grösseren ab.",
+    "beispiel": "Die Dinosaurierspuren sind älter. Zwischen beiden Zeitpunkten liegen rund 132 Millionen Jahre.",
+    "frage": "Fund X ist acht Millionen Jahre alt, Fund Y drei Millionen. Welcher Fund ist jünger?",
+    "antworten": [
+      "Fund X ist jünger.",
+      "Fund Y ist jünger."
+    ],
+    "richtig": 1,
+    "warum": "Drei Millionen Jahre liegen näher an heute als acht Millionen Jahre.",
+    "wechsel": "Ein Muschelabdruck ist zwölf Millionen Jahre alt, ein Blattabdruck sieben Millionen. Erkläre die Reihenfolge und den Abstand.",
+    "pruefen": "Der Muschelabdruck ist älter. Der Abstand beträgt fünf Millionen Jahre, weil zwölf minus sieben fünf ergibt.",
+    "grenze": "Der Vergleich zweier Alter zeigt keine eigenständige Datierung von Fossilien.",
+    "begriff": "Fossil",
+    "varianten": [
+      "Fund Y",
+      "Der drei Millionen Jahre alte Fund",
+      "Der jüngere Fund ist Y"
+    ]
+  },
+  {
+    "code": "NMG.2.5.d",
+    "klasse": 5,
+    "titel": "Die sprechende Dinosaurierspur",
+    "ziel": "Du unterscheidest belegte und erfundene Aussagen über die Erdgeschichte anhand ihrer Herkunft.",
+    "vorwissen": "Du kannst einen Fundhinweis von einer Geschichte unterscheiden.",
+    "wissen": "Ein Beleg ist ein überprüfbarer Hinweis für eine Aussage. Ein vermessener Abdruck kann zum Beispiel etwas über die Fussgrösse verraten.",
+    "impuls": "Ein Comic und ein Museumsbericht erzählen vom selben Dinosaurierfund. Welche Einzelheiten könnten sich überprüfen lassen?",
+    "befund": "Der Bericht nennt den Fundort und die gemessene Spurbreite. Im Comic ruft ein Dinosaurier seinen Namen und verrät sein Lieblingslied. Beides hat die Autorin erfunden.",
+    "auftrag": "Prüfe deine Idee nach Fundbezug und Herkunft. Ordne Breite und Lied ein und begründe.",
+    "tipp": "Was könnte jemand am Fund erneut messen?",
+    "schritt": "Suche den Satz über die Autorin.",
+    "beispiel": "Die Spurbreite ist am Fund überprüfbar. Das Lieblingslied ist eine Erfindung. Ein Abdruck verrät keinen Liedtitel.",
+    "frage": "Ein Bericht nennt eine vermessene Schale. Ein Märchen erfindet ihre Wünsche. Was ist durch Messen überprüfbar?",
+    "antworten": [
+      "Die Breite der Schale ist überprüfbar.",
+      "Der Wunsch der Schale ist überprüfbar."
+    ],
+    "richtig": 0,
+    "warum": "Ein Massstab erfasst eine Länge. Wünsche aus der Erzählung lassen sich so nicht nachweisen.",
+    "wechsel": "Eine Infotafel zeigt den Fundort eines Blatts und daneben eine frei erfundene Blätterfee. Wie würdest du die Bilder beschriften?",
+    "pruefen": "Ich kennzeichne den Ort als Fundangabe und die Fee als Fantasiefigur, weil sie der Zeichner ergänzt hat.",
+    "grenze": "Die Unterscheidung prüft keine unabhängige Überprüfung des Museumsberichts.",
+    "begriff": "Beleg",
+    "varianten": [
+      "Die Breite der Schale",
+      "Die Schalenbreite",
+      "Man kann die Breite der Schale nachmessen"
+    ]
+  },
+  {
+    "code": "NMG.2.5.e",
+    "klasse": 6,
+    "titel": "Drei Abschnitte der Erdgeschichte",
+    "ziel": "Du ordnest Ereignisse in Erdzeitalter ein und stellst Zeitabstände im Massstab dar.",
+    "vorwissen": "Du kannst mit Millionenzahlen rechnen.",
+    "wissen": "Ein Zeitmassstab legt fest, wie viel Zeit ein Abschnitt einer Linie darstellt. Gleich lange Abschnitte stehen für gleich lange Zeiträume.",
+    "impuls": "Ein Spielmuseum plant einen Zeitstreifen mit Funden aus Trias, Jura und Kreide. Wie könnten die drei Funde verteilt sein?",
+    "befund": "Die Karten nennen einen Triasfund vor 220, einen Jurafund vor 160 und einen Kreidefund vor 100 Millionen Jahren. Ein Feld entspricht 20 Millionen Jahren.",
+    "auftrag": "Prüfe deine Idee. Setze den ältesten Fund an den Anfang und zeichne die weiteren in passenden Abständen ein.",
+    "tipp": "Rechne zuerst die Zeit zwischen zwei Funden aus.",
+    "schritt": "Vergleiche 220 mit 160 Millionen Jahren.",
+    "beispiel": "Vom Triasfund zum Jurafund vergehen 60 Millionen Jahre, also drei Felder. Zum Kreidefund folgen wieder drei Felder. Das sind Fundabstände, keine Periodenlängen.",
+    "frage": "Auf einem Zeitstrahl entspricht die Breite eines Feldes zehn Millionen Jahren. Zwei Funde liegen vierzig Millionen Jahre auseinander. Wie gross ist ihr Abstand auf dem Zeitstrahl?",
+    "antworten": [
+      "Der Abstand beträgt zwei Feldbreiten.",
+      "Der Abstand beträgt vier Feldbreiten."
+    ],
+    "richtig": 1,
+    "warum": "Viermal zehn Millionen Jahre ergeben vierzig Millionen Jahre. Zwei Feldbreiten entsprächen zwanzig Millionen Jahren.",
+    "wechsel": "Bei gleichem Massstab von zehn Millionen Jahren je Feld liegen zwei Funde 30 und 80 Millionen Jahre zurück. Ordne und zeichne sie.",
+    "pruefen": "Der ältere Fund liegt 80 Millionen Jahre zurück. Fünf Felder später folgt der jüngere, denn der Abstand beträgt 50 Millionen Jahre.",
+    "grenze": "Das Modell erfasst keine vollständigen Grenzen aller Erdzeitalter.",
+    "begriff": "Zeitmassstab",
+    "varianten": [
+      "Vier Feldbreiten",
+      "4 Feldbreiten",
+      "Vier Felder"
+    ]
+  },
+  {
+    "code": "NMG.2.5.f",
+    "klasse": 5,
+    "titel": "Als Luzern am Meer lag",
+    "ziel": "Du verortest zwei Landschaftsspuren und ordnest sie verschiedenen Zeiten zu.",
+    "vorwissen": "Du kannst Tausende und Millionen unterscheiden.",
+    "wissen": "Ein Gletschertopf ist eine rundliche Vertiefung im Fels. Sie kann durch wirbelndes Schmelzwasser mit Sand entstehen.",
+    "impuls": "Die Klasse im Lesebuch findet auf einer Karte von Luzern Hinweise auf Meer und Eis. Wie könnten beide zu diesem Ort passen?",
+    "befund": "Beim Gletschergarten zeugen rund 20 Millionen Jahre alte Meeresmuscheln von einer Küste. Dortige Gletschertöpfe stammen aus einer Eiszeit vor rund 20 000 Jahren.",
+    "auftrag": "Prüfe deine Idee. Zeichne einen Ortspunkt und verbinde ihn mit zwei zeitlich geordneten Landschaftsbildern.",
+    "tipp": "Vergleiche die Altersangaben vor dem Zeichnen.",
+    "schritt": "Beschrifte den Punkt mit Luzern.",
+    "beispiel": "Ich verbinde Luzern zuerst mit der viel älteren Küste und dann mit dem Eis. Die Spuren am gleichen Ort stammen aus verschiedenen Zeiten.",
+    "frage": "Auf einem Felsen sind ein älterer Muschelabdruck und eine jüngere Kratzspur eines Gletschers zu sehen. Welche Spur entstand zuerst?",
+    "antworten": [
+      "Der Muschelabdruck entstand zuerst.",
+      "Die Kratzspur des Gletschers entstand zuerst."
+    ],
+    "richtig": 0,
+    "warum": "Die ältere Spur reicht weiter in die Vergangenheit zurück. Das ist hier der Muschelabdruck.",
+    "wechsel": "Eine Jurakarte nennt bei Courtedoux Dinosaurierspuren von vor 152 Millionen Jahren. Wo gehören sie im Vergleich zur Luzerner Küste hin?",
+    "pruefen": "Ich setze einen eigenen Ortspunkt in Courtedoux. Die Spuren sind älter als die 20 Millionen Jahre alte Küste.",
+    "grenze": "Die Kartenarbeit belegt keine eigene Geländesuche in der Wohnregion.",
+    "begriff": "Gletschertopf",
+    "varianten": [
+      "Der Muschelabdruck",
+      "Muschelabdruck",
+      "Der Abdruck der Muschel"
+    ]
+  },
+  {
+    "code": "NMG.2.6.b",
+    "klasse": 1,
+    "titel": "Der Teich im Puppenpark",
+    "ziel": "Du beschreibst einen von Menschen angelegten Lebensraum aus der Sicht einer Figur.",
+    "vorwissen": "Du erkennst Wasser und Pflanzen.",
+    "wissen": "Ein Gartenteich ist ein kleines Gewässer, das Menschen angelegt haben. Dort können Pflanzen und Tiere leben.",
+    "impuls": "Puppe Joli besucht im Spiel einen neuen Gartenteich. Was könnte sie am Wasser entdecken?",
+    "befund": "Im Buch haben Menschen eine Mulde gebaut und mit Wasser gefüllt. Am Rand wachsen Binsen. Eine Libelle sitzt auf einem Halm.",
+    "auftrag": "Prüfe deine Idee. Erzähle als Joli vom Teich und von zwei Lebewesen.",
+    "tipp": "Was haben Menschen gebaut und was wächst dort?",
+    "schritt": "Beginne mit dem Wasser in der Mulde.",
+    "beispiel": "Ich sehe den gebauten Teich. Am Rand stehen Binsen. Auf einem Halm sitzt eine Libelle.",
+    "frage": "Eine Schulklasse hat eine Mulde gegraben und mit Wasser gefüllt. Wie ist dieser kleine Teich entstanden?",
+    "antworten": [
+      "Menschen haben ihn angelegt.",
+      "Er entstand ganz ohne Menschen."
+    ],
+    "richtig": 0,
+    "warum": "Die Kinder haben die Mulde gegraben und mit Wasser gefüllt. So haben sie den Teich angelegt.",
+    "wechsel": "Im Spiel füllt eine Gärtnerin einen Kasten mit Erde. Jetzt wachsen darin Blumen. Was hat sie geschaffen und was wächst?",
+    "pruefen": "Sie hat einen Platz für Pflanzen geschaffen. Im Kasten wachsen Blumen.",
+    "grenze": "Die Rollenbeschreibung belegt kein eigenes Erlebnis in einem angelegten Lebensraum.",
+    "begriff": "Gartenteich",
+    "varianten": [
+      "Die Klasse hat den Teich angelegt",
+      "Die Kinder haben eine Mulde gegraben und mit Wasser gefüllt",
+      "Die Schulklasse hat ihn angelegt"
+    ]
+  },
+  {
+    "code": "NMG.2.6.c",
+    "klasse": 2,
+    "titel": "Bach und Betonrinne",
+    "ziel": "Du vergleichst einen natürlichen Bach mit einer gebauten Rinne aus der Sicht eines Tiers.",
+    "vorwissen": "Du kannst Orte mit und ohne Verstecke unterscheiden.",
+    "wissen": "Ein natürlicher Bach kann von selbst Kurven und kleine Buchten bilden. Eine gebaute Rinne hat eine von Menschen geplante Form.",
+    "impuls": "Eine Bildergeschichte zeigt einen Bach und eine Wasserrinne. Wo könnte ein kleines Tier Deckung finden?",
+    "befund": "Im Bach liegen Steine mit vielen Lücken. Am Rand wachsen Pflanzen. Die Betonrinne hat glatte Seiten und keine Lücken oder Pflanzen.",
+    "auftrag": "Prüfe deine Idee und beschreibe beide Orte. Zeichne einen möglichen Platz zum Verstecken ein.",
+    "tipp": "Suche nach kleinen Zwischenräumen.",
+    "schritt": "Beginne mit den Steinen im Bach.",
+    "beispiel": "Ich zeichne ein Versteck zwischen den Steinen. In der gezeigten Rinne fehlen solche Lücken.",
+    "frage": "In Teich A wächst dichtes Schilf. In Teich B wachsen keine Pflanzen. Wo kann sich ein Frosch im Schilf verstecken?",
+    "antworten": [
+      "Er kann sich in Teich B im Schilf verstecken.",
+      "Er kann sich in Teich A im Schilf verstecken."
+    ],
+    "richtig": 1,
+    "warum": "Nur in Teich A wächst Schilf. Zwischen den Halmen kann sich der Frosch verstecken.",
+    "wechsel": "Im gebauten Gartenweiher wachsen viele Pflanzen. Am natürlichen Kiesufer im Bild wachsen keine. Wo könnte sich ein Käfer unter Blättern verbergen und warum?",
+    "pruefen": "Im Gartenweiher bieten Pflanzen Blätter. Diesmal ist der gebaute Ort dafür besser geeignet.",
+    "grenze": "Die zwei Bilder begründen keine allgemeine Bewertung künstlicher Gewässer.",
+    "begriff": "natürlicher Bach",
+    "varianten": [
+      "In Teich A",
+      "Teich A",
+      "Im Schilf von Teich A"
+    ]
+  },
+  {
+    "code": "NMG.2.6.d",
+    "klasse": 3,
+    "titel": "Ein Dienst für das Beet",
+    "ziel": "Du übernimmst im Modell eine Aufgabe beim Pflanzenanbau und planst eine Vertretung.",
+    "vorwissen": "Du kannst einen Wochenplan lesen.",
+    "wissen": "Mitverantwortung bedeutet, dass mehrere Personen zu einer Aufgabe beitragen. Jede kennt den eigenen Teil.",
+    "impuls": "Im Spielgarten soll an drei Tagen der Zustand der Erde im Beet notiert werden. Wie könnte die Gruppe das aufteilen?",
+    "befund": "Mia übernimmt Montag, Ali Mittwoch und du spielst Jo am Freitag. Ali ist am Mittwoch abwesend. Jo kann auch dann einspringen.",
+    "auftrag": "Prüfe deine Idee und ergänze als Jo den Plan. Am Mittwoch zeigt die Karte feuchte Erde. Verfasse den fehlenden Eintrag.",
+    "tipp": "Finde zuerst den Tag ohne Betreuung.",
+    "schritt": "Nenne am Mittwoch die Vertretung.",
+    "beispiel": "Mia bleibt am Montag. Als Jo übernehme ich Mittwoch und Freitag. Am Mittwoch notiere ich, dass die Erde feucht ist.",
+    "frage": "Rin soll dienstags die Blätter zählen. Auf der Karte sind fünf Blätter. Welcher Eintrag erfüllt die Aufgabe?",
+    "antworten": [
+      "Rin notiert am Dienstag fünf Blüten.",
+      "Rin notiert am Dienstag fünf Blätter."
+    ],
+    "richtig": 1,
+    "warum": "Der Auftrag nennt Blätter. Blüten wären ein anderes Pflanzenmerkmal.",
+    "wechsel": "Am Donnerstag soll Lea das Wachstum eintragen, ist aber abwesend. Sam hat Zeit und die Messkarte zeigt acht Zentimeter. Formuliere die Übergabe.",
+    "pruefen": "Sam übernimmt am Donnerstag und trägt acht Zentimeter ein. So fehlt der Wert nicht.",
+    "grenze": "Ein Modellplan belegt keine verlässliche Pflanzenpflege über längere Zeit.",
+    "begriff": "Mitverantwortung",
+    "varianten": [
+      "Am Dienstag sind es fünf Blätter",
+      "Am Dienstag zählt Rin fünf Blätter",
+      "Am Dienstag sind fünf Blätter zu sehen"
+    ]
+  },
+  {
+    "code": "NMG.2.6.e",
+    "klasse": 4,
+    "titel": "Die neue Linie im Park",
+    "ziel": "Du dokumentierst, wie Menschen einen Lebensraum gestalten und nutzen.",
+    "vorwissen": "Du kannst zwei Pläne desselben Ortes vergleichen.",
+    "wissen": "Eine Kartenskizze zeigt wichtige Orte und ihre Lage zueinander vereinfacht. Sie kann auch Veränderungen festhalten.",
+    "impuls": "Auf zwei Plänen eines erfundenen Quartierparks sieht die Wiese unterschiedlich aus. Was könnte passiert sein?",
+    "befund": "Auf dem alten Plan reicht die Wiese vom Brunnen bis zur Hecke. Neu führt ein gepflasterter Fussweg quer durch die Wiese. Die Hecke bleibt stehen.",
+    "auftrag": "Prüfe deine Idee. Zeichne beide Pläne mit denselben Orientierungspunkten und erkläre Nutzung und Veränderung.",
+    "tipp": "Achte auf den Bereich zwischen Brunnen und Hecke.",
+    "schritt": "Setze in beiden Plänen den Brunnen nach links.",
+    "beispiel": "Der Weg bietet Platz zum Gehen. An seiner Stelle fehlt nun ein Streifen Wiese. Die Hecke bleibt als Orientierung erhalten.",
+    "frage": "Laut Plan wird ein Teil der Wiese für einen Spielplatz gepflastert. Was ändert sich, wenn der Plan umgesetzt wird?",
+    "antworten": [
+      "Ein Teil der Wiesenfläche geht verloren.",
+      "Die gesamte Wiese bleibt unverändert."
+    ],
+    "richtig": 0,
+    "warum": "Wo die Pflastersteine liegen, wächst keine Wiese mehr. Die übrige Wiese bleibt bestehen.",
+    "wechsel": "Am Schulplatz ersetzt eine Hecke zwei Parkfelder. Beschreibe Nutzung und Lebensraum vorher und nachher.",
+    "pruefen": "Vorher war dort Platz zum Parkieren. Nun wachsen Sträucher, die Tieren Deckung bieten können.",
+    "grenze": "Die Auswertung der Pläne belegt keine eigene Kartierung im Quartier.",
+    "begriff": "Kartenskizze",
+    "varianten": [
+      "Die Wiese wird kleiner",
+      "Die Wiesenfläche nimmt ab",
+      "Ein Teil der Wiese wird gepflastert"
+    ]
+  },
+  {
+    "code": "NMG.2.6.f",
+    "klasse": 3,
+    "titel": "Der Weg zum Picknick",
+    "ziel": "Du vergleichst eine eigene Wahl im Planspiel mit dem Platzbedarf von Pflanzen.",
+    "vorwissen": "Du kannst Wege auf einer Beschreibung verfolgen.",
+    "wissen": "Ein Standort ist der Platz, an dem eine Pflanze wächst. Dort braucht sie Raum zum Wachsen.",
+    "impuls": "Im Planspiel führen zwei Wege zum Picknickplatz. Welchen Weg würdest du wählen und warum?",
+    "befund": "Die kurze Strecke führt direkt durch junge Pflanzen. Der längere Weg bleibt auf einem Kiesstreifen. Die Pflanzen sollen nicht zertreten werden.",
+    "auftrag": "Prüfe deine Wahl. Beschreibe die Folge für die Pflanzen und entscheide noch einmal.",
+    "tipp": "Wo treffen die Schritte auf junge Triebe?",
+    "schritt": "Vergleiche zuerst die kurze Strecke mit dem Ziel für die Pflanzen.",
+    "beispiel": "Ich wähle den Kiesweg. Er dauert länger, aber die Schritte führen an den jungen Pflanzen vorbei.",
+    "frage": "Eine Gruppe soll das Schilfgebiet am Ufer ganz meiden. Weg A führt mitten hindurch, Weg B führt daran vorbei. Welchen Weg soll die Gruppe nehmen?",
+    "antworten": [
+      "Die Gruppe soll Weg A nehmen.",
+      "Die Gruppe soll Weg B nehmen."
+    ],
+    "richtig": 1,
+    "warum": "Auf Weg B bleibt die Gruppe ausserhalb des Schilfgebiets. Auf Weg A würde sie es betreten.",
+    "wechsel": "Auf einer Spielwiese sollen blühende Inseln frei bleiben. Ein Spiel braucht eine freie Fläche. Entwirf dafür einen passenden Ort.",
+    "pruefen": "Ich lege das Spielfeld zwischen die Inseln auf eine ausreichend grosse freie Fläche. So bleiben die Blüten ausserhalb.",
+    "grenze": "Die Entscheidung im Spiel belegt kein tatsächliches Verhalten in der Natur.",
+    "begriff": "Standort",
+    "varianten": [
+      "Weg B",
+      "Den Weg, der am Schilf vorbeiführt",
+      "Die Gruppe nimmt Weg B"
+    ]
+  },
+  {
+    "code": "NMG.2.6.g",
+    "klasse": 5,
+    "titel": "Zwei Wünsche am Schilfgürtel",
+    "ziel": "Du vergleichst zwei Interessen und wendest eine Schutzregel im Planspiel an.",
+    "vorwissen": "Du kannst Bedingungen in einer Regel erkennen.",
+    "wissen": "Eine Schutzzone ist hier ein abgegrenzter Bereich, in dem besondere Regeln Tiere oder Pflanzen schützen sollen.",
+    "impuls": "Am erfundenen See möchte eine Gruppe Vögel zeichnen. Die Parkbetreuung möchte Ruhe für die Nester. Welche Lösung wäre denkbar?",
+    "befund": "Die Spielregel verbietet das Betreten des Schilfgürtels. Vom offenen Beobachtungsplatz ausserhalb sieht man die Vögel. Ein Steg führt direkt in die Schutzzone.",
+    "auftrag": "Prüfe deine Lösung. Beschreibe beide Anliegen und begründe die Platzwahl mit der Regel.",
+    "tipp": "Unterscheide gute Sicht und erlaubten Zugang.",
+    "schritt": "Markiere zuerst den Bereich, der frei bleiben soll.",
+    "beispiel": "Vom Beobachtungsplatz kann die Gruppe zeichnen. Der Schilfgürtel bleibt unbetreten, wie es die Betreuung verlangt.",
+    "frage": "Im Modell darf die Blumenwiese nur vom Rand betrachtet werden. Welche Handlung passt?",
+    "antworten": [
+      "Die Gruppe geht zur Mitte.",
+      "Die Gruppe bleibt am Rand."
+    ],
+    "richtig": 1,
+    "warum": "Die Mitte liegt in der Fläche. Die Modellregel erlaubt nur den Rand.",
+    "wechsel": "Ein Fotograf möchte eine Blüte festhalten. Im Spielpark dürfen die Pflanzen nicht gepflückt werden. Wie gelingt beides?",
+    "pruefen": "Ein Bild der wachsenden Blüte hält sie fest, während die Pflanze am Ort bleibt.",
+    "grenze": "Die Modellregel belegt keine Kenntnis örtlich geltender Schutzbestimmungen.",
+    "begriff": "Schutzzone",
+    "varianten": [
+      "Am Rand bleiben",
+      "Die Wiese vom Rand aus betrachten",
+      "Die Gruppe schaut sich die Wiese vom Rand aus an"
+    ]
+  },
+  {
+    "code": "NMG.2.6.h",
+    "klasse": 6,
+    "titel": "Der Platz unter den Bäumen",
+    "ziel": "Du wägst den Nutzen von Bäumen gegen Folgen einer Flächenänderung ab und begründest deine Wahl.",
+    "vorwissen": "Du kannst Auswirkungen nach Betroffenen ordnen.",
+    "wissen": "Ein Zielkonflikt entsteht, wenn ein Wunsch einem anderen im Weg steht. Mehr Platz für ein Spielfeld kann zum Beispiel weniger Raum für Pflanzen bedeuten.",
+    "impuls": "Im Modelldorf soll ein breiter Festplatz entstehen. Welche Bedeutung könnten die Bäume am Rand haben?",
+    "befund": "Drei Bäume spenden den Gästen Schatten und bieten Vögeln Sitzplätze. Plan A entfernt die Bäume für mehr Fläche. Plan B lässt sie stehen und bietet weniger Platz für Stände.",
+    "auftrag": "Prüfe deine erste Idee. Ordne Folgen für Gäste, Tiere und Standbetreiber und wähle einen Plan.",
+    "tipp": "Wo entsteht ein Vorteil und wer verliert etwas?",
+    "schritt": "Beginne mit dem Schatten bei Plan A.",
+    "beispiel": "Bei A gewinnen die Stände Platz. Schatten und Sitzäste gehen verloren. Ich wähle B, weil mir die schattigen Plätze für Gäste und die Bäume für Vögel wichtig sind.",
+    "frage": "Ein Weg wird verbreitert. Dafür wird ein Beet entfernt. Was ändert sich an dieser Stelle?",
+    "antworten": [
+      "Die Beetfläche nimmt ab.",
+      "Die Beetfläche nimmt zu."
+    ],
+    "richtig": 0,
+    "warum": "Wo vorher das Beet war, verläuft jetzt der Weg. Dadurch nimmt die Beetfläche ab.",
+    "wechsel": "Ein Obstgarten liefert Früchte und ist ein beliebtes Ausflugsziel. Eine neue Spielwiese würde die Hälfte ersetzen. Begründe eine Alternative.",
+    "pruefen": "Eine kleinere Spielfläche am Rand könnte mehr Obstbäume und Plätze für Ausflüge erhalten. Dafür bliebe weniger Platz zum Spielen.",
+    "grenze": "Die Abwägung erfasst keine gemessenen Langzeitfolgen des Eingriffs.",
+    "begriff": "Zielkonflikt",
+    "varianten": [
+      "Das Beet verschwindet",
+      "Die Fläche des Beets wird kleiner",
+      "Der Weg nimmt den Platz des Beets ein"
+    ]
+  }
+]

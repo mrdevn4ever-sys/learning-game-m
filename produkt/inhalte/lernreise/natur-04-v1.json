@@ -1,0 +1,820 @@
+[
+  {
+    "code": "NMG.4.1.a",
+    "klasse": 1,
+    "titel": "Die Hand am Pult",
+    "ziel": "Du erkennst ein Zeichen und sagst, was es bedeutet.",
+    "vorwissen": "Du kennst ein Spiel mit Regeln.",
+    "wissen": "Ein Signal sagt uns etwas. Ein Gong kann zum Beispiel die Pause ankündigen.",
+    "impuls": "Im Kreis hebt Lea die offene Hand. Was will sie damit sagen?",
+    "befund": "Alle halten im Spiel inne. Laut Spielregel heisst die offene Hand hier Halt.",
+    "auftrag": "Spiele das Zeichen vor. Vergleiche die Regel mit deiner Idee.",
+    "tipp": "Achte darauf, was der Kreis tut.",
+    "schritt": "Hebe die Hand und sage, was jetzt gilt.",
+    "beispiel": "Ich zeige die Hand. Die Kinder stoppen, wie es die Regel sagt.",
+    "frage": "Wenn die Chorleiterin nickt, soll der Chor loslegen. Jetzt nickt sie. Was sollen die Kinder tun?",
+    "antworten": [
+      "Sie sollen aufhören zu singen.",
+      "Sie sollen anfangen zu singen."
+    ],
+    "richtig": 1,
+    "warum": "Das Nicken gibt den Kindern das Zeichen, mit dem Singen zu beginnen.",
+    "wechsel": "Zweimaliges Klatschen heisst im Tanz, dass die Paare wechseln. Erkläre einem Spieltier das Zeichen.",
+    "pruefen": "Hörst du zwei Klatscher, suchst du im Spiel ein neues Gegenüber. Das ist die Tanzregel.",
+    "grenze": "Das Deuten unbekannter Zeichen bleibt offen.",
+    "begriff": "Signal",
+    "varianten": [
+      "Die Kinder sollen jetzt singen."
+    ]
+  },
+  {
+    "code": "NMG.4.1.c",
+    "klasse": 2,
+    "titel": "Frisch im Puppenhaus",
+    "ziel": "Du deutest ein Körperzeichen und spielst eine passende Reaktion vor.",
+    "vorwissen": "Du kennst warm und kühl.",
+    "wissen": "Gänsehaut zeigt sich als kleine Hügel auf der Haut. Sie kann bei Kälte auftreten.",
+    "impuls": "Puppe Mio sitzt im dünnen Hemd im kühlen Zimmer. Wie könnte sich Mio fühlen?",
+    "befund": "Im Zimmer ist es kühl. Mio hat Gänsehaut und sagt, dass die Arme frieren.",
+    "auftrag": "Prüfe deine Idee an Mios Worten. Zeige ohne Sachen, was Mio tun könnte.",
+    "tipp": "Was würde die Arme wärmen?",
+    "schritt": "Tue so, als würdest du in einen Ärmel schlüpfen.",
+    "beispiel": "Mio friert. Ich spiele vor, wie Mio einen Pulli anzieht, der die Arme bedeckt.",
+    "frage": "Ada sagt beim Tanzen, dass ihr im Mantel zu warm ist. Was passt dazu?",
+    "antworten": [
+      "Sie zieht noch einen Mantel an.",
+      "Sie legt den Mantel ab."
+    ],
+    "richtig": 1,
+    "warum": "Ohne den Mantel kann Ada mehr Wärme abgeben. Ein zweiter Mantel würde sie noch wärmer halten.",
+    "wechsel": "Im Spiel klagt Elin über kalte Hände. Im Korb liegen Socken und Fäustlinge. Welche Geste passt?",
+    "pruefen": "Ich spiele das Anziehen der Fäustlinge vor. Die umhüllen die kalten Hände.",
+    "grenze": "Das Wahrnehmen eigener Körperzeichen wird nicht geprüft.",
+    "begriff": "Gänsehaut",
+    "varianten": [
+      "Ada zieht den Mantel aus.",
+      "Ada legt ihren Mantel ab."
+    ]
+  },
+  {
+    "code": "NMG.4.1.d",
+    "klasse": 3,
+    "titel": "Bogen im Blumentopf",
+    "ziel": "Du erkennst an einer Bildfolge, worauf eine Pflanze reagieren könnte.",
+    "vorwissen": "Du kannst Richtungen beschreiben.",
+    "wissen": "Ein Reiz ist eine Veränderung oder ein Einfluss aus der Umgebung. Licht kann für einen Trieb ein Reiz sein.",
+    "impuls": "Ein junger Trieb steht neben einem Fenster links vom Topf. Wie könnte er weiterwachsen?",
+    "befund": "Auf der ersten Skizze steht er gerade. Drei Tage später zeigt die Spitze nach links zum hellen Fenster.",
+    "auftrag": "Zeichne den Trieb an beiden Tagen. Wie gut passt die neue Richtung zu deiner ersten Idee?",
+    "tipp": "Unterscheide den Reiz von der sichtbaren Antwort.",
+    "schritt": "Setze ein Fenster links neben zwei Töpfe.",
+    "beispiel": "Der Trieb krümmt sich zur hellen Seite. Das Licht könnte die Wachstumsrichtung beeinflusst haben.",
+    "frage": "Licht fällt durch ein Fenster auf eine Pflanze. Nach einigen Tagen wachsen ihre neuen Triebe zum Fenster hin. Woran siehst du die Reaktion der Pflanze?",
+    "antworten": [
+      "Die neuen Triebe wachsen zum Licht hin.",
+      "Licht fällt durch das Fenster."
+    ],
+    "richtig": 0,
+    "warum": "Das Licht könnte die Richtung des Wachstums beeinflussen. Die Reaktion erkennst du daran, wie die Triebe wachsen.",
+    "wechsel": "Eine Katze dreht beim Klang einer Glocke den Kopf dorthin. Trenne Anlass und Bewegung.",
+    "pruefen": "Der Glockenton könnte der Anlass sein. Sichtbar ist, wie die Katze den Kopf zur Glocke dreht.",
+    "grenze": "Andere Ursachen der Krümmung sind nicht ausgeschlossen.",
+    "begriff": "Reiz",
+    "varianten": [
+      "Die Pflanze richtet ihre neuen Triebe zum Fenster hin aus."
+    ]
+  },
+  {
+    "code": "NMG.4.1.e",
+    "klasse": 5,
+    "titel": "Vorhang auf für alle",
+    "ziel": "Du erklärst die Grenze eines Signals und entwirfst eine Ergänzung.",
+    "vorwissen": "Du kannst Hören, Sehen und Tasten unterscheiden.",
+    "wissen": "Der Tastsinn lässt uns über die Haut etwa Erhebungen oder ein Vibrieren wahrnehmen.",
+    "impuls": "Ein Theater kündigt den Anfang mit einem Ton an. Wen erreicht dieser Hinweis vielleicht nicht?",
+    "befund": "Ari hört den Ton nicht, spürt aber das Vibrieren der Armlehne. Kim hört den Ton und sieht die Bühne nicht.",
+    "auftrag": "Vergleiche deine Vermutung mit beiden Berichten. Plane ein gemeinsames Startzeichen und erkläre, wer was bemerkt.",
+    "tipp": "Bestehende Hinweise dürfen bleiben.",
+    "schritt": "Ordne Ari und Kim je einen passenden Sinn zu.",
+    "beispiel": "Ich kombiniere Ton und Vibrieren. Ari spürt den Start, Kim hört ihn.",
+    "frage": "Sina liest mit den Fingerspitzen. Die flach gedruckten Zahlen im Lift kann sie nicht erkennen. Wie kann sie die Stockwerke durch Tasten unterscheiden?",
+    "antworten": [
+      "Neben jeder Taste steht eine Zahl in tastbarer Punktschrift.",
+      "Neben jeder Taste ist eine Zahl flach aufgedruckt."
+    ],
+    "richtig": 0,
+    "warum": "Die Punkte der Punktschrift ragen aus der Fläche. Sina spürt ihre Anordnung mit den Fingerspitzen.",
+    "wechsel": "Jo liest gut, versteht die Durchsage im Bus aber nicht. Ergänze sie für Jo.",
+    "pruefen": "Eine Anzeige nennt dieselbe Haltestelle. So kann Jo den Namen lesen, während andere ihn hören.",
+    "grenze": "Kenntnisse einer bestimmten Tastschrift werden nicht belegt.",
+    "begriff": "Tastsinn",
+    "varianten": [
+      "Sina kann die Nummern der Stockwerke in Punktschrift ertasten."
+    ]
+  },
+  {
+    "code": "NMG.4.1.f",
+    "klasse": 6,
+    "titel": "Der verspätete Schlag",
+    "ziel": "Du erklärst, warum ein sichtbares und ein hörbares Signal zeitversetzt ankommen.",
+    "vorwissen": "Du kannst Zeitabstände vergleichen.",
+    "wissen": "Die Laufzeit gibt an, wie lange ein Signal für seinen Weg braucht. In Luft ist Licht viel schneller als Schall.",
+    "impuls": "In einer Filmaufnahme schlägt eine Musikerin in der Ferne eine Trommel. Wann passt der Ton zum Bild?",
+    "befund": "Die Kamera erfasst die Bewegung fast sofort. Der Ton erreicht ihr Mikrofon erst eine halbe Sekunde später.",
+    "auftrag": "Zeichne für denselben Schlag zwei Zeitlinien. Erkläre die Lücke und prüfe damit deine Erwartung.",
+    "tipp": "Beide Signale starten zusammen.",
+    "schritt": "Markiere den Schlag auf beiden Linien ganz links.",
+    "beispiel": "Das Licht erreicht die Kamera früher. Der Ton kommt später am Mikrofon an, obwohl es nur einen Schlag gab.",
+    "frage": "Am selben Ort in der Ferne entstehen gleichzeitig ein Lichtblitz und ein Knall. Licht breitet sich in der Luft schneller aus als Schall. Was kommt bei dir zuerst an?",
+    "antworten": [
+      "Zuerst kommt das Licht an.",
+      "Zuerst kommt der Schall an."
+    ],
+    "richtig": 0,
+    "warum": "Licht und Schall legen denselben Weg zurück. Das Licht braucht dafür weniger Zeit.",
+    "wechsel": "In einem Modell braucht Schall für eine Strecke eine Sekunde, Licht fast keine Zeit. Erkläre die Lücke bei doppeltem Weg und gleicher Geschwindigkeit.",
+    "pruefen": "Der Ton braucht jetzt zwei Sekunden. Das Licht kommt fast sofort an. Die Lücke wächst auf etwa zwei Sekunden.",
+    "grenze": "Eine eigene Messung der Ausbreitungsgeschwindigkeit fehlt.",
+    "begriff": "Laufzeit",
+    "varianten": [
+      "Der Lichtblitz erreicht mich vor dem Knall.",
+      "Das Licht kommt vor dem Schall an."
+    ]
+  },
+  {
+    "code": "NMG.4.2.b",
+    "klasse": 2,
+    "titel": "Ruhe im Lesewinkel",
+    "ziel": "Du schlägst eine Idee gegen Lärm vor und schätzt ihre Wirkung ein.",
+    "vorwissen": "Du erkennst laute und leise Geräusche.",
+    "wissen": "Ein Geräusch dämpfen heisst, es leiser machen. Eine weiche Unterlage kann das Klappern von Bausteinen dämpfen.",
+    "impuls": "Am Lesetisch stört das Scharren der Stühle. Was könnte helfen?",
+    "befund": "Im Spielzimmer scharren dieselben Stühle mit weichen Filzstücken unter den Beinen viel leiser. Etwas hört man noch.",
+    "auftrag": "Wie passt deine Idee zum Test? Empfiehl dem Leseteam eine Änderung und schätze ihre Wirkung ein.",
+    "tipp": "Wo reibt der Stuhl am Boden?",
+    "schritt": "Zeige an einem gedachten Stuhl auf die Füsse.",
+    "beispiel": "Ich schlage Filz an den Füssen vor. Beim Test wurde es leiser, aber nicht völlig still.",
+    "frage": "Würfel klappern auf Stoff leise und auf Holz laut. Welche Unterlage dämpft das Klappern stärker?",
+    "antworten": [
+      "Das Holz dämpft es stärker.",
+      "Der Stoff dämpft es stärker."
+    ],
+    "richtig": 1,
+    "warum": "Auf Stoff hörst du weniger vom Klappern. Der Stoff macht das Geräusch leiser.",
+    "wechsel": "Eine Spielzeugkiste poltert mit harter Einlage stark, mit weicher nur wenig. Plane den Boden einer ruhigen Kiste.",
+    "pruefen": "Ich wähle die weiche Einlage, weil die Sachen damit weniger poltern.",
+    "grenze": "Die Wirkung im echten Schulzimmer ist nicht gemessen.",
+    "begriff": "dämpfen",
+    "varianten": [
+      "Auf Stoff klappern die Würfel leiser."
+    ]
+  },
+  {
+    "code": "NMG.4.2.c",
+    "klasse": 4,
+    "titel": "Vom Saitenton zum Ohr",
+    "ziel": "Du verfolgst eine Schwingung von der Saite bis zum Trommelfell.",
+    "vorwissen": "Du kannst Bewegungen in eine Folge bringen.",
+    "wissen": "Eine Schwingung ist eine wiederholte Bewegung hin und her. So bewegt sich eine gezupfte Saite.",
+    "impuls": "Eine Saite klingt. Was könnte sich dabei auch im Ohr bewegen?",
+    "befund": "Der Modellfilm zeigt die zitternde Saite. Schallwellen in der Luft gelangen über die Ohrmuschel durch den Gehörgang zum dünnen Trommelfell. Es schwingt mit.",
+    "auftrag": "Erzähle den Weg. Spiele beide Schwingungen mit den Händen nach. Was davon hattest du erwartet?",
+    "tipp": "Achte auf Anfang und Ende des Filmstücks.",
+    "schritt": "Lass eine Hand die Saite darstellen.",
+    "beispiel": "Meine linke Hand zittert als Saite. Durch die Luft und den Gehörgang kommt Schall zum Trommelfell. Dafür bewegt sich meine rechte Hand.",
+    "frage": "Schall gelangt durch den Gehörgang ins Ohr. Was versetzt er am inneren Ende des Gehörgangs in Schwingung?",
+    "antworten": [
+      "Er bringt dort die Ohrmuschel zum Schwingen.",
+      "Er bringt das Trommelfell zum Schwingen."
+    ],
+    "richtig": 1,
+    "warum": "Das Trommelfell schliesst den Gehörgang nach innen ab und schwingt mit dem Schall. Die Ohrmuschel liegt aussen.",
+    "wechsel": "Eine Lautsprecherfläche schwingt und sendet Schall durch die Luft. Beschreibe die nächsten Stationen im Ohr.",
+    "pruefen": "An der Ohrmuschel beginnt der Weg durch den Gehörgang. Die Schallwellen bewegen das Trommelfell.",
+    "grenze": "Die Verarbeitung im Innenohr wird nicht geprüft.",
+    "begriff": "Schwingung",
+    "varianten": [
+      "Der Schall lässt das Trommelfell schwingen."
+    ]
+  },
+  {
+    "code": "NMG.4.2.d",
+    "klasse": 5,
+    "titel": "Der Ruf im Felsental",
+    "ziel": "Du erklärst die Wartezeit bis zum Echo mit dem Weg des Schalls.",
+    "vorwissen": "Du kannst Hinweg und Rückweg zusammenzählen.",
+    "wissen": "Ein Echo ist zurückgeworfener Schall, den man getrennt vom ursprünglichen Ton hört.",
+    "impuls": "Ein Modell versetzt eine Felswand doppelt so weit vom Rufplatz weg. Wie verändert sich die Pause bis zum Echo?",
+    "befund": "Bei 170 Metern Abstand dauert es im Modell eine Sekunde bis zur Rückkehr, bei 340 Metern zwei. Der Schall ist gleich schnell.",
+    "auftrag": "Zeichne je zwei Pfeile und erkläre die beiden Zeiten. Trifft deine Vorhersage zu?",
+    "tipp": "Der Schall geht zur Wand und zurück.",
+    "schritt": "Beschrifte den ersten Hinweg mit 170 Metern.",
+    "beispiel": "Der kurze Gesamtweg misst 340 Meter, der lange 680. Bei gleichem Tempo verdoppelt sich die Zeit.",
+    "frage": "Eine Wand ist 90 Meter von dir entfernt. Dein Ruf hallt von dort zu dir zurück. Wie lang ist der Weg des Schalls hin und zurück?",
+    "antworten": [
+      "Er legt 90 Meter zurück.",
+      "Er legt 180 Meter zurück."
+    ],
+    "richtig": 1,
+    "warum": "Bis zur Wand sind es 90 Meter. Auf dem Rückweg legt der Schall nochmals 90 Meter zurück. Zusammen sind das 180 Meter.",
+    "wechsel": "Ein Ton kehrt von einer Wand nach vier Sekunden zurück. Die Wand rückt im Modell auf den halben Abstand. Was erwartest du bei gleichem Schalltempo?",
+    "pruefen": "Beide Wegstücke werden halb so lang. Bis zum Echo vergehen daher zwei Sekunden.",
+    "grenze": "Die Schallgeschwindigkeit in verschiedenen Stoffen bleibt offen.",
+    "begriff": "Echo",
+    "varianten": [
+      "Der Weg hin und zurück ist 180 Meter lang.",
+      "Der Schall legt insgesamt 180 Meter zurück."
+    ]
+  },
+  {
+    "code": "NMG.4.2.e",
+    "klasse": 6,
+    "titel": "Zwei Pläne für die Probe",
+    "ziel": "Du erklärst, wie Lautstärke und Dauer gemeinsam das Gehör belasten können.",
+    "vorwissen": "Du kannst Zeit und Lautstärke getrennt vergleichen.",
+    "wissen": "Der Schallpegel beschreibt in Dezibel, wie stark der Schall an einem Ort ist. Langer, starker Lärm kann das Gehör schädigen.",
+    "impuls": "Ein Planspiel vergleicht zwei laute Proben. Was müsstest du für den Vergleich wissen?",
+    "befund": "Plan Rot sieht 60 Minuten bei 95 Dezibel vor, Plan Blau 30 Minuten bei 90 Dezibel. Alle übrigen Bedingungen sind gleich.",
+    "auftrag": "Ergänze deine erste Liste. Begründe mit beiden Werten, welcher Plan die grössere Belastung erwarten lässt.",
+    "tipp": "Prüfe beide Angaben einzeln.",
+    "schritt": "Vergleiche zuerst die Minuten.",
+    "beispiel": "Rot dauert länger und hat den höheren Pegel. Beides erhöht das Risiko eines Hörschadens. Ob ein Schaden entsteht, steht damit nicht fest.",
+    "frage": "Eine Maschine läuft einmal zehn Minuten und einmal zwanzig Minuten lang. Sie ist beide Male gleich laut. Welcher Einsatz belastet das Gehör unter sonst gleichen Bedingungen stärker?",
+    "antworten": [
+      "Der Einsatz von zwanzig Minuten belastet das Gehör stärker.",
+      "Beide Einsätze belasten das Gehör gleich stark."
+    ],
+    "richtig": 0,
+    "warum": "Bei gleicher Lautstärke spielt die Dauer eine Rolle. Beim längeren Einsatz wirkt der Lärm doppelt so lange auf das Gehör ein.",
+    "wechsel": "Zwei gleich lange Planszenen zeigen 88 und 96 Dezibel. Ordne das Risiko ein und nenne die Grenze der Aussage.",
+    "pruefen": "Bei gleicher Dauer spricht der höhere Pegel für mehr Risiko. Ein bestimmter Hörschaden lässt sich daraus nicht ablesen.",
+    "grenze": "Die Beurteilung einer realen Lärmsituation wird nicht geprüft.",
+    "begriff": "Schallpegel",
+    "varianten": [
+      "Der längere Einsatz von 20 Minuten belastet das Gehör mehr."
+    ]
+  },
+  {
+    "code": "NMG.4.3.a",
+    "klasse": 1,
+    "titel": "Glanz im Puppensaal",
+    "ziel": "Du benennst Dinge, die selbst Licht machen.",
+    "vorwissen": "Du kennst hell und dunkel.",
+    "wissen": "Eine Lichtquelle gibt eigenes Licht ab. Die Sonne ist eine Lichtquelle. Ein Spiegel wirft Licht zurück.",
+    "impuls": "Im Puppensaal glänzen eine Lampe und eine silberne Kugel. Woher kommt das Licht?",
+    "befund": "Die Lampe leuchtet. Als sie im Bild ausgeht, ist der ganze Saal dunkel. Die Kugel hat nur das Licht der Lampe zurückgeworfen.",
+    "auftrag": "Zeige in einer Zeichnung, wo das Licht startet. Vergleiche mit deiner Idee.",
+    "tipp": "Glanz braucht manchmal fremdes Licht.",
+    "schritt": "Zeichne zuerst die Lampe.",
+    "beispiel": "Ich zeichne Licht von der Lampe zur Kugel. Die Lampe ist hier die Quelle.",
+    "frage": "Eine Laterne leuchtet. In einer Pfütze siehst du ihr Spiegelbild. Was leuchtet von selbst?",
+    "antworten": [
+      "Die Pfütze leuchtet von selbst.",
+      "Die Laterne leuchtet von selbst."
+    ],
+    "richtig": 1,
+    "warum": "Die Laterne gibt Licht ab. Die Pfütze wirft einen Teil davon zurück.",
+    "wechsel": "Ein Stern leuchtet selbst. Der Mond wirft Sonnenlicht zurück. Wer ist hier eine Lichtquelle und warum?",
+    "pruefen": "Der Stern ist eine Lichtquelle. Sein Licht entsteht in ihm selbst. Der Mond bekommt sein Licht von der Sonne.",
+    "grenze": "Wie Licht im Stern entsteht, wird nicht erklärt.",
+    "begriff": "Lichtquelle",
+    "varianten": [
+      "Die Laterne erzeugt das Licht selbst."
+    ]
+  },
+  {
+    "code": "NMG.4.3.c",
+    "klasse": 3,
+    "titel": "Ein Wisch beim Blinzeln",
+    "ziel": "Du benennst Teile am Auge und erklärst das Blinzeln.",
+    "vorwissen": "Du weisst, was Blinzeln bedeutet.",
+    "wissen": "Die Hornhaut ist die klare Schicht ganz vorn am Auge. Ein dünner Film aus Tränenflüssigkeit hält sie feucht.",
+    "impuls": "Eine Zeichnerin will das Blinzeln als kleinen Film zeigen. Was bewegt sich dabei und was passiert auf dem Auge?",
+    "befund": "Die Bilder zeigen ein Lid mit Wimpern, das sich senkt und wieder hebt. Danach ist die Flüssigkeit über die Hornhaut verteilt.",
+    "auftrag": "Vergleiche den Film mit deiner Idee. Erzähle zu zwei Bildern, was sich bewegt und was feucht bleibt.",
+    "tipp": "Suche die bewegliche Haut mit dem Wimpernrand.",
+    "schritt": "Beginne mit dem offenen Auge.",
+    "beispiel": "Das Augenlid mit den Wimpern gleitet hinunter und wieder hinauf. So verteilt es Tränenflüssigkeit auf der Hornhaut.",
+    "frage": "Die Wimpern sitzen am Rand des Augenlids. Welcher Teil bewegt die Wimpern beim Blinzeln mit?",
+    "antworten": [
+      "Das Augenlid bewegt sie mit.",
+      "Die Augenbraue bewegt sie mit."
+    ],
+    "richtig": 0,
+    "warum": "Beim Blinzeln schliesst und öffnet sich das Auge. Die Wimpern folgen dabei dem Lid.",
+    "wechsel": "Eine Modellfolie stellt die klare Vorderseite des Auges dar. Ein Schieber verteilt einen Film darauf. Benenne die drei Vorbilder.",
+    "pruefen": "Die Folie passt zur durchsichtigen Hornhaut. Der Schieber übernimmt die Arbeit des Lids und verteilt Tränenflüssigkeit.",
+    "grenze": "Die Funktion der Bindehaut bleibt offen.",
+    "begriff": "Hornhaut",
+    "varianten": [
+      "Das Lid nimmt die Wimpern beim Blinzeln mit."
+    ]
+  },
+  {
+    "code": "NMG.4.3.d",
+    "klasse": 4,
+    "titel": "Winzige Linien, ferner Turm",
+    "ziel": "Du wählst eine passende Sehhilfe für Nähe oder Ferne.",
+    "vorwissen": "Du kannst nah und fern unterscheiden.",
+    "wissen": "Ein Feldstecher lässt entfernte Dinge grösser erscheinen. Eine Handlupe vergrössert kleine Dinge dicht vor dir.",
+    "impuls": "Im Planspiel sucht Sina feine Linien auf einer Briefmarke und die Ziffern einer fernen Turmuhr. Was passt zu welcher Suche?",
+    "befund": "Die Testkarte zeigt unter der Lupe einzelne Linien der Marke. Durch den Feldstecher füllen die Ziffern der fernen Uhr das Bild.",
+    "auftrag": "Prüfe deine Wahl. Spiele mit leeren Händen vor, wohin du beide Geräte richten würdest.",
+    "tipp": "Achte auf den Abstand zum Gegenstand.",
+    "schritt": "Lege die gedachte Briefmarke vor dich.",
+    "beispiel": "Ich halte die gedachte Lupe über die Marke. Zum Turm richte ich den Feldstecher, denn die Uhr ist weit weg.",
+    "frage": "Du möchtest ein winziges Muster auf einer Briefmarke direkt vor dir genauer sehen. Welches Hilfsmittel passt dafür besser?",
+    "antworten": [
+      "Eine Handlupe eignet sich besser.",
+      "Ein Feldstecher eignet sich besser."
+    ],
+    "richtig": 0,
+    "warum": "Die Handlupe vergrössert feine Einzelheiten in der Nähe. Mit dem Feldstecher siehst du entfernte Dinge grösser.",
+    "wechsel": "Im Museum vergrössert eine Tischlupe mit zwei Einblicken kleine Stücke und lässt beide Hände frei. Plane den Blick auf eine Münze, die gedreht werden soll.",
+    "pruefen": "Ich wähle die Tischlupe. Darunter kann ich die Münze drehen und zugleich das Muster gross sehen.",
+    "grenze": "Das Scharfstellen eines echten Geräts bleibt ungeprüft.",
+    "begriff": "Feldstecher",
+    "varianten": [
+      "Ich würde das Muster mit einer Handlupe betrachten."
+    ]
+  },
+  {
+    "code": "NMG.4.3.e",
+    "klasse": 5,
+    "titel": "Die Bildwand im Auge",
+    "ziel": "Du zeichnest ein Augenmodell und erklärst die Aufgaben seiner Teile.",
+    "vorwissen": "Du kennst eine Linse als durchsichtigen Teil einer Lupe.",
+    "wissen": "Die Netzhaut ist die lichtempfindliche Schicht hinten im Auge. Sie wandelt Licht in Signale um.",
+    "impuls": "Ein Team plant ein Auge als Schachtelmodell. Wohin gehören Öffnung, Linse und Bildfläche?",
+    "befund": "Auf der Karte fällt Licht durch die klare Hornhaut und die Pupille zur Linse. Hornhaut und Linse bündeln es auf der Netzhaut.",
+    "auftrag": "Prüfe deinen Plan. Zeichne die Schachtel von der Seite und ordne die Teile des Auges zu.",
+    "tipp": "Verfolge das Licht von vorn bis hinten.",
+    "schritt": "Lass links in der Schachtelwand eine Öffnung frei.",
+    "beispiel": "Die Öffnung steht für die Pupille. Dahinter zeichne ich die Linse. Rechts liegt die Bildfläche für die Netzhaut. Die Hornhaut fehlt im einfachen Modell.",
+    "frage": "Im Augenmodell bündelt eine Linse das Licht auf einer Rückwand. Welcher Teil des Modells übernimmt die Aufgabe der Netzhaut?",
+    "antworten": [
+      "Die Linse übernimmt diese Aufgabe.",
+      "Die Rückwand übernimmt diese Aufgabe."
+    ],
+    "richtig": 1,
+    "warum": "Auf der Netzhaut entsteht im Auge das Bild. Im Modell entsteht es auf der Rückwand. Die Linse bündelt das Licht.",
+    "wechsel": "Bei einer Kamera sammelt eine Linse Licht auf einem Sensor. Vergleiche den Sensor mit dem Auge und begründe deine Zuordnung.",
+    "pruefen": "Ich ordne ihn der Netzhaut zu. Beide empfangen Licht und machen daraus Signale.",
+    "grenze": "Der Bau eines funktionierenden optischen Modells wird nicht nachgewiesen.",
+    "begriff": "Netzhaut",
+    "varianten": [
+      "Die Rückwand stellt die Netzhaut dar."
+    ]
+  },
+  {
+    "code": "NMG.4.3.g",
+    "klasse": 6,
+    "titel": "Licht am Rand der Karte",
+    "ziel": "Du stellst einen Schatten mit geraden Lichtstrahlen dar.",
+    "vorwissen": "Du kannst eine Gerade über einen Punkt hinaus verlängern.",
+    "wissen": "Ein Lichtstrahl ist eine gedachte Linie für den Lichtweg. In gleichmässiger Luft verläuft sie gerade.",
+    "impuls": "Zwischen einer punktförmigen Lampe und einer Wand steht eine undurchsichtige Karte. Wo endet ihr Schatten?",
+    "befund": "Im Seitenbild reichen zwei gerade Linien von der Lampe genau über die obere und untere Kartenkante zur Wand. Dazwischen bleibt die Wand dunkel.",
+    "auftrag": "Zeichne die Grenzlinien bis zur Wand. Begründe den Schatten und prüfe, ob du seine Lage richtig eingeschätzt hast.",
+    "tipp": "Die Linien streifen die Kanten.",
+    "schritt": "Setze links einen Lichtpunkt, mittig einen kurzen und rechts einen langen senkrechten Strich.",
+    "beispiel": "Ich verlängere die Linien vom Lichtpunkt über beide Enden der Karte. Dazwischen blockiert die Karte alle direkten Wege zur Wand.",
+    "frage": "Im Modell breitet sich Licht geradlinig aus. Eine undurchsichtige Karte versperrt den Weg von der einzigen punktförmigen Lichtquelle zu einer Marke an der Wand. Was gilt für die Marke?",
+    "antworten": [
+      "Sie liegt im Schatten.",
+      "Sie wird direkt beleuchtet."
+    ],
+    "richtig": 0,
+    "warum": "Der Lichtstrahl zur Marke trifft auf die Karte. Hinter der Karte erreicht kein direktes Licht die Marke.",
+    "wechsel": "Eine Blende hat nur einen schmalen Spalt. Skizziere im Seitenbild, wie eine Punktquelle dahinter einen hellen Bereich auf einem Schirm erzeugt.",
+    "pruefen": "Ich ziehe Linien von der Quelle durch beide Spaltränder bis zum Schirm. Nur zwischen ihnen kommt direktes Licht durch.",
+    "grenze": "Die Entstehung von Halbschatten ist nicht geprüft.",
+    "begriff": "Lichtstrahl",
+    "varianten": [
+      "Die Marke liegt im Schatten der Karte."
+    ]
+  },
+  {
+    "code": "NMG.4.4.1a",
+    "klasse": 1,
+    "titel": "Patschnass im Bilderbuch",
+    "ziel": "Du erzählst, wie sich Wetter anfühlen kann.",
+    "vorwissen": "Du kennst Sonne und Regen.",
+    "wissen": "Ein Schauer ist Regen, der plötzlich kommt und wieder aufhört.",
+    "impuls": "Pia spielt im Bilderbuch auf einer Wiese. Wie könnte sich ein Wetterwechsel für sie anfühlen?",
+    "befund": "Erst wärmt die Sonne Pias Arme. Dann fallen kurz dicke Tropfen. Pia fühlt die nassen Ärmel.",
+    "auftrag": "Erzähle als Pia von den beiden Momenten. Was passt zu deiner ersten Idee?",
+    "tipp": "Was spürt Pia an den Armen?",
+    "schritt": "Beginne mit den Worten «Zuerst fühle ich».",
+    "beispiel": "Zuerst fühle ich Wärme auf der Haut. Beim Schauer werden meine Ärmel nass.",
+    "frage": "Tim spürt Tropfen im Gesicht und hört Regen auf dem Dach. Was erzählt er passend dazu?",
+    "antworten": [
+      "Mein Gesicht bleibt ganz trocken.",
+      "Ich spüre Regentropfen im Gesicht."
+    ],
+    "richtig": 1,
+    "warum": "Tim spürt, wie die Tropfen sein Gesicht treffen. Den Regen auf dem Dach hört er.",
+    "wechsel": "Im Märchen flattert erst der Schal im Wind. Später hängt er in stiller Luft herab. Erzähle als Kind im Märchen.",
+    "pruefen": "Erst zieht der Wind an meinem Schal. Dann hängt er still, weil der Wind aufgehört hat.",
+    "grenze": "Ein Bericht über ein selbst erlebtes Wetterereignis bleibt offen.",
+    "begriff": "Schauer",
+    "varianten": [
+      "Ich spüre den Regen auf meinem Gesicht."
+    ]
+  },
+  {
+    "code": "NMG.4.4.1b",
+    "klasse": 2,
+    "titel": "Regen am Markttag",
+    "ziel": "Du erklärst, was dasselbe Wetter für zwei Menschen bedeuten kann.",
+    "vorwissen": "Du kannst zwei Pläne vergleichen.",
+    "wissen": "Niederschlag ist Wasser, das etwa als Regen oder Schnee vom Himmel fällt.",
+    "impuls": "Im Dorf regnet es am Morgen. Was könnte das für die Gärtnerin und eine Bilderverkäuferin bedeuten?",
+    "befund": "Im Garten wird die trockene Erde nass. Am Markt bleiben die Bilder aus Papier unter einem Dach, damit sie trocken bleiben.",
+    "auftrag": "Erzähle für jede Person einen Satz zum Regen. Wo passt das zu deiner Vermutung?",
+    "tipp": "Was darf nass werden?",
+    "schritt": "Fange mit der trockenen Erde an.",
+    "beispiel": "Die Gärtnerin freut sich vielleicht über den feuchten Boden. Wer Bilder zeigt, braucht heute einen trockenen Platz.",
+    "frage": "Eine Gärtnerin braucht Wasser für ihr Beet. Ein Kind möchte sein Kreidebild trocken halten. Wem hilft der Regen?",
+    "antworten": [
+      "Er hilft der Gärtnerin.",
+      "Er hilft dem Kind mit dem Kreidebild."
+    ],
+    "richtig": 0,
+    "warum": "Der Regen gibt dem Beet Wasser. Das Kreidebild kann er wegspülen.",
+    "wechsel": "Auf einer Wiese braucht ein Windrad Wind. Eine Malerin will lose Blätter auslegen. Erkläre die Wirkung einer Böe auf beide Pläne.",
+    "pruefen": "Das Rad kann sich drehen. Der Malerin könnten die Blätter davonfliegen, weil der Wind sie anhebt.",
+    "grenze": "Die Auswirkungen einer längeren Trockenzeit bleiben offen.",
+    "begriff": "Niederschlag",
+    "varianten": [
+      "Die Gärtnerin bekommt Regenwasser für ihr Beet."
+    ]
+  },
+  {
+    "code": "NMG.4.4.1d",
+    "klasse": 4,
+    "titel": "Zwei Blätter ohne Datum",
+    "ziel": "Du ordnest Wetterbeobachtungen begründet einer möglichen Jahreszeit zu.",
+    "vorwissen": "Du kannst Temperaturen über und unter null lesen.",
+    "wissen": "Frost bedeutet, dass die Temperatur unter null Grad Celsius sinkt. In vielen Schweizer Talorten kommt das im Winter öfter vor als im Sommer.",
+    "impuls": "Im Wetterheft eines Talorts fehlen zwei Daten. Welches Wetter erwartest du dort eher im Januar, welches im Juli?",
+    "befund": "Auf Blatt A stehen minus drei Grad und Schneefall am Mittag. Blatt B meldet am Mittag 26 Grad und einen kurzen Regenschauer.",
+    "auftrag": "Beschrifte beide Blätter. Begründe mit den Werten, wie gut sie zu deiner Erwartung passen.",
+    "tipp": "Prüfe Niederschlag und Temperatur zusammen.",
+    "schritt": "Suche zuerst das Blatt mit Frost.",
+    "beispiel": "A passt eher zum Januar, weil Frost und Schnee zusammen auftreten. Der warme Mittag auf B passt eher zum Juli. Ein Datum beweist das nicht.",
+    "frage": "Im Spielkalender gibt es nur am Wintertag Frost. Die Wetterkarte zeigt minus zwei Grad Celsius. Zu welchem Tag passt die Karte?",
+    "antworten": [
+      "Sie gehört zum Wintertag.",
+      "Sie gehört zum Sommertag."
+    ],
+    "richtig": 0,
+    "warum": "Bei minus zwei Grad Celsius herrscht Frost. Im Spielkalender passt Frost nur zum Wintertag.",
+    "wechsel": "Ein drittes Blatt zeigt nur Regen und Wind. Begründe, warum die Zuordnung schwieriger ist.",
+    "pruefen": "Regen und Wind sind in mehreren Jahreszeiten möglich. Mir fehlt etwa die Temperatur für eine genauere Vermutung.",
+    "grenze": "Eigene Beobachtungen über ein ganzes Jahr fehlen.",
+    "begriff": "Frost",
+    "varianten": [
+      "Die Karte passt zum Wintertag."
+    ]
+  },
+  {
+    "code": "NMG.4.4.1f",
+    "klasse": 5,
+    "titel": "Zeitfenster für den Kreideplatz",
+    "ziel": "Du nutzt eine Wettervorhersage und eine Spielregel für deine Planung.",
+    "vorwissen": "Du kannst Zeitspannen vergleichen.",
+    "wissen": "Eine Prognose beschreibt die erwartete Entwicklung. Sie kann sich ändern, etwa wenn Regen später einsetzt.",
+    "impuls": "Eine Klasse im Planspiel sucht eine trockene Stunde für ein Kreidebild. Was müsste im Wetterbericht stehen?",
+    "befund": "Von neun bis elf ist es voraussichtlich trocken, ab elf regnet es wohl. Die Regel erlaubt das Zeichnen nur für eine ganz trockene Stunde und verlangt bei Regen die Halle.",
+    "auftrag": "Reicht der Bericht für deinen Plan? Wähle eine Stunde und nenne einen Ersatzplan, falls die Prognose nicht eintrifft.",
+    "tipp": "Auch das Ende der Stunde zählt.",
+    "schritt": "Starte probeweise um neun.",
+    "beispiel": "Von neun bis zehn passt es laut Bericht. Kommt der Regen früher, wechsle ich im Spiel in die Halle.",
+    "frage": "Ein Spiel braucht zwei trockene Stunden am Stück. Laut Wetterbericht bleibt es nur von acht bis elf Uhr trocken. Soll das Spiel um acht oder um zehn Uhr beginnen?",
+    "antworten": [
+      "Ein Start um zehn Uhr passt.",
+      "Ein Start um acht Uhr passt."
+    ],
+    "richtig": 1,
+    "warum": "Beginnt das Spiel um acht Uhr, endet es um zehn Uhr. Bei einem Start um zehn Uhr müsste es bis zwölf Uhr trocken bleiben.",
+    "wechsel": "Ein Modellfest braucht eine windstille halbe Stunde. Von zwei bis drei ist Windstille gemeldet. Bei Wind gilt der Saal. Plane beide Fälle.",
+    "pruefen": "Ich wähle zwei bis halb drei, weil das im gemeldeten Zeitraum liegt. Bei Wind nehme ich den Saal.",
+    "grenze": "Der Umgang mit amtlichen Unwetterwarnungen wird nicht geprüft.",
+    "begriff": "Prognose",
+    "varianten": [
+      "Das Spiel soll um acht Uhr beginnen.",
+      "Um acht Uhr ist ein passender Start."
+    ]
+  },
+  {
+    "code": "NMG.4.4.2a",
+    "klasse": 1,
+    "titel": "Weisse Kugeln im Gras",
+    "ziel": "Du machst dir aus einer Erzählung ein Bild von einem Naturereignis.",
+    "vorwissen": "Du kannst eine kurze Geschichte nacherzählen.",
+    "wissen": "Hagel besteht aus Eiskörnern, die aus Wolken fallen.",
+    "impuls": "Im Bilderbuch hört Bo ein Prasseln auf dem Dach. Wie könnte die Wiese danach aussehen?",
+    "befund": "Bo erzählt von vielen weissen Eiskügelchen im Gras. Später liegen dort kleine nasse Flecken.",
+    "auftrag": "Zeichne Bos Wiese in zwei Bildern. Erzähle, was zu deiner ersten Idee passt.",
+    "tipp": "Achte auf die Form der weissen Dinge.",
+    "schritt": "Male zuerst drei runde Körner ins Gras.",
+    "beispiel": "Ich male kleine Kugeln und später nasse Punkte. Ich denke an Hagel, der geschmolzen ist.",
+    "frage": "In einer Geschichte fallen bei einem Gewitter Eiskugeln vom Himmel. Sie sind so gross wie Haselnüsse. Wovon erzählt die Geschichte?",
+    "antworten": [
+      "Sie erzählt nur von Regentropfen.",
+      "Sie erzählt von Hagel."
+    ],
+    "richtig": 1,
+    "warum": "Hagelkörner bestehen aus Eis. Regentropfen sind flüssig.",
+    "wechsel": "In einer anderen Geschichte fallen weiche Flocken. Auf dem Dach wächst eine weisse Schicht. Beschreibe dein Bild dazu.",
+    "pruefen": "Ich stelle mir ein verschneites Dach vor, weil die Flocken darauf liegen bleiben.",
+    "grenze": "Ein persönlicher Erlebnisbericht zu Naturereignissen wird nicht erfasst.",
+    "begriff": "Hagel",
+    "varianten": [
+      "In der Geschichte hagelt es."
+    ]
+  },
+  {
+    "code": "NMG.4.4.2b",
+    "klasse": 2,
+    "titel": "Rotes Band im Uferspiel",
+    "ziel": "Du erkennst eine Schutzregel und spielst sie für eine Figur durch.",
+    "vorwissen": "Du kannst Farben zuordnen.",
+    "wissen": "Eine Sperre zeigt, dass ein Bereich geschlossen ist. Ein Band kann eine Sperre sein.",
+    "impuls": "Im Brettspiel ist das Wasser am Bach hoch. Was könnte das rote Band auf dem Weg bedeuten?",
+    "befund": "Die Spielkarte erklärt, dass der Bachweg gesperrt ist. Alle Kinderfiguren bleiben bei der Lehrfigur im Schulhaus.",
+    "auftrag": "Was bedeutet das Band nun für dich? Zeige mit den Händen, wo die Figuren bleiben, und nenne den Grund.",
+    "tipp": "Suche den erlaubten Ort auf der Karte.",
+    "schritt": "Eine Hand ist das Schulhaus.",
+    "beispiel": "Ich stelle die Figuren im Schulhaus zur Lehrfigur. Der Bachweg ist wegen des hohen Wassers zu.",
+    "frage": "Im Spiel sind bei Hagel alle Gartenfelder gesperrt. Jetzt hagelt es. Wie viele Gartenfelder sind für deine Figur noch offen?",
+    "antworten": [
+      "Ein Gartenfeld bleibt offen.",
+      "Kein Gartenfeld ist offen."
+    ],
+    "richtig": 1,
+    "warum": "Bei Hagel gilt die Sperre für jedes Gartenfeld. Deine Figur darf also auf keines davon ziehen.",
+    "wechsel": "Eine Schneekarte lässt die Gruppe im Spielraum warten, bis die Leitung das Ende der Pause meldet. Noch fehlt die Meldung. Erzähle weiter.",
+    "pruefen": "Die Gruppe wartet zusammen im Spielraum. Erst die Meldung würde die Pause beenden.",
+    "grenze": "Das Verhalten in einer echten Gefahrensituation bleibt ungeprüft.",
+    "begriff": "Sperre",
+    "varianten": [
+      "Für meine Figur bleibt kein Gartenfeld frei."
+    ]
+  },
+  {
+    "code": "NMG.4.4.2c",
+    "klasse": 3,
+    "titel": "Schlamm am Zaun",
+    "ziel": "Du deutest eine Spur und erklärst, was Menschen schützen könnte.",
+    "vorwissen": "Du erkennst eine Veränderung zwischen zwei Bildern.",
+    "wissen": "Eine Spur ist ein sichtbarer Rest eines Ereignisses. Umgeknickte Halme können eine Spur von Wind sein.",
+    "impuls": "Im Dorfmodell hängen nach einer Regennacht Zweige am Zaun neben dem Bach. Was könnte geschehen sein?",
+    "befund": "Vorher war der Weg sauber. Jetzt zieht sich Schlamm vom Bach bis zum Zaun. Der Weg ist wegen möglicher Rutschgefahr gesperrt.",
+    "auftrag": "Vergleiche deine Idee mit den Spuren. Erkläre eine mögliche Ursache und den Sinn der Sperre.",
+    "tipp": "Was könnte Schlamm und Zweige bewegt haben?",
+    "schritt": "Zeichne eine Linie vom Bach zum Zaun.",
+    "beispiel": "Wasser könnte über das Ufer geflossen sein und Zweige mitgetragen haben. Die Sperre hält Menschen vom rutschigen Schlamm fern.",
+    "frage": "Ein Bild zeigt einen abgebrochenen Ast am Boden. Niemand hat den Bruch gesehen. Was ist direkt zu sehen?",
+    "antworten": [
+      "Ein Sturm hat ihn abgebrochen.",
+      "Ein Ast liegt am Boden."
+    ],
+    "richtig": 1,
+    "warum": "Der Ast ist sichtbar. Ein Sturm wäre eine denkbare Ursache, die das Bild allein nicht beweist.",
+    "wechsel": "Nach starkem Wind liegen Ziegel auf einem Modellplatz. Die Fläche ist abgesperrt. Deute Spur und Schutz.",
+    "pruefen": "Der Wind könnte Ziegel gelöst haben. Die Absperrung hält Figuren vom Bereich möglicher weiterer fallender Teile fern.",
+    "grenze": "Die Gefährdung vor Ort wird nicht beurteilt.",
+    "begriff": "Spur",
+    "varianten": [
+      "Auf dem Boden liegt ein abgebrochener Ast."
+    ]
+  },
+  {
+    "code": "NMG.4.4.2d",
+    "klasse": 5,
+    "titel": "Wie das Wasser in die Gasse kam",
+    "ziel": "Du erklärst anhand eines Berichts den Ablauf einer Überschwemmung.",
+    "vorwissen": "Du kannst Ereignisse nach der Zeit ordnen.",
+    "wissen": "Bei einer Überschwemmung bedeckt Wasser eine sonst trockene Fläche. Ein Fluss kann dabei über sein Ufer treten.",
+    "impuls": "In einer Dorfgeschichte steht am Nachmittag Wasser in der Gasse. Welcher Ablauf könnte dazu geführt haben?",
+    "befund": "Die Chronik meldet morgens langen Regen im Tal. Mittags stieg der Bach über die Ufer. Danach floss Wasser vom Bach zur Gasse. Abends blieb Schlamm zurück.",
+    "auftrag": "Prüfe deine Erklärung an der Chronik. Ordne die vier Stationen und trenne Vorgang und spätere Spur.",
+    "tipp": "Wann verlässt das Wasser sein Bett?",
+    "schritt": "Beginne deine Folge beim Regen.",
+    "beispiel": "Nach dem Regen stieg der Bach. Über das Ufer erreichte das Wasser die Gasse und überschwemmte sie. Der Schlamm ist eine spätere Spur.",
+    "frage": "Zuerst steigt der Wasserstand im Fluss. Dann tritt Wasser über das Ufer und bedeckt die Wiese. Wann ist die Wiese überschwemmt?",
+    "antworten": [
+      "Sie ist überschwemmt, sobald das Wasser die Wiese bedeckt.",
+      "Sie ist schon überschwemmt, wenn der Wasserstand nur im Flussbett steigt."
+    ],
+    "richtig": 0,
+    "warum": "Solange das Wasser im Flussbett bleibt, ist die Wiese noch trocken. Erst als das Wasser über das Ufer auf die Wiese fliesst, überschwemmt es sie.",
+    "wechsel": "Eine alte Notiz nennt nur einen nassen Platz. Eine neuere beschreibt Wasser vom See bis zum Platz. Vergleiche die Aussagekraft.",
+    "pruefen": "Die neue Notiz nennt den Weg vom See. Früher könnte auch Regen allein den Platz genässt haben.",
+    "grenze": "Die Häufigkeit früherer Überschwemmungen ist nicht bestimmt.",
+    "begriff": "Überschwemmung",
+    "varianten": [
+      "Die Wiese ist überschwemmt, wenn das Flusswasser sie bedeckt."
+    ]
+  },
+  {
+    "code": "NMG.4.4.2e",
+    "klasse": 6,
+    "titel": "Wer hebt die Pause auf?",
+    "ziel": "Du unterscheidest Wetterangaben und Freigaben und nutzt die Schutzregel im Spiel.",
+    "vorwissen": "Du kannst eine Bedingung in einem Spielplan finden.",
+    "wissen": "Eine Freigabe ist die ausdrückliche Erlaubnis, etwas wieder zu nutzen, etwa einen gesperrten Platz.",
+    "impuls": "Im Planspiel pausiert ein Fest wegen eines Gewitters. Es wird heller. Was muss die Spielleitung vor einem Neustart klären?",
+    "befund": "Die Karte verlangt, dass alle im Gebäude bleiben, bis die Leitung ausdrücklich freigibt. Gemeldet ist bisher nur ein heller Himmel.",
+    "auftrag": "Beurteile, ob die Meldung deine erste Frage klärt. Entscheide für das Spiel und nenne die fehlende Bedingung.",
+    "tipp": "Wer darf die Pause beenden?",
+    "schritt": "Suche in der Meldung nach einer Erlaubnis.",
+    "beispiel": "Die Gruppe bleibt im Gebäude. Helleres Licht beschreibt das Wetter. Die Freigabe der Leitung steht noch aus.",
+    "frage": "Im Bergspiel gilt eine Sperre bis zur Freigabe durch den Bergdienst. Nur die Uhrzeit der nächsten Meldung ist bekannt. Was gilt jetzt?",
+    "antworten": [
+      "Die Zeitangabe beendet die Sperre.",
+      "Die Sperre gilt weiter."
+    ],
+    "richtig": 1,
+    "warum": "Eine angekündigte Meldung enthält noch keine Erlaubnis. Die zuständige Stelle muss die Sperre ausdrücklich aufheben.",
+    "wechsel": "Im Schneespiel gibt die Leitung nur den Innenhof frei. Die Wiese bleibt gesperrt. Entwirf eine klare Ansage zum erlaubten Spielort.",
+    "pruefen": "Die Gruppe darf im Innenhof spielen. Die Erlaubnis nennt nur diesen Ort, daher bleibt die Wiese geschlossen.",
+    "grenze": "Eigenständiges Handeln bei einem realen Gewitter ist nicht geprüft.",
+    "begriff": "Freigabe",
+    "varianten": [
+      "Die Sperre bleibt bis zur Freigabe durch den Bergdienst bestehen."
+    ]
+  },
+  {
+    "code": "NMG.4.5.a",
+    "klasse": 1,
+    "titel": "Mond mit zwei Gesichtern",
+    "ziel": "Du beschreibst deine Vorstellung vom Mond und vergleichst sie mit anderen.",
+    "vorwissen": "Du kennst runde und gebogene Formen.",
+    "wissen": "Eine Sichel ist eine schmale gebogene Form. So kann der helle Teil des Mondes aussehen.",
+    "impuls": "Zwei Kinder malen den Mond aus dem Kopf. Wie würdest du ihn malen?",
+    "befund": "Mia malt einen hellen Kreis. Len malt einen schmalen hellen Bogen. Beide Bilder zeigen den Mond an verschiedenen Abenden.",
+    "auftrag": "Beschreibe dein Bild. Suche eine Ähnlichkeit und einen Unterschied zwischen den Bildern.",
+    "tipp": "Achte auf die helle Fläche.",
+    "schritt": "Fahre deine Form mit einem Finger in der Luft nach.",
+    "beispiel": "Ich denke an einen halben Kreis. Er hat wie Lens Bogen einen runden Rand, zeigt aber mehr helle Fläche.",
+    "frage": "Auf einem Bild ist der Mond als helle Scheibe zu sehen, auf einem anderen als schmale Sichel. Was haben beide hellen Formen gemeinsam?",
+    "antworten": [
+      "Beide sind ganz runde Scheiben.",
+      "Beide haben einen gebogenen Rand."
+    ],
+    "richtig": 1,
+    "warum": "Am Rand der Sichel und am Rand der Scheibe siehst du einen Bogen.",
+    "wechsel": "Eine Zeichnung zeigt drei Sterne nah beisammen, die andere drei weit verteilt. Beschreibe, was gleich bleibt und was sich ändert.",
+    "pruefen": "Ich zähle beide Male drei Sterne. Die Lücken zwischen ihnen sind im zweiten Bild grösser.",
+    "grenze": "Die Ursache der Mondphasen bleibt offen.",
+    "begriff": "Sichel",
+    "varianten": [
+      "Bei beiden Mondformen ist der Rand gebogen."
+    ]
+  },
+  {
+    "code": "NMG.4.5.b",
+    "klasse": 2,
+    "titel": "Ein Mond am Nachmittag",
+    "ziel": "Du beschreibst den Himmel zu zwei Zeiten und erklärst, warum der Mond hell aussieht.",
+    "vorwissen": "Du kannst Tag und Abend unterscheiden.",
+    "wissen": "Mondlicht ist Sonnenlicht, das der Mond zurückwirft. Manchmal ist der Mond schon am Tag zu sehen.",
+    "impuls": "Im Himmelstagebuch hat Liv Platz für ein Bild am Nachmittag und eines am Abend. Was könnte auf beiden stehen?",
+    "befund": "Am blauen Nachmittag sieht Liv den halben Mond über dem Dach. Am dunklen Abend sieht Liv den halben Mond weiter rechts und dazu Sterne.",
+    "auftrag": "Male beide Himmel. Erkläre den hellen Mond und sage, was du schon vorher auf beiden Bildern erwartet hast.",
+    "tipp": "Vergleiche die Form und den Ort.",
+    "schritt": "Zeichne in beide Bilder dasselbe Dach.",
+    "beispiel": "Ich male zweimal einen halben Mond, abends weiter rechts. Er ist hell, weil Sonnenlicht von ihm zu uns kommt.",
+    "frage": "Der Mond wirft Licht der Sonne zurück. Wo entsteht dieses Licht?",
+    "antworten": [
+      "Es entsteht in der Sonne.",
+      "Es entsteht auf dem Mond."
+    ],
+    "richtig": 0,
+    "warum": "Der Mond gibt ankommendes Licht weiter. Die Sonne ist die Quelle.",
+    "wechsel": "Im nächsten Heft steht morgens eine helle Mondsichel am blauen Himmel und mittags nur eine Wolkendecke. Erkläre, was die Bilder zeigen können.",
+    "pruefen": "Die Sichel zeigt den Mond am Tag. Mittags könnten Wolken die Sicht verdecken. Der Mond muss nicht verschwunden sein.",
+    "grenze": "Eigene wiederholte Himmelsbeobachtungen werden nicht belegt.",
+    "begriff": "Mondlicht",
+    "varianten": [
+      "Die Sonne erzeugt das Licht."
+    ]
+  },
+  {
+    "code": "NMG.4.5.c",
+    "klasse": 3,
+    "titel": "Zwei Orte auf einer Kugel",
+    "ziel": "Du findest aus einer Modellbeschreibung heraus, wo Tag und wo Nacht ist.",
+    "vorwissen": "Du kennst die Form einer Kugel.",
+    "wissen": "Die Tagseite ist die Hälfte der Erde, die gerade Sonnenlicht bekommt. Auf der abgewandten Seite ist Nacht.",
+    "impuls": "Zwei Orte liegen an genau gegenüberliegenden Stellen der Erdkugel. Wie könnte der Himmel an beiden Orten gleichzeitig aussehen?",
+    "befund": "Auf der Modellkarte zeigt Ort A genau zur Sonne. Ort B liegt mittig auf der dunklen Hälfte. Die Erde lässt kein Licht hindurch.",
+    "auftrag": "Vergleiche deine Antwort mit der Karte. Zeichne einen Kreis, beschrifte beide Orte und erkläre den Unterschied.",
+    "tipp": "Wo kommt direktes Licht an?",
+    "schritt": "Setze die Sonne links neben den Kreis.",
+    "beispiel": "A liegt links im Licht, dort ist Tag. B liegt rechts im Schatten der Erde, dort ist Nacht.",
+    "frage": "Im Erdmodell scheint die Sonne auf den Ort Rot. Der Ort Grün liegt auf der dunklen Seite der Erde. Wo ist gerade Tag?",
+    "antworten": [
+      "In Grün ist Tag.",
+      "In Rot ist Tag."
+    ],
+    "richtig": 1,
+    "warum": "Rot liegt auf der Seite, die der Sonne zugewandt ist. Zur gleichen Zeit ist in Grün Nacht.",
+    "wechsel": "Auf einer anderen Kugel liegt Blau erst auf der dunklen Seite. Die Kugel dreht Blau ins Licht. Erzähle den Wechsel.",
+    "pruefen": "Für Blau endet die Nacht. Durch die Drehung bekommt der Ort nun direktes Licht und der Tag beginnt.",
+    "grenze": "Die Bestimmung von Ortszeiten ist nicht geprüft.",
+    "begriff": "Tagseite",
+    "varianten": [
+      "Am Ort Rot ist es Tag."
+    ]
+  },
+  {
+    "code": "NMG.4.5.d",
+    "klasse": 4,
+    "titel": "Vier Notizen zum Mond",
+    "ziel": "Du ordnest Mondbeobachtungen über mehrere Wochen und erkennst eine Veränderung.",
+    "vorwissen": "Du kannst Tage der Grösse nach ordnen.",
+    "wissen": "Eine Mondphase beschreibt, wie viel von der Mondscheibe für uns hell erscheint, etwa bei Vollmond die ganze Scheibe.",
+    "impuls": "Ein Heft enthält vier ungeordnete Einträge über den Mond. Wie könnte sich die helle Fläche verändert haben?",
+    "befund": "Am Tag 15 ist die Scheibe voll, am Tag 3 eine schmale Sichel. Tag 22 zeigt eine halbe Scheibe, Tag 8 ebenfalls eine halbe.",
+    "auftrag": "Prüfe deine Vermutung mit einer Zeitlinie. Markiere, wann der helle Anteil wächst und wann er abnimmt.",
+    "tipp": "Ordne zuerst die Tageszahlen.",
+    "schritt": "Beginne am Tag 3 mit einer Sichel.",
+    "beispiel": "Von Tag 3 über Tag 8 bis Tag 15 wird die helle Fläche grösser. Bis Tag 22 nimmt sie wieder ab.",
+    "frage": "Am Montag ist die Mondscheibe zur Hälfte hell, am Freitag zu drei Vierteln. Wie hat sich der helle Anteil verändert?",
+    "antworten": [
+      "Er ist gewachsen.",
+      "Er hat abgenommen."
+    ],
+    "richtig": 0,
+    "warum": "Drei Viertel sind mehr als die Hälfte. Der helle Teil der Scheibe ist am Freitag grösser.",
+    "wechsel": "Ein zweites Heft zeigt am Tag 1 Vollmond, am Tag 8 eine halbe Scheibe und am Tag 13 eine schmale Sichel. Beschreibe die Folge.",
+    "pruefen": "Die helle Fläche nimmt an beiden Übergängen ab, vom vollen Kreis über die Hälfte bis zum Bogen.",
+    "grenze": "Eine selbst geführte Beobachtungsreihe liegt nicht vor.",
+    "begriff": "Mondphase",
+    "varianten": [
+      "Der helle Anteil ist von der Hälfte auf drei Viertel gestiegen."
+    ]
+  },
+  {
+    "code": "NMG.4.5.e",
+    "klasse": 5,
+    "titel": "Mittag für den Klebepunkt",
+    "ziel": "Du erklärst den Wechsel von Tag und Nacht an einem Erdmodell.",
+    "vorwissen": "Du kannst eine halbe und eine ganze Drehung unterscheiden.",
+    "wissen": "Die Erdachse ist eine gedachte Linie durch Nordpol und Südpol. Um diese Linie dreht sich die Erde.",
+    "impuls": "Ein Punkt am Äquator zeigt im Modell genau zur Sonne. Was erlebt er während einer ganzen Drehung?",
+    "befund": "Die Modellsonne bleibt links. Nach einer halben Drehung liegt der Punkt mitten im Dunkeln, nach einer ganzen wieder im Licht. Eine Runde steht hier für 24 Stunden.",
+    "auftrag": "Zeichne drei Stellungen mit der vergangenen Zeit. Passt die Folge zu deiner ersten Idee?",
+    "tipp": "Teile die Zeit für eine Runde in zwei gleiche Teile.",
+    "schritt": "Markiere den Startpunkt links am Erdkreis.",
+    "beispiel": "Zu Beginn liegt der Punkt im Licht, nach zwölf Stunden im Dunkeln, nach 24 wieder im Licht. Die Drehung bringt ihn abwechselnd auf beide Seiten.",
+    "frage": "Eine Modellkugel dreht sich in 24 Stunden einmal um sich selbst. Wie lange dauert bei gleichmässiger Drehung eine halbe Umdrehung?",
+    "antworten": [
+      "Sie dauert sechs Stunden.",
+      "Sie dauert zwölf Stunden."
+    ],
+    "richtig": 1,
+    "warum": "Die Hälfte von 24 Stunden sind zwölf Stunden. In sechs Stunden dreht sich die Kugel erst um ein Viertel.",
+    "wechsel": "Ein Fantasieplanet dreht sich im Modell in 30 Stunden gleichmässig einmal. Ein Äquatorpunkt startet genau zur Lichtquelle. Wann zeigt er genau von ihr weg?",
+    "pruefen": "Nach einer halben Drehung zeigt er weg. Das sind hier 15 Stunden.",
+    "grenze": "Jahreszeitlich unterschiedliche Tageslängen sind nicht erklärt.",
+    "begriff": "Erdachse",
+    "varianten": [
+      "Eine halbe Umdrehung dauert 12 Stunden.",
+      "Für eine halbe Drehung braucht die Kugel zwölf Stunden."
+    ]
+  },
+  {
+    "code": "NMG.4.5.f",
+    "klasse": 6,
+    "titel": "Ein Jahr auf dem Mars",
+    "ziel": "Du vergleichst Angaben zu Planeten und stellst ihre Umlaufzeiten geordnet dar.",
+    "vorwissen": "Du kannst Zahlen mit derselben Einheit vergleichen.",
+    "wissen": "Die Umlaufzeit ist die Zeit für eine volle Runde um einen anderen Himmelskörper. Ein Planetenjahr dauert einen Umlauf um die Sonne.",
+    "impuls": "Ein Weltraumspiel braucht einen Kalender für Mars, Erde und Venus. Wo dauert ein Jahr wohl am längsten?",
+    "befund": "Die Infokarten nennen gerundet 365 Erdtage für die Erde, 687 für den Mars und 225 für die Venus.",
+    "auftrag": "Ordne die Karten und prüfe so deinen Tipp. Sind zwei Erdjahre länger oder kürzer als ein Marsjahr?",
+    "tipp": "Rechne alles in Erdtagen.",
+    "schritt": "Zeichne den kürzesten Balken für 225 Tage.",
+    "beispiel": "Venus, Erde und Mars folgen mit steigender Umlaufzeit. Zwei Erdjahre dauern rund 730 Tage, also etwa 43 Tage länger als ein Marsjahr.",
+    "frage": "Merkur braucht rund 88 Erdtage für einen Umlauf um die Sonne, Venus rund 225. Welcher Planet braucht weniger Zeit für einen Umlauf?",
+    "antworten": [
+      "Merkur braucht weniger Zeit.",
+      "Venus braucht weniger Zeit."
+    ],
+    "richtig": 0,
+    "warum": "88 Erdtage sind weniger als 225 Erdtage. Merkur braucht für einen Umlauf also rund 137 Erdtage weniger als Venus.",
+    "wechsel": "In einem Modell braucht Planet P 120 Tage pro Umlauf, Planet Q 360. Zeige die Zahl der Runden in 360 Tagen.",
+    "pruefen": "P schafft drei Runden, weil dreimal 120 genau 360 ergibt. Q schafft in derselben Zeit eine Runde.",
+    "grenze": "Die Berechnung von Bahngeschwindigkeiten bleibt offen.",
+    "begriff": "Umlaufzeit",
+    "varianten": [
+      "Merkur hat die kürzere Umlaufzeit.",
+      "Merkur"
+    ]
+  }
+]

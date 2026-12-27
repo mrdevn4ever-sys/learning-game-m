@@ -1,0 +1,727 @@
+[
+  {
+    "code": "NMG.10.1.d",
+    "klasse": 3,
+    "titel": "Ein Platz für jedes Bild",
+    "ziel": "Du planst eine gemeinsame Klassenaktion und übernimmst darin eine faire Aufgabe.",
+    "vorwissen": "Du kannst Aufgaben aufteilen.",
+    "wissen": "Mitverantwortung bedeutet, dass du mit anderen zum Gelingen beiträgst. Beim Aufräumen kann jedes Kind einen Teil übernehmen.",
+    "impuls": "Die Spielklasse plant eine Bilderwand. Wie könnten alle Kinder etwas beitragen?",
+    "befund": "Vier Kinder haben je ein Bild. An der Wand ist Platz für vier Bilder. Zwei Kinder möchten hängen, eines sortieren und eines die Titel vorlesen.",
+    "auftrag": "Entwirf die Wand und verteile Aufgaben. Übernimm im Spiel das Sortieren. Vergleiche mit deiner ersten Idee.",
+    "tipp": "Bilder zeigen und Aufgaben verteilen sind zwei verschiedene Dinge.",
+    "schritt": "Zeichne vier gleich grosse freie Felder.",
+    "beispiel": "Ich ordne je ein Bild in jedes Feld. Zwei Kinder hängen je zwei Bilder auf. Das vierte liest alle Titel vor. So ist jedes Kind beteiligt.",
+    "frage": "Drei Kinder wollen am Fest Gäste begrüssen, vorlesen und aufräumen. Jedes möchte eine Aufgabe. Wie kommen alle zum Zug?",
+    "antworten": [
+      "Jedes Kind übernimmt eine Aufgabe.",
+      "Ein Kind übernimmt alle drei Aufgaben."
+    ],
+    "richtig": 0,
+    "warum": "Es gibt drei Aufgaben für drei Kinder. Übernimmt jedes Kind eine davon, helfen alle mit.",
+    "wechsel": "Zwei Kinder malen gern, eines erzählt gern. Plane mit drei Figuren eine gemeinsame Bildergeschichte und sprich den Anfang.",
+    "pruefen": "Zwei Figuren zeichnen je eine Szene. Die dritte beginnt mit «Eines Morgens stand ein Koffer im Hof.»",
+    "grenze": "Die dauerhafte Übernahme von Verantwortung in einer echten Klasse bleibt offen.",
+    "begriff": "Mitverantwortung",
+    "varianten": [
+      "Ein Kind grüsst, eines liest vor, eines räumt auf.",
+      "Die Kinder teilen die drei Aufgaben gleichmässig auf."
+    ]
+  },
+  {
+    "code": "NMG.10.2.a",
+    "klasse": 1,
+    "titel": "Der kleine Gruss",
+    "ziel": "Du zeigst mit Worten, Zeichen und Taten, wie Freundschaft aussehen kann.",
+    "vorwissen": "Du kannst freundlich grüssen.",
+    "wissen": "Eine Geste ist eine Bewegung, die etwas zeigt. Ein Winken kann ein Gruss sein.",
+    "impuls": "Im Spiel kommt der Hase zu seiner Freundin Maus. Wie könnte er zeigen, dass er sich freut?",
+    "befund": "Der Hase winkt. «Schön, dass du da bist», sagt er und bietet der Maus einen Platz an.",
+    "auftrag": "Spiele den Hasen. Vergleiche deine Idee mit seinen Worten und seiner Tat. Erfinde ein Zeichen dazu.",
+    "tipp": "Was kannst du mit der Hand zeigen?",
+    "schritt": "Winke zuerst.",
+    "beispiel": "Ich winke, grüsse die Maus und mache Platz. Als Zeichen male ich zwei Pfoten nebeneinander.",
+    "frage": "In der Geschichte winkt die Ente und ruft zur Begrüssung «Hallo». Was ist die Geste?",
+    "antworten": [
+      "Die Ente sagt «Hallo».",
+      "Die Ente winkt."
+    ],
+    "richtig": 1,
+    "warum": "Die Ente grüsst mit einer Bewegung und einem Wort. Die Bewegung ist die Geste.",
+    "wechsel": "Der Bär baut einen Turm. Sein Freund Fuchs kommt dazu. Zeige eine freundliche Einladung.",
+    "pruefen": "Ich zeige auf die Klötze und frage «Magst du mitbauen?» So kann der Fuchs selbst wählen.",
+    "grenze": "Das Verhalten in einer echten Freundschaft bleibt unbeobachtet.",
+    "begriff": "Geste",
+    "varianten": [
+      "Die Geste ist das Winken.",
+      "Die Ente grüsst mit einem Winken."
+    ]
+  },
+  {
+    "code": "NMG.10.2.b",
+    "klasse": 2,
+    "titel": "Mehr als dasselbe Spiel",
+    "ziel": "Du beschreibst Zeichen von Freundschaft und überlegst, was dir an einer Spielfreundschaft wichtig wäre.",
+    "vorwissen": "Du kannst Wünsche in Worte fassen.",
+    "wissen": "Eine Erwartung ist etwas, das du von jemandem erhoffst oder annimmst. Ein Kind wünscht sich etwa, dass sein Freund zuhört.",
+    "impuls": "Zwei Puppen mögen beide Fussball. Woran könntest du sonst noch ihre Freundschaft erkennen?",
+    "befund": "Als eine Puppe lieber malen möchte, hört die andere zu. Sie fragt, ob sie später wieder zusammen spielen wollen.",
+    "auftrag": "Vergleiche deine Idee mit der Szene. Nenne eine Erwartung, die du als Puppe hättest, und begründe sie.",
+    "tipp": "Achte darauf, wie die Puppen mit einem anderen Wunsch umgehen.",
+    "schritt": "Beginne mit «Als Puppe wäre mir wichtig …»",
+    "beispiel": "Als Puppe wäre mir wichtig, dass mein Wunsch zählt. Das Zuhören zeigt Rücksicht, auch wenn beide gerade anderes tun möchten.",
+    "frage": "Zwei Kinder mögen Schach. Was weisst du daraus sicher?",
+    "antworten": [
+      "Sie sind sicher beste Freunde.",
+      "Sie haben ein gemeinsames Interesse."
+    ],
+    "richtig": 1,
+    "warum": "Beide mögen dasselbe Spiel. Wie eng sie befreundet sind, bleibt offen.",
+    "wechsel": "Ein Fuchs wartet auf den Igel und lässt ihn das nächste Spiel wählen. Was könnte der Igel daran schätzen?",
+    "pruefen": "Er könnte schätzen, dass der Fuchs ihm Zeit gibt und ihn mitentscheiden lässt.",
+    "grenze": "Persönliche Beziehungen des Kindes werden nicht beurteilt.",
+    "begriff": "Erwartung",
+    "varianten": [
+      "Beide Kinder mögen dasselbe Spiel.",
+      "Schach ist ihr gemeinsames Interesse."
+    ]
+  },
+  {
+    "code": "NMG.10.2.c",
+    "klasse": 3,
+    "titel": "Zwei Ideen für eine Pause",
+    "ziel": "Du entwickelst nach einem Streit eine Lösung, die verschiedene Wünsche von Freunden achtet.",
+    "vorwissen": "Du kannst einen Wunsch ohne Vorwurf ausdrücken.",
+    "wissen": "Ein Kompromiss ist eine Lösung, bei der beide Seiten einander entgegenkommen. Zwei Kinder können etwa die Spielzeit aufteilen.",
+    "impuls": "Milo will bauen, Juna zeichnen. Im Streit hat Milo ihre Zeichnung langweilig genannt. Wie könnte die Pause weitergehen?",
+    "befund": "Juna möchte eine Entschuldigung. Beide würden gern zusammen eine Stadt erfinden. Milo mag Häuser aus Klötzen, Juna zeichnet gern Strassen.",
+    "auftrag": "Prüfe deine Lösung an beiden Wünschen. Spiele einen Satz zur Versöhnung und schlage einen gemeinsamen Anfang vor.",
+    "tipp": "Denke zuerst an die verletzenden Worte.",
+    "schritt": "Lass Milo sagen, was ihm leidtut.",
+    "beispiel": "«Es tut mir leid, dass ich dein Bild langweilig genannt habe. Magst du Strassen zeichnen und ich baue Häuser dazu?» So bekommen beide Ideen Platz.",
+    "frage": "Ali will lesen, Kim möchte erzählen. Beide möchten sich abwechseln. Welcher Plan passt dazu?",
+    "antworten": [
+      "Ali liest die ganze Zeit, Kim hört nur zu.",
+      "Zuerst liest Ali, dann erzählt Kim."
+    ],
+    "richtig": 1,
+    "warum": "Wenn Ali zuerst liest und Kim danach erzählt, kommen beide mit ihrem Wunsch zum Zug.",
+    "wechsel": "Der Bär möchte das Spiel wählen, die Maus auch. Es gibt zwei Runden. Entwirf eine faire Abmachung.",
+    "pruefen": "Die Maus wählt die erste Runde, der Bär die zweite. Beide können je einmal entscheiden.",
+    "grenze": "Eine tatsächliche Versöhnung zweier Kinder wird nicht festgestellt.",
+    "begriff": "Kompromiss",
+    "varianten": [
+      "Ali liest zuerst und danach ist Kim mit Erzählen dran.",
+      "Ali und Kim wechseln sich ab. Ali liest und Kim erzählt."
+    ]
+  },
+  {
+    "code": "NMG.10.2.d",
+    "klasse": 4,
+    "titel": "Die geteilte Bühne",
+    "ziel": "Du beschreibst, woran sich Vertrauen und Gleichberechtigung in Freundschaft oder Liebe zeigen können.",
+    "vorwissen": "Du kannst zwei Sichtweisen benennen.",
+    "wissen": "Gleichberechtigung bedeutet, dass beide gleich viel gelten und mitentscheiden dürfen. Das kann bei Freundinnen ebenso wichtig sein wie bei einem Paar.",
+    "impuls": "Zwei befreundete Figuren planen einen Auftritt. Woran würdest du erkennen, dass sie einander ernst nehmen?",
+    "befund": "Lou hört sich Malis Liedidee an. Mali fragt nach Lous Wunsch. Beide einigen sich auf einen Wechsel zwischen Lied und Tanz. Sie halten die Abmachung ein.",
+    "auftrag": "Prüfe deine erste Einschätzung. Zeige mit je einem Beispiel, wo Mitbestimmung und Verlässlichkeit sichtbar werden.",
+    "tipp": "Achte auf die Planung und auf das, was danach geschieht.",
+    "schritt": "Nenne die Wünsche der beiden Figuren.",
+    "beispiel": "Beide dürfen sich äussern und entscheiden zusammen. Dass sie sich an den Wechsel halten, kann Vertrauen stärken.",
+    "frage": "Ein Paar entscheidet gemeinsam über einen Ausflug. Was zeigt das?",
+    "antworten": [
+      "Eine Person bestimmt allein.",
+      "Beide können mitentscheiden."
+    ],
+    "richtig": 1,
+    "warum": "Beide haben Einfluss auf die Wahl des Ausflugs. Das ist ein Zeichen für Gleichberechtigung.",
+    "wechsel": "Ein Freund verspricht, ein geliehenes Buch am Freitag zurückzubringen, und tut es. Welche Qualität erkennst du und warum?",
+    "pruefen": "Ich erkenne Verlässlichkeit, weil die Handlung zur Zusage passt. Das kann Vertrauen fördern.",
+    "grenze": "Die Qualität einer tatsächlichen Beziehung lässt sich daraus nicht bestimmen.",
+    "begriff": "Gleichberechtigung",
+    "varianten": [
+      "Beide haben bei der Entscheidung eine Stimme.",
+      "Beide entscheiden über den Ausflug mit."
+    ]
+  },
+  {
+    "code": "NMG.10.2.e",
+    "klasse": 6,
+    "titel": "Was verrät ein Herz?",
+    "ziel": "Du erklärst, warum Freundschaft, Verliebtsein und Wünsche nach körperlicher Nähe auseinanderzuhalten sind.",
+    "vorwissen": "Du kannst Aussagen von Vermutungen unterscheiden.",
+    "wissen": "Zuneigung bedeutet, jemanden gernzuhaben. Sie kann zu Freundschaft oder Liebe gehören. Zur Sexualität können auch körperliche Wünsche gehören. Über diese sagt ein Freundschaftszeichen allein nichts aus.",
+    "impuls": "In einer erfundenen Geschichte malt Robin ein Herz auf eine Karte für Sascha. Was könnte das Zeichen ausdrücken?",
+    "befund": "Robin nennt es einen Gruss an einen guten Freund. Sascha freut sich über die Freundschaft. Über Verliebtsein oder körperliche Nähe sagen beide nichts.",
+    "auftrag": "Prüfe deine Deutung an den Aussagen. Benenne, was klar ist und welche Wünsche offenbleiben. Formuliere einen respektvollen Satz.",
+    "tipp": "Ein Symbol kann mehrere Bedeutungen haben.",
+    "schritt": "Beginne bei Robins eigenen Worten.",
+    "beispiel": "Die Karte drückt hier Freundschaft aus. Ob jemand verliebt ist oder sich Nähe wünscht, lässt sich daraus nicht ablesen.",
+    "frage": "Eine Figur ist verliebt und möchte keine Umarmung. Was zeigt ihr Beispiel?",
+    "antworten": [
+      "Wer verliebt ist, möchte immer umarmt werden.",
+      "Man kann verliebt sein und keine Umarmung wollen."
+    ],
+    "richtig": 1,
+    "warum": "Verliebt zu sein sagt nichts darüber aus, ob jemand gerade eine Umarmung möchte.",
+    "wechsel": "Zwei Figuren mögen einander sehr. Eine möchte winken, die andere sich umarmen. Finde einen Gruss, der beide Grenzen achtet.",
+    "pruefen": "Ein freundliches Hallo ohne Berührung lässt beiden Raum. Eine Umarmung setzt voraus, dass beide sie möchten.",
+    "grenze": "Persönliche Gefühle und Erfahrungen des Kindes werden nicht erhoben.",
+    "begriff": "Zuneigung",
+    "varianten": [
+      "Auch wer verliebt ist, kann eine Umarmung ablehnen.",
+      "Verliebtsein bedeutet nicht, dass man umarmt werden möchte."
+    ]
+  },
+  {
+    "code": "NMG.10.3.a",
+    "klasse": 1,
+    "titel": "Wer ordnet die Bücher?",
+    "ziel": "Du benennst ein Ämtli und zeigst, welche Aufgabe dazugehört.",
+    "vorwissen": "Du kannst Dinge nach ihrem Namen ordnen.",
+    "wissen": "Ein Ämtli ist eine kleine Aufgabe für die Gruppe. Der Tafeldienst kümmert sich zum Beispiel um die Tafel.",
+    "impuls": "In der Spielklasse liegen Bücher auf dem Tisch. Wer könnte sie ins Regal stellen?",
+    "befund": "Es gibt den Bücherdienst und den Pflanzendienst. Der Bücherdienst ordnet Bücher. Der Pflanzendienst kümmert sich um die Blumen.",
+    "auftrag": "Nenne das passende Ämtli. Spiele das Einräumen vor. Stimmt es mit deiner Idee überein?",
+    "tipp": "Höre auf das Wort Bücher.",
+    "schritt": "Zeige ein Buch mit beiden Händen.",
+    "beispiel": "Ich spiele den Bücherdienst und stelle die Bücher ins Regal. Die Blumen haben einen eigenen Dienst.",
+    "frage": "Der Stiftdienst ordnet die Stifte. Der Spieldienst räumt die Spiele auf. Wer legt die Würfel zurück in die Spielschachtel?",
+    "antworten": [
+      "Das macht der Spieldienst.",
+      "Das macht der Stiftdienst."
+    ],
+    "richtig": 0,
+    "warum": "Die Würfel gehören zum Spiel. Deshalb räumt der Spieldienst sie ein.",
+    "wechsel": "Eine Figur verteilt Hefte. Gib ihrem Ämtli einen passenden Namen und erkläre ihn.",
+    "pruefen": "Ich nenne es Heftdienst. Die Figur gibt jedem Kind ein Heft.",
+    "grenze": "Die tatsächliche Ausführung eines Klassenämtlis wird nicht beobachtet.",
+    "begriff": "Ämtli",
+    "varianten": [
+      "Der Spieldienst räumt die Würfel ein.",
+      "Dafür ist der Spieldienst zuständig."
+    ]
+  },
+  {
+    "code": "NMG.10.3.b",
+    "klasse": 2,
+    "titel": "Zwei Berufe im Dorf",
+    "ziel": "Du unterscheidest Aufgaben von Menschen, die für eine Gemeinde arbeiten.",
+    "vorwissen": "Du kennst Wald und Bibliothek.",
+    "wissen": "Eine Gemeinde ist eine örtliche Gemeinschaft mit eigenen Aufgaben. Sie kann zum Beispiel eine Bibliothek betreiben.",
+    "impuls": "Im Spieldorf liegen ein Waldplan und eine Liste mit Büchern bereit. Wer könnte sie brauchen?",
+    "befund": "Die Försterin plant die Pflege des Gemeindewalds. Der Bibliothekar ordnet die Bücher für die Ausleihe.",
+    "auftrag": "Ordne die beiden Dinge zu. Beschreibe beide Berufe und vergleiche sie mit deinem Tipp.",
+    "tipp": "Suche den Arbeitsort zu jedem Ding.",
+    "schritt": "Beginne mit dem Waldplan.",
+    "beispiel": "Die Försterin braucht den Plan für den Wald. Der Bibliothekar findet mit der Liste passende Bücher.",
+    "frage": "Im Dorf pflegt die Gärtnerin den Park. Der Badmeister betreut das Bad. Wer kümmert sich um die Parkbeete?",
+    "antworten": [
+      "Der Badmeister kümmert sich darum.",
+      "Die Gärtnerin kümmert sich darum."
+    ],
+    "richtig": 1,
+    "warum": "Die Beete gehören zum Park. Der Badmeister arbeitet hier im Bad.",
+    "wechsel": "Der Hauswart betreut das Schulhaus. Die Försterin betreut den Wald. Ordne Schulzimmertür und Waldlichtung zu.",
+    "pruefen": "Die Tür gehört zum Schulhaus des Hauswarts. Die Lichtung liegt im Wald der Försterin.",
+    "grenze": "Zuständigkeiten der eigenen Gemeinde bleiben offen.",
+    "begriff": "Gemeinde",
+    "varianten": [
+      "Die Gärtnerin pflegt die Parkbeete.",
+      "Das ist die Aufgabe der Gärtnerin."
+    ]
+  },
+  {
+    "code": "NMG.10.3.c",
+    "klasse": 2,
+    "titel": "Die Häuser mit Aufgaben",
+    "ziel": "Du nennst öffentliche Einrichtungen und erklärst, wofür sie da sind.",
+    "vorwissen": "Du kennst die Wörter lernen und ausleihen.",
+    "wissen": "Eine öffentliche Einrichtung erfüllt eine Aufgabe für die Bevölkerung. Eine Gemeindeschule bietet Kindern Unterricht an.",
+    "impuls": "Im Modelldorf öffnen zwei Häuser am Morgen. Was könnten sie für die Menschen im Dorf tun?",
+    "befund": "Im ersten Haus beginnt der Unterricht der Schule. Im zweiten verleiht die Gemeindebibliothek Bücher und Spiele.",
+    "auftrag": "Gib beiden Häusern einen Namen. Erkläre, was dort möglich ist. Was stimmt mit deinem Tipp überein?",
+    "tipp": "Achte auf Unterricht und Ausleihe.",
+    "schritt": "Beginne mit dem Haus für die Schulklasse.",
+    "beispiel": "In der Schule können Kinder lernen. In der Bibliothek können Menschen Bücher und Spiele ausleihen.",
+    "frage": "Im Ortsmuseum sind alte Geräte ausgestellt. In der Schule findet der Unterricht statt. Wo kannst du die alten Geräte sehen?",
+    "antworten": [
+      "Im Ortsmuseum.",
+      "In der Schule."
+    ],
+    "richtig": 0,
+    "warum": "Die Ausstellung mit den alten Geräten ist im Ortsmuseum.",
+    "wechsel": "Im Dorfarchiv werden alte Briefe bewahrt. Im Hallenbad gibt es Schwimmkurse. Beschreibe beide Aufgaben.",
+    "pruefen": "Das Archiv bewahrt Spuren von früher. Das Hallenbad bietet einen Ort zum Schwimmenlernen.",
+    "grenze": "Ob örtliche Einrichtungen selbstständig erkannt werden, bleibt offen.",
+    "begriff": "öffentliche Einrichtung",
+    "varianten": [
+      "Die alten Geräte sind im Ortsmuseum zu sehen.",
+      "Im Ortsmuseum kann ich die Geräte anschauen."
+    ]
+  },
+  {
+    "code": "NMG.10.3.d",
+    "klasse": 3,
+    "titel": "Vom Wohnzimmer in den Park",
+    "ziel": "Du erklärst, für wen private und öffentliche Regeln in einer Geschichte gelten.",
+    "vorwissen": "Du kannst eine Gruppe von allen Besuchenden unterscheiden.",
+    "wissen": "Privat bedeutet hier, dass etwas den eigenen persönlichen Bereich betrifft. Eine Abmachung am Familientisch kann privat sein. Ein öffentlicher Platz ist für die Allgemeinheit da.",
+    "impuls": "Im Puppenhaus gilt beim Essen eine leise Stunde. Gilt diese Abmachung auch auf dem Dorfplatz?",
+    "befund": "Die Familie hat die leise Stunde nur für ihren Tisch vereinbart. Die Gemeinde hat für alle auf dem Platz die Regel aufgestellt, die Wege frei zu halten.",
+    "auftrag": "Vergleiche deine Vermutung mit den Angaben. Nenne bei jeder Regel den Ort und die betroffene Gruppe.",
+    "tipp": "Wer hat die Regel aufgestellt?",
+    "schritt": "Beginne mit der Familie am Tisch.",
+    "beispiel": "Die leise Stunde gilt am Familientisch. Die freien Wege betreffen alle auf dem Dorfplatz. Die Familie bestimmt nicht über den ganzen Platz.",
+    "frage": "Eine Abmachung gilt nur für zwei Geschwister in ihrem Zimmer. Zu welchem Bereich gehört diese Regel?",
+    "antworten": [
+      "Sie gehört zum privaten Bereich.",
+      "Sie gehört zum öffentlichen Bereich."
+    ],
+    "richtig": 0,
+    "warum": "Die Regel gilt im Zimmer der beiden Geschwister. An öffentlichen Orten gilt sie nicht.",
+    "wechsel": "Im Spielort gilt für alle im Stadtgarten eine Wegregel. In der Wohnung zieht eine Familie die Schuhe aus. Ordne beide Regeln ein.",
+    "pruefen": "Die Wegregel betrifft die Öffentlichkeit im Garten. Das Ausziehen ist hier privat vereinbart.",
+    "grenze": "Rechtliche Einzelfälle werden nicht beurteilt.",
+    "begriff": "privat",
+    "varianten": [
+      "Das ist eine private Regel.",
+      "Die Abmachung betrifft den privaten Bereich."
+    ]
+  },
+  {
+    "code": "NMG.10.3.e",
+    "klasse": 4,
+    "titel": "Wohin mit dem Wunschzettel?",
+    "ziel": "Du bestimmst, welche Stelle im Schulmodell zu einer Frage passt.",
+    "vorwissen": "Du kannst Zuständigkeiten aus einem kurzen Verzeichnis entnehmen.",
+    "wissen": "Eine Zuständigkeit legt fest, wer sich um eine bestimmte Aufgabe kümmert. Für eine Buchausleihe ist oft die Bibliothek zuständig.",
+    "impuls": "Im Spielschulhaus fehlt im Musikzimmer ein Regal. Wer könnte für den Wunsch zuständig sein?",
+    "befund": "Der Hausdienst repariert vorhandene Möbel. Die Schulleitung entscheidet über neue Möbel. Die Lehrperson wählt die Lieder aus.",
+    "auftrag": "Ordne den Wunsch zu und prüfe deinen Tipp. Formuliere im Spiel einen passenden Satz mit Begründung.",
+    "tipp": "Fehlt das Möbel oder ist es beschädigt?",
+    "schritt": "Suche im Verzeichnis das Wort «neu».",
+    "beispiel": "«Die Schulleitung könnte ein neues Regal einplanen, weil bisher keines da ist.» Eine Reparatur löst das Problem hier nicht.",
+    "frage": "Die Lehrperson teilt die Klasse in Gruppen ein. Der Hausdienst pflegt die Räume. Wer bestimmt, wer in welcher Gruppe ist?",
+    "antworten": [
+      "Der Hausdienst.",
+      "Die Lehrperson."
+    ],
+    "richtig": 1,
+    "warum": "Die Lehrperson bildet die Gruppen. Der Hausdienst kümmert sich um die Räume.",
+    "wechsel": "Die Gemeinde plant Parks, die Schule plant Pausenspiele. Ordne den Wunsch nach einer Bank im Gemeindepark und den Wunsch nach einem Pausenturnier zu.",
+    "pruefen": "Die Bank gehört zur Parkplanung der Gemeinde. Das Turnier gehört zur Pausengestaltung der Schule.",
+    "grenze": "Die tatsächliche Kontaktaufnahme mit einer zuständigen Stelle wird nicht geprüft.",
+    "begriff": "Zuständigkeit",
+    "varianten": [
+      "Die Lehrperson bestimmt die Gruppen.",
+      "Die Lehrperson entscheidet, wer zusammenarbeitet."
+    ]
+  },
+  {
+    "code": "NMG.10.3.g",
+    "klasse": 5,
+    "titel": "Vom Beschluss zur Bank",
+    "ziel": "Du erklärst, wie unterschiedliche staatliche Stellen bei einer öffentlichen Aufgabe zusammenarbeiten.",
+    "vorwissen": "Du kannst einen Entscheid von seiner Ausführung unterscheiden.",
+    "wissen": "Eine Behörde ist eine staatliche Stelle mit bestimmten Aufgaben. Eine Stelle kann über Geld entscheiden, eine andere organisiert die Ausführung.",
+    "impuls": "Im Spielort soll eine Bank im Gemeindepark entstehen. Welche Schritte könnten zwischen dem Wunsch und der fertigen Bank liegen?",
+    "befund": "Im Ortsmodell bewilligt der Gemeinderat das Geld. Die Bauverwaltung plant den Standort. Das Werkhofteam stellt die Bank nach diesem Plan auf.",
+    "auftrag": "Zeichne eine Kette von Aufgaben und vergleiche sie mit deiner Vermutung. Erkläre, warum die mittlere Stelle wichtig ist.",
+    "tipp": "Frage, was das Werkhofteam wissen muss.",
+    "schritt": "Setze den Geldentscheid an den Anfang.",
+    "beispiel": "Die Bewilligung macht die Ausgabe möglich. Die Bauverwaltung legt den Platz fest. Das Team kann danach die Bank dort aufstellen.",
+    "frage": "Im Modell beschliesst der Rat den Bau einer Halle. Das Bauamt bestimmt Länge und Breite. Wer legt die Abmessungen fest?",
+    "antworten": [
+      "Das Bauamt legt die Abmessungen fest.",
+      "Der Rat legt die Abmessungen fest."
+    ],
+    "richtig": 0,
+    "warum": "Länge und Breite sind Abmessungen. Der Rat entscheidet hier nur, ob die Halle gebaut wird.",
+    "wechsel": "Im Planspiel stellt der Kanton Geld für Bücher bereit. Die Gemeinde bestellt sie. Die Schulbibliothek verleiht sie. Erkläre die Zusammenarbeit.",
+    "pruefen": "Die Finanzierung ermöglicht die Bestellung. Erst mit den gelieferten Büchern kann die Bibliothek die Ausleihe beginnen.",
+    "grenze": "Die Aufgabenverteilung in einer bestimmten realen Gemeinde bleibt ungeprüft.",
+    "begriff": "Behörde",
+    "varianten": [
+      "Das Bauamt bestimmt die Grösse der Halle.",
+      "Für Länge und Breite ist das Bauamt zuständig."
+    ]
+  },
+  {
+    "code": "NMG.10.4.a",
+    "klasse": 1,
+    "titel": "Welches Spiel gewinnt?",
+    "ziel": "Du wendest eine einfache Abstimmungsregel an.",
+    "vorwissen": "Du kannst kleine Mengen vergleichen.",
+    "wissen": "Eine Mehrheit hat hier die Gruppe mit mehr als der Hälfte aller Stimmen. Bei drei Stimmen reichen zwei.",
+    "impuls": "Fünf Puppen wählen zwischen Singen und Tanzen. Was könnte gewinnen?",
+    "befund": "Drei Puppen wählen Singen. Zwei wählen Tanzen. Die Mehrheit bestimmt das Spiel.",
+    "auftrag": "Zeige die Stimmen an den Fingern. Prüfe deinen Tipp und nenne den Grund für das Ergebnis.",
+    "tipp": "Welche Gruppe ist grösser?",
+    "schritt": "Zeige drei Finger an einer Hand und zwei an der anderen.",
+    "beispiel": "Drei sind mehr als zwei. Mehr als die Hälfte will singen. Die Puppen singen.",
+    "frage": "Zwei Kinder wählen den Ball. Ein Kind wählt das Seil. Die Mehrheit entscheidet. Was wird gewählt?",
+    "antworten": [
+      "Das Seil wird gewählt.",
+      "Der Ball wird gewählt."
+    ],
+    "richtig": 1,
+    "warum": "Der Ball bekommt zwei von drei Stimmen. Das ist mehr als die Hälfte.",
+    "wechsel": "Vier Figuren wollen malen. Eine will bauen. Die Mehrheit entscheidet. Zeige das Ergebnis und erkläre es.",
+    "pruefen": "Ich zeige vier Finger für Malen und einen für Bauen. Malen gewinnt mit vier Stimmen.",
+    "grenze": "Die Teilnahme an einem echten Gruppenentscheid bleibt ungeprüft.",
+    "begriff": "Mehrheit",
+    "varianten": [
+      "Der Ball gewinnt die Abstimmung.",
+      "Die Mehrheit wählt den Ball."
+    ]
+  },
+  {
+    "code": "NMG.10.4.b",
+    "klasse": 2,
+    "titel": "Die Leitung wechselt",
+    "ziel": "Du gibst faire Anweisungen im Spiel und folgst einer vereinbarten Aufgabe.",
+    "vorwissen": "Du kannst eine Reihenfolge einhalten.",
+    "wissen": "Eine Spielleitung erklärt, wer wann an der Reihe ist. Sie achtet darauf, dass die Regeln für alle gelten.",
+    "impuls": "Du leitest ein Malspiel mit zwei Figuren. Wie könntest du die Aufgaben gerecht verteilen?",
+    "befund": "Beide Figuren sollen je eine Form malen. Der Bär mag Kreise, die Maus mag Sterne. Danach leitet die Maus und bittet dich, einen Punkt dazuzusetzen.",
+    "auftrag": "Prüfe deinen Plan. Gib beiden Figuren einen Auftrag. Wechsle die Rolle und zeichne, worum dich die Maus bittet.",
+    "tipp": "Jede Figur braucht genau eine Form.",
+    "schritt": "Lass den Bären mit einem Kreis beginnen.",
+    "beispiel": "«Bär, male einen Kreis. Maus, male einen Stern.» Dann folge ich der Maus und ergänze den Punkt.",
+    "frage": "Alle sollen einmal würfeln. Welcher Auftrag passt für zwei Figuren?",
+    "antworten": [
+      "Jede Figur würfelt einmal.",
+      "Eine Figur würfelt zweimal allein."
+    ],
+    "richtig": 0,
+    "warum": "Beide Aufträge ergeben zwei Würfe. Nur beim Wechsel kommt jede Figur dran.",
+    "wechsel": "Drei Figuren sollen je ein Feld färben. Teile die Felder auf. Dann bittet dich die neue Leitung um einen Strich. Zeige beides.",
+    "pruefen": "Ich teile links, Mitte und rechts je einer Figur zu. Danach ziehe ich als Mitspieler einen Strich.",
+    "grenze": "Der verantwortliche Umgang mit einer echten Gruppe bleibt offen.",
+    "begriff": "Spielleitung",
+    "varianten": [
+      "Beide Figuren sollen je einmal würfeln.",
+      "Würfelt nacheinander je einmal."
+    ]
+  },
+  {
+    "code": "NMG.10.4.c",
+    "klasse": 3,
+    "titel": "Der Schlüssel zur Spielekiste",
+    "ziel": "Du erkennst, wer Macht hat und wie sich eine Gruppe gegen unfairen Gebrauch wehren kann.",
+    "vorwissen": "Du kannst eine Handlung mit einer Regel vergleichen.",
+    "wissen": "Macht bedeutet, dass jemand beeinflussen kann, was andere tun dürfen. Wer die einzige Spielkarte verteilt, kann über den Zugang zum Spiel bestimmen.",
+    "impuls": "Im Spiel hat Fino als Einziger den Schlüssel zur Kiste. Was könnte dabei schwierig werden?",
+    "befund": "Alle dürfen laut Regel reihum ein Spiel wählen. Fino öffnet nur für seine Freunde. Der Spielrat kann die Reihenfolge prüfen und den Schlüsseldienst wechseln.",
+    "auftrag": "Vergleiche deine Idee mit dem Vorfall. Benenne Finos Macht und spiele einen fairen Satz des Rats vor.",
+    "tipp": "Wer bleibt trotz der Regel ausgeschlossen?",
+    "schritt": "Beginne mit «Der Schlüssel gibt Fino …»",
+    "beispiel": "Fino bestimmt, wer an die Spiele kommt. «Wir halten die Reihenfolge ein und wechseln den Dienst nach jeder Runde», könnte der Rat vorschlagen.",
+    "frage": "Jedes Kind darf eine Minute reden. Die Gesprächsleiterin lässt nur Kinder aus ihrem eigenen Team sprechen. Was passiert hier?",
+    "antworten": [
+      "Die Gesprächsleiterin nutzt ihre Macht unfair.",
+      "Alle Kinder bekommen die vereinbarte Redezeit."
+    ],
+    "richtig": 0,
+    "warum": "Die Leiterin entscheidet, wer das Wort hat. Sie übergeht die Kinder aus den anderen Teams.",
+    "wechsel": "Ein Torwart im Tischspiel zählt nur die eigenen Tore. Beide Teams dürfen eine gemeinsame Zählliste führen. Wie könnte sie helfen?",
+    "pruefen": "Beide tragen Treffer offen ein und vergleichen. Eine Person bestimmt dann nicht mehr allein die Zahl.",
+    "grenze": "Das Handeln in einer wirklichen Konfliktsituation bleibt ungeprüft.",
+    "begriff": "Macht",
+    "varianten": [
+      "Die Leiterin gibt nur ihrem Team das Wort und ist unfair.",
+      "Die anderen Kinder bekommen ihre Redezeit nicht."
+    ]
+  },
+  {
+    "code": "NMG.10.4.d",
+    "klasse": 3,
+    "titel": "Die Regel vor dem Start",
+    "ziel": "Du prüfst, welche Folge bei einem Regelverstoss vorher bekannt war.",
+    "vorwissen": "Du kannst zwei vereinbarte Spielregeln unterscheiden.",
+    "wissen": "Eine Sanktion ist eine festgelegte Reaktion auf einen Regelverstoss. In einem Spiel kann das bedeuten, einen Zug zurückzunehmen.",
+    "impuls": "Ein Spielstein zieht zu weit. Was sollte die Runde vor dem Start darüber wissen?",
+    "befund": "Die Regelkarte sagt, dass ein zu langer Zug wiederholt wird. Erst nach dem Zug fordert eine Figur zusätzlich eine Runde Pause.",
+    "auftrag": "Ordne beide Folgen nach dem Zeitpunkt ihrer Bekanntgabe. Prüfe deine Idee und begründe, welche Folge auf der Karte steht.",
+    "tipp": "Unterscheide eine alte Regel von einem neuen Vorschlag.",
+    "schritt": "Lies zuerst nur den Inhalt der Regelkarte.",
+    "beispiel": "Die Wiederholung war vorher bekannt. Die Pause wurde erst nach dem Fehler vorgeschlagen. Sie gehört nicht zur vereinbarten Folge.",
+    "frage": "Vor dem Rennen gilt die Abmachung, bei einem Frühstart neu zu starten. Erst danach schlägt jemand Punktabzug vor. Was war vereinbart?",
+    "antworten": [
+      "Ein Punktabzug war vereinbart.",
+      "Ein Neustart war vereinbart."
+    ],
+    "richtig": 1,
+    "warum": "Alle wussten vor dem Rennen, dass sie bei einem Frühstart neu starten. Der Punktabzug kam später auf.",
+    "wechsel": "Vor der Runde gilt, dass eine falsch gelegte Karte zurück auf die Hand kommt. Später verlangt jemand zwei Karten extra. Prüfe die Forderung.",
+    "pruefen": "Nur die Rücknahme war vereinbart. Zwei zusätzliche Karten wären eine neue Folge.",
+    "grenze": "Die rechtliche Bewertung von Sanktionen wird nicht behandelt.",
+    "begriff": "Sanktion",
+    "varianten": [
+      "Bei einem Frühstart wird neu gestartet.",
+      "Nach einem Frühstart beginnt das Rennen von vorn."
+    ]
+  },
+  {
+    "code": "NMG.10.4.e",
+    "klasse": 4,
+    "titel": "Ein Zug zu viel",
+    "ziel": "Du begründest, ob eine Folge zu einem Regelverstoss passt.",
+    "vorwissen": "Du kannst kleine und grosse Folgen vergleichen.",
+    "wissen": "Verhältnismässigkeit bedeutet hier, dass eine Massnahme zum Fehler passt und nicht unnötig weit geht. Eine vertauschte Karte lässt sich oft direkt zurücklegen.",
+    "impuls": "Im Brettspiel zieht eine Figur aus Versehen ein Feld zu weit. Welche Reaktion fändest du angemessen?",
+    "befund": "Der Fehler fällt sofort auf. Zurückziehen um ein Feld stellt die richtige Lage wieder her. Ein anderer Vorschlag schliesst die Figur vom ganzen Turnier aus.",
+    "auftrag": "Vergleiche beide Vorschläge mit deiner Idee. Erkläre, welche Folge den Fehler behebt und wie stark sie die Figur trifft.",
+    "tipp": "Was ist nach dem Zurückziehen noch falsch?",
+    "schritt": "Zeige mit dem Finger den Schritt zurück.",
+    "beispiel": "Ein Feld zurück stellt die Lage wieder her. Ein Ausschluss für das ganze Turnier nimmt viele weitere Spiele weg und geht für diesen Fehler zu weit.",
+    "frage": "Ein Punkt wurde doppelt gezählt. Welche Korrektur beseitigt genau diesen Fehler?",
+    "antworten": [
+      "Der zusätzliche Punkt wird gestrichen.",
+      "Alle bisher erspielten Punkte werden gestrichen."
+    ],
+    "richtig": 0,
+    "warum": "Nur ein Punkt ist zu viel. Alle Punkte zu streichen würde auch richtige Treffer entfernen.",
+    "wechsel": "Eine Karte wurde einmal falsch einsortiert. Zur Wahl stehen richtig einordnen oder alle Stapel neu ordnen. Begründe deine Wahl.",
+    "pruefen": "Ich ordne die einzelne Karte richtig ein. Der Rest stimmt schon. Alle Stapel neu zu machen wäre unnötig.",
+    "grenze": "Die Abwägung schwerwiegender Regelverstösse bleibt offen.",
+    "begriff": "Verhältnismässigkeit",
+    "varianten": [
+      "Man zieht den zu viel gezählten Punkt ab.",
+      "Der doppelt gezählte Punkt darf nur einmal zählen."
+    ]
+  },
+  {
+    "code": "NMG.10.4.f",
+    "klasse": 4,
+    "titel": "Wer entscheidet im Bund?",
+    "ziel": "Du vergleichst ein historisches Beispiel verteilter Macht mit der Alleinherrschaft im Modell.",
+    "vorwissen": "Du kannst mehrere Aufgaben auseinanderhalten.",
+    "wissen": "In einer Demokratie bestimmt die Bevölkerung politisch mit. In einer Monarchie steht etwa eine Königin an der Spitze des Staates. Ihre Macht kann begrenzt sein.",
+    "impuls": "Im Märchenland beschliesst die Königin allein die Regeln und spricht jedes Urteil. Wie könnte Macht anders verteilt sein?",
+    "befund": "Im Schweizer Bundesstaat von 1848 hatten Parlament, Bundesrat und Bundesgericht verschiedene Aufgaben. Frauen waren damals auf Bundesebene vom Stimmrecht ausgeschlossen.",
+    "auftrag": "Vergleiche deine Idee mit dem historischen Beispiel. Erkläre einen Unterschied zum Märchenland und eine damalige Grenze der Mitsprache.",
+    "tipp": "Unterscheide Aufgabenverteilung und Wahlrecht.",
+    "schritt": "Zähle die genannten Stellen im Bund.",
+    "beispiel": "Im Bund waren Aufgaben auf mehrere Stellen verteilt. Die Märchenkönigin entschied allein. Die damalige Mitsprache war begrenzt, da Frauen ausgeschlossen waren.",
+    "frage": "Ein König entscheidet gemeinsam mit einem gewählten Rat über die Steuern. Was zeigt dieses Beispiel?",
+    "antworten": [
+      "Der König teilt seine Macht mit dem Rat.",
+      "Der König entscheidet in allen Fragen allein."
+    ],
+    "richtig": 0,
+    "warum": "Bei den Steuern hat der Rat ein Mitspracherecht. Der König kann die Steuern hier nicht allein festlegen.",
+    "wechsel": "Auf einer Spielinsel wählt die Bevölkerung einen Rat. Auf einer anderen bestimmt ein Erbherrscher alles allein. Vergleiche die Mitsprache.",
+    "pruefen": "Auf der ersten Insel beeinflussen Wahlen, wer entscheidet. Im zweiten Modell entscheidet nur der Erbherrscher.",
+    "grenze": "Die Vielfalt historischer Staatsformen wird nicht vollständig erfasst.",
+    "begriff": "Demokratie",
+    "varianten": [
+      "Der Rat entscheidet bei den Steuern mit.",
+      "Der König entscheidet über die Steuern zusammen mit dem Rat."
+    ]
+  },
+  {
+    "code": "NMG.10.4.g",
+    "klasse": 5,
+    "titel": "Vom Familienrat zum Tal",
+    "ziel": "Du erkennst an einem historischen Beispiel, wie gemeinsame Regeln über Familiengrenzen hinausreichen.",
+    "vorwissen": "Du kannst eine Familie von einer ganzen Talgemeinschaft unterscheiden.",
+    "wissen": "Eine Schlichtung soll einen Streit beilegen. Dafür können Personen vermitteln, die von beiden Seiten anerkannt werden.",
+    "impuls": "Im ersten Modell regelt jede Grossfamilie Streit nach eigenen Abmachungen. Was könnte helfen, wenn zwei Familien aus verschiedenen Tälern streiten?",
+    "befund": "Der Bundesbrief von 1291 enthält Regeln für verbündete Talgemeinschaften. Bei Streit sollten verständige Personen aus dem Bündnis schlichten. Die Beteiligten sollten den Entscheid gemeinsam schützen.",
+    "auftrag": "Prüfe deinen Vorschlag am Beispiel. Erkläre, wer über den einzelnen Familienkreis hinaus beteiligt wird und was sich dadurch ändert.",
+    "tipp": "Achte auf die Gruppe, für die das Verfahren gilt.",
+    "schritt": "Stelle einer Familienregel die Vereinbarung der Täler gegenüber.",
+    "beispiel": "Im Modell zählt die einzelne Familie. Beim beschriebenen Streit gibt es ein Verfahren der verbündeten Täler. Es reicht über die Verwandtschaft hinaus.",
+    "frage": "Eine Regel gilt für alle Familien, die im selben Tal wohnen. Was verbindet sie im Hinblick auf diese Regel?",
+    "antworten": [
+      "Sie wohnen im selben Gebiet.",
+      "Sie müssen miteinander verwandt sein."
+    ],
+    "richtig": 0,
+    "warum": "Die Regel richtet sich danach, wo die Familien wohnen. Ob sie verwandt sind, spielt keine Rolle.",
+    "wechsel": "Zwei Dörfer bestimmen gemeinsam eine Stelle für Streit um Weiden. Was verändert sich gegenüber getrennten Familienentscheiden?",
+    "pruefen": "Beide Dörfer nutzen dasselbe Verfahren. Streitfälle hängen damit weniger von einzelnen Familienregeln ab.",
+    "grenze": "Der tatsächliche Verlauf der Rechtsentwicklung lässt sich aus einem Dokument allein nicht ableiten.",
+    "begriff": "Schlichtung",
+    "varianten": [
+      "Alle Familien leben im gleichen Tal.",
+      "Sie sind alle im selben Tal zu Hause."
+    ]
+  },
+  {
+    "code": "NMG.10.4.h",
+    "klasse": 6,
+    "titel": "Bündnisse werden dichter",
+    "ziel": "Du erklärst, wie aus Abmachungen zwischen Orten gemeinsame politische Einrichtungen entstehen konnten.",
+    "vorwissen": "Du kannst Ereignisse nach Jahrhunderten ordnen.",
+    "wissen": "Ein Bündnis ist eine Vereinbarung zwischen Partnern, die sich etwa gegenseitige Hilfe versprechen. Verschiedene Bündnisse können gemeinsame Aufgaben schaffen.",
+    "impuls": "Mehrere Orte treffen eigene Abmachungen mit Nachbarn. Wie könnten sie später Angelegenheiten gemeinsam besprechen?",
+    "befund": "Der Bundesbrief von 1291 nennt Hilfe zwischen Talgemeinschaften. Im 14. Jahrhundert kamen weitere Bündnisse mit Städten wie Luzern und Zürich hinzu. Im 15. Jahrhundert gewannen gemeinsame Treffen von Abgesandten, die Tagsatzungen, an Bedeutung.",
+    "auftrag": "Zeichne drei Stationen der Entwicklung. Vergleiche deinen Vorschlag mit der späteren Form der Beratung. Benenne eine Grenze der Darstellung.",
+    "tipp": "Unterscheide ein Hilfsversprechen von einer gemeinsamen Versammlung.",
+    "schritt": "Beginne mit den Talgemeinschaften.",
+    "beispiel": "Auf örtliche Abmachungen folgte ein dichteres Netz von Bündnissen. Abgesandte konnten gemeinsame Fragen beraten. Der heutige Bundesstaat entstand damit noch nicht.",
+    "frage": "Zwei Orte versprechen sich Hilfe. Später treffen sich Abgesandte beider Orte regelmässig zur Beratung. Was kommt neu hinzu?",
+    "antworten": [
+      "Die Orte beraten in einer gemeinsamen Versammlung.",
+      "Die Orte beenden jede Zusammenarbeit."
+    ],
+    "richtig": 0,
+    "warum": "Die Abgesandten kommen regelmässig zusammen. So können die Orte gemeinsame Fragen besprechen.",
+    "wechsel": "Drei Spielorte teilen einen Markt. Zuerst vereinbaren sie Termine, später bilden sie einen Rat. Erkläre den Unterschied.",
+    "pruefen": "Die Termine regeln eine einzelne Frage. Der Rat gibt künftigen gemeinsamen Beratungen einen festen Rahmen.",
+    "grenze": "Die komplexe Entstehung der Eidgenossenschaft wird nur ausschnittweise betrachtet.",
+    "begriff": "Bündnis",
+    "varianten": [
+      "Die Abgesandten beider Orte beraten sich regelmässig.",
+      "Neu gibt es regelmässige gemeinsame Treffen."
+    ]
+  },
+  {
+    "code": "NMG.10.4.i",
+    "klasse": 6,
+    "titel": "Die Abgabe am Modellpass",
+    "ziel": "Du erklärst, wie wirtschaftliche Interessen, politische Entscheide und gemeinsame Regeln zusammenwirken.",
+    "vorwissen": "Du kannst Einnahmen und Ausgaben unterscheiden.",
+    "wissen": "Ein Zoll ist eine Abgabe, die etwa beim Transport von Waren über eine Grenze erhoben wird. Im historischen Planspiel liegt die Grenze an einem Pass.",
+    "impuls": "Ein erfundener Talrat möchte den Passweg unterhalten. Wie könnte eine Abgabe den Handel beeinflussen?",
+    "befund": "Der Rat beschliesst einen Zoll. Die neue Regel verlangt pro Korb eine Münze. Die Einnahmen sind für den Weg bestimmt. Eine Händlerin bringt vier Körbe und erwägt eine andere Route.",
+    "auftrag": "Vergleiche deine Vermutung mit dem Fall. Zeichne Pfeile zwischen Rat, Regel, Handel und Wegunterhalt. Kennzeichne eine mögliche Folge.",
+    "tipp": "Unterscheide den Beschluss von der Reaktion der Händlerin.",
+    "schritt": "Berechne zuerst die Kosten für vier Körbe.",
+    "beispiel": "Der Rat beschliesst die Regel. Vier Münzen verteuern den Transport. Sie könnten den Weg finanzieren. Weicht die Händlerin aus, fehlen diese Einnahmen.",
+    "frage": "Ein Rat senkt die Gebühr pro Marktstand von drei Münzen auf eine. Es gibt weiterhin zehn Stände. Wie ändern sich die Einnahmen aus der Gebühr?",
+    "antworten": [
+      "Die Einnahmen aus der Gebühr steigen.",
+      "Die Einnahmen aus der Gebühr sinken."
+    ],
+    "richtig": 1,
+    "warum": "Bisher brachten zehn Stände 30 Münzen ein. Nun bringen sie nur noch zehn Münzen ein.",
+    "wechsel": "Ein Spielrat erlaubt Marktstände neu auch am Samstag. Händler hoffen auf mehr Verkäufe. Trenne Entscheid, Regel und mögliche Folge.",
+    "pruefen": "Der Rat ändert die Markttage. Die Regel erlaubt den Samstag. Zusätzliche Verkäufe sind möglich, aber offen.",
+    "grenze": "Die tatsächlichen Zollverhältnisse an einem historischen Alpenpass bleiben ungeprüft.",
+    "begriff": "Zoll",
+    "varianten": [
+      "Die Einnahmen sinken von 30 auf 10 Münzen.",
+      "Der Rat nimmt 20 Münzen weniger ein."
+    ]
+  },
+  {
+    "code": "NMG.10.5.a",
+    "klasse": 1,
+    "titel": "Mein Wunsch im Kreis",
+    "ziel": "Du sagst im Spiel, was du dir wünschst und warum.",
+    "vorwissen": "Du kannst eine Idee nennen.",
+    "wissen": "Mitsprache heisst, dass du deine Meinung einbringen kannst. Im Kreis kann jedes Kind eine Spielidee sagen.",
+    "impuls": "Du bist im Puppenrat. Was möchtest du in der Pause gern spielen?",
+    "befund": "Der Rat hat Platz für zwei Vorschläge. Die Maus schlägt Fangen vor. Jetzt bist du an der Reihe und darfst deinen Wunsch erklären.",
+    "auftrag": "Prüfe deine erste Idee. Sprich als Spielfigur und nenne einen Grund für deinen Wunsch.",
+    "tipp": "Was gefällt dir an dem Spiel?",
+    "schritt": "Beginne mit «Ich wünsche mir …»",
+    "beispiel": "Ich wünsche mir ein Ratespiel, weil ich gern Rätsel löse. So kennt der Rat meine Idee.",
+    "frage": "Der Rat fragt nach einem Wunsch. Welcher Satz nennt einen Wunsch?",
+    "antworten": [
+      "«Ich möchte gern tanzen.»",
+      "«Gestern war Montag.»"
+    ],
+    "richtig": 0,
+    "warum": "Tanzen ist hier ein Wunsch. Der andere Satz nennt einen Tag.",
+    "wechsel": "Im Spiel darfst du einen Namen für den Leseplatz vorschlagen. Nenne auch einen Grund.",
+    "pruefen": "Ich nenne ihn Bücherhöhle, weil man sich dort zum Lesen einkuscheln kann.",
+    "grenze": "Die Beteiligung an einem wirklichen Klassenrat bleibt offen.",
+    "begriff": "Mitsprache",
+    "varianten": [
+      "Ich wünsche mir, dass wir tanzen.",
+      "Ich würde gerne tanzen."
+    ]
+  },
+  {
+    "code": "NMG.10.5.b",
+    "klasse": 3,
+    "titel": "Eine Stimme für die Gruppe",
+    "ziel": "Du vertrittst im Spielrat das Anliegen anderer, auch wenn du selbst etwas anderes möchtest.",
+    "vorwissen": "Du kannst zwei Wünsche auseinanderhalten.",
+    "wissen": "Eine Vertretung spricht im Auftrag anderer. Sie gibt deren Wunsch möglichst genau weiter.",
+    "impuls": "Du vertrittst die Baugruppe. Deine Figur liebt hohe Türme. Welchen Wunsch könnte sie zum Rat mitnehmen?",
+    "befund": "Die Gruppe möchte breite Bretter für Brücken. Hohe Türme sind nur der Wunsch deiner Figur. Der Rat fragt ausdrücklich nach dem Gruppenwunsch.",
+    "auftrag": "Vergleiche deine Idee mit dem Auftrag. Sprich für die Gruppe und zeige, wie du einen eigenen Wunsch getrennt kennzeichnen könntest.",
+    "tipp": "Wer hat dir den Auftrag gegeben?",
+    "schritt": "Beginne mit «Die Baugruppe wünscht sich …»",
+    "beispiel": "«Die Baugruppe wünscht sich breite Bretter für Brücken. Ich persönlich hätte auch gern hohe Türme.» So bleiben beide Stimmen erkennbar.",
+    "frage": "Jo soll im Rat den Wunsch der Klasse nach mehr Lesezeit vorbringen. Jo selbst möchte lieber Musik. Welcher Satz erfüllt den Auftrag?",
+    "antworten": [
+      "«Unsere Klasse wünscht sich mehr Musik.»",
+      "«Unsere Klasse wünscht sich mehr Lesezeit.»"
+    ],
+    "richtig": 1,
+    "warum": "Jo vertritt im Rat die Klasse. Mehr Lesezeit ist ihr Wunsch, mehr Musik ist Jos eigener Wunsch.",
+    "wechsel": "Der Spielchor bittet seine Sprecherin um einen grösseren Proberaum. Sie selbst möchte neue Lieder. Formuliere den Auftrag für den Rat.",
+    "pruefen": "«Der Chor braucht mehr Platz und wünscht sich einen grösseren Proberaum.» Neue Lieder sind ein anderer Wunsch.",
+    "grenze": "Die Rücksprache mit einer echten Gruppe bleibt ungeprüft.",
+    "begriff": "Vertretung",
+    "varianten": [
+      "Meine Klasse möchte mehr Zeit zum Lesen.",
+      "Die Klasse wünscht sich längere Lesezeiten."
+    ]
+  },
+  {
+    "code": "NMG.10.5.c",
+    "klasse": 4,
+    "titel": "Ein Brunnen fürs Quartier",
+    "ziel": "Du zeichnest im aktuellen Fall eines Spielorts den Weg vom Anliegen zum politischen Entscheid nach.",
+    "vorwissen": "Du kannst eine Idee und einen Beschluss unterscheiden.",
+    "wissen": "Ein Beschluss ist eine getroffene Entscheidung. Vorher können mehrere Vorschläge zur Diskussion stehen.",
+    "impuls": "Die heutige Spielzeitung meldet einen Wunsch nach einem Brunnen im Quartier. Wie könnte daraus ein Gemeindeprojekt werden?",
+    "befund": "Zuerst meldeten Kinder fehlende Trinkplätze. Dann besprach der Ortsrat zwei Standorte. Gestern genehmigte er Geld für den Standort am Platz. Der Bau ist noch offen.",
+    "auftrag": "Vergleiche mit deiner Vermutung. Ordne Anliegen, Beratung und Entscheid. Schreibe eine zutreffende Schlagzeile.",
+    "tipp": "Was wurde schon beschlossen und was steht erst bevor?",
+    "schritt": "Beginne mit dem Anliegen der Kinder.",
+    "beispiel": "Die Kinder äusserten einen Wunsch. Der Rat verglich Orte und bewilligte Geld. Meine Schlagzeile lautet «Geld für Brunnen am Platz bewilligt».",
+    "frage": "Der Rat vergleicht heute zwei Buslinien. Die Abstimmung folgt morgen. Was passiert heute?",
+    "antworten": [
+      "Heute fällt der endgültige Entscheid.",
+      "Heute berät der Rat."
+    ],
+    "richtig": 1,
+    "warum": "Der Vergleich ist Teil der Beratung. Die entscheidende Abstimmung steht noch aus.",
+    "wechsel": "Eine Gruppe wünscht mehr Bäume. Eine Kommission schlägt drei Orte vor. Der Rat wählt den Hof. Erzähle den Weg zur Entscheidung.",
+    "pruefen": "Aus dem Wunsch entstehen drei Möglichkeiten. Mit der Wahl des Hofs entscheidet der Rat über den Ort.",
+    "grenze": "Die Analyse eines realen laufenden politischen Geschäfts bleibt offen.",
+    "begriff": "Beschluss",
+    "varianten": [
+      "Der Rat vergleicht die beiden Buslinien.",
+      "Heute bespricht der Rat die zwei Linien."
+    ]
+  },
+  {
+    "code": "NMG.10.5.e",
+    "klasse": 5,
+    "titel": "Lernen dürfen und sollen",
+    "ziel": "Du unterscheidest Rechte von Pflichten und nennst Beispiele aus Bildung und Mitsprache.",
+    "vorwissen": "Du kannst die Wörter dürfen und müssen erklären.",
+    "wissen": "Ein Kinderrecht ist ein Anspruch, den Kinder haben. Dazu gehört Bildung. Eine Pflicht ist etwas, das erfüllt werden muss. In der Schweiz gibt es eine Schulpflicht.",
+    "impuls": "Im Lernspiel liegen zwei Karten über Schule. Warum könnte Lernen auf einer Rechtekarte und einer Pflichtenkarte stehen?",
+    "befund": "Die erste Karte nennt den Zugang zu Bildung für Kinder. Die zweite nennt die Pflicht zum Schulbesuch während der obligatorischen Schulzeit. Eine dritte nennt das Recht, zu Fragen, die Kinder betreffen, gehört zu werden.",
+    "auftrag": "Ordne die Karten und überprüfe deine Idee. Erkläre, wie beim Lernen zwei Seiten zusammenpassen.",
+    "tipp": "Achte auf den Unterschied zwischen Anspruch und Verpflichtung.",
+    "schritt": "Sortiere die Karte über das Gehörtwerden zuerst ein.",
+    "beispiel": "Gehörtwerden und Zugang zu Bildung sind Ansprüche. Die Schulpflicht verlangt zugleich, dass die vorgesehene Bildung stattfindet.",
+    "frage": "Ein Kind darf seine Meinung zu einer Frage äussern, die es betrifft. Was beschreibt dieser Satz?",
+    "antworten": [
+      "Er beschreibt ein Recht.",
+      "Er verpflichtet das Kind zu einer Rede."
+    ],
+    "richtig": 0,
+    "warum": "Die Möglichkeit zur Äusserung ist ein Recht. Daraus folgt keine Pflicht zum Reden.",
+    "wechsel": "Im Spielrat darf jedes Kind einen Vorschlag machen. Wer den Schreibdienst übernimmt, muss die Vorschläge festhalten. Ordne die beiden Spielregeln ein.",
+    "pruefen": "Das Vorschlagen ist erlaubt. Das Aufschreiben ist für den übernommenen Dienst eine Pflicht.",
+    "grenze": "Die Anwendung schulrechtlicher Bestimmungen auf Einzelfälle wird nicht geprüft.",
+    "begriff": "Kinderrecht",
+    "varianten": [
+      "Das Kind hat das Recht, seine Meinung zu sagen.",
+      "Es geht um das Recht auf Mitsprache."
+    ]
+  }
+]

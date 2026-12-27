@@ -54,7 +54,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
         let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, mitLabor: true, mitStationen: true, mitDeutsch: true, mitSprachen: true)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, mitLabor: true, mitStationen: true, mitDeutsch: true, mitSprachen: true, mitForschung: true)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
@@ -113,9 +113,9 @@ struct PrimarstufenView: View {
                 Text("Die Vorschläge beziehen sich jeweils auf eine einzelne Handlung. Auch bei einem Eintrag kann ein Teil der Stufe fehlen.")
             }
         }
-        if [.mathematik, .deutsch, .englisch, .franzoesisch].contains(fach) {
+        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg].contains(fach) {
             let stationen = gruppe.flatMap { z in
-                register.plan.stufen(z, zyklus: zyklus).compactMap { register.mitSprachstation(z.verweis($0)) }
+                register.plan.stufen(z, zyklus: zyklus).compactMap { register.mitForschung(z.verweis($0)) }
             }
             if Lernstation.liste(fach).isEmpty {
                 Text("Die Lernstationen fehlen. Die Übersicht ist unvollständig.")
@@ -198,8 +198,8 @@ private struct Aufbauzeile: View {
         let werkstätten = stufen.filter { !register.werkstätten(aufbau.verweis($0)).isEmpty }.count
         let kapitel = stufen.filter { !register.anwendungen(aufbau.verweis($0)).isEmpty }.count
         let labor = stufen.filter { register.labor(aufbau.verweis($0)) != nil }.count
-        let stationen = stufen.filter { register.mitSprachstation(aufbau.verweis($0)) != nil }.count
-        let lücken = stufen.filter { register.ohneSprachbezug(aufbau.verweis($0)) }.count
+        let stationen = stufen.filter { register.mitForschung(aufbau.verweis($0)) != nil }.count
+        let lücken = stufen.filter { register.ohneForschungsbezug(aufbau.verweis($0)) }.count
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 8) {
@@ -220,11 +220,13 @@ private struct Aufbauzeile: View {
                                       aufbau.stufen2.contains(stufe) ? "2" : ""].filter { !$0.isEmpty }
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
-                        if register.ohneSprachbezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
-                        if let s = register.mitSprachstation(code) {
+                        if register.ohneForschungsbezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        if let s = register.mitForschung(code) {
                             DisclosureGroup {
                                 Text(s.ziel).font(.headline)
+                                if let voraussetzung = s.vorwissen { Text("Voraussetzung · " + voraussetzung) }
                                 if let impuls = s.impuls { Text(impuls).italic() }
+                                if let befund = s.befund { Text("Beispielbeobachtung · " + befund) }
                                 Text(s.auftrag)
                                 Text("Kontrollfrage").font(.headline)
                                 Text(s.frage)

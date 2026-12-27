@@ -17,12 +17,13 @@ public struct Stationsstimme: Sendable, Equatable {
     public enum Ziel: Codable, Hashable, Sendable {
         case auftrag, vorlage, hilfe(Int), frage, antwort(Int)
 
-        case abschnitt(Passage, Int), wort
+        case abschnitt(Passage, Int), wort, befund
 
         public var titel: String {
             switch self {
             case .abschnitt(let p, let i): p.ziel.titel + " · Teil \(i + 1)"
             case .wort: "Ausdruck"
+            case .befund: "Beobachtung und Auftrag"
             case .auftrag: "Auftrag"
             case .vorlage: "Textvorlage"
             case .hilfe(let i): "Hilfe \(i)"
@@ -104,8 +105,12 @@ public struct Sprachstück: Equatable, Sendable {
 
 public extension Stationsjournal.Blatt {
     private func grundtext(_ ziel: Stationsstimme.Ziel) -> String? {
-        guard station.fach == .deutsch || station.fremdsprache else { return nil }
+        guard station.fach != .mathematik else { return nil }
         switch ziel {
+        case .befund where station.forschen && !prüft && ersteIdee != nil:
+            return [station.befund, station.auftrag].compactMap { $0 }.joined(separator: " … ")
+        case .auftrag where station.forschen && !prüft:
+            return [station.titel, station.ziel, station.vorwissen, station.wissen].compactMap { $0 }.joined(separator: " … ")
         case .auftrag where !prüft:
             return [station.titel, station.ziel, station.wissen, station.auftrag].joined(separator: " … ")
         case .vorlage where !prüft: return station.impuls
@@ -130,7 +135,7 @@ public extension Stationsjournal.Blatt {
         }
         guard let text = grundtext(ziel) else { return nil }
         switch ziel {
-        case .wort, .vorlage: return Sprachstück(text: text, fach: station.fach)
+        case .wort, .vorlage: return Sprachstück(text: text, fach: station.forschen ? .deutsch : station.fach)
         case .antwort: return Sprachstück(text: text, fach: station.zielsprache == true ? station.fach : .deutsch)
         default:
             guard !station.fremdsprache || !text.contains("«") else { return nil }

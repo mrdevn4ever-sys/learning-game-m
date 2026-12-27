@@ -1,0 +1,611 @@
+[
+  {
+    "code": "NMG.12.1.a",
+    "klasse": 1,
+    "titel": "Ein Zeichen auf dem Turm",
+    "ziel": "Du entdeckst und benennst eine Spur religiösen Lebens im Bilderdorf.",
+    "vorwissen": "Du kannst Formen an einem Haus beschreiben.",
+    "wissen": "Ein Symbol ist ein Zeichen mit einer Bedeutung. Ein Kreuz kann ein Zeichen für das Christentum sein.",
+    "impuls": "Im Bilderdorf schauen zwei Türme über die Dächer. Woran könntest du eine Kirche erkennen?",
+    "befund": "Auf dem Turm der Kirche ist ein Kreuz. Auf dem Turm des Schlosses weht eine Fahne.",
+    "auftrag": "Zeige das Zeichen der Kirche mit einer Zeichnung. Was passt zu deiner ersten Idee?",
+    "tipp": "Achte auf die Spitzen der Türme.",
+    "schritt": "Zeichne einen langen Strich und einen quer dazu.",
+    "beispiel": "Ich zeichne das Kreuz. Es ist hier oben auf dem Kirchturm zu sehen.",
+    "frage": "Auf einem Bild hat die Kirche ein Kreuz und das Schloss eine Fahne. Welches Zeichen gehört hier zur Kirche?",
+    "antworten": [
+      "Das Kreuz gehört dazu.",
+      "Die Fahne gehört dazu."
+    ],
+    "richtig": 0,
+    "warum": "Auf diesem Bild steht das Kreuz auf der Kirche. Die Fahne gehört zum Schloss.",
+    "wechsel": "Im Parkplan steht «Kapelle» bei einem kleinen Haus mit Kreuz. Beschreibe zwei Hinweise auf den Ort.",
+    "pruefen": "Der Name Kapelle und das Kreuz sind zwei Hinweise auf einen christlichen Ort.",
+    "grenze": "Das Erkennen von religiösen Orten in der eigenen Umgebung bleibt offen.",
+    "begriff": "Symbol",
+    "varianten": [
+      "Das Kreuz gehört zur Kirche.",
+      "Die Kirche trägt ein Kreuz."
+    ]
+  },
+  {
+    "code": "NMG.12.1.b",
+    "klasse": 2,
+    "titel": "Tiere auf einem Schiff",
+    "ziel": "Du erkennst ein Motiv aus einer religiösen Erzählung in einer Bildbeschreibung.",
+    "vorwissen": "Du kannst Einzelheiten in einem Bild benennen.",
+    "wissen": "Ein Motiv ist ein Bildinhalt, der öfter vorkommt. In der biblischen Geschichte von Noah gehören die Arche, ein grosses Schiff, und Tiere dazu.",
+    "impuls": "Ein Bilderbuch zeigt viele Tiere auf einem Schiff. Welche Geschichte könnte gemeint sein?",
+    "befund": "Die Bildkarte nennt den Mann an Bord Noah. Neben ihm stehen Tiere. Am Himmel ist ein Regenbogen zu sehen.",
+    "auftrag": "Vergleiche mit deiner Idee. Zeichne oder beschreibe die Figur und zwei Dinge aus der Geschichte.",
+    "tipp": "Suche zuerst den Namen auf der Karte.",
+    "schritt": "Beginne mit «Auf dem Schiff steht …»",
+    "beispiel": "Auf dem Schiff steht Noah bei den Tieren. Über ihnen sehe ich den Regenbogen. Das passt zur Geschichte von der Arche.",
+    "frage": "Das Bild zur Arche zeigt Noah und Tiere an Bord. Welches Motiv passt dazu?",
+    "antworten": [
+      "Ein leerer Wagen passt dazu.",
+      "Tiere auf einem Schiff passen dazu."
+    ],
+    "richtig": 1,
+    "warum": "Die Tiere und das Schiff sind beschrieben. Ein Wagen gehört nicht zu diesem Bild.",
+    "wechsel": "Eine Weihnachtskarte zeigt das Jesuskind in einer Krippe und Hirten daneben. Beschreibe die Figur und das Motiv.",
+    "pruefen": "Die Figur ist das Jesuskind. Das Kind in der Krippe mit den Hirten ist das Weihnachtsmotiv.",
+    "grenze": "Die Deutung unbekannter religiöser Kunstwerke bleibt ungeprüft.",
+    "begriff": "Motiv",
+    "varianten": [
+      "Das Bild zeigt Tiere auf der Arche.",
+      "Noah ist mit den Tieren auf einem Schiff zu sehen."
+    ]
+  },
+  {
+    "code": "NMG.12.1.c",
+    "klasse": 3,
+    "titel": "Ein Schrank für Schriftrollen",
+    "ziel": "Du verbindest eine religiöse Spur aus einem Bildbericht mit Informationen aus einem Begleittext.",
+    "vorwissen": "Du kannst eine Bildbeschreibung und einen Text vergleichen.",
+    "wissen": "Eine Synagoge ist ein Ort, an dem sich eine jüdische Gemeinde versammelt. Dort können Menschen beten und aus der Tora lesen.",
+    "impuls": "Im Ortsheft ist ein besonderer Schrank in einer Synagoge abgebildet. Was könnte darin aufbewahrt werden?",
+    "befund": "Die Bildzeile nennt ihn Toraschrein. Der Begleittext erklärt, dass darin Schriftrollen mit Texten der Tora aufbewahrt werden. Aus ihnen wird im Gottesdienst vorgelesen.",
+    "auftrag": "Prüfe deine Idee. Entwirf eine Bildunterschrift, die Ort, Gegenstand und Verwendung erklärt.",
+    "tipp": "Verbinde den Namen des Schranks mit dem Inhalt.",
+    "schritt": "Beginne mit «In der Synagoge steht …»",
+    "beispiel": "In der Synagoge steht ein Toraschrein. Er bewahrt die Rollen auf, aus denen die Gemeinde beim Gottesdienst Texte hört.",
+    "frage": "Im Heft steht, dass die Gemeinde im Toraschrein Schriftrollen aufbewahrt. Was ist der Toraschrein?",
+    "antworten": [
+      "Er ist eine der Schriftrollen.",
+      "Er ist der Aufbewahrungsort für die Schriftrollen."
+    ],
+    "richtig": 1,
+    "warum": "Der Schrein ist der Ort, an dem die Gemeinde die Rollen aufbewahrt. Die Rollen sind sein Inhalt.",
+    "wechsel": "Ein Bild zeigt eine Moschee. Der Text nennt sie einen Ort, an dem sich muslimische Menschen zum Gebet versammeln. Schreibe eine Bildzeile.",
+    "pruefen": "«Die Moschee ist hier ein Treffpunkt zum gemeinsamen Gebet.» Das verbindet den Ort mit der beschriebenen Tätigkeit.",
+    "grenze": "Eigene Recherchen in Medien und vor Ort bleiben ungeprüft.",
+    "begriff": "Synagoge",
+    "varianten": [
+      "Im Toraschrein werden die Schriftrollen aufbewahrt.",
+      "Der Schrein ist ein Schrank für die Torarollen."
+    ]
+  },
+  {
+    "code": "NMG.12.1.d",
+    "klasse": 4,
+    "titel": "Ein Licht unter dem Gefäss",
+    "ziel": "Du erkennst ein biblisches Bild in einer Redewendung und erklärst seine Bedeutung im Alltag.",
+    "vorwissen": "Du kannst zwischen wörtlicher und übertragener Bedeutung unterscheiden.",
+    "wissen": "Eine Redewendung ist eine feste Wortgruppe mit besonderer Bedeutung. Wer «sein Licht unter den Scheffel stellt», verbirgt bildlich etwas, das sichtbar sein könnte. Ein Scheffel war ein Messgefäss.",
+    "impuls": "Eine Figur hat ein schönes Lied geschrieben, nennt es aber kaum der Rede wert. Eine andere sagt, sie stelle ihr Licht unter den Scheffel. Was könnte sie meinen?",
+    "befund": "In einem Bildwort der Bergpredigt steht ein Licht so, dass es den Raum erhellt. Unter einem Gefäss bliebe es verborgen. Im Gespräch geht es um die Begabung für Musik.",
+    "auftrag": "Vergleiche mit deiner ersten Deutung. Ersetze Licht und Gefäss durch passende Wörter aus der Szene.",
+    "tipp": "Was wird durch das Kleinreden verdeckt?",
+    "schritt": "Setze für das Licht die musikalische Begabung ein.",
+    "beispiel": "Die Figur spielt ihr Können herunter. Wie ein verdecktes Licht wird ihre Begabung so für andere weniger sichtbar.",
+    "frage": "Lina stellt ihr Licht unter den Scheffel. Was sagt diese Redewendung über ihr Können aus?",
+    "antworten": [
+      "Lina zeigt allen, wie gut sie etwas kann.",
+      "Lina spielt ihr Können herunter."
+    ],
+    "richtig": 1,
+    "warum": "Wie Licht unter einem Gefäss bleibt auch Linas Können für andere verborgen, wenn sie es kleinredet.",
+    "wechsel": "Ein Kind zeigt ein gelungenes Bild und sagt, es könne überhaupt nicht zeichnen. Erkläre, wie die Redewendung hier passt.",
+    "pruefen": "Das Kind redet sein Zeichnen klein. Im Bild der Redewendung verdeckt es damit sein eigenes Licht.",
+    "grenze": "Die Herkunft weiterer Redewendungen wird nicht geprüft.",
+    "begriff": "Redewendung",
+    "varianten": [
+      "Lina zeigt nicht, wie viel sie kann.",
+      "Sie macht ihr Können kleiner, als es ist."
+    ]
+  },
+  {
+    "code": "NMG.12.2.a",
+    "klasse": 1,
+    "titel": "Ein Bogen am Himmel",
+    "ziel": "Du erzählst eine kurze religiöse Geschichte mit eigenen Worten nach.",
+    "vorwissen": "Du kannst zuerst und zuletzt sagen.",
+    "wissen": "Die Arche ist in der Geschichte von Noah ein grosses Schiff. Die Geschichte wird in der Bibel erzählt.",
+    "impuls": "Noah ist mit den Tieren auf der Arche. Was könnte er am Ende am Himmel sehen?",
+    "befund": "Das Wasser geht zurück. Noah und die Tiere gehen an Land. Gott zeigt in der Geschichte einen Regenbogen als Zeichen für sein Versprechen.",
+    "auftrag": "Erzähle die Geschichte vom Schiff bis zum Bogen. Was passt zu deiner Idee?",
+    "tipp": "Denke an Schiff, Land und Himmel.",
+    "schritt": "Beginne mit «Noah ist mit den Tieren …»",
+    "beispiel": "Noah ist mit den Tieren auf der Arche. Später gehen alle an Land. Am Himmel sehen sie den Regenbogen.",
+    "frage": "In einer Geschichte hört ein Hirte eine Botschaft und geht dann zur Krippe. Was passiert zuerst?",
+    "antworten": [
+      "Er kommt zur Krippe.",
+      "Er hört die Botschaft."
+    ],
+    "richtig": 1,
+    "warum": "Die Botschaft kommt vor dem Weg zur Krippe.",
+    "wechsel": "Im Koran wird von Ibrahim erzählt. Er sieht die Sonne. Sie geht unter. Er hält sie nicht für Gott. Erzähle das kurz nach.",
+    "pruefen": "Ibrahim sieht die Sonne und erlebt, wie sie verschwindet. Für ihn ist sie kein Gott.",
+    "grenze": "Die freie Wiedergabe einer längeren religiösen Erzählung bleibt ungeprüft.",
+    "begriff": "Arche",
+    "varianten": [
+      "Zuerst hört der Hirte die Botschaft.",
+      "Der Hirte hört erst die Nachricht."
+    ]
+  },
+  {
+    "code": "NMG.12.2.b",
+    "klasse": 2,
+    "titel": "Zwei Geschichten mit Bäumen",
+    "ziel": "Du erzählst kurze Begebenheiten über wichtige Gestalten aus zwei Religionen nach.",
+    "vorwissen": "Du kannst Namen und Handlungen verbinden.",
+    "wissen": "Buddha bedeutet «der Erwachte». In einer buddhistischen Erzählung findet Siddhartha Gautama eine tiefe Einsicht. Menschen nennen ihn Buddha.",
+    "impuls": "Eine Bilderkarte zeigt einen Baum. Was könnte der Baum in der Geschichte von Buddha bedeuten?",
+    "befund": "In der Erzählung meditiert Siddhartha unter einem Baum. Dort gewinnt er eine besondere Einsicht. Das nennt die Geschichte sein Erwachen.",
+    "auftrag": "Erzähle die Begebenheit mit eigenen Worten. Vergleiche die Rolle des Baums mit deiner Idee.",
+    "tipp": "Achte auf den Platz unter dem Baum.",
+    "schritt": "Nenne zuerst den Namen Siddhartha.",
+    "beispiel": "Siddhartha sitzt unter einem Baum und meditiert. Dort erlebt er nach der Überlieferung sein Erwachen.",
+    "frage": "In einer buddhistischen Erzählung meditiert Siddhartha unter einem Baum. Wo spielt die Szene?",
+    "antworten": [
+      "Sie spielt auf einem Schiff.",
+      "Sie spielt unter einem Baum."
+    ],
+    "richtig": 1,
+    "warum": "Die Geschichte erzählt, wo Siddhartha sitzt, als er meditiert. Es ist der Platz unter dem Baum.",
+    "wechsel": "In einer biblischen Geschichte sitzt Zachäus auf einem Baum, um Jesus zu sehen. Jesus bemerkt ihn und möchte ihn besuchen. Erzähle von Jesus und dem Baum.",
+    "pruefen": "Jesus sieht Zachäus auf dem Baum. Er sagt ihm, dass er zu ihm kommen möchte. Hier sitzt Zachäus oben im Baum.",
+    "grenze": "Eine umfassende Lebensgeschichte der religiösen Gestalten wird nicht verlangt.",
+    "begriff": "Buddha",
+    "varianten": [
+      "Siddhartha meditiert unter einem Baum.",
+      "Die Szene findet unter einem Baum statt."
+    ]
+  },
+  {
+    "code": "NMG.12.2.c",
+    "klasse": 3,
+    "titel": "Lesen und auswendig sprechen",
+    "ziel": "Du erklärst zwei Arten, wie Menschen religiöse Texte verwenden.",
+    "vorwissen": "Du kannst Vorlesen und freies Sprechen unterscheiden.",
+    "wissen": "Ein Vortrag ist hier das hörbare Sprechen eines Textes vor anderen. Man kann einen Text dabei ablesen oder aus dem Gedächtnis sprechen.",
+    "impuls": "Im Hörspiel sind zwei religiöse Texte zu hören. Woran könntest du erkennen, wie die Personen sie vortragen?",
+    "befund": "In der ersten Szene liest jemand in einer Synagoge aus einer Torarolle vor. In der zweiten trägt eine muslimische Person einen auswendig gelernten Abschnitt aus dem Koran vor.",
+    "auftrag": "Vergleiche beide Szenen mit deiner Idee. Benenne jeweils Schrift und Art des Vortrags. Was können Zuhörende in beiden Fällen tun?",
+    "tipp": "Achte auf Rolle und Gedächtnis.",
+    "schritt": "Ordne die Torarolle der Synagoge zu.",
+    "beispiel": "In der Synagoge wird aus der Tora vorgelesen. Der Koranabschnitt wird hier aus dem Gedächtnis gesprochen. In beiden Szenen hören andere zu.",
+    "frage": "Im Gottesdienst trägt eine Person einen gelernten Text ohne Vorlage vor. Wie macht sie das?",
+    "antworten": [
+      "Sie trägt den Text auswendig vor.",
+      "Sie liest den Text von einem Blatt ab."
+    ],
+    "richtig": 0,
+    "warum": "Die Person hat den Text gelernt. Jetzt kann sie ihn aus dem Gedächtnis vortragen.",
+    "wechsel": "Ein Kind hört eine biblische Geschichte. Später erzählt es sie in eigenen Worten. Was unterscheidet das vom genauen Vorlesen?",
+    "pruefen": "Beim Nacherzählen wählt das Kind eigene Sätze. Beim Vorlesen folgt es den geschriebenen Worten.",
+    "grenze": "Die tatsächliche Vortragspraxis in unterschiedlichen Gemeinden bleibt offen.",
+    "begriff": "Vortrag",
+    "varianten": [
+      "Die Person spricht aus dem Gedächtnis.",
+      "Sie sagt den Text auswendig auf."
+    ]
+  },
+  {
+    "code": "NMG.12.2.d",
+    "klasse": 5,
+    "titel": "Was der Regenbogen erzählt",
+    "ziel": "Du arbeitest religiöse Vorstellungen aus zwei kurzen Erzählungen heraus.",
+    "vorwissen": "Du kannst einen Gegenstand und seine Bedeutung unterscheiden.",
+    "wissen": "Ein Bund ist in religiösen Texten eine besondere Verbindung, etwa zwischen Gott und den Menschen. Ein Zeichen kann an diese Verbindung erinnern.",
+    "impuls": "In einer biblischen Erzählung sieht Noah einen Regenbogen. Welche Bedeutung könnte er über die Farben hinaus haben?",
+    "befund": "In der biblischen Geschichte erinnert der Bogen an Gottes Bund mit den Lebewesen. In einer Erzählung des Korans beobachtet Ibrahim, wie Himmelskörper untergehen. Er lehnt es ab, diese als Gottheiten anzusehen.",
+    "auftrag": "Vergleiche deine Deutung mit der ersten Geschichte. Erkläre dann, welche Vorstellung über Gott jeweils mit dem Blick zum Himmel verbunden wird.",
+    "tipp": "Trenne in jeder Szene das Sichtbare vom Gedanken der Figur.",
+    "schritt": "Ordne dem Bogen zuerst das Versprechen zu.",
+    "beispiel": "Der Regenbogen erinnert an Gottes Zusage. Bei Ibrahim führt der Untergang der Himmelskörper zur Einsicht, dass sie selbst keine Götter sind.",
+    "frage": "Ein Text nennt einen Baum ein Zeichen des Friedens. Welche Bedeutung gibt ihm der Text?",
+    "antworten": [
+      "Der Baum zeigt die Uhrzeit an.",
+      "Der Baum steht für Frieden."
+    ],
+    "richtig": 1,
+    "warum": "Frieden ist die ausdrücklich genannte Bedeutung. Eine Zeitangabe fehlt.",
+    "wechsel": "Eine buddhistische Überlieferung nennt den Baum, unter dem Siddhartha sein Erwachen erlebte. Weshalb könnte der Baum für Menschen besonders sein?",
+    "pruefen": "Er kann an die tiefe Einsicht Siddharthas erinnern. Das erklärt eine mögliche religiöse Bedeutung des Baums.",
+    "grenze": "Die persönlichen Glaubensüberzeugungen des Kindes werden nicht erfasst.",
+    "begriff": "Bund",
+    "varianten": [
+      "Der Baum ist ein Friedenszeichen.",
+      "Im Text ist der Baum ein Symbol für Frieden."
+    ]
+  },
+  {
+    "code": "NMG.12.2.e",
+    "klasse": 6,
+    "titel": "Drei Texte über ein Korn",
+    "ziel": "Du unterscheidest ein religiöses Gleichnis von einem historischen Bericht und einer Naturbeobachtung.",
+    "vorwissen": "Du kannst Zweck und Inhalt eines Textes getrennt betrachten.",
+    "wissen": "Ein Gleichnis erzählt mit einem vertrauten Bild von einer anderen Sache. In einem biblischen Gleichnis steht das Wachstum eines Senfkorns für das Himmelreich.",
+    "impuls": "Drei Museumskarten erwähnen Samen. Woran würdest du erkennen, welche eine religiöse Deutung anbietet?",
+    "befund": "Karte A vergleicht das Himmelreich mit einem winzigen Korn, aus dem eine grosse Pflanze wird. B beschreibt einen datierten Samenfund in einem alten Vorratstopf. C meldet zwei gemessene Blätter an einem Keimling.",
+    "auftrag": "Prüfe deine Kriterien und ordne alle drei Texte zu. Erkläre, welche Frage jede Karte beantwortet.",
+    "tipp": "Suche einen Vergleich, eine Spur von früher und eine Messung.",
+    "schritt": "Beginne mit dem Himmelreich.",
+    "beispiel": "A verwendet das Wachstum als Bild für eine religiöse Vorstellung. B beschreibt eine Spur früherer Vorräte. C hält eine Beobachtung an einer Pflanze fest.",
+    "frage": "In einem Lied heisst es, die Hoffnung wachse wie ein keimender Samen. Was für eine Aussage ist das?",
+    "antworten": [
+      "Es ist eine Messung der Keimdauer.",
+      "Es ist ein bildlicher Vergleich."
+    ],
+    "richtig": 1,
+    "warum": "Das Lied beschreibt Hoffnung mit einem Bild aus der Natur. Es misst keine Zeit.",
+    "wechsel": "Ein Lied nennt Licht ein Zeichen der Hoffnung. Ein Chroniktext datiert den Bau eines Kirchenfensters. Vergleiche die Aussagen.",
+    "pruefen": "Das Lied deutet das Licht bildlich. Die Chronik macht eine überprüfbare Aussage zur Baugeschichte.",
+    "grenze": "Die historische Überlieferung religiöser Schriften wird nicht untersucht.",
+    "begriff": "Gleichnis",
+    "varianten": [
+      "Das Lied vergleicht Hoffnung mit einem keimenden Samen.",
+      "Die Aussage beschreibt die Hoffnung in einem Bild."
+    ]
+  },
+  {
+    "code": "NMG.12.3.b",
+    "klasse": 2,
+    "titel": "Ein Klang zum Anfang",
+    "ziel": "Du erkennst die wiederkehrenden Teile eines Rituals und beschreibst eine mögliche Wirkung.",
+    "vorwissen": "Du kannst sagen, was sich wiederholt.",
+    "wissen": "Ein Ritual ist eine Handlung, die in einer vertrauten Form wiederkehrt und etwas bedeutet. Ein Lied kann zum Beispiel eine Feier eröffnen.",
+    "impuls": "Im Spielkreis liegt jeden Morgen eine kleine Glocke bereit. Was könnte ihr Klang bedeuten?",
+    "befund": "Jeden Morgen klingt die Glocke einmal. Alle winken. Dann beginnt die Geschichte. Eine Figur sagt, der Klang helfe ihr beim Zuhören.",
+    "auftrag": "Zeige die Abfolge mit Gesten. Prüfe deine Idee und erkläre, was der Figur hilft.",
+    "tipp": "Suche den Anfang der Geschichte.",
+    "schritt": "Mache zuerst eine Bewegung für die Glocke.",
+    "beispiel": "Ich spiele den Klang, winke und öffne ein gedachtes Buch. Der Klang kündigt die Geschichte an und hilft der Figur, sich zu sammeln.",
+    "frage": "Ein Chor hat drei Proben und einen Auftritt. Vor jeder Probe singt er dasselbe kurze Lied. Was wiederholt sich?",
+    "antworten": [
+      "Das Lied zu Beginn der Proben.",
+      "Der Auftritt des Chors."
+    ],
+    "richtig": 0,
+    "warum": "Der Chor singt das Lied vor jeder der drei Proben. Auf der Bühne tritt er nur einmal auf.",
+    "wechsel": "Am Ende jeder Spielstunde wird ein Tuch gefaltet und «Bis bald» gesagt. Was könnte das bewirken?",
+    "pruefen": "Die gleichen Worte und das Falten zeigen, dass die Stunde endet. Das könnte den Abschied erleichtern.",
+    "grenze": "Eine Wirkung auf alle Kinder lässt sich aus der Szene nicht ableiten.",
+    "begriff": "Ritual",
+    "varianten": [
+      "Vor jeder Probe singt der Chor dasselbe Lied.",
+      "Das kurze Lied erklingt vor allen drei Proben."
+    ]
+  },
+  {
+    "code": "NMG.12.3.c",
+    "klasse": 3,
+    "titel": "Die Nische im Gebetsraum",
+    "ziel": "Du erklärst anhand eines Gebäudeteils, was bei einem religiösen Ritual geschieht.",
+    "vorwissen": "Du kennst den Unterschied zwischen einem Ort und einer Tätigkeit.",
+    "wissen": "Eine Gebetsnische ist eine Vertiefung in der Wand einer Moschee. Sie zeigt die Richtung nach Mekka für das Gebet an.",
+    "impuls": "Im Modell einer Moschee ist an einer Wand eine Nische zu sehen. Wie könnte sie den Menschen im Raum helfen?",
+    "befund": "Der Modelltext erklärt, dass sich die Betenden beim gemeinsamen Gebet nach Mekka ausrichten. Die Nische macht diese Richtung im Raum erkennbar.",
+    "auftrag": "Vergleiche mit deiner Idee. Beschreibe die Verbindung von Raum, Richtung und Gebet für einen Museumsrundgang.",
+    "tipp": "Welche Frage beantwortet die Nische für die Betenden?",
+    "schritt": "Nenne zuerst das Gebäude.",
+    "beispiel": "In der Moschee beten Menschen gemeinsam. Die Nische zeigt ihnen, in welcher Richtung Mekka liegt.",
+    "frage": "In einer Moschee zeigt eine Nische in der Wand die Richtung nach Mekka. Wobei hilft sie den Betenden?",
+    "antworten": [
+      "Sie zeigt, wie lange sie beten.",
+      "Sie zeigt, in welche Richtung sie beten."
+    ],
+    "richtig": 1,
+    "warum": "Die Betenden richten sich nach Mekka aus. Die Nische zeigt ihnen, in welcher Richtung Mekka liegt.",
+    "wechsel": "Ein Kirchenmodell zeigt ein Taufbecken. Der Begleittext erklärt, dass bei der christlichen Taufe Wasser verwendet wird. Was verbindet Gegenstand und Ritual?",
+    "pruefen": "Das Becken hat seinen Platz in der Kirche für die Taufe mit Wasser. So erinnert es an die Handlung.",
+    "grenze": "Die verschiedenen Abläufe eines vollständigen Gottesdienstes bleiben offen.",
+    "begriff": "Gebetsnische",
+    "varianten": [
+      "Sie hilft, die Gebetsrichtung zu finden.",
+      "Die Betenden können sich nach Mekka ausrichten."
+    ]
+  },
+  {
+    "code": "NMG.12.3.d",
+    "klasse": 4,
+    "titel": "Das Dach über dem Paar",
+    "ziel": "Du ordnest ein Ritual im Lebenslauf einer religiösen Tradition zu und erklärst einen Brauch.",
+    "vorwissen": "Du kannst Merkmale einer Feier beschreiben.",
+    "wissen": "Eine Chuppa ist ein Hochzeitsbaldachin, also eine Art Stoffdach. Bei einer traditionellen jüdischen Hochzeit steht das Paar darunter.",
+    "impuls": "Im Festalbum eines Museums ist ein Paar unter einem Tuch auf Stangen zu sehen. Welcher Anlass könnte das sein?",
+    "befund": "Die Beschriftung nennt eine jüdische Hochzeit. Das Tuch bildet die Chuppa. Im Bericht werden unter diesem Dach Segenswünsche für das Paar gesprochen.",
+    "auftrag": "Vergleiche deine Vermutung mit der Beschriftung. Erkläre, woran du Anlass und Tradition festmachst und was unter dem Dach geschieht.",
+    "tipp": "Ein Stoffdach allein erklärt noch nicht die ganze Feier.",
+    "schritt": "Nenne die Information, die nur im Text steht.",
+    "beispiel": "Die Bildzeile nennt die jüdische Hochzeit. Das Paar steht unter der Chuppa und hört Segenswünsche. Ein Tuch allein wäre kein sicherer Hinweis.",
+    "frage": "Ein Bild zeigt eine jüdische Hochzeit. Laut Bildunterschrift steht das Paar unter der Chuppa. Was bezeichnet das Wort «Chuppa»?",
+    "antworten": [
+      "Es bezeichnet das Stoffdach über dem Paar.",
+      "Es bezeichnet die Liste der Gäste."
+    ],
+    "richtig": 0,
+    "warum": "Bei einer traditionellen jüdischen Hochzeit steht das Paar unter einem Baldachin, der Chuppa.",
+    "wechsel": "Ein Schild nennt die christliche Taufe. Es zeigt ein Becken mit Wasser und erklärt die Aufnahme in die Gemeinschaft. Ordne Anlass, Gegenstand und Tradition zu.",
+    "pruefen": "Der Anlass ist die Taufe im Christentum. Das Wasser im Becken gehört zur beschriebenen Aufnahmefeier.",
+    "grenze": "Regionale und familiäre Unterschiede innerhalb der Traditionen bleiben offen.",
+    "begriff": "Chuppa",
+    "varianten": [
+      "Die Chuppa ist der Hochzeitsbaldachin.",
+      "So heisst das Dach über dem Hochzeitspaar."
+    ]
+  },
+  {
+    "code": "NMG.12.3.e",
+    "klasse": 5,
+    "titel": "Zwei Formen der Taufe",
+    "ziel": "Du vergleichst Rituale verschiedener Gemeinden und beschreibst Unterschiede in der Ausführung.",
+    "vorwissen": "Du kannst Gemeinsames und Verschiedenes benennen.",
+    "wissen": "Die Taufe ist ein christliches Ritual mit Wasser, das die Aufnahme in die Gemeinschaft ausdrückt. Wie das Wasser verwendet wird, kann sich unterscheiden.",
+    "impuls": "Zwei christliche Gemeinden zeigen im Museum verschiedene Taufbecken. Warum könnte eines deutlich grösser sein?",
+    "befund": "In Gemeinde A wird bei der Taufe Wasser über den Kopf gegossen. In Gemeinde B findet die Taufe durch Untertauchen in einem grossen Becken statt.",
+    "auftrag": "Vergleiche beide Berichte mit deiner Vermutung. Erkläre die Gemeinsamkeit und den Unterschied, ohne eine Form zu bewerten.",
+    "tipp": "Beachte die Rolle des Wassers in beiden Berichten.",
+    "schritt": "Nenne zuerst den gemeinsamen Anlass.",
+    "beispiel": "Beide Gemeinden feiern die Taufe mit Wasser. Beim Untertauchen braucht es hier ein grösseres Becken als beim Giessen. Die Berichte beschreiben zwei Beispiele.",
+    "frage": "Zwei Gemeinden verwenden bei Taufen Wasser, eine in einem grossen Becken und eine in einem kleinen. Was ist gemeinsam?",
+    "antworten": [
+      "Beide verwenden Wasser.",
+      "Beide verwenden gleich grosse Becken."
+    ],
+    "richtig": 0,
+    "warum": "Beide Gemeinden verwenden Wasser. Die Becken sind unterschiedlich gross.",
+    "wechsel": "Eine jüdische Gemeinde hört eine Lesung aus der Tora. In einer Moschee wird aus dem Koran vorgetragen. Vergleiche Handlungen und Schriften.",
+    "pruefen": "In beiden Beispielen hören Menschen religiöse Texte. Die jüdische Lesung bezieht sich auf die Tora, der muslimische Vortrag auf den Koran.",
+    "grenze": "Die Zuordnung sämtlicher Taufformen zu Konfessionen wird nicht geprüft.",
+    "begriff": "Taufe",
+    "varianten": [
+      "In beiden Gemeinden wird mit Wasser getauft.",
+      "Wasser gehört zu beiden Taufen."
+    ]
+  },
+  {
+    "code": "NMG.12.4.a",
+    "klasse": 1,
+    "titel": "Das Fest der Puppen",
+    "ziel": "Du erzählst von einer Feier und nennst Aufgaben und Dinge, die dazugehören.",
+    "vorwissen": "Du kannst zwei Tätigkeiten beschreiben.",
+    "wissen": "Eine Vorbereitung ist etwas, das vor dem Fest geschieht. Dazu kann das Schmücken des Zimmers gehören.",
+    "impuls": "Die Puppe Nuri hat Geburtstag. Wie könnten die anderen Puppen das Fest vorbereiten?",
+    "befund": "Bim malt eine Karte. Lea deckt den Tisch. Wenn Nuri kommt, singen alle ein Lied.",
+    "auftrag": "Erzähle von der Feier. Welche deiner Ideen passt dazu? Zeige eine Vorbereitung mit den Händen.",
+    "tipp": "Was passiert vor Nuris Ankunft?",
+    "schritt": "Spiele vor, wie Bim malt.",
+    "beispiel": "Bim malt die Karte und Lea deckt den Tisch. Das ist vor dem Fest. Für Nuri singen dann alle.",
+    "frage": "Jo malt ein Schild für das Fest. Beim Fest tanzt Jo. Was gehört zur Vorbereitung?",
+    "antworten": [
+      "Jo malt ein Schild.",
+      "Jo tanzt beim Fest."
+    ],
+    "richtig": 0,
+    "warum": "Jo malt das Schild, bevor das Fest beginnt. Beim Tanzen ist das Fest schon in vollem Gang.",
+    "wechsel": "Beim Sommerfest hängt eine Maus zuerst Bänder auf. Danach spielt der Bär Musik. Erzähle, wer was braucht.",
+    "pruefen": "Die Maus schmückt mit Bändern. Der Bär braucht für seine Musik zum Beispiel eine Trommel.",
+    "grenze": "Eine Schilderung eines persönlich erlebten Familienfests wird nicht verlangt.",
+    "begriff": "Vorbereitung",
+    "varianten": [
+      "Jo malt vor dem Fest ein Schild.",
+      "Das Schild zu malen gehört zur Vorbereitung."
+    ]
+  },
+  {
+    "code": "NMG.12.4.b",
+    "klasse": 2,
+    "titel": "Zwei Festtische",
+    "ziel": "Du beschreibst Feste aus zwei Religionen und findest eine gemeinsame Bedeutung.",
+    "vorwissen": "Du kannst einen Anlass und eine Tätigkeit nennen.",
+    "wissen": "Ein Festbrauch ist etwas, das Menschen bei einer Feier immer wieder tun. Dazu kann ein besonderes Essen gehören.",
+    "impuls": "Zwei Familien bereiten verschiedene religiöse Feste vor. Was könnte beiden wichtig sein?",
+    "befund": "Eine christliche Familie feiert an Weihnachten die Geburt von Jesus und isst zusammen. Eine muslimische Familie feiert nach dem Ramadan das Fest des Fastenbrechens und bewirtet Gäste.",
+    "auftrag": "Vergleiche deine Idee mit den Festen. Nenne beide Anlässe und erzähle, was das Essen ermöglichen kann.",
+    "tipp": "Achte auf die Menschen am Tisch.",
+    "schritt": "Beginne mit dem Anlass für Weihnachten.",
+    "beispiel": "Die Familien feiern die Geburt von Jesus und das Ende des Ramadan. Beim Essen können beide Familien Zeit mit anderen verbringen.",
+    "frage": "Eine Familie besucht zum Fest die Grosseltern. Eine andere feiert mit Freunden. Was haben beide Feiern gemeinsam?",
+    "antworten": [
+      "Beide Familien feiern allein.",
+      "Menschen kommen zusammen."
+    ],
+    "richtig": 1,
+    "warum": "Die einen feiern mit den Grosseltern, die anderen mit Freunden. An beiden Festen sind Menschen zusammen.",
+    "wechsel": "Zum jüdischen Pessach erinnert eine Familie mit einer Erzählung an den Auszug aus Ägypten. An Weihnachten erzählt eine andere von Jesu Geburt. Was verbindet die Feiern?",
+    "pruefen": "Beide erinnern mit Geschichten an etwas Wichtiges. Die Geschichten haben verschiedene Inhalte.",
+    "grenze": "Die Vielfalt der Bräuche innerhalb jeder Religion bleibt offen.",
+    "begriff": "Festbrauch",
+    "varianten": [
+      "Beide Familien feiern mit anderen Menschen.",
+      "An beiden Festen treffen sich Menschen."
+    ]
+  },
+  {
+    "code": "NMG.12.4.c",
+    "klasse": 4,
+    "titel": "Geschichten am Festtag",
+    "ziel": "Du vergleichst christliche Feste und ein jüdisches Fest anhand von Erzählungen und Bräuchen.",
+    "vorwissen": "Du kannst ein Fest von einem Gegenstand unterscheiden.",
+    "wissen": "Pessach ist ein jüdisches Fest zur Erinnerung an den Auszug aus Ägypten. Beim Sederabend können Fragen und besondere Speisen an die Erzählung erinnern.",
+    "impuls": "In einer Ausstellung liegen eine Krippenfigur, das Bild einer Osterkerze und ein flaches ungesäuertes Brot. Welche Geschichten könnten damit verbunden sein?",
+    "befund": "Die Krippe erinnert an Weihnachten und die Geburt Jesu. Das Licht der Osterkerze steht für den christlichen Glauben an Jesu Auferstehung. Das Brot am Sederabend erinnert an den eiligen Auszug aus Ägypten.",
+    "auftrag": "Prüfe deine Zuordnung. Verknüpfe jedes Fest mit einem Gegenstand und erkläre eine Gemeinsamkeit.",
+    "tipp": "Suche, was durch die Dinge in Erinnerung bleibt.",
+    "schritt": "Ordne das Brot zuerst Pessach zu.",
+    "beispiel": "Zu Weihnachten gehört hier die Krippe, zu Ostern die Kerze, zu Pessach das Brot. Alle drei Gegenstände erinnern an unterschiedliche religiöse Erzählungen.",
+    "frage": "Auf einer Karte steht, dass Christinnen und Christen die Auferstehung Jesu feiern. Um welches Fest geht es?",
+    "antworten": [
+      "Es geht um Ostern.",
+      "Es geht um Weihnachten."
+    ],
+    "richtig": 0,
+    "warum": "An Ostern feiern Christinnen und Christen die Auferstehung Jesu. An Weihnachten feiern sie seine Geburt.",
+    "wechsel": "Eine Gruppe führt an Weihnachten ein Krippenspiel auf. Eine andere erzählt beim Seder vom Auszug aus Ägypten. Vergleiche die Formen des Erinnerns.",
+    "pruefen": "Die eine Gruppe stellt die Erzählung dar. Die andere erzählt am Tisch. Beide geben eine Festgeschichte weiter.",
+    "grenze": "Der Verlauf des gesamten Kirchenjahres wird nicht geprüft.",
+    "begriff": "Pessach",
+    "varianten": [
+      "Das Fest heisst Ostern.",
+      "Die Karte handelt vom Osterfest."
+    ]
+  },
+  {
+    "code": "NMG.12.4.d",
+    "klasse": 5,
+    "titel": "Woran erinnert der erste August?",
+    "ziel": "Du erklärst die Bedeutung eines weltlichen Gedenktags anhand eines Anlasses und eines Brauchs.",
+    "vorwissen": "Du kannst ein Datum mit einer Erinnerung verbinden.",
+    "wissen": "Ein Gedenktag erinnert an ein Ereignis oder ein Anliegen. Ein weltlicher Gedenktag kann zum Beispiel an die Geschichte eines Landes erinnern.",
+    "impuls": "Ein Spielort schmückt Anfang August seinen Platz mit Schweizer Fahnen. Was könnte der Anlass sein?",
+    "befund": "Das Programm nennt die Schweizer Bundesfeier am 1. August. Eine Ansprache erinnert an den Bundesbrief von 1291. Kinder zeigen selbst gestaltete Lampions.",
+    "auftrag": "Vergleiche mit deiner Vermutung. Trenne Datum, historischen Bezug und heutige Feierform. Entwirf einen kurzen Programmhinweis.",
+    "tipp": "Eine Fahne allein nennt noch kein Ereignis.",
+    "schritt": "Schreibe das Datum und den Namen der Feier zuerst.",
+    "beispiel": "«Am 1. August feiern wir die Bundesfeier. Die Rede erinnert an den Bundesbrief von 1291. Danach zeigen Kinder Lampions.» So werden Erinnerung und Brauch sichtbar.",
+    "frage": "Ein Ort erinnert mit einer Ausstellung an die Eröffnung seiner Bahnlinie. Was ist der Anlass des Gedenkens?",
+    "antworten": [
+      "Es ist das Aufhängen der Ausstellungstafeln.",
+      "Es ist die frühere Eröffnung der Bahnlinie."
+    ],
+    "richtig": 1,
+    "warum": "Die Tafeln sind ein heutiges Mittel der Erinnerung. Der Anlass liegt in der Bahngeschichte.",
+    "wechsel": "Am 10. Dezember erinnert der Tag der Menschenrechte an die Erklärung der Menschenrechte von 1948. Eine Klasse zeigt Bilder dazu. Erkläre Anlass und Gestaltung.",
+    "pruefen": "Die Erklärung von 1948 ist der historische Bezug. Die Bilder machen das Thema heute sichtbar.",
+    "grenze": "Die Entstehung der schweizerischen Feiertradition wird nicht umfassend behandelt.",
+    "begriff": "Gedenktag",
+    "varianten": [
+      "Der Ort erinnert an die Eröffnung seiner Bahnlinie.",
+      "Die Eröffnung der Bahnlinie ist der Anlass."
+    ]
+  },
+  {
+    "code": "NMG.12.5.a",
+    "klasse": 1,
+    "titel": "Was das Lied bedeutet",
+    "ziel": "Du erzählst, was ein religiöser Brauch für eine Figur bedeuten kann.",
+    "vorwissen": "Du kannst einer Figur zuhören.",
+    "wissen": "Ein Brauch ist etwas, das Menschen immer wieder auf ähnliche Weise tun. Manche Familien singen jedes Jahr ein Festlied.",
+    "impuls": "Im Bilderbuch hört Lea ein Lied zu Weihnachten. Was könnte ihr das Lied bedeuten?",
+    "befund": "«Das Lied erinnert mich an die Geburt von Jesus. Ich freue mich, wenn wir zusammen singen», erzählt Lea.",
+    "auftrag": "Vergleiche deine Idee mit Leas Worten. Erzähle, woran sie denkt und was ihr Freude macht.",
+    "tipp": "Höre auf «mich» und «wir».",
+    "schritt": "Beginne mit «Lea denkt an …»",
+    "beispiel": "Lea denkt an die Geburt von Jesus. Das Singen mit den anderen macht ihr Freude.",
+    "frage": "Lea freut sich beim Fest besonders darüber, dass ihre Grosseltern kommen. Was ist ihr wichtig?",
+    "antworten": [
+      "Sie freut sich über Besuch.",
+      "Sie möchte ganz allein feiern."
+    ],
+    "richtig": 0,
+    "warum": "Lea freut sich, weil ihre Grosseltern zum Fest kommen. Sie möchte mit ihnen feiern.",
+    "wechsel": "«Beim Beten werde ich ruhig», sagt eine Figur. Was bedeutet ihr das Gebet in dieser Szene?",
+    "pruefen": "Für diese Figur bringt das Gebet Ruhe. Andere können es anders erleben.",
+    "grenze": "Eine Aussage über die religiöse Haltung des Kindes wird nicht angestrebt.",
+    "begriff": "Brauch",
+    "varianten": [
+      "Lea ist der Besuch ihrer Grosseltern wichtig.",
+      "Lea freut sich, dass ihre Grosseltern mitfeiern."
+    ]
+  },
+  {
+    "code": "NMG.12.5.b",
+    "klasse": 2,
+    "titel": "Drei Orte im Bilderheft",
+    "ziel": "Du ordnest religiöse Gebäude den passenden Religionen zu.",
+    "vorwissen": "Du kannst Namen auf zwei Karten vergleichen.",
+    "wissen": "Eine Moschee ist ein Ort, an dem sich muslimische Menschen zum Gebet treffen. Sie gehört zum Islam.",
+    "impuls": "Im Bilderheft stehen die Namen Kirche, Moschee und Synagoge. Welche Namen könntest du den Religionen zuordnen?",
+    "befund": "Die Bildzeilen nennen eine christliche Kirche, eine Moschee einer muslimischen Gemeinde und eine Synagoge einer jüdischen Gemeinde.",
+    "auftrag": "Ordne die drei Namen dem Christentum, dem Islam und dem Judentum zu. Prüfe deine erste Idee.",
+    "tipp": "Muslimisch gehört zum Islam.",
+    "schritt": "Beginne mit der Moschee.",
+    "beispiel": "Die Moschee gehört zum Islam. Die Kirche gehört zum Christentum und die Synagoge zum Judentum.",
+    "frage": "Im Heft ist die Synagoge als jüdisches Gebäude beschrieben. Zu welcher Religion gehört sie?",
+    "antworten": [
+      "Sie gehört zum Judentum.",
+      "Sie gehört zum Christentum."
+    ],
+    "richtig": 0,
+    "warum": "Jüdisch verweist auf das Judentum. Eine Kirche wäre ein christlicher Ort.",
+    "wechsel": "Die Torarolle gehört hier zur jüdischen Gemeinde. Das Kreuz ist hier ein christliches Zeichen. Ordne beide Karten zu.",
+    "pruefen": "Ich lege die Torarolle zum Judentum und das Kreuz zum Christentum. Die Bildtexte helfen mir dabei.",
+    "grenze": "Das selbstständige Erkennen unbekannter Gotteshäuser an ihrer Bauweise bleibt offen.",
+    "begriff": "Moschee",
+    "varianten": [
+      "Die Synagoge gehört zum Judentum.",
+      "Die Synagoge ist ein jüdischer Versammlungsort."
+    ]
+  },
+  {
+    "code": "NMG.12.5.d",
+    "klasse": 5,
+    "titel": "Zwei Kirchen und eine Synagoge",
+    "ziel": "Du unterscheidest Religionen und Konfessionen anhand von Gebäuden und Festen.",
+    "vorwissen": "Du kannst Beispiele einem Oberbegriff zuordnen.",
+    "wissen": "Eine Konfession ist eine Glaubensrichtung innerhalb einer Religion. Katholisch und evangelisch sind Bezeichnungen für christliche Konfessionen.",
+    "impuls": "Ein Ortsheft nennt eine katholische Kirche, eine evangelische Kirche und eine Synagoge. Wie viele Religionen könnten die drei Einträge zeigen?",
+    "befund": "Beide Kirchengemeinden feiern an Weihnachten die Geburt Jesu. Die Synagoge ist ein Versammlungsort einer jüdischen Gemeinde. In ihrem Kalender steht Pessach.",
+    "auftrag": "Vergleiche mit deiner Idee. Ordne Gebäude, Feste und Konfessionen. Erkläre, warum die Zahl der Gebäude allein nicht reicht.",
+    "tipp": "Suche die beiden Einträge mit demselben Weihnachtsanlass.",
+    "schritt": "Schreibe Christentum über die beiden Kirchen.",
+    "beispiel": "Die zwei christlichen Konfessionen teilen hier das Weihnachtsfest. Die Synagoge und Pessach gehören zum Judentum. Das Heft zeigt drei Gebäude und zwei Religionen.",
+    "frage": "Eine christliche Gemeinde ist katholisch, eine andere evangelisch. Was bezeichnen die Wörter «katholisch» und «evangelisch»?",
+    "antworten": [
+      "Sie bezeichnen zwei verschiedene Religionen.",
+      "Sie bezeichnen zwei christliche Konfessionen."
+    ],
+    "richtig": 1,
+    "warum": "Beide Gemeinden gehören zum Christentum. Eine Konfession ist eine Richtung innerhalb einer Religion.",
+    "wechsel": "Zwei muslimische Gemeinden nennen ihre Gebetsorte Moscheen. Eine christliche Gemeinde nennt ihren Ort Kirche. Gruppiere die Einträge.",
+    "pruefen": "Ich fasse die beiden Moscheen unter Islam zusammen. Die Kirche ordne ich dem Christentum zu. Über weitere Richtungen steht hier nichts.",
+    "grenze": "Die Vielfalt konfessioneller Strömungen wird nur an einem Beispiel erfasst.",
+    "begriff": "Konfession",
+    "varianten": [
+      "Beides sind Konfessionen im Christentum.",
+      "Das sind zwei Glaubensrichtungen der christlichen Religion."
+    ]
+  },
+  {
+    "code": "NMG.12.5.e",
+    "klasse": 6,
+    "titel": "Abraham und Ibrahim",
+    "ziel": "Du erklärst an einer gemeinsamen Gestalt Bezüge zwischen Judentum, Christentum und Islam.",
+    "vorwissen": "Du kannst Namen aus verschiedenen Sprachen vergleichen.",
+    "wissen": "Eine Überlieferung ist eine Erzählung oder Lehre, die weitergegeben wird. Mehrere Religionen können Überlieferungen zu derselben Gestalt kennen und unterschiedliche Akzente setzen.",
+    "impuls": "Im Museum tauchen Abraham und Ibrahim in drei Abteilungen auf. Wie könnten die Namen zusammenhängen?",
+    "befund": "Im Judentum und im Christentum wird von Abraham erzählt. Ibrahim ist sein arabischer Name und begegnet im Koran. In den drei Beispielen ist sein Vertrauen auf den einen Gott wichtig.",
+    "auftrag": "Vergleiche mit deiner Vermutung. Formuliere einen gemeinsamen Bezug und sage, welche Schlussfolgerung über die Erzählungen zu weit gehen würde.",
+    "tipp": "Unterscheide den Namen von den Einzelheiten einer Geschichte.",
+    "schritt": "Verbinde Abraham und Ibrahim mit einer Linie.",
+    "beispiel": "Die Namen verweisen auf dieselbe Gestalt. Alle drei Beispiele betonen Gottvertrauen. Daraus folgt keine Übereinstimmung in jeder Einzelheit.",
+    "frage": "In einem Text steht Noahs Reise im Mittelpunkt, in einem anderen sein Gespräch mit Gott. Was haben die Texte gemeinsam?",
+    "antworten": [
+      "Beide beschreiben wortgleich dieselbe Szene.",
+      "Beide haben dieselbe Hauptfigur."
+    ],
+    "richtig": 1,
+    "warum": "In beiden Geschichten geht es um dieselbe Person. Jeder Text betont eine andere Szene.",
+    "wechsel": "Auch von Noah und einem grossen Schiff erzählen jüdische, christliche und islamische Überlieferungen. Erkläre die Verbindung und eine offene Frage.",
+    "pruefen": "Die Gestalt Noah und das Schiff verbinden die Beispiele. Welche Einzelheiten jede Erzählung betont, müsste man an den Texten vergleichen.",
+    "grenze": "Eine umfassende theologische Gegenüberstellung der drei Religionen bleibt offen.",
+    "begriff": "Überlieferung",
+    "varianten": [
+      "In beiden Texten steht Noah im Mittelpunkt.",
+      "Noah ist die Hauptfigur beider Geschichten."
+    ]
+  }
+]

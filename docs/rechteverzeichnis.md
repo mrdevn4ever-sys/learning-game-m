@@ -95,3 +95,9 @@ Für D.6.B.1.b und c wurden kurze biografische Angaben und Werktitel in eigenen 
 Die 201 [Sprachstationen](lehrplan/sprachen-entdecken.md) samt kurzen Geschichten, Beispielsätzen, Bedeutungen, Aufträgen, Lösungsvorschlägen und Fragen sind für Chnobel verfasst. Die Figuren und Orte in den Aufgaben beschreiben erfundene Unterrichtssituationen. Reale Ortsbezüge dienen als Kontext. Die acht [Bildszenen](../produkt/App/Chnobel/Views/Sprachbilder.swift) und ihre Beschreibungen wurden für Chnobel aus einfachen geometrischen Formen entwickelt. Keine fremden Abbildungen, Lehrbuchseiten oder Aufnahmen. Die Systemstimmen und Symbole stammen aus dem Betriebssystem. Die bestehenden Nachrichtenpaare sind unter Forscherfälle und Sprachmittlung verzeichnet.
 
 Der [Stufenkatalog](lehrplan/primarstufe/FS.json) nennt Ausgaben, Codes und Fundstellen der kantonalen Lehrpläne. Die didaktischen Vorschläge und Beispiele sind redaktionelle Zuordnungen. Die unabhängige Rechteprüfung vor Freigabe steht aus.
+
+## Natur, Mensch, Gesellschaft entdecken
+
+Die 304 [Stationen](lehrplan/natur-entdecken.md), Geschichten, Worterklärungen, Vergleiche und Aufträge sind eigens für Chnobel geschrieben. Der Aufbau des Sachlexikons und das [Wasserbecken](../produkt/App/Chnobel/Views/WasserprobeView.swift) mit selbst gezeichneten geometrischen Formen gehören zum Projekt. Keine fremden Fotos, Lehrbuchtexte, Aufnahmen oder Karten eingebettet. Die App verwendet Systemstimmen und Symbole des Betriebssystems.
+
+Die [Lehrplanverweise](lehrplan/primarstufe/NMG.json) und der [zusätzliche Quellenindex](../produkt/inhalte/lernreise/natur-quellen-v1.json) dienen der redaktionellen Nachprüfung. Die Aufgaben beruhen auf eigenen Beispielen, Modellen und fachlichen Sachverhalten. Die Quellen sind keine Freigabe durch die verlinkten Stellen. Unabhängige Prüfung der Redaktionsarbeit, der Rechte und der Eignung für die einzelnen Klassen steht aus.

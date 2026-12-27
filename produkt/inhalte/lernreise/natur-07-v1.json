@@ -1,0 +1,735 @@
+[
+  {
+    "code": "NMG.7.1.a",
+    "klasse": 1,
+    "titel": "Nach der Schule im Hof",
+    "ziel": "Du erzählst vom Alltag zweier Kinder und entdeckst Bekanntes und Neues.",
+    "vorwissen": "Du kannst sagen, was nach der Schule kommt.",
+    "wissen": "Der Alltag umfasst Dinge, die oft vorkommen. Dazu kann zum Beispiel ein Spiel nach der Schule gehören.",
+    "impuls": "Im Bilderbuch kommen zwei Kinder aus der Schule. Was könnten sie am Nachmittag tun?",
+    "befund": "Rin spielt im Hof mit einem Ball. Max spielt in einer Scheune mit einem Ball. Für Rin ist die Scheune ein neuer Spielort.",
+    "auftrag": "Erzähle als Rin, was dir bekannt ist und was neu wäre. Was hattest du dir vor der Geschichte vorgestellt?",
+    "tipp": "Achte auf den Ball und den Ort.",
+    "schritt": "Fange mit dem Spiel im Hof an.",
+    "beispiel": "Ich kenne das Ballspiel aus dem Hof. In einer Scheune habe ich noch nie gespielt. Das wäre für mich neu.",
+    "frage": "Ina kennt den Weg zu Fuss. Heute fährt sie zum ersten Mal mit der Bahn. Was ist neu für sie?",
+    "antworten": [
+      "Die Bahnfahrt ist neu.",
+      "Der Fussweg ist neu."
+    ],
+    "richtig": 0,
+    "warum": "Den Fussweg kennt Ina schon. Die Bahn nimmt sie zum ersten Mal.",
+    "wechsel": "Bo kennt Vorlesen am Abend. Bei Lou gibt es abends eine Geschichte als Lied. Was könnte Bo vertraut und was neu sein?",
+    "pruefen": "Eine Geschichte am Abend kennt Bo. Neu könnte sein, dass Lou sie gesungen hört.",
+    "grenze": "Erfahrungen aus dem eigenen Familienalltag werden nicht abgefragt.",
+    "begriff": "Alltag",
+    "varianten": [
+      "Ina fährt zum ersten Mal mit der Bahn."
+    ]
+  },
+  {
+    "code": "NMG.7.1.b",
+    "klasse": 2,
+    "titel": "Zwei Stimmen für die Bühne",
+    "ziel": "Du beschreibst Unterschiede zwischen Kindern respektvoll und nennst eine gemeinsame Stärke.",
+    "vorwissen": "Du kannst sagen, was eine Figur gern macht.",
+    "wissen": "Wertschätzung heisst, jemandem mit Achtung zu begegnen. Du kannst zum Beispiel beschreiben, was eine Person gut kann.",
+    "impuls": "Ein Mädchen und ein Junge gestalten zusammen eine Geschichte. Auf welche Weise könnten sie erzählen?",
+    "befund": "Sina erzählt in Gebärdensprache. Ben erzählt mit gesprochenen Worten. Beide erfinden lustige Enden und das Publikum lacht.",
+    "auftrag": "Stelle beide Kinder freundlich vor. Was passt zu deiner Idee? Nenne eine Stärke, die beide Kinder teilen.",
+    "tipp": "Was machen beide gern?",
+    "schritt": "Beginne mit den lustigen Enden.",
+    "beispiel": "Beide bringen das Publikum zum Lachen. Sina erzählt mit Gebärden und Ben mit gesprochenen Worten.",
+    "frage": "Luz erzählt der Klasse eine Geschichte in Gebärdensprache. Wie erzählt Luz die Geschichte?",
+    "antworten": [
+      "Luz liest die Geschichte laut vor.",
+      "Luz erzählt mit Gebärden."
+    ],
+    "richtig": 1,
+    "warum": "In der Gebärdensprache kann Luz mit Gebärden und Gesichtsausdrücken eine ganze Geschichte erzählen.",
+    "wechsel": "Ein Mädchen spielt im Rollstuhl mit dem Ball, ein Junge spielt im Stehen mit. Stelle das Team respektvoll vor.",
+    "pruefen": "Beide spielen Ball. Das Mädchen spielt im Rollstuhl und der Junge im Stehen. Sie gehören zum selben Team.",
+    "grenze": "Das Verhalten in einer tatsächlichen Begegnung bleibt offen.",
+    "begriff": "Wertschätzung",
+    "varianten": [
+      "Luz verwendet Gebärdensprache."
+    ]
+  },
+  {
+    "code": "NMG.7.1.c",
+    "klasse": 3,
+    "titel": "Zuhause im Chor",
+    "ziel": "Du erklärst, warum mehrere Zugehörigkeiten einer Figur wichtig sein können.",
+    "vorwissen": "Du kannst Gefühle aus einer Erzählung herauslesen.",
+    "wissen": "Zugehörigkeit ist das Gefühl, Teil einer Gruppe zu sein. Eine Person kann zu mehreren Gruppen gehören.",
+    "impuls": "Im Erzählspiel nimmt Eli ein Lied aus der früheren Wohnstadt mit in einen neuen Chor. Was könnte das Lied bedeuten?",
+    "befund": "Eli sagt, dass das Lied an die Grosseltern erinnert. Wenn der neue Chor es singt, fühlt sich Eli auch dort aufgenommen.",
+    "auftrag": "Vergleiche deine Deutung mit Elis Worten. Zeichne zwei Kreise und erzähle, was das Lied verbindet.",
+    "tipp": "Wer gehört zur Erinnerung, wer zum heutigen Singen?",
+    "schritt": "Schreibe Familie in den ersten Kreis.",
+    "beispiel": "Das Lied erinnert Eli an die Familie und schafft zugleich ein gemeinsames Erlebnis mit dem Chor. Beides bedeutet Eli etwas.",
+    "frage": "Nuri fühlt sich im Sportverein und in der Theatergruppe zu Hause. Was trifft zu?",
+    "antworten": [
+      "Nuri fühlt sich nur im Sportverein zu Hause.",
+      "Nuri fühlt sich mit beiden Gruppen verbunden."
+    ],
+    "richtig": 1,
+    "warum": "Nuri nennt ausdrücklich beide Gruppen. Eine Zugehörigkeit schliesst die andere nicht aus.",
+    "wechsel": "Aya erzählt gern in der Sprache der Grossmutter und spielt in einer Band am neuen Wohnort. Welche zwei Verbindungen könnten wichtig sein?",
+    "pruefen": "Die Sprache kann Aya mit der Grossmutter verbinden, Musik mit der Band. Wie wichtig beides ist, könnte nur Aya selbst sagen.",
+    "grenze": "Persönliche Zugehörigkeiten der Kinder bleiben privat.",
+    "begriff": "Zugehörigkeit",
+    "varianten": [
+      "Nuri fühlt sich beiden Gruppen zugehörig."
+    ]
+  },
+  {
+    "code": "NMG.7.1.d",
+    "klasse": 4,
+    "titel": "Ein Garten für das ganze Haus",
+    "ziel": "Du erweiterst deine Vorstellung von einer Wohnform mit Angaben aus zwei Quellen.",
+    "vorwissen": "Du kannst einen Plan und einen kurzen Bericht vergleichen.",
+    "wissen": "Ein Gemeinschaftsraum ist ein Raum, den mehrere Haushalte gemeinsam nutzen können. Daneben können sie eigene Räume haben.",
+    "impuls": "In einer Geschichte ziehen sechs Haushalte in ein Haus mit Gemeinschaftsräumen. Wie stellst du dir dort das Wohnen vor?",
+    "befund": "Der Plan zeigt sechs eigene Wohnungen und eine gemeinsame Werkstatt. Im Hausbericht steht, dass manche im Garten zusammen essen und andere lieber in der eigenen Wohnung.",
+    "auftrag": "Stelle deiner ersten Idee zwei belegte Angaben gegenüber. Formuliere eine Frage, die noch offen bleibt.",
+    "tipp": "Unterscheide Räume und Gewohnheiten.",
+    "schritt": "Beginne mit den sechs Wohnungen.",
+    "beispiel": "Jeder Haushalt hat eigene Räume. Die Werkstatt steht allen offen. Gemeinsames Essen ist eine Möglichkeit. Ich würde gern wissen, wie die Werkstatt eingeteilt wird.",
+    "frage": "Im Plan eines Hauses mit vier Wohnungen hat jede Wohnung eine eigene Küche. Nur der Waschraum wird gemeinsam genutzt. Was zeigt der Plan?",
+    "antworten": [
+      "Das Haus hat nur eine einzige Küche.",
+      "Die Haushalte teilen den Waschraum."
+    ],
+    "richtig": 1,
+    "warum": "Alle vier Haushalte nutzen denselben Waschraum. Für jede Wohnung ist eine eigene Küche eingezeichnet.",
+    "wechsel": "Eine Wohngruppe hat einen Leseraum. Zwei Personen lesen dort täglich, eine nie. Beschreibe, was du über die Nutzung weisst.",
+    "pruefen": "Der Raum wird unterschiedlich genutzt. Dass er allen offensteht, würde keine tägliche Nutzung durch alle beweisen.",
+    "grenze": "Eine selbstständige Erkundung verschiedener Wohnformen fehlt.",
+    "begriff": "Gemeinschaftsraum",
+    "varianten": [
+      "Die vier Wohnungen haben eigene Küchen und einen gemeinsamen Waschraum."
+    ]
+  },
+  {
+    "code": "NMG.7.1.e",
+    "klasse": 5,
+    "titel": "Alle aus dem gleichen Dorf?",
+    "ziel": "Du hinterfragst eine pauschale Behauptung und formulierst eine faire Beschreibung.",
+    "vorwissen": "Du erkennst den Unterschied zwischen einige und alle.",
+    "wissen": "Ein Stereotyp schreibt einer ganzen Gruppe dieselben Merkmale zu. Es lässt Unterschiede zwischen einzelnen Menschen leicht verschwinden.",
+    "impuls": "Eine Figur behauptet, alle Kinder aus dem Bergdorf wollten später auf einem Hof arbeiten. Wie könnte man diese Aussage prüfen?",
+    "befund": "Im Erzählheft wünscht sich Jo einen Beruf auf einem Hof. Lian möchte Theater spielen, Eda weiss es noch nicht.",
+    "auftrag": "Prüfe deine Idee mit den drei Einträgen. Schreibe eine neue Überschrift und begründe, warum die alte Behauptung zu weit geht.",
+    "tipp": "Ein einziges Gegenbeispiel kann eine Aussage über alle widerlegen.",
+    "schritt": "Lies zuerst Lians Wunsch.",
+    "beispiel": "Meine Überschrift lautet «Verschiedene Wünsche im Bergdorf». Jo nennt den Hof, Lian aber die Bühne. Der Wohnort legt keinen Berufswunsch fest.",
+    "frage": "Jemand behauptet, alle im Haus würden Schach spielen. Eine Bewohnerin spielt nie Schach. Was folgt daraus?",
+    "antworten": [
+      "Die Aussage über alle ist widerlegt.",
+      "Damit spielt im Haus niemand Schach."
+    ],
+    "richtig": 0,
+    "warum": "Schon eine Person, die nie Schach spielt, widerlegt die Aussage über alle. Über die anderen Bewohnerinnen und Bewohner wissen wir noch nichts.",
+    "wechsel": "Nach einem Bericht über zwei Velofans heisst es, alle Stadtkinder liebten Velos. Formuliere eine genauere Aussage.",
+    "pruefen": "Die beiden Kinder im Bericht mögen Velos. Über andere Kinder enthält er keine Angaben. Darum begrenze ich die Aussage auf diese beiden.",
+    "grenze": "Der Abbau eigener Vorurteile ist damit nicht nachgewiesen.",
+    "begriff": "Stereotyp",
+    "varianten": [
+      "Die Bewohnerin zeigt, dass nicht alle im Haus Schach spielen."
+    ]
+  },
+  {
+    "code": "NMG.7.2.a",
+    "klasse": 1,
+    "titel": "Ein Morgen am fernen Meer",
+    "ziel": "Du erzählst, wie du dir den Morgen eines Kindes an einem fernen Ort vorstellst.",
+    "vorwissen": "Du kannst von zwei verschiedenen Wegen erzählen.",
+    "wissen": "Eine Vorstellung ist ein Bild im Kopf. Wie ein Ort wirklich ist, kann anders sein.",
+    "impuls": "Ein Bilderbuch spielt auf einer fernen Insel. Wie könnte ein Kind dort zur Schule kommen?",
+    "befund": "In der Geschichte geht Luma zu Fuss. Auf der nächsten Seite fährt Tom mit einem kleinen Bus zur selben Schule.",
+    "auftrag": "Sprich einen Satz als Luma und einen als Tom. Welcher Weg ähnelt deinem ersten Bild im Kopf?",
+    "tipp": "Achte auf die Füsse und die Räder.",
+    "schritt": "Beginne mit Lumas Weg.",
+    "beispiel": "Als Luma gehe ich zu Fuss. Als Tom sitze ich im Bus. Auf derselben Insel sind zwei Wege möglich.",
+    "frage": "Im Buch fährt Mei mit dem Bus zur Schule. Tia geht zu Fuss zur Schule. Wer geht laut Buch zu Fuss?",
+    "antworten": [
+      "Mei geht zu Fuss.",
+      "Tia geht zu Fuss."
+    ],
+    "richtig": 1,
+    "warum": "Tia geht den Weg zu Fuss. Mei nimmt den Bus.",
+    "wechsel": "In einer fernen Stadt spielt ein Kind im Park und eines auf einem Hof. Erfinde für jedes Kind einen Spielsatz.",
+    "pruefen": "Im Park spiele ich Ball. Auf dem Hof hüpfe ich. Die Orte stehen im Buch, die Spiele habe ich ergänzt.",
+    "grenze": "Über tatsächliche Schulwege einer Inselbevölkerung sagt die Geschichte nichts aus.",
+    "begriff": "Vorstellung",
+    "varianten": [
+      "Tia geht den Schulweg zu Fuss."
+    ]
+  },
+  {
+    "code": "NMG.7.2.b",
+    "klasse": 2,
+    "titel": "Zwei Häuser in der Hafenstadt",
+    "ziel": "Du beschreibst aus zwei Berichten, wie verschieden Kinder am selben Ort wohnen können.",
+    "vorwissen": "Du kannst Angaben zu zwei Kindern auseinanderhalten.",
+    "wissen": "Vielfalt bedeutet, dass es verschiedene Formen von etwas gibt. In einem Ort kann es zum Beispiel viele Arten von Wohnungen geben.",
+    "impuls": "In einer Geschichte wohnen zwei Kinder in derselben fernen Hafenstadt. Was könnte an ihren Wohnorten gleich oder anders sein?",
+    "befund": "Ana wohnt mit einem Bruder in einer Wohnung über einem Laden. Sol lebt mit zwei Schwestern in einem Haus am Park. Beide spielen oft im Park.",
+    "auftrag": "Lege deine Vermutung neben die Berichte. Erzähle von Wohnort, Geschwistern und einem gemeinsamen Ort.",
+    "tipp": "Suche die Stelle, die in beiden Geschichten vorkommt.",
+    "schritt": "Beginne bei Anas Wohnung.",
+    "beispiel": "Ana wohnt über einem Laden, Sol am Park. Beide haben Geschwister und spielen oft im Park. Ihre Wohnorte sind verschieden.",
+    "frage": "Nuri und Jo wohnen im selben Dorf. Nuri wohnt direkt am Fluss und Jo auf einem Hügel weit weg vom Fluss. Was erfährst du über ihre Wohnorte?",
+    "antworten": [
+      "Nuri und Jo wohnen an verschiedenen Stellen im Dorf.",
+      "Beide wohnen direkt am Fluss."
+    ],
+    "richtig": 0,
+    "warum": "Nuri wohnt am Fluss. Jo wohnt auf dem Hügel, weit vom Fluss entfernt.",
+    "wechsel": "In einer fernen Stadt liest Kim nach der Schule, Ari spielt in einer Band ein Instrument. Beide essen später mit der Familie. Vergleiche die Nachmittage.",
+    "pruefen": "Die Tätigkeiten vor dem Essen unterscheiden sich. Das spätere Essen mit der Familie kommt in beiden Berichten vor.",
+    "grenze": "Die Berichte vertreten keine ganze Stadt.",
+    "begriff": "Vielfalt",
+    "varianten": [
+      "Nuri wohnt am Fluss und Jo wohnt weit davon entfernt auf einem Hügel."
+    ]
+  },
+  {
+    "code": "NMG.7.2.c",
+    "klasse": 3,
+    "titel": "Fragen an die Inselküche",
+    "ziel": "Du stellst eine Frage zum Alltag in einem fernen Ort und ordnest passende Angaben aus Berichten.",
+    "vorwissen": "Du erkennst, ob ein Satz eine Frage beantwortet.",
+    "wissen": "Eine Quelle liefert Informationen, etwa ein Tagebuch. Eine Quelle kann eine Frage beantworten und eine andere offenlassen.",
+    "impuls": "Im Spielarchiv geht es um das Mittagessen in einem fernen Inseldorf. Welche Frage zu Ort oder Gesellschaft würdest du stellen?",
+    "befund": "Tagebuch A erzählt, dass Ivo mittags mit der Klasse im Schulhof isst. Bericht B nennt für Pia das Essen zu Hause mit ihrem Onkel. Über die Speisen steht dort nichts.",
+    "auftrag": "Suche für deine Frage eine Antwort oder benenne die Lücke. Ordne für beide Kinder Ort und Begleitung und berichte kurz.",
+    "tipp": "Frage zuerst, wo gegessen wird.",
+    "schritt": "Ordne Ivo dem Schulhof zu.",
+    "beispiel": "Ivo isst mit der Klasse im Hof, Pia mit dem Onkel zu Hause. Meine Frage nach der Begleitung lässt sich beantworten. Die Speisen bleiben unbekannt.",
+    "frage": "Eine Notiz nennt das Mittagessen am Strand, aber keine Uhrzeit. Welche Frage lässt sich klären?",
+    "antworten": [
+      "Wo wird gegessen?",
+      "Um wie viel Uhr wird gegessen?"
+    ],
+    "richtig": 0,
+    "warum": "Die Notiz nennt den Strand als Ort des Mittagessens. Eine genaue Uhrzeit steht dort nicht.",
+    "wechsel": "Ein Heft nennt für Nia den Bus zur Stadt und für Lou das Velo zum Markt. Stelle eine Frage zu den Verkehrsmitteln und beantworte sie.",
+    "pruefen": "Wie fahren beide? Nia nimmt den Bus und Lou das Velo. Beide Angaben stehen im Heft.",
+    "grenze": "Die eigene Suche nach Quellen ist nicht geprüft.",
+    "begriff": "Quelle",
+    "varianten": [
+      "Wo findet das Mittagessen statt?",
+      "An welchem Ort wird zu Mittag gegessen?"
+    ]
+  },
+  {
+    "code": "NMG.7.2.d",
+    "klasse": 4,
+    "titel": "Küste und Hochland im Ferienheft",
+    "ziel": "Du vergleichst Merkmale des Alltags in zwei fernen Regionen und erkennst Unterschiede innerhalb eines Orts.",
+    "vorwissen": "Du kannst Angaben nach Themen sortieren.",
+    "wissen": "Eine Region ist ein Gebiet, das gemeinsame Merkmale hat. Eine Küstenregion liegt zum Beispiel am Meer.",
+    "impuls": "Ein erfundenes Heft zeigt eine Küsteninsel und ein Bergtal auf einem fernen Erdteil. Wie könnten die Landschaften die Schulwege prägen?",
+    "befund": "Auf der Insel nimmt Jia eine Fähre über eine Bucht. Lee wohnt neben der Schule und geht zu Fuss. Im Bergtal bringt ein Bus Nilo über viele Kurven hinauf zur Schule.",
+    "auftrag": "Ordne Landschaft und Verkehrsmittel zu. Nutze die Wege für die Prüfung deiner Vermutung und erkläre eine Ausnahme.",
+    "tipp": "Schau dir beide Kinder der Insel an.",
+    "schritt": "Zeichne zuerst die Bucht und Jias Fährweg.",
+    "beispiel": "Jia überquert Wasser, Nilos Bus nimmt die Kurven am Hang. Lee braucht trotz Insellage keine Fähre, weil die Schule nahe ist.",
+    "frage": "Zwei Kinder wohnen im selben Tal. Eines geht zu Fuss zur Schule, das andere nimmt den Bus. Was zeigen diese Beispiele?",
+    "antworten": [
+      "Im selben Tal kommen Kinder auf verschiedene Arten zur Schule.",
+      "Alle Kinder im Tal fahren mit dem Bus zur Schule."
+    ],
+    "richtig": 0,
+    "warum": "Ein Kind geht zu Fuss, das andere fährt mit dem Bus. Schon diese beiden Kinder zeigen, wie unterschiedlich der Weg zur Schule sein kann.",
+    "wechsel": "Im Wüstenort spielt ein Kind im schattigen Hof und ein anderes in einer Halle. Im Küstenort spielt eines ebenfalls im Hof. Vergleiche.",
+    "pruefen": "Zwei Kinder teilen den Spielort Hof über Regionen hinweg. Im Wüstenort selbst gibt es unterschiedliche Spielorte.",
+    "grenze": "Ein allgemeiner Einfluss des Klimas auf Lebensweisen ist nicht nachgewiesen.",
+    "begriff": "Region",
+    "varianten": [
+      "Im selben Tal geht ein Kind zu Fuss zur Schule und ein anderes fährt mit dem Bus."
+    ]
+  },
+  {
+    "code": "NMG.7.2.e",
+    "klasse": 5,
+    "titel": "Die Meldung vom neuen Schulboot",
+    "ziel": "Du vergleichst zwei Medienberichte aus einer fernen Region und klärst, wie weit eine Meldung reicht.",
+    "vorwissen": "Du kannst Überschrift und Einzelangaben unterscheiden.",
+    "wissen": "Eine Schlagzeile ist die auffällige Überschrift einer Nachricht. Sie fasst oft nur einen Teil der Informationen zusammen.",
+    "impuls": "Im Spielradio heisst es heute, der neue Bootsdienst erreiche die ganze Inselgruppe. Welche Angaben würdest du prüfen?",
+    "befund": "Die Zeitung nennt zum Start zwei angefahrene Inseln. Im Interview sagt die Leiterin, die dritte und letzte Insel solle erst im nächsten Monat dazukommen.",
+    "auftrag": "Spiele ein Gespräch zwischen Redaktion und Leitung mit deinen Fragen. Formuliere danach eine genauere Schlagzeile.",
+    "tipp": "Trenne den heutigen Stand vom Plan.",
+    "schritt": "Frage zuerst nach der Zahl der Stopps auf verschiedenen Inseln.",
+    "beispiel": "Die Redaktion fragt nach der dritten Insel. Die Leitung nennt den nächsten Monat als Ziel. Meine Schlagzeile lautet «Schulboot startet auf zwei von drei Inseln».",
+    "frage": "Eine Zeitung berichtet über fünf geplante Bushaltestellen. Drei davon sind bereits in Betrieb. Wie viele Haltestellen können Fahrgäste schon nutzen?",
+    "antworten": [
+      "Fünf Haltestellen sind nutzbar.",
+      "Drei Haltestellen sind nutzbar."
+    ],
+    "richtig": 1,
+    "warum": "Der Plan umfasst fünf Haltestellen. Bisher hält der Bus erst an drei davon.",
+    "wechsel": "Eine Meldung verkündet eine neue Bibliothek für alle Dörfer. Laut Fahrplan besucht der Bücherbus bisher nur das Norddorf. Stelle eine offene Frage und fasse den Stand zusammen.",
+    "pruefen": "Wann kommen weitere Dörfer dazu? Bisher belegt der Fahrplan nur den Halt im Norddorf.",
+    "grenze": "Eine Prüfung aktueller realer Nachrichten findet nicht statt.",
+    "begriff": "Schlagzeile",
+    "varianten": [
+      "Fahrgäste können schon drei Bushaltestellen nutzen.",
+      "Es sind bereits 3 Haltestellen in Betrieb."
+    ]
+  },
+  {
+    "code": "NMG.7.2.f",
+    "klasse": 6,
+    "titel": "Zwei Seiten im Reiseheft",
+    "ziel": "Du dokumentierst, wie ein Bericht und ein Plan dein Bild eines fernen Orts bestätigen oder verändern.",
+    "vorwissen": "Du kannst eine Annahme von einer belegten Angabe unterscheiden.",
+    "wissen": "Ein Beleg ist eine konkrete Stelle, die eine Aussage stützt. In einem Plan kann das ein eingezeichneter Weg sein.",
+    "impuls": "Ein Heft stellt die erfundene Stadt Lira an einem breiten Fluss vor. Wie könnten Menschen zwischen den Ufern unterwegs sein?",
+    "befund": "Der Stadtplan zeigt eine Brücke im Norden und zwei Fährlinien im Süden. Eine Reportage beschreibt eine Person, die morgens die Brücke und abends die Fähre nutzt.",
+    "auftrag": "Halte deine erste Idee und deinen heutigen Stand getrennt fest. Nenne zu jeder Ergänzung einen Beleg und eine offene Frage.",
+    "tipp": "Welche Quelle zeigt Möglichkeiten, welche die tatsächliche Nutzung einer Person?",
+    "schritt": "Beginne mit «Vor dem Lesen dachte ich».",
+    "beispiel": "Hätte ich nur an Boote gedacht, würde ich die Brücke aus dem Plan ergänzen. Die Reportage belegt beide Wege für eine Person. Wie häufig die Fähren fahren, bleibt offen.",
+    "frage": "Eine Zeichnung zeigt einen Bahnhof. Über Fahrzeiten steht dort nichts. Was ist durch die Zeichnung belegt?",
+    "antworten": [
+      "Ein Bahnhof ist eingezeichnet.",
+      "Dort fährt jede Stunde ein Zug."
+    ],
+    "richtig": 0,
+    "warum": "Auf der Zeichnung erkennst du den Bahnhof. Wie oft dort ein Zug fährt, könntest du in einem Fahrplan nachlesen.",
+    "wechsel": "Eine Figur vermutet nur Einzelhäuser. Ein Ortsplan zeigt zusätzlich Wohnblöcke. Formuliere eine Vorher-Nachher-Notiz mit Begründung.",
+    "pruefen": "Zuerst nahm die Figur nur Einzelhäuser an. Jetzt kennt sie auch Wohnblöcke, weil der Plan beide Formen zeigt.",
+    "grenze": "Die Entwicklung von Vorstellungen über längere Zeit bleibt offen.",
+    "begriff": "Beleg",
+    "varianten": [
+      "Die Zeichnung zeigt einen Bahnhof."
+    ]
+  },
+  {
+    "code": "NMG.7.2.g",
+    "klasse": 6,
+    "titel": "Ein Film, viele Lebensweisen",
+    "ziel": "Du prüfst deinen ersten Eindruck einer fernen Bevölkerung und entwickelst eine faire Reaktion auf pauschale Urteile.",
+    "vorwissen": "Du erkennst, was eine einzelne Szene belegen kann.",
+    "wissen": "Ein Vorurteil ist ein vorschnelles Urteil über Menschen, das sich auf zu wenig Wissen stützt und ihnen oft nicht gerecht wird.",
+    "impuls": "Ein Film über eine ferne Küstenstadt zeigt vor allem Fischerboote. Welche Vorstellung vom Berufsleben könnte das wecken?",
+    "befund": "Die Redaktion hat nur am Hafen gedreht. Im Stadtporträt berichten ausserdem eine Programmiererin, ein Lehrer und eine Floristin von ihrer Arbeit.",
+    "auftrag": "Vergleiche deinen Eindruck mit beiden Quellen. Antworte einer Figur, die allen dort denselben Beruf zuschreibt. Schlage eine weitere Filmszene vor.",
+    "tipp": "Welche Orte fehlen im Film?",
+    "schritt": "Markiere in Gedanken den gewählten Drehort.",
+    "beispiel": "Der Hafen erklärt die vielen Boote. Ausserhalb dieser Auswahl zeigt das Porträt weitere Berufe. Ich würde auch einen Unterrichtstag zeigen, um mehr vom Alltag sichtbar zu machen.",
+    "frage": "Ein Film über die Freizeit in einem Dorf zeigt nur die Mitglieder eines Sportvereins. Was lässt sich daraus über alle Menschen im Dorf schliessen?",
+    "antworten": [
+      "Für eine Aussage über alle reicht der Film nicht.",
+      "Alle im Dorf verbringen ihre Freizeit im Sportverein."
+    ],
+    "richtig": 0,
+    "warum": "Der Film zeigt die Freizeit einer einzigen Gruppe. Was die übrigen Menschen im Dorf unternehmen, bleibt offen.",
+    "wechsel": "Ein Reisefoto zeigt ausschliesslich Festkleidung. Jemand hält das für tägliche Kleidung aller. Formuliere einen Einwand und eine Prüffrage.",
+    "pruefen": "Das Foto belegt die Kleidung beim Fest. Welche Kleidung zeigen Berichte über verschiedene gewöhnliche Arbeitstage?",
+    "grenze": "Eine dauerhafte Veränderung eigener Einstellungen lässt sich nicht feststellen.",
+    "begriff": "Vorurteil",
+    "varianten": [
+      "Der Film zeigt zu wenig, um die Freizeit aller im Dorf zu beurteilen."
+    ]
+  },
+  {
+    "code": "NMG.7.3.a",
+    "klasse": 1,
+    "titel": "Mit dem Bus zum See",
+    "ziel": "Du erzählst von einem Ausflug in der richtigen Reihenfolge.",
+    "vorwissen": "Du kennst Start und Ziel.",
+    "wissen": "Eine Etappe ist ein Stück einer Reise. Ein Weg zu Fuss kann die erste Etappe sein.",
+    "impuls": "Die Bilderbuchklasse plant einen Ausflug zum See. Wie könnte die Reise ablaufen?",
+    "befund": "Die Klasse geht zur Haltestelle. Dann fährt sie mit dem Bus bis zum Park. Von dort geht sie zu Fuss zum See.",
+    "auftrag": "Zeige die Wege mit den Händen und erzähle als Kind aus der Geschichte. Was passt zu deinem Plan?",
+    "tipp": "Wo wechselt die Klasse vom Bus zum Gehen?",
+    "schritt": "Lass zwei Finger zur Haltestelle laufen.",
+    "beispiel": "Ich gehe zuerst zur Haltestelle. Dann fahre ich im Bus zum Park. Das letzte Stück bis zum See gehe ich wieder zu Fuss.",
+    "frage": "Eine Klasse fährt zuerst mit dem Zug ins Tal und dann mit dem Bus ins Dorf. Welche Fahrt kommt zuletzt?",
+    "antworten": [
+      "Die Busfahrt kommt zuletzt.",
+      "Die Zugfahrt kommt zuletzt."
+    ],
+    "richtig": 0,
+    "warum": "Zuerst fährt die Klasse mit dem Zug. Danach fährt sie mit dem Bus bis zum Ziel.",
+    "wechsel": "Eine Figur zieht um. Sie fährt vom alten Haus mit dem Velo zum Bahnhof und mit dem Zug zur neuen Stadt. Erzähle als Figur.",
+    "pruefen": "Ich verlasse das alte Haus mit dem Velo. Am Bahnhof steige ich um. Der Zug bringt mich in die neue Stadt.",
+    "grenze": "Ein eigenes Reiseerlebnis ist hier nicht dokumentiert.",
+    "begriff": "Etappe",
+    "varianten": [
+      "Zum Schluss fährt die Klasse mit dem Bus."
+    ]
+  },
+  {
+    "code": "NMG.7.3.b",
+    "klasse": 2,
+    "titel": "Wie die Birne zum Kiosk kam",
+    "ziel": "Du ordnest den Weg einer Ware und nennst einen Grund für ihren Transport.",
+    "vorwissen": "Du kannst drei Orte in eine Folge bringen.",
+    "wissen": "Transport heisst, dass etwas von einem Ort zu einem anderen gebracht wird. Dafür kann man etwa einen Wagen nutzen.",
+    "impuls": "Ein Spielkiosk hat keinen Obstgarten. Wie könnten trotzdem frische Birnen dort ankommen?",
+    "befund": "Der Hof lädt Birnen in Kisten. Ein Lieferwagen bringt sie zum Markt. Von dort schiebt das Kioskteam die Kisten auf einem Wagen zum Kiosk, um Birnen zu verkaufen.",
+    "auftrag": "Erzähle als Birne von beiden Fahrzeugen und dem Ziel. Passt die Reise zu deiner Vermutung?",
+    "tipp": "Was wechselt auf dem Markt?",
+    "schritt": "Beginne in einer Kiste auf dem Hof.",
+    "beispiel": "Ich fahre im Lieferwagen vom Hof zum Markt. Von dort rolle ich auf dem kleinen Wagen zum Kiosk. Dort soll ich verkauft werden.",
+    "frage": "Ein Korb mit Brot wird von der Backstube zum Laden und dann ins Café gebracht. Wo macht der Korb vor dem Ziel Halt?",
+    "antworten": [
+      "Er macht im Laden Halt.",
+      "Er macht im Café Halt."
+    ],
+    "richtig": 0,
+    "warum": "Der Korb startet in der Backstube. Der Laden ist die Station vor dem Ziel im Café.",
+    "wechsel": "Eine Spielmeldung geht von der Bühne zur Regie. Die Regie zeigt sie auf der Saaltafel. Beschreibe ihren Weg zum Publikum.",
+    "pruefen": "Die Meldung erreicht erst die Regie. Über die Tafel können die Menschen im Saal sie lesen.",
+    "grenze": "Ein eigener Nachweis des tatsächlichen Lieferwegs fehlt.",
+    "begriff": "Transport",
+    "varianten": [
+      "Der Korb macht unterwegs im Laden Halt."
+    ]
+  },
+  {
+    "code": "NMG.7.3.d",
+    "klasse": 3,
+    "titel": "Der Mittwochsbus",
+    "ziel": "Du erklärst, welche Bedeutung eine regelmässige Verbindung für den Alltag hat.",
+    "vorwissen": "Du kannst Uhrzeiten mit vollen und halben Stunden vergleichen.",
+    "wissen": "Ein Fahrplan zeigt, wann ein Verkehrsmittel abfährt oder ankommt. So kann man einen Weg mit einem Termin abstimmen.",
+    "impuls": "Eine Spielfigur fährt jeden Mittwoch zur Musikstunde um vier Uhr. Was könnte eine Änderung beim Bus für sie bedeuten?",
+    "befund": "Bisher kam der Bus direkt am Musikhaus um halb vier an. Neu kommt er um halb fünf. Die Musikstunde beginnt weiterhin um vier.",
+    "auftrag": "Zeichne die Zeiten auf eine Linie. Was ändert sich für die Figur? Vergleiche mit deiner ersten Idee.",
+    "tipp": "Welche Ankunft liegt nach dem Anfang?",
+    "schritt": "Markiere zuerst vier Uhr.",
+    "beispiel": "Früher kam die Figur eine halbe Stunde vor Beginn an, jetzt eine halbe Stunde danach. Für den ganzen Unterricht braucht sie eine andere Verbindung.",
+    "frage": "Das Training beginnt um fünf Uhr. Der Bus kommt um halb fünf beim Sportplatz an. Wann kommen die Kinder zum Training, wenn sie diesen Bus nehmen?",
+    "antworten": [
+      "Sie kommen eine halbe Stunde zu spät.",
+      "Sie kommen eine halbe Stunde vor Beginn an."
+    ],
+    "richtig": 1,
+    "warum": "Halb fünf ist eine halbe Stunde vor fünf Uhr. Die Kinder haben also noch eine halbe Stunde bis zum Training.",
+    "wechsel": "Der Bücherbus kam jeden Freitag. Jetzt kommt er nur jeden zweiten Freitag. Was könnte eine Figur mit wöchentlichem Lesewunsch ändern?",
+    "pruefen": "Sie könnte pro Besuch zwei Bücher ausleihen, falls das erlaubt ist. Dann reicht der Vorrat bis zum nächsten Besuch.",
+    "grenze": "Die Analyse eigener Verkehrsgewohnheiten ist nicht enthalten.",
+    "begriff": "Fahrplan",
+    "varianten": [
+      "Die Kinder sind eine halbe Stunde vor dem Training da.",
+      "Die Kinder kommen um halb fünf an."
+    ]
+  },
+  {
+    "code": "NMG.7.3.e",
+    "klasse": 4,
+    "titel": "Vom Hafen bis zum Spielregal",
+    "ziel": "Du entnimmst zwei Berichten Angaben zu einem weiten und einem kurzen Transport und ordnest sie.",
+    "vorwissen": "Du kannst Start, Zwischenhalt und Ziel unterscheiden.",
+    "wissen": "Beim Umladen wechselt die Ware das Transportmittel, etwa vom Schiff auf die Bahn.",
+    "impuls": "Im Spielarchiv steht eine Kiste mit Holzfiguren aus einem fernen Land. Wie könnte sie bis zum Laden gekommen sein?",
+    "befund": "Die Hafenliste nennt die Seereise von der Hafenstadt im Herkunftsland nach Nordhafen. Der Bahnzettel nennt Nordhafen und Stadtbahnhof. Vom Bahnhof holt ein Lastenvelo die Kiste zum nahen Laden.",
+    "auftrag": "Gleiche deine Idee mit den Hinweisen ab. Zeichne einen Weg mit drei Abschnitten und markiere beide Wechsel.",
+    "tipp": "Suche die Orte, die zweimal vorkommen.",
+    "schritt": "Beginne mit der Seereise bis Nordhafen.",
+    "beispiel": "Am Nordhafen wechselt die Kiste vom Schiff auf die Bahn. Am Stadtbahnhof übernimmt das Lastenvelo die kurze Strecke zum Laden. Der erste Abschnitt führt über das Meer.",
+    "frage": "Eine Kiste wird mit der Bahn zum Bahnhof West gebracht. Von dort fährt sie im Lastwagen zum Lager Süd. Wo wird die Kiste von der Bahn auf den Lastwagen umgeladen?",
+    "antworten": [
+      "Sie wird am Bahnhof West umgeladen.",
+      "Sie wird beim Lager Süd umgeladen."
+    ],
+    "richtig": 0,
+    "warum": "Am Bahnhof West endet der Transport mit der Bahn. Dort übernimmt der Lastwagen die Kiste für die Fahrt zum Lager Süd.",
+    "wechsel": "Ein Heft vermerkt eine Fähre vom Festland zur Insel und danach eine Kutsche vom Inselhafen zum Museum. Zeichne den Weg und benenne den Wechsel.",
+    "pruefen": "Ich verbinde Festland, Inselhafen und Museum. Am Inselhafen endet die Fährfahrt und beginnt die Fahrt mit der Kutsche.",
+    "grenze": "Die selbstständige Recherche realer Transportdaten ist nicht nachgewiesen.",
+    "begriff": "Umladen",
+    "varianten": [
+      "Am Bahnhof West wechselt die Kiste von der Bahn auf den Lastwagen."
+    ]
+  },
+  {
+    "code": "NMG.7.3.f",
+    "klasse": 5,
+    "titel": "Drei Karten vom Umzug",
+    "ziel": "Du erzählst einen Wohnortwechsel nach und kennzeichnest eigene Ergänzungen.",
+    "vorwissen": "Du erkennst zeitliche Hinweise in einem Bericht.",
+    "wissen": "Ein Wohnortwechsel bedeutet, dass jemand an einem anderen Ort zu wohnen beginnt. Eine Reise mit Rückkehr muss kein Umzug sein.",
+    "impuls": "Ein Spielarchiv enthält Karten zu einem Umzug vom Tal in die Stadt. Was könnte der Figur auf dem Weg wichtig gewesen sein?",
+    "befund": "Eine Karte nennt den Abschied vom Chor im Tal. Die zweite berichtet von der Zugfahrt mit dem Instrument. Die letzte beschreibt die erste Probe in einem neuen Stadtchor.",
+    "auftrag": "Erzähle den Weg in drei Sätzen. Prüfe, was die Karten von deiner Idee belegen. Kennzeichne einen erfundenen Gedanken der Figur als Zusatz.",
+    "tipp": "Suche die Verbindung zwischen Abschied und Ankunft.",
+    "schritt": "Beginne mit dem Abschied vom Chor im Tal.",
+    "beispiel": "Die Figur verabschiedet sich vom Chor. Mit dem Instrument fährt sie im Zug. In der Stadt probt sie in einem neuen Chor. Vielleicht war sie aufgeregt, das ist meine Ergänzung.",
+    "frage": "Ein Bericht erzählt, dass Jo beim Umzug mit dem Schiff auf eine Insel fuhr. Über Jos Gefühle steht dort nichts. Welche Aussage ist direkt belegt?",
+    "antworten": [
+      "Jo fuhr mit dem Schiff.",
+      "Jo war während der Fahrt traurig."
+    ],
+    "richtig": 0,
+    "warum": "Der Bericht nennt das Schiff als Verkehrsmittel. Dass Jo traurig war, wäre eine Vermutung.",
+    "wechsel": "Ein Heft nennt Abschied am Bahnhof und Ankunft bei einer Tante. Schreibe einen belegten Satz und einen möglichen Zusatz.",
+    "pruefen": "Die Figur kommt nach dem Abschied bei der Tante an. Vielleicht freut sie sich auf das Wiedersehen. Dieses Gefühl ist nur vermutet.",
+    "grenze": "Persönliche Erfahrungen mit Migration werden nicht erhoben.",
+    "begriff": "Wohnortwechsel",
+    "varianten": [
+      "Jo reiste mit dem Schiff auf die Insel."
+    ]
+  },
+  {
+    "code": "NMG.7.3.g",
+    "klasse": 6,
+    "titel": "Die neue Strecke durchs Tal",
+    "ziel": "Du vergleichst Verkehr früher und heute und beurteilst Folgen für Menschen und Natur.",
+    "vorwissen": "Du kannst Reisezeiten vergleichen und Flächen einer Nutzung zuordnen.",
+    "wissen": "Lebensqualität beschreibt, wie gut Menschen ihren Alltag erleben können. Dazu können kurze Wege ebenso beitragen wie ruhige Plätze.",
+    "impuls": "Ein Modellort baut eine neue Busstrasse. Welche Veränderungen erwartest du für die Bevölkerung und die Umgebung?",
+    "befund": "Früher dauerte die Busfahrt 45 Minuten, heute 25. Dafür wurde ein Stück Wiese zur Strasse. An der Haltestelle melden Anwohner mehr Lärm.",
+    "auftrag": "Beurteile die Änderung als Fahrgast und als Anwohner. Nenne eine Folge für die Natur. Welche Erwartungen treffen zu?",
+    "tipp": "Die Zeitersparnis und die Flächennutzung betreffen verschiedene Seiten.",
+    "schritt": "Bestimme zuerst die gesparte Zeit.",
+    "beispiel": "Fahrgäste sparen 20 Minuten. Für Anwohnende könnte der Lärm die Wohnqualität mindern. Ein Teil der Wiese fällt als Lebensraum weg. Mein Urteil hängt davon ab, welche Folgen ich gewichte.",
+    "frage": "Die Fahrt dauert heute 30 statt 50 Minuten. Angaben zum Lärm fehlen. Was ist belegt?",
+    "antworten": [
+      "Die Strecke ist leiser geworden.",
+      "Die Reisezeit sank um 20 Minuten."
+    ],
+    "richtig": 1,
+    "warum": "Der Zeitvergleich ergibt 20 Minuten Ersparnis. Für eine Aussage zum Lärm fehlen Beobachtungen.",
+    "wechsel": "Ein alter Parkplatz wird zur Wiese. Dafür verlängert sich der Fussweg vom neuen Parkplatz um fünf Minuten. Wäge die Folgen ab.",
+    "pruefen": "Die Wiese bietet Platz für Pflanzen. Der längere Weg kann besonders für Menschen mit eingeschränkter Mobilität mühsam sein.",
+    "grenze": "Die gesamte Umweltwirkung des Verkehrsprojekts bleibt offen.",
+    "begriff": "Lebensqualität",
+    "varianten": [
+      "Die Fahrt dauert heute 20 Minuten weniger."
+    ]
+  },
+  {
+    "code": "NMG.7.3.h",
+    "klasse": 6,
+    "titel": "Der Dorfbus von morgen",
+    "ziel": "Du entwirfst eine künftige Verkehrsverbindung und prüfst ihre Wirkung anhand von Bedingungen.",
+    "vorwissen": "Du kannst Plätze und Fahrgastzahlen vergleichen.",
+    "wissen": "Mobilität bezeichnet hier die Möglichkeit, verschiedene Orte zu erreichen. Ein gut erreichbarer Halt kann dabei ebenso wichtig sein wie ein Fahrzeug.",
+    "impuls": "Im Zukunftsspiel möchten zwölf Personen aus zwei Weilern morgens ins Zentrum. Welche gemeinsame Lösung könnte passen?",
+    "befund": "Aus jedem Weiler kommen sechs Personen. Ein Bus mit zwölf Plätzen kann beide Weiler rechtzeitig bedienen. Sechs Plätze wären zu wenig für eine gemeinsame Fahrt. Eine Person braucht einen stufenlosen Einstieg.",
+    "auftrag": "Stimme deine Idee auf die neuen Angaben ab. Plane Halte und Einstieg und benenne etwas, das du vor dem Einsatz prüfen würdest.",
+    "tipp": "Achte auf Zugänglichkeit und Kapazität.",
+    "schritt": "Rechne beide Gruppen zusammen.",
+    "beispiel": "Ich plane einen Bus mit zwölf nutzbaren Plätzen und stufenlosem Einstieg. Er hält in beiden Weilern. Ich würde noch prüfen, ob alle die Halte erreichen können.",
+    "frage": "Neun Personen wollen gemeinsam fahren. Ein Kleinbus hat acht freie Plätze, ein anderer zehn. Welcher Kleinbus hat genug freie Plätze für die ganze Gruppe?",
+    "antworten": [
+      "Der Kleinbus mit acht freien Plätzen reicht aus.",
+      "Der Kleinbus mit zehn freien Plätzen reicht aus."
+    ],
+    "richtig": 1,
+    "warum": "Bei acht freien Plätzen fehlt einer. Bei zehn freien Plätzen können alle neun mitfahren und ein Platz bleibt frei.",
+    "wechsel": "Am Nachmittag wollen 14 Personen gemeinsam fahren. Der einzige Bus hat zwölf Plätze. Entwickle zwei Lösungen und vergleiche sie.",
+    "pruefen": "Ein grösserer Bus könnte alle gleichzeitig mitnehmen. Zwei Fahrten würden mit dem kleinen Bus reichen, aber die Gruppe müsste sich trennen.",
+    "grenze": "Die technische und finanzielle Machbarkeit eines echten Angebots ist offen.",
+    "begriff": "Mobilität",
+    "varianten": [
+      "Der Bus mit zehn freien Plätzen hat genug Platz für alle neun."
+    ]
+  },
+  {
+    "code": "NMG.7.4.a",
+    "klasse": 1,
+    "titel": "Das Lied über dem Meer",
+    "ziel": "Du erkennst in einer Geschichte, was Menschen an fernen Orten verbindet.",
+    "vorwissen": "Du kannst zwei Figuren aus einer Geschichte nennen.",
+    "wissen": "Eine Verbindung gibt es, wenn Menschen etwas miteinander zu tun haben. Ein Lied kann weit entfernte Menschen verbinden.",
+    "impuls": "In einem Bilderbuch singt Lia im Bergdorf ein Lied von einer Insel weit weg. Welche Person könnte mit Lia verbunden sein?",
+    "befund": "Auf der Insel hat Sam das Lied erfunden und aufgenommen. Lia hört die Aufnahme im Buch und singt die Melodie mit.",
+    "auftrag": "Erzähle, was Sam und Lia mit demselben Lied tun. Was davon hast du dir schon gedacht?",
+    "tipp": "Wer hat das Lied zuerst gemacht?",
+    "schritt": "Fange auf der Insel an.",
+    "beispiel": "Sam erfindet das Lied. Lia hört und singt es im Bergdorf. Die Musik verbindet beide über das Meer.",
+    "frage": "Tao lebt am Meer und schreibt eine Geschichte. Weit weg in den Bergen liest Uma diese Geschichte. Was verbindet Tao und Uma?",
+    "antworten": [
+      "Die Geschichte verbindet beide.",
+      "Beide wohnen im selben Haus."
+    ],
+    "richtig": 0,
+    "warum": "Tao hat die Geschichte geschrieben und Uma liest sie. So verbindet der Text die beiden über die Entfernung hinweg.",
+    "wechsel": "In einem Film näht eine Frau auf einer fernen Insel einen Drachen. Ein Kind im Tal lässt genau diesen Drachen steigen. Erkläre die Verbindung.",
+    "pruefen": "Die Frau näht den Drachen, mit dem das Kind spielt. Der Drachen verbindet die Menschen an beiden Orten.",
+    "grenze": "Der genaue Weg der Aufnahme zwischen den Orten bleibt offen.",
+    "begriff": "Verbindung",
+    "varianten": [
+      "Uma liest die Geschichte, die Tao geschrieben hat."
+    ]
+  },
+  {
+    "code": "NMG.7.4.b",
+    "klasse": 2,
+    "titel": "Die Banane aus dem Buch",
+    "ziel": "Du erklärst, wie ein alltägliches Produkt Menschen an zwei Orten verbindet.",
+    "vorwissen": "Du kennst ein Stück Obst aus dem Laden.",
+    "wissen": "Die Herkunft eines Produkts beschreibt, woher es kommt. Ein Schild kann zum Beispiel den Ort der Ernte nennen.",
+    "impuls": "In der Spielküche liegt eine Banane aus einem fernen Land. Wer könnte an diesem Znüni beteiligt sein?",
+    "befund": "Im Buch pflückt ein Team die Bananen auf einem fernen Hof. Ein Laden im Dorf verkauft die Früchte. Eine Figur nimmt eine davon zum Znüni mit.",
+    "auftrag": "Vergleiche deine Idee mit dem Weg der Frucht. Erzähle als Spielfigur, was die Menschen am Hof und im Laden für dein Znüni tun.",
+    "tipp": "Beginne dort, wo die Banane wächst.",
+    "schritt": "Zeige mit der Hand vom gedachten Hof zum Laden.",
+    "beispiel": "Das Team am Hof hat die Banane geerntet. Der Laden hat sie verkauft. Durch mein Znüni bin ich mit beiden verbunden.",
+    "frage": "Eine Karte zeigt den Weg eines Apfels. Auf dem Hof wird er gepflückt und im Laden verkauft. Wo wurde der Apfel geerntet?",
+    "antworten": [
+      "Er wurde im Laden geerntet.",
+      "Er wurde auf dem Hof geerntet."
+    ],
+    "richtig": 1,
+    "warum": "Das Pflücken gehört zur Ernte. Es findet auf dem Hof statt. Der Laden verkauft den Apfel später.",
+    "wechsel": "Eine Figur spielt mit einem Ball, den eine Werkstatt weit weg genäht hat. Beschreibe die Verbindung.",
+    "pruefen": "Der Ball verbindet die Spielenden mit den Menschen in der Werkstatt. Deren Arbeit steckt im Spielzeug.",
+    "grenze": "Die Herkunft eines realen Produkts wird nicht ermittelt.",
+    "begriff": "Herkunft",
+    "varianten": [
+      "Der Apfel wurde auf dem Hof gepflückt."
+    ]
+  },
+  {
+    "code": "NMG.7.4.c",
+    "klasse": 3,
+    "titel": "Platz auf der Weltbühne",
+    "ziel": "Du stellst eine Frage zum Zusammenleben und klärst sie anhand zweier Stimmen.",
+    "vorwissen": "Du kannst die Wünsche zweier Gruppen unterscheiden.",
+    "wissen": "Eine Vereinbarung ist eine gemeinsam gefundene Regel. Zwei Teams können zum Beispiel abwechselnd einen Raum nutzen.",
+    "impuls": "Beim erfundenen Weltfest möchten zwei Gruppen von verschiedenen Erdteilen dieselbe Bühne nutzen. Welche Frage würdest du vor der Einteilung stellen?",
+    "befund": "Die Inselgruppe hat nur am Morgen Zeit. Die Berggruppe kann am Morgen oder am Nachmittag. Beide brauchen je eine halbe Stunde. Am Morgen und am Nachmittag ist je eine halbe Stunde frei.",
+    "auftrag": "Spiele beide Stimmen und finde eine Vereinbarung. Welche Angaben helfen bei deiner Frage?",
+    "tipp": "Welche Gruppe hat nur eine Möglichkeit?",
+    "schritt": "Trage den festen Wunsch zuerst ein.",
+    "beispiel": "Ich frage, wann beide auftreten können. Die Inselgruppe braucht den Morgen. Die Berggruppe kann nachmittags spielen. So bekommt jede ihre halbe Stunde.",
+    "frage": "Team Nord kann nur am Montag kommen, Team Süd nur am Dienstag. Pro Tag ist Platz für ein Team. Welcher Plan passt?",
+    "antworten": [
+      "Süd kommt am Montag, Nord am Dienstag.",
+      "Nord kommt am Montag, Süd am Dienstag."
+    ],
+    "richtig": 1,
+    "warum": "Am Montag hat Team Nord Zeit und am Dienstag Team Süd. So hat jedes Team einen Tag für sich.",
+    "wechsel": "Zwei Gruppen möchten ihre Lieder zeigen. Eine kann nur zehn Minuten bleiben. Die Bühne ist eine Stunde frei. Welche Frage ist noch wichtig?",
+    "pruefen": "Wie lange dauern die Lieder? Ohne diese Angabe weiss ich nicht, ob die kurze Anwesenheit reicht.",
+    "grenze": "Eine reale Verständigung zwischen Gruppen wird nicht erprobt.",
+    "begriff": "Vereinbarung",
+    "varianten": [
+      "Team Nord kommt am Montag und Team Süd am Dienstag."
+    ]
+  },
+  {
+    "code": "NMG.7.4.d",
+    "klasse": 4,
+    "titel": "Der Garten für später",
+    "ziel": "Du begründest, was für ein gutes Zusammenleben heute und in Zukunft wichtig sein könnte.",
+    "vorwissen": "Du kannst heutige und spätere Folgen unterscheiden.",
+    "wissen": "Rücksicht bedeutet, bei einer Entscheidung auch die Bedürfnisse anderer zu beachten. Das können auch Menschen sein, die erst später kommen.",
+    "impuls": "Im Weltspiel teilen zwei Orte Saatgut für ihre Gärten. Was wäre dir bei der Verteilung wichtig?",
+    "befund": "Beide Orte möchten heute säen. Im Lager sind zwölf Portionen. Vier müssen nach der Spielregel für das nächste Jahr bleiben. Beide Orte brauchen heute je vier.",
+    "auftrag": "Erstelle einen Plan nach der Spielregel. Wem hilft er heute und später? Wie gut passt er zu deinem Grundsatz?",
+    "tipp": "Lege zuerst die benötigte Reserve fest.",
+    "schritt": "Ziehe von zwölf vier ab.",
+    "beispiel": "Für mich zählen faire Anteile und die Zukunft. Vier Portionen bleiben im Lager. Von den acht übrigen bekommt jeder Ort vier. So reicht es für beide Zeiten.",
+    "frage": "Im Vorrat liegen zehn Portionen. Drei davon sind für morgen reserviert. Wie viele Portionen können heute höchstens verteilt werden?",
+    "antworten": [
+      "Heute können höchstens zehn Portionen verteilt werden.",
+      "Heute können höchstens sieben Portionen verteilt werden."
+    ],
+    "richtig": 1,
+    "warum": "Von zehn Portionen legst du drei für morgen zurück. So bleiben sieben Portionen für heute.",
+    "wechsel": "Zwei Dörfer teilen eine Wiese. Auf einem Drittel sollen sich Pflanzen erholen. Entwickle eine faire Nutzung der übrigen Fläche.",
+    "pruefen": "Ich lasse ein Drittel in Ruhe und gebe jedem Dorf eines der anderen Drittel. So zählen die heutige Nutzung und die Erholung der Pflanzen.",
+    "grenze": "Eine Haltung zum weltweiten Zusammenleben wird dadurch nicht abschliessend erfasst.",
+    "begriff": "Rücksicht",
+    "varianten": [
+      "Für heute bleiben höchstens sieben Portionen.",
+      "Heute lassen sich höchstens 7 Portionen verteilen."
+    ]
+  },
+  {
+    "code": "NMG.7.4.e",
+    "klasse": 5,
+    "titel": "Gleiche Schule, ungleiche Wege",
+    "ziel": "Du vergleichst Zugangsmöglichkeiten und prüfst mögliche Gründe für Unterschiede.",
+    "vorwissen": "Du kannst Wegzeiten vergleichen und Hinweise zuordnen.",
+    "wissen": "Zugang bedeutet hier, wie gut Menschen eine Einrichtung erreichen und nutzen können. Die Entfernung spielt dabei eine Rolle.",
+    "impuls": "Im Weltatlas eines Spiels zeigen zwei abgelegene Regionen verschieden lange Schulwege. Woran könnte der Unterschied liegen?",
+    "befund": "Im Ort A braucht der Schulbus 15 Minuten. Im Ort B gehen die Figuren 50 Minuten zu Fuss. Dort führt nur ein Fussweg zur Schule. Die genauen Entfernungen fehlen.",
+    "auftrag": "Trenne belegte Unterschiede von möglichen Ursachen. Ordne deine erste Vermutung ein und stelle eine offene Frage.",
+    "tipp": "Unterscheide Minuten von Kilometern.",
+    "schritt": "Rechne zuerst den Zeitunterschied aus.",
+    "beispiel": "In B dauert der Weg 35 Minuten länger. Der fehlende Busweg könnte dazu beitragen. Ob auch die Strecke länger ist, weiss ich nicht.",
+    "frage": "Für den ersten Weg braucht ein Kind 20 Minuten, für den zweiten 40 Minuten. Angaben zu Verkehrsmitteln und Streckenlängen fehlen. Was ist sicher?",
+    "antworten": [
+      "Der zweite Weg ist doppelt so weit.",
+      "Der zweite Weg dauert doppelt so lange."
+    ],
+    "richtig": 1,
+    "warum": "40 Minuten sind doppelt so viel wie 20 Minuten. Wie weit das Kind in dieser Zeit kommt, hängt auch von seinem Tempo ab.",
+    "wechsel": "Ort X hat eine Bücherei im Dorf. In Y kommt ein Bücherbus monatlich. Was könnte den Zugang beeinflussen und was fehlt zum Vergleich?",
+    "pruefen": "Die seltenen Besuche könnten Y einschränken. Ich müsste auch wissen, wie oft die Bücherei in X öffnet.",
+    "grenze": "Die Ursachen weltweiter Bildungsungleichheit sind nicht bestimmt.",
+    "begriff": "Zugang",
+    "varianten": [
+      "Für den zweiten Weg braucht das Kind doppelt so viel Zeit."
+    ]
+  },
+  {
+    "code": "NMG.7.4.f",
+    "klasse": 6,
+    "titel": "Zwei Ufer und ein Markt",
+    "ziel": "Du vergleichst einen früheren Konflikt mit einer heutigen Form der Begegnung und schätzt Folgen ein.",
+    "vorwissen": "Du kannst Zeitangaben und Sichtweisen in kurzen Berichten unterscheiden.",
+    "wissen": "Ein Konflikt entsteht, wenn Interessen aufeinanderprallen und sich nicht ohne Weiteres vereinbaren lassen.",
+    "impuls": "Im erfundenen Küstenarchiv teilen zwei Gemeinschaften einen Marktplatz. Wie könnten Absprachen ihren Alltag verändern?",
+    "befund": "Eine alte Chronik berichtet, dass beide Gruppen denselben einzigen Standplatz beanspruchten. Eine musste oft heimkehren. Heute nennt die Marktordnung getrennte Zeiten und einen gemeinsamen Austauschtag.",
+    "auftrag": "Erkläre den früheren Streit und prüfe deine Idee am heutigen Plan. Welche Folgen für Handel und Begegnung sind denkbar?",
+    "tipp": "Was ist heute planbar, was bleibt ungewiss?",
+    "schritt": "Markiere den knappen Platz in der Chronik.",
+    "beispiel": "Früher kollidierten die Ansprüche auf denselben Platz. Getrennte Zeiten geben beiden Gruppen Gelegenheit zu verkaufen. Am Austauschtag können sie einander kennenlernen. Freundschaft ist damit nicht belegt.",
+    "frage": "Eine ältere Notiz berichtet vom Streit zweier Gruppen um einen Brunnen. Laut einer neuen Notiz haben die Gruppen Zeiten für die Nutzung desselben Brunnens vereinbart. Was zeigt der Vergleich?",
+    "antworten": [
+      "Heute gibt es sicher nie mehr Streit.",
+      "Die Nutzung wird nun zeitlich geregelt."
+    ],
+    "richtig": 1,
+    "warum": "Die Gruppen haben vereinbart, wann sie den Brunnen nutzen. Ob dadurch jeder Streit endet, geht aus den Notizen nicht hervor.",
+    "wechsel": "Früher versammelten sich zwei Gruppen getrennt. Heute proben sie gemeinsam für ein Fest. Beschreibe eine mögliche Alltagsfolge und eine offene Frage.",
+    "pruefen": "Gemeinsame Proben schaffen regelmässige Begegnungen. Ob ausserhalb des Fests weitere Kontakte entstehen, bleibt offen.",
+    "grenze": "Die historische Analyse realer Auseinandersetzungen wird nicht geprüft.",
+    "begriff": "Konflikt",
+    "varianten": [
+      "Die Gruppen haben Nutzungszeiten für den Brunnen vereinbart."
+    ]
+  },
+  {
+    "code": "NMG.7.4.g",
+    "klasse": 6,
+    "titel": "Wachsende Orte im Wochenbericht",
+    "ziel": "Du formulierst eine Frage zur Bevölkerungsentwicklung und prüfst sie mit Angaben aus zwei Regionen.",
+    "vorwissen": "Du kannst Veränderungen aus Anfangsstand und Endstand bestimmen.",
+    "wissen": "Bevölkerungsentwicklung beschreibt, wie sich die Zahl oder Zusammensetzung der Menschen in einem Gebiet mit der Zeit verändert.",
+    "impuls": "Ein erfundenes Nachrichtenheft meldet heute, dass zwei Orte wachsen. Welche Fragen entstehen daraus für die Planung von Schulplätzen?",
+    "befund": "In einer Region wächst Ort A in einem Jahr von 800 auf 860 Personen. In der anderen wächst B von 300 auf 360. Angaben zum Alter und zu freien Schulplätzen fehlen.",
+    "auftrag": "Berechne beide Zunahmen. Beurteile, ob sie deine Frage beantworten, und nenne eine fehlende Angabe für die Schulplanung.",
+    "tipp": "Die Gesamtzahl umfasst Menschen aller Altersgruppen.",
+    "schritt": "Ziehe für jeden Ort den früheren Stand ab.",
+    "beispiel": "Beide Orte gewinnen 60 Personen. Ich müsste wissen, wie viele Kinder im Schulalter dort wohnen und wie viele Plätze frei sind. Der gleiche Zuwachs verlangt nicht zwingend gleich viele neue Klassen.",
+    "frage": "Die Bevölkerung eines Ortes wächst von 400 auf 430 Personen. Über die Altersverteilung gibt es keine Angaben. Was ist belegt?",
+    "antworten": [
+      "Die Schule erhält genau 30 neue Kinder.",
+      "Die Bevölkerung wächst um 30 Personen."
+    ],
+    "richtig": 1,
+    "warum": "Die Differenz gilt für alle Altersgruppen zusammen. Wie viele Kinder dazukommen, sagt sie nicht.",
+    "wechsel": "Ein zweiter Bericht nennt gleich viele Einwohner wie letztes Jahr, aber mehr Schulkinder. Erkläre, wie das zusammenpasst.",
+    "pruefen": "Die Zahl der Kinder könnte steigen und die anderer Altersgruppen entsprechend sinken. Die Gesamtsumme bliebe dann gleich.",
+    "grenze": "Eine Auswertung aktueller statistischer Originaldaten ist nicht belegt.",
+    "begriff": "Bevölkerungsentwicklung",
+    "varianten": [
+      "Im Ort leben jetzt 30 Menschen mehr.",
+      "Die Bevölkerung hat um dreissig Personen zugenommen."
+    ]
+  }
+]

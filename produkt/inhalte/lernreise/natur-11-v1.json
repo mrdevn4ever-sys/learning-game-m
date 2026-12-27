@@ -1,0 +1,452 @@
+[
+  {
+    "code": "NMG.11.1.a",
+    "klasse": 1,
+    "titel": "Der schiefe Turm",
+    "ziel": "Du erkennst ein Erlebnis in einer Geschichte und stellst dazu eine Frage.",
+    "vorwissen": "Du kennst Freude und Enttäuschung.",
+    "wissen": "Eine Enttäuschung kann entstehen, wenn etwas anders läuft als erhofft. Ein Spiel kann etwa früher enden als gedacht.",
+    "impuls": "Rina baut im Buch einen hohen Turm. Was könnte sie beim letzten Stein erleben?",
+    "befund": "Der Turm fällt um. Rina sagt, sie sei traurig, weil er fast fertig war. Später baut sie mit weniger Steinen einen Turm, der steht.",
+    "auftrag": "Prüfe deine Idee. Erzähle von den zwei Versuchen und stelle Rina eine Frage zum Gelingen.",
+    "tipp": "Was änderte sich beim zweiten Turm?",
+    "schritt": "Beginne beim letzten Stein des ersten Turms.",
+    "beispiel": "Erst ist Rina enttäuscht. Dann bleibt ihr kleinerer Turm stehen. Ich würde fragen, wie sich das für sie anfühlt.",
+    "frage": "Jo hat ein Bild gemalt. Er sagt, dass er sich darüber freut. Welches Gefühl nennt Jo?",
+    "antworten": [
+      "Jo nennt Freude.",
+      "Jo nennt Angst."
+    ],
+    "richtig": 0,
+    "warum": "Jo sagt selbst, dass er sich freut. Von Angst erzählt er hier nichts.",
+    "wechsel": "Ein Hase findet nach langem Suchen seinen verlorenen Hut. Er atmet erleichtert auf. Was ist passiert und was könntest du ihn fragen?",
+    "pruefen": "Die Suche ist gelungen. Ich könnte fragen, wie er den Hut entdeckt hat.",
+    "grenze": "Die Buchfrage erfasst keine persönlichen Erlebnisse mit Erfolg und Scheitern.",
+    "begriff": "Enttäuschung",
+    "varianten": [
+      "Freude",
+      "Die Freude",
+      "Jo empfindet Freude"
+    ]
+  },
+  {
+    "code": "NMG.11.1.b",
+    "klasse": 3,
+    "titel": "Das letzte Lied im Chor",
+    "ziel": "Du beschreibst, wie zwei Figuren einen Abschied erleben, und findest einfühlsame Worte.",
+    "vorwissen": "Du kannst verschiedene Gefühlswörter nennen.",
+    "wissen": "Anteilnahme bedeutet, dass jemand zeigt, wie wichtig ihm das Erleben eines anderen ist. Das kann auch durch Zuhören geschehen.",
+    "impuls": "Tess zieht in der Geschichte weg. Der Chor singt heute zum letzten Mal mit ihr. Wie könnten die Kinder mit dem Abschied umgehen?",
+    "befund": "Tess möchte noch einmal ihr Lieblingslied singen. Nilo ist traurig und möchte nach der Probe still neben ihr sitzen.",
+    "auftrag": "Vergleiche deine Idee mit den Wünschen. Gib beiden Platz und erfinde einen Satz der Anteilnahme.",
+    "tipp": "Überlege, was die beiden ausdrücklich möchten.",
+    "schritt": "Beginne mit dem Lied von Tess.",
+    "beispiel": "Der Chor singt das Lied. Danach könnte Tess sagen, dass sie sich gern zu Nilo setzt, wenn er das noch möchte.",
+    "frage": "Aron sagt nach einer Niederlage, er möchte erst einmal Ruhe. Welche Antwort passt zu seinem Wunsch?",
+    "antworten": [
+      "Ich möchte jetzt gleich alles über das Spiel wissen.",
+      "Ich lasse dir Zeit. Wir können später reden."
+    ],
+    "richtig": 1,
+    "warum": "Wer Aron Zeit lässt, gibt ihm die gewünschte Ruhe. Sofort über das Spiel zu reden, passt gerade nicht zu seinem Wunsch.",
+    "wechsel": "Uma gewinnt einen Preis und möchte die Freude mit dem ganzen Team teilen. Erfinde eine passende Reaktion und begründe sie.",
+    "pruefen": "Das Team könnte gemeinsam jubeln, denn Uma möchte sich mit allen freuen.",
+    "grenze": "Ein erfundener Satz belegt keine einfühlsame Begleitung in einer wirklichen Abschiedssituation.",
+    "begriff": "Anteilnahme",
+    "varianten": [
+      "Ich lasse dich erst einmal in Ruhe",
+      "Wir können später reden, wenn du möchtest",
+      "Nimm dir Zeit. Ich bin später für dich da"
+    ]
+  },
+  {
+    "code": "NMG.11.1.c",
+    "klasse": 4,
+    "titel": "Ein Zeichen beim Willkommen",
+    "ziel": "Du beschreibst, wie eine religiöse Feier eine Lebenserfahrung aufgreift.",
+    "vorwissen": "Du kannst eine Handlung von ihrer Bedeutung unterscheiden.",
+    "wissen": "Ein Ritual ist eine Handlung mit einer besonderen Bedeutung und einer vertrauten Form. Es kann Menschen bei einem neuen Lebensabschnitt begleiten.",
+    "impuls": "In einer Erzählung feiert eine christliche Familie nach der Geburt ihres Kindes eine Taufe. Was könnte die Feier für sie bedeuten?",
+    "befund": "Bei der reformierten Taufe benetzt eine Pfarrerin den Kopf des Kindes mit Wasser. Für diese Familie zeigt die Feier, dass ihr Kind in der christlichen Gemeinschaft willkommen ist.",
+    "auftrag": "Prüfe deine Idee. Beschreibe das sichtbare Zeichen und erkläre die Bedeutung für diese Familie.",
+    "tipp": "Was sieht man und was erklärt die Familie dazu?",
+    "schritt": "Beginne mit dem Wasser.",
+    "beispiel": "Die Pfarrerin verwendet Wasser. Die Familie verbindet die Taufe mit der Aufnahme des Kindes in die Gemeinschaft.",
+    "frage": "Eine reformierte Gemeinde begleitet mit der Konfirmation und einem Segen das Erwachsenwerden. Welcher Übergang wird hier gefeiert?",
+    "antworten": [
+      "Es geht um eine Geburt.",
+      "Es geht um das Erwachsenwerden."
+    ],
+    "richtig": 1,
+    "warum": "Die Feier begleitet hier Jugendliche auf dem Weg ins Erwachsenenleben. Von einem Neugeborenen ist keine Rede.",
+    "wechsel": "Bei seiner Bar Mizwa liest ein jüdischer Jugendlicher aus der Tora. Seine Gemeinde feiert seine religiöse Mündigkeit. Beschreibe Handlung und Bedeutung.",
+    "pruefen": "Er liest aus der Tora. Damit feiert er hier, dass er selbst religiöse Verantwortung übernimmt.",
+    "grenze": "Die Beispiele belegen keine einheitliche Feierpraxis aller Familien oder Gemeinden.",
+    "begriff": "Ritual",
+    "varianten": [
+      "Das Erwachsenwerden",
+      "Der Übergang ins Erwachsenenleben",
+      "Der Übergang vom Jugendalter ins Erwachsenenalter"
+    ]
+  },
+  {
+    "code": "NMG.11.1.d",
+    "klasse": 5,
+    "titel": "Der Schlüssel zum neuen Haus",
+    "ziel": "Du vergleichst, wie zwei Generationen denselben Neuanfang erleben.",
+    "vorwissen": "Du kannst Aussagen einzelnen Figuren zuordnen.",
+    "wissen": "Eine Perspektive ist die Sicht einer Person auf ein Ereignis. Bei einem Umzug kann jemand an Abschied und jemand anderes an neue Möglichkeiten denken.",
+    "impuls": "Eine Familie erhält den Schlüssel zum neuen Haus. Wie könnten das Kind und der Grossvater diesen Moment erleben?",
+    "befund": "Das Kind freut sich auf den Innenhof und vermisst die alten Nachbarn. Der Grossvater freut sich auf die Nähe zur Familie und vermisst seine vertraute Werkstatt.",
+    "auftrag": "Prüfe deine Vorstellungen. Erzähle den Moment aus beiden Sichten und benenne eine Gemeinsamkeit.",
+    "tipp": "Achte jeweils auf die Freude und den Verlust.",
+    "schritt": "Beginne mit dem Innenhof.",
+    "beispiel": "Beide freuen sich auf etwas Neues und vermissen etwas Altes. Dem Kind fehlen vertraute Menschen, dem Grossvater fehlt die Werkstatt.",
+    "frage": "Nela freut sich auf ihren ersten Schultag. Ihre Mutter macht sich wegen dieses Tages Sorgen. Was unterscheidet sich?",
+    "antworten": [
+      "Ihre Gefühle zum selben Tag unterscheiden sich.",
+      "Sie erleben zwei verschiedene Schultage."
+    ],
+    "richtig": 0,
+    "warum": "Nela und ihre Mutter denken an denselben Schultag. Nela freut sich darauf und ihre Mutter ist besorgt.",
+    "wechsel": "Ein Vater ist beim Abschied vom Fussballklub stolz auf das letzte Spiel. Sein Sohn freut sich auf freie Samstage. Vergleiche die Blickrichtungen.",
+    "pruefen": "Beide nennen etwas Positives. Der Vater schaut auf das Spiel zurück, der Sohn denkt an die Zukunft.",
+    "grenze": "Die Gegenüberstellung erlaubt keine Schlüsse über alle Menschen einer Generation.",
+    "begriff": "Perspektive",
+    "varianten": [
+      "Ihre Gefühle",
+      "Nela freut sich und ihre Mutter macht sich Sorgen",
+      "Die beiden haben unterschiedliche Gefühle zum ersten Schultag"
+    ]
+  },
+  {
+    "code": "NMG.11.2.a",
+    "klasse": 1,
+    "titel": "Das Echo im Märchenwald",
+    "ziel": "Du sagst, was dich an einer Geschichte wundert, und stellst eine Frage dazu.",
+    "vorwissen": "Du kannst aufmerksam einer kurzen Geschichte folgen.",
+    "wissen": "Staunen entsteht, wenn etwas überrascht. Im Märchen kann ein Baum plötzlich reden.",
+    "impuls": "Im Märchen ruft Mina in den Wald. Was könnte zurückkommen?",
+    "befund": "Der Wald ruft Minas Worte rückwärts zurück. Als Mina schweigt, fragt der Wald von sich aus nach ihrem Namen.",
+    "auftrag": "Vergleiche deine Idee mit der Geschichte. Erzähle, was dich überrascht, und stelle eine Frage an den Märchenwald.",
+    "tipp": "Was macht der Wald ganz von allein?",
+    "schritt": "Beginne mit den Worten «Ich staune über».",
+    "beispiel": "Ich staune über die eigene Frage des Waldes. Wie kann der Wald sprechen, wenn Mina schweigt?",
+    "frage": "Im Märchen singt ein Stein. Welcher Satz fragt nach diesem Wunder?",
+    "antworten": [
+      "Der Stein singt am Abend.",
+      "Wie kann der Stein singen?"
+    ],
+    "richtig": 1,
+    "warum": "Die Frage nach dem Wie zeigt, was am singenden Stein so erstaunlich ist. Der andere Satz erzählt nur, wann er singt.",
+    "wechsel": "Eine Wolke im Märchen näht sich einen Mantel. Sage, worüber du staunst, und erfinde eine neue Frage.",
+    "pruefen": "Mich wundert, dass die Wolke näht. Woraus könnte ihr Mantel bestehen?",
+    "grenze": "Die Frage zum Märchen zeigt keine Erklärung eines wirklichen Naturphänomens.",
+    "begriff": "Staunen",
+    "varianten": [
+      "Wie ist es möglich, dass ein Stein singt?",
+      "Wie kann ein Stein singen?",
+      "Warum kann der Stein singen?"
+    ]
+  },
+  {
+    "code": "NMG.11.2.b",
+    "klasse": 2,
+    "titel": "Glück im leeren Beutel",
+    "ziel": "Du stellst eine offene Frage zum Glück und denkst über zwei mögliche Antworten nach.",
+    "vorwissen": "Du kannst einen Gedanken mit einem Grund verbinden.",
+    "wissen": "Eine offene Denkfrage lässt verschiedene begründete Antworten zu. Man kann etwa darüber nachdenken, was Freundschaft ausmacht.",
+    "impuls": "Im Märchen sucht Lio nach Glück, das in einen Beutel passt. Was könnte ihm unterwegs einfallen?",
+    "befund": "Ria zeigt einen schönen Stein, der sie froh macht. Uli sagt, für ihn sei Glück das gemeinsame Singen. Der Beutel bleibt dabei leer.",
+    "auftrag": "Prüfe deine Idee. Stelle eine Frage, zu der beide etwas sagen könnten. Erzähle ihre verschiedenen Gedanken.",
+    "tipp": "Was lässt sich in einen Beutel legen und was nicht?",
+    "schritt": "Beginne mit den Worten «Kann Glück».",
+    "beispiel": "Kann Glück ein Ding sein? Ria denkt an den Stein. Uli denkt an ein Erlebnis, das in keinen Beutel passt.",
+    "frage": "In einer Schachtel liegen drei Murmeln. Welche Frage kannst du durch Nachzählen beantworten?",
+    "antworten": [
+      "Wie viele Murmeln sind darin?",
+      "Was macht einen Schatz wertvoll?"
+    ],
+    "richtig": 0,
+    "warum": "Zählen ergibt drei. Für den Wert eines Schatzes können Menschen verschiedene Gründe nennen.",
+    "wechsel": "Ein Bär hat viel freie Zeit. Ein Hase spielt nur kurz, aber mit Freunden. Stelle eine offene Frage zur schönen Zeit und gib zwei Ideen.",
+    "pruefen": "Was macht Zeit schön? Dem Bären könnte die Länge wichtig sein, dem Hasen die Gesellschaft.",
+    "grenze": "Die erfundenen Antworten zeigen keinen Austausch in einem echten Gespräch.",
+    "begriff": "offene Denkfrage",
+    "varianten": [
+      "Wie viele Murmeln sind in der Schachtel?",
+      "Wie viele Murmeln liegen in der Schachtel?",
+      "Wie viele Murmeln sind es?"
+    ]
+  },
+  {
+    "code": "NMG.11.2.c",
+    "klasse": 6,
+    "titel": "Mut ohne Publikum",
+    "ziel": "Du nimmst zu einer philosophischen Frage verschiedene Sichtweisen ein und begründest eine eigene Meinung.",
+    "vorwissen": "Du kannst eine Behauptung durch einen Grund stützen.",
+    "wissen": "Eine Gegenposition ist eine andere, widersprechende Antwort auf dieselbe Frage. Sie hilft, die Gründe der eigenen Antwort zu prüfen.",
+    "impuls": "In der Bibliothek der Geschichten steht die Frage, ob Mut ein Publikum braucht. Was denkst du zuerst?",
+    "befund": "Lio findet, dass Mut sich erst zeigt, wenn andere ihn sehen. Mina meint, dass auch eine unbemerkte Überwindung mutig sein kann, etwa zum ersten Mal allein ein Lied zu singen.",
+    "auftrag": "Prüfe deine erste Meinung an beiden Stimmen. Nenne einen guten Grund der Gegenposition und formuliere dein Urteil.",
+    "tipp": "Unterscheide das Erkennen von Mut und das Mutigsein.",
+    "schritt": "Erkläre zuerst, was Lio wichtig ist.",
+    "beispiel": "Lio betont, dass andere Mut an Taten erkennen. Ich finde trotzdem, dass eine innere Überwindung auch ohne Publikum Mut verlangen kann.",
+    "frage": "Nia meint, jede Freundschaft brauche tägliche Treffen. Was widerspricht dem direkt?",
+    "antworten": [
+      "Freundschaft ist auch ohne tägliche Treffen möglich.",
+      "Freunde müssen sich jeden Tag treffen."
+    ],
+    "richtig": 0,
+    "warum": "Die Möglichkeit ohne tägliche Treffen widerspricht Nias Bedingung. Die tägliche Pflicht wiederholt sie.",
+    "wechsel": "Ist eine Hilfe noch grosszügig, wenn die helfende Figur dafür Lob erwartet? Entwickle zwei Sichtweisen und entscheide begründet.",
+    "pruefen": "Das Lob kann ein eigener Vorteil sein. Trotzdem kann die Hilfe viel bedeuten. Für mich zählt auch, ob die Figur ohne Lob helfen würde.",
+    "grenze": "Das Beispiel zeigt keine länger geführte philosophische Diskussion.",
+    "begriff": "Gegenposition",
+    "varianten": [
+      "Freunde müssen sich nicht jeden Tag treffen",
+      "Man kann befreundet sein, ohne sich täglich zu sehen",
+      "Eine Freundschaft braucht keine täglichen Treffen"
+    ]
+  },
+  {
+    "code": "NMG.11.3.a",
+    "klasse": 1,
+    "titel": "Das Geschenk in der Tasche",
+    "ziel": "Du unterscheidest ein wertvolles Ding von etwas Wichtigem, das man nicht anfassen kann.",
+    "vorwissen": "Du kannst Gegenstände benennen.",
+    "wissen": "Ein Wert ist hier etwas, das einem Menschen wichtig ist. Ein Ball kann wichtig sein, aber auch die Zeit mit Freunden.",
+    "impuls": "Die Maus Mia bekommt ein kleines Päckchen. Was könnte ihr daran besonders wichtig sein?",
+    "befund": "Im Päckchen liegt ein Holzstern. Mia mag den Stern. Noch mehr freut sie sich über die Freundschaft mit dem Hasen, der ihn gemacht hat.",
+    "auftrag": "Prüfe deine Idee. Erzähle als Mia, was du halten kannst und was dir sonst noch viel bedeutet.",
+    "tipp": "Kann man eine Freundschaft in die Hand nehmen?",
+    "schritt": "Nenne zuerst das Geschenk.",
+    "beispiel": "Ich halte den Holzstern in der Hand. Unsere Freundschaft kann ich nicht anfassen. Beides ist mir wichtig.",
+    "frage": "Luz freut sich über einen Ball und über Freundschaft. Was kann Luz in der Hand halten?",
+    "antworten": [
+      "Luz kann den Ball halten.",
+      "Luz kann die Freundschaft halten."
+    ],
+    "richtig": 0,
+    "warum": "Der Ball ist ein Ding. Freundschaft verbindet Menschen und lässt sich nicht greifen.",
+    "wechsel": "Dem Fuchs sind sein Buch und das Vertrauen zum Bären wichtig. Was gehört ins Bücherregal und was verbindet beide?",
+    "pruefen": "Das Buch kann im Regal stehen. Das Vertrauen verbindet den Fuchs mit dem Bären.",
+    "grenze": "Die Unterscheidung an einer Figur ergibt keine persönliche Rangfolge von Werten.",
+    "begriff": "Wert",
+    "varianten": [
+      "Den Ball",
+      "Einen Ball",
+      "Ball"
+    ]
+  },
+  {
+    "code": "NMG.11.3.b",
+    "klasse": 2,
+    "titel": "Leise hier und laut dort",
+    "ziel": "Du vergleichst Regeln für zwei Orte und erklärst ihren Sinn.",
+    "vorwissen": "Du kannst Orte und Tätigkeiten zuordnen.",
+    "wissen": "Eine Regel sagt, was in einer bestimmten Situation gelten soll. Sie kann zum Beispiel allen eine ruhige Lesezeit ermöglichen.",
+    "impuls": "Die Puppen gehen vom Leseraum in die Singstunde. Welche Regel könnte sich dabei ändern?",
+    "befund": "Im Leseraum gilt leises Sprechen, damit alle lesen können. In der Singstunde sollen alle beim Refrain deutlich mitsingen.",
+    "auftrag": "Prüfe deine Idee. Erkläre, warum die Puppen an den beiden Orten verschieden laut sein dürfen.",
+    "tipp": "Was wollen die Puppen jeweils tun?",
+    "schritt": "Beginne mit dem ruhigen Lesen.",
+    "beispiel": "Im Leseraum hilft leises Sprechen beim Lesen. Beim gemeinsamen Lied sollen die Stimmen hörbar sein.",
+    "frage": "Nur in der Malecke gilt die Regel, die Farben zu teilen. Wo gilt diese Regel?",
+    "antworten": [
+      "Sie gilt für den ganzen Spielplatz.",
+      "Sie gilt für die Malecke."
+    ],
+    "richtig": 1,
+    "warum": "Die Regel ist ausdrücklich auf die Malecke beschränkt. Für den ganzen Spielplatz gilt sie hier nicht.",
+    "wechsel": "Beim Spiel warten alle am Start. Erst nach dem Zeichen gehen alle los. Erkläre, warum sich die Regeln vertragen.",
+    "pruefen": "Sie gelten zu verschiedenen Zeiten. Vor dem Zeichen warten alle, danach dürfen alle losgehen.",
+    "grenze": "Das Ordnen zweier Regeln belegt keine sichere Anwendung in unbekannten Gruppen.",
+    "begriff": "Regel",
+    "varianten": [
+      "In der Malecke",
+      "Nur in der Malecke",
+      "Die Regel gilt nur in der Malecke"
+    ]
+  },
+  {
+    "code": "NMG.11.3.d",
+    "klasse": 3,
+    "titel": "Die letzte freie Seite",
+    "ziel": "Du erkennst einen Wert in deiner Entscheidung und zeigst, wie du Verantwortung übernehmen kannst.",
+    "vorwissen": "Du kannst zwei Handlungen und ihre Folgen vergleichen.",
+    "wissen": "Verantwortung übernehmen heisst, die Folgen des eigenen Tuns zu bedenken und sich um eine Aufgabe zu kümmern.",
+    "impuls": "Im Spielbüro braucht deine Figur Papier für eine Skizze. Was würdest du wählen?",
+    "befund": "Auf dem Tisch liegt ein Blatt, dessen Rückseite noch frei ist. Daneben liegt neues Papier. Die Gruppe möchte Papier sparen und die Skizze gut lesen können.",
+    "auftrag": "Vergleiche deine Wahl mit beiden Zielen. Nenne den Wert dahinter und eine Aufgabe, die deine Figur übernehmen könnte.",
+    "tipp": "Prüfe, ob ein neues Blatt nötig ist.",
+    "schritt": "Betrachte zuerst die freie Rückseite.",
+    "beispiel": "Ich nutze die freie Rückseite, wenn die Zeichnung gut sichtbar bleibt. Sparsamkeit ist mir wichtig. Ich könnte freie Rückseiten für die Gruppe sammeln.",
+    "frage": "Eine Figur verteilt ihre Spielzeit gleichmässig auf drei Kinder. Wie viel Spielzeit bekommt jedes Kind im Vergleich zu den anderen?",
+    "antworten": [
+      "Ein Kind bekommt die gesamte Spielzeit.",
+      "Jedes Kind bekommt gleich viel Spielzeit."
+    ],
+    "richtig": 1,
+    "warum": "Bei einer gleichmässigen Verteilung sind die drei Zeitabschnitte gleich lang. Jedes Kind bekommt einen davon.",
+    "wechsel": "Im Bastelspiel liegen viele wiederverwendbare Stoffreste. Wie könnte deine Figur Verantwortung für einen sparsamen Umgang übernehmen?",
+    "pruefen": "Ich sortiere die Reste nach Grösse. So finden die Figuren passende Stücke, bevor sie neuen Stoff brauchen.",
+    "grenze": "Die Spielentscheidung zeigt keine dauerhafte Übernahme einer Aufgabe.",
+    "begriff": "Verantwortung",
+    "varianten": [
+      "Gleich viel",
+      "Alle drei bekommen gleich viel Zeit",
+      "Jedes Kind bekommt ein Drittel der Spielzeit"
+    ]
+  },
+  {
+    "code": "NMG.11.3.e",
+    "klasse": 4,
+    "titel": "Grossmutters freier Nachmittag",
+    "ziel": "Du vergleichst Regeln und wichtige Werte von Menschen aus zwei Generationen.",
+    "vorwissen": "Du kannst früher und heute auseinanderhalten.",
+    "wissen": "Eine Generation umfasst Menschen, die ungefähr zur gleichen Zeit geboren wurden. In Familien gehören Grosseltern und Enkel verschiedenen Generationen an.",
+    "impuls": "Grossmutter und Enkel erzählen von freien Nachmittagen in ihrer Kindheit. Was könnte sich verändert haben?",
+    "befund": "Die Grossmutter musste vor dem Spielen im Laden helfen. Dem Enkel bleibt die Wahl, wann er seine Aufgabe erledigt. Beide finden es wichtig, zum Familienalltag beizutragen.",
+    "auftrag": "Prüfe deine Idee. Stelle die Regeln gegenüber und nenne einen gemeinsamen Wert.",
+    "tipp": "Unterscheide das Helfen vom Zeitpunkt.",
+    "schritt": "Suche die feste Reihenfolge in der Erzählung der Grossmutter.",
+    "beispiel": "Bei der Grossmutter kam die Hilfe zuerst. Der Enkel bestimmt die Zeit mit. Beide schätzen das Mithelfen.",
+    "frage": "Ein Grossvater und seine Enkelin erzählen, dass ihnen beiden das Teilen wichtig ist. Was erfährst du über ihre Werte?",
+    "antworten": [
+      "Nur der Grossvater schätzt das Teilen.",
+      "Beide schätzen das Teilen."
+    ],
+    "richtig": 1,
+    "warum": "Der Grossvater und seine Enkelin nennen denselben Wert. Das Teilen ist für beide wichtig.",
+    "wechsel": "Ein Grossvater musste jeden Sonntag pünktlich zum Essen kommen. Seine Enkelin darf die Uhrzeit mitbestimmen. Beide mögen gemeinsame Mahlzeiten. Vergleiche.",
+    "pruefen": "Der gemeinsame Tisch ist beiden wichtig. Die Mitbestimmung über die Zeit ist verschieden.",
+    "grenze": "Zwei Familienberichte erlauben keine allgemeine Aussage über ganze Generationen.",
+    "begriff": "Generation",
+    "varianten": [
+      "Beiden ist das Teilen wichtig",
+      "Beide finden Teilen wichtig",
+      "Der Grossvater und die Enkelin schätzen das Teilen"
+    ]
+  },
+  {
+    "code": "NMG.11.3.f",
+    "klasse": 5,
+    "titel": "Der letzte Platz im Team",
+    "ziel": "Du vertrittst einen für dich wichtigen Wert im Spiel und vergleichst ihn mit einem anderen.",
+    "vorwissen": "Du kannst eine Entscheidung begründen.",
+    "wissen": "Fairness bedeutet, mit anderen gerecht umzugehen. Was gerecht ist, kann je nach Situation verschieden beurteilt werden.",
+    "impuls": "Im Planspiel ist noch ein Platz in der Mannschaft frei. Was wäre dir bei der Vergabe wichtig?",
+    "befund": "Nia möchte einem Kind den Vortritt lassen, das noch nie mitgespielt hat. Leo schlägt das geübteste Kind vor, weil er einen Sieg anstrebt.",
+    "auftrag": "Vergleiche deine erste Idee mit beiden Vorschlägen. Nenne deinen wichtigsten Wert für dieses Spiel und begründe ihn gegenüber der anderen Figur.",
+    "tipp": "Achte auf die Chance zum Mitmachen und die Aussicht auf Erfolg.",
+    "schritt": "Formuliere zuerst Nias Anliegen mit eigenen Worten.",
+    "beispiel": "Nia möchte eine erste Chance ermöglichen. Leo zählt auf Erfahrung. Mir ist hier Fairness wichtiger, weil jedes Kind das Spiel kennenlernen soll.",
+    "frage": "Ari möchte unbedingt gewinnen und nennt den Sieg als wichtigstes Ziel. Was setzt Ari an die erste Stelle?",
+    "antworten": [
+      "Ari gibt dem Zufall Vorrang.",
+      "Ari gibt dem Erfolg Vorrang."
+    ],
+    "richtig": 1,
+    "warum": "Ein Sieg ist für Ari das Ziel. Ein Zufallsverfahren erwähnt die Figur nicht.",
+    "wechsel": "Ein Chor überlegt, ob alle ein kurzes Solo oder eine Person ein langes Solo singt. Benenne einen Wert für jede Möglichkeit und begründe deine Wahl.",
+    "pruefen": "Viele kurze Solos fördern Beteiligung, ein langes kann besondere Leistung zeigen. Ich wähle Beteiligung, damit jede Stimme Raum hat.",
+    "grenze": "Das begründete Spielurteil belegt keine feste persönliche Werteordnung.",
+    "begriff": "Fairness",
+    "varianten": [
+      "Den Sieg",
+      "Gewinnen",
+      "Den Erfolg"
+    ]
+  },
+  {
+    "code": "NMG.11.4.a",
+    "klasse": 1,
+    "titel": "Der dritte Stempel",
+    "ziel": "Du entdeckst eine ungerechte Verteilung und schlägst eine Änderung vor.",
+    "vorwissen": "Du kannst kleine Mengen vergleichen.",
+    "wissen": "Gerecht teilen kann bedeuten, dass alle gleich viel bekommen. Das passt, wenn alle denselben Anteil vereinbart haben.",
+    "impuls": "Zwei Hasen teilen vier Stempel. Wie könnte eine faire Verteilung aussehen?",
+    "befund": "Beide haben gleich viele Stempel vereinbart. Jetzt hat Pia drei und Tom einen.",
+    "auftrag": "Prüfe deine Idee. Zeige mit vier gezeichneten Punkten, wie die Verteilung gerechter werden kann.",
+    "tipp": "Wie viele soll jeder Hase haben?",
+    "schritt": "Male drei Punkte zu Pia und einen zu Tom.",
+    "beispiel": "Pia gibt Tom einen Stempel ab. Dann haben beide zwei, wie sie es vereinbart haben.",
+    "frage": "Zwei Kinder sollen gleich viele Sterne bekommen. Jedes hat zwei. Welche Aussage passt?",
+    "antworten": [
+      "Ein Kind hat mehr Sterne.",
+      "Die Sterne sind gleich verteilt."
+    ],
+    "richtig": 1,
+    "warum": "Zwei und zwei sind gleich viel. Kein Kind hat einen Stern mehr.",
+    "wechsel": "Zwei Bären wollen sechs Steine gleich teilen. Einer hat vier, der andere zwei. Zeige eine faire Änderung.",
+    "pruefen": "Ein Stein wechselt vom Bären mit vier zum Bären mit zwei. Dann hat jeder drei.",
+    "grenze": "Gleiches Verteilen erklärt keine Gerechtigkeit bei unterschiedlichen Bedürfnissen.",
+    "begriff": "Gerecht teilen",
+    "varianten": [
+      "Beide Kinder haben gleich viele Sterne",
+      "Jedes Kind hat zwei Sterne",
+      "Beide haben je zwei Sterne"
+    ]
+  },
+  {
+    "code": "NMG.11.4.b",
+    "klasse": 2,
+    "titel": "Der freie Platz im Bauklub",
+    "ziel": "Du beschreibst eine schwierige Situation und überlegst, was daran unfair sein könnte.",
+    "vorwissen": "Du kannst die Wünsche von zwei Figuren wiedergeben.",
+    "wissen": "Ausschluss bedeutet, dass jemand nicht mitmachen darf. Ein Grund dafür lässt sich auf seine Fairness prüfen.",
+    "impuls": "Im Bauklub ist noch ein Platz frei. Die anderen Kinder überlegen, ob Juna mitbauen darf. Was könnte für ihre Entscheidung wichtig sein?",
+    "befund": "Alle haben vereinbart, dass die Kinder der Reihe nach mitbauen dürfen. Juna ist an der Reihe. Zwei Kinder wollen nur ihre Freunde dabeihaben.",
+    "auftrag": "Prüfe deine Idee. Erkläre, was die beiden wollen und was Juna daran unfair finden könnte. Gib Juna eine Antwort.",
+    "tipp": "Vergleiche den Wunsch der Freunde mit der Abmachung.",
+    "schritt": "Sage zuerst, wer an der Reihe ist.",
+    "beispiel": "Juna ist dran. Die beiden möchten unter Freunden sein. Ich würde sagen, dass Juna nach der gemeinsamen Regel mitbauen darf.",
+    "frage": "Alle haben eine feste Reihenfolge abgemacht. Eli ist dran, wird aber übersprungen. Was geschieht?",
+    "antworten": [
+      "Die Gruppe verletzt die Abmachung.",
+      "Die Gruppe hält die Reihenfolge ein."
+    ],
+    "richtig": 0,
+    "warum": "Eli müsste jetzt an die Reihe kommen. Das Überspringen widerspricht der Reihenfolge.",
+    "wechsel": "Im Spiel wählen immer dieselben zwei Kinder das Lied. Alle sollten einmal wählen dürfen. Formuliere einen Einwand und einen Vorschlag.",
+    "pruefen": "Die anderen kommen nie dran. Eine Liste mit wechselnden Namen könnte jedem Kind eine Wahl geben.",
+    "grenze": "Eine Antwort auf die Szene belegt keine gemeinsame Konfliktklärung.",
+    "begriff": "Ausschluss",
+    "varianten": [
+      "Die Gruppe hält sich nicht an die Abmachung",
+      "Die vereinbarte Reihenfolge wird missachtet",
+      "Eli wird entgegen der Abmachung übersprungen"
+    ]
+  },
+  {
+    "code": "NMG.11.4.d",
+    "klasse": 6,
+    "titel": "Ein Pokal für die ganze Gruppe",
+    "ziel": "Du beurteilst eine schwierige Entscheidung aus verschiedenen Blickwinkeln und begründest deinen Standpunkt.",
+    "vorwissen": "Du kannst Interessen von Beteiligten benennen.",
+    "wissen": "Ein Standpunkt ist eine begründbare Haltung zu einer Frage. Wer ihn vertritt, kann auch Einwände gegen die eigene Wahl berücksichtigen.",
+    "impuls": "Die Theatergruppe gewinnt einen Pokal. Nur eine Person darf ihn bei der Feier entgegennehmen. Wie könnte die Gruppe entscheiden?",
+    "befund": "Die Hauptdarstellerin verweist auf ihre vielen Proben. Der Bühnenbauer erinnert an die unsichtbare Arbeit hinter dem Vorhang. Beide haben gleich lange mitgearbeitet.",
+    "auftrag": "Prüfe deine erste Wahl aus beiden Sichten. Begründe ein Verfahren und beantworte einen möglichen Einwand.",
+    "tipp": "Unterscheide Sichtbarkeit und Aufwand.",
+    "schritt": "Nenne für beide je einen Grund für Anerkennung.",
+    "beispiel": "Beide haben viel geleistet. Ich würde zwischen ihnen losen und alle Beiträge nennen. Ein Los würdigt die Hauptrolle nicht besonders, gibt bei gleichem Aufwand aber beiden eine Chance.",
+    "frage": "Zwei Kinder möchten die Hauptrolle spielen. Ein Kind schlägt vor, die Rolle unter beiden auszulosen, weil dann beide dieselbe Chance haben. Welchen Grund nennt das Kind?",
+    "antworten": [
+      "Es geht um die bisherige Schauspielerfahrung.",
+      "Es geht um gleiche Chancen."
+    ],
+    "richtig": 1,
+    "warum": "Das Kind möchte, dass beide die gleiche Chance auf die Rolle haben. Wie viel Erfahrung sie mitbringen, spielt in seiner Begründung keine Rolle.",
+    "wechsel": "Eine Ausstellung hat einen freien Platz. Eine Gruppe möchte das beliebteste Bild zeigen, die andere ein bisher ungesehenes. Wäge beide Gründe ab.",
+    "pruefen": "Das bekannte Bild spricht viele an. Das neue eröffnet eine erste Chance. Ich wähle das neue, weil das andere schon Aufmerksamkeit erhalten hat.",
+    "grenze": "Das Einzelurteil belegt keine Aushandlung einer von allen getragenen Lösung.",
+    "begriff": "Standpunkt",
+    "varianten": [
+      "Gleiche Chancen",
+      "Beide sollen die gleiche Chance haben",
+      "Beide Kinder sollen gleich gute Chancen auf die Hauptrolle haben"
+    ]
+  }
+]

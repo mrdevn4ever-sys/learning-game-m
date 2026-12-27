@@ -15,6 +15,8 @@ public struct Stationsjournal: Equatable, Sendable {
     public enum Schritt: Codable, Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
         case lesefassung, worthilfe
+        case forschen(UUID)
+        case aufdecken(Forscherstart), einschätzen(Forschervergleich)
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
         case abgeben(Lernstation.Eingabe)
@@ -30,6 +32,10 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var ton = false
         public fileprivate(set) var lesefassung = false
         public fileprivate(set) var worthilfe = false
+        public fileprivate(set) var forschungsID: UUID?
+        public fileprivate(set) var ersteIdee: Forscherstart?
+        public fileprivate(set) var vergleich: Forschervergleich?
+        public fileprivate(set) var hilfenBeimVergleich: Int?
         public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
         public var antworten: [String] {
@@ -98,7 +104,14 @@ public struct Stationsjournal: Equatable, Sendable {
             if blatt.material { teile.append("Werkzeug geöffnet.") }
             if blatt.ton { teile.append("Vorlesen angefordert.") }
             if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
-            if blatt.station.fach == .deutsch || blatt.station.fremdsprache {
+            if blatt.station.forschen {
+                teile.append(blatt.ersteIdee?.bericht ?? "Keine erste Idee vermerkt.")
+                if let v = blatt.vergleich, let anzahl = blatt.hilfenBeimVergleich {
+                    teile.append("Eigene Einschätzung · " + v.titel + ". Zuvor geöffnete Hilfen · " + String(anzahl) + ".")
+                } else { teile.append("Keine eigene Einschätzung gewählt.") }
+                teile.append("Die App prüft weder den Inhalt der Notizen noch eine eigene Beobachtung.")
+            }
+            if blatt.station.fach != .mathematik {
                 if blatt.station.hörtext {
                     teile.append(blatt.lesefassung ? "Lesefassung des Hörtexts geöffnet." : "Lesefassung im Blatt nicht geöffnet.")
                 }
@@ -145,16 +158,29 @@ public struct Stationsjournal: Equatable, Sendable {
               s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach),
               id == nächste(kanton, id.code) else { return false }
         let key = Schlüssel(kanton, id.code)
+        if case .forschen(let token) = schritt {
+            guard s.forschen, offen[key] == nil else { return false }
+            var neu = Blatt(id: id, station: s, start: zeit)
+            neu.forschungsID = token
+            offen[key] = neu
+            return true
+        }
         if schritt == .öffnen {
-            guard offen[key] == nil else { return false }
+            guard !s.forschen, offen[key] == nil else { return false }
             offen[key] = Blatt(id: id, station: s, start: zeit)
             return true
         }
         guard var b = offen[key], b.id == id else { return false }
         switch schritt {
-        case .hilfe(let stufe) where !b.prüft && (1...3).contains(stufe) && stufe == b.tipps + 1:
+        case .aufdecken(let wert) where s.forschen && !b.prüft && b.ersteIdee == nil:
+            b.ersteIdee = wert
+        case .einschätzen(let wert) where s.forschen && !b.prüft && b.ersteIdee != nil && b.vergleich == nil:
+            guard b.ersteIdee != .ausgelassen || wert == .offen else { return false }
+            b.vergleich = wert
+            b.hilfenBeimVergleich = b.tipps
+        case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage where !b.prüft: b.prüft = true
+        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil): b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
@@ -165,7 +191,7 @@ public struct Stationsjournal: Equatable, Sendable {
             guard b.vorlesetext(ziel) != nil else { return false }
             b.stimme.beginnen(ziel)
         case .rückmeldung(let nr, let status):
-            guard s.fach == .deutsch || s.fremdsprache, b.stimme.melden(nr, status) else { return false }
+            guard s.fach != .mathematik, b.stimme.melden(nr, status) else { return false }
         case .abgeben(let e):
             guard b.prüft, let passt = b.passt(e) else { return false }
             letzte[key] = belege.count
@@ -235,7 +261,7 @@ public struct Stationsjournal: Equatable, Sendable {
     public func nachbar(_ beleg: Beleg) -> Lernstation? {
         let s = beleg.blatt.station
         let ähnlich = Lernstation.angebot(beleg.id.kanton, s.klasse, fach: s.fach).filter {
-            $0.aufbau == s.aufbau && $0.code != s.code
+            $0.strang == s.strang && $0.code != s.code
         }
         let richtung = ähnlich.filter { beleg.passt ? $0.code > s.code : $0.code < s.code }
         let gruppe = richtung.isEmpty ? ähnlich : richtung
