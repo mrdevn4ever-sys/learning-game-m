@@ -113,7 +113,7 @@ struct PrimarstufenView: View {
                 Text("Die Vorschläge beziehen sich jeweils auf eine einzelne Handlung. Auch bei einem Eintrag kann ein Teil der Stufe fehlen.")
             }
         }
-        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg, .sport].contains(fach) {
+        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg, .sport, .musik].contains(fach) {
             let stationen = gruppe.flatMap { z in
                 register.plan.stufen(z, zyklus: zyklus).compactMap { register.zuordnung(z.verweis($0)) }
             }

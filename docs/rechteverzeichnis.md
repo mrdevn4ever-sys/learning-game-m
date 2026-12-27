@@ -107,3 +107,9 @@ Die [Lehrplanverweise](lehrplan/primarstufe/NMG.json) und der [zusätzliche Quel
 Die [150 Stationen und das Freilaufspiel](lehrplan/sport-planen.md) verwenden selbst verfasste Szenen, Figuren, Aufträge, Karten und Erläuterungen. Das Spielfeld wird aus einem eigenen Raster mit Systemzeichen und gezeichneten Linien erzeugt. Es wurden keine fremden Abbildungen, Sportvideos, Kursunterlagen oder Aufnahmen eingebettet.
 
 Das [Register](lehrplan/primarstufe/sport.json) nennt die beiden Lehrplanausgaben, Kompetenzaufbauten und PDF-Blätter. Das [ergänzende Quellenverzeichnis](../produkt/inhalte/lernreise/sport-quellen-v1.json) ordnet Fachquellen den jeweiligen Codes zu. Die Formulierungen und Kombinationen der Pläne sind redaktionelle Entscheidungen. Fachliche, sicherheitsbezogene und rechtliche Freigaben stehen aus.
+
+## Klangraster und Musikwörter
+
+Die [Musikstationen](lehrplan/musik-entdecken.md) verwenden 110 selbst erstellte kurze Tonfolgen. Die App erzeugt die Beispiele und Varianten lokal aus fünf Tonhöhen und Pausen. Die Aufträge, Fragen, Musterlösungen und Erläuterungen sind eigene Texte. Bei einzelnen Aufträgen werden Werktitel und Komponisten genannt. Hörbeispiele aus dem Unterricht und selbst ausgewählte Lieder sind gesondert bereitzustellen. Es werden dafür keine fremden Audiodateien, Partituren oder Liedtexte mitgeliefert.
+
+Das [Register](lehrplan/primarstufe/musik.json) enthält Ausgaben, Teilstränge und PDF-Blätter beider Lehrpläne. Die [Fachquellen](../produkt/inhalte/lernreise/musik-quellen-v1.json) dokumentieren zusätzliche Bezüge zu 50 Codes. Für die lokale Synthese und die Aufgaben ist keine Internetverbindung nötig. Die unabhängige Fach- und Rechteprüfung bleibt offen.

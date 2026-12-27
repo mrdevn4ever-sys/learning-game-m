@@ -1,0 +1,542 @@
+[
+  {
+    "code": "MU.3.A.1.a",
+    "klasse": 1,
+    "titel": "Der Ellbogen grüsst",
+    "ziel": "Du findest zwei Körperteile, nennst sie und bewegst sie zur Musik.",
+    "wissen": "Ein Gelenk verbindet Knochen. Am Ellbogen kannst du den Arm beugen. Am Knie beugst du das Bein.",
+    "auftrag": "Zeige auf Ellbogen und Knie. Nenne beide. Beuge zu den ersten drei Tönen die Arme. Wippe nach der Pause mit den Knien.",
+    "motiv": "DFE-GCCD",
+    "tipp": "Wo knickt dein Arm ein?",
+    "schritt": "Lege eine Hand auf den anderen Ellbogen. Beuge den Arm ein wenig und spüre die Stelle.",
+    "beispiel": "Ich zeige auf den Ellbogen und beuge die Arme dreimal. Nach dem stillen Schlag wippe ich viermal in den Knien. Die Pause hilft mir beim Wechsel.",
+    "frage": "Lara beugt das Bein in der Mitte. Welches Gelenk bewegt sie dabei?",
+    "antworten": [
+      "Sie bewegt das Knie.",
+      "Sie bewegt den Ellbogen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Knie.",
+      "Ihr Knie."
+    ],
+    "warum": "Am Knie treffen sich die beiden Teile des Beins.",
+    "wechsel": "Lass zur gleichen Musik zwei andere Körperteile grüssen. Nenne sie.",
+    "pruefen": "Meine Finger winken dreimal. Dann machen meine Schultern vier kleine Kreise.",
+    "grenze": "Die App kann nicht sehen, ob du die genannten Stellen findest.",
+    "begriff": "Gelenk"
+  },
+  {
+    "code": "MU.3.A.1.b",
+    "klasse": 1,
+    "titel": "Wohin zeigt die Nase?",
+    "ziel": "Du nutzt Ohren und Augen, um dich zur Musik auszurichten.",
+    "wissen": "Die Richtung sagt dir, von welcher Seite ein Klang kommt. Auch eine Hand kann dir den Weg zeigen.",
+    "auftrag": "Bleib sitzen. Ein Kind spielt die Folge links oder rechts von dir ab. Schau geradeaus. Zeige zur Musik. Folge dann mit der Nase der winkenden Hand des Kindes.",
+    "motiv": "D-CFG-CE",
+    "tipp": "Was hörst du auf jeder Seite?",
+    "schritt": "Lass die Musik noch einmal von der anderen Seite spielen. Drehe den Kopf nur wenig.",
+    "beispiel": "Ich höre die Töne links und zeige nach links. Dann sehe ich die Hand rechts winken und drehe die Nase dorthin. Jetzt helfen mir die Augen.",
+    "frage": "Du siehst hinter dir nichts. Ein Glöckchen klingt dort. Welcher Sinn hilft dir beim Suchen?",
+    "antworten": [
+      "Mein Sehsinn hilft mir.",
+      "Mein Gehör hilft mir."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Gehör.",
+      "Ich höre hin."
+    ],
+    "warum": "Das Glöckchen kannst du hören, auch wenn es hinter dir ist.",
+    "wechsel": "Erfindet ein neues Zeichen für den Moment, in dem die Musik verstummt.",
+    "pruefen": "Ich höre die Pause. Das Kind zeigt nach oben. Ich folge mit dem Blick.",
+    "grenze": "Die App erkennt die Seite des Geräts und deine Blickrichtung nicht.",
+    "begriff": "Richtung"
+  },
+  {
+    "code": "MU.3.A.1.c",
+    "klasse": 2,
+    "titel": "Boote im Hafen",
+    "ziel": "Du bewegst dich zur Musik und hältst in der Gruppe Platz für andere frei.",
+    "wissen": "Abstand ist der freie Raum zwischen euch. Schau beim Gehen auch auf die Wege der anderen.",
+    "auftrag": "Verteilt euch mit Platz im Raum. Geht wie kleine Boote einen Schritt pro Ton. Haltet in den Pausen an. Wählt beim Neustart eine freie Richtung.",
+    "motiv": "DCE-F-GD",
+    "tipp": "Wo ist Wasser frei?",
+    "schritt": "Wählt vor dem Start eine Lücke. Schaut bei jedem Halt, ob der Weg noch frei ist.",
+    "beispiel": "Ich gehe drei Schritte. Beim Halt sehe ich links ein Boot. Ich fahre nach rechts weiter, weil dort Platz ist. Nach dem nächsten Halt gehe ich zwei Schritte geradeaus.",
+    "frage": "Ein Boot steht direkt vor dir. Rechts ist der Weg frei. Wohin kannst du ausweichen?",
+    "antworten": [
+      "Ich gehe nach rechts.",
+      "Ich gehe geradeaus weiter."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nach rechts.",
+      "Ich weiche rechts aus."
+    ],
+    "warum": "Rechts bleibt Platz zwischen den Booten. Geradeaus würdest du auf das andere Boot treffen.",
+    "wechsel": "Bildet kleine Flotten. Wie könnt ihr auf einer freien Strecke zusammenbleiben?",
+    "pruefen": "Wir gehen zu dritt hintereinander. Beim Halt warten alle mit Abstand, bis der Weg wieder frei ist.",
+    "grenze": "Die App kennt euren Raum nicht. Achtet selbst auf freie Wege.",
+    "begriff": "Abstand"
+  },
+  {
+    "code": "MU.3.A.1.d",
+    "klasse": 1,
+    "titel": "Ein Blatt im Wind",
+    "ziel": "Du stellst dir vor, ein Blatt zu sein, und bewegst dich wie dieses Blatt.",
+    "wissen": "Ein Windstoss kann ein Blatt hochwirbeln. Wenn die Luft ruhig wird, sinkt es wieder.",
+    "auftrag": "Höre die Folge. Sei ein Blatt. Spüre den ersten Wind und zeige mit dem ganzen Körper, was danach passiert.",
+    "motiv": "DEG-FEDC",
+    "tipp": "Wann hörst du den höchsten Ton?",
+    "schritt": "Wachse mit den ersten drei Tönen in die Höhe. Was geschieht nach der Lücke?",
+    "beispiel": "Ich strecke mich bis zum G hoch. Kurz schwebe ich still. Dann werde ich kleiner und wiege mich dabei. Die Töne sinken wie mein Blatt.",
+    "frage": "Ein Blatt sinkt auf den Boden. Wohin wandert deine Hand, wenn du das Fallen zeigst?",
+    "antworten": [
+      "Sie wandert nach oben.",
+      "Sie wandert nach unten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nach unten.",
+      "Sie sinkt."
+    ],
+    "warum": "Der Boden liegt unter deiner Hand. Beim Fallen kommt das Blatt ihm näher.",
+    "wechsel": "Was macht aus dir bei den gleichen Tönen eine schwere Wolke?",
+    "pruefen": "Ich breite die Arme oben weit aus. Dann lasse ich die Hände ganz schwer nach unten sinken.",
+    "grenze": "Ob du dich wie ein Blatt fühlst, kannst nur du erzählen.",
+    "begriff": "Windstoss"
+  },
+  {
+    "code": "MU.3.A.1.e",
+    "klasse": 2,
+    "titel": "Von der Welle zum Punkt",
+    "ziel": "Du merkst, wann die Musik wechselt, und änderst dort deine Bewegung.",
+    "wissen": "Ein Kontrast ist ein deutlicher Unterschied. Viele Töne dicht hintereinander wirken anders als einzelne Töne mit Lücken.",
+    "auftrag": "Höre die Folge. Male bei den Tönen ohne Lücke eine Welle in die Luft. Zeige die einzelnen Töne danach als Punkte. Halte in den Pausen an.",
+    "motiv": "DEFC-G-D",
+    "tipp": "Wo endet deine lange Linie?",
+    "schritt": "Zähle vier Schläge für die Welle. Warte auf den ersten Ton nach der Pause.",
+    "beispiel": "Auf eins bis vier ziehe ich die Welle. Auf fünf stoppe ich. Auf sechs und acht tippe ich je einen Punkt. Dazwischen bleibt die Hand still, weil kein Ton kommt.",
+    "frage": "Eine Welle dauert drei Schläge. Auf dem vierten Schlag ist Pause. Wann stoppt die Hand?",
+    "antworten": [
+      "Sie stoppt auf drei.",
+      "Sie stoppt auf vier."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Beim vierten Schlag.",
+      "Auf vier."
+    ],
+    "warum": "Der dritte Schlag gehört noch zur Welle. Erst danach beginnt die Stille.",
+    "wechsel": "Setze die erste Pause einen Platz früher und fülle die alte Lücke. Wie ändert sich die Bewegung?",
+    "pruefen": "Ich mache die Welle drei Schläge lang. Nach der Pause verbinde ich die nächsten zwei Töne mit einem kleinen Bogen.",
+    "grenze": "Die App zeigt keinen Bewegungswechsel. Lass ein Kind auf den Übergang achten.",
+    "begriff": "Kontrast"
+  },
+  {
+    "code": "MU.3.A.1.f",
+    "klasse": 3,
+    "titel": "Drachen über der Wiese",
+    "ziel": "Du spürst zwei musikalische Bögen und gibst jedem eine eigene Bewegung.",
+    "wissen": "Eine Phrase ist ein musikalischer Gedanke mit einem hörbaren Abschluss. Danach kann eine Pause folgen.",
+    "auftrag": "Höre die Folge und spüre nach, wann deine Arme losfliegen und wann sie landen wollen. Stelle beide Phrasen als Flug eines Drachens dar.",
+    "motiv": "DFG-GE-C",
+    "tipp": "Achte auf das hohe G vor und nach der ersten Lücke.",
+    "schritt": "Verbinde die ersten drei Töne mit einer Bewegung. Lass den zweiten Flug bis zum tiefsten Ton reichen.",
+    "beispiel": "Mein Drache steigt von D bis G. Nach der Pause gleitet er von G über E weiter. Vor dem C schwebt er kurz und landet dann tief. Die kleine Lücke nutze ich zum Schweben.",
+    "frage": "Ein Kind zeigt einen ganzen musikalischen Gedanken mit Abschluss durch einen weiten Bogen. Was stellt es dar?",
+    "antworten": [
+      "Es zeigt nur einen einzelnen Schlag.",
+      "Es zeigt eine Phrase."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Eine Phrase.",
+      "Einen musikalischen Gedanken."
+    ],
+    "warum": "Der Bogen umfasst mehrere zusammengehörige Töne und zeigt so den ganzen Gedanken.",
+    "wechsel": "Gestalte die zweite Pause als Beginn eines neuen Bildes. Wie fühlt sich der Schluss an?",
+    "pruefen": "Nach dem E lasse ich den Drachen los. Beim C landen meine Hände schwer auf den Knien. Der Schluss fühlt sich deutlich abgesetzt an.",
+    "grenze": "Du entscheidest, welche Töne du als zusammengehörig empfindest. Die App bewertet deine Einteilung nicht.",
+    "begriff": "Phrase"
+  },
+  {
+    "code": "MU.3.A.1.g",
+    "klasse": 4,
+    "titel": "Zwei Arten von Puls",
+    "ziel": "Du spürst deinen Körperpuls und beobachtest Atem und Muskelspannung beim Hören.",
+    "wissen": "Dein Körperpuls folgt deinem Herzschlag. Der Puls der Musik ist ihr gleichmässiger Grundschlag. Beide können verschieden schnell sein.",
+    "auftrag": "Sitze bequem. Spüre mit zwei Fingern innen am Handgelenk unter dem Daumen nach deinem Puls. Höre die Folge zweimal. Vergleiche die Pulse. Achte dann auf Atem und Schultern. Atme frei weiter.",
+    "motiv": "DF-CGE-D",
+    "tipp": "Was geht in den Tonpausen weiter?",
+    "schritt": "Lege Zeige- und Mittelfinger leicht auf. Lass beim zweiten Hören die Schultern locker. Spürst du einen Unterschied?",
+    "beispiel": "Mein Puls klopft zwischen zwei Tönen weiter. Mein Atem fliesst über mehrere Schläge. Als das hohe G kommt, spanne ich kurz die Schultern an. Dann lasse ich sie sinken.",
+    "frage": "Die Musik pausiert. Am Handgelenk spürst du weiter ein Klopfen. Wozu gehört es?",
+    "antworten": [
+      "Es kommt aus dem Lautsprecher.",
+      "Es gehört zum Herzschlag."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Zum Körperpuls.",
+      "Zum Herzschlag."
+    ],
+    "warum": "Am Handgelenk spürst du den Puls deines Körpers. Er geht auch ohne Musik weiter.",
+    "wechsel": "Höre die schnelle Fassung. Was verändert sich für dich, was bleibt ähnlich?",
+    "pruefen": "Die Töne folgen rascher. Mein Atem bleibt ruhig. Meine Finger werden beim schnellen Teil etwas fester.",
+    "grenze": "Die App misst keinen Puls. Falls du ihn nicht spürst, beschreibe Atem und Spannung.",
+    "begriff": "Körperpuls"
+  },
+  {
+    "code": "MU.3.B.1.a",
+    "klasse": 1,
+    "titel": "Ein Tuch malt Töne",
+    "ziel": "Du zeigst mit einem Tuch, wann die Töne hoch oder tief klingen.",
+    "wissen": "Die Tonhöhe sagt, wie hoch oder tief ein Ton klingt. In dieser Folge ist G der höchste Ton.",
+    "auftrag": "Nimm ein kleines Tuch. Hebe es bei hohen Tönen und senke es bei tiefen. Halte es in den Lücken ruhig.",
+    "motiv": "DG-CF-EC",
+    "tipp": "Wo fliegt das Tuch am höchsten?",
+    "schritt": "Starte mit dem Tuch vor dem Bauch. Zeige G über dem Kopf und C bei den Knien.",
+    "beispiel": "Ich hebe das Tuch beim zweiten Ton ganz hoch. Es wartet dort einen Schlag. Beim C sinkt es zu den Knien, weil C tief klingt. Am Schluss landet es wieder dort.",
+    "frage": "Du zeigst tiefe Töne beim Boden. Wo zeigst du den tiefsten Ton?",
+    "antworten": [
+      "Ich zeige ihn ganz oben.",
+      "Ich zeige ihn ganz unten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Unten.",
+      "Am Boden."
+    ],
+    "warum": "Bei deiner Regel passt die tiefste Stelle zum tiefsten Klang.",
+    "wechsel": "Erfinde eine Bewegung für die Lücken, die man gut sehen kann.",
+    "pruefen": "In jeder Lücke verstecke ich das Tuch in meiner Hand. Beim nächsten Ton öffne ich sie wieder.",
+    "grenze": "Die App sieht den Weg deines Tuchs nicht.",
+    "begriff": "Tonhöhe"
+  },
+  {
+    "code": "MU.3.B.1.b",
+    "klasse": 2,
+    "titel": "Wie klingt eine Hand?",
+    "ziel": "Du probierst verschiedene Bewegungen aus und setzt ihre Geräusche zur Musik ein.",
+    "wissen": "Beim Reiben entsteht ein anderes Geräusch als beim Tippen. Du kannst ändern, wie lange deine Hände sich bewegen.",
+    "auftrag": "Reibe deine Hände sanft. Tippe dann mit den Fingern in eine Hand. Höre die Tonfolge. Erfinde mit beiden Geräuschen eine Antwort für die Lücken.",
+    "motiv": "D--FG-EF",
+    "tipp": "Welches Geräusch kannst du gut verlängern?",
+    "schritt": "Die erste Lücke hat zwei Schläge. Die zweite hat einen. Probiere beide Bewegungen dafür aus.",
+    "beispiel": "Auf zwei und drei reibe ich die Hände. Auf sechs tippe ich einmal. Das Reiben füllt die lange Lücke. Der Tipp passt genau in die kurze.",
+    "frage": "Du streichst mit einer Hand zwei Schläge lang über Stoff und tippst danach einmal kurz. Was dauert länger?",
+    "antworten": [
+      "Das Tippen dauert länger.",
+      "Das Streichen dauert länger."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Streichen.",
+      "Ich streiche länger."
+    ],
+    "warum": "Du streichst zwei Schläge lang. Danach tippst du nur kurz.",
+    "wechsel": "Finde eine dritte Bewegung, die anders klingt. Ersetze eines deiner Geräusche.",
+    "pruefen": "Ich klatsche bei der kurzen Lücke leise in die hohlen Hände. Das klingt für mich voller als ein Fingertipp.",
+    "grenze": "Die App nimmt keine Körpergeräusche auf. Vergleiche sie selbst beim Ausprobieren.",
+    "begriff": "Reiben"
+  },
+  {
+    "code": "MU.3.B.1.c",
+    "klasse": 2,
+    "titel": "Ein Gruss mit Schwung",
+    "ziel": "Du erfindest eine Bewegung zur Tonfolge und machst ihren Anfang und ihr Ende deutlich.",
+    "wissen": "Eine Geste ist eine Bewegung mit einer Bedeutung. Beim Grüssen kannst du die Hand klein oder weit schwingen.",
+    "auftrag": "Erfinde zur Folge einen Gruss. Übe ihn zweimal. Ändere beim zweiten Mal die Grösse so, dass man Anfang und Ende klar erkennt.",
+    "motiv": "D-FGEC-D",
+    "tipp": "Wann hebst du die Hand? Wann nimmst du sie zurück?",
+    "schritt": "Nutze das erste D zum Start und den letzten Ton zum Abschied. Probiere in der Mitte einen grossen Schwung.",
+    "beispiel": "Zuerst winke ich nur mit einem Finger. Beim zweiten Durchgang hebe ich beim ersten D die Hand. In der Mitte winke ich mit dem ganzen Arm. Beim letzten D lege ich ihn an. So sieht man den Schluss gut.",
+    "frage": "Eine Tänzerin soll das Ende mit einer stillen Haltung zeigen. Was tut sie beim Schlusston?",
+    "antworten": [
+      "Sie winkt ohne Ende weiter.",
+      "Sie hält ihre Geste fest."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie bleibt still.",
+      "Sie hält inne."
+    ],
+    "warum": "Die gehaltene Form zeigt, dass der Gruss zu Ende ist.",
+    "wechsel": "Verändere den Gruss für jemanden auf der anderen Seite des Platzes.",
+    "pruefen": "Ich nehme beide Arme und schwinge sie weit. Am Schluss lege ich beide Hände aufs Herz.",
+    "grenze": "Die App zeigt euch keine Gesten. Ein anderes Kind kann sagen, wo dein Gruss endet.",
+    "begriff": "Geste"
+  },
+  {
+    "code": "MU.3.B.1.d",
+    "klasse": 3,
+    "titel": "Zweimal dieselbe Tür",
+    "ziel": "Du zeigst mit Bewegung, wann ein Abschnitt der Musik wiederkehrt.",
+    "wissen": "Eine Wiederholung liegt vor, wenn ein Abschnitt nochmals gleich erklingt. Zwei gleiche Teile kannst du mit A und A bezeichnen.",
+    "auftrag": "Höre beide Hälften der Folge. Erfinde für die ersten vier Schläge eine Bewegung wie beim Öffnen einer Tür. Zeige an der zweiten Hälfte, welche Form du hörst.",
+    "motiv": "DF-CDF-C",
+    "tipp": "Achte auf die Lage der beiden Pausen.",
+    "schritt": "Vergleiche die Plätze eins und fünf. Prüfe danach die anderen drei Paare.",
+    "beispiel": "Ich drücke die Klinke, ziehe die Tür auf, warte und schliesse sie. Ich wiederhole alle vier Bewegungen, weil D, F, Pause und C gleich wiederkommen. Meine Form ist A A.",
+    "frage": "Eine Folge hat zuerst vier Töne. Dann kommen dieselben vier in gleicher Reihenfolge und gleicher Länge. Welche Form passt?",
+    "antworten": [
+      "Die Form A B mit einem anderen zweiten Teil passt.",
+      "Die Form A A passt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "A A.",
+      "Zweimal A."
+    ],
+    "warum": "Der zweite Abschnitt entspricht dem ersten. Deshalb bekommen beide denselben Buchstaben.",
+    "wechsel": "Ändere die letzten vier Plätze deutlich. Wie kannst du jetzt zwei Teile unterscheiden?",
+    "pruefen": "Ich baue G, Pause, E, E ein. Nach der Türbewegung klopfe ich oben, warte und klopfe zweimal unten. Ich zeige A B.",
+    "grenze": "Ob deine Bewegung die Form sichtbar macht, prüfen die Menschen, die zuschauen.",
+    "begriff": "Wiederholung"
+  },
+  {
+    "code": "MU.3.B.1.e",
+    "klasse": 4,
+    "titel": "Ein Bild aus Nebel",
+    "ziel": "Du findest ein inneres Bild zur Musik und zeigst es mit einer Bewegung.",
+    "wissen": "Eine Assoziation ist eine Vorstellung, die zum Beispiel beim Hören entsteht. Ein einzelner Ton kann dich an einen Lichtpunkt erinnern.",
+    "auftrag": "Höre die Folge ohne Bewegung. Welches Bild taucht auf? Zeige es beim nächsten Hören mit Armen und Gesicht. Lass ein Kind sein Bild dazu erzählen.",
+    "motiv": "D-E--GFC",
+    "tipp": "Wie wirkt die lange Stille auf dich?",
+    "schritt": "Suche ein Bild für den einzelnen hohen Ton nach zwei stillen Schlägen. Was tun deine Hände davor?",
+    "beispiel": "Ich sehe Nebel. Während der Stille schiebe ich beide Hände vors Gesicht. Das G klingt für mich hell. Ich öffne die Hände schnell wie einen Vorhang vor der Sonne.",
+    "frage": "Noah sagt, er höre zwei Töne und denke an zwei Regentropfen. Was ist seine Assoziation?",
+    "antworten": [
+      "Er stellt sich Regentropfen vor.",
+      "Er zählt zwei Töne."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Regentropfen.",
+      "Er denkt an Regen."
+    ],
+    "warum": "Die Tropfen gehören zu Noahs innerem Bild. Die Zahl beschreibt die gehörten Töne.",
+    "wechsel": "Finde ein ganz anderes Bild für denselben hohen Ton. Welche Geste passt jetzt?",
+    "pruefen": "Ich denke an einen erschrockenen Vogel. Beim G spreize ich die Arme wie Flügel und öffne die Augen weit.",
+    "grenze": "Zuschauende können andere Bilder sehen. Die App kann deine Vorstellung nicht erraten.",
+    "begriff": "Assoziation"
+  },
+  {
+    "code": "MU.3.B.1.f",
+    "klasse": 5,
+    "titel": "Der Hut verwandelt sich",
+    "ziel": "Du gestaltest mit einem Gegenstand zwei deutlich verschiedene Bewegungen zur Musik.",
+    "wissen": "Ein Requisit ist ein Gegenstand, mit dem du auftrittst. Wie du ihn führst, kann einen Wechsel in der Musik sichtbar machen.",
+    "auftrag": "Nimm einen weichen Hut. Höre die Folge. Gestalte für die ersten vier Schläge eine fliessende Bewegung und für die letzten vier einzelne Gesten. Führe die Szene vor.",
+    "motiv": "DEFG-C-E",
+    "tipp": "Wann kann der Hut in der Luft stehen bleiben?",
+    "schritt": "Folge dem Anstieg bis G mit dem Hut. Zähle dann die beiden Stellen, an denen kein Ton klingt.",
+    "beispiel": "Ich führe den Hut in einem weiten Bogen nach oben. Bei fünf halte ich ihn fest. Bei sechs kippe ich ihn. Nach einem weiteren Halt setze ich ihn auf. So sieht man beide Lücken.",
+    "frage": "Ein Kind trägt einen Schal. Welcher Einsatz zeigt jede Tonpause durch einen Halt sichtbar an?",
+    "antworten": [
+      "Das Kind hält den Schal in jeder Pause still.",
+      "Das Kind schwingt den Schal in den Pausen weiter."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Es stoppt den Schal.",
+      "Es hält ihn still."
+    ],
+    "warum": "Bleibt der Schal bei jeder Lücke stehen, kann das Publikum die Pausen an ihm ablesen.",
+    "wechsel": "Tausche den Hut gegen ein Blatt Papier. Wie ändert sich die Szene?",
+    "pruefen": "Das Blatt steigt wie ein Vogel. Bei C und E knicke ich je eine Ecke um. In den Pausen halte ich das Blatt ruhig.",
+    "grenze": "Der Klang kommt aus der App. Ob dein Requisit den Wechsel zeigt, beobachtet euer Publikum.",
+    "begriff": "Requisit"
+  },
+  {
+    "code": "MU.3.C.1.a",
+    "klasse": 1,
+    "titel": "Rund um die Sonne",
+    "ziel": "Du behältst beim Tanzen die Kreisform und machst die Gesten eines Liedes mit.",
+    "wissen": "Beim Reigen tanzt ihr zusammen im Kreis. Bleibt ihr alle gleich weit von der Mitte weg, bleibt der Kreis rund.",
+    "auftrag": "Bildet einen Kreis um eine Sonne aus Papier. Geht zur Tonfolge mit kleinen Schritten im Kreis. Bleibt bei Pausen stehen. Macht danach im Kreis die Gesten eures bekannten Bewegungslieds mit.",
+    "motiv": "DCE-FG-C",
+    "tipp": "Wo liegt eure Sonne?",
+    "schritt": "Schaut zum Kind vor euch. Bleibt auf eurer Kreisbahn. Dreht euch zum Lied zur Mitte.",
+    "beispiel": "Ich gehe dreimal, warte, gehe zweimal, warte und gehe einmal. Ich bleibe gleich weit von der Sonne weg. Beim Lied winke ich an der bekannten Stelle zum Kreisinnern.",
+    "frage": "Sina geht allein zur Mitte. Bleibt sie dabei auf ihrer Kreisbahn?",
+    "antworten": [
+      "Sie bleibt auf der Kreisbahn.",
+      "Sie verlässt die Kreisbahn."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nein.",
+      "Sie geht von der Kreisbahn zur Mitte."
+    ],
+    "warum": "Wer von der Kreisbahn zur Mitte geht, verlässt die Kreisbahn.",
+    "wechsel": "Wählt andere Gesten für euer Lied. Wie bleibt der Kreis dabei rund?",
+    "pruefen": "Wir winken mit beiden Händen. Unsere Füsse bleiben dabei auf der Kreisbahn stehen.",
+    "grenze": "Euer Bewegungslied bringt ihr mit. Die App beobachtet euren Kreis nicht.",
+    "begriff": "Reigen"
+  },
+  {
+    "code": "MU.3.C.1.b",
+    "klasse": 2,
+    "titel": "Füsse gehen, Hände ruhen",
+    "ziel": "Du wiederholst ein Muster mit Füssen und Händen zur Musik.",
+    "wissen": "Der Grundschlag geht gleichmässig weiter. Du kannst ihn mit den Füssen zeigen, auch wenn deine Hände kurz ruhen.",
+    "auftrag": "Gehe acht Schritte am Platz. Klatsche bei jedem Ton. Lass die Hände in den Pausen still. Wiederhole das Muster noch einmal.",
+    "motiv": "DG-EDG-E",
+    "tipp": "Gehen deine Füsse in der Lücke weiter?",
+    "schritt": "Gehe vier Schritte. Klatsche beim ersten, zweiten und vierten Schritt. Dann kommt das Gleiche noch einmal.",
+    "beispiel": "Ich gehe auf allen acht Schlägen. Beim dritten und siebten Schritt klatsche ich nicht. Dort höre ich eine Pause. Meine Füsse gehen gleichmässig weiter.",
+    "frage": "Du gehst vier Schritte. Nur beim zweiten Schritt klatschst du nicht. Wie oft klatschst du?",
+    "antworten": [
+      "Ich klatsche dreimal.",
+      "Ich klatsche zweimal."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Dreimal.",
+      "Drei Mal."
+    ],
+    "warum": "Du klatschst bei Schritt eins, drei und vier. Das sind drei Klatscher.",
+    "wechsel": "Erfinde für die Hände eine andere Bewegung. Lass die Füsse weitergehen.",
+    "pruefen": "Bei jedem Ton tippe ich auf meine Schultern. Auf drei und sieben ruhen die Hände.",
+    "grenze": "Ob Hände und Füsse zusammenpassen, kann ein anderes Kind beobachten.",
+    "begriff": "Grundschlag"
+  },
+  {
+    "code": "MU.3.C.1.c",
+    "klasse": 2,
+    "titel": "Kleine und grosse Sterne",
+    "ziel": "Du tanzt in der Gruppe zwei vorgegebene Teile und änderst eine Geste.",
+    "wissen": "Ein Tanzteil ist ein Abschnitt mit einer bestimmten Folge von Bewegungen. Ihr könnt eine Geste austauschen und die Reihenfolge behalten.",
+    "auftrag": "Steht mit Platz im Kreis. Geht vier Schläge am Platz. Öffnet dann die Arme wie Sterne, haltet, schliesst und haltet. Tanzt zur Folge. Ändert danach nur die Sternengeste.",
+    "motiv": "DECFG-D-",
+    "tipp": "Wo beginnt der zweite Teil?",
+    "schritt": "Auf fünf öffnet ihr die Arme. Auf sechs und acht bleibt ihr still.",
+    "beispiel": "Wir gehen viermal am Platz. Dann öffnen wir die Arme, halten, schliessen und halten. Beim zweiten Mal spreizen wir nur die Finger. Der Wechsel bleibt auf fünf, weil dort der zweite Teil anfängt.",
+    "frage": "Auf den Schlägen eins bis vier gehst du je einen Schritt. Gleich danach beginnen die Handbewegungen. Auf welchem Schlag ist das?",
+    "antworten": [
+      "Sie beginnen auf fünf.",
+      "Sie beginnen auf vier."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Auf fünf.",
+      "Beim fünften Schlag."
+    ],
+    "warum": "Schlag vier gehört noch zu den Schritten. Danach beginnt der nächste Teil.",
+    "wechsel": "Verändert jetzt den ersten Teil. Wie bleibt der Wechsel für alle klar?",
+    "pruefen": "Wir heben viermal im Wechsel die Fersen. Beim fünften Schlag öffnen alle wieder die Arme.",
+    "grenze": "Die App kann den gemeinsamen Wechsel der Gruppe nicht beobachten.",
+    "begriff": "Tanzteil"
+  },
+  {
+    "code": "MU.3.C.1.d",
+    "klasse": 3,
+    "titel": "Eine Kette wandert",
+    "ziel": "Du führst Seitenschritte mit lockerer Handfassung in zwei Gruppenformen aus.",
+    "wissen": "Die Handfassung beschreibt, wie Tanzende einander die Hände geben. Eine offene Kette hat zwei Enden. Ein geschlossener Kreis hat keine.",
+    "auftrag": "Steht nebeneinander. Gebt einander locker die Hand, wenn alle möchten. Sonst haltet die Hände mit Abstand nebeneinander. Tanzt zur Folge zweimal nach rechts und zweimal nach links. Probiert es dann im Kreis.",
+    "motiv": "DG-CFE-D",
+    "tipp": "Ein Seitenschritt mit Schliessen dauert hier zwei Schläge.",
+    "schritt": "Geht rechts zur Seite und stellt links dazu. Wiederholt das. Beginnt dann mit links. Zählt die Pausen mit.",
+    "beispiel": "Wir halten die Hände locker auf Hüfthöhe. In vier Schlägen ziehen wir zweimal nach rechts und in vier zurück. Im Kreis schauen wir zur Mitte. Alle machen kleine Schritte, damit niemand zieht.",
+    "frage": "Bei einer offenen Kette verbinden sich die beiden Enden. Welche Form kann so entstehen?",
+    "antworten": [
+      "Zwei getrennte Reihen entstehen.",
+      "Ein geschlossener Kreis entsteht."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ein Kreis.",
+      "Ein Ring."
+    ],
+    "warum": "Die beiden äusseren Kinder schliessen die letzte Lücke. So hat die Kette keine freien Enden mehr.",
+    "wechsel": "Ändert die Höhe der Hände. Wie könnt ihr bequem zusammenbleiben?",
+    "pruefen": "Wir lassen die Arme locker hängen und stimmen die Schrittgrösse ab. Beim Richtungswechsel zieht niemand.",
+    "grenze": "Eine echte Handfassung könnt ihr nur gemeinsam und mit gegenseitigem Einverständnis erproben.",
+    "begriff": "Handfassung"
+  },
+  {
+    "code": "MU.3.C.1.e",
+    "klasse": 4,
+    "titel": "Acht Schläge für die Bühne",
+    "ziel": "Du übst eine vorgegebene Tanzfolge in Teilen und führst sie zusammenhängend aus.",
+    "wissen": "Eine Choreografie legt die Reihenfolge der Bewegungen fest. Übe schwierige Übergänge erst langsam mit Zählen.",
+    "auftrag": "Übe vier Schläge am Platz mit je einem Schritt. Hebe auf fünf beide Arme, halte auf sechs, senke auf sieben und nicke auf acht. Tanze dann alles zur Folge.",
+    "motiv": "DCEFG-DC",
+    "tipp": "Wann hören die Schritte auf?",
+    "schritt": "Übe zuerst nur vier bis sechs. Auf den letzten Schritt folgen das Heben und das Halten.",
+    "beispiel": "Ich gehe vier Schritte. Beim hohen G hebe ich die Arme. Ich halte sie in der Pause oben. Dann senke ich sie bei D und nicke beim C. Das G erinnert mich an den Wechsel.",
+    "frage": "Ein Tanzplan verlangt zwei Schritte, zweimal Klatschen und dann eine Verbeugung. Was folgt direkt auf den zweiten Schritt?",
+    "antworten": [
+      "Ich klatsche zum ersten Mal.",
+      "Ich verbeuge mich sofort."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich klatsche.",
+      "Das erste Klatschen folgt."
+    ],
+    "warum": "Zwischen den Schritten und der Verbeugung stehen beide Klatscher. Der erste ist direkt nach Schritt zwei dran.",
+    "wechsel": "Tanze die Vorlage in der schnellen Fassung. Wähle eine Stelle, die du vorher getrennt übst.",
+    "pruefen": "Ich übe das Senken und das Nicken auf sieben und acht. Dann füge ich die beiden Bewegungen wieder an.",
+    "grenze": "Die App spielt die Musik. Ob die ganze Folge stimmt, kontrolliert ihr durch Zuschauen.",
+    "begriff": "Choreografie"
+  },
+  {
+    "code": "MU.3.C.1.f",
+    "klasse": 5,
+    "titel": "Tippen oder belasten",
+    "ziel": "Du tanzt zwei Grundschritte und zeigst den Rhythmus der Töne mit den Händen.",
+    "wissen": "Beim Step Touch aus der Aerobic tippst du mit dem zweiten Fuss nur auf den Boden. Beim seitlichen Merengue-Grundschritt übernimmst du beim Schliessen Gewicht. Die Hüfte bewegt sich mit.",
+    "auftrag": "Tanze zur Folge einmal Step Touch nach rechts und links. Wiederhole das Paar. Tanze beim nächsten Durchgang vier kleine Merengue-Schritte mit Schliessen nach rechts. Klatsche jeweils nur zu Tönen.",
+    "motiv": "DF-GDC-E",
+    "tipp": "Welcher Fuss ist nach dem Schliessen frei?",
+    "schritt": "Zähle je zwei Schläge für Seite und Tipp oder Seite und Schliessen. Lass beim Klatschen drei und sieben aus.",
+    "beispiel": "Beim Step Touch tippe ich links an und starte dann nach links. Beim Merengue belaste ich links und kann wieder rechts starten. Die Füsse zählen acht Schläge. Die Hände lassen beide Lücken frei.",
+    "frage": "Du stehst auf dem rechten Fuss und tippst mit dem linken Fuss nur kurz auf den Boden. Welchen Fuss kannst du ohne Gewichtswechsel anheben?",
+    "antworten": [
+      "Der linke Fuss ist frei.",
+      "Der rechte Fuss ist frei."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der linke.",
+      "Links."
+    ],
+    "warum": "Dein Gewicht liegt noch rechts. Den linken Fuss kannst du direkt weiterbewegen.",
+    "wechsel": "Verlege eine Pause. Was ändert sich für Hände und Füsse?",
+    "pruefen": "Ich schiebe die erste Pause auf vier. Die Hände klatschen jetzt auf drei und ruhen auf vier. Der Grundschritt bleibt gleich.",
+    "grenze": "Die App prüft keine Gewichtsverlagerung. Achtet zu zweit auf den freien Fuss.",
+    "begriff": "Step Touch"
+  },
+  {
+    "code": "MU.3.C.1.g",
+    "klasse": 6,
+    "titel": "Vormachen und Antworten",
+    "ziel": "Du tanzt zu Musik aus zwei Ländern und wechselst zwischen zwei Rollen.",
+    "wissen": "Eine Tanzrolle bestimmt hier, wer eine Bewegung erfindet und wer darauf antwortet. Die Rollen in diesem Spiel sind frei erfunden.",
+    "auftrag": "Übt zu zweit zur App. Ein Kind zeigt vier Schläge vor, das andere antwortet vier Schläge lang. Hört dann im Unterricht Joplins «The Entertainer» aus den USA und den Schweizer Morgenstreich-Marsch. Tanzt zu beiden und tauscht die Rollen.",
+    "motiv": "DGC-FE-D",
+    "tipp": "Welche Schritte passen zum Klavier, welche zu den Trommeln?",
+    "schritt": "Zählt bei jedem Beispiel erst acht Schläge. Tauscht nach jeder Runde, wer beginnt.",
+    "beispiel": "Zur App zeige ich drei Schritte und einen Halt. Mein Gegenüber antwortet mit zwei Armgesten, einer Pause und einem Gruss. Beim Klavier wählen wir federnde Schritte, beim Marsch gleichmässiges Gehen. Nach acht Schlägen wechseln wir, damit beide führen.",
+    "frage": "Kim führt in der ersten Runde. Jo antwortet. Nach jeder Runde tauschen sie. Wer führt in Runde drei?",
+    "antworten": [
+      "Jo führt wieder.",
+      "Kim führt wieder."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Kim.",
+      "Es ist Kim."
+    ],
+    "warum": "In Runde zwei führt Jo. Beim nächsten Wechsel übernimmt Kim erneut.",
+    "wechsel": "Erfindet für eines der Stücke eine neue Art zu antworten. Wie zeigt ihr den Wechsel?",
+    "pruefen": "Beim Marsch antworten meine Hände auf deine Schritte. Ein Nicken auf acht kündigt den Rollentausch an.",
+    "grenze": "Die beiden Musikstücke braucht ihr zusätzlich. Eure Rollen zeigen eine eigene Tanzidee und keinen überlieferten Landestanz.",
+    "begriff": "Tanzrolle"
+  }
+]

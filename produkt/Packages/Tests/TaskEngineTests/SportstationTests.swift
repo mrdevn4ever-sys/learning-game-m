@@ -22,7 +22,7 @@ struct SportstationTests {
             let r = try #require(Werkstattregister(k))
             let codes = r.plan.zeilen.flatMap { z in z.stufen.map(z.verweis) }
             let bisNatur = Set(codes.filter(r.ohneForschungsbezug))
-            let jetzt = Set(codes.filter(r.ohneZuordnung))
+            let jetzt = Set(codes.filter(r.ohneSportbezug))
             #expect(jetzt.count == 205 && jetzt.isSubset(of: bisNatur))
             #expect(bisNatur.subtracting(jetzt) == Set(neu.map(\.code)))
             #expect(Set(codes.filter { $0.hasPrefix("BS.") }).count == 166)

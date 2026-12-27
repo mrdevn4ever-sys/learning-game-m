@@ -103,8 +103,7 @@ struct StationenView: View {
     }
 
     @ViewBuilder private func detail(_ nr: Stationsjournal.Kennung) -> some View {
-        let zuletzt = journal.letzter(kanton, nr.code)
-        let beleg = zuletzt?.id == nr ? zuletzt : nil
+        let beleg = journal.belege.last { $0.id == nr }
         if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
                           senden: { schritt in
@@ -161,6 +160,35 @@ struct StationenView: View {
                         }.accessibilityIdentifier("deutsch-lesespuren")
                     }
                     Schreibknopf()
+                }
+            }
+            if fach == .musik {
+                let archiv = journal.klangarchiv(kanton, klasse: heft.stufe)
+                if !archiv.isEmpty {
+                    Section("Meine Musik") {
+                        ForEach(archiv) { alt in
+                            Button {
+                                seite = alt.id
+                            } label: {
+                                Label(alt.blatt.station.titel + " · Variante aus Versuch " + String(alt.id.nummer),
+                                      systemImage: "music.note")
+                            }.accessibilityIdentifier("musik-archiv-" + alt.id.code + "-" + String(alt.id.nummer))
+                        }
+                    }
+                }
+                Section("Hören und selbst spielen") {
+                    NavigationLink {
+                        PulswerkstattView(klasse: heft.stufe)
+                    } label: {
+                        Label("Rhythmen klopfen und legen", systemImage: "hand.tap")
+                    }.accessibilityIdentifier("musik-puls")
+                    NavigationLink {
+                        Sachlexikon(klasse: heft.stufe, fach: .musik)
+                    } label: {
+                        Label("Musikwörter", systemImage: "text.book.closed")
+                    }.accessibilityIdentifier("musik-lexikon")
+                    Text("In jeder Station gibt es acht Töne oder Pausen. Das Heft merkt sich Tonstarts der drei Beispiele, Zeichenhilfe, Wahl und Rasteränderungen. Der Bericht fasst den Vergleich zusammen. Es gibt keine Aufnahme.")
+                        .font(.callout)
                 }
             }
             if fach == .sport {
@@ -322,7 +350,11 @@ private struct Stationsblatt: View {
                     Text(s.bereich + " · Versuch \(blatt.id.nummer)").font(.callout)
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
-                    if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
+                    if s.musikstation && beleg != nil {
+                        Button("Rückmeldung und zweite Aufgabe hören") { nachspielen(gelesen, .deutsch) }
+                        Button("Ton stoppen") { anhalten() }
+                        if !meldung.isEmpty { Text(meldung).font(.callout) }
+                    } else if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
                         Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
                     } else {
                         sprechleiste
@@ -339,7 +371,7 @@ private struct Stationsblatt: View {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
                     } else if s.fremdsprache {
                         if !handschrift { Schreibknopf() }
-                    } else if s.forschen || s.sportplanung {
+                    } else if s.forschen || s.sportplanung || s.musikstation {
                         EmptyView()
                     } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -356,7 +388,9 @@ private struct Stationsblatt: View {
                     }
                     if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen) }
                     Group {
-                        if s.sportplanung {
+                        if s.musikstation {
+                            Text("Das Heft merkt sich gestartete Beispiele, Zeichenhilfe, Wahl und gelegte Töne. Deine Stimme wird nicht aufgenommen. Skizze und Antworttext verschwinden beim Verlassen.")
+                        } else if s.sportplanung {
                             Text("Das Heft merkt sich Karten, Vergleich und freiwillige Angaben. Deine Skizze und der getippte Antworttext verschwinden beim Verlassen.")
                         } else if s.forschen {
                             Text("Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen.")
@@ -433,6 +467,11 @@ private struct Stationsblatt: View {
                 }
             }
         }
+        if let musik = blatt.musik {
+            abschnitte(.auftrag)
+            KlangrasterView(r: musik, senden: { schritt in anhalten(); senden(.musik(schritt)) },
+                            spielen: spielen, stoppen: anhalten, meldung: meldung)
+        }
         if let plan = blatt.plan {
             abschnitte(.auftrag)
             BewegungsfolgeView(plan: plan, senden: { aktion in anhalten(); senden(.planen(aktion)) }, hören: hören)
@@ -462,7 +501,7 @@ private struct Stationsblatt: View {
                 senden(.hilfe(blatt.tipps + 1))
             }.accessibilityIdentifier("station-tipp")
         }
-        if blatt.plan?.fertig != false {
+        if blatt.plan?.fertig != false && blatt.musik?.fertig != false {
             Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
             Text(s.sportplanung ? "Der Plan und die nächste Frage zählen getrennt. Wie du dich bewegst, kann Chnobel nicht sehen." : "Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
@@ -492,7 +531,7 @@ private struct Stationsblatt: View {
         } else {
             Text(s.zahlenfrage
                  ? "Schreibe nur die Zahl. Punkt und Komma trennen die Nachkommastellen."
-                 : (s.forschen || s.sportplanung) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
+                 : (s.forschen || s.sportplanung || s.musikstation) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
                  : "Du kannst eine kurze Antwort versuchen. Ich erkenne nur einzelne Formulierungen.")
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
@@ -524,6 +563,14 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if let musik = b.blatt.musik {
+            Text("Getrennt davon · deine Musik").font(.headline)
+            Text(musik.bericht).accessibilityIdentifier("klang-bericht")
+            if musik.letzter != nil {
+                KlangrasterView(r: musik, senden: { _ in }, spielen: spielen, stoppen: anhalten,
+                                meldung: meldung, rückblick: true)
+            }
+        }
         if let plan = b.blatt.plan {
             Text("Getrennt davon · dein Plan").font(.headline)
             Text(plan.bericht).accessibilityIdentifier("plan-bericht")
@@ -573,6 +620,22 @@ extension Stationsblatt {
                 Text(meldung).font(.callout).accessibilityIdentifier("station-ton-status")
             }
         }
+    }
+
+    fileprivate func spielen(_ spur: Klangraster.Spur?, _ schnell: Bool, _ variante: Bool) {
+        guard phase == .active, let r = blatt.musik, !blatt.prüft || beleg != nil else { return }
+        anhalten()
+        meldung = "Ton wird vorbereitet …"
+        ton.spielen({
+            if let spur { return r.klang(spur) }
+            return (variante ? r.variantenklang(schnell: schnell) : r.eigenklang(schnell: schnell)) ?? Data()
+        }, gestartet: {
+            guard phase == .active else { return }
+            meldung = "Wiedergabe gestartet."
+            if beleg == nil, let spur, !r.starts.contains(spur) { senden(.musik(.gestartet(spur))) }
+        }, fehlt: {
+            meldung = "Der Ton konnte nicht starten. Öffne die Zeichen, um die Folgen anzuschauen."
+        })
     }
 
     fileprivate func anhalten() {

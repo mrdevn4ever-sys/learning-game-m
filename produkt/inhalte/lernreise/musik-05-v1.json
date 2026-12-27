@@ -1,0 +1,299 @@
+[
+  {
+    "code": "MU.5.A.1.a",
+    "klasse": 2,
+    "titel": "Was raschelt im Zimmer?",
+    "ziel": "Du hörst drinnen und draussen genau hin und spielst mit den Geräuschen.",
+    "wissen": "Eine Klangquelle ist etwas, das ein Geräusch oder einen Ton erzeugt. Ein Blatt im Wind ist eine Klangquelle. Das Rascheln kannst du auch mit Papier nachmachen.",
+    "auftrag": "Lausche im Zimmer und mit der Klasse auf dem Pausenplatz. Wähle je ein Geräusch. Spiele zur Tonfolge in jeder Pause eines davon nach.",
+    "motiv": "CD--GE--",
+    "tipp": "Was hörst du, wenn alle ganz still sind?",
+    "schritt": "Suche ein kurzes Geräusch und eines, das länger dauert. Die Pausen haben je zwei Schläge.",
+    "beispiel": "Ich höre im Zimmer einen Stift tippen und draussen Laub rascheln. In der ersten Pause tippe ich zweimal. In der zweiten raschle ich mit Papier.",
+    "frage": "Ein Kind knüllt Papier. Ein anderes Kind hört es rascheln. Was ist hier die Klangquelle?",
+    "antworten": [
+      "Das Papier ist die Klangquelle.",
+      "Das Ohr ist die Klangquelle."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Papier raschelt.",
+      "Der Klang kommt vom Papier."
+    ],
+    "warum": "Das Papier macht das Geräusch. Das Ohr nimmt es auf.",
+    "wechsel": "Nimm ein anderes Geräusch und spiele es einmal kurz und einmal lang.",
+    "pruefen": "Ich reibe in der ersten Pause kurz die Hände. In der zweiten reibe ich zwei Schläge lang.",
+    "grenze": "Welche Geräusche an deinem Ort wirklich vorkommen, hörst du nur dort.",
+    "begriff": "Klangquelle"
+  },
+  {
+    "code": "MU.5.A.1.c",
+    "klasse": 3,
+    "titel": "Eine Fahrt wird Musik",
+    "ziel": "Du entwickelst aus einem eigenen Erlebnis ein Musikstück mit zwei Teilen.",
+    "wissen": "Ein Motiv ist eine kurze, erkennbare Folge von Tönen oder Rhythmen. Wenn ein Teil gleich bleibt, kannst du das Motiv auch nach einer Änderung wiedererkennen.",
+    "auftrag": "Denk an eine Fahrt mit einem Halt. Höre die Folge und baue sie nach. Ändere die zweite Hälfte so, dass man die Weiterfahrt anders hört.",
+    "motiv": "CDG--ECD",
+    "tipp": "Was hast du vor und nach dem Halt erlebt?",
+    "schritt": "Lass die beiden stillen Schläge stehen. Ersetze die letzten drei Töne durch eine Bewegung nach oben oder unten.",
+    "beispiel": "Mein Bus hielt am Hang. Ich lasse den Anfang stehen und setze nach dem Halt E, F und G. Der Anstieg erinnert mich an die Fahrt bergauf.",
+    "frage": "Ein Lift fährt abwärts. Mit den Tönen im Klangraster zeigst du die Höhe des Lifts. Welche Folge passt?",
+    "antworten": [
+      "Ich spiele C, E und G.",
+      "Ich spiele G, E und C."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich lasse die Töne sinken.",
+      "Ich spiele von hoch nach tief."
+    ],
+    "warum": "G liegt höher als E und E höher als C. So geht jeder Schritt nach unten.",
+    "wechsel": "Vertone einen anderen Moment deines Tages. Ändere beim zweiten Mal nur ein Merkmal.",
+    "pruefen": "Meine Schritte zum Schulhaus klingen erst gleichmässig. Ich spiele die gleiche Folge schneller, weil ich mich am Ende beeilt habe.",
+    "grenze": "Andere hören die Veränderung. Welches Erlebnis dahintersteht, erfahren sie durch deine Erklärung.",
+    "begriff": "Motiv"
+  },
+  {
+    "code": "MU.5.B.1.a",
+    "klasse": 1,
+    "titel": "Ein Bild aus Tönen",
+    "ziel": "Du stellst dir zur Musik ein Bild vor und malst es.",
+    "wissen": "Eine Linie kann zeigen, wie du Musik hörst. Du kannst mit dem Stift steigen, sinken oder eine Lücke lassen.",
+    "auftrag": "Höre die Folge. Was siehst du im Kopf? Male dein Bild. Fahre beim zweiten Hören mit dem Finger über die passenden Stellen.",
+    "motiv": "CE-GFD-C",
+    "tipp": "Welcher Ton könnte hoch oben im Bild wohnen?",
+    "schritt": "Male für die ersten beiden Töne einen Weg nach oben. Lass bei der Pause den Stift in der Luft.",
+    "beispiel": "Ich male einen Drachen. Von C zu E steigt er. Nach der Lücke erreicht er beim G den höchsten Punkt. Danach sinkt er wieder.",
+    "frage": "Eine Linie soll bei tiefen Tönen unten und bei hohen oben sein. Wie malst du den Weg vom tiefen C zum hohen G?",
+    "antworten": [
+      "Ich zeichne nach unten.",
+      "Ich zeichne nach oben."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Meine Linie steigt.",
+      "Ich führe den Stift hinauf."
+    ],
+    "warum": "Das G liegt höher als das C. Darum endet deine Linie weiter oben.",
+    "wechsel": "Lege dein Bild mit Schnur oder kleinen Papierstreifen neu.",
+    "pruefen": "Ein langer Streifen zeigt den Flug nach unten. Für die Pausen lasse ich Platz.",
+    "grenze": "Dein Bild darf anders aussehen. Erkläre, welche Stelle zur Musik passt.",
+    "begriff": "Linie"
+  },
+  {
+    "code": "MU.5.B.1.b",
+    "klasse": 2,
+    "titel": "Die Katze auf der Lauer",
+    "ziel": "Du schlüpfst zu Musik in eine Rolle und zeigst, was die Figur erlebt.",
+    "wissen": "In einer Rolle kannst du mit Blick und Bewegung erzählen. Sogar eine Pause kann etwas zeigen, etwa das Warten vor einem Sprung.",
+    "auftrag": "Höre die Tonfolge. Spiele mit den Händen eine Katze, die ein Blatt entdeckt und fangen will. Was tut sie in der langen Pause und beim hohen G?",
+    "motiv": "CDD--GEC",
+    "tipp": "Zeige zuerst nur die Pfoten mit deinen Fingern.",
+    "schritt": "Lass die Finger drei Schritte schleichen. Warte zwei Schläge. Was geschieht auf Schlag sechs?",
+    "beispiel": "Meine Finger schleichen auf dem Tisch. In der Pause lauert die Katze. Beim G schnellen die Pfoten vor, weil das Blatt wegfliegt. Danach sinken sie zurück.",
+    "frage": "Du spielst einen Hasen. Er soll erst nach zwei stillen Schlägen loshoppeln. Wann bewegst du ihn?",
+    "antworten": [
+      "Ich bewege ihn beim ersten Ton nach der Pause.",
+      "Ich bewege ihn beim ersten stillen Schlag."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er hüpft nach der Pause los.",
+      "Ich warte beide Schläge ab."
+    ],
+    "warum": "Der Hase wartet während der ganzen Pause. Der nächste Ton gibt den Start.",
+    "wechsel": "Spiele dieselbe Musik als Figur, die vor etwas zurückschreckt.",
+    "pruefen": "Ich bin eine Schnecke. Beim G ziehe ich meine Finger wie Fühler ein und strecke sie erst zum Schluss wieder aus.",
+    "grenze": "Welche Rolle deine Bewegung erkennen lässt, kann dir ein zuschauendes Kind sagen.",
+    "begriff": "Rolle"
+  },
+  {
+    "code": "MU.5.B.1.d",
+    "klasse": 5,
+    "titel": "Ein Tanz mit Spiegelbild",
+    "ziel": "Du gestaltest zu einer festen Tonfolge eine kurze Tanzszene mit zwei aufeinander bezogenen Teilen.",
+    "wissen": "Ein Spiegelbild kehrt die Seiten um. Steht ihr euch gegenüber, entspricht deine rechte Hand der linken Hand deines Gegenübers. Eine Ruheposition kann zwei Bewegungen trennen.",
+    "auftrag": "Hört die zwei Teile der Folge. Entwickelt zu zweit einen Tanz mit dem Oberkörper. Spiegelt euch und wechselt in der Pause die Führung. Zeigt die Szene nochmals im schnelleren Tempo.",
+    "motiv": "CEG--GDC",
+    "tipp": "Findet für jeden Teil eine klare Richtung.",
+    "schritt": "Eine Person führt drei Schläge lang. Haltet zwei Schläge still. Auf sechs übernimmt die andere Person.",
+    "beispiel": "Ich hebe beim Anstieg den rechten Arm. Mein Gegenüber spiegelt mit links. Nach der Pause senkt es beide Arme zum fallenden Schluss. Ich folge der Bewegung.",
+    "frage": "Ihr steht einander gegenüber. Die führende Person hebt die linke Hand. Welche Hand hebst du für ein Spiegelbild?",
+    "antworten": [
+      "Ich hebe meine rechte Hand.",
+      "Ich hebe meine linke Hand."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich spiegle mit rechts.",
+      "Ich nehme die rechte Hand."
+    ],
+    "warum": "Von deinem Platz aus siehst du die linke Hand deines Gegenübers auf deiner rechten Seite.",
+    "wechsel": "Entwickelt zur selben Musik eine zweite Szene mit einem anderen Wechsel.",
+    "pruefen": "Wir beginnen mit kleinen Bewegungen der Schultern. Nach der Pause übernimmt die andere Person mit weiten Armkreisen.",
+    "grenze": "Ob euer Wechsel im richtigen Moment sichtbar wird, kann eine zuschauende Person prüfen.",
+    "begriff": "Spiegelbild"
+  },
+  {
+    "code": "MU.5.B.1.e",
+    "klasse": 6,
+    "titel": "Die Tür im Nebel",
+    "ziel": "Du setzt eine Episode aus einem Musiktheater in eine spielbare Szene um.",
+    "wissen": "Eine Regieanweisung beschreibt, was eine Figur auf der Bühne sichtbar tut. Ein bestimmter Klang kann den Zeitpunkt für die Handlung vorgeben.",
+    "auftrag": "Spielt diese kleine Musiktheaterszene zur Folge. Eine Botin ruft singend auf den ersten drei Tönen. Ein Wächter öffnet in der Pause eine Tür. Danach entdeckt die Botin etwas. Erfindet das Ende und führt die Szene auf.",
+    "motiv": "CFC--GED",
+    "tipp": "Zeigt durch eure Blicke, wo die Tür steht.",
+    "schritt": "Die Botin singt auf «o». Spielt das Öffnen auf vier und fünf. Nutzt das G als Zeichen für die Entdeckung.",
+    "beispiel": "Die Botin singt vor der Tür. Der Wächter zieht eine schwere Tür auf. Beim hohen G sieht sie einen Vogel. Sie folgt mit dem Blick seinem Flug nach unten, weil die Töne fallen.",
+    "frage": "Laut Regie soll der Vorhang beim letzten gesungenen Ton fallen. Danach folgen nur zwei Trommelschläge. Wann fällt der Vorhang?",
+    "antworten": [
+      "Er fällt noch beim letzten Gesangston.",
+      "Er fällt erst beim zweiten Trommelschlag."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Vorhang fällt beim letzten Ton der Stimme.",
+      "Er fällt vor den Trommelschlägen auf dem letzten gesungenen Ton."
+    ],
+    "warum": "Das Zeichen kommt aus der Gesangsstimme. Die Trommel erklingt erst nach diesem Zeichen.",
+    "wechsel": "Spielt eine kurze Episode aus einem Musiktheater eurer Klasse. Legt zwei sichtbare Aktionen zu musikalischen Zeichen fest.",
+    "pruefen": "Beim ersten Ruf wendet sich die Figur um. Beim nächsten Ruf geht sie zur Tür. Beide Zeichen bleiben im Spiel erkennbar.",
+    "grenze": "Wie verständlich die Handlung wirkt, zeigt sich beim Vorspielen vor anderen.",
+    "begriff": "Regieanweisung"
+  },
+  {
+    "code": "MU.5.C.1.a",
+    "klasse": 1,
+    "titel": "Mein eigener Schluss",
+    "ziel": "Du zeigst deiner Gruppe eine eigene musikalische Idee.",
+    "wissen": "Ein Schluss kann überraschen. Wenn du den letzten Ton änderst, hört sich der gleiche Anfang am Ende anders an.",
+    "auftrag": "Höre die Töne und baue sie nach. Gib der Folge einen neuen letzten Ton. Spiele der Gruppe beide Fassungen vor. Summe deinen Schluss dazu.",
+    "motiv": "CD-EGC-D",
+    "tipp": "Höre auf den Ton nach der letzten Pause.",
+    "schritt": "Probiere dort zuerst C und dann G. Welches Ende möchtest du zeigen?",
+    "beispiel": "Ich nehme G statt D. Ich spiele beide Folgen vor und summe beim zweiten Mal das hohe G mit. Mein Schluss klingt für mich wie ein kleiner Ruf.",
+    "frage": "Der letzte Ton klingt tief. Du möchtest, dass er hoch klingt. Was änderst du?",
+    "antworten": [
+      "Ich ersetze den letzten Ton durch einen hohen Ton.",
+      "Ich ersetze nur den ersten Ton durch einen hohen Ton."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich mache den Schluss höher.",
+      "Am Ende spiele ich einen höheren Ton."
+    ],
+    "warum": "Der erste Ton gehört zum Anfang. Die Kinder hören deinen neuen Schluss ganz zuletzt.",
+    "wechsel": "Erfinde eine Geste für deinen letzten Ton. Zeige beides zusammen.",
+    "pruefen": "Bei meinem hohen G öffne ich die Hand wie einen Stern. Die Gruppe sieht und hört den Schluss.",
+    "grenze": "Wie deine Gruppe den neuen Schluss erlebt, erfährst du erst beim Vorzeigen.",
+    "begriff": "Schluss"
+  },
+  {
+    "code": "MU.5.C.1.b",
+    "klasse": 2,
+    "titel": "Eine kleine Bühne",
+    "ziel": "Du singst, bewegst dich und spielst vor anderen zur Musik.",
+    "wissen": "Ein Auftritt beginnt, wenn ihr euch für das Publikum bereitmacht. Ein deutliches Ende zeigt ihm, wann das Stück fertig ist.",
+    "auftrag": "Hört die Folge. Singt die Töne auf «la» mit und wiegt euch dazu. Klatscht in jeder Pause einmal. Zeigt euer Stück zwei anderen Kindern.",
+    "motiv": "CE-DC-GE",
+    "tipp": "Übt das Klatschen zuerst ohne Gesang.",
+    "schritt": "Wiegt euch auf die ersten beiden Töne. Klatscht auf drei und sechs. Bleibt nach dem letzten E still.",
+    "beispiel": "Wir schauen uns an, starten die Musik und singen dazu. Zweimal klatschen wir in die Lücken. Nach dem E halten wir die Hände still. So erkennt unser Publikum das Ende.",
+    "frage": "Eine Gruppe will am Schluss wie eine Statue aussehen. Was macht sie direkt nach dem letzten Ton?",
+    "antworten": [
+      "Sie beginnt sofort zu winken.",
+      "Sie bleibt in ihrer Haltung stehen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Gruppe hält still.",
+      "Alle bleiben reglos stehen."
+    ],
+    "warum": "Eine Statue bewegt sich nicht. Die kurze Stille lässt das Publikum das Schlussbild sehen.",
+    "wechsel": "Zeigt das Stück noch einmal mit einem selbst gewählten Klang statt des Klatschens.",
+    "pruefen": "Wir patschen in den Pausen leise auf die Knie. Unser Schlussbild bleibt gleich.",
+    "grenze": "Ob ihr vor anderen zusammen singt und spielt, zeigt euer Auftritt.",
+    "begriff": "Auftritt"
+  },
+  {
+    "code": "MU.5.C.1.c",
+    "klasse": 4,
+    "titel": "Drei Teile für die Klasse",
+    "ziel": "Du bereitest ein kurzes Musikstück vor und führst es ohne Unterbruch auf.",
+    "wissen": "Die Form A B A hat drei Teile. Nach einer anderen Mitte kehrt der Anfang zurück. Ein klarer Übergang hilft allen, den nächsten Teil zu finden.",
+    "auftrag": "Lernt die Tonfolge als gesummten Teil A. Erfindet acht Schläge für Teil B mit Körperklängen. Übt beide Übergänge und spielt das ganze Stück vor der Klasse.",
+    "motiv": "CEFD-CG-",
+    "tipp": "Teilt die Leitung und das Zählen unter euch auf.",
+    "schritt": "Zählt die letzte Pause von A als achten Schlag. Klatscht danach den ersten Schlag von B.",
+    "beispiel": "Wir summen die Folge. In der Mitte wiederholen wir viermal ein Patschen und ein Klatschen. Nach acht Schlägen summen wir die Folge erneut. So hört die Klasse den Anfang wieder.",
+    "frage": "Ein Stück hat die Form A B A. A ist ein Trommelruf, B eine Flötenmelodie. Was hört das Publikum am Ende?",
+    "antworten": [
+      "Es hört wieder den Trommelruf.",
+      "Es hört nochmals die Flötenmelodie."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Trommelruf kehrt zurück.",
+      "Am Schluss spielt die Trommel ihren Ruf."
+    ],
+    "warum": "Am Schluss steht derselbe Buchstabe wie am Anfang. Darum kommt derselbe Teil wieder.",
+    "wechsel": "Gestaltet eine zweite Aufführung mit einer neuen Mitte. Lasst die Klasse die Änderung beschreiben.",
+    "pruefen": "Wir reiben acht Schläge lang die Hände. Vorher und nachher erklingt unser vertrauter Summteil.",
+    "grenze": "Ob die Übergänge ohne Unterbruch gelingen, hört das Publikum erst im ganzen Stück.",
+    "begriff": "Form"
+  },
+  {
+    "code": "MU.5.C.1.d",
+    "klasse": 5,
+    "titel": "Vom Vorspiel bis zum Schlussbild",
+    "ziel": "Du gestaltest mit deiner Gruppe einen Liedvortrag und führst ihn vor Publikum auf.",
+    "wissen": "Ein Vorspiel kann Tempo und Stimmung eines Liedes vorbereiten. Damit der Übergang gelingt, vereinbart ihr vorher den Anfangston des Liedes und ein Zeichen für den Einsatz.",
+    "auftrag": "Wählt ein bekanntes Lied. Probiert die Tonfolge in beiden Tempi als Vorspiel. Plant den Übergang, die Rollen und einen Schluss. Probt und führt alles auf.",
+    "motiv": "CFED-EG-",
+    "tipp": "Beginnt die Probe beim Übergang ins Lied.",
+    "schritt": "Eine Person summt das Vorspiel. Die Leitung zeigt den Einsatz nach der letzten Pause. Wer übernimmt die erste Strophe?",
+    "beispiel": "Wir wählen das ruhigere Vorspiel, weil es zum Lied passt. Nach dem Nicken singt ein Duo die Strophe. Alle singen den Refrain. Zum Schluss strecken wir alle eine offene Hand zum Publikum aus.",
+    "frage": "Nach einem Vorspiel soll zuerst eine Person allein singen. Der Chor kommt erst im Refrain dazu. Wer beginnt die erste Strophe?",
+    "antworten": [
+      "Die Solostimme beginnt allein.",
+      "Der ganze Chor beginnt gleichzeitig."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Eine Person singt zuerst allein.",
+      "Die erste Strophe beginnt mit einem Solo."
+    ],
+    "warum": "Erst der Refrain ist für alle vorgesehen. Die Strophe davor gehört der einzelnen Stimme.",
+    "wechsel": "Entwerft eine zweite Aufführung mit einer anderen Verteilung der Stimmen. Begründet eure Entscheidung.",
+    "pruefen": "Zwei Gruppen wechseln sich in der Strophe ab. So hört man die Frage und die Antwort im Lied deutlicher.",
+    "grenze": "Ein Ablaufplan allein zeigt noch nicht, wie die Teile beim Auftritt zusammenwirken.",
+    "begriff": "Vorspiel"
+  },
+  {
+    "code": "MU.5.C.1.e",
+    "klasse": 6,
+    "titel": "Was ich tatsächlich gehört habe",
+    "ziel": "Du gibst dir und anderen eine wertschätzende Rückmeldung mit einem konkreten Übevorschlag.",
+    "wissen": "Eine hilfreiche Rückmeldung beschreibt eine hörbare Stelle. Benenne, was gelungen ist, und schlage für eine andere Stelle einen nächsten Versuch vor.",
+    "auftrag": "Hört die Folge und summt sie in zwei Gruppen nacheinander vor. Klopft in jeder Pause einmal. Beurteilt die eigene Aufführung und die andere Gruppe nach dem gleichen Kriterium. Vergleicht die Einsätze.",
+    "motiv": "CE-GFD-E",
+    "tipp": "Hört getrennt auf den ersten und den zweiten Klopfer.",
+    "schritt": "Zählt die Schläge drei und sieben mit. Beschreibt bei beiden Gruppen, wann der Klopfer tatsächlich kam.",
+    "beispiel": "Unser erster Klopfer traf die Pause, der zweite kam schon beim D. Wir zählen bis sieben mit. Bei euch traf der zweite genau die Pause. Probiert beim ersten einen gemeinsamen Blick vor Schlag drei.",
+    "frage": "Ein Duo beginnt zusammen. Am Ende hört eine Stimme zu früh auf. Welche Rückmeldung nennt die Stärke und hilft beim Üben?",
+    "antworten": [
+      "Euer Start war gemeinsam. Übt vor allem den Anfang nochmals.",
+      "Euer Start war gemeinsam. Probiert für den Schluss ein Handzeichen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ihr beginnt zusammen. Gebt euch am Ende ein Zeichen.",
+      "Der Anfang gelingt euch. Schaut euch für den Schluss an."
+    ],
+    "warum": "Der gemeinsame Beginn gelingt bereits. Ein Zeichen am Ende hilft den beiden Stimmen, gleichzeitig aufzuhören.",
+    "wechsel": "Wiederholt den Vortrag nach einer Rückmeldung. Beschreibt eine Veränderung und belegt sie an einer Stelle.",
+    "pruefen": "Wir zählen in der zweiten Hälfte weiter. Jetzt hören wir das D allein und klopfen gemeinsam in die folgende Pause.",
+    "grenze": "Ob die Rückmeldung zum Vortrag passt, können nur Personen beurteilen, die ihn gehört haben.",
+    "begriff": "Rückmeldung"
+  }
+]

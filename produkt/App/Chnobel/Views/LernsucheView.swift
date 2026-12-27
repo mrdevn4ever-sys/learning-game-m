@@ -20,6 +20,20 @@ struct LernsucheView: View {
     private var profil: String { "\(kanton.rawValue)-\(stufe)" }
 
     var body: some View {
+        ScrollViewReader { scroll in
+            inhalt
+                .onChange(of: nummer) {
+                    guard phase == .active else { return }
+                    if case .rechnung = ergebnis {
+                        scroll.scrollTo("rechnung-start", anchor: .top)
+                    } else {
+                        scroll.scrollTo("suche-start", anchor: .top)
+                    }
+                }
+        }
+    }
+
+    private var inhalt: some View {
         List {
             Section {
                 TextField("Ein Wort, eine Frage oder 12 ÷ 3", text: $frage, axis: .vertical)
@@ -35,6 +49,7 @@ struct LernsucheView: View {
                     }
                     .onSubmit { suchen(frage) }
                     .accessibilityIdentifier("lernsuche-frage")
+                    .id("suche-start")
                 Button { suchen(frage) } label: {
                     Label("Im Lernmaterial suchen", systemImage: "magnifyingglass")
                         .frame(minHeight: 44)
@@ -373,6 +388,7 @@ private struct RechnungProbieren: View {
     var body: some View {
         Section {
             Text(weg.aufgabe).font(.title.bold()).accessibilityIdentifier("lernsuche-rechnung")
+                .id("rechnung-start")
             if let lösung = weg.lösung, let probe = weg.probe {
                 Text("Wie weit bist du schon gekommen? Probiere zuerst selbst.")
                 if let schritt = weg.schritt {

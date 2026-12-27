@@ -4,7 +4,18 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Mit Bewegung und Sport am 27. Dezember 2026
+## Mit Musik am 27. Dezember 2026
+
+| Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 1’186 | 95 |
+| Deutschsprachiges Bern | 1’281 | 1’186 | 95 |
+
+Für [Musik](musik-entdecken.md) ergänzen 110 Stationen die bisherigen 18 Verweise je Kanton. Die [Mengenprüfung](../../produkt/Packages/Tests/TaskEngineTests/MusikstationTests.swift) prüft beide Profile, getrennte Teilstränge, die Klasse und die Suchbarkeit aller Stationen.
+
+Je Profil bleiben 54 Stufen im Bildnerischen Gestalten und 41 im Textilen und Technischen Gestalten ohne Bezug. Der Abgleich umfasst die ersten beiden Zyklen einschliesslich Kindergarten. Er sagt aus, ob es einen Bezug gibt. Übungstiefe, fachliche Richtigkeit und tatsächliche Ausführung brauchen eigene Nachweise.
+
+## Vorheriger Stand mit Bewegung und Sport
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

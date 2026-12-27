@@ -49,13 +49,14 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var zielwege = false
     private enum Stationsfach: String, Identifiable {
-        case deutsch, mathe, englisch, franzoesisch, nmg, sport
+        case deutsch, mathe, englisch, franzoesisch, nmg, sport, musik
         var id: String { rawValue }
         var fach: Reisefach {
             switch self {
             case .deutsch: .deutsch
             case .nmg: .nmg
             case .sport: .sport
+            case .musik: .musik
             case .mathe: .mathematik
             case .englisch: .englisch
             case .franzoesisch: .franzoesisch
@@ -366,6 +367,14 @@ struct LernreiseView: View {
                 Label("Bewegung und Sport planen", systemImage: "figure.run")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-sport")
+            Button {
+                stoppen()
+                buch = false
+                stationen = .musik
+            } label: {
+                Label("Musik hören und gestalten", systemImage: "music.note.list")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-musik")
             ForEach([Stationsfach.englisch, .franzoesisch]) { sprache in
                 if heft.kanton.fächer(stufe: heft.stufe).contains(sprache.fach) {
                     Button {
@@ -475,7 +484,7 @@ struct LernreiseView: View {
                     }
                     if !heft.stationen.belege.isEmpty {
                         DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
-                            Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Eine Einschätzung zur ersten Idee stammt vom Kind. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet.")
+                            Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Eine Einschätzung zur ersten Idee stammt vom Kind. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet. Bei Musik erscheinen Rhythmuswahl und Rastervergleich. Hören und Aufführung bleiben offen.")
                             ForEach(Array(heft.stationen.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
                                 if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
                                 Text(b.bericht)

@@ -17,6 +17,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case lesefassung, worthilfe
         case forschen(UUID)
         case planen(Bewegungsfolge.Schritt)
+        case musik(Klangraster.Schritt)
         case aufdecken(Forscherstart), einschätzen(Forschervergleich)
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
@@ -35,6 +36,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var worthilfe = false
         public fileprivate(set) var forschungsID: UUID?
         public fileprivate(set) var plan: Bewegungsfolge?
+        public fileprivate(set) var musik: Klangraster?
         public fileprivate(set) var ersteIdee: Forscherstart?
         public fileprivate(set) var vergleich: Forschervergleich?
         public fileprivate(set) var hilfenBeimVergleich: Int?
@@ -107,6 +109,7 @@ public struct Stationsjournal: Equatable, Sendable {
             if blatt.ton { teile.append("Vorlesen angefordert.") }
             if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
             if let plan = blatt.plan { teile.append(plan.bericht) }
+            if let musik = blatt.musik { teile.append(musik.bericht) }
             if blatt.station.forschen {
                 teile.append(blatt.ersteIdee?.bericht ?? "Keine erste Idee vermerkt.")
                 if let v = blatt.vergleich, let anzahl = blatt.hilfenBeimVergleich {
@@ -171,6 +174,10 @@ public struct Stationsjournal: Equatable, Sendable {
         if schritt == .öffnen {
             guard !s.forschen, offen[key] == nil else { return false }
             var neu = Blatt(id: id, station: s, start: zeit)
+            if s.musikstation {
+                guard let motiv = s.motiv, let musik = Klangraster(motiv: motiv, versuch: id.nummer) else { return false }
+                neu.musik = musik
+            }
             if s.sportplanung {
                 guard let plan = Bewegungsfolge(s, versuch: id.nummer) else { return false }
                 neu.plan = plan
@@ -180,6 +187,9 @@ public struct Stationsjournal: Equatable, Sendable {
         }
         guard var b = offen[key], b.id == id else { return false }
         switch schritt {
+        case .musik(let aktion) where s.musikstation && !b.prüft:
+            guard var musik = b.musik, musik.anwenden(aktion, hilfen: b.tipps) else { return false }
+            b.musik = musik
         case .planen(let aktion) where s.sportplanung && !b.prüft:
             guard var plan = b.plan, plan.anwenden(aktion, hilfen: b.tipps) else { return false }
             b.plan = plan
@@ -191,7 +201,9 @@ public struct Stationsjournal: Equatable, Sendable {
             b.hilfenBeimVergleich = b.tipps
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (!s.sportplanung || b.plan?.fertig == true): b.prüft = true
+        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil) &&
+            (!s.sportplanung || b.plan?.fertig == true) && (!s.musikstation || b.musik?.fertig == true):
+            b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
@@ -250,11 +262,18 @@ public struct Stationsjournal: Equatable, Sendable {
         let b = belege[i]
         guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
         // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
-        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true
+        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true || b.blatt.musik?.wiederholen == true
         let ab = b.zeit + (nochmals ? 86_400 : 259_200)
         if ab > 253_402_300_799 { return .zeitUnklar }
         if jetzt >= ab { return .fällig }
         return nochmals ? .nochmals : .warten(ab)
+    }
+
+    /// Auch nach einem neuen Versuch auffindbar, nur im selben Reiseheft.
+    public func klangarchiv(_ kanton: Reisekanton, klasse: Int) -> [Beleg] {
+        belege.reversed().filter {
+            $0.id.kanton == kanton && $0.blatt.station.klasse == klasse && $0.blatt.musik?.variante != nil
+        }
     }
 
     public func vorschlag(_ auswahl: [Lernstation], _ k: Reisekanton, jetzt: Int64) -> Lernstation? {

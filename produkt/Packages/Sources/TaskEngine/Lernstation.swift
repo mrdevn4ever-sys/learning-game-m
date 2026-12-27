@@ -5,7 +5,7 @@ import Foundation
 public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public let code, titel, ziel, wissen, auftrag, tipp, schritt, beispiel: String
     public let frage, warum, wechsel, pruefen, grenze: String
-    public let impuls: String?
+    public let impuls, motiv: String?
     public let vorwissen, befund, begriff: String?
     public let wort, sinn: String?
     public let varianten, folge: [String]?
@@ -16,6 +16,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var fach: Reisefach {
         switch code.prefix(4) {
         case "NMG.": .nmg
+        case _ where code.hasPrefix("MU."): .musik
         case _ where code.hasPrefix("BS."): .sport
         case "FS1E", "FS2E": .englisch
         case "FS1F", "FS2F": .franzoesisch
@@ -35,7 +36,18 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     public var aufbau: String { String(code.prefix(upTo: code.lastIndex(of: ".") ?? code.endIndex)) }
     public var forschen: Bool { fach == .nmg }
     public var strang: String { String(code.dropLast()) }
+    public var musikstation: Bool { fach == .musik }
     public var bereich: String {
+        if musikstation {
+            switch code.dropFirst(3).first {
+            case "1": return "Singen und Sprechen"
+            case "2": return "Hören und sich orientieren"
+            case "3": return "Bewegen und Tanzen"
+            case "4": return "Musizieren"
+            case "5": return "Musik gestalten"
+            default: return "Musik verstehen"
+            }
+        }
         if sportplanung {
             switch code.dropFirst(3).first {
             case "1": return "Laufen, Springen, Werfen"
@@ -156,10 +168,28 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         return daten
     }()
 
+    public static let musik: [Self] = {
+        var daten = [Self]()
+        for text in [musik1, musik2, musik3] {
+            guard let teil = try? JSONDecoder().decode([Self].self, from: Data(text.utf8)) else { return [] }
+            daten += teil
+        }
+        guard daten.count == 110, Set(daten.map(\.code)).count == daten.count,
+              Set(daten.compactMap(\.motiv)).count == daten.count,
+              daten.allSatisfy({ s in
+                  guard let motiv = s.motiv, Klangraster(motiv: motiv, versuch: 1) != nil else { return false }
+                  return s.musikstation && (1...6).contains(s.klasse) && s.begriff?.isEmpty == false &&
+                      s.antworten.count == 2 && s.antworten.indices.contains(s.richtig) &&
+                      !s.zahlenfrage && s.eindeutigeSachantworten
+              }) else { return [] }
+        return daten
+    }()
+
     public static func liste(_ fach: Reisefach) -> [Self] {
         switch fach {
         case .nmg: natur
         case .sport: bewegung
+        case .musik: musik
         case .mathematik: alle
         case .deutsch: deutsch
         case .englisch, .franzoesisch: fremd.filter { $0.fach == fach }
@@ -169,7 +199,9 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
     private static let index = Dictionary(uniqueKeysWithValues: (alle + deutsch + fremd).map { ($0.code, $0) })
     private static let nmgIndex = Dictionary(uniqueKeysWithValues: natur.map { ($0.code, $0) })
     private static let sportIndex = Dictionary(uniqueKeysWithValues: bewegung.map { ($0.code, $0) })
+    private static let musikIndex = Dictionary(uniqueKeysWithValues: musik.map { ($0.code, $0) })
     public static func finden(_ code: String) -> Self? {
+        if code.hasPrefix("MU.") { return musikIndex[code] }
         if code.hasPrefix("BS.") { return sportIndex[code] }
         return code.hasPrefix("NMG.") ? nmgIndex[code] : index[code]
     }
@@ -249,7 +281,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             return .zahl(.anderer)
         }
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if forschen || sportplanung {
+        if forschen || sportplanung || musikstation {
             let gesucht = Self.sachform(s)
             if let i = antworten.firstIndex(where: { Self.sachform($0) == gesucht }) { return .wort(i) }
             return varianten?.contains(where: { Self.sachform($0) == gesucht }) == true ? .umschreibung : nil
@@ -277,7 +309,11 @@ public extension Werkstattregister {
     }
     func ohneForschungsbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitForschung(code) == nil }
     func mitForschung(_ code: String) -> Lernstation? {
-        code.hasPrefix("BS.") ? nil : zuordnung(code)
+        code.hasPrefix("BS.") ? nil : mitSport(code)
+    }
+    func ohneSportbezug(_ code: String) -> Bool { ohneLaborbezug(code) && mitSport(code) == nil }
+    func mitSport(_ code: String) -> Lernstation? {
+        code.hasPrefix("MU.") ? nil : zuordnung(code)
     }
     func ohneZuordnung(_ code: String) -> Bool { ohneLaborbezug(code) && zuordnung(code) == nil }
     func zuordnung(_ code: String) -> Lernstation? {

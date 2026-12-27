@@ -35,6 +35,7 @@ struct BruchwerkstattView: View {
                         }
                         .accessibilityLabel("Deine Bruchrechnung")
                         .accessibilityIdentifier("bruch-eingabe")
+                        .id("bruch-start")
                     Button("Schritt für Schritt lösen") { beginnen(eingabe) }
                         .disabled(eingabe.isEmpty)
                         .frame(minHeight: 44)
@@ -53,7 +54,10 @@ struct BruchwerkstattView: View {
                     Bruchweg(rechnung: rechnung) {
                         scroll.scrollTo("bruch-schritt", anchor: .top)
                     }.id(versuch)
-                    Button("Neue Rechnung") { leeren(); schreibt = true }
+                    Button("Neue Rechnung") {
+                        leeren()
+                        versuch += 1
+                    }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("bruch-neu")
                 } else {
@@ -67,7 +71,14 @@ struct BruchwerkstattView: View {
                 }
             }
             .onChange(of: versuch) {
-                if rechnung != nil { scroll.scrollTo("bruch-bild", anchor: .top) }
+                if rechnung != nil {
+                    scroll.scrollTo("bruch-bild", anchor: .top)
+                } else if phase == .active {
+                    // Das Feld muss nach dem Entfernen der langen Lösung erst
+                    // wieder zum sichtbaren Bereich der Liste gehören.
+                    scroll.scrollTo("bruch-start", anchor: .top)
+                    schreibt = true
+                }
             }
         }
         .navigationTitle("Bruchwerkstatt")
@@ -119,7 +130,7 @@ private struct Bruchweg: View {
                 .id("bruch-bild")
             Text("Ein ganzer Streifen ist immer gleich lang. Unten steht, in wie viele gleich grosse Teile du ihn teilst. Oben steht, wie viele Teile du nimmst.")
             if nummer > 0 && rechnung.gleichnamig != nil {
-                Toggle("Beide Streifen gleich fein einteilen", isOn: $erweitert)
+                Toggle("Hilfe · Beide Streifen gleich fein einteilen", isOn: $erweitert)
                     .accessibilityIdentifier("bruch-erweitern")
             }
             if erweitert, let beide = rechnung.gleichnamig {
@@ -138,7 +149,6 @@ private struct Bruchweg: View {
             Section {
                 SchrittProbieren(schritt: schritt, letzter: nummer + 1 == rechnung.schritte.count) {
                     nummer += 1
-                    if nummer == 1 { erweitert = true }
                 }.id(nummer)
             } header: {
                 Text("Schritt \(nummer + 1) von \(rechnung.schritte.count)")

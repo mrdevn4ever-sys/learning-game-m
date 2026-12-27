@@ -58,7 +58,7 @@ struct Sachlexikon: View {
                     }.accessibilityIdentifier("nmg-lexikon-" + s.code)
                 }
             }
-        }.navigationTitle(fach == .sport ? "Sportwörter" : "Sachlexikon").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(fach == .musik ? "Musikwörter" : fach == .sport ? "Sportwörter" : "Sachlexikon").navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: phase) { if phase == .background { suche = "" } }
     }

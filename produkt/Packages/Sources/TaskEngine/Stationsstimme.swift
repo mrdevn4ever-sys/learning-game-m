@@ -115,6 +115,9 @@ public extension Stationsjournal.Blatt {
         case .plan where !prüft:
             guard let plan, !plan.gelegt.isEmpty else { return nil }
             return (plan.entwurf + [plan.rückmeldung].compactMap { $0 }).joined(separator: " … ")
+        case .auftrag where station.musikstation && !prüft:
+            return [station.titel, station.ziel, station.wissen, station.auftrag,
+                    "Beginne leise.", Klangraster.frage, Klangraster.zeichenhilfe, Klangraster.anleitung].joined(separator: " … ")
         case .auftrag where station.sportplanung && !prüft:
             return [station.titel, station.planhinweis, station.ziel, station.wissen, station.auftrag].joined(separator: " … ")
         case .befund where station.forschen && !prüft && ersteIdee != nil:

@@ -1,0 +1,407 @@
+[
+  {
+    "code": "MU.2.A.1.a",
+    "klasse": 1,
+    "titel": "Ohren auf für Papier",
+    "ziel": "Du hörst aus zwei Klängen einen bestimmten heraus.",
+    "wissen": "Die Klangquelle ist der Ort oder der Gegenstand, von dem ein Klang kommt. Beim Rascheln kann es ein Blatt Papier sein.",
+    "auftrag": "Höre die Tonfolge. Ein Kind raschelt ab und zu leise mit Papier dazu. Schau geradeaus. Zeige nur beim Rascheln zum Blatt.",
+    "motiv": "D-FEC-G-",
+    "tipp": "Wie klingt das Blatt allein?",
+    "schritt": "Höre zuerst nur das Papier. Versuche es dann mit der Musik.",
+    "beispiel": "Ich zeige zum Blatt, sobald es raschelt. Bei einem hohen Ton allein bleibt mein Finger unten. Ich suche ja das Papier.",
+    "frage": "Hebe die Hand nur, wenn du eine Uhr ticken hörst. Jetzt knarrt nur eine Tür. Was machst du?",
+    "antworten": [
+      "Ich hebe die Hand.",
+      "Ich lasse die Hand unten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Hand bleibt unten.",
+      "Ich warte auf das Ticken."
+    ],
+    "warum": "Das Knarren kommt von der Tür. Die Uhr suchst du noch.",
+    "wechsel": "Tauscht die Rollen. Erfinde ein Geräusch für das andere Kind.",
+    "pruefen": "Ich streiche mit dem Finger über die Tischplatte. Mein Gegenüber zeigt beim Streichen auf den Tisch.",
+    "grenze": "Die App hört das Papier und dein Zeichen nicht.",
+    "begriff": "Klangquelle"
+  },
+  {
+    "code": "MU.2.A.1.c",
+    "klasse": 3,
+    "titel": "Drei Plätze fürs Ohr",
+    "ziel": "Du ordnest Geräusch, Einzelton und Mehrklang nach hörbaren Tonhöhen.",
+    "wissen": "Bei einem Mehrklang hörst du mehrere verschiedene Tonhöhen zugleich. Beim Rascheln fehlt eine klare Tonhöhe.",
+    "auftrag": "Höre den Startton. Knülle dann Papier. Lass ein Kind auf einem Klavier C, E und G zusammen drücken. Sortiere die drei Höreindrücke.",
+    "motiv": "D-GEDCC-",
+    "tipp": "Wie viele Tonhöhen hörst du jeweils auf einmal?",
+    "schritt": "Vergleiche zuerst den Startton mit dem Klavier. Was lässt sich beim Papier schwer nachspielen?",
+    "beispiel": "Das D ist ein Einzelton. Das Rascheln ist ein Geräusch ohne klare Tonhöhe. Die drei gleichzeitigen Klaviertöne ergeben einen Mehrklang.",
+    "frage": "Drei Flötentöne erklingen nacheinander ohne Überlappung. Hörst du einen Mehrklang?",
+    "antworten": [
+      "Ich höre einzelne Töne nacheinander.",
+      "Ich höre einen Mehrklang."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nein.",
+      "Es ist eine Tonfolge."
+    ],
+    "warum": "Für einen Mehrklang müssten mehrere Tonhöhen zur selben Zeit erklingen.",
+    "wechsel": "Erfinde mit denselben Dingen eine neue Reihenfolge. Lass ein Kind sortieren.",
+    "pruefen": "Erst raschelt Papier. Dann erklingt der Mehrklang. Zum Schluss spiele ich ein D allein.",
+    "grenze": "Das Klavierbeispiel braucht ihr zusätzlich. Die App spielt die Töne einzeln.",
+    "begriff": "Mehrklang"
+  },
+  {
+    "code": "MU.2.B.1.a",
+    "klasse": 1,
+    "titel": "Musik aus meinem Tag",
+    "ziel": "Du hörst zwei Beispiele aus deinem Alltag und sagst, wie sie sich unterscheiden.",
+    "wissen": "Eine Stimme kann Wörter singen. Ein Instrument kann eine Melodie auch ohne Wörter spielen.",
+    "auftrag": "Höre die Tonfolge. Lass dir dann ein bekanntes Lied mit Gesang und ein Stück ohne Gesang aus eurem Alltag vorspielen. Wo hörst du Wörter?",
+    "motiv": "DE-CG-FD",
+    "tipp": "Achte auf eine Stimme.",
+    "schritt": "Kannst du bei einem Beispiel einzelne Wörter verstehen? Vergleiche es mit der App.",
+    "beispiel": "Beim Morgenlied höre ich Wörter. Im Klavierstück höre ich wie in der App keine Wörter. Dort singt niemand.",
+    "frage": "Beim Schulfest hörst du erst nur Trommeln, dann singt ein Chor. Wann hörst du Gesang?",
+    "antworten": [
+      "Ich höre ihn beim Chor.",
+      "Ich höre ihn bei den Trommeln allein."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Beim Chor.",
+      "Er kommt im zweiten Teil."
+    ],
+    "warum": "Im Chor singen Menschen. Die Trommeln allein spielen ohne Stimmen.",
+    "wechsel": "Wähle zwei andere Stücke von zu Hause. Was fällt dir dabei auf?",
+    "pruefen": "In einem Lied singt eine Person. Im anderen höre ich viele Stimmen zusammen.",
+    "grenze": "Die Beispiele aus deinem Alltag kommen von euch. Die App spielt nur ihre eigene Tonfolge.",
+    "begriff": "Stimme"
+  },
+  {
+    "code": "MU.2.B.1.b",
+    "klasse": 2,
+    "titel": "Das versteckte Echo",
+    "ziel": "Du erkennst einen vertrauten Anfang in einer neuen Folge wieder.",
+    "wissen": "Ein Motiv ist eine kleine Gruppe von Tönen. Du kannst sie auch dann wiedererkennen, wenn danach etwas anderes kommt.",
+    "auftrag": "Höre die Folge zweimal. Lass ein Kind heimlich nur die letzten vier Plätze ändern. Höre die neue Folge zweimal. Zeige das bekannte Stück mit den Fingern.",
+    "motiv": "DG-EFCC-",
+    "tipp": "Merke dir, wo die erste Lücke liegt.",
+    "schritt": "Zeige pro Schlag einen Finger mehr. Bei welchem Finger hörst du nach der Lücke wieder einen Ton?",
+    "beispiel": "Ich zeige vier Schläge. Erst höre ich D und G, dann eine Pause und E. Dieser Anfang bleibt in beiden Folgen gleich.",
+    "frage": "Du kennst C, F, Pause. Neu hörst du C, F, Pause, G. Wo steckt das bekannte Motiv?",
+    "antworten": [
+      "Es steht auf den letzten drei Plätzen.",
+      "Es steht am Anfang."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Vorne.",
+      "Am Anfang."
+    ],
+    "warum": "Die ersten beiden Töne passen. Auch die Pause kommt wieder an dritter Stelle.",
+    "wechsel": "Verstecke das bekannte Motiv an einem anderen Ort in deiner Variante.",
+    "pruefen": "Ich setze D, G, Pause und E auf die Plätze fünf bis acht. Jetzt ist das Motiv der Schluss.",
+    "grenze": "Die App kann nicht erkennen, ab wann dir das Motiv vertraut klingt.",
+    "begriff": "Motiv"
+  },
+  {
+    "code": "MU.2.B.1.c",
+    "klasse": 2,
+    "titel": "Rap oder Marsch",
+    "ziel": "Du erkennst zwei bekannte Stücke und ordnest sie ihren Musikstilen zu.",
+    "wissen": "Beim Rap passen gesprochene Wörter zum Takt. Bei einem Marsch hilft ein gleichmässiger Schlag beim Gehen.",
+    "auftrag": "Gehe am Platz zur Tonfolge. Lass dir dann einen vertrauten Rap und einen bekannten Marsch ohne Stimmen in gemischter Reihenfolge vorspielen. Nenne Titel und Stil der beiden Stücke.",
+    "motiv": "DC-FDG-E",
+    "tipp": "Worauf achtest du ausser auf die Schritte?",
+    "schritt": "Suche zuerst die Stelle mit rhythmisch gesprochenen Wörtern. Erkennst du das Stück wieder?",
+    "beispiel": "Ich erkenne unseren Klassenrap am gesprochenen Text. Beim Einzugsmarsch höre ich nur Instrumente und kann gut mitgehen. Aus der kurzen Tonfolge kann ich den Stil kaum erkennen.",
+    "frage": "Ein Kind spricht Reime genau zum Schlag. Welches Merkmal von Rap hörst du?",
+    "antworten": [
+      "Ich höre nur Instrumente.",
+      "Ich höre rhythmisches Sprechen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es spricht im Takt.",
+      "Ich höre Sprechgesang."
+    ],
+    "warum": "Die Stimme setzt die Wörter passend zum Schlag ein. Das ist typisch für Rap.",
+    "wechsel": "Lass dir von beiden Stücken einen anderen Ausschnitt vorspielen. Was erkennst du wieder?",
+    "pruefen": "Im Klassenrap erkenne ich die Stimme. Beim Marsch kenne ich die Melodie vom Einzug.",
+    "grenze": "Zum Wiedererkennen braucht ihr eure vertrauten Stücke. Die App spielt keines davon.",
+    "begriff": "Rap"
+  },
+  {
+    "code": "MU.2.B.1.d",
+    "klasse": 3,
+    "titel": "Unterwegs mit einer Clique",
+    "ziel": "Du vergleichst zwei Musikbeispiele mit dem Alltag der Menschen, die dazu unterwegs sind.",
+    "wissen": "In Basel ist eine Clique auch eine Fasnachtsgruppe. Am Morgestraich zieht sie mit Piccolos und Trommeln durch die dunklen Strassen.",
+    "auftrag": "Tippe zur Folge. Höre dann mit der Klasse den Basler Morgenstreich-Marsch und ein vertrautes Einschlaflied. Wer macht dabei was? Nenne je einen hörbaren Unterschied.",
+    "motiv": "DF-CG-ED",
+    "tipp": "Denke an Laternen und an ein Bett.",
+    "schritt": "Welche Klänge helfen einer Gruppe beim Gehen? Was hörst du beim Lied am Bett?",
+    "beispiel": "Beim Marsch höre ich Trommeln und hohe Piccolos. Die Clique zieht gemeinsam los. Unser leises Lied singt ein Vater seinem Kind vor dem Schlafen vor.",
+    "frage": "Eine Basler Gruppe zieht mit Laternen zum Morgenstreich-Marsch los. Welcher Anlass ist das?",
+    "antworten": [
+      "Ein Abendkonzert endet.",
+      "Die Fasnacht beginnt."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es ist Fasnacht.",
+      "Es ist der Morgestraich."
+    ],
+    "warum": "Dieser Marsch eröffnet in Basel die Fasnacht. Die Gruppen ziehen früh am Morgen los.",
+    "wechsel": "Vergleiche eine Musik aus deinem Schulalltag mit dem Marsch. Wem hilft sie wobei?",
+    "pruefen": "Beim Aufräumlied hören wir gesungene Wörter als Zeichen zum Ordnen. Die Clique geht zum Trommelschlag.",
+    "grenze": "Die Tonfolge hilft dir, den Puls mitzutippen. Die beiden Musikbeispiele hört ihr zusätzlich.",
+    "begriff": "Clique"
+  },
+  {
+    "code": "MU.2.B.1.e",
+    "klasse": 4,
+    "titel": "Geige oder Klavier",
+    "ziel": "Du verbindest zwei gehörte Werkausschnitte mit den Lebensgeschichten ihrer Komponisten.",
+    "wissen": "Ein Komponist erfindet Musik. Antonio Vivaldi wurde in Venedig in Italien geboren und spielte Geige. Scott Joplin lernte als Kind in den USA Klavier.",
+    "auftrag": "Höre die App als Vergleich. Hört in der Klasse Vivaldis «Frühling» mit den Vogelrufen und Joplins «The Entertainer» auf dem Klavier. Ordne jedem Stück ein Instrument und einen Hinweis aus dem Leben seines Komponisten zu.",
+    "motiv": "DGE-FC-D",
+    "tipp": "Welche Stelle erinnert an zwitschernde Vögel?",
+    "schritt": "Höre auf die Geigen im ersten Stück. Welcher der beiden Komponisten wurde in Venedig geboren?",
+    "beispiel": "Im «Frühling» ahmen Geigen Vögel nach. Vivaldi kam in Venedig zur Welt und spielte selbst Geige. Beim «Entertainer» höre ich Klavier. Dieses Instrument lernte Joplin schon als Kind.",
+    "frage": "Eine Karte zeigt Joplin, eine Vivaldi. Wer wurde in Venedig geboren und spielte Geige?",
+    "antworten": [
+      "Es ist Antonio Vivaldi.",
+      "Es ist Scott Joplin."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Vivaldi.",
+      "Antonio Vivaldi."
+    ],
+    "warum": "Vivaldi stammt aus Venedig und spielte Geige. Joplin wuchs in den USA auf.",
+    "wechsel": "Gestalte für einen Ausschnitt ein Bilderrätsel mit zwei Hinweisen.",
+    "pruefen": "Ich zeichne Klaviertasten und die Buchstaben USA. Beides passt zu Joplin und unserem Klavierstück.",
+    "grenze": "Die App spielt ein eigenes Beispiel. Für die Zuordnung braucht ihr die beiden Werkausschnitte.",
+    "begriff": "Komponist"
+  },
+  {
+    "code": "MU.2.B.1.f",
+    "klasse": 6,
+    "titel": "Altes Stück, neuer Auftritt",
+    "ziel": "Du ordnest zwei Stücke zeitlich und örtlich ein und unterscheidest Entstehung und Aufführung.",
+    "wissen": "Ein Ragtime wie Scott Joplins «The Entertainer» von 1902 gehört zur Musikgeschichte der USA. Der traditionelle Morgenstreich-Marsch eröffnet bis heute die Basler Fasnacht.",
+    "auftrag": "Höre die App und danach mit der Klasse beide genannten Stücke. Zeichne für jedes Stück eine Karte mit Ort, Zeitangabe und Hörmerkmal. Welche Angabe fehlt bei der App?",
+    "motiv": "DCG-EFD-",
+    "tipp": "Eine Jahreszahl kann zur Komposition oder zum Auftritt gehören.",
+    "schritt": "Markiere, wann Joplin sein Stück schrieb. Was weisst du über den Anlass in Basel heute?",
+    "beispiel": "Zum Klavierstück schreibe ich USA und 1902. Zum Marsch mit Trommeln und Piccolos schreibe ich Basel und heutiger Fasnachtsbeginn. Das Entstehungsjahr der App-Folge kann ich nicht hören.",
+    "frage": "Ein Stück von 1780 wird 2024 in Bern gespielt. Wann entstand es?",
+    "antworten": [
+      "Es entstand 2024.",
+      "Es entstand 1780."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Im Jahr 1780.",
+      "1780."
+    ],
+    "warum": "Die zweite Zahl bezeichnet den Auftritt. Ein altes Werk kann heute erklingen.",
+    "wechsel": "Entwirf ein Programm für eine heutige Aufführung eines der beiden Werke. Trenne beide Zeiten.",
+    "pruefen": "Unsere Klasse spielt heute in Luzern «The Entertainer». Das Werk entstand 1902 in den USA.",
+    "grenze": "Zur Herkunft brauchst du Angaben zu den Werken. Acht einzelne Töne belegen keinen Kulturraum.",
+    "begriff": "Ragtime"
+  },
+  {
+    "code": "MU.2.C.1.1a",
+    "klasse": 1,
+    "titel": "Auftritt in der Manege",
+    "ziel": "Du hörst ein Musikzeichen und findest den passenden Anlass.",
+    "wissen": "Ein Tusch ist ein kurzes Musikzeichen. Im Zirkus kann er einen gelungenen Trick feiern.",
+    "auftrag": "Höre die Folge. Spiele mit den Händen einen Trick. Lass dir danach einen Zirkustusch und ein bekanntes Geburtstagslied vorspielen. Ordne beide Klänge einem Fest oder Auftritt zu.",
+    "motiv": "D-EF-GG-",
+    "tipp": "Was hörst du sonst nach einem Trick?",
+    "schritt": "Denke an Applaus im Zirkus und an Kerzen auf einer Torte.",
+    "beispiel": "Beim letzten G öffne ich die Hände. Zum Trick passt der kurze Tusch im Zirkus. Das Geburtstagslied kenne ich vom Fest mit der Torte.",
+    "frage": "Kinder tragen eine Torte herein. Alle spielen ein Geburtstagslied. Was feiern sie wohl?",
+    "antworten": [
+      "Sie feiern den Schulanfang.",
+      "Sie feiern Geburtstag."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Einen Geburtstag.",
+      "Geburtstag."
+    ],
+    "warum": "Das Lied nennt den Anlass. Die Torte passt dazu.",
+    "wechsel": "Spiele die Folge schneller. Erfinde einen passenden Auftritt dazu.",
+    "pruefen": "Zwei Finger flitzen wie ein Hase. Am Ende verbeugt er sich vor dem Publikum.",
+    "grenze": "Die App spielt ein erfundenes Zeichen. Den Tusch und das Lied hört ihr extra.",
+    "begriff": "Tusch"
+  },
+  {
+    "code": "MU.2.C.1.1b",
+    "klasse": 1,
+    "titel": "Gesichter im Fenster",
+    "ziel": "Du merkst, wie dir beim Hören zumute ist, und zeigst dein Gefühl.",
+    "wissen": "Deine Mimik ist das, was dein Gesicht zeigt. Mit der Stirn, den Augen und dem Mund kannst du Gefühle zeigen.",
+    "auftrag": "Höre die Folge normal und schneller. Zeige nach jedem Durchgang dein Gefühl wie auf einem Foto. Erzähle, was du gespürt hast.",
+    "motiv": "DG-C--FE",
+    "tipp": "Wie fühlen sich die stillen Stellen an?",
+    "schritt": "Lass deinen Mund mitmachen. Wie sehen deine Augen dazu aus?",
+    "beispiel": "Bei den zwei stillen Schlägen bin ich gespannt. Ich mache grosse Augen. Schnell klingt es für mich lustig. Ich muss grinsen.",
+    "frage": "Ela runzelt die Stirn. Ben tippt nur mit dem Fuss. Wer zeigt etwas mit der Mimik?",
+    "antworten": [
+      "Ela zeigt es.",
+      "Ben zeigt es."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ela.",
+      "Es ist Ela."
+    ],
+    "warum": "Die Stirn gehört zum Gesicht. Der Fuss gehört zu einer anderen Bewegung.",
+    "wechsel": "Ersetze eine Pause durch einen Ton. Welches Gesicht machst du jetzt?",
+    "pruefen": "Ich setze ein G in die lange Lücke. Der hohe Ton überrascht mich und meine Augen werden rund.",
+    "grenze": "Dein Gefühl kennst du selbst. Die App sieht dein Gesicht nicht.",
+    "begriff": "Mimik"
+  },
+  {
+    "code": "MU.2.C.1.1c",
+    "klasse": 2,
+    "titel": "Wer schleicht da?",
+    "ziel": "Du hörst eine kleine Geschichte in der Musik und spielst die Figur dazu.",
+    "wissen": "Eine Figur kann durch ihre Bewegungen erzählen. In einer Pause könnte sie lauschen oder sich verstecken.",
+    "auftrag": "Höre die Folge. Eine Katze sucht etwas, hält inne und entdeckt es. Finde die drei Stellen und spiele die Katze ganz ohne Worte.",
+    "motiv": "DCED--FG",
+    "tipp": "Wo hast du Zeit zum Lauschen?",
+    "schritt": "Höre auf die vier Töne vor der Lücke und die zwei danach.",
+    "beispiel": "Bei den ersten vier Tönen schleiche ich als Katze. Zwei Schläge lang lausche ich. Bei F und G sehe ich den Ball und greife danach. Der Anstieg passt zum Fund.",
+    "frage": "Ein Fuchs soll sich bei zwei stillen Schlägen verstecken. Wann duckt er sich?",
+    "antworten": [
+      "Er duckt sich in der Pause.",
+      "Er duckt sich erst nach der Pause."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "In der Stille.",
+      "Während der Pause."
+    ],
+    "warum": "Das Verstecken gehört zum stillen Teil der Geschichte.",
+    "wechsel": "Erfinde zur schnellen Folge eine andere Figur mit einem anderen Fund.",
+    "pruefen": "Ein Eichhörnchen huscht los. Es schnuppert in der Pause. Am Schluss hebt es eine Nuss auf.",
+    "grenze": "Die App zeigt keine Geschichte. Eine andere Figur kann genauso gut zu den Tönen passen.",
+    "begriff": "Figur"
+  },
+  {
+    "code": "MU.2.C.1.1d",
+    "klasse": 4,
+    "titel": "Wo spielt der Schwan?",
+    "ziel": "Du beschreibst deinen Höreindruck und begründest, an welchem Ort ein Stück erklingen könnte.",
+    "wissen": "Ein Aufführungsort ist der Platz, an dem Menschen Musik vor Publikum spielen. Feine Klänge lassen sich in ruhiger Umgebung gut verfolgen.",
+    "auftrag": "Höre die Folge. Hört dann in der Klasse «Der Schwan» von Saint-Saëns mit Cello. Beschreibe den Unterschied. Wo würdest du den Schwan vor Publikum spielen lassen?",
+    "motiv": "DG-FC-EC",
+    "tipp": "Stelle dir eine belebte Kreuzung und einen stillen Saal vor.",
+    "schritt": "Achte auf die langen Cellotöne. Wo könntest du ihr Ende noch hören?",
+    "beispiel": "Die App spielt einzelne kurze Töne. Das Cello klingt für mich weich und fliessend. In einem ruhigen Konzertsaal könnten viele Menschen seinen feinen Klang verfolgen.",
+    "frage": "Eine Tanzgruppe braucht für ihren Auftritt viel freie Bodenfläche. Was passt besser?",
+    "antworten": [
+      "Eine leere Turnhalle passt besser.",
+      "Ein enger Gang passt besser."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Turnhalle.",
+      "Eine Halle mit viel Platz."
+    ],
+    "warum": "Die Halle bietet der Gruppe Platz für ihre Tanzwege.",
+    "wechsel": "Wähle für eine kurze Pausenmusik aus deiner Variante einen Ort. Begründe ihn.",
+    "pruefen": "Ich wiederhole die hohen Töne. Das kurze Zeichen könnte vor einer Vorstellung im Foyer erklingen, damit alle aufhorchen.",
+    "grenze": "Der Ausschnitt mit Cello kommt von eurer Lehrperson. Der Klang allein verrät den tatsächlichen Ort nicht.",
+    "begriff": "Aufführungsort"
+  },
+  {
+    "code": "MU.2.C.1.1e",
+    "klasse": 5,
+    "titel": "Zwei Szenen am Bahnhof",
+    "ziel": "Du verbindest deine Höreindrücke mit Stimmungen und konkreten Alltagssituationen.",
+    "wissen": "Das Tempo gibt an, wie rasch die Schläge folgen. Dieselbe Pause dauert bei höherem Tempo weniger lange. Das kann eine Szene verändern.",
+    "auftrag": "Höre beide Tempi. Erfinde zu jedem eine Szene am Bahnhof. Nenne jeweils ein Gefühl und ein hörbares Detail, das dazu passt.",
+    "motiv": "DF--CE-G",
+    "tipp": "Was könnte beim Warten in der grossen Lücke geschehen?",
+    "schritt": "Vergleiche den Abstand zwischen dem F und dem nächsten Ton in beiden Durchgängen.",
+    "beispiel": "Im normalen Tempo macht mich die lange Lücke nach F ungeduldig. Ich warte auf den Zug. Schnell wirkt sie wie ein kurzer Blick zur Uhr. Ich suche nervös mein Gleis.",
+    "frage": "Ein Kind hört eine lange Pause und sagt, es werde unruhig. Welcher Teil ist sein Gefühl?",
+    "antworten": [
+      "Es fühlt sich unruhig.",
+      "Es hört eine lange Pause."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Unruhe.",
+      "Es wird unruhig."
+    ],
+    "warum": "Die Pause kannst du mitzählen. Die Unruhe beschreibt das persönliche Erleben.",
+    "wechsel": "Verändere das Ende für eine Begegnung auf dem Perron. Beschreibe ihre Stimmung.",
+    "pruefen": "Ich setze auf die letzten beiden Plätze G und G. Die beiden Rufe klingen für mich wie ein freudiges Wiedersehen.",
+    "grenze": "Die App kann die Schläge vorgeben. Ob deine Szene dazu passt, erklärst du selbst.",
+    "begriff": "Tempo"
+  },
+  {
+    "code": "MU.2.C.1.1f",
+    "klasse": 6,
+    "titel": "Meine Wahl fürs Kopfhörerkonzert",
+    "ziel": "Du vergleichst Höreindrücke und erklärst, welche Musik du lieber hörst.",
+    "wissen": "Eine Vorliebe sagt, was du gerne hörst. Du kannst sie an einer bestimmten Klangstelle erklären. Zwei Personen dürfen dieselbe Stelle verschieden erleben.",
+    "auftrag": "Höre die Folge in beiden Tempi bei geringer Lautstärke. Notiere je einen Eindruck und entscheide, welche Fassung du erneut hören möchtest. Begründe deine Wahl.",
+    "motiv": "DCEG-F-D",
+    "tipp": "Trenne zuerst die Beobachtung von deinem Urteil.",
+    "schritt": "Achte auf den Weg vom tiefen C zum hohen G. Was gefällt dir daran bei welchem Tempo?",
+    "beispiel": "Normal kann ich den Anstieg gut mitverfolgen. Schnell klingt er für mich wie ein Wirbel. Ich wähle die schnelle Fassung, weil ich diesen Schwung mag.",
+    "frage": "Mia sagt, dass drei hohe Töne vorkommen und dass sie diese liebt. Woran erkennst du ihre Vorliebe?",
+    "antworten": [
+      "Sie zählt drei hohe Töne.",
+      "Sie liebt die hohen Töne."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie mag die hohen Töne.",
+      "Sie liebt sie."
+    ],
+    "warum": "Zählen beschreibt die Musik. Das Wort «liebt» verrät, was Mia daran gefällt.",
+    "wechsel": "Baue eine Variante für jemanden, der Lücken schätzt. Würdest du sie auch selbst wählen?",
+    "pruefen": "Ich lasse zusätzlich den dritten Schlag frei. Mir fehlt dann der Schwung des Anstiegs. Ich bleibe beim Original.",
+    "grenze": "Ein Treffer bei der Frage sagt nichts darüber aus, welche Fassung dir gefallen soll.",
+    "begriff": "Vorliebe"
+  },
+  {
+    "code": "MU.2.C.1.2a",
+    "klasse": 4,
+    "titel": "Leise starten",
+    "ziel": "Du schützt deine Ohren beim Musikhören und planst eine ruhige Pause.",
+    "wissen": "Laute Musik kann das Gehör dauerhaft schädigen. Mit der Lautstärke und der Dauer wächst die Gefahr. Abstand und ruhige Pausen helfen.",
+    "auftrag": "Stelle das Gerät vor dem Start leise ein. Höre die Folge einmal in ruhiger Umgebung. Mache eine Pause ohne Musik. Erkläre, warum du so vorgehst.",
+    "motiv": "DEG-CF-D",
+    "tipp": "Was kannst du schon vor dem ersten Ton ändern?",
+    "schritt": "Suche den Lautstärkeregler am Gerät. Ist es rundum laut, warte auf Ruhe.",
+    "beispiel": "Ich stelle den Ton leise und höre nur einmal. Dann bleibt es ruhig. So vermeide ich hohe Lautstärke und langes Hören am Stück.",
+    "frage": "Beim Fest stehst du neben einer lauten Box. Wie verringerst du die Belastung sofort?",
+    "antworten": [
+      "Ich drehe nur den Kopf zur Seite und bleibe dort.",
+      "Ich gehe mit einer Begleitperson weiter weg."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich gehe weg.",
+      "Ich vergrössere den Abstand."
+    ],
+    "warum": "Mit mehr Abstand zur Box erreicht dich meist weniger Schall. An einem ruhigen Ort kannst du den Ohren eine Pause geben.",
+    "wechsel": "Plane zwei Schutzschritte für einen lauten Umzug.",
+    "pruefen": "Ich nehme passenden Gehörschutz mit. Mit meiner Begleitperson suche ich zwischendurch einen ruhigen Platz auf.",
+    "grenze": "Die App misst weder den Schall an deinem Ohr noch dein Hörvermögen.",
+    "begriff": "Lautstärke"
+  }
+]

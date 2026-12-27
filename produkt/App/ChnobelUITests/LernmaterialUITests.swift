@@ -1,6 +1,79 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testKlangrasterOhneTonMitNeustartUndEigenerVariante() {
+        let app = start()
+        tippe("lernreise-musik", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("station-auftrag", app).label.contains("lu"))
+        XCTAssertFalse(element("klang-wahl-B", app).exists)
+        XCTAssertFalse(element("station-weiter", app).exists)
+        tippe("klang-zeichen", app)
+        XCTAssertTrue(finde("klang-bild-Vorlage", app).label.contains("3 Pause"))
+        tippe("klang-wahl-B", app)
+        XCTAssertTrue(finde("klang-wahl", app).label.contains("Das passt"))
+        for t in ["C", "E", "-"] { tippe("klang-ton-" + t, app) }
+        XCTAssertTrue(finde("klang-feld-2", app).wait(for: \.label, toEqual: "Schlag 3, Pause", timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-musik", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("klang-platz", app).label.contains("4"))
+        for t in ["D", "C", "E", "-", "-"] { tippe("klang-ton-" + t, app) }
+        tippe("klang-pruefen", app)
+        XCTAssertTrue(finde("klang-hinweis", app).label.contains("Töne passen"))
+        tippe("klang-erfinden", app)
+        tippe("klang-ton-G", app)
+        tippe("klang-behalten", app)
+        XCTAssertTrue(finde("klang-bild-Variante", app).label.contains("1 G"))
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "Ich beginne hoch und ende tief.", app)
+        tippe("station-pruefen", app)
+        let bericht = finde("klang-bericht", app).label
+        XCTAssertTrue(bericht.contains("Mit Zeichen") && bericht.contains("0 von 3"))
+        XCTAssertTrue(bericht.contains("Eigene Variante") && bericht.contains("nicht beobachtet"))
+        XCTAssertTrue(finde("klang-bild-Variante", app).label.contains("1 G"))
+        XCTAssertFalse(element("klang-erfinden", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-musik", app)
+        tippe("musik-archiv-MU.1.A.1.a-1", app)
+        XCTAssertTrue(finde("klang-bild-Variante", app).label.contains("1 G"))
+        XCTAssertTrue(finde("klang-variante", app).isEnabled)
+        XCTAssertFalse(element("klang-behalten", app).exists)
+    }
+
+    @MainActor func testMusikOhneRasterBleibtAusfuehrungOffen() {
+        let app = start()
+        tippe("lernreise-musik", app)
+        tippe("station-vorschlag", app)
+        tippe("klang-auslassen", app)
+        tippe("station-weiter", app)
+        tippe("station-optionen", app)
+        tippe("station-wahl-0", app)
+        tippe("station-bestaetigen", app)
+        let bericht = finde("klang-bericht", app).label
+        XCTAssertTrue(bericht.contains("Keine Rhythmuswahl") && bericht.contains("Raster ausgelassen"))
+        XCTAssertFalse(bericht.contains("Erstes Raster"))
+    }
+
+    @MainActor func testMusikWiedergabeOderZugaenglicheZeichen() {
+        let app = start()
+        tippe("lernreise-musik", app)
+        tippe("station-vorschlag", app)
+        tippe("klang-spielen-Vorlage", app)
+        let meldung = finde("klang-status", app)
+        let fertig = NSPredicate(format: "label CONTAINS 'gestartet' OR label CONTAINS 'konnte nicht starten'")
+        let antwort = XCTNSPredicateExpectation(predicate: fertig, object: meldung)
+        XCTAssertEqual(XCTWaiter.wait(for: [antwort], timeout: 10), .completed)
+        tippe("klang-stopp", app)
+        XCTAssertFalse(element("klang-wahl-A", app).exists)
+        tippe("klang-zeichen", app)
+        XCTAssertTrue(finde("klang-wahl-A", app).isEnabled)
+    }
+
     @MainActor func testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage() {
         let app = start()
         tippe("lernreise-sport", app)
@@ -1190,6 +1263,21 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(vergleich.waitForNonExistence(timeout: 8))
         tippe("lernen-schliessen", app)
         XCTAssertFalse(element("lernreise-feedback", app).exists)
+    }
+
+    @MainActor func testBruchstreifenErstNachBewussterHilfeUnterteilen() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-bruchwerkstatt", app)
+        tippe("bruch-beispiel-Zusammenzählen", app)
+        tippe("bruch-zeigen", app)
+        tippe("bruch-weiter", app)
+        let hilfe = finde("bruch-erweitern", app)
+        XCTAssertEqual(hilfe.value as? String, "0")
+        tippe("bruch-erweitern", app)
+        XCTAssertEqual(hilfe.value as? String, "1")
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
     }
 
     @MainActor func testFractionExampleOpensAtFirstStepAndCanBeCleared() {

@@ -1,0 +1,840 @@
+[
+  {
+    "code": "MU.1.A.1.a",
+    "klasse": 1,
+    "titel": "Ruf über den Bach",
+    "ziel": "Du singst den Ruf eines Kindes nach.",
+    "wissen": "Ein Echo klingt wie der Ruf davor. Es wartet, bis der Ruf fertig ist. Auch die stillen Stellen gehören dazu.",
+    "auftrag": "Hört die Folge an. Ein Kind singt sie auf «lu» vor. Singe ihm alles nach. Tauscht dann die Rollen.",
+    "motiv": "CE-DCE--",
+    "tipp": "Zeige mit der Hand, wo der Ruf nach oben geht.",
+    "schritt": "Höre zuerst auf C und E. Warte dann einen Schlag, bevor du D singst.",
+    "beispiel": "Ich singe C und E, warte kurz und singe D, C und E. Ich lasse zwei Schläge frei. So klingt mein Echo wie der ganze Ruf.",
+    "frage": "Ein Kind singt erst hoch, dann tief. Wie klingt dein Echo?",
+    "antworten": [
+      "Ich singe erst tief und dann hoch.",
+      "Ich singe erst hoch und dann tief."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich beginne hoch und ende tief.",
+      "Ich singe von oben nach unten."
+    ],
+    "warum": "Die Töne im Echo kommen in derselben Reihenfolge wie im Ruf.",
+    "wechsel": "Erfinde einen Ruf aus drei Tönen. Lass ihn nachsingen.",
+    "pruefen": "Ich singe E, C und E. Beim Echo höre ich wieder den tiefen Ton in der Mitte.",
+    "grenze": "Ob dein Echo die Töne trifft, hört das andere Kind beim Singen.",
+    "begriff": "Echo"
+  },
+  {
+    "code": "MU.1.A.1.b",
+    "klasse": 1,
+    "titel": "Platz für alle Stimmen",
+    "ziel": "Du passt deine Lautstärke beim Singen der Klasse an.",
+    "wissen": "Im Chor singen viele zusammen. Wenn du auch die Kinder neben dir hörst, kannst du dich auf sie einstellen.",
+    "auftrag": "Hört die Töne. Singt sie als Klasse auf «na». Höre beim zweiten Mal auf ein Kind neben dir. Passe deine Stimme an.",
+    "motiv": "CDDC-E-D",
+    "tipp": "Hörst du ausser dir noch jemanden singen?",
+    "schritt": "Singe die ersten vier Töne etwas leiser. Horche beim E auf eure Stimmen.",
+    "beispiel": "Ich höre zuerst fast nur mich. Ich singe etwas leiser. Beim E höre ich uns beide und kann mit der Klasse enden.",
+    "frage": "Deine Gruppe singt plötzlich ganz leise. Wie bleibst du mit ihr gleich laut?",
+    "antworten": [
+      "Ich singe gleich laut wie vorher weiter.",
+      "Ich werde auch leiser."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich singe nun leise mit.",
+      "Ich nehme meine Stimme zurück."
+    ],
+    "warum": "Deine Stimme fügt sich wieder ein, wenn du die Lautstärke mit der Gruppe änderst.",
+    "wechsel": "Singt noch einmal. Ein Kind gibt die Lautstärke vor.",
+    "pruefen": "Das Kind beginnt leise und wird am Ende kräftiger. Ich mache mit und höre es noch.",
+    "grenze": "Wie gut deine Stimme zu den anderen passt, hörst du nur mit der Gruppe.",
+    "begriff": "Chor"
+  },
+  {
+    "code": "MU.1.A.1.c",
+    "klasse": 2,
+    "titel": "Der Klang im Kopf",
+    "ziel": "Du stellst dir vor, wie die Klasse klingen wird, und vergleichst das mit eurem Gesang.",
+    "wissen": "Du kannst Musik schon im Kopf hören. Diese Klangvorstellung hilft dir beim gemeinsamen Singen.",
+    "auftrag": "Höre die Folge. Stelle dir vor, wie ihr das hohe G zusammen summt. Summt nun die ganze Folge als Klasse. Wie klang das G wirklich?",
+    "motiv": "CEG-EGD-",
+    "tipp": "Schliesse vor dem Summen kurz die Augen.",
+    "schritt": "Denke an einen dünnen Faden oder an einen dicken Strick. Welches Bild passt zu euren Stimmen?",
+    "beispiel": "Ich hatte einen dünnen Klang im Kopf. Beim ersten G kamen viele Stimmen zusammen. Das klang für mich voller als gedacht.",
+    "frage": "Mia denkt vor dem Singen an einen sanften Ton. Dann hört sie einen kräftigen Ton. Was hat sie sich vorgestellt?",
+    "antworten": [
+      "Sie hat sich einen sanften Ton vorgestellt.",
+      "Sie hat sich einen kräftigen Ton vorgestellt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie dachte an einen weichen Ton.",
+      "In ihrem Kopf klang der Ton sanft."
+    ],
+    "warum": "Das erste Bild im Kopf war sanft. Den kräftigen Ton hörte Mia erst beim Singen.",
+    "wechsel": "Stellt euch ein gemeinsames Ende vor. Singt die Folge auf «o» und vergleicht.",
+    "pruefen": "Ich dachte an ein leises Ende. Beim D hörte ich noch eine kräftige Stimme.",
+    "grenze": "Dein Bild vom Klang kannst nur du mit dem Gehörten vergleichen.",
+    "begriff": "Klangvorstellung"
+  },
+  {
+    "code": "MU.1.A.1.d",
+    "klasse": 2,
+    "titel": "Wie eine einzige Stimme",
+    "ziel": "Du singst mit deiner Gruppe dieselbe Melodie zur selben Zeit.",
+    "wissen": "Ihr singt einstimmig, wenn alle die gleiche Melodie zusammen singen. Die Stimmen dürfen verschieden klingen.",
+    "auftrag": "Hört die Folge zweimal. Singt sie dann alle auf «mo». Zeigt die Pause mit einer offenen Hand. Trefft den nächsten Ton zusammen.",
+    "motiv": "CDE-EDCC",
+    "tipp": "Merke dir den Ton direkt vor der Pause.",
+    "schritt": "Singt zuerst C, D und E. Öffnet die Hand für einen Schlag. Startet wieder beim E.",
+    "beispiel": "Wir singen bis E hinauf und warten einen Schlag. Alle beginnen wieder auf E und gehen über D zu zwei C. So bleibt es eine Melodie.",
+    "frage": "Drei Kinder singen zusammen erst D, dann E und wieder D. Wie singst du einstimmig mit?",
+    "antworten": [
+      "Ich singe mit den Kindern zuerst D, dann E und dann wieder D.",
+      "Ich beginne D, E und D einen Schlag später."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich singe mit ihnen zuerst D, dann E, dann D.",
+      "Wir singen alle zusammen D, E und D."
+    ],
+    "warum": "Wenn du später anfängst, bist du noch beim D, während die anderen schon E singen.",
+    "wechsel": "Verlegt die Pause ans Ende. Singt eure neue Fassung zusammen.",
+    "pruefen": "Wir singen C, D, E, E, D, C und C. Auf Schlag acht sind alle still.",
+    "grenze": "Ob alle zur gleichen Zeit dieselben Töne singen, hört ihr beim gemeinsamen Singen.",
+    "begriff": "einstimmig"
+  },
+  {
+    "code": "MU.1.A.1.e",
+    "klasse": 3,
+    "titel": "Der zweite Start",
+    "ziel": "Du singst im Kanon weiter, wenn die zweite Gruppe einsetzt.",
+    "wissen": "Beim Kanon beginnt eine Gruppe später mit derselben Melodie. Für eine Weile hörst du verschiedene Teile gleichzeitig.",
+    "auftrag": "Hört und lernt die Folge auf «la». Singt sie in zwei Gruppen je einmal. Gruppe B beginnt vier Schläge nach A. Wechselt dann die Gruppen.",
+    "motiv": "CDC-EFE-",
+    "tipp": "Übt den Anfang zuerst alle zusammen.",
+    "schritt": "Zählt auch die Pause auf vier. Beim E von A beginnt B mit C.",
+    "beispiel": "Ich singe in A nach der Pause E, F und E, während B mit C, D und C einsetzt. Wir enden früher, weil wir zuerst begonnen haben.",
+    "frage": "Gruppe Rot beginnt auf Schlag eins. Blau wartet zwei ganze Schläge. Wann beginnt Blau?",
+    "antworten": [
+      "Blau setzt auf Schlag zwei ein.",
+      "Blau setzt auf Schlag drei ein."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Blau beginnt beim dritten Schlag.",
+      "Auf drei geht es für Blau los."
+    ],
+    "warum": "Blau hört Schlag eins und zwei zu. Der nächste Schlag ist die Drei.",
+    "wechsel": "Baut eine andere Folge aus zwei Teilen. Singt sie mit vier Schlägen Abstand.",
+    "pruefen": "Wir wählen C, E, C, Pause und E, G, E, Pause. Auf Schlag fünf beginnt die zweite Gruppe auf C.",
+    "grenze": "Ein richtiger Start allein zeigt noch nicht, ob du deinen Teil im Kanon durchhältst.",
+    "begriff": "Kanon"
+  },
+  {
+    "code": "MU.1.A.1.f",
+    "klasse": 3,
+    "titel": "Ein gemeinsamer Schluss",
+    "ziel": "Du hörst beim Singen auf den Chor und hilfst ihm, zusammen zu enden.",
+    "wissen": "Ein Schlusszeichen zeigt allen, wann der Klang aufhört. Wer dabei auf die anderen hört, kann auch die eigene Lautstärke anpassen.",
+    "auftrag": "Lernt die Folge nach Gehör. Vereinbart im Chor ein Schlusszeichen. Übernimm es und singe auf «nu» mit. Besprecht, wie das Ende gelang.",
+    "motiv": "CE-FEDC-",
+    "tipp": "Achte auf den letzten Ton und die Stille danach.",
+    "schritt": "Zeige beim C auf sieben eine offene Hand. Schliesse sie zu Beginn der Pause.",
+    "beispiel": "Ich singe so leise mit, dass ich den Chor höre. Meine Hand schliesst sich auf acht. Alle sehen das Zeichen und hören zusammen auf.",
+    "frage": "Die Gruppe endet oft zu spät. Alle sollen beim Schliessen der Hand stoppen. Wann gibst du das Zeichen?",
+    "antworten": [
+      "Ich schliesse die Hand nach der Schlusspause.",
+      "Ich schliesse die Hand genau zum vereinbarten Ende."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich gebe das Zeichen beim gemeinsamen Stopp.",
+      "Ich schliesse die Hand zum Schluss des letzten Tons."
+    ],
+    "warum": "Das Zeichen muss in dem Moment sichtbar sein, in dem die Stimmen verstummen sollen.",
+    "wechsel": "Hilf dem Chor nun mit einem Zeichen für den Anfang.",
+    "pruefen": "Ich hole mit der Hand aus. Auf die Bewegung nach unten singen wir alle den ersten Ton.",
+    "grenze": "Deinen Beitrag zum Chorklang kann die Gruppe erst in der Probe beurteilen.",
+    "begriff": "Schlusszeichen"
+  },
+  {
+    "code": "MU.1.A.1.g",
+    "klasse": 4,
+    "titel": "Mein Weg unter der Melodie",
+    "ziel": "Du hältst deine eigene Singstimme neben einer zweiten Melodie.",
+    "wissen": "Zweistimmigkeit entsteht hier, wenn zwei Gruppen verschiedene Tonfolgen zusammen singen. Ein vertrauter Ton kann dir nach einer Pause wieder in deine Stimme helfen.",
+    "auftrag": "Lerne die Folge auf «du». Gruppe zwei singt dazu E, G, E, Pause, G, F, E, Pause auf «la». Übt getrennt und singt dann zusammen.",
+    "motiv": "CEC-EDC-",
+    "tipp": "Merke dir, wo dein E zweimal vorkommt.",
+    "schritt": "Singe das E auf zwei allein vor. Stelle dir denselben Ton in der Pause für Schlag fünf vor.",
+    "beispiel": "Auf fünf singe ich wieder E, obwohl die andere Gruppe G singt. Ich gehe über D zu C zurück. So bleibe ich bei meiner Linie.",
+    "frage": "Beide Gruppen beginnen zusammen und singen einen Ton pro Schlag. Du singst D, D, C. Die anderen singen F, G, E. Was singst du bei ihrem G?",
+    "antworten": [
+      "Ich bleibe auf D.",
+      "Ich wechsle schon zu C."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich singe mein zweites D.",
+      "Mein zweiter Ton ist D."
+    ],
+    "warum": "Das G kommt an zweiter Stelle. Dort steht in deiner Stimme noch einmal D.",
+    "wechsel": "Tauscht die Stimmen. Findet einen Ton, der euch beim Wiedereinstieg hilft.",
+    "pruefen": "Nun singe ich oben. Das G auf zwei hilft mir, nach der Pause wieder G zu finden.",
+    "grenze": "Die App spielt eine Linie. Ob du sie gegen eine zweite hältst, zeigt das gemeinsame Singen.",
+    "begriff": "Zweistimmigkeit"
+  },
+  {
+    "code": "MU.1.A.1.h",
+    "klasse": 5,
+    "titel": "Blick zur Chorleitung",
+    "ziel": "Du reagierst beim Singen auf Zeichen für Einsatz, Tempo und Lautstärke.",
+    "wissen": "Das Tempo bestimmt, wie schnell der Puls geht. Die Dynamik beschreibt die Lautstärke und ihre Veränderungen. Die Leitung kann beides getrennt zeigen.",
+    "auftrag": "Lernt die Tonfolge in beiden Tempi. Singt sie ohne Gerät. Folgt den Zeichen der Lehrperson für den Start, den Puls und die Lautstärke.",
+    "motiv": "C-DFE-GE",
+    "tipp": "Klärt vorab, welche Hand was zeigt.",
+    "schritt": "Folgt rechts den Schlägen. Hält die Lehrperson die linke Hand tief, singt ihr leise. Beginnt erst auf das Startzeichen.",
+    "beispiel": "Ich setze auf das Nicken ein. Die rechte Hand schlägt schneller, die linke sinkt. Ich singe schneller und leiser, weil ich beide Zeichen beachte.",
+    "frage": "Die Leitung schlägt weiter gleich schnell und zeigt mehr Lautstärke an. Was änderst du?",
+    "antworten": [
+      "Ich singe kräftiger im selben Tempo.",
+      "Ich singe kräftiger und schneller."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich werde lauter und halte das Tempo.",
+      "Nur meine Lautstärke nimmt zu."
+    ],
+    "warum": "Der Abstand zwischen den Schlägen bleibt gleich. Die Änderung betrifft die Dynamik.",
+    "wechsel": "Leite eine zweite Runde mit einer neuen Kombination von Zeichen.",
+    "pruefen": "Ich nicke zum Start, schlage dann langsamer und hebe links die Hand. Die Gruppe singt langsamer und kräftiger.",
+    "grenze": "Ob du rechtzeitig auf wechselnde Zeichen reagierst, zeigt erst eine Probe mit Leitung.",
+    "begriff": "Dynamik"
+  },
+  {
+    "code": "MU.1.A.1.i",
+    "klasse": 6,
+    "titel": "Zwei Auftritte für ein Lied",
+    "ziel": "Du übst mit deiner Gruppe zwei Deutungen eines Liedes und vergleichst ihre Wirkung.",
+    "wissen": "Eine Interpretation ist eure Art, ein Stück zu gestalten. Wenn ihr nur ein Merkmal verändert, könnt ihr seine Wirkung gut vergleichen.",
+    "auftrag": "Nehmt die Tonfolge als gesungenes Vorspiel zu einem Klassenlied. Probt Vorspiel und Liedanfang zweimal im gleichen Tempo. Ändert nur die Lautstärke. Vergleicht die Wirkung.",
+    "motiv": "CGE-DFFC",
+    "tipp": "Legt fest, wo ihr nach jedem Durchgang genauer hinhört.",
+    "schritt": "Übt den Übergang zweimal. Singt ihn zuerst durchgehend leise und dann mit wachsender Lautstärke.",
+    "beispiel": "Wir treffen nach zwei Versuchen den Liedanfang gemeinsam. Leise wirkt er auf uns vorsichtig. Wenn wir kräftiger werden, klingt er für uns wie eine Einladung.",
+    "frage": "Zwei Gruppen wollen nur die Wirkung des Tempos vergleichen. Was bleibt beim zweiten Singen gleich?",
+    "antworten": [
+      "Die Geschwindigkeit bleibt gleich.",
+      "Die Lautstärke bleibt gleich."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Wir behalten die Lautstärke bei.",
+      "Wir singen gleich laut."
+    ],
+    "warum": "Das Tempo ist die Geschwindigkeit. Wenn ihr nur sie verändert, könnt ihr ihre Wirkung besser hören.",
+    "wechsel": "Vergleicht zwei Arten, den Schluss eures Liedes zu gestalten. Wählt eine und begründet sie.",
+    "pruefen": "Wir singen den Schluss einmal getrennt und einmal gebunden. Die verbundenen Töne passen für uns besser zum ruhigen Abschied.",
+    "grenze": "Welche Deutung andere überzeugt, erfahrt ihr durch Rückmeldungen nach dem Vortrag.",
+    "begriff": "Interpretation"
+  },
+  {
+    "code": "MU.1.B.1.1a",
+    "klasse": 1,
+    "titel": "Biene oder Eule",
+    "ziel": "Du probierst aus, wie verschieden deine Stimme klingen kann.",
+    "wissen": "Beim Summen liegen deine Lippen locker aufeinander. Öffnest du den Mund für ein «u», ändert sich der Klang.",
+    "auftrag": "Höre die Töne. Summe sie wie eine Biene. Singe sie dann auf «u» wie eine Eule. Was spürst du an den Lippen?",
+    "motiv": "CD-CED--",
+    "tipp": "Lege einen Finger leicht an deine Lippen.",
+    "schritt": "Summe nur das erste C. Öffne dann die Lippen ein wenig für das «u».",
+    "beispiel": "Beim Summen kribbelt es an meinen Lippen. Für das «u» mache ich sie rund und lasse eine Öffnung. So entsteht mein Eulenruf.",
+    "frage": "Wie machst du mit den Lippen ein summendes «m»?",
+    "antworten": [
+      "Ich lasse die Lippen weit offen.",
+      "Ich lege die Lippen locker zusammen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich schliesse die Lippen leicht.",
+      "Meine Lippen berühren sich."
+    ],
+    "warum": "Für das «m» treffen sich die Lippen. Trotzdem kannst du einen Ton hören.",
+    "wechsel": "Erfinde zwei Stimmen für ein kleines Tier und ein grosses Tier.",
+    "pruefen": "Die Maus singt bei mir auf «i». Der Bär singt dieselben Töne auf «o».",
+    "grenze": "Was du beim Summen spürst, kannst nur du selbst beschreiben.",
+    "begriff": "Summen"
+  },
+  {
+    "code": "MU.1.B.1.1b",
+    "klasse": 1,
+    "titel": "Duft in der Pause",
+    "ziel": "Du probierst mit der Lehrperson aus, wann du beim Singen Luft holen kannst.",
+    "wissen": "Beim Singen strömt Luft aus dir heraus. Eine Atempause gibt dir Zeit, wieder Luft zu holen.",
+    "auftrag": "Hört die Folge. Die Lehrperson zeigt, wie man an einer Blume schnuppert. Singt auf «lu». Stellt euch in der langen Pause die Blume vor.",
+    "motiv": "CDE--EDC",
+    "tipp": "Wann ist es in der Mitte still?",
+    "schritt": "Singt drei Töne. Lasst die Luft in der Pause ruhig einströmen. Singt dann weiter.",
+    "beispiel": "Nach dem ersten E hole ich ruhig Luft. Dafür habe ich zwei Schläge Zeit. So kann ich die letzten drei Töne in Ruhe singen.",
+    "frage": "Du singst zwei Töne. Dann sind zwei Schläge frei. Wann kannst du Luft holen, ohne einen Ton zu kürzen?",
+    "antworten": [
+      "Ich hole mitten im zweiten Ton Luft.",
+      "Ich hole nach dem zweiten Ton Luft."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich atme in der Pause ein.",
+      "Ich nutze die beiden freien Schläge."
+    ],
+    "warum": "In den zwei stillen Schlägen hat das Einatmen Platz.",
+    "wechsel": "Lasst die Lehrperson eine andere Pause zeigen. Probiert sie mit einem neuen Ruf aus.",
+    "pruefen": "Wir singen C und D, holen in der Pause Luft und singen D und C.",
+    "grenze": "Wie leicht dir das Luftholen fällt, spürst du beim Singen selbst.",
+    "begriff": "Atempause"
+  },
+  {
+    "code": "MU.1.B.1.1c",
+    "klasse": 2,
+    "titel": "Drei Töne im Garten",
+    "ziel": "Du erfindest und singst kleine Wege mit drei erlaubten Tönen.",
+    "wissen": "Der Tonraum hat hier einen Boden und ein Dach. C ist ganz unten, E ganz oben und D dazwischen.",
+    "auftrag": "Höre die Folge. Baue sie nach. Ändere die letzten drei Töne. Bleibe bei C, D und E. Singe deinen Weg auf «la».",
+    "motiv": "CDE-DCE-",
+    "tipp": "Du darfst einen Ton auch zweimal nehmen.",
+    "schritt": "Starte nach der Pause beim Dach. Gehe dann einen Schritt hinunter.",
+    "beispiel": "Ich singe nach der Pause E, D und D. Ich bleibe im Tonraum, weil kein Ton höher als E oder tiefer als C liegt.",
+    "frage": "Nimm die Töne D, E und F aus dem Klangraster. Welcher dieser drei Töne ist der höchste?",
+    "antworten": [
+      "F ist mein höchster Ton.",
+      "E ist mein höchster Ton."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das F.",
+      "F liegt am höchsten.",
+      "F"
+    ],
+    "warum": "Von D geht es über E noch eine Stufe höher zu F.",
+    "wechsel": "Gib deinem Garten ein höheres Dach. Erfinde und singe einen Weg hinauf und zurück.",
+    "pruefen": "Mein Dach ist F. Ich singe C, D, E, F, E, D und C.",
+    "grenze": "Die Tonwahl ist am Gerät sichtbar. Ob deine Stimme denselben Weg nimmt, zeigt das Singen.",
+    "begriff": "Tonraum"
+  },
+  {
+    "code": "MU.1.B.1.1d",
+    "klasse": 2,
+    "titel": "Melodie im Versteck",
+    "ziel": "Du merkst dir eine kurze Melodie und singst sie auswendig.",
+    "wissen": "Eine Tonfolge bleibt oft leichter im Kopf, wenn du sie in kleine Gruppen teilst. Eine Pause kann die Grenze zeigen.",
+    "auftrag": "Höre die Folge zweimal. Drehe dich vom Bildschirm weg. Singe alles auf «da» aus dem Kopf. Höre nach und vergleiche.",
+    "motiv": "CED-CEDC",
+    "tipp": "Höre auf den Anfang nach der Pause.",
+    "schritt": "Merke dir C, E und D. Welche drei Töne kommen danach wieder?",
+    "beispiel": "Ich singe C, E und D. Nach einem stillen Schlag singe ich die drei Töne wieder und hänge C an. Ich musste mir nur einen Zusatz merken.",
+    "frage": "Du hörst zweimal D, F und E. Beim zweiten Mal kommt am Ende noch ein D dazu. Wie endet die ganze Folge?",
+    "antworten": [
+      "Sie endet auf E.",
+      "Sie endet auf D."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der letzte Ton ist D.",
+      "Am Schluss höre ich D."
+    ],
+    "warum": "Nach dem zweiten E folgt noch der zusätzliche Ton D.",
+    "wechsel": "Ändere den letzten Ton und singe die neue Folge später auswendig.",
+    "pruefen": "Ich ersetze das letzte C durch E. Nach der Pause singe ich nun C, E, D und E.",
+    "grenze": "Das Nachbauen mit sichtbarer Vorlage zeigt noch nicht, ob du die Melodie auswendig singen kannst.",
+    "begriff": "Tonfolge"
+  },
+  {
+    "code": "MU.1.B.1.1e",
+    "klasse": 3,
+    "titel": "Was trägt den Ton?",
+    "ziel": "Du singst Vokale und Konsonanten so, dass man die Silben unterscheiden kann.",
+    "wissen": "Bei der Silbe «ma» beginnen die Lippen geschlossen. Das «m» ist ein Konsonant. Auf dem Vokal «a» kannst du den Ton offen weiterführen.",
+    "auftrag": "Höre die Folge. Singe vor der Pause auf «ma», danach auf «mi». Singe noch einmal und ändere nur das «m» zu «l». Was hörst du?",
+    "motiv": "CDF-DFEC",
+    "tipp": "Achte einmal auf den Anfang, einmal auf das Ende jeder Silbe.",
+    "schritt": "Singe dasselbe C auf «ma» und «la». Halte das «a» in beiden Fällen gleich lang.",
+    "beispiel": "Ich singe dreimal «ma» und viermal «mi». Dann singe ich «la» und «li». Der Beginn klingt anders, weil ich nun mit der Zunge ein «l» forme.",
+    "frage": "Du singst erst «nu» und dann «na». Was hat sich verändert?",
+    "antworten": [
+      "Der Vokal wechselt.",
+      "Der Konsonant wechselt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Aus «u» wird «a».",
+      "Der Selbstlaut ändert sich."
+    ],
+    "warum": "Am Anfang bleibt das «n». Erst beim Öffnen zum Vokal hörst du den Unterschied.",
+    "wechsel": "Erfinde ein Silbenpaar, bei dem nur der Anfang wechselt. Lass ein Kind die Silben erraten.",
+    "pruefen": "Ich singe «lo» und «mo». Mein Gegenüber erkennt beide Anfänge vor dem gleichen «o».",
+    "grenze": "Ob die Silben verständlich klingen, kann ein zuhörendes Kind prüfen.",
+    "begriff": "Vokal"
+  },
+  {
+    "code": "MU.1.B.1.1f",
+    "klasse": 4,
+    "titel": "Schlagzeug mit dem Mund",
+    "ziel": "Du verbindest gesungene Töne mit selbst erfundenen Schlagzeugklängen.",
+    "wissen": "Beim Beatboxen ahmst du Schlaginstrumente mit dem Mund nach. Ein kurzes «p» und ein feines «ts» klingen verschieden.",
+    "auftrag": "Höre die Folge. Summe die Töne mit. Setze in die erste Pause einen tief klingenden Mundlaut und in die zweite einen hellen. Tausche die Laute.",
+    "motiv": "CD-EFG-D",
+    "tipp": "Probiere beide Laute zuerst einzeln leise aus.",
+    "schritt": "Zähle auf den Schlägen drei und sieben mit den Fingern mit. Dort ist dein Mund frei.",
+    "beispiel": "Ich summe C und D, mache «p», summe E, F und G, mache «ts» und summe D. Nach dem Tausch klingt die erste Lücke heller.",
+    "frage": "Ein Kind möchte einen kurzen Beckenklang mit dem Mund nachahmen. Welche Wahl erzeugt einen zischenden Klang?",
+    "antworten": [
+      "Es summt ein langes «mmm».",
+      "Es spricht ein kurzes «tss»."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es zischt kurz.",
+      "Es macht ein kurzes «ts»."
+    ],
+    "warum": "Das «s» lässt Luft hörbar zischen. Beim Summen klingt ein Ton mit geschlossenen Lippen.",
+    "wechsel": "Erfinde für die beiden Pausen ein Gespräch zwischen zwei Trommeln.",
+    "pruefen": "Meine grosse Trommel macht «bum». Die kleine antwortet mit einem kurzen «tak».",
+    "grenze": "Das Gerät spielt die Grundfolge. Die Schlagzeugklänge erzeugst und vergleichst du selbst.",
+    "begriff": "Beatboxen"
+  },
+  {
+    "code": "MU.1.B.1.1g",
+    "klasse": 4,
+    "titel": "Einen Ton wiederfinden",
+    "ziel": "Du findest einen bequemen Ton und triffst ihn nach einem Sprung wieder.",
+    "wissen": "In einer angenehmen Stimmlage singst du mühelos. Ein Zielton bleibt leichter im Ohr, wenn du ihn vor dem Sprung einzeln singst.",
+    "auftrag": "Höre die Folge. Probiere mit der Lehrperson, wo du bequem singen kannst. Singe auf «no» und vergleiche das wiederkehrende E mit dem Vorbild.",
+    "motiv": "CEGE-CED",
+    "tipp": "Achte auf das E vor und nach dem hohen G.",
+    "schritt": "Singe zuerst nur E, G und E. Lass dir das letzte E in deiner Lage vorsingen und vergleiche.",
+    "beispiel": "Das E liegt für mich bequem. Nach dem G lande ich zuerst zu tief. Ich höre das E nochmals und singe den Sprung kleiner. Nun passen die Töne zusammen.",
+    "frage": "Im Klangraster willst du von F zurück zu D und landest bei C. Wohin musst du deinen Schlusston verschieben?",
+    "antworten": [
+      "Ich singe den Schlusston etwas tiefer.",
+      "Ich singe den Schlusston etwas höher."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich gehe von C hinauf zu D.",
+      "Ich korrigiere nach oben."
+    ],
+    "warum": "D liegt über C. Der Weg vom F nach unten war einen Schritt zu weit.",
+    "wechsel": "Wähle einen anderen bequemen Zielton. Kehre von oben und unten zu ihm zurück.",
+    "pruefen": "Ich nehme D und singe D, E, D, C und D. Mein Gegenüber vergleicht die drei D.",
+    "grenze": "Für eine sichere Einschätzung deiner Stimmlage braucht es mehrere Singversuche mit der Lehrperson.",
+    "begriff": "Stimmlage"
+  },
+  {
+    "code": "MU.1.B.1.1h",
+    "klasse": 5,
+    "titel": "Zwei Farben auf einem Ton",
+    "ziel": "Du wechselst beim Singen die Klangfarbe und hältst dabei die Tonhöhe.",
+    "wissen": "Die Klangfarbe kann hell oder dunkel wirken. Wenn du von «i» zu «u» wechselst, verändern sich Zunge und Lippen. Der Ton kann gleich hoch bleiben.",
+    "auftrag": "Baue die Tonfolge nach. Singe jedes Tonpaar erst auf «i», dann auf «u». Achte darauf, innerhalb eines Paares gleich laut und gleich hoch zu bleiben.",
+    "motiv": "CC-EE-GG",
+    "tipp": "Suche die drei Paare gleicher Töne.",
+    "schritt": "Beginne beim C. Runde für den zweiten Ton die Lippen. Vergleiche den Klang mit dem ersten C.",
+    "beispiel": "Ich singe bei jedem Paar zuerst «i» und dann «u». Das «u» klingt für mich dunkler. Beide Töne passen trotzdem zur gleichen Höhe der Vorlage.",
+    "frage": "Auf zwei gleich lauten F singt Lia erst «a» und dann «o». Was kann sie dabei verändern, ohne höher zu singen?",
+    "antworten": [
+      "Sie kann die Klangfarbe ändern.",
+      "Sie kann vom F zum G aufsteigen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie kann den Ton anders färben.",
+      "Sie kann die Klangfarbe wechseln."
+    ],
+    "warum": "Ein Wechsel des Vokals kann die Farbe ändern. Der Schritt von F zu G würde auch die Tonhöhe verändern.",
+    "wechsel": "Gestalte die Folge wie ein Gespräch zweier Figuren. Gib jeder eine eigene Klangfarbe.",
+    "pruefen": "Eine Figur singt auf «e», die andere antwortet auf «o». Beide bleiben jeweils beim gleichen Ton.",
+    "grenze": "Wie deutlich sich die Farben deiner Stimme unterscheiden, hörst du im direkten Vergleich beim Singen.",
+    "begriff": "Klangfarbe"
+  },
+  {
+    "code": "MU.1.B.1.2a",
+    "klasse": 1,
+    "titel": "Der Regen spricht",
+    "ziel": "Du erfindest Silben, die wie Regentropfen klingen.",
+    "wissen": "Mit Lautmalerei machst du ein Geräusch mit dem Mund nach. Ein kleiner Tropfen kann «tip» machen. Für eine Pfütze findest du vielleicht einen anderen Laut.",
+    "auftrag": "Höre die Folge. Sprich zum tiefen C wie ein grosser Tropfen. Erfinde für G einen kleinen Tropfen. Lass die Pausen still.",
+    "motiv": "CGG-C-GC",
+    "tipp": "Wie klingt Wasser auf einem Dach?",
+    "schritt": "Probiere «plom» für C und «tik» für G. Tausche einen Laut aus.",
+    "beispiel": "Ich spreche «plum», zweimal «tik», nach der Pause «plum» und am Ende «tik» und «plum». Das kurze «tik» klingt für mich wie ein kleiner Tropfen.",
+    "frage": "Ein Kind will eine Schlange nachmachen, die lange zischt. Was passt dazu?",
+    "antworten": [
+      "Es macht ein langes «sss».",
+      "Es macht ein kurzes «plopp»."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Es zischt lange.",
+      "Es zieht das «s» in die Länge."
+    ],
+    "warum": "Du kannst den Zischlaut «s» eine Weile weiterklingen lassen.",
+    "wechsel": "Gib der Folge die Sprache von zwei Tieren.",
+    "pruefen": "Bei C brummt mein Bär. Bei G piept mein Küken. In den Pausen schlafen beide.",
+    "grenze": "Wie deine erfundenen Laute klingen, hört jemand, wenn du sie vorsprichst.",
+    "begriff": "Lautmalerei"
+  },
+  {
+    "code": "MU.1.B.1.2b",
+    "klasse": 2,
+    "titel": "Reime auf leisen Pfoten",
+    "ziel": "Du sprichst einen Reim im Rhythmus der Töne.",
+    "wissen": "Bei einem Reim klingen die Enden ähnlich. Wenn du mit jeder Silbe einen Ton erwischst, hörst du den Rhythmus der Wörter.",
+    "auftrag": "Höre die Folge. Sprich dazu «Der Frosch springt. Der Spatz singt.» Setze jedes Wort auf einen Ton. Tippe in den Pausen leise weiter.",
+    "motiv": "CDE-CGE-",
+    "tipp": "Beide Sätze haben je drei kurze Wörter.",
+    "schritt": "Tippe viermal. Sprich beim dritten Tipp «springt». Der vierte Tipp bleibt ohne Wort.",
+    "beispiel": "Ich sage auf die ersten drei Töne «Der Frosch springt». Nach der Pause folgt «Der Spatz singt». Die Reimwörter landen beide beim E.",
+    "frage": "Du sprichst «Der Hund bellt» auf drei Schläge und machst auf vier Pause. Wann sagst du «bellt»?",
+    "antworten": [
+      "Ich sage es auf Schlag drei.",
+      "Ich sage es auf Schlag vier."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Wort kommt beim dritten Schlag.",
+      "Ich spreche «bellt» auf drei."
+    ],
+    "warum": "«Der» und «Hund» brauchen je einen Schlag. Für «bellt» bleibt der dritte vor der Pause.",
+    "wechsel": "Erfinde einen anderen Reim für zweimal drei Töne.",
+    "pruefen": "Ich spreche «Die Kuh lacht. Der Hahn wacht.» Nach jedem Satz bleibt ein Schlag frei.",
+    "grenze": "Ob deine Wörter im Rhythmus liegen, hörst du beim gemeinsamen Sprechen und Tippen.",
+    "begriff": "Reim"
+  },
+  {
+    "code": "MU.1.B.1.2c",
+    "klasse": 1,
+    "titel": "Wer ist da?",
+    "ziel": "Du sprichst dieselben Wörter mit verschiedenen Gefühlen.",
+    "wissen": "Deine Sprechstimme kann zeigen, ob du staunst oder müde bist. Dabei helfen die Höhe deiner Stimme und dein Tempo.",
+    "auftrag": "Höre die Töne. Sage in der langen Pause «Wer ist da?» Frage zuerst neugierig. Höre die Folge nochmals und frage nun schläfrig.",
+    "motiv": "CEG----C",
+    "tipp": "Stell dir eine Kiste vor, in der es raschelt.",
+    "schritt": "Hebe die Stimme aus Neugier am Ende etwas an. Lass dir bei der müden Frage Zeit.",
+    "beispiel": "Ich frage zuerst schnell und hell. Dann spreche ich langsam und weich. So klingen dieselben Wörter einmal wach und einmal müde.",
+    "frage": "Du sagst «Oh!» erst traurig und dann froh. Was ist gleich geblieben?",
+    "antworten": [
+      "Das Gefühl ist gleich geblieben.",
+      "Das Wort ist gleich geblieben."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich sage dasselbe Wort.",
+      "Beide Male sage ich «Oh»."
+    ],
+    "warum": "Du kannst mit einem einzigen Wort zwei Gefühle zeigen.",
+    "wechsel": "Sprecht zu zweit eine kurze Antwort. Lasst ein Kind das Gefühl erraten.",
+    "pruefen": "Ich sage «Ich bin es» ganz zaghaft. Mein Gegenüber hört meine leise Stimme und vermutet Angst.",
+    "grenze": "Wie deine Frage auf andere wirkt, erfährst du durch ihre Antwort.",
+    "begriff": "Sprechstimme"
+  },
+  {
+    "code": "MU.1.B.1.2d",
+    "klasse": 3,
+    "titel": "Ein Laut macht den Unterschied",
+    "ziel": "Du sprichst ähnlich klingende Wörter so deutlich, dass ein Kind sie unterscheiden kann.",
+    "wissen": "Bei der Artikulation formen Zunge und Lippen die Laute. In «Tisch» und «Fisch» entscheidet schon der erste Laut über das Wort.",
+    "auftrag": "Höre die Folge. Sprich in jede Pause eines der Wörter «Tisch» oder «Fisch». Lass ein Kind mit geschlossenen Augen die Reihenfolge nennen.",
+    "motiv": "CD-EF-G-",
+    "tipp": "Probiere die Anfänge langsam aus.",
+    "schritt": "Beim «f» berühren die oberen Zähne leicht die Unterlippe. Beim «t» löst sich die Zungenspitze hinter den oberen Zähnen.",
+    "beispiel": "Ich sage «Fisch», «Tisch» und «Tisch». Mein Gegenüber hört das «f» beim ersten Wort und erkennt danach zweimal das «t».",
+    "frage": "Du möchtest «Maus» und «Haus» klar unterscheiden. Welche Stelle musst du besonders deutlich sprechen?",
+    "antworten": [
+      "Ich spreche nur das letzte «s» deutlicher.",
+      "Ich spreche den ersten Laut deutlich."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich achte auf den Wortanfang.",
+      "Ich unterscheide das «m» vom «h»."
+    ],
+    "warum": "In beiden Wörtern klingt das Ende «aus» gleich. Der Anfang verrät das Wort.",
+    "wechsel": "Suche zwei Wörter, die sich am Ende unterscheiden. Spiele das Hörrätsel erneut.",
+    "pruefen": "Ich wähle «Bein» und «Beil». Das andere Kind hört am Schluss einmal «n» und einmal «l».",
+    "grenze": "Nur wer deine Wörter hört, kann dir sagen, welche Laute verständlich waren.",
+    "begriff": "Artikulation"
+  },
+  {
+    "code": "MU.1.B.1.2e",
+    "klasse": 4,
+    "titel": "Fliegende Zungen",
+    "ziel": "Du sprichst einen Zungenbrecher und erfindest einen eigenen mit ähnlichen Lauten.",
+    "wissen": "Bei einem Zungenbrecher folgen ähnliche Laute dicht aufeinander. Langsames Sprechen hilft, die Reihenfolge zuerst sicher zu lernen.",
+    "auftrag": "Höre die Töne. Sprich «Fünf flinke Fliegen fliegen» mit einer Silbe pro Ton. Nutze die Pause nach «flinke». Versuche es danach ohne Vorlage.",
+    "motiv": "CEF-GEDF",
+    "tipp": "Klopfe die Silben jedes Wortes einzeln.",
+    "schritt": "Vor der Pause brauchst du drei Silben. Danach folgen zweimal zwei. Achte auf das «fl».",
+    "beispiel": "Ich sage «Fünf flinke» und warte einen Schlag. Auf die vier letzten Töne spreche ich «Fliegen fliegen». So bleiben beide Endungen hörbar.",
+    "frage": "Du sprichst «Frische Früchte» mit einer Silbe pro Schlag. Wie viele Schläge brauchst du?",
+    "antworten": [
+      "Ich brauche vier Schläge.",
+      "Ich brauche zwei Schläge."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich klopfe viermal.",
+      "Vier Schläge reichen."
+    ],
+    "warum": "«Frische» und «Früchte» haben je zwei Silben. Die beiden Wörter brauchen zusammen vier Schläge.",
+    "wechsel": "Erfinde ohne Vorlage einen Zungenbrecher mit drei und vier Silben. Sprich ihn danach zur Folge.",
+    "pruefen": "Ich wähle «Drei flinke Frösche frieren». Die Pause trennt «Drei flinke» von «Frösche frieren».",
+    "grenze": "Wie klar die ähnlichen Laute bleiben, lässt sich nur beim Zuhören beurteilen.",
+    "begriff": "Zungenbrecher"
+  },
+  {
+    "code": "MU.1.B.1.2f",
+    "klasse": 5,
+    "titel": "Durch den Tunnel",
+    "ziel": "Du sprichst einen Satz rhythmisch und hältst den Puls auch ohne Begleitung.",
+    "wissen": "Der Puls ist der gleichmässige Schlag unter deinem Sprechen. Er geht in einer Sprechpause weiter. Ein leises Tippen kann ihn spürbar machen.",
+    "auftrag": "Sprich «Unser Zug fährt durch den Berg» zur Tonfolge. Beginne auf C und lasse die Pause frei. Wiederhole den Satz ohne Gerät und halte das Tempo.",
+    "motiv": "CFE-DGEC",
+    "tipp": "Zerlege «unser» in zwei Silben.",
+    "schritt": "Sprich «Unser Zug» auf die ersten drei Schläge. Tippe den vierten still. Beginne «fährt» auf fünf.",
+    "beispiel": "Ich tippe achtmal gleichmässig. Nach «Zug» lasse ich einen Schlag frei. Auch ohne Töne liegt «Berg» genau auf meinem achten Tipp.",
+    "frage": "Du sprichst auf eins, zwei und drei je eine Silbe. Du wartest zwei Schläge. Wann kommt die nächste Silbe?",
+    "antworten": [
+      "Sie kommt auf Schlag fünf.",
+      "Sie kommt auf Schlag sechs."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich spreche auf sechs weiter.",
+      "Die nächste Silbe beginnt beim sechsten Schlag."
+    ],
+    "warum": "Die ersten drei Schläge sind besetzt. Auf vier und fünf geht der Puls still weiter.",
+    "wechsel": "Verschiebe die Pause an eine andere Stelle im Satz. Vergleiche die Wirkung mit und ohne Begleitung.",
+    "pruefen": "Ich mache nach «fährt» Pause und ändere die Töne entsprechend. Jetzt wird der Ort nach der Lücke für mich wichtiger.",
+    "grenze": "Ob dein Puls ohne Begleitung gleichmässig bleibt, prüft ein Kind durch leises Mittippen.",
+    "begriff": "Puls"
+  },
+  {
+    "code": "MU.1.B.1.2g",
+    "klasse": 6,
+    "titel": "Wörter auf dem Beat",
+    "ziel": "Du rappst einen kurzen Satz mit Betonungen, die zu einem wiederkehrenden Rhythmus passen.",
+    "wissen": "Ein Groove kann aus einem wiederholten Muster mit starken und schwachen Schlägen entstehen. Beim Rappen kannst du wichtige Silben auf die starken Schläge legen.",
+    "auftrag": "Höre die zwei Hälften der Folge. Klopfe jeweils den ersten Schlag kräftiger. Rappe dazu «Heute zählt jeder Schritt» mit einer Silbe pro Ton. Vergleiche beide Tempi.",
+    "motiv": "CGE-CGE-",
+    "tipp": "Schaue, welche Wörter mit dem tiefen C anfangen.",
+    "schritt": "Rappe «Heute zählt» und lasse einen Schlag frei. Beginne «jeder» wieder mit einem Akzent.",
+    "beispiel": "Ich betone die erste Silbe von «Heute» und von «jeder». Beide fallen auf C. Im schnellen Tempo muss ich die Pausen bewusst mitzählen, damit der zweite Akzent sitzt.",
+    "frage": "Ein Groove hat alle vier Schläge einen Akzent. Der erste liegt auf zwei. Wo liegt der nächste?",
+    "antworten": [
+      "Der nächste Akzent liegt auf fünf.",
+      "Der nächste Akzent liegt auf sechs."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich betone Schlag sechs.",
+      "Auf sechs folgt die nächste Betonung."
+    ],
+    "warum": "Von zwei aus zählst du vier Schritte weiter über drei, vier und fünf bis sechs.",
+    "wechsel": "Wähle einen eigenen kurzen Alltagssatz. Verschiebe die Akzente und erkläre, wie sich der Sinn verändert.",
+    "pruefen": "Bei «Morgen fährt unser Bus» betone ich zuerst «Morgen» und «unser». Dann rücke ich «fährt» und «Bus» in den Vordergrund.",
+    "grenze": "Wie gut dein Sprechen mit dem Groove zusammenspielt, hört man im gemeinsamen Vortrag.",
+    "begriff": "Groove"
+  },
+  {
+    "code": "MU.1.C.1.a",
+    "klasse": 1,
+    "titel": "Wolken und Sonne",
+    "ziel": "Du hörst auf die Stimmung eines Liedes und singst passend mit.",
+    "wissen": "Die Stimmung sagt dir, wie sich Musik für dich anfühlt. Ein Lied kann dich zum Hüpfen bringen oder ganz ruhig machen.",
+    "auftrag": "Höre die Töne normal und schneller. Zeige mit dem Gesicht, wie sie auf dich wirken. Singe dann mit der Klasse ein ruhiges und ein fröhliches Lied.",
+    "motiv": "CF-ED-GC",
+    "tipp": "Wie würdest du ein müdes Kätzchen in den Schlaf singen?",
+    "schritt": "Summe die Töne einmal sanft und einmal munter. Nimm diese Stimmen in die beiden Lieder mit.",
+    "beispiel": "Die schnelle Folge macht mir Lust zu hüpfen. Ich singe im fröhlichen Lied munter mit. Beim ruhigen Lied singe ich weicher.",
+    "frage": "Ihr wollt ein Lied ganz sanft und leise beginnen. Wie singst du mit?",
+    "antworten": [
+      "Ich beginne mit einer leisen Stimme.",
+      "Ich beginne mit einem kräftigen Ruf."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich singe am Anfang leise.",
+      "Ich setze sanft ein."
+    ],
+    "warum": "Eine leise Stimme passt zu eurem Plan für den Anfang.",
+    "wechsel": "Wählt ein Lied, das spannend klingt. Zeigt die Spannung beim Singen.",
+    "pruefen": "Wir beginnen ganz leise und lassen unsere Stimmen kurz vor dem Ende lauter werden.",
+    "grenze": "Wie du die Stimmung erlebst, kannst du selbst erzählen und vorsingen.",
+    "begriff": "Stimmung"
+  },
+  {
+    "code": "MU.1.C.1.b",
+    "klasse": 2,
+    "titel": "Ein Spiel für die Pause",
+    "ziel": "Du singst ein bekanntes Kinderlied und zeigst das Spiel dazu.",
+    "wissen": "Bei einem Singspiel gehören Lied und Spiel zusammen. Ein Ton oder eine Pause kann anzeigen, wann eine Bewegung wechselt.",
+    "auftrag": "Wählt ein Singspiel vom Pausenplatz oder von zu Hause. Hört die Tonfolge als Startsignal. Klatscht in die Pausen. Singt und spielt danach zusammen.",
+    "motiv": "CG-EE-DC",
+    "tipp": "Welches Lied kennt ihr mit einer Bewegung?",
+    "schritt": "Übt erst das Klatschen auf drei und sechs. Besprecht, wer nach der Folge das Lied beginnt.",
+    "beispiel": "Wir klatschen zweimal in die Lücken. Dann beginnt ein Kind unser Kreisspiel. Wir singen mit und wechseln an der bekannten Stelle die Richtung.",
+    "frage": "In einem Singspiel tauscht ihr nach jeder Strophe die Plätze. Die erste Strophe läuft noch. Wann tauscht ihr zum ersten Mal?",
+    "antworten": [
+      "Wir tauschen am Ende der ersten Strophe.",
+      "Wir tauschen in der Mitte der ersten Strophe."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Wir warten bis zum Strophenende.",
+      "Nach der ersten Strophe wechseln wir."
+    ],
+    "warum": "Die ganze Strophe gehört zur ersten Runde. Erst danach ist der Tausch dran.",
+    "wechsel": "Macht aus einem Lied vom Schulweg ein neues Singspiel.",
+    "pruefen": "Wir singen unser Weglied im Sitzen. Beim wiederkehrenden Teil gehen zwei Finger über das Knie.",
+    "grenze": "Die Tonfolge gibt den Start. Ob ihr Lied und Spiel verbindet, sieht und hört eure Gruppe.",
+    "begriff": "Singspiel"
+  },
+  {
+    "code": "MU.1.C.1.c",
+    "klasse": 2,
+    "titel": "Drei Lieder im Kreis",
+    "ziel": "Du singst Kinderlieder in Mundart, in Standardsprache und aus einer weiteren Liedtradition mit.",
+    "wissen": "Mundart ist ein Dialekt. Für dasselbe Ding hörst du manchmal andere Wörter. Auf Berndeutsch heisst das Haus «Huus».",
+    "auftrag": "Wählt mit der Lehrperson drei passende Kinderlieder. Singt je den Anfang nach. Summt die Tonfolge zwischen den Liedern. Achtet auf die Wörter.",
+    "motiv": "CDG-E-CD",
+    "tipp": "Lasst euch ein ungewohntes Wort vorsprechen.",
+    "schritt": "Sprecht es langsam nach. Singt es danach an seiner Stelle im Lied.",
+    "beispiel": "Wir singen zuerst in Mundart und dann in Standardsprache. Vor dem dritten Lied aus einer Familie unserer Klasse üben wir ein neues Wort. So finden wir seine Aussprache beim Singen wieder.",
+    "frage": "Im ersten Lied hörst du «Huus», im zweiten «Haus». Welches Wort ist hier die Mundartform?",
+    "antworten": [
+      "«Haus» ist hier die Mundartform.",
+      "«Huus» ist die Mundartform."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das erste Wort ist Mundart.",
+      "«Huus» ist Mundart."
+    ],
+    "warum": "«Haus» ist die Form der deutschen Standardsprache. «Huus» ist eine mögliche Form in Mundart.",
+    "wechsel": "Lernt von einem Kind den Anfang eines anderen Kinderliedes. Übt ein Wort daraus.",
+    "pruefen": "Ein Kind singt uns einen Gruss vor. Wir sprechen ihn nach und singen ihn dann gemeinsam.",
+    "grenze": "Wie gut die Aussprache zum gewählten Lied passt, hört jemand, der es kennt.",
+    "begriff": "Mundart"
+  },
+  {
+    "code": "MU.1.C.1.d",
+    "klasse": 3,
+    "titel": "Lieder aus dem Gedächtnis",
+    "ziel": "Du rufst verschiedene Lieder ab und singst einen Kanon mit der Klasse.",
+    "wissen": "Dein Repertoire umfasst die Stücke, die du singen kannst. Ein Volkslied wird oft über viele Jahre weitergegeben. Einen Kanon beginnt ihr zeitlich versetzt.",
+    "auftrag": "Wählt ein Klassenlied, ein Volkslied und einen Kanon, die ihr kennt. Summt die Tonfolge als Übergang. Singt die Liedanfänge und den Kanon in zwei Gruppen.",
+    "motiv": "CEC-FGD-",
+    "tipp": "Schreibt nur die drei Titel auf Karten.",
+    "schritt": "Zieht eine Karte. Erinnert euch an den ersten Ton. Klärt beim Kanon den zweiten Einsatz.",
+    "beispiel": "Ich ziehe das Volkslied und singe den Anfang auswendig. Nach dem gesummten Übergang folgt das Klassenlied. Beim Kanon setze ich mit Gruppe zwei später ein.",
+    "frage": "Lea kennt zehn Liedtitel und kann vier dieser Lieder singen. Wie viele davon kann sie jetzt vorsingen?",
+    "antworten": [
+      "Sie kann vier Lieder vorsingen.",
+      "Sie kann zehn Lieder vorsingen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Lea kann vier davon singen.",
+      "Sie hat vier Lieder zum Vorsingen bereit."
+    ],
+    "warum": "Zu sechs Titeln fehlt ihr noch das Lied zum Vorsingen. Vier kann sie bereits zeigen.",
+    "wechsel": "Erweitere eure Karten um ein Lied für eine andere Gelegenheit. Probiere die neue Reihenfolge aus.",
+    "pruefen": "Ich ergänze ein Geburtstagslied. Nach dem Kanon summe ich den Übergang und stimme es an.",
+    "grenze": "Wie viel von einem ganzen Lied du beherrschst, lässt sich an seinem Anfang allein kaum erkennen.",
+    "begriff": "Repertoire"
+  },
+  {
+    "code": "MU.1.C.1.e",
+    "klasse": 4,
+    "titel": "Zwei Arten zu singen",
+    "ziel": "Du singst Ausschnitte aus zwei Musikstilen und zeigst einen hörbaren Unterschied.",
+    "wissen": "Ein Musikstil kann sich etwa im Rhythmus oder in der Art des Singens zeigen. Gebunden heisst, dass du die Töne fliessend verbindest.",
+    "auftrag": "Wählt mit der Lehrperson ein Kunstlied und einen Popsong aus dem Unterricht. Singt je einen Abschnitt nach eurem Vorbild. Übertragt einen Unterschied auf die Tonfolge.",
+    "motiv": "CDEF-GEC",
+    "tipp": "Hört nach, wo die Singstimme Töne verbindet oder trennt.",
+    "schritt": "Singt die ersten vier Töne auf «a» verbunden und danach einzeln auf «da». Was passt zu welchem Ausschnitt?",
+    "beispiel": "In unserem Kunstlied fliessen die Töne ineinander. Im gewählten Popsong hören wir kurze Akzente. Wir singen die Folge einmal gebunden und einmal mit deutlichen Anfängen.",
+    "frage": "Ein Kind singt drei Töne fliessend auf einem «o» ohne Lücken. Wie singt es diese Töne?",
+    "antworten": [
+      "Es singt die Töne gebunden.",
+      "Es trennt die Töne mit Pausen."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Töne sind verbunden.",
+      "Das Kind verbindet die drei Töne."
+    ],
+    "warum": "Die Stimme fliesst von einem Ton zum nächsten. Genau das hörst du beim gebundenen Singen.",
+    "wechsel": "Sucht in beiden Liedern eine Stelle, die ihr ähnlich singen könnt. Singt sie vor.",
+    "pruefen": "Wir finden in beiden Liedern einen leisen, gebundenen Schluss. Wir lassen die letzten Töne fliessend ausklingen.",
+    "grenze": "Zwei Ausschnitte zeigen einzelne Beispiele. Andere Lieder derselben Stile können anders klingen.",
+    "begriff": "Musikstil"
+  },
+  {
+    "code": "MU.1.C.1.f",
+    "klasse": 5,
+    "titel": "Wann wird dieses Lied gesungen?",
+    "ziel": "Du ordnest zwei Lieder ihrem kulturellen Anlass zu und singst eine Besonderheit jedes Liedes vor.",
+    "wissen": "Zum Kontext eines Liedes gehört, wer es wann und wozu singt. Ein Wechsel zwischen Einzelstimme und Gruppe lässt sich direkt beim Singen erleben.",
+    "auftrag": "Nehmt zwei Lieder aus verschiedenen Traditionen mit Angaben zum Anlass aus dem Klassenliederbuch. Singt je einen Abschnitt passend zum Vorbild. Nutzt die Tonfolge als Übergang.",
+    "motiv": "CFE-CG-D",
+    "tipp": "Sucht beim Liedtitel oder in den Begleittexten nach Hinweisen.",
+    "schritt": "Nennt zu jedem Lied einen belegten Anlass. Übt dann, wer an welcher Stelle singt.",
+    "beispiel": "Bei unserem Erntelied antworten alle einer Einzelstimme. Nach dem gesummten Übergang singen wir das Wiegenlied leise vor. Die Anlässe kennen wir aus dem Begleittext.",
+    "frage": "Im Liederbuch steht, dass ein Lied bei einem Lichterumzug gesungen wird. Seine Melodie klingt für dich ruhig. Welchen Anlass kannst du belegen?",
+    "antworten": [
+      "Belegt ist das Einschlafen.",
+      "Belegt ist der Lichterumzug."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Text nennt einen Lichterumzug.",
+      "Das Lied gehört laut Buch zu einem Lichterumzug."
+    ],
+    "warum": "Das Buch nennt den Anlass ausdrücklich. Dein Eindruck von der Melodie allein verrät ihn nicht.",
+    "wechsel": "Sucht ein drittes Lied zu einem Fest. Stellt vor dem Singen eine Besonderheit vor.",
+    "pruefen": "Laut Liedkarte begrüsst ein Kinderchor die Gäste. Wir übernehmen als Gruppe den gemeinsamen Gruss am Anfang.",
+    "grenze": "Die Tonfolge allein verrät weder die Herkunft noch den Anlass eines Liedes.",
+    "begriff": "Kontext"
+  },
+  {
+    "code": "MU.1.C.1.g",
+    "klasse": 6,
+    "titel": "Meine Wahl fürs Klassenkonzert",
+    "ziel": "Du singst Teile aktueller Songs und begründest deine persönliche Auswahl.",
+    "wissen": "Eine musikalische Vorliebe lässt sich an einer Stelle im Song erklären. Der Refrain ist ein Teil, der mehrmals wiederkehrt und oft leicht im Ohr bleibt.",
+    "auftrag": "Wählt mit der Klasse zwei aktuelle Songs. Singt je einen Ausschnitt. Probiert die Tonfolge in beiden Tempi als Vorspiel. Empfiehl einen Song und begründe deine Wahl musikalisch.",
+    "motiv": "C-DGFE-D",
+    "tipp": "An welcher Stelle möchtest du sofort mitsingen?",
+    "schritt": "Vergleiche bei beiden Songs den Verlauf der Melodie. Teste, welches Tempo der Folge zum gewählten Einstieg passt.",
+    "beispiel": "Ich wähle den zweiten Song. Sein Refrain springt erst hoch und fällt dann schrittweise ab. Diese Stelle singe ich besonders gern. Das schnelle Vorspiel passt zu unserem Einsatz.",
+    "frage": "Eine Band hat viele Fans. Du magst die langen ruhigen Töne ihres Songs. Welche Begründung nennt deine eigene musikalische Vorliebe?",
+    "antworten": [
+      "Mir gefallen die langen ruhigen Töne.",
+      "Die Band hat viele Fans."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich mag die langen Töne.",
+      "Die ruhigen Töne gefallen mir."
+    ],
+    "warum": "Die Töne beschreiben, was dich beim Hören anspricht. Die Zahl der Fans sagt etwas über die Beliebtheit der Band aus.",
+    "wechsel": "Lernt einen Vorschlag aus der Gruppe kennen. Singt eine Stelle und beschreibt, was euch daran auffällt.",
+    "pruefen": "Ich probiere den kurzen Refrain einer Mitschülerin aus. Die Pausen lassen uns Zeit für eine gemeinsame Bewegung.",
+    "grenze": "Was du am liebsten singst, entscheidest du. Deine Gruppe kann prüfen, ob deine Begründung zur Stelle passt.",
+    "begriff": "Refrain"
+  }
+]

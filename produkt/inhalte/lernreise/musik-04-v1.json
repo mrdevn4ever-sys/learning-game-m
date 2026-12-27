@@ -1,0 +1,597 @@
+[
+  {
+    "code": "MU.4.A.1.a",
+    "klasse": 1,
+    "titel": "Leise Pfoten",
+    "ziel": "Du passt dein Klatschen der Gruppe an.",
+    "wissen": "Das Tempo sagt dir, wie schnell die Schläge kommen. Auch in einer Pause läuft der Puls weiter.",
+    "auftrag": "Hört die Folge zu dritt. Zwei Kinder klatschen bei jedem Ton leise mit. Mach beim zweiten Hören mit. Spielt dann zur schnelleren Folge.",
+    "motiv": "EF-DG-EE",
+    "tipp": "Schau auf die Hände der anderen.",
+    "schritt": "Nicke im Puls. Lass die Hände bei den Lücken offen.",
+    "beispiel": "Ich klatsche leise bei den Tönen. Auf drei und sechs nicke ich nur. In der schnellen Runde nicke ich schneller. So bleiben wir zusammen.",
+    "frage": "Alle klatschen gleich schnell weiter, aber viel leiser. Wie passt du dich an?",
+    "antworten": [
+      "Ich klatsche langsamer und gleich laut.",
+      "Ich klatsche leiser und bleibe im Tempo."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich werde nur leiser.",
+      "Ich behalte das Tempo bei und klatsche leiser."
+    ],
+    "warum": "Die Abstände bleiben gleich. Nur die Lautstärke ändert sich.",
+    "wechsel": "Wie könnt ihr mit den Fingern gemeinsam wie Regen klingen?",
+    "pruefen": "Wir tippen bei jedem Ton auf die Knie. Wird der Regen leiser, tippe ich sanfter.",
+    "grenze": "Ob du die anderen noch hörst, merkt ihr beim gemeinsamen Spiel.",
+    "begriff": "Tempo"
+  },
+  {
+    "code": "MU.4.A.1.b",
+    "klasse": 1,
+    "titel": "Eine Welle rollt",
+    "ziel": "Du spielst mit anderen eine Welle aus leisen und lauten Schlägen.",
+    "wissen": "Ein Klang kann wachsen und wieder kleiner werden. Am Gipfel der Welle spielt ihr am lautesten.",
+    "auftrag": "Hört die Folge. Patscht zusammen bei jedem Ton auf die Beine. Beginnt leise. Werdet bis zum vierten Schlag lauter und danach leiser.",
+    "motiv": "EDFGF-DE",
+    "tipp": "Zählt die Schläge mit.",
+    "schritt": "Zeigt zuerst mit einer Hand, wie hoch die Welle steigt. Auf sechs ruht die Hand.",
+    "beispiel": "Wir patschen erst sacht. Beim G auf vier sind wir am lautesten. Auf fünf werden wir leiser. Nach der Pause enden wir ganz leise. So sinkt die Welle wieder.",
+    "frage": "Eine Lautstärkewelle hat ihren Gipfel auf Schlag zwei. Wann patscht ihr am lautesten?",
+    "antworten": [
+      "Wir patschen auf drei am lautesten.",
+      "Wir patschen auf zwei am lautesten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der zweite Schlag ist am lautesten.",
+      "Am lautesten spielen wir auf zwei."
+    ],
+    "warum": "Der Gipfel ist der lauteste Punkt der Welle.",
+    "wechsel": "Wie klingt die Welle mit einem späteren Gipfel? Spielt sie zusammen.",
+    "pruefen": "Wir werden bis zum F auf fünf lauter. Nach der Pause klingen die letzten Schläge leise.",
+    "grenze": "Ob alle denselben Gipfel treffen, hörst du erst mit der Gruppe.",
+    "begriff": "Gipfel"
+  },
+  {
+    "code": "MU.4.A.1.c",
+    "klasse": 2,
+    "titel": "Platz für die Trommel",
+    "ziel": "Du spielst eine Begleitung und hörst dabei auf die Melodie.",
+    "wissen": "Eine Begleitung kann die Lücken einer Melodie füllen. Zähle in Gedanken mit, damit du rechtzeitig einsetzt.",
+    "auftrag": "Hört die Folge zu zweit. Ein Kind spielt die Töne auf einem Stabspiel nach. Trommle nur in den Pausen dazu. Tauscht dann die Rollen.",
+    "motiv": "EGD-EFC-",
+    "tipp": "Höre auf den Platz nach jedem dritten Ton.",
+    "schritt": "Teile die acht Schläge in zwei Gruppen zu vier.",
+    "beispiel": "Ich trommle auf vier und acht. Da schweigt das Stabspiel. Mein Schlag endet, bevor der nächste Ton beginnt.",
+    "frage": "Eine Flöte schweigt auf zwei und fünf. Wann spielst du, wenn du genau diese Lücken füllen sollst?",
+    "antworten": [
+      "Ich spiele auf zwei und fünf.",
+      "Ich spiele auf drei und sechs."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich trommle beim zweiten und fünften Schlag.",
+      "Meine Einsätze sind auf zwei und fünf."
+    ],
+    "warum": "Auf drei und sechs spielt die Flöte schon wieder.",
+    "wechsel": "Wie könnt ihr einander mit zwei anderen Klängen abwechseln?",
+    "pruefen": "Ein Kind klatscht bei den Tönen der App. Ich schnippe in beiden Lücken.",
+    "grenze": "Die Antwort zeigt deine Einsatzzeiten. Ob du sie triffst, hört dein Gegenüber.",
+    "begriff": "Begleitung"
+  },
+  {
+    "code": "MU.4.A.1.d",
+    "klasse": 3,
+    "titel": "Das Muster bleibt",
+    "ziel": "Du hältst deine eigene Rhythmusstimme in einer Gruppe durch.",
+    "wissen": "Ein Ostinato ist ein kurzes Muster, das immer wiederkehrt. Die Melodie darüber darf sich ändern.",
+    "auftrag": "Hört die Folge. Ein Kind spielt die Melodie auf Klangstäben. Ein zweites klopft den Puls. Spiele dazu zweimal dasselbe Muster aus vier Schlägen auf den Knien. Übernimm dafür die ersten vier Plätze der Folge.",
+    "motiv": "E-GDFEC-",
+    "tipp": "Achte nur darauf, wann ein Ton kommt.",
+    "schritt": "Patsche auf eins, drei und vier. Beginne auf fünf von vorn.",
+    "beispiel": "Ich patsche auf eins, drei, vier und auf fünf, sieben, acht. Auf sechs bleibe ich still, obwohl die Melodie spielt. Mein Muster wiederholt sich genau.",
+    "frage": "Ein Dreiermuster hat Schläge auf eins und zwei. Auf drei ist Pause. Wann spielst du beim zweiten Durchgang, wenn du weiterzählst?",
+    "antworten": [
+      "Ich spiele auf vier und fünf.",
+      "Ich spiele auf fünf und sechs."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Meine Schläge liegen auf vier und fünf.",
+      "Ich spiele beim vierten und fünften Puls."
+    ],
+    "warum": "Nach drei beginnt die nächste Gruppe sofort mit vier.",
+    "wechsel": "Wie klingt ein Ostinato aus den letzten vier Plätzen? Spielt es unter der ganzen Melodie.",
+    "pruefen": "Ich patsche auf eins bis drei und fünf bis sieben. Auf vier und acht pausiere ich.",
+    "grenze": "Wie sicher du die Stimme neben den anderen hältst, zeigt erst das Zusammenspiel.",
+    "begriff": "Ostinato"
+  },
+  {
+    "code": "MU.4.A.1.e",
+    "klasse": 5,
+    "titel": "Schritte im Schnee",
+    "ziel": "Du passt Tempo und Ausdruck deines Instruments der Klasse an.",
+    "wissen": "Der Ausdruck hängt auch vom Anschlag ab. Ein sanfter Anschlag kann bei raschem Tempo immer noch vorsichtig wirken.",
+    "auftrag": "Hört die Folge normal und schneller. Die Klasse spielt sie auf Stabspielen wie vorsichtige Schritte. Begleite auf einer Handtrommel bei jedem Ton. Achte in beiden Runden auf Tempo und Ausdruck.",
+    "motiv": "ED-GFE-C",
+    "tipp": "Höre auf die Abstände und die Stärke der Schläge.",
+    "schritt": "Tippe erst mit einer Fingerspitze. Nimm den Puls auch durch die beiden Pausen mit.",
+    "beispiel": "Ich tippe auf eins, zwei, vier, fünf, sechs und acht. In Runde zwei folgen die Schläge rascher. Ich bleibe leise, damit die Schritte vorsichtig klingen.",
+    "frage": "Eine Gruppe spielt plötzlich kräftiger, behält aber den Puls bei. Wie folgst du beiden Vorgaben?",
+    "antworten": [
+      "Ich schlage kräftiger im selben Tempo an.",
+      "Ich schlage gleich stark in höherem Tempo an."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich werde lauter und halte das Tempo.",
+      "Ich spiele kräftiger bei gleichem Puls."
+    ],
+    "warum": "Die Kraft des Anschlags ändert sich. Die Zeit zwischen den Pulsschlägen bleibt gleich.",
+    "wechsel": "Wie würdet ihr die Folge als selbstbewussten Auftritt spielen?",
+    "pruefen": "Wir spielen im normalen Tempo mit deutlichen Akzenten auf eins und fünf. Die Trommel übernimmt beide Akzente.",
+    "grenze": "Ob deine Trommel die Klasse überdeckt, lässt sich nur beim Spielen beurteilen.",
+    "begriff": "Anschlag"
+  },
+  {
+    "code": "MU.4.A.1.f",
+    "klasse": 6,
+    "titel": "Zwei Gesichter einer Szene",
+    "ziel": "Du vergleichst zwei Deutungen eines Gruppenstücks und spielst eure Wahl.",
+    "wissen": "Bei einer Interpretation entscheiden die Spielenden, wie ein Stück wirken soll. Schon bei gleichem Tempo kann die Art des Anschlags die Wirkung ändern.",
+    "auftrag": "Übt die Appfolge auf einem Stabspiel. Eine Trommel begleitet die Schläge eins und fünf. Spielt die Szene einmal zögernd und einmal entschlossen. Vergleicht die Wirkung und spielt eure Wahl nochmals.",
+    "motiv": "EFG-D-CE",
+    "tipp": "Lasst die Töne und Pausen in beiden Fassungen gleich.",
+    "schritt": "Versucht zuerst sehr weiche Schläge. Betont danach den Beginn jeder Hälfte.",
+    "beispiel": "Erst spielen wir sacht. Die Pausen wirken wie kleine Zweifel. Dann betonen beide Instrumente eins und fünf kräftig. Das klingt entschlossen. Für den Aufbruch spielen wir die zweite Fassung erneut.",
+    "frage": "Zwei Fassungen sollen sich nur im Tempo unterscheiden. Was bleibt bei der zweiten Probe gleich?",
+    "antworten": [
+      "Lautstärke und Betonungen bleiben gleich.",
+      "Die Geschwindigkeit bleibt gleich."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Wir behalten Lautstärke und Akzente bei.",
+      "Wir ändern nur die Geschwindigkeit."
+    ],
+    "warum": "Das Tempo beschreibt die Geschwindigkeit. Bleibt alles andere gleich, könnt ihr seine Wirkung gut vergleichen.",
+    "wechsel": "Wie gestaltet ihr dieselben Stimmen für eine heimliche Rückkehr?",
+    "pruefen": "Wir spielen weich und werden zum Schluss leiser. Die Trommel bleibt hörbar, tritt aber zurück.",
+    "grenze": "Welche Deutung das Publikum erkennt, erfahrt ihr durch Rückmeldungen nach dem Spiel.",
+    "begriff": "Interpretation"
+  },
+  {
+    "code": "MU.4.B.1.1a",
+    "klasse": 1,
+    "titel": "Papier macht Musik",
+    "ziel": "Du lockst zwei verschiedene Klänge aus einem Blatt Papier.",
+    "wissen": "Ein Blatt kann rascheln oder knistern. Die Spielweise macht den Unterschied. Du kannst es schütteln oder in der Hand knüllen.",
+    "auftrag": "Probiere beide Klänge aus. Höre die Folge. Spiele bis zur langen Lücke einen Klang zu jedem Ton. Wechsle danach zum anderen Klang.",
+    "motiv": "EFC--DG-",
+    "tipp": "Höre, wann es zweimal still bleibt.",
+    "schritt": "Schüttle das Blatt dreimal. Knülle es dann in zwei kleinen Schritten.",
+    "beispiel": "Ich schüttle das Blatt auf eins, zwei und drei. Nach zwei stillen Schlägen drücke ich es auf sechs und sieben zusammen. Erst raschelt es, dann knistert es.",
+    "frage": "Nina möchte hören, was die Spielweise an einem Becher ändert. Wie geht sie vor?",
+    "antworten": [
+      "Sie beklopft zwei verschiedene Becher gleich.",
+      "Sie reibt und beklopft denselben Becher."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie spielt denselben Becher auf zwei Arten.",
+      "Sie reibt den Becher und klopft dann darauf."
+    ],
+    "warum": "Beim selben Becher kannst du hören, was deine Hände am Klang ändern.",
+    "wechsel": "Welche zwei Klänge findest du mit einer Kartonschachtel? Spiele sie zur Folge.",
+    "pruefen": "Ich streiche zuerst über den Deckel. Nach der Lücke klopfe ich an die Seite.",
+    "grenze": "Wie dein Blatt wirklich klingt, hörst du beim Ausprobieren.",
+    "begriff": "Spielweise"
+  },
+  {
+    "code": "MU.4.B.1.1b",
+    "klasse": 2,
+    "titel": "Geheime Zeichen",
+    "ziel": "Du erfindest Klangzeichen und spielst nach einer Zeichnung.",
+    "wissen": "Ein Klangzeichen zeigt, was du spielen sollst. Wenn alle seine Bedeutung kennen, können sie dieselbe Zeichnung spielen.",
+    "auftrag": "Ein Punkt heisst klopfen. Ein leeres Feld heisst warten. Zeichne zur Folge acht Felder. Erfinde für das hohe G ein Zeichen zum Rasseln. Spiele nach dem Blatt.",
+    "motiv": "E-GDE-GC",
+    "tipp": "Markiere zuerst die beiden Pausen.",
+    "schritt": "Lass zwei und sechs leer. Zeichne für G zum Beispiel einen Stern.",
+    "beispiel": "Ich zeichne Punkte auf eins, vier, fünf und acht. Sterne stehen auf drei und sieben. Dort rassle ich, weil ich G höre. Zwei und sechs bleiben still.",
+    "frage": "Ein Kreis heisst klatschen. Eine Welle heisst reiben. Was spielst du bei zwei Kreisen und einer Welle?",
+    "antworten": [
+      "Ich reibe zweimal die Hände und klatsche dann.",
+      "Ich klatsche zweimal und reibe dann die Hände."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Nach zweimal Klatschen reibe ich die Hände.",
+      "Ich klatsche zweimal und reibe danach."
+    ],
+    "warum": "Jeder Kreis steht für ein Klatschen. Die Welle kommt zuletzt.",
+    "wechsel": "Wie könntest du das C am Ende mit einem neuen Zeichen hervorheben?",
+    "pruefen": "Ich male ein Dreieck ins letzte Feld. Dort spiele ich die Triangel.",
+    "grenze": "Ob ein anderes Kind deine Zeichen versteht, zeigt sich beim Tausch der Blätter.",
+    "begriff": "Klangzeichen"
+  },
+  {
+    "code": "MU.4.B.1.1c",
+    "klasse": 2,
+    "titel": "Die Maus an der Tür",
+    "ziel": "Du erzählst mit Instrumenten, wie eine Maus zuerst schleicht und dann flieht.",
+    "wissen": "Mit einem Instrument kannst du eine Stimmung zeigen. Ein leises Schaben kann vorsichtig wirken. Ein kräftiger Schlag kann überraschen.",
+    "auftrag": "Höre die Folge. Spiele die ersten drei Töne als Schritte der Maus. Nach der Pause knallt die Tür. Die Maus läuft weg. Nutze eine Rassel und eine Trommel.",
+    "motiv": "EDE-GFDC",
+    "tipp": "Wann kommt der erste Ton nach der Pause?",
+    "schritt": "Probiere für die Tür einen Trommelschlag beim G.",
+    "beispiel": "Ich bewege die Rassel dreimal sacht. Auf vier warte ich. Beim G schlage ich die Trommel. Zu den letzten drei Tönen rassle ich kräftig. So hört man den Schreck.",
+    "frage": "Eine Geschichte beginnt mit zwei stillen Schlägen. Gleich danach klingt eine Glocke. Wann spielst du sie?",
+    "antworten": [
+      "Ich spiele sie auf zwei.",
+      "Ich spiele sie auf drei."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Glocke klingt beim dritten Schlag.",
+      "Ich warte bis zum dritten Schlag."
+    ],
+    "warum": "Eins und zwei gehören noch zur Stille. Danach kommt das Zeichen der Glocke.",
+    "wechsel": "Wie klingt die Szene, wenn die Maus nach der Pause einschläft?",
+    "pruefen": "Die Trommel bleibt still. Ich rassle nach der Pause immer leiser, bis die Maus schläft.",
+    "grenze": "Welche Geschichte andere heraushören, können sie dir nach dem Spiel erzählen.",
+    "begriff": "Stimmung"
+  },
+  {
+    "code": "MU.4.B.1.1d",
+    "klasse": 3,
+    "titel": "Eine Antwort aus Holz",
+    "ziel": "Du vereinbarst eine Spielregel und antwortest spontan auf einen Klang.",
+    "wissen": "Bei einer Improvisation erfindest du die Musik beim Spielen. Eine gemeinsame Regel hilft dir zu hören, wann du antworten kannst.",
+    "auftrag": "Hört die Folge zu zweit. Nutzt die zwei Lücken für ein Gespräch mit Holzklängen. Legt fest, wer fragt und was die Antwort übernehmen soll. Erfindet die Schläge erst beim Spielen.",
+    "motiv": "EF--DG--",
+    "tipp": "In jede Lücke passen zwei Schläge.",
+    "schritt": "Ein Kind klopft auf drei und vier. Das andere antwortet auf sieben und acht. Einigt euch etwa auf gleiche Lautstärke.",
+    "beispiel": "Wir übernehmen die Lautstärke. Ich klopfe zweimal leise auf Holz. Auf sieben und acht antwortet das andere Kind leise mit Klanghölzern. Der Klang darf wechseln.",
+    "frage": "Eure Regel lautet, dass die Antwort nur den letzten Klang wiederholt. Du hörst Klatschen und dann Schnippen. Wie antwortest du?",
+    "antworten": [
+      "Ich klatsche einmal.",
+      "Ich schnippe einmal."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich wiederhole das Schnippen.",
+      "Ich antworte mit einem Schnippen."
+    ],
+    "warum": "Du hast zuletzt das Schnippen gehört. Nur dieser Klang gehört in die Antwort.",
+    "wechsel": "Welche neue Regel lässt euch beim Antworten eine eigene Idee einbauen?",
+    "pruefen": "Wir übernehmen den ersten Klang und erfinden den zweiten frei. Auf zweimal Klopfen antworte ich mit Klopfen und Reiben.",
+    "grenze": "Ob deine Antwort wirklich spontan entsteht, zeigt sich erst im Wechselspiel.",
+    "begriff": "Improvisation"
+  },
+  {
+    "code": "MU.4.B.1.1e",
+    "klasse": 4,
+    "titel": "Zwei Spuren auf Papier",
+    "ziel": "Du zeichnest eine Klangpartitur und spielst sie mit einem anderen Kind.",
+    "wissen": "Eine Partitur zeigt mehrere Stimmen untereinander. Was in derselben Spalte steht, erklingt zur gleichen Zeit.",
+    "auftrag": "Hört die Folge. Zeichnet acht Spalten und je eine Zeile für Trommel und Rassel. Verteilt die Töne auf die Instrumente. Spielt bei genau einem Ton gemeinsam. Lasst die Pausen frei. Führt die Zeichnung auf.",
+    "motiv": "ED-GFC-E",
+    "tipp": "Markiert zuerst alle stillen Spalten.",
+    "schritt": "Setze in Spalte vier für beide Instrumente ein Zeichen. Verteile die übrigen Töne.",
+    "beispiel": "Ich zeichne oben Trommelpunkte auf eins, vier und sechs. Unten stehen Rasselsterne auf zwei, vier, fünf und acht. Wir treffen uns beim G. Drei und sieben bleiben leer.",
+    "frage": "In einem Plan hat die Flöte Zeichen auf eins, drei und fünf. Die Trommel spielt auf zwei, drei und vier. Wo spielen beide?",
+    "antworten": [
+      "Beide spielen auf vier.",
+      "Beide spielen auf drei."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie treffen sich auf drei.",
+      "Der gemeinsame Einsatz ist beim dritten Schlag."
+    ],
+    "warum": "Nur die dritte Spalte enthält in beiden Zeilen ein Zeichen.",
+    "wechsel": "Wie änderst du die Partitur für einen gemeinsamen Schluss ohne weiteres Treffen?",
+    "pruefen": "Ich verschiebe den Trommelpunkt von vier nach acht. Auf vier spielt jetzt nur die Rassel. Auf acht spielen beide.",
+    "grenze": "Ob die Zeichen beim Spielen gut lesbar sind, könnt ihr erst in der Probe feststellen.",
+    "begriff": "Partitur"
+  },
+  {
+    "code": "MU.4.B.1.1f",
+    "klasse": 5,
+    "titel": "Mut und Zweifel",
+    "ziel": "Du erfindest zwei gegensätzliche Stimmungen und machst den Unterschied hörbar.",
+    "wissen": "Ein Kontrast entsteht, wenn sich Klänge deutlich unterscheiden. Du kannst etwa einen festen Trommelschlag einem zarten Streichen über das Fell gegenüberstellen.",
+    "auftrag": "Höre die Tonfolge zweimal. Erfinde dazu auf einer Trommel zuerst eine mutige und dann eine unsichere Begleitung. Spiele in beiden Fassungen nur bei den Tönen. Erkläre zwei Unterschiede.",
+    "motiv": "ECF-EG-D",
+    "tipp": "Probiere die Handfläche und die Fingerspitzen aus.",
+    "schritt": "Verändere die Stärke und die Art, wie du das Fell berührst.",
+    "beispiel": "Für Mut schlage ich bei jedem Ton kräftig mit der Handfläche an. Für Zweifel streiche ich mit den Fingerspitzen leise über das Fell. Das weiche Geräusch hebt sich vom deutlichen Schlag ab.",
+    "frage": "Wie spielst du dasselbe Muster zweimal mit einem Unterschied nur in der Lautstärke?",
+    "antworten": [
+      "Ich klopfe zweimal gleich laut und beim zweiten Mal schneller.",
+      "Ich klopfe einmal leise und einmal kräftig im selben Puls."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich klopfe gleich schnell, zuerst leise, dann laut.",
+      "Ich ändere nur die Lautstärke."
+    ],
+    "warum": "Die Stärke des Klopfens ändert sich. Die Schläge folgen einander gleich schnell.",
+    "wechsel": "Wie stellst du mit einem anderen Instrument Ruhe und Unruhe gegenüber?",
+    "pruefen": "Ich neige eine Rassel sanft zu jedem Ton. Dann schüttle ich sie ruckartig. Die zweite Fassung wirkt auf mich unruhig.",
+    "grenze": "Ob andere dieselben Gefühle erkennen, bleibt auch bei deutlichen Gegensätzen offen.",
+    "begriff": "Kontrast"
+  },
+  {
+    "code": "MU.4.B.1.2a",
+    "klasse": 4,
+    "titel": "Klatschen im Popbeat",
+    "ziel": "Du übernimmst ein Rhythmusmuster in der App und erfindest eine eigene Variante.",
+    "wissen": "Beim Backbeat betont man in einer Vierergruppe den zweiten und vierten Schlag. In vielen Popstücken hörst du dort eine Trommel oder ein Klatschen.",
+    "auftrag": "Baue die Folge nach. Zähle zweimal bis vier und klatsche jeweils auf zwei und vier. Verschiebe dann in jeder Hälfte die Pause um einen Platz. Klatsche wieder dazu.",
+    "motiv": "E-GDEF-C",
+    "tipp": "Zähle die zweite Hälfte wieder ab eins.",
+    "schritt": "Klatsche auf den Plätzen zwei, vier, sechs und acht. Für die Variante kannst du beide Pausen nach rechts schieben.",
+    "beispiel": "Ich tausche die Plätze zwei und drei sowie sieben und acht. Jetzt schweigt die App auf drei und acht. Ich klatsche noch immer auf zwei, vier, sechs und acht. Der Backbeat bleibt erhalten.",
+    "frage": "Ein Popbeat dauert drei Vierergruppen. Wie oft klatschst du insgesamt, wenn du in jeder Gruppe auf zwei und vier klatschst?",
+    "antworten": [
+      "Ich klatsche sechsmal.",
+      "Ich klatsche dreimal."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Insgesamt klatsche ich sechsmal.",
+      "Es sind sechs Klatscher."
+    ],
+    "warum": "Jede der drei Gruppen enthält zwei Klatscher. Zweimal drei ergibt sechs.",
+    "wechsel": "Wie legst du die Pausen so, dass jedes zweite Klatschen allein klingt?",
+    "pruefen": "Ich setze die Pausen auf vier und acht. Auf zwei und sechs erklingt auch ein Ton.",
+    "grenze": "Ob dein Klatschen genau zum Beat passt, prüfst du beim Mitspielen.",
+    "begriff": "Backbeat"
+  },
+  {
+    "code": "MU.4.B.1.2b",
+    "klasse": 5,
+    "titel": "Der Sprung im Klanglabor",
+    "ziel": "Du veränderst eine elektronische Tonfolge gezielt und beschreibst die Wirkung.",
+    "wissen": "Ändere bei einem Klangversuch jeweils eine Eigenschaft. So hörst du, ob die Tonhöhe oder das Tempo den Unterschied macht.",
+    "auftrag": "Höre die Folge normal und schneller. Kehre zum normalen Tempo zurück. Ersetze in deiner Variante nur den zweiten Ton durch G. Vergleiche beide Versuche mit dem Original.",
+    "motiv": "EC-DFFGE",
+    "tipp": "Achte auf den Weg vom ersten zum zweiten Ton.",
+    "schritt": "Spiele die beiden Anfänge E und C sowie E und G gleich schnell ab.",
+    "beispiel": "Auch im schnellen Tempo fällt die Melodie von E nach C. In meiner Variante steigt sie von E nach G. Die Pause bleibt auf drei, weil ich nur Ton zwei ändere.",
+    "frage": "Du möchtest nur die Wirkung einer Pause auf Platz fünf prüfen. Was änderst du in einer Folge mit acht Tönen?",
+    "antworten": [
+      "Ich ersetze den fünften Ton durch eine Pause und erhöhe das Tempo.",
+      "Ich ersetze nur den fünften Ton durch eine Pause."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich lasse nur den Ton auf fünf weg.",
+      "Nur auf fünf setze ich eine Pause."
+    ],
+    "warum": "Wenn du auch schneller spielst, könntest du die Wirkung der Pause und die Wirkung des Tempos verwechseln.",
+    "wechsel": "Wie lässt du das Ende bei gleichem Tempo in eine andere Richtung laufen?",
+    "pruefen": "Ich ersetze das letzte E durch G und das G davor durch F. Jetzt steigt der Schluss von F nach G.",
+    "grenze": "In dieser App kannst du die Klangfarbe des Instruments nicht wechseln.",
+    "begriff": "Klangversuch"
+  },
+  {
+    "code": "MU.4.B.1.2c",
+    "klasse": 6,
+    "titel": "Bass und Melodie am Keyboard",
+    "ziel": "Du probierst am Keyboard zwei Spielweisen für eine Popbegleitung aus.",
+    "wissen": "Ein Keyboard kann verschiedene Klänge erzeugen. Eine Basslinie bildet oft die tiefe Stimme eines Popstücks. Links auf der Klaviatur findest du die tieferen Töne.",
+    "auftrag": "Höre die Folge. Spiele sie auf einem Keyboard mit Klavierklang nach. Wähle dann einen Bassklang und spiele nur die Töne auf eins und fünf in tiefer Lage zur App. Vergleiche beide Rollen.",
+    "motiv": "EG-FDC-E",
+    "tipp": "Suche zuerst die beiden Anfänge der Vierergruppen.",
+    "schritt": "Finde das E und das D weiter links. Spiele jedes nur einmal pro Durchgang.",
+    "beispiel": "Mit Klavierklang spiele ich E, G, Pause, F, D, C, Pause und E. Als Bass spiele ich tiefes E auf eins und tiefes D auf fünf. Die wenigen tiefen Töne markieren beide Anfänge.",
+    "frage": "Du willst dieselbe Melodie auf dem Keyboard eine Oktave tiefer mit derselben Klangfarbe spielen. Wohin gehst du mit der Hand?",
+    "antworten": [
+      "Ich spiele dieselben Tonnamen weiter rechts.",
+      "Ich spiele dieselben Tonnamen weiter links."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich wechsle nach links in eine tiefere Lage.",
+      "Nach links.",
+      "Links."
+    ],
+    "warum": "Die Tasten für tiefere Töne liegen links. Die Klangwahl bleibt dabei unverändert.",
+    "wechsel": "Welche zusätzliche Bassnote würdest du ausprobieren? Spiele mit und ohne sie.",
+    "pruefen": "Ich füge auf sechs ein tiefes C ein. So folgt der Bass kurz der Bewegung von D nach C.",
+    "grenze": "Die Klangwahl und das Spiel auf den Tasten kannst du nur am Keyboard üben.",
+    "begriff": "Basslinie"
+  },
+  {
+    "code": "MU.4.C.1.a",
+    "klasse": 1,
+    "titel": "Ein Becher wird zur Trommel",
+    "ziel": "Du machst aus einem Becher ein Instrument.",
+    "wissen": "Eine Trommel braucht eine Fläche, die beim Klopfen schwingt. Bei deiner Bechertrommel kann das der Boden sein.",
+    "auftrag": "Stelle einen leeren Plastikbecher mit der Öffnung nach unten auf den Tisch. Tippe auf den Boden. Höre die Folge. Spiele mit der Bechertrommel bei jedem E mit.",
+    "motiv": "E-CDE-EG",
+    "tipp": "Suche den Klang vom Anfang wieder.",
+    "schritt": "Tippe mit einem Finger. Höre besonders auf den Ton nach dem D.",
+    "beispiel": "Ich tippe auf eins, fünf und sieben. Dort höre ich jedes Mal das E. Der Becher klingt bei jedem Tipp wie eine kleine Trommel.",
+    "frage": "Du baust eine Trommel aus einer geschlossenen Schachtel. Was machst du mit dem Deckel, damit er klingt?",
+    "antworten": [
+      "Ich klopfe leicht darauf.",
+      "Ich lege die Hand ruhig darauf."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich tippe auf den Deckel.",
+      "Ich trommle mit den Fingern darauf."
+    ],
+    "warum": "Der kleine Stoss setzt den Deckel in Bewegung. So entsteht ein Klang.",
+    "wechsel": "Was kannst du noch als Trommel spielen? Begleite damit die letzten beiden Töne.",
+    "pruefen": "Ich drehe eine leere Kunststoffdose um. Bei E und G tippe ich auf den Boden.",
+    "grenze": "Ob dein Becher gut klingt, kannst du nur am echten Becher hören.",
+    "begriff": "Bechertrommel"
+  },
+  {
+    "code": "MU.4.C.1.b",
+    "klasse": 2,
+    "titel": "Das klingende Dreieck",
+    "ziel": "Du benennst zwei Instrumente und spielst sorgfältig darauf.",
+    "wissen": "Die Triangel ist ein Dreieck aus Metall. An der Schlaufe kann sie frei klingen. Klanghölzer sind zwei Holzstäbe, die du leicht gegeneinanderschlägst.",
+    "auftrag": "Hört die Folge zu zweit. Nennt eure Instrumente. Ein Kind spielt bei jedem E die Klanghölzer. Das andere spielt beim letzten Ton die Triangel. Tauscht danach.",
+    "motiv": "EDE-EC-G",
+    "tipp": "Sucht zuerst das Instrument mit der Schlaufe.",
+    "schritt": "Halte die Triangel an der Schlaufe. Tippe sie mit dem Schlägel sanft an.",
+    "beispiel": "Ich spiele die Klanghölzer auf eins, drei und fünf. Beim G auf acht klingt die Triangel. Wir schlagen sacht an und legen beide Instrumente behutsam ab.",
+    "frage": "Du willst das Metalldreieck lange nachklingen lassen. Wo hältst du es fest?",
+    "antworten": [
+      "Ich umklammere eine Seite aus Metall.",
+      "Ich halte die Triangel an der Schlaufe."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich fasse die Schlaufe an.",
+      "Ich halte nur das Band fest."
+    ],
+    "warum": "Packst du das Metall, bremst du seine Bewegung. Am Band hängt es frei.",
+    "wechsel": "Wie könnt ihr das Stück mit zwei Holzklängen beenden?",
+    "pruefen": "Wir spielen die Triangel zu Beginn. Bei C und G am Ende erklingen die Klanghölzer.",
+    "grenze": "Den behutsamen Umgang mit Schlägel und Instrument kannst du erst beim Spielen zeigen.",
+    "begriff": "Triangel"
+  },
+  {
+    "code": "MU.4.C.1.d",
+    "klasse": 3,
+    "titel": "Die singende Tischkante",
+    "ziel": "Du baust ein Instrument mit einem Lineal und findest heraus, wie die Länge die Tonhöhe verändert.",
+    "wissen": "Am Tischrand kann das freie Ende eines biegsamen Lineals schwingen. Die Tonhöhe steigt, wenn es schneller schwingt.",
+    "auftrag": "Drücke ein biegsames Kunststofflineal flach an die Tischkante. Lass erst zehn, dann fünf Zentimeter überstehen. Zupfe das Ende jeweils sanft. Höre die Folge und spiele die Richtung vom E zum G nach.",
+    "motiv": "EG--GD-E",
+    "tipp": "Vergleiche beide Längen mit demselben Lineal.",
+    "schritt": "Zupfe beide Male gleich sanft. Bei welcher Länge hörst du den höheren Ton?",
+    "beispiel": "Zehn Zentimeter klingen tiefer als fünf. Das kürzere Ende schwingt schneller. Für den Weg vom E zum G spiele ich zuerst mit langem, dann mit kurzem Ende.",
+    "frage": "Du zupfst an einem Lineal, das über die Tischkante ragt. Der freie Teil ist zuerst sechs, dann neun Zentimeter lang. Wie ändert sich der Ton?",
+    "antworten": [
+      "Der Ton wird tiefer.",
+      "Der Ton wird höher."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Er sinkt.",
+      "Ich höre einen tieferen Ton."
+    ],
+    "warum": "Ein längeres freies Ende schwingt langsamer. Darum sinkt die Tonhöhe.",
+    "wechsel": "Wie spielst du mit dem Lineal den Weg von G über D zu E nach?",
+    "pruefen": "Ich probiere zuerst fünf, dann zehn und zuletzt acht Zentimeter. Der Ton fällt und steigt etwas an.",
+    "grenze": "Das Lineal zeigt die Richtung. Ob du die genauen Töne der App triffst, bleibt offen.",
+    "begriff": "Tonhöhe"
+  },
+  {
+    "code": "MU.4.C.1.e",
+    "klasse": 4,
+    "titel": "Wind und Regentropfen",
+    "ziel": "Du nutzt zwei Arten der Klangerzeugung, um eine Wetterszene zu spielen.",
+    "wissen": "Beim Reiben streichen Flächen aneinander. Das kann ein langes Geräusch ergeben. Beim Anschlagen entsteht der Klang durch einen kurzen Stoss.",
+    "auftrag": "Höre die Folge. Spiele auf einem Karton zu den ersten drei Tönen Wind. Nutze die drei Töne nach der Pause für Tropfen. Finde für jedes Geräusch eine passende Bewegung.",
+    "motiv": "EFG-DCE-",
+    "tipp": "Streiche erst über den Karton. Probiere danach die Fingerspitzen aus.",
+    "schritt": "Teile die Szene an der Pause auf vier. Auf acht ist alles still.",
+    "beispiel": "Ich reibe bis zum Ende des dritten Schlags mit der Hand über den Karton. Das rauscht wie Wind. Auf fünf, sechs und sieben tippe ich mit einem Finger. Die kurzen Stösse klingen wie Tropfen.",
+    "frage": "Ein Zug soll erst rauschen und am Ende einmal klacken. Welche Bewegungen passen dazu?",
+    "antworten": [
+      "Ich streiche über Pappe und klopfe dann einmal.",
+      "Ich klopfe einmal und streiche dann über Pappe."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich reibe zuerst und tippe zum Schluss.",
+      "Ich streiche zuerst und schlage am Ende einmal an."
+    ],
+    "warum": "Das Streichen kann das Rauschen tragen. Ein einzelner Stoss setzt den Schlusspunkt.",
+    "wechsel": "Welche zwei Geräusche einer Werkstatt kannst du mit denselben Bewegungen spielen?",
+    "pruefen": "Mit der Hand reibe ich über rauen Karton wie mit Schleifpapier. Danach imitiere ich mit den Fingern drei Hammerschläge.",
+    "grenze": "Wie ähnlich die Geräusche der echten Szene sind, beurteilst du durch Zuhören.",
+    "begriff": "Reiben"
+  },
+  {
+    "code": "MU.4.C.1.f",
+    "klasse": 5,
+    "titel": "Vier Plätze auf der Bühne",
+    "ziel": "Du unterscheidest Instrumentengruppen und beschreibst ein Streichquartett.",
+    "wissen": "Ein Streichquartett besteht üblicherweise aus zwei Geigen, einer Bratsche und einem Cello. Sie alle haben Saiten, die man mit einem Bogen streichen kann. Bei Blasinstrumenten schwingt Luft im Instrument.",
+    "auftrag": "Höre die Folge. Schreibe für zwei Geigen, Bratsche, Cello und Flöte je eine Karte pro Instrument. Stelle ein Streichquartett zusammen. Verteile beide Hälften der Folge auf das Quartett.",
+    "motiv": "E-GFE-DC",
+    "tipp": "Zähle die beiden Geigen einzeln.",
+    "schritt": "Wähle vier Instrumente aus derselben Gruppe. Lass jeweils zwei gemeinsam spielen.",
+    "beispiel": "Ich nehme beide Geigen, Bratsche und Cello. Die Flöte gehört zu den Blasinstrumenten. Die Geigen spielen E, Pause, G und F. Bratsche und Cello antworten mit E, Pause, D und C.",
+    "frage": "Eine Geige, eine Bratsche und ein Cello sind schon da. Welches Instrument ergänzt die übliche Besetzung eines Streichquartetts?",
+    "antworten": [
+      "Eine Flöte ergänzt die Gruppe.",
+      "Eine zweite Geige ergänzt die Gruppe."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Es fehlt eine Geige.",
+      "Wir brauchen noch eine Violine."
+    ],
+    "warum": "Das übliche Streichquartett hat zwei Geigen. Eine davon fehlt noch.",
+    "wechsel": "Wie würdest du aus deinen Karten ein gemischtes Trio bilden und die Einsätze verteilen?",
+    "pruefen": "Flöte und Geige spielen die erste Hälfte zusammen. Das Cello antwortet allein. Damit spielen drei Personen aus zwei Gruppen.",
+    "grenze": "Die App gibt den Klang eines Streichquartetts nicht wieder.",
+    "begriff": "Streichquartett"
+  },
+  {
+    "code": "MU.4.C.1.g",
+    "klasse": 6,
+    "titel": "Wer spielt in der Band?",
+    "ziel": "Du erkennst zwei Bandinstrumente an ihrer Bauweise und ordnest ihnen Spielaufgaben zu.",
+    "wissen": "Ein E-Bass hat meist vier Saiten und liefert oft tiefe Töne. Ein Keyboard hat Tasten und kann verschiedene Instrumente nachahmen. Auch damit lassen sich tiefe Töne spielen.",
+    "auftrag": "Höre die Folge. Sam zupft vier Saiten und spielt den Anfang jeder Hälfte tief. Kim wählt auf einem Tasteninstrument einen Flötenklang und spielt alle Töne. Nenne beide Bandinstrumente und Sams Töne.",
+    "motiv": "EF-CGD-E",
+    "tipp": "Der gewählte Klang kann täuschen. Achte auf die Hände.",
+    "schritt": "Suche die Töne an den Plätzen eins und fünf.",
+    "beispiel": "Sam spielt auf dem E-Bass tiefes E und G. Die vier gezupften Saiten sind der Hinweis. Kim bedient Tasten und wählt einen Klang. Das spricht für ein Keyboard.",
+    "frage": "Du siehst bei einem Solo eine Klaviatur und einen Schalter zur Klangwahl. Es klingt wie ein gezupfter Bass. Spielt die Person E-Bass oder Keyboard?",
+    "antworten": [
+      "Die Person spielt Keyboard.",
+      "Die Person spielt E-Bass."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Es ist ein Keyboard.",
+      "Ich erkenne das Keyboard."
+    ],
+    "warum": "Ein Keyboard kann einen Bassklang erzeugen. Die Tasten verraten, welches Instrument tatsächlich gespielt wird.",
+    "wechsel": "Wie können Sam und Kim ihre Aufgaben tauschen, ohne die Instrumente zu wechseln?",
+    "pruefen": "Kim wählt einen Bassklang für E und G. Sam zupft die ganze Melodie auf dem E-Bass.",
+    "grenze": "Die App liefert keine echten Bandklänge. Du übst hier das Erkennen anhand der Spielmerkmale.",
+    "begriff": "E-Bass"
+  },
+  {
+    "code": "MU.4.C.1.h",
+    "klasse": 6,
+    "titel": "Zweimal derselbe Ton?",
+    "ziel": "Du vergleichst zwei Klänge gleicher Tonhöhe und beschreibst ihre Klangfarbe.",
+    "wissen": "Ein schwingender Körper erzeugt Schallwellen. Neben dem Grundton können höhere Teiltöne mitklingen. Diese Obertöne prägen die Klangfarbe. Auch der Beginn eines Tons beeinflusst den Höreindruck.",
+    "auftrag": "Höre die Folge. Spiele das erste E in gleicher Lage und ähnlich laut auf einem Glockenspiel nach. Vergleiche den Anfang und das Verklingen beider Töne. Beschreibe einen hörbaren Unterschied.",
+    "motiv": "EED-GFE-",
+    "tipp": "Prüfe zuerst, ob die beiden E gleich hoch sind.",
+    "schritt": "Achte auf das Geräusch beim Anschlagen und darauf, wie lange der Ton nachklingt.",
+    "beispiel": "Beim Glockenspiel höre ich einen deutlichen Anschlag und ein metallisches Nachklingen. Das E der App endet bei mir früher. Trotz gleicher Tonhöhe unterscheidet sich der Klangverlauf.",
+    "frage": "Zwei Töne haben dieselbe Grundfrequenz. Beim zweiten sind hohe Obertöne stärker. Was hörst du möglicherweise?",
+    "antworten": [
+      "Der Grundton muss höher werden.",
+      "Die Klangfarbe kann sich ändern."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Klang kann heller werden.",
+      "Die Klangfärbung kann sich verändern."
+    ],
+    "warum": "Die Grundfrequenz bleibt gleich. Die stärkeren hohen Anteile können dem Klang mehr Helligkeit geben.",
+    "wechsel": "Wie klingt dasselbe E auf einem anderen Instrument? Vergleiche wieder bei ähnlicher Lautstärke.",
+    "pruefen": "Am Klavier nehme ich einen weicheren Beginn wahr als am Glockenspiel. Die Tonhöhe bleibt für mich gleich.",
+    "grenze": "Durch blosses Hören bestimmst du weder die genauen Frequenzen noch die Stärke einzelner Obertöne.",
+    "begriff": "Obertöne"
+  }
+]

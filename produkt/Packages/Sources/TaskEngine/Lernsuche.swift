@@ -211,7 +211,7 @@ public struct Lernsuche: Sendable {
                 wörter.insert(String(kurz.dropFirst(artikel.count)))
             }
         }
-        return (Lernstation.natur + Lernstation.bewegung).filter { s in
+        return (Lernstation.natur + Lernstation.bewegung + Lernstation.musik).filter { s in
             guard let begriff = s.begriff else { return false }
             return wörter.contains(begriff.lowercased()) || gesucht == s.titel.lowercased()
         }.sorted { (abs(klasse - $0.klasse), $0.code) < (abs(klasse - $1.klasse), $1.code) }
