@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Textaufgaben und mehrteilige Rechenwege am 27. Dezember 2026
+
+Aktueller Produktstand [24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24dbbcb5d03f0881729550be24e2fbfe3a2f38da). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [48 Sachfragen](../docs/lehrplan/hausaufgaben.md) in 24 Paaren für alle sechs Klassen sowie ein eigener Weg ab Text, erster Idee oder Skizze. Trennung von Bedeutungen und Rechenzeichen, Rollen der beiden Anzahlen, Bild, Hilfen, Gegenrechnung und zweiter Situation. Ein Weg lässt sich ausdrücklich aufs Hausblatt übernehmen und mit diesem speichern. Bei eigenen Aufträgen beurteilt die App weder den Text noch die Skizze.
+- [Rechenschritte](../produkt/Packages/Sources/TaskEngine/Rechenschritte.swift) erlauben Punkt vor Strich, Klammern, exakte Dezimalwerte, eigene Teilrechnungen, Korrektur und neue Varianten. Die Messhilfe unterscheidet grosse und kleine Einheitenzeichen. Die Bruchwerkstatt fragt bei mehrdeutiger Schreibweise nach. Die Zahlenhilfe trennt die Rückmeldung zur Gegenfrage von der Auflösung.
+- Die zweite Berechnung der Sachfragen bestätigte alle 48 Zahlenwerte und Modelle. Eine Einheit wurde präzisiert. Bei 48 weiteren Rechnungen blieben die Sollwerte über 456 Teilschritte erhalten. 16 Fälle ausserhalb der Eingaberegeln wurden zurückgewiesen.
+- 906 Swift-Tests in 95 Suites lokal bestanden, beide Berichte mit dem Inventar abgeglichen. 326 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 147 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Beide Stufenlisten und die früheren 276 Hefte und 47 Lesestände erneut geprüft.
+- Die [Apple-Diagnose 52181767575](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575) bindet 906 Pakettests, 39 Speicherfälle, drei Tonprüfungen und 104 Oberflächenfälle an 24dbbcb. [Geräteergebnisse, unabhängige Prüfungen und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Familienübungen und Schutz des Reisebuchs am 27. Dezember 2026
 
-Aktueller Produktstand [73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/73e7da9b9b6ab860b99a25ad9900aa86f43cfb59). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/73e7da9b9b6ab860b99a25ad9900aa86f43cfb59). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [147 Familienübungen](../docs/lehrplan/familienziele.md) und je eine Beobachtungsfrage. Elf Aufgaben wurden beim Gegenlesen präzisiert. Das Reisebuch zeigt pro Ziel die letzte Übungsantwort, die letzte Eingabe ohne geöffnete Hilfe, eine Anwendung, Rückfragen, eine eigene Angabe und die letzte Modulwahl, soweit vorhanden. Die Klasse und der Kanton sind separat wählbar. Die Kinderansicht zeigt die Zahl der ausprobierten Aufgabenteile.
 - [Geschützter Zugang](../docs/datenschutz/lernreise.md) als separates Blatt auch nach Ende der Kinderzeit. Der Bericht schliesst nach einer Minute. Bei ausgeschalteter Handschrifterkennung bleiben Tasten und Zeichnen verfügbar. Die [Löschung](../docs/datenschutz/heftseiten.md) sperrt veraltete Schreibsitzungen und hält die Zuordnung des Schlüsselbundverweises über Unterbrechungen hinweg fest.
