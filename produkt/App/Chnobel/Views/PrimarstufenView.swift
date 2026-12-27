@@ -88,10 +88,23 @@ struct PrimarstufenView: View {
     }
 
     @ViewBuilder private func querschnitt(_ plan: Primarstufen) -> some View {
-        Text("Sieben Themen über die Fächer hinweg. Die folgende Zuordnung betrifft die 42 Lernseiten und Anwendungen im Register. Sie zählt keine Kompetenzstufen.")
+        Text("Sieben Themen über die Fächer hinweg. Die Zuordnung betrifft die 42 Lernseiten und Anwendungen im Register sowie zwölf zusätzliche Geschichten. Sie zählt keine Kompetenzstufen.")
         ForEach(plan.bne) { thema in
             DisclosureGroup {
                 Text(thema.grenze)
+                if let art = thema.geschichte {
+                    ForEach(1...6, id: \.self) { klasse in
+                        if let g = Entscheidungsgeschichte.für(klasse).first(where: { $0.thema == art }) {
+                            DisclosureGroup {
+                                Text(g.wissen)
+                                Text(g.grenze)
+                                Text(verbatim: g.id).font(.footnote)
+                            } label: {
+                                Text("Geschichte · \(klasse). Klasse · " + g.titel).frame(minHeight: 44)
+                            }
+                        }
+                    }
+                }
                 ForEach(thema.ids, id: \.self) { id in
                     Teilbezug(id: id, kanton: kanton)
                 }

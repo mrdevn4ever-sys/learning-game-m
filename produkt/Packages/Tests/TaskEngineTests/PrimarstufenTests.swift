@@ -65,6 +65,7 @@ struct PrimarstufenTests {
             let p = try #require(Primarstufen.für(ort))
             #expect(p.anwendungen.count == 10)
             #expect(p.bne.count == 7)
+            #expect(p.bne.compactMap(\.geschichte) == [.rollen, .welt])
             #expect(Set(p.bne.flatMap(\.ids)).count == 40)
             #expect(!p.bne.flatMap(\.ids).contains("bne-1-teilen-v1"))
             let ma = try #require(p.zeilen.first { $0.code == "MA.1.A.3" })

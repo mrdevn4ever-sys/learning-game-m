@@ -27,6 +27,28 @@ final class LernmaterialUITests: XCTestCase {
         ziel.tap()
     }
 
+    @MainActor func testStoryNeedsTwoDifferentIdeasBeforeItsNewCase() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-beispiel-person.2.fill", app)
+        tippe("lernsuche-bne-1-rollen-geschichte", app)
+        XCTAssertFalse(element("geschichte-beispiel", app).exists)
+        tippe("geschichte-weg-0", app)
+        XCTAssertTrue(element("geschichte-nochmal", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("geschichte-transfer", app).exists)
+        tippe("geschichte-nochmal", app)
+        tippe("geschichte-weg-1", app)
+        tippe("geschichte-transfer", app)
+        XCTAssertFalse(element("geschichte-beispiel", app).exists)
+        tippe("geschichte-vergleichen", app)
+        XCTAssertTrue(element("geschichte-beispiel", app).waitForExistence(timeout: 8))
+        tippe("geschichte-neu", app)
+        XCTAssertTrue(element("geschichte-weg-0", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("geschichte-beispiel", app).exists)
+        XCTAssertFalse(element("geschichte-transfer", app).exists)
+    }
+
     @MainActor func testLearnFromLibraryBeforeStartingARound() {
         let app = start()
         tippe("lernreise-material", app)

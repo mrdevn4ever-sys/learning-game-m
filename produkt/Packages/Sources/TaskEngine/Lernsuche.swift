@@ -5,6 +5,7 @@ import Foundation
 public struct Lernsuche: Sendable {
     public enum Ergebnis: Equatable, Sendable {
         case leer, zuLang, persönlich, hilfe, zeitabhängig, unbekannt
+        case geschichte(Entscheidungsgeschichte)
         case nachfragen([Treffer])
         case ähnlich([String])
         case gefunden(Treffer)
@@ -72,11 +73,13 @@ public struct Lernsuche: Sendable {
         let erklärung: Set<String>
         let inhalt: Set<String>
     }
+    private let klasse: Int
     private let seiten: [Eintrag]
     private let wörter: [String: [Treffer]]
     private let vorschläge: [String]
 
     public init(kanton: Reisekanton, stufe: Int) {
+        self.klasse = stufe
         // Erst die eigene Stufe, dann nahe Stufen. In einer noch nicht
         // angebotenen Fremdsprache erscheinen auch keine Übersetzungen.
         let fächer = kanton.fächer(stufe: stufe)
@@ -182,6 +185,19 @@ public struct Lernsuche: Sendable {
                 return .nachfragen([Treffer(lektion: fair.lektion, art: .thema)] + exakt)
             }
             return Self.antwort(exakt + eindeutig)
+        }
+        // Nur ausdrücklich passende Formulierungen oder der genaue Titel.
+        // Die Prüfungen für Sicherheit, persönliche Angaben und Sprache haben Vorrang.
+        let thema: Entscheidungsgeschichte.Thema? = switch satz {
+        case "rollenbilder", "geschlechterrollen", "was sind rollenbilder", "wer darf was",
+             "durfen madchen und buben das gleiche", "rollen tauschen": .rollen
+        case "weltweite zusammenarbeit", "zusammenarbeit uber grenzen", "lander arbeiten zusammen",
+             "wie konnen lander zusammenarbeiten", "wie teilen sich lander etwas": .welt
+        default: nil
+        }
+        if let spiel = Entscheidungsgeschichte.für(klasse).first(where: { $0.thema == thema })
+            ?? Entscheidungsgeschichte.alle.first(where: { Self.teile($0.titel) == teile }) {
+            return .geschichte(spiel)
         }
         if !eindeutig.isEmpty {
             let seitenZumWort = seiten.filter { $0.schlüssel.contains(wort) }

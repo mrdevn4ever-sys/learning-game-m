@@ -91,6 +91,7 @@ struct LernsucheView: View {
                 beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
                 beispiel("48 ÷ 6", "divide")
                 beispiel("Ist 7 eine gerade Zahl?", "number")
+                beispiel("Was sind Rollenbilder?", "person.2.fill")
             }
         case .zuLang:
             Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
@@ -145,6 +146,22 @@ struct LernsucheView: View {
             }
         case .gefunden(let treffer):
             Fundstelle(fund: treffer)
+        case .geschichte(let g):
+            Section {
+                if g.thema == .rollen {
+                    Text("Ein Rollenbild ist eine Vorstellung davon, was jemand tun soll. Zum Beispiel denkt jemand, nur Buben dürften trommeln. Du kannst nach den eigenen Wünschen und Fähigkeiten fragen.")
+                }
+                Text(g.wissen)
+                NavigationLink {
+                    PerspektivenspielView(g)
+                } label: {
+                    Label(g.titel, systemImage: "person.2.fill").frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-" + g.id)
+            } header: {
+                Text("Du entscheidest · \(g.klasse). Klasse")
+            } footer: {
+                Text("Eigene Geschichte von Chnobel · Das Beispiel ist erfunden.")
+            }
         case .rechnung(let weg):
             RechnungProbieren(start: weg)
         }

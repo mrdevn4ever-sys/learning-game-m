@@ -109,6 +109,7 @@ def bne_und_medien(ort, klassen, index, bne, medien):
     ids = [i for z in bne for i in z["ids"]]
     bne_ids = {i for i in klassen if i.startswith("bne-")}
     fordere(len(bne) == len({z["thema"] for z in bne}) == 7 and all(z["grenze"] for z in bne)
+            and sorted(z.get("geschichte", "") for z in bne if not z["ids"]) == ["rollen", "welt"]
             and len(ids) == len(set(ids)) == 40
             and set(ids) == bne_ids - {"bne-1-teilen-v1", "bne-4-wege-v1"}, "BNE " + ort)
     fordere(len(medien) == len({z["thema"] for z in medien}) == 10
@@ -171,7 +172,8 @@ def bericht(profile):
         "Medienanwendungen enthalten auch Querverweise aus Abschnitten bis Zyklus 3. Diese "
         "Querverweise erweitern den Nenner der Primarstufen nicht.", "",
         "BNE wird als eigenes Querschnittsthema geprüft. In der bisherigen Auswahl von 42 Tätigkeiten "
-        "gibt es 40 thematische Anknüpfungen. Die Anzahl Äpfel bei bne-1-teilen-v1 und der Zählzeitraum "
+        "gibt es 40 thematische Anknüpfungen. Dazu kommen separat je sechs Entscheidungsgeschichten "
+        "über Rollenbilder und weltweite Zusammenarbeit. Die Anzahl Äpfel bei bne-1-teilen-v1 und der Zählzeitraum "
         "bei bne-4-wege-v1 bleiben ohne spezifische Zuordnung. Das Atelier zum Massstab (MA.3.A.3.h) "
         "ist ein Vorgriff auf Zyklus 3. Auch Bereichsverweise wie MI.2 zählen nicht als Stufentreffer.", "",
         "## Prüfung im Projektverzeichnis", "",

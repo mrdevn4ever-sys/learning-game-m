@@ -121,6 +121,19 @@ private struct Themenliste: View {
                     }.accessibilityIdentifier("lernen-atelier")
                 }
             }
+            if fach == .bne {
+                Section("Du entscheidest") {
+                    ForEach(Entscheidungsgeschichte.für(stufe)) { geschichte in
+                        NavigationLink {
+                            PerspektivenspielView(geschichte)
+                        } label: {
+                            Label(geschichte.titel, systemImage: "person.2.fill")
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("lernen-" + geschichte.id)
+                    }
+                }
+            }
             Section("Selbst ausprobieren") {
                 ForEach(Transferaufgabe.angebote(fach, stufe: stufe)) { probe in
                     NavigationLink {

@@ -25,6 +25,7 @@ public struct Primarstufen: Decodable, Sendable {
     public struct Thema: Decodable, Identifiable, Sendable {
         public let thema, grenze, url, ausgabe: String
         public let ids: [String]
+        public let geschichte: Entscheidungsgeschichte.Thema?
         public var id: String { thema }
     }
 

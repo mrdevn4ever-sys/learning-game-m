@@ -44,7 +44,7 @@ Als Quelle dienen die in den JSON-Dateien angegebenen kantonalen Veröffentlichu
 
 «fachlich_nicht_vorgesehen» bedeutet, dass für diesen Abschnitt keine Stufe markiert ist. Bei MI.2 ist am Orientierungspunkt ein Pfeil statt eines Buchstabens eingetragen. «quelle_fehlt» kennzeichnet eine ungeklärte Quellenlage. Die getrennten Listen für Medienanwendungen enthalten auch Querverweise aus Abschnitten bis Zyklus 3. Diese Querverweise erweitern den Nenner der Primarstufen nicht.
 
-BNE wird als eigenes Querschnittsthema geprüft. In der bisherigen Auswahl von 42 Tätigkeiten gibt es 40 thematische Anknüpfungen. Die Anzahl Äpfel bei bne-1-teilen-v1 und der Zählzeitraum bei bne-4-wege-v1 bleiben ohne spezifische Zuordnung. Das Atelier zum Massstab (MA.3.A.3.h) ist ein Vorgriff auf Zyklus 3. Auch Bereichsverweise wie MI.2 zählen nicht als Stufentreffer.
+BNE wird als eigenes Querschnittsthema geprüft. In der bisherigen Auswahl von 42 Tätigkeiten gibt es 40 thematische Anknüpfungen. Dazu kommen separat je sechs Entscheidungsgeschichten über Rollenbilder und weltweite Zusammenarbeit. Die Anzahl Äpfel bei bne-1-teilen-v1 und der Zählzeitraum bei bne-4-wege-v1 bleiben ohne spezifische Zuordnung. Das Atelier zum Massstab (MA.3.A.3.h) ist ein Vorgriff auf Zyklus 3. Auch Bereichsverweise wie MI.2 zählen nicht als Stufentreffer.
 
 ## Prüfung im Projektverzeichnis
 
