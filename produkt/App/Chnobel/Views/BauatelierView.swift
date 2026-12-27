@@ -185,7 +185,7 @@ private struct Werkbank: View {
             if !runde.fertig {
                 Button(probe.passt ? "Einen anderen Weg ausprobieren" : "Den Plan überarbeiten") {
                     zeige(.plan, seite)
-                }.frame(minHeight: 44)
+                }.frame(minHeight: 44).accessibilityIdentifier("bau-ueberarbeiten")
                 Text("Wenn du magst, erzähle hier von deinem Versuch. Die Notiz bleibt nur bei diesem Plan.")
                     .font(.callout)
                 ForEach(Bauatelier.Notiz.allCases, id: \.self) { n in

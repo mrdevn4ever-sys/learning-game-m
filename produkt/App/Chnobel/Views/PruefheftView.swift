@@ -100,6 +100,7 @@ private struct FachbilanzView: View {
                     Text("Deine letzte Angabe · " + notiz.angabe.art.text)
                         .accessibilityIdentifier("pruefheft-notiz-" + aufgabe.id)
                     Text(notiz.angabe.hilfen).font(.callout)
+                        .accessibilityIdentifier("pruefheft-hilfen-" + aufgabe.id)
                 } else {
                     Text("Noch keine eigene Angabe.").font(.callout)
                 }

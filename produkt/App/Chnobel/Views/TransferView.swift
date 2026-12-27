@@ -19,6 +19,7 @@ struct TransferView: View {
     @State private var deutsch: String?
     @State private var sprache: String?
     @State private var fehlt = false
+    @State private var hörprobe = Kapitelton()
     @State private var neueFrageBegonnen = false
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -30,13 +31,7 @@ struct TransferView: View {
                     Text(aufgabe.titel).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                     Text(aufgabe.frage).font(.title3).lineSpacing(5)
                         .accessibilityIdentifier("transfer-frage")
-                    if let deutsch {
-                        Button {
-                            vorlesen(aufgabe.frage, deutsch)
-                        } label: {
-                            Label("Auftrag hören", systemImage: "speaker.wave.2")
-                        }.frame(minHeight: 44)
-                    }
+                    sprechtasten(aufgabe.frage, titel: "Auftrag", id: "auftrag")
                     hörbeispiel
                     if fehlt { Tonhinweis() }
                     Bildhinweis(id: aufgabe.id)
@@ -69,19 +64,21 @@ struct TransferView: View {
             if aufgabe.hörtext != nil {
                 let sprachen = aufgabe.fach == .englisch ? ["en-GB", "en-US"] : ["fr-CH", "fr-FR"]
                 let zweite = await ton.stimme(für: sprachen)
-                if !Task.isCancelled { sprache = zweite }
+                guard !Task.isCancelled else { return }
+                sprache = zweite
+                if zweite == nil { hörprobe.stimmeFehlt() }
             }
         }
-        .onDisappear { ton.stoppe() }
+        .onDisappear { anhalten() }
         .onChange(of: schrift) { if schrift { lesefassungGeöffnet = true } }
-        .onChange(of: phase) { if phase != .active { ton.stoppe() } }
+        .onChange(of: phase) { if phase != .active { anhalten() } }
     }
 
     private func eintrag(_ speichern: @escaping (Kapitelnotiz.Angabe) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
             Text("Deine Jahresbilanz").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            Text("Du kannst eine eigene Angabe ins Reisebuch eintragen. Erwachsene können sie lesen und exportieren. Deine Zeichnung und dein Text bleiben auf dieser Seite.")
+            Text("Du kannst eine eigene Angabe ins Reisebuch eintragen. Erwachsene können sie und die unten angezeigten Hilfen lesen und exportieren. Deine Zeichnung und dein Text bleiben auf dieser Seite.")
             ForEach(Kapitelnotiz.Art.allCases, id: \.self) { art in
                 Button {
                     eigeneAngabe = eigeneAngabe == art ? nil : art
@@ -94,10 +91,11 @@ struct TransferView: View {
             }
             if let art = eigeneAngabe {
                 let eintrag = Kapitelnotiz.Angabe(id: aufgabe.id, art: art, tipp: prüfung.tippGenutzt,
-                      beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift)
+                      beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift,
+                      ton: hörprobe.stand)
                 Text(eintrag.hilfen).font(.callout)
                 Button("Angabe eintragen und schliessen") {
-                    ton.stoppe()
+                    anhalten()
                     speichern(eintrag)
                 }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44)
@@ -115,36 +113,85 @@ struct TransferView: View {
     private func vorlesen(_ text: String, _ id: String) {
         guard phase == .active else { return }
         fehlt = false
+        hörprobe.unterbrechen()
         ton.sprich(text, stimmenID: id) { fehlt = true }
+    }
+
+    private func anhalten() {
+        hörprobe.unterbrechen()
+        ton.stoppe()
+    }
+
+    // Einzelne Abschnitte sind auch dann bedienbar, wenn nur eine der
+    // beiden Sprachen installiert ist. Kein Wechsel zur falschen Stimme.
+    @ViewBuilder private func sprechtasten(_ text: String, titel: String, id: String) -> some View {
+        let teile = aufgabe.sprechstücke(text)
+        ForEach(teile.indices, id: \.self) { i in
+            let teil = teile[i]
+            let stimme = teil.sprache == .deutsch ? deutsch : sprache
+            let beginn = teile.count == 1 ? titel : "\(titel) · Teil \(i + 1) · \(teil.sprache.titel)"
+            if let stimme, teil.text.contains(where: { $0.isLetter || $0.isNumber }) {
+                Button {
+                    vorlesen(Reisekarte.sprechtext(teil.text, fach: aufgabe.fach), stimme)
+                } label: {
+                    Label(beginn + " hören", systemImage: "speaker.wave.2")
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("transfer-ton-\(id)-\(i)")
+            }
+        }
+    }
+
+    private func beispielton(_ text: String?, _ stimme: String?, _ klang: Musikbeispiel?) {
+        guard phase == .active, let id = hörprobe.beginnen() else { return }
+        fehlt = false
+        let start: @MainActor @Sendable () -> Void = { hörprobe.antwort(id, gestartet: true) }
+        let fehler: @MainActor @Sendable () -> Void = {
+            hörprobe.antwort(id, gestartet: false)
+            fehlt = true
+        }
+        if let text, let stimme {
+            ton.sprich(text, stimmenID: stimme, gestartet: start, fehlt: fehler)
+        } else if let klang {
+            ton.spielen({ klang.wav }, gestartet: start, fehlt: fehler)
+        } else {
+            fehler()
+        }
     }
 
     @ViewBuilder private var hörbeispiel: some View {
         if let text = aufgabe.hörtext {
             if let sprache {
-                Button(aufgabe.fach.titel + " hören") { vorlesen(text, sprache) }
+                Button(aufgabe.fach.titel + " hören") { beispielton(text, sprache, nil) }
+                    .disabled(hörprobe.wartet)
                     .buttonStyle(.bordered).accessibilityIdentifier("transfer-sprache")
                     .frame(minHeight: 44)
             }
             DisclosureGroup("Mitlesen", isExpanded: $schrift) {
                 Text(text).font(.title3).fixedSize(horizontal: false, vertical: true)
                     .environment(\.locale, Locale(identifier: aufgabe.fach == .englisch ? "en_GB" : "fr_CH"))
-            }.frame(minHeight: 44)
+            }.frame(minHeight: 44).accessibilityIdentifier("transfer-mitlesen")
         } else if let klang = Musikbeispiel.beispiel(id: aufgabe.id) {
             Button("Klangfolge hören") {
-                guard phase == .active else { return }
-                fehlt = false
-                ton.spielen({ klang.wav }) { fehlt = true }
+                beispielton(nil, nil, klang)
             }.buttonStyle(.bordered).frame(minHeight: 44)
+                .disabled(hörprobe.wartet).accessibilityIdentifier("transfer-klang")
             DisclosureGroup("Klangfolge lesen", isExpanded: $schrift) {
                 Text(klang.spur).font(.title3).fixedSize(horizontal: false, vertical: true)
-            }.frame(minHeight: 44)
+            }.frame(minHeight: 44).accessibilityIdentifier("transfer-mitlesen")
+        }
+        if hörprobe.wartet {
+            Button("Ton wird vorbereitet · Abbrechen", action: anhalten).frame(minHeight: 44)
+        } else if let beleg = hörprobe.stand {
+            Text(beleg.anzeige).font(.callout).accessibilityIdentifier("transfer-tonstatus")
         }
     }
 
     private var vergleich: some View {
         VStack(alignment: .leading, spacing: 14) {
             Button(tippOffen ? "Tipp zudecken" : "Tipp öffnen") {
-                ton.stoppe()
+                anhalten()
                 prüfung.tipp()
                 tippOffen.toggle()
             }.frame(minHeight: 44).accessibilityIdentifier("transfer-tipp-taste")
@@ -152,7 +199,7 @@ struct TransferView: View {
             Text("Prüfe deinen Weg").font(.headline).accessibilityAddTraits(.isHeader)
             Text(aufgabe.prüfpunkt).font(.title3)
             Button(lösungOffen ? "Beispiel zudecken" : "Mit einem Beispiel vergleichen") {
-                ton.stoppe()
+                anhalten()
                 prüfung.vergleichen()
                 lösungOffen.toggle()
             }
@@ -171,10 +218,7 @@ struct TransferView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityFocused($fokus, equals: id)
                 .accessibilityIdentifier("transfer-" + id)
-            if let deutsch {
-                Button("Vorlesen") { vorlesen(text, deutsch) }.frame(minHeight: 44)
-                    .accessibilityLabel(titel + " vorlesen")
-            }
+            sprechtasten(text, titel: titel, id: id)
         }.id(id)
     }
 

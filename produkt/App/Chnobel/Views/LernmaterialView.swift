@@ -197,6 +197,7 @@ struct LernlektionView: View {
     @State private var allein = Lernnotiz()
     @State private var schreibtext = ""
     @State private var schreibHilfe = false
+    @State private var schreibAntwort = 0
     @State private var anweisungsStimme: String?
     @State private var stimme: String?
     @State private var gelesen = Vorleseauftrag()
@@ -241,6 +242,9 @@ struct LernlektionView: View {
                     scroll.scrollTo(ziel, anchor: .center)
                     fokus = ziel
                 }
+            }
+            .onChange(of: schreibAntwort) {
+                scroll.scrollTo("schreibprobe-rueckmeldung", anchor: .center)
             }
             .onChange(of: seite.verglichen) {
                 if seite.verglichen {
@@ -462,7 +466,8 @@ struct LernlektionView: View {
             .accessibilityIdentifier("lernen-vergleichen")
             if let probe = Schreibprobe.aufgabe(lektion.id) {
                 SchreibprobeView(probe: probe, eingabe: $schreibtext, mitHilfe: $schreibHilfe,
-                                  stimme: anweisungsStimme, geprüft: geprüft, lesen: gelesen)
+                                  stimme: anweisungsStimme, geprüft: geprüft, lesen: gelesen,
+                                  zeigeAntwort: { schreibAntwort &+= 1 })
                     .id(lektion.id + "-schreiben")
             }
         }

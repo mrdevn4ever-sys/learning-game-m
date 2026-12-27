@@ -609,6 +609,8 @@ actor Lesestimme {
         func schliessen(abbrechen: Bool) {
             geschlossen = true
             guard let dienst else { return }
+            Lesestimme.probe("Trennen")
+            defer { Lesestimme.probe("Getrennt") }
             dienst.delegate = nil
             if abbrechen && dienst.isSpeaking { dienst.stopSpeaking(at: .immediate) }
             self.dienst = nil
@@ -676,6 +678,7 @@ actor Lesestimme {
         // play() kann die Hardware selbst anfordern, auch wenn die
         // vorgezogene Vorbereitung vorübergehend nicht möglich war.
         if !bereit && !Task.isCancelled { Self.probe("NichtVorbereitet") }
+        Self.probe("Abspielen")
         let gestartet = !Task.isCancelled && ton.play()
         Self.probe(gestartet ? "Gestartet" : "KeinStart")
         guard !Task.isCancelled else {
@@ -695,6 +698,7 @@ actor Lesestimme {
         abbrechen()
         let id = nummer
         if let player, schlüssel == [text, stimmenID] {
+            Self.probe("Zurueck")
             player.currentTime = 0
             if starten(player, mit: schlüssel) { return true }
             // Der Audioweg kann sich seit der letzten Wiedergabe geändert haben.
@@ -703,6 +707,28 @@ actor Lesestimme {
         player = nil
         schlüssel = []
         guard !Task.isCancelled else { return true }
+        let spur = await synthetisieren(text, stimmenID: stimmenID, id: id)
+        guard id == nummer, !Task.isCancelled else { return true }
+        guard let spur else { return false }
+        Self.probe("Aufbau")
+        guard let neu = try? AVAudioPlayer(data: spur) else { return false }
+        return starten(neu, mit: [text, stimmenID])
+    }
+
+    /// Derselbe Syntheseweg ohne Player. Der Aufrufer erhält nur die
+    /// vollständige Tonspur des aktuellen Auftrags im Arbeitsspeicher.
+    func sprachspur(_ text: String, stimmenID: String) async -> Data? {
+        guard !Task.isCancelled else { return nil }
+        abbrechen()
+        player = nil
+        schlüssel = []
+        let id = nummer
+        let daten = await synthetisieren(text, stimmenID: stimmenID, id: id)
+        return nummer == id && !Task.isCancelled ? daten : nil
+    }
+
+    private func synthetisieren(_ text: String, stimmenID: String, id: Int) async -> Data? {
+        guard !Task.isCancelled, nummer == id else { return nil }
         let schreiber = Schreiber()
         sprecher = schreiber
         let (stream, ende) = AsyncStream<Aufnahme>.makeStream(bufferingPolicy: .bufferingOldest(1))
@@ -734,21 +760,19 @@ actor Lesestimme {
             }
         }
         defer { frist.cancel() }
-        guard !Task.isCancelled else { return true }
+        guard !Task.isCancelled else { return nil }
         Self.probe("Empfang")
         var iterator = stream.makeAsyncIterator()
         let aufnahme = await iterator.next()
         frist.cancel()
         Self.probe("Empfangen")
-        guard nummer == id, !Task.isCancelled else { return true }
+        guard nummer == id, !Task.isCancelled else { return nil }
         guard let aufnahme, let rate = aufnahme.rate, aufnahme.daten.count > 2 else {
             Self.probe("Unvollstaendig")
-            return false
+            return nil
         }
         fertig = true
-        Self.probe("Aufbau")
-        guard let neu = try? AVAudioPlayer(data: wav(aufnahme.daten, rate: rate)) else { return false }
-        return starten(neu, mit: [text, stimmenID])
+        return wav(aufnahme.daten, rate: rate)
     }
 
     /// Klang und Sprache teilen einen Player und dieselbe Abbruchlogik.
@@ -770,7 +794,11 @@ actor Lesestimme {
         lauf?.verwerfen()
         lauf = nil
         sprecher = nil
-        player?.stop()
+        if let player {
+            Self.probe("Stopp")
+            player.stop()
+            Self.probe("Gestoppt")
+        }
     }
 
     func stoppe() {
@@ -818,13 +846,22 @@ final class Vorleseauftrag {
     }
 
     func spielen(_ klang: @escaping @Sendable () -> Data, fehlt: @escaping @MainActor @Sendable () -> Void) {
+        spielen(klang, gestartet: {}, fehlt: fehlt)
+    }
+
+    func spielen(_ klang: @escaping @Sendable () -> Data,
+                 gestartet: @escaping @MainActor @Sendable () -> Void,
+                 fehlt: @escaping @MainActor @Sendable () -> Void) {
         auftrag?.cancel()
         inArbeit = []
+        let fertig: @MainActor @Sendable (Bool) -> Void = { [weak self] verfügbar in
+            guard !Task.isCancelled, let self else { return }
+            self.auftrag = nil
+            if verfügbar { gestartet() } else { fehlt() }
+        }
         auftrag = Task.detached(priority: .medium) { [dienst] in
-            let hörbar = await dienst.spielen(klang)
-            if !Task.isCancelled && !hörbar {
-                await MainActor.run { if !Task.isCancelled { fehlt() } }
-            }
+            let start = await dienst.spielen(klang)
+            await fertig(start)
         }
     }
 

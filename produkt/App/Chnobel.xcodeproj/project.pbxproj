@@ -445,6 +445,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "F3EB5A452FFD071C8286436C";
 		};
+		"FB4D823F7B95B047EB269D42" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChnobelTests/TonpfadTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"CF93F8AF455466FC5904DE43" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FB4D823F7B95B047EB269D42";
+		};
 		"AE7EE1AA2C27A62A9FE78DC8" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -643,6 +653,7 @@
 				"FA7FC94EF3F9534908F473DD",
 				"92C5F0D064AB70018724AE4F",
 				"F3EB5A452FFD071C8286436C",
+				"FB4D823F7B95B047EB269D42",
 				"AC98CF4F0BC69B4593026144",
 				"8347622D857A78C1CFE4D805",
 			);
@@ -1032,6 +1043,7 @@
 				"7825F56058B633D2FBB62313",
 				"F3F03B37D1EF0FFA789D7645",
 				"53C8ADE8658B6F231E5AF8E1",
+				"CF93F8AF455466FC5904DE43",
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};

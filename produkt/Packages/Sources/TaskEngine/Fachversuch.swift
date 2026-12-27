@@ -181,7 +181,7 @@ public struct Fachversuch: Sendable {
         case "musik-6-aufnahme-v2":
             if !selbst {
                 return Fachversuch(
-                    auftrag: "In der zweiten Aufnahme beginnt Ton zwei bei 3,6 Sekunden und endet bei 3,8. Ton drei beginnt bei 4,2. Markiere die Lücke.",
+                    auftrag: "Zähle die Zeit ab dem ersten Ton der ersten Gruppe. In der zweiten Gruppe beginnt Ton zwei bei 3,6 Sekunden und endet bei 3,8. Ton drei beginnt bei 4,2. Markiere die Lücke.",
                     felder: [
                         Feld("Beginn", ["3,6 Sekunden", "3,8 Sekunden"]),
                         Feld("Ende", ["4,2 Sekunden", "4,8 Sekunden"])

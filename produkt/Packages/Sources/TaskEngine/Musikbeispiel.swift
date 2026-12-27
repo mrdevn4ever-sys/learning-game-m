@@ -102,7 +102,7 @@ public struct Musikbeispiel: Sendable {
                 ton(65, start + 0.6, start == 0 ? 0.6 : 0.2)
                 reihe([69, 67], start + 1.2, 0.6)
             }
-            return stück("Vier verbundene Töne. Ab Sekunde drei dieselbe Folge, diesmal mit einer Lücke nach Ton zwei.",
+            return stück("Vier verbundene Töne. Drei Sekunden nach dem ersten Ton beginnt die Folge erneut, diesmal mit einer Lücke nach Ton zwei.",
                          "Achte in beiden Gruppen auf den Übergang vom zweiten zum dritten Ton.")
         case "sport-5-rhythmus-v2":
             for i in 0..<8 {

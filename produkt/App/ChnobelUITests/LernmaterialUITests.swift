@@ -14,12 +14,22 @@ final class LernmaterialUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
-    @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
+    // Ein LazyVGrid kann nach dem Sprung zum Bericht oben oder unten
+    // ausserhalb des geladenen Bereichs liegen. Erst die Existenz prüfen,
+    // danach je nach Auftrag den Zustand lesen oder die Taste bedienen.
+    @MainActor private func finde(_ id: String, _ app: XCUIApplication,
+                                  file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let ziel = element(id, app)
         if !ziel.waitForExistence(timeout: 5) {
             for _ in 0..<4 where !ziel.exists { app.swipeUp() }
+            for _ in 0..<8 where !ziel.exists { app.swipeDown() }
         }
-        XCTAssertTrue(ziel.waitForExistence(timeout: 7), id)
+        XCTAssertTrue(ziel.waitForExistence(timeout: 7), id, file: file, line: line)
+        return ziel
+    }
+
+    @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
+        let ziel = finde(id, app)
         for _ in 0..<4 where !ziel.isHittable { app.swipeUp() }
         for _ in 0..<4 where !ziel.isHittable { app.swipeDown() }
         XCTAssertTrue(ziel.isHittable, id)
@@ -100,7 +110,10 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(vergleich.waitForNonExistence(timeout: 8))
         XCTAssertTrue(auftrag.waitForExistence(timeout: 8))
         XCTAssertNotEqual(auftrag.label, vorher)
-        XCTAssertFalse(element("bild-rueckgaengig", app).isEnabled)
+        for i in 0..<16 {
+            XCTAssertEqual(finde("bild-feld-\(i)", app).value as? String, "Leer", "Feld \(i)")
+        }
+        XCTAssertFalse(finde("bild-rueckgaengig", app).isEnabled)
     }
 
     @MainActor func testSameEnvelopeWithAChangedPlan() {
@@ -112,6 +125,7 @@ final class LernmaterialUITests: XCTestCase {
         let bericht = element("bau-ergebnis", app)
         XCTAssertTrue(bericht.waitForExistence(timeout: 8))
         XCTAssertTrue(bericht.label.contains("Karte bleibt"))
+        tippe("bau-ueberarbeiten", app)
         tippe("bau-feld-0-2", app)
         tippe("bau-pruefen", app)
         let änderung = element("bau-aenderung", app)
@@ -289,12 +303,18 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("schreibprobe-frage", app).waitForExistence(timeout: 8))
         XCTAssertFalse(element("schreibprobe-muster", app).exists)
         tippe("schreibprobe-text", app)
-        element("schreibprobe-text", app).typeText("SF")
+        let feld = element("schreibprobe-text", app)
+        feld.typeText("SF")
+        XCTAssertEqual(feld.value as? String, "SF")
         tippe("schreibprobe-pruefen", app)
         let antwort = element("schreibprobe-antwort", app)
         XCTAssertTrue(antwort.waitForExistence(timeout: 8))
         XCTAssertTrue(antwort.label.contains("vertauscht"))
+        XCTAssertTrue(antwort.isHittable)
         XCTAssertFalse(element("schreibprobe-muster", app).exists)
+        tippe("schreibprobe-text", app)
+        feld.typeText("F")
+        XCTAssertTrue(antwort.waitForNonExistence(timeout: 8))
         tippe("schreibprobe-mustertaste", app)
         XCTAssertTrue(element("schreibprobe-muster", app).waitForExistence(timeout: 8))
         XCTAssertEqual(element("schreibprobe-muster", app).label, "FS")
@@ -392,6 +412,28 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertNotEqual(frage.label, text)
         XCTAssertFalse(element("lernreise-hilfe", app).exists)
         XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+    }
+
+    @MainActor func testChapterKeepsPlaybackStartSeparateFromReadingAndSelfReport() {
+        let app = start()
+        let id = "musik-1-praxis-v1"
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-musik", app)
+        tippe("pruefheft-kapitel-" + id, app)
+        XCTAssertFalse(element("transfer-tonstatus", app).exists)
+        tippe("transfer-klang", app)
+        let status = element("transfer-tonstatus", app)
+        XCTAssertTrue(status.waitForExistence(timeout: 12))
+        XCTAssertEqual(status.label, "Ton gestartet")
+        XCTAssertFalse(element("kapitel-eintragen", app).exists)
+        tippe("transfer-mitlesen", app)
+        tippe("kapitel-angabe-offen", app)
+        tippe("kapitel-eintragen", app)
+        let zeile = finde("pruefheft-hilfen-" + id, app)
+        XCTAssertTrue(zeile.label.contains("Lesefassung"))
+        XCTAssertTrue(zeile.label.contains("Ton gestartet"))
+        XCTAssertTrue(zeile.label.contains("bleibt offen"))
+        XCTAssertTrue(element("pruefheft-notiz-" + id, app).label.contains("weiterüben"))
     }
 
     @MainActor func testChapterOnlyRecordsAnExplicitSelfReport() {

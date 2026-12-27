@@ -10,8 +10,8 @@
   "grundanspruch": null,
   "orientierungspunkt": null,
   "quellstand": {
-    "produkt/Packages/Sources/TaskEngine/Fachaufgaben.swift": "0be8453e29776a322e764d5ad428d9b402649b8efb46c0fc9c3446b70a9e517e",
-    "produkt/Packages/Sources/TaskEngine/Fachversuch.swift": "72fdc37bf5985379661800201c18a9c893f23c80cc690a59a1246a24fff074e4"
+    "produkt/Packages/Sources/TaskEngine/Fachaufgaben.swift": "3cbc74a2a8aa27ed48de1224de48aa6e1dd2f3a8917c25d90456b0472e1dbfd6",
+    "produkt/Packages/Sources/TaskEngine/Fachversuch.swift": "bf7a98f659dc8ebc85cc2f3a24e0c2e65f14b903aed3131878de3b2e8d5a9116"
   },
   "quellen": [
     {

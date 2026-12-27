@@ -9,6 +9,7 @@ struct SchreibprobeView: View {
     let stimme: String?
     let geprüft: Bool
     let lesen: Vorleseauftrag
+    let zeigeAntwort: () -> Void
     @State private var tonFehlt = false
     @Environment(\.scenePhase) private var phase
     @State private var ergebnis: Schreibprobe.Ergebnis?
@@ -43,17 +44,26 @@ struct SchreibprobeView: View {
                 TextField("Dein Text ohne persönliche Angaben", text: Binding(
                     get: { eingabe },
                     set: { wert in
-                        eingabe = String(wert.prefix(241))
+                        // Ein unverändertes Textfeld kann denselben Wert beim
+                        // Schliessen der Tastatur erneut melden.
+                        let neu = String(wert.prefix(241))
+                        guard eingabe != neu else { return }
+                        eingabe = neu
                         ergebnis = nil
+                        antwort = false
                     }
                 ), axis: .vertical)
                     .lineLimit(2...6).textFieldStyle(.roundedBorder).focused($schreibt)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
                     .accessibilityIdentifier("schreibprobe-text")
                 Button("Text vergleichen") {
-                    schreibt = false
+                    let bisher = ergebnis
                     ergebnis = probe.prüfen(eingabe)
-                    antwort = true
+                    schreibt = false
+                    if bisher == ergebnis {
+                        zeigeAntwort()
+                        antwort = true
+                    }
                 }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44)
                 .accessibilityIdentifier("schreibprobe-pruefen")
@@ -61,6 +71,11 @@ struct SchreibprobeView: View {
                     Text(probe.hinweis(ergebnis)).font(.headline).fixedSize(horizontal: false, vertical: true)
                         .accessibilityFocused($antwort)
                         .accessibilityIdentifier("schreibprobe-antwort")
+                        .id("schreibprobe-rueckmeldung")
+                        .onAppear {
+                            zeigeAntwort()
+                            antwort = true
+                        }
                 }
                 Button(tipp ? "Tipp zudecken" : "Tipp zum Schreiben") {
                     mitHilfe = true

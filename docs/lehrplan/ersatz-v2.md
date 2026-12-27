@@ -2,6 +2,8 @@
 
 Die [Matrix](ersatz-v2.json) verbindet 25 ältere Kennungen mit ihren Nachfolgern und den kantonalen Quellen. Die Seitenangaben zählen ab dem ersten PDF-Blatt einschliesslich des Umschlags. Die Zuordnungen beschreiben eine Teilhandlung. Die unabhängige Fachprüfung sowie die Zuordnung zu Grundansprüchen und Orientierungspunkten sind offen.
 
+Die [Gegenprobe zu den 25 Karten](../../produkt/Packages/Tests/TaskEngineTests/KartenfundstellenTests.swift) vergleicht die sichtbaren Antworten und Vorbegriffe mit von Hand formulierten Erwartungen. Für die 50 Pläne prüft sie 61 passende, 542 zu korrigierende und 1’174 unvollständige Eingaben. Fünf gerenderte Tonfolgen werden auf die jeweils angesprochenen Signalmerkmale geprüft. Das ist ein offener Entwicklungstest. Er belegt weder die Wiedergabe über Lautsprecher noch eine unabhängige Fachfreigabe.
+
 ## Was sich prüfen lässt
 
 Die Spielrunde wertet die gewählte Antwort nach ausdrücklicher Abgabe aus. Die Werkstatt in «Mitmachen» und «Selbst probieren» lässt Felder einzeln ändern. Erst «Plan prüfen» vergleicht sie mit den möglichen Kombinationen. Eine unpassende Wahl verweist auf das erste Feld, ab dem keine passende Fortsetzung mehr möglich ist. Bei passenden Wahlen erscheint die Begründung. Der Plan erzeugt keinen Journal- oder Berichtseintrag. Die eigene Zeichnung, die Begründung des Kindes und die praktische Ausführung bleiben offen.
@@ -16,7 +18,7 @@ Die Bedingungen der [Prüfrunden auf dem iPad](geraetecheck.md) gelten auch hier
 |---|---|
 | Medien und Informatik, Klasse 1 | Im Stempelmuster zwei verschiedene Formen wählen und das Paar wiederholen. Bei vertauschten Formen muss die Rückmeldung zum betroffenen Feld führen. Nach der Korrektur muss die alte Rückmeldung verschwinden. |
 | Medien und Informatik, Klasse 4 | Für 101 die äusseren Pixel füllen. Ein gefülltes Mittelfeld muss beanstandet werden. Beim Seitenwechsel muss die zweite Aufgabe ohne übernommenen Plan beginnen. |
-| Musik, Klasse 6 | Die beiden Fassungen unter «Wo holt die Melodie Luft?» hören und die Spur lesen. In der zweiten Fassung liegt die zusätzliche Lücke zwischen 3,8 und 4,2 Sekunden. Den gleichen Ablauf ohne Ton mit der lesbaren Fassung prüfen. |
+| Musik, Klasse 6 | Die beiden Fassungen unter «Wo holt die Melodie Luft?» hören und die Spur lesen. Ab dem allerersten Ton der gesamten Folge gemessen liegt die Lücke zwischen 3,8 und 4,2 Sekunden. Die WAV-Datei enthält vor dem ersten Ton 0,05 Sekunden Vorlauf. Den gleichen Ablauf ohne Ton mit der lesbaren Fassung prüfen. |
 | Bildnerisches Gestalten, Klasse 6 | Grösse und Vordergrund unabhängig tauschen. Der Rand der vorderen Form muss sichtbar bleiben. Mit VoiceOver müssen beide Entscheidungen anhand der beschrifteten Tasten möglich sein. |
 | Textiles und Technisches Gestalten, Klasse 5 | Den Zuschnitt als Block und in den Ecken vergleichen. Beim eigenen Entwurf drei Plätze oben und den mittleren Platz links belegen. Unten rechts muss die freie Fläche für zwei mal zwei Felder erhalten bleiben. |
 | Bewegung und Sport, Klasse 6 | Bei Ball in Zone 2 und Deckung in 4 die Ziele 1 und 3 in beiden Reihenfolgen prüfen. Beide Kombinationen müssen passen. Zwei gleiche Ziele und der Pass nach 4 müssen zurückgewiesen werden. |

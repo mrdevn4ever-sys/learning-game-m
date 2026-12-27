@@ -10,7 +10,7 @@ In der Lernreise den Kanton und die Klasse wählen. **Lernchecks und Jahresbilan
 |---|---|---|
 | Lektionscheck | Einen Abschnitt öffnen, die Lernseite wählen, «Selbst probieren» bearbeiten und erst dann vergleichen. | Der freie Entwurf bleibt in der Lektion. Ein aufgedecktes Beispiel ist kein Leistungsbeleg. |
 | Modultest | Eine Frage je Abschnitt oder eine einzelne Frage bearbeiten. Bei Unsicherheit einen Tipp oder ein gelöstes Beispiel aufrufen. | Auswahl mit Abgabe, geöffneter Kartentipp, Vorlesewunsch und Zeitpunkt. Bei «Frage ohne Antwort überspringen» entsteht keine Abgabe. Eine Pause behält auch unbestätigte Eingaben. |
-| Kapiteltest | Im Prüfheft «Zeig deinen Weg» wählen. Den Auftrag ausführen, erläutern oder skizzieren und mit dem Beispiel vergleichen. | Nur «Angabe eintragen und schliessen» übernimmt eine von vier Selbstauskünften und die auf der Seite geöffneten Hilfen. Ein normaler Rückweg übernimmt keine Angabe. |
+| Kapiteltest | Im Prüfheft «Zeig deinen Weg» wählen. Den Auftrag ausführen, erläutern oder skizzieren und mit dem Beispiel vergleichen. | Nur «Angabe eintragen und schliessen» übernimmt eine von vier Selbstauskünften und die auf der Seite geöffneten Hilfen. Beim Hörbeispiel werden der Start, ein Startfehler, ein ungeklärter Versuch oder eine fehlende Stimme separat ausgewiesen. Ein normaler Rückweg übernimmt keine Angabe. |
 | Jahresbilanz | Je Fach die Abschnitte und die letzte eigene Angabe zu jeder Kapitelaufgabe durchgehen. | Anzahl bestätigter Wahlen, verschiedene Varianten, passende Wahlen mit und ohne Kartentipp sowie Zeitabstand bei verlässlicher Gerätezeit. Keine Benotung. |
 
 ### Gezielte Gegenproben
@@ -59,3 +59,12 @@ swift test --package-path produkt/Packages --filter 'ModulfrageTests|ModulhilfeT
 ```
 
 Zusätzlich zum Paketlauf sind im Apple-Projekt eigene Proben für das Wiederaufnehmen nach einer Pause, das Auslassen ohne Abgabe, die Schreibprobe, die Kapitelangabe und eine Korrektur beim Drehen des iPads enthalten. Die Ergebnisse gelten nur für die im jeweiligen Lauf gebundenen Quellen. Zur Freigabe fehlen insbesondere die unabhängige Prüfung der fachlichen Tiefe und der vier Ebenen, praktische Leistungen am Gerät und der vollständige Lehrplanvergleich.
+
+## Offene Anwendungen und Hörbeispiele
+
+Die [64 Aufgaben](../../produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift) gehören zu 62 verschiedenen Fach- und Klassenpaaren. «Plätze im Zug» und «Der Zaun um den Garten» sind zwei zusätzliche Mathematikaufträge. Je nach kantonaler Sprachenfolge sind 62 Aufgaben in einem Profil erreichbar. Der [Inhaltsvergleich](../../produkt/Packages/Tests/TaskEngineTests/AnwendungsabgleichTests.swift) verbindet pro Aufgabe fünf Merkmale mit der erwarteten Klassenstufe und prüft die sechs Musikspuren und acht Sprachtexte. Diese offene Prüfung beantwortet noch keine Frage zur Wirksamkeit.
+
+- In Englisch 4 endet die Bestellung mit der korrigierten Anzahl. Die Ziffernfolge steht erst im Lösungsbeispiel. In Englisch 5 fragt die Nachricht nach einem erreichbaren Ziel. Der Umweg ist selbst zu wählen.
+- Die fremdsprachigen Teile in Aufträgen, Hinweisen und Beispielen werden mit der jeweils passenden installierten Stimme angeboten. Die Lesefassung bleibt zugänglich. Die [Tonprüfung](../../produkt/Packages/Tests/TaskEngineTests/KapiteltonTests.swift) unterscheidet die Sprache der Abschnitte, unterbrochene Anfragen, verspätete Meldungen, erneute Versuche und alte Kapitelangaben.
+- Ein bestätigter Start bedeutet nur, dass der Player den Ton gestartet hat. Die App weiss nicht, ob eine Person ihn gehört oder verstanden hat. Ausschliesslich beim freiwilligen Speichern der Kapitelangabe gelangt der sichtbare Status des Hörbeispiels ins Reisebuch. [Datenfluss](../datenschutz/lernreise.md).
+- Die [Apple-Proben](../../produkt/App/ChnobelTests/TonpfadTests.swift) trennen Stimmenwahl, reine Synthese eines festen Lesetipps und zwei Starts einer erzeugten Musikspur. Für einen Kaltstart ist jede Probe in einem eigenen Prozess auszuführen. Zusammen mit dem Warnungsvergleich der beiden Vorlesefälle lässt sich der Entstehungsort einer Laufzeitwarnung genauer eingrenzen. Die tatsächliche akustische Ausgabe muss auch auf dem Gerät geprüft werden.

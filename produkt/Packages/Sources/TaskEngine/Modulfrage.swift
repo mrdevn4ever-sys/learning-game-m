@@ -88,20 +88,25 @@ public struct Kapitelnotiz: Sendable, Equatable {
         public let tipp: Bool
         public let beispiel: Bool
         public let mitgelesen: Bool
-        public init(id: String, art: Art, tipp: Bool, beispiel: Bool, mitgelesen: Bool) {
+        // nil bleibt bei alten Journalen bytegleich und erlaubt keine Aussage zum Hören.
+        public let ton: Kapitelton.Beleg?
+        public init(id: String, art: Art, tipp: Bool, beispiel: Bool, mitgelesen: Bool,
+                    ton: Kapitelton.Beleg? = nil) {
             self.id = id
             self.art = art
             self.tipp = tipp
             self.beispiel = beispiel
             self.mitgelesen = mitgelesen
+            self.ton = ton
         }
         public var hilfen: String {
             var teile = [String]()
             if tipp { teile.append("Tipp") }
             if beispiel { teile.append("Beispiel") }
             if mitgelesen { teile.append("Lesefassung") }
-            return teile.isEmpty ? "Auf dieser Seite wurde keine dieser Hilfen geöffnet." :
+            let seite = teile.isEmpty ? "Auf dieser Seite wurde keine dieser Hilfen geöffnet." :
                 "Auf dieser Seite geöffnet · " + teile.joined(separator: ", ")
+            return [seite, ton?.text].compactMap { $0 }.joined(separator: " ")
         }
     }
 
@@ -113,8 +118,11 @@ public struct Kapitelnotiz: Sendable, Equatable {
     init?(_ angabe: Angabe, heft: Lernreise, zeit: Int64) {
         let kandidaten = heft.fächer.flatMap { Transferaufgabe.angebote($0, stufe: heft.stufe) }
         guard let aufgabe = kandidaten.first(where: { $0.id == angabe.id }),
-              !angabe.mitgelesen || aufgabe.hörtext != nil || Musikbeispiel.beispiel(id: angabe.id) != nil
+              (!angabe.mitgelesen && angabe.ton == nil) || aufgabe.hörtext != nil || Musikbeispiel.beispiel(id: angabe.id) != nil
         else { return nil }
+        if let ton = angabe.ton {
+            guard ton.gültig, !ton.ohneStimme || aufgabe.hörtext != nil else { return nil }
+        }
         self.kanton = heft.kanton
         self.aufgabe = aufgabe
         self.angabe = angabe
