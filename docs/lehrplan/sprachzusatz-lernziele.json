@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "umfang": "Zusätzliche Sprachlektionen der Primarstufe in den Profilen Luzern und deutschsprachiges Bern.",
+  "quellstand": {
+    "datei": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzSprache.swift",
+    "sha256": "50be5396089c3fea5fd23de06da7e34588f1975e4de3c091687a897cd47a479f"
+  },
+  "status": {
+    "unabhaengigeFachpruefung": "offen",
+    "fachlicheFreigabe": false,
+    "grundanspruch": null,
+    "orientierungspunkt": null
+  },
+  "einordnung": "Die Codes bezeichnen Kompetenzen des kantonalen Lehrplans 21. Eine Lektion übt jeweils nur die beschriebene Teilhandlung. Die Klasse bezeichnet das Angebot der App. Eine genaue Kompetenzstufe, eine kantonale Jahresvorgabe oder ein Lernerfolg sind daraus nicht ableitbar.",
+  "grenzen": "Die Musterlösungen ermöglichen einen Selbstvergleich. Offene Antworten, Aussprache und Gesprächsführung brauchen eine eigene Beurteilung. Die Zuordnungen belegen keine vollständige Lehrplanabdeckung.",
+  "sprachfolge": "Im Profil LU beginnt Englisch in Klasse 3 und Französisch in Klasse 5. Im Profil BE beginnt Französisch in Klasse 3 und Englisch in Klasse 5. Ein leerer Kantonsbezug (null) kennzeichnet eine Lektion ausserhalb dieses Angebots.",
+  "quellen": [
+    {
+      "id": "BE-deutsch",
+      "kanton": "BE",
+      "fach": "deutsch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-deutsch",
+      "kanton": "LU",
+      "fach": "deutsch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-englisch",
+      "kanton": "BE",
+      "fach": "englisch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=34&fb_id=1&k=1",
+      "ausgabe": "2022-08-01",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-englisch",
+      "kanton": "LU",
+      "fach": "englisch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=21&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "BE-franzoesisch",
+      "kanton": "BE",
+      "fach": "franzoesisch",
+      "url": "https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=23&fb_id=1&k=1",
+      "ausgabe": "2022-08-01",
+      "abruf": "2026-12-27"
+    },
+    {
+      "id": "LU-franzoesisch",
+      "kanton": "LU",
+      "fach": "franzoesisch",
+      "url": "https://lu.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=32&fb_id=1&k=1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "deutsch-1-laute-zusatz",
+      "fach": "deutsch",
+      "klasse": 1,
+      "titel": "Der erste Laut",
+      "teilhandlung": "Wörter langsam sprechen und nach dem gemeinsamen Anfangslaut auswählen.",
+      "grenze": "Das sichtbare Schriftbild hilft bei der Wahl. Das Hören allein bleibt ungeprüft.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.5.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.5.A.1"]
+      }
+    },
+    {
+      "id": "deutsch-1-lesen-zusatz",
+      "fach": "deutsch",
+      "klasse": 1,
+      "titel": "Was ist im Sack?",
+      "teilhandlung": "Zwei kurze Sätze lesen und mit «im» und «auf» den gesuchten Gegenstand finden.",
+      "grenze": "Die Ortsangabe reicht als Hinweis. Lesefluss und längere Texte bleiben offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.A.1", "D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.A.1", "D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-1-wortgrenzen-zusatz",
+      "fach": "deutsch",
+      "klasse": 1,
+      "titel": "Platz zwischen Wörtern",
+      "teilhandlung": "In einem Satz aus zwei Wörtern die fehlende Wortlücke einsetzen.",
+      "grenze": "Die Fehlerart ist vorgegeben. Eigene längere Sätze werden nicht überprüft.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.F.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.F.1"]
+      }
+    },
+    {
+      "id": "deutsch-2-nomen-zusatz",
+      "fach": "deutsch",
+      "klasse": 2,
+      "titel": "Namen für Dinge",
+      "teilhandlung": "Einen konkreten Gegenstand mit der Artikelprobe erkennen und das Nomen grossschreiben.",
+      "grenze": "Geübt wird je ein eindeutiger Fall. Abstrakte Nomen bleiben offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.F.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.F.1"]
+      }
+    },
+    {
+      "id": "deutsch-2-spur-zusatz",
+      "fach": "deutsch",
+      "klasse": 2,
+      "titel": "Ein Tier erraten",
+      "teilhandlung": "Zwei Merkmale aus einem Rätsel verbinden und zwischen zwei Tieren wählen.",
+      "grenze": "Die Auswahl gibt die möglichen Tiere vor. Freies Erschliessen bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-2-beschreiben-zusatz",
+      "fach": "deutsch",
+      "klasse": 2,
+      "titel": "Ein Fundstück beschreiben",
+      "teilhandlung": "Für eine Fundmeldung Gegenstand, Farbe und Muster in einem Satz nennen.",
+      "grenze": "Die Merkmale stehen fest. Eine eigene Beobachtung und die Wirkung auf Lesende bleiben offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.D.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.D.1"]
+      }
+    },
+    {
+      "id": "deutsch-3-verlaengern-zusatz",
+      "fach": "deutsch",
+      "klasse": 3,
+      "titel": "Das Wort länger machen",
+      "teilhandlung": "Die Mehrzahl bilden und damit den letzten Buchstaben von Korb oder Berg prüfen.",
+      "grenze": "Zwei regelmässige Beispiele belegen keine sichere Anwendung bei anderen Wortstämmen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.F.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.F.1"]
+      }
+    },
+    {
+      "id": "deutsch-3-anleitung-zusatz",
+      "fach": "deutsch",
+      "klasse": 3,
+      "titel": "Eine Anleitung testen",
+      "teilhandlung": "Eine Lücke im Ablauf einer Anleitung erkennen und den notwendigen Zwischenschritt ergänzen.",
+      "grenze": "Ein praktischer Test der vollständigen Anleitung fehlt.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.E.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.E.1"]
+      }
+    },
+    {
+      "id": "deutsch-3-postkarte-zusatz",
+      "fach": "deutsch",
+      "klasse": 3,
+      "titel": "Ein Gruss von unterwegs",
+      "teilhandlung": "Eine Postkarte mit Anrede, Ort, Erlebnis und Gruss nach einem Muster verfassen.",
+      "grenze": "Ort und Erlebnis sind vorgegeben. Die eigenständige Auswahl der Textsorte bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-4-ueberschrift-zusatz",
+      "fach": "deutsch",
+      "klasse": 4,
+      "titel": "Eine Überschrift wählen",
+      "teilhandlung": "Das zentrale Ereignis eines kurzen Sachtextes erfassen und im Titel benennen.",
+      "grenze": "Mehrere Titel sind sinnvoll. Eine Begründung für die Wahl wird nicht verlangt.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-4-satzanfang-zusatz",
+      "fach": "deutsch",
+      "klasse": 4,
+      "titel": "Abwechslung am Satzanfang",
+      "teilhandlung": "Die Orts- oder Zeitangabe nach vorn verschieben und das gebeugte Verb an zweiter Stelle belassen.",
+      "grenze": "Das Muster betrifft einfache Aussagesätze. Die Wirkung auf einen zusammenhängenden Text bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.5.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.5.A.1"]
+      }
+    },
+    {
+      "id": "deutsch-4-notiz-zusatz",
+      "fach": "deutsch",
+      "klasse": 4,
+      "titel": "Eine Nachricht kürzen",
+      "teilhandlung": "Eine Mitteilung auf die nötigen Angaben für eine Erinnerung kürzen.",
+      "grenze": "Die wichtigen Angaben stehen im Ausgangstext. Die spätere Nutzbarkeit der Notiz bleibt ungeprüft.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-5-fakten-zusatz",
+      "fach": "deutsch",
+      "klasse": 5,
+      "titel": "Fakt oder Meinung?",
+      "teilhandlung": "Eine messbare Angabe in einem kurzen Text von einer persönlichen Wertung unterscheiden.",
+      "grenze": "Die Angabe wird auf Prüfbarkeit untersucht. Ob sie stimmt, bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-5-perspektive-zusatz",
+      "fach": "deutsch",
+      "klasse": 5,
+      "titel": "Mit anderen Augen erzählen",
+      "teilhandlung": "Eine Szene aus der Sicht einer anwesenden Figur erzählen und ein Gefühl durch sichtbares Verhalten zeigen.",
+      "grenze": "Die Szene umfasst einen Moment. Ob die Perspektive über eine Erzählung hinweg gelingt, bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.6.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.6.A.1"]
+      }
+    },
+    {
+      "id": "deutsch-5-stichworte-zusatz",
+      "fach": "deutsch",
+      "klasse": 5,
+      "titel": "Mit Stichworten lernen",
+      "teilhandlung": "Aus einem Sachverhalt Stichworte auswählen und mit ihnen den Zusammenhang wiedergeben.",
+      "grenze": "Die Vorlage umfasst einen Satz. Eine Gliederung längerer Texte bleibt offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-6-quellen-zusatz",
+      "fach": "deutsch",
+      "klasse": 6,
+      "titel": "Welche Quelle passt?",
+      "teilhandlung": "Zwei widersprüchliche Mitteilungen nach Absender und Aktualität vergleichen und die passende Auskunft nutzen.",
+      "grenze": "Beide Quellen sind vorgegeben. Eine eigene Recherche oder Prüfung der Echtheit fehlt.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.B.1"]
+      }
+    },
+    {
+      "id": "deutsch-6-zusammenfassen-zusatz",
+      "fach": "deutsch",
+      "klasse": 6,
+      "titel": "Eine Szene in einem Satz",
+      "teilhandlung": "Problem und Lösung einer kurzen Szene in einem Satz verbinden und ein nebensächliches Detail weglassen.",
+      "grenze": "Die Handlung ist kurz und eindeutig. Komplexere Erzählverläufe bleiben offen.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.2.C.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.2.C.1"]
+      }
+    },
+    {
+      "id": "deutsch-6-ueberarbeiten-zusatz",
+      "fach": "deutsch",
+      "klasse": 6,
+      "titel": "Unklare Hinweise verbessern",
+      "teilhandlung": "Unklare Verweise in einer Mitteilung durch konkrete Angaben zu Personen, Dingen, Ort oder Zeit ersetzen.",
+      "grenze": "Die Zusatzinformationen sind vorgegeben. Eine Rückmeldung der Adressaten fehlt.",
+      "LU": {
+        "quelle": "LU-deutsch",
+        "codes": ["D.4.E.1"]
+      },
+      "BE": {
+        "quelle": "BE-deutsch",
+        "codes": ["D.4.E.1"]
+      }
+    },
+    {
+      "id": "englisch-3-name-zusatz",
+      "fach": "englisch",
+      "klasse": 3,
+      "titel": "So stelle ich mich vor",
+      "teilhandlung": "In einer Rolle auf eine Frage nach dem Namen antworten und anschliessend beide Rollen übernehmen.",
+      "grenze": "Die Rollen folgen einem Muster. Eine spontane Rückfrage bleibt offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.3.A.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-3-move-zusatz",
+      "fach": "englisch",
+      "klasse": 3,
+      "titel": "Mach die Bewegung mit",
+      "teilhandlung": "Eine schriftliche Bewegungsanweisung mit Anzahl verstehen und selbst zum einmaligen Klatschen auffordern.",
+      "grenze": "Das Befolgen einer rein gehörten Anweisung wird nicht beobachtet.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.2.A.1", "FS1E.3.B.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-3-food-zusatz",
+      "fach": "englisch",
+      "klasse": 3,
+      "titel": "Das mag ich",
+      "teilhandlung": "Mit einem Satzmuster eine Vorliebe für Reis oder Äpfel ausdrücken.",
+      "grenze": "Die Speisen sind vorgegeben. Freie Aussagen über eigene Essgewohnheiten bleiben offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.3.B.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-4-weather-zusatz",
+      "fach": "englisch",
+      "klasse": 4,
+      "titel": "Ein Wetterbericht",
+      "teilhandlung": "In zwei kurzen Wettermeldungen Ort und Wetter zuordnen und selbst das Wetter in London beschreiben.",
+      "grenze": "Die Ortsnamen und Wetterwörter sind vorgegeben. Ein frei gesprochener Wetterbericht fehlt.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.2.A.1", "FS1E.3.B.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-4-can-zusatz",
+      "fach": "englisch",
+      "klasse": 4,
+      "titel": "Kannst du das?",
+      "teilhandlung": "Nach einer Fähigkeit fragen und mit einer bejahenden oder verneinenden Kurzantwort reagieren.",
+      "grenze": "Die Antwort steht in der Rollenangabe. Ein offener Austausch bleibt ungeprüft.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.3.A.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-4-bag-zusatz",
+      "fach": "englisch",
+      "klasse": 4,
+      "titel": "Was fehlt im Schulsack?",
+      "teilhandlung": "Beim Lesen Besitz und Bedarf unterscheiden und «have» und «need» für Schulsachen verwenden.",
+      "grenze": "Die Beispiele beschränken sich auf vertraute Gegenstände und zwei feste Satzanfänge.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.2.A.1", "FS1E.5.B.1"]
+      },
+      "BE": null
+    },
+    {
+      "id": "englisch-5-help-zusatz",
+      "fach": "englisch",
+      "klasse": 5,
+      "titel": "Im Unterricht nachfragen",
+      "teilhandlung": "Bei einem Verständigungsproblem um Wiederholung oder langsameres Sprechen bitten.",
+      "grenze": "Ob die erneute Erklärung dann verstanden wird, bleibt offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.3.A.1", "FS1E.3.C.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.3.A.1", "FS2E.3.C.1"]
+      }
+    },
+    {
+      "id": "englisch-5-days-zusatz",
+      "fach": "englisch",
+      "klasse": 5,
+      "titel": "Mein Wochenplan",
+      "teilhandlung": "Eine Aktivität dem gelesenen Wochentag zuordnen und einen eigenen Plansatz für Freitag schreiben.",
+      "grenze": "Die Übung umfasst einzelne Einträge. Ein vollständiger Wochenplan fehlt.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.2.A.1", "FS1E.4.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.2.A.1", "FS2E.4.A.1"]
+      }
+    },
+    {
+      "id": "englisch-5-sports-zusatz",
+      "fach": "englisch",
+      "klasse": 5,
+      "titel": "Wer spielt mit?",
+      "teilhandlung": "Beim Wechsel von «he» zu «we» die Verbform von «plays» zu «play» ändern.",
+      "grenze": "Das Muster wird an einem regelmässigen Verb geübt. Weitere Verbformen bleiben offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.5.D.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.5.D.1"]
+      }
+    },
+    {
+      "id": "englisch-6-request-zusatz",
+      "fach": "englisch",
+      "klasse": 6,
+      "titel": "Etwas ausleihen",
+      "teilhandlung": "Höflich um ein Lineal bitten und eine schriftliche Absage im Gespräch einordnen.",
+      "grenze": "Eine weitere Reaktion auf die Absage wird nicht verlangt.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.3.A.1", "FS1E.2.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.3.A.1", "FS2E.2.A.1"]
+      }
+    },
+    {
+      "id": "englisch-6-because-zusatz",
+      "fach": "englisch",
+      "klasse": 6,
+      "titel": "Warum eigentlich?",
+      "teilhandlung": "Zwei vorgegebene Aussagen mit «because» zu einer Begründung verbinden.",
+      "grenze": "Der Grund steht fest. Eine eigene Argumentation bleibt offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.5.D.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.5.D.1"]
+      }
+    },
+    {
+      "id": "englisch-6-plan-zusatz",
+      "fach": "englisch",
+      "klasse": 6,
+      "titel": "Pläne fürs Wochenende",
+      "teilhandlung": "Einen Sonntagsplan lesen und eine eigene Absicht mit «going to» nach dem Muster ausdrücken.",
+      "grenze": "Die Tätigkeit ist vorgegeben. Gemeinsames Planen im Gespräch bleibt offen.",
+      "LU": {
+        "quelle": "LU-englisch",
+        "codes": ["FS1E.2.A.1", "FS1E.3.B.1"]
+      },
+      "BE": {
+        "quelle": "BE-englisch",
+        "codes": ["FS2E.2.A.1", "FS2E.3.B.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-3-prenom-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 3,
+      "titel": "Wie heisst du?",
+      "teilhandlung": "Im Rollenspiel nach dem Vornamen fragen und als Léo oder Lou antworten.",
+      "grenze": "Der kurze Austausch folgt einer Vorlage. Spontane Anschlussfragen bleiben offen.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.3.A.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-3-animaux-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 3,
+      "titel": "Ein Tier entdecken",
+      "teilhandlung": "Mit «je vois» ausdrücken, welches Tier gerade zu sehen ist.",
+      "grenze": "Die Tiere sind vorgegeben. Freies Beschreiben ihres Aussehens bleibt offen.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.3.B.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-3-corps-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 3,
+      "titel": "Zeig mir deine Nase",
+      "teilhandlung": "Eine schriftliche Aufforderung zu einem Körperteil verstehen und selbst zum Zeigen des Fusses auffordern.",
+      "grenze": "Eine rein mündliche Anweisung und ihre Ausführung werden nicht überprüft.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.2.A.1", "FS1F.3.B.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-4-gout-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 4,
+      "titel": "Mein Lieblingsessen",
+      "teilhandlung": "Mit «j’aime» eine Vorliebe für Suppe oder Äpfel ausdrücken.",
+      "grenze": "Die Beispiele geben die Vorliebe vor. Die Begründung eines eigenen Geschmacks bleibt offen.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.3.B.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-4-ecole-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 4,
+      "titel": "Im Schulzimmer",
+      "teilhandlung": "Eine schriftliche Anweisung zur Tür verstehen und ein Kind höflich bitten, das Buch zu schliessen.",
+      "grenze": "Die Reaktion des angesprochenen Kindes fehlt.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.2.A.1", "FS1F.3.A.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-4-semaine-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 4,
+      "titel": "Ein Tag im Kalender",
+      "teilhandlung": "Beim Lesen den Tag einer Aktivität finden und einen Satz über das Schwimmen am Freitag schreiben.",
+      "grenze": "Die Tage und Tätigkeiten sind vorgegeben. Ein freier Kalendereintrag bleibt offen.",
+      "LU": null,
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.2.A.1", "FS1F.4.A.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-5-mon-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 5,
+      "titel": "Wem gehört das?",
+      "teilhandlung": "Anhand von «la trousse» und «le vélo» zwischen «ma» und «mon» wählen.",
+      "grenze": "Die Beispiele decken weder den Plural noch den Sonderfall vor einem Vokal ab.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.5.D.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.5.D.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-5-aide-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 5,
+      "titel": "Wenn ich Hilfe brauche",
+      "teilhandlung": "Ein Verständnisproblem mitteilen und um Wiederholung oder langsameres Sprechen bitten.",
+      "grenze": "Ein tatsächliches Missverständnis wird im Dialog nicht aufgelöst.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.3.A.1", "FS2F.3.C.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.3.A.1", "FS1F.3.C.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-5-ville-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 5,
+      "titel": "Wo wohnst du?",
+      "teilhandlung": "In zwei Rollen nach dem Wohnort fragen und mit einem vorgegebenen Städtenamen antworten.",
+      "grenze": "Der Austausch beschränkt sich auf den Wohnort. Eine Wegbeschreibung bleibt offen.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.3.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.3.A.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-6-meteo-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 6,
+      "titel": "Ein Wetterrätsel",
+      "teilhandlung": "Kleidung einer passenden Wetteraussage zuordnen und zwei Sätze über Kälte und einen Mantel schreiben.",
+      "grenze": "Mehrere Wetterlagen sind denkbar. Eine freie Begründung wird nicht verlangt.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.2.A.1", "FS2F.4.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.2.A.1", "FS1F.4.A.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-6-raison-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 6,
+      "titel": "Einen Grund nennen",
+      "teilhandlung": "Zwei vorgegebene Aussagen zu Hunger oder Durst mit «parce que» verbinden.",
+      "grenze": "Die Ursache ist vorgegeben. Eine eigene Begründung bleibt offen.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.5.D.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.5.D.1"]
+      }
+    },
+    {
+      "id": "franzoesisch-6-projet-zusatz",
+      "fach": "franzoesisch",
+      "klasse": 6,
+      "titel": "Was hast du vor?",
+      "teilhandlung": "Zeit und Vorhaben aus einem Satz entnehmen und mit «je vais» und Infinitiv einen Plan für morgen schreiben.",
+      "grenze": "Das Muster betrifft die erste Person. Andere Personen und freie Planungen bleiben offen.",
+      "LU": {
+        "quelle": "LU-franzoesisch",
+        "codes": ["FS2F.2.A.1", "FS2F.4.A.1"]
+      },
+      "BE": {
+        "quelle": "BE-franzoesisch",
+        "codes": ["FS1F.2.A.1", "FS1F.4.A.1"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1380 @@
+{
+  "version": 1,
+  "umfang": "54 aktive Mathematiklektionen und 18 Reihen mit je 6 Aufgaben für die Klassen 1 bis 6 in Luzern und im deutschsprachigen Bern.",
+  "quellstand": {
+    "basis": "6d71efe93765402511e36d92c3bfe50aca49bc2b",
+    "verzeichnis": "produkt/Packages/Sources/TaskEngine",
+    "sha256": {
+      "LerntexteMathe.swift": "bb9ad57e710b161b01bad157d1a0865d1566f1cc5bc458568e9eef1a77c2c6b3",
+      "LerntexteZusatzMathe.swift": "63bf662a36a9f65464d179879421d2f0c6cbb03e274c58e3f253ae79bebfd930",
+      "Matheatelier.swift": "75ffea8055b8104cc2f695c713fbe028fd93989cc95b46e7254706c219ac1a27",
+      "Lernpfad.swift": "f74b1fdd78f6bfdd5b9e122a1a1c7d3f2afcf734280bcbcd8e01d0c342cfbc62"
+    }
+  },
+  "status": {
+    "unabhaengigeFachpruefung": "offen",
+    "fachlicheFreigabe": false
+  },
+  "quellen": [
+    {
+      "id": "LU",
+      "kanton": "LU",
+      "schulsprache": "Deutsch",
+      "fach": "Mathematik",
+      "titel": "Lehrplan 21, Fachbereich Mathematik",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf"
+    },
+    {
+      "id": "BE",
+      "kanton": "BE",
+      "schulsprache": "Deutsch",
+      "fach": "Mathematik",
+      "titel": "Lehrplan 21, Fachbereich Mathematik",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf"
+    }
+  ],
+  "einordnung": "Teilziel, Grenze und Klassenwahl sind redaktionell. LU und BE verweisen auf die jeweils nächstliegende Kompetenzstufe. Ein Teilziel kann eine Vorübung, eine Wiederholung oder eine Ergänzung sein. Die Zuordnung belegt weder vollständige Abdeckung noch individuellen Lernerfolg.",
+  "lesehilfe": {
+    "stufen": "Der letzte Buchstabe bezeichnet die Stufe. Der übrige Code führt zum Kompetenzaufbau. PDF-Blätter zählen ab dem Titelblatt. Die angegebenen Stufen, Zyklen und Markierungen stimmen in beiden geprüften Ausgaben überein.",
+    "grundanspruch": "Die grau hinterlegte Stufe markiert den Grundanspruch am Ende des jeweiligen Zyklus. Die Angabe bezieht sich auf die gesamte Kompetenz. Eine Einzelaufgabe belegt diesen Anspruch nicht.",
+    "orientierungspunkt": "Im zweiten Zyklus bezeichnet der Code die letzte Stufe vor der gestrichelten Linie. Bis Ende der 4. Klasse soll an diesen Stufen gearbeitet worden sein. Der Orientierungspunkt ist keine Bestehensgrenze. Im ersten Zyklus ist kein Orientierungspunkt vorgesehen.",
+    "zyklen": "Klassen 1 und 2 gehören zum ersten Zyklus, Klassen 3 bis 6 zum zweiten. Für den Vorgriff beim Kartenmassstab sind die Markierungen des dritten Zyklus zusätzlich aufgeführt.",
+    "nachweis": "Die Lektionen bieten Musterlösungen zum Selbstvergleich. Das Atelier prüft den Eingabewert. Rechenwege, Zeichnungen und Begründungen brauchen eine eigene Beurteilung.",
+    "reihen": "Die Reihenkennung fasst die sechs echten Aufgabenkennungen unter varianten zusammen. Themen und Varianten beginnen bei null."
+  },
+  "kompetenzbereiche": {
+    "MA.1": "Zahl und Variable",
+    "MA.2": "Form und Raum",
+    "MA.3": "Grössen, Funktionen, Daten und Zufall"
+  },
+  "handlungsaspekte": {
+    "A": "Operieren und Benennen",
+    "B": "Erforschen und Argumentieren",
+    "C": "Mathematisieren und Darstellen"
+  },
+  "kompetenzaufbau": {
+    "MA.1.A.1": {
+      "grundanspruch": {
+        "1": "MA.1.A.1.c",
+        "2": "MA.1.A.1.g"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.A.1.f"
+      }
+    },
+    "MA.1.A.2": {
+      "grundanspruch": {
+        "1": "MA.1.A.2.c",
+        "2": "MA.1.A.2.g"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.A.2.f"
+      }
+    },
+    "MA.1.A.3": {
+      "grundanspruch": {
+        "1": "MA.1.A.3.b",
+        "2": "MA.1.A.3.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.A.3.e"
+      }
+    },
+    "MA.1.A.4": {
+      "grundanspruch": {
+        "1": "MA.1.A.4.c",
+        "2": "MA.1.A.4.g"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.A.4.f"
+      }
+    },
+    "MA.1.B.2": {
+      "grundanspruch": {
+        "1": "MA.1.B.2.c",
+        "2": "MA.1.B.2.g"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.B.2.e"
+      }
+    },
+    "MA.1.C.1": {
+      "grundanspruch": {
+        "1": "MA.1.C.1.c",
+        "2": "MA.1.C.1.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.C.1.e"
+      }
+    },
+    "MA.1.C.2": {
+      "grundanspruch": {
+        "1": "MA.1.C.2.c",
+        "2": "MA.1.C.2.g"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.1.C.2.f"
+      }
+    },
+    "MA.2.A.2": {
+      "grundanspruch": {
+        "1": "MA.2.A.2.c",
+        "2": "MA.2.A.2.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.2.A.2.e"
+      }
+    },
+    "MA.2.A.3": {
+      "grundanspruch": {
+        "1": "MA.2.A.3.b",
+        "2": "MA.2.A.3.e"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.2.A.3.d"
+      }
+    },
+    "MA.2.C.2": {
+      "grundanspruch": {
+        "1": "MA.2.C.2.c",
+        "2": "MA.2.C.2.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.2.C.2.e"
+      }
+    },
+    "MA.2.C.4": {
+      "grundanspruch": {
+        "1": "MA.2.C.4.b",
+        "2": "MA.2.C.4.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.2.C.4.d"
+      }
+    },
+    "MA.3.A.2": {
+      "grundanspruch": {
+        "1": "MA.3.A.2.c",
+        "2": "MA.3.A.2.h"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.3.A.2.f"
+      }
+    },
+    "MA.3.A.3": {
+      "grundanspruch": {
+        "1": "MA.3.A.3.b",
+        "2": "MA.3.A.3.e",
+        "3": "MA.3.A.3.i"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.3.A.3.d",
+        "3": "MA.3.A.3.h"
+      }
+    },
+    "MA.3.B.2": {
+      "grundanspruch": {
+        "1": "MA.3.B.2.a",
+        "2": "MA.3.B.2.c"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.3.B.2.b"
+      }
+    },
+    "MA.3.C.1": {
+      "grundanspruch": {
+        "1": "MA.3.C.1.b",
+        "2": "MA.3.C.1.f"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.3.C.1.d"
+      }
+    },
+    "MA.3.C.2": {
+      "grundanspruch": {
+        "1": "MA.3.C.2.b",
+        "2": "MA.3.C.2.e"
+      },
+      "orientierungspunkt": {
+        "1": "fachlich_nicht_vorgesehen",
+        "2": "MA.3.C.2.d"
+      }
+    }
+  },
+  "stufen": {
+    "MA.1.A.1.a": {
+      "kompetenz": "MA.1.A.1",
+      "pdfBlatt": {
+        "LU": 12,
+        "BE": 12
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.1.A.2.b": {
+      "kompetenz": "MA.1.A.2",
+      "pdfBlatt": {
+        "LU": 13,
+        "BE": 13
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.1.A.2.g": {
+      "kompetenz": "MA.1.A.2",
+      "pdfBlatt": {
+        "LU": 13,
+        "BE": 13
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.1.A.3.a": {
+      "kompetenz": "MA.1.A.3",
+      "pdfBlatt": {
+        "LU": 14,
+        "BE": 14
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.1.A.3.c": {
+      "kompetenz": "MA.1.A.3",
+      "pdfBlatt": {
+        "LU": 14,
+        "BE": 14
+      },
+      "zyklen": [
+        1,
+        2
+      ]
+    },
+    "MA.1.A.3.e": {
+      "kompetenz": "MA.1.A.3",
+      "pdfBlatt": {
+        "LU": 14,
+        "BE": 14
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.1.A.4.b": {
+      "kompetenz": "MA.1.A.4",
+      "pdfBlatt": {
+        "LU": 15,
+        "BE": 15
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.1.A.4.d": {
+      "kompetenz": "MA.1.A.4",
+      "pdfBlatt": {
+        "LU": 15,
+        "BE": 15
+      },
+      "zyklen": [
+        1,
+        2
+      ]
+    },
+    "MA.1.A.4.e": {
+      "kompetenz": "MA.1.A.4",
+      "pdfBlatt": {
+        "LU": 15,
+        "BE": 15
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.1.A.4.h": {
+      "kompetenz": "MA.1.A.4",
+      "pdfBlatt": {
+        "LU": 15,
+        "BE": 15
+      },
+      "zyklen": [
+        2,
+        3
+      ]
+    },
+    "MA.1.B.2.d": {
+      "kompetenz": "MA.1.B.2",
+      "pdfBlatt": {
+        "LU": 18,
+        "BE": 18
+      },
+      "zyklen": [
+        1,
+        2
+      ]
+    },
+    "MA.1.B.2.f": {
+      "kompetenz": "MA.1.B.2",
+      "pdfBlatt": {
+        "LU": 18,
+        "BE": 18
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.1.C.1.e": {
+      "kompetenz": "MA.1.C.1",
+      "pdfBlatt": {
+        "LU": 20,
+        "BE": 20
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.1.C.2.c": {
+      "kompetenz": "MA.1.C.2",
+      "pdfBlatt": {
+        "LU": 21,
+        "BE": 21
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.1.C.2.d": {
+      "kompetenz": "MA.1.C.2",
+      "pdfBlatt": {
+        "LU": 21,
+        "BE": 21
+      },
+      "zyklen": [
+        1,
+        2
+      ]
+    },
+    "MA.1.C.2.g": {
+      "kompetenz": "MA.1.C.2",
+      "pdfBlatt": {
+        "LU": 21,
+        "BE": 21
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.2.A.2.c": {
+      "kompetenz": "MA.2.A.2",
+      "pdfBlatt": {
+        "LU": 23,
+        "BE": 23
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.2.A.3.b": {
+      "kompetenz": "MA.2.A.3",
+      "pdfBlatt": {
+        "LU": 24,
+        "BE": 24
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.2.A.3.e": {
+      "kompetenz": "MA.2.A.3",
+      "pdfBlatt": {
+        "LU": 24,
+        "BE": 24
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.2.C.2.a": {
+      "kompetenz": "MA.2.C.2",
+      "pdfBlatt": {
+        "LU": 28,
+        "BE": 28
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.2.C.4.d": {
+      "kompetenz": "MA.2.C.4",
+      "pdfBlatt": {
+        "LU": 29,
+        "BE": 29
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.2.C.4.g": {
+      "kompetenz": "MA.2.C.4",
+      "pdfBlatt": {
+        "LU": 30,
+        "BE": 30
+      },
+      "zyklen": [
+        2,
+        3
+      ]
+    },
+    "MA.3.A.2.d": {
+      "kompetenz": "MA.3.A.2",
+      "pdfBlatt": {
+        "LU": 32,
+        "BE": 32
+      },
+      "zyklen": [
+        1,
+        2
+      ]
+    },
+    "MA.3.A.2.e": {
+      "kompetenz": "MA.3.A.2",
+      "pdfBlatt": {
+        "LU": 32,
+        "BE": 32
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.A.2.g": {
+      "kompetenz": "MA.3.A.2",
+      "pdfBlatt": {
+        "LU": 32,
+        "BE": 32
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.A.3.e": {
+      "kompetenz": "MA.3.A.3",
+      "pdfBlatt": {
+        "LU": 33,
+        "BE": 33
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.A.3.f": {
+      "kompetenz": "MA.3.A.3",
+      "pdfBlatt": {
+        "LU": 33,
+        "BE": 33
+      },
+      "zyklen": [
+        2,
+        3
+      ]
+    },
+    "MA.3.A.3.h": {
+      "kompetenz": "MA.3.A.3",
+      "pdfBlatt": {
+        "LU": 33,
+        "BE": 33
+      },
+      "zyklen": [
+        3
+      ]
+    },
+    "MA.3.B.2.b": {
+      "kompetenz": "MA.3.B.2",
+      "pdfBlatt": {
+        "LU": 36,
+        "BE": 36
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.C.1.d": {
+      "kompetenz": "MA.3.C.1",
+      "pdfBlatt": {
+        "LU": 37,
+        "BE": 37
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.C.1.e": {
+      "kompetenz": "MA.3.C.1",
+      "pdfBlatt": {
+        "LU": 37,
+        "BE": 37
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.C.1.f": {
+      "kompetenz": "MA.3.C.1",
+      "pdfBlatt": {
+        "LU": 37,
+        "BE": 37
+      },
+      "zyklen": [
+        2
+      ]
+    },
+    "MA.3.C.1.g": {
+      "kompetenz": "MA.3.C.1",
+      "pdfBlatt": {
+        "LU": 37,
+        "BE": 37
+      },
+      "zyklen": [
+        2,
+        3
+      ]
+    },
+    "MA.3.C.2.a": {
+      "kompetenz": "MA.3.C.2",
+      "pdfBlatt": {
+        "LU": 38,
+        "BE": 38
+      },
+      "zyklen": [
+        1
+      ]
+    },
+    "MA.3.C.2.b": {
+      "kompetenz": "MA.3.C.2",
+      "pdfBlatt": {
+        "LU": 38,
+        "BE": 38
+      },
+      "zyklen": [
+        1
+      ]
+    }
+  },
+  "lektionen": [
+    {
+      "id": "ma-1-summe",
+      "klasse": 1,
+      "titel": "Zusammenzählen",
+      "LU": "MA.3.C.2.b",
+      "BE": "MA.3.C.2.b",
+      "teilziel": "Zwei kleine Mengen in einer Geschichte durch Weiterzählen zusammenführen.",
+      "grenze": "Das Weiterzählen zeigt noch kein zählfreies Rechnen."
+    },
+    {
+      "id": "ma-1-enten",
+      "klasse": 1,
+      "titel": "Was bleibt übrig?",
+      "LU": "MA.3.C.2.b",
+      "BE": "MA.3.C.2.b",
+      "teilziel": "Eine weggehende Teilgruppe mit Fingern darstellen und den Rest bestimmen.",
+      "grenze": "Der Übergang zur selbst notierten Rechnung bleibt offen."
+    },
+    {
+      "id": "ma-1-doppelt",
+      "klasse": 1,
+      "titel": "Zwei gleiche Mengen",
+      "LU": "MA.1.A.3.a",
+      "BE": "MA.1.A.3.a",
+      "teilziel": "Eine kleine Menge verdoppeln, indem zwei gleich grosse Gruppen zusammenkommen.",
+      "grenze": "Ein richtiges Ergebnis lässt auch Abzählen zu."
+    },
+    {
+      "id": "ma-1-ergänzen",
+      "klasse": 1,
+      "titel": "Wie viel fehlt?",
+      "LU": "MA.1.A.4.b",
+      "BE": "MA.1.A.4.b",
+      "teilziel": "Die fehlende Teilmenge bis zu einer vorgegebenen Gesamtzahl finden.",
+      "grenze": "Die Aufgabe verlangt jeweils nur eine Zerlegung."
+    },
+    {
+      "id": "ma-1-differenz",
+      "klasse": 1,
+      "titel": "Rückwärts gehen",
+      "LU": "MA.1.A.2.b",
+      "BE": "MA.1.A.2.b",
+      "teilziel": "Von einer Startzahl die geforderte Zahl an Einerschritten zurückgehen.",
+      "grenze": "Die Sprungweite bleibt eins."
+    },
+    {
+      "id": "mathematik-1-paare-zusatz",
+      "klasse": 1,
+      "titel": "Ein Platz für jeden",
+      "LU": "MA.1.A.1.a",
+      "BE": "MA.1.A.1.a",
+      "teilziel": "Durch paarweises Verbinden entscheiden, welche Menge grösser ist und wie viele übrig bleiben.",
+      "grenze": "Es werden nur Gruppen mit einem überzähligen Gegenstand verglichen."
+    },
+    {
+      "id": "mathematik-1-zerlegen-zusatz",
+      "klasse": 1,
+      "titel": "Versteckt in der Hand",
+      "LU": "MA.1.A.4.b",
+      "BE": "MA.1.A.4.b",
+      "teilziel": "Eine Fingerzahl auf zwei verschiedene Arten auf beide Hände verteilen.",
+      "grenze": "Die Hand begrenzt jede Teilgruppe auf fünf."
+    },
+    {
+      "id": "ma-2-ergänzen",
+      "klasse": 2,
+      "titel": "Zum nächsten Zehner",
+      "LU": "MA.1.A.3.c",
+      "BE": "MA.1.A.3.c",
+      "teilziel": "Den Abstand zweier Zahlen unter hundert über volle Zehner ermitteln.",
+      "grenze": "Der Weg über die Zehner ist vorgegeben."
+    },
+    {
+      "id": "ma-2-reihen",
+      "klasse": 2,
+      "titel": "Gleich grosse Gruppen",
+      "LU": "MA.1.C.2.d",
+      "BE": "MA.1.C.2.d",
+      "teilziel": "Aus der Anzahl gleich gefüllter Behälter und ihrem Inhalt die Gesamtmenge bilden.",
+      "grenze": "Das Beispiel belegt keine sichere Beherrschung der Malreihen."
+    },
+    {
+      "id": "ma-2-differenz",
+      "klasse": 2,
+      "titel": "Über den Zehner zurück",
+      "LU": "MA.1.A.3.c",
+      "BE": "MA.1.A.3.c",
+      "teilziel": "Beim Subtrahieren eines Einers zuerst bis zum vollen Zehner zurückgehen.",
+      "grenze": "Zweistellige Subtrahenden fehlen."
+    },
+    {
+      "id": "ma-2-teilen",
+      "klasse": 2,
+      "titel": "Fair verteilen",
+      "LU": "MA.1.C.2.d",
+      "BE": "MA.1.C.2.d",
+      "teilziel": "Eine Menge gleichmässig auf vorgegebene Schalen verteilen und die Anzahl je Schale nennen.",
+      "grenze": "Es geht immer ohne Rest auf."
+    },
+    {
+      "id": "ma-2-summe",
+      "klasse": 2,
+      "titel": "Die Zehn voll machen",
+      "LU": "MA.1.A.3.c",
+      "BE": "MA.1.A.3.c",
+      "teilziel": "Einen einstelligen Summanden für den Zehnerübergang in zwei Teile zerlegen.",
+      "grenze": "Zwei zweistellige Summanden sind nicht Gegenstand der Aufgabe."
+    },
+    {
+      "id": "ma-2-doppelt",
+      "klasse": 2,
+      "titel": "Zehner und Einer verdoppeln",
+      "LU": "MA.1.A.3.c",
+      "BE": "MA.1.A.3.c",
+      "teilziel": "Zehner und Einer separat verdoppeln und die Teilergebnisse zusammenführen.",
+      "grenze": "Das Halbieren als Gegenprobe wird nicht verlangt."
+    },
+    {
+      "id": "mathematik-2-zehner-zusatz",
+      "klasse": 2,
+      "titel": "Päckli mit zehn",
+      "LU": "MA.1.C.2.c",
+      "BE": "MA.1.C.2.c",
+      "teilziel": "Zehnerbündel und einzelne Punkte als Zahl lesen und ein Bündel hinzufügen.",
+      "grenze": "Die Darstellung bleibt zweistellig."
+    },
+    {
+      "id": "mathematik-2-spiegel-zusatz",
+      "klasse": 2,
+      "titel": "Falten wie ein Spiegel",
+      "LU": "MA.2.C.2.a",
+      "BE": "MA.2.C.2.a",
+      "teilziel": "Durch Falten prüfen, welche Mittellinien ein längliches Rechteck spiegelgleich teilen.",
+      "grenze": "Die tatsächliche Deckung der Hälften lässt sich nur am gefalteten Papier beurteilen."
+    },
+    {
+      "id": "ma-3-reihen",
+      "klasse": 3,
+      "titel": "Mit der Fünferreihe rechnen",
+      "LU": "MA.1.A.4.d",
+      "BE": "MA.1.A.4.d",
+      "teilziel": "Ein Produkt aus dem Fünffachen und weiteren gleichen Gruppen gewinnen.",
+      "grenze": "Die Fünferreihe dient als vorgegebene Stütze."
+    },
+    {
+      "id": "ma-3-geld",
+      "klasse": 3,
+      "titel": "Rückgeld ergänzen",
+      "LU": "MA.3.A.2.d",
+      "BE": "MA.3.A.2.d",
+      "teilziel": "Vom Preis in Franken und Rappen bis zum bezahlten Betrag ergänzen.",
+      "grenze": "Es gibt einen Artikel und einen glatten Zahlbetrag."
+    },
+    {
+      "id": "ma-3-ergänzen",
+      "klasse": 3,
+      "titel": "Auf volle Hunderter ergänzen",
+      "LU": "MA.1.A.3.e",
+      "BE": "MA.1.A.3.e",
+      "teilziel": "Von einer dreistelligen Zahl in Teilschritten bis zu einem vollen Hunderter ergänzen.",
+      "grenze": "Die Zielzahl enthält nur eine von null verschiedene Ziffer."
+    },
+    {
+      "id": "ma-3-teilen",
+      "klasse": 3,
+      "titel": "Teilen mit der Malreihe",
+      "LU": "MA.1.A.4.e",
+      "BE": "MA.1.A.4.e",
+      "teilziel": "Den Quotienten aus einer passenden Malaufgabe erschliessen.",
+      "grenze": "Alle Beispiele sind ohne Rest und im kleinen Einmaleins lösbar."
+    },
+    {
+      "id": "ma-3-summe",
+      "klasse": 3,
+      "titel": "Hunderter, Zehner und Einer",
+      "LU": "MA.1.C.1.e",
+      "BE": "MA.1.C.1.e",
+      "teilziel": "Die Addition zweier dreistelliger Zahlen anhand von Stellenwertschritten nachvollziehen.",
+      "grenze": "Ein selbst gewählter Rechenweg und der Austausch darüber bleiben offen."
+    },
+    {
+      "id": "ma-3-differenz",
+      "klasse": 3,
+      "titel": "Fast hundert abziehen",
+      "LU": "MA.1.C.1.e",
+      "BE": "MA.1.C.1.e",
+      "teilziel": "Beim Abziehen einer Zahl knapp unter hundert zuerst hundert abziehen und die Differenz zurückgeben.",
+      "grenze": "Die Korrektur wird nur für Subtrahenden unter hundert geübt."
+    },
+    {
+      "id": "mathematik-3-raster-zusatz",
+      "klasse": 3,
+      "titel": "Schritte im Kästchenfeld",
+      "LU": "MA.2.C.4.d",
+      "BE": "MA.2.C.4.d",
+      "teilziel": "Einen Punkt im Raster waagrecht und senkrecht verschieben und den Rückweg finden.",
+      "grenze": "Der Punkt ist eine Vorübung zu Figuren mit mehreren Eckkoordinaten."
+    },
+    {
+      "id": "mathematik-3-balken-zusatz",
+      "klasse": 3,
+      "titel": "Jede Stimme zählt",
+      "LU": "MA.3.C.1.d",
+      "BE": "MA.3.C.1.d",
+      "teilziel": "Stimmen als gleich skalierte Balken zeichnen und geänderte Höhen vergleichen.",
+      "grenze": "Die Daten sind vorgegeben und jede Stimme zählt ein Feld."
+    },
+    {
+      "id": "ma-4-geld",
+      "klasse": 4,
+      "titel": "Preise zusammenzählen",
+      "LU": "MA.3.A.2.d",
+      "BE": "MA.3.A.2.d",
+      "teilziel": "Zwei Preise mit Rappen addieren und vom bezahlten Betrag abziehen.",
+      "grenze": "Die Preisangaben sind bereits in derselben Einheit."
+    },
+    {
+      "id": "ma-4-teilen",
+      "klasse": 4,
+      "titel": "Grosse Mengen aufteilen",
+      "LU": "MA.1.A.3.e",
+      "BE": "MA.1.A.3.e",
+      "teilziel": "Eine dreistellige Anzahl auf gleich grosse Gruppen ohne Rest verteilen.",
+      "grenze": "Der Divisor ist einstellig."
+    },
+    {
+      "id": "ma-4-summe",
+      "klasse": 4,
+      "titel": "Über den Tausender",
+      "LU": "MA.1.C.1.e",
+      "BE": "MA.1.C.1.e",
+      "teilziel": "Bei einer Summe mit einem Summanden knapp unter tausend den Ausgleich nachvollziehen.",
+      "grenze": "Die Beispiele gehen über einfache Kopfrechnungen mit vier Wertziffern hinaus."
+    },
+    {
+      "id": "ma-4-reihen",
+      "klasse": 4,
+      "titel": "Vom Zehnfachen ausgehen",
+      "LU": "MA.1.A.4.d",
+      "BE": "MA.1.A.4.d",
+      "teilziel": "Das Neunfache durch Abziehen einer Gruppe vom Zehnfachen bestimmen.",
+      "grenze": "Nur die Nachbarbeziehung von neun und zehn wird genutzt."
+    },
+    {
+      "id": "ma-4-differenz",
+      "klasse": 4,
+      "titel": "Abstand oder runde Zahl?",
+      "LU": "MA.1.C.1.e",
+      "BE": "MA.1.C.1.e",
+      "teilziel": "Bei nahen Zahlen den Abstand durch Ergänzen finden und bei grossem Abstand mit einer runden Zahl rechnen.",
+      "grenze": "Die beiden Prüfbeispiele behandeln nahe Zahlen. Die Wahl des anderen Verfahrens bleibt offen."
+    },
+    {
+      "id": "mathematik-4-schaetzen-zusatz",
+      "klasse": 4,
+      "titel": "Passt das Ergebnis ungefähr?",
+      "LU": "MA.1.B.2.f",
+      "BE": "MA.1.B.2.f",
+      "teilziel": "Eine Rechnung durch Runden auf Hunderter beurteilen und anschliessend genau prüfen.",
+      "grenze": "Der Überschlag allein findet kleine Fehler nicht. Die Stufe folgt auf den Orientierungspunkt."
+    },
+    {
+      "id": "mathematik-4-kombinieren-zusatz",
+      "klasse": 4,
+      "titel": "Alle Möglichkeiten finden",
+      "LU": "MA.3.B.2.b",
+      "BE": "MA.3.B.2.b",
+      "teilziel": "Formen und Farben in einer Tabelle paaren und eine weitere Farbe einbeziehen.",
+      "grenze": "Jede Paarung ist zugelassen."
+    },
+    {
+      "id": "ma-5-preise",
+      "klasse": 5,
+      "titel": "Was kostet ein Stück?",
+      "LU": "MA.3.A.3.e",
+      "BE": "MA.3.A.3.e",
+      "teilziel": "Aus einem Gesamtpreis den Stückpreis und damit den Preis einer anderen Anzahl ermitteln.",
+      "grenze": "Der Stückpreis bleibt konstant und ganzzahlig."
+    },
+    {
+      "id": "ma-5-uhr",
+      "klasse": 5,
+      "titel": "Mit Fahrplänen rechnen",
+      "LU": "MA.3.A.2.g",
+      "BE": "MA.3.A.2.g",
+      "teilziel": "Aus Abfahrt und Fahrdauer die Ankunft über eine Stundengrenze hinweg berechnen.",
+      "grenze": "Es gibt keine Umsteigezeit."
+    },
+    {
+      "id": "ma-5-anteil",
+      "klasse": 5,
+      "titel": "Bruchteile finden",
+      "LU": "MA.3.A.3.f",
+      "BE": "MA.3.A.3.f",
+      "teilziel": "Eine Menge in gleich grosse Teile aufteilen und die verlangte Zahl dieser Teile zusammenzählen.",
+      "grenze": "Ganzzahlig teilbare Beispiele decken den Vergleich von Anteilen nicht ab."
+    },
+    {
+      "id": "ma-5-fläche",
+      "klasse": 5,
+      "titel": "Das Innere ausmessen",
+      "LU": "MA.2.A.3.e",
+      "BE": "MA.2.A.3.e",
+      "teilziel": "Die Fläche eines Rechtecks aus den beiden Seitenlängen in Metern bestimmen.",
+      "grenze": "Alle Seiten sind in ganzen Metern angegeben."
+    },
+    {
+      "id": "ma-5-ausgleich",
+      "klasse": 5,
+      "titel": "Gleichungen im Gleichgewicht",
+      "LU": "MA.1.A.4.h",
+      "BE": "MA.1.A.4.h",
+      "teilziel": "Die Lücke einer Addition durch gegensinniges Ändern der Summanden füllen und prüfen.",
+      "grenze": "Ein Kästchen bereitet die Arbeit mit Variablen vor. Die formale Gleichungssprache fehlt."
+    },
+    {
+      "id": "ma-5-geld",
+      "klasse": 5,
+      "titel": "Mit Rappen wechseln",
+      "LU": "MA.3.A.2.d",
+      "BE": "MA.3.A.2.d",
+      "teilziel": "Den Restbetrag nach einem Einkauf mit Rappen ermitteln.",
+      "grenze": "Wiederholung mit einem einzelnen Preis und vollem Frankenbetrag."
+    },
+    {
+      "id": "ma-5-mittelwert",
+      "klasse": 5,
+      "titel": "Gerecht ausgleichen",
+      "LU": "MA.3.C.1.f",
+      "BE": "MA.3.C.1.f",
+      "teilziel": "Drei verschieden grosse Messwerte rechnerisch auf einen gemeinsamen Durchschnitt bringen.",
+      "grenze": "Minimum und Maximum werden nicht gesondert ausgewertet."
+    },
+    {
+      "id": "ma-5-umfang",
+      "klasse": 5,
+      "titel": "Rund um das Rechteck",
+      "LU": "MA.2.A.3.e",
+      "BE": "MA.2.A.3.e",
+      "teilziel": "Die vier Randlängen eines Rechtecks über zwei Paare gleicher Seiten addieren.",
+      "grenze": "Andere Vielecke und eigenes Messen bleiben offen."
+    },
+    {
+      "id": "ma-5-teilen",
+      "klasse": 5,
+      "titel": "Teilschritte beim Teilen",
+      "LU": "MA.1.A.3.e",
+      "BE": "MA.1.A.3.e",
+      "teilziel": "Eine dreistellige Zahl in passende Vielfache des Teilers zerlegen und die Teilquotienten addieren.",
+      "grenze": "Der Teiler bleibt einstellig und die Division geht auf."
+    },
+    {
+      "id": "ma-5-reihen",
+      "klasse": 5,
+      "titel": "Ein Produkt zerlegen",
+      "LU": "MA.1.A.3.e",
+      "BE": "MA.1.A.3.e",
+      "teilziel": "Die Anzahl Plätze in gleich langen Reihen mit Teilprodukten berechnen.",
+      "grenze": "Nur einer der beiden Faktoren ist zweistellig."
+    },
+    {
+      "id": "mathematik-5-streifen-zusatz",
+      "klasse": 5,
+      "titel": "Gleich viel, anders geteilt",
+      "LU": "MA.1.C.2.g",
+      "BE": "MA.1.C.2.g",
+      "teilziel": "An gleich langen Streifen gleichwertige Brüche zeigen und freie Felder abzählen.",
+      "grenze": "Der Streifen gibt eine passende Einteilung vor."
+    },
+    {
+      "id": "mathematik-5-komma-zusatz",
+      "klasse": 5,
+      "titel": "Stellen nach dem Komma",
+      "LU": "MA.1.A.2.g",
+      "BE": "MA.1.A.2.g",
+      "teilziel": "Längen mit ein oder zwei Nachkommastellen mit Hilfe von Zentimetern ordnen.",
+      "grenze": "Die Beispiele behandeln nur positive Angaben mit höchstens zwei Nachkommastellen."
+    },
+    {
+      "id": "ma-6-mittelwert",
+      "klasse": 6,
+      "titel": "Durchschnitt mit einer Hilfszahl",
+      "LU": "MA.3.C.1.f",
+      "BE": "MA.3.C.1.f",
+      "teilziel": "Den Durchschnitt dreier Fahrzeiten über Abweichungen von einer Hilfszahl finden.",
+      "grenze": "Die einfache Verteilung der Werte erleichtert die Wahl der Hilfszahl."
+    },
+    {
+      "id": "ma-6-anteil",
+      "klasse": 6,
+      "titel": "Einen Bruch auf eine Strecke anwenden",
+      "LU": "MA.3.A.3.f",
+      "BE": "MA.3.A.3.f",
+      "teilziel": "Aus der Gesamtlänge einer Strecke zuerst einen Stammbruch und daraus mehrere Teile berechnen.",
+      "grenze": "Der Bruchteil ergibt eine ganze Kilometerzahl. Ein Verhältnisvergleich fehlt."
+    },
+    {
+      "id": "ma-6-preise",
+      "klasse": 6,
+      "titel": "Vom Gesamtpreis zur neuen Menge",
+      "LU": "MA.3.A.3.e",
+      "BE": "MA.3.A.3.e",
+      "teilziel": "Von einem bekannten Preis für mehrere Artikel auf die Kosten einer neuen Menge schliessen.",
+      "grenze": "Mengenrabatte oder Grundgebühren sind ausgeschlossen."
+    },
+    {
+      "id": "ma-6-fläche",
+      "klasse": 6,
+      "titel": "Flächen geschickt multiplizieren",
+      "LU": "MA.2.A.3.e",
+      "BE": "MA.2.A.3.e",
+      "teilziel": "Die Fläche einer rechteckigen Wand über zerlegte zweistellige Faktoren bestimmen.",
+      "grenze": "Die Wand enthält keine Aussparungen."
+    },
+    {
+      "id": "ma-6-uhr",
+      "klasse": 6,
+      "titel": "Zeitangaben umwandeln",
+      "LU": "MA.3.A.2.g",
+      "BE": "MA.3.A.2.g",
+      "teilziel": "Eine Dauer über sechzig Minuten in Stunden und Minuten zerlegen und zur Startzeit addieren.",
+      "grenze": "Ein Tageswechsel kommt nicht vor."
+    },
+    {
+      "id": "ma-6-ausgleich",
+      "klasse": 6,
+      "titel": "Eine unbekannte Zahl bestimmen",
+      "LU": "MA.1.A.4.h",
+      "BE": "MA.1.A.4.h",
+      "teilziel": "Einen fehlenden Summanden durch Ausgleichen beider Seiten einer Gleichung bestimmen.",
+      "grenze": "Der Platzhalter kommt einmal vor. Allgemeine Variablenumformungen bleiben offen."
+    },
+    {
+      "id": "ma-6-umfang",
+      "klasse": 6,
+      "titel": "Umfang und Fläche unterscheiden",
+      "LU": "MA.2.A.3.e",
+      "BE": "MA.2.A.3.e",
+      "teilziel": "Aus denselben Seitenlängen Umfang und Flächeninhalt berechnen und die passenden Einheiten wählen.",
+      "grenze": "Die Unterscheidung wird nur am Rechteck verlangt."
+    },
+    {
+      "id": "ma-6-geld",
+      "klasse": 6,
+      "titel": "Rückgeld mit Probe",
+      "LU": "MA.3.A.2.d",
+      "BE": "MA.3.A.2.d",
+      "teilziel": "Rückgeld in Franken und Rappen bestimmen und mit dem Einkaufspreis zusammenrechnen.",
+      "grenze": "Die Probe bezieht sich auf einen einzigen Einkaufspreis."
+    },
+    {
+      "id": "ma-6-teilen",
+      "klasse": 6,
+      "titel": "Mit der Umkehrung prüfen",
+      "LU": "MA.1.B.2.d",
+      "BE": "MA.1.B.2.d",
+      "teilziel": "Einen ganzzahligen Quotienten mit dem Teiler multiplizieren und mit dem Ausgangswert vergleichen.",
+      "grenze": "Für die Probe einer Division mit Rest wäre ein weiterer Schritt nötig."
+    },
+    {
+      "id": "ma-6-reihen",
+      "klasse": 6,
+      "titel": "Mit einem Nachbarprodukt rechnen",
+      "LU": "MA.1.A.3.e",
+      "BE": "MA.1.A.3.e",
+      "teilziel": "Das Produkt zweier zweistelliger Faktoren über ein benachbartes Zehnervielfaches berechnen.",
+      "grenze": "Die Beispiele nutzen je einen Faktor knapp neben einem vollen Zehner."
+    },
+    {
+      "id": "mathematik-6-plaene-zusatz",
+      "klasse": 6,
+      "titel": "Ein Weg auf dem Plan",
+      "LU": "MA.2.C.4.g",
+      "BE": "MA.2.C.4.g",
+      "teilziel": "Masse eines Raums aus einem Plan lesen und eine reale Möbellänge auf den Plan übertragen.",
+      "grenze": "Die Aufgabe nutzt einen vorgegebenen Wohnungsplanmassstab. Die allgemeine Massstabsrechnung steht unter MA.3.A.3.h im dritten Zyklus."
+    },
+    {
+      "id": "mathematik-6-daten-zusatz",
+      "klasse": 6,
+      "titel": "Die Mitte einer Zahlenreihe",
+      "LU": "MA.3.C.1.f",
+      "BE": "MA.3.C.1.f",
+      "teilziel": "An fünf Zeiten untersuchen, wie ein grösserer Extremwert den Durchschnitt und die Mitte der geordneten Liste beeinflusst.",
+      "grenze": "Der Mittelwert ist ausdrücklich genannt. Der Median ist eine redaktionelle Ergänzung und wird nur bei ungerader Anzahl behandelt."
+    }
+  ],
+  "reihen": [
+    {
+      "id": "atelier-1-0",
+      "klasse": 1,
+      "titel": "Ein Platz für jeden",
+      "LU": "MA.3.C.2.a",
+      "BE": "MA.3.C.2.a",
+      "teilziel": "Stühle und Kinder eins zu eins zuordnen und die fehlende Anzahl nennen.",
+      "grenze": "Eine Überzahl an Stühlen tritt nie auf.",
+      "varianten": [
+        "atelier-1-0-0-v1",
+        "atelier-1-0-1-v1",
+        "atelier-1-0-2-v1",
+        "atelier-1-0-3-v1",
+        "atelier-1-0-4-v1",
+        "atelier-1-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-1-1",
+      "klasse": 1,
+      "titel": "Schritte zu zweit",
+      "LU": "MA.1.A.2.b",
+      "BE": "MA.1.A.2.b",
+      "teilziel": "Eine vorgegebene Zahlenfolge um einen Zweierschritt verlängern.",
+      "grenze": "Ungerade Startwerte erweitern die ausdrücklich genannte gerade Folge.",
+      "varianten": [
+        "atelier-1-1-0-v1",
+        "atelier-1-1-1-v1",
+        "atelier-1-1-2-v1",
+        "atelier-1-1-3-v1",
+        "atelier-1-1-4-v1",
+        "atelier-1-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-1-2",
+      "klasse": 1,
+      "titel": "Zerlegen",
+      "LU": "MA.1.A.4.b",
+      "BE": "MA.1.A.4.b",
+      "teilziel": "Von einer Gesamtzahl und drei sichtbaren Steinen auf die verdeckte Menge schliessen.",
+      "grenze": "Der sichtbare Teil bleibt immer gleich.",
+      "varianten": [
+        "atelier-1-2-0-v1",
+        "atelier-1-2-1-v1",
+        "atelier-1-2-2-v1",
+        "atelier-1-2-3-v1",
+        "atelier-1-2-4-v1",
+        "atelier-1-2-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-2-0",
+      "klasse": 2,
+      "titel": "Vom Bündel zur Zahl",
+      "LU": "MA.1.C.2.c",
+      "BE": "MA.1.C.2.c",
+      "teilziel": "Aus Zehnersäckchen und einzelnen Perlen eine zweistellige Zahl bilden.",
+      "grenze": "Die Anzahl in jedem Säckchen ist vorgegeben.",
+      "varianten": [
+        "atelier-2-0-0-v1",
+        "atelier-2-0-1-v1",
+        "atelier-2-0-2-v1",
+        "atelier-2-0-3-v1",
+        "atelier-2-0-4-v1",
+        "atelier-2-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-2-1",
+      "klasse": 2,
+      "titel": "Messen ab einer Marke",
+      "LU": "MA.2.A.3.b",
+      "BE": "MA.2.A.3.b",
+      "teilziel": "Die Länge eines Bandes aus zwei Zentimetermarken ermitteln.",
+      "grenze": "Die Marken sind als Zahlen gegeben. Das eigenständige Anlegen eines Lineals bleibt offen.",
+      "varianten": [
+        "atelier-2-1-0-v1",
+        "atelier-2-1-1-v1",
+        "atelier-2-1-2-v1",
+        "atelier-2-1-3-v1",
+        "atelier-2-1-4-v1",
+        "atelier-2-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-2-2",
+      "klasse": 2,
+      "titel": "Spiegelbild",
+      "LU": "MA.2.A.2.c",
+      "BE": "MA.2.A.2.c",
+      "teilziel": "Beim Ergänzen gespiegelter Punkte den Punkt auf der Achse einmal mitzählen.",
+      "grenze": "Die Punktzahl allein zeigt keine korrekte Lage der Spiegelpunkte.",
+      "varianten": [
+        "atelier-2-2-0-v1",
+        "atelier-2-2-1-v1",
+        "atelier-2-2-2-v1",
+        "atelier-2-2-3-v1",
+        "atelier-2-2-4-v1",
+        "atelier-2-2-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-3-0",
+      "klasse": 3,
+      "titel": "Rückgeld",
+      "LU": "MA.3.A.2.d",
+      "BE": "MA.3.A.2.d",
+      "teilziel": "Den Unterschied zwischen fünf Franken und einem Heftpreis in Franken und Rappen angeben.",
+      "grenze": "Die Stückelung mit Münzen wird nicht geprüft.",
+      "varianten": [
+        "atelier-3-0-0-v1",
+        "atelier-3-0-1-v1",
+        "atelier-3-0-2-v1",
+        "atelier-3-0-3-v1",
+        "atelier-3-0-4-v1",
+        "atelier-3-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-3-1",
+      "klasse": 3,
+      "titel": "Zellen im Garten",
+      "LU": "MA.1.C.2.d",
+      "BE": "MA.1.C.2.d",
+      "teilziel": "Eine rechteckige Anordnung als gleich lange Reihen deuten und alle Beete zählen.",
+      "grenze": "Die Kästchen sind Gegenstände. Es wird keine Fläche in Quadratmetern bestimmt.",
+      "varianten": [
+        "atelier-3-1-0-v1",
+        "atelier-3-1-1-v1",
+        "atelier-3-1-2-v1",
+        "atelier-3-1-3-v1",
+        "atelier-3-1-4-v1",
+        "atelier-3-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-3-2",
+      "klasse": 3,
+      "titel": "Abstimmung",
+      "LU": "MA.3.C.1.d",
+      "BE": "MA.3.C.1.d",
+      "teilziel": "Aus drei Stimmenzahlen eines Balkenbilds die Gesamtzahl der Abstimmenden berechnen.",
+      "grenze": "Die Zahlen stehen zusätzlich im Text. Ein Blick auf das Diagramm ist entbehrlich.",
+      "varianten": [
+        "atelier-3-2-0-v1",
+        "atelier-3-2-1-v1",
+        "atelier-3-2-2-v1",
+        "atelier-3-2-3-v1",
+        "atelier-3-2-4-v1",
+        "atelier-3-2-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-4-0",
+      "klasse": 4,
+      "titel": "Fahrplan",
+      "LU": "MA.3.A.2.g",
+      "BE": "MA.3.A.2.g",
+      "teilziel": "Zur Abfahrtszeit eine Dauer in Minuten addieren und die Uhrzeit der Ankunft angeben.",
+      "grenze": "Die Rechnung liegt nach dem Orientierungspunkt. Eine Verbindung muss nicht ausgewählt werden.",
+      "varianten": [
+        "atelier-4-0-0-v1",
+        "atelier-4-0-1-v1",
+        "atelier-4-0-2-v1",
+        "atelier-4-0-3-v1",
+        "atelier-4-0-4-v1",
+        "atelier-4-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-4-1",
+      "klasse": 4,
+      "titel": "Alle Kombinationen",
+      "LU": "MA.3.B.2.b",
+      "BE": "MA.3.B.2.b",
+      "teilziel": "Jede Brotsorte mit jedem Aufstrich paaren und die Anzahl der Möglichkeiten bestimmen.",
+      "grenze": "Die Eingabe der Anzahl belegt keine systematische Auflistung.",
+      "varianten": [
+        "atelier-4-1-0-v1",
+        "atelier-4-1-1-v1",
+        "atelier-4-1-2-v1",
+        "atelier-4-1-3-v1",
+        "atelier-4-1-4-v1",
+        "atelier-4-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-4-2",
+      "klasse": 4,
+      "titel": "Kilogramm und Gramm",
+      "LU": "MA.3.A.2.e",
+      "BE": "MA.3.A.2.e",
+      "teilziel": "Zwei Kilogramm in Gramm ausdrücken und das Gewicht dreier Tonpakete abziehen.",
+      "grenze": "Die Pakete wiegen gleich viel.",
+      "varianten": [
+        "atelier-4-2-0-v1",
+        "atelier-4-2-1-v1",
+        "atelier-4-2-2-v1",
+        "atelier-4-2-3-v1",
+        "atelier-4-2-4-v1",
+        "atelier-4-2-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-5-0",
+      "klasse": 5,
+      "titel": "Gleich langer Rand",
+      "LU": "MA.2.A.3.e",
+      "BE": "MA.2.A.3.e",
+      "teilziel": "Den Zaunbedarf für die vier vollständigen Seiten eines rechteckigen Gartens ermitteln.",
+      "grenze": "Es gibt weder Lücke noch Verschnitt.",
+      "varianten": [
+        "atelier-5-0-0-v1",
+        "atelier-5-0-1-v1",
+        "atelier-5-0-2-v1",
+        "atelier-5-0-3-v1",
+        "atelier-5-0-4-v1",
+        "atelier-5-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-5-1",
+      "klasse": 5,
+      "titel": "Längen mit Komma",
+      "LU": "MA.3.A.2.g",
+      "BE": "MA.3.A.2.g",
+      "teilziel": "Zentimeter und Meter auf dieselbe Einheit bringen und die Gesamtlänge in Metern schreiben.",
+      "grenze": "Die Genauigkeit ist auf Zentimeter begrenzt.",
+      "varianten": [
+        "atelier-5-1-0-v1",
+        "atelier-5-1-1-v1",
+        "atelier-5-1-2-v1",
+        "atelier-5-1-3-v1",
+        "atelier-5-1-4-v1",
+        "atelier-5-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-5-2",
+      "klasse": 5,
+      "titel": "Ausgleichen",
+      "LU": "MA.3.C.1.f",
+      "BE": "MA.3.C.1.f",
+      "teilziel": "Den gemeinsamen Füllstand dreier Apfelkisten nach gleichmässigem Verteilen bestimmen.",
+      "grenze": "Ein ganzzahliger Ausgleich genügt. Ein statistischer Vergleich ist nicht nötig.",
+      "varianten": [
+        "atelier-5-2-0-v1",
+        "atelier-5-2-1-v1",
+        "atelier-5-2-2-v1",
+        "atelier-5-2-3-v1",
+        "atelier-5-2-4-v1",
+        "atelier-5-2-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-6-0",
+      "klasse": 6,
+      "titel": "Massstab",
+      "LU": "MA.3.A.3.h",
+      "BE": "MA.3.A.3.h",
+      "teilziel": "Mit einem vorgegebenen Kartenmassstab eine Planstrecke in die reale Länge in Metern umrechnen.",
+      "grenze": "Vorgriff auf Zyklus 3. Die umgekehrte Bestimmung eines Massstabs wird nicht geprüft.",
+      "varianten": [
+        "atelier-6-0-0-v1",
+        "atelier-6-0-1-v1",
+        "atelier-6-0-2-v1",
+        "atelier-6-0-3-v1",
+        "atelier-6-0-4-v1",
+        "atelier-6-0-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-6-1",
+      "klasse": 6,
+      "titel": "Median und Ausreisser",
+      "LU": "MA.3.C.1.e",
+      "BE": "MA.3.C.1.e",
+      "teilziel": "Fünf Werte ordnen und den mittleren Wert trotz eines Ausreissers auswählen.",
+      "grenze": "Nur das Ordnen ist direkt zugeordnet. Der Median ist ein Zusatz ohne eigene Stufenangabe.",
+      "varianten": [
+        "atelier-6-1-0-v1",
+        "atelier-6-1-1-v1",
+        "atelier-6-1-2-v1",
+        "atelier-6-1-3-v1",
+        "atelier-6-1-4-v1",
+        "atelier-6-1-5-v1"
+      ]
+    },
+    {
+      "id": "atelier-6-2",
+      "klasse": 6,
+      "titel": "Zufall im Beutel",
+      "LU": "MA.3.C.1.g",
+      "BE": "MA.3.C.1.g",
+      "teilziel": "Die Zahl gestreifter Kugeln unter zehn gleich wahrscheinlichen Möglichkeiten in Prozent ausdrücken.",
+      "grenze": "Die Stufe umfasst den Vergleich von Chancen. Die genaue Prozentangabe ist ein Zusatz, hier wird kein Versuch durchgeführt.",
+      "varianten": [
+        "atelier-6-2-0-v1",
+        "atelier-6-2-1-v1",
+        "atelier-6-2-2-v1",
+        "atelier-6-2-3-v1",
+        "atelier-6-2-4-v1",
+        "atelier-6-2-5-v1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Was in den beiden Primarschulprofilen erreichbar ist
+
+Am 27. Dezember 2026 wurde für den [Produktstand 6d71efe](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6d71efe93765402511e36d92c3bfe50aca49bc2b) der tatsächliche Swift-Katalog abgefragt. Die Fachbereiche sind als elf Lernbereiche organisiert. Zusammenleben und Umwelt bündelt auch überfachliche Themen. Die Lernwege sind redaktionell gewählte Abfolgen. Die Anzahl geöffneter Seiten oder richtiger Wahlen belegt keine Kompetenzstufe.
+
+| Klasse | Lernwege je Profil | Abschnitte LU | Abschnitte BE | Lektionen je Profil | Offene Anwendungen je Profil |
+|---|---:|---:|---:|---:|---:|
+| 1 | 9 | 20 | 20 | 55 | 10 |
+| 2 | 9 | 20 | 20 | 56 | 9 |
+| 3 | 10 | 24 | 24 | 62 | 10 |
+| 4 | 10 | 25 | 26 | 61 | 10 |
+| 5 | 11 | 27 | 27 | 72 | 12 |
+| 6 | 11 | 26 | 26 | 72 | 11 |
+| Gesamt | 60 | 142 | 143 | 378 | 62 |
+
+Luzern beginnt in Klasse 3 mit Englisch, das deutschsprachige Bern mit Französisch. Die zweite Sprache kommt in beiden Profilen in Klasse 5 dazu. 166 Wortpaare in Luzern und 162 in Bern ergeben nach Abzug gemeinsam verwendeter Paare 219 Einträge. Für beide Profile zusammen sind 390 verschiedene Lektionen, 276 feste Karten, 147 Abschnitte und 64 offene Anwendungen enthalten. Im Matheatelier gibt es zusätzlich 108 Aufgaben in 18 Reihen. Generierte Rechnungen zählen dabei nicht als zusätzliche Lektionen.
+
+## Zuordnung und Grenzen
+
+- Die [168 Grundkarten](lernreise-v1.json) werden über [25 Ersetzungen](ersatz-v2.json) und die [108 Vertiefungskarten](vertiefung-v1.json) über [13 Ersetzungen](vertiefung-v2.json) dem aktiven Katalog zugeordnet. Pro Kanton sind davon 270 Karten aktiv. Die alten Kennungen bleiben für bereits gestartete Runden erhalten.
+- [54 Mathematiklektionen und 18 Reihen](mathematik-lernziele.json) enthalten Hinweise auf Stufen, Tätigkeiten und Grenzen. Der Kartenmassstab greift auf Zyklus 3 vor. Median und das genaue Berechnen einer Wahrscheinlichkeit sind Erweiterungen.
+- [42 zusätzliche Sprachlektionen](sprachzusatz-lernziele.json) nennen die berührten Kompetenzen. Die Zuordnung zur passenden Stufe bleibt fachlich zu beurteilen.
+- [18 zusätzliche BNE-Lektionen und sechs Anwendungen](bne-zusatz-lernziele.json) enthalten 15 fachliche Teilbezüge und neun thematische oder überfachliche Bezüge. Die 18 älteren BNE-Grundkarten haben eigene thematische Bezüge ohne Kompetenzcode.
+- Sachauskünfte in den eigenen Texten und das tatsächliche Verständnis eines Kindes sind getrennt zu prüfen. Ein Lehrplanverweis belegt die fachliche Einordnung einer Tätigkeit, keine einzelne Sachbehauptung. Die unabhängige Inhaltsprüfung und der umgekehrte Nachweis aller geforderten Lehrplanstufen bleiben offen. Die Zuordnung der offenen Anwendungen ausserhalb von BNE erfolgt über den Jahresweg.
+
+## Reproduzieren
+
+Im vollständigen Arbeitsbaum mit Swift 6.2 und Python 3 ausführen.
+
+```sh
+python3 -B produkt/werkzeuge/lernreise/lernziele.py --gegenproben
+bash steuerung/werkzeuge/lernreise/heftwechsel.sh
+```
+
+Die erste Prüfung baut die TaskEngine neu, vergleicht die aktiven Kennungen mit den Registern und erkennt acht absichtlich falsche Eingaben. Der zweite Test baut zwei getrennte Programme. Er übernimmt 276 synthetische Hefte aus ebc4019 inklusive gespeicherter Auswahl, Tonwunsch, Tipp, Kartenreihenfolge, Bericht und Pause. Er beendet die angefangenen Runden im neuen Stand, speichert eine weitere Antwort und liest die Hefte erneut ein. Die injizierte Testprüfsumme enthält hier nur die kodierten Testdaten. Geräteschutz und Schlüsselbund gehören in die [Geräteprüfung](geraetecheck.md).

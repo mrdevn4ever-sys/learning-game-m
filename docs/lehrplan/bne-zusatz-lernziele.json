@@ -1,0 +1,718 @@
+{
+  "stand": "2026-12-27",
+  "sprache": "de-CH",
+  "ausgangsstand": "6d71efe",
+  "material": {
+    "lektionen": {
+      "pfad": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzBNE.swift",
+      "sha256": "6f3b8c4155a42397361f47ff3a3ce3474b40366b1461f284e3c11cdb6f70d9f8"
+    },
+    "anwendungen": {
+      "pfad": "produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift",
+      "sha256": "8b7f52237bda4e2286b0253117a06d5cf285b7115395fdb000fd84429633a625"
+    }
+  },
+  "fachlicheFreigabe": false,
+  "unabhaengigeFachpruefung": null,
+  "vollstaendigeLehrplanabdeckung": false,
+  "einordnung": "Die Zuordnung beschreibt die Aufgaben im Bereich Bildung für Nachhaltige Entwicklung (BNE) für Luzern und den deutschsprachigen Lehrplan Bern. Die Klassen stammen aus der App. Der Lehrplan ordnet die Kompetenzen Zyklen zu. Die Auswahl der Bezüge ist eine redaktionelle Einschätzung.",
+  "lesehilfe": {
+    "Teilbezug": "Der Code verweist auf eine fachliche Kompetenzstufe. Die Aufgabe übt den genannten Ausschnitt. Erfüllung der ganzen Stufe, selbstständige Ausführung und Wirkung im Alltag bleiben offen.",
+    "thematisch": "Der Bezug beruht auf einem BNE-Thema oder einer überfachlichen Kompetenz. LU und BE bleiben ohne Stufencode. SOZ verweist auf die überfachlichen Kompetenzen einschliesslich der methodischen Kompetenzen.",
+    "quelle_fehlt": "Die grafische Kennzeichnung ist für diese Zuordnung nicht gesichert. Daraus ergibt sich weder ein Grundanspruch noch dessen Ausschluss.",
+    "fachlich_nicht_vorgesehen": "Für rein thematische Bezüge entfällt die fachliche Stufenmarkierung. Für die hier berücksichtigten Aufgaben im ersten Zyklus wird kein Orientierungspunkt des zweiten Zyklus ausgewiesen. Bei NMG.10.1 zeigen beide kantonalen Seiten keinen Orientierungspunkt.",
+    "orientierungspunkt": "Die Lage im zweiten Zyklus bezieht sich auf das Ende der 4. Klasse. Ein späterer Lehrplanbezug legt kein Lernjahr fest."
+  },
+  "quellen": [
+    {
+      "id": "LU-BNE",
+      "kanton": "LU",
+      "titel": "Bildung für Nachhaltige Entwicklung",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=e%7C200%7C4"
+    },
+    {
+      "id": "LU-MI.1.2",
+      "kanton": "LU",
+      "titel": "MI.1.2",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C10%7C0%7C1%7C0%7C2"
+    },
+    {
+      "id": "LU-MI.1.3",
+      "kanton": "LU",
+      "titel": "MI.1.3",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C10%7C0%7C1%7C0%7C3"
+    },
+    {
+      "id": "LU-NMG.10.1",
+      "kanton": "LU",
+      "titel": "NMG.10.1",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C6%7C1%7C10%7C0%7C1"
+    },
+    {
+      "id": "LU-NMG.2.6",
+      "kanton": "LU",
+      "titel": "NMG.2.6",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C6%7C1%7C2%7C0%7C6"
+    },
+    {
+      "id": "LU-NMG.3.2",
+      "kanton": "LU",
+      "titel": "NMG.3.2",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C6%7C1%7C3%7C0%7C2"
+    },
+    {
+      "id": "LU-NMG.6.3",
+      "kanton": "LU",
+      "titel": "NMG.6.3",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C6%7C1%7C6%7C0%7C3"
+    },
+    {
+      "id": "LU-NMG.6.5",
+      "kanton": "LU",
+      "titel": "NMG.6.5",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=a%7C6%7C1%7C6%7C0%7C5"
+    },
+    {
+      "id": "LU-SOZ",
+      "kanton": "LU",
+      "titel": "Überfachliche Kompetenzen",
+      "ausgabe": "2016-02-29",
+      "abruf": "2026-12-27",
+      "url": "https://lu.lehrplan.ch/index.php?code=e%7C200%7C3"
+    },
+    {
+      "id": "BE-BNE",
+      "kanton": "BE",
+      "titel": "Bildung für Nachhaltige Entwicklung",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=e%7C200%7C4"
+    },
+    {
+      "id": "BE-MI.1.2",
+      "kanton": "BE",
+      "titel": "MI.1.2",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C10%7C0%7C1%7C0%7C2"
+    },
+    {
+      "id": "BE-MI.1.3",
+      "kanton": "BE",
+      "titel": "MI.1.3",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C10%7C0%7C1%7C0%7C3"
+    },
+    {
+      "id": "BE-NMG.10.1",
+      "kanton": "BE",
+      "titel": "NMG.10.1",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C6%7C1%7C10%7C0%7C1"
+    },
+    {
+      "id": "BE-NMG.2.6",
+      "kanton": "BE",
+      "titel": "NMG.2.6",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C6%7C1%7C2%7C0%7C6"
+    },
+    {
+      "id": "BE-NMG.3.2",
+      "kanton": "BE",
+      "titel": "NMG.3.2",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C6%7C1%7C3%7C0%7C2"
+    },
+    {
+      "id": "BE-NMG.6.3",
+      "kanton": "BE",
+      "titel": "NMG.6.3",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C6%7C1%7C6%7C0%7C3"
+    },
+    {
+      "id": "BE-NMG.6.5",
+      "kanton": "BE",
+      "titel": "NMG.6.5",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=a%7C6%7C1%7C6%7C0%7C5"
+    },
+    {
+      "id": "BE-SOZ",
+      "kanton": "BE",
+      "titel": "Überfachliche Kompetenzen",
+      "ausgabe": "2016-06-23",
+      "abruf": "2026-12-27",
+      "url": "https://be.lehrplan.ch/index.php?code=e%7C200%7C3"
+    }
+  ],
+  "lektionen": [
+    {
+      "id": "bne-1-gefuehle-zusatz",
+      "klasse": 1,
+      "zyklus": 1,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Einfühlung und Dialog",
+      "taetigkeit": "Offen nach Noas Befinden fragen und Kim Hilfe anbieten, die Kim ablehnen darf.",
+      "grenze": "Ein Blick auf den Boden verrät kein eindeutiges Gefühl. Das Kind übt mögliche Worte."
+    },
+    {
+      "id": "bne-1-mitspielen-zusatz",
+      "klasse": 1,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.a",
+      "BE": "NMG.10.1.a",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Zusammenleben im Spiel",
+      "taetigkeit": "Ein zuschauendes Kind zum Zirkusspiel einladen und ein Nein respektvoll beantworten.",
+      "grenze": "Die Aufgabe erfasst eine Einladung und die Antwort darauf. Das gemeinsame Spiel bleibt offen."
+    },
+    {
+      "id": "bne-1-spuren-zusatz",
+      "klasse": 1,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.2.6.a",
+      "BE": "NMG.2.6.a",
+      "quellen": {
+        "LU": [
+          "LU-NMG.2.6",
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-NMG.2.6",
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Rücksicht auf Tiere",
+      "taetigkeit": "Erklären, wie man den Weg einer Schnecke ohne Eingriff ins Versteck verfolgt und den sichtbaren Weg einer Ameise zeigt.",
+      "grenze": "Die Tiere sind vorgestellt. Beobachtung und Verhalten im Freien werden nicht geprüft."
+    },
+    {
+      "id": "bne-2-ichsatz-zusatz",
+      "klasse": 2,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.b",
+      "BE": "NMG.10.1.b",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Bedürfnisse im Konflikt",
+      "taetigkeit": "Die eigene Schwierigkeit beim Zuhören schildern und beim Zeichnen um Platz bitten.",
+      "grenze": "Das Gegenüber kommt nicht selbst zu Wort. Dessen Bedürfnisse bleiben offen."
+    },
+    {
+      "id": "bne-2-namen-zusatz",
+      "klasse": 2,
+      "zyklus": 1,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Respekt für persönliche Unterschiede",
+      "taetigkeit": "Nach der Aussprache eines Namens fragen und auf den Wunsch nach dem ganzen Namen eingehen.",
+      "grenze": "Aus dem Namen lässt sich keine kulturelle Zugehörigkeit ableiten."
+    },
+    {
+      "id": "bne-2-licht-zusatz",
+      "klasse": 2,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.3.2.b",
+      "BE": "NMG.3.2.b",
+      "quellen": {
+        "LU": [
+          "LU-NMG.3.2",
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-NMG.3.2",
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Energie im Alltag",
+      "taetigkeit": "Anhand der Nutzung des Tisches und des Tageslichts entscheiden, wann die Leselampe ausbleiben kann.",
+      "grenze": "Die Aufgabe greift den Bedarf an Licht auf. Sie fordert weder eine Erklärung des Strombedarfs noch eine Messung."
+    },
+    {
+      "id": "bne-3-zeichen-zusatz",
+      "klasse": 3,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Information verständlich darstellen",
+      "taetigkeit": "Ein Zeichen für die Garderobe vorschlagen und einen Verständlichkeitstest ohne Schrift planen.",
+      "grenze": "Die Wirkung des Zeichens bei anderen wird nicht erhoben."
+    },
+    {
+      "id": "bne-3-werbung-zusatz",
+      "klasse": 3,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-BNE",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-BNE",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Konsum und Umgang mit Informationen",
+      "taetigkeit": "Die Zahl der Spielfiguren von einem Werbeurteil unterscheiden und für ein Heft je ein eigenes Beispiel bilden.",
+      "grenze": "Die Aufgabe untersucht weder die Wirkung einer Kampagne noch das eigene Kaufverhalten."
+    },
+    {
+      "id": "bne-3-buffet-zusatz",
+      "klasse": 3,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Lebensmittel und Ressourcen",
+      "taetigkeit": "Ausrechnen, dass von 15 Birnen elf genommen wurden, wenn vier übrig bleiben. Für das nächste Fest planen, wie sich die Birnen nach Bedarf aufschneiden lassen.",
+      "grenze": "Genommene Birnen wurden nicht zwingend gegessen. Der Bedarf am nächsten Fest ist unbekannt."
+    },
+    {
+      "id": "bne-4-nachfragen-zusatz",
+      "klasse": 4,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.e",
+      "BE": "NMG.10.1.e",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Klärung eines Konflikts",
+      "taetigkeit": "Bei Streit um die Rollenverteilung nachfragen und Elis Wunsch, die Musik zu übernehmen, in eigenen Worten wiedergeben.",
+      "grenze": "Geübt wird das Klären eines Anliegens. Ein Vergleich verschiedener Lösungswege fehlt."
+    },
+    {
+      "id": "bne-4-zugang-zusatz",
+      "klasse": 4,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Teilhabe und Rücksichtnahme",
+      "taetigkeit": "Den stufenlosen Weg zur Bühne wählen und klären, wie die verschlossene Tür rechtzeitig geöffnet wird.",
+      "grenze": "Ein stufenloser Weg allein belegt keine vollständige Zugänglichkeit des Gebäudes."
+    },
+    {
+      "id": "bne-4-blueten-zusatz",
+      "klasse": 4,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Natur und biologische Vielfalt",
+      "taetigkeit": "Im Blühkalender die Lücke im Juli finden und die Pflanze auswählen, die dann blüht.",
+      "grenze": "Die Monatsangaben gelten für den Modellgarten. Nutzen für konkrete Tierarten und Standortbedingungen bleiben offen."
+    },
+    {
+      "id": "bne-5-bildrechte-zusatz",
+      "klasse": 5,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "MI.1.3.d",
+      "BE": "MI.1.3.d",
+      "quellen": {
+        "LU": [
+          "LU-MI.1.3",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-MI.1.3",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "bis_zum_orientierungspunkt",
+      "bezug": "Persönliche Daten bei Medienbeiträgen",
+      "taetigkeit": "Für eine Ausstellung die Zustimmung zur neuen Verwendung klären und eine Darstellung ohne die abgebildete Person vorschlagen.",
+      "grenze": "Die Aufgabe übt eine Entscheidung vor der Veröffentlichung. Sie enthält keine rechtliche Einzelfallprüfung."
+    },
+    {
+      "id": "bne-5-meinung-zusatz",
+      "klasse": 5,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.f",
+      "BE": "NMG.10.1.f",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Unterschiedliche Bedürfnisse berücksichtigen",
+      "taetigkeit": "Die Höhe der Preisliste anpassen und nach einer Rückmeldung zusätzlich die Lesbarkeit der Schrift verbessern.",
+      "grenze": "Ob alle Kinder die Liste lesen können, müsste am Kiosk geprüft werden."
+    },
+    {
+      "id": "bne-5-wege-zusatz",
+      "klasse": 5,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.6.3.e",
+      "BE": "NMG.6.3.e",
+      "quellen": {
+        "LU": [
+          "LU-NMG.6.3",
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-NMG.6.3",
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "nach_dem_orientierungspunkt",
+      "bezug": "Transportwege von Gütern",
+      "taetigkeit": "Zwölf Kilometer mit zehn vergleichen und nach einer zusätzlichen Abholung von drei Kilometern die Rangfolge neu bestimmen.",
+      "grenze": "Die Angaben sind vorgegeben. Arbeitsprozesse werden nicht beschrieben. Die Fahrstrecke allein erlaubt keine Aussage über Emissionen."
+    },
+    {
+      "id": "bne-6-quellen-zusatz",
+      "klasse": 6,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "MI.1.2.e",
+      "BE": "MI.1.2.e",
+      "quellen": {
+        "LU": [
+          "LU-MI.1.2",
+          "LU-SOZ",
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-MI.1.2",
+          "BE-SOZ",
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "nach_dem_orientierungspunkt",
+      "bezug": "Aussagekraft von Informationen",
+      "taetigkeit": "Für einen Gerätevergleich nach Messbedingungen fragen und erklären, warum ein Test mit drei Geräten keine Rangfolge des ganzen Marktes belegt.",
+      "grenze": "Das Kind beurteilt einen geschilderten Test. Eine eigene Recherche und Messung fehlen."
+    },
+    {
+      "id": "bne-6-mitsprache-zusatz",
+      "klasse": 6,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.e",
+      "BE": "NMG.10.1.e",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-BNE",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-BNE",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Mehrheitsentscheid und Minderheitsanliegen",
+      "taetigkeit": "Den Filmwunsch mit dem letzten Bus vereinbaren und bei einer Überschneidung mit der Probe mögliche Termine erheben lassen.",
+      "grenze": "Ein gemeinsamer Termin ist nicht garantiert. Die Klasse verhandelt hier keine verbindliche Lösung."
+    },
+    {
+      "id": "bne-6-gesamtwirkung-zusatz",
+      "klasse": 6,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Ressourcen und vernetzte Folgen",
+      "taetigkeit": "Schule und Lager zusammenrechnen und erklären, wie zwei zusätzliche Kilogramm in der Druckerei aus einem Kilogramm Einsparung ein Kilogramm Mehrabfall machen.",
+      "grenze": "Verglichen wird nur die Änderung der Papierabfallmenge bei gleicher Heftzahl. Andere Umweltfolgen bleiben offen."
+    }
+  ],
+  "anwendungen": [
+    {
+      "id": "bne-1-praxis-v1",
+      "klasse": 1,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.a",
+      "BE": "NMG.10.1.a",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Faire Spielregeln",
+      "taetigkeit": "Für vier Kinder drei Rollen über zwei Runden verteilen und so weiterplanen, dass jedes Kind einmal wartet.",
+      "grenze": "Ein Plan kann die Wartezeiten ausgleichen. Die Zustimmung der Kinder bleibt offen."
+    },
+    {
+      "id": "bne-2-praxis-v1",
+      "klasse": 2,
+      "zyklus": 1,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.c",
+      "BE": "NMG.10.1.c",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Vereinbarungen bei gegensätzlichen Bedürfnissen",
+      "taetigkeit": "Zwanzig Minuten zum Lesen und Singen aufteilen, den Wechsel erklären und eine zweite Lösung für längere Ruhe finden.",
+      "grenze": "Die Aufgabe erfasst einen Vorschlag. Die Gruppen handeln die Regel nicht aus und erproben sie nicht."
+    },
+    {
+      "id": "bne-3-praxis-v1",
+      "klasse": 3,
+      "zyklus": 2,
+      "art": "thematisch",
+      "LU": null,
+      "BE": null,
+      "quellen": {
+        "LU": [
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "fachlich_nicht_vorgesehen",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Konsum und Verpackung",
+      "taetigkeit": "Papiertüte und Mehrwegdose nach Schutz und Abfall vergleichen, einen Nachteil nennen und die Wahl für den sofortigen Verzehr überdenken.",
+      "grenze": "Im Rucksack zählt der Druckschutz stärker als auf dem Schulhof. Eine allgemeine Umweltbilanz erfordert weitere Angaben."
+    },
+    {
+      "id": "bne-4-praxis-v1",
+      "klasse": 4,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.f",
+      "BE": "NMG.10.1.f",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Teilhabe beim Klassenfest",
+      "taetigkeit": "Für 40 Franken einen erreichbaren Raum und Getränke auswählen, eine Rückfrage an den Gast formulieren und mit fünf Franken mehr den Schmuck neu prüfen.",
+      "grenze": "Die Rechnung ersetzt das Gespräch mit dem Gast und die Prüfung der Wege vor Ort nicht."
+    },
+    {
+      "id": "bne-5-praxis-v1",
+      "klasse": 5,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.6.5.g",
+      "BE": "NMG.6.5.g",
+      "quellen": {
+        "LU": [
+          "LU-NMG.6.5",
+          "LU-BNE"
+        ],
+        "BE": [
+          "BE-NMG.6.5",
+          "BE-BNE"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "nach_dem_orientierungspunkt",
+      "bezug": "Budget und Konsumentscheid",
+      "taetigkeit": "Für 20 Kinder Kosten und Umweltpunkte getrennt vergleichen und nach dem Rabatt den Zug für 380 Franken gegenüber dem Bus für 320 Franken neu beurteilen.",
+      "grenze": "Nur der Bus liegt anfangs im Budget. Nach dem Rabatt können Kosten oder die erfundenen Umweltpunkte ausschlaggebend sein. Die Werte gelten allein im Modell."
+    },
+    {
+      "id": "bne-6-praxis-v1",
+      "klasse": 6,
+      "zyklus": 2,
+      "art": "Teilbezug",
+      "LU": "NMG.10.1.e",
+      "BE": "NMG.10.1.e",
+      "quellen": {
+        "LU": [
+          "LU-NMG.10.1",
+          "LU-BNE",
+          "LU-SOZ"
+        ],
+        "BE": [
+          "BE-NMG.10.1",
+          "BE-BNE",
+          "BE-SOZ"
+        ]
+      },
+      "grundanspruch": "quelle_fehlt",
+      "orientierungspunkt": "fachlich_nicht_vorgesehen",
+      "bezug": "Interessenkonflikt um die Freifläche",
+      "taetigkeit": "Nach dem Entscheid von 14 zu 10 beide Wünsche vertreten, eine Überprüfung vereinbaren und bei Lärm Spielzeiten mit einer anderen Flächenaufteilung vergleichen.",
+      "grenze": "Die Auswirkungen auf die beiden Gruppen werden vermutet. Eine tatsächliche Erprobung und erneute Abstimmung fehlen."
+    }
+  ]
+}
