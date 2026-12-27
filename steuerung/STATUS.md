@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Rückfragen und Wiederaufnahme am 27. Dezember 2026
+
+Aktueller Produktstand [61b895c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/61b895c838f2c247110ea6c922b61829d22c0a62). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [Je drei Zusatzfragen](../docs/lehrplan/zusatzfragen.md) zu 147 Zielen, davon 142 je Luzerner und 143 je Berner Profil. Die 441 zusätzlichen Fragen haben eigene Hinweise, begründete Auflösungen und freiwillige eigene Angaben zur ursprünglichen Antwort. Ein Wechsel von der Auswahl zur Tastatur bleibt als Unterstützung erkennbar.
+- Wiederaufnahme im ursprünglichen Kanton und Rückblick getrennt vom aktuellen Vorschlag. Die Wiederholung kann sich auf einen Tag ab der ursprünglichen Abgabe verkürzen. Frühere fällige Termine werden nicht durch spätere Zusatzfragen verschoben.
+- Die getrennt ermittelten Antworten stimmen mit allen 441 Schlüsseln überein. 20 Fragen wurden präzisiert und erneut vorgelegt. Alle 441 absichtlich vertauschten Schlüssel erkannt. Über beide Profile mit Wahl und Tastatur 0 von 1’710 passenden Antworten übergangen und 0 von 1’710 abweichenden bestätigt. Alle 3’420 unklaren Eingaben offengelassen. Das sind offene Entwicklungsproben.
+- 873 Swift-Tests in 90 Suites lokal bestanden und beide Berichte mit dem Inventar verglichen. 315 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 141 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Beide Stufenlisten aus der gebauten Fassung verglichen. Weitere Prüfungen zu Hausaufgaben, Lernzielen, Sprachmittlung, Handschrift, Wiederaufnahme und Ton bestanden.
+- Die [Apple-Diagnose 52178160739](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52178160739) bindet 873 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 100 Oberflächenfälle an 61b895c. [Native Ergebnisse, unabhängige Prüfungen und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Lernstation zu jeder erfassten Stufe am 27. Dezember 2026
 
-Aktueller Produktstand [8911763](https://github.com/mrdevn4ever-sys/learning-game-m/commit/891176372ee4ec8dbfef897fdc661104ada852f6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [8911763](https://github.com/mrdevn4ever-sys/learning-game-m/commit/891176372ee4ec8dbfef897fdc661104ada852f6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Die [beiden Zuordnungslisten](../docs/lehrplan/abdeckung.md) führen zu je 1’281 Stationen in Luzern und im deutschsprachigen Bern. 175 neue Stationen sind gemeinsam, je zwölf gelten für die jeweilige Sprachfolge. Insgesamt 1’405 verschiedene Stationen. Der fachübergreifende Bereich hat eigene Lektionen und Kapitelaufgaben.
 - [199 weitere Stationen](../docs/lehrplan/parallelstationen.md), 350 Formulierungen, 24 Wortkarten, 13 eigene Tonmuster und 45 Bewegungskarten. Alle 199 Fragen getrennt gelöst, sieben präzisiert und erneut vorgelegt. Alle Schlüssel stimmen überein, alle 199 einzelnen Vertauschungen wurden erkannt.

@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 61b895c am 27. Dezember 2026
+
+Für [61b895c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/61b895c838f2c247110ea6c922b61829d22c0a62) wurde die [Apple-Diagnose 52178160739](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52178160739) angefordert. Die 140 nativen Tests sind noch nicht für diesen Stand bestätigt. Auf dem physischen iPad fehlen unter anderem die Prüfung bei grosser Schrift und in schmalen Fenstern, VoiceOver, Wechsel der Eingabeart mit Neustart und Wiedergabe. Ein Ergebnis der vorherigen Läufe lässt sich nicht auf diesen Stand übertragen.
+
+Die [Zusatzfragen](../docs/lehrplan/zusatzfragen.md) haben getrennte Zweitantworten, jedoch keine Freigabe für Fachinhalt und Lernwirkung. Weitere tatsächlich vorgenommene Handlungen, Gründe einer Abweichung und freies Begründen werden dadurch nicht belegt. Die Prüfung jeder Fachstufe, der Pädagogik, Rechte, Sicherheit und Datenverarbeitung bleibt offen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Kein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und kein bestätigter App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 8911763 am 27. Dezember 2026
 
 Für [8911763](https://github.com/mrdevn4ever-sys/learning-game-m/commit/891176372ee4ec8dbfef897fdc661104ada852f6) ist die [Apple-Diagnose 52176174017](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52176174017) gestartet. Das Ergebnis der 138 nativen Tests ist offen. Der Xcode-Abgleich der aufgeteilten Wasserprobe und der früheren Befunde zu Rechenaufgaben, Leseübung, Drehung und Schreibprobe fehlt für diesen Stand. Die neuen Fälle zur zweiten Anwendung und zur lokalen Suche sind im Inventar enthalten. Auf dem physischen iPad fehlen insbesondere die Prüfung von VoiceOver, grosser Schrift, Ton, Eingabe, Mehrfensterbetrieb und Wiederaufnahme.
