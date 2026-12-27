@@ -168,7 +168,13 @@ public struct Lernsuche: Sendable {
                 .map { Treffer(lektion: $0.lektion, art: .thema) }
             return Self.antwort(eindeutig + seitenZumWort)
         }
-        if !alle.isDisjoint(with: ["aktuell", "gerade", "jetzt", "heute", "gestern", "morgen", "derzeit"]) {
+        // Bei «gerade Linie» und «gerade Zahl» beschreibt das Wort eine
+        // Eigenschaft. Andere Zeitangaben bleiben davon unabhängig.
+        let eigenschaft = !alle.isDisjoint(with: ["linie", "linien", "zahl", "zahlen", "anzahl", "strecke",
+                                                   "strecken", "strich", "striche", "richtung", "weg", "wege"])
+            || satz.hasSuffix("eine gerade") || satz.hasSuffix("die gerade")
+        if !alle.isDisjoint(with: ["aktuell", "jetzt", "heute", "gestern", "morgen", "derzeit"]) ||
+            (alle.contains("gerade") && !eigenschaft) {
             return .zeitabhängig
         }
         let grund = !alle.isDisjoint(with: ["warum", "wieso", "weshalb", "wozu"])
@@ -212,18 +218,36 @@ public struct Lernsuche: Sendable {
                 return .gefunden(fair)
             }
         }
-        let bruch = text.replacingOccurrences(of: " ", with: "")
-        let zahlen = (bruch.contains("1/4") || text.contains("¼")) && (bruch.contains("1/3") || text.contains("⅓"))
-        let bruchwörter: Set<String> = ["viertel", "drittel", "1", "3", "4", "¼", "⅓", "kleiner", "klein",
-            "grosser", "gross", "grosseres", "drei", "vier", "obwohl", "mehr", "weniger", "gleich", "brot", "stück"]
-        if (zahlen || (w.contains("viertel") && w.contains("drittel"))), w.isSubset(of: bruchwörter),
-           let bild = treffer("mathematik-5-streifen-zusatz", .bruchvergleich) {
+        if (w.contains("viertel") && w.contains("drittel")) ||
+            (text.contains(where: \.isNumber) && text.contains(where: { "/⁄∕¼⅓".contains($0) })) {
+            guard Self.bruchvergleich(text),
+                  let bild = treffer("mathematik-5-streifen-zusatz", .bruchvergleich) else { return .unbekannt }
             return .gefunden(bild)
         }
         return nil
     }
 
+    // Rechenzeichen und Wiederholungen gehen in einer Wortmenge verloren.
+    // Nur zwei vollständige Stammbrüche dürfen das Brotmodell öffnen.
+    private static func bruchvergleich(_ text: String) -> Bool {
+        let norm = text
+            .replacingOccurrences(of: #"\b1\s*[/⁄∕]\s*4\b|¼"#, with: " viertel ", options: .regularExpression)
+            .replacingOccurrences(of: #"\b1\s*[/⁄∕]\s*3\b|⅓"#, with: " drittel ", options: .regularExpression)
+        guard norm.allSatisfy({ $0.isLetter || $0.isWhitespace || "<>=≤≥≠,?!.«»".contains($0) }) else {
+            return false
+        }
+        let wörter = teile(norm).filter { !füllwörter.contains($0) }
+        let frage = wörter.prefix { $0 != "obwohl" }
+        let zusatz = wörter.dropFirst(frage.count)
+        let erlaubte: Set<String> = ["viertel", "drittel", "kleiner", "klein", "grosser", "gross",
+            "grosseres", "mehr", "weniger", "gleich", "brot", "stuck", "vergleiche", "vergleichen"]
+        return frage.allSatisfy(erlaubte.contains)
+            && frage.filter { $0 == "viertel" }.count == 1 && frage.filter { $0 == "drittel" }.count == 1
+            && (zusatz.isEmpty || zusatz.elementsEqual(["obwohl", "vier", "grosser", "drei"]))
+    }
+
     private static func thema(_ l: Lernlektion) -> String {
+        if l.id == "gestalten-1-linie-v1" { return "Gerade Linie Linien Kurve" }
         if l.id.hasPrefix("ma-") {
             switch l.id.split(separator: "-").last {
             case "summe": return "Addition plus zusammenzählen"

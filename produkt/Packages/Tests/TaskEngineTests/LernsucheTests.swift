@@ -51,6 +51,33 @@ struct LernsucheTests {
         }
     }
 
+    @Test func geradeAlsEigenschaftUndAlsZeitangabe() {
+        for frage in ["Was ist eine gerade Linie?", "gerade Linien", "Ist die Linie gerade?", "Was ist eine Gerade?"] {
+            let fund = hits(Self.suche.frage(frage)).first
+            #expect(fund?.lektion.id == "gestalten-1-linie-v1", "\(frage)")
+        }
+        for frage in ["Ist 6 eine gerade Zahl?", "Was sind gerade Zahlen?", "gerade Strecken"] {
+            #expect(Self.suche.frage(frage) != .zeitabhängig, "\(frage)")
+        }
+        for frage in ["Wie ist das Wetter gerade?", "Was passiert gerade?", "Fährt die Linie gerade heute?",
+                      "Wie spät ist es gerade?", "Regnet es gerade?"] {
+            #expect(Self.suche.frage(frage) == .zeitabhängig, "\(frage)")
+        }
+    }
+
+    @Test func bruchvergleichIstKeineBruchrechnung() {
+        for frage in ["1/4 + 1/3", "1/4−1/3", "1/4 / 1/3", "1/4 × 1/3", "1/4:1/3", "¼ + ⅓",
+                      "Was ist ¼ mal ⅓?", "ein Viertel plus ein Drittel", "Viertel - Drittel",
+                      "1/4 + 1/3 = ?", "1/4 < 1/3 + 1/4", "1/4 < 1/3 < 1/4",
+                      "1 1/4 > 1/3", "11/4 > 1/3", "1/43 < 1/3", "drei Viertel oder ein Drittel?"] {
+            #expect(Self.suche.frage(frage) == .unbekannt, "\(frage)")
+        }
+        for frage in ["1 / 4 < 1 / 3", "Ist ⅓ grösser als ¼?", "Was ist kleiner, 1/4 oder ein Drittel?",
+                      "Ist 1/4 gleich 1/3?", "1⁄3 > 1⁄4"] {
+            #expect(hits(Self.suche.frage(frage)).first?.art == .bruchvergleich, "\(frage)")
+        }
+    }
+
     @Test func wortschatzUndKanton() {
         let lu = Lernsuche(kanton: .luzern, stufe: 3)
         let be = Lernsuche(kanton: .bern, stufe: 3)
