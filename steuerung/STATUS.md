@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Medienlabor und Bedienung am 27. Dezember 2026
+
+Aktueller Produktstand [82b0555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/82b055576d6199ece5cc4fa24dd9bb05c53914f2). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+
+- Im [Medienlabor](../docs/lehrplan/medienlabor.md) gibt es 21 praktische Aufträge mit erklärtem Beispiel, Hilfe, Verständnisfrage und weiterem Versuch mit Selbstkontrolle. Vier interaktive Modelle ermöglichen Stempeln, eine Anmeldung mit Spielausweisen, den Wechsel zwischen zwei Fenstern und die Suche nach einer ausgeblendeten Karte. Die Skizzen und Modellzustände verlassen das offene Blatt nicht. Es wird keine Ausführung bescheinigt.
+- Die 21 Stufen ergänzen die 20 bisherigen Bezüge bei Medien und Informatik. Im [Rückvergleich](../docs/lehrplan/abdeckung.md) bleiben in Luzern 1’018 und im deutschsprachigen Bern 1’017 Stufen ohne präzise Zuordnung. Die Zählung enthält den Kindergarten. Bezüge auf Teilhandlungen sind keine fachliche Abnahme.
+- Drei offene Lösungsdurchgänge mit je 21 Fragen stimmten mit dem jeweiligen Schlüssel überein. Elf Fragen wurden präzisiert. Die abschliessende Fassung des Stempelfalls wurde erneut geprüft. Rücksprung zur Geräteanzeige, Ansage und Erreichbarkeit des Beispiels nach der Wahl wurden überarbeitet.
+- 768 von 768 Pakettests in 70 Suites unter Swift 6.2 auf Linux, beide XML-Berichte abgeglichen. 231 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests, 29 Tests der Lernwerkzeuge, elf Geräte- und 26 TestFlight-Werkzeugtests mit Testdaten bestanden. Die Lese- und Heftproben mit 47 und 276 synthetischen Ständen, die Gegenproben zum Aufgabenbestand und zur Hausaufgabenhilfe sowie beide Optimierungsstufen der synthetischen Tonprobe bestanden.
+- Die [Apple-Diagnose 52152479161](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52152479161) ist an 82b0555 gebunden. Jeweils unverändert bleiben alle 37 Speicher- und drei Tonprüfungen. Zu den bisherigen 70 Bedienfällen kommen zwei Laborfälle. Zehn Suchschleifen in vier Testdateien beenden die Suche bei Erfolg. Anzahl möglicher Wischgesten, Zeitgrenzen und Endprüfungen bleiben erhalten.
+- Die fachliche Tiefe und die übrigen offenen Lehrplanstufen weiter bearbeiten. Bei den Apple-Ergebnissen insbesondere Drehung, Schreibprobe, höhere Schriftgrössen, Ton und Laufzeitwarnungen auswerten. Die fehlenden unabhängigen Prüfungen und der signierte interne Build sind im [Blockerregister](BLOCKER.md) festgehalten.
+
 ## Übungswege mit Wiederaufnahme am 27. Dezember 2026
 
-Aktueller Produktstand [7960522](https://github.com/mrdevn4ever-sys/learning-game-m/commit/796052269b2286ab052b5b63196be7195c1f354e). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+Vorheriger Produktstand [7960522](https://github.com/mrdevn4ever-sys/learning-game-m/commit/796052269b2286ab052b5b63196be7195c1f354e). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
 
 - Im Reiseheft führt [Meine Übungswege](../docs/lehrplan/uebungswege.md) zu 147 Abschnitten. Jeder hat eine kurze Vorfrage, eine Übung, eine neue Situation und eine Wiederholung. Von 588 Fragen sind in Luzern 568 und im deutschsprachigen Bern 572 zugänglich. Das Material ergänzt die 294 Modulfragen. Es verändert die Zahl zugeordneter Lehrplanstufen nicht.
 - Direkt nach einem Fehler wird die passende Rückfrage angeboten. Das Journal trennt unerledigte Aufgaben, wahrgenommene Hilfen und zeitversetzte Versuche. Abstände steigen bei passenden Voraussetzungen von einem bis auf 28 Tage. Unklare Texte bleiben offen. Der Bericht enthält keine Eingabetexte oder Skizzen des Übungsblatts.

@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 82b0555 am 27. Dezember 2026
+
+Für [82b0555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/82b055576d6199ece5cc4fa24dd9bb05c53914f2) ist die [Apple-Diagnose 52152479161](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52152479161) eingereiht. Der vollständige Nachweis der 112 nativen Prüfungen, einschliesslich Wiederaufnahme und Bedienung im Medienlabor, fehlt. Auf einem tatsächlichen Gerät sind unter anderem grosse Schrift, Stifteingabe, Unterbrechungen und die VoiceOver-Ansagen für Zustandswechsel zu prüfen.
+
+Im älteren [iPad-Lauf 184d5e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134/job/161211106168) war nach dem Abschicken der Schreibprobe die Rückmeldung im Test nicht auffindbar. Der volle Simulator-Schritt überschritt 85 Minuten. Auch Prioritätswarnungen wurden gemeldet. Der Lauf betrifft eine frühere Fassung der Texteingabe. Zehn Suchschleifen prüften nach Erfolg unnötig weiter. Die jetzige Änderung beendet sie bei Erfolg und lässt jeden abschliessenden Nachweis bestehen. Der Effekt auf die Laufzeit und die Behebung des Eingabefehlers sind noch nicht nachgewiesen.
+
+Die [Lehrplanbilanz](../docs/lehrplan/abdeckung.md) weist über alle Fächer noch 1’018 bzw. 1’017 offene Stufen aus. Jeweils ein Vorschlag oder eine Teilaufgabe für die 41 Stufen bei Medien und Informatik genügt nicht für eine Aussage zur Vollständigkeit. Es fehlen fachliche und unabhängige Prüfungen der [13 Kriterien](../docs/lehrplan/abnahme.md). Der geschützte Signierweg und der passende App-Store-Connect-Zugang sind hier nicht nachgewiesen. Kein signiertes Archiv oder verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung.
+
 ## Entwicklungsstand 7960522 am 27. Dezember 2026
 
 Für [7960522](https://github.com/mrdevn4ever-sys/learning-game-m/commit/796052269b2286ab052b5b63196be7195c1f354e) ist die [Apple-Diagnose 52150695544](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52150695544) eingereiht. Die 110 nativen Prüfungen, insbesondere die Rückkehr zum Übungsweg mit geöffneter Hilfe, sind auf diesem Stand noch unbestätigt. Das gilt auch für die Systemstimme, Fokuswechsel, Bildschirmdrehung und Eingaben mit der Bildschirmtastatur. Ältere Durchläufe beziehen sich auf andere Versionen.
