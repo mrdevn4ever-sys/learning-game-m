@@ -4,7 +4,16 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Stand am 27. Dezember 2026
+## Stand mit Medienlabor am 27. Dezember 2026
+
+| Profil | Stufen in den ersten beiden Zyklen | Mit Teilbezug oder Vorschlag | Weiterhin offen |
+|---|---:|---:|---:|
+| Luzern | 1’281 | 263 | 1’018 |
+| Deutschsprachiges Bern | 1’281 | 264 | 1’017 |
+
+Das [Medienlabor](medienlabor.md) ergänzt in beiden Profilen die 21 zuvor offenen Stufen bei Medien und Informatik. Damit haben dort alle 41 Stufen mindestens einen Bezug oder Vorschlag. Dies gilt für einzelne Handlungen, die Ausführung und die übrigen Anforderungen bleiben offen. Die anderen Fachzahlen in der folgenden Tabelle bleiben unverändert. Die App berücksichtigt die Laboraufträge auch beim Filtern offener Stufen und der Suche nach Titeln und Lernzielen. Die [Paketprüfung](../../produkt/Packages/Tests/TaskEngineTests/MedienlaborTests.swift) vergleicht beide Zählungen und prüft die Suche.
+
+## Vergleichsbasis bis einschliesslich Kapitelaufgaben
 
 Gezählt sind verschiedene Stufen der ersten beiden Zyklen einschliesslich des Kindergartens. Eine Stufe kann beiden Zyklen angehören. Im Gesamtwert zählt sie nur einmal. «Mit Kapitel» zählt die verschiedenen Stufen, denen mindestens eine der zusätzlichen Fachaufgaben zugeordnet ist. «Davon neu» vergleicht sie mit dem [Grundregister samt Vorschlägen](primarstufe/README.md) und den [Werkstätten](praxis.md). «Offen» zählt nach allen Zuordnungen verbleibende Stufen ohne präzisen Bezug. Profile erscheinen in der Reihenfolge **Luzern / deutschsprachiges Bern**.
 
@@ -22,7 +31,7 @@ Gezählt sind verschiedene Stufen der ersten beiden Zyklen einschliesslich des K
 | Bewegung und Sport | 166 | 4 / 4 | 2 / 2 | 150 / 150 |
 | **Gesamt** | **1’281** | **54 / 54** | **15 / 14** | **1’039 / 1’038** |
 
-Das ergibt 242 Stufen in LU und 243 in BE mit mindestens einem direkten Bezug oder Vorschlag. Die übrigen Stufen können gröbere Verweise haben. Während in beiden Profilen 56 dieser Fachaufgaben erreichbar sind, beziehen sich drei Passaufgaben auf dieselbe Stufe. Die Angaben machen keine Aussage zur Zahl fehlender Lektionen, zum Erreichen des Grundanspruchs oder zur Qualität einer praktischen Ausführung.
+Vor den Ergänzungen im Medienlabor ergibt das 242 Stufen in LU und 243 in BE mit mindestens einem direkten Bezug oder Vorschlag. Die übrigen Stufen können gröbere Verweise haben. Während in beiden Profilen 56 dieser Fachaufgaben erreichbar sind, beziehen sich drei Passaufgaben auf dieselbe Stufe. Die Angaben machen keine Aussage zur Zahl fehlender Lektionen, zum Erreichen des Grundanspruchs oder zur Qualität einer praktischen Ausführung.
 
 ## Gegenproben
 

@@ -75,3 +75,7 @@ Die vier [offenen Gegenprüfungen](lehrplan/hausaufgaben.md) der Fassung 2 entha
 ## Übungswege und Gegenproben
 
 Die [147 Übungswege](lehrplan/uebungswege.md) mit 588 Aufträgen, alternativen Antworten, Hilfen, kurzen Erklärungen und Verweisen auf die bestehenden Abschnitte wurden für Chnobel geschrieben. Die Schulsituationen sind erfunden. Die App verwendet Systemformen und die lokal verfügbare deutsche Systemstimme. Persönliche Entwürfe sind kein ausgeliefertes Material. Die offenen Antwortreihen, früheren Formulierungen, Gegenbeispiele und Prüfnotizen gehören zu den Entwicklungswerkzeugen. Eine unabhängige Rechteprüfung steht aus.
+
+## Medienlabor
+
+Die [21 Aufträge im Medienlabor](lehrplan/medienlabor.md) einschliesslich Rollen, Beispiele, Antworttexte, Kontrollhinweise und des lokalen Übungsgeräts sind für Chnobel formuliert und programmiert. Das [kantonale Register](lehrplan/primarstufe/MI.json) liefert Stufencodes und Fundstellen. Die App bindet keine fremden Lehrplanseiten, Konten, Vorlagen oder Schulunterlagen in die Aufgaben ein. Die fachliche und rechtliche Freigabe bleibt offen.

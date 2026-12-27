@@ -416,7 +416,7 @@ private struct Zielblatt: View {
 /// Der Vorlesewunsch wird vor der Wiedergabe verbucht. Ein durch einen
 /// Neustart wiederhergestellter Wunsch startet niemals automatisch Ton.
 @MainActor
-private struct Zielton: View {
+struct Zielton: View {
     let text: String
     let fach: Reisefach
     let freigegeben: Bool

@@ -1,0 +1,422 @@
+[
+  {
+    "code": "MI.1.1.a",
+    "klasse": 1,
+    "titel": "Der Käfer auf der Hand",
+    "ziel": "Ich erzähle, was ich selbst spüre und was ich aus einer Geschichte kenne.",
+    "wissen": "Ein Buch kann von Regen erzählen. Die Tropfen auf deiner Haut spürst du draussen im Regen.",
+    "auftrag": "Hier ist eine Geschichte. «Ein Käfer krabbelt über eine Hand. Dann fliegt er davon.» Lass zwei Finger über deine andere Hand laufen. Erzähl einer vertrauten Person von der Geschichte und vom Kribbeln oder Drücken. Sag, wie du hier die Geschichte kennengelernt hast. Hört einander zu. Allein kannst du beide Rollen spielen.",
+    "tipp": "Achte zuerst auf deine Hand. Beginne dann mit «In der Geschichte …» und «Mit meinen Fingern …».",
+    "beispiel": "Ich habe die Geschichte hier gehört. Darin fliegt ein Käfer weg. Auf meiner Hand spüre ich meine Fingerspitzen.",
+    "frage": "Im Hörspiel platscht ein Frosch ins Wasser. Du klopfst dazu auf dein Knie. Was kommt aus dem Hörspiel?",
+    "antworten": [
+      "Das Klopfen auf meinem Knie.",
+      "Das Platschen des Froschs."
+    ],
+    "richtig": 1,
+    "warum": "Das Platschen gehört zur Szene im Hörspiel. Das Klopfen machst du selbst dazu.",
+    "wechsel": "«Die Eule breitet ihre Flügel aus.» Breite deine Arme aus. Erzähl, was die Eule tut und was du selbst tust.",
+    "pruefen": "Nenne erst die Figur und dann dich. «In der Geschichte öffnet die Eule die Flügel. Ich strecke meine Arme zur Seite.»",
+    "grenze": "Die Auswahl betrifft die Herkunft eines Geräuschs. Wie das Kind sich über eigene Medienerfahrungen und virtuelle Welten austauscht, bleibt offen."
+  },
+  {
+    "code": "MI.1.1.b",
+    "klasse": 3,
+    "titel": "Ein Bild hält den Moment fest",
+    "ziel": "Ich vergleiche einen Versuch mit einem Bild davon und begründe meine Wahl.",
+    "wissen": "Beim Vormachen siehst du eine Bewegung von Anfang bis Ende. Eine Zeichnung hält eine Stelle fest. Du kannst sie später in Ruhe betrachten.",
+    "auftrag": "Öffne langsam eine Faust. Halte auf halbem Weg an. Skizziere die Hand auf Papier oder auf dem Zeichenblatt. Öffne die Faust nun ohne Halt. Vergleiche Bewegung und Bild. Nenne für beide einen Vorteil und einen Nachteil. Erkläre, was du wählen würdest, um die Fingerstellung in der Mitte zu zeigen.",
+    "tipp": "Achte zuerst auf das Tempo. Vergleiche dann, wie lange die mittlere Stellung zu sehen ist. Ohne Stift kannst du ein Standbild mit Worten beschreiben.",
+    "beispiel": "Beim Öffnen sehe ich das Tempo. Die Mitte ist rasch vorbei. Im Bild kann ich jeden Finger lange betrachten. Das Tempo sehe ich dort kaum. Für die Mitte wähle ich das Bild.",
+    "frage": "Du möchtest herausfinden, ob sich ein Kreisel immer langsamer dreht. Was hilft dir dabei mehr?",
+    "antworten": [
+      "Ich beobachte ihn vom Start bis zum Stillstand.",
+      "Ich schaue ein scharfes Foto der Spitze lange an."
+    ],
+    "richtig": 0,
+    "warum": "Beim Beobachten kannst du das Tempo zu verschiedenen Zeiten vergleichen. Das Foto zeigt die Spitze in einem einzigen Moment.",
+    "wechsel": "Ein Vogel fliegt vorbei. Du willst später die Punkte auf seinem Flügel zählen. Zur Wahl stehen der kurze Blick und ein klares Foto des ganzen Flügels. Begründe deine Wahl.",
+    "pruefen": "Prüfe, ob dein Grund zum Zählen passt. Auf dem Foto bleiben die Punkte sichtbar. Beim Vorbeifliegen reicht die Zeit vielleicht nicht.",
+    "grenze": "Die Auswahl belegt nur den passenden Vergleich im Kreiselfall. Eigene Nutzungsgründe und Erfahrungen in virtuellen Umgebungen bleiben ungeprüft."
+  },
+  {
+    "code": "MI.1.1.c",
+    "klasse": 4,
+    "titel": "Ein Witz zieht Kreise",
+    "ziel": "Ich zeige, wie eine Nachricht weitere Menschen erreichen kann und was das für sie bedeutet.",
+    "wissen": "Wer eine Nachricht liest, kann sie anderen zeigen. Aus einem Witz für zwei kann so ein Witz vor der ganzen Gruppe werden. Für die Person im Witz kann sich das ganz anders anfühlen.",
+    "auftrag": "Spiele diesen erfundenen Fall mit drei Rollen. Fuchs erzählt Hase im Spiel von einem Fehltritt. Hase macht daraus einen Witz für die ganze Runde. Eule liest mit. Zeichne Pfeile oder erzähle den Weg der Nachricht. Gib Fuchs und Eule je einen Satz. Spiele noch einmal, wie Hase das Vertrauen von Fuchs schützen kann.",
+    "tipp": "Beginne mit den zwei Figuren im ersten Gespräch. Nimm Eule erst beim Witz dazu. Überlege, wem Fuchs danach noch etwas erzählen mag.",
+    "beispiel": "Fuchs erzählt es Hase. Hase erzählt es der Runde. Fuchs sagt «Das ist mir peinlich.» Eule sagt «Ich erzähle es nicht weiter.» Hase könnte den Fehltritt für sich behalten und Fuchs Mut machen.",
+    "frage": "Im erfundenen Spiel hat Dachs eine eigene Kopie der Nachricht auf seinem Gerät gespeichert. Maus löscht danach das Original. Was gilt für die Kopie?",
+    "antworten": [
+      "Sie verschwindet mit dem Original bei Maus.",
+      "Dachs kann sie weiterhin anderen zeigen."
+    ],
+    "richtig": 1,
+    "warum": "Die Kopie ist ein eigenes Exemplar. Das Löschen bei Maus holt dieses Exemplar nicht zurück.",
+    "wechsel": "Igel lobt Luchs im Spiel für eine gute Idee. Luchs zeigt das Lob der Gruppe. Nenne den neuen Leserkreis und eine mögliche gute Folge.",
+    "pruefen": "Folge dem Lob von Igel über Luchs zur Gruppe. Jetzt kennt die Gruppe das Lob. Luchs traut sich vielleicht, noch eine Idee vorzustellen.",
+    "grenze": "Die Frage prüft eine Folge des Kopierens. Wie das Kind soziale Folgen einschätzt oder in einer echten Gruppe handelt, bleibt offen."
+  },
+  {
+    "code": "MI.1.2.b",
+    "klasse": 2,
+    "titel": "Zwei Sätze, zwei Gefühle",
+    "ziel": "Ich finde Worte für Gefühle, die eine Geschichte wecken kann.",
+    "wissen": "Eine Geschichte kann dich zum Lachen bringen. Sie kann dich auch traurig machen. Beim gleichen Satz können zwei Kinder anders fühlen.",
+    "auftrag": "Lies oder höre den ersten Satz. «Der kleine Hund sucht seinen Ball im dunklen Wald.» Mach kurz Pause. Zeig mit dem Gesicht ein mögliches Gefühl und nenne es. Jetzt geht es weiter. «Ein Igel rollt ihm den Ball vor die Pfoten.» Mach noch einmal ein Gesicht und nenne das Gefühl dazu.",
+    "tipp": "Denk an den Moment vor und nach dem Fund. Probiere Wörter wie Sorge, Neugier oder Freude aus.",
+    "beispiel": "Beim Suchen bin ich neugierig. Als der Igel hilft, freue ich mich. Auch ein anderes Gefühl kann passen.",
+    "frage": "In einem Bilderbuch kippt ein Turm um. Welcher Satz nennt ein Gefühl beim Anschauen?",
+    "antworten": [
+      "Ich sehe die Steine fallen.",
+      "Ich bin ganz erschrocken."
+    ],
+    "richtig": 1,
+    "warum": "Erschrecken ist eine Reaktion auf das Bild. Die fallenden Steine sind auf dem Bild zu sehen.",
+    "wechsel": "«Die Maus zieht einen riesigen Hut an. Jetzt sieht man nur noch ihre Füsse.» Nenne ein Gefühl und die Stelle, die es wecken kann.",
+    "pruefen": "Suche in deinem Satz ein Gefühl und ein Stück der Geschichte. «Ich freue mich, weil nur noch die Füsse zu sehen sind.» Auch Staunen passt.",
+    "grenze": "Die Auswahl unterscheidet ein Gefühlswort von einer Beobachtung. Sie verrät nichts über die eigenen Gefühle des Kindes."
+  },
+  {
+    "code": "MI.1.3.a",
+    "klasse": 1,
+    "titel": "Was aus drei Kreisen wird",
+    "ziel": "Ich probiere aus, wie aus den gleichen Formen verschiedene Bilder entstehen.",
+    "wissen": "Ein Kreis mit Strahlen sieht aus wie eine Sonne. Gib ihm einen langen Faden und er kann ein Ballon sein. Schon wenige Striche ändern das Bild.",
+    "auftrag": "Zeichne auf dem Zeichenblatt oder auf Papier zwei Reihen mit je drei Kreisen. Mach aus der ersten Reihe ein Tier. Mach aus der zweiten ein Fahrzeug. Lass die Kreise stehen. Erfinde Striche dazu. Du kannst auch mit dem Finger in die Luft malen und dazu erzählen.",
+    "tipp": "Schau zuerst den vordersten Kreis an. Gib ihm Fühler. Probiere danach aus, wie die Kreise als Räder aussehen.",
+    "beispiel": "Oben habe ich der Raupe Fühler und viele Beine gegeben. Unten habe ich über die drei Räder einen langen Bus gemalt.",
+    "frage": "Aus einer Mondsichel soll im Bild eine Banane werden. Welcher Versuch ändert die Form an den Enden?",
+    "antworten": [
+      "Ich zeichne oben einen Stiel und unten einen kleinen Zipfel.",
+      "Ich male das Innere der Sichel gelb an."
+    ],
+    "richtig": 0,
+    "warum": "Stiel und Zipfel verändern den Rand. Beim Ausmalen bleibt der Rand gleich.",
+    "wechsel": "Zeichne zweimal ein Dreieck. Mach aus einem ein Zelt und aus dem anderen einen Fisch.",
+    "pruefen": "Finde in beiden Bildern das Dreieck wieder. Beim Zelt kann es einen Eingang bekommen. Beim Fisch kann es die Schwanzflosse sein. Eigene Ideen zählen auch.",
+    "grenze": "Die Antwort betrifft eine Änderung der Form. Eigene Bildideen, das Ausprobieren und der Umgang mit dem Zeichenblatt werden nicht ausgewertet."
+  },
+  {
+    "code": "MI.1.3.c",
+    "klasse": 4,
+    "titel": "Die Seilbahn in drei Bildern",
+    "ziel": "Ich gestalte eine Bilderfolge und nutze sie beim Vorstellen meiner Arbeit.",
+    "wissen": "Eine kurze Bildfolge zeigt, was sich Schritt für Schritt ändert. Wenn die Stationen in jedem Bild am gleichen Platz bleiben, lässt sich die Fahrt der Kabine leicht verfolgen.",
+    "auftrag": "Gestalte für ein Reiseheft eine Seite auf dem Zeichenblatt oder auf Papier. Zeichne drei Felder. Die Kabine startet unten am See, schwebt über einem Wald und kommt oben am Berg an. Gib der Seite einen Titel. Zeige die Bilder der Reihe nach und erzähle die Fahrt. Allein kannst du für ein erfundenes Publikum proben.",
+    "tipp": "Teile die Seite zuerst ein. Setze in jedes Feld dasselbe Seil mit den beiden Stationen. Verändere dann die Position der Kabine. Zeige beim Erzählen jeweils darauf.",
+    "beispiel": "Meine Seite heisst «Vom See zum Gipfel». Ich zeige links auf die Kabine am Ufer, in der Mitte auf die Tannen unter ihr und rechts auf die Ankunft am Berg.",
+    "frage": "Du stellst drei Bilder einer Zugfahrt vor. Gerade erzählst du, wie der Zug in den Tunnel fährt. Welches Bild zeigt genau diesen Moment?",
+    "antworten": [
+      "Die vordere Hälfte fährt schon im Tunnel, die hintere ist noch draussen.",
+      "Der ganze Zug steht am Bahnhof vor dem Tunnel."
+    ],
+    "richtig": 0,
+    "warum": "Am Eingang ist die Einfahrt schon im Gang. Der Halt am Bahnhof liegt davor.",
+    "wechsel": "Stelle eine zweite Reise in drei kleinen Bildern vor. Ein Boot legt ab, fährt unter einer Brücke durch und legt am anderen Ufer an. Gib der Folge einen Titel.",
+    "pruefen": "Fahre mit dem Finger über deine Bilder und erzähle dazu. Unter dem Titel «Ans andere Ufer» passen der Start am Steg, die Fahrt unter der Brücke und die Ankunft gegenüber.",
+    "grenze": "Die Auswahl ordnet einen Satz einem Bildinhalt zu. Herstellung und Präsentation der Seite sowie die Bedienung eines digitalen Werkzeugs bleiben ungeprüft."
+  },
+  {
+    "code": "MI.1.4.a",
+    "klasse": 2,
+    "titel": "Post auf einem Blatt",
+    "ziel": "Ich antworte mit einem kleinen Brief und gebe dem Gespräch eine Fortsetzung.",
+    "wissen": "In einem Brief kannst du auf eine Frage eingehen. Mit einer eigenen Frage lädst du dein Gegenüber ein, wieder zu antworten. Auch ein Bild kann eine Antwort sein.",
+    "auftrag": "Spiele mit einer vertrauten Person. Nutzt dasselbe Blatt auf Papier oder in Chnobel. Der erste Brief lautet «Hoi! Ich baue ein Schiff. Was nehmen wir mit?» Male oder schreibe deine Antwort. Stell dazu eine Frage. Lass dir auf dem Blatt antworten. Allein kannst du beide Briefe als Fuchs und Bär gestalten.",
+    "tipp": "Überlege zuerst, was auf dem Schiff nützlich wäre. Zeichne es. Für deine Frage kannst du mit «Wohin …» anfangen.",
+    "beispiel": "Fuchs malt ein Segel und fragt «Wohin fahren wir?» Bär malt eine Insel und schreibt «Dorthin!»",
+    "frage": "Im nächsten Brief steht «Ich pflanze Blumen. Welche Farbe wünschst du dir?» Welche Antwort geht auf den Wunsch nach einer Farbe ein?",
+    "antworten": [
+      "Hoi! Ich mag Tulpen. Wo pflanzen wir sie?",
+      "Hoi! Ich mag Gelb. Wo pflanzen wir sie?"
+    ],
+    "richtig": 1,
+    "warum": "Gelb nennt die gewünschte Farbe. Das Wort «Tulpen» nennt die Blumenart. Tulpen gibt es in vielen Farben.",
+    "wechsel": "Ein neuer Brief beginnt mit «Hoi! Ich male einen Wald. Welches Tier soll darin wohnen?» Gib eine Antwort und frag etwas zurück.",
+    "pruefen": "Suche in deinem Brief ein Tier und eine neue Frage. «Hoi! Ein Reh passt gut. Malst du ihm auch einen Bach?»",
+    "grenze": "Die Auswahl zeigt, welche Antwort zur Frage passt. Ob das Kind über Briefe einen bestehenden Kontakt pflegt, bleibt offen. Allein übt es beide Rollen."
+  },
+  {
+    "code": "MI.1.4.b",
+    "klasse": 4,
+    "titel": "Zwei Ideen für einen Pausenplatz",
+    "ziel": "Ich tausche auf einem Plan Ideen aus und achte darauf, dass Privates geschützt bleibt.",
+    "wissen": "Ein gemeinsamer Plan macht verschiedene Wünsche sichtbar. Ein Vorschlag und ein Grund helfen beim Entscheiden. Für den Plan reichen Zeichen für die Rollen. Namen und Adressen braucht es dafür nicht.",
+    "auftrag": "Erfindet zu zweit einen Pausenplatz auf Papier oder auf dem Zeichenblatt. Links steht ein Baum, rechts ist eine freie Fläche. Stern wünscht Ruhe, Kreis will Ball spielen. Übernehmt je eine Rolle. Zeichnet eure Vorschläge nacheinander ein und nennt je einen Grund. Einigt euch auf zwei getrennte Plätze. Prüft, ob nur Rollen und Ideen auf dem Plan stehen. Allein spielst du beide Rollen.",
+    "tipp": "Setzt zuerst Stern und Kreis an die Wunschorte. Liegen beide beieinander, verschiebt einen Vorschlag. Zeichnet dafür den neuen Ort ein und streicht den alten durch.",
+    "beispiel": "Stern zeichnet eine Bank unter den Baum, weil es dort schattig ist. Kreis zeichnet rechts ein Spielfeld mit einem Zaun, damit die Bälle auf dem Feld bleiben. Beide stimmen dem Plan zu. Die Ideen sind mit Stern und Kreis markiert.",
+    "frage": "Fuchs und Eule planen ein Fest. Das Zeichen des Fuchses ist ein Kreis, das der Eule ein Stern. Sie möchten zeigen, wer welchen Stand vorschlägt. Welche Beschriftung reicht aus und hält persönliche Angaben aus dem Plan?",
+    "antworten": [
+      "Je ein Rollenzeichen neben der Standidee.",
+      "Je ein Vorname mit Geburtsdatum neben der Standidee."
+    ],
+    "richtig": 0,
+    "warum": "An den Zeichen lassen sich die Vorschläge unterscheiden. Vorname und Geburtsdatum verraten zusätzlich etwas über die Personen.",
+    "wechsel": "Plant einen Leseraum mit einem Fenster links und einer Tür rechts. Stern will helles Licht, Kreis möchte eine Ecke zum Vorlesen. Zeigt beide Ideen mit den vereinbarten Zeichen.",
+    "pruefen": "Folge jedem Zeichen zu einer Idee. Stern könnte einen Lesetisch am Fenster und Kreis eine Vorleseecke rechts neben der Tür wählen. Prüfe, ob beide Wünsche Platz haben und private Angaben fehlen.",
+    "grenze": "Die Frage prüft die Wahl einer Beschriftung ohne persönliche Angaben. Gemeinsames Aushandeln, die Beiträge beider Beteiligten und die tatsächliche Einhaltung der Regeln bleiben offen."
+  },
+  {
+    "code": "MI.1.4.c",
+    "klasse": 5,
+    "titel": "Eine faire Antwort im Gruppenchat",
+    "ziel": "Ich formuliere eine höfliche Nachricht, die eine Grenze setzt und Privates schützt.",
+    "wissen": "In einem Gruppenchat können viele mitlesen. Wer dir etwas im Vertrauen erzählt, entscheidet selbst, ob die Gruppe es erfahren darf. Du kannst eine Bitte freundlich ablehnen und der Gruppe trotzdem weiterhelfen.",
+    "auftrag": "Spiele diesen erfundenen Chat auf Papier, auf dem Zeichenblatt oder mündlich durch. Luchs schreibt dir allein «Ich fehle bei der Probe. Der Grund bleibt unter uns.» Die Gruppe fragt «Warum fehlt Luchs? Wer liest jetzt den Text?» Antworte in zwei Sätzen. Lies die Antwort aus der Sicht von Luchs und der Gruppe. Verbessere sie bei Bedarf. Alles bleibt hier.",
+    "tipp": "Trenne die Frage nach dem Grund von der Aufgabe für die Probe. Lass Vermutungen weg. Biete im zweiten Satz eine Lösung für den Text an.",
+    "beispiel": "«Den Grund behalte ich für mich. Ich kann heute den Text lesen, wenn ihr mögt.» So erfährt die Gruppe, wie die Probe weitergehen kann.",
+    "frage": "Biber hat dir einen Entwurf nur zum Anschauen gezeigt. Die Gruppe bittet um eine Kopie. Welche Antwort respektiert die Abmachung?",
+    "antworten": [
+      "«Gern, ich lasse den Namen weg und zeige euch eine Kopie.»",
+      "«Ich frage Biber zuerst, ob ich euch eine Kopie geben darf.»"
+    ],
+    "richtig": 1,
+    "warum": "Biber hat das Anschauen nur dir erlaubt. Auch ohne Namen würde eine Kopie den Entwurf anderen zugänglich machen.",
+    "wechsel": "Im erfundenen Chat fragt die Gruppe nach der privaten Nummer von Eule, um ein Plakat zu planen. Lehne freundlich ab und schlage vor, wie ihr die Ideen hier sammeln könnt.",
+    "pruefen": "Prüfe deine Antwort auf einen respektvollen Ton, eine klare Grenze und einen Vorschlag. «Die Nummer gebe ich nicht weiter. Bitte schreibt eure Plakatideen hier in die Gruppe.»",
+    "grenze": "Die Antwort bezieht sich auf eine fiktive Absprache. Sie belegt weder das eigene Formulieren noch sicheres und respektvolles Verhalten in einem echten Chat."
+  },
+  {
+    "code": "MI.2.1.c",
+    "klasse": 5,
+    "titel": "Eine Geheimschrift für den See",
+    "ziel": "Erfinde eine Geheimschrift und schreibe damit zwei Wörter.",
+    "wissen": "In deiner Zeichentabelle steht neben jedem Buchstaben ein eigenes Zeichen. Steht ein Boot für B, zeichnest du für jedes B ein Boot. So kannst du die Nachricht später mit der Tabelle wieder lesen.",
+    "auftrag": "Der erste Hinweis für die Schatzsuche heisst SEE. Der zweite heisst SEIL. Erfinde für S, E, I und L vier verschiedene Zeichen. Zeichne oder beschreibe deine Tabelle. Schreibe beide Hinweise in deiner Geheimschrift. Lies sie mit der Tabelle zurück.",
+    "tipp": "Suche den doppelten Buchstaben in SEE. Setze für ihn zweimal dasselbe Zeichen. Vergleiche danach den Anfang beider Hinweise.",
+    "beispiel": "In meiner Tabelle steht die Welle für S, der Punkt für E, der Blitz für I und der Mond für L. Für SEE zeichne ich Welle, Punkt, Punkt. Für SEIL zeichne ich Welle, Punkt, Blitz, Mond. Deine Zeichen dürfen anders aussehen.",
+    "frage": "In einer anderen Schrift steht der Stern für T und der Kreis für O. Wie schreibst du OTTO?",
+    "antworten": [
+      "Stern, Kreis, Kreis, Stern",
+      "Kreis, Stern, Stern, Kreis"
+    ],
+    "richtig": 1,
+    "warum": "OTTO beginnt und endet mit O. Darum steht aussen je ein Kreis. Die beiden T in der Mitte werden zu Sternen. Die andere Folge ergibt TOOT.",
+    "wechsel": "Schreibe nun LEISE mit deiner eigenen Tabelle. Fehlt sie dir? Erfinde vier neue Zeichen oder verwende die Tabelle aus dem Beispiel. Wo kommt dasselbe Zeichen nochmals vor?",
+    "pruefen": "Lies die fünf Zeichen einzeln zurück. Du brauchst L, E, I, S und E. Das zweite und das letzte Zeichen müssen gleich sein. Mit meiner Tabelle ergibt das Mond, Punkt, Blitz, Welle, Punkt.",
+    "grenze": "Die Auswahl prüft das Anwenden einer vorgegebenen Zuordnung. Ob das Kind selbst eine eindeutige Geheimschrift erfindet und durchgehend verwendet, bleibt offen."
+  },
+  {
+    "code": "MI.2.1.e",
+    "klasse": 5,
+    "titel": "Drei Dokumente für den Kiosk",
+    "ziel": "Benenne drei Dokumenttypen und zeige, woran du sie erkennst.",
+    "wissen": "Ein Textdokument hat oft Sätze und Absätze. In einer Tabellenkalkulation stehen Werte in Zellen. Eine Formel kann damit rechnen. Eine Präsentation besteht aus Folien, die du nacheinander zeigst. Alle drei Dokumente können denselben Titel tragen.",
+    "auftrag": "Entwirf drei kleine Dokumente mit dem Titel «Pausenkiosk». Schreibe eine Einladung für Freitag im Hof. Plane dann Zellen für 3 Äpfel, 4 Birnen und ihre Summe. Skizziere zuletzt zwei Folien, eine für jede Frucht. Du kannst die Entwürfe auch beschreiben. Nenne bei jedem den Dokumenttyp.",
+    "tipp": "Achte auf den Aufbau unter dem Titel. Wo steht ein Satz? Wo ändert sich die Summe mit der Menge? Wo blätterst du beim Vorzeigen weiter?",
+    "beispiel": "Mein Textdokument beginnt mit «Besucht uns am Freitag im Hof!» In der Tabellenkalkulation steht in A1 die 3 und in A2 die 4. In A3 ergibt die Formel =A1+A2 die Summe 7. In der Präsentation zeigt die erste Folie einen Apfel und die zweite eine Birne.",
+    "frage": "Ein Dokument heisst «Ausflug». Auf der ersten Folie steht ein Satz. Auf der zweiten siehst du eine Tabelle. Was für ein Dokument ist das Ganze?",
+    "antworten": [
+      "Eine Präsentation",
+      "Eine Tabellenkalkulation"
+    ],
+    "richtig": 0,
+    "warum": "Die Folien bilden zusammen eine Präsentation. Eine einzelne Tabelle auf einer Folie macht daraus noch keine Tabellenkalkulation.",
+    "wechsel": "Die Hütte hat 6 freie Betten oben und 5 unten. Entwirf eine Übersicht, die die Summe neu berechnet, wenn oben ein Bett belegt wird. Nenne den Dokumenttyp und beide Summen.",
+    "pruefen": "Bei einer Tabellenkalkulation kannst du die beiden Zahlen in eigene Zellen setzen und mit einer Formel addieren. Ersetze die 6 durch eine 5. Die Summe sinkt von 11 auf 10.",
+    "grenze": "Die Auswahl zeigt, ob das Kind eine beschriebene Präsentation erkennt. Wie es die selbst verwendeten Dokumente ohne Vorgaben benennt, bleibt offen."
+  },
+  {
+    "code": "MI.2.1.g",
+    "klasse": 6,
+    "titel": "Ein Fehler im Lichtsignal",
+    "ziel": "Finde einen Fehler in einem Signal und entscheide, wann du ihn verbessern kannst.",
+    "wissen": "Eine Lampe meldet «hell» oder «dunkel». Zur Kontrolle wird dasselbe Signal mehrmals gezeigt. In jeder Gruppe ist höchstens ein Zeichen falsch. Bei «hell, dunkel» merkst du den Fehler. Bei «hell, dunkel, hell» weisst du sogar, was gemeint war. Zwei Zeichen stimmen sicher.",
+    "auftrag": "Spiele die Lampe. Schreibe oder sage «dunkel» zuerst zweimal, dann dreimal. Ändere in beiden Gruppen das erste Zeichen zu «hell». Betrachte nur die veränderten Gruppen. Erkläre, wann du das ursprüngliche Signal sicher bestimmen kannst und weshalb.",
+    "tipp": "Stelle dir vor, du siehst nur «hell, dunkel». Welches Zeichen könnte falsch sein? Zähle dann in der Dreiergruppe, wie oft jedes Zeichen vorkommt.",
+    "beispiel": "Bei «hell, dunkel» könnte das erste oder das zweite Zeichen falsch sein. Bei «hell, dunkel, dunkel» muss das erste falsch sein. Ich verbessere es zu «dunkel». Sonst müsste es zwei Fehler geben.",
+    "frage": "Ein Zug soll dreimal dieselbe Richtung melden. Du liest «links, rechts, rechts». Höchstens eine Meldung ist falsch. Was folgt daraus?",
+    "antworten": [
+      "Ein Fehler ist erkennbar. Die Richtung bleibt offen.",
+      "Ein Fehler ist erkennbar. Gemeint ist rechts."
+    ],
+    "richtig": 1,
+    "warum": "Die drei Meldungen sollten gleich sein. Für links müssten beide Meldungen mit rechts falsch sein. Ein einziger Fehler reicht nur bei der Richtung rechts.",
+    "wechsel": "Eine Glocke meldet «lang, kurz, kurz». Nun können bis zu zwei Zeichen falsch sein. Zeige für beide möglichen Ausgangssignale, was sich geändert hätte. Ist eine sichere Korrektur möglich?",
+    "pruefen": "Bei dreimal kurz wäre das erste Zeichen falsch. Bei dreimal lang wären es die beiden letzten. Du erkennst an der Abweichung einen Fehler. Beide Erklärungen sind möglich, also bleibt das ursprüngliche Signal offen.",
+    "grenze": "Die Auswahl erfasst einen Dreifachcode mit vorgegebener Fehlergrenze. Ob das Kind die Grenze der Korrektur selbst erklärt oder andere Prüfverfahren versteht, bleibt offen."
+  },
+  {
+    "code": "MI.2.3.a",
+    "klasse": 1,
+    "titel": "Ein Stern zwischen zwei Kreisen",
+    "ziel": "Schalte das Übungsgerät ein und aus. Starte und beende ein Programm.",
+    "wissen": "Das kleine Gerät hier ist zum Üben da. Dein echtes Gerät bleibt an. Auf dem Übungsgerät kannst du ein Programm starten. Es heisst «Stempel». Damit machst du Muster.",
+    "auftrag": "Wähle «Einschalten». Öffne «Stempel». Setze einen Stern zwischen zwei Kreise. Schau dein Muster an. Wähle «Beenden». Was siehst du jetzt? Schalte das Übungsgerät aus.",
+    "tipp": "Was kommt links vom Stern? Wähle zuerst «Kreis». Tippe dann auf «Stern». Was fehlt noch?",
+    "beispiel": "Ich schalte das Übungsgerät ein und öffne «Stempel». Ich wähle Kreis, Stern, Kreis. Nach «Beenden» sehe ich wieder die Auswahl. Jetzt kann ich «Ausschalten» wählen.",
+    "frage": "Stell dir vor, du hast «Stempel» beendet. Das Übungsgerät ist noch an. Du siehst wieder die Auswahl. Du möchtest wieder ein Muster machen. Was tust du zuerst?",
+    "antworten": [
+      "Ich wähle «Einschalten».",
+      "Ich öffne «Stempel»."
+    ],
+    "richtig": 1,
+    "warum": "Das Übungsgerät ist noch an. Du siehst die Auswahl. Von dort kannst du das Programm wieder starten.",
+    "wechsel": "Beginne mit dem ausgeschalteten Übungsgerät. Setze diesmal einen Kreis zwischen zwei Sterne. Beende das Programm. Lass das Übungsgerät an.",
+    "pruefen": "Schau vor dem Beenden auf die Reihe. Siehst du Stern, Kreis, Stern? Nach «Beenden» siehst du wieder «Stempel» zur Auswahl.",
+    "grenze": "Das Kind übt an einem Modell. Die Antwort belegt weder die einzelnen Handgriffe noch das Ein- und Ausschalten eines echten Geräts."
+  },
+  {
+    "code": "MI.2.3.b",
+    "klasse": 2,
+    "titel": "Der Ausweis des Fuchses",
+    "ziel": "Melde dich mit einem Bildausweis am Übungsgerät an und wieder ab.",
+    "wissen": "Der Ausweis gehört zu deiner Rolle im Spiel. Er zeigt ein Tier und zwei Bilder. Die Bilder haben eine feste Reihenfolge. Nach der Anmeldung siehst du, welches Tier das Gerät begrüsst.",
+    "auftrag": "Heute bist du der Fuchs. Auf deinem Spielausweis steht Fuchs. Darunter siehst du zuerst den Mond und dann den Baum. Wähle dein Tier und die Bilder. Tippe auf «Anmelden». Prüfe die Begrüssung. Melde dich wieder ab.",
+    "tipp": "Beginne mit dem Tier. Welches Bild kommt zuerst? Falls du dich vertippt hast, starte mit «Neu» nochmals.",
+    "beispiel": "Ich wähle Fuchs, Mond und Baum. Dann wähle ich «Anmelden». Ich lese «Willkommen, Fuchs». Mit «Abmelden» gebe ich das Übungsgerät frei.",
+    "frage": "Eine Eule hat auf ihrem Spielausweis zuerst eine Feder und dann ein Blatt. Sie wählt Eule, Blatt, Feder. Was muss sie ändern?",
+    "antworten": [
+      "Sie muss Feder und Blatt vertauschen.",
+      "Sie muss die Eule nochmals wählen und die Bilder so lassen."
+    ],
+    "richtig": 0,
+    "warum": "Die Eule hat das richtige Tier gewählt. Das Blatt kommt auf ihrem Ausweis erst nach der Feder. Beide Bilder müssen in dieser Reihenfolge stehen.",
+    "wechsel": "Jetzt spielst du den Hasen. Auf deinem neuen Ausweis steht Hase. Das erste Bild ist ein Baum. Das zweite Bild ist ein Mond. Melde dich an. Prüfe, wer begrüsst wird. Melde dich ab.",
+    "pruefen": "Wähle Hase, Baum, Mond und «Anmelden». Jetzt soll der Hase begrüsst werden. Nach «Abmelden» kannst du wieder ein Tier wählen.",
+    "grenze": "Im Spiel gelten erfundene Bildausweise. Die Auswahl prüft die Reihenfolge. Eine selbstständige Anmeldung mit einem persönlichen Zugang zu einer Lernumgebung bleibt offen."
+  },
+  {
+    "code": "MI.2.3.d",
+    "klasse": 2,
+    "titel": "Zähl die Stempel",
+    "ziel": "Wechsle über ein Menü zwischen zwei offenen Fenstern und arbeite in beiden weiter.",
+    "wissen": "Jedes Programm hat hier ein Fenster. Ein Fenster zeigt die Stempel. Das andere zeigt eine Zahl. Das Menü «Fenster» ist eine Liste. Dort holst du ein offenes Fenster nach vorne. Das andere bleibt offen.",
+    "auftrag": "Öffne «Stempel» und setze zwei Sterne. Wähle «Fenster» und öffne «Zähler». Wähle für jeden Stern einmal «Plus». Hole mit «Fenster» die Stempel nach vorne. Sind beide Sterne noch da? Wechsle zurück zum Zähler und prüfe die Zahl.",
+    "tipp": "Schau auf den Namen im Fenster. Willst du das andere sehen? Öffne das Menü «Fenster». Wähle dort den Namen des anderen Programms.",
+    "beispiel": "Ich setze zwei Sterne. Im Zähler wähle ich zweimal «Plus». Über «Fenster» hole ich «Stempel» zurück. Die zwei Sterne sind noch da. Über dasselbe Menü finde ich im Zähler die 2 wieder.",
+    "frage": "Vorne ist das Fenster «Zähler». Deine Sterne liegen im Fenster «Stempel». Du willst einen Kreis dazusetzen. Was wählst du im Menü «Fenster»?",
+    "antworten": [
+      "Stempel",
+      "Zähler"
+    ],
+    "richtig": 0,
+    "warum": "Im Fenster «Stempel» kannst du den Kreis setzen. Im Fenster «Zähler» kannst du die Zahl erhöhen.",
+    "wechsel": "Beginne mit zwei Sternen und der Zahl 2. Fehlen sie? Wähle «Neu». Setze zwei Sterne und tippe im Zähler zweimal auf «Plus». Ergänze bei «Stempel» einen Kreis. Passe die Zahl im Zähler an. Zeige zum Schluss wieder das Muster.",
+    "pruefen": "Bei «Stempel» siehst du zwei Sterne und einen Kreis. Im Zähler wird aus der 2 mit einmal «Plus» eine 3. Wähle über «Fenster» wieder «Stempel». Jetzt siehst du alle drei Abdrücke.",
+    "grenze": "Die Auswahl zeigt, welches Fenster das Kind für eine Funktion wählt. Die Bedienung mehrerer Programme auf einem echten Gerät und der selbstständige Menüwechsel bleiben offen."
+  },
+  {
+    "code": "MI.2.3.e",
+    "klasse": 5,
+    "titel": "Wer zeichnet den Stern?",
+    "ziel": "Du erklärst an einem Fingertipp, welche Arbeit das Betriebssystem und welche die App übernimmt.",
+    "wissen": "Das Betriebssystem stellt vielen Apps dieselben Dienste bereit. Zum Beispiel meldet es der geöffneten App, wo du getippt hast. Die App bestimmt, was der Tipp in ihr bedeutet. Eine Musik-App kann an dieser Stelle einen Ton spielen.",
+    "auftrag": "Spiele zwei Apps nach. Zeichne für jede ein Feld mit einem Punkt in der Mitte oder beschreibe die Felder. Tippe gedanklich auf beide Punkte. In der Mal-App erscheint dort ein Stern. Im Rechenspiel wählst du dort die Zahl 8. Sag bei jedem Tipp erst den Satz des Betriebssystems und dann den der App.",
+    "tipp": "Was ist bei beiden Tipps gleich? Beginne mit «Ich melde einen Tipp in der Mitte». Wer weiss, ob du gerade malst oder rechnest und welche Spielregel gilt?",
+    "beispiel": "Das Betriebssystem meldet der Mal-App einen Tipp in der Mitte. Die Mal-App sagt «Ich setze hier einen Stern». Beim zweiten Tipp geht die gleiche Meldung an das Rechenspiel. Es sagt «Ich markiere die 8».",
+    "frage": "Ein Puzzlespiel vergibt für ein passendes Teil drei Punkte. Welches Programm bestimmt die Punktezahl?",
+    "antworten": [
+      "Das Betriebssystem mit seiner Regel für Berührungen.",
+      "Das Puzzlespiel mit seiner Regel für passende Teile."
+    ],
+    "richtig": 1,
+    "warum": "Das Betriebssystem gibt die Berührung weiter. Wie viele Punkte ein passendes Teil bringt, steht in den Regeln des Spiels.",
+    "wechsel": "Erfinde nun die zwei Sätze für eine Trommel-App. Ein Tipp links soll einen tiefen Ton auslösen. Was ändert sich, wenn die App links neu einen hohen Ton spielt?",
+    "pruefen": "Vergleiche die Ortsangaben und die Töne. Das Betriebssystem meldet beide Male einen Tipp links. Die Trommel-App wählt zuerst den tiefen, nach der Änderung den hohen Ton.",
+    "grenze": "Die Auswahl betrifft eine einzelne Spielregel. Ob das Kind die Aufgaben von Betriebssystem und Anwendung auch bei anderen Funktionen selbst erklären kann, bleibt offen."
+  },
+  {
+    "code": "MI.2.3.f",
+    "klasse": 6,
+    "titel": "Welche Bilder passen noch?",
+    "ziel": "Du wählst den Speicher für eine Bilderreise und rechnest aus, wie viel Platz bleibt.",
+    "wissen": "Im schnellen Arbeitsspeicher bearbeitet das Gerät gerade ein Bild. Ohne Strom verliert dieser Speicher seinen Inhalt. Das Speichern im Flashspeicher braucht meist mehr Zeit. Dort bleibt das Bild auch ohne Strom erhalten. Ein Gigabyte (GB) entspricht 1'000 Megabyte (MB).",
+    "auftrag": "Auf der Reise muss das Gerät über Nacht ganz ausgeschaltet sein. Wo bewahrst du die Bilder auf? Dort ist noch 1 GB frei. Zeichne zehn Kästchen zu je 100 MB oder zähle in Hunderterschritten. Belege 600 MB für das Bergpanorama. Packe möglichst viele ganze Bildserien dazu. Der See braucht 300 MB, der Wald 200 MB und die Burg 200 MB.",
+    "tipp": "Welcher Speicher behält die Bilder über Nacht? Reserviere zuerst sechs Kästchen. Probiere dann einmal mit dem See und einmal ohne ihn.",
+    "beispiel": "Ich speichere im Flashspeicher. Nach dem Panorama sind vier Kästchen frei. Mit dem See bliebe nur eines. Wald und Burg belegen je zwei. So passen zwei Serien dazu und alle 1'000 MB sind belegt.",
+    "frage": "Die letzte Änderung einer Skizze liegt ausschliesslich im Arbeitsspeicher. Die ältere Fassung ist im Flashspeicher gespeichert. Welche Fassung bleibt nach einem Stromausfall erhalten?",
+    "antworten": [
+      "Die ältere Fassung im Flashspeicher.",
+      "Die neue Fassung im Arbeitsspeicher."
+    ],
+    "richtig": 0,
+    "warum": "Die letzte Änderung lag nur im Arbeitsspeicher und geht ohne Strom verloren. Die gespeicherte Fassung bleibt im Flashspeicher.",
+    "wechsel": "Auf einer Speicherkarte mit Flashspeicher sind 2 GB frei. Ein Film braucht 1'500 MB. Wie viele ganze Bildserien zu je 200 MB passen zusätzlich darauf? Wie viel Platz bleibt dann frei?",
+    "pruefen": "Wandle zuerst alles in MB um. Von 2'000 MB bleiben nach dem Film 500 MB. Zwei Serien brauchen 400 MB. Der Rest von 100 MB reicht für keine weitere Serie.",
+    "grenze": "Die Frage prüft den Stromausfall an einem Beispiel. Das selbstständige Umrechnen von Grössen und das Abwägen weiterer Speicherarten sind damit nicht belegt."
+  },
+  {
+    "code": "MI.2.3.g",
+    "klasse": 5,
+    "titel": "Wo ist die Höhle?",
+    "ziel": "Du nutzt eine Hilfe, änderst eine Einstellung und prüfst, ob die vermisste Karte wieder auftaucht.",
+    "wissen": "Ein Filter zeigt nur einen Teil einer Liste. In einem Tierbuch zeigt der Filter «Vögel» zum Beispiel die Amsel. Der Fuchs bleibt im Buch, auch wenn du ihn gerade nicht siehst. Bei einem Problem hilft ein Test, bei dem du nur eine Sache änderst.",
+    "auftrag": "Suche in der Kartenliste die Höhle. Beginne bei «Wasser». Welche Karte siehst du? Öffne «Hilfe» und vermute, warum die Höhle fehlt. Wähle einen anderen Filter. Vergleiche die Liste mit vorher. Wechsle zurück zu «Wasser» und prüfe deine Vermutung.",
+    "tipp": "Lies die Namen der Filter. Wie kannst du prüfen, ob die Karte noch in der Sammlung ist? Suche zuerst die Ansicht, die keine Gruppe ausschliesst.",
+    "beispiel": "Bei «Wasser» sehe ich nur den Steg. Ich vermute, dass die Höhle zu einer anderen Gruppe gehört. Bei «Alle» finde ich Steg, Zelt und Höhle. Zurück bei «Wasser» verschwindet die Höhle wieder. Der Filter hat sie ausgeblendet.",
+    "frage": "Eine Bücherliste zeigt nur «Gelesen». Ein neues Buch fehlt. Die Hilfe erklärt, dass «Sortieren» die Reihenfolge ändert. Welcher Test zeigt, ob der Filter das Buch ausblendet?",
+    "antworten": [
+      "Ich wähle «Alle Bücher» und suche den Titel erneut.",
+      "Ich lasse «Gelesen» stehen und sortiere nach Titel."
+    ],
+    "richtig": 0,
+    "warum": "Mit «Alle Bücher» kannst du auch ungelesene Bücher finden. Sortieren ordnet nur die bereits sichtbaren Titel neu.",
+    "wechsel": "Wähle in der Kartenliste «Land». Sage voraus, welche Karte fehlt. Zeige danach den Steg und das Zelt gleichzeitig. Prüfe, ob dabei auch die Höhle erscheint.",
+    "pruefen": "Vergleiche die beiden Listen. Bei «Land» siehst du Zelt und Höhle. Der Steg fehlt. Bei «Alle» stehen alle drei Karten in der Liste.",
+    "grenze": "Die Verständnisfrage betrifft die Wahl eines Tests. Ob das Kind die Hilfe selbstständig nutzt, den Test ausführt und andere Programmfehler eingrenzt, bleibt offen."
+  },
+  {
+    "code": "MI.2.3.h",
+    "klasse": 5,
+    "titel": "Ein Wegstück fehlt",
+    "ziel": "Du spielst einen Datenverlust nach und zeigst, wie du den letzten gesicherten Stand zurückholst.",
+    "wissen": "Eine Sicherungskopie hält einen früheren Stand fest. Liegt sie getrennt vom Gerät, kann sie sogar bei einem Gerätedefekt helfen. Was erst nach der letzten Kopie dazukam, fehlt in dieser Sicherung.",
+    "auftrag": "Zeichne zwei Felder oder nenne zwei Orte. Das erste ist ein Tablet, das zweite eine getrennt aufbewahrte Speicherkarte. Lege die Route «Dorf, Bach, Turm» auf dem Tablet an. Kopiere sie auf die Karte. Ergänze nur auf dem Tablet «See». Spiele nun einen Defekt des Tablets nach. Stelle die Route allein aus der Kopie wieder her. Was fehlt und warum?",
+    "tipp": "Decke das erste Feld ab oder lass seinen Inhalt weg. Lies nur die Kopie. Wann kam der See zum Weg dazu?",
+    "beispiel": "Von der Karte hole ich «Dorf, Bach, Turm» zurück. Den See hatte ich erst später angefügt. Nach dieser Änderung hätte ich eine neue Kopie auf der getrennten Karte anlegen und mit der Route vergleichen können.",
+    "frage": "Ein Gerät mit zwei Ordnern geht verloren. Wo hätte eine Kopie der Schatzkarte bei diesem Verlust geholfen?",
+    "antworten": [
+      "Im zweiten Ordner auf dem verlorenen Gerät.",
+      "Auf einer anderen Speicherkarte, die zu Hause blieb."
+    ],
+    "richtig": 1,
+    "warum": "Beide Ordner gehen mit dem Gerät verloren. Die zu Hause aufbewahrte Karte ist weiterhin da.",
+    "wechsel": "Am Montag sicherst du «Start, Brücke». Am Dienstag sicherst du «Start, Brücke, Wiese» als zweite Kopie. Am Mittwoch überschreibst du die Route aus Versehen mit «Start». Welche Kopie holt den ganzen Weg zurück? Spiele es mit den drei Wortfolgen nach.",
+    "pruefen": "Lies jede Fassung bis zum letzten Ort. Nur die Kopie vom Dienstag enthält Start, Brücke und Wiese. Die Montagskopie endet an der Brücke. Die Fassung vom Mittwoch enthält nur den Start.",
+    "grenze": "Die Auswahl betrifft den Verlust eines Geräts. Ob das Kind echte Daten regelmässig sichert und eine Sicherung wiederherstellen kann, ist nicht geprüft."
+  },
+  {
+    "code": "MI.2.3.j",
+    "klasse": 6,
+    "titel": "Das Schulhaus bleibt im Netz",
+    "ziel": "Du unterscheidest drei Speicherorte und prüfst getrennt davon, wer eine Datei lesen darf.",
+    "wissen": "Eine Datei kann direkt auf deinem Gerät liegen. Ein Schulserver ist ein Rechner, den du über das örtliche Schulnetz erreichst. Zu einem entfernten Internetdienst führt der Weg über das Internet. An jedem Ort kommt eine zweite Frage dazu. Für wen ist die Datei freigegeben?",
+    "auftrag": "Zeichne oder nenne drei Orte. Auf dem Tablet liegt eine private Skizze. Auf dem Schulserver liegt ein Plan für alle Klassen. Bei einem Internetdienst liegt ein Entwurf nur für die Theatergruppe. Ziehe von jeder Datei einen Weg zu ihrem Leserkreis oder beschreibe ihn. Die Schule verliert den Internetanschluss. Das Schulnetz läuft weiter. Welche Dateien kannst du auf diesem Tablet in der Schule noch frisch öffnen, wenn du zur Theatergruppe gehörst?",
+    "tipp": "Beginne beim Tablet. Welchen Weg brauchst du zum Schulserver? Streiche nur den Weg nach draussen. Überlege dann, welche Datei unterwegs auf diesen Weg angewiesen ist.",
+    "beispiel": "Die private Skizze öffne ich direkt auf dem Tablet. Den Plan für alle Klassen erreiche ich über das Schulnetz. Für den Entwurf hätte ich als Gruppenmitglied die Erlaubnis. Mir fehlt aber die Verbindung zum Internetdienst.",
+    "frage": "Eine Zeitung liegt bei einem Internetdienst. Nur die Redaktion hat Zugriff. Welche Aussage stimmt?",
+    "antworten": [
+      "Die Zeitung liegt im Internet. Nur die Redaktion kann sie öffnen.",
+      "Die Zeitung liegt im Internet und ist damit öffentlich lesbar."
+    ],
+    "richtig": 0,
+    "warum": "Der Speicherort sagt, über welchen Weg die Redaktion die Zeitung erreicht. Wer sie lesen darf, hängt von der Freigabe ab.",
+    "wechsel": "Eine öffentliche Festseite liegt bei einem Internetdienst. Eine private Probeversion liegt nur auf dem Schulserver und ist nur im Schulnetz erreichbar. Du bist zu Hause im Internet und darfst beide lesen. Welche kannst du von dort frisch öffnen? Erkläre den Weg.",
+    "pruefen": "Verfolge die Verbindungen von zu Hause aus. Über das Internet erreichst du die öffentliche Festseite. Die Probeversion ist nur im Schulnetz erreichbar. Dafür fehlt dir zu Hause die Verbindung, obwohl du sie lesen darfst.",
+    "grenze": "Die Frage prüft die Freigabe einer Datei bei einem Internetdienst. Das selbstständige Unterscheiden aller drei Speicherorte an einem realen Gerät bleibt offen."
+  },
+  {
+    "code": "MI.2.3.k",
+    "klasse": 6,
+    "titel": "Der Film muss mit",
+    "ziel": "Du prüfst, welcher Speicher genug Platz hat und einen Film rechtzeitig kopiert.",
+    "wissen": "Megabyte (MB) geben an, wie viel Platz eine Datei braucht. Megabyte pro Sekunde (MB/s) geben an, wie viele Daten in einer Sekunde ankommen. Bei gleichmässig 3 MB/s kommen in vier Sekunden 12 MB an. Ein grosser Speicher kann trotzdem langsam sein.",
+    "auftrag": "Du hast 20 Sekunden für einen Film mit 90 MB. Speicher A hat 200 MB frei und schreibt 3 MB/s. Speicher B hat 100 MB frei und schreibt 5 MB/s. Beide arbeiten gleichmässig. Zeichne für jeden vier Zeitabschnitte zu fünf Sekunden oder zähle laut mit. Wie viel könnte jeder in 20 Sekunden schreiben? Prüfe auch den Platz und wähle einen Speicher.",
+    "tipp": "Reicht der freie Platz jeweils für 90 MB? Rechne nun für fünf Sekunden. A schafft in dieser Zeit 15 MB. Zähle vier solche Abschnitte und wiederhole das für B.",
+    "beispiel": "Beide haben genug Platz. Bei A zähle ich 15, 30, 45, 60 MB. Bei B zähle ich 25, 50, 75, 100 MB. Nur B schafft den ganzen Film rechtzeitig. Nach 18 Sekunden sind die 90 MB kopiert.",
+    "frage": "Zwei Speicherkarten haben je genug Platz für 48 MB. Welche schafft diese Menge bei gleichbleibendem Tempo in höchstens acht Sekunden?",
+    "antworten": [
+      "Die Karte mit 200 MB freiem Platz und 4 MB/s.",
+      "Die Karte mit 100 MB freiem Platz und 6 MB/s."
+    ],
+    "richtig": 1,
+    "warum": "In acht Sekunden schafft die erste Karte 32 MB, die zweite genau 48 MB. Mehr freier Platz beschleunigt den Vorgang nicht.",
+    "wechsel": "Ein neues Video hat 80 MB. Du hast wieder 20 Sekunden. Karte C hat 70 MB frei und schreibt 8 MB/s. Karte D hat 90 MB frei und schreibt 4 MB/s. Welche passt bei gleichmässigem Tempo? Begründe mit beiden Angaben.",
+    "pruefen": "Prüfe erst den Platz. Auf C fehlen 10 MB. Auf D bleiben nach dem Kopieren 10 MB frei. In 20 Sekunden schafft D genau 80 MB. Damit reicht die Zeit gerade aus.",
+    "grenze": "Die Auswahl betrifft eine feste Übertragungsrate. Ob das Kind weitere Leistungsangaben wie die Bildauflösung für eine konkrete Anwendung beurteilen kann, bleibt offen."
+  }
+]

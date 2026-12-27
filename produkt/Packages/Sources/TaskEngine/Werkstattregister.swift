@@ -70,15 +70,16 @@ public struct Werkstattregister: Sendable {
 
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
     /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
-    public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "") -> [Primarstufen.Aufbau] {
+    public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "", mitLabor: Bool = false) -> [Primarstufen.Aufbau] {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         if nurLücken {
-            return aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text).filter { zeile in
+            func fehlt(_ code: String) -> Bool { mitLabor ? ohneLaborbezug(code) : ohneBezug(code) }
+            return aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text, mitLabor: mitLabor).filter { zeile in
                 let codes = plan.stufen(zeile, zyklus: zyklus).map(zeile.verweis)
                 if let genau = codes.first(where: { $0.uppercased() == text.uppercased() }) {
-                    return ohneBezug(genau)
+                    return fehlt(genau)
                 }
-                return codes.contains(where: ohneBezug)
+                return codes.contains(where: fehlt)
             }
         }
         let basis = plan.aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text)
@@ -91,6 +92,11 @@ public struct Werkstattregister: Sendable {
             $0.aufgabe.fach == fach && ($0.aufgabe.titel.localizedStandardContains(text)
                 || $0.ziel.localizedStandardContains(text) || $0.id.localizedStandardContains(text))
         }.map(\.code))
+        if mitLabor && fach == .informatik {
+            passend.formUnion(Medienauftrag.alle.filter {
+                labor($0.code) != nil && ($0.titel.localizedStandardContains(text) || $0.ziel.localizedStandardContains(text))
+            }.map(\.code))
+        }
         guard !passend.isEmpty else { return basis }
         let schonGefunden = Set(basis.map(\.id))
         return plan.aufbauten(fach: fach, zyklus: zyklus, nurLücken: false).filter { zeile in

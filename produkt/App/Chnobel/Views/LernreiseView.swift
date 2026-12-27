@@ -48,6 +48,7 @@ struct LernreiseView: View {
     @State private var lernstart: Lernstart?
     @State private var hausaufgaben = false
     @State private var zielwege = false
+    @State private var medienlabor = false
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
@@ -193,6 +194,12 @@ struct LernreiseView: View {
             }
             .presentationDetents([.large])
         }
+        .sheet(isPresented: $medienlabor) {
+            MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                guard phase == .active, medienlabor, !beschäftigt else { return }
+                ändern(aktion)
+            }
+        }
         .sheet(isPresented: $zielwege) {
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                 guard phase == .active, zielwege, !beschäftigt else { return }
@@ -296,6 +303,14 @@ struct LernreiseView: View {
                 Label("Meine Übungswege", systemImage: "signpost.right.and.left.fill")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ziele")
+            Button {
+                stoppen()
+                buch = false
+                medienlabor = true
+            } label: {
+                Label("Medienlabor", systemImage: "rectangle.on.rectangle")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-labor")
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -382,6 +397,15 @@ struct LernreiseView: View {
                     if !heft.alleVormerkungen.isEmpty {
                         Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
                     }
+                    if !heft.laborjournal.belege.isEmpty {
+                        DisclosureGroup("Medienlabor · \(heft.laborjournal.belege.count) bestätigte Antworten") {
+                            Text("Bis zu 20 Verständnisfragen. Die praktische Ausführung bleibt offen.")
+                            ForEach(Array(heft.laborjournal.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                                if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
+                                Text(b.bericht)
+                            }
+                        }
+                    }
                     if !heft.zieljournal.belege.isEmpty { ZielberichtView(journal: heft.zieljournal) }
                     if !heft.kapitelnotizen.isEmpty { kapitelbericht }
                     if !heft.legeeinträge.isEmpty { legebericht }
@@ -397,9 +421,9 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
-                    if !heft.verlauf.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
+                    if !heft.verlauf.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }
                             .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
                     }

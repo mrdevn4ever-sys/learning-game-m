@@ -13,8 +13,14 @@ final class LernreiseUITests: XCTestCase {
     @MainActor private func tap(_ id: String, _ app: XCUIApplication) {
         let button = app.buttons[id]
         XCTAssertTrue(button.waitForExistence(timeout: 12), id)
-        for _ in 0..<5 where !button.isHittable { app.swipeUp() }
-        for _ in 0..<5 where !button.isHittable { app.swipeDown() }
+        for _ in 0..<5 {
+            if button.isHittable { break }
+            app.swipeUp()
+        }
+        for _ in 0..<5 {
+            if button.isHittable { break }
+            app.swipeDown()
+        }
         XCTAssertTrue(button.isHittable, id)
         XCTAssertTrue(button.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
         button.tap()

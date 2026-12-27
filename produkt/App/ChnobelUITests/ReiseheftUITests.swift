@@ -14,8 +14,14 @@ final class ReiseheftUITests: XCTestCase {
     @MainActor private func tap(_ id: String, in app: XCUIApplication) {
         let button = app.buttons[id]
         XCTAssertTrue(button.waitForExistence(timeout: 10), id)
-        for _ in 0..<4 where !button.isHittable { app.swipeUp() }
-        for _ in 0..<4 where !button.isHittable { app.swipeDown() }
+        for _ in 0..<4 {
+            if button.isHittable { break }
+            app.swipeUp()
+        }
+        for _ in 0..<4 {
+            if button.isHittable { break }
+            app.swipeDown()
+        }
         XCTAssertTrue(button.isHittable, id)
         button.tap()
     }

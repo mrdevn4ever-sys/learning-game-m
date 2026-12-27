@@ -1,6 +1,59 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort() {
+        let app = start()
+        tippe("lernreise-labor", app)
+        tippe("labor-MI.2.3.a", app)
+        XCTAssertTrue(finde("labor-anzeige", app).label.contains("Gerät aus"))
+        for name in ["Einschalten", "Stempel", "Kreis", "Stern", "Kreis"] {
+            tippe("labor-taste-" + name, app)
+        }
+        XCTAssertTrue(finde("labor-anzeige", app).label.contains("Kreis, Stern, Kreis"))
+        tippe("labor-taste-Beenden", app)
+        tippe("labor-taste-Ausschalten", app)
+        XCTAssertTrue(finde("labor-anzeige", app).label.contains("Gerät aus"))
+        tippe("labor-wahl-1", app)
+        tippe("labor-pruefen", app)
+        XCTAssertTrue(finde("labor-ergebnis", app).label.contains("Wahl passt"))
+        tippe("labor-vergleich", app)
+        XCTAssertTrue(finde("labor-kontrolle", app).label.contains("Stern, Kreis, Stern"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-labor", app)
+        tippe("labor-zuletzt-MI.2.3.a", app)
+        XCTAssertTrue(finde("labor-grund", app).label.contains("Stempel"))
+        XCTAssertFalse(element("labor-wahl-1", app).exists)
+        tippe("labor-wiederholen", app)
+        XCTAssertTrue(finde("labor-anzeige", app).label.contains("Gerät aus"))
+        XCTAssertTrue(finde("labor-wahl-0", app).label.contains("Stempel"))
+    }
+
+    @MainActor func testLaborKartenfilterUndHilfeVorDerWahl() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let stufe = app.buttons["5. Klasse"]
+        XCTAssertTrue(stufe.waitForExistence(timeout: 8))
+        stufe.tap()
+        tippe("lernreise-labor", app)
+        tippe("labor-MI.2.3.g", app)
+        XCTAssertEqual(finde("labor-anzeige", app).label, "Wasser · Steg")
+        tippe("labor-taste-Hilfe", app)
+        XCTAssertTrue(finde("labor-filterhilfe", app).label.contains("Gruppe"))
+        tippe("labor-taste-Land", app)
+        XCTAssertEqual(finde("labor-anzeige", app).label, "Land · Zelt, Höhle")
+        tippe("labor-taste-Alle", app)
+        XCTAssertEqual(finde("labor-anzeige", app).label, "Alle · Steg, Zelt, Höhle")
+        tippe("labor-tipp", app)
+        XCTAssertTrue(finde("labor-hinweis", app).label.contains("Filter"))
+        tippe("labor-liste", app)
+        tippe("labor-MI.2.3.g", app)
+        XCTAssertEqual(finde("labor-anzeige", app).label, "Wasser · Steg")
+        XCTAssertTrue(finde("labor-hinweis", app).label.contains("Filter"))
+        XCTAssertFalse(element("labor-ergebnis", app).exists)
+    }
+
     @MainActor private func start() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -21,8 +74,14 @@ final class LernmaterialUITests: XCTestCase {
                                   file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let ziel = element(id, app)
         if !ziel.waitForExistence(timeout: 5) {
-            for _ in 0..<4 where !ziel.exists { app.swipeUp() }
-            for _ in 0..<8 where !ziel.exists { app.swipeDown() }
+            for _ in 0..<4 {
+                if ziel.exists { break }
+                app.swipeUp()
+            }
+            for _ in 0..<8 {
+                if ziel.exists { break }
+                app.swipeDown()
+            }
         }
         XCTAssertTrue(ziel.waitForExistence(timeout: 7), id, file: file, line: line)
         return ziel
@@ -30,8 +89,14 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
         let ziel = finde(id, app)
-        for _ in 0..<4 where !ziel.isHittable { app.swipeUp() }
-        for _ in 0..<4 where !ziel.isHittable { app.swipeDown() }
+        for _ in 0..<4 {
+            if ziel.isHittable { break }
+            app.swipeUp()
+        }
+        for _ in 0..<4 {
+            if ziel.isHittable { break }
+            app.swipeDown()
+        }
         XCTAssertTrue(ziel.isHittable, id)
         XCTAssertTrue(ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
         ziel.tap()

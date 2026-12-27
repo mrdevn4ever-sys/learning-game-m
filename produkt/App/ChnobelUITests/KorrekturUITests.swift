@@ -7,8 +7,14 @@ import XCTest
 final class KorrekturUITests: XCTestCase {
     @MainActor private func sichtbar(_ ziel: XCUIElement, in app: XCUIApplication) {
         XCTAssertTrue(ziel.waitForExistence(timeout: 10))
-        for _ in 0..<8 where !ziel.isHittable { app.scrollViews.firstMatch.swipeUp() }
-        for _ in 0..<8 where !ziel.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        for _ in 0..<8 {
+            if ziel.isHittable { break }
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        for _ in 0..<8 {
+            if ziel.isHittable { break }
+            app.scrollViews.firstMatch.swipeDown()
+        }
         XCTAssertTrue(ziel.isHittable)
     }
 
