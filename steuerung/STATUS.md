@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Mathe entdecken am 27. Dezember 2026
+
+Aktueller Produktstand [50a7a16](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50a7a1681afb1e3ca274bd7a09690852ec7a1aed). Der [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) bleibt offen.
+
+- [144 neue Lernstationen](../docs/lehrplan/mathe-entdecken.md) in den Klassen 1 bis 6. Jede Station enthält einen eigenen Auftrag mit Erklärung, drei Hilfen, eine getrennte Kontrollfrage und einen zweiten Auftrag mit Selbstvergleich. Zu den acht Werkzeugen gehören ein dreh- und spiegelbares Kästchenblatt, die Uhr und ein veränderbarer Vergleich zweier Rechtecke. Die Gartenaufgabe im fünften Schuljahr enthält das Modell als Hilfe.
+- Der [Rückvergleich](../docs/lehrplan/abdeckung.md) erfasst in beiden Profilen je 181 Mathematikstufen mit mindestens einem Teilbezug oder Vorschlag. Über alle Fächer bleiben 874 Stufen in Luzern und 873 im deutschsprachigen Bern ohne solchen Bezug. Die Zuordnung einzelner Handlungen bestätigt weder die Tiefe noch die vollständige Behandlung einer Stufe.
+- 36 erste Stationsfassungen redigiert. Bei der abschliessenden maschinellen Gegenprobe ohne sichtbaren Schlüssel stimmten alle 144 Antworten überein. Alle 144 einzeln vertauschten Indizes erkannt. 88 Zahlenfragen, 56 Fragen mit begrenzter Wortlauterkennung. Eine ungeklärte Eingabe bleibt offen. Die App speichert keine frei getippten Rohtexte aus den Stationen. Bekannte Eingaben können teilweise aus den Kategorien abgeleitet werden.
+- 786 von 786 Pakettests in 73 Suites unter Swift auf Linux. Beide XML-Berichte gegen das Inventar geprüft. 240 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 40 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs sowie elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Wiederaufnahme mit 47 und 276 alten synthetischen Ständen, acht Korrekturen, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und synthetische Tonprobe in zwei Optimierungsstufen geprüft.
+- Die [Apple-Diagnose 52155281620](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52155281620) ist an 50a7a16 gebunden. 37 Speicherfälle, drei Tonprüfungen und 74 Bedienfälle einschliesslich der zwei neuen Stationenfälle. Ausführung und Auswertung ausstehend. Drehung im Querformat, Schreibprobe und Laufzeitwarnungen älterer Fassungen bleiben Gegenstand der Nachprüfung. Die unabhängige Abnahme und der signierte interne Build stehen weiter aus.
+
 ## Medienlabor und Bedienung am 27. Dezember 2026
 
-Aktueller Produktstand [82b0555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/82b055576d6199ece5cc4fa24dd9bb05c53914f2). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
+Vorheriger Produktstand [82b0555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/82b055576d6199ece5cc4fa24dd9bb05c53914f2). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md). Die Entwicklung läuft weiter.
 
 - Im [Medienlabor](../docs/lehrplan/medienlabor.md) gibt es 21 praktische Aufträge mit erklärtem Beispiel, Hilfe, Verständnisfrage und weiterem Versuch mit Selbstkontrolle. Vier interaktive Modelle ermöglichen Stempeln, eine Anmeldung mit Spielausweisen, den Wechsel zwischen zwei Fenstern und die Suche nach einer ausgeblendeten Karte. Die Skizzen und Modellzustände verlassen das offene Blatt nicht. Es wird keine Ausführung bescheinigt.
 - Die 21 Stufen ergänzen die 20 bisherigen Bezüge bei Medien und Informatik. Im [Rückvergleich](../docs/lehrplan/abdeckung.md) bleiben in Luzern 1’018 und im deutschsprachigen Bern 1’017 Stufen ohne präzise Zuordnung. Die Zählung enthält den Kindergarten. Bezüge auf Teilhandlungen sind keine fachliche Abnahme.

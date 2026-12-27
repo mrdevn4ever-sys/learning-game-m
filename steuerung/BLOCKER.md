@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 50a7a16 am 27. Dezember 2026
+
+Die [Apple-Diagnose 52155281620](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52155281620) für [50a7a16](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50a7a1681afb1e3ca274bd7a09690852ec7a1aed) wurde eingereiht. Für die 114 nativen Fälle fehlt der vollständige Nachweis. Die Paketprüfung und die maschinellen Gegenproben ersetzen keine iPad-Prüfung mit Bedienungshilfen, Handschrift und Ton. Die [Lernstationen](../docs/lehrplan/mathe-entdecken.md) benötigen zusätzlich die fachliche Prüfung von Tiefe, Eignung und Aufgabenverständnis.
+
+Beim älteren [vollständigen iPad-Lauf 6eabf79](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52131882839/job/161200433422) bestanden 87 von 89 Fällen. Nach dem erneuten Öffnungsversuch des Berichts im Querformat fehlte die Rückkehrtaste innerhalb der Prüffrist, obwohl zuvor alle zehn Ziffern erreichbar waren. Auch die Schreibprobe fiel auf. Die einzelne Drehprobe auf demselben Stand hatte bestanden. Der [Lauf 3f335bc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52136370134/job/161214808368) zeigte ebenfalls ein Problem an der Schreibprobe und überschritt im vollen Schritt 85 Minuten. Die Ursache des Drehbefunds ist nicht geklärt. Die Änderungen an Texteingabe und Suchschleifen sind an neueren Ständen nachzuprüfen. Keine Pflichtprobe wurde gekürzt oder entfernt.
+
+Im [Lehrplanvergleich](../docs/lehrplan/abdeckung.md) fehlen noch 874 bzw. 873 Stufenbezüge. Der fachliche Nachweis einschliesslich Übungsbreite, Wiederholung und eigenständiger Anwendung bleibt auch für bereits verknüpfte Stufen offen. Weitere offene Bedingungen nennt der [Prüfbericht](../docs/lehrplan/abnahme.md). Es gibt hier noch keinen bestätigten geschützten Signierweg mit passendem App-Store-Connect-Zugang für Chnobel, kein signiertes Archiv und keinen bei Apple verarbeiteten internen TestFlight-Build für 50a7a16. Keine externe Verteilung.
+
 ## Entwicklungsstand 82b0555 am 27. Dezember 2026
 
 Für [82b0555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/82b055576d6199ece5cc4fa24dd9bb05c53914f2) ist die [Apple-Diagnose 52152479161](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52152479161) eingereiht. Der vollständige Nachweis der 112 nativen Prüfungen, einschliesslich Wiederaufnahme und Bedienung im Medienlabor, fehlt. Auf einem tatsächlichen Gerät sind unter anderem grosse Schrift, Stifteingabe, Unterbrechungen und die VoiceOver-Ansagen für Zustandswechsel zu prüfen.
