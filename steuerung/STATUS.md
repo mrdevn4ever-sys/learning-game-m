@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Natur, Mensch, Gesellschaft am 27. Dezember 2026
+
+Aktueller Produktstand [0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0702edcd4e56677dfa1ae04d7464208dbed86729). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind noch nicht gemeinsam nachgewiesen.
+
+- [304 Stationen](../docs/lehrplan/natur-entdecken.md) in zwölf Bereichen der Klassen 1 bis 6. Je Profil jetzt [926 von 1’281 Stufencodes mit Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md), darunter 351 in NMG. Noch 355 ohne Zuordnung je Profil. Das Register umfasst die ersten beiden Zyklen einschliesslich Kindergarten. Eine Verknüpfung ist kein Nachweis einer vollständig vermittelten Kompetenz.
+- Vorwissen, Startfrage, einzeln aufdeckbare Beobachtung, getrennte Hilfen, eigene Einordnung, neue Kontrollfrage, begründete Rückmeldung und Selbstvergleich an einer anderen Situation. Die 304 Erklärungen zu 286 Begriffen sind über das Sachlexikon und die lokale Fragehilfe auffindbar. Drei eigene Texte im [Forscherheft](../docs/datenschutz/lernreise.md) nach ausdrücklicher Sicherung, ohne Übernahme in den Bericht. Getrennte Versuche, Profilwechsel und Löschung geprüft.
+- Schwimmen, Schweben und Sinken mit zwei Vorhersagen und Rückfragen zum Selbstvergleich. Drei geführte und freie Versuche. Alle 6’561 möglichen Paketpaare mit gesonderter Rechnung verglichen.
+- 199 Fragen oder Antwortpaare seit der ersten Gegenlesung redigiert. Die endgültigen 304 Auswahlfragen ohne sichtbaren Lösungsschlüssel erneut gelöst, einschliesslich einer gesonderten Kontrolle der letzten drei Präzisierungen. [Alle 304 Kontrollantworten](werkzeuge/lernreise/naturvergleich.py) stimmen überein und jede einzelne Schlüsselvertauschung fällt auf. 623 weitere akzeptierte Eingabeformen. Diese maschinellen Gegenproben ersetzen keine unabhängige fachliche Prüfung.
+- 817 von 817 Pakettests in 80 Suites unter Linux bestanden und beide XML-Berichte mit dem gebundenen Inventar abgeglichen. 266 Swift-Dateien syntaktisch geprüft, 112 App-Werkzeugtests, 76 Tests der Lernwerkzeuge, zwei Tests des Übungswegvergleichs, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. 47 synthetische Lesestände und 276 synthetische Hefte in zwei Fassungen, acht Schreibkorrekturen, 390 Lektionen, 171 Hausaufgabenfälle, Sprachmittlung und Ton erneut geprüft.
+- Der [Xcode-Befund der Lesespuren](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52160902114/job/161293349367) führte zur [Korrektur des Aufrufs](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7e2a47508c988d16e1edff4457207b59bf7fe78d). Die beiden betroffenen Eigenschaften liessen sich gegen das lokale Swift-Modul typprüfen. Die [Apple-Diagnose 52164506537](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) bindet 817 Pakettests, 37 Speicherfälle, drei Tonprüfungen und 85 Oberflächenfälle an 0702edc. Die [Apple- und Fachprüfungen](BLOCKER.md) bleiben offen.
+
 ## Englisch und Französisch am 27. Dezember 2026
 
-Aktueller Produktstand [403ab8d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/403ab8d7cec2e5a4c95277d992ad9db1f288be32). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+Vorheriger Produktstand [403ab8d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/403ab8d7cec2e5a4c95277d992ad9db1f288be32). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) bleiben offen.
 
 - [201 Stationen](../docs/lehrplan/sprachen-entdecken.md) in vier Sprachprofilen mit sechs Kompetenzbereichen. 101 neue Zuordnungen für Luzern und 100 für das deutschsprachige Bern. Von 1’281 Stufen der ersten beiden Zyklen einschliesslich Kindergarten haben je Profil 622 einen [Teilbezug oder Vorschlag](../docs/lehrplan/abdeckung.md). Auf beiden Seiten fehlen dieselben 659 genauen Zuordnungen. Die fachliche Tiefe bleibt auch bei vorhandenen Einträgen zu prüfen.
 - 23 Hörstationen mit getrenntem Tonstart und geöffneter Lesefassung. Sprachwechsel im Auftrag und in den Hilfen über getrennt vorlesbare Teile. Vier kurze Geschichten mit acht selbst gezeichneten Szenen und Textbeschreibungen. Offene Arbeit, Kontrollfrage und neue Anwendung bleiben getrennt. 190 zusätzliche Formulierungen bei 146 Fragen.

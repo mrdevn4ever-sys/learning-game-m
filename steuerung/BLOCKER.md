@@ -1,5 +1,15 @@
 # Blocker
 
+## Entwicklungsstand 0702edc am 27. Dezember 2026
+
+Die [Apple-Diagnose 52164506537](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52164506537) für [0702edc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0702edcd4e56677dfa1ae04d7464208dbed86729) ist eingereiht. Der vollständige Nachweis der 125 nativen Fälle, die SwiftUI-Typprüfung unter Xcode und die Prüfung mit physischem iPad einschliesslich Ton, VoiceOver, Profilwechsel, Tastatur und Drehung fehlen für diesen Stand.
+
+Die [vorherige Paketdiagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52160902114/job/161293349367) für 403ab8d meldete an der Lesespur ein unzulässiges Argumentlabel. Der Aufruf ist in 7e2a475 korrigiert, eine lokale Typprüfung der beiden Eigenschaften bestand. Der [frühere Simulatorbau](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52150695544/job/161260690495) überschritt 22 Minuten, ein anderer [vollständiger Testschritt](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52142414512/job/161234210165) überschritt 85 Minuten. Deshalb erlaubt der neue Diagnosezweig 36 Minuten für den Bau und 140 für den ungekürzten Simulatorlauf. Er führt zusätzlich die drei NMG-Fälle separat aus. Die Inventarprüfung und der vollständige Lauf sind beibehalten. Abgebrochene Läufe liefern keine Freigabe.
+
+Die [NMG-Stationen](../docs/lehrplan/natur-entdecken.md) benötigen eine Prüfung der Teilhandlungen, der Alltagssprache, der Fachbegriffe und des Umgangs mit persönlichen und weltanschaulichen Fragen. Ein vereinfachtes Modell belegt keinen realen Versuch. Die App bewertet die inhaltliche Qualität der selbst verfassten Erklärungen nicht. Die [355 offenen Stufenbezüge](../docs/lehrplan/abdeckung.md) je Kanton betreffen Bewegung und Sport, Musik, Bildnerisches Gestalten sowie Textiles und Technisches Gestalten.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind weiterhin offen. Ein geschützter Apple-Signierweg mit passender App-ID und ein App-Store-Connect-Zugang für Chnobel sind hier nicht bestätigt. Weder ein signiertes Archiv noch ein verarbeiteter interner TestFlight-Build liegen für diesen Stand vor. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 403ab8d am 27. Dezember 2026
 
 Die [Apple-Diagnose 52160902114](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52160902114) für [403ab8d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/403ab8d7cec2e5a4c95277d992ad9db1f288be32) ist eingereiht. Für diesen Stand fehlen noch die nativen Ergebnisse aus 122 Fällen. Bei den älteren Läufen waren Jobs in Bearbeitung oder warteten auf einen Runner. Die [frühere iPad-Probe 52144948904](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52144948904) endete abgebrochen. Frühere Erfolge oder Fehler gelten ausschliesslich für den geprüften Stand. SwiftUI-Typprüfung, echte Ausgabe mit Systemstimmen und VoiceOver, Neustart, Drehung und Bedienung auf physischer Hardware sind für 403ab8d nicht bestätigt.
