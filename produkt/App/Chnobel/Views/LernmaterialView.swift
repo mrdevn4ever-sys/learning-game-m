@@ -163,6 +163,7 @@ struct LernlektionView: View {
     @State private var allein = Lernnotiz()
     @State private var schreibtext = ""
     @State private var schreibHilfe = false
+    @State private var anweisungsStimme: String?
     @State private var stimme: String?
     @State private var gelesen = Vorleseauftrag()
     @State private var geprüft = false
@@ -227,7 +228,16 @@ struct LernlektionView: View {
             default: sprachen = ["de-CH", "de-DE"]
             }
             let id = await gelesen.stimme(für: sprachen)
-            if !Task.isCancelled { stimme = id; geprüft = true }
+            guard !Task.isCancelled else { return }
+            stimme = id
+            if Schreibprobe.aufgabe(lektion.id) != nil {
+                if fremdsprache {
+                    let deutsch = await gelesen.stimme(für: ["de-CH", "de-DE"])
+                    guard !Task.isCancelled else { return }
+                    anweisungsStimme = deutsch
+                } else { anweisungsStimme = id }
+            }
+            geprüft = true
         }
     }
 
@@ -417,7 +427,8 @@ struct LernlektionView: View {
             .frame(minHeight: 44).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("lernen-vergleichen")
             if let probe = Schreibprobe.aufgabe(lektion.id) {
-                SchreibprobeView(probe: probe, eingabe: $schreibtext, mitHilfe: $schreibHilfe)
+                SchreibprobeView(probe: probe, eingabe: $schreibtext, mitHilfe: $schreibHilfe,
+                                  stimme: anweisungsStimme, geprüft: geprüft, lesen: gelesen)
                     .id(lektion.id + "-schreiben")
             }
         }

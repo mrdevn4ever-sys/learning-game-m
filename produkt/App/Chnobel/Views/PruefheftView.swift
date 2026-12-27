@@ -65,7 +65,7 @@ private struct FachbilanzView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Jahresbilanz · " + bilanz.pfad.fach.titel)
                 .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            Text("Hier siehst du, welche Abschnitte du ausprobiert hast. Eine Wahl zeigt nur, was du angeklickt hast.")
+            Text("Hier zählen deine bestätigten Wahlen in diesem Kanton und dieser Klasse. Eine Wahl zeigt nur, was du angeklickt hast.")
             Text("Modultest").font(.headline).accessibilityAddTraits(.isHeader)
             if let pause = bilanz.pause {
                 Text("Deine Pause · Frage \(pause.index + 1) von \(pause.karten.count)")
@@ -73,7 +73,7 @@ private struct FachbilanzView: View {
                 Text("Eine Frage pro Abschnitt. Jeder Tipp gilt nur für die aktuelle Frage.")
                 Text("Zuerst · " + bilanz.vorschlag.ziel.titel).font(.headline)
                 Text(bilanz.vorschlag.grund)
-                if bilanz.vorschlag.schonGezeigt { Text("Diese Frage kam schon einmal vor.") }
+                if bilanz.vorschlag.schonGezeigt { Text("Zu dieser Frage hast du hier schon einmal eine Wahl bestätigt.") }
             }
             Button {
                 starten(bilanz.start)
@@ -113,6 +113,15 @@ private struct FachbilanzView: View {
         DisclosureGroup {
             VStack(alignment: .leading, spacing: 12) {
                 Text(stand.hinweis)
+                if let früher = stand.ausAnderemKanton {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Auch geübt · " + früher.kanton.rawValue).font(.headline)
+                        Text(Date(timeIntervalSince1970: TimeInterval(früher.zeit)), style: .date)
+                        Text(früher.karte.frage)
+                        Text(früher.mitTipp ? "Der Kartentipp war offen." : "Der Kartentipp blieb zu.")
+                        Text("Diese frühere Wahl bleibt im anderen Kanton und zählt hier nicht mit.")
+                    }.font(.callout)
+                }
                 if stand.abgaben > 0 {
                     Text("Verschiedene Fragen \(stand.varianten) · Bestätigte Wahlen \(stand.abgaben)")
                     Text("Passende Wahlen mit Kartentipp \(stand.passendMitTipp) · Ohne Kartentipp \(stand.passendOhneKartentipp)")
@@ -213,9 +222,13 @@ struct GegenfrageView: View {
             Text(antwort.karte.frage).font(.headline)
             Text("Was sollst du herausfinden? Sage es in eigenen Worten. " + antwort.karte.tipp)
         case .schritt:
-            Text(frage.lektion.wissen)
-            DisclosureGroup("Beispiel aus der Lernseite") { Text(frage.lektion.beispiel) }
-                .frame(minHeight: 44)
+            Text(antwort.karte.tipp)
+            if let hilfe = frage.hilfe {
+                Text(hilfe.beispiel).font(.headline)
+                if let hören {
+                    Button("Beispiel hören") { hören(hilfe.beispiel) }.frame(minHeight: 44)
+                }
+            }
         case .zeigen:
             Text("Probiere die kleine Frage, bevor du den Vergleich öffnest.")
         }

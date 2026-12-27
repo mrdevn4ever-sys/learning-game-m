@@ -26,7 +26,11 @@ public struct Lernreise: Equatable, Sendable {
         public fileprivate(set) var antworten = [Antwort]()
 
         public var karte: Reisekarte? { karten.indices.contains(index) ? karten[index] : nil }
-        public var abgabe: Antwort? { antworten.indices.contains(index) ? antworten[index] : nil }
+        public fileprivate(set) var ausgelassen = 0
+        public var abgabe: Antwort? {
+            let platz = index - ausgelassen
+            return antworten.indices.contains(platz) ? antworten[platz] : nil
+        }
         public var fertig: Bool { index == karten.count }
         public var istModultest: Bool { karten.first?.id.hasPrefix("modul-v1-") == true }
         public var vertiefung: Bool {
@@ -54,6 +58,7 @@ public struct Lernreise: Equatable, Sendable {
         case vorlesen
         case prüfen
         case weiter
+        case modulAuslassenV1
         case beenden
         case fortsetzen(Int)
     }
@@ -212,10 +217,15 @@ public struct Lernreise: Equatable, Sendable {
             guard let alt = runde else { return false }
             if !alt.fertig { pausen.append(alt) }
             runde = nil
-        case .wählen, .tipp, .vorlesen, .prüfen, .weiter:
+        case .wählen, .tipp, .vorlesen, .prüfen, .weiter, .modulAuslassenV1:
             guard var aktuell = runde, let karte = aktuell.karte else { return false }
-            if aktion == .weiter {
-                guard aktuell.abgabe != nil else { return false }
+            if aktion == .weiter || aktion == .modulAuslassenV1 {
+                if aktion == .modulAuslassenV1 {
+                    guard aktuell.istModultest, aktuell.abgabe == nil else { return false }
+                    aktuell.ausgelassen += 1
+                } else {
+                    guard aktuell.abgabe != nil else { return false }
+                }
                 aktuell.index += 1
                 aktuell.wahl = nil
                 aktuell.tipp = false

@@ -4,7 +4,7 @@ import Foundation
 /// Formulierung. Unbekannte Varianten bleiben offen, auch nach einer Hilfe.
 public struct Schreibprobe: Sendable, Equatable, Identifiable {
     public enum Ergebnis: Equatable, Sendable {
-        case leer, zuLang, wortlaut, genau, gegenbeispiel, zeichen, schreibung, offen
+        case leer, zuLang, wortlaut, genau, gegenbeispiel, zeichen, schreibung, fragezeichen, offen
     }
 
     public let id: String
@@ -12,6 +12,7 @@ public struct Schreibprobe: Sendable, Equatable, Identifiable {
     public let muster: String
     public let varianten: [String]
     public let gegenbeispiel: String
+    public let weitereGegenbeispiele: [String]
     public let erklärung: String
     public let tipp: String
     public let genau: Bool
@@ -26,9 +27,12 @@ public struct Schreibprobe: Sendable, Equatable, Identifiable {
             guard f.count == 8, f.indices.allSatisfy({ $0 == 3 || !f[$0].isEmpty }),
                   ["genau", "wortlaut"].contains(f[7]), fragen[f[0]] == nil else { return [:] }
             let weitere = f[3].split(separator: "~").map { $0.trimmingCharacters(in: .whitespaces) }
-            let probe = Self(id: f[0], frage: f[1], muster: f[2], varianten: weitere, gegenbeispiel: f[4],
+            let gegen = f[4].split(separator: "~").map { $0.trimmingCharacters(in: .whitespaces) }
+            guard let erstes = gegen.first else { return [:] }
+            let probe = Self(id: f[0], frage: f[1], muster: f[2], varianten: weitere, gegenbeispiel: erstes,
+                             weitereGegenbeispiele: Array(gegen.dropFirst()),
                              erklärung: f[5], tipp: f[6], genau: f[7] == "genau")
-            guard probe.prüfen(f[4]) == .gegenbeispiel else { return [:] }
+            guard gegen.allSatisfy({ !$0.isEmpty && probe.prüfen($0) == .gegenbeispiel }) else { return [:] }
             fragen[f[0]] = probe
         }
         return fragen
@@ -46,13 +50,24 @@ public struct Schreibprobe: Sendable, Equatable, Identifiable {
         let eingabe = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !eingabe.isEmpty else { return .leer }
         let gültig = [muster] + varianten
+        let gegen = [gegenbeispiel] + weitereGegenbeispiele
         if genau {
             if gültig.contains(eingabe) { return .genau }
-            if gegenbeispiel == eingabe { return .gegenbeispiel }
+            if gegen.contains(eingabe) { return .gegenbeispiel }
         }
         let wörter = Self.wortfolge(eingabe)
-        if gültig.contains(where: { Self.wortfolge($0) == wörter }) { return genau ? .schreibung : .wortlaut }
-        if !genau && wörter == Self.wortfolge(gegenbeispiel) { return .gegenbeispiel }
+        // Eine Frage und eine Aussage können dieselben Wörter haben.
+        // Prüfe die Satzart auch vor einer inhaltlichen Fehlerrückmeldung.
+        if let vorlage = gültig.first(where: { Self.wortfolge($0) == wörter }) {
+            if genau { return .schreibung }
+            guard eingabe.hasSuffix("?") == vorlage.hasSuffix("?") else { return .fragezeichen }
+            // Bei Masseinheiten ist die Grossschreibung Teil des Zeichens.
+            if vorlage.contains(" km"), !eingabe.contains("km") { return .schreibung }
+            return .wortlaut
+        }
+        if !genau, let vorlage = gegen.first(where: { Self.wortfolge($0) == wörter }) {
+            return eingabe.hasSuffix("?") == vorlage.hasSuffix("?") ? .gegenbeispiel : .fragezeichen
+        }
         let sprache = Locale(identifier: "de_CH")
         if gültig.contains(where: {
             Self.wortfolge($0).compare(wörter, options: .diacriticInsensitive, locale: sprache) == .orderedSame
@@ -64,12 +79,17 @@ public struct Schreibprobe: Sendable, Equatable, Identifiable {
         switch ergebnis {
         case .leer: "Schreib zuerst deine Idee ins Feld."
         case .zuLang: "Versuche es mit einem kurzen Text mit höchstens 240 Zeichen."
-        case .genau: "Dein Text stimmt mit einer hinterlegten Schreibweise überein."
-        case .wortlaut: "Die Wörter passen zu einer der hinterlegten Antworten. Grossschreibung und Schlusszeichen bleiben hier offen."
+        case .genau: "Dein Text ist genau so geschrieben wie in einem Beispiel."
+        case .wortlaut: "Die Wörter passen zu einem Beispiel. Prüfe selbst, was gross ist und welches Zeichen am Ende steht."
         case .gegenbeispiel: erklärung
         case .zeichen: "Schau auf die Zeichen über oder unter den Buchstaben. Ein Akzent oder Umlaut kann den Sinn ändern."
         case .schreibung: "Die Wörter sehen ähnlich aus. Vergleiche Grossschreibung, Abstände, Apostrophe und Satzzeichen."
-        case .offen: "Diesen Wortlaut kenne ich hier nicht. Vergleiche mit dem Beispiel. Hast du dasselbe mit anderen Worten gesagt?"
+        case .fragezeichen: muster.hasSuffix("?")
+            ? "Hier ist eine Frage gesucht. Setze am Ende ein Fragezeichen und prüfe den Satz noch einmal."
+            : "Dein Text endet mit einem Fragezeichen. Sollst du hier eine Frage stellen? Lies den Auftrag noch einmal."
+        case .offen: genau
+            ? "Ich bin unsicher. Vergleiche Buchstabe für Buchstabe mit dem Beispiel. Schau auch auf Lücken und Satzzeichen."
+            : "Diesen Wortlaut kenne ich hier nicht. Vergleiche mit dem Beispiel. Hast du dasselbe mit anderen Worten gesagt?"
         }
     }
 }

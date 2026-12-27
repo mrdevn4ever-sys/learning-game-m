@@ -6,6 +6,11 @@ struct SchreibprobeView: View {
     let probe: Schreibprobe
     @Binding var eingabe: String
     @Binding var mitHilfe: Bool
+    let stimme: String?
+    let geprüft: Bool
+    let lesen: Vorleseauftrag
+    @State private var tonFehlt = false
+    @Environment(\.scenePhase) private var phase
     @State private var ergebnis: Schreibprobe.Ergebnis?
     @State private var tipp = false
     @State private var muster = false
@@ -20,6 +25,21 @@ struct SchreibprobeView: View {
                 Text(probe.genau ? "Achte auch auf Grossschreibung, Abstände und Satzzeichen." :
                     "Verglichen werden die Wörter. Achte auch auf Akzente.")
                     .font(.callout)
+                if let satz = probe.höranweisung {
+                    if let stimme {
+                        Button {
+                            guard phase == .active else { return }
+                            tonFehlt = false
+                            lesen.sprich(satz, stimmenID: stimme) { tonFehlt = true }
+                        } label: {
+                            Label("Auftrag hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
+                        }.accessibilityIdentifier("schreibprobe-hoeren")
+                        if tonFehlt { Tonhinweis() }
+                    } else if geprüft {
+                        Text("Keine deutsche Stimme verfügbar. Lies den Auftrag oder lass ihn dir vorlesen.")
+                            .font(.callout)
+                    }
+                }
                 TextField("Dein Text ohne persönliche Angaben", text: Binding(
                     get: { eingabe },
                     set: { wert in
@@ -69,5 +89,6 @@ struct SchreibprobeView: View {
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
         .privacySensitive()
+        .onDisappear { lesen.stoppe() }
     }
 }

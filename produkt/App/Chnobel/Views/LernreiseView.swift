@@ -279,7 +279,7 @@ struct LernreiseView: View {
                     Label("Wiederholen", systemImage: "arrow.clockwise.circle.fill").frame(minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("lernreise-wiederholen")
-                Text("Hier findest du Karten mit Tipp oder mit einer anderen als der passenden Antwort.")
+                Text("Hier wiederholst du Spielkarten mit Tipp oder mit einer anderen als der passenden Antwort. Modulfragen findest du in «Lernchecks und Jahresbilanz».")
                     .font(.callout).foregroundStyle(.secondary)
             }
             Button {
@@ -538,7 +538,30 @@ struct LernreiseView: View {
             .buttonStyle(.borderedProminent).controlSize(.large)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-pruefen")
         }
-        if let lektion = Lernmaterial.zurKarte(karte) {
+        if let frage = Modulfrage.finden(karte.id) {
+            if let hilfe = frage.hilfe {
+                if runde.tipp || runde.abgabe != nil {
+                    DisclosureGroup("Ein anderer Fall zum Vergleichen") {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text(hilfe.beispiel)
+                                .accessibilityLabel(Text(karte.sprechtext(hilfe.beispiel)))
+                                .accessibilityIdentifier("modul-beispiel")
+                            if let hören = leser(karte) {
+                                Button("Beispiel vorlesen") { hören(hilfe.beispiel) }.frame(minHeight: 44)
+                            }
+                        }
+                    }.id(karte.id + "-beispiel").frame(minHeight: 44)
+                }
+                Text("Aus dem Abschnitt · " + hilfe.seite.titel).font(.callout)
+                beispielKnopf(runde, hilfe.seite)
+            }
+            if runde.abgabe == nil {
+                Button("Frage ohne Antwort überspringen") {
+                    stoppen()
+                    ändern(.modulAuslassenV1)
+                }.frame(minHeight: 44).accessibilityIdentifier("modul-auslassen")
+            }
+        } else if let lektion = Lernmaterial.zurKarte(karte) {
             beispielKnopf(runde, lektion)
         }
         Button {
@@ -611,7 +634,13 @@ struct LernreiseView: View {
         Label("Am Ziel!", systemImage: "flag.checkered")
             .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus, equals: .titel).accessibilityIdentifier("lernreise-ziel")
-        Text("Du hast alle Karten dieser Runde angeschaut. Hier sind deine Antworten.")
+        if runde.ausgelassen > 0 {
+            Text("Übersprungen · \(runde.ausgelassen). Bestätigte Antworten · \(runde.antworten.count).")
+                .accessibilityIdentifier("modul-anzahl")
+            Text("Übersprungene Fragen zählen nicht als Antwort.")
+        } else {
+            Text("Du hast alle Karten dieser Runde angeschaut. Hier sind deine Antworten.")
+        }
         Button("Zurück zu den Fächern") { ändern(.beenden) }
             .buttonStyle(.borderedProminent).controlSize(.large)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-ende")

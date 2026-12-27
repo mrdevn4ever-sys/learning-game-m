@@ -430,7 +430,7 @@ public struct Transferaufgabe: Identifiable, Sendable, Equatable {
             frage: "Reihe A enthält 4, 5, 5, 6. Reihe B enthält 1, 2, 3, 14. Vergleiche Mittelwert und mittlere Werte. Welchen Eindruck macht die 14? Ersetze sie zum Test durch 6.",
             tipp: "Bilde je eine Summe und teile durch die Anzahl. Vergleiche das mit der Mitte der sortierten Liste.",
             prüfpunkt: "Ich zeige die beiden Rechnungen und erkläre, was der Mittelwert hier verdeckt.",
-            beispiel: "Beide Summen sind 20, beide Mittelwerte 5. Die mittleren Paare sind 5 und 5 sowie 2 und 3. Der Median beträgt 5 bzw. 2,5. Die 14 zieht den zweiten Mittelwert hoch. Mit 6 statt 14 sinkt er auf 3.",
+            beispiel: "Beide Summen sind 20, beide Mittelwerte 5. Die mittleren Paare sind 5 und 5 sowie 2 und 3. Die 14 zieht den zweiten Mittelwert hoch. Mit 6 statt 14 sinkt er auf 3. Freiwilliger Zusatz zum Median. In jeder Reihe bilde ich den Durchschnitt der zwei mittleren Zahlen. Bei A sind es 5, bei B sind es 2,5.",
             weiter: "Erfinde eine dritte Reihe mit vier Zahlen, Mittelwert 5 und einer noch grösseren Spannweite.",
             hörtext: nil),
         Transferaufgabe(id: "deutsch-6-praxis-v1", fach: .deutsch, stufe: 6,

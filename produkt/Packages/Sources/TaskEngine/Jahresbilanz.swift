@@ -12,6 +12,8 @@ public struct Jahresbilanz: Sendable {
         public let ziel: Lernpfad.Abschnitt
         public let frage: Modulfrage
         public let letzte: Lernreise.Antwort?
+        /// Nur dieselbe Tätigkeit im selben Fach und Jahr. Kein Wechsel der Sprache.
+        public let ausAnderemKanton: Lernreise.Antwort?
         public let abgaben: Int
         public let mitTipp: Int
         public let passendMitTipp: Int
@@ -24,7 +26,7 @@ public struct Jahresbilanz: Sendable {
 
         public var grund: String {
             switch empfehlung {
-            case .beginnen: "Hier wartet deine erste Modulfrage."
+            case .beginnen: "Hier gibt es für diesen Kanton noch keine bestätigte Wahl."
             case .eingabePrüfen: "Deine letzte Wahl passte noch nicht. Vergleiche die Frage mit deiner Eingabe."
             case .neuerVersuch: "Beim letzten Mal war ein Tipp offen. Probiere den nächsten Auftrag zuerst selbst."
             case .zeitOffen: "Du kannst wieder üben. Der Zeitabstand ist unklar."
@@ -38,7 +40,7 @@ public struct Jahresbilanz: Sendable {
             satz += letzte.mitTipp ? " Der Kartentipp war offen." : " Der Kartentipp blieb zu."
             if letzte.tonAngefordert { satz += " Vorlesen wurde angefragt." }
             if abgaben > 1 {
-                satz += letzteWarNeu ? " Die Frage kam zum ersten Mal vor." : " Die Frage war schon bekannt."
+                satz += letzteWarNeu ? " Das war hier die erste bestätigte Wahl zu dieser Frage." : " Zu dieser Frage hast du hier schon früher eine Wahl bestätigt."
                 if let abstand {
                     satz += abstand >= 86_400 ? " Mindestens ein Tag Abstand laut Geräteuhr." :
                         " Weniger als ein Tag Abstand laut Geräteuhr."
@@ -58,12 +60,15 @@ public struct Jahresbilanz: Sendable {
         }
 
         fileprivate init?(ziel: Lernpfad.Abschnitt, versuche: [(Int, Lernreise.Antwort)],
-                          beginn: Int, jetzt: Int64) {
+                          beginn: Int, jetzt: Int64, anderswo: Lernreise.Antwort?) {
             let paar = Modulfrage.paar(ziel.id)
             guard paar.count == 2 else { return nil }
             let (index, letzte) = versuche.last.map { ($0.0, Optional($0.1)) } ?? (-1, nil)
             let fragen = Set(versuche.map { $0.1.karte.id })
-            let frage = paar[letzte?.karte.id == paar[0].id ? 1 : 0]
+            // Bei einem Umzug zuerst die andere Variante wählen. Die Zählung
+            // im neuen Kanton beginnt trotzdem mit dessen eigenen Abgaben.
+            let frage = paar[(letzte ?? anderswo)?.karte.id == paar[0].id ? 1 : 0]
+            self.ausAnderemKanton = anderswo
             self.ziel = ziel
             self.frage = frage
             self.letzte = letzte
@@ -98,15 +103,19 @@ public struct Jahresbilanz: Sendable {
                  jetzt: Int64 = Int64(Date().timeIntervalSince1970), uhrUnsicher: Bool = false) {
         guard let pfad = Lernpfad(fach: fach, stufe: heft.stufe, kanton: heft.kanton) else { return nil }
         var nachID = [String: [(Int, Lernreise.Antwort)]]()
-        for (i, a) in heft.verlauf.enumerated() where a.kanton == heft.kanton &&
-            a.karte.fach == fach && a.karte.stufe == heft.stufe {
+        var anderswo = [String: Lernreise.Antwort]()
+        for (i, a) in heft.verlauf.enumerated() where a.karte.fach == fach && a.karte.stufe == heft.stufe {
             if let frage = Modulfrage.finden(a.karte.id) {
-                nachID[frage.abschnitt, default: []].append((i, a))
+                if a.kanton == heft.kanton {
+                    nachID[frage.abschnitt, default: []].append((i, a))
+                } else {
+                    anderswo[frage.abschnitt] = a
+                }
             }
         }
         let beginn = Lernkompass.zeitbeginn(heft, jetzt: jetzt, unsicher: uhrUnsicher)
         let teile = pfad.abschnitte.compactMap { ziel in
-            Abschnitt(ziel: ziel, versuche: nachID[ziel.id, default: []], beginn: beginn, jetzt: jetzt)
+            Abschnitt(ziel: ziel, versuche: nachID[ziel.id, default: []], beginn: beginn, jetzt: jetzt, anderswo: anderswo[ziel.id])
         }
         guard teile.count == pfad.abschnitte.count, (1...4).contains(teile.count) else { return nil }
         // Die Modulrunde enthält jeden Abschnitt einmal. Bei gleicher Priorität

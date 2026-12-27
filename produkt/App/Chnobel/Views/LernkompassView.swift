@@ -57,7 +57,7 @@ struct LernkompassView: View {
         case .pause:
             return jung ? "Hier hast du Pause gemacht." : "Diese Runde ist noch offen. Mach an derselben Stelle weiter."
         case .entdecken:
-            return jung ? "Willst du dieses Fach entdecken?" : "In diesem Fach hast du für deine Klasse und deinen Kanton noch keine der aktuellen Karten beantwortet."
+            return jung ? "Willst du dieses Fach entdecken?" : "Probiere in diesem Fach die Runde mit drei Spielkarten aus. Modulfragen findest du in der Jahresbilanz."
         case .vertiefen:
             return jung ? "Hier warten drei weitere Karten." : "In diesem Fach kannst du die zusätzlichen Karten ausprobieren."
         case .abwechseln:

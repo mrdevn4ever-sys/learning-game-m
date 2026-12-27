@@ -75,6 +75,27 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(element("schreibprobe-muster", app).label, "FS")
     }
 
+    @MainActor func testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("pruefheft-start-mathematik", app)
+        tippe("lernreise-wahl-1", app)
+        tippe("lernreise-tipp", app)
+        tippe("modul-auslassen", app)
+        XCTAssertTrue(element("lernreise-hilfe", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("lernreise-wahl-1", app).isSelected)
+        XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+        tippe("lernreise-wahl-1", app)
+        tippe("lernreise-pruefen", app)
+        XCTAssertTrue(element("modul-anschluss", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("modul-auslassen", app).exists)
+        tippe("lernreise-weiter", app)
+        let stand = element("modul-anzahl", app)
+        XCTAssertTrue(stand.waitForExistence(timeout: 8))
+        XCTAssertEqual(stand.label, "Übersprungen · 1. Bestätigte Antworten · 1.")
+    }
+
     @MainActor func testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause() {
         let app = start()
         tippe("pruefheft-oeffnen", app)
