@@ -49,7 +49,7 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var zielwege = false
     private enum Stationsfach: String, Identifiable {
-        case deutsch, mathe, englisch, franzoesisch, nmg, sport, musik
+        case deutsch, mathe, englisch, franzoesisch, nmg, sport, musik, gestalten, technik
         var id: String { rawValue }
         var fach: Reisefach {
             switch self {
@@ -57,6 +57,8 @@ struct LernreiseView: View {
             case .nmg: .nmg
             case .sport: .sport
             case .musik: .musik
+            case .gestalten: .gestalten
+            case .technik: .technik
             case .mathe: .mathematik
             case .englisch: .englisch
             case .franzoesisch: .franzoesisch
@@ -375,6 +377,16 @@ struct LernreiseView: View {
                 Label("Musik hören und gestalten", systemImage: "music.note.list")
                     .font(.headline).frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-musik")
+            ForEach([Stationsfach.gestalten, .technik]) { bereich in
+                Button {
+                    stoppen()
+                    buch = false
+                    stationen = bereich
+                } label: {
+                    Label(bereich.fach.titel, systemImage: bereich == .gestalten ? "paintpalette" : "ruler")
+                        .font(.headline).frame(minHeight: 44)
+                }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-" + bereich.rawValue)
+            }
             ForEach([Stationsfach.englisch, .franzoesisch]) { sprache in
                 if heft.kanton.fächer(stufe: heft.stufe).contains(sprache.fach) {
                     Button {
@@ -484,7 +496,7 @@ struct LernreiseView: View {
                     }
                     if !heft.stationen.belege.isEmpty {
                         DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {
-                            Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Eine Einschätzung zur ersten Idee stammt vom Kind. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet. Bei Musik erscheinen Rhythmuswahl und Rastervergleich. Hören und Aufführung bleiben offen.")
+                            Text("Bis zu 20 Kontrollfragen. Das Heft prüft weder die eigene Zeichnung noch die Erklärung oder die zweite Aufgabe. Eine Einschätzung zur ersten Idee stammt vom Kind. Im Sport wird der Plan verglichen. Die Bewegung bleibt unbeobachtet. Bei Musik erscheinen Rhythmuswahl und Rastervergleich. Hören und Aufführung bleiben offen. Beim Gestalten erscheinen gewählte Ideen, Änderungen, eigene Einschätzungen und Vergleiche.")
                             ForEach(Array(heft.stationen.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
                                 if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
                                 Text(b.bericht)
@@ -515,7 +527,7 @@ struct LernreiseView: View {
                     }
                     Divider()
                     Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Er enthält keine Profilnamen, Entwürfe oder Aufnahmen. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+                    Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, auch aus den Lernstationen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                         .font(.body)
                     if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                         Button("Bericht sichern") { geschützt(.exportieren) }

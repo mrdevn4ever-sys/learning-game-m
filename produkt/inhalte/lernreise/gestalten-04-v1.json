@@ -1,0 +1,94 @@
+[
+  {
+    "code": "TTG.1.B.1.1a",
+    "klasse": 2,
+    "titel": "Zwei Wege zum Turm",
+    "ziel": "Du vergleichst deine Schritte mit denen eines anderen Kindes und zeigst, was du gelernt hast.",
+    "wissen": "Die Reihenfolge sagt, was du zuerst machst und was danach kommt. Zwei ähnliche Türme können in ganz verschiedenen Schritten entstehen.",
+    "auftrag": "Baut zu zweit je einen Turm aus leeren Schachteln. Erzählt euch eure Schritte. Probier einen Schritt des anderen Kindes aus. Erkläre deine Wahl und zeig, was du schon konntest und was neu war.",
+    "ideen": [
+      "Ich stelle zuerst die breiteste Schachtel hin. Dann suche ich passende Schachteln für oben.",
+      "Ich sortiere alle Schachteln nach Grösse, bevor ich sie staple."
+    ],
+    "merkmal": "Kann ich an meinem Turm zeigen, womit ich begonnen habe?",
+    "tipp": "Denk an die erste Schachtel in deiner Hand.",
+    "schritt": "Ergänze «Ich habe zuerst … Du hast zuerst …».",
+    "beispiel": "Ich konnte schon stapeln. Lea hat vorher sortiert. Das probierte ich auch. So fand ich für jede Etage rasch eine kleinere Schachtel.",
+    "frage": "Mia faltet zuerst und malt dann. Jan malt vor dem Falten. Worin unterscheiden sich ihre Wege?",
+    "antworten": [
+      "Nur Jan faltet sein Papier.",
+      "Mia malt nach dem Falten, Jan davor."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Bei Mia kommt das Malen nach dem Falten, bei Jan vorher.",
+      "Jan malt zuerst und Mia zuletzt."
+    ],
+    "warum": "Beide tun beides. Sie tauschen die Schritte.",
+    "wechsel": "Vergleiche zwei Wege zu einem Muster aus Steinen.",
+    "pruefen": "Ich legte gleich eine Reihe. Ali ordnete zuerst die Farben. So sah er, wie viele rote Steine er hatte.",
+    "grenze": "Ein fertiger Turm allein verrät die Reihenfolge nicht.",
+    "begriff": "Reihenfolge"
+  },
+  {
+    "code": "TTG.1.B.1.2b",
+    "klasse": 4,
+    "titel": "Das Schild bleibt stehen",
+    "ziel": "Du vergleichst deine Erwartung mit einem Test und schlägst eine Verbesserung vor.",
+    "wissen": "Ein Kriterium sagt dir, worauf du beim Prüfen achtest. Deine eigene Erwartung kann darüber hinausgehen.",
+    "auftrag": "Falte ein Namensschild aus Papier. Es soll allein stehen und vom Nachbarplatz lesbar sein. Nenne vorher einen eigenen Wunsch. Prüfe alles, ändere etwas und teste erneut.",
+    "ideen": [
+      "Ich falte ein breites Zeltdach und möchte meinen Namen mit Sternen einrahmen.",
+      "Ich falte eine schmale Standfläche nach hinten und wünsche mir Platz für mein Tierzeichen."
+    ],
+    "merkmal": "Steht mein Schild ohne Hilfe, während jemand am Nachbarplatz den Namen liest?",
+    "tipp": "Trenne deinen Wunsch von den beiden Vorgaben.",
+    "schritt": "Notiere für jede Vorgabe, was beim Versuch geschah. Suche die Stelle, die du ändern kannst.",
+    "beispiel": "Mein Sternrand gefiel mir. Das Schild stand, doch der Name war zu klein. Mit weniger Sternen blieb Platz für grössere Buchstaben. Jetzt konnte Jan ihn lesen.",
+    "frage": "Ein Etui soll drei Stifte fassen. Nur zwei passen hinein. Welche Änderung zielt auf das verfehlte Kriterium?",
+    "antworten": [
+      "Ich schaffe innen mehr Platz.",
+      "Ich baue einen festeren Verschluss ein."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich verbreitere das Fach."
+    ],
+    "warum": "Ein festerer Verschluss vergrössert das Fach nicht.",
+    "wechsel": "Prüfe ein Lesezeichen, das über den Buchrand ragen soll.",
+    "pruefen": "Mein Wunsch war ein kurzes Band. Es verschwand im Buch. Ich verlängere es um zwei Fingerbreiten.",
+    "grenze": "Der kurze Versuch sagt wenig darüber, wie lange der Falz hält.",
+    "begriff": "Kriterium"
+  },
+  {
+    "code": "TTG.1.B.2.a",
+    "klasse": 1,
+    "titel": "Mein kleines Papiermuseum",
+    "ziel": "Du zeigst dein Werk und erzählst mit Bildern, wie es entstand.",
+    "wissen": "Ein Falz ist die Linie, an der du Papier gefaltet hast. Du kannst sie an deinem Werk zeigen.",
+    "auftrag": "Falte ein Tier aus Papier. Zeichne den Anfang und einen Schritt danach. Stell dein Tier daneben. Erzähle einem Kind davon und zeige einen Falz. Ergänze ein Bild, wenn etwas fehlt.",
+    "ideen": [
+      "Ich falte ein Blatt in der Mitte und stelle es als Käfer auf.",
+      "Ich falte zwei Ecken als Ohren für einen Hund nach vorn."
+    ],
+    "merkmal": "Zeigt eines meiner Bilder, wo ich das Papier gefaltet habe?",
+    "tipp": "Zeige zuerst das Blatt, wie es am Anfang aussah.",
+    "schritt": "Zeichne die Faltlinie ein. Fahre am Tier mit dem Finger darüber.",
+    "beispiel": "Erst war mein Papier ein Quadrat. Dann faltete ich zwei Ecken nach vorn. Hier an den Ohren sieht man die beiden Falze. Das Bild mit den Ecken hilft beim Erzählen.",
+    "frage": "Noa hat ein Haus aus Papier gefaltet. Welcher Satz erklärt einen Schritt?",
+    "antworten": [
+      "Mein Haus hat ein rotes Dach.",
+      "Ich habe das Dach nach unten gefaltet."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich habe die obere Ecke umgeklappt.",
+      "Ich habe das Papier gefaltet."
+    ],
+    "warum": "Das Falten beschreibt einen Arbeitsschritt. Rot ist die Farbe des Dachs.",
+    "wechsel": "Zeige mit zwei Bildern, wie eine Papierkugel entsteht.",
+    "pruefen": "Ich zeichne das flache Blatt und dann meine Hände beim Knüllen. Zum Schluss zeige ich die Kugel.",
+    "grenze": "Die Bilder zeigen nur die Schritte, die du ausgewählt hast.",
+    "begriff": "Falz"
+  }
+]

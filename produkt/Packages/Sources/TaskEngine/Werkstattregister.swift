@@ -68,13 +68,22 @@ public struct Werkstattregister: Sendable {
         plan.ohneZuordnung(code) && werkstätten(code).isEmpty && anwendungen(code).isEmpty
     }
 
+    /// Vorschläge können neben einer praktischen Werkstatt oder einem
+    /// Kapitel stehen. Nur ein alleinstehender Vorschlag zählt hier.
+    public func nurVorschlag(_ code: String) -> Bool {
+        !plan.vorschläge(code).isEmpty && plan.kennungen(code).isEmpty &&
+        werkstätten(code).isEmpty && anwendungen(code).isEmpty && labor(code) == nil && zuordnung(code) == nil
+    }
+
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
     /// Eine Suche nach einem einzelnen Code prüft die Lücke genau dort.
     public func aufbauten(fach: Reisefach, zyklus: Int?, nurLücken: Bool, suche: String = "", mitLabor: Bool = false,
-                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false) -> [Primarstufen.Aufbau] {
+                          mitStationen: Bool = false, mitDeutsch: Bool = false, mitSprachen: Bool = false, mitForschung: Bool = false, aktuell: Bool = false, nurVorschläge: Bool = false) -> [Primarstufen.Aufbau] {
         let text = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        if nurLücken {
+        if nurLücken || nurVorschläge {
+            if nurLücken && nurVorschläge { return [] }
             func fehlt(_ code: String) -> Bool {
+                if nurVorschläge { return nurVorschlag(code) }
                 if aktuell { return ohneZuordnung(code) }
                 if mitForschung { return ohneForschungsbezug(code) }
                 if mitSprachen { return ohneSprachbezug(code) }

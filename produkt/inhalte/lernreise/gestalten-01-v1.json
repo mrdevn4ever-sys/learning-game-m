@@ -1,0 +1,426 @@
+[
+  {
+    "code": "BG.1.A.1.a",
+    "klasse": 1,
+    "titel": "Mein Wunsch auf dem Pausenplatz",
+    "ziel": "Du verbindest eine Erinnerung mit einem Wunsch und erzählst davon.",
+    "wissen": "Eine Erinnerung ist etwas, das du noch im Kopf hast. In Gedanken kannst du etwas dazuerfinden.",
+    "auftrag": "Denk an eine Pause. Was wünschst du dir dazu? Zeichne beides auf ein Blatt. Erzählt einander davon. Ändere ein Detail an deinem Wunsch.",
+    "ideen": [
+      "Ich lasse aus der Bank auf dem Pausenplatz ein Boot wachsen.",
+      "Ich gebe dem Ball vom letzten Spiel zwei Ohren zum Zuhören."
+    ],
+    "merkmal": "Ist dein Wunsch mit einem Ding aus der Pause verbunden?",
+    "tipp": "Was hast du in der Pause angefasst?",
+    "schritt": "Zeichne erst dieses Ding. Was müsste es haben, damit dein Wunsch in Erfüllung geht?",
+    "beispiel": "Ich sass auf der Mauer. Nun zeichne ich ihr Flügel. Ich mache sie grösser, denn die Mauer soll mit mir fliegen.",
+    "frage": "Ari war gestern am See. Er wünscht sich ein Schloss. Welches Bild zeigt beides?",
+    "antworten": [
+      "Am See steht ein Schloss.",
+      "Am See schwimmt ein Boot."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ari zeichnet ein Schloss am See.",
+      "Das Schloss steht am Ufer des Sees."
+    ],
+    "warum": "Der See kommt in der Erinnerung vor. Das Schloss ist sein Wunsch.",
+    "wechsel": "Was wünschst du dir für einen Ort, an dem du oft bist? Zeichne es und erzähle davon.",
+    "pruefen": "In meiner Küche hat der Tisch nun Räder. So kann ich mit dem Zmorge ans Fenster fahren.",
+    "grenze": "Welcher Teil aus deiner Erinnerung kommt, kannst du am besten selbst erzählen.",
+    "begriff": "Erinnerung"
+  },
+  {
+    "code": "BG.1.A.1.b",
+    "klasse": 4,
+    "titel": "Drei Zeiten an einem Ort",
+    "ziel": "Du stellst dir einen Ort früher, heute und später vor und wechselst dabei den Blickwinkel.",
+    "wissen": "Der Blickwinkel bestimmt, was du siehst. Vom Dach aus sieht ein Ort anders aus als vom Boden.",
+    "auftrag": "Zeichne drei kleine Bilder zu einem Ort. Erfinde seine Vergangenheit und seine Zukunft. Zeige ihn heute aus einer anderen Sicht. Erkläre die Folge. Überarbeite ein Bild.",
+    "ideen": [
+      "Ich sehe den Platz heute wie eine Taube von oben. Früher und später stehe ich am Brunnen.",
+      "Ich schaue heute unter der Bank hervor. Die beiden anderen Bilder zeigen den Park von oben."
+    ],
+    "merkmal": "Zeigt das mittlere Bild den Ort aus einer anderen Höhe als die beiden äusseren?",
+    "tipp": "Welches Ding soll in allen drei Bildern vorkommen?",
+    "schritt": "Zeige ein Dach einmal von oben mit den Ziegeln und einmal von unten.",
+    "beispiel": "Früher hält ein Bus vor dem Haus. Heute sehe ich vom Dach die Haltestelle. Später hält dort ein Flugtaxi. Ich ergänze das gleiche Schild, damit man den Ort erkennt.",
+    "frage": "Lea sieht einen Tisch zuerst von oben. Welche zweite Ansicht wechselt den Blickwinkel?",
+    "antworten": [
+      "Lea sieht den Tisch von oben mit neuer Tischdecke.",
+      "Lea blickt vom Boden unter den Tisch."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie sieht den Tisch von unten."
+    ],
+    "warum": "Die Tischdecke verändert das Motiv. Vom Boden aus sieht Lea auch die Unterseite.",
+    "wechsel": "Erfinde für einen Schulgang zwei Zeiten und zwei Blickwinkel. Was bleibt gleich?",
+    "pruefen": "Gestern sehe ich von der Türe aus Schuhe vor den Fächern. Morgen sehe ich von der Decke aus Flossen davor. Die Fächer bleiben.",
+    "grenze": "Ob jemand den Ort wiedererkennt, erfährst du erst beim Zeigen der Bildfolge.",
+    "begriff": "Blickwinkel"
+  },
+  {
+    "code": "BG.1.A.2.1a",
+    "klasse": 2,
+    "titel": "Papier flüstert, Papier knistert",
+    "ziel": "Du vergleichst, wie sich zwei Papiere anfühlen und wie sie klingen. Du erzählst, was du bemerkst.",
+    "wissen": "Mit den Fingern spürst du die Oberfläche. Mit den Ohren hörst du das Geräusch, wenn sich das Papier bewegt.",
+    "auftrag": "Nimm zwei verschiedene Papiere. Streiche darüber und biege jedes leicht. Zeichne zu jedem ein Zeichen fürs Fühlen und eins fürs Hören. Vergleicht eure Zeichen. Ändere eines.",
+    "ideen": [
+      "Ich vergleiche ein Taschentuch aus Papier mit einem Blatt aus dem Heft.",
+      "Ich probiere Packpapier und ein Stück Zeitung aus."
+    ],
+    "merkmal": "Hat jedes Papier ein eigenes Zeichen fürs Fühlen und eines fürs Hören?",
+    "tipp": "Höre noch einmal hin. Klingt ein Papier leiser?",
+    "schritt": "Zeichne für einen leisen Ton kleine Punkte. Welches Zeichen passt zu deinem anderen Ton?",
+    "beispiel": "Mein Seidenpapier fühlt sich glatt an und raschelt hell. Ich zeichne eine Linie und viele Zacken. Beim rauen Karton zeichne ich Kringel und nur einen Punkt, weil ich kaum etwas höre.",
+    "frage": "Noa reibt an zwei Stoffen. Welcher Satz vergleicht, was Noa hört?",
+    "antworten": [
+      "Der blaue Stoff raschelt lauter als der rote.",
+      "Der blaue Stoff ist rauer als der rote."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der rote Stoff raschelt leiser."
+    ],
+    "warum": "Laut und leise kannst du hören. Rau spürst du mit der Hand.",
+    "wechsel": "Vergleiche zwei Seiten eines Kissens. Welche Zeichen passen zu dem, was du fühlst und hörst?",
+    "pruefen": "Vorne stehen Streifen für die Rippen und Zacken fürs Reiben. Hinten zeichne ich eine glatte Linie und einen leeren Kreis für Stille.",
+    "grenze": "Wie leise dein Papier klingt, lässt sich an den Zeichen allein nicht hören.",
+    "begriff": "Geräusch"
+  },
+  {
+    "code": "BG.1.A.2.1b",
+    "klasse": 5,
+    "titel": "Wenn ein Klang die Linie lenkt",
+    "ziel": "Du besprichst, wie Klänge deine Hand und damit deine Zeichnung beeinflussen.",
+    "wissen": "Ein Rhythmus kann deine Handbewegung lenken. An der Spur erkennst du Richtungswechsel.",
+    "auftrag": "Erfindet zwei Klopfmuster. Ein Kind klopft leise, das andere zeichnet zu jedem Muster eine Spur. Wechselt euch ab. Besprecht den Einfluss des Klangs. Ändert ein Muster und zeichnet erneut.",
+    "ideen": [
+      "Ich zeichne bei jedem Klopfen eine Kurve. Ich vergleiche kurze und lange Pausen.",
+      "Ich ändere bei einem betonten Schlag die Richtung. Ich vergleiche zwei verschiedene Betonungen."
+    ],
+    "merkmal": "Zeigt deine Spur, wo du auf den Klang reagiert hast?",
+    "tipp": "Welche Bewegung machst du bei einer Pause?",
+    "schritt": "Lass die Hand gleichmässig weiterwandern. Zeichne bei jedem Schlag eine Spitze. Vergleiche die Abstände.",
+    "beispiel": "Beim Doppelschlag drehe ich das Handgelenk zweimal rasch. Zwei enge Ecken entstehen. Ich verlängere die Pause, damit zwischen den Paaren mehr Platz bleibt.",
+    "frage": "Elin hört einen langen Ton und zeichnet. Welche Aussage verbindet den Ton mit der Bewegung und der Spur?",
+    "antworten": [
+      "Ich höre einen langen Ton. Mein Stift hat eine grüne Mine.",
+      "Solange der Ton klingt, ziehe ich den Stift weiter. So entsteht ein langer Strich."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich ziehe zum langen Ton in einem Zug eine lange Linie."
+    ],
+    "warum": "Die Dauer des Tons bestimmt hier, wie lange Elin den Strich weiterzieht.",
+    "wechsel": "Wie übersetzt du das Gefühl von weichem Stoff und rauem Karton in zwei Zeichenbewegungen?",
+    "pruefen": "Zum weichen Stoff zeichne ich gleitende Bögen. Beim Karton stockt meine Hand und macht kurze Striche.",
+    "grenze": "Eine Linie allein verrät noch nicht, was du dabei gehört hast.",
+    "begriff": "Rhythmus"
+  },
+  {
+    "code": "BG.1.A.2.2a",
+    "klasse": 1,
+    "titel": "Das Gesicht am Schuh",
+    "ziel": "Du entdeckst eine besondere Stelle an einem Ding und zeigst, wie sie auf dich wirkt.",
+    "wissen": "Ein Merkmal ist etwas, woran du ein Ding erkennst. Es kann winzig sein.",
+    "auftrag": "Schau deinen Schuh genau an. Zeichne eine Stelle, die dir auffällt. Male daneben ein Gesicht für dein Gefühl. Schau nochmals hin und ergänze eine Kleinigkeit.",
+    "ideen": [
+      "Ich zeichne die Löcher für die Bändel und mein Staunen.",
+      "Ich zeige das Muster am Rand und wie lustig ich es finde."
+    ],
+    "merkmal": "Sieht man neben der genauen Stelle am Schuh ein Gesicht für dein Gefühl?",
+    "tipp": "Wandere mit den Augen langsam am Schuh entlang.",
+    "schritt": "Halte an einer Naht an. Schau, wie die einzelnen Fäden liegen. Wie schaut dein Gesicht dabei?",
+    "beispiel": "Ich sehe drei helle Striche an der Spitze. Ich male noch die Punkte an ihren Enden. Mein Gesicht lacht, weil sie wie Schnurrhaare aussehen.",
+    "frage": "Mila schaut eine Tasse an. Welcher Satz nennt eine sichtbare Stelle und ein Gefühl?",
+    "antworten": [
+      "Die krumme Nase auf der Tasse macht mich froh.",
+      "Die krumme Nase auf der Tasse ist rot."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich freue mich über die krumme Nase.",
+      "Die Nase auf der Tasse bringt mich zum Lachen."
+    ],
+    "warum": "Die Nase kannst du sehen. Froh sagt, wie sich Mila fühlt.",
+    "wechsel": "Schau ein Tier in einem Bilderbuch an. Zeichne eine besondere Stelle und zeige dein Gefühl dazu.",
+    "pruefen": "Der Hase hat ein geknicktes Ohr. Ich schaue neugierig, weil ich wissen will, was er hört.",
+    "grenze": "Ein anderes Kind kann beim gleichen Schuh etwas anderes fühlen.",
+    "begriff": "Merkmal"
+  },
+  {
+    "code": "BG.1.A.2.2b",
+    "klasse": 3,
+    "titel": "Zwei Blicke auf eine Hand",
+    "ziel": "Du vergleichst deine Beobachtungen zu Form, Grösse, Farbe und Bewegung mit denen eines anderen Kindes.",
+    "wissen": "Beim Vergleichen schaut ihr auf dasselbe Merkmal. Ihr könnt euch einig sein oder verschiedene Dinge bemerken.",
+    "auftrag": "Schaut zu zweit, wie jemand langsam eine Hand öffnet. Zeichnet getrennt Anfang und Ende. Vergleicht Farbe, Form, Grösse und Bewegung. Ergänzt nach einem zweiten Blick ein Detail.",
+    "ideen": [
+      "Ich achte zuerst darauf, wie der Daumen neben dem Zeigefinger auftaucht.",
+      "Ich beobachte zuerst die Lücken, die sich zwischen den Fingern öffnen."
+    ],
+    "merkmal": "Zeigt dein Bildpaar ein Detail, das ihr beide miteinander verglichen habt?",
+    "tipp": "Lasst die Hand am Anfang und am Ende kurz stillhalten.",
+    "schritt": "Zeigt auf dieselbe Lücke. Vergleicht ihre Form und Breite. Welche Farbe seht ihr hindurch?",
+    "beispiel": "Ich sah einen Schlitz, Lea ein blaues Dreieck. Als sich die Hand öffnet, wird der Schlitz breiter. Ich ergänze das Dreieck, weil nun die blaue Wand durchscheint.",
+    "frage": "Kim sieht einen Ball nach links rollen. Welche Aussage vergleicht zwei Beobachtungen zur Bewegung?",
+    "antworten": [
+      "Wie Kim sah ich den Ball nach links rollen.",
+      "Kim sah die Richtung und ich sah die roten Flecken."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Wir beide sahen den Ball nach links rollen."
+    ],
+    "warum": "Beide nennen die Richtung. Rote Flecken beschreiben die Farbe des Balls.",
+    "wechsel": "Schaut zu, wie jemand ein buntes Blatt dreht. Zeichnet und vergleicht zwei Ansichten.",
+    "pruefen": "Zuerst sehen wir ein breites Rechteck. Dann sehe ich einen Strich. Lea erkennt noch einen gelben Streifen.",
+    "grenze": "Ob ihr wirklich dasselbe gesehen habt, könnt ihr erst im Gespräch klären.",
+    "begriff": "Vergleichen"
+  },
+  {
+    "code": "BG.1.A.2.2c",
+    "klasse": 5,
+    "titel": "Wolken auf Wanderschaft",
+    "ziel": "Du prüfst eine Vermutung durch längeres Beobachten und tauschst dich über deine Eindrücke aus.",
+    "wissen": "Eine Vermutung hält fest, was du erwartest. Skizzen zu verschiedenen Zeiten zeigen, was sich wirklich ändert.",
+    "auftrag": "Die Lehrperson hat drei Bilder einer Wolke über einem Dach im Abstand von je fünf Minuten. Sie zeigt zuerst nur das erste Foto. Zeichne deine Vermutung für später. Skizziere die Wolke auf jedem Foto, sobald es gezeigt wird. Tauscht euch aus. Ergänze ein Detail.",
+    "ideen": [
+      "Ich vermute, die Wolke bleibt über demselben Dach. Ich zeichne das Dach mit.",
+      "Ich erwarte, dass die Wolke ihre Form behält. Ich achte auf eine Kerbe am Rand."
+    ],
+    "merkmal": "Sind deine Vermutung und deine letzte Beobachtung als zwei Bilder erkennbar?",
+    "tipp": "Zeichne in jedem Feld dieselbe Stelle am Horizont.",
+    "schritt": "Schreib zu den Skizzen die Zeiten. Markiere am Ende, wo deine Vermutung passt oder abweicht.",
+    "beispiel": "Ich erwartete einen runden Kopf über dem Kamin. Nach fünf Minuten fehlte das Kinn. Dann war die Wolke weg. Wir staunten. Zum Vergleich ergänze ich im ersten Bild das Kinn.",
+    "frage": "Lio vermutet, dass eine Pfütze vom Morgen bis zum Mittag kleiner wird. Wie prüft er diese Vermutung?",
+    "antworten": [
+      "Er zeichnet am Mittag zweimal sofort hintereinander den Rand nach.",
+      "Er vergleicht den Rand morgens und mittags mit derselben Pflasterfuge."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er vergleicht die Grösse morgens und mittags."
+    ],
+    "warum": "Zwei Zeitpunkte zeigen, ob sich der Rand verschoben hat. Die Fuge bleibt am selben Ort.",
+    "wechsel": "Beobachte über mehrere Tage eine Zimmerpflanze. Welche Erwartung möchtest du prüfen? Tauscht euch aus.",
+    "pruefen": "Ich dachte, das Blatt öffne sich bis morgen. Erst am dritten Tag sehe ich die ganze Spitze. Wir staunen über die Streifen.",
+    "grenze": "Die Bildfolge zeigt die Veränderung. Ihre Ursache bleibt offen.",
+    "begriff": "Vermutung"
+  },
+  {
+    "code": "BG.1.A.3.a",
+    "klasse": 2,
+    "titel": "Das schönste Schuppenmuster",
+    "ziel": "Du zeigst, was dir an einem Bild gefällt, und sagst, warum.",
+    "wissen": "Eine Vorliebe zeigt, was du besonders magst. Du kannst sie mit einer Farbe oder einer Form erklären.",
+    "auftrag": "Zeichne zwei Fische mit verschiedenen Schuppen. Wähle deinen Liebling. Kreise eine Stelle ein und erkläre deine Wahl. Verändere dort eine Farbe oder Form und entscheide nochmals.",
+    "ideen": [
+      "Ich vergleiche grüne und goldene Schuppen an zwei runden Fischen.",
+      "Ich zeichne dem einen Fisch eckige und dem anderen runde Schuppen."
+    ],
+    "merkmal": "Zeigt dein Kreis genau die Schuppen, die dir gefallen?",
+    "tipp": "Wo bleibt dein Blick hängen?",
+    "schritt": "Beende den Satz «Ich mag diese Schuppe, weil sie mich an … erinnert.»",
+    "beispiel": "Ich mag die blauen Bögen, weil sie mich an Wellen erinnern. Ich male einen Bogen grösser. Jetzt sieht er aus wie eine Welle am Strand.",
+    "frage": "Welche Aussage erklärt, warum Jona eine Mütze auf einem Bild mag?",
+    "antworten": [
+      "Ich mag die Mütze auf diesem Bild am liebsten.",
+      "Ich mag die Mütze, weil ihre roten Punkte wie Kirschen aussehen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich mag die Mütze, weil die Punkte mich an Kirschen erinnern.",
+      "Mir gefällt die Mütze mit den roten Tupfen, weil sie wie kleine Früchte aussehen."
+    ],
+    "warum": "Der Vergleich mit Kirschen erklärt, was Jona an den Punkten gefällt.",
+    "wechsel": "Zeichne zwei Blüten und erkläre, welche du lieber anschaust.",
+    "pruefen": "Die Blüte mit langen Blättern mag ich lieber. Sie sieht aus wie ein Stern.",
+    "grenze": "Dass dir ein Muster gefällt, sagt noch nichts über die Wahl anderer Kinder.",
+    "begriff": "Vorliebe"
+  },
+  {
+    "code": "BG.1.A.3.b",
+    "klasse": 4,
+    "titel": "Suchbild für eine kleine Maus",
+    "ziel": "Du vergleichst zwei Bilder und erklärst, wo der Bildaufbau die Suche erschwert.",
+    "wissen": "Der Bildaufbau zeigt, wie die Dinge auf dem Blatt verteilt sind. Eine Figur kann frei oder im Gedränge stehen.",
+    "auftrag": "Zeichne zwei Suchbilder mit derselben kleinen Maus. Verteile dieselben Dinge um sie herum anders. Wo ist die ganze Maus zu sehen und trotzdem schwer zu finden? Begründe und verbessere das Versteck.",
+    "ideen": [
+      "Ich zeichne graue Socken einmal neben die Maus und einmal weit weg.",
+      "Ich zeichne die Maus zwischen Steine und dann vor die Steine."
+    ],
+    "merkmal": "Ist die ganze Maus zwischen dicht benachbarten Dingen zu sehen?",
+    "tipp": "Schau einmal nur auf den leeren Platz um die Maus.",
+    "schritt": "Lass die Maus in beiden Bildern gleich gross. Rücke zwei Dinge näher an ihre Ohren.",
+    "beispiel": "Zwischen den Knäueln entdecke ich die Maus später als auf dem freien Teppich. Die Ohren ähneln den runden Knäueln. Ich rücke eines näher, lasse aber den Schwanz frei.",
+    "frage": "Ein Plakat soll einen einzigen Stern sofort zeigen. Welcher Aufbau hebt ihn durch freien Raum hervor?",
+    "antworten": [
+      "Er sitzt dicht eingeklemmt zwischen Punkten.",
+      "Er steht allein in einer grossen Lücke."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich lasse rund um den Stern viel Platz."
+    ],
+    "warum": "In der Lücke stösst keine andere Form direkt an den Stern. So hebt er sich von der Punktgruppe ab.",
+    "wechsel": "Skizziere zwei Einladungen. Wo findet man den Titel schneller? Begründe.",
+    "pruefen": "Einmal steht der Titel mitten in den Blumen. Mit viel Abstand darüber sehe ich ihn schneller.",
+    "grenze": "Wie lange andere die Maus suchen, weisst du erst nach einer Probe mit ihnen.",
+    "begriff": "Bildaufbau"
+  },
+  {
+    "code": "BG.1.A.3.c",
+    "klasse": 6,
+    "titel": "Welcher Buchdeckel macht neugierig?",
+    "ziel": "Du beurteilst zwei Bilder nach einem eigenen Kriterium und vergleichst deine Meinung mit einer zweiten.",
+    "wissen": "Ein Kriterium ist ein Merkmal, nach dem du urteilst. Dir ist vielleicht ein Rätsel wichtig, jemand anderem ein erkennbarer Ort.",
+    "auftrag": "Entwirf zwei Buchdeckel für ein Geheimnis. Wähle einen nach deinem Kriterium. Notiere deine Begründung und eine zweite Meinung dazu. Vergleiche beide. Ändere ein Detail und urteile erneut.",
+    "ideen": [
+      "Ich zeige eine halb offene Tür einmal von ganz nah und einmal am Ende eines langen Gangs.",
+      "Ich lasse auf einem Deckel nur einen Schatten sehen. Auf dem anderen sieht man auch seine Quelle."
+    ],
+    "merkmal": "Nennt dein Vergleich ein Bilddetail und beide Meinungen?",
+    "tipp": "Woran erkennst du, dass dein Entwurf neugierig macht?",
+    "schritt": "Ergänze «Mir ist … wichtig, darum wähle ich …» und «Du achtest mehr auf …».",
+    "beispiel": "Ich mag den halben Brief, weil mich die fehlende Nachricht reizt. Sam mag den ganzen Brief, weil die Adresse einen Hinweis gibt. Ich lasse die Hausnummer stehen. Das Rätsel bleibt.",
+    "frage": "Aya bevorzugt klare Formen, Ben viele Einzelheiten. Welcher Satz vergleicht ihre Kriterien?",
+    "antworten": [
+      "Aya achtet auf klare Umrisse, Ben auf den Reichtum an Details.",
+      "Aya und Ben haben beide ein Lieblingsbild ausgewählt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Für Aya zählt die klare Form, für Ben die Fülle an Details."
+    ],
+    "warum": "Der Vergleich nennt für beide Personen, worauf sie beim Urteilen achten.",
+    "wechsel": "Entwirf zwei Bilder für einen ruhigen Leseraum. Besprecht, was für euch ruhig wirkt.",
+    "pruefen": "Ich mag die freien Flächen am See. Ali mag die gleichmässigen Wellen. Uns beruhigen verschiedene Dinge.",
+    "grenze": "Zwei Meinungen verraten nicht, wie die ganze Klasse urteilt.",
+    "begriff": "Kriterium"
+  },
+  {
+    "code": "BG.1.B.1.1a",
+    "klasse": 1,
+    "titel": "Drei Zettel und ein Tier",
+    "ziel": "Du ordnest deine Zeichnungen und zeigst, wie dein Tier entstanden ist.",
+    "wissen": "Eine Reihenfolge zeigt, was zuerst kam und was danach.",
+    "auftrag": "Nimm drei Zettel. Zeichne auf den ersten eine Form. Zeichne sie auf dem zweiten mit einem neuen Teil. Auf dem dritten wird daraus ein Tier. Mische die Zettel. Ordne sie und ändere bei Bedarf einen Teil.",
+    "ideen": [
+      "Ich starte mit einem Ei. Dann bekommt es einen Schnabel.",
+      "Ich beginne mit einem langen Strich. Dann bekommt er Beine."
+    ],
+    "merkmal": "Bleibt deine erste Form auf allen drei Zetteln zu sehen?",
+    "tipp": "Lege die einfachste Zeichnung nach links.",
+    "schritt": "Suche das Bild, das nur einen neuen Teil hat. Lege es in die Mitte.",
+    "beispiel": "Ich zeichne einen Kreis. Dann kommt ein Ohr dazu. Zuletzt male ich das zweite Ohr und die Nase. Ich ordne die Bilder so, weil jedes Mal etwas dazukommt.",
+    "frage": "Nele malt erst die Wände. Dann kommt das Dach dazu. Zuletzt kommt Rauch dazu. Was zeigt das mittlere Bild?",
+    "antworten": [
+      "Es zeigt das Haus mit Dach ohne Rauch.",
+      "Es zeigt das Haus mit Dach und Rauch."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Das Dach ist schon da, der Rauch fehlt noch.",
+      "In der Mitte sieht man das Haus mit Dach und noch keinen Rauch."
+    ],
+    "warum": "Das Dach kommt vor dem Rauch. Darum fehlt der Rauch in der Mitte.",
+    "wechsel": "Zeige auf drei Zetteln, wie dein Baum entsteht. Lege sie in der passenden Reihenfolge hin.",
+    "pruefen": "Zuerst sehe ich den Stamm. Dann kommen Äste dazu. Zuletzt hängen Birnen daran.",
+    "grenze": "Am fertigen Tier allein sieht man kaum, welchen Teil du zuerst gezeichnet hast.",
+    "begriff": "Reihenfolge"
+  },
+  {
+    "code": "BG.1.B.1.1b",
+    "klasse": 3,
+    "titel": "Mein Heft voller Dachideen",
+    "ziel": "Du hältst Versuche im Skizzenheft fest und zeigst, welchen du weiterverfolgt hast.",
+    "wissen": "Eine Skizze ist eine rasche Zeichnung. Auch eine verworfene Idee kann später zeigen, wie dein Bild entstanden ist.",
+    "auftrag": "Erfinde ein Dach für eine Haltestelle. Bewahre zwei Versuche im Heft auf. Ändere einen in einer dritten Skizze. Zeige mit einem Pfeil, woher die Idee kam. Erkläre den Weg.",
+    "ideen": [
+      "Ich teste ein Dach wie ein Blatt und eines wie ein aufgeklappter Schirm.",
+      "Ich vergleiche ein Dach aus vielen Wellen mit einem Dach aus zwei Flügeln."
+    ],
+    "merkmal": "Verbindet ein Pfeil den gewählten Versuch mit deiner überarbeiteten Skizze?",
+    "tipp": "Welche Einzelheit hast du behalten?",
+    "schritt": "Setze den Pfeil genau an diese Stelle im alten Entwurf. Führe ihn zur neuen Zeichnung.",
+    "beispiel": "Ich teste ein rundes Dach und ein Zeltdach. Beim runden Dach ziehe ich die Seiten tiefer, damit es mich wie eine Kapuze umgibt. Mein Pfeil beginnt beim alten Bogen.",
+    "frage": "Sina hat zwei Ideen für eine Fahne ausprobiert. Wie kann sie später beide Versuche zeigen?",
+    "antworten": [
+      "Sie behält nur die fertige Fahne und schreibt das Datum dazu.",
+      "Sie behält beide Skizzen und markiert ihren Favoriten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie hebt beide Entwürfe auf."
+    ],
+    "warum": "Am Datum sieht man den Tag. An den Skizzen sieht man auch die beiden Ideen.",
+    "wechsel": "Halte zwei Versuche für einen Stuhl fest. Zeige, wie du einen davon weiterentwickelst.",
+    "pruefen": "Ich zeichne kurze und lange Beine. Ein Pfeil führt von den langen Beinen zu meinem Hochstuhl mit Fussbrett.",
+    "grenze": "Ein Pfeil zeigt deine Wahl. Den Grund dafür musst du noch erzählen.",
+    "begriff": "Skizze"
+  },
+  {
+    "code": "BG.1.B.1.2a",
+    "klasse": 2,
+    "titel": "Eine kleine Bilderführung",
+    "ziel": "Du zeigst deine Zeichnung und erzählst, wie sie entstand und was sie dir bedeutet.",
+    "wissen": "Bei einer Bilderführung zeigst du auf passende Stellen. So können die anderen deiner Geschichte folgen.",
+    "auftrag": "Zeichne deinen Wunschort. Zeige den Anfang einem Kind. Ändere eine Stelle. Stell dein Bild der Klasse vor. Erzähle vom Anfang, der Änderung und der Bedeutung des Ortes für dich.",
+    "ideen": [
+      "Ich zeichne eine Ecke im Garten, in der ich mich verstecken kann.",
+      "Ich erfinde ein Zimmer über den Wolken, in dem ich in Ruhe lese."
+    ],
+    "merkmal": "Gibt es eine Stelle, an der du deine Änderung zeigen kannst?",
+    "tipp": "Wo würdest du selbst in deinem Bild sitzen?",
+    "schritt": "Zeige dorthin. Beginne mit «Zuerst war hier … Jetzt … Das ist mir wichtig, weil …»",
+    "beispiel": "Zuerst zeichnete ich nur den Steg. Jetzt liegen zwei Kissen darauf. Ich zeige darauf, weil ich dort gerne mit meinem Freund reden würde.",
+    "frage": "Was erzählt Liv über die persönliche Bedeutung ihres Bildes?",
+    "antworten": [
+      "Das rote Velo erinnert mich an die erste Fahrt mit Papa.",
+      "Das rote Velo habe ich ganz zuletzt gemalt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Beim Velo denke ich an meine erste Fahrt mit Papa."
+    ],
+    "warum": "Die Fahrt ist eine Erinnerung von Liv. Das Wort «zuletzt» sagt etwas über die Reihenfolge beim Malen.",
+    "wechsel": "Zeichne ein Ding, das du gerne hast. Zeige es und erzähle, womit du begonnen hast und warum du es magst.",
+    "pruefen": "Ich fing mit den Ohren an. Mein Stoffhase hat so lange Ohren, dass ich ihn daran halten kann. Das tröstet mich.",
+    "grenze": "Ob man deiner Geschichte folgen kann, erfährst du beim Vorstellen und Nachfragen.",
+    "begriff": "Bilderführung"
+  },
+  {
+    "code": "BG.1.B.1.2b",
+    "klasse": 6,
+    "titel": "Meine Ausstellung im Kleinformat",
+    "ziel": "Du stellst Skizze und Bild aus. Du erklärst mit einem Fachwort, was du geändert hast und was dir das Bild bedeutet.",
+    "wissen": "Ein Hell-Dunkel-Kontrast entsteht, wenn sich helle und dunkle Stellen deutlich voneinander abheben.",
+    "auftrag": "Skizziere einen besonderen Augenblick. Zeichne ihn mit verändertem Hell-Dunkel-Kontrast nochmals. Stelle beide Werke mit Schildern aus. Erkläre die Änderung und deinen Bezug zum Bild.",
+    "ideen": [
+      "Ich zeige ein helles Zelt vor dunklen Bergen. Die Nacht dort ist mir in Erinnerung geblieben.",
+      "Ich zeichne meinen Hund als dunkle Form im hellen Türrahmen. So begrüsst er mich oft."
+    ],
+    "merkmal": "Nennt dein Schild die Stelle mit verändertem Hell-Dunkel-Kontrast?",
+    "tipp": "Wo sollen die Augen der Gäste zuerst landen?",
+    "schritt": "Benenne beide Flächen auf dem Schild. Welche hast du aufgehellt oder abgedunkelt?",
+    "beispiel": "Erst war die Halle grau. Ich verdunkle den Boden um die hellen Schlittschuhe. Der Hell-Dunkel-Kontrast betont meinen ersten Schritt aufs Eis. Darauf bin ich stolz.",
+    "frage": "Welche Bildlegende erklärt eine Änderung mit einem Fachbegriff?",
+    "antworten": [
+      "Den Himmel habe ich am zweiten Tag noch einmal gezeichnet.",
+      "Der dunklere Himmel verstärkt den Hell-Dunkel-Kontrast zum weissen Mond."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der weisse Mond hebt sich durch mehr Kontrast vom Himmel ab."
+    ],
+    "warum": "Der Fachbegriff benennt die Beziehung der Flächen. Der zweite Tag ist eine Zeitangabe.",
+    "wechsel": "Stelle zwei Fassungen eines Festbildes aus. Wie kommentierst du sie?",
+    "pruefen": "Erst war die Menge hell. Jetzt bildet sie einen dunklen Rand. Der Hell-Dunkel-Kontrast hebt die Laterne hervor, die ich selbst getragen habe.",
+    "grenze": "Ob die Gäste deine Ausstellung verstehen, zeigt erst ihre Rückmeldung.",
+    "begriff": "Hell-Dunkel-Kontrast"
+  }
+]

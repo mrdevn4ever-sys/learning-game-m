@@ -1,0 +1,970 @@
+[
+  {
+    "code": "BG.2.A.1.a",
+    "klasse": 1,
+    "titel": "Ein Tier aus meinem Etui",
+    "ziel": "Du erfindest aus einem vertrauten Ding eine eigene Tierfigur.",
+    "wissen": "Eine Bildidee kann mit einer Frage beginnen. Was wäre, wenn ein Ding aus deinem Etui lebendig würde?",
+    "auftrag": "Wähle ein Ding aus deinem Etui. Zeichne es als Tier. Probiere daneben eine zweite Idee für den Kopf. Wähle deinen liebsten Kopf und zeichne ihn zu Ende.",
+    "ideen": [
+      "Ich mache aus meinem Gummi eine Schildkröte mit einem frechen Kopf.",
+      "Ich erfinde einen Bleistift mit einem Schlangenkopf an der Spitze."
+    ],
+    "merkmal": "Erkennst du an deiner Tierfigur noch ein Stück vom Ding aus dem Etui?",
+    "tipp": "Was fällt dir an der Form deines Dings auf?",
+    "schritt": "Zeichne zuerst den Rand. Wo passen Augen hin? Was passiert, wenn du sie ans andere Ende setzt?",
+    "beispiel": "Mein Leimstift wird ein Pinguin. Ich probiere einen runden und einen spitzen Kopf. Der runde gefällt mir, weil der Deckel so zu einer Mütze wird.",
+    "frage": "Welche Idee macht aus einem Löffel ein Tier?",
+    "antworten": [
+      "Der Löffel bekommt Flossen und wird ein Fisch.",
+      "Ein Fisch liegt neben dem Löffel."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Der Löffel wird zum Fisch.",
+      "Ich mache aus dem Löffel einen Fisch mit Flossen."
+    ],
+    "warum": "Mit den Flossen gehört der Löffel selbst zum Tier. Daneben wären es zwei Dinge.",
+    "wechsel": "Erfinde ein Tier aus einem Möbelstück. Wie bewegt es sich?",
+    "pruefen": "Mein Stuhl wird ein Pferd. Seine vier Beine traben und die Lehne wird zum Hals.",
+    "grenze": "Wie viele weitere Tiere du dir vorstellen kannst, zeigt diese eine Zeichnung nicht.",
+    "begriff": "Bildidee"
+  },
+  {
+    "code": "BG.2.A.1.b",
+    "klasse": 5,
+    "titel": "Wenn die Stadt Wurzeln schlägt",
+    "ziel": "Du entwickelst eine eigene Frage zu Natur und Alltag und probierst zwei Bildideen dazu aus.",
+    "wissen": "Eine Bildfrage lässt Raum für verschiedene Zeichnungen. Wie könnte zum Beispiel ein Haus wachsen?",
+    "auftrag": "Verbinde etwas aus der Stadt mit einer Pflanze. Formuliere dazu deine eigene Wie-Frage. Zeichne zwei mögliche Antworten. Wähle eine und verändere ein Detail, damit deine Idee klarer wird.",
+    "ideen": [
+      "Ich frage mich, wie eine Haltestelle blühen könnte. Ich teste Blüten am Dach und auf der Bank.",
+      "Ich frage, wie aus einer Kletterpflanze eine Treppe wird. Ich teste Blätter und Ranken als Stufen."
+    ],
+    "merkmal": "Zeigen deine Skizzen zwei verschiedene Antworten auf dieselbe Bildfrage?",
+    "tipp": "Was kann deine Pflanze, das ein Haus oder eine Strasse sonst nicht kann?",
+    "schritt": "Verändere einmal die äussere Form und einmal, wozu man das Ding braucht.",
+    "beispiel": "Wie verteilt eine Strasse Samen? Einmal trägt sie Schirmchen. Einmal fahren Samen im Bus. Ich zeichne offene Kapseln als Türen, damit die Samen aussteigen können.",
+    "frage": "Welche Frage lässt mehrere erfundene Antworten für eine Baumzeichnung zu?",
+    "antworten": [
+      "Wie viele Uhren sind auf diesem Foto sichtbar?",
+      "Wie könnte ein Baum Uhren tragen?"
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Wie könnten Uhren an einem Baum wachsen?",
+      "Wie wächst eine Uhr aus einem Baum?"
+    ],
+    "warum": "Die Uhren können als Blüten oder Früchte wachsen. Wie viele Uhren im Foto sichtbar sind, ist vorgegeben.",
+    "wechsel": "Skizziere zwei Antworten auf eine Frage zu einem Kleidungsstück und einem Tier.",
+    "pruefen": "Wie reagiert eine Vogeljacke auf schlechtes Wetter? Sie plustert sich auf oder breitet Flügel als Dach aus.",
+    "grenze": "Die Entwürfe zeigen Möglichkeiten im Bild. Ob sich deine Erfindung bauen lässt, bleibt offen.",
+    "begriff": "Bildfrage"
+  },
+  {
+    "code": "BG.2.A.2.1b",
+    "klasse": 3,
+    "titel": "Was steckt in der Lücke?",
+    "ziel": "Du spielst mit Papierformen und nutzt einen überraschenden Fund für eine neue Zeichnung.",
+    "wissen": "Zwischen zwei Formen bleibt ein Zwischenraum. Auch dieser freie Platz kann aussehen wie eine Figur.",
+    "auftrag": "Lege zwei bunte Papierreste auf ein weisses Blatt. Drehe und verschiebe sie. Was entdeckst du dazwischen? Zeichne den freien Umriss nach. Ergänze etwas und probiere eine zweite Lage aus.",
+    "ideen": [
+      "Ich drehe zwei gebogene Reste gegeneinander und schaue auf die weisse Lücke.",
+      "Ich lasse zwei gezackte Ränder aneinander vorbeiwandern und suche dazwischen ein Gesicht."
+    ],
+    "merkmal": "Ist der Rand deiner neuen Figur aus beiden Papierkanten entstanden?",
+    "tipp": "Schau einmal nur auf das weisse Papier.",
+    "schritt": "Fahre mit dem Finger am Rand der Lücke entlang. Siehst du einen Kopf oder einen Weg?",
+    "beispiel": "Zwischen zwei schrägen Resten sehe ich einen Schnabel. Ich ziehe die Reste auseinander, damit er sich öffnet. Ich zeichne den weissen Schnabel nach und ergänze ein Auge.",
+    "frage": "Zwei blaue Kreise liegen mit Abstand auf Gelb. Wo suchst du die Form des Zwischenraums?",
+    "antworten": [
+      "Ich betrachte das Gelb zwischen den Kreisen.",
+      "Ich betrachte die blaue Mitte eines Kreises."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich schaue auf die gelbe Lücke."
+    ],
+    "warum": "Die Kreise sind blau. Im freien Raum dazwischen siehst du das gelbe Blatt.",
+    "wechsel": "Lege drei Papierstücke auf eine andere Farbe. Welche neue Figur kannst du aus einer Lücke entwickeln?",
+    "pruefen": "Zwischen grünen Resten bleibt ein roter Stern. Ich zeichne eine Spitze länger und mache daraus einen Kometen.",
+    "grenze": "Deine Zeichnung hält einen Fund fest. Die anderen Lagen der Papierstücke sind darin nicht mehr zu sehen.",
+    "begriff": "Zwischenraum"
+  },
+  {
+    "code": "BG.2.A.2.1d",
+    "klasse": 6,
+    "titel": "Eine Panne wird zum Muster",
+    "ziel": "Du entdeckst ein zufälliges Detail und entwickelst daraus ein wiederkehrendes Zeichen.",
+    "wissen": "Ein Detail wie eine enge Schlaufe fällt oft erst beim zweiten Blick auf. Du kannst es als Zeichen wiederverwenden.",
+    "auftrag": "Zeichne einen Gegenstand, ohne aufs Blatt zu schauen. Suche danach eine überraschende Stelle. Übernimm sie dreimal in ein Bild. Ändere beim nächsten Versuch die Grösse oder Richtung.",
+    "ideen": [
+      "Ich zeichne einen Tassenhenkel, ohne aufs Blatt zu schauen. Ich suche danach eine Kreuzung.",
+      "Ich folge mit den Augen einem zerknitterten Papier und suche in meiner Linie einen seltsamen Knick."
+    ],
+    "merkmal": "Findest du dieselbe zufällig entstandene Linienform mindestens dreimal im neuen Bild?",
+    "tipp": "Drehe die erste Zeichnung um eine Vierteldrehung.",
+    "schritt": "Markiere einen winzigen Ausschnitt. Zeichne ihn einmal gross daneben. Wozu könnte diese Form passen?",
+    "beispiel": "Mein Tassenrand hat eine Doppelschlaufe. Ich nutze sie dreimal als Flügel für Samen. Hinten werden die Schlaufen kleiner, weil die Samen davonfliegen sollen.",
+    "frage": "Beim Kritzeln entsteht ein Haken. Wie wird er zum wiederkehrenden Zeichen?",
+    "antworten": [
+      "Ich umkreise den Haken und fülle den Rest mit geraden Linien.",
+      "Ich zeichne den Haken in mehreren Grössen als Wellenkamm."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich wiederhole den Haken als Wellenkamm."
+    ],
+    "warum": "Wiederholte Haken bilden die Wellen. Ein Kreis markiert erst die Fundstelle.",
+    "wechsel": "Lass zwei Linien über das Blatt laufen. Entwickle aus einer zufälligen Begegnung ein Zeichen für ein Geräusch.",
+    "pruefen": "Ich wiederhole die kleine Lücke zwischen den Linien mit immer grösseren Abständen. Das erinnert mich an ein ausklingendes Ticken.",
+    "grenze": "Am Muster allein erkennt man den Zufall kaum. Bewahre den ersten Versuch auf.",
+    "begriff": "Detail"
+  },
+  {
+    "code": "BG.2.A.2.2a",
+    "klasse": 2,
+    "titel": "Was braucht mein Boot noch?",
+    "ziel": "Du schaust deine Zeichnung an und leitest daraus eine eigene Änderung ab.",
+    "wissen": "Ein Entwurf zeigt eine erste Idee. Wenn du ihn anschaust, fällt dir vielleicht ein, wie die Geschichte weitergeht.",
+    "auftrag": "Zeichne ein Boot auf einem See. Lege den Stift weg und schau dein Bild an. Wo könnte etwas passieren? Zeige auf die Stelle und zeichne dort weiter. Vergleiche mit deiner ersten Idee.",
+    "ideen": [
+      "Ich schaue, wie viel Platz vor dem Boot ist. Vielleicht kommt ihm etwas entgegen.",
+      "Ich prüfe, was auf dem Boot noch frei ist. Vielleicht steigt jemand ein."
+    ],
+    "merkmal": "Hast du an deiner ausgewählten Stelle etwas zur Geschichte hinzugefügt?",
+    "tipp": "Wo schaut dein Auge als Nächstes hin?",
+    "schritt": "Zeige auf eine leere Stelle. Was könnte dort auftauchen, das zum Boot passt?",
+    "beispiel": "Mein Boot ist ganz allein. Hinter ihm ist viel Platz. Ich zeichne dort eine Entenfamilie, weil sie dem Boot folgen kann.",
+    "frage": "Eda sieht in ihrem Bild eine lange leere Strasse. Welche Idee greift genau diese Stelle auf?",
+    "antworten": [
+      "Auf der leeren Strasse zeichne ich ein Rennen.",
+      "Ich male die Gardinen im Haus gelb."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich lasse Velos über die Strasse fahren."
+    ],
+    "warum": "Ein Rennen füllt die entdeckte Lücke auf der Strasse. Die Gardinen gehören zum Haus.",
+    "wechsel": "Schau eine eigene alte Zeichnung an. An welcher Stelle könnte die Geschichte weitergehen? Zeichne sie neu.",
+    "pruefen": "Auf meiner Wiese steht ein einzelner Schuh. Ich zeichne kleine Fussspuren dazu, weil ich wissen möchte, wer ihn verloren hat.",
+    "grenze": "Am fertigen Bild sieht man kaum, wie du auf die neue Idee gekommen bist.",
+    "begriff": "Entwurf"
+  },
+  {
+    "code": "BG.2.B.1.5a",
+    "klasse": 1,
+    "titel": "Hüpf, hüpf, sauseschnell",
+    "ziel": "Du zeichnest im Takt und lässt die Bewegung deiner Hand als Spur stehen.",
+    "wissen": "Ein Rhythmus ist ein Muster, das du hören oder spüren kannst. Deine Hand kann es auf Papier zeigen.",
+    "auftrag": "Sprich einen kurzen Vers mehrmals. Zeichne dazu auf einem grossen Blatt. Lass die Hand im Takt hüpfen oder gleiten. Probiere die Spur nochmals mit grösseren Bewegungen.",
+    "ideen": [
+      "Ich sage «hopp, hopp, hu» und zeichne zwei kleine und einen grossen Bogen.",
+      "Ich sage «tipp, tipp, zieh» und zeichne zwei Punkte und einen langen Strich."
+    ],
+    "merkmal": "Wiederholt sich die Spur zu deinem Vers mindestens zweimal?",
+    "tipp": "Sprich langsam. Welche Stelle klingt länger?",
+    "schritt": "Zeichne zu jeder kurzen Silbe eine kleine Spur. Zur langen Silbe darf die Hand weit gleiten.",
+    "beispiel": "Ich sage zweimal «ta, ta, summ». Ich mache zwei Tupfen und eine Schlaufe. In der zweiten Reihe wird die Schlaufe grösser, weil ich länger summe.",
+    "frage": "Für «lang» ziehst du eine Linie. Für «kurz» setzt du einen Punkt. Was passt zu «lang, kurz, lang»?",
+    "antworten": [
+      "Ich zeichne einen Punkt, eine Linie und einen Punkt.",
+      "Ich zeichne eine Linie, einen Punkt und eine Linie."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Zwischen zwei Linien setze ich einen Punkt."
+    ],
+    "warum": "Das kurze Wort steht in der Mitte. Dort kommt der Punkt hin.",
+    "wechsel": "Erfinde eine Spur zum Schritt eines Riesen. Sprich und zeichne sie zweimal.",
+    "pruefen": "Ich sage «stampf, schleif». Ich setze einen dicken Punkt und ziehe eine lange Spur. Dann kommt der nächste Schritt.",
+    "grenze": "Wie schnell du gesprochen hast, kann man an der fertigen Spur allein nicht hören.",
+    "begriff": "Rhythmus"
+  },
+  {
+    "code": "BG.2.C.1.1a",
+    "klasse": 2,
+    "titel": "Das Fell und der Faden",
+    "ziel": "Du zeichnest mit Linien und Gekritzel und nutzt beide Spuren für ein Bild.",
+    "wissen": "Eine Linie kannst du mit den Augen verfolgen. Wenn du oft kreuz und quer über dieselbe Stelle kritzelst, entsteht eine Fläche.",
+    "auftrag": "Zeichne ein Tier mit einem Wollknäuel. Kritzle das Fell. Zeichne eine lange Linie für den Faden. Ändere eine Stelle. Kannst du dem Faden noch folgen?",
+    "ideen": [
+      "Ich kritzle einem Schaf dicke Locken. Der Faden läuft vor seinen Füssen durch.",
+      "Ich zeichne einer Katze ein struppiges Fell. Der Faden schlängelt sich um die Pfote."
+    ],
+    "merkmal": "Kannst du die einzelne Fadenlinie neben dem gekritzelten Fell verfolgen?",
+    "tipp": "Wo endet das Gekritzel? Wo beginnt die einzelne Spur?",
+    "schritt": "Lass zwischen dem Fell und dem Faden einen schmalen Streifen Papier frei.",
+    "beispiel": "Der Faden geht in den engen Schleifen des Hundefells unter. Ich führe ihn in einem weiten Bogen darum herum. Nun finde ich ihn wieder.",
+    "frage": "Du willst auf einer Karte einen Weg von Haus zu Haus zeigen. Welche Spur kannst du durchgehend verfolgen?",
+    "antworten": [
+      "Ich ziehe eine einzelne Linie zwischen den Häusern.",
+      "Ich kritzle vor jedem Haus einen eigenen Fleck."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich verbinde die Häuser mit einer Linie."
+    ],
+    "warum": "Die einzelne Linie verbindet die Häuser. Zwischen zwei einzelnen Flecken fehlt ein Stück Weg.",
+    "wechsel": "Zeichne einen Drachen am Himmel mit einer langen Schnur und einer gekritzelten Stelle.",
+    "pruefen": "Ich ziehe die Schnur in einem Zug. Am Ende des Schwanzes kritzle ich eine dicke Quaste.",
+    "grenze": "Die Linie verrät nicht sicher, ob du den Stift abgesetzt hast.",
+    "begriff": "Linie"
+  },
+  {
+    "code": "BG.2.C.1.1b",
+    "klasse": 3,
+    "titel": "Regen mit einem Bleistift",
+    "ziel": "Du veränderst beim Zeichnen den Druck und setzt helle und dunkle Striche bewusst ein.",
+    "wissen": "Die Druckstärke bestimmt mit, wie dunkel eine Linie wird. Mit demselben weichen Bleistift kannst du zarte und kräftige Spuren zeichnen.",
+    "auftrag": "Teste mit einem weichen Bleistift auf weissem Papier zwei Druckstärken. Zeichne Regen mit hellen und dunklen Strichen. Vergleiche mit der Probe und arbeite eine Stelle nach.",
+    "ideen": [
+      "Ich zeichne feinen Regen über den Dächern und kräftige Tropfen an der Scheibe.",
+      "Ich lasse den Regen am linken Blattrand schwach beginnen und rechts immer stärker werden."
+    ],
+    "merkmal": "Sind an deinem Regen zwei Helligkeiten mit demselben Stift zu erkennen?",
+    "tipp": "Führe den Stift einmal ganz leicht über das Papier.",
+    "schritt": "Zeichne daneben einen gleich langen Strich mit etwas mehr Druck. Vergleiche die beiden Spuren.",
+    "beispiel": "Ich lasse die fernen Tropfen hell. Vorne drücke ich etwas stärker, damit die nahen Tropfen auffallen.",
+    "frage": "Du ziehst auf gleichem Papier zwei Striche mit demselben weichen Bleistift. Wie wird der zweite meist heller?",
+    "antworten": [
+      "Ich drücke beim zweiten Strich weniger auf.",
+      "Ich drücke beim zweiten Strich stärker auf."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich zeichne mit weniger Druck."
+    ],
+    "warum": "Bei leichtem Druck hinterlässt die weiche Mine meist eine zartere Spur.",
+    "wechsel": "Zeichne einen Vogelschwarm mit zwei Druckstärken. Erkläre deine Wahl.",
+    "pruefen": "Ich drücke bei einem Vogel etwas stärker. Er fällt zwischen den hellen Vögeln auf und führt für mich den Schwarm an.",
+    "grenze": "Am Grauton allein lässt sich nicht messen, wie stark deine Hand gedrückt hat.",
+    "begriff": "Druckstärke"
+  },
+  {
+    "code": "BG.2.C.1.1c",
+    "klasse": 4,
+    "titel": "Farben treffen sich im Nebel",
+    "ziel": "Du erprobst, wie Wasserfarben auf feuchtem Papier verlaufen, und nutzt einen weichen Übergang für dein Bild.",
+    "wissen": "Beim Nass-in-Nass-Malen kommt Farbe auf feuchtes Papier oder in nasse Farbe. Die Farbtöne können ineinanderfliessen.",
+    "auftrag": "Feuchte mit deiner Lehrperson ein Stück Aquarellpapier mit dem Pinsel an. Setze zwei Wasserfarben nebeneinander. Male damit eine Landschaft. Versuche es nochmals mit etwas weniger Wasser.",
+    "ideen": [
+      "Ich lasse Blau und Violett über einem See zusammentreffen.",
+      "Ich setze Gelb und Rot an den Himmel über einer Hügelkette."
+    ],
+    "merkmal": "Gibt es eine Stelle, an der die beiden Farben weich ineinanderlaufen?",
+    "tipp": "Schau, ob die Fläche noch feucht ist, wenn die zweite Farbe dazukommt.",
+    "schritt": "Setze die zweite Farbe an den noch nassen Rand der ersten. Beobachte, ohne weiter zu pinseln.",
+    "beispiel": "Mein Blau fliesst weit ins Rot. Für die Berge warte ich, bis das Papier nur leicht glänzt. So bleibt der weiche Übergang näher am Gipfel.",
+    "frage": "Miro möchte zwei Wasserfarben nass in nass verbinden. Wann setzt er Grün an den gelben Rand?",
+    "antworten": [
+      "Er lässt alles trocknen und malt auf trockenem Papier daneben.",
+      "Er setzt Grün an, solange der gelbe Rand noch nass ist."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Das Gelb muss am Rand noch feucht sein."
+    ],
+    "warum": "Am feuchten Rand können die Farben verlaufen. Auf trockenem Papier bleibt die Grenze eher scharf.",
+    "wechsel": "Gestalte mit der Lehrperson ein Unterwasserbild. Wo setzt du einen weichen Farbübergang ein?",
+    "pruefen": "Ich lasse Türkis ins feuchte Blau fliessen. So geht das helle Wasser für mich langsam in die Tiefe über.",
+    "grenze": "Am trockenen Bild lässt sich die genaue Wassermenge deiner Probe nicht ablesen.",
+    "begriff": "Nass-in-Nass-Malen"
+  },
+  {
+    "code": "BG.2.C.1.1d",
+    "klasse": 5,
+    "titel": "Schatten aus lauter Strichen",
+    "ziel": "Du nutzt beim Schraffieren verschiedene Strichabstände für Licht und Schatten.",
+    "wissen": "Eine Schraffur besteht aus vielen Strichen. Gleich starke dunkle Striche wirken als Fläche dunkler, wenn wenig Weiss dazwischen bleibt.",
+    "auftrag": "Zeichne drei Felder mit gleich kräftigen, verschieden dicht gesetzten Strichen. Schraffiere einen Gegenstand von hell nach dunkel. Prüfe den Schatten aus etwas Abstand und überarbeite ihn.",
+    "ideen": [
+      "Ich zeichne einen Ball. Auf der vom Licht abgewandten Seite rücken die Striche zusammen.",
+      "Ich zeichne eine Schachtel. Die Seitenfläche erhält engere Striche als der helle Deckel."
+    ],
+    "merkmal": "Liegen deine Striche im Schatten enger als auf der hellen Seite?",
+    "tipp": "Sieh zuerst nur auf das Weiss zwischen den Linien.",
+    "schritt": "Setze auf der Schattenseite je einen weiteren Strich in mehrere breite Lücken. Lass die helle Seite gleich.",
+    "beispiel": "Auf meiner Dose sind die Striche gleich weit auseinander. Rechts fülle ich jede zweite Lücke, am Rand noch mehr. So wird der Schatten zum Rand hin dunkler.",
+    "frage": "Zwei Felder haben gleich dicke schwarze Linien auf Weiss. Welches wirkt dunkler?",
+    "antworten": [
+      "Das Feld mit den schmaleren weissen Lücken wirkt dunkler.",
+      "Das Feld mit den breiteren weissen Lücken wirkt dunkler."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die dichtere Schraffur wirkt dunkler."
+    ],
+    "warum": "Bei schmalen Lücken bedecken die schwarzen Linien mehr von der Fläche.",
+    "wechsel": "Zeichne einen Tunnel mit drei Helligkeiten. Wie ordnest du die Striche an?",
+    "pruefen": "Am Eingang liegen die Striche weit auseinander. Weiter innen halbiere ich die Abstände. Ganz hinten stehen die Linien dicht an dicht.",
+    "grenze": "Die Strichabstände zeigen noch nicht, ob der Schatten zum wirklichen Lichteinfall passt.",
+    "begriff": "Schraffur"
+  },
+  {
+    "code": "BG.2.C.1.2a",
+    "klasse": 1,
+    "titel": "Ein Schwamm geht spazieren",
+    "ziel": "Du probierst einen Schwamm als Stempel aus und machst aus seinen Abdrücken ein Bild.",
+    "wissen": "Ein Abdruck entsteht, wenn du den Schwamm mit Farbe auf das Blatt drückst und wieder abhebst.",
+    "auftrag": "Drucke mit deiner Lehrperson. Sie gibt dir einen länglichen Schwamm mit Schulmalfarbe. Probiere einen Abdruck auf Papier. Drucke dann eine Spur. Drehe den Schwamm und ändere die Richtung.",
+    "ideen": [
+      "Ich drucke eine Spur wie kleine Schritte um einen Teich.",
+      "Ich drucke einen Weg aus bunten Steinen um eine Ecke."
+    ],
+    "merkmal": "Siehst du an deiner Spur, wo sich der Schwamm gedreht hat?",
+    "tipp": "Schau auf die lange Seite des Schwamms.",
+    "schritt": "Drücke ihn einmal quer auf. Hebe ihn ab. Drehe ihn und drücke ihn längs auf.",
+    "beispiel": "Ich drucke drei lange Steine hintereinander. Dann drehe ich den Schwamm und drucke nach oben weiter. So bekommt mein Weg eine Kurve.",
+    "frage": "Wie druckt Lia mit derselben Schwammseite zwei einzelne Flecken mit Platz dazwischen?",
+    "antworten": [
+      "Sie zieht den Schwamm ohne Abheben über das Blatt.",
+      "Sie hebt den Schwamm ab und drückt ihn weiter hinten wieder auf."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Lia hebt den Schwamm zwischen den Abdrücken an.",
+      "Sie drückt zweimal auf und lässt eine Lücke."
+    ],
+    "warum": "Beim Abheben berührt der Schwamm das Blatt nicht mehr. So bleibt Platz frei.",
+    "wechsel": "Drucke mit deiner Lehrperson ein Tier aus mehreren Schwammspuren. Was drehst du?",
+    "pruefen": "Ich drucke den Bauch quer. Für die langen Beine drehe ich den Schwamm. Mein Tier ist ein Pferd.",
+    "grenze": "Wie sich der Schwamm beim Drücken anfühlt, verrät der Abdruck nicht.",
+    "begriff": "Abdruck"
+  },
+  {
+    "code": "BG.2.C.1.2d",
+    "klasse": 6,
+    "titel": "Die Spur auf der Rückseite",
+    "ziel": "Du erprobst eine Monotypie und planst die Richtung deines Motivs.",
+    "wissen": "Bei dieser Monotypie liegt Papier auf einer dünn eingefärbten Platte. Der Stiftdruck überträgt Farbe auf die Unterseite. Seitlich gewendet erscheint das Motiv spiegelverkehrt.",
+    "auftrag": "Drucke nur mit deiner Lehrperson. Sie bereitet die Platte vor. Lege Papier auf und zeichne einen Pfeil. Hebe das Blatt ab und wende es seitlich. Drucke nun dein Motiv und ändere bei Bedarf die Richtung. Nutze jedes Mal eine frisch vorbereitete Platte.",
+    "ideen": [
+      "Ich zeichne den Fischkopf links, damit der Fisch im Druck nach rechts schwimmt.",
+      "Ich zeichne den Schnabel rechts. Im Druck soll der Vogel nach links schauen."
+    ],
+    "merkmal": "Zeigt dein Motiv auf der Druckseite in die vorher gewählte Richtung?",
+    "tipp": "Vergleiche die Pfeilspitze auf den beiden Seiten deines Probeblatts.",
+    "schritt": "Lass beim Wenden die Oberkante oben. Wo liegt jetzt die Pfeilspitze?",
+    "beispiel": "Mein Hase soll nach rechts springen. Im Druck springt er nach links. Deshalb zeichne ich die Nase nun links. Nach dem Wenden zeigt sie nach rechts.",
+    "frage": "Die Fahne soll im Druck rechts vom Mast sein. Wo zeichnest du sie vor dem seitlichen Wenden?",
+    "antworten": [
+      "Ich zeichne die Fahne rechts vom Mast.",
+      "Ich zeichne die Fahne links vom Mast."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die Fahne muss beim Zeichnen links liegen."
+    ],
+    "warum": "Beim seitlichen Wenden tauschen links und rechts die Plätze. Oben bleibt oben.",
+    "wechsel": "Plane mit deiner Lehrperson eine Monotypie von einem Gesicht mit nur einem Ohrring. Wo sitzt er?",
+    "pruefen": "Im Druck soll der Ring links im Bild sein. Darum zeichne ich ihn rechts.",
+    "grenze": "Die Richtung allein zeigt nicht, wie gleichmässig die Platte eingefärbt war.",
+    "begriff": "Monotypie"
+  },
+  {
+    "code": "BG.2.C.1.3a",
+    "klasse": 2,
+    "titel": "Ein Unterschlupf aus Papier",
+    "ziel": "Du verbindest gerissene, geschnittene und gefaltete Papierstücke zu einer Collage.",
+    "wissen": "In einer Collage fügst du verschiedene Teile zu einem Bild zusammen. Ein gefaltetes Stück kann sich vom Blatt abheben.",
+    "auftrag": "Lege ein Tierversteck aus gerissenem Papier und einer fertig ausgeschnittenen Form. Falte eine Klappe. Ändere die Lage. Befestige den Rand mit einem Klebepunkt so, dass die Klappe aufgeht.",
+    "ideen": [
+      "Ich reisse einen Busch und nehme ein fertiges Papierblatt als Klappe für einen Käfer.",
+      "Ich reisse einen Schneehügel und lege eine vorbereitete Tür vor die Höhle eines Hasen."
+    ],
+    "merkmal": "Kannst du die Papierklappe öffnen und das Tier dahinter sehen?",
+    "tipp": "Welcher Teil der Klappe muss beweglich bleiben?",
+    "schritt": "Falte oben einen schmalen Rand. Zeichne das Tier auf den Grund. Klebe nur den schmalen Rand über dem Tier fest.",
+    "beispiel": "Mein Fuchs sitzt vor einem gerissenen Felsen. Ich schiebe die ausgeschnittene Klappe vor ihn und klebe nur den Faltrand an. So kann ich ihn verstecken.",
+    "frage": "Ein Papierfenster soll sich seitlich öffnen. Was klebst du fest?",
+    "antworten": [
+      "Ich klebe nur den gefalteten Seitenrand fest.",
+      "Ich klebe die ganze Rückseite des Fensters fest."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nur der seitliche Faltrand wird angeklebt."
+    ],
+    "warum": "Der schmale Rand hält das Fenster am Blatt. Der freie Teil lässt sich aufklappen.",
+    "wechsel": "Gestalte mit der Lehrperson ein Bild mit einer beweglichen Schatztruhe. Wie versteckst du den Schatz?",
+    "pruefen": "Ich reisse gelbe Goldstücke aus Papier. Den ausgeschnittenen Deckel klebe ich am oberen Faltrand an. Darunter liegt das Gold.",
+    "grenze": "Die Klappe kannst du am Papierbild ausprobieren. Das Ausschneiden der Form bleibt offen.",
+    "begriff": "Collage"
+  },
+  {
+    "code": "BG.2.C.1.4a",
+    "klasse": 1,
+    "titel": "Ein Tier wächst Stück für Stück",
+    "ziel": "Du baust ein Tier aus mehreren Teilen Knete auf.",
+    "wissen": "Beim Aufbauen kommt Stück für Stück etwas dazu. Drückst du zwei weiche Teile breit aneinander, halten sie oft besser.",
+    "auftrag": "Forme mit der Lehrperson ein Tier aus Kinderknete. Setze ihm etwas auf den Rücken. Ändere die Form oder den Platz des neuen Teils.",
+    "ideen": [
+      "Ich setze meiner Schnecke ein Haus aus einer gerollten Schlange auf.",
+      "Ich drücke meinem Fisch eine flache Flosse auf den Rücken."
+    ],
+    "merkmal": "Ragt ein angesetzter Teil über den Rücken hinaus?",
+    "tipp": "Schau dein Tier von der Seite an.",
+    "schritt": "Drücke den neuen Teil unten breit. Lass ihn oben hochstehen.",
+    "beispiel": "Auf meinen Igel setze ich kleine Kegel. Ich drücke sie unten an. So halten sie und die Spitzen stehen ab.",
+    "frage": "Mila formt einen Kopf. Wie baut sie die Nase aus zusätzlicher Knete auf?",
+    "antworten": [
+      "Sie setzt eine kleine Kugel an.",
+      "Sie zieht am Kopf eine Spitze heraus."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Sie drückt ein neues Stück Knete an.",
+      "Sie setzt einen Kegel auf das Gesicht."
+    ],
+    "warum": "Die Kugel kommt neu dazu. Beim Ziehen ändert sich nur die Form des Kopfes.",
+    "wechsel": "Baue aus Knete einen Baum mit Früchten. Was kommt zuletzt dazu?",
+    "pruefen": "Ich drücke rote Kugeln an die Krone. Sie sehen wie Äpfel aus.",
+    "grenze": "Ob die Teile beim Drehen halten, spürst du erst am Tier.",
+    "begriff": "Aufbauen"
+  },
+  {
+    "code": "BG.2.C.1.4b",
+    "klasse": 3,
+    "titel": "Ein Nest im Knetberg",
+    "ziel": "Du höhlst eine Form aus, indem du innen Knete wegnimmst.",
+    "wissen": "Beim Abtragen nimmst du Material weg. Hebst du innen Stücke heraus und lässt einen Rand stehen, entsteht eine Mulde.",
+    "auftrag": "Forme mit der Lehrperson einen Berg aus Kinderknete. Höhle ihn mit den Fingern für einen erfundenen Gast aus. Passe die Mulde an.",
+    "ideen": [
+      "Ich zupfe oben Knete weg, bis ein rundes Nest für meinen Vogel entsteht.",
+      "Ich nehme eine lange Rinne für einen schlafenden Drachen heraus."
+    ],
+    "merkmal": "Hat die Mulde einen Boden und ringsum einen Rand?",
+    "tipp": "Wo soll dein Gast liegen?",
+    "schritt": "Zupfe zuerst in der Mitte kleine Stücke heraus. Lege sie daneben. Prüfe den Boden mit dem Finger.",
+    "beispiel": "Für den Mondfisch nehme ich innen eine Sichel aus dem Berg. Am Schwanz trage ich mehr ab, damit auch die Flosse Platz hat.",
+    "frage": "Ein Stück Knete soll durch Abtragen leichter werden. Was hilft?",
+    "antworten": [
+      "Ich drücke die Knete flach und falte sie wieder.",
+      "Ich löse ganze Stücke ab und lege sie beiseite."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich nehme Knete weg.",
+      "Ich zupfe ein Stück ab."
+    ],
+    "warum": "Beim Falten bleibt die ganze Knete im Werk. Durch Wegnehmen bleibt weniger übrig.",
+    "wechsel": "Höhle eine Schale für drei erfundene Samen aus. Wie passt du sie an?",
+    "pruefen": "Ich nehme an drei Stellen Knete heraus. Zwischen den Mulden bleiben kleine Wände stehen.",
+    "grenze": "Die Antwort zeigt nicht, wie dick der Boden deiner Mulde ist.",
+    "begriff": "Abtragen"
+  },
+  {
+    "code": "BG.2.C.1.4c",
+    "klasse": 4,
+    "titel": "Aus einer Kugel schlüpft etwas",
+    "ziel": "Du verformst einen Kern und gibst ihm mit einer neuen Schicht eine andere Gestalt.",
+    "wissen": "Beim Überformen bleibt der Kern innen. Eine weiche Schicht darüber kann seine Umrisse verändern.",
+    "auftrag": "Forme mit der Lehrperson eine Kugel aus Kinderknete um. Überziehe sie mit andersfarbiger Knete. Erfinde eine Gestalt und ändere ihren Umriss.",
+    "ideen": [
+      "Ich drücke die Kugel flach und forme aus einer Hülle einen Rochen mit breiten Flügeln.",
+      "Ich rolle den Kern länglich und ziehe aus der Hülle den gebogenen Hals eines Vogels."
+    ],
+    "merkmal": "Ragt die Hülle an einer Stelle deutlich über die Form des Kerns hinaus?",
+    "tipp": "Was lässt sich aus der äusseren Schicht herausziehen?",
+    "schritt": "Lass die Hülle auf einer Seite dicker. Drücke dort eine Spitze oder einen Bogen heraus.",
+    "beispiel": "Mein Kern wird ein Ei. Aus der dicken Hülle ziehe ich zwei Ohren. Nun erkennt man die Eule schon an ihrem Umriss.",
+    "frage": "Eine Knetrolle soll beim Überformen als Kern erhalten bleiben. Wie entsteht eine Raupe?",
+    "antworten": [
+      "Ich verknete die Rolle mit neuer Knete zu einer Kugel.",
+      "Ich lege Knete darum und forme Wülste aus der neuen Schicht."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich umhülle die Rolle und forme Ringe."
+    ],
+    "warum": "Unter den Wülsten bleibt die Rolle ganz. Beim Durchkneten geht der eigene Kern verloren.",
+    "wechsel": "Verwandle einen flachen Kern in eine Gebirgskette. Wie entstehen die Gipfel?",
+    "pruefen": "Ich drücke die Hülle an drei Stellen nach oben und dazwischen flach. Der Kern bleibt unter den Tälern.",
+    "grenze": "Wie Kern und Hülle verbunden sind, lässt sich am Umriss allein kaum prüfen.",
+    "begriff": "Überformen"
+  },
+  {
+    "code": "BG.2.C.1.4d",
+    "klasse": 5,
+    "titel": "Doppelgänger aus Knete",
+    "ziel": "Du formst einen Gegenstand nach und vergleichst die Proportionen mit dem Vorbild.",
+    "wissen": "Proportionen sind Grössenverhältnisse. Bei einer Birne kannst du vergleichen, wie breit der Bauch im Verhältnis zum Hals ist.",
+    "auftrag": "Wähle mit der Lehrperson ein einfaches Spielzeug aus. Forme es aus Kinderknete kleiner nach. Vergleiche zwei Ansichten und verbessere ein Grössenverhältnis.",
+    "ideen": [
+      "Ich forme eine Spielzeugente nach und vergleiche Kopf und Bauch von vorn und von der Seite.",
+      "Ich baue ein kleines Knetauto und prüfe die Breite des Dachs im Verhältnis zur Karosserie."
+    ],
+    "merkmal": "Bleibt der am Vorbild schmalere Teil auch in deiner Nachbildung schmaler?",
+    "tipp": "Suche zuerst die breiteste Stelle.",
+    "schritt": "Schätze, wie oft der schmale Teil in die grösste Breite passt. Vergleiche diese Zahl an beiden Formen.",
+    "beispiel": "Bei meinem Bären ist der Kopf halb so breit wie der Bauch. Ich mache den Knetkopf kleiner, bis er zweimal in die Bauchbreite passt.",
+    "frage": "Ein Turm ist dreimal so hoch wie breit. Dein Modell ist zwei Finger breit. Wie hoch soll es bei gleichen Proportionen sein?",
+    "antworten": [
+      "Es soll sechs Finger hoch sein.",
+      "Es soll drei Finger hoch sein."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Höhe beträgt sechs Fingerbreiten."
+    ],
+    "warum": "Dreimal zwei Fingerbreiten ergeben sechs. Damit bleibt das Verhältnis gleich.",
+    "wechsel": "Forme einen Pilz nach, dessen Hut doppelt so breit ist wie der Stiel. Wie prüfst du ihn?",
+    "pruefen": "Ich schätze die Breite des Stiels ab. Zwei solche Breiten ergeben zusammen die Hutbreite.",
+    "grenze": "Ein passendes Verhältnis allein zeigt noch nicht, ob die Figur von allen Seiten ähnlich aussieht.",
+    "begriff": "Proportionen"
+  },
+  {
+    "code": "BG.2.C.1.5a",
+    "klasse": 2,
+    "titel": "Die Reise über den Tisch",
+    "ziel": "Du verwandelst Dinge in einen Spielort und spielst dort eine kleine Szene.",
+    "wissen": "Ein Spielort entsteht, wenn Dinge im Spiel eine neue Rolle bekommen. Ein Tuch kann plötzlich ein See sein.",
+    "auftrag": "Wähle zwei Dinge und eine Spielfigur. Baue auf dem Tisch einen Ort mit einem Hindernis. Spiele den Weg der Figur. Versetze etwas und spiele noch einmal.",
+    "ideen": [
+      "Ich lege ein blaues Tuch als Fluss aus. Meine Maus sucht eine Brücke aus Karton.",
+      "Ich stelle eine leere Schachtel als Berg vor den Bären. Ein Tuch bildet den Weg rundherum."
+    ],
+    "merkmal": "Ändert deine Figur am Hindernis die Richtung oder die Höhe?",
+    "tipp": "Was steht deiner Figur im Weg?",
+    "schritt": "Halte die Figur kurz vor dem Hindernis an. Zeige dann, wie sie darüber oder darum herum kommt.",
+    "beispiel": "Ein Buch wird zur Mauer. Mein Hase hüpft über die Mauer ins Nest aus Stoff. Ich schiebe das Nest näher, damit der Hase darin landet.",
+    "frage": "Ein Tuch ist im Spiel eine Höhle. Wie zeigst du, dass ein Fuchs hineinkriecht?",
+    "antworten": [
+      "Ich lasse ihn oben über die Stofffalte laufen.",
+      "Ich schiebe ihn langsam unter eine hohe Stofffalte."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Der Fuchs verschwindet unter dem Tuch.",
+      "Ich lasse ihn in die Falte kriechen."
+    ],
+    "warum": "Unter der Falte verschwindet der Fuchs wie in einer Höhle.",
+    "wechsel": "Mach aus einer Schachtel einen Bahnhof. Was tut dort eine Figur?",
+    "pruefen": "Mein Bär wartet am Eingang. Als der Zug aus Bauklötzen kommt, steigt er ein.",
+    "grenze": "Den Weg deiner Figur kann man nur beim Spielen sehen.",
+    "begriff": "Spielort"
+  },
+  {
+    "code": "BG.2.C.1.5b",
+    "klasse": 3,
+    "titel": "Halt, wer ist da?",
+    "ziel": "Du stellst mit deiner Haltung und einem Gegenstand einen stillen Augenblick dar.",
+    "wissen": "Bei einem Standbild bleibst du kurz reglos. Dein Blick und die Stellung deiner Hände können zeigen, was gerade geschieht.",
+    "auftrag": "Wähle im Schulzimmer einen freien Platz und einen leichten Gegenstand. Zeige im Sitzen oder Stehen einen Fund als Standbild. Verändere nur die Hände. Welche Haltung passt besser?",
+    "ideen": [
+      "Ich staune über einen Brief auf dem Tisch. Ich halte beide Hände vor den Mund.",
+      "Ich entdecke ein Stofftier auf dem Stuhl und strecke ihm die offenen Hände entgegen."
+    ],
+    "merkmal": "Zeigt dein Blick auf den Fund, während deine Hände eine Reaktion zeigen?",
+    "tipp": "Wo würde jemand den Fund suchen, der nur deinen Blick sieht?",
+    "schritt": "Schau auf den Fund. Öffne die Hände zuerst weit. Ziehe sie dann an dich und halte wieder still.",
+    "beispiel": "Ich schaue in eine Schachtel. Die Hände weichen zurück. So wirkt es, als hätte mich etwas in der Schachtel erschreckt.",
+    "frage": "In einem Standbild soll dein Blick einen verlorenen Ball unter dem Tisch verraten. Wohin schaust du?",
+    "antworten": [
+      "Ich schaue unter den Tisch zum Ball.",
+      "Ich schaue auf die Tischplatte über dem Ball."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich blicke direkt auf den Ball."
+    ],
+    "warum": "Die Augen lenken den Blick der Zuschauenden an den Ort des Balls.",
+    "wechsel": "Wie zeigst du in einem Standbild, dass du jemandem ein Geschenk anbietest?",
+    "pruefen": "Ich halte eine Schachtel mit beiden Händen nach vorn und schaue zur Person vor mir.",
+    "grenze": "Wie andere deine Haltung deuten, erfährst du erst durch ihre Rückmeldung.",
+    "begriff": "Standbild"
+  },
+  {
+    "code": "BG.2.C.1.6a",
+    "klasse": 2,
+    "titel": "Genau dieser Augenblick",
+    "ziel": "Du wählst einen Moment für ein Foto aus und zeichnest ihn in einen Rahmen.",
+    "wissen": "Ein Foto hält einen Augenblick fest. Im Bildausschnitt siehst du, was innerhalb des Randes liegt.",
+    "auftrag": "Spiele mit einer Figur eine kurze Geschichte. Halte bei einem spannenden Moment an. Zeichne ihn in ein Rechteck auf Papier. Verschiebe den Rand in einer zweiten Skizze.",
+    "ideen": [
+      "Ich zeichne den Moment, in dem der Teddy mit einer Pfote schon im Boot steht.",
+      "Ich zeige die Maus, die eben die Nase aus einer Schachtel streckt."
+    ],
+    "merkmal": "Siehst du im Rahmen die Figur und die Stelle, an der gerade etwas passiert?",
+    "tipp": "Was muss man vom Spielort sehen?",
+    "schritt": "Zeichne zuerst die Pfote oder die Nase. Gib dem Ding daneben genug Platz im Rahmen.",
+    "beispiel": "Mein Hund hebt eine Pfote über eine Pfütze. Ich mache den Rahmen breiter, damit die Pfütze mit aufs Bild passt.",
+    "frage": "Ein Zug fährt gerade in einen Tunnel ein. Was zeigt genau diesen Moment?",
+    "antworten": [
+      "Die Spitze ist schon im Tunnel und der Rest ist draussen.",
+      "Der ganze Zug ist noch weit vom Tunnel entfernt."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Lok ist schon drin und ein Wagen ist noch draussen."
+    ],
+    "warum": "Man sieht gleichzeitig den Zug vor dem Eingang und sein Verschwinden im Tunnel.",
+    "wechsel": "Zeichne einen Moment, in dem eine Figur gerade aufwacht. Was bleibt im Bild?",
+    "pruefen": "Mein Hase hat ein Auge offen. Im Rahmen sieht man auch sein Kopfkissen.",
+    "grenze": "Du planst einen Bildausschnitt. Das Aufnehmen eines Fotos bleibt offen.",
+    "begriff": "Bildausschnitt"
+  },
+  {
+    "code": "BG.2.C.1.6c",
+    "klasse": 6,
+    "titel": "Ein Farbfleck verrät das Versteck",
+    "ziel": "Du planst zwei Fotos und lenkst den Blick mit Abstand und Farbkontrast.",
+    "wissen": "In einer Nahaufnahme nimmt ein Detail viel Platz ein. Ein Farbkontrast lässt es zusätzlich aus seiner Umgebung hervortreten.",
+    "auftrag": "Teste eine farbige Spur auf zwei Unterlagen. Wähle eine aus. Skizziere den Ort und die Spur aus der Nähe in zwei gleich grossen Rahmen auf Papier. Verstärke den Farbkontrast.",
+    "ideen": [
+      "Ich teste einen gelben Papierstern auf Beige und Blau. Im zweiten Bild zeige ich seine Kerbe.",
+      "Ich teste einen orangen Stoffrest auf Rot und Blau. Aus der Nähe zeige ich einen losen Faden."
+    ],
+    "merkmal": "Ist dieselbe Spur im zweiten Rahmen grösser und farblich vom Grund abgesetzt?",
+    "tipp": "Was verrät der Ort, was nur das Detail?",
+    "schritt": "Lass im ersten Bild Platz für die Umgebung. Zeichne im zweiten die Spur fast bis an die Ränder. Vergleiche die Farbproben.",
+    "beispiel": "Mein roter Zettel fällt auf Grün stärker auf als auf Rosa. Erst sieht man das ganze Pult, dann füllt der Zettel mit dem winzigen Pfeil fast den Rahmen.",
+    "frage": "Auf einem Kofferetikett steht eine Zahl. Wann erscheint sie bei gleicher Bildgrösse grösser?",
+    "antworten": [
+      "Der ganze Bahnhof füllt das Bild.",
+      "Das Etikett füllt fast das Bild."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich wähle eine Nahaufnahme des Etiketts."
+    ],
+    "warum": "Mit dem Etikett wird auch die Zahl darauf im Bild grösser.",
+    "wechsel": "Wie zeigst du in zwei Bildern die Entdeckung eines Käfers?",
+    "pruefen": "Erst zeige ich den grünen Blätterhaufen mit einem roten Punkt. Dann sieht man den roten Käfer gross vor einem grünen Blatt.",
+    "grenze": "Die Skizzen zeigen deinen Plan. Wie Farben und Abstand im Foto wirken, bleibt offen.",
+    "begriff": "Farbkontrast"
+  },
+  {
+    "code": "BG.2.C.2.b",
+    "klasse": 1,
+    "titel": "So fühlt sich ein Strich an",
+    "ziel": "Du zeichnest, was deine Finger spüren.",
+    "wissen": "Eine Oberfläche kann glatt oder rau sein. Auch auf glattem Papier können Striche etwas rau aussehen lassen.",
+    "auftrag": "Streiche über ein Blatt Papier und ein Handtuch. Zeichne für jedes Gefühl eine Spur. Fühle noch einmal und ändere eine Spur.",
+    "ideen": [
+      "Ich zeichne für das Papier einen langen Bogen und für das Tuch viele kleine Haken.",
+      "Ich male das glatte Gefühl als Band und das raue als Feld voller Punkte."
+    ],
+    "merkmal": "Sehen deine zwei Spuren verschieden aus?",
+    "tipp": "Wo gleitet dein Finger leicht?",
+    "schritt": "Fahre langsam über das Tuch. Zeichne bei jeder kleinen Erhebung einen Bogen.",
+    "beispiel": "Auf dem Papier gleitet mein Finger leicht. Dafür ziehe ich eine gerade Linie. Für die Schlaufen im Tuch male ich viele Kringel.",
+    "frage": "Lio zeichnet für jede Rippe im Stoff einen Strich. Er spürt vier Rippen. Was zeichnet er?",
+    "antworten": [
+      "Er zeichnet einen Strich für das ganze Stück Stoff.",
+      "Er zeichnet vier Striche."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Er malt vier Linien.",
+      "Er setzt vier einzelne Striche."
+    ],
+    "warum": "Jede Rippe bekommt einen eigenen Strich. So kann man die vier Rippen im Bild zählen.",
+    "wechsel": "Spüre die Falten in deinem Ärmel. Wie zeichnest du sie?",
+    "pruefen": "Ich zeichne für jede Falte einen Hügel. Die tiefste Falte bekommt den höchsten Hügel.",
+    "grenze": "Dein Bild zeigt deine Zeichen. Wie sich der Stoff für dich anfühlt, kannst nur du sagen.",
+    "begriff": "Oberfläche"
+  },
+  {
+    "code": "BG.2.C.2.d",
+    "klasse": 4,
+    "titel": "Ein Rhythmus wandert übers Blatt",
+    "ziel": "Du übersetzt einen gehörten Rhythmus in eine Folge eigener Zeichen.",
+    "wissen": "Ein Rhythmus entsteht zum Beispiel durch kurze und lange Töne und Pausen. Mit einer Zeichenregel kannst du ihn auf Papier festhalten.",
+    "auftrag": "Summe eine kurze Folge mit einer Pause zweimal. Zeichne beides von links nach rechts. Erfinde Zeichen für die Töne und die Pause. Lies deine Spur summend vor und bessere sie aus.",
+    "ideen": [
+      "Ich zeichne schmale und breite Bögen für kurze und lange Töne. Bei Stille lasse ich Platz.",
+      "Ich setze Punkte für kurze Töne, Striche für lange und einen Ring für jede Pause."
+    ],
+    "merkmal": "Steht die Pause in beiden Folgen an der gleichen Stelle?",
+    "tipp": "Was kommt direkt vor der Pause?",
+    "schritt": "Zeige beim Summen auf jedes Zeichen. Hält dein Finger auch bei der Pause an?",
+    "beispiel": "Ich summe kurz, kurz, lang und schweige. Zweimal zeichne ich zwei Punkte, einen Balken und ein leeres Kästchen. So vergesse ich die Pause beim Lesen nicht.",
+    "frage": "Bei Ida steht ein Stern für einen Ton und ein Kreis für Stille. Was hörst du bei Stern, Kreis, Stern?",
+    "antworten": [
+      "Zwei Töne mit einer Pause dazwischen.",
+      "Zwei Töne und erst danach eine Pause."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Nach einem Ton kommt Stille und dann noch ein Ton."
+    ],
+    "warum": "Der Kreis steht zwischen den beiden Sternen. Dort schweigt Ida.",
+    "wechsel": "Zeichne einen Rhythmus mit einem besonders lauten Anfang. Wie machst du die Lautstärke sichtbar?",
+    "pruefen": "Ich zeichne am Anfang einen grossen Punkt. Die folgenden leisen Töne bekommen kleine Punkte.",
+    "grenze": "Ob die Zeichen zeitlich zu deinem Summen passen, lässt sich nur beim Mitlesen und Hören prüfen.",
+    "begriff": "Rhythmus"
+  },
+  {
+    "code": "BG.2.D.1.1a",
+    "klasse": 2,
+    "titel": "Wetter auf zwei Papieren",
+    "ziel": "Du probierst Farbstift und Wachskreide auf zwei Papieren aus und wählst passende Spuren.",
+    "wissen": "Der Bildträger ist der Grund, auf dem du malst. Auf rauem Papier kann eine Kreidespur kleine Lücken haben.",
+    "auftrag": "Probiere mit der Lehrperson Farbstift und Wachskreide auf glattem und rauem Papier. Wähle ein Blatt für ein Wetterbild. Ändere eine Spur mit dem anderen Zeichenmittel.",
+    "ideen": [
+      "Ich male auf rauem Papier Nebel mit der breiten Kreide und zeichne Äste mit dem Farbstift.",
+      "Ich zeichne auf glattem Papier Regenstriche und lege mit der Kreide eine Wolke darüber."
+    ],
+    "merkmal": "Siehst du in deinem Wetterbild eine breite Fläche und einzelne feine Striche?",
+    "tipp": "Welche Probe passt zur Luft und welche zu kleinen Dingen?",
+    "schritt": "Lege die Kreide auf die Seite. Ziehe neben die breite Spur eine dünne Linie mit dem Stift.",
+    "beispiel": "Auf meinem rauen Blatt bleiben in der blauen Kreide weisse Stellen. Das passt zu Schnee. Mit dem Stift zeichne ich feine Spuren in den Schnee.",
+    "frage": "Sina will wissen, wie das Papier die Spur verändert. Was vergleicht sie?",
+    "antworten": [
+      "Sie testet zwei Kreiden auf demselben Papier.",
+      "Sie zieht mit derselben Kreide je einen Strich auf zwei verschiedene Papiersorten."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Sie wechselt nur das Papier."
+    ],
+    "warum": "Bleibt die Kreide gleich, kann Sina die Wirkung der beiden Blätter besser vergleichen.",
+    "wechsel": "Welches Blatt und welche Spur wählst du für eine Baumrinde?",
+    "pruefen": "Ich nehme das raue Blatt. Die breite Kreide lässt kleine Lücken wie Risse in der Rinde.",
+    "grenze": "Welche Lücken deine Kreide hinterlässt, zeigt erst die Probe auf deinem Papier.",
+    "begriff": "Bildträger"
+  },
+  {
+    "code": "BG.2.D.1.1c",
+    "klasse": 5,
+    "titel": "Licht im verlassenen Haus",
+    "ziel": "Du vergleichst harte und weiche Bleistifte und nutzt sie für helle und dunkle Stellen.",
+    "wissen": "Der Härtegrad steht oft auf dem Bleistift. Bei gleichem Druck zeichnet eine weiche 2B-Mine meist dunkler als eine harte 2H-Mine.",
+    "auftrag": "Teste mit der Lehrperson 2H und 2B auf demselben Blatt. Zeichne einen Raum und wähle, wo Licht hineinfällt. Vergleiche die Proben und verstärke einen Schatten.",
+    "ideen": [
+      "Ich zeichne mit 2H eine helle Wand. Eine dunkle Ecke aus 2B-Strichen umgibt ein Fenster.",
+      "Ich lasse einen Spalt unter der Tür weiss. Den Boden davor schattiere ich mit beiden Stiften."
+    ],
+    "merkmal": "Grenzt der dunkelste Schatten direkt an eine helle Stelle?",
+    "tipp": "Wo soll das Licht zuerst auffallen?",
+    "schritt": "Zeichne mit beiden Stiften je fünf gleich dichte Striche. Nimm für den tiefsten Schatten die dunklere Probe.",
+    "beispiel": "In der Dachkammer lasse ich einen Lichtstreifen frei. Die Sparren daneben zeichne ich mit 2B, den fernen Boden mit 2H. So hebt sich der Streifen ab.",
+    "frage": "Du drückst bei zwei Stiften derselben Reihe gleich stark. Welcher zeichnet meist heller?",
+    "antworten": [
+      "Der weichere 2B zeichnet meist heller.",
+      "Der härtere 2H zeichnet meist heller."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Die helle Spur stammt eher vom 2H."
+    ],
+    "warum": "Die härtere Mine gibt bei gleichem Druck meist weniger dunkles Material ab.",
+    "wechsel": "Wie bringst du einen weissen Mond ohne weissen Stift zum Leuchten?",
+    "pruefen": "Ich lasse die Mondscheibe frei und verdichte die dunklen 2B-Striche am Rand. Die Wolken zeichne ich heller mit 2H.",
+    "grenze": "Ein heller Strich allein verrät nicht, wie stark du auf die Mine gedrückt hast.",
+    "begriff": "Härtegrad"
+  },
+  {
+    "code": "BG.2.D.1.1d",
+    "klasse": 6,
+    "titel": "Eine Stadt auf einer Postkarte",
+    "ziel": "Du testest Graphit auf zwei Bildträgern und begründest deine Wahl für eine Ortsansicht.",
+    "wissen": "Graphit steckt in der Bleistiftmine. Mit ihrer Seite ziehst du breite Spuren. Darin kann die Struktur des Papiers sichtbar werden.",
+    "auftrag": "Teste mit der Lehrperson dieselbe Graphitmine auf einer matten Postkarte und auf rauem Recyclingkarton. Zeichne je eine Fläche und eine Linie. Zeichne auf dem passenden Grund eine Stadt. Bessere eine Stelle nach.",
+    "ideen": [
+      "Ich teste, wo die kleinen Fenster meiner Hafenstadt klar bleiben. Dort zeichne ich den Hafen.",
+      "Ich suche für meine Felsensiedlung eine körnige Fläche und ergänze darauf schmale Wege."
+    ],
+    "merkmal": "Zeigt deine Ortsansicht neben einer breiten Graphitspur eine klar erkennbare feine Linie?",
+    "tipp": "Was soll aus der Nähe zu entdecken sein?",
+    "schritt": "Zeichne versuchsweise eine kleine Treppe neben eine graue Fläche. Vergleiche, wo jede Stufe sichtbar bleibt.",
+    "beispiel": "Auf meinem Karton sieht der breite Strich fleckig aus. Das passt zur Felswand. Ich lasse den Weg darin hell und zeichne seine Ränder mit der Spitze nach.",
+    "frage": "Auf einer Probe sieht man jede Dachlatte klar. Auf der anderen verschwimmen die Latten. Welche Probe passt zu einem Plan mit zählbaren Latten?",
+    "antworten": [
+      "Ich wähle die Probe mit getrennten Linien.",
+      "Ich wähle die Probe mit verschmolzenen Linien."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich nehme den Grund mit den klaren Strichen."
+    ],
+    "warum": "Zählen gelingt, wenn der Abstand zwischen den einzelnen Strichen sichtbar bleibt.",
+    "wechsel": "Welche Probe würdest du für eine neblige Insel wiederholen?",
+    "pruefen": "Ich lege blasse Graphitspuren auf beide Gründe und wähle den mit den weicheren Übergängen.",
+    "grenze": "Ob der gewählte Karton die feinen Linien wirklich trägt, zeigt dein Original.",
+    "begriff": "Graphit"
+  },
+  {
+    "code": "BG.2.D.1.2a",
+    "klasse": 1,
+    "titel": "Hügel aus Papier",
+    "ziel": "Du machst aus flachem Papier eine Landschaft mit Höhen und Tiefen.",
+    "wissen": "Geknülltes Papier braucht Platz nach oben. Eine Falte kann wie ein langer Hügel aussehen.",
+    "auftrag": "Nimm ein Blatt als Boden. Forme aus weiterem Papier zwei verschiedene Hügel. Lege sie auf das Blatt. Verändere einen Hügel mit den Händen.",
+    "ideen": [
+      "Ich knülle einen hohen Berg und drücke einen zweiten Berg flach.",
+      "Ich falte einen langen Rücken und lege einen runden Papierhügel daneben."
+    ],
+    "merkmal": "Ist zwischen deinen Hügeln ein tieferer Weg zu sehen?",
+    "tipp": "Schau von der Seite auf dein Blatt.",
+    "schritt": "Schiebe die Hügel auseinander. Drücke das Papier in der Mitte flach.",
+    "beispiel": "Ich lege zwei lockere Knäuel auf mein Blatt. Eines drücke ich kleiner. Dazwischen bleibt ein Tal für einen Bach.",
+    "frage": "Ein Papierberg soll niedriger werden. Was machst du mit ihm?",
+    "antworten": [
+      "Ich drücke ihn von oben flacher.",
+      "Ich lege einen zweiten Berg obendrauf."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Ich drücke den Berg nach unten.",
+      "Ich mache ihn flach."
+    ],
+    "warum": "Beim Drücken von oben wird der Abstand vom Boden zum Gipfel kleiner.",
+    "wechsel": "Forme aus einem Blatt ein Zeltdach. Wo ist Platz für ein Tier?",
+    "pruefen": "Ich falte das Papier in der Mitte und stelle es wie ein Dach auf. Darunter hat die Maus Platz.",
+    "grenze": "Ob dein Papier von selbst stehen bleibt, siehst du erst beim Loslassen.",
+    "begriff": "Falte"
+  },
+  {
+    "code": "BG.2.D.1.2b",
+    "klasse": 3,
+    "titel": "Stoff über der Stadt",
+    "ziel": "Du erprobst, wie Stoff über Holzklötzen fällt, und baust damit einen kleinen Raum.",
+    "wissen": "Stoff kann zwischen zwei Stützen durchhängen. Die Höhe der Stützen und der Abstand dazwischen verändern die Form des Dachs.",
+    "auftrag": "Lege mit der Lehrperson ein kleines Stoffstück über breite Holzklötze. Baue einen überdachten Ort für eine Spielfigur. Stelle die Klötze um und beobachte den Stoff.",
+    "ideen": [
+      "Ich baue mit zwei Klötzen und einem Tuch einen Marktstand für mein Stofftier.",
+      "Ich stelle vier Klötze auf und lege ein Tuch als Dach über den Warteplatz meiner Figur."
+    ],
+    "merkmal": "Bleibt unter dem Stoff eine Öffnung für deine Figur frei?",
+    "tipp": "Wo hat der Stoff seinen tiefsten Punkt?",
+    "schritt": "Ziehe den Stoff an beiden Seiten ein wenig weiter über die Klötze. Prüfe, ob die Mitte jetzt höher liegt.",
+    "beispiel": "Mein Tuch berührt die Figur. Ich verteile mehr Stoff auf die beiden Aussenseiten. Jetzt hängt die Mitte weniger durch und die Figur passt darunter.",
+    "frage": "Bei einem Puppenzelt liegt die Stoffmitte auf dem Boden. Was schafft dort Platz?",
+    "antworten": [
+      "Ich breite die Mitte glatt auf dem Boden aus.",
+      "Ich hebe die Mitte mit einer weiteren Stütze an."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich stelle einen Klotz unter die Stoffmitte."
+    ],
+    "warum": "Die Stütze hält Stoff vom Boden weg. So entsteht daneben Raum.",
+    "wechsel": "Wie entsteht ein spitzes Dach für einen Zirkus aus Klötzen und Stoff?",
+    "pruefen": "Ich stelle einen höheren Klotz in die Mitte und niedrige daneben. Der Stoff fällt von der Mitte zu den Seiten ab.",
+    "grenze": "Wie stark dein Stoff rutscht oder durchhängt, siehst du nur am Modell.",
+    "begriff": "Stützen"
+  },
+  {
+    "code": "BG.2.D.1.2c",
+    "klasse": 4,
+    "titel": "Zwei Küsten auf einer Insel",
+    "ziel": "Du erprobst die Wirkung zweier formbarer Materialien und wählst sie für Teile einer Landschaft aus.",
+    "wissen": "Die Oberfläche bestimmt den Eindruck mit. Ein glatter und ein zerknitterter Hügel können trotz gleicher Grösse verschieden wirken.",
+    "auftrag": "Forme mit der Lehrperson je einen Hügel aus Papier und aus Kinderknete. Erfinde eine Insel mit einer sanften und einer zerklüfteten Küste. Verteile die Materialien und ändere den Übergang.",
+    "ideen": [
+      "Ich knülle Papier zu Klippen und streiche die Knete für den Strand glatt.",
+      "Ich forme kantige Felsen aus Knete und wölbe ein glattes Blatt zu einer flachen Bucht."
+    ],
+    "merkmal": "Stösst auf deiner Insel eine glatte Fläche an eine mit sichtbaren Kanten?",
+    "tipp": "Welche Probe sieht für dich nach Felsen aus?",
+    "schritt": "Kneife mehrere Kanten in eine Probe. Glätte die andere mit den Fingern. Betrachte beide von der Seite.",
+    "beispiel": "Knüllpapier wirft kleine Schatten. Ich setze es als Felsküste an einen glatten Knetstrand und drücke die letzten Falten flacher.",
+    "frage": "Eine Probe zeigt tiefe Falten, die andere eine glatte Wölbung. Welche passt zu einer Schlucht mit vielen Rissen?",
+    "antworten": [
+      "Die Probe mit der glatten Wölbung passt dazu.",
+      "Die Probe mit den tiefen Falten passt dazu."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich wähle die gefaltete Oberfläche."
+    ],
+    "warum": "Die schmalen Vertiefungen der Falten sehen schon wie kleine Risse aus.",
+    "wechsel": "Wie baust du eine Schneefläche neben einem zerklüfteten Eisfeld?",
+    "pruefen": "Ich streiche weisse Knete glatt. Daneben stelle ich gefaltete weisse Papierstücke wie Eisschollen auf.",
+    "grenze": "Ob die Materialien aus der Ferne wie unterschiedliche Küsten wirken, prüfst du am Modell.",
+    "begriff": "Oberfläche"
+  },
+  {
+    "code": "BG.2.D.1.2d",
+    "klasse": 6,
+    "titel": "Eine Stadt steigt an",
+    "ziel": "Du erprobst Panzerkarton als Baumaterial und gestaltest damit mehrere Höhenstufen.",
+    "wissen": "Panzerkarton ist ein stabiler Karton. Seine Dicke wird beim Schichten sichtbar. Eine versetzte obere Platte kann einen Teil der unteren als Terrasse frei lassen.",
+    "auftrag": "Baue mit der Lehrperson aus vorbereiteten Panzerkartonplatten eine Modellstadt. Teste bündige und versetzte Kanten. Verschiebe die Platten, bis ein Weg über drei Höhen sichtbar ist.",
+    "ideen": [
+      "Ich lege breite Stufen für eine Stadt am Hang und lasse oben Platz für einen Markt.",
+      "Ich ordne die Platten um einen tiefen Hof an und lasse den Weg seitlich ansteigen."
+    ],
+    "merkmal": "Kannst du drei verschieden hohe Abschnitte deines Wegs von oben sehen?",
+    "tipp": "Was verdeckt die oberste Platte?",
+    "schritt": "Lass an jeder Stufe einen Streifen der unteren Platte frei. Fahre den Weg mit dem Finger nach.",
+    "beispiel": "Ich lege die kleinste Platte als Burg nach oben. Zwei grössere Platten darunter bleiben vorne frei. So führen sichtbare Stufen vom Tor zur Burg.",
+    "frage": "Vier Platten liegen aufeinander. Du schiebst die oberste etwas zur Seite. Alle vier überlappen sich noch in der Mitte. Wie verändert sich dort die Höhe?",
+    "antworten": [
+      "Die Höhe bleibt in der Mitte gleich.",
+      "Die Mitte wird um eine Platte niedriger."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Mitte ist weiterhin vier Platten hoch."
+    ],
+    "warum": "Die Kante wandert zur Seite. In der Mitte liegen weiterhin vier Schichten.",
+    "wechsel": "Wie könnte aus denselben Platten eine kleine Zuschauertribüne werden?",
+    "pruefen": "Ich rücke jede höhere Reihe etwas zurück. Von vorn sehe ich so alle Sitzstufen.",
+    "grenze": "Ob deine Platten verrutschen, zeigt ein Versuch am Modell.",
+    "begriff": "Panzerkarton"
+  },
+  {
+    "code": "BG.2.D.1.3a",
+    "klasse": 1,
+    "titel": "Meine Finger hinterlassen Spuren",
+    "ziel": "Du probierst mit den Fingern zwei verschiedene Malspuren aus.",
+    "wissen": "Ein Abdruck entsteht, wenn du den Finger aufsetzt und wieder hebst. Ziehst du ihn weiter, entsteht eine Spur.",
+    "auftrag": "Male nur mit der Lehrperson und mit Fingerfarbe für Kinder. Tupfe und ziehe auf Papier. Erfinde daraus ein Tier. Ändere eine Spur. Wasche am Schluss die Hände.",
+    "ideen": [
+      "Ich ziehe eine lange Raupe und tupfe ihr kleine Füsse an.",
+      "Ich tupfe einen Fisch aus Punkten und ziehe ihm eine lange Schwanzflosse."
+    ],
+    "merkmal": "Hat dein Tier einzelne Tupfen und eine lange Spur?",
+    "tipp": "Wann hebst du den Finger ab?",
+    "schritt": "Tippe einmal auf das Blatt. Setze daneben neu an und ziehe den Finger langsam weiter.",
+    "beispiel": "Ich tupfe drei Flecken auf eine Schnecke. Den Körper ziehe ich in einem Zug. So bleibt er lang und glatt.",
+    "frage": "Wie entstehen drei getrennte Punkte mit einem Finger?",
+    "antworten": [
+      "Ich ziehe den Finger ohne Pause von links nach rechts.",
+      "Ich tupfe dreimal an verschiedene Stellen."
+    ],
+    "richtig": 1,
+    "varianten": [
+      "Ich hebe den Finger nach jedem der drei Tupfen an."
+    ],
+    "warum": "Beim Abheben bleibt zwischen den Punkten Papier frei.",
+    "wechsel": "Wie machst du eine Blume mit einem langen Stiel?",
+    "pruefen": "Ich ziehe den Stiel nach oben. Rund um die Spitze tupfe ich die Blütenblätter.",
+    "grenze": "Wie deine Finger die Farbe verteilen, siehst du auf dem Blatt.",
+    "begriff": "Abdruck"
+  },
+  {
+    "code": "BG.2.D.1.3b",
+    "klasse": 5,
+    "titel": "Ein Stempel aus einer Falte",
+    "ziel": "Du erfindest ein Druckwerkzeug und nutzt seine Spur gezielt für ein Muster.",
+    "wissen": "Der Stempel druckt dort, wo Farbe das Blatt berührt. Schon eine gefaltete Kartonkante kann eine Zickzacklinie drucken.",
+    "auftrag": "Falte mit der Lehrperson einen dünnen Kartonstreifen. Tupfe die untere Kante in wenig auswaschbare Schulfarbe. Teste zwei Faltungen. Drucke mit einer davon ein Muster und ändere die Abstände. Wasche die Hände.",
+    "ideen": [
+      "Ich falte einen breiten Winkel und drucke aus vielen Winkeln einen Vogelschwarm.",
+      "Ich falte den Streifen wie eine Ziehharmonika und drucke Wellenreihen für ein Meer."
+    ],
+    "merkmal": "Erkennst du dieselbe gefaltete Kante in mehreren getrennten Abdrücken?",
+    "tipp": "Schau vor dem Drucken von oben auf deinen Streifen.",
+    "schritt": "Stell die Kante auf ein trockenes Blatt. Richte sie so aus, dass alle Abschnitte aufliegen.",
+    "beispiel": "Mein erster Winkel ist so eng, dass die Schenkel fast zusammenlaufen. Ich öffne ihn und drucke Vögel mit breiten Flügeln. In der Ferne stehen sie enger.",
+    "frage": "Eine eingefärbte Ecke des Stempels berührt das Blatt beim Drucken nicht. Was passiert dort?",
+    "antworten": [
+      "Im Abdruck bleibt an der Stelle eine Lücke.",
+      "Die Ecke druckt dort besonders dunkel."
+    ],
+    "richtig": 0,
+    "varianten": [
+      "Die Ecke hinterlässt keine Spur."
+    ],
+    "warum": "Ohne Berührung gelangt von dieser Ecke keine Farbe aufs Blatt.",
+    "wechsel": "Wie druckst du mit nur einem Winkel eine Reihe kleiner Rauten?",
+    "pruefen": "Ich drucke einen Winkel mit der Spitze nach oben. Den zweiten drehe ich um. Die Enden treffen sich.",
+    "grenze": "Wie gleichmässig die Kante Farbe abgibt, lässt sich erst an den Probedrucken erkennen.",
+    "begriff": "Stempel"
+  }
+]

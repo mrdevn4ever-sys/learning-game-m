@@ -17,7 +17,7 @@ public struct Stationsstimme: Sendable, Equatable {
     public enum Ziel: Codable, Hashable, Sendable {
         case auftrag, vorlage, hilfe(Int), frage, antwort(Int)
 
-        case abschnitt(Passage, Int), wort, befund, karte(Int), plan
+        case abschnitt(Passage, Int), wort, befund, karte(Int), plan, werkzeug
 
         public var titel: String {
             switch self {
@@ -26,6 +26,7 @@ public struct Stationsstimme: Sendable, Equatable {
             case .befund: "Beobachtung und Auftrag"
             case .karte(let i): (0..<3).contains(i) ? "Karte " + String(i + 1) : "Unbekannte Karte"
             case .plan: "Mein Plan"
+            case .werkzeug: "Anleitung zur Zusatzaufgabe"
             case .auftrag: "Auftrag"
             case .vorlage: "Textvorlage"
             case .hilfe(let i): "Hilfe \(i)"
@@ -115,6 +116,14 @@ public extension Stationsjournal.Blatt {
         case .plan where !prüft:
             guard let plan, !plan.gelegt.isEmpty else { return nil }
             return (plan.entwurf + [plan.rückmeldung].compactMap { $0 }).joined(separator: " … ")
+        case .werkzeug where !prüft && werk?.falten != nil:
+            return Faltprobe.anleitung.joined(separator: " … ")
+        case .werkzeug where !prüft && werk?.bild != nil:
+            return [Kontrasttafel.auftrag, Kontrasttafel.legende, Kontrasttafel.anleitung].joined(separator: " … ")
+        case .auftrag where station.werkstation && !prüft:
+            guard let werk else { return nil }
+            return ([station.titel, station.werkhinweis, station.ziel, station.wissen, station.auftrag] +
+                    werk.ideen + [werk.merkmal]).joined(separator: " … ")
         case .auftrag where station.musikstation && !prüft:
             return [station.titel, station.ziel, station.wissen, station.auftrag,
                     "Beginne leise.", Klangraster.frage, Klangraster.zeichenhilfe, Klangraster.anleitung].joined(separator: " … ")

@@ -9,7 +9,8 @@ struct PrimarstufenView: View {
     @State private var offen = false
     @State private var fach = Reisefach.mathematik
     @State private var zyklus = 0
-    @State private var lücken = false
+    @State private var beleg = 0
+    private var lücken: Bool { beleg == 1 }
     @State private var suche = ""
     @State private var register: Werkstattregister?
     @State private var fehlend = false
@@ -24,7 +25,7 @@ struct PrimarstufenView: View {
                         Picker("Fach", selection: $fach) {
                             ForEach(Reisefach.allCases, id: \.self) { f in Text(f.titel).tag(f) }
                         }
-                        .onChange(of: fach) { suche = ""; zyklus = 0; lücken = false }
+                        .onChange(of: fach) { suche = ""; zyklus = 0; beleg = 0 }
                         if fach == .bne {
                             querschnitt(register.plan)
                         } else {
@@ -54,7 +55,7 @@ struct PrimarstufenView: View {
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
         let plan = register.plan
         let filter: Int? = zyklus == 0 ? nil : zyklus
-        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true)
+        let gruppe = register.aufbauten(fach: fach, zyklus: filter, nurLücken: lücken, suche: suche, aktuell: true, nurVorschläge: beleg == 2)
         let ergänzungen = plan.allgemein(fach: fach, zyklus: filter, suche: suche)
         Picker("Zyklus", selection: $zyklus) {
             Text("Beide Zyklen").tag(0)
@@ -65,9 +66,17 @@ struct PrimarstufenView: View {
             .textInputAutocapitalization(.never).autocorrectionDisabled()
             .textFieldStyle(.roundedBorder).privacySensitive()
             .accessibilityIdentifier("stufen-suche")
-        Toggle("Nur Aufbauten mit offenen Stufen", isOn: $lücken)
+        Picker("Aufbauten", selection: $beleg) {
+            Text("Alle").tag(0)
+            Text("Mit offenen Stufen").tag(1)
+            Text("Mit Stufen, die nur einen Vorschlag haben").tag(2)
+        }.accessibilityIdentifier("stufen-bezug")
+        if beleg == 2 {
+            Text("Gezeigt werden Aufbauten, in denen mindestens eine Stufe ausschliesslich einen redaktionellen Vorschlag hat. Die übrigen Stufen bleiben zum Vergleichen sichtbar.")
+                .font(.subheadline)
+        }
         zusätze(register, gruppe, filter)
-        if gruppe.isEmpty && (lücken || ergänzungen.isEmpty) {
+        if gruppe.isEmpty && (beleg != 0 || ergänzungen.isEmpty) {
             Text("Kein passender Aufbau. Prüfe Fach, Zyklus und Suchbegriff.")
         }
         Text("Bei gemeinsamen Stufen zeigen wir die Aufgaben beider Zyklen. Der Grundanspruch gilt zum Ende des jeweiligen Zyklus. Der Orientierungspunkt betrifft das Ende der 4. Klasse.")
@@ -75,12 +84,12 @@ struct PrimarstufenView: View {
         ForEach(gruppe) { z in
             Aufbauzeile(register: register, aufbau: z, zyklus: filter)
         }
-        if !lücken && !ergänzungen.isEmpty {
+        if beleg == 0 && !ergänzungen.isEmpty {
             Text("Weitere Verweise ausserhalb der einzelnen Stufen").font(.headline)
             Text("Hier gilt die Klassenempfehlung der Redaktion. Diese Verweise betreffen die Kompetenz oder den Bereich. Eine Zuordnung zu allen Strängen oder Stufen lässt sich daraus nicht ableiten.").font(.subheadline)
             allgemeineVerweise(ergänzungen)
         }
-        if fach == .informatik && suche.isEmpty && !lücken {
+        if fach == .informatik && suche.isEmpty && beleg == 0 {
             Text("Digitale Anwendungen in den Fächern").font(.headline)
             ForEach(plan.anwendungen.filter { zyklus == 0 || $0.zyklen.contains(zyklus) }) { anwendung in
                 DisclosureGroup {
@@ -113,7 +122,7 @@ struct PrimarstufenView: View {
                 Text("Die Vorschläge beziehen sich jeweils auf eine einzelne Handlung. Auch bei einem Eintrag kann ein Teil der Stufe fehlen.")
             }
         }
-        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg, .sport, .musik].contains(fach) {
+        if [.mathematik, .deutsch, .englisch, .franzoesisch, .nmg, .sport, .musik, .gestalten, .technik].contains(fach) {
             let stationen = gruppe.flatMap { z in
                 register.plan.stufen(z, zyklus: zyklus).compactMap { register.zuordnung(z.verweis($0)) }
             }
@@ -194,7 +203,7 @@ private struct Aufbauzeile: View {
         let plan = register.plan
         let stufen = plan.stufen(aufbau, zyklus: zyklus)
         let zahl = stufen.filter { !plan.kennungen(aufbau.verweis($0)).isEmpty }.count
-        let ergänzend = stufen.filter { plan.kennungen(aufbau.verweis($0)).isEmpty && !plan.vorschläge(aufbau.verweis($0)).isEmpty }.count
+        let ergänzend = stufen.filter { register.nurVorschlag(aufbau.verweis($0)) }.count
         let werkstätten = stufen.filter { !register.werkstätten(aufbau.verweis($0)).isEmpty }.count
         let kapitel = stufen.filter { !register.anwendungen(aufbau.verweis($0)).isEmpty }.count
         let labor = stufen.filter { register.labor(aufbau.verweis($0)) != nil }.count
@@ -221,6 +230,10 @@ private struct Aufbauzeile: View {
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
                         if register.ohneZuordnung(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        if register.nurVorschlag(code) {
+                            Text("Nur ein Vorschlag · fachliche Zuordnung offen").font(.subheadline.bold())
+                                .accessibilityIdentifier("stufe-vorschlag-" + code)
+                        }
                         if let s = register.zuordnung(code) {
                             DisclosureGroup {
                                 Text(s.ziel).font(.headline)
@@ -267,7 +280,7 @@ private struct Aufbauzeile: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(aufbau.thema).font(.headline)
                 Text(aufbau.code + (aufbau.strang.map { " · Strang " + $0 } ?? ""))
-                Text("\(zahl) im Register · \(ergänzend) ergänzend · \(lücken) offen")
+                Text("\(zahl) im Grundregister · \(ergänzend) nur mit Vorschlag · \(lücken) ohne Bezug")
                     .font(.subheadline)
                 if stationen > 0 { Text("Stufen mit Lernstationen · \(stationen)").font(.subheadline) }
                 if labor > 0 { Text("Stufen mit Medienlabor · \(labor)").font(.subheadline) }

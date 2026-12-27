@@ -22,7 +22,7 @@ struct MusikstationTests {
             let r = try #require(Werkstattregister(k))
             let codes = r.plan.zeilen.flatMap { z in z.stufen.map(z.verweis) }
             let bisSport = Set(codes.filter(r.ohneSportbezug))
-            let jetzt = Set(codes.filter(r.ohneZuordnung))
+            let jetzt = Set(codes.filter(r.ohneMusikbezug))
             #expect(jetzt.count == 95 && jetzt.isSubset(of: bisSport))
             #expect(bisSport.subtracting(jetzt) == Set(neu.map(\.code)))
             #expect(Set(codes.filter { $0.hasPrefix("MU.") }).count == 128)

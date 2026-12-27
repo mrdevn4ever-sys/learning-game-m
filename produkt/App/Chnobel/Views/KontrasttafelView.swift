@@ -1,0 +1,139 @@
+import SwiftUI
+import TaskEngine
+
+@MainActor
+struct KontrasttafelView: View {
+    typealias Farbe = Kontrasttafel.Farbe
+    let tafel: Kontrasttafel
+    let rückblick: Bool
+    let senden: (Kontrasttafel.Zug) -> Void
+    @State private var farbe = Farbe.sonne
+    @State private var eindruck: Kontrasttafel.Wirkung?
+    @State private var grund: Kontrasttafel.Grund?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(Kontrasttafel.auftrag)
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            Text(Kontrasttafel.legende)
+            if !rückblick && tafel.bearbeitet {
+                malen
+            } else if rückblick && tafel.bearbeitet {
+                Text("Letzter Entwurf · noch offen").font(.headline)
+                tafelbild(tafel.farben, name: "Entwurf")
+            }
+            if let erstes = tafel.erster {
+                Text("Erstes Bild").font(.headline)
+                tafelbild(erstes.farben, name: "Anfang")
+                Text(erstes.text).accessibilityIdentifier("hell-anfang")
+            }
+            if let letztes = tafel.letzter, tafel.anzahl > 1 {
+                Text("Letzter Vergleich").font(.headline)
+                tafelbild(letztes.farben, name: "Letztes Bild")
+                if let grund = letztes.grund { Text(grund.rawValue).italic() }
+                Text(letztes.text).accessibilityIdentifier("hell-ende")
+                Text(tafel.rückfrage)
+            }
+            if tafel.vorlageGeöffnet {
+                Text("Die Vorlage wurde geöffnet. Was du selbst gestaltet hast, besprichst du mit einer Person.")
+                    .font(.callout)
+            }
+            if !rückblick && !tafel.bearbeitet { überarbeitung }
+            Text("Der Vergleich sucht gemeinsame Kanten. Deine Idee und deine Wirkung werden nicht benotet.").font(.callout)
+        }.padding(.vertical, 10)
+            .onChange(of: tafel.farben) { eindruck = nil }
+    }
+
+    private func hintergrund(_ f: Farbe) -> Color {
+        switch f {
+        case .frei: Color(uiColor: .secondarySystemBackground)
+        case .sonne: Color(red: 1.0, green: 0.87, blue: 0.33)
+        case .eis: Color(red: 0.72, green: 0.91, blue: 1.0)
+        case .nacht: Color(red: 0.06, green: 0.14, blue: 0.34)
+        case .beere: Color(red: 0.46, green: 0.10, blue: 0.23)
+        }
+    }
+    private func kachel(_ f: Farbe) -> some View {
+        Text(f.zeichen).font(.title2.bold())
+            .foregroundStyle(f == .frei ? Color.primary : f.hell == true ? Color.black : Color.white)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(hintergrund(f))
+    }
+    private func tafelbild(_ felder: [Farbe], name: String, änderbar: Bool = false) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 44), spacing: 2), count: 4), spacing: 2) {
+            ForEach(felder.indices, id: \.self) { i in
+                let ort = Kontrasttafel.ort(i)
+                let info = name + " · " + ort + " · " + felder[i].rawValue
+                if änderbar {
+                    Button {
+                        if felder[i] != farbe { senden(.malen(i, farbe)) }
+                    } label: { kachel(felder[i]) }
+                        .buttonStyle(.plain).accessibilityLabel(Text(info))
+                        .accessibilityHint(Text("Setzt " + farbe.rawValue))
+                        .accessibilityIdentifier("hell-feld-" + ort)
+                } else {
+                    kachel(felder[i]).accessibilityLabel(Text(info))
+                }
+            }
+        }.frame(maxWidth: 360)
+    }
+
+    @ViewBuilder private var malen: some View {
+        if let g = tafel.grund { Text(g.rawValue).italic() }
+        Text(Kontrasttafel.anleitung)
+        ForEach(Farbe.allCases, id: \.self) { f in
+            Button {
+                farbe = f
+            } label: {
+                HStack {
+                    kachel(f).frame(width: 48)
+                    Text(f.rawValue)
+                    if f == farbe { Image(systemName: "checkmark") }
+                }.frame(minHeight: 44)
+            }.accessibilityAddTraits(f == farbe ? .isSelected : [])
+                .accessibilityLabel(Text(f.zeichen + " · " + f.rawValue))
+                .accessibilityIdentifier("hell-farbe-" + f.zeichen)
+        }
+        Text("Gewählt · " + farbe.rawValue).font(.headline)
+        tafelbild(tafel.farben, name: "Mein Bild", änderbar: true)
+        Button("Zurück um ein Feld oder eine Aktion") { senden(.zurück) }
+            .disabled(!tafel.kannZurück).accessibilityIdentifier("hell-zurueck")
+        Button("Raster leeren") { senden(.leeren) }
+            .disabled(!tafel.farben.contains { $0 != .frei })
+        Button("Mit einer Vorlage probieren") {
+            if tafel.kannVorlage { senden(.vorlage) }
+        }.disabled(!tafel.kannVorlage).accessibilityIdentifier("hell-vorlage")
+        Text("Wie wirkt das Bild auf dich?").font(.headline)
+        ForEach(Kontrasttafel.Wirkung.allCases, id: \.rawValue) { w in
+            Button { eindruck = w } label: {
+                Label(w.rawValue, systemImage: eindruck == w ? "checkmark.circle.fill" : "circle")
+            }.accessibilityAddTraits(eindruck == w ? .isSelected : [])
+                .accessibilityIdentifier("hell-wirkung-" + w.rawValue)
+        }
+        if !tafel.vergleichbar {
+            Text(tafel.erster == nil ? "Setze zuerst eine Farbe." : "Ändere mindestens ein Feld. Lass etwas vom Bild stehen.")
+        }
+        Button("Kanten vergleichen") {
+            if let w = eindruck { senden(.vergleichen(w)) }
+        }.buttonStyle(.borderedProminent)
+            .disabled(!tafel.vergleichbar || eindruck == nil)
+            .accessibilityIdentifier("hell-pruefen")
+    }
+
+    @ViewBuilder private var überarbeitung: some View {
+        Text("Warum willst du etwas verändern?").font(.headline)
+        ForEach(Kontrasttafel.Grund.allCases, id: \.rawValue) { g in
+            Button { grund = g } label: {
+                Label(g.rawValue, systemImage: grund == g ? "checkmark.circle.fill" : "circle")
+            }.accessibilityAddTraits(grund == g ? .isSelected : [])
+                .accessibilityIdentifier("hell-grund-" + g.rawValue)
+        }
+        Button("Mein Bild überarbeiten") {
+            if let g = grund {
+                eindruck = nil
+                grund = nil
+                senden(.überarbeiten(g))
+            }
+        }.disabled(grund == nil).accessibilityIdentifier("hell-aendern")
+    }
+}

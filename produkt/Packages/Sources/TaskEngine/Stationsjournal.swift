@@ -18,6 +18,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case forschen(UUID)
         case planen(Bewegungsfolge.Schritt)
         case musik(Klangraster.Schritt)
+        case werk(Werkspur.Zug)
         case aufdecken(Forscherstart), einschätzen(Forschervergleich)
         case anfragen(Stationsstimme.Ziel)
         case rückmeldung(Int, Stationsstimme.Status)
@@ -37,6 +38,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var forschungsID: UUID?
         public fileprivate(set) var plan: Bewegungsfolge?
         public fileprivate(set) var musik: Klangraster?
+        public fileprivate(set) var werk: Werkspur?
         public fileprivate(set) var ersteIdee: Forscherstart?
         public fileprivate(set) var vergleich: Forschervergleich?
         public fileprivate(set) var hilfenBeimVergleich: Int?
@@ -110,6 +112,7 @@ public struct Stationsjournal: Equatable, Sendable {
             if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
             if let plan = blatt.plan { teile.append(plan.bericht) }
             if let musik = blatt.musik { teile.append(musik.bericht) }
+            if let werk = blatt.werk { teile.append(werk.bericht) }
             if blatt.station.forschen {
                 teile.append(blatt.ersteIdee?.bericht ?? "Keine erste Idee vermerkt.")
                 if let v = blatt.vergleich, let anzahl = blatt.hilfenBeimVergleich {
@@ -174,6 +177,10 @@ public struct Stationsjournal: Equatable, Sendable {
         if schritt == .öffnen {
             guard !s.forschen, offen[key] == nil else { return false }
             var neu = Blatt(id: id, station: s, start: zeit)
+            if s.werkstation {
+                guard let werk = Werkspur(s) else { return false }
+                neu.werk = werk
+            }
             if s.musikstation {
                 guard let motiv = s.motiv, let musik = Klangraster(motiv: motiv, versuch: id.nummer) else { return false }
                 neu.musik = musik
@@ -187,6 +194,9 @@ public struct Stationsjournal: Equatable, Sendable {
         }
         guard var b = offen[key], b.id == id else { return false }
         switch schritt {
+        case .werk(let zug) where s.werkstation && !b.prüft:
+            guard var werk = b.werk, werk.anwenden(zug, hilfen: b.tipps) else { return false }
+            b.werk = werk
         case .musik(let aktion) where s.musikstation && !b.prüft:
             guard var musik = b.musik, musik.anwenden(aktion, hilfen: b.tipps) else { return false }
             b.musik = musik
@@ -202,7 +212,8 @@ public struct Stationsjournal: Equatable, Sendable {
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
         case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil) &&
-            (!s.sportplanung || b.plan?.fertig == true) && (!s.musikstation || b.musik?.fertig == true):
+            (!s.sportplanung || b.plan?.fertig == true) && (!s.musikstation || b.musik?.fertig == true) &&
+            (!s.werkstation || b.werk?.fertig == true):
             b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
@@ -262,11 +273,19 @@ public struct Stationsjournal: Equatable, Sendable {
         let b = belege[i]
         guard i >= veraltetBis, b.zeit > 0, jetzt >= letzteZeit else { return .zeitUnklar }
         // Das Vorlesen macht den Text zugänglich und verrät keine Lösung.
-        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true || b.blatt.musik?.wiederholen == true
+        let nochmals = !b.passt || b.blatt.tipps > 0 || b.blatt.material || b.blatt.worthilfe || b.blatt.plan?.wiederholen == true || b.blatt.musik?.wiederholen == true || b.blatt.werk?.wiederholen == true
         let ab = b.zeit + (nochmals ? 86_400 : 259_200)
         if ab > 253_402_300_799 { return .zeitUnklar }
         if jetzt >= ab { return .fällig }
         return nochmals ? .nochmals : .warten(ab)
+    }
+
+    public func werkarchiv(_ kanton: Reisekanton, klasse: Int, fach: Reisefach) -> [Beleg] {
+        belege.reversed().filter { beleg in
+            guard beleg.id.kanton == kanton, beleg.blatt.station.klasse == klasse, beleg.blatt.station.fach == fach,
+                  let werk = beleg.blatt.werk else { return false }
+            return !werk.schritte.isEmpty || werk.bild?.begonnen == true || werk.falten?.reihe.isEmpty == false
+        }
     }
 
     /// Auch nach einem neuen Versuch auffindbar, nur im selben Reiseheft.

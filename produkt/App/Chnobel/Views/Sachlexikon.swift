@@ -23,6 +23,15 @@ struct Sachbeleg: View {
 struct Sachlexikon: View {
     let klasse: Int
     var fach: Reisefach = .nmg
+    private var titel: String {
+        switch fach {
+        case .musik: "Musikwörter"
+        case .sport: "Sportwörter"
+        case .gestalten: "Bildwörter"
+        case .technik: "Werkstattwörter"
+        default: "Sachlexikon"
+        }
+    }
     @State private var suche = ""
     @State private var nurKlasse = true
     @Environment(\.scenePhase) private var phase
@@ -58,7 +67,7 @@ struct Sachlexikon: View {
                     }.accessibilityIdentifier("nmg-lexikon-" + s.code)
                 }
             }
-        }.navigationTitle(fach == .musik ? "Musikwörter" : fach == .sport ? "Sportwörter" : "Sachlexikon").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(titel).navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: phase) { if phase == .background { suche = "" } }
     }

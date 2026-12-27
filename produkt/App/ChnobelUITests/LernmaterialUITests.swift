@@ -1,6 +1,84 @@
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testWerkmappeZweiIdeenUndGetrennteEinschaetzung() {
+        let app = start()
+        tippe("lernreise-gestalten", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("station-auftrag", app).label.contains("Pause"))
+        XCTAssertFalse(element("station-weiter", app).exists)
+        tippe("werk-idee-0", app)
+        tippe("werk-blick-Noch nicht", app)
+        tippe("werk-aendern", app)
+        tippe("werk-neu-1", app)
+        tippe("werk-grund-Ich will die Wirkung vergleichen.", app)
+        tippe("werk-uebernehmen", app)
+        XCTAssertTrue(finde("werk-plan-1", app).label.contains("Wirkung"))
+        tippe("werk-blick-Ja", app)
+        tippe("werk-abschliessen", app)
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "Das Schloss steht am Ufer des Sees.", app)
+        tippe("station-pruefen", app)
+        let text = finde("werk-bericht", app).label
+        XCTAssertTrue(text.contains("Überarbeitungen · 1") && text.contains("Noch nicht"))
+        XCTAssertTrue(text.contains("Erste Einschätzung · Ja"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-gestalten", app)
+        tippe("werk-archiv-BG.1.A.1.a-1", app)
+        XCTAssertEqual(finde("werk-bericht", app).label, text)
+        XCTAssertFalse(element("werk-aendern", app).exists)
+    }
+
+    @MainActor func testKontrastUrteilErstZumGeaendertenBild() {
+        let app = start()
+        tippe("lernreise-gestalten", app)
+        tippe("station-vorschlag", app)
+        tippe("werk-kontrast", app)
+        tippe("hell-feld-A1", app)
+        tippe("hell-wirkung-Für mich wirkt es ruhig.", app)
+        tippe("hell-farbe-N", app)
+        tippe("hell-feld-B1", app)
+        XCTAssertTrue(finde("hell-feld-B1", app).wait(for: \.label, toEqual: "Mein Bild · B1 · Dunkelblau", timeout: 8))
+        XCTAssertFalse(finde("hell-pruefen", app).isEnabled)
+        tippe("hell-wirkung-Für mich wirkt es lebhaft.", app)
+        tippe("hell-pruefen", app)
+        let anfang = finde("hell-anfang", app).label
+        XCTAssertTrue(anfang.contains("A1 und B1") && anfang.contains("lebhaft"))
+        tippe("hell-grund-Ich möchte eine neue Form ausprobieren.", app)
+        tippe("hell-aendern", app)
+        tippe("hell-vorlage", app)
+        tippe("hell-wirkung-Ich lasse die Wirkung offen.", app)
+        tippe("hell-pruefen", app)
+        XCTAssertTrue(finde("hell-ende", app).label.contains("Vorlage geöffnet"))
+        XCTAssertEqual(finde("hell-anfang", app).label, anfang)
+    }
+
+    @MainActor func testPapierbrueckePlanUndBeobachtungBleibenGetrennt() {
+        let app = start()
+        tippe("lernreise-technik", app)
+        tippe("station-vorschlag", app)
+        tippe("werk-bruecke", app)
+        tippe("falt-sichern-A", app)
+        tippe("falt-blick-Nur geplant", app)
+        tippe("falt-form-Ein Dach", app)
+        XCTAssertTrue(finde("falt-einwand", app).label.contains("neue Faltung"))
+        tippe("falt-form-Eine Rinne", app)
+        tippe("falt-sichern-B", app)
+        XCTAssertTrue(finde("falt-vergleich", app).label.contains("zu B"))
+        tippe("falt-blick-Bleibt oben", app)
+        XCTAssertTrue(finde("falt-sichern-C", app).exists)
+        XCTAssertTrue(finde("falt-vergleich", app).label.contains("bleibt der Vergleich offen"))
+        tippe("falt-form-Zickzack", app)
+        tippe("falt-grund-Ich will die Wirkung der Faltkanten sehen.", app)
+        tippe("falt-sichern-C", app)
+        tippe("falt-blick-Nicht sicher", app)
+        XCTAssertTrue(finde("falt-zurueck", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        let text = finde("falt-vergleich", app).label
+        XCTAssertTrue(text.contains("A und C") && !text.contains("stärker durchgebogen"))
+    }
+
     @MainActor func testKlangrasterOhneTonMitNeustartUndEigenerVariante() {
         let app = start()
         tippe("lernreise-musik", app)

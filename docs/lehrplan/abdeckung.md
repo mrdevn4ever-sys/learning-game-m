@@ -4,7 +4,37 @@ Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel 
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
 
-## Mit Musik am 27. Dezember 2026
+## Stand mit beiden Gestaltungsfächern am 27. Dezember 2026
+
+| Profil und Einzelnachweis | Stufencodes | Mindestens ein Teilbezug | Ausschliesslich Vorschlag | Ohne Bezug |
+|---|---:|---:|---:|---:|
+| [Luzern](stufen-LU.tsv) | 1’281 | 1’208 | 73 | 0 |
+| [Deutschsprachiges Bern](stufen-BE.tsv) | 1’281 | 1’207 | 74 | 0 |
+
+Die Listen zählen Stufen der ersten beiden Zyklen einschliesslich Kindergarten, gemeinsame Stufen nur einmal. Ein Teilbezug ist eine Kennung im Grundregister, in einer Werkstatt, einer Kapitelaufgabe, im Medienlabor oder in einer Lernstation. Er kann nur einen Aspekt der Stufe betreffen. Wenn es dazu auch einen redaktionellen Vorschlag gibt, wird die Zeile nur in der Spalte mit Teilbezug gezählt. BNE und allgemeine Querverweise werden nicht als zusätzliche Stufencodes gezählt.
+
+Die [95 neuen Stationen](gestalten-entdecken.md) betreffen die bisher offenen 54 Stufen im Bildnerischen Gestalten und 41 im Textilen und Technischen Gestalten. Nun hat jeder erfasste Code mindestens einen Bezug oder einen Vorschlag. **Das ist keine Bestätigung, dass alle Lehrplanziele in der erforderlichen Tiefe geübt und geprüft werden.** Die Vorschläge und die Abgrenzung der einzelnen Teilhandlungen müssen fachlich geprüft werden.
+
+### Ausschliesslich redaktionelle Vorschläge
+
+| Bereich | LU | BE |
+|---|---:|---:|
+| Natur, Mensch, Gesellschaft | 21 | 21 |
+| Bildnerisches Gestalten | 11 | 11 |
+| Deutsch | 10 | 10 |
+| Textiles und Technisches Gestalten | 10 | 10 |
+| Erste Fremdsprache | 7 | 7 |
+| Musik | 5 | 5 |
+| Zweite Fremdsprache | 4 | 5 |
+| Medien und Informatik | 4 | 4 |
+| Bewegung und Sport | 1 | 1 |
+| Mathematik | 0 | 0 |
+
+Im Reisebuch zeigt der Filter **Mit Stufen, die nur einen Vorschlag haben** die zu prüfenden Aufbauten pro Fach und Zyklus. Der genaue Code ist innerhalb des Aufbaus markiert. Bei einer Suche nach einer vollständigen Stufenkennung muss die gewählte Bedingung gerade für diese Stufe gelten.
+
+Die [Prüfung](../../steuerung/werkzeuge/lernreise/stufenbelege.py) baut TaskEngine und liest beide Register über die [Swift-Abfrage](../../steuerung/werkzeuge/lernreise/stufenbelege.swift). Vom Projektstamm aus mit `python -B steuerung/werkzeuge/lernreise/stufenbelege.py` ausführen. Die Prüfung vergleicht die beiden Listen bytegenau. Jede Zeile nennt zusätzlich zu den Kennungen die Ausgabe, URL und PDF-Blätter. Bei Lernstationen stehen Klasse und Titel dabei. Die Listen enthalten keine Lerndaten.
+
+## Vorheriger Stand mit Musik
 
 | Profil | Verschiedene Stufen | Mit Teilbezug oder Vorschlag | Ohne solchen Bezug |
 |---|---:|---:|---:|

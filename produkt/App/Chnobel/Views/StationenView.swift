@@ -122,6 +122,40 @@ struct StationenView: View {
         senden(.spracheV1(kanton, heft.stufe, heft.sprache.einträge.count + 1, inhalt))
     }
 
+    @ViewBuilder private var werkangebote: some View {
+        let archiv = journal.werkarchiv(kanton, klasse: heft.stufe, fach: fach)
+        let bild = fach == .gestalten
+        Section(bild ? "Sehen und ausprobieren" : "Entwerfen und erproben") {
+            if bild {
+                NavigationLink { BildatelierView(klasse: heft.stufe) } label: {
+                    Label("Im Bildatelier stempeln", systemImage: "paintpalette")
+                }.accessibilityIdentifier("werk-bildatelier")
+            } else {
+                NavigationLink { BauatelierView(klasse: heft.stufe) } label: {
+                    Label("Im Bauatelier planen", systemImage: "ruler")
+                }.accessibilityIdentifier("werk-bauatelier")
+            }
+            NavigationLink { Sachlexikon(klasse: heft.stufe, fach: fach) } label: {
+                Label(bild ? "Bildwörter" : "Werkstattwörter", systemImage: "text.book.closed")
+            }.accessibilityIdentifier("werk-lexikon")
+            Text(bild ? "In jeder Station kannst du auch das Hell-Dunkel-Bild öffnen." :
+                    "In jeder Station kannst du auch die Papierbrücke öffnen.")
+            Text("Das Heft merkt sich gewählte Ideen, Änderungen, Rasterfelder und eigene Einschätzungen. Die Vergleiche stehen nach der Kontrollfrage auch im Bericht. Es gibt keine Aufnahme.")
+                .font(.callout)
+        }
+        if !archiv.isEmpty {
+            Section("Meine Mappe") {
+                ForEach(archiv) { alt in
+                    Button {
+                        seite = alt.id
+                    } label: {
+                        Label(alt.blatt.station.titel + " · Versuch " + String(alt.id.nummer), systemImage: "folder")
+                    }.accessibilityIdentifier("werk-archiv-" + alt.id.code + "-" + String(alt.id.nummer))
+                }
+            }
+        }
+    }
+
     private func übersicht(_ alle: [Lernstation], _ jetzt: Int64) -> some View {
         let liste = alle.filter { (bereich.isEmpty || $0.bereich == bereich) && $0.enthält(suche) }
         let gruppen = Set(alle.map(\.bereich)).sorted()
@@ -162,6 +196,7 @@ struct StationenView: View {
                     Schreibknopf()
                 }
             }
+            if fach == .gestalten || fach == .technik { werkangebote }
             if fach == .musik {
                 let archiv = journal.klangarchiv(kanton, klasse: heft.stufe)
                 if !archiv.isEmpty {
@@ -371,7 +406,7 @@ private struct Stationsblatt: View {
                         Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
                     } else if s.fremdsprache {
                         if !handschrift { Schreibknopf() }
-                    } else if s.forschen || s.sportplanung || s.musikstation {
+                    } else if s.forschen || s.sportplanung || s.musikstation || s.werkstation {
                         EmptyView()
                     } else if (blatt.material || beleg != nil) && materialOffen {
                         Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -388,7 +423,9 @@ private struct Stationsblatt: View {
                     }
                     if handschrift { Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen) }
                     Group {
-                        if s.musikstation {
+                        if s.werkstation {
+                            Text("Die einzelnen Schritte der Werkmappe bleiben im Heft, auch wenn du etwas änderst oder rückgängig machst. Freie Notizen und der Antworttext verschwinden beim Verlassen.")
+                        } else if s.musikstation {
                             Text("Das Heft merkt sich gestartete Beispiele, Zeichenhilfe, Wahl und gelegte Töne. Deine Stimme wird nicht aufgenommen. Skizze und Antworttext verschwinden beim Verlassen.")
                         } else if s.sportplanung {
                             Text("Das Heft merkt sich Karten, Vergleich und freiwillige Angaben. Deine Skizze und der getippte Antworttext verschwinden beim Verlassen.")
@@ -450,6 +487,10 @@ private struct Stationsblatt: View {
             Label(s.planhinweis, systemImage: "person.2").font(.callout.bold())
                 .accessibilityIdentifier("plan-begleitung")
         }
+        if s.werkstation {
+            Label(s.werkhinweis, systemImage: "person.2").font(.callout.bold())
+                .accessibilityIdentifier("werk-begleitung")
+        }
         Text("Jetzt du").font(.title2.bold())
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
@@ -466,6 +507,11 @@ private struct Stationsblatt: View {
                         .accessibilityIdentifier("station-worthilfe")
                 }
             }
+        }
+        if let werk = blatt.werk {
+            abschnitte(.auftrag)
+            WerkspurView(werk: werk, rückblick: false, senden: { zug in anhalten(); senden(.werk(zug)) })
+            hören(.werkzeug)
         }
         if let musik = blatt.musik {
             abschnitte(.auftrag)
@@ -501,7 +547,7 @@ private struct Stationsblatt: View {
                 senden(.hilfe(blatt.tipps + 1))
             }.accessibilityIdentifier("station-tipp")
         }
-        if blatt.plan?.fertig != false && blatt.musik?.fertig != false {
+        if blatt.plan?.fertig != false && blatt.musik?.fertig != false && blatt.werk?.fertig != false {
             Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
             Text(s.sportplanung ? "Der Plan und die nächste Frage zählen getrennt. Wie du dich bewegst, kann Chnobel nicht sehen." : "Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
@@ -531,7 +577,7 @@ private struct Stationsblatt: View {
         } else {
             Text(s.zahlenfrage
                  ? "Schreibe nur die Zahl. Punkt und Komma trennen die Nachkommastellen."
-                 : (s.forschen || s.sportplanung || s.musikstation) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
+                 : (s.forschen || s.sportplanung || s.musikstation || s.werkstation) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
                  : "Du kannst eine kurze Antwort versuchen. Ich erkenne nur einzelne Formulierungen.")
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
@@ -563,6 +609,11 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if let werk = b.blatt.werk {
+            Text("Getrennt davon · deine Mappe").font(.headline)
+            Text(werk.bericht).accessibilityIdentifier("werk-bericht")
+            WerkspurView(werk: werk, rückblick: true, senden: { _ in })
+        }
         if let musik = b.blatt.musik {
             Text("Getrennt davon · deine Musik").font(.headline)
             Text(musik.bericht).accessibilityIdentifier("klang-bericht")
