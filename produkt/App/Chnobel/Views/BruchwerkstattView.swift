@@ -31,7 +31,7 @@ struct BruchwerkstattView: View {
                         .onSubmit { beginnen(eingabe) }
                         .onChange(of: eingabe) {
                             if eingabe != rechnung?.aufgabe { rechnung = nil }
-                            if !eingabe.isEmpty { fehler = nil }
+                            fehler = nil
                         }
                         .accessibilityLabel("Deine Bruchrechnung")
                         .accessibilityIdentifier("bruch-eingabe")
@@ -103,13 +103,16 @@ struct BruchwerkstattView: View {
     }
 
     private func beginnen(_ text: String) {
-        leeren()
         do {
             let neu = try Bruchwerkstatt(text)
+            schreibt = false
+            fehler = nil
             eingabe = neu.aufgabe
             rechnung = neu
             versuch += 1
         } catch {
+            // Die ursprüngliche Eingabe bleibt für eine Korrektur erhalten.
+            rechnung = nil
             fehler = error
         }
     }

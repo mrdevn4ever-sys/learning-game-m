@@ -52,6 +52,7 @@ struct HausaufgabenView: View {
         NavigationStack {
             List {
                 werkzeuge
+                sachfragen
                 ablage
                 auftrag
                 ziel
@@ -98,6 +99,9 @@ struct HausaufgabenView: View {
             NavigationLink { ZahlenhilfeView() } label: {
                 Label("Mit ganzen Zahlen rechnen", systemImage: "plus.forwardslash.minus")
             }.accessibilityIdentifier("haus-zahlen")
+            NavigationLink { RechenschritteView() } label: {
+                Label("Klammern und Dezimalzahlen", systemImage: "function")
+            }.accessibilityIdentifier("haus-terme")
             NavigationLink { MesshilfeView() } label: {
                 Label("Uhrzeit, Geld und Masse", systemImage: "ruler")
             }.accessibilityIdentifier("haus-messen")
@@ -114,6 +118,30 @@ struct HausaufgabenView: View {
             Text("Direkt üben")
         } footer: {
             Text("Diese Übungen bleiben nur geöffnet, bis du zurückgehst. Nur dein eigenes Blatt unten kannst du speichern.")
+        }
+    }
+
+    private var sachfragen: some View {
+        Section {
+            if let weg = blatt.sachweg, blatt.hinweis == nil {
+                NavigationLink {
+                    SachhilfeView(blatt: blatt, start: weg) { blatt.sachweg = $0 }
+                } label: {
+                    Label("Textaufgabe fortsetzen", systemImage: "bookmark.fill")
+                }.accessibilityIdentifier("haus-sach-weiter")
+                Text(weg.geschichte?.frage ?? "Die Aufgabe aus deinem Blatt")
+                Button("Rechenweg vom Entwurf nehmen") { blatt.sachweg = nil }
+                    .accessibilityIdentifier("haus-sach-entfernen")
+            }
+            NavigationLink {
+                SachhilfeView(blatt: blatt, start: nil) { blatt.sachweg = $0 }
+            } label: {
+                Label("Textaufgaben entdecken", systemImage: "text.badge.checkmark")
+            }.accessibilityIdentifier("haus-sach")
+        } header: {
+            Text("Meine Textaufgabe")
+        } footer: {
+            Text("Mit «Aufs Blatt übernehmen» merkst du dir einen Rechenweg. Speichere danach dein Blatt, wenn du ihn beim nächsten Mal wieder öffnen willst.")
         }
     }
 
@@ -149,6 +177,9 @@ struct HausaufgabenView: View {
     private var auftrag: some View {
         Section("1 · Was sollst du tun?") {
             feld("Zum Beispiel «Vergleiche die beiden Strecken»", $blatt.auftrag, "haus-auftrag", 160)
+            if blatt.sachweg?.eigene == true {
+                Text("Wenn du den Auftrag änderst, löst sich der bisherige Rechenweg aus deinem Entwurf.")
+            }
             if let hinweis = blatt.hinweis, hinweis != .leer {
                 Text(hinweis.text).accessibilityIdentifier("haus-schutz")
             }
@@ -158,6 +189,16 @@ struct HausaufgabenView: View {
                 }.accessibilityIdentifier("haus-direkt")
             } else if blatt.auftrag.utf8.count <= 640, let bruch = try? Bruchwerkstatt(blatt.auftrag) {
                 NavigationLink("Diese Bruchrechnung öffnen") { BruchwerkstattView(start: bruch) }
+            }
+            if blatt.auftrag.utf8.count <= 640, Rechenschritte(blatt.auftrag) != nil, Zahlenhilfe(blatt.auftrag) == nil {
+                NavigationLink("Mit Klammern oder Dezimalzahlen rechnen") {
+                    RechenschritteView(start: blatt.auftrag)
+                }.accessibilityIdentifier("haus-term-direkt")
+            }
+            if blatt.hinweis == nil, !blatt.auftrag.isEmpty || blatt.skizze != nil || !blatt.weg.isEmpty {
+                NavigationLink("Zwei Zahlen aus meinem Blatt zuordnen") {
+                    SachhilfeView(blatt: blatt, start: Sachweg(klasse: blatt.klasse)) { blatt.sachweg = $0 }
+                }.accessibilityIdentifier("haus-sach-eigen")
             }
             let wörter = blatt.auftragswörter
             if !wörter.isEmpty {
@@ -473,5 +514,410 @@ private struct Hausbeispiel: View {
         }
         NavigationLink("Zur Lernseite mit Übungen") { LernlektionView(lektion: l) }
             .accessibilityIdentifier("haus-lernseite")
+    }
+}
+
+/// Die Rückgabe ändert ausschliesslich den Entwurf. Gesichert wird erst
+/// durch die vorhandene, profilgebundene Aktion des Hausaufgabenblatts.
+@MainActor
+private struct SachhilfeView: View {
+    let blatt: Hausblatt
+    let merken: (Sachweg) -> Void
+    @State private var auswahl: Sachweg?
+    @State private var seite = UUID()
+    @State private var ersetzen: Sachweg?
+    @Environment(\.dismiss) private var zurück
+    @Environment(\.scenePhase) private var phase
+
+    init(blatt: Hausblatt, start: Sachweg?, merken: @escaping (Sachweg) -> Void) {
+        self.blatt = blatt
+        self.merken = merken
+        _auswahl = State(initialValue: start)
+    }
+
+    var body: some View {
+        Group {
+            if let auswahl {
+                SachaufgabeView(blatt: blatt, start: auswahl, wechseln: wechseln, übernehmen: übernehmen)
+                    .id(seite)
+            } else {
+                List {
+                    Section("Mein Auftrag") {
+                        if blatt.hinweis == nil, !blatt.auftrag.isEmpty || blatt.skizze != nil || !blatt.weg.isEmpty {
+                            Button("Zwei Zahlen aus meinem Blatt zuordnen") { wechseln(Sachweg(klasse: blatt.klasse)) }
+                                .accessibilityIdentifier("sach-eigene")
+                        } else {
+                            Text("Für deine eigene Textaufgabe kannst du zuerst auf dem Blatt schreiben oder zeichnen.")
+                        }
+                    }
+                    Section("\(blatt.klasse). Klasse · Eine Geschichte wählen") {
+                        let geschichten = Sachfrage.angebot(blatt.klasse)
+                        if geschichten.isEmpty { Text("Die Geschichten konnten nicht geladen werden.") }
+                        ForEach(geschichten) { q in
+                            VStack(alignment: .leading, spacing: 8) {
+                                Button(q.frage) { wechseln(Sachweg(klasse: q.klasse, aufgabe: q.id)) }
+                                    .accessibilityIdentifier("sach-geschichte-" + q.id)
+                                Zielton(text: q.frage, fach: .mathematik, freigegeben: true) {}
+                            }.buttonStyle(.borderless)
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Textaufgaben")
+        .navigationBarTitleDisplayMode(.inline)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .alert("Rechenweg im Entwurf ersetzen?", isPresented: Binding(
+            get: { ersetzen != nil }, set: { if !$0 { ersetzen = nil } }
+        ), presenting: ersetzen) { neu in
+            Button("Ersetzen") { zurückgeben(neu) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { _ in
+            Text("Auftrag, Texte und Skizze bleiben erhalten. Der bisherige Rechenweg im Entwurf wird ersetzt.")
+        }
+    }
+
+    private func wechseln(_ next: Sachweg?) {
+        guard phase == .active else { return }
+        auswahl = next
+        seite = UUID()
+    }
+
+    private func übernehmen(_ weg: Sachweg) {
+        guard phase == .active else { return }
+        if let bisher = blatt.sachweg, bisher != weg { ersetzen = weg }
+        else { zurückgeben(weg) }
+    }
+
+    private func zurückgeben(_ weg: Sachweg) {
+        guard phase == .active, weg.gültig, weg.klasse == blatt.klasse else { return }
+        merken(weg)
+        zurück()
+    }
+}
+
+@MainActor
+private struct SachaufgabeView: View {
+    let blatt: Hausblatt
+    let wechseln: (Sachweg?) -> Void
+    let übernehmen: (Sachweg) -> Void
+    @State private var weg: Sachweg
+    @State private var links = ""
+    @State private var rechts = ""
+    @State private var zahl = ""
+    @State private var meldung: String?
+    @State private var wechsel: Wechsel?
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var tastatur: String?
+    @AccessibilityFocusState private var fokus: Stelle?
+    private enum Stelle: Hashable { case frage, hinweis, meldung }
+    private enum Wechsel: String, Identifiable {
+        case liste, neu, andere
+        var id: String { rawValue }
+    }
+
+    init(blatt: Hausblatt, start: Sachweg, wechseln: @escaping (Sachweg?) -> Void,
+         übernehmen: @escaping (Sachweg) -> Void) {
+        self.blatt = blatt
+        self.wechseln = wechseln
+        self.übernehmen = übernehmen
+        _weg = State(initialValue: start)
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    auftrag
+                    schritte
+                    if let meldung {
+                        Label(meldung, systemImage: "questionmark.circle")
+                            .accessibilityIdentifier("sach-meldung")
+                            .accessibilityFocused($fokus, equals: .meldung)
+                            .id(Stelle.meldung)
+                    }
+                    hilfen
+                    abschluss
+                }
+                .font(.title3)
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: weg.schritt) {
+                scroll.scrollTo(Stelle.frage, anchor: .top)
+                fokus = .frage
+            }
+            .onChange(of: meldung) {
+                if meldung != nil {
+                    scroll.scrollTo(Stelle.meldung, anchor: .center)
+                    fokus = .meldung
+                }
+            }
+            .onChange(of: weg.tipps) {
+                scroll.scrollTo(Stelle.hinweis, anchor: .center)
+                fokus = .hinweis
+            }
+        }
+        .onChange(of: phase) { if phase != .active { tastatur = nil } }
+        .alert(item: $wechsel) { wahl in
+            Alert(title: Text("Dieses Beispiel verlassen?"),
+                  message: Text("Deine Eingaben auf dieser Seite gehen verloren. Dein Blatt bleibt unverändert."),
+                  primaryButton: .default(Text("Weiter")) { umblättern(wahl) },
+                  secondaryButton: .cancel(Text("Bleiben")))
+        }
+    }
+
+    @ViewBuilder private var auftrag: some View {
+        if let q = weg.geschichte {
+            Text(q.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("sach-text")
+            Zielton(text: q.frage, fach: .mathematik, freigegeben: true) {}
+        } else {
+            Text("Dein Auftrag").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            if !blatt.auftrag.isEmpty { Text(blatt.auftrag) }
+            if !blatt.weg.isEmpty { Text("Dein erster Weg").font(.headline); Text(blatt.weg) }
+            if let daten = blatt.skizze, let bild = try? PKDrawing(data: daten) {
+                Image(uiImage: bild.image(from: CGRect(x: 0, y: 0, width: 240, height: 220), scale: 2))
+                    .resizable().scaledToFit().frame(maxWidth: 240)
+                    .accessibilityLabel("Deine Skizze vom Blatt")
+            }
+            Text("Du bestimmst, was die Zahlen bedeuten. Ich prüfe nur deine Rechnung. Den Text und das Bild kann ich nicht beurteilen.")
+                .font(.callout).accessibilityIdentifier("sach-grenze")
+        }
+        Divider()
+    }
+
+    @ViewBuilder private var schritte: some View {
+        Text(titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($fokus, equals: .frage).id(Stelle.frage)
+        switch weg.schritt {
+        case .anfang:
+            ForEach(Sachweg.Beginn.allCases, id: \.self) { wert in
+                Button(wert.text) { weg.anfangen(wert) }
+                    .accessibilityIdentifier("sach-anfang-" + wert.rawValue)
+            }
+        case .modell:
+            if let start = weg.beginn { Text(start.frage) }
+            ForEach(Sachmodell.allCases, id: \.self) { m in
+                Button { prüfen(weg.zuordnen(m)) } label: {
+                    Label(m.titel, systemImage: m.symbol)
+                }.accessibilityIdentifier("sach-modell-" + m.rawValue)
+            }
+        case .zahlen:
+            if let m = weg.modell {
+                Label(m.titel, systemImage: m.symbol).font(.headline)
+                feld(m.zuerst, $links, "sach-links")
+                feld(m.dann, $rechts, "sach-rechts")
+                if weg.eigene {
+                    Text("Wähle zwei ganze Anzahlen von 0 bis 9’999 in derselben Aufgabe. Beim Teilen darf kein Rest bleiben. Schreibe keine Telefonnummern.").font(.callout)
+                }
+                Button("Zuordnung prüfen") { prüfen(weg.einsetzen(links, rechts)) }
+                    .accessibilityIdentifier("sach-zuordnung")
+            }
+        case .zeichen:
+            if let m = weg.modell, let p = weg.paar {
+                Text(m.gesucht)
+                Text(p.erste + "  □  " + p.zweite + "  =  ?").font(.title.bold().monospacedDigit())
+                    .accessibilityLabel(p.erste + " welches Rechenzeichen " + p.zweite)
+                ForEach([Zahlenhilfe.Art.plus, .minus, .mal, .teilen], id: \.rawValue) { art in
+                    Button(art.rawValue + "  " + name(art)) { prüfen(weg.wählen(art)) }
+                        .accessibilityLabel(name(art)).accessibilityIdentifier("sach-zeichen-" + name(art))
+                }
+            }
+        case .ergebnis, .fertig:
+            rechnen
+        }
+    }
+
+    private var titel: String {
+        switch weg.schritt {
+        case .anfang: "Was hast du schon versucht?"
+        case .modell: "Was möchtest du herausfinden?"
+        case .zahlen: "Welche Zahl gehört wohin?"
+        case .zeichen: "Welches Zeichen passt hier?"
+        case .ergebnis: "Rechne in deinem Tempo"
+        case .fertig: "Die Rechnung stimmt"
+        }
+    }
+
+    private func name(_ art: Zahlenhilfe.Art) -> String {
+        switch art {
+        case .plus: "Plus"
+        case .minus: "Minus"
+        case .mal: "Mal"
+        case .teilen: "Geteilt"
+        }
+    }
+
+    private func feld(_ titel: String, _ wert: Binding<String>, _ id: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(titel).font(.headline)
+            TextField("Anzahl", text: wert)
+                .textFieldStyle(.roundedBorder).keyboardType(.numbersAndPunctuation)
+                .focused($tastatur, equals: id).autocorrectionDisabled()
+                .accessibilityLabel(Text(titel)).accessibilityIdentifier(id)
+                .onChange(of: wert.wrappedValue) { meldung = nil }
+        }
+    }
+
+    @ViewBuilder private var rechnen: some View {
+        if let h = weg.rechnung {
+            Text(h.aufgabe).font(.title.bold().monospacedDigit())
+                .accessibilityLabel(Text(Reisekarte.sprechtext(h.aufgabe, fach: .mathematik)))
+            if !weg.fertig {
+                feld(weg.modell?.gesucht ?? "Deine Zahl", $zahl, "sach-zahl")
+                Button("Meine Zahl prüfen") { prüfen(weg.prüfen(zahl)) }
+                    .accessibilityIdentifier("sach-pruefen")
+                if !weg.aufgedeckt {
+                    NavigationLink {
+                        ZahlenhilfeView(start: h.aufgabe).onAppear { weg.weiterrechnen() }
+                    } label: {
+                        Label("In kleinen Schritten rechnen", systemImage: "list.number")
+                    }.accessibilityIdentifier("sach-rechenhilfe")
+                    Button("Lösung zum Vergleichen zeigen") { tastatur = nil; meldung = nil; weg.zeigen() }
+                        .accessibilityIdentifier("sach-zeigen")
+                }
+            }
+            if let text = weg.vergleich, let probe = weg.kontrollfrage {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(text).font(.headline.monospacedDigit())
+                        .accessibilityLabel(Text(Reisekarte.sprechtext(text, fach: .mathematik)))
+                        .accessibilityIdentifier("sach-vergleich")
+                    if let q = weg.geschichte { Text("Antworte in einem Satz mit «" + q.einheit + "».") }
+                    Text(probe)
+                    Text("Gegenrechnung").font(.headline)
+                    Text(h.kontrolle).accessibilityLabel(Text(Reisekarte.sprechtext(h.kontrolle, fach: .mathematik)))
+                    Text(weg.hilfetext).font(.callout).accessibilityIdentifier("sach-hilfen")
+                    Zielton(text: text + ". " + probe + " Gegenrechnung. " + h.kontrolle,
+                            fach: .mathematik, freigegeben: true) {}
+                }.padding(16).background(Color.teal.opacity(0.11), in: RoundedRectangle(cornerRadius: 16))
+                if let neu = weg.andere {
+                    Button("Andere Geschichte · \(neu.klasse). Klasse") { wechsel = .andere }
+                        .accessibilityIdentifier("sach-andere")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var hilfen: some View {
+        if !weg.fertig {
+            if weg.tipps < weg.hilfen.count {
+                Button("Einen Tipp holen") { tastatur = nil; weg.helfen() }
+                    .accessibilityIdentifier("sach-tipp")
+            }
+            if weg.tipps > 0 {
+                let text = weg.hilfen.prefix(weg.tipps).joined(separator: " ")
+                Label(text, systemImage: "lightbulb")
+                    .accessibilityFocused($fokus, equals: .hinweis).id(Stelle.hinweis)
+                    .accessibilityIdentifier("sach-hinweis")
+                Zielton(text: text, fach: .mathematik, freigegeben: true) {}
+            }
+            if let m = weg.modell {
+                if weg.bild {
+                    Sachbild(modell: m, paar: weg.paar)
+                } else {
+                    Button("Zeig es mir") { tastatur = nil; weg.darstellen() }
+                        .accessibilityIdentifier("sach-bild")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var abschluss: some View {
+        Divider()
+        if weg.klasse == blatt.klasse && weg.beginn != nil && (blatt.hinweis == nil || blatt.hinweis == .leer) {
+            Button {
+                tastatur = nil
+                übernehmen(weg)
+            } label: {
+                Label("Aufs Blatt übernehmen", systemImage: "bookmark")
+            }.accessibilityIdentifier("sach-merken")
+            Text("Bestätigte Schritte und geöffnete Hilfen kommen auf dein Blatt. Eingaben in noch offenen Feldern gehen verloren. Speichere danach auf dem Blatt.")
+                .font(.callout)
+        } else if weg.klasse != blatt.klasse {
+            Text("Dieses Beispiel aus einer anderen Klasse bleibt nur hier. Dein Blatt gehört zur \(blatt.klasse). Klasse.").font(.callout)
+        }
+        if weg.beginn != nil {
+            Button("Den Weg neu beginnen") { wechsel = .neu }
+                .accessibilityIdentifier("sach-neu")
+        }
+        Button("Andere Aufgabe wählen") { wechsel = .liste }.accessibilityIdentifier("sach-liste")
+        Text("Beim Zurückgehen bleibt nur erhalten, was du bereits aufs Blatt übernommen hast. Die Textaufgabe zählt nicht für den Lernstand.")
+            .font(.callout).foregroundStyle(.secondary)
+    }
+
+    private func prüfen(_ befund: Sachweg.Befund) {
+        tastatur = nil
+        meldung = befund.meldung
+    }
+
+    private func umblättern(_ wahl: Wechsel) {
+        guard phase == .active else { return }
+        tastatur = nil
+        switch wahl {
+        case .liste: wechseln(nil)
+        case .neu: wechseln(Sachweg(klasse: weg.klasse, aufgabe: weg.aufgabe))
+        case .andere:
+            if let neu = weg.andere { wechseln(Sachweg(klasse: neu.klasse, aufgabe: neu.id)) }
+        }
+    }
+}
+
+/// Kleine Mengen sind abzählbar. Grössere werden als benannte
+/// Platzhalter dargestellt, ohne deren Fläche als Massstab auszugeben.
+@MainActor
+private struct Sachbild: View {
+    let modell: Sachmodell
+    let paar: Sachweg.Paar?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(modell.idee).font(.headline)
+            if let p = paar {
+                switch modell {
+                case .zusammen, .unterschied:
+                    reihe(modell.zuerst, p.a, symbol: "circle.fill")
+                    reihe(modell.dann, p.b, symbol: "square")
+                case .weg, .fehlen:
+                    reihe(modell.zuerst, p.a, symbol: "circle")
+                    reihe(modell.dann, p.b, symbol: modell == .weg ? "xmark" : "circle.fill")
+                case .gruppen:
+                    reihe(modell.zuerst, p.a, symbol: "rectangle")
+                    reihe(modell.dann, p.b, symbol: "circle.fill")
+                case .verteilen, .packen:
+                    reihe(modell.zuerst, p.a, symbol: "circle.fill")
+                    reihe(modell.dann, p.b, symbol: modell == .verteilen ? "rectangle" : "circle")
+                }
+            } else {
+                Label(modell.zuerst, systemImage: "circle")
+                Label(modell.dann, systemImage: "square")
+            }
+            Label(modell.gesucht, systemImage: "questionmark.diamond")
+        }.padding(14).background(Color.indigo.opacity(0.09), in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityIdentifier("sach-skizze")
+    }
+
+    private func reihe(_ titel: String, _ n: Int, symbol: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(titel + " · " + Zahlenhilfe.schreiben(n))
+            if (1...30).contains(n) {
+                ForEach(0..<((n+9)/10), id: \.self) { reihe in
+                    HStack(spacing: 3) {
+                        ForEach(0..<min(10, n - reihe * 10), id: \.self) { i in
+                            Image(systemName: symbol).font(.system(size: 13)).frame(width: 14, height: 16)
+                                .padding(.leading, i == 5 ? 5 : 0)
+                        }
+                    }.accessibilityHidden(true)
+                }
+            } else if n > 30 {
+                Text("\(n/10) Zehner und \(n%10) Einer").font(.callout)
+            }
+        }
     }
 }

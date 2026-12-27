@@ -28,7 +28,7 @@ public struct Zahlenhilfe: Equatable, Sendable {
 
     /// Nur vollständige Dreiergruppen. «1 2», Dezimalpunkte, beliebige
     /// Satzzeichen und verdeckte Zeichen werden nie stillschweigend entfernt.
-    private static func zahl(_ roh: String, vorzeichen: Bool) -> Int? {
+    static func zahl(_ roh: String, vorzeichen: Bool) -> Int? {
         guard roh.utf8.count <= 48 else { return nil }
         var text = roh.trimmingCharacters(in: .whitespaces)
         let negativ = text.first == "-" || text.first == "−"
@@ -177,6 +177,10 @@ public struct Zahlenhilfe: Equatable, Sendable {
         /// ausschliesslich eine neue Eingabe an einem kleinen Vergleichsfall.
         public func prüfen(_ text: String) -> Prüfung {
             guard let n = Zahlenhilfe.zahl(text, vorzeichen: true) else {
+                if soll == 405 {
+                    return .offen(Probe(art: .eingabe, frage: "Schreibe die Zahl 302 noch einmal.",
+                        erklärung: "Lass den Zehnerplatz nicht weg. Schreibe dort eine Null.", soll: 302))
+                }
                 return .offen(Probe(art: .eingabe, frage: "Schreibe die Zahl 405 noch einmal.",
                     erklärung: "Nur Ziffern eingeben. Der mittlere Platz bleibt mit einer Null besetzt.", soll: 405))
             }
@@ -213,6 +217,26 @@ public struct Zahlenhilfe: Equatable, Sendable {
                     probe = Probe(art: .rechnen, frage: "Wie viele ganze Dreiergruppen passen in 14?",
                                   erklärung: "4 × 3 = 12. Für eine fünfte Gruppe fehlen Steine.", soll: 4)
                 }
+            }
+            // Bei einer Rechenfrage darf die Gegenprobe nicht dieselbe
+            // Rechnung oder denselben Zielwert nochmals vorgeben.
+            if probe.soll == soll && (probe.art == .rechnen || probe.art == .auftrag) {
+                let anders: Probe
+                switch art {
+                case .plus:
+                    anders = Probe(art: probe.art, frage: "Zu 6 roten Perlen kommen 5 gelbe. Wie viele sind es?",
+                        erklärung: "Zuerst vier bis zur Zehn, dann eine weitere. Das gibt elf.", soll: 11)
+                case .minus:
+                    anders = Probe(art: probe.art, frage: "Von 12 Muscheln gehen 5 weg. Wie viele bleiben?",
+                        erklärung: "Zwei weg bis zur Zehn und noch drei weg. Sieben bleiben.", soll: 7)
+                case .mal:
+                    anders = Probe(art: probe.art, frage: "Wie viele Punkte haben 4 Reihen zu je 5?",
+                        erklärung: "Zwei Reihen haben zehn Punkte. Verdopple das für vier Reihen. Das gibt zwanzig.", soll: 20)
+                case .teilen:
+                    anders = Probe(art: probe.art, frage: "Wie viele volle Paare entstehen bei 11 Perlen?",
+                        erklärung: "Zehn Perlen machen fünf Paare. Eine Perle bleibt übrig.", soll: 5)
+                }
+                return .abweichung(Zahlenhilfe.schreiben(n), anders)
             }
             return .abweichung(Zahlenhilfe.schreiben(n), probe)
         }

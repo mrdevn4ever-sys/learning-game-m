@@ -2,6 +2,23 @@ import Testing
 import TaskEngine
 
 struct ZahlenhilfeTests {
+    @Test func zwischenfrageWiederholtNichtDieAufgabeOderDieGesuchteZahl() throws {
+        for (text, wert) in [("8 + 5", 13), ("6 × 7", 42), ("15 − 7", 8), ("14 ÷ 3", 4),
+                             ("9 + 3", 12), ("9 − 3", 6), ("3 × 4", 12), ("7 ÷ 2", 3)] {
+            let schritt = try #require(Zahlenhilfe(text)?.schritte(.direkt)?.first)
+            for falsch in ["11", "0", "-999"] {
+                guard case .abweichung(_, let probe) = schritt.prüfen(falsch) else {
+                    Issue.record("Keine Zwischenfrage zu \(text)")
+                    continue
+                }
+                #expect(probe.prüfen(String(wert)) == false)
+            }
+        }
+        let wert = try #require(Zahlenhilfe("400+5")?.schritte(.direkt)?.first)
+        guard case .offen(let probe) = wert.prüfen("A") else { Issue.record("Probe fehlt"); return }
+        #expect(probe.prüfen("405") == false)
+    }
+
     @Test func nurEindeutigeRechnungenMitVollstaendigenGruppen() throws {
         for s in ["9'151 - 2'966", "9’151 − 2’966", "9151-2966", "9 151 − 2 966",
                   "9\u{202f}151-2\u{00a0}966", " 9151-2966 "] {

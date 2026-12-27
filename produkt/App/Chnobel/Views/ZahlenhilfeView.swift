@@ -145,10 +145,21 @@ struct ZahlenhilfeView: View {
         Text("Gib zwei Zahlen von 0 bis 999'999 ein. Dazwischen gehört ein Zeichen wie +, −, × oder ÷. Für Mal geht auch * und für Teilen auch : oder /. Teile nur durch Zahlen grösser als 0.")
         hören("Schreibe deine Rechnung mit zwei ganzen Zahlen auf. Wähle danach Rechenwege anschauen. Oder tippe unten auf eine Beispielrechnung.")
         feld("Deine Rechnung", id: "eingabe", weiter: beginnen)
-        if ungültig { Text("Das kann ich noch nicht lesen. Schreibe zum Beispiel 9151-2966. Lass Wörter und das Gleichheitszeichen weg.") }
+        if ungültig {
+            if Rechenschritte(eingabe) != nil {
+                Text("Diese Rechnung kannst du unten bei den Rechenschritten öffnen.")
+            } else {
+                Text("Das kann ich noch nicht lesen. Schreibe zum Beispiel 9151-2966. Lass Wörter und das Gleichheitszeichen weg.")
+            }
+        }
         Button("Rechenwege anschauen") { beginnen() }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("zahlhilfe-beginnen")
+        NavigationLink {
+            RechenschritteView(start: Rechenschritte(eingabe) == nil ? "" : eingabe)
+        } label: {
+            Label("Klammern, Kommazahlen und mehrere Schritte", systemImage: "list.number")
+        }.accessibilityIdentifier("zahlhilfe-terme")
         Text("Oder probiere ein Beispiel").font(.headline)
         Group {
             beispiel("9'151 − 2'966", "minus")
@@ -387,6 +398,11 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
                     .accessibilityLabel(Text(Reisekarte.sprechtext(antwortTest, fach: .mathematik)))
                     .accessibilityFocused($fokus, equals: .probe)
             }
+            Button("Weg der Zwischenfrage zeigen") {
+                schreibt = nil
+                antwortTest = probe.erklärung
+                fokus = .probe
+            }.accessibilityIdentifier("zahlhilfe-gegenweg")
             vorlesen(probe.frage + " " + (antwortTest ?? ""))
         }
         .padding()
@@ -396,11 +412,414 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
     private func vergleichen(_ probe: Zahlenhilfe.Probe) {
         schreibt = nil
         if let passt = probe.prüfen(test) {
-            antwortTest = (passt ? "Das passt. " : "Schau noch einmal. ") + probe.erklärung +
-                (passt ? " Prüfe jetzt oben deine Rechnung." : " Probier die Zwischenfrage noch einmal.")
+            antwortTest = passt ? "Das passt. " + probe.erklärung + " Prüfe jetzt oben deine Rechnung."
+                : "Schau noch einmal. Probier die Zwischenfrage erneut oder lass dir ihren Weg zeigen."
         } else {
             antwortTest = "Schreibe nur eine ganze Zahl in das Feld."
         }
         fokus = .probe
+    }
+}
+
+/// Das Blatt wertet nur vorgelegte Zahlen aus. Entwürfe und Hilfen werden
+/// weder ins Journal noch in einen Elternbericht übernommen.
+@MainActor
+struct RechenschritteView: View {
+    private enum Feld { case rechnung, teil, wert }
+    private enum Abschnitt: Equatable { case wählen, rechnen, weiter, ende }
+    private enum Hilfe: Int { case keine, tipp, probe }
+
+    @Environment(\.scenePhase) private var phase
+    @State private var ausdruck: String
+    @State private var stand: [Rechenschritte]
+    @State private var schritte = [String]()
+    @State private var eigeneWahl = ""
+    @State private var optionen = false
+    @State private var auswahl: Rechenschritte.Teil?
+    @State private var antwort = ""
+    @State private var aufgedeckterSchritt = false
+    @State private var abschnitt = Abschnitt.wählen
+    @State private var hilfe = Hilfe.keine
+    @State private var geholfen = false
+    @State private var gezeigt = false
+    @State private var meldung = ""
+    @State private var notiz = Lernnotiz()
+    @FocusState private var fokus: Feld?
+    @AccessibilityFocusState private var kopf: Bool
+    @AccessibilityFocusState private var rückmeldung: Bool
+    @State private var seite = 0
+
+    init(start: String = "") {
+        let wert = Rechenschritte(start)
+        _stand = State(initialValue: wert.map { [$0] } ?? [])
+        _ausdruck = State(initialValue: wert?.aufgabe ?? "")
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let r = stand.last, let original = stand.first {
+                        if abschnitt == .ende {
+                            fertig(original)
+                        } else {
+                            titel(r.aufgabe)
+                            if abschnitt == .wählen { wahl(r) }
+                            else { rechnen(r) }
+                            if !schritte.isEmpty {
+                                DisclosureGroup("Bisherige Schritte") { bisher }
+                                Button("Letzten Schritt zurücknehmen") { zurück() }
+                                    .accessibilityIdentifier("term-zurueck")
+                            }
+                            Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+                        }
+                        Button("Rechnung ändern") { beginnen(nil, text: original.aufgabe) }
+                            .accessibilityIdentifier("term-aendern")
+                        Button("Neue Rechnung eingeben") { beginnen(nil) }
+                            .accessibilityIdentifier("term-neu")
+                    } else { eingabe }
+                    Text("Lass persönliche Angaben weg. Deine Rechnung und Skizze bleiben nur auf diesem Blatt, bis du es verlässt. Sie zählen nicht zum Lernstand.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .font(.title3)
+                .controlSize(.large)
+                .buttonStyle(.bordered)
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20).frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: seite) {
+                scroll.scrollTo("term-kopf", anchor: .top)
+                kopf = true
+            }
+            .onChange(of: meldung) {
+                if !meldung.isEmpty {
+                    scroll.scrollTo("term-rueckmeldung", anchor: .center)
+                    rückmeldung = true
+                }
+            }
+        }
+        .navigationTitle("Rechenschritte")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if fokus != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Tastatur schliessen") { fokus = nil }
+                }
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .onChange(of: phase) { if phase != .active { fokus = nil } }
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private func titel(_ text: String) -> some View {
+        Text(text).font(.title.bold().monospacedDigit())
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(Text(gesprochen(text)))
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($kopf)
+            .id("term-kopf")
+    }
+
+    private func gesprochen(_ text: String) -> String {
+        // Die Stimme darf Nullen unmittelbar nach dem Komma nicht übergehen.
+        var satz = ""
+        var komma = false
+        for zeichen in text {
+            if komma, let i = zeichen.wholeNumberValue, i < 10 {
+                let wörter = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
+                satz += " " + wörter[i]
+            } else {
+                komma = zeichen == "," && satz.last?.isNumber == true
+                if komma { satz += " Komma" }
+                else { satz.append(zeichen) }
+            }
+        }
+        let s = satz.replacingOccurrences(of: "(", with: " Klammer auf ")
+            .replacingOccurrences(of: ")", with: " Klammer zu ")
+            .replacingOccurrences(of: "−", with: " minus ")
+        return Reisekarte.sprechtext(s, fach: .mathematik)
+    }
+
+    private func ton(_ text: String) -> some View {
+        Zielton(text: gesprochen(text), fach: .mathematik, freigegeben: true) {}
+    }
+
+    private func feld(_ titel: String, id: String, wert: Binding<String>,
+                      art: Feld, senden: @escaping () -> Void) -> some View {
+        TextField(titel, text: wert)
+            .textFieldStyle(.roundedBorder)
+            .frame(minHeight: 44)
+            .keyboardType(.numbersAndPunctuation)
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .accessibilityLabel(Text(titel))
+            .accessibilityIdentifier("term-" + id)
+            .focused($fokus, equals: art)
+            .onSubmit(senden)
+            .onChange(of: wert.wrappedValue) { meldung = "" }
+    }
+
+    @ViewBuilder private var nachricht: some View {
+        if !meldung.isEmpty {
+            Text(meldung).font(.headline)
+                .accessibilityFocused($rückmeldung).accessibilityIdentifier("term-meldung")
+                .id("term-rueckmeldung")
+        }
+    }
+
+    @ViewBuilder private var eingabe: some View {
+        titel("Was möchtest du ausrechnen?")
+        Text("Schreibe deine Rechnung mit +, −, × oder ÷. Für Mal geht auch * und für Teilen der Doppelpunkt. Setze Klammern wie auf deinem Blatt.")
+        feld("Deine Rechnung", id: "eingabe", wert: $ausdruck, art: .rechnung, senden: öffnen)
+        Button("Rechnung öffnen", action: öffnen).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("term-beginnen")
+        nachricht
+        Text("Komma und Punkt bedeuten hier dasselbe. Für Tausender verwende 1'000. Ich kann bis zu sechs Ziffern vor und sechs nach dem Komma sowie acht Rechenzeichen lesen.")
+            .font(.callout)
+        ton("Schreibe eine Rechnung oder wähle ein Beispiel aus. Du kannst mit Klammern und Kommazahlen rechnen. " + meldung)
+        Text("Oder probiere ein Beispiel").font(.headline)
+        beispiel("2 + 3 × 4", id: "folge")
+        beispiel("(2 + 3) × 4", id: "klammer")
+        beispiel("(1,25 + 2,75) × (9 − 6)", id: "komma")
+        beispiel("1'000 − 5 ÷ 2", id: "teilen")
+    }
+
+    private func beispiel(_ text: String, id: String) -> some View {
+        Button(text) { beginnen(Rechenschritte(text)) }
+            .accessibilityLabel(Text(gesprochen(text)))
+            .accessibilityIdentifier("term-bsp-" + id)
+    }
+
+    @ViewBuilder private func wahl(_ r: Rechenschritte) -> some View {
+        Text("Wie weit bist du schon?").font(.headline)
+        Button("Ich habe ein Ergebnis für die ganze Rechnung") { wählen(nil) }
+            .accessibilityIdentifier("term-direkt")
+        if r.anzahl > 1 {
+            Text("Welche zwei Zahlen möchtest du zuerst verbinden? Schreibe die Teilrechnung wie oben, mit dem Zeichen dazwischen.")
+            feld("Meine Teilrechnung", id: "teilfeld", wert: $eigeneWahl, art: .teil) { prüfenWahl(r) }
+            Button("Diesen Schritt prüfen") { prüfenWahl(r) }
+                .accessibilityIdentifier("term-waehlen")
+            nachricht
+            if !optionen {
+                Button("Mögliche Schritte anzeigen") {
+                    fokus = nil
+                    geholfen = true
+                    optionen = true
+                }.accessibilityIdentifier("term-optionen")
+            } else {
+                Text(r.regel)
+                Text("Wähle einen der nächsten Schritte. Die Nummer gibt an, an welcher Stelle das Rechenzeichen von links steht.")
+                    .font(.callout)
+                ForEach(Array(r.teile.enumerated()), id: \.element.id) { i, teil in
+                    let nummer = r.position(teil) ?? teil.id
+                    Button("Zeichen \(nummer) · \(teil.aufgabe)") { wählen(teil) }
+                        .accessibilityLabel(Text("Rechenzeichen \(nummer). " + gesprochen(teil.aufgabe)))
+                        .accessibilityIdentifier("term-teil-\(i)")
+                }
+            }
+        } else {
+            Text("Jetzt bleibt eine Teilrechnung.").font(.headline)
+            if let t = r.teile.first {
+                Button("Letzten Schritt rechnen") { wählen(t) }
+                    .accessibilityIdentifier("term-teil-0")
+            }
+        }
+        ton(angabe(r))
+    }
+
+    private func angabe(_ r: Rechenschritte) -> String {
+        var s = r.aufgabe + ". Wie weit bist du schon? Du kannst das ganze Ergebnis prüfen."
+        if r.anzahl > 1 {
+            s += " Oder schreibe eine Teilrechnung mit zwei Zahlen. " + meldung
+            if optionen { s += " " + r.regel + " " + r.teile.map(\.aufgabe).joined(separator: ". ") }
+        }
+        return s
+    }
+
+    @ViewBuilder private func rechnen(_ r: Rechenschritte) -> some View {
+        let aufgabe = auswahl?.aufgabe ?? r.aufgabe
+        if auswahl != nil {
+            Text("Dein Schritt · " + aufgabe).font(.headline)
+                .accessibilityLabel(Text("Dein Schritt. " + gesprochen(aufgabe)))
+        }
+        if abschnitt == .weiter {
+            nachricht
+            Button("Mit diesem Wert weiter") { übernehmen(r) }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("term-weiter")
+            Button("Wert ändern") {
+                meldung = ""
+                aufgedeckterSchritt = false
+                abschnitt = .rechnen
+            }
+                .accessibilityIdentifier("term-korrigieren")
+            ton(meldung)
+        } else {
+            feld(auswahl == nil ? "Mein Ergebnis" : "Mein Zwischenwert",
+                 id: "antwort", wert: $antwort, art: .wert) { prüfen(r) }
+            Button("Zahl prüfen") { prüfen(r) }.buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("term-pruefen")
+            nachricht
+            hilfen(r)
+            ton(aufgabe + ". Welche Zahl erhältst du? " + meldung + " " + hilfetext(r))
+        }
+        Button("Anderen Weg wählen") { zurückZurWahl() }
+            .accessibilityIdentifier("term-wechsel")
+    }
+
+    @ViewBuilder private func hilfen(_ r: Rechenschritte) -> some View {
+        if hilfe == .keine {
+            Button("Einen Hinweis holen") {
+                fokus = nil
+                geholfen = true
+                hilfe = .tipp
+            }.accessibilityIdentifier("term-hinweis")
+        } else {
+            Text(hilfetext(r)).accessibilityLabel(Text(gesprochen(hilfetext(r))))
+            if hilfe == .tipp {
+                Button("Zeig es mir anders") { hilfe = .probe }
+                    .accessibilityIdentifier("term-zeigen")
+            } else {
+                Button(auswahl == nil ? "Den Lösungsweg aufdecken" : "Diese Teillösung aufdecken") {
+                    fokus = nil
+                    gezeigt = true
+                    if let t = auswahl {
+                        aufgedeckterSchritt = true
+                        meldung = "Aufgedeckt · " + t.aufgabe + " = " + t.ergebnis
+                        abschnitt = .weiter
+                    } else {
+                        abschnitt = .ende
+                        meldung = ""
+                        seite += 1
+                    }
+                }.accessibilityIdentifier("term-loesung")
+            }
+        }
+    }
+
+    private func hilfetext(_ r: Rechenschritte) -> String {
+        guard hilfe != .keine else { return "" }
+        if let t = auswahl {
+            return hilfe == .tipp ? t.tipp : t.tipp + " Prüfe mit der Lücke. " + t.probe
+        }
+        if hilfe == .tipp { return r.regel }
+        guard let t = r.teile.first else { return "" }
+        return r.regel + " Ein möglicher Anfang ist " + t.aufgabe + ". " + t.tipp
+    }
+
+    @ViewBuilder private var bisher: some View {
+        ForEach(schritte.indices, id: \.self) { i in
+            Text(schritte[i]).monospacedDigit().accessibilityLabel(Text(gesprochen(schritte[i])))
+        }
+    }
+
+    @ViewBuilder private func fertig(_ original: Rechenschritte) -> some View {
+        let zeile = original.aufgabe + " = " + original.ergebnis
+        titel("Am Ziel")
+        Text(zeile).font(.title2.bold().monospacedDigit())
+            .accessibilityLabel(Text(gesprochen(zeile))).accessibilityIdentifier("term-fertig")
+        if gezeigt {
+            Text("Du hast mindestens eine Lösung aufgedeckt.")
+        } else {
+            Text("Der Zahlenwert stimmt." + (geholfen ? " Du hast eine Hilfe geöffnet." : ""))
+        }
+        if !schritte.isEmpty {
+            Text("Verwendete Schritte").font(.headline)
+            bisher
+        }
+        DisclosureGroup("Einen ganzen Beispielweg vergleichen") {
+            ForEach(Array(original.beispiel.enumerated()), id: \.offset) { _, zeile in
+                Text(zeile).accessibilityLabel(Text(gesprochen(zeile)))
+            }
+        }
+        ton(zeile + ". Versuche jetzt eine andere Rechnung.")
+        if let neu = original.übung {
+            Button("Mit neuen Zahlen üben") { beginnen(neu) }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("term-ueben")
+        }
+    }
+
+    private func öffnen() {
+        fokus = nil
+        do { beginnen(try Rechenschritte.lesen(ausdruck)) }
+        catch { meldung = error.text }
+    }
+
+    private func beginnen(_ r: Rechenschritte?, text: String = "") {
+        stand = r.map { [$0] } ?? []
+        ausdruck = r?.aufgabe ?? text
+        schritte = []
+        geholfen = false
+        gezeigt = false
+        notiz = Lernnotiz()
+        zurückZurWahl()
+    }
+
+    private func zurückZurWahl() {
+        abschnitt = .wählen
+        auswahl = nil
+        aufgedeckterSchritt = false
+        eigeneWahl = ""
+        antwort = ""
+        optionen = false
+        meldung = ""
+        hilfe = .keine
+        fokus = nil
+        seite += 1
+    }
+
+    private func wählen(_ t: Rechenschritte.Teil?) {
+        auswahl = t
+        abschnitt = .rechnen
+        meldung = ""
+        fokus = nil
+        seite += 1
+    }
+
+    private func prüfenWahl(_ r: Rechenschritte) {
+        fokus = nil
+        let treffer = r.passend(eigeneWahl)
+        if treffer.count == 1 { wählen(treffer[0]); return }
+        if treffer.count > 1 {
+            meldung = "Dieser Schritt kommt mehrfach vor. Wähle in der Liste die Stelle."
+            optionen = true
+            geholfen = true
+        } else {
+            meldung = "Ich kann den Schritt hier nicht eindeutig zuordnen. Prüfe die Klammern und die Reihenfolge. Andere Rechenwege kannst du auf der Skizze zeigen."
+        }
+    }
+
+    private func prüfen(_ r: Rechenschritte) {
+        fokus = nil
+        if let t = auswahl {
+            if t.prüfen(antwort) == true {
+                meldung = "Der Wert passt. " + t.aufgabe + " = " + t.ergebnis
+                abschnitt = .weiter
+            } else { meldung = t.rückmeldung(antwort) }
+        } else if r.prüfen(antwort) == true {
+            meldung = ""
+            abschnitt = .ende
+            seite += 1
+        } else { meldung = r.rückmeldung(antwort) }
+    }
+
+    private func übernehmen(_ r: Rechenschritte) {
+        guard abschnitt == .weiter, let t = auswahl,
+              let neu = r.ersetzen(t, durch: aufgedeckterSchritt ? t.ergebnis : antwort) else { return }
+        schritte.append(t.aufgabe + " = " + t.ergebnis)
+        stand.append(neu)
+        zurückZurWahl()
+        if neu.fertig { abschnitt = .ende }
+    }
+
+    private func zurück() {
+        guard stand.count > 1, !schritte.isEmpty else { return }
+        stand.removeLast()
+        schritte.removeLast()
+        zurückZurWahl()
     }
 }

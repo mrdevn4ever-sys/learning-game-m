@@ -260,17 +260,13 @@ private struct Übungsgerät: View {
                 Label("Fuchs · Mond, Baum", systemImage: "moon.stars")
                 Label("Hase · Baum, Mond", systemImage: "hare")
             }
-            Text(modell.anzeige).font(.title3.bold()).accessibilityIdentifier("labor-anzeige")
+            Text(verbatim: modell.anzeige)
+                .font(.title3.bold())
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(verbatim: modell.anzeige))
+                .accessibilityIdentifier("labor-anzeige")
                 .accessibilityFocused($anzeigeAktiv)
                 .onChange(of: rücksprung) { anzeigeAktiv = true }
-            if modell.programm == .stempel && !modell.menü {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 40))]) {
-                    ForEach(modell.stempel.indices, id: \.self) { i in
-                        Image(systemName: modell.stempel[i] == .stern ? "star.fill" : "circle")
-                            .font(.title).foregroundStyle(.indigo)
-                    }
-                }.accessibilityHidden(true)
-            }
             if modell.hilfe {
                 Text(hilfetext)
                     .accessibilityIdentifier("labor-filterhilfe")
@@ -285,6 +281,16 @@ private struct Übungsgerät: View {
                     .accessibilityValue(Text(taste == .hilfe ? (modell.hilfe ? "Geöffnet" : "Geschlossen") : ""))
                     .accessibilityIdentifier("labor-taste-" + taste.rawValue)
                 }
+            }
+            // Das erste und jedes weitere Zeichen dürfen die bedienten
+            // Stempeltasten nicht nach unten schieben.
+            if modell.programm == .stempel && !modell.menü {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 40))]) {
+                    ForEach(modell.stempel.indices, id: \.self) { i in
+                        Image(systemName: modell.stempel[i] == .stern ? "star.fill" : "circle")
+                            .font(.title).foregroundStyle(.indigo)
+                    }
+                }.accessibilityHidden(true)
             }
             Text("«Neu» setzt nur dieses Modell zurück.").font(.footnote)
         }

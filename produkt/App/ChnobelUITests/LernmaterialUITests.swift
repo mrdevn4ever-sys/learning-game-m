@@ -618,8 +618,15 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-labor", app)
         tippe("labor-MI.2.3.a", app)
         XCTAssertTrue(finde("labor-anzeige", app).label.contains("Gerät aus"))
-        for name in ["Einschalten", "Stempel", "Kreis", "Stern", "Kreis"] {
+        let anzeige = element("labor-anzeige", app)
+        for (name, erwartet) in [("Einschalten", "Gerät an · Wähle ein Programm."),
+                                  ("Stempel", "Stempel · leeres Blatt"),
+                                  ("Kreis", "Stempel · Kreis"),
+                                  ("Stern", "Stempel · Kreis, Stern"),
+                                  ("Kreis", "Stempel · Kreis, Stern, Kreis")] {
             tippe("labor-taste-" + name, app)
+            XCTAssertTrue(anzeige.wait(for: \.label, toEqual: erwartet, timeout: 8),
+                          "Nach \(name) erwartet «\(erwartet)», angezeigt «\(anzeige.label)»")
         }
         XCTAssertTrue(finde("labor-anzeige", app).label.contains("Kreis, Stern, Kreis"))
         tippe("labor-taste-Beenden", app)
@@ -864,6 +871,66 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("ziel-hilfe-2", app).exists)
         XCTAssertFalse(element("ziel-bild", app).exists)
         XCTAssertTrue(finde("ziel-eingabe", app).exists)
+    }
+
+    @MainActor func testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-sach", app)
+        tippe("sach-geschichte-k1-1a", app)
+        tippe("sach-anfang-suchen", app)
+        tippe("sach-modell-weg", app)
+        XCTAssertTrue(finde("sach-meldung", app).label.contains("Prüfe"))
+        XCTAssertFalse(element("sach-vergleich", app).exists)
+        tippe("sach-modell-zusammen", app)
+        eingeben("sach-links", "5", app)
+        eingeben("sach-rechts", "4", app)
+        tippe("sach-zuordnung", app)
+        tippe("sach-bild", app)
+        tippe("sach-merken", app)
+        XCTAssertTrue(finde("haus-sach-weiter", app).exists)
+        tippe("haus-sichern", app)
+        XCTAssertTrue(finde("haus-status", app).label.contains("gespeichert"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-oeffnen", app)
+        tippe("haus-sach-weiter", app)
+        XCTAssertTrue(finde("sach-skizze", app).exists)
+        XCTAssertFalse(element("sach-vergleich", app).exists)
+        tippe("sach-zeichen-Plus", app)
+        eingeben("sach-zahl", "9", app)
+        tippe("sach-pruefen", app)
+        XCTAssertTrue(finde("sach-vergleich", app).label.contains("= 9"))
+        XCTAssertTrue(finde("sach-hilfen", app).label.contains("Rückfrage"))
+        tippe("sach-andere", app)
+        let weiter = app.alerts.buttons["Weiter"]
+        XCTAssertTrue(weiter.waitForExistence(timeout: 8))
+        weiter.tap()
+        XCTAssertTrue(finde("sach-anfang-suchen", app).exists)
+        XCTAssertTrue(finde("sach-text", app).label.contains("Perlen"))
+        XCTAssertFalse(element("sach-vergleich", app).exists)
+    }
+
+    @MainActor func testMehrteiligeRechnungMitFreiemMalSchritt() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-terme", app)
+        tippe("term-bsp-folge", app)
+        XCTAssertFalse(element("term-fertig", app).exists)
+        eingeben("term-teilfeld", "3 * 4", app)
+        tippe("term-waehlen", app)
+        eingeben("term-antwort", "12", app)
+        tippe("term-pruefen", app)
+        tippe("term-weiter", app)
+        tippe("term-direkt", app)
+        eingeben("term-antwort", "14", app)
+        tippe("term-pruefen", app)
+        XCTAssertTrue(finde("term-fertig", app).label.contains("14"))
+        tippe("term-ueben", app)
+        XCTAssertTrue(finde("term-direkt", app).exists)
+        XCTAssertFalse(element("term-fertig", app).exists)
     }
 
     @MainActor func testHomeworkSheetRequiresExplicitSavingOpeningAndDeletion() {

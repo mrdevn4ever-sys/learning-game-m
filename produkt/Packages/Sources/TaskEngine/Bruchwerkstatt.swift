@@ -5,6 +5,8 @@ import Foundation
 public struct Bruchwerkstatt: Sendable, Equatable {
     public enum Fehler: String, Error, Sendable {
         case schreibweise = "Schreibe zwei Zahlen mit einem Rechenzeichen dazwischen, zum Beispiel 1/4 + 1/3. Mindestens eine Zahl muss ein Bruch sein."
+        case bruchstriche = "Welche Zahlen gehören zusammen? Wenn du zwei Brüche teilen möchtest, setze das Zeichen ÷ dazwischen. Zum Beispiel 1/2 ÷ 3/4."
+        case vergleich = "Möchtest du vergleichen oder rechnen? Zum Vergleichen schreibst du zum Beispiel «Vergleiche 1/2 und 3/4». Für eine Rechnung lasse «Vergleiche» weg."
         case zuGross = "Nimm Zahlen bis 99 und Nenner von 1 bis 24. Setze ein Minus vor den Bruch."
         case nennerNull = "Unter dem Bruchstrich darf keine Null stehen. Du kannst ein Ganzes nicht in null gleiche Teile zerlegen."
         case divisionDurchNull = "Der zweite Bruch ist null. Durch null kannst du nicht teilen. Wähle einen anderen zweiten Bruch."
@@ -115,6 +117,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
     public init(_ eingabe: String) throws(Fehler) {
         guard eingabe.utf8.count <= 160 else { throw .schreibweise }
         var text = eingabe.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        let vergleich = text.hasPrefix("vergleiche ")
         for anfang in ["wie viel ist ", "wieviel ist ", "was ist ", "vergleiche "] where text.hasPrefix(anfang) {
             text.removeFirst(anfang.count)
             break
@@ -132,6 +135,13 @@ public struct Bruchwerkstatt: Sendable, Equatable {
         let b = try leser.bruch()
         if klammer && !leser.nimm(")") { throw .schreibweise }
         guard leser.ende, leser.anzahlBrüche > 0, !slash || leser.anzahlBrüche == 2 else { throw .schreibweise }
+        if vergleich && operation != .vergleichen { throw .vergleich }
+        // Nur ein klar abgesetzter Strich kann zugleich mit anderen
+        // Schrägstrichen die Division zweier Brüche bezeichnen.
+        if slash && !klammer && text.filter({ $0 == "/" }).count > 1 {
+            let teile = text.split(whereSeparator: \.isWhitespace)
+            guard teile.count == 3, teile[1] == "/" else { throw .bruchstriche }
+        }
         if operation == .geteilt && b.zähler == 0 { throw .divisionDurchNull }
         links = a
         rechts = b

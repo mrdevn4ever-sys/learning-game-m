@@ -169,6 +169,65 @@ struct MesshilfeTests {
         try prüfe(aufgabe(.gewicht, "0.000001", ""), ["1000 g", "0,001 g"])
     }
 
+    @Test func grossUndKleinBeiVorsilbenNichtVertauschen() throws {
+        let fälle: [(Messhilfe.Art, Messhilfe.Einheit, Messhilfe.Einheit, String, String)] = [
+            (.gewicht, .g, .mg, "1000 mg", "1000 Mg"),
+            (.laenge, .m, .mm, "1000 mm", "1000 Mm"),
+            (.inhalt, .l, .ml, "1000 mL", "1000 ML"),
+            (.inhalt, .l, .dl, "10 dL", "10 DL"),
+            (.inhalt, .l, .cl, "100 cL", "100 CL")
+        ]
+        for (art, von, nach, erwartet, anders) in fälle {
+            var e = Eingabe(art)
+            e.von = von
+            e.nach = nach
+            e.eins = "1"
+            let rechnung = try e.aufgabe()
+            for schritt in rechnung.schritte {
+                #expect(schritt.prüfen(erwartet).passend)
+                guard case .format = schritt.prüfen(anders) else {
+                    Issue.record("Mehrdeutiges Kürzel angenommen · \(anders)")
+                    continue
+                }
+            }
+            e.von = nach
+            e.nach = von
+            e.eins = anders
+            let falsch = e
+            #expect(throws: Messhilfe.Fehler.self) { try falsch.aufgabe() }
+            e.eins = erwartet
+            let umkehrung = try e.aufgabe()
+            #expect(umkehrung.abschliessen("1 " + von.name.uppercased(), mit: nil).passend)
+        }
+    }
+
+    @Test func vorbereitenImDirektenWegVeraetWederTagNochRappen() throws {
+        let abend = try aufgabe(.ankunft, "22:00", "119")
+        let nacht = try aufgabe(.ankunft, "22:00", "120")
+        let hilfe = try #require(abend.schritte.last?.ansatz)
+        #expect(nacht.schritte.last?.ansatz == hilfe)
+        #expect(!hilfe.contains("1439"))
+        #expect(abend.bild.dropLast() == nacht.bild.dropLast())
+        #expect(abend.schritte.last?.lösung != nacht.schritte.last?.lösung)
+        let geld = try aufgabe(.zusammen, "3.25", "4.55")
+        let kasse = try aufgabe(.wechsel, "3.25", "4.55")
+        let rappenhilfe = try #require(geld.schritte.last?.ansatz)
+        #expect(kasse.schritte.last?.ansatz == rappenhilfe)
+        #expect(!rappenhilfe.contains("780") && !rappenhilfe.contains("130"))
+    }
+
+    @Test func keineGesprocheneMultiplikationAmGeldbetragOderAnMitternacht() throws {
+        for art in [Messhilfe.Art.zusammen, .wechsel] {
+            let rechnung = try aufgabe(art, "3.25", "4.55")
+            let lösung = try #require(rechnung.schritte.last?.lösung)
+            let ton = Reisekarte.sprechtext(lösung, fach: .mathematik)
+            #expect(!ton.contains(" mal ") && ton.contains("Franken"))
+        }
+        let nacht = try aufgabe(.dauer, "22:00", "03:00", morgen: true)
+        let text = Reisekarte.sprechtext(nacht.bild.joined(separator: ". "), fach: .mathematik)
+        #expect(!text.contains(" mal ") && text.contains("Mitternacht"))
+    }
+
     @Test func einheitenUndGrenzen() throws {
         var e = Eingabe(.gewicht)
         e.eins = "999'999.999999999"

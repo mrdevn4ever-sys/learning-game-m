@@ -69,6 +69,15 @@ public struct Messhilfe: Sendable, Equatable {
             }
         }
 
+        /// Bei den Kurzzeichen kann ein Grossbuchstabe den Zahlenwert
+        /// verändern. Für Liter sind sowohl l als auch L gebräuchlich.
+        fileprivate func bezeichnetDurch(_ wort: String) -> Bool {
+            if wort == rawValue { return true }
+            if familie == .inhalt && wort == String(rawValue.dropLast()) + "L" { return true }
+            let lang = wort.lowercased()
+            return lang == name.lowercased() || (self == .t && lang == "tonnen")
+        }
+
         fileprivate func zeigen(_ wert: Int) -> String {
             let ganz = Messhilfe.zahl(wert / grösse)
             let rest = wert % grösse
@@ -292,7 +301,7 @@ public struct Messhilfe: Sendable, Equatable {
                 hinweis = "Ein ganzer Tag hat 24 mal 60 Minuten. Prüfe, ob die Fahrt über Mitternacht führt."
             case .mass(let e):
                 guard let (n, geschrieben) = Messhilfe.menge(text, einheit: e) else {
-                    return .format("Schreibe den Wert in \(e.rawValue). Prüfe die Einheit und die Nachkommastellen.")
+                    return .format("Schreibe den Wert in \(e.rawValue). Prüfe die Gross- und Kleinschreibung der Einheit und die Nachkommastellen.")
                 }
                 if geschrieben != e {
                     let gleich = n == wert ? "Die Menge stimmt. " : ""
@@ -394,7 +403,8 @@ public struct Messhilfe: Sendable, Equatable {
                            verwechslung: fr * 60 + rp)
         }
         let rechnung = plus ? "\(Self.zahl(a)) + \(Self.zahl(b))" : "\(Self.zahl(max(a,b))) − \(Self.zahl(min(a,b)))"
-        let ergebnis = plus ? "Gesamtpreis" : a == b ? "Genau bezahlt" : a > b ? "Es fehlen" : "Zurück gibt es"
+        let ergebnis = plus ? "Der Gesamtpreis beträgt" :
+            a == b ? "Genau bezahlt. Der Unterschied beträgt" : a > b ? "Es fehlen" : "Zurück gibt es"
         schritte = [
             umtausch(a, links), umtausch(b, rechts),
             Schritt(plus ? "Wie hoch ist der Gesamtpreis in Rappen?" : "Wie gross ist der Unterschied in Rappen?", .rappen, ziel,
@@ -403,8 +413,8 @@ public struct Messhilfe: Sendable, Equatable {
                     "\(rechnung) = \(Self.zahl(ziel)) Rappen."),
             Schritt(plus ? "Wie viel kosten beide Dinge zusammen in Franken?" : "Wie gross ist der Unterschied in Franken?", .franken, ziel,
                     "Tausche je 100 Rappen in einen Franken um.",
-                    "Wie viele volle Hunderter stecken in \(Self.zahl(ziel)) Rappen?",
-                    "\(ergebnis) · \(Self.geld(ziel)).")
+                    "Bilde aus deinem Ergebnis in Rappen volle Hunderter. Was bleibt für die beiden Stellen nach dem Punkt?",
+                    "\(ergebnis) \(Self.geld(ziel)).")
         ]
     }
 
@@ -427,7 +437,13 @@ public struct Messhilfe: Sendable, Equatable {
         if volleStunde < ende {
             let zwischenzeit = Self.uhr(volleStunde % 1_440)
             strahl.append("Bis \(zwischenzeit) Uhr sind es \(volleStunde - start) Minuten.")
-            if volleStunde < 1_440 && wechsel == 1 { strahl.append("Mitternacht · 00:00 Uhr") }
+            if volleStunde < 1_440 {
+                if reise {
+                    strahl.append("Vom Start bis Mitternacht sind es \(abstand) Minuten.")
+                } else if wechsel == 1 {
+                    strahl.append("Mitternacht um 00:00 Uhr")
+                }
+            }
         }
         strahl.append(reise ? "Ankunft nach insgesamt \(dauer) Minuten?" : "\(bis) Uhr \(tag)")
         bild = strahl
@@ -438,7 +454,6 @@ public struct Messhilfe: Sendable, Equatable {
                               verwechslung: start / 60 * 100 + start % 60)
         if reise {
             let rest = ende % 1_440
-            let abzug = wechsel == 1 ? "Ziehe 1'440 Minuten für den ersten Tag ab." : "Bleibe im selben Tag."
             schritte = [
                 anfang,
                 Schritt("Wie viele Minuten sind von der ersten Mitternacht bis zur Ankunft vergangen?", .minuten, ende,
@@ -450,7 +465,7 @@ public struct Messhilfe: Sendable, Equatable {
                         "Du kommst \(tag) an."),
                 Schritt("Um welche Uhrzeit kommst du an?", .uhr, rest,
                         "Bilde aus 60 Minuten immer eine Stunde.",
-                        "\(abzug) Teile die übrigen \(rest) Minuten durch 60.",
+                        "Sind es seit dem Tagesbeginn mindestens 1'440 Minuten? Dann ziehe 1'440 ab. Teile die Minuten des Ankunftstags durch 60.",
                         "\(rest) Minuten sind \(rest / 60) Stunden und \(rest % 60) Minuten. Du kommst \(tag) um \(bis) Uhr an.")
             ]
         } else {
@@ -494,7 +509,8 @@ public struct Messhilfe: Sendable, Equatable {
         schritte = [
             Schritt("Wie viele \(klein.rawValue) sind 1 \(gross.rawValue)?", .mass(klein), gross.grösse,
                     "Gehe von der grösseren Einheit zur kleineren.",
-                    "Nutze die Leiter. Gehst du dort in Gegenrichtung, wird aus Teilen Malnehmen.",
+                    kleiner ? "Folge der Leiter. Multipliziere alle Faktoren auf dem Weg." :
+                        "Gehe die Leiter rückwärts. Multipliziere dabei mit den Zahlen, durch die du auf dem Hinweg teilst.",
                     "1 \(gross.rawValue) = \(Self.zahl(faktor)) \(klein.rawValue)."),
             Schritt("Welcher Wert gehört zu \(nach.rawValue)?", .mass(nach), wert,
                     kleiner ? "Die Zieleinheit ist kleiner. Wie viele kleine Einheiten ergeben eine grosse?" :
@@ -549,13 +565,11 @@ public struct Messhilfe: Sendable, Equatable {
 
     private static func menge(_ roh: String, einheit: Einheit) -> (Int, Einheit)? {
         guard roh.utf8.count <= 64 else { return nil }
-        var text = roh.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        var text = roh.trimmingCharacters(in: .whitespacesAndNewlines)
         var e = einheit
         if let ende = text.last, ende.isLetter {
             let wort = String(text.reversed().prefix(while: \.isLetter).reversed())
-            guard let gewählt = einheit.familie.einheiten.first(where: {
-                $0.rawValue == wort || $0.name.lowercased() == wort || ($0 == .t && wort == "tonnen")
-            }) else { return nil }
+            guard let gewählt = einheit.familie.einheiten.first(where: { $0.bezeichnetDurch(wort) }) else { return nil }
             e = gewählt
             text = text.dropLast(wort.count).trimmingCharacters(in: .whitespaces)
         }

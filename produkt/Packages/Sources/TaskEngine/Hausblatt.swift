@@ -5,7 +5,12 @@ import Foundation
 public struct Hausblatt: Codable, Sendable, Equatable {
     public let kanton: Reisekanton
     public let klasse: Int
-    public var auftrag = ""
+    public var auftrag = "" {
+        didSet {
+            if auftrag != oldValue && sachweg?.eigene == true { sachweg = nil }
+        }
+    }
+    public var sachweg: Sachweg?
     public var weg = ""
     public var fassung = ""
     public var skizze: Data?
@@ -18,7 +23,7 @@ public struct Hausblatt: Codable, Sendable, Equatable {
     }
 
     public var leer: Bool {
-        skizze == nil && [auftrag, weg, fassung].allSatisfy {
+        sachweg == nil && skizze == nil && [auftrag, weg, fassung].allSatisfy {
             $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
     }
@@ -48,6 +53,7 @@ public struct Hausblatt: Codable, Sendable, Equatable {
 
     public var hinweis: Hinweis? {
         guard (1...6).contains(klasse), thema == nil || lektion != nil else { return .ungültig }
+        if let sachweg, !sachweg.gültig || sachweg.klasse != klasse { return .ungültig }
         if leer { return .leer }
         guard auftrag.utf8.count <= 640, auftrag.count <= 160,
               weg.utf8.count <= 2_400, weg.count <= 600,
@@ -157,7 +163,11 @@ public struct Hausablage: Sendable {
     }
 
     private func passt(_ blatt: Hausblatt, lesen: Bool = false) -> Bool {
-        if fach == .hausaufgaben { return true }
+        if fach == .hausaufgaben {
+            guard let s = blatt.sachweg else { return true }
+            return s.klasse == blatt.klasse && s.gültig
+        }
+        guard blatt.sachweg == nil else { return false }
         guard blatt.skizze == nil, blatt.schlüssel == nil, blatt.thema == nil,
               ![blatt.weg, blatt.fassung].allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
         else { return false }

@@ -1,0 +1,338 @@
+[
+  {
+    "frage": "Das Bilderbuch hat 28 Seiten. Die Tiergeschichte hat 42 Seiten. Wie viele Seiten hat die Tiergeschichte mehr?",
+    "soll": 14,
+    "einheit": "Seiten",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Eine Folge eines Hörspiels dauert 35 Minuten. Die ganze Reihe hat 8 gleich lange Folgen. Wie viele Minuten dauern alle Folgen zusammen?",
+    "soll": 280,
+    "einheit": "Minuten",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Grundstück misst 9600 Quadratmeter. Davon werden 3874 Quadratmeter für einen Park abgetrennt. Wie viele Quadratmeter bleiben übrig?",
+    "soll": 5726,
+    "einheit": "Quadratmeter",
+    "modell": "weg",
+    "einwand": ""
+  },
+  {
+    "frage": "Beim Puppentheater sitzen 38 Gäste vorne. Die übrigen 34 Gäste sitzen hinten. Wie viele Gäste sind im Publikum?",
+    "soll": 72,
+    "einheit": "Gäste",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "Für das Schulfest gibt es 216 Eintrittskarten. Davon wurden 69 verkauft. Wie viele Karten sind noch zu haben?",
+    "soll": 147,
+    "einheit": "Karten",
+    "modell": "weg",
+    "einwand": ""
+  },
+  {
+    "frage": "Du verteilst 24 Nüsse gleichmässig auf 4 Säckchen. Wie viele Nüsse kommen in jedes Säckchen?",
+    "soll": 6,
+    "einheit": "Nüsse",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Jedes Haus einer Siedlung hat 32 Fenster. Zur Siedlung gehören 18 solcher Häuser. Wie viele Fenster sind es insgesamt?",
+    "soll": 576,
+    "einheit": "Fenster",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf dem Zaun sitzen 15 Vögel. 7 fliegen weg. Wie viele sitzen noch da?",
+    "soll": 8,
+    "einheit": "Vögel",
+    "modell": "weg",
+    "einwand": ""
+  },
+  {
+    "frage": "Im Korb sind 9 Äpfel. Du nimmst 3 heraus. Wie viele Äpfel bleiben im Korb?",
+    "soll": 6,
+    "einheit": "Äpfel",
+    "modell": "weg",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Zug fährt an 24 Tagen jeweils gleich weit. Insgesamt legt er 6552 Kilometer zurück. Wie viele Kilometer fährt er pro Tag?",
+    "soll": 273,
+    "einheit": "Kilometer",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Für ein grosses Mosaik braucht die Klasse 350 Kleber. Sie hat schon 176 gesammelt. Wie viele Kleber fehlen noch?",
+    "soll": 174,
+    "einheit": "Kleber",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Eine Mosterei verteilt 8475 Milliliter Apfelsaft gleichmässig auf 75 Probierflaschen. Wie viele Milliliter enthält jede Flasche?",
+    "soll": 113,
+    "einheit": "Milliliter",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Getränkeladen bekommt 6 Harassen mit je 24 Flaschen. Wie viele Flaschen werden geliefert?",
+    "soll": 144,
+    "einheit": "Flaschen",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "In der Backstube stehen 25 Bleche mit je 48 Guetzli zum Auskühlen. Wie viele Guetzli sind auf den Blechen?",
+    "soll": 1200,
+    "einheit": "Guetzli",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Der Verein braucht 9000 Franken für eine neue Bühne. Bei der Sammelaktion sind 5638 Franken eingegangen. Wie viele Franken fehlen noch?",
+    "soll": 3362,
+    "einheit": "Franken",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf die Torte sollen 10 Kerzen. 6 stehen schon darauf. Wie viele fehlen noch?",
+    "soll": 4,
+    "einheit": "Kerzen",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Lastwagen liefert 2879 Kilogramm Kies ab. Vor dem Abladen hatte er 8124 Kilogramm Kies geladen. Wie viele Kilogramm Kies bleiben auf dem Wagen?",
+    "soll": 5245,
+    "einheit": "Kilogramm",
+    "modell": "weg",
+    "einwand": ""
+  },
+  {
+    "frage": "Am Band sind 8 rote und 6 gelbe Perlen. Wie viele Perlen hat das Band?",
+    "soll": 14,
+    "einheit": "Perlen",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf dem Mondbild sind 9 Sterne. Auf dem Waldbild sind 13. Wie viele Sterne hat das Mondbild weniger?",
+    "soll": 4,
+    "einheit": "Sterne",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Im Blumenladen stehen 72 Tulpen. Je 9 Tulpen kommen in einen Strauss. Wie viele ganze Sträusse entstehen daraus?",
+    "soll": 8,
+    "einheit": "Sträusse",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf eine Albumseite passen 12 Fotos. Du klebst 156 Fotos ein und füllst jede Seite ganz. Wie viele Seiten brauchst du?",
+    "soll": 13,
+    "einheit": "Seiten",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Für die Bastelstunde gibt es 5 Tische und 35 Blätter. Jeder Tisch bekommt gleich viele. Wie viele Blätter sind das pro Tisch?",
+    "soll": 7,
+    "einheit": "Blätter",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Die Solaranlage am Hang liefert 8036 Kilowattstunden im Jahr, die im Tal 5978. Wie viele Kilowattstunden weniger liefert die Anlage im Tal pro Jahr?",
+    "soll": 2058,
+    "einheit": "Kilowattstunden",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Für jede Reihe der Tribüne sind 204 Sitze vorgesehen. Insgesamt werden 9792 Sitze genau so aufgestellt. Wie viele Reihen entstehen?",
+    "soll": 48,
+    "einheit": "Reihen",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Für das rote Plakat stimmen 6487 Personen, für das blaue 9173. Jede Person hat eine Stimme. Wie viele Stimmen Vorsprung hat das blaue Plakat?",
+    "soll": 2686,
+    "einheit": "Stimmen",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "An der Baustelle liegen 4875 Meter Kabel bereit. Benötigt werden insgesamt 6250 Meter. Wie viele Meter Kabel fehlen noch?",
+    "soll": 1375,
+    "einheit": "Meter",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf jede Palette passen 925 Kilogramm Papier. Im Lager stehen 78 voll beladene Paletten. Wie viele Kilogramm Papier lagern darauf?",
+    "soll": 72150,
+    "einheit": "Kilogramm",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Die Badi zählt im Juni 3765 Besuche und im Juli 4128. Wie viele Besuche mehr gab es im Juli?",
+    "soll": 363,
+    "einheit": "Besuche",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Im Hof stehen 7 Dreiräder. Jedes hat 3 Räder. Wie viele Räder haben alle Dreiräder zusammen?",
+    "soll": 21,
+    "einheit": "Räder",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Die Klasse gibt am Montag 27 Bücher zurück und am Dienstag 16. Wie viele Bücher bringt sie an beiden Tagen zusammen zurück?",
+    "soll": 43,
+    "einheit": "Bücher",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf dem See sind 5 Enten. 4 Enten kommen dazu. Wie viele Enten sind es jetzt?",
+    "soll": 9,
+    "einheit": "Enten",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "Das Versandlager bündelt 9072 Hefte zu Paketen mit je 144 Heften. Wie viele vollständige Pakete entstehen?",
+    "soll": 63,
+    "einheit": "Pakete",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Die Werkgruppe verteilt 864 Glasperlen gleichmässig auf 12 Dosen. Wie viele Perlen sind danach in jeder Dose?",
+    "soll": 72,
+    "einheit": "Perlen",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf dem Markt stehen 4 Schalen. In jeder liegen 5 Birnen. Wie viele Birnen liegen in den Schalen?",
+    "soll": 20,
+    "einheit": "Birnen",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Eine Bibliothek kauft 126 Exemplare desselben Nachschlagewerks mit je 456 Seiten. Wie viele Buchseiten sind das insgesamt?",
+    "soll": 57456,
+    "einheit": "Buchseiten",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Im kleinen Tank sind 3108 Liter Regenwasser und im grossen 6789 Liter. Wie viele Liter Regenwasser sind insgesamt gespeichert?",
+    "soll": 9897,
+    "einheit": "Liter",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "Der Waldweg ist 7250 Meter lang, der Weg am See 4986 Meter. Um wie viele Meter ist der Weg am See kürzer?",
+    "soll": 2264,
+    "einheit": "Meter",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Auf jedem Druckbogen sind 36 Marken. Die Druckerei stellt 1512 Marken auf vollen Bogen her. Wie viele Bogen druckt sie?",
+    "soll": 42,
+    "einheit": "Bogen",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Im roten Beutel sind 8 Steine. Im blauen sind 5. Wie viele Steine hat der rote Beutel mehr?",
+    "soll": 3,
+    "einheit": "Steine",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein digitales Muster besteht aus 64 Reihen mit je 128 farbigen Feldern. Wie viele Felder enthält das ganze Muster?",
+    "soll": 8192,
+    "einheit": "Felder",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "In der Klassenkasse sind 435 Franken. Für das Lager braucht die Klasse 800 Franken. Wie viele Franken muss sie noch sammeln?",
+    "soll": 365,
+    "einheit": "Franken",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Orientierungslauf hat 15 gleich lange Abschnitte. Die Strecke misst insgesamt 1470 Meter. Wie viele Meter misst ein Abschnitt?",
+    "soll": 98,
+    "einheit": "Meter",
+    "modell": "verteilen",
+    "einwand": ""
+  },
+  {
+    "frage": "Beim Dosenwerfen holt die rote Gruppe 85 Punkte und die grüne 59. Wie viele Punkte liegt die grüne Gruppe zurück?",
+    "soll": 26,
+    "einheit": "Punkte",
+    "modell": "unterschied",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein gefüllter Beutel mit Vogelfutter wiegt 275 Gramm. Der Laden bekommt 42 gleich schwere Beutel. Wie viele Gramm wiegen sie zusammen?",
+    "soll": 11550,
+    "einheit": "Gramm",
+    "modell": "gruppen",
+    "einwand": ""
+  },
+  {
+    "frage": "Der Hofladen verpackt 936 Eier. In jede Schachtel kommen 24 Eier. Wie viele volle Schachteln gibt das?",
+    "soll": 39,
+    "einheit": "Schachteln",
+    "modell": "packen",
+    "einwand": ""
+  },
+  {
+    "frage": "Die erste Ernte im Obstgarten wiegt 3827 Kilogramm. Eine Woche später kommen 4596 Kilogramm dazu. Wie schwer sind beide Ernten zusammen in Kilogramm?",
+    "soll": 8423,
+    "einheit": "Kilogramm",
+    "modell": "zusammen",
+    "einwand": ""
+  },
+  {
+    "frage": "In deinem Heft kleben 7 Karten. Mit 16 Karten ist es voll. Wie viele brauchst du noch?",
+    "soll": 9,
+    "einheit": "Karten",
+    "modell": "fehlen",
+    "einwand": ""
+  },
+  {
+    "frage": "Ein Wanderweg ist 503 Meter lang. Du hast schon 128 Meter zurückgelegt. Wie viele Meter liegen noch vor dir?",
+    "soll": 375,
+    "einheit": "Meter",
+    "modell": "weg",
+    "einwand": ""
+  }
+]

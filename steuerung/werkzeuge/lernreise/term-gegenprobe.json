@@ -1,0 +1,322 @@
+[
+  {
+    "term": "9 + 2 × 5",
+    "soll": "19",
+    "grund": "Zuerst 2 × 5 = 10, dann 9 + 10 = 19."
+  },
+  {
+    "term": "24 − 12 : 3",
+    "soll": "20",
+    "grund": "12 : 3 = 4. Von 24 bleiben 20."
+  },
+  {
+    "term": "18 - 7 - 5",
+    "soll": "6",
+    "grund": "Von links rechnen. 18 − 7 = 11, dann 11 − 5 = 6."
+  },
+  {
+    "term": "36 ÷ 3 ÷ 4",
+    "soll": "3",
+    "grund": "36 ÷ 3 = 12 und 12 ÷ 4 = 3."
+  },
+  {
+    "term": "20 : 5 · 3",
+    "soll": "12",
+    "grund": "Teilen und Malnehmen sind gleichrangig. 20 : 5 = 4, dann 4 · 3 = 12."
+  },
+  {
+    "term": "(9 + 2) × 5",
+    "soll": "55",
+    "grund": "Die Klammer ergibt 11. Fünfmal 11 ergibt 55."
+  },
+  {
+    "term": "7 * (15 - 9)",
+    "soll": "42",
+    "grund": "Erst 15 − 9 = 6, dann 7 · 6 = 42."
+  },
+  {
+    "term": "11 − 4 × 4",
+    "soll": "-5",
+    "grund": "4 × 4 = 16. 11 − 16 liegt fünf unter null."
+  },
+  {
+    "term": "8 + 4 × 6 − 9",
+    "soll": "23",
+    "grund": "8 + 24 − 9 = 32 − 9 = 23."
+  },
+  {
+    "term": "45 : 5 + 3 · 7",
+    "soll": "30",
+    "grund": "Die beiden Punktrechnungen ergeben 9 und 21. Zusammen sind das 30."
+  },
+  {
+    "term": "64 ÷ 8 × 3 : 2",
+    "soll": "12",
+    "grund": "Von links ergeben sich nacheinander 8, 24 und 12."
+  },
+  {
+    "term": "56 − (19 + 9) : 4",
+    "soll": "49",
+    "grund": "Die Klammer ergibt 28. 28 : 4 = 7, also 56 − 7 = 49."
+  },
+  {
+    "term": "(17 − 5) * (6 + 4)",
+    "soll": "120",
+    "grund": "Die Klammern ergeben 12 und 10. Ihr Produkt ist 120."
+  },
+  {
+    "term": "72 : (12 − 3 × 2)",
+    "soll": "12",
+    "grund": "In der Klammer gilt 12 − 6 = 6. Dann 72 : 6 = 12."
+  },
+  {
+    "term": "14 - (9 - 7) - 4",
+    "soll": "8",
+    "grund": "Erst 9 − 7 = 2. Dann 14 − 2 − 4 = 8."
+  },
+  {
+    "term": "6 × (5 − 8) + 21",
+    "soll": "3",
+    "grund": "5 − 8 = −3. Sechsmal −3 ergibt −18. Dazu kommen 21."
+  },
+  {
+    "term": "90 − 36 ÷ 6 · 4 + 3",
+    "soll": "69",
+    "grund": "36 ÷ 6 · 4 = 6 · 4 = 24. Dann 90 − 24 + 3 = 69."
+  },
+  {
+    "term": "(48 : 6 + 7) × 3 − 5",
+    "soll": "40",
+    "grund": "Die Klammer ergibt 8 + 7 = 15. Dann 45 − 5 = 40."
+  },
+  {
+    "term": "5 × (24 − (9 + 3)) : 4",
+    "soll": "15",
+    "grund": "Innen ergibt sich 12. 24 − 12 = 12 und 5 × 12 : 4 = 15."
+  },
+  {
+    "term": "100 : (8 + 2) − 4 * 3",
+    "soll": "-2",
+    "grund": "Die erste Rechnung ergibt 100 : 10 = 10. Davon gehen 12 weg."
+  },
+  {
+    "term": "3,5 × 4 + 18 : 3 − 2",
+    "soll": "18",
+    "grund": "3,5 × 4 = 14 und 18 : 3 = 6. 14 + 6 − 2 = 18."
+  },
+  {
+    "term": "12.5 - 2.5 * 3 + 6 ÷ 4",
+    "soll": "6.5",
+    "grund": "12,5 − 7,5 + 1,5 = 5 + 1,5 = 6,5."
+  },
+  {
+    "term": "1'200 − 3 × 150 + 100 : 4",
+    "soll": "775",
+    "grund": "Von 1’200 gehen 450 weg, dann kommen 25 dazu."
+  },
+  {
+    "term": "2’400 : 8 : 3 + 7 · 9",
+    "soll": "163",
+    "grund": "2’400 : 8 = 300 und 300 : 3 = 100. Dazu kommen 63."
+  },
+  {
+    "term": "6 × (8 + 4) − 36 : 3 + 5",
+    "soll": "65",
+    "grund": "6 × 12 = 72 und 36 : 3 = 12. 72 − 12 + 5 = 65."
+  },
+  {
+    "term": "84 : (16 − 2 × 5) + 3 · 9",
+    "soll": "41",
+    "grund": "Der Teiler ist 16 − 10 = 6. 84 : 6 + 27 = 14 + 27 = 41."
+  },
+  {
+    "term": "(28 + 12) ÷ (3 + 2) × 7 - 6",
+    "soll": "50",
+    "grund": "40 ÷ 5 = 8. Siebenmal 8 ergibt 56, davon bleiben 50."
+  },
+  {
+    "term": "50 − (20 − (8 − 3)) × 2 + 7",
+    "soll": "27",
+    "grund": "Innen bleiben 5, aussen 15. Danach gilt 50 − 30 + 7 = 27."
+  },
+  {
+    "term": "2,4 : 0,6 × 1,5 + 7,2 − 1,2 : 3",
+    "soll": "12.8",
+    "grund": "2,4 : 0,6 × 1,5 = 6. Am Ende gilt 6 + 7,2 − 0,4 = 12,8."
+  },
+  {
+    "term": "3'600 : (25 + 5) − 4 * (7 + 8)",
+    "soll": "60",
+    "grund": "3’600 : 30 = 120. Viermal 15 ergibt 60, also bleiben 60."
+  },
+  {
+    "term": "72 : 6 × (11 − 7) − 9 · 4 + 2",
+    "soll": "14",
+    "grund": "12 × 4 = 48. 48 − 36 + 2 = 14."
+  },
+  {
+    "term": "6 + (30 − 18 : 3) ÷ 4 × 5 − 9",
+    "soll": "27",
+    "grund": "Die Klammer ergibt 30 − 6 = 24. 24 ÷ 4 × 5 = 30, also 6 + 30 − 9 = 27."
+  },
+  {
+    "term": "8 × (4 − 10) + (25 − 7) : 3 + 42",
+    "soll": "0",
+    "grund": "Das Produkt ergibt −48 und die Division 6. −48 + 6 + 42 = 0."
+  },
+  {
+    "term": "1’250,5 − (600 + 75) : 3 + 2,5 · 4 − 1",
+    "soll": "1034.5",
+    "grund": "675 : 3 = 225 und 2,5 · 4 = 10. 1’250,5 − 225 + 10 − 1 = 1’034,5."
+  },
+  {
+    "term": "(1.25 + 0.75) * 6 : 8 + 5.5 − 3 ÷ 4",
+    "soll": "6.25",
+    "grund": "2 · 6 : 8 = 1,5. 1,5 + 5,5 − 0,75 = 6,25."
+  },
+  {
+    "term": "96 : (2 × (9 − 5)) + 3 × (7 − 10)",
+    "soll": "3",
+    "grund": "Der Teiler ist 2 × 4 = 8. Zum Ergebnis 12 kommt 3 × (−3) = −9."
+  },
+  {
+    "term": "120 − 6 × (7 + 3) + 48 : 4 : 2 − 5",
+    "soll": "61",
+    "grund": "120 − 60 = 60. 48 : 4 : 2 = 6, daher 60 + 6 − 5 = 61."
+  },
+  {
+    "term": "((42 − 6) : 3 + 8) × (11 − 7) ÷ 5 + 9",
+    "soll": "25",
+    "grund": "36 : 3 + 8 = 20. Dann 20 × 4 ÷ 5 = 16, dazu 9 ergibt 25."
+  },
+  {
+    "term": "5 × (18 − 3 · 4) − (20 + 4) ÷ 6 × 9",
+    "soll": "-6",
+    "grund": "Die Klammern ergeben 6 und 24. 5 × 6 − 24 ÷ 6 × 9 = 30 − 36 = −6."
+  },
+  {
+    "term": "7,5 : 0,5 − (4,2 + 1,8) × 2 + 9 : 4 − 1",
+    "soll": "4.25",
+    "grund": "7,5 : 0,5 = 15. 15 − 12 + 2,25 − 1 = 4,25."
+  },
+  {
+    "term": "12'345 − (600 + 120) * 4 + 8'000 : 25 : 4 + 5",
+    "soll": "9550",
+    "grund": "720 · 4 = 2’880 und 8’000 : 25 : 4 = 80. 12’345 − 2’880 + 80 + 5 = 9’550."
+  },
+  {
+    "term": "1 : 64 + 3 × (2 − 1) − 12 : 4 + 0,000001",
+    "soll": "0.015626",
+    "grund": "1 : 64 = 0,015625. Die beiden Dreien heben sich auf. Ein Millionstel mehr ergibt 0,015626."
+  },
+  {
+    "term": "144 : (3 + 3) × 2 − (8 + 4) × 3 + 18 : 6",
+    "soll": "15",
+    "grund": "144 : 6 × 2 = 48. Dann 48 − 36 + 3 = 15."
+  },
+  {
+    "term": "80 − (5 × (12 − 4) − 18 : 3) + 6 × 7 − 9",
+    "soll": "79",
+    "grund": "Die grosse Klammer ergibt 40 − 6 = 34. 80 − 34 + 42 − 9 = 79."
+  },
+  {
+    "term": "2’500 : 5 : 4 × (13 − 5) − 1’200 : 3 + 2 · 9",
+    "soll": "618",
+    "grund": "2’500 : 5 : 4 = 125 und 125 × 8 = 1’000. 1’000 − 400 + 18 = 618."
+  },
+  {
+    "term": "(3.75 + 1.25) * (8 - 2) ÷ 4 + 9 : 2 − 3 * 4",
+    "soll": "0",
+    "grund": "5 · 6 ÷ 4 = 7,5. 7,5 + 4,5 − 12 = 0."
+  },
+  {
+    "term": "6 : (2 + 3 × (5 − 3)) + 0,125 · 2 − 4 : 5",
+    "soll": "0.2",
+    "grund": "Der Teiler ist 2 + 3 × 2 = 8. 0,75 + 0,25 − 0,8 = 0,2."
+  },
+  {
+    "term": "999'999 × 999'999 : 999'999 − (40 + 60) × 5 + 12 : 3 − 3",
+    "soll": "999500",
+    "grund": "Das Produkt 999’998’000’001 hat zwölf Stellen. Nach dem Teilen bleiben 999’999. Dann 999’999 − 500 + 4 − 3 = 999’500."
+  },
+  {
+    "term": "18 / 3 + 2",
+    "soll": null,
+    "grund": "Der Schrägstrich ist als Divisionszeichen nicht zugelassen. Mit 18 : 3 + 2 wäre die Rechnung eindeutig."
+  },
+  {
+    "term": "2 m + 35 cm",
+    "soll": null,
+    "grund": "Meter und Zentimeter sind gemischte Einheiten. Vor dem Addieren müsste man in dieselbe Einheit umrechnen."
+  },
+  {
+    "term": "3(6 + 4) − 5",
+    "soll": null,
+    "grund": "Zwischen 3 und der Klammer fehlt das Malzeichen."
+  },
+  {
+    "term": "(9 − 4)(3 + 2)",
+    "soll": null,
+    "grund": "Zwischen den beiden Klammern fehlt ein Rechenzeichen."
+  },
+  {
+    "term": "21 : (5 + 2",
+    "soll": null,
+    "grund": "Die schliessende Klammer fehlt."
+  },
+  {
+    "term": "40 − 12 : 3)",
+    "soll": null,
+    "grund": "Die schliessende Klammer hat keine passende öffnende Klammer."
+  },
+  {
+    "term": "5'00 + 3 × 2",
+    "soll": null,
+    "grund": "Nach dem Tausenderapostroph müssen drei Ziffern stehen."
+  },
+  {
+    "term": "1.234,50 + 9",
+    "soll": null,
+    "grund": "Punkt und Komma stehen in derselben Zahl. Für Tausendergruppen ist der Apostroph vorgesehen."
+  },
+  {
+    "term": "1’000’000 − 1",
+    "soll": null,
+    "grund": "Der erste Eingabewert hat sieben Vorkommastellen. Zulässig sind höchstens sechs."
+  },
+  {
+    "term": "0,1234567 × 2",
+    "soll": null,
+    "grund": "Der erste Eingabewert hat sieben Nachkommastellen. Zulässig sind höchstens sechs."
+  },
+  {
+    "term": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10",
+    "soll": null,
+    "grund": "Neun Additionen überschreiten das Limit von acht Rechenoperationen."
+  },
+  {
+    "term": "84 ÷ (12 − 3 × 4)",
+    "soll": null,
+    "grund": "Die Klammer ergibt null. Durch null darf man nicht teilen."
+  },
+  {
+    "term": "10 : 3 + 2",
+    "soll": null,
+    "grund": "10 : 3 ergibt eine unendliche periodische Dezimalzahl. Ohne Rundung ist sie nicht mit sechs Nachkommastellen darstellbar."
+  },
+  {
+    "term": "1 : 3 × 3",
+    "soll": null,
+    "grund": "Von links entsteht zuerst ein Drittel. Dieses Zwischenergebnis ist auch bei ganzzahligem Endwert nicht mit sechs Nachkommastellen darstellbar."
+  },
+  {
+    "term": "0,000001 : 2 + 1",
+    "soll": null,
+    "grund": "Das Zwischenergebnis 0,0000005 hat sieben Nachkommastellen."
+  },
+  {
+    "term": "500’000 × 500’000 × 4 : 10",
+    "soll": null,
+    "grund": "Nach dem zweiten Malnehmen entsteht 1’000’000’000’000. Dieses Zwischenergebnis hat dreizehn Vorkommastellen."
+  }
+]

@@ -45,6 +45,26 @@ struct BruchwerkstattTests {
         #expect(try Bruchwerkstatt("4/6 ? 6/9").schritte.last?.antwort == "=")
     }
 
+    @Test func unklareDivisionErfordertEineLesart() throws {
+        for text in ["1/2/3/4", "1/2/ 3/4", "1/2 /3/4", "1 / 2 / 3 / 4", "Was ist 1/2/3/4?", "½/3/4"] {
+            #expect(throws: Bruchwerkstatt.Fehler.bruchstriche) { try Bruchwerkstatt(text) }
+        }
+        for text in ["1/2 ÷ 3/4", "1/2 / 3/4", "1/2/(3/4)", "½/¾", "1⁄2/3⁄4", "1/2 : 3/4"] {
+            #expect(try Bruchwerkstatt(text).ergebnis?.text == "2/3")
+        }
+    }
+
+    @Test func vergleichsauftragNieAlsRechnungBehandeln() throws {
+        for zeichen in ["+", "−", "×", "÷", "/"] {
+            #expect(throws: Bruchwerkstatt.Fehler.vergleich) {
+                try Bruchwerkstatt("Vergleiche 2/3 " + zeichen + " 3/4")
+            }
+        }
+        for zeichen in ["und", "oder", "?", "=", "<", ">"] {
+            #expect(try Bruchwerkstatt("Vergleiche 2/3 " + zeichen + " 3/4").gleichung == "2/3 < 3/4")
+        }
+    }
+
     @Test func schrittPrueftFehlversucheUndGleichwertigeAntworten() throws {
         let beispiel = try Bruchwerkstatt("1/4 + 1/4")
         let anfang = try #require(beispiel.schritte.first)
