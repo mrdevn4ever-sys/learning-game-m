@@ -115,45 +115,49 @@ struct LernreiseView: View {
         return .ziel
     }
 
-    var body: some View {
+    private var reiseinhalt: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            switch status {
+            case .start:
+                ProgressView("Lernreise laden …")
+            case .bereit:
+                if let sitzung {
+                    if phase == .active && !verdeckt && sitzung.gültig(für: profil) {
+                        bericht
+                    }
+                } else if let blatt = heft.legeweg {
+                    LegewegView(weg: blatt, senden: { aktion, text in
+                        stoppen()
+                        ändern(.legewegV1(aktion), danach: text)
+                    }, hören: vorlesen, ton: stimmenID != nil, fehlt: wiedergabeFehlt, stoppen: stoppen)
+                } else if let runde = heft.runde {
+                    if let karte = runde.karte { aufgabe(runde, karte) }
+                    else { ziel(runde) }
+                } else {
+                    auswahl
+                }
+            case .beschädigt, .fehler:
+                Label("Lernreise nicht verfügbar", systemImage: "exclamationmark.triangle")
+                    .font(.title2.bold())
+                Text(status == .beschädigt
+                     ? "Die gespeicherten Karten passen nicht zu diesem Heft. Sie bleiben erhalten."
+                     : "Der letzte Schritt ist unklar. Lade zuerst deinen gespeicherten Stand.")
+                Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
+                if status == .beschädigt { löschenKnopf }
+            }
+        }
+        .disabled(beschäftigt)
+        .fontDesign(.rounded)
+        .frame(maxWidth: heft.runde == nil ? 950 : 700, alignment: .leading)
+        .padding(22)
+        .frame(maxWidth: .infinity)
+        .id(Fokus.titel)
+    }
+
+    private var rollen: some View {
         ScrollViewReader { scroll in
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    switch status {
-                    case .start:
-                        ProgressView("Lernreise laden …")
-                    case .bereit:
-                        if let sitzung {
-                            if phase == .active && !verdeckt && sitzung.gültig(für: profil) {
-                                bericht
-                            }
-                        } else if let blatt = heft.legeweg {
-                            LegewegView(weg: blatt, senden: { aktion, text in
-                                stoppen()
-                                ändern(.legewegV1(aktion), danach: text)
-                            }, hören: vorlesen, ton: stimmenID != nil, fehlt: wiedergabeFehlt, stoppen: stoppen)
-                        } else if let runde = heft.runde {
-                            if let karte = runde.karte { aufgabe(runde, karte) }
-                            else { ziel(runde) }
-                        } else {
-                            auswahl
-                        }
-                    case .beschädigt, .fehler:
-                        Label("Lernreise nicht verfügbar", systemImage: "exclamationmark.triangle")
-                            .font(.title2.bold())
-                        Text(status == .beschädigt
-                             ? "Die gespeicherten Karten passen nicht zu diesem Heft. Sie bleiben erhalten."
-                             : "Der letzte Schritt ist unklar. Lade zuerst deinen gespeicherten Stand.")
-                        Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
-                        if status == .beschädigt { löschenKnopf }
-                    }
-                }
-                .disabled(beschäftigt)
-                .fontDesign(.rounded)
-                .frame(maxWidth: heft.runde == nil ? 950 : 700, alignment: .leading)
-                .padding(22)
-                .frame(maxWidth: .infinity)
-                .id(Fokus.titel)
+                reiseinhalt
             }
             .onChange(of: seite) {
                 scroll.scrollTo(Fokus.titel, anchor: .top)
@@ -172,143 +176,171 @@ struct LernreiseView: View {
                 }
             }
         }
-        .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle((sitzung == nil ? "Lernreise · " : "Reisebuch · ") + profil.name)
-        .toolbar {
-            if sitzung != nil {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Schliessen") { schliessen() }
-                        .disabled(beschäftigt)
-                        .accessibilityIdentifier("reisebuch-schliessen")
-                }
-            }
-        }
-        .interactiveDismissDisabled(sitzung != nil && beschäftigt)
-        .accessibilityHidden(phase != .active)
-        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
-        .onAppear {
-            sichtbar = true
-            if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
-            if status == .start { laden() }
-        }
-        .task {
-            guard sitzung == nil else { return }
-            let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
-            if !Task.isCancelled { stimmenID = id; geprüft = true }
-        }
-        .onDisappear {
-            sichtbar = false
-            abbrechen()
-            stoppen()
-        }
-        .onChange(of: phase) {
-            if phase != .active {
-                stoppen()
+    }
+
+    private var rahmen: some View {
+        rollen
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle((sitzung == nil ? "Lernreise · " : "Reisebuch · ") + profil.name)
+            .toolbar {
                 if sitzung != nil {
-                    verdeckt = true
-                    // Während der zweiten Systemabfrage bleibt die Ansicht
-                    // verdeckt. Sie darf danach nicht erneut sichtbar werden.
-                    if abfrage == nil && !exportieren { schliessen() }
-                }
-            }
-            if phase == .background {
-                abbrechen()
-                schliessen()
-                löschen = false
-                exportieren = false
-                export = nil
-            }
-        }
-        .task(id: sitzung?.id) {
-            guard let sitzung else { return }
-            do { try await Task.sleep(until: sitzung.ende, clock: .continuous) } catch { return }
-            if !Task.isCancelled { schliessen() }
-        }
-        .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
-                            isPresented: $löschen, titleVisibility: .visible) {
-            Button("Lernreise löschen", role: .destructive) {
-                geschützt(.löschen)
-            }
-            Button("Behalten", role: .cancel) {}
-        } message: {
-            Text("Alle Fächer, Pausen, Antworten, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
-        }
-        .fullScreenCover(isPresented: $schreiben) {
-            if let karte = heft.runde?.karte, karte.fach == .mathematik {
-                Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
-                             auswahl: karte.antworten) { index in
-                    guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
-                    ändern(.wählen(index))
-                }
-            } else {
-                Button("Zurück zur Lernreise") { schreiben = false }
-            }
-        }
-        .sheet(item: $lernstart) { start in
-            // Nur das präsentierende Heft schliesst das Blatt. Die Lernseiten
-            // im NavigationStack bleiben unabhängig von der Präsentation.
-            VStack(spacing: 0) {
-                LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
-                    .environment(\.schreibrahmen, schreibrahmen)
-                Divider()
-                HStack {
-                    Spacer()
-                    Button { lernstart = nil } label: {
-                        Label("Schliessen", systemImage: "xmark.circle")
-                            .font(.headline).frame(minHeight: 44)
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Schliessen") { schliessen() }
+                            .disabled(beschäftigt)
+                            .accessibilityIdentifier("reisebuch-schliessen")
                     }
-                    .accessibilityIdentifier("lernen-schliessen")
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 4)
             }
-            .presentationDetents([.large])
-        }
-        .sheet(item: $stationen) { wahl in
-            StationenView(fach: wahl.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
-                guard phase == .active, stationen == wahl, !beschäftigt else { return }
-                ändern(aktion)
-            }.environment(\.schreibrahmen, schreibrahmen)
-        }
-        .sheet(isPresented: $medienlabor) {
-            MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
-                guard phase == .active, medienlabor, !beschäftigt else { return }
-                ändern(aktion)
-            }
-        }
-        .sheet(isPresented: $zielwege) {
-            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
-                guard phase == .active, zielwege, !beschäftigt else { return }
-                ändern(aktion)
+            .interactiveDismissDisabled(sitzung != nil && beschäftigt)
+            .accessibilityHidden(phase != .active)
+            .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private func phaseGeändert() {
+        if phase != .active {
+            stoppen()
+            if sitzung != nil {
+                verdeckt = true
+                // Während der zweiten Systemabfrage bleibt die Ansicht
+                // verdeckt. Sie darf danach nicht erneut sichtbar werden.
+                if abfrage == nil && !exportieren { schliessen() }
             }
         }
-        .sheet(isPresented: $hausaufgaben) {
-            HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
-        }
-        .sheet(isPresented: $werkstattliste) {
-            Werkstattliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
-                guard phase == .active, werkstattliste, !beschäftigt else { return }
-                ändern(aktion)
-            }
-        }
-        .sheet(item: $kapitel) { aufgabe in
-            kapitelblatt(aufgabe)
-        }
-        .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
-                      defaultFilename: "Chnobel-Lernreise") { ergebnis in
+        if phase == .background {
+            abbrechen()
+            schliessen()
+            löschen = false
+            exportieren = false
             export = nil
-            if case .failure = ergebnis { melde("Der Bericht konnte nicht exportiert werden.") }
-            else if verdeckt { schliessen() }
         }
-        .onChange(of: exportieren) { _, offen in
-            if !offen {
-                export = nil
-                if verdeckt && !meldungZeigen { schliessen() }
+    }
+
+    private func zeitgrenze() async {
+        guard let sitzung else { return }
+        do { try await Task.sleep(until: sitzung.ende, clock: .continuous) } catch { return }
+        if !Task.isCancelled { schliessen() }
+    }
+
+    private var lebenszyklus: some View {
+        rahmen
+            .onAppear {
+                sichtbar = true
+                if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
+                if status == .start { laden() }
             }
-        }
-        .alert("Lernreise", isPresented: $meldungZeigen) {
-            Button("OK", role: .cancel) { if verdeckt { schliessen() } }
-        } message: { Text(meldung) }
+            .task {
+                guard sitzung == nil else { return }
+                let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
+                if !Task.isCancelled { stimmenID = id; geprüft = true }
+            }
+            .onDisappear {
+                sichtbar = false
+                abbrechen()
+                stoppen()
+            }
+            .onChange(of: phase) { phaseGeändert() }
+            .task(id: sitzung?.id) { await zeitgrenze() }
+    }
+
+    private var dialoge: some View {
+        lebenszyklus
+            .confirmationDialog("Alle Lernreisekarten von " + profil.name + " löschen?",
+                                isPresented: $löschen, titleVisibility: .visible) {
+                Button("Lernreise löschen", role: .destructive) {
+                    geschützt(.löschen)
+                }
+                Button("Behalten", role: .cancel) {}
+            } message: {
+                Text("Alle Fächer, Pausen, Antworten, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+            }
+            .fullScreenCover(isPresented: $schreiben) {
+                if let karte = heft.runde?.karte, karte.fach == .mathematik {
+                    Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
+                                 auswahl: karte.antworten) { index in
+                        guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
+                        ändern(.wählen(index))
+                    }
+                } else {
+                    Button("Zurück zur Lernreise") { schreiben = false }
+                }
+            }
+    }
+
+    private var lernseiten: some View {
+        dialoge
+            .sheet(item: $lernstart) { start in
+                // Nur das präsentierende Heft schliesst das Blatt. Die Lernseiten
+                // im NavigationStack bleiben unabhängig von der Präsentation.
+                VStack(spacing: 0) {
+                    LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+                        .environment(\.schreibrahmen, schreibrahmen)
+                    Divider()
+                    HStack {
+                        Spacer()
+                        Button { lernstart = nil } label: {
+                            Label("Schliessen", systemImage: "xmark.circle")
+                                .font(.headline).frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("lernen-schliessen")
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 4)
+                }
+                .presentationDetents([.large])
+            }
+            .sheet(item: $stationen) { wahl in
+                StationenView(fach: wahl.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, stationen == wahl, !beschäftigt else { return }
+                    ändern(aktion)
+                }.environment(\.schreibrahmen, schreibrahmen)
+            }
+    }
+
+    private var werkstätten: some View {
+        lernseiten
+            .sheet(isPresented: $medienlabor) {
+                MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, medienlabor, !beschäftigt else { return }
+                    ändern(aktion)
+                }
+            }
+            .sheet(isPresented: $zielwege) {
+                ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, zielwege, !beschäftigt else { return }
+                    ändern(aktion)
+                }
+            }
+            .sheet(isPresented: $hausaufgaben) {
+                HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
+            }
+            .sheet(isPresented: $werkstattliste) {
+                Werkstattliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, werkstattliste, !beschäftigt else { return }
+                    ändern(aktion)
+                }
+            }
+            .sheet(item: $kapitel) { aufgabe in
+                kapitelblatt(aufgabe)
+            }
+    }
+
+    var body: some View {
+        werkstätten
+            .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
+                          defaultFilename: "Chnobel-Lernreise") { ergebnis in
+                export = nil
+                if case .failure = ergebnis { melde("Der Bericht konnte nicht exportiert werden.") }
+                else if verdeckt { schliessen() }
+            }
+            .onChange(of: exportieren) { _, offen in
+                if !offen {
+                    export = nil
+                    if verdeckt && !meldungZeigen { schliessen() }
+                }
+            }
+            .alert("Lernreise", isPresented: $meldungZeigen) {
+                Button("OK", role: .cancel) { if verdeckt { schliessen() } }
+            } message: { Text(meldung) }
     }
 
     private func kapitelblatt(_ aufgabe: Transferaufgabe) -> some View {
@@ -537,6 +569,7 @@ struct LernreiseView: View {
             Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                 .font(.callout)
             FamilienzieleView(heft: heft)
+            FragequellenView()
             familienbericht
             if !heft.alleVormerkungen.isEmpty {
                 Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")

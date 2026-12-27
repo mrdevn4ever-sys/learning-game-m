@@ -2,6 +2,47 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Mond", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("wissen-text-kurz", app).label.contains("Mond"))
+        let quelle = finde("wissen-quelle", app).label
+        XCTAssertTrue(quelle.contains("NASA"))
+        eingeben("lernsuche-frage", "Warum?", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Sonnenlicht"))
+        XCTAssertEqual(finde("wissen-quelle", app).label, quelle)
+        tippe("wissen-sicht-zeigen", app)
+        XCTAssertTrue(finde("wissen-text-zeigen", app).label.contains("Kreise"))
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        tippe("wissen-vergleichen", app)
+        XCTAssertTrue(finde("wissen-probe", app).label.contains("Halbmond"))
+        tippe("wissen-verlassen", app)
+        XCTAssertTrue(element("wissen-thema", app).waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor func testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Sind Biel und Bienne zwei verschiedene Städte?", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("wissen-text-irrtum", app).label.contains("Nein."))
+        tippe("wissen-sicht-anders", app)
+        XCTAssertTrue(finde("wissen-text-anders", app).label.contains("denselben Ort"))
+        eingeben("lernsuche-frage", "Mein Vorname ist Test", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("lernsuche-privat", app).exists)
+        XCTAssertFalse(element("wissen-quelle", app).exists)
+        eingeben("lernsuche-frage", "Warum?", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertFalse(element("wissen-thema", app).exists)
+        XCTAssertFalse(element("wissen-verlassen", app).exists)
+    }
+
     @MainActor func testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung() {
         continueAfterFailure = false
         let app = XCUIApplication()

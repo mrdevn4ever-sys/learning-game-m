@@ -133,3 +133,7 @@ Die [199 Stationen](lehrplan/parallelstationen.md) enthalten eigene Erklärungen
 ## Zusatzfragen zu den Übungswegen
 
 Die [441 Zusatzfragen](lehrplan/zusatzfragen.md) mit jeweils zwei Optionen, einem Tipp und einer Erklärung sind eigenständig formulierte Situationen zu den 147 vorhandenen Zielen. Sie verwenden die vorhandene Systemstimme und die vorhandene Skizzenfunktion. Es sind keine fremden Buchtexte, Abbildungen oder Tonaufnahmen eingebettet. Die drei Fragebanken in der App sind von den separat gewählten Antworten in den Prüfwerkzeugen getrennt. Die Rechteprüfung bleibt offen.
+
+## Offline-Fragehilfe und Sachaufgaben
+
+Die [48 Textaufgaben](lehrplan/hausaufgaben.md) mit eigenen Zahlenrollen, Hinweisen und Vergleichen sowie die Darstellungen zu Formen, geraden Zahlen, Teilen und Verteilen sind eigene Beispiele. Die [24 Wissenskarten](lehrplan/fragehilfe.md) enthalten eigens formulierte Erklärungen, Alltagssituationen, Gegenbeispiele und Aufgaben. Das [Quellenregister](../produkt/inhalte/lernreise/wissen-quellen-v1.json) ordnet jeder Karte eine Fachseite und den Abrufstand zu. Die App enthält bibliografische Angaben und eigene Zusammenfassungen. Es werden keine Bilder, Audios oder Webseiten der Anbieter eingebettet. Für Vorlesen und Zeichnen verwendet sie die vorhandenen Systemfunktionen. Die unabhängige Inhalts- und Rechteprüfung ist offen.

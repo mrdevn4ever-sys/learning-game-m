@@ -1,0 +1,160 @@
+import Testing
+import TaskEngine
+
+struct FragefadenTests {
+    private static let lu = Lernsuche(kanton: .luzern, stufe: 6)
+    private static let be = Lernsuche(kanton: .bern, stufe: 1)
+
+    @Test func jedeKarteMitBelegUndZweiWechselseitigenVerweisen() {
+        let alle = Wissenskarte.alle
+        #expect(alle.count == 24)
+        #expect(Set(alle.map(\.url)).count == alle.count)
+        #expect(alle.flatMap(\.begriffe).count == 134)
+        for k in alle {
+            #expect(k.herkunft.contains(k.quelle) && k.herkunft.contains("27.12.2026"))
+            #expect(k.url.hasPrefix("https://") && k.beleg.count > 50)
+            #expect(k.verwandte.map(\.id) == k.weiter)
+            #expect(k.verwandte.allSatisfy { $0.weiter.contains(k.id) && $0 != k })
+            #expect(Set(Fragefaden.Sicht.allCases.map { Fragefaden(k, sicht: $0).text }).count == 5)
+        }
+    }
+
+    @Test func alleFragenUndFalschenAnnahmenInBeidenKantonen() {
+        for suche in [Self.lu, Self.be] {
+            for karte in Wissenskarte.alle {
+                for (frage, sicht) in [(karte.frage, Fragefaden.Sicht.warum), (karte.irrtum, .irrtum)] {
+                    let f = suche.auskunft(frage)
+                    #expect(f.faden?.karte == karte && f.faden?.sicht == sicht, "\(frage) · \(f.antwort)")
+                    #expect(f.faden?.text.contains(sicht == .warum ? karte.warum : karte.richtig) == true)
+                    #expect(f.sprache.isEmpty && f.stellen.isEmpty && f.sachwissen.isEmpty && f.auswahl.isEmpty)
+                    #expect(f.faden?.vergleich == nil)
+                }
+            }
+        }
+    }
+
+    @Test func alleSchreibweisenFuehrenZumRichtigenBeleg() {
+        for karte in Wissenskarte.alle {
+            for eingabe in karte.begriffe + [karte.titel] {
+                let f = Self.lu.auskunft("  " + eingabe.uppercased() + "? ")
+                #expect(f.faden?.karte == karte, "\(eingabe) · \(f.antwort)")
+            }
+        }
+    }
+
+    @Test func anschliessenOhneTextspeicherUndNeueDarstellung() throws {
+        for karte in Wissenskarte.alle {
+            var letzter = Fragefaden(karte)
+            for (frage, sicht) in [("Sag es bitte anders", Fragefaden.Sicht.anders), ("Warum?", .warum),
+                                  ("Zeig es mir", .zeigen), ("Stimmt das?", .irrtum), ("Noch einfacher!", .kurz)] {
+                let f = Self.be.auskunft(frage, nach: letzter)
+                #expect(f.fortsetzung && f.auswahl.isEmpty && f.stellen.isEmpty && f.sprache.isEmpty)
+                let neu = try #require(f.faden)
+                #expect(neu == letzter.wechseln(sicht))
+                #expect(neu.quelle == karte.herkunft)
+                #expect(neu.vergleich == (sicht == .zeigen ? karte.probe : nil))
+                letzter = neu
+            }
+        }
+    }
+
+    @Test func neuerInhaltUndSchutzLoesenDenBezug() throws {
+        let mond = try #require(Self.lu.auskunft("Was ist eine Mondsichel?").faden)
+        #expect(mond.karte?.id == "natur-mond")
+        #expect(Self.lu.auskunft("Was ist der Mond?").faden?.karte == mond.karte)
+        let biel = try #require(Self.lu.auskunft("Sind Biel und Bienne zwei verschiedene Städte?", nach: mond).faden)
+        #expect(biel.karte?.id == "kultur-biel")
+        #expect(biel.text.contains("Nein."))
+        for (frage, antwort) in [("Ich werde geschlagen", Lernsuche.Ergebnis.hilfe),
+                                 ("sag es anders @", .persönlich), ("Wie spät ist es?", .zeitabhängig),
+                                 ("Warum ist der Mond aus Käse?", .unbekannt), ("", .leer),
+                                 (String(repeating: "x", count: 161), .zuLang)] {
+            let f = Self.lu.auskunft(frage, nach: biel)
+            #expect(f.antwort == antwort, "\(frage)")
+            #expect(f.faden == nil && !f.fortsetzung && f.auswahl.isEmpty)
+            #expect(Self.lu.auskunft("Warum?", nach: f.faden).faden == nil)
+        }
+        #expect(Lernsuche(kanton: .bern, stufe: 7).auskunft("Mond").faden == nil)
+    }
+
+    @Test func korrekturErstNachWahlUndKeineAntwortAufAnhaenge() {
+        for tipp in ["Kondensatoin", "Jahresziten", "Alphron"] {
+            let f = Self.be.auskunft(tipp)
+            #expect(f.auswahl.count == 1 && f.faden == nil, "\(tipp)")
+        }
+        for frage in ["Warum geht die Sonne nachts aus und regnet es?", "Alphorn + 8",
+                      "Sind Biel und Bienne zwei verschiedene Städte auf dem Mars?", "Kondensatoin heute"] {
+            let f = Self.be.auskunft(frage)
+            #expect(f.auswahl.isEmpty && f.faden?.karte == nil, "\(frage)")
+        }
+        #expect(Self.be.auskunft("Wieso regnet es?").faden?.sicht == .warum)
+        #expect(Self.lu.auskunft("Wie entstehen Wolken?").faden?.text.contains("Tröpfchen") == true)
+    }
+
+    @Test func dreiLesartenUndSprachwechselOhneVerschleppung() throws {
+        let alt = try #require(Self.lu.auskunft("Tag und Nacht").faden)
+        let a = Self.lu.auskunft("Wie teile ich?", nach: alt)
+        #expect(a.faden == nil)
+        guard case .nachfragen(let liste) = a.antwort else {
+            Issue.record("Keine Auswahl für teilen")
+            return
+        }
+        #expect(liste.count == 3)
+        for treffer in liste {
+            let f = Self.lu.auskunft("Zeig es mir", nach: Fragefaden(treffer))
+            #expect(f.faden?.text == treffer.ziel && f.faden?.quelle == treffer.quelle)
+        }
+        let en = try #require(Self.lu.auskunft("Wie heisst warum auf Englisch?", nach: alt).faden)
+        #expect(en.seite?.titel == "why — warum")
+        #expect(Self.lu.auskunft("Sag es anders", nach: en).faden?.vergleich == "why")
+        #expect(Self.be.auskunft("Sag es anders", nach: en).faden == nil)
+    }
+
+    @Test func keineBeilaeufigenLektionenUndKeinTitelverlust() throws {
+        for name in ["Regentropfen", "Mondsichel", "Schmetterling"] {
+            let auskunft = Self.lu.auskunft(name)
+            let f = try #require(auskunft.faden)
+            #expect(f.karte != nil && auskunft.stellen.isEmpty)
+            let andere = Self.lu.auskunft("Sag’s anders", nach: f)
+            let zeigen = Self.lu.auskunft("Zeig's mir!", nach: andere.faden)
+            #expect(andere.faden?.sicht == .anders && zeigen.faden?.sicht == .zeigen)
+            #expect(zeigen.faden?.karte == f.karte)
+            if case .gefunden(let t) = auskunft.antwort { #expect(t.art != .thema) }
+            if case .nachfragen(let treffer) = auskunft.antwort { #expect(!treffer.contains { $0.art == .thema }) }
+        }
+        let be = Lernsuche(kanton: .bern, stufe: 6)
+        guard case .nachfragen(let belege) = be.auskunft("Wie heisst du?").antwort else {
+            Issue.record("Lernseite und Wortschatz müssen wählbar bleiben")
+            return
+        }
+        #expect(belege.contains { $0.titel == "Wie heisst du?" && $0.art == .thema })
+        #expect(belege.contains { $0.titel.hasSuffix("— du") })
+    }
+
+    @Test func alleAktivenLernseitenBleibenImSelbenThema() {
+        for kanton in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: kanton, stufe: 6)
+            for stufe in 1...6 {
+                for fach in kanton.fächer(stufe: stufe) {
+                    for seite in Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: kanton) {
+                        let ergebnis = suche.auskunft(seite.titel).antwort
+                        let treffer: [Lernsuche.Treffer]
+                        switch ergebnis {
+                        case .gefunden(let t): treffer = [t]
+                        case .nachfragen(let t): treffer = t
+                        default: treffer = []
+                        }
+                        guard let t = treffer.first(where: { $0.lektion == seite }) else {
+                            Issue.record("Seite fehlt bei \(seite.id)")
+                            continue
+                        }
+                        let faden = Fragefaden(t)
+                        #expect(faden.wechseln(.anders).text == seite.beispiel)
+                        #expect(faden.wechseln(.zeigen).text == seite.anwenden)
+                        #expect(faden.quelle.contains(seite.id))
+                    }
+                }
+            }
+        }
+    }
+}

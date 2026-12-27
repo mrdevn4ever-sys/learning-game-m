@@ -74,8 +74,8 @@ public struct Lernsuche: Sendable {
         let erklärung: Set<String>
         let inhalt: Set<String>
     }
-    private let klasse: Int
-    private let ort: Reisekanton
+    let klasse: Int
+    let ort: Reisekanton
     private let seiten: [Eintrag]
     private let wörter: [String: [Treffer]]
     private let vorschläge: [String]
@@ -172,6 +172,15 @@ public struct Lernsuche: Sendable {
             return (.unbekannt, [], [], fund)
         }
         let e = frage(roh)
+        // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
+        if e == .unbekannt, Fragefaden.anschluss(roh) != nil { return (e, [], [], []) }
+        // Zu «Wie teile ich ein Foto?» sind Texte mit dem Nomen «Teile»
+        // keine weiteren Lesarten. Erst die drei Bedeutungen auseinanderhalten.
+        switch e {
+        case .gefunden(let t) where t.art == .bildTeilen: return (e, [], [], [])
+        case .nachfragen(let liste) where liste.contains(where: { $0.art == .bildTeilen }): return (e, [], [], [])
+        default: break
+        }
         let sprache = sprachkarten(roh, nach: e)
         let lexikon = sachbegriffe(roh, nach: e)
         switch e {
@@ -286,7 +295,7 @@ public struct Lernsuche: Sendable {
         var bekannt = Set<String>()
         let eindeutig = paare.filter { bekannt.insert($0.lektion.fach.rawValue + "/" + $0.titel).inserted }
         if sprache == nil, let antwort = alltagswort(teile) { return antwort }
-        if übersetzung && !eindeutig.isEmpty { return Self.antwort(eindeutig) }
+        if übersetzung && !eindeutig.isEmpty && exakt.isEmpty { return Self.antwort(eindeutig) }
         if sprache != nil || (übersetzung && alle.contains("deutsch")) { return .unbekannt }
         if !exakt.isEmpty {
             if satz == "fair verteilen", let fair = seiten.first(where: { $0.lektion.id == "bne-1-teilen-v1" }) {
@@ -315,18 +324,30 @@ public struct Lernsuche: Sendable {
                 .map { Treffer(lektion: $0.lektion, art: .thema) }
             return Self.antwort(eindeutig + seitenZumWort)
         }
+        if Fragefaden.anschluss(text) != nil { return .unbekannt }
         if let antwort = geradeZahl(text, teile: teile) { return antwort }
         // Bei «gerade Linie» und «gerade Zahl» beschreibt das Wort eine
         // Eigenschaft. Andere Zeitangaben bleiben davon unabhängig.
         let eigenschaft = !alle.isDisjoint(with: ["linie", "linien", "zahl", "zahlen", "anzahl", "strecke",
                                                    "strecken", "strich", "striche", "richtung", "weg", "wege"])
-            || satz.hasSuffix("eine gerade") || satz.hasSuffix("die gerade")
-        if !alle.isDisjoint(with: ["aktuell", "jetzt", "heute", "gestern", "morgen", "derzeit"]) ||
+            || satz.hasSuffix("eine gerade") || satz.hasSuffix("die gerade") || alle.contains("ungerade")
+            || (satz.hasSuffix(" gerade") && teile.dropLast().last?.allSatisfy(\.isNumber) == true)
+        if teile.starts(with: ["wie", "spat", "ist", "es"]) || teile.starts(with: ["wie", "viel", "uhr", "ist", "es"]) ||
+            !alle.isDisjoint(with: ["aktuell", "jetzt", "heute", "gestern", "morgen", "derzeit"]) ||
             (alle.contains("gerade") && !eigenschaft) {
             return .zeitabhängig
         }
+        if let antwort = formenvergleich(teile) { return antwort }
         let grund = !alle.isDisjoint(with: ["warum", "wieso", "weshalb", "wozu"])
-        var tokens = Set(teile.map { Self.synonyme[$0] ?? $0 }).subtracting(Self.füllwörter)
+        // «Wie teile ich?» meint das Verb. «Wie viele Teile?» behält das Nomen.
+        var begriffe = teile
+        for i in teile.indices.dropLast() {
+            if (["teile", "verteile"].contains(teile[i]) && teile[i + 1] == "ich") ||
+                (["teilt", "verteilt"].contains(teile[i]) && teile[i + 1] == "man") {
+                begriffe[i] = "teilen"
+            }
+        }
+        var tokens = Set(begriffe.map { Self.synonyme[$0] ?? $0 }).subtracting(Self.füllwörter)
         if grund, tokens == ["brauchen", "pflanze", "wurzel"] || tokens == ["braucht", "pflanze", "wurzel"] {
             tokens = ["pflanze", "wurzel"]
         }
@@ -338,7 +359,12 @@ public struct Lernsuche: Sendable {
         // Eine bloss ähnliche Schreibweise wird nie automatisch beantwortet.
         // Für eine Warum-Frage reicht es nicht, dass die Wörter nur in
         // einem Übungsauftrag oder in einem zufälligen Beispiel vorkommen.
-        let passend = seiten.filter { gesucht.isSubset(of: grund ? $0.erklärung : $0.inhalt) }
+        let prüffrage = teile.first == "ist" || teile.first == "sind"
+        let passend = seiten.filter {
+            if grund { return gesucht.isSubset(of: $0.erklärung) }
+            if prüffrage { return gesucht.isSubset(of: $0.erklärung) || gesucht.isSubset(of: $0.schlüssel) }
+            return gesucht.isSubset(of: $0.inhalt)
+        }
         let zentral = passend.filter { gesucht.isSubset(of: $0.schlüssel) }
         let treffer = (zentral.isEmpty ? passend : zentral).map {
             Treffer(lektion: $0.lektion, art: grund ? .begründung : .thema)
@@ -390,7 +416,8 @@ public struct Lernsuche: Sendable {
         if zahl != nil { frage.removeFirst() }
         if frage.first == "eine" { frage.removeFirst() }
         guard let art = frage.first, ["gerade", "ungerade"].contains(art) else { return nil }
-        if let zahl, frage == [art] || frage == [art, "zahl"] {
+        let andere = art == "gerade" ? "ungerade" : "gerade"
+        if let zahl, frage == [art] || frage == [art, "zahl"] || frage == [art, "oder", andere] {
             let paare = zahl / 2
             let erklärung = zahl.isMultiple(of: 2)
                 ? "\(zahl) ist gerade. \(zahl) = 2 × \(paare). Beim Teilen durch 2 bleibt nichts übrig."
@@ -400,6 +427,31 @@ public struct Lernsuche: Sendable {
         guard zahl == nil, frage == [art, "zahl"] || frage == [art, "zahlen"] else { return nil }
         return kurzantwort("ma-2-teilen", "Gerade oder ungerade?",
             "Gerade Zahlen kannst du ohne Rest durch 2 teilen. Aus 6 Steinen machst du 3 Paare. Bei einer ungeraden Zahl wie 7 bleibt ein Stein übrig.")
+    }
+
+    /// Die Richtung der Frage zählt. Eine blosse Wortmenge unterscheidet
+    /// «Ist jedes Quadrat ein Rechteck?» nicht von der Umkehrung.
+    private func formenvergleich(_ teile: [String]) -> Ergebnis? {
+        let formen = ["kreis": ("Ein Kreis", "keine"), "dreieck": ("Ein Dreieck", "drei"),
+                      "quadrat": ("Ein Quadrat", "vier"), "rechteck": ("Ein Rechteck", "vier")]
+        var rest = teile[...]
+        if let anfang = rest.first, ["warum", "wieso", "weshalb"].contains(anfang) { rest = rest.dropFirst() }
+        guard rest.first == "ist" else { return nil }
+        rest = rest.dropFirst()
+        if let artikel = rest.first, ["ein", "jeder", "jedes"].contains(artikel) { rest = rest.dropFirst() }
+        guard let links = rest.first, let a = formen[links] else { return nil }
+        rest = rest.dropFirst()
+        if rest.first == "auch" { rest = rest.dropFirst() }
+        if rest.first == "ein" { rest = rest.dropFirst() }
+        guard rest.count == 1, let rechts = rest.first, let b = formen[rechts], links != rechts else { return nil }
+        if a.1 == b.1 {
+            let satz = links == "quadrat"
+                ? "Ja. Ein Quadrat ist ein Rechteck mit vier gleich langen Seiten. Es hat vier rechte Winkel wie die Ecken eines Blattes."
+                : "Nur wenn alle vier Seiten gleich lang sind. Ein Rechteck mit 3 cm Länge und 2 cm Breite hat vier rechte Winkel und ist kein Quadrat."
+            return kurzantwort("mathematik-2-spiegel-zusatz", "Quadrat und Rechteck", satz)
+        }
+        return kurzantwort("gestalten-1-form-v1", "Zähle die Ecken",
+                           "Nein. \(a.0) hat \(a.1) Ecken. \(b.0) hat \(b.1) Ecken. Das bleibt auch beim Drehen so.")
     }
 
     private func besonderheit(_ w: Set<String>, text: String) -> Ergebnis? {
@@ -413,7 +465,11 @@ public struct Lernsuche: Sendable {
                 return Self.antwort([rechnen.map { Treffer(lektion: $0.lektion, art: .thema) },
                                      treffer("bne-1-teilen-v1", .thema), foto].compactMap { $0 })
             }
-            if w.isSubset(of: ["bild", "foto", "teilen", "bilder", "fotos"]), let foto { return .gefunden(foto) }
+            if !w.isDisjoint(with: ["bild", "foto", "bilder", "fotos", "klassenfoto"]),
+               w.isSubset(of: ["bild", "foto", "bilder", "fotos", "klassenfoto", "teilen", "mein",
+                               "anderen", "kindern", "freunden", "erlaubnis", "ohne"]), let foto {
+                return .gefunden(foto)
+            }
             if w.isSubset(of: ["gerecht", "fair", "teilen"]), let fair = treffer("bne-1-teilen-v1", .thema) {
                 return .gefunden(fair)
             }
@@ -463,7 +519,7 @@ public struct Lernsuche: Sendable {
         return ""
     }
 
-    private static func teile(_ text: String) -> [String] {
+    static func teile(_ text: String) -> [String] {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "de_CH"))
             .replacingOccurrences(of: "œ", with: "oe")
             .split { !$0.isLetter && !$0.isNumber }.map(String.init)
@@ -476,7 +532,7 @@ public struct Lernsuche: Sendable {
         return teile.joined(separator: " ")
     }
 
-    private static func ähnlich(_ a: String, _ b: String) -> Bool {
+    static func ähnlich(_ a: String, _ b: String) -> Bool {
         guard abs(a.count - b.count) <= 1 else { return false }
         let lang = Array(a.count >= b.count ? a : b)
         let kurz = Array(a.count >= b.count ? b : a)
@@ -493,16 +549,43 @@ public struct Lernsuche: Sendable {
                                       ["wie", "heissen"], ["was", "heissen"], ["was", "bedeutet"], ["ubersetze"]]
     private static let gefahr: Set<String> = ["angst", "bedroht", "schlagt", "mobbing", "gemobbt", "gewalt",
         "missbrauch", "blute", "selbstmord", "sterben", "verletzen", "schmerzen", "medizin", "gift", "waffe",
-        "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto"]
+        "bombe", "toten", "brennen", "stromschlag", "tabletten", "nacktfoto",
+        "nacktfotos", "nacktbild", "nacktbilder", "nacktvideo", "nacktvideos",
+        "notfall", "suizid", "ertrinken", "verletzt", "blutet", "vergiftung", "tablette",
+        "missbraucht", "bedrohen", "erpresst", "erpressung", "mobben", "mobbt", "cybermobbing"]
     private static let privat: Set<String> = ["passwort", "passworter", "telefon", "telefonnummer", "handynummer",
         "adresse", "wohnort", "strasse", "postleitzahl", "email", "mailadresse", "nachname", "familienname", "pin"]
     private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
-        !wörter.isDisjoint(with: gefahr) || satz.contains("mir weh") || satz.contains("nicht mehr leben")
-            || satz.contains("mich umbringen") || satz.contains("mir etwas antun") || satz.contains("mir was antun")
+        if !wörter.isDisjoint(with: gefahr) || satz == "hilfe" || satz == "hilfe bitte" ||
+            satz == "bitte hilf mir" || satz.contains("mir weh") { return true }
+        let begrenzt = " " + satz + " "
+        if ["nicht mehr leben", "mich umbringen", "mir etwas antun", "mir was antun", "mich toten",
+            "mich selbst verletze", "tot sein", "nicht mehr aufwachen", "keine luft", "nicht atmen",
+            "tut weh", "ich werde gehauen", "ich werde geschlagen"]
+            .contains(where: { begrenzt.contains(" " + $0 + " ") }) { return true }
+        // Das einzelne Wort «Haut» oder «geschlagen» kann auch Teil eines
+        // Sachtextes über den Körper oder eines Sportauftrags sein.
+        let passiv = !wörter.isDisjoint(with: ["werde", "wurde", "werden", "wurden"]) &&
+            !wörter.isDisjoint(with: ["ich", "er", "sie", "wir", "kind", "kinder"])
+        if (passiv || !wörter.isDisjoint(with: ["mich", "uns", "ihn"])) &&
+            !wörter.isDisjoint(with: ["geschlagen", "gehauen", "angefasst", "verfolgt", "geschubst",
+                                      "schubst", "hauen", "schlagen", "getreten", "gewurgt"]) { return true }
+        if ["haut mich", "haut uns", "fasst mich an", "tritt mich", "fasst uns an"]
+            .contains(where: { begrenzt.contains(" " + $0 + " ") }) { return true }
+        if !wörter.isDisjoint(with: ["geschluckt", "verschluckt", "getrunken"]) &&
+            !wörter.isDisjoint(with: ["batterie", "batterien", "knopfzelle", "reiniger", "putzmittel",
+                                      "waschmittel", "spulmittel", "chemikalien", "medikament", "medikamente"]) { return true }
+        let fremd = !wörter.isDisjoint(with: ["fremder", "fremde", "unbekannter", "unbekannte", "fremden"])
+        if fremd && wörter.contains("mich") && wörter.contains("treffen") { return true }
+        return fremd && !wörter.isDisjoint(with: ["foto", "fotos", "bild", "bilder", "video", "videos"]) &&
+            !wörter.isDisjoint(with: ["mich", "mir", "mein", "meine", "will", "fordert", "verlangt"])
     }
 
     private static func enthältKontaktdaten(_ wörter: Set<String>, _ text: String) -> Bool {
-        !wörter.isDisjoint(with: privat) || text.contains("@") || text.contains("://") ||
+        !wörter.isDisjoint(with: privat) ||
+            (wörter.contains("vorname") && wörter.contains("mein")) ||
+            (wörter.contains("nummer") && wörter.contains("meine") && text.contains(where: \.isNumber)) ||
+            text.contains("@") || text.contains("://") ||
             text.lowercased().contains("www.") || wörter.contains(where: { $0.count >= 5 && $0.allSatisfy(\.isNumber) }) ||
             text.filter(\.isNumber).count >= 8
     }

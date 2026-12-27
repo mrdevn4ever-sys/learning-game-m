@@ -1,3 +1,4 @@
+import PencilKit
 import SwiftUI
 import TaskEngine
 
@@ -12,6 +13,12 @@ struct LernsucheView: View {
     @State private var index: Lernsuche?
     @State private var geladen: String?
     @State private var frage = ""
+    @State private var faden: Fragefaden?
+    @State private var auswahl = [Wissenskarte]()
+    @State private var fortsetzung = false
+    private var zeigtKarte: Bool {
+        frage.isEmpty && (faden?.karte != nil || fortsetzung)
+    }
     @State private var ergebnis = Lernsuche.Ergebnis.leer
     @State private var bruchaufgabe: Bruchwerkstatt?
     @State private var nummer = 0
@@ -34,72 +41,99 @@ struct LernsucheView: View {
         }
     }
 
+    private var suchfeld: some View {
+        Section {
+            TextField("Ein Wort, eine Frage oder 12 ÷ 3", text: $frage, axis: .vertical)
+                .lineLimit(1...3)
+                .focused($schreibt)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .privacySensitive()
+                .submitLabel(.search)
+                .onSubmit { suchen(frage) }
+                .accessibilityIdentifier("lernsuche-frage")
+                .id("suche-start")
+            if let faden {
+                HStack {
+                    Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote)
+                    Spacer()
+                    Button("Thema verlassen") { zurücksetzen() }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("wissen-verlassen")
+                }
+            }
+            Button { suchen(frage) } label: {
+                Label("Im Lernmaterial suchen", systemImage: "magnifyingglass")
+                    .frame(minHeight: 44)
+            }
+            .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityIdentifier("lernsuche-suchen")
+            if let zahl = Zahlenhilfe(frage) {
+                NavigationLink {
+                    ZahlenhilfeView(start: zahl.aufgabe)
+                } label: {
+                    Label("Als Rechnung öffnen", systemImage: "plus.forwardslash.minus")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-grosse-rechnung")
+            }
+        } header: {
+            Text("Was möchtest du wissen?")
+        } footer: {
+            Text("Lass Namen, Adressen und Geheimnisse weg. Chnobel sucht auf diesem Gerät in deinen Fächern. Passende Seiten aus anderen Klassen stehen auch dabei.")
+        }
+    }
+
+    @ViewBuilder private var ausgabe: some View {
+        if zeigtKarte, let faden {
+            FragekarteView(faden: faden, wählen: öffnen).id("karte-\(nummer)")
+        }
+        if !auswahl.isEmpty {
+            Section("Meinst du dieses Thema?") {
+                ForEach(auswahl) { karte in
+                    Button(karte.titel) { öffnen(Fragefaden(karte)) }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("wissen-vorschlag-" + karte.id)
+                }
+            }
+        }
+        if !sachwissen.isEmpty {
+            Section("Im Sachlexikon") {
+                ForEach(sachwissen) { s in
+                    Sachbeleg(station: s)
+                }
+            }
+        }
+        if !karten.isEmpty {
+            Section("Aus deinem Wortschatz") {
+                ForEach(karten) { s in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(s.wort ?? "").font(.title2.bold()).environment(\.locale, s.fach.sprachort)
+                            .accessibilityIdentifier("lernsuche-ausdruck-" + s.code)
+                        Text(s.sinn ?? "").font(.title3)
+                        DisclosureGroup("Im Beispiel lesen") {
+                            Text(s.impuls ?? "").environment(\.locale, s.fach.sprachort)
+                        }
+                        Text("Chnobel · \(s.fach.titel) · \(s.klasse). Klasse · \(s.titel) · \(s.code)").font(.footnote)
+                    }.padding(.vertical, 6)
+                }
+            }
+        }
+        if !(zeigtKarte && (ergebnis == .unbekannt || fortsetzung)) {
+            antwort.id(nummer)
+        }
+        if !stellen.isEmpty { passendeTexte }
+    }
+
     private var inhalt: some View {
         List {
-            Section {
-                TextField("Ein Wort, eine Frage oder 12 ÷ 3", text: $frage, axis: .vertical)
-                    .lineLimit(1...3)
-                    .focused($schreibt)
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .privacySensitive()
-                    .submitLabel(.search)
-                    .onChange(of: frage) {
-                        if !frage.isEmpty { ergebnis = .leer; bruchaufgabe = nil; karten = []; sachwissen = []; stellen = [] }
-                    }
-                    .onSubmit { suchen(frage) }
-                    .accessibilityIdentifier("lernsuche-frage")
-                    .id("suche-start")
-                Button { suchen(frage) } label: {
-                    Label("Im Lernmaterial suchen", systemImage: "magnifyingglass")
-                        .frame(minHeight: 44)
-                }
-                .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("lernsuche-suchen")
-                if let zahl = Zahlenhilfe(frage) {
-                    NavigationLink {
-                        ZahlenhilfeView(start: zahl.aufgabe)
-                    } label: {
-                        Label("Als Rechnung öffnen", systemImage: "plus.forwardslash.minus")
-                            .frame(minHeight: 44)
-                    }.accessibilityIdentifier("lernsuche-grosse-rechnung")
-                }
-            } header: {
-                Text("Was möchtest du wissen?")
-            } footer: {
-                Text("Lass Namen, Adressen und Geheimnisse weg. Chnobel sucht auf diesem Gerät in deinen Fächern. Passende Seiten aus anderen Klassen stehen auch dabei.")
-            }
-
+            suchfeld
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
-            } else {
-                if !sachwissen.isEmpty {
-                    Section("Im Sachlexikon") {
-                        ForEach(sachwissen) { s in
-                            Sachbeleg(station: s)
-                        }
-                    }
-                }
-                if !karten.isEmpty {
-                    Section("Aus deinem Wortschatz") {
-                        ForEach(karten) { s in
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(s.wort ?? "").font(.title2.bold()).environment(\.locale, s.fach.sprachort)
-                                    .accessibilityIdentifier("lernsuche-ausdruck-" + s.code)
-                                Text(s.sinn ?? "").font(.title3)
-                                DisclosureGroup("Im Beispiel lesen") {
-                                    Text(s.impuls ?? "").environment(\.locale, s.fach.sprachort)
-                                }
-                                Text("Chnobel · \(s.fach.titel) · \(s.klasse). Klasse · \(s.titel) · \(s.code)").font(.footnote)
-                            }.padding(.vertical, 6)
-                        }
-                    }
-                }
-                antwort.id(nummer)
-                if !stellen.isEmpty { passendeTexte }
+            } else if frage.isEmpty {
+                ausgabe
             }
-            if ergebnis != .leer {
+            if ergebnis != .leer && frage.isEmpty {
                 Button("Neue Frage") { zurücksetzen(); schreibt = true }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lernsuche-neu")
@@ -130,7 +164,7 @@ struct LernsucheView: View {
                     Text(fund.text).font(.title3).lineSpacing(4)
                         .accessibilityIdentifier("lernsuche-stelle-" + fund.code)
                     Text(fund.quelle).font(.footnote).accessibilityIdentifier("lernsuche-quelle-" + fund.code)
-                    Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {})
+                    Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
                 } label: {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(fund.titel).font(.headline)
@@ -156,6 +190,15 @@ struct LernsucheView: View {
                         .frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("lernsuche-bruchwerkstatt")
+            }
+            Section {
+                DisclosureGroup("Fragen entdecken") {
+                    ForEach(Wissenskarte.alle) { karte in
+                        Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("wissen-start-" + karte.id)
+                    }
+                }.accessibilityIdentifier("wissen-entdecken")
             }
             Section("Probier eine Frage aus") {
                 beispiel("Warum entsteht ein Schatten?", "sun.max")
@@ -195,14 +238,14 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchrechnung")
                 }
-            } else if karten.isEmpty && sachwissen.isEmpty && stellen.isEmpty {
+            } else if karten.isEmpty && sachwissen.isEmpty && stellen.isEmpty && auswahl.isEmpty {
                 Section("Das weiss ich aus diesen Lernseiten nicht.") {
                     Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
                     beispiel("Wasser", "drop")
                 }
                 .accessibilityIdentifier("lernsuche-offen")
             }
-        case .ähnlich where !karten.isEmpty || !sachwissen.isEmpty || !stellen.isEmpty: EmptyView()
+        case .ähnlich where zeigtKarte || !karten.isEmpty || !sachwissen.isEmpty || !stellen.isEmpty: EmptyView()
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -210,10 +253,8 @@ struct LernsucheView: View {
         case .nachfragen(let treffer):
             Section("Was meinst du genau?") {
                 ForEach(treffer) { fund in
-                    NavigationLink {
-                        List { Fundstelle(fund: fund) }
-                            .navigationTitle("Dein Thema")
-                            .navigationBarTitleDisplayMode(.inline)
+                    Button {
+                        öffnen(Fragefaden(fund))
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(fund.titel).font(.headline)
@@ -226,6 +267,9 @@ struct LernsucheView: View {
             }
         case .gefunden(let treffer):
             Fundstelle(fund: treffer)
+            if let faden, faden.seite == treffer {
+                Fragewechsel(faden: faden, wählen: öffnen)
+            }
         case .werkstatt(let ids):
             werkstätten(ids)
         case .geschichte(let g):
@@ -296,17 +340,35 @@ struct LernsucheView: View {
         guard let index else { return }
         schreibt = false
         frage = ""
-        let fund = index.nachschlagen(text)
+        let fund = index.auskunft(text, nach: faden)
+        faden = fund.faden
+        auswahl = fund.auswahl
+        fortsetzung = fund.fortsetzung
         ergebnis = fund.antwort
         karten = fund.sprache
         sachwissen = fund.sachwissen
         stellen = fund.stellen
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
-        bruchaufgabe = ergebnis == .unbekannt ? (try? Bruchwerkstatt(text)) : nil
+        bruchaufgabe = ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
     }
 
+    private func öffnen(_ neu: Fragefaden) {
+        schreibt = false
+        zurücksetzen()
+        faden = neu
+        if let seite = neu.seite, neu.sicht == .kurz {
+            ergebnis = .gefunden(seite)
+        } else {
+            fortsetzung = true
+            ergebnis = .unbekannt
+        }
+    }
+
     private func zurücksetzen() {
+        faden = nil
+        auswahl = []
+        fortsetzung = false
         frage = ""
         ergebnis = .leer
         karten = []
@@ -477,5 +539,116 @@ private struct Rechenschritt: View {
                 Text(passt ? schritt.weiter : "Probiere die kleine Rechnung noch einmal.")
             }
         }
+    }
+}
+
+/// Der aktive Bezug enthält nur einen festen Fund. Jeder Wechsel baut
+/// Vorlesen, Vergleich und Zeichenfläche neu auf.
+@MainActor
+private struct FragekarteView: View {
+    let faden: Fragefaden
+    let wählen: (Fragefaden) -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var zeichnung: PKDrawing?
+    @State private var blatt = UUID()
+
+    var body: some View {
+        Section {
+            Text(faden.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("wissen-thema")
+            Text(faden.text).font(.title3).lineSpacing(4)
+                .accessibilityIdentifier("wissen-text-" + faden.sicht.rawValue)
+            if faden.seite?.art == .bruchvergleich { Brotvergleich() }
+            Text(faden.quelle).font(.footnote)
+                .accessibilityIdentifier("wissen-quelle")
+            Zielton(text: faden.text, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+            if faden.sicht == .zeigen {
+                DisclosureGroup("Meine Idee zeichnen") {
+                    Text("Zeichne ohne Namen. Du kannst deine Idee auch erzählen. Beim Wechsel verschwindet die Zeichnung.")
+                    let id = blatt
+                    Ziffernfeld(original: zeichnung) { bild in
+                        guard id == blatt, phase == .active else { return }
+                        zeichnung = bild
+                    }
+                        .id(id)
+                        .frame(height: 230)
+                        .accessibilityLabel("Platz für deine Idee")
+                    Button("Zeichnung leeren") { zeichnung = nil; blatt = UUID() }
+                        .frame(minHeight: 44)
+                        .disabled(zeichnung == nil)
+                }
+                .accessibilityIdentifier("wissen-zeichnen")
+            }
+            if let vergleich = faden.vergleich {
+                DisclosureGroup("Mit deiner Idee vergleichen") {
+                    Text(vergleich).lineSpacing(4).accessibilityIdentifier("wissen-probe")
+                    Zielton(text: vergleich, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+                }
+                .accessibilityIdentifier("wissen-vergleichen")
+            }
+            if let seite = faden.seite {
+                NavigationLink {
+                    LernlektionView(lektion: seite.lektion)
+                } label: {
+                    Label("Zur Lernseite mit Übungen", systemImage: "book").frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-lernen")
+            }
+        } header: {
+            Text(faden.sicht.titel)
+        }
+        Fragewechsel(faden: faden, wählen: wählen)
+        if let karte = faden.karte {
+            Section("Was hängt damit zusammen?") {
+                ForEach(karte.verwandte) { nächste in
+                    Button { wählen(Fragefaden(nächste, sicht: .warum)) } label: {
+                        Label(nächste.frage, systemImage: "arrow.turn.down.right")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("wissen-weiter-" + nächste.id)
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+private struct Fragewechsel: View {
+    let faden: Fragefaden
+    let wählen: (Fragefaden) -> Void
+
+    var body: some View {
+        Section("Mehr dazu") {
+            ForEach(faden.auswahl.filter { $0 != faden.sicht }, id: \.rawValue) { sicht in
+                Button { wählen(faden.wechseln(sicht)) } label: {
+                    Label(sicht.titel, systemImage: sicht.symbol).frame(minHeight: 44)
+                }.accessibilityIdentifier("wissen-sicht-" + sicht.rawValue)
+            }
+        }
+    }
+}
+
+/// Nur im bereits authentisierten, zeitlich begrenzten Elternbericht.
+/// Die Adressen sind reiner Text und öffnen keinen Browser.
+@MainActor
+struct FragequellenView: View {
+    var body: some View {
+        DisclosureGroup("Quellen der Fragehilfe · \(Wissenskarte.alle.count) Wissenskarten") {
+            Text("Hier stehen alle Karten, unabhängig von der Nutzung. Die Erklärungen, Beispiele und Aufgaben hat Chnobel für Kinder formuliert. Der Stand bezieht sich auf den Quellenabruf.")
+                .font(.callout)
+            ForEach(Wissenskarte.alle) { karte in
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(karte.herkunft).font(.headline)
+                        Text(karte.beleg)
+                        Text(verbatim: karte.url).font(.footnote)
+                        Text("Kennung · " + karte.id).font(.footnote)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } label: {
+                    Text(karte.frage).frame(minHeight: 44)
+                }
+            }
+        }
+        .accessibilityIdentifier("wissen-quellen")
     }
 }

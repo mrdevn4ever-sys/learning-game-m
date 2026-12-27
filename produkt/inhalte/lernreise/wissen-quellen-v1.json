@@ -1,0 +1,146 @@
+{
+  "natur-tag": {
+    "stand": "27.12.2026",
+    "quelle": "ESA Kids · Tag, Nacht, und die Jahreszeiten",
+    "url": "https://kids.esa.int/de/lessons_day_night_and_the_seasons/",
+    "sha256": "6e8476e937bde8f62a708e658ebd3131224dc09ef50926d81db0815dc191363e"
+  },
+  "natur-jahreszeiten": {
+    "stand": "27.12.2026",
+    "quelle": "NASA Space Place · What Causes the Seasons?",
+    "url": "https://spaceplace.nasa.gov/seasons/en/",
+    "sha256": "642e099bf68313ca2fe7dfbfc0ba08aa03a5ead96455fd4637dd43ff9b8b87ba"
+  },
+  "natur-mond": {
+    "stand": "27.12.2026",
+    "quelle": "NASA Science · Moon Phases",
+    "url": "https://science.nasa.gov/moon/moon-phases/",
+    "sha256": "7d13345918fd6e5cf182533022eed1afdf2c2f57c8bec5623688d6014109e3e5"
+  },
+  "natur-verdunstung": {
+    "stand": "27.12.2026",
+    "quelle": "USGS Water Science School · Evaporation and the Water Cycle",
+    "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle",
+    "sha256": "e2dd64bd5b8281ea956a2353ed2788eebdd18b00f112a05671a7e640616d5563"
+  },
+  "natur-kondensation": {
+    "stand": "27.12.2026",
+    "quelle": "USGS Water Science School · Condensation and the Water Cycle",
+    "url": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+    "sha256": "1c94e57cf2ed3819bfee8ae0fd57e5ac997151e0c772f23bc1a38004514bf4af"
+  },
+  "natur-regen": {
+    "stand": "27.12.2026",
+    "quelle": "USGS Water Science School · Precipitation and the Water Cycle",
+    "url": "https://www.usgs.gov/water-science-school/science/precipitation-and-water-cycle",
+    "sha256": "2d5b32268b52f412fbdc88e85faed5b3f73490cd92eb0a010335abf8f07d16ce"
+  },
+  "natur-fuchs": {
+    "stand": "27.12.2026",
+    "quelle": "Pro Natura · Kastanienselve, Abschnitt Kleiner Fuchs",
+    "url": "https://www.pronatura.ch/de/wimmelbuch-7",
+    "sha256": "0c13edb79407dec5c5fbe22983c853095e437da4e592265cb11c09c5e2c07956"
+  },
+  "natur-raupe": {
+    "stand": "27.12.2026",
+    "quelle": "Florida Museum of Natural History · Butterfly Life Cycle",
+    "url": "https://www.floridamuseum.ufl.edu/educators/resource/butterfly-life-cycle/",
+    "sha256": "74927ead5e1a4d264827f875583ee1b7e939bc59aec67e9fdcd7976e897a1ad1"
+  },
+  "natur-falter": {
+    "stand": "27.12.2026",
+    "quelle": "American Museum of Natural History · Butterfly Metamorphosis",
+    "url": "https://www.amnh.org/exhibitions/butterflies/metamorphosis",
+    "sha256": "ac56242440580c2b6e575a4205a3a399bba57ce8cbbe826302c946551949bacc"
+  },
+  "natur-licht": {
+    "stand": "27.12.2026",
+    "quelle": "LEIFIphysik · Lichtquellen",
+    "url": "https://www.leifiphysik.de/optik/lichtausbreitung/ausblick/lichtquellen",
+    "sha256": "c0cff8f1a32c1f889a02ed3a116b5577e868810141c5b68726b241b94b60410a"
+  },
+  "natur-schatten": {
+    "stand": "27.12.2026",
+    "quelle": "LEIFIphysik · Schatten",
+    "url": "https://www.leifiphysik.de/optik/lichtausbreitung/schatten",
+    "sha256": "475c69c88e0ff2eda6e27c0b3dae02bf860fbb5f7b65db8cd15b73cff197b3d7"
+  },
+  "natur-spiegel": {
+    "stand": "27.12.2026",
+    "quelle": "LEIFIphysik · Reflexionsgesetz",
+    "url": "https://www.leifiphysik.de/optik/lichtreflexion/grundwissen/reflexionsgesetz",
+    "sha256": "f54205fd399d1b9c640bf64a60e821ce4cf4d0753bb66f65fc0f3bd95b6fd0f8"
+  },
+  "kultur-wasserleitung": {
+    "stand": "27.12.2026",
+    "quelle": "Augusta Raurica · Die Wasserleitung – Frischwasser für die Stadt",
+    "url": "https://www.augustaraurica.ch/besuchen/wasserleitung",
+    "sha256": "55173c6a97145478093f9690bda91334970df87462d459adca13f18c314cbf19"
+  },
+  "kultur-hypokaust": {
+    "stand": "27.12.2026",
+    "quelle": "Augusta Raurica · Ein Hypokaust – Luxus im Stadtzentrum",
+    "url": "https://www.augustaraurica.ch/besuchen/hypokaust",
+    "sha256": "988ea69ac491e6600cf5fbc8fe9b4d7923ffd45be8d49553e8d4a271e1274558"
+  },
+  "kultur-roemerbad": {
+    "stand": "27.12.2026",
+    "quelle": "Augusta Raurica · Eine Badeanlage – Wellness am Verkehrsknotenpunkt",
+    "url": "https://www.augustaraurica.ch/besuchen/badeanlage",
+    "sha256": "06079c798702883ef2b681bb285b2c1d0f8f1fb0a517b363d6347a8f54f04106"
+  },
+  "kultur-landessprachen": {
+    "stand": "27.12.2026",
+    "quelle": "EDA · About Switzerland · Sprachen",
+    "url": "https://www.aboutswitzerland.eda.admin.ch/de/sprachen",
+    "sha256": "1648c79f47cf1d1769ddf3427f41f189d1d63588b8846d656715919792a502a6"
+  },
+  "kultur-mundart": {
+    "stand": "27.12.2026",
+    "quelle": "EDA · About Switzerland · Sprachen und Dialekte",
+    "url": "https://www.aboutswitzerland.eda.admin.ch/de/sprachen-und-dialekte",
+    "sha256": "2b4bd9a3e02ee171bba61b1e8965172fd967b465f5f1c503a770c49e9be73639"
+  },
+  "kultur-biel": {
+    "stand": "27.12.2026",
+    "quelle": "Stadt Biel · Schreibweisungen der Stadtkanzlei",
+    "url": "https://www.biel-bienne.ch/de/schreibweisungen.html/1819",
+    "sha256": "2a424d6a20f441481c062522bc0e4ef254efc941e64a7594fda41fb9fee2c71b"
+  },
+  "kultur-alphorn": {
+    "stand": "27.12.2026",
+    "quelle": "Bundesamt für Kultur · Alphorn- und Büchelspiel",
+    "url": "https://www.lebendige-traditionen.ch/de/alphorn-und-buechelspiel",
+    "sha256": "5a4ff37848910841df9cd92f39ef00d0400718c8ca46b738dfe488ed8608dbdf"
+  },
+  "kultur-jodel": {
+    "stand": "27.12.2026",
+    "quelle": "Bundesamt für Kultur · Naturjodel und Jodellied",
+    "url": "https://www.lebendige-traditionen.ch/de/naturjodel-und-jodellied",
+    "sha256": "6119be3529c52be800a57a0f04dfbb9b621f4822e8894afea1bad363ec6531fc"
+  },
+  "kultur-kuhglocke": {
+    "stand": "27.12.2026",
+    "quelle": "Bundesamt für Kultur · Giessen von Viehglocken aus Bronze",
+    "url": "https://www.lebendige-traditionen.ch/de/giessen-von-viehglocken-aus-bronze",
+    "sha256": "0ce157d217ed4679f9a29719f1c8552865d1523b10823ff0364512b201d34615"
+  },
+  "kultur-bildausschnitt": {
+    "stand": "27.12.2026",
+    "quelle": "Saferinternet.at · Das Bildquellenquiz",
+    "url": "https://www.saferinternet.at/zielgruppen/schulen/unterrichtsbeispiele/wahr-oder-falsch-im-internet/uebung-das-bildquellenquiz",
+    "sha256": "2915be204800564272f37264ccece53b905ccc29a1327ec26d26c05bce3b38f6"
+  },
+  "kultur-klickkoeder": {
+    "stand": "27.12.2026",
+    "quelle": "Bundeszentrale für politische Bildung · HanisauLand · Warum ist Medienvielfalt in einer Demokratie so wichtig?",
+    "url": "https://www.hanisauland.de/static/storytelling/medienkompetenz-fake-news/",
+    "sha256": "c356cab910bbd70a55424c617b14c332fee63abb3842f238d63bd3e943878590"
+  },
+  "kultur-fakt": {
+    "stand": "27.12.2026",
+    "quelle": "Bundeszentrale für politische Bildung · HanisauLand · Medien-Quiz – Fakt oder Meinung?",
+    "url": "https://www.hanisauland.de/wissen/spezial/miteinander/spezial_meinung_fakt_fake/_fakt_meinung_medien",
+    "sha256": "b4f35efa40266c3f6a5dc5ee9224dad7c9d1bf34ffbbf2c7a2bfc6c4698718a0"
+  }
+}
