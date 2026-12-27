@@ -11,7 +11,7 @@ struct LesespurView: View {
     @AccessibilityFocusState private var ergebnis: Bool
 
     private var gewählt: [Lesespur.Wahl] {
-        (0..<2).map { Lesespur.Wahl(idee[$0], absatz: stelle[$0]) }
+        (0..<2).map { Lesespur.Wahl(idee[$0], stelle[$0]) }
     }
     private var vergleich: Lesespur.Vergleich? {
         let w = gewählt
