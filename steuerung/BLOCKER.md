@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 87b835d am 28. Dezember 2026
+
+Für [87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87b835d82e2a41db968d14310e1a9f4bc40e1eb4) wurde die [Apple-Diagnose 52188723508](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508) angefordert. Für diese Fassung sind die 155 nativen Fälle offen. Die [iPad-Probe zu 73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52180072361/job/161355146241) und die [Einzelproben zu 24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575/job/161360688879) scheiterten ebenfalls an der Typprüfung in LernreiseView.swift, Zeile 118. Die beiden Stände liegen vor der Aufteilung in ed4ae5c. Die statische Swift-Prüfung unter Linux kann eine Korrektur auf Apple nicht bestätigen.
+
+Die [Sprechfassungen und Prüfschritte](../docs/lehrplan/kartenstimme.md) brauchen den Geräteabgleich mit tatsächlicher Wiedergabe, VoiceOver und weiteren Zugangsarten. Die Probe in drei Sprachen benötigt installierte Systemstimmen. Dass der Player einen Start meldet, sagt nichts über das Verständnis des Kindes. Die Prüfung aller fachlichen Rückfragen, insbesondere der beschriebenen Fälle mit Pausentaste und Ballflug, bleibt offen.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Die unabhängigen Prüfungen einschliesslich Sicherheit, Datenschutz, Rechten und Barrierefreiheit, der geschützte Signierzugang mit passender App-ID und der App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand f70e4f4 am 28. Dezember 2026
 
 Für [f70e4f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f70e4f4bfa441a9014ed2812d155d1da1330281b) wurde die [Apple-Diagnose 52186819265](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52186819265) angefordert. Für diese Fassung sind die 151 nativen Fälle noch nicht bestätigt. Die zusätzliche iPad-Probe führt über zwei ausgelassene Runden und Neustarts zur dritten Variante und prüft eine unpassende Wahl sowie die Kennzeichnung als Wiederholung. Auf 73e7da9 scheiterten sowohl die separaten Proben als auch der Gerätebau an der Typprüfung des früheren Ausdrucks in LernreiseView.swift. Auf dem ebenfalls älteren [Stand 24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575/job/161360688613) trat derselbe Fehler in Zeile 118 beim Bauen für den Simulator auf. Die anschliessende Aufteilung des Ausdrucks ab ed4ae5c und frühere Gerätebefunde bedürfen eines erfolgreichen aktuellen Laufes.

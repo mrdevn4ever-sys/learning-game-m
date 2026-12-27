@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Vorlesen und Nachprüfen am 28. Dezember 2026
+
+Aktueller Produktstand [87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87b835d82e2a41db968d14310e1a9f4bc40e1eb4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Die [Kartenstimme](../docs/lehrplan/kartenstimme.md) trennt den Auftrag von 111 eigenen Lesetexten, die Antwortmöglichkeiten und bei einsprachigen Karten den geöffneten Tipp. 132 Sprechfassungen sind an die Originalfragen in Deutsch, Englisch und Französisch gebunden. Für beide Kommaaufgaben wird das Satzzeichen ausgesprochen.
+- Im lokalen Reisejournal bleiben Vorlesewünsche, gemeldete Starts, Fehlschläge und fehlende Bestätigung unterscheidbar. Frühere Wünsche bleiben ohne Teilangabe. Keine Tonaufnahme und kein Nachweis über eigenständiges Lesen.
+- 588 zusätzliche Hinweise führen zu 882 Prüfschritten für alle 441 Modulfragen. Die Kontrolle hat 588 einzeln veränderte Zuordnungen erkannt. Die Swift-Tests prüfen die Wahl nach dem Mischen und die getrennten Zustände nach Abbruch oder Neustart.
+- 949 Swift-Tests in 103 Suites lokal bestanden. Beide Berichte abgeglichen. 345 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 170 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Die zwei Stufenlisten mit je 1’281 Teilbezügen, 276 Hefte und 47 Lesestände sind abgeglichen.
+- Die [Apple-Diagnose 52188723508](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508) bindet 949 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 111 Oberflächenfälle an 87b835d. [Apple-Ausführung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Dritte Modulfragen und Wiederholungsabstände am 28. Dezember 2026
 
-Aktueller Produktstand [f70e4f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f70e4f4bfa441a9014ed2812d155d1da1330281b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [f70e4f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f70e4f4bfa441a9014ed2812d155d1da1330281b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Das [Prüfheft](../docs/lehrplan/modultransfer.md) enthält 441 Modulfragen in 147 Abschnitten. 426 sind in Luzern und 429 im deutschsprachigen Bern zugänglich. Die 147 neuen Aufgaben haben je ein eigenes Beispiel, eine offene Anschlussfrage, eine mögliche Lösung und zwei von der tatsächlich gewählten Option abhängige Prüfschritte.
 - Die Auswahl berücksichtigt erreichte Fragen und Auslassungen im lokalen Bildprofil. Eine Pause behält die aktuelle Aufgabe. Die Fristen von einem, drei oder sieben Tagen hängen von der Gerätezeit, dem Zeitpunkt der ersten Anzeige und der Abgabe ohne Kartentipp ab. Zeitfehler und die Grenzen des Vergleichs sind dokumentiert.
