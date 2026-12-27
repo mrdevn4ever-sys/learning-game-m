@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-27
 
+## Familienübungen und Schutz des Reisebuchs am 27. Dezember 2026
+
+Aktueller Produktstand [73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/73e7da9b9b6ab860b99a25ad9900aa86f43cfb59). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [147 Familienübungen](../docs/lehrplan/familienziele.md) und je eine Beobachtungsfrage. Elf Aufgaben wurden beim Gegenlesen präzisiert. Das Reisebuch zeigt pro Ziel die letzte Übungsantwort, die letzte Eingabe ohne geöffnete Hilfe, eine Anwendung, Rückfragen, eine eigene Angabe und die letzte Modulwahl, soweit vorhanden. Die Klasse und der Kanton sind separat wählbar. Die Kinderansicht zeigt die Zahl der ausprobierten Aufgabenteile.
+- [Geschützter Zugang](../docs/datenschutz/lernreise.md) als separates Blatt auch nach Ende der Kinderzeit. Der Bericht schliesst nach einer Minute. Bei ausgeschalteter Handschrifterkennung bleiben Tasten und Zeichnen verfügbar. Die [Löschung](../docs/datenschutz/heftseiten.md) sperrt veraltete Schreibsitzungen und hält die Zuordnung des Schlüsselbundverweises über Unterbrechungen hinweg fest.
+- 886 Swift-Tests in 92 Suites lokal bestanden und mit beiden Berichten abgeglichen. 320 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 144 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Beide Stufenlisten aus der gebauten Fassung verglichen. 276 frühere synthetische Hefte und 47 Lesestände erneut geprüft. Keine Abweichung bei den 441 Zusatzfragen in den offenen Gegenproben.
+- Die [Apple-Diagnose 52180072361](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52180072361) bindet 886 Pakettests, 39 Speicherfälle, drei Tonprüfungen und 102 Oberflächenfälle an 73e7da9. Der ungekürzte Simulatorlauf und die zusätzlichen gezielten Proben haben getrennte Jobs. [Geräteergebnisse, unabhängige Prüfungen und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Rückfragen und Wiederaufnahme am 27. Dezember 2026
 
-Aktueller Produktstand [61b895c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/61b895c838f2c247110ea6c922b61829d22c0a62). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [61b895c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/61b895c838f2c247110ea6c922b61829d22c0a62). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [Je drei Zusatzfragen](../docs/lehrplan/zusatzfragen.md) zu 147 Zielen, davon 142 je Luzerner und 143 je Berner Profil. Die 441 zusätzlichen Fragen haben eigene Hinweise, begründete Auflösungen und freiwillige eigene Angaben zur ursprünglichen Antwort. Ein Wechsel von der Auswahl zur Tastatur bleibt als Unterstützung erkennbar.
 - Wiederaufnahme im ursprünglichen Kanton und Rückblick getrennt vom aktuellen Vorschlag. Die Wiederholung kann sich auf einen Tag ab der ursprünglichen Abgabe verkürzen. Frühere fällige Termine werden nicht durch spätere Zusatzfragen verschoben.

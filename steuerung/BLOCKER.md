@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 73e7da9 am 27. Dezember 2026
+
+Für [73e7da9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/73e7da9b9b6ab860b99a25ad9900aa86f43cfb59) wurde die [Apple-Diagnose 52180072361](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52180072361) angefordert. Die 144 nativen Fälle sind damit noch nicht bestanden. Der [frühere Lauf 52152479161](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52152479161) brach im Gesamttest nach 85 Minuten ab. Der neue Gesamtlauf hat ein eigenes Zeitbudget und derselbe vollständige Identitätsabgleich bleibt erhalten. Die feste Eingrenzung auf einzelne Tests gilt nur für die zusätzlichen Proben.
+
+Gerätecode, Abbruch während der zweiten Abfrage, Profilwechsel, Zeitlimit, Exportabbruch und der echte Schlüsselbund sind auf dem Gerät zu prüfen. Historisch verwaiste Schlüsselbundverweise ohne erhaltene Zuordnung lassen sich nicht zuverlässig einer Figur zuordnen. Wer den Gerätecode kennt, kann Erwachsenenfunktionen öffnen. Die [Übungen für zu Hause](../docs/lehrplan/familienziele.md) und die gesamte Lehrplantiefe brauchen weiterhin die fachliche und pädagogische Prüfung.
+
+Die [13 Abschlussbedingungen](../docs/lehrplan/abnahme.md) sind nicht gemeinsam belegt. Unabhängige Prüfungen von Sicherheit, Datenschutz, Rechten und Barrierefreiheit fehlen. Kein hier bestätigter geschützter Apple-Signierweg mit passender App-ID und kein bestätigter App-Store-Connect-Zugang. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build für diesen Stand. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 61b895c am 27. Dezember 2026
 
 Für [61b895c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/61b895c838f2c247110ea6c922b61829d22c0a62) wurde die [Apple-Diagnose 52178160739](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52178160739) angefordert. Die 140 nativen Tests sind noch nicht für diesen Stand bestätigt. Auf dem physischen iPad fehlen unter anderem die Prüfung bei grosser Schrift und in schmalen Fenstern, VoiceOver, Wechsel der Eingabeart mit Neustart und Wiedergabe. Ein Ergebnis der vorherigen Läufe lässt sich nicht auf diesen Stand übertragen.
