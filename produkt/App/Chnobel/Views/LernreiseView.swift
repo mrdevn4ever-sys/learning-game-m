@@ -92,6 +92,7 @@ struct LernreiseView: View {
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
+    @State private var jahresauftrag: Jahresauftrag?
     @State private var beschäftigt = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
@@ -319,6 +320,12 @@ struct LernreiseView: View {
                     ändern(aktion)
                 }
             }
+            .sheet(item: $jahresauftrag) { aufgabe in
+                JahresblattView(aufgabe: aufgabe, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { kennung, schritt in
+                    guard jahresauftrag?.id == kennung.aufgabe, phase == .active, !beschäftigt else { return }
+                    ändern(.jahresauftragV1(kennung, schritt))
+                }
+            }
             .sheet(item: $kapitel) { aufgabe in
                 kapitelblatt(aufgabe)
             }
@@ -491,6 +498,9 @@ struct LernreiseView: View {
                 }, anwenden: { aufgabe in
                     stoppen()
                     kapitel = aufgabe
+                }, prüfen: { aufgabe in
+                    stoppen()
+                    jahresauftrag = aufgabe
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
             }
@@ -570,6 +580,9 @@ struct LernreiseView: View {
                 .font(.callout)
             FamilienzieleView(heft: heft)
             FragequellenView()
+            if !heft.jahresmappe.blätter.isEmpty {
+                Jahresbericht(mappe: heft.jahresmappe)
+            }
             familienbericht
             if !heft.alleVormerkungen.isEmpty {
                 Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")

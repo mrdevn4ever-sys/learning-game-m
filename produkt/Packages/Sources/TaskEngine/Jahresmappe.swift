@@ -1,0 +1,279 @@
+import Foundation
+
+/// Eigene Aufgaben für die Jahresbilanz. Der Verweis verbindet eine
+/// Tätigkeit mit dem Kapitel. Texte und Antworten stammen aus diesem Satz.
+public struct Jahresauftrag: Decodable, Sendable, Equatable, Identifiable {
+    public let bezug, titel, auftrag, tipp, schritt, kriterium, beispiel: String
+    public let frage, grund, wechsel, probe: String
+    public let antworten: [String]
+    public let richtig, stufe: Int
+    public let fach: Reisefach
+    public var id: String { "jahr-v1-" + bezug }
+    public var kapitel: Transferaufgabe? {
+        Transferaufgabe.angebote(fach, stufe: stufe).first { $0.id == bezug }
+    }
+    public var sprache: Bool { fach == .englisch || fach == .franzoesisch }
+    public var hörtext: String? {
+        guard sprache, auftrag.first == "«", let ende = auftrag.firstIndex(of: "»") else { return nil }
+        return String(auftrag[..<ende].dropFirst())
+    }
+    public var anleitung: String {
+        guard hörtext != nil, let ende = auftrag.firstIndex(of: "»") else { return auftrag }
+        return auftrag[auftrag.index(after: ende)...].trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    // Nur die festen Zahlenantworten der zwei Hörfragen sind deutsch.
+    public var antwortsprache: Reisefach {
+        switch bezug {
+        case "englisch-4-praxis-v1", "franzoesisch-5-praxis-v1": .deutsch
+        default: sprache ? fach : .deutsch
+        }
+    }
+    public func sprechstücke(_ text: String) -> [Transferaufgabe.Sprechstück]? {
+        if bezug == "englisch-5-praxis-v1" && text == frage {
+            return [.init(text: text, sprache: .englisch)]
+        }
+        return kapitel?.sprechstücke(text)
+    }
+
+    public static let alle: [Self] = {
+        guard let daten = try? JSONDecoder().decode([Self].self, from: Data(inhalt.utf8)),
+              daten.count == 64, Set(daten.map(\.bezug)).count == 64,
+              daten.allSatisfy({ a in
+                  guard let kapitel = a.kapitel, a.auftrag != kapitel.frage, a.frage != kapitel.frage,
+                        !a.anleitung.isEmpty, a.antworten.count == 2, a.antworten[0] != a.antworten[1],
+                        a.antworten.indices.contains(a.richtig) else { return false }
+                  return !a.sprache || a.hörtext?.isEmpty == false
+              }) else { return [] }
+        return daten
+    }()
+    public static func finden(_ id: String) -> Self? { alle.first { $0.id == id } }
+    public static func angebote(_ pfad: Lernpfad) -> [Self] {
+        pfad.anwendungen.compactMap { kapitel in alle.first { $0.bezug == kapitel.id } }
+    }
+    public func einordnung(_ ort: Reisekanton) -> String? {
+        guard ort.fächer(stufe: stufe).contains(fach) else { return nil }
+        if fach == .bne { return "Zusammenleben und Umwelt · fächerübergreifender Themenbezug" }
+        guard let quelle = Kapitelbezug.für(bezug, kanton: ort) else { return nil }
+        return "Verwandtes Kapitel · \(quelle.fundstelle) · \(quelle.einordnung)"
+    }
+}
+
+/// Nur feste Eingabewerte werden protokolliert. Vorgehen und Einschätzungen
+/// sind Angaben des Kindes. Die einzige fachlich geprüfte Antwort ist die Wahl.
+public struct Jahresmappe: Equatable, Sendable {
+    public enum Vorgehen: String, CaseIterable, Codable, Sendable {
+        case erzählen, schreiben, zeichnen, legen, ausprobieren, planen, offen
+        public var text: String {
+            switch self {
+            case .erzählen: "Ich habe etwas erzählt oder vorgemacht."
+            case .schreiben: "Ich habe etwas aufgeschrieben."
+            case .zeichnen: "Ich habe etwas gezeichnet."
+            case .legen: "Ich habe etwas gelegt oder gebaut."
+            case .ausprobieren: "Ich habe etwas ausprobiert."
+            case .planen: "Ich habe einen Plan gemacht."
+            case .offen: "Ich lasse das offen."
+            }
+        }
+    }
+
+    public enum Eindruck: String, CaseIterable, Codable, Sendable {
+        case passt, unsicher, üben, offen
+        public var text: String {
+            switch self {
+            case .passt: "Für mich passt mein Weg."
+            case .unsicher: "Ich bin noch unsicher."
+            case .üben: "Das möchte ich nochmals üben."
+            case .offen: "Ich mache dazu keine Angabe."
+            }
+        }
+    }
+
+    public struct Kennung: Identifiable, Codable, Hashable, Sendable {
+        public let ort: Reisekanton
+        public let aufgabe: String
+        public let nummer: Int
+        public var id: String { "\(ort.rawValue)-\(aufgabe)-\(nummer)" }
+        public init(_ ort: Reisekanton, _ aufgabe: String, _ nummer: Int) {
+            self.ort = ort
+            self.aufgabe = aufgabe
+            self.nummer = nummer
+        }
+    }
+
+    public enum Schritt: Codable, Equatable, Sendable {
+        case öffnen
+        case hilfe(Int)
+        case mitlesen
+        case vorgehen(Vorgehen, Kapitelton.Beleg?)
+        case wählen(Int)
+        case bestätigen
+        case einschätzen(Eindruck)
+        case übertragen
+        case vergleichen
+        case rückblick(Eindruck)
+    }
+
+    public enum Phase: Equatable, Sendable {
+        case arbeiten, wählen, abgleichen, pause, übertragen, vergleichen, fertig
+    }
+
+    public struct Blatt: Identifiable, Equatable, Sendable {
+        public let id: Kennung
+        public let aufgabe: Jahresauftrag
+        public let beginn: Int64
+        public fileprivate(set) var phase = Phase.arbeiten
+        public fileprivate(set) var hilfe = 0
+        public fileprivate(set) var mitgelesen = false
+        public fileprivate(set) var ton: Kapitelton.Beleg?
+        public fileprivate(set) var weg: Vorgehen?
+        public fileprivate(set) var wahl: Int?
+        public fileprivate(set) var abgabe: Int64?
+        public fileprivate(set) var angabe: Eindruck?
+        public fileprivate(set) var pauseAb: Int64?
+        fileprivate var zeitabschnitt: Int?
+        public fileprivate(set) var neuerStart: Int64?
+        public fileprivate(set) var abstand: Int64?
+        public fileprivate(set) var rückblick: Eindruck?
+
+        /// Die Auswahl lässt sich bis zur Bestätigung ändern. Der Bericht
+        /// zeigt weder bei einer offenen Wahl noch bei einem Tipp ein Urteil.
+        public var passt: Bool? {
+            guard abgabe != nil, let wahl else { return nil }
+            return wahl == aufgabe.richtig
+        }
+
+        public var hilfetext: String {
+            switch hilfe {
+            case 1: "Hinweis geöffnet."
+            case 2: "Hinweis und Teilschritt geöffnet."
+            case 3: "Hinweis, Teilschritt und Beispiel vor der Kontrollfrage geöffnet."
+            default: "Keine der drei Hilfen vor der Kontrollfrage geöffnet."
+            }
+        }
+
+        public var vorschlag: String {
+            if passt == false { return "Prüfe die beiden Antworten mit der Erklärung und versuche den neuen Auftrag mit einer Skizze." }
+            if angabe == .unsicher || angabe == .üben { return "Schau nochmals auf den Prüfpunkt. Besprich eine Stelle, bei der du unsicher bist." }
+            if hilfe > 0 { return "Du hast eine Hilfe geöffnet. Probiere die nächste Aufgabe zuerst mit einer eigenen Idee." }
+            if angabe == .offen || weg == .offen { return "Probiere die neue Aufgabe. Du kannst deinen Weg zeigen oder erzählen." }
+            return "Probiere nach einer Pause eine veränderte Aufgabe und begründe deinen Weg."
+        }
+
+        public var tage: Int {
+            guard passt == true, angabe == .passt, weg != .offen, hilfe == 0 else { return 1 }
+            return 3
+        }
+
+        public var ergebnis: String {
+            guard let passt, let wahl else { return "Noch keine bestätigte Wahl zur Kontrollfrage." }
+            let wert = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
+            return "Kontrollfrage · «\(aufgabe.antworten[wahl])» \(wert)"
+        }
+        public var bericht: String {
+            var s = ["\(id.ort.rawValue) · \(aufgabe.stufe). Klasse · \(aufgabe.fach.titel) · \(aufgabe.titel) · Versuch \(id.nummer)",
+                     "Prüfpunkt · " + aufgabe.kriterium, hilfetext]
+            if aufgabe.sprache {
+                s.append(mitgelesen ? "Lesefassung vor der Kontrollfrage geöffnet." : "Lesefassung vor der Kontrollfrage nicht geöffnet.")
+                s.append(ton?.text ?? "Hörbeispiel · Kein Tonbeleg bei Übergabe zur Kontrollfrage.")
+            }
+            if let weg { s.append("Eigene Angabe zum Vorgehen · " + weg.text) }
+            if abgabe != nil { s.append(aufgabe.frage) }
+            s.append(ergebnis)
+            if let angabe { s.append("Eigener Vergleich · " + angabe.text) }
+            if neuerStart != nil {
+                if let abstand {
+                    s.append("Anderer Auftrag geöffnet · \(abstand / 86_400) volle Tage Abstand laut Gerätezeit.")
+                } else { s.append("Anderer Auftrag geöffnet · Abstand unklar.") }
+            }
+            if phase == .vergleichen || phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
+            if let rückblick { s.append("Eigene Angabe zur zweiten Aufgabe · " + rückblick.text) }
+            s.append("Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.")
+            return s.joined(separator: "\n")
+        }
+    }
+
+    public private(set) var blätter = [Blatt]()
+    private var zeitabschnitt = 0
+    private var letzteZeit: Int64 = 0
+
+    public func letzter(_ a: Jahresauftrag, in ort: Reisekanton) -> Blatt? {
+        blätter.last { $0.id.ort == ort && $0.aufgabe.id == a.id }
+    }
+
+    public func nächsteKennung(_ a: Jahresauftrag, in ort: Reisekanton) -> Kennung {
+        let alt = letzter(a, in: ort)
+        if let alt, alt.phase != .fertig { return alt.id }
+        return Kennung(ort, a.id, (alt?.id.nummer ?? 0) + 1)
+    }
+
+    public enum Empfehlung: Equatable, Sendable {
+        case zeitOffen, fällig, inTagen(Int)
+    }
+
+    public func empfehlung(_ id: Kennung, jetzt: Int64 = Int64(Date().timeIntervalSince1970),
+                           uhrUnsicher: Bool = false) -> Empfehlung? {
+        guard let b = blätter.last(where: { $0.id == id }), b.phase == .pause, let start = b.pauseAb else { return nil }
+        guard !uhrUnsicher, b.zeitabschnitt == zeitabschnitt, start > 0,
+              jetzt >= letzteZeit, jetzt <= 253_402_300_799 else { return .zeitOffen }
+        let rest = Int64(b.tage) * 86_400 - (jetzt - start)
+        return rest <= 0 ? .fällig : .inTagen(Int((rest + 86_399) / 86_400))
+    }
+
+    mutating func gerätezeit(_ zeit: Int64) {
+        if zeit < letzteZeit || zeit == 0 { zeitabschnitt += 1 }
+        letzteZeit = zeit
+    }
+
+    mutating func anwenden(_ id: Kennung, _ schritt: Schritt, ort: Reisekanton, klasse: Int, zeit: Int64) -> Bool {
+        guard id.ort == ort, let a = Jahresauftrag.finden(id.aufgabe), a.stufe == klasse,
+              ort.fächer(stufe: klasse).contains(a.fach), nächsteKennung(a, in: ort) == id else { return false }
+        if schritt == .öffnen {
+            guard letzter(a, in: ort)?.id != id else { return false }
+            blätter.append(Blatt(id: id, aufgabe: a, beginn: zeit))
+            return true
+        }
+        guard let index = blätter.lastIndex(where: { $0.id == id }) else { return false }
+        var b = blätter[index]
+        switch (b.phase, schritt) {
+        case (.arbeiten, .hilfe(let n)):
+            guard (1...3).contains(n), n == b.hilfe + 1 else { return false }
+            b.hilfe = n
+        case (.arbeiten, .mitlesen):
+            guard a.sprache, !b.mitgelesen else { return false }
+            b.mitgelesen = true
+        case (.arbeiten, .vorgehen(let weg, let ton)):
+            if let ton { guard a.sprache && ton.gültig else { return false } }
+            b.weg = weg
+            b.ton = ton
+            b.phase = .wählen
+        case (.wählen, .wählen(let wahl)):
+            guard a.antworten.indices.contains(wahl), b.wahl != wahl else { return false }
+            b.wahl = wahl
+        case (.wählen, .bestätigen):
+            guard b.wahl != nil else { return false }
+            b.abgabe = zeit
+            b.phase = .abgleichen
+        case (.abgleichen, .einschätzen(let angabe)):
+            b.angabe = angabe
+            b.pauseAb = zeit
+            b.zeitabschnitt = zeit > 0 ? zeitabschnitt + (zeit < letzteZeit ? 1 : 0) : nil
+            b.phase = .pause
+        case (.pause, .übertragen):
+            guard let start = b.pauseAb else { return false }
+            if b.zeitabschnitt == zeitabschnitt && zeit >= letzteZeit && start > 0 {
+                b.abstand = zeit - start
+            }
+            b.neuerStart = zeit
+            b.phase = .übertragen
+        case (.übertragen, .vergleichen):
+            b.phase = .vergleichen
+        case (.vergleichen, .rückblick(let art)):
+            b.rückblick = art
+            b.phase = .fertig
+        default: return false
+        }
+        blätter[index] = b
+        return true
+    }
+}

@@ -2,6 +2,67 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testJahresauftragMitTeilschrittUndNeustartVorBestaetigung() {
+        let app = start()
+        let id = "mathematik-1-praxis-v1"
+        func öffnen() {
+            tippe("pruefheft-oeffnen", app)
+            tippe("pruefheft-mathematik", app)
+            tippe("jahr-öffnen-" + id, app)
+        }
+        öffnen()
+        tippe("jahr-start", app)
+        XCTAssertTrue(finde("jahr-auftrag", app).label.contains("Briefe"))
+        XCTAssertFalse(element("jahr-hilfe-1", app).exists)
+        tippe("jahr-weiterhelfen", app)
+        XCTAssertTrue(finde("jahr-hilfe-1", app).label.contains("gelben"))
+        tippe("jahr-weiterhelfen", app)
+        XCTAssertTrue(finde("jahr-hilfe-2", app).label.contains("Reihen"))
+        XCTAssertFalse(element("jahr-hilfe-3", app).exists)
+        tippe("jahr-weg-zeichnen", app)
+        XCTAssertFalse(finde("jahr-bestätigen", app).isEnabled)
+        tippe("jahr-wahl-1", app)
+        XCTAssertTrue(finde("jahr-bestätigen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertFalse(element("jahr-ergebnis", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        öffnen()
+        XCTAssertTrue(finde("jahr-wahl-1", app).isSelected)
+        tippe("jahr-bestätigen", app)
+        XCTAssertTrue(finde("jahr-ergebnis", app).label.contains("passt noch nicht"))
+        tippe("jahr-erster-passt", app)
+        XCTAssertTrue(finde("jahr-pause", app).label.contains("einem Tag"))
+        tippe("jahr-pausieren", app)
+        XCTAssertTrue(finde("jahr-stand-" + id, app).label.contains("passt noch nicht"))
+    }
+
+    @MainActor func testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("jahr-öffnen-mathematik-1-zug-v1", app)
+        tippe("jahr-start", app)
+        tippe("jahr-weg-legen", app)
+        tippe("jahr-wahl-1", app)
+        tippe("jahr-bestätigen", app)
+        XCTAssertTrue(finde("jahr-ergebnis", app).label.contains("Wahl passt."))
+        tippe("jahr-erster-passt", app)
+        XCTAssertTrue(finde("jahr-pause", app).label.contains("3 Tagen"))
+        tippe("jahr-wechsel", app)
+        XCTAssertTrue(finde("jahr-anderer-auftrag", app).label.contains("Reihen"))
+        XCTAssertFalse(element("jahr-probe", app).exists)
+        tippe("jahr-vergleichen", app)
+        XCTAssertTrue(finde("jahr-probe", app).label.contains("16"))
+        tippe("jahr-zweiter-unsicher", app)
+        let fertig = finde("jahr-fertig", app).label
+        XCTAssertTrue(fertig.contains("Wahl passt."))
+        XCTAssertTrue(fertig.contains("noch unsicher"))
+        tippe("jahr-neu", app)
+        XCTAssertTrue(finde("jahr-auftrag", app).label.contains("Einkleben"))
+        XCTAssertFalse(element("jahr-probe", app).exists)
+    }
+
     @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
         let app = start()
         tippe("lernreise-material", app)

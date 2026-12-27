@@ -10,7 +10,7 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        if jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -72,6 +72,14 @@ public extension Lernreise {
                 zeilen.append(e.aufgabe.runde.auftrag)
                 zeilen.append(e.text)
                 zeilen.append("Zum Besprechen · " + e.rückfrage)
+            }
+        }
+        if !jahresmappe.blätter.isEmpty {
+            zeilen += ["", "Jahresaufträge · Praktische Arbeit und getrennte Kontrollfrage"]
+            for b in jahresmappe.blätter {
+                let zeit = b.abgabe ?? b.beginn
+                let datum = zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(zeit)))
+                zeilen += ["", (b.abgabe == nil ? "Beginn · " : "Abgabe · ") + datum, b.bericht]
             }
         }
         if !kapitelnotizen.isEmpty {

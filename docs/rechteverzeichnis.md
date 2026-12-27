@@ -137,3 +137,7 @@ Die [441 Zusatzfragen](lehrplan/zusatzfragen.md) mit jeweils zwei Optionen, eine
 ## Offline-Fragehilfe und Sachaufgaben
 
 Die [48 Textaufgaben](lehrplan/hausaufgaben.md) mit eigenen Zahlenrollen, Hinweisen und Vergleichen sowie die Darstellungen zu Formen, geraden Zahlen, Teilen und Verteilen sind eigene Beispiele. Die [24 Wissenskarten](lehrplan/fragehilfe.md) enthalten eigens formulierte Erklärungen, Alltagssituationen, Gegenbeispiele und Aufgaben. Das [Quellenregister](../produkt/inhalte/lernreise/wissen-quellen-v1.json) ordnet jeder Karte eine Fachseite und den Abrufstand zu. Die App enthält bibliografische Angaben und eigene Zusammenfassungen. Es werden keine Bilder, Audios oder Webseiten der Anbieter eingebettet. Für Vorlesen und Zeichnen verwendet sie die vorhandenen Systemfunktionen. Die unabhängige Inhalts- und Rechteprüfung ist offen.
+
+## Praktische Jahresaufträge
+
+Die [64 Jahresaufträge](lehrplan/jahresaufgaben.md) mit Kontrollfragen, Hinweisen, Teilschritten, Beispielen, Prüfpunkten und veränderten Folgeaufträgen sind eigene Unterrichtssituationen. Die bestehenden Kapitelkennungen verknüpfen sie mit einem fachlichen Teilbezug. Sprache und Skizzen verwenden die vorhandenen Systemfunktionen. Es werden keine fremden Musikaufnahmen, Lehrmitteltexte oder Abbildungen übernommen. Die unabhängige Rechteprüfung bleibt offen.

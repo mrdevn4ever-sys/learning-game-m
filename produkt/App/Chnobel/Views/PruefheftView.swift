@@ -9,6 +9,7 @@ struct PrüfheftView: View {
     let starten: (Lernreise.Aktion) -> Void
     let lernen: (Lernlektion) -> Void
     let anwenden: (Transferaufgabe) -> Void
+    let prüfen: (Jahresauftrag) -> Void
     @State private var offen = false
     @State private var fach: Reisefach?
 
@@ -34,7 +35,8 @@ struct PrüfheftView: View {
                         .accessibilityIdentifier("pruefheft-" + f.rawValue)
                         if fach == f {
                             if let bilanz = Jahresbilanz(heft: heft, fach: f) {
-                                FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden)
+                                FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden,
+                                                 mappe: heft.jahresmappe, prüfen: prüfen)
                             } else {
                                 Text("Diese Fragen konnten nicht geladen werden. Du kannst die Lernseiten weiter benutzen.")
                             }
@@ -60,6 +62,8 @@ private struct FachbilanzView: View {
     let starten: (Lernreise.Aktion) -> Void
     let lernen: (Lernlektion) -> Void
     let anwenden: (Transferaufgabe) -> Void
+    let mappe: Jahresmappe
+    let prüfen: (Jahresauftrag) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -106,6 +110,8 @@ private struct FachbilanzView: View {
                 }
             }
             Text("Chnobel bewertet diese Arbeit nicht. Erzähl jemandem, wie du vorgegangen bist.")
+            Divider()
+            Jahresliste(pfad: bilanz.pfad, mappe: mappe, prüfen: prüfen)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
     }
@@ -233,5 +239,423 @@ struct GegenfrageView: View {
         case .zeigen:
             Text("Probiere die kleine Frage, bevor du den Vergleich öffnest.")
         }
+    }
+}
+
+/// Ein Jahresauftrag ist eine eigene Tätigkeit. Frühere Modulwahlen und
+/// Selbstauskünfte zum Kapitel bleiben in ihren ursprünglichen Abschnitten.
+@MainActor
+private struct Jahresliste: View {
+    let pfad: Lernpfad
+    let mappe: Jahresmappe
+    let prüfen: (Jahresauftrag) -> Void
+
+    var body: some View {
+        Text("Jahresauftrag · Ausprobieren und erklären")
+            .font(.headline).accessibilityAddTraits(.isHeader)
+        Text("Zeig deinen Weg. Kontrolliere eine andere Situation und probiere nach einer Pause eine neue Aufgabe.")
+        ForEach(Jahresauftrag.angebote(pfad)) { a in
+            VStack(alignment: .leading, spacing: 10) {
+                Text(a.titel).font(.headline)
+                Text(a.kriterium)
+                if let b = mappe.letzter(a, in: pfad.kanton) {
+                    Text(b.ergebnis).font(.callout)
+                        .accessibilityIdentifier("jahr-stand-" + a.bezug)
+                    if let note = b.angabe { Text("Dein Vergleich · " + note.text) }
+                    if let termin = mappe.empfehlung(b.id) { Text(termin.hinweis).font(.callout) }
+                    if let zweite = b.rückblick { Text("Beim neuen Auftrag · " + zweite.text) }
+                }
+                Button { prüfen(a) } label: {
+                    Label("Jahresauftrag öffnen", systemImage: "text.badge.checkmark")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityLabel("Jahresauftrag öffnen · " + a.titel)
+                .accessibilityIdentifier("jahr-öffnen-" + a.bezug)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(pfad.fach.farbe.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+        }
+    }
+}
+
+private extension Jahresmappe.Empfehlung {
+    var hinweis: String {
+        switch self {
+        case .fällig: "Die Pause ist laut Geräteuhr vorbei. Probiere den neuen Auftrag."
+        case .zeitOffen: "Die Gerätezeit ist unklar. Du kannst selbst entscheiden, wann du weitermachst."
+        case .inTagen(let n): n == 1 ? "Mein Vorschlag · in einem Tag weiterüben." : "Mein Vorschlag · in \(n) Tagen weiterüben."
+        }
+    }
+}
+
+@MainActor
+struct Jahresbericht: View {
+    let mappe: Jahresmappe
+    var body: some View {
+        DisclosureGroup("Jahresaufträge · \(mappe.blätter.count) begonnene Versuche") {
+            Text("Hier stehen die letzten 20 begonnenen Versuche. Der Export enthält alle. Ein eigener Weg, eine Zeichnung oder ein Vortrag werden nicht automatisch geprüft.")
+                .font(.callout)
+            ForEach(mappe.blätter.suffix(20).reversed()) { b in
+                VStack(alignment: .leading, spacing: 8) {
+                    Divider()
+                    let zeit = b.abgabe ?? b.beginn
+                    if zeit > 0 {
+                        Text(b.abgabe == nil ? "Begonnen" : "Kontrollfrage bestätigt").font(.headline)
+                        Text(Date(timeIntervalSince1970: TimeInterval(zeit)).formatted())
+                    }
+                    Text(b.bericht).lineSpacing(4)
+                    if let bezug = b.aufgabe.einordnung(b.id.ort) {
+                        Text(bezug).font(.footnote)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }.accessibilityIdentifier("jahr-bericht")
+    }
+}
+
+@MainActor
+struct JahresblattView: View {
+    let aufgabe: Jahresauftrag
+    let heft: Lernreise
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let senden: (Jahresmappe.Kennung, Jahresmappe.Schritt) -> Void
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @State private var generation = UUID()
+    @State private var entwurf = Lernnotiz()
+    @State private var später = Lernnotiz()
+    @State private var vortrag = Vorleseauftrag()
+    @State private var ton = Kapitelton()
+    @State private var deutsch: String?
+    @State private var sprache: String?
+    @State private var fehlt = false
+    @State private var bereit = false
+    @AccessibilityFocusState private var titelFokus: Bool
+
+    private var blatt: Jahresmappe.Blatt? {
+        heft.jahresmappe.letzter(aufgabe, in: heft.kanton)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(aufgabe.titel).font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($titelFokus)
+                            .accessibilityIdentifier("jahr-titel")
+                            .id("jahr-oben")
+                        if !verfügbar {
+                            Text("Der Speicherstand ist unklar. Schliesse den Auftrag und lade das Reiseheft neu.")
+                        } else if let b = blatt {
+                            abschnitt(b)
+                        } else {
+                            einstieg
+                        }
+                    }
+                    .frame(maxWidth: 660, alignment: .leading)
+                    .padding(20)
+                    .frame(maxWidth: .infinity)
+                    .disabled(beschäftigt)
+                }
+                .onChange(of: blatt?.phase) {
+                    anhalten()
+                    scroll.scrollTo("jahr-oben", anchor: .top)
+                    titelFokus = true
+                    if blatt?.phase == .arbeiten {
+                        entwurf = Lernnotiz()
+                        später = Lernnotiz()
+                        ton = Kapitelton()
+                        if bereit && sprache == nil && aufgabe.sprache { ton.stimmeFehlt() }
+                    }
+                }
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Jahresauftrag · " + aufgabe.fach.titel)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { anhalten(); schliessen() }
+                        .disabled(beschäftigt)
+                        .accessibilityIdentifier("jahr-schliessen")
+                }
+            }
+        }
+        .privacySensitive()
+        .interactiveDismissDisabled(beschäftigt)
+        .task { await stimmen() }
+        .onDisappear { anhalten() }
+        .onChange(of: phase) {
+            if phase != .active { anhalten() }
+            if phase == .background { generation = UUID(); entwurf = Lernnotiz(); später = Lernnotiz() }
+        }
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private var einstieg: some View {
+        Group {
+            Text("Du probierst etwas aus und erklärst deinen Weg. Dann beantwortest du eine andere Frage. Nur diese Wahl kann Chnobel prüfen.")
+            Text("Das Reisebuch behält deine Schritte, Hilfen und Angaben. Erwachsene können sie lesen und exportieren. Text und Zeichnung bleiben nur auf diesem Blatt und verschwinden beim Schliessen oder im Hintergrund.")
+            Text("Lass Namen und persönliche Angaben weg.").font(.callout)
+            Button("Auftrag beginnen") { starten() }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("jahr-start")
+        }
+    }
+
+    @ViewBuilder
+    private func abschnitt(_ b: Jahresmappe.Blatt) -> some View {
+        Text("Versuch \(b.id.nummer) · \(aufgabe.stufe). Klasse").font(.callout)
+        if b.phase == .arbeiten || b.phase == .übertragen {
+            Text("Die Schritte bleiben im Heft. Dein Text und deine Zeichnung verschwinden beim Schliessen und im Hintergrund.").font(.footnote)
+        }
+        if fehlt { Tonhinweis() }
+        switch b.phase {
+        case .arbeiten: arbeit(b)
+        case .wählen: kontrolle(b)
+        case .abgleichen: vergleich(b)
+        case .pause: pause(b)
+        case .übertragen, .vergleichen: wechsel(b)
+        case .fertig: schluss(b)
+        }
+    }
+
+    private func starten() {
+        guard phase == .active, !beschäftigt, verfügbar else { return }
+        let id = heft.jahresmappe.nächsteKennung(aufgabe, in: heft.kanton)
+        senden(id, .öffnen)
+    }
+
+    private func ändern(_ b: Jahresmappe.Blatt, _ schritt: Jahresmappe.Schritt) {
+        guard phase == .active, !beschäftigt, verfügbar, b.id == blatt?.id else { return }
+        anhalten()
+        senden(b.id, schritt)
+    }
+
+    @ViewBuilder
+    private func arbeit(_ b: Jahresmappe.Blatt) -> some View {
+        Text("1 · Dein Weg").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        auftragstext(b)
+        Text("Darauf achte ich").font(.headline)
+        Text(aufgabe.kriterium)
+        if aufgabe.fach == .mathematik && aufgabe.stufe <= 2 {
+            PunktefeldView(mitZehnern: aufgabe.stufe == 2)
+        }
+        Lernentwurf(notiz: $entwurf, mitSchreibknopf: false).id(generation)
+        hilfen(b)
+        Text("Wie hast du gearbeitet?").font(.headline)
+        Text("Wähle einen Weg oder lass die Angabe offen. Deine Wahl führt zur Kontrollfrage.")
+        ForEach(Jahresmappe.Vorgehen.allCases, id: \.rawValue) { weg in
+            Button {
+                ändern(b, .vorgehen(weg, aufgabe.sprache ? ton.stand : nil))
+            } label: {
+                Label(weg.text, systemImage: "arrow.right.circle").frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("jahr-weg-" + weg.rawValue)
+        }
+    }
+
+    @ViewBuilder
+    private func auftragstext(_ b: Jahresmappe.Blatt) -> some View {
+        Text(aufgabe.anleitung).font(.title3).lineSpacing(4)
+            .accessibilityIdentifier("jahr-auftrag")
+        hören(aufgabe.anleitung)
+        if let text = aufgabe.hörtext {
+            if let sprache {
+                Button {
+                    guard phase == .active, let id = ton.beginnen() else { return }
+                    vortrag.sprich(text, stimmenID: sprache, gestartet: {
+                        ton.antwort(id, gestartet: true)
+                    }, fehlt: {
+                        ton.antwort(id, gestartet: false)
+                        fehlt = true
+                    })
+                } label: {
+                    Label(aufgabe.fach.titel + " hören", systemImage: "speaker.wave.2")
+                        .frame(minHeight: 44)
+                }
+                .disabled(ton.wartet)
+                .accessibilityIdentifier("jahr-sprache")
+                Button("Ton stoppen") { anhalten() }.frame(minHeight: 44)
+            }
+            if let stand = ton.stand { Text(stand.anzeige).font(.callout) }
+            if b.mitgelesen {
+                Text(text).font(.title2).environment(\.locale, aufgabe.fach.sprachort)
+                    .accessibilityIdentifier("jahr-lesetext")
+            } else {
+                Button("Mitlesen") { ändern(b, .mitlesen) }
+                    .frame(minHeight: 44).accessibilityIdentifier("jahr-mitlesen")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func hilfen(_ b: Jahresmappe.Blatt) -> some View {
+        let texte = [aufgabe.tipp, aufgabe.schritt, aufgabe.beispiel]
+        let titel = ["Hinweis", "Ein Teilschritt", "Ein möglicher Weg"]
+        ForEach(0..<b.hilfe, id: \.self) { i in
+            Text(titel[i]).font(.headline)
+            Text(texte[i]).lineSpacing(4).accessibilityIdentifier("jahr-hilfe-\(i + 1)")
+            hören(texte[i])
+        }
+        if b.hilfe < 3 {
+            Button(titel[b.hilfe] + " anzeigen") { ändern(b, .hilfe(b.hilfe + 1)) }
+                .frame(minHeight: 44).accessibilityIdentifier("jahr-weiterhelfen")
+        }
+    }
+
+    @ViewBuilder
+    private func kontrolle(_ b: Jahresmappe.Blatt) -> some View {
+        Text("2 · Eine andere Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(aufgabe.frage).font(.title3).accessibilityIdentifier("jahr-frage")
+        hören(aufgabe.frage)
+        ForEach(aufgabe.antworten.indices, id: \.self) { i in
+            Button {
+                if b.wahl != i { ändern(b, .wählen(i)) }
+            } label: {
+                Label(aufgabe.antworten[i], systemImage: b.wahl == i ? "checkmark.circle.fill" : "circle")
+                    .environment(\.locale, aufgabe.antwortsprache.sprachort)
+                    .multilineTextAlignment(.leading)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityAddTraits(b.wahl == i ? .isSelected : [])
+            .accessibilityIdentifier("jahr-wahl-\(i)")
+            if aufgabe.antwortsprache != .deutsch {
+                fremdHören(aufgabe.antworten[i])
+            } else { hören(aufgabe.antworten[i]) }
+        }
+        Text("Bis zur Bestätigung kannst du deine Wahl ändern.").font(.callout)
+        Button("Wahl bestätigen") { ändern(b, .bestätigen) }
+            .buttonStyle(.borderedProminent).frame(minHeight: 44)
+            .disabled(b.wahl == nil)
+            .accessibilityIdentifier("jahr-bestätigen")
+    }
+
+    @ViewBuilder
+    private func vergleich(_ b: Jahresmappe.Blatt) -> some View {
+        Text("3 · Vergleiche selbst").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(b.ergebnis).font(.headline).accessibilityIdentifier("jahr-ergebnis")
+        Text(aufgabe.grund)
+        hören(aufgabe.grund)
+        Divider()
+        Text("Zurück zu deinem Weg").font(.headline)
+        Text(aufgabe.auftrag).lineSpacing(4)
+        Text(b.hilfetext).font(.callout)
+        Text(aufgabe.kriterium).font(.headline)
+        Text(aufgabe.beispiel).lineSpacing(4)
+        hören(aufgabe.beispiel)
+        Lernentwurf(notiz: $entwurf, mitSchreibknopf: false).id(generation)
+        einschätzung(b, zweite: false)
+    }
+
+    @ViewBuilder
+    private func pause(_ b: Jahresmappe.Blatt) -> some View {
+        Text("4 · Deine nächste Aufgabe").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(b.vorschlag)
+        if let empfehlung = heft.jahresmappe.empfehlung(b.id) {
+            Text(empfehlung.hinweis).font(.headline).accessibilityIdentifier("jahr-pause")
+        }
+        Text("Du kannst schliessen und wiederkommen. Beim Schliessen verschwinden Text und Zeichnung.")
+        Button("Pause machen") { schliessen() }.frame(minHeight: 44)
+            .accessibilityIdentifier("jahr-pausieren")
+        Button("Anderen Auftrag jetzt öffnen") { ändern(b, .übertragen) }
+            .frame(minHeight: 44).accessibilityIdentifier("jahr-wechsel")
+    }
+
+    @ViewBuilder
+    private func wechsel(_ b: Jahresmappe.Blatt) -> some View {
+        Text("5 · Noch einmal anders").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(aufgabe.wechsel).font(.title3).lineSpacing(4)
+            .accessibilityIdentifier("jahr-anderer-auftrag")
+        hören(aufgabe.wechsel)
+        Lernentwurf(notiz: $später, mitSchreibknopf: false).id(generation)
+        if b.phase == .übertragen {
+            Button("Mit einem Beispiel vergleichen") { ändern(b, .vergleichen) }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("jahr-vergleichen")
+        } else {
+            Text(aufgabe.probe).font(.headline).accessibilityIdentifier("jahr-probe")
+            hören(aufgabe.probe)
+            einschätzung(b, zweite: true)
+        }
+    }
+
+    @ViewBuilder
+    private func einschätzung(_ b: Jahresmappe.Blatt, zweite: Bool) -> some View {
+        Text("Wie schätzt du deinen Weg ein?").font(.headline)
+        Text("Das ist deine eigene Angabe. Chnobel kann die praktische Arbeit nicht prüfen.").font(.callout)
+        ForEach(Jahresmappe.Eindruck.allCases, id: \.rawValue) { art in
+            Button(art.text) { ändern(b, zweite ? .rückblick(art) : .einschätzen(art)) }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier((zweite ? "jahr-zweiter-" : "jahr-erster-") + art.rawValue)
+        }
+    }
+
+    @ViewBuilder
+    private func schluss(_ b: Jahresmappe.Blatt) -> some View {
+        Text("Dein Rückblick").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
+        Button("Zur Jahresbilanz") { schliessen() }.frame(minHeight: 44)
+        Button("Gleichen Jahresauftrag erneut beginnen") { starten() }
+            .frame(minHeight: 44).accessibilityIdentifier("jahr-neu")
+    }
+
+    private func stimmen() async {
+        let d = await vortrag.stimme(für: ["de-CH", "de-DE"])
+        guard !Task.isCancelled else { return }
+        deutsch = d
+        if d == nil { fehlt = true }
+        if aufgabe.sprache {
+            let namen = aufgabe.fach == .englisch ? ["en-GB", "en-US"] : ["fr-CH", "fr-FR"]
+            let s = await vortrag.stimme(für: namen)
+            guard !Task.isCancelled else { return }
+            sprache = s
+            if s == nil { ton.stimmeFehlt() }
+        }
+        bereit = true
+    }
+
+    @ViewBuilder
+    private func hören(_ text: String) -> some View {
+        if let teile = aufgabe.sprechstücke(text) {
+            ForEach(teile.indices, id: \.self) { i in
+                let teil = teile[i]
+                if teil.text.contains(where: { $0.isLetter || $0.isNumber }) {
+                    let stimme = teil.sprache == .deutsch ? deutsch : sprache
+                    if let stimme {
+                        let titel = teile.count == 1 ? "Vorlesen" : "Teil \(i + 1) · \(teil.sprache.titel) hören"
+                        sprechtaste(teil.text, stimme, titel)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func fremdHören(_ text: String) -> some View {
+        if let sprache { sprechtaste(text, sprache, aufgabe.fach.titel + " hören") }
+    }
+
+    private func sprechtaste(_ text: String, _ stimme: String, _ titel: String) -> some View {
+        HStack {
+            Button {
+                guard phase == .active else { return }
+                anhalten()
+                vortrag.sprich(Reisekarte.sprechtext(text, fach: aufgabe.fach), stimmenID: stimme) { fehlt = true }
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 44)
+            }
+            Button("Stopp") { anhalten() }.frame(minHeight: 44)
+        }
+    }
+
+    private func anhalten() {
+        ton.unterbrechen()
+        vortrag.stoppe()
     }
 }
