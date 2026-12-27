@@ -37,6 +37,8 @@ LU und deutschsprachiges BE, Zyklen 1 und 2. Die Spalte Blatt bezeichnet die Sei
 | 5 | Posten im Quartier | Auf dem Ortsplan zwei Posten in der richtigen Reihenfolge verbinden. | BS.1.A.1.3e | 13 / 13 |
 | 6 | Ein Pass durch vier Zonen | Mit einer einzigen Änderung ein freies Ziel und einen offenen Passweg herstellen. | BS.4.B.1.4c | 26 / 26 |
 
+Die folgende Zwischenbilanz trennt die Werkstätten von den [Kapitelaufgaben und der Gesamtbilanz](abdeckung.md).
+
 Zusammen mit den [Forscherfällen und Nachrichten](werkstaetten.md) ergeben sich pro Profil 66 Angebote, die 62 verschiedene Stufen berühren. Drei der neuen Bezüge waren schon im ursprünglichen Register vertreten. Das betrifft MU.6.A.1.1f, BS.1.A.1.3d und BS.4.B.1.4c. Die [automatische Gegenprobe](../../produkt/Packages/Tests/TaskEngineTests/WerkstattregisterTests.swift) zählt jedes Kürzel einmal und prüft jede Kombination aus Klasse und Kanton.
 
 | Profil | Grundregister und Vorschläge | Zuwachs durch Forschen und Sprachnachrichten | Zuwachs durch praktische Reihen | Ohne direkten Bezug | Gesamt |

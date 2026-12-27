@@ -1,0 +1,32 @@
+# Lehrplan und Lernaufgaben in beiden Kantonsprofilen
+
+Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel und eine Aussagegrenze. Die 58 Fachaufgaben zählen als redaktionelle Teilbezüge. Die sechs Aufgaben zu Zusammenleben und Umwelt sind im Grundregister erfasst. Dieses elfte Lernangebot bündelt auch fachübergreifende Themen und wird nicht als elfte Reihe neuer Fachstufen addiert.
+
+Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.
+
+## Stand am 27. Dezember 2026
+
+Gezählt sind verschiedene Stufen der ersten beiden Zyklen einschliesslich des Kindergartens. Eine Stufe kann beiden Zyklen angehören. Im Gesamtwert zählt sie nur einmal. «Mit Kapitel» zählt die verschiedenen Stufen, denen mindestens eine der zusätzlichen Fachaufgaben zugeordnet ist. «Davon neu» vergleicht sie mit dem [Grundregister samt Vorschlägen](primarstufe/README.md) und den [Werkstätten](praxis.md). «Offen» zählt nach allen Zuordnungen verbleibende Stufen ohne präzisen Bezug. Profile erscheinen in der Reihenfolge **Luzern / deutschsprachiges Bern**.
+
+| Bereich | Stufen je Profil | Mit Kapitel | Davon neu | Offen |
+|---|---:|---:|---:|---:|
+| Mathematik | 181 | 8 / 8 | 3 / 3 | 144 / 144 |
+| Deutsch | 148 | 6 / 6 | 2 / 2 | 114 / 114 |
+| Englisch | 62 | 4 / 2 | 4 / 2 | 48 / 52 |
+| Französisch | 62 | 2 / 4 | 1 / 2 | 53 / 48 |
+| Natur, Mensch, Gesellschaft | 351 | 6 / 6 | 1 / 1 | 304 / 304 |
+| Medien und Informatik | 41 | 6 / 6 | 0 / 0 | 21 / 21 |
+| Musik | 128 | 6 / 6 | 1 / 1 | 110 / 110 |
+| Bildnerisches Gestalten | 78 | 6 / 6 | 1 / 1 | 54 / 54 |
+| Textiles und Technisches Gestalten | 64 | 6 / 6 | 0 / 0 | 41 / 41 |
+| Bewegung und Sport | 166 | 4 / 4 | 2 / 2 | 150 / 150 |
+| **Gesamt** | **1’281** | **54 / 54** | **15 / 14** | **1’039 / 1’038** |
+
+Das ergibt 242 Stufen in LU und 243 in BE mit mindestens einem direkten Bezug oder Vorschlag. Die übrigen Stufen können gröbere Verweise haben. Während in beiden Profilen 56 dieser Fachaufgaben erreichbar sind, beziehen sich drei Passaufgaben auf dieselbe Stufe. Die Angaben machen keine Aussage zur Zahl fehlender Lektionen, zum Erreichen des Grundanspruchs oder zur Qualität einer praktischen Ausführung.
+
+## Gegenproben
+
+- [Die Quellprüfung](../../produkt/werkzeuge/lernreise/kapitel.py) bindet die Kapitelaufträge an den jeweiligen Text, beide kantonalen Register und die Sprachenfolge. [Verfälschte Beispiele](../../produkt/werkzeuge/lernreise/test_kapitel.py) prüfen unter anderem fehlende IDs, vertauschte Fremdsprachen, falsche Fächer und leere Aussagegrenzen.
+- [Die App-Prüfung](../../produkt/Packages/Tests/TaskEngineTests/KapitelbezugTests.swift) vergleicht die tatsächlich aufrufbaren Anwendungen, Fundstellen, kantonalen Quellen und Suchwege. [Die Bilanz](../../produkt/Packages/Tests/TaskEngineTests/WerkstattregisterTests.swift) prüft die offenen Stufen vor und nach diesen Ergänzungen.
+- Bei «Der wandernde Schatten» verweist der Auftrag der dritten Klasse auf den ersten Zyklus. «Treppenroboter» und «Das verrutschte Kreuz» sind als Vorgriff in Informatik markiert. Die Klassenwahl ist eine redaktionelle Empfehlung.
+- Die fachliche Freigabe, die Prüfung auf dem Gerät sowie der Nachweis von Lernangebot, Wiederholung und eigenständiger Anwendung für alle geforderten Stufen bleiben offen.

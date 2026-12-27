@@ -61,7 +61,7 @@ struct PrimarstufenView: View {
             Text("Kindergarten bis 2. Klasse").tag(1)
             Text("3. bis 6. Klasse").tag(2)
         }
-        TextField("Thema, Werkstatttitel oder Code", text: $suche)
+        TextField("Thema, Aufgabentitel oder Code", text: $suche)
             .textInputAutocapitalization(.never).autocorrectionDisabled()
             .textFieldStyle(.roundedBorder).privacySensitive()
             .accessibilityIdentifier("stufen-suche")
@@ -99,12 +99,22 @@ struct PrimarstufenView: View {
         let angebote = gruppe.flatMap { z in
             register.plan.stufen(z, zyklus: zyklus).flatMap { register.werkstätten(z.verweis($0)) }
         }
+        let aufgaben = gruppe.flatMap { z in
+            register.plan.stufen(z, zyklus: zyklus).flatMap { register.anwendungen(z.verweis($0)) }
+        }
+        if register.kapitel.isEmpty {
+            Text("Die zusätzlichen Kapitelverweise konnten nicht geladen werden. Die Übersicht ist unvollständig.")
+        } else if !aufgaben.isEmpty {
+            Text("Offene Kapitelaufgaben · \(aufgaben.count)").font(.headline)
+            Text("Verweise in den angezeigten Aufbauten. Ein Titel kann eine bereits mehrfach genannte Stufe aufgreifen.")
+                .font(.subheadline)
+        }
         if !angebote.isEmpty {
             let meldungen = angebote.reduce(0) { $0 + $1.nachrichten }
             let art = angebote.allSatisfy(\.praxis) ? "Praktische Reihen" : "Forscherfälle"
             let umfang = meldungen == 0 ? art + " · \(angebote.count)" : "Nachrichtenpaare · \(angebote.count) mit insgesamt \(meldungen) Nachrichten"
             Text(umfang).font(.headline)
-            Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag oder Werkstatt.")
+            Text("Diese Werkstätten in den angezeigten Aufbauten zählen separat und können sich mit dem Register überschneiden. Offen sind Stufen ohne Eintrag, Vorschlag, Werkstatt oder Kapitelaufgabe.")
                 .font(.subheadline)
         }
     }
@@ -164,6 +174,7 @@ private struct Aufbauzeile: View {
         let zahl = stufen.filter { !plan.kennungen(aufbau.verweis($0)).isEmpty }.count
         let ergänzend = stufen.filter { plan.kennungen(aufbau.verweis($0)).isEmpty && !plan.vorschläge(aufbau.verweis($0)).isEmpty }.count
         let werkstätten = stufen.filter { !register.werkstätten(aufbau.verweis($0)).isEmpty }.count
+        let kapitel = stufen.filter { !register.anwendungen(aufbau.verweis($0)).isEmpty }.count
         let lücken = stufen.filter { register.ohneBezug(aufbau.verweis($0)) }.count
         DisclosureGroup(isExpanded: $offen) {
             if offen {
@@ -186,6 +197,9 @@ private struct Aufbauzeile: View {
                         Divider()
                         Text(code + " · Zyklus " + zyklen.joined(separator: " und ")).font(.subheadline.bold())
                         if register.ohneBezug(code) { Text("Ohne genaue Zuordnung").foregroundStyle(.secondary) }
+                        ForEach(register.anwendungen(code)) { aufgabe in
+                            Kapitelzeile(bezug: aufgabe)
+                        }
                         ForEach(register.werkstätten(code)) { angebot in
                             Werkstattzeile(angebot: angebot)
                         }
@@ -205,12 +219,34 @@ private struct Aufbauzeile: View {
                 Text(aufbau.code + (aufbau.strang.map { " · Strang " + $0 } ?? ""))
                 Text("\(zahl) im Register · \(ergänzend) ergänzend · \(lücken) offen")
                     .font(.subheadline)
+                if kapitel > 0 {
+                    Text("Stufen mit Kapitelaufgaben · \(kapitel)").font(.subheadline)
+                }
                 if werkstätten > 0 {
                     Text("Stufen mit Werkstätten · \(werkstätten)").font(.subheadline)
                 }
             }.padding(.vertical, 6)
         }
         .accessibilityIdentifier("stufen-" + aufbau.id)
+    }
+}
+
+struct Kapitelzeile: View {
+    let bezug: Kapitelbezug
+
+    var body: some View {
+        DisclosureGroup {
+            Text(bezug.ziel)
+            Text(bezug.grenze)
+            Text("In der Lernreise die \(bezug.aufgabe.stufe). Klasse wählen, das Prüfheft öffnen und «\(bezug.aufgabe.fach.titel)» auswählen. Die Aufgabe steht unter «Zeig deinen Weg».")
+            Text(bezug.fundstelle).font(.footnote)
+            Text(verbatim: bezug.aufbau.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: bezug.id).font(.footnote).foregroundStyle(.secondary)
+        } label: {
+            Text("Kapitelaufgabe · \(bezug.einordnung) \(bezug.aufgabe.stufe). Klasse · \(bezug.aufgabe.titel)")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("kapitelbezug-" + bezug.id)
     }
 }
 

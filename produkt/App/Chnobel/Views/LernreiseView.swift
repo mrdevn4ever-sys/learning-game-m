@@ -394,6 +394,17 @@ struct LernreiseView: View {
                     Text(Date(timeIntervalSince1970: TimeInterval(notiz.zeit)), style: .date)
                     Text("Selbstauskunft · «" + notiz.angabe.art.text + "»")
                     Text(notiz.angabe.hilfen)
+                    if let bezug = Kapitelbezug.für(notiz.aufgabe.id, kanton: notiz.kanton) {
+                        Kapitelzeile(bezug: bezug)
+                    } else if let thema = Lehrplanbezug.für(notiz.aufgabe.id, kanton: notiz.kanton) {
+                        DisclosureGroup("Thema und Aussagegrenze") {
+                            Text(thema.ziel)
+                            Text(thema.grenze)
+                            ForEach(thema.quellen, id: \.self) { q in
+                                Text(verbatim: q.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
                     Text("Zum Besprechen · " + notiz.aufgabe.weiter).font(.callout)
                 }
             }

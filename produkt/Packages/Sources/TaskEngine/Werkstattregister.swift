@@ -26,10 +26,15 @@ public struct Werkstattregister: Sendable {
     public let plan: Primarstufen
     public let angebote: [Angebot]
     private let gruppen: [String: [Angebot]]
+    public let kapitel: [Kapitelbezug]
+    private let aufträge: [String: [Kapitelbezug]]
 
     public init?(_ kanton: Reisekanton) {
         guard let plan = Primarstufen.für(kanton) else { return nil }
         self.plan = plan
+        let aufgaben = Kapitelbezug.alle(kanton)
+        kapitel = aufgaben
+        aufträge = Dictionary(grouping: aufgaben, by: \.code)
         self.kanton = kanton
         var auswahl = [Angebot]()
         for fall in Forscherfall.alle where kanton.fächer(stufe: fall.klasse).contains(fall.fach) {
@@ -57,8 +62,10 @@ public struct Werkstattregister: Sendable {
 
     public func werkstätten(_ code: String) -> [Angebot] { gruppen[code] ?? [] }
 
+    public func anwendungen(_ code: String) -> [Kapitelbezug] { aufträge[code] ?? [] }
+
     public func ohneBezug(_ code: String) -> Bool {
-        plan.ohneZuordnung(code) && werkstätten(code).isEmpty
+        plan.ohneZuordnung(code) && werkstätten(code).isEmpty && anwendungen(code).isEmpty
     }
 
     /// Bei gemeinsamen Stufen bleiben Angebote beider Zyklen sichtbar.
@@ -77,8 +84,12 @@ public struct Werkstattregister: Sendable {
         let basis = plan.aufbauten(fach: fach, zyklus: zyklus, nurLücken: false, suche: text)
         let codesuche = text.contains(".") && text.first?.isLetter == true && !text.contains(where: \.isWhitespace)
         guard !text.isEmpty, !codesuche else { return basis }
-        let passend = Set(angebote.filter {
+        var passend = Set(angebote.filter {
             $0.fach == fach && ($0.titel.localizedStandardContains(text) || $0.ziel.localizedStandardContains(text))
+        }.map(\.code))
+        passend.formUnion(kapitel.filter {
+            $0.aufgabe.fach == fach && ($0.aufgabe.titel.localizedStandardContains(text)
+                || $0.ziel.localizedStandardContains(text) || $0.id.localizedStandardContains(text))
         }.map(\.code))
         guard !passend.isEmpty else { return basis }
         let schonGefunden = Set(basis.map(\.id))

@@ -134,7 +134,7 @@ public struct Primarstufen: Decodable, Sendable {
         }
     }
 
-    private func passt(_ präfix: String, zu fach: Reisefach) -> Bool {
+    func passt(_ präfix: String, zu fach: Reisefach) -> Bool {
         switch fach {
         case .mathematik: präfix == "MA"
         case .deutsch: präfix == "D"

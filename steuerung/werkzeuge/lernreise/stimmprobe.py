@@ -211,6 +211,12 @@ extension Lesestimme {
         prüfen(!leer)
         prüfen(sprecher == nil)
         prüfen(player == nil)
+        let ohnePlayer = await sprachspur("Tipp", stimmenID: "de-CH")
+        prüfen(ohnePlayer?.count == 52)
+        prüfen(ohnePlayer?.prefix(4) == Data("RIFF".utf8))
+        prüfen(player == nil && sprecher == nil && lauf == nil)
+        let kaputt = await sprachspur("defekt", stimmenID: "de-CH")
+        prüfen(kaputt == nil && player == nil && sprecher == nil && lauf == nil)
         let erster = await sprich("Tipp", stimmenID: "de-CH")
         guard let a = player else { fatalError() }
         prüfen(erster)
@@ -380,6 +386,23 @@ extension Lesestimme {
 }
 
 extension Vorleseauftrag {
+    func musikStart() async {
+        var bestätigt = 0
+        var fehler = 0
+        for anzahl in 1...2 {
+            spielen({ Data("Klang".utf8) }, gestartet: { bestätigt += 1 }, fehlt: { fehler += 1 })
+            await auftrag?.value
+            precondition(bestätigt == anzahl && fehler == 0)
+        }
+        spielen({ Data("Klang".utf8) }, gestartet: { bestätigt += 1 }, fehlt: { fehler += 1 })
+        let alt = auftrag
+        stoppe()
+        await alt?.value
+        await auftrag?.value
+        let rest = await dienst.starts()
+        precondition(bestätigt == 2 && fehler == 0 && rest == 0)
+    }
+
     func rueckmeldung() async {
         var starts = 0
         var fehler = 0
@@ -451,6 +474,8 @@ extension Vorleseauftrag {
         let vortrag = Vorleseauftrag()
         await vortrag.doppeltipp()
         await vortrag.rueckmeldung()
+        await vortrag.musikStart()
+        print("Reine Synthese, defekte Tonspur, zwei bestätigte Musikstarts und Abbruch ohne falsche Rückmeldung bestanden")
         withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
         for weg in [Lesestimme.Weg.sprache, .wiederholung, .klang] {

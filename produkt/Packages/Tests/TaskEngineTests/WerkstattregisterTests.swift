@@ -24,7 +24,11 @@ struct WerkstattregisterTests {
             let praxis = Set(gesamt.filter(\.praxis).map(\.code))
             #expect(praxis.count == 24 && praxis.isDisjoint(with: stufen))
             #expect(praxis.filter { !p.ohneZuordnung($0) }.sorted() == ["BS.1.A.1.3d", "BS.4.B.1.4c", "MU.6.A.1.1f"])
-            #expect(codes.filter { r.ohneBezug($0) }.count == (ort == .luzern ? 1054 : 1052))
+            let vorKapitel = codes.filter { p.ohneZuordnung($0) && r.werkstätten($0).isEmpty }
+            #expect(vorKapitel.count == (ort == .luzern ? 1054 : 1052))
+            let weiterhinOffen = Set(vorKapitel.filter { r.anwendungen($0).isEmpty })
+            #expect(weiterhinOffen.count == (ort == .luzern ? 1039 : 1038))
+            #expect(Set(codes.filter { r.ohneBezug($0) }) == weiterhinOffen)
             #expect(sichtbar.filter(\.vorgriff).map(\.klasse).sorted() == [3, 4])
             #expect(sichtbar.filter(\.vorgriff).allSatisfy { $0.grenze.contains("Vorgriff") })
         }

@@ -29,6 +29,10 @@ public struct Lehrplanbezug: Equatable, Sendable {
     private static let bestand = try? JSONDecoder().decode(Bestand.self, from: Data(register.utf8))
 
     public static func für(_ id: String, kanton: Reisekanton) -> Self? {
+        if let kapitel = Kapitelbezug.für(id, kanton: kanton) {
+            let quelle = Quelle(ausgabe: kapitel.aufbau.ausgabe, abruf: "2026-12-27", url: kapitel.aufbau.url)
+            return Self(ziel: kapitel.ziel, grenze: kapitel.grenze, code: kapitel.code, quellen: [quelle])
+        }
         guard let bestand, let zeile = bestand.daten[id],
               let verweis = kanton == .luzern ? zeile.LU : zeile.BE,
               !verweis.funde.isEmpty,
