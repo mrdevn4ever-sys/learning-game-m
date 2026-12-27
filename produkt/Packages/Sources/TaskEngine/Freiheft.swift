@@ -1,0 +1,177 @@
+import Foundation
+
+/// Die eigentliche Eingabe bleibt in der Ansicht. Abgelegt wird nach
+/// ausdrücklicher Abgabe nur eine Kennung aus dem geschlossenen Vergleich.
+public struct Freiheft: Sendable, Equatable {
+    public struct Kennung: Codable, Sendable, Hashable, Identifiable {
+        public let ort: Reisekanton
+        public let ziel: String
+        public let nummer: Int
+        public var id: String { "\(ort.rawValue)-\(ziel)-\(nummer)" }
+    }
+
+    public enum Eindruck: String, Sendable, Codable, CaseIterable {
+        case erklärt, versucht, unsicher
+        public var text: String {
+            switch self {
+            case .erklärt: "Ich habe meinen Weg erklärt."
+            case .versucht: "Ich habe die zweite Aufgabe ausprobiert."
+            case .unsicher: "Ich möchte noch einmal üben."
+            }
+        }
+    }
+
+    public enum Schritt: Codable, Sendable, Equatable {
+        case beginnen
+        case hilfe(Int)
+        case frageHören
+        case abgeben(Freifrage.Befund)
+        case vergleichen
+        case zeigen
+        case einschätzen(Eindruck)
+    }
+
+    public struct Abgabe: Sendable, Equatable {
+        public let befund: Freifrage.Befund
+        public let hilfen: Int
+        public let vorlesen: Bool
+        public let zeit: Int64
+        public var beschreibung: String {
+            let befund = self.befund.passt ? "Der Eintrag passt zu einer hinterlegten Lösung." :
+                "Der Eintrag passt hier noch nicht."
+            let stufe = ["Weder Tipp noch Beispiel geöffnet.", "Tipp geöffnet.", "Tipp und Beispiel geöffnet."][hilfen]
+            return befund + " " + stufe + (vorlesen ? " Vorlesen angefragt." : "")
+        }
+    }
+
+    public struct Blatt: Sendable, Equatable, Identifiable {
+        public let id: Kennung
+        public let frage: Freifrage
+        public let beginn: Int64
+        public let schonBearbeitet: Bool
+        fileprivate let epoche: Int
+        public fileprivate(set) var hilfen = 0
+        public fileprivate(set) var vorlesen = false
+        public fileprivate(set) var abgaben = [Abgabe]()
+        public fileprivate(set) var selbstVerglichen = false
+        public fileprivate(set) var wechsel = false
+        public fileprivate(set) var eindruck: Eindruck?
+        public fileprivate(set) var abschluss: Int64?
+        fileprivate var zeitabschnitt: Int?
+        public var fertig: Bool { abschluss != nil }
+        public var üben: Bool {
+            abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || eindruck == .unsicher
+        }
+
+        public var text: String {
+            var sätze = [String]()
+            if schonBearbeitet { sätze.append("Die Aufgabe war schon einmal offen.") }
+            for (i, a) in abgaben.enumerated() {
+                sätze.append((i == 0 ? "Erster Versuch · " : "Nach dem Prüfhinweis · ") + a.beschreibung)
+            }
+            if selbstVerglichen {
+                sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
+            }
+            if abgaben.isEmpty && !fertig { sätze.append("Noch keine bestätigte Eingabe.") }
+            if wechsel { sätze.append("Vergleich zur zweiten Aufgabe geöffnet.") }
+            if let eindruck { sätze.append("Eigene Angabe · " + eindruck.text) }
+            return sätze.joined(separator: " ")
+        }
+
+        public var bericht: String {
+            var zeilen = ["Kurzaufgabe ohne Auswahl · \(id.ort.rawValue) · \(frage.klasse). Klasse · \(frage.fach.titel) · \(frage.titel)",
+                          frage.frage, text]
+            if selbstVerglichen {
+                zeilen.append("Beim Vergleich · Hilfestufe \(hilfen) von 2." + (vorlesen ? " Vorlesen angefragt." : ""))
+            }
+            zeilen.append("Andere Hilfen, Lösungsweg und selbstständige Anwendung bleiben offen.")
+            return zeilen.joined(separator: "\n")
+        }
+    }
+
+    private struct Ort: Sendable, Equatable, Hashable {
+        let kanton: Reisekanton
+        let ziel: String
+    }
+
+    public private(set) var blätter = [Blatt]()
+    private var index = [Ort: Int]()
+    private var gezeigt = Set<String>()
+    private var epoche = 0
+    private var letzteZeit: Int64?
+
+    public init() {}
+
+    public func letztes(_ ziel: String, ort: Reisekanton) -> Blatt? {
+        index[Ort(kanton: ort, ziel: ziel)].map { blätter[$0] }
+    }
+
+    public func nächste(_ ziel: String, ort: Reisekanton) -> Kennung {
+        Kennung(ort: ort, ziel: ziel, nummer: (letztes(ziel, ort: ort)?.id.nummer ?? 0) + 1)
+    }
+
+    public func hinweis(_ ziel: String, ort: Reisekanton, jetzt: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
+        guard let b = letztes(ziel, ort: ort) else { return "Probiere eine Kurzaufgabe ohne Antwortvorschläge." }
+        guard let ende = b.abschluss else { return "Du kannst deine offene Kurzaufgabe fortsetzen." }
+        if b.üben { return "Schau dir den Lösungsweg an. Du kannst dieselbe Frage noch einmal versuchen." }
+        guard b.zeitabschnitt == epoche, b.epoche == epoche, b.beginn > 0,
+              (1...253_402_300_799).contains(jetzt), jetzt >= (letzteZeit ?? ende), ende > 0 else {
+            return "Der Zeitabstand ist unklar. Du kannst frei üben."
+        }
+        return jetzt - ende >= 86_400
+            ? "Seit der Abgabe ist laut Geräteuhr mindestens ein Tag vorbei. Erkläre deinen Weg noch einmal."
+            : "Versuche die Aufgabe nach einem Tag noch einmal. Die Frage bleibt gleich."
+    }
+
+    mutating func gerätezeit(_ zeit: Int64) {
+        if zeit == 0 || zeit < (letzteZeit ?? 0) { epoche += 1 }
+        letzteZeit = zeit
+    }
+
+    /// Für das flüchtige Üben und das Reiseheft gelten dieselben Regeln.
+    @discardableResult
+    public mutating func anwenden(_ id: Kennung, _ schritt: Schritt, ort: Reisekanton, klasse: Int,
+                                  zeit: Int64 = Int64(Date().timeIntervalSince1970)) -> Bool {
+        guard (0...253_402_300_799).contains(zeit), id.ort == ort, let f = Freifrage.finden(id.ziel),
+              klasse == f.klasse, ort.fächer(stufe: klasse).contains(f.fach) else { return false }
+        let key = Ort(kanton: ort, ziel: id.ziel)
+        let takt = epoche + ((zeit == 0 || zeit < (letzteZeit ?? 0)) ? 1 : 0)
+        if schritt == .beginnen {
+            guard id == nächste(id.ziel, ort: ort), letztes(id.ziel, ort: ort)?.fertig != false else { return false }
+            index[key] = blätter.count
+            blätter.append(Blatt(id: id, frage: f, beginn: zeit, schonBearbeitet: gezeigt.contains(f.id), epoche: takt))
+            gezeigt.insert(f.id)
+            gerätezeit(zeit)
+            return true
+        }
+        guard let i = index[key], blätter[i].id == id else { return false }
+        var b = blätter[i]
+        switch schritt {
+        case .beginnen: return false
+        case .hilfe(let stufe):
+            guard !b.fertig, stufe == b.hilfen + 1, stufe <= 2 else { return false }
+            b.hilfen = stufe
+        case .frageHören:
+            guard !b.fertig, !b.vorlesen, f.fach != .englisch, f.fach != .franzoesisch else { return false }
+            b.vorlesen = true
+        case .abgeben(let befund):
+            guard !b.fertig, b.abgaben.count < 2, f.gültig(befund) else { return false }
+            b.abgaben.append(Abgabe(befund: befund, hilfen: b.hilfen, vorlesen: b.vorlesen, zeit: zeit))
+            if befund.passt || b.abgaben.count == 2 { b.abschluss = zeit; b.zeitabschnitt = takt }
+        case .vergleichen:
+            guard !b.fertig else { return false }
+            b.selbstVerglichen = true
+            b.abschluss = zeit
+            b.zeitabschnitt = takt
+        case .zeigen:
+            guard b.fertig, !b.wechsel else { return false }
+            b.wechsel = true
+        case .einschätzen(let eindruck):
+            guard b.wechsel, b.eindruck == nil else { return false }
+            b.eindruck = eindruck
+        }
+        blätter[i] = b
+        gerätezeit(zeit)
+        return true
+    }
+}

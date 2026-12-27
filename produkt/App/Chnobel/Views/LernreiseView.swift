@@ -92,6 +92,7 @@ struct LernreiseView: View {
     @State private var werkstattliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
+    @State private var freifrage: Freifrage?
     @State private var jahresauftrag: Jahresauftrag?
     @State private var beschäftigt = false
     @State private var meldung = ""
@@ -307,7 +308,7 @@ struct LernreiseView: View {
             }
     }
 
-    private var werkstätten: some View {
+    private var weitereWerkstätten: some View {
         lernseiten
             .sheet(isPresented: $medienlabor) {
                 MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -329,6 +330,20 @@ struct LernreiseView: View {
                     guard phase == .active, werkstattliste, !beschäftigt else { return }
                     ändern(aktion)
                 }
+            }
+    }
+
+    private var werkstätten: some View {
+        weitereWerkstätten
+            .sheet(item: $freifrage) { frage in
+                NavigationStack {
+                    FreifrageView(frage: frage, ort: heft.kanton, protokoll: heft.freiheft,
+                                  beschäftigt: beschäftigt, verfügbar: status == .bereit) { id, schritt in
+                        guard phase == .active, freifrage?.id == id.ziel, !beschäftigt else { return }
+                        ändern(.freiversuchV1(id, schritt))
+                    }
+                }
+                .interactiveDismissDisabled(beschäftigt)
             }
             .sheet(item: $jahresauftrag) { aufgabe in
                 JahresblattView(aufgabe: aufgabe, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { kennung, schritt in
@@ -511,6 +526,9 @@ struct LernreiseView: View {
                 }, prüfen: { aufgabe in
                     stoppen()
                     jahresauftrag = aufgabe
+                }, frei: { frage in
+                    stoppen()
+                    freifrage = frage
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
             }
@@ -590,6 +608,7 @@ struct LernreiseView: View {
                 .font(.callout)
             FamilienzieleView(heft: heft)
             FragequellenView()
+            Freibericht(heft: heft.freiheft)
             if !heft.jahresmappe.blätter.isEmpty {
                 Jahresbericht(mappe: heft.jahresmappe)
             }
@@ -639,7 +658,7 @@ struct LernreiseView: View {
             }
             Divider()
             Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche und eigene Angaben. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                 .font(.body)
             if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                 Button("Bericht sichern") { geschützt(.exportieren) }

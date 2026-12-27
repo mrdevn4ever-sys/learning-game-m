@@ -858,6 +858,70 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("labor-ergebnis", app).exists)
     }
 
+    @MainActor private func freieFrage(_ app: XCUIApplication) {
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("frei-fach-mathematik", app)
+        tippe("frei-oeffnen-mathematik-1-paare-zusatz", app)
+    }
+
+    @MainActor func testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        XCTAssertTrue(finde("frei-frage", app).label.contains("Billette"))
+        XCTAssertFalse(element("frei-loesung", app).exists)
+        XCTAssertFalse(element("frei-pruefen", app).isEnabled)
+        eingeben("frei-antwort", "5", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-pruefschritt", app).label.contains("ohne Billett"))
+        tippe("frei-hilfe", app)
+        XCTAssertTrue(finde("frei-tipp", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        freieFrage(app)
+        XCTAssertTrue(finde("frei-tipp", app).exists)
+        XCTAssertTrue(finde("frei-stand", app).label.contains("Weder Tipp noch Beispiel"))
+        XCTAssertFalse(element("frei-loesung", app).exists)
+        tippe("frei-hilfe", app)
+        XCTAssertTrue(finde("frei-beispiel", app).exists)
+        eingeben("frei-antwort", "01", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("sechste Kind"))
+        XCTAssertTrue(finde("frei-stand", app).label.contains("Tipp und Beispiel geöffnet"))
+        XCTAssertFalse(element("frei-antwort", app).exists)
+        XCTAssertFalse(element("frei-vergleich", app).exists)
+        tippe("frei-zeigen", app)
+        XCTAssertTrue(finde("frei-vergleich", app).label.contains("2 Billette"))
+        tippe("frei-eindruck-versucht", app)
+        XCTAssertTrue(finde("frei-eigen", app).label.contains("ausprobiert"))
+        tippe("frei-nochmal", app)
+        XCTAssertTrue(element("frei-loesung", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("frei-tipp", app).exists)
+        XCTAssertTrue(finde("frei-antwort", app).exists)
+    }
+
+    @MainActor func testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-frei", app)
+        let id = "haus-frei-deutsch-1-laute-zusatz"
+        tippe(id, app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "Fisch", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-offen", app).label.contains("nicht als Fehler"))
+        XCTAssertFalse(element("frei-stand", app).exists)
+        tippe("frei-selbst", app)
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("«F»"))
+        XCTAssertTrue(finde("frei-stand", app).label.contains("eigenen Vergleich"))
+        app.navigationBars.buttons.firstMatch.tap()
+        tippe(id, app)
+        XCTAssertTrue(finde("frei-start", app).exists)
+        XCTAssertFalse(element("frei-stand", app).exists)
+    }
+
     @MainActor private func start() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()

@@ -114,6 +114,9 @@ struct HausaufgabenView: View {
             NavigationLink { LernsucheView(kanton: blatt.kanton, stufe: blatt.klasse) } label: {
                 Label("Ein Wort oder Thema nachschlagen", systemImage: "magnifyingglass")
             }.accessibilityIdentifier("haus-suche")
+            NavigationLink { FreieThemen(ort: blatt.kanton, klasse: blatt.klasse) } label: {
+                Label("Selbst antworten · ohne Auswahl", systemImage: "text.cursor")
+            }.accessibilityIdentifier("haus-frei")
         } header: {
             Text("Direkt üben")
         } footer: {
@@ -258,6 +261,13 @@ struct HausaufgabenView: View {
             if let l = blatt.lektion {
                 Text(l.fach.titel + " · " + l.titel).font(.headline)
                 Hausbeispiel(lektion: l, kanton: blatt.kanton).id(l.id)
+                if let f = Freifrage.zumThema(l, ort: blatt.kanton) {
+                    NavigationLink {
+                        FreifrageView.zuhause(f, ort: blatt.kanton)
+                    } label: {
+                        Label("Eine Kurzaufgabe aus diesem Abschnitt", systemImage: "pencil.line")
+                    }.accessibilityIdentifier("haus-frei-thema")
+                }
                 Button("Thema abwählen") { blatt.thema = nil }
             } else if blatt.thema != nil {
                 Button("Altes Thema entfernen") { blatt.thema = nil }

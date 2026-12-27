@@ -1,5 +1,7 @@
 # Lernchecks am iPad
 
+Die [Kurzaufgaben ohne Auswahl](freifragen.md) sind direkt bei den Abschnitten erreichbar. Eigene Eingaben, Korrektur, Selbstvergleich und die freiwillige Einschätzung bleiben von der Modulrunde und ihrem Wiederholungsplan getrennt.
+
 [Produktstand 252e321](https://github.com/mrdevn4ever-sys/learning-game-m/commit/252e3214eb51734e45091e27c58b8ca1e93876a4) · [Lauf auf dem Apple-Runner](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52130204123) · [Abnahmebedingungen](abnahme.md)
 
 Die [Vorlesefunktion](kartenstimme.md) trennt Auftrag, Lesetext und Antworten. Alle 441 Modulfragen bieten nach einer unpassenden Wahl einen passenden Prüfschritt an.

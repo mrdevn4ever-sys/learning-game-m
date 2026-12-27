@@ -149,3 +149,7 @@ Die [147 dritten Varianten](../produkt/inhalte/lernreise/modultransfer-v1.json) 
 ## Getrennte Lesefassungen und Prüfschritte am 28. Dezember 2026
 
 Die [132 Sprechfassungen](../produkt/Packages/Sources/TaskEngine/Kartentexte.swift) beruhen auf den eigenen Chnobel-Karten. Die [588 Prüfschritte](../produkt/inhalte/lernreise/modulhinweise-v1.json) sind eigene synthetische Texte zu den vorhandenen Optionen. Die App verwendet die auf dem Gerät verfügbaren Systemstimmen. Es werden keine neuen Audiodateien oder Stimmen verteilt. Für die unabhängige Prüfung gelten die [offenen Abschlussbedingungen](lehrplan/abnahme.md).
+
+## Kurzaufgaben ohne Antwortauswahl am 28. Dezember 2026
+
+Die [147 Kurzaufgaben](../produkt/inhalte/lernreise/freifragen-v1.json) mit Antwortvarianten, Hinweisen, Beispielen, Erklärungen und Folgeaufträgen wurden synthetisch für die Chnobel-Abschnitte erstellt. Die [Antworten der technischen Gegenprobe](../steuerung/werkzeuge/lernreise/freiantworten-v1.json) sind ebenfalls synthetisch und enthalten keine Angaben von Kindern. Die Vorlesetaste verwendet die Systemstimme des Geräts. Es wurden keine Stimmen oder Tondateien übernommen. Entwicklungsstand ohne unabhängige Fach- oder Rechtefreigabe.

@@ -1,0 +1,142 @@
+import Foundation
+
+/// Die Frage ist für eine kurze eigene Eingabe geschrieben. Es werden
+/// keine Antwortmöglichkeiten vorgelesen oder vor der Abgabe eingeblendet.
+public struct Freifrage: Sendable, Equatable, Identifiable {
+    public enum Art: String, Decodable, Sendable { case zahl, wort, genau }
+
+    struct Inhalt: Sendable, Decodable, Equatable {
+        let abschnitt, basis: String
+        let art: Art
+        let frage, format: String
+        let passend, abweichend: [String]
+        let hinweis, tipp, beispiel, grund, zeigen, vergleich: String
+    }
+
+    public struct Befund: Codable, Sendable, Equatable {
+        fileprivate enum Wert: String, Codable, Sendable {
+            case passend, abweichend, andereZahl
+        }
+
+        fileprivate let abschnitt: String
+        fileprivate let wert: Wert
+        fileprivate let position: Int
+        public var passt: Bool { wert == .passend }
+        fileprivate init(_ id: String, _ wert: Wert, _ position: Int) {
+            abschnitt = id
+            self.wert = wert
+            self.position = position
+        }
+    }
+
+    public enum Prüfung: Equatable, Sendable {
+        case erkannt(Befund)
+        case zurück(String)
+        case offen
+    }
+
+    private let daten: Inhalt
+    public let titel: String
+    public let seite: Lernlektion
+    public var id: String { daten.abschnitt }
+    public var fach: Reisefach { seite.fach }
+    public var klasse: Int { seite.stufe }
+    public var art: Art { daten.art }
+    public var frage: String { daten.frage }
+    public var format: String { daten.format }
+    public var tipp: String { daten.tipp }
+    public var beispiel: String { daten.beispiel }
+    public var zeigen: String { daten.zeigen }
+    public var vergleich: String { daten.vergleich }
+    public var auflösung: String { "Ein passender Eintrag ist «" + daten.passend[0] + "». " + daten.grund }
+
+    /// Bei einer Zahl gibt es keine Einheitenumwandlung. «3 m» ist darum
+    /// kein überprüfter Gegenbeleg zu 3. Die genaue Schreibweise von
+    /// Lernwörtern wird nur dann verlangt, wenn der Auftrag das vorsieht.
+    static func norm(_ roh: String, _ art: Art) -> String? {
+        guard roh.utf8.count <= 320, roh.count <= 80 else { return nil }
+        var s = roh.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCanonicalMapping
+        guard !s.isEmpty else { return nil }
+        switch art {
+        case .zahl:
+            guard s.utf8.count <= 4, s.utf8.allSatisfy({ (48...57).contains($0) }), let n = Int(s) else { return nil }
+            return String(n)
+        case .genau:
+            return s
+        case .wort:
+            if let z = s.last, ".!?".contains(z) { s.removeLast() }
+            s = s.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+                .replacingOccurrences(of: "’", with: "'").lowercased()
+            return s.isEmpty ? nil : s
+        }
+    }
+
+    public func prüfen(_ roh: String) -> Prüfung {
+        guard roh.utf8.count <= 320, roh.count <= 80 else { return .zurück("Schreibe höchstens 80 Zeichen.") }
+        if let schutz = Lernsuche.schreibschutz([roh]) { return .zurück(schutz.text) }
+        guard let n = Self.norm(roh, art) else {
+            return .zurück(art == .zahl ? "Gib nur eine ganze Zahl mit bis zu vier Ziffern ein." : "Schreibe zuerst deine Antwort.")
+        }
+        if let i = daten.passend.firstIndex(where: { Self.norm($0, art) == n }) {
+            return .erkannt(Befund(id, .passend, i))
+        }
+        if let i = daten.abweichend.firstIndex(where: { Self.norm($0, art) == n }) {
+            return .erkannt(Befund(id, .abweichend, i))
+        }
+        if art == .zahl { return .erkannt(Befund(id, .andereZahl, -1)) }
+        return .offen
+    }
+
+    func gültig(_ b: Befund) -> Bool {
+        guard b.abschnitt == id else { return false }
+        switch b.wert {
+        case .passend: return daten.passend.indices.contains(b.position)
+        case .abweichend: return daten.abweichend.indices.contains(b.position)
+        case .andereZahl: return art == .zahl && b.position == -1
+        }
+    }
+
+    public func hinweis(_ b: Befund) -> String? {
+        guard gültig(b) else { return nil }
+        switch b.wert {
+        case .passend: return nil
+        case .abweichend: return daten.hinweis
+        case .andereZahl: return "Prüfe noch einmal die gesuchte Grösse und deine Zahl. " + tipp
+        }
+    }
+
+    static func lesen(_ quelle: Data) -> [String: Self] {
+        guard let liste = try? JSONDecoder().decode([Inhalt].self, from: quelle),
+              liste.count == 147, Set(liste.map(\.frage)).count == 147 else { return [:] }
+        var ergebnis = [String: Self]()
+        for d in liste {
+            let texte = [d.hinweis, d.tipp, d.beispiel, d.grund, d.zeigen, d.vergleich]
+            let wörter = d.passend + d.abweichend
+            guard ergebnis[d.abschnitt] == nil, d.basis == "A" || d.basis == "B",
+                  let bezug = Modulfrage.finden("modul-v1-" + d.basis + "-" + d.abschnitt),
+                  let seite = bezug.hilfe?.seite, (1...230).contains(d.frage.count),
+                  (1...85).contains(d.format.count), Set(texte).count == texte.count,
+                  texte.allSatisfy({ (1...210).contains($0.count) }),
+                  (1...6).contains(d.passend.count), (1...6).contains(d.abweichend.count),
+                  d.art != .zahl || d.passend.count == 1,
+                  wörter.allSatisfy({ (1...65).contains($0.count) }),
+                  Set(wörter.compactMap { norm($0, d.art) }).count == wörter.count else { return [:] }
+            ergebnis[d.abschnitt] = Self(daten: d, titel: bezug.titel, seite: seite)
+        }
+        return ergebnis
+    }
+
+    static let alle = lesen(Data(inhalt.utf8))
+
+    public static func finden(_ id: String) -> Self? { alle[id] }
+
+    public static func angebot(_ pfad: Lernpfad) -> [Self] {
+        pfad.abschnitte.compactMap { finden($0.id) }
+    }
+
+    public static func zumThema(_ lektion: Lernlektion, ort: Reisekanton) -> Self? {
+        guard let pfad = Lernpfad(fach: lektion.fach, stufe: lektion.stufe, kanton: ort),
+              let ziel = pfad.abschnitte.first(where: { $0.lektionen.contains(lektion) }) else { return nil }
+        return finden(ziel.id)
+    }
+}

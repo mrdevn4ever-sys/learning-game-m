@@ -10,7 +10,8 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        if jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        let freie = freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        if freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -34,6 +35,15 @@ public extension Lernreise {
             if a.tonAngefordert {
                 zeilen.append("Vorlesen angefordert.")
                 zeilen.append(a.kartenstimme.bericht)
+            }
+        }
+        if !freie.isEmpty {
+            zeilen += ["", "Kurzaufgaben ohne Antwortvorschläge",
+                       "Die App vergleicht kurze Eingaben mit hinterlegten Lösungen. Der eingegebene Text bleibt ausserhalb des Hefts."]
+            for b in freie {
+                let t = b.abschluss ?? b.abgaben.last?.zeit ?? 0
+                let zeit = t == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(t)))
+                zeilen += ["", zeit, b.bericht]
             }
         }
         if !sprache.einträge.isEmpty {

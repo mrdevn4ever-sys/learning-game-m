@@ -1,3 +1,4 @@
+import PencilKit
 import SwiftUI
 import TaskEngine
 
@@ -11,13 +12,14 @@ struct PrüfheftView: View {
     let anwenden: (Transferaufgabe) -> Void
     let prüfen: (Jahresauftrag) -> Void
     @State private var offen = false
+    let frei: (Freifrage) -> Void
     @State private var fach: Reisefach?
 
     private func fachübersicht(_ fach: Reisefach) -> some View {
         TimelineView(.periodic(from: .now, by: 60)) { _ in
             if let bilanz = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
                 FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden,
-                               mappe: heft.jahresmappe, prüfen: prüfen) {
+                               mappe: heft.jahresmappe, prüfen: prüfen, frei: frei, protokoll: heft.freiheft) {
                     if let aktuell = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
                         starten(aktuell.start)
                     }
@@ -74,7 +76,33 @@ private struct FachbilanzView: View {
     let anwenden: (Transferaufgabe) -> Void
     let mappe: Jahresmappe
     let prüfen: (Jahresauftrag) -> Void
+    let frei: (Freifrage) -> Void
+    let protokoll: Freiheft
     let modulstart: () -> Void
+
+    private var eigeneAntwort: some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Schreibe eine Zahl oder ein Wort. Du kannst Tipps holen. Diese Aufgabe zählt getrennt vom Modultest.")
+                ForEach(Freifrage.angebot(bilanz.pfad)) { frage in
+                    let ort = bilanz.pfad.kanton
+                    Button { frei(frage) } label: {
+                        Label(frage.titel, systemImage: "pencil.line")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("frei-oeffnen-" + frage.id)
+                    if let b = protokoll.letztes(frage.id, ort: ort) {
+                        Text(b.text).font(.callout)
+                    }
+                    Text(protokoll.hinweis(frage.id, ort: ort)).font(.callout)
+                }
+            }
+        } label: {
+            Label("Selbst antworten · ohne Auswahl", systemImage: "text.cursor")
+                .font(.headline).frame(minHeight: 44)
+                .accessibilityIdentifier("frei-fach-" + bilanz.pfad.fach.rawValue)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -102,6 +130,8 @@ private struct FachbilanzView: View {
             ForEach(bilanz.abschnitte) { stand in
                 abschnitt(stand)
             }
+            Divider()
+            eigeneAntwort
             Divider()
             Text("Kapiteltest · Zeig deinen Weg").font(.headline).accessibilityAddTraits(.isHeader)
             Text("Erkläre oder gestalte etwas. Vergleiche selbst. Wenn du möchtest, kannst du am Ende eine eigene Angabe eintragen.")
@@ -685,5 +715,326 @@ struct JahresblattView: View {
     private func anhalten() {
         ton.unterbrechen()
         vortrag.stoppe()
+    }
+}
+
+/// In der Hausaufgabenhilfe lebt das Heft nur im geöffneten Ziel.
+/// Der Inhalt des eigenen Hausblatts wird hier weder gelesen noch verändert.
+@MainActor
+struct FreieThemen: View {
+    let ort: Reisekanton
+    let klasse: Int
+
+    var body: some View {
+        List {
+            Text("\(ort.rawValue) · \(klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
+            ForEach(ort.fächer(stufe: klasse), id: \.self) { fach in
+                if let pfad = Lernpfad(fach: fach, stufe: klasse, kanton: ort) {
+                    Section(fach.titel) {
+                        ForEach(Freifrage.angebot(pfad)) { frage in
+                            NavigationLink {
+                                FreifrageView.zuhause(frage, ort: ort)
+                            } label: {
+                                Text(frage.titel).frame(minHeight: 44)
+                            }.accessibilityIdentifier("haus-frei-" + frage.id)
+                        }
+                    }
+                }
+            }
+        }.navigationTitle("Selbst antworten")
+    }
+}
+
+@MainActor
+struct Freibericht: View {
+    let heft: Freiheft
+    var body: some View {
+        let werte = heft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        if !werte.isEmpty {
+            DisclosureGroup("Kurzaufgaben ohne Auswahl · \(werte.count) Einträge") {
+                Text("Die letzten 20 Einträge. Eine Übereinstimmung betrifft nur den kurzen Eintrag. Der Export enthält alle Vergleiche. Die Hausaufgabenhilfe führt kein solches Heft.")
+                    .font(.callout)
+                ForEach(werte.suffix(20).reversed()) { b in
+                    let t = b.abschluss ?? b.abgaben.last?.zeit ?? 0
+                    Divider()
+                    if t > 0 { Text(Date(timeIntervalSince1970: TimeInterval(t)).formatted()) }
+                    Text(b.bericht).lineSpacing(4)
+                }
+            }.accessibilityIdentifier("frei-bericht")
+        }
+    }
+}
+
+@MainActor
+struct FreifrageView: View {
+    let frage: Freifrage
+    let ort: Reisekanton
+    let protokoll: Freiheft?
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let speichern: (Freiheft.Kennung, Freiheft.Schritt) -> Void
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @State private var übung = Freiheft()
+
+    static func zuhause(_ f: Freifrage, ort: Reisekanton) -> Self {
+        Self(frage: f, ort: ort, protokoll: nil, beschäftigt: false, verfügbar: true, speichern: { _, _ in })
+    }
+
+    private var buch: Freiheft { protokoll ?? übung }
+
+    private func senden(_ id: Freiheft.Kennung, _ schritt: Freiheft.Schritt) {
+        guard verfügbar, !beschäftigt, phase == .active else { return }
+        if protokoll == nil {
+            übung.anwenden(id, schritt, ort: ort, klasse: frage.klasse)
+        } else {
+            speichern(id, schritt)
+        }
+    }
+
+    private func beginnen() {
+        senden(buch.nächste(frage.id, ort: ort), .beginnen)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Label("\(frage.fach.titel) · \(frage.klasse). Klasse", systemImage: frage.fach.symbol)
+                    .font(.headline)
+                Text(frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                if !verfügbar {
+                    Text("Das Heft ist gesperrt. Schliesse diese Aufgabe und öffne die Lernreise neu. Der letzte Schritt ist nicht bestätigt.")
+                        .accessibilityIdentifier("frei-fehler")
+                } else if let b = buch.letztes(frage.id, ort: ort) {
+                    Freiarbeit(blatt: b, beschäftigt: beschäftigt) { senden(b.id, $0) }
+                    if b.fertig {
+                        Divider()
+                        Text(buch.hinweis(frage.id, ort: ort))
+                        Button("Dieselbe Frage wiederholen") { beginnen() }
+                            .frame(minHeight: 44).accessibilityIdentifier("frei-nochmal")
+                    }
+                } else {
+                    Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
+                    Text(protokoll == nil
+                         ? "Beim Zurückgehen endet die Übung. Sie bleibt ausserhalb deines Hausblatts und Reisebuchs."
+                         : "Das Heft merkt sich den Beginn, die Hilfen und das Ergebnis. Dein Text und deine Zeichnung verschwinden beim Schliessen.")
+                        .font(.callout)
+                    Button { beginnen() } label: {
+                        Label("Aufgabe öffnen", systemImage: "pencil").frame(minHeight: 44)
+                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("frei-start")
+                }
+            }
+            .disabled(beschäftigt || phase != .active)
+            .frame(maxWidth: 680, alignment: .leading).padding()
+            .id(buch.letztes(frage.id, ort: ort)?.id)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationTitle("Selbst antworten")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if protokoll != nil {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }
+                        .disabled(beschäftigt).accessibilityIdentifier("frei-schliessen")
+                }
+            }
+        }
+        .writingToolsBehavior(.disabled)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+}
+
+@MainActor
+private struct Freiarbeit: View {
+    let blatt: Freiheft.Blatt
+    let beschäftigt: Bool
+    let senden: (Freiheft.Schritt) -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var text = ""
+    @State private var meldung = ""
+    @State private var notiz = Lernnotiz()
+    @State private var zweiterWeg = Lernnotiz()
+    @State private var vortrag = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var tonfehler = false
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: Ziel?
+
+    private enum Ziel: Hashable { case auskunft, rückblick, tipp, beispiel, vergleich }
+    private var f: Freifrage { blatt.frage }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(f.frage).font(.title3.weight(.medium)).lineSpacing(4)
+                .accessibilityIdentifier("frei-frage")
+            if !blatt.fertig { vorlesen }
+            if !blatt.abgaben.isEmpty || blatt.fertig {
+                Text(blatt.text).accessibilityIdentifier("frei-stand")
+                    .accessibilityFocused($fokus, equals: .rückblick)
+            }
+            if let a = blatt.abgaben.first, let s = f.hinweis(a.befund) {
+                Text("Zu deinem ersten Versuch · " + s).font(.headline)
+                    .accessibilityIdentifier("frei-pruefschritt")
+            }
+            hilfen
+            if !blatt.fertig {
+                eingabe
+            } else {
+                lösung
+            }
+        }
+        .onChange(of: blatt.abgaben.count) {
+            text = ""
+            meldung = ""
+            fokus = .rückblick
+        }
+        .onChange(of: blatt.fertig) {
+            if blatt.fertig {
+                text = ""
+                meldung = ""
+                vortrag.stoppe()
+                fokus = .rückblick
+            }
+        }
+        .onChange(of: blatt.hilfen) { fokus = blatt.hilfen == 1 ? .tipp : .beispiel }
+        .onChange(of: blatt.wechsel) { fokus = .vergleich }
+        .onChange(of: phase) {
+            if phase != .active { schreibt = false; vortrag.stoppe() }
+        }
+        .onDisappear { vortrag.stoppe() }
+    }
+
+    private func sprechen() {
+        guard let stimme, phase == .active, !blatt.fertig, blatt.vorlesen else { return }
+        tonfehler = false
+        vortrag.sprich(f.frage + " " + f.format, stimmenID: stimme) { tonfehler = true }
+    }
+
+    @ViewBuilder private var vorlesen: some View {
+        if f.fach != .englisch && f.fach != .franzoesisch {
+            Button {
+                if blatt.vorlesen { sprechen() } else { senden(.frageHören) }
+            } label: {
+                Label("Frage vorlesen", systemImage: "speaker.wave.2")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("frei-ton")
+            .disabled(stimme == nil)
+            .task {
+                let s = await vortrag.stimme(für: ["de-CH", "de-DE"])
+                guard !Task.isCancelled else { return }
+                stimme = s
+                tonfehler = s == nil
+            }
+            .onChange(of: blatt.vorlesen) { if blatt.vorlesen { sprechen() } }
+            if tonfehler { Text("Die deutsche Stimme ist gerade nicht verfügbar.") }
+        }
+    }
+
+    @ViewBuilder private var hilfen: some View {
+        if blatt.hilfen >= 1 {
+            Text("Tipp · " + f.tipp).accessibilityIdentifier("frei-tipp")
+                .accessibilityFocused($fokus, equals: .tipp)
+        }
+        if blatt.hilfen == 2 {
+            Text("Beispiel · " + f.beispiel).accessibilityIdentifier("frei-beispiel")
+                .accessibilityFocused($fokus, equals: .beispiel)
+        }
+        if !blatt.fertig && blatt.hilfen < 2 {
+            Button {
+                schreibt = false
+                senden(.hilfe(blatt.hilfen + 1))
+            } label: {
+                Label(blatt.hilfen == 0 ? "Tipp holen" : "Anderes Beispiel anschauen", systemImage: "lightbulb")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("frei-hilfe")
+        }
+    }
+
+    private func prüfen() {
+        guard phase == .active, !beschäftigt, !blatt.fertig else { return }
+        schreibt = false
+        switch f.prüfen(text) {
+        case .zurück(let grund):
+            meldung = grund
+            fokus = .auskunft
+        case .offen:
+            meldung = "Diese Form kann ich nicht sicher prüfen. Sie zählt nicht als Fehler. Schreib es anders oder vergleiche selbst."
+            fokus = .auskunft
+        case .erkannt(let b):
+            senden(.abgeben(b))
+        }
+    }
+
+    private var eingabe: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+            Text(f.format).font(.headline)
+            if f.art == .genau { Text("Die genaue Schreibweise zählt.") }
+            Text("Lass Namen, Adressen und Telefonnummern weg. Geprüft wird nur die Zeile hier.")
+                .font(.callout)
+            TextField(blatt.abgaben.isEmpty ? "Deine Antwort" : "Dein zweiter Versuch", text: $text)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled().textInputAutocapitalization(.never)
+                .focused($schreibt).submitLabel(.done)
+                .onSubmit { schreibt = false }
+                .accessibilityIdentifier("frei-antwort")
+                .onChange(of: text) { meldung = "" }
+            if !meldung.isEmpty {
+                Text(meldung).accessibilityIdentifier("frei-offen")
+                    .accessibilityFocused($fokus, equals: .auskunft)
+            }
+            Button { prüfen() } label: {
+                Label(blatt.abgaben.isEmpty ? "Antwort prüfen" : "Korrektur prüfen", systemImage: "checkmark.circle")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityIdentifier("frei-pruefen")
+            Text("Mit dem eigenen Vergleich beendest du den Versuch. Der Text im Feld wird dabei nicht geprüft.")
+                .font(.callout)
+            Button("Beenden und selbst vergleichen") {
+                schreibt = false
+                senden(.vergleichen)
+            }.frame(minHeight: 44).accessibilityIdentifier("frei-selbst")
+        }
+    }
+
+    private var lösung: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(f.auflösung).padding().frame(maxWidth: .infinity, alignment: .leading)
+                .background(f.fach.farbe.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityIdentifier("frei-loesung")
+            if !notiz.text.isEmpty || notiz.blatt != nil {
+                Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+            }
+            NavigationLink {
+                LernlektionView(lektion: f.seite)
+            } label: {
+                Label("Nachlesen · " + f.seite.titel, systemImage: "book").frame(minHeight: 44)
+            }.accessibilityIdentifier("frei-lernen")
+            Divider()
+            Text("Jetzt anders").font(.headline).accessibilityAddTraits(.isHeader)
+            Text(f.zeigen).accessibilityIdentifier("frei-transfer")
+            Lernentwurf(notiz: $zweiterWeg, mitSchreibknopf: false)
+            if blatt.wechsel {
+                Text(f.vergleich).accessibilityIdentifier("frei-vergleich")
+                    .accessibilityFocused($fokus, equals: .vergleich)
+                if blatt.eindruck == nil {
+                    Text("Wie ist es dir ergangen? Deine Angabe ist freiwillig.")
+                    ForEach(Freiheft.Eindruck.allCases, id: \.rawValue) { e in
+                        Button(e.text) { senden(.einschätzen(e)) }
+                            .frame(minHeight: 44).accessibilityIdentifier("frei-eindruck-" + e.rawValue)
+                    }
+                } else if let e = blatt.eindruck {
+                    Text("Deine Angabe · " + e.text).accessibilityIdentifier("frei-eigen")
+                }
+            } else {
+                Button("Mit einem möglichen Weg vergleichen") { senden(.zeigen) }
+                    .frame(minHeight: 44).accessibilityIdentifier("frei-zeigen")
+            }
+        }
     }
 }

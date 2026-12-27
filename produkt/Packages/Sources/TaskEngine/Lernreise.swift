@@ -48,6 +48,7 @@ public struct Lernreise: Equatable, Sendable {
         case fachrunde(Reisefach)
         case modultestV1(Reisefach, [String])
         case kapitelfrageV1(Kapitelnotiz.Angabe)
+        case freiversuchV1(Freiheft.Kennung, Freiheft.Schritt)
         case jahresauftragV1(Jahresmappe.Kennung, Jahresmappe.Schritt)
         case werkstattV1(String, Werkstattabstand)
         case werkstattzeitNeuV1
@@ -85,6 +86,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var runde: Runde?
     public private(set) var verlauf = [Antwort]()
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
+    public private(set) var freiheft = Freiheft()
     public private(set) var jahresmappe = Jahresmappe()
     public private(set) var zieljournal = Zieljournal()
     public private(set) var laborjournal = Laborjournal()
@@ -247,6 +249,9 @@ public struct Lernreise: Equatable, Sendable {
             guard runde == nil, modulpause(fach) == nil,
                   let karten = Modulfrage.kartenV1(ids, fach: fach, stufe: stufe, kanton: kanton),
                   starten(karten, wiederholung: false) else { return false }
+        case .freiversuchV1(let id, let schritt):
+            guard runde == nil, freiheft.anwenden(id, schritt, ort: kanton, klasse: stufe, zeit: zeit)
+                else { return false }
         case .jahresauftragV1(let kennung, let schritt):
             guard runde == nil, jahresmappe.anwenden(kennung, schritt, ort: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
@@ -355,6 +360,8 @@ public struct Lernreise: Equatable, Sendable {
             default: break
             }
         }
+        // Freiheft erfasst bei eigenen Einträgen auch im flüchtigen Betrieb die Gerätezeit.
+        if case .freiversuchV1 = aktion { } else { freiheft.gerätezeit(zeit) }
         jahresmappe.gerätezeit(zeit)
         zieljournal.gerätezeit(zeit)
         stationen.gerätezeit(zeit)

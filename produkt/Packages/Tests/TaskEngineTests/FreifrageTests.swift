@@ -1,0 +1,104 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct FreifrageTests {
+    @Test func alleZieleBeiderKantoneUndDieZugehoerigenLernseiten() throws {
+        var alle = Set<String>()
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            var bezüge = Set<String>()
+            var seiten = Set<String>()
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    anzahl += 1
+                    let p = try #require(Lernpfad(fach: fach, stufe: klasse, kanton: ort))
+                    let fragen = Freifrage.angebot(p)
+                    #expect(fragen.map(\.id) == p.abschnitte.map(\.id))
+                    for (a, f) in zip(p.abschnitte, fragen) {
+                        #expect(f.klasse == klasse && f.fach == fach && a.lektionen.contains(f.seite))
+                        #expect(!Modulfrage.familie(f.id).contains { $0.karte.frage == f.frage })
+                        #expect(bezüge.insert(f.id).inserted)
+                        for seite in a.lektionen {
+                            #expect(Freifrage.zumThema(seite, ort: ort) == f)
+                            seiten.insert(seite.id)
+                        }
+                    }
+                }
+            }
+            #expect(bezüge.count == (ort == .luzern ? 142 : 143))
+            #expect(seiten.count == 378)
+            alle.formUnion(bezüge)
+        }
+        #expect(anzahl == 120)
+        #expect(alle == Set(Freifrage.alle.keys) && alle.count == 147)
+    }
+
+    @Test func alleSchluesselUndTypischenAbweichungenErgebenGetrennteHinweise() throws {
+        let inhalte = try JSONDecoder().decode([Freifrage.Inhalt].self, from: Data(Freifrage.inhalt.utf8))
+        var passend = 0
+        var anders = 0
+        for d in inhalte {
+            let f = try #require(Freifrage.finden(d.abschnitt))
+            for w in d.passend + d.abweichend {
+                let stimmt = d.passend.contains(w)
+                guard case .erkannt(let b) = f.prüfen(" " + w + "\n") else {
+                    Issue.record("Fehlender Vergleich für \(f.id), \(w)")
+                    continue
+                }
+                #expect(f.gültig(b) && b.passt == stimmt)
+                #expect(f.hinweis(b) == (stimmt ? nil : d.hinweis))
+                if stimmt { passend += 1 } else { anders += 1 }
+            }
+            #expect(f.auflösung.contains(d.grund))
+            for w in ["", "    ", "ich heisse Test", "12345", "x@x.ch", "www.beispiel.ch", String(repeating: "ö", count: 81)] {
+                guard case .zurück = f.prüfen(w) else {
+                    Issue.record("Unzulässige Eingabe zugelassen bei \(d.abschnitt)")
+                    continue
+                }
+            }
+        }
+        #expect(passend == 345 && anders == 295)
+    }
+
+    @Test func ziffernAlsAnzahlUndAlsPosition() throws {
+        let menge = try #require(Freifrage.finden("mathematik-1-paare-zusatz"))
+        #expect(menge.prüfen("0001") == menge.prüfen("1"))
+        for s in ["-1", "+1", "1.0", "1,0", "1e0", "1 Billett", "1/1", "1 0", "١"] {
+            if case .zurück = menge.prüfen(s) {} else { Issue.record("Zahlformat \(s)") }
+        }
+        guard case .erkannt(let ab) = menge.prüfen("9999") else {
+            Issue.record("Unerwartete Zahl fehlt")
+            return
+        }
+        #expect(!ab.passt && menge.hinweis(ab)?.contains(menge.tipp) == true)
+        let reihe = try #require(Freifrage.finden("informatik-4-pixel-v2"))
+        #expect(reihe.prüfen("101") == .offen)
+        #expect(reihe.prüfen("0101") != .offen)
+        #expect(reihe.hinweis(ab) == nil)
+    }
+
+    @Test func wortformenUndExakteSchreibweise() throws {
+        let f = try #require(Freifrage.finden("franzoesisch-4-gout-zusatz"))
+        #expect(f.prüfen("  DIE   A\u{308}pfel!") == f.prüfen("die Äpfel"))
+        #expect(f.prüfen("Früchte") == .offen)
+        #expect(f.prüfen("keine Äpfel") == .offen)
+        #expect(Freifrage.norm("  L’eau! ", .wort) == "l'eau")
+        #expect(Freifrage.norm("  Zwei  Wörter.  ", .genau) == "Zwei  Wörter.")
+        #expect(Freifrage.norm("?", .wort) == nil)
+    }
+
+    @Test func defekteKatalogeLiefernKeineTeilmenge() throws {
+        var a = try #require(JSONSerialization.jsonObject(with: Data(Freifrage.inhalt.utf8)) as? [[String: Any]])
+        for (feld, wert) in ["frage": a[1]["frage"]!, "passend": ["1", "01"], "abweichend": ["1"],
+                             "basis": "C", "abschnitt": "fremd", "tipp": a[0]["grund"]!] as [String: Any] {
+            var b = a
+            b[0][feld] = wert
+            let daten = try JSONSerialization.data(withJSONObject: b)
+            #expect(Freifrage.lesen(daten).isEmpty)
+        }
+        a.removeLast()
+        let gekürzt = try JSONSerialization.data(withJSONObject: a)
+        #expect(Freifrage.lesen(gekürzt).isEmpty)
+    }
+}

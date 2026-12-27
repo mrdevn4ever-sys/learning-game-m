@@ -4,6 +4,8 @@ Entwicklungsstand vom 27. Dezember 2026. Aufruf im Reiseheft unter Lernreise →
 
 ## Ablauf
 
+Unter **Direkt üben** stehen die [Kurzaufgaben ohne Auswahl](freifragen.md) für Kanton und Klasse zur Verfügung. Nach der Themenwahl führt ein zweiter Einstieg zum zugehörigen Abschnitt. Die eigene Hausaufgabe wird nicht in den Vergleich kopiert. Beim Verlassen der Kurzaufgabe verschwinden die Eingabe, die Hilfen und die Skizze dieser Übung.
+
 1. Ein Kind kann direkt eine Rechnung oder Meinung bearbeiten. Auf dem eigenen Blatt kann es den Auftrag eingeben, einen ersten Versuch schreiben oder zeichnen und eine zweite Fassung formulieren.
 2. Die lokale [Worterkennung](../../produkt/Packages/Sources/TaskEngine/Auftragswort.swift) schlägt passende Tätigkeiten vor. Bei Alternativen und Verneinungen macht sie keinen Vorschlag. Die Auswahl bleibt beim Kind. Erkannt werden einzelne Wörter und einige getrennte Verbformen. Es gibt keine automatische Deutung ganzer Sätze.
 3. Für 14 Tätigkeiten gibt es je ein Ziel, drei Schritte, ein Beispiel mit Begründung, eine zweite Aufgabe mit verändertem Gegenstand und eine Frage für die eigene Kontrolle. Das betrifft Nennen, Beschreiben, Erklären, Begründen, Vergleichen, Ordnen, Zeichnen, Berechnen, Schätzen, Prüfen, Markieren, Übersetzen, Untersuchen und Zusammenfassen. Die Auswahl erhält erst nach der Bestätigung eine Rückmeldung. Ein Versuch nach Hilfe bleibt gekennzeichnet. Beim Weitergehen werden Wahl, Hilfe und Rückmeldung geleert.

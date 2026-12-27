@@ -1,0 +1,737 @@
+[
+  {
+    "frage": "6 Kinder wollen in den Zoo. Jedes braucht ein Billett. Du hast 5 Billette. Wie viele fehlen?",
+    "format": "Schreib die fehlende Anzahl als Zahl.",
+    "wahl": "1"
+  },
+  {
+    "frage": "Ein Lift ist im 10. Stock. Er fährt 4 Stockwerke nach unten. In welchem Stock hält er?",
+    "format": "Schreib die Nummer des Stocks als Zahl.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Im Laden stehen 4 volle Kisten mit je 10 Birnen und 6 lose Birnen. Es kommen 8 Birnen dazu. Wie viele Birnen sind jetzt im Laden?",
+    "format": "Gib die Anzahl der Birnen in Ziffern ein.",
+    "wahl": "54"
+  },
+  {
+    "frage": "Die erste Hälfte einer Girlande hat 8 Fähnchen. Auf der zweiten Hälfte sind gleich viele. Wie viele Fähnchen hat die ganze Girlande?",
+    "format": "Schreib die Gesamtzahl der Fähnchen in Ziffern.",
+    "wahl": "16"
+  },
+  {
+    "frage": "Du zeichnest auf Karopapier eine senkrechte Spiegellinie. Ein Punkt liegt 2 Kästchen links davon. Du spiegelst ihn. Wie viele Kästchen lang ist die Strecke vom Punkt zu seinem Spiegelpunkt?",
+    "format": "Schreib die Länge der Strecke in Kästchen als Zahl.",
+    "wahl": "4"
+  },
+  {
+    "frage": "Eine Gärtnerei verteilt 63 Blumentöpfe auf Träger mit je 9 Plätzen. Auf jedem Platz steht genau ein Topf. Wie viele Träger sind es?",
+    "format": "Schreib die Zahl der vollen Träger in Ziffern.",
+    "wahl": "7"
+  },
+  {
+    "frage": "Ein Zopf kostet Fr. 4.35. Du zahlst mit einem Fünfliber. Wie viele Rappen bekommst du zurück?",
+    "format": "Gib nur die Zahl der Rappen in Ziffern ein.",
+    "wahl": "65"
+  },
+  {
+    "frage": "In einem Balkendiagramm zählt ein Kästchen für 4 Bücher. Der Balken für Mai ist 7 Kästchen lang, der für Juni 3. Wie viele Bücher wurden im Mai mehr ausgeliehen als im Juni?",
+    "format": "Schreib den Unterschied in Büchern als Zahl.",
+    "wahl": "16"
+  },
+  {
+    "frage": "Auf der Nordtribüne sitzen 1324 Personen und auf der Südtribüne 1654. Runde zuerst jede Anzahl auf den nächstgelegenen Hunderter und zähle die gerundeten Zahlen zusammen. Wie viele Personen sind es ungefähr?",
+    "format": "Schreib die geschätzte Gesamtzahl nur mit Ziffern.",
+    "wahl": "3000"
+  },
+  {
+    "frage": "Eine Schülerin wählt für ihr Abzeichen genau eines von 6 Tiersymbolen und genau eine von 5 Randformen. Jedes Tier passt in jeden Rand. Wie viele verschiedene Abzeichen sind möglich?",
+    "format": "Gib die Anzahl der Kombinationen als Zahl ein.",
+    "wahl": "30"
+  },
+  {
+    "frage": "Bei einem Filmprojekt sind 63 Fotos entstanden. Sieben Neuntel davon zeigen Landschaften. Wie viele Landschaftsfotos sind das?",
+    "format": "Schreib die Anzahl der Landschaftsfotos in Ziffern.",
+    "wahl": "49"
+  },
+  {
+    "frage": "Eine rechteckige Schachtel hat einen Deckel von 23 cm Länge und 12 cm Breite. Ein Klebestreifen soll am äusseren Rand des Deckels genau einmal rundherum reichen. Wie lang muss er ohne Überlappung sein?",
+    "format": "Gib die Länge in Zentimetern als ganze Zahl ein.",
+    "wahl": "70"
+  },
+  {
+    "frage": "Ein Team möchte in drei Spielen im Durchschnitt genau 18 Punkte pro Spiel erreichen. In den ersten zwei Spielen erzielt es 21 und 14 Punkte. Wie viele braucht es im letzten Spiel?",
+    "format": "Schreib die nötige Punktzahl in Ziffern.",
+    "wahl": "19"
+  },
+  {
+    "frage": "Die Probe für ein Hörspiel beginnt um 10.53 Uhr. Um 11.34 Uhr ist sie vorbei. Wie viele Minuten dauert sie?",
+    "format": "Gib die Dauer nur als Anzahl Minuten ein.",
+    "wahl": "41"
+  },
+  {
+    "frage": "Freiwilliger Zusatz. Fünf Wege sind 14, 6, 18, 9 und 8 km lang. Der kürzeste Weg wird um 5 km verlängert. Wie gross ist danach der Median, also der mittlere Wert der geordneten Liste?",
+    "format": "Schreib nur die Zahl der Kilometer.",
+    "wahl": "11"
+  },
+  {
+    "frage": "Ein rechteckiger Spielplatz ist 12 m lang und 8 m breit. Drei Achtel seiner Fläche sind mit Sand bedeckt. Wie viele Quadratmeter sind ohne Sand?",
+    "format": "Schreib die Anzahl der Quadratmeter in Ziffern.",
+    "wahl": "60"
+  },
+  {
+    "frage": "Es gibt nur grosse und kleine Marken. Zwei Teams sammeln gleich viele Marken. Rot hat 386 grosse und 627 kleine Marken. Blau hat 416 grosse Marken. Wie viele kleine Marken hat Blau?",
+    "format": "Gib die Anzahl der kleinen Marken in Ziffern ein.",
+    "wahl": "597"
+  },
+  {
+    "frage": "5 gleich teure Eintritte kosten zusammen 65 Franken. Die Klasse kauft 14 Eintritte zum selben Stückpreis und bezahlt mit 200 Franken. Wie viele Franken erhält sie zurück?",
+    "format": "Schreib das Rückgeld in ganzen Franken als Zahl.",
+    "wahl": "18"
+  },
+  {
+    "frage": "Sag «Fisch» und «Feder». Die Wörter fangen gleich an. Welcher Buchstabe passt zum ersten Laut in beiden Wörtern?",
+    "format": "Schreib nur den ersten Buchstaben.",
+    "wahl": "F"
+  },
+  {
+    "frage": "Sag «Lokomotive». Klatsche einmal für jede Silbe. Wie oft klatschst du?",
+    "format": "Schreib die Anzahl als Zahl.",
+    "wahl": "5"
+  },
+  {
+    "frage": "Auf der Wiese steht ein Baum. Ein Jahr später sind es viele. Setze «Baum» in der Mehrzahl ein. «Auf der Wiese stehen jetzt viele …»",
+    "format": "Schreib nur das fehlende Nomen mit grossem Anfangsbuchstaben und ohne Punkt.",
+    "wahl": "Bäume"
+  },
+  {
+    "frage": "«Bevor Nela die Suppe kocht, schält sie die Rüben.» Was macht Nela zuerst? Ergänze «Zuerst … Nela die Rüben.» mit einem Wort aus der Geschichte.",
+    "format": "Schreib nur das fehlende Wort so wie im Text.",
+    "wahl": "schält"
+  },
+  {
+    "frage": "Lies «Am Bach baut Lina ein kleines Floss.» Stell dir vor, mehrere Kinder tun das zusammen. Welches Wort aus dem ersten Satz ist das Verb und verändert dabei seine Form?",
+    "format": "Schreib das Verb genau in der Form für Lina ab.",
+    "wahl": "baut"
+  },
+  {
+    "frage": "Ein kleiner Drache erzählt allein von sich. Er sagt «… puste heute zum ersten Mal Rauch aus meiner Nase.» Mit welchem persönlichen Fürwort beginnt sein Satz?",
+    "format": "Schreib nur das fehlende Fürwort.",
+    "wahl": "Ich"
+  },
+  {
+    "frage": "Ein Kind hat eine «Taschenlampe» dabei. Welches Grundwort am Ende sagt dir, was für ein Gegenstand das ist?",
+    "format": "Schreib nur das Grundwort ohne Artikel.",
+    "wahl": "Lampe"
+  },
+  {
+    "frage": "«Am Steg liegen ein gelbes und ein blaues Boot. Im blauen Boot steht ein Eimer. Am Ufer wartet Leo.» Welche Farbe hat laut Text das Boot mit dem Eimer?",
+    "format": "Schreib die Farbe als ein Wort.",
+    "wahl": "blau"
+  },
+  {
+    "frage": "«Es wurde dunkel. Ein Fuchs … lautlos über den Weg.» Setze «laufen» im Präteritum ein, damit beide Sätze in derselben Zeit stehen.",
+    "format": "Schreib nur die passende Form von «laufen».",
+    "wahl": "lief"
+  },
+  {
+    "frage": "Eine Reporterin notiert «Im Park stehen sechs Bänke. Ich wünsche mir dort zehn Bänke. Meine Lieblingsbank ist die dritte am Weg.» Welche Anzahl kann sie durch Zählen vor Ort als Tatsache prüfen?",
+    "format": "Schreib die überprüfbare Anzahl der Bänke in Ziffern.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Schreibe «Wir warten weil der Bus Verspätung hat.» mit dem fehlenden Komma ab. Lass alle Wörter in dieser Reihenfolge stehen.",
+    "format": "Schreib den ganzen Satz mit Komma und Punkt. Achte auf die Grossschreibung.",
+    "wahl": "Wir warten, weil der Bus Verspätung hat."
+  },
+  {
+    "frage": "Im Probenplan vom Montag steht «Treffpunkt Aula». Am Mittwoch schreibt die Chorleitung «Korrektur für dieselbe Probe. Treffpunkt neu im Musikzimmer.» Auf einem undatierten Zettel steht «Hof». Welcher Treffpunkt gilt?",
+    "format": "Schreib nur den Raum aus der gültigen Mitteilung.",
+    "wahl": "Musikzimmer"
+  },
+  {
+    "frage": "«Mira schaut dreimal zur Tür. Vermutlich erwartet sie Besuch.» Welches einzelne Wort zeigt ausdrücklich, dass der zweite Satz eine Vermutung ist?",
+    "format": "Schreib das Signalwort aus dem Text ab.",
+    "wahl": "Vermutlich"
+  },
+  {
+    "frage": "Auf der Schatzkarte steht «Find the green box.» Du suchst eine Kiste. Welche Farbe hat sie? Ergänze auf Deutsch «Die Kiste ist …»",
+    "format": "Schreib nur das deutsche Farbwort.",
+    "wahl": "grün"
+  },
+  {
+    "frage": "Um acht Uhr abends kommt dein Gast an. Wie sagst du «Guten Abend» auf Englisch? Beginne mit «Good».",
+    "format": "Schreib den ganzen Gruss auf Englisch in zwei Wörtern.",
+    "wahl": "Good evening"
+  },
+  {
+    "frage": "Beim Basteln bittet die Gruppe um Material. «We need sixteen stickers and six cards.» Wie viele Aufkleber braucht die Gruppe? «Stickers» sind Aufkleber.",
+    "format": "Schreib nur die Anzahl der Aufkleber in Ziffern.",
+    "wahl": "16"
+  },
+  {
+    "frage": "Eine Nachricht lautet «The key is behind the clock.» Ergänze den Ort auf Deutsch. «Der Schlüssel liegt … der Uhr.»",
+    "format": "Schreib nur das fehlende deutsche Wort.",
+    "wahl": "hinter"
+  },
+  {
+    "frage": "Auf dem Plan zeigt dein erster Pfeil nach oben. Die Anweisung lautet «Go straight to the tree, then turn left.» In welche Richtung auf dem Blatt zeichnest du den Pfeil direkt nach dem Baum?",
+    "format": "Schreib die Richtung auf Deutsch mit einem Wort.",
+    "wahl": "links"
+  },
+  {
+    "frage": "Ein Programm meldet «Choir on Wednesday at half past six in the evening.» Du hast 18.30 Uhr schon notiert. Welchen Wochentag trägst du auf Deutsch dazu ein?",
+    "format": "Schreib nur den deutschen Wochentag.",
+    "wahl": "Mittwoch"
+  },
+  {
+    "frage": "«The library closes at five every school day except Friday. On Friday it closes at three.» An welchem Schultag gilt die allgemeine Schliesszeit nicht? Antworte auf Deutsch.",
+    "format": "Schreib nur den deutschen Wochentag.",
+    "wahl": "Freitag"
+  },
+  {
+    "frage": "«Before we opened the box, we washed our hands. Then we painted the lid.» Welche Handlung kam zuerst? Schreibe das englische Verb dieser Handlung in der Form aus dem Text ab.",
+    "format": "Tippe genau ein englisches Verb aus der Geschichte ein.",
+    "wahl": "washed"
+  },
+  {
+    "frage": "Im Fotoalbum zeigt Lou auf ein Mädchen. «Voici ma sœur.» Wie ist das Mädchen mit Lou verwandt? Ergänze auf Deutsch «Das ist Lous …»",
+    "format": "Schreib das deutsche Wort für die Person in der Familie.",
+    "wahl": "Schwester"
+  },
+  {
+    "frage": "Dein Malauftrag heisst «Dessine un chat blanc.» «Dessine» heisst zeichne, «blanc» heisst weiss. Welches Tier soll auf dein Blatt?",
+    "format": "Schreib nur den deutschen Tiernamen in der Einzahl ohne Farbe.",
+    "wahl": "Katze"
+  },
+  {
+    "frage": "Am Fruchtstand sagt Noé «J’aime les pommes, mais je n’aime pas les bananes.» «Mais» heisst aber. Welches Obst mag Noé laut diesem Satz?",
+    "format": "Schreib die Frucht auf Deutsch als ein Wort.",
+    "wahl": "Äpfel"
+  },
+  {
+    "frage": "Die Klasse hört «Prends ton crayon, puis ouvre ton cahier.» «Puis» heisst dann. Welchen Gegenstand nimmst du zuerst? Schreibe den französischen Namen aus dem Auftrag ab.",
+    "format": "Schreib nur das französische Nomen ohne Begleiter.",
+    "wahl": "crayon"
+  },
+  {
+    "frage": "Auf einer Karte steht «novembre», auf einer anderen «février». Welcher dieser Monate liegt im selben Kalenderjahr früher?",
+    "format": "Schreib den früheren Monatsnamen auf Deutsch.",
+    "wahl": "Februar"
+  },
+  {
+    "frage": "Am Kiosk steht «Il reste dix-sept cartes et sept enveloppes.» «Il reste» bedeutet hier «es sind noch da». Wie viele Karten gibt es noch? «Enveloppes» sind Umschläge.",
+    "format": "Schreib nur die Anzahl der Karten in Ziffern.",
+    "wahl": "17"
+  },
+  {
+    "frage": "«Va tout droit. Après la poste, tourne à droite.» «La poste» ist die Post. Du gehst zuerst geradeaus. Ergänze auf Deutsch «Nach der Post biege ich nach … ab.»",
+    "format": "Schreib nur das Richtungswort auf Deutsch.",
+    "wahl": "rechts"
+  },
+  {
+    "frage": "Im Sportchat steht «Nous ne jouons pas samedi. Nous jouons dimanche matin.» An welchem Wochentag findet das Spiel laut Nachricht statt?",
+    "format": "Schreib den Wochentag auf Deutsch.",
+    "wahl": "Sonntag"
+  },
+  {
+    "frage": "«Je ferme la fenêtre parce qu’il neige.» «Je ferme la fenêtre» bedeutet «Ich schliesse das Fenster». Ergänze den genannten Grund auf Deutsch «Ich schliesse das Fenster, weil es …»",
+    "format": "Schreib nur das fehlende deutsche Verb.",
+    "wahl": "schneit"
+  },
+  {
+    "frage": "Auf dem Bild sitzt ein Käfer auf dem Ast. Die Biene sitzt auf dem Blatt. Auf dem Ast ist auch eine Raupe. Welches andere Tier sitzt beim Käfer auf dem Ast?",
+    "format": "Schreibe den Namen des Tiers.",
+    "wahl": "Raupe"
+  },
+  {
+    "frage": "Am Morgen steht der Klee gerade. Am Mittag hängt er. Am Abend steht er wieder gerade. Wann hängt der Klee?",
+    "format": "Schreibe die Tageszeit.",
+    "wahl": "Mittag"
+  },
+  {
+    "frage": "Ein Windrad steht um 7 Uhr still. Um 8 und um 9 Uhr dreht es sich. Um 10 Uhr steht es still. Um wie viel Uhr siehst du es zum ersten Mal drehen?",
+    "format": "Schreibe nur die Stundenzahl in Ziffern.",
+    "wahl": "8"
+  },
+  {
+    "frage": "Auf dem Plan gehst du von der Post an der Schule, am Brunnen und am Laden vorbei zum Bahnhof. Auf demselben Weg gehst du zurück. Woran kommst du nach dem Laden als Nächstes vorbei?",
+    "format": "Nenne den Ort nach dem Laden auf dem Rückweg.",
+    "wahl": "Brunnen"
+  },
+  {
+    "frage": "Auf einem Foto ist der Schatten eines Turms 14 cm lang. Auf einem zweiten Foto im gleichen Massstab ist er 8 cm lang. Um wie viele Zentimeter ist der abgebildete Schatten kürzer geworden?",
+    "format": "Tippe die Anzahl Zentimeter in Ziffern ein.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Die Försterin liefert Stämme an das Sägewerk. Es macht daraus Bretter. Die Schreinerin baut aus diesen Brettern eine Bank. Was erhält die Schreinerin vom Sägewerk?",
+    "format": "Schreibe das Material in der Mehrzahl.",
+    "wahl": "Bretter"
+  },
+  {
+    "frage": "Auf einer Zeichnung von 1930 hat der Marktplatz einen Brunnen. Ein Foto von 1970 zeigt dort einen Kiosk. 2020 ist dort ein Baum abgebildet. Aus welchem Jahr stammt das Bild mit dem Kiosk?",
+    "format": "Schreibe die vier Ziffern der Jahreszahl.",
+    "wahl": "1970"
+  },
+  {
+    "frage": "Die Klasse vergleicht, ob ein Papierflieger mit längeren Flügeln weiter fliegt. Papiersorte, Flügelbreite und Art des Starts sollen gleich bleiben. Welche Länge soll beim Bau verschieden sein?",
+    "format": "Nenne die Länge mit einem Wort oder einer kurzen Wortgruppe.",
+    "wahl": "Flügellänge"
+  },
+  {
+    "frage": "Auf dem Plan ist Norden oben. Vom Museum geht der Weg zwei Felder nach links und drei nach oben bis zum Markt. In welche Himmelsrichtung gehst du auf demselben Weg vom Markt aus zuerst zurück?",
+    "format": "Nenne die erste Himmelsrichtung auf dem Rückweg.",
+    "wahl": "Süden"
+  },
+  {
+    "frage": "Am Mittwoch organisiert die Bibliothek eine Lesung in der Halle. Dort tagt am Donnerstag die Feuerwehr. Am Freitag turnt der Turnverein. Wen fragst du nach der erwarteten Gästezahl für die Lesung?",
+    "format": "Nenne die zuständige Gruppe aus dem Text.",
+    "wahl": "Bibliothek"
+  },
+  {
+    "frage": "Ein vollständiges Verzeichnis von 1985 nennt zwölf Obstgärten im Dorf. 2015 nennt ein vollständiges Verzeichnis für dasselbe Gebiet sieben. Wie viele Obstgärten weniger sind im zweiten Verzeichnis aufgeführt?",
+    "format": "Gib die Abnahme in Ziffern an.",
+    "wahl": "5"
+  },
+  {
+    "frage": "Ein Kind vermutet, im Schatten sei es mittags immer kühler als in der Sonne. Messwerte in Grad, jeweils Schatten und Sonne. Montag 18 und 22, Dienstag 20 und 20, Mittwoch 19 und 23. Welcher Tag widerlegt die Vermutung?",
+    "format": "Schreibe den Wochentag aus.",
+    "wahl": "Dienstag"
+  },
+  {
+    "frage": "Für einen Korb erhält ein Marktstand 48 Franken. Er zahlt der Flechterin davon 31 Franken. Sie gibt 9 Franken für Weidenruten aus. Wie viele Franken bleiben der Flechterin vor weiteren Kosten?",
+    "format": "Schreibe den Betrag in ganzen Franken ohne Einheit.",
+    "wahl": "22"
+  },
+  {
+    "frage": "Kinder zählen Nester. Pro Baum schauen sie gleich lange. Die Lindenallee hat 24 Nester auf 8 Bäumen, die Ahornallee 30 Nester auf 15 Bäumen. Wie viele Nester mehr pro Baum hat die Lindenallee im Mittel?",
+    "format": "Gib den Unterschied pro Baum in Ziffern an.",
+    "wahl": "1"
+  },
+  {
+    "frage": "Die Band möchte von 16 bis 20 Uhr im Hof proben. Ab 18 Uhr wünschen die Nachbarn Ruhe. Die Band wechselt dann in den schalldichten Saal. Wie viele Stunden dauert der Teil im Saal?",
+    "format": "Schreibe die Dauer in ganzen Stunden in Ziffern.",
+    "wahl": "2"
+  },
+  {
+    "frage": "Auf ein Band soll immer «rot, blau» kommen. Du liest «rot, blau, blau, blau». Welche Farbe muss an die dritte Stelle?",
+    "format": "Schreibe die Farbe.",
+    "wahl": "rot"
+  },
+  {
+    "frage": "Alle Dinge mit einem Loch kommen in die rote Dose. Ein Ring hat ein Loch. Eine Kugel hat keins. Was kommt in die rote Dose?",
+    "format": "Schreibe den Namen des Dings.",
+    "wahl": "Ring"
+  },
+  {
+    "frage": "Ein Lied läuft. Die Taste mit dem Mond hält es an. Die Taste mit der Sonne spielt es weiter. Du drückst Mond und dann Sonne. Was passiert mit dem Lied? Das Lied … weiter.",
+    "format": "Schreibe nur das fehlende Wort.",
+    "wahl": "läuft"
+  },
+  {
+    "frage": "Auf dem Plakat trägt ein gezeichneter Elefant einen gelben Hut. Darunter steht «Rot gefällt mir am besten!». Welche Farbe hat die Kopfbedeckung im Bild?",
+    "format": "Schreibe nur die Farbe.",
+    "wahl": "gelb"
+  },
+  {
+    "frage": "Ein Fisch im Spiel schwimmt bei jeder Welle zwei Felder nach rechts. Bei jeder Muschel bleibt er stehen. Auf der Karte steht «Welle, Muschel, Welle, Welle». Wie viele Felder schwimmt er insgesamt?",
+    "format": "Schreibe die Anzahl Felder in Ziffern.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Eine Bildmaschine zeichnet in jeder Runde zwei Boote und drei Segel. Sie führt genau vier ganze Runden aus. Wie viele Segel sind danach auf dem vorher leeren Blatt?",
+    "format": "Tippe nur die Anzahl Segel in Ziffern ein.",
+    "wahl": "12"
+  },
+  {
+    "frage": "Im Klassenchat schreibt Nino «Die Bibliothek meldet, dass sie morgen früher schliesst». Lara liest die Nachricht vor. Wer hat laut Nino die frühere Schliessung gemeldet?",
+    "format": "Nenne die Stelle, von der die Nachricht laut Nino stammt.",
+    "wahl": "Bibliothek"
+  },
+  {
+    "frage": "Eine Lampe ist bei 1 an und bei 0 aus. Von links nach rechts stehen vier Lampen in einer Reihe. Nur die zweite und die letzte sollen leuchten. Wie lautet der Code?",
+    "format": "Schreibe genau vier Ziffern von links nach rechts ohne Leerzeichen.",
+    "wahl": "0101"
+  },
+  {
+    "frage": "Bei weniger als 20 Punkten zeigt eine Anzeige einen Kreis. Sonst zeigt sie ein Dreieck. Ein Spielstand von 17 Punkten steigt um 3 Punkte. Welches Zeichen erscheint jetzt?",
+    "format": "Nenne die Form nach der Änderung.",
+    "wahl": "Dreieck"
+  },
+  {
+    "frage": "Im Projekt steht txt für Text, jpg für Foto und wav für Ton. Im Ordner liegen Wald.jpg, Wald.wav und Wald.txt. Du suchst die geschriebene Beschreibung des Waldes. Wie heisst die Datei?",
+    "format": "Schreibe den ganzen Dateinamen mit Punkt und Endung.",
+    "wahl": "Wald.txt"
+  },
+  {
+    "frage": "Zwei Programme starten mit 3. Beide zählen im ersten Schritt 2 dazu. Dann verdreifacht A den Wert, B zählt 10 dazu. Im dritten Schritt zieht A 1 ab und B 2. Nach welchem Schritt sind die Werte erstmals verschieden?",
+    "format": "Schreibe die Nummer des Schritts als Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Der vollständige Wochenbericht eines Veloverleihs nennt 37 Ausleihen am Montag, 26 am Dienstag und zusammen 49 an den übrigen Tagen. Die Schlagzeile behauptet 120 Ausleihen. Wie viele Ausleihen belegt der Bericht insgesamt?",
+    "format": "Schreibe die belegte Anzahl in Ziffern.",
+    "wahl": "112"
+  },
+  {
+    "frage": "Zum Fest kommen 320 Gäste. Nur am Bücherstand wird gefragt, wer ein eigenes Buch dabei hat. 27 Gäste sagen Ja und 18 Nein. Sonst antwortet niemand. Für wie viele Gäste liegt eine Antwort vor?",
+    "format": "Schreibe die Anzahl der Gäste, die geantwortet haben, in Ziffern.",
+    "wahl": "45"
+  },
+  {
+    "frage": "Zwei Programme prüfen ganze Zahlen. A lässt alle Zahlen ab 14 bis und mit 22 durch. B lässt alle Zahlen über 13 und unter 22 durch. Welche einzige ganze Zahl lässt nur A durch?",
+    "format": "Schreibe die Zahl in Ziffern.",
+    "wahl": "22"
+  },
+  {
+    "frage": "Ein Programm startet mit der Zeichenfolge KA. In jeder Runde setzt es R vorne an, zeigt den Text an und hängt erst danach U hinten an. Was zeigt es in der dritten Runde an?",
+    "format": "Schreibe die angezeigten Grossbuchstaben ohne Leerzeichen.",
+    "wahl": "RRRKAUU"
+  },
+  {
+    "frage": "Kim, Ali und Lou planen ein Spiel. Lou will Fangen spielen. Kim möchte sich verstecken. Von wem fehlt noch ein Wunsch?",
+    "format": "Schreibe den Namen.",
+    "wahl": "Ali"
+  },
+  {
+    "frage": "Für ein Bild suchst du einen leeren Rahmen. Im roten Rahmen ist ein Foto. Im grünen ist nichts. Im blauen steckt ein Brief. Welche Farbe hat der leere Rahmen?",
+    "format": "Schreibe nur die Farbe.",
+    "wahl": "grün"
+  },
+  {
+    "frage": "Mia sagt «Ich möchte trommeln». Noé sagt «Ich möchte tanzen». In der Notiz fehlt noch ein Wort. «Mia möchte trommeln und Noé möchte …» Welches Wort hat Noé gesagt?",
+    "format": "Schreibe nur das fehlende Wort.",
+    "wahl": "tanzen"
+  },
+  {
+    "frage": "Vor der Pause weben zwei Kinder gleichzeitig. Nach der Pause webt ein anderes Kind allein. Jedes braucht beim Weben einen Rahmen. Wie viele Rahmen reichen gerade aus, wenn die Kinder sie weitergeben?",
+    "format": "Schreibe die Zahl der Rahmen in Ziffern.",
+    "wahl": "2"
+  },
+  {
+    "frage": "Am Montag liegen morgens 32 Hefte zum Mitnehmen bereit, abends sind 9 übrig. Am Dienstag sind es morgens 28 und abends 3. Es kommt tagsüber nichts dazu. An welchem Tag werden mehr Hefte mitgenommen?",
+    "format": "Schreibe den Wochentag.",
+    "wahl": "Dienstag"
+  },
+  {
+    "frage": "Auf dem Plakat steht «Unser Hof hat sieben Bänke und den schönsten Brunnen». Welche Dinge müsstest du zählen, um die Zahl auf dem Plakat zu prüfen?",
+    "format": "Schreibe das Nomen in der Mehrzahl.",
+    "wahl": "Bänke"
+  },
+  {
+    "frage": "Für eine Lesung braucht es einen Raum mit Vorhang und mindestens 18 Plätzen. Eiche hat 20 Plätze ohne Vorhang, Ahorn 17 mit Vorhang und Linde 18 mit Vorhang. Welcher Raum passt?",
+    "format": "Schreibe nur den Namen des Raums.",
+    "wahl": "Linde"
+  },
+  {
+    "frage": "Von September bis und mit Januar soll jeden Monat die Zahl der Fahrgäste im Schulbus erfasst werden. Die Liste enthält Einträge für September, Oktober, Dezember und Januar. Für welchen Monat fehlt der Eintrag?",
+    "format": "Schreibe den Monatsnamen.",
+    "wahl": "November"
+  },
+  {
+    "frage": "Auf der Teileliste für ein Spielauto stehen Räder, Achsen und Türen. Alle Räder rollen und die Achsen sind gerade. Eine der beiden Türen fehlt. Welches Teil muss nachbestellt werden?",
+    "format": "Schreibe den Namen des Teils in der Einzahl.",
+    "wahl": "Tür"
+  },
+  {
+    "frage": "Für ein Klassenfest vergleicht das Team zwei Angebote für gleich grosse Hefte. Bei Klee kosten 18 Hefte 54 Franken. Bei Mohn kosten 24 Hefte 60 Franken. Wo ist der Preis pro Heft tiefer?",
+    "format": "Schreibe den Namen des Anbieters.",
+    "wahl": "Mohn"
+  },
+  {
+    "frage": "Für ein Hörspiel haben alle 12 Kinder der Aufführung im Klassenraum zugestimmt. Für den Elternabend gibt es bisher 7 Zusagen. Wie viele Zusagen fehlen für den Elternabend, wenn alle 12 zustimmen sollen?",
+    "format": "Schreibe die Anzahl fehlender Zusagen in Ziffern.",
+    "wahl": "5"
+  },
+  {
+    "frage": "Die Klasse hat den Werkraum 80 Minuten. 15 Stimmen gehen an den Modellbau, 9 an den Stoffdruck. Die Zeit wird genau im Verhältnis der Stimmen geteilt. Wie viele Minuten erhält der Stoffdruck?",
+    "format": "Schreibe die Minuten in Ziffern.",
+    "wahl": "30"
+  },
+  {
+    "frage": "Für dieselbe Anzahl Pakete braucht ein Versandhaus jetzt 26 kg weniger Karton. Der Zulieferer braucht dafür 11 kg mehr. Alle anderen Mengen bleiben gleich. Wie viele Kilogramm Karton sparen beide zusammen?",
+    "format": "Schreibe die eingesparten Kilogramm in Ziffern.",
+    "wahl": "15"
+  },
+  {
+    "frage": "Vier Felder zeigen, wann die Maus trommelt. Du liest «Punkt, Punkt, leer, Punkt». Leer heisst Pause. In welchem Feld macht sie Pause?",
+    "format": "Schreibe die Nummer des Feldes als Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Drei Vögel singen gleich lang. Pip piepst zweimal, Flo fünfmal und Lu viermal. Wer piepst am häufigsten?",
+    "format": "Schreibe den Namen des Vogels.",
+    "wahl": "Flo"
+  },
+  {
+    "frage": "Ein Lied hat fünf Schläge. Nur ein Schlag ist stark. Im Plan steht «leise, leise, leise, stark, leise». Auf welcher Zahl liegt die Betonung?",
+    "format": "Schreibe die Nummer des starken Schlags als Ziffer.",
+    "wahl": "4"
+  },
+  {
+    "frage": "Ein Horn ruft «lang, kurz, kurz, lang». Das Echo soll genau gleich klingen. Wie oft muss im Echo ein kurzer Ton zu hören sein?",
+    "format": "Gib die Anzahl kurzer Töne als Ziffer ein.",
+    "wahl": "2"
+  },
+  {
+    "frage": "Beim Schulfest steht K für einen Klatschteil und S für ein Lied. Zuerst kommt das Lied, dann der Klatschteil zweimal, zum Schluss wieder das Lied. Wie lautet der Plan?",
+    "format": "Schreib die vier Buchstaben ohne Abstand.",
+    "wahl": "SKKS"
+  },
+  {
+    "frage": "Im Schattenspiel übertönt die Pauke den Text. Die Stimme bleibt gleich. Nur die Lautstärke der Pauke darf sich ändern. Wie soll sie im Vergleich zu vorher klingen, damit man die Wörter besser hört?",
+    "format": "Schreibe ein Wort für die Änderung der Lautstärke.",
+    "wahl": "leiser"
+  },
+  {
+    "frage": "Die erste Stimme eines Kanons beginnt auf Schlag 5. Die zweite Stimme wartet ab diesem Einsatz genau fünf ganze Schläge. Auf welchem Schlag beginnt sie?",
+    "format": "Gib die Schlagnummer als Zahl ein.",
+    "wahl": "10"
+  },
+  {
+    "frage": "Drei Kreise zeigen Töne. Je grösser ein Kreis, desto lauter der Ton. Die Höhe im Bild steht für die Tonhöhe. Oben ist der Durchmesser 2 cm, in der Mitte 5 cm und unten 3 cm. Wo liegt der lauteste Ton?",
+    "format": "Nenne die Lage des Kreises mit den Wörtern aus dem Text.",
+    "wahl": "in der Mitte"
+  },
+  {
+    "frage": "Für einen Tanz sind sechs Schläge vorgesehen. Drei Viertel und zwei Achtel sind schon im Plan. Ein Viertel dauert einen Schlag, ein Achtel einen halben. Wie viele Achtel füllen den freien Rest?",
+    "format": "Schreibe die Anzahl der noch fehlenden Achtel als Zahl.",
+    "wahl": "4"
+  },
+  {
+    "frage": "Ein Musikstück hat zwei gleich lange Teile. Im ersten Teil dauert jeder Schlag eine halbe Sekunde und im zweiten eine Viertelsekunde. Wie viele Schläge hat der zweite Teil, wenn der erste 8 Schläge hat?",
+    "format": "Gib die Anzahl der Schläge als Zahl ein.",
+    "wahl": "16"
+  },
+  {
+    "frage": "In einer Aufnahme spielen ein Cello und ein Horn dieselbe Melodie. Drei Flöten spielen zusammen eine zweite. Eine Stimme singt gleichzeitig eine dritte. Wie viele verschiedene Melodien hört man noch, wenn nur das Horn ausfällt?",
+    "format": "Schreibe die Anzahl verschiedener Melodien als Zahl.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Beim ersten Schlag beginnen ein Bass und ein Klavier gemeinsam. Der Bass setzt dann alle vier Schläge ein, das Klavier alle sechs Schläge. Auf welchem Schlag beginnen sie zum ersten Mal wieder zusammen?",
+    "format": "Schreibe die Nummer des Schlags als Zahl.",
+    "wahl": "13"
+  },
+  {
+    "frage": "Eine Linie läuft von einem Stern zum nächsten. Sie macht keinen Bogen und keinen Knick. Wie verläuft sie?",
+    "format": "Schreib ein Wort.",
+    "wahl": "gerade"
+  },
+  {
+    "frage": "Im Bild sind 5 Monde. Genau 2 sind hell. Alle anderen sind dunkel. Wie viele dunkle Monde sind es?",
+    "format": "Schreib eine Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Hinter einer Karte liegen drei Bilder. Links ist ein Hut, in der Mitte ein Boot und rechts ein Eis. Ein kleines Loch zeigt nur das Bild ganz rechts. Was siehst du?",
+    "format": "Schreib den Namen aus der Reihe.",
+    "wahl": "Eis"
+  },
+  {
+    "frage": "Ein Stempel hat vorne die Form eines Herzens. Seine ganze Vorderseite trägt rote Farbe. Welche Form hat der rote Abdruck auf dem Bild?",
+    "format": "Schreib den Namen der Form.",
+    "wahl": "Herz"
+  },
+  {
+    "frage": "Im Bild verdeckt ein Korb einen Teil der Bank. Die Bank verdeckt einen Teil der Hecke. Du planst drei Papierlagen. Welches Teil gehört in die Mitte?",
+    "format": "Schreib den Namen des Teils.",
+    "wahl": "Bank"
+  },
+  {
+    "frage": "Eine Borte wiederholt immer dieselbe Folge. Du siehst Stern, Punkt, Punkt, Blatt, Stern, Punkt, Punkt, Blatt. Wie viele Zeichen hat das kürzeste Stück, das zweimal genau passt?",
+    "format": "Schreib die Anzahl als Ziffer.",
+    "wahl": "4"
+  },
+  {
+    "frage": "Eine Bildfolge zeigt eine Feder. Von Bild 1 bis Bild 4 steigt sie immer höher, im fünften und letzten Bild sinkt sie. In welchem Bild ist ihr Abstand zum Boden am grössten?",
+    "format": "Schreib die Bildnummer als Ziffer.",
+    "wahl": "4"
+  },
+  {
+    "frage": "Auf dem Bild ist ein hellgelber Stern zu sehen. Dahinter liegen eine dunkle Nacht und ein Nebel, der fast so hell wie der Stern ist. Vor welchem Bildteil erkennst du den Rand des Sterns besser?",
+    "format": "Schreib das Nomen aus dem Text.",
+    "wahl": "Nacht"
+  },
+  {
+    "frage": "Drei gleich hohe Bäume stehen an einem Weg. Die Regel lautet «je weiter weg, desto kleiner im Bild». Die Bildhöhen sind 3 cm, 11 cm und 7 cm. Wie hoch in Zentimetern ist im Bild der Baum, der dir am nächsten steht?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "11"
+  },
+  {
+    "frage": "Für ein Bild soll der Schnabel einer Ente nach links zeigen. Die Ente wird einmal gestempelt. Du schaust gerade auf die Druckfläche. Oben bleibt oben. Wohin muss der Schnabel dort zeigen?",
+    "format": "Schreib die Richtung als Wort.",
+    "wahl": "rechts"
+  },
+  {
+    "frage": "Ein gezeichneter Lift fährt in jedem Bild gleich weit nach oben. Im ersten Bild steht er bei Marke 6, im fünften bei Marke 22. Die Zahlen steigen nach oben. Bei welcher Marke steht er im zweiten Bild?",
+    "format": "Schreib die Nummer der Marke in Ziffern.",
+    "wahl": "10"
+  },
+  {
+    "frage": "Auf zwei sonst gleichen Plakaten steht der Preis mit und ohne Kreis. Je 20 Kinder sehen eine Version gleich lang. Mit Kreis nennen 17 den Preis richtig, ohne Kreis 11. Wie viele Kinder mehr sind es mit Kreis?",
+    "format": "Schreib den Unterschied als Zahl in Ziffern.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Auf einem Foto liegt ein Massstab direkt neben einer Miniaturbrücke, gleich weit von der Kamera entfernt. Die Brücke reicht von der Marke 2 cm bis 8 cm. Wie lang ist sie in Zentimetern?",
+    "format": "Schreib die Länge in Ziffern ohne Einheit.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Pia und Tim planen je ein Schild aus Papier. Bei Pia haben die Füsse des Schilds 2 Kästchen Abstand. Bei Tim sind es 4. Wer plant den breiteren Stand?",
+    "format": "Schreib den Namen des Kindes.",
+    "wahl": "Tim"
+  },
+  {
+    "frage": "Eine Schachtel hat oben ein Loch in Form eines Sterns. Ein Teil soll genau in das Loch passen und es ganz schliessen. Welche Form braucht das Teil?",
+    "format": "Schreib den Namen der Form.",
+    "wahl": "Stern"
+  },
+  {
+    "frage": "Ein Foto ist 6 Kästchen breit. Es soll gerade in eine Hülle passen. Links und rechts soll je 1 Kästchen frei bleiben. Wie viele Kästchen breit muss die Öffnung genau sein?",
+    "format": "Schreib die Breite als Ziffer.",
+    "wahl": "8"
+  },
+  {
+    "frage": "Im Bild geht eine gerade Bahn von links unten nach rechts oben. Eine Murmel rollt von der Mitte abwärts. Zu welcher Seite rollt sie?",
+    "format": "Schreib die Richtung als Wort.",
+    "wahl": "links"
+  },
+  {
+    "frage": "Ein Schal hat immer wieder die Streifenfolge «grün, rot, blau». Du siehst grün, rot, blau, grün. Welche Farbe hat der nächste Streifen?",
+    "format": "Schreib das Farbwort.",
+    "wahl": "rot"
+  },
+  {
+    "frage": "Ein Webplan soll immer zwischen unten und oben wechseln. Der erste Platz stimmt. Du liest «unten, oben, unten, oben, unten, unten, oben». An welchem Platz weicht der Plan zuerst ab?",
+    "format": "Schreib die Platznummer als Ziffer.",
+    "wahl": "6"
+  },
+  {
+    "frage": "Eine Stofffahne soll fertig 23 cm hoch sein. Für die obere Schlaufe werden 4 cm umgelegt, am unteren Rand 2 cm. Welche Höhe in Zentimetern braucht der Stoff vor dem Umlegen?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "29"
+  },
+  {
+    "frage": "Ein Modellsteg überspannt 16 freie Kästchen. Eine dünne Stütze soll genau in die Mitte der Lücke. Wie viele Kästchen sind es vom rechten Rand der Lücke bis zur Mitte der Stütze?",
+    "format": "Schreib den Abstand in Kästchen als Zahl.",
+    "wahl": "8"
+  },
+  {
+    "frage": "Zwei Zahnräder greifen aussen ineinander. Ein Pfeil zeigt die Bewegung am obersten Punkt des ersten Rads nach links. Beide Räder siehst du von vorn. Wohin zeigt der Bewegungspfeil am obersten Punkt des zweiten Rads?",
+    "format": "Schreib die Richtung als Wort.",
+    "wahl": "rechts"
+  },
+  {
+    "frage": "Für einen flachen Stoffumschlag liegen zwei Rechtecke übereinander. Links, oben und unten sind die Kanten ganz zugenäht. An welcher Seite lässt sich noch eine Karte einschieben?",
+    "format": "Schreib die Lage der offenen Seite als Wort.",
+    "wahl": "rechts"
+  },
+  {
+    "frage": "Zwei gleich lange Papierstreifen biegen sich unter derselben Last. Nur die Papiersorte soll sich unterscheiden. Der erste ist 7 cm breit, der zweite 4 cm. Wie breit muss der zweite für den Vergleich sein, in Zentimetern?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "7"
+  },
+  {
+    "frage": "Ein Stoffrest von 24 cm mal 15 cm wird in Rechtecke von 8 cm mal 5 cm aufgeteilt. Ihre langen Seiten liegen parallel zur langen Stoffkante. Wie viele Teile passen ohne Lücken und ohne Verlust darauf?",
+    "format": "Schreib die Anzahl als Zahl in Ziffern.",
+    "wahl": "9"
+  },
+  {
+    "frage": "In zwei Modellplänen ändert sich nur die Breite der Räder. Im Protokoll stehen bei gleichem Start 74 cm Rollweg mit schmalen und 91 cm mit breiten Rädern. Wie viele Zentimeter weiter rollte das Modell mit breiten Rädern?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "17"
+  },
+  {
+    "frage": "Ein rechteckiges Loch samt schwachem Rand ist 8 cm breit und 6 cm hoch. Ein rechteckiger Flicken soll auf jeder Seite mindestens 1 cm überstehen. Wie gross ist die kleinste nötige Fläche in Quadratzentimetern?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "80"
+  },
+  {
+    "frage": "Fünf Aussenzahnräder liegen in einer Reihe. Jedes greift ins nächste. Alle sind von vorn zu sehen. Wie viele Räder drehen sich wie das erste Rad, wenn es selbst mitzählt?",
+    "format": "Schreib die Anzahl als Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Links und rechts führen Wege an einem Turm vorbei. Der Weg links ist durch einen Zaun gesperrt. Wo führt der freie Weg am Turm vorbei?",
+    "format": "Schreib die Seite als Wort.",
+    "wahl": "rechts"
+  },
+  {
+    "frage": "Auf der Spielkarte gibt es für jeden Punkt im Feld oder auf dem Rand einen Stern. Ein Punkt liegt im Feld, zwei auf dem Rand. Wie viele Sterne gibt es?",
+    "format": "Schreib eine Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Auf drei Bildern steht «Lachen, Winken, Klatschen». Nur das erste Bild soll neu sein. Welches Wort bleibt im letzten Bild stehen?",
+    "format": "Schreib das Wort aus der Folge.",
+    "wahl": "Klatschen"
+  },
+  {
+    "frage": "Auf einer Spielkarte hat Mia den Stern. Bei jedem Ton wechselt er zwischen Mia und Noa. Beim Licht bleibt er liegen. Die Zeichen sind Ton, Ton, Licht, Ton. Wer hat den Stern am Ende?",
+    "format": "Schreib den Namen.",
+    "wahl": "Noa"
+  },
+  {
+    "frage": "Im Spielplan steht «Schritt, Pause, Schritt, Schritt, Pause, Pause». Für den Rückweg gilt die umgekehrte Reihenfolge. An welcher Stelle steht auf dem Rückweg der erste Schritt?",
+    "format": "Schreib die Nummer als Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Die Staffel trifft sich bei der gestreiften Fahne an der Uhr. Dort sind Fahne 3 mit Punkten und Fahne 7 mit Streifen. Am Tor steht Fahne 2 mit Streifen. Welche Nummer hat die gesuchte Fahne?",
+    "format": "Schreib die Nummer der Fahne als Ziffer.",
+    "wahl": "7"
+  },
+  {
+    "frage": "Im Spielplan muss der Ball vor dem Ziel genau einmal den Boden berühren. Bahn 1 ist gesperrt. Bahn 2 ist frei und zeigt zwei Bodenkontakte. Bahn 3 ist frei und zeigt einen. Welche Bahn erfüllt beide Regeln?",
+    "format": "Schreib die Bahnnummer als Ziffer.",
+    "wahl": "3"
+  },
+  {
+    "frage": "Von der Ballfigur führen freie, gerade Passwege zu den Feldern 1, 2 und 3. Dann besetzt je eine Abwehrfigur die Wege zu Feld 1 und zu Feld 3. Zu welchem Feld bleibt der direkte Weg frei?",
+    "format": "Schreib die Feldnummer als Ziffer.",
+    "wahl": "2"
+  },
+  {
+    "frage": "Im Tanzplan beginnt die Sonnenfigur auf Schlag 4 mit einem Gruss über drei ganze Schläge. Die Mondfigur wartet bis zum Ende des Grusses. Auf dem nächsten Schlag beginnt der gemeinsame Teil. Auf welcher Zahl ist das?",
+    "format": "Schreib die Schlagnummer als Ziffer.",
+    "wahl": "7"
+  },
+  {
+    "frage": "Eine Zeitliste zeigt beim Start 0 Sekunden, an der Brücke 27 Sekunden und am Ziel 51 Sekunden. Die Uhr läuft durch. Wie viele Sekunden dauerte der Abschnitt von der Brücke bis zum Ziel?",
+    "format": "Schreib die Zahl ohne Einheit.",
+    "wahl": "24"
+  },
+  {
+    "frage": "Drei Felder liegen in Reichweite. Die Passlinien zu Apfel und Birne sind frei. Die Linie zu Kiwi ist gesperrt. Bei Birne und Kiwi ist der Platz zum Fangen frei, bei Apfel besetzt. Welches Feld bietet einen freien Weg und Platz?",
+    "format": "Schreib den Namen des Feldes.",
+    "wahl": "Birne"
+  },
+  {
+    "frage": "Im Orientierungsspiel zeigt der Nordpfeil zum linken Blattrand. Der Posten liegt genau westlich vom Start. Zu welchem Blattrand zeigt die Strecke vom Start zum Posten auf diesem gedrehten Plan?",
+    "format": "Schreib die Richtung auf dem Blatt als Wort.",
+    "wahl": "unten"
+  },
+  {
+    "frage": "Ab Schlag 1 folgen Gruppen von je fünf Schlägen direkt aufeinander. Jede Gruppe hat auf ihrem vierten Schlag den einzigen Akzent. Auf welcher Schlagnummer liegt der dritte Akzent der ganzen Folge?",
+    "format": "Schreib die Schlagnummer in Ziffern.",
+    "wahl": "14"
+  },
+  {
+    "frage": "Sechs Figuren stehen im Kreis. Nur Pässe zwischen Nachbarn sind erlaubt. Eine Figur hat den Ball schon. Er muss nicht zu ihr zurück. Wie viele Pässe braucht es mindestens, damit jede Figur den Ball einmal hatte?",
+    "format": "Schreib die kleinste Anzahl als Ziffer.",
+    "wahl": "5"
+  },
+  {
+    "frage": "Ein Fang zählt einen Punkt, wenn beide Füsse im Feld sind. Die Linie gehört zum Feld. Beim ersten Fang sind beide Füsse auf der Linie, beim zweiten ist einer draussen, beim dritten sind beide innen. Wie viele Punkte gibt es?",
+    "format": "Schreib die Gesamtzahl als Ziffer.",
+    "wahl": "2"
+  },
+  {
+    "frage": "Im Plan hält eine Figur das erste Standbild bis zum Ende von Schlag 6. Danach wechseln die Hände während fünf ganzer Schläge von den Knien zu den Schultern. Auf welchem Schlag beginnt das zweite Standbild?",
+    "format": "Schreib die Schlagnummer in Ziffern.",
+    "wahl": "12"
+  }
+]
