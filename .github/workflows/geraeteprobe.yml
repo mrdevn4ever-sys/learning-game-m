@@ -1,0 +1,2643 @@
+name: Chnobel · iPad · Zwei belegte Wissenskarten direkt vergleichen ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-wiederaufnahme-105b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  ipad:
+    runs-on: macos-15
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1265, "swiftdata": 46, "ui": 169} or hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 4181e210ee60866449a95c75f27818267aea0789", counts, "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Verfügbares iPad und ungekürztes Testprojekt
+        id: compile
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Alle Speicher- und Oberflächentests auf dem Simulator
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 305
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/iPad.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test-without-building 2>&1 | tee "$RUNNER_TEMP/gesamt.log"
+      - name: Jede iPad-Identität und alle Laufzeitwarnungen prüfen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          from leser import ipad
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Geändertes iPad-Inventar")
+          def extract(part):
+              return json.loads(subprocess.check_output([
+                  "xcrun", "xcresulttool", "get", "test-results", part, "--path", str(temp / "iPad.xcresult")]))
+          summary = extract("summary")
+          print({k: summary.get(k) for k in ("result", "totalTestCount", "passedTests", "failedTests", "skippedTests", "expectedFailures")})
+          tree = extract("tests")
+          import re
+          def diagnose(node, test=""):
+              if node.get("nodeType") == "Test Case":
+                  test = node.get("nodeIdentifier",node.get("name",""))
+              if node.get("nodeType") == "Runtime Warning":
+                  msg = node.get("name","")
+                  grund = "Priorität" if re.search("priority inversion|quality-of-service",msg,re.I) else "Andere"
+                  if re.fullmatch(r"[a-zA-Z0-9_.()/]+",test):
+                      print("Betroffener Test", test, grund)
+                  print("QoS-Klassen", re.findall(r"(?:QOS_CLASS_)?(?:USER_INITIATED|USER_INTERACTIVE|UTILITY|BACKGROUND|DEFAULT|UNSPECIFIED)",msg.upper())[:8])
+                  tokens = re.findall(r"(?:AVSpeech|AVAudio|AudioToolbox|CoreAudio|AXSpeech|Lesestimme|AVFoundation|dispatch_)[a-zA-Z0-9_.]{0,64}", msg)
+                  print("Audio- und Threadsymbole der Laufzeitwarnung", sorted(set(tokens))[:32])
+              for child in node.get("children", []):
+                  diagnose(child, test)
+          for node in tree.get("testNodes", []):
+              diagnose(node)
+          result = ipad(summary, tree, json.loads(raw))
+          if "Lesetipp mit zwei bestätigten Wiedergabestarts" not in (temp/"gesamt.log").read_text():
+              raise SystemExit("Gesamtlauf ohne beide Wiedergabestarts")
+          print("Zwei Wiedergabestarts auch im vollständigen Simulatorlauf beobachtet")
+          print("Vollständig geprüfte iPad-Fälle", {k: v["executed"] for k, v in result.items()})
+          PY
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+  einzelproben:
+    runs-on: macos-15
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1265, "swiftdata": 46, "ui": 169} or hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 4181e210ee60866449a95c75f27818267aea0789", counts, "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Verfügbares iPad und ungekürztes Testprojekt
+        id: compile
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Ungesicherte Vermutung vor der zweiten Aufgabe erhalten
+        id: versuch1
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/forschernotiz.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testZweiteAufgabeSchuetztUngesicherteForschernotiz test-without-building 2>&1 | tee "$RUNNER_TEMP/forschernotiz.log"
+      - name: Einzelbefund · testZweiteAufgabeSchuetztUngesicherteForschernotiz
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/forschernotiz.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testZweiteAufgabeSchuetztUngesicherteForschernotiz':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch1
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch1.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Eigener Weg vor dem Vergleich und freiwilliges Auslassen
+        id: versuch2
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 40
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/eigenweg.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testEigenwegVorDemVergleichUeberNeustartFortsetzen -only-testing:ChnobelUITests/LernmaterialUITests/testEigenwegOhneVersuchBleibtOhneUrteil test-without-building 2>&1 | tee "$RUNNER_TEMP/eigenweg.log"
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/eigenweg.xcresult']))
+          s = lesen('summary')
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testEigenwegVorDemVergleichUeberNeustartFortsetzen","testEigenwegOhneVersuchBleibtOhneUrteil"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testEigenwegVorDemVergleichUeberNeustartFortsetzen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/eigenweg.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testEigenwegVorDemVergleichUeberNeustartFortsetzen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testEigenwegOhneVersuchBleibtOhneUrteil
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/eigenweg.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testEigenwegOhneVersuchBleibtOhneUrteil':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch2
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch2.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Bestätigung und Korrektur mit Feldwechsel und Drehung
+        id: versuch3
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 40
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/stiftwahl.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/ReiseheftUITests/testBestaetigteLesartBleibtKeineOffeneFrage -only-testing:ChnobelUITests/ReiseheftUITests/testRechenblattRandstrichNachDrehungUndFeldwechsel test-without-building 2>&1 | tee "$RUNNER_TEMP/stiftwahl.log"
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/stiftwahl.xcresult']))
+          s = lesen('summary')
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testBestaetigteLesartBleibtKeineOffeneFrage","testRechenblattRandstrichNachDrehungUndFeldwechsel"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('ReiseheftUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testBestaetigteLesartBleibtKeineOffeneFrage
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/stiftwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'ReiseheftUITests/testBestaetigteLesartBleibtKeineOffeneFrage':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testRechenblattRandstrichNachDrehungUndFeldwechsel
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/stiftwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'ReiseheftUITests/testRechenblattRandstrichNachDrehungUndFeldwechsel':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch3
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch3.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Verdeckte Kurzaufgabe und Fensterplätze mit zwei getrennten Ergebnisprüfungen
+        id: versuch4
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 40
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/kurzfrist.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen -only-testing:ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort test-without-building 2>&1 | tee "$RUNNER_TEMP/kurzfrist.log"
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzfrist.xcresult']))
+          s = lesen('summary')
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen","testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzfrist.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzfrist.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch4
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch4.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Rückfrage nach Neustart, Lesefenster und Tipp
+        id: versuch5
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/rueckfrage.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren -only-testing:ChnobelUITests/LernmaterialUITests/testLesefensterBleibtVomVersuchGetrennt -only-testing:ChnobelUITests/LernmaterialUITests/testZahlenhinweisVeraetKeinenUngeoeffnetenTipp test-without-building 2>&1 | tee "$RUNNER_TEMP/rueckfrage.log"
+      - name: Die drei Fälle zu Neustart, Lesefenster und Tipp nach Namen und Ergebnis kontrollieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/rueckfrage.xcresult']))
+          s = lesen('summary')
+          print({k:s.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})
+          for f in s.get('testFailures', []):
+              print('Prüffall',f.get('testIdentifierString'),f.get('testName'))
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 3 or s.get('passedTests') != 3 or s.get('testFailures') != []:
+              raise SystemExit('Keine drei erfolgreichen Fälle')
+          erwartet = ["testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren","testLesefensterBleibtVomVersuchGetrennt","testZahlenhinweisVeraetKeinenUngeoeffnetenTipp"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Drei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/rueckfrage.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testLesefensterBleibtVomVersuchGetrennt
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/rueckfrage.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testLesefensterBleibtVomVersuchGetrennt':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testZahlenhinweisVeraetKeinenUngeoeffnetenTipp
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/rueckfrage.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testZahlenhinweisVeraetKeinenUngeoeffnetenTipp':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch5
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch5.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Tagesziel über Neustart, freie Wahl und Wechsel zur Station
+        id: versuch6
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/tagesziel.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testTageszielWahlPauseNeustartUndStation -only-testing:ChnobelUITests/LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung test-without-building 2>&1 | tee "$RUNNER_TEMP/tagesziel.log"
+      - name: Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/tagesziel.xcresult']))
+          s = lesen('summary')
+          print({k:s.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})
+          for f in s.get('testFailures', []):
+              print('Prüffall',f.get('testIdentifierString'),f.get('testName'))
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testTageszielWahlPauseNeustartUndStation","testTageszielEigeneAntwortUndFreiwilligeWiederholung"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testTageszielWahlPauseNeustartUndStation
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/tagesziel.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testTageszielWahlPauseNeustartUndStation':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/tagesziel.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch6
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch6.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung
+        id: versuch7
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/kurzaufgabe.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer -only-testing:ChnobelUITests/LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen test-without-building 2>&1 | tee "$RUNNER_TEMP/kurzaufgabe.log"
+      - name: Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzaufgabe.xcresult']))
+          s = lesen('summary')
+          print({k:s.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})
+          for f in s.get('testFailures', []):
+              print('Prüffall',f.get('testIdentifierString'),f.get('testName'))
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer","testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzaufgabe.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kurzaufgabe.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch7
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch7.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Getrennte Lesehilfen und Wahl im Grundpaar
+        id: versuch8
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/lesehilfe.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testLesetextAuftragUndAntwortenBleibenGetrennt -only-testing:ChnobelUITests/LernmaterialUITests/testModulhinweisPasstZurWahlImGrundpaar test-without-building 2>&1 | tee "$RUNNER_TEMP/lesehilfe.log"
+      - name: Beide Fälle zu Lesehilfe und Wahl nach Namen und Ergebnis kontrollieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/lesehilfe.xcresult']))
+          s = lesen('summary')
+          print({k:s.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})
+          for f in s.get('testFailures', []):
+              print('Prüffall',f.get('testIdentifierString'),f.get('testName'))
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testLesetextAuftragUndAntwortenBleibenGetrennt","testModulhinweisPasstZurWahlImGrundpaar"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testLesetextAuftragUndAntwortenBleibenGetrennt
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/lesehilfe.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testLesetextAuftragUndAntwortenBleibenGetrennt':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testModulhinweisPasstZurWahlImGrundpaar
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/lesehilfe.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testModulhinweisPasstZurWahlImGrundpaar':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch8
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch8.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Modultest nach zwei ausgelassenen Durchgängen
+        id: versuch9
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/modultest.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl test-without-building 2>&1 | tee "$RUNNER_TEMP/modultest.log"
+      - name: Einzelbefund · testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/modultest.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch9
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch9.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Jahresauftrag mit Neustart und zweiter Aufgabe
+        id: versuch10
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 29
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/jahr.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testJahresauftragMitTeilschrittUndNeustartVorBestaetigung -only-testing:ChnobelUITests/LernmaterialUITests/testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil test-without-building 2>&1 | tee "$RUNNER_TEMP/jahr.log"
+      - name: Beide Fälle zu Neustart und Jahresauftrag nach Namen und Ergebnis kontrollieren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/jahr.xcresult']))
+          s = lesen('summary')
+          print({k:s.get(k) for k in ['result','totalTestCount','passedTests','failedTests','skippedTests']})
+          for f in s.get('testFailures', []):
+              print('Prüffall',f.get('testIdentifierString'),f.get('testName'))
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 2 or s.get('passedTests') != 2 or s.get('testFailures') != []:
+              raise SystemExit('Keine zwei erfolgreichen Fälle')
+          erwartet = ["testJahresauftragMitTeilschrittUndNeustartVorBestaetigung","testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Zwei Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testJahresauftragMitTeilschrittUndNeustartVorBestaetigung
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/jahr.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testJahresauftragMitTeilschrittUndNeustartVorBestaetigung':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/jahr.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch10
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch10.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart
+        id: versuch11
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 40
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/fragebeispiel.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung -only-testing:ChnobelUITests/LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe -only-testing:ChnobelUITests/LernmaterialUITests/testWortErstNachDemVergleichenAufdecken -only-testing:ChnobelUITests/LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen test-without-building 2>&1 | tee "$RUNNER_TEMP/fragebeispiel.log"
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fragebeispiel.xcresult']))
+          s = lesen('summary')
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 4 or s.get('passedTests') != 4 or s.get('testFailures') != []:
+              raise SystemExit('Keine vier erfolgreichen Fälle')
+          erwartet = ["testFragefadenZeigtBelegUndWechseltDieDarstellung","testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe","testWortErstNachDemVergleichenAufdecken","testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Vier Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testFragefadenZeigtBelegUndWechseltDieDarstellung
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fragebeispiel.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fragebeispiel.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch11
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch11.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen
+        id: versuch12
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/bedienung.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren -only-testing:ChnobelUITests/LernmaterialUITests/testLesetextAuftragUndAntwortenBleibenGetrennt -only-testing:ChnobelUITests/LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild -only-testing:ChnobelUITests/LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen -only-testing:ChnobelUITests/LernmaterialUITests/testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort test-without-building 2>&1 | tee "$RUNNER_TEMP/bedienung.log"
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/bedienung.xcresult']))
+          s = lesen('summary')
+          if s.get('result') != 'Passed' or s.get('totalTestCount') != 5 or s.get('passedTests') != 5 or s.get('testFailures') != []:
+              raise SystemExit('Keine fünf erfolgreichen Fälle')
+          erwartet = ["testStationsstelleNachCodeMitQuellennachweisUndLeeren","testLesetextAuftragUndAntwortenBleibenGetrennt","testKontrastUrteilErstZumGeaendertenBild","testBruchstreifenErstNachBewussterHilfeUnterteilen","testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort"]
+          namen = []
+          def kontrollieren(k):
+              if k['nodeType'] == 'Runtime Warning' or k.get('result') in ('Failed', 'Skipped'):
+                  raise SystemExit('Warnung oder unvollständiger Fall')
+              if k['nodeType'] == 'Test Case':
+                  fall = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if k['result'] != 'Passed' or not fall.startswith('LernmaterialUITests/'):
+                      raise SystemExit('Falscher Fall')
+                  namen.append(fall.split('/', 1)[1])
+              for kind in k.get('children', []):
+                  kontrollieren(kind)
+          for wurzel in lesen('tests')['testNodes']:
+              kontrollieren(wurzel)
+          if sorted(namen) != sorted(erwartet):
+              raise SystemExit('Offener oder mehrfacher Fall')
+          print('Fünf Bedienfälle zugeordnet und geprüft')
+          PY
+      - name: Einzelbefund · testBruchstreifenErstNachBewussterHilfeUnterteilen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/bedienung.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testKontrastUrteilErstZumGeaendertenBild
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/bedienung.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testStationsstelleNachCodeMitQuellennachweisUndLeeren
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/bedienung.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+  lernproben:
+    runs-on: macos-15
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1265, "swiftdata": 46, "ui": 169} or hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 4181e210ee60866449a95c75f27818267aea0789", counts, "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Verfügbares iPad und ungekürztes Testprojekt
+        id: compile
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Zwei Fahrten und eigene Buchseite nach dem Neustart
+        id: versuch13
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 32
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/ausflug.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch test-without-building 2>&1 | tee "$RUNNER_TEMP/ausflug.log"
+      - name: Einzelbefund · testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/ausflug.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch13
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch13.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Übungsziel nach Kantonswechsel im richtigen Teil öffnen
+        id: versuch14
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/zielwechsel.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testTagesvorschlagSetztEigenesBlattDesselbenZielsNachNeustartFort test-without-building 2>&1 | tee "$RUNNER_TEMP/zielwechsel.log"
+      - name: Einzelbefund · testTagesvorschlagSetztEigenesBlattDesselbenZielsNachNeustartFort
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/zielwechsel.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testTagesvorschlagSetztEigenesBlattDesselbenZielsNachNeustartFort':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch14
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch14.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Vom Themenfilter in Luzern zur eigenen Probe mit Quelle
+        id: versuch15
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 22
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/wissensprobe.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe test-without-building 2>&1 | tee "$RUNNER_TEMP/wissensprobe.log"
+      - name: Einzelbefund · testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/wissensprobe.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch15
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch15.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Fachknöpfe vor und nach dem Scrollen in fünf Lernreisen
+        id: versuch16
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 48
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/fachwahl.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernreiseUITests/testLernreiseRetainsUnconfirmedAnswerAcrossRestart -only-testing:ChnobelUITests/LernreiseUITests/testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn -only-testing:ChnobelUITests/LernreiseUITests/testPauseKeepsLuzernAndBernSeparate -only-testing:ChnobelUITests/LernreiseUITests/testThreeCardsFinishWithHelpAndCanBeRevisited -only-testing:ChnobelUITests/LernreiseUITests/testMoreCardsKeepTheirOwnPause test-without-building 2>&1 | tee "$RUNNER_TEMP/fachwahl.log"
+      - name: Einzelbefund · testLernreiseRetainsUnconfirmedAnswerAcrossRestart
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fachwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernreiseUITests/testLernreiseRetainsUnconfirmedAnswerAcrossRestart':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fachwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernreiseUITests/testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testPauseKeepsLuzernAndBernSeparate
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fachwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernreiseUITests/testPauseKeepsLuzernAndBernSeparate':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testThreeCardsFinishWithHelpAndCanBeRevisited
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/fachwahl.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernreiseUITests/testThreeCardsFinishWithHelpAndCanBeRevisited':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch16
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch16.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Kartenfilter mit offener Hilfe und Rückweg zur zweiten Lesespur
+        id: versuch17
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 32
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/filterspur.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testLaborKartenfilterUndHilfeVorDerWahl -only-testing:ChnobelUITests/LernmaterialUITests/testZweiLesartenUndErneuteWahlEntferntVorigenHinweis test-without-building 2>&1 | tee "$RUNNER_TEMP/filterspur.log"
+      - name: Einzelbefund · testLaborKartenfilterUndHilfeVorDerWahl
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/filterspur.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testLaborKartenfilterUndHilfeVorDerWahl':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testZweiLesartenUndErneuteWahlEntferntVorigenHinweis
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/filterspur.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testZweiLesartenUndErneuteWahlEntferntVorigenHinweis':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+          node steuerung/werkzeuge/lernreise/betrieb/simulator.cjs 4181e210ee60866449a95c75f27818267aea0789
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch17
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch17.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Bruchschritte mit Eingabe, Korrektur, Vergleich und neuer Aufgabe
+        id: versuch18
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/bruchspur.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testBruchwegAdditionOhneHilfeUndNeueAufgabe -only-testing:ChnobelUITests/LernmaterialUITests/testBruchwegNennerVerwechseltTippUndStreifenGetrennt -only-testing:ChnobelUITests/LernmaterialUITests/testBruchwegZeichenNachFalschemVergleichVerbessern -only-testing:ChnobelUITests/LernmaterialUITests/testBruchwegSchreibblattTrenntBruchstrichUndDivision -only-testing:ChnobelUITests/LernmaterialUITests/testBruchwegKuerzenUndNeustartOhneAlteAntwort test-without-building 2>&1 | tee "$RUNNER_TEMP/bruchspur.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch18
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch18.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Bilderwörterbuch mit Sprachwechsel, Abdecken, Rückfrage und Schutz
+        id: versuch19
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/bildfund.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testBildfundEinzahlUndMehrzahlInDerErstenKlasse -only-testing:ChnobelUITests/LernmaterialUITests/testBildfundEnglischInLuzernErstErinnernDannAufdecken -only-testing:ChnobelUITests/LernmaterialUITests/testBildfundFranzoesischInBernVomFremdwortZumBild -only-testing:ChnobelUITests/LernmaterialUITests/testBildfundFahrradUndTippfehlerMitBestaetigung -only-testing:ChnobelUITests/LernmaterialUITests/testBildfundPrivateAngabenUndHilferufEntfernenTreffer test-without-building 2>&1 | tee "$RUNNER_TEMP/bildfund.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch19
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch19.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Vorübungen mit Hilfe, Fehlwahl, Kurzaufgabe, Modul und Neustart
+        id: versuch20
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/grund.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testGrundWahlNachNeustartErstBestaetigenDannSelbstRechnen -only-testing:ChnobelUITests/LernmaterialUITests/testGrundFehlwahlZeigtZweitenWegTrotzRichtigerHauptantwort -only-testing:ChnobelUITests/LernmaterialUITests/testGrundFreiesProbierenVorUndNachFalscherZielantwort -only-testing:ChnobelUITests/LernmaterialUITests/testGrundKurzaufgabeUndNachlesenBeginnenMitLeererVoruebung -only-testing:ChnobelUITests/LernmaterialUITests/testGrundModulhilfeAendertDieBestaetigteWahlNicht test-without-building 2>&1 | tee "$RUNNER_TEMP/grund.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch20
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch20.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Wiederaufnahme · Bild und Klasse
+        id: versuch21
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/weiter0.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWeiterBildwahlNurImPassendenKantonNachNeustart test-without-building 2>&1 | tee "$RUNNER_TEMP/weiter0.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch21
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch21.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Wiederaufnahme · Ältere Karte und Tagesziel
+        id: versuch22
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/weiter1.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWeiterAeltereModulrundeNebenDemTagesziel test-without-building 2>&1 | tee "$RUNNER_TEMP/weiter1.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch22
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch22.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Wiederaufnahme · Kantonswechsel
+        id: versuch23
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/weiter2.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWeiterOffenerUebungsteilBleibtInSeinemKanton test-without-building 2>&1 | tee "$RUNNER_TEMP/weiter2.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch23
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch23.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Wiederaufnahme · Zusatzfrage und Hilfe
+        id: versuch24
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/weiter3.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWeiterZusatzfrageMitTippOhnePrivatenEntwurf test-without-building 2>&1 | tee "$RUNNER_TEMP/weiter3.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch24
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch24.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Wiederaufnahme · Medienlabor
+        id: versuch25
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 16
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/weiter4.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWeiterLaborMerktHilfenBisZurBestaetigung test-without-building 2>&1 | tee "$RUNNER_TEMP/weiter4.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch25
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch25.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel
+        id: versuch26
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/bilder.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testBildwortPaarMitHilfeUndWahlNachNeustart -only-testing:ChnobelUITests/LernmaterialUITests/testBildmengeZaehlenUndSechsmalOhneAntwort -only-testing:ChnobelUITests/LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern test-without-building 2>&1 | tee "$RUNNER_TEMP/bilder.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch26
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch26.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung
+        id: versuch27
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/stellen.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testMessblattUhrAbbrechenUndMinutenKorrigieren -only-testing:ChnobelUITests/LernmaterialUITests/testMessblattGeldErstNachKorrekturUndPruefung -only-testing:ChnobelUITests/LernmaterialUITests/testMessblattMassVomFingerZurTaste -only-testing:ChnobelUITests/LernmaterialUITests/testTermblattMitKommaUndNegativerKorrektur -only-testing:ChnobelUITests/LernmaterialUITests/testZielblattOhneLesefunktionMitGetrennterRueckfrage test-without-building 2>&1 | tee "$RUNNER_TEMP/stellen.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch27
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch27.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Tagesziel mit Übungsweg und Rückblick über Neustart
+        id: versuch28
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/verlauf.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testVomTageszielZumUebungswegUndGetrenntZurueck -only-testing:ChnobelUITests/LernmaterialUITests/testKurzantwortBleibtNachNeustartImRueckblickGetrennt test-without-building 2>&1 | tee "$RUNNER_TEMP/verlauf.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch28
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch28.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel
+        id: versuch29
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/wissensband.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWritingProbeHidesItsModelAndChecksTheEnteredOrder -only-testing:ChnobelUITests/LernmaterialUITests/testGanzeFrageErstBestaetigenDannRichtigstellen -only-testing:ChnobelUITests/LernmaterialUITests/testNeuesWissenMitBelegLesefensterUndThemenwechsel test-without-building 2>&1 | tee "$RUNNER_TEMP/wissensband.log"
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+  fachproben:
+    runs-on: macos-15
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1265, "swiftdata": 46, "ui": 169} or hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 4181e210ee60866449a95c75f27818267aea0789", counts, "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Verfügbares iPad und ungekürztes Testprojekt
+        id: compile
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Zwei Wissenskarten wählen, beantworten und tauschen
+        id: versuch30
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 40
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/kartenpaar.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testVergleichMitZweiBelegenUndVerdeckterLoesung -only-testing:ChnobelUITests/LernmaterialUITests/testZuerstKreisAuswaehlenDannVonKarteWeiterVergleichen test-without-building 2>&1 | tee "$RUNNER_TEMP/kartenpaar.log"
+      - name: Einzelbefund · testVergleichMitZweiBelegenUndVerdeckterLoesung
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kartenpaar.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testVergleichMitZweiBelegenUndVerdeckterLoesung':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Einzelbefund · testZuerstKreisAuswaehlenDannVonKarteWeiterVergleichen
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/kartenpaar.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testZuerstKreisAuswaehlenDannVonKarteWeiterVergleichen':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch30
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch30.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Offline nachfragen, Quellenbezug und private Angaben
+        id: versuch31
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/wissen.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung -only-testing:ChnobelUITests/LernmaterialUITests/testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss test-without-building 2>&1 | tee "$RUNNER_TEMP/wissen.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch31
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch31.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge
+        id: versuch32
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 42
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/sachfragen.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen -only-testing:ChnobelUITests/LernmaterialUITests/testMehrteiligeRechnungMitFreiemMalSchritt -only-testing:ChnobelUITests/LernmaterialUITests/testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort test-without-building 2>&1 | tee "$RUNNER_TEMP/sachfragen.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch32
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch32.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit
+        id: versuch33
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/eltern.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/ReiseheftUITests/testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg -only-testing:ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung test-without-building 2>&1 | tee "$RUNNER_TEMP/eltern.log"
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch33
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch33.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Bericht und alle Ziffern nach der Korrektur in beiden Ausrichtungen prüfen
+        id: ziffern
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/tasten.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/Phase0UITests/phase0SyntheticCorrectionAndKeypad -only-testing:ChnobelUITests/NotebookUITests/testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations test-without-building
+      - name: Drehung und Laufzeitwarnungen auswerten
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          python - <<'PY'
+          import json, subprocess, os
+          def knoten(k):
+              yield k
+              for child in k.get("children", []):
+                  yield from knoten(child)
+          baum=json.loads(subprocess.check_output(["xcrun","xcresulttool","get","test-results","tests","--path",os.environ["RUNNER_TEMP"]+"/tasten.xcresult"]))
+          liste=[k for t in baum["testNodes"] for k in knoten(t)]
+          tests=[k for k in liste if k.get("nodeType")=="Test Case"]
+          namen=[t.get("nodeIdentifier","") for t in tests]
+          print("Geprüfte Fälle",len(namen))
+          if len(namen)!=2 or sum("testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations" in n for n in namen)!=1 or sum("phase0SyntheticCorrectionAndKeypad" in n for n in namen)!=1 or not all(t.get("result")=="Passed" for t in tests):
+              raise SystemExit("Drehprobe nicht eindeutig bestanden")
+          if any(k.get("nodeType")=="Runtime Warning" for k in liste):
+              raise SystemExit("Laufzeitwarnung bei der Drehprobe")
+          print("Ziffern 0 bis 9 nach Korrektur und Bericht in Hoch- und Querformat bestanden")
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · ziffern
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.ziffern.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Fünf getrennte Kaltstarts für Stimmenwahl, Sprachsynthese, Abbruch und Musik
+        id: versuch35
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re, subprocess
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          def alle(k):
+              yield k
+              for kind in k.get("children", []):
+                  yield from alle(kind)
+          def pruefe(fall):
+              pfad = temp / (fall + ".xcresult")
+              test = "ChnobelTests/TonpfadTests/" + fall + "()"
+              lauf = subprocess.run(["xcodebuild", "-project", "produkt/App/Chnobel.xcodeproj",
+                  "-scheme", "Chnobel", "-destination", "platform=iOS Simulator,id=" + os.environ["IPAD_ID"],
+                  "-derivedDataPath", str(temp / "DerivedData"), "-resultBundlePath", str(pfad),
+                  "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-", "-parallel-testing-enabled", "NO",
+                  "-only-testing:" + test, "test-without-building"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=260)
+              print("Kaltstart", fall, "Exit", lauf.returncode, flush=True)
+              def ergebnis(art):
+                  return json.loads(subprocess.check_output(["xcrun", "xcresulttool", "get",
+                      "test-results", art, "--path", str(pfad)], timeout=20))
+              summary = ergebnis("summary")
+              knoten = [k for wurzel in ergebnis("tests")["testNodes"] for k in alle(wurzel)]
+              tests = [k for k in knoten if k.get("nodeType") == "Test Case"]
+              warnungen = [k for k in knoten if k.get("nodeType") == "Runtime Warning"]
+              print(fall, "geprüft", len(tests), "Laufzeitwarnungen", len(warnungen),
+                    "davon Priorität", sum("priority" in k.get("name","").lower() for k in warnungen), flush=True)
+              return (lauf.returncode == 0 and len(tests) == 1 and not warnungen
+                      and summary["result"] == "Passed" and summary["totalTestCount"] == 1
+                      and summary["passedTests"] == 1 and tests[0]["result"] == "Passed"
+                      and re.fullmatch(r"(?:ChnobelTests/)?TonpfadTests/" + fall + r"(?:\(\))?",tests[0]["nodeIdentifier"]))
+          offen = []
+          for name in ("stimmenwahlOhneSynthese", "lesetippAlsWavOhnePlayer", "musikMitZweiStartsOhneStimme", "abbruchVorSyntheseErzeugtKeineStartbestaetigung", "getrennteSprachspurenFuerAuftragLesetextUndAntworten"):
+              try:
+                  bestanden = pruefe(name)
+              except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
+                  print(name, type(exc).__name__, flush=True)
+                  bestanden = False
+              if not bestanden:
+                  offen.append(name)
+          if offen:
+              raise SystemExit("Isolierte Tonprüfung offen für " + ", ".join(offen))
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch35
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch35.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Doppeltipp und getrennte Wiedergabestarts prüfen
+        id: versuch36
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 28
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/probe0.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/ReiseheftUITests/testReadingHintCanBeRepeatedOrReadWithoutAVoice -only-testing:ChnobelUITests/ReiseheftUITests/testReadingHintReportsTwoPlaybackStarts test-without-building 2>&1 | tee "$RUNNER_TEMP/lesetipp.log"
+      - name: Beide Lesetipps auf Laufzeitwarnungen prüfen
+        id: tipp
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, re
+          result = json.loads(subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", os.environ["RUNNER_TEMP"]+"/probe0.xcresult"]))
+          def liste(knoten):
+              yield knoten
+              for k in knoten.get("children", []):
+                  yield from liste(k)
+          nodes=[k for t in result["testNodes"] for k in liste(t)]
+          tests=[k for k in nodes if k.get("nodeType")=="Test Case"]
+          import pathlib
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          namen=["testReadingHintCanBeRepeatedOrReadWithoutAVoice","testReadingHintReportsTwoPlaybackStarts"]
+          for t in tests:
+              print("Leseprobe", t.get("nodeIdentifier",""), t.get("result"))
+          # Nur erlaubte Schrittnamen der synthetischen Sitzung übernehmen.
+          muster_ton = r"ChnobelTon (Stopp|Gestoppt|Trennen|Getrennt|Zurueck|Abspielen|Sitzung|Empfang|Empfangen|NichtVorbereitet|SucheBeendet|Suche|Stimme|Synthesizer|SchreibenBeendet|Schreiben|Fertigmeldung|Abbruch|Player|Gestartet|KeinStart|Frist|Endpuffer|FormatOderLaenge|Format|Daten|Einzelwert|Unvollstaendig|Aufbau)\b"
+          p=subprocess.run(["xcrun","simctl","spawn",os.environ["IPAD_ID"],"log","show","--last","13m","--style","compact","--predicate",'process == "Chnobel" AND eventMessage CONTAINS "ChnobelTon"'],capture_output=True,text=True,timeout=65)
+          if p.returncode==0:
+              for line in p.stdout.splitlines():
+                  m=re.search(muster_ton,line)
+                  if m:
+                      zeit = re.search(r"\d{2}:\d{2}:\d{2}\.\d+",line)
+                      print("Tonablauf",zeit.group(0) if zeit else "-",m.group(1))
+          warn=[k["name"] for k in nodes if k.get("nodeType")=="Runtime Warning"]
+          for msg in warn:
+              print("Thread-Diagnose", re.findall(r"(?i)(?:thread|running|with|waiting|lower|higher|QoS|quality-of-service|priority|class|specified|unspecified|inversion|USER_INITIATED|USER_INTERACTIVE|UTILITY|BACKGROUND|DEFAULT|UNSPECIFIED|AudioToolbox|AVSpeech[a-zA-Z]*|AVAudio[a-zA-Z]*|dispatch_[a-z_]+)",msg)[:80])
+          if warn:
+              # Nur vordefinierte Symbolnamen und QoS-Bezeichnungen ausgeben.
+              daten=[]
+              pfad=str(temp/"probe0.xcresult")
+              for art in ("console","action","build"):
+                  p=subprocess.run(["xcrun","xcresulttool","get","log","--type",art,"--path",pfad],capture_output=True,text=True,timeout=40)
+                  if p.returncode==0:
+                      daten.append(p.stdout)
+              for t in tests:
+                  p=subprocess.run(["xcrun","xcresulttool","get","test-results","test-details","--path",pfad,"--test-id",t.get("nodeIdentifier","")],capture_output=True,text=True,timeout=30)
+                  if p.returncode==0:
+                      daten.append(p.stdout)
+              p=subprocess.run(["xcrun","simctl","spawn",os.environ["IPAD_ID"],"log","show","--last","8m","--style","compact","--predicate",'process == "Chnobel" AND (eventMessage CONTAINS[c] "priority inversion" OR eventMessage CONTAINS[c] "quality-of-service" OR subsystem CONTAINS[c] "ThreadPerformance")'],capture_output=True,text=True,timeout=60)
+              if p.returncode==0:
+                  daten.append(p.stdout)
+              for t in tests:
+                  p=subprocess.run(["xcrun","xcresulttool","get","test-results","activities","--path",pfad,"--test-id",t.get("nodeIdentifier","")],capture_output=True,text=True,timeout=30)
+                  if p.returncode==0:
+                      daten.insert(0,p.stdout)
+              fokus=r"(?i)priority inversion|quality-of-service|Thread Performance Checker"
+              muster=r"(?:AVSpeechSynthesizer|AVSpeechSynthesisVoice|speechVoices|AVAudioPlayer|AVAudioSession|AVAudioEngine|AVFAudio|AudioToolbox|AudioToolboxCore|AXSpeech|CoreAudio|AudioQueueStart|AVSpeechSynthesizerOutput|AudioComponentInstanceNew|AVAudioSessionPortDescription|AudioQueueStop|AudioQueueNewOutput|AudioQueueDispose|NSXPCConnection|AudioSession|dispatch_group_wait|dispatch_semaphore_wait|Lesestimme|Vorleseauftrag|USER_INTERACTIVE|USER_INITIATED|UTILITY|DEFAULT|BACKGROUND|UNSPECIFIED|User-initiated|User-interactive|UserInitiated|UserInteractive|AVFAudio|AXSpeech|AXCoreUtilities|AXRuntime|AudioToolbox|CoreSpeech|SpeechSynthesis|libdispatch|Foundation|UIKitCore|CoreFoundation|libswift_Concurrency|TextToSpeech|NSAccessibility|AVAudio|TTS)"
+              for n,quelle in enumerate(daten):
+                  print("Tonfolge",n,re.findall(muster_ton,quelle)[:60])
+                  # Bei mehreren Warnungen im gleichen Test nur Zeit und vorab
+                  # benannte Systembibliotheken ausgeben, keine Nutzdaten oder Pfade.
+                  if n==len(daten)-1:
+                      uhr=[]
+                      for zeile in quelle.splitlines():
+                          if re.search(fokus,zeile):
+                              z=re.search(r"\b\d{2}:\d{2}:\d{2}\.\d+",zeile)
+                              if z and z.group() not in uhr: uhr.append(z.group())
+                      print("Zeitpunkte der Prioritätswarnungen",uhr[:20])
+                  print("Audio- und Laufzeitbibliotheken",sorted(set(re.findall(muster,quelle)))[:50])
+                  stellen=list(re.finditer(fokus,quelle))
+                  print("Diagnosequelle",n,len(stellen),"Treffer")
+                  for treffer in stellen[:5]:
+                      print("Aufrufumfeld",re.findall(muster,quelle[treffer.start()-min(100,treffer.start()):treffer.end()+6000])[:50])
+              raise SystemExit("Laufzeitwarnung in der Leseprobe")
+          if len(tests)!=2 or not all(sum(name in t.get("nodeIdentifier","") and t.get("result")=="Passed" for t in tests)==1 for name in namen):
+              raise SystemExit("Unerwartete oder fehlgeschlagene Leseprobe")
+          if "Lesetipp mit zwei bestätigten Wiedergabestarts" not in (temp/"lesetipp.log").read_text():
+              raise SystemExit("Keine Bestätigung der beiden Starts")
+          print("Beide Leseproben ohne Laufzeitwarnung, beide Starts bestätigt")
+          PY
+      - name: Zeitliche Zuordnung der Prioritätsmeldungen je Tonprozess
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python3 -I -B - <<'PY'
+          import os, subprocess
+          pr = 'process == "Chnobel" AND (eventMessage CONTAINS "ChnobelTon" OR eventMessage CONTAINS[c] "priority inversion" OR eventMessage CONTAINS[c] "quality-of-service" OR subsystem CONTAINS[c] "ThreadPerformance")'
+          try:
+              p = subprocess.run(["xcrun","simctl","spawn",os.environ["IPAD_ID"],"log","show","--last","13m","--style","json","--predicate",pr], capture_output=True, timeout=65, check=True)
+              subprocess.run(["python3","-I","-B","steuerung/werkzeuge/lernreise/tonphasen.py"],input=p.stdout,timeout=20,check=True)
+          except (OSError, subprocess.SubprocessError):
+              raise SystemExit("Tondiagnose ohne vollständige zeitliche Einordnung.")
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch36
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch36.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Modulpausen und freie Rechenwege auf dem iPad
+        id: versuch37
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/pruefheft.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause -only-testing:ChnobelUITests/LernmaterialUITests/testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip -only-testing:ChnobelUITests/LernmaterialUITests/testOpenNumberSheetDoesNotChooseTheStrategy -only-testing:ChnobelUITests/LernmaterialUITests/testTwoSevensAndOneRemainDifferentFromTheModel test-without-building
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch37
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch37.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe
+        id: versuch38
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/stufenwege.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testZusatzfrageMitAndererZahlTippUndNeustart -only-testing:ChnobelUITests/LernmaterialUITests/testZusatzfrageNachWahlMitGetrenntemRueckblick -only-testing:ChnobelUITests/LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren -only-testing:ChnobelUITests/LernmaterialUITests/testZweiteAufgabeMitUebungswunschUndNeustart -only-testing:ChnobelUITests/LernmaterialUITests/testMedienstationDerZweitenKlasseMitEigenemBeleg test-without-building
+      - name: Einzelbefund · testZweiteAufgabeMitUebungswunschUndNeustart
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/stufenwege.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testZweiteAufgabeMitUebungswunschUndNeustart':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch38
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch38.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Werkmappe, Kontrast und Papierbrücke
+        id: versuch39
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 36
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/gestaltung.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testWerkmappeZweiIdeenUndGetrennteEinschaetzung -only-testing:ChnobelUITests/LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild -only-testing:ChnobelUITests/LernmaterialUITests/testPapierbrueckePlanUndBeobachtungBleibenGetrennt test-without-building
+      - name: Einzelbefund · testPapierbrueckePlanUndBeobachtungBleibenGetrennt
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/gestaltung.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testPapierbrueckePlanUndBeobachtungBleibenGetrennt':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch39
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch39.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart
+        id: versuch40
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/musik.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testFractionExampleOpensAtFirstStepAndCanBeCleared -only-testing:ChnobelUITests/LernmaterialUITests/testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading -only-testing:ChnobelUITests/LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen -only-testing:ChnobelUITests/LernmaterialUITests/testKlangrasterOhneTonMitNeustartUndEigenerVariante -only-testing:ChnobelUITests/LernmaterialUITests/testMusikOhneRasterBleibtAusfuehrungOffen -only-testing:ChnobelUITests/LernmaterialUITests/testMusikWiedergabeOderZugaenglicheZeichen test-without-building
+      - name: Nach einem Fehlschlag nur dieses iPad neu starten · versuch40
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.versuch40.outcome == 'failure' }}
+        timeout-minutes: 4
+        run: |
+          test -n "$IPAD_ID"
+          xcrun simctl shutdown "$IPAD_ID"
+          xcrun simctl bootstatus "$IPAD_ID" -b
+      - name: Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad
+        id: versuch41
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          xcodebuild -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$IPAD_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" -resultBundlePath "$RUNNER_TEMP/forscherheft.xcresult" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO -only-testing:ChnobelUITests/LernmaterialUITests/testSachwortMitHerkunftOhneAufgedeckteSpur -only-testing:ChnobelUITests/LernmaterialUITests/testVermutungVorBefundUndErklaerungImForscherheft -only-testing:ChnobelUITests/LernmaterialUITests/testZweiPaketeZuerstVermutenDannVergleichen -only-testing:ChnobelUITests/LernmaterialUITests/testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage -only-testing:ChnobelUITests/LernmaterialUITests/testFreilaufenWechselSperrtDasErsteZielAuchInDerListe -only-testing:ChnobelUITests/LernmaterialUITests/testSportPlanungOhneAngabeOderBewegungsnachweis test-without-building
+      - name: Einzelbefund · testVermutungVorBefundUndErklaerungImForscherheft
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def lesen(art):
+              return json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results',art,'--path',os.environ['RUNNER_TEMP']+'/forscherheft.xcresult']))
+          def fälle(k):
+              if k.get('nodeType') == 'Test Case':
+                  name = k['nodeIdentifier'].removesuffix('()').removeprefix('ChnobelUITests/').removeprefix('ChnobelUITests.')
+                  if name == 'LernmaterialUITests/testVermutungVorBefundUndErklaerungImForscherheft':
+                      yield k['result']
+              for kind in k.get('children', []):
+                  yield from fälle(kind)
+          resultate = [v for k in lesen('tests')['testNodes'] for v in fälle(k)]
+          print('Zugeordnete Testknoten', len(resultate), [r if r in ['Passed', 'Failed', 'Skipped'] else 'Anderer Status' for r in resultate])
+          if resultate != ['Passed']:
+              raise SystemExit('Dieser Fall fehlt, scheiterte oder wurde mehrfach ausgeführt')
+          print('Einzelner Testfall bestanden')
+          PY
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+  pakete:
+    runs-on: macos-15
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1265, "swiftdata": 46, "ui": 169} or hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand 4181e210ee60866449a95c75f27818267aea0789", counts, "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: SDK und unterstützte Exportoptionen für interne Builds feststellen
+        run: |
+          python - <<'PY'
+          import subprocess, re
+          sdk=subprocess.check_output(["xcrun","--sdk","iphoneos","--show-sdk-version"],text=True).strip()
+          print("iPadOS SDK",sdk)
+          if int(sdk.split(".")[0])<26:
+              raise SystemExit("SDK zu alt")
+          cli=subprocess.check_output(["xcodebuild","-help"],stderr=subprocess.STDOUT,text=True)
+          for key in ("testFlightInternalTestingOnly","destination","manageAppVersionAndBuildNumber","method","uploadSymbols"):
+              hit=re.search(r"(?m)^\s*"+key+r"\s*:\s*([A-Za-z]+)",cli)
+              if not hit:
+                  raise SystemExit("Fehlende Exportoption "+key)
+              print("Exportoption",key,hit.group(1))
+          PY
+      - name: Release-Einstellungen und Gegenproben für den Gerätebuild
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          export APP_SOURCE_SHA=4181e210ee60866449a95c75f27818267aea0789
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
+          python - <<'PY'
+          import tempfile,pathlib
+          t=pathlib.Path(tempfile.gettempdir())
+          if t != t.resolve(strict=True):
+              raise SystemExit("Umgeleitetes Verzeichnis")
+          PY
+          plutil -lint steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist
+          python -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight -v
+          python -I -B steuerung/werkzeuge/lernreise/testflight/signatur.py --help > /dev/null
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python produkt/App/Tools/generate_project.py --check
+          python produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 169
+          python -I -B steuerung/werkzeuge/lernreise/grundvergleich.py
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+      - name: Gerätebuild ohne Signatur für iPadOS prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/Chnobel.app"
+          xcrun vtool -show-build "$app/Chnobel"
+          xcrun lipo -archs "$app/Chnobel"
+          python - "$app" <<'PY'
+          import pathlib,plistlib,sys
+          app=pathlib.Path(sys.argv[1])
+          info=plistlib.loads((app/"Info.plist").read_bytes())
+          for key in ("UIDeviceFamily","MinimumOSVersion","CFBundleIcons~ipad","CFBundleIcons","DTSDKName","CFBundleShortVersionString","CFBundleVersion"):
+              print(key,info.get(key))
+          print([x.name for x in app.glob("*.png")])
+          PY
+          python steuerung/werkzeuge/lernreise/geraet.py "$app"
+          python - "$app/Chnobel" <<'PY'
+          from pathlib import Path
+          from steuerung.werkzeuge.lernreise.testflight.binaer import kennung
+          import sys
+          programm=Path(sys.argv[1])
+          with programm.open("rb") as f:
+              uuid,sdk=kennung(f,programm.stat().st_size)
+          if len(uuid)!=16 or sdk>>16<26:
+              raise SystemExit("Unpassende Gerätekennung")
+          print("Programmkennung und iPadOS-Geräteplattform geprüft")
+          PY
+      - name: Doppeltipp mit verzögerter Tonspur im Speicher prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: MACOSX_DEPLOYMENT_TARGET=15.0 python steuerung/werkzeuge/lernreise/stimmprobe.py
+      - name: Offene Swift-Pakete mit vollständiger Identitätsprüfung
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          python -B produkt/werkzeuge/lernreise/heimregister.py
+          xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages" --parallel --num-workers 1 --xunit-output "$RUNNER_TEMP/swift.xml"
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, xml.etree.ElementTree as ET
+          from leser import pakete
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "a2138bf2e34607da12dd3c3e43f721326b16d2495c431b68a45058edbe266a66":
+              raise SystemExit("Geändertes Paket-Inventar")
+          for path in sorted(temp.glob("swift*.xml")):
+              root = ET.parse(path).getroot()
+              print(path.name, root.tag, sorted(root.attrib), [(s.tag, sorted(s.attrib), len(s)) for s in root][:16])
+          result = pakete(temp / "swift.xml", temp / "swift-swift-testing.xml", json.loads(raw)["packages"])
+          print("Vollständig geprüfte Swift-Pakete", result["executed"], result["frameworks"])
+          PY
+      - name: Unsignierter Release-Build nur für den Simulator
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          echo "Projekt wird gebaut"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = '4181e210ee60866449a95c75f27818267aea0789'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
