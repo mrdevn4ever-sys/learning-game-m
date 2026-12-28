@@ -249,7 +249,11 @@ public struct Lernsuche: Sendable {
         let teile = Self.teile(text)
         let alle = Set(teile)
         let satz = teile.joined(separator: " ")
-        if Self.brauchtHilfe(alle, satz) { return .hilfe }
+        if Self.brauchtHilfe(alle, satz) {
+            guard alle.intersection(Self.gefahr) == ["blute"],
+                  Wissenskarte.bestäubungsfrage(text),
+                  !Self.brauchtHilfe(alle.subtracting(["blute"]), satz) else { return .hilfe }
+        }
         if Self.enthältKontaktdaten(alle, text) { return .persönlich }
         guard !seiten.isEmpty else { return .unbekannt }
         if let ids = werkstätten[satz] { return .werkstatt(ids) }

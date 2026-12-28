@@ -1,0 +1,218 @@
+{
+  "technik-hebel": {
+    "stand": "28.12.2026",
+    "quelle": "LEIFIphysik · Hebel",
+    "url": "https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/hebel",
+    "sha256": "7916077337f15092c6650e24b8c5451f2e460b0732768a3e40060719de781fbc"
+  },
+  "technik-seilrolle": {
+    "stand": "28.12.2026",
+    "quelle": "LEIFIphysik · Seil und Rolle",
+    "url": "https://www.leifiphysik.de/mechanik/einfache-maschinen/grundwissen/seil-und-rolle",
+    "sha256": "5c7d7f0c6e0a351b5374c0022c7fbc15db264277f3f00f2b8ecdc2f7208394e8"
+  },
+  "technik-rampe": {
+    "stand": "28.12.2026",
+    "quelle": "LEIFIphysik · Goldene Regel der Mechanik",
+    "url": "https://www.leifiphysik.de/mechanik/arbeit-energie-und-leistung/grundwissen/goldene-regel-der-mechanik",
+    "sha256": "0a9c4e2577d71397be8533f7a0d38592f220f986c477568b58148f5d2ef5ffe3"
+  },
+  "weltall-sonne": {
+    "stand": "28.12.2026",
+    "quelle": "NASA Science · Sun Facts",
+    "url": "https://science.nasa.gov/sun/facts/",
+    "sha256": "73b8d7c4327c722734c8eae2ab506e80dff12379148a479574cca1850ed4ac81"
+  },
+  "weltall-mars": {
+    "stand": "28.12.2026",
+    "quelle": "NASA Science · Mars Facts",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "sha256": "3135aadd03c684315f676f4d3d4757a79257795503ce230b01744ce49e67e6db"
+  },
+  "weltall-saturn": {
+    "stand": "28.12.2026",
+    "quelle": "NASA Science · Saturn Facts",
+    "url": "https://science.nasa.gov/saturn/facts/",
+    "sha256": "8610a85a6cbe8d380eed4a98c6d25fddda5bb9423a009abcdb2415df4f40d438"
+  },
+  "wetter-wind": {
+    "stand": "28.12.2026",
+    "quelle": "Met Office · Wind flow",
+    "url": "https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/high-and-low-pressure/wind-flow",
+    "sha256": "017f998261acf622469cf3e28533e0a8afef683ec932ffedc95dd9d3f49110dc"
+  },
+  "wetter-prognose": {
+    "stand": "28.12.2026",
+    "quelle": "Met Office · What is an ensemble forecast?",
+    "url": "https://www.metoffice.gov.uk/research/weather/ensemble-forecasting/what-is-an-ensemble-forecast",
+    "sha256": "e4f4b40bf4adc2c62a21229096dd219073291a7ab50bad0b80952e1cb606cb76"
+  },
+  "wetter-klima": {
+    "stand": "28.12.2026",
+    "quelle": "NOAA National Ocean Service · What is the difference between weather and climate?",
+    "url": "https://oceanservice.noaa.gov/facts/weather_climate.html",
+    "sha256": "405be588e4e370bf9caa809302bcac18582cd5aa90140df7175a846add971664"
+  },
+  "erde-gebirge": {
+    "stand": "28.12.2026",
+    "quelle": "US National Park Service · Collisional Mountain Ranges",
+    "url": "https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm",
+    "sha256": "04ebdf8d667f32e875879d39079880ec59b42393c9cddb38b5a350e9a4a69879"
+  },
+  "erde-erdbeben": {
+    "stand": "28.12.2026",
+    "quelle": "US Geological Survey · The Science of Earthquakes",
+    "url": "https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes",
+    "sha256": "34f0d1c05f5259d65cf866468153c806239348ae3b2f0ae93d4362eeb6773dc0"
+  },
+  "erde-vulkan": {
+    "stand": "28.12.2026",
+    "quelle": "US Geological Survey · About Volcanoes",
+    "url": "https://www.usgs.gov/programs/vhp/about-volcanoes",
+    "sha256": "90ac81a6d2bced17b12bc33a11cb1c2d062df2267cd1fd7dce85c65dbdcc6f8b"
+  },
+  "schweiz-foederalismus": {
+    "stand": "28.12.2026",
+    "quelle": "Präsenz Schweiz · Föderalismus",
+    "url": "https://www.aboutswitzerland.eda.admin.ch/de/foederalismus",
+    "sha256": "647f60ea52c8bb746b0fe08eeb7786bd566919ec831e0128cee3a5346bd4b4f1"
+  },
+  "schweiz-parlament": {
+    "stand": "28.12.2026",
+    "quelle": "Schweizer Parlament · Organisation der Bundesversammlung",
+    "url": "https://www.parlament.ch/de/%C3%BCber-das-parlament/parlamentsportraet/organisation-der-bundesversammlung/",
+    "sha256": "fd41621dd9ca821a0fb8971c073b72a70dcfcaab54731a49f7636428ae54301a"
+  },
+  "schweiz-abstimmung": {
+    "stand": "28.12.2026",
+    "quelle": "Präsenz Schweiz · Direkte Demokratie",
+    "url": "https://www.aboutswitzerland.eda.admin.ch/de/direkte-demokratie",
+    "sha256": "d3fc6a0c33f92845878d7922798677b0cca919c730543e0990441b762fcc4cdb"
+  },
+  "geschichte-quelle": {
+    "stand": "28.12.2026",
+    "quelle": "Universität Zürich · Historisches Seminar · Quellen",
+    "url": "https://www.hist.uzh.ch/de/studium/geschichte-studieren-in-zuerich/studienrelevante-dokumente/kompass-geschichtsstudium/grundlagen-verstehen/quellen.html",
+    "sha256": "cc1311af21a2d3ad325c742c1a44fd84d19d11a290461f48f1f017d9656454bb"
+  },
+  "geschichte-verfassung": {
+    "stand": "28.12.2026",
+    "quelle": "Schweizerisches Bundesarchiv · Schweizer Staat und Volk nach 1848",
+    "url": "https://www.bar.admin.ch/de/schweizer-staat-und-volk-nach-1848",
+    "sha256": "7f67cbc629798137ea52408dadfd2f33b8e4756cc336e5ceea44958e77d8d2f9"
+  },
+  "geschichte-frauenstimmrecht": {
+    "stand": "28.12.2026",
+    "quelle": "Schweizerisches Bundesarchiv · Frauenstimmrecht in der Schweiz",
+    "url": "https://www.bar.admin.ch/de/frauenstimmrecht-in-der-schweiz",
+    "sha256": "84fad7928b54b8f82c0ad72181b8767a33a3ad39b14096eccec1e43a5bd4e4b5"
+  },
+  "karte-massstab": {
+    "stand": "28.12.2026",
+    "quelle": "Ordnance Survey · What is Cartography?",
+    "url": "https://www.ordnancesurvey.co.uk/blog/what-is-cartography",
+    "sha256": "b8fd61fd91ad1c99208eaaf70a1b4c97e53f71edd1c04050ef7b53164d80a1dd"
+  },
+  "karte-hoehe": {
+    "stand": "28.12.2026",
+    "quelle": "swisstopo · Höhenlinien und Geländeformen",
+    "url": "https://www.swisstopo.admin.ch/de/hoehenlinien",
+    "sha256": "6c38662726b099e178b8cc2541aa21aabe8d41491d56ed8cdadf6fa8eef0d244"
+  },
+  "karte-legende": {
+    "stand": "28.12.2026",
+    "quelle": "Brockhaus Schullexikon · Legende in der Kartografie",
+    "url": "https://brockhaus.de/ecs/julex/article/legende-kartografie",
+    "sha256": "7daeb154d331314919cff18c3d55590b25ab9bdf5994956a9cf0ed4f5c7b0ef1"
+  },
+  "kunst-collage": {
+    "stand": "28.12.2026",
+    "quelle": "National Gallery of Art · Art Starters · Romare Bearden",
+    "url": "https://www.nga.gov/educational-resources/art-tales-pre-k/art-starters-romare-bearden",
+    "sha256": "7e9fff53c03531dd7a75f39ca89e90ae4e7de00b2583bc735058bf42ef1e8c40"
+  },
+  "kunst-farbkreis": {
+    "stand": "28.12.2026",
+    "quelle": "National Gallery of Art · The Elements of Art · Color",
+    "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/lessons-activities/elements-of-art/color-worksheet.pdf",
+    "sha256": "578629dfb4b97dd2d605923501cb3b6a178201ae0c8f1a8b65618da21282c043"
+  },
+  "kunst-hochdruck": {
+    "stand": "28.12.2026",
+    "quelle": "Metropolitan Museum of Art · Woodcut",
+    "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-woodcut",
+    "sha256": "66d65695dd5d208a44df7c712bdc2cfbaf9cf9ed3d1575e6066638fcefdbe33e"
+  },
+  "pflanzen-keimung": {
+    "stand": "28.12.2026",
+    "quelle": "University of Illinois Extension · The Great Plant Escape · Germination",
+    "url": "https://web.extension.illinois.edu/gpe/case3/c3facts3.html",
+    "sha256": "19cf468ad9c37c933aa560b558b180cccd9dd613b9431c9b3e469ed36ca83727"
+  },
+  "pflanzen-bestaeubung": {
+    "stand": "28.12.2026",
+    "quelle": "Cornell University · Mia Park · Backyard Pollinators · Seite 1",
+    "url": "https://calscomm.cals.cornell.edu/naturalist/Naturalist-Outreach-Backyard-pollinators.pdf",
+    "sha256": "296d898e46200dececa057ceec2ca6f82e877923b44761d3b5bf8e4591c4d82f"
+  },
+  "pflanzen-verbreitung": {
+    "stand": "28.12.2026",
+    "quelle": "Arizona State University · Ask A Biologist · How Do Seeds Travel?",
+    "url": "https://askabiologist.asu.edu/content/how-do-seeds-travel",
+    "sha256": "82ef2ccd678541e4ce9fbda26bb819c6fbf25c1ff45790e1805d51379b40c47d"
+  },
+  "wald-totholz": {
+    "stand": "28.12.2026",
+    "quelle": "waldwissen.net · Totholz im Wald – Entstehung, Bedeutung und Förderung",
+    "url": "https://www.waldwissen.net/de/lebensraum-wald/naturschutz/totholz-im-wald",
+    "sha256": "2dba2aeb9f6322ddf44103e76df7bbc4beb837896e8dbd753e566bb0fe8d996b"
+  },
+  "wald-pilz": {
+    "stand": "28.12.2026",
+    "quelle": "WSL · Symbiontischer Pilz hilft Pflanzen bei Trockenheit",
+    "url": "https://www.wsl.ch/de/news/symbiontischer-pilz-hilft-pflanzen-bei-trockenheit/",
+    "sha256": "6361b0a4a9fbd27245673c1be890ef111a909f5a9ce9630bf5402a5398b159ca"
+  },
+  "wald-laub": {
+    "stand": "28.12.2026",
+    "quelle": "waldwissen.net · Das Geheimnis der herbstlichen Laubverfärbung",
+    "url": "https://www.waldwissen.net/de/lebensraum-wald/baeume-und-waldpflanzen/herbstlliche-laubverfaerbung",
+    "sha256": "80390e83978b79d052217cfabe89abd9499736533730b07f3904c412068516d9"
+  },
+  "tierwelt-igel": {
+    "stand": "28.12.2026",
+    "quelle": "Pro Natura · Winterzeit – Schlafenszeit",
+    "url": "https://www.pronatura.ch/de/2017/winterzeit-schlafenszeit",
+    "sha256": "4eae635115928bb88f5563a159da163394d9e465ef82b3c57073824f9dedca60"
+  },
+  "tierwelt-schneehase": {
+    "stand": "28.12.2026",
+    "quelle": "Pro Natura · Aletsch · Schneehase",
+    "url": "https://www.pronatura.ch/de/wimmelbuch-6",
+    "sha256": "fdb9b63d5bfad2f7d07b3291aabcef285f5b5322cd497b74dd0a3c246fdb63e7"
+  },
+  "tierwelt-storch": {
+    "stand": "28.12.2026",
+    "quelle": "Schweizerische Vogelwarte · Ich habe im Winter einen Storch gesehen – ist das normal?",
+    "url": "https://www.vogelwarte.ch/de/haeufige-fragen/ich-habe-im-winter-einen-storch-gesehen-ist-das-normal/",
+    "sha256": "78fd9ead4058d892061ba7301f7662f7bdeb0959c56791d163feb789b45a3541"
+  },
+  "stoffe-papier": {
+    "stand": "28.12.2026",
+    "quelle": "Bundesamt für Umwelt · Papier und Karton",
+    "url": "https://www.bafu.admin.ch/de/papier-und-karton",
+    "sha256": "e241baa1609f55c99b70e85a54ed0710ed1bdd648249040c3bec37b368ba1805"
+  },
+  "stoffe-glas": {
+    "stand": "28.12.2026",
+    "quelle": "VetroSwiss · Altglassammlung",
+    "url": "https://www.vetroswiss.ch/glasrecycling/altglassammlung/",
+    "sha256": "51404d1fe45ef4f5cebb73249ad4745ddd0793c75904b8505eaa9ded728cad68"
+  },
+  "stoffe-mehrweg": {
+    "stand": "28.12.2026",
+    "quelle": "Umweltbundesamt Deutschland · Mehrwegflaschen sind umweltfreundlicher als Einwegvarianten",
+    "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/mehrwegflaschen-sind-umweltfreundlicher-als",
+    "sha256": "90eee8719b2e35ab52003c07175f0668a2c8b49a7803fe5eb18791c43cb812e3"
+  }
+}

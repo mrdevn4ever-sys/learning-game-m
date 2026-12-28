@@ -1049,6 +1049,46 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("frei-stand", app).label.contains("Tipp geöffnet"))
     }
 
+    @MainActor func testGanzeFrageErstBestaetigenDannRichtigstellen() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Warum wird der Mond bei Halbomnd kleiner?", app)
+        tippe("lernsuche-suchen", app)
+        let id = "wissen-vorschlag-natur-mond-irrtum"
+        XCTAssertTrue(finde(id, app).label.contains("Halbmond"))
+        XCTAssertFalse(element("wissen-quelle", app).exists)
+        XCTAssertFalse(element("wissen-text-irrtum", app).exists)
+        tippe(id, app)
+        XCTAssertTrue(finde("wissen-text-irrtum", app).label.contains("Halbmond"))
+        XCTAssertTrue(finde("wissen-quelle", app).label.contains("NASA"))
+        tippe("wissen-sicht-anders", app)
+        XCTAssertTrue(finde("wissen-text-anders", app).exists)
+        XCTAssertFalse(element(id, app).exists)
+    }
+
+    @MainActor func testNeuesWissenMitBelegLesefensterUndThemenwechsel() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Kannst du mir sagen, warum ist der Mars rot?", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Oxidation"))
+        XCTAssertTrue(finde("wissen-quelle", app).label.contains("NASA"))
+        tippe("wissen-herkunft", app)
+        let beleg = finde("wissen-beleg", app).label
+        XCTAssertTrue(beleg.contains("Mars"))
+        XCTAssertFalse(beleg.contains("https"))
+        tippe("lesefenster-fragehilfe", app)
+        XCTAssertTrue(finde("streifen-teil", app).label.contains("Mars"))
+        tippe("streifen-schliessen", app)
+        tippe("wissen-weiter-weltall-saturn", app)
+        XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Saturn"))
+        XCTAssertFalse(element("wissen-beleg", app).exists)
+        tippe("wissen-verlassen", app)
+        XCTAssertTrue(element("wissen-thema", app).waitForNonExistence(timeout: 5))
+    }
+
     @MainActor private func start() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()

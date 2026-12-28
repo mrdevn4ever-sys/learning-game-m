@@ -14,7 +14,7 @@ struct LernsucheView: View {
     @State private var geladen: String?
     @State private var frage = ""
     @State private var faden: Fragefaden?
-    @State private var auswahl = [Wissenskarte]()
+    @State private var auswahl = [Fragefaden]()
     @State private var fortsetzung = false
     private var zeigtKarte: Bool {
         frage.isEmpty && (faden?.karte != nil || fortsetzung)
@@ -90,10 +90,10 @@ struct LernsucheView: View {
         }
         if !auswahl.isEmpty {
             Section("Meinst du dieses Thema?") {
-                ForEach(auswahl) { karte in
-                    Button(karte.titel) { öffnen(Fragefaden(karte)) }
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("wissen-vorschlag-" + karte.id)
+                ForEach(auswahl, id: \.vorschlagID) { idee in
+                    Button(idee.vorschlag) { öffnen(idee) }
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                        .accessibilityIdentifier("wissen-vorschlag-" + idee.vorschlagID)
                 }
             }
         }
@@ -193,10 +193,17 @@ struct LernsucheView: View {
             }
             Section {
                 DisclosureGroup("Fragen entdecken") {
-                    ForEach(Wissenskarte.alle) { karte in
-                        Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
-                            .frame(minHeight: 44)
-                            .accessibilityIdentifier("wissen-start-" + karte.id)
+                    ForEach(Wissenskarte.themen) { thema in
+                        DisclosureGroup {
+                            ForEach(thema.karten) { karte in
+                                Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
+                                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+                                    .accessibilityIdentifier("wissen-start-" + karte.id)
+                            }
+                        } label: {
+                            Text(thema.titel).frame(minHeight: 44)
+                                .accessibilityIdentifier("wissen-gruppe-" + thema.id)
+                        }
                     }
                 }.accessibilityIdentifier("wissen-entdecken")
             }
@@ -342,7 +349,7 @@ struct LernsucheView: View {
         frage = ""
         let fund = index.auskunft(text, nach: faden)
         faden = fund.faden
-        auswahl = fund.auswahl
+        auswahl = fund.vorschläge
         fortsetzung = fund.fortsetzung
         ergebnis = fund.antwort
         karten = fund.sprache
@@ -558,9 +565,15 @@ private struct FragekarteView: View {
                 .accessibilityIdentifier("wissen-thema")
             Text(faden.text).font(.title3).lineSpacing(4)
                 .accessibilityIdentifier("wissen-text-" + faden.sicht.rawValue)
+            Lesefenster(text: faden.text, fach: faden.fach, ort: "fragehilfe").buttonStyle(.borderless)
             if faden.seite?.art == .bruchvergleich { Brotvergleich() }
             Text(faden.quelle).font(.footnote)
                 .accessibilityIdentifier("wissen-quelle")
+            if let k = faden.karte {
+                DisclosureGroup("Woher weiss Chnobel das?") {
+                    Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
+                }.accessibilityIdentifier("wissen-herkunft")
+            }
             Zielton(text: faden.text, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
                 DisclosureGroup("Meine Idee zeichnen") {

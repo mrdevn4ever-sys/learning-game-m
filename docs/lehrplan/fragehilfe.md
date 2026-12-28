@@ -1,6 +1,6 @@
 # Offline nachfragen und vergleichen
 
-Fassung Wissen 1 vom 27. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
+Wissen 1 vom 27. und Wissen 2 vom 28. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
 
 ## Was ein Kind tun kann
 
@@ -23,14 +23,28 @@ Fassung Wissen 1 vom 27. Dezember 2026. Im Reiseheft unter Lernreise → Lernen 
 | Sprachen der Schweiz | Landessprachen, Schweizerdeutsch, Biel und Bienne |
 | Klang und Tradition | Alphorn, Naturjodel, Kuhglocken |
 | Medien und Urteilen | Bildausschnitt, Klickköder, Fakt und Meinung |
+| Kraft und Maschinen | Hebel, Rolle, Rampe |
+| Sonne und Planeten | Sonne, Mars, Saturn |
+| Wetter und Klima | Wind, Prognosen, Klima |
+| Die Erde in Bewegung | Faltengebirge, Erdbeben, Vulkane |
+| Mitbestimmen in der Schweiz | Aufgabenteilung, Parlament, Abstimmung |
+| Spuren der Vergangenheit | Historische Quellen, Verfassung von 1848, Frauenstimmrecht |
+| Karten lesen | Massstab, Höhenlinien, Legende |
+| Kunst und Gestaltung | Collage, Farbkreis, Hochdruck |
+| Pflanzen | Keimung, Bestäubung, Verbreitung |
+| Lebensraum Wald | Totholz, Wurzeln und Pilze, Laub |
+| Tierwelt | Igel, Schneehase, Weissstorch |
+| Material und Wiederverwendung | Papier, Glassammlung, Mehrweg |
+
+Die [36 neueren Karten](../../produkt/inhalte/lernreise/wissen-v2.json) ergänzen 231 Suchformen und 72 direkte Verweise. Zusammen sind es 20 Themen mit 60 Karten, 365 Suchformen und 120 Verweisen. «Fragen entdecken» ordnet die Einstiege nach Themen. Bei «Woher weiss Chnobel das?» steht in eigenen Worten, welche Aussage die Quelle stützt. «In kleinen Teilen lesen» öffnet nur den sichtbaren Text. Die Lösung zum eigenen Versuch bleibt dahinter geschlossen.
 
 Die [24 Wissenskarten](../../produkt/inhalte/lernreise/wissen-v1.json) enthalten 134 Suchformen, 24 Leitfragen, 24 Richtigstellungen, 24 Aufgaben mit Vergleichen und 48 direkte Verweise. Die drei Zugänge kurz, am Beispiel und mit Begründung bleiben in jeder Klasse frei wählbar. Es gibt keine automatische Einstufung des Kindes. Die zusätzlichen Karten bilden einen begrenzten Ausschnitt ab. Andere Lernseiten tragen ihre jeweilige interne Herkunft. Eine Lehrplanzuordnung ist keine Quelle für eine Sachbehauptung.
 
 ## Herkunft und Rücknahme
 
-1. Im Kinderbereich stehen Institution, Titel, Fassung und Abrufdatum. Unter Reisebuch → Quellen der Fragehilfe stehen nach der Gerätefreigabe zusätzlich die konkrete Fundstelle als Text und eine kurze Angabe zur belegten Aussage. Die vollständige Liste ist unabhängig von der Nutzung. Das Datum nennt den Quellenabruf. Es ist kein Datum einer unabhängigen Fachfreigabe.
-2. Das [Register](../../produkt/inhalte/lernreise/wissen-quellen-v1.json) enthält die Adresse, den Stand und die SHA-256-Prüfsumme je Karte. Geprüft wird der genaue Karteninhalt einschliesslich der Verweise. Die Prüfsumme belegt keine unveränderte Webseite. Die App lädt weder die Seiten noch deren Bilder.
-3. Bei einem Fehler die betreffende Kennung und Fassung eingrenzen, die Aussage nochmals an der Fachseite kontrollieren, Korrektur samt Gegenbeispiel und Registeränderung gemeinsam versionieren. Die [Inhaltsprüfung](../../produkt/werkzeuge/lernreise/wissen.py) mit `--schreiben` erzeugt den eingebetteten Katalog nach Abgleich mit dem Register. Ohne Option prüft sie auch die Gleichheit der eingebetteten Fassung.
+1. Im Kinderbereich stehen Institution, Titel, Fassung, Abrufdatum und auf Wunsch der inhaltliche Beleg. Unter Reisebuch → Quellen der Fragehilfe stehen nach der Gerätefreigabe zusätzlich die konkrete Fundstelle als Text und eine kurze Angabe zur belegten Aussage. Die vollständige Liste ist unabhängig von der Nutzung. Das Datum nennt den Quellenabruf. Es ist kein Datum einer unabhängigen Fachfreigabe.
+2. Das [erste Register](../../produkt/inhalte/lernreise/wissen-quellen-v1.json) und das [zweite Register](../../produkt/inhalte/lernreise/wissen-quellen-v2.json) enthalten die Adresse, den Stand und die SHA-256-Prüfsumme je Karte. Geprüft wird der genaue Karteninhalt einschliesslich der Verweise. Die Prüfsumme belegt keine unveränderte Webseite. Die App lädt weder die Seiten noch deren Bilder.
+3. Bei einem Fehler die betreffende Kennung und Fassung eingrenzen, die Aussage nochmals an der Fachseite kontrollieren, Korrektur samt Gegenbeispiel und Registeränderung gemeinsam versionieren. Die jeweilige Inhaltsprüfung für [Wissen 1](../../produkt/werkzeuge/lernreise/wissen.py) oder [Wissen 2](../../produkt/werkzeuge/lernreise/wissensband.py) mit `--schreiben` erzeugt den eingebetteten Katalog nach Abgleich mit dem Register. Ohne Option prüft sie auch die Gleichheit der eingebetteten Fassung.
 4. Bei Rücknahme die Änderung am gesamten Kartensatz einschliesslich Register, Einbettung und zugehörigen Tests in einem neuen Commit zurücknehmen. Bei der ersten Fassung den gesamten Einführungsschritt zurücknehmen, falls keine korrigierte Fassung verfügbar ist. App erneut bauen und prüfen. Eine installierte Offline-Fassung ändert sich erst durch einen neuen Build. Die Fragehilfe legt keinen dauerhaften Zustand an, der zurückmigriert werden müsste.
 
 ## Nachweise und Grenzen
@@ -39,4 +53,8 @@ Die [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/FragefadenTests.sw
 
 Die [offene zweite Probe](../../steuerung/werkzeuge/lernreise/Fragevergleich.swift) verwendet pro Thema eine eigene Frage und erwartet bestimmte Begriffe im Grund und im Vergleich. Je Kanton und Klasse prüft sie danach den Abbruch durch einen Hilferuf. Das ergibt 288 Folgen mit 2’016 Eingaben. In der ersten Fassung fehlte beim Sternebeispiel die ausdrückliche Benennung des Zählens im Vergleich. Nach der Ergänzung und einer zusätzlichen Kontrolle von Anzahl und Meinung bestanden alle Folgen. Das ist eine technische Stichprobe, keine unabhängige Bewertung von Lernwirkung oder fachlicher Vollständigkeit.
 
-Zwei neue iPad-Fälle prüfen den Wechsel der Darstellung mit derselben Quelle sowie die Korrektur einer falschen Annahme und das Verwerfen des Themas bei persönlichen Angaben. Der Ausführungsstand gehört zum [Abnahmeprotokoll](abnahme.md).
+Die [zweite Reihe](../../steuerung/werkzeuge/lernreise/Wissensvergleich.swift) stellt 36 weitere Fragen und prüft je drei inhaltliche Erwartungen sowie den Abbruch bei Kontaktdaten. Das sind 432 Folgen mit 3’024 Eingaben. Beide Reihen zusammen prüfen 720 Folgen mit 5’040 Eingaben. Sie werden getrennt von den Pakettests ausgeführt.
+
+Die [Pakettests für beide Fassungen](../../produkt/Packages/Tests/TaskEngineTests/WissensbandTests.swift) unterscheiden unter anderem «Blüte» in einer vollständigen, hinterlegten Pflanzenfrage von «ich blute» und «ich blüte». Bei einem zusätzlich genannten Hilferuf wird das Thema verlassen. Bei «Warum wird der Mond bei Halbomnd kleiner?» muss das Kind zuerst die hinterlegte Frage mit der Schreibweise «Halbmond» bestätigen. Eine einzelne Abweichung in einem längeren Wort kann zu einem Vorschlag führen. Ein beliebiger Satzanhang und eine zusätzliche Verneinung werden nicht entfernt. Eine Frage, die mit «Kannst du mir sagen» beginnt, kann eine vollständige Frage aus dem Katalog enthalten.
+
+Zwei iPad-Fälle für den zweiten Band betreffen die Bestätigung vor der Richtigstellung und den Wechsel von Mars zu Saturn mit Quellenhinweis und Lesefenster. Zwei frühere iPad-Fälle prüfen den Wechsel der Darstellung mit derselben Quelle sowie die Korrektur einer falschen Annahme und das Verwerfen des Themas bei persönlichen Angaben. Der Ausführungsstand gehört zum [Abnahmeprotokoll](abnahme.md).

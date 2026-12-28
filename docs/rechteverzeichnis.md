@@ -161,3 +161,7 @@ Die [155 Aufgabenpaare](../produkt/inhalte/lernreise/tageswege-v1.json), Beispie
 ## Rückfragen und Lesefenster am 28. Dezember 2026
 
 Die [294 Rückfragen mit je zwei Möglichkeiten und Erklärung](../produkt/inhalte/lernreise/klaerungen-v1.json) sind eigene synthetische Unterrichtssituationen für die Kurzaufgaben. Die [separaten technischen Antworten](../steuerung/werkzeuge/lernreise/klaerantworten-v1.json) stammen aus automatisierten Gegenproben. Das Lesefenster zeigt bereits freigegebenen Text der jeweiligen Aufgabe mit Systemschriften und Systemzeichen. Keine zusätzlichen fremden Texte, Aufnahmen oder Kinderdaten.
+
+## Wissen 2 am 28. Dezember 2026
+
+Die [36 zusätzlichen Sachkarten](../produkt/inhalte/lernreise/wissen-v2.json) verwenden selbst formulierte Fragen, Beispiele, Erklärungen, Aufgaben und Gegenproben. Der [Quellennachweis](../produkt/inhalte/lernreise/wissen-quellen-v2.json) verzeichnet den Abruf, die Institution, die Adresse und die Fassung jeder Karte. Die Sachkarten selbst enthalten eine kurze Erläuterung der jeweils gestützten Aussage. Die App enthält keine übernommenen Webseiten, Bilder oder Tonspuren dieser Anbieter. Die unabhängige Quellen- und Rechteprüfung bleibt offen.

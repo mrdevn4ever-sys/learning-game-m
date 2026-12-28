@@ -6,29 +6,82 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
     public let id, titel, frage, kurz, anders, warum, irrtum, richtig, probiere, probe: String
     public let begriffe, weiter: [String]
     public let quelle, url, beleg, stand: String
-    public static let fassung = "Wissen 1"
 
-    public static let alle: [Self] = {
-        guard let werte = try? JSONDecoder().decode([Self].self, from: Data(inhalt.utf8)),
-              werte.count == 24, Set(werte.map(\.id)).count == werte.count,
-              werte.allSatisfy({ w in
-                  w.weiter.count == 2 && Set(w.weiter).count == 2 &&
-                  !w.weiter.contains(w.id) && w.weiter.allSatisfy { id in werte.contains { $0.id == id } }
-              }) else { return [] }
-        return werte
-    }()
+    /// Beide datierten Bestände werden getrennt versiegelt und zusammen
+    /// nachgeschlagen. Jeder Themenkreis besteht aus drei verknüpften Karten.
+    public static let fassung = "Wissen 2"
+    public var ausgabe: String { stand == "27.12.2026" ? "Wissen 1" : Self.fassung }
+
+    public struct Thema: Sendable, Identifiable, Equatable {
+        public let id, titel: String
+        public let karten: [Wissenskarte]
+    }
+
+    private static let gruppen = [
+        ("natur-tag", "Erde und Himmel"), ("natur-verdunstung", "Wasser"),
+        ("natur-fuchs", "Vom Ei zum Schmetterling"), ("natur-licht", "Licht und Schatten"),
+        ("kultur-wasserleitung", "Augusta Raurica"), ("kultur-landessprachen", "Sprachen der Schweiz"),
+        ("kultur-alphorn", "Klang und Tradition"), ("kultur-bildausschnitt", "Bilder und Meinungen"),
+        ("technik", "Kraft und Maschinen"), ("weltall", "Sonne und Planeten"),
+        ("wetter", "Wetter und Klima"), ("erde", "Die Erde in Bewegung"),
+        ("schweiz", "Mitbestimmen in der Schweiz"), ("geschichte", "Spuren der Vergangenheit"),
+        ("karte", "Karten lesen"), ("kunst", "Kunst und Gestaltung"),
+        ("pflanzen", "Pflanzen"), ("wald", "Lebensraum Wald"), ("tierwelt", "Tierwelt"),
+        ("stoffe", "Material und Wiederverwendung")
+    ]
+
+    static func ordnen(_ alt: String, _ neu: String) -> [Thema] {
+        guard let a = try? JSONDecoder().decode([Self].self, from: Data(alt.utf8)),
+              let b = try? JSONDecoder().decode([Self].self, from: Data(neu.utf8)),
+              a.count == 24, b.count == 36,
+              a.allSatisfy({ $0.stand == "27.12.2026" }),
+              b.allSatisfy({ $0.stand == "28.12.2026" }) else { return [] }
+        let alle = a + b
+        guard Set(alle.map(\.url)).count == alle.count,
+              Set(alle.map(\.id)).count == alle.count,
+              Set(alle.map(\.titel)).count == alle.count,
+              alle.allSatisfy({ $0.url.hasPrefix("https://") && !$0.beleg.isEmpty }) else { return [] }
+        let register = Dictionary(uniqueKeysWithValues: alle.map { ($0.id, $0) })
+        var benutzt = Set<String>()
+        var themen = [Thema]()
+        for (id, titel) in gruppen {
+            let gruppe: [Self]
+            if let alt = register[id] {
+                gruppe = [alt] + alt.weiter.compactMap { register[$0] }
+            } else {
+                gruppe = b.filter { $0.id.hasPrefix(id + "-") }
+            }
+            let namen = Set(gruppe.map(\.id))
+            guard gruppe.count == 3, namen.count == 3, namen.isDisjoint(with: benutzt),
+                  gruppe.allSatisfy({ $0.weiter.count == 2 && Set($0.weiter) == namen.subtracting([$0.id]) })
+            else { return [] }
+            benutzt.formUnion(namen)
+            themen.append(Thema(id: id, titel: titel, karten: gruppe))
+        }
+        return benutzt.count == alle.count ? themen : []
+    }
+
+    public static let themen = ordnen(inhalt, bandZwei)
+    public static let alle: [Self] = themen.flatMap(\.karten)
 
     public var verwandte: [Self] {
         weiter.compactMap { id in Self.alle.first { $0.id == id } }
     }
 
-    public var herkunft: String { "\(quelle) · \(Self.fassung) · \(stand)" }
+    public var herkunft: String { "\(quelle) · \(ausgabe) · \(stand)" }
 
     private static let fragen: [String: [Fragefaden]] = {
         var werte = [String: [Fragefaden]]()
         func eintragen(_ text: String, _ karte: Self, _ sicht: Fragefaden.Sicht) {
             let f = Fragefaden(karte, sicht: sicht)
             let satz = Lernsuche.teile(text).joined(separator: " ")
+            // Ein ausdrücklich hinterlegter Fragesatz kann auch aus einer
+            // Wortgruppe samt Artikel entstehen. Dieselbe Karte nur einmal
+            // anbieten, mit Vorrang für die ausführliche Frage.
+            if sicht == .kurz && werte[satz, default: []].contains(where: { $0.karte == karte }) { return }
+            if sicht != .kurz {
+                werte[satz, default: []].removeAll { $0.karte == karte && $0.sicht == .kurz }
+            }
             if !werte[satz, default: []].contains(f) { werte[satz, default: []].append(f) }
         }
         for karte in alle {
@@ -63,19 +116,91 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         return werte
     }()
 
-    static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Self]) {
-        guard text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/".contains($0) })
+
+    /// Ein vollständiger Satz darf eine Höflichkeitsform haben. Keine Suche
+    /// nach enthaltenen Teilfragen und keine Entfernung einer Verneinung.
+    private static func kern(_ text: String) -> [String] {
+        var teile = Lernsuche.teile(text)
+        if teile.first == "bitte" { teile.removeFirst() }
+        if teile.last == "bitte" { teile.removeLast() }
+        for anfang in [["kannst", "du", "mir", "bitte", "erklaren"], ["kannst", "du", "mir", "bitte", "sagen"],
+                       ["kannst", "du", "mir", "erklaren"], ["kannst", "du", "mir", "sagen"],
+                       ["ich", "mochte", "wissen"], ["ich", "wurde", "gern", "wissen"],
+                       ["erklare", "mir", "bitte"], ["erklare", "mir"], ["sag", "mir", "bitte"], ["sag", "mir"]] {
+            if teile.count > anfang.count && teile.starts(with: anfang) {
+                teile.removeFirst(anfang.count)
+                break
+            }
+        }
+        return teile
+    }
+
+    /// «Blüte» und «blute» fallen bei der Suchnormalisierung zusammen.
+    /// Nur vollständige, hinterlegte Sachfragen mit wirklichem Umlaut
+    /// erlauben eine Unterscheidung. Kein Durchwinken eines Satzanhangs.
+    static func bestäubungsfrage(_ text: String) -> Bool {
+        let original = text.lowercased().split { !$0.isLetter && !$0.isNumber }
+        guard original.contains("blüte"), !original.contains("blute"),
+              text.allSatisfy({ $0.isLetter || $0.isWhitespace || "?!.,«»".contains($0) }),
+              let pflanze = alle.first(where: { $0.id == "pflanzen-bestaeubung" }) else { return false }
+        let satz = kern(text)
+        return ([pflanze.frage, pflanze.irrtum] + pflanze.begriffe).contains {
+            $0.contains("Blüte") && Lernsuche.teile($0) == satz
+        }
+    }
+
+    private static let formen: [Int: [([String], [Fragefaden])]] = {
+        var liste = [Int: [([String], [Fragefaden])]]()
+        for satz in fragen.keys.sorted() {
+            let wörter = satz.split(separator: " ").map(String.init)
+            guard (2...18).contains(wörter.count), let fund = fragen[satz] else { continue }
+            liste[wörter.count, default: []].append((wörter, fund))
+        }
+        return liste
+    }()
+
+    private static func vertippt(_ teile: [String]) -> [Fragefaden] {
+        let gesperrt: Set<String> = ["nicht", "nichts", "keine", "keinen", "keiner", "keines", "niemals", "immer", "heute"]
+        var treffer = [Fragefaden]()
+        for (wörter, fund) in formen[teile.count] ?? [] {
+            var unterschied = 0
+            for i in teile.indices where teile[i] != wörter[i] {
+                unterschied += 1
+                let a = teile[i], b = wörter[i]
+                guard unterschied == 1, min(a.count, b.count) >= 5,
+                      !gesperrt.contains(a), !gesperrt.contains(b),
+                      a.allSatisfy(\.isLetter), b.allSatisfy(\.isLetter),
+                      Lernsuche.ähnlich(a, b) else {
+                    unterschied = 2
+                    break
+                }
+            }
+            if unterschied == 1 {
+                for f in fund where !treffer.contains(where: { $0.vorschlagID == f.vorschlagID }) {
+                    treffer.append(f.mitVorschlag(wörter))
+                }
+            }
+        }
+        return treffer
+    }
+
+    static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Fragefaden]) {
+        guard text.utf8.count <= 600, text.count <= 160,
+              text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/".contains($0) })
         else { return ([], []) }
-        let satz = Lernsuche.teile(text).joined(separator: " ")
+        let teile = kern(text)
+        let satz = teile.joined(separator: " ")
         if let wert = fragen[satz] { return (wert, []) }
-        guard ähnlich, (4...32).contains(satz.count), !satz.contains(" ") else { return ([], []) }
+        if teile.count > 1 { return ([], vertippt(teile)) }
+        guard ähnlich, (4...32).contains(satz.count) else { return ([], []) }
         return ([], alle.filter { k in
             k.begriffe.contains { wort in
                 let kürzel = Lernsuche.teile(wort).joined(separator: " ")
                 return !kürzel.contains(" ") && Lernsuche.ähnlich(kürzel, satz)
             }
-        })
+        }.map { Fragefaden($0) })
     }
+
 }
 
 /// Behält genau einen gewählten Inhalt. Kein Suchtext, kein Verlauf,
@@ -107,6 +232,35 @@ public struct Fragefaden: Sendable, Equatable {
     public let seite: Lernsuche.Treffer?
     public let sicht: Sicht
     public var titel: String { karte?.titel ?? seite?.titel ?? "" }
+    // Der Vorschlag enthält ausschliesslich die feste Frage aus dem
+    // Katalog. Keine Teile der ursprünglichen Eingabe übernehmen.
+    private var formulierungsindex: Int?
+
+    fileprivate func mitVorschlag(_ wörter: [String]) -> Self {
+        guard let karte, sicht == .warum else { return self }
+        var f = self
+        f.formulierungsindex = karte.begriffe.firstIndex {
+            Lernsuche.teile($0) == wörter && $0.contains(" ")
+        }
+        return f
+    }
+
+    public var vorschlag: String {
+        guard let karte else { return titel }
+        if let i = formulierungsindex {
+            let satz = karte.begriffe[i]
+            return satz.hasSuffix("?") ? satz : satz + "?"
+        }
+        switch sicht {
+        case .warum: return karte.frage
+        case .irrtum: return "Frage prüfen · " + karte.irrtum
+        default: return karte.titel
+        }
+    }
+    public var vorschlagID: String {
+        let id = karte?.id ?? ""
+        return sicht == .kurz ? id : id + "-" + sicht.rawValue
+    }
     public var quelle: String { karte?.herkunft ?? seite?.quelle ?? "" }
     public var fach: Reisefach { seite?.lektion.fach ?? .nmg }
     public var auswahl: [Sicht] {
@@ -203,18 +357,19 @@ public extension Lernsuche {
         public let sprache, sachwissen: [Lernstation]
         public let stellen: [Lesestelle]
         public let faden: Fragefaden?
-        public let auswahl: [Wissenskarte]
+        public let vorschläge: [Fragefaden]
+        public var auswahl: [Wissenskarte] { vorschläge.compactMap(\.karte) }
         public let fortsetzung: Bool
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
-                         stellen: [Lesestelle] = [], faden: Fragefaden? = nil, auswahl: [Wissenskarte] = [],
+                         stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
                          fortsetzung: Bool = false) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
             self.stellen = stellen
             self.faden = faden
-            self.auswahl = auswahl
+            self.vorschläge = vorschläge
             self.fortsetzung = fortsetzung
         }
     }
@@ -261,9 +416,14 @@ public extension Lernsuche {
             else { antwort = .nachfragen(passend) }
             return Auskunft(antwort, sprache: fund.sprache, sachwissen: fund.sachwissen, faden: faden)
         }
+        // Eine Korrektur ist immer ein Vorschlag. Eine zufällige Fundstelle
+        // aus der Lektion darf dabei keine unbestätigte Antwort vortäuschen.
+        if !wissen.fragen.isEmpty && Self.teile(text).count > 1 {
+            return Auskunft(.unbekannt, vorschläge: wissen.fragen)
+        }
         if !wissen.fragen.isEmpty || wissen.funde.count > 1 {
             return Auskunft(fund.antwort, sprache: fund.sprache, sachwissen: fund.sachwissen,
-                            stellen: fund.stellen, auswahl: wissen.fragen + wissen.funde.compactMap(\.karte))
+                            stellen: fund.stellen, vorschläge: wissen.fragen + wissen.funde)
         }
         let faden: Fragefaden?
         if case .gefunden(let seite) = fund.antwort { faden = Fragefaden(seite) } else { faden = nil }

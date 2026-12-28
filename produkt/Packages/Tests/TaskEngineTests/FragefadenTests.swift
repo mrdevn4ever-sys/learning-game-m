@@ -6,7 +6,7 @@ struct FragefadenTests {
     private static let be = Lernsuche(kanton: .bern, stufe: 1)
 
     @Test func jedeKarteMitBelegUndZweiWechselseitigenVerweisen() {
-        let alle = Wissenskarte.alle
+        let alle = Wissenskarte.alle.filter { $0.ausgabe == "Wissen 1" }
         #expect(alle.count == 24)
         #expect(Set(alle.map(\.url)).count == alle.count)
         #expect(alle.flatMap(\.begriffe).count == 134)
