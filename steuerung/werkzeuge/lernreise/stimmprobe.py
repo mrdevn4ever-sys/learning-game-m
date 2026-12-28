@@ -15,7 +15,7 @@ actor = TEXT[TEXT.index(anfang):]
 # SwiftUI-Ansicht und die Apple-Tondienste werden hier durch Testdaten ersetzt.
 karte = (QUELLE.parent / "WortkartenView.swift").read_text(encoding="utf-8")
 sprechen = "    private func sprechen(_ text: String?) {"
-stoppen = '    private func stoppen() { ton.stoppe(); status = "" }'
+stoppen = '    private func stoppen() { ton.stoppe(); wiedergabe = nil; status = "" }'
 if karte.count(sprechen) != 1 or karte.count(stoppen) != 1:
     raise ValueError("Wortkartensteuerung nicht eindeutig")
 methoden = karte[karte.index(sprechen):karte.index(stoppen, karte.index(sprechen)) + len(stoppen)]
@@ -165,6 +165,7 @@ final class AVAudioPlayer {
         didSet { Self.beobachte?(.zurücksetzen) }
     }
     var läuft = false
+    var isPlaying: Bool { läuft }
     var stopps = 0
     var starts = 0
     var ausfall = false
@@ -398,6 +399,7 @@ extension Lesestimme {
         await sprecher.fortsetzen()
     }
     func starts() -> Int { player?.starts ?? 0 }
+    func tonAusgelaufen() { player?.läuft = false }
 }
 
 extension Vorleseauftrag {
@@ -484,7 +486,7 @@ extension Vorleseauftrag {
 
 @MainActor
 private struct Wortkartenprobe {
-    // Wie die SwiftUI-Ansicht bleibt die Karte ein Werttyp. Die drei
+    // Wie die SwiftUI-Ansicht bleibt die Karte ein Werttyp. Die vier
     // veränderlichen Felder können auch die Rückrufe der Ansicht ablesen.
     @MainActor @propertyWrapper
     private final class Feld<T> {
@@ -495,6 +497,7 @@ private struct Wortkartenprobe {
     @Feld private var phase = Phase.active
     @Feld private var stimme: String? = "de-CH"
     @Feld private var status = ""
+    @Feld private var wiedergabe: UUID? = nil
     private let ton = Vorleseauftrag()
 ''' + methoden + '''
 
@@ -502,9 +505,12 @@ private struct Wortkartenprobe {
         sprechen("warten")
         await ton.aufBeginnWarten()
         let zuerst = ton.letzterAuftrag
+        let id = wiedergabe
+        precondition(id != nil)
         sprechen("warten")
         precondition(zuerst != nil && zuerst == ton.letzterAuftrag && zuerst?.isCancelled == false)
         precondition(status == "Ton wird vorbereitet …")
+        precondition(wiedergabe == id)
         await ton.weiter()
         await zuerst?.value
         let a = await ton.startzahl()
@@ -515,6 +521,8 @@ private struct Wortkartenprobe {
         await ton.letzterAuftrag?.value
         let b = await ton.startzahl()
         precondition(b == 2 && status == "Ton gestartet")
+        precondition(wiedergabe != nil && wiedergabe != id)
+        await ton.endePrüfen()
 
         stimme = "fr-FR"
         sprechen("warten")
@@ -536,6 +544,7 @@ private struct Wortkartenprobe {
         sprechen("Noch einmal")
         let d = await ton.startzahl()
         precondition(offen?.isCancelled == true && d == 0 && status.isEmpty)
+        precondition(wiedergabe == nil)
 
         phase = .active
         stimme = nil
@@ -543,6 +552,7 @@ private struct Wortkartenprobe {
         await ton.letzterAuftrag?.value
         let e = await ton.startzahl()
         precondition(e == 0 && status == "Keine passende Stimme. Lies den Ausdruck selbst.")
+        precondition(wiedergabe == nil)
     }
 }
 
@@ -550,6 +560,14 @@ extension Vorleseauftrag {
     fileprivate var letzterAuftrag: Task<Void, Never>? { auftrag }
     fileprivate func weiter() async { await dienst.fortsetzen() }
     fileprivate func startzahl() async -> Int { await dienst.starts() }
+    fileprivate func endePrüfen() async {
+        let davor = await dienst.spieltNoch()
+        precondition(davor)
+        await dienst.tonAusgelaufen()
+        await bisTonende()
+        let danach = await dienst.spieltNoch()
+        precondition(!danach)
+    }
     fileprivate func aufBeginnWarten() async {
         while !(await dienst.wartet()) { await Task.yield() }
     }

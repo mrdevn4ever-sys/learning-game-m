@@ -88,7 +88,7 @@ struct WortvergleichTests {
         #expect(geprüft == 7936)
     }
 
-    @Test func keinÜberspringenDoppeltippenOderVerspätetesWählen() throws {
+    @Test func keinUeberspringenDoppeltippenOderVerspaetetesWaehlen() throws {
         let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
         var r = Bedeutungsrunde(try paar(s), start: .schreiben, folge: -1)
         r.wechseln()
