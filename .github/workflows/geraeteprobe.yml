@@ -1,0 +1,96 @@
+name: Chnobel · Vorprüfung der Betriebsproben ohne Freigabe
+on:
+  push:
+    branches: [ci/betrieb-linux-89]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  STAND: 'f2d47184e20b65d4bf76f980473c3e50ec9b4475'
+jobs:
+  inventar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f2d47184e20b65d4bf76f980473c3e50ec9b4475'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Feste Messregeln und Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          node --version
+          node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+      - name: Testdefinitionen direkt aus der gebundenen Quelle lesen
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          a = inventory()
+          for gruppe in a.values():
+              expected_rows(gruppe)
+          zahlen = {k: r['expected'] for k, r in a.items()}
+          print(zahlen)
+          if zahlen != {"packages": 1094, "swiftdata": 46, "ui": 152}:
+              raise SystemExit("Geänderte Anzahl")
+          roh = json.dumps(a,sort_keys=True).encode()
+          wert = hashlib.sha256(roh).hexdigest()
+          temp = Path(os.environ['RUNNER_TEMP'])
+          (temp / 'inventar.sha').write_text(wert)
+          (temp / 'inventar.json').write_bytes(roh)
+          print("QUELLINVENTAR-V1",os.environ["STAND"],wert)
+          PY
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 152
+          PYTHONPATH=. python -B steuerung/werkzeuge/lernreise/quellen/erhaltung.py "$STAND" --inventar "$(cat "$RUNNER_TEMP/inventar.sha")" >"$RUNNER_TEMP/erhaltung.json"
+          python -c 'import json,sys; print("ERHALTUNG-V1",json.dumps(json.load(open(sys.argv[1])),ensure_ascii=False,sort_keys=True))' "$RUNNER_TEMP/erhaltung.json"
+      - name: Swift-Grammatik, Xcode-Projekt und Werkzeuge
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          swift --version
+          python -B produkt/App/Tools/generate_project.py --check
+          python -B produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'
+      - name: Echte Swift-Pakete und beide XML-Berichte
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          docker pull swift:6.2.1-noble
+          docker run --rm --network none swift:6.2.1-noble swift --version
+          mkdir "$RUNNER_TEMP/ausgabe"
+          if ! docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages:/code:ro" -v "$RUNNER_TEMP/ausgabe:/ausgabe" --workdir /code --network none swift:6.2.1-noble swift test --package-path . --scratch-path /ausgabe/pakete --jobs 4 --parallel --num-workers 1 --xunit-output /ausgabe/gesamt.xml > "$RUNNER_TEMP/gesamt.log" 2>&1; then
+            tail -n 12 "$RUNNER_TEMP/gesamt.log" | cut -c1-260
+            grep -m 10 -E 'error:|✘' "$RUNNER_TEMP/gesamt.log" | cut -c1-280 || true
+            exit 1
+          fi
+          tail -n 1 "$RUNNER_TEMP/gesamt.log"
+          python - <<'PY'
+          import os, json
+          from pathlib import Path
+          from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
+          temp = Path(os.environ["RUNNER_TEMP"])
+          inv = json.loads((temp/"inventar.json").read_text())
+          for f in (temp/"ausgabe").glob("*.xml"):
+              print(f.name, f.stat().st_size, f.open().read(190))
+          test = validate_swiftpm(temp/"ausgabe/gesamt.xml", temp/"ausgabe/gesamt-swift-testing.xml", inv["packages"])
+          print("SWIFTPM-V1",test["executed"],test["frameworks"])
+          PY
+          test -z "$(git status --porcelain)"
