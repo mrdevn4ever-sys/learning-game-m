@@ -213,15 +213,37 @@ struct ElternberichtTests {
         #expect(throws: CocoaError.self) { _ = try zuSpät.mitDaten { $0.count } }
     }
 
+    /// Die Minute soll mit dem ersten Arbeiter beginnen. Unter Volllast
+    /// kann der Start der Taskgruppe länger als die ganze Sitzung dauern.
+    private final class GemeinsamerStart: @unchecked Sendable {
+        private let zugriff = NSLock()
+        private var wert: Buchauftrag?
+
+        func auftrag(_ erstellen: () throws -> Buchauftrag) rethrows -> Buchauftrag {
+            try zugriff.withLock {
+                if let wert { return wert }
+                let neu = try erstellen()
+                wert = neu
+                return neu
+            }
+        }
+    }
+
     @Test func gleichzeitigKannJedeErlaubnisNurEinmalWirken() async throws {
-        let einmalig = try auftrag(.export([.tage]))
+        let start = GemeinsamerStart()
         let anzahl = await withTaskGroup(of: Int.self, returning: Int.self) { gruppe in
             for _ in 0..<64 {
                 gruppe.addTask {
                     do {
+                        let einmalig = try start.auftrag { try self.auftrag(.export([.tage])) }
+                        // Der zu prüfende Zugriff liegt ausserhalb der Startsperre.
                         try einmalig.einmal(für: "original", zweck: .export([.tage])) {}
                         return 1
-                    } catch { return 0 }
+                    } catch Reisespeicher.Fehler.geändert { return 0 }
+                    catch {
+                        Issue.record("Unerwarteter Fehler bei der gemeinsamen Freigabe")
+                        return 0
+                    }
                 }
             }
             var erfolge = 0
@@ -229,6 +251,21 @@ struct ElternberichtTests {
             return erfolge
         }
         #expect(anzahl == 1)
+    }
+
+    @Test func abgelaufeneExportfreigabeAuchBeiGleichzeitigenAnfragenGesperrt() async throws {
+        let abgelaufen = try auftrag(.export([.tage]), zeit: .now.advanced(by: .seconds(-61)))
+        await withTaskGroup(of: Void.self) { gruppe in
+            for _ in 0..<64 {
+                gruppe.addTask {
+                    #expect(throws: Reisespeicher.Fehler.geändert) {
+                        try abgelaufen.einmal(für: "original", zweck: .export([.tage])) {
+                            Issue.record("Abgelaufene Erlaubnis ausgeführt")
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @Test func erneuteAusgabeBrauchtEigeneFreigabe() async throws {
