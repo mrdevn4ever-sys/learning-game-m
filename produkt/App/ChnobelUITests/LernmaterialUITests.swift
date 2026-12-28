@@ -2291,6 +2291,47 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-oeffnen-mathematik-1-paare-zusatz", app)
     }
 
+    @MainActor func testKurzaufgabeLetztenStrichNachVergleichWiederherstellen() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        aufklappen("lernen-entwurf-oeffnen", app)
+        let bild = finde("lernen-skizze", app)
+        XCTAssertTrue(freilegen(bild, "lernen-skizze", app))
+        let a = bild.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.4))
+        let b = bild.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.6))
+        a.press(forDuration: 0.15, thenDragTo: b)
+        warteAufText("lernen-striche", "1 Strich", app)
+        zuklappen("lernen-entwurf-oeffnen", app)
+        tippe("frei-selbst", app)
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("sechste Kind"))
+        XCTAssertTrue(finde("lernen-entwurf-oeffnen", app).label.contains("erster Weg"))
+        aufklappen("lernen-entwurf-oeffnen", app)
+        warteAufText("lernen-striche", "1 Strich", app)
+        tippe("lernen-strich-zurueck", app)
+        warteAufText("lernen-striche", "Leeres Blatt", app)
+        XCTAssertTrue(finde("lernen-strich-vor", app).isEnabled)
+        zuklappen("lernen-entwurf-oeffnen", app)
+
+        XCTAssertTrue(finde("weiter-entwurf-oeffnen", app).label.contains("Jetzt anders"))
+        aufklappen("weiter-entwurf-oeffnen", app)
+        warteAufText("weiter-striche", "Leeres Blatt", app)
+        XCTAssertFalse(finde("weiter-strich-vor", app).isEnabled)
+        eingeben("weiter-entwurf", "Mit zwei Karten", app)
+        tippe("weiter-entwurf-fertig", app)
+        zuklappen("weiter-entwurf-oeffnen", app)
+
+        aufklappen("lernen-entwurf-oeffnen", app)
+        XCTAssertNotEqual(finde("lernen-entwurf", app).value as? String, "Mit zwei Karten")
+        tippe("lernen-strich-vor", app)
+        warteAufText("lernen-striche", "1 Strich", app)
+        zuklappen("lernen-entwurf-oeffnen", app)
+        aufklappen("weiter-entwurf-oeffnen", app)
+        XCTAssertEqual(finde("weiter-entwurf", app).value as? String, "Mit zwei Karten")
+        warteAufText("weiter-striche", "Leeres Blatt", app)
+        XCTAssertFalse(finde("weiter-strich-zurueck", app).isEnabled)
+    }
+
     @MainActor func testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen() {
         let app = start()
         freieFrage(app)

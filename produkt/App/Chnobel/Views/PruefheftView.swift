@@ -1199,9 +1199,9 @@ private struct Freiarbeit: View {
             Text(f.auflösung).padding().frame(maxWidth: .infinity, alignment: .leading)
                 .background(f.fach.farbe.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                 .accessibilityIdentifier("frei-loesung")
-            if !notiz.text.isEmpty || notiz.blatt != nil {
-                Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
-            }
+            // Auch ein leeres Blatt kann noch zurückgenommene Striche enthalten.
+            // Beim Löschen des letzten Zeichens bleiben Fokus und Feld erhalten.
+            Lernentwurf(notiz: $notiz, mitSchreibknopf: false, abschnitt: .ersteIdee)
             NavigationLink {
                 LernlektionView(lektion: f.seite)
             } label: {
@@ -1213,7 +1213,7 @@ private struct Freiarbeit: View {
             Divider()
             Text("Jetzt anders").font(.headline).accessibilityAddTraits(.isHeader)
             Text(f.zeigen).accessibilityIdentifier("frei-transfer")
-            Lernentwurf(notiz: $zweiterWeg, mitSchreibknopf: false)
+            Lernentwurf(notiz: $zweiterWeg, mitSchreibknopf: false, abschnitt: .weitereIdee)
             if blatt.wechsel {
                 Text(f.vergleich).accessibilityIdentifier("frei-vergleich")
                     .accessibilityFocused($fokus, equals: .vergleich)

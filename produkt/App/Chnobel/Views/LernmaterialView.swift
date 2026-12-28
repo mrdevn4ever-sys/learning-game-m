@@ -547,6 +547,16 @@ struct Lernentwurf: View {
     var mitSchreibknopf = true
     var schreibgeschützt = false
     var tastatur: FocusState<Bool>.Binding? = nil
+    enum Abschnitt { case einzeln, ersteIdee, weitereIdee }
+    var abschnitt: Abschnitt = .einzeln
+    private var folge: Bool { abschnitt == .weitereIdee }
+    private var titel: String {
+        switch abschnitt {
+        case .einzeln: "Schreiben oder zeichnen"
+        case .ersteIdee: "Dein erster Weg · Schreiben oder zeichnen"
+        case .weitereIdee: "Jetzt anders · Schreiben oder zeichnen"
+        }
+    }
     @FocusState private var lokal: Bool
     @State private var offen = false
     @State private var löschen: UUID?
@@ -566,18 +576,18 @@ struct Lernentwurf: View {
                 offen.toggle()
             } label: {
                 HStack {
-                    Label("Schreiben oder zeichnen", systemImage: "pencil.and.outline")
+                    Label(titel, systemImage: "pencil.and.outline")
                         .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 4)
                     Image(systemName: offen ? "chevron.up" : "chevron.down").accessibilityHidden(true)
                 }.frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
             }.buttonStyle(.borderless)
-                .accessibilityLabel("Schreiben oder zeichnen")
-                .accessibilityIdentifier("lernen-entwurf-oeffnen")
+                .accessibilityLabel(Text(titel))
+                .accessibilityIdentifier(folge ? "weiter-entwurf-oeffnen" : "lernen-entwurf-oeffnen")
                 .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
             if offen {
                 Text(schreibgeschützt ? "Du kannst deinen Entwurf hier nochmals anschauen."
-                    : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dein Entwurf bleibt nur bei dieser Aufgabe.")
+                    : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dieser Entwurf wird nicht automatisch gespeichert.")
                     .font(.callout).foregroundStyle(.secondary)
                 TextField("Deine Idee", text: $notiz.text, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
@@ -585,13 +595,15 @@ struct Lernentwurf: View {
                     .textInputAutocapitalization(.never)
                     .writingToolsBehavior(.disabled)
                     .focused(tastatur ?? $lokal)
-                    .accessibilityIdentifier("lernen-entwurf")
+                    .accessibilityIdentifier(folge ? "weiter-entwurf" : "lernen-entwurf")
                     .disabled(schreibgeschützt)
                 if (tastatur ?? $lokal).wrappedValue {
                     Button("Tastatur schliessen") { tastaturSchliessen() }
-                        .frame(minHeight: 44).accessibilityIdentifier("lernen-entwurf-fertig")
+                        .frame(minHeight: 44).accessibilityIdentifier(folge ? "weiter-entwurf-fertig" : "lernen-entwurf-fertig")
                 }
                 if mitSchreibknopf && !notiz.text.isEmpty {
+                    Text("Du kannst deinen Text ins Schreibheft mitnehmen und dort speichern. Die Zeichnung bleibt hier.")
+                        .font(.callout)
                     Schreibknopf(text: notiz.text, titel: "Text ins Schreibheft mitnehmen")
                 }
                 zeichenfläche
@@ -626,7 +638,7 @@ struct Lernentwurf: View {
         }
         .accessibilityLabel("Platz zum Zeichnen")
         .accessibilityValue(Text(notiz.skizze.beschreibung))
-        .accessibilityIdentifier("lernen-skizze")
+        .accessibilityIdentifier(folge ? "weiter-skizze" : "lernen-skizze")
         .allowsHitTesting(schreibbar)
         .disabled(schreibgeschützt)
     }
@@ -634,7 +646,7 @@ struct Lernentwurf: View {
     private var werkzeuge: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(notiz.skizze.beschreibung).font(.callout)
-                .accessibilityIdentifier("lernen-striche")
+                .accessibilityIdentifier(folge ? "weiter-striche" : "lernen-striche")
             ViewThatFits(in: .horizontal) {
                 HStack { richtungen }.fixedSize(horizontal: true, vertical: false)
                 VStack(alignment: .leading) { richtungen }
@@ -645,7 +657,7 @@ struct Lernentwurf: View {
                 löschen = notiz.skizze.fassung
             }
             .disabled(notiz.text.isEmpty && !notiz.skizze.kannZurück && !notiz.skizze.kannVor)
-            .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
+            .frame(minHeight: 44).accessibilityIdentifier(folge ? "weiter-leeren" : "lernen-leeren")
             .alert("Entwurf leeren?", isPresented: Binding(
                 get: { löschen != nil },
                 set: { if !$0 { löschen = nil } }
@@ -668,13 +680,13 @@ struct Lernentwurf: View {
             notiz.skizze.zurück()
         } label: {
             Label("Strich zurück", systemImage: "arrow.uturn.backward").frame(minHeight: 44)
-        }.disabled(!notiz.skizze.kannZurück).accessibilityIdentifier("lernen-strich-zurueck")
+        }.disabled(!notiz.skizze.kannZurück).accessibilityIdentifier(folge ? "weiter-strich-zurueck" : "lernen-strich-zurueck")
         Button {
             guard schreibbar else { return }
             notiz.skizze.vor()
         } label: {
             Label("Wiederherstellen", systemImage: "arrow.uturn.forward").frame(minHeight: 44)
-        }.disabled(!notiz.skizze.kannVor).accessibilityIdentifier("lernen-strich-vor")
+        }.disabled(!notiz.skizze.kannVor).accessibilityIdentifier(folge ? "weiter-strich-vor" : "lernen-strich-vor")
     }
 }
 
