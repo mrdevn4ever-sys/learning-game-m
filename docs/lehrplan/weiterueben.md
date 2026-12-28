@@ -1,6 +1,6 @@
 # Von der Antwort zur nächsten Übung
 
-[Produkt dd13600](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dd1360094c89384c1154df93cdba7d30f272fa5e) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098213023) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52404931816/job/162102420101) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52405201467)
+[Produkt bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52409513561/job/162117773864) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410325798/job/162120495080) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410609312)
 
 ## Beispiel für die Rückkehr
 

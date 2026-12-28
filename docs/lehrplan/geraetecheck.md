@@ -625,3 +625,18 @@ Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actio
 | Lesart | 1/2 als Bruch öffnen, 0,5 prüfen, zu ganzen Gruppen wechseln und den zurückgesetzten Zustand prüfen. Im Querformat und mit VoiceOver wiederholen. |
 
 Am physischen Gerät die Sprachausgabe vor und nach einer Unterbrechung, fehlende Systemstimmen, Schreibblatt und Tastatur, Fokus und grosse Schrift getrennt protokollieren. Die Skizzen zu den ersten beiden Klassen zusätzlich ohne Lesefähigkeit erproben.
+
+## Gemerkte Vergleiche, Tagesziele und Werkstätten · bd7e842
+
+[Diagnose für diesen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410609312) · [Erwartete Zeitabstände und Grenzen](uebungstermine.md)
+
+Diese Geräteprüfungen sind offen. Ausschliesslich synthetische Profile verwenden. Für Zeitprüfungen den isolierten Testzustand vor und nach jeder Probe prüfen.
+
+| Weg | Was zu prüfen ist |
+|---|---|
+| Lernmaterial → Mathematik → Matheatelier | Leeres Feld prüfen. 6, Zwischenschritt 2, Korrektur auf 2 und Zusatz 3 nacheinander prüfen. Merken. Nächste Aufgabe ohne die erste Antwort. Nach Neustart im selben Profil genau ein Termin, bei einem anderen Profil kein solcher Termin. Entfernen. Die Bestätigung im Reisebuch muss erhalten bleiben. |
+| Matheatelier bei Fälligkeit | Aus der Liste und aus «Heute wiederholen» je einmal starten. Kein alter Wert. Nach dem Merken darf der Wechsel vom Knopf zur Datumsanzeige die Bestätigung nicht schliessen. Abbrechen vor dem Merken lässt den Termin bestehen. |
+| Tagesziel und Anwendung | Ein begonnenes Tagesziel fortsetzen, den eigenen Übungsbedarf eintragen. Nach dem Termin dasselbe Thema öffnen. Nach einer Kurzaufgabe die fällige andere Anwendung im richtigen Teil öffnen. |
+| Ton und Zeichnung | Einen Strich im Muster zur punktierten Achtel ansehen und vorlesen lassen. Beim Nachlegen einer Tonreihe mit veränderten Pausen muss die Rückmeldung zum Auftrag passen. 33 Farbänderungen und 32 Rücknahmen ausführen, das verbleibende Feld im Rückblick kontrollieren. |
+
+Die Prüfungen im Hoch- und Querformat mit VoiceOver und vergrösserter Schrift getrennt festhalten. Die neue Wiederaufnahme und die Rückfrage auch mit ausgeschalteter Sprache öffnen.

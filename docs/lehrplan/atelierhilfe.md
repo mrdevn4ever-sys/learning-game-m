@@ -2,6 +2,10 @@
 
 [Produkt dd13600](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dd1360094c89384c1154df93cdba7d30f272fa5e) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098213023) · [Kontrollrechnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52404931816/job/162102420101) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52405201467)
 
+## Vergleich mit einer späteren Aufgabe
+
+Ab [bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) kann ein Kind im aktuellen Profil [einen Vergleich und eine Wiedervorlage merken](uebungstermine.md). Ohne diesen Schritt bleibt das Übungsblatt beim Verlassen ungespeichert. Die [erneute Kontrollrechnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410325798/job/162120495080) prüft die drei Felder und die Zeitabstände getrennt. Für die iPad-Bedienung siehe [Geräteprüfung](geraetecheck.md).
+
 ## Vom ersten Versuch zur eigenen Lösung
 
 Bei einer leeren Eingabe fragt das Atelier nach der Zahl. Eine unlesbare Schreibweise führt zu einer Erklärung der Einheit. Bei einem anderen Wert vergleicht die App die Zahl mit möglichen Zwischenergebnissen. Passt keine dieser Spuren, gibt die Aufgabe einen Hinweis zu ihrer Situation. Die Zahl allein verrät weder den Denkweg noch die Ursache einer Abweichung.

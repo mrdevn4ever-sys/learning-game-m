@@ -8,11 +8,15 @@
 - **Hausaufgaben.** Öffne das [Hausaufgabenblatt](hausaufgaben.md) für eine eigene Frage oder Rechnung. Für den Bruchweg kannst du dir einen Tipp holen oder die Streifen anschauen.
 - **Lernen mit Beispielen.** Wähle ein Fach und ein Thema. Du kannst erst ein Beispiel ansehen, dann einen Schritt mitmachen und selbst etwas probieren.
 - **Fächer und Themen.** Der Kanton und die Klasse bestimmen die Auswahl. In der dritten Klasse erscheint in Luzern Englisch und in Bern Französisch. Über «Zusammenleben und Umwelt» findest du pro Klasse zwei [Geschichten](geschichten.md) mit unterschiedlichen Standpunkten.
-- **Heute wiederholen.** Öffne die Liste, wenn du etwas nochmals ausprobieren möchtest. Die ersten Vorschläge wechseln das Fach, solange es weitere Fächer mit offenen Vorschlägen gibt. Mit «Mehr zeigen» kommen bis zu sechs weitere dazu. Über «Alle Fächer» kannst du ein Fach auswählen.
+- **Heute wiederholen.** Öffne die Liste, wenn du etwas nochmals ausprobieren möchtest. Die ersten Vorschläge wechseln das Fach, solange es weitere Fächer mit offenen Vorschlägen gibt. Mit «Mehr zeigen» kommen je Liste bis zu sechs weitere dazu. Über «Alle Fächer» kannst du ein Fach auswählen.
+
+## Einen Termin wiederfinden
+
+Mit dem [Übungsplan aus dem Matheatelier](uebungstermine.md) findest du nach der Pause eine ähnliche Frage mit anderen Zahlen. Dein eigenes Tagesziel kannst du hier fortsetzen oder zum gewählten Zeitpunkt neu öffnen. Nach einer Kurzaufgabe siehst du «Mit einer anderen Aufgabe ausprobieren» in einem eigenen Abschnitt. Dieser Zeitpunkt kann sich vom Termin der Kurzaufgabe unterscheiden. Hast du für dieselbe Kurzaufgabe noch eine Korrektur offen, kannst du zuerst dort weitermachen.
 
 ## Eine zusätzliche Übung fortsetzen
 
-In [22 Lernstationen](anschluss.md) führt ein eigener Knopf bei Bedarf direkt zum Thema. Nach der ersten bestätigten Handlung steht der Weg unter «Weiterlernen». Sobald alle drei Antworten abgegeben sind, wechselt er nach 24 Stunden Gerätezeit zu «Wiederholen». Beim Einstieg kannst du zuerst selbst probieren oder die frühere Wahl ansehen. Dein Stationsversuch bleibt davon getrennt.
+In [22 Lernstationen](anschluss.md) führt ein eigener Knopf bei Bedarf direkt zum Thema. Nach der ersten bestätigten Handlung steht der Weg unter «Weiterlernen». Hast du alle drei Antworten abgegeben, erscheint nach 24 Stunden Gerätezeit der Vorschlag zum Wiederholen. Bei einer zurückgestellten Uhr kann sich dieser Termin verschieben. Beim Einstieg kannst du zuerst selbst probieren oder die frühere Wahl ansehen. Dein Stationsversuch bleibt davon getrennt.
 
 Die [freiwillige Zusatzfrage](weiterueben.md) am Ende wird beim Verlassen geschlossen. Dafür entsteht kein eigener Termin.
 
