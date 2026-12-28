@@ -49,6 +49,25 @@ struct SymbolFormTests {
         }
     }
 
+    @Test func neunMitRundemFussBrauchtEinenGeschlossenenKopf() {
+        let neun: [(Double, Double)] = [
+            (80,25),(74,9),(60,1),(44,0),(26,10),(19,25),(21,42),(35,54),
+            (53,56),(72,47),(80,27),(79,56),(73,79),(59,95),(40,100),(22,92)
+        ]
+        let offen = Array(neun.dropFirst(4))
+        for neigung in [-0.2, 0.0, 0.2] {
+            for rückwärts in [false, true] {
+                for art in [ExpectedSymbols.digits, .digitsAndOperators] {
+                    let ganz = feld(neun, neigung: neigung, rückwärts: rückwärts)
+                    let teil = feld(offen, neigung: neigung, rückwärts: rückwärts)
+                    #expect(leser.suggest(ganz, expected: art) == "9")
+                    #expect(leser.suggest(teil, expected: art) == nil)
+                    #expect(leser.suggest([ganz, teil], expected: art) == nil)
+                }
+            }
+        }
+    }
+
     @Test func offeneBoegenUndSchraegeEckenBleibenOhneLesart() {
         let rand: [(Double, Double)] = [
             (0,0),(25,0),(55,0),(55,25),(55,50),(55,75),(55,100),

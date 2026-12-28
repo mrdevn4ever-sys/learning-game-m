@@ -12,7 +12,7 @@ public struct DigitReader: Sendable {
 
     /// Eine zweite Messung darf nur einen bislang unpassenden Linienverlauf
     /// prüfen. Ungültige Eingaben und konkurrierende Lesarten bleiben offen.
-    func read(_ input: StrokeInput) -> (digit: Int?, canDenoise: Bool) {
+    func read(_ input: StrokeInput, mitRundemFuss: Bool = false) -> (digit: Int?, canDenoise: Bool) {
         guard let ink = Self.normalise(input) else { return (nil, false) }
 
         // Alle mehrteiligen Ziffern im Katalog bilden eine zusammenhängende
@@ -32,6 +32,9 @@ public struct DigitReader: Sendable {
             let distance = model.distance(to: ink)
             scores[model.digit] = min(scores[model.digit], distance)
         }
+        if mitRundemFuss && ink.count == 1 {
+            scores[9] = min(scores[9], Self.neunMitRundemFuss.distance(to: ink))
+        }
         guard let best = scores.indices.min(by: { scores[$0] < scores[$1] }),
               scores[best] <= 0.115 else { return (nil, true) }
         guard scores.indices.allSatisfy({ $0 == best || scores[$0] - scores[best] > 0.045 })
@@ -49,11 +52,11 @@ public struct DigitReader: Sendable {
               let oben = roh.map(\.y).min(), let unten = roh.map(\.y).max(),
               (0.36...0.95).contains((rechts - links) / (unten - oben)) else { return nil }
         var möglich = Set<Int>()
-        for neigung in [-0.25, -0.125, 0.125, 0.25] {
+        for neigung in [-0.25, -0.125, 0.0, 0.125, 0.25] {
             let punkte = roh.map { p in
                 StrokePoint(x: p.x + neigung * (p.y - (oben + unten) / 2), y: p.y, elapsed: p.elapsed)
             }
-            if let n = suggest(StrokeInput(strokes: [punkte])) { möglich.insert(n) }
+            if let n = read(StrokeInput(strokes: [punkte]), mitRundemFuss: true).digit { möglich.insert(n) }
         }
         if linie.schliesstAcht { möglich.insert(8) }
         guard möglich.count == 1, let n = möglich.first, [0, 6, 8, 9].contains(n) else { return nil }
@@ -265,6 +268,13 @@ public struct DigitReader: Sendable {
             }
         }
     }
+
+    // Der Abstrich läuft als Bogen nach links aus. Nur als zusätzliche
+    // Schreibweise der zweiten Ansicht, mit derselben Schleifenprüfung.
+    private static let neunMitRundemFuss = Model(9, [
+        (29,23),(25,10),(13,2),(-2,0),(-18,6),(-28,21),(-29,36),(-20,50),
+        (-4,56),(12,52),(25,40),(29,24),(29,51),(26,71),(16,89),(0,99),(-16,100),(-28,93)
+    ])
 
     private static let models = [
         Model(0, [(0,0),(18,7),(30,24),(33,50),(29,77),(17,94),(0,100),(-18,94),(-30,75),(-33,50),(-30,25),(-18,6),(0,0)]),
