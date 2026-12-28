@@ -12,8 +12,22 @@ extension Schriftleser {
         guard expected == .digitsAndOperators ||
                 SymbolReader().suggest(input, expected: .digitsAndOperators) == nil,
               let spur = Schriftraster.spur(input) else { return nil }
-        guard let ziel = entscheid(spur, eindeutig), expected == .digitsAndOperators || Int(ziel) != nil else { return nil }
-        return geprüft(input, ziel, expected)
+        let raster = entscheid(spur, eindeutig)
+        var möglich = Schreibformen.lesarten(input)
+        if let ziel = raster, let text = geprüft(input, ziel, expected) {
+            möglich.insert(text)
+        }
+        guard möglich.count == 1, let wahl = möglich.first,
+              expected == .digitsAndOperators || Int(wahl) != nil,
+              raster == nil || raster == wahl else { return nil }
+        // Auch ein geometrisch geschlossener Bogen braucht Unterstützung
+        // in der ursprünglichen Form mit der noch vorhandenen Lücke.
+        let belegt = entscheid(spur) { werte in
+            let eigene = zip(Schriftraster.vorlagen, werte)
+                .filter { $0.0.0 == wahl }.map { $0.1 }.max() ?? -1
+            return eigene >= 0.66 && eigene >= (werte.max() ?? 1) - 0.07
+        }
+        return belegt ? wahl : nil
     }
 
     /// Nur eine klare, bereits in der unveränderten Tinte sichtbare

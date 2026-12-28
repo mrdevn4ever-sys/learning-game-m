@@ -1,5 +1,6 @@
+import Foundation
 import InputKit
-import RecognitionKit
+@testable import RecognitionKit
 import Testing
 
 @Suite
@@ -93,5 +94,57 @@ struct UnterbruchTests {
             #expect(Schriftleser.lesen(spur, expected: .digits) == nil)
             #expect(Schriftleser.lesen(spur, expected: .digitsAndOperators) == nil)
         }
+    }
+
+    @Test func rascherAussetzerUndLangsameLinien() {
+        let a = linie(20, 0, 20, 44, punkte: 16)
+        let b = linie(20, 56, 20, 100, punkte: 16)
+        let zügig = StrokeInput(strokes: [a, b].map { spur in
+            spur.map { StrokePoint(x: $0.x, y: $0.y, elapsed: $0.elapsed / 2) }
+        })
+        #expect(Schriftleser.lesen(zügig, expected: .digits) == "1")
+        let langsam = StrokeInput(strokes: [a, b].map { spur in
+            spur.map { StrokePoint(x: $0.x, y: $0.y, elapsed: 6 * $0.elapsed) }
+        })
+        #expect(Schriftleser.lesen(langsam, expected: .digits) == nil)
+    }
+
+    private var oval: [StrokePoint] {
+        (0...48).map { i in
+            let winkel = Double(i) * Double.pi / 24
+            return StrokePoint(x: 26 + 26 * cos(winkel), y: 26 + 26 * sin(winkel),
+                               elapsed: Double(i) / 80)
+        }
+    }
+
+    @Test func neunMitEigenemAbstrich() {
+        let stab = linie(52, 12, 52, 100)
+        for paar in [[oval, stab], [stab, oval]] {
+            let neun = StrokeInput(strokes: paar)
+            #expect(Schreibformen.lesarten(neun) == ["9"])
+            #expect(Schriftleser.lesen(neun, expected: .digits) == "9")
+        }
+    }
+
+    @Test func nurEinPassenderStabDarfAnsOval() {
+        for x in [0.0, 26, 66] {
+            let bild = StrokeInput(strokes: [oval, linie(x, 0, x, 100)])
+            #expect(!Schreibformen.lesarten(bild).contains("9"))
+            #expect(Schriftleser.lesen(bild, expected: .digits) != "9")
+        }
+    }
+
+    @Test func schleifeMitEchterKreuzung() {
+        let weg: [(Double, Double)] = [(4,18),(17,2),(34,0),(52,8),(57,24),
+                                        (49,43),(34,57),(12,75),(2,91),(8,100),
+                                        (22,82),(0,87),(25,96),(60,94)]
+        var punkte: [StrokePoint] = []
+        for (a,b) in zip(weg, weg.dropFirst()) {
+            for p in linie(a.0, a.1, b.0, b.1, punkte: 6) {
+                punkte.append(StrokePoint(x: p.x, y: p.y, elapsed: Double(punkte.count) / 100))
+            }
+        }
+        #expect(Schreibformen.lesarten(StrokeInput(strokes: [punkte])).contains("2"))
+        #expect(!Schreibformen.lesarten(StrokeInput(strokes: [Array(punkte.prefix(54))])).contains("2"))
     }
 }
