@@ -9,6 +9,69 @@ public struct Wortpaar: Sendable, Equatable, Identifiable {
 
     public enum Abgleich: Equatable, Sendable { case leer, passend, schreibweise, vergleichen }
 
+    // Eine andere Wortbedeutung soll nicht als kleiner Schreibfehler gelten.
+    private static let andereWörter: [String: Set<String>] = [
+        "sur": ["sûr"], "où": ["ou"], "ferme": ["fermé"]
+    ]
+
+    /// Gleichbedeutende Formen im Lernkontext. Keine automatische
+    /// Anerkennung anderer Wortarten oder bloss ähnlicher Schreibweisen.
+    public var weitereFormen: [String] {
+        switch (original, deutsch) {
+        case ("jump", "springe"): ["spring", "hüpf", "hüpfe"]
+        case ("clap", "klatsche"): ["klatsch"]
+        case ("touch", "berühre"): ["berühr"]
+        case ("half past", "dreissig Minuten nach"): ["eine halbe Stunde nach", "30 Minuten nach"]
+        case ("turn left", "biege links ab"): ["bieg links ab"]
+        case ("turn right", "biege rechts ab"): ["bieg rechts ab"]
+        case ("go straight", "geh geradeaus"): ["gehe geradeaus"]
+        case ("again", "noch einmal"): ["nochmals", "noch mal"]
+        case ("we boarded", "wir stiegen ein"): ["wir sind eingestiegen"]
+        case ("we bought", "wir kauften"): ["wir haben gekauft"]
+        case ("un vélo", "ein Velo"): ["ein Fahrrad"]
+        case ("montre", "zeige"): ["zeig"]
+        case ("ferme", "schliesse"): ["schliess"]
+        case ("à midi", "um zwölf Uhr mittags"): ["um zwölf Uhr am Mittag", "um zwölf mittags"]
+        case ("tourne", "biege ab"): ["bieg ab"]
+        case ("tu peux répéter", "kannst du wiederholen"): ["kannst du das wiederholen", "kannst du das noch einmal sagen"]
+        case ("avant de rentrer", "vor der Heimkehr"): ["vor der Rückkehr", "vor dem Heimgehen"]
+        case ("près du lac", "in der Nähe des Sees"): ["nahe beim See", "in der Nähe vom See"]
+        default: []
+        }
+    }
+
+    public var merkhilfe: String? {
+        switch original {
+        case "half past":
+            "«Half past two» heisst «halb drei». Starte bei zwei Uhr und gehe eine halbe Stunde weiter. Es ist 2.30 Uhr. Auf Deutsch nennen wir schon die nächste Stunde."
+        case "turn left", "turn right":
+            "«Bieg» und «biege» passen beide. Zeige mit der Hand die Richtung. Links heisst «left», rechts heisst «right»."
+        case "jump":
+            "«Spring!» und «Springe!» fordern dich zur gleichen Bewegung auf."
+        case "hat":
+            "In «a hat» ist «hat» ein Kleidungsstück. Im deutschen Satz «Sie hat einen Hut» ist «hat» ein Verb."
+        case "montre":
+            "«Montre ta main» fordert dich auf, deine Hand zu zeigen. «La montre» bezeichnet eine Uhr."
+        case "ferme":
+            "«Ferme la porte» heisst «Schliess die Tür». «La ferme» bezeichnet einen Bauernhof. «Fermé» bedeutet «geschlossen»."
+        case "le livre":
+            "«Le livre» ist das Buch. Der Artikel ändert die Bedeutung. «Une livre» kann ein Pfund sein."
+        case "sur":
+            "«Sur la table» heisst «auf dem Tisch». «Sûr» mit dem kleinen Dach bedeutet «sicher»."
+        case "où":
+            "«Où» fragt nach dem Ort. «Ou» ohne Akzent bedeutet «oder»."
+        case "il reste":
+            "«Il reste une place» heisst «Es bleibt ein Platz». Bei «Il reste deux places» sind es zwei. Auf Deutsch sagen wir dann «Es bleiben zwei Plätze»."
+        case "tu peux répéter":
+            "Wenn du etwas nicht verstanden hast, frag «Tu peux répéter?» Auf Deutsch kannst du sagen «Kannst du das noch einmal sagen?»"
+        case "avant de rentrer":
+            "Das Wort «avant» zeigt, was zuerst kommt. «Avant de rentrer, je joue» heisst «Bevor ich nach Hause gehe, spiele ich»."
+        case "part":
+            "«Le bateau part» heisst «Das Schiff fährt ab». Ein Schiff am Steg kann auch «ablegen»."
+        default: nil
+        }
+    }
+
     public func prüfe(_ eingabe: String, aufDeutsch: Bool) -> Abgleich {
         func normal(_ text: String) -> String {
             text.lowercased().replacingOccurrences(of: "’", with: "'")
@@ -19,6 +82,8 @@ public struct Wortpaar: Sendable, Equatable, Identifiable {
         guard !ist.isEmpty else { return .leer }
         let soll = normal(aufDeutsch ? deutsch : original)
         if ist == soll { return .passend }
+        if aufDeutsch && weitereFormen.contains(where: { normal($0) == ist }) { return .passend }
+        if !aufDeutsch && Self.andereWörter[soll]?.contains(ist) == true { return .vergleichen }
         if ist.compare(soll, options: [.diacriticInsensitive], locale: Locale(identifier: "de_CH")) == .orderedSame {
             return .schreibweise
         }

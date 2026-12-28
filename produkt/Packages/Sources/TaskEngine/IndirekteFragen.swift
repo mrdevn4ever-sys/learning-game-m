@@ -3,6 +3,20 @@
 /// genaue Wortlaut hält Verneinungen, Einschränkungen und Zahlen fest.
 /// Die Antworten und ihre Belege stehen ausschliesslich auf der Karte.
 extension Wissenskarte {
+    /// Häufige Fragen ohne Verweis auf einen vorangegangenen Satz.
+    static let weitereFragen: [String: [(String, Fragefaden.Sicht)]] = [
+        "wortart-nomen": [("ob nur Wörter für Dinge, die ich anfassen kann, Nomen sind", .irrtum)],
+        "wetter-klima": [("warum man das Wetter viele Jahre beobachten muss, um das Klima zu beschreiben", .warum)],
+        "geschichte-quelle": [("wie ein alter Gegenstand zu einer historischen Quelle wird", .warum)],
+        "stoffe-glas": [("ob eine blaue Flasche zum Weissglas gehört, wenn man Altglas nach drei Farben trennt", .irrtum)],
+        "flaeche-rand": [("ob es für den Umfang eines Rechtecks reicht, die Längen zweier benachbarter Seiten zu addieren", .irrtum)],
+        "flaeche-rechteck": [("ob ein Rechteck mit grösserem Umfang immer auch eine grössere Fläche hat", .irrtum)],
+        "bern-aareschlaufe": [("ob man in jeder Richtung die Aare überqueren müsste, um die Berner Altstadt zu verlassen", .irrtum)],
+        "satz-zweit": [("ob das Verb in einem Aussagesatz immer das zweite Wort sein muss", .irrtum)],
+        "satz-klammer": [("ob «räume» und «auf» in «Ich räume mein Zimmer auf» zwei verschiedene Tätigkeiten sind", .irrtum)],
+        "alpen-wassen": [("ob in Wassen drei genau gleiche Kirchen nebeneinander stehen", .irrtum)]
+    ]
+
     static let indirekt: [String: (frage: String, irrtum: String)] = [
         "natur-tag": (
             "warum es Tag und Nacht gibt",
@@ -305,7 +319,7 @@ extension Wissenskarte {
             "ob der Durchschnitt schon in der Liste vorkommen muss"
         ),
         "wortart-nomen": (
-            "warum ich «Freude» gross schreibe, obwohl ich sie nicht anfassen kann",
+            "warum ich «Freude» grossschreibe, obwohl ich sie nicht anfassen kann",
             "ob nur Dinge, die ich anfassen kann, Nomen sind"
         ),
         "wortart-verb": (

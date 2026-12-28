@@ -29,6 +29,18 @@ struct IndirekteFragenTests {
         #expect(formen.count == 240)
     }
 
+    @Test func weitereFormenOhneVerweisAufEinFrueheresBeispiel() throws {
+        #expect(Wissenskarte.weitereFragen.count == 10)
+        for (id, formen) in Wissenskarte.weitereFragen {
+            let karte = try #require(Wissensbibliothek.karten.first { $0.id == id })
+            for (frage, sicht) in formen {
+                let fund = Self.anfang.auskunft("Ich möchte wissen, " + frage + ".")
+                #expect(fund.faden == Fragefaden(karte, sicht: sicht), "\(id)")
+                #expect(fund.vorschläge.isEmpty)
+            }
+        }
+    }
+
     @Test func gleichesThemaMitUnterschiedlicherAbsicht() throws {
         let l = Self.anfang
         for frage in ["Ich frage mich, warum es Tag und Nacht gibt.",

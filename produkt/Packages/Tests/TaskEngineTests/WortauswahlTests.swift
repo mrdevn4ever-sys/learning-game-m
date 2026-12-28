@@ -10,6 +10,61 @@ struct WortauswahlTests {
         return t.titel
     }
 
+    @Test func gleichwertigeFormulierungenBeimUebenUndNachschlagen() {
+        var varianten = 0
+        var paare = 0
+        var hilfen = Set<String>()
+        var anzahl = 0
+        for (fach, ort) in [(Reisefach.englisch, Reisekanton.luzern), (.franzoesisch, .bern)] {
+            let suche = Lernsuche(kanton: ort, stufe: 6)
+            for stufe in 3...6 {
+                for lektion in Lernmaterial.themen(fach: fach, stufe: stufe, kanton: ort) {
+                    for w in Wortschatz.für(lektion.id) {
+                        anzahl += 1
+                        if let t = w.merkhilfe {
+                            #expect(!t.isEmpty)
+                            hilfen.insert(w.original)
+                        }
+                        if !w.weitereFormen.isEmpty { paare += 1 }
+                        let formen = Set(w.weitereFormen)
+                        #expect(formen.count == w.weitereFormen.count)
+                        #expect(!formen.contains(w.deutsch))
+                        for form in formen {
+                            varianten += 1
+                            #expect(w.prüfe(form, aufDeutsch: true) == .passend)
+                            #expect(w.prüfe(form, aufDeutsch: false) != .passend)
+                            #expect(w.prüfe("nicht " + form, aufDeutsch: true) == .vergleichen)
+                            let anfrage = "Wie heisst \(form) auf \(fach.titel)?"
+                            let e = suche.frage(anfrage)
+                            let t: [Lernsuche.Treffer]
+                            switch e {
+                            case .gefunden(let fund): t = [fund]
+                            case .nachfragen(let liste): t = liste
+                            default: t = []
+                            }
+                            #expect(t.contains { $0.art == .wort(w) }, "\(anfrage)")
+                        }
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 219 && paare == 18 && varianten == 26 && hilfen.count == 14)
+    }
+
+    @Test func bedeutungswechselIstKeinFluechtigkeitsfehler() throws {
+        for (id, original, anders) in [("franzoesisch-4-ort-v1", "sur", "sûr"),
+                                       ("franzoesisch-5-ville-zusatz", "où", "ou"),
+                                       ("franzoesisch-4-ecole-zusatz", "ferme", "fermé")] {
+            let w = try #require(Wortschatz.für(id).first { $0.original == original })
+            #expect(w.prüfe(anders, aufDeutsch: false) == .vergleichen)
+            #expect(w.merkhilfe?.lowercased().contains("«" + anders + "»") == true)
+        }
+        let uhr = try #require(Wortschatz.für("englisch-5-uhr-v1").first { $0.original == "half past" })
+        #expect(uhr.merkhilfe?.contains("halb drei") == true)
+        #expect(uhr.prüfe("halb", aufDeutsch: true) == .vergleichen)
+        #expect(uhr.prüfe("eine halbe Stunde vor", aufDeutsch: true) == .vergleichen)
+    }
+
     @Test func artikelUndWortartBleibenErhalten() {
         let be = Self.bern
         for frage in ["Was heisst la montre auf Deutsch?", "Was heisst auf Deutsch «la ferme»?",

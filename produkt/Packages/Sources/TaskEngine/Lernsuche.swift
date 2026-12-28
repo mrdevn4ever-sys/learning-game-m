@@ -135,7 +135,7 @@ public struct Lernsuche: Sendable {
                     begriffe.formUnion(text)
                     for paar in Wortschatz.für(l.id) {
                         let treffer = Treffer(lektion: l, art: .wort(paar))
-                        for ausdruck in [paar.original, paar.deutsch] {
+                        for ausdruck in [paar.original, paar.deutsch] + paar.weitereFormen {
                             let teile = Self.teile(ausdruck)
                             begriffe.formUnion(teile)
                             let key = Self.wortschlüssel(teile)
@@ -328,7 +328,9 @@ public struct Lernsuche: Sendable {
         let paare = kandidaten.filter { fund in
             guard case .wort(let paar) = fund.art else { return false }
             if let sprache, fund.lektion.fach != sprache { return false }
-            if !alle.contains("deutsch"), Self.passt(eingabe, zu: paar.deutsch, deutsch: true) { return true }
+            if !alle.contains("deutsch"), ([paar.deutsch] + paar.weitereFormen).contains(where: {
+                Self.passt(eingabe, zu: $0, deutsch: true)
+            }) { return true }
             return sprache == nil && Self.passt(eingabe, zu: paar.original, deutsch: false)
         }
         var bekannt = Set<String>()

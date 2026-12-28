@@ -53,7 +53,10 @@ struct HausnachschlagTests {
                 let b = blatt(text, suche)
                 let h = try #require(Lernsuche.Hausfund(b, in: suche))
                 let a = try #require(h.öffnen(suche.ort, suche.klasse))
-                #expect(h.titel.contains("wählen") && a.faden == nil)
+                #expect(h.titel.contains("wählen") && a.faden == nil, "\(text)")
+                #expect(a.vorschläge.isEmpty && a.bild == nil)
+                #expect(suche.auskunft(text).antwort == a.antwort)
+                #expect(suche.auskunft("Was bedeutet Teiler?").faden?.karte?.id == "zahlreihe-teiler")
                 guard case .nachfragen(let liste) = a.antwort else {
                     Issue.record("Keine Rückfrage zu \(text)")
                     continue

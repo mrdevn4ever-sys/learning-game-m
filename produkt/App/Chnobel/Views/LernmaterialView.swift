@@ -876,6 +876,14 @@ private struct Sprachkarten: View {
                     if offen {
                         Text(wort.original + " — " + wort.deutsch)
                             .font(.headline).accessibilityIdentifier("wort-paar")
+                        if !wort.weitereFormen.isEmpty {
+                            Text("So geht es auch auf Deutsch")
+                                .font(.subheadline.bold())
+                            ForEach(wort.weitereFormen, id: \.self) { form in Text(form) }
+                        }
+                        if let hilfe = wort.merkhilfe {
+                            Text(hilfe).accessibilityIdentifier("wort-merkregel")
+                        }
                     } else {
                         Button("Wortpaar zeigen") { prüfung = nil; offen = true }.frame(minHeight: 44)
                     }

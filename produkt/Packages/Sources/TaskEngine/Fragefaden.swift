@@ -137,6 +137,9 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
             if let neben = indirekt[karte.id] {
                 sätze += [(neben.frage, .warum), (neben.irrtum, .irrtum)]
             }
+            if let zusatz = weitereFragen[karte.id] {
+                sätze.append(contentsOf: zusatz)
+            }
             for (frage, sicht) in sätze {
                 eintragen(frage, karte, sicht)
                 let wörter = Lernsuche.teile(frage)
@@ -530,6 +533,12 @@ public extension Lernsuche {
     /// Zusammenhang vor jeder Fortsetzung. Mehrdeutigkeit erfordert Auswahl.
     func auskunft(_ text: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let basis = grundauskunft(text, nach: vorher)
+        // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
+        // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des
+        // Verbs gehen einem Tippvorschlag und einem ähnlichen Bild vor.
+        if case .nachfragen(let liste) = basis.antwort, liste.contains(where: { $0.art == .bildTeilen }) {
+            return basis
+        }
         let korrektur: Bool
         guard basis.vergleich == nil, !basis.fortsetzung, (1...6).contains(klasse) else { return basis }
         switch basis.antwort {
@@ -553,6 +562,9 @@ public extension Lernsuche {
         default: return Auskunft(fund.antwort)
         }
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
+        if case .nachfragen(let liste) = fund.antwort, liste.contains(where: { $0.art == .bildTeilen }) {
+            return Auskunft(fund.antwort)
+        }
         if let vergleich = Kartenvergleich.suchen(text),
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)

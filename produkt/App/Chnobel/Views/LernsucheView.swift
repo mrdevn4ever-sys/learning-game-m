@@ -504,6 +504,9 @@ private struct Fundstelle: View {
             if fund.art == .bildTeilen {
                 Text("Zum Beispiel möchte ein Kind auf dem Klassenfoto nicht im Gruppenchat zu sehen sein. Dann schickst du es nicht weiter.")
             } else if case .wort(let paar) = fund.art {
+                if let hilfe = paar.merkhilfe {
+                    Text(hilfe).accessibilityIdentifier("lernsuche-merkregel")
+                }
                 DisclosureGroup("In der anderen Richtung") {
                     Text("Was heisst «\(paar.deutsch)» auf \(fund.lektion.fach.titel)?")
                     Text(paar.original).font(.headline)
