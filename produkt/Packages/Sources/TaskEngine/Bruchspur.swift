@@ -69,3 +69,20 @@ public struct Bruchspur: Sendable, Equatable {
         return zeilen.joined(separator: "\n")
     }
 }
+
+public extension Bruchspur {
+    enum Weiter: Sendable, Equatable {
+        case einteilung
+        case schritt(Int)
+        case ergebnis
+    }
+
+    /// Erst nach dem Aufdecken des gemeinsamen Nenners steht die optionale
+    /// Streifenhilfe im Vordergrund. Die Einteilung bleibt eine eigene Wahl.
+    func weiter(nach index: Int, in rechnung: Bruchwerkstatt) -> Weiter? {
+        guard fertig, rechnung.schritte.indices.contains(index) else { return nil }
+        if index + 1 == rechnung.schritte.count { return .ergebnis }
+        if index == 0 && gezeigt && rechnung.gleichnamig != nil { return .einteilung }
+        return .schritt(index + 1)
+    }
+}

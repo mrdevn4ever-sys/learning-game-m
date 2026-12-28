@@ -190,3 +190,17 @@ public struct Stellenblatt: Sendable, Equatable {
         }
     }
 }
+
+/// Erste Meldungen einer leeren Fläche sind keine Korrektur an einer
+/// getippten Zahl. Das Wegwischen echter Striche muss dagegen ankommen.
+/// Es wird kein Bild gespeichert.
+public struct Strichwechsel: Sendable, Equatable {
+    private var leer: Bool
+
+    public init(leer: Bool) { self.leer = leer }
+
+    public mutating func übernehmen(leer neu: Bool) -> Bool {
+        defer { leer = neu }
+        return !leer || !neu
+    }
+}

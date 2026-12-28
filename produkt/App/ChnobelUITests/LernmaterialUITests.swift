@@ -3926,7 +3926,14 @@ final class LernmaterialUITests: XCTestCase {
         tippe("mess-start", app)
         tippe("mess-direkt", app)
         tippe("mess-blatt-antwort", app)
-        wertZiffer(6, app)
+        tippe("wert-taste-6", app)
+        let bestätigen = finde("wert-bestaetigen", app)
+        XCTAssertTrue(freilegen(bestätigen, "wert-bestaetigen", app))
+        tippe(bestätigen, "wert-bestaetigen", app)
+        let feld = finde("wert-feld-0", app)
+        let gesetzt = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Bestätigt'"), object: feld)
+        XCTAssertEqual(XCTWaiter.wait(for: [gesetzt], timeout: 8), .completed)
+        XCTAssertEqual(finde("wert-folge", app).label, "6")
         tippe("wert-trennen", app)
         wertZiffer(2, app)
         XCTAssertFalse(element("wert-uebernehmen", app).exists)
@@ -4167,6 +4174,9 @@ final class LernmaterialUITests: XCTestCase {
         let dritte = app.buttons["3. Klasse"]
         XCTAssertTrue(dritte.waitForExistence(timeout: 8))
         dritte.tap()
+        warteAufText("lernreise-sprachen", "Englisch", app)
+        XCTAssertEqual(finde("lernreise-sprachen", app).value as? String, "Luzern · 3. Klasse")
+        XCTAssertTrue(element("lernreise-profilwechsel", app).waitForNonExistence(timeout: 8))
         tippe("lernreise-material", app)
         tippe("lernen-fach-englisch", app)
         tippe("lernen-post-englisch-3-post-v1", app)
@@ -4606,11 +4616,18 @@ final class LernmaterialUITests: XCTestCase {
     }
 
     @MainActor private func bruchschritt(_ zahl: String, _ app: XCUIApplication) {
-        eingeben("bruch-antwort", zahl, app)
+        let feld = app.textFields["bruch-antwort"]
+        XCTAssertTrue(finde("bruch-antwort", app).exists)
+        XCTAssertTrue(feld.waitForExistence(timeout: 8))
+        tippe(feld, "bruch-antwort", app)
+        feld.typeText(zahl)
+        let wert = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", zahl), object: feld)
+        XCTAssertEqual(XCTWaiter.wait(for: [wert], timeout: 8), .completed)
         tippe("bruch-pruefen", app)
         XCTAssertTrue(finde("bruch-erklaerung", app).exists)
         XCTAssertFalse(element("bruch-hinweis", app).exists)
         tippe("bruch-weiter", app)
+        XCTAssertTrue(element("bruch-weiter", app).waitForNonExistence(timeout: 8))
     }
 
     @MainActor private func bruchbilanz(_ app: XCUIApplication) -> String {

@@ -76,8 +76,14 @@ struct BruchwerkstattView: View {
                 }
             }
             .onChange(of: sprung) {
-                if phase == .active && rechnung != nil {
-                    scroll.scrollTo(abschnitt, anchor: .top)
+                let anfrage = sprung, durchgang = versuch
+                let ort = abschnitt
+                Task { @MainActor in
+                    // Die neue Zeile wird nach dem Entfernen der Erklärung aufgebaut.
+                    await Task.yield()
+                    guard phase == .active, rechnung != nil, anfrage == sprung,
+                          durchgang == versuch, ort == abschnitt else { return }
+                    scroll.scrollTo(ort, anchor: .top)
                 }
             }
             .onChange(of: versuch) {
@@ -270,21 +276,20 @@ private struct Bruchweg: View {
 
     private func schritt(_ index: Int) -> some View {
         Section {
-            SchrittProbieren(schritt: rechnung.schritte[index], letzter: index + 1 == rechnung.schritte.count,
+            SchrittProbieren(schritt: rechnung.schritte[index], index: index, letzter: index + 1 == rechnung.schritte.count,
                              schreibziel: $schreibziel) { stand in
-                guard nummer == index, let beendet = stand.abgeschlossen(eingeteilt: eingeteilt) else { return }
+                guard nummer == index, let beendet = stand.abgeschlossen(eingeteilt: eingeteilt),
+                      let ziel = beendet.weiter(nach: index, in: rechnung) else { return }
                 spuren.append(beendet)
                 eingeteilt = erweitert
-                if nummer == rechnung.schritte.count {
-                    zeige("bruch-schluss")
-                } else if nummer == 1 && rechnung.gleichnamig != nil {
-                    zeige("bruch-einteilung")
-                } else {
-                    zeige("bruch-schritt")
+                switch ziel {
+                case .ergebnis: zeige("bruch-schluss")
+                case .einteilung: zeige("bruch-einteilung")
+                case .schritt(let nächster): zeige("bruch-schritt-\(nächster)")
                 }
             }.id("bruch-teil-\(index)")
         } header: {
-            Text("Schritt \(index + 1) von \(rechnung.schritte.count)").id("bruch-schritt")
+            Text("Schritt \(index + 1) von \(rechnung.schritte.count)")
         }
     }
 
@@ -325,6 +330,7 @@ private struct Bruchweg: View {
 @MainActor
 private struct SchrittProbieren: View {
     let schritt: Bruchwerkstatt.Schritt
+    let index: Int
     let letzter: Bool
     @Binding var schreibziel: BruchEingabe.Ziel?
     let weiter: (Bruchspur) -> Void
@@ -337,6 +343,7 @@ private struct SchrittProbieren: View {
 
     var body: some View {
         Text(schritt.titel).font(.headline)
+            .id("bruch-schritt-\(index)")
             .accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus)
             .onAppear { fokus = true }

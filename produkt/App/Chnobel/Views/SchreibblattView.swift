@@ -126,7 +126,7 @@ struct SchreibblattView: View {
         return VStack(spacing: 8) {
             AngepasstesZiffernfeld(original: pages[index].drawing) { value in
                 // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
-                guard pages[index].id == id, pages[index].drawing != value else { return }
+                guard pages.indices.contains(index), pages[index].id == id, pages[index].drawing != value else { return }
                 // Keine Strichlisten während der Geste für die Aktualisierung
                 // der Schaltflächen erstellen. Erst «Ziffer lesen» benötigt sie.
                 pages[index].drawing = value
@@ -302,7 +302,9 @@ struct Ziffernfeld: UIViewRepresentable {
         return view
     }
 
-    func makeCoordinator() -> Coordinator { Coordinator(changed: changed) }
+    func makeCoordinator() -> Coordinator {
+        Coordinator(leer: original?.bounds.isEmpty ?? true, changed: changed)
+    }
 
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
         context.coordinator.changed = changed
@@ -317,10 +319,17 @@ struct Ziffernfeld: UIViewRepresentable {
     final class Coordinator: NSObject, PKCanvasViewDelegate {
         var changed: (PKDrawing) -> Void
 
-        init(changed: @escaping (PKDrawing) -> Void) { self.changed = changed }
+        private var wechsel: Strichwechsel
+
+        init(leer: Bool, changed: @escaping (PKDrawing) -> Void) {
+            wechsel = Strichwechsel(leer: leer)
+            self.changed = changed
+        }
 
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            changed(canvasView.drawing)
+            let zeichnung = canvasView.drawing
+            guard wechsel.übernehmen(leer: zeichnung.bounds.isEmpty) else { return }
+            changed(zeichnung)
         }
     }
 }
@@ -498,7 +507,7 @@ struct Rechenblatt: View {
         return VStack(spacing: 10) {
             Text("Feld \(i + 1) von \(blatt.fields.count)").font(.headline)
             AngepasstesZiffernfeld(original: felder[i].original, breit: true) { wert in
-                guard i == blatt.active, id == felder[i].id,
+                guard i == blatt.active, felder.indices.contains(i), id == felder[i].id,
                       wert != felder[i].original else { return }
                 felder[i].original = wert
                 felder[i].zifferGezeigt = false

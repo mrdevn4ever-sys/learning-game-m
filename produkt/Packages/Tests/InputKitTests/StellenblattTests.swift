@@ -341,4 +341,82 @@ struct StellenblattTests {
         ohneGanze.removeLast()
         #expect(ohneGanze.canAdd && !ohneGanze.canSplit)
     }
+
+    @Test func ersteLeermeldungBehaeltDieGetippteZifferUndIhreBestaetigung() {
+        for art in arten + [.bruchaufgabe, .bruchwert] {
+            for zahl in 0...9 {
+                var blatt = Stellenblatt(art)
+                var meldung = Strichwechsel(leer: true)
+                blatt.choose(String(zahl))
+                for bestätigt in [false, true] {
+                    if bestätigt { blatt.confirm() }
+                    for _ in 0..<3 {
+                        if meldung.übernehmen(leer: true) { blatt.drawingChanged(at: 0) }
+                        #expect(blatt.current.choice == String(zahl))
+                        #expect(blatt.current.confirmed == bestätigt)
+                        if art == .geld { #expect(blatt.canSplit == bestätigt) }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func zeichnenUndWegwischenHebenDieBestaetigungWeiterhinAuf() {
+        for leer in [true, false] {
+            var meldung = Strichwechsel(leer: leer)
+            var blatt = schreiben(.geld, "6", "26")
+            for nächste in [false, false, true] {
+                let geändert = meldung.übernehmen(leer: nächste)
+                #expect(geändert)
+                if geändert { blatt.drawingChanged(at: 2) }
+                #expect(blatt.confirmedText == nil && blatt.current.choice == nil)
+                #expect(blatt.fields[0].confirmed && blatt.fields[1].confirmed)
+                blatt.choose("5")
+                blatt.confirm()
+                #expect(blatt.confirmedText == "6.25")
+            }
+            let doppelt = meldung.übernehmen(leer: true)
+            #expect(!doppelt)
+            var erneut = Strichwechsel(leer: false)
+            let gelöscht = erneut.übernehmen(leer: true)
+            #expect(gelöscht)
+        }
+    }
+
+    @Test func alleRappenKorrekturenErstNachBestaetigungMitLeerenMeldungen() {
+        var anzahl = 0
+        for chf in 0...9 {
+            for zehner in 0...9 {
+                for einer in 0...9 {
+                    for neu in 0...9 {
+                        var b = Stellenblatt(.geld)
+                        var signal = Strichwechsel(leer: true)
+                        b.choose(String(chf))
+                        if signal.übernehmen(leer: true) { b.drawingChanged(at: 0) }
+                        #expect(!b.canSplit)
+                        b.confirm()
+                        if signal.übernehmen(leer: true) { b.drawingChanged(at: 0) }
+                        #expect(b.canSplit)
+                        b.split()
+                        b.choose(String(zehner))
+                        b.confirm()
+                        #expect(b.confirmedText == nil && b.canAdd)
+                        b.add()
+                        b.choose(String(einer))
+                        b.confirm()
+                        #expect(b.confirmedText == "\(chf).\(zehner)\(einer)")
+                        b.drawingChanged(at: 2)
+                        #expect(b.confirmedText == nil)
+                        b.choose(String(neu))
+                        #expect(b.confirmedText == nil)
+                        b.confirm()
+                        if signal.übernehmen(leer: true) { b.drawingChanged(at: 2) }
+                        #expect(b.confirmedText == "\(chf).\(zehner)\(neu)")
+                        anzahl += 1
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 10_000)
+    }
 }

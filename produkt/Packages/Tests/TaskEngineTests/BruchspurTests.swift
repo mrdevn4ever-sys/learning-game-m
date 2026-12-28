@@ -76,4 +76,37 @@ struct BruchspurTests {
             #expect(!text.contains("selbständig"))
         }
     }
+
+    @Test func selbstGeloestFuehrtZuJedemNaechstenSchrittUndDannZumErgebnis() throws {
+        let aufgabe = try Bruchwerkstatt("1/4 + 1/3")
+        let eingaben = ["12", "3", "4", "7"]
+        try #require(aufgabe.schritte.count == eingaben.count)
+        for (i, text) in eingaben.enumerated() {
+            var spur = Bruchspur()
+            #expect(spur.weiter(nach: i, in: aufgabe) == nil)
+            if i == 0 {
+                spur.tippGesehen()
+                #expect(spur.prüfen("7", bei: aufgabe.schritte[i]) == .anders)
+                #expect(spur.weiter(nach: i, in: aufgabe) == nil)
+            }
+            #expect(spur.prüfen(text, bei: aufgabe.schritte[i]) == .passt)
+            let soll: Bruchspur.Weiter = i == 3 ? .ergebnis : .schritt(i + 1)
+            #expect(spur.weiter(nach: i, in: aufgabe) == soll)
+            #expect(!spur.einteilung && !spur.gezeigt)
+        }
+    }
+
+    @Test func streifenNachAufdeckenNurMitPassendemNennerUndOhneAutomatischeHilfe() throws {
+        let aufgabe = try Bruchwerkstatt("1/4 + 1/3")
+        var spur = Bruchspur()
+        spur.aufdecken()
+        #expect(spur.weiter(nach: 0, in: aufgabe) == .einteilung)
+        #expect(!spur.einteilung)
+        #expect(spur.weiter(nach: 1, in: aufgabe) == .schritt(2))
+        #expect(spur.weiter(nach: 3, in: aufgabe) == .ergebnis)
+        #expect(spur.weiter(nach: -1, in: aufgabe) == nil)
+        #expect(spur.weiter(nach: Int.max, in: aufgabe) == nil)
+        let mal = try Bruchwerkstatt("1/2 × 3/4")
+        #expect(spur.weiter(nach: 0, in: mal) == .schritt(1))
+    }
 }
