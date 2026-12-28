@@ -39,6 +39,12 @@ public extension Zielblick {
             if k.selbstVerglichen {
                 dazu.append("Beim eigenen Vergleich · Hilfe \(k.hilfen) von 2." + (k.vorlesen ? " Vorlesen angefragt." : ""))
             }
+            if k.formhinweis && k.abgaben.last?.formhinweis != true {
+                dazu.append("Hinweis zur Antwortform angefragt.")
+            }
+            if k.formhilfe && k.abgaben.last?.formhilfe != true {
+                dazu.append("Übung zur Antwortform angefragt.")
+            }
             if k.klärung.benutzt {
                 if let angabe = k.klärung.angabe { dazu.append("Eigene Angabe · " + angabe.text) }
                 for blatt in k.klärung.blätter {

@@ -136,4 +136,86 @@ struct FormheftTests {
         #expect(a.formhilfe && !b.formhilfe && !a.fertig && !b.fertig)
         #expect(Formübung(auf: a)?.gilt(auf: b) == false)
     }
+
+    @Test func angeforderterHinweisInAllenProfilenBisZurWiederaufnahme() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if h.kanton != ort || h.stufe != klasse {
+                    try #require(h.anwenden(.profil(ort, klasse), zeit: 50) == true)
+                }
+                let fragen = Freifrage.alle.values.filter {
+                    $0.klasse == klasse && ort.fächer(stufe: klasse).contains($0.fach)
+                }.sorted { $0.id < $1.id }
+                for f in fragen {
+                    let id = h.freiheft.nächste(f.id, ort: ort)
+                    for schritt: Freiheft.Schritt in [.beginnen, .formhinweisV1] {
+                        try #require(h.anwenden(.freiversuchV1(id, schritt), zeit: 100) == true)
+                    }
+                    let offen = try #require(h.freiheft.letztes(f.id, ort: ort))
+                    #expect(offen.abgaben.isEmpty && !offen.formhilfe && offen.formhinweis)
+                    #expect(Formübung(auf: offen) == nil)
+                    #expect(h.anwenden(.freiversuchV1(id, .formhinweisV1), zeit: 100) == false)
+                    let schritt = Freiheft.Schritt.abgeben(try antwort(f))
+                    try #require(h.anwenden(.freiversuchV1(id, schritt), zeit: 100) == true)
+                    let b = try #require(h.freiheft.letztes(f.id, ort: ort))
+                    let a = try #require(b.abgaben.first)
+                    #expect(a.formhinweis && !a.formhilfe && !a.ohneHilfe && b.üben)
+                    #expect(b.bericht.contains("Hinweis zur Antwortform angefragt"))
+                    #expect(!b.bericht.contains("Übung zur Antwortform angefragt"))
+                    anzahl += 1
+                }
+                let wege = try fragen.map { f in try #require(Tagesweg.finden(f.id, ort: ort)) }
+                let ideen = h.tagesideen(wege, jetzt: 86500)
+                #expect(ideen.count == fragen.count)
+                for idee in ideen {
+                    #expect(idee.grund.contains("Hinweis zur Antwortform") && idee.art == .einstieg)
+                    #expect(idee.wiederaufnahme?.ab == 86500 && idee.wiederaufnahme?.fällig == true)
+                    #expect(idee.wiederaufnahme?.grund.contains("Hinweis zur Antwortform") == true)
+                }
+                #expect(h.zielübersicht(kanton: ort, klasse: klasse).allSatisfy { $0.kurzOhneTipp == nil })
+            }
+        }
+        #expect(anzahl == 285)
+    }
+
+    @Test func hinweisErstZurKorrekturUndSelbstvergleichOhneAbgabe() throws {
+        var h = Lernreise()
+        let id = h.freiheft.nächste(ziel, ort: .luzern)
+        let f = try #require(Freifrage.finden(ziel))
+        guard case .erkannt(let falsch) = f.prüfen("5") else { throw Fehler.unbekannt }
+        for s: Freiheft.Schritt in [.beginnen, .abgeben(falsch), .formhinweisV1, .abgeben(try antwort(f))] {
+            try #require(h.anwenden(.freiversuchV1(id, s), zeit: 100) == true)
+        }
+        let b = try #require(h.freiheft.letztes(ziel, ort: .luzern))
+        #expect(b.abgaben.map { $0.formhinweis } == [false, true])
+        #expect(b.abgaben.map { $0.ohneHilfe } == [true, false])
+        #expect(h.anwenden(.freiversuchV1(id, .formhinweisV1), zeit: 110) == false)
+        for s: Freiheft.Schritt in [.formhinweisV1, .formhilfeV1] {
+            var neu = Lernreise()
+            for a: Freiheft.Schritt in [.beginnen, s, .vergleichen] {
+                try #require(neu.anwenden(.freiversuchV1(id, a), zeit: 100) == true)
+            }
+            let blick = try #require(neu.zielübersicht(kanton: .luzern, klasse: 1).first { $0.id == ziel })
+            let eintrag = try #require(blick.einträge.first { $0.id == "kurz" })
+            #expect(eintrag.hilfen.contains(s == .formhinweisV1 ? "Hinweis zur Antwortform" : "Übung zur Antwortform"))
+            #expect(blick.kurz?.abgaben.isEmpty == true && blick.kurzOhneTipp == nil)
+        }
+    }
+
+    @Test func formhinweisNurAlsMarkeUndKeineAuswertungNachWortstamm() throws {
+        let thema = try #require(Freifrage.finden("bne-1-nochmal-v1"))
+        for wort in ["rot", "rote", "ROTER!", "roten"] {
+            #expect(thema.prüfen(wort) == .offen)
+            #expect(thema.eingabehinweis(wort)?.contains("Foto") == true)
+        }
+        for wort in ["grün oder rot", "nicht grün", "rotes Foto", "rot und blau"] {
+            #expect(thema.prüfen(wort) == .offen)
+            #expect(thema.eingabehinweis(wort)?.contains("Foto") != true)
+        }
+        let daten = try JSONEncoder().encode(Freiheft.Schritt.formhinweisV1)
+        #expect(try JSONDecoder().decode(Freiheft.Schritt.self, from: daten) == .formhinweisV1)
+        #expect(String(decoding: daten, as: UTF8.self) == "{\"formhinweisV1\":{}}")
+    }
 }

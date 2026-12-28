@@ -25,6 +25,7 @@ public struct Freiheft: Sendable, Equatable {
         case beginnen
         case hilfe(Int)
         case frageHören
+        case formhinweisV1
         case formhilfeV1
         case rückfrageV1(Klärung.Schritt)
         case abgeben(Freifrage.Befund)
@@ -37,14 +38,16 @@ public struct Freiheft: Sendable, Equatable {
         public let befund: Freifrage.Befund
         public let hilfen: Int
         public let vorlesen: Bool
+        public let formhinweis: Bool
         public let formhilfe: Bool
-        public var ohneHilfe: Bool { hilfen == 0 && !vorlesen && !formhilfe }
+        public var ohneHilfe: Bool { hilfen == 0 && !vorlesen && !formhinweis && !formhilfe }
         public let zeit: Int64
         public var beschreibung: String {
             let befund = self.befund.passt ? "Der Eintrag passt zu einer hinterlegten Lösung." :
                 "Der Eintrag passt hier noch nicht."
             let stufe = ["Weder Tipp noch Beispiel geöffnet.", "Tipp geöffnet.", "Tipp und Beispiel geöffnet."][hilfen]
-            let form = formhilfe ? " Übung zur Antwortform angefragt." : ""
+            let form = (formhinweis ? " Hinweis zur Antwortform angefragt." : "") +
+                (formhilfe ? " Übung zur Antwortform angefragt." : "")
             return befund + " " + stufe + form + (vorlesen ? " Vorlesen angefragt." : "")
         }
     }
@@ -57,6 +60,7 @@ public struct Freiheft: Sendable, Equatable {
         fileprivate let epoche: Int
         public fileprivate(set) var hilfen = 0
         public fileprivate(set) var vorlesen = false
+        public fileprivate(set) var formhinweis = false
         public fileprivate(set) var formhilfe = false
         public fileprivate(set) var abgaben = [Abgabe]()
         public fileprivate(set) var klärung = Klärung()
@@ -70,7 +74,7 @@ public struct Freiheft: Sendable, Equatable {
         fileprivate var zeitabschnitt: Int?
         public var fertig: Bool { abschluss != nil }
         public var üben: Bool {
-            abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhilfe || eindruck == .unsicher
+            abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhinweis || formhilfe || eindruck == .unsicher
         }
 
         public var text: String {
@@ -87,6 +91,9 @@ public struct Freiheft: Sendable, Equatable {
             }
             if selbstVerglichen {
                 sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
+            }
+            if formhinweis && abgaben.last?.formhinweis != true {
+                sätze.append("Du hast einen Hinweis zur Antwortform angefragt.")
             }
             if formhilfe && abgaben.last?.formhilfe != true {
                 sätze.append("Du hast die Übung zur Antwortform angefragt.")
@@ -108,6 +115,9 @@ public struct Freiheft: Sendable, Equatable {
                           frage.frage, text]
             if !abgaben.isEmpty {
                 zeilen.append("Die Hilfen und der Vorlesewunsch gelten jeweils bis zu dieser Abgabe. Ein Wunsch belegt kein Zuhören.")
+            }
+            if formhinweis {
+                zeilen.append("Die Anfrage belegt kein Lesen. Der eingegebene Text wird nicht gespeichert.")
             }
             if formhilfe {
                 zeilen.append("Die Anfrage zur Antwortform belegt keine Bearbeitung. Die Wahl in der Übung wird nicht gespeichert.")
@@ -200,6 +210,9 @@ public struct Freiheft: Sendable, Equatable {
         case .hilfe(let stufe):
             guard !b.fertig, stufe == b.hilfen + 1, stufe <= 2 else { return false }
             b.hilfen = stufe
+        case .formhinweisV1:
+            guard !b.fertig, !b.formhinweis else { return false }
+            b.formhinweis = true
         case .formhilfeV1:
             // Die Anforderung allein bleibt nachvollziehbar. Das Wiederlesen
             // eines alten Journals darf nicht vom heutigen Katalog abhängen.
@@ -211,7 +224,7 @@ public struct Freiheft: Sendable, Equatable {
         case .abgeben(let befund):
             guard !b.fertig, b.abgaben.count < 2, f.gültig(befund) else { return false }
             b.abgaben.append(Abgabe(befund: befund, hilfen: b.hilfen, vorlesen: b.vorlesen,
-                                    formhilfe: b.formhilfe, zeit: zeit))
+                                    formhinweis: b.formhinweis, formhilfe: b.formhilfe, zeit: zeit))
             if befund.passt || b.abgaben.count == 2 { b.abschluss = zeit; b.zeitabschnitt = takt }
         case .vergleichen:
             guard !b.fertig else { return false }

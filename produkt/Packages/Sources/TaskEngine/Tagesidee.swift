@@ -114,6 +114,7 @@ public extension Lernreise {
                             grund = "Du hast angegeben, dass du noch unsicher bist."
                         } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
                         else if b.formhilfe { grund = "Die Antwort passte. Du hattest die Übung zur Antwortform angefragt." }
+                        else if b.formhinweis { grund = "Die Antwort passte. Du hattest einen Hinweis zur Antwortform angefragt." }
                         else if b.hilfen == 0 && b.vorlesen { grund = "Die Antwort passte. Du hattest Vorlesen angefragt." }
                         else { grund = "Bei der Kurzaufgabe war ein Tipp oder Beispiel offen." }
                         let aktuell = b.fertig ? "" : "Die Korrektur ist noch offen. "
@@ -191,6 +192,8 @@ public extension Lernreise {
             grund = "Deine erste Kurzantwort wich ab. Lies die andere Aufgabe und sage, was gesucht ist."
         } else if b.formhilfe {
             grund = "Du hast die Übung zur Antwortform angefragt. Sag zuerst, was in das neue Feld gehört."
+        } else if b.formhinweis {
+            grund = "Du hast einen Hinweis zur Antwortform angefragt. Prüfe vor dem Schreiben, welche Form gefragt ist."
         } else if b.hilfen > 0 {
             grund = "Bei der Kurzaufgabe war eine Hilfe offen. Wähle bei Bedarf wieder einen Tipp."
         } else if b.vorlesen {

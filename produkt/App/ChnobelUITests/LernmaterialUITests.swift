@@ -1915,6 +1915,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-start", app)
         eingeben("frei-antwort", "Fisch", app)
         tippe("frei-pruefen", app)
+        _ = finde("frei-form-tipp", app)
+        XCTAssertFalse(element("frei-form-hinweis", app).exists)
+        tippe("frei-form-tipp", app)
         XCTAssertTrue(finde("frei-form-hinweis", app).label.contains("Buchstaben"))
         tippe("frei-form-start", app)
         XCTAssertTrue(finde("form-frage", app).label.contains("Mond"))
@@ -1938,6 +1941,26 @@ final class LernmaterialUITests: XCTestCase {
         tippe("haus-frei-deutsch-1-laute-zusatz", app)
         _ = finde("frei-start", app)
         XCTAssertFalse(element("frei-stand", app).exists)
+    }
+
+    @MainActor func testFormhinweisOhneBeispielZaehltBeiErsterAbgabe() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "3 cm", app)
+        tippe("frei-pruefen", app)
+        _ = finde("frei-form-tipp", app)
+        XCTAssertFalse(element("frei-form-hinweis", app).exists)
+        tippe("frei-form-tipp", app)
+        XCTAssertTrue(finde("frei-form-hinweis", app).label.contains("Einheit"))
+        XCTAssertFalse(element("frei-stand", app).exists)
+        tippe("frei-leeren", app)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        let stand = finde("frei-stand", app).label
+        XCTAssertTrue(stand.contains("Hinweis zur Antwortform angefragt"))
+        XCTAssertFalse(stand.contains("Übung zur Antwortform angefragt"))
+        XCTAssertFalse(element("frei-tipp", app).exists)
     }
 
     @MainActor func testAntwortformNachNeustartOhneEingabeUndOhneBeispielwahl() {

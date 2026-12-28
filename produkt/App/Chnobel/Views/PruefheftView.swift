@@ -917,7 +917,7 @@ private struct Freiarbeit: View {
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ziel?
 
-    private enum Ziel: Hashable { case auskunft, rückblick, tipp, beispiel, vergleich }
+    private enum Ziel: Hashable { case auskunft, rückblick, tipp, beispiel, vergleich, formtipp }
     private var f: Freifrage { blatt.frage }
 
     var body: some View {
@@ -972,6 +972,9 @@ private struct Freiarbeit: View {
             if phase == .active, runde.gilt(auf: blatt) {
                 FormbeispielView(runde: runde)
             }
+        }
+        .onChange(of: blatt.formhinweis) {
+            if phase == .active && blatt.formhinweis && formhinweis != nil { fokus = .formtipp }
         }
         .onChange(of: blatt.formhilfe) {
             guard angefragt, phase == .active, blatt.formhilfe else { return }
@@ -1073,8 +1076,10 @@ private struct Freiarbeit: View {
         schreibt = false
         switch f.prüfen(text) {
         case .zurück(let grund):
-            formhinweis = f.eingabehinweis(text)
-            meldung = grund
+            let tipp = f.eingabehinweis(text)
+            formhinweis = tipp.map { $0 + " " + grund }
+            // Auch der Rückgabetext kann die Bedeutung oder die Endung verraten.
+            meldung = tipp == nil ? grund : "Prüfe die Form deiner Eingabe. Dein Versuch bleibt offen."
             fokus = .auskunft
         case .offen:
             formhinweis = f.eingabehinweis(text)
@@ -1089,7 +1094,22 @@ private struct Freiarbeit: View {
 
     @ViewBuilder private var formhilfe: some View {
         if let formhinweis {
-            Text(formhinweis).lineSpacing(4).accessibilityIdentifier("frei-form-hinweis")
+            if blatt.formhinweis {
+                Text(formhinweis).lineSpacing(4).accessibilityIdentifier("frei-form-hinweis")
+                    .accessibilityFocused($fokus, equals: .formtipp)
+                    .privacySensitive()
+            } else {
+                Button {
+                    guard !beschäftigt, phase == .active, !blatt.fertig,
+                          blatt.klärung.offen == nil, f.eingabehinweis(text) != nil else { return }
+                    schreibt = false
+                    vortrag.stoppe()
+                    senden(.formhinweisV1)
+                } label: {
+                    Label("Hinweis zur Schreibweise holen", systemImage: "text.magnifyingglass")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }.accessibilityIdentifier("frei-form-tipp")
+            }
             Button {
                 guard !beschäftigt, phase == .active, !blatt.fertig, blatt.klärung.offen == nil,
                       f.eingabehinweis(text) != nil else { return }
@@ -1106,7 +1126,7 @@ private struct Freiarbeit: View {
                     .multilineTextAlignment(.leading).frame(minHeight: 44)
             }
             .accessibilityIdentifier("frei-form-start")
-            Text("Das zählt als Hilfe. Deine Antwort bleibt im Feld. Die Wahl im Beispiel wird nicht gespeichert.")
+            Text("Hinweis und Übung zählen jeweils als Hilfe. Deine Antwort bleibt im Feld. Was du im Beispiel wählst oder schreibst, wird nicht gespeichert.")
                 .font(.footnote)
         }
     }

@@ -151,9 +151,13 @@ public extension Freifrage {
         case .wort:
             if let norm = Self.norm(wert, .wort), Antwortspur.formfrage(norm, für: id) != nil {
                 if id == "franzoesisch-5-ville-zusatz" {
-                    return "Die Richtung ist erkennbar. Probiere an einem anderen Satz aus, welche Form in die Lücke passt."
+                    return "Ich erkenne die Richtung. Lies den Satz laut. Das Wort «nach» steht schon vor der Lücke."
                 }
                 return "Die Farbe ist erkennbar. Je nachdem, ob das Wort allein oder vor einem Nomen steht, ändert sich die Endung."
+            }
+            if id == "bne-1-nochmal-v1", let norm = Self.norm(wert, .wort),
+               ["rot", "rote", "roter", "roten"].contains(norm) {
+                return "Im roten Rahmen ist ein Foto. Suche den Rahmen, in dem noch nichts steckt."
             }
             if id == "deutsch-1-laute-zusatz", wert.count > 1 {
                 return "Schau dir das Wort an. Für den ersten Laut brauchst du hier einen einzelnen Buchstaben."
