@@ -24,6 +24,9 @@ struct HausaufgabenView: View {
     @State private var meldung = ""
     @State private var beschäftigt = false
     @State private var aktion: Aktion?
+    @State private var blattID = UUID()
+    @State private var bisherigesWort: Auftragswort?
+    @State private var bisherigesThema: Lernlektion?
     @State private var generation = UUID()
     @State private var zeichnung: PKDrawing?
     @State private var skizzeOffen = false
@@ -104,6 +107,8 @@ struct HausaufgabenView: View {
         }
         .onChange(of: blatt) { alt, neu in
             if alt.auftrag != neu.auftrag || alt.hinweis != neu.hinweis { sucheLöschen() }
+            if neu.schlüssel != nil { bisherigesWort = nil }
+            if neu.thema != nil { bisherigesThema = nil }
             if geändert { meldung = "" }
         }
         .accessibilityHidden(phase != .active)
@@ -193,9 +198,44 @@ struct HausaufgabenView: View {
         }
     }
 
+    // Nur die manuelle Eingabe kann eine Wiederwahl anbieten. Beim Öffnen
+    // eines Blatts sollen nie Vorschläge aus dem anderen Blatt erscheinen.
+    private var auftragstext: Binding<String> {
+        let id = blattID
+        return Binding(get: { blatt.auftrag }, set: { text in
+            guard id == blattID, text != blatt.auftrag else { return }
+            if let wort = blatt.schlüssel { bisherigesWort = wort }
+            if let lektion = blatt.lektion { bisherigesThema = lektion }
+            übungswort = nil
+            blatt.auftrag = text
+        })
+    }
+
+    @ViewBuilder private var wiederwahl: some View {
+        if blatt.hinweis == nil, bisherigesWort != nil || bisherigesThema != nil {
+            Text("Du hast den Auftrag geändert. Was passt noch?").font(.headline)
+            if let wort = bisherigesWort, blatt.schlüssel == nil {
+                Button("«\(wort.rawValue.capitalized)» wieder wählen") {
+                    blatt.schlüssel = wort
+                    schreibt = nil
+                }.accessibilityIdentifier("haus-wort-wieder")
+            }
+            if let thema = bisherigesThema, blatt.thema == nil {
+                Button("«\(thema.titel)» wieder als Thema wählen") {
+                    blatt.thema = thema.id
+                    schreibt = nil
+                }.accessibilityIdentifier("haus-thema-wieder")
+            }
+            Button("Übrige Vorschläge ausblenden") {
+                bisherigesWort = nil
+                bisherigesThema = nil
+            }.accessibilityIdentifier("haus-wahl-verwerfen")
+        }
+    }
+
     private var auftrag: some View {
         Section("1 · Was sollst du tun?") {
-            feld("Zum Beispiel «Vergleiche die beiden Strecken»", $blatt.auftrag, "haus-auftrag", 160)
+            feld("Zum Beispiel «Vergleiche die beiden Strecken»", auftragstext, "haus-auftrag", 160)
             if blatt.sachweg?.eigene == true {
                 Text("Wenn du den Auftrag änderst, löst sich der bisherige Rechenweg aus deinem Entwurf.")
             }
@@ -219,6 +259,7 @@ struct HausaufgabenView: View {
                     SachhilfeView(blatt: blatt, start: Sachweg(klasse: blatt.klasse)) { blatt.sachweg = $0 }
                 }.accessibilityIdentifier("haus-sach-eigen")
             }
+            wiederwahl
             let wörter = blatt.auftragswörter
             if !wörter.isEmpty {
                 Text("Diese Wörter könnten passen. Wähle, womit du beginnen willst.")
@@ -241,7 +282,7 @@ struct HausaufgabenView: View {
         if let wort = blatt.schlüssel {
             Section(wort.rawValue.capitalized) {
                 Text(wort.plan.ziel).font(.headline)
-                Auftragsschritte(plan: wort.plan)
+                Auftragsschritte(plan: wort.plan).id("schritte-\(blattID)-\(wort.rawValue)")
                 Button {
                     guard phase == .active, !beschäftigt, übungswort == nil, blatt.schlüssel == wort else { return }
                     schreibt = nil
@@ -282,6 +323,7 @@ struct HausaufgabenView: View {
                         Text("Prüfe selbst, welche Lernseite passt.")
                         ForEach(themen) { l in
                             Button(l.fach.titel + " · " + l.titel) { blatt.thema = l.id }
+                                .accessibilityIdentifier("haus-treffer-" + l.id)
                         }
                     }
                 }
@@ -299,7 +341,7 @@ struct HausaufgabenView: View {
             }.accessibilityIdentifier("haus-themen")
             if let l = blatt.lektion {
                 Text(l.fach.titel + " · " + l.titel).font(.headline)
-                Hausbeispiel(lektion: l, kanton: blatt.kanton).id(l.id)
+                Hausbeispiel(lektion: l, kanton: blatt.kanton).id("beispiel-\(blattID)-\(l.id)")
                 if let f = Freifrage.zumThema(l, ort: blatt.kanton) {
                     NavigationLink {
                         FreifrageView.zuhause(f, ort: blatt.kanton)
@@ -443,6 +485,10 @@ struct HausaufgabenView: View {
             }
         }
         sucheLöschen()
+        blattID = UUID()
+        bisherigesWort = nil
+        bisherigesThema = nil
+        übungswort = nil
         skizzeOffen = false
         generation = UUID()
         zeichnung = bild
@@ -599,7 +645,7 @@ private struct Hausbeispiel: View {
             Text(l.wissen)
             DisclosureGroup("Zeig mir ein Beispiel") { Text(l.beispiel) }
         }
-        DisclosureGroup("Ich brauche einen Tipp zum Üben") {
+        DisclosureGroup {
             Text(l.versuchen).font(.headline)
             if stufe >= 1 { Text(l.tipp) }
             if stufe >= 2 { Text(l.schritt) }
@@ -607,13 +653,18 @@ private struct Hausbeispiel: View {
             if stufe < 3 {
                 Button(["Kleine Hilfe", "Ein Schritt", "Beispiel auflösen"][min(stufe, 2)]) {
                     stufe = min(stufe + 1, 3)
-                }
+                }.accessibilityIdentifier("haus-tipp-weiter")
             }
+        } label: {
+            Text("Ich brauche einen Tipp zum Üben").accessibilityIdentifier("haus-tipp")
         }
         DisclosureGroup("Kann ich es schon allein?") {
             Text(l.anwenden).font(.headline)
             if vergleich { Text(l.vergleich) }
-            else { Button("Meinen Versuch vergleichen") { vergleich = true } }
+            else {
+                Button("Meinen Versuch vergleichen") { vergleich = true }
+                    .accessibilityIdentifier("haus-vergleich-zeigen")
+            }
         }
         NavigationLink("Zur Lernseite mit Übungen") { LernlektionView(lektion: l) }
             .accessibilityIdentifier("haus-lernseite")

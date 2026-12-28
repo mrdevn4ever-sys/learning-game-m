@@ -133,7 +133,11 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
                     eintragen(anfang + wort, karte, .kurz)
                 }
             }
-            for (frage, sicht) in [(karte.frage, Fragefaden.Sicht.warum), (karte.irrtum, .irrtum)] {
+            var sätze = [(karte.frage, Fragefaden.Sicht.warum), (karte.irrtum, .irrtum)]
+            if let neben = indirekt[karte.id] {
+                sätze += [(neben.frage, .warum), (neben.irrtum, .irrtum)]
+            }
+            for (frage, sicht) in sätze {
                 eintragen(frage, karte, sicht)
                 let wörter = Lernsuche.teile(frage)
                 if let erstes = wörter.first, ["warum", "wieso", "weshalb"].contains(erstes) {
@@ -156,6 +160,8 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         for anfang in [["kannst", "du", "mir", "bitte", "erklaren"], ["kannst", "du", "mir", "bitte", "sagen"],
                        ["kannst", "du", "mir", "erklaren"], ["kannst", "du", "mir", "sagen"],
                        ["ich", "mochte", "wissen"], ["ich", "wurde", "gern", "wissen"],
+                       ["ich", "wurde", "gerne", "wissen"], ["ich", "frage", "mich"],
+                       ["weisst", "du"], ["weiss", "jemand"],
                        ["erklare", "mir", "bitte"], ["erklare", "mir"], ["erklar", "mir", "bitte"], ["erklar", "mir"],
                        ["sag", "mir", "bitte"], ["sag", "mir"]] {
             if teile.count > anfang.count && teile.starts(with: anfang) {
@@ -175,7 +181,9 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
               text.allSatisfy({ $0.isLetter || $0.isWhitespace || "?!.,«»".contains($0) }),
               let pflanze = alle.first(where: { $0.id == "pflanzen-bestaeubung" }) else { return false }
         let satz = kern(text)
-        return ([pflanze.frage, pflanze.irrtum] + pflanze.begriffe).contains {
+        var formen = [pflanze.frage, pflanze.irrtum] + pflanze.begriffe
+        if let neben = indirekt[pflanze.id] { formen += [neben.frage, neben.irrtum] }
+        return formen.contains {
             $0.contains("Blüte") && Lernsuche.teile($0) == satz
         }
     }
@@ -443,6 +451,18 @@ public extension Lernsuche {
         private let stufe: Int
         private let fund: Auskunft
 
+        /// Nur Treffer aus dem Buch dürfen auf die Nachschlagseite.
+        /// Eine Auswahl bleibt eine Auswahl, auch wenn einzelne Treffer
+        /// nicht übernommen werden dürften.
+        private static func lernseiten(_ ergebnis: Ergebnis) -> Ergebnis {
+            switch ergebnis {
+            case .gefunden(let t) where t.ausKatalog: return .gefunden(t)
+            case .nachfragen(let liste) where liste.count > 1 && liste.allSatisfy(\.ausKatalog):
+                return .nachfragen(liste)
+            default: return .unbekannt
+            }
+        }
+
         public init?(_ blatt: Hausblatt, in suche: Lernsuche) {
             guard blatt.hinweis == nil, blatt.kanton == suche.ort, blatt.klasse == suche.klasse,
                   !blatt.auftrag.isEmpty else { return nil }
@@ -467,12 +487,19 @@ public extension Lernsuche {
             let paar: Kartenvergleich? = antwort.vergleich.flatMap { p in
                 p.erste.isEmpty && p.zweite.isEmpty ? nil : p
             }
-            guard karte != nil || !ideen.isEmpty || paar != nil || antwort.bild != nil ||
+            // Neben einer Wissenskarte kommen nur ausdrücklich passende
+            // Seitentitel dazu. Die Karte behält ihren eigenen Gesprächsfaden.
+            let titelPasst = suche.exakteLernseite(blatt.auftrag, in: antwort.antwort)
+            let seiten: Ergebnis = paar == nil && (titelPasst || (karte == nil && ideen.isEmpty))
+                ? Self.lernseiten(antwort.antwort) : .unbekannt
+            let faden: Fragefaden?
+            if karte == nil, case .gefunden(let t) = seiten { faden = Fragefaden(t) } else { faden = karte }
+            guard seiten != .unbekannt || karte != nil || !ideen.isEmpty || paar != nil || antwort.bild != nil ||
                     !antwort.sprache.isEmpty || !antwort.sachwissen.isEmpty || !antwort.stellen.isEmpty else { return nil }
             ort = blatt.kanton
             stufe = blatt.klasse
-            fund = Auskunft(.unbekannt, sprache: antwort.sprache, sachwissen: antwort.sachwissen,
-                            stellen: antwort.stellen, faden: karte, vorschläge: ideen,
+            fund = Auskunft(seiten, sprache: antwort.sprache, sachwissen: antwort.sachwissen,
+                            stellen: antwort.stellen, faden: faden, vorschläge: ideen,
                             bild: antwort.bild, vergleich: paar)
         }
 
@@ -490,9 +517,11 @@ public extension Lernsuche {
             }
             if !fund.vorschläge.isEmpty || fund.bild?.istVorschlag == true { return "Vorschläge im Lernmaterial prüfen" }
             if let k = fund.faden?.karte { return "Nachlesen · " + k.titel }
+            if case .nachfragen = fund.antwort { return "Was meinst du genau? Bedeutung wählen" }
             if fund.bild != nil { return "Bild und Wörter anschauen" }
             if !fund.sprache.isEmpty { return "Im Wortschatz nachschlagen" }
             if !fund.sachwissen.isEmpty { return "Im Sachlexikon nachschlagen" }
+            if case .gefunden(let treffer) = fund.antwort { return "Nachlesen · " + treffer.titel }
             return "Textstellen zum Vergleichen lesen"
         }
     }

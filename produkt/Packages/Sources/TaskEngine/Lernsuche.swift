@@ -20,6 +20,24 @@ public struct Lernsuche: Sendable {
         }
         public let lektion: Lernlektion
         public let art: Art
+        let ausKatalog: Bool
+
+        init(lektion: Lernlektion, art: Art) {
+            self.lektion = lektion
+            self.art = art
+            switch art {
+            case .thema, .begründung, .wort, .bruchvergleich, .bildTeilen: ausKatalog = true
+            case .kurzantwort: ausKatalog = false
+            }
+        }
+
+        /// Nur für feste Lerntexte ohne Zahlen oder Wörter aus der Eingabe.
+        fileprivate init(lektion: Lernlektion, buchtitel: String, erklärung: String) {
+            self.lektion = lektion
+            art = .kurzantwort(titel: buchtitel, erklärung: erklärung)
+            ausKatalog = true
+        }
+
         public var id: String {
             if case .wort(let paar) = art { return lektion.id + "/" + paar.original }
             if case .kurzantwort(let titel, _) = art { return lektion.id + "/" + titel }
@@ -34,6 +52,16 @@ public struct Lernsuche: Sendable {
             default: return lektion.titel
             }
         }
+        /// Gleiche Wörter können ganz verschiedene Handlungen meinen.
+        public var auswahltitel: String {
+            if art == .bildTeilen { return "Ein Foto weitergeben" }
+            if lektion.id == "bne-1-teilen-v1" { return "Etwas fair verteilen" }
+            if lektion.fach == .mathematik && lektion.id.hasSuffix("-teilen") {
+                return "Rechnen und in Gruppen aufteilen"
+            }
+            return titel
+        }
+
         public var erklärung: String {
             switch art {
             case .kurzantwort(_, let antwort): return antwort
@@ -273,6 +301,7 @@ public struct Lernsuche: Sendable {
             ausdruck.removeLast()
             if ausdruck.last == "auf" { ausdruck.removeLast() }
         }
+        let ausdruckEnde = ausdruck.count
         for anfang in Self.übersetzen where ausdruck.starts(with: anfang) {
             ausdruck.removeFirst(anfang.count)
             break
@@ -292,12 +321,15 @@ public struct Lernsuche: Sendable {
         let exakt = seiten.filter { $0.titel == satz }.map { Treffer(lektion: $0.lektion, art: .thema) }
         if alle.intersection(sprachen).count > 1 { return .unbekannt }
         let wortform = Self.synonyme[wort] ?? wort
-        let paare = (wörter[wortform] ?? []).filter { fund in
+        let kandidaten = wörter[wortform] ?? []
+        // Nur der Index darf Akzente und Artikel verlieren. Vergleiche den
+        // Ausdruck zwischen Frageanfang und Sprachangabe in seiner Schreibweise.
+        let eingabe = Self.sprachform(text).prefix(ausdruckEnde).suffix(ausdruck.count)
+        let paare = kandidaten.filter { fund in
             guard case .wort(let paar) = fund.art else { return false }
-            // «ou» (oder) ist ein anderes französisches Wort als «où» (wo).
-            if wortform == "ou", !text.lowercased().contains("où") { return false }
-            if alle.contains("deutsch") { return Self.wortschlüssel(Self.teile(paar.original)) == wortform }
-            return sprache == nil || fund.lektion.fach == sprache
+            if let sprache, fund.lektion.fach != sprache { return false }
+            if !alle.contains("deutsch"), Self.passt(eingabe, zu: paar.deutsch, deutsch: true) { return true }
+            return sprache == nil && Self.passt(eingabe, zu: paar.original, deutsch: false)
         }
         var bekannt = Set<String>()
         let eindeutig = paare.filter { bekannt.insert($0.lektion.fach.rawValue + "/" + $0.titel).inserted }
@@ -310,6 +342,9 @@ public struct Lernsuche: Sendable {
             }
             return Self.antwort(exakt + eindeutig)
         }
+        // Ein verworfenes «la ferme» darf nicht über ein Beispiel mit
+        // «ferme la porte» doch als Aufforderung zum Schliessen erscheinen.
+        if !kandidaten.isEmpty && paare.isEmpty { return .unbekannt }
         // Nur ausdrücklich passende Formulierungen oder der genaue Titel.
         // Die Prüfungen für Sicherheit, persönliche Angaben und Sprache haben Vorrang.
         let thema: Entscheidungsgeschichte.Thema? = switch satz {
@@ -390,7 +425,7 @@ public struct Lernsuche: Sendable {
 
     private func kurzantwort(_ id: String, _ titel: String, _ text: String) -> Ergebnis? {
         guard let eintrag = seiten.first(where: { $0.lektion.id == id }) else { return nil }
-        return .gefunden(Treffer(lektion: eintrag.lektion, art: .kurzantwort(titel: titel, erklärung: text)))
+        return .gefunden(Treffer(lektion: eintrag.lektion, buchtitel: titel, erklärung: text))
     }
 
     private func alltagswort(_ teile: [String]) -> Ergebnis? {
@@ -429,7 +464,10 @@ public struct Lernsuche: Sendable {
             let erklärung = zahl.isMultiple(of: 2)
                 ? "\(zahl) ist gerade. \(zahl) = 2 × \(paare). Beim Teilen durch 2 bleibt nichts übrig."
                 : "\(zahl) ist ungerade. \(zahl) = 2 × \(paare) + 1. Beim Teilen durch 2 bleibt 1 übrig."
-            return kurzantwort("ma-2-teilen", "Gerade oder ungerade?", erklärung)
+            guard let eintrag = seiten.first(where: { $0.lektion.id == "ma-2-teilen" }) else { return nil }
+            // Diese Erklärung enthält die eingegebene Zahl und bleibt hier.
+            return .gefunden(Treffer(lektion: eintrag.lektion, art: .kurzantwort(
+                titel: "Gerade oder ungerade?", erklärung: erklärung)))
         }
         guard zahl == nil, frage == [art, "zahl"] || frage == [art, "zahlen"] else { return nil }
         return kurzantwort("ma-2-teilen", "Gerade oder ungerade?",
@@ -531,12 +569,46 @@ public struct Lernsuche: Sendable {
             .replacingOccurrences(of: "œ", with: "oe")
             .split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
+    private static let artikel: Set<String> = ["ein", "eine", "der", "die", "das", "le", "la", "un", "une", "les"]
     private static func wortschlüssel(_ teile: [String]) -> String {
-        let artikel: Set<String> = ["ein", "eine", "der", "die", "das", "le", "la", "un", "une", "les"]
         if teile.count > 1, let erstes = teile.first, artikel.contains(erstes) {
             return teile.dropFirst().joined(separator: " ")
         }
         return teile.joined(separator: " ")
+    }
+
+    private static func sprachform(_ text: String) -> [String] {
+        text.lowercased().replacingOccurrences(of: "œ", with: "oe")
+            .replacingOccurrences(of: "\u{00df}", with: "ss")
+            .split { !$0.isLetter && !$0.isNumber }.map(String.init)
+    }
+
+    private static let französischeArtikel = ["le": "le", "un": "le", "la": "la", "une": "la", "les": "les"]
+
+    private static func passt(_ eingabe: ArraySlice<String>, zu eintrag: String, deutsch: Bool) -> Bool {
+        var gesucht = eingabe
+        var ziel = sprachform(eintrag)[...]
+        if gesucht.count > 1, let erstes = gesucht.first, artikel.contains(erstes) {
+            // «un livre» passt zu «le livre». «la livre» ist ein anderes
+            // Wort und «la montre» ist nicht die Aufforderung «montre».
+            if let gruppe = französischeArtikel[erstes] {
+                guard !deutsch, let wort = ziel.first, französischeArtikel[wort] == gruppe else { return false }
+            } else if !deutsch { return false }
+            gesucht.removeFirst()
+        }
+        if ziel.count > 1, let erstes = ziel.first, artikel.contains(erstes) { ziel.removeFirst() }
+        if gesucht.elementsEqual(ziel) { return true }
+        let anfrage = gesucht.joined(separator: " ")
+        if deutsch, let synonym = synonyme[anfrage] {
+            return synonym == teile(ziel.joined(separator: " ")).joined(separator: " ")
+        }
+        // Fehlende Akzente wie in «velo» sind möglich. Ein gesetzter
+        // Akzent darf nie verschwinden («sûr» und «sur», «fermé» und «ferme»).
+        // «ou» bedeutet selbst «oder», daher ist «où» nur exakt zulässig.
+        guard anfrage != "ou", gesucht.count == ziel.count else { return false }
+        return zip(gesucht, ziel).allSatisfy { wort, vorlage in
+            wort == vorlage || wort == vorlage.folding(options: .diacriticInsensitive, locale: Locale(identifier: "de_CH"))
+        }
     }
 
     static func ähnlich(_ a: String, _ b: String) -> Bool {

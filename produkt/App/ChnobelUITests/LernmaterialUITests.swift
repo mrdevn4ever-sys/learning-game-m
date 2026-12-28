@@ -3882,6 +3882,25 @@ final class LernmaterialUITests: XCTestCase {
         tippe("haus-zurueck", app)
         XCTAssertEqual(finde("haus-auftrag", app).value as? String, "Mond")
         XCTAssertFalse(element("haus-oeffnen", app).exists)
+
+        tippe("haus-neu", app)
+        let verwerfen = app.alerts.buttons["Änderungen verwerfen"]
+        XCTAssertTrue(verwerfen.waitForExistence(timeout: 7))
+        verwerfen.tap()
+        let frage = "Wie teile ich?"
+        eingeben("haus-auftrag", frage, app)
+        tippe("haus-tastatur", app)
+        tippe("haus-finden", app)
+        warteAufText("haus-nachlesen", "Bedeutung wählen", app)
+        tippe("haus-nachlesen", app)
+        XCTAssertTrue(finde("lernsuche-wahl-bne-1-teilen-v1", app).exists)
+        XCTAssertFalse(element("lernsuche-erklaerung", app).exists)
+        tippe("lernsuche-wahl-informatik-3-vertiefung-datei-v1", app)
+        warteAufText("lernsuche-erklaerung", "vertraute erwachsene Person", app)
+        XCTAssertFalse((finde("lernsuche-frage", app).value as? String ?? "").contains(frage))
+        tippe("haus-zurueck", app)
+        XCTAssertEqual(finde("haus-auftrag", app).value as? String, frage)
+        XCTAssertFalse(element("haus-oeffnen", app).exists)
     }
 
     @MainActor func testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer() {

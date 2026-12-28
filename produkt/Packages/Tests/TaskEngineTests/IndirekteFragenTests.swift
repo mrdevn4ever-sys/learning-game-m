@@ -1,0 +1,63 @@
+import Testing
+@testable import TaskEngine
+
+struct IndirekteFragenTests {
+    private static let anfang = Lernsuche(kanton: .luzern, stufe: 1)
+    private static let ende = Lernsuche(kanton: .bern, stufe: 6)
+
+    @Test func nebenformenBleibenBeiDerselbenKarteSichtUndQuelle() throws {
+        let karten = Wissensbibliothek.karten
+        #expect(Set(Wissenskarte.indirekt.keys) == Set(karten.map(\.id)))
+        var formen = Set<String>()
+        for k in karten {
+            let s = try #require(Wissenskarte.indirekt[k.id])
+            for (satz, sicht) in [(s.frage, Fragefaden.Sicht.warum), (s.irrtum, .irrtum)] {
+                let neu = formen.insert(Lernsuche.teile(satz).joined(separator: " ")).inserted
+                #expect(neu && !satz.isEmpty)
+                let ziel = Fragefaden(k, sicht: sicht)
+                let frage = "Kannst du mir bitte erklären, " + satz + "?"
+                let antwort = Self.anfang.auskunft(frage)
+                #expect(antwort.faden == ziel && antwort.vorschläge.isEmpty, "\(frage)")
+                #expect(antwort.faden?.quelle == ziel.quelle && !ziel.quelle.isEmpty)
+                var blatt = Hausblatt(kanton: .bern, klasse: 6)
+                blatt.auftrag = "Ich möchte wissen, " + satz + "."
+                let lesestelle = Lernsuche.Hausfund(blatt, in: Self.ende)?.öffnen(.bern, 6)
+                #expect(lesestelle?.faden == ziel, "\(blatt.auftrag)")
+                #expect(lesestelle?.faden?.text == ziel.text)
+            }
+        }
+        #expect(formen.count == 240)
+    }
+
+    @Test func gleichesThemaMitUnterschiedlicherAbsicht() throws {
+        let l = Self.anfang
+        for frage in ["Ich frage mich, warum es Tag und Nacht gibt.",
+                      "Weisst du, weshalb es Tag und Nacht gibt?",
+                      "Ich würde gerne wissen, wieso es Tag und Nacht gibt."] {
+            let f = try #require(l.auskunft(frage).faden)
+            #expect(f.karte?.id == "natur-tag" && f.sicht == .warum)
+            let anders = l.auskunft("Sag es anders", nach: f)
+            #expect(anders.faden?.quelle == f.quelle && anders.faden?.sicht == .anders)
+        }
+        let irrtum = try #require(l.auskunft("Sag mir, warum die Sonne nachts ausgeht.").faden)
+        #expect(irrtum.karte?.id == "natur-tag" && irrtum.sicht == .irrtum)
+        let karte = try #require(irrtum.karte)
+        #expect(irrtum.text.contains(karte.richtig))
+    }
+
+    @Test func keineVerkuerzungUmVerneinungZusatzOderWarnsignal() {
+        let l = Self.ende
+        for text in ["Ich möchte wissen, warum es keinen Tag und keine Nacht gibt.",
+                     "Ich möchte wissen, warum es Tag und Nacht auf einer Insel gibt.",
+                     "Ich möchte wissen, warum es Tag und Nacht gibt. Ich habe Angst.",
+                     "Weisst du, warum es Tag und Nacht gibt? Meine Adresse",
+                     "Ich frage mich, warum die Sonne nachts nicht ausgeht."] {
+            #expect(l.auskunft(text).faden?.karte == nil, "\(text)")
+        }
+        let frage = "Weisst du, wie eine Biene einer Blüte bei der Bestäubung hilft?"
+        #expect(l.auskunft(frage).faden?.karte?.id == "pflanzen-bestaeubung")
+        #expect(l.frage(frage + " Ich blute.") == .hilfe)
+        #expect(l.frage("Ich frage mich, wie eine Biene einer Blute bei der Bestäubung hilft.") == .hilfe)
+        #expect(l.frage("Weisst du, warum es Tag und Nacht gibt? a@b.ch") == .persönlich)
+    }
+}

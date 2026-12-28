@@ -299,13 +299,15 @@ struct LernsucheView: View {
                         öffnen(Fragefaden(fund))
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(fund.titel).font(.headline)
+                            Text(fund.auswahltitel).font(.headline)
                             Text("\(fund.lektion.fach.titel) · \(fund.lektion.stufe). Klasse")
                                 .foregroundStyle(.secondary)
                         }.padding(.vertical, 6)
                     }
                     .accessibilityIdentifier("lernsuche-wahl-" + fund.id)
                 }
+                Text("Passt nichts davon? Stell eine neue Frage mit einem weiteren Wort aus deiner Aufgabe.")
+                    .font(.callout)
             }
         case .gefunden(let treffer):
             Fundstelle(fund: treffer)

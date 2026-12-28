@@ -7,7 +7,12 @@ public struct Hausblatt: Codable, Sendable, Equatable {
     public let klasse: Int
     public var auftrag = "" {
         didSet {
-            if auftrag != oldValue && sachweg?.eigene == true { sachweg = nil }
+            guard auftrag != oldValue else { return }
+            // Die Auswahl gehört zum bisherigen Auftrag. Die beiden eigenen
+            // Fassungen, die Skizze und eine unabhängige Textaufgabe bleiben.
+            schlüssel = nil
+            thema = nil
+            if sachweg?.eigene == true { sachweg = nil }
         }
     }
     public var sachweg: Sachweg?
@@ -70,7 +75,8 @@ public struct Hausblatt: Codable, Sendable, Equatable {
     /// Die Fragehilfe kennt auch benachbarte Jahrgänge. Ein Hausblatt
     /// bietet nur Seiten an, die sich hier tatsächlich auswählen lassen.
     public func themenvorschläge(in suche: Lernsuche) -> [Lernlektion] {
-        guard hinweis == nil, !auftrag.isEmpty else { return [] }
+        guard kanton == suche.ort, klasse == suche.klasse,
+              hinweis == nil, !auftrag.isEmpty else { return [] }
         let funde: [Lernsuche.Treffer]
         switch suche.frage(auftrag) {
         case .gefunden(let fund): funde = [fund]
