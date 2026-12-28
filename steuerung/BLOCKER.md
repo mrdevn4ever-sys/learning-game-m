@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 4161ac0 am 28. Dezember 2026
+
+Für [4161ac0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4161ac078e8d48740abca98a7b012b8f2775fc8a) ist die [Apple-Diagnose 52200864841](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52200864841) angefordert. 174 native Fälle sind offen. Bei [Bilder entdecken](../docs/lehrplan/bildweg.md) sind die Wiederaufnahme einer offenen Auswahl, Zählhilfen, Sprachenwechsel, Bildnavigation ohne Lesen, grosse Schrift, VoiceOver und das Verhalten ohne Systemstimmen nativ zu prüfen. Die bisherigen Anforderungen einschliesslich Handschrift, Ton und Drehung bleiben bestehen. Die ausgefallenen Gruppen früherer Läufe wie 52185085503 (Offline-Fragehilfe und Sachaufgaben) sind ohne Einzelprotokolle keiner bestimmten Ursache zugeordnet.
+
+Der [Erhaltungsabgleich](../docs/lehrplan/erhaltung-4161ac0.json) mit Baum `c7f96add49b99a9d10d826e0861a8eaef7e955c1` zeigt 521 erhaltene Testdefinitionen und 703 weitere. Gegenüber b8580c2 sind 668 Dateien neu, 19 geändert und keine gelöscht. Vier der sechs historischen Teilbäume stimmen überein, App und Packages unterscheiden sich. 687 Pfade liegen ausserhalb der damaligen Zehnerliste. Der [separate GitHub-Vergleich](../docs/lehrplan/vergleich-4161ac0.json) weist die drei Vorgänger mit 145, 125 und 114 zusätzlichen Commits aus. Der Baumexport allein enthält keinen lokalen Abstammungsnachweis. Die [drei historischen Konflikte](werkzeuge/lernreise/quellen/README.md) bleiben offen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige Prüfungen zu Fachinhalt, Pädagogik, Sicherheit, Recht, Datenschutz und Zugänglichkeit bleiben offen. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv oder bei Apple verarbeiteter interner Build für 4161ac0. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 6afaa79 am 28. Dezember 2026
 
 Für [6afaa79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6afaa7992bddf2a1ba127afcf8098e4b3486f2f5) ist die [Apple-Diagnose 52198705652](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52198705652) angefordert. 171 native Fälle sind offen. Zum [Schreibblatt](../docs/lehrplan/stellenblatt.md) fehlen der iPad-Lauf, beide Anordnungen bei grösster Schrift, VoiceOver, Schaltersteuerung, Hardwaretastatur, Finger- und Pencil-Prüfung und die verdeckte Abnahme der Erkennung. Die bisherigen Anforderungen einschliesslich Ton- und Drehungsprüfung bleiben bestehen.

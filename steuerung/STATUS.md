@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Bilder entdecken am 28. Dezember 2026
+
+Aktueller Produktstand [4161ac0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4161ac078e8d48740abca98a7b012b8f2775fc8a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [48 Bildwörter in acht Gruppen](../docs/lehrplan/bildweg.md) mit 144 Beispielsätzen. Die [Bildtafel](../docs/lehrplan/bildwoerter.svg) zeigt die eigenen Vektormotive in drei Sprachen. Die App berücksichtigt die Klassen- und Kantonsauswahl.
+- Fünf Bildspiele für gleiches Motiv, gleiche Menge, Reihen, Wörter und Beschreibungen. Je sechs Bilder, eine begrenzte zusätzliche Runde bei Fehlern oder Bildhilfe. Ein Tonwunsch allein löst keine Zusatzaufgabe aus. Offene Auswahl, Hilfen und Abgabe bleiben nach Neustart unterscheidbar. Die Markierungen der einzelnen Zählpunkte bleiben flüchtig.
+- 576 Kombinationen aus Gruppe, Spiel, Kanton und Klasse. 1’680 zusätzliche Runden prüfen Variationen. Drei gezielte Änderungen in getrennten Testkopien erkannt. Alle 48 Formen über einen lokalen Zeichenadapter betrachtet. Die iPad-Darstellung bleibt offen.
+- 1’050 Swift-Tests in 121 Suites lokal bestanden. Beide Berichte gegen das Inventar geprüft. 384 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs- und acht Erhaltungsproben bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- Die [Apple-Diagnose 52200864841](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52200864841) bindet 1’050 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 130 Oberflächentests. Drei zusätzliche iPad-Fälle zu Bildwort, Zählen und Kantonswechsel. [Geräteprüfung, unabhängige Abnahme und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Schreibblatt für Zahlen und Rechnungen am 28. Dezember 2026
 
-Aktueller Produktstand [6afaa79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6afaa7992bddf2a1ba127afcf8098e4b3486f2f5). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [6afaa79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6afaa7992bddf2a1ba127afcf8098e4b3486f2f5). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Das [Schreibblatt](../docs/lehrplan/stellenblatt.md) ergänzt Hausaufgaben, Matheatelier, Kurzversuche und Übungswege mit Zusatzfragen. Stunden und Minuten, Franken und Rappen, Masse, negative Zwischenwerte und ganze Rechnungen lassen sich stellenweise bestätigen und korrigieren. Ursprüngliche Zeichnung, Eingabefeld und ausdrückliche Prüfung sind getrennt.
 - Eingabeweg über 285 kantonale Übungswege geprüft. Das Blatt ist für 160 Aufgaben und 189 Zusatzfragen mit Ganzzahlen verfügbar. Ein unverändert übernommener Wert bleibt als Eingabe vom Blatt erkennbar. Zeichnungen und Zahlen aus diesen Feldern gelangen nicht ins Journal.
