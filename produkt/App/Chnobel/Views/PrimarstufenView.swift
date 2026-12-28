@@ -22,7 +22,7 @@ struct PrimarstufenView: View {
             if offen {
                 VStack(alignment: .leading, spacing: 12) {
                     if let register, register.kanton == kanton {
-                        Text("Alle Klassen · \(kanton.rawValue)").font(.headline)
+                        Text(kanton.rawValue).font(.headline)
                         Text("Die Übersicht zeigt, welche Teilaufgaben Chnobel zu einer Stufe nennt. Sie bewertet kein Kind. Ergänzende Vorschläge beziehen sich auf einzelne Aufträge und sind fachlich noch zu prüfen. Für Stufen ohne Zuordnung können verwandte Aufgaben vorhanden sein.")
                         Picker("Fach", selection: $fach) {
                             ForEach(Reisefach.allCases, id: \.self) { f in Text(f.titel).tag(f) }
@@ -84,7 +84,13 @@ struct PrimarstufenView: View {
                 Text("\(fach.titel) beginnt im gewählten Kanton in der \(beginn). Klasse.")
             }
         } else if ergebnis.isEmpty {
-            Text("Kein Treffer. Prüfe die Auswahl oder sieh dir den ganzen Aufbau an. Es gibt auch Stufen ohne Marke.")
+            if auswahlziel == .orientierung && (fach == .gestalten || fach == .technik) {
+                Text("Für die beiden Gestaltungsfächer ist kein Orientierungspunkt gesetzt. Wähle eine Klasse, um die Aufgaben anzuzeigen.")
+            } else if auswahlziel == .orientierung && (fach == .englisch || fach == .franzoesisch) && !kanton.fächer(stufe: 4).contains(fach) {
+                Text("Die zweite Fremdsprache beginnt in der 5. Klasse. Wähle die 5. oder 6. Klasse für passende Aufgaben.")
+            } else {
+                Text("Kein Treffer. Prüfe die Auswahl oder sieh dir den ganzen Aufbau an. Es gibt auch Stufen ohne Marke.")
+            }
         } else {
             Text("Gefundene Stationen · \(ergebnis.count)").font(.headline)
                 .accessibilityIdentifier("stufen-treffer")
@@ -333,6 +339,7 @@ private struct Aufbauzeile: View {
                     Text("Ausgabe \(aufbau.ausgabe) · Abruf 27.12.2026").font(.footnote)
                     Text("PDF-Blatt " + aufbau.seiten.map { String($0) }.joined(separator: ", "))
                     Text(verbatim: aufbau.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                    Teildrucke(aufbau: aufbau)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
         } label: {
@@ -454,6 +461,7 @@ private struct Stufenfund: View {
                     Text("Ausgabe \(z.ausgabe) · Abruf 27.12.2026").font(.footnote)
                     Text("PDF-Blatt " + z.seiten.map { String($0) }.joined(separator: ", "))
                     Text(verbatim: z.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                    Teildrucke(aufbau: z)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
         } label: {
@@ -462,5 +470,19 @@ private struct Stufenfund: View {
                 Text("\(fund.id) · Empfehlung für die \(s.klasse). Klasse")
             }.frame(minHeight: 44)
         }.accessibilityIdentifier("stufen-fund-" + fund.id)
+    }
+}
+
+private struct Teildrucke: View {
+    let aufbau: Primarstufen.Aufbau
+
+    var body: some View {
+        if !aufbau.teilquellen.isEmpty {
+            Text("Zum Nachschlagen in der Berner Einzelausgabe · Abruf 28.12.2026").font(.subheadline.bold())
+            ForEach(aufbau.teilquellen, id: \.url) { q in
+                Text("PDF-Blatt \(q.blatt) im Teildruck").font(.footnote)
+                Text(verbatim: q.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }

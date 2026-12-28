@@ -99,4 +99,30 @@ struct StufenblickTests {
             #expect(a.marke("quelle_fehlt") == "Quelle offen")
         }
     }
+
+    @Test func blattnummernBleibenAnDenJeweiligenDruckGebunden() throws {
+        let be = try #require(Primarstufen.für(.bern))
+        let lu = try #require(Primarstufen.für(.luzern))
+        #expect(lu.zeilen.flatMap(\.teilquellen).isEmpty)
+        let auszüge = be.zeilen.filter { !$0.teilquellen.isEmpty }
+        #expect(auszüge.count == 28 && auszüge.allSatisfy { $0.fach == "D" })
+        #expect(auszüge.flatMap(\.teilquellen).count == 29)
+        let dialog = try #require(auszüge.first { $0.code == "D.3.C.1" })
+        #expect(dialog.seiten == [31])
+        #expect(dialog.teilquellen.map(\.blatt) == [1])
+        #expect(dialog.teilquellen.first?.url.contains("ha_id=3&") == true)
+        let schreiben = try #require(auszüge.first { $0.code == "D.4.A.1" })
+        #expect(schreiben.seiten == [34])
+        #expect(schreiben.teilquellen.map(\.blatt) == [16, 16])
+        #expect(Set(schreiben.teilquellen.map(\.url)).count == 2)
+        for k in Reisekanton.allCases {
+            let r = try #require(Werkstattregister(k))
+            for f in [Reisefach.gestalten, .technik] {
+                #expect(r.stationen(fach: f, auswahl: .orientierung).isEmpty)
+                for klasse in 1...6 {
+                    #expect(!r.stationen(fach: f, auswahl: .klasse(klasse)).isEmpty)
+                }
+            }
+        }
+    }
 }

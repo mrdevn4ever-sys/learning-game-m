@@ -273,17 +273,38 @@ struct ElternberichtTests {
         defer { try? FileManager.default.removeItem(at: basis) }
         let ort = try speicher(basis)
         let h = try eintragen(ort)
+        try await prüfeEinmaligeAusgabe(Reiseablage.gemeinsam, ort, h)
+    }
+
+    // Die Zeit im Test vor der Ausführung auf der Ablage ist unbeschränkt.
+    // Hier muss der zweite Zugriff an der Einmaligkeit scheitern, während
+    // die echte Freigabe noch gültig wäre. Den Ablauf prüfen wir getrennt.
+    private func prüfeEinmaligeAusgabe(_ ablage: isolated Reiseablage,
+                                         _ ort: Reisespeicher, _ h: Lernreise) throws {
         let a = try auftrag(.export([.lektionen]))
-        let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: h, auftrag: a)
+        let text = try ablage.ausgeben(ort, erwartet: h, auftrag: a)
         #expect(text.contains("Lektionschecks · Freiwillige"))
         #expect(!text.contains("sport-1-praxisweg-v1"))
-        await #expect(throws: Reisespeicher.Fehler.geändert) {
-            _ = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: h, auftrag: a)
+        #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try ablage.ausgeben(ort, erwartet: h, auftrag: a)
         }
+        #expect(ContinuousClock.now < a.ende)
         let b = try auftrag(.export([.termine]))
-        let anders = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: h, auftrag: b)
+        let anders = try ablage.ausgeben(ort, erwartet: h, auftrag: b)
         #expect(!anders.contains("Lektionschecks"))
         #expect(anders.contains("sport-1-praxisweg-v1"))
+    }
+
+    @Test func verspaeteteErstausgabeScheitertAuchMitUnveraendertemHeft() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try speicher(basis)
+        let h = try eintragen(ort)
+        let alt = try auftrag(.export([.lektionen]), zeit: .now.advanced(by: .seconds(-61)))
+        await #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: h, auftrag: alt)
+        }
+        #expect(try ort.laden() == h)
     }
 
     @Test func abgelaufeneWiderrufeneUndFremdeAuftraegeEntfernenNichts() async throws {
