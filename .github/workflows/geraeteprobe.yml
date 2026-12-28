@@ -1,0 +1,76 @@
+name: Chnobel · Lernkatalog und Übernahme alter Hefte ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-katalog-104]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: 'cf2f1465be2dab6ba79916e008ddd480b8983301'
+  STAND: 'cf2f1465be2dab6ba79916e008ddd480b8983301'
+jobs:
+  katalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cf2f1465be2dab6ba79916e008ddd480b8983301'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lernzielabgleich mit acht Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          bash steuerung/werkzeuge/lernreise/katalogprobe.sh
+          test -z "$(git status --porcelain)"
+  heftwechsel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cf2f1465be2dab6ba79916e008ddd480b8983301'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vorherige Hefte schreiben und im neuen Paket weiterverwenden
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run -i --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash -s <<'ENDE'
+          bash steuerung/werkzeuge/lernreise/heftwechsel.sh
+          ENDE
+          test -z "$(git status --porcelain)"
+  abstand:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cf2f1465be2dab6ba79916e008ddd480b8983301'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Dieselben 88 Folgen im vorherigen und im aktuellen Kompass
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run -i --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash -s <<'ENDE'
+          bash steuerung/werkzeuge/lernreise/abstand.sh
+          ENDE
+          test -z "$(git status --porcelain)"
