@@ -1119,6 +1119,34 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(bericht.contains("Eigene Angabe"))
     }
 
+    @MainActor func testZweiteAufgabeSchuetztUngesicherteForschernotiz() {
+        let app = start()
+        tippe("lernreise-nmg", app)
+        tippe("station-vorschlag", app)
+        XCTAssertTrue(finde("nmg-start", app).label.contains("Mützen"))
+        eingeben("nmg-text-0", "Ich sehe zwei Ohren", app)
+        tippe("nmg-aufdecken", app)
+        XCTAssertTrue(finde("nmg-befund", app).label.contains("Pim"))
+        tippe("station-weiter", app)
+        tippe("station-optionen", app)
+        tippe("station-wahl-0", app)
+        tippe("station-bestaetigen", app)
+        tippe("station-eigen-start", app)
+        let bleiben = app.alerts.buttons["Hier bleiben"]
+        XCTAssertTrue(bleiben.waitForExistence(timeout: 8))
+        bleiben.tap()
+        XCTAssertFalse(element("eigen-auftrag", app).exists)
+        tippe("nmg-speichern", app)
+        XCTAssertTrue(element("nmg-speichern", app).waitForNonExistence(timeout: 12))
+        tippe("station-eigen-start", app)
+        XCTAssertTrue(finde("eigen-auftrag", app).exists)
+        XCTAssertFalse(element("eigen-kontrolle", app).exists)
+        tippe("station-liste", app)
+        tippe("nmg-heft", app)
+        tippe("nmg-archiv-NMG.1.1.a", app)
+        XCTAssertTrue(app.staticTexts["Ich sehe zwei Ohren"].waitForExistence(timeout: 8))
+    }
+
     @MainActor func testVermutungVorBefundUndErklaerungImForscherheft() {
         let app = start()
         tippe("lernreise-nmg", app)

@@ -45,6 +45,16 @@ struct EigenwegTests: Stationsprobe {
                         #expect(h.stationen.stand(k, s.code, jetzt: 100) == .offen)
                         #expect(h.stationen.nächsterSchritt(nr) == nil)
                         try zug(&h, nr, .zuerst, .vorlage)
+                        let vorlage = try #require(h.stationen.letzter(k, s.code)?.arbeitsblatt)
+                        #expect(vorlage.ausgang == [s.impuls, s.befund, s.auftrag].compactMap { $0 })
+                        #expect(vorlage.kontrolle == nil && !vorlage.vorlesen.contains(s.pruefen))
+                        #expect(!vorlage.sprechfolge.contains { $0.text == s.pruefen })
+                        if s.fremdsprache {
+                            let text = try #require(s.impuls)
+                            #expect(vorlage.sprechfolge.contains(Sprachstück(text: text, fach: s.fach)))
+                        } else {
+                            #expect(vorlage.sprechfolge.allSatisfy { $0.fach == .deutsch })
+                        }
                         try zug(&h, nr, .zuerst, .hilfe(1))
                         try zug(&h, nr, .zuerst, .hilfe(2))
                         try zug(&h, nr, .zuerst, .festhalten(.papier))
@@ -64,6 +74,7 @@ struct EigenwegTests: Stationsprobe {
                         #expect(erneut.weg.abruf == .nachPause && erneut.kontrolle == nil)
                         #expect(erneut.hilfen.isEmpty && erneut.ausgang.isEmpty && erneut.weg.form == nil)
                         #expect(erneut.weg.vergleich == .verdeckt && !erneut.vorlesen.contains(s.pruefen))
+                        #expect(!erneut.sprechfolge.contains { $0.text == s.pruefen || $0.text == s.wissen })
                         try zug(&h, nr, .nachPause, .festhalten(.erklärt), ab)
                         try zug(&h, nr, .nachPause, .vergleichen, ab)
                         try zug(&h, nr, .nachPause, .einschätzen(.passt), ab)
@@ -71,6 +82,8 @@ struct EigenwegTests: Stationsprobe {
                         #expect(b.ergebnis == original.ergebnis && b.passt && b.zeit == 100)
                         #expect(b.ersterWeg?.vergleich.angabe == .unsicher && b.zweite.angabe == .unsicher)
                         #expect(b.erneuterWeg?.vergleich.angabe == .passt && b.arbeitsblatt == nil)
+                        #expect(b.einschätzungen == ["Erster Vergleich · Ich bin noch unsicher.",
+                                                       "Nach der Pause · Mein Weg passt für mich."])
                         #expect(h.stationen.belege.count == 1 && h.verlauf.isEmpty && h.weiterlernen.isEmpty)
                         #expect(h.stationen.zweittermin(nr, jetzt: ab) == nil)
                     }
@@ -177,5 +190,93 @@ struct EigenwegTests: Stationsprobe {
         let reihe = [true, false, true]
         let abstände = [true, false].map { vorlage in reihe.filter { $0 != vorlage }.count }
         #expect(abstände == [1, 2] && zeichen.pruefen.contains("Beide Vorlagen sind möglich"))
+    }
+
+    @Test func vierFaelligeStationenUndEinNochOffenerAbruf() throws {
+        var h = Lernreise()
+        let vier = Array(Lernstation.angebot(.luzern, 1, fach: .mathematik).prefix(4)).sorted { $0.code < $1.code }
+        try #require(vier.count == 4)
+        for s in vier {
+            let nr = ID(s.code, .luzern, 1)
+            for schritt: Schritt in [.öffnen, .zurFrage, .auswahl, .abgeben(.wahl(s.richtig)),
+                                      .zweiteÖffnen, .zweiteAngabe(.passt)] {
+                try setze(&h, nr, schritt)
+            }
+            #expect(!h.stationen.abrufBereit(nr, jetzt: 259_299))
+            #expect(h.stationen.abrufBereit(nr, jetzt: 259_300))
+            #expect(!h.stationen.abrufBereit(ID(s.code, .bern, 1), jetzt: 259_300))
+        }
+        let ab: Int64 = 259_300
+        #expect(h.stationen.wiederholen(vier, kanton: .luzern, jetzt: ab) == vier)
+        let nr = ID(vier[0].code, .luzern, 1)
+        try zug(&h, nr, .nachPause, .beginnen, ab)
+        #expect(h.stationen.termin(.luzern, nr.code, jetzt: ab) == ab)
+        #expect(!h.stationen.abrufBereit(nr, jetzt: ab))
+        #expect(h.stationen.vorschlag(vier, .luzern, jetzt: ab) == vier.first)
+        #expect(h.stationen.stand(.luzern, nr.code, jetzt: ab) == .offen)
+        #expect(h.stationen.wiederholen(vier, kanton: .luzern, jetzt: ab) == Array(vier.dropFirst()))
+        #expect(h.weiterlernen.map(\.weg) == [.station(nr, .mathematik)])
+        try zug(&h, nr, .nachPause, .festhalten(.papier), ab)
+        try zug(&h, nr, .nachPause, .vergleichen, ab)
+        #expect(h.stationen.wiederholen(vier, kanton: .luzern, jetzt: ab) == Array(vier.dropFirst()))
+        try zug(&h, nr, .nachPause, .ohneAngabe, ab)
+        #expect(h.stationen.wiederholen(vier, kanton: .luzern, jetzt: ab) == vier)
+        #expect(!h.stationen.abrufBereit(nr, jetzt: ab))
+    }
+
+    @Test func auslassenUndEigeneAngabenPassenZurArbeitsform() throws {
+        for form in Stationsjournal.Arbeitsform.allCases {
+            var h = Lernreise()
+            try abgabe(&h)
+            for schritt: Stationsjournal.Eigenzug in [.beginnen, .festhalten(form), .vergleichen] {
+                try zug(&h, id, .zuerst, schritt)
+            }
+            let w = try #require(h.stationen.belege.first?.eigenerWeg)
+            if form == .offen {
+                #expect(w.angaben.isEmpty && w.fortsetzung.contains("ohne Einschätzung"))
+                #expect(h.weiterlernen.first?.hinweis.contains("ohne Einschätzung") == true)
+            } else {
+                #expect(w.angaben == [.passt, .unsicher, .üben])
+            }
+            try zug(&h, id, .zuerst, .ohneAngabe)
+            #expect(h.stationen.belege.first?.eigenerWeg?.angaben.isEmpty == true)
+        }
+    }
+
+    @Test func stimmenImDeutschenZitatUndInBeidenZielsprachen() throws {
+        let lied = "Singe «o» ganz leise."
+        #expect(Sprachstück.anweisung(lied, fach: .musik) == [Sprachstück(text: lied, fach: .deutsch)])
+        let teile = Sprachstück.anweisung("Sage «une pomme» ganz leise.", fach: .franzoesisch)
+        #expect(teile.map(\.fach) == [.deutsch, .franzoesisch, .deutsch])
+        #expect(teile[1].text == "une pomme")
+        let englisch = Sprachstück.anweisung("Bei «Clap your hands» klatschst du.", fach: .englisch)
+        #expect(englisch.map(\.fach) == [.deutsch, .englisch, .deutsch])
+    }
+
+    @Test func vorlageOhneErklaerungBeimSportUndMitDatenBeiDerBudgetfrage() throws {
+        for code in ["BS.6.A.1.e", "BS.6.A.1.f", "NMG.6.5.g", "FS1E.1.A.1.a", "FS1F.1.A.1.a"] {
+            let s = try #require(Lernstation.finden(code))
+            let k = s.kanton ?? .luzern
+            var h = Lernreise()
+            _ = h.anwenden(.profil(k, s.klasse), zeit: 10)
+            let nr = ID(code, k, 1)
+            try vorbereiten(&h, nr, s)
+            for schritt: Schritt in [.zurFrage, .auswahl, .abgeben(.wahl(s.richtig))] {
+                try setze(&h, nr, schritt)
+            }
+            try zug(&h, nr, .zuerst, .beginnen)
+            try zug(&h, nr, .zuerst, .vorlage)
+            let blatt = try #require(h.stationen.belege.first?.arbeitsblatt)
+            #expect(!blatt.vorlesen.contains(s.wissen))
+            #expect(blatt.kontrolle == nil && blatt.ausgang.contains(s.auftrag))
+            if s.fach == .sport {
+                #expect(blatt.ausgang == [s.auftrag])
+            } else if s.forschen {
+                #expect(blatt.vorlesen.contains("24") && blatt.vorlesen.contains("27"))
+            } else {
+                let text = try #require(s.impuls)
+                #expect(blatt.sprechfolge.filter { $0.text == text }.map(\.fach) == [s.fach])
+            }
+        }
     }
 }

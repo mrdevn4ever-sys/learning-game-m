@@ -182,7 +182,7 @@ public struct Stationsjournal: Equatable, Sendable {
                     guard alt.eigenerWeg == nil, alt.zweite == .verdeckt else { return false }
                     belege[i].ersterWeg = Eigenweg(abruf: abruf)
                 case .nachPause:
-                    guard let ab = zweittermin(id, jetzt: zeit), zeit >= ab else { return false }
+                    guard abrufBereit(id, jetzt: zeit) else { return false }
                     belege[i].erneuterWeg = Eigenweg(abruf: abruf)
                 }
                 return true

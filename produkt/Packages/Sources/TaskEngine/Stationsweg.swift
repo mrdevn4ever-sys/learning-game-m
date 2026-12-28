@@ -125,7 +125,8 @@ public extension Stationsjournal {
 
     func wiederholen(_ auswahl: [Lernstation], kanton: Reisekanton, jetzt: Int64) -> [Lernstation] {
         auswahl.compactMap { s -> (Int64, Lernstation)? in
-            guard s.passt(in: kanton), let zeit = termin(kanton, s.code, jetzt: jetzt), zeit <= jetzt else { return nil }
+            guard s.passt(in: kanton), letzter(kanton, s.code)?.eigenerWeg?.fertig != false,
+                  let zeit = termin(kanton, s.code, jetzt: jetzt), zeit <= jetzt else { return nil }
             return (zeit, s)
         }.sorted { ($0.0, $0.1.code) < ($1.0, $1.1.code) }.map { $0.1 }
     }

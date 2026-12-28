@@ -73,11 +73,28 @@ public extension Stationsjournal {
             return teile.joined(separator: " ")
         }
 
+        /// Ältere Journale bleiben lesbar. Für neue Angaben sind
+        /// «versucht» und «noch nicht versucht» unvereinbar.
+        public var angaben: [Anwendung] {
+            guard !fertig, vergleich == .verglichen, let form, form != .offen else { return [] }
+            return [.passt, .unsicher, .üben]
+        }
+
         public var fortsetzung: String {
+            if vergleich.sichtbar && form == .offen {
+                return "Der Vergleich ist offen. Du kannst ohne Einschätzung abschliessen."
+            }
             if vergleich.sichtbar { return "Der Vergleich ist offen. Du kannst noch eine Angabe machen." }
             if form != nil { return "Deine Wahl ist vermerkt. Der Vergleich ist noch zu." }
             return hilfen == 0 ? "Der Vergleich ist noch zu." : "Hilfe \(hilfen) ist offen. Der Vergleich ist noch zu."
         }
+    }
+
+    /// Dieselbe Entscheidung für den direkten Einstieg und den Rückblick.
+    /// Vor der Wahl wird weder die vorige Lösung angezeigt noch vorgelesen.
+    func abrufBereit(_ id: Kennung, jetzt: Int64) -> Bool {
+        guard let ab = zweittermin(id, jetzt: jetzt) else { return false }
+        return jetzt >= ab
     }
 
     /// Die normale Wiederholung der Kontrollfrage bleibt erhalten. Zum
@@ -93,6 +110,14 @@ public extension Stationsjournal {
 
 public extension Stationsjournal.Beleg {
     var eigenerWeg: Stationsjournal.Eigenweg? { erneuterWeg ?? ersterWeg }
+
+    var einschätzungen: [String] {
+        guard let erneut = erneuterWeg else {
+            return zweite.angabe.map { ["Deine Einschätzung · " + $0.titel] } ?? []
+        }
+        return ["Erster Vergleich · " + (zweite.angabe?.titel ?? "Ohne Einschätzung."),
+                "Nach der Pause · " + (erneut.vergleich.angabe?.titel ?? "Ohne Einschätzung.")]
+    }
 
     var fortsetzungZweitauftrag: String? {
         if let weg = eigenerWeg {
@@ -115,15 +140,34 @@ public extension Stationsjournal.Beleg {
         public let hilfen: [String]
         public let kontrolle: String?
         public let weg: Stationsjournal.Eigenweg
+        public let sprechfolge: [Sprachstück]
 
         fileprivate init(_ s: Lernstation, _ weg: Stationsjournal.Eigenweg) {
             self.weg = weg
             titel = weg.abruf.titel
             auftrag = s.wechsel
             begleitung = s.sportplanung ? s.planhinweis : (s.werkstation ? s.werkhinweis : nil)
-            ausgang = weg.mitVorlage ? [s.impuls, s.befund, s.wissen, s.auftrag].compactMap { $0 } : []
+            // Hintergrundwissen kann bereits einen Lösungsweg erklären.
+            // Es erscheint erst mit der ausdrücklich geöffneten zweiten Hilfe.
+            let erklärung = weg.hilfen == 2 ? s.wissen : nil
+            ausgang = weg.mitVorlage ? [s.impuls, s.befund, erklärung, s.auftrag].compactMap { $0 } : []
             hilfen = Array(s.hilfenZumWechsel.prefix(weg.hilfen))
             kontrolle = weg.vergleich.sichtbar ? s.pruefen : nil
+
+            var teile = [Sprachstück(text: titel, fach: .deutsch)]
+            if let begleitung { teile.append(Sprachstück(text: begleitung, fach: .deutsch)) }
+            teile += Sprachstück.anweisung(auftrag, fach: s.fach)
+            for (index, text) in ausgang.enumerated() {
+                if s.fremdsprache && index == 0 && s.impuls != nil {
+                    // Die vollständige Nachricht trägt keine Anführungszeichen.
+                    teile.append(Sprachstück(text: text, fach: s.fach))
+                } else {
+                    teile += Sprachstück.anweisung(text, fach: s.fach)
+                }
+            }
+            for text in hilfen { teile += Sprachstück.anweisung(text, fach: s.fach) }
+            if let kontrolle { teile += Sprachstück.anweisung(kontrolle, fach: s.fach) }
+            sprechfolge = teile
         }
 
         public var vorlesen: String {
@@ -187,5 +231,14 @@ extension Lernstation {
             zweiter = "Verändere nur einen Teil der Skizze. Erkläre, was das für die Aufgabe bedeutet."
         }
         return [erster, zweiter]
+    }
+}
+
+public extension Sprachstück {
+    static func anweisung(_ text: String, fach: Reisefach) -> [Self] {
+        guard fach == .englisch || fach == .franzoesisch else {
+            return [Self(text: text, fach: .deutsch)]
+        }
+        return teilen(text, fach: fach)
     }
 }
