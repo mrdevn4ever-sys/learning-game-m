@@ -1,0 +1,105 @@
+name: Chnobel · Lösungsweg und Herkunft der Plättchen ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-ankervergleich-zeit101]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '21147ce6c3598e20c6fbb1069c56a4a4b2e9440a'
+  STAND: '21147ce6c3598e20c6fbb1069c56a4a4b2e9440a'
+jobs:
+  rueckweg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '21147ce6c3598e20c6fbb1069c56a4a4b2e9440a'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Umweg zwischen zwei Kindzügen und zwei Rücknahmen in 168 Folgen prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/CoreDomain/Domain.swift)" = "edd6817ada5feb586ba47f277e3d51006b3c54bb"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/ObservationLog/Event.swift)" = "48ddff368f10d4a59b18201bca8f464c097be2a9"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/ObservationLog/EventLedger.swift)" = "9903f6189283f92dc3ffc75a7aac8c9c785191e8"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/TaskEngine/TaskEngine.swift)" = "54db1f1b3ac4e64f3f1e8021c2d422bd5619e2e5"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/LearningEngine/LearningEngine.swift)" = "45fff256ac814c7237cf9d9d218de083966bfca8"
+          echo "QUELLSTAND-V1 $STAND"
+          mkdir "$RUNNER_TEMP/anker"
+          cat > "$RUNNER_TEMP/anker/main.swift" <<'SWIFT'
+          import Foundation
+          import CoreDomain
+          import ObservationLog
+          import TaskEngine
+          import LearningEngine
+
+          func verify(_ ledger: EventLedger, expected: Truth, support: Bool, history: Truth = .no) throws -> Bool {
+              let state = try TaskEngine.replay(ledger)
+              let report = try LearningEngine.report(from: ledger)
+              let result = try LearningEngine.report(from: TaskEngine.submit("15", to: ledger))
+              let claims = expected == .yes && support
+                  ? (report.tenWithHint == .yes && report.tenWithoutHint == .no)
+                  : (report.tenWithHint == .unknown && report.tenWithoutHint == .unknown)
+              return state.isTenLayout && report.tenRepresentation == expected &&
+                  (state.currentTenAnchor != nil) == (expected == .yes) &&
+                  report.historicalTenWithoutHint == history && claims &&
+                  result.result == .yes && result.tenRepresentation == report.tenRepresentation &&
+                  result.tenWithHint == report.tenWithHint && result.tenWithoutHint == report.tenWithoutHint
+          }
+
+          var count = 0
+          var errors = 0
+          for first in 1...7 {
+              for second in 1...7 where first != second {
+                  for token in ["a1", "a8"] {
+                      for support in [false, true] {
+                          let b = "b\(first)"
+                          var ledger = try TaskEngine.move(items: [b], to: .left, in: TaskEngine.open())
+                          try ledger.record(.materialMoved(MaterialMove(items: [token], from: .left,
+                                            to: .spare, method: .appDemo)), actor: .app)
+                          if support { ledger = try TaskEngine.presentSupport(in: ledger) }
+                          try ledger.record(.materialMoved(MaterialMove(items: [token], from: .spare,
+                                            to: .left, method: .appDemo)), actor: .app)
+                          ledger = try TaskEngine.move(items: ["b\(second)"], to: .left, in: ledger)
+                          let split = try verify(ledger, expected: .unknown, support: support)
+                          let out = try TaskEngine.move(items: [b], to: .right, in: ledger)
+                          let fresh = try TaskEngine.move(items: [b], to: .left, in: out)
+                          let previous: Truth = support ? .no : .unknown
+                          let own = try verify(fresh, expected: .yes, support: support, history: previous)
+                          let undone = try TaskEngine.undo(in: TaskEngine.undo(in: fresh))
+                          let back = try verify(undone, expected: .unknown, support: support, history: previous)
+                          let data = try JSONEncoder().encode(undone.events)
+                          let copy = try EventLedger(streamID: undone.streamID, events: JSONDecoder().decode([Event].self, from: data))
+                          let restored = try verify(copy, expected: .unknown, support: support, history: previous)
+                          if !split || !own || !back || !restored {
+                              errors += 1
+                              print("ZEIT-FEHLER", first, second, token, support, split, own, back, restored)
+                          }
+                          count += 1
+                      }
+                  }
+              }
+          }
+          print("ZEIT-BILANZ", count, count * 4, errors)
+          if count != 168 || errors != 0 { exit(1) }
+          SWIFT
+          cat > "$RUNNER_TEMP/anker/lesen.sh" <<'SCRIPT'
+          set -euo pipefail
+          swiftc --version
+          export LD_LIBRARY_PATH=/arbeit
+          swiftc -swift-version 6 -emit-library -emit-module -module-name CoreDomain /src/CoreDomain/Domain.swift -o libCoreDomain.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -emit-library -emit-module -module-name ObservationLog /src/ObservationLog/{Event,EventLedger}.swift -o libObservationLog.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -emit-library -emit-module -module-name TaskEngine /src/TaskEngine/TaskEngine.swift -o libTaskEngine.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -lTaskEngine -emit-library -emit-module -module-name LearningEngine /src/LearningEngine/LearningEngine.swift -o libLearningEngine.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -lTaskEngine -lLearningEngine main.swift -o vergleich
+          ./vergleich
+          SCRIPT
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages/Sources:/src:ro" -v "$RUNNER_TEMP/anker:/arbeit" --workdir /arbeit --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash lesen.sh
