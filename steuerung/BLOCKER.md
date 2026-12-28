@@ -1,5 +1,19 @@
 # Blocker
 
+## Entwicklungsstand c7f731a am 28. Dezember 2026
+
+[Produkt c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-c7f731a.md)
+
+### Geräteprüfung
+
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52369107416) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-c7f731a.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und sieben mit Unterbrechungen](../docs/lehrplan/ipadfolgen-c7f731a.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Der [frühere wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361482194) wurde in der Diagnosegruppe von GitHub ersetzt und hat kein positives Ergebnis. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52367861087/job/161976079303) prüfen die Referenz in Swift. Die [separate Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52368830959/job/161979450341) kontrolliert die Auftragsbezüge und die Aufteilung. [Die Messung](../docs/lehrplan/schreibbewegung.md) entstand an offenen Pfaden. Die native Berechnung, die Zuordnung der Rückfrage, der Seitenwechsel, VoiceOver, grosse Schrift und die praktische Bedienung mit Stift und Finger brauchen einen erfolgreichen Apple-Lauf. Frühere Abweichungen zu Sieben, Rappenfeld, Bruchstreifen, Vorlesen und englischer Mitteilung bleiben bis zur Nachprüfung offen.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-c7f731a.md) bestanden. Zwei Vergleiche setzen den früheren App-Baum voraus, der dritte die historische Änderungsliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-c7f731a.json) ergab 304, 284 und 273 weitere Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) fehlen. Für die 13 Kriterien fehlen insbesondere unabhängige Belege für fachliche Tiefe, Zugänglichkeit, Handschrift und Datenschutz.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für c7f731a vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand fac2679 am 28. Dezember 2026
 
 [Produkt fac2679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fac26790b5deca2503e6f70dbddda5f4bc6fb36b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-fac2679.md)

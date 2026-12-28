@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Handschrift und Rückfrage am 28. Dezember 2026
+
+[Produkt c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-c7f731a.md). Keine Freigabe.
+
+- [Form und zeitlicher Verlauf](../docs/lehrplan/schreibbewegung.md) werden gemäss Implementierung lokal ausgewertet. Seitenwechsel und Sprünge zur offenen Rückfrage sind eingebaut. Die Prüfung der nativen Berechnung und der Darstellung am iPad steht aus. Die App verlangt für die Übernahme weiterhin die Bestätigung des Kindes.
+- [Offene Entwicklungsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52367861087/job/161976079193) unter Linux. Von 960 Einzelzeichen wurden 939 richtig gelesen. 0 falsch, 21 offen. Bei 256 aus diesen Zeichen zusammengesetzten Folgen waren 245 richtig, 0 falsch und 11 offen. Die 2’074 älteren Gegenproben bewahrten alle bisherigen Treffer. In den 1’296 zusätzlichen Entscheidungen wurden 792 von 792 geforderten Ablehnungen eingehalten. In einer weiteren Messung mit 48 Profilen wurden 96 spiegelverkehrte Zweien und Fünfen richtig vorgeschlagen. Im Teilbereich mit starken Unterbrüchen blieben 18 von 120 Feldern offen. Diese Entwicklungswerte sind kein Beleg für die Erkennungsleistung bei Kindern.
+- [1’516 Pakettests in 175 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52367861087/job/161976079303), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52368830959/job/161979450341) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 21’402 Zeichenketten in 317 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52369107416) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-c7f731a.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und sieben mit Unterbrechungen](../docs/lehrplan/ipadfolgen-c7f731a.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Nachschlagen im Hausblatt und Bedienung am 28. Dezember 2026
 
 [Produkt fac2679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fac26790b5deca2503e6f70dbddda5f4bc6fb36b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-fac2679.md). Keine Freigabe.

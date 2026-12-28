@@ -576,3 +576,7 @@ Der [Einzellauf auf 87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/
 | Sport 4 | Ein Schritt nach rechts und einer nach links führen zum Start. Im zweiten Bild bleiben beide Richtungen gleich, die Haltung ändert sich. Die eigene Wahl darf die Zeichnung nicht verändern. Begleitungshinweis und Frage nach dem Rückweg im Praxisauftrag prüfen. |
 
 Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52357041127/job/161939088191) fand zwei Abweichungen bei der Dativform und bei den Belegen nach einer höflichen Einleitung. Das Inventar lehnte fünf Methodennamen mit Umlauten ab. [Wiederholung nach Korrektur](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760). Der Apple-Lauf wartet in der Diagnosegruppe auf den vorherigen Lauf. Die erfolgreichen Paket- und Zuordnungsprüfungen ersetzen keine Geräteprüfung.
+
+## Schreiben und Rückfrage · c7f731a
+
+[Acht offene Prüfungen](schreibbewegung.md) für den [aktuellen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) mit eigenem [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52369107416). Die Messungen unter Linux geben keine Auskunft über Stift, Fokus oder native Berechnung.
