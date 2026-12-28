@@ -327,6 +327,12 @@ public struct Zieljournal: Equatable, Sendable {
         return true
     }
 
+    /// Zwei Zeitstempel vor einem Rücksprung können später erneut erreicht
+    /// werden. Deshalb müssen Beginn und Abgabe zur aktuellen Uhrfolge gehören.
+    func imAktuellenAbschnitt(_ b: Zielweg.Beobachtung) -> Bool {
+        b.versuch.abschnitt == abschnitt && b.abschnitt == abschnitt
+    }
+
     /// Eine zurückgestellte Uhr trennt alle Zeitreihen, auch wenn der
     /// Wechsel etwa beim Öffnen einer anderen Klasse protokolliert wurde.
     mutating func gerätezeit(_ neu: Int64) {

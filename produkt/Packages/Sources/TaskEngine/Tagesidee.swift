@@ -59,8 +59,16 @@ public extension Lernreise {
             if b.fertig { abschlüsse[b.id.ziel] = b }
         }
         var übungen = [String: Zielweg.Beobachtung]()
+        var beginn = [String: [Zielweg.Teil: Int64]]()
         for b in zieljournal.belege where b.kanton == kanton && gesehen.contains(b.id.ziel) {
             übungen[b.id.ziel] = b
+            // Alte Hefte konnten einen andernorts begonnenen Versuch hier
+            // abgeben. Er bleibt im Rückblick, verdrängt aber keinen
+            // beidseitig passenden Versuch bei der Fristberechnung.
+            if b.versuch.kanton == kanton, zieljournal.imAktuellenAbschnitt(b),
+               b.versuch.start > 0, b.versuch.start <= b.zeit, b.zeit <= jetzt {
+                beginn[b.id.ziel, default: [:]][b.id.teil] = b.versuch.start
+            }
         }
         for (nr, schritt) in schritte.enumerated() {
             switch schritt.aktion {
@@ -145,7 +153,9 @@ public extension Lernreise {
             let info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
             let b = tagesheft.letzterEintrag(kanton, ziel: w.id)
             let t = b.flatMap { tagesheft.termin($0, jetzt: jetzt) }
-            let kurz = abschlüsse[w.id].flatMap { nachKurzaufgabe($0, jetzt: jetzt) }
+            let kurz = abschlüsse[w.id].flatMap {
+                nachKurzaufgabe($0, beginn: beginn[w.id] ?? [:], jetzt: jetzt)
+            }
             return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2,
                              wiederaufnahme: kurz, tagesfrist: t, tagesfristOffen: b != nil && t == nil,
                              tageszielFällig: t.map { $0 <= jetzt } ?? false, folge: info.3)
@@ -160,16 +170,13 @@ public extension Lernreise {
     /// Ein Vergleich im Tagesheft ist keine neue Abgabe. Für die andere
     /// Aufgabe zählt erst ein nach der Pause begonnener, bestätigter Versuch
     /// im selben Kanton. Auch eine abweichende Antwort ist ein Versuch.
-    private func nachKurzaufgabe(_ b: Freiheft.Blatt, jetzt: Int64) -> Tagesidee.Wiederaufnahme? {
+    private func nachKurzaufgabe(_ b: Freiheft.Blatt, beginn: [Zielweg.Teil: Int64],
+                                 jetzt: Int64) -> Tagesidee.Wiederaufnahme? {
         guard let weg = Zielweg.finden(b.id.ziel),
               let teil = weg.anwendung(nach: b.frage, zuerst: b.id.nummer.isMultiple(of: 2) ? .wiederholen : .anwenden)
         else { return nil }
         let ab = freiheft.nächsterTag(b, jetzt: jetzt)
-        if let ab, let versuch = zieljournal.spur(weg.id).letzteAntwort(teil, kanton: kanton),
-           versuch.versuch.kanton == kanton, versuch.versuch.start >= ab,
-           versuch.zeit >= versuch.versuch.start, versuch.zeit <= jetzt {
-            return nil
-        }
+        if let ab, let start = beginn[teil], start >= ab { return nil }
         let grund: String
         if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
             grund = "Bei der Rückfrage zum Auftrag wich deine Wahl ab. Beschreibe zuerst, was du suchst."
