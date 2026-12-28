@@ -259,7 +259,7 @@ private struct Aufbauzeile: View {
                                 if let befund = s.befund { Text("Beispielbeobachtung · " + befund) }
                                 Text(s.auftrag)
                                 Text("Kontrollfrage").font(.headline)
-                                Text(s.frage)
+                                Text(s.kontrollfrage)
                                 Text(s.grenze)
                                 Text("Zweite Anwendung").font(.headline)
                                 Text(s.wechsel)

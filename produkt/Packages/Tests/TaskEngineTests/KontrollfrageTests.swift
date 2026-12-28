@@ -262,4 +262,29 @@ struct KontrollfrageTests: Stationsprobe {
         let buch = try #require(Lernstation.finden("NMG.1.5.b"))
         #expect(buch.lesen("Vulva") == .umschreibung && buch.lesen("Penis") == .umschreibung)
     }
+
+    @Test func lehrplanverzeichnisUndNeuesBlattZeigenDieselbeFrage() throws {
+        for ort in Reisekanton.allCases {
+            let register = try #require(Werkstattregister(ort))
+            var gesehen = Set<String>()
+            var neu = Array(repeating: 0, count: 6)
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    for s in Lernstation.angebot(ort, klasse, fach: fach) {
+                        let stelle = try #require(register.zuordnung(s.code))
+                        let einmal = gesehen.insert(stelle.code).inserted
+                        try #require(einmal && stelle.klasse == klasse && stelle.fach == fach)
+                        var (h, id) = try start(s, ort)
+                        try setze(&h, id, .zurFrageV2)
+                        let seite = try #require(h.stationen.blatt(ort, s.code))
+                        #expect(seite.fragestellung == stelle.kontrollfrage)
+                        if stelle.kontrollfrage != stelle.frage { neu[klasse - 1] += 1 }
+                    }
+                }
+            }
+            #expect(gesehen.count == 1_281)
+            let erwartet = ort == .luzern ? [4, 9, 6, 10, 5, 5] : [4, 9, 6, 10, 5, 4]
+            #expect(neu == erwartet)
+        }
+    }
 }

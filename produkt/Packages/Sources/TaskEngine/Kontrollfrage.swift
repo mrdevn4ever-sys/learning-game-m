@@ -2,7 +2,7 @@
 /// Die frühere Frage bleibt Teil der Originalstation. Das ist für offene und
 /// abgeschlossene Versuche sowie deren Vorlese- und Berichtstexte wichtig.
 extension Lernstation {
-    var kontrollfrage: String {
+    public var kontrollfrage: String {
         switch (code, frage) {
         case ("BG.2.C.1.1d", "Zwei Felder haben gleich dicke schwarze Linien auf Weiss. Welches wirkt dunkler?"):
             "Zwei gleich grosse weisse Felder sind ganz mit gleich dicken schwarzen Linien schraffiert. Nur die Abstände sind verschieden. Welches Feld wirkt dunkler?"
