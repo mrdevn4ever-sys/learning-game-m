@@ -1,0 +1,92 @@
+name: Chnobel · Rappen und Korrekturen in zwei Versionen des Stellenblatts
+on:
+  push:
+    branches: [ci/rappen-120g]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - quelle: '8c83d244a8aae68aa96d2250ef443879175a59c6'
+          - quelle: '9c62e00584de418a39fae0d0fd03484315e19a24'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.quelle }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c2ed25335ab9c800047c5ca4acc3b83c60f04e9c'
+          path: werkzeug
+          persist-credentials: false
+      - name: Eingabe und Korrektur von Geldbeträgen in beiden Ständen
+        shell: bash
+        env:
+          STAND: ${{ matrix.quelle }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test "$(git -C werkzeug rev-parse HEAD)" = 'c2ed25335ab9c800047c5ca4acc3b83c60f04e9c'
+          test -z "$(git status --porcelain -- produkt)"
+          echo "QUELLE-V1 $STAND"
+          cat > "$RUNNER_TEMP/Rappenprobe.swift" <<'ENDE'
+          // Dieselbe Eingabereihe am Quellstand des Fehlers und am neuen Produkt.
+          // Keine SwiftUI-Ereignisse, kein Nachweis für die Bedienung am iPad.
+          @main struct Rappenprobe {
+              static func main() {
+                  var anzahl = 0
+                  for chf in 0...9 {
+                      for zehner in 0...9 {
+                          for einer in 0...9 {
+                              for korrektur in 0...9 {
+                                  var b = Stellenblatt(.geld)
+                                  b.choose(String(chf))
+                                  precondition(!b.canSplit && b.confirmedText == nil)
+                                  b.confirm()
+                                  precondition(b.canSplit && b.confirmedText == String(chf))
+                                  b.split()
+                                  precondition(!b.canSplit && b.confirmedText == nil)
+                                  b.choose(String(zehner))
+                                  b.confirm()
+                                  precondition(b.canAdd && b.confirmedText == nil)
+                                  b.add()
+                                  b.choose(String(einer))
+                                  b.confirm()
+                                  precondition(!b.canAdd && b.confirmedText == "\(chf).\(zehner)\(einer)")
+                                  b.drawingChanged(at: 2)
+                                  precondition(b.confirmedText == nil && b.current.choice == nil)
+                                  b.choose(String(korrektur))
+                                  precondition(b.confirmedText == nil)
+                                  b.confirm()
+                                  precondition(b.confirmedText == "\(chf).\(zehner)\(korrektur)")
+                                  if chf == 6 && zehner == 2 && einer == 6 && korrektur == 5 {
+                                      print("MESSBLATT-V1", b.confirmedText ?? "offen")
+                                  }
+                                  anzahl += 1
+                              }
+                          }
+                      }
+                  }
+                  print("KORREKTUREN-V1", anzahl)
+              }
+          }
+          ENDE
+          sha256sum "$RUNNER_TEMP/Rappenprobe.swift"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/produkt/Packages/Sources:/src:ro" -v "$RUNNER_TEMP/Rappenprobe.swift:/Rappenprobe.swift:ro" --workdir /tmp "$bild" bash -eu -c '
+            flag=(-swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -I /tmp -module-cache-path /tmp/cache)
+            quelle=(/src/InputKit/Stellenblatt.swift)
+            if test -f /src/InputKit/Bruchschrift.swift; then quelle+=(/src/InputKit/Bruchschrift.swift); fi
+            swiftc "${flag[@]}" -module-name Rappenprobe /Rappenprobe.swift "${quelle[@]}" -o Probe
+            ./Probe
+          ' | tee "$RUNNER_TEMP/ergebnis"
+          grep -Fx 'MESSBLATT-V1 6.25' "$RUNNER_TEMP/ergebnis"
+          grep -Fx 'KORREKTUREN-V1 10000' "$RUNNER_TEMP/ergebnis"
+          test "$(git -C werkzeug rev-parse HEAD)" = 'c2ed25335ab9c800047c5ca4acc3b83c60f04e9c'
+          test -z "$(git status --porcelain -- produkt)"
