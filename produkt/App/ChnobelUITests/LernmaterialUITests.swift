@@ -699,6 +699,59 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("wissen-vergleichen", app).value as? String, "Geschlossen")
     }
 
+    @MainActor func testVergleichMitZweiBelegenUndVerdeckterLoesung() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Vergleiche Radius mit Durchmesser", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("paar-titel", app).label.hasPrefix("Der Radius"))
+        XCTAssertTrue(finde("paar-frage", app).label.contains("50 cm"))
+        XCTAssertFalse(element("paar-antwort", app).exists)
+        tippe("paar-tipps", app)
+        XCTAssertFalse(finde("paar-tipp-eins", app).label.isEmpty)
+        XCTAssertFalse(finde("paar-tipp-zwei", app).label.isEmpty)
+        tippe("paar-tipps", app)
+        tippe("paar-auflösen", app)
+        XCTAssertTrue(finde("paar-antwort", app).label.contains("100 cm"))
+        XCTAssertTrue(finde("paar-quelle-eins", app).label.contains("Radius"))
+        tippe("paar-herkunft-eins", app)
+        let a = finde("paar-beleg-eins", app).label
+        XCTAssertTrue(finde("paar-quelle-zwei", app).label.contains("Durchmesser"))
+        tippe("paar-herkunft-zwei", app)
+        XCTAssertNotEqual(a, finde("paar-beleg-zwei", app).label)
+        for _ in 0..<12 {
+            if element("paar-tauschen", app).isHittable { break }
+            if !wischen(app, "paar-tauschen", weiter: false) { break }
+        }
+        tippe("paar-tauschen", app)
+        XCTAssertTrue(finde("paar-titel", app).label.hasPrefix("Der Durchmesser"))
+        XCTAssertFalse(element("paar-antwort", app).exists)
+        XCTAssertTrue(finde("paar-quelle-eins", app).label.contains("Durchmesser"))
+        XCTAssertFalse(element("paar-beleg-eins", app).exists)
+    }
+
+    @MainActor func testZuerstKreisAuswaehlenDannVonKarteWeiterVergleichen() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "Vergleiche Kreis mit Radius", app)
+        tippe("lernsuche-suchen", app)
+        _ = finde("paar-auswahl", app)
+        XCTAssertFalse(element("paar-frage", app).exists)
+        tippe("paar-erst-rund-durchmesser", app)
+        XCTAssertTrue(finde("paar-titel", app).label.hasPrefix("Der Durchmesser"))
+        tippe("paar-weiter-eins", app)
+        XCTAssertEqual(finde("wissen-thema", app).label, "Der Durchmesser")
+        tippe("wissen-paar-rund-kreis", app)
+        XCTAssertTrue(finde("paar-titel", app).label.contains("Kreislinie"))
+        XCTAssertFalse(element("paar-antwort", app).exists)
+        eingeben("lernsuche-frage", "Mein Vorname ist Test", app)
+        tippe("lernsuche-suchen", app)
+        _ = finde("lernsuche-privat", app)
+        XCTAssertFalse(element("paar-titel", app).exists)
+    }
+
     @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
         let app = start()
         tippe("lernreise-material", app)

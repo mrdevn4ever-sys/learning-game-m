@@ -15,6 +15,7 @@ struct LernsucheView: View {
     @State private var frage = ""
     @State private var wissensbereich = Wissensbibliothek.Bereich.alle
     @State private var faden: Fragefaden?
+    @State private var vergleich: Kartenvergleich?
     @State private var bild: Bildfund?
     @State private var bildseite = BildfundView.Seite.wörter
     @State private var auswahl = [Fragefaden]()
@@ -89,7 +90,7 @@ struct LernsucheView: View {
 
     @ViewBuilder private var ausgabe: some View {
         if bildseite == .wörter, zeigtKarte, let faden {
-            FragekarteView(faden: faden, wählen: öffnen).id("karte-\(nummer)")
+            FragekarteView(faden: faden, wählen: öffnen, vergleichen: vergleichen).id("karte-\(nummer)")
         }
         if let bild {
             BildfundView(fund: bild, seite: $bildseite).id("bildfund-\(nummer)")
@@ -153,6 +154,9 @@ struct LernsucheView: View {
             }
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
+            } else if frage.isEmpty, let vergleich {
+                KartenvergleichView(wahl: vergleich, wechseln: vergleichen, öffnen: öffnen)
+                    .id("vergleich-\(nummer)")
             } else if frage.isEmpty {
                 ausgabe
             }
@@ -224,6 +228,7 @@ struct LernsucheView: View {
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
                 beispiel("Vermuten und nachforschen", "lightbulb")
                 beispiel("Praktisch üben", "hand.tap")
+                beispiel("Vergleiche Radius mit Durchmesser", "arrow.left.arrow.right")
                 if stufe >= 3 {
                     beispiel("Hören und weitergeben", "ear")
                     beispiel(kanton == .luzern ? "Was bedeutet touch?" : "Was bedeutet un balai?", "character.book.closed")
@@ -357,6 +362,7 @@ struct LernsucheView: View {
         frage = ""
         let fund = index.auskunft(text, nach: faden)
         faden = fund.faden
+        vergleich = fund.vergleich
         bild = fund.bild
         bildseite = fund.bild?.istVorschlag == true ? .vorschlag : .wörter
         auswahl = fund.vorschläge
@@ -366,8 +372,15 @@ struct LernsucheView: View {
         sachwissen = fund.sachwissen
         stellen = fund.stellen
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
-        bruchaufgabe = bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
+        bruchaufgabe = vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
+    }
+
+    private func vergleichen(_ neu: Kartenvergleich) {
+        schreibt = false
+        zurücksetzen()
+        vergleich = neu
+        ergebnis = .unbekannt
     }
 
     private func öffnen(_ neu: Fragefaden) {
@@ -384,6 +397,7 @@ struct LernsucheView: View {
 
     private func zurücksetzen() {
         faden = nil
+        vergleich = nil
         bild = nil
         bildseite = .wörter
         auswahl = []
@@ -727,6 +741,7 @@ private struct WissensprobeView: View {
 private struct FragekarteView: View {
     let faden: Fragefaden
     let wählen: (Fragefaden) -> Void
+    let vergleichen: (Kartenvergleich) -> Void
     @Environment(\.scenePhase) private var phase
     @State private var zeichnung: PKDrawing?
     @State private var blatt = UUID()
@@ -818,6 +833,18 @@ private struct FragekarteView: View {
                     .accessibilityIdentifier("wissen-weiter-" + nächste.id)
                 }
             }
+            Section("Zwei Karten vergleichen") {
+                ForEach(karte.verwandte) { nächste in
+                    if let paar = Kartenvergleich(karte, nächste) {
+                        Button { vergleichen(paar) } label: {
+                            Label(nächste.titel, systemImage: "arrow.left.arrow.right")
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityHint("Mit dieser Karte vergleichen")
+                        .accessibilityIdentifier("wissen-paar-" + nächste.id)
+                    }
+                }
+            }
         }
     }
 }
@@ -881,5 +908,136 @@ struct FragequellenView: View {
             }
         }
         .accessibilityIdentifier("wissen-quellen")
+    }
+}
+
+@MainActor
+private struct KartenvergleichView: View {
+    let wahl: Kartenvergleich
+    let wechseln: (Kartenvergleich) -> Void
+    let öffnen: (Fragefaden) -> Void
+    @State private var aufgelöst = false
+    @State private var hilfe = false
+    @State private var bereich = Wissensbibliothek.Bereich.alle
+
+    var body: some View {
+        if wahl.eindeutig, let a = wahl.erste.first, let b = wahl.zweite.first {
+            Section("Zwei Karten vergleichen") {
+                Text(a.titel + " · " + b.titel).font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("paar-titel")
+                Button { wechseln(wahl.getauscht) } label: {
+                    Label("Reihenfolge tauschen", systemImage: "arrow.up.arrow.down")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("paar-tauschen")
+            }
+            if let übung = wahl.aufgabe {
+                Section("Erst selbst überlegen") {
+                    lesetext(übung.frage, a, "paar-frage")
+                    Wissensschalter(titel: "Ein Tipp zu jeder Karte", kennung: "paar-tipps", offen: $hilfe)
+                    if hilfe {
+                        lesetext(a.anders, a, "paar-tipp-eins")
+                        lesetext(b.anders, b, "paar-tipp-zwei")
+                    }
+                    Wissensschalter(titel: "Eine mögliche Antwort", kennung: "paar-auflösen", offen: $aufgelöst)
+                    if aufgelöst {
+                        lesetext(übung.lösung, a, "paar-antwort")
+                    }
+                }
+            } else {
+                Section("Zwei verschiedene Themen") {
+                    Text("Für diese beiden Karten habe ich keine gemeinsame Aufgabe. Erkläre beide einzeln. Was fällt dir auf?")
+                        .accessibilityIdentifier("paar-getrennt")
+                }
+            }
+            Vergleichskarte(karte: a, platz: "eins", öffnen: öffnen)
+            Vergleichskarte(karte: b, platz: "zwei", öffnen: öffnen)
+            andereKarte(true)
+            andereKarte(false)
+        } else {
+            Section("Was möchtest du vergleichen?") {
+                if wahl.gleicheKarte, let k = wahl.erste.first {
+                    Text("Beide Begriffe führen zur selben Karte. Lies sie oder wähle eine andere dazu.")
+                        .accessibilityIdentifier("paar-gleich")
+                    Button(k.titel) { öffnen(Fragefaden(k, sicht: .warum)) }
+                        .frame(minHeight: 44).accessibilityIdentifier("paar-einzeln")
+                } else {
+                    Text("Ich brauche zwei eindeutige Karten. Wähle aus oder frage zum Beispiel «Vergleiche Verdunstung mit Regen».")
+                        .accessibilityIdentifier("paar-auswahl")
+                }
+            }
+            auswahl(wahl.erste, zuerst: true)
+            auswahl(wahl.zweite, zuerst: false)
+        }
+    }
+
+    @ViewBuilder private func lesetext(_ text: String, _ karte: Wissenskarte, _ id: String) -> some View {
+        let fach = Fragefaden(karte).fach
+        Text(text).font(.title3).lineSpacing(4).accessibilityIdentifier(id)
+        Lesefenster(text: text, fach: fach, ort: id).buttonStyle(.borderless)
+        Zielton(text: text, fach: fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+    }
+
+    private func nehmen(_ k: Wissenskarte, _ zuerst: Bool) -> some View {
+        Button(k.titel) {
+            if let neu = wahl.wählen(k, zuerst: zuerst) { wechseln(neu) }
+        }
+        .multilineTextAlignment(.leading).frame(minHeight: 44)
+        .accessibilityIdentifier((zuerst ? "paar-erst-" : "paar-dann-") + k.id)
+    }
+
+    @ViewBuilder private func auswahl(_ karten: [Wissenskarte], zuerst: Bool) -> some View {
+        Section(zuerst ? "Erste Karte" : "Zweite Karte") {
+            if karten.isEmpty {
+                Text("Diesen Begriff finde ich nicht eindeutig. Wähle eine Karte aus der Liste.")
+            } else if karten.count == 1, let k = karten.first {
+                Text(k.titel).font(.headline)
+            } else {
+                ForEach(karten) { k in nehmen(k, zuerst) }
+            }
+        }
+        andereKarte(zuerst)
+    }
+
+    private func andereKarte(_ zuerst: Bool) -> some View {
+        Section {
+            DisclosureGroup(zuerst ? "Erste Karte wählen" : "Zweite Karte wählen") {
+                Themenwahl(bereich: $bereich, ort: zuerst ? "paar-filter-a" : "paar-filter-b")
+                ForEach(Wissensbibliothek.themen(bereich)) { thema in
+                    DisclosureGroup(thema.titel) {
+                        ForEach(thema.karten) { k in nehmen(k, zuerst) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+private struct Vergleichskarte: View {
+    let karte: Wissenskarte
+    let platz: String
+    let öffnen: (Fragefaden) -> Void
+    @State private var belegt = false
+
+    var body: some View {
+        Section(platz == "eins" ? "Erste Karte" : "Zweite Karte") {
+            Text(karte.titel).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(karte.kurz).font(.title3).lineSpacing(4).accessibilityIdentifier("paar-text-" + platz)
+            Lesefenster(text: karte.kurz, fach: Fragefaden(karte).fach, ort: "paar-" + platz)
+                .buttonStyle(.borderless)
+            Zielton(text: karte.kurz, fach: Fragefaden(karte).fach, freigegeben: true, anfragen: {})
+                .buttonStyle(.borderless)
+            Text(karte.herkunft).font(.footnote).accessibilityIdentifier("paar-quelle-" + platz)
+            Wissensschalter(titel: "Was belegt die Quelle?", kennung: "paar-herkunft-" + platz, offen: $belegt)
+            if belegt {
+                Text(karte.beleg).lineSpacing(4).accessibilityIdentifier("paar-beleg-" + platz)
+                Zielton(text: karte.beleg, fach: Fragefaden(karte).fach, freigegeben: true, anfragen: {})
+                    .buttonStyle(.borderless)
+            }
+            Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
+                .multilineTextAlignment(.leading).frame(minHeight: 44)
+                .accessibilityIdentifier("paar-weiter-" + platz)
+        }
     }
 }

@@ -192,6 +192,10 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         return treffer
     }
 
+    fileprivate static func exakterEintrag(_ text: String) -> Bool {
+        fragen[kern(text).joined(separator: " ")] != nil
+    }
+
     static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Fragefaden]) {
         guard text.utf8.count <= 600, text.count <= 160,
               text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/".contains($0) })
@@ -387,10 +391,11 @@ public extension Lernsuche {
         public var auswahl: [Wissenskarte] { vorschläge.compactMap(\.karte) }
         public let fortsetzung: Bool
         public let bild: Bildfund?
+        public let vergleich: Kartenvergleich?
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
-                         fortsetzung: Bool = false, bild: Bildfund? = nil) {
+                         fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
@@ -399,6 +404,7 @@ public extension Lernsuche {
             self.vorschläge = vorschläge
             self.fortsetzung = fortsetzung
             self.bild = bild
+            self.vergleich = vergleich
         }
     }
 
@@ -407,7 +413,7 @@ public extension Lernsuche {
     func auskunft(_ text: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let basis = grundauskunft(text, nach: vorher)
         let korrektur: Bool
-        guard !basis.fortsetzung, (1...6).contains(klasse) else { return basis }
+        guard basis.vergleich == nil, !basis.fortsetzung, (1...6).contains(klasse) else { return basis }
         switch basis.antwort {
         case .ähnlich, .unbekannt:
             korrektur = basis.faden == nil && basis.sprache.isEmpty && basis.sachwissen.isEmpty
@@ -429,6 +435,9 @@ public extension Lernsuche {
         default: return Auskunft(fund.antwort)
         }
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
+        if let vergleich = Kartenvergleich.suchen(text), !Wissenskarte.exakterEintrag(text) {
+            return Auskunft(.unbekannt, vergleich: vergleich)
+        }
         if let vorher, let sicht = Fragefaden.anschluss(text) {
             if let seite = vorher.seite,
                !kantonsseite(seite.lektion) { return Auskunft(.unbekannt) }

@@ -1,0 +1,172 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct KartenvergleichTests {
+    @Test func allePaareInBeidenRichtungenInJedemProfil() throws {
+        var zähler = 0
+        for ort in [Reisekanton.luzern, .bern] {
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: ort, stufe: stufe)
+                for a in Wissensbibliothek.karten {
+                    for b in a.verwandte {
+                        let text = "Vergleiche \(a.begriffe[0]) mit \(b.begriffe[0])"
+                        let fund = suche.auskunft(text)
+                        let paar = try #require(fund.vergleich, "\(text) · \(ort) \(stufe)")
+                        #expect(paar.erste == [a] && paar.zweite == [b])
+                        #expect(fund.antwort == .unbekannt && fund.faden == nil && fund.bild == nil)
+                        #expect(fund.sprache.isEmpty && fund.sachwissen.isEmpty && fund.stellen.isEmpty)
+                        #expect(fund.vorschläge.isEmpty && !fund.fortsetzung)
+                        #expect(paar.aufgabe != nil && paar.getauscht.aufgabe == paar.aufgabe)
+                        zähler += 1
+                    }
+                }
+            }
+        }
+        #expect(zähler == 2880)
+    }
+
+    @Test func jedesThemaHatDreiEigeneTransferfragen() throws {
+        let alle = Kartenvergleich.aufgaben
+        #expect(alle.count == 120)
+        var benutzt = Set<String>()
+        for thema in Wissensbibliothek.themen() {
+            var fragen = Set<String>()
+            for k in thema.karten {
+                for b in k.verwandte {
+                    let direkt = try #require(Kartenvergleich(k, b))
+                    let a = try #require(direkt.aufgabe)
+                    #expect(Set([a.eins, a.zwei]) == Set([k.id, b.id]))
+                    #expect(direkt.getauscht == Kartenvergleich(b, k))
+                    #expect(k.url != b.url && k.beleg != b.beleg)
+                    #expect(a.frage != k.frage && a.frage != k.probiere)
+                    #expect(![k.kurz, k.warum, k.probe].contains(a.lösung))
+                    fragen.insert(a.frage)
+                }
+                #expect(Kartenvergleich(k, k) == nil)
+            }
+            #expect(fragen.count == 3 && benutzt.isDisjoint(with: fragen))
+            benutzt.formUnion(fragen)
+        }
+        #expect(benutzt.count == 120)
+    }
+
+    @Test func fragenInAlltagsspracheUndMitArtikeln() throws {
+        let suche = Lernsuche(kanton: .bern, stufe: 4)
+        for frage in ["Was ist der Unterschied zwischen Radius und Durchmesser?",
+                      "Vergleiche den Radius mit dem Durchmesser", "Radius vs Durchmesser",
+                      "Vergleich zwischen Radius und Durchmesser", "Radius oder Durchmesser?",
+                      "Was unterscheidet den Radius vom Durchmesser?",
+                      "Wie unterscheiden sich Radius und Durchmesser?", "Bitte vergleiche Radius und Durchmesser!"] {
+            let paar = try #require(suche.auskunft(frage).vergleich, "\(frage)")
+            #expect(paar.erste.first?.id == "rund-radius" && paar.zweite.first?.id == "rund-durchmesser")
+            #expect(paar.aufgabe?.lösung.contains("100 cm") == true)
+        }
+    }
+
+    @Test func zweiBegriffeMitVerbindungswortImTitel() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 2)
+        let a = try #require(suche.auskunft("Vergleiche Tag und Nacht mit den Jahreszeiten").vergleich)
+        #expect(a.erste.first?.id == "natur-tag" && a.zweite.first?.id == "natur-jahreszeiten")
+        let b = try #require(suche.auskunft("Vergleiche Fakt und Meinung und Bildausschnitt").vergleich)
+        #expect(b.erste.first?.id == "kultur-fakt" && b.zweite.first?.id == "kultur-bildausschnitt")
+        let c = try #require(suche.auskunft("Umfang und Flaeche").vergleich)
+        #expect(c.aufgabe?.lösung.contains("14 m") == true)
+        let d = try #require(suche.auskunft("Nomen und Verben").vergleich)
+        #expect(d.aufgabe?.lösung.contains("winkst") == true)
+    }
+
+    @Test func bekannteEinzelfragenHabenVorrang() {
+        var n = 0
+        let suche = Lernsuche(kanton: .luzern, stufe: 4)
+        for k in Wissensbibliothek.karten {
+            for b in k.begriffe + [k.titel, k.frage, k.irrtum] {
+                #expect(suche.auskunft(b).vergleich == nil, "\(b)")
+            }
+            n += k.begriffe.count
+        }
+        #expect(n == 717)
+        #expect(suche.auskunft("Was ist der Unterschied zwischen Wetter und Klima?").faden?.karte?.id == "wetter-klima")
+        #expect(suche.auskunft("Radius und Durchmesser").faden?.karte?.id == "rund-durchmesser")
+    }
+
+    @Test func mehrdeutigErstNachAuswahlUndBeideSeitenErsetzbar() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 6)
+        let a = try #require(suche.auskunft("Vergleiche Kreis mit Wasser").vergleich)
+        #expect(a.erste.count == 3 && a.zweite.count == 3 && a.aufgabe == nil && !a.eindeutig)
+        let b = try #require(a.wählen(a.erste[1], zuerst: true))
+        #expect(b.erste.count == 1 && b.zweite.count == 3 && !b.eindeutig)
+        let c = try #require(b.wählen(a.erste[2], zuerst: false))
+        #expect(c.eindeutig && c.aufgabe != nil)
+        let d = try #require(c.wählen(a.erste[1], zuerst: false))
+        #expect(d.gleicheKarte && !d.eindeutig && d.aufgabe == nil)
+    }
+
+    @Test func gleichesZielUndFachwechselOhneGemeinsameLoesung() throws {
+        let suche = Lernsuche(kanton: .bern, stufe: 3)
+        let a = try #require(suche.auskunft("Vergleiche Magma mit Lava").vergleich)
+        #expect(a.gleicheKarte && a.aufgabe == nil)
+        let b = try #require(suche.auskunft("Vergleiche Gitarre mit Verdunstung").vergleich)
+        #expect(b.eindeutig && b.aufgabe == nil)
+        #expect(b.erste.first?.id == "saiten-gitarre" && b.zweite.first?.id == "natur-verdunstung")
+        #expect(b.erste.first?.ausgabe == "Wissen 3" && b.zweite.first?.ausgabe == "Wissen 1")
+    }
+
+    @Test func lueckeOderZusatzDarfKeineAntwortErzeugen() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 5)
+        let vorher = try #require(suche.auskunft("Mond").faden)
+        for s in ["Vergleiche unbekannteswort mit Regen", "Vergleiche Radiuz mit Durchmesser",
+                  "Vergleiche nicht Radius mit Durchmesser", "Vergleiche Radius mit Durchmesser und Mars",
+                  "Vergleiche Radius mit", "Vergleiche Radius? mit Durchmesser", "Radius vs"] {
+            let fund = suche.auskunft(s, nach: vorher)
+            let paar = try #require(fund.vergleich)
+            #expect(!paar.eindeutig && paar.aufgabe == nil)
+            #expect(!fund.fortsetzung && fund.faden == nil && fund.bild == nil && fund.stellen.isEmpty)
+            #expect(!String(describing: paar).contains("unbekannteswort"))
+        }
+    }
+
+    @Test func schutzVorVergleichUndKeineFortsetzung() throws {
+        let suche = Lernsuche(kanton: .bern, stufe: 3)
+        let vorher = try #require(suche.auskunft("Regen").faden)
+        let fälle: [(String, Lernsuche.Ergebnis)] = [
+            ("Vergleiche Radius und Durchmesser ich blute", .hilfe),
+            ("Vergleiche Regen mit Angst", .hilfe),
+            ("Vergleiche meine Adresse mit Regen", .persönlich),
+            ("Vergleiche mein Passwort mit Mond", .persönlich),
+            ("Vergleiche Sonne mit a@b.ch", .persönlich),
+            ("Vergleiche Regen mit " + String(repeating: "a", count: 150), .zuLang)
+        ]
+        for (s, erwartet) in fälle {
+            let a = suche.auskunft(s, nach: vorher)
+            #expect(a.antwort == erwartet)
+            #expect(a.vergleich == nil && a.faden == nil && a.bild == nil && a.vorschläge.isEmpty)
+        }
+        for klasse in [0, 7] {
+            let s = Lernsuche(kanton: .bern, stufe: klasse)
+            #expect(s.auskunft("Vergleiche Mond mit Regen").vergleich == nil)
+        }
+    }
+
+    @Test func defekteZusammenstellungWirdGanzVerworfen() throws {
+        let original = Kartenvergleich.inhalt
+        var a = try #require(JSONSerialization.jsonObject(with: Data(original.utf8)) as? [[String: String]])
+        func prüfen(_ reihen: [[String: String]]) throws -> Bool {
+            let daten = try JSONSerialization.data(withJSONObject: reihen)
+            return Kartenvergleich.prüfen(String(decoding: daten, as: UTF8.self)).isEmpty
+        }
+        #expect(Kartenvergleich.prüfen(original).count == 120)
+        #expect(Kartenvergleich.prüfen("[]").isEmpty)
+        #expect(try prüfen(Array(a.dropFirst())))
+        var doppelt = a
+        doppelt[0] = a[1]
+        #expect(try prüfen(doppelt))
+        for (feld, wert) in [("eins", "fremd"), ("zwei", "saiten-geige"), ("frage", "Was?"),
+                            ("lösung", "Die Antwort steht unter https://beispiel.invalid/.")] {
+            let alt = a[0][feld]
+            a[0][feld] = wert
+            #expect(try prüfen(a))
+            a[0][feld] = alt
+        }
+    }
+}
