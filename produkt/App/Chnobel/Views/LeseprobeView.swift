@@ -805,6 +805,8 @@ actor Lesestimme {
         }
     }
 
+    func spieltNoch() -> Bool { player?.isPlaying == true }
+
     func stoppe() {
         guard !Task.isCancelled else { return }
         abbrechen()
@@ -824,6 +826,19 @@ final class Vorleseauftrag {
 
     func stimme(für sprachen: [String]) async -> String? {
         await dienst.stimme(für: sprachen)
+    }
+
+    /// Nur während einer angeforderten Wiedergabe beobachten. Ein Wechsel
+    /// der Karte oder der Ansicht bricht die zugehörige SwiftUI-Task ab.
+    func bisTonende() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled else { return }
+            if inArbeit.isEmpty {
+                let läuft = await dienst.spieltNoch()
+                if !läuft && inArbeit.isEmpty { return }
+            }
+        }
     }
 
     func bearbeitet(_ text: String, stimmenID: String) -> Bool {

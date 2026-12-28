@@ -72,7 +72,7 @@ public struct Wortvergleich: Sendable, Equatable, Decodable {
 
 /// Zwei kurze Fragen in umgekehrter Richtung. Der zweite Durchgang
 /// verwendet den anderen Ausdruck. Keine Übermittlung ans Sprachjournal.
-public struct Wortwechsel: Equatable, Sendable {
+public struct Bedeutungsrunde: Equatable, Sendable {
     public let paar: Wortvergleich
     public let start: Sprachjournal.Richtung
     private let folge: Int

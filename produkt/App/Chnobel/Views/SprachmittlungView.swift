@@ -11,6 +11,7 @@ struct SprachmittlungView: View {
     @State private var ton = Vorleseauftrag()
     @State private var fehler = false
     @State private var wartet = false
+    @State private var wiedergabe: UUID?
     @State private var offen = false
     @State private var entwurf = ""
     @State private var vergleich: Sprachmittlung.Vergleich?
@@ -84,6 +85,11 @@ struct SprachmittlungView: View {
             stimme = id
             geprüft = true
         }
+        .task(id: wiedergabe) {
+            guard let id = wiedergabe else { return }
+            await ton.bisTonende()
+            if !Task.isCancelled && id == wiedergabe { wiedergabe = nil }
+        }
         .onDisappear { stoppen(); entwurf = "" }
         .onChange(of: phase) { if phase != .active { stoppen(); schreibt = false } }
     }
@@ -97,6 +103,7 @@ struct SprachmittlungView: View {
                     guard !wartet, phase == .active else { return }
                     let auftrag = runde.anfordern()
                     wartet = true
+                    wiedergabe = UUID()
                     fehler = false
                     ton.sprich(runde.aktuell.ton, stimmenID: stimme, gestartet: {
                         guard phase == .active else { return }
@@ -104,6 +111,7 @@ struct SprachmittlungView: View {
                         runde.tonstart(auftrag)
                     }, fehlt: {
                         wartet = false
+                        wiedergabe = nil
                         runde.abbrechen()
                         fehler = true
                     })
@@ -112,7 +120,7 @@ struct SprachmittlungView: View {
                           systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent).disabled(wartet).accessibilityIdentifier("post-ton")
-                if wartet || runde.gestartet {
+                if wartet || wiedergabe != nil {
                     Button("Ton stoppen", action: stoppen).frame(minHeight: 44)
                 }
             } else if geprüft {
@@ -233,6 +241,7 @@ struct SprachmittlungView: View {
     private func stoppen() {
         runde.abbrechen()
         ton.stoppe()
+        wiedergabe = nil
         wartet = false
     }
 

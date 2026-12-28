@@ -78,8 +78,10 @@ struct WortkartenView: View {
                 Picker("Richtung", selection: $richtung) {
                     ForEach(Sprachjournal.Richtung.allCases, id: \.self) { r in Text(r.titel).tag(r) }
                 }.accessibilityIdentifier("wort-richtung")
+                    .onChange(of: richtung) { suche = "" }
                 TextField("Vorderseite oder Bereich suchen", text: $suche)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .privacySensitive().writingToolsBehavior(.disabled)
                     .accessibilityIdentifier("wort-suche")
                 if !suche.isEmpty {
                     Button("Suche leeren") { suche = "" }.accessibilityIdentifier("wort-suche-leeren")
@@ -222,12 +224,15 @@ private struct Wortblatt: View {
     var letzte = false
     @State private var position: Int?
     @State private var übung: Lückenrunde?
+    @State private var unterschied: Bedeutungsrunde?
+    private var paar: Wortvergleich? { Wortvergleich.für(s, ort: ort, klasse: klasse) }
     @State private var versuch = ""
     @State private var vergleich: Sprachjournal.Abgleich?
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
     @State private var geprüft = false
     @State private var status = ""
+    @State private var wiedergabe: UUID?
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var ergebnis: Bool
     @Environment(\.scenePhase) private var phase
@@ -248,11 +253,14 @@ private struct Wortblatt: View {
     }
 
     @ViewBuilder private func ergebnistext(_ vergleich: Sprachjournal.Abgleich) -> some View {
-        Text(vergleich.text).font(.headline).accessibilityFocused($ergebnis)
+        let bedeutung = vergleich == .aufgedeckt ? nil : paar?.bedeutungshinweis(versuch, richtung: richtung)
+        Text(bedeutung ?? vergleich.text).font(.headline).accessibilityFocused($ergebnis)
             .accessibilityIdentifier("wort-rueckmeldung")
         if vergleich != .aufgedeckt {
             Text("Deine Eingabe · " + versuch).privacySensitive()
-            if let stelle = Schreibstelle.hinweis(versuch, ziel: richtung.erwartung(s)) {
+            if bedeutung != nil {
+                Text("Im Heft bleibt der Vergleich mit dem genauen Wortlaut der Karte.").font(.callout)
+            } else if let stelle = Schreibstelle.hinweis(versuch, ziel: richtung.erwartung(s)) {
                 Label(stelle, systemImage: "text.magnifyingglass")
                     .accessibilityIdentifier("wort-stelle")
             }
@@ -280,6 +288,15 @@ private struct Wortblatt: View {
         Text(s.impuls ?? "").font(.title3).environment(\.locale, s.fach.sprachort)
         Button("Ganzen Text hören") { sprechen(s.impuls) }.disabled(!geprüft)
         Text("Sprich den Ausdruck nach. Kannst du ihn in einem anderen Satz brauchen?")
+        if let paar {
+            Button("Zwei Ausdrücke unterscheiden") {
+                guard phase == .active, bestätigt, unterschied == nil else { return }
+                stoppen()
+                unterschied = Bedeutungsrunde(paar, start: richtung, folge: Int.random(in: 0...7))
+            }
+            .accessibilityHint("Zwei Fragen zum Üben. Dein Eintrag und der Termin bleiben gleich.")
+            .accessibilityIdentifier("wort-unterschied")
+        }
         Button("Ausdruck noch einmal schreiben") {
             stoppen()
             übung = Lückenrunde(s, richtung: richtung, abgleich: vergleich)
@@ -313,6 +330,9 @@ private struct Wortblatt: View {
                             .accessibilityIdentifier("wort-ausstehend")
                     }
                 } else {
+                    if !verstehen, let anlass = paar?.anlass {
+                        Text(anlass).accessibilityIdentifier("wort-zusammenhang")
+                    }
                     Text(verstehen ? "Was bedeutet der Ausdruck auf Deutsch?" : "Wie heisst der Ausdruck aus der Station auf " + s.fach.titel + "?")
                     TextField("Mein Versuch", text: $versuch, axis: .vertical)
                         .focused($schreibt).textFieldStyle(.roundedBorder)
@@ -328,7 +348,7 @@ private struct Wortblatt: View {
                 }
                 if !status.isEmpty {
                     Text(status)
-                    Button("Ton stoppen") { stoppen() }
+                    if wiedergabe != nil { Button("Ton stoppen") { stoppen() } }
                 }
             }.buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
@@ -338,7 +358,15 @@ private struct Wortblatt: View {
 
     var body: some View {
         Group {
-            if let übung, bestätigt {
+            if let unterschied, bestätigt, unterschied.paar == paar {
+                Bedeutungsprobe(start: unterschied, fach: s.fach, zurück: {
+                    self.unterschied = nil
+                }, weiter: {
+                    guard bestätigt, let l = Lückensatz.finden(s.code) else { return }
+                    self.unterschied = nil
+                    übung = Lückenrunde(l)
+                })
+            } else if let übung, bestätigt {
                 Nachversuch(start: übung, fach: s.fach, zurück: { self.übung = nil },
                              weiter: weiter)
             } else {
@@ -347,6 +375,14 @@ private struct Wortblatt: View {
         }
         .writingToolsBehavior(.disabled)
         .privacySensitive()
+        .task(id: wiedergabe) {
+            guard let id = wiedergabe else { return }
+            await ton.bisTonende()
+            if !Task.isCancelled && id == wiedergabe {
+                wiedergabe = nil
+                status = ""
+            }
+        }
         .task {
             let id = await ton.stimme(für: s.fach.sprachstimmen)
             if !Task.isCancelled { stimme = id; geprüft = true }
@@ -378,12 +414,153 @@ private struct Wortblatt: View {
             return
         }
         guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
+        wiedergabe = UUID()
         status = "Ton wird vorbereitet …"
         ton.sprich(text, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
-                   fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })
+                   fehlt: { wiedergabe = nil; status = "Ton fehlt. Der Text bleibt sichtbar." })
     }
 
-    private func stoppen() { ton.stoppe(); status = "" }
+    private func stoppen() { ton.stoppe(); wiedergabe = nil; status = "" }
+}
+
+
+@MainActor
+private struct Bedeutungsprobe: View {
+    @State private var runde: Bedeutungsrunde
+    let fach: Reisefach
+    let zurück, weiter: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+    @State private var ton = Vorleseauftrag()
+    @State private var stimmen = [Reisefach: String]()
+    @State private var fehlt = false
+    @State private var wiedergabe: UUID?
+
+    init(start: Bedeutungsrunde, fach: Reisefach, zurück: @escaping () -> Void, weiter: @escaping () -> Void) {
+        _runde = State(initialValue: start)
+        self.fach = fach
+        self.zurück = zurück
+        self.weiter = weiter
+    }
+
+    private var ausgang: Reisefach { runde.verstehen ? fach : .deutsch }
+    private var ziel: Reisefach { runde.verstehen ? .deutsch : fach }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Button("Zur Wortkarte") { stoppen(); zurück() }
+                        .accessibilityIdentifier("unterschied-zurueck")
+                    Text("Frage \(runde.nummer) von 2 · " + ziel.titel)
+                        .font(.headline).id("frage").accessibilityIdentifier("unterschied-schritt")
+                    Text("Welcher Ausdruck passt dazu?")
+                    Text(runde.frage).font(.title.bold()).environment(\.locale, ausgang.sprachort)
+                        .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: "frage")
+                        .accessibilityIdentifier("unterschied-frage")
+                    tonknopf(runde.frage, in: ausgang, titel: "Frage hören")
+                    if let befund = runde.rückmeldung {
+                        erklärung(befund)
+                    } else {
+                        antworten(runde.nummer)
+                    }
+                    if fehlt { Text("Der Ton fehlt. Du kannst beide Ausdrücke lesen.") }
+                    if wiedergabe != nil { Button("Ton stoppen") { stoppen() } }
+                    Text("Du übst hier für dich. Dein Eintrag und dein Wiederholungstermin bleiben gleich.")
+                        .font(.footnote)
+                }
+                .frame(maxWidth: 620, alignment: .leading).padding().frame(maxWidth: .infinity)
+                .buttonStyle(.bordered).controlSize(.large)
+            }
+            .onChange(of: runde, initial: true) {
+                let ziel = runde.wahl == nil ? "frage" : "vergleich"
+                scroll.scrollTo(ziel, anchor: .top)
+                fokus = ziel
+            }
+        }
+        .task {
+            for sprache in [fach, .deutsch] {
+                let stimme = await ton.stimme(für: sprache.sprachstimmen)
+                guard !Task.isCancelled else { return }
+                stimmen[sprache] = stimme
+            }
+        }
+        .task(id: wiedergabe) {
+            guard let id = wiedergabe else { return }
+            await ton.bisTonende()
+            if !Task.isCancelled && id == wiedergabe {
+                wiedergabe = nil
+            }
+        }
+        .onChange(of: phase) { if phase != .active { stoppen(); fokus = nil } }
+        .onDisappear { stoppen() }
+    }
+
+    @ViewBuilder private func antworten(_ nummer: Int) -> some View {
+        ForEach(0..<2, id: \.self) { i in
+            let ausdruck = runde.optionen[i]
+            Button {
+                guard phase == .active, runde.nummer == nummer, runde.wahl == nil else { return }
+                stoppen()
+                runde.wählen(i, bei: nummer)
+            } label: {
+                Text(ausdruck).environment(\.locale, ziel.sprachort)
+                    .font(.title3).multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            }.accessibilityIdentifier("unterschied-wahl-\(i)")
+            tonknopf(ausdruck, in: ziel, titel: "Antwort \(i + 1) hören")
+        }.id(nummer)
+    }
+
+    @ViewBuilder private func erklärung(_ befund: String) -> some View {
+        let p = runde.paar
+        Text(befund).font(.headline).id("vergleich")
+            .accessibilityFocused($fokus, equals: "vergleich")
+            .accessibilityIdentifier("unterschied-ergebnis")
+        if let wahl = runde.wahl {
+            Text("Deine Wahl")
+            Text(runde.optionen[wahl]).environment(\.locale, ziel.sprachort)
+        }
+        zeile(p.wort, deutsch: p.sinn)
+        zeile(p.anderes, deutsch: p.bedeutung)
+        Text(p.unterschied).font(.title3).accessibilityIdentifier("unterschied-tipp")
+        tonknopf(p.unterschied, in: .deutsch, titel: "Erklärung hören")
+        if runde.nummer == 1 {
+            Button("In die andere Richtung") {
+                guard phase == .active else { return }
+                stoppen()
+                runde.wechseln()
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("unterschied-wechsel")
+        } else {
+            Button("Im neuen Satz probieren") {
+                guard phase == .active else { return }
+                stoppen()
+                weiter()
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("unterschied-satz")
+        }
+    }
+
+    private func zeile(_ original: String, deutsch: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(original).font(.headline).environment(\.locale, fach.sprachort)
+            Text(deutsch).environment(\.locale, Reisefach.deutsch.sprachort)
+        }.accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private func tonknopf(_ text: String, in sprache: Reisefach, titel: String) -> some View {
+        if let id = stimmen[sprache] {
+            Button {
+                guard phase == .active, !ton.bearbeitet(text, stimmenID: id) else { return }
+                fehlt = false
+                wiedergabe = UUID()
+                ton.sprich(text, stimmenID: id) { fehlt = true; wiedergabe = nil }
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 44)
+            }
+        }
+    }
+
+    private func stoppen() { ton.stoppe(); wiedergabe = nil; fehlt = false }
 }
 
 @MainActor
@@ -398,6 +575,7 @@ private struct Nachversuch: View {
     @State private var stimme: String?
     @State private var geprüft = false
     @State private var status = ""
+    @State private var wiedergabe: UUID?
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: String?
@@ -451,6 +629,14 @@ private struct Nachversuch: View {
         }
         .privacySensitive()
         .writingToolsBehavior(.disabled)
+        .task(id: wiedergabe) {
+            guard let id = wiedergabe else { return }
+            await ton.bisTonende()
+            if !Task.isCancelled && id == wiedergabe {
+                wiedergabe = nil
+                status = ""
+            }
+        }
         .task {
             let id = await ton.stimme(für: runde.sprache.sprachstimmen)
             if !Task.isCancelled { stimme = id; geprüft = true }
@@ -530,7 +716,7 @@ private struct Nachversuch: View {
         }
         if !status.isEmpty {
             Text(status)
-            Button("Ton stoppen") { stoppen() }
+            if wiedergabe != nil { Button("Ton stoppen") { stoppen() } }
         }
         if let weiter {
             Button("Zum Satzpaar") { stoppen(); weiter() }
@@ -550,12 +736,13 @@ private struct Nachversuch: View {
         guard phase == .active else { return }
         guard let stimme else { status = "Keine passende Stimme. Lies das Beispiel selbst."; return }
         guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
+        wiedergabe = UUID()
         status = "Ton wird vorbereitet …"
         ton.sprich(text, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
-                   fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })
+                   fehlt: { wiedergabe = nil; status = "Ton fehlt. Der Text bleibt sichtbar." })
     }
 
-    private func stoppen() { ton.stoppe(); status = ""; schreibt = false }
+    private func stoppen() { ton.stoppe(); wiedergabe = nil; status = ""; schreibt = false }
 }
 
 @MainActor
@@ -660,6 +847,7 @@ private struct Satzblatt: View {
     @State private var stimme: String?
     @State private var geprüft = false
     @State private var status = ""
+    @State private var wiedergabe: UUID?
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: String?
@@ -717,6 +905,14 @@ private struct Satzblatt: View {
             .onChange(of: runde.hilfen) {
                 bild.scrollTo("hilfe", anchor: .center)
                 fokus = "hilfe"
+            }
+        }
+        .task(id: wiedergabe) {
+            guard let id = wiedergabe else { return }
+            await ton.bisTonende()
+            if !Task.isCancelled && id == wiedergabe {
+                wiedergabe = nil
+                status = ""
             }
         }
         .task {
@@ -808,7 +1004,7 @@ private struct Satzblatt: View {
                 .disabled(!geprüft).accessibilityIdentifier("satz-ton")
             if !status.isEmpty {
                 Text(status)
-                Button("Ton stoppen") { satztonBeenden() }
+                if wiedergabe != nil { Button("Ton stoppen") { satztonBeenden() } }
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding()
             .background(Color.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
@@ -860,13 +1056,15 @@ private struct Satzblatt: View {
         }
         let text = runde.vorlage
         guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
+        wiedergabe = UUID()
         status = "Ton wird vorbereitet …"
         ton.sprich(text, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
-                   fehlt: { status = "Ton fehlt. Der Satz bleibt sichtbar." })
+                   fehlt: { wiedergabe = nil; status = "Ton fehlt. Der Satz bleibt sichtbar." })
     }
 
     private func satztonBeenden() {
         ton.stoppe()
+        wiedergabe = nil
         status = ""
     }
 }
