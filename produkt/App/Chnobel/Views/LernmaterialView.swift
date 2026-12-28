@@ -290,13 +290,11 @@ struct LernlektionView: View {
             let id = await gelesen.stimme(für: sprachen)
             guard !Task.isCancelled else { return }
             stimme = id
-            if Schreibprobe.aufgabe(lektion.id) != nil {
-                if fremdsprache {
-                    let deutsch = await gelesen.stimme(für: ["de-CH", "de-DE"])
-                    guard !Task.isCancelled else { return }
-                    anweisungsStimme = deutsch
-                } else { anweisungsStimme = id }
-            }
+            if fremdsprache {
+                let deutsch = await gelesen.stimme(für: ["de-CH", "de-DE"])
+                guard !Task.isCancelled else { return }
+                anweisungsStimme = deutsch
+            } else { anweisungsStimme = id }
             geprüft = true
         }
     }
@@ -329,6 +327,9 @@ struct LernlektionView: View {
                     Label("Seite hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-hoeren")
                 if wiedergabeFehlt { Tonhinweis() }
+            } else if fremdsprache {
+                Button("Ton stoppen") { gelesen.stoppe(); wiedergabeFehlt = false }.frame(minHeight: 44)
+                if wiedergabeFehlt { Tonhinweis() }
             } else if !fremdsprache && geprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst die Seite lesen.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -357,7 +358,21 @@ struct LernlektionView: View {
         }
     }
 
-    private func block(_ titel: String, _ text: String, _ bild: String, _ id: String) -> some View {
+    private var lernstimmen: Lernstimmen {
+        var stimmen = [Reisefach: String]()
+        stimmen[.deutsch] = anweisungsStimme
+        stimmen[lektion.fach] = stimme
+        return Lernstimmen(stimmen: stimmen, geprüft: geprüft, fehlt: wiedergabeFehlt, stoppen: {
+            gelesen.stoppe()
+            wiedergabeFehlt = false
+        }) { text, id in
+            guard phase == .active else { return }
+            wiedergabeFehlt = false
+            gelesen.sprich(text, stimmenID: id) { wiedergabeFehlt = true }
+        }
+    }
+
+    @ViewBuilder private func block(_ titel: String, _ text: String, _ bild: String, _ id: String) -> some View {
         VStack(alignment: .leading, spacing: 9) {
             Label(titel, systemImage: bild).font(.headline)
             Text(text).tracking(locker ? 1.1 : 0).font(.title3)
@@ -372,6 +387,11 @@ struct LernlektionView: View {
         .accessibilityIdentifier("lernen-" + id)
         .accessibilityFocused($fokus, equals: id)
         .id(id)
+        if fremdsprache {
+            Lesetasten(titel: titel + " hören", text: text, fach: lektion.fach, ton: lernstimmen)
+                .id(lektion.id + "-ton-" + id)
+                .accessibilityIdentifier("lernen-ton-" + id)
+        }
     }
 
     @ViewBuilder private var hören: some View {
@@ -479,7 +499,7 @@ struct LernlektionView: View {
                 .buttonStyle(.bordered).accessibilityIdentifier("lernen-hilfe")
             }
         case .selbst:
-            block("Jetzt ohne Hilfe", lektion.anwenden, "pencil", "selbst")
+            block("Dein eigener Versuch", lektion.anwenden, "pencil", "selbst")
             werkzeug
             Lernentwurf(notiz: $allein).id("eigen")
             if seite.verglichen {
@@ -1021,6 +1041,63 @@ extension EnvironmentValues {
     @Entry var lektionszugang: Lektionszugang? = nil
 }
 
+/// Vorlesen der sichtbaren Lerntexte. Nur die ursprünglichen Kartenfelder
+/// gehen über den protokollierten Kartenauftrag. Diese Tasten speichern nichts.
+@MainActor
+struct Lernstimmen {
+    let stimmen: [Reisefach: String]
+    let geprüft, fehlt: Bool
+    let stoppen: () -> Void
+    let sprich: (String, String) -> Void
+
+    func tasten(_ titel: String, _ text: String, _ karte: Reisekarte) -> some View {
+        let fremd = karte.fach == .englisch || karte.fach == .franzoesisch
+        return Lesetasten(titel: titel, text: fremd ? text : karte.sprechtext(text), fach: karte.fach, ton: self)
+    }
+
+    @ViewBuilder func taste(_ titel: String, _ text: String, _ fach: Reisefach) -> some View {
+        if let id = stimmen[fach] {
+            Button {
+                sprich(text, id)
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2").multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+        } else if geprüft {
+            Text(fach.titel + " · Keine Stimme verfügbar. Du kannst mitlesen.").font(.callout)
+        }
+    }
+}
+
+@MainActor
+private struct Lesetasten: View {
+    let titel, text: String
+    let fach: Reisefach
+    let ton: Lernstimmen
+    @State private var offen = false
+
+    var body: some View {
+        let teile = Lesestück.aufteilen(text, fach: fach)
+        if teile.count == 1, let stück = teile.first {
+            ton.taste(titel, stück.text, stück.fach)
+        } else if !teile.isEmpty {
+            DisclosureGroup(isExpanded: $offen) {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(teile.indices, id: \.self) { i in
+                        let t = teile[i]
+                        Text(t.text).fixedSize(horizontal: false, vertical: true)
+                        ton.taste("Teil \(i + 1) · " + t.fach.titel + " hören", t.text, t.fach)
+                    }
+                    Button("Ton stoppen", action: ton.stoppen).frame(minHeight: 44)
+                    if ton.fehlt { Tonhinweis() }
+                }
+            } label: {
+                Label(titel, systemImage: "ear").frame(minHeight: 44)
+            }
+            .onChange(of: offen) { if !offen { ton.stoppen() } }
+        }
+    }
+}
+
 @MainActor
 private struct Lektionsangabe: View {
     let zugang: Lektionszugang
@@ -1044,7 +1121,19 @@ private struct Lektionsangabe: View {
                     Text("Gespeichert · " + e.angabe.text).font(.headline)
                         .accessibilityFocused($fokus).accessibilityIdentifier("lektionscheck-gespeichert")
                     Text(e.angabe.vorschlag)
+                    Text(e.hilfetext)
                     Text("Du findest die Seite in der Lernreise unter «Meine Lektionschecks».")
+                    if hilfen > e.hilfen {
+                        Text("Du hast danach weitere Hilfen aufgedeckt. Sie gehören erst zur nächsten Angabe.")
+                    }
+                    Button("Neue Angabe vorbereiten") {
+                        guard phase == .active, zugang.bereit, !zugang.beschäftigt else { return }
+                        stoppen()
+                        angabe = nil
+                        self.erwartet = nil
+                    }.frame(minHeight: 44).accessibilityIdentifier("lektionscheck-erneut")
+                    Text("Deine Entwürfe und die bisher geöffneten Hilfen bleiben für diesen Besuch erhalten.")
+                        .font(.callout)
                 } else if zugang.beschäftigt {
                     ProgressView("Eintrag sichern …")
                 } else {

@@ -5,6 +5,7 @@ public struct Wiederblick: Equatable, Sendable {
         case lektion(String), karte(String), kurz(String)
         case station(String), paar(String), forschen(String)
         case jahr(Jahresmappe.Kennung)
+        case modul(String), modulpause(Int), übungsweg(String)
         case satz(String), wort(String, Sprachjournal.Richtung)
     }
 
@@ -27,6 +28,9 @@ public struct Wiederblick: Equatable, Sendable {
             case .paar(let code): kennung = "paar-" + code
             case .forschen(let id): kennung = "forschen-" + id
             case .jahr(let id): kennung = "jahr-" + id.id
+            case .modul(let id): kennung = "modul-" + id
+            case .modulpause(let nr): kennung = "modulpause-" + String(nr)
+            case .übungsweg(let id): kennung = "ziel-" + id
             case .satz(let code): kennung = "satz-" + code
             case .wort(let code, let richtung): kennung = "wort-" + richtung.rawValue + "-" + code
             }
@@ -67,6 +71,40 @@ public struct Wiederblick: Equatable, Sendable {
             guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
             liste.append(Punkt(kanton: k, klasse: klasse, fach: fach, titel: titel,
                                art: art, weg: weg, fortsetzen: weiter))
+        }
+        // Eine Pause sperrt genau dieses Fach für weitere Modulrunden.
+        // Auch eine bereits bestätigte Wahl wird an Ort und Stelle fortgesetzt.
+        if !h.modulspuren.isEmpty {
+            let bearbeitet = Set(h.modulspuren.compactMap { spur -> Reisefach? in
+                guard spur.kanton == k, let frage = Modulfrage.finden(spur.id),
+                      frage.karte.stufe == klasse else { return nil }
+                return frage.karte.fach
+            })
+            for fach in h.fächer where bearbeitet.contains(fach) {
+                if let r = h.modulpause(fach) {
+                    let stand = "Frage \(r.index + 1) von \(r.karten.count)"
+                    aufnehmen(fach, "Modultest", stand, .modulpause(r.nummer), weiter: true)
+                    continue
+                }
+                guard let b = Jahresbilanz(heft: h, fach: fach, jetzt: jetzt, auswahl: .mitAnwendung) else { continue }
+                for a in b.abschnitte {
+                    guard let plan = a.plan, plan.tage != nil else { continue }
+                    if plan.fälligAb == nil { unsicher = true }
+                    if plan.fällig { aufnehmen(fach, a.ziel.titel, "Modulfrage", .modul(a.frage.id)) }
+                }
+            }
+        }
+        // Der Übungstermin gehört zum Lernziel. Bereits angefangene Blätter
+        // bleiben unter «Hier weitermachen», auch bei einer offenen Rückfrage.
+        let journal = h.zieljournal
+        if !journal.belege.isEmpty {
+            for z in Zielweg.angebot(k, klasse) {
+                let e = journal.empfehlung(z.id, jetzt: jetzt, kanton: k)
+                if e.zeitOffen { unsicher = true }
+                if e.fällig && journal.spur(z.id).offen.isEmpty && journal.fortsetzen(z.id, kanton: k) == nil {
+                    aufnehmen(z.fach, z.titel, "Übungsweg", .übungsweg(z.id))
+                }
+            }
         }
         // Bereits begonnene Satzpaare führen zur zweiten Aufgabe. Sie sind
         // keine Wiederholung und erhalten in der Ansicht ein eigenes Zeichen.
@@ -166,6 +204,15 @@ public struct Wiederblick: Equatable, Sendable {
 }
 
 extension Lernreise {
+    public func modulaktion(_ p: Wiederblick.Punkt, jetzt: Int64) -> Aktion? {
+        guard verfügbar(p, jetzt: jetzt) else { return nil }
+        switch p.weg {
+        case .modul(let id): return .modultestV1(p.fach, [id])
+        case .modulpause(let nr): return .fortsetzen(nr)
+        default: return nil
+        }
+    }
+
     /// Vor dem Öffnen erneut am tatsächlichen Profil und der aktuellen
     /// Gerätezeit prüfen. Alte oder inzwischen erledigte Zeilen verfallen.
     public func verfügbar(_ p: Wiederblick.Punkt, jetzt: Int64) -> Bool {

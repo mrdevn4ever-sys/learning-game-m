@@ -86,7 +86,7 @@ modul-v1-B-franzoesisch-4-gout-zusatz|franzoesisch-4-snack-v1|«Je voudrais du l
 modul-v1-A-franzoesisch-4-ecole-zusatz|franzoesisch-4-ecole-zusatz|«Ouvre le sac, puis prends le livre.» Zuerst öffne ich die Tasche. Erst nach «puis» kommt der nächste Schritt.
 modul-v1-B-franzoesisch-4-ecole-zusatz|franzoesisch-4-ort-v1|«La balle est devant la porte.» Das Wort «devant» bestimmt den Ort. Der Ball liegt vor der Tür.
 modul-v1-A-franzoesisch-4-semaine-zusatz|franzoesisch-4-semaine-zusatz|Bei «vendredi 12 juin» ist «vendredi» der Wochentag. Das ist ein Freitag. «Juin» nennt den Monat Juni.
-modul-v1-B-franzoesisch-4-semaine-zusatz|franzoesisch-4-monat-v1|Ich suche «février» und «mars» im Kalender. Februar ist der zweite, März der dritte Monat. Février kommt zuerst.
+modul-v1-B-franzoesisch-4-semaine-zusatz|franzoesisch-4-monat-v1|Ich suche «février» und «mars» im Kalender. Februar ist der zweite, März der dritte Monat. «Février» kommt zuerst.
 modul-v1-A-franzoesisch-5-menge-v1|franzoesisch-5-menge-v1|«Il reste huit billets.» Das Zahlwort «huit» steht vor den Billetten. Acht Billette sind noch da.
 modul-v1-B-franzoesisch-5-menge-v1|franzoesisch-5-aide-zusatz|«Tu peux m’aider, s’il te plaît ?» Das Verb «aider» zeigt, worum ich bitte. Hier bitte ich um Hilfe.
 modul-v1-A-franzoesisch-5-ville-zusatz|franzoesisch-5-weg-v1|«Avant le parc, tourne à droite.» «Avant» ordnet den Weg, «à droite» gibt die Richtung an. Ich biege vor dem Park rechts ab.

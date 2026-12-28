@@ -72,6 +72,7 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var tagesziel = false
     @State private var zielwege = false
+    @State private var übungsziel: String?
     @State private var bilder = false
     @State private var einstieg: Weiterstelle?
     @State private var wiederholung: Wiederblick.Punkt?
@@ -455,7 +456,7 @@ struct LernreiseView: View {
                 }.environment(\.schreibrahmen, schreibrahmen)
             }
             .sheet(isPresented: $zielwege) {
-                ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, startziel: übungsziel) { aktion in
                     guard phase == .active, zielwege, !beschäftigt else { return }
                     ändern(aktion)
                 }.environment(\.schreibrahmen, schreibrahmen)
@@ -559,7 +560,9 @@ struct LernreiseView: View {
         case .karte(let id): ändern(.kompass(id))
         case .kurz(let id): freifrage = Freifrage.finden(id)
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
-        case .station, .paar, .wort, .satz, .forschen: wiederholung = p
+        case .modul, .modulpause:
+            if let aktion = heft.modulaktion(p, jetzt: jetzt) { ändern(aktion) }
+        case .station, .paar, .wort, .satz, .forschen, .übungsweg: wiederholung = p
         }
     }
 
@@ -571,6 +574,9 @@ struct LernreiseView: View {
 
     @ViewBuilder private func wiederholen(_ p: Wiederblick.Punkt) -> some View {
         switch p.weg {
+        case .übungsweg(let id):
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                         startziel: id) { schritt($0, für: p) }
         case .station(let code):
             StationenView(fach: p.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startcode: code) { schritt($0, für: p) }
@@ -682,7 +688,7 @@ struct LernreiseView: View {
                 angebot("Forscherfälle", "magnifyingglass.circle", "lernreise-forschen", farbe: .teal) {
                     forscherliste = true
                 }
-                angebot("Meine Übungswege", "signpost.right.and.left.fill", "lernreise-ziele") { zielwege = true }
+                angebot("Meine Übungswege", "signpost.right.and.left.fill", "lernreise-ziele") { übungsziel = nil; zielwege = true }
                 angebot("Medienlabor", "rectangle.on.rectangle", "lernreise-labor", farbe: .purple) { medienlabor = true }
             }
         }
@@ -820,9 +826,15 @@ struct LernreiseView: View {
             fachangebote
             abschnitt("Üben und prüfen", "checklist")
             if !vertiefung {
-                PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
+                PrüfheftView(heft: heft, ton: lernstimmen, üben: { id in
                     stoppen()
-                    lernstart = .aufgabe(lektion)
+                    übungsziel = id
+                    zielwege = true
+                }, starten: { stoppen(); ändern($0) }, lernen: { lektion in
+                    stoppen()
+                    if let e = heft.lektionen.wiedereinstieg(lektion, kanton: heft.kanton, klasse: heft.stufe) {
+                        lernstart = .wiedersehen(e)
+                    } else { lernstart = .aufgabe(lektion) }
                 }, anwenden: { aufgabe in
                     stoppen()
                     kapitel = aufgabe
@@ -1256,6 +1268,9 @@ struct LernreiseView: View {
                 .font(.headline).fixedSize(horizontal: false, vertical: true)
                 .id(Fokus.tipp).accessibilityFocused($fokus, equals: .tipp)
                 .accessibilityIdentifier("lernreise-hilfe")
+            if (karte.fach == .englisch || karte.fach == .franzoesisch), Modulfrage.finden(karte.id) != nil {
+                lernstimmen.tasten("Tipp hören", karte.tipp, karte)
+            }
         }
         if let antwort = runde.abgabe {
             VStack(alignment: .leading, spacing: 12) {
@@ -1272,7 +1287,8 @@ struct LernreiseView: View {
                     GrundkursKnopf(kurs: kurs, kennung: "modul-grundlage", stoppen: stoppen)
                         .id("vorübung-" + karte.id)
                 }
-                GegenfrageView(frage: frage, antwort: antwort, hören: leser(karte))
+                lernstimmen.tasten("Erklärung hören", karte.grund, karte)
+                GegenfrageView(frage: frage, antwort: antwort, ton: lernstimmen)
                     .id(karte.id)
             }
             Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
@@ -1316,9 +1332,7 @@ struct LernreiseView: View {
                             Text(hilfe.beispiel)
                                 .accessibilityLabel(Text(karte.sprechtext(hilfe.beispiel)))
                                 .accessibilityIdentifier("modul-beispiel")
-                            if let hören = leser(karte) {
-                                Button("Beispiel vorlesen") { hören(hilfe.beispiel) }.frame(minHeight: 44)
-                            }
+                            lernstimmen.tasten("Beispiel vorlesen", hilfe.beispiel, karte)
                         }
                     }.id(karte.id + "-beispiel").frame(minHeight: 44)
                 }
@@ -1342,9 +1356,12 @@ struct LernreiseView: View {
         }.accessibilityIdentifier("lernreise-pausieren")
     }
 
-    private func leser(_ karte: Reisekarte) -> ((String) -> Void)? {
-        guard stimmenID != nil, karte.fach != .englisch, karte.fach != .franzoesisch else { return nil }
-        return { text in vorlesen(karte.sprechtext(text)) }
+    private var lernstimmen: Lernstimmen {
+        Lernstimmen(stimmen: kartenstimmen, geprüft: geprüft, fehlt: wiedergabeFehlt, stoppen: stoppen) { text, id in
+            guard phase == .active, sichtbar, !beschäftigt, sitzung == nil else { return }
+            stoppen()
+            vortrag.sprich(text, stimmenID: id) { wiedergabeFehlt = true }
+        }
     }
 
     private func beispielKnopf(_ runde: Lernreise.Runde, _ lektion: Lernlektion) -> some View {
@@ -2216,9 +2233,9 @@ private struct Lektionsliste: View {
             Text(e.lektion.fach.titel + " · " + e.lektion.titel)
                 .font(.headline).accessibilityAddTraits(.isHeader)
             Text("Deine Angabe · " + e.angabe.text)
-            Text(e.angabe.vorschlag)
+            Text(punkt.einstiegstext)
             if let ab = punkt.termin {
-                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab)).formatted())
+                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .standard))
                     .font(.callout)
             }
             Text(punkt.text).font(.callout)
@@ -2322,7 +2339,7 @@ private struct Wiederleiste: View {
                  : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
                 .accessibilityIdentifier("rueckblick-leer")
         } else {
-            Text("Du entscheidest, was du noch einmal übst. Ein angefangener Satz ist als «Weiter» markiert.")
+            Text("Du entscheidest, was du noch einmal übst. Bei «Weiter» kannst du eine angefangene Aufgabe beenden.")
                 .font(.callout)
             if fächer.count > 1 || fach != nil {
                 Menu {

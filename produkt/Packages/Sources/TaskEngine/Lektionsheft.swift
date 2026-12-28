@@ -42,7 +42,7 @@ public struct Lektionsheft: Equatable, Sendable {
 
         public var hilfetext: String {
             switch hilfen {
-            case 0: "Kein Tipp im Teil «Mitmachen» bei diesem Besuch geöffnet."
+            case 0: "Kein Tipp im Teil «Mitmachen» bis zu dieser Angabe geöffnet."
             case 1: "Im Teil «Mitmachen» war der Tipp geöffnet."
             case 2: "Im Teil «Mitmachen» waren der Tipp und ein Schritt geöffnet."
             default: "Im Teil «Mitmachen» waren Tipp, Schritt und Lösungsweg geöffnet."
@@ -61,6 +61,12 @@ public struct Lektionsheft: Equatable, Sendable {
         public var id: String { eintrag.lektion.id }
         public let termin: Int64?
         public let fällig: Bool
+        public var einstiegstext: String {
+            if eintrag.angabe == .erklären && (fällig || termin == nil) {
+                return "Probiere die Aufgabe erneut. Erkläre dabei deinen Weg."
+            }
+            return eintrag.angabe.vorschlag
+        }
         public var text: String {
             if termin == nil { return "Zeitpunkt unklar. Du kannst jederzeit üben." }
             return fällig ? "Deine Wiederholung ist jetzt dran." : "Du kannst auch schon vor dem Termin üben."
@@ -97,6 +103,12 @@ public struct Lektionsheft: Equatable, Sendable {
 
     public func letzter(_ kanton: Reisekanton, _ id: String) -> Eintrag? {
         letzte[Schlüssel(kanton: kanton, id: id)].map { einträge[$0] }
+    }
+
+    public func wiedereinstieg(_ lektion: Lernlektion, kanton: Reisekanton, klasse: Int) -> Eintrag? {
+        guard aktiv(lektion, kanton: kanton, klasse: klasse),
+              let e = letzter(kanton, lektion.id), e.lektion == lektion else { return nil }
+        return e
     }
 
     mutating func gerätezeit(_ zeit: Int64) {

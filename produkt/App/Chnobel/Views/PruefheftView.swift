@@ -29,6 +29,8 @@ private struct Heftschalter: View {
 @MainActor
 struct PrüfheftView: View {
     let heft: Lernreise
+    let ton: Lernstimmen
+    let üben: (String) -> Void
     let starten: (Lernreise.Aktion) -> Void
     let lernen: (Lernlektion) -> Void
     let anwenden: (Transferaufgabe) -> Void
@@ -38,9 +40,11 @@ struct PrüfheftView: View {
     @State private var fach: Reisefach?
 
     private func fachübersicht(_ fach: Reisefach) -> some View {
-        TimelineView(.periodic(from: .now, by: 60)) { _ in
-            if let bilanz = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
-                FachbilanzView(bilanz: bilanz, lektionen: heft.lektionen, starten: starten, lernen: lernen, anwenden: anwenden,
+        TimelineView(.periodic(from: .now, by: 60)) { t in
+            let jetzt = Int64(t.date.timeIntervalSince1970)
+            if let bilanz = Jahresbilanz(heft: heft, fach: fach, jetzt: jetzt, auswahl: .mitAnwendung) {
+                FachbilanzView(bilanz: bilanz, ton: ton, üben: üben,
+                               termine: heft.lektionen.plan(heft.kanton, heft.stufe, jetzt: jetzt), starten: starten, lernen: lernen, anwenden: anwenden,
                                mappe: heft.jahresmappe, prüfen: prüfen, frei: frei, protokoll: heft.freiheft) {
                     if let aktuell = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
                         starten(aktuell.start)
@@ -91,7 +95,9 @@ struct PrüfheftView: View {
 @MainActor
 private struct FachbilanzView: View {
     let bilanz: Jahresbilanz
-    let lektionen: Lektionsheft
+    let ton: Lernstimmen
+    let üben: (String) -> Void
+    let termine: [Lektionsheft.Vorschlag]
     let starten: (Lernreise.Aktion) -> Void
     let lernen: (Lernlektion) -> Void
     let anwenden: (Transferaufgabe) -> Void
@@ -184,6 +190,14 @@ private struct FachbilanzView: View {
         DisclosureGroup {
             VStack(alignment: .leading, spacing: 12) {
                 Text(stand.hinweis)
+                if let blick = Modulrückblick(stand) {
+                    if bilanz.pause?.karte?.id == blick.frage.id && bilanz.pause?.abgabe == nil {
+                        Text("Diese Frage ist gerade offen. Nach dem Antworten kannst du deine frühere Wahl vergleichen.")
+                    } else {
+                        Modulrückschau(blick: blick, ausgelassen: stand.plan?.zuletztÜbersprungen == true, ton: ton)
+                            .id("blick-" + blick.frage.id + "-" + String(stand.abgaben))
+                    }
+                }
                 if let plan = stand.plan, plan.übersprungen > 0 {
                     Text("Hier übersprungen · \(plan.übersprungen). Das zählt nicht als Antwort.")
                 }
@@ -202,26 +216,38 @@ private struct FachbilanzView: View {
                     Text("Verschiedene Fragen \(stand.varianten) · Bestätigte Wahlen \(stand.abgaben)")
                     Text("Passende Wahlen mit Kartentipp \(stand.passendMitTipp) · Ohne Kartentipp \(stand.passendOhneKartentipp)")
                 }
+                if Zielweg.finden(stand.id) != nil {
+                    Button { üben(stand.id) } label: {
+                        Label("Diesen Abschnitt üben", systemImage: "signpost.right.and.left.fill")
+                            .frame(minHeight: 44).multilineTextAlignment(.leading)
+                    }.accessibilityIdentifier("modul-ueben-" + stand.id)
+                }
                 Text("Lektionscheck").font(.headline)
                 Text("Probiere «Selbst probieren» auf einer Lernseite aus. Halte deinen Weg fest, bevor du vergleichst.")
                 ForEach(stand.ziel.lektionen) { lektion in
                     Button {
                         lernen(lektion)
                     } label: {
-                        Label(lektion.titel, systemImage: "book").frame(minHeight: 44)
+                        let teil = termine.first { $0.id == lektion.id }?.eintrag.angabe.einstieg.titel
+                        Label(lektion.titel + (teil.map { " · " + $0 } ?? ""), systemImage: "book").frame(minHeight: 44)
                             .multilineTextAlignment(.leading)
                     }
                     .accessibilityIdentifier("pruefheft-lektion-" + lektion.id)
-                    if let eintrag = lektionen.letzter(bilanz.pfad.kanton, lektion.id) {
-                        Text("Deine letzte Angabe · " + eintrag.angabe.text).font(.headline)
-                        Text(eintrag.angabe.vorschlag).font(.callout)
-                        Text("In «Meine Lektionschecks» kannst du an dieser Stelle beginnen.")
-                            .font(.callout).foregroundStyle(.secondary)
+                    if let punkt = termine.first(where: { $0.id == lektion.id }) {
+                        Text("Deine letzte Angabe · " + punkt.eintrag.angabe.text).font(.headline)
+                        Text(punkt.einstiegstext).font(.callout)
+                        Text(punkt.text).font(.callout)
                     }
                 }
                 if let aktion = bilanz.einzelfrage(stand.id) {
                     Text(stand.grund)
-                    if let plan = stand.plan { Text(plan.wechsel).font(.callout) }
+                    if let plan = stand.plan {
+                        Text(plan.wechsel).font(.callout)
+                        if let ab = plan.fälligAb {
+                            let termin = Date(timeIntervalSince1970: TimeInterval(ab))
+                            Text("Wiederholen ab " + termin.formatted(date: .abbreviated, time: .standard)).font(.callout)
+                        }
+                    }
                     Button(stand.schonGezeigt ? "Eine Frage wiederholen" : "Eine Frage ausprobieren") {
                         starten(aktion)
                     }.buttonStyle(.bordered).frame(minHeight: 44)
@@ -231,6 +257,56 @@ private struct FachbilanzView: View {
             .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
         } label: {
             Text(stand.ziel.titel).font(.headline).frame(minHeight: 44)
+        }.accessibilityIdentifier("pruefheft-abschnitt-" + stand.id)
+    }
+}
+
+@MainActor
+private struct Modulrückschau: View {
+    let blick: Modulrückblick
+    let ausgelassen: Bool
+    let ton: Lernstimmen
+    @State private var offen = false
+
+    var body: some View {
+        let a = blick.antwort
+        let karte = a.karte
+        Heftschalter(titel: "Letzte bestätigte Wahl anschauen", symbol: "clock.arrow.circlepath",
+                     kennung: "modul-rueckblick-" + blick.frage.abschnitt, offen: $offen)
+        if offen {
+            VStack(alignment: .leading, spacing: 12) {
+                if ausgelassen { Text("Du hast danach eine Frage ausgelassen. Hier siehst du die Antwort von davor.") }
+                Text(karte.frage).font(.headline)
+                Text("Deine Wahl · " + blick.wahl).accessibilityIdentifier("modul-alte-wahl")
+                if !a.passt {
+                    Text("Passende Antwort · " + blick.lösung).font(.headline)
+                        .accessibilityIdentifier("modul-alte-loesung")
+                }
+                stimmen(a)
+                Text(karte.grund).accessibilityLabel(Text(karte.sprechtext(karte.grund)))
+                ton.tasten("Erklärung hören", karte.grund, karte)
+                GegenfrageView(frage: blick.frage, antwort: a, ton: ton)
+            }
+            .onDisappear { ton.stoppen() }
+        }
+    }
+
+    private func stimmen(_ a: Lernreise.Antwort) -> some View {
+        let plätze: [Kartenstimme.Teil] = [.erste, .zweite, .dritte]
+        let felder = a.karte.lesefelder(tipp: false).filter {
+            $0.id == .auftrag || $0.id == .lesetext ||
+            $0.id == plätze[a.wahl] || $0.id == plätze[a.karte.richtig]
+        }
+        return DisclosureGroup {
+            ForEach(felder) { feld in
+                let titel = feld.id == plätze[a.wahl] ? "Deine Wahl" :
+                    (feld.id == plätze[a.karte.richtig] ? "Passende Antwort" : feld.id.titel)
+                ton.taste(titel + " hören", feld.gesprochen, feld.sprache)
+            }
+            Button("Ton stoppen", action: ton.stoppen).frame(minHeight: 44)
+            if ton.fehlt { Tonhinweis() }
+        } label: {
+            Label("Frage und Wahl hören", systemImage: "ear").frame(minHeight: 44)
         }
     }
 }
@@ -241,7 +317,7 @@ private struct FachbilanzView: View {
 struct GegenfrageView: View {
     let frage: Modulfrage
     let antwort: Lernreise.Antwort
-    let hören: ((String) -> Void)?
+    let ton: Lernstimmen
     @State private var notiz = Lernnotiz()
     @State private var vergleich = false
     @State private var grund: Anlass?
@@ -261,9 +337,7 @@ struct GegenfrageView: View {
                     Text(schritt)
                         .accessibilityLabel(Text(antwort.karte.sprechtext(schritt)))
                         .accessibilityIdentifier("modul-pruefschritt")
-                    if let hören {
-                        Button("Hinweis hören") { hören(schritt) }.frame(minHeight: 44)
-                    }
+                    ton.tasten("Hinweis hören", schritt, antwort.karte)
                 }
                 Text("Was ist passiert?").font(.headline)
                 Text("Du darfst wählen oder die kleine Frage direkt probieren. Diese Angabe bleibt hier.")
@@ -283,9 +357,7 @@ struct GegenfrageView: View {
             Text(frage.anschluss).font(.title3).fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(Text(antwort.karte.sprechtext(frage.anschluss)))
                 .accessibilityIdentifier("modul-anschluss")
-            if let hören {
-                Button("Kleine Frage hören") { hören(frage.anschluss) }.frame(minHeight: 44)
-            }
+            ton.tasten("Kleine Frage hören", frage.anschluss, antwort.karte)
             Lernentwurf(notiz: $notiz)
             Button(vergleich ? "Vergleich zudecken" : "Meinen Weg vergleichen") {
                 vergleich.toggle()
@@ -296,9 +368,7 @@ struct GegenfrageView: View {
                     .accessibilityLabel(Text(antwort.karte.sprechtext(frage.vergleich)))
                     .accessibilityIdentifier("modul-vergleich")
                 Text("Vergleiche selbst. Deine Erklärung kann auch anders lauten.")
-                if let hören {
-                    Button("Vergleich hören") { hören(frage.vergleich) }.frame(minHeight: 44)
-                }
+                ton.tasten("Vergleich hören", frage.vergleich, antwort.karte)
             }
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
@@ -313,13 +383,13 @@ struct GegenfrageView: View {
         case .auftrag:
             Text(antwort.karte.frage).font(.headline)
             Text("Was sollst du herausfinden? Sage es in eigenen Worten. " + antwort.karte.tipp)
+            ton.tasten("Tipp hören", antwort.karte.tipp, antwort.karte)
         case .schritt:
             Text(antwort.karte.tipp)
+            ton.tasten("Tipp hören", antwort.karte.tipp, antwort.karte)
             if let hilfe = frage.hilfe {
                 Text(hilfe.beispiel).font(.headline)
-                if let hören {
-                    Button("Beispiel hören") { hören(hilfe.beispiel) }.frame(minHeight: 44)
-                }
+                ton.tasten("Beispiel hören", hilfe.beispiel, antwort.karte)
             }
         case .zeigen:
             Text("Probiere die kleine Frage, bevor du den Vergleich öffnest.")
@@ -666,6 +736,7 @@ struct JahresblattView: View {
         Divider()
         Text("Zurück zu deinem Weg").font(.headline)
         Text(aufgabe.auftrag).lineSpacing(4)
+        jahrespläne(.abgleichen)
         Text(b.hilfetext).font(.callout)
         Text(aufgabe.kriterium).font(.headline)
         Text(aufgabe.beispiel).lineSpacing(4)
@@ -808,6 +879,7 @@ struct JahresblattView: View {
             if ausgangOffen {
                 Text(aufgabe.anleitung).accessibilityIdentifier("jahr-ausgang-text")
                 hören(aufgabe.anleitung)
+                jahrespläne(.arbeiten)
                 if let text = aufgabe.hörtext {
                     fremdHören(text)
                     Button(lesetextOffen ? "Lesefassung schliessen" : "Lesefassung nochmals öffnen") {
@@ -914,7 +986,20 @@ struct JahresblattView: View {
         }
     }
 
+    @ViewBuilder private func jahrespläne(_ schritt: Jahresmappe.Phase) -> some View {
+        let pläne = Jahresplan.folge(aufgabe.bezug, bei: schritt)
+        if !pläne.isEmpty {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 228, maximum: 360), spacing: 12)], spacing: 12) {
+                ForEach(pläne, id: \.self) { plan in
+                    Jahresplanzeichen(plan: plan)
+                }
+            }.environment(\.layoutDirection, .leftToRight)
+            hören(pläne.map(\.vorlesetext).joined(separator: " "))
+        }
+    }
+
     @ViewBuilder private func jahresbilder(_ schritt: Jahresmappe.Phase) -> some View {
+        jahrespläne(schritt)
         let folge = Jahresbild.folge(aufgabe.bezug, bei: schritt)
         if !folge.isEmpty {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 124, maximum: 230), spacing: 10)], spacing: 12) {
@@ -937,6 +1022,134 @@ struct JahresblattView: View {
     private func anhalten() {
         ton.unterbrechen()
         vortrag.stoppe()
+    }
+}
+
+/// Die beiden Pläne teilen sich ein Raster. Beschreibungen und Darstellung
+/// verwenden dieselben Daten, auch wenn die Spalten untereinander stehen.
+private struct Jahresplanzeichen: View {
+    let plan: Jahresplan
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(plan.name).font(.headline)
+            switch plan.inhalt {
+            case .korb(let felder, let richtung):
+                Label("Norden", systemImage: "arrow.up").font(.callout.bold())
+                schatten(felder, richtung: richtung)
+                HStack {
+                    Text("Westen")
+                    Spacer()
+                    Text("Osten")
+                }.font(.callout)
+            case .busch(let felder):
+                Text("Schatten")
+                HStack(spacing: 3) {
+                    ForEach(0..<felder, id: \.self) { _ in
+                        Rectangle().fill(.primary).aspectRatio(1, contentMode: .fit)
+                    }
+                }.frame(maxWidth: 114)
+            case .richtungswechsel:
+                Text("Schatten")
+                Label("Andere Richtung", systemImage: "arrow.turn.up.right")
+            case .bahnhof(let nord, let süd):
+                Label("Norden", systemImage: "arrow.up").font(.callout.bold())
+                bahnhof(nord, süd)
+            case .bibliothek(let spalten, let reihen):
+                Text("Bibliothek")
+                bibliothek(spalten, reihen)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(12)
+        .background(Color(uiColor: .secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(plan.vorlesetext))
+        .accessibilityIdentifier("jahr-plan-" + plan.rawValue)
+    }
+
+    private func bahnhof(_ nord: String, _ süd: String) -> some View {
+        VStack(spacing: 0) {
+            Label(nord, systemImage: nord == "Garten" ? "leaf" : "bicycle")
+                .padding(8).frame(maxWidth: .infinity, minHeight: 54)
+                .background(Color.green.opacity(0.16))
+            ZStack {
+                Canvas { ctx, size in
+                    var gleise = Path()
+                    for x in stride(from: CGFloat(6), to: size.width, by: 12) {
+                        gleise.move(to: CGPoint(x: x, y: 1))
+                        gleise.addLine(to: CGPoint(x: x, y: size.height - 1))
+                    }
+                    for y in [CGFloat(5), size.height - 5] {
+                        gleise.move(to: CGPoint(x: 0, y: y))
+                        gleise.addLine(to: CGPoint(x: size.width, y: y))
+                    }
+                    ctx.stroke(gleise, with: .color(.primary), lineWidth: 2)
+                }.frame(height: 24)
+                Text("Gleise").font(.callout.bold()).padding(6)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
+            }
+            Label(süd, systemImage: süd == "Kiosk" ? "storefront" : "cup.and.saucer")
+                .padding(8).frame(maxWidth: .infinity, minHeight: 54)
+                .background(Color.orange.opacity(0.16))
+        }
+        .overlay(Rectangle().strokeBorder(.primary, lineWidth: 1))
+    }
+
+    /// Zehn Spalten und vier Reihen in beiden Skizzen. Der Fuss des
+    /// Korbs liegt immer auf derselben senkrechten Gitterlinie.
+    private func schatten(_ felder: Int, richtung: Jahresplan.Richtung) -> some View {
+        Canvas { ctx, size in
+            let z = size.width / 10
+            let x = 5 * z, y = 2.5 * z
+            Self.raster(&ctx, z: z)
+            let links = richtung == .westen ? 5 - felder : 5
+            for i in links..<(links + felder) {
+                let feld = CGRect(x: CGFloat(i) * z + 1, y: y - z * 0.21,
+                                  width: z - 2, height: z * 0.42)
+                ctx.fill(Path(feld), with: .color(.primary))
+            }
+            var pfosten = Path()
+            pfosten.move(to: CGPoint(x: x, y: y))
+            pfosten.addLine(to: CGPoint(x: x, y: 0.5 * z))
+            ctx.stroke(pfosten, with: .color(.primary), lineWidth: 3)
+            let brett = CGRect(x: 4.28 * z, y: 0.22 * z, width: 1.44 * z, height: 0.78 * z)
+            ctx.fill(Path(brett), with: .color(.white))
+            ctx.stroke(Path(brett), with: .color(.black), lineWidth: 1.5)
+            let ring = CGRect(x: 4.58 * z, y: 0.74 * z, width: 0.84 * z, height: 0.34 * z)
+            ctx.stroke(Path(ellipseIn: ring), with: .color(.red), lineWidth: 2)
+            let fuss = CGRect(x: x - 3, y: y - 3, width: 6, height: 6)
+            ctx.fill(Path(ellipseIn: fuss), with: .color(.primary))
+        }.aspectRatio(2.5, contentMode: .fit)
+    }
+
+    private func bibliothek(_ spalten: Int, _ reihen: Int) -> some View {
+        Canvas { ctx, size in
+            let z = size.width / 10
+            let breite = CGFloat(spalten) * z, höhe = CGFloat(reihen) * z
+            let ort = CGRect(x: (size.width - breite) / 2, y: (size.height - höhe) / 2,
+                             width: breite, height: höhe)
+            ctx.fill(Path(ort), with: .color(.blue.opacity(0.30)))
+            Self.raster(&ctx, z: z)
+            ctx.stroke(Path(ort), with: .color(.primary), lineWidth: 3)
+        }.aspectRatio(2.5, contentMode: .fit)
+    }
+
+    private nonisolated static func raster(_ ctx: inout GraphicsContext, z: CGFloat) {
+        var linien = Path()
+        for i in 0...10 {
+            let x = CGFloat(i) * z
+            linien.move(to: CGPoint(x: x, y: 0))
+            linien.addLine(to: CGPoint(x: x, y: 4 * z))
+        }
+        for i in 0...4 {
+            let y = CGFloat(i) * z
+            linien.move(to: CGPoint(x: 0, y: y))
+            linien.addLine(to: CGPoint(x: 10 * z, y: y))
+        }
+        ctx.stroke(linien, with: .color(.primary.opacity(0.5)), lineWidth: 1)
     }
 }
 

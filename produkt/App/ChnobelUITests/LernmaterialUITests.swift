@@ -826,6 +826,18 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-ende", app)
         neuLaden()
         XCTAssertTrue(finde("modul-wechsel", app).label.contains("Wiederholung"))
+        let ziel = "mathematik-1-paare-zusatz"
+        tippe("pruefheft-abschnitt-" + ziel, app)
+        XCTAssertFalse(element("modul-alte-wahl", app).exists)
+        aufklappen("modul-rueckblick-" + ziel, app)
+        XCTAssertEqual(finde("modul-alte-wahl", app).label, "Deine Wahl · 2")
+        XCTAssertTrue(finde("modul-pruefschritt", app).label.contains("siebte"))
+        XCTAssertFalse(element("modul-vergleich", app).exists)
+        tippe("modul-vergleichen", app)
+        XCTAssertTrue(finde("modul-vergleich", app).exists)
+        tippe("modul-ueben-" + ziel, app)
+        XCTAssertTrue(finde("ziel-teil-üben", app).exists)
+        XCTAssertFalse(element("ziel-liste-ma-1-doppelt", app).exists)
     }
 
     @MainActor func testJahresfrageMitTippBeispielUndGeschlossenemVergleich() {
@@ -4293,6 +4305,12 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lektionscheck-gespeichert", app).exists)
         tippe("lektionscheck-speichern", app)
         XCTAssertTrue(finde("lektionscheck-gespeichert", app).label.contains("Schritt"))
+        tippe("lektionscheck-erneut", app)
+        XCTAssertFalse(element("lektionscheck-speichern", app).exists)
+        XCTAssertFalse(finde("lektionscheck-schritt", app).isSelected)
+        tippe("lektionscheck-schritt", app)
+        tippe("lektionscheck-speichern", app)
+        XCTAssertTrue(finde("lektionscheck-gespeichert", app).label.contains("Schritt"))
         app.terminate()
         app.launch()
         tippe("station-lernreise", app)
@@ -4450,6 +4468,14 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertNotEqual(frage.label, text)
         XCTAssertFalse(element("lernreise-hilfe", app).exists)
         XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+        let zweite = frage.label
+        tippe("lernreise-pausieren", app)
+        aufklappen("rueckblick-oeffnen", app)
+        let pause = "rueckblick-Luzern-1-modulpause-1"
+        XCTAssertTrue(finde(pause, app).label.contains("Frage 2 von 2"))
+        tippe(pause, app)
+        XCTAssertEqual(finde("lernreise-frage", app).label, zweite)
+        XCTAssertFalse(element("modul-vergleich", app).exists)
     }
 
     @MainActor func testChapterKeepsPlaybackStartSeparateFromReadingAndSelfReport() {
