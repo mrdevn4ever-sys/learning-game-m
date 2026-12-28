@@ -2,6 +2,8 @@
 
 [Produktstand b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6) · [Übungen](../../produkt/inhalte/lernreise/formuebung-v1.json) · [147 Gegenproben](formwahl-b23fde2.json) · [Prüfstand](abnahme.md)
 
+Die folgende Beschreibung bezieht sich auf b23fde2. Im [aktuellen Ablauf](selbstschreiben.md) erscheinen Hinweise zur Eingabe nach ausdrücklicher Anforderung. Das Kind kann nach dem Vergleich selbst schreiben. Die Anfragen nach einem Hinweis und nach einer Übung bleiben unterscheidbar.
+
 ## Beispiel aus der Primarschule
 
 Ein Kind soll bei «Find the green box» das deutsche Farbwort allein nennen oder «die … Kiste» ergänzen. Es schreibt «grünes». Die Farbe ist erkennbar. Die Endung passt in keine der beiden verlangten Formen. Das Feld bleibt offen. Es gibt weder einen Fehler noch einen bestätigten Treffer.

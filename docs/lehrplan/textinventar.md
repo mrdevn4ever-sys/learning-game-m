@@ -1,23 +1,23 @@
 # Welche Lerntexte gehören zu diesem Stand?
 
-[Quellstand b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6) · [Ergebnis je Datei](textinventar-b23fde2.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273548890/job/161656155631) · [Abnahme](abnahme.md)
+[Quellstand de9507a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/de9507a9bcb3894b0801893b83e1d0f29544d0e5) · [Ergebnis je Datei](textinventar-de9507a.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52283769446/job/161690104177) · [Abnahme](abnahme.md)
 
 Für das Kind ist entscheidend, ob die Aufgabe, die Hilfe und die Auflösung zusammenpassen. Der Vergleich erfasst die Zuordnung in den Quelldateien. Beispielsweise kann «grün» in zwei Aufgaben richtig sein. Wenn eine der Aufgaben fehlt, genügt das Vorkommen des Wortes in der anderen Aufgabe nicht. Der Eintragsvergleich prüft deshalb alle Felder zusammen.
 
 ## Befund
 
-Die 85 JSON-Dateien unter [lernreise](../../produkt/inhalte/lernreise) enthalten 55’803 nichtleere Textwerte. Gezählt wird jede Stelle, auch bei Wiederholungen. Enthalten sind interne Kennungen, Verweise, Prüfsummen und redaktionelle Hinweise. Daraus lässt sich die Zahl der Ansichten oder Aufgaben für ein Kind nicht ableiten.
+Die 86 JSON-Dateien unter [lernreise](../../produkt/inhalte/lernreise) enthalten 56’725 nichtleere Textwerte. Gezählt wird jede Stelle, auch bei Wiederholungen. Enthalten sind interne Kennungen, Verweise, Prüfsummen und redaktionelle Hinweise. Daraus lässt sich die Zahl der Ansichten oder Aufgaben für ein Kind nicht ableiten.
 
 | Abgleich | Dateien | Textstellen | Was geprüft wurde |
 |---|---:|---:|---|
-| Ganzes Dokument | 27 | 21’506 | Gleiche JSON-Struktur einschliesslich aller Werte in jeweils einem Swift-Block. Die Reihenfolge im Objekt ist unerheblich, die Reihenfolge im Array zählt. |
+| Ganzes Dokument | 28 | 22’428 | Gleiche JSON-Struktur einschliesslich aller Werte in jeweils einem Swift-Block. Die Reihenfolge im Objekt ist unerheblich, die Reihenfolge im Array zählt. |
 | Einzelne Einträge | 46 | 28’896 | 1’456 vollständige Datensätze mit je einer eindeutigen Fundstelle. Bei Forscherfällen und Sprachmittlung zählt der Inhalt von «familien». Die beiden Angaben zu Sprache und Rechten pro Datei bleiben separat. |
 | Jahresaufträge | 1 | 832 | 64 Datensätze verglichen. Die zusätzlich erzeugten Felder «fach» und «stufe» sind bei diesem Vergleich ausgenommen. |
 | Auswahlkarten | 1 | 2’203 | 168 Karten anhand von Kennung, Fach, Klasse, Frage, geordneten Antworten, Lösungsindex, Tipp und Begründung geprüft. Der als Lösung benannte Text muss dem Eintrag am Index entsprechen. |
 | Mathematik | 1 | 138 | Git-Inhalt von Generator und Leitfall mit den beiden im Katalog hinterlegten Prüfsummen verglichen. |
 | Quellenverzeichnisse | 9 | 2’228 | Fundstellen und Versionen erfasst. Keine Prüfung, ob eine externe Publikation eine Aussage inhaltlich trägt. |
 
-52’812 Textwerte kommen wortgleich in mindestens einem der als JSON lesbaren Swift-Blöcke vor. Dieses schwächere Merkmal ist nur eine Suchhilfe. Unter den übrigen Werten sind auch Quellenangaben und Texte aus direkt in Swift formulierten Karten. Eine fehlende Übereinstimmung ist für sich allein kein Beleg für eine fehlende Lektion.
+53’734 Textwerte kommen wortgleich in mindestens einem der als JSON lesbaren Swift-Blöcke vor. Dieses schwächere Merkmal ist nur eine Suchhilfe. Unter den übrigen Werten sind auch Quellenangaben und Texte aus direkt in Swift formulierten Karten. Eine fehlende Übereinstimmung ist für sich allein kein Beleg für eine fehlende Lektion.
 
 ### Zwei veraltete Bindungen im Mathematikregister
 
@@ -53,14 +53,14 @@ Der Vergleich der Auswahl in «familien» mit den Klassen aller zugehörigen Tei
 Aus einem Git-Arbeitsverzeichnis mit dem angegebenen Commit. Für eine identische Ausgabe den gespeicherten Zeitpunkt der Erhebung verwenden.
 
 ```bash
-stand=b23fde24c7c371da6f4469df4a14d8676ac5cde6
-zeit=2026-12-28T10:13:23.830Z
+stand=de9507a9bcb3894b0801893b83e1d0f29544d0e5
+zeit=2026-12-28T11:23:58Z
 python3 -B -m unittest discover -s produkt/werkzeuge/lernreise -p test_textinventar.py -v
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit"
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit" --zeilen | sha256sum
 ```
 
-Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Die Ausgabe mit den einzelnen Zeilen ergab in einem zweiten Durchgang dieselbe Prüfsumme wie die zusammenfassende Auswertung. SHA-256 der Zeilen ist `213e770482701135e509eca538670fea3619ee83e0562fb358b971ea532e702b`.
+Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Mit dem letzten Befehl lässt sich die Prüfsumme der Zusammenfassung kontrollieren. Der Lauf protokollierte für die Zeilen den SHA-256-Wert `fec09953222f9a44f544a382cdd2f12cc4282799e4fb1e0ac8eae3d8b57870af`.
 
 ## Grenzen
 
