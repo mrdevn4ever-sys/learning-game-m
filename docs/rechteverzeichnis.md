@@ -189,3 +189,7 @@ Die Einstiegsfragen, Rechenhinweise, Beobachtungstexte und die Bildung verwandte
 ## Betriebsprobe am 28. Dezember 2026
 
 Das Projekt verwendet die bereits vorhandenen Lese- und Musikbeispiele in den Tests. Die Auswertungsprogramme arbeiten mit den Standardmodulen von Node.js. XCTest und die Systemstimme werden in der Testumgebung genutzt. Es werden weder neue Aufnahmen noch fremde Probehefte in die App übernommen.
+
+## Wortkarten- und Speicherprüfung
+
+Die Wortkartenprobe übernimmt die Steuerung direkt aus der projekteigenen Ansicht und stellt den Tondienst für die Prüfung nach. Die Auswertung der Xcode-Daten verwendet die dokumentierte Schnittstelle. Das [öffentliche Vergleichsprojekt](https://github.com/lapfelix/xctestreport/tree/bcec99a8d972d49e62a307537561c9981f3b2853/Fixtures/XCResultFixture) wurde zum Abgleich von Datenformat und Messbezeichnern gelesen. Es werden keine Programmteile, Ergebnisbündel oder Beispielaufnahmen daraus eingebettet.

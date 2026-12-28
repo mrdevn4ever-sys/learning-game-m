@@ -122,3 +122,7 @@ Die Einstiegswahl, Rechenwerte und Beobachtungen zu den Hilfen bleiben im offene
 ## Betriebsprobe am 28. Dezember 2026
 
 Nur die Testziele erzeugen Zahlenreihen für ein künstliches Heft. Die lokale Ausgabe enthält je Messpunkt die Fassung, Plattform, Messart, Position und Zahl. Die Auswertung gibt keine Profilangaben, Texte, Stimmenkennungen oder rohen Geräteprotokolle aus. Der Diagnoseablauf veröffentlicht keine Ergebnisbündel und nutzt keine echten Kinderprofile. Es gibt keine zusätzliche Protokollierung in der App.
+
+## Wahl beim Vorlesen und lokale Prüfungen
+
+Die Freigabe für das Abspielen der gerade gewählten Kartenpassage liegt im Speicher der Ansicht. Das gespeicherte Heft erhält kein neues Feld. Welche Treffer in der Suche gerade geöffnet sind, bleibt in der Ansicht. Der Vorlesedienst wertet die eingebauten Kartentexte aus. Die Probe mit verzögertem Ton benutzt synthetische Wörter. Im Simulator vergleicht die Speicherprüfung die Gerätekennung im Ergebnisbündel mit dem Testziel und übernimmt sie nicht in den Messbericht.

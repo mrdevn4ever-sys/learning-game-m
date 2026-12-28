@@ -69,3 +69,9 @@ In der Fragehilfe funktionieren etwa «Zeig mir die Katze», «Katzen», «Was b
 - Die [Selbstübung](../../produkt/App/Chnobel/Views/BildfundView.swift) deckt die übrigen Suchtreffer und Wörter zu. Das Merkmal bleibt zum Raten sichtbar. Erst nach dem Aufdecken erscheinen das Wort und der Satz der gewählten Sprache. Kein Urteil über Aussprache oder Lernstand. Sämtliche Wortformen bleiben auch ohne Stimme lesbar.
 
 Die [acht Pakettests](../../produkt/Packages/Tests/TaskEngineTests/BildfundTests.swift) prüfen die zwölf Profile mit den deutschen Formen, 576 aktiven Fremdwortkombinationen je mit direkter und übersetzender Anfrage, die übrigen 576 mit gesperrter Sprache, 30 zusätzliche Apostrophvarianten, Schutzfälle und erneute Bestätigung. Die Prüfungen verwenden die hinterlegten Bildwörter als Vergleich für die Zuordnung. Eine unabhängige Prüfung der Übersetzungen und Verständlichkeit steht aus. Der Wortbestand und die Satzrahmen sind begrenzt. Es gibt keine offene Websuche.
+
+## Text und Quelle gemeinsam öffnen
+
+In der Fragehilfe führt der Code «MA.1.A.1.b» zur passenden Lesestelle. Die ganze Kopfzeile öffnet und schliesst den Text. Die Anzeige «Geöffnet» oder «Geschlossen» steht auch der Sprachausgabe für die Bedienung zur Verfügung. Die Quelle und die Vorlesetaste sind separat erreichbar. Jeder Treffer hat einen eigenen Zustand. Eine neue Suche beginnt mit geschlossenen Textstellen, auch wenn die Frage gleich bleibt. Der Zustand wird nicht im Reiseheft gespeichert.
+
+Der [Oberflächentest](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) sucht nach dem Code, kontrolliert das Wort «Enten» und die Fachangabe, schliesst und öffnet den Treffer erneut. Nach dem Leeren und derselben Suche muss die Lesestelle wieder geschlossen sein. Der unabhängige Vergleich mit einem iPad bleibt offen.

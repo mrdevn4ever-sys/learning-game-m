@@ -24,6 +24,14 @@ Der getrennte Apple-Diagnoselauf verwendet den vorab benannten Quellstand und ei
 
 Jeder Einzellauf muss genau den gewünschten Test enthalten und bestehen. Eine Laufzeitwarnung lässt die Zuordnung scheitern. In der Auswertung bleiben der Name fehlgeschlagener Tests und die numerischen Reihen getrennt, damit eine vorliegende Zeit keinen fehlgeschlagenen Test verdeckt. Fehlende Werte werden niemals mit null aufgefüllt. Die Ausgabe enthält keine ungefilterten Protokolle.
 
+## Prüfen der Speicherspitzen
+
+Der Simulatorlauf liest zusätzlich zur Zusammenfassung und zum Testbaum den [Metrikexport von Xcode](https://developer.apple.com/documentation/xcode-release-notes/xcode-16_3-release-notes) mit `xcrun xcresulttool get test-results metrics --path …`. Er verlangt genau eine Ausführung des Wegwechsels auf dem ausgewählten Simulator. Die Gerätekennung dient nur dem Vergleich und erscheint nicht in der Ausgabe.
+
+Die Auswertung erwartet die Spitzenmetrik `com.apple.dt.XCTMetric_Memory-ch.chnobel.app.physical_peak`, den Anzeigenamen der App, die Richtung «prefers smaller» und fünf positive Zahlen in dezimalen kB. Die Messung des Testprozesses sowie die Belegung am Ende und das Wachstum sind kein Ersatz. Jede Spitze wird in Bytes umgerechnet und einzeln mit 268’435’456 Byte verglichen. Eine unbekannte Einheit, ein zweiter Durchgang, fehlende Werte oder ein anderes Gerät verhindern ein positives Ergebnis. Die [öffentliche Vergleichsprobe](https://github.com/lapfelix/xctestreport/blob/bcec99a8d972d49e62a307537561c9981f3b2853/Fixtures/XCResultFixture/verify.py) diente der Prüfung von Feldnamen und Metrikform. Die synthetischen Gegenproben enthalten keine Speicherdaten von Nutzern.
+
+Vor dem Bau muss das temporäre Verzeichnis für DerivedData frei sein. Der Diagnoseworkflow baut die Testprogramme im selben Auftrag aus dem vorher geprüften Stand. Der Einzelaufruf des Skripts kann die Herkunft eines bereits gebauten Programms allein nicht nachweisen. Das Ergebnis bleibt eine offene Diagnose. Für die Abnahme bleibt die unabhängige Prüfung von Programm und Ergebnisbündel erforderlich.
+
 ## Hardware und Gegenprüfung
 
 Auf einer freigegebenen Testinstallation ausschliesslich synthetische Ablagen nutzen. Die vier Tests einzeln aus demselben gebundenen Build ohne Parallelisierung ausführen. Im Geräteprotokoll jede Messreihe mit dem Ergebnisbündel und der tatsächlichen Testidentität abgleichen. Ein Marker ist kein Nachweis für die Herkunft einer Datei. Messungen aus einem anderen Prozesslauf, anderen Build oder Gerät verwerfen. Die für die Plattform passenden Zahlenzeilen in Ausführungsreihenfolge zwischen die folgenden zwei Zeilen setzen. Dabei steht COMMIT für die vorher überprüfte vollständige Git-Kennung.

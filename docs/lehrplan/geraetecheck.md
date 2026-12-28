@@ -67,3 +67,14 @@ Fünf zusätzliche [iPad-Tests](../../produkt/App/ChnobelUITests/LernmaterialUIT
 ## Sieben Messreihen und Arbeitsspeicher
 
 Die [vier Betriebsproben](../../steuerung/werkzeuge/lernreise/betrieb/README.md) auf jedem vorgesehenen Gerät getrennt ausführen. [Messplan 1](betriebsmessung.md) verlangt fünf neue Prozesse für die Startzeit. Das Wiederöffnen des gespeicherten Hefts geschieht im selben Prozess mit möglicherweise gepufferten Daten. Beim Sichern wird der Aufruf der Ablage mit Dateizugriff gemessen. Das vorausgehende Anwenden des Spielzugs ist darin nicht enthalten. Beim Wiederholen des Lesetipps kann die Stimme neu synthetisiert werden. Den hörbaren Start separat prüfen. Die fünf Spitzenwerte der Ziel-App beim Wegwechsel im Ergebnisbündel kontrollieren. Simulator und Hardware getrennt beurteilen.
+
+## Unterbrechungen bei Vorlesewünschen
+
+1. Bei einem längeren Text während der Vorbereitung zweimal auf denselben Ausdruck tippen. Nur ein Start darf gemeldet werden. Nach dem Start nochmals tippen und den wiederholten Beginn prüfen.
+2. Während der Vorbereitung einen anderen Abschnitt oder eine andere Sprache wählen. Nur die letzte Anfrage darf eine neue Meldung auslösen. Das Wort bei fehlender Stimme weiterhin selbst lesen können.
+3. Beim Vorlesen einer Karte eine andere Antwort wählen. Dasselbe über das Rechenblatt prüfen. Die alte Stimme muss anhalten. Bei der neuen Antwort darf kein nachträglicher Tonfehler des vorherigen Auftrags erscheinen.
+4. Die App beim Sichern eines Vorlesewunsches verlassen und öffnen. Der alte Wunsch darf keinen Ton auslösen. Die offene Angabe im Bericht belegt weder Start noch Zuhören.
+
+Die [frühere Simulatorprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52178160739) auf 61b895c meldete auch einen nicht erreichbaren Suchtreffer, den Wert 0 statt 1 bei der Streifenhilfe, eine nicht erreichbare Kontrastwahl und eine nicht erreichbare Sterntaste. Diese Fälle jeweils am aktuellen Stand wiederholen. Ein Zeitabbruch der Gesamtsuite hinterlässt offene Fälle.
+
+Beim Prüfen der Karte «Wer malt?» nach dem Wechsel zum Tipp auf eine einzige bedienbare Stopptaste in der Werkzeugleiste achten. Mit langsamer Ablage zusätzlich die Zeit zwischen Vorlesewunsch und abgeschlossener Sicherung prüfen. Die Bedienprobe allein garantiert nicht, genau dieses Zeitfenster zu treffen. In der Kontrasttafel zuerst «A1 · Hellgelb» und die Auswahl «ruhig» kontrollieren. Nach der neuen Farbe in B1 muss diese Auswahl wieder offen sein. Der Suchtreffer für MA.1.A.1.b muss samt Quelle zu schliessen und mehrfach zu öffnen sein.
