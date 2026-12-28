@@ -31,6 +31,8 @@ struct KlangrasterView: View {
                 vergleich
                 if let text = r.vergleichstext {
                     Text(text).font(.headline).accessibilityIdentifier("klang-wahl")
+                        .accessibilityFocused($leseziel, equals: .wahl)
+                        .id(Klangraster.Lesestelle.wahl)
                     editor
                 }
                 if r.letzter == nil {

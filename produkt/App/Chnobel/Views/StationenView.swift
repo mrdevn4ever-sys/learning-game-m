@@ -10,6 +10,7 @@ struct StationenView: View {
     var startcode: String? = nil
     var startkennung: Stationsjournal.Kennung? = nil
     var startpaar: Paarjournal.Kennung? = nil
+    var paarNachPause: String? = nil
     @State private var paarcode: String?
     @State private var paare = false
     @State private var forscherliste = false
@@ -111,6 +112,11 @@ struct StationenView: View {
                paarjournal.blatt(ort, nr.code)?.id == nr {
                 paare = true
                 paarcode = nr.code
+            } else if let c = paarNachPause, hatPaare,
+                      daten.contains(where: { $0.code == c && $0.aufgabenpaar != nil }),
+                      paarjournal.fällig(ort, c, jetzt: Int64(Date().timeIntervalSince1970)) {
+                paare = true
+                paarcode = c
             } else if let nr = startkennung {
                 fortsetzen(nr, in: daten)
             } else if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
@@ -192,7 +198,8 @@ struct StationenView: View {
         if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr,
            nr.kanton == kanton, b.station.klasse == heft.stufe, b.station.fach == fach {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
-                          journal: journal, fortsetzung: startkennung == nr, nurSichern: !verfügbar,
+                          journal: journal, fortsetzung: startkennung == nr || (beleg == nil && b.musik?.wahl != nil),
+                          nurSichern: !verfügbar,
                           senden: { schritt in
                 guard verfügbar, !beschäftigt, phase == .active, seite == nr, kanton == nr.kanton else { return }
                 if case .eigenwegV1(let art, .beginnen) = schritt {
@@ -758,8 +765,11 @@ private struct Stationsblatt: View {
         }
     }
 
+    @FocusState private var schreibtEntwurf: Bool
+
     private func gehe(_ ort: Ort, _ proxy: ScrollViewProxy) {
         schreibt = false
+        schreibtEntwurf = false
         proxy.scrollTo(ort, anchor: .top)
         fokus = ort
     }
@@ -1347,7 +1357,8 @@ private extension Stationsblatt {
         if entscheid == nil || (entscheid == .entwurf && eigenerEntwurf.hatInhalt) {
             Text("Nur deine Wahl und die geöffneten Hilfen bleiben im Heft. Beim Verlassen oder im Hintergrund verschwinden Text und Zeichnung. Es gibt keine Aufnahme.")
                 .font(.callout)
-            Lernentwurf(notiz: $eigenerEntwurf, mitSchreibknopf: false, schreibgeschützt: entscheid != nil)
+            Lernentwurf(notiz: $eigenerEntwurf, mitSchreibknopf: false, schreibgeschützt: entscheid != nil,
+                        tastatur: $schreibtEntwurf)
                 .id(entwurfNummer)
         }
         if let entscheid {

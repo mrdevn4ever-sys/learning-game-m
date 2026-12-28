@@ -1,0 +1,265 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct WiederblickTests {
+    private let tag: Int64 = 86_400
+
+    private func schritt(_ h: inout Lernreise, _ a: Lernreise.Aktion, _ t: Int64 = 100) throws {
+        let ok = h.anwenden(a, zeit: t)
+        try #require(ok, "\(a)")
+    }
+
+    private func plan(_ h: Lernreise, _ jetzt: Int64 = 1_000_000) -> Wiederblick {
+        Wiederblick(h, jetzt: jetzt)
+    }
+
+    @Test func alleKlassenUndFaecherBeiderProfileMitEigenemLektionsziel() throws {
+        var anzahl = 0
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if h.kanton != k || h.stufe != klasse { try schritt(&h, .profil(k, klasse)) }
+                #expect(plan(h).punkte.isEmpty)
+                for f in h.fächer {
+                    let lektionen = Lernmaterial.fachthemen(fach: f, stufe: klasse, kanton: k)
+                    let l = try #require(lektionen.first)
+                    try schritt(&h, .lektionscheckV1(k, klasse, h.lektionen.revision, l.id, .schritt, 1))
+                    anzahl += 1
+                }
+                let alt = h
+                let vorher = plan(h, 100)
+                #expect(vorher.punkte.isEmpty)
+                #expect(!vorher.zeitUnklar)
+                let p = plan(h)
+                #expect(p.bereich(nil) == p.punkte)
+                #expect(p.punkte.count == h.fächer.count)
+                #expect(Set(p.punkte.map(\.id)).count == p.punkte.count)
+                #expect(p.punkte.allSatisfy { $0.kanton == k && $0.klasse == klasse && !$0.fortsetzen })
+                for f in Reisefach.allCases {
+                    #expect(p.bereich(f).count == (h.fächer.contains(f) ? 1 : 0))
+                }
+                #expect(alt == h)
+            }
+        }
+        #expect(anzahl == 120)
+    }
+
+    @Test func profilwechselUndRueckkehrMachenAlteTasteUnbrauchbar() throws {
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "ma-1-doppelt", .beispiel, 0))
+        let alt = try #require(plan(h).punkte.first)
+        #expect(h.verfügbar(alt, jetzt: 1_000_000))
+        try schritt(&h, .profil(.bern, 1))
+        #expect(plan(h).punkte.isEmpty)
+        #expect(!h.verfügbar(alt, jetzt: 1_000_000))
+        try schritt(&h, .profil(.luzern, 2))
+        #expect(!h.verfügbar(alt, jetzt: 1_000_000))
+        try schritt(&h, .profil(.luzern, 1))
+        #expect(h.verfügbar(alt, jetzt: 1_000_000))
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 1, "ma-1-doppelt", .erklären, 0), 1_000_000)
+        #expect(!h.verfügbar(alt, jetzt: 1_000_000))
+        #expect(plan(h, 3_000_000).punkte.count == 1)
+    }
+
+    @Test func forscherfallMitHilfeWirdNachEinemTagErreichbarUndStartetOhneLoesung() throws {
+        var h = Lernreise()
+        let f = try #require(Forscherfall.forschungsfall("spur-1-1-v1"))
+        let id = h.forschen.einstieg(.luzern, f.id)
+        let züge: [Forscherjournal.Zug] = [.aufdecken(nil), .hilfe(1), .vergleichen(f.passend, f.grund),
+                                          .weiter, .übertragen(f.folgeindex)]
+        for (i, z) in züge.enumerated() { try schritt(&h, .forschenV1(id, i + 1, z)) }
+        #expect(plan(h, 99 + tag).punkte.isEmpty)
+        let p = try #require(plan(h, 100 + tag).punkte.first)
+        #expect(p.weg == .forschen(f.id))
+        #expect(p.titel == f.titel && !p.art.contains(f.gruende[f.grund]))
+        let neu = h.forschen.einstieg(.luzern, f.id)
+        #expect(neu.nummer == 2)
+        try schritt(&h, .forschenV1(neu, 1, .aufdecken(nil)), tag + 100)
+        #expect(!h.verfügbar(p, jetzt: tag + 100))
+        #expect(h.weiterlernen.first?.weg == .forschen(neu))
+        #expect(h.forschen.blatt(neu)?.runde.erster == nil)
+    }
+
+    @Test func zweiWortrichtungenUndSatzBleibenDreiVerschiedeneWege() throws {
+        var h = Lernreise()
+        let c = "FS1E.1.A.1.a"
+        let s = try #require(Lernstation.finden(c))
+        try schritt(&h, .profil(.luzern, s.klasse))
+        try schritt(&h, .spracheV1(.luzern, s.klasse, 1, .karte(c, .verstehen, .aufgedeckt)))
+        try schritt(&h, .spracheV1(.luzern, s.klasse, 2, .karte(c, .schreiben, .gleich)))
+        var r = try #require(h.sprache.satzbeginn(s))
+        for i in r.teile.indices { r.wählen(i) }
+        let a = r.abschliessen("", nachschauen: false)
+        let zug = try #require(a)
+        try schritt(&h, .spracheV1(.luzern, s.klasse, 3, zug))
+        let offen = try #require(plan(h, 101).punkte.first)
+        #expect(offen.fortsetzen && offen.weg == .satz(c))
+        #expect(!offen.titel.contains("touch"))
+        #expect(plan(h, 100 + tag).punkte.map(\.weg) == [.satz(c), .wort(c, .verstehen)])
+        var z = try #require(h.sprache.satzbeginn(s))
+        let text = z.vorlage
+        let b = z.abschliessen(text, nachschauen: false)
+        let fertig = try #require(b)
+        try schritt(&h, .spracheV1(.luzern, s.klasse, 4, fertig), 101)
+        let p = plan(h, 3 * tag + 101)
+        #expect(!p.punkte.contains(offen))
+        #expect(Set(p.punkte.map(\.weg)) == Set([.satz(c), .wort(c, .verstehen), .wort(c, .schreiben)]))
+        #expect(Set(p.punkte.map(\.id)).count == 3)
+        try schritt(&h, .profil(.bern, 6), 102)
+        #expect(plan(h).punkte.isEmpty)
+        try schritt(&h, .profil(.luzern, 6), 103)
+        #expect(plan(h).punkte.count == 3)
+    }
+
+    @Test func alle248WortkartenBeginnenMitDerRichtigenZweitenAufgabe() throws {
+        var zahl = 0
+        for s in Lernstation.wortschatz {
+            let k = try #require(s.kanton)
+            var h = Lernreise()
+            try schritt(&h, .profil(k, s.klasse))
+            var r = try #require(h.sprache.satzbeginn(s))
+            let aktion = r.abschliessen("", nachschauen: true)
+            let a = try #require(aktion)
+            try schritt(&h, .spracheV1(k, s.klasse, 1, a))
+            let p = try #require(plan(h).punkte.first)
+            #expect(p.weg == .satz(s.code) && p.fortsetzen && p.fach == s.fach)
+            #expect(h.sprache.satzbeginn(s)?.nummer == 2)
+            zahl += 1
+        }
+        #expect(zahl == 248)
+    }
+
+    @Test func zweiAufgabenJePaarInBeidenFaechernUndAllenKlassen() throws {
+        let schritte: [Paarjournal.Schritt] = [.beginnen, .versuch(.erklärt), .vergleichen, .einschätzen(.passend),
+                                              .wechseln, .versuch(.erklärt), .vergleichen, .einschätzen(.passend), .abschliessen]
+        for k in Reisekanton.allCases {
+            for stufe in 1...6 {
+                var h = Lernreise()
+                if k != h.kanton || stufe != h.stufe { try schritt(&h, .profil(k, stufe)) }
+                for fach in [Reisefach.mathematik, .deutsch] {
+                    let liste = Lernstation.angebot(k, stufe, fach: fach)
+                    let c = try #require(liste.first?.code)
+                    for z in schritte {
+                        let j = fach == .deutsch ? h.deutschjournal : h.mathejournal
+                        let id = j.nächste(k, c)
+                        try schritt(&h, fach == .deutsch ? .deutschpaarV1(id, z) : .mathepaarV1(id, z))
+                    }
+                    #expect(plan(h, 100).bereich(fach).isEmpty)
+                    #expect(plan(h).bereich(fach).map(\.weg) == [.paar(c)])
+                }
+                let p = try #require(plan(h).bereich(.deutsch).first)
+                guard case .paar(let c) = p.weg else { Issue.record("Deutschpaar fehlt"); return }
+                let id = h.deutschjournal.nächste(k, c)
+                try schritt(&h, .deutschpaarV1(id, .beginnen), 1_000_000)
+                #expect(!h.verfügbar(p, jetzt: 1_000_000))
+                #expect(plan(h).bereich(.mathematik).count == 1)
+            }
+        }
+    }
+
+    @Test func frueheStationUndAbgelaufeneWerkstattMitUhrwechsel() throws {
+        var h = Lernreise()
+        let code = "MA.1.A.4.a"
+        let werk = "nmg-1-fruchtteller-forschen-v1"
+        try schritt(&h, .werkstattV1(werk, .tag))
+        for zeit: Int64 in [100, 101] {
+            let id = h.stationen.nächste(.luzern, code)
+            let züge: [Stationsjournal.Schritt] = [.öffnen, .zurFrage, .abgeben(.zahl(zeit == 100 ? .anderer : .passend))]
+            for z in züge { try schritt(&h, .stationV1(id, z), zeit) }
+        }
+        #expect(plan(h, 99 + tag).werkstätten == 0)
+        #expect(plan(h, 99 + tag).punkte.isEmpty)
+        let p = plan(h, 100 + tag)
+        #expect(p.punkte.map(\.weg) == [.station(code)])
+        #expect(p.werkstätten == 1)
+        try schritt(&h, .profil(.bern, 1), 90)
+        try schritt(&h, .profil(.luzern, 1), 120)
+        #expect(plan(h).zeitUnklar)
+        #expect(plan(h).punkte.isEmpty)
+        #expect(plan(h).werkstätten == 0)
+    }
+
+    @Test func keineFristBeiUeberlaufOderUnklaremZeitpunkt() throws {
+        for zeit: Int64 in [0, 253_402_300_799] {
+            var h = Lernreise()
+            try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "ma-1-doppelt", .schritt, 1), zeit)
+            for jetzt: Int64 in [0, 1_000_000, 253_402_300_799, .max] {
+                let v = plan(h, jetzt)
+                #expect(v.zeitUnklar && v.punkte.isEmpty)
+            }
+        }
+    }
+
+    @Test func kurzaufgabeNurNachAbschlussOhneAntwortImTitel() throws {
+        var h = Lernreise()
+        let z = "mathematik-1-paare-zusatz"
+        let frage = try #require(Freifrage.finden(z))
+        let nr = h.freiheft.nächste(z, ort: .luzern)
+        try schritt(&h, .freiversuchV1(nr, .beginnen))
+        #expect(plan(h).punkte.isEmpty)
+        guard case .erkannt(let b) = frage.prüfen("0001") else { Issue.record("Vergleich fehlt"); return }
+        try schritt(&h, .freiversuchV1(nr, .abgeben(b)), 200)
+        #expect(plan(h, 199 + tag).punkte.isEmpty)
+        let p = try #require(plan(h, 200 + tag).punkte.first)
+        #expect(p.weg == .kurz(z))
+        #expect(p.titel == frage.titel && !p.titel.contains("0001"))
+        let neu = h.freiheft.nächste(z, ort: .luzern)
+        try schritt(&h, .freiversuchV1(neu, .beginnen), 200 + tag)
+        #expect(plan(h).punkte.isEmpty)
+    }
+
+    @Test func spielkarteStartetEchteWiederholungUndKeineZweiteWaerendDerPause() throws {
+        var h = Lernreise()
+        try schritt(&h, .fachrunde(.deutsch))
+        while let karte = h.runde?.karte {
+            try schritt(&h, .wählen(karte.richtig))
+            try schritt(&h, .prüfen)
+            try schritt(&h, .weiter)
+        }
+        try schritt(&h, .beenden)
+        let p = try #require(plan(h).punkte.first)
+        guard case .karte(let id) = p.weg else { Issue.record("Karte fehlt"); return }
+        try schritt(&h, .kompass(id), 1_000_000)
+        #expect(h.runde?.wiederholung == true)
+        #expect(plan(h).punkte.isEmpty)
+        try schritt(&h, .beenden, 1_000_000)
+        #expect(plan(h).kartenpause)
+        #expect(!h.verfügbar(p, jetzt: 1_000_000))
+        #expect(h.pause(fach: nil) != nil)
+    }
+
+    @Test func ersteVorschlaegeWechselnDasFachUndZeigenKeineDoppeltenZeilen() throws {
+        var h = Lernreise()
+        for fach in [Reisefach.deutsch, .mathematik, .bne] {
+            let themen = Lernmaterial.fachthemen(fach: fach, stufe: 1, kanton: .luzern)
+            for l in themen.prefix(2) {
+                for _ in 1...2 {
+                    try schritt(&h, .lektionscheckV1(.luzern, 1, h.lektionen.revision, l.id, .schritt, 0))
+                }
+            }
+        }
+        let p = plan(h)
+        #expect(p.punkte.count == 6)
+        #expect(Set(p.punkte.prefix(3).map(\.fach)).count == 3)
+        #expect(Set(p.punkte.map(\.id)).count == 6)
+        #expect(plan(h) == p)
+    }
+
+    @Test func nachNeustartGleicheAuswahlOhneNeueSchreibvorgaenge() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let speicher = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "ma-1-doppelt", .beispiel, 0))
+        try speicher.speichern(h, nach: Lernreise())
+        let url = basis.appendingPathComponent("Lernreise/hase.json")
+        let daten = try Data(contentsOf: url)
+        let kopie = try speicher.laden()
+        let vorher = plan(h)
+        #expect(!vorher.punkte.isEmpty && vorher == plan(kopie))
+        #expect(try Data(contentsOf: url) == daten)
+        let leer = Lernreise()
+        #expect(plan(leer).punkte.isEmpty)
+    }
+}

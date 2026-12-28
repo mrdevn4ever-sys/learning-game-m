@@ -2,6 +2,84 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testDirekteFrageMitQuelleSchliessenUndNeuOeffnen() {
+        let app = start()
+        tippe("lernreise-suche", app)
+        eingeben("lernsuche-frage", "Mond", app)
+        tippe("lernsuche-suchen", app)
+        warteAufText("wissen-text-kurz", "Mond", app)
+        warteAufText("wissen-quelle", "NASA", app)
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(element("wissen-quelle", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-suche", app)
+        XCTAssertTrue(finde("lernsuche-frage", app).exists)
+        XCTAssertFalse(element("wissen-quelle", app).exists)
+        XCTAssertFalse((element("lernsuche-frage", app).value as? String ?? "").contains("Mond"))
+    }
+
+    @MainActor func testZusammenlebenDirektMitZweiGeschichtenOhneVorweggenommeneWahl() {
+        let app = start()
+        tippe("lernreise-bne", app)
+        XCTAssertTrue(finde("lernen-bne-1-welt-geschichte", app).exists)
+        tippe("lernen-bne-1-rollen-geschichte", app)
+        XCTAssertTrue(finde("geschichte-weg-0", app).exists)
+        XCTAssertFalse(element("geschichte-wirkung", app).exists)
+        XCTAssertFalse(element("geschichte-transfer", app).exists)
+        tippe("lernen-schliessen", app)
+        aufklappen("rueckblick-oeffnen", app)
+        XCTAssertTrue(finde("rueckblick-leer", app).exists)
+        zuklappen("rueckblick-oeffnen", app)
+    }
+
+    @MainActor func testSatzFortsetzenDirektUeberHeuteOhnePreisgabeNachNeustart() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["3. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["3. Klasse"].tap()
+        tippe("lernreise-englisch", app)
+        tippe("sprache-satzbau", app)
+        tippe("satz-FS1E.1.A.1.a", app)
+        for i in 0...2 { tippe("satz-teil-\(i)", app) }
+        tippe("satz-pruefen", app)
+        XCTAssertTrue(finde("satz-weiter", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        aufklappen("rueckblick-oeffnen", app)
+        let id = "rueckblick-Luzern-3-satz-FS1E.1.A.1.a"
+        let p = finde(id, app)
+        XCTAssertTrue(p.label.contains("Weiter"))
+        XCTAssertFalse(p.label.lowercased().contains("touch"))
+        tippe(id, app)
+        XCTAssertEqual(finde("satz-nummer", app).label, "Satz 2 von 2")
+        XCTAssertFalse(element("satz-vorlage", app).exists)
+        eingeben("satz-text", "Please touch the blue star.", app)
+        tippe("satz-pruefen", app)
+        warteAufText("satz-befund", "stimmt", app)
+        tippe("rueckblick-schliessen", app)
+        XCTAssertTrue(element(id, app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("rueckblick-leer", app).exists)
+    }
+
+    @MainActor func testFachwahlUndGeoeffneteListeNachKantonswechsel() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["3. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["3. Klasse"].tap()
+        XCTAssertTrue(finde("lernreise-englisch", app).exists)
+        XCTAssertFalse(element("lernreise-franzoesisch", app).exists)
+        aufklappen("rueckblick-oeffnen", app)
+        XCTAssertTrue(finde("rueckblick-leer", app).exists)
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+        app.buttons["Bern"].tap()
+        XCTAssertTrue(finde("lernreise-franzoesisch", app).exists)
+        XCTAssertTrue(element("lernreise-englisch", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("rueckblick-oeffnen", app).value as? String, "Geschlossen")
+        XCTAssertFalse(element("rueckblick-leer", app).exists)
+        XCTAssertTrue(finde("lernreise-bne", app).exists)
+    }
+
     @MainActor func testForscherfallEigeneAenderungBleibtBeimFortsetzenNachNeustart() {
         let app = start()
         tippe("lernreise-forschen", app)
@@ -773,7 +851,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("wissen-thema", app).label, "Englisch · warum")
         XCTAssertFalse(finde("wissen-text-anders", app).label.lowercased().contains("why"))
         XCTAssertFalse(element("wissen-probe", app).exists)
-        tippe("wissen-vergleichen", app)
+        aufklappen("wissen-vergleichen", app)
         XCTAssertEqual(finde("wissen-probe", app).label, "why")
         tippe("wissen-sicht-zeigen", app)
         XCTAssertEqual(finde("wissen-thema", app).label, "Englisch · warum")
@@ -851,12 +929,12 @@ final class LernmaterialUITests: XCTestCase {
         tippe("wissen-sicht-zeigen", app)
         XCTAssertTrue(finde("wissen-text-zeigen", app).label.contains("Kreise"))
         XCTAssertFalse(element("wissen-probe", app).exists)
-        tippe("wissen-vergleichen", app)
+        aufklappen("wissen-vergleichen", app)
         XCTAssertTrue(finde("wissen-probe", app).label.contains("Halbmond"))
         XCTAssertEqual(finde("wissen-vergleichen", app).value as? String, "Geöffnet")
-        tippe("wissen-vergleichen", app)
+        zuklappen("wissen-vergleichen", app)
         XCTAssertTrue(element("wissen-probe", app).waitForNonExistence(timeout: 5))
-        tippe("wissen-vergleichen", app)
+        aufklappen("wissen-vergleichen", app)
         XCTAssertTrue(finde("wissen-probe", app).label.contains("Halbmond"))
         tippe("wissen-sicht-anders", app)
         tippe("wissen-sicht-zeigen", app)
@@ -942,15 +1020,15 @@ final class LernmaterialUITests: XCTestCase {
         let quelle = "lernsuche-quelle-MA.1.A.1.b"
         XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
         XCTAssertFalse(element(stelle, app).exists)
-        tippe(kopf, app)
+        aufklappen(kopf, app)
         XCTAssertTrue(finde(stelle, app).label.contains("Enten"))
         XCTAssertTrue(finde(quelle, app).label.contains("Mathematik"))
         XCTAssertEqual(finde(kopf, app).value as? String, "Geöffnet")
-        tippe(kopf, app)
+        zuklappen(kopf, app)
         XCTAssertTrue(element(stelle, app).waitForNonExistence(timeout: 5))
         XCTAssertTrue(element(quelle, app).waitForNonExistence(timeout: 5))
         XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
-        tippe(kopf, app)
+        aufklappen(kopf, app)
         XCTAssertTrue(finde(stelle, app).label.contains("Enten"))
         XCTAssertTrue(finde(quelle, app).label.contains("Mathematik"))
         XCTAssertFalse(element("station-ergebnis", app).exists)
@@ -1121,7 +1199,10 @@ final class LernmaterialUITests: XCTestCase {
         tippe("hell-grund-Ich möchte eine neue Form ausprobieren.", app)
         tippe("hell-aendern", app)
         tippe("hell-vorlage", app)
+        XCTAssertTrue(finde("hell-vorlage", app).wait(for: \.isEnabled, toEqual: false, timeout: 8))
+        XCTAssertTrue(finde("hell-feld-A1", app).wait(for: \.label, toEqual: "Mein Bild · A1 · Dunkelblau", timeout: 8))
         tippe("hell-wirkung-Ich lasse die Wirkung offen.", app)
+        XCTAssertTrue(finde("hell-wirkung-Ich lasse die Wirkung offen.", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-pruefen", app)
         XCTAssertTrue(finde("hell-ende", app).label.contains("Vorlage geöffnet"))
         XCTAssertEqual(finde("hell-anfang", app).label, anfang)
@@ -1148,6 +1229,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("falt-grund-Ich will die Wirkung der Faltkanten sehen.", app)
         tippe("falt-sichern-C", app)
         tippe("falt-blick-Nicht sicher", app)
+        XCTAssertTrue(element("falt-blick-Nicht sicher", app).waitForNonExistence(timeout: 8))
+        warteAufText("falt-vergleich", "A und C", app)
         XCTAssertTrue(finde("falt-zurueck", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
         let text = finde("falt-vergleich", app).label
         XCTAssertTrue(text.contains("A und C") && !text.contains("stärker durchgebogen"))
@@ -1164,6 +1247,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("klang-bild-Vorlage", app).label.contains("3 Pause"))
         tippe("klang-wahl-B", app)
         XCTAssertTrue(finde("klang-wahl", app).label.contains("Das passt"))
+        sichtbarerAnfang("klang-wahl", app)
         for t in ["C", "E", "-"] { tippe("klang-ton-" + t, app) }
         XCTAssertTrue(finde("klang-feld-2", app).wait(for: \.label, toEqual: "Schlag 3, Pause", timeout: 8))
         app.terminate()
@@ -2532,17 +2616,36 @@ final class LernmaterialUITests: XCTestCase {
         private var bereich: CGRect?
         private var ziel: CGRect?
         private var sperren = [CGRect]()
+        // Nur für die unmittelbar nächste Geste. Keine Texte oder Eingaben.
+        private(set) var anker = [String]()
 
         init(_ bild: any XCUIElementSnapshot, id: String, nachLabel: Bool) {
             fenster = bild.frame
-            lesen(bild, id: id, nachLabel: nachLabel, umgebung: nil)
+            // Ein verdecktes Blatt darf weder eine Taste liefern noch den
+            // Rand vor dem aktiven Blatt sperren. Die Tastatur gehört zum Fenster.
+            var oben: (any XCUIElementSnapshot)?
+            func suchen(_ knoten: any XCUIElementSnapshot, fenster: CGRect,
+                        tastaturen: inout [CGRect]) {
+                let sichtbar = knoten.frame.intersection(fenster)
+                if knoten.elementType == .keyboard && !sichtbar.isEmpty {
+                    tastaturen.append(sichtbar.insetBy(dx: -3, dy: -3))
+                    return
+                }
+                if knoten.elementType == .sheet && !sichtbar.isEmpty { oben = knoten }
+                for kind in knoten.children { suchen(kind, fenster: fenster, tastaturen: &tastaturen) }
+            }
+            let rahmen = bild.frame
+            var tastaturen = [CGRect]()
+            suchen(bild, fenster: rahmen, tastaturen: &tastaturen)
+            sperren = tastaturen
+            lesen(oben ?? bild, id: id, nachLabel: nachLabel, umgebung: nil)
         }
 
         private mutating func lesen(_ knoten: any XCUIElementSnapshot, id: String, nachLabel: Bool,
                                      umgebung: CGRect?) {
             let art = knoten.elementType
             let rahmen = knoten.frame
-            let sichtbar = rahmen.intersection(fenster)
+            let sichtbar = rahmen.intersection(fenster).intersection(umgebung ?? fenster)
             var innen = umgebung
             if (nachLabel ? knoten.label : knoten.identifier) == id && ziel == nil && !rahmen.isEmpty {
                 ziel = rahmen
@@ -2550,13 +2653,16 @@ final class LernmaterialUITests: XCTestCase {
             }
             // Eine Wischgeste darf weder einen Strich erzeugen noch den
             // Cursor in einem Textfeld verschieben oder die Tastatur bedienen.
-            let zeichenfeld = ["blatt-feld", "zeichen-stift", "wert-stift", "sach-skizze"].contains(knoten.identifier)
-                || ["Platz zum Zeichnen", "Platz für deine eigene Skizze"].contains(knoten.label)
+            let zeichenfeld = ["blatt-feld", "zeichen-stift", "wert-stift", "sach-skizze", "wissen-skizze"].contains(knoten.identifier)
+                || ["Platz zum Zeichnen", "Platz für deine eigene Skizze", "Platz für deine Idee"].contains(knoten.label)
             if zeichenfeld || Self.aussparen.contains(art) {
                 if !sichtbar.isEmpty { sperren.append(sichtbar.insetBy(dx: -3, dy: -3)) }
                 return
             }
             if !sichtbar.isEmpty {
+                if umgebung != nil && !knoten.identifier.isEmpty {
+                    anker.append(knoten.identifier + "@" + String(Double(rahmen.minY.rounded())))
+                }
                 switch art {
                 case .sheet:
                     seite = sichtbar
@@ -2643,12 +2749,33 @@ final class LernmaterialUITests: XCTestCase {
         return Scrollbild(bild, id: id, nachLabel: nachLabel).wischen(in: app, spätereZeile: weiter)
     }
 
+    // In langen Listen werden entfernte Zeilen erst beim Scrollen geladen.
+    // Halte die Richtung bei sichtbarem Fortschritt und prüfe am Listenende
+    // die Gegenrichtung. Bei bekanntem Ziel entscheidet weiter seine Lage.
+    @MainActor private struct Listensuche {
+        private var zuletzt = [String]()
+        private var vorwärts = true
+        private var ohneAnker = 0
+
+        mutating func weiter(_ app: XCUIApplication, _ id: String, nachLabel: Bool = false) -> Bool {
+            guard let bild = try? app.snapshot() else { return false }
+            let seite = Scrollbild(bild, id: id, nachLabel: nachLabel)
+            ohneAnker = seite.anker.isEmpty ? ohneAnker + 1 : 0
+            if (!zuletzt.isEmpty && seite.anker == zuletzt) || ohneAnker > 4 {
+                vorwärts = false
+            }
+            zuletzt = seite.anker
+            return seite.wischen(in: app, spätereZeile: vorwärts)
+        }
+    }
+
     @MainActor private func finde(_ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let ziel = element(id, app)
         var vorhanden = ziel.exists || ziel.waitForExistence(timeout: 5)
-        for schritt in 0..<12 {
-            if vorhanden || !wischen(app, id, weiter: schritt < 4) { break }
+        var suche = Listensuche()
+        for _ in 0..<12 {
+            if vorhanden || !suche.weiter(app, id) { break }
             vorhanden = ziel.exists
         }
         if !vorhanden { vorhanden = ziel.waitForExistence(timeout: 7) }
@@ -2659,8 +2786,9 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor private func freilegen(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
                                       nachLabel: Bool = false, schritte: Int = 8) -> Bool {
         if ziel.isHittable { return true }
-        for schritt in 0..<schritte {
-            if !wischen(app, id, weiter: schritt < schritte / 3, nachLabel: nachLabel) { break }
+        var suche = Listensuche()
+        for _ in 0..<schritte {
+            if !suche.weiter(app, id, nachLabel: nachLabel) { break }
             if ziel.exists && ziel.isHittable { return true }
         }
         return false
@@ -2700,6 +2828,24 @@ final class LernmaterialUITests: XCTestCase {
         let offen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Geöffnet'"), object: kopf)
         XCTAssertEqual(XCTWaiter.wait(for: [offen], timeout: 8), .completed, id, file: file, line: line)
         XCTAssertEqual(kopf.value as? String, "Geöffnet", id, file: file, line: line)
+    }
+
+    @MainActor private func zuklappen(_ id: String, _ app: XCUIApplication,
+                                      file: StaticString = #filePath, line: UInt = #line) {
+        let kopf = finde(id, app, file: file, line: line)
+        XCTAssertEqual(kopf.value as? String, "Geöffnet", id, file: file, line: line)
+        tippe(kopf, id, app, file: file, line: line)
+        let zu = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Geschlossen'"), object: kopf)
+        XCTAssertEqual(XCTWaiter.wait(for: [zu], timeout: 8), .completed, id, file: file, line: line)
+        XCTAssertEqual(kopf.value as? String, "Geschlossen", id, file: file, line: line)
+    }
+
+    @MainActor private func warteAufText(_ id: String, _ text: String, _ app: XCUIApplication,
+                                         file: StaticString = #filePath, line: UInt = #line) {
+        let ziel = finde(id, app, file: file, line: line)
+        let neu = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", text), object: ziel)
+        XCTAssertEqual(XCTWaiter.wait(for: [neu], timeout: 8), .completed, id, file: file, line: line)
+        XCTAssertTrue(ziel.label.contains(text), id, file: file, line: line)
     }
 
     @MainActor private func eingeben(_ id: String, _ text: String, _ app: XCUIApplication) {
@@ -3150,6 +3296,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("auftrag-wahl-1", app)
         tippe("auftrag-pruefen", app)
         tippe("auftrag-weiter", app)
+        warteAufText("auftrag-frage", "gerade Zahlen", app)
+        XCTAssertTrue(element("auftrag-rueckmeldung", app).waitForNonExistence(timeout: 8))
         XCTAssertTrue(finde("auftrag-frage", app).label.contains("gerade Zahlen"))
         XCTAssertFalse(element("auftrag-rueckmeldung", app).exists)
         XCTAssertFalse(finde("auftrag-pruefen", app).isEnabled)
@@ -3585,6 +3733,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("geschichte-nochmal", app)
         tippe("geschichte-weg-0", app)
         XCTAssertEqual(app.state, .runningForeground, "Die App muss nach der zweiten Idee geöffnet bleiben")
+        XCTAssertTrue(finde("geschichte-transfer", app).exists)
+        warteAufText("geschichte-wirkung", "Der Bub wartet", app)
+        warteAufText("geschichte-wirkung", "Wir spielen beide Lieder", app)
         let wirkung = app.staticTexts["geschichte-wirkung"]
         XCTAssertTrue(wirkung.waitForExistence(timeout: 8))
         XCTAssertTrue(wirkung.label.contains("Der Bub wartet"))
@@ -4130,12 +4281,16 @@ final class LernmaterialUITests: XCTestCase {
         let fein = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: hilfe)
         XCTAssertEqual(XCTWaiter.wait(for: [fein], timeout: 8), .completed)
         XCTAssertEqual(hilfe.value as? String, "1")
+        warteAufText("bruch-streifen-Erste Zahl", "3 von 12 Teilen", app)
+        warteAufText("bruch-streifen-Zweite Zahl", "4 von 12 Teilen", app)
         XCTAssertTrue(links.label.contains("3 von 12 Teilen"))
         XCTAssertTrue(rechts.label.contains("4 von 12 Teilen"))
         XCTAssertFalse(element("bruch-ergebnis", app).exists)
         tippe("bruch-erweitern", app)
         let anfang = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '0'"), object: hilfe)
         XCTAssertEqual(XCTWaiter.wait(for: [anfang], timeout: 8), .completed)
+        warteAufText("bruch-streifen-Erste Zahl", "1 von 4 Teilen", app)
+        warteAufText("bruch-streifen-Zweite Zahl", "1 von 3 Teilen", app)
         XCTAssertTrue(links.label.contains("1 von 4 Teilen"))
         XCTAssertTrue(rechts.label.contains("1 von 3 Teilen"))
         XCTAssertFalse(element("bruch-ergebnis", app).exists)

@@ -1,0 +1,161 @@
+/// Eine flüchtige Übersicht. Die Regeln für Fälligkeit und für neue Versuche
+/// bleiben bei den jeweiligen Heften. Keine zweite Speicherung von Antworten.
+public struct Wiederblick: Equatable, Sendable {
+    public enum Weg: Hashable, Sendable {
+        case lektion(String), karte(String), kurz(String)
+        case station(String), paar(String), forschen(String)
+        case satz(String), wort(String, Sprachjournal.Richtung)
+    }
+
+    public struct Punkt: Equatable, Identifiable, Sendable {
+        public let kanton: Reisekanton
+        public let klasse: Int
+        public let fach: Reisefach
+        public let titel: String
+        public let art: String
+        public let weg: Weg
+        public let fortsetzen: Bool
+
+        public var id: String {
+            let kennung: String
+            switch weg {
+            case .lektion(let id): kennung = "lektion-" + id
+            case .karte(let id): kennung = "karte-" + id
+            case .kurz(let id): kennung = "kurz-" + id
+            case .station(let code): kennung = "station-" + code
+            case .paar(let code): kennung = "paar-" + code
+            case .forschen(let id): kennung = "forschen-" + id
+            case .satz(let code): kennung = "satz-" + code
+            case .wort(let code, let richtung): kennung = "wort-" + richtung.rawValue + "-" + code
+            }
+            return "\(kanton.rawValue)-\(klasse)-" + kennung
+        }
+    }
+
+    public let punkte: [Punkt]
+    public let zeitUnklar: Bool
+    public let werkstätten: Int
+    public let kartenpause: Bool
+
+    public func bereich(_ fach: Reisefach?) -> [Punkt] {
+        guard let fach else { return punkte }
+        return punkte.filter { $0.fach == fach }
+    }
+
+    public init(_ h: Lernreise, jetzt: Int64) {
+        let k = h.kanton, klasse = h.stufe
+        let pause = h.pause(fach: nil) != nil
+        guard h.runde == nil, h.legeweg == nil else {
+            punkte = []
+            zeitUnklar = false
+            werkstätten = 0
+            kartenpause = false
+            return
+        }
+        kartenpause = pause
+        let gültig = (1...253_402_300_799).contains(jetzt)
+        let termine = h.werkstattplan(jetzt: jetzt)
+        werkstätten = gültig ? termine.filter(\.fällig).count : 0
+        var unsicher = !gültig || termine.contains(where: \.uhrUnsicher)
+        let erlaubt = Set(h.fächer)
+        var ziele = Set<Weg>()
+        var liste = [Punkt]()
+        func aufnehmen(_ fach: Reisefach, _ titel: String, _ art: String, _ weg: Weg,
+                       weiter: Bool = false) {
+            guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
+            liste.append(Punkt(kanton: k, klasse: klasse, fach: fach, titel: titel,
+                               art: art, weg: weg, fortsetzen: weiter))
+        }
+        // Bereits begonnene Satzpaare führen zur zweiten Aufgabe. Sie sind
+        // keine Wiederholung und erhalten in der Ansicht ein eigenes Zeichen.
+        if !h.sprache.einträge.isEmpty {
+            for fach in [Reisefach.englisch, .franzoesisch] where erlaubt.contains(fach) {
+                for s in Sprachjournal.vorrat(k, klasse, fach) {
+                    let satz = h.sprache.satzstand(s, jetzt: jetzt)
+                    let thema = s.bereich + " · " + s.code
+                    if satz == .offen || satz == .fällig {
+                        aufnehmen(fach, thema, satz == .offen ? "Zweiten Satz schreiben" : "Sätze bauen",
+                                  .satz(s.code), weiter: satz == .offen)
+                    }
+                    if satz == .zeitUnklar { unsicher = true }
+                    for r in Sprachjournal.Richtung.allCases {
+                        switch h.sprache.stand(s, r, jetzt: jetzt) {
+                        case .fällig: aufnehmen(fach, thema, "Wortkarte · " + r.titel, .wort(s.code, r))
+                        case .zeitUnklar: unsicher = true
+                        default: break
+                        }
+                    }
+                }
+            }
+        }
+        for v in h.lektionen.plan(k, klasse, jetzt: jetzt) {
+            if v.termin == nil { unsicher = true }
+            if v.fällig {
+                let l = v.eintrag.lektion
+                aufnehmen(l.fach, l.titel, "Lektionscheck", .lektion(l.id))
+            }
+        }
+        for b in h.freiheft.blätter.reversed() where b.id.ort == k && b.frage.klasse == klasse && b.fertig {
+            guard h.freiheft.letztes(b.id.ziel, ort: k)?.id == b.id else { continue }
+            guard let ab = h.freiheft.nächsterTag(b, jetzt: jetzt) else { unsicher = true; continue }
+            if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel)) }
+        }
+        for b in h.forschen.abschlüsse.reversed() where b.id.ort == k && b.runde.fall.klasse == klasse {
+            let f = b.runde.fall
+            guard h.forschen.letzter(k, f.id)?.id == b.id else { continue }
+            switch h.forschen.stand(k, f.id, jetzt: jetzt) {
+            case .fällig: aufnehmen(f.fach, f.titel, "Forscherfall", .forschen(f.id))
+            case .zeitUnklar: unsicher = true
+            default: break
+            }
+        }
+        for b in h.stationen.belege.reversed() where b.id.kanton == k && b.blatt.station.klasse == klasse {
+            let s = b.blatt.station
+            guard h.stationen.letzter(k, s.code)?.id == b.id else { continue }
+            switch h.stationen.stand(k, s.code, jetzt: jetzt) {
+            case .fällig: aufnehmen(s.fach, s.titel, "Lernstation", .station(s.code))
+            case .zeitUnklar: unsicher = true
+            default: break
+            }
+        }
+        for journal in [h.mathejournal, h.deutschjournal] {
+            for e in journal.einträge.reversed() where e.blatt.id.kanton == k {
+                let c = e.blatt.id.code
+                guard journal.letzter(k, c)?.blatt.id == e.blatt.id,
+                      journal.blatt(k, c) == nil, let s = Lernstation.finden(c),
+                      s.klasse == klasse, s.passt(in: k) else { continue }
+                if journal.termin(k, c, jetzt: jetzt) == nil { unsicher = true }
+                if journal.fällig(k, c, jetzt: jetzt) {
+                    aufnehmen(s.fach, s.titel, "Zwei Aufgaben", .paar(c))
+                }
+            }
+        }
+        // Ein offener Kartenversuch muss zuerst beendet werden. Die App
+        // kann daneben keine zweite Wiederholungsrunde anlegen.
+        if !pause && !h.verlauf.isEmpty {
+            let kompass = Lernkompass(heft: h, jetzt: jetzt)
+            if kompass.zeitUnklar { unsicher = true }
+            for t in kompass.themen where t.fällig {
+                let a = t.letzte
+                guard a.kanton == k, a.karte.stufe == klasse, Lernkompass.aktiv(a.karte) else { continue }
+                aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id))
+            }
+        }
+        // Bei mehreren Fächern steht zunächst eines pro Fach bereit. Keine
+        // Rangliste der Leistungen und kein Drängen zu einer Tagesmenge.
+        var gesehen = Set<Reisefach>(), ordnung = [Punkt](), rest = [Punkt]()
+        for p in liste {
+            if gesehen.insert(p.fach).inserted { ordnung.append(p) } else { rest.append(p) }
+        }
+        punkte = ordnung + rest
+        zeitUnklar = unsicher
+    }
+}
+
+extension Lernreise {
+    /// Vor dem Öffnen erneut am tatsächlichen Profil und der aktuellen
+    /// Gerätezeit prüfen. Alte oder inzwischen erledigte Zeilen verfallen.
+    public func verfügbar(_ p: Wiederblick.Punkt, jetzt: Int64) -> Bool {
+        p.kanton == kanton && p.klasse == stufe && Wiederblick(self, jetzt: jetzt).punkte.contains(p)
+    }
+}

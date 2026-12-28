@@ -318,7 +318,10 @@ struct MusikstationTests {
             var r = try #require(Klangraster(motiv: motiv, versuch: 1))
             #expect(r.lesestelle(nach: nil) == nil)
             try schritt(&r, .zeichen)
+            let vorWahl = r
             try schritt(&r, .wählen(r.gleich))
+            #expect(r.lesestelle(nach: vorWahl) == .wahl)
+            #expect(r.lesestelle(nach: r) == nil)
             #expect(r.lesestelle(nach: nil) == .eingabe)
             let vorlage = r.spur(.vorlage)
             for (i, ton) in vorlage.enumerated() {

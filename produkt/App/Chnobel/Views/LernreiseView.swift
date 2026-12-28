@@ -74,9 +74,20 @@ struct LernreiseView: View {
     @State private var zielwege = false
     @State private var bilder = false
     @State private var einstieg: Weiterstelle?
-    private enum Stationsfach: String, Identifiable {
+    @State private var wiederholung: Wiederblick.Punkt?
+    private enum Stationsfach: String, Identifiable, CaseIterable {
         case deutsch, mathe, englisch, franzoesisch, nmg, informatik, sport, musik, gestalten, technik
         var id: String { rawValue }
+        var taste: String { self == .mathe ? "lernreise-stationen" : "lernreise-" + rawValue }
+        var name: String {
+            switch self {
+            case .musik: "Musik hören und gestalten"
+            case .sport: "Bewegung und Sport planen"
+            case .gestalten, .technik: fach.titel
+            case .mathe: "Mathe entdecken"
+            default: fach.titel + " entdecken"
+            }
+        }
         var fach: Reisefach {
             switch self {
             case .deutsch: .deutsch
@@ -182,6 +193,7 @@ struct LernreiseView: View {
                 reiseinhalt
             }
             .onChange(of: seite) {
+                stoppen()
                 scroll.scrollTo(Fokus.titel, anchor: .top)
                 fokus = .titel
             }
@@ -401,6 +413,12 @@ struct LernreiseView: View {
         lernseiten.sheet(item: $einstieg) { stelle in
             wiederaufnahme(stelle).environment(\.schreibrahmen, schreibrahmen)
         }
+        .sheet(item: $wiederholung) { p in
+            wiederholen(p)
+                .environment(\.schreibrahmen, schreibrahmen)
+                .interactiveDismissDisabled(beschäftigt)
+                .privacySensitive()
+        }
     }
 
     private var bildseiten: some View {
@@ -529,6 +547,189 @@ struct LernreiseView: View {
         }
     }
 
+    private func auswählen(_ p: Wiederblick.Punkt) {
+        let jetzt = Int64(Date().timeIntervalSince1970)
+        guard phase == .active, sitzung == nil, status == .bereit, !beschäftigt,
+              wiederholung == nil, heft.verfügbar(p, jetzt: jetzt) else { return }
+        stoppen()
+        switch p.weg {
+        case .lektion(let id):
+            if let e = heft.lektionen.letzter(heft.kanton, id) { lernstart = .wiedersehen(e) }
+        case .karte(let id): ändern(.kompass(id))
+        case .kurz(let id): freifrage = Freifrage.finden(id)
+        case .station, .paar, .wort, .satz, .forschen: wiederholung = p
+        }
+    }
+
+    private func schritt(_ aktion: Lernreise.Aktion, für p: Wiederblick.Punkt) {
+        guard phase == .active, !beschäftigt, status == .bereit, sitzung == nil, wiederholung == p,
+              heft.kanton == p.kanton, heft.stufe == p.klasse else { return }
+        ändern(aktion)
+    }
+
+    @ViewBuilder private func wiederholen(_ p: Wiederblick.Punkt) -> some View {
+        switch p.weg {
+        case .station(let code):
+            StationenView(fach: p.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          startcode: code) { schritt($0, für: p) }
+        case .paar(let code):
+            StationenView(fach: p.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          paarNachPause: code) { schritt($0, für: p) }
+        case .forschen(let id):
+            Forscherliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          start: heft.forschen.einstieg(p.kanton, id)) { schritt($0, für: p) }
+        case .wort, .satz:
+            NavigationStack {
+                sprachwiederholung(p)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Schliessen") { wiederholung = nil }
+                                .disabled(beschäftigt).accessibilityIdentifier("rueckblick-schliessen")
+                        }
+                    }
+            }.accessibilityHidden(phase != .active)
+            .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        default:
+            Button("Zurück zur Lernreise") { wiederholung = nil }
+        }
+    }
+
+    @ViewBuilder private func sprachwiederholung(_ p: Wiederblick.Punkt) -> some View {
+        let eintragen: (Sprachjournal.Inhalt) -> Void = { inhalt in
+            schritt(.spracheV1(p.kanton, p.klasse, heft.sprache.einträge.count + 1, inhalt), für: p)
+        }
+        if status != .bereit {
+            Text("Bitte schliesse die Seite und lade das Heft erneut. Der letzte Schritt ist unklar.")
+        } else if case .wort(let code, let r) = p.weg {
+            WortkartenView(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,
+                           eintragen: eintragen, einstieg: (code, r))
+                .disabled(beschäftigt)
+        } else if case .satz(let code) = p.weg {
+            Satzliste(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,
+                      bereit: !beschäftigt, eintragen: eintragen, startcode: code)
+                .disabled(beschäftigt)
+        }
+    }
+
+    private var einleitung: String {
+        if heft.stufe <= 2 {
+            return "Hast du eine Frage? Tippe auf die Lupe. Du kannst auch Bilder entdecken oder mit drei Karten spielen."
+        }
+        return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren."
+    }
+
+    private func abschnitt(_ titel: String, _ symbol: String) -> some View {
+        Label(titel, systemImage: symbol)
+            .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .padding(.top, 6)
+    }
+
+    private func angebot(_ titel: String, _ symbol: String, _ id: String, farbe: Color = .blue,
+                         aktion: @escaping () -> Void) -> some View {
+        Button {
+            guard phase == .active, !beschäftigt, status == .bereit, sitzung == nil else { return }
+            stoppen()
+            aktion()
+        } label: {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.title3.bold()).frame(width: 40, height: 40)
+                    .background(farbe.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
+                Text(titel).font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
+            .background(.background, in: RoundedRectangle(cornerRadius: 16))
+            .overlay { RoundedRectangle(cornerRadius: 16).stroke(farbe.opacity(0.34), lineWidth: 1) }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(titel)
+        .accessibilityIdentifier(id)
+    }
+
+    private var direkt: some View {
+        Reiseraster(gross: schrift.isAccessibilitySize) {
+            angebot("Stell eine Frage", "magnifyingglass", "lernreise-suche", farbe: .teal) { lernstart = .suche }
+            angebot("Hausaufgaben", "pencil.and.list.clipboard", "lernreise-hausaufgaben", farbe: .purple) {
+                hausaufgaben = true
+            }
+            angebot("Lernen mit Beispielen", "books.vertical.fill", "lernreise-material") { lernstart = .bibliothek }
+        }
+    }
+
+    private var entdecken: some View {
+        Group {
+            abschnitt("Etwas entdecken", "safari")
+            Reiseraster(gross: schrift.isAccessibilitySize, minimum: 318) {
+                Button {
+                    stoppen()
+                    bilder = true
+                } label: {
+                    BilderEinstieg(weiter: heft.bildheft.runde(.init(heft.kanton, heft.stufe)) != nil)
+                        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-bilder")
+                reiseknopf
+            }
+            Reiseraster(gross: schrift.isAccessibilitySize) {
+                angebot("Forscherfälle", "magnifyingglass.circle", "lernreise-forschen", farbe: .teal) {
+                    forscherliste = true
+                }
+                angebot("Meine Übungswege", "signpost.right.and.left.fill", "lernreise-ziele") { zielwege = true }
+                angebot("Medienlabor", "rectangle.on.rectangle", "lernreise-labor", farbe: .purple) { medienlabor = true }
+            }
+        }
+    }
+
+    private var fachangebote: some View {
+        Group {
+            abschnitt("Fächer und Themen", "square.grid.2x2")
+            Reiseraster(gross: schrift.isAccessibilitySize) {
+                ForEach(Stationsfach.allCases.filter { heft.fächer.contains($0.fach) }) { f in
+                    angebot(f.name, f.fach.symbol, f.taste, farbe: f.fach.farbe) {
+                        stationen = f
+                    }
+                }
+                angebot(Reisefach.bne.titel, Reisefach.bne.symbol, "lernreise-bne", farbe: Reisefach.bne.farbe) {
+                    lernstart = .zusammenleben
+                }
+            }
+        }
+    }
+
+    private var wiederwahl: some View {
+        Wiederleiste(heft: heft, öffnen: auswählen, werkstätten: {
+            stoppen()
+            werkstattliste = true
+        }, karten: {
+            stoppen()
+            starten(nil)
+        })
+        .id("blick-\(heft.kanton.rawValue)-\(heft.stufe)")
+        .disabled(beschäftigt || phase != .active)
+    }
+
+    private var starttipps: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(einleitung).fixedSize(horizontal: false, vertical: true)
+            if stimmenID != nil {
+                Reiseraster(gross: schrift.isAccessibilitySize, minimum: 198) {
+                    Button { vorlesen(einleitung) } label: {
+                        Label("Hilfe hören", systemImage: "speaker.wave.2").frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernreise-startton")
+                    Button(action: stoppen) {
+                        Label("Ton stoppen", systemImage: "stop.circle").frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernreise-startstopp")
+                }
+            }
+            if wiedergabeFehlt { Tonhinweis() }
+        }
+    }
+
     private var reiseknopf: some View {
         let offen = heft.album.offen(heft.kanton, heft.stufe) != nil
         let buch = !heft.album.seiten(heft.kanton, heft.stufe).isEmpty
@@ -537,7 +738,8 @@ struct LernreiseView: View {
             ausflug = true
         } label: {
             Label(offen ? "Weiter nach Luzern" : buch ? "Meine Reiseseiten · Luzern" : "Mit Zug oder Schiff nach Luzern",
-                  systemImage: "map").font(.headline).frame(minHeight: 44)
+                  systemImage: "map").font(.headline).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ausflug")
     }
 
@@ -548,148 +750,54 @@ struct LernreiseView: View {
         } label: {
             let offen = heft.tagesheft.aktiv(heft.kanton, klasse: heft.stufe) != nil
             Label(offen ? "Mein Tagesziel fortsetzen" : "Mein Tagesziel", systemImage: "target")
-                .font(.headline).frame(minHeight: 44)
+                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }.buttonStyle(.borderedProminent).accessibilityIdentifier("lernreise-tagesziel")
+    }
+
+    private var termineKnopf: some View {
+        Button {
+            stoppen()
+            werkstattliste = true
+        } label: {
+            TimelineView(.periodic(from: .now, by: 60)) { _ in
+                let bereit = heft.werkstattplan().filter(\.fällig).count
+                Label(bereit > 0 ? "Meine Werkstätten · \(bereit) zum Wiederholen" : "Meine Werkstätten",
+                      systemImage: "calendar")
+                    .font(.headline).frame(minHeight: 44)
+            }
+        }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
     }
 
     private var auswahl: some View {
         Group {
             Label("Wohin geht die Reise?", systemImage: "map.fill").font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: .titel)
-            Text("Schau dir zuerst ein Beispiel an oder starte direkt mit drei Karten. Du kannst jederzeit pausieren.")
+            starttipps
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 18) { einstellungen }.fixedSize(horizontal: true, vertical: false)
                 VStack(alignment: .leading) { einstellungen }
             }
             Text(sprachen).font(.callout).foregroundStyle(.secondary)
                 .accessibilityIdentifier("lernreise-sprachen")
+            direkt
             Weiterwahl(stellen: heft.weiterlernen, öffnen: weiter)
                 .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
                 .disabled(beschäftigt || phase != .active)
-            zielknopf
+            wiederwahl
+            Reiseraster(gross: schrift.isAccessibilitySize, minimum: 300) {
+                zielknopf
+                termineKnopf
+            }
             Lektionsliste(heft: heft) { eintrag in
                 stoppen()
                 lernstart = .wiedersehen(eintrag)
             }
             .id("checks-\(heft.kanton.rawValue)-\(heft.stufe)")
             .disabled(beschäftigt || phase != .active)
-            reiseknopf
-            Button {
-                stoppen()
-                bilder = true
-            } label: {
-                BilderEinstieg(weiter: heft.bildheft.runde(.init(heft.kanton, heft.stufe)) != nil)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-bilder")
-            Button {
-                stoppen()
-                lernstart = .bibliothek
-            } label: {
-                Label("Lernen mit Beispielen", systemImage: "books.vertical.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }
-            .buttonStyle(.bordered).accessibilityIdentifier("lernreise-material")
-            Button {
-                stoppen()
-                hausaufgaben = true
-            } label: {
-                Label("Hausaufgaben", systemImage: "pencil.and.list.clipboard")
-                    .font(.headline).frame(minHeight: 44)
-            }
-            .buttonStyle(.bordered).accessibilityIdentifier("lernreise-hausaufgaben")
-            Button {
-                stoppen()
-                forscherliste = true
-            } label: {
-                Label("Forscherfälle", systemImage: "magnifyingglass.circle")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-forschen")
-            Button {
-                stoppen()
-                werkstattliste = true
-            } label: {
-                TimelineView(.periodic(from: .now, by: 60)) { _ in
-                    let bereit = heft.werkstattplan().filter(\.fällig).count
-                    Label(bereit > 0 ? "Meine Werkstätten · \(bereit) zum Wiederholen" : "Meine Werkstätten",
-                          systemImage: "calendar")
-                        .font(.headline).frame(minHeight: 44)
-                }
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
-            Button {
-                stoppen()
-                zielwege = true
-            } label: {
-                Label("Meine Übungswege", systemImage: "signpost.right.and.left.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ziele")
-            Button {
-                stoppen()
-                medienlabor = true
-            } label: {
-                Label("Medienlabor", systemImage: "rectangle.on.rectangle")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-labor")
-            Button {
-                stoppen()
-                stationen = .informatik
-            } label: {
-                Label("Medien und Informatik entdecken", systemImage: "rectangle.and.text.magnifyingglass")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-informatik")
-            Button {
-                stoppen()
-                stationen = .mathe
-            } label: {
-                Label("Mathe entdecken", systemImage: "square.grid.3x3.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-stationen")
-            Button {
-                stoppen()
-                stationen = .deutsch
-            } label: {
-                Label("Deutsch entdecken", systemImage: "text.book.closed.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-deutsch")
-            Button {
-                stoppen()
-                stationen = .nmg
-            } label: {
-                Label("Natur, Mensch, Gesellschaft entdecken", systemImage: "leaf.fill")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-nmg")
-            Button {
-                stoppen()
-                stationen = .sport
-            } label: {
-                Label("Bewegung und Sport planen", systemImage: "figure.run")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-sport")
-            Button {
-                stoppen()
-                stationen = .musik
-            } label: {
-                Label("Musik hören und gestalten", systemImage: "music.note.list")
-                    .font(.headline).frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-musik")
-            ForEach([Stationsfach.gestalten, .technik]) { bereich in
-                Button {
-                    stoppen()
-                    stationen = bereich
-                } label: {
-                    Label(bereich.fach.titel, systemImage: bereich == .gestalten ? "paintpalette" : "ruler")
-                        .font(.headline).frame(minHeight: 44)
-                }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-" + bereich.rawValue)
-            }
-            ForEach([Stationsfach.englisch, .franzoesisch]) { sprache in
-                if heft.kanton.fächer(stufe: heft.stufe).contains(sprache.fach) {
-                    Button {
-                        stoppen()
-                        stationen = sprache
-                    } label: {
-                        Label(sprache.fach.titel + " entdecken", systemImage: sprache.fach.symbol)
-                            .font(.headline).frame(minHeight: 44)
-                    }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-" + sprache.rawValue)
-                }
-            }
+            entdecken
+            fachangebote
+            abschnitt("Üben und prüfen", "checklist")
             if !vertiefung {
                 PrüfheftView(heft: heft, starten: { stoppen(); ändern($0) }, lernen: { lektion in
                     stoppen()
@@ -751,8 +859,8 @@ struct LernreiseView: View {
                 Text("Vertiefen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 Text("Wähle eines dieser Fächer für drei zusätzliche Karten. Deine erste Runde bleibt erhalten.")
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: schrift.isAccessibilitySize ? 270 : 220), spacing: 14)],
-                      alignment: .leading, spacing: 14) {
+            abschnitt("Mit drei Karten spielen", "rectangle.stack")
+            Reiseraster(gross: schrift.isAccessibilitySize, minimum: 212) {
                 ForEach(vertiefung ? heft.vertiefungsfächer : heft.fächer, id: \.self) { fach in
                     fachKnopf(fach)
                 }
@@ -1307,6 +1415,7 @@ struct LernreiseView: View {
     }
 
     private func starten(_ fach: Reisefach?) {
+        stoppen()
         let extra = fach != nil && vertiefung
         if let runde = heft.pause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
         else if let fach, extra { ändern(.zusatzrunde(fach)) }
@@ -2102,6 +2211,152 @@ private struct Lektionsbericht: View {
                     Text(e.bericht)
                 }
             }.privacySensitive()
+        }
+    }
+}
+
+/// Erst beim Aufklappen werden die aktuellen Fristen aus den Heften gelesen.
+/// Die Navigation legt selbst weder ein Ergebnis noch einen neuen Termin an.
+@MainActor
+private struct Wiederleiste: View {
+    let heft: Lernreise
+    let öffnen: (Wiederblick.Punkt) -> Void
+    let werkstätten: () -> Void
+    let karten: () -> Void
+    @State private var offen = false
+    @State private var fach: Reisefach?
+    @State private var anzahl = 6
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                offen.toggle()
+                fach = nil
+                anzahl = 6
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "arrow.clockwise.circle.fill").font(.title2)
+                    Text("Heute wiederholen").font(.headline)
+                    Spacer(minLength: 4)
+                    Image(systemName: offen ? "chevron.up" : "chevron.down")
+                }
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Heute wiederholen")
+            .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+            .accessibilityIdentifier("rueckblick-oeffnen")
+            if offen {
+                TimelineView(.periodic(from: .now, by: 60)) { t in
+                    liste(Wiederblick(heft, jetzt: Int64(t.date.timeIntervalSince1970)))
+                }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 5)
+        .background(.background, in: RoundedRectangle(cornerRadius: 17))
+        .privacySensitive()
+    }
+
+    @ViewBuilder private func liste(_ plan: Wiederblick) -> some View {
+        let fächer = heft.fächer.filter { !plan.bereich($0).isEmpty }
+        let aktiv = fach.flatMap { fächer.contains($0) ? $0 : nil }
+        let punkte = plan.bereich(aktiv)
+        if plan.zeitUnklar {
+            Text("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür zeigen wir keinen Termin. Du kannst jederzeit üben.")
+                .font(.callout).accessibilityIdentifier("rueckblick-uhr")
+        }
+        if plan.kartenpause {
+            Button("Pausierte Wiederholung fortsetzen", action: karten)
+                .frame(minHeight: 44).accessibilityIdentifier("rueckblick-pause")
+        }
+        if plan.werkstätten > 0 {
+            Button("Meine Werkstätten · \(plan.werkstätten) zum Wiederholen", action: werkstätten)
+                .frame(minHeight: 44).accessibilityIdentifier("rueckblick-werk")
+        }
+        if plan.punkte.isEmpty {
+            Text(plan.kartenpause || plan.werkstätten > 0
+                 ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
+                 : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
+                .accessibilityIdentifier("rueckblick-leer")
+        } else {
+            Text("Du entscheidest, was du noch einmal übst. Ein angefangener Satz ist als «Weiter» markiert.")
+                .font(.callout)
+            if fächer.count > 1 || fach != nil {
+                Menu {
+                    Button("Alle Fächer") { fach = nil; anzahl = 6 }
+                    ForEach(fächer, id: \.self) { f in
+                        Button(f.titel) { fach = f; anzahl = 6 }
+                    }
+                } label: {
+                    Label(aktiv?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("rueckblick-filter")
+            }
+            ForEach(punkte.prefix(anzahl)) { p in
+                Button { öffnen(p) } label: {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: p.fach.symbol)
+                            .frame(width: 32, height: 32)
+                            .background(p.fach.farbe.opacity(0.16), in: Circle()).accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(p.titel).font(.headline)
+                            Text((p.fortsetzen ? "Weiter" : "Wiederholen") + " · " + p.fach.titel + " · " + p.art)
+                                .font(.callout)
+                        }
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
+            }
+            if anzahl < punkte.count {
+                Button("Mehr zeigen") { anzahl += 6 }
+                    .frame(minHeight: 44).accessibilityIdentifier("rueckblick-mehr")
+            }
+        }
+        Divider().padding(.bottom, 8)
+    }
+}
+
+/// Auch in einem schmalen Fenster gibt es nur eine vertikale Scrollfläche.
+/// Die grösste natürliche Höhe einer Zeile bestimmt den Abstand zur nächsten.
+private struct Reiseraster: Layout {
+    let gross: Bool
+    var minimum: CGFloat = 224
+    private let lücke: CGFloat = 12
+
+    private func zeilen(_ breite: CGFloat, _ felder: Subviews) -> (CGSize, [CGRect]) {
+        let w = breite.isFinite ? max(breite, 1) : minimum
+        let n = gross ? 1 : min(3, max(1, Int(min(3, (w + lücke) / (minimum + lücke)))))
+        let spalten = min(n, max(felder.count, 1))
+        let platz = (w - CGFloat(spalten - 1) * lücke) / CGFloat(spalten)
+        let wunsch = ProposedViewSize(width: platz, height: nil)
+        var rahmen = [CGRect]()
+        var y: CGFloat = 0
+        for start in stride(from: 0, to: felder.count, by: spalten) {
+            let ende = min(felder.count, start + spalten)
+            let höhe = (start..<ende).map { felder[$0].sizeThatFits(wunsch).height }.max() ?? 0
+            if start > 0 { y += lücke }
+            for i in start..<ende {
+                let x = CGFloat(i - start) * (platz + lücke)
+                rahmen.append(CGRect(x: x, y: y, width: platz, height: höhe))
+            }
+            y += höhe
+        }
+        return (CGSize(width: w, height: y), rahmen)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        zeilen(proposal.width ?? minimum, subviews).0
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let rahmen = zeilen(bounds.width, subviews).1
+        for i in subviews.indices {
+            let feld = rahmen[i]
+            subviews[i].place(at: CGPoint(x: bounds.minX + feld.minX, y: bounds.minY + feld.minY),
+                              anchor: .topLeading, proposal: ProposedViewSize(feld.size))
         }
     }
 }

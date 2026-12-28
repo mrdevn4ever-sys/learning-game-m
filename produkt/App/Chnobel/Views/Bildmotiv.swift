@@ -28,9 +28,11 @@ struct Bildmotiv: View {
 @MainActor
 struct BilderEinstieg: View {
     let weiter: Bool
+    @Environment(\.dynamicTypeSize) private var schrift
 
     var body: some View {
-        HStack(spacing: 9) {
+        let stapel = schrift.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 9))
+        stapel {
             HStack(spacing: 2) {
                 Bildmotiv(id: "katze", seite: 48)
                 Bildmotiv(id: "apfel", seite: 48)

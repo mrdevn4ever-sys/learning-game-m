@@ -3,13 +3,15 @@ import SwiftUI
 import TaskEngine
 
 enum Lernstart: Identifiable {
-    case bibliothek
+    case bibliothek, suche, zusammenleben
     case aufgabe(Lernlektion)
     case wiedersehen(Lektionsheft.Eintrag)
 
     var id: String {
         switch self {
         case .bibliothek: "bibliothek"
+        case .suche: "frage"
+        case .zusammenleben: "zusammenleben"
         case .aufgabe(let l): l.id
         case .wiedersehen(let e): "wieder-\(e.id)"
         }
@@ -35,6 +37,10 @@ struct LernmaterialView: View {
         NavigationStack {
             switch start {
             case .bibliothek: katalog
+            case .suche: LernsucheView(kanton: kanton, stufe: stufe)
+            case .zusammenleben:
+                Themenliste(fach: .bne, stufe: stufe, kanton: kanton,
+                             lektionen: Lernmaterial.fachthemen(fach: .bne, stufe: stufe, kanton: kanton))
             case .aufgabe(let l): LernlektionView(lektion: l)
             case .wiedersehen(let e):
                 LernlektionView(lektion: e.lektion, einstieg: e.angabe.einstieg)
@@ -536,6 +542,8 @@ struct Lernentwurf: View {
     @Binding var notiz: Lernnotiz
     var mitSchreibknopf = true
     var schreibgeschützt = false
+    var tastatur: FocusState<Bool>.Binding? = nil
+    @FocusState private var lokal: Bool
     @State private var offen = false
     @State private var nummer = 0
 
@@ -548,6 +556,7 @@ struct Lernentwurf: View {
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
+                    .focused(tastatur ?? $lokal)
                     .accessibilityIdentifier("lernen-entwurf")
                     .disabled(schreibgeschützt)
                 if mitSchreibknopf && !notiz.text.isEmpty {

@@ -780,6 +780,7 @@ private struct FragekarteView: View {
                         .id(id)
                         .frame(height: 230)
                         .accessibilityLabel("Platz für deine Idee")
+                        .accessibilityIdentifier("wissen-skizze")
                     Button("Zeichnung leeren") { zeichnung = nil; blatt = UUID() }
                         .frame(minHeight: 44)
                         .disabled(zeichnung == nil)

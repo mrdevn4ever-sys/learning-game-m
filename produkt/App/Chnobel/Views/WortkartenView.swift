@@ -19,6 +19,8 @@ struct WortkartenView: View {
     let fach: Reisefach
     let journal: Sprachjournal
     let eintragen: (Sprachjournal.Inhalt) -> Void
+    var einstieg: (String, Sprachjournal.Richtung)? = nil
+    @State private var geöffnet = false
     @State private var richtung = Sprachjournal.Richtung.verstehen
     @State private var suche = ""
     @State private var auswahl: Lernstation?
@@ -35,6 +37,13 @@ struct WortkartenView: View {
                 }
             }
         }.navigationTitle("Mein Wortschatz").navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            guard !geöffnet, let (code, seite) = einstieg,
+                  let s = Sprachjournal.vorrat(ort, klasse, fach).first(where: { $0.code == code }) else { return }
+            geöffnet = true
+            richtung = seite
+            auswahl = s
+        }
     }
 
     private func liste(_ jetzt: Int64) -> some View {
@@ -191,6 +200,8 @@ struct Satzliste: View {
     let journal: Sprachjournal
     let bereit: Bool
     let eintragen: (Sprachjournal.Inhalt) -> Void
+    var startcode: String? = nil
+    @State private var geöffnet = false
     @State private var start: Satzrunde?
     @State private var suche = ""
     @State private var wiederholen = false
@@ -208,6 +219,12 @@ struct Satzliste: View {
             }
         }
         .navigationTitle("Sätze bauen").navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            guard !geöffnet, let startcode,
+                  let s = Sprachjournal.vorrat(ort, klasse, fach).first(where: { $0.code == startcode }) else { return }
+            geöffnet = true
+            start = journal.satzbeginn(s)
+        }
     }
 
     private func liste(_ jetzt: Int64) -> some View {
