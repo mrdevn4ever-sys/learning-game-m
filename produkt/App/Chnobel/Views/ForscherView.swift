@@ -7,6 +7,7 @@ struct ForscherView: View {
     @State private var vorlesen = Vorleseauftrag()
     @State private var stimme: String?
     @State private var gesucht = false
+    @State private var wissenskarte = false
     @State private var tonFehlt = false
     @AccessibilityFocusState private var fokus: Ziel?
     @Environment(\.scenePhase) private var phase
@@ -219,7 +220,7 @@ struct ForscherView: View {
     @ViewBuilder private func rückblick(_ scroll: ScrollViewProxy) -> some View {
         if let i = runde.folge, let vorher = runde.erster {
             let passt = i == fall.folgeindex
-            Text(passt ? "Deine Wahl passt zur neuen Geschichte." : "Prüfe die beiden Ideen noch einmal.")
+            Text(passt ? "Deine Wahl passt zur neuen Geschichte." : "Schau noch einmal, was sich in der Geschichte geändert hat.")
                 .font(.title2.bold())
             Text("Deine Wahl · " + fall.folgeideen[i])
             if !passt { Text("Passend ist · " + fall.folgeideen[fall.folgeindex]) }
@@ -236,6 +237,18 @@ struct ForscherView: View {
                     .font(.headline).accessibilityIdentifier("forschen-abstand")
                 Text("Dein erster Vergleich bleibt im Heft. Die Spur stammt aus der Geschichte. Wie du selbst erklärst, besprecht ihr miteinander.")
                 if fall.id.hasPrefix("spur-"), let s = Lernstation.finden(fall.code) {
+                    Button(wissenskarte ? "Wissenskarte schliessen" : "Wissenskarte öffnen") {
+                        vorlesen.stoppe()
+                        wissenskarte.toggle()
+                    }
+                    .frame(minHeight: 44).accessibilityIdentifier("forschen-wissen")
+                    if wissenskarte {
+                        karte(s.begriff ?? s.titel, s.wissen)
+                        if let befund = s.befund { karte(s.titel, befund) }
+                        karte("Wie weit reicht das Beispiel?", s.grenze)
+                        Text("Verbinde die Karte mit deiner Geschichte. Was ist ähnlich, was ist anders?")
+                            .font(.headline).accessibilityIdentifier("forschen-verbinden")
+                    }
                     karte("Mach es selbst", s.wechsel)
                     DisclosureGroup("Ein Beispiel dazu anschauen") {
                         karte("Zum Vergleichen", s.pruefen)
@@ -342,6 +355,7 @@ struct Forscherliste: View {
                         senden(.forschenV1(id, b.schritte + 1, zug))
                     }, erneut: { auswahl = journal.einstieg(ort, id.fallID) })
                     .id(id)
+                    .disabled(!verfügbar)
                 } else {
                     TimelineView(.periodic(from: .now, by: 60)) { zeit in
                         liste(Int64(zeit.date.timeIntervalSince1970))
@@ -414,6 +428,7 @@ struct Forscherliste: View {
                             }
                         }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
                     }.accessibilityIdentifier("fall-" + f.id)
+                    .disabled(!verfügbar)
                 }
             }
         }.scrollDismissesKeyboard(.interactively)

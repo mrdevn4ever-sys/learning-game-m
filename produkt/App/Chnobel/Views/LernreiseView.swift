@@ -294,7 +294,7 @@ struct LernreiseView: View {
                 }
                 Button("Behalten", role: .cancel) {}
             } message: {
-                Text("Alle Fächer, Pausen, Antworten, Lektionschecks, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+                Text("Alle Fächer, Pausen, Antworten, Lektionschecks, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Forscherfälle, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {

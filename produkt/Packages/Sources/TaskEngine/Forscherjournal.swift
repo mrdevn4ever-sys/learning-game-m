@@ -98,7 +98,7 @@ public struct Forscherjournal: Sendable, Equatable {
         }
 
         public var vertiefung: String {
-            guard let v = runde.erster else { return hinweis }
+            guard fertig, let v = runde.erster else { return hinweis }
             if v.spur == .nachErklärung {
                 return "Verdecke die Erklärung. Welche Beobachtung spricht für deine Wahl?"
             }
