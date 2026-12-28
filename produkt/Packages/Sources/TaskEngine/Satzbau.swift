@@ -44,6 +44,7 @@ public struct Satzrunde: Equatable, Sendable {
             case .gross: "Schau auf die grossen und kleinen Buchstaben."
             case .zeichen: "Schau auf die Zeichen über oder unter den Buchstaben. Sie können die Bedeutung ändern."
             case .ende: "Vergleiche das Satzzeichen am Schluss. Ist der Satz eine Frage, eine Aussage oder ein Ausruf?"
+            case .verneinung: "Ein Satz enthält eine Verneinung. Meinen beide Sätze dasselbe? Achte auf «not» oder auf «ne … pas»."
             case .kürzer: "Im Beispiel steht ein Wort mehr. Vergleiche, was es am Sinn ändert."
             case .länger: "In deinem Satz steht ein Wort mehr. Was ändert sich dadurch?"
             case .offen: "Du hast es anders formuliert. Auch andere Sätze können passen. Vergleicht die Bedeutung zusammen."
