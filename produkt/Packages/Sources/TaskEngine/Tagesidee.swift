@@ -1,0 +1,112 @@
+import Foundation
+
+public struct Tagesidee: Sendable, Identifiable, Equatable {
+    public enum Anlass: Sendable, Equatable {
+        case start, kurz, modul, station, eigeneAngabe, abgelegt
+    }
+    public let weg: Tagesweg
+    public let art: Tagesweg.Art
+    public let anlass: Anlass
+    public let grund: String
+    public let fällig: Bool
+    public let ab: Int64?
+    public let zeitOffen: Bool
+    public var id: String { weg.id }
+    fileprivate let folge: Int
+    fileprivate var rang: Int {
+        if fällig { return 0 }
+        switch anlass {
+        case .kurz, .modul, .station: return art == .einstieg ? 1 : 2
+        case .start: return 3
+        case .eigeneAngabe: return 4
+        case .abgelegt: return 5
+        }
+    }
+}
+
+public extension Lernreise {
+    /// Die Reihenfolge der bestätigten Schritte bleibt auch bei verstellter
+    /// Uhr eindeutig. Erklärungen beziehen sich auf den genannten Versuch.
+    func tagesideen(_ wege: [Tagesweg], jetzt: Int64) -> [Tagesidee] {
+        typealias Beobachtung = (Tagesidee.Anlass, Tagesweg.Art, String, Int)
+        var infos = [String: Beobachtung]()
+        var nachCode = [String: [String]]()
+        var wahl = verlauf.makeIterator()
+        var gesehen = Set<String>()
+        let hier = wege.filter {
+            $0.ort == kanton && $0.frage.klasse == stufe && gesehen.insert($0.id).inserted
+        }
+        for w in hier { nachCode[w.station.code, default: []].append(w.id) }
+        for (nr, schritt) in schritte.enumerated() {
+            switch schritt.aktion {
+            case .prüfen:
+                guard let a = wahl.next(), a.kanton == kanton,
+                      let m = Modulfrage.finden(a.karte.id), gesehen.contains(m.abschnitt) else { continue }
+                if !a.passt {
+                    infos[m.abschnitt] = (.modul, .einstieg, "Im Modultest wich deine Wahl ab. Schau dir die Idee an einem kleineren Beispiel an.", nr)
+                } else if a.mitTipp {
+                    infos[m.abschnitt] = (.modul, .einstieg, "Im Modultest war der Tipp offen. Probiere den ersten Schritt in einer anderen Aufgabe selbst.", nr)
+                } else {
+                    infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
+                }
+            case .freiversuchV1(let id, let s):
+                guard id.ort == kanton, gesehen.contains(id.ziel),
+                      let b = freiheft.letztes(id.ziel, ort: kanton), b.id == id else { continue }
+                switch s {
+                case .abgeben, .vergleichen, .einschätzen:
+                    if b.üben {
+                        let grund: String
+                        if b.selbstVerglichen { grund = "Du hast die Lösung der Kurzaufgabe selbst verglichen." }
+                        else if b.eindruck == .unsicher { grund = "Du möchtest die Kurzaufgabe noch einmal üben." }
+                        else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
+                        else { grund = "Bei der Kurzaufgabe hattest du Hilfe oder Vorlesen gewählt." }
+                        infos[id.ziel] = (.kurz, .einstieg, grund + " Probiere die Idee in kleinen Schritten.", nr)
+                    } else {
+                        infos[id.ziel] = (.kurz, .knacknuss, "Dein erster Eintrag in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
+                    }
+                default: continue
+                }
+            case .stationV1(let id, let s):
+                guard id.kanton == kanton, let ziele = nachCode[id.code],
+                      let b = stationen.letzter(kanton, id.code), b.id == id else { continue }
+                switch s {
+                case .abgeben, .zweiteAngabe:
+                    let klein = b.frühWiederholen
+                    let grund: String
+                    if !b.passt { grund = "Die Kontrollfrage der Station führte zu einer anderen Antwort." }
+                    else if klein { grund = "Die Antwort der Station passte. Du kannst die Idee vor der nächsten Anwendung nochmals in Ruhe ausprobieren." }
+                    else { grund = "Die Antwort der Station passte. Versuche jetzt eine andere Aufgabe und erkläre deinen Weg." }
+                    for ziel in ziele { infos[ziel] = (.station, klein ? .einstieg : .knacknuss, grund, nr) }
+                default: continue
+                }
+            case .tageszielV1(let id, let s):
+                guard id.ort == kanton, gesehen.contains(id.ziel) else { continue }
+                switch s {
+                case .einschätzen(let wert):
+                    let weiter = wert == .erklärt
+                    let grund = weiter
+                        ? "Du hast angegeben, dass du deinen Weg erklären konntest. Du kannst die Knacknuss ausprobieren oder einen anderen Weg suchen."
+                        : "Du hast Übungsbedarf oder Unsicherheit angegeben. Ein kleines Beispiel kann dir helfen."
+                    infos[id.ziel] = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, grund, nr)
+                case .ablegen:
+                    infos[id.ziel] = (.abgelegt, id.art, "Das letzte Tagesziel hast du ohne Einschätzung beendet. Du darfst es erneut wählen.", nr)
+                default: continue
+                }
+            default: continue
+            }
+        }
+        let ergebnis = hier.map { w -> Tagesidee in
+            let info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
+            let b = tagesheft.letzterEintrag(kanton, ziel: w.id)
+            let t = b.flatMap { tagesheft.termin($0, jetzt: jetzt) }
+            return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2,
+                            fällig: t.map { $0 <= jetzt } ?? false, ab: t, zeitOffen: b != nil && t == nil,
+                            folge: info.3)
+        }
+        return ergebnis.sorted { a, b in
+            if a.rang != b.rang { return a.rang < b.rang }
+            if a.fällig && a.ab != b.ab { return (a.ab ?? 0) < (b.ab ?? 0) }
+            return a.folge < b.folge
+        }
+    }
+}

@@ -922,6 +922,53 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("frei-stand", app).exists)
     }
 
+    @MainActor func testTageszielWahlPauseNeustartUndStation() {
+        let app = start()
+        tippe("lernreise-tagesziel", app)
+        XCTAssertTrue(finde("tag-grund", app).label.contains("kurzen Aufgabe"))
+        tippe("tag-start-knacknuss", app)
+        XCTAssertTrue(finde("tag-aufgabe", app).label.contains("Häschen"))
+        XCTAssertFalse(element("tag-vergleich", app).exists)
+        tippe("tag-pause", app)
+        XCTAssertTrue(element("tag-aufgabe", app).waitForNonExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-tagesziel", app)
+        XCTAssertTrue(finde("tag-aufgabe", app).label.contains("Häschen"))
+        XCTAssertFalse(element("tag-vergleich", app).exists)
+        tippe("tag-vergleichen", app)
+        XCTAssertTrue(finde("tag-vergleich", app).label.contains("fünfte Punkt"))
+        tippe("tag-angabe-unsicher", app)
+        XCTAssertTrue(finde("tag-stand", app).label.contains("unsicher"))
+        tippe("tag-station", app)
+        XCTAssertTrue(finde("station-titel-MA.1.B.2.a", app).exists)
+        XCTAssertFalse(element("station-ergebnis", app).exists)
+    }
+
+    @MainActor func testTageszielEigeneAntwortUndFreiwilligeWiederholung() {
+        let app = start()
+        tippe("lernreise-tagesziel", app)
+        tippe("tag-wiederholen", app)
+        XCTAssertTrue(finde("tag-leer", app).exists)
+        tippe("tag-wiederholen", app)
+        tippe("tag-kurz", app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-loesung", app).exists)
+        tippe("frei-schliessen", app)
+        XCTAssertTrue(finde("tag-grund", app).label.contains("erster Eintrag"))
+        tippe("tag-start-einstieg", app)
+        XCTAssertTrue(finde("tag-aufgabe", app).label.contains("Puppen"))
+        tippe("tag-ablegen", app)
+        tippe("tag-beenden", app)
+        XCTAssertTrue(finde("tag-stand", app).label.contains("Ohne eigene Angabe"))
+        tippe("tag-liste", app)
+        tippe("tag-wiederholen", app)
+        XCTAssertTrue(finde("tag-leer", app).exists)
+    }
+
     @MainActor private func start() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()

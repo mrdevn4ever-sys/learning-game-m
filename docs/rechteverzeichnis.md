@@ -153,3 +153,7 @@ Die [132 Sprechfassungen](../produkt/Packages/Sources/TaskEngine/Kartentexte.swi
 ## Kurzaufgaben ohne Antwortauswahl am 28. Dezember 2026
 
 Die [147 Kurzaufgaben](../produkt/inhalte/lernreise/freifragen-v1.json) mit Antwortvarianten, Hinweisen, Beispielen, Erklärungen und Folgeaufträgen wurden synthetisch für die Chnobel-Abschnitte erstellt. Die [Antworten der technischen Gegenprobe](../steuerung/werkzeuge/lernreise/freiantworten-v1.json) sind ebenfalls synthetisch und enthalten keine Angaben von Kindern. Die Vorlesetaste verwendet die Systemstimme des Geräts. Es wurden keine Stimmen oder Tondateien übernommen. Entwicklungsstand ohne unabhängige Fach- oder Rechtefreigabe.
+
+## Tagesziele und Stationsverweise am 28. Dezember 2026
+
+Die [155 Aufgabenpaare](../produkt/inhalte/lernreise/tageswege-v1.json), Beispielwege und Verbindungen sind für Chnobel erstellte synthetische Texte. Die [Tabelle](lehrplan/tageswege.tsv) übernimmt die Quellenverweise und eigenen Zusammenfassungen aus dem bestehenden Stufenregister. Fünf eigene Stationsinhalte wurden präzisiert. Die Aufgaben nutzen die vorhandene Systemstimme und dieselbe Zeicheneingabe. Keine neuen Tondateien oder Bilder. Die unabhängige Prüfung der Rechte und Inhalte bleibt offen.

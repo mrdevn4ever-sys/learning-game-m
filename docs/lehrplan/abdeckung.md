@@ -1,5 +1,7 @@
 # Lehrplan und Lernaufgaben in beiden Kantonsprofilen
 
+Der [Abgleich der Tagesziele](tagesziele.md) weist die Verbindungen zwischen allen 147 Abschnitten und den zugehörigen Stationen für beide Kantone aus. Die [285 Einzelnachweise](tageswege.tsv) verwenden den Code und die Fundstelle der jeweiligen Station. Sie erhöhen die Zahl abgedeckter Stufen nicht.
+
 Die 64 [offenen Anwendungen](kapitel.md) haben eine eigene Fundstelle, ein Ziel und eine Aussagegrenze. Die 58 Fachaufgaben zählen als redaktionelle Teilbezüge. Die sechs Aufgaben zu Zusammenleben und Umwelt sind im Grundregister erfasst. Dieses elfte Lernangebot bündelt auch fachübergreifende Themen und wird nicht als elfte Reihe neuer Fachstufen addiert.
 
 Im geschützten Reisebuch unter **Lehrplan durchsuchen** das Fach wählen. Ein Aufgabentitel, eine Kennung oder der Stufencode führt zum passenden Aufbau. Bei einer gespeicherten Kapitelangabe gilt weiterhin der Kanton zum Zeitpunkt der Angabe. Das Reisebuch zeigt die zugehörige Quelle und die Grenze der Beobachtung. Der reine Aufruf einer Aufgabe erzeugt keine persönliche Notiz.

@@ -170,3 +170,294 @@ struct LernkompassView: View {
         return text
     }
 }
+
+@MainActor
+struct TageszieleView: View {
+    let heft: Lernreise
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let senden: (Lernreise.Aktion) -> Void
+
+    @State private var wege: [Tagesweg]?
+    @State private var fach: Reisefach?
+    @State private var wiederholen = false
+    @State private var auswahl: String?
+    @State private var besuch: Besuch?
+    @State private var beendet: Tagesheft.Kennung?
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+
+    private enum Besuch: Identifiable {
+        case frage(Tagesweg), station(Tagesweg)
+        var id: String {
+            switch self {
+            case .frage(let w): "frage-" + w.id
+            case .station(let w): "station-" + w.station.code
+            }
+        }
+    }
+
+    private var aktiv: Tagesheft.Blatt? {
+        heft.tagesheft.aktiv(heft.kanton, klasse: heft.stufe)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if !verfügbar {
+                    ContentUnavailableView("Der letzte Schritt ist nicht bestätigt", systemImage: "exclamationmark.triangle",
+                                           description: Text("Schliesse die Tagesziele und öffne die Lernreise neu."))
+                } else if let b = aktiv {
+                    Tagesauftrag(blatt: b) { schritt in
+                        guard aktiv?.id == b.id, !beschäftigt, phase == .active else { return }
+                        senden(.tageszielV1(b.id, schritt))
+                    }.id(b.id)
+                } else if let beendet, let b = heft.tagesheft.blätter.last(where: { $0.id == beendet }) {
+                    rückblick(b)
+                } else if let wege {
+                    TimelineView(.periodic(from: .now, by: 60)) { t in
+                        liste(heft.tagesideen(wege, jetzt: Int64(t.date.timeIntervalSince1970)))
+                    }
+                } else { ProgressView("Aufgaben holen …") }
+            }
+            .navigationTitle("Mein Tagesziel")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(aktiv == nil ? "Schliessen" : "Pause") { schliessen() }
+                        .accessibilityIdentifier("tag-pause")
+                }
+            }
+        }
+        .disabled(beschäftigt)
+        .interactiveDismissDisabled(beschäftigt)
+        .task {
+            let ort = heft.kanton, klasse = heft.stufe
+            let werte = await Task.detached(priority: .userInitiated) { Tagesweg.angebot(ort, klasse: klasse) }.value
+            if !Task.isCancelled { wege = werte }
+        }
+        .onChange(of: aktiv?.id) { alt, neu in
+            beendet = neu == nil ? alt : nil
+            auswahl = nil
+        }
+        .sheet(item: $besuch) { wahl in ziel(wahl) }
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    @ViewBuilder private func ziel(_ wahl: Besuch) -> some View {
+        switch wahl {
+        case .station(let w):
+            StationenView(fach: w.station.fach, heft: heft, beschäftigt: beschäftigt,
+                          verfügbar: verfügbar, startcode: w.station.code) { aktion in
+                guard !beschäftigt, phase == .active, besuch?.id == wahl.id else { return }
+                senden(aktion)
+            }
+        case .frage(let w):
+            NavigationStack {
+                FreifrageView(frage: w.frage, ort: w.ort, protokoll: heft.freiheft,
+                              beschäftigt: beschäftigt, verfügbar: verfügbar) { id, schritt in
+                    guard !beschäftigt, phase == .active, besuch?.id == wahl.id, id.ziel == w.id else { return }
+                    senden(.freiversuchV1(id, schritt))
+                }
+            }.interactiveDismissDisabled(beschäftigt)
+        }
+    }
+
+    private func liste(_ alle: [Tagesidee]) -> some View {
+        let passend = alle.filter { (fach == nil || $0.weg.frage.fach == fach) && (!wiederholen || $0.fällig) }
+        let gewählt = passend.first { $0.id == auswahl } ?? passend.first
+        return ScrollViewReader { proxy in
+            List {
+                Section {
+                    Picker("Fach", selection: $fach) {
+                        Text("Alle Fächer").tag(nil as Reisefach?)
+                        ForEach(heft.fächer, id: \.self) { f in Text(f.titel).tag(Optional(f)) }
+                    }.accessibilityIdentifier("tag-fach")
+                    Toggle("Nur fällige Tagesziele", isOn: $wiederholen)
+                        .accessibilityIdentifier("tag-wiederholen")
+                } header: {
+                    Text("\(heft.kanton.rawValue) · \(heft.stufe). Klasse")
+                } footer: {
+                    Text("Wähle eine kurze Aufgabe. Du kannst eine Pause machen und auch an einem anderen Tag weiterlernen.")
+                }
+                if let gewählt {
+                    Section(auswahl == gewählt.id ? "Dein Thema" : "Mein Vorschlag") {
+                        vorschlag(gewählt).id("tag-oben")
+                    }
+                } else if alle.isEmpty {
+                    Text("Die Tagesziele konnten nicht geladen werden. Die übrigen Bereiche bleiben verfügbar.")
+                } else {
+                    Text("Für diese Auswahl gibt es gerade keine fälligen Tagesziele. Du kannst auch frei üben.")
+                        .accessibilityIdentifier("tag-leer")
+                }
+                if passend.count > 1 {
+                    Section("Ein anderes Thema wählen") {
+                        ForEach(passend) { idee in
+                            Button {
+                                auswahl = idee.id
+                                proxy.scrollTo("tag-oben", anchor: .top)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(idee.weg.frage.fach.titel).font(.caption)
+                                    Text(idee.weg.frage.titel).font(.headline)
+                                    if idee.fällig { Text("Wiederholen").font(.callout) }
+                                }.frame(minHeight: 44, alignment: .leading)
+                            }.accessibilityIdentifier("tag-thema-" + idee.id)
+                        }
+                    }
+                }
+            }
+            .buttonStyle(.borderless)
+            .onChange(of: fach) { auswahl = nil }
+            .onChange(of: wiederholen) { auswahl = nil }
+        }
+    }
+
+    private func vorschlag(_ idee: Tagesidee) -> some View {
+        let w = idee.weg
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(w.frage.fach.titel).font(.callout)
+            Text(w.frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("tag-ziel")
+            Text(idee.grund).accessibilityIdentifier("tag-grund")
+            if idee.fällig {
+                Text("Seit deiner Angabe ist die Übungspause laut Geräteuhr vorbei.")
+            } else if let t = idee.ab {
+                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted())
+            } else if idee.zeitOffen {
+                Text("Die Zeit ist unklar. Du kannst frei üben.")
+            }
+            Text("Empfohlen · " + idee.art.titel).font(.headline)
+            ForEach([idee.art, idee.art == .einstieg ? .knacknuss : .einstieg], id: \.rawValue) { art in
+                Button {
+                    guard phase == .active, aktiv == nil, !beschäftigt else { return }
+                    senden(.tageszielV1(heft.tagesheft.nächstes(w, art: art), .beginnen))
+                } label: {
+                    Label(art.titel, systemImage: art == .einstieg ? "pencil" : "lightbulb")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("tag-start-" + art.rawValue)
+            }
+            Text("Das Tagesheft merkt sich Aufgabe, Beispielvergleich und deine freiwillige Angabe. Dein Entwurf wird nicht gespeichert.")
+                .font(.callout)
+            andereWege(w)
+        }
+    }
+
+    private func andereWege(_ w: Tagesweg) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Divider()
+            Text("Zum selben Thema weiterlernen").font(.headline)
+            Button("Selbst antworten · Kurzaufgabe") { besuch = .frage(w) }
+                .frame(minHeight: 44).accessibilityIdentifier("tag-kurz")
+            Text(w.verbindung)
+            Button { besuch = .station(w) } label: {
+                Label(w.station.titel, systemImage: w.station.fach.symbol)
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }.accessibilityIdentifier("tag-station")
+            Text("Die Kurzaufgabe und die Station haben eigene Einträge im Reiseheft.").font(.callout)
+        }
+    }
+
+    private func rückblick(_ b: Tagesheft.Blatt) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(b.weg.frage.titel).font(.title2.bold())
+                Text(b.status).accessibilityIdentifier("tag-stand")
+                if let ab = heft.tagesheft.termin(b, jetzt: Int64(Date().timeIntervalSince1970)) {
+                    Text("Mein Vorschlag · Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab)).formatted())
+                }
+                Button("Zur Themenwahl") { beendet = nil }.frame(minHeight: 44)
+                    .accessibilityIdentifier("tag-liste")
+                andereWege(b.weg)
+            }.frame(maxWidth: 680, alignment: .leading).padding()
+        }
+    }
+}
+
+@MainActor
+private struct Tagesauftrag: View {
+    let blatt: Tagesheft.Blatt
+    let senden: (Tagesheft.Schritt) -> Void
+    @State private var notiz = Lernnotiz()
+    @State private var ablegen = false
+    @AccessibilityFocusState private var lösung: Bool
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(blatt.weg.frage.titel).font(.headline)
+                Text(blatt.id.art.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                if blatt.bekannt { Text("Du hast diese Aufgabe schon einmal gesehen.") }
+                Text(blatt.aufgabe).font(.title3).lineSpacing(4)
+                    .accessibilityIdentifier("tag-aufgabe")
+                Zielton(text: blatt.aufgabe + (blatt.vergleich ? " … " + blatt.beispiel : ""),
+                        fach: blatt.weg.frage.fach, freigegeben: true, anfragen: {})
+                Text("Du kannst laut erklären, schreiben oder zeichnen. Dein Entwurf verschwindet auch bei einer Pause. Lass persönliche Angaben weg.")
+                    .font(.callout)
+                Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+                if blatt.vergleich {
+                    vergleich
+                } else {
+                    Button("Mit einem Weg vergleichen") { senden(.vergleichen) }
+                        .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                        .accessibilityIdentifier("tag-vergleichen")
+                }
+                Divider()
+                Button("Ohne Angabe beenden") { ablegen = true }
+                    .frame(minHeight: 44).accessibilityIdentifier("tag-ablegen")
+            }.frame(maxWidth: 680, alignment: .leading).padding()
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .alert("Dieses Tagesziel beenden?", isPresented: $ablegen) {
+            Button("Weiterlernen", role: .cancel) { }
+            Button("Beenden") { senden(.ablegen) }.accessibilityIdentifier("tag-beenden")
+        } message: {
+            Text("Dein Entwurf verschwindet. Es gibt keine Wertung. Du kannst die Aufgabe wieder wählen.")
+        }
+        .onChange(of: blatt.vergleich) { lösung = blatt.vergleich }
+    }
+
+    private var vergleich: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Ein möglicher Weg").font(.headline).accessibilityAddTraits(.isHeader)
+            Text(blatt.beispiel).accessibilityIdentifier("tag-vergleich")
+                .accessibilityFocused($lösung)
+            Text("Was war bei dir ähnlich? Was hast du anders gemacht?")
+            Text("Du kannst mit einer eigenen Angabe abschliessen. Die App bewertet deinen Weg nicht.")
+                .font(.callout)
+            ForEach(Tagesheft.Angabe.allCases, id: \.rawValue) { wert in
+                Button(wert.text) { senden(.einschätzen(wert)) }
+                    .frame(minHeight: 44).accessibilityIdentifier("tag-angabe-" + wert.rawValue)
+            }
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+@MainActor
+struct Tagesbericht: View {
+    let heft: Tagesheft
+    var body: some View {
+        if !heft.blätter.isEmpty {
+            DisclosureGroup("Tagesziele · \(heft.blätter.count) begonnene Aufgaben") {
+                Text("Die letzten 20 gewählten Aufgaben. Der Lehrplanverweis gehört zur verbundenen Station. Die Wahl des Tagesziels zeigt keine Bearbeitung der Station und keinen Kompetenzstand.")
+                    .font(.callout)
+                ForEach(heft.blätter.suffix(20).reversed()) { b in
+                    Divider()
+                    let t = b.ende ?? b.beginn
+                    if t > 0 {
+                        Text(b.ende == nil ? "Begonnen" : "Beendet").font(.headline)
+                        Text(Date(timeIntervalSince1970: TimeInterval(t)).formatted())
+                    } else { Text("Zeit unbekannt") }
+                    Text(b.bericht).lineSpacing(4)
+                    if let bezug = b.weg.bezug { Text(verbatim: bezug).font(.footnote) }
+                }
+            }.accessibilityIdentifier("tag-bericht")
+        }
+    }
+}

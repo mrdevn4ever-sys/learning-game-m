@@ -7,6 +7,7 @@ struct StationenView: View {
     let heft: Lernreise
     let beschäftigt: Bool
     let verfügbar: Bool
+    var startcode: String? = nil
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var ungesichert = false
@@ -66,7 +67,11 @@ struct StationenView: View {
             guard themen == nil else { return }
             let ort = kanton, klasse = heft.stufe, bereich = fach
             let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
-            if !Task.isCancelled { themen = daten }
+            guard !Task.isCancelled else { return }
+            themen = daten
+            if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
+                öffnen(ziel)
+            }
         }
         .interactiveDismissDisabled(beschäftigt || ungesichert || schreibtHeft)
         .alert(item: $ziel) { ausgang in
@@ -419,6 +424,7 @@ private struct Stationsblatt: View {
                     Text(s.bereich + " · Versuch \(blatt.id.nummer)").font(.callout)
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
+                        .accessibilityIdentifier("station-titel-" + s.code)
                     if s.musikstation && beleg != nil {
                         Button("Rückmeldung und zweite Aufgabe hören") { nachspielen(gelesen, .deutsch) }
                         Button("Ton stoppen") { anhalten() }

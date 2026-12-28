@@ -11,7 +11,7 @@ public extension Lernreise {
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
         let freie = freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
-        if freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        if tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -35,6 +35,14 @@ public extension Lernreise {
             if a.tonAngefordert {
                 zeilen.append("Vorlesen angefordert.")
                 zeilen.append(a.kartenstimme.bericht)
+            }
+        }
+        if !tagesheft.blätter.isEmpty {
+            zeilen += ["", "Tagesziele · Offene Aufgaben und freiwillige Angaben"]
+            for b in tagesheft.blätter {
+                let t = b.ende ?? b.beginn
+                let zeit = t == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(t)))
+                zeilen += ["", (b.ende == nil ? "Beginn · " : "Ende · ") + zeit, b.bericht]
             }
         }
         if !freie.isEmpty {
