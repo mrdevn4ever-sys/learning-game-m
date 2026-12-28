@@ -1,3 +1,4 @@
+import CryptoKit
 import EvidenceKit
 import Foundation
 import LocalAuthentication
@@ -128,5 +129,78 @@ struct ProfilfreigabeTests {
         #expect(neu.seiten[.hase] == nil)
         #expect(!FileManager.default.fileExists(atPath: archiv.path))
         #expect(!FileManager.default.fileExists(atPath: marker.path))
+    }
+}
+
+@MainActor
+struct AblagemessungTests {
+    @Test func betriebsprobeReiseheft() async throws {
+        let fm = FileManager.default
+        let basis = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fm.createDirectory(at: basis, withIntermediateDirectories: false)
+        defer { try? fm.removeItem(at: basis) }
+        let profil = Bildprofil.fuchs.rawValue
+        let datei = basis.appendingPathComponent("Lernreise", isDirectory: true)
+            .appendingPathComponent(profil + ".json")
+        func speicher() throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: profil) {
+                Data(SHA256.hash(data: $0)).base64EncodedString()
+            }
+        }
+
+        let dienst = Reiseablage.gemeinsam
+        let ort = try speicher()
+        var heft = try await dienst.laden(ort)
+        try #require(heft == Lernreise())
+        try #require(!fm.fileExists(atPath: datei.path))
+        var züge = [Lernreise.Aktion]()
+        for i in 0..<20 {
+            züge.append(i.isMultiple(of: 2) ? .klassenmathe : .fachrunde(.deutsch))
+            for j in 0..<3 {
+                züge.append(contentsOf: [.wählen(j % 2), .prüfen, .weiter])
+            }
+            züge.append(.beenden)
+        }
+        züge += [.klassenmathe, .tipp, .wählen(1), .beenden]
+        try #require(züge.count == 224)
+        let uhr = ContinuousClock()
+        var zeiten = [Duration]()
+        var anfang = 0
+        for (i, zug) in züge.enumerated() {
+            try Task.checkCancellation()
+            var neu = heft
+            let erlaubt = neu.anwenden(zug, zeit: 1_750_000_000 + Int64(i))
+            try #require(erlaubt)
+            let start = uhr.now
+            try await dienst.sichern(ort, neu: neu, nach: heft)
+            zeiten.append(start.duration(to: uhr.now))
+            heft = neu
+            if i == 0 { anfang = try Data(contentsOf: datei).count }
+        }
+        let info = try datei.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        let bytes = try #require(info.fileSize)
+        let inhalt = try Data(contentsOf: datei)
+        try #require(info.isRegularFile == true && anfang > 0 && bytes > anfang)
+        try #require(bytes == inhalt.count && heft.verlauf.count == 60)
+        var laden = [Duration]()
+        var wieder = Lernreise()
+        for _ in 1...5 {
+            try Task.checkCancellation()
+            let start = uhr.now
+            wieder = try await dienst.laden(speicher())
+            laden.append(start.duration(to: uhr.now))
+            try #require(wieder == heft)
+        }
+        let pause = try #require(wieder.pause(fach: .mathematik))
+        try #require(pause.tipp && pause.wahl == 1 && pause.abgabe == nil)
+        let fortgesetzt = wieder.anwenden(.fortsetzen(pause.nummer), zeit: 1_750_000_224)
+        try #require(fortgesetzt && wieder.runde == pause)
+        try await dienst.sichern(speicher(), neu: wieder, nach: heft)
+        let offen = try await dienst.laden(speicher())
+        try #require(offen == wieder && offen.verlauf.count == 60)
+        try Task.checkCancellation()
+        for (i, zeit) in zeiten.enumerated() { Betriebswert.zeit("sichern", i + 1, zeit) }
+        for (i, zeit) in laden.enumerated() { Betriebswert.zeit("lesen", i + 1, zeit) }
+        Betriebswert.zeile("datei", 1, Int64(bytes))
     }
 }

@@ -130,4 +130,52 @@ struct TonpfadTests {
         #expect(ersterStart)
         #expect(zweiterStart)
     }
+
+    /// Für den Einzelversuch einen eigenen Testprozess verwenden. Die
+    /// Systemstimmen können auch nach einem Prozesswechsel gepuffert sein.
+    @Test func betriebsprobeLesetippUndMusik() async throws {
+        let text = Leseprobe.Aufgabe.maus.tipp
+        let klang = try #require(Musikbeispiel.beispiel(id: "musik-1-klang-v1"))
+        let uhr = ContinuousClock()
+        for nr in 1...5 {
+            let dienst = Lesestimme()
+            let beginn = uhr.now
+            let id = try await deutscheStimme(dienst)
+            let erster = await dienst.sprich(text, stimmenID: id)
+            let einfach = uhr.now
+            let wieder = erster ? await dienst.sprich(text, stimmenID: id) : false
+            let doppelt = uhr.now
+            await Task.detached(priority: .medium) { await dienst.stoppe() }.value
+            try Task.checkCancellation()
+            try #require(erster && wieder)
+            let vorMusik = uhr.now
+            let musik = await dienst.spielen { klang.wav }
+            let ende = uhr.now
+            await Task.detached(priority: .medium) { await dienst.stoppe() }.value
+            try Task.checkCancellation()
+            try #require(musik)
+            Betriebswert.zeit("stimme", nr, beginn.duration(to: einfach))
+            Betriebswert.zeit("wiederholen", nr, einfach.duration(to: doppelt))
+            Betriebswert.zeit("musik", nr, vorMusik.duration(to: ende))
+        }
+    }
+}
+
+/// Nur im Testziel. Das Protokoll enthält ausschliesslich den Namen der
+/// Messung, Plattform, eine laufende Position und eine ganze Zahl.
+enum Betriebswert {
+    static func zeit(_ art: String, _ nr: Int, _ dauer: Duration) {
+        let (s, a) = dauer.components
+        let us = s * 1_000_000 + (a + 999_999_999_999) / 1_000_000_000_000
+        zeile(art, nr, us)
+    }
+
+    static func zeile(_ art: String, _ nr: Int, _ wert: Int64) {
+        #if targetEnvironment(simulator)
+        let plattform = "simulator"
+        #else
+        let plattform = "geraet"
+        #endif
+        print("ChnobelBetrieb1|\(plattform)|\(art)|\(nr)|\(wert)")
+    }
 }

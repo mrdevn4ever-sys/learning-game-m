@@ -312,3 +312,71 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(app.buttons["praxis-nochmals"].waitForExistence(timeout: 8))
     }
 }
+
+/// Prozessstart und Speicher des Zielprozesses, getrennt von den übrigen
+/// UI-Fällen. Jeder Start verwendet ausschliesslich eine neue Testablage.
+final class BetriebUITests: XCTestCase {
+    @MainActor private func neu() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        return app
+    }
+
+    @MainActor private func bereit(_ app: XCUIApplication) -> Bool {
+        let ziel = app.buttons["station-lernreise"]
+        return ziel.waitForExistence(timeout: 20)
+            && ziel.wait(for: \.isEnabled, toEqual: true, timeout: 3)
+            && ziel.wait(for: \.isHittable, toEqual: true, timeout: 3)
+            && app.state == .runningForeground
+    }
+
+    @MainActor func testBetriebsprobeStartBisLernreise() {
+        continueAfterFailure = false
+        let uhr = ContinuousClock()
+        #if targetEnvironment(simulator)
+        let plattform = "simulator"
+        #else
+        let plattform = "geraet"
+        #endif
+        for nr in 1...5 {
+            let app = neu()
+            app.terminate()
+            let beginn = uhr.now
+            app.launch()
+            guard bereit(app) else { return XCTFail("Lernreise beim Start nicht bedienbar") }
+            let (s, a) = beginn.duration(to: uhr.now).components
+            let us = s * 1_000_000 + (a + 999_999_999_999) / 1_000_000_000_000
+            app.buttons["station-lernreise"].tap()
+            let klasse = app.buttons["lernreise-klasse"]
+            guard klasse.waitForExistence(timeout: 15), klasse.isEnabled else {
+                return XCTFail("Die Lernreise hat sich nicht geöffnet")
+            }
+            print("ChnobelBetrieb1|\(plattform)|start|\(nr)|\(us)")
+            app.terminate()
+        }
+    }
+
+    @MainActor func testBetriebsprobeSpeicherBeimWegwechsel() {
+        continueAfterFailure = false
+        let app = neu()
+        app.launch()
+        guard bereit(app) else { return XCTFail("Reiseheft noch nicht bereit") }
+        let zug = app.buttons["reiseweg-zug"]
+        let schiff = app.buttons["reiseweg-schiff"]
+        XCTAssertTrue(zug.waitForExistence(timeout: 8))
+        XCTAssertTrue(schiff.waitForExistence(timeout: 8))
+        XCTAssertFalse(zug.isSelected)
+        XCTAssertFalse(schiff.isSelected)
+        let optionen = XCTMeasureOptions()
+        optionen.iterationCount = 5
+        measure(metrics: [XCTMemoryMetric(application: app)], options: optionen) {
+            zug.tap()
+            XCTAssertTrue(zug.wait(for: \.isSelected, toEqual: true, timeout: 5))
+            schiff.tap()
+            XCTAssertTrue(schiff.wait(for: \.isSelected, toEqual: true, timeout: 5))
+            XCTAssertFalse(zug.isSelected)
+        }
+        XCTAssertTrue(schiff.isSelected)
+        app.terminate()
+    }
+}
