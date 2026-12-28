@@ -172,10 +172,10 @@ class Folgen(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ui_verlauf(falsch, [LESETIPP])
 
-    def test_global_und_drei_suiten(self):
+    def test_global_und_vier_suiten(self):
         optionen = filterliste(self.folgen[0])
         self.assertIn("-only-testing:ChnobelTests", optionen)
-        self.assertEqual(len([s for s in optionen if s.startswith("-skip-testing:")]), 3)
+        self.assertEqual(len([s for s in optionen if s.startswith("-skip-testing:")]), 4)
         self.assertEqual(self.folgen[0]["swiftdata"]["expected"], 13)
         for f in self.folgen[1:]:
             self.assertFalse(any(s.startswith("-skip-testing:") for s in filterliste(f)))

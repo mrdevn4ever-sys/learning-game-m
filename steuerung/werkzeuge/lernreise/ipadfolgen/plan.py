@@ -13,7 +13,7 @@ ANZAHL = {"packages": 1294, "swiftdata": 46, "ui": 171}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
-SUITES = ("Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
+SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
 LESETIPP = "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts"
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
@@ -71,7 +71,7 @@ def verteilen(daten):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
     # Globale Swift-Tests haben keinen Suite-Teil im Namen. Wähle sie gemeinsam
-    # über das Modul und nimm die drei benannten Suites nur in den Folgeteilen auf.
+    # über das Modul und nimm die vier benannten Suites nur in den Folgeteilen auf.
     frei = [r for r in soll["swiftdata"] if not r["suite"]]
     gebunden = [r for r in soll["swiftdata"] if r["suite"]]
     verlange(len(frei) == 13 and {r["suite"] for r in gebunden} == set(SUITES), "Swift-Suiten")
