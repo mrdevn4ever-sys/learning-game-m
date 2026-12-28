@@ -1,0 +1,100 @@
+name: Chnobel · Lösungsweg und Herkunft der Plättchen ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-ankervergleich-101b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+  STAND: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+jobs:
+  rueckweg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Herkunft der zehn und fünf Plättchen an 24 Folgen prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/CoreDomain/Domain.swift)" = "edd6817ada5feb586ba47f277e3d51006b3c54bb"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/ObservationLog/Event.swift)" = "48ddff368f10d4a59b18201bca8f464c097be2a9"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/ObservationLog/EventLedger.swift)" = "9903f6189283f92dc3ffc75a7aac8c9c785191e8"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/TaskEngine/TaskEngine.swift)" = "448a8848b87781be9f5294bb14c680b9bec1ccf4"
+          test "$(git rev-parse HEAD:produkt/Packages/Sources/LearningEngine/LearningEngine.swift)" = "45fff256ac814c7237cf9d9d218de083966bfca8"
+          echo "QUELLSTAND-V1 $STAND"
+          mkdir "$RUNNER_TEMP/anker"
+          cat > "$RUNNER_TEMP/anker/main.swift" <<'SWIFT'
+          import Foundation
+          import CoreDomain
+          import ObservationLog
+          import TaskEngine
+          import LearningEngine
+
+          var total = 0
+          var affected = 0
+          for item in ["a1", "b1"] {
+              for support in [false, true] {
+                  for back in ["undo", "inverse"] {
+                      for answer in ["15", "14", "offen"] {
+                          var ledger = try TaskEngine.move(items: ["b1", "b2"], to: .left, in: TaskEngine.open())
+                          let before = try TaskEngine.replay(ledger)
+                          guard before.currentTenAnchor != nil else { fatalError("initial anchor") }
+                          try ledger.record(.materialMoved(MaterialMove(items: [item], from: .left,
+                                            to: .spare, method: .appDemo)), actor: .app)
+                          let away = try TaskEngine.replay(ledger)
+                          guard away.currentTenAnchor == nil else { fatalError("detour") }
+                          if support { ledger = try TaskEngine.presentSupport(in: ledger) }
+                          if back == "undo" {
+                              ledger = try TaskEngine.undo(in: ledger)
+                          } else {
+                              try ledger.record(.materialMoved(MaterialMove(items: [item], from: .spare,
+                                                to: .left, method: .appDemo)), actor: .app)
+                          }
+                          if answer != "offen" { ledger = try TaskEngine.submit(answer, to: ledger) }
+                          let state = try TaskEngine.replay(ledger)
+                          let report = try LearningEngine.report(from: ledger)
+                          let expected: Truth = answer == "offen" ? .unknown : (answer == "15" ? .yes : .no)
+                          let ok = report.result == expected && state.positions == before.positions &&
+                              report.historicalTenWithoutHint == .yes && state.historicalTenAnchors == before.historicalTenAnchors
+                          let normal = state.currentTenAnchor == before.currentTenAnchor && report.tenWithoutHint == .yes &&
+                              report.tenRepresentation == .yes && report.tenWithHint == .no
+                          let withheld = state.currentTenAnchor == nil && report.tenWithoutHint != .yes &&
+                              report.tenRepresentation != .yes && report.tenWithHint != .yes
+                          let pass = ok && (back == "undo" ? normal : withheld)
+                          if !pass { affected += 1 }
+                          total += 1
+                          print("ANKER-V1", item, support ? "mit" : "ohne", back, answer, report.result.rawValue,
+                                report.historicalTenWithoutHint.rawValue, state.currentTenAnchor == nil ? "leer" : "gesetzt",
+                                report.tenRepresentation.rawValue, report.tenWithoutHint.rawValue, report.tenWithHint.rawValue,
+                                ok ? "gleich" : "abweichend", pass ? "PASS" : "FAIL")
+                          if answer == "15" { print("WORTLAUT-V1", item, back, report.pathText) }
+                      }
+                  }
+              }
+          }
+          print("ANKER-BILANZ", total, affected)
+          if total != 24 || affected != 0 { exit(1) }
+          SWIFT
+          cat > "$RUNNER_TEMP/anker/lesen.sh" <<'SCRIPT'
+          set -euo pipefail
+          swiftc --version
+          export LD_LIBRARY_PATH=/arbeit
+          swiftc -swift-version 6 -emit-library -emit-module -module-name CoreDomain /src/CoreDomain/Domain.swift -o libCoreDomain.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -emit-library -emit-module -module-name ObservationLog /src/ObservationLog/{Event,EventLedger}.swift -o libObservationLog.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -emit-library -emit-module -module-name TaskEngine /src/TaskEngine/TaskEngine.swift -o libTaskEngine.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -lTaskEngine -emit-library -emit-module -module-name LearningEngine /src/LearningEngine/LearningEngine.swift -o libLearningEngine.so
+          swiftc -swift-version 6 -I . -L . -lCoreDomain -lObservationLog -lTaskEngine -lLearningEngine main.swift -o vergleich
+          ./vergleich
+          SCRIPT
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages/Sources:/src:ro" -v "$RUNNER_TEMP/anker:/arbeit" --workdir /arbeit --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash lesen.sh
