@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Zwei offene Mathematikaufgaben je Stufe am 28. Dezember 2026
+
+Aktueller Produktstand [25b10d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/25b10d554316c54167fb0bdd52c71d2c95c1de8d). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-25b10d5.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293830160). Keine Freigabe.
+
+- [181 Aufgabenpaare](../docs/lehrplan/mathepaare.md) mit 362 offenen Aufgaben, 362 Lösungswegen und 181 Rückfragen. Pro Aufgabe zwei Hilfen. Vor der zweiten Aufgabe wechselt die Darstellung, die Zahlen oder die Situation. Die erste Hilfe dort bezieht die Selbsteinschätzung ein. Reale Handlungen und eigene Erklärungen bleiben ungeprüft.
+- Zuletzt geöffnete Stelle je Kanton und Klasse, Vorlesefassung der sichtbaren Aufgabe, flüchtige Eingaben, bewusstes Vergleichen und Vorschlag zur Wiederholung nach einem oder drei Tagen. Im geschützten Reisebuch sind Selbstauskünfte vom Ergebnis der Kontrollfrage getrennt. Unter 18 gleich codierten mathematischen Tageszielen erhalten sechs einen konkreten inhaltlichen Anschluss. Die zusätzlichen Hinweise ersetzen keine fachlichen Befunde.
+- [1’321 Pakettests in 152 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52292604447/job/161719582440) bestanden. 454 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 237 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzfälle bestanden. 551 von 554 historischen Prüfungen bestanden. [521 bisherige und 1’021 zusätzliche Definitionen](../docs/lehrplan/erhaltung-25b10d5.json).
+- Die [Stufentabelle](../docs/lehrplan/mathepaare.tsv) stimmt mit 362 kantonalen Fundstellen überein. [Getrennter Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293598974/job/161722890744) mit sieben Gegenproben der Lehrplanregister und 17 Prüfungen des Verteilverfahrens. 175 UI- und 46 Speicher- und Tonfälle in [neun Gruppen](../docs/lehrplan/ipadfolgen-25b10d5.json). Die Apple-Ausführung wartet auf einen Rechner. Weder die Fallliste noch nachgebildete Xcode-Antworten belegen eine Ausführung der App.
+
 ## Kantonale Stufen und Rückblick am 28. Dezember 2026
 
 Aktueller Produktstand [50f70ee](https://github.com/mrdevn4ever-sys/learning-game-m/commit/50f70ee20a585f43d010e473478099f8bba80f66). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-50f70ee.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52288626305). Keine Freigabe.

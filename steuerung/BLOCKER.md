@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand 25b10d5 am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/25b10d554316c54167fb0bdd52c71d2c95c1de8d) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Aufgaben und Aussagegrenzen](../docs/lehrplan/mathepaare.md)
+
+### Was der Stand nachweist
+
+[1’321 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52292604447/job/161719582440) auf Linux, davon zehn für die Mathematikpaare. Der vorherige Lauf scheiterte bei der Zuordnung einzelner Testmethoden mit Umlauten. Die neuen Bezeichner wurden an das bestehende Prüfverfahren angepasst. Die Prüfvorgaben blieben bestehen. [181 Aufgabenpaare, 362 Fundstellen und sechs Verknüpfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293598974/job/161722890744) gegen den getrennten Produktstand geprüft. Diese strukturelle Zuordnung bestätigt keine vollständige Beherrschung der jeweiligen Kompetenz.
+
+### Was die Freigabe sperrt
+
+[240, 220 und 209 zusätzliche Commits](../docs/lehrplan/vergleich-25b10d5.json) gegenüber Basis, Heft und Werkzeugstand. Die [ursprüngliche CI](../docs/lehrplan/betriebsnachweis-25b10d5.md) beanstandet zweimal den historischen App-Baum und einmal die damalige Änderungsliste. Die unabhängige externe Bindung des Quellstands samt Beleg und Quittung steht aus.
+
+Der [Apple-Auftrag für dieses Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293830160) wartete bei der Erfassung im ersten Auftrag unter macOS 26. Zuvor waren 36 Aufträge in der Warteschlange. Die Ursache ist unbekannt. 221 registrierte Fälle, keine bestätigte Ausführung davon auf diesem Stand. Die beiden früheren Zeitüberschreitungen mit elf unterschiedlichen Fehlern, der ungeteilte Pflichtlauf, Fokus, Ton, Handschrift, Tastatur, Datenschutz und echte Geräteprüfungen bleiben offen. Im neuen Fall muss insbesondere nach dem App-Neustart die richtige Hilfe im zweiten Teil ohne vorweggenommene Antwort erscheinen.
+
+Für alle elf Bereiche bleiben fachliche Tiefe, Unterrichtseignung und unabhängige Prüfungen am selben Stand zu belegen. Für TestFlight fehlen die bestätigte Mitgliedschaft und Vertragslage sowie nutzbare Zugänge für Signierung und App Store Connect. Es liegt kein signiertes Archiv und kein verarbeiteter interner Build vor. Kein Upload, keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand 50f70ee am 28. Dezember 2026
 
 ### Was der Stand nachweist
