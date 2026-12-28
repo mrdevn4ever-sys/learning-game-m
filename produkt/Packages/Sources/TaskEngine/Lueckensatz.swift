@@ -104,7 +104,8 @@ public struct Lückenrunde: Equatable, Sendable {
         satz = l
         ziel = l.ausdruck
         auftrag = l.deutsch
-        tipp = l.tipp
+        tipp = Lückenvariante.für(l) == nil ? l.tipp
+            : "Tipp zur Wortkarte · " + l.tipp + " Auch eine andere Form kann passen."
         sprache = l.code.prefix(4).last == "E" ? .englisch : .franzoesisch
         ganzerSatz = false
     }
@@ -132,7 +133,10 @@ public struct Lückenrunde: Equatable, Sendable {
     }
 
     public var starthilfe: String {
-        if let satz { return satz.starthilfe }
+        if let satz {
+            return Lückenvariante.für(satz) == nil ? satz.starthilfe
+                : "Für den Ausdruck auf der Karte · " + satz.starthilfe
+        }
         let worte = ziel.split(whereSeparator: \.isWhitespace).filter { $0.contains(where: \.isLetter) }
         let anzahl = worte.count == 1 ? "Ein Wort" : "\(worte.count) Wörter"
         return anzahl + " im Beispiel. Es beginnt mit «" + String(ziel.prefix(1)) + "»."

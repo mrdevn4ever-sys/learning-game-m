@@ -269,12 +269,29 @@ struct LueckensatzTests {
     @Test func nebenformenGeltenNurFuerIhrenSatzUndMachenKeinenErstversuch() throws {
         var anzahl = 0
         var formen = Set<String>()
+        var andereZahl = 0, andererStart = 0, abweichend = 0
+        func wortzahl(_ text: String) -> Int {
+            text.split(whereSeparator: \.isWhitespace).filter { $0.contains(where: \.isLetter) }.count
+        }
         for s in Lernstation.wortschatz {
             let l = try #require(Lückensatz.finden(s.code))
             guard let v = Lückenvariante.für(l) else { continue }
             anzahl += 1
             var r = Lückenrunde(l)
             #expect(r.variante == nil && r.weitererSatz == nil)
+            let zahl = wortzahl(l.ausdruck) != wortzahl(v.alternative)
+            let start = l.ausdruck.first != v.alternative.first
+            if zahl { andereZahl += 1 }
+            if start { andererStart += 1 }
+            if zahl || start { abweichend += 1 }
+            r.helfen()
+            #expect(r.tipp.hasPrefix("Tipp zur Wortkarte") && r.tipp.contains("andere Form"))
+            r.helfen()
+            #expect(r.starthilfe.hasPrefix("Für den Ausdruck auf der Karte"))
+            #expect(r.hilfen == 2 && r.ende == nil && r.variante == nil)
+            if s.code == "FS1E.2.A.1.c" {
+                #expect(v.vergleich.contains("Mantel") && !v.vergleich.contains("Jacke"))
+            }
             r.vergleichen(v.alternative.replacingOccurrences(of: "’", with: "'"))
             #expect(r.ende == .anders && r.variante == v && r.hinweis == nil)
             let ganz = try #require(r.weitererSatz)
@@ -290,6 +307,7 @@ struct LueckensatzTests {
             #expect(wort.ende == nil && wort.variante == nil)
         }
         #expect(anzahl == 50 && formen.count == 50)
+        #expect(andereZahl == 28 && andererStart == 21 && abweichend == 37)
     }
 
     @Test func alleFuenfzigVariantenGegenJedeFremdeLuecke() throws {

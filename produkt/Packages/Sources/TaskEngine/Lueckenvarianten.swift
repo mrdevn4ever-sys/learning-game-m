@@ -31,7 +31,7 @@ public struct Lückenvariante: Equatable, Sendable, Decodable {
     // Quelle: produkt/inhalte/lernreise/lueckenvarianten-v1.json
     static let daten = #"""
 [
-  {"code":"FS1E.2.A.1.c","satz":"I took your coat [by mistake].","alternative":"by accident","vergleich":"Beide Ausdrücke passen hier zu einem Versehen. Bei der Jacke hast du die falsche erwischt."},
+  {"code":"FS1E.2.A.1.c","satz":"I took your coat [by mistake].","alternative":"by accident","vergleich":"Beide Ausdrücke passen hier zu einem Versehen. Ich wollte meinen eigenen Mantel nehmen und griff nach deinem."},
   {"code":"FS1E.2.B.1.b","satz":"[The little robot] brings me a book.","alternative":"The small robot","vergleich":"Beide Wörter beschreiben die Grösse. Die Karte verwendet «little»."},
   {"code":"FS1E.2.C.1.a","satz":"Someone is knocking [at the door].","alternative":"on the door","vergleich":"«At» zeigt hier den Ort. «On» betont, worauf jemand klopft."},
   {"code":"FS1E.3.A.1.c","satz":"[I'm looking for] my lost key.","alternative":"I am looking for","vergleich":"Hier ist «I am» ausgeschrieben. In der Kurzform ersetzt ein Apostroph das a."},
