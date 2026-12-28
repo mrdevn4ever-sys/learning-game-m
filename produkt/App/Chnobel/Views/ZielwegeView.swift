@@ -250,25 +250,8 @@ struct ZielwegeView: View {
         let plan = journal.empfehlung(weg.id, jetzt: jetzt, kanton: heft.kanton)
         let spur = journal.spur(weg.id)
         VStack(alignment: .leading, spacing: 14) {
-            if let teil = startteil, startziel == weg.id,
-               let tagesweg = Tagesweg.finden(weg.id, ort: heft.kanton),
-               let plan = heft.tagesideen([tagesweg], jetzt: jetzt).first?.wiederaufnahme,
-               plan.teil == teil {
-                Text("Andere Aufgabe zur Kurzantwort").font(.headline).accessibilityAddTraits(.isHeader)
-                if let ort = andererKanton(weg.id, teil) {
-                    Text("Dieser Teil ist in " + ort.rawValue + " offen. Dort kannst du ihn fortsetzen.")
-                } else {
-                    let offen = spur.offen[teil] != nil || offeneFrage(weg.id, teil) != nil
-                    if offen {
-                        Text("Hier ist noch ein Versuch oder eine Rückfrage offen. Erst ein nach der Pause begonnener und abgegebener Versuch zählt für diese Wiederholung.")
-                    }
-                    Button {
-                        starten(weg, teil)
-                    } label: {
-                        Label((offen ? "Fortsetzen · " : "Beginnen · ") + teil.titel, systemImage: teil.symbol)
-                            .frame(minHeight: 44)
-                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-kurz-anders")
-                }
+            if let teil = startteil, startziel == weg.id {
+                kurzvorschlag(weg, teil, jetzt: jetzt)
                 Divider()
             }
             Label("Prüfe, ob das für dich schon stimmt", systemImage: "lightbulb").font(.headline)
@@ -303,6 +286,33 @@ struct ZielwegeView: View {
             }
             Text("Ein Klick zeigt die Wahl. Ob du etwas erklären, zeichnen oder vormachen kannst, probierst du selbst aus.")
                 .font(.callout).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func kurzvorschlag(_ weg: Zielweg, _ teil: Zielweg.Teil, jetzt: Int64) -> some View {
+        Text("Andere Aufgabe zur Kurzantwort").font(.headline).accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("ziel-kurz-titel")
+        if let ort = andererKanton(weg.id, teil) {
+            Text("Dieser Teil ist in " + ort.rawValue + " offen. Dort kannst du ihn fortsetzen.")
+                .accessibilityIdentifier("ziel-kurz-belegt")
+        } else if let tagesweg = Tagesweg.finden(weg.id, ort: heft.kanton),
+                  let plan = heft.tagesideen([tagesweg], jetzt: jetzt).first?.wiederaufnahme,
+                  plan.teil == teil {
+            let offen = journal.spur(weg.id).offen[teil] != nil || offeneFrage(weg.id, teil) != nil
+            Text(plan.grund).accessibilityIdentifier("ziel-kurz-grund")
+            if offen {
+                Text("Hier ist noch ein Versuch oder eine Rückfrage offen. Erst ein nach der Pause begonnener und abgegebener Versuch zählt für diese Wiederholung.")
+            }
+            Button {
+                starten(weg, teil)
+            } label: {
+                Label((offen ? "Fortsetzen · " : "Beginnen · ") + teil.titel, systemImage: teil.symbol)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-kurz-anders")
+        } else {
+            Text("Der Vorschlag ist nicht mehr aktuell. Wähle unten selbst eine Aufgabe oder kehre mit «Schliessen» zum Tagesziel zurück.")
+                .accessibilityIdentifier("ziel-kurz-geaendert")
         }
     }
 

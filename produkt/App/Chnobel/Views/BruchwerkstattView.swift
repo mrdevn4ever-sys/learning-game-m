@@ -9,6 +9,7 @@ struct BruchwerkstattView: View {
     @State private var rechnung: Bruchwerkstatt?
     @State private var fehler: Bruchwerkstatt.Fehler?
     @State private var versuch = 0
+    @State private var schreibziel: BruchEingabe.Ziel?
     @State private var abschnitt = ""
     @State private var sprung = 0
 
@@ -38,7 +39,7 @@ struct BruchwerkstattView: View {
                         .accessibilityLabel("Deine Bruchrechnung")
                         .accessibilityIdentifier("bruch-eingabe")
                         .id("bruch-start")
-                    BruchEingabe(eingabe: $eingabe, aufgabe: true).id(versuch)
+                    BruchEingabe(eingabe: $eingabe, aufgabe: true, ziel: $schreibziel) { schreibt = false }
                     Button("Schritt für Schritt lösen") { beginnen(eingabe) }
                         .disabled(eingabe.isEmpty)
                         .frame(minHeight: 44)
@@ -54,7 +55,7 @@ struct BruchwerkstattView: View {
                 }
 
                 if let rechnung {
-                    Bruchweg(rechnung: rechnung, neu: anzeigen) { ziel in
+                    Bruchweg(rechnung: rechnung, schreibziel: $schreibziel, neu: anzeigen) { ziel in
                         abschnitt = ziel
                         sprung += 1
                     }.id("bruch-weg-\(versuch)")
@@ -90,6 +91,12 @@ struct BruchwerkstattView: View {
                 }
             }
         }
+        .sheet(item: $schreibziel) { ziel in
+            Wertblatt(ziel.art, titel: ziel.titel) { text in
+                guard phase == .active, schreibziel?.id == ziel.id else { return }
+                ziel.eingabe.wrappedValue = text
+            }
+        }
         .navigationTitle("Bruchwerkstatt")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: phase) { if phase == .background { leeren() } }
@@ -105,6 +112,7 @@ struct BruchwerkstattView: View {
     }
 
     private func leeren() {
+        schreibziel = nil
         schreibt = false
         eingabe = ""
         fehler = nil
@@ -112,6 +120,7 @@ struct BruchwerkstattView: View {
     }
 
     private func anzeigen(_ neu: Bruchwerkstatt) {
+        schreibziel = nil
         schreibt = false
         fehler = nil
         eingabe = neu.aufgabe
@@ -175,6 +184,7 @@ private enum Bruchstart: String, CaseIterable {
 @MainActor
 private struct Bruchweg: View {
     let rechnung: Bruchwerkstatt
+    @Binding var schreibziel: BruchEingabe.Ziel?
     let neu: (Bruchwerkstatt) -> Void
     let zeige: (String) -> Void
     @State private var spuren = [Bruchspur]()
@@ -260,7 +270,8 @@ private struct Bruchweg: View {
 
     private func schritt(_ index: Int) -> some View {
         Section {
-            SchrittProbieren(schritt: rechnung.schritte[index], letzter: index + 1 == rechnung.schritte.count) { stand in
+            SchrittProbieren(schritt: rechnung.schritte[index], letzter: index + 1 == rechnung.schritte.count,
+                             schreibziel: $schreibziel) { stand in
                 guard nummer == index, let beendet = stand.abgeschlossen(eingeteilt: eingeteilt) else { return }
                 spuren.append(beendet)
                 eingeteilt = erweitert
@@ -315,6 +326,7 @@ private struct Bruchweg: View {
 private struct SchrittProbieren: View {
     let schritt: Bruchwerkstatt.Schritt
     let letzter: Bool
+    @Binding var schreibziel: BruchEingabe.Ziel?
     let weiter: (Bruchspur) -> Void
     @State private var eingabe = ""
     @State private var meldung: Bruchwerkstatt.Schritt.Rückmeldung?
@@ -361,7 +373,7 @@ private struct SchrittProbieren: View {
             .submitLabel(.done)
             .onSubmit { prüfen(eingabe) }
             .accessibilityIdentifier("bruch-antwort")
-        BruchEingabe(eingabe: antwort, aufgabe: false)
+        BruchEingabe(eingabe: antwort, aufgabe: false, ziel: $schreibziel) { schreibt = false }
         Button("Schritt prüfen") { prüfen(eingabe) }
             .frame(minHeight: 44)
             .accessibilityIdentifier("bruch-pruefen")

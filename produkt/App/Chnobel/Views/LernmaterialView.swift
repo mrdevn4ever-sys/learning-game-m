@@ -1,3 +1,4 @@
+import InputKit
 import PencilKit
 import SwiftUI
 import TaskEngine
@@ -531,9 +532,12 @@ struct LernlektionView: View {
 
 struct Lernnotiz {
     var text = ""
-    var blatt: PKDrawing?
+    var skizze = FreieSkizze<PKStroke>()
+    var blatt: PKDrawing? {
+        skizze.striche.isEmpty ? nil : PKDrawing(strokes: skizze.striche)
+    }
     var hatInhalt: Bool {
-        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || blatt?.strokes.isEmpty == false
+        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || skizze.kannZurück
     }
 }
 
@@ -545,37 +549,132 @@ struct Lernentwurf: View {
     var tastatur: FocusState<Bool>.Binding? = nil
     @FocusState private var lokal: Bool
     @State private var offen = false
-    @State private var nummer = 0
+    @State private var löschen: UUID?
+    @Environment(\.scenePhase) private var phase
+
+    private var schreibbar: Bool { offen && !schreibgeschützt && phase == .active }
+
+    private func tastaturSchliessen() {
+        if let tastatur { tastatur.wrappedValue = false } else { lokal = false }
+    }
 
     var body: some View {
-        DisclosureGroup("Schreiben oder zeichnen", isExpanded: $offen) {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Du kannst auch laut antworten. Dein Entwurf bleibt hier, bis du diese Aufgabe verlässt.")
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                tastaturSchliessen()
+                if offen { notiz.skizze.wechseln() }
+                offen.toggle()
+            } label: {
+                HStack {
+                    Label("Schreiben oder zeichnen", systemImage: "pencil.and.outline")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Image(systemName: offen ? "chevron.up" : "chevron.down").accessibilityHidden(true)
+                }.frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.borderless)
+                .accessibilityLabel("Schreiben oder zeichnen")
+                .accessibilityIdentifier("lernen-entwurf-oeffnen")
+                .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+            if offen {
+                Text(schreibgeschützt ? "Du kannst deinen Entwurf hier nochmals anschauen."
+                    : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dein Entwurf bleibt nur bei dieser Aufgabe.")
                     .font(.callout).foregroundStyle(.secondary)
                 TextField("Deine Idee", text: $notiz.text, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
+                    .writingToolsBehavior(.disabled)
                     .focused(tastatur ?? $lokal)
                     .accessibilityIdentifier("lernen-entwurf")
                     .disabled(schreibgeschützt)
+                if (tastatur ?? $lokal).wrappedValue {
+                    Button("Tastatur schliessen") { tastaturSchliessen() }
+                        .frame(minHeight: 44).accessibilityIdentifier("lernen-entwurf-fertig")
+                }
                 if mitSchreibknopf && !notiz.text.isEmpty {
                     Schreibknopf(text: notiz.text, titel: "Text ins Schreibheft mitnehmen")
                 }
-                Ziffernfeld(original: notiz.blatt) { wert in notiz.blatt = wert }
-                    .id(nummer).frame(height: 210).frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                    .accessibilityLabel("Platz zum Zeichnen")
-                    .allowsHitTesting(!schreibgeschützt)
-                    .disabled(schreibgeschützt)
-                if !schreibgeschützt {
-                    Button("Entwurf leeren") { notiz = Lernnotiz(); nummer += 1 }
-                        .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
-                }
-            }.padding(.vertical, 8)
+                zeichenfläche
+                if !schreibgeschützt { werkzeuge }
+            }
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
         .privacySensitive()
+        .onChange(of: schreibgeschützt) {
+            notiz.skizze.wechseln()
+            löschen = nil
+            if schreibgeschützt { tastaturSchliessen() }
+        }
+        .onChange(of: phase) {
+            if phase != .active { löschen = nil; tastaturSchliessen() }
+        }
+    }
+
+    private var zeichenfläche: some View {
+        let id = notiz.skizze.fassung
+        return AngepasstesZiffernfeld(original: notiz.blatt, breit: true) { wert in
+            guard id == notiz.skizze.fassung, schreibbar, löschen == nil,
+                  wert != (notiz.blatt ?? PKDrawing()) else { return }
+            notiz.skizze.zeichnen(wert.strokes, von: id, erlaubt: schreibbar)
+        }
+        .id(id)
+        .frame(maxWidth: 560, maxHeight: 350)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14).strokeBorder(Color.secondary, lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .accessibilityLabel("Platz zum Zeichnen")
+        .accessibilityValue(Text(notiz.skizze.beschreibung))
+        .accessibilityIdentifier("lernen-skizze")
+        .allowsHitTesting(schreibbar)
+        .disabled(schreibgeschützt)
+    }
+
+    private var werkzeuge: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(notiz.skizze.beschreibung).font(.callout)
+                .accessibilityIdentifier("lernen-striche")
+            ViewThatFits(in: .horizontal) {
+                HStack { richtungen }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading) { richtungen }
+            }
+            Button("Entwurf leeren", role: .destructive) {
+                guard schreibbar else { return }
+                tastaturSchliessen()
+                löschen = notiz.skizze.fassung
+            }
+            .disabled(notiz.text.isEmpty && !notiz.skizze.kannZurück && !notiz.skizze.kannVor)
+            .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
+            .alert("Entwurf leeren?", isPresented: Binding(
+                get: { löschen != nil },
+                set: { if !$0 { löschen = nil } }
+            ), presenting: löschen) { id in
+                Button("Behalten", role: .cancel) { löschen = nil }
+                Button("Entwurf löschen", role: .destructive) {
+                    guard schreibbar, id == notiz.skizze.fassung else { return }
+                    notiz = Lernnotiz()
+                    löschen = nil
+                }
+            } message: { _ in
+                Text("Dein Text und alle Striche auf diesem Blatt verschwinden. Das kannst du nicht rückgängig machen.")
+            }
+        }.buttonStyle(.bordered)
+    }
+
+    @ViewBuilder private var richtungen: some View {
+        Button {
+            guard schreibbar else { return }
+            notiz.skizze.zurück()
+        } label: {
+            Label("Strich zurück", systemImage: "arrow.uturn.backward").frame(minHeight: 44)
+        }.disabled(!notiz.skizze.kannZurück).accessibilityIdentifier("lernen-strich-zurueck")
+        Button {
+            guard schreibbar else { return }
+            notiz.skizze.vor()
+        } label: {
+            Label("Wiederherstellen", systemImage: "arrow.uturn.forward").frame(minHeight: 44)
+        }.disabled(!notiz.skizze.kannVor).accessibilityIdentifier("lernen-strich-vor")
     }
 }
 

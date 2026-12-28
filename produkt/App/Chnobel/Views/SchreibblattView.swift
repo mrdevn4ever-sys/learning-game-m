@@ -268,10 +268,11 @@ struct ZeichenLesetaste: View {
 struct AngepasstesZiffernfeld: View {
     let original: PKDrawing?
     var breit = false
+    var hausaufgabe = false
     let changed: (PKDrawing) -> Void
 
     var body: some View {
-        let breite: CGFloat = breit ? 320 : 220
+        let breite: CGFloat = hausaufgabe ? 240 : (breit ? 320 : 220)
         let höhe: CGFloat = breit ? 200 : 220
         GeometryReader { platz in
             let faktor = min(platz.size.width / breite, platz.size.height / höhe)
@@ -305,6 +306,11 @@ struct Ziffernfeld: UIViewRepresentable {
 
     func updateUIView(_ uiView: PKCanvasView, context: Context) {
         context.coordinator.changed = changed
+    }
+
+    static func dismantleUIView(_ uiView: PKCanvasView, coordinator: Coordinator) {
+        uiView.delegate = nil
+        coordinator.changed = { _ in }
     }
 
     @MainActor

@@ -26,6 +26,8 @@ struct HausaufgabenView: View {
     @State private var aktion: Aktion?
     @State private var generation = UUID()
     @State private var zeichnung: PKDrawing?
+    @State private var skizzeOffen = false
+    @AccessibilityFocusState private var skizzenfokus: Bool
     @State private var themen: [Lernlektion]?
     @State private var sucht = false
     @State private var suche = UUID()
@@ -51,15 +53,21 @@ struct HausaufgabenView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                werkzeuge
-                sachfragen
-                ablage
-                auftrag
-                ziel
-                themenwahl
-                entwürfe
-                sichern
+            ScrollViewReader { liste in
+                List {
+                    werkzeuge
+                    sachfragen
+                    ablage
+                    auftrag
+                    ziel
+                    themenwahl
+                    entwürfe
+                    sichern
+                }
+                .onChange(of: skizzeOffen) {
+                    guard skizzeOffen, phase == .active else { return }
+                    liste.scrollTo("haus-skizzenbereich", anchor: .center)
+                }
             }
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Hausaufgaben")
@@ -298,20 +306,28 @@ struct HausaufgabenView: View {
     private var entwürfe: some View {
         Section {
             feld("Mein erster Weg", $blatt.weg, "haus-weg", 600)
-            DisclosureGroup("Meine Skizze") {
-                Text("Zeichne hier mit dem Finger oder Stift. Du kannst deine Idee auch in Worten erklären.")
-                let id = generation
-                Ziffernfeld(original: zeichnung) { bild in
-                    guard id == generation, phase == .active, !beschäftigt else { return }
-                    zeichnung = bild
-                    blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
-                }.id(id).frame(width: 240, height: 220)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .accessibilityLabel("Platz für deine eigene Skizze")
+            Button {
+                guard phase == .active, !beschäftigt else { return }
+                schreibt = nil
+                skizzeOffen.toggle()
+                if !skizzeOffen { generation = UUID() }
+            } label: {
+                Label(skizzeOffen ? "Meine Skizze zuklappen" : "Meine Skizze öffnen",
+                      systemImage: skizzeOffen ? "chevron.up" : "pencil.tip")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("haus-zeichnen")
+            .accessibilityValue(blatt.skizze == nil ? "Noch leer" : "Skizze vorhanden")
+            if skizzeOffen {
+                Text("Zeichne mit dem Finger oder Stift. Du kannst deine Idee auch in «Mein erster Weg» beschreiben.")
+                skizzenfeld.id("haus-skizzenbereich")
                 if blatt.skizze != nil {
                     Button("Skizze entfernen", role: .destructive) { aktion = .skizze }
+                        .accessibilityIdentifier("haus-skizze-entfernen")
                 }
-            }.accessibilityIdentifier("haus-zeichnen")
+            }
             if let wort = blatt.schlüssel { Text(wort.plan.kontrolle).font(.headline) }
             feld("Mein zweiter Weg", $blatt.fassung, "haus-fassung", 600)
             if let vergleich = blatt.vergleich {
@@ -323,6 +339,27 @@ struct HausaufgabenView: View {
         } footer: {
             Text("Chnobel vergleicht die Wörter. Ob dein Weg oder deine Zeichnung fachlich passt, prüfst du mit jemandem zusammen.")
         }
+    }
+
+    private var skizzenfeld: some View {
+        let id = generation
+        return AngepasstesZiffernfeld(original: zeichnung, hausaufgabe: true) { bild in
+            guard id == generation, skizzeOffen, phase == .active, !beschäftigt, bild != zeichnung else { return }
+            zeichnung = bild
+            blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
+        }
+        .id(id)
+        .frame(maxWidth: 240, maxHeight: 220)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 2)
+                .allowsHitTesting(false).accessibilityHidden(true)
+        }
+        .accessibilityLabel("Platz für deine eigene Skizze")
+        .accessibilityIdentifier("haus-skizze")
+        .accessibilityHint("Du kannst auch in «Mein erster Weg» schreiben.")
+        .accessibilityFocused($skizzenfokus)
+        .onAppear { if skizzeOffen { skizzenfokus = true } }
     }
 
     private func speicherknopf(_ id: String) -> some View {
@@ -386,6 +423,7 @@ struct HausaufgabenView: View {
             }
         }
         sucheLöschen()
+        skizzeOffen = false
         generation = UUID()
         zeichnung = bild
         blatt = neu

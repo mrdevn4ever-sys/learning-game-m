@@ -48,7 +48,7 @@ struct WertblattTaste: View {
 }
 
 @MainActor
-private struct Wertblatt: View {
+struct Wertblatt: View {
     private struct Spur {
         let id = UUID()
         var bild: PKDrawing?
@@ -115,6 +115,7 @@ private struct Wertblatt: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         Text(titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("wert-ziel")
                         Text(anleitung)
                         übersicht
                         bedienung
@@ -288,6 +289,7 @@ private struct Wertblatt: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.indigo, lineWidth: 2).allowsHitTesting(false) }
             .accessibilityLabel("Schreibfläche für Feld \(i + 1)")
+            .accessibilityHint("Schreibe hier oder wähle ein Zeichen auf dem Tastenfeld.")
             .accessibilityIdentifier("wert-stift")
             if handschrift {
                 ZeichenLesetaste(titel: "Zeichen lesen", bestätigt: blatt.current.confirmed) {
@@ -310,6 +312,7 @@ private struct Wertblatt: View {
                 blatt.drawingChanged(at: i)
             }.frame(minHeight: 44).accessibilityIdentifier("wert-leeren")
             Button("Zum Tastenfeld") { zeige(.block) }.frame(minHeight: 44)
+                .accessibilityIdentifier("wert-zu-tasten")
         }.frame(maxWidth: .infinity).id(Ziel.stift)
     }
 
@@ -355,6 +358,7 @@ private struct Wertblatt: View {
             .disabled(blatt.current.choice == nil || blatt.current.confirmed)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("wert-bestaetigen")
             Button("Zur Schreibfläche") { zeige(.stift) }.frame(minHeight: 44)
+                .accessibilityIdentifier("wert-zu-stift")
             Button("Zu allen Feldern") { zeige(.folge) }.frame(minHeight: 44)
         }.frame(maxWidth: .infinity).id(Ziel.block)
     }

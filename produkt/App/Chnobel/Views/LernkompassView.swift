@@ -287,8 +287,19 @@ struct TageszieleView: View {
                         Text("Alle Fächer").tag(nil as Reisefach?)
                         ForEach(heft.fächer, id: \.self) { f in Text(f.titel).tag(Optional(f)) }
                     }.accessibilityIdentifier("tag-fach")
-                    Toggle("Nur fällige Wiederholungen", isOn: $wiederholen)
-                        .accessibilityIdentifier("tag-wiederholen")
+                    Button {
+                        wiederholen.toggle()
+                    } label: {
+                        Label("Nur fällige Wiederholungen",
+                              systemImage: wiederholen ? "checkmark.square.fill" : "square")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityAddTraits(wiederholen ? .isSelected : [])
+                    .accessibilityHint(Text(wiederholen ? "Zeigt wieder alle Aufgaben für deine Auswahl."
+                                            : "Zeigt nur Aufgaben, die du jetzt wiederholen kannst."))
+                    .accessibilityIdentifier("tag-wiederholen")
                 } header: {
                     Text("\(heft.kanton.rawValue) · \(heft.stufe). Klasse")
                 } footer: {
@@ -300,9 +311,15 @@ struct TageszieleView: View {
                     }
                 } else if alle.isEmpty {
                     Text("Die Tagesziele konnten nicht geladen werden. Die übrigen Bereiche bleiben verfügbar.")
-                } else {
+                } else if wiederholen {
                     Text("Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. Du kannst auch frei üben.")
                         .accessibilityIdentifier("tag-leer")
+                    Button("Jetzt frei üben") { wiederholen = false }
+                        .frame(minHeight: 44)
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("tag-frei")
+                } else {
+                    Text("Für dieses Fach gibt es hier noch kein Tagesziel. Wähle ein anderes Fach.")
                 }
                 if passend.count > 1 {
                     Section("Ein anderes Thema wählen") {
@@ -390,8 +407,10 @@ struct TageszieleView: View {
                 } label: {
                     Label("Zum Übungsweg · " + plan.teil.titel, systemImage: plan.teil.symbol)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.borderedProminent)
+                .accessibilityHint("Du siehst zuerst den Vorschlag. Die Aufgabe beginnt erst, wenn du sie öffnest.")
                 .accessibilityIdentifier("tag-kurz-anders")
             }
         }

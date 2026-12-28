@@ -647,39 +647,42 @@ private struct WissensprobeView: View {
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
 
+    private enum Ziel: Hashable { case tipp, meldung }
+    @AccessibilityFocusState private var fokus: Ziel?
+
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    Text(probe.frage).font(.title3.bold()).lineSpacing(4)
-                        .accessibilityAddTraits(.isHeader).accessibilityIdentifier("wissen-fall")
-                    Zielton(text: probe.lesetext, fach: .nmg, freigegeben: true,
-                            kennung: "wissen-fall-ton", anfragen: {})
-                        .buttonStyle(.borderless).id(probe.lesetext)
-                } header: {
-                    Text(probe.karte.titel)
-                }
-                if let antwort = probe.antwort {
-                    Section {
-                        Text(probe.meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
-                        Text(antwort).font(.title3).accessibilityIdentifier("wissen-fall-antwort")
-                        begründung
-                        if let frage = probe.gegenfrage {
-                            Text(frage).lineSpacing(4).accessibilityIdentifier("wissen-fall-gegenfrage")
+            ScrollViewReader { scroll in
+                ScrollView {
+                    // Der kurze Fall bleibt vollständig aufgebaut. Ein nachträglich
+                    // verfügbarer Ton darf die Quellenzeile nicht verdrängen.
+                    VStack(alignment: .leading, spacing: 18) {
+                        auftrag
+                        if let antwort = probe.antwort {
+                            ergebnis(antwort)
+                        } else {
+                            auswahl
                         }
-                        Button { anwenden() } label: {
-                            Label("Jetzt selbst ausprobieren", systemImage: "hand.draw").frame(minHeight: 44)
-                        }.accessibilityIdentifier("wissen-fall-anwenden")
+                        Text("Eigenes Beispiel von Chnobel zur Quelle dieser Karte. Deine Wahl bleibt nur hier und zählt nicht für deinen Lernstand.")
+                            .font(.footnote).foregroundStyle(.secondary)
                     }
-                } else {
-                    auswahl
+                    .frame(maxWidth: 680, alignment: .leading).padding()
+                    .frame(maxWidth: .infinity)
                 }
-                Section {
-                    Text(probe.karte.herkunft).font(.footnote).accessibilityIdentifier("wissen-fall-quelle")
-                } footer: {
-                    Text("Eigenes Beispiel von Chnobel zur Quelle dieser Karte. Deine Wahl bleibt nur hier und zählt nicht für deinen Lernstand.")
+                .onChange(of: probe) { vorher, jetzt in
+                    let ziel: Ziel
+                    if jetzt.mitTipp && !vorher.mitTipp {
+                        ziel = .tipp
+                    } else if jetzt.fertig || (jetzt.stand == .nochmals && jetzt.wahl == nil) {
+                        ziel = .meldung
+                    } else {
+                        return
+                    }
+                    scroll.scrollTo(ziel, anchor: .top)
+                    fokus = ziel
                 }
             }
+            .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Deine Idee")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -690,6 +693,43 @@ private struct WissensprobeView: View {
         }
     }
 
+    private var auftrag: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(probe.karte.titel).font(.subheadline.bold())
+            Text(probe.frage).font(.title3.bold()).lineSpacing(4)
+                .accessibilityAddTraits(.isHeader).accessibilityIdentifier("wissen-fall")
+            Text(probe.karte.herkunft).font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("wissen-fall-quelle")
+            Zielton(text: probe.lesetext, fach: .nmg, freigegeben: true,
+                    kennung: "wissen-fall-ton", anfragen: {})
+                .buttonStyle(.bordered).id(probe.lesetext)
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private var meldung: some View {
+        Text(probe.meldung).font(.headline)
+            .accessibilityFocused($fokus, equals: .meldung).id(Ziel.meldung)
+            .accessibilityIdentifier("wissen-fall-stand")
+    }
+
+    private func ergebnis(_ antwort: String) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            meldung
+            Text(antwort).font(.title3).accessibilityIdentifier("wissen-fall-antwort")
+            begründung
+            if let frage = probe.gegenfrage {
+                Text(frage).lineSpacing(4).accessibilityIdentifier("wissen-fall-gegenfrage")
+            }
+            Button { anwenden() } label: {
+                Label("Jetzt selbst ausprobieren", systemImage: "hand.draw").frame(minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("wissen-fall-anwenden")
+        }
+    }
+
     @ViewBuilder private var begründung: some View {
         if let grund = probe.erklärung {
             Text(grund).lineSpacing(4).accessibilityIdentifier("wissen-fall-grund")
@@ -697,13 +737,17 @@ private struct WissensprobeView: View {
     }
 
     private var auswahl: some View {
-        Section {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Welche Antwort passt?").font(.headline).accessibilityAddTraits(.isHeader)
             if probe.stand == .nochmals {
-                Text(probe.meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
+                meldung
                 begründung
             }
             if let tipp = probe.tipp {
-                Label(tipp, systemImage: "lightbulb").accessibilityIdentifier("wissen-fall-tipp")
+                Label(tipp, systemImage: "lightbulb")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($fokus, equals: .tipp).id(Ziel.tipp)
+                    .accessibilityIdentifier("wissen-fall-tipp")
             }
             ForEach(probe.möglichkeiten.indices, id: \.self) { i in
                 let gewählt = probe.wahl == i
@@ -713,7 +757,13 @@ private struct WissensprobeView: View {
                             .foregroundStyle(Color.accentColor).accessibilityHidden(true)
                         Text(probe.möglichkeiten[i]).multilineTextAlignment(.leading)
                     }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(12).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay {
+                        if gewählt {
+                            RoundedRectangle(cornerRadius: 14).strokeBorder(Color.accentColor, lineWidth: 3)
+                        }
+                    }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -729,9 +779,8 @@ private struct WissensprobeView: View {
             }
             Button("Lösung zeigen") { probe.aufdecken() }
                 .frame(minHeight: 44).accessibilityIdentifier("wissen-fall-loesung")
-        } header: {
-            Text("Welche Antwort passt?")
         }
+        .buttonStyle(.bordered).controlSize(.large)
     }
 }
 

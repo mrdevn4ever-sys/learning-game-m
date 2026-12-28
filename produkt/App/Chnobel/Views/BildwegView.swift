@@ -326,20 +326,30 @@ struct BildwegView: View {
             Bildbeispiel(spiel: r.spiel, gruppe: r.gruppe)
         }
         vorlage(k, hilfe: r.hilfe).id("vorlage-\(r.nummer)-\(r.position)")
+        // Der Tipp ersetzt seinen Auslöser unmittelbar beim Auftrag.
+        // Erst die gespeicherte Hilfe ändert die Karte und den Fokus.
         if r.hilfe {
-            Text(k.tipp).font(.headline)
+            Label(k.tipp, systemImage: "lightbulb.fill")
+                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityLabel(Text(k.tipp))
                 .accessibilityFocused($fokus, equals: .hilfe).id(Sprung.hilfe)
                 .accessibilityIdentifier("bildweg-hinweis")
+        } else {
+            Button { senden(.hilfe) } label: {
+                Label("Zeig es mir", systemImage: "lightbulb.fill")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .accessibilityHint("Zeigt einen Tipp direkt bei der Aufgabe.")
+            .accessibilityIdentifier("bildweg-hilfe")
         }
         hörbar(k.sprechtext, fach: k.spiel.sprache, id: "auftrag",
                 titel: k.spiel.sprache == .deutsch && k.spiel != .wort(.deutsch) ? "Auftrag hören" : "Wort hören",
                 anfordern: !r.vorlesen)
         optionen(r, k)
-        if !r.hilfe {
-            Button { senden(.hilfe) } label: {
-                Label("Zeig es mir", systemImage: "lightbulb.fill").frame(minHeight: 44)
-            }.buttonStyle(.bordered).accessibilityIdentifier("bildweg-hilfe")
-        }
         Button { senden(.prüfen) } label: {
             Label("Meine Wahl prüfen", systemImage: "checkmark.circle.fill").font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 48)
