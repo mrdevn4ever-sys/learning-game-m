@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from beleg import TON, ergebnis, lesen, sammeln, tonpruefung, ui_verlauf
 from lauf import ausfuehren, befehl, beobachten, stand
-from plan import (ANZAHL, FOLGEN, GRUPPEN, LESETIPP, REGISTRIERT, filterliste,
+from plan import (erweiterung, zeitwerte, ANZAHL, FOLGEN, GRUPPEN, LESETIPP, REGISTRIERT, filterliste,
                   inventory, kennzahlen, verteilen)
 
 IPAD = "00000001-2222-3333-4444-555555555555"
@@ -64,6 +64,23 @@ class Folgen(unittest.TestCase):
         self.assertEqual(sum(z["lesetipp"] for z in zahlen), 1)
         self.assertTrue(all(4 <= z["nativ"] <= 13 and 14 <= z["ui"] <= 24 for z in zahlen))
         self.assertTrue(all(z["mitFehler"] <= 2 and z["mitAbbruch"] <= 1 for z in zahlen))
+
+    def test_weitere_zeitquellen_ohne_doppelzaehlung(self):
+        neu, auffällig = erweiterung()
+        alt, fehler, _ = zeitwerte()
+        self.assertEqual((len(alt), len(neu), len(auffällig)), (69, 142, 25))
+        self.assertTrue(set(alt) <= set(neu))
+        self.assertEqual(len(auffällig | fehler), 26)
+        zahlen = list(kennzahlen(self.folgen))
+        self.assertEqual(sum(z["mitZusatzfehler"] for z in zahlen), 15)
+        self.assertEqual(sum(z["alleFehler"] for z in zahlen), 26)
+        self.assertEqual(sum(z["alleZeitwerte"] for z in zahlen), 142)
+        self.assertTrue(all(z["mitZusatzfehler"] <= 2 and z["alleFehler"] <= 3 for z in zahlen))
+
+    def test_manipulierte_zeiten_abgelehnt(self):
+        with patch.object(Path, "read_bytes", return_value=b'{"zeilen":[]}'):
+            with self.assertRaisesRegex(ValueError, "Andere Zeitquelle"):
+                erweiterung()
 
     def test_filter_unabhaengig_aufloesen(self):
         for f in self.folgen:
@@ -213,7 +230,7 @@ class Folgen(unittest.TestCase):
                     jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
                 os.environ["FOLGENBELEGE"] = json.dumps(jobs)
                 ausfuehren(0)
-                self.assertIn("{'swiftdata': 46, 'ui': 183}", bericht.getvalue())
+                self.assertIn("{'swiftdata': 46, 'ui': 187}", bericht.getvalue())
                 os.environ["GITHUB_RUN_ATTEMPT"] = "2"
                 with self.assertRaises(ValueError):
                     ausfuehren(0)

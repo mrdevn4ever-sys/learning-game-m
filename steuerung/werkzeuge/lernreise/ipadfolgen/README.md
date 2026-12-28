@@ -1,12 +1,14 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle a47a998](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a47a9982a988928c6bd3ca2143e2d9eaf85d19cd) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’358 Paketfälle und 229 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 183 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle 1fc57b4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’370 Paketfälle und 233 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 187 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
 Zwei frühere Jobs brachen nach je 305 Minuten ab. Die [erste Beobachtung](../../../../docs/lehrplan/ipad-d476ff6-b23fde2.json) enthält 66 abgeschlossene Oberflächenfälle und die [zweite](../../../../docs/lehrplan/ipad-87b835d-b23fde2.json) enthält 57. Zusammen gibt es 69 unterschiedliche gemessene Fälle. Elf davon scheiterten mindestens einmal. Beim zweiten Lauf gab Xcode nach dem Start der nächsten App während 7’876 Sekunden nichts mehr aus. Das sagt nichts über die fachliche Richtigkeit der Textaufgabe.
 
-Der Plan bildet pro UI-Fall das Maximum der beobachteten Zeiten. Unbeobachtete und zuvor fehlgeschlagene Fälle erhalten mindestens sechs Minuten als Gewicht, abgebrochene mindestens 15 Minuten. Er legt zuerst die schwersten Blöcke ab und verteilt Fehlerfälle möglichst gleichmässig. Die zehn ausdrücklich registrierten Methoden der Klasse Phase0UITests bleiben gemeinsam. Die Gewichte sind keine Laufzeitgarantie. Der lokale Beobachter beendet einen Xcode-Prozess nach 30 Minuten ohne Ausgabe als Fehler. Das Zeitlimit für eine Gruppe bleibt bei 305 Minuten. Kein abgebrochener Teil ergibt einen positiven Nachweis.
+Die [zusätzliche Auswertung](../../../../docs/lehrplan/ipad-zeitwerte-115.json) enthält elf beendete Jobs in damals noch wartenden Abläufen. Sieben dieser Jobs lieferten 354 abgeschlossene UI-Testmeldungen zu 142 unterschiedlichen Methoden. Darin sind 25 Methoden mit Fehler enthalten, 15 davon kommen zur bisherigen Fehlerliste hinzu. Der Lauf auf 87b835d ist in beiden Auswertungen sichtbar. Die Vereinigung führt jeden Namen nur einmal und enthält 26 unterschiedliche Fehlermeldungen auf Methodenebene. Die vier Paketjobs tragen keine UI-Zeiten bei.
+
+Der Plan bildet pro UI-Fall das Maximum der beobachteten Zeiten. Unbeobachtete und zuvor fehlgeschlagene Fälle erhalten mindestens sechs Minuten als Gewicht, abgebrochene mindestens 15 Minuten. Er verteilt zuerst die beiden abgebrochenen Fälle, die bisher bekannten und dann die zusätzlich festgestellten Fehler. Innerhalb jeder Gruppe haben die zeitaufwendigsten Fälle Vorrang. Jeder Teil enthält höchstens zwei der elf ursprünglichen und höchstens zwei der 15 zusätzlichen Fälle, insgesamt höchstens drei verschiedene Fehlerfälle. Alle bisherigen Grenzen für die Anzahl von Tests pro Gruppe bleiben erhalten. Die zehn ausdrücklich registrierten Methoden der Klasse Phase0UITests bleiben gemeinsam. Die Gewichte sind keine Laufzeitgarantie. Der lokale Beobachter beendet einen Xcode-Prozess nach 30 Minuten ohne Ausgabe als Fehler. Das Zeitlimit für eine Gruppe bleibt bei 305 Minuten. Kein abgebrochener Teil ergibt einen positiven Nachweis.
 
 Die 13 globalen Swift-Tests bleiben gemeinsam im ersten Teil. Er wählt ihr Modul und schliesst alle vier benannten Suites aus, deren Fälle in den übrigen acht Teilen laufen. Jeder Teil enthält mindestens einen Fall aus beiden Gruppen. Der vollständige ungeteilte Integrationslauf bleibt separat erforderlich.
 
@@ -18,7 +20,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" a47a9982a988928c6bd3ca2143e2d9eaf85d19cd
+git -C "$werkzeug" worktree add --detach "$ordner/app" 1fc57b42ed9740f8e78fffe844fe7ca24a419415
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"

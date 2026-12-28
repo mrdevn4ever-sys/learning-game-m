@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "a47a9982a988928c6bd3ca2143e2d9eaf85d19cd"
-INVENTAR = "19ecca9ec2df03436ad3efacb06c32e723d75628aba8db938805fe3c5ff2372c"
-ANZAHL = {"packages": 1358, "swiftdata": 46, "ui": 183}
+STAND = "1fc57b42ed9740f8e78fffe844fe7ca24a419415"
+INVENTAR = "af8280bd93e21e73c61fae1ba538f2961b25b79e52ddfd21c2bf965540730ce8"
+ANZAHL = {"packages": 1370, "swiftdata": 46, "ui": 187}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
@@ -52,15 +52,40 @@ def zeitwerte():
     return zeiten, fehler, abbruch
 
 
+def erweiterung():
+    # Nur die verdichteten Messwerte, kein Geräteprotokoll und keine
+    # Antworten. Die Blob-ID bindet auch die Herkunft der Messwerte.
+    daten = (BERICHTE / "ipad-zeitwerte-115.json").read_bytes()
+    objekt = b"blob %d\0" % len(daten) + daten
+    verlange(hashlib.sha1(objekt, usedforsecurity=False).hexdigest() ==
+             "18007215d0681b709d8c2e5985d3d67a360d4732", "Andere Zeitquelle")
+    bericht = json.loads(daten)
+    zeiten, fehler = {}, set()
+    for z in bericht["zeilen"]:
+        name = "ChnobelUITests." + z["name"].replace("/", ".")
+        verlange(name not in zeiten and type(z["maxMS"]) is int and z["maxMS"] > 0
+                 and 0 <= z["fehlgeschlagen"] <= z["beendet"], "Messwerte")
+        zeiten[name] = z["maxMS"]
+        if z["fehlgeschlagen"]:
+            fehler.add(name)
+    verlange(len(zeiten) == 142 and len(fehler) == 25, "Unvollständige Messreihe")
+    return zeiten, fehler
+
+
 def verteilen(daten):
     soll = binden(daten)
     zeiten, fehler, abbruch = zeitwerte()
+    weitere, auffällig = erweiterung()
+    for name, ms in weitere.items():
+        zeiten[name] = max(ms, zeiten.get(name, 0))
+    zusätzlich = auffällig - fehler
+    verlange(len(zusätzlich) == 15, "Frühere Abweichungen")
     namen = {r["id"] for r in soll["ui"]}
     verlange((set(zeiten) | abbruch | {LESETIPP}) <= namen, "Zeitquelle passt nicht")
     # Grössere der beobachteten Dauern, mindestens sechs Minuten für ungesehene
     # oder fehlgeschlagene Fälle. Kein Testlimit und keine Laufzeitprognose.
     def gewicht(name):
-        return max(zeiten.get(name, 360000), 360000 if name in fehler else 0,
+        return max(zeiten.get(name, 360000), 360000 if name in fehler | zusätzlich else 0,
                    900000 if name in abbruch else 0)
 
     sonder = [r for r in soll["ui"] if not r["name"].startswith("test")]
@@ -79,9 +104,22 @@ def verteilen(daten):
     folgen.extend({"swiftdata": gebunden[i::FOLGEN - 1], "ui": []} for i in range(FOLGEN - 1))
     zeit = [0] * FOLGEN
     risiko = [0] * FOLGEN
-    for block in sorted(bloecke, key=rang):
-        heikel = any(r["id"] in fehler | abbruch for r in block)
-        index = min(range(FOLGEN), key=lambda i: (risiko[i] if heikel else 0, zeit[i], i))
+    def kategorie(block):
+        ids = {r["id"] for r in block}
+        if ids & abbruch:
+            return 0
+        if ids & fehler:
+            return 1
+        return 2 if ids & zusätzlich else 3
+
+    # Zuerst die zwei Abbrüche getrennt verteilen. Die beiden Gruppen
+    # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
+    grenze = (ANZAHL["ui"] + FOLGEN - 1) // FOLGEN
+    for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
+        heikel = kategorie(block) < 3
+        platz = [i for i in range(FOLGEN) if len(folgen[i]["ui"]) + len(block) <= grenze]
+        verlange(platz, "Zusammenhängender Testblock passt in keine Folge")
+        index = min(platz, key=lambda i: (risiko[i] if heikel else 0, zeit[i], i))
         folgen[index]["ui"].extend(block)
         zeit[index] += -rang(block)[0]
         risiko[index] += int(heikel)
@@ -116,11 +154,15 @@ def filterliste(folge):
 
 def kennzahlen(folgen):
     zeiten, fehler, abbruch = zeitwerte()
+    weitere, auffällig = erweiterung()
     for n, f in enumerate(folgen, 1):
         namen = {r["id"] for r in expected_rows(f["ui"])}
         yield {"folge": n, "inventar": hashwert(f), "ui": len(namen),
                "nativ": len(expected_rows(f["swiftdata"])),
                "mitZeit": len(namen & set(zeiten)), "mitFehler": len(namen & fehler),
+               "mitZusatzfehler": len(namen & (auffällig - fehler)),
+               "alleFehler": len(namen & (auffällig | fehler)),
+               "alleZeitwerte": len(namen & (set(zeiten) | set(weitere))),
                "mitAbbruch": len(namen & abbruch), "lesetipp": LESETIPP in namen}
 
 
