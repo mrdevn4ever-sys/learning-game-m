@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Hilfen zu allen zweiten Aufgaben am 28. Dezember 2026
+
+Aktueller Produktstand [8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-8fd9d2b.md). Keine Freigabe.
+
+- [Alle 1’405 zweiten Aufgaben](../docs/lehrplan/stationsweg.md) haben einen eigenen Hinweis und einen Teilschritt. Bei einer Änderung von Code oder Wortlaut darf die App kein früheres Beispiel anwenden. Der [Zusatzabgleich](../docs/lehrplan/wechselhilfen-8fd9d2b.json) prüft 2’810 verschiedene Texte, beide Kantonsregister und die Zahl der Aufträge je Fach und Klasse. 1’157 Aufgaben sind gemeinsam, je 124 sprachbezogene Aufträge gehören zum jeweiligen Kanton.
+- Die [Ablaufprüfungen](../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift) vergleichen bei allen Zuordnungen die sichtbaren Hinweise mit den Teilen für die Sprachausgabe. Hinzu kommen die Trennung der beiden Versuche beim erneuten Laden, fremde oder veraltete Zuordnungen, fehlende Felder, doppelte Codes und Beispiele mit konkreten Ausgangsdaten.
+- [1’143 Pakettests in 131 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236266368/job/161535157109). 410 Swift-Dateien wurden auf Syntax geprüft. Die beiden offenen Handschriftproben, 129 Wiederherstellungs- und 656 Referenzprüfungen bestanden. Drei der 554 ursprünglichen Prüfungen beanstanden weiterhin die Abweichungen vom alten Quellstand.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) prüft zusätzlich zum vollständigen Lauf mit 207 nativen Fällen die Zuordnung von 33 Bedienfällen einschliesslich der [14 früheren iPad-Befunde](../docs/lehrplan/geraetecheck.md). Für die Abnahme bleiben die Ergebnisse, unabhängige Kontrollen und der verarbeitete interne TestFlight-Build erforderlich.
+
 ## Erneuter Versuch und Schutz der Notizen am 28. Dezember 2026
 
-Aktueller Produktstand [d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-d91b3c0.md). Keine Freigabe.
+Früherer Produktstand [d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-d91b3c0.md). Keine Freigabe.
 
 - [Erneuter Versuch](../docs/lehrplan/stationsweg.md) auch ausserhalb der ersten drei fälligen Stationen. Die frühere Lösung bleibt vor der Wahl verborgen, einschliesslich der Vorlesefassung. Bereits offene Versuche werden nicht doppelt gezählt. Einschätzungen der beiden Versuche bleiben getrennt. Die erste Vorlage nennt die Ausgangsdaten, die ergänzende Erklärung verlangt die zweite Hilfe.
 - Vor dem Sperren eines Forschungsfelds lässt sich eine beanstandete Eingabe korrigieren oder entfernen. Leere Felder bleiben zulässig. Beim Wechsel aus einer Forschungsstation mit ungesicherter Notiz kann das Kind bleiben. Bei einem Schreibfehler des Reisejournals bleibt das Blatt zum getrennten Sichern erhalten. Die [Konfliktprobe](../produkt/Packages/Tests/TaskEngineTests/ForscherheftTests.swift) prüft zwei konkurrierende Änderungen und die Trennung vom Bericht. [Prüfrunden am Gerät](../docs/lehrplan/geraetecheck.md) bleiben offen.

@@ -1,6 +1,6 @@
 # Zweite Aufgabe und Wiederholung in den Lernstationen
 
-[Produktstand d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e) · [Abgleich der Stationsquellen und Register](stationsabgleich-d91b3c0.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
+[Produktstand 8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027) · [Abgleich der Stationsquellen und Register](stationsabgleich-8fd9d2b.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
 
 ## Ein zweiter Versuch mit verdecktem Vergleich
 
@@ -14,6 +14,53 @@ Das eigene Blatt bietet mehrere Wege.
 - Erst **Vergleich öffnen** zeigt den möglichen Weg. Nach dem Auslassen ist keine positive Selbsteinschätzung möglich. Das Blatt lässt sich immer ohne Einschätzung abschliessen. Der bisherige direkte Weg **Selbst vergleichen** bleibt ebenfalls verfügbar.
 
 **Hier weitermachen** führt zum begonnenen Blatt mit seinen Hilfen und der bewussten Wahl zurück. Vor dem Aufdecken bleiben Vergleich und frühere Rückmeldung auch beim Wiedereinstieg geschlossen. Der Text selbst und die Zeichnung verschwinden beim Verlassen oder im Hintergrund. Der Bericht hält gewählte Form, Hilfen, Vergleich und freiwillige Angaben getrennt von der Kontrollfrage fest. Die App beurteilt weder die freie Antwort noch die Ausführung.
+
+## Zwei Hilfen zur eigenen Aufgabe
+
+Die [1’405 Aufgaben](../../produkt/Packages/Sources/TaskEngine/Wechselhilfen.swift) enthalten je zwei eigene Hinweise. Der erste lenkt die Aufmerksamkeit auf ein Merkmal der Aufgabe. Der zweite zeigt einen möglichen Teilschritt. Die Hinweise werden nacheinander geöffnet. Das Kind kann auch ohne Hilfe seinen eigenen Weg festhalten und anschliessend den Vergleich aufdecken.
+
+| Aufgabe | Erster Tipp | Nächster Schritt |
+|---|---|---|
+| MA.1.A.3.f · Eine Bühne hat zehn gleich grosse Felder. 4/5 der Felder sind beleuchtet. In zwei der hellen Felder erlischt das Licht. Welcher Bruch der Bühne bleibt beleuchtet? | Wie viele Felder sind ein Fünftel der ganzen Bühne? | Teile den Zehnerstreifen in fünf gleiche Gruppen. Färbe vier Gruppen und streiche dann zwei einzelne helle Felder. |
+| MA.2.C.4.g · Zeichne denselben Raum mit 1 cm für 1 m. Vergleiche die Länge des Regals auf beiden Plänen. | Das Lesezimmer ist acht Meter lang und sechs Meter breit. Das Regal misst vier Meter. | Auf dem ersten Plan steht ein Zentimeter für zwei Meter. Zeichne dieselbe Regalstrecke daneben im neuen Massstab. |
+| MI.2.2.d · Lege die Schrittweite auf 2 fest. Beginne auf 3 und führe dieselbe Regel zweimal aus. | Ist die Startzahl wirklich kleiner als drei? | Unter drei gehst du um die Schrittweite vor, sonst genau eins zurück. Prüfe vor jedem Pfeil die aktuelle Zahl. |
+| NMG.8.3.e · Ein neues Lesedeck würde Schilf verdrängen. Nebenan steht eine leere Terrasse. Schlage eine Lösung für Leseplätze und Schilf vor. | Welche Fläche ist bereits für Menschen gebaut? | Zeichne die beiden möglichen Leseorte ein. Prüfe, wo Sitzplätze und Schilf nebeneinander bestehen können. |
+| FS1E.1.A.1.b · Ändere die Anweisung. Lass die Mitspielfigur zuerst auf die Karte zeigen und dann den Ring aufheben. Sage beide Schritte auf Englisch. | Was soll die Figur nur zeigen und was soll sie aufheben? | Ordne jeder Bewegung einen Gegenstand zu. Beginne die Schritte mit «First» und «Then». |
+| FS2F.1.B.1.b · Lausche der Reihe «À la radio, on parle de golf et de boxe». Nenne zuerst das bekannte Medium, dann die beiden Sportarten. | Welche Quelle nennt die Wortgruppe vor dem Komma? | Höre zweimal auf das Wort nach «de». Welche Sportarten erkennst du am Klang? |
+| D.1.A.1.a · «Ich hebe den Hut hoch. Darunter sitzt ein Käfer», erzählt Lia. Spiele das Heben vor. Was sagst du zu Lia? | Was war unter dem Hut versteckt? | Hebe einen unsichtbaren Hut an. Schau darunter und rufe Lia zu, was du entdeckst. |
+| TTG.2.B.1.2d · Zeichne die flache Vorlage für ein doppelt so breites Etui bei gleicher Höhe. | Welche Kanten bestimmen die Breite des Etuis? | Lege zwei flache Vorlagen nebeneinander. Zeichne ihren gemeinsamen Umriss und markiere die Faltlinie. |
+| MU.3.A.1.d · Was macht aus dir bei den gleichen Tönen eine schwere Wolke? | Wie würde sich eine schwere Wolke bewegen? | Zeige dieselben Töne im Sitzen mit den Händen. Wie fühlt sich die Bewegung einmal federleicht und einmal schwer an? |
+| BS.3.C.1.3a · Was könnte Leni planen, falls der Weg länger besetzt bleibt? | Ist der Weg für Leni schon wieder frei? | Male den besetzten Weg. Wo bleibt Leni Platz? Wie erfährt die Gruppe von ihrem Plan? |
+| BG.1.A.1.b · Erfinde für einen Schulgang zwei Zeiten und zwei Blickwinkel. Was bleibt gleich? | Woran erkennst du den Gang von beiden Seiten? | Wähle etwas, das im Gang bleibt. Zeige es zu zwei verschiedenen Zeiten und wechsle dabei deinen Blickwinkel. |
+
+### Zuordnung zu den beiden Kantonsprofilen
+
+Die Zahlen in der Tabelle stehen für Aufträge mit jeweils zwei Hinweisen. Von den 1’281 Codes pro Kanton kommen 1’157 in beiden Profilen vor. Dazu kommen je 124 Aufträge für die beiden Fremdsprachen. Der [Abgleich der Hilfen](wechselhilfen-8fd9d2b.json) prüft die Git-Dateien, den genauen Aufgabentext, die Codes, die Titel und die Stationsklassen. Die Stufenlisten führen Zusammenleben und Umwelt fachübergreifend. Dafür gibt es hier keine zusätzliche Zählung.
+
+| Fach | Kanton | 1. | 2. | 3. | 4. | 5. | 6. | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Mathematik | LU und BE je | 42 | 30 | 27 | 24 | 29 | 29 | 181 |
+| Deutsch | LU und BE je | 35 | 30 | 22 | 20 | 21 | 20 | 148 |
+| Natur, Mensch, Gesellschaft | LU und BE je | 61 | 62 | 52 | 51 | 66 | 59 | 351 |
+| Medien und Informatik | LU und BE je | 6 | 6 | 3 | 4 | 14 | 8 | 41 |
+| Musik | LU und BE je | 28 | 29 | 19 | 18 | 17 | 17 | 128 |
+| Bewegung und Sport | LU und BE je | 35 | 35 | 31 | 33 | 17 | 15 | 166 |
+| Bildnerisches Gestalten | LU und BE je | 16 | 15 | 14 | 14 | 10 | 9 | 78 |
+| Textiles und Technisches Gestalten | LU und BE je | 14 | 15 | 9 | 12 | 8 | 6 | 64 |
+| Englisch | LU | 0 | 0 | 21 | 21 | 8 | 12 | 62 |
+| Französisch | LU | 0 | 0 | 0 | 0 | 36 | 26 | 62 |
+| Französisch | BE | 0 | 0 | 20 | 22 | 10 | 10 | 62 |
+| Englisch | BE | 0 | 0 | 0 | 0 | 34 | 28 | 62 |
+| **Alle erfassten Stationen** | LU | 237 | 222 | 198 | 197 | 226 | 201 | 1’281 |
+| **Alle erfassten Stationen** | BE | 237 | 222 | 197 | 198 | 226 | 201 | 1’281 |
+
+Die 2’810 Einzeltexte sind auch nach Vereinheitlichung von Gross- und Kleinschreibung und Satzzeichen verschieden. Kein vollständiger Vergleichstext wurde als Hilfe übernommen. Eine sprachliche Überschneidung mit der Aufgabe kann sinnvoll sein, etwa bei Schlüsselwörtern. Erst die inhaltliche Prüfung entscheidet, ob ein Hinweis zu viel verrät oder zu wenig hilft.
+
+### Laden, Vorlesen und Wiederholen
+
+Die App liest die Hilfen aus dem Paket auf dem Gerät. Sie legt keine zusätzlichen Texte im Lernprofil ab. Jede Zuordnung muss zu Code und Wortlaut des zweiten Auftrags passen. Bei einer Abweichung verwendet die App eine allgemeine Hilfe zum Fach. Der Test verlangt für den ausgelieferten Inhalt lückenlos passende Paare. Fehlende Felder, doppelte Codes, leere Texte und zwei identische Hinweise sind eigene Gegenproben.
+
+Der [Durchlauf über beide Register](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift) prüft zuerst das Blatt ohne Hilfe, dann den ersten Tipp und danach beide Hinweise. Die Vorlesefassung enthält nur die geöffneten Teile. In den Fremdsprachen sind 152 Abschnitte für die jeweilige Zielsprache markiert. Die Speicherprobe lädt das Blatt mit dem ersten Tipp neu. Beim erneuten Versuch nach einer Pause sind die Hilfen wieder zu. Der erste Versuch behält seine eigene Anzahl. Der Test der Textabschnitte belegt keine hörbare Ausgabe auf dem iPad.
 
 ## Nach einer Pause
 

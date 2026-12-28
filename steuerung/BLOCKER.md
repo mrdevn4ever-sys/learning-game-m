@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 8fd9d2b am 28. Dezember 2026
+
+Die [Zuordnung der 2’810 Hinweise](../docs/lehrplan/wechselhilfen-8fd9d2b.json) stimmt mit den 28 Stationsdateien und den zwei Registern überein. Eine unabhängige fachliche Prüfung der Verständlichkeit, des Schwierigkeitsgrads, der gesprochenen Fassungen und der Frage, ob ein Tipp eine Lösung vorwegnimmt, ist weiter erforderlich. Unterschiedliche Texte allein belegen keine Lernwirkung.
+
+Für [8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027) fehlt das Endergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162). Offen sind weiterhin die [Prüfungen am realen iPad](../docs/lehrplan/geraetecheck.md), die verdeckten Handschriftgruppen und die unabhängige Prüfung der 13 Kriterien. Der eigene Lauf des [vorangehenden Stands d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241) kann diesen Nachweis nicht ersetzen.
+
+[521 bestehende und 829 zusätzliche Testdefinitionen](../docs/lehrplan/erhaltung-8fd9d2b.json) und [189, 169 und 158 weitere Commits](../docs/lehrplan/vergleich-8fd9d2b.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Sperren der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-8fd9d2b.md) verlangen die externe Bindung von Quellen und Änderungen. Getrennte Prüf- und Freigabeidentitäten, bestätigter Zugang zu App Store Connect, passendes Signierprofil, signiertes Archiv und bestätigte Apple-Verarbeitung sind offen. Keine Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand d91b3c0 am 28. Dezember 2026
 
 Für [d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e) fehlt das Endergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241). Im [älteren Lauf 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) meldeten bei der Sichtung sieben Gruppen Fehlschläge. Die Ursache je Fall ist aus dem Gruppenstatus allein nicht bestimmbar. Die neue Diagnose trennt die ergänzenden Gruppen und gewährt längere Laufzeiten. Die vollständige Prüfung mit 207 nativen Fällen, Zeitgrenzen, Identitätsvergleich und Kontrolle der Laufzeitwarnungen bleiben erhalten.
