@@ -1,5 +1,25 @@
 # Blocker
 
+## Entwicklungsstand 1fc57b4 am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Wiederholungen](../docs/lehrplan/wiederblick.md) · [Kontrolllauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319030075/job/161808702434)
+
+### Zwei korrigierte Testabläufe
+
+Im [ersten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52316143515/job/161798784357) liess der neue Deutschtest die Entscheidung zwischen Hören und Lesefassung aus. Er fordert nun im ersten Teil den Hörtext an und wählt im zweiten Teil die Lesefassung. Ein weiterer Test erwartete nach dem Aufholen der Uhr weiterhin einen gesperrten Werkstatttermin. Er trennt jetzt den Rücksprung, das Erreichen der bisherigen Zeit und das ausdrückliche Zurücksetzen der Termine. Der unsichere Stationsabstand bleibt in allen drei Fällen offen. Der [erneute Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52317693695/job/161804115086) bestand alle 1’370 Pakettests.
+
+### Was die Mac-Protokolle zeigen
+
+Bei der [Abfrage um 14.34 Uhr UTC](../docs/lehrplan/ipad-zeitwerte-115.json) meldeten 40 ältere Abläufe insgesamt «queued». Unter ihren einzelnen Jobs waren 119 wartend, vier aktiv und elf beendet. Aus dem Gesamtstatus eines Ablaufs lässt sich kein Stillstand aller Mac-Jobs ableiten. Sieben Jobs ergaben mit den zwei bereits ausgewerteten Läufen insgesamt [26 verschiedene früher fehlgeschlagene UI-Methoden](../docs/lehrplan/geraetecheck.md). Vier weitere Jobs brachen bei der alten Stimmprobe ab. Diese Ergebnisse gehören zu anderen Produktständen.
+
+Die aktuelle Fassung präzisiert unter anderem die Rückkehr aus dem Hausaufgabenblatt, den Wechsel zwischen Schreibfeldern und den Fokus bei überlagerten Ansichten. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-1fc57b4.json) enthalten je 20 oder 21 Oberflächenfälle und insgesamt 46 Speicher- und Tonfälle. Jede Gruppe enthält zwei oder drei der 26 früheren Fehlerfälle. Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181/job/161809341996) wartete bei der Abfrage ohne zugewiesenen Mac. Für den neuen Stand sind weder die geteilte Diagnose noch der ungeteilte Pflichtlauf bestanden.
+
+### Weitere Freigabesperren
+
+Von [554 ursprünglichen Prüfungen](../docs/lehrplan/betriebsnachweis-1fc57b4.md) bestanden 551. Zwei Prüfungen erwarten den historischen App-Baum und eine die frühere Änderungsliste. [257, 237 und 226 zusätzliche Commits](../docs/lehrplan/vergleich-1fc57b4.json) gegenüber Basis, Heft und Werkzeugstand. Die unabhängige Bindung mit externen Prüfwerten, Nachweis und Quittung gemäss [ADR 0011](../docs/adr/0011-externe-revisionsbindung.md) fehlt. Die [Ausnahme für Speicherdateien](../docs/adr/0012-geraeteproben-und-lernheft.md) bleibt unverändert.
+
+Die unabhängige fachliche Prüfung aller elf Bereiche, die verdeckten Handschriftfälle, Bedienung, Ton, Barrierefreiheit, Datenschutz und Betrieb auf echten Geräten bleiben offen. Apple-Mitgliedschaft und Verträge sind unbestätigt. Die Zugänge für Signierung und App Store Connect sind nicht als nutzbar belegt. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build. Kein Upload, keine Einladungen, keine Veröffentlichung.
+
 ## Entwicklungsstand a47a998 am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a47a9982a988928c6bd3ca2143e2d9eaf85d19cd) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Forscherfälle](../docs/lehrplan/forscherfaelle.md) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312418088/job/161786063086)

@@ -2,6 +2,8 @@
 
 **Lernreise → Hier weitermachen** führt zur zuletzt bearbeiteten offenen Aufgabe im gewählten Bildprofil, Kanton und Schuljahr. Unter **Weitere offene Aufgaben** stehen die übrigen Unterbrüche. Ab sieben Einträgen lässt sich die Liste nach dem angezeigten Titel durchsuchen. Ein Wechsel der Klasse oder des Kantons ändert die Liste. Er löscht keine Arbeit. Die Schaltflächen für normale Fachstarts und die bisherigen Kartenpausen bleiben erhalten.
 
+Über [Heute wiederholen](wiederblick.md) sind die fälligen Aufgaben der einzelnen Hefte erreichbar. Wer den ersten Satz eines Satzpaars schon verglichen hat, findet den zweiten dort unter «Weiter».
+
 ## Was nach dem Schliessen wieder erscheint
 
 | Einstieg | Gespeicherter Stand | Was das Kind noch selbst macht |

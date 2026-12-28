@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Startseite und fällige Aufgaben am 28. Dezember 2026
+
+Aktueller Produktstand [1fc57b4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-1fc57b4.md) · [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181). Keine Freigabe.
+
+- [Heute wiederholen](../docs/lehrplan/wiederblick.md) zeigt passende Vorschläge nach Fach, Klasse und Kanton. Die Liste trennt den begonnenen zweiten Satz von den Wiederholungen. Werkstatttermine und eine pausierte Kartenrunde bleiben erreichbar. Die Anzeige kommt ohne ein zusätzliches Antwortjournal aus.
+- Die [Lernreise](../produkt/App/Chnobel/Views/LernreiseView.swift) führt direkt zur Offline-Suche, zu Hausaufgaben und Lernbeispielen. «Zusammenleben und Umwelt» öffnet Geschichten und Module. Bei grosser Bedienungsschrift stehen die Tasten untereinander.
+- [1’370 Pakettests in 156 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52317693695/job/161804115086), davon zwölf neue Prüfungen zu allen 120 Fachwegen, 248 Satzpaaren und weiteren Wechseln. 472 Swift-Dateien statisch gelesen, 112 App-Werkzeugtests und 255 Lernwerkzeugtests bestanden. Das [Textinventar](../docs/lehrplan/textinventar.md) zählt 64’032 Stellen in 99 Katalogen mit Metadaten.
+- [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319030075/job/161808702434) mit den beiden kantonalen Registern, 181 Mathematikpaaren, 148 Deutschpaaren, 248 Wortkarten und 72 Forscherfällen. Der [Abgleich der 25 Ersatzkarten und 64 Jahresaufträge](../docs/lehrplan/auftragsbezug.md) und die Gegenproben sind bestanden. Die pädagogische Tiefe jeder Kompetenz bleibt unabhängig zu beurteilen.
+- [Nachzählung früherer Apple-Jobs](../docs/lehrplan/ipad-zeitwerte-115.json) mit 15 weiteren fehlgeschlagenen Methoden. [26 frühere Fehler und vier neue Fälle](../docs/lehrplan/geraetecheck.md) sind am aktuellen Stand zu prüfen. [19 Prüfungen der Aufteilung und Auswertung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319030075/job/161808702434) bestanden. Der [erste Job des neuen Laufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181/job/161809341996) wartete bei der Abfrage auf einen Mac. Die drei historischen Konflikte und die externen Nachweise bleiben offen. Kein signierter oder bei Apple verarbeiteter Build.
+
 ## 72 zusätzliche Forscherfälle am 28. Dezember 2026
 
 Aktueller Produktstand [a47a998](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a47a9982a988928c6bd3ca2143e2d9eaf85d19cd). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-a47a998.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265). Keine Freigabe.

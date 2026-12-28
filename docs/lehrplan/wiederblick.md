@@ -1,0 +1,31 @@
+# Was möchtest du heute lernen?
+
+[App 1fc57b4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415) · [Startseite](../../produkt/App/Chnobel/Views/LernreiseView.swift) · [Regeln für die Auswahl](../../produkt/Packages/Sources/TaskEngine/Wiederblick.swift)
+
+## Auf der Startseite
+
+- **Stell eine Frage.** Gib zum Beispiel «Mond» ein. Lies die kurze Erklärung, schau dir die Quelle an und probiere die Aufgabe dazu. Die [Suche](fragehilfe.md) liest das lokale Wissensheft. Sie hat eine begrenzte Themenauswahl.
+- **Hausaufgaben.** Öffne das [Hausaufgabenblatt](hausaufgaben.md) für eine eigene Frage oder Rechnung. Für den Bruchweg kannst du dir einen Tipp holen oder die Streifen anschauen.
+- **Lernen mit Beispielen.** Wähle ein Fach und ein Thema. Du kannst erst ein Beispiel ansehen, dann einen Schritt mitmachen und selbst etwas probieren.
+- **Fächer und Themen.** Der Kanton und die Klasse bestimmen die Auswahl. In der dritten Klasse erscheint in Luzern Englisch und in Bern Französisch. Über «Zusammenleben und Umwelt» findest du pro Klasse zwei [Geschichten](geschichten.md) mit unterschiedlichen Standpunkten.
+- **Heute wiederholen.** Öffne die Liste, wenn du etwas nochmals ausprobieren möchtest. Die ersten Vorschläge wechseln das Fach, solange es weitere Fächer mit offenen Vorschlägen gibt. Mit «Mehr zeigen» kommen bis zu sechs weitere dazu. Über «Alle Fächer» kannst du ein Fach auswählen.
+
+## Warum steht diese Aufgabe hier?
+
+| Beispiel | Was dabei geschieht |
+|---|---|
+| Du hast einen Forscherfall mit Hilfe gelöst. | Beim [geprüften Beispiel](../../produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift) kannst du nach einem Tag die Spur noch einmal ansehen. Es beginnt ein neuer Versuch. Die frühere Wahl wird dabei nicht übernommen. |
+| Du hast den ersten englischen Satz bereits gelegt und verglichen. | «Weiter» bringt dich nach einem Neustart zum zweiten Satz. Den schreibst du selbst. In der Übersicht steht kein Lösungswort. |
+| Ein Wort fällt dir beim Schreiben schwerer als beim Lesen. | Das Heft führt Verstehen und Schreiben getrennt. Der Satz zu diesem Wort hat einen eigenen Verlauf. Wortkarten aus früheren Klassen können im bisherigen Vorrat derselben Sprache enthalten sein. |
+| Du hast eine Kartenrunde unterbrochen. | Die Pause hat Vorrang vor dem Start einer zweiten Wiederholungsrunde. Andere begonnene Arbeiten findest du auch über [Hier weitermachen](weiterlernen.md). |
+| Ein selbst gewählter Termin ist erreicht. | Die Schaltfläche «Meine Werkstätten» öffnet die Liste. Der Termin ist ein Wunsch zum Üben. Er sagt nichts über eine richtige Lösung aus. |
+
+## Was die Übersicht berücksichtigt
+
+Die Hefte berechnen die Abstände für Lektionschecks, Spielkarten, Kurzaufgaben, Stationen, Mathematik- und Deutschpaare, Forscherfälle sowie Wort- und Satzübungen. Die Übersicht liest diese Angaben. Bei geöffneter Liste wird die Uhrzeit jede Minute aktualisiert. Die App prüft ein ausgewähltes Einzelziel vor dem Öffnen erneut. Änderungen am Heft, ein Wechsel des Kantons oder eine andere Klasse können die Auswahl verändern.
+
+Bei unklarer Zeit zeigt die App einen Hinweis. Nach einem Rücksprung der Uhr kann ein selbst gesetzter Werkstatttermin wieder gelten, sobald die Uhr den früheren Stand erreicht. Ein unsicherer Abstand im Stationsheft bleibt in diesem Fall offen. Wer die Werkstattzeit ausdrücklich zurücksetzt, entfernt die bisherigen Termine. Die Übersicht führt keine eigene Antwortdatei. Die [Datenflüsse](../datenschutz/lernreise.md) der einzelnen Hefte gelten auch beim Einstieg über die Liste.
+
+## Was geprüft ist
+
+[Zwölf Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52317693695/job/161804115086) decken unter anderem 120 Fach- und Klassenwege in beiden Profilen, alle 248 Einstiege zum zweiten Satz, beide Wortkartenrichtungen, einen Neustart, Zeitsprünge und den Wechsel des Kantons ab. Sie prüfen die Auswahl im Lernmodell. Die [vier neuen Prüfungen der Oberfläche](geraetecheck.md) und die Bedienung mit VoiceOver, grosser Schrift und Tastatur sind am iPad zu bestätigen. Die Auswahl eines Termins ist kein Nachweis für einen Lernerfolg.

@@ -1,6 +1,6 @@
 # Offline nachfragen und vergleichen
 
-Der erste Band stammt vom 27. Dezember 2026, der zweite und dritte vom 28. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
+Der erste Band stammt vom 27. Dezember 2026, der zweite und dritte vom 28. Dezember 2026. In der [Lernreise](wiederblick.md) auf «Stell eine Frage» tippen. Die Suche ist auch über «Lernen mit Beispielen» erreichbar. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
 
 ## Zwei Begriffe in einer Frage
 
