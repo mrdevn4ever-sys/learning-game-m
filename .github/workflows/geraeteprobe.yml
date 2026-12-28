@@ -1,0 +1,107 @@
+name: Chnobel · Lernkatalog und Übernahme alter Hefte ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-katalog-102]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '4d66e8e50a05a70486d0894dd2e7c7a0e43fe38e'
+  STAND: '4d66e8e50a05a70486d0894dd2e7c7a0e43fe38e'
+jobs:
+  katalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4d66e8e50a05a70486d0894dd2e7c7a0e43fe38e'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lernzielabgleich mit acht Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          swift --version
+          mkdir "$RUNNER_TEMP/katalog"
+          docker run -i --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" -v "$RUNNER_TEMP/katalog:/ausgabe" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash -s <<'ENDE'
+          set -euo pipefail
+          swift --version
+          opts=(--package-path /code/produkt/Packages --scratch-path /ausgabe/build --jobs 4)
+          swift build "${opts[@]}" --target TaskEngine
+          b="$(swift build "${opts[@]}" --show-bin-path)"
+          shopt -s failglob
+          swiftc -swift-version 6 -I "$b/Modules" produkt/werkzeuge/lernreise/lernziele.swift "$b"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /ausgabe/aktive-wege
+          /ausgabe/aktive-wege > /ausgabe/aktiv.json
+          ENDE
+          PYTHONPATH=produkt/werkzeuge/lernreise python3 -B - "$RUNNER_TEMP/katalog/aktiv.json" <<'ENDE'
+          import json, sys, lernziele
+          from pathlib import Path
+          daten = json.loads(Path(sys.argv[1]).read_bytes(), object_pairs_hook=lernziele.eindeutig)
+          ergebnis = lernziele.prüfen(daten)
+          lernziele.gegenproben(daten)
+          ergebnis["erkannteGegenproben"] = 8
+          print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
+          ENDE
+          test -z "$(git status --porcelain)"
+      - name: Eingebettete Zuordnung zum Elternbericht
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          swift --version
+          python3 -B produkt/werkzeuge/lernreise/heimregister.py
+          test -z "$(git status --porcelain)"
+  heftwechsel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4d66e8e50a05a70486d0894dd2e7c7a0e43fe38e'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vorherige Hefte schreiben und im neuen Paket weiterverwenden
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run -i --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash -s <<'ENDE'
+          #!/usr/bin/env bash
+          # Aufruf im vollständigen Git-Arbeitsbaum. Kein Zugriff auf App- oder Profildaten.
+          set -euo pipefail
+          root="$PWD"
+          cd "$root"
+          basis="$(mktemp -d)"
+          trap 'rm -rf "$basis"' EXIT
+          mkdir "$basis/hefte" "$basis/alt"
+          git --no-replace-objects archive ebc4019c29bfb94fe2917785cf70d4398e988b3c produkt/Packages |
+              tar -x -C "$basis/alt"
+          for stand in alt neu; do
+              flags=()
+              paket="$root/produkt/Packages"
+              if [[ $stand == alt ]]; then
+                  paket="$basis/alt/produkt/Packages"
+                  flags=(-D VORHER)
+              fi
+              opts=(--package-path "$paket" --scratch-path "$basis/build-$stand" --jobs 4)
+              swift build "${opts[@]}" --target TaskEngine
+              b="$(swift build "${opts[@]}" --show-bin-path)"
+              swiftc -swift-version 6 ${flags[@]+"${flags[@]}"} -I "$b/Modules" \
+                  steuerung/werkzeuge/lernreise/Heftwechsel.swift \
+                  "$b"/{CoreDomain,TaskEngine,ObservationLog}.build/*.swift.o -o "$basis/lesen-$stand"
+              "$basis/lesen-$stand" "$basis/hefte"
+          done
+          ENDE
+          test -z "$(git status --porcelain)"
