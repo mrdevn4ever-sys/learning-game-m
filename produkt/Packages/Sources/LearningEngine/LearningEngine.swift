@@ -46,8 +46,7 @@ public enum LearningEngine {
         let result: Truth = state.answerCurrency == .yes
             ? (state.answer.map { $0.answer.value == DevelopmentTask.expectedResult ? .yes : .no } ?? .unknown)
             : .unknown
-        let moves = state.contributingMoves
-        let ownAction: Truth = moves.isEmpty ? .no : (moves.allSatisfy { $0.event.actor == .learner } ? .yes : .no)
+        let ownAction = state.learnerPlacement
         let complete: Truth = state.hasGap ? .unknown : .yes
         let ten: Truth = ClaimRule(id: "local.ten.represented", required: [state.isTenLayout ? .yes : .no, ownAction, complete]).decision
         let doubles: Truth = ClaimRule(id: "local.doubles.represented", required: [state.isDoublesLayout ? .yes : .no, ownAction, complete]).decision

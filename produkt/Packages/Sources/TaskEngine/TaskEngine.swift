@@ -74,8 +74,7 @@ public struct AttemptState: Sendable, Equatable {
     }
 
     mutating func anchorMaterialAction(_ event: Event, supportBefore: Truth) {
-        let ownLayout = isTenLayout && !contributingMoves.isEmpty &&
-            contributingMoves.allSatisfy { $0.event.actor == .learner }
+        let ownLayout = isTenLayout && learnerPlacement == .yes
         if event.actor == .learner {
             // Auch Rückkehr eines Anfangsplättchens und eigenes Undo sind neue Handlungen.
             // Eine eigene Handlung beendet die Suspension durch eine App-Handlung.
@@ -93,7 +92,8 @@ public struct AttemptState: Sendable, Equatable {
         } else if event.actor == .app {
             // App-Detour/App-Undo ist kein neuer Kind-Zug. Nur den unveränderten
             // Kind-Anker wieder sichtbar machen, nie mit heutiger Hilfe neu datieren.
-            if ownLayout, let anchor = retainedLearnerTenAnchor, anchor.positions == positions {
+            if case .actionUndone = event.payload, ownLayout,
+               let anchor = retainedLearnerTenAnchor, anchor.positions == positions {
                 currentTenAnchor = anchor
             } else {
                 currentTenAnchor = nil
@@ -112,6 +112,26 @@ public struct AttemptState: Sendable, Equatable {
     public var isDoublesLayout: Bool {
         items(in: .left).count == 7 && items(in: .right).count == 7 && items(in: .spare).count == 1 &&
         (1...7).allSatisfy { positions["b\($0)"] == .right }
+    }
+
+    /// Für das Zahlenbild zählen auch Plättchen an ihrem Ausgangsort.
+    /// Ein neuer Zug der App dorthin ist keine Rücknahme. Bei echtem Undo
+    /// entfernt das Replay vorher genau die referenzierte Bewegung.
+    public var learnerPlacement: Truth {
+        let changed = contributingMoves
+        guard let first = changed.first, changed.allSatisfy({ $0.event.actor == .learner }) else { return .no }
+        var examined = Set<String>()
+        for action in activeMoves.reversed() {
+            // Ein bereits abgeschlossener Umweg vor allen noch wirksamen
+            // Kindbeiträgen hat dieses Bild nicht hergestellt.
+            if action.event.sequence < first.event.sequence { break }
+            for item in action.move.items where examined.insert(item).inserted {
+                // Die App hat die derzeitige Position zuletzt hergestellt.
+                // Die Zuordnung des ganzen Bildes zum Kind bleibt offen.
+                if action.event.actor == .app { return .unknown }
+            }
+        }
+        return .yes
     }
 
     /// Nur die letzten wirksamen Bewegungen der jetzt umgelegten Plättchen.
