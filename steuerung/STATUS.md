@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Hier weitermachen am 28. Dezember 2026
+
+Aktueller Produktstand [8c83d24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8c83d244a8aae68aa96d2250ef443879175a59c6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [Offene Aufgaben](../docs/lehrplan/weiterlernen.md) in acht Bereichen sind in der aktiven Klasse und im aktiven Kanton direkt erreichbar. Ältere Unterbrüche bleiben zugänglich, ab sieben mit Titelsuche. Der Einstieg erzeugt keine Bewertung und keine zweite Datei.
+- 2’562 Stationsfälle, 42 Medienaufträge, 1’140 Übungsteile und 124 Jahresaufträge über zwei Kantone. Gemischte Hefte nach Neustart, Profil- und Klassenwechsel, vor- und zurückgestellte Gerätezeit, erneute Pause und Abschluss geprüft.
+- 1’060 Swift-Tests in 123 Suites lokal bestanden. Beide Ausführungsberichte gegen das Inventar geprüft. 387 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs-, acht Erhaltungs- und fünf zusätzliche Selektorprüfungen bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- Die [Apple-Diagnose 52202654201](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202654201) bindet 1’060 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 135 Oberflächentests. Fünf getrennte Proben zur Wiederaufnahme. [Geräteprüfung, unabhängige Abnahme und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Bilder entdecken am 28. Dezember 2026
 
-Aktueller Produktstand [4161ac0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4161ac078e8d48740abca98a7b012b8f2775fc8a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [4161ac0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4161ac078e8d48740abca98a7b012b8f2775fc8a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [48 Bildwörter in acht Gruppen](../docs/lehrplan/bildweg.md) mit 144 Beispielsätzen. Die [Bildtafel](../docs/lehrplan/bildwoerter.svg) zeigt die eigenen Vektormotive in drei Sprachen. Die App berücksichtigt die Klassen- und Kantonsauswahl.
 - Fünf Bildspiele für gleiches Motiv, gleiche Menge, Reihen, Wörter und Beschreibungen. Je sechs Bilder, eine begrenzte zusätzliche Runde bei Fehlern oder Bildhilfe. Ein Tonwunsch allein löst keine Zusatzaufgabe aus. Offene Auswahl, Hilfen und Abgabe bleiben nach Neustart unterscheidbar. Die Markierungen der einzelnen Zählpunkte bleiben flüchtig.
