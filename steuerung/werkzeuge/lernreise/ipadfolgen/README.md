@@ -1,6 +1,6 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’516 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’529 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
@@ -30,7 +30,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" c7f731a654821cf1ac9ac0b6d02590b23da567c0
+git -C "$werkzeug" worktree add --detach "$ordner/app" d1d48f5a65270f36a0c0f0cf50a71da9ca70263b
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
@@ -54,3 +54,5 @@ Die Tests prüfen den echten Quellstand, bauen jedoch künstliche Ergebnisbäume
 ## Zwei ältere, nach der Planung eingetroffene Läufe
 
 [Nachprüfung](nachpruefen.py) und [sieben zusätzliche Kontrollen](test_nachpruefen.py) vergleichen die 249 Zuordnungen mit der [belegten Verteilung auf 9c62e00](../../../../docs/lehrplan/ipad-zeitwerte-120.json). Die zwei abgebrochenen Läufe bringen drei früher nicht erfasste Fehlermethoden und zwei weitere Fälle ohne Abschluss. Die ältere Auswertung bleibt unverändert. Insgesamt sind 37 Methoden mit Fehler und fünf mit Unterbrechung nachzuprüfen. Die Einträge dürfen sich überschneiden. Keine der Zeitangaben ist ein Ergebnis für die neue App.
+
+Die [zusätzliche Kontrolle](unterbrueche.py) ordnet 66 gestartete Fälle aus [b707f60](../../../../docs/lehrplan/ipad-einzelproben-b707f60.json) zu. Aus allen bisherigen Quellen sind 39 Methoden mit Fehlern und 15 mit fehlendem Abschluss erfasst. Diese Mengen können sich überschneiden. Die ursprüngliche Aufteilung bleibt unverändert. Vier Gegenproben verändern jeweils eine Kennung, eine Dauer oder einen Status.
