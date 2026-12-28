@@ -238,6 +238,64 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("lernreise-bne", app).exists)
     }
 
+    @MainActor func testForscherfallFrueherNeustartBehaeltFristUndAuftrag() {
+        let app = start()
+        tippe("lernreise-forschen", app)
+        tippe("fall-spur-1-1-v1", app)
+        XCTAssertFalse(element("forschen-auftrag", app).exists)
+        tippe("forschen-aufdecken", app)
+        tippe("deuten-1", app)
+        tippe("begruenden-1", app)
+        tippe("forschen-vergleichen", app)
+        tippe("forschen-weiter", app)
+        tippe("folgen-0", app)
+        warteAufText("forschen-abstand", "einem Tag", app)
+        let termin = finde("forschen-termin", app).label
+        XCTAssertFalse(termin.isEmpty)
+        tippe("forschen-neu", app)
+        warteAufText("forschen-auftrag", "Suche einen Grund", app)
+        tippe("forschen-aufdecken", app)
+        XCTAssertTrue(finde("deuten-1", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        warteAufText("forschen-auftrag", "Suche einen Grund", app)
+        XCTAssertFalse(finde("deuten-1", app).isSelected)
+        XCTAssertFalse(finde("begruenden-0", app).isSelected)
+        tippe("deuten-1", app)
+        tippe("begruenden-0", app)
+        tippe("forschen-vergleichen", app)
+        tippe("forschen-weiter", app)
+        tippe("folgen-0", app)
+        warteAufText("forschen-abstand", "Wiederholung bleibt", app)
+        XCTAssertEqual(finde("forschen-termin", app).label, termin)
+    }
+
+    @MainActor func testForscherfallAuftragBeimZweitenFallOhneLoesung() {
+        let app = start()
+        tippe("lernreise-forschen", app)
+        tippe("fall-spur-1-1-v1", app)
+        for nr in 1...2 {
+            if nr == 2 { warteAufText("forschen-auftrag", "zweiten Fall", app) }
+            tippe("forschen-aufdecken", app)
+            tippe("deuten-1", app)
+            tippe("begruenden-0", app)
+            tippe("forschen-vergleichen", app)
+            tippe("forschen-weiter", app)
+            if nr == 1 {
+                tippe("folgen-1", app)
+                warteAufText("forschen-abstand", "einem Tag", app)
+                tippe("forschen-neu", app)
+            } else {
+                warteAufText("forschen-auftrag", "was gleich bleibt", app)
+                XCTAssertFalse(element("forschen-folgegrund", app).exists)
+                tippe("folgen-0", app)
+                warteAufText("forschen-abstand", "Wiederholung bleibt", app)
+            }
+        }
+    }
+
     @MainActor func testForscherfallEigeneAenderungBleibtBeimFortsetzenNachNeustart() {
         let app = start()
         tippe("lernreise-forschen", app)

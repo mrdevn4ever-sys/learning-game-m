@@ -395,7 +395,7 @@ struct TageszieleView: View {
                 }
             } else {
                 if plan.fällig {
-                    Text("Seit dem Abschluss ist laut Geräteuhr mindestens ein Tag vorbei.")
+                    Text("Die andere Aufgabe ist laut Geräteuhr jetzt dran.")
                         .accessibilityIdentifier("tag-kurz-faellig")
                 } else if let t = plan.ab {
                     Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted() +

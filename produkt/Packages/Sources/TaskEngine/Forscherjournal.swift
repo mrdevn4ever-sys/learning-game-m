@@ -69,6 +69,44 @@ public struct Forscherjournal: Sendable, Equatable {
         case übertragen(Int)
     }
 
+    /// Eine Arbeitsweise für den nächsten Versuch. Es werden weder
+    /// frühere Antworten noch die richtige Auswahl vorweggenommen.
+    public enum Auftrag: Equatable, Sendable, CaseIterable {
+        case begründen, idee, beobachten, übertragen, selbstVersuchen, verändern
+
+        public var text: String {
+            switch self {
+            case .begründen: "Suche einen Grund für deine Idee. Sage «Ich denke das, weil …» und zeige die Stelle in der Spur."
+            case .idee: "Beginne beim Grund. Welche Idee erklärt er? Prüfe jede der drei Ideen einzeln."
+            case .beobachten: "Was steht schon am Anfang da? Was kommt beim Aufdecken neu dazu? Sage nur das Neue."
+            case .übertragen: "Achte beim zweiten Fall auf die Änderung. Sage erst, was gleich bleibt und was sich ändert."
+            case .selbstVersuchen: "Sag zuerst mit eigenen Worten, was du denkst. Danach kannst du dir einen Tipp holen."
+            case .verändern: "Denk dir nach dem Aufdecken eine andere Spur aus. Welche Idee würde dann passen?"
+            }
+        }
+    }
+
+    public struct Termin: Equatable, Sendable {
+        public enum Anlass: Sendable { case erster, früher, verkürzt, wiederholt }
+        public let ab: Int64
+        public let bald: Bool
+        public let anlass: Anlass
+
+        public func hinweis(jetzt: Int64) -> String {
+            if jetzt >= ab {
+                return anlass == .früher
+                    ? "Du hast vor dem Termin angefangen. Die geplante Wiederholung ist jetzt dran."
+                    : "Die Wiederholung ist jetzt dran."
+            }
+            switch anlass {
+            case .früher: return "Du hast vor dem Termin geübt. Die geplante Wiederholung bleibt."
+            case .verkürzt: return "Schau die Spur schon nach einem Tag wieder an."
+            case .erster, .wiederholt:
+                return bald ? "Vorschlag · nach einem Tag wiederholen" : "Vorschlag · nach drei Tagen wiederholen"
+            }
+        }
+    }
+
     public struct Blatt: Equatable, Sendable {
         public let id: Kennung
         public fileprivate(set) var runde: Forscherrunde
@@ -77,6 +115,37 @@ public struct Forscherjournal: Sendable, Equatable {
         public fileprivate(set) var start: Int64
         public fileprivate(set) var zeit: Int64
         fileprivate let reihenfolge: Int
+        public fileprivate(set) var auftrag: Auftrag?
+        fileprivate var bisher: Termin?
+        fileprivate var plan: Termin?
+
+        fileprivate var nächsterAuftrag: Auftrag {
+            guard let v = runde.erster else { return .beobachten }
+            switch v.abgleich {
+            case .nurIdee: return .begründen
+            case .nurGrund: return .idee
+            case .offen: return .beobachten
+            case .beides:
+                if runde.folgeErklärt || runde.folge != runde.fall.folgeindex { return .übertragen }
+                if v.spur == .nachErklärung || v.hilfen > 0 { return .selbstVersuchen }
+                if plan?.anlass == .früher, plan?.bald == true, let auftrag { return auftrag }
+                return .verändern
+            }
+        }
+
+        fileprivate mutating func planen() {
+            let neu = zeit + (kurzePause ? 86_400 : 259_200)
+            guard let alt = bisher else {
+                plan = Termin(ab: neu, bald: kurzePause, anlass: .erster)
+                return
+            }
+            if start >= alt.ab {
+                plan = Termin(ab: neu, bald: kurzePause, anlass: .wiederholt)
+            } else {
+                plan = Termin(ab: min(neu, alt.ab), bald: kurzePause || alt.bald,
+                              anlass: neu < alt.ab ? .verkürzt : .früher)
+            }
+        }
         public var fertig: Bool { runde.schritt == .rückblick }
 
         public var hinweis: String {
@@ -168,17 +237,23 @@ public struct Forscherjournal: Sendable, Equatable {
     public func blatt(_ id: Kennung) -> Blatt? {
         if let b = letzter(id.ort, id.fallID), b.id == id { return b }
         guard id == einstieg(id.ort, id.fallID), let f = Forscherfall.forschungsfall(id.fallID) else { return nil }
-        return Blatt(id: id, runde: Forscherrunde(f), start: 0, zeit: 0, reihenfolge: zähler + 1)
+        return Blatt(id: id, runde: Forscherrunde(f), start: 0, zeit: 0, reihenfolge: zähler + 1,
+                     auftrag: letzter(id.ort, id.fallID)?.nächsterAuftrag)
+    }
+
+    public func termin(_ ort: Reisekanton, _ id: String, jetzt: Int64) -> Termin? {
+        guard let b = letzter(ort, id), b.fertig, let t = b.plan, b.start > 0,
+              b.reihenfolge > grenze, jetzt >= uhr, jetzt >= b.zeit,
+              (1...253_402_300_799).contains(jetzt), t.ab <= 253_402_300_799 else { return nil }
+        return t
     }
 
     public func stand(_ ort: Reisekanton, _ id: String, jetzt: Int64) -> Stationsjournal.Stand {
         guard let b = letzter(ort, id) else { return .neu }
         if !b.fertig { return .offen }
-        let termin = b.zeit + (b.kurzePause ? 86_400 : 259_200)
-        guard b.start > 0, b.reihenfolge > grenze, jetzt >= uhr, jetzt >= b.zeit,
-              (1...253_402_300_799).contains(jetzt), termin <= 253_402_300_799 else { return .zeitUnklar }
-        if jetzt >= termin { return .fällig }
-        return b.kurzePause ? .nochmals : .warten(termin)
+        guard let t = termin(ort, id, jetzt: jetzt) else { return .zeitUnklar }
+        if jetzt >= t.ab { return .fällig }
+        return t.bald ? .nochmals : .warten(t.ab)
     }
 
     public func sortieren(_ liste: [Forscherfall], _ ort: Reisekanton, jetzt: Int64) -> [Forscherfall] {
@@ -212,6 +287,8 @@ public struct Forscherjournal: Sendable, Equatable {
             if let wahl, !f.vermutungen.indices.contains(wahl) { return false }
             r.vermuten(wahl)
             r.aufdecken()
+            // Das Aufdecken ist der erste bestätigte Schritt der Runde.
+            b.bisher = termin(kanton, f.id, jetzt: zeit)
             b.start = zeit
         case .hilfe(let stufe):
             guard r.schritt == .beobachten, stufe == r.hilfen + 1, stufe <= 2 else { return false }
@@ -243,6 +320,7 @@ public struct Forscherjournal: Sendable, Equatable {
         b.runde = r
         b.schritte = nummer
         b.zeit = zeit
+        if b.fertig { b.planen() }
         zähler += 1
         zuletzt[Ort(kanton: kanton, id: f.id)] = b
         if b.fertig { abschlüsse.append(b) }

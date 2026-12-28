@@ -72,6 +72,7 @@ public struct Freiheft: Sendable, Equatable {
         public fileprivate(set) var eindruck: Eindruck?
         public fileprivate(set) var abschluss: Int64?
         fileprivate var zeitabschnitt: Int?
+        fileprivate var beibehaltenerTermin: Int64?
         public var fertig: Bool { abschluss != nil }
         public var üben: Bool {
             abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhinweis || formhilfe || eindruck == .unsicher
@@ -157,9 +158,11 @@ public struct Freiheft: Sendable, Equatable {
     func nächsterTag(_ b: Blatt, jetzt: Int64) -> Int64? {
         let maximum: Int64 = 253_402_300_799
         guard let ende = b.abschluss, b.zeitabschnitt == epoche, b.epoche == epoche,
-              b.beginn > 0, ende >= b.beginn, ende <= maximum - 86_400,
+              b.beginn > 0, ende >= b.beginn, jetzt >= ende,
               (1...maximum).contains(jetzt), jetzt >= (letzteZeit ?? ende) else { return nil }
-        return ende + 86_400
+        let neu = ende + 86_400
+        let ab = min(neu, b.beibehaltenerTermin ?? neu)
+        return ab <= maximum ? ab : nil
     }
 
     public func hinweis(_ ziel: String, ort: Reisekanton, jetzt: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
@@ -168,6 +171,11 @@ public struct Freiheft: Sendable, Equatable {
         let weg = b.üben ? "Du kannst den Lösungsweg anschauen oder selbst noch einmal beginnen. " : ""
         guard let ab = nächsterTag(b, jetzt: jetzt) else {
             return weg + "Der Zeitabstand ist unklar. Du kannst frei üben."
+        }
+        if b.beibehaltenerTermin != nil {
+            return weg + (jetzt >= ab
+                ? "Du hast vor dem Termin angefangen. Die geplante Wiederholung ist jetzt dran."
+                : "Du hast vor dem Termin geübt. Die geplante Wiederholung bleibt.")
         }
         if b.üben {
             return weg + (jetzt >= ab ? "Laut Geräteuhr ist mindestens ein Tag vorbei." : "Probiere es nach einem Tag wieder.")
@@ -192,8 +200,12 @@ public struct Freiheft: Sendable, Equatable {
         let takt = epoche + ((zeit == 0 || zeit < (letzteZeit ?? 0)) ? 1 : 0)
         if schritt == .beginnen {
             guard id == nächste(id.ziel, ort: ort), letztes(id.ziel, ort: ort)?.fertig != false else { return false }
+            var neu = Blatt(id: id, frage: f, beginn: zeit, schonBearbeitet: gezeigt.contains(f.id), epoche: takt)
+            if let alt = letztes(id.ziel, ort: ort), let ab = nächsterTag(alt, jetzt: zeit), zeit < ab {
+                neu.beibehaltenerTermin = ab
+            }
             index[key] = blätter.count
-            blätter.append(Blatt(id: id, frage: f, beginn: zeit, schonBearbeitet: gezeigt.contains(f.id), epoche: takt))
+            blätter.append(neu)
             gezeigt.insert(f.id)
             gerätezeit(zeit)
             return true

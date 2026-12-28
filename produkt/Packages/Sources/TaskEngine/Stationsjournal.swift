@@ -312,7 +312,7 @@ public struct Stationsjournal: Equatable, Sendable {
             var beleg = Beleg(blatt: b, eingabe: e, passt: passt, zeit: zeit)
             // Eine schon vor der Frist begonnene Aufgabe gilt als freies Üben.
             // Eine Uhrkorrektur während der Arbeit löst die alte Verknüpfung.
-            if !beleg.frühWiederholen, let ab = b.frühererTermin, b.start < ab,
+            if let ab = b.frühererTermin, b.start < ab,
                zeitGültig(kanton, id.code, jetzt: zeit) {
                 beleg.beibehaltenerTermin = ab
             }

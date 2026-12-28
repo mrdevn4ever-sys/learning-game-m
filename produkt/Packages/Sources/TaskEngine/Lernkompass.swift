@@ -144,7 +144,10 @@ public struct Lernkompass: Equatable, Sendable {
                     intervall = min(intervall + 1, Lernkompass.abstände.count - 1)
                 }
                 let nächster = a.zeit + Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag
-                termin = nächster <= 253_402_300_799 ? nächster : nil
+                // Eine Hilfe kann einen langen Abstand verkürzen. War die
+                // Karte schon früher sichtbar, bleibt die kürzere Frist.
+                let ab = nachPause ? nächster : min(termin ?? nächster, nächster)
+                termin = ab <= 253_402_300_799 ? ab : nil
             }
             hilferunden = üben ? hilferunden + 1 : 0
             letzte = a

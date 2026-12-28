@@ -15,19 +15,22 @@ struct ForscherView: View {
     private var fall: Forscherfall { runde.fall }
 
     private let blatt: Forscherjournal.Blatt?
+    private let journal: Forscherjournal?
     private let senden: ((Forscherjournal.Zug) -> Void)?
     private let erneut: (() -> Void)?
 
     init(_ fall: Forscherfall) {
         _runde = State(initialValue: Forscherrunde(fall))
         blatt = nil
+        journal = nil
         senden = nil
         erneut = nil
     }
 
-    init(blatt: Forscherjournal.Blatt, senden: @escaping (Forscherjournal.Zug) -> Void,
+    init(blatt: Forscherjournal.Blatt, journal: Forscherjournal, senden: @escaping (Forscherjournal.Zug) -> Void,
          erneut: @escaping () -> Void) {
         self.blatt = blatt
+        self.journal = journal
         self.senden = senden
         self.erneut = erneut
         _runde = State(initialValue: blatt.runde)
@@ -132,7 +135,18 @@ struct ForscherView: View {
         }
     }
 
+    @ViewBuilder private func arbeitsweise(_ a: Forscherjournal.Auftrag) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Probiere es diesmal so", systemImage: "lightbulb")
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            Text(a.text).accessibilityIdentifier("forschen-auftrag")
+            ton("Auftrag hören", a.text)
+        }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+    }
+
     @ViewBuilder private func vermuten(_ scroll: ScrollViewProxy) -> some View {
+        if let a = blatt?.auftrag { arbeitsweise(a) }
         if fall.vorgriff { Text("Zum Schnuppern · Das kommt auch in einer höheren Klasse vor.").font(.callout) }
         karte("Was denkst du?", fall.vorwissen + "\n\n" + fall.einstieg + " " + fall.frage)
         Text("Du darfst raten oder gleich aufdecken. Hier gibt es kein Richtig oder Falsch.").font(.headline)
@@ -145,6 +159,7 @@ struct ForscherView: View {
 
     @ViewBuilder private func beobachten(_ scroll: ScrollViewProxy) -> some View {
         karte("Die neue Spur", fall.einstieg + "\n\n" + fall.beobachtung + "\n\n" + fall.frage)
+        if let a = blatt?.auftrag, a != .übertragen, runde.letzter == nil { arbeitsweise(a) }
         if let letzter = runde.letzter { Text(letzter.abgleich.text).font(.headline) }
         if let i = runde.vermutung {
             Text("Zuerst vermutet · " + fall.vermutungen[i]).font(.callout)
@@ -203,6 +218,7 @@ struct ForscherView: View {
 
     @ViewBuilder private func neuerFall(_ scroll: ScrollViewProxy) -> some View {
         karte("Was passt hier?", fall.folgefrage)
+        if blatt?.auftrag == .übertragen { arbeitsweise(.übertragen) }
         Text("Wähle eine Antwort. Danach siehst du die Erklärung.").font(.headline)
         wahl(fall.folgeideen, nil, "folgen") { i in
             ausführen(.übertragen(i), scroll)
@@ -233,8 +249,17 @@ struct ForscherView: View {
             if let blatt {
                 karte("Zum Weiterdenken", blatt.vertiefung)
                     .accessibilityIdentifier("forschen-denkfrage")
-                Text(blatt.kurzePause ? "Vorschlag · nach einem Tag wiederholen" : "Vorschlag · nach drei Tagen wiederholen")
-                    .font(.headline).accessibilityIdentifier("forschen-abstand")
+                TimelineView(.periodic(from: .now, by: 60)) { zeit in
+                    let jetzt = Int64(zeit.date.timeIntervalSince1970)
+                    let plan = journal?.termin(blatt.id.ort, blatt.id.fallID, jetzt: jetzt)
+                    Text(plan?.hinweis(jetzt: jetzt) ?? "Die Zeit ist unklar. Du kannst weiter üben.")
+                        .font(.headline).accessibilityIdentifier("forschen-abstand")
+                    if let t = plan, t.ab > jetzt {
+                        Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t.ab))
+                            .formatted(date: .abbreviated, time: .shortened))
+                            .font(.callout).accessibilityIdentifier("forschen-termin")
+                    }
+                }
                 Text("Dein erster Vergleich bleibt im Heft. Die Spur stammt aus der Geschichte. Wie du selbst erklärst, besprecht ihr miteinander.")
                 if fall.id.hasPrefix("spur-"), let s = Lernstation.finden(fall.code) {
                     Button(wissenskarte ? "Wissenskarte schliessen" : "Wissenskarte öffnen") {
@@ -350,7 +375,7 @@ struct Forscherliste: View {
         NavigationStack {
             Group {
                 if let id = auswahl, id.ort == ort, let b = journal.blatt(id), b.runde.fall.klasse == heft.stufe {
-                    ForscherView(blatt: b, senden: { zug in
+                    ForscherView(blatt: b, journal: journal, senden: { zug in
                         guard phase == .active, !beschäftigt, verfügbar else { return }
                         senden(.forschenV1(id, b.schritte + 1, zug))
                     }, erneut: { auswahl = journal.einstieg(ort, id.fallID) })
@@ -426,7 +451,8 @@ struct Forscherliste: View {
                             if stand == .offen, let b = journal.letzter(ort, f.id) {
                                 Text(b.hinweis).font(.callout)
                             }
-                            if case .warten(let zeit) = stand {
+                            if let t = journal.termin(ort, f.id, jetzt: jetzt), t.ab > jetzt {
+                                let zeit = t.ab
                                 Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
                                     .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
                             }
