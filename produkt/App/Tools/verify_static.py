@@ -202,6 +202,20 @@ def syntax_checks(files):
     return len(files)
 
 
+def registered_ui_count(source, manifest):
+    """Zusätzliche Phase-0-Methoden ohne test-Präfix, keine Laufzeitaussage."""
+    expected = [entry["name"] for entry in manifest["nativeRequiredTests"]["ui"]]
+    require(expected and len(set(expected)) == len(expected) and
+            not any(name.startswith("test") for name in expected), "UI-Manifest doppelt oder leer")
+    names = re.findall(r"@objc\s+func\s+(\w+)\s*\(\s*\)", source)
+    require(sorted(names) == sorted(expected), "Registrierte UI-Methoden unvollstaendig")
+    require(re.findall(r"#selector\((\w+)\)", source) == expected and
+            "override class var defaultTestSuite" in source and
+            "suite.addTest(Phase0UITests(selector:selector))" in source,
+            "UI-Selectorregistrierung stimmt nicht")
+    return len(names)
+
+
 def audit(use_parser=False):
     manifest = (PACKAGES / "Package.swift").read_text(encoding="utf-8")
     require(manifest.startswith("// swift-tools-version: 6.0"), "Swift-6-Manifest fehlt")
@@ -235,6 +249,10 @@ def audit(use_parser=False):
     native_tests = sum(len(re.findall(r"@Test\b", path.read_text(encoding="utf-8"))) for path in (APP / "ChnobelTests").glob("*.swift"))
     ui_tests = sum(len(re.findall(r"func test\w+\(", path.read_text(encoding="utf-8"))) for path in (APP / "ChnobelUITests").glob("*.swift"))
     require(swift_tests > 0 and native_tests > 0 and ui_tests >= 4, "Leere oder unvollstaendige Testinventare")
+    # Das Mindestmass für gewöhnliche test...-Methoden bleibt separat.
+    explicit = registered_ui_count(
+        (APP / "ChnobelUITests/Phase0UITests.swift").read_text(encoding="utf-8"),
+        json.loads((PACKAGES / "Tests/EvidenceKitTests/Phase0Fixtures/manifest.json").read_text(encoding="utf-8")))
     preserved = check_baseline()
     repair = check_repair_sources(repair_sources())
     regressions = check_regressions()
@@ -244,7 +262,8 @@ def audit(use_parser=False):
         "repair_source_gates": repair, "unchanged_baseline_test_files": preserved,
         "repair_native_regressions": regressions,
         "swift_grammar_only": {"status": "PASS" if use_parser else "NOT RUN", "parsed_files": parsed},
-        "prepared_tests_not_executed": {"swift_testing_package": swift_tests, "swift_data_native": native_tests, "xcuitest": ui_tests},
+        "prepared_tests_not_executed": {"swift_testing_package": swift_tests, "swift_data_native": native_tests, "xcuitest": ui_tests + explicit},
+        "ui_definitions": {"test_prefix": ui_tests, "explicit_selectors": explicit},
         "native_typecheck": "NOT RUN", "swift_test": "NOT RUN", "xcodebuild": "NOT RUN", "xcuitest": "NOT RUN",
         "scope": "statische Entwicklungspruefung; keine Phase-0-Abnahme",
     }

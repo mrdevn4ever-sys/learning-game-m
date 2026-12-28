@@ -6,7 +6,9 @@ struct MedienlaborView: View {
     let heft: Lernreise
     let beschäftigt: Bool
     let verfügbar: Bool
+    var startblatt: (kanton: Reisekanton, id: String, nummer: Int)? = nil
     let senden: (Lernreise.Aktion) -> Void
+    @State private var einstiegGeprüft = false
     @State private var seite: Medienauftrag?
     @State private var nummer = 0
     @Environment(\.dismiss) private var schliessen
@@ -21,20 +23,7 @@ struct MedienlaborView: View {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse das Labor und lade dein Heft erneut."))
                 } else if let a = seite {
-                    let blatt = journal.blatt(heft.kanton, a.id)
-                    let letzter = journal.letzter(heft.kanton, a.id)
-                    let beleg = letzter?.blatt.nummer == nummer ? letzter : nil
-                    if let b = beleg?.blatt ?? blatt, b.nummer == nummer {
-                        Laborblatt(blatt: b, beleg: beleg, senden: { aktion in
-                            guard !beschäftigt, phase == .active, nummer == b.nummer else { return }
-                            senden(.medienlaborV1(a.id, b.nummer, aktion))
-                        }, wiederholen: { öffnen(a) })
-                        .id(a.id + "-\(nummer)")
-                    } else if beschäftigt {
-                        ProgressView("Auftrag öffnen …")
-                    } else {
-                        Text("Der Auftrag konnte nicht geöffnet werden. Gehe zurück zur Liste.")
-                    }
+                    detail(a)
                 } else {
                     übersicht
                 }
@@ -52,6 +41,7 @@ struct MedienlaborView: View {
                 }
             }
         }
+        .onAppear(perform: fortsetzen)
         .interactiveDismissDisabled(beschäftigt)
         .disabled(beschäftigt)
         .fontDesign(.rounded)
@@ -59,6 +49,36 @@ struct MedienlaborView: View {
         .writingToolsBehavior(.disabled)
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private func fortsetzen() {
+        guard !einstiegGeprüft else { return }
+        einstiegGeprüft = true
+        guard verfügbar, let startblatt, startblatt.kanton == heft.kanton,
+              let blatt = journal.blatt(startblatt.kanton, startblatt.id),
+              blatt.nummer == startblatt.nummer,
+              Medienauftrag.angebot(heft.kanton, heft.stufe).contains(blatt.aufgabe) else { return }
+        nummer = blatt.nummer
+        seite = blatt.aufgabe
+    }
+
+    @ViewBuilder private func detail(_ a: Medienauftrag) -> some View {
+        let blatt = journal.blatt(heft.kanton, a.id)
+        let letzter = journal.letzter(heft.kanton, a.id)
+        let beleg = letzter?.blatt.nummer == nummer ? letzter : nil
+        if let b = beleg?.blatt ?? blatt, b.nummer == nummer, heft.stufe == a.klasse {
+            let direkt = startblatt?.kanton == b.ort && startblatt?.id == a.id && startblatt?.nummer == nummer
+            Laborblatt(blatt: b, beleg: beleg, fortsetzung: direkt, senden: { aktion in
+                guard verfügbar, !beschäftigt, phase == .active, nummer == b.nummer,
+                      seite?.id == a.id, heft.kanton == b.ort, heft.stufe == a.klasse else { return }
+                senden(.medienlaborV1(a.id, b.nummer, aktion))
+            }, wiederholen: { öffnen(a) })
+            .id(a.id + "-\(nummer)")
+        } else if beschäftigt {
+            ProgressView("Auftrag öffnen …")
+        } else {
+            Text("Der Auftrag konnte nicht geöffnet werden. Gehe zurück zur Liste.")
+        }
     }
 
     private func öffnen(_ a: Medienauftrag) {
@@ -107,6 +127,7 @@ struct MedienlaborView: View {
 private struct Laborblatt: View {
     let blatt: Laborjournal.Blatt
     let beleg: Laborjournal.Beleg?
+    let fortsetzung: Bool
     let senden: (Laborjournal.Schritt) -> Void
     let wiederholen: () -> Void
 
@@ -167,6 +188,8 @@ private struct Laborblatt: View {
             .onChange(of: blatt.beispiel) { zeigen(.beispiel, proxy) }
             .onChange(of: beleg != nil, initial: true) {
                 if beleg != nil { zeigen(.antwort, proxy) }
+                else if fortsetzung && blatt.tipp { zeigen(.tipp, proxy) }
+                else if fortsetzung && blatt.beispiel { zeigen(.beispiel, proxy) }
             }
             .onChange(of: vergleich) { if vergleich { zeigen(.vergleich, proxy) } }
         }

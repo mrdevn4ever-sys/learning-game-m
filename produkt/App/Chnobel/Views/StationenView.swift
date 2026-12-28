@@ -8,6 +8,7 @@ struct StationenView: View {
     let beschäftigt: Bool
     let verfügbar: Bool
     var startcode: String? = nil
+    var startkennung: Stationsjournal.Kennung? = nil
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var ungesichert = false
@@ -67,9 +68,11 @@ struct StationenView: View {
             guard themen == nil else { return }
             let ort = kanton, klasse = heft.stufe, bereich = fach
             let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, kanton == ort, heft.stufe == klasse, fach == bereich else { return }
             themen = daten
-            if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
+            if let nr = startkennung {
+                fortsetzen(nr, in: daten)
+            } else if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
                 öffnen(ziel)
             }
         }
@@ -86,6 +89,15 @@ struct StationenView: View {
         .writingToolsBehavior(.disabled)
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    // Ein veralteter Verweis zeigt die Liste, ohne einen Versuch anzulegen.
+    private func fortsetzen(_ nr: Stationsjournal.Kennung, in daten: [Lernstation]) {
+        guard verfügbar, nr.kanton == kanton, daten.contains(where: { $0.code == nr.code }) else { return }
+        if journal.blatt(kanton, nr.code)?.id == nr ||
+            (journal.istAktuell(nr) && journal.letzter(kanton, nr.code)?.zweite == .verglichen) {
+            seite = nr
+        }
     }
 
     private func öffnen(_ s: Lernstation) { verlassen(.neu(s)) }
@@ -109,11 +121,12 @@ struct StationenView: View {
 
     @ViewBuilder private func detail(_ nr: Stationsjournal.Kennung) -> some View {
         let beleg = journal.belege.last { $0.id == nr }
-        if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr {
+        if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr,
+           nr.kanton == kanton, b.station.klasse == heft.stufe, b.station.fach == fach {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
-                          journal: journal,
+                          journal: journal, fortsetzung: startkennung == nr,
                           senden: { schritt in
-                guard !beschäftigt, phase == .active, seite == nr else { return }
+                guard verfügbar, !beschäftigt, phase == .active, seite == nr, kanton == nr.kanton else { return }
                 senden(.stationV1(nr, schritt))
             }, öffnen: öffnen, ungesichert: $ungesichert, schreibtHeft: $schreibtHeft).id(nr)
         } else if beschäftigt {
@@ -372,6 +385,7 @@ private struct Stationsblatt: View {
     let beleg: Stationsjournal.Beleg?
     let nachbar: Lernstation?
     let journal: Stationsjournal
+    let fortsetzung: Bool
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
     @Binding var ungesichert: Bool
@@ -393,7 +407,7 @@ private struct Stationsblatt: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, wechsel }
+    private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel }
     private var s: Lernstation { blatt.station }
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
@@ -490,6 +504,12 @@ private struct Stationsblatt: View {
                 }
                 let id = await ton.stimme(für: ["de-CH", "de-DE"])
                 if !Task.isCancelled { stimmenID = id; geprüft = true }
+            }
+            .onAppear {
+                guard fortsetzung else { return }
+                if beleg?.zweite == .verglichen { gehe(.zweitauftrag, proxy) }
+                else if beleg == nil && blatt.prüft { gehe(.frage, proxy) }
+                else if beleg == nil && blatt.tipps > 0 { gehe(.hilfe, proxy) }
             }
             .onDisappear { anhalten() }
             .onChange(of: phase) { if phase != .active { anhalten() } }
@@ -598,6 +618,7 @@ private struct Stationsblatt: View {
 
     @ViewBuilder private var frage: some View {
         Text(s.frage).font(.title2.bold()).accessibilityIdentifier("station-frage")
+            .id(Ort.frage).accessibilityFocused($fokus, equals: .frage)
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: s.fach)))
         Lesefenster(text: s.frage, fach: s.fach, ort: "station-frage")
         if s.fach != .mathematik { abschnitte(.frage) }
@@ -730,6 +751,8 @@ private struct Stationsblatt: View {
         }
         Divider()
         Text("In einer anderen Situation").font(.title2.bold())
+            .id(Ort.zweitauftrag).accessibilityFocused($fokus, equals: .zweitauftrag)
+            .accessibilityAddTraits(.isHeader)
         Text(s.wechsel)
         if s.fremdsprache { nachhören("Zweite Aufgabe", s.wechsel) }
         if zeigen {

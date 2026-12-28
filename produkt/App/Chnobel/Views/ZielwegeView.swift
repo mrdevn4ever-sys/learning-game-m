@@ -10,6 +10,7 @@ struct ZielwegeView: View {
     let beschäftigt: Bool
     let verfügbar: Bool
     var startziel: String? = nil
+    var startkennung: Zielkennung? = nil
     let senden: (Lernreise.Aktion) -> Void
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -73,7 +74,9 @@ struct ZielwegeView: View {
                 Zielweg.angebot(ort, klasse)
             }.value
             guard !Task.isCancelled, heft.kanton == ort, heft.stufe == klasse else { return }
-            if let startziel {
+            if let startkennung {
+                fortsetzen(startkennung, in: wege)
+            } else if let startziel {
                 guard let passendesZiel = wege.first(where: { $0.id == startziel }) else {
                     liste = []
                     return
@@ -84,12 +87,49 @@ struct ZielwegeView: View {
         }
     }
 
+    /// Ein Einstieg aus dem Heft darf weder «beginnen» senden noch
+    /// zu einem neuen Versuch desselben Ziels springen.
+    private func fortsetzen(_ id: Zielkennung, in wege: [Zielweg]) {
+        guard verfügbar, let weg = wege.first(where: { $0.id == id.ziel }) else { return }
+        if let frage = offeneFrage(id.ziel, id.teil) {
+            guard frage == id else { return }
+        } else {
+            guard journal.versuch(id)?.kanton == heft.kanton else { return }
+        }
+        ziel = weg
+        seite = id
+    }
+
+    private func offeneFrage(_ ziel: String, _ teil: Zielweg.Teil) -> Zielkennung? {
+        let ort = heft.kanton
+        guard let b = journal.spur(ziel).letzteAntwort(teil, kanton: ort),
+              journal.rückfrage(b.id, kanton: ort)?.offen != nil else { return nil }
+        return b.id
+    }
+
+    // Ältere Hefte haben einen gemeinsamen Platz pro Teil. Eine im
+    // eigenen Kanton geöffnete Zusatzfrage bleibt daneben erreichbar.
+    private func andererKanton(_ ziel: String, _ teil: Zielweg.Teil) -> Reisekanton? {
+        guard let ort = journal.spur(ziel).offen[teil]?.kanton,
+              ort != heft.kanton, offeneFrage(ziel, teil) == nil else { return nil }
+        return ort
+    }
+
+    private func tagesziel(_ alle: [Zielweg], jetzt: Int64) -> Zieljournal.Vorschlag? {
+        let auswahl = alle.filter { weg in
+            if journal.fortsetzen(weg.id, kanton: heft.kanton) != nil { return true }
+            let teil = journal.empfehlung(weg.id, jetzt: jetzt).teil
+            return andererKanton(weg.id, teil) == nil
+        }
+        return journal.tagesziel(auswahl, jetzt: jetzt, modul: heft.verlauf, kanton: heft.kanton)
+    }
+
     private func übersicht(_ alle: [Zielweg], jetzt: Int64) -> some View {
         let wege = alle.filter { weg in
             (fach == nil || fach == weg.fach) && (sucht.isEmpty || weg.titel.localizedCaseInsensitiveContains(sucht)
                 || weg.fach.titel.localizedCaseInsensitiveContains(sucht))
         }
-        let heute = journal.tagesziel(wege, jetzt: jetzt, modul: heft.verlauf, kanton: heft.kanton)
+        let heute = tagesziel(wege, jetzt: jetzt)
         let fällig = wege.filter { journal.empfehlung($0.id, jetzt: jetzt).fällig }
         return List {
             if let heute {
@@ -141,8 +181,9 @@ struct ZielwegeView: View {
                                     Label(weg.titel, systemImage: fach.symbol).font(.headline)
                                     if journal.fortsetzen(weg.id, kanton: heft.kanton) != nil {
                                         Text("Zusatzfrage fortsetzen")
-                                    } else if !journal.spur(weg.id).offen.isEmpty { Text("Fortsetzen") }
-                                    else if let b = journal.spur(weg.id).letzte {
+                                    } else if journal.spur(weg.id).offen.values.contains(where: { $0.kanton == heft.kanton }) {
+                                        Text("Fortsetzen")
+                                    } else if let b = journal.spur(weg.id).letzte {
                                         Text(b.ergebnis).font(.callout)
                                         if b.kanton != heft.kanton { Text("Abgabe in " + b.kanton.rawValue).font(.callout) }
                                     }
@@ -165,9 +206,10 @@ struct ZielwegeView: View {
                     if let seite {
                         if let b = journal.beobachtung(seite, kanton: heft.kanton) {
                             antwortbereich(weg, b, proxy)
-                        } else if let v = journal.versuch(seite) {
-                            Zielblatt(weg: weg, versuch: v, scroll: proxy) { aktion in
-                                guard !beschäftigt, phase == .active, self.seite == v.id else { return }
+                        } else if let v = journal.versuch(seite), v.kanton == heft.kanton {
+                            Zielblatt(weg: weg, versuch: v, scroll: proxy, fortsetzung: startkennung == v.id) { aktion in
+                                guard verfügbar, !beschäftigt, phase == .active, self.seite == v.id,
+                                      journal.versuch(v.id)?.kanton == heft.kanton else { return }
                                 senden(.zielwegV1(v.id, aktion))
                             }.id(v.id)
                         } else if beschäftigt {
@@ -202,11 +244,11 @@ struct ZielwegeView: View {
 
     private func starten(_ weg: Zielweg, _ teil: Zielweg.Teil) {
         guard phase == .active, verfügbar, !beschäftigt else { return }
-        if let b = journal.spur(weg.id).letzteAntwort(teil, kanton: heft.kanton),
-           journal.rückfrage(b.id, kanton: heft.kanton)?.offen != nil {
-            seite = b.id
+        if let frage = offeneFrage(weg.id, teil) {
+            seite = frage
             return
         }
+        guard andererKanton(weg.id, teil) == nil else { return }
         let id = journal.nächste(weg.id, teil)
         if journal.versuch(id) == nil { senden(.zielwegV1(id, .beginnen)) }
         seite = id
@@ -229,21 +271,11 @@ struct ZielwegeView: View {
                 Button("Offene Zusatzfrage fortsetzen") { seite = offen }
                     .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-weiter")
             }
-            Text(plan.grund)
-            Button {
-                starten(weg, plan.teil)
-            } label: {
-                Label(plan.teil.titel, systemImage: plan.teil.symbol)
-            }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-start")
+            vorschlag(weg, plan, kennung: "ziel-start")
             termin(plan)
             Text("Oder wähle selbst").font(.title3.bold()).accessibilityAddTraits(.isHeader)
             ForEach(Zielweg.Teil.allCases, id: \.self) { teil in
-                let offen = spur.offen[teil] != nil
-                Button {
-                    starten(weg, teil)
-                } label: {
-                    Label((offen ? "Fortsetzen · " : "") + teil.titel, systemImage: teil.symbol)
-                }.accessibilityIdentifier("ziel-teil-" + teil.rawValue)
+                teilwahl(weg, teil)
                 if let b = spur.letzteAntwort(teil, kanton: heft.kanton) {
                     Text(b.ergebnis + " " + b.hilfetext).font(.callout)
                     if let p = journal.rückfrage(b.id, kanton: heft.kanton) {
@@ -255,6 +287,38 @@ struct ZielwegeView: View {
             }
             Text("Ein Klick zeigt die Wahl. Ob du etwas erklären, zeichnen oder vormachen kannst, probierst du selbst aus.")
                 .font(.callout).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func teilwahl(_ weg: Zielweg, _ teil: Zielweg.Teil) -> some View {
+        if let ort = andererKanton(weg.id, teil) {
+            Text(teil.titel + " · Wechsle zu " + ort.rawValue + ", um hier weiterzumachen.")
+                .accessibilityIdentifier("ziel-anderer-kanton-" + teil.rawValue)
+        } else {
+            let offen = journal.spur(weg.id).offen[teil] != nil || offeneFrage(weg.id, teil) != nil
+            Button {
+                starten(weg, teil)
+            } label: {
+                Label((offen ? "Fortsetzen · " : "") + teil.titel, systemImage: teil.symbol)
+            }.accessibilityIdentifier("ziel-teil-" + teil.rawValue)
+        }
+    }
+
+    private func hinweis(_ weg: Zielweg, _ plan: Zieljournal.Empfehlung) -> String {
+        if let ort = andererKanton(weg.id, plan.teil) {
+            return "Du hast diesen Teil in " + ort.rawValue + " angefangen. Dort kannst du ihn fortsetzen."
+        }
+        return offeneFrage(weg.id, plan.teil) == nil ? plan.grund : "Hier wartet noch deine Zusatzfrage."
+    }
+
+    @ViewBuilder private func vorschlag(_ weg: Zielweg, _ plan: Zieljournal.Empfehlung, kennung: String) -> some View {
+        Text(hinweis(weg, plan))
+        if andererKanton(weg.id, plan.teil) == nil {
+            Button {
+                starten(weg, plan.teil)
+            } label: {
+                Label(plan.teil.titel, systemImage: plan.teil.symbol)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier(kennung)
         }
     }
 
@@ -314,12 +378,7 @@ struct ZielwegeView: View {
             Text(weg.darstellung)
         }
         if aktuell {
-            Text(plan.grund)
-            Button {
-                starten(weg, plan.teil)
-            } label: {
-                Label(plan.teil.titel, systemImage: plan.teil.symbol)
-            }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-folge")
+            vorschlag(weg, plan, kennung: "ziel-folge")
             termin(plan)
         } else {
             Text("Rückblick auf einen früheren Versuch. Den aktuellen Vorschlag findest du beim Ziel.")
@@ -327,7 +386,7 @@ struct ZielwegeView: View {
         }
         Button("Zurück zu diesem Ziel") { seite = nil }.accessibilityIdentifier("ziel-uebersicht")
         let zusatz = journal.rückfrage(b.id, kanton: heft.kanton)?.rückblickZumHören ?? ""
-        let lesetext = [b.ergebnis, fall.auflösung, zeigen ? weg.darstellung : "", aktuell ? plan.grund : "", zusatz]
+        let lesetext = [b.ergebnis, fall.auflösung, zeigen ? weg.darstellung : "", aktuell ? hinweis(weg, plan) : "", zusatz]
         Zielton(text: lesetext.joined(separator: " "), fach: weg.fach, freigegeben: true) {}
     }
 }
@@ -337,6 +396,7 @@ private struct Zielblatt: View {
     let weg: Zielweg
     let versuch: Zielweg.Versuch
     let scroll: ScrollViewProxy
+    let fortsetzung: Bool
     let ausführen: (Zielweg.Schritt) -> Void
     @State private var eingabe = Zielentwurf()
     @State private var wahl: Int?
@@ -373,6 +433,11 @@ private struct Zielblatt: View {
             hilfen
             Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und deine offene Eingabe.")
                 .font(.callout).foregroundStyle(.secondary)
+        }
+        .onAppear {
+            guard fortsetzung else { return }
+            if versuch.tipps > 0 { zeigen(.tipp) }
+            else if versuch.darstellung { zeigen(.bild) }
         }
         .onChange(of: versuch.tipps) { zeigen(.tipp) }
         .onChange(of: versuch.darstellung) { zeigen(.bild) }

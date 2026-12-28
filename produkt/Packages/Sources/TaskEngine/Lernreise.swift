@@ -106,6 +106,7 @@ public struct Lernreise: Equatable, Sendable {
     private var matheSeeds = [Int: UInt64]()
     private(set) var schritte = [Schritt]()
     private(set) var modulspuren = [Modulspur]()
+    var unterbrüche = [Unterbruch: Weiterstelle]()
 
     public init() {}
 
@@ -380,6 +381,7 @@ public struct Lernreise: Equatable, Sendable {
         sprache.gerätezeit(zeit)
         spätesteGerätezeit = max(spätesteGerätezeit, zeit)
         schritte.append(Schritt(aktion: aktion, zeit: zeit, karte: vor))
+        merke(aktion, karteOffen: vor != nil)
         return true
     }
 }

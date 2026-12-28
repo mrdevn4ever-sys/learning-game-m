@@ -70,6 +70,7 @@ struct LernreiseView: View {
     @State private var tagesziel = false
     @State private var zielwege = false
     @State private var bilder = false
+    @State private var einstieg: Weiterstelle?
     private enum Stationsfach: String, Identifiable {
         case deutsch, mathe, englisch, franzoesisch, nmg, informatik, sport, musik, gestalten, technik
         var id: String { rawValue }
@@ -310,8 +311,49 @@ struct LernreiseView: View {
             }
     }
 
+    private func weiter(_ stelle: Weiterstelle) {
+        guard sitzung == nil, phase == .active, status == .bereit, !beschäftigt,
+              heft.weiterlernen.contains(stelle) else { return }
+        stoppen()
+        switch stelle.weg {
+        case .runde(let n): ändern(.fortsetzen(n))
+        case .tag: tagesziel = true
+        case .bild: bilder = true
+        case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
+        case .frei(let id): freifrage = Freifrage.finden(id.ziel)
+        case .ziel, .station, .labor: einstieg = stelle
+        }
+    }
+
+    private func senden(_ aktion: Lernreise.Aktion, aus stelle: Weiterstelle) {
+        guard phase == .active, !beschäftigt, einstieg == stelle,
+              heft.kanton == stelle.kanton, heft.stufe == stelle.klasse else { return }
+        ändern(aktion)
+    }
+
+    @ViewBuilder private func wiederaufnahme(_ stelle: Weiterstelle) -> some View {
+        switch stelle.weg {
+        case .ziel(let id):
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                         startkennung: id) { senden($0, aus: stelle) }
+        case .station(let id, let fach):
+            StationenView(fach: fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          startkennung: id) { senden($0, aus: stelle) }
+        case .labor(let id, let nr):
+            MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                            startblatt: (stelle.kanton, id, nr)) { senden($0, aus: stelle) }
+        default: EmptyView()
+        }
+    }
+
+    private var fortsetzung: some View {
+        lernseiten.sheet(item: $einstieg) { stelle in
+            wiederaufnahme(stelle).environment(\.schreibrahmen, schreibrahmen)
+        }
+    }
+
     private var bildseiten: some View {
-        lernseiten
+        fortsetzung
             .sheet(isPresented: $bilder) {
                 BildwegView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                     guard phase == .active, bilder, !beschäftigt else { return }
@@ -442,6 +484,9 @@ struct LernreiseView: View {
             }
             Text(sprachen).font(.callout).foregroundStyle(.secondary)
                 .accessibilityIdentifier("lernreise-sprachen")
+            Weiterwahl(stellen: heft.weiterlernen, öffnen: weiter)
+                .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
+                .disabled(beschäftigt || phase != .active)
             zielknopf
             Button {
                 stoppen()
@@ -1346,5 +1391,78 @@ private struct Reisedokument: FileDocument {
     }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
         FileWrapper(regularFileWithContents: daten)
+    }
+}
+
+@MainActor
+private struct Weiterwahl: View {
+    let stellen: [Weiterstelle]
+    let öffnen: (Weiterstelle) -> Void
+    @State private var mehr = false
+    @State private var suche = ""
+
+    var body: some View {
+        if let erste = stellen.first {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Hier weitermachen", systemImage: "bookmark.fill")
+                    .font(.headline).accessibilityAddTraits(.isHeader)
+                knopf(erste, kennung: "weiter-zuletzt")
+                if stellen.count > 1 {
+                    Button {
+                        mehr.toggle()
+                        if !mehr { suche = "" }
+                    } label: {
+                        Label(mehr ? "Weniger zeigen" : "Weitere offene Aufgaben (\(stellen.count - 1))",
+                              systemImage: mehr ? "chevron.up" : "chevron.down")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("weiter-mehr")
+                    .accessibilityValue(mehr ? "Aufgeklappt" : "Zugeklappt")
+                    if mehr { liste }
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        }
+    }
+
+    @ViewBuilder private var liste: some View {
+        let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        let treffer = stellen.dropFirst().filter { wort.isEmpty || $0.titel.localizedStandardContains(wort) }
+        if stellen.count > 6 || !suche.isEmpty {
+            TextField("Offene Aufgabe suchen", text: $suche)
+                .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .writingToolsBehavior(.disabled)
+                .accessibilityIdentifier("weiter-suche")
+        }
+        if treffer.isEmpty {
+            Text("Unter diesem Titel ist gerade nichts offen.")
+            Button("Alle zeigen") { suche = "" }.frame(minHeight: 44)
+        }
+        LazyVStack(alignment: .leading, spacing: 8) {
+            ForEach(treffer) { stelle in
+                knopf(stelle, kennung: "weiter-" + stelle.id)
+            }
+        }
+    }
+
+    private func knopf(_ stelle: Weiterstelle, kennung: String) -> some View {
+        Button { öffnen(stelle) } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Label(stelle.titel, systemImage: "play.circle.fill").font(.headline)
+                Text(stelle.hinweis).font(.callout).foregroundStyle(.primary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel(stelle.titel + ". " + stelle.hinweis)
+        .accessibilityHint("An dieser Stelle weitermachen.")
+        .accessibilityIdentifier(kennung)
     }
 }

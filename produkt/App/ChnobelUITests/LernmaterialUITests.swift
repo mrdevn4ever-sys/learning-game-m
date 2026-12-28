@@ -145,6 +145,170 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildweg-ergebnis", app).exists)
     }
 
+    @MainActor func testWeiterBildwahlNurImPassendenKantonNachNeustart() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let dritte = app.buttons["3. Klasse"]
+        XCTAssertTrue(dritte.waitForExistence(timeout: 8))
+        dritte.tap()
+        let sprachen = finde("lernreise-sprachen", app)
+        let luzern = "Englisch · Französisch ab der 5. Klasse"
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: luzern, timeout: 8))
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        tippe("bildweg-start-wort-englisch", app)
+        XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
+        tippe("bildweg-hilfe", app)
+        let tipp = finde("bildweg-hinweis", app).label
+        let wahl = finde("bildweg-wahl-1", app).label
+        tippe("bildweg-wahl-1", app)
+        XCTAssertTrue(finde("bildweg-pruefen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        tippe("bildweg-schliessen", app)
+        XCTAssertTrue(finde("weiter-zuletzt", app).exists)
+
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+        app.buttons["Bern"].tap()
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Französisch · Englisch ab der 5. Klasse", timeout: 8))
+        XCTAssertTrue(element("weiter-zuletzt", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Luzern"].waitForExistence(timeout: 8))
+        app.buttons["Luzern"].tap()
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: luzern, timeout: 8))
+        XCTAssertTrue(finde("weiter-zuletzt", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
+        XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
+        XCTAssertEqual(finde("bildweg-wahl-1", app).label, wahl)
+        XCTAssertTrue(finde("bildweg-wahl-1", app).isSelected)
+        XCTAssertFalse(element("bildweg-ergebnis", app).exists)
+    }
+
+    @MainActor func testWeiterAeltereModulrundeNebenDemTagesziel() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("pruefheft-start-mathematik", app)
+        let frage = finde("lernreise-frage", app).label
+        tippe("lernreise-wahl-1", app)
+        tippe("lernreise-tipp", app)
+        let tipp = finde("lernreise-hilfe", app).label
+        tippe("lernreise-pausieren", app)
+        XCTAssertTrue(finde("weiter-zuletzt", app).exists)
+        XCTAssertFalse(element("weiter-mehr", app).exists)
+        tippe("lernreise-tagesziel", app)
+        tippe("tag-start-knacknuss", app)
+        let aufgabe = finde("tag-aufgabe", app).label
+        tippe("tag-pause", app)
+        XCTAssertTrue(element("tag-aufgabe", app).waitForNonExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("tag-aufgabe", app).label, aufgabe)
+        XCTAssertFalse(element("tag-vergleich", app).exists)
+        tippe("tag-pause", app)
+        XCTAssertTrue(element("tag-aufgabe", app).waitForNonExistence(timeout: 8))
+        tippe("weiter-mehr", app)
+        tippe("weiter-runde-1", app)
+        XCTAssertEqual(finde("lernreise-frage", app).label, frage)
+        XCTAssertEqual(finde("lernreise-hilfe", app).label, tipp)
+        XCTAssertTrue(finde("lernreise-wahl-1", app).isSelected)
+        XCTAssertFalse(element("modul-anschluss", app).exists)
+        tippe("lernreise-pruefen", app)
+        XCTAssertTrue(finde("modul-anschluss", app).exists)
+    }
+
+    @MainActor func testWeiterOffenerUebungsteilBleibtInSeinemKanton() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-teil-üben", app)
+        let frage = finde("ziel-frage", app).label
+        tippe("ziel-tipp", app)
+        let tipp = finde("ziel-hilfe-1", app).label
+        tippe("ziel-schliessen", app)
+        XCTAssertTrue(finde("weiter-zuletzt", app).exists)
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+        app.buttons["Bern"].tap()
+        XCTAssertTrue(element("weiter-zuletzt", app).waitForNonExistence(timeout: 8))
+        übungsweg(app)
+        XCTAssertTrue(finde("ziel-anderer-kanton-üben", app).label.contains("Luzern"))
+        XCTAssertFalse(element("ziel-teil-üben", app).exists)
+        XCTAssertFalse(element("ziel-hilfe-1", app).exists)
+        tippe("ziel-schliessen", app)
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Luzern"].waitForExistence(timeout: 8))
+        app.buttons["Luzern"].tap()
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("ziel-frage", app).label, frage)
+        XCTAssertEqual(finde("ziel-hilfe-1", app).label, tipp)
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+    }
+
+    @MainActor func testWeiterZusatzfrageMitTippOhnePrivatenEntwurf() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-teil-üben", app)
+        eingeben("ziel-eingabe", "9", app)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("anderen Wert"))
+        tippe("probe-start-schritt", app)
+        let frage = finde("probe-frage", app).label
+        XCTAssertTrue(frage.contains("Nüsse"))
+        tippe("probe-tipp", app)
+        let tipp = finde("probe-hinweis", app).label
+        eingeben("probe-text", "12", app)
+        XCTAssertTrue(finde("probe-pruefen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("probe-frage", app).label, frage)
+        XCTAssertEqual(finde("probe-hinweis", app).label, tipp)
+        XCTAssertFalse(finde("probe-pruefen", app).isEnabled)
+        XCTAssertFalse(element("probe-loesung-schritt", app).exists)
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+        eingeben("probe-text", "6", app)
+        tippe("probe-pruefen", app)
+        XCTAssertTrue(finde("probe-ergebnis-schritt", app).label.contains("Eingabe passt hier."))
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("anderen Wert"))
+    }
+
+    @MainActor func testWeiterLaborMerktHilfenBisZurBestaetigung() {
+        let app = start()
+        tippe("lernreise-labor", app)
+        tippe("labor-MI.2.3.a", app)
+        tippe("labor-tipp", app)
+        let tipp = finde("labor-hinweis", app).label
+        tippe("labor-beispiel", app)
+        let beispiel = finde("labor-loesung", app).label
+        let frage = finde("labor-frage", app).label
+        tippe("labor-wahl-1", app)
+        XCTAssertTrue(finde("labor-pruefen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("labor-hinweis", app).label, tipp)
+        XCTAssertEqual(finde("labor-loesung", app).label, beispiel)
+        XCTAssertEqual(finde("labor-frage", app).label, frage)
+        // Im Labor wird erst die bestätigte Wahl gespeichert.
+        XCTAssertFalse(finde("labor-wahl-1", app).isSelected)
+        XCTAssertFalse(finde("labor-pruefen", app).isEnabled)
+        XCTAssertFalse(element("labor-ergebnis", app).exists)
+        tippe("labor-wahl-1", app)
+        tippe("labor-pruefen", app)
+        XCTAssertTrue(finde("labor-ergebnis", app).label.contains("Wahl passt"))
+        tippe("labor-schliessen", app)
+        XCTAssertTrue(element("labor-ergebnis", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("lernreise-tagesziel", app).exists)
+        XCTAssertTrue(element("weiter-zuletzt", app).waitForNonExistence(timeout: 8))
+    }
+
     @MainActor func testLesetextAuftragUndAntwortenBleibenGetrennt() {
         let app = start()
         tippe("lernreise-fach-deutsch", app)

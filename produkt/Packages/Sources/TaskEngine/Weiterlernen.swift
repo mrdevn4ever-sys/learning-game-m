@@ -1,0 +1,169 @@
+/// Ein Wegweiser zu einem vorhandenen Versuch im aktuellen Bildprofil.
+/// Er enthält nur feste Überschriften und den Arbeitsstand. Entwürfe,
+/// Antworten und Angaben der Kinder werden hier nie angezeigt.
+public struct Weiterstelle: Identifiable, Equatable, Sendable {
+    public enum Weg: Equatable, Sendable {
+        case runde(Int)
+        case tag(Tagesheft.Kennung)
+        case bild(Int)
+        case ziel(Zielkennung)
+        case frei(Freiheft.Kennung)
+        case jahr(Jahresmappe.Kennung)
+        case station(Stationsjournal.Kennung, Reisefach)
+        case labor(String, Int)
+    }
+
+    public let weg: Weg
+    public let kanton: Reisekanton
+    public let klasse: Int
+    public let titel, hinweis: String
+    fileprivate let reihenfolge: Int
+
+    public var id: String {
+        switch weg {
+        case .runde(let n): "runde-\(n)"
+        case .tag(let k): "tag-\(k.nummer)"
+        case .bild(let n): "bild-\(kanton.rawValue)-\(klasse)-\(n)"
+        case .ziel(let k): "ziel-\(k.ziel)-\(k.teil.rawValue)-\(k.nummer)"
+        case .frei(let k): "frei-" + k.id
+        case .jahr(let k): "jahr-" + k.id
+        case .station(let k, _): "station-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
+        case .labor(let id, let n): "labor-\(kanton.rawValue)-\(id)-\(n)"
+        }
+    }
+}
+
+/// Jeweils nur der letzte erreichbare Versuch zählt. Der Index entsteht
+/// beim Abspielen desselben Journals und wird nie separat geschrieben.
+enum Unterbruch: Hashable, Sendable {
+    case runde(Int), tag(Reisekanton, Int), bild(Reisekanton, Int)
+    case ziel(Zielkennung), frei(Reisekanton, String), jahr(Reisekanton, String)
+    case station(Reisekanton, String), labor(Reisekanton, String)
+}
+
+extension Lernreise {
+    public var weiterlernen: [Weiterstelle] {
+        guard runde == nil, legeweg == nil else { return [] }
+        return unterbrüche.values.filter { $0.klasse == stufe && $0.kanton == kanton }
+            .sorted { $0.reihenfolge > $1.reihenfolge }
+    }
+
+    /// Nur nach einem akzeptierten Schritt aufrufen. Die Reihenfolge im
+    /// Heft bleibt eindeutig, auch wenn die Geräteuhr verstellt wurde.
+    mutating func merke(_ aktion: Aktion, karteOffen: Bool) {
+        switch aktion {
+        case .beenden:
+            guard karteOffen, let b = pausen.last, let k = b.karte else { return }
+            let art = b.istModultest ? "Modultest" : b.wiederholung ? "Wiederholen" :
+                b.vertiefung ? "Vertiefen" : "Karten"
+            let stand = "Karte \(b.index + 1) von \(b.karten.count)."
+            unterbrüche[.runde(b.nummer)] = stelle(.runde(b.nummer), art + " · " + k.fach.titel,
+                stand + Self.wahltext(b.tipp, b.wahl, b.abgabe != nil))
+        case .fortsetzen(let n):
+            unterbrüche[.runde(n)] = nil
+        case .bildwegV1(let ort, let klasse, _, _):
+            let key = Unterbruch.bild(ort, klasse)
+            guard let b = bildheft.runde(.init(ort, klasse)), !b.fertig else {
+                unterbrüche[key] = nil
+                return
+            }
+            let stand = b.zweiterDurchgang ? "Noch einmal. Bild \(b.position - 5) von \(b.umfang - 6)." :
+                "Bild \(b.position + 1) von 6."
+            unterbrüche[key] = stelle(.bild(b.nummer), b.spiel.titel,
+                stand + Self.wahltext(b.hilfe, b.wahl, b.abgabe != nil))
+        case .tageszielV1(let id, _):
+            let b = tagesheft.aktiv(kanton, klasse: stufe)
+            unterbrüche[.tag(kanton, stufe)] = b.map {
+                stelle(.tag(id), "Tagesziel · " + $0.weg.frage.titel,
+                       $0.vergleich ? "Schau dir den Beispielweg noch einmal an." : id.art.titel)
+            }
+        case .zielwegV1(let id, _):
+            unterbrüche[.ziel(id)] = zielstelle(id)
+        case .freiversuchV1(let id, _):
+            unterbrüche[.frei(kanton, id.ziel)] = freistelle(id)
+        case .jahresauftragV1(let id, _):
+            unterbrüche[.jahr(kanton, id.aufgabe)] = jahresstelle(id)
+        case .stationV1(let id, _):
+            unterbrüche[.station(kanton, id.code)] = stationsstelle(id)
+        case .medienlaborV1(let id, let nr, _):
+            unterbrüche[.labor(kanton, id)] = laborjournal.blatt(kanton, id).map {
+                let text = $0.beispiel ? "Das Beispiel ist offen." :
+                    $0.tipp ? "Dein Tipp ist offen." : "Mach beim Auftrag weiter."
+                return stelle(.labor(id, nr), "Medienlabor · " + $0.aufgabe.titel,
+                              text + " Wähle deine Antwort auf dem Blatt.")
+            }
+        default: break
+        }
+    }
+
+    private func stelle(_ weg: Weiterstelle.Weg, _ titel: String, _ text: String,
+                         ort: Reisekanton? = nil) -> Weiterstelle {
+        Weiterstelle(weg: weg, kanton: ort ?? kanton, klasse: stufe, titel: titel,
+                     hinweis: text, reihenfolge: schritte.count)
+    }
+
+    private static func wahltext(_ tipp: Bool, _ wahl: Int?, _ bestätigt: Bool) -> String {
+        if bestätigt { return " Deine Antwort ist geprüft. Lies die Erklärung." }
+        return (tipp ? " Dein Tipp ist offen." : "") +
+            (wahl != nil ? " Deine Wahl ist noch nicht bestätigt." : "")
+    }
+
+    private func zielstelle(_ id: Zielkennung) -> Weiterstelle? {
+        guard let z = Zielweg.finden(id.ziel) else { return nil }
+        if let b = zieljournal.rückfrage(id, kanton: kanton)?.offen {
+            return stelle(.ziel(id), "Zusatzfrage · " + z.titel,
+                          id.teil.titel + " · " + b.art.titel + (b.tipp ? " · Tipp geöffnet" : ""))
+        }
+        guard let v = zieljournal.versuch(id) else { return nil }
+        var text = id.teil.titel
+        if v.darstellung { text += " · Beispiel geöffnet" }
+        if v.tipps > 0 { text += " · Tipp \(v.tipps)" }
+        if v.auswahl { text += " · Antworten zur Auswahl" }
+        return stelle(.ziel(id), "Übungsweg · " + z.titel, text, ort: v.kanton)
+    }
+
+    private func freistelle(_ id: Freiheft.Kennung) -> Weiterstelle? {
+        guard let b = freiheft.letztes(id.ziel, ort: kanton), b.id == id else { return nil }
+        let text: String
+        if b.fertig {
+            guard b.wechsel, b.eindruck == nil else { return nil }
+            text = "Du kannst die zweite Aufgabe noch einschätzen."
+        } else if b.klärung.offen != nil {
+            text = "Mach bei der Rückfrage weiter."
+        } else if !b.abgaben.isEmpty {
+            text = "Lies den Prüfhinweis. Du kannst es noch einmal versuchen."
+        } else {
+            text = "Schreibe deine Antwort. Dein Entwurf wurde nicht gespeichert."
+        }
+        let tipps = b.hilfen == 2 ? " Tipp und Beispiel sind offen." : b.hilfen == 1 ? " Dein Tipp ist offen." : ""
+        return stelle(.frei(id), "Selbst antworten · " + b.frage.titel, text + (b.fertig ? "" : tipps))
+    }
+
+    private func jahresstelle(_ id: Jahresmappe.Kennung) -> Weiterstelle? {
+        guard let a = Jahresauftrag.finden(id.aufgabe),
+              let b = jahresmappe.letzter(a, in: kanton), b.id == id else { return nil }
+        let text: String
+        switch b.phase {
+        case .arbeiten: text = b.hilfe > 0 ? b.hilfetext : "Mach beim Auftrag weiter."
+        case .wählen: text = b.wahl == nil ? "Wähle eine Antwort." : "Deine Wahl ist noch nicht bestätigt."
+        case .abgleichen: text = "Vergleiche deinen Weg mit dem Beispiel."
+        case .pause: text = "Du hast eine Pause begonnen. Du kannst den nächsten Auftrag auch später machen."
+        case .übertragen: text = "Probiere den zweiten Auftrag."
+        case .vergleichen: text = "Wie ging es dir beim zweiten Auftrag?"
+        case .fertig: return nil
+        }
+        return stelle(.jahr(id), "Jahresauftrag · " + a.titel, text)
+    }
+
+    private func stationsstelle(_ id: Stationsjournal.Kennung) -> Weiterstelle? {
+        if let b = stationen.blatt(kanton, id.code), b.id == id {
+            let text = b.prüft ? "Mach bei der Frage weiter." : "Mach beim Auftrag weiter."
+            return stelle(.station(id, b.station.fach), "Station · " + b.station.titel,
+                          text + (b.tipps > 0 ? " Hilfe \(b.tipps) ist offen." : ""))
+        }
+        guard stationen.istAktuell(id), let alt = stationen.letzter(kanton, id.code),
+              alt.zweite == .verglichen else { return nil }
+        return stelle(.station(id, alt.blatt.station.fach), "Station · " + alt.blatt.station.titel,
+                      "Du kannst die zweite Aufgabe noch einschätzen.")
+    }
+}
