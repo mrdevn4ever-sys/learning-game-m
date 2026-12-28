@@ -9,6 +9,7 @@ import signal
 import subprocess
 import time
 
+from ablauf import Beobachtung
 from beleg import UUID, UT, ergebnis, lesen, sammeln
 from plan import FOLGEN, STAND, filterliste, inventory, verlange, verteilen
 
@@ -22,12 +23,15 @@ def beobachten(befehl, stille=STILLE):
         befehl, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True,
     ) as lauf:
         ausgabe = bytearray()
+        letzte = Beobachtung()
         ereignisse.register(lauf.stdout, selectors.EVENT_READ)
         try:
             frist = time.monotonic() + stille
             rest = b""
             while True:
                 if not ereignisse.select(max(0, frist - time.monotonic())):
+                    if datenstand := letzte.bericht():
+                        print("BEDIENUNG-V1 Abbruch", json.dumps(datenstand, sort_keys=True), flush=True)
                     raise TimeoutError("Xcode ohne weitere Ausgabe")
                 daten = os.read(lauf.stdout.fileno(), 65536)
                 if not daten:
@@ -36,7 +40,10 @@ def beobachten(befehl, stille=STILLE):
                 ausgabe.extend(daten)
                 *zeilen, rest = (rest + daten).split(b"\n")
                 for zeile in zeilen:
-                    fall = UT.search(zeile.decode(errors="replace"))
+                    text = zeile.decode(errors="replace")
+                    if datenstand := letzte.lesen(text):
+                        print("BEDIENUNG-V1 Fehler", json.dumps(datenstand, sort_keys=True), flush=True)
+                    fall = UT.search(text)
                     if fall:
                         print(fall[1], fall[2], fall[3], flush=True)
                     elif b"error:" in zeile:

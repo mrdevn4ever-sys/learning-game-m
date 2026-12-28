@@ -52,6 +52,23 @@ class Folgen(unittest.TestCase):
             beleg = ergebnis(nr, f, KONTEXT, IPAD, 0, *probe(f))
             cls.jobs[f"folge{nr}"] = {"result": "success", "outputs": {"beleg": json.dumps(beleg)}}
 
+    def test_diagnose_bei_fehler_ohne_freitext(self):
+        name = "testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        kopf = f"Test Case '-[ChnobelUITests.LernmaterialUITests {name}]' "
+        beispiel = ("\n".join([kopf+"started.", 't = 12s Tap "tag-wiederholen" Switch',
+                              't = 13s Type "Mein Entwurf"', 't = 14s Find the "tag-leer" Any',
+                              kopf+"failed (15.0 seconds)."]) + "\n")
+        with redirect_stdout(StringIO()) as konsole:
+            status, protokoll = beobachten([sys.executable, "-c",
+                                            f"import sys;sys.stdout.write({beispiel!r});sys.exit(65)"], 5)
+        self.assertEqual((status, protokoll), (65, beispiel))
+        text = konsole.getvalue()
+        self.assertNotIn("Mein Entwurf", text)
+        ausgabe, = [z for z in text.splitlines() if z.startswith("BEDIENUNG-V1 Fehler ")]
+        self.assertEqual(json.loads(ausgabe.split(" ", 2)[2]),
+                         dict(methode=name, taste="tag-wiederholen", letzteSuche="tag-leer",
+                              suchvorgänge=1, wischversuche=0, abstandMS=2000))
+
     def test_gesamt(self):
         self.assertEqual(sammeln(self.daten, KONTEXT, self.jobs), {g: ANZAHL[g] for g in GRUPPEN})
 
@@ -244,7 +261,7 @@ class Folgen(unittest.TestCase):
                     jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
                 os.environ["FOLGENBELEGE"] = json.dumps(jobs)
                 ausfuehren(0)
-                self.assertIn("{'swiftdata': 46, 'ui': 193}", bericht.getvalue())
+                self.assertIn("{'swiftdata': 46, 'ui': 195}", bericht.getvalue())
                 os.environ["GITHUB_RUN_ATTEMPT"] = "2"
                 with self.assertRaises(ValueError):
                     ausfuehren(0)
