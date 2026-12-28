@@ -52,6 +52,10 @@ public struct Formübung: Equatable, Sendable, Identifiable {
 
     public var id: String { blatt.id + "-" + String(abgaben.count) }
     public var frage: String { fall.frage }
+    public var schreibprobe: Schreibprobe? {
+        guard bestätigt else { return nil }
+        return Schreibprobe(für: fall.abschnitt)
+    }
     public var rückmeldung: String? {
         guard bestätigt, let wahl else { return nil }
         let passt = angebote[wahl] == fall.passt

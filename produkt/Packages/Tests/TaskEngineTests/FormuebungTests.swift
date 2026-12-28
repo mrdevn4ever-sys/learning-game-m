@@ -206,4 +206,94 @@ struct FormuebungTests {
         let f = try #require(Freifrage.finden(ziel))
         #expect(try befund(f, "1").passt)
     }
+
+    @Test func schreibprobeErstNachWahlUndGetrenntVonDerHauptaufgabe() throws {
+        #expect(Schreibprobe.aufgaben.count == 147)
+        var geprüft = 0
+        for f in Freifrage.alle.values {
+            var h = Freiheft()
+            let ort = try #require(Reisekanton.allCases.first { $0.fächer(stufe: f.klasse).contains(f.fach) })
+            let alt = try öffnen(&h, f.id, ort: ort)
+            let b = try weiter(&h, alt, .formhilfeV1)
+            let vorher = h
+            let daten = try #require(Schreibprobe.aufgaben[f.id])
+            for index in [0, 1] {
+                var r = try #require(Formübung(auf: b, tauschen: false))
+                #expect(r.schreibprobe == nil)
+                r.wählen(index)
+                #expect(r.schreibprobe == nil)
+                r.prüfen()
+                var p = try #require(r.schreibprobe)
+                #expect(p.frage != r.frage && p.frage != f.frage)
+                #expect(p.stand == .bereit && !p.kannVergleichen)
+                p.vergleichen()
+                #expect(p.rückmeldung == nil)
+                for lösung in daten.loesungen {
+                    p.prüfen(lösung)
+                    #expect(p.stand == .passt && p.kannVergleichen)
+                    #expect(p.rückmeldung?.contains(daten.grund) == false)
+                    p.vergleichen()
+                    #expect(p.stand == .verglichen && p.rückmeldung?.contains(daten.grund) == true)
+                    p.prüfen("Überschreiben")
+                    #expect(p.stand == .verglichen)
+                    p.neu()
+                    #expect(p.rückmeldung == nil)
+                    geprüft += 1
+                }
+                for fremd in r.angebote {
+                    p.prüfen(fremd)
+                    #expect(p.stand != .passt)
+                }
+                #expect(h == vorher && b.abgaben.isEmpty)
+            }
+        }
+        #expect(geprüft == 374)
+    }
+
+    @Test func schreibprobeKeineDatenKeineEinheitUndKeinLoesungsleck() throws {
+        for f in Freifrage.alle.values {
+            var p = try #require(Schreibprobe(für: f.id))
+            for text in ["meine Adresse", "123456", "ich habe Angst", "aaa@b.ch"] {
+                p.prüfen(text)
+                guard case .geschützt = p.stand else { Issue.record("Schutz fehlt"); continue }
+                p.vergleichen()
+                #expect(!p.kannVergleichen && p.stand != .verglichen)
+            }
+            for text in ["", "  ", String(repeating: "a", count: 81)] {
+                p.prüfen(text)
+                #expect(!p.kannVergleichen)
+            }
+            if f.art == .zahl {
+                let zahl = try #require(Schreibprobe.aufgaben[f.id]?.loesungen.first)
+                p.prüfen(zahl + " cm")
+                #expect(!p.kannVergleichen && p.stand != .passt)
+            }
+        }
+        var code = try #require(Schreibprobe(für: "informatik-4-pixel-v2"))
+        code.prüfen("110")
+        #expect(code.stand == .offen)
+        code.prüfen("0110")
+        #expect(code.stand == .passt)
+        var wort = try #require(Schreibprobe(für: "englisch-3-farbe-v1"))
+        for text in ["rot", "nicht rote", "rot oder rote", "grüne", "grünes"] {
+            wort.prüfen(text)
+            #expect(wort.stand == .offen)
+        }
+        wort.prüfen(" ROTE! ")
+        #expect(wort.stand == .passt)
+    }
+
+    @Test func schreibprobeAbweichendeZuordnungOderFremderSchluesselSperrtKatalog() throws {
+        let zeilen = try #require(JSONSerialization.jsonObject(with: Data(Schreibprobe.inhalt.utf8)) as? [[String: Any]])
+        for (feld, wert): (String, Any) in [
+            ("bezug", "Fremde Frage"), ("art", "genau"), ("loesungen", ["1"]),
+            ("loesungen", ["3"]), ("loesungen", ["2", "02"]), ("loesungen", ["12345"]),
+            ("loesungen", [String]()), ("grund", "Siehe https://example.org/ueben.")
+        ] {
+            var probe = zeilen
+            probe[0][feld] = wert
+            let daten = try JSONSerialization.data(withJSONObject: probe)
+            #expect(Schreibprobe.lesen(String(decoding: daten, as: UTF8.self)).isEmpty)
+        }
+    }
 }

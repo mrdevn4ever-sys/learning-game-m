@@ -1360,6 +1360,7 @@ private struct Klärblatt: View {
 @MainActor
 private struct FormbeispielView: View {
     @State var runde: Formübung
+    @State private var selbstSchreiben = false
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var erklärt: Bool
@@ -1389,6 +1390,16 @@ private struct FormbeispielView: View {
                                 .accessibilityFocused($erklärt)
                                 .accessibilityIdentifier("form-grund").id("grund")
                             Lesefenster(text: grund, fach: runde.fach, ort: "form-grund")
+                            if runde.schreibprobe != nil {
+                                Button { selbstSchreiben = true } label: {
+                                    Label("Jetzt selbst schreiben", systemImage: "pencil.line")
+                                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .accessibilityIdentifier("form-selbst")
+                                Text("Neue Frage ohne Auswahl. Auch hier wird deine Eingabe nicht gespeichert.")
+                                    .font(.callout)
+                            }
                         } else {
                             Button("Wahl prüfen") { runde.prüfen() }
                                 .buttonStyle(.borderedProminent)
@@ -1410,6 +1421,11 @@ private struct FormbeispielView: View {
                         scroll.scrollTo("grund", anchor: .center)
                         erklärt = true
                     }
+                }
+            }
+            .navigationDestination(isPresented: $selbstSchreiben) {
+                if let probe = runde.schreibprobe, phase == .active {
+                    SchreibprobeView(probe: probe, zurück: { schliessen() })
                 }
             }
             .navigationTitle("Antwortform üben")
@@ -1455,5 +1471,95 @@ private struct FormbeispielView: View {
         .accessibilityAddTraits(markiert ? .isSelected : [])
         .disabled(runde.bestätigt)
         .accessibilityIdentifier("form-wahl-\(i)")
+    }
+}
+
+@MainActor
+private struct SchreibprobeView: View {
+    @State var probe: Schreibprobe
+    let zurück: () -> Void
+    @State private var text = ""
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var beiAntwort: Bool
+
+    private var sprechtext: String {
+        probe.rückmeldung ?? (probe.frage + " " + probe.format)
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Ein neuer Versuch zum Üben").font(.headline).accessibilityAddTraits(.isHeader)
+                        .id("aufgabe")
+                    Text(probe.frage).font(.title3).lineSpacing(4).accessibilityIdentifier("schreib-frage")
+                    Lesefenster(text: probe.frage, fach: probe.fach, ort: "schreib-frage")
+                    Text(probe.format).font(.headline)
+                    Text("Lass persönliche Angaben weg. Dein Eintrag bleibt nur in dieser Übung.")
+                        .font(.callout)
+                    TextField("Dein Eintrag", text: Binding(get: { text }, set: {
+                        text = $0
+                        probe.neu()
+                    }), axis: .vertical)
+                        .lineLimit(1...4).textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled().textInputAutocapitalization(.never)
+                        .focused($schreibt)
+                        .accessibilityIdentifier("schreib-eingabe")
+                        .disabled(probe.stand == .verglichen)
+                    if case .verglichen = probe.stand {
+                        Button("Noch einmal selbst schreiben") {
+                            text = ""
+                            probe.neu()
+                            scroll.scrollTo("aufgabe", anchor: .top)
+                        }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
+                    } else {
+                        Button("Eintrag prüfen") {
+                            guard phase == .active else { return }
+                            schreibt = false
+                            probe.prüfen(text)
+                            if case .geschützt = probe.stand { text = "" }
+                        }
+                        .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("schreib-pruefen")
+                    }
+                    if let meldung = probe.rückmeldung {
+                        Text(meldung).font(.headline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                            .accessibilityFocused($beiAntwort)
+                            .accessibilityIdentifier("schreib-antwort").id("antwort")
+                        if probe.kannVergleichen {
+                            Button("Lösung und Erklärung vergleichen") { probe.vergleichen() }
+                                .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
+                        }
+                    }
+                    Zielton(text: sprechtext, fach: probe.fach, freigegeben: true,
+                            kennung: "schreib-ton", anfragen: {}).id(sprechtext)
+                    Button("Zurück zu meiner Antwort", action: zurück)
+                        .frame(minHeight: 44).accessibilityIdentifier("schreib-zurueck")
+                }
+                .frame(maxWidth: 640, alignment: .leading).padding()
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: probe.stand) {
+                if probe.rückmeldung != nil {
+                    scroll.scrollTo("antwort", anchor: .top)
+                    beiAntwort = true
+                }
+            }
+        }
+        .navigationTitle("Selbst schreiben").navigationBarTitleDisplayMode(.inline)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .onChange(of: phase) {
+            if phase != .active { leeren() }
+        }
+        .onDisappear { leeren() }
+    }
+
+    private func leeren() {
+        schreibt = false
+        text = ""
+        probe.neu()
     }
 }

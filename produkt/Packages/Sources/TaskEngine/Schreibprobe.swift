@@ -1,95 +1,101 @@
 import Foundation
 
-/// Der Vergleich benennt ausschliesslich ein Textmerkmal oder eine bekannte
-/// Formulierung. Unbekannte Varianten bleiben offen, auch nach einer Hilfe.
-public struct Schreibprobe: Sendable, Equatable, Identifiable {
-    public enum Ergebnis: Equatable, Sendable {
-        case leer, zuLang, wortlaut, genau, gegenbeispiel, zeichen, schreibung, fragezeichen, offen
+/// Freiwilliges zweites Beispiel. Dieser Typ hat absichtlich keine Abgabe,
+/// keinen Journalzugriff und kein Feld für die Eingabe des Kindes.
+public struct Schreibprobe: Sendable {
+    struct Inhalt: Decodable, Sendable {
+        let abschnitt: String
+        let art: Freifrage.Art
+        let bezug, frage: String
+        let loesungen: [String]
+        let grund: String
     }
 
-    public let id: String
-    public let frage: String
-    public let muster: String
-    public let varianten: [String]
-    public let gegenbeispiel: String
-    public let weitereGegenbeispiele: [String]
-    public let erklärung: String
-    public let tipp: String
-    public let genau: Bool
-
-    public static func aufgabe(_ id: String) -> Self? { katalog[id] }
-
-    private static let katalog: [String: Self] = {
-        var fragen = [String: Self]()
-        for zeile in schreibauftraege.split(whereSeparator: \.isNewline) {
-            let f = zeile.split(separator: "|", omittingEmptySubsequences: false)
-                .map { $0.trimmingCharacters(in: .whitespaces) }
-            guard f.count == 8, f.indices.allSatisfy({ $0 == 3 || !f[$0].isEmpty }),
-                  ["genau", "wortlaut"].contains(f[7]), fragen[f[0]] == nil else { return [:] }
-            let weitere = f[3].split(separator: "~").map { $0.trimmingCharacters(in: .whitespaces) }
-            let gegen = f[4].split(separator: "~").map { $0.trimmingCharacters(in: .whitespaces) }
-            guard let erstes = gegen.first else { return [:] }
-            let probe = Self(id: f[0], frage: f[1], muster: f[2], varianten: weitere, gegenbeispiel: erstes,
-                             weitereGegenbeispiele: Array(gegen.dropFirst()),
-                             erklärung: f[5], tipp: f[6], genau: f[7] == "genau")
-            guard gegen.allSatisfy({ !$0.isEmpty && probe.prüfen($0) == .gegenbeispiel }) else { return [:] }
-            fragen[f[0]] = probe
+    static func lesen(_ text: String) -> [String: Inhalt] {
+        guard let alle = try? JSONDecoder().decode([Inhalt].self, from: Data(text.utf8)),
+              alle.count == 147, Set(alle.map(\.frage)).count == alle.count else { return [:] }
+        var geprüft = [String: Inhalt]()
+        for z in alle {
+            guard geprüft[z.abschnitt] == nil, let v = Antwortspur.vorgaben[z.abschnitt],
+                  let beispiel = Formübung.beispiele[z.abschnitt],
+                  z.bezug == v.frage, z.art == v.art,
+                  z.frage != v.frage, z.frage != beispiel.frage, z.grund != beispiel.grund,
+                  (24...180).contains(z.frage.count), z.frage.hasSuffix("?"),
+                  (20...175).contains(z.grund.count), z.grund.hasSuffix("."),
+                  (1...12).contains(z.loesungen.count),
+                  ([z.frage, z.grund] + z.loesungen).allSatisfy({ s in
+                      s == s.trimmingCharacters(in: .whitespacesAndNewlines) &&
+                      !s.contains("://") && !s.contains("@") && !s.contains("\n") && !s.contains("\r")
+                  }) else { return [:] }
+            let alt = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
+            let belegt = Set((alt + [beispiel.passt, beispiel.anders]).compactMap { Freifrage.norm($0, z.art) })
+            let neu = Set(z.loesungen.compactMap { Freifrage.norm($0, z.art) })
+            guard neu.count == z.loesungen.count, neu.isDisjoint(with: belegt),
+                  z.loesungen.allSatisfy({ Lernsuche.schreibschutz([$0]) == nil }) else { return [:] }
+            geprüft[z.abschnitt] = z
         }
-        return fragen
-    }()
-
-    private static func wortfolge(_ text: String) -> String {
-        var wert = text.lowercased().replacingOccurrences(of: "’", with: "'")
-            .split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        if let letztes = wert.last, ".?!".contains(letztes) { wert.removeLast() }
-        return wert.trimmingCharacters(in: .whitespaces)
+        return geprüft
     }
 
-    public func prüfen(_ text: String) -> Ergebnis {
-        guard text.utf8.count <= 1_024 && text.count <= 240 else { return .zuLang }
-        let eingabe = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !eingabe.isEmpty else { return .leer }
-        let gültig = [muster] + varianten
-        let gegen = [gegenbeispiel] + weitereGegenbeispiele
-        if genau {
-            if gültig.contains(eingabe) { return .genau }
-            if gegen.contains(eingabe) { return .gegenbeispiel }
+    static let aufgaben = lesen(inhalt)
+    private let daten: Inhalt
+    public let fach: Reisefach
+    public var frage: String { daten.frage }
+    public var art: Freifrage.Art { daten.art }
+    public var format: String {
+        switch art {
+        case .zahl: "Schreibe nur die Zahl in Ziffern, ohne Einheit."
+        case .wort: "Schreibe nur den gesuchten Ausdruck."
+        case .genau: "Achte genau auf die Schreibweise und alle Zeichen."
         }
-        let wörter = Self.wortfolge(eingabe)
-        // Eine Frage und eine Aussage können dieselben Wörter haben.
-        // Prüfe die Satzart auch vor einer inhaltlichen Fehlerrückmeldung.
-        if let vorlage = gültig.first(where: { Self.wortfolge($0) == wörter }) {
-            if genau { return .schreibung }
-            guard eingabe.hasSuffix("?") == vorlage.hasSuffix("?") else { return .fragezeichen }
-            // Bei Masseinheiten ist die Grossschreibung Teil des Zeichens.
-            if vorlage.contains(" km"), !eingabe.contains("km") { return .schreibung }
-            return .wortlaut
-        }
-        if !genau, let vorlage = gegen.first(where: { Self.wortfolge($0) == wörter }) {
-            return eingabe.hasSuffix("?") == vorlage.hasSuffix("?") ? .gegenbeispiel : .fragezeichen
-        }
-        let sprache = Locale(identifier: "de_CH")
-        if gültig.contains(where: {
-            Self.wortfolge($0).compare(wörter, options: .diacriticInsensitive, locale: sprache) == .orderedSame
-        }) { return .zeichen }
-        return .offen
     }
 
-    public func hinweis(_ ergebnis: Ergebnis) -> String {
-        switch ergebnis {
-        case .leer: "Schreib zuerst deine Idee ins Feld."
-        case .zuLang: "Versuche es mit einem kurzen Text mit höchstens 240 Zeichen."
-        case .genau: "Dein Text ist genau so geschrieben wie in einem Beispiel."
-        case .wortlaut: "Die Wörter passen zu einem Beispiel. Prüfe selbst, was gross ist und welches Zeichen am Ende steht."
-        case .gegenbeispiel: erklärung
-        case .zeichen: "Schau auf die Zeichen über oder unter den Buchstaben. Ein Akzent oder Umlaut kann den Sinn ändern."
-        case .schreibung: "Die Wörter sehen ähnlich aus. Vergleiche Grossschreibung, Abstände, Apostrophe und Satzzeichen."
-        case .fragezeichen: muster.hasSuffix("?")
-            ? "Hier ist eine Frage gesucht. Setze am Ende ein Fragezeichen und prüfe den Satz noch einmal."
-            : "Dein Text endet mit einem Fragezeichen. Sollst du hier eine Frage stellen? Lies den Auftrag noch einmal."
-        case .offen: genau
-            ? "Ich bin unsicher. Vergleiche Buchstabe für Buchstabe mit dem Beispiel. Schau auch auf Lücken und Satzzeichen."
-            : "Diesen Wortlaut kenne ich hier nicht. Vergleiche mit dem Beispiel. Hast du dasselbe mit anderen Worten gesagt?"
+    init?(für id: String) {
+        guard let z = Self.aufgaben[id], let f = Freifrage.finden(id) else { return nil }
+        daten = z
+        fach = f.fach
+    }
+
+    public enum Stand: Equatable, Sendable {
+        case bereit, geschützt(String), form(String), offen, passt, verglichen
+    }
+
+    public private(set) var stand = Stand.bereit
+    public var kannVergleichen: Bool { stand == .offen || stand == .passt }
+    public var rückmeldung: String? {
+        switch stand {
+        case .bereit: nil
+        case .geschützt(let text), .form(let text): text
+        case .offen:
+            "Diese Antwort kann ich hier nicht bestätigen. Probiere es erneut oder vergleiche deinen Weg. Hier wird nichts gewertet."
+        case .passt:
+            "Dein Eintrag passt zu diesem Beispiel. Schau dir an, wie du zur Antwort kommst."
+        case .verglichen:
+            "Eine passende Antwort ist «" + daten.loesungen[0] + "». " + daten.grund
         }
+    }
+
+    public mutating func neu() { stand = .bereit }
+
+    public mutating func prüfen(_ text: String) {
+        guard stand != .verglichen else { return }
+        guard text.utf8.count <= 320, text.count <= 80 else {
+            stand = .form("Schreibe höchstens 80 Zeichen.")
+            return
+        }
+        if let schutz = Lernsuche.schreibschutz([text]) {
+            stand = .geschützt(schutz.text)
+            return
+        }
+        guard let wert = Freifrage.norm(text, art) else {
+            stand = .form(art == .zahl ? "Nutze eine bis vier Ziffern. Lass die Einheit weg." : "Schreibe zuerst deine Antwort.")
+            return
+        }
+        stand = daten.loesungen.contains { Freifrage.norm($0, art) == wert } ? .passt : .offen
+    }
+
+    public mutating func vergleichen() {
+        guard kannVergleichen else { return }
+        stand = .verglichen
     }
 }

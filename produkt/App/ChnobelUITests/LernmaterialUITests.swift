@@ -1943,6 +1943,33 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("frei-stand", app).exists)
     }
 
+    @MainActor func testSelbstSchreibenBleibtVonDerKurzantwortGetrennt() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "3 cm", app)
+        tippe("frei-pruefen", app)
+        tippe("frei-form-start", app)
+        _ = finde("form-frage", app)
+        XCTAssertFalse(element("form-selbst", app).exists)
+        tippe("form-wahl-0", app)
+        tippe("form-pruefen", app)
+        tippe("form-selbst", app)
+        XCTAssertTrue(finde("schreib-frage", app).label.contains("Enten"))
+        XCTAssertFalse(element("schreib-vergleich", app).exists)
+        eingeben("schreib-eingabe", "2", app)
+        tippe("schreib-pruefen", app)
+        XCTAssertTrue(finde("schreib-antwort", app).label.contains("passt zu diesem Beispiel"))
+        tippe("schreib-vergleich", app)
+        XCTAssertTrue(finde("schreib-antwort", app).label.contains("Plätzen"))
+        tippe("schreib-neu", app)
+        XCTAssertFalse(element("schreib-antwort", app).exists)
+        XCTAssertNotEqual(finde("schreib-eingabe", app).value as? String, "2")
+        tippe("schreib-zurueck", app)
+        XCTAssertEqual(finde("frei-antwort", app).value as? String, "3 cm")
+        XCTAssertFalse(element("frei-stand", app).exists)
+    }
+
     @MainActor func testFormhinweisOhneBeispielZaehltBeiErsterAbgabe() {
         let app = start()
         freieFrage(app)
