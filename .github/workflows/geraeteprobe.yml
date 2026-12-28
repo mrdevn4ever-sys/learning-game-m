@@ -1,0 +1,139 @@
+name: Chnobel · Übungsfristen in beiden Kantonen ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-fristen-105b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '4181e210ee60866449a95c75f27818267aea0789'
+  STAND: '4181e210ee60866449a95c75f27818267aea0789'
+jobs:
+  fristen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4181e210ee60866449a95c75f27818267aea0789'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Zeitgrenzen in allen Tageszielen und zugehörigen Modultests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run -i --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash -s <<'ENDE'
+          basis="$(mktemp -d)"
+          trap 'rm -rf "$basis"' EXIT
+          mkdir "$basis/alt"
+          cat > "$basis/Probe.swift" <<'SWIFT'
+          import TaskEngine
+
+          // Das Paket liefert passende Wahlen. Die Sollzeit berechnet dieser Treiber
+          // separat aus dem festen Zeitstrahl. Es geht ausschliesslich um Fristen.
+          func schritt(_ h: inout Lernreise, _ a: Lernreise.Aktion, _ t: Int64) {
+              precondition(h.anwenden(a, zeit: t))
+          }
+
+          func aufgabe(_ h: inout Lernreise, _ w: Tagesweg, _ start: Int64, _ ende: Int64, _ wert: Tagesheft.Angabe) {
+              let id = h.tagesheft.nächstes(w, art: wert == .erklärt ? .knacknuss : .einstieg)
+              schritt(&h, .tageszielV1(id, .beginnen), start)
+              schritt(&h, .tageszielV1(id, .vergleichen), start)
+              schritt(&h, .tageszielV1(id, .einschätzen(wert)), ende)
+          }
+
+          func bilanz(_ h: Lernreise, _ w: Tagesweg, _ t: Int64) -> Jahresbilanz {
+              Jahresbilanz(heft: h, fach: w.frage.fach, jetzt: t, auswahl: .mitAnwendung)!
+          }
+
+          func modul(_ h: inout Lernreise, _ w: Tagesweg, _ start: Int64, _ ende: Int64) {
+              let aktion = bilanz(h, w, start).einzelfrage(w.id)!
+              schritt(&h, aktion, start)
+              let k = h.runde!.karte!
+              schritt(&h, .wählen(k.richtig), ende)
+              schritt(&h, .prüfen, ende)
+              schritt(&h, .weiter, ende)
+              precondition(h.runde!.fertig)
+              schritt(&h, .beenden, ende)
+          }
+
+          let tag: Int64 = 86_400
+          let t: Int64 = 1_800_000_000
+          let termin = t + tag
+          let ende = termin + 20
+          var ziele = Set<String>()
+          var fächer = Set<String>()
+          var anzahl = 0
+          var fehler = 0
+          for ort in [Reisekanton.luzern, .bern] {
+              for klasse in 1...6 {
+                  let wege = Tagesweg.angebot(ort, klasse: klasse)
+                  precondition(!wege.isEmpty)
+                  for w in wege {
+                      var basis = Lernreise()
+                      if basis.kanton != ort || basis.stufe != klasse {
+                          schritt(&basis, .profil(ort, klasse), t - 10)
+                      }
+                      ziele.insert(w.id)
+                      fächer.insert(w.frage.fach.rawValue)
+                      anzahl += 1
+                      var tage = basis
+                      aufgabe(&tage, w, t - 1, t, .unsicher)
+                      var fragen = basis
+                      modul(&fragen, w, t - 1, t)
+                      let t0 = tage.tagesheft.letzterEintrag(ort, ziel: w.id)!
+                      precondition(tage.tagesheft.termin(t0, jetzt: t) == termin)
+                      precondition(bilanz(fragen, w, t).abschnitte.first { $0.id == w.id }!.plan!.fälligAb == termin)
+                      for delta: Int64 in [-1, 0, 1] {
+                          let start = termin + delta
+                          let soll = delta < 0 ? termin : ende + 3 * tag
+                          var a = tage
+                          aufgabe(&a, w, start, ende, .erklärt)
+                          let blatt = a.tagesheft.letzterEintrag(ort, ziel: w.id)!
+                          let zeit = a.tagesheft.termin(blatt, jetzt: ende)
+                          if zeit != soll { fehler += 1 }
+                          var b = fragen
+                          modul(&b, w, start, ende)
+                          let neuer = bilanz(b, w, ende).abschnitte.first { $0.id == w.id }!
+                          if neuer.plan?.fälligAb != soll || neuer.abstand != start - t { fehler += 1 }
+                      }
+                      var c = fragen
+                      modul(&c, w, t + 1, termin - 1)
+                      modul(&c, w, termin, ende)
+                      let abschnitt = bilanz(c, w, ende).abschnitte.first { $0.id == w.id }!
+                      if abschnitt.abstand != 1 || abschnitt.plan?.tage != 1 || abschnitt.plan?.fälligAb != ende + tag {
+                          fehler += 1
+                      }
+                  }
+                  print("KLASSE-V1", ort.rawValue, klasse, wege.count, anzahl, fehler)
+              }
+          }
+          precondition(anzahl == 285)
+          print("FRISTEN-V1", anzahl, ziele.count, fächer.count, 7 * anzahl, fehler)
+          SWIFT
+          git --no-replace-objects archive ca10299af3fb08d078a3a271890c3bb161841e20 produkt/Packages |
+              tar -x -C "$basis/alt"
+          for stand in alt neu; do
+              paket="$PWD/produkt/Packages"
+              if [[ $stand == alt ]]; then
+                  paket="$basis/alt/produkt/Packages"
+              fi
+              opts=(--package-path "$paket" --scratch-path "$basis/build-$stand" --jobs 4)
+              swift build "${opts[@]}" --target TaskEngine
+              b="$(swift build "${opts[@]}" --show-bin-path)"
+              swiftc -swift-version 6 -I "$b/Modules" \
+                  "$basis/Probe.swift" \
+                  "$b"/{CoreDomain,TaskEngine,ObservationLog}.build/*.swift.o -o "$basis/lesen-$stand"
+              echo "PAKET-V1 $stand"
+              "$basis/lesen-$stand" | tee "$basis/protokoll-$stand"
+          done
+          grep -Eq '^FRISTEN-V1 285 [0-9]+ [0-9]+ 1995 [1-9][0-9]*$' "$basis/protokoll-alt"
+          grep -Eq '^FRISTEN-V1 285 [0-9]+ [0-9]+ 1995 0$' "$basis/protokoll-neu"
+          ENDE
+          test -z "$(git status --porcelain)"
