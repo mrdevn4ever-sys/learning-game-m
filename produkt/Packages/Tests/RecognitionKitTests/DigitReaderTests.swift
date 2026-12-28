@@ -57,6 +57,20 @@ struct DigitReaderTests {
         }
     }
 
+    @Test func schmaleEinsMitFeinerSeitlicherBewegungBleibtLesbar() {
+        let abweichung = [0.0, 0.75, 0.0, -0.75]
+        let strich: [(Double, Double)] = (0...32).map { i in
+            (13 + abweichung[i % 4], Double(i) * 1.125)
+        }
+        for richtung in [strich, Array(strich.reversed())] {
+            for faktor in [0.75, 1.0, 2.5] {
+                let feld = ink([richtung], scale: faktor)
+                #expect(reader.suggest(feld) == 1)
+                #expect(SymbolReader().suggest(feld, expected: .digitsAndOperators) == "1")
+            }
+        }
+    }
+
     @Test func kurzeLueckenAnDerNahtSindKeineAbgesetztenStriche() {
         let vier: Drawing = [[(41,0),(5,63)],[(0,65),(74,65)],[(54,35),(54,100)]]
         let eins: Drawing = [[(0,33),(33,0),(33,97)],[(0,100),(66,100)]]

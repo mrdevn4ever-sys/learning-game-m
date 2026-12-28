@@ -184,8 +184,11 @@ public struct DigitReader: Sendable {
                 // legt aber seitlich einen langen Weg zurück.
                 let samples = ink[0].samples
                 guard samples.allSatisfy({ abs($0.x) <= 0.09 }) else { return .infinity }
-                let sideways = zip(samples, samples.dropFirst()).reduce(0.0) { result, pair in
-                    result + abs(pair.0.x - pair.1.x)
+                // Zwei versetzte Messreihen mit je doppeltem Abstand.
+                // Dadurch zählt ein Zittern von einem Abtastpunkt zum
+                // nächsten weniger, ein mehrfacher Knick bleibt sichtbar.
+                let sideways = zip(samples, samples.dropFirst(2)).reduce(0.0) { result, pair in
+                    result + abs(pair.0.x - pair.1.x) / 2
                 }
                 guard sideways <= 0.52 else { return .infinity }
             }

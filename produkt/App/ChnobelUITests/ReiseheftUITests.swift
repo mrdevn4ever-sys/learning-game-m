@@ -1,4 +1,4 @@
-import CoreGraphics
+import UIKit
 import XCTest
 
 final class ReiseheftUITests: XCTestCase {
@@ -287,6 +287,37 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(frage.exists)
     }
 
+    /// Sichtbare Tinte prüfen, unabhängig vom gespeicherten PKDrawing
+    /// und dem Vorschlag. Nur den inneren Bereich ohne Rahmen auswerten.
+    /// Keine Datei und keinen Anhang mit dem Bild anlegen.
+    @MainActor private func randstrichSichtbar(_ feld: XCUIElement) -> Bool {
+        let bild = feld.screenshot().image
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let rect = CGRect(x: 0, y: 0, width: 160, height: 100)
+        let normal = UIGraphicsImageRenderer(size: rect.size, format: format).image { _ in
+            bild.draw(in: rect)
+        }
+        var grau = [UInt8](repeating: 255, count: 160 * 100)
+        let gelesen: Bool = grau.withUnsafeMutableBytes { (p: UnsafeMutableRawBufferPointer) in
+            guard let cg = normal.cgImage,
+                  let bildfläche = CGContext(data: p.baseAddress, width: 160, height: 100,
+                                             bitsPerComponent: 8, bytesPerRow: 160,
+                                             space: CGColorSpaceCreateDeviceGray(),
+                                             bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return false }
+            bildfläche.draw(cg, in: rect)
+            return true
+        }
+        guard gelesen else { XCTFail("Sichtprüfung des Schreibfelds nicht möglich"); return false }
+        var rechts = 0, mitte = 0
+        for y in 30..<70 {
+            if (125...150).contains(where: { grau[160 * y + $0] < 145 }) { rechts += 1 }
+            if (64...96).contains(where: { grau[160 * y + $0] < 145 }) { mitte += 1 }
+        }
+        return rechts >= 32 && mitte <= 4
+    }
+
     @MainActor func testRechenblattRandstrichNachDrehungUndFeldwechsel() {
         let app = start()
         let gerät = XCUIDevice.shared
@@ -299,10 +330,12 @@ final class ReiseheftUITests: XCTestCase {
         let folge = app.staticTexts["zeichen-folge"]
         XCTAssertTrue(feld.waitForExistence(timeout: 10))
         XCTAssertGreaterThan(app.frame.width, app.frame.height)
+        XCTAssertFalse(randstrichSichtbar(feld))
         let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.20))
         let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.8))
         oben.press(forDuration: 0.15, thenDragTo: unten)
         XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertTrue(randstrichSichtbar(feld))
         tap("zeichen-lesen", in: app)
         XCTAssertFalse(folge.exists)
         tap("zeichen-bestaetigen", in: app)
@@ -315,6 +348,7 @@ final class ReiseheftUITests: XCTestCase {
         tap("zeichen-feld-0", in: app)
         XCTAssertGreaterThan(app.frame.height, app.frame.width)
         XCTAssertTrue(lesen.isEnabled)
+        XCTAssertTrue(randstrichSichtbar(feld))
         XCTAssertEqual(folge.label, "1, 5")
         tap("zeichen-lesen", in: app)
         let erneut = app.alerts.buttons["Neu lesen"]
@@ -323,6 +357,9 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(folge.waitForNonExistence(timeout: 8))
         tap("zeichen-bestaetigen", in: app)
         XCTAssertEqual(folge.label, "1, 5")
+        tap("zeichen-leeren", in: app)
+        XCTAssertTrue(folge.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(randstrichSichtbar(feld))
     }
 
     @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {

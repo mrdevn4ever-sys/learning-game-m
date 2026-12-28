@@ -63,6 +63,24 @@ struct AtelierEingabeTests {
         #expect(Matheatelier.serien(6)[2][0].abgleich("10 Prozent") == .passt)
     }
 
+    @Test func zahlenblattBehaeltFuehrendeNullenUndDieWertgrenze() {
+        let masse = Matheatelier.serien(4)[2][0]
+        let band = Matheatelier.serien(5)[1][0]
+        for i in 0...11 {
+            let nullen = String(repeating: "0", count: i)
+            #expect(masse.abgleich(nullen + "1250") == .passt)
+        }
+        for i in 0...14 {
+            let nullen = String(repeating: "0", count: i)
+            #expect(band.abgleich(nullen + "1,700000000") == .passt)
+        }
+        for unklar in ["0000000000000001", "001000000", "0000'001", "0'01'000", "0 00001"] {
+            #expect(masse.abgleich(unklar) == .format)
+            #expect(band.abgleich(unklar + ",70") == .format)
+        }
+        #expect(Matheatelier.Format.hundertstel("Franken").lesen("0000001.00") == nil)
+    }
+
     @Test func massblattBehaeltEndnullenAberRundetNicht() {
         let band = Matheatelier.serien(5)[1][0]
         for n in 0...8 {
