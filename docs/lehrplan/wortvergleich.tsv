@@ -1,0 +1,220 @@
+Nr	Lernseite	Ausdruck	Übertragungen
+1	englisch-3-farbe-v1	red	rot
+2	englisch-3-farbe-v1	blue	blau
+3	englisch-3-farbe-v1	green	grün
+4	englisch-3-farbe-v1	yellow	gelb
+5	englisch-3-farbe-v1	bag	Tasche | Sack | Beutel
+6	englisch-3-farbe-v1	ball	Ball
+7	englisch-3-farbe-v1	find	finden | finde | such
+8	englisch-3-tiere-v1	cat	Katze
+9	englisch-3-tiere-v1	dog	Hund
+10	englisch-3-tiere-v1	fish	Fisch
+11	englisch-3-tiere-v1	duck	Ente
+12	englisch-3-tiere-v1	boat	Boot
+13	englisch-3-tiere-v1	sits	sitzt
+14	englisch-3-gruss-v1	good morning	Guten Morgen
+15	englisch-3-gruss-v1	hello	Hallo | Hoi
+16	englisch-3-gruss-v1	goodbye	Auf Wiedersehen | Tschüss | Ade
+17	englisch-3-gruss-v1	good night	Gute Nacht
+18	englisch-3-name-zusatz	my name is	ich heisse | mein Name ist
+19	englisch-3-name-zusatz	your name	dein Name | euer Name
+20	englisch-3-name-zusatz	what	was
+21	englisch-3-name-zusatz	who	wer
+22	englisch-3-move-zusatz	clap	klatschen | klatsch | klatsche
+23	englisch-3-move-zusatz	jump	springen | spring | hüpf
+24	englisch-3-move-zusatz	touch	berühren | berühre | fass an
+25	englisch-3-move-zusatz	twice	zweimal
+26	englisch-3-food-zusatz	I like	ich mag | ich habe gern
+27	englisch-3-food-zusatz	bread	Brot
+28	englisch-3-food-zusatz	rice	Reis
+29	englisch-3-food-zusatz	cheese	Käse
+30	englisch-3-food-zusatz	apples	Äpfel
+31	englisch-4-lage-v1	under	unter
+32	englisch-4-lage-v1	on	auf | an
+33	englisch-4-lage-v1	next to	neben | direkt neben
+34	englisch-4-lage-v1	seat	Sitz | Sitzplatz | Platz
+35	englisch-4-lage-v1	in	in | im
+36	englisch-4-zahl-v1	twelve	zwölf
+37	englisch-4-zahl-v1	twenty	zwanzig
+38	englisch-4-zahl-v1	thirteen	dreizehn
+39	englisch-4-zahl-v1	thirty	dreissig
+40	englisch-4-zahl-v1	tickets	Billette | Tickets | Eintrittskarten
+41	englisch-4-zahl-v1	we need	wir brauchen | wir benötigen
+42	englisch-4-wunsch-v1	water	Wasser
+43	englisch-4-wunsch-v1	milk	Milch
+44	englisch-4-wunsch-v1	please	bitte
+45	englisch-4-wunsch-v1	a glass	ein Glas
+46	englisch-4-weather-zusatz	sunny	sonnig
+47	englisch-4-weather-zusatz	cloudy	bewölkt | wolkig
+48	englisch-4-weather-zusatz	windy	windig
+49	englisch-4-weather-zusatz	rainy	regnerisch | es regnet
+50	englisch-4-can-zusatz	can you	kannst du | könnt ihr
+51	englisch-4-can-zusatz	I can	ich kann
+52	englisch-4-can-zusatz	I can’t	ich kann nicht | ich kann das nicht
+53	englisch-4-can-zusatz	swim	schwimmen | schwimm
+54	englisch-4-bag-zusatz	I have	ich habe
+55	englisch-4-bag-zusatz	I need	ich brauche | ich benötige
+56	englisch-4-bag-zusatz	pencil	Bleistift
+57	englisch-4-bag-zusatz	ruler	Lineal
+58	englisch-5-uhr-v1	half past	halb | eine halbe Stunde nach
+59	englisch-5-uhr-v1	two	zwei
+60	englisch-5-uhr-v1	four	vier
+61	englisch-5-uhr-v1	five	fünf
+62	englisch-5-uhr-v1	meet me	triff dich mit mir | triff mich
+63	englisch-5-weg-v1	go straight	geh geradeaus | geradeaus gehen | fahr geradeaus
+64	englisch-5-weg-v1	turn left	bieg links ab | links abbiegen | geh nach links
+65	englisch-5-weg-v1	turn right	bieg rechts ab | rechts abbiegen | geh nach rechts
+66	englisch-5-weg-v1	then	dann | danach
+67	englisch-5-vergleich-v1	faster than	schneller als
+68	englisch-5-vergleich-v1	bigger than	grösser als
+69	englisch-5-vergleich-v1	slower than	langsamer als
+70	englisch-5-vergleich-v1	train	Zug | Bahn
+71	englisch-5-vergleich-v1	bus	Bus
+72	englisch-5-help-zusatz	again	noch einmal | nochmals | wieder
+73	englisch-5-help-zusatz	more slowly	langsamer | etwas langsamer
+74	englisch-5-help-zusatz	could you	könntest du | könntet ihr | könnten Sie
+75	englisch-5-help-zusatz	say	sagen | sag | sage
+76	englisch-5-days-zusatz	on Monday	am Montag
+77	englisch-5-days-zusatz	Thursday	Donnerstag
+78	englisch-5-days-zusatz	on Friday	am Freitag
+79	englisch-5-days-zusatz	week	Woche
+80	englisch-5-sports-zusatz	we play	wir spielen
+81	englisch-5-sports-zusatz	she plays	sie spielt
+82	englisch-5-sports-zusatz	team	Team | Mannschaft
+83	englisch-5-sports-zusatz	football	Fussball
+84	englisch-6-ausnahme-v1	except	ausser | mit Ausnahme von
+85	englisch-6-ausnahme-v1	every day	jeden Tag | täglich
+86	englisch-6-ausnahme-v1	Tuesday	Dienstag
+87	englisch-6-ausnahme-v1	Thursday	Donnerstag
+88	englisch-6-ausnahme-v1	opens	öffnet | macht auf | geht auf
+89	englisch-6-einladung-v1	bring	bringen | bring | bring mit
+90	englisch-6-einladung-v1	hat	Hut | Mütze
+91	englisch-6-einladung-v1	boots	Stiefel
+92	englisch-6-einladung-v1	leave at home	zu Hause lassen | lass zu Hause | daheim lassen
+93	englisch-6-einladung-v1	but	aber | doch
+94	englisch-6-zeitfolge-v1	before	vor | bevor | vorher
+95	englisch-6-zeitfolge-v1	after	nach | nachdem | danach
+96	englisch-6-zeitfolge-v1	we boarded	wir sind eingestiegen | wir stiegen ein | wir gingen an Bord
+97	englisch-6-zeitfolge-v1	we bought	wir haben gekauft | wir kauften
+98	englisch-6-zeitfolge-v1	bread	Brot
+99	englisch-6-request-zusatz	borrow	sich etwas ausleihen | ausleihen | sich etwas borgen
+100	englisch-6-request-zusatz	your pencil	dein Bleistift | deinen Bleistift | euer Bleistift
+101	englisch-6-request-zusatz	may I	darf ich
+102	englisch-6-request-zusatz	return	zurückgeben | gib zurück | zurückkommen
+103	englisch-6-because-zusatz	why	warum | wieso | weshalb
+104	englisch-6-because-zusatz	because	weil | da
+105	englisch-6-because-zusatz	reason	Grund | Begründung
+106	englisch-6-because-zusatz	so	deshalb | also | so
+107	englisch-6-plan-zusatz	tomorrow	morgen
+108	englisch-6-plan-zusatz	next week	nächste Woche | in der nächsten Woche
+109	englisch-6-plan-zusatz	we are going to play	wir werden spielen | wir haben vor, zu spielen
+110	englisch-6-plan-zusatz	visit	besuchen | Besuch | besuche
+111	franzoesisch-3-gruss-v1	bonjour	guten Tag | hallo | guten Morgen
+112	franzoesisch-3-gruss-v1	salut	hallo | tschüss | hoi
+113	franzoesisch-3-gruss-v1	bonsoir	guten Abend
+114	franzoesisch-3-gruss-v1	au revoir	auf Wiedersehen | tschüss
+115	franzoesisch-3-gruss-v1	merci	danke | vielen Dank
+116	franzoesisch-3-farbe-v1	bleu	blau
+117	franzoesisch-3-farbe-v1	vert	grün
+118	franzoesisch-3-farbe-v1	rouge	rot
+119	franzoesisch-3-farbe-v1	jaune	gelb
+120	franzoesisch-3-farbe-v1	un vélo	ein Velo | ein Fahrrad
+121	franzoesisch-3-farbe-v1	un sac	eine Tasche | ein Sack | ein Beutel
+122	franzoesisch-3-familie-v1	voici	hier ist | hier sind | das ist
+123	franzoesisch-3-familie-v1	ma sœur	meine Schwester
+124	franzoesisch-3-familie-v1	mon frère	mein Bruder
+125	franzoesisch-3-familie-v1	ma mère	meine Mutter | meine Mama
+126	franzoesisch-3-familie-v1	mon père	mein Vater | mein Papa
+127	franzoesisch-3-prenom-zusatz	je m’appelle	ich heisse | mein Name ist
+128	franzoesisch-3-prenom-zusatz	ton prénom	dein Vorname
+129	franzoesisch-3-prenom-zusatz	tu	du
+130	franzoesisch-3-prenom-zusatz	moi	ich | mich | mir
+131	franzoesisch-3-animaux-zusatz	je vois	ich sehe
+132	franzoesisch-3-animaux-zusatz	un chat	eine Katze | ein Kater
+133	franzoesisch-3-animaux-zusatz	un chien	ein Hund
+134	franzoesisch-3-animaux-zusatz	un lapin	ein Kaninchen
+135	franzoesisch-3-corps-zusatz	le nez	die Nase
+136	franzoesisch-3-corps-zusatz	la main	die Hand
+137	franzoesisch-3-corps-zusatz	les oreilles	die Ohren
+138	franzoesisch-3-corps-zusatz	montre	zeig | zeige
+139	franzoesisch-4-ort-v1	sur	auf | über
+140	franzoesisch-4-ort-v1	sous	unter
+141	franzoesisch-4-ort-v1	le livre	das Buch
+142	franzoesisch-4-ort-v1	la table	der Tisch
+143	franzoesisch-4-ort-v1	derrière	hinter | dahinter
+144	franzoesisch-4-snack-v1	je voudrais	ich möchte | ich hätte gern | ich würde gerne
+145	franzoesisch-4-snack-v1	une pomme	ein Apfel
+146	franzoesisch-4-snack-v1	une poire	eine Birne
+147	franzoesisch-4-snack-v1	du pain	Brot | etwas Brot
+148	franzoesisch-4-monat-v1	avril	April
+149	franzoesisch-4-monat-v1	août	August
+150	franzoesisch-4-monat-v1	en mai	im Mai
+151	franzoesisch-4-monat-v1	mon anniversaire	mein Geburtstag
+152	franzoesisch-4-gout-zusatz	j’aime	ich mag | ich liebe | ich habe gern
+153	franzoesisch-4-gout-zusatz	le fromage	der Käse
+154	franzoesisch-4-gout-zusatz	la soupe	die Suppe
+155	franzoesisch-4-gout-zusatz	les poires	die Birnen
+156	franzoesisch-4-ecole-zusatz	ouvre	öffne | mach auf | mache auf
+157	franzoesisch-4-ecole-zusatz	ferme	schliess | mach zu | schliesse
+158	franzoesisch-4-ecole-zusatz	ton cahier	dein Heft | dein Schulheft
+159	franzoesisch-4-ecole-zusatz	le livre	das Buch
+160	franzoesisch-4-semaine-zusatz	lundi	Montag
+161	franzoesisch-4-semaine-zusatz	mercredi	Mittwoch
+162	franzoesisch-4-semaine-zusatz	samedi	Samstag
+163	franzoesisch-4-semaine-zusatz	dimanche	Sonntag
+164	franzoesisch-5-einladung-v1	samedi	Samstag
+165	franzoesisch-5-einladung-v1	trois	drei
+166	franzoesisch-5-einladung-v1	l’après-midi	der Nachmittag | am Nachmittag | nachmittags
+167	franzoesisch-5-einladung-v1	viens	komm | komme
+168	franzoesisch-5-einladung-v1	à midi	um zwölf Uhr mittags | am Mittag | mittags
+169	franzoesisch-5-weg-v1	à droite	rechts | nach rechts | auf der rechten Seite
+170	franzoesisch-5-weg-v1	à gauche	links | nach links | auf der linken Seite
+171	franzoesisch-5-weg-v1	après	nach | danach | nachher
+172	franzoesisch-5-weg-v1	avant	vor | vorher | bevor
+173	franzoesisch-5-weg-v1	le pont	die Brücke
+174	franzoesisch-5-weg-v1	tourne	bieg ab | biege ab | dreh dich
+175	franzoesisch-5-menge-v1	six	sechs
+176	franzoesisch-5-menge-v1	douze	zwölf
+177	franzoesisch-5-menge-v1	quinze	fünfzehn
+178	franzoesisch-5-menge-v1	seize	sechzehn
+179	franzoesisch-5-menge-v1	dix-sept	siebzehn
+180	franzoesisch-5-menge-v1	vingt	zwanzig
+181	franzoesisch-5-menge-v1	il reste	es bleiben | es bleibt | er bleibt
+182	franzoesisch-5-menge-v1	places	Plätze | Sitzplätze
+183	franzoesisch-5-mon-zusatz	mon frère	mein Bruder
+184	franzoesisch-5-mon-zusatz	ma sœur	meine Schwester
+185	franzoesisch-5-mon-zusatz	mes parents	meine Eltern
+186	franzoesisch-5-mon-zusatz	ma famille	meine Familie
+187	franzoesisch-5-aide-zusatz	je ne comprends pas	ich verstehe nicht | ich verstehe das nicht
+188	franzoesisch-5-aide-zusatz	tu peux répéter	kannst du das wiederholen | kannst du das noch einmal sagen | du kannst wiederholen
+189	franzoesisch-5-aide-zusatz	aide-moi	hilf mir
+190	franzoesisch-5-aide-zusatz	lentement	langsam
+191	franzoesisch-5-ville-zusatz	où	wo | wohin
+192	franzoesisch-5-ville-zusatz	j’habite	ich wohne | ich lebe
+193	franzoesisch-5-ville-zusatz	près du lac	in der Nähe des Sees | nahe beim See | in der Nähe vom See
+194	franzoesisch-5-ville-zusatz	la ville	die Stadt
+195	franzoesisch-6-verneinung-v1	ne … pas	nicht
+196	franzoesisch-6-verneinung-v1	le bateau	das Boot | das Schiff
+197	franzoesisch-6-verneinung-v1	part	fährt ab | legt ab | geht weg
+198	franzoesisch-6-verneinung-v1	aujourd’hui	heute
+199	franzoesisch-6-folge-v1	avant de rentrer	bevor du nach Hause gehst | vor der Rückkehr | bevor ich nach Hause gehe
+200	franzoesisch-6-folge-v1	achète	kauf | kaufe | kauft
+201	franzoesisch-6-folge-v1	du pain	Brot | etwas Brot
+202	franzoesisch-6-folge-v1	sortir	ausgehen | hinausgehen | rausgehen
+203	franzoesisch-6-verschoben-v1	la fête	das Fest | die Feier | die Party
+204	franzoesisch-6-verschoben-v1	vendredi	Freitag
+205	franzoesisch-6-verschoben-v1	lundi	Montag
+206	franzoesisch-6-verschoben-v1	déplacée	verschoben | verlegt | versetzt
+207	franzoesisch-6-verschoben-v1	à dix heures	um zehn Uhr | um 10 Uhr
+208	franzoesisch-6-meteo-zusatz	il fait chaud	es ist heiss | es ist warm
+209	franzoesisch-6-meteo-zusatz	il fait froid	es ist kalt
+210	franzoesisch-6-meteo-zusatz	il pleut	es regnet
+211	franzoesisch-6-meteo-zusatz	le parapluie	der Regenschirm | der Schirm
+212	franzoesisch-6-raison-zusatz	pourquoi	warum | wieso | weshalb
+213	franzoesisch-6-raison-zusatz	parce que	weil
+214	franzoesisch-6-raison-zusatz	je marche	ich gehe zu Fuss | ich gehe | ich laufe
+215	franzoesisch-6-raison-zusatz	le bébé dort	das Baby schläft
+216	franzoesisch-6-projet-zusatz	demain	morgen
+217	franzoesisch-6-projet-zusatz	je vais lire	ich werde lesen | ich lese gleich | ich gehe lesen
+218	franzoesisch-6-projet-zusatz	nous allons préparer	wir werden vorbereiten | wir bereiten vor | wir werden zubereiten
+219	franzoesisch-6-projet-zusatz	un gâteau	ein Kuchen | eine Torte
