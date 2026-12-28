@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand 24cc8fc am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24cc8fc712a7d3f3675beac8f36581c2b94394d8) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Satzbau](../docs/lehrplan/satzbau.md) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972)
+
+### Was behoben wurde
+
+Die erste [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52303515293/job/161756011576) meldete eine fehlende Rückmeldung zur Verneinung. Die [Zwischenfassung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52304073996/job/161757885975) bestand alle 1’345 Pakettests. Die synthetische Tonprüfung konnte die Methode zum Stoppen der Wortkartenstimme wegen der gleichnamigen Methode im Satzbau nicht eindeutig zuordnen. Der neue Satzbau hat nun eine eigene Methode. Die unveränderte Stimmprobe besteht im aktuellen Lauf. [Alle 1’345 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52304905557/job/161760681456) sind auf diesem Stand erneut bestanden.
+
+### Was die Freigabe sperrt
+
+Die [Originalprüfung](../docs/lehrplan/betriebsnachweis-24cc8fc.md) bestand 551 von 554 Fällen. Zwei Vergleiche betreffen den historischen App-Baum, einer die damalige Änderungsliste. [249, 229 und 218 zusätzliche Commits](../docs/lehrplan/vergleich-24cc8fc.json) gegenüber Basis, Heft und Werkzeugstand. Für einen neuen verbindlichen Prüfnachweis fehlen die extern vorgegebenen Prüfwerte, der unabhängige Beleg und die Quittung gemäss [ADR 0011](../docs/adr/0011-externe-revisionsbindung.md). Die [Ausnahme für die Speicherdateien](../docs/adr/0012-geraeteproben-und-lernheft.md) wurde nicht erweitert.
+
+Der [erste Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52306161180/job/161764923521) wartete bei der Erfassung ohne zugewiesenen Runner. Vor diesem Lauf waren 38 frühere Aufträge in der Warteschlange. Die Ursache ist unbekannt. Weder der gemeinsame ungeteilte Pflichtlauf noch die [neun Gruppen](../docs/lehrplan/ipadfolgen-24cc8fc.json) sind auf dem aktuellen Stand als bestanden belegt. Die [elf früheren Simulatorfehler](../docs/lehrplan/geraetecheck.md) bleiben einzeln nachzuprüfen. Bei fünf der elf Prüfmethoden scheiterten beide früheren Läufe.
+
+Für alle elf Lernbereiche bleiben die unabhängigen Prüfungen von fachlicher Tiefe, Anwendung und Lernwirkung offen. Im Satzbau sind alternative Formulierungen durch eine sprachkundige Person zu beurteilen. Gerätekontrolle, Barrierefreiheit, Ton, Handschrift, Datenschutz und Betriebsnachweise sind unvollständig. Die Apple-Mitgliedschaft und Vertragslage sind unbestätigt. Nutzbare Zugänge für Signierung und App Store Connect fehlen. Kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build. Kein Upload, keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand 55092a9 am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/55092a9625559b08807131dee8483d38c491ad78) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Deutsch](../docs/lehrplan/deutschpaare.md) · [Ursprünglicher Aufgabenumfang](../docs/lehrplan/auftragsbezug.md)

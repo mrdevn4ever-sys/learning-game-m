@@ -1,0 +1,111 @@
+{
+  "produkt": "24cc8fc712a7d3f3675beac8f36581c2b94394d8",
+  "inventar": "e9b010d69d334fb1620d17f18937acee638eb137bd118044f8b5482096114230",
+  "werkzeuge": "676c7a47939700be0faa193e50ac625a179480a1",
+  "kontrolle": {
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972",
+    "bestandenePrüfungen": 17,
+    "nachgebildeteXcodeAntworten": true
+  },
+  "appleDiagnose": {
+    "workflow": "4b7373d7d154316d512dfc11907e5e1f700e3bd9",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52306161180",
+    "ergebnisZumZeitpunktDerErfassung": "queued",
+    "alsBestandenGezählt": false,
+    "plattform": "macos-26",
+    "xcode": "26.3"
+  },
+  "teilinventare": [
+    {
+      "folge": 1,
+      "inventar": "4b712a24a54810438ecafd0f7851e923e1155ab039bcbaacd90e4b78a11f6db6",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 5,
+      "nativ": 13,
+      "ui": 20
+    },
+    {
+      "folge": 2,
+      "inventar": "3e8ea3eae1555f9a5697d4ef0eac659f2462e7024e09335b856313d9fb068037",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 1,
+      "mitZeit": 7,
+      "nativ": 5,
+      "ui": 20
+    },
+    {
+      "folge": 3,
+      "inventar": "ad54379d634c948897fd145975eb1f94d889936bc9c836211a99999df3031541",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 0,
+      "mitZeit": 6,
+      "nativ": 4,
+      "ui": 20
+    },
+    {
+      "folge": 4,
+      "inventar": "bafd3a7f9335397c95e36584641a54ae9389ab10eaca26345b2f5755af56a42d",
+      "lesetipp": true,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 7,
+      "nativ": 4,
+      "ui": 19
+    },
+    {
+      "folge": 5,
+      "inventar": "352ee206f560e53ba330a0f4066e945032458d44d80c315b1faa3ad730a84fd0",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 8,
+      "nativ": 4,
+      "ui": 20
+    },
+    {
+      "folge": 6,
+      "inventar": "7738880ab460db3177955ce15c89a0c9d6364121347ce06780405f9e1d7e0893",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 8,
+      "nativ": 4,
+      "ui": 20
+    },
+    {
+      "folge": 7,
+      "inventar": "eaf4326e4d5b162751625c3ad5e716e9f5373e507308cf0fdeb8dd0d1e1bb3fb",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 9,
+      "nativ": 4,
+      "ui": 20
+    },
+    {
+      "folge": 8,
+      "inventar": "1ef32e29f2eb16961d03761ba81ea4eb039a3a18da83888ed904bebfc1e605fe",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 9,
+      "nativ": 4,
+      "ui": 20
+    },
+    {
+      "folge": 9,
+      "inventar": "a12f3e8953b97095909db61ef81f3285f5de5a2b0ca8279ef9f533ed9165ef3e",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 10,
+      "nativ": 4,
+      "ui": 21
+    }
+  ],
+  "freigabe": false
+}

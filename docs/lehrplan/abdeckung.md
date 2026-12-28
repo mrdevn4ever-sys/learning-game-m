@@ -4,6 +4,8 @@
 
 Der [Vergleich der kantonalen Lehrpläne mit der App](stufenblick.md) zählt in jedem Profil 298 Aufbauten und 1’281 Stufen. Er trennt die Klassenempfehlung von der Lehrplanmarkierung. Die ergänzenden Fundstellen für Deutsch und NMG stehen im [Sichtprotokoll](../../steuerung/werkzeuge/lernreise/marken/sichtung.tsv). Der Vergleich deckt die Struktur ab. Die fachliche Abnahme der Tätigkeiten je Stufe bleibt offen.
 
+Der [Satzbau](satzbau.md) ergänzt 248 Ausdrücke in Englisch und Französisch. Die [Zuordnung](satzbau.tsv) führt zur ursprünglichen Sprachstation und ihrer Quelle. Ob die in der Ausgangsstufe genannten Tätigkeiten gelingen, muss gesondert beurteilt werden.
+
 Für Deutsch weist die [Tabelle zu den zusätzlichen Aufgaben](deutschpaare.tsv) je Stufe eine konkrete Tätigkeit und eine offene Frage aus. Die 148 [Paare mit je zwei eigenen Vorlagen](deutschpaare.md) werden in beiden Kantonen verwendet.
 
 Für Mathematik verknüpft die [Stufentabelle](mathepaare.tsv) alle 181 Stufen mit [je zwei zusätzlichen offenen Aufgaben](mathepaare.md). Die sechs Verbindungen zu einem Tagesziel tragen keine neuen Stufen bei.

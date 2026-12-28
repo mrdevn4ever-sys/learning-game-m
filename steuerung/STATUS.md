@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Satzbau in Englisch und Französisch am 28. Dezember 2026
+
+Aktueller Produktstand [24cc8fc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24cc8fc712a7d3f3675beac8f36581c2b94394d8). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-24cc8fc.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52306161180). Keine Freigabe.
+
+- In den vier Sprachprofilen können Kinder zu allen 248 Wortkarten [Sätze bauen](../docs/lehrplan/satzbau.md). Je Karte gibt es zwei eigene Beispiele samt Übersetzung, einen Hinweis zum ersten Satz und eine weitere Aufgabe zum freien Formulieren. Der zweite Satz öffnet sich ohne vorgegebene Teile. Der erste Vergleich beeinflusst die nächste Hilfe. Das Kind kann zwischen Legen und Schreiben wechseln.
+- Die App unterscheidet unter anderem die Reihenfolge, Akzente, Satzende sowie bestimmte Formen der Verneinung. Eine alternative Formulierung bleibt zur Besprechung offen. Das Journal speichert die Einblendung von Teilen und Hilfen sowie den Vergleich. Eigene Sätze werden nicht exportiert. Fortsetzung und Frist bleiben getrennt von den beiden Wortkartenrichtungen.
+- [1’345 Pakettests in 154 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52304905557/job/161760681456). Dazu gehören 13 Prüfungen des Satzbaus. 465 Swift-Dateien statisch geprüft. 248 Lernwerkzeugtests einschliesslich sechs Prüfungen der Satzdaten. Die synthetische Stimmprobe ist in beiden Konfigurationen bestanden.
+- [Abgleich mit dem getrennten Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972) für [248 Wortkarten mit 496 Beispielen](../docs/lehrplan/satzbau.tsv), 148 Deutschpaare, 181 Mathematikpaare sowie [25 Nachfolger und 64 Jahresaufträge](../docs/lehrplan/auftragsbezug.md). Die Prüfungen zu den neun Gruppen, den beiden Registern und dem Auftragsumfang sind bestanden. Die Quellenangabe einer Wortkarte ist keine Bestätigung vollständiger Kompetenzabdeckung.
+- [Elf frühere iPad-Fehler](../docs/lehrplan/geraetecheck.md) auf die aktuellen Prüfmethoden zurückgeführt. Die Diagnose wartete bei der Erfassung im ersten Auftrag ohne Mac. 180 UI- und 46 weitere native Prüfungen sind für diesen Stand noch ohne Apple-Ergebnis. [Sperren und unabhängige Aufgaben](BLOCKER.md).
+
 ## Deutsch vertiefen und ursprüngliche Prüffälle am 28. Dezember 2026
 
 Aktueller Produktstand [55092a9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/55092a9625559b08807131dee8483d38c491ad78). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-55092a9.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603). Keine Freigabe.

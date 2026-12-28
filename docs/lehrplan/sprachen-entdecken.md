@@ -2,6 +2,8 @@
 
 Kanton und Klasse in der **Lernreise** wählen. In Luzern erscheint zuerst **Englisch entdecken**, im deutschsprachigen Bern zuerst **Französisch entdecken**. In der 5. und 6. Klasse stehen beide Angebote nebeneinander. Die Reihenfolge der Fremdsprachen bestimmt, welche Texte, Aufträge und Wortkarten das Kind sieht.
 
+Mit [Sätze bauen](satzbau.md) üben die Kinder alle 248 Ausdrücke der vier Profile in zwei Situationen. Sie legen einen Satz aus Teilen und können den zweiten frei eingeben. Die Vorlagen stehen in der [Tabelle mit Fundstellen](satzbau.tsv).
+
 ## Was die Kinder tun
 
 **Ein Hörbeispiel aus Luzern, 3. Klasse.** In «Die Hände tanzen» hört ein Kind zwei englische Anweisungen und setzt sie nacheinander um. Es kann den Ausdruck «touch» nachschlagen oder die Lesefassung öffnen. Die neue Frage verlangt eine andere Bewegung. «Auf deine Ohren zeigen» und «Mit dem Finger auf die Ohren zeigen» sind beide gültig. Aus der Antwort ergibt sich keine Aussage darüber, ob das Kind die ersten beiden Bewegungen tatsächlich ausgeführt hat.
