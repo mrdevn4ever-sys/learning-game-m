@@ -654,6 +654,11 @@ private struct Stationsblatt: View {
             .onChange(of: werkzeugOffen) {
                 if werkzeugOffen { proxy.scrollTo("werk-anfang", anchor: .top) }
             }
+            .onChange(of: blatt.musik?.prüfungen) {
+                if blatt.musik?.hinweis != nil && !nurSichern && !blatt.prüft && beleg == nil {
+                    proxy.scrollTo("klang-vergleich", anchor: .center)
+                }
+            }
             .onChange(of: blatt.musik?.variante) {
                 if blatt.musik?.variante != nil && !blatt.prüft && beleg == nil {
                     proxy.scrollTo("klang-gesichert", anchor: .center)

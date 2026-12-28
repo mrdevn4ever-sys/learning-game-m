@@ -125,6 +125,7 @@ struct KlangrasterView: View {
         if let hinweis = r.hinweis {
             Text(hinweis).font(.headline).accessibilityIdentifier("klang-hinweis")
                 .accessibilityFocused($beiHinweis)
+                .id("klang-vergleich")
             Button("Im Raster verbessern") { platz = 0; senden(.verbessern) }
                 .accessibilityIdentifier("klang-verbessern")
             Button("Eine eigene Variante erfinden") { platz = 0; senden(.abwandeln) }

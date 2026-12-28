@@ -1090,8 +1090,13 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-vorschlag", app)
         XCTAssertTrue(finde("klang-platz", app).label.contains("4"))
         for t in ["D", "C", "E", "-", "-"] { tippe("klang-ton-" + t, app) }
+        XCTAssertTrue(finde("klang-feld-7", app).wait(for: \.label, toEqual: "Schlag 8, Pause", timeout: 8))
         tippe("klang-pruefen", app)
-        XCTAssertTrue(finde("klang-hinweis", app).label.contains("Töne passen"))
+        XCTAssertTrue(element("klang-pruefen", app).waitForNonExistence(timeout: 8))
+        let hinweis = element("klang-hinweis", app)
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
+        XCTAssertTrue(hinweis.label.contains("Töne passen"))
+        XCTAssertTrue(app.frame.intersects(hinweis.frame), "Der Vergleich muss ohne Wischen sichtbar sein")
         tippe("klang-erfinden", app)
         tippe("klang-ton-G", app)
         XCTAssertTrue(finde("klang-feld-0", app).wait(for: \.label, toEqual: "Schlag 1, G", timeout: 8))
@@ -2271,6 +2276,11 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor private func tippe(_ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) {
         let ziel = finde(id, app, file: file, line: line)
+        tippe(ziel, id, app, file: file, line: line)
+    }
+
+    @MainActor private func tippe(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
+                                  file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(ziel.isEnabled || ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5),
                       id, file: file, line: line)
         XCTAssertTrue(freilegen(ziel, id, app), id, file: file, line: line)
@@ -2293,7 +2303,7 @@ final class LernmaterialUITests: XCTestCase {
                                        file: StaticString = #filePath, line: UInt = #line) {
         let kopf = finde(id, app, file: file, line: line)
         XCTAssertEqual(kopf.value as? String, "Geschlossen", id, file: file, line: line)
-        tippe(id, app, file: file, line: line)
+        tippe(kopf, id, app, file: file, line: line)
         let offen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Geöffnet'"), object: kopf)
         XCTAssertEqual(XCTWaiter.wait(for: [offen], timeout: 8), .completed, id, file: file, line: line)
         XCTAssertEqual(kopf.value as? String, "Geöffnet", id, file: file, line: line)
@@ -2311,9 +2321,11 @@ final class LernmaterialUITests: XCTestCase {
 
     // Die Tasten können je nach Versuch die Plätze tauschen.
     @MainActor private func grundwahl(_ text: String, _ app: XCUIApplication) -> String {
-        let id = finde("grund-wahl-0", app).label == text ? "grund-wahl-0" : "grund-wahl-1"
-        XCTAssertEqual(finde(id, app).label, text)
-        tippe(id, app)
+        let erste = finde("grund-wahl-0", app)
+        let id = erste.label == text ? "grund-wahl-0" : "grund-wahl-1"
+        let wahl = id == "grund-wahl-0" ? erste : finde(id, app)
+        XCTAssertEqual(wahl.label, text)
+        tippe(wahl, id, app)
         XCTAssertTrue(finde(id, app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         return id
     }
@@ -3179,6 +3191,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("geschichte-transfer", app).exists)
         tippe("geschichte-nochmal", app)
         tippe("geschichte-weg-0", app)
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss nach der zweiten Idee geöffnet bleiben")
         let wirkung = app.staticTexts["geschichte-wirkung"]
         XCTAssertTrue(wirkung.waitForExistence(timeout: 8))
         XCTAssertTrue(wirkung.label.contains("Der Bub wartet"))
