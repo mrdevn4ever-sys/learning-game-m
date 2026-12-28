@@ -1,0 +1,82 @@
+name: Chnobel · Quellenvergleich und Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-folgen-117r]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'a963967571da4596198536e181b47c143154eaa4'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'da7125faa4bd39145a869646643f172de2d16885'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a963967571da4596198536e181b47c143154eaa4'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'da7125faa4bd39145a869646643f172de2d16885'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Beide Lehrplanprofile gegen das Sichtprotokoll prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/marken/pruefen.py "$PWD/app"
+          python -B -m unittest discover -v -s quelle/steuerung/werkzeuge/lernreise/marken
+          python -B quelle/steuerung/werkzeuge/lernreise/mathepaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/deutschpaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/satzbau.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/lueckensaetze.py "$PWD/app"
+          python -B quelle/steuerung/werkzeuge/lernreise/forscherfaelle.py "$PWD/app" --pruefen
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_forscherfaelle.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/auftragsbezug.py "$PWD/app" > "$RUNNER_TEMP/ergebnis.json"
+          python -m json.tool --no-ensure-ascii --indent 2 "$RUNNER_TEMP/ergebnis.json" > "$RUNNER_TEMP/bericht.json"
+          diff -u quelle/docs/lehrplan/auftragsabgleich-da7125f.json "$RUNNER_TEMP/bericht.json"
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
+          echo "25 Nachfolger, 50 Varianten, 64 Jahresaufgaben und 2 Profile abgeglichen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Zeichenketten der App und Pakete prüfen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          t="../quelle/steuerung/werkzeuge/lernreise/swifttexte/"
+          python -B -m unittest discover -s "$t" -v
+          python -B "$t/swifttexte.py" "da7125faa4bd39145a869646643f172de2d16885" | tee "$RUNNER_TEMP/swift.txt"
+          erwartet="$(sed -n 's/^SWIFTTEXTE-V1 //p' "$RUNNER_TEMP/swift.txt" | python -c 'import json, sys; print(json.load(sys.stdin)["zeilenSHA256"])')"
+          test "${#erwartet}" -eq 64
+          kontrollwert="$(python -B "$t/swifttexte.py" "da7125faa4bd39145a869646643f172de2d16885" --zeilen | sha256sum | cut -d ' ' -f 1)"
+          test "$kontrollwert" = "$erwartet"
+          echo "SWIFTZEILEN-V1 $erwartet"
+          test -z "$(git status --porcelain)"
