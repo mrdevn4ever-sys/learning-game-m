@@ -564,7 +564,7 @@ private struct Stationsblatt: View {
     @State private var zielspracheID: String?
     @State private var geprüft = false
     @State private var werkzeugOffen = false
-    @State private var rasterStart = 0
+    @State private var rasterSpur: Klangraster.Spur?
     @State private var geplant: Int?
     @State private var meldung = ""
     @Environment(\.scenePhase) private var phase
@@ -748,9 +748,6 @@ private struct Stationsblatt: View {
                     proxy.scrollTo(ort, anchor: .top)
                 }
             }
-            .onChange(of: rasterStart) {
-                if !meldung.isEmpty { proxy.scrollTo("klang-rückmeldung", anchor: .center) }
-            }
             .onChange(of: blatt.ersteIdee) {
                 if blatt.ersteIdee != nil { proxy.scrollTo("nmg-spur", anchor: .top) }
             }
@@ -830,7 +827,8 @@ private struct Stationsblatt: View {
                     .accessibilityIdentifier("station-klang-anfang")
             }
             KlangrasterView(r: musik, senden: { schritt in anhalten(); senden(.musik(schritt)) },
-                            spielen: spielen, stoppen: anhalten, meldung: meldung, fortsetzen: fortsetzung)
+                            spielen: spielen, stoppen: anhalten, meldung: meldung, fortsetzen: fortsetzung,
+                            gewählteSpur: rasterSpur)
         }
         if let plan = blatt.plan {
             abschnitte(.auftrag)
@@ -1130,7 +1128,7 @@ extension Stationsblatt {
         if geprüft && s.fremdsprache && zielspracheID == nil {
             Text("Die Stimme für " + s.fach.titel + " fehlt. Lies mit oder bitte jemanden, dir vorzulesen.").font(.callout)
         }
-        if geplant != nil || !meldung.isEmpty {
+        if rasterSpur == nil && (geplant != nil || !meldung.isEmpty) {
             Button("Ton stoppen") { anhalten() }.accessibilityIdentifier("station-ton-stopp")
             if !meldung.isEmpty {
                 Text(meldung).font(.callout).accessibilityIdentifier("station-ton-status")
@@ -1142,7 +1140,7 @@ extension Stationsblatt {
         guard phase == .active, let r = blatt.musik, !blatt.prüft || beleg != nil else { return }
         anhalten()
         meldung = "Ton wird vorbereitet …"
-        if beleg == nil, spur != nil { rasterStart += 1 }
+        if beleg == nil { rasterSpur = spur }
         ton.spielen({
             if let spur { return r.klang(spur) }
             return (variante ? r.variantenklang(schnell: schnell) : r.eigenklang(schnell: schnell)) ?? Data()
@@ -1158,6 +1156,7 @@ extension Stationsblatt {
     fileprivate func anhalten() {
         guard s.fach != .mathematik else { return }
         geplant = nil
+        rasterSpur = nil
         meldung = ""
         ton.stoppe()
     }

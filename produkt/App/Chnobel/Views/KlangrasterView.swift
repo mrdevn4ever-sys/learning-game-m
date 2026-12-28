@@ -12,6 +12,7 @@ struct KlangrasterView: View {
     let meldung: String
     var rückblick = false
     var fortsetzen = false
+    var gewählteSpur: Klangraster.Spur? = nil
     @State private var platz: Int?
     @State private var schnell = false
     @Environment(\.dynamicTypeSize) private var schrift
@@ -72,13 +73,10 @@ struct KlangrasterView: View {
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }.accessibilityIdentifier("klang-spielen-" + s.rawValue)
+            if gewählteSpur == s { tonleiste }
             if let töne = r.bild(s) { notation(s.rawValue, töne) }
         }
-        Button("Ton stoppen", action: stoppen).accessibilityIdentifier("klang-stopp")
-        if !meldung.isEmpty {
-            Text(meldung).font(.callout).accessibilityIdentifier("klang-status")
-                .id("klang-rückmeldung")
-        }
+        if gewählteSpur == nil { tonleiste }
         if !r.sichtbar {
             Button("Alle Folgen als Zeichen zeigen") { senden(.zeichen) }
                 .accessibilityIdentifier("klang-zeichen")
@@ -95,6 +93,15 @@ struct KlangrasterView: View {
                 Text("\(r.starts.count) von 3 Folgen gestartet. Spiele jede Folge oder öffne die Zeichen.")
                     .accessibilityIdentifier("klang-starts")
             }
+        }
+    }
+
+    @ViewBuilder private var tonleiste: some View {
+        Button("Ton stoppen", action: stoppen)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("klang-stopp")
+        if !meldung.isEmpty {
+            Text(meldung).font(.callout).accessibilityIdentifier("klang-status")
         }
     }
 

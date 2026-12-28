@@ -12,11 +12,14 @@ struct NumberPadView: View {
         let layout = horizontalSizeClass == .compact || typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: 8))
             : AnyLayout(HStackLayout(alignment: .bottom, spacing: 12))
+        let schmal = horizontalSizeClass == .compact || typeSize >= .xxLarge
+        let kopf = schmal ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 8))
         VStack(spacing: 8) {
-            HStack {
+            kopf {
                 Text("Ziffernblock").font(.headline).accessibilityIdentifier("number-pad-title")
                     .accessibilityFocused(titelFokus)
-                Spacer(minLength: 4)
+                if !schmal { Spacer(minLength: 4) }
                 Button(action: berichtÖffnen) {
                     Label("Bericht", systemImage: "list.bullet.rectangle")
                         .labelStyle(.titleAndIcon)
@@ -27,7 +30,7 @@ struct NumberPadView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(.tint)
                 .accessibilityIdentifier("show-report")
-                Spacer(minLength: 4)
+                if !schmal { Spacer(minLength: 4) }
                 Text(session.draft.text.isEmpty ? "Antwort: —" : "Antwort: \(session.draft.text)")
                     .font(.title3.monospacedDigit()).accessibilityIdentifier("answer-draft")
             }
@@ -43,8 +46,14 @@ struct NumberPadView: View {
                             Image(systemName: "delete.left").frame(maxWidth: .infinity, minHeight: 48)
                         }.accessibilityLabel("Letzte Ziffer löschen").accessibilityIdentifier("digit-delete")
                         digitButton(0)
-                        Button("Leeren", action: session.clearDigits)
-                            .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("digit-clear")
+                        Button(action: session.clearDigits) {
+                            ViewThatFits(in: .horizontal) {
+                                Text("Leeren").fixedSize()
+                                Image(systemName: "xmark.circle")
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(Rectangle())
+                        }.accessibilityLabel("Leeren").accessibilityIdentifier("digit-clear")
                     }
                 }.buttonStyle(.bordered)
                 .disabled(session.state.isClosed)

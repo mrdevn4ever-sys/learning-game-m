@@ -1740,6 +1740,8 @@ final class LernmaterialUITests: XCTestCase {
         let fertig = NSPredicate(format: "label CONTAINS 'gestartet' OR label CONTAINS 'konnte nicht starten'")
         let antwort = XCTNSPredicateExpectation(predicate: fertig, object: meldung)
         XCTAssertEqual(XCTWaiter.wait(for: [antwort], timeout: 10), .completed)
+        XCTAssertTrue(element("klang-spielen-Vorlage", app).isHittable)
+        XCTAssertTrue(element("klang-stopp", app).isHittable)
         tippe("klang-stopp", app)
         XCTAssertFalse(element("klang-wahl-A", app).exists)
         tippe("klang-zeichen", app)
