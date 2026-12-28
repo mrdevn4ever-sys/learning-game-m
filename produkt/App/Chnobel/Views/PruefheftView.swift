@@ -907,6 +907,7 @@ private struct Freiarbeit: View {
     @State private var meldung = ""
     @State private var notiz = Lernnotiz()
     @State private var zweiterWeg = Lernnotiz()
+    @State private var spur: Antwortspur?
     @State private var vortrag = Vorleseauftrag()
     @State private var stimme: String?
     @State private var tonfehler = false
@@ -920,7 +921,10 @@ private struct Freiarbeit: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(f.frage).font(.title3.weight(.medium)).lineSpacing(4)
                 .accessibilityIdentifier("frei-frage")
-            Lesefenster(text: f.frage, fach: f.fach, ort: "kurz")
+            if let genauer = f.präzisierung {
+                Text(genauer).font(.headline).accessibilityIdentifier("frei-genauer")
+            }
+            Lesefenster(text: auftrag, fach: f.fach, ort: "kurz")
             if !blatt.fertig && blatt.klärung.offen == nil { vorlesen }
             if !blatt.abgaben.isEmpty || blatt.fertig {
                 Text(blatt.text).accessibilityIdentifier("frei-stand")
@@ -929,6 +933,21 @@ private struct Freiarbeit: View {
             if blatt.klärung.offen == nil, let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {
                 Text("Zu deinem ersten Versuch · " + s).font(.headline)
                     .accessibilityIdentifier("frei-pruefschritt")
+            }
+            if phase == .active, let probe = spur?.anzeigen(auf: blatt) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label(blatt.abgaben.count == 1 ? "Probe zum ersten Versuch" : "Probe zur Korrektur",
+                          systemImage: "magnifyingglass")
+                        .font(.headline).accessibilityAddTraits(.isHeader)
+                    if let stelle = probe.stelle {
+                        Text("Lies noch einmal · «" + stelle + "»")
+                            .font(.body.weight(.medium)).accessibilityIdentifier("frei-fundstelle")
+                    }
+                    Text(probe.impuls).lineSpacing(4)
+                        .accessibilityIdentifier("frei-gegenprobe")
+                }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(f.fach.farbe.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+                    .privacySensitive()
             }
             if blatt.darfNachfragen || blatt.klärung.benutzt {
                 Klärhilfe(blatt: blatt) { schritt in
@@ -962,15 +981,26 @@ private struct Freiarbeit: View {
         .onChange(of: blatt.hilfen) { fokus = blatt.hilfen == 1 ? .tipp : .beispiel }
         .onChange(of: blatt.wechsel) { fokus = .vergleich }
         .onChange(of: phase) {
-            if phase != .active { schreibt = false; vortrag.stoppe() }
+            if phase != .active {
+                schreibt = false
+                vortrag.stoppe()
+                spur = nil
+            }
         }
-        .onDisappear { vortrag.stoppe() }
+        .onDisappear {
+            vortrag.stoppe()
+            spur = nil
+        }
+    }
+
+    private var auftrag: String {
+        [f.frage, f.präzisierung].compactMap { $0 }.joined(separator: " ")
     }
 
     private func sprechen() {
         guard let stimme, phase == .active, !blatt.fertig, blatt.vorlesen else { return }
         tonfehler = false
-        vortrag.sprich(f.frage + " " + f.format, stimmenID: stimme) { tonfehler = true }
+        vortrag.sprich(auftrag + " " + f.format, stimmenID: stimme) { tonfehler = true }
     }
 
     @ViewBuilder private var vorlesen: some View {
@@ -1025,6 +1055,8 @@ private struct Freiarbeit: View {
             meldung = "Diese Form kann ich nicht sicher prüfen. Sie zählt nicht als Fehler. Schreib es anders oder vergleiche selbst."
             fokus = .auskunft
         case .erkannt(let b):
+            vortrag.stoppe()
+            spur = Antwortspur(blatt: blatt, eingabe: text)
             senden(.abgeben(b))
         }
     }
@@ -1052,6 +1084,13 @@ private struct Freiarbeit: View {
             if !meldung.isEmpty {
                 Text(meldung).accessibilityIdentifier("frei-offen")
                     .accessibilityFocused($fokus, equals: .auskunft)
+                if !text.isEmpty {
+                    Button("Eingabe leeren") {
+                        text = ""
+                        meldung = ""
+                        schreibt = true
+                    }.frame(minHeight: 44).accessibilityIdentifier("frei-leeren")
+                }
             }
             Button { prüfen() } label: {
                 Label(blatt.abgaben.isEmpty ? "Antwort prüfen" : "Korrektur prüfen", systemImage: "checkmark.circle")
@@ -1064,6 +1103,8 @@ private struct Freiarbeit: View {
                 .font(.callout)
             Button("Beenden und selbst vergleichen") {
                 schreibt = false
+                vortrag.stoppe()
+                spur = nil
                 senden(.vergleichen)
             }.frame(minHeight: 44).accessibilityIdentifier("frei-selbst")
         }

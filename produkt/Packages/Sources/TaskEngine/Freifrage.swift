@@ -74,6 +74,7 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
     /// Nur feste Redaktionsdaten vergleichen. Keine Lösung nach aussen geben.
     func gleicheAntwort(_ wert: String, bei fall: Zielweg.Fall) -> Bool {
         let normiert = Self.norm(wert, art)
+        if art == .wort, let normiert, Antwortspur.weitereForm(normiert, für: id) { return true }
         return daten.passend.contains { eintrag in
             if let normiert, Self.norm(eintrag, art) == normiert { return true }
             return fall.vergleichen(eintrag) == .ziel
@@ -93,7 +94,15 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
             return .erkannt(Befund(id, .abweichend, i))
         }
         if art == .zahl { return .erkannt(Befund(id, .andereZahl, -1)) }
+        if art == .wort, Antwortspur.weitereForm(n, für: id) { return .erkannt(Befund(id, .passend, 0)) }
         return .offen
+    }
+
+    public var präzisierung: String? { Antwortspur.hinweisZumAuftrag(id) }
+
+    func entspricht(_ v: Antwortspur.Vorgabe) -> Bool {
+        id == v.abschnitt && art == v.art && frage == v.frage && format == v.format
+            && daten.passend == v.passend && daten.abweichend == v.abweichend
     }
 
     func gültig(_ b: Befund) -> Bool {
