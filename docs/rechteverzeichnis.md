@@ -193,3 +193,7 @@ Das Projekt verwendet die bereits vorhandenen Lese- und Musikbeispiele in den Te
 ## Wortkarten- und Speicherprüfung
 
 Die Wortkartenprobe übernimmt die Steuerung direkt aus der projekteigenen Ansicht und stellt den Tondienst für die Prüfung nach. Die Auswertung der Xcode-Daten verwendet die dokumentierte Schnittstelle. Das [öffentliche Vergleichsprojekt](https://github.com/lapfelix/xctestreport/tree/bcec99a8d972d49e62a307537561c9981f3b2853/Fixtures/XCResultFixture) wurde zum Abgleich von Datenformat und Messbezeichnern gelesen. Es werden keine Programmteile, Ergebnisbündel oder Beispielaufnahmen daraus eingebettet.
+
+## Anwendungsfragen zu Wissen 1 und Wissen 2
+
+Die [60 Fälle](../produkt/Packages/Sources/TaskEngine/Wissensprobe.swift) sind eigene redaktionelle Beispiele mit Auswahl, Tipp und Begründung. Die Kennung verweist jeweils auf die bestehende Karte und deren Eintrag in [Band 1](../produkt/inhalte/lernreise/wissen-quellen-v1.json) oder [Band 2](../produkt/inhalte/lernreise/wissen-quellen-v2.json). Die Quellen sind keine Urheber der Aufgaben. Keine fremden Abbildungen oder Aufnahmen hinzugefügt. Unabhängige inhaltliche und rechtliche Prüfung offen.

@@ -110,3 +110,9 @@ python -I -B steuerung/werkzeuge/lernreise/bruchblattvergleich.py "$ordner/vergl
 ```
 
 Die beiden Berechnungen sind technisch getrennt. Es gibt noch keine unabhängige fachliche oder pädagogische Abnahme. Die flüchtige Bilanz der Bruchwerkstatt ist kein gespeicherter Leistungsnachweis.
+
+## Darstellung und Vorlesetext nach dem Wiederöffnen
+
+Der [Fall k1-1a](../../produkt/Packages/Tests/TaskEngineTests/SachwegTests.swift) beginnt mit einer falschen Zuordnung, der Rückfrage, der richtigen Zuordnung und der Skizze. Nach dem Speichern und erneuten Laden bleiben Skizze und Rückfrage erhalten. Die Lösung erscheint erst nach der Eingabe. Der Test vergleicht die sichtbare Rechnung «5 + 4 = 9» und den dafür aufbereiteten Sprechtext «5 plus 4 gleich 9» getrennt mit festen Erwartungen.
+
+Die [iPad-Probe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) beendet die App, lädt das Blatt erneut und prüft die komplette Beschriftung für VoiceOver. Der frühere Vergleich auf einen Teil der Zeichenfolge mit Gleichheitszeichen las die für VoiceOver ausgeschriebenen Wörter. Die tatsächliche Ausgabe über den Lautsprecher und der sichtbare Bildschirm bleiben auf dem Gerät zu prüfen.

@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Wissensproben und Textaufgaben am 28. Dezember 2026
+
+Aktueller Produktstand [4ea3166](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4ea31662d1f688a0596e5effc244f1d6cb17cbf2). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-4ea3166.md). Keine Freigabe.
+
+- Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) ergänzt [60 Sachkarten um je ein neues Beispiel](../docs/lehrplan/wissensproben-4ea3166.md). Auswahl, Tipp, Korrektur und Aufdecken bleiben getrennt. Das Kind kann die andere Antwort lesen, hören, begründen und zur eigenen Zeichnung wechseln. Die Übung verändert den Lernstand nicht.
+- Beleg, Skizze und Vergleich haben getrennte Schalter. Bei der Gegenrichtung eines Fremdworts bleibt die Antwort im Titel verdeckt. In der [Textaufgabe](../docs/lehrplan/hausaufgaben.md) werden Zeichen und Vorlesewörter nach Wiederaufnahme getrennt verglichen.
+- Der erste [Stand 129e1f1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52216431438) bestand 1’101 Pakettests. Für den aktuellen Stand wurden missverständliche Angaben unter anderem zu Bodenheizung, Hebel und Zugkraft präzisiert und die Gegenfrage samt Wortlaut der anderen Antwort zum Vorlesen ergänzt. Im [Zwischenlauf a21ff7c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52217100229) verwechselte eine Prüfung bei 120 Varianten die Zeichenfolge am Satzende von «Das passt mit dem Tipp.» mit der einzelnen Zeile «Tipp.». Geändert wurde nur dieser Test. Er verlangt zusätzlich die genaue Reihenfolge aller fünf Zeilen und die Abwesenheit des Hilfetexts.
+- [Prüflauf 52217727825](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52217727825) mit 1’102 bestandenen Pakettests in 130 Suites und abgeglichenen Berichten. 407 Swift-Dateien geparst, fünf UI-Registrierungsprüfungen, 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Prüfungen der Gerätewerkzeuge und 26 für die TestFlight-Vorbereitung bestanden. Die synthetische Sprachprobe bestand in beiden Optimierungsstufen. 76 und 100 Gegenproben zur Betriebsmessung bestanden.
+- 656 Referenzfälle und 129 Windows-Fälle mit getrenntem Einrichtungswerkzeug bestanden. Von 554 geschützten CI-Prüfungen bestanden 551. Die drei Konflikte bleiben offen. [Apple-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52218292519) mit 200 registrierten nativen Fällen und einem zusätzlichen Vergleich von vier Bedienabläufen angefordert. Keine Bestätigung für Gerät, Signierung oder interne Verarbeitung.
+
 ## Lesestellen und Vorleseaufträge am 28. Dezember 2026
 
-Aktueller Produktstand [b93e6fd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b93e6fd470c68dcdc8b33a5e85344c6b6d0d6caa). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Wiederherstellung, Referenzen und drei Abweichungen](../docs/lehrplan/betriebsnachweis-b93e6fd.md). Keine Freigabe.
+Früherer Produktstand [b93e6fd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b93e6fd470c68dcdc8b33a5e85344c6b6d0d6caa). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Wiederherstellung, Referenzen und drei Abweichungen](../docs/lehrplan/betriebsnachweis-b93e6fd.md). Keine Freigabe.
 
 - Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) öffnet und schliesst jede Lesestelle über die ganze Kopfzeile. Die Quellenangabe bleibt separat erreichbar. Bei einer neuen Suche sind alle Stellen geschlossen. Die iPad-Probe für MA.1.A.1.b kontrolliert Text, Quelle, zweimaliges Öffnen und erneutes Suchen.
 - Eine neue Antwort beendet die [Kartenstimme](../docs/lehrplan/kartenstimme.md). Während der Ablage bleibt «Ton stoppen» in der Werkzeugleiste. Eine veraltete Rückmeldung darf keine falsche Fehlermeldung auslösen. Ein zweites Tippen auf dieselbe Antwort unterbricht den Auftrag nicht. Beim Kontrast werden Farb- und Wirkungswechsel einzeln geprüft.

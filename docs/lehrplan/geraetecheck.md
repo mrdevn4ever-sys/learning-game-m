@@ -78,3 +78,17 @@ Die [vier Betriebsproben](../../steuerung/werkzeuge/lernreise/betrieb/README.md)
 Die [frühere Simulatorprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52178160739) auf 61b895c meldete auch einen nicht erreichbaren Suchtreffer, den Wert 0 statt 1 bei der Streifenhilfe, eine nicht erreichbare Kontrastwahl und eine nicht erreichbare Sterntaste. Diese Fälle jeweils am aktuellen Stand wiederholen. Ein Zeitabbruch der Gesamtsuite hinterlässt offene Fälle.
 
 Beim Prüfen der Karte «Wer malt?» nach dem Wechsel zum Tipp auf eine einzige bedienbare Stopptaste in der Werkzeugleiste achten. Mit langsamer Ablage zusätzlich die Zeit zwischen Vorlesewunsch und abgeschlossener Sicherung prüfen. Die Bedienprobe allein garantiert nicht, genau dieses Zeitfenster zu treffen. In der Kontrasttafel zuerst «A1 · Hellgelb» und die Auswahl «ruhig» kontrollieren. Nach der neuen Farbe in B1 muss diese Auswahl wieder offen sein. Der Suchtreffer für MA.1.A.1.b muss samt Quelle zu schliessen und mehrfach zu öffnen sein.
+
+## Vergleich und neue Beispiele
+
+Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371400983) fand den aufgeklappten Vergleich nicht und scheiterte bei der Zeichenfolge für die Textaufgabe. Am neuen Stand sind diese Beobachtungen offen.
+
+| Versuch | Auf dem Gerät prüfen |
+|---|---|
+| Mondsichel | Zwischen «Warum?» und «Zeig es mir» wechseln. Vergleich über die Mitte der Zeile öffnen, schliessen und erneut öffnen. Nach Ansichtswechsel ist er zu. Quelle und Ton getrennt erreichen. |
+| Übung zur Sichel | Tipp öffnen, den Streifen wählen, korrigieren, zur Zeichnung wechseln. Eine neue Runde öffnet ohne Tipp und Auswahl. Bei aufgedeckter Lösung erscheint keine Erfolgsmeldung. |
+| Unterbrechung | In der offenen Übung vorlesen. Während der Ausgabe schliessen und separat in den Hintergrund wechseln. Tonende und beim Wiedereinstieg einen leeren Suchkontext nach Hintergrundwechsel prüfen. |
+| Englisch in Luzern, 6. Klasse | «Wie heisst warum auf Englisch?» fragen. Bei «Sag es anders» im Titel und Vorlesetext nach vorweggenommener Antwort suchen. «why» erst beim Vergleich hören. |
+| Textaufgabe nach Neustart | Auf dem Bildschirm «5 + 4 = 9» und mit VoiceOver «5 plus 4 gleich 9» prüfen. Die Rückfrage bleibt sichtbar. Der nächste Auftrag beginnt ohne Lösung. |
+
+Dieselben Abläufe mit stark vergrösserter Schrift, VoiceOver, Schaltersteuerung und ohne lokale Vorlesestimme prüfen. Bei geschlossener Lösung darf kein Fokus auf verdeckte Inhalte gelangen.
