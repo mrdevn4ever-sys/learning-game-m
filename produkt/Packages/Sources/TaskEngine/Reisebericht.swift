@@ -278,7 +278,8 @@ public extension Reisekarte {
     /// Rechenzeichen sind bei Systemstimmen und VoiceOver abhängig von der
     /// Einstellung für Satzzeichen. Auch die Leerstelle muss hörbar bleiben.
     func sprechtext(_ text: String) -> String {
-        Self.sprechtext(text, fach: fach)
+        if fach == .mathematik { return Lernansage.kartenfassung(text) }
+        return Self.sprechtext(text, fach: fach)
     }
 
     static func sprechtext(_ text: String, fach: Reisefach) -> String {

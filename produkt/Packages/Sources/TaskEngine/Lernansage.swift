@@ -36,6 +36,25 @@ public enum Lernansage {
     }
 
     public static func rechnung(_ text: String) -> String {
+        dezimalstellen(kartenfassung(text))
+    }
+
+    /// Der Zahlentext bleibt bis zum Vorlesen von der ausdrücklich
+    /// gesprochenen Interpunktion in den Sprachübungen unterscheidbar.
+    static func dezimalstellen(_ text: String) -> String {
+        var s = text
+        if s.contains(".") || s.contains(",") {
+            let einheit = #"(?=\h+(?:Meter|[A-Za-zäöüÄÖÜ]*meter|Kilogramm|Gramm|Milligramm|[A-Za-z]*liter|Liter|Minuten|Stunden|Prozent)\b)"#
+            for stellen in 1...3 {
+                let ziffern = String(repeating: #"(\d)"#, count: stellen)
+                let gesprochen = (2...(stellen + 1)).map { "$\($0)" }.joined(separator: " ")
+                s = ersetze(s, #"(?<![\d.,])(\d+)[.,]"# + ziffern + einheit, "$1 Komma " + gesprochen)
+            }
+        }
+        return s
+    }
+
+    static func kartenfassung(_ text: String) -> String {
         var s = schweiz(text)
         if s.contains("'") || s.contains("’") {
             s = ersetze(s, #"(?<=\d)['’](?=\d{3}(?:\D|$))"#, "")
@@ -94,14 +113,6 @@ public enum Lernansage {
             }
             s = ersetze(s, #"(?<![\d.,])1 Minuten\b"#, "1 Minute")
             s = ersetze(s, #"(?<![\d.,])1 Stunden\b"#, "1 Stunde")
-            if s.contains(".") || s.contains(",") {
-                let einheit = #"(?=\h+(?:Meter|[A-Za-zäöüÄÖÜ]*meter|Kilogramm|Gramm|Milligramm|[A-Za-z]*liter|Liter|Minuten|Stunden|Prozent)\b)"#
-                for stellen in 1...3 {
-                    let ziffern = String(repeating: #"(\d)"#, count: stellen)
-                    let gesprochen = (2...(stellen + 1)).map { "$\($0)" }.joined(separator: " ")
-                    s = ersetze(s, #"(?<![\d.,])(\d+)[.,]"# + ziffern + einheit, "$1 Komma " + gesprochen)
-                }
-            }
         }
         s = ersetze(s, #"\h+"#, " ")
         s = ersetze(s, #" +([.,!?])"#, "$1")

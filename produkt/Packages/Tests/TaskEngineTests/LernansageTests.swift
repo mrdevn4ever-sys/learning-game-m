@@ -34,7 +34,20 @@ struct LernansageTests {
         #expect(mathe("Drei Felder: 1, 2, 3") == "Drei Felder: 1, 2, 3")
     }
 
-    @Test func mengenMitDezimalstellen() {
+    @Test func mengenMitDezimalstellen() throws {
+        let karte = Reisekarte(id: "lesefassung-kilometer", fach: .mathematik, stufe: 6,
+                               frage: "Welche Entfernung?", antworten: ["17,5 km", "12.05 m", "4 km"],
+                               richtig: 2, tipp: "Vergleiche die Einheiten.", grund: "Eigene Probe.")
+        let felder = karte.lesefelder(tipp: false)
+        let erste = try #require(felder.first { $0.id == .erste })
+        let zweite = try #require(felder.first { $0.id == .zweite })
+        let ganze = try #require(felder.first { $0.id == .ganzeKarte })
+        #expect(erste.text == "17,5 Kilometer")
+        #expect(erste.gesprochen == "17 Komma 5 Kilometer")
+        #expect(zweite.text == "12.05 Meter")
+        #expect(zweite.gesprochen == "12 Komma 0 5 Meter")
+        #expect(ganze.gesprochen.contains(erste.gesprochen))
+        #expect(ganze.gesprochen.contains(zweite.gesprochen))
         #expect(mathe("3.85 m") == "3 Komma 8 5 Meter")
         #expect(mathe("1,005 kg") == "1 Komma 0 0 5 Kilogramm")
         #expect(mathe("1.1 min") == "1 Komma 1 Minuten")

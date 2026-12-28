@@ -23,9 +23,11 @@ public struct Kartenstimme: Sendable, Equatable {
         public let id: Teil
         public let text: String
         public let sprache: Reisefach
+        fileprivate var rechenfeld = false
         public var gesprochen: String {
             guard sprache == .deutsch else { return text }
-            let satz = text.replacingOccurrences(of: "…", with: " Lücke ")
+            let lesefassung = rechenfeld ? Lernansage.dezimalstellen(text) : text
+            let satz = lesefassung.replacingOccurrences(of: "…", with: " Lücke ")
             return satz.replacingOccurrences(of: #"\b(\d{1,2})[.:](\d\d) Uhr"#, with: "$1 Uhr $2",
                                              options: .regularExpression)
         }
@@ -168,6 +170,9 @@ public extension Reisekarte {
             if offen { felder.append(.init(id: .tipp, text: sprechtext(tipp), sprache: .deutsch)) }
             let satz = mitZeichen(vorlesetext) + (offen ? " Tipp. " + sprechtext(tipp) : "")
             felder.append(.init(id: .ganzeKarte, text: satz, sprache: .deutsch))
+        }
+        if fach == .mathematik {
+            for i in felder.indices { felder[i].rechenfeld = true }
         }
         return felder
     }
