@@ -4,6 +4,8 @@ Stand 28. Dezember 2026 · Entwicklungsnachweis
 
 ## Was ein Kind tun kann
 
+Die [Gegenprobe](antwortspuren.md) zeigt jetzt bei abweichenden Zahlen eine Rechnung oder einen Prüfauftrag mit der eingegebenen Zahl. Bei bekannten Wortabweichungen verbindet sie die relevante Stelle aus der Aufgabe mit einer Rückfrage. Die Probe ist nur auf dem aktuellen Blatt sichtbar. Nach einem Neustart bleiben der gespeicherte Befund und die bisherigen Hilfen erhalten.
+
 In der Lernreise unter **Lernchecks und Jahresbilanz** ein Fach öffnen und **Selbst antworten · ohne Auswahl** wählen. Jede Überschrift führt zu einer kurzen Aufgabe. Sie steht für sich und enthält keine Liste möglicher Antworten. Die bestehende [Modulrunde](pruefheft.md) wertet die Antworten separat aus.
 
 Ein Beispiel aus der ersten Klasse fragt nach den fehlenden Billetten für sechs Kinder. Wer die fünf vorhandenen Billette als Antwort einträgt, erhält eine konkrete Rückfrage zu den Kindern ohne Billett. Das Kind kann die Zuordnung zeichnen, zuerst einen Tipp und dann einen zweiten Fall mit Tellern und Löffeln öffnen. Die App hält fest, welche Hilfen vor der ersten Abgabe und welche vor der Korrektur offen waren. Nach dem Vergleich kommt ein Kind dazu. Der zweite Auftrag verlangt eine neue Zuordnung. Erst ein weiterer Knopfdruck öffnet einen möglichen Weg.

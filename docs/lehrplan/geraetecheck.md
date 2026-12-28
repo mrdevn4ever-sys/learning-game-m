@@ -204,3 +204,12 @@ Der [gebundene Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/
 2. Erneut öffnen, Tipp aufdecken und nach dem Vergleich «Ich brauche noch einen Schritt» bestätigen. Während der Sicherung bleibt die Bestätigung gesperrt. Nach dem Neustart denselben Check öffnen. «Mitmachen» muss mit geschlossenem Tipp starten.
 3. Mit VoiceOver und grösster Schrift Auswahlzustand, Bestätigung und Inhalt der vorgeschlagenen Seite kontrollieren. Nach einem Wechsel in den Hintergrund auf Überdeckung der privaten Inhalte achten. Bei einem provozierten Schreibfehler in einer Testkopie darf keine Erfolgsbestätigung erscheinen.
 4. Im gleichen Bildprofil zu Bern wechseln, anschliessend zu Luzern zurück. Im anderen Kanton dürfen die Luzerner Angaben nicht in der Liste erscheinen. Im geschützten Bericht müssen die ursprüngliche Klasse, der Kanton, die Angabe und der geöffnete Tipp erkennbar bleiben. Den freien Entwurf darf der Export nicht enthalten. Löschung nur im gewählten Testprofil prüfen.
+
+## Zahlenprobe und Fundstelle · f0a13e1
+
+Die [Xcode-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833) enthält zwei neue Fälle im vollständigen Testprojekt. Die Registrierung bestätigt keine erfolgreiche Ausführung.
+
+1. **testZahlenprobeBleibtNurBeiDerSichtbarenAbgabe** öffnet die Billettaufgabe, prüft die Eingabe 0005, die Gegenprobe 5 + 5 = 10 und das Fehlen des optionalen Tipps. Beim Neustart bleibt die allgemeine Erklärung, die eingesetzte Zahl verschwindet. Nach Eingabe von 2 erscheint die Probe 5 + 2 = 7. Beim Wechsel zur zweiten Aufgabe und im neuen Versuch fehlt die alte Probe.
+2. **testWortprobeZuHauseErstBeiBekannterAbweichung** beginnt unter Hausaufgaben bei Fisch und Feder. «Fisch» löst keine Bewertung aus. Nach dem Leeren führt «i» zur Textstelle «ersten Laut». Nach der Korrektur mit «F» verschwinden Fundstelle und Probe.
+3. Mit grosser Schrift, geteiltem Fenster und VoiceOver prüfen, ob Reihenfolge und Bezug zum ersten oder zweiten Versuch erkennbar sind. Bei geöffneter Rückfrage, beim Sperren und beim Verlassen des Fensters auf verdeckte Inhalte achten. Einen fehlgeschlagenen Speichervorgang nur in der Testkopie auslösen. Die konkrete Zahl darf nicht im Bericht auftauchen.
+4. Beim Herzstempel müssen der sichtbare Auftragszusatz, das Lesefenster und die vorgelesene Fassung auf die ganze Fläche Bezug nehmen. Bei «die … Kiste» muss «grüner» eine Rückfrage zur Endung auslösen, ohne den ersten Versuch zu verbrauchen. «grüne» anschliessend als passenden ersten Eintrag prüfen.

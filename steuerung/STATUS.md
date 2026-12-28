@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Gegenproben im Prüfheft und zu Hause am 28. Dezember 2026
+
+Aktueller Produktstand [f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-f0a13e1.md). Keine Freigabe.
+
+- [Gegenproben zu 147 Kurzaufgaben](../docs/lehrplan/antwortspuren.md). Für 74 Aufträge alle Zahlen von 0 bis 9’999 auf die Ausgabe eines Hinweises geprüft. 73 Fundstellen für Wortaufgaben, 94 zusätzlich angenommene Formen, neun Hinweise zur Form ohne Wertung. Kein zusätzlicher Text im Journal oder Export.
+- [249 gleiche Eingaben in drei Paketständen](../docs/lehrplan/wortprobe-f0a13e1.json). Im aktuellen Stand keine Bestätigung unter 77 als abweichend oder unklar gelesenen Antworten. Fünf der 172 als inhaltlich passend gelesenen Eingaben führen zur Klärung der Form. Die offene Modellprüfung ist keine unabhängige Abnahme.
+- [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254320107/job/161592698433) mit 390 unterschiedlichen Lektionen. [276 synthetische ältere Hefte](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254320107/job/161592698003) weitergeführt. [88 frühere Abläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254320107/job/161592698253) und [1’995 weitere Fristvergleiche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254448776/job/161593112959) ohne Abweichung. Die 45 Quellenbindungen für Stationen, Erklärungen, Kontrollfragen, Aufträge und Hinweise wurden gegen die in [cf2f146](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cf2f1465be2dab6ba79916e008ddd480b8983301) erneut geprüften Git-Objekte abgeglichen.
+- [1’254 Swift-Tests in 146 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254306791/job/161592654326) bestanden. 435 Swift-Dateien statisch geprüft, 212 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. 551 von 554 Prüfungen der ursprünglichen CI bestanden.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833) mit 167 Oberflächen-, 40 Speicher- und sechs Tonfällen im Inventar. Die Registrierung bestätigt keine erfolgreiche Ausführung. Die interne Verarbeitung bei Apple ist offen.
+
 ## Lektionschecks und Übungsfristen am 28. Dezember 2026
 
-Aktueller Produktstand [323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-323deec.md). Keine Freigabe.
+Früherer Produktstand [323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-323deec.md). Keine Freigabe.
 
 - [Eigene Angabe zum Vergleich](../docs/lehrplan/lektionschecks.md) und passender Wiedereinstieg in die 390 aktiven Lektionen. Keine automatische Beurteilung eigener Lösungen. Bestätigung, getrennte Bildprofile, Bericht und Löschung sind im Paket geprüft.
 - [Fristenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251295052/job/161582940883) für 147 Lernziele in elf Fachbereichen und zwölf Klassenprofilen. Je Zuordnung drei Versuche im Tagesheft, drei Modulversuche und eine weitere Frage direkt nach einer freiwilligen Übung. Bei den 1’995 Fällen gab es in ca10299 insgesamt 1’425 Abweichungen, im aktuellen Stand keine. Auch im [Vergleich über 88 weitere Folgen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581860540) stimmt die Ausgabe. Das sind technische Prüfungen mit synthetischen Angaben.

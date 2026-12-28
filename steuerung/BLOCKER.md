@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand f0a13e1 am 28. Dezember 2026
+
+[Zahlen- und Wortproben](../docs/lehrplan/antwortspuren.md) sind im Swift-Paket geprüft. Die offenen Modellurteile bleiben getrennt von der unabhängigen Prüfung. Für [f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515) fehlen die vollständige [Apple-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833), die tatsächliche Bedienung und Tonprüfung auf dem iPad und die fachliche Prüfung des Angebots durch unabhängige Personen.
+
+[521 erhaltene und 946 zusätzliche Definitionen](../docs/lehrplan/erhaltung-f0a13e1.json) sowie [206, 186 und 175 weitere Commits](../docs/lehrplan/vergleich-f0a13e1.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Konflikte im historischen Testregister](../docs/lehrplan/betriebsnachweis-f0a13e1.md) bleiben offen. Getrennte Prüf- und Freigabeidentitäten, externe Bindung der Quellrevision, unabhängige Freigaben, Zugang zu App Store Connect und Signierung sind weiterhin nicht bestätigt. Die Verarbeitung des internen Builds bei Apple fehlt. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 323deec am 28. Dezember 2026
 
 [Neue Lektionschecks und Zeitregeln](../docs/lehrplan/lektionschecks.md) sind im Paket geprüft. Für [323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd) fehlen der vollständige [Apple-Nachweis](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266), die Bedienung am iPad mit Sprache und Hilfstechniken sowie die unabhängige inhaltliche Prüfung der Aufgaben. Ein [früherer unsignierter Build](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371401429) gehört zu einem anderen Quellstand.
