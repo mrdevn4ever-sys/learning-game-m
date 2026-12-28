@@ -190,4 +190,38 @@ struct UnterbruchTests {
         let daneben = StrokeInput(strokes: [quer, linie(110, 0, 86, 100)])
         #expect(Schriftleser.lesen(daneben, expected: .digitsAndOperators) != "+")
     }
+
+    @Test func spiegelverkehrteZiffernBleibenEineFrage() {
+        let werte: [(String, [(Double, Double)])] = [
+            ("2", [(1,22),(10,8),(28,0),(53,5),(61,21),(50,44),(2,97),(68,101)]),
+            ("5", [(59,0),(6,0),(4,46),(24,38),(47,41),(63,58),(60,82),(44,96),(22,100),(0,90)])
+        ]
+        for (ziffer, linie) in werte {
+            let strich = linie.enumerated().map { i,p in
+                StrokePoint(x: 180 - p.0, y: 20 + p.1, elapsed: Double(i) / 15)
+            }
+            let eingabe = StrokeInput(strokes: [strich])
+            for art in [ExpectedSymbols.digits, .digitsAndOperators] {
+                let vorschlag = Schriftleser.lesen(eingabe, expected: art)
+                #expect(vorschlag == ziffer)
+                var feld = SymbolSheet()
+                feld.preview(vorschlag)
+                #expect(feld.confirmedText == nil)
+                feld.choose("7")
+                feld.confirm()
+                #expect(feld.confirmedText == "7")
+                #expect(eingabe.strokes == [strich])
+            }
+        }
+    }
+
+    @Test func spiegelungErgaenztKeineFehlendenTeile() {
+        let dach = linie(10, 15, 75, 15)
+        let schraeg = linie(70, 0, 0, 100)
+        let leer = StrokeInput(strokes: [[]])
+        #expect(Schriftleser.lesen(StrokeInput(strokes: [dach]), expected: .digits) == nil)
+        #expect(Schriftleser.lesen(StrokeInput(strokes: [dach]), expected: .digitsAndOperators) == "−")
+        #expect(Schriftleser.lesen(StrokeInput(strokes: [schraeg]), expected: .digits) == nil)
+        #expect(Schriftleser.lesen(leer, expected: .digits) == nil)
+    }
 }

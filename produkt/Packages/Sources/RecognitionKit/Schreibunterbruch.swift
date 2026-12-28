@@ -17,6 +17,9 @@ extension Schriftleser {
         if let ziel = raster, let text = geprüft(input, ziel, expected) {
             möglich.insert(text)
         }
+        if möglich.isEmpty && raster == nil {
+            return gespiegelt(input)
+        }
         guard möglich.count == 1, let wahl = möglich.first,
               expected == .digitsAndOperators || Int(wahl) != nil,
               raster == nil || raster == wahl else { return nil }
@@ -28,6 +31,21 @@ extension Schriftleser {
             return eigene >= 0.66 && eigene >= (werte.max() ?? 1) - 0.07
         }
         return belegt ? wahl : nil
+    }
+
+    /// Bei der Eingabe einer Zahl ist die Orientierung kein Lernziel.
+    /// Nur die virtuelle Ansicht spiegeln, nie die gespeicherte Zeichnung.
+    /// Die direkte Ansicht muss ergebnislos sein. In der Spiegelansicht
+    /// müssen Form und Raster dieselbe asymmetrische Ziffer erkennen.
+    private static func gespiegelt(_ input: StrokeInput) -> String? {
+        guard input.strokes.allSatisfy({ $0.count >= 2 }) else { return nil }
+        let bild = StrokeInput(strokes: input.strokes.map { linie in
+            linie.map { p in StrokePoint(x: -p.x, y: p.y, elapsed: p.elapsed) }
+        })
+        guard let wert = SymbolReader().suggest(bild, expected: .digitsAndOperators),
+              ["2","3","4","5","6","7","9"].contains(wert),
+              let spur = Schriftraster.spur(bild), entscheid(spur, eindeutig) == wert else { return nil }
+        return wert
     }
 
     /// Nur eine klare, bereits in der unveränderten Tinte sichtbare
