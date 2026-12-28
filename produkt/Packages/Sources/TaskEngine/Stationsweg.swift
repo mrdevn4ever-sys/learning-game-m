@@ -70,7 +70,12 @@ public extension Stationsjournal {
                 grund: "Die Antwort weicht vom Vergleich ab. Suche mit diesem Tipp nach dem Unterschied.",
                 auftrag: s.tipp)
         }
-        switch b.zweite.angabe {
+        if let weg = b.eigenerWeg, weg.fertig, weg.form == .offen {
+            return Lernschritt(weg: .andersAnwenden,
+                grund: "Du hast den Vergleich ohne eigenen Versuch geöffnet. Probier es einmal mit einer Skizze.",
+                auftrag: s.wechsel)
+        }
+        switch b.erneuterWeg?.vergleich.angabe ?? b.zweite.angabe {
         case .unsicher:
             return Lernschritt(weg: .beispiel,
                 grund: "Du bist bei der zweiten Aufgabe noch unsicher. Welche Idee aus dem Beispiel hilft dir weiter?",
@@ -99,7 +104,7 @@ public extension Stationsjournal {
             return Lernschritt(weg: .eingeben, grund: "Deine Auswahl passt. Versuche die Antwort beim nächsten Mal selbst einzugeben.",
                                auftrag: s.frage)
         }
-        if b.zweite.angabe == .passt {
+        if (b.erneuterWeg?.vergleich.angabe ?? b.zweite.angabe) == .passt {
             return Lernschritt(weg: .erklären,
                 grund: "Deine Eingabe passt. Du findest auch deinen zweiten Weg passend. Erkläre jemandem, woran du das erkennst.",
                 auftrag: s.ziel)
@@ -132,6 +137,7 @@ extension Stationsjournal.Beleg {
     }
     var frühWiederholen: Bool {
         if !passt || hilfeGenutzt || praxisErneut { return true }
+        if let weg = ersterWeg, weg.hilfen > 0 || weg.form == .offen { return true }
         if let angabe = zweite.angabe { return angabe != .passt }
         return false
     }

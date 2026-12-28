@@ -24,6 +24,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case rückmeldung(Int, Stationsstimme.Status)
         case abgeben(Lernstation.Eingabe)
         case zweiteÖffnen, zweiteAngabe(Anwendung)
+        case eigenwegV1(Abruf, Eigenzug)
     }
 
     public struct Blatt: Equatable, Identifiable, Sendable {
@@ -70,6 +71,9 @@ public struct Stationsjournal: Equatable, Sendable {
         public let blatt: Blatt
         public let eingabe: Lernstation.Eingabe
         public fileprivate(set) var zweite: ZweiteAufgabe = .verdeckt
+        public fileprivate(set) var vergleichszeit: Int64?
+        public fileprivate(set) var ersterWeg: Eigenweg?
+        public fileprivate(set) var erneuterWeg: Eigenweg?
         public let passt: Bool
         public let zeit: Int64
         public var id: Kennung { blatt.id }
@@ -136,7 +140,7 @@ public struct Stationsjournal: Equatable, Sendable {
             let s = blatt.station
             let zeilen = ["\(id.kanton.rawValue) · \(s.klasse). Klasse · \(s.code) · \(s.titel) · Versuch \(id.nummer)",
                           s.frage, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze, zweite.beschreibung]
-            return zeilen.joined(separator: "\n")
+            return (zeilen + [ersterWeg, erneuterWeg].compactMap { $0?.bericht }).joined(separator: "\n")
         }
     }
 
@@ -169,12 +173,38 @@ public struct Stationsjournal: Equatable, Sendable {
               s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach) else { return false }
         let key = Schlüssel(kanton, id.code)
         switch schritt {
+        case .eigenwegV1(let abruf, let zug):
+            guard istAktuell(id), let i = letzte[key] else { return false }
+            let alt = belege[i]
+            if zug == .beginnen {
+                switch abruf {
+                case .zuerst:
+                    guard alt.eigenerWeg == nil, alt.zweite == .verdeckt else { return false }
+                    belege[i].ersterWeg = Eigenweg(abruf: abruf)
+                case .nachPause:
+                    guard let ab = zweittermin(id, jetzt: zeit), zeit >= ab else { return false }
+                    belege[i].erneuterWeg = Eigenweg(abruf: abruf)
+                }
+                return true
+            }
+            guard var weg = alt.eigenerWeg, weg.abruf == abruf, weg.anwenden(zug) else { return false }
+            if abruf == .zuerst {
+                belege[i].ersterWeg = weg
+                belege[i].zweite = weg.vergleich
+                if zug == .vergleichen { belege[i].vergleichszeit = zeit }
+            } else {
+                belege[i].erneuterWeg = weg
+            }
+            return true
         case .zweiteÖffnen:
-            guard istAktuell(id), let i = letzte[key], belege[i].zweite == .verdeckt else { return false }
+            guard istAktuell(id), let i = letzte[key], belege[i].eigenerWeg == nil,
+                  belege[i].zweite == .verdeckt else { return false }
+            belege[i].vergleichszeit = zeit
             belege[i].zweite = .verglichen
             return true
         case .zweiteAngabe(let wert):
-            guard istAktuell(id), let i = letzte[key], belege[i].zweite == .verglichen else { return false }
+            guard istAktuell(id), let i = letzte[key], belege[i].eigenerWeg == nil,
+                  belege[i].zweite == .verglichen else { return false }
             belege[i].zweite = .eigeneAngabe(wert)
             return true
         default: break

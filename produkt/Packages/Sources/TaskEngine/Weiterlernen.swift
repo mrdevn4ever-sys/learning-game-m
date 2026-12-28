@@ -171,8 +171,7 @@ extension Lernreise {
                           text + (b.tipps > 0 ? " Hilfe \(b.tipps) ist offen." : ""))
         }
         guard stationen.istAktuell(id), let alt = stationen.letzter(kanton, id.code),
-              alt.zweite == .verglichen else { return nil }
-        return stelle(.station(id, alt.blatt.station.fach), "Station · " + alt.blatt.station.titel,
-                      "Du kannst die zweite Aufgabe noch einschätzen.")
+              let hinweis = alt.fortsetzungZweitauftrag else { return nil }
+        return stelle(.station(id, alt.blatt.station.fach), "Station · " + alt.blatt.station.titel, hinweis)
     }
 }
