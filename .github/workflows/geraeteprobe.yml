@@ -1,0 +1,39 @@
+name: Chnobel · Offene Bewegungsprobe ohne Freigabe
+on:
+  push:
+    branches: [ci/strichbewegung-95]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STAND: 'c1df04b2d57b432308bf4cb4c522c4a9b1a0664e'
+jobs:
+  bewegung:
+    name: Bewegungsprobe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c1df04b2d57b432308bf4cb4c522c4a9b1a0664e'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prüfmatrix und Trennung von Stiftbewegung und Zielantwort
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          python3 --version
+          python3 -B -m unittest discover -s steuerung/werkzeuge/lernreise/bewegung -p test_bewegung.py -v
+      - name: Öffentliche Strichfolgen zweimal ohne Netz lesen und alle Eingaben abgleichen
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          docker pull swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          python3 -B steuerung/werkzeuge/lernreise/bewegung/pruefen.py "$STAND"
+          test -z "$(git status --porcelain)"
