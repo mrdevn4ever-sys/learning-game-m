@@ -14,6 +14,12 @@ final class ReiseheftUITests: XCTestCase {
     @MainActor private func tap(_ id: String, in app: XCUIApplication) {
         let button = app.buttons[id]
         XCTAssertTrue(button.exists || button.waitForExistence(timeout: 10), id)
+        if id.hasPrefix("blatt-") || id.hasPrefix("zeichen-") {
+            blattSuchen(id, knopf: button, in: app)
+            guard button.isHittable, button.isEnabled else { return XCTFail("Knopf nicht bedienbar: " + id) }
+            button.tap()
+            return
+        }
         var erreichbar = button.isHittable
         for _ in 0..<4 {
             if erreichbar { break }
@@ -207,11 +213,9 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["leseprobe-tipptext"].exists)
     }
 
-    /// Nur zum Knopf scrollen. Sein Ziel muss nach dem Antippen von selbst
-    /// erreichbar sein. Der rechte Rand bleibt auch im Hochformat frei von Tinte.
-    @MainActor private func blattSprung(_ id: String, zu ziel: XCUIElement, in app: XCUIApplication) {
-        let knopf = app.buttons[id]
-        guard knopf.waitForExistence(timeout: 8) else { return XCTFail("Sprung fehlt: " + id) }
+    /// Nie zum Scrollen über das Zeichenfeld streichen. Bei 14 Punkten
+    /// Innenabstand liegt dieser Weg rechts ausserhalb beider Zeichenflächen.
+    @MainActor private func blattSuchen(_ id: String, knopf: XCUIElement, in app: XCUIApplication) {
         if !knopf.isHittable {
             let seite = app.scrollViews.containing(.button, identifier: id).firstMatch
             guard seite.exists else { return XCTFail("Blatt nicht gefunden: " + id) }
@@ -228,6 +232,14 @@ final class ReiseheftUITests: XCTestCase {
                 }
             }
         }
+    }
+
+    /// Nur zum Knopf scrollen. Sein Ziel muss nach dem Antippen von selbst
+    /// erreichbar sein. Der rechte Rand bleibt auch im Hochformat frei von Tinte.
+    @MainActor private func blattSprung(_ id: String, zu ziel: XCUIElement, in app: XCUIApplication) {
+        let knopf = app.buttons[id]
+        guard knopf.waitForExistence(timeout: 8) else { return XCTFail("Sprung fehlt: " + id) }
+        blattSuchen(id, knopf: knopf, in: app)
         guard knopf.isEnabled, knopf.isHittable else { return XCTFail("Knopf nicht bedienbar: " + id) }
         knopf.tap()
         XCTAssertTrue(ziel.wait(for: \.isHittable, toEqual: true, timeout: 8), "Sprungziel nicht sichtbar: " + id)
@@ -354,7 +366,11 @@ final class ReiseheftUITests: XCTestCase {
     /// Sichtbare Tinte prüfen, unabhängig vom gespeicherten PKDrawing
     /// und dem Vorschlag. Nur den inneren Bereich ohne Rahmen auswerten.
     /// Keine Datei und keinen Anhang mit dem Bild anlegen.
-    @MainActor private func randstrichSichtbar(_ feld: XCUIElement) -> Bool {
+    @MainActor private func blattPixel(_ feld: XCUIElement) -> [UInt8]? {
+        guard feld.exists, feld.isHittable, feld.frame.width >= 44, feld.frame.height >= 44 else {
+            XCTFail("Schreibfeld ist für die Sichtprüfung nicht erreichbar")
+            return nil
+        }
         let bild = feld.screenshot().image
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
@@ -373,7 +389,26 @@ final class ReiseheftUITests: XCTestCase {
             bildfläche.draw(cg, in: rect)
             return true
         }
-        guard gelesen else { XCTFail("Sichtprüfung des Schreibfelds nicht möglich"); return false }
+        guard gelesen else {
+            XCTFail("Sichtprüfung des Schreibfelds nicht möglich")
+            return nil
+        }
+        return grau
+    }
+
+    @MainActor private func blattOhneTinte(_ feld: XCUIElement) -> Bool {
+        guard let grau = blattPixel(feld) else { return false }
+        // Den Rahmen und seine gerundeten Ecken auslassen. Auch kurze
+        // Striche, einzelne Punkte und die Mitte müssen leer sein.
+        for y in 4..<96 {
+            let rand = y < 12 || y >= 88 ? 12 : 4
+            for x in rand..<(160 - rand) where grau[y * 160 + x] < 145 { return false }
+        }
+        return true
+    }
+
+    @MainActor private func randstrichSichtbar(_ feld: XCUIElement) -> Bool {
+        guard let grau = blattPixel(feld) else { return false }
         var rechts = 0, mitte = 0
         for y in 30..<70 {
             if (125...150).contains(where: { grau[160 * y + $0] < 145 }) { rechts += 1 }
@@ -401,11 +436,13 @@ final class ReiseheftUITests: XCTestCase {
             blattSprung("zeichen-zu-stift", zu: feld, in: app)
         }
         XCTAssertFalse(randstrichSichtbar(feld))
+        XCTAssertTrue(blattOhneTinte(feld))
         let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.20))
         let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.8))
         oben.press(forDuration: 0.15, thenDragTo: unten)
         XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: true, timeout: 8))
         XCTAssertTrue(randstrichSichtbar(feld))
+        XCTAssertFalse(blattOhneTinte(feld))
         let taste = app.buttons["zeichen-taste-1"]
         blattSeiteWechseln("zeichen-seite", feld: feld, taste: taste, in: app)
         XCTAssertTrue(randstrichSichtbar(feld))
@@ -444,7 +481,12 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertEqual(folge.label, "1, 5")
         tap("zeichen-leeren", in: app)
         XCTAssertTrue(folge.waitForNonExistence(timeout: 8))
+        if !feld.isHittable || !app.frame.contains(feld.frame) {
+            blattSprung("zeichen-zu-stift", zu: feld, in: app)
+        }
         XCTAssertFalse(randstrichSichtbar(feld))
+        XCTAssertTrue(blattOhneTinte(feld))
+        XCTAssertFalse(lesen.isEnabled)
     }
 
     @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {

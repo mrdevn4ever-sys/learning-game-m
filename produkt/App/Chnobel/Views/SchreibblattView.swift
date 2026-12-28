@@ -226,7 +226,8 @@ struct SchreibblattView: View {
                 .accessibilityFocused($fokus, equals: .stift(index)).id(Blattziel.stift(index))
             AngepasstesZiffernfeld(original: pages[index].drawing) { value in
                 // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
-                guard pages.indices.contains(index), pages[index].id == id, pages[index].drawing != value else { return }
+                guard phase == .active, pages.indices.contains(index), pages[index].id == id,
+                      pages[index].drawing != value else { return }
                 // Keine Strichlisten während der Geste für die Aktualisierung
                 // der Schaltflächen erstellen. Erst «Ziffer lesen» benötigt sie.
                 pages[index].drawing = value
@@ -682,7 +683,7 @@ struct Rechenblatt: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($fokus, equals: .stift(i)).id(Blattziel.stift(i))
             AngepasstesZiffernfeld(original: felder[i].original, breit: true) { wert in
-                guard i == blatt.active, felder.indices.contains(i), id == felder[i].id,
+                guard phase == .active, i == blatt.active, felder.indices.contains(i), id == felder[i].id,
                       wert != felder[i].original else { return }
                 felder[i].original = wert
                 felder[i].zifferGezeigt = false
