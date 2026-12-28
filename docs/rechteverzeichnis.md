@@ -205,3 +205,7 @@ Die [Aufträge zu Schild, Lift und Schatzkarte](lehrplan/freifragen.md), die daz
 ## Zeichenerkennung und Zahlenformate
 
 Die Striche in den [Ziffernproben](../produkt/Packages/Tests/RecognitionKitTests/DigitReaderTests.swift) und [Zeichenproben](../produkt/Packages/Tests/RecognitionKitTests/SymbolReaderTests.swift) sind eigene, künstlich festgelegte Koordinaten. Die Zwischenfrage zu drei Hundertern und sieben Einern sowie die Dialogtexte zum erneuten Lesen sind eigene Aufgaben und Formulierungen. Die Sichtprobe kontrolliert ausschliesslich eine gezeichnete Testziffer im Simulator. Es sind keine Handschriften von Personen oder weitere Datensätze hinzugekommen.
+
+## Synthetische Stiftbewegungen
+
+Die [Bewegungsprobe](../steuerung/werkzeuge/lernreise/bewegung/README.md) verwendet zwei für dieses Projekt entworfene Zeichenreihen, acht eigene Gegenformen und ein selbst implementiertes Bewegungsmodell. Die Pfade wurden getrennt ohne Vorlagen aus dem Erkennungsmodul erzeugt. Sie dienen ausschliesslich der Entwicklung und sind kein Teil des App-Inhalts. Die zusätzliche Form der Neun und die Beispiele der [Formprüfung](../produkt/Packages/Tests/RecognitionKitTests/SymbolFormTests.swift) sind ebenfalls eigene Koordinaten. Die unabhängige Prüfung bleibt offen.

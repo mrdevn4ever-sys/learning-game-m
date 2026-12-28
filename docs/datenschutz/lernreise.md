@@ -128,3 +128,7 @@ Nur die Testziele erzeugen Zahlenreihen für ein künstliches Heft. Die lokale A
 ## Wahl beim Vorlesen und lokale Prüfungen
 
 Die Freigabe für das Abspielen der gerade gewählten Kartenpassage liegt im Speicher der Ansicht. Das gespeicherte Heft erhält kein neues Feld. Welche Treffer in der Suche gerade geöffnet sind, bleibt in der Ansicht. Der Vorlesedienst wertet die eingebauten Kartentexte aus. Die Probe mit verzögertem Ton benutzt synthetische Wörter. Im Simulator vergleicht die Speicherprüfung die Gerätekennung im Ergebnisbündel mit dem Testziel und übernimmt sie nicht in den Messbericht.
+
+### Prüfung von Schreibvarianten
+
+Die zweite Auswertung eines unklaren Bogens verwendet dieselben lokalen Strichpunkte im Arbeitsspeicher. Sie legt weder eine Schriftvorlage pro Profil noch eine zusätzliche Verlaufskopie an. Die [Bewegungsprobe](../../steuerung/werkzeuge/lernreise/bewegung/README.md) arbeitet getrennt von der App mit künstlichen Punkten. Die Auswertung enthält keine Aufzeichnungen von Personen.

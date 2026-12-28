@@ -1,0 +1,608 @@
+{
+  "art": "Offene Entwicklungsprobe mit künstlichen Bewegungen",
+  "unabhängigeAbnahme": false,
+  "diagnose": "0ac50622d95bf60a11a12c041da283ef4800c7cf",
+  "werkzeug": "steuerung/werkzeuge/lernreise/bewegung/vergleich.py",
+  "vergleich": {
+    "basis": "c1df04b2d57b432308bf4cb4c522c4a9b1a0664e",
+    "eingabeSha256": "2b5bbeca6dd06dafd1f3ff8f693ede4688a77a6aad29130ad0d1e4467ddee1b9",
+    "nachherSha256": "547dfdf08e8ee9445b85851a4677b6f7c3605ca1aa0d1fd08525295d5241093c",
+    "neuRichtig": 173,
+    "stand": "58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51",
+    "umfang": 2448,
+    "vorherSha256": "3a3c1041baf2ab51a27244ea94daf0ab041605f9d8cabd36777ce24400526218",
+    "vorschlaegeErhalten": 1387,
+    "zuwachs": {
+      "folge/01": 11,
+      "folge/1+5=0": 11,
+      "folge/304": 11,
+      "folge/8+7=15": 22,
+      "gemischt/0": 11,
+      "gemischt/8": 24,
+      "gemischt/9": 24,
+      "ziffer/0": 11,
+      "ziffer/8": 24,
+      "ziffer/9": 24
+    }
+  },
+  "ausgang": {
+    "automatischeBewertung": false,
+    "dateienSha256": "bf55fe16452cbc9aa802191c07a94333155d57d5822c59edfa2bd0e96159e298",
+    "eingabeSha256": "2b5bbeca6dd06dafd1f3ff8f693ede4688a77a6aad29130ad0d1e4467ddee1b9",
+    "faktoren": {
+      "folge/160": {
+        "offen": 14,
+        "richtig": 82
+      },
+      "folge/48": {
+        "offen": 27,
+        "richtig": 69
+      },
+      "folge/92": {
+        "offen": 20,
+        "richtig": 76
+      },
+      "folge/aussetzer": {
+        "offen": 30,
+        "richtig": 114
+      },
+      "folge/durchgehend": {
+        "offen": 31,
+        "richtig": 113
+      },
+      "folge/finger": {
+        "offen": 22,
+        "richtig": 122
+      },
+      "folge/geneigt": {
+        "offen": 57,
+        "richtig": 87
+      },
+      "folge/gerade": {
+        "offen": 4,
+        "richtig": 140
+      },
+      "folge/rasch": {
+        "offen": 22,
+        "richtig": 122
+      },
+      "folge/ruhig": {
+        "offen": 39,
+        "richtig": 105
+      },
+      "folge/stift": {
+        "offen": 39,
+        "richtig": 105
+      },
+      "gemischt/160": {
+        "offen": 18,
+        "richtig": 222
+      },
+      "gemischt/48": {
+        "offen": 32,
+        "richtig": 208
+      },
+      "gemischt/92": {
+        "offen": 20,
+        "richtig": 220
+      },
+      "gemischt/aussetzer": {
+        "offen": 36,
+        "richtig": 324
+      },
+      "gemischt/durchgehend": {
+        "offen": 34,
+        "richtig": 326
+      },
+      "gemischt/finger": {
+        "offen": 37,
+        "richtig": 323
+      },
+      "gemischt/geneigt": {
+        "offen": 63,
+        "richtig": 297
+      },
+      "gemischt/gerade": {
+        "offen": 7,
+        "richtig": 353
+      },
+      "gemischt/rasch": {
+        "offen": 28,
+        "richtig": 332
+      },
+      "gemischt/ruhig": {
+        "offen": 42,
+        "richtig": 318
+      },
+      "gemischt/stift": {
+        "offen": 33,
+        "richtig": 327
+      },
+      "ziffer/160": {
+        "offen": 18,
+        "richtig": 142
+      },
+      "ziffer/48": {
+        "offen": 28,
+        "richtig": 132
+      },
+      "ziffer/92": {
+        "offen": 20,
+        "richtig": 140
+      },
+      "ziffer/aussetzer": {
+        "offen": 33,
+        "richtig": 207
+      },
+      "ziffer/durchgehend": {
+        "offen": 33,
+        "richtig": 207
+      },
+      "ziffer/finger": {
+        "offen": 33,
+        "richtig": 207
+      },
+      "ziffer/geneigt": {
+        "offen": 61,
+        "richtig": 179
+      },
+      "ziffer/gerade": {
+        "offen": 5,
+        "richtig": 235
+      },
+      "ziffer/rasch": {
+        "offen": 28,
+        "richtig": 212
+      },
+      "ziffer/ruhig": {
+        "offen": 38,
+        "richtig": 202
+      },
+      "ziffer/stift": {
+        "offen": 33,
+        "richtig": 207
+      }
+    },
+    "fehler": [],
+    "gruppen": {
+      "folge": {
+        "offen": 61,
+        "richtig": 227
+      },
+      "gegen": {
+        "zurückgewiesen": 384
+      },
+      "gemischt": {
+        "offen": 70,
+        "richtig": 650
+      },
+      "gesperrt": {
+        "zurückgewiesen": 240
+      },
+      "kontext": {
+        "richtig": 96
+      },
+      "leer": {
+        "zurückgewiesen": 48
+      },
+      "luecke": {
+        "zurückgewiesen": 96
+      },
+      "spiegel": {
+        "offen": 96
+      },
+      "ziffer": {
+        "offen": 66,
+        "richtig": 414
+      }
+    },
+    "identischeDurchlaeufe": 2,
+    "kontextPaare": 48,
+    "lesartenSha256": "3a3c1041baf2ab51a27244ea94daf0ab041605f9d8cabd36777ce24400526218",
+    "offeneFormen": {
+      "folge/01": 11,
+      "folge/1+5=0": 12,
+      "folge/304": 11,
+      "folge/8+7=15": 27,
+      "gemischt/+": 1,
+      "gemischt/0": 11,
+      "gemischt/7": 2,
+      "gemischt/8": 27,
+      "gemischt/9": 26,
+      "gemischt/=": 1,
+      "gemischt/÷": 2,
+      "spiegel/2": 48,
+      "spiegel/5": 48,
+      "ziffer/0": 11,
+      "ziffer/7": 2,
+      "ziffer/8": 27,
+      "ziffer/9": 26
+    },
+    "stand": "c1df04b2d57b432308bf4cb4c522c4a9b1a0664e",
+    "umfang": 2448,
+    "verdeckt": false,
+    "lauf": 52226535624,
+    "job": 161504334693,
+    "bestanden": true
+  },
+  "zwischenstand": {
+    "automatischeBewertung": false,
+    "dateienSha256": "27f3bb0d4b74c74b1bab9728756456bbb2664b87978ab5f148a94f1dea3b05d4",
+    "eingabeSha256": "2b5bbeca6dd06dafd1f3ff8f693ede4688a77a6aad29130ad0d1e4467ddee1b9",
+    "faktoren": {
+      "folge/160": {
+        "richtig": 96
+      },
+      "folge/48": {
+        "offen": 6,
+        "richtig": 90
+      },
+      "folge/92": {
+        "richtig": 96
+      },
+      "folge/aussetzer": {
+        "offen": 4,
+        "richtig": 140
+      },
+      "folge/durchgehend": {
+        "offen": 2,
+        "richtig": 142
+      },
+      "folge/finger": {
+        "offen": 6,
+        "richtig": 138
+      },
+      "folge/geneigt": {
+        "offen": 2,
+        "richtig": 142
+      },
+      "folge/gerade": {
+        "offen": 4,
+        "richtig": 140
+      },
+      "folge/rasch": {
+        "offen": 1,
+        "richtig": 143
+      },
+      "folge/ruhig": {
+        "offen": 5,
+        "richtig": 139
+      },
+      "folge/stift": {
+        "richtig": 144
+      },
+      "gemischt/160": {
+        "offen": 8,
+        "richtig": 232
+      },
+      "gemischt/48": {
+        "offen": 19,
+        "richtig": 221
+      },
+      "gemischt/92": {
+        "offen": 8,
+        "richtig": 232
+      },
+      "gemischt/aussetzer": {
+        "offen": 19,
+        "richtig": 341
+      },
+      "gemischt/durchgehend": {
+        "offen": 16,
+        "richtig": 344
+      },
+      "gemischt/finger": {
+        "offen": 23,
+        "richtig": 337
+      },
+      "gemischt/geneigt": {
+        "offen": 28,
+        "richtig": 332
+      },
+      "gemischt/gerade": {
+        "offen": 7,
+        "richtig": 353
+      },
+      "gemischt/rasch": {
+        "offen": 13,
+        "richtig": 347
+      },
+      "gemischt/ruhig": {
+        "offen": 22,
+        "richtig": 338
+      },
+      "gemischt/stift": {
+        "offen": 12,
+        "richtig": 348
+      },
+      "ziffer/160": {
+        "offen": 8,
+        "richtig": 152
+      },
+      "ziffer/48": {
+        "offen": 15,
+        "richtig": 145
+      },
+      "ziffer/92": {
+        "offen": 8,
+        "richtig": 152
+      },
+      "ziffer/aussetzer": {
+        "offen": 16,
+        "richtig": 224
+      },
+      "ziffer/durchgehend": {
+        "offen": 15,
+        "richtig": 225
+      },
+      "ziffer/finger": {
+        "offen": 19,
+        "richtig": 221
+      },
+      "ziffer/geneigt": {
+        "offen": 26,
+        "richtig": 214
+      },
+      "ziffer/gerade": {
+        "offen": 5,
+        "richtig": 235
+      },
+      "ziffer/rasch": {
+        "offen": 13,
+        "richtig": 227
+      },
+      "ziffer/ruhig": {
+        "offen": 18,
+        "richtig": 222
+      },
+      "ziffer/stift": {
+        "offen": 12,
+        "richtig": 228
+      }
+    },
+    "fehler": [],
+    "gruppen": {
+      "folge": {
+        "offen": 6,
+        "richtig": 282
+      },
+      "gegen": {
+        "zurückgewiesen": 384
+      },
+      "gemischt": {
+        "offen": 35,
+        "richtig": 685
+      },
+      "gesperrt": {
+        "zurückgewiesen": 240
+      },
+      "kontext": {
+        "richtig": 96
+      },
+      "leer": {
+        "zurückgewiesen": 48
+      },
+      "luecke": {
+        "zurückgewiesen": 96
+      },
+      "spiegel": {
+        "offen": 96
+      },
+      "ziffer": {
+        "offen": 31,
+        "richtig": 449
+      }
+    },
+    "identischeDurchlaeufe": 2,
+    "kontextPaare": 48,
+    "lesartenSha256": "17b6e7a4d2c08acf631d5e88d5be38d47887acd798c9690efea22958f2e557a9",
+    "offeneFormen": {
+      "folge/1+5=0": 1,
+      "folge/8+7=15": 5,
+      "gemischt/+": 1,
+      "gemischt/7": 2,
+      "gemischt/8": 3,
+      "gemischt/9": 26,
+      "gemischt/=": 1,
+      "gemischt/÷": 2,
+      "spiegel/2": 48,
+      "spiegel/5": 48,
+      "ziffer/7": 2,
+      "ziffer/8": 3,
+      "ziffer/9": 26
+    },
+    "stand": "6f45307cec3480280ccf685d887542ce6d08771e",
+    "umfang": 2448,
+    "verdeckt": false,
+    "lauf": 52226994613,
+    "job": 161505818340,
+    "bestanden": true
+  },
+  "ergebnis": {
+    "automatischeBewertung": false,
+    "dateienSha256": "6054a654c86726a88aba13352c84321d8ba908e88760a1c47ef4ca7c268a1f92",
+    "eingabeSha256": "2b5bbeca6dd06dafd1f3ff8f693ede4688a77a6aad29130ad0d1e4467ddee1b9",
+    "faktoren": {
+      "folge/160": {
+        "richtig": 96
+      },
+      "folge/48": {
+        "offen": 6,
+        "richtig": 90
+      },
+      "folge/92": {
+        "richtig": 96
+      },
+      "folge/aussetzer": {
+        "offen": 4,
+        "richtig": 140
+      },
+      "folge/durchgehend": {
+        "offen": 2,
+        "richtig": 142
+      },
+      "folge/finger": {
+        "offen": 6,
+        "richtig": 138
+      },
+      "folge/geneigt": {
+        "offen": 2,
+        "richtig": 142
+      },
+      "folge/gerade": {
+        "offen": 4,
+        "richtig": 140
+      },
+      "folge/rasch": {
+        "offen": 1,
+        "richtig": 143
+      },
+      "folge/ruhig": {
+        "offen": 5,
+        "richtig": 139
+      },
+      "folge/stift": {
+        "richtig": 144
+      },
+      "gemischt/160": {
+        "richtig": 240
+      },
+      "gemischt/48": {
+        "offen": 11,
+        "richtig": 229
+      },
+      "gemischt/92": {
+        "richtig": 240
+      },
+      "gemischt/aussetzer": {
+        "offen": 7,
+        "richtig": 353
+      },
+      "gemischt/durchgehend": {
+        "offen": 4,
+        "richtig": 356
+      },
+      "gemischt/finger": {
+        "offen": 11,
+        "richtig": 349
+      },
+      "gemischt/geneigt": {
+        "offen": 4,
+        "richtig": 356
+      },
+      "gemischt/gerade": {
+        "offen": 7,
+        "richtig": 353
+      },
+      "gemischt/rasch": {
+        "offen": 1,
+        "richtig": 359
+      },
+      "gemischt/ruhig": {
+        "offen": 10,
+        "richtig": 350
+      },
+      "gemischt/stift": {
+        "richtig": 360
+      },
+      "ziffer/160": {
+        "richtig": 160
+      },
+      "ziffer/48": {
+        "offen": 7,
+        "richtig": 153
+      },
+      "ziffer/92": {
+        "richtig": 160
+      },
+      "ziffer/aussetzer": {
+        "offen": 4,
+        "richtig": 236
+      },
+      "ziffer/durchgehend": {
+        "offen": 3,
+        "richtig": 237
+      },
+      "ziffer/finger": {
+        "offen": 7,
+        "richtig": 233
+      },
+      "ziffer/geneigt": {
+        "offen": 2,
+        "richtig": 238
+      },
+      "ziffer/gerade": {
+        "offen": 5,
+        "richtig": 235
+      },
+      "ziffer/rasch": {
+        "offen": 1,
+        "richtig": 239
+      },
+      "ziffer/ruhig": {
+        "offen": 6,
+        "richtig": 234
+      },
+      "ziffer/stift": {
+        "richtig": 240
+      }
+    },
+    "fehler": [],
+    "gruppen": {
+      "folge": {
+        "offen": 6,
+        "richtig": 282
+      },
+      "gegen": {
+        "zurückgewiesen": 384
+      },
+      "gemischt": {
+        "offen": 11,
+        "richtig": 709
+      },
+      "gesperrt": {
+        "zurückgewiesen": 240
+      },
+      "kontext": {
+        "richtig": 96
+      },
+      "leer": {
+        "zurückgewiesen": 48
+      },
+      "luecke": {
+        "zurückgewiesen": 96
+      },
+      "spiegel": {
+        "offen": 96
+      },
+      "ziffer": {
+        "offen": 7,
+        "richtig": 473
+      }
+    },
+    "identischeDurchlaeufe": 2,
+    "kontextPaare": 48,
+    "lesartenSha256": "547dfdf08e8ee9445b85851a4677b6f7c3605ca1aa0d1fd08525295d5241093c",
+    "offeneFormen": {
+      "folge/1+5=0": 1,
+      "folge/8+7=15": 5,
+      "gemischt/+": 1,
+      "gemischt/7": 2,
+      "gemischt/8": 3,
+      "gemischt/9": 2,
+      "gemischt/=": 1,
+      "gemischt/÷": 2,
+      "spiegel/2": 48,
+      "spiegel/5": 48,
+      "ziffer/7": 2,
+      "ziffer/8": 3,
+      "ziffer/9": 2
+    },
+    "stand": "58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51",
+    "umfang": 2448,
+    "verdeckt": false,
+    "lauf": 52227687715,
+    "job": 161508006168,
+    "bestanden": true
+  }
+}

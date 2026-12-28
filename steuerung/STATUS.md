@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Stiftbewegungen und Schreibvarianten am 28. Dezember 2026
+
+Aktueller Produktstand [58b57ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-58b57ad.md). Keine Freigabe.
+
+- Die Vorschau prüft bei einem bisher offenen Bogen auch die Neigung. Anfang und Ende einer Acht dürfen ein kurzes Stück übereinanderliegen. Die Neun kann mit einem nach links gebogenen Fuss enden. Der Vorschlag erfordert weiterhin eine Bestätigung. Bei offener Stelle bleibt die Folge unvollständig.
+- Die neue [Bewegungsprobe](werkzeuge/lernreise/bewegung/README.md) enthält 2’448 synthetische Eingaben. Im [Paarvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52227687715/job/161508006168) blieben alle 1’387 bisherigen richtigen Vorschläge erhalten. 173 kamen hinzu. Von 480 Ziffern wurden 473 vorgeschlagen, von 720 Einzelzeichen im Rechenfeld 709 und von 288 Folgen 282. Kein falscher Vorschlag in dieser Probe. Die [getrennte Strichprobe](../docs/lehrplan/striche-58b57ad.json) mit 2’074 Eingaben verlor keinen bisher richtigen Vorschlag. Die Messungen erlauben keine Aussage zur Genauigkeit bei Kindern.
+- [1’128 Pakettests in 130 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52227687715/job/161508006442). Die 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden ebenfalls. Die ursprüngliche CI meldet 551 von 554 bestanden. Die drei Abweichungen der Quellprüfung bleiben offen.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546) ist angefordert. Für den Modultest und zwei Jahresaufträge kommen getrennte Ergebnisprüfungen hinzu. Damit werden 16 der 158 Oberflächenfälle einzeln zugeordnet. Einschliesslich 40 Speicher- und sechs Tonfällen sind 204 native Testdefinitionen erfasst. Die Zahl bescheinigt keine Ausführung.
+
 ## Schreibblatt und Zahlenhilfe am 28. Dezember 2026
 
-Aktueller Produktstand [0cbcd03](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0cbcd0367eb4484e2b2869b805ed74a2722bfff5). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-0cbcd03.md). Keine Freigabe.
+Früherer Produktstand [0cbcd03](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0cbcd0367eb4484e2b2869b805ed74a2722bfff5). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-0cbcd03.md). Keine Freigabe.
 
 - Auf dem [Schreibblatt](../docs/lehrplan/stellenblatt.md) verschwindet die Rückfrage nach Bestätigung einer Ziffer. Das erneute Lesen einer bestätigten Stelle setzt eine bewusste Entscheidung voraus. Der Ansichtswechsel skaliert die Zeichenfläche. Die beiden zusätzlichen [Geräteproben](../docs/lehrplan/geraetecheck.md) prüfen auch den sichtbaren Strich am rechten Rand.
 - Die Zahlenhilfe verwendet bei einer Stellenwertabweichung zu 406 einen anderen Vergleichswert. Führende Nullen bei Antworten und reine Endnullen bei der Meteraufgabe ändern den Wert in den zulässigen Eingabebereichen nicht.
