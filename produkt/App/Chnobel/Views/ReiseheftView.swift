@@ -101,7 +101,8 @@ struct ReiseheftView: View {
     @State private var loaded = false
     @Environment(\.scenePhase) private var phase
     @State private var anfrage: LAContext?
-    @State private var eltern = false
+    @State private var frist: Einstellungszeit?
+    private var eltern: Bool { frist != nil }
     @State private var zugang = Buchfreigabe()
     @State private var abgewiesen = false
     @State private var entwurf = Reisezeit()
@@ -197,9 +198,10 @@ struct ReiseheftView: View {
                 abgewiesen = false
                 anfrage?.invalidate()
                 anfrage = nil
-                bestätigen = false
                 profiles = false
-                eltern = false
+                schliesseEinstellungen()
+            } else if neu == .inactive && anfrage == nil {
+                schliesseEinstellungen()
             }
             if neu == .active { starten() } else { pausieren() }
         }
@@ -209,7 +211,10 @@ struct ReiseheftView: View {
                 if erschöpft { starten() }
             }
         }
-        .sheet(isPresented: $eltern, onDismiss: starten) { einstellungen }
+        .sheet(item: $frist, onDismiss: {
+            bestätigen = false
+            starten()
+        }) { zeit in einstellungen(zeit) }
         .sheet(item: Binding<Buchfreigabe.Sitzung?>(get: { zugang.sitzung }, set: { if $0 == nil { zugang.abbrechen() } }),
                onDismiss: starten) { sitzung in
             NavigationStack {
@@ -432,7 +437,7 @@ struct ReiseheftView: View {
         zugang.abbrechen()
         anfrage?.invalidate()
         anfrage = nil
-        eltern = false
+        schliesseEinstellungen()
         profiles = false
         path = []
         abschnitt = nil
@@ -478,10 +483,11 @@ struct ReiseheftView: View {
 
     /// Die Lesezeit wird auch bei ausgeschöpftem Kinderlimit nicht belastet.
     private func reisebuchÖffnen() {
-        guard loaded, !entfernen, !eltern, phase == .active, anfrage == nil,
-              let auftrag = zugang.anfordern(bookmark, pfad: path) else { return }
+        guard loaded, !entfernen, !eltern, !zugang.pausiert, !unterbrochen,
+              phase == .active, anfrage == nil, path.isEmpty || path == [.lernreise] else { return }
+        // Erst die Zeit verbuchen. Die Freigabe gehört zur neuen Revision.
         pausieren()
-        guard loaded else { return }
+        guard loaded, let auftrag = zugang.anfordern(bookmark, pfad: path) else { starten(); return }
         warning = nil
         let kontext = LAContext()
         anfrage = kontext
@@ -496,6 +502,7 @@ struct ReiseheftView: View {
                 try? await Task.sleep(for: .milliseconds(50))
             }
             guard anfrage === kontext, loaded else { return }
+            guard standPrüfen() else { return }
             zugang.antwort(auftrag, bestätigt: ok, aktiv: phase == .active, stand: bookmark, pfad: path)
             if !ok && phase == .active { abgewiesen = true }
         }
@@ -503,7 +510,7 @@ struct ReiseheftView: View {
 
     /// Jede Anfrage ist an genau einen Zweck und das sichtbare Bildprofil
     /// gebunden. Eine Hintergrundphase macht auch einen späten Erfolg ungültig.
-    private func entsperren(_ zweck: Anliegen) {
+    private func entsperren(_ zweck: Anliegen, aus zeit: Einstellungszeit? = nil) {
         guard loaded, !entfernen, !zugang.pausiert, anfrage == nil, phase == .active, path.isEmpty else { return }
         let gewählt = profile
         let grund: String
@@ -515,7 +522,7 @@ struct ReiseheftView: View {
             guard !eltern, !unterbrochen, neu != gewählt else { return }
             grund = "Bildprofil zu " + neu.name + " wechseln"
         case .löschen:
-            guard eltern || unterbrochen else { return }
+            guard löschungErlaubt(zeit) else { return }
             grund = "Alle lokalen Heftseiten von " + gewählt.name + " löschen"
         }
         warning = nil
@@ -531,7 +538,9 @@ struct ReiseheftView: View {
             for _ in 0..<20 where phase == .inactive && anfrage === kontext {
                 try? await Task.sleep(for: .milliseconds(50))
             }
-            guard anfrage === kontext, gewählt == profile, phase == .active, loaded, path.isEmpty else { return }
+            guard anfrage === kontext, gewählt == profile, phase == .active, loaded,
+                  path.isEmpty, standPrüfen() else { return }
+            if zweck == .löschen && !löschungErlaubt(zeit) { return }
             guard ok else {
                 let text = "Der Gerätecode wurde nicht bestätigt. Es wurde nichts geändert."
                 if eltern { hinweis = text } else { warning = text }
@@ -546,21 +555,50 @@ struct ReiseheftView: View {
                 entwurf = bookmark.zeit
                 schutz = bookmark.familienschutz
                 hinweis = nil
-                eltern = true
+                bestätigen = false
+                frist = Einstellungszeit(stand: bookmark)
             case .löschen:
-                guard eltern || unterbrochen else { return }
-                await löschen(gewählt)
+                guard löschungErlaubt(zeit) else { return }
+                await löschen(gewählt, aus: zeit)
             }
         }
     }
 
-    private func löschen(_ gewählt: Reiseprofil) async {
+    private func standPrüfen() -> Bool {
+        guard (try? Reisezeichen.laden(in: Profilverwaltung.basis())) == bookmark else {
+            sperren("Das Lesezeichen ist nicht mehr aktuell. Bitte lade es erneut.")
+            return false
+        }
+        return true
+    }
+
+    private func schliesseEinstellungen() {
+        bestätigen = false
+        frist = nil
+    }
+
+    private func gültig(_ zeit: Einstellungszeit) -> Bool {
+        guard frist?.id == zeit.id else { return false }
+        guard zeit.gültig(für: bookmark, offen: frist?.id, aktiv: phase == .active) else {
+            schliesseEinstellungen()
+            return false
+        }
+        return true
+    }
+
+    private func löschungErlaubt(_ zeit: Einstellungszeit?) -> Bool {
+        if let zeit { return !unterbrochen && gültig(zeit) }
+        return unterbrochen && !eltern
+    }
+
+    private func löschen(_ gewählt: Reiseprofil, aus zeit: Einstellungszeit?) async {
         entfernen = true
         defer { entfernen = false }
         do {
             let basis = try Profilverwaltung.basis()
+            guard löschungErlaubt(zeit) else { return }
             try bookmark.zumLöschenVormerken(in: basis, erwartet: gewählt)
-            eltern = false
+            schliesseEinstellungen()
             bookmark = try await Reiseablage.gemeinsam.profildatenEntfernen(
                 in: basis, erwartet: bookmark, ankerEntfernen: Profilverwaltung.ankerEntfernen
             )
@@ -571,10 +609,12 @@ struct ReiseheftView: View {
         }
     }
 
-    private var einstellungen: some View {
+    private func einstellungen(_ zeit: Einstellungszeit) -> some View {
         NavigationStack {
             Form {
                 if let hinweis { Text(hinweis) }
+                Text("Nach einer Minute schliessen die Einstellungen. Sichere deine Änderungen vorher.")
+                    .font(.callout)
                 Section("Alle Bildprofile") {
                     Toggle("Gerätecode beim Profilwechsel", isOn: $schutz)
                         .accessibilityIdentifier("profil-schutz")
@@ -601,11 +641,13 @@ struct ReiseheftView: View {
                 Section("Lokale Daten · " + profile.name) {
                     Text("Die Heftseiten bleiben auf diesem iPad und sind vom Gerätebackup ausgenommen. Nach dem Löschen oder Verlust des iPads gibt es in der App keine Wiederherstellung. Ein Bericht ist keine Sicherung zum Einlesen.")
                     Text("Externe Berichte bleiben am Speicherort. Lösche diese Kopien dort separat. Die anderen Bildprofile behalten ihre Daten.")
-                    Button("Alle Profildaten löschen", role: .destructive) { bestätigen = true }
+                    Button("Alle Profildaten löschen", role: .destructive) {
+                        if gültig(zeit) { bestätigen = true }
+                    }
                         .accessibilityIdentifier("profil-loeschen")
                         .confirmationDialog("Alle lokalen Daten von " + profile.name + " unwiderruflich löschen?",
                                             isPresented: $bestätigen, titleVisibility: .visible) {
-                            Button("Mit Gerätecode löschen", role: .destructive) { entsperren(.löschen) }
+                            Button("Mit Gerätecode löschen", role: .destructive) { entsperren(.löschen, aus: zeit) }
                             Button("Behalten", role: .cancel) {}
                         } message: {
                             Text("Dazu gehören Lernreise, Hausaufgabenblatt mit Skizze, Schreibheft, Forscherheft, Lesen, Rechenheft mit Entwürfen, Berggruss, Zeitlimit, Handschriftwahl und Lesezeichen. Die Bildfigur bleibt für einen leeren Neustart erhalten.")
@@ -615,15 +657,15 @@ struct ReiseheftView: View {
             .navigationTitle("Einstellungen · " + profile.name)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Abbrechen") { eltern = false }
+                    Button("Abbrechen") { if frist?.id == zeit.id { schliesseEinstellungen() } }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
-                        guard eltern, loaded, phase == .active, anfrage == nil, !entfernen else { return }
+                        guard loaded, anfrage == nil, !entfernen, standPrüfen(), gültig(zeit) else { return }
                         bookmark.familienschutz = schutz
                         bookmark.zeit = entwurf
                         persist()
-                        eltern = false
+                        schliesseEinstellungen()
                     }
                 }
             }
@@ -633,9 +675,12 @@ struct ReiseheftView: View {
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
         .interactiveDismissDisabled(anfrage != nil || entfernen)
         .privacySensitive()
-        .task {
-            do { try await Task.sleep(for: .seconds(60)) } catch { return }
-            eltern = false
+        .task(id: zeit.id) {
+            do { try await Task.sleep(until: zeit.ende, clock: .continuous) } catch { return }
+            guard !Task.isCancelled, frist?.id == zeit.id else { return }
+            anfrage?.invalidate()
+            anfrage = nil
+            schliesseEinstellungen()
         }
     }
 }

@@ -102,6 +102,10 @@ struct LernreiseView: View {
     @State private var beschäftigt = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
+    @State private var posten = [Berichtsposten]()
+    @State private var ausgewählt = Set<Berichtsteil>()
+    @State private var schaden: Reisespeicher.Schaden?
+    @State private var sicherung: Buchauftrag?
     @State private var export: Reisedokument?
     @State private var exportieren = false
     @State private var sichtbar = false
@@ -737,10 +741,64 @@ struct LernreiseView: View {
         }
     }
 
+    @ViewBuilder private var berichtSichern: some View {
+        if posten.isEmpty {
+            Text("Wenn ein Eintrag im Reisebuch vorliegt, kannst du hier einen Bericht sichern.")
+                .foregroundStyle(.secondary)
+        } else {
+            DisclosureGroup {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Wähle die Bereiche für die Textdatei. Die Zahl zeigt die Menge der Einträge. Zu einem Bereich gehören alle seine Einträge aus allen Klassen und beiden Kantonen.")
+                        .font(.callout)
+                    ForEach(posten) { eintrag in
+                        Toggle(isOn: Binding(get: { ausgewählt.contains(eintrag.id) }, set: { wert in
+                            if wert { ausgewählt.insert(eintrag.id) }
+                            else { ausgewählt.remove(eintrag.id) }
+                        })) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(eintrag.id.rawValue).font(.headline)
+                                Text(eintrag.anzahl == 1 ? "1 Eintrag" : "\(eintrag.anzahl) Einträge")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(minHeight: 48)
+                        Divider()
+                    }
+                    Button(ausgewählt.count == posten.count ? "Auswahl leeren" : "Alle Bereiche auswählen") {
+                        if ausgewählt.count == posten.count { ausgewählt.removeAll() }
+                        else { ausgewählt = Set(posten.map(\.id)) }
+                    }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lernreise-alle-bereiche")
+                    if ausgewählt.contains(.jahr) {
+                        Text("Bei Jahresaufträgen sind auch geöffnete Blätter, Hilfen, eigene Angaben, Lesefassung, Tonstatus, bestätigte Kontrollfragen, Vergleich und Wiedereinstieg möglich.")
+                    }
+                    Text("Je nach Bereich stehen Aufgaben, Zeiten, Hilfen, Vorlesewünsche, Antworten, Arbeitsschritte, eigene Angaben und offene Termine in der Datei. Freie Eingabetexte, Skizzen, vollständige Bildraster, Tonaufnahmen und Profilnamen bleiben draussen.")
+                    Text("Für das Sichern ist eine neue Gerätefreigabe nötig. Eine Kopie bleibt am gewählten Ort bestehen, auch nach dem Löschen in der App.")
+                    Text("\(ausgewählt.count) von \(posten.count) Bereichen ausgewählt")
+                        .font(.headline)
+                    Button("Bericht sichern") { geschützt(.exportieren) }
+                        .frame(minHeight: 44)
+                        .buttonStyle(.borderedProminent)
+                        .disabled(ausgewählt.isEmpty)
+                        .accessibilityIdentifier("lernreise-export")
+                }
+                .padding(.vertical, 10)
+            } label: {
+                Label("Bericht zusammenstellen", systemImage: "doc.text")
+                    .font(.headline).frame(minHeight: 48)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityIdentifier("lernreise-berichtsauswahl")
+        }
+    }
+
     private var bericht: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                 .font(.callout)
+            berichtSichern
             FamilienzieleView(heft: heft)
             if !heft.album.ausflüge.isEmpty {
                 DisclosureGroup("Nach Luzern · bestätigte Wahlen") {
@@ -805,13 +863,9 @@ struct LernreiseView: View {
                 }
             }
             Divider()
-            Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, eigene Lektionsangaben mit Datum und geöffneten Hilfen, bei den Ausflügen auch Tipps und gespeicherte Reiseseiten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Label("Zurücksetzen", systemImage: "lock.fill").font(.headline)
+            Text("Das Löschen braucht eine neue Gerätefreigabe. Bereits gesicherte Berichte bleiben erhalten.")
                 .font(.body)
-            if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
-                Button("Bericht sichern") { geschützt(.exportieren) }
-                    .frame(minHeight: 44).accessibilityIdentifier("lernreise-export")
-            }
             löschenKnopf
         }
         .padding(.vertical, 12)
@@ -1186,13 +1240,26 @@ struct LernreiseView: View {
             defer { beschäftigt = false }
             do {
                 let ort = try speicher()
-                heft = try await Reiseablage.gemeinsam.laden(ort)
+                let daten = try await Reiseablage.gemeinsam.lesen(ort)
                 schreibort = ort
-                vertiefung = heft.runde?.vertiefung ?? false
-                status = .bereit
-            } catch Reisespeicher.Fehler.beschädigt {
-                status = .beschädigt
-            } catch { status = .fehler }
+                ausgewählt.removeAll()
+                posten = []
+                switch daten {
+                case .bereit(let geladen):
+                    schaden = nil
+                    heft = geladen
+                    if sitzung != nil { posten = geladen.berichtsposten }
+                    vertiefung = heft.runde?.vertiefung ?? false
+                    status = .bereit
+                case .beschädigt(let befund):
+                    schaden = befund
+                    status = .beschädigt
+                }
+            } catch {
+                schreibort = nil
+                schaden = nil
+                status = .fehler
+            }
         }
     }
 
@@ -1238,6 +1305,8 @@ struct LernreiseView: View {
     }
 
     private func abbrechen() {
+        sicherung?.abbrechen()
+        sicherung = nil
         abfrage?.invalidate()
         abfrage = nil
     }
@@ -1247,6 +1316,19 @@ struct LernreiseView: View {
         if let sitzung {
             guard sitzung.gültig(für: profil) else { schliessen(); return }
         } else if aktion != .löschen || status != .beschädigt { return }
+        guard let ort = schreibort else { return }
+        let erwartet: Reisespeicher.Lesestand
+        let zweck: Buchauftrag.Zweck
+        if status == .beschädigt, let schaden, aktion == .löschen {
+            erwartet = .beschädigt(schaden)
+            zweck = .beschädigt
+        } else {
+            guard status == .bereit, schaden == nil else { return }
+            erwartet = .bereit(heft)
+            zweck = aktion == .löschen ? .zurücksetzen : .export(ausgewählt)
+        }
+        guard let aufgabe = Buchauftrag(profil: profil, zweck: zweck, sitzung: sitzung) else { return }
+        sicherung = aufgabe
         let kontext = LAContext()
         abfrage = kontext
         beschäftigt = true
@@ -1265,8 +1347,9 @@ struct LernreiseView: View {
             for _ in 0..<20 where phase == .inactive && abfrage === kontext {
                 try? await Task.sleep(for: .milliseconds(50))
             }
-            guard sichtbar, abfrage === kontext, phase == .active else {
-                if verdeckt { schliessen() }
+            guard sichtbar, abfrage === kontext, sicherung === aufgabe,
+                  phase == .active, ContinuousClock.now < aufgabe.ende else {
+                if sitzung != nil { schliessen() }
                 return
             }
             if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
@@ -1275,23 +1358,24 @@ struct LernreiseView: View {
                 return
             }
             do {
-                let ort = try speicher()
                 switch aktion {
                 case .löschen:
                     // Die vorherige Kinderansicht darf auch bei Sitzungsende
                     // während des Wartens keinen veralteten Stand zeigen.
                     if case .lesen(_, let vorbereiten, _) = auftrag, !vorbereiten() { schliessen(); return }
-                    try await Reiseablage.gemeinsam.löschen(ort, erwartet: status == .beschädigt ? nil : heft)
+                    try await Reiseablage.gemeinsam.entfernen(ort, erwartet: erwartet, auftrag: aufgabe)
+                    schaden = nil
                     if sitzung != nil { schliessen(); return }
                     schreibort = try speicher()
                     heft = Lernreise()
                     vertiefung = false
                     status = .bereit
                 case .exportieren:
-                    let text = try await Reiseablage.gemeinsam.bericht(ort, erwartet: heft)
+                    guard case .bereit(let stand) = erwartet else { return }
+                    let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: stand, auftrag: aufgabe)
                     guard sichtbar, abfrage === kontext, phase == .active else { schliessen(); return }
                     guard let sitzung, sitzung.gültig(für: profil) else { schliessen(); return }
-                    export = Reisedokument(text: text)
+                    export = Reisedokument(text: text, ende: sitzung.ende)
                     exportieren = true
                 }
             } catch {
@@ -1455,13 +1539,19 @@ private struct Reisedokument: FileDocument {
     static var readableContentTypes: [UTType] { [.plainText] }
     let daten: Data
 
-    init(text: String) { daten = Data(text.utf8) }
+    private let ende: ContinuousClock.Instant
+    init(text: String, ende: ContinuousClock.Instant) {
+        daten = Data(text.utf8)
+        self.ende = ende
+    }
     init(configuration: ReadConfiguration) throws {
+        ende = .now
         guard let daten = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
         self.daten = daten
     }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: daten)
+        guard ContinuousClock.now < ende else { throw CocoaError(.userCancelled) }
+        return FileWrapper(regularFileWithContents: daten)
     }
 }
 

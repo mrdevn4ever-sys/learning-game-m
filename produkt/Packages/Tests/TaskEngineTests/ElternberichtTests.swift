@@ -65,6 +65,23 @@ struct ElternberichtTests {
         }
     }
 
+    @Test func ausgelasseneBereicheBleibenAusserhalbDerDatei() throws {
+        let muster = try beispiele()
+        let termin = try #require(muster.first { $0.0 == .termine })
+        for (teil, zeile, schritte) in muster where teil != .termine {
+            let h = try heft(termin.2 + schritte)
+            #expect(h.berichtsposten.count == 2)
+            let nurTermin = try #require(h.bericht(teile: [.termine]))
+            let nurBereich = try #require(h.bericht(teile: [teil]))
+            let beide = try #require(h.bericht(teile: [teil, .termine]))
+            #expect(nurTermin.contains("sport-1-praxisweg-v1"))
+            #expect(!nurTermin.contains(zeile))
+            #expect(nurBereich.contains(zeile))
+            #expect(!nurBereich.contains("sport-1-praxisweg-v1"))
+            #expect(beide.contains(zeile) && beide.contains("sport-1-praxisweg-v1"))
+        }
+    }
+
     @Test func nurBestaetigteWahlOderVergleichMachtEinBlattSichtbar() throws {
         let ziel: Set<Berichtsteil> = [.auswahl, .ausflüge, .bilder, .kurz, .stationen, .wege, .medien]
         for (teil, _, schritte) in try beispiele() where ziel.contains(teil) {
