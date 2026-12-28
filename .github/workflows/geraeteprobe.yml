@@ -1,0 +1,130 @@
+name: Chnobel · Quellenvergleich und Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-folgen-126p]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'a312f07854963056c0b2d765e951917a1a6def68'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'ddad47bc8256303f083cf61ee597421c11897873'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a312f07854963056c0b2d765e951917a1a6def68'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'ddad47bc8256303f083cf61ee597421c11897873'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          echo 'df2f4ca0911dfd356ea35d86775636a4365f7a2f34fbe0414cf00037f518df1f  quelle/steuerung/werkzeuge/lernreise/sprachzeiten/Sprachzeiten.swift' | sha256sum -c -
+          echo '8318716e1128ff09be5ca1eb43050bb2e19cde69d92fcda7dcdb071e016a63b2  quelle/steuerung/werkzeuge/lernreise/uebungszeiten/Uebungszeiten.swift' | sha256sum -c -
+          echo '3d8c2156145c3f8865290123227b685c00d82b38e6b006ff6b232ef0f78981d8  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Jahreszeiten.swift' | sha256sum -c -
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/nachpruefen.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/einzelproben.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/unterbrueche.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Beide Lehrplanprofile gegen das Sichtprotokoll prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/marken/pruefen.py "$PWD/app"
+          python -B -m unittest discover -v -s quelle/steuerung/werkzeuge/lernreise/marken
+          python -B quelle/steuerung/werkzeuge/lernreise/mathepaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/deutschpaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/satzbau.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/lueckensaetze.py "$PWD/app"
+          python -B quelle/steuerung/werkzeuge/lernreise/forscherfaelle.py "$PWD/app" --pruefen
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_forscherfaelle.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/auftragsbezug.py "$PWD/app" > "$RUNNER_TEMP/ergebnis.json"
+          python -m json.tool --no-ensure-ascii --indent 2 "$RUNNER_TEMP/ergebnis.json" > "$RUNNER_TEMP/bericht.json"
+          diff -u quelle/docs/lehrplan/auftragsabgleich-ddad47b.json "$RUNNER_TEMP/bericht.json"
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/fachuebersicht.py "$PWD/app" "$RUNNER_TEMP/bericht.json" > "$RUNNER_TEMP/vergleich.md"
+          diff -u quelle/docs/lehrplan/fachuebersicht.md "$RUNNER_TEMP/vergleich.md"
+          CHNOBEL_AUFTRAG="$PWD/app" CHNOBEL_BERICHT="$RUNNER_TEMP/bericht.json" python -B quelle/steuerung/werkzeuge/lernreise/test_fachuebersicht.py -v
+          echo "FACHUEBERSICHT-V1 120 390 147 441 64 140"
+          echo "25 Nachfolger, 50 Varianten, 64 Jahresaufgaben und 2 Profile abgeglichen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Zeichenketten der App und Pakete prüfen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          t="../quelle/steuerung/werkzeuge/lernreise/swifttexte/"
+          python -B -m unittest discover -s "$t" -v
+          python -B "$t/swifttexte.py" "ddad47bc8256303f083cf61ee597421c11897873" | tee "$RUNNER_TEMP/swift.txt"
+          erwartet="$(sed -n 's/^SWIFTTEXTE-V1 //p' "$RUNNER_TEMP/swift.txt" | python -c 'import json, sys; print(json.load(sys.stdin)["zeilenSHA256"])')"
+          test "${#erwartet}" -eq 64
+          kontrollwert="$(python -B "$t/swifttexte.py" "ddad47bc8256303f083cf61ee597421c11897873" --zeilen | sha256sum | cut -d ' ' -f 1)"
+          test "$kontrollwert" = "$erwartet"
+          echo "SWIFTZEILEN-V1 $erwartet"
+          test -z "$(git status --porcelain)"
+      - name: Folgen der Schreibfläche und alle Rappenkorrekturen erneut prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/jahreszeiten
+          echo '10874089d2072ea4bb2dfdafe04ed7a8e26a018c865a2b4b22d8c8628567595e  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Rappenprobe.swift' | sha256sum -c -
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/InputKit:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            for n in Rappenprobe Schreibprobe; do
+              swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name "$n" "/tests/$n.swift" /src/Stellenblatt.swift /src/Bruchschrift.swift -o "$n"
+              "./$n"
+            done
+          ' | tee "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'STRICHWECHSEL-V1 20480 51200 153600' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'MESSBLATT-V1 6.25' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'KORREKTUREN-V1 10000' "$RUNNER_TEMP/schreibwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Lesefassungen mit allen Minuten und jedem Rappenbetrag unter hundert Franken prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/lesefassungen
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Leseprobe /tests/Lesefassungen.swift /src/{Lernansage,LerntexteMathe,LerntexteZusatzMathe,ModulfragenSpracheZahl}.swift -o Lesetest
+            ./Lesetest
+          ' | tee "$RUNNER_TEMP/lesewerte"
+          grep -Ex 'LESEFASSUNG-V1 688 [1-9][0-9]* 1440 10000 2000 0' "$RUNNER_TEMP/lesewerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Stationen ab den 2562 kantonalen Registerzeilen prüfen
+        run: |
+          set -euo pipefail
+          ordner=quelle/steuerung/werkzeuge/lernreise/stationsabgleich
+          python -B "$ordner/test_stationen.py" app
+          python -B "$ordner/stationen.py" app
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
