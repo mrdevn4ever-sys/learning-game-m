@@ -94,6 +94,7 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
             return .erkannt(Befund(id, .abweichend, i))
         }
         if art == .zahl { return .erkannt(Befund(id, .andereZahl, -1)) }
+        if art == .wort, let hinweis = Antwortspur.formfrage(n, für: id) { return .zurück(hinweis) }
         if art == .wort, Antwortspur.weitereForm(n, für: id) { return .erkannt(Befund(id, .passend, 0)) }
         return .offen
     }

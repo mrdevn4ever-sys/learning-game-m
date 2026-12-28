@@ -97,7 +97,7 @@ struct AntwortspurTests {
                 anzahl += 1
             }
         }
-        #expect(anzahl == 103)
+        #expect(anzahl == 94)
         let bibliothek = try #require(Freifrage.finden("nmg-4-gemeinde-v1"))
         #expect(bibliothek.prüfen("Bücherei") == bibliothek.prüfen("Bibliothek"))
         let ton = try #require(Freifrage.finden("musik-3-lautstaerke-v1"))
@@ -107,6 +107,35 @@ struct AntwortspurTests {
         let pixel = try #require(Freifrage.finden("informatik-4-pixel-v2"))
         #expect(pixel.prüfen("101") == .offen)
         #expect(pixel.prüfen("0101!") == .offen)
+    }
+
+    @Test func endungenUndRichtungenBleibenBeiUnklarerFormOhneWertung() throws {
+        var anzahl = 0
+        for (id, v) in Antwortspur.vorgaben where !v.erneut.isEmpty {
+            let f = try #require(Freifrage.finden(id))
+            for (wort, satz) in v.erneut {
+                #expect(f.prüfen(wort) == .zurück(satz))
+                #expect(f.prüfen("   " + wort.uppercased() + "!") == .zurück(satz))
+                #expect(satz.contains("Versuch bleibt offen"))
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 9)
+        let farbe = try #require(Freifrage.finden("englisch-3-farbe-v1"))
+        for eingabe in ["grüner", "gruenen", "grünes"] {
+            guard case .zurück(let text) = farbe.prüfen(eingabe) else {
+                Issue.record("Ungesicherte Wortform bewertet")
+                continue
+            }
+            #expect(text.contains("die … Kiste") && !text.contains("grün"))
+        }
+        #expect(farbe.prüfen("grau") == .offen)
+        let andere = try #require(Freifrage.finden("bne-1-nochmal-v1"))
+        guard case .erkannt(let passend) = andere.prüfen("gruener") else {
+            Issue.record("Form zum Rahmen fehlt")
+            return
+        }
+        #expect(passend.passt)
     }
 
     @Test func schreibschutzGehtImmerVorUndUnbekanntesBleibtOffen() throws {

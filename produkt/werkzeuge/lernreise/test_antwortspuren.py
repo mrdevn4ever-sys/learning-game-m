@@ -35,6 +35,8 @@ class AntwortspurenTests(unittest.TestCase):
         self.abweisen("weitere", ["i!"])
         self.abweisen("weitere", ["f"])
         self.abweisen("weitere", ["Wort", "WORT"])
+        self.abweisen("erneut", {"i": "Noch einmal."}, "deutsch-1-laute-zusatz")
+        self.abweisen("erneut", {"gruener": ""}, "englisch-3-farbe-v1")
 
     def test_keine_varianten_bei_genauer_schreibweise_oder_zahl(self):
         self.abweisen("weitere", ["101"], "informatik-4-pixel-v2")

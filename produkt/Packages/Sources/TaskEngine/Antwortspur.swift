@@ -15,7 +15,7 @@ public struct Antwortspur: Sendable {
         let frage, format: String
         let passend, abweichend: [String]
         let stelle, impuls: String?
-        let variante: [String: String]
+        let variante, erneut: [String: String]
         let weitere: [String]
         let präzisierung: String?
     }
@@ -35,8 +35,9 @@ public struct Antwortspur: Sendable {
                       v.variante.allSatisfy({ v.abweichend.contains($0.key) && (1...210).contains($0.value.count) })
                     else { return [:] }
             }
-            guard v.art == .wort || v.weitere.isEmpty else { return [:] }
-            let formen = v.passend + v.abweichend + v.weitere
+            guard v.art == .wort || (v.weitere.isEmpty && v.erneut.isEmpty),
+                  v.erneut.values.allSatisfy({ (1...180).contains($0.count) }) else { return [:] }
+            let formen = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
             guard Set(formen.compactMap { Freifrage.norm($0, v.art) }).count == formen.count else { return [:] }
             alle[v.abschnitt] = v
         }
@@ -47,6 +48,10 @@ public struct Antwortspur: Sendable {
 
     static func weitereForm(_ norm: String, für id: String) -> Bool {
         vorgaben[id]?.weitere.contains { Freifrage.norm($0, .wort) == norm } == true
+    }
+
+    static func formfrage(_ norm: String, für id: String) -> String? {
+        vorgaben[id]?.erneut.first { Freifrage.norm($0.key, .wort) == norm }?.value
     }
 
     static func hinweisZumAuftrag(_ id: String) -> String? { vorgaben[id]?.präzisierung }
