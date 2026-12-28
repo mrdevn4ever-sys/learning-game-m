@@ -1369,14 +1369,6 @@ private struct FormbeispielView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var erklärt: Bool
 
-    private var sprechtext: String {
-        if let ergebnis = runde.rückmeldung { return ergebnis }
-        let optionen = runde.angebote.indices.compactMap { i in
-            runde.lesart(i).map { "Eingabe \(i + 1). " + $0 }
-        }
-        return ([runde.frage] + optionen).joined(separator: " … ")
-    }
-
     var body: some View {
         NavigationStack {
             ScrollViewReader { scroll in
@@ -1410,8 +1402,7 @@ private struct FormbeispielView: View {
                                 .frame(minHeight: 44)
                                 .disabled(runde.wahl == nil).accessibilityIdentifier("form-pruefen")
                         }
-                        Zielton(text: sprechtext, fach: runde.fach, freigegeben: true,
-                                kennung: "form-ton", anfragen: {})
+                        Formleser(teile: runde.hörteile, kennung: "form-ton")
                             .id(runde.bestätigt)
                         Button("Zurück zu meiner Antwort") { schliessen() }
                             .frame(minHeight: 44).accessibilityIdentifier("form-zurueck")
@@ -1488,10 +1479,6 @@ private struct FormschreibprobeView: View {
     private enum Leseziel: Hashable { case aufgabe, antwort, vergleich }
     @AccessibilityFocusState private var leseziel: Leseziel?
 
-    private var sprechtext: String {
-        probe.rückmeldung ?? (probe.frage + " " + probe.format)
-    }
-
     var body: some View {
         ScrollViewReader { scroll in
             ScrollView {
@@ -1540,8 +1527,8 @@ private struct FormschreibprobeView: View {
                                 .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
                         }
                     }
-                    Zielton(text: sprechtext, fach: probe.fach, freigegeben: true,
-                            kennung: "schreib-ton", anfragen: {}).id(sprechtext)
+                    Formleser(teile: probe.hörteile, kennung: "schreib-ton")
+                        .id(probe.rückmeldung ?? probe.frage)
                     Button("Zurück zu meiner Antwort", action: zurück)
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-zurueck")
                 }
@@ -1568,5 +1555,76 @@ private struct FormschreibprobeView: View {
         schreibt = false
         text = ""
         probe.neu()
+    }
+}
+
+@MainActor
+private struct Formleser: View {
+    let teile: [Sprachstück]
+    let kennung: String
+    @State private var dienst = Vorleseauftrag()
+    @State private var offen = false
+    @State private var meldung = ""
+    @State private var auswahl: Int?
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        if teile.count == 1, let teil = teile.first, teil.fach == .deutsch {
+            Zielton(text: teil.text, fach: .deutsch, freigegeben: true, kennung: kennung, anfragen: {})
+        } else if !teile.isEmpty {
+            DisclosureGroup("In Teilen hören", isExpanded: $offen) {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(teile.indices, id: \.self) { i in
+                        let teil = teile[i]
+                        Button {
+                            guard phase == .active else { return }
+                            if auswahl == i { stoppen() }
+                            else {
+                                dienst.stoppe()
+                                meldung = ""
+                                auswahl = i
+                            }
+                        } label: {
+                            Label("Teil \(i + 1) · " + teil.fach.titel,
+                                  systemImage: auswahl == i ? "stop.circle" : "speaker.wave.2")
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityValue(auswahl == i ? "Ausgewählt, tippen zum Stoppen" : "Vorlesen")
+                        .accessibilityIdentifier(kennung + "-" + String(i))
+                        Text(teil.text).environment(\.locale, teil.fach.sprachort)
+                        if auswahl == i && !meldung.isEmpty {
+                            Text(meldung).font(.callout).accessibilityIdentifier(kennung + "-status")
+                        }
+                    }
+                    Button("Ton stoppen") { stoppen() }.frame(minHeight: 44)
+                        .accessibilityIdentifier(kennung + "-stopp")
+                }.padding(.vertical, 8)
+            }
+            .accessibilityIdentifier(kennung)
+            .task(id: auswahl) {
+                guard let i = auswahl, teile.indices.contains(i), offen, phase == .active else { return }
+                let teil = teile[i]
+                let stimme = await dienst.stimme(für: teil.fach.sprachstimmen)
+                guard !Task.isCancelled, auswahl == i, offen, phase == .active else { return }
+                guard let stimme else {
+                    meldung = "Für diesen Teil ist keine passende Stimme verfügbar."
+                    return
+                }
+                dienst.sprich(teil.text, stimmenID: stimme, gestartet: {
+                    if auswahl == i { meldung = "Ton gestartet." }
+                }, fehlt: {
+                    if auswahl == i { meldung = "Der Ton fehlt. Du kannst den Abschnitt hier lesen." }
+                })
+            }
+            .onChange(of: offen) { if !offen { stoppen() } }
+            .onChange(of: phase) { if phase != .active { stoppen() } }
+            .onDisappear { stoppen() }
+        }
+    }
+
+    private func stoppen() {
+        auswahl = nil
+        meldung = ""
+        dienst.stoppe()
     }
 }

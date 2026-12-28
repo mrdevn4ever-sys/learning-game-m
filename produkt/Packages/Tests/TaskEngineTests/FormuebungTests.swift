@@ -297,4 +297,61 @@ struct FormuebungTests {
             #expect(Formschreibprobe.lesen(String(decoding: daten, as: UTF8.self)).isEmpty)
         }
     }
+
+    @Test func alleSprachstellenNachAktuellemTextUndNieAusFreierEingabe() throws {
+        var erfasst = [String: Set<String>]()
+        for f in Freifrage.alle.values {
+            var h = Freiheft()
+            let ort = try #require(Reisekanton.allCases.first { $0.fächer(stufe: f.klasse).contains(f.fach) })
+            let b = try öffnen(&h, f.id, ort: ort)
+            let offen = try weiter(&h, b, .formhilfeV1)
+            for getauscht in [false, true] {
+                var r = try #require(Formübung(auf: offen, tauschen: getauscht))
+                var folgen = [r.hörteile]
+                r.wählen(0)
+                r.prüfen()
+                folgen.append(r.hörteile)
+                var p = try #require(r.schreibprobe)
+                folgen.append(p.hörteile)
+                let fremd = "EinzelwortZZ"
+                p.prüfen(fremd)
+                folgen.append(p.hörteile)
+                p.neu()
+                let antwort = try #require(Formschreibprobe.aufgaben[f.id]?.loesungen.first)
+                p.prüfen(antwort)
+                folgen.append(p.hörteile)
+                p.vergleichen()
+                folgen.append(p.hörteile)
+                for folge in folgen {
+                    #expect(!folge.isEmpty)
+                    for teil in folge {
+                        #expect(!teil.text.isEmpty && !teil.text.contains(fremd))
+                        if teil.fach != .deutsch {
+                            #expect(teil.fach == f.fach)
+                            erfasst[f.id, default: []].insert(teil.text)
+                        }
+                    }
+                }
+            }
+        }
+        #expect(erfasst == Formlesetext.fremd)
+        #expect(erfasst.count == 17 && erfasst.values.reduce(0) { $0 + $1.count } == 88)
+    }
+
+    @Test func deutscheLueckeNebenFremderStimmeUndZiffernEinzeln() throws {
+        var p = try #require(Formschreibprobe(für: "franzoesisch-6-meteo-zusatz"))
+        let französisch = p.hörteile.filter { $0.fach == .franzoesisch }.map { $0.text }
+        #expect(französisch == ["Le chien se cache parce qu’il tonne.", "Le chien se cache"])
+        #expect(p.hörteile.contains { $0.fach == .deutsch && $0.text.contains("Der Hund versteckt sich") })
+        #expect(!p.hörteile.contains { $0.text.contains("donnert") })
+        p.prüfen("donnert")
+        #expect(p.hörteile.allSatisfy { $0.fach == .deutsch && !$0.text.contains("donnert") })
+        p.vergleichen()
+        #expect(p.hörteile.contains { $0.fach == .franzoesisch && $0.text == "Il tonne" })
+        #expect(p.hörteile.contains { $0.fach == .deutsch && $0.text.contains("donnert") })
+        var code = try #require(Formschreibprobe(für: "informatik-4-pixel-v2"))
+        code.prüfen("0110")
+        code.vergleichen()
+        #expect(code.hörteile.contains { $0.text.contains("0, 1, 1, 0") })
+    }
 }

@@ -56,6 +56,16 @@ public struct Formübung: Equatable, Sendable, Identifiable {
         guard bestätigt else { return nil }
         return Formschreibprobe(für: fall.abschnitt)
     }
+    public var hörteile: [Sprachstück] {
+        if let rückmeldung {
+            return Formlesetext.teile(rückmeldung, id: fall.abschnitt, fach: fach)
+        }
+        let wörter = angebote.indices.compactMap { i in
+            lesart(i).map { "Eingabe " + String(i + 1) + ". «" + $0 + "»" }
+        }
+        return Formlesetext.teile(([frage] + wörter).joined(separator: " … "), id: fall.abschnitt, fach: fach)
+    }
+
     public var rückmeldung: String? {
         guard bestätigt, let wahl else { return nil }
         let passt = angebote[wahl] == fall.passt
