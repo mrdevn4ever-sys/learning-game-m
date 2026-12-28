@@ -138,7 +138,9 @@ public struct Lernkompass: Equatable, Sendable {
             } else if üben || termin == nil || nachPause {
                 if üben || termin == nil || hilferunden > 0 {
                     intervall = 0
-                } else if neu {
+                } else if neu, let abstand, abstand >= Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag {
+                    // Eine fällige Frage erledigt den Termin. Direkt nach
+                    // freiem Üben fehlt aber der Abstand für die nächste Stufe.
                     intervall = min(intervall + 1, Lernkompass.abstände.count - 1)
                 }
                 let nächster = a.zeit + Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag

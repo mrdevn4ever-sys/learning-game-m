@@ -1575,11 +1575,12 @@ private struct Luzernfahrt: View {
                     .frame(maxWidth: 720, alignment: .leading).padding(20)
                     .frame(maxWidth: .infinity)
                 }
-                .onChange(of: ziel) {
+                .onChange(of: ziel, initial: true) {
                     scroll.scrollTo(ziel, anchor: ziel == .kopf ? .top : .center)
                     fokus = ziel
                 }
                 .onChange(of: titel) {
+                    guard ziel == .kopf else { return }
                     scroll.scrollTo(Ziel.kopf, anchor: .top)
                     fokus = .kopf
                 }
@@ -1682,7 +1683,7 @@ private struct Luzernfahrt: View {
             }
         }
         if let blatt, !blatt.angekommen, blatt.fahrten.contains(where: \.fertig) {
-            Text("Ein Weg ist geschafft. Bring den anderen zu Ende, dann kannst du beide vergleichen.")
+            Text("Du bist in Luzern. Bring auch die angefangene Fahrt zu Ende. Dann kannst du beide Wege vergleichen.")
         }
         if !seiten.isEmpty {
             Text("Mein Reisebuch").font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -1703,7 +1704,8 @@ private struct Luzernfahrt: View {
         ton(info + " " + a.fahrten.map { $0.weg.name }.joined(separator: ", ") +
             ". " + a.ortswahl.map(\.name).joined(separator: ", ") + ". " + (a.ort?.idee ?? ""))
         ForEach(a.fahrten, id: \.weg) { f in
-            wahl("Den " + f.weg.name + " ins Buch nehmen", bild: symbol(f.weg).symbol,
+            wahl(f.weg == .zug ? "Den Zug ins Buch nehmen" : "Das Schiff ins Buch nehmen",
+                 bild: symbol(f.weg).symbol,
                  aktiv: a.vorgemerkt == f.weg, id: "ausflug-merken-" + f.weg.rawValue) {
                 zug(.vormerken(f.weg))
             }
@@ -1752,7 +1754,7 @@ private struct Luzernfahrt: View {
             Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("ausflug-antwort").id(Ziel.ergebnis)
                 .accessibilityFocused($fokus, equals: .ergebnis)
-            Button(f.position == 2 ? "In Luzern ankommen" : "Zum nächsten Halt") { zug(.weiter) }
+            Button(f.position == 2 ? "Fahrt abschliessen" : "Zum nächsten Halt") { zug(.weiter) }
                 .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("ausflug-weiter")
         } else {

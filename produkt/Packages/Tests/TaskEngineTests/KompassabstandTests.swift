@@ -121,6 +121,19 @@ struct KompassabstandTests {
         #expect(Lernkompass(heft: h, jetzt: jetzt).vorschlag?.aktion == .kompass(r.karten[1].id))
     }
 
+    @Test func eineSekundeSeitDemUebenIstKeinTagAbstand() throws {
+        var h = Lernreise()
+        let k = try runde(&h, .klassenmathe, um: t)
+        try runde(&h, .kompass(k.id), um: t + tag - 1)
+        #expect(try stand(h, k, um: t + tag).fällig)
+        try runde(&h, .kompass(k.id), um: t + tag)
+        let thema = try stand(h, k, um: t + tag)
+        #expect(thema.begegnung == .andereFrage && thema.abstand == 1)
+        #expect(!thema.fällig && thema.intervallInTagen == 1 && thema.fälligAb == t + 2 * tag)
+        try runde(&h, .kompass(k.id), um: t + 2 * tag)
+        #expect(try stand(h, k, um: t + 2 * tag).intervallInTagen == 3)
+    }
+
     @Test func alteAnzeigeVorUhrsprungErfuelltKeineNeueFrist() throws {
         var h = Lernreise()
         let k = try runde(&h, .klassenmathe, um: t)

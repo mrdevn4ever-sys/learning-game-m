@@ -56,6 +56,12 @@ struct AusflugTests {
                 #expect(k.fehler[k.richtig].isEmpty && !k.tipp.isEmpty && !k.erklärung.isEmpty)
             }
         }
+        let zug = Fahrplan.karten(.zug, klasse: 2)
+        let schiff = Fahrplan.karten(.schiff, klasse: 2)
+        #expect(zug[0].fehler[0].contains("Jedes Kind besetzt aber einen der 8 freien Plätze"))
+        #expect(zug[1].fehler[2].contains("Zwischen 6 und 10 liegt noch eine gerade Zahl"))
+        #expect(schiff[0].fehler[2].contains("Die Gruppe am Steg wird aber kleiner"))
+        #expect(schiff[2].fehler[0].contains("Unten winken aber 5 Kinder"))
         #expect(fragen.count == 36)
         #expect(Fahrplan.karten(.zug, klasse: 0).isEmpty)
         #expect(Fahrplan.karten(.schiff, klasse: 7).isEmpty)
