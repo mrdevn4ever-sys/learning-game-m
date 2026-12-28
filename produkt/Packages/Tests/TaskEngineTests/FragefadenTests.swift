@@ -90,6 +90,7 @@ struct FragefadenTests {
                 probe.helfen()
                 let hilfe = try #require(probe.tipp)
                 #expect(probe.lesetext.contains(hilfe) && probe.gegenfrage == nil)
+                #expect(probe.lesetext == start + "\nTipp.\n" + hilfe)
                 var aufgedeckt = probe
                 aufgedeckt.aufdecken()
                 var direkt = probe
@@ -101,13 +102,19 @@ struct FragefadenTests {
                 #expect(probe.lesetext.contains(grund) && probe.gegenfrage == nil)
                 probe.wählen(drehen ? 1 : 0)
                 probe.prüfen()
-                for ende in [direkt, aufgedeckt, probe] {
+                let abschlüsse = [(direkt, "Das passt mit dem Tipp."), (aufgedeckt, "Zum Vergleichen aufgedeckt"),
+                                  (probe, "Du hast deine Idee verbessert.")]
+                for (ende, meldung) in abschlüsse {
                     let auftrag = try #require(ende.gegenfrage)
                     let richtig = try #require(ende.antwort)
                     #expect(auftrag.contains("«" + ende.möglichkeiten[drehen ? 0 : 1] + "»"))
                     #expect(ende.lesetext.hasSuffix(auftrag) && ende.lesetext.contains(richtig))
                     #expect(ende.lesetext.contains(ende.meldung) && ende.lesetext.contains(grund))
-                    #expect(!ende.lesetext.contains("Tipp.\n"))
+                    // «Das passt mit dem Tipp.» ist die Rückmeldung. Die
+                    // gesonderte Zeile «Tipp.» und der Hinweis entfallen.
+                    let zeilen = ende.lesetext.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+                    #expect(!zeilen.contains("Tipp.") && !zeilen.contains(hilfe))
+                    #expect(zeilen == [probe.frage, meldung, richtig, grund, auftrag])
                 }
             }
         }
