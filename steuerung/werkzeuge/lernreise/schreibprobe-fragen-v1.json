@@ -1,0 +1,737 @@
+[
+  {
+    "nr": 1,
+    "art": "zahl",
+    "frage": "Vier Enten stehen am Ufer. Zwei haben schon einen Platz im Boot. Wie viele Plätze fehlen noch, damit alle vier mitfahren können?"
+  },
+  {
+    "nr": 2,
+    "art": "zahl",
+    "frage": "In jeder Hand hältst du zwei Murmeln. Wie viele Murmeln hältst du zusammen?"
+  },
+  {
+    "nr": 3,
+    "art": "zahl",
+    "frage": "Im Regal stehen 6 volle Zehnerschachteln mit Kreiden und 3 einzelne Kreiden. Wie viele Kreiden sind es?"
+  },
+  {
+    "nr": 4,
+    "art": "zahl",
+    "frage": "Lea legt zwei gleich lange Reihen mit je neun Knöpfen. Wie viele Knöpfe braucht sie insgesamt?"
+  },
+  {
+    "nr": 5,
+    "art": "zahl",
+    "frage": "Ein Punkt liegt drei Kästchen links von der Spiegelachse. Wie viele Kästchen rechts von der Achse liegt sein Spiegelpunkt?"
+  },
+  {
+    "nr": 6,
+    "art": "zahl",
+    "frage": "In fünf Schalen liegen je sechs Nüsse. Wie viele Nüsse liegen insgesamt in den Schalen?"
+  },
+  {
+    "nr": 7,
+    "art": "zahl",
+    "frage": "An der ersten Haltestelle steigen 28 Gäste ein, an der zweiten 19. Niemand steigt aus. Wie viele sind eingestiegen?"
+  },
+  {
+    "nr": 8,
+    "art": "zahl",
+    "frage": "Ein Plättchenbild besteht aus drei Reihen mit je acht Plättchen. Wie viele Plättchen brauchst du?"
+  },
+  {
+    "nr": 9,
+    "art": "zahl",
+    "frage": "Runde 4’157 auf den nächsten Hunderter. Wie lautet die gerundete Zahl ohne Tausenderzeichen?"
+  },
+  {
+    "nr": 10,
+    "art": "zahl",
+    "frage": "Auf einem Brett sind acht Reihen mit je sieben Löchern. Wie viele Löcher hat das Brett?"
+  },
+  {
+    "nr": 11,
+    "art": "zahl",
+    "frage": "Eine Kiste enthält 60 Beutel. Drei Fünftel davon sind gefüllt. Wie viele Beutel sind gefüllt?"
+  },
+  {
+    "nr": 12,
+    "art": "zahl",
+    "frage": "Ein rechteckiges Bild ist 16 cm breit und 9 cm hoch. Wie viele Zentimeter Band brauchst du einmal rundherum?"
+  },
+  {
+    "nr": 13,
+    "art": "zahl",
+    "frage": "Du startest bei 4 und addierst immer 6. Die Folge beginnt mit 4, 10, 16. Welche Zahl steht an fünfter Stelle?"
+  },
+  {
+    "nr": 14,
+    "art": "zahl",
+    "frage": "Ein Hörspiel dauert 1 Stunde und 8 Minuten. Wie viele Minuten sind das insgesamt?"
+  },
+  {
+    "nr": 15,
+    "art": "zahl",
+    "frage": "Ein Team erzielt in drei Spielen 7, 15 und 20 Punkte. Wie viele Punkte sind das im Mittel pro Spiel?"
+  },
+  {
+    "nr": 16,
+    "art": "zahl",
+    "frage": "Auf einem Plan entspricht 1 cm einer Strecke von 4 m. Wie viele Meter misst ein Weg, der auf dem Plan 7 cm lang ist?"
+  },
+  {
+    "nr": 17,
+    "art": "zahl",
+    "frage": "Eine Folge beginnt mit 250. In jedem Schritt kommen 125 dazu. Welche Zahl steht an sechster Stelle?"
+  },
+  {
+    "nr": 18,
+    "art": "zahl",
+    "frage": "Ein Rucksack kostet 80 Franken. Du erhältst 25 Prozent Rabatt. Wie viele Franken bezahlst du?"
+  },
+  {
+    "nr": 19,
+    "art": "wort",
+    "frage": "Hör den Anfang von «Sonne» und «Sand». Mit welchem Buchstaben beginnen beide Wörter?"
+  },
+  {
+    "nr": 20,
+    "art": "zahl",
+    "frage": "Klatsche das Wort «Banane» in Sprechsilben. Wie oft klatschst du?"
+  },
+  {
+    "nr": 21,
+    "art": "genau",
+    "frage": "Ein Kind hat einen Ball, vier Kinder haben vier … Schreib es mit grossem Anfang und ohne Punkt. Welches Nomen fehlt?"
+  },
+  {
+    "nr": 22,
+    "art": "wort",
+    "frage": "«Lina nimmt ein Blatt, faltet es und malt einen Stern darauf.» Ergänze «Sie … es» mit dem Verb aus dem Text. Was tut sie direkt nach dem Nehmen?"
+  },
+  {
+    "nr": 23,
+    "art": "wort",
+    "frage": "«Wir lesen. Nino …» Welche Form von «lesen» gehört zu Nino im Präsens?"
+  },
+  {
+    "nr": 24,
+    "art": "wort",
+    "frage": "«Lea und Jo, … seid dran!» Welches Fürwort setzt du ein, wenn du beide direkt ansprichst?"
+  },
+  {
+    "nr": 25,
+    "art": "wort",
+    "frage": "Ein Apfelkuchen ist eine Art Kuchen. Schreibe nur das Nomen ohne Artikel. Was ist das Grundwort in «Birnensaft»?"
+  },
+  {
+    "nr": 26,
+    "art": "wort",
+    "frage": "Die rote Tasse ist leer. In der weissen Tasse ist Tee. Die gelbe enthält Milch. Nenne die Grundform. Welche Farbe hat die Tasse mit Tee?"
+  },
+  {
+    "nr": 27,
+    "art": "wort",
+    "frage": "Heute trinkt Lio Wasser. Gestern … er Saft. Welche Form von «trinken» passt im Präteritum?"
+  },
+  {
+    "nr": 28,
+    "art": "zahl",
+    "frage": "«Auf der Wiese standen 12 Schafe. Vermutlich waren alle müde.» Welche Zahl kannst du direkt aus dem Bericht übernehmen?"
+  },
+  {
+    "nr": 29,
+    "art": "genau",
+    "frage": "Schreibe «Mia lacht weil das Spiel lustig ist» als ganzen Satz mit dem fehlenden Komma und dem Schlusspunkt. Wie lautet er?"
+  },
+  {
+    "nr": 30,
+    "art": "wort",
+    "frage": "Auf der alten Einladung steht «Saal». Die Korrektur von heute nennt die «Mediathek». Welchen Raum aus der Korrektur notierst du ohne Artikel?"
+  },
+  {
+    "nr": 31,
+    "art": "wort",
+    "frage": "«Vielleicht hat die Katze die Spur hinterlassen.» Welches einzelne Wort zeigt eine Vermutung an?"
+  },
+  {
+    "nr": 32,
+    "art": "wort",
+    "frage": "Ein Schal ist rot. Ergänze «Ich sehe die … Tasche» mit derselben Farbe. Welches einzelne Wort gehört in die Lücke?"
+  },
+  {
+    "nr": 33,
+    "art": "wort",
+    "frage": "Um drei Uhr nachmittags begrüsst du deine Nachbarin auf Englisch. Wie lautet der ganze Gruss mit «Good» und dem Wort für Nachmittag?"
+  },
+  {
+    "nr": 34,
+    "art": "zahl",
+    "frage": "Im Tierpark steht «We have twelve penguins and two seals.» «Penguins» sind Pinguine. Welche Zahl trägst du für die Pinguine in Ziffern ein?"
+  },
+  {
+    "nr": 35,
+    "art": "wort",
+    "frage": "Du liest «The ducks are on the bridge.» Ergänze «Die Enten sind … der Brücke.» Welches deutsche Wort fehlt?"
+  },
+  {
+    "nr": 36,
+    "art": "wort",
+    "frage": "Im Labyrinth liest du «At the crossing, go straight ahead.» Nenne die Richtung mit einem deutschen Wort. Wohin gehst du an der Kreuzung?"
+  },
+  {
+    "nr": 37,
+    "art": "wort",
+    "frage": "Die Bibliothek meldet «Return the comic on Friday.» Welchen deutschen Wochentag notierst du für die Rückgabe des Hefts?"
+  },
+  {
+    "nr": 38,
+    "art": "wort",
+    "frage": "«We feed the fish at eight every day except Sunday. On Sunday we feed them at ten.» Nenne nur den deutschen Wochentag. An welchem Tag gilt die Ausnahme?"
+  },
+  {
+    "nr": 39,
+    "art": "wort",
+    "frage": "«We danced after we sang a song.» Schreibe ein englisches Verb genau wie im Satz ab. Welches Verb nennt die erste Handlung?"
+  },
+  {
+    "nr": 40,
+    "art": "wort",
+    "frage": "Zoé zeigt auf einen Mann und sagt «C’est mon oncle.» Ergänze «Das ist Zoés …» mit einem deutschen Wort. Welches passt?"
+  },
+  {
+    "nr": 41,
+    "art": "wort",
+    "frage": "Im Zoo steht «un éléphant gris». «Gris» heisst grau. Wie heisst das Tier auf Deutsch in der Einzahl ohne Farbe?"
+  },
+  {
+    "nr": 42,
+    "art": "wort",
+    "frage": "Lina sagt «Je n’aime pas les fraises, mais j’aime les poires.» «Mais» heisst aber. Mit welchem deutschen Wort nennst du die Frucht, die Lina mag?"
+  },
+  {
+    "nr": 43,
+    "art": "wort",
+    "frage": "Du hörst «Ferme ton sac, puis prends ta veste.» «Puis» heisst dann. Welches französische Nomen ohne Begleiter nennt den Gegenstand, den du schliesst?"
+  },
+  {
+    "nr": 44,
+    "art": "wort",
+    "frage": "Zwei Ausflüge finden im selben Jahr statt, einer im «mois d’octobre» und einer im «mois de mars». Wie heisst der frühere Monat auf Deutsch?"
+  },
+  {
+    "nr": 45,
+    "art": "zahl",
+    "frage": "Im Schulgarten zählt die Klasse «quatorze tomates et quatre concombres». «Tomates» sind Tomaten. Welche Zahl schreibst du für die Tomaten in Ziffern auf?"
+  },
+  {
+    "nr": 46,
+    "art": "wort",
+    "frage": "Beim Drachensteigen ruft Jules «Regarde en haut !» Der Drache fliegt über deinem Kopf. Welches deutsche Wort fehlt in «Schau nach …»?"
+  },
+  {
+    "nr": 47,
+    "art": "wort",
+    "frage": "«Le train ne part pas lundi. Il part mardi à huit heures.» Nenne nur den deutschen Wochentag. Wann fährt der Zug ab?"
+  },
+  {
+    "nr": 48,
+    "art": "wort",
+    "frage": "«Le chien se cache parce qu’il tonne.» «Le chien se cache» bedeutet «Der Hund versteckt sich». Welches deutsche Verb fehlt in «Der Hund versteckt sich, weil es …»?"
+  },
+  {
+    "nr": 49,
+    "art": "wort",
+    "frage": "Im Stall schlafen ein Schaf und ein Esel. Die Ente schwimmt im Teich. Wie heisst das Tier, das beim Schaf schläft?"
+  },
+  {
+    "nr": 50,
+    "art": "wort",
+    "frage": "Am Morgen liegt Nebel über dem See. Am Abend ist die Luft klar. Schreib die Tageszeit ohne «am». Wann siehst du Nebel?"
+  },
+  {
+    "nr": 51,
+    "art": "zahl",
+    "frage": "Um 10 Uhr ist der Teich leer. Um 11 und um 12 Uhr schwimmen Enten darin. Um wie viel Uhr siehst du zum ersten Mal Enten?"
+  },
+  {
+    "nr": 52,
+    "art": "wort",
+    "frage": "Du gehst vom Haus über den Steg am Kiosk vorbei zum Hafen. Dann gehst du denselben Weg zurück. Wie heisst der erste Ort nach dem Hafen?"
+  },
+  {
+    "nr": 53,
+    "art": "zahl",
+    "frage": "Eine Schneedecke ist am Montag 32 cm hoch. Am Freitag sind es nur noch 19 cm. Um wie viele Zentimeter hat ihre Höhe abgenommen?"
+  },
+  {
+    "nr": 54,
+    "art": "wort",
+    "frage": "Die Ziegelei liefert Ziegelsteine an die Maurerin. Die Maurerin baut damit eine Mauer. Welches Wort aus dem Text nennt das gelieferte Material in der Mehrzahl?"
+  },
+  {
+    "nr": 55,
+    "art": "zahl",
+    "frage": "Ein Bild von 1896 zeigt eine Fähre auf dem Fluss. Auf dem Bild von 1912 steht dort eine Brücke. Aus welchem Jahr stammt das Bild mit der Fähre?"
+  },
+  {
+    "nr": 56,
+    "art": "wort",
+    "frage": "Lina prüft, ob ein längeres Rohr den Ton verändert. Material und Durchmesser bleiben gleich. Welche Länge verändert sie?"
+  },
+  {
+    "nr": 57,
+    "art": "wort",
+    "frage": "Auf dem Plan ist Norden oben. Du gehst zum Hof zuerst nach oben und zuletzt nach rechts. In welche Himmelsrichtung geht der erste Schritt auf demselben Weg zurück?"
+  },
+  {
+    "nr": 58,
+    "art": "wort",
+    "frage": "Der Chor singt am Schulfest. Der Schülerrat plant das Fest und verschickt die Einladungen. Welche Gruppe aus dem Text fragst du zur Gästeliste?"
+  },
+  {
+    "nr": 59,
+    "art": "zahl",
+    "frage": "Die Liste aller Läden im Quartier nennt 1995 insgesamt 43 Läden. Im gleichen Gebiet zählt die Liste von 2025 noch 27. Wie viele Läden weniger sind es?"
+  },
+  {
+    "nr": 60,
+    "art": "wort",
+    "frage": "«In jeder Pause fahren mehr als zehn Velos vorbei.» Du zählst pro Pause 14 am Mo, 10 am Do und 12 am Fr. Welcher ausgeschriebene Wochentag widerlegt die Aussage?"
+  },
+  {
+    "nr": 61,
+    "art": "zahl",
+    "frage": "Der Hofladen verkauft einen Schal für 65 Franken. Die Weberin bekommt davon 44 Franken und bezahlt 17 Franken für Garn. Wie viele Franken bleiben ihr vor weiteren Kosten?"
+  },
+  {
+    "nr": 62,
+    "art": "zahl",
+    "frage": "Im Park A zählt ihr 45 Zapfen an 5 Bäumen, im Park B 40 Zapfen an 8 Bäumen. Wie viele Zapfen mehr pro Baum sind es im Park A im Mittel?"
+  },
+  {
+    "nr": 63,
+    "art": "zahl",
+    "frage": "Das Quartierfest dauert von 14 bis 21 Uhr. Ab 18 Uhr ist der Platz für die Anwohner frei. Das Fest geht im Saal weiter. Wie viele Stunden feiert ihr im Saal?"
+  },
+  {
+    "nr": 64,
+    "art": "wort",
+    "frage": "Die Lichter blinken immer so weiter. Weiss, weiss, grün, weiss, weiss, … Welche Farbe kommt jetzt?"
+  },
+  {
+    "nr": 65,
+    "art": "wort",
+    "frage": "Auf dem Tisch liegen ein Würfel und ein Tuch. Du suchst das Ding mit acht Ecken. Wie heisst es?"
+  },
+  {
+    "nr": 66,
+    "art": "wort",
+    "frage": "«Die Maus piepst beim Start. Dann flitzt sie los.» Ergänze «Beim Start … die Maus.» Welches Wort aus dem Text fehlt?"
+  },
+  {
+    "nr": 67,
+    "art": "wort",
+    "frage": "Du siehst die Zeichen A, B, C. A steht für Pink, B für Grün und C für Blau. Welche Farbe zeigt das letzte Zeichen?"
+  },
+  {
+    "nr": 68,
+    "art": "zahl",
+    "frage": "Der Code hat dreimal die Gruppe «A B C». Wie viele einzelne Buchstaben hat der ganze Code?"
+  },
+  {
+    "nr": 69,
+    "art": "zahl",
+    "frage": "Der Roboter macht dreimal nacheinander zwei Schritte und eine Drehung. Wie viele Schritte macht er insgesamt?"
+  },
+  {
+    "nr": 70,
+    "art": "wort",
+    "frage": "Lara liest im Brief des Hallenbads, dass das Bad heute früher schliesst. Sie erzählt es der Klasse. Von welcher Stelle stammt die Nachricht laut Text?"
+  },
+  {
+    "nr": 71,
+    "art": "genau",
+    "frage": "Ein Licht ist aus, an, an, aus. Für «aus» tippst du 0 und für «an» 1. Wie lauten alle vier Ziffern ohne Leerstellen?"
+  },
+  {
+    "nr": 72,
+    "art": "wort",
+    "frage": "Ein Zeichenprogramm fügt einem Fünfeck eine weitere Ecke hinzu. Wie heisst die Form mit der neuen Anzahl Ecken?"
+  },
+  {
+    "nr": 73,
+    "art": "wort",
+    "frage": "Im Ordner liegen «See.jpg» und «See.mp3». Schreibe den ganzen Dateinamen mit Punkt. Welche Datei hörst du an?"
+  },
+  {
+    "nr": 74,
+    "art": "zahl",
+    "frage": "Die Spielfigur soll in jedem Schritt um 2 weitergehen. Ab Start 0 zeigt sie 2, 4, 6, 9, 11 an. Bei welcher Schrittnummer stimmt das Ergebnis erstmals nicht?"
+  },
+  {
+    "nr": 75,
+    "art": "zahl",
+    "frage": "Eine Seite hatte 93 Aufrufe. 26 davon kamen vom selben Testgerät. Wie viele Aufrufe bleiben, wenn du diese Testaufrufe weglässt?"
+  },
+  {
+    "nr": 76,
+    "art": "zahl",
+    "frage": "Ein Diagramm zeigt für Mai 82 Ausleihen und für Juni 59. Die Achse beginnt bei 50. Wie viele Ausleihen mehr waren es im Mai?"
+  },
+  {
+    "nr": 77,
+    "art": "zahl",
+    "frage": "Wenn die Eingabe grösser als 20 ist, addiere 5. Sonst verdopple sie. Welche Zahl kommt bei der Eingabe 20 heraus?"
+  },
+  {
+    "nr": 78,
+    "art": "genau",
+    "frage": "Ein Programm schreibt zweimal die Folge «LA», danach einmal «Z». Welche Grossbuchstaben stehen am Ende ohne Abstände da?"
+  },
+  {
+    "nr": 79,
+    "art": "wort",
+    "frage": "Mira hört zu. Sami erzählt von seinem Hund. Schreibe nur den Namen. Wer spricht gerade?"
+  },
+  {
+    "nr": 80,
+    "art": "wort",
+    "frage": "Ein Band ist violett. Das andere Band ist rosa. Nur das rosa Band ist frei. Welche Farbe hat das freie Band?"
+  },
+  {
+    "nr": 81,
+    "art": "wort",
+    "frage": "«Ich möchte zeichnen», sagt Pia. «Ich möchte lesen», sagt Tim. Ergänze «Tim möchte …». Welches Wort fehlt?"
+  },
+  {
+    "nr": 82,
+    "art": "zahl",
+    "frage": "Sechs Kinder haben je ein Buch. Zwei Kinder behalten ihres. Die anderen tauschen alle ihr Buch. Wie viele Kinder tauschen?"
+  },
+  {
+    "nr": 83,
+    "art": "wort",
+    "frage": "Am Mi landen 8 Schalen im Abfall, am Do nur 4. Schreibe den ganzen Wochentag. An welchem Tag sind es weniger?"
+  },
+  {
+    "nr": 84,
+    "art": "wort",
+    "frage": "Aus einem Beet werden drei … Welches Nomen ergänzt den Satz in der Mehrzahl?"
+  },
+  {
+    "nr": 85,
+    "art": "wort",
+    "frage": "Zwei Gruppen treffen sich in den Räumen «Regen» und «Sonne». Die Reparaturgruppe ist in «Sonne». Wie heisst ihr Raum?"
+  },
+  {
+    "nr": 86,
+    "art": "wort",
+    "frage": "Die Velobörse ist am 12.04. und das Fest am 09.05. Wie heisst der Monat der Velobörse ausgeschrieben?"
+  },
+  {
+    "nr": 87,
+    "art": "wort",
+    "frage": "Am Rucksack fehlen zwei Schnallen. Welches einzelne Nomen schreibst du für genau ein fehlendes Teil?"
+  },
+  {
+    "nr": 88,
+    "art": "wort",
+    "frage": "Die Werkstatt Rot repariert für 18 Franken. Blau verlangt 24 Franken für dieselbe Arbeit. Schreib nur die Farbe. Wie heisst die günstigere Werkstatt?"
+  },
+  {
+    "nr": 89,
+    "art": "zahl",
+    "frage": "Eine Klasse hat 75 Franken für Pflanzen gesammelt. 29 Franken davon braucht sie für Samen. Wie viele Franken bleiben übrig?"
+  },
+  {
+    "nr": 90,
+    "art": "zahl",
+    "frage": "Den Platz teilen sich zwei Gruppen gleich lang von 13.10 Uhr bis 15.00 Uhr. Es gibt keine Pause. Wie viele Minuten bekommt jede Gruppe?"
+  },
+  {
+    "nr": 91,
+    "art": "zahl",
+    "frage": "Zwei gleich grosse Klassen wiegen ihren Papierabfall. Klasse A hat 12 kg, Klasse B hat 19 kg. Wie viele Kilogramm haben sie gemeinsam?"
+  },
+  {
+    "nr": 92,
+    "art": "zahl",
+    "frage": "Du hörst «ding, ding», dann eine Pause, dann «ding, ding». Wie viele «ding» hörst du?"
+  },
+  {
+    "nr": 93,
+    "art": "wort",
+    "frage": "Der Vogel Pico singt «ti ti». Ria singt «tu tu». Du hörst «ti ti». Wie heisst dieser Vogel?"
+  },
+  {
+    "nr": 94,
+    "art": "zahl",
+    "frage": "Ein Kind klatscht fünfmal langsam. Dann klatscht es gleich oft, aber schneller. Wie oft klatscht es beim zweiten Mal?"
+  },
+  {
+    "nr": 95,
+    "art": "zahl",
+    "frage": "Eine Saite klingt einmal tief und zweimal hoch. Danach klingt sie noch zweimal tief. Wie viele Töne hörst du zusammen?"
+  },
+  {
+    "nr": 96,
+    "art": "wort",
+    "frage": "Für hoch steht H und für tief steht T. Die Töne sind tief, hoch, hoch, tief. Wie schreibst du die vier Buchstaben ohne Lücken?"
+  },
+  {
+    "nr": 97,
+    "art": "wort",
+    "frage": "Die Musik bleibt gleich laut, aber die Töne kommen immer rascher. Ergänze «Die Musik wird …» mit der Steigerung von «schnell». Welches Wort fehlt?"
+  },
+  {
+    "nr": 98,
+    "art": "zahl",
+    "frage": "In drei Takten zählst du je vier Schläge. Wie viele Schläge zählst du insgesamt?"
+  },
+  {
+    "nr": 99,
+    "art": "wort",
+    "frage": "Über der Linie steht ein Stern. Unter der Linie steht ein Punkt. Ergänze «Der Punkt steht … der Linie». Welches Wort fehlt?"
+  },
+  {
+    "nr": 100,
+    "art": "zahl",
+    "frage": "Eine halbe Note dauert hier zwei Schläge. Danach folgen drei Viertelnoten mit je einem Schlag. Wie viele Schläge dauert alles zusammen?"
+  },
+  {
+    "nr": 101,
+    "art": "zahl",
+    "frage": "Ein Stück hat acht Takte. Jeden Takt spielst du dreimal. Wie viele Takte spielst du mit allen Wiederholungen?"
+  },
+  {
+    "nr": 102,
+    "art": "zahl",
+    "frage": "Für ein Hörspiel nimmst du 7 Tonspuren auf. 2 davon sind Stille und werden entfernt. Wie viele Tonspuren bleiben?"
+  },
+  {
+    "nr": 103,
+    "art": "zahl",
+    "frage": "Ein Metronom schlägt gleichmässig 72-mal pro Minute. Wie viele Schläge entfallen auf 15 Sekunden bei diesem Tempo?"
+  },
+  {
+    "nr": 104,
+    "art": "wort",
+    "frage": "Eine Linie sieht aus wie eine Welle. Ergänze das Wort mit der Endung «ig». Wie ist die Linie?"
+  },
+  {
+    "nr": 105,
+    "art": "zahl",
+    "frage": "Zwei Kreise und drei Quadrate liegen auf dem Tisch. Wie viele Formen sind es zusammen?"
+  },
+  {
+    "nr": 106,
+    "art": "wort",
+    "frage": "Auf dem Bild stehen von links nach rechts ein Baum, ein Haus und ein Turm. Was steht zwischen Baum und Turm?"
+  },
+  {
+    "nr": 107,
+    "art": "wort",
+    "frage": "Der Stempel hat vier gleich lange Seiten und vier rechte Winkel. Nenne den genauesten Namen. Welche Form druckt er?"
+  },
+  {
+    "nr": 108,
+    "art": "wort",
+    "frage": "Auf dem Foto verdeckt das Segel einen Teil des Masts. Welches der beiden Teile ist näher bei der Kamera?"
+  },
+  {
+    "nr": 109,
+    "art": "zahl",
+    "frage": "Eine Schablone hat drei runde Löcher. Du tupfst an drei getrennten Stellen durch alle Löcher. Wie viele Punkte entstehen ohne Überlappung?"
+  },
+  {
+    "nr": 110,
+    "art": "zahl",
+    "frage": "Auf den Bildern 1 bis 7 wird der Schatten immer kürzer. Nenne nur die Nummer. Welches Bild hat den kürzesten Schatten?"
+  },
+  {
+    "nr": 111,
+    "art": "wort",
+    "frage": "«Ein heller Blitz leuchtet vor dunklen Wolken.» Schreibe das Wort ohne Artikel. Welches Nomen im Satz benennt das Helle?"
+  },
+  {
+    "nr": 112,
+    "art": "zahl",
+    "frage": "Ein Modellhaus ist vorne 21 cm hoch. Das weiter hinten stehende Haus ist 9 cm hoch. Um wie viele Zentimeter unterscheiden sich die Höhen?"
+  },
+  {
+    "nr": 113,
+    "art": "wort",
+    "frage": "Auf dem Druck ist die Pfeilspitze unten. Drehe das Blatt um eine halbe Drehung. Ergänze «Der Pfeil zeigt nach …». Welches Wort fehlt?"
+  },
+  {
+    "nr": 114,
+    "art": "zahl",
+    "frage": "Ein kurzer Film zeigt pro Sekunde zwölf Bilder. Wie viele Bilder brauchst du für drei Sekunden?"
+  },
+  {
+    "nr": 115,
+    "art": "zahl",
+    "frage": "Auf einem Plakat sind 42 Buchstaben. Nach dem Kürzen sind es 27. Wie viele Buchstaben wurden entfernt?"
+  },
+  {
+    "nr": 116,
+    "art": "zahl",
+    "frage": "Ein Weg ist im Bild vorne 19 cm breit und am Horizont noch 2 cm. Um wie viele Zentimeter ist er hinten schmaler gezeichnet?"
+  },
+  {
+    "nr": 117,
+    "art": "wort",
+    "frage": "Lia faltet Papier. Jan näht Stoff. Schreibe den Namen. Wer näht?"
+  },
+  {
+    "nr": 118,
+    "art": "wort",
+    "frage": "Eine Form hat drei Seiten und drei Ecken. Wie heisst sie?"
+  },
+  {
+    "nr": 119,
+    "art": "zahl",
+    "frage": "Ein Bauplan zeigt zwei Reihen mit je fünf Kästchen. Wie viele Kästchen sind es zusammen?"
+  },
+  {
+    "nr": 120,
+    "art": "wort",
+    "frage": "Die Kugel rollt die Rampe vom Boden auf den Tisch. Ergänze «Sie rollt die Rampe hin…». Wie lautet das ganze Richtungswort?"
+  },
+  {
+    "nr": 121,
+    "art": "wort",
+    "frage": "Der Faden ist zuerst rosa, dann weiss und zuletzt grün. Welche Farbe hat das letzte Stück?"
+  },
+  {
+    "nr": 122,
+    "art": "zahl",
+    "frage": "Beim Weben geht der Faden über, unter, über, unter und so weiter. Wie oft ist er nach sechs Schritten unter einem Band durchgegangen?"
+  },
+  {
+    "nr": 123,
+    "art": "zahl",
+    "frage": "Ein Band reicht auf dem Massstab von 8 cm bis 42 cm. Wie lang ist das Band in Zentimetern?"
+  },
+  {
+    "nr": 124,
+    "art": "zahl",
+    "frage": "Für eine Wand setzt du drei Reihen mit je sechs Steinen. Wie viele Steine brauchst du für diese Wand?"
+  },
+  {
+    "nr": 125,
+    "art": "wort",
+    "frage": "Zwei Zahnräder greifen direkt ineinander. Von derselben Seite siehst du, wie sie sich in entgegengesetzte Richtungen drehen. Wie heisst das Fachwort mit «gegen» und «sinnig»?"
+  },
+  {
+    "nr": 126,
+    "art": "wort",
+    "frage": "Ein Blatt ist am rechten Rand gefaltet. Nenne die Seite mit einem Wort. An welcher Seite gegenüber der Faltkante kannst du es aufklappen?"
+  },
+  {
+    "nr": 127,
+    "art": "zahl",
+    "frage": "Eine Papierbrücke trägt 13 Klötze, die andere 8. Wie viele Klötze mehr trägt die erste?"
+  },
+  {
+    "nr": 128,
+    "art": "zahl",
+    "frage": "Ein Muster braucht pro Tasche vier Stoffstücke. Wie viele Stoffstücke schneidest du für acht Taschen zu?"
+  },
+  {
+    "nr": 129,
+    "art": "zahl",
+    "frage": "Ein Gummiband ist zunächst 11 cm lang und gedehnt 19 cm. Um wie viele Zentimeter hat sich das Band verlängert?"
+  },
+  {
+    "nr": 130,
+    "art": "zahl",
+    "frage": "Eine rechteckige Grundplatte ist 12 cm lang und 9 cm breit. Wie viele Quadratzentimeter hat ihre Fläche?"
+  },
+  {
+    "nr": 131,
+    "art": "zahl",
+    "frage": "Du testest zwei Räder mit gleicher Last je dreimal. Wie viele einzelne Testfahrten brauchst du dafür?"
+  },
+  {
+    "nr": 132,
+    "art": "wort",
+    "frage": "Der Ball liegt genau zwischen zwei Reifen. Ergänze «Der Ball liegt in der …». Welches Wort fehlt?"
+  },
+  {
+    "nr": 133,
+    "art": "zahl",
+    "frage": "Lia holt erst zwei Punkte und dann nochmals zwei. Wie viele Punkte hat sie zusammen?"
+  },
+  {
+    "nr": 134,
+    "art": "wort",
+    "frage": "Die Folge heisst «Gehen, Rennen, Stehen». Schreibe das Wort aus der Folge. Was kommt direkt nach dem Rennen?"
+  },
+  {
+    "nr": 135,
+    "art": "wort",
+    "frage": "Beim Signal steht Aylin im Kreis. Lio ist vor dem Kreis. Schreibe nur den Namen. Wer ist beim Signal im Kreis?"
+  },
+  {
+    "nr": 136,
+    "art": "zahl",
+    "frage": "Das Muster besteht aus zwei Schritten und einem Sprung. Zähle die Sprünge nicht. Wie viele Schritte machst du bei drei Durchgängen?"
+  },
+  {
+    "nr": 137,
+    "art": "zahl",
+    "frage": "Bei der Staffel warten zwölf Kinder in drei gleich grossen Gruppen. Wie viele Kinder sind pro Gruppe dabei?"
+  },
+  {
+    "nr": 138,
+    "art": "zahl",
+    "frage": "In der ersten Reihe stehen zwei Bögen. In der zweiten Reihe stehen vier weitere. Du gehst unter jedem einmal durch. Wie viele Bögen durchquerst du?"
+  },
+  {
+    "nr": 139,
+    "art": "zahl",
+    "frage": "Vier von zehn Feldern sind besetzt. Wie viele Felder sind noch frei?"
+  },
+  {
+    "nr": 140,
+    "art": "zahl",
+    "frage": "Eine Tanzfolge hat vier Bewegungen. Du tanzt sie dreimal ohne Pause. Wie viele einzelne Bewegungen sind das?"
+  },
+  {
+    "nr": 141,
+    "art": "zahl",
+    "frage": "Ein Lauf dauert 1 Minute und 5 Sekunden. Wie viele Sekunden sind das insgesamt?"
+  },
+  {
+    "nr": 142,
+    "art": "wort",
+    "frage": "Das Feld See ist besetzt, Berg ist frei, Tal ist besetzt. Wie heisst das einzige freie Feld?"
+  },
+  {
+    "nr": 143,
+    "art": "wort",
+    "frage": "Auf einem Plan ist Norden oben. Die Garderobe liegt westlich der Halle. Ergänze «Die Garderobe ist … von der Halle». Welches Seitenwort passt?"
+  },
+  {
+    "nr": 144,
+    "art": "zahl",
+    "frage": "Eine Bewegungsfolge dauert acht Schläge. Nach vier ganzen Folgen kommen zwei Schläge Pause. Wie viele Schläge zählst du mit der Pause?"
+  },
+  {
+    "nr": 145,
+    "art": "zahl",
+    "frage": "Du teilst 29 Bälle auf Kisten auf. In jede Kiste passen höchstens vier Bälle. Wie viele Kisten brauchst du mindestens?"
+  },
+  {
+    "nr": 146,
+    "art": "zahl",
+    "frage": "In der ersten Runde fallen 16 Punkte, in der zweiten 23. Um wie viele Punkte unterscheiden sich die beiden Runden?"
+  },
+  {
+    "nr": 147,
+    "art": "zahl",
+    "frage": "Das Muster «Schritt, Schritt, Sprung» wird fünfmal ausgeführt. Wie viele einzelne Bewegungen sind es zusammen?"
+  }
+]
