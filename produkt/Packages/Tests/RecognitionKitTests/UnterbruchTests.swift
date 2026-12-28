@@ -147,4 +147,28 @@ struct UnterbruchTests {
         #expect(Schreibformen.lesarten(StrokeInput(strokes: [punkte])).contains("2"))
         #expect(!Schreibformen.lesarten(StrokeInput(strokes: [Array(punkte.prefix(54))])).contains("2"))
     }
+
+    @Test func druckschriftMitQuerstrichBleibtEindeutig() {
+        let vier = StrokeInput(strokes: [
+            linie(-20, 0, -35, 65) + linie(-35, 65, 35, 65).map {
+                StrokePoint(x: $0.x, y: $0.y, elapsed: 0.6 + $0.elapsed)
+            },
+            linie(14, 18, 14, 100)
+        ])
+        for spuren in [vier.strokes, Array(vier.strokes.reversed())] {
+            let eingabe = StrokeInput(strokes: spuren)
+            #expect(DigitReader.druckschrift(eingabe) == "4")
+            #expect(Schriftleser.lesen(eingabe, expected: .digits) == "4")
+        }
+        let getrennt = StrokeInput(strokes: [vier.strokes[0], linie(60, 18, 60, 100)])
+        #expect(DigitReader.druckschrift(getrennt) == nil)
+        #expect(Schriftleser.lesen(getrennt, expected: .digits) == nil)
+    }
+
+    @Test func diagonaleLinienSindKeineEinsen() {
+        for dx in [-80.0, -55, -35, 35, 55, 80] {
+            let form = StrokeInput(strokes: [linie(0, 0, dx, 100, punkte: 56)])
+            #expect(Schriftleser.lesen(form, expected: .digits) == nil)
+        }
+    }
 }

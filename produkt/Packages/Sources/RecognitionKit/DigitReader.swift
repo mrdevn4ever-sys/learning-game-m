@@ -279,7 +279,7 @@ public struct DigitReader: Sendable {
     // Eigene offene Stützpunkte für den Rastervergleich. Keine Inhalte
     // aus den getrennten Bewegungsproben oder aus Kinderprofilen.
     static var vorlagen: [(String, StrokeInput)] {
-        (models + [neunMitRundemFuss]).map { form in
+        (models + schulschrift + [neunMitRundemFuss]).map { form in
             let spuren = form.strokes.map { linie in
                 linie.samples.enumerated().map { index, punkt in
                     StrokePoint(x: 100 * punkt.x, y: 100 * punkt.y, elapsed: Double(index) / 32)
@@ -287,6 +287,37 @@ public struct DigitReader: Sendable {
             }
             return (String(form.digit), StrokeInput(strokes: spuren))
         }
+    }
+
+    // Eigene weitere Formen für die zweite Sicht. Die gewohnten
+    // Abstandsschranken gelten auch für diese zusätzlichen Linien.
+    private static let schulschrift = [
+        // Offene Vier mit fast senkrechter erster Linie und höherem Stamm.
+        Model(4, [(-16,0),(-36,62),(36,62)], [(16,14),(16,100)]),
+        Model(4, [(-21,0),(-34,68),(34,68)], [(12,21),(12,100)]),
+        // Fünf mit abgesetztem Dach und tiefer reichendem Abstrich.
+        Model(5, [(-17,0),(-30,48),(-14,42),(4,41),(21,47),(29,61),(26,81),(13,96),
+                  (-4,100),(-20,95),(-30,86)], [(-18,0),(30,0)]),
+        // Sieben mit kleinem Anstrich und gebogenem Fuss, mit und ohne Querbalken.
+        Model(7, [(-31,16),(-31,0),(31,0),(9,32),(-8,65),(-15,100)], [(-22,50),(22,50)]),
+        Model(7, [(-31,16),(-31,0),(31,0),(9,32),(-8,65),(-15,100)]),
+        // Ein ovaler Kopf und ein separater, leicht geneigter Abstrich.
+        // Nur Rasterhilfe. Die Geometrie prüft beide Teile in Schreibformen.
+        Model(9, [(30,30),(24,12),(7,0),(-10,2),(-24,14),(-30,32),(-24,50),
+                  (-9,59),(10,58),(25,46),(30,30)], [(30,5),(18,100)])
+    ]
+
+    static func druckschrift(_ eingabe: StrokeInput) -> String? {
+        guard let linien = normalise(eingabe), linien.count <= 2 else { return nil }
+        if linien.count == 2 && !linien[0].near(linien[1]) { return nil }
+        var werte: [Int: Double] = [:]
+        for form in schulschrift where form.digit != 9 && form.strokes.count == linien.count {
+            werte[form.digit] = min(werte[form.digit] ?? .infinity, form.distance(to: linien))
+        }
+        guard let erste = werte.min(by: { $0.value < $1.value }), erste.value <= 0.115,
+              werte.allSatisfy({ $0.key == erste.key || $0.value - erste.value > 0.045 })
+        else { return nil }
+        return String(erste.key)
     }
 
     private static let models = [

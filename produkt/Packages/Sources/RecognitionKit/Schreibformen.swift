@@ -16,6 +16,38 @@ enum Schreibformen {
         let länge = max(breite, höhe)
         guard (18...2048).contains(länge) else { return [] }
         var lesarten = Set<String>()
+        if let ziffer = DigitReader.druckschrift(input) { lesarten.insert(ziffer) }
+        if linien.count <= 2, linien.allSatisfy({ $0.count >= 12 }), alle.count >= 32,
+           höhe >= 30, breite < 1.15 * höhe {
+            // Zweite Ansicht für mässig geneigte und breit geschriebene
+            // Zeichen. Jede Ansicht behält alle Punkte und ihre Zeiten.
+            // Eine gerade Diagonale wird nicht zu einer Eins aufgerichtet.
+            let anfang = alle[0], ende = alle[alle.count-1]
+            let eng = linien.count == 1 && breite < 0.25 * höhe
+            let neigung = (ende.x - anfang.x) / höhe
+            let dicht = alle.count <= 512
+            if dicht && (!eng || (abs(neigung) <= 0.20 && abs(ende.y - anfang.y) > 0.92 * höhe)) {
+                for (faktor, schub) in [(1.0,0.12),(1.0,-0.12),(0.90,0.0),(1.12,0.0)] {
+                    let sicht = StrokeInput(strokes: linien.map { linie in
+                        linie.map { p in
+                            Punkt(x: (p.x - links) * faktor + (p.y - oben) * schub,
+                                  y: p.y - oben, elapsed: p.elapsed)
+                        }
+                    })
+                    if let ziffer = DigitReader.druckschrift(sicht) { lesarten.insert(ziffer) }
+                    if let ziffer = DigitReader().suggest(sicht), [0,1,3,4,5,7,8].contains(ziffer) {
+                        lesarten.insert(String(ziffer))
+                    }
+                    if linien.count == 2 {
+                        let xs = sicht.strokes.flatMap { $0 }.map(\.x)
+                        if let minX = xs.min(), let maxX = xs.max(),
+                           zweiteiligeNeun(sicht.strokes, minX, 0, maxX - minX, höhe) {
+                            lesarten.insert("9")
+                        }
+                    }
+                }
+            }
+        }
         if zweiteiligeNeun(linien, links, oben, breite, höhe) { lesarten.insert("9") }
         if linien.count == 1, schleifenZwei(alle, links, oben, breite, höhe) { lesarten.insert("2") }
 
@@ -29,6 +61,7 @@ enum Schreibformen {
             if let wert = SymbolReader().suggest(neu, expected: .digitsAndOperators) {
                 lesarten.insert(wert)
             }
+            if let ziffer = DigitReader.druckschrift(neu) { lesarten.insert(ziffer) }
             if zweiteiligeNeun(verbunden, links, oben, breite, höhe) { lesarten.insert("9") }
             if verbunden.count == 1, schleifenZwei(folge, links, oben, breite, höhe) {
                 lesarten.insert("2")
@@ -79,7 +112,15 @@ enum Schreibformen {
                   o == y, l == x, (0.39...0.68).contains((u - o) / höhe),
                   r - l > 0.77 * breite, abstand(oval[0], oval[oval.count-1]) < 0.11 * höhe else { continue }
             let norm = oval.map { Punkt(x: 66 * ($0.x - l) / (r - l), y: 100 * ($0.y - o) / (u - o), elapsed: $0.elapsed) }
-            guard DigitReader().suggest(StrokeInput(strokes: [norm])) == 0 else { continue }
+            // Die Neigung eines Ovals aus der seitlichen Verschiebung
+            // der oberen und unteren Hälfte abschätzen. Die Rundungs-
+            // prüfung selbst bleibt unverändert.
+            let quer = norm.reduce(0.0) { $0 + ($1.x - 33) * ($1.y - 50) }
+            let streuung = norm.reduce(0.0) { $0 + ($1.y - 50) * ($1.y - 50) }
+            let schub = max(-0.25, min(0.25, quer / max(1, streuung)))
+            let gerade = norm.map { Punkt(x: $0.x - schub * ($0.y - 50), y: $0.y, elapsed: $0.elapsed) }
+            guard [norm, gerade].contains(where: { DigitReader().suggest(StrokeInput(strokes: [$0])) == 0 })
+            else { continue }
             let a = stab[0], b = stab[stab.count-1]
             let start = a.y < b.y ? a : b, ende = a.y < b.y ? b : a
             let dy = ende.y - start.y, dx = ende.x - start.x
