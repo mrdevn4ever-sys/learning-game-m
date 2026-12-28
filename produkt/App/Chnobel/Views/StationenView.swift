@@ -499,14 +499,14 @@ private struct Stationsblatt: View {
         if beleg == nil, let mathe = blatt.mathematischerLesetext { return mathe }
         var teile = [s.titel]
         if let beleg {
-            teile += [s.frage, beleg.ergebnis, beleg.erklärung, s.wechsel]
+            teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärung, s.wechsel]
             if zeigen {
                 teile.append(s.pruefen)
                 teile += beleg.einschätzungen
             }
             if let plan = journal.nächsterSchritt(beleg.id) { teile.append(plan.text) }
         } else if blatt.prüft {
-            teile.append(s.frage)
+            teile.append(blatt.fragestellung)
             if blatt.auswahl { teile += blatt.antworten }
         } else {
             teile += [s.ziel, s.wissen, s.auftrag]
@@ -764,7 +764,7 @@ private struct Stationsblatt: View {
             Button("Neue Frage zum Thema") {
                 guard !forschungKorrigieren else { return }
                 anhalten()
-                senden(.zurFrage)
+                senden(.zurFrageV2)
             }
             .buttonStyle(.borderedProminent).disabled(forschungKorrigieren)
             .accessibilityIdentifier("station-weiter")
@@ -777,10 +777,10 @@ private struct Stationsblatt: View {
     }
 
     @ViewBuilder private var frage: some View {
-        Text(s.frage).font(.title2.bold()).accessibilityIdentifier("station-frage")
+        Text(blatt.fragestellung).font(.title2.bold()).accessibilityIdentifier("station-frage")
             .id(Ort.frage).accessibilityFocused($fokus, equals: .frage)
-            .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: s.fach)))
-        Lesefenster(text: s.frage, fach: s.fach, ort: "station-frage")
+            .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.fragestellung, fach: s.fach)))
+        Lesefenster(text: blatt.fragestellung, fach: s.fach, ort: "station-frage")
         if s.fach != .mathematik { abschnitte(.frage) }
         if blatt.auswahl {
             Text("Wähle eine Antwort").font(.headline).id(Ort.auswahl)
@@ -792,7 +792,7 @@ private struct Stationsblatt: View {
                 }
                 .accessibilityAddTraits(wahl == i ? .isSelected : [])
                 .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.antworten[i], fach: s.fach)))
-                .accessibilityIdentifier("station-wahl-\(i)")
+                .accessibilityIdentifier(blatt.antwortkennung(i))
                 if s.fach != .mathematik { hören(.antwort(i)) }
             }
             Button("Wahl bestätigen") { if let wahl { anhalten(); senden(.abgeben(.wahl(wahl))) } }
@@ -821,7 +821,7 @@ private struct Stationsblatt: View {
             Button("Zwei Antworten zur Wahl") {
                 schreibt = false
                 anhalten()
-                senden(.auswahl)
+                senden(.auswahlV2(vertauscht: Bool.random()))
             }.accessibilityIdentifier("station-optionen")
         }
         Button("Zurück zum Auftrag") { anhalten(); senden(.zurück) }.accessibilityIdentifier("station-zurueck")
@@ -876,7 +876,7 @@ private struct Stationsblatt: View {
     }
 
     @ViewBuilder private func rückmeldung(_ b: Stationsjournal.Beleg) -> some View {
-        Text(s.frage).font(.headline)
+        Text(blatt.fragestellung).font(.headline)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
@@ -898,7 +898,7 @@ private struct Stationsblatt: View {
             Text(plan.bericht).accessibilityIdentifier("plan-bericht")
         }
         if s.fremdsprache {
-            nachhören("Rückmeldung", s.frage + " " + b.ergebnis + " " + s.warum)
+            nachhören("Rückmeldung", blatt.fragestellung + " " + b.ergebnis + " " + s.warum)
             Button("Passende Antwort hören") {
                 nachspielen(s.antworten[s.richtig], s.zielsprache == true ? s.fach : .deutsch)
             }

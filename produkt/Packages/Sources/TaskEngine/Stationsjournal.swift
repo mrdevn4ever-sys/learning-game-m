@@ -14,6 +14,8 @@ public struct Stationsjournal: Equatable, Sendable {
 
     public enum Schritt: Codable, Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
+        // Die alten Ereignisse bleiben für gespeicherte Reisen unverändert.
+        case zurFrageV2, auswahlV2(vertauscht: Bool)
         case lesefassung, worthilfe
         case forschen(UUID)
         case planen(Bewegungsfolge.Schritt)
@@ -46,8 +48,26 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var hilfenBeimVergleich: Int?
         public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
+        fileprivate var neueFrage: Bool?
+        fileprivate var umgekehrt: Bool?
+
+        public var fragestellung: String {
+            neueFrage == true ? station.kontrollfrage : station.frage
+        }
+
+        private var vertauscht: Bool {
+            umgekehrt ?? id.nummer.isMultiple(of: 2)
+        }
+
         public var antworten: [String] {
-            id.nummer.isMultiple(of: 2) ? Array(station.antworten.reversed()) : station.antworten
+            vertauscht ? Array(station.antworten.reversed()) : station.antworten
+        }
+
+        /// Der Identifikator folgt der Antwort, der Vorleseknopf ihrem Platz.
+        public func antwortkennung(_ platz: Int) -> String {
+            guard station.antworten.indices.contains(platz) else { return "station-wahl-unbekannt" }
+            let index = vertauscht ? station.antworten.count - 1 - platz : platz
+            return "station-wahl-" + String(index)
         }
         fileprivate func passt(_ eingabe: Lernstation.Eingabe) -> Bool? {
             switch eingabe {
@@ -139,7 +159,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public var bericht: String {
             let s = blatt.station
             let zeilen = ["\(id.kanton.rawValue) · \(s.klasse). Klasse · \(s.code) · \(s.titel) · Versuch \(id.nummer)",
-                          s.frage, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze, zweite.beschreibung]
+                          blatt.fragestellung, art + (passt ? " passt." : " weicht ab."), erklärung, hilfen, s.grenze, zweite.beschreibung]
             return (zeilen + [ersterWeg, erneuterWeg].compactMap { $0?.bericht }).joined(separator: "\n")
         }
     }
@@ -254,12 +274,19 @@ public struct Stationsjournal: Equatable, Sendable {
             b.hilfenBeimVergleich = b.tipps
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage where !b.prüft && (!s.forschen || b.ersteIdee != nil) &&
-            (!s.sportplanung || b.plan?.fertig == true) && (!s.musikstation || b.musik?.fertig == true) &&
-            (!s.werkstation || b.werk?.fertig == true):
+        case .zurFrage, .zurFrageV2:
+            guard !b.prüft, !s.forschen || b.ersteIdee != nil,
+                  !s.sportplanung || b.plan?.fertig == true,
+                  !s.musikstation || b.musik?.fertig == true,
+                  !s.werkstation || b.werk?.fertig == true else { return false }
+            // Auch nach «Zurück zum Auftrag» bleibt die erste Fassung bestehen.
+            if b.neueFrage == nil { b.neueFrage = schritt == .zurFrageV2 }
             b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
+        case .auswahlV2(let umkehren) where b.prüft && !b.auswahl:
+            b.umgekehrt = umkehren
+            b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true
         case .material where s.fach == .mathematik && !b.material: b.material = true
         case .worthilfe where s.fremdsprache && !b.prüft && !b.worthilfe: b.worthilfe = true

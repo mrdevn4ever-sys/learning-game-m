@@ -114,7 +114,7 @@ public extension Stationsjournal.Blatt {
         guard s.fach == .mathematik else { return nil }
         var zeilen = [s.titel]
         if prüft {
-            zeilen.append(s.frage)
+            zeilen.append(fragestellung)
             if auswahl { zeilen += antworten }
         } else {
             zeilen += [s.ziel, s.wissen, s.auftrag]
@@ -155,7 +155,7 @@ public extension Stationsjournal.Blatt {
         case .wort where worthilfe && !prüft: return station.wort
         case .hilfe(let nummer) where !prüft && nummer > 0 && nummer <= tipps:
             return [station.tipp, station.schritt, station.beispiel][nummer - 1]
-        case .frage where prüft: return station.frage
+        case .frage where prüft: return fragestellung
         case .antwort(let i) where prüft && auswahl && antworten.indices.contains(i): return antworten[i]
         default: return nil
         }

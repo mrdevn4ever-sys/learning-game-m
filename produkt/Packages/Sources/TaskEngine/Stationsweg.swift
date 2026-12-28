@@ -103,7 +103,7 @@ public extension Stationsjournal {
         }
         if case .wahl = b.eingabe {
             return Lernschritt(weg: .eingeben, grund: "Deine Auswahl passt. Versuche die Antwort beim nächsten Mal selbst einzugeben.",
-                               auftrag: s.frage)
+                               auftrag: b.blatt.fragestellung)
         }
         if (b.erneuterWeg?.vergleich ?? b.zweite).angabe == .passt {
             return Lernschritt(weg: .erklären,

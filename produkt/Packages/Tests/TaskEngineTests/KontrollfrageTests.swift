@@ -1,0 +1,172 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct KontrollfrageTests: Stationsprobe {
+    private func start(_ s: Lernstation, _ k: Reisekanton) throws -> (Lernreise, ID) {
+        var h = Lernreise()
+        if k != h.kanton || s.klasse != h.stufe { _ = h.anwenden(.profil(k, s.klasse), zeit: 80) }
+        let id = ID(s.code, k, 1)
+        try vorbereiten(&h, id, s)
+        return (h, id)
+    }
+
+    @Test func beideReihenfolgenMitBeidenAntwortenInJedemProfil() throws {
+        var alle = Set<String>(), geändert = Set<String>()
+        for k in Reisekanton.allCases {
+            var hier = Set<String>()
+            for klasse in 1...6 {
+                for fach in k.fächer(stufe: klasse) {
+                    for s in Lernstation.angebot(k, klasse, fach: fach) {
+                        let neu = hier.insert(s.code).inserted
+                        try #require(neu)
+                        alle.insert(s.kontrollfrage)
+                        if s.frage != s.kontrollfrage { geändert.insert(s.code) }
+                        var (h, id) = try start(s, k)
+                        try setze(&h, id, .zurFrageV2)
+                        for tausch in [false, true] {
+                            var wahl = h
+                            try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
+                            let b = try #require(wahl.stationen.blatt(k, s.code))
+                            #expect(b.fragestellung == s.kontrollfrage)
+                            for platz in [0, 1] {
+                                let quelle = tausch ? 1 - platz : platz
+                                let wort = s.antworten[quelle]
+                                #expect(b.antworten[platz] == wort)
+                                #expect(b.antwortkennung(platz) == "station-wahl-" + String(quelle))
+                                if s.fach != .mathematik {
+                                    #expect(b.vorlesetext(.antwort(platz)) == wort)
+                                }
+                                var weg = wahl
+                                try setze(&weg, id, .abgeben(.wahl(platz)))
+                                let beleg = try #require(weg.stationen.letzter(k, s.code))
+                                #expect(beleg.passt == (quelle == s.richtig))
+                                #expect(beleg.erklärung.contains("Gewählt wurde «" + wort + "»."))
+                                #expect(beleg.bericht.contains("\n" + b.fragestellung + "\n"))
+                            }
+                        }
+                    }
+                }
+            }
+            #expect(hier.count == 1_281)
+        }
+        #expect(alle.count == 1_405 && geändert.count == 40)
+    }
+
+    @Test func elfFehlendeAngabenStehenBeiDerFrageUndImTon() throws {
+        let proben = [
+            ("MI.1.2.a", "Auf Rot", "Auf Grau", "Der graue Zettel."),
+            ("MI.1.2.c", "Boot fährt am Mittwoch", "Turm öffnet am Freitag", "Am Freitag."),
+            ("MI.1.2.d", "Knödel mit dem Hut", "Viermal zwei", "Unterhalten und Rechnen üben."),
+            ("NMG.5.1.f", "feste Rolle", "dehnt sich nicht", "Er geht 10 Zentimeter nach unten."),
+            ("BS.1.A.1.2b", "Grau «Pause»", "Grün «bereit", "Sie wartet noch auf Grün."),
+            ("BS.1.B.1.1a", "auf einem Fuss", "bei «dum» auf beiden", "Sie hüpft auf beiden Füssen."),
+            ("BS.1.B.1.2a", "jeden Fuss", "beim Absprung", "Es hat einen Punkt."),
+            ("BS.1.B.1.2d", "Schrittsprung", "Sprungbein", "Sie ist links abgesprungen."),
+            ("BS.1.C.1.1d", "in der Hand blau", "Flug gelb", "Der Wechsel gehört zum Loslassen."),
+            ("BS.4.B.1.3c", "linke Tor leuchtet", "trifft ins rechte Tor", "Das Team erhält keinen Punkt."),
+            ("BS.4.C.1.1a", "nur, wenn", "genau in der Mitte", "Der Stein bleibt ruhig.")
+        ]
+        for (code, a, b, erwartet) in proben {
+            let s = try #require(Lernstation.finden(code))
+            var (h, id) = try start(s, .luzern)
+            try setze(&h, id, .zurFrageV2)
+            let blatt = try #require(h.stationen.blatt(.luzern, code))
+            let ton = try #require(blatt.vorlesetext(.frage))
+            #expect(ton == blatt.fragestellung && ton.contains(a) && ton.contains(b))
+            #expect(blatt.vorlesetext(.antwort(0)) == nil)
+            #expect(!ton.contains(s.warum))
+            #expect(s.lesen(erwartet) == .wort(s.richtig))
+            #expect(s.lesen("Nicht " + erwartet) == nil)
+        }
+    }
+
+    @Test func wortlautBleibtBeimWechselZumAuftragUndBeimArchiv() throws {
+        let s = try #require(Lernstation.finden("MI.1.2.a"))
+        for alt in [false, true] {
+            var (h, id) = try start(s, .bern)
+            try setze(&h, id, alt ? .zurFrage : .zurFrageV2)
+            try setze(&h, id, .zurück)
+            try setze(&h, id, alt ? .zurFrageV2 : .zurFrage)
+            let frage = alt ? s.frage : s.kontrollfrage
+            let b = try #require(h.stationen.blatt(.bern, s.code))
+            #expect(b.fragestellung == frage)
+            try setze(&h, id, alt ? .auswahl : .auswahlV2(vertauscht: true))
+            try setze(&h, id, .abgeben(.wahl(alt ? 1 : 0)))
+            let beleg = try #require(h.stationen.letzter(.bern, s.code))
+            #expect(beleg.passt && beleg.bericht.contains("\n" + frage + "\n"))
+            #expect(beleg.blatt.vorlesetext(.frage) == frage)
+        }
+    }
+
+    @Test func keineNeuwahlUndKeineAenderungOhneOffeneFrage() throws {
+        let s = try #require(Lernstation.finden("MA.1.A.1.b"))
+        var (h, id) = try start(s, .luzern)
+        try setze(&h, id, .auswahlV2(vertauscht: true), ok: false)
+        try setze(&h, id, .zurFrageV2)
+        try setze(&h, id, .zurFrageV2, ok: false)
+        try setze(&h, id, .auswahlV2(vertauscht: true))
+        try setze(&h, id, .zurück)
+        try setze(&h, id, .zurFrageV2)
+        try setze(&h, id, .auswahl, ok: false)
+        try setze(&h, id, .auswahlV2(vertauscht: false), ok: false)
+        try setze(&h, id, .abgeben(.wahl(-1)), ok: false)
+        try setze(&h, id, .abgeben(.wahl(2)), ok: false)
+        let b = try #require(h.stationen.blatt(.luzern, s.code))
+        #expect(b.antwortkennung(Int.min) == "station-wahl-unbekannt")
+        #expect(b.antwortkennung(Int.max) == "station-wahl-unbekannt")
+        #expect(b.mathematischerLesetext == [s.titel, s.frage, s.antworten[1], s.antworten[0]].joined(separator: " … "))
+        try setze(&h, id, .abgeben(.wahl(0)))
+        #expect(h.stationen.nächsterSchritt(id)?.auftrag == s.frage)
+        try setze(&h, id, .auswahlV2(vertauscht: false), ok: false)
+    }
+
+    @Test func alteUndNeueEreignisseNachJederAenderungWiederEinlesen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        func ort() throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: "hase", prüfsumme: { String($0.count) })
+        }
+        var h = Lernreise()
+        let s = try #require(Lernstation.finden("MI.1.2.a"))
+        func spiel(_ a: Lernreise.Aktion) throws {
+            let vor = h
+            let ok = h.anwenden(a, zeit: 100)
+            try #require(ok)
+            try ort().speichern(h, nach: vor)
+            let geladen = try ort().laden()
+            try #require(geladen == h)
+            h = geladen
+        }
+        try spiel(.profil(.luzern, 2))
+        for nr in 1...4 {
+            let id = ID(s.code, .luzern, nr)
+            let alt = nr <= 2
+            let tausch = alt ? nr == 2 : nr == 3
+            let platz = tausch ? 0 : 1
+            for zug: Schritt in [.forschen(UUID()), .aufdecken(.ohneText), .einschätzen(.ändern),
+                                 alt ? .zurFrage : .zurFrageV2, alt ? .auswahl : .auswahlV2(vertauscht: tausch),
+                                 .anfragen(.antwort(platz)), .abgeben(.wahl(platz))] {
+                try spiel(.stationV1(id, zug))
+            }
+            let b = try #require(h.stationen.letzter(.luzern, s.code))
+            #expect(b.passt && b.blatt.antworten[platz] == "Der graue Zettel.")
+            #expect(b.blatt.fragestellung == (alt ? s.frage : s.kontrollfrage))
+        }
+        #expect(h.stationen.belege.map(\.passt) == [true, true, true, true])
+    }
+
+    @Test func fremdsprachigeTeileUndFreieAntwortenBleibenGetrennt() throws {
+        let s = try #require(Lernstation.finden("FS1F.1.C.1.a"))
+        var (h, id) = try start(s, .bern)
+        try setze(&h, id, .zurFrageV2)
+        let b = try #require(h.stationen.blatt(.bern, s.code))
+        #expect(b.teile(.frage).map(\.fach) == [.franzoesisch, .deutsch])
+        #expect(b.teile(.frage).first?.text == "Mardi, apporte une règle.")
+        #expect(b.vorlesetext(.frage) == nil)
+        let e = try #require(s.lesen("Am Dienstag ein Lineal mitbringen."))
+        try setze(&h, id, .abgeben(e))
+        let bericht = try #require(h.stationen.letzter(.bern, s.code))
+        #expect(bericht.passt && bericht.bericht.contains(s.kontrollfrage))
+    }
+}
