@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Rückfragen und Lesen in kleinen Teilen am 28. Dezember 2026
+
+Aktueller Produktstand [87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87d7ec52373bde6372a0e5f31db0f919044cdf1a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Für die 147 Kurzaufgaben gibt es [294 Rückfragen](../docs/lehrplan/rueckfragen.md) mit Erklärung. Eigene Angaben, offene Fragen, bestätigte Wahl, Vorlesewunsch und Auslassen bleiben unterscheidbar. Die 285 kantonalen Wege wurden in zwei Versuchen mit beiden Fragen geprüft. Die technische Zweitwahl stimmte in allen 294 Fällen überein. 7’203 gezielte Änderungen wurden erkannt.
+- Das Lesefenster lässt sich an neun Stellen öffnen. Die Textteile behalten die ursprünglichen Zeichen. Grösse und Abstände sind getrennt wählbar. Ein unbekannter Zahlenwert löst einen Prüfhinweis aus, der den noch geschlossenen Tipp nicht verrät.
+- Beim Öffnen einer Wiederholung bleibt der letzte Kurzbefund erhalten. Eine neuere Stationsantwort wird weder durch Öffnen noch durch Vorlesen oder Auslassen einer Rückfrage verdrängt.
+- 1’002 Swift-Tests in 113 Suites lokal bestanden. Beide Berichte abgeglichen. 365 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 193 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. 47 ältere Lesestände und 276 synthetische Hefte abgeglichen. Die Stufenlisten enthalten 1’281 Teilbezüge je Kanton.
+- Die [Apple-Diagnose 52194244812](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812) bindet 1’002 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 118 Oberflächenfälle an 87d7ec5. [Geräteprüfung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Tagesziele und Stationsverbindungen am 28. Dezember 2026
 
-Aktueller Produktstand [ad5dbd7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ad5dbd7027744ac3aaaac51a97b3f583f40f0bfa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [ad5dbd7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ad5dbd7027744ac3aaaac51a97b3f583f40f0bfa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - **Mein Tagesziel** bietet 147 Abschnitte mit zwei wählbaren Aufgabenarten an. Aus den unterschiedlichen Sprachfolgen ergeben sich [155 Paare mit 310 Aufgaben](../docs/lehrplan/tagesziele.md). Im jeweiligen Profil führen [142 bzw. 143 Verweise](../docs/lehrplan/tageswege.tsv) zur Station derselben Klasse. Die Stufencodes und Quellen in der Tabelle betreffen jeweils die Station.
 - Die Begründung für einen Vorschlag nutzt die letzte bestätigte Beobachtung, einschliesslich der Kurzaufgabe und der freiwilligen Angabe zur zweiten Stationsaufgabe. Ein offener Auftrag kann nach einem Neustart fortgesetzt werden. Eigene Angaben erzeugen Vorschläge nach einem oder drei Tagen. Entwürfe werden nicht gespeichert.

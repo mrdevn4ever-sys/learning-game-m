@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 87d7ec5 am 28. Dezember 2026
+
+Die [Apple-Diagnose 52194244812](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812) ist für [87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87d7ec52373bde6372a0e5f31db0f919044cdf1a) angefordert. Die 162 nativen Fälle dieser Fassung sind noch offen. Das Lesefenster ist mit grosser Schrift, VoiceOver, Tastatur, Schaltersteuerung und beiden Ausrichtungen zu prüfen. Beim Wechsel zwischen Kurzaufgabe und Rückfrage müssen die Fokusfolge, eine noch unbestätigte Wahl und die Rückkehr nach einer Pause am Gerät geprüft werden.
+
+Die [Rückfragen](../docs/lehrplan/rueckfragen.md) sind keine Fehlerdiagnose. Die Prüfung ihrer Verständlichkeit und der fachlichen Passung des kleinen Schritts sowie unabhängige Sicherheits-, Rechts-, Datenschutz- und Zugänglichkeitsprüfungen bleiben offen. Die technischen Gegenproben decken keine Wirksamkeitsprüfung mit Kindern ab.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Für 87d7ec5 gibt es kein signiertes Archiv und keinen nachgewiesenen verarbeiteten internen TestFlight-Build. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand ad5dbd7 am 28. Dezember 2026
 
 Die [Apple-Diagnose 52192200605](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52192200605) ist für [ad5dbd7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ad5dbd7027744ac3aaaac51a97b3f583f40f0bfa) angefordert. Die 159 nativen Fälle dieser Fassung bleiben offen. Der [Paketjob zu ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298/job/161366112880) hat einschliesslich des unsignierten Geräte- und Simulatorbuilds bestanden. Beim [älteren Stand 24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575/job/161360688959) ist der Fehler der Typprüfung in LernreiseView.swift auf beiden Buildpfaden bestätigt.
