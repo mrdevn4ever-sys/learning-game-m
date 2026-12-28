@@ -20,6 +20,6 @@ for stand in alt neu; do
     b="$(swift build "${opts[@]}" --show-bin-path)"
     swiftc -swift-version 6 ${flags[@]+"${flags[@]}"} -I "$b/Modules" \
         steuerung/werkzeuge/lernreise/Heftwechsel.swift \
-        "$b"/{CoreDomain,TaskEngine,ObservationLog}.build/*.swift.o -o "$basis/$stand"
-    "$basis/$stand" "$basis/hefte"
+        "$b"/{CoreDomain,TaskEngine,ObservationLog}.build/*.swift.o -o "$basis/lesen-$stand"
+    "$basis/lesen-$stand" "$basis/hefte"
 done

@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand b3dab44 am 28. Dezember 2026
+
+Der [Swift-Abgleich zu RT-17](../docs/lehrplan/rueckweg.md) prüft neue Gegenzüge getrennt von echten Rücknahmen im Entwicklungsheft. Die Änderung muss unabhängig überprüft werden. Der frühere Befund und die abweichenden Anforderungen an die gesonderte Phase-0-Beurteilung bleiben im Original erhalten.
+
+Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) belegt einen abgegrenzten Bestand mit eigenen Beispielen. KI-Gegenproben und die strukturelle Quellenprüfung ersetzen keine fachliche Freigabe. Im [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943) ist eine zusätzliche Prüfung für Themenwechsel und eigene Anwendung registriert. Die Ausführung und Beobachtungen zu Ton, Fokus und grosser Schrift müssen für [b3dab44](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b3dab4432992cb484b863e6e6711cfc807868ba2) vorliegen.
+
+[521 erhaltene und 856 zusätzliche Definitionen](../docs/lehrplan/erhaltung-b3dab44.json) sowie [198, 178 und 167 weitere Commits](../docs/lehrplan/vergleich-b3dab44.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Sperren](../docs/lehrplan/betriebsnachweis-b3dab44.md) der historischen Prüfung sind unverändert. Für die Abnahme fehlen unter anderem die getrennten Prüf- und Freigabeidentitäten, die externe Bestätigung der Quellrevision, unabhängige Freigaben, bestätigter Zugang zu App Store Connect, gültige Signierung und die Apple-Verarbeitung desselben Stands. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand ff556d5 am 28. Dezember 2026
 
 Bei den 248 Fremdsprachenfragen wurden Vorlesetexte geprüft. Das lokale Stimmenangebot, der Fokus beim Sprachwechsel und die hörbare Reihenfolge bleiben am iPad zu prüfen. Die [offene Gegenprobe](../docs/lehrplan/kontrollfragen.md) umfasst die Kontrollfragen mit zwei Antworten. Welche weiteren korrekten freien Antworten Kinder verwenden würden, bleibt offen. Die Prüfung am Gerät muss insbesondere bei beiden Antwortfolgen, bei Ton und grosser Schrift sowie nach Wiederaufnahme einer alten Frage erfolgen. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565) für [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) und die [frühere Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) sind getrennte Läufe.

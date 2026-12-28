@@ -217,3 +217,7 @@ Die [Hinweise](../produkt/Packages/Sources/TaskEngine/Eigenweg.swift), Beschrift
 ## Kontrollfragen und Hilfen zu den zweiten Aufgaben
 
 Die [2’810 Hinweise](../produkt/Packages/Sources/TaskEngine/Wechselhilfen.swift) und [40 Präzisierungen](../produkt/Packages/Sources/TaskEngine/Kontrollfrage.swift) sind eigene Texte zu den bestehenden Chnobel-Aufträgen. Auch die [160 neuen Rückmeldungen](../produkt/Packages/Sources/TaskEngine/Antwortgruende.swift) stammen aus diesem Projekt. Die [Antwortproben](lehrplan/kontrollfragen.md) verwenden ausschliesslich Projektinhalte und KI-generierte Prüfnotizen. Keine Aufzeichnungen von Personen und keine zusätzlichen Medien. Die getrennte Rechteprüfung bleibt offen.
+
+## Dritter Band der Fragehilfe
+
+Die [60 Karten und 60 Probeaufgaben](../produkt/inhalte/lernreise/wissen-v3.json) enthalten eigene deutschsprachige Kurztexte, Erklärungen, Anwendungsaufgaben und Beispiele. Die [Einzelnachweise](../produkt/inhalte/lernreise/wissen-quellen-v3.json) nennen die jeweilige Institution, den Titel, die Adresse, den Abrufstand und die zugrunde liegende Sachangabe. Die kurze Belegbeschreibung ist selbst formuliert. Die Quellen liefern keine Illustration oder Tonaufnahme für die App. Es werden keine fremden Bilder, Dokumente, Tonspuren oder gesamten Webseiten mitgeliefert. Die Adressen stehen nur als Text im bereits geschützten Quellenbericht. Unabhängige Prüfung von Herkunft und Nutzungsrechten offen.

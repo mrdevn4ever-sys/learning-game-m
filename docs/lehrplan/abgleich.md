@@ -1,5 +1,17 @@
 # Was in den beiden Primarschulprofilen erreichbar ist
 
+## Erneute Prüfung am 28. Dezember 2026
+
+Der [aktuelle Swift-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245542594/job/161564639540) zu [b3dab44](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b3dab4432992cb484b863e6e6711cfc807868ba2) ergab 378 Lektionen, 60 Lernwege und 62 offene Anwendungen je Profil. Gemeinsame Lektionen werden einmal gezählt. Insgesamt sind es 390 Lektionen, 147 Teilziele und 64 offene Anwendungen. Die Reihenfolge der Fremdsprachen unterscheidet sich. Alle acht gezielt veränderten Kataloge wurden zurückgewiesen. Das eingebettete Register stimmt bei 414 Einträgen, davon 402 je Kanton, mit den Quellen überein. Diese Zählung belegt die Zuordnung. Der [volle Kompetenznachweis](abnahme.md) bleibt offen.
+
+Der [Wechseltest](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245326375/job/161563950693) schrieb mit ebc4019 in beiden Kantonen und allen sechs Klassen insgesamt 276 synthetische Hefte. Verglichen wurden unter anderem Bericht, Karten, geöffnete Hinweise, Tonanforderung und eine Wahl vor der Abgabe. Das aktuelle Paket lud die Hefte und führte die unterbrochenen Runden fort. Es prüfte auch das Speichern einer neuen Antwort und das erneute Öffnen. Der [Laufnachweis](heftvergleich-b3dab44.json) nennt beide Stände. Die Probe verwendet temporäre Ordner und ersetzt keine Prüfung von Gerätespeicher und Schlüsselbund auf dem iPad.
+
+### Ausführung und Grenzen
+
+Der [erste neue Versuch](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245087546) scheiterte bei der Einrichtung. Im Swift-Container fehlte Python. Beim Heftwechsel hatten das Verzeichnis für die älteren Quellen und das erste ausführbare Programm denselben Namen. Beim [zweiten Kataloglauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245326375/job/161563950270) fand das ältere Python-Werkzeug mit Swift 6.4.3 die erwarteten Objektdateien nicht. Für die [Katalogprobe](../../steuerung/werkzeuge/lernreise/katalogprobe.sh) wurde das Swift-Programm deshalb mit Swift 6.2.1 im gebundenen Container gebaut. Seine Ausgabe wurde mit den unveränderten Python-Funktionen für Vollständigkeit und die acht Gegenproben abgeglichen. Auch das Elternregister wurde gesondert geprüft. Das [Wechselskript](../../steuerung/werkzeuge/lernreise/heftwechsel.sh) gibt den Programmen nun eigene Namen. Beim Lauf im Container war der Projektordner das Arbeitsverzeichnis. Die alte und die neue Version wurden separat gebaut. Die Swift-Probe und ihre Erwartungen blieben unverändert.
+
+## Ursprüngliche Erhebung
+
 Am 27. Dezember 2026 wurde für den [Produktstand 6d71efe](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6d71efe93765402511e36d92c3bfe50aca49bc2b) der tatsächliche Swift-Katalog abgefragt. Die Fachbereiche sind als elf Lernbereiche organisiert. Zusammenleben und Umwelt bündelt auch überfachliche Themen. Die Lernwege sind redaktionell gewählte Abfolgen. Die Anzahl geöffneter Seiten oder richtiger Wahlen belegt keine Kompetenzstufe.
 
 | Klasse | Lernwege je Profil | Abschnitte LU | Abschnitte BE | Lektionen je Profil | Offene Anwendungen je Profil |

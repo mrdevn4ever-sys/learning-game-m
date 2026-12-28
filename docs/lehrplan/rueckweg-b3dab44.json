@@ -1,0 +1,34 @@
+{
+  "vorher": {
+    "stand": "84cf4e21ef9f2a32be4fc15068a2b19af8a8e151",
+    "diagnose": "9e2e176d2b6c403b25f26aa49277b254d3541fb4",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52243102334/job/161556887245",
+    "folgen": 24,
+    "abweichungen": 6,
+    "abweichendeFolgen": [
+      "a1/ohne/inverse/15",
+      "a1/ohne/inverse/14",
+      "a1/ohne/inverse/offen",
+      "a1/mit/inverse/15",
+      "a1/mit/inverse/14",
+      "a1/mit/inverse/offen"
+    ]
+  },
+  "nachher": {
+    "stand": "b3dab4432992cb484b863e6e6711cfc807868ba2",
+    "diagnose": "d26d29c7aa38828ad7b95ef6aeb78ca5edac422d",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52244621079/job/161561710406",
+    "folgen": 24,
+    "abweichungen": 0,
+    "abweichendeFolgen": []
+  },
+  "zeitfolge": {
+    "stand": "b3dab4432992cb484b863e6e6711cfc807868ba2",
+    "diagnose": "d83a153da09d9c2f9688bc35fb02c170ff7cd208",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52244624198/job/161561720160",
+    "folgen": 168,
+    "beobachtungen": 672,
+    "abweichungen": 0
+  },
+  "freigabe": false
+}

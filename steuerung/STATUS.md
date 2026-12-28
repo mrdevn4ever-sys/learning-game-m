@@ -5,9 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Fragehilfe und eigener Rechenweg am 28. Dezember 2026
+
+Aktueller Produktstand [b3dab44](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b3dab4432992cb484b863e6e6711cfc807868ba2). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-b3dab44.md). Keine Freigabe.
+
+- [Lösungsweg bei 8 + 7](../docs/lehrplan/rueckweg.md). Ein neuer Gegenzug der App an den Anfangsort zählt nicht mehr als aktueller Kindweg. Im ersten Swift-Durchlauf wichen sechs von 24 Folgen ab. Auf dem aktuellen Stand stimmten alle 24. Zusätzlich 168 Zeitfolgen mit 672 passenden Beobachtungen. Die unabhängige Einordnung zu RT-17 bleibt offen.
+- [Katalog und Heftwechsel](../docs/lehrplan/abgleich.md) erneut ausgeführt. 378 Lektionen je Kanton, zusammen 390 verschiedene Lektionen. Alle acht absichtlichen Katalogfehler fielen auf. Die 276 älteren Hefte liessen sich unter Beibehaltung der damaligen Fragen fortsetzen.
+- [Drei Bände](../docs/lehrplan/fragehilfe.md) mit 120 Wissenskarten in 40 Themen. Der Filter gilt jeweils für das Fragenverzeichnis und getrennt für den geschützten Quellenbericht. Die [60 neuen Anwendungen](../docs/lehrplan/wissensproben-b3dab44.md) ergänzen einen eigenen Versuch mit Tipp, Erklärung und Gegenfrage. Keine Speicherung im Lernstand.
+- In der ersten Prüfung wurde die Frage zum Grimselpass als mögliche Adresse behandelt. Der Text wurde geändert. Die Schutzregeln blieben erhalten. Alle 6’384 Einstiege des neuen Bandes und 720 Übergänge vom Vergleich zum Hilferuf geprüft. Der separate [Abgleich der Kontrollfragen](../docs/lehrplan/kontrollfragen.md) mit den unveränderten Quellen erkannte erneut 1’405 Vertauschungen und 480 Änderungen der Erklärungen.
+- [1’169 Pakettests in 134 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52244578632/job/161561573365) bestanden. 417 Swift-Dateien statisch geprüft. 204 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen, 656 Referenzprüfungen und die beiden offenen Strichproben bestanden. 551 der 554 Prüfungen des Ursprungsstands bestanden.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943) mit 162 Oberflächenfällen, 40 Speicherfällen und sechs Tonprüfungen im Inventar. Die Erfassung ist keine Bestätigung der Ausführung. Gerätebeobachtung, unabhängige Prüfung und signierter interner TestFlight-Build bleiben offen.
+
 ## Kontrollfragen und Erklärungen am 28. Dezember 2026
 
-Aktueller Produktstand [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-ff556d5.md). Keine Freigabe.
+Früherer Produktstand [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-ff556d5.md). Keine Freigabe.
 
 - In der [Gegenprobe](../docs/lehrplan/kontrollfragen.md) waren elf von 1’405 Fragen allein mit den angebotenen Antworten nicht eindeutig. 29 weitere wurden präzisiert. Für die geänderten Texte liegen erneute Wahlen ohne Schlüssel vor. Alle 1’405 einzeln veränderten Schlüssel fielen im Abgleich auf. Die offene KI-Prüfung belegt keine Lernwirkung.
 - [160 Erklärungen](../docs/lehrplan/antwortgruende-ff556d5.json) nach freier Eingabe und Wahl überprüft. Die Rückmeldung greift bei einer freien Eingabe auf die hinterlegte Erklärung zu. Bei Sprachwechseln gelten für 13 zitierte Übersetzungen und Vergleiche eigene Zuordnungen. Tatsächliche Wiedergabe und Aussprache am iPad sind offen.

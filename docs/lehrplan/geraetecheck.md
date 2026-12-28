@@ -173,3 +173,14 @@ Für die [geänderten Fragen](kontrollfragen.md) sind die folgenden Beobachtunge
 | Sprachwechsel innerhalb eines Auftrags | In FS2E.3.C.1.a die französische Bitte in der Englischaufgabe und in FS2F.3.C.1.a das englische Beispiel in der Französischaufgabe abhören. «Wir sind müde» in FS2E.5.D.1.a soll deutsch klingen. Bei der Wahl muss das Gewählte hörbar sein. Bei freier Eingabe darf kein Satz behaupten, es sei etwas ausgewählt worden. |
 
 Die [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/KontrollfrageTests.swift) prüfen die Abfolge und die Textvorlagen. Für hörbare Aussprache, Fokus und Anzeige am Gerät ist gesonderte Beobachtung erforderlich.
+
+## Themenfilter und Quellen · b3dab44
+
+Der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943) enthält auch `testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe`. Zum Beobachten das Reiseheft mit grosser Schrift und danach mit VoiceOver öffnen.
+
+1. Bei leerer Suche «Fragen entdecken» öffnen. Auf «Unterwegs in der Schweiz» begrenzen. Die Gruppe «Luzern an der Reuss» öffnen und die Kapellbrücke wählen. Prüfen, ob Frage, kurze Antwort, Begründung und Quelle getrennt zugänglich bleiben.
+2. Beim Foto vom Schulfest zuerst die Hilfe öffnen. Die Musterantwort darf erst nach dem Aufdecken oder Bestätigen der passenden Antwort zu sehen sein. Beim Wechsel zum Nadelwehr müssen Quelle und Aufgabe zur neuen Karte gehören. Die Lösung der alten Aufgabe darf nicht mitgelesen werden.
+3. «Alle Themen» wählen. Bei Tastatureingabe «Grimselpass» und danach «Ich habe Angst» müssen Hilfemeldung und vorheriges Thema getrennt bleiben. Den Suchtext weder in der Zusammenfassung noch nach einem Neustart anzeigen.
+4. Im freigegebenen Reisebuch unabhängig von der Suche dieselbe Region wählen. Belege zur Kapellbrücke und zum Nadelwehr kontrollieren. Eine Adresse als Text darf keinen Browser öffnen. Gerät sperren. Bei Rückkehr muss der Bericht wieder geschützt sein.
+
+Für eine Beobachtung am Gerät sind Produktstand, iPadOS, Bedienung und Ergebnis gesondert festzuhalten.

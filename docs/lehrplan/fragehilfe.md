@@ -1,6 +1,14 @@
 # Offline nachfragen und vergleichen
 
-Wissen 1 vom 27. und Wissen 2 vom 28. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
+Der erste Band stammt vom 27. Dezember 2026, der zweite und dritte vom 28. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
+
+## Die 120 Karten finden
+
+«Fragen entdecken» öffnet alle 40 Themen. Im Menü «Themenbereich» lassen sich Mathematik, Wörter und Sätze, Unterwegs in der Schweiz, Musik und Gestalten, Natur und Technik sowie Geschichte und Zusammenleben einzeln auswählen. Über «Alle Themen» sind wieder alle Einstiege erreichbar. Der Themenfilter grenzt nur das Verzeichnis ein. Die freie Suche und der geschützte Quellenbericht behalten jeweils ihren eigenen Zugang. Es wird kein Suchverlauf angelegt.
+
+Wer unter «Unterwegs in der Schweiz» die Gruppe «Luzern an der Reuss» aufklappt, kann zum Beispiel die Bilder auf der Kapellbrücke erkunden. Zur Anwendung geht es um ein Foto von einem Schulfest. Das Foto zeigt, wer am Start stand. Es verrät noch nicht, wer das Rennen gewinnt. Ein Themenwechsel zum Nadelwehr ersetzt Text, Aufgabe und Quelle.
+
+Der [dritte Band](../../produkt/inhalte/lernreise/wissen-v3.json) enthält 60 Karten mit 352 Suchformen und 120 Verweisen. Insgesamt sind es 717 eingetragene Suchformen, 240 Verweise, 120 Leitfragen, 120 Richtigstellungen, 120 offene Versuche und 120 Anwendungsaufgaben mit Tipp und Begründung. Die fünf Ansichten bleiben frei wählbar. Die Fragehilfe kann ausschliesslich auf hinterlegte Inhalte, Lernseiten und die vorhandenen Rechenwege zurückgreifen. Auch ein passender Suchtreffer kann nur einen Teil einer Frage beantworten.
 
 ## Was ein Kind tun kann
 
@@ -35,16 +43,36 @@ Wissen 1 vom 27. und Wissen 2 vom 28. Dezember 2026. Im Reiseheft unter Lernreis
 | Lebensraum Wald | Totholz, Wurzeln und Pilze, Laub |
 | Tierwelt | Igel, Schneehase, Weissstorch |
 | Material und Wiederverwendung | Papier, Glassammlung, Mehrweg |
+| Die Nachbarn einer Zahl | Der Zahlenstrahl, Nachbarzahlen, Einer und Zehner |
+| Teiler und Malreihen | Teiler finden, Gemeinsame Vielfache, Primzahlen |
+| Flächen und ihr Rand | Der Umfang eines Rechtecks, Fläche im Rechteck, Ein halbes Rechteck |
+| Rund um den Kreis | Die Kreislinie, Der Radius, Der Durchmesser |
+| Mit Daten rechnen | Die absolute Häufigkeit, Die relative Häufigkeit, Der Durchschnitt |
+| Wortarten | Nomen für Gefühle, Verben passen sich an, Mit Adjektiven beschreiben |
+| Satzzeichen | Punkt, Fragezeichen oder Ausrufezeichen, Kommas beim Aufzählen, Anführungszeichen bei direkter Rede |
+| Wortbildung | Wörter aus einer Familie, Das letzte Wort entscheidet, Kleine Dinge mit «-chen» |
+| Satzbau | Der zweite Platz im Satz, Fragen mit Ja oder Nein, Ein Verb in zwei Teilen |
+| Wortbedeutungen | Wörter mit ähnlicher Bedeutung, Gegenteile finden, Gleiche Form, anderer Sinn |
+| Luzern an der Reuss | Bilder über den Köpfen, Eine Brücke zu den Mühlen, Riesige Nadeln aus Holz |
+| Die Berner Altstadt | Eine Stadt in der Flusskurve, Der Turm, der stehen blieb, Spazieren unter Häusern |
+| Wege durch die Alpen | Mit Gepäck über den Grimselpass, Dreimal dieselbe Kirche, Die Leiter zwischen den Schienen |
+| Drei Seen der Schweiz | Wenn der Brienzersee türkis leuchtet, Ein Fluss mit einem See dazwischen, Ein See in drei Ländern |
+| Alltag in der Schweiz früher | Eis vom See für die Küche, Ein Waschtag, der Tage dauerte, Ein Heft aus Stein? |
+| Saiten und ihre Töne | Harz am Geigenbogen, Der Griff auf der Gitarre, Hämmer im Klavier |
+| Blasinstrumente | Das Blatt der Klarinette, Luft an der Flötenkante, Der Zug der Posaune |
+| Schlaginstrumente | Das Pedal der Pauke, Das Schnarren der kleinen Trommel, Ein Wirbel auf dem Xylophon |
+| Tanzideen | Spiegeltanz, Ein Kanon mit Schritten, Bewegungen auf drei Höhen |
+| Von der Wolle zum Stoff | Aus Wolle wird Garn, Drüber und drunter, Maschen im Schal |
 
-Die [36 neueren Karten](../../produkt/inhalte/lernreise/wissen-v2.json) ergänzen 231 Suchformen und 72 direkte Verweise. Zusammen sind es 20 Themen mit 60 Karten, 365 Suchformen und 120 Verweisen. «Fragen entdecken» ordnet die Einstiege nach Themen. Bei «Woher weiss Chnobel das?» steht in eigenen Worten, welche Aussage die Quelle stützt. «In kleinen Teilen lesen» öffnet nur den sichtbaren Text. Die Lösung zum eigenen Versuch bleibt dahinter geschlossen.
+Die [36 neueren Karten](../../produkt/inhalte/lernreise/wissen-v2.json) ergänzen 231 Suchformen und 72 direkte Verweise. In den ersten beiden Bänden sind es 20 Themen mit 60 Karten, 365 Suchformen und 120 Verweisen. «Fragen entdecken» ordnet die Einstiege nach Themen. Bei «Woher weiss Chnobel das?» steht in eigenen Worten, welche Aussage die Quelle stützt. «In kleinen Teilen lesen» öffnet nur den sichtbaren Text. Die Lösung zum eigenen Versuch bleibt dahinter geschlossen.
 
 Die [24 Wissenskarten](../../produkt/inhalte/lernreise/wissen-v1.json) enthalten 134 Suchformen, 24 Leitfragen, 24 Richtigstellungen, 24 Aufgaben mit Vergleichen und 48 direkte Verweise. Die drei Zugänge kurz, am Beispiel und mit Begründung bleiben in jeder Klasse frei wählbar. Es gibt keine automatische Einstufung des Kindes. Die zusätzlichen Karten bilden einen begrenzten Ausschnitt ab. Andere Lernseiten tragen ihre jeweilige interne Herkunft. Eine Lehrplanzuordnung ist keine Quelle für eine Sachbehauptung.
 
 ## Herkunft und Rücknahme
 
 1. Im Kinderbereich stehen Institution, Titel, Fassung, Abrufdatum und auf Wunsch der inhaltliche Beleg. Unter Reisebuch → Quellen der Fragehilfe stehen nach der Gerätefreigabe zusätzlich die konkrete Fundstelle als Text und eine kurze Angabe zur belegten Aussage. Die vollständige Liste ist unabhängig von der Nutzung. Das Datum nennt den Quellenabruf. Es ist kein Datum einer unabhängigen Fachfreigabe.
-2. Das [erste Register](../../produkt/inhalte/lernreise/wissen-quellen-v1.json) und das [zweite Register](../../produkt/inhalte/lernreise/wissen-quellen-v2.json) enthalten die Adresse, den Stand und die SHA-256-Prüfsumme je Karte. Geprüft wird der genaue Karteninhalt einschliesslich der Verweise. Die Prüfsumme belegt keine unveränderte Webseite. Die App lädt weder die Seiten noch deren Bilder.
-3. Bei einem Fehler die betreffende Kennung und Fassung eingrenzen, die Aussage nochmals an der Fachseite kontrollieren, Korrektur samt Gegenbeispiel und Registeränderung gemeinsam versionieren. Die jeweilige Inhaltsprüfung für [Wissen 1](../../produkt/werkzeuge/lernreise/wissen.py) oder [Wissen 2](../../produkt/werkzeuge/lernreise/wissensband.py) mit `--schreiben` erzeugt den eingebetteten Katalog nach Abgleich mit dem Register. Ohne Option prüft sie auch die Gleichheit der eingebetteten Fassung.
+2. Das [erste Register](../../produkt/inhalte/lernreise/wissen-quellen-v1.json), das [zweite Register](../../produkt/inhalte/lernreise/wissen-quellen-v2.json) und das [dritte Register](../../produkt/inhalte/lernreise/wissen-quellen-v3.json) enthalten die Adresse, den Stand und die SHA-256-Prüfsumme je Karte. Geprüft wird der genaue Karteninhalt einschliesslich der Verweise. Beim dritten Band sind auch Themenbereich und Anwendungsaufgabe in der Prüfsumme enthalten. Die Prüfsumme belegt keine unveränderte Webseite. Die App lädt weder die Seiten noch deren Bilder.
+3. Bei einem Fehler die betreffende Kennung und Fassung eingrenzen, die Aussage nochmals an der Fachseite kontrollieren, Korrektur samt Gegenbeispiel und Registeränderung gemeinsam versionieren. Die jeweilige Inhaltsprüfung für [Wissen 1](../../produkt/werkzeuge/lernreise/wissen.py), [Wissen 2](../../produkt/werkzeuge/lernreise/wissensband.py) oder [Wissen 3](../../produkt/werkzeuge/lernreise/wissensheft.py) mit `--schreiben` erzeugt den eingebetteten Katalog nach Abgleich mit dem Register. Ohne Option prüft sie auch die Gleichheit der eingebetteten Fassung.
 4. Bei Rücknahme die Änderung am gesamten Kartensatz einschliesslich Register, Einbettung und zugehörigen Tests in einem neuen Commit zurücknehmen. Bei der ersten Fassung den gesamten Einführungsschritt zurücknehmen, falls keine korrigierte Fassung verfügbar ist. App erneut bauen und prüfen. Eine installierte Offline-Fassung ändert sich erst durch einen neuen Build. Die Fragehilfe legt keinen dauerhaften Zustand an, der zurückmigriert werden müsste.
 
 ## Nachweise und Grenzen
@@ -78,10 +106,16 @@ Der [Oberflächentest](../../produkt/App/ChnobelUITests/LernmaterialUITests.swif
 
 ## An einem neuen Beispiel üben
 
-Die [Übersicht für Erwachsene](wissensproben-4ea3166.md) führt alle Aufgaben, Lösungen, Unterscheidungsmerkmale und Quellen auf. Auf jeder der 60 Sachkarten steht eine [eigene Aufgabe](../../produkt/Packages/Sources/TaskEngine/Wissensprobe.swift) bereit. Sie ist über die Kennung mit der vollständigen Karte und damit mit ihrem datierten Beleg verbunden. Beispiel, Tipp und Erklärung stammen von Chnobel. Die Quelle belegt die zugrunde liegende Sachaussage. Die Reihenfolge der Antworten wird beim Öffnen gewählt und bleibt während der Runde fest.
+Die Übersichten für Erwachsene enthalten die [ersten 60 Aufgaben](wissensproben-4ea3166.md) und die [60 weiteren Aufgaben](wissensproben-b3dab44.md) mit Lösungen, Unterscheidungsmerkmalen und Quellen. Auf jeder der 120 Sachkarten steht eine [eigene Aufgabe](../../produkt/Packages/Sources/TaskEngine/Wissensprobe.swift) bereit. Sie ist über die Kennung mit der vollständigen Karte und damit mit ihrem datierten Beleg verbunden. Beispiel, Tipp und Erklärung stammen von Chnobel. Die Quelle belegt die zugrunde liegende Sachaussage. Die Reihenfolge der Antworten wird beim Öffnen gewählt und bleibt während der Runde fest.
 
 Bei der Mondsichel über Bern geht es darum, wie viel der beleuchteten Hälfte wir sehen. Erst nach «Antwort prüfen» erscheint die Erklärung. Bei einer Fehlwahl bleibt eine neue Wahl möglich. Die Rückmeldung unterscheidet eine sofort passende Wahl, eine passende Wahl mit Tipp, eine Verbesserung und das blosse Aufdecken. Der Abschluss nennt die andere Antwort nochmals ausdrücklich und liest sie mit dem Auftrag zur Begründung vor. Wer «Jetzt selbst ausprobieren» wählt, kann anschliessend die Mondphasen zeichnen oder beschreiben. Der Vergleich mit der Musterlösung bleibt zunächst geschlossen.
 
 «Woher weiss Chnobel das?», «Meine Idee zeichnen» und «Mit deiner Idee vergleichen» haben je eine eigene Taste. Die Erklärung und die Vorlesetaste bleiben separat bedienbar. Beim Wechsel der Ansicht ist der Vergleich wieder geschlossen. Bei Sprachaufträgen wie «Wie heisst warum auf Englisch?» bleibt die direkte Antwort erhalten. Die Gegenrichtung zeigt im Titel «Englisch · warum». «why» erscheint dort erst beim Vergleichen.
 
-Die [Fachtests](../../produkt/Packages/Tests/TaskEngineTests/FragefadenTests.swift) prüfen alle Beispiele mit beiden Anordnungen, ungültige Eingaben, Änderbarkeit bis zur Bestätigung, Tipp, Verbesserung, Aufdeckung und einen frischen Durchgang. Jede Aufgabe hat eine andere Frage, einen anderen Tipp und eine andere Begründung. Ein einzelner Treffer aus zwei Möglichkeiten ist kein Nachweis für selbstständiges Erklären. Es gibt keinen Eintrag im Lernstand. Fachliche Fremdprüfung und [Gerätebeobachtung](geraetecheck.md) bleiben offen.
+Die [ersten Fachtests](../../produkt/Packages/Tests/TaskEngineTests/FragefadenTests.swift) prüfen die ersten 60 Beispiele mit beiden Anordnungen, ungültige Eingaben, Änderbarkeit bis zur Bestätigung, Tipp, Verbesserung, Aufdeckung und einen frischen Durchgang. Jede Aufgabe hat eine andere Frage, einen anderen Tipp und eine andere Begründung. Ein einzelner Treffer aus zwei Möglichkeiten ist kein Nachweis für selbstständiges Erklären. Es gibt keinen Eintrag im Lernstand. Fachliche Fremdprüfung und [Gerätebeobachtung](geraetecheck.md) bleiben offen.
+
+## Abgleich der dritten Lieferung
+
+Im [ersten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52241783988/job/161552697230) erreichte die Frage zum Grimselpass in zwei Profilen die Karte nicht. Die generelle Sperre für mögliche Adressangaben bleibt erhalten. Die Frage nennt nun die schmalen Wege über den Pass. Bei der Grossschreibung wurde ein Suchbeispiel mit «Angst» durch «Freude» ersetzt. Ein möglicher Hilferuf hat weiterhin Vorrang.
+
+Die [Tests der Bibliothek](../../produkt/Packages/Tests/TaskEngineTests/WissenDreiTests.swift) prüfen in jedem der zwölf Klassenprofile des dritten Bandes 60 Titel, 60 Leitfragen, 60 Richtigstellungen und 352 Suchformen. Das sind 6’384 Einstiege und 720 Wechsel zum eigenen Versuch mit anschliessendem Hilferuf. Über alle drei Bände kommen 240 Verläufe mit Tipp, Fehlwahl und Verbesserung in beiden Anordnungen hinzu. Die [Inhaltsprüfung](../../produkt/werkzeuge/lernreise/test_wissensheft.py) vergleicht die eingebetteten Daten und führt 60 Vertauschungen sowie je 60 Änderungen an Querverweis, Antwortpaar, Quelle, Themenbereich und Suchform aus. Die Tests belegen weder die dauerhafte Verfügbarkeit der externen Webseiten noch eine pädagogische Freigabe.
