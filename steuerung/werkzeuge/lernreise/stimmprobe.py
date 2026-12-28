@@ -11,6 +11,15 @@ if TEXT.count(anfang) != 1:
     raise ValueError("Sprachdienst fehlt oder ist nicht eindeutig")
 actor = TEXT[TEXT.index(anfang):]
 
+# Beide Methoden unverändert aus der Wortkarte verwenden. Nur die umliegende
+# SwiftUI-Ansicht und die Apple-Tondienste werden hier durch Testdaten ersetzt.
+karte = (QUELLE.parent / "WortkartenView.swift").read_text(encoding="utf-8")
+sprechen = "    private func sprechen(_ text: String?) {"
+stoppen = '    private func stoppen() { ton.stoppe(); status = "" }'
+if karte.count(sprechen) != 1 or karte.count(stoppen) != 1:
+    raise ValueError("Wortkartensteuerung nicht eindeutig")
+methoden = karte[karte.index(sprechen):karte.index(stoppen, karte.index(sprechen)) + len(stoppen)]
+
 mock='''
 import Foundation
 import Dispatch
@@ -307,9 +316,11 @@ extension Lesestimme {
         while !(await wartet()) { await Task.yield() }
         guard let alt = sprecher else { fatalError() }
         let neu = await sprich("Tipp", stimmenID: "de-CH")
-        let erledigt = await laufend.value
-        prüfen(neu)
-        prüfen(erledigt)
+        let alterStart = await laufend.value
+        // Nur die neue Frage hat einen Player gestartet. Die alte Synthese
+        // wird durch den Auftragswechsel beendet, ohne die Task zu stornieren.
+        prüfen(neu && player?.starts == 1 && schlüssel == ["Tipp", "de-CH"])
+        prüfen(!laufend.isCancelled && !alterStart)
         while !(await alt.istGeschlossen()) { await Task.yield() }
         let abbrüche = AVSpeechSynthesizer.abbrüche.withLock { $0 }
         prüfen(abbrüche.count == 1)
@@ -326,7 +337,9 @@ extension Lesestimme {
     func abgebrochen() async {
         withUnsafeCurrentTask { $0?.cancel() }
         let alt = await sprich("alt", stimmenID: "de-CH")
-        precondition(alt && player == nil && sprecher == nil)
+        let musik = spielen { fatalError("Abgebrochener Auftrag hat Musik angefordert") }
+        prüfen(Task.isCancelled && !alt && !musik)
+        prüfen(player == nil && sprecher == nil && lauf == nil && schlüssel.isEmpty)
     }
 
     enum Weg: Sendable { case sprache, wiederholung, klang }
@@ -352,14 +365,16 @@ extension Lesestimme {
             if weg == .klang { return await self.spielen { Data("Klang".utf8) } }
             return await self.sprich("Tipp", stimmenID: "de-CH")
         }
-        let beendet = await auftrag.value
+        let bestätigt = await auftrag.value
         protokoll.finish()
         var ist = [AVAudioPlayer.Schritt]()
         for await schritt in folge { ist.append(schritt) }
         var soll: [AVAudioPlayer.Schritt] = weg == .wiederholung ? [.stopp, .zurücksetzen] : [.aufbau]
         if punkt == .vorbereiten || punkt == .start { soll.append(.vorbereiten) }
         if punkt == .start { soll += [.start, .stopp] }
-        prüfen(auftrag.isCancelled && beendet)
+        // Der Beobachter zeichnet auch einen innerhalb von play() abgebrochenen
+        // Start und den zwingenden Stopp auf. Kein Abbruch bestätigt den Start.
+        prüfen(auftrag.isCancelled && !bestätigt)
         prüfen(ist == soll)
         prüfen(player == nil && schlüssel.isEmpty && sprecher == nil && lauf == nil)
     }
@@ -467,6 +482,72 @@ extension Vorleseauftrag {
     }
 }
 
+@MainActor
+private final class Wortkartenprobe {
+    private enum Phase { case active, inactive }
+    private var phase = Phase.active
+    private var stimme: String? = "de-CH"
+    private var status = ""
+    private let ton = Vorleseauftrag()
+''' + methoden + '''
+
+    func starten() async {
+        sprechen("warten")
+        await ton.aufBeginnWarten()
+        let zuerst = ton.letzterAuftrag
+        sprechen("warten")
+        precondition(zuerst != nil && zuerst == ton.letzterAuftrag && zuerst?.isCancelled == false)
+        precondition(status == "Ton wird vorbereitet …")
+        await ton.weiter()
+        await zuerst?.value
+        let a = await ton.startzahl()
+        precondition(a == 1 && status == "Ton gestartet")
+
+        // Gleicher Text nach dem ersten Start muss erneut abspielbar sein.
+        sprechen("warten")
+        await ton.letzterAuftrag?.value
+        let b = await ton.startzahl()
+        precondition(b == 2 && status == "Ton gestartet")
+
+        stimme = "fr-FR"
+        sprechen("warten")
+        await ton.aufBeginnWarten()
+        let vorher = ton.letzterAuftrag
+        sprechen("Andere Frage")
+        await vorher?.value
+        await ton.letzterAuftrag?.value
+        let c = await ton.startzahl()
+        precondition(vorher?.isCancelled == true && c == 1 && status == "Ton gestartet")
+
+        sprechen("warten")
+        await ton.aufBeginnWarten()
+        let offen = ton.letzterAuftrag
+        phase = .inactive
+        stoppen()
+        await offen?.value
+        await ton.letzterAuftrag?.value
+        sprechen("Noch einmal")
+        let d = await ton.startzahl()
+        precondition(offen?.isCancelled == true && d == 0 && status.isEmpty)
+
+        phase = .active
+        stimme = nil
+        sprechen("Ohne Stimme")
+        await ton.letzterAuftrag?.value
+        let e = await ton.startzahl()
+        precondition(e == 0 && status == "Keine passende Stimme. Lies den Ausdruck selbst.")
+    }
+}
+
+extension Vorleseauftrag {
+    fileprivate var letzterAuftrag: Task<Void, Never>? { auftrag }
+    fileprivate func weiter() async { await dienst.fortsetzen() }
+    fileprivate func startzahl() async -> Int { await dienst.starts() }
+    fileprivate func aufBeginnWarten() async {
+        while !(await dienst.wartet()) { await Task.yield() }
+    }
+}
+
 @main struct Probe {
     static func main() async {
         let dienst = Lesestimme()
@@ -475,6 +556,8 @@ extension Vorleseauftrag {
         await vortrag.doppeltipp()
         await vortrag.rueckmeldung()
         await vortrag.musikStart()
+        await Wortkartenprobe().starten()
+        print("Wortkarte mit Doppeltipp, Wiederholung, Sprachwechsel, Abbruch und fehlender Stimme bestanden")
         print("Reine Synthese, defekte Tonspur, zwei bestätigte Musikstarts und Abbruch ohne falsche Rückmeldung bestanden")
         withExtendedLifetime(vortrag) {}
         await Task.detached { await dienst.abgebrochen() }.value
@@ -483,6 +566,7 @@ extension Vorleseauftrag {
             await dienst.abbruch(weg, bei: .vorbereiten)
             await dienst.abbruch(weg, bei: .start)
         }
+        print("Abbruch vor der Synthese, Ersatz ohne Task-Abbruch und neun Abbrüche ohne Startbestätigung bestanden")
         print("4096 synchrone Puffer bytegenau, doppelter Endpuffer, 60 Sekunden und ein Sample über der Grenze bestanden")
         print("Zwei bestätigte Starts vor der Rückkehr des blockierten Schreibaufrufs bestanden")
         print("Puffer mit Einzelwert, Abschluss in beiden Reihenfolgen und neun Abbrüche bei Aufbau, Zurücksetzen, Vorbereitung und Start von Sprache und Klang bestanden")
