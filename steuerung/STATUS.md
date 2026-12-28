@@ -5,6 +5,10 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Messplan für das Reiseheft am 28. Dezember 2026
+
+Vor Beginn der Messungen sind [sieben Zahlenreihen und die gesonderte Speicherprüfung](../docs/lehrplan/betriebsmessung.md) festgelegt. Keine Messung, kein Gerätenachweis und keine Freigabe allein durch diese Festlegung. Der letzte lokal geprüfte Produktstand ist unten aufgeführt.
+
 ## Bruchwerkstatt mit Folgeaufgaben am 28. Dezember 2026
 
 Aktueller Produktstand [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.

@@ -1,0 +1,50 @@
+{
+  "fassung": "ChnobelBetrieb1",
+  "zweck": "Entwicklungsgrenzen vor der ersten Messung, ohne Freigabe",
+  "system": "iPadOS 18 oder neuer",
+  "testprofil": "Synthetisches Reiseheft, keine privaten Daten",
+  "reihen": {
+    "start": {
+      "einheit": "us",
+      "anzahl": 5,
+      "maximum": 8000000
+    },
+    "sichern": {
+      "einheit": "us",
+      "anzahl": 224,
+      "p95": 250000,
+      "maximum": 800000
+    },
+    "lesen": {
+      "einheit": "us",
+      "anzahl": 5,
+      "maximum": 1000000
+    },
+    "datei": {
+      "einheit": "Byte",
+      "anzahl": 1,
+      "maximum": 524288
+    },
+    "stimme": {
+      "einheit": "us",
+      "anzahl": 5,
+      "maximum": 5000000
+    },
+    "wiederholen": {
+      "einheit": "us",
+      "anzahl": 5,
+      "maximum": 1000000
+    },
+    "musik": {
+      "einheit": "us",
+      "anzahl": 5,
+      "maximum": 1000000
+    }
+  },
+  "arbeitsspeicher": {
+    "einheit": "Byte",
+    "anzahl": 5,
+    "maximum": 268435456,
+    "metrik": "XCTMemoryMetric für die Ziel-App bei zwei Wegwechseln, Spitzenwerte im xcresult gesondert prüfen"
+  }
+}
