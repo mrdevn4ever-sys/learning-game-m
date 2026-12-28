@@ -801,20 +801,44 @@ private struct Denkseite: View {
     @AccessibilityFocusState private var fokus: Bool
     private var a: Denkaufgabe { id.aufgabe }
 
-    private var ton: String {
-        if id.gebiet == .laut {
-            return id.schritt == 2
-                ? "Lies das Wort. Suche die Buchstaben für den letzten Laut."
-                : "Lies das Wort. Suche die Buchstaben für den ersten Laut."
-        }
-        if id.gebiet == .menge && id.schritt == 0 {
-            return "Wie viele Plättchen siehst du? Zähle von links nach rechts."
-        }
-        return a.frage.replacingOccurrences(of: "□", with: "Kästchen")
+    @State private var vortrag = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var fehlt = false
+    @State private var gestartet: String?
+    @State private var wartet: String?
+    private var ansage: Denkansage? { buch.ansage(id, beobachtet: beobachtet) }
+
+    private func stoppen() {
+        wartet = nil
+        gestartet = nil
+        vortrag.stoppe()
     }
 
-    private func vorlesen(_ text: String, _ name: String) -> some View {
-        Zielton(text: text, fach: .deutsch, freigegeben: true, kennung: "denk-ton-" + name) {}
+    @ViewBuilder private func vorlesen(_ text: String?, _ titel: String, _ name: String) -> some View {
+        if let stimme, let text, !text.isEmpty {
+            Button {
+                guard phase == .active, !vortrag.bearbeitet(text, stimmenID: stimme) else { return }
+                fehlt = false
+                gestartet = nil
+                wartet = name
+                vortrag.sprich(text, stimmenID: stimme, gestartet: {
+                    wartet = nil
+                    gestartet = name
+                }, fehlt: {
+                    wartet = nil
+                    fehlt = true
+                })
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("denk-ton-" + name)
+            if wartet == name || gestartet == name {
+                if wartet == name { Text("Die Stimme wird vorbereitet …").font(.callout) }
+                taste("Ton stoppen", aktion: stoppen).buttonStyle(.bordered)
+                    .accessibilityIdentifier("denk-stopp-" + name)
+            }
+        }
     }
 
     private func wahl(_ nummer: Int?) -> some View {
@@ -831,7 +855,10 @@ private struct Denkseite: View {
             }.frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
-        .accessibilityLabel(titel)
+        .accessibilityLabel(Text(nummer.flatMap { n -> String? in
+            guard let t = ansage, t.antworten.indices.contains(n) else { return nil }
+            return t.antworten[n]
+        } ?? titel))
         .accessibilityAddTraits(aktiv ? .isSelected : [])
     }
 
@@ -843,11 +870,13 @@ private struct Denkseite: View {
 
     @ViewBuilder private var hilfen: some View {
         if id.hilfen > 0 {
-            Text(a.tipp).font(.headline)
-            if id.hilfen > 1 { Text(a.teilschritt) }
-            if id.hilfen > 2 { Text(a.weg) }
-            let teile = [a.tipp, a.teilschritt, a.weg].prefix(id.hilfen)
-            vorlesen(teile.joined(separator: " "), "hilfe")
+            let teile = ansage?.hilfen ?? []
+            let texte = [a.tipp, a.teilschritt, a.weg]
+            ForEach(teile.indices, id: \.self) { i in
+                Text(texte[i]).font(i == 0 ? .headline : .body)
+                    .accessibilityLabel(Text(teile[i]))
+            }
+            vorlesen(teile.joined(separator: " "), "Hilfe hören", "hilfe")
         }
         if id.hilfen < 3 {
             let titel = ["Tipp öffnen", "Einen Schritt zeigen", "Lösungsweg zeigen"][id.hilfen]
@@ -862,13 +891,19 @@ private struct Denkseite: View {
                     .padding(12).background(.indigo.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
             }
             if id.gebiet == .wasser && id.schritt == 0 && !beobachtet {
-                Text("Vermute zuerst, was mit einem schweren Holzklotz und einer leichten Glasmurmel im Wasser passiert.")
+                Text(Denkansage.vermutung)
+                vorlesen(ansage?.auftrag, "Auftrag hören", "frage")
                 taste("Beobachtung ansehen") { beobachtet = true }.buttonStyle(.borderedProminent)
             } else {
                 Text(a.frage).font(.title3.bold())
+                    .accessibilityLabel(Text(ansage?.frageAmBildschirm ?? a.frage))
+                if let wort = ansage?.wort, let reihe = ansage?.buchstaben {
+                    Text(wort).font(.largeTitle.bold()).accessibilityLabel(Text(reihe))
+                }
                 Denkbild(id: id)
-                vorlesen((buch.runde(id).last.map { $0.anschluss + " " } ?? "") + ton, "frage")
+                vorlesen(ansage?.auftrag, "Aufgabe hören", "frage")
                 hilfen
+                vorlesen(ansage?.angebote, "Möglichkeiten hören", "wahl")
                 ForEach(a.antworten.indices, id: \.self) { wahl($0) }
                 wahl(nil)
                 if auswahl != nil || offen {
@@ -885,7 +920,7 @@ private struct Denkseite: View {
     @ViewBuilder private func ergebnis(_ beleg: Denkbeleg) -> some View {
         Text("Deine Rückmeldung " + beleg.text)
             .padding().background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
-        vorlesen(beleg.text, "beleg")
+        vorlesen(ansage?.rückmeldung, "Rückmeldung hören", "beleg")
         Text(a.frage)
         if let i = beleg.wahl { Text("Deine Wahl · " + a.antworten[i]).font(.headline) }
         Text("Zum Ausprobieren").font(.headline)
@@ -918,13 +953,33 @@ private struct Denkseite: View {
                 Text("Runde \(id.lauf) · Aufgabe \(id.schritt + 1) von 3")
                     .font(.headline).foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus)
+                if fehlt {
+                    Text("Gerade ist kein Ton verfügbar. Alle Aufgaben und Hinweise sind auch als Text da.")
+                        .font(.callout).accessibilityIdentifier("denk-ton-fehlt")
+                }
                 if id.abgegeben, let b = buch.runde(id).last { ergebnis(b) }
                 else { frage }
             }.padding().frame(maxWidth: 680, alignment: .leading)
         }
         .onAppear { fokus = true }
+        .task {
+            let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            fehlt = id == nil
+        }
+        .privacySensitive()
+        .opacity(phase == .active ? 1 : 0)
+        .accessibilityHidden(phase != .active)
+        .onDisappear { stoppen() }
+        .onChange(of: beobachtet) { stoppen() }
+        .onChange(of: id) { stoppen() }
         .onChange(of: phase) {
-            if phase != .active { auswahl = nil; offen = false }
+            if phase != .active {
+                stoppen()
+                auswahl = nil
+                offen = false
+            }
         }
     }
 }
@@ -1088,7 +1143,7 @@ private struct Denkbild: View {
                     .accessibilityLabel("Holzplatte an der Wasseroberfläche, Glaskugel am Boden.")
             }
         case .laut:
-            Text(["Schal", "Schumo", "Fisch"][schritt]).font(.largeTitle.bold()).accessibilityHidden(true)
+            EmptyView()
         }
     }
 }

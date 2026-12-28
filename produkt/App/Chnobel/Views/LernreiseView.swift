@@ -2022,7 +2022,7 @@ private struct Luzernfahrt: View {
                     .strokeBorder(aktiv ? Color.accentColor : Color.secondary.opacity(0.35), lineWidth: aktiv ? 3 : 1)
             }
         }
-        .multilineTextAlignment(.leading).buttonStyle(.plain).accessibilityLabel(Text(text))
+        .multilineTextAlignment(.leading).buttonStyle(.plain).accessibilityLabel(Text(Lernansage.fahrplan(text)))
         .accessibilityAddTraits(aktiv ? .isSelected : []).accessibilityIdentifier(id)
     }
 
@@ -2104,11 +2104,13 @@ private struct Luzernfahrt: View {
     @ViewBuilder private func unterwegs(_ f: Ausflug.Fahrt, _ h: Ausflug.Halt) -> some View {
         strecke(f)
         Text(h.aufgabe.frage).font(.title3.weight(.medium))
+            .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.frage)))
             .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("ausflug-frage")
-        ton(h.lesetext)
+        ton(Lernansage.fahrplan(h.lesetext))
         if h.hilfe {
             Label(h.aufgabe.tipp, systemImage: "lightbulb.fill")
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.tipp)))
                 .accessibilityIdentifier("ausflug-hilfe").id(Ziel.hilfe)
                 .accessibilityFocused($fokus, equals: .hilfe)
         } else if !h.bestätigt {
@@ -2124,6 +2126,7 @@ private struct Luzernfahrt: View {
         }
         if let text = h.rückmeldung {
             Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(Lernansage.fahrplan(text)))
                 .accessibilityIdentifier("ausflug-antwort").id(Ziel.ergebnis)
                 .accessibilityFocused($fokus, equals: .ergebnis)
             Button(f.position == 2 ? "Fahrt abschliessen" : "Zum nächsten Halt") { zug(.weiter) }
@@ -2179,11 +2182,15 @@ private struct Luzernfahrt: View {
                 if let w = h.wahl, let antwort = h.rückmeldung {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(h.aufgabe.ort).font(.headline)
-                        Text(h.aufgabe.frage)
+                        Text(h.aufgabe.frage).accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.frage)))
                         Text("Meine Wahl · " + h.aufgabe.antworten[w])
-                        if h.hilfe { Label(h.aufgabe.tipp, systemImage: "lightbulb.fill") }
-                        Text(antwort)
-                        Button("Halt \(i + 1) vorlesen") { stoppen(); lesen(h.lesetext) }
+                            .accessibilityLabel(Text("Meine Wahl. " + Lernansage.fahrplan(h.aufgabe.antworten[w])))
+                        if h.hilfe {
+                            Label(h.aufgabe.tipp, systemImage: "lightbulb.fill")
+                                .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.tipp)))
+                        }
+                        Text(antwort).accessibilityLabel(Text(Lernansage.fahrplan(antwort)))
+                        Button("Halt \(i + 1) vorlesen") { stoppen(); lesen(Lernansage.fahrplan(h.lesetext)) }
                             .buttonStyle(.bordered).controlSize(.large).disabled(!stimme)
                     }.padding().frame(maxWidth: .infinity, alignment: .leading)
                         .background(.background, in: RoundedRectangle(cornerRadius: 15))

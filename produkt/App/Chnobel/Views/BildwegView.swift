@@ -64,7 +64,9 @@ struct BildwegView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .onChange(of: wechsel) {
-                    scroll.scrollTo(ziel, anchor: ziel == .oben ? .top : .center)
+                    // Ein langer Tipp muss auch bei sehr grosser Schrift
+                    // von Anfang an lesbar sein. Die Mitte kann unterhalb liegen.
+                    scroll.scrollTo(ziel, anchor: ziel == .oben || ziel == .hilfe ? .top : .center)
                     fokus = ziel
                 }
             }
@@ -333,6 +335,7 @@ struct BildwegView: View {
                 .font(.headline).fixedSize(horizontal: false, vertical: true)
                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(k.tipp))
                 .accessibilityFocused($fokus, equals: .hilfe).id(Sprung.hilfe)
                 .accessibilityIdentifier("bildweg-hinweis")

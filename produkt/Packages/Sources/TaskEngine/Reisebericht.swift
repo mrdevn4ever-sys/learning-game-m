@@ -282,26 +282,11 @@ public extension Reisekarte {
     }
 
     static func sprechtext(_ text: String, fach: Reisefach) -> String {
-        guard fach == .mathematik else { return text }
-        var satz = text.replacingOccurrences(of: "'", with: "")
-        for (zeichen, wort) in [("= ?", "gleich wie viel?"), ("□", "Lücke"), ("+", "plus"), ("−", "minus"), ("=", "gleich"),
-                                ("÷", "geteilt durch"), ("×", "mal"), (" · ", " mal "), (" : ", " geteilt durch "),
-                                (" < ", " kleiner als "), (" > ", " grösser als "), ("cm²", "Quadratzentimeter"),
-                                ("mm²", "Quadratmillimeter"), ("km²", "Quadratkilometer"), ("m²", "Quadratmeter"),
-                                (" %", " Prozent")] {
-            satz = satz.replacingOccurrences(of: zeichen, with: wort)
+        switch fach {
+        case .mathematik: Lernansage.rechnung(text)
+        case .nmg, .bne: Lernansage.schweiz(text)
+        default: text
         }
-        satz = satz.replacingOccurrences(of: #"(\d+)/(\d+)"#, with: "$1 von $2 Teilen",
-                                         options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"Fr\. (\d+)\.(\d\d)"#, with: "$1 Franken und $2 Rappen",
-                                         options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"Fr\. (\d+)"#, with: "$1 Franken", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"\b(\d{1,2})[.:](\d\d) Uhr"#, with: "$1 Uhr $2", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"(\d+) cm\b"#, with: "$1 Zentimeter", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"(\d+) mm\b"#, with: "$1 Millimeter", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"(\d+) m\b"#, with: "$1 Meter", options: .regularExpression)
-        satz = satz.replacingOccurrences(of: #"(\d+) km\b"#, with: "$1 Kilometer", options: .regularExpression)
-        return satz.replacingOccurrences(of: #"(\d+) min\b"#, with: "$1 Minuten", options: .regularExpression)
     }
 
     var vorlesetext: String {

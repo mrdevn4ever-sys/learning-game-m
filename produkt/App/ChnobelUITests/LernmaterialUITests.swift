@@ -411,7 +411,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("bildweg-vorlage", app).label, "die Katze")
         XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
         tippe("bildweg-hilfe", app)
-        let tipp = finde("bildweg-hinweis", app).label
+        let tipp = neuerBildhinweis(app).label
         XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
         let tasten = (0..<3).map { "bildweg-wahl-\($0)" }
         let namen = tasten.map { finde($0, app).label }
@@ -447,7 +447,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bildweg-gruppe-0", app)
         tippe("bildweg-start-menge", app)
         tippe("bildweg-hilfe", app)
-        XCTAssertTrue(finde("bildweg-hinweis", app).label.contains("Zähle die Punkte"))
+        XCTAssertTrue(neuerBildhinweis(app).label.contains("Zähle die Punkte"))
         let stand = finde("bildweg-gezaehlt", app)
         XCTAssertEqual(stand.label, "Gezählt · 0")
         tippe("bildweg-punkt-0", app)
@@ -502,7 +502,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
         tippe("bildweg-hilfe", app)
         XCTAssertTrue(element("bildweg-hilfe", app).waitForNonExistence(timeout: 8))
-        let tipp = finde("bildweg-hinweis", app).label
+        let tipp = neuerBildhinweis(app).label
         XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
         tippe("bildweg-schliessen", app)
         XCTAssertTrue(element("bildweg-schliessen", app).waitForNonExistence(timeout: 8))
@@ -557,7 +557,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildweg-hinweis", app).exists)
         tippe("bildweg-hilfe", app)
         XCTAssertTrue(element("bildweg-hilfe", app).waitForNonExistence(timeout: 8))
-        let tipp = finde("bildweg-hinweis", app).label
+        let tipp = neuerBildhinweis(app).label
         XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
         XCTAssertFalse(element("bildweg-fehler", app).exists)
         XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
@@ -3244,6 +3244,8 @@ final class LernmaterialUITests: XCTestCase {
             }
         }
 
+        var enthältZiel: Bool { ziel != nil }
+
         var textanfangSichtbar: Bool {
             guard let ziel, let bereich, ziel.width > 0, ziel.height > 0 else { return false }
             let ausschnitt = bereich.intersection(seite ?? fenster).intersection(fenster)
@@ -3293,6 +3295,15 @@ final class LernmaterialUITests: XCTestCase {
         }
     }
 
+    @MainActor private func neuerBildhinweis(_ app: XCUIApplication,
+                                             file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        XCTAssertTrue(element("bildweg-hilfe", app).waitForNonExistence(timeout: 8), file: file, line: line)
+        let hinweis = element("bildweg-hinweis", app)
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 12), file: file, line: line)
+        sichtbarerAnfang("bildweg-hinweis", app, file: file, line: line)
+        return hinweis
+    }
+
     @MainActor private func sichtbarerAnfang(_ id: String, _ app: XCUIApplication,
                                              file: StaticString = #filePath, line: UInt = #line) {
         guard let bild = try? app.snapshot() else {
@@ -3319,9 +3330,13 @@ final class LernmaterialUITests: XCTestCase {
         private var vorwärts = true
         private var ohneAnker = 0
 
-        mutating func weiter(_ app: XCUIApplication, _ id: String, nachLabel: Bool = false) -> Bool {
+        mutating func weiter(_ app: XCUIApplication, _ id: String, nachLabel: Bool = false,
+                             bisVorhanden ziel: XCUIElement? = nil) -> Bool {
             guard let bild = try? app.snapshot() else { return false }
             let seite = Scrollbild(bild, id: id, nachLabel: nachLabel)
+            // Ein Blatt kann sich nach der ersten Abfrage noch aufbauen.
+            // Beim Freilegen verdeckter Tasten bleibt die Geste erforderlich.
+            if seite.enthältZiel, let ziel, ziel.exists { return false }
             ohneAnker = seite.anker.isEmpty ? ohneAnker + 1 : 0
             if (!zuletzt.isEmpty && seite.anker == zuletzt) || ohneAnker > 4 {
                 vorwärts = false
@@ -3337,7 +3352,7 @@ final class LernmaterialUITests: XCTestCase {
         var vorhanden = ziel.exists || ziel.waitForExistence(timeout: 5)
         var suche = Listensuche()
         for _ in 0..<12 {
-            if vorhanden || !suche.weiter(app, id) { break }
+            if vorhanden || !suche.weiter(app, id, bisVorhanden: ziel) { break }
             vorhanden = ziel.exists
         }
         if !vorhanden { vorhanden = ziel.waitForExistence(timeout: 7) }

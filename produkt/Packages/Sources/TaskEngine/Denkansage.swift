@@ -1,0 +1,101 @@
+/// Die Ansage ist eine flüchtige Lesefassung des aktuellen Blattes.
+/// Beim Vorlesen wird weder eine Wahl noch ein erfolgreicher Hörversuch gebucht.
+public struct Denkansage: Sendable {
+    public static let vermutung = "Vermute zuerst, was mit einem schweren Holzklotz und einer leichten Glasmurmel im Wasser passiert."
+    public let auftrag: String
+    public let frageAmBildschirm: String
+    public let antworten: [String]
+    public let hilfen: [String]
+    public let rückmeldung: String?
+    public let wort: String?
+
+    public var angebote: String? {
+        guard !antworten.isEmpty else { return nil }
+        let teile = antworten.enumerated().map { "Wahl \($0.offset + 1). \($0.element)." }
+        return teile.joined(separator: " ") + " Du darfst die Wahl auch offen lassen."
+    }
+
+    public var buchstaben: String? {
+        guard let wort else { return nil }
+        return "Buchstaben der Reihe nach. " + Self.buchstabieren(wort)
+    }
+
+    private static func buchstabieren(_ text: String) -> String {
+        text.uppercased().map { String($0) }.joined(separator: ", ")
+    }
+
+    fileprivate init(id: Denkkennung, verlauf: [Denkbeleg], beobachtet: Bool) {
+        let a = id.aufgabe
+        let vorher = id.schritt > 0 ? verlauf[id.schritt - 1].anschluss + " " : ""
+        let laut = id.gebiet == .laut
+        let warten = id.gebiet == .wasser && id.schritt == 0 && !beobachtet && !id.abgegeben
+        let fach: Reisefach = switch id.gebiet {
+        case .menge, .stelle, .gleich, .bruch: .mathematik
+        case .laut: .deutsch
+        case .wasser: .nmg
+        case .schleife: .informatik
+        }
+
+        func fassung(_ text: String) -> String {
+            if id.gebiet == .schleife {
+                return text.replacingOccurrences(of: "[", with: "Klammer auf. ")
+                    .replacingOccurrences(of: "]", with: ". Klammer zu")
+            }
+            let s = Reisekarte.sprechtext(text.replacingOccurrences(of: "□", with: "Kästchen"), fach: fach)
+            if id.gebiet == .bruch {
+                return s.replacingOccurrences(of: #"\bvon (\d+) Zentimeter\b"#, with: "von $1 Zentimetern",
+                                              options: .regularExpression)
+            }
+            return s
+        }
+
+        let frage: String
+        if warten {
+            frage = Self.vermutung
+        } else if laut && !id.abgegeben {
+            frage = id.schritt == 2
+                ? "Lies das Wort. Suche die Buchstaben für den letzten Laut."
+                : "Lies das Wort. Suche die Buchstaben für den ersten Laut."
+        } else if id.gebiet == .menge && id.schritt == 0 {
+            frage = "Wie viele Plättchen siehst du? Zähle von links nach rechts."
+        } else {
+            frage = fassung(a.frage)
+        }
+        frageAmBildschirm = frage
+        wort = laut && !id.abgegeben ? ["Schal", "Schumo", "Fisch"][id.schritt] : nil
+        auftrag = (id.abgegeben ? "" : vorher) + frage
+        if id.abgegeben, let beleg = verlauf.last {
+            let wahl = beleg.wahl.map { "Deine Wahl. " + a.antworten[$0] + ". " } ?? ""
+            rückmeldung = fassung(wahl + beleg.text + " " + a.auftrag)
+            antworten = []
+            hilfen = []
+        } else {
+            rückmeldung = nil
+            antworten = warten ? [] : a.antworten.map { text in
+                if laut { return Self.buchstabieren(text) }
+                if id.gebiet == .bruch {
+                    return fassung(text.replacingOccurrences(of: "1/3", with: "ein Drittel")
+                        .replacingOccurrences(of: "1/5", with: "ein Fünftel"))
+                }
+                return fassung(text)
+            }
+            var teile = [a.tipp, a.teilschritt, a.weg]
+            if laut && id.schritt == 2 {
+                teile[0] = "Sprich das Wort langsam. Was hörst du nach dem i?"
+                teile[2] = "Am Wortende steht die Gruppe S, C, H. Die drei kleinen Buchstaben stehen für einen Laut."
+            }
+            hilfen = warten ? [] : teile.prefix(id.hilfen).map(fassung)
+        }
+    }
+}
+
+public extension Denkbuch {
+    /// Eine ältere oder bereits abgelöste Kennung darf keine Hilfe oder
+    /// spätere Auflösung für die noch sichtbare Frage liefern.
+    func ansage(_ id: Denkkennung, beobachtet: Bool) -> Denkansage? {
+        guard id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse) else { return nil }
+        let bisher = runde(id)
+        guard bisher.count == id.schritt + (id.abgegeben ? 1 : 0) else { return nil }
+        return Denkansage(id: id, verlauf: bisher, beobachtet: beobachtet)
+    }
+}
