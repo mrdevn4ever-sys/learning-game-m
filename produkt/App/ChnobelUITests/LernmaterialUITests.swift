@@ -328,6 +328,14 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("karte-tonstand", app).exists)
         XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
         tippe("lernreise-tipp", app)
+        // Beim Sichern sowie nach dem Scrollen zum Tipp bleibt die
+        // Stopptaste ausserhalb der gesperrten Karteninhalte erreichbar.
+        let stopp = app.navigationBars.buttons["karte-ton-stopp"]
+        XCTAssertTrue(stopp.waitForExistence(timeout: 8))
+        XCTAssertEqual(stopp.label, "Ton stoppen")
+        XCTAssertTrue(stopp.isEnabled && stopp.isHittable)
+        XCTAssertEqual(app.buttons.matching(identifier: "karte-ton-stopp").count, 1)
+        stopp.tap()
         XCTAssertTrue(finde("karte-ton-tipp", app).exists)
         XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
         XCTAssertFalse(element("karte-tonstand", app).exists)
@@ -681,12 +689,32 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-suche", app)
         eingeben("lernsuche-frage", "MA.1.A.1.b", app)
         tippe("lernsuche-suchen", app)
-        tippe("lernsuche-text-MA.1.A.1.b", app)
-        XCTAssertTrue(finde("lernsuche-stelle-MA.1.A.1.b", app).label.contains("Enten"))
-        XCTAssertTrue(finde("lernsuche-quelle-MA.1.A.1.b", app).label.contains("Mathematik"))
+        let kopf = "lernsuche-text-MA.1.A.1.b"
+        let stelle = "lernsuche-stelle-MA.1.A.1.b"
+        let quelle = "lernsuche-quelle-MA.1.A.1.b"
+        XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
+        XCTAssertFalse(element(stelle, app).exists)
+        tippe(kopf, app)
+        XCTAssertTrue(finde(stelle, app).label.contains("Enten"))
+        XCTAssertTrue(finde(quelle, app).label.contains("Mathematik"))
+        XCTAssertEqual(finde(kopf, app).value as? String, "Geöffnet")
+        tippe(kopf, app)
+        XCTAssertTrue(element(stelle, app).waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(quelle, app).waitForNonExistence(timeout: 5))
+        XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
+        tippe(kopf, app)
+        XCTAssertTrue(finde(stelle, app).label.contains("Enten"))
+        XCTAssertTrue(finde(quelle, app).label.contains("Mathematik"))
         XCTAssertFalse(element("station-ergebnis", app).exists)
         tippe("lernsuche-neu", app)
         XCTAssertTrue(element("lernsuche-stelle-MA.1.A.1.b", app).waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(quelle, app).waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(kopf, app).waitForNonExistence(timeout: 5))
+        eingeben("lernsuche-frage", "MA.1.A.1.b", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
+        XCTAssertFalse(element(stelle, app).exists)
+        XCTAssertFalse(element(quelle, app).exists)
     }
 
     @MainActor func testZweiteAufgabeMitUebungswunschUndNeustart() {
@@ -771,12 +799,18 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-vorschlag", app)
         tippe("werk-kontrast", app)
         tippe("hell-feld-A1", app)
-        tippe("hell-wirkung-Für mich wirkt es ruhig.", app)
+        XCTAssertTrue(finde("hell-feld-A1", app).wait(for: \.label, toEqual: "Mein Bild · A1 · Hellgelb", timeout: 8))
+        let ruhig = "hell-wirkung-Für mich wirkt es ruhig."
+        tippe(ruhig, app)
+        XCTAssertTrue(finde(ruhig, app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-farbe-N", app)
+        XCTAssertTrue(finde("hell-farbe-N", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-feld-B1", app)
         XCTAssertTrue(finde("hell-feld-B1", app).wait(for: \.label, toEqual: "Mein Bild · B1 · Dunkelblau", timeout: 8))
+        XCTAssertTrue(finde(ruhig, app).wait(for: \.isSelected, toEqual: false, timeout: 8))
         XCTAssertFalse(finde("hell-pruefen", app).isEnabled)
         tippe("hell-wirkung-Für mich wirkt es lebhaft.", app)
+        XCTAssertTrue(finde("hell-wirkung-Für mich wirkt es lebhaft.", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-pruefen", app)
         let anfang = finde("hell-anfang", app).label
         XCTAssertTrue(anfang.contains("A1 und B1") && anfang.contains("lebhaft"))

@@ -171,17 +171,8 @@ struct LernsucheView: View {
     private var passendeTexte: some View {
         Section {
             ForEach(stellen) { fund in
-                DisclosureGroup {
-                    Text(fund.text).font(.title3).lineSpacing(4)
-                        .accessibilityIdentifier("lernsuche-stelle-" + fund.code)
-                    Text(fund.quelle).font(.footnote).accessibilityIdentifier("lernsuche-quelle-" + fund.code)
-                    Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
-                } label: {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(fund.titel).font(.headline)
-                        Text("\(fund.fach.titel) · \(fund.klasse). Klasse").font(.callout)
-                    }.frame(minHeight: 44)
-                }.accessibilityIdentifier("lernsuche-text-" + fund.code)
+                Lesetreffer(fund: fund)
+                    .id("stelle-\(nummer)-\(fund.code)")
             }
         } header: {
             Text("Passende Stellen zum Nachlesen")
@@ -400,6 +391,49 @@ struct LernsucheView: View {
         stellen = []
         bruchaufgabe = nil
         nummer += 1
+    }
+}
+
+/// Nur der Kopf schaltet den Text um. Quelle und Stimme bleiben eigene
+/// Elemente. Bei einer neuen Suche erhält jede Stelle eine neue Identität.
+@MainActor
+private struct Lesetreffer: View {
+    let fund: Lernsuche.Lesestelle
+    @State private var offen = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                offen.toggle()
+            } label: {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(fund.titel).font(.headline)
+                        Text("\(fund.fach.titel) · \(fund.klasse). Klasse").font(.callout)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 4)
+                    Image(systemName: offen ? "chevron.up" : "chevron.down")
+                        .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+            .accessibilityHint(Text(offen ? "Text und Quelle schliessen" : "Text und Quelle anzeigen"))
+            .accessibilityIdentifier("lernsuche-text-" + fund.code)
+            if offen {
+                Text(fund.text).font(.title3).lineSpacing(4)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lernsuche-stelle-" + fund.code)
+                Text(fund.quelle).font(.footnote)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lernsuche-quelle-" + fund.code)
+                Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {})
+                    .buttonStyle(.borderless)
+            }
+        }
     }
 }
 

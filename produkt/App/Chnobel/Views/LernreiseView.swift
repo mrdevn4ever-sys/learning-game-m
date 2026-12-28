@@ -196,6 +196,17 @@ struct LernreiseView: View {
                             .disabled(beschäftigt)
                             .accessibilityIdentifier("reisebuch-schliessen")
                     }
+                } else if status == .bereit, heft.runde?.karte != nil {
+                    // Das Heft sperrt neue Antworten während der Sicherung.
+                    // Die laufende oder vorgemerkte Stimme bleibt stoppbar.
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(action: stoppen) {
+                            Label("Ton stoppen", systemImage: "stop.circle")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel("Ton stoppen")
+                        .accessibilityIdentifier("karte-ton-stopp")
+                    }
                 }
             }
             .interactiveDismissDisabled(sitzung != nil && beschäftigt)
@@ -896,7 +907,7 @@ struct LernreiseView: View {
         Kartenkopf(karte: karte, runde: runde, stimmen: kartenstimmen, bereit: geprüft,
                    fehlt: wiedergabeFehlt, abspielen: { feld, id in
                        karteHören(feld, stimme: id, in: runde)
-                   }, anhalten: stoppen)
+                   })
             .id(karte.id)
         ForEach(karte.antworten.indices, id: \.self) { i in
             wahlKnopf(runde, karte, i)
@@ -1294,7 +1305,6 @@ private struct Kartenkopf: View {
     let bereit: Bool
     let fehlt: Bool
     let abspielen: (Kartenstimme.Feld, String) -> Void
-    let anhalten: () -> Void
     @State private var auswahl = false
 
     var body: some View {
@@ -1326,8 +1336,6 @@ private struct Kartenkopf: View {
                 }
                 if !bereit { Text("Stimmen werden gesucht.").font(.callout) }
                 if fehlt { Tonhinweis() }
-                Button("Ton stoppen", action: anhalten)
-                    .frame(minHeight: 44).accessibilityIdentifier("karte-ton-stopp")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
