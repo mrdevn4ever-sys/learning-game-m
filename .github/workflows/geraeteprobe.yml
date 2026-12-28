@@ -1,0 +1,39 @@
+name: Chnobel · Textinventar und offene Nachweise ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-textstellen-107c]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '393aefb7962a63e1a4586ad315e8d28c7bff4f3c'
+  STAND: '393aefb7962a63e1a4586ad315e8d28c7bff4f3c'
+jobs:
+  textstellen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '393aefb7962a63e1a4586ad315e8d28c7bff4f3c'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Quelltexte gegen Swift-Daten prüfen und zwei Ausgaben vergleichen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          cd "$GITHUB_WORKSPACE"
+          werkzeug="produkt/werkzeuge/lernreise/textinventar.py"
+          python3 -B -m unittest discover -s produkt/werkzeuge/lernreise -p test_textinventar.py -v
+          echo "WERKZEUG-TEXT-V1 $(git hash-object "$werkzeug")"
+          python3 "$werkzeug" "$STAND" 2026-12-28T10:05:35.829Z | tee "$RUNNER_TEMP/textinfo.log"
+          python3 "$werkzeug" "$STAND" 2026-12-28T10:05:35.829Z --zeilen | sha256sum | cut -d" " -f1 > "$RUNNER_TEMP/nachweis"
+          echo "ZEILEN-V1 $(cat "$RUNNER_TEMP/nachweis")"
+          grep -F "TEXTSTAND-V1 " "$RUNNER_TEMP/textinfo.log" | grep -Fq "$(cat "$RUNNER_TEMP/nachweis")"
+          test -z "$(git status --porcelain)"
