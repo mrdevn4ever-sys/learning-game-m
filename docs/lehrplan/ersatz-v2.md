@@ -23,3 +23,9 @@ Die Bedingungen der [Prüfrunden auf dem iPad](geraetecheck.md) gelten auch hier
 | Textiles und Technisches Gestalten, Klasse 5 | Den Zuschnitt als Block und in den Ecken vergleichen. Beim eigenen Entwurf drei Plätze oben und den mittleren Platz links belegen. Unten rechts muss die freie Fläche für zwei mal zwei Felder erhalten bleiben. |
 | Bewegung und Sport, Klasse 6 | Bei Ball in Zone 2 und Deckung in 4 die Ziele 1 und 3 in beiden Reihenfolgen prüfen. Beide Kombinationen müssen passen. Zwei gleiche Ziele und der Pass nach 4 müssen zurückgewiesen werden. |
 | Wechsel zwischen alten und neuen Runden | Eine frühere Technikrunde der Klasse 3 nach einer Pause fortsetzen. Im Archiv bleiben alte Texte und Wahlreihenfolgen erhalten. Nach Abschluss kommt die neue Fassung in der Fachrunde. Neue Wiederholungen bleiben beim gewählten Kanton und beim aktiven Katalog. |
+
+## Übungen ausserhalb des Auswahlplans · fac2679
+
+In [allen 25 Karten](praxisauftraege.md) steht unter «Selbst probieren» ein eigener Versuch mit Alternative, Beispiel und Transfer. Die [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/WerkstattpraxisTests.swift) gleichen die 25 Kennungen mit beiden Kantonsprofilen ab. Sie überprüfen die getrennte Ausgabe der 150 Textteile und bei neun Bewegungsaufgaben den Hinweis zur Begleitung. Öffnen, Vorlesen und Wechseln sind keine Leistungsmessung. [Lauf mit dem vollständigen Paketbestand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760).
+
+Die Begleitfassung enthält zusätzlich zu jeder Aufgabe einen Beobachtungshinweis und eine Tätigkeit, die getrennt geprüft werden muss. Das Versionenregister für die ursprünglichen Ersatzkarten bleibt erhalten. Die unabhängige Prüfung ist weiterhin offen.

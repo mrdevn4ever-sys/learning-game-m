@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Nachschlagen im Hausblatt und Bedienung am 28. Dezember 2026
+
+[Produkt fac2679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fac26790b5deca2503e6f70dbddda5f4bc6fb36b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-fac2679.md). Keine Freigabe.
+
+- Vom [Hausblatt](../docs/lehrplan/hausaufgaben.md) erreichen Kinder passende Wissenskarten und Quellen. Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) erkennt 32 weitere Wortformen und zusätzliche Wortstellungen bei Sprachfragen. Zitate und ein Sprachziel im falschen Schuljahr werden in den Pakettests getrennt geprüft.
+- [25 Versuche zum Selbermachen](../docs/lehrplan/praxisauftraege.md) mit einem anderen Weg, einem verdeckten Vergleich und einer weiteren Aufgabe sind im Bereich «Selbst probieren» erreichbar. Die Begleitfassung verlinkt 50 Fundstellen in zehn kantonalen Dokumenten.
+- [Vier praktische Darstellungen](../docs/lehrplan/auftragsbezug.md) für Gestalten 6 und Sport 4 zeigen die Wirkungen einer Wahl. Das Musikraster hat einen direkten Einstieg. Im Rechenheft bleibt der Ziffernblock beim Öffnen des Berichts im Hintergrund erhalten.
+- [1’490 Pakettests in 173 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361215326/job/161953373187) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 21’322 Zeichenketten in 313 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361482194) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-fac2679.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und sieben mit Unterbrechungen](../docs/lehrplan/ipadfolgen-fac2679.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Prüfheft und praktische Darstellungen am 28. Dezember 2026
 
 [Produkt b97c95e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b97c95e84d42bb49951c371a1246357863c3d202) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-b97c95e.md). Keine Freigabe.

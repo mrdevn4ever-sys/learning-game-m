@@ -558,3 +558,21 @@ Die [43 Prüfungen der Aufteilung und Nachprüfung](https://github.com/mrdevn4ev
 | 8 | 23 | 4 | 4 | 0 |
 | 9 | 23 | 4 | 5 | 2 |
 | Gesamt | 203 | 46 | 37 | 5 |
+
+## Hausblatt, Fragehilfe und praktische Aufgaben · fac2679
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fac26790b5deca2503e6f70dbddda5f4bc6fb36b) · [Prüfung der Zuordnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361215326/job/161953373187) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361482194) · [Neun Gruppen](ipadfolgen-fac2679.json)
+
+Der [Einzellauf auf 87b835d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508/job/161383125472) endete am 28. Dezember 2026 um 18.15 Uhr UTC mit Fehlern. Von [39 begonnenen Fällen](ipad-einzelproben-87b835d.json) bestanden 28, neun schlugen fehl und zwei wurden durch Zeitgrenzen unterbrochen. Die Auswertung der Laufzeitwarnungen scheiterte ebenfalls. Die [Nachprüfung](../../steuerung/werkzeuge/lernreise/ipadfolgen/einzelproben.py) vergleicht die 39 Kennungen mit den bisherigen 249 Einträgen. [Sechs weitere Tests](../../steuerung/werkzeuge/lernreise/ipadfolgen/test_einzelproben.py) prüfen unter anderem Doppelzählung, falsche Gruppe und erfundene Zeitwerte. Zusammen mit dem vorigen Abgleich sind jetzt 39 verschiedene Methoden mit früheren Fehlern und sieben mit wenigstens einer Unterbrechung verzeichnet. Eine Methode kann in beiden Mengen vorkommen. Die Aufteilung der neun Gruppen ist unverändert.
+
+| Weg | Am iPad prüfen |
+|---|---|
+| Gruppe 6, Ziffernblock | Nach der Hilfe jede Ziffer im Hoch- und Querformat erreichen. Bericht zweimal öffnen und zurückkehren. Auf dem iPad im Vollbild mit Standardschrift muss die Sieben unmittelbar bedienbar sein. Bei niedrigen oder schmalen Fenstern und sehr grosser Schrift den mitrollenden Block über die beiden Sprungtasten erreichen. Im Bericht darf der verdeckte Block keine Eingabe und keinen VoiceOver-Fokus erhalten. Die frühere Probe scheiterte beim Zugriff auf die Sieben nach der Rückkehr. |
+| Gruppe 9, Musik | «Zum Klangraster» zeigt die Überschrift «Acht Schläge» ohne Wischen. Die ganze Zeile der Vorlage ist antippbar. Wiedergabe starten, Status abwarten, stoppen und erst danach die Zeichen öffnen. Auch die Rückkehr aus dem Hintergrund und die Warnungen beim Vorlesen prüfen. |
+| Gruppen 3 und 4 | Die abgebrochene zweite Aufgabe mit Übungswunsch und Neustart sowie die Vermutung vor dem Befund im Forscherheft vollständig ausführen. |
+| Hausaufgaben | Nach dem Löschen «Mond» eintippen und nachlesen. Die Quelle nennt die NASA. Die Suchzeile enthält keinen Auftrag. Das Blatt zeigt bei Rückkehr den Auftrag ohne neue Sicherung. Während des Ladens den Fokus wechseln und die App unterbrechen. |
+| Sprachen und Vergleich | «Wie heisst auf Englisch die Katze?» in Luzern 3 aufrufen. Ergebnis und Quelle mit der anderen Wortstellung vergleichen. In der Kartenauswahl zuerst eine Liste filtern, dann die zweite. Die jeweils andere Auswahl bleibt bestehen. |
+| Gestalten 6 | Mondbilder vergleichen und in der zweiten Aufgabe die Breite von A ändern. B ist noch offen. Eine Prüfung ist erst nach beiden Wahlen möglich. «Selber machen» öffnen. Das Vergleichsbeispiel ist zunächst unsichtbar. Nach Wechsel zum anderen Weg muss es wieder verschwinden. Der offene Auswahlplan bleibt offen. Mit grosser Schrift und VoiceOver wiederholen. |
+| Sport 4 | Ein Schritt nach rechts und einer nach links führen zum Start. Im zweiten Bild bleiben beide Richtungen gleich, die Haltung ändert sich. Die eigene Wahl darf die Zeichnung nicht verändern. Begleitungshinweis und Frage nach dem Rückweg im Praxisauftrag prüfen. |
+
+Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52357041127/job/161939088191) fand zwei Abweichungen bei der Dativform und bei den Belegen nach einer höflichen Einleitung. Das Inventar lehnte fünf Methodennamen mit Umlauten ab. [Wiederholung nach Korrektur](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760). Der Apple-Lauf wartet in der Diagnosegruppe auf den vorherigen Lauf. Die erfolgreichen Paket- und Zuordnungsprüfungen ersetzen keine Geräteprüfung.

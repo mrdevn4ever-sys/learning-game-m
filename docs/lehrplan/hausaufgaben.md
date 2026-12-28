@@ -123,3 +123,17 @@ Die [iPad-Probe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) bee
 Auf dem [Schreibblatt](../../produkt/App/Chnobel/Views/Wertblatt.swift) die 6 wählen und bestätigen. Die Taste für die Rappen muss dann verfügbar sein. Nach der 2 fehlt noch eine Ziffer. Nach der 6 lässt sich 6.26 übernehmen. Beim Leeren der letzten Stelle darf der Wert nicht mehr verfügbar sein. Erst nach der Bestätigung der 5 ergibt sich 6.25. Die Antwort auf die Textfrage muss getrennt gewählt werden.
 
 Eine leere Zeichenfläche kann bei der Anzeige nochmals leer gemeldet werden. [Strichwechsel](../../produkt/Packages/Sources/InputKit/Stellenblatt.swift) ignoriert diese Wiederholung. Sobald es zuvor oder jetzt Striche gibt, reicht die Ansicht die Meldung weiter. Bei unveränderter Zeichnung prüfen die einzelnen Felder zusätzlich den bisherigen Inhalt. Das ausdrückliche Leeren bleibt unabhängig vom Meldungsfilter. Es gibt keinen Nachweis, dass die leere Meldung den früheren Gerätefehler ausgelöst hat.
+
+## Vom Auftrag zur Quelle und zurück · fac2679
+
+[Hausblatt](../../produkt/App/Chnobel/Views/HausaufgabenView.swift) · [Übergabe](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift) · [Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760)
+
+1. Das Kind tippt den Auftrag ein und wählt die Themensuche. Passende Lernseiten der eigenen Stufe bleiben als Thema wählbar. Bei einem Katalogtreffer erscheint zusätzlich der Weg zur Fragehilfe. Die freie Suche lässt sich auch mit leerem Feld öffnen.
+2. Die lokale Suche erhält für diese Abfrage den Auftrag, den Kanton und die Klasse. Entwürfe und Skizze bleiben auf dem Blatt. Die Zielseite bekommt feste Treffer und öffnet sich nur für den passenden Kanton und Jahrgang. Die Suchzeile bleibt leer. Es gibt keine automatische Sicherung.
+3. Mit «Zum Blatt» gelangt das Kind zurück. Eine Änderung am Auftrag oder am Schutzstatus verwirft die alte Zuordnung. Bei einem Profilwechsel passt die Zuordnung nicht mehr. Beim Wechsel in den Hintergrund wird eine laufende Abfrage verworfen.
+
+Bei «Zähle die Bücher auf dem Tisch» kennzeichnet «auf» den Ort. «Zähle drei Tiere auf» schlägt dagegen «nennen» vor. Ein neuer Satz ergänzt kein trennbares Verb des vorherigen Satzes. Die Auswahl bleibt freiwillig.
+
+«Was ist eine Blüte?» führt zur Karte über Bestäubung. Die Ausnahme gilt nur für hinterlegte Sachfragen mit dem Umlaut. Das Schutzsignal «ich blute» gilt weiterhin, auch als Zusatz im Auftrag oder in einem anderen Feld. Der Filter kann nicht alle persönlichen Daten oder Gefahren erkennen.
+
+Die Tests führen die 120 Begründungsfragen und 120 Irrtumsfragen in Luzern sowie die 240 gerichteten Kartenvergleiche in Bern über das Blatt. Sie prüfen auch Bild, Wortschatz, Textstellen, unbekannte Fragen, unerlaubte Übergaben und Korrekturvorschläge. Die Wirkung im Unterricht ist offen.

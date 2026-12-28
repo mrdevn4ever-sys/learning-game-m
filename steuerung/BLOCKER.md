@@ -1,5 +1,19 @@
 # Blocker
 
+## Entwicklungsstand fac2679 am 28. Dezember 2026
+
+[Produkt fac2679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fac26790b5deca2503e6f70dbddda5f4bc6fb36b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-fac2679.md)
+
+### Geräteprüfung
+
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361482194) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-fac2679.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und sieben mit Unterbrechungen](../docs/lehrplan/ipadfolgen-fac2679.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Der [frühere wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929) wurde in der Diagnosegruppe von GitHub ersetzt und hat kein positives Ergebnis. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52360185059/job/161949841760) belegen die Daten für Quellenübergabe, Sprachsuche und Vorschauen. Die [separate Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52361215326/job/161953373187) kontrolliert die Auftragsbezüge und die Aufteilung. Beim [Lauf auf 87b835d](../docs/lehrplan/ipad-einzelproben-87b835d.json) scheiterten unter anderem die Rückkehr zur Sieben und der Zugriff auf den Abspielknopf. Die beiden Änderungen, der Sichtschutz, die Bedienung mit grossen Schriften, die Sprachausgabe und die Rückkehr zum Entwurf sind am Gerät zu prüfen. Die früheren Fragen zum Rappenfeld, zur Bruchrechnung und zur englischen Mitteilung bleiben bis zu einem erfolgreichen Lauf ebenfalls offen.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-fac2679.md) bestanden. Zwei Vergleiche setzen den früheren App-Baum voraus, der dritte die historische Änderungsliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-fac2679.json) ergab 294, 274 und 263 weitere Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) fehlen. Für die 13 Kriterien fehlen insbesondere unabhängige Belege für fachliche Tiefe, Zugänglichkeit, Handschrift und Datenschutz.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für fac2679 vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand b97c95e am 28. Dezember 2026
 
 [Produkt b97c95e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b97c95e84d42bb49951c371a1246357863c3d202) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-b97c95e.md)

@@ -41,3 +41,7 @@ Die [erste Prüfung der neuen Modulauswahl](https://github.com/mrdevn4ever-sys/l
 | Gesamt | 171 | 46 | 11 | 2 |
 
 Ein Fall kann in einem Lauf scheitern und im anderen ohne Ergebnis bleiben. Die beiden letzten Spalten überschneiden sich. Teil vier enthält den Lesetipp mit zwei bestätigungspflichtigen Wiedergabestarts. Der [Ablauf und seine Gegenproben](../../steuerung/werkzeuge/lernreise/ipadfolgen/README.md) sind von der vollständigen Integrationsprüfung getrennt. Kein früheres Ergebnis wird auf die aktuelle Version angerechnet.
+
+## Bedienung der Vorlage · fac2679
+
+Der Weg «Zum Klangraster» führt zur Überschrift «Acht Schläge». Beim Abspielen einer Vorlage erscheint der Status zusammen mit «Ton stoppen» an der gewählten Spur. Ein erneutes Antippen führt zu keinem automatischen Sprung zum Ende aller drei Spuren. Die bestehende [Geräteprüfung](geraetecheck.md) verlangt die Erreichbarkeit der Vorlage und der Stopptaste vor dem nächsten Wischen. Die Darstellung bei grosser Schrift und der Ton auf dem iPad bleiben offen.
