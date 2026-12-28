@@ -616,7 +616,7 @@ extension Freifrage {
   "basis": "A",
   "beispiel": "Bei «Find the red ball» suche ich einen roten Ball. Die Farbe ist Rot.",
   "format": "Schreib nur das deutsche Farbwort.",
-  "frage": "Auf der Schatzkarte steht «Find the green box.» Du suchst eine Kiste. Welche Farbe hat sie? Ergänze auf Deutsch «Die Kiste ist …»",
+  "frage": "Auf der Schatzkarte steht «Find the green box.» Welche Farbe suchst du? Nenne auf Deutsch die Farbe allein oder ergänze «die … Kiste».",
   "grund": "«Green» bedeutet grün. Im Auftrag beschreibt es die Farbe der Kiste.",
   "hinweis": "Gelb heisst auf Englisch «yellow». Welches Farbwort steht auf der Karte vor «box»?",
   "passend": [
@@ -2441,7 +2441,7 @@ extension Freifrage {
   "basis": "A",
   "beispiel": "Von 5 bis 11 in zwei Schritten sind es 3 je Schritt. Die nächste Marke ist 8.",
   "format": "Schreib die Nummer der Marke in Ziffern.",
-  "frage": "Ein gezeichneter Lift fährt in jedem Bild gleich weit nach oben. Im ersten Bild steht er bei Marke 6, im fünften bei Marke 22. Die Zahlen steigen nach oben. Bei welcher Marke steht er im zweiten Bild?",
+  "frage": "Ein Lift fährt von Bild zu Bild gleich weit hinauf. Die Marken 1, 2, 3 und so weiter folgen nach oben in gleichen Abständen. In Bild 1 ist er bei Marke 6, in Bild 5 bei Marke 22. Bei welcher Marke ist er in Bild 2?",
   "grund": "22 minus 6 ergibt 16. Vier Schritte sind je 4 lang. Nach dem ersten Schritt steht der Lift bei 6 plus 4, also 10.",
   "hinweis": "Du hast die Länge eines Schritts. Bei welcher Marke beginnt er?",
   "passend": [
@@ -2498,7 +2498,7 @@ extension Freifrage {
   "basis": "A",
   "beispiel": "Ein Stand von 3 Kästchen ist breiter als einer von 1 Kästchen.",
   "format": "Schreib den Namen des Kindes.",
-  "frage": "Pia und Tim planen je ein Schild aus Papier. Bei Pia haben die Füsse des Schilds 2 Kästchen Abstand. Bei Tim sind es 4. Wer plant den breiteren Stand?",
+  "frage": "Pia und Tim zeichnen je ein Schild. Alle Kästchen auf ihren Plänen sind gleich gross. Bei Pia sind die beiden Füsse des Schilds 2 Kästchen auseinander, bei Tim 4. Wer zeichnet den breiteren Stand?",
   "grund": "Bei Tim liegen die Füsse des Schilds 4 Kästchen auseinander. Das ist mehr als bei Pia mit 2 Kästchen.",
   "hinweis": "Bei Pia liegen nur 2 Kästchen zwischen den Füssen. Vergleiche das mit 4.",
   "passend": [

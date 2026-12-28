@@ -78,6 +78,61 @@ struct TagesfolgeTests {
         return h
     }
 
+    @Test func offeneKorrekturUndLetzterAbschlussBleibenGetrennt() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        var h = try ersteKurzantwort()
+        let vorher = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+        let id = h.freiheft.nächste(ziel, ort: .luzern)
+        guard case .erkannt(let falsch) = w.frage.prüfen("5"),
+              case .erkannt(let richtig) = w.frage.prüfen("1") else {
+            Issue.record("Billettaufgabe fehlt")
+            return
+        }
+        try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: 86_471) == true)
+        try #require(h.anwenden(.freiversuchV1(id, .abgeben(falsch)), zeit: 86_472) == true)
+        let offen = try #require(h.tagesideen([w], jetzt: 86_472).first)
+        #expect(offen.grund.contains("Korrektur ist noch offen") && offen.art == .einstieg)
+        #expect(offen.wiederaufnahme == vorher && vorher.grund.contains("passte"))
+        try #require(h.anwenden(.freiversuchV1(id, .abgeben(richtig)), zeit: 86_473) == true)
+        let danach = try #require(h.tagesideen([w], jetzt: 86_473).first)
+        #expect(!danach.grund.contains("noch offen") && !danach.fällig)
+        #expect(danach.wiederaufnahme?.ab == 172_873 && danach.wiederaufnahme?.teil == .wiederholen)
+        #expect(danach.wiederaufnahme?.grund.contains("wich ab") == true)
+    }
+
+    @Test func andereFreieAnwendungZaehltAuchNachFreigabeImZweitenKanton() throws {
+        var h = try ersteKurzantwort()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 80) == true)
+        let fremd = h.zieljournal.nächste(ziel, .anwenden)
+        try #require(h.anwenden(.zielwegV1(fremd, .beginnen), zeit: 81) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 82) == true)
+        let plan = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+        #expect(plan.teil == .wiederholen && plan.fällig && plan.belegtIn == nil)
+        let hier = h.zieljournal.nächste(ziel, plan.teil)
+        try #require(h.anwenden(.zielwegV1(hier, .beginnen), zeit: 86_470) == true)
+        try #require(h.anwenden(.zielwegV1(hier, .abgeben(.tastatur(.ziel))), zeit: 86_471) == true)
+        #expect(h.tagesideen([w], jetzt: 86_471).first?.wiederaufnahme == nil)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 86_472) == true)
+        try #require(h.anwenden(.zielwegV1(fremd, .abgeben(.tastatur(.ziel))), zeit: 86_473) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 86_474) == true)
+        #expect(h.tagesideen([w], jetzt: 86_474).first?.wiederaufnahme == nil)
+    }
+
+    @Test func wennBeideAnwendungenBelegtSindBleibtDerKantonErkennbar() throws {
+        var h = try ersteKurzantwort()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 80) == true)
+        for teil in [Zielweg.Teil.anwenden, .wiederholen] {
+            let id = h.zieljournal.nächste(ziel, teil)
+            try #require(h.anwenden(.zielwegV1(id, .beginnen), zeit: 81) == true)
+        }
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 82) == true)
+        let plan = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+        #expect(plan.belegtIn == .bern && plan.fällig)
+        #expect(h.zieljournal.spur(ziel).offen.count == 2)
+    }
+
     @Test func fristZaehltAbBeginnUndErstEineBestaetigteAbgabeBeendetSie() throws {
         let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
         var h = try ersteKurzantwort()

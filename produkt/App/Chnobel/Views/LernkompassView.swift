@@ -363,29 +363,37 @@ struct TageszieleView: View {
 
     private func weiterüben(_ w: Tagesweg, _ plan: Tagesidee.Wiederaufnahme) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Nach deiner Kurzaufgabe", systemImage: "calendar.badge.clock")
+            Label("Deine letzte abgeschlossene Kurzaufgabe", systemImage: "calendar.badge.clock")
                 .font(.headline).accessibilityAddTraits(.isHeader)
-            if plan.fällig {
-                Text("Seit dem Abschluss ist laut Geräteuhr mindestens ein Tag vorbei.")
-                    .accessibilityIdentifier("tag-kurz-faellig")
-            } else if let t = plan.ab {
-                Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted() +
-                     " nach Geräteuhr. Du kannst auch gleich üben.")
-                    .accessibilityIdentifier("tag-kurz-termin")
+            if let ort = plan.belegtIn {
+                Text("Die passende Übung ist in " + ort.rawValue + " offen. Schliesse sie dort ab. Hier kannst du inzwischen ein Tagesziel wählen.")
+                    .accessibilityIdentifier("tag-kurz-belegt")
+                if plan.fällig {
+                    Text("Die Wiederholung hier bleibt fällig.")
+                }
             } else {
-                Text("Der Zeitabstand ist unklar. Du kannst frei üben.")
-                    .accessibilityIdentifier("tag-kurz-zeit-offen")
+                if plan.fällig {
+                    Text("Seit dem Abschluss ist laut Geräteuhr mindestens ein Tag vorbei.")
+                        .accessibilityIdentifier("tag-kurz-faellig")
+                } else if let t = plan.ab {
+                    Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted() +
+                         " nach Geräteuhr. Du kannst auch gleich üben.")
+                        .accessibilityIdentifier("tag-kurz-termin")
+                } else {
+                    Text("Der Zeitabstand ist unklar. Du kannst frei üben.")
+                        .accessibilityIdentifier("tag-kurz-zeit-offen")
+                }
+                Text(plan.grund).accessibilityIdentifier("tag-kurz-grund")
+                Button {
+                    auswahl = w.id
+                    besuch = .übung(w, plan.teil)
+                } label: {
+                    Label("Zum Übungsweg · " + plan.teil.titel, systemImage: plan.teil.symbol)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("tag-kurz-anders")
             }
-            Text(plan.grund)
-            Button {
-                auswahl = w.id
-                besuch = .übung(w, plan.teil)
-            } label: {
-                Label("Zum Übungsweg · " + plan.teil.titel, systemImage: plan.teil.symbol)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("tag-kurz-anders")
         }
         .padding(12)
         .background(w.frage.fach.farbe.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))

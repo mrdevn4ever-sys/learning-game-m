@@ -532,10 +532,10 @@ extension Klärung {
  {
   "fragen": [
    [
-    "Die Schatzkarte ist auf Englisch. Du ergänzt auf Deutsch «Die Kiste ist …» mit ihrer Farbe. Was schreibst du?",
+    "Auf der Karte steht ein englischer Auftrag. Du nennst die Farbe allein oder ergänzt «die … Kiste» auf Deutsch. Was sollst du eingeben?",
     "Ein deutsches Farbwort",
     "Den englischen Namen des Gegenstands",
-    "Im Satz steht schon, dass es eine Kiste ist. Es fehlt noch die Farbe in der Sprache des Satzes."
+    "Der Auftrag ist auf Englisch. Gesucht ist die Farbe der Kiste auf Deutsch. «Blau» steht allein, «blaue» passt in «die blaue Kiste»."
    ],
    [
     "«Find the blue cup.» «Cup» ist eine Tasse. Welches Wort im Auftrag nennt ihre Farbe?",

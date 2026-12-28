@@ -496,7 +496,7 @@
     "wahl": "Vielleicht"
   },
   {
-    "frage": "Die Schatzkarte ist auf Englisch. Du ergänzt auf Deutsch «Die Kiste ist …» mit ihrer Farbe. Was schreibst du?",
+    "frage": "Auf der Karte steht ein englischer Auftrag. Du nennst die Farbe allein oder ergänzt «die … Kiste» auf Deutsch. Was sollst du eingeben?",
     "optionen": [
       "Den englischen Namen des Gegenstands",
       "Ein deutsches Farbwort"

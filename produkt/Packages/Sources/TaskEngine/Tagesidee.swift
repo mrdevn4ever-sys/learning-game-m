@@ -10,6 +10,7 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     public let grund: String
     public struct Wiederaufnahme: Sendable, Equatable {
         public let teil: Zielweg.Teil
+        public let belegtIn: Reisekanton?
         public let ab: Int64?
         public let fällig: Bool
         public let grund: String
@@ -114,7 +115,8 @@ public extension Lernreise {
                         } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
                         else if b.hilfen == 0 && b.vorlesen { grund = "Die Antwort passte. Du hattest Vorlesen angefragt." }
                         else { grund = "Bei der Kurzaufgabe war ein Tipp oder Beispiel offen." }
-                        infos[id.ziel] = (.kurz, .einstieg, grund + " Probiere die Idee in kleinen Schritten.", nr)
+                        let aktuell = b.fertig ? "" : "Die Korrektur ist noch offen. "
+                        infos[id.ziel] = (.kurz, .einstieg, aktuell + grund + " Probiere die Idee in kleinen Schritten.", nr)
                     } else {
                         infos[id.ziel] = (.kurz, .knacknuss, "Dein erster Eintrag in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
                     }
@@ -172,11 +174,17 @@ public extension Lernreise {
     /// im selben Kanton. Auch eine abweichende Antwort ist ein Versuch.
     private func nachKurzaufgabe(_ b: Freiheft.Blatt, beginn: [Zielweg.Teil: Int64],
                                  jetzt: Int64) -> Tagesidee.Wiederaufnahme? {
-        guard let weg = Zielweg.finden(b.id.ziel),
-              let teil = weg.anwendung(nach: b.frage, zuerst: b.id.nummer.isMultiple(of: 2) ? .wiederholen : .anwenden)
-        else { return nil }
+        guard let weg = Zielweg.finden(b.id.ziel) else { return nil }
+        let teile = weg.anwendungen(nach: b.frage, zuerst: b.id.nummer.isMultiple(of: 2) ? .wiederholen : .anwenden)
+        guard let erster = teile.first else { return nil }
         let ab = freiheft.nächsterTag(b, jetzt: jetzt)
-        if let ab, let start = beginn[teil], start >= ab { return nil }
+        // Der andere passende Teil zählt auch dann noch, wenn ein im
+        // zweiten Kanton offener Versuch inzwischen abgeschlossen wurde.
+        if let ab, teile.contains(where: { (beginn[$0] ?? 0) >= ab }) { return nil }
+        let offen = zieljournal.spur(b.id.ziel).offen
+        let frei = teile.first { (offen[$0]?.kanton ?? kanton) == kanton }
+        let teil = frei ?? erster
+        let belegtIn = frei == nil ? offen[erster]?.kanton : nil
         let grund: String
         if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
             grund = "Bei der Rückfrage zum Auftrag wich deine Wahl ab. Beschreibe zuerst, was du suchst."
@@ -190,10 +198,12 @@ public extension Lernreise {
             grund = "Deine erste Kurzantwort wich ab. Lies die andere Aufgabe und sage, was gesucht ist."
         } else if b.hilfen > 0 {
             grund = "Bei der Kurzaufgabe war eine Hilfe offen. Wähle bei Bedarf wieder einen Tipp."
+        } else if b.vorlesen {
+            grund = "Du hast Vorlesen angefragt. Schau dir die andere Aufgabe in Ruhe an."
         } else {
             grund = "Deine erste Kurzantwort passte. Wie gehst du bei einer anderen Aufgabe vor?"
         }
-        return .init(teil: teil, ab: ab, fällig: ab.map { $0 <= jetzt } ?? false, grund: grund)
+        return .init(teil: teil, belegtIn: belegtIn, ab: ab, fällig: ab.map { $0 <= jetzt } ?? false, grund: grund)
     }
 }
 

@@ -3,6 +3,33 @@ import Testing
 @testable import TaskEngine
 
 struct FreifrageTests {
+    @Test func farbeStandUndLiftHabenAlleBenoetigtenAngaben() throws {
+        let schild = try #require(Freifrage.finden("technik-1-stoff-v1"))
+        let lift = try #require(Freifrage.finden("gestalten-5-vertiefung-film-v1"))
+        let farbe = try #require(Freifrage.finden("englisch-3-farbe-v1"))
+        #expect(schild.frage.contains("gleich gross") && schild.frage.contains("Kästchen"))
+        #expect(lift.frage.contains("1, 2, 3") && lift.frage.contains("gleichen Abständen"))
+        #expect(farbe.frage.contains("Farbe allein") && farbe.frage.contains("die … Kiste"))
+        let schritt = (22 - 6) / (5 - 1)
+        for (frage, lösungen) in [(schild, ["Tim"]), (lift, [String(6 + schritt)]),
+                                  (farbe, ["Grün", "gruen", "grüne", "gruene"])] {
+            for text in lösungen {
+                guard case .erkannt(let b) = frage.prüfen(text) else {
+                    Issue.record("Erwartete Antwort nicht erkannt")
+                    continue
+                }
+                #expect(b.passt && frage.gültig(b))
+            }
+        }
+        for (frage, antwort) in [(schild, "Pia"), (lift, "4"), (farbe, "gelbe")] {
+            guard case .erkannt(let b) = frage.prüfen(antwort) else {
+                Issue.record("Gegenbeispiel nicht erkannt")
+                continue
+            }
+            #expect(!b.passt && frage.hinweis(b) != nil)
+        }
+    }
+
     @Test func alleZieleBeiderKantoneUndDieZugehoerigenLernseiten() throws {
         var alle = Set<String>()
         var anzahl = 0

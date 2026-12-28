@@ -607,7 +607,7 @@
     "abschnitt": "englisch-3-farbe-v1",
     "basis": "A",
     "art": "wort",
-    "frage": "Auf der Schatzkarte steht «Find the green box.» Du suchst eine Kiste. Welche Farbe hat sie? Ergänze auf Deutsch «Die Kiste ist …»",
+    "frage": "Auf der Schatzkarte steht «Find the green box.» Welche Farbe suchst du? Nenne auf Deutsch die Farbe allein oder ergänze «die … Kiste».",
     "format": "Schreib nur das deutsche Farbwort.",
     "passend": [
       "grün",
@@ -2433,7 +2433,7 @@
     "abschnitt": "gestalten-5-vertiefung-film-v1",
     "basis": "A",
     "art": "zahl",
-    "frage": "Ein gezeichneter Lift fährt in jedem Bild gleich weit nach oben. Im ersten Bild steht er bei Marke 6, im fünften bei Marke 22. Die Zahlen steigen nach oben. Bei welcher Marke steht er im zweiten Bild?",
+    "frage": "Ein Lift fährt von Bild zu Bild gleich weit hinauf. Die Marken 1, 2, 3 und so weiter folgen nach oben in gleichen Abständen. In Bild 1 ist er bei Marke 6, in Bild 5 bei Marke 22. Bei welcher Marke ist er in Bild 2?",
     "format": "Schreib die Nummer der Marke in Ziffern.",
     "passend": [
       "10"
@@ -2490,7 +2490,7 @@
     "abschnitt": "technik-1-stoff-v1",
     "basis": "A",
     "art": "wort",
-    "frage": "Pia und Tim planen je ein Schild aus Papier. Bei Pia haben die Füsse des Schilds 2 Kästchen Abstand. Bei Tim sind es 4. Wer plant den breiteren Stand?",
+    "frage": "Pia und Tim zeichnen je ein Schild. Alle Kästchen auf ihren Plänen sind gleich gross. Bei Pia sind die beiden Füsse des Schilds 2 Kästchen auseinander, bei Tim 4. Wer zeichnet den breiteren Stand?",
     "format": "Schreib den Namen des Kindes.",
     "passend": [
       "Tim"
