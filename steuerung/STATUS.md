@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Kontrollfragen und Erklärungen am 28. Dezember 2026
+
+Aktueller Produktstand [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-ff556d5.md). Keine Freigabe.
+
+- In der [Gegenprobe](../docs/lehrplan/kontrollfragen.md) waren elf von 1’405 Fragen allein mit den angebotenen Antworten nicht eindeutig. 29 weitere wurden präzisiert. Für die geänderten Texte liegen erneute Wahlen ohne Schlüssel vor. Alle 1’405 einzeln veränderten Schlüssel fielen im Abgleich auf. Die offene KI-Prüfung belegt keine Lernwirkung.
+- [160 Erklärungen](../docs/lehrplan/antwortgruende-ff556d5.json) nach freier Eingabe und Wahl überprüft. Die Rückmeldung greift bei einer freien Eingabe auf die hinterlegte Erklärung zu. Bei Sprachwechseln gelten für 13 zitierte Übersetzungen und Vergleiche eigene Zuordnungen. Tatsächliche Wiedergabe und Aussprache am iPad sind offen.
+- Für beide Kantone ist die [Lehrplanansicht](../produkt/App/Chnobel/Views/PrimarstufenView.swift) auf dieselbe Kontrollfrage wie das Lernblatt umgestellt. Die App hält die [Fassung der Frage und die Reihenfolge der Wahl](../produkt/Packages/Sources/TaskEngine/Stationsjournal.swift) über eine Pause hinweg fest. Bei neuen Auswahlen ist die Position zufällig. Alte Einträge behalten ihre damalige Zuordnung. Die [Ablaufprüfungen](../produkt/Packages/Tests/TaskEngineTests/KontrollfrageTests.swift) umfassen beide Wahlen in beiden Reihenfolgen je Stationszuordnung und prüfen Textvorlagen für den Ton, Berichte und das erneute Laden.
+- [1’153 Pakettests in 132 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239219721/job/161544597526). 413 Swift-Dateien statisch geprüft. Die offenen Strichproben, 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. Drei der 554 ursprünglichen Prüfungen beanstanden den geänderten Quellstand.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565) mit 161 Oberflächen-, 40 Speicher- und sechs Tonfällen. Der vorherige Lauf bleibt getrennt. Die [14 früheren iPad-Fehler](../docs/lehrplan/geraetecheck.md), die unabhängigen Prüfungen und der verarbeitete interne TestFlight-Build brauchen weiterhin vollständige Nachweise.
+
 ## Hilfen zu allen zweiten Aufgaben am 28. Dezember 2026
 
-Aktueller Produktstand [8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-8fd9d2b.md). Keine Freigabe.
+Früherer Produktstand [8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-8fd9d2b.md). Keine Freigabe.
 
 - [Alle 1’405 zweiten Aufgaben](../docs/lehrplan/stationsweg.md) haben einen eigenen Hinweis und einen Teilschritt. Bei einer Änderung von Code oder Wortlaut darf die App kein früheres Beispiel anwenden. Der [Zusatzabgleich](../docs/lehrplan/wechselhilfen-8fd9d2b.json) prüft 2’810 verschiedene Texte, beide Kantonsregister und die Zahl der Aufträge je Fach und Klasse. 1’157 Aufgaben sind gemeinsam, je 124 sprachbezogene Aufträge gehören zum jeweiligen Kanton.
 - Die [Ablaufprüfungen](../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift) vergleichen bei allen Zuordnungen die sichtbaren Hinweise mit den Teilen für die Sprachausgabe. Hinzu kommen die Trennung der beiden Versuche beim erneuten Laden, fremde oder veraltete Zuordnungen, fehlende Felder, doppelte Codes und Beispiele mit konkreten Ausgangsdaten.

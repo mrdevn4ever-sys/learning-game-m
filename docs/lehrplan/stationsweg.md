@@ -1,6 +1,10 @@
 # Zweite Aufgabe und Wiederholung in den Lernstationen
 
-[Produktstand 8fd9d2b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027) · [Abgleich der Stationsquellen und Register](stationsabgleich-8fd9d2b.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
+[Produktstand ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) · [Abgleich der Stationsquellen und Register](stationsabgleich-ff556d5.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
+
+## Kontrollfrage vor dem zweiten Blatt
+
+[40 präzisierte Fragen](kontrollfragen.md) enthalten zum Beispiel die benötigten Spielregeln, Zahlen oder die Zettel am Kiosk. Eine neue Auswahl erhält beim ersten Öffnen eine zufällige Reihenfolge, die für diesen Versuch erhalten bleibt. Das Lehrplanverzeichnis zeigt die aktuelle Kontrollfrage. Die App ordnet den Vorlesetasten die zugehörigen Antworten zu. Alte Journale behalten die damalige Frage und die bereits geöffnete Antwortfolge.
 
 ## Ein zweiter Versuch mit verdecktem Vergleich
 
@@ -35,7 +39,7 @@ Die [1’405 Aufgaben](../../produkt/Packages/Sources/TaskEngine/Wechselhilfen.s
 
 ### Zuordnung zu den beiden Kantonsprofilen
 
-Die Zahlen in der Tabelle stehen für Aufträge mit jeweils zwei Hinweisen. Von den 1’281 Codes pro Kanton kommen 1’157 in beiden Profilen vor. Dazu kommen je 124 Aufträge für die beiden Fremdsprachen. Der [Abgleich der Hilfen](wechselhilfen-8fd9d2b.json) prüft die Git-Dateien, den genauen Aufgabentext, die Codes, die Titel und die Stationsklassen. Die Stufenlisten führen Zusammenleben und Umwelt fachübergreifend. Dafür gibt es hier keine zusätzliche Zählung.
+Die Zahlen in der Tabelle stehen für Aufträge mit jeweils zwei Hinweisen. Von den 1’281 Codes pro Kanton kommen 1’157 in beiden Profilen vor. Dazu kommen je 124 Aufträge für die beiden Fremdsprachen. Der [Abgleich der Hilfen](wechselhilfen-ff556d5.json) prüft die Git-Dateien, den genauen Aufgabentext, die Codes, die Titel und die Stationsklassen. Die Stufenlisten führen Zusammenleben und Umwelt fachübergreifend. Dafür gibt es hier keine zusätzliche Zählung.
 
 | Fach | Kanton | 1. | 2. | 3. | 4. | 5. | 6. | Total |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

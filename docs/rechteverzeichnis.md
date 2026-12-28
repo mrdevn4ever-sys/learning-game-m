@@ -213,3 +213,7 @@ Die [Bewegungsprobe](../steuerung/werkzeuge/lernreise/bewegung/README.md) verwen
 ## Eigener Weg in der zweiten Situation
 
 Die [Hinweise](../produkt/Packages/Sources/TaskEngine/Eigenweg.swift), Beschriftungen und Änderungen zu Briefwechsel und Zeichenfolgen im [Medienangebot](../produkt/inhalte/lernreise/parallel-medien-v1.json) sind für Chnobel formuliert. Der erneute Abruf verwendet vorhandene Aufgaben und die bereits im Projekt erzeugten Tonfolgen. Er übernimmt keine neuen externen Audio-, Bild- oder Textquellen. Unabhängige Prüfung offen.
+
+## Kontrollfragen und Hilfen zu den zweiten Aufgaben
+
+Die [2’810 Hinweise](../produkt/Packages/Sources/TaskEngine/Wechselhilfen.swift) und [40 Präzisierungen](../produkt/Packages/Sources/TaskEngine/Kontrollfrage.swift) sind eigene Texte zu den bestehenden Chnobel-Aufträgen. Auch die [160 neuen Rückmeldungen](../produkt/Packages/Sources/TaskEngine/Antwortgruende.swift) stammen aus diesem Projekt. Die [Antwortproben](lehrplan/kontrollfragen.md) verwenden ausschliesslich Projektinhalte und KI-generierte Prüfnotizen. Keine Aufzeichnungen von Personen und keine zusätzlichen Medien. Die getrennte Rechteprüfung bleibt offen.

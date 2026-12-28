@@ -1,0 +1,191 @@
+{
+  "stand": "ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a",
+  "art": "Text- und Registerabgleich der beiden Hilfen, keine fachliche Abnahme",
+  "datei": "produkt/Packages/Sources/TaskEngine/Wechselhilfen.swift",
+  "blob": "98ce0b32276356723e79c0fd3e7db2d4d8ef93af",
+  "sha256": "d137af9992c1b74e503942884dd5b0091cf4d999fdca4e3cc2336057dfd049cd",
+  "aufgaben": 1405,
+  "einzeltexte": 2810,
+  "markierteSprachabschnitte": {
+    "FS1E": 49,
+    "FS1F": 37,
+    "FS2E": 42,
+    "FS2F": 24
+  },
+  "freigabe": false,
+  "profile": {
+    "LU": {
+      "stufen": 1281,
+      "hinweise": 2562,
+      "paareJeKlasse": {
+        "BG": [
+          16,
+          15,
+          14,
+          14,
+          10,
+          9
+        ],
+        "BS": [
+          35,
+          35,
+          31,
+          33,
+          17,
+          15
+        ],
+        "D": [
+          35,
+          30,
+          22,
+          20,
+          21,
+          20
+        ],
+        "FS1E": [
+          0,
+          0,
+          21,
+          21,
+          8,
+          12
+        ],
+        "FS2F": [
+          0,
+          0,
+          0,
+          0,
+          36,
+          26
+        ],
+        "MA": [
+          42,
+          30,
+          27,
+          24,
+          29,
+          29
+        ],
+        "MI": [
+          6,
+          6,
+          3,
+          4,
+          14,
+          8
+        ],
+        "MU": [
+          28,
+          29,
+          19,
+          18,
+          17,
+          17
+        ],
+        "NMG": [
+          61,
+          62,
+          52,
+          51,
+          66,
+          59
+        ],
+        "TTG": [
+          14,
+          15,
+          9,
+          12,
+          8,
+          6
+        ]
+      }
+    },
+    "BE": {
+      "stufen": 1281,
+      "hinweise": 2562,
+      "paareJeKlasse": {
+        "BG": [
+          16,
+          15,
+          14,
+          14,
+          10,
+          9
+        ],
+        "BS": [
+          35,
+          35,
+          31,
+          33,
+          17,
+          15
+        ],
+        "D": [
+          35,
+          30,
+          22,
+          20,
+          21,
+          20
+        ],
+        "FS1F": [
+          0,
+          0,
+          20,
+          22,
+          10,
+          10
+        ],
+        "FS2E": [
+          0,
+          0,
+          0,
+          0,
+          34,
+          28
+        ],
+        "MA": [
+          42,
+          30,
+          27,
+          24,
+          29,
+          29
+        ],
+        "MI": [
+          6,
+          6,
+          3,
+          4,
+          14,
+          8
+        ],
+        "MU": [
+          28,
+          29,
+          19,
+          18,
+          17,
+          17
+        ],
+        "NMG": [
+          61,
+          62,
+          52,
+          51,
+          66,
+          59
+        ],
+        "TTG": [
+          14,
+          15,
+          9,
+          12,
+          8,
+          6
+        ]
+      }
+    }
+  },
+  "gemeinsameAufgaben": 1157
+}

@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand ff556d5 am 28. Dezember 2026
+
+Bei den 248 Fremdsprachenfragen wurden Vorlesetexte geprüft. Das lokale Stimmenangebot, der Fokus beim Sprachwechsel und die hörbare Reihenfolge bleiben am iPad zu prüfen. Die [offene Gegenprobe](../docs/lehrplan/kontrollfragen.md) umfasst die Kontrollfragen mit zwei Antworten. Welche weiteren korrekten freien Antworten Kinder verwenden würden, bleibt offen. Die Prüfung am Gerät muss insbesondere bei beiden Antwortfolgen, bei Ton und grosser Schrift sowie nach Wiederaufnahme einer alten Frage erfolgen. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565) für [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) und die [frühere Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) sind getrennte Läufe.
+
+[521 erhaltene und 839 zusätzliche Definitionen](../docs/lehrplan/erhaltung-ff556d5.json) sowie [193, 173 und 162 weitere Commits](../docs/lehrplan/vergleich-ff556d5.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Sperren der historischen Prüfung](../docs/lehrplan/betriebsnachweis-ff556d5.md) verlangen weiterhin eine externe Bindung von Quellen und Änderungen. Unabhängige Prüfung, getrennte Prüf- und Freigabeidentitäten, bestätigter Zugang zu App Store Connect, passendes Signierprofil, signiertes Archiv und Apple-Verarbeitung fehlen. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 8fd9d2b am 28. Dezember 2026
 
 Die [Zuordnung der 2’810 Hinweise](../docs/lehrplan/wechselhilfen-8fd9d2b.json) stimmt mit den 28 Stationsdateien und den zwei Registern überein. Eine unabhängige fachliche Prüfung der Verständlichkeit, des Schwierigkeitsgrads, der gesprochenen Fassungen und der Frage, ob ein Tipp eine Lösung vorwegnimmt, ist weiter erforderlich. Unterschiedliche Texte allein belegen keine Lernwirkung.

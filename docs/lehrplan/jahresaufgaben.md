@@ -100,3 +100,16 @@ Die Spalten LU und BE bezeichnen den bestehenden Teilbezug des verwandten [Kapit
 | 6 | Zusammenleben und Umwelt | Zwei Seiten für die Schulzeitung | bne-6-praxis-v1 | Thema | Thema |
 | 1 | Mathematik | Das volle Punkteheft | mathematik-1-zug-v1 | MA.1.A.3.b | MA.1.A.3.b |
 | 5 | Mathematik | Rahmen aus Schnur | mathematik-5-garten-v1 | MA.2.B.2.d | MA.2.B.2.d |
+
+## Abgleich der Auftragskennungen am 28. Dezember 2026
+
+Die [Einzelübersicht](auftragsabgleich-ff556d5.json) für [ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) vergleicht die 64 Jahresaufträge mit den 58 Fachanwendungen und den sechs fachübergreifenden Kapitelaufgaben. Zu jeder Kennung gibt es genau eine Entsprechung. Die Übersicht nennt den Bezug der Kapitelaufgabe. Die fachliche Eignung für den Jahresauftrag bleibt gesondert zu prüfen.
+
+| Klasse | 1 | 2 | 3 | 4 | 5 | 6 | Gesamt |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Luzern | 10 | 9 | 10 | 10 | 12 | 11 | 62 |
+| Deutschsprachiges Bern | 10 | 9 | 10 | 10 | 12 | 11 | 62 |
+
+Jeder Kanton hat 60 Fach- und Klassenkombinationen. In den Klassen 3 und 4 wird jeweils nur die erste Fremdsprache angeboten. Für die Papiereule in Klasse 3 ist das Kapitel ausschliesslich über das Thema Bildung für Nachhaltige Entwicklung verknüpft. Im Register wird dafür kein Stufencode ergänzt. Fünf andere fachübergreifende Kapitel nennen zusätzlich einen Teilbezug zu Natur, Mensch, Gesellschaft. Alle tatsächlich angegebenen Stufencodes sind im Register des jeweiligen Kantons enthalten.
+
+Der Abgleich umfasst ausserdem die [25 Ersatzkarten](ersatz-v2.md). Jede alte Kennung hat genau einen Nachfolger. Bei jeder neuen Karte sind Mitmachen und der eigene Versuch als getrennte Varianten eingetragen. Die 50 Varianten erhöhen die Zahl der Karten nicht.

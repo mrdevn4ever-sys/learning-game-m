@@ -156,3 +156,20 @@ Der [frühere Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 | Drei Karten | Fach Deutsch fehlte | Zum Raster scrollen. Verschiedene Fragen, Tipp und erneuter Einstieg wie bisher prüfen. | fachwahl.xcresult |
 
 Jeder der 14 Fälle erhält zusätzlich eine eigene Auswertung nach Testklasse und Methodenname. Ein fehlender, übersprungener oder mehrfach vorhandener Fall gilt dabei nicht als bestanden. Die Einzelprüfung bewertet nur den ausgewählten Knoten. Für den Gesamtlauf gelten weiterhin das vollständige Inventar und die gesonderte Kontrolle aller Laufzeitwarnungen. Die geänderten Wege müssen ausserdem mit grosser Schrift, VoiceOver und verkleinertem Fenster am iPad geprüft werden.
+
+## Kontrollfragen mit zwei Antwortfolgen
+
+Für die [geänderten Fragen](kontrollfragen.md) sind die folgenden Beobachtungen am Gerät offen. Verwende ausschliesslich ein künstliches Profil. Eine zufällige Folge kann mehrfach hintereinander gleich ausfallen. Das Auftreten beider Folgen gezielt über getrennte, lokal vorbereitete Testjournale prüfen.
+
+| Versuch | Beobachtung |
+|---|---|
+| Lehrplan für Erwachsene | Unter MI.1.2.a die Kontrollfrage mit den zwei Zetteln im Verzeichnis mit einem neuen Lernblatt vergleichen. Der Rückblick auf einen alten Versuch bleibt davon getrennt. |
+| Kiosk in Klasse 2, MI.1.2.a | Nach dem Forschungsauftrag die Kontrollfrage ohne Hilfe öffnen. Die rote und die graue Mitteilung vollständig im Lesefenster und über die Taste für die Kontrollfrage nachvollziehen. Vor der Wahl sind beide Antworttasten geschlossen. |
+| Dieselbe Auswahl nach Rückkehr | Beide Antwortmöglichkeiten anzeigen und die erste und zweite einzeln hören. Jede Taste muss den benachbarten Text lesen. Zum Auftrag zurückkehren, das Blatt schliessen, neu öffnen und die Positionen vergleichen. Die Farbe muss an derselben Stelle stehen. |
+| Bericht in beiden Reihenfolgen | Grau einmal oben und einmal unten bestätigen. Die Rückmeldung soll in beiden Fällen die graue Antwort nennen. Rot muss an beiden Stellen zum Vergleich führen. Bericht, Rückblick und Sprachausgabe mit der bestätigten Wahl vergleichen. |
+| Frühere Reise | In einer Kopie eines alten Testjournals mit bereits geöffneter Frage zum Auftrag zurückgehen. Der vorhandene Versuch behält die alte Formulierung. Ein ganz neuer Versuch verwendet die beiden Zetteltexte. |
+| Französisch in Bern, FS1F.1.C.1.a | Den französischen Teil und die deutsche Frage einzeln hören. Vorlesen mit einer fehlenden Stimme unterbrechen. Die geschriebene Vorlage bleibt erreichbar. Den ursprünglichen Wortlaut im Rückblick einer alten Abgabe prüfen. |
+| Spielregel und feste Rolle | Bei BS.4.B.1.3c das rechte Tor und bei NMG.5.1.f die Verbindung der Seilenden in grösster Schrift suchen. Beim Wechsel vom Hochformat in ein schmales Fenster dürfen Wählen, Bestätigen und Zurück nicht verdeckt sein. |
+| Sprachwechsel innerhalb eines Auftrags | In FS2E.3.C.1.a die französische Bitte in der Englischaufgabe und in FS2F.3.C.1.a das englische Beispiel in der Französischaufgabe abhören. «Wir sind müde» in FS2E.5.D.1.a soll deutsch klingen. Bei der Wahl muss das Gewählte hörbar sein. Bei freier Eingabe darf kein Satz behaupten, es sei etwas ausgewählt worden. |
+
+Die [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/KontrollfrageTests.swift) prüfen die Abfolge und die Textvorlagen. Für hörbare Aussprache, Fokus und Anzeige am Gerät ist gesonderte Beobachtung erforderlich.
