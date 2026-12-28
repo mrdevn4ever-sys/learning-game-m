@@ -49,3 +49,11 @@ In der Lernreise beendet eine neue gültige Antwort den Ton der alten Auswahl. D
 Die [Paketprüfungen](../../produkt/Packages/Tests/TaskEngineTests/KartenstimmeTests.swift) prüfen drei bestehende und jeweils fünf neue oder unzulässige Positionen mit positiver und negativer Startrückmeldung. Hinzu kommen Unterbrechung während des Speicherns, Wiederaufnahme und ein zweiter Wunsch zum gleichen Auftrag. Die [Wortkartenprobe](../../steuerung/werkzeuge/lernreise/stimmprobe.py) übernimmt beide Steuerungsmethoden aus dem Quelltext der Ansicht. Sie verwendet einen nachgebildeten Systemdienst mit verzögerter Antwort. Die Bedienung, das reale Gerät und die Hörbarkeit benötigen eigene Nachweise.
 
 Beim Lernen mit einer Karte ist «Ton stoppen» oben in der Werkzeugleiste erreichbar. Während das Reiseheft eine Wahl sichert, bleiben weitere Antworten gesperrt. Die Stopptaste liegt ausserhalb dieser Sperre. Der Elternbereich behält seine eigene Schaltfläche zum Schliessen.
+
+## Hilfen bei Englisch und Französisch
+
+In 48 Sprachlektionen sind auch «Mitmachen» und «Selbst probieren» über Lesetasten erreichbar. Bei einem Satz wie «Voici ma tante.» mit anschliessendem deutschem Auftrag kann das Kind beide Teile einzeln anhören. Beim Aufdecken eines Hinweises erscheint seine Lesetaste. Das gilt auch für den Vergleich. Bei fehlender Stimme bleibt die Lesefassung verfügbar.
+
+Die [Sprachteilung](../../produkt/Packages/Sources/TaskEngine/Lesestueck.swift) ist auf die redaktionellen Texte zugeschnitten. Deutsche Übersetzungen in Anführungszeichen werden anhand einer Liste kenntlich gemacht. Für die 51 Modulfragen der beiden Sprachen bleiben die vorgegebenen Stimmen für den Auftrag und die Antwortoptionen erhalten. Zusätzliche Lesetasten gelten für Hilfen, Begründungen, Beispiele und die kleinen Fragen nach der Abgabe. Sie erzeugen keine zusätzliche gespeicherte Tonangabe.
+
+[Vier Paketprüfungen](../../produkt/Packages/Tests/TaskEngineTests/LesestueckTests.swift) kontrollieren die Aufteilung, den unveränderten Wortlaut und die Sichtbarkeit der Hilfen in der Lernseite. [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529). Die Prüfung der Stimme, Aussprache und Unterbrechung am Gerät steht aus.

@@ -80,3 +80,13 @@ Die [64 Aufgaben](../../produkt/Packages/Sources/TaskEngine/Transferaufgabe.swif
 ## Nach einer Modulfrage weiterüben
 
 Unter Lernreise → [Meine Übungswege](uebungswege.md) ist jeder Abschnitt mit vier eigenen Fragen vertreten. Die letzte Modulwahl oder der verwendete Kartentipp kann einen Vorschlag begründen. Eine Übung erzeugt keine weitere Abgabe im Prüfheft. Offene Versuche und fällige Wiederholungen können zuerst erscheinen. Das Fach und der Abschnitt lassen sich selbst wählen.
+
+## Wo finde ich meine frühere Antwort?
+
+Unter «Lernchecks und Jahresbilanz» ein Fach und den Abschnitt öffnen. «Letzte bestätigte Wahl anschauen» zeigt die frühere Frage mit der eingereichten Antwort. Bei einer Abweichung folgen die passende Wahl, die Begründung und eine kleine Frage mit verdecktem Vergleich. Die Begründung für die eigene Wahl darf das Kind selbst auswählen. Das Heft leitet aus einem falschen Knopfdruck keine sichere Fehlerursache ab. «Diesen Abschnitt üben» führt zum zugehörigen Lernziel.
+
+- Für den [Rückblick](../../produkt/Packages/Sources/TaskEngine/Modulrueckblick.swift) gilt die damalige Reihenfolge der Knöpfe. Eine übersprungene Frage hat keine bestätigte Wahl und ersetzt die vorangehende Antwort nicht. Die Auswahl aus einem anderen Kanton wird für diese Rückschau nicht verwendet.
+- Ist dieselbe Frage gerade offen und noch unbeantwortet, bleibt der Vergleich verdeckt. Ist die Abgabe bereits erfolgt, öffnet die Pause die dazugehörige Rückmeldung.
+- Wiederholungen nach einer passenden Wahl ohne geöffneten Kartentipp erscheinen auch in [Heute wiederholen](wiederblick.md). Der Abstand steigt nur nach den Regeln des [Modulplans](../../produkt/Packages/Sources/TaskEngine/Modulplan.swift). Erreicht die Uhr den erwarteten Zeitpunkt nicht zuverlässig, erscheint keine behauptete Fälligkeit.
+
+[Prüfungen mit den 441 Fragen in den 120 kantonalen Lernpfaden](../../produkt/Packages/Tests/TaskEngineTests/ModulrueckblickTests.swift) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529) · [Ausstehende Geräteprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929)

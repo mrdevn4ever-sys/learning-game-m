@@ -140,3 +140,11 @@ Die [Einzelübersicht](auftragsabgleich-9c62e00.json) für [9c62e00](https://git
 Jeder Kanton hat 60 Fach- und Klassenkombinationen. In den Klassen 3 und 4 wird jeweils nur die erste Fremdsprache angeboten. Für die Papiereule in Klasse 3 ist das Kapitel ausschliesslich über das Thema Bildung für Nachhaltige Entwicklung verknüpft. Im Register wird dafür kein Stufencode ergänzt. Fünf andere fachübergreifende Kapitel nennen zusätzlich einen Teilbezug zu Natur, Mensch, Gesellschaft. Alle tatsächlich angegebenen Stufencodes sind im Register des jeweiligen Kantons enthalten.
 
 Der Abgleich umfasst ausserdem die [25 Ersatzkarten](ersatz-v2.md). Jede alte Kennung hat genau einen Nachfolger. Bei jeder neuen Karte sind Mitmachen und der eigene Versuch als getrennte Varianten eingetragen. Die 50 Varianten erhöhen die Zahl der Karten nicht.
+
+## Pläne zu Natur, Mensch, Gesellschaft
+
+In der 3. Klasse zeigen die zwei Skizzen denselben Korb. Die Schatten reichen vom Fuss vier Felder nach Westen und zwei nach Osten. Beim Busch nennt der zweite Hinweis nur den Wechsel der Richtung. Es gibt keinen erfundenen zweiten Messwert.
+
+In der 5. Klasse liegen die Gleise in beiden Plänen zwischen dem nördlichen und dem südlichen Bereich. Beim Vergleich der Dorfpläne hat jede Bibliothek zwei Reihen mit vier Kästchen. Die Deutung muss das Kind selbst finden.
+
+Die [acht Darstellungen](../../produkt/Packages/Sources/TaskEngine/Jahresplan.swift) tragen Beschreibungen für VoiceOver und die Vorlesefunktion. [Vier Paketprüfungen](../../produkt/Packages/Tests/TaskEngineTests/JahresplanTests.swift) vergleichen Aufgabentext, Planwerte, Zuordnung und Vorlesetext. [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529). Auf dem Gerät bleiben Anordnung, Vergrösserung und Aussprache zu prüfen.

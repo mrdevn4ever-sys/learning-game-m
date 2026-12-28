@@ -1,5 +1,9 @@
 # Was in den beiden Primarschulprofilen erreichbar ist
 
+## Alle Fächer nach Klasse und Kanton
+
+Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52354881407/job/161931653823) verwendet die Lernwege und Modulfragen aus [b97c95e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b97c95e84d42bb49951c371a1246357863c3d202) und die in den beiden Kantonslisten eingetragenen Blattnummern.
+
 ## Erneute Prüfung am 28. Dezember 2026
 
 Der [aktuelle Swift-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273349872/job/161655500451) zu [b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6) ergab 378 Lektionen, 60 Lernwege und 62 offene Anwendungen je Profil. Gemeinsame Lektionen werden einmal gezählt. Insgesamt sind es 390 Lektionen, 147 Teilziele und 64 offene Anwendungen. Die Reihenfolge der Fremdsprachen unterscheidet sich. Alle acht gezielt veränderten Kataloge wurden zurückgewiesen. Das eingebettete Register stimmt bei 414 Einträgen, davon 402 je Kanton, mit den Quellen überein. Diese Zählung belegt die Zuordnung. Der [volle Kompetenznachweis](abnahme.md) bleibt offen.

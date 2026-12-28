@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Prüfheft und praktische Darstellungen am 28. Dezember 2026
+
+[Produkt b97c95e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b97c95e84d42bb49951c371a1246357863c3d202) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-b97c95e.md). Keine Freigabe.
+
+- Die [Fachübersicht](../docs/lehrplan/fachuebersicht.md) enthält alle 120 kantonalen Lernwege mit Lektionen, Modulfragen, Stationen und den Verweisen der Jahresaufträge.
+- Die [Modulrückschau](../docs/lehrplan/pruefheft.md) zeigt den bestätigten Knopf und die passende Hilfe. [Heute wiederholen](../docs/lehrplan/wiederblick.md) führt zu fälligen Modulfragen, pausierten Tests und Übungswegen. Der [Lektionscheck](../docs/lehrplan/lektionschecks.md) verwendet beim Wiedereinstieg die jüngste Angabe. [Englisch und Französisch](../docs/lehrplan/kartenstimme.md) haben geteilte Lesetasten auch bei Hinweisen und Vergleichen.
+- Acht [Pläne in NMG 3 und 5](../docs/lehrplan/jahresaufgaben.md) und die [Vorschauen für Musik 5 und Sport 3](../docs/lehrplan/auftragsbezug.md) zeigen die Angaben zur Aufgabe und die eigene Auswahl. Die Rückmeldung zu einer Auswahl ersetzt keine Beobachtung der praktischen Ausführung.
+- [1’467 Pakettests in 169 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52354881407/job/161931653823) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 43 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 20’972 Zeichenketten in 311 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-b97c95e.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [37 Fehlermethoden und fünf Unterbrechungen aus früheren Läufen](../docs/lehrplan/ipad-zeitwerte-120.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Schreibfläche und nächste Eingabe am 28. Dezember 2026
 
 [Produkt 18b88f9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-18b88f9.md). Keine Freigabe.

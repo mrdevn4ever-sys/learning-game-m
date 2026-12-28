@@ -530,3 +530,31 @@ Der [nachträglich eingetroffene Mac-Lauf für c70145f](https://github.com/mrdev
 | 8 | 23 | 4 | 4 | 0 |
 | 9 | 23 | 4 | 5 | 2 |
 | Gesamt | 203 | 46 | 37 | 5 |
+
+## Prüfheft und praktische Darstellungen · b97c95e
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b97c95e84d42bb49951c371a1246357863c3d202) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929) · [Aufteilung](ipadfolgen-b97c95e.json) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529)
+
+Die folgenden Schritte erweitern sechs vorhandene Abläufe. Die Liste der UI-Identitäten bleibt gleich. Für diesen Stand ist der Gerätelauf offen.
+
+1. Nach dem Überspringen der ersten beiden Varianten in Mathematik 1 die Antwort mit zwei Halmen bestätigen. Nach dem Neustart im Prüfheft den damaligen Knopf und den Hinweis zur siebten Stelle suchen. Den Vergleich aufdecken und den Übungsweg zum selben Abschnitt öffnen.
+2. Im selben Fach eine Runde mit geöffneter Hilfe unterbrechen. Nach der Abgabe zur zweiten Frage gehen. Noch einmal pausieren und die Runde über «Heute wiederholen» öffnen. Es muss dieselbe zweite Frage ohne Lösung sichtbar sein.
+3. In der Reimlektion mehrere Angaben bestätigen. «Ich brauche noch einen Schritt» zuletzt wählen. Nach dem Neustart von der Liste und über das Prüfheft zu «Mitmachen» zurückkehren. Die Hilfe muss beim Öffnen verdeckt bleiben.
+4. In der dritten Klasse von Luzern nach Bern wechseln. In der französischen Familienlektion die Lesetasten für Versuch, Tipp und Vergleich kontrollieren. Zusätzlich am Gerät den Ton starten, den Vergleich zudecken und auf ein Ende der Wiedergabe achten.
+5. In Musik 5 zuerst nur den Schlussabstand kürzen. Die Punkte sollen noch keine gewählte Lautstärke vortäuschen. Danach «kleiner» wählen und die Verfügbarkeit der Prüfung kontrollieren.
+6. In Sport 3 die markierte Stelle und die Laufrichtung prüfen. Im neuen Versuch mit Kurve müssen die Felder nochmals offen sein.
+
+Die [43 Prüfungen der Aufteilung und Nachprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52354881407/job/161931653823) betreffen die Zuordnungen und die Auswertungsverfahren. Die früheren 37 Fehlermethoden und fünf Unterbrechungen lassen sich weiterhin ihren Gruppen zuordnen.
+
+| Teil | Oberfläche | Speicher und Ton | Mit früherem Fehler | Ohne Abschluss |
+|---:|---:|---:|---:|---:|
+| 1 | 22 | 13 | 4 | 1 |
+| 2 | 22 | 5 | 4 | 2 |
+| 3 | 21 | 4 | 3 | 0 |
+| 4 | 23 | 4 | 5 | 0 |
+| 5 | 23 | 4 | 4 | 0 |
+| 6 | 23 | 4 | 4 | 0 |
+| 7 | 23 | 4 | 4 | 0 |
+| 8 | 23 | 4 | 4 | 0 |
+| 9 | 23 | 4 | 5 | 2 |
+| Gesamt | 203 | 46 | 37 | 5 |
