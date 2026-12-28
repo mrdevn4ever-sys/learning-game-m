@@ -205,6 +205,15 @@ Der [gebundene Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/
 3. Mit VoiceOver und grösster Schrift Auswahlzustand, Bestätigung und Inhalt der vorgeschlagenen Seite kontrollieren. Nach einem Wechsel in den Hintergrund auf Überdeckung der privaten Inhalte achten. Bei einem provozierten Schreibfehler in einer Testkopie darf keine Erfolgsbestätigung erscheinen.
 4. Im gleichen Bildprofil zu Bern wechseln, anschliessend zu Luzern zurück. Im anderen Kanton dürfen die Luzerner Angaben nicht in der Liste erscheinen. Im geschützten Bericht müssen die ursprüngliche Klasse, der Kanton, die Angabe und der geöffnete Tipp erkennbar bleiben. Den freien Entwurf darf der Export nicht enthalten. Löschung nur im gewählten Testprofil prüfen.
 
+## Hilfe zur Antwortform · 02cf1e1
+
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) enthält zwei neue Fälle zur [Formübung](formuebung.md) im vollständigen Projekt und in der Fachprobe. Die Ausführung ist offen.
+
+1. **testAntwortformInHausaufgabeOhneAbgabeUeben** prüft das Beispiel nach «Fisch». Vor der Wahl darf keine Auflösung erscheinen. Nach «Mo» und Bestätigung soll die Erklärung die beiden Buchstaben unterscheiden. Zurück im Feld steht weiterhin «Fisch». Nach der eigenen Abgabe ist die angeforderte Hilfe erkennbar. Beim Schliessen verschwindet der Hausaufgabenversuch.
+2. **testAntwortformNachNeustartOhneEingabeUndOhneBeispielwahl** startet mit einer Zahl samt Einheit. Nach der Wahl die App beenden, neu öffnen und die private Eingabe prüfen. Das Beispiel darf dabei nicht erscheinen. Bei einem ausgeschriebenen Zahlwort erneut öffnen. Die alte Wahl ist verschwunden. Die bestätigte Kurzantwort muss den Hinweis auf die angeforderte Hilfe enthalten und der gewöhnliche Tipp bleibt geschlossen.
+
+Zusätzlich im geteilten Bildschirm mit grosser Schrift und VoiceOver prüfen, ob sich bei der Lampenreihe «3773» und «3 7 7 3» ohne Blick auf die Anzeige unterscheiden lassen. Bei einer unterbrochenen Speicherung darf die Übung im Prüfheft erst nach bestätigter Anforderung öffnen. Erneutes Öffnen soll keine zusätzliche Abgabe, keinen weiteren Tipp und keine Auswahl aus dem alten Beispiel erzeugen.
+
 ## Zwei Karten, zwei Belege · 4181e21
 
 Die [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210) enthält im vollständigen Testprojekt und in den Fachproben zwei neue Fälle zum [Kartenvergleich](kartenvergleich.md). Beide brauchen einen eigenen Befund im Ergebnis von Xcode.

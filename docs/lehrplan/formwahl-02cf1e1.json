@@ -1,0 +1,1345 @@
+{
+  "stand": "02cf1e13a70e16a7919afd994b459e879ea9e05a",
+  "gitBlob": "667fcd97419efcfa944c2612badf1a3b7d4e8a81",
+  "quelle": "produkt/inhalte/lernreise/formuebung-v1.json",
+  "verfahren": "Redaktionelle Modellwahl zwischen zwei zufällig angeordneten Eingaben pro Beispiel. Die Auflösung wurde vor der jeweiligen Wahl nicht angezeigt. Der erneute Durchgang umfasst alle veränderten Beispiele. Jeweils eine einzelne Vertauschung des richtigen Eintrags muss vom festgehaltenen Urteil abweichen. Keine unabhängige Abnahme.",
+  "format": [
+    "Index ab 0",
+    "Abschnitt",
+    "Frage",
+    "A",
+    "B",
+    "Wahl"
+  ],
+  "ursprünglicheBlobs": [
+    "62a3d3e7514fad5162287e6989883dcef433714a",
+    "44b42ba97c5d8cf515289d66cadd8b51294b8c5b",
+    "8ca5cd6022bf88b9495cc260408abb4db7c254e5"
+  ],
+  "antwortblobs": [
+    "2c5bd6fe475755cfd7af77c20b1a3c0a76334b95",
+    "d18d2a4c60e840b9e2f945dce452c2796d8f5e08",
+    "237ef812f0673c361fbd5ae0983f9cc7f719558c"
+  ],
+  "zweiteVorlage": "5ab2ddf81f202d089305e05b6b47a0dae6b1f693",
+  "erneutGeprüft": [
+    9,
+    31,
+    45,
+    79,
+    80,
+    83,
+    89,
+    118,
+    121,
+    131,
+    136,
+    138,
+    144
+  ],
+  "anfangs": {
+    "antworten": 147,
+    "ersteWahl": 73,
+    "zweiteWahl": 74,
+    "übereinstimmungen": 147,
+    "einzelneVertauschungenErkannt": 147
+  },
+  "nochmals": {
+    "antworten": 13,
+    "ersteWahl": 6,
+    "zweiteWahl": 7,
+    "übereinstimmungen": 13,
+    "einzelneVertauschungenErkannt": 13
+  },
+  "zuletzt": {
+    "antworten": 147,
+    "ersteWahl": 72,
+    "zweiteWahl": 75,
+    "übereinstimmungen": 147,
+    "einzelneVertauschungenErkannt": 147
+  },
+  "geänderteVorher": [
+    [
+      9,
+      "ma-4-reihen",
+      "Du wählst aus 7 Glacesorten und 2 Saucen je eine aus. Schreib die Anzahl der möglichen Paare als Zahl. Was passt?",
+      "14",
+      "7 × 2",
+      "A"
+    ],
+    [
+      31,
+      "englisch-3-farbe-v1",
+      "Auf dem Zettel steht «Find the black hat.» Welches einzelne deutsche Farbwort verrät dir, welche Farbe der Hut hat?",
+      "schwarz",
+      "black",
+      "A"
+    ],
+    [
+      45,
+      "franzoesisch-5-ville-zusatz",
+      "Im Spiel steht «Fais un pas en avant.» Ergänze «Mach einen Schritt …» mit einem einzigen deutschen Richtungswort. Was passt?",
+      "vorwärts",
+      "nach vorne",
+      "A"
+    ],
+    [
+      79,
+      "bne-1-nochmal-v1",
+      "Die rosa Kiste ist voll. Die braune Kiste ist leer. Wie nennst du nur die Farbe der leeren Kiste?",
+      "braun",
+      "die braune Kiste",
+      "A"
+    ],
+    [
+      80,
+      "bne-2-wunsch-v1",
+      "Enya sagt «Ich will klettern». Welches Wort passt in die Lücke im Satz «Enya will …»?",
+      "klettert",
+      "klettern",
+      "B"
+    ],
+    [
+      83,
+      "bne-3-platz-v1",
+      "Auf einem Schild steht «In diesem Garten stehen zwölf Sträucher». Welches Wort nennt die gezählten Pflanzen in der Mehrzahl?",
+      "Strauch",
+      "Sträucher",
+      "B"
+    ],
+    [
+      89,
+      "bne-6-konflikt-v1",
+      "Eine Gruppe hat die Turnhalle eine Dreiviertelstunde lang. Welche Eingabe nennt nur die Anzahl Minuten in Ziffern?",
+      "45",
+      "45 min",
+      "A"
+    ],
+    [
+      118,
+      "technik-2-plan-v1",
+      "Eine Tür ist im Plan neun Kästchen breit. Welche Eingabe zeigt die Breite mit einer einzigen Ziffer?",
+      "9 Kästchen",
+      "9",
+      "B"
+    ],
+    [
+      121,
+      "technik-3-weben-v1",
+      "Breite und schmale Bänder sollen sich abwechseln. Im Plan steht «breit, schmal, breit, breit». Wie gibst du den Platz des ersten Fehlers mit nur einer Ziffer an?",
+      "Platz 4",
+      "4",
+      "B"
+    ],
+    [
+      131,
+      "sport-1-richtung-v2",
+      "Ein Ball liegt vor der Kiste. Welches Wort sagt dir, auf welcher Seite der Kiste der Ball liegt?",
+      "vorne",
+      "hinten",
+      "A"
+    ],
+    [
+      136,
+      "sport-3-staffel-v2",
+      "Am Brunnen hängt das Schild mit der Nummer acht. Welche Eingabe nennt die Schildnummer mit genau einer Ziffer?",
+      "Schild 8",
+      "8",
+      "B"
+    ],
+    [
+      138,
+      "sport-4-vertiefung-freilauf-v1",
+      "Das Ziel liegt auf Feld neun. Wie gibst du die Feldnummer mit einer einzigen Ziffer an?",
+      "9",
+      "Feld 9",
+      "A"
+    ],
+    [
+      144,
+      "sport-6-teilung-v2",
+      "Eine Gruppe braucht mindestens sieben Zuspiele. Wie schreibst du die kleinste Anzahl mit nur einer Ziffer?",
+      "mindestens 7",
+      "7",
+      "B"
+    ]
+  ],
+  "aktuell": [
+    [
+      0,
+      "mathematik-1-paare-zusatz",
+      "Für 10 Puppen gibt es erst 7 Hüte. Jede braucht einen Hut. Schreib die fehlende Anzahl mit einer Ziffer. Was passt?",
+      "drei",
+      "3",
+      "B"
+    ],
+    [
+      1,
+      "ma-1-doppelt",
+      "Lea wohnt im achten Stock. Auf dem Knopf im Lift steht nur eine Ziffer. Welche Aufschrift passt?",
+      "8",
+      "Stock 8",
+      "A"
+    ],
+    [
+      2,
+      "mathematik-2-zehner-zusatz",
+      "Im Beutel sind 14 rote und 9 weisse Murmeln. Schreib die Gesamtzahl nur mit Ziffern. Was passt?",
+      "23 Murmeln",
+      "23",
+      "B"
+    ],
+    [
+      3,
+      "ma-2-doppelt",
+      "An jedem von zwei Armbändern hängen 7 Perlen. Schreib nur das Ergebnis in Ziffern. Was gibst du für beide Bänder zusammen ein?",
+      "7 + 7",
+      "14",
+      "B"
+    ],
+    [
+      4,
+      "mathematik-2-spiegel-zusatz",
+      "Von einem Kreuz bis zur Spiegellinie sind es 3 Kästchen. Schreib den Abstand vom Kreuz zu seinem Spiegelbild in Kästchen nur als Zahl. Was passt?",
+      "6 Kästchen",
+      "6",
+      "B"
+    ],
+    [
+      5,
+      "ma-3-reihen",
+      "40 Kinder bilden Gruppen mit je 5 Kindern. Schreib nur die Anzahl der Gruppen als Ziffer. Was passt?",
+      "acht",
+      "8",
+      "B"
+    ],
+    [
+      6,
+      "ma-3-summe",
+      "Ein Sandwich kostet Fr. 6.25. Nuri bezahlt 7 Franken. Im Feld «Rückgeld in Rappen» sind nur Ziffern erlaubt. Was trägt Nuri ein?",
+      "0.75",
+      "75",
+      "B"
+    ],
+    [
+      7,
+      "mathematik-3-raster-zusatz",
+      "Im Park zählt Ada 42 Enten und 17 Schwäne. Schreib nur mit Ziffern, wie viele Enten es mehr sind. Was passt?",
+      "42 − 17",
+      "25",
+      "B"
+    ],
+    [
+      8,
+      "mathematik-4-schaetzen-zusatz",
+      "Eine Wanderung hat zwei Etappen von 1370 m und 2475 m. Runde jede Länge auf Hunderter. Wie schreibst du die geschätzte Gesamtlänge in Metern nur mit Ziffern?",
+      "3900",
+      "etwa 3900",
+      "A"
+    ],
+    [
+      9,
+      "ma-4-reihen",
+      "Du wählst aus 7 Glacesorten und 2 Saucen je eine aus. Schreib die Anzahl der möglichen Paare nur mit Ziffern. Was passt?",
+      "7 × 2",
+      "14",
+      "B"
+    ],
+    [
+      10,
+      "ma-5-teilen",
+      "Zwei Fünftel von 55 Velos haben einen Korb. Schreib die Anzahl der Velos mit Korb in Ziffern. Was passt?",
+      "22",
+      "2/5",
+      "A"
+    ],
+    [
+      11,
+      "ma-5-umfang",
+      "Ein Draht ist 31 cm lang, ein anderer 17 cm. Wie gibst du die Gesamtlänge in Zentimetern als ganze Zahl ohne Einheit ein?",
+      "48",
+      "48 cm",
+      "A"
+    ],
+    [
+      12,
+      "ma-5-reihen",
+      "Im Quiz braucht Eda insgesamt 56 Punkte. Sie hat schon 33. Welche Eingabe zeigt nur die noch fehlende Punktzahl in Ziffern?",
+      "23",
+      "23 Punkte",
+      "A"
+    ],
+    [
+      13,
+      "mathematik-5-komma-zusatz",
+      "Der Zug fährt um 15.38 Uhr ab und kommt um 16.50 Uhr an. Wie schreibst du die ganze Fahrzeit nur als Anzahl Minuten?",
+      "72",
+      "1 h 12 min",
+      "A"
+    ],
+    [
+      14,
+      "ma-6-mittelwert",
+      "Drei Velotouren sind 13, 17 und 21 km lang. Schreib beim Median nur die Zahl der Kilometer. Was gehört ins Feld?",
+      "17",
+      "17 km",
+      "A"
+    ],
+    [
+      15,
+      "mathematik-6-plaene-zusatz",
+      "Auf der Hälfte eines 32 Quadratmeter grossen Beets wächst Lavendel. Wie gibst du die Fläche mit Lavendel in Quadratmetern nur mit Ziffern an?",
+      "16",
+      "16 m²",
+      "A"
+    ],
+    [
+      16,
+      "ma-6-reihen",
+      "Ein Album hat 250 Bilder. Davon sind 132 farbig und die übrigen schwarz-weiss. Wie schreibst du die Anzahl der Schwarz-Weiss-Bilder nur mit Ziffern?",
+      "118",
+      "250 − 132",
+      "A"
+    ],
+    [
+      17,
+      "ma-6-preise",
+      "Zwei Spiele kosten je 16 Franken. Liv bezahlt mit einer Hunderternote. Wie schreibt sie ihr Rückgeld in ganzen Franken nur mit Ziffern?",
+      "68",
+      "Fr. 68.–",
+      "A"
+    ],
+    [
+      18,
+      "deutsch-1-laute-zusatz",
+      "Sag «Mond» und «Milch». Welche Eingabe zeigt nur den ersten Buchstaben der beiden Wörter?",
+      "Mo",
+      "M",
+      "B"
+    ],
+    [
+      19,
+      "deutsch-1-silben-v1",
+      "Klatsche die Silben von «Hase». Wie schreibst du die Anzahl der Klatscher mit einer Ziffer?",
+      "2",
+      "Ha-se",
+      "A"
+    ],
+    [
+      20,
+      "deutsch-2-nomen-zusatz",
+      "Aus einem Hut werden viele. Ergänze «Am Haken hängen viele …» mit der Mehrzahl von «Hut». Welches Nomen passt?",
+      "Hüte",
+      "Hut",
+      "A"
+    ],
+    [
+      21,
+      "deutsch-2-ablauf-v1",
+      "«Bevor Jan das Brot isst, streicht er Butter darauf.» Ergänze «Zuerst … Jan Butter auf das Brot.» Welches einzelne Wort passt in die Lücke?",
+      "streicht er",
+      "streicht",
+      "B"
+    ],
+    [
+      22,
+      "deutsch-3-verb-v1",
+      "Lies «Im Zelt schläft Sara.» Welche Form des Verbs kannst du direkt aus diesem Satz abschreiben?",
+      "schläft",
+      "schlafen",
+      "A"
+    ],
+    [
+      23,
+      "deutsch-3-perspektive-v1",
+      "Zwei Spatzen erzählen gemeinsam von sich. Sie sagen «… sitzen auf dem Dach.» Welches Fürwort kommt an den Satzanfang?",
+      "Wir",
+      "Sie",
+      "A"
+    ],
+    [
+      24,
+      "deutsch-3-wortbau-v1",
+      "Ein Kind zeigt auf einen «Fussball». Welcher Eintrag nennt nur das Grundwort am Ende, ohne Artikel?",
+      "der Ball",
+      "Ball",
+      "B"
+    ],
+    [
+      25,
+      "deutsch-4-hinweis-v1",
+      "«Auf dem Sofa liegt ein violettes Kissen.» Antworte mit einem einzigen Farbwort. Welche Farbe hat das Kissen?",
+      "violett",
+      "Das Kissen ist violett.",
+      "A"
+    ],
+    [
+      26,
+      "deutsch-4-zeit-v1",
+      "«Das Licht ging aus. Jo … im Dunkeln.» Setze «sitzen» im Präteritum ein. Welches einzelne Wort fehlt?",
+      "sitzt",
+      "sass",
+      "B"
+    ],
+    [
+      27,
+      "deutsch-5-fakten-zusatz",
+      "«Am Zaun stehen achtzehn Sonnenblumen. Ich hätte gern zwanzig.» Wie schreibst du die Anzahl, die du jetzt nachzählen kannst, nur mit Ziffern?",
+      "18",
+      "achtzehn",
+      "A"
+    ],
+    [
+      28,
+      "deutsch-5-bezug-v1",
+      "Setze das fehlende Komma in «Ich lese bis das Licht ausgeht.» Welche Eingabe zeigt den ganzen Satz mit Komma und Punkt?",
+      "bis das Licht ausgeht.",
+      "Ich lese, bis das Licht ausgeht.",
+      "B"
+    ],
+    [
+      29,
+      "deutsch-6-quellen-zusatz",
+      "Im Kursplan steht «Werkraum». Später meldet die Leiterin «Der Kurs ist neu im Atelier.» Welche Eingabe nennt nur den gültigen Raumnamen?",
+      "Atelier",
+      "Der Kurs ist neu im Atelier.",
+      "A"
+    ],
+    [
+      30,
+      "deutsch-6-sicht-v1",
+      "«Ari trägt Gummistiefel. Wahrscheinlich springt er gleich in eine Pfütze.» Welches einzelne Wort zeigt, dass der zweite Satz eine Vermutung ist?",
+      "Wahrscheinlich springt er",
+      "Wahrscheinlich",
+      "B"
+    ],
+    [
+      31,
+      "englisch-3-farbe-v1",
+      "Auf dem Zettel steht «Find the black hat.» Das Farbwort heisst «schwarz». Wie ergänzt du «Ich suche den … Hut»?",
+      "schwarzen",
+      "schwarze",
+      "A"
+    ],
+    [
+      32,
+      "englisch-3-gruss-v1",
+      "Am Morgen triffst du deine Lehrerin. Wie sagst du «Guten Morgen» auf Englisch mit zwei Wörtern?",
+      "Morning",
+      "Good morning",
+      "B"
+    ],
+    [
+      33,
+      "englisch-4-zahl-v1",
+      "Im Rezept steht «We need twenty eggs.» Wie schreibst du die Anzahl der Eier nur mit Ziffern?",
+      "twenty",
+      "20",
+      "B"
+    ],
+    [
+      34,
+      "englisch-4-lage-v1",
+      "«The bag is next to the chair.» Ergänze auf Deutsch «Die Tasche liegt … dem Stuhl.» Welches einzelne Wort passt?",
+      "neben dem Stuhl",
+      "neben",
+      "B"
+    ],
+    [
+      35,
+      "englisch-5-help-zusatz",
+      "Bei einem Brettspiel liest du «Move two spaces backwards.» Welche Richtung gibst du mit einem einzigen deutschen Wort an?",
+      "nach hinten",
+      "rückwärts",
+      "B"
+    ],
+    [
+      36,
+      "englisch-5-days-zusatz",
+      "Auf dem Plakat steht «Concert on Tuesday». Du trägst nur den deutschen Wochentag in deinen Kalender ein. Was schreibst du?",
+      "Tuesday",
+      "Dienstag",
+      "B"
+    ],
+    [
+      37,
+      "englisch-6-ausnahme-v1",
+      "«The pool opens at nine every day except Monday.» Welche Eingabe nennt nur den deutschen Wochentag, an dem diese Regel nicht gilt?",
+      "ausser Montag",
+      "Montag",
+      "B"
+    ],
+    [
+      38,
+      "englisch-6-zeitfolge-v1",
+      "«First we packed our bags. Then we left.» Schreib nur das englische Verb der ersten Handlung genau wie im Text ab. Welche Form passt?",
+      "packed",
+      "pack",
+      "A"
+    ],
+    [
+      39,
+      "franzoesisch-3-gruss-v1",
+      "Ella stellt eine Frau vor. «C’est ma tante.» Ergänze «Das ist Ellas …» mit einem deutschen Wort. Welche Eingabe passt?",
+      "Tante",
+      "meine Tante",
+      "A"
+    ],
+    [
+      40,
+      "franzoesisch-3-animaux-zusatz",
+      "Auf dem Bild steht «un cheval brun». Das ist ein braunes Pferd. Welche Eingabe nennt nur den deutschen Tiernamen in der Einzahl ohne Farbe?",
+      "Pferd",
+      "braunes Pferd",
+      "A"
+    ],
+    [
+      41,
+      "franzoesisch-4-gout-zusatz",
+      "Léa sagt «J’aime les cerises.» Mit welchem einzelnen deutschen Wort nennst du die Früchte, die Léa mag?",
+      "Ich mag Kirschen.",
+      "Kirschen",
+      "B"
+    ],
+    [
+      42,
+      "franzoesisch-4-ecole-zusatz",
+      "Du hörst «Ouvre ton livre.» Das heisst «Öffne dein Buch.» Welcher Eintrag zeigt nur das französische Nomen ohne Begleiter?",
+      "ton livre",
+      "livre",
+      "B"
+    ],
+    [
+      43,
+      "franzoesisch-4-semaine-zusatz",
+      "Auf zwei Karten stehen «janvier» und «avril». Wie heisst der frühere Monat im selben Kalenderjahr auf Deutsch?",
+      "janvier",
+      "Januar",
+      "B"
+    ],
+    [
+      44,
+      "franzoesisch-5-menge-v1",
+      "Auf der Liste steht «vingt-trois ballons». Wie trägst du die Anzahl der Bälle nur mit Ziffern ein?",
+      "vingt-trois",
+      "23",
+      "B"
+    ],
+    [
+      45,
+      "franzoesisch-5-ville-zusatz",
+      "Du liest «Va tout droit.» Das heisst «Geh geradeaus». Welches Richtungswort passt in «Schau nach …»?",
+      "vorwärts",
+      "vorne",
+      "B"
+    ],
+    [
+      46,
+      "franzoesisch-6-verneinung-v1",
+      "«Pas de cours mercredi. Le cours a lieu jeudi.» Schreib nur den deutschen Wochentag auf. Wann findet der Kurs statt?",
+      "jeudi",
+      "Donnerstag",
+      "B"
+    ],
+    [
+      47,
+      "franzoesisch-6-meteo-zusatz",
+      "«Je reste à la maison parce qu’il grêle.» Ergänze «Ich bleibe zu Hause, weil es …» auf Deutsch. Welche Eingabe enthält nur das fehlende Verb?",
+      "es hagelt",
+      "hagelt",
+      "B"
+    ],
+    [
+      48,
+      "nmg-1-sinn-v1",
+      "Auf dem Zaun sitzen ein Spatz und eine Amsel. Im Gras hüpft ein Frosch. Schreib nur den Tiernamen. Wer sitzt beim Spatz?",
+      "Die Amsel sitzt beim Spatz.",
+      "Amsel",
+      "B"
+    ],
+    [
+      49,
+      "nmg-1-pflanze-v1",
+      "Am Vormittag ist die Rutschbahn nass. Am Nachmittag ist sie trocken. Welches Wort nennt die Tageszeit, zu der sie trocken ist?",
+      "trocken",
+      "Nachmittag",
+      "B"
+    ],
+    [
+      50,
+      "nmg-2-wasser-v1",
+      "Der erste Film beginnt um 15 Uhr, der zweite um 21 Uhr. Du brauchst nur die Stundenzahl für den zweiten Film. Welche Eingabe besteht nur aus Ziffern?",
+      "21 Uhr",
+      "21",
+      "B"
+    ],
+    [
+      51,
+      "nmg-2-karte-v1",
+      "Vom Turm gehst du über die Brücke zur Mühle und weiter zum Teich. Du gehst denselben Weg zurück. An welchem Ort kommst du nach dem Teich zuerst vorbei?",
+      "Brücke",
+      "Mühle",
+      "B"
+    ],
+    [
+      52,
+      "nmg-3-schatten-v1",
+      "Ein Band wird von 46 cm auf 26 cm gekürzt. Wie schreibst du nur die Anzahl der abgeschnittenen Zentimeter in Ziffern?",
+      "20 cm",
+      "20",
+      "B"
+    ],
+    [
+      53,
+      "nmg-3-beruf-v1",
+      "Die Bäckerei liefert dem Laden frische Zöpfe. Welches Wort nennt das Gebäck in der Mehrzahl?",
+      "Zöpfe",
+      "Zopf",
+      "A"
+    ],
+    [
+      54,
+      "nmg-3-zeit-v1",
+      "Das Foto vom Zirkus stammt aus dem Jahr 2008. Wie schreibst du das Jahr mit allen vier Ziffern?",
+      "2008",
+      "08",
+      "A"
+    ],
+    [
+      55,
+      "nmg-4-vergleich-v2",
+      "Maja prüft, ob ein Pendel mit längerer Schnur mehr Zeit für einen Schwung braucht. Welches Wort nennt die Länge, die Maja dafür verändert?",
+      "Schwungdauer",
+      "Schnurlänge",
+      "B"
+    ],
+    [
+      56,
+      "nmg-4-richtung-v1",
+      "Auf dem Plan ist Norden oben. Zum Zelt gehst du zuletzt nach unten. Du gehst denselben Weg zurück. Welches Wort nennt die Himmelsrichtung des ersten Schritts?",
+      "Norden",
+      "oben",
+      "A"
+    ],
+    [
+      57,
+      "nmg-4-gemeinde-v1",
+      "Der Elternrat plant einen Flohmarkt auf dem Dorfplatz. Welche Eingabe nennt die Gruppe, die den Flohmarkt organisiert?",
+      "Elternrat",
+      "Dorfplatz",
+      "A"
+    ],
+    [
+      58,
+      "nmg-5-quellen-v1",
+      "Ein alter Plan zeigt 79 Kastanienbäume im Park. Auf dem neuen Plan sind es 51. Welche Eingabe zeigt nur die Abnahme in Ziffern?",
+      "28",
+      "79 − 51",
+      "A"
+    ],
+    [
+      59,
+      "nmg-5-versuch-v1",
+      "Nur am Samstag lag Schnee auf der Wiese. Im Kalender steht dafür «Sa». Wie schreibst du diesen Wochentag aus?",
+      "Samstag",
+      "Sa",
+      "A"
+    ],
+    [
+      60,
+      "nmg-5-arbeit-v1",
+      "Suri verkauft eine Kette für 46 Franken. Die Perlen kosten sie 14 Franken. Wie schreibt sie den Rest in ganzen Franken ohne Einheit?",
+      "32 Fr.",
+      "32",
+      "B"
+    ],
+    [
+      61,
+      "nmg-6-versuchgrenze-v1",
+      "In Beet A zählst du im Mittel 52 Blüten pro Strauch, in Beet B 21. Wie gibst du den Unterschied pro Strauch nur in Ziffern an?",
+      "31",
+      "31 Blüten",
+      "A"
+    ],
+    [
+      62,
+      "nmg-6-mitreden-v1",
+      "Das Hallenbad öffnet um 6 Uhr und schliesst um 11 Uhr. Wie gibst du die Dauer in ganzen Stunden nur mit Ziffern an?",
+      "5",
+      "5 Uhr",
+      "A"
+    ],
+    [
+      63,
+      "informatik-1-muster-v2",
+      "Die Perlen sind immer abwechselnd rosa und grau. Du siehst «rosa, grau, rosa». Welche Farbe kommt jetzt?",
+      "rosa",
+      "grau",
+      "B"
+    ],
+    [
+      64,
+      "informatik-1-sortieren-v1",
+      "Ein Schal ist weich. Ein Stein ist hart. Nur weiche Dinge dürfen ins Nest. Welches Wort nennt das Ding, das ins Nest darf?",
+      "Schal",
+      "weich",
+      "A"
+    ],
+    [
+      65,
+      "informatik-1-vertiefung-ton-v1",
+      "Beim Pfiff hüpft der Hase. Im Satz «Der Hase … beim Pfiff» fehlt ein Wort. Welche Eingabe füllt nur die Lücke?",
+      "hüpft",
+      "Der Hase hüpft beim Pfiff.",
+      "A"
+    ],
+    [
+      66,
+      "informatik-2-medium-v1",
+      "Ein Bild zeigt einen Fuchs mit einem violetten Schal. Welche Antwort nennt nur die Farbe des Schals?",
+      "violett",
+      "ein violetter Schal",
+      "A"
+    ],
+    [
+      67,
+      "informatik-2-zeichen-v1",
+      "Ein Käfer krabbelt im Spiel fünf Felder und dann nochmals fünf Felder. Wie schreibst du die gesamte Anzahl Felder nur in Ziffern?",
+      "10",
+      "zehn",
+      "A"
+    ],
+    [
+      68,
+      "informatik-3-schleife-v1",
+      "Ein Roboter stempelt pro Runde fünf Blumen auf ein Blatt. Welche Eingabe zeigt nur die Anzahl Blumen nach fünf Runden in Ziffern?",
+      "25",
+      "5 × 5",
+      "A"
+    ],
+    [
+      69,
+      "informatik-3-quelle-v2",
+      "Elif erzählt, der Zoo habe die Geburt eines Zebras gemeldet. Wen nennt Elif als Quelle der Nachricht?",
+      "Zoo",
+      "Elif",
+      "A"
+    ],
+    [
+      70,
+      "informatik-4-pixel-v2",
+      "Für eine Trommel steht 7, für eine Glocke 3. Du hörst Glocke, Trommel, Trommel, Glocke. Wie schreibst du den Code mit vier Ziffern ohne Abstand?",
+      "3 7 7 3",
+      "3773",
+      "B"
+    ],
+    [
+      71,
+      "informatik-4-verzweigung-v1",
+      "Bei weniger als 15 Treffern siehst du ein Quadrat, ab 15 ein Fünfeck. Du hast 14 Treffer und schaffst noch einen. Welche Form siehst du jetzt?",
+      "Quadrat",
+      "Fünfeck",
+      "B"
+    ],
+    [
+      72,
+      "informatik-4-daten-v1",
+      "Deine Zeichnung heisst Rakete. Das Bildprogramm fügt die Endung png an. Wie lautet der ganze Dateiname mit Punkt und Endung?",
+      "Raketepng",
+      "Rakete.png",
+      "B"
+    ],
+    [
+      73,
+      "informatik-5-testfall-v1",
+      "Zwei Spielfiguren gehen nebeneinander her. Beim fünften Schritt biegt eine ab. Wie schreibst du die Nummer dieses Schritts als einzelne Ziffer?",
+      "5",
+      "Schritt 5",
+      "A"
+    ],
+    [
+      74,
+      "informatik-5-beleg-v1",
+      "Auf der Strichliste stehen 46 Besuche am Vormittag und 32 am Nachmittag. Welche Eingabe nennt die gesamte Zahl der Besuche nur in Ziffern?",
+      "78 Besuche",
+      "78",
+      "B"
+    ],
+    [
+      75,
+      "informatik-6-ausschnitt-v1",
+      "Im Schwimmklub geben 43 Kinder einen grünen Zettel ab und 23 andere einen weissen. Welche Eingabe zeigt nur in Ziffern, wie viele Kinder einen Zettel abgegeben haben?",
+      "66",
+      "43 + 23",
+      "A"
+    ],
+    [
+      76,
+      "informatik-6-bedingung-v1",
+      "Ein Zahlenschloss öffnet sich nur für die ganze Zahl zwischen 82 und 84. Welche Eingabe zeigt diese Zahl in Ziffern?",
+      "83",
+      "dreiundachtzig",
+      "A"
+    ],
+    [
+      77,
+      "informatik-6-schleifen-v1",
+      "Auf der Anzeige steht ME. Vorne kommt ein B dazu und hinten ein L. Wie schreibst du die neue Folge in Grossbuchstaben ohne Leerzeichen?",
+      "B ME L",
+      "BMEL",
+      "B"
+    ],
+    [
+      78,
+      "bne-1-reden-v1",
+      "Ava und Juri teilen den Znüni. Juri bringt das Brot mit. Welche Eingabe nennt nur den Namen des Kindes, das das Brot mitbringt?",
+      "Juri",
+      "Juri bringt das Brot mit.",
+      "A"
+    ],
+    [
+      79,
+      "bne-1-nochmal-v1",
+      "Die rosa Kiste ist voll. Die braune Kiste ist leer. Wie heisst das Farbwort der leeren Kiste, wenn es allein steht?",
+      "braun",
+      "braune",
+      "A"
+    ],
+    [
+      80,
+      "bne-2-wunsch-v1",
+      "Enya möchte klettern. Welches Wort passt in die Lücke im Satz «Enya will …»?",
+      "klettern",
+      "klettert",
+      "A"
+    ],
+    [
+      81,
+      "bne-2-tausch-v1",
+      "Fünf Kinder spielen gleichzeitig Federball. Jedes hat einen Schläger. Wie schreibst du die Zahl der Schläger in Ziffern?",
+      "fünf",
+      "5",
+      "B"
+    ],
+    [
+      82,
+      "bne-3-verpackung-v1",
+      "Am Freitag verteilt Irma 26 Stoffbeutel, am Samstag 21. Welche Eingabe nennt nur den Wochentag, an dem Irma mehr Beutel verteilt?",
+      "Am Freitag sind es mehr.",
+      "Freitag",
+      "B"
+    ],
+    [
+      83,
+      "bne-3-platz-v1",
+      "Auf einem Schild steht «In diesem Garten stehen zwölf Sträucher». Welches Wort nennt die gezählten Pflanzen in der Mehrzahl?",
+      "Sträucher",
+      "Strauch",
+      "A"
+    ],
+    [
+      84,
+      "bne-4-nachfragen-zusatz",
+      "Die Gruppe braucht ein Klavier. Im Raum Wolke steht eines, im Raum Blitz keines. Welche Eingabe nennt nur den Namen des passenden Raums?",
+      "Wolke",
+      "Klavier",
+      "A"
+    ],
+    [
+      85,
+      "bne-4-wege-v1",
+      "Im Kalender steht das Schulfest am 23. Juni. Welche Eingabe nennt nur den Monat?",
+      "Juni",
+      "23. Juni",
+      "A"
+    ],
+    [
+      86,
+      "bne-4-reparatur-v1",
+      "An einer Jacke fehlt einer von sechs Knöpfen. Wie heisst das fehlende Teil in der Einzahl?",
+      "Knöpfe",
+      "Knopf",
+      "B"
+    ],
+    [
+      87,
+      "bne-5-vergleich-v1",
+      "Die Gärtnerei Farn verkauft einen Topf für 7 Franken, die Gärtnerei Moos für 5 Franken. Welche Eingabe nennt nur den Namen des günstigeren Anbieters?",
+      "5 Franken",
+      "Moos",
+      "B"
+    ],
+    [
+      88,
+      "bne-5-zweck-v1",
+      "Für das Klassenlager braucht es 31 Zusagen. Bisher sind 10 da. Wie gibst du die Zahl der fehlenden Zusagen nur in Ziffern an?",
+      "21",
+      "31 − 10",
+      "A"
+    ],
+    [
+      89,
+      "bne-6-konflikt-v1",
+      "Eine Gruppe hat die Turnhalle eine Dreiviertelstunde lang. Welche Eingabe nennt nur die Anzahl Minuten in Ziffern?",
+      "45 min",
+      "45",
+      "B"
+    ],
+    [
+      90,
+      "bne-6-quellen-zusatz",
+      "Ein Verein spart im Mai 33 kg Papier und im Juni 23 kg. Wie schreibst du die insgesamt eingesparten Kilogramm nur in Ziffern?",
+      "56",
+      "56 kg",
+      "A"
+    ],
+    [
+      91,
+      "musik-1-klang-v1",
+      "Auf dem Musikblatt ist im fünften Kästchen ein Frosch zu sehen. Wie schreibst du die Nummer dieses Kästchens mit einer Ziffer?",
+      "Kästchen 5",
+      "5",
+      "B"
+    ],
+    [
+      92,
+      "musik-1-paar-v2",
+      "Die Ente Doro schnattert oft. Die Ente Fina bleibt still. Welche Eingabe nennt den Namen der stillen Ente?",
+      "Ente",
+      "Fina",
+      "B"
+    ],
+    [
+      93,
+      "musik-2-tempo-v1",
+      "Im Taktplan steht «ta, ta, ta, ta, ta, BUM». Bei BUM stampfst du. Wie schreibst du die Nummer dieses Schlags als Ziffer?",
+      "sechs",
+      "6",
+      "B"
+    ],
+    [
+      94,
+      "musik-2-saite-v1",
+      "Eine Flöte spielt «tu, tu, tu». Wie schreibst du die Anzahl der Töne mit einer einzigen Ziffer?",
+      "3 Töne",
+      "3",
+      "B"
+    ],
+    [
+      95,
+      "musik-3-melodie-v1",
+      "H steht für Hüpfen, D für Drehen. Du hüpfst zweimal, drehst dich einmal und hüpfst nochmals. Wie schreibst du die vier Buchstaben ohne Abstand?",
+      "H H D H",
+      "HHDH",
+      "B"
+    ],
+    [
+      96,
+      "musik-3-lautstaerke-v1",
+      "Der Chor singt zuerst ganz zart und dann mit voller Kraft. Wie ergänzt du den Satz «Die Lautstärke …» mit genau einem Wort?",
+      "steigt",
+      "nimmt zu",
+      "A"
+    ],
+    [
+      97,
+      "musik-4-puls-v1",
+      "Die Geige wartet noch den ganzen Schlag 25 ab und beginnt beim nächsten Schlag. Welche Eingabe nennt nur die Nummer ihres ersten Schlags in Ziffern?",
+      "26",
+      "Schlag 26",
+      "A"
+    ],
+    [
+      98,
+      "musik-4-vertiefung-zeichen-v1",
+      "Auf der Bühne steht vorne ein Tamburin und hinten eine Trommel. Welches Wort aus dem Text sagt dir, wo die Trommel steht?",
+      "Trommel",
+      "hinten",
+      "B"
+    ],
+    [
+      99,
+      "musik-5-werte-v1",
+      "Im letzten Takt fehlen noch sieben Achtelnoten. Gib ihre Anzahl als Zahl in Ziffern ein. Was kommt ins Feld?",
+      "sieben",
+      "7",
+      "B"
+    ],
+    [
+      100,
+      "musik-5-begriffe-v2",
+      "Eine Tänzerin zählt neun Schläge bis zur Drehung und neun danach. Welche Eingabe zeigt die Gesamtzahl der Schläge in Ziffern?",
+      "9 + 9",
+      "18",
+      "B"
+    ],
+    [
+      101,
+      "musik-6-aufnahme-v2",
+      "Der Chor singt nur eine Melodie. Wie schreibst du die Anzahl verschiedener Melodien in Ziffern?",
+      "1",
+      "eine",
+      "A"
+    ],
+    [
+      102,
+      "musik-6-tempozahl-v2",
+      "Die Rassel erklingt auf dem neunzehnten Schlag. Wie gibst du nur die Nummer dieses Schlags in Ziffern ein?",
+      "19",
+      "Schlag 19",
+      "A"
+    ],
+    [
+      103,
+      "gestalten-1-linie-v1",
+      "Ein Strich ist so dick wie dein Daumen. Wie beschreibst du ihn mit nur einem Wort?",
+      "dick",
+      "Er ist dick.",
+      "A"
+    ],
+    [
+      104,
+      "gestalten-1-form-v1",
+      "Auf dem Blatt sind sechs gelbe Blumen. Wie schreibst du die Anzahl mit einer Ziffer?",
+      "sechs",
+      "6",
+      "B"
+    ],
+    [
+      105,
+      "gestalten-2-bildteil-v2",
+      "In der Reihe stehen Katze, Maus und Hase. Du suchst das Tier gleich nach der Katze. Welcher Eintrag nennt nur seinen Namen aus der Reihe?",
+      "zweiter Platz",
+      "Maus",
+      "B"
+    ],
+    [
+      106,
+      "gestalten-2-spur-v1",
+      "Lio malt ein grünes Dreieck. Welches Wort nennt die Form?",
+      "grün",
+      "Dreieck",
+      "B"
+    ],
+    [
+      107,
+      "gestalten-3-vertiefung-spielzeug-v1",
+      "Auf einem Bild liegt ein Buch vor einer Vase. Welcher Eintrag nennt den Gegenstand im Vordergrund?",
+      "vorne",
+      "Buch",
+      "B"
+    ],
+    [
+      108,
+      "gestalten-3-vertiefung-schablone-v2",
+      "Ein Muster besteht aus Tanne, Pilz, Pilz, Pilz, Hase. Dann geht es wieder von vorne los. Wie schreibst du die Anzahl der Zeichen einer Gruppe als Ziffer?",
+      "5",
+      "fünf",
+      "A"
+    ],
+    [
+      109,
+      "gestalten-4-sicht-v1",
+      "Im sechsten Bild landet die Biene auf der Blüte. Gefragt ist nur die Bildnummer. Welche einzelne Ziffer gibst du ein?",
+      "6",
+      "Bild 6",
+      "A"
+    ],
+    [
+      110,
+      "gestalten-4-vertiefung-himmel-v1",
+      "Ein schwarzer Käfer sitzt auf einem hellen Stein. Welches Nomen aus dem Satz nennt den Untergrund, auf dem der Käfer sitzt?",
+      "Stein",
+      "hell",
+      "A"
+    ],
+    [
+      111,
+      "gestalten-5-tiefe-v1",
+      "Im Foto ist ein Kirchturm 16 cm hoch. Welche Eingabe gibt die Höhe in Zentimetern ohne Einheit an?",
+      "16 cm",
+      "16",
+      "B"
+    ],
+    [
+      112,
+      "gestalten-5-druck-v1",
+      "Auf einem Stempelbild fliegt ein Vogel zum unteren Blattrand. Wie heisst die Flugrichtung auf dem Blatt in einem Wort?",
+      "abwärts",
+      "Er fliegt abwärts.",
+      "A"
+    ],
+    [
+      113,
+      "gestalten-5-vertiefung-film-v1",
+      "Im Film springt ein Frosch bis zur Marke vierzehn. Welche Eingabe zeigt nur die Nummer der Marke in Ziffern?",
+      "14",
+      "Marke 14",
+      "A"
+    ],
+    [
+      114,
+      "gestalten-6-vertiefung-plakate-v1",
+      "Auf dem roten Plakat finden 23 Kinder die Uhrzeit, auf dem gelben 15. Welche Eingabe zeigt den Unterschied als fertige Zahl in Ziffern?",
+      "8",
+      "23 − 15",
+      "A"
+    ],
+    [
+      115,
+      "gestalten-6-perspektive-v2",
+      "Eine gezeichnete Lok ist 13 cm lang. Wie trägst du die Länge in Zentimetern als Zahl ohne Einheit ein?",
+      "13",
+      "13 cm",
+      "A"
+    ],
+    [
+      116,
+      "technik-1-stoff-v1",
+      "Nina baut ein Haus. Elia baut ein Schiff. Wie heisst das Kind mit dem Schiff?",
+      "Elia",
+      "Nina",
+      "A"
+    ],
+    [
+      117,
+      "technik-1-rollen-v1",
+      "Ein Fenster hat die Form eines Quadrats. Welches Wort nennt die Form?",
+      "Fenster",
+      "Quadrat",
+      "B"
+    ],
+    [
+      118,
+      "technik-2-plan-v1",
+      "Eine Tür ist im Plan neun Kästchen breit. Welche Angabe zur Breite besteht nur aus einer Ziffer?",
+      "9 Kästchen",
+      "9",
+      "B"
+    ],
+    [
+      119,
+      "technik-2-vertiefung-bahn-v1",
+      "Auf einer Zeichnung fährt ein Zug vom Tal zum Gipfel. Welches Wort beschreibt die Richtung der Fahrt?",
+      "bergauf",
+      "bergab",
+      "A"
+    ],
+    [
+      120,
+      "technik-2-faden-v1",
+      "Auf einem Tuch ist ein gelber Punkt. Wie schreibst du das Farbwort in der Grundform?",
+      "gelber",
+      "gelb",
+      "B"
+    ],
+    [
+      121,
+      "technik-3-weben-v1",
+      "Breite und schmale Bänder sollen sich abwechseln. Im Plan steht «breit, schmal, breit, breit». Welche Angabe zum ersten Fehler besteht nur aus einer Ziffer?",
+      "4",
+      "Platz 4",
+      "A"
+    ],
+    [
+      122,
+      "technik-3-messen-v2",
+      "Ein Band ist 36 cm lang. Hinter dem Feld steht «cm». Wie gibst du die Länge in Zentimetern ohne Einheit ein?",
+      "36 cm",
+      "36",
+      "B"
+    ],
+    [
+      123,
+      "technik-3-modell-v2",
+      "Auf einer Skizze liegen zwölf Kästchen zwischen den Pfeilspitzen. Wie gibst du diesen Abstand als reine Zahl in Ziffern an?",
+      "12",
+      "12 Kästchen",
+      "A"
+    ],
+    [
+      124,
+      "technik-4-vertiefung-rad-v1",
+      "Auf dem Plan einer Maschine zeigt ein Pfeil vom Boden zur Decke. Welches Wort nennt die Richtung des Pfeils?",
+      "abwärts",
+      "aufwärts",
+      "B"
+    ],
+    [
+      125,
+      "technik-4-schnitt-v1",
+      "Die Öffnung einer Stoffhülle liegt am unteren Rand. Wie beschreibst du die Lage der Öffnung mit nur einem Wort?",
+      "am unteren Rand",
+      "unten",
+      "B"
+    ],
+    [
+      126,
+      "technik-4-vergleich-v1",
+      "Zwei Schnüre sollen gleich lang sein. Die erste misst 18 cm. Welche Eingabe nennt die nötige Länge der zweiten in Zentimetern ohne Einheit?",
+      "18 cm",
+      "18",
+      "B"
+    ],
+    [
+      127,
+      "technik-5-vertiefung-stoff-v1",
+      "Ein Karton trägt sieben Reihen mit je drei Aufklebern. Wie trägst du die Gesamtzahl der Aufkleber als Ergebnis in Ziffern ein?",
+      "7 × 3",
+      "21",
+      "B"
+    ],
+    [
+      128,
+      "technik-5-vertiefung-gummi-v1",
+      "Ein Modellauto fährt 68 cm weit, ein anderes 55 cm. Welche Eingabe zeigt den Unterschied in Zentimetern ohne Einheit?",
+      "13",
+      "13 cm",
+      "A"
+    ],
+    [
+      129,
+      "technik-6-test-v1",
+      "Eine rechteckige Kachel ist 7 cm breit und 12 cm hoch. Wie gibst du die Fläche in Quadratzentimetern als Zahl ohne Einheit ein?",
+      "84 cm²",
+      "84",
+      "B"
+    ],
+    [
+      130,
+      "technik-6-vertiefung-wechsel-v1",
+      "Auf dem Schaltpult leuchten die Lampen B, C, F und H. Welche Eingabe zeigt die Anzahl der leuchtenden Lampen mit einer einzigen Ziffer?",
+      "B, C, F, H",
+      "4",
+      "B"
+    ],
+    [
+      131,
+      "sport-1-richtung-v2",
+      "Du siehst eine Kiste. Ein Ball liegt zwischen dir und der Kiste. Wo liegt der Ball von dir aus gesehen, vorne oder hinten an der Kiste?",
+      "vorne",
+      "hinten",
+      "A"
+    ],
+    [
+      132,
+      "sport-1-punkte-v2",
+      "Auf der Tafel sind fünf Punkte. Wie schreibst du die Anzahl mit einer Ziffer?",
+      "fünf",
+      "5",
+      "B"
+    ],
+    [
+      133,
+      "sport-1-folge-v1",
+      "Auf den Karten steht «Hüpfen, Drehen, Sitzen». Welches Wort steht ganz am Anfang?",
+      "Hüpfen",
+      "Drehen",
+      "A"
+    ],
+    [
+      134,
+      "sport-2-signal-v1",
+      "Lea und Ben spielen mit einem Ring. Lea gibt ihn Ben. Welche Eingabe nennt nur den Namen des Kindes, das den Ring jetzt hat?",
+      "Ben",
+      "Ben hat ihn.",
+      "A"
+    ],
+    [
+      135,
+      "sport-2-muster-v1",
+      "Im Plan steht «Sprung, Lauf, Halt, Rolle». Du suchst den Platz der Rolle. Wie gibst du seine Nummer mit einer Ziffer an?",
+      "4",
+      "vier",
+      "A"
+    ],
+    [
+      136,
+      "sport-3-staffel-v2",
+      "Am Brunnen hängt das Schild mit der Nummer acht. Welche Eingabe für die Schildnummer besteht nur aus einer Ziffer?",
+      "Schild 8",
+      "8",
+      "B"
+    ],
+    [
+      137,
+      "sport-3-bogen-v2",
+      "Bahn fünf ist frei. Wie gibst du ihre Nummer als einzelne Ziffer an?",
+      "5",
+      "fünfte",
+      "A"
+    ],
+    [
+      138,
+      "sport-4-vertiefung-freilauf-v1",
+      "Das Ziel liegt auf Feld neun. Welche Eingabe für die Feldnummer besteht nur aus einer Ziffer?",
+      "Feld 9",
+      "9",
+      "B"
+    ],
+    [
+      139,
+      "sport-4-choreo-v1",
+      "Eine Drehung beginnt auf dem achten Schlag. Wie gibst du die Nummer dieses Schlags als einzelne Ziffer ein?",
+      "8",
+      "acht",
+      "A"
+    ],
+    [
+      140,
+      "sport-4-zeit-v1",
+      "Ein Lauf dauert 38 Sekunden. Welche Eingabe nennt die Zeit in Sekunden als Zahl ohne Einheit?",
+      "38",
+      "38 s",
+      "A"
+    ],
+    [
+      141,
+      "sport-5-taktik-v1",
+      "Auf dem Spielfeld heissen die Zonen Wald und See. Das Ziel liegt in der Zone Wald. Welche Eingabe nennt nur den Namen der Zielzone?",
+      "Wald",
+      "im Wald",
+      "A"
+    ],
+    [
+      142,
+      "sport-5-orientierung-v1",
+      "Auf dem Plan liegt die Quelle rechts neben der Hütte. Welche Eingabe nennt die Richtung von der Hütte zur Quelle auf dem Blatt mit nur einem Wort?",
+      "rechts",
+      "rechter Blattrand",
+      "A"
+    ],
+    [
+      143,
+      "sport-5-rhythmus-v2",
+      "Der letzte Trommelschlag hat die Nummer einundzwanzig. Wie trägst du diese Schlagnummer in Ziffern ein?",
+      "einundzwanzig",
+      "21",
+      "B"
+    ],
+    [
+      144,
+      "sport-6-teilung-v2",
+      "Eine Gruppe braucht mindestens sieben Zuspiele. Welche Eingabe für die kleinste Anzahl besteht nur aus einer Ziffer?",
+      "mindestens 7",
+      "7",
+      "B"
+    ],
+    [
+      145,
+      "sport-6-vergleich-v1",
+      "Ein Team gewinnt vier Punkte im ersten Spiel und fünf im zweiten. Welche Eingabe zeigt die Gesamtzahl der Punkte mit einer Ziffer?",
+      "4 + 5",
+      "9",
+      "B"
+    ],
+    [
+      146,
+      "sport-6-vertiefung-folge-v1",
+      "Die nächste Tanzfigur beginnt auf Schlag achtzehn. Wie schreibst du die Nummer dieses Schlags in Ziffern?",
+      "81",
+      "18",
+      "B"
+    ]
+  ]
+}

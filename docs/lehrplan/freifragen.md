@@ -4,6 +4,8 @@ Stand 28. Dezember 2026 · Entwicklungsnachweis
 
 ## Was ein Kind tun kann
 
+Bei einer unklaren Eingabe öffnet «Antwortform am Beispiel üben» auf Wunsch eine [andere Aufgabe](formuebung.md) mit zwei möglichen Eingaben. Die Hauptaufgabe behält ihr eigenes Feld. Die Anforderung zählt als Hilfe und verbraucht keinen Versuch.
+
 Die [Gegenprobe](antwortspuren.md) zeigt jetzt bei abweichenden Zahlen eine Rechnung oder einen Prüfauftrag mit der eingegebenen Zahl. Bei bekannten Wortabweichungen verbindet sie die relevante Stelle aus der Aufgabe mit einer Rückfrage. Die Probe ist nur auf dem aktuellen Blatt sichtbar. Nach einem Neustart bleiben der gespeicherte Befund und die bisherigen Hilfen erhalten.
 
 In der Lernreise unter **Lernchecks und Jahresbilanz** ein Fach öffnen und **Selbst antworten · ohne Auswahl** wählen. Jede Überschrift führt zu einer kurzen Aufgabe. Sie steht für sich und enthält keine Liste möglicher Antworten. Die bestehende [Modulrunde](pruefheft.md) wertet die Antworten separat aus.

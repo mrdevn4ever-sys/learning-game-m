@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand 02cf1e1 am 28. Dezember 2026
+
+Das [Textinventar](../docs/lehrplan/textinventar.md) belegt Zuordnungen in den Quellen. Für sichtbare, gesprochene und ausgegebene Aussagen ist eine unabhängige Prüfung offen. Die [Formhilfe](../docs/lehrplan/formuebung.md) ist im Paket geprüft. Für [02cf1e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02cf1e13a70e16a7919afd994b459e879ea9e05a) stehen die [Apple-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239), die Bedienung auf dem iPad mit Ton und Hilfsmitteln, die unabhängige Fachprüfung und der vollständige Kompetenzabgleich aus. Die offene Modellprobe erfüllt keine dieser Bedingungen.
+
+[521 erhaltene und 974 zusätzliche Definitionen](../docs/lehrplan/erhaltung-02cf1e1.json) sowie [213, 193 und 182 weitere Commits](../docs/lehrplan/vergleich-02cf1e1.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Konflikte im historischen Testregister](../docs/lehrplan/betriebsnachweis-02cf1e1.md) bleiben offen. Getrennte Prüf- und Freigabeidentitäten, externe Bindung der Quellrevision, unabhängige Freigaben, Zugang zu App Store Connect und Signierung sind weiterhin nicht bestätigt. Die Verarbeitung des internen Builds bei Apple fehlt. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 4181e21 am 28. Dezember 2026
 
 Der [Kartenvergleich](../docs/lehrplan/kartenvergleich.md) ist im Paket geprüft. Für [4181e21](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4181e210ee60866449a95c75f27818267aea0789) stehen die [Apple-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210), die Bedienung auf dem iPad mit Ton und Hilfsmitteln, die unabhängige Fachprüfung und der vollständige Kompetenzabgleich aus. Die offene Modellprobe erfüllt keine dieser Bedingungen.

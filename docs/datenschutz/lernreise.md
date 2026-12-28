@@ -140,3 +140,7 @@ Die zweite Auswertung eines unklaren Bogens verwendet dieselben lokalen Strichpu
 ## Zwei Wissenskarten
 
 Die [Vergleichsansicht](../lehrplan/kartenvergleich.md) verwendet nur lokale, feste Kartentexte und Fragen. Das Ergebnis enthält Karten aus dem Katalog. Der Vergleich führt keinen zusätzlichen Eintrag im Lernstand, im Bericht oder im Export. Die Auswahl und geöffnete Hinweise gehören zur laufenden Ansicht. Bei neuer Suche, Profilwechsel oder beim Wechsel in den Hintergrund wird der vorherige Vergleich verworfen. Die Suchprüfung ist regelbasiert und erkennt nicht jede persönliche Formulierung. Die Geräteprüfung steht aus.
+
+## Übung zur Antwortform
+
+Das Reisejournal erfasst die Anforderung der [Formhilfe](../lehrplan/formuebung.md) mit Versuch und Zeitpunkt. Die Auswertung unterscheidet die Anforderung vor der ersten oder vor der zweiten Abgabe. Es gibt keinen zusätzlichen gespeicherten Eingabetext, keine gespeicherte Wahl im Beispiel und keine gespeicherte Vermutung zur Fehlerursache. Die Hausaufgabenfassung schreibt keine Hilfsanforderung in das Reisejournal. Die festen Texte, die dem Kind angezeigt oder vorgelesen werden, stammen aus dem lokalen Katalog. Eine unabhängige Prüfung der Datenflüsse am Gerät steht aus.

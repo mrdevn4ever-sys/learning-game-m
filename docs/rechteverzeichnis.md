@@ -229,3 +229,7 @@ Die [36 Aufgaben zu den beiden Anreisen](../produkt/Packages/Sources/TaskEngine/
 ## Aufgaben zum Vergleich zweier Karten
 
 Die [120 Vergleichsaufgaben](../produkt/inhalte/lernreise/kartenvergleich-v1.json) sind neu formulierte Fragen und Beispielantworten. Die beiden Kennungen pro Aufgabe verweisen auf die bereits erfassten Karten der drei Wissensbände. In der [Fragehilfe](lehrplan/kartenvergleich.md) erscheinen die beiden Belegtexte und Quellen getrennt. Die neuen Beispiele sind keine Zitate der genannten Quellen. Die unabhängige redaktionelle und rechtliche Prüfung bleibt offen.
+
+## Hilfe zur Eingabeform
+
+Die [147 Übungsbeispiele](../produkt/inhalte/lernreise/formuebung-v1.json) enthalten neu formulierte Aufgaben mit jeweils zwei kurzen Eingaben und einer Begründung. Die ursprünglichen Aufträge und Formatangaben stammen aus den Kurzaufgaben und dienen der festen Zuordnung. Die [Gegenprobe](lehrplan/formuebung.md) belegt eine redaktionelle Modellwahl. Eine unabhängige Prüfung von Inhalt und Rechten steht aus.
