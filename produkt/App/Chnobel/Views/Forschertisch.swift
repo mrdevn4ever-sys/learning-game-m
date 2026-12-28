@@ -247,6 +247,7 @@ struct Forscherarchiv: View {
     @State private var meldung = ""
     @State private var rückfrage = false
     @State private var entfernen: Stationsjournal.Kennung?
+    @State private var geöffnet: Set<Stationsjournal.Kennung> = []
 
     var body: some View {
         List {
@@ -266,16 +267,25 @@ struct Forscherarchiv: View {
                     ForEach(stand.blätter) { b in
                         if let s = Lernstation.finden(b.id.code) {
                             Section {
-                                DisclosureGroup {
+                                archivknopf(b, s)
+                                if geöffnet.contains(b.id) {
                                     Text(s.impuls ?? "").font(.headline)
-                                    if b.hatIdee { Text("Meine Vermutung"); Text(b.vermutung) }
+                                    if b.hatIdee {
+                                        Text("Meine Vermutung").font(.headline).accessibilityAddTraits(.isHeader)
+                                        Text(b.vermutung).accessibilityIdentifier("nmg-idee-" + s.code)
+                                    }
                                     if !b.beobachtung.isEmpty || !b.erklärung.isEmpty { Text(s.befund ?? "").font(.headline) }
-                                    if !b.beobachtung.isEmpty { Text("Was ich beobachte"); Text(b.beobachtung) }
-                                    if !b.erklärung.isEmpty { Text("Meine Erklärung"); Text(b.erklärung) }
+                                    if !b.beobachtung.isEmpty {
+                                        Text("Was ich beobachte").font(.headline).accessibilityAddTraits(.isHeader)
+                                        Text(b.beobachtung).accessibilityIdentifier("nmg-beobachtung-" + s.code)
+                                    }
+                                    if !b.erklärung.isEmpty {
+                                        Text("Meine Erklärung").font(.headline).accessibilityAddTraits(.isHeader)
+                                        Text(b.erklärung).accessibilityIdentifier("nmg-erklaert-" + s.code)
+                                    }
                                     Button("Dieses Blatt löschen", role: .destructive) { fragen(b.id) }
                                         .accessibilityIdentifier("nmg-entfernen-" + s.code)
-                                } label: { Text(s.titel).font(.headline).frame(minHeight: 44) }
-                                .accessibilityIdentifier("nmg-archiv-" + s.code)
+                                }
                             } header: {
                                 Text("\(b.id.kanton.rawValue) · \(b.klasse). Klasse · Versuch \(b.id.nummer)")
                             }
@@ -292,6 +302,26 @@ struct Forscherarchiv: View {
         }
     }
 
+    private func archivknopf(_ b: Forschernotiz, _ s: Lernstation) -> some View {
+        let offen = geöffnet.contains(b.id)
+        return Button {
+            if offen { _ = geöffnet.remove(b.id) } else { _ = geöffnet.insert(b.id) }
+        } label: {
+            HStack {
+                Text(s.titel).font(.headline).multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: offen ? "chevron.up" : "chevron.down").accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(s.titel + " · " + b.id.kanton.rawValue))
+        .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+        .accessibilityHint(Text(offen ? "Notiz schliessen" : "Notiz lesen"))
+        .accessibilityIdentifier("nmg-archiv-" + s.code)
+    }
+
     private func fragen(_ id: Stationsjournal.Kennung?) {
         entfernen = id
         rückfrage = true
@@ -304,6 +334,7 @@ struct Forscherarchiv: View {
             guard let rahmen else { throw Hausablage.Fehler.profil }
             let ort = try rahmen.forschermappe()
             stand = try await Reiseablage.gemeinsam.forscherheft(ort)
+            geöffnet.removeAll()
             mappe = ort
             meldung = ""
         } catch {
@@ -320,6 +351,7 @@ struct Forscherarchiv: View {
             defer { arbeitet = false }
             do {
                 self.stand = try await Reiseablage.gemeinsam.forscherheft(mappe, notiz: nil, entfernen: id, nach: stand)
+                if let id { _ = geöffnet.remove(id) } else { geöffnet.removeAll() }
                 meldung = "Löschen bestätigt."
             } catch {
                 self.stand = nil

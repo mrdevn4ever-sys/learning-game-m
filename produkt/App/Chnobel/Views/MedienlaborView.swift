@@ -290,20 +290,22 @@ private struct Übungsgerät: View {
                 .accessibilityIdentifier("labor-anzeige")
                 .accessibilityFocused($anzeigeAktiv)
                 .onChange(of: rücksprung) { anzeigeAktiv = true }
-            if modell.hilfe {
-                Text(hilfetext)
-                    .accessibilityIdentifier("labor-filterhilfe")
-            }
             let spalten = [GridItem(.adaptive(minimum: schrift.isAccessibilitySize ? 270 : 145))]
             LazyVGrid(columns: spalten, alignment: .leading, spacing: 10) {
                 ForEach(modell.tasten, id: \.self) { taste in
                     Button { bedienen(taste) } label: {
                         Text(taste.rawValue).frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityAddTraits(taste == modell.filter ? .isSelected : [])
                     .accessibilityValue(Text(taste == .hilfe ? (modell.hilfe ? "Geöffnet" : "Geschlossen") : ""))
                     .accessibilityIdentifier("labor-taste-" + taste.rawValue)
                 }
+            }
+            // Die Filtertasten behalten beim Öffnen der Hilfe ihren Platz.
+            if modell.hilfe {
+                Text(hilfetext)
+                    .accessibilityIdentifier("labor-filterhilfe")
             }
             // Das erste und jedes weitere Zeichen dürfen die bedienten
             // Stempeltasten nicht nach unten schieben.

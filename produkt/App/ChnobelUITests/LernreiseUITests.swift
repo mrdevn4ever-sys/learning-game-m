@@ -1,3 +1,4 @@
+import CoreGraphics
 import XCTest
 
 final class LernreiseUITests: XCTestCase {
@@ -12,17 +13,32 @@ final class LernreiseUITests: XCTestCase {
 
     @MainActor private func tap(_ id: String, _ app: XCUIApplication) {
         let button = app.buttons[id]
+        // Das Fächerraster legt weiter unten liegende Knöpfe erst beim
+        // Scrollen an. Der Wechselknopf unmittelbar davor ist immer im Baum.
+        if (id.hasPrefix("lernreise-fach-") || id.hasPrefix("lernreise-vertiefen-")) && !button.exists {
+            let wechsel = app.buttons["lernreise-wechsel"]
+            XCTAssertTrue(wechsel.exists || wechsel.waitForExistence(timeout: 12), id)
+            for _ in 0..<8 {
+                if button.exists { break }
+                let zurück = wechsel.frame.maxY < app.frame.minY
+                let oben = app.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.32))
+                let unten = app.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.72))
+                let start = zurück ? oben : unten
+                start.press(forDuration: 0.05, thenDragTo: zurück ? unten : oben,
+                            withVelocity: .fast, thenHoldForDuration: 0.12)
+            }
+        }
         XCTAssertTrue(button.exists || button.waitForExistence(timeout: 12), id)
-        var erreichbar = button.isHittable
+        var erreichbar = button.exists && button.isHittable
         for _ in 0..<5 {
             if erreichbar { break }
             app.swipeUp()
-            erreichbar = button.isHittable
+            erreichbar = button.exists && button.isHittable
         }
         for _ in 0..<5 {
             if erreichbar { break }
             app.swipeDown()
-            erreichbar = button.isHittable
+            erreichbar = button.exists && button.isHittable
         }
         XCTAssertTrue(erreichbar, id)
         XCTAssertTrue(button.isEnabled || button.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)

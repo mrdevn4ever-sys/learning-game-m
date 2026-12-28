@@ -106,16 +106,39 @@ struct WerkspurView: View {
         Button("Bei meinem Plan bleiben") { ändern = false }
     }
 
+    private func werkzeugknopf(_ titel: String, _ id: String) -> some View {
+        Button {
+            werkzeug.toggle()
+        } label: {
+            HStack {
+                Text(titel).font(.headline).multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: werkzeug ? "chevron.up" : "chevron.down").accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .accessibilityValue(Text(werkzeug ? "Geöffnet" : "Geschlossen"))
+        .accessibilityHint(Text(werkzeug ? "Werkzeug schliessen" : "Werkzeug zeigen"))
+        .accessibilityIdentifier(id)
+    }
+
     @ViewBuilder private var werkzeuge: some View {
         if let bild = werk.bild, !rückblick || bild.begonnen {
-            DisclosureGroup(rückblick ? "Mein Hell-Dunkel-Bild" : "Zusatz · Hell und Dunkel", isExpanded: $werkzeug) {
-                KontrasttafelView(tafel: bild, rückblick: rückblick, senden: { senden(.bild($0)) })
-            }.accessibilityIdentifier("werk-kontrast")
+            VStack(alignment: .leading, spacing: 12) {
+                werkzeugknopf(rückblick ? "Mein Hell-Dunkel-Bild" : "Zusatz · Hell und Dunkel", "werk-kontrast")
+                if werkzeug {
+                    KontrasttafelView(tafel: bild, rückblick: rückblick, senden: { senden(.bild($0)) })
+                }
+            }
         }
         if let falten = werk.falten, !rückblick || !falten.reihe.isEmpty {
-            DisclosureGroup(rückblick ? "Meine Papierbrücke" : "Zusatz · Papierbrücke", isExpanded: $werkzeug) {
-                FaltprobeView(probe: falten, rückblick: rückblick, senden: { senden(.falten($0)) })
-            }.accessibilityIdentifier("werk-bruecke")
+            VStack(alignment: .leading, spacing: 12) {
+                werkzeugknopf(rückblick ? "Meine Papierbrücke" : "Zusatz · Papierbrücke", "werk-bruecke")
+                if werkzeug {
+                    FaltprobeView(probe: falten, rückblick: rückblick, senden: { senden(.falten($0)) })
+                }
+            }
         }
     }
 }

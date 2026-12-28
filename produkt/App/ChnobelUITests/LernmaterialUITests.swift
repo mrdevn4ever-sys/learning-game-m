@@ -864,6 +864,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-lernreise", app)
         tippe("lernreise-stationen", app)
         eingeben("station-suche", "MA.1.A.1.b", app)
+        XCTAssertEqual(finde("station-suche", app).value as? String, "MA.1.A.1.b")
+        XCTAssertTrue(finde("station-rueckblick-MA.1.A.1.b", app).label.contains("Am Teich"))
         tippe("station-rueckblick-MA.1.A.1.b", app)
         XCTAssertEqual(finde("station-termin", app).label, vorher)
         XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
@@ -925,7 +927,7 @@ final class LernmaterialUITests: XCTestCase {
         let app = start()
         tippe("lernreise-gestalten", app)
         tippe("station-vorschlag", app)
-        tippe("werk-kontrast", app)
+        aufklappen("werk-kontrast", app)
         tippe("hell-feld-A1", app)
         XCTAssertTrue(finde("hell-feld-A1", app).wait(for: \.label, toEqual: "Mein Bild · A1 · Hellgelb", timeout: 8))
         let ruhig = "hell-wirkung-Für mich wirkt es ruhig."
@@ -955,12 +957,14 @@ final class LernmaterialUITests: XCTestCase {
         let app = start()
         tippe("lernreise-technik", app)
         tippe("station-vorschlag", app)
-        tippe("werk-bruecke", app)
+        aufklappen("werk-bruecke", app)
+        XCTAssertTrue(finde("falt-form-Ein Dach", app).isSelected)
         tippe("falt-sichern-A", app)
         tippe("falt-blick-Nur geplant", app)
         tippe("falt-form-Ein Dach", app)
         XCTAssertTrue(finde("falt-einwand", app).label.contains("neue Faltung"))
         tippe("falt-form-Eine Rinne", app)
+        XCTAssertTrue(finde("falt-form-Eine Rinne", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("falt-sichern-B", app)
         XCTAssertTrue(finde("falt-vergleich", app).label.contains("zu B"))
         tippe("falt-blick-Bleibt oben", app)
@@ -1152,7 +1156,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("eigen-kontrolle", app).exists)
         tippe("station-liste", app)
         tippe("nmg-heft", app)
-        tippe("nmg-archiv-NMG.1.1.a", app)
+        aufklappen("nmg-archiv-NMG.1.1.a", app)
+        XCTAssertEqual(finde("nmg-idee-NMG.1.1.a", app).label, "Ich sehe zwei Ohren")
         XCTAssertTrue(app.staticTexts["Ich sehe zwei Ohren"].waitForExistence(timeout: 8))
     }
 
@@ -1184,7 +1189,12 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("nmg-text-2", app).value as? String, "Die Farben sind verschieden")
         tippe("station-liste", app)
         tippe("nmg-heft", app)
-        tippe("nmg-archiv-NMG.1.1.a", app)
+        aufklappen("nmg-archiv-NMG.1.1.a", app)
+        XCTAssertEqual(finde("nmg-idee-NMG.1.1.a", app).label, "An den Ohren")
+        XCTAssertEqual(finde("nmg-beobachtung-NMG.1.1.a", app).label, "Braun und weiss")
+        let erklärt = finde("nmg-erklaert-NMG.1.1.a", app)
+        XCTAssertEqual(erklärt.elementType, .staticText)
+        XCTAssertEqual(erklärt.label, "Die Farben sind verschieden")
         XCTAssertTrue(app.staticTexts["Die Farben sind verschieden"].exists)
         tippe("nmg-entfernen-NMG.1.1.a", app)
         let löschen = app.alerts.buttons["Löschen"]
@@ -1391,6 +1401,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lesespur-text-1-2", app)
         tippe("lesespur-pruefen", app)
         XCTAssertTrue(finde("lesespur-vergleich", app).label.contains("Für beide Ideen"))
+        tippe("lesespur-zurueck-1", app)
+        XCTAssertTrue(finde("lesespur-idee-1-2", app).isSelected)
+        XCTAssertTrue(finde("lesespur-vergleich", app).label.contains("Für beide Ideen"))
         tippe("lesespur-idee-1-0", app)
         XCTAssertTrue(element("lesespur-vergleich", app).waitForNonExistence(timeout: 5))
         tippe("lesespur-pruefen", app)
@@ -1491,10 +1504,16 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("labor-anzeige", app).label, "Wasser · Steg")
         tippe("labor-taste-Hilfe", app)
         XCTAssertTrue(finde("labor-filterhilfe", app).label.contains("Gruppe"))
-        tippe("labor-taste-Land", app)
-        XCTAssertEqual(finde("labor-anzeige", app).label, "Land · Zelt, Höhle")
-        tippe("labor-taste-Alle", app)
-        XCTAssertEqual(finde("labor-anzeige", app).label, "Alle · Steg, Zelt, Höhle")
+        let anzeige = finde("labor-anzeige", app)
+        for (gruppe, text) in [("Land", "Land · Zelt, Höhle"), ("Alle", "Alle · Steg, Zelt, Höhle"),
+                               ("Wasser", "Wasser · Steg"), ("Alle", "Alle · Steg, Zelt, Höhle")] {
+            let id = "labor-taste-" + gruppe
+            tippe(id, app)
+            XCTAssertTrue(finde(id, app).wait(for: \.isSelected, toEqual: true, timeout: 8), id)
+            XCTAssertTrue(anzeige.wait(for: \.label, toEqual: text, timeout: 8), id)
+            XCTAssertEqual(anzeige.label, text)
+            XCTAssertTrue(element("labor-filterhilfe", app).exists)
+        }
         tippe("labor-tipp", app)
         XCTAssertTrue(finde("labor-hinweis", app).label.contains("Filter"))
         tippe("labor-liste", app)
@@ -2029,6 +2048,16 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-material", app)
         tippe("lernen-fach-" + fach, app)
         tippe("praxis-\(fach)-\(klasse)-praxisweg-v1", app)
+    }
+
+    @MainActor private func aufklappen(_ id: String, _ app: XCUIApplication,
+                                       file: StaticString = #filePath, line: UInt = #line) {
+        let kopf = finde(id, app, file: file, line: line)
+        XCTAssertEqual(kopf.value as? String, "Geschlossen", id, file: file, line: line)
+        tippe(id, app, file: file, line: line)
+        let offen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Geöffnet'"), object: kopf)
+        XCTAssertEqual(XCTWaiter.wait(for: [offen], timeout: 8), .completed, id, file: file, line: line)
+        XCTAssertEqual(kopf.value as? String, "Geöffnet", id, file: file, line: line)
     }
 
     @MainActor private func eingeben(_ id: String, _ text: String, _ app: XCUIApplication) {

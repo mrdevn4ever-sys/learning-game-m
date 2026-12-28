@@ -8,7 +8,8 @@ struct LesespurView: View {
     @State private var stelle = [-1, -1]
     @State private var zeigen = false
     @State private var lupe = false
-    @AccessibilityFocusState private var ergebnis: Bool
+    private enum Lesefokus: Hashable { case spur(Int), vergleich }
+    @AccessibilityFocusState private var fokus: Lesefokus?
 
     private var gewählt: [Lesespur.Wahl] {
         (0..<2).map { Lesespur.Wahl(idee[$0], stelle[$0]) }
@@ -46,8 +47,15 @@ struct LesespurView: View {
                         .accessibilityIdentifier("lesespur-pruefen")
                     if zeigen, let vergleich {
                         Text(vergleich.text).font(.headline).id("deutung")
-                            .accessibilityFocused($ergebnis)
+                            .accessibilityFocused($fokus, equals: .vergleich)
                             .accessibilityIdentifier("lesespur-vergleich")
+                        ForEach(0..<2, id: \.self) { i in
+                            Button("Spur \(i + 1) noch einmal ansehen") {
+                                scroll.scrollTo(Lesefokus.spur(i), anchor: .top)
+                                fokus = .spur(i)
+                            }
+                            .accessibilityIdentifier("lesespur-zurueck-\(i)")
+                        }
                     }
                     Text("Deine Deutung").font(.title2.bold())
                     Text(spur.weiter)
@@ -57,7 +65,7 @@ struct LesespurView: View {
                 .buttonStyle(.bordered).controlSize(.large)
             }
             .onChange(of: zeigen) {
-                if zeigen { scroll.scrollTo("deutung", anchor: .center); ergebnis = true }
+                if zeigen { scroll.scrollTo("deutung", anchor: .center); fokus = .vergleich }
             }
             .onChange(of: gewählt) { zeigen = false }
         }
@@ -68,6 +76,8 @@ struct LesespurView: View {
     private func spurwahl(_ i: Int) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Spur \(i + 1)").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                .id(Lesefokus.spur(i))
+                .accessibilityFocused($fokus, equals: .spur(i))
             ForEach(spur.ideen.indices, id: \.self) { n in
                 Button { idee[i] = n } label: {
                     Label(spur.ideen[n].gedanke, systemImage: idee[i] == n ? "checkmark.circle.fill" : "circle")

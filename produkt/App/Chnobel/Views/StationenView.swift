@@ -36,6 +36,7 @@ struct StationenView: View {
     }
     @State private var themen: [Lernstation]?
     @State private var suche = ""
+    @FocusState private var sucht: Bool
     @State private var bereich = ""
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -233,6 +234,20 @@ struct StationenView: View {
         }
     }
 
+    @ViewBuilder private func rückblickknopf(_ s: Lernstation) -> some View {
+        if let alt = journal.letzter(kanton, s.code) {
+            let text = journal.istAktuell(alt.id) && alt.arbeitsblatt != nil
+                ? "Zweite Aufgabe fortsetzen" : "Letzte Antwort und zweite Aufgabe"
+            Button {
+                sucht = false
+                seite = alt.id
+            } label: {
+                Text(s.titel + " · " + text).multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("station-rueckblick-" + s.code)
+        }
+    }
+
     private func übersicht(_ alle: [Lernstation], _ jetzt: Int64) -> some View {
         let liste = alle.filter { (bereich.isEmpty || $0.bereich == bereich) && $0.enthält(suche) }
         let gruppen = Set(alle.map(\.bereich)).sorted()
@@ -252,14 +267,17 @@ struct StationenView: View {
                     }.accessibilityIdentifier("station-vorschlag")
                 }
                 Text("Ein Vorschlag für dich. Du darfst auch selbst wählen und jederzeit pausieren.")
-                TextField("Thema oder Titel suchen", text: $suche)
+                TextField("Thema, Titel oder Code suchen", text: $suche)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .focused($sucht).submitLabel(.search)
+                    .onSubmit { sucht = false }
                     .accessibilityIdentifier("station-suche")
                 if !suche.isEmpty { Button("Suche leeren") { suche = "" } }
                 Picker("Bereich", selection: $bereich) {
                     Text("Alles").tag("")
                     ForEach(gruppen, id: \.self) { g in Text(g).tag(g) }
                 }
+                if liste.count == 1, let treffer = liste.first { rückblickknopf(treffer) }
                 if liste.isEmpty { Text("Kein Treffer. Versuche ein einzelnes Wort oder wähle «Alles».") }
             } header: { Text("\(kanton.rawValue) · \(heft.stufe). Klasse") }
             if !fällig.isEmpty {
@@ -421,13 +439,7 @@ struct StationenView: View {
                             if !fällig.prefix(3).contains(where: { $0.code == s.code }) {
                                 abrufknopf(s, jetzt: jetzt)
                             }
-                            if let alt = journal.letzter(kanton, s.code) {
-                                let text = journal.istAktuell(alt.id) && alt.arbeitsblatt != nil
-                                    ? "Zweite Aufgabe fortsetzen" : "Letzte Antwort und zweite Aufgabe"
-                                Button(text) { seite = alt.id }
-                                    .accessibilityLabel(Text(s.titel + " · " + text))
-                                    .accessibilityIdentifier("station-rueckblick-" + s.code)
-                            }
+                            if liste.count > 1 { rückblickknopf(s) }
                         }
                     }
                 }
