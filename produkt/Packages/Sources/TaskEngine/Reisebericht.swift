@@ -192,7 +192,7 @@ public extension Lernreise {
             zeilen.append("")
             zeilen.append("Rechnen mit Plättchen · Bestätigte Zahlen und Bilder")
             for e in legeeinträge {
-                let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
+                let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen.append("")
                 zeilen.append("\(zeit) · \(e.kanton.rawValue) · 1. Klasse · \(e.aufgabe.titel)")
                 zeilen.append(e.aufgabe.runde.auftrag)
@@ -212,7 +212,7 @@ public extension Lernreise {
             zeilen.append("Kapitelaufgaben · Eigene Angaben des Kindes")
             zeilen.append("Die App hat die Arbeit und ihren Inhalt nicht bewertet.")
             for n in kapitelnotizen {
-                let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(n.zeit)))
+                let zeit = n.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(n.zeit)))
                 zeilen.append("")
                 zeilen.append("\(zeit) · \(n.kanton.rawValue) · \(n.aufgabe.stufe). Klasse · \(n.aufgabe.fach.titel) · \(n.aufgabe.id)")
                 zeilen.append(n.aufgabe.titel)

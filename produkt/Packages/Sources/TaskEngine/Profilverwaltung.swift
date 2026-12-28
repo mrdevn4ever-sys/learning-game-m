@@ -51,7 +51,7 @@ struct Heftsitzung: Sendable {
     func abgleichen(_ auftrag: Buchauftrag) throws {
         let neu = try Reisezeichen.laden(in: basis)
         guard neu.profil.rawValue == profil, neu.löschauftrag == nil,
-              auftrag.stand == nil || auftrag.stand == neu else {
+              auftrag.stand == neu else {
             throw Reisespeicher.Fehler.geändert
         }
     }

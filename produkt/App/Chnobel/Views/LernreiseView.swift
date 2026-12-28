@@ -54,6 +54,7 @@ struct LernreiseView: View {
         verdeckt = true
         abbrechen()
         exportieren = false
+        export?.schliessen()
         export = nil
         löschen = false
         ende()
@@ -156,7 +157,14 @@ struct LernreiseView: View {
                      ? "Die gespeicherten Karten passen nicht zu diesem Heft. Sie bleiben erhalten."
                      : "Der letzte Schritt ist unklar. Lade zuerst deinen gespeicherten Stand.")
                 Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
-                if status == .beschädigt { löschenKnopf }
+                if status == .beschädigt {
+                    if case .lernen(let öffnen) = auftrag {
+                        Text("Lass das Heft von einer erwachsenen Person im Reisebuch prüfen.")
+                        Button("Reisebuch für Erwachsene", action: öffnen)
+                            .frame(minHeight: 48)
+                            .accessibilityIdentifier("lernreise-schaden-reisebuch")
+                    } else { löschenKnopf }
+                }
             }
         }
         .disabled(beschäftigt)
@@ -235,6 +243,7 @@ struct LernreiseView: View {
             schliessen()
             löschen = false
             exportieren = false
+            export?.schliessen()
             export = nil
         }
     }
@@ -459,12 +468,14 @@ struct LernreiseView: View {
         werkstätten
             .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                           defaultFilename: "Chnobel-Lernreise") { ergebnis in
+                export?.schliessen()
                 export = nil
                 if case .failure = ergebnis { melde("Der Bericht konnte nicht exportiert werden.") }
                 else if verdeckt { schliessen() }
             }
             .onChange(of: exportieren) { _, offen in
                 if !offen {
+                    export?.schliessen()
                     export = nil
                     if verdeckt && !meldungZeigen { schliessen() }
                 }
@@ -881,7 +892,9 @@ struct LernreiseView: View {
                     Divider()
                     Text("\(notiz.kanton.rawValue) · \(notiz.aufgabe.stufe). Klasse · \(notiz.aufgabe.fach.titel)")
                     Text(notiz.aufgabe.titel).font(.headline)
-                    Text(Date(timeIntervalSince1970: TimeInterval(notiz.zeit)), style: .date)
+                    if notiz.zeit > 0 {
+                        Text(Date(timeIntervalSince1970: TimeInterval(notiz.zeit)), style: .date)
+                    } else { Text("Zeit offen") }
                     Text("Selbstauskunft · «" + notiz.angabe.art.text + "»")
                     Text(notiz.angabe.hilfen)
                     if let bezug = Kapitelbezug.für(notiz.aufgabe.id, kanton: notiz.kanton) {
@@ -909,7 +922,9 @@ struct LernreiseView: View {
                 ForEach(Array(heft.legeeinträge.suffix(20).reversed().enumerated()), id: \.offset) { _, eintrag in
                     Divider()
                     Text(eintrag.aufgabe.titel + " · " + eintrag.kanton.rawValue).font(.headline)
-                    Text(Date(timeIntervalSince1970: TimeInterval(eintrag.zeit)), style: .date)
+                    if eintrag.zeit > 0 {
+                        Text(Date(timeIntervalSince1970: TimeInterval(eintrag.zeit)), style: .date)
+                    } else { Text("Zeit offen") }
                     Text(eintrag.aufgabe.runde.auftrag)
                     Text(eintrag.text)
                     Text("Zum Besprechen · " + eintrag.rückfrage).font(.callout)
@@ -1313,9 +1328,7 @@ struct LernreiseView: View {
 
     private func geschützt(_ aktion: Freigabe) {
         guard !beschäftigt, sichtbar, phase == .active, abfrage == nil, !verdeckt else { return }
-        if let sitzung {
-            guard sitzung.gültig(für: profil) else { schliessen(); return }
-        } else if aktion != .löschen || status != .beschädigt { return }
+        guard let freigabe = sitzung, freigabe.gültig(für: profil) else { schliessen(); return }
         guard let ort = schreibort else { return }
         let erwartet: Reisespeicher.Lesestand
         let zweck: Buchauftrag.Zweck
@@ -1327,7 +1340,7 @@ struct LernreiseView: View {
             erwartet = .bereit(heft)
             zweck = aktion == .löschen ? .zurücksetzen : .export(ausgewählt)
         }
-        guard let aufgabe = Buchauftrag(profil: profil, zweck: zweck, sitzung: sitzung) else { return }
+        guard let aufgabe = Buchauftrag(profil: profil, zweck: zweck, sitzung: freigabe) else { return }
         sicherung = aufgabe
         let kontext = LAContext()
         abfrage = kontext
@@ -1365,11 +1378,7 @@ struct LernreiseView: View {
                     if case .lesen(_, let vorbereiten, _) = auftrag, !vorbereiten() { schliessen(); return }
                     try await Reiseablage.gemeinsam.entfernen(ort, erwartet: erwartet, auftrag: aufgabe)
                     schaden = nil
-                    if sitzung != nil { schliessen(); return }
-                    schreibort = try speicher()
-                    heft = Lernreise()
-                    vertiefung = false
-                    status = .bereit
+                    schliessen()
                 case .exportieren:
                     guard case .bereit(let stand) = erwartet else { return }
                     let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: stand, auftrag: aufgabe)
@@ -1537,21 +1546,20 @@ enum Gerätecode {
 
 private struct Reisedokument: FileDocument {
     static var readableContentTypes: [UTType] { [.plainText] }
-    let daten: Data
+    private let puffer: Berichtsübergabe
 
-    private let ende: ContinuousClock.Instant
     init(text: String, ende: ContinuousClock.Instant) {
-        daten = Data(text.utf8)
-        self.ende = ende
+        puffer = Berichtsübergabe(text: text, ende: ende)
     }
+
     init(configuration: ReadConfiguration) throws {
-        ende = .now
-        guard let daten = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
-        self.daten = daten
+        throw CocoaError(.fileReadUnsupportedScheme)
     }
+
+    func schliessen() { puffer.schliessen() }
+
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        guard ContinuousClock.now < ende else { throw CocoaError(.userCancelled) }
-        return FileWrapper(regularFileWithContents: daten)
+        try puffer.mitDaten { FileWrapper(regularFileWithContents: $0) }
     }
 }
 
@@ -2009,7 +2017,7 @@ private struct Lektionsbericht: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Lektionschecks · \(heft.revision)").font(.headline).accessibilityAddTraits(.isHeader)
                 Text("Freiwillige Angaben nach dem Vergleich. Sie verändern das Ergebnis der Lernfragen nicht.")
-                if heft.revision > 20 { Text("Hier siehst du die letzten 20. Im Export stehen alle Einträge.") }
+                if heft.revision > 20 { Text("Hier siehst du die letzten 20. Wenn du Lektionschecks auswählst, enthält die Datei alle Lektionschecks.") }
                 ForEach(heft.einträge.suffix(20).reversed()) { e in
                     Divider()
                     if e.zeit > 0 {

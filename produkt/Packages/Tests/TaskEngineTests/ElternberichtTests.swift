@@ -182,6 +182,55 @@ struct ElternberichtTests {
         #expect(Buchauftrag(profil: .fuchs, zweck: .zurücksetzen, sitzung: s, jetzt: s.ende) == nil)
     }
 
+    @Test func keineErfundeneZeitFuerPlaettchenOderKapitel() throws {
+        let ziel: Set<Berichtsteil> = [.plättchen, .kapitel]
+        for (teil, _, schritte) in try beispiele() where ziel.contains(teil) {
+            var h = Lernreise()
+            for aktion in schritte {
+                let ok = h.anwenden(aktion, zeit: 0)
+                try #require(ok)
+            }
+            let text = try #require(h.bericht(teile: [teil]))
+            #expect(text.contains("Zeit offen"))
+            #expect(!text.contains("1970-01-01"))
+            #expect(!h.bericht().contains("1970-01-01"))
+            let normal = try heft(schritte)
+            let bekannt = try #require(normal.bericht(teile: [teil]))
+            #expect(bekannt.contains("1970-01-01T00:01:"))
+        }
+    }
+
+    @Test func dateikopieIstNachAbbruchOderAblaufNichtMehrLesbar() throws {
+        let übergabe = Berichtsübergabe(text: "Probe", ende: .now.advanced(by: .seconds(60)))
+        let kopie = übergabe
+        let vorher = try kopie.mitDaten { String(decoding: $0, as: UTF8.self) }
+        #expect(vorher == "Probe")
+        übergabe.schliessen()
+        #expect(throws: CocoaError.self) { _ = try kopie.mitDaten { $0.count } }
+        kopie.schliessen()
+        #expect(throws: CocoaError.self) { _ = try übergabe.mitDaten { $0.count } }
+        let zuSpät = Berichtsübergabe(text: "Probe", ende: .now.advanced(by: .seconds(-1)))
+        #expect(throws: CocoaError.self) { _ = try zuSpät.mitDaten { $0.count } }
+    }
+
+    @Test func gleichzeitigKannJedeErlaubnisNurEinmalWirken() async throws {
+        let einmalig = try auftrag(.export([.tage]))
+        let anzahl = await withTaskGroup(of: Int.self, returning: Int.self) { gruppe in
+            for _ in 0..<64 {
+                gruppe.addTask {
+                    do {
+                        try einmalig.einmal(für: "original", zweck: .export([.tage])) {}
+                        return 1
+                    } catch { return 0 }
+                }
+            }
+            var erfolge = 0
+            for await wert in gruppe { erfolge += wert }
+            return erfolge
+        }
+        #expect(anzahl == 1)
+    }
+
     @Test func erneuteAusgabeBrauchtEigeneFreigabe() async throws {
         let basis = try ordner()
         defer { try? FileManager.default.removeItem(at: basis) }
@@ -255,13 +304,14 @@ struct ElternberichtTests {
         let alt = try await Reiseablage.gemeinsam.lesen(ort)
         guard case .beschädigt = alt else { Issue.record("Schaden nicht erfasst"); return }
         try Data([1, 254]).write(to: ziel)
-        let erster = try #require(Buchauftrag(profil: .fuchs, zweck: .beschädigt, sitzung: nil))
+        #expect(Buchauftrag(profil: .fuchs, zweck: .beschädigt, sitzung: nil) == nil)
+        let erster = try auftrag(.beschädigt)
         await #expect(throws: Reisespeicher.Fehler.geändert) {
             try await Reiseablage.gemeinsam.entfernen(ort, erwartet: alt, auftrag: erster)
         }
         #expect(try Data(contentsOf: ziel) == Data([1, 254]))
         let aktuell = try await Reiseablage.gemeinsam.lesen(ort)
-        let zweiter = try #require(Buchauftrag(profil: .fuchs, zweck: .beschädigt, sitzung: nil))
+        let zweiter = try auftrag(.beschädigt)
         try await Reiseablage.gemeinsam.entfernen(ort, erwartet: aktuell, auftrag: zweiter)
         #expect(!FileManager.default.fileExists(atPath: ziel.path))
     }

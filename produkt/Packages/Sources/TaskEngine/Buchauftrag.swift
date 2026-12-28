@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// Die Minute beginnt mit der bestätigten Systemabfrage. Ein verspäteter
 /// Dialog oder ein alter Timer gilt nie für ein neu geöffnetes Blatt.
@@ -30,38 +29,72 @@ public final class Buchauftrag: Sendable {
     public let zweck: Zweck
     public let ende: ContinuousClock.Instant
     let profil: Bildprofil
-    let stand: Reisezeichen?
-    private let offen = Mutex(true)
+    let stand: Reisezeichen
+    /// Der einzige veränderbare Wert liegt hinter derselben Foundation-Sperre.
+    /// Die Referenz wird nie veröffentlicht und die Aktion darf nicht warten.
+    private final class Einmal: @unchecked Sendable {
+        private let sperre = NSLock()
+        private var offen = true
+
+        func abbrechen() { sperre.withLock { offen = false } }
+
+        func ausführen(_ aktion: () throws -> Void) throws {
+            try sperre.withLock {
+                guard offen else { throw Reisespeicher.Fehler.geändert }
+                offen = false
+                try aktion()
+            }
+        }
+    }
+
+    private let erlaubnis = Einmal()
 
     public init?(profil: Bildprofil, zweck: Zweck, sitzung: Buchfreigabe.Sitzung?,
                  jetzt: ContinuousClock.Instant = .now) {
         if case .export(let teile) = zweck, teile.isEmpty { return nil }
-        if let sitzung {
-            guard sitzung.gültig(für: profil, jetzt: jetzt) else { return nil }
-            ende = sitzung.ende
-        } else {
-            // Nur das zuvor als unlesbar erkannte Journal. Eine erneute
-            // Gerätefreigabe ist auch auf diesem Weg erforderlich.
-            guard zweck == .beschädigt else { return nil }
-            ende = jetzt.advanced(by: .seconds(60))
-        }
+        guard let sitzung, sitzung.gültig(für: profil, jetzt: jetzt) else { return nil }
+        ende = sitzung.ende
         self.profil = profil
         self.zweck = zweck
-        stand = sitzung?.stand
+        stand = sitzung.stand
     }
 
-    public func abbrechen() { offen.withLock { $0 = false } }
+    public func abbrechen() { erlaubnis.abbrechen() }
 
     /// Ausschliesslich nach der separaten Systembestätigung aufrufen.
     /// Der endgültige Dateizugriff und der Abbruch sind gegeneinander gesperrt.
     func einmal(für figur: String, zweck: Zweck, _ ausführen: () throws -> Void) throws {
-        try offen.withLock { gültig in
-            guard gültig, !Task.isCancelled, profil.rawValue == figur,
+        try erlaubnis.ausführen {
+            guard !Task.isCancelled, profil.rawValue == figur,
                   self.zweck == zweck, ContinuousClock.now < ende else {
                 throw Reisespeicher.Fehler.geändert
             }
-            gültig = false
             try ausführen()
+        }
+    }
+}
+
+/// Kopien des Dateidokuments teilen genau denselben widerrufbaren Puffer.
+/// Eine bereits vom System übernommene Datei lässt sich damit nicht zurückholen.
+public final class Berichtsübergabe: @unchecked Sendable {
+    private let sperre = NSLock()
+    private let ende: ContinuousClock.Instant
+    private var inhalt: Data?
+
+    public init(text: String, ende: ContinuousClock.Instant) {
+        self.ende = ende
+        inhalt = Data(text.utf8)
+    }
+
+    public func schliessen() { sperre.withLock { inhalt = nil } }
+
+    public func mitDaten<T>(_ kopieren: (Data) -> T) throws -> T {
+        try sperre.withLock {
+            guard let daten = inhalt, ContinuousClock.now < ende else {
+                inhalt = nil
+                throw CocoaError(.userCancelled)
+            }
+            return kopieren(daten)
         }
     }
 }
