@@ -379,6 +379,10 @@ final class LernmaterialUITests: XCTestCase {
             tippe("pruefheft-start-mathematik", app)
             XCTAssertTrue(finde("lernreise-frage", app).label.contains(wort))
             tippe("modul-auslassen", app)
+            let karte = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label CONTAINS %@", "Karte 2 von 2"),
+                object: element("lernreise-stand", app))
+            XCTAssertEqual(XCTWaiter.wait(for: [karte], timeout: 12), .completed)
             tippe("modul-auslassen", app)
             XCTAssertTrue(finde("modul-anzahl", app).label.contains("Bestätigte Antworten · 0"))
             tippe("lernreise-ende", app)
@@ -785,6 +789,60 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde(kopf, app).value as? String, "Geschlossen")
         XCTAssertFalse(element(stelle, app).exists)
         XCTAssertFalse(element(quelle, app).exists)
+    }
+
+    @MainActor private func zweiteAufgabeAmTeich(_ app: XCUIApplication) {
+        tippe("lernreise-stationen", app)
+        tippe("station-vorschlag", app)
+        tippe("station-weiter", app)
+        tippe("station-optionen", app)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        tippe("station-eigen-start", app)
+        XCTAssertTrue(finde("eigen-auftrag", app).label.contains("Vögel"))
+        XCTAssertFalse(element("station-ergebnis", app).exists)
+        XCTAssertFalse(element("station-kontrolle", app).exists)
+        XCTAssertFalse(element("eigen-kontrolle", app).exists)
+        XCTAssertFalse(element("eigen-vergleichen", app).exists)
+        XCTAssertFalse(finde("eigen-wahl-entwurf", app).isEnabled)
+    }
+
+    @MainActor func testEigenwegVorDemVergleichUeberNeustartFortsetzen() {
+        let app = start()
+        zweiteAufgabeAmTeich(app)
+        tippe("eigen-vorlage", app)
+        XCTAssertTrue(finde("eigen-ausgang", app).exists)
+        tippe("eigen-tipp", app)
+        XCTAssertTrue(finde("eigen-hilfe-1", app).label.contains("Vögel"))
+        tippe("eigen-wahl-papier", app)
+        XCTAssertTrue(finde("eigen-form", app).label.contains("Papier"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertTrue(finde("eigen-form", app).label.contains("Papier"))
+        XCTAssertTrue(finde("eigen-hilfe-1", app).exists)
+        XCTAssertFalse(element("eigen-kontrolle", app).exists)
+        XCTAssertFalse(element("station-grund", app).exists)
+        tippe("eigen-vergleichen", app)
+        XCTAssertTrue(finde("eigen-kontrolle", app).label.contains("vier Finger"))
+        tippe("eigen-angabe-unsicher", app)
+        XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
+        XCTAssertTrue(finde("station-zweittermin", app).exists)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
+    }
+
+    @MainActor func testEigenwegOhneVersuchBleibtOhneUrteil() {
+        let app = start()
+        zweiteAufgabeAmTeich(app)
+        tippe("eigen-wahl-offen", app)
+        tippe("eigen-vergleichen", app)
+        XCTAssertTrue(finde("eigen-kontrolle", app).label.contains("vier Finger"))
+        XCTAssertFalse(element("eigen-angabe-passt", app).exists)
+        tippe("eigen-fertig", app)
+        XCTAssertTrue(finde("station-eigen-fertig", app).label.contains("ohne eigene Einschätzung"))
+        XCTAssertFalse(element("station-zweit-passt", app).exists)
+        XCTAssertTrue(finde("station-weg-grund", app).label.contains("ohne eigenen Versuch"))
     }
 
     @MainActor func testZweiteAufgabeMitUebungswunschUndNeustart() {

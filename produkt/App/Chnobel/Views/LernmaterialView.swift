@@ -504,12 +504,16 @@ struct LernlektionView: View {
 struct Lernnotiz {
     var text = ""
     var blatt: PKDrawing?
+    var hatInhalt: Bool {
+        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || blatt?.strokes.isEmpty == false
+    }
 }
 
 @MainActor
 struct Lernentwurf: View {
     @Binding var notiz: Lernnotiz
     var mitSchreibknopf = true
+    var schreibgeschützt = false
     @State private var offen = false
     @State private var nummer = 0
 
@@ -523,6 +527,7 @@ struct Lernentwurf: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .accessibilityIdentifier("lernen-entwurf")
+                    .disabled(schreibgeschützt)
                 if mitSchreibknopf && !notiz.text.isEmpty {
                     Schreibknopf(text: notiz.text, titel: "Text ins Schreibheft mitnehmen")
                 }
@@ -530,8 +535,12 @@ struct Lernentwurf: View {
                     .id(nummer).frame(height: 210).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .accessibilityLabel("Platz zum Zeichnen")
-                Button("Entwurf leeren") { notiz = Lernnotiz(); nummer += 1 }
-                    .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
+                    .allowsHitTesting(!schreibgeschützt)
+                    .disabled(schreibgeschützt)
+                if !schreibgeschützt {
+                    Button("Entwurf leeren") { notiz = Lernnotiz(); nummer += 1 }
+                        .frame(minHeight: 44).accessibilityIdentifier("lernen-leeren")
+                }
             }.padding(.vertical, 8)
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))

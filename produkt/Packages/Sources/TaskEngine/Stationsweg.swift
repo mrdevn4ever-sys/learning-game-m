@@ -53,6 +53,7 @@ public extension Stationsjournal {
 
     func nächsterSchritt(_ id: Kennung) -> Lernschritt? {
         guard let b = belege.last(where: { $0.id == id }) else { return nil }
+        guard b.arbeitsblatt == nil else { return nil }
         let s = b.blatt.station
         let alt = belege.last { $0.id.kanton == id.kanton && $0.id.code == id.code && $0.id.nummer < id.nummer }
         if !b.passt {
@@ -75,7 +76,7 @@ public extension Stationsjournal {
                 grund: "Du hast den Vergleich ohne eigenen Versuch geöffnet. Probier es einmal mit einer Skizze.",
                 auftrag: s.wechsel)
         }
-        switch b.erneuterWeg?.vergleich.angabe ?? b.zweite.angabe {
+        switch (b.erneuterWeg?.vergleich ?? b.zweite).angabe {
         case .unsicher:
             return Lernschritt(weg: .beispiel,
                 grund: "Du bist bei der zweiten Aufgabe noch unsicher. Welche Idee aus dem Beispiel hilft dir weiter?",
@@ -104,7 +105,7 @@ public extension Stationsjournal {
             return Lernschritt(weg: .eingeben, grund: "Deine Auswahl passt. Versuche die Antwort beim nächsten Mal selbst einzugeben.",
                                auftrag: s.frage)
         }
-        if (b.erneuterWeg?.vergleich.angabe ?? b.zweite.angabe) == .passt {
+        if (b.erneuterWeg?.vergleich ?? b.zweite).angabe == .passt {
             return Lernschritt(weg: .erklären,
                 grund: "Deine Eingabe passt. Du findest auch deinen zweiten Weg passend. Erkläre jemandem, woran du das erkennst.",
                 auftrag: s.ziel)

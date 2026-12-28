@@ -42,6 +42,8 @@ struct EigenwegTests: Stationsprobe {
                         #expect(frei.auftrag == s.wechsel && frei.hilfen.isEmpty && frei.kontrolle == nil)
                         #expect(frei.ausgang.isEmpty && !frei.vorlesen.contains(s.pruefen))
                         #expect(h.weiterlernen.map(\.weg) == [.station(nr, fach)])
+                        #expect(h.stationen.stand(k, s.code, jetzt: 100) == .offen)
+                        #expect(h.stationen.nächsterSchritt(nr) == nil)
                         try zug(&h, nr, .zuerst, .vorlage)
                         try zug(&h, nr, .zuerst, .hilfe(1))
                         try zug(&h, nr, .zuerst, .hilfe(2))

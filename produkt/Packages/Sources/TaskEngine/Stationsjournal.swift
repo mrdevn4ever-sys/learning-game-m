@@ -319,6 +319,7 @@ public struct Stationsjournal: Equatable, Sendable {
     public func stand(_ k: Reisekanton, _ code: String, jetzt: Int64) -> Stand {
         if blatt(k, code) != nil { return .offen }
         guard let b = letzter(k, code) else { return .neu }
+        if b.eigenerWeg?.fertig == false { return .offen }
         guard let ab = termin(k, code, jetzt: jetzt) else { return .zeitUnklar }
         if jetzt >= ab { return .fällig }
         return b.frühWiederholen ? .nochmals : .warten(ab)
