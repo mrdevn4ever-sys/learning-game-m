@@ -157,7 +157,7 @@ public extension Lernreise {
             }
         }
         if teile.contains(.sprachen), !sprache.einträge.isEmpty {
-            zeilen += ["", "Wortkarten und Nachrichten",
+            zeilen += ["", "Wortkarten und Nachrichten · einschliesslich Satzbau",
                        "Ein Wortvergleich erfasst die Form auf der Karte. Beim Satzbau ist nur der Vergleich mit einem Beispiel erfasst. Ein Tonstart belegt kein Zuhören. Weitere Hilfen sind unbekannt."]
             for e in sprache.einträge {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))

@@ -316,8 +316,8 @@ private struct Satzblatt: View {
             let id = await ton.stimme(für: s.fach.sprachstimmen)
             if !Task.isCancelled { stimme = id; geprüft = true }
         }
-        .onDisappear { stoppen() }
-        .onChange(of: phase) { if phase != .active { stoppen(); schreibt = false } }
+        .onDisappear { satztonBeenden() }
+        .onChange(of: phase) { if phase != .active { satztonBeenden(); schreibt = false } }
         .scrollDismissesKeyboard(.interactively)
     }
 
@@ -401,7 +401,7 @@ private struct Satzblatt: View {
                 .disabled(!geprüft).accessibilityIdentifier("satz-ton")
             if !status.isEmpty {
                 Text(status)
-                Button("Ton stoppen") { stoppen() }
+                Button("Ton stoppen") { satztonBeenden() }
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding()
             .background(Color.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
@@ -419,7 +419,7 @@ private struct Satzblatt: View {
             Button("Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("satz-fertig")
         } else if let nächste, nächste.nummer == runde.nummer + 1 {
-            Button("Weiter zum zweiten Satz") { stoppen(); wählen(nächste) }.buttonStyle(.borderedProminent)
+            Button("Weiter zum zweiten Satz") { satztonBeenden(); wählen(nächste) }.buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("satz-weiter")
         }
         if nächste?.nummer != runde.nummer + 1 {
@@ -447,5 +447,8 @@ private struct Satzblatt: View {
                    fehlt: { status = "Ton fehlt. Der Satz bleibt sichtbar." })
     }
 
-    private func stoppen() { ton.stoppe(); status = "" }
+    private func satztonBeenden() {
+        ton.stoppe()
+        status = ""
+    }
 }

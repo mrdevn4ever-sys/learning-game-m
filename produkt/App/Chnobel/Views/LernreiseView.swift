@@ -774,6 +774,10 @@ struct LernreiseView: View {
                         })) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(eintrag.id.rawValue).font(.headline)
+                                if eintrag.id == .sprachen {
+                                    Text("Enthält auch Satzbau mit Beispiel, Hilfen und Vergleich. Eigene Sätze bleiben privat.")
+                                        .font(.callout)
+                                }
                                 Text(eintrag.anzahl == 1 ? "1 Eintrag" : "\(eintrag.anzahl) Einträge")
                                     .foregroundStyle(.secondary)
                             }
