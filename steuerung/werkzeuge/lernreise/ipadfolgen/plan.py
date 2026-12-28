@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "13b8aa23ba80c0f9e151262c40caf990eb659d24"
-INVENTAR = "d6441714382c687c8693e7aeeb5af5a27cf705809bf791fc3a20210e0ae97aa5"
-ANZAHL = {"packages": 1434, "swiftdata": 46, "ui": 201}
+STAND = "9c62e00584de418a39fae0d0fd03484315e19a24"
+INVENTAR = "fb1bd8d99c93ad44446a02df9620e14bf536533ac26a2235fff2a7686d5df7ab"
+ANZAHL = {"packages": 1444, "swiftdata": 46, "ui": 203}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
