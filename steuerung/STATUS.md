@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Schreibfläche und nächste Eingabe am 28. Dezember 2026
+
+[Produkt 18b88f9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-18b88f9.md). Keine Freigabe.
+
+- Die [Schreibfläche](../docs/lehrplan/skizzieren.md) unterscheidet eine weitere leere Meldung vom Löschen einer Zeichnung. Die [Bruchwerkstatt](../docs/lehrplan/hausaufgaben.md) führt nach eigener Lösung zum nächsten Schritt. Nach Aufdecken des gemeinsamen Nenners bietet sie den Vergleich der Streifen an. Die iPad-Tests betreffen zusätzlich die Bestätigung der getippten Zahl und das aktive Sprachprofil.
+- [1’449 Pakettests in 165 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52349382327/job/161912776497), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350304042/job/161915967833) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 43 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 20’750 Zeichenketten in 307 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350555565) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-18b88f9.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [37 Fehlermethoden und fünf Unterbrechungen aus früheren Läufen](../docs/lehrplan/ipad-zeitwerte-120.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Rückfragen und Wiederholung bei Jahresaufträgen am 28. Dezember 2026
 
 [Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Abnahme](../docs/lehrplan/abnahme.md) · [Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-9c62e00.md). Keine Freigabe.

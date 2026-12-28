@@ -1,6 +1,6 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
-[Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Ergebnis mit allen Kennungen](auftragsabgleich-9c62e00.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347208076/job/161905271740) · [Abnahme](abnahme.md)
+[Produkt 18b88f9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) · [Ergebnis mit allen Kennungen](auftragsabgleich-18b88f9.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350304042/job/161915967833) · [Abnahme](abnahme.md)
 
 Das Register nennt für jede der 25 früheren Karten genau einen Nachfolger. Alle Nachfolger enthalten je einen begleiteten und einen selbstständigen Teil. Für beide Kantone stimmen die Kennung im Grundregister, der Stufencode und das PDF-Blatt mit der Zuordnung der Karte überein. Die Zuordnung beschreibt die geplante Tätigkeit. Wie selbstständig ein Kind sie tatsächlich bearbeitet und ob es sie beherrscht, bleibt offen.
 
@@ -19,18 +19,18 @@ Im [Jahresauftrag «Die Karte mit der Papiereule»](../../produkt/inhalte/lernre
 
 ## Nachprüfen
 
-Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die sechs Eingaben direkt aus dem Git-Commit. Gegenüber dem [ursprünglichen Abgleich](auftragsabgleich-b23fde2.json) sind fünf der sechs Git-Kennungen gleich geblieben. Die Datei der Jahresaufträge hat sich geändert. In zehn Aufträgen wurden elf Textfelder präzisiert. Alle 64 Bezüge, Titel, Kontrollfragen, Antwortoptionen und Lösungsschlüssel stimmen mit dem [vorherigen Stand](auftragsabgleich-13b8aa2.json) überein. Geprüft werden unter anderem die 64 Kennungen, Titel, Pflichttexte, unterscheidbare Antworten und ein gültiger Lösungsindex. Das Verfahren bewertet die inhaltliche Richtigkeit einer Antwort nicht.
+Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die sechs Eingaben direkt aus dem Git-Commit. Gegenüber dem [ursprünglichen Abgleich](auftragsabgleich-b23fde2.json) sind fünf der sechs Git-Kennungen gleich geblieben. Die Datei der Jahresaufträge hat sich geändert. In zehn Aufträgen wurden elf Textfelder präzisiert. Alle 64 Bezüge, Titel, Kontrollfragen, Antwortoptionen und Lösungsschlüssel stimmen mit dem [Vergleich vor der Präzisierung](auftragsabgleich-13b8aa2.json) überein. Alle sechs Dateien sind gegenüber dem [letzten Vergleich](auftragsabgleich-9c62e00.json) unverändert. Geprüft werden unter anderem die 64 Kennungen, Titel, Pflichttexte, unterscheidbare Antworten und ein gültiger Lösungsindex. Das Verfahren bewertet die inhaltliche Richtigkeit einer Antwort nicht.
 
 Die [acht Tests](../../steuerung/werkzeuge/lernreise/test_auftragsbezug.py) prüfen eine vollständige Eingabe und sieben absichtlich veränderte Eingaben. Sie erkennen ein doppeltes Kapitel, einen fehlenden Selbstversuch, ein falsches Quellenblatt, vertauschte Sprachprofile, eine unberechtigte Stufenzuordnung, einen ungültigen Lösungsindex und einen leeren Vergleichstext für die zweite Anwendung.
 
-Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `9c62e00`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [c2ed253](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c2ed25335ab9c800047c5ca4acc3b83c60f04e9c) und den erzeugten Prüfbericht.
+Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `18b88f9`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [bc38671](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bc386717ea82b3d69ba6e0b15688324d1d340a2c) und den erzeugten Prüfbericht.
 
 ```bash
 set -euo pipefail
 export CHNOBEL_AUFTRAG
-test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "9c62e00584de418a39fae0d0fd03484315e19a24"
+test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "18b88f94e4d5f789056d0a3f49954dc9eca5ae94"
 python -B steuerung/werkzeuge/lernreise/auftragsbezug.py "$CHNOBEL_AUFTRAG" |
   python -m json.tool --no-ensure-ascii --indent 2 |
-  diff -u docs/lehrplan/auftragsabgleich-9c62e00.json -
+  diff -u docs/lehrplan/auftragsabgleich-18b88f9.json -
 python -B steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
 ```

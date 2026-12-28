@@ -1,5 +1,19 @@
 # Blocker
 
+## Entwicklungsstand 18b88f9 am 28. Dezember 2026
+
+[Produkt 18b88f9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-18b88f9.md)
+
+### Geräteprüfung
+
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350555565) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-18b88f9.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [37 Fehlermethoden und fünf Unterbrechungen aus früheren Läufen](../docs/lehrplan/ipad-zeitwerte-120.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Der [frühere wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347333511) wurde in der Diagnosegruppe von GitHub ersetzt und hat kein positives Ergebnis. Beim Rückgeld bleibt offen, ob eine leere Zeichenmeldung den Fehler im früheren Lauf verursacht hat. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52349382327/job/161912776497) und die [separate Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350304042/job/161915967833) belegen das Verhalten der Daten und der simulierten Meldungen. Erreichbarkeit, Bildaufbau und Tonausgabe sind am Gerät zu prüfen. Für die Bruchaufgabe ist nach der 12 der Übergang zum Eingabefeld für die 3 zu kontrollieren. Bei der englischen Mitteilung trat der frühere Abbruch bereits beim Aufruf des Lernmaterials nach dem Klassenwechsel auf.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-18b88f9.md) bestanden. Zwei Vergleiche setzen den früheren App-Baum voraus, der dritte die historische Änderungsliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-18b88f9.json) ergab 284, 264 und 253 weitere Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) fehlen. Für die 13 Kriterien fehlen insbesondere unabhängige Belege für fachliche Tiefe, Zugänglichkeit, Handschrift und Datenschutz.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für 18b88f9 vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand 9c62e00 am 28. Dezember 2026
 
 [Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Abnahme](../docs/lehrplan/abnahme.md) · [Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-9c62e00.md)

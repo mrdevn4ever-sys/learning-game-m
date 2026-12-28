@@ -507,3 +507,26 @@ Der [nachträglich eingetroffene Mac-Lauf für c70145f](https://github.com/mrdev
 | 8 | 4 | 0 |
 | 9 | 5 | 2 |
 | Gesamt | 37 | 5 |
+
+## Rappeneingabe, Bruchschritte und Sprachwechsel · 18b88f9
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) · [Offene Prüfung auf Apple](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350555565) · [Belege der Aufteilung](ipadfolgen-18b88f9.json)
+
+[Nachprüfung der neun Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52350304042/job/161915967833) mit 43 bestandenen Prüfungen. Alle 249 Zuordnungen stimmen mit der [früheren Liste](ipad-zeitwerte-120.json) überein. Die [Erweiterung](../../steuerung/werkzeuge/lernreise/ipadfolgen/nachpruefen.py) prüft beide Zeitüberschreitungen getrennt. Die [sieben zusätzlichen Tests](../../steuerung/werkzeuge/lernreise/ipadfolgen/test_nachpruefen.py) prüfen die echte Liste und sechs unzulässige Änderungen. Die früheren 34 Fehlermethoden und drei Unterbrechungen bleiben separat ausgewiesen. Die vollständige Nachprüfung umfasst 37 Methoden mit Fehler und fünf Methoden ohne Abschluss.
+
+1. Gruppe 1, Addition von 1/4 und 1/3. 12 eingeben, prüfen und weitergehen. Das nächste Feld muss erreichbar sein. Danach 3, 4 und 7 einzeln eingeben. Der Ablauf prüft für jede Eingabe den aktuellen Feldwert vor der Abgabe. Bei einem zweiten Durchgang den Nenner aufdecken, dann erst die feinere Einteilung wählen. Die Bilanz muss diese Hilfe nur im zweiten Fall zeigen.
+2. Gruppe 2, englische Mitteilung. Die Klasse wechseln. Sprache, Kanton und Klasse müssen zum aktiven Profil passen. Erst nach Ende der Profiländerung ins Lernmaterial wechseln. Die Kontrolle der Lesefassung und der Versuch mit einer weiteren Mitteilung bleiben erhalten.
+3. Gruppe 4, Rückgeld. Nach dem Scrollen und der Bestätigung muss Feld 1 «Bestätigt» melden und die Folge 6 anzeigen. Danach die Rappenstelle ergänzen und berichtigen. Zusätzlich eine Ziffer zeichnen und die Linie löschen. Ohne neue Bestätigung darf kein alter Wert in die Aufgabe gelangen.
+
+| Teil | Oberfläche | Speicher und Ton | Mit früherem Fehler | Ohne Abschluss |
+|---:|---:|---:|---:|---:|
+| 1 | 22 | 13 | 4 | 1 |
+| 2 | 22 | 5 | 4 | 2 |
+| 3 | 21 | 4 | 3 | 0 |
+| 4 | 23 | 4 | 5 | 0 |
+| 5 | 23 | 4 | 4 | 0 |
+| 6 | 23 | 4 | 4 | 0 |
+| 7 | 23 | 4 | 4 | 0 |
+| 8 | 23 | 4 | 4 | 0 |
+| 9 | 23 | 4 | 5 | 2 |
+| Gesamt | 203 | 46 | 37 | 5 |
