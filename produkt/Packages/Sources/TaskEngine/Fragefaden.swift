@@ -360,10 +360,11 @@ public extension Lernsuche {
         public let vorschläge: [Fragefaden]
         public var auswahl: [Wissenskarte] { vorschläge.compactMap(\.karte) }
         public let fortsetzung: Bool
+        public let bild: Bildfund?
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
-                         fortsetzung: Bool = false) {
+                         fortsetzung: Bool = false, bild: Bildfund? = nil) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
@@ -371,12 +372,31 @@ public extension Lernsuche {
             self.faden = faden
             self.vorschläge = vorschläge
             self.fortsetzung = fortsetzung
+            self.bild = bild
         }
     }
 
     /// Persönliche, zeitabhängige und sensible Eingaben beenden den alten
     /// Zusammenhang vor jeder Fortsetzung. Mehrdeutigkeit erfordert Auswahl.
     func auskunft(_ text: String, nach vorher: Fragefaden? = nil) -> Auskunft {
+        let basis = grundauskunft(text, nach: vorher)
+        let korrektur: Bool
+        guard !basis.fortsetzung, (1...6).contains(klasse) else { return basis }
+        switch basis.antwort {
+        case .ähnlich, .unbekannt:
+            korrektur = basis.faden == nil && basis.sprache.isEmpty && basis.sachwissen.isEmpty
+                && basis.stellen.isEmpty
+        case .gefunden, .nachfragen: korrektur = false
+        default: return basis
+        }
+        guard let bild = Bildfund.nachsehen(text, ort: ort, klasse: klasse, korrektur: korrektur) else {
+            return basis
+        }
+        return Auskunft(basis.antwort, sprache: basis.sprache, sachwissen: basis.sachwissen,
+                        stellen: basis.stellen, faden: basis.faden, vorschläge: basis.vorschläge, bild: bild)
+    }
+
+    private func grundauskunft(_ text: String, nach vorher: Fragefaden?) -> Auskunft {
         let fund = nachschlagen(text)
         switch fund.antwort {
         case .gefunden, .unbekannt, .nachfragen, .ähnlich: break

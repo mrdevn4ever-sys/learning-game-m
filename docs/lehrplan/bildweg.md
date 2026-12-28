@@ -29,3 +29,7 @@ Im ersten Schuljahr auf die Katze tippen, nochmals auf die Katze und dann auf **
 - Die [Ablaufprüfung](../../produkt/Packages/Tests/TaskEngineTests/BildheftTests.swift) deckt unzulässige Spiele, konkurrierende Änderungen, Bestätigung, Auslassen, Hilfe, Ton, erneutes Laden nach jedem Schritt, Profiltrennung, Löschen und Rückblick ab.
 - Die 48 Zeichnungen aus [Natur](../../produkt/App/Chnobel/Views/BildweltNatur.swift) und [Alltag](../../produkt/App/Chnobel/Views/BildweltAlltag.swift) wurden lokal über nachgebildete Zeichenmethoden ausgegeben. Die Kontrolle bei 200 Pixeln pro Motiv ergab mindestens zwölf transparente Randpixel auf jeder Seite. Nativ sind noch Textgrösse, Kontraste, schmale Fenster, Lesehilfen, fehlende Stimmen und VoiceOver zu prüfen.
 - Die drei [iPad-Fälle](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen die offene Wahl nach einem Neustart, das Zählen und Auslassen sowie das Wechseln zwischen Englisch und Französisch in der dritten Klasse. Die unabhängige fachliche, sprachliche und pädagogische Prüfung bleibt offen.
+
+## Vom Suchwort zum Bild
+
+Über die [Fragehilfe](fragehilfe.md) lassen sich alle 48 Bildwörter unabhängig von einer Spielrunde aufrufen. Je nach Klasse erscheinen ein, zwei oder drei Sprachen. Die freiwillige Selbstübung hat keine Abgabe und verändert keine Runde im Bildheft. Im geschützten Reisebuch führt «Bilderwörterbuch» durch acht Gruppen mit je sechs Einträgen. Dort sind auch die Kennung, die Textfassungen und das Bild überprüfbar. Die Liste zeigt alle Einträge unabhängig von der Nutzung.

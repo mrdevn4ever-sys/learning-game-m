@@ -453,6 +453,142 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("jahr-probe", app).exists)
     }
 
+    @MainActor private func bildsuche(_ app: XCUIApplication, klasse: Int = 1, bern: Bool = false) {
+        if klasse != 1 {
+            tippe("lernreise-klasse", app)
+            let stufe = app.buttons["\(klasse). Klasse"]
+            XCTAssertTrue(stufe.waitForExistence(timeout: 8))
+            stufe.tap()
+            let text = klasse == 3 ? "Englisch · Französisch ab der 5. Klasse" : "Du kannst Englisch und Französisch entdecken."
+            XCTAssertTrue(finde("lernreise-sprachen", app).wait(for: \.label, toEqual: text, timeout: 8))
+        }
+        if bern {
+            tippe("lernreise-kanton", app)
+            XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+            app.buttons["Bern"].tap()
+            XCTAssertTrue(finde("lernreise-sprachen", app).wait(for: \.label,
+                          toEqual: "Französisch · Englisch ab der 5. Klasse", timeout: 8))
+        }
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+    }
+
+    @MainActor private func bildfrage(_ text: String, _ app: XCUIApplication) {
+        eingeben("lernsuche-frage", text, app)
+        tippe("lernsuche-suchen", app)
+    }
+
+    @MainActor func testBildfundEinzahlUndMehrzahlInDerErstenKlasse() {
+        let app = start()
+        bildsuche(app)
+        for wort in ["Katze", "Katzen"] {
+            bildfrage(wort, app)
+            XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
+            XCTAssertEqual(finde("bildfund-satz-deutsch", app).label, "Die Katze schläft im Korb.")
+            XCTAssertTrue(finde("bildfund-mehrzahl", app).label.contains("die Katzen"))
+            XCTAssertTrue(finde("bildfund-merkmal", app).label.contains("schnurrt"))
+            XCTAssertEqual(finde("bildfund-quelle", app).label, "Chnobel · Bildwörter 1 · Tiere · die Katze")
+            for fach in ["englisch", "franzoesisch"] {
+                XCTAssertFalse(element("bildfund-name-" + fach, app).exists)
+                XCTAssertFalse(element("bildfund-satz-" + fach, app).exists)
+                XCTAssertFalse(element("bildfund-ton-wort-" + fach, app).exists)
+                XCTAssertFalse(element("bildfund-ueben-" + fach, app).exists)
+            }
+            XCTAssertFalse(element("lernsuche-offen", app).exists)
+            tippe("lernsuche-neu", app)
+            XCTAssertTrue(element("bildfund-name-deutsch", app).waitForNonExistence(timeout: 8))
+            XCTAssertFalse(element("bildfund-quelle", app).exists)
+        }
+    }
+
+    @MainActor func testBildfundEnglischInLuzernErstErinnernDannAufdecken() {
+        let app = start()
+        bildsuche(app, klasse: 3)
+        bildfrage("Wie heisst die Katze auf Englisch?", app)
+        XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
+        XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the cat")
+        XCTAssertEqual(finde("bildfund-satz-englisch", app).label, "The cat sleeps in the basket.")
+        XCTAssertFalse(element("bildfund-name-franzoesisch", app).exists)
+        let quelle = finde("bildfund-quelle", app).label
+        tippe("bildfund-ueben-englisch", app)
+        XCTAssertTrue(finde("bildfund-aufdecken", app).exists)
+        XCTAssertTrue(finde("bildfund-merkmal", app).label.contains("schnurrt"))
+        for id in ["name-deutsch", "name-englisch", "satz-deutsch", "satz-englisch",
+                   "ton-wort-englisch", "ton-satz-englisch", "mehrzahl", "quelle"] {
+            XCTAssertFalse(element("bildfund-" + id, app).exists, id)
+        }
+        XCTAssertFalse(app.staticTexts["the cat"].exists)
+        tippe("bildfund-aufdecken", app)
+        XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the cat")
+        XCTAssertEqual(finde("bildfund-satz-englisch", app).label, "The cat sleeps in the basket.")
+        XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
+        tippe("bildfund-zurueck", app)
+        XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
+        XCTAssertEqual(finde("bildfund-quelle", app).label, quelle)
+    }
+
+    @MainActor func testBildfundFranzoesischInBernVomFremdwortZumBild() {
+        let app = start()
+        bildsuche(app, klasse: 3, bern: true)
+        bildfrage("Was bedeutet le chat?", app)
+        XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
+        XCTAssertEqual(finde("bildfund-name-franzoesisch", app).label, "le chat")
+        XCTAssertEqual(finde("bildfund-satz-franzoesisch", app).label, "Le chat dort dans le panier.")
+        XCTAssertTrue(finde("bildfund-ueben-franzoesisch", app).exists)
+        XCTAssertFalse(element("bildfund-name-englisch", app).exists)
+        XCTAssertFalse(element("bildfund-satz-englisch", app).exists)
+        XCTAssertFalse(element("bildfund-ueben-englisch", app).exists)
+        XCTAssertFalse(element("bildfund-vorschlag", app).exists)
+    }
+
+    @MainActor func testBildfundFahrradUndTippfehlerMitBestaetigung() {
+        let app = start()
+        bildsuche(app, klasse: 5)
+        bildfrage("Wie heisst das Fahrrad auf Französisch?", app)
+        XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "das Velo")
+        XCTAssertEqual(finde("bildfund-name-franzoesisch", app).label, "le vélo")
+        XCTAssertEqual(finde("bildfund-satz-franzoesisch", app).label, "Je vais au lac à vélo.")
+        XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the bicycle")
+        XCTAssertEqual(finde("bildfund-quelle", app).label, "Chnobel · Bildwörter 1 · Unterwegs · das Velo")
+        bildfrage("Schmeterling", app)
+        XCTAssertTrue(finde("bildfund-vorschlag", app).label.contains("Schmetterling"))
+        for id in ["quelle", "merkmal", "mehrzahl", "name-deutsch", "name-englisch", "name-franzoesisch"] {
+            XCTAssertFalse(element("bildfund-" + id, app).exists, id)
+        }
+        tippe("bildfund-vorschlag", app)
+        XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "der Schmetterling")
+        XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the butterfly")
+        XCTAssertEqual(finde("bildfund-name-franzoesisch", app).label, "le papillon")
+        XCTAssertFalse(element("bildfund-vorschlag", app).exists)
+        // Eine erneute Schreibkorrektur braucht wieder eine eigene Bestätigung.
+        bildfrage("Schmeterling", app)
+        XCTAssertTrue(finde("bildfund-vorschlag", app).exists)
+        XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
+    }
+
+    @MainActor func testBildfundPrivateAngabenUndHilferufEntfernenTreffer() {
+        let app = start()
+        bildsuche(app)
+        for (frage, antwort) in [("mein Name ist Katze", "lernsuche-privat"),
+                                  ("Meine Adresse ist Katzenweg 3", "lernsuche-privat"),
+                                  ("Ich habe Angst vor der Katze", "lernsuche-hilfe")] {
+            bildfrage("Katze", app)
+            XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
+            bildfrage(frage, app)
+            XCTAssertTrue(finde(antwort, app).exists)
+            XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
+            XCTAssertFalse(element("bildfund-quelle", app).exists)
+            XCTAssertFalse(element("bildfund-vorschlag", app).exists)
+            XCTAssertFalse(finde("lernsuche-suchen", app).isEnabled)
+        }
+        bildfrage("Schmeterling", app)
+        XCTAssertTrue(finde("bildfund-vorschlag", app).exists)
+        bildfrage("Hilfe bitte", app)
+        XCTAssertTrue(finde("lernsuche-hilfe", app).label.contains("vertraust"))
+        XCTAssertFalse(element("bildfund-vorschlag", app).exists)
+        XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
+    }
+
     @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
         let app = start()
         tippe("lernreise-material", app)
@@ -571,6 +707,7 @@ final class LernmaterialUITests: XCTestCase {
         app.launch()
         tippe("station-lernreise", app)
         tippe("lernreise-stationen", app)
+        eingeben("station-suche", "MA.1.A.1.b", app)
         tippe("station-rueckblick-MA.1.A.1.b", app)
         XCTAssertEqual(finde("station-termin", app).label, vorher)
         XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
@@ -584,6 +721,7 @@ final class LernmaterialUITests: XCTestCase {
         let klasse = app.buttons["2. Klasse"]
         XCTAssertTrue(klasse.waitForExistence(timeout: 8))
         klasse.tap()
+        XCTAssertTrue(finde("lernreise-klasse", app).wait(for: \.label, toEqual: "2. Klasse", timeout: 8))
         tippe("lernreise-informatik", app)
         tippe("station-vorschlag", app)
         XCTAssertTrue(finde("nmg-start", app).label.contains("Flitzball"))
@@ -699,7 +837,10 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("klang-hinweis", app).label.contains("Töne passen"))
         tippe("klang-erfinden", app)
         tippe("klang-ton-G", app)
+        XCTAssertTrue(finde("klang-feld-0", app).wait(for: \.label, toEqual: "Schlag 1, G", timeout: 8))
         tippe("klang-behalten", app)
+        XCTAssertTrue(element("klang-behalten", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("klang-variante", app).isEnabled)
         XCTAssertTrue(finde("klang-bild-Variante", app).label.contains("1 G"))
         tippe("station-weiter", app)
         eingeben("station-eingabe", "Ich beginne hoch und ende tief.", app)
@@ -1008,6 +1149,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("station-vorlage", app).label.contains("Löffel"))
         tippe("station-lupe", app)
         tippe("station-weiter", app)
+        XCTAssertTrue(finde("station-frage", app).exists)
+        XCTAssertTrue(element("station-vorlage", app).waitForNonExistence(timeout: 8))
         XCTAssertFalse(element("station-vorlage", app).exists)
         XCTAssertTrue(finde("station-ton-Kontrollfrage", app).exists)
         tippe("station-optionen", app)
@@ -2820,8 +2963,22 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bruch-weiter", app)
         let hilfe = finde("bruch-erweitern", app)
         XCTAssertEqual(hilfe.value as? String, "0")
+        let links = finde("bruch-streifen-Erste Zahl", app)
+        let rechts = finde("bruch-streifen-Zweite Zahl", app)
+        XCTAssertTrue(links.label.contains("1 von 4 Teilen"))
+        XCTAssertTrue(rechts.label.contains("1 von 3 Teilen"))
         tippe("bruch-erweitern", app)
+        let fein = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: hilfe)
+        XCTAssertEqual(XCTWaiter.wait(for: [fein], timeout: 8), .completed)
         XCTAssertEqual(hilfe.value as? String, "1")
+        XCTAssertTrue(links.label.contains("3 von 12 Teilen"))
+        XCTAssertTrue(rechts.label.contains("4 von 12 Teilen"))
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+        tippe("bruch-erweitern", app)
+        let anfang = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '0'"), object: hilfe)
+        XCTAssertEqual(XCTWaiter.wait(for: [anfang], timeout: 8), .completed)
+        XCTAssertTrue(links.label.contains("1 von 4 Teilen"))
+        XCTAssertTrue(rechts.label.contains("1 von 3 Teilen"))
         XCTAssertFalse(element("bruch-ergebnis", app).exists)
     }
 

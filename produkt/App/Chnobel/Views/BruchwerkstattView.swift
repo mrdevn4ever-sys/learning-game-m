@@ -51,8 +51,8 @@ struct BruchwerkstattView: View {
                 }
 
                 if let rechnung {
-                    Bruchweg(rechnung: rechnung) {
-                        scroll.scrollTo("bruch-schritt", anchor: .top)
+                    Bruchweg(rechnung: rechnung) { mitEinteilung in
+                        scroll.scrollTo(mitEinteilung ? "bruch-einteilung" : "bruch-schritt", anchor: .top)
                     }.id(versuch)
                     Button("Neue Rechnung") {
                         leeren()
@@ -121,7 +121,7 @@ struct BruchwerkstattView: View {
 @MainActor
 private struct Bruchweg: View {
     let rechnung: Bruchwerkstatt
-    let zeigeSchritt: () -> Void
+    let zeigeSchritt: (Bool) -> Void
     @State private var nummer = 0
     @State private var erweitert = false
 
@@ -133,8 +133,20 @@ private struct Bruchweg: View {
                 .id("bruch-bild")
             Text("Ein ganzer Streifen ist immer gleich lang. Unten steht, in wie viele gleich grosse Teile du ihn teilst. Oben steht, wie viele Teile du nimmst.")
             if nummer > 0 && rechnung.gleichnamig != nil {
-                Toggle("Hilfe · Beide Streifen gleich fein einteilen", isOn: $erweitert)
-                    .accessibilityIdentifier("bruch-erweitern")
+                Button {
+                    erweitert.toggle()
+                } label: {
+                    Label(erweitert ? "Zurück zur ersten Einteilung" : "Hilfe · Beide Streifen gleich fein einteilen",
+                          systemImage: erweitert ? "arrow.uturn.backward" : "rectangle.split.3x1")
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel(erweitert ? "Gleich fein eingeteilt. Erste Einteilung zeigen" :
+                                    "Erste Einteilung. Beide Streifen gleich fein einteilen")
+                .accessibilityValue(erweitert ? "1" : "0")
+                .accessibilityIdentifier("bruch-erweitern")
+                .id("bruch-einteilung")
             }
             if erweitert, let beide = rechnung.gleichnamig {
                 WerkstattStreifen(titel: "Erste Zahl", bruch: beide.links)
@@ -157,7 +169,7 @@ private struct Bruchweg: View {
                 Text("Schritt \(nummer + 1) von \(rechnung.schritte.count)")
                     .id("bruch-schritt")
             }
-            .onChange(of: nummer) { zeigeSchritt() }
+            .onChange(of: nummer) { zeigeSchritt(nummer == 1 && rechnung.gleichnamig != nil) }
         } else {
             Section("Dein Ergebnis") {
                 Text(rechnung.gleichung).font(.title2.bold())
@@ -272,6 +284,7 @@ private struct WerkstattStreifen: View {
         .padding(.vertical, 6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(titel). \(bruch.gesprochen). \(ganze) ganze Streifen und \(rest) von \(bruch.nenner) Teilen."))
+        .accessibilityIdentifier("bruch-streifen-" + titel)
     }
 
     private func streifen(teile: Int) -> some View {

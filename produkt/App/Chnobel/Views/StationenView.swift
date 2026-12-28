@@ -402,6 +402,8 @@ private struct Stationsblatt: View {
     @State private var stimmenID: String?
     @State private var zielspracheID: String?
     @State private var geprüft = false
+    @State private var werkzeugOffen = false
+    @State private var rasterStart = 0
     @State private var geplant: Int?
     @State private var meldung = ""
     @Environment(\.scenePhase) private var phase
@@ -514,11 +516,25 @@ private struct Stationsblatt: View {
             .onDisappear { anhalten() }
             .onChange(of: phase) { if phase != .active { anhalten() } }
             .onChange(of: blatt.stimme.nummer) { starteTon() }
+            .onChange(of: werkzeugOffen) {
+                if werkzeugOffen { proxy.scrollTo("werk-anfang", anchor: .top) }
+            }
+            .onChange(of: blatt.musik?.variante) {
+                if blatt.musik?.variante != nil && !blatt.prüft && beleg == nil {
+                    proxy.scrollTo("klang-gesichert", anchor: .center)
+                }
+            }
+            .onChange(of: rasterStart) {
+                if !meldung.isEmpty { proxy.scrollTo("klang-rückmeldung", anchor: .center) }
+            }
             .onChange(of: blatt.ersteIdee) {
                 if blatt.ersteIdee != nil { proxy.scrollTo("nmg-spur", anchor: .top) }
             }
             .onChange(of: blatt.tipps) { gehe(.hilfe, proxy) }
-            .onChange(of: blatt.prüft) { gehe(.start, proxy) }
+            .onChange(of: blatt.prüft) {
+                werkzeugOffen = false
+                gehe(blatt.prüft && beleg == nil ? .frage : .start, proxy)
+            }
             .onChange(of: blatt.auswahl) { gehe(.auswahl, proxy) }
             .onChange(of: beleg != nil) { gehe(.start, proxy) }
             .onChange(of: unklar) { if unklar { gehe(.unklar, proxy) } }
@@ -571,7 +587,8 @@ private struct Stationsblatt: View {
         }
         if let werk = blatt.werk {
             abschnitte(.auftrag)
-            WerkspurView(werk: werk, rückblick: false, senden: { zug in anhalten(); senden(.werk(zug)) })
+            WerkspurView(werk: werk, rückblick: false, senden: { zug in anhalten(); senden(.werk(zug)) },
+                         werkzeug: $werkzeugOffen)
             hören(.werkzeug)
         }
         if let musik = blatt.musik {
@@ -723,7 +740,7 @@ private struct Stationsblatt: View {
         if let werk = b.blatt.werk {
             Text("Getrennt davon · deine Mappe").font(.headline)
             Text(werk.bericht).accessibilityIdentifier("werk-bericht")
-            WerkspurView(werk: werk, rückblick: true, senden: { _ in })
+            WerkspurView(werk: werk, rückblick: true, senden: { _ in }, werkzeug: $werkzeugOffen)
         }
         if let musik = b.blatt.musik {
             Text("Getrennt davon · deine Musik").font(.headline)
@@ -798,6 +815,7 @@ extension Stationsblatt {
         guard phase == .active, let r = blatt.musik, !blatt.prüft || beleg != nil else { return }
         anhalten()
         meldung = "Ton wird vorbereitet …"
+        if beleg == nil, spur != nil { rasterStart += 1 }
         ton.spielen({
             if let spur { return r.klang(spur) }
             return (variante ? r.variantenklang(schnell: schnell) : r.eigenklang(schnell: schnell)) ?? Data()

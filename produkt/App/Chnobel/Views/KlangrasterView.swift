@@ -68,7 +68,10 @@ struct KlangrasterView: View {
             if let töne = r.bild(s) { notation(s.rawValue, töne) }
         }
         Button("Ton stoppen", action: stoppen).accessibilityIdentifier("klang-stopp")
-        if !meldung.isEmpty { Text(meldung).font(.callout).accessibilityIdentifier("klang-status") }
+        if !meldung.isEmpty {
+            Text(meldung).font(.callout).accessibilityIdentifier("klang-status")
+                .id("klang-rückmeldung")
+        }
         if !r.sichtbar {
             Button("Alle Folgen als Zeichen zeigen") { senden(.zeichen) }
                 .accessibilityIdentifier("klang-zeichen")
@@ -132,7 +135,8 @@ struct KlangrasterView: View {
 
     @ViewBuilder private var variante: some View {
         if let töne = r.variante {
-            Text("Gespeicherte Variante").font(.headline)
+            Text("Gespeicherte Variante").font(.headline).accessibilityAddTraits(.isHeader)
+                .id("klang-gesichert")
             notation("Variante", töne)
             Button("Variante abspielen") { spielen(nil, schnell, true) }
                 .accessibilityIdentifier("klang-variante")

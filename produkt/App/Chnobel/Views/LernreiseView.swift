@@ -690,6 +690,7 @@ struct LernreiseView: View {
             FamilienzieleView(heft: heft)
             Bildbericht(heft: heft.bildheft)
             FragequellenView()
+            BildquellenView()
             Tagesbericht(heft: heft.tagesheft)
             Freibericht(heft: heft.freiheft)
             if !heft.jahresmappe.blätter.isEmpty {

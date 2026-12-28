@@ -14,6 +14,8 @@ struct LernsucheView: View {
     @State private var geladen: String?
     @State private var frage = ""
     @State private var faden: Fragefaden?
+    @State private var bild: Bildfund?
+    @State private var bildseite = BildfundView.Seite.wörter
     @State private var auswahl = [Fragefaden]()
     @State private var fortsetzung = false
     private var zeigtKarte: Bool {
@@ -54,7 +56,7 @@ struct LernsucheView: View {
                 .onSubmit { suchen(frage) }
                 .accessibilityIdentifier("lernsuche-frage")
                 .id("suche-start")
-            if let faden {
+            if let faden, bildseite == .wörter {
                 HStack {
                     Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote)
                     Spacer()
@@ -85,9 +87,18 @@ struct LernsucheView: View {
     }
 
     @ViewBuilder private var ausgabe: some View {
-        if zeigtKarte, let faden {
+        if bildseite == .wörter, zeigtKarte, let faden {
             FragekarteView(faden: faden, wählen: öffnen).id("karte-\(nummer)")
         }
+        if let bild {
+            BildfundView(fund: bild, seite: $bildseite).id("bildfund-\(nummer)")
+        }
+        // Beim Raten oder vor der Bestätigung auch die übrigen Antworten
+        // verdecken. Der Sachfaden bleibt zum Weiterfragen erhalten.
+        if bildseite == .wörter { weitereTreffer }
+    }
+
+    @ViewBuilder private var weitereTreffer: some View {
         if !auswahl.isEmpty {
             Section("Meinst du dieses Thema?") {
                 ForEach(auswahl, id: \.vorschlagID) { idee in
@@ -209,6 +220,7 @@ struct LernsucheView: View {
             }
             Section("Probier eine Frage aus") {
                 beispiel("Warum entsteht ein Schatten?", "sun.max")
+                beispiel("Zeig mir die Katze", "cat")
                 beispiel("Teilen", "arrow.triangle.branch")
                 beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
                 beispiel("48 ÷ 6", "divide")
@@ -229,6 +241,7 @@ struct LernsucheView: View {
                 .accessibilityIdentifier("lernsuche-privat")
         case .hilfe:
             Text("Wenn dir etwas Angst macht oder gefährlich sein könnte, sprich jetzt mit einer erwachsenen Person, der du vertraust. Du musst hier nichts dazu schreiben.")
+                .accessibilityIdentifier("lernsuche-hilfe")
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
         case .unbekannt:
@@ -245,14 +258,14 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchrechnung")
                 }
-            } else if karten.isEmpty && sachwissen.isEmpty && stellen.isEmpty && auswahl.isEmpty {
+            } else if bild == nil && karten.isEmpty && sachwissen.isEmpty && stellen.isEmpty && auswahl.isEmpty {
                 Section("Das weiss ich aus diesen Lernseiten nicht.") {
                     Text("Versuche ein einzelnes Wort. Du kannst auch mit deiner Lehrperson in einem Sachbuch nachsehen und zwei Erklärungen vergleichen.")
                     beispiel("Wasser", "drop")
                 }
                 .accessibilityIdentifier("lernsuche-offen")
             }
-        case .ähnlich where zeigtKarte || !karten.isEmpty || !sachwissen.isEmpty || !stellen.isEmpty: EmptyView()
+        case .ähnlich where bild != nil || zeigtKarte || !karten.isEmpty || !sachwissen.isEmpty || !stellen.isEmpty: EmptyView()
         case .ähnlich(let wörter):
             Section("Hast du eines dieser Wörter gemeint?") {
                 ForEach(wörter, id: \.self) { wort in beispiel(wort, "text.magnifyingglass") }
@@ -349,6 +362,8 @@ struct LernsucheView: View {
         frage = ""
         let fund = index.auskunft(text, nach: faden)
         faden = fund.faden
+        bild = fund.bild
+        bildseite = fund.bild?.istVorschlag == true ? .vorschlag : .wörter
         auswahl = fund.vorschläge
         fortsetzung = fund.fortsetzung
         ergebnis = fund.antwort
@@ -356,7 +371,7 @@ struct LernsucheView: View {
         sachwissen = fund.sachwissen
         stellen = fund.stellen
         // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
-        bruchaufgabe = ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
+        bruchaufgabe = bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
         nummer += 1
     }
 
@@ -374,6 +389,8 @@ struct LernsucheView: View {
 
     private func zurücksetzen() {
         faden = nil
+        bild = nil
+        bildseite = .wörter
         auswahl = []
         fortsetzung = false
         frage = ""

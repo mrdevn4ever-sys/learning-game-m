@@ -177,3 +177,7 @@ Die 48 [Bildwörter und Beispielsätze](../produkt/Packages/Sources/TaskEngine/B
 ## Offene Aufgaben und Vorübungen am 28. Dezember 2026
 
 Die Texte zum [Wiedereinstieg](../produkt/Packages/Sources/TaskEngine/Weiterlernen.swift) und die 147 [Vorübungen](lehrplan/voruebung.md) mit Beispielen, Wahlmöglichkeiten, Begründungen und weiteren Erklärungen wurden für Chnobel mit KI-Unterstützung geschrieben. Sie sind auf die bereits im Projekt vorhandenen Vorwissensangaben abgestimmt. Die [Antwortvergleiche](../steuerung/werkzeuge/lernreise/grundantworten-v1.json) sind synthetische KI-Antworten zu diesen eigenen Fragen. Es wurden keine Beobachtungen von Kindern, Arbeitsblätter aus Lehrmitteln, fremden Aufnahmen oder neuen Schriften eingebunden. Vorlesen und Symbole greifen auf die bereits verwendeten Systemkomponenten zurück. Die unabhängige Rechte- und Sprachprüfung bleibt offen.
+
+## Bilderwörterbuch am 28. Dezember 2026
+
+Die [Wortsuche](../produkt/Packages/Sources/TaskEngine/Bildfund.swift) und die [Darstellung mit Aufdeckübung und Quellenverzeichnis](../produkt/App/Chnobel/Views/BildfundView.swift) greifen auf den oben beschriebenen eigenen Bildwortbestand zurück. Die zusätzlichen Schreibweisen, die Satzrahmen und die Bedienhinweise wurden für Chnobel erstellt. Es kamen keine Bilder, Tonaufnahmen oder Wörterbuchdateien von Dritten hinzu. Die Herkunftsanzeige ersetzt keine unabhängige Prüfung.

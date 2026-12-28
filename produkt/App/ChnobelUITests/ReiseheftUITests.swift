@@ -27,6 +27,7 @@ final class ReiseheftUITests: XCTestCase {
         }
         XCTAssertTrue(erreichbar, id)
         button.tap()
+        if id == "leseprobe-tipp" { stimmeEntschieden(app) }
     }
 
     @MainActor func testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg() {
@@ -99,6 +100,15 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 8))
         XCTAssertEqual(card.label, word)
         XCTAssertTrue(tip.waitForExistence(timeout: 8))
+    }
+
+    // Der Tippknopf nimmt schon während der Stimmenprüfung einen Wunsch
+    // entgegen. Erst danach steht fest, welcher Tonzweig geprüft wird.
+    @MainActor private func stimmeEntschieden(_ app: XCUIApplication) {
+        let entschieden = NSPredicate(format: "(identifier == %@ AND enabled == 1) OR identifier == %@",
+                                       "leseprobe-ton-auftrag", "leseprobe-ohne-stimme")
+        let zeichen = app.descendants(matching: .any).matching(entschieden).firstMatch
+        XCTAssertTrue(zeichen.waitForExistence(timeout: 15), "Stimme oder Textalternative fehlt")
     }
 
     @MainActor func testReadingHintCanBeRepeatedOrReadWithoutAVoice() {

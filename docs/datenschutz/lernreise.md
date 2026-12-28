@@ -108,3 +108,9 @@ Das Journal rekonstruiert die sichtbare Auswahl aus Aktionsfolge, Kartennummer u
 - Backup-Ausschluss, lokale Dateirechte, Vorschauen, Diagnoseprotokolle, Testberichte und auf dem Gerät vorhandene Sprachressourcen bei ausgeschaltetem Netz.
 - Profilweite Löschung mit realem Schlüsselbund, alten Pfadankern und allen Heftseiten unter iOS. Schutz der Berichte und der Zeitlimiten für den Erwachsenenbereich.
 - Gesamte Datenschutz- und Rechteprüfung vor dem internen Build. Die vorliegende Liste enthält keine Rechtsfreigabe.
+
+## Bilderwörterbuch am 28. Dezember 2026
+
+Die lokalen Schutzprüfungen der Fragehilfe laufen vor der Wortsuche. Erst danach kommt ein vollständiger Katalogtreffer oder ein Vorschlag zur Bestätigung infrage. Abgleich und Darstellung verwenden die Klasse und den Kanton. Der Suchtext ist weder Teil der Bildkennung noch der Vorlesedaten. Die Vorlesefunktion erhält nur ein fest hinterlegtes Wort oder einen Beispielsatz. Beim Zudecken, Verlassen oder Inaktivwerden stoppt sie. Eine neue Suche setzt die Bestätigung zurück, der Hintergrundwechsel leert den Suchkontext.
+
+Für die Selbstübung gibt es keine Speicherung, Aufnahme, Punkte oder Einträge im Lernverlauf. Die zeitlich begrenzte Erwachsenenansicht zeigt den vollständigen Bestand mit festen Inhaltskennungen. Eine fehlerhafte Zuordnung lässt sich damit ohne kindbezogene Daten beschreiben. Der Geräteversuch und die unabhängige Datenschutzprüfung bleiben offen.

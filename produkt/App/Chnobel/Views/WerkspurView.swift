@@ -8,7 +8,7 @@ struct WerkspurView: View {
     let senden: (Werkspur.Zug) -> Void
     @State private var idee: Int?
     @State private var grund: Werkspur.Grund?
-    @State private var werkzeug = false
+    @Binding var werkzeug: Bool
     @State private var ändern = false
 
     var body: some View {
@@ -37,6 +37,7 @@ struct WerkspurView: View {
                     .accessibilityIdentifier("werk-fertig")
             }
             werkzeuge
+                .id("werk-anfang")
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
         .background(.background, in: RoundedRectangle(cornerRadius: 18))
