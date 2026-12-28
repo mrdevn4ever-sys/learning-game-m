@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Zwei Wissenskarten vergleichen am 28. Dezember 2026
+
+Aktueller Produktstand [4181e21](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4181e210ee60866449a95c75f27818267aea0789). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-4181e21.md). Keine Freigabe.
+
+- [120 Vergleiche](../docs/lehrplan/kartenvergleich.md) zusätzlich zu 120 Einzelanwendungen. Zwei Hinweise, verdeckte Antwort und getrennte Belege. 2’880 Suchen über alle zwölf Profile. Der genaue Titel «Wetter oder Klima?» öffnet wieder die Lektion. 14 Beispiele nach [offener Modellprobe](../docs/lehrplan/vergleichsfragen-4181e21.json) präzisiert.
+- [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52259340950/job/161609101104) mit 390 unterschiedlichen Lektionen. [276 synthetische ältere Hefte](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52259340950/job/161609101407) weitergeführt. [88 frühere Abläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52259340950/job/161609101635) und [1’995 weitere Fristvergleiche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52259453698/job/161609451544) ohne Abweichung. [249 Eingaben](../docs/lehrplan/wortprobe-4181e21.json) im Vergleich. 45 unveränderte Quellenbindungen zum [früheren Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cf2f1465be2dab6ba79916e008ddd480b8983301) überprüft.
+- [1’265 Swift-Tests in 147 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52259325623/job/161609050487) bestanden. 438 Swift-Dateien statisch geprüft, 217 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. 551 von 554 Prüfungen der ursprünglichen CI bestanden.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210) mit 169 Oberflächen-, 40 Speicher- und sechs Tonfällen im Inventar. [Früherer Abbruch beim Wiederöffnen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597). Ein fehlgeschlagener Gruppenlauf bleibt fehlerhaft. Für die nächste Gruppe ist ein Neustart des betroffenen Simulators vorgesehen. Die Ausführung und der interne Apple-Build sind offen.
+
 ## Gegenproben im Prüfheft und zu Hause am 28. Dezember 2026
 
-Aktueller Produktstand [f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-f0a13e1.md). Keine Freigabe.
+Früherer Produktstand [f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-f0a13e1.md). Keine Freigabe.
 
 - [Gegenproben zu 147 Kurzaufgaben](../docs/lehrplan/antwortspuren.md). Für 74 Aufträge alle Zahlen von 0 bis 9’999 auf die Ausgabe eines Hinweises geprüft. 73 Fundstellen für Wortaufgaben, 94 zusätzlich angenommene Formen, neun Hinweise zur Form ohne Wertung. Kein zusätzlicher Text im Journal oder Export.
 - [249 gleiche Eingaben in drei Paketständen](../docs/lehrplan/wortprobe-f0a13e1.json). Im aktuellen Stand keine Bestätigung unter 77 als abweichend oder unklar gelesenen Antworten. Fünf der 172 als inhaltlich passend gelesenen Eingaben führen zur Klärung der Form. Die offene Modellprüfung ist keine unabhängige Abnahme.

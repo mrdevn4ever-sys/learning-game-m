@@ -1,0 +1,914 @@
+{
+  "verfahren": "Offene Modellantwort vor dem Anzeigen der jeweiligen Musterlösung. Keine externe Abnahme. Freie Antworten können weitere Annahmen enthalten und sind kein Lösungsschlüssel.",
+  "ersteFassung": "1de3b0dcb097b1bbc17a39afdebfa54d49556f13",
+  "stand": "4181e210ee60866449a95c75f27818267aea0789",
+  "quelle": "produkt/inhalte/lernreise/kartenvergleich-v1.json",
+  "gitBlob": "8c11272bb79b5eb57da8e516cc28de4fdcb7a8ae",
+  "blobs": [
+    "d0a62e1479572820aa71348fc2dda6d42b1bdf0d",
+    "f206250250ceb8738627a179395998c9bd4abdb5",
+    "4a0fe100f9abfc8b91ad146e7a93383a3e8008e5",
+    "e166fe1c2737c103a09866639d0cb42df386dfcf"
+  ],
+  "unverändert": 106,
+  "bearbeiteteIndizes": [
+    20,
+    26,
+    27,
+    30,
+    31,
+    36,
+    53,
+    63,
+    67,
+    75,
+    93,
+    101,
+    102,
+    105
+  ],
+  "sonderfälle": [
+    {
+      "index": 20,
+      "grund": "Die zweite Modellantwort nennt eine Fichte. Die Wissenskarte nennt eine Tanne. Gefragt ist die gebogene Wuchsform. Die Baumart der Modellantwort wird nicht übernommen."
+    },
+    {
+      "index": 63,
+      "grund": "Gleiche positive Menge in vollen Dreier- und Fünfergruppen. Die überarbeitete Fassung ergab 15."
+    },
+    {
+      "index": 105,
+      "grund": "Erste Lesart bezog sich auf eine verstimmte Saite. In der neuen Frage geht es ausdrücklich um das Greifen. Der zweite Durchgang benennt die verkürzte schwingende Länge."
+    }
+  ],
+  "spuren": [
+    {
+      "index": 0,
+      "erste": "natur-tag",
+      "zweite": "natur-jahreszeiten",
+      "vorlage": "Weshalb wird es bei uns auch im Sommer Nacht, obwohl wir dann viel Sonnenlicht bekommen?",
+      "offeneAntwort": "Die Erde dreht sich täglich um ihre Achse. Im Sommer ist unsere Seite länger der Sonne zugewandt, dreht sich aber auch aus dem Sonnenlicht."
+    },
+    {
+      "index": 1,
+      "erste": "natur-jahreszeiten",
+      "zweite": "natur-mond",
+      "vorlage": "Ein Kind erklärt die Jahreszeiten mit den Mondphasen. Welche zwei Wege im All verwechselt es?",
+      "offeneAntwort": "Die Erde läuft mit geneigter Achse um die Sonne. Das bringt die Jahreszeiten. Der Mond läuft um die Erde, sodass wir unterschiedlich viel seiner beleuchteten Hälfte sehen."
+    },
+    {
+      "index": 2,
+      "erste": "natur-mond",
+      "zweite": "natur-tag",
+      "vorlage": "Was dreht sich, wenn es in Bern dunkel wird, und weshalb kann der Mond dann trotzdem rund und hell aussehen?",
+      "offeneAntwort": "Die Erde dreht Bern von der Sonne weg. Bei Vollmond sehen wir fast die ganze von der Sonne beleuchtete Mondhälfte."
+    },
+    {
+      "index": 3,
+      "erste": "natur-verdunstung",
+      "zweite": "natur-kondensation",
+      "vorlage": "Ein nasses Tuch trocknet. Am kalten Fenster erscheinen Tropfen. Wohin geht das Wasser jeweils?",
+      "offeneAntwort": "Aus dem Tuch verdunstet Wasser als unsichtbarer Wasserdampf in die Luft. Am kalten Fenster kühlt feuchte Luft ab und Wasserdampf wird wieder zu flüssigen Tropfen."
+    },
+    {
+      "index": 4,
+      "erste": "natur-kondensation",
+      "zweite": "natur-regen",
+      "vorlage": "Eine Wolke ist schon da, aber die Strasse bleibt trocken. Wie entstehen die Tropfen und was hält sie oben?",
+      "offeneAntwort": "Beim Abkühlen feuchter Luft bildet Wasserdampf an winzigen Teilchen Tröpfchen. Diese sinken sehr langsam und aufsteigende Luft kann sie oben halten."
+    },
+    {
+      "index": 5,
+      "erste": "natur-regen",
+      "zweite": "natur-verdunstung",
+      "vorlage": "Nach dem Regen wird eine Pfütze grösser, in der Wärme wieder kleiner. Wie reist das Wasser in beide Richtungen?",
+      "offeneAntwort": "Regen bringt flüssiges Wasser aus den Wolken zur Pfütze. Bei Wärme verdunstet Wasser aus der Pfütze in die Luft."
+    },
+    {
+      "index": 6,
+      "erste": "natur-fuchs",
+      "zweite": "natur-raupe",
+      "vorlage": "Warum sind Brennnesseln für die frisch geschlüpften Raupen des Kleinen Fuchses wichtig und warum häuten sie sich dann?",
+      "offeneAntwort": "Die Raupen fressen Brennnesselblätter. Sie wachsen, ihre alte Haut wird zu eng und sie streifen sie ab."
+    },
+    {
+      "index": 7,
+      "erste": "natur-raupe",
+      "zweite": "natur-falter",
+      "vorlage": "Eine Raupe streift ihre Haut ab. Hat sie nun schon Flügel? Was passiert beim Häuten und was in der Puppe?",
+      "offeneAntwort": "Nein. Beim Häuten streift die Raupe die zu enge Haut ab und kann weiterwachsen. In der Puppe entwickelt sich der Falter mit Flügeln."
+    },
+    {
+      "index": 8,
+      "erste": "natur-falter",
+      "zweite": "natur-fuchs",
+      "vorlage": "Auf einer Brennnessel findest du Eier des Kleinen Fuchses. Welche Bilder fehlen bis zum fertigen Falter?",
+      "offeneAntwort": "Aus den Eiern schlüpfen Raupen. Sie fressen, wachsen, häuten und verpuppen sich. Aus der Puppe schlüpft der Falter."
+    },
+    {
+      "index": 9,
+      "erste": "natur-licht",
+      "zweite": "natur-schatten",
+      "vorlage": "Zwei Lampen leuchten auf eine Wand. Woher kommt das Licht und warum gibt es hinter einer Hand verschiedene Grautöne?",
+      "offeneAntwort": "Beide Lampen senden Licht aus. Wo die Hand eine Lampe verdeckt, bleibt ein heller Halbschatten. Wo sie beide verdeckt, wird es dunkler."
+    },
+    {
+      "index": 10,
+      "erste": "natur-schatten",
+      "zweite": "natur-spiegel",
+      "vorlage": "Was muss auf dem Lichtweg geschehen, damit auf der Wand einmal ein Schatten und einmal ein heller Spiegelfleck entsteht?",
+      "offeneAntwort": "Ein undurchsichtiger Gegenstand versperrt dem Licht den Weg. Ein passend gedrehter Spiegel wirft Licht als hellen Fleck auf die Wand."
+    },
+    {
+      "index": 11,
+      "erste": "natur-spiegel",
+      "zweite": "natur-licht",
+      "vorlage": "Was hat ein beleuchteter Spiegel mit dem Mond gemeinsam und was unterscheidet beide von einem Stern?",
+      "offeneAntwort": "Spiegel und Mond werfen einfallendes Licht zurück. Ein Stern erzeugt sein Licht selbst."
+    },
+    {
+      "index": 12,
+      "erste": "kultur-wasserleitung",
+      "zweite": "kultur-hypokaust",
+      "vorlage": "Unter einer Römerstadt verläuft eine Wasserleitung, unter einem Bad ein Hypokaust. Was strömt wohin?",
+      "offeneAntwort": "Die Wasserleitung bringt Wasser in die Stadt und ins Bad. Im Hypokaust strömen heisse Gase vom Ofen unter dem Boden hindurch und erwärmen ihn."
+    },
+    {
+      "index": 13,
+      "erste": "kultur-hypokaust",
+      "zweite": "kultur-roemerbad",
+      "vorlage": "In zwei Baderäumen sollst du den Boden ergänzen. Wo passen Pfeiler mit Platz für heisse Luft hin, im Heissbad oder im Kaltbad?",
+      "offeneAntwort": "Ins Heissbad. Die Pfeiler tragen den Boden und lassen darunter Platz für heisse Luft."
+    },
+    {
+      "index": 14,
+      "erste": "kultur-roemerbad",
+      "zweite": "kultur-wasserleitung",
+      "vorlage": "Ein Römerbad hat schon Wasser aus dem Fluss. Warum reicht die Wasserleitung allein für die verschiedenen Baderäume nicht aus?",
+      "offeneAntwort": "Die Leitung bringt Wasser, erwärmt es aber nicht. Für warme und heisse Bäder braucht es Feuer zum Erwärmen des Wassers und eine Heizung für die Räume."
+    },
+    {
+      "index": 15,
+      "erste": "kultur-landessprachen",
+      "zweite": "kultur-mundart",
+      "vorlage": "Warum stehen Berndeutsch und Baseldeutsch auf der Liste der vier Landessprachen nicht einzeln?",
+      "offeneAntwort": "Beides sind Dialekte des Deutschen. Deutsch zählt als eine der vier Landessprachen."
+    },
+    {
+      "index": 16,
+      "erste": "kultur-mundart",
+      "zweite": "kultur-biel",
+      "vorlage": "Biel und Bienne stehen auf derselben Tafel. Ist das wie der Unterschied zwischen den Dialekten von Bern und Basel?",
+      "offeneAntwort": "Nein. Biel ist der deutsche und Bienne der französische Name derselben Stadt. Berndeutsch und Baseldeutsch sind Dialekte derselben Sprache."
+    },
+    {
+      "index": 17,
+      "erste": "kultur-biel",
+      "zweite": "kultur-landessprachen",
+      "vorlage": "Welche zwei Landessprachen siehst du in «Biel/Bienne» und welche beiden fehlen dort?",
+      "offeneAntwort": "Deutsch und Französisch sind zu sehen. Italienisch und Rätoromanisch fehlen."
+    },
+    {
+      "index": 18,
+      "erste": "kultur-alphorn",
+      "zweite": "kultur-jodel",
+      "vorlage": "Du hörst eine Melodie ohne Wörter. Wie könntest du einen Naturjodel von einem Alphornstück unterscheiden?",
+      "offeneAntwort": "Beim Naturjodel hörst du eine Stimme, die auf Silben zwischen Brust- und Kopfstimme wechselt. Beim Alphorn hörst du geblasene Horntöne."
+    },
+    {
+      "index": 19,
+      "erste": "kultur-jodel",
+      "zweite": "kultur-kuhglocke",
+      "vorlage": "Auf einer Alp hörst du gesungene Silben und eine Glocke. Was trägt die Melodie und was kann dir den Ort eines Tieres verraten?",
+      "offeneAntwort": "Die Stimme trägt beim Jodeln die Melodie. Am Klang der Glocke kannst du hören, wo sich das Tier bewegt."
+    },
+    {
+      "index": 20,
+      "erste": "kultur-kuhglocke",
+      "zweite": "kultur-alphorn",
+      "vorlage": "Eine Kuhglocke hat ein Bild, ein Alphorn ein gebogenes Ende. Welche Geschichten könnten diese Spuren erzählen?",
+      "offeneAntwort": "Das Glockenbild könnte von einem Alpaufzug oder der Familie erzählen, der die Glocke gehört. Das Hornende erinnert an krumm gewachsene Baumstämme, aus denen früher Alphörner entstanden.",
+      "frageJetzt": "Welche Geschichte kann ein Bild auf der Kuhglocke erzählen und welche Baumform hat die Biegung des Alphorns vorgegeben?",
+      "erneuteAntwort": "Das Bild kann vom Alpaufzug der Kühe erzählen. Eine am Hang gewachsene Fichte mit einem unten gebogenen Stamm gab dem Alphorn seine Form."
+    },
+    {
+      "index": 21,
+      "erste": "kultur-bildausschnitt",
+      "zweite": "kultur-klickkoeder",
+      "vorlage": "Ein Foto zeigt eine leere Bank. Darüber steht «Du glaubst nie, was hier geschah!» Was fehlt im Bild und im Titel?",
+      "offeneAntwort": "Das Foto zeigt weder das Ereignis noch die Umgebung vollständig. Der Titel weckt Neugier, verschweigt aber, was tatsächlich geschah."
+    },
+    {
+      "index": 22,
+      "erste": "kultur-klickkoeder",
+      "zweite": "kultur-fakt",
+      "vorlage": "«Das schönste Heft der Welt! Klick hier!» Was lockt dich an und was könntest du am Heft wirklich nachprüfen?",
+      "offeneAntwort": "«Das schönste» ist eine persönliche Wertung und soll zum Klicken verleiten. Die Seitenzahl, das Format und das Material des Hefts kannst du prüfen."
+    },
+    {
+      "index": 23,
+      "erste": "kultur-fakt",
+      "zweite": "kultur-bildausschnitt",
+      "vorlage": "Auf einem Foto siehst du nur eine Bank. Jemand sagt «Der ganze Platz ist leer und langweilig.» Was kannst du prüfen?",
+      "offeneAntwort": "Prüfen kannst du, ob die sichtbare Bank leer ist. Ob der ganze Platz leer ist, zeigt der Ausschnitt nicht. «Langweilig» ist eine Meinung."
+    },
+    {
+      "index": 24,
+      "erste": "technik-hebel",
+      "zweite": "technik-seilrolle",
+      "vorlage": "Was erleichtert das Öffnen einer Tür am äusseren Griff und was erleichtert die feste Rolle am Fahnenmast?",
+      "offeneAntwort": "Am Griff weit vom Scharnier brauchst du dank des längeren Hebelarms weniger Kraft. Die feste Rolle lenkt den Zug um. Du kannst nach unten ziehen und die Fahne geht hoch."
+    },
+    {
+      "index": 25,
+      "erste": "technik-seilrolle",
+      "zweite": "technik-rampe",
+      "vorlage": "Wie sparen zwei tragende Seilstücke und eine doppelt so lange Rampe für dieselbe Höhe Kraft?",
+      "offeneAntwort": "Zwei gleich gespannte Seilstücke teilen sich die Last. Die längere Rampe verteilt den Anstieg auf den doppelten Weg. Ohne Reibung brauchst du jeweils die halbe Kraft über den doppelten Weg."
+    },
+    {
+      "index": 26,
+      "erste": "technik-rampe",
+      "zweite": "technik-hebel",
+      "vorlage": "Was muss länger werden, damit sich ein Wagen leichter hochziehen und eine Tür leichter aufdrücken lässt?",
+      "offeneAntwort": "Beim Wagen hilft eine längere, flachere Rampe für dieselbe Höhe. Bei der Tür hilft ein längerer Hebelarm, also mehr Abstand zum Scharnier.",
+      "frageJetzt": "Wie verändern ein längerer Weg auf einer Rampe und ein Türgriff weiter weg vom Scharnier die nötige Kraft?",
+      "erneuteAntwort": "Bei gleichem Höhenunterschied brauchst du auf der längeren Rampe weniger Kraft. Auch am Türgriff brauchst du weniger Kraft, je weiter er vom Scharnier entfernt ist."
+    },
+    {
+      "index": 27,
+      "erste": "weltall-sonne",
+      "zweite": "weltall-mars",
+      "vorlage": "Lea meint, der Mars sei rot, weil er wie die Sonne glühe. Wie erklärst du das Sonnenlicht und die Marsfarbe?",
+      "offeneAntwort": "Die Sonne erzeugt ihr Licht selbst. Mars wirft Sonnenlicht zurück. Eisenoxide im Staub und Gestein lassen ihn rötlich aussehen.",
+      "frageJetzt": "Lea meint, der Mars sei rot, weil er wie die Sonne glühe. Wie erklärst du das Sonnenlicht und die Marsfarbe?",
+      "erneuteAntwort": "Die Sonne leuchtet selbst. Der Mars wirft Sonnenlicht zurück und sieht wegen rosthaltigen Staubs auf seiner Oberfläche rot aus."
+    },
+    {
+      "index": 28,
+      "erste": "weltall-mars",
+      "zweite": "weltall-saturn",
+      "vorlage": "Auf einem Bild wirkt der Mars rot und ein Saturnring wie ein Strich. Was würdest du aus der Nähe erkennen?",
+      "offeneAntwort": "Auf dem Mars siehst du rötlichen, eisenoxidhaltigen Staub. Saturns Ring besteht aus unzähligen kleinen und grossen Eisstücken sowie etwas Gestein und Staub."
+    },
+    {
+      "index": 29,
+      "erste": "weltall-saturn",
+      "zweite": "weltall-sonne",
+      "vorlage": "Ein Kind zeichnet viele kleine Teilchen um Saturn und im Sonnenkern. Was machen die Teilchen an den beiden Orten?",
+      "offeneAntwort": "Die Eis- und Gesteinsteilchen in den Ringen kreisen um Saturn. Im Sonnenkern verschmelzen Wasserstoffkerne zu Helium. Dabei wird Energie frei."
+    },
+    {
+      "index": 30,
+      "erste": "wetter-wind",
+      "zweite": "wetter-prognose",
+      "vorlage": "Was bringt die Fahne heute zum Flattern und warum sagen zwei Wetterberichte für morgen verschieden starken Wind voraus?",
+      "offeneAntwort": "Bewegte Luft lässt die Fahne flattern. Die Berichte können unterschiedliche Messdaten, Rechenmodelle oder Zeiträume verwenden. Vorhersagen bleiben unsicher.",
+      "frageJetzt": "Was bewegt die Fahne heute und warum können schon leicht verschiedene Messwerte zu anderen Windvorhersagen für morgen führen?",
+      "erneuteAntwort": "Der Wind bewegt die Fahne. Kleine Unterschiede bei den Messwerten können sich bei der Berechnung des Wetters verstärken, sodass die Vorhersagen für morgen voneinander abweichen."
+    },
+    {
+      "index": 31,
+      "erste": "wetter-prognose",
+      "zweite": "wetter-klima",
+      "vorlage": "Wie findest du heraus, ob es morgen regnen könnte und ob es hier im Frühling oft regnet?",
+      "offeneAntwort": "Für morgen prüfe ich die örtliche Wettervorhersage und Regenwahrscheinlichkeit. Für einen typischen Frühling vergleiche ich die Regentage vieler Jahre am selben Ort.",
+      "frageJetzt": "Welche Angaben helfen dir bei der Frage nach Regen morgen und welche zeigen, wie oft es hier im Frühling regnet?",
+      "erneuteAntwort": "Für morgen hilft die aktuelle lokale Wettervorhersage mit der Regenwahrscheinlichkeit. Für die Häufigkeit im Frühling helfen die Aufzeichnungen der Regentage am selben Ort über viele Frühlinge."
+    },
+    {
+      "index": 32,
+      "erste": "wetter-klima",
+      "zweite": "wetter-wind",
+      "vorlage": "Die Bäume am See biegen sich heute im Wind. Wie entsteht er und woran erkennst du, ob er dort typisch ist?",
+      "offeneAntwort": "Ungleichmässige Erwärmung führt zu Luftdruckunterschieden, die Luft in Bewegung setzen. Langjährige Windmessungen am See zeigen, ob solche Winde dort häufig vorkommen."
+    },
+    {
+      "index": 33,
+      "erste": "erde-gebirge",
+      "zweite": "erde-erdbeben",
+      "vorlage": "Wie können langsam wandernde Erdplatten sowohl ein Gebirge aufbauen als auch den Boden plötzlich erschüttern?",
+      "offeneAntwort": "Wo Platten zusammenstossen, können sie Gestein falten und heben. Verhakte Gesteinsblöcke bauen Spannung auf. Lösen sie sich plötzlich, bebt die Erde."
+    },
+    {
+      "index": 34,
+      "erste": "erde-erdbeben",
+      "zweite": "erde-vulkan",
+      "vorlage": "Ein Dorf spürt ein Beben weit vom Bruch entfernt. Am Vulkan fliesst Lava. Was bewegt sich jeweils?",
+      "offeneAntwort": "Vom Bruch breiten sich Erdbebenwellen aus, die den Boden im Dorf erschüttern. Beim Vulkan fliesst geschmolzenes Gestein an der Oberfläche."
+    },
+    {
+      "index": 35,
+      "erste": "erde-vulkan",
+      "zweite": "erde-gebirge",
+      "vorlage": "In einem Berg siehst du gefaltete Schichten, an einem anderen erstarrte Lava. Wie sind diese Spuren entstanden?",
+      "offeneAntwort": "Seitlicher Druck bei Plattenbewegungen hat die Gesteinsschichten gefaltet. Ausgetretenes Magma ist als Lava abgekühlt und zu Gestein erstarrt."
+    },
+    {
+      "index": 36,
+      "erste": "schweiz-foederalismus",
+      "zweite": "schweiz-parlament",
+      "vorlage": "Ein kleiner Kanton hat ein eigenes Parlament. Wie kann er auch bei Regeln für die ganze Schweiz mitreden?",
+      "offeneAntwort": "Seine Stimmberechtigten wählen Vertreterinnen und Vertreter in den Ständerat und den Nationalrat. Beide Räte entscheiden über Bundesgesetze.",
+      "frageJetzt": "Welche Aufgaben bespricht ein Kanton im eigenen Parlament und wo ist der Kanton bei Regeln für die ganze Schweiz vertreten?",
+      "erneuteAntwort": "Das Kantonsparlament berät zum Beispiel über Schulen, kantonale Strassen und das Budget. Im Bundesparlament vertreten die Mitglieder des Ständerats die Kantone."
+    },
+    {
+      "index": 37,
+      "erste": "schweiz-parlament",
+      "zweite": "schweiz-abstimmung",
+      "vorlage": "Du findest einen Zettel mit Namen für den Nationalrat und einen zu einer Sachfrage. Was entscheidet man jeweils?",
+      "offeneAntwort": "Bei der Nationalratswahl bestimmt man, wer die Bevölkerung im Parlament vertritt. Bei der Sachabstimmung stimmt man für oder gegen eine Vorlage."
+    },
+    {
+      "index": 38,
+      "erste": "schweiz-abstimmung",
+      "zweite": "schweiz-foederalismus",
+      "vorlage": "Was unterscheidet die Wahl eines Kantonsparlaments von einer Abstimmung über eine Aufgabe der Gemeinde?",
+      "offeneAntwort": "Bei der Wahl bestimmt man die Mitglieder des Parlaments für den Kanton. Bei der Gemeindeabstimmung entscheidet man direkt über eine konkrete örtliche Sachfrage."
+    },
+    {
+      "index": 39,
+      "erste": "geschichte-quelle",
+      "zweite": "geschichte-verfassung",
+      "vorlage": "Was verraten dir die Bundesverfassung von 1848 und ein Tagebuch von damals über den neuen Bundesstaat?",
+      "offeneAntwort": "Die Verfassung zeigt, wie der Bundesstaat aufgebaut war und welche Aufgaben Bund und Kantone hatten. Ein Tagebuch zeigt, wie eine einzelne Person den Wandel erlebte und beurteilte."
+    },
+    {
+      "index": 40,
+      "erste": "geschichte-verfassung",
+      "zweite": "geschichte-frauenstimmrecht",
+      "vorlage": "Auf einer Zeitleiste steht 1848 beim Bundesstaat und 1971 beim Frauenstimmrecht. Was änderte sich jeweils?",
+      "offeneAntwort": "1848 wurde die Schweiz mit der Bundesverfassung zum Bundesstaat. 1971 erhielten Schweizerinnen auf Bundesebene das Stimm- und Wahlrecht."
+    },
+    {
+      "index": 41,
+      "erste": "geschichte-frauenstimmrecht",
+      "zweite": "geschichte-quelle",
+      "vorlage": "Eine Liste von 1929 trägt Unterschriften von Frauen für das Stimmrecht. Belegt sie, dass sie damals schon auf Bundesebene abstimmten?",
+      "offeneAntwort": "Nein. Die Unterschriften belegen, dass die Frauen das Stimmrecht forderten. Auf Bundesebene erhielten sie es erst 1971."
+    },
+    {
+      "index": 42,
+      "erste": "karte-massstab",
+      "zweite": "karte-hoehe",
+      "vorlage": "Auf der Karte im Massstab eins zu 25 000 liegen zwei Hütten 2 cm auseinander. Was verraten dir der Abstand und enge Höhenlinien dazwischen?",
+      "offeneAntwort": "Die Hütten sind in der Luftlinie horizontal 500 m voneinander entfernt. Eng beieinanderliegende Höhenlinien zeigen steiles Gelände."
+    },
+    {
+      "index": 43,
+      "erste": "karte-hoehe",
+      "zweite": "karte-legende",
+      "vorlage": "Wie erkennst du auf einer Karte, ob ein Dreieck eine Hütte zeigt und ob der Hang daneben steil ist?",
+      "offeneAntwort": "Ob das Dreieck eine Hütte bedeutet, steht in der Kartenlegende. Eng beieinanderliegende Höhenlinien weisen auf einen steilen Hang hin."
+    },
+    {
+      "index": 44,
+      "erste": "karte-legende",
+      "zweite": "karte-massstab",
+      "vorlage": "Zwei Kreise auf einer Karte im Massstab eins zu 25 000 liegen 3 cm auseinander. Wie findest du ihre Bedeutung und den Abstand im Gelände?",
+      "offeneAntwort": "Die Legende erklärt die Kreise. 1 cm entspricht 250 m, also liegen sie horizontal 750 m auseinander."
+    },
+    {
+      "index": 45,
+      "erste": "kunst-collage",
+      "zweite": "kunst-farbkreis",
+      "vorlage": "Wie kann in einer Collage ein oranger Fisch vor blauem Wasser schwimmen und dabei kräftig leuchten?",
+      "offeneAntwort": "Schneide den Fisch aus orangem Papier aus und klebe ihn auf blaues Papier. Orange und Blau sind Gegenfarben und lassen einander kräftig wirken."
+    },
+    {
+      "index": 46,
+      "erste": "kunst-farbkreis",
+      "zweite": "kunst-hochdruck",
+      "vorlage": "Auf gelbem Papier soll ein Stern in der Gegenfarbe erscheinen. Welche Farbe und welche Stelle des Stempels brauchst du?",
+      "offeneAntwort": "Nimm Violett als Gegenfarbe zu Gelb und färbe die erhabene, sternförmige Fläche des Stempels ein."
+    },
+    {
+      "index": 47,
+      "erste": "kunst-hochdruck",
+      "zweite": "kunst-collage",
+      "vorlage": "Zwei Bilder zeigen einen roten Apfel. Woran könntest du eine Collage und einen Hochdruck unterscheiden?",
+      "offeneAntwort": "Bei der Collage erkennst du oft aufgeklebte Teile und deren Kanten. Beim Hochdruck stammt die Farbe von den erhabenen Stellen einer Druckform, die Vertiefungen lassen das Papier frei."
+    },
+    {
+      "index": 48,
+      "erste": "pflanzen-keimung",
+      "zweite": "pflanzen-bestaeubung",
+      "vorlage": "Ein Bild zeigt Pollen auf einer Blütennarbe, ein anderes die erste Wurzel eines Samens aus dieser Blüte. Welches Bild kommt zuerst und warum?",
+      "offeneAntwort": "Zuerst gelangt der Pollen auf die Narbe. Nach der Bestäubung kann die Befruchtung folgen und ein Samen entstehen. Erst beim Keimen wächst die erste Wurzel."
+    },
+    {
+      "index": 49,
+      "erste": "pflanzen-bestaeubung",
+      "zweite": "pflanzen-verbreitung",
+      "vorlage": "Der Wind trägt Pollen zu einer Blüte und ein Löwenzahnschirmchen über die Wiese. Welchen Unterschied macht das für die Samen?",
+      "offeneAntwort": "Mit Pollen kann der Wind eine Blüte bestäuben und so die Samenbildung ermöglichen. Mit dem Schirmchen trägt er einen bereits gebildeten Samen an einen anderen Ort."
+    },
+    {
+      "index": 50,
+      "erste": "pflanzen-verbreitung",
+      "zweite": "pflanzen-keimung",
+      "vorlage": "Was hilft einem Löwenzahnsamen auf seiner Reise durch die Luft und was braucht er zum Keimen am Boden?",
+      "offeneAntwort": "Das Schirmchen bremst den Fall, sodass der Wind den Samen weit tragen kann. Zum Keimen braucht er Feuchtigkeit, Luft, eine passende Temperatur und beim Löwenzahn günstigerweise Licht."
+    },
+    {
+      "index": 51,
+      "erste": "wald-totholz",
+      "zweite": "wald-pilz",
+      "vorlage": "Welche Rolle spielt ein toter Stamm für manche Pilze und wie lebt ein Wurzelpilz mit einem lebenden Baum zusammen?",
+      "offeneAntwort": "Manche Pilze gewinnen Nahrung, indem sie totes Holz abbauen. Ein Wurzelpilz liefert dem Baum Wasser und Mineralstoffe und erhält von ihm Zucker."
+    },
+    {
+      "index": 52,
+      "erste": "wald-pilz",
+      "zweite": "wald-laub",
+      "vorlage": "Unter einem Baum sind Pilzfäden an Wurzeln und in alten Blättern. Welche unterschiedlichen Aufgaben können Pilze dort haben?",
+      "offeneAntwort": "An den Wurzeln können Pilze dem Baum Wasser und Mineralstoffe im Tausch gegen Zucker liefern. Im Laub können Pilze abgestorbene Blätter zersetzen und Nährstoffe freisetzen."
+    },
+    {
+      "index": 53,
+      "erste": "wald-laub",
+      "zweite": "wald-totholz",
+      "vorlage": "Im Wald liegen alte Blätter und ein toter Stamm mit einer Spechthöhle. Wie nutzen Tiere diese beiden Orte?",
+      "offeneAntwort": "Im Laub finden Tiere Verstecke und Nahrung. Eine Spechthöhle kann anderen Tieren als Unterschlupf oder als Platz für die Jungen dienen.",
+      "frageJetzt": "Wie nutzen Asseln und Regenwürmer alte Blätter und wozu kann eine Fledermaus die Spechthöhle in einem toten Stamm brauchen?",
+      "erneuteAntwort": "Asseln und Regenwürmer fressen und zerkleinern abgestorbene Blätter. Eine Fledermaus kann in der Spechthöhle tagsüber geschützt ruhen."
+    },
+    {
+      "index": 54,
+      "erste": "tierwelt-igel",
+      "zweite": "tierwelt-schneehase",
+      "vorlage": "Ein Igel schläft im Nest, ein weisser Schneehase sitzt im Schnee. Was hilft den beiden im Winter jeweils?",
+      "offeneAntwort": "Der Igel spart im Winterschlaf Energie und zehrt von Fettreserven. Das weisse Winterfell des Schneehasen tarnt ihn im Schnee und hält ihn warm."
+    },
+    {
+      "index": 55,
+      "erste": "tierwelt-schneehase",
+      "zweite": "tierwelt-storch",
+      "vorlage": "Wie kann eine dicke Schneedecke dem Schneehasen helfen und dem Weissstorch das Leben erschweren?",
+      "offeneAntwort": "Auf dem weissen Schnee fällt der Schneehase im Winterfell wenig auf. Der Weissstorch findet unter einer dicken Schneedecke kaum Nahrung."
+    },
+    {
+      "index": 56,
+      "erste": "tierwelt-storch",
+      "zweite": "tierwelt-igel",
+      "vorlage": "Im Winter wird das Futter knapp. Wie können ein Weissstorch und ein Igel damit umgehen?",
+      "offeneAntwort": "Der Weissstorch kann in Gebiete mit mehr Nahrung ziehen. Der Igel hält Winterschlaf und lebt von seinen Fettreserven."
+    },
+    {
+      "index": 57,
+      "erste": "stoffe-papier",
+      "zweite": "stoffe-glas",
+      "vorlage": "Was ist an alten Zeitungen für die Papierfabrik wertvoll und warum sammelt man farbloses Glas getrennt von buntem Glas?",
+      "offeneAntwort": "Die Papierfasern der Zeitungen lassen sich wiederverwenden. Buntglas würde beim Einschmelzen das farblose Glas verfärben."
+    },
+    {
+      "index": 58,
+      "erste": "stoffe-glas",
+      "zweite": "stoffe-mehrweg",
+      "vorlage": "Eine blaue Einwegflasche aus Glas und eine intakte Mehrwegflasche gehen zurück. Was wird aus ihnen?",
+      "offeneAntwort": "Die blaue Einwegflasche kommt in der Schweiz ins Grünglas und wird eingeschmolzen. Die intakte Mehrwegflasche wird kontrolliert, gewaschen und wieder gefüllt."
+    },
+    {
+      "index": 59,
+      "erste": "stoffe-mehrweg",
+      "zweite": "stoffe-papier",
+      "vorlage": "Was bleibt erhalten, wenn eine Mehrwegflasche zurückkommt und wenn aus einer alten Zeitung neues Papier wird?",
+      "offeneAntwort": "Bei der Mehrwegflasche bleibt die ganze Flasche erhalten. Bei der Zeitung lassen sich die Papierfasern für neues Papier nutzen."
+    },
+    {
+      "index": 60,
+      "erste": "zahlen-strahl",
+      "zweite": "zahlen-nachbarn",
+      "vorlage": "Auf dem Zahlenstrahl sind nur Zweierschritte markiert. Welche Striche liegen neben der 20 und welche Zahlen sind ihre Nachbarn?",
+      "offeneAntwort": "Die benachbarten Striche stehen für 18 und 22. Die direkten Nachbarzahlen von 20 sind 19 und 21."
+    },
+    {
+      "index": 61,
+      "erste": "zahlen-nachbarn",
+      "zweite": "zahlen-buendel",
+      "vorlage": "Wie ändern sich die Einer und Zehner, wenn du von 39 zum Nachfolger zählst?",
+      "offeneAntwort": "Auf 39 folgt 40. Aus 9 Einern werden beim Weiterzählen 0 einzelne Einer und die Zahl der Zehner steigt von 3 auf 4."
+    },
+    {
+      "index": 62,
+      "erste": "zahlen-buendel",
+      "zweite": "zahlen-strahl",
+      "vorlage": "Auf dem Zahlenstrahl führen drei gleich lange Sprünge von 85 bis 115. Wie viele Zehner zählt ein Sprung und wo landest du nach zwei Sprüngen?",
+      "offeneAntwort": "Jeder Sprung zählt einen Zehner. Über 95 landest du nach zwei Sprüngen bei 105."
+    },
+    {
+      "index": 63,
+      "erste": "zahlreihe-teiler",
+      "zweite": "zahlreihe-vielfache",
+      "vorlage": "Wie viele Perlen brauchst du mindestens, um sie entweder in volle Dreiergruppen oder in volle Fünfergruppen zu teilen?",
+      "offeneAntwort": "15 Perlen. Das sind fünf Dreiergruppen oder drei Fünfergruppen.",
+      "frageJetzt": "Du legst alle Perlen in volle Dreiergruppen. Mit denselben Perlen gelingen auch volle Fünfergruppen. Was ist die kleinste Anzahl über null?",
+      "erneuteAntwort": "15 Perlen ergeben fünf Dreiergruppen oder drei Fünfergruppen."
+    },
+    {
+      "index": 64,
+      "erste": "zahlreihe-vielfache",
+      "zweite": "zahlreihe-primzahl",
+      "vorlage": "In der Fünferreihe stehen 5, 10 und 15. Welche dieser Vielfachen sind Primzahlen und woran erkennst du das?",
+      "offeneAntwort": "Nur 5 ist eine Primzahl, weil sie genau die positiven Teiler 1 und 5 hat. Auch 10 und 15 sind durch 5 teilbar, haben also weitere Teiler ausser 1 und sich selbst."
+    },
+    {
+      "index": 65,
+      "erste": "zahlreihe-primzahl",
+      "zweite": "zahlreihe-teiler",
+      "vorlage": "Bei 15 Plättchen kannst du fünf Dreierreihen legen. Bei 13 gehen nur Reihen mit 1 oder 13 Plättchen auf. Welche Zahl ist eine Primzahl?",
+      "offeneAntwort": "13 ist die Primzahl. Sie hat nur die positiven Teiler 1 und 13. 15 lässt sich auch durch 3 und 5 teilen."
+    },
+    {
+      "index": 66,
+      "erste": "flaeche-rand",
+      "zweite": "flaeche-rechteck",
+      "vorlage": "Zwei rechteckige Beete messen 5 m mal 2 m und 4 m mal 3 m. Welches braucht mehr Zaun und welches bietet mehr Fläche?",
+      "offeneAntwort": "Beide brauchen 14 m Zaun. Das Beet mit 4 m mal 3 m hat mit 12 m² mehr Fläche als das andere mit 10 m²."
+    },
+    {
+      "index": 67,
+      "erste": "flaeche-rechteck",
+      "zweite": "flaeche-dreieck",
+      "vorlage": "Ein Rechteck misst 7 mal 4 Kästchen. Ist ein Dreieck, das die Diagonale abtrennt, so gross wie ein Rechteck aus 7 mal 2 Kästchen?",
+      "offeneAntwort": "Ja. Die Diagonale halbiert die 28 Kästchen Fläche. Das Dreieck und das Rechteck mit 7 mal 2 Kästchen haben je 14 Kästchen Fläche.",
+      "frageJetzt": "Ein Rechteck misst 7 mal 4 Kästchen. Ist ein Dreieck, das die Diagonale abtrennt, so gross wie ein Rechteck aus 7 mal 2 Kästchen?",
+      "erneuteAntwort": "Ja. Die Diagonale halbiert die 28 Kästchen Fläche. Jedes Dreieck hat damit wie das kleinere Rechteck eine Fläche von 14 Kästchen."
+    },
+    {
+      "index": 68,
+      "erste": "flaeche-dreieck",
+      "zweite": "flaeche-rand",
+      "vorlage": "Ein Rechteck aus Papier wird entlang einer Diagonale geteilt. Halbieren sich bei jedem Dreieck die Fläche und der Umfang?",
+      "offeneAntwort": "Nur die Fläche halbiert sich. Jedes Dreieck hat den halben Rechteckumfang plus die Länge der Diagonale als Umfang."
+    },
+    {
+      "index": 69,
+      "erste": "rund-kreis",
+      "zweite": "rund-radius",
+      "vorlage": "Ein Karussell hat einen Radius von 4 m. Zwei Pferde sind 3 m und 4 m von der Mitte entfernt. Welches folgt beim Drehen dem äusseren Rand?",
+      "offeneAntwort": "Das Pferd im Abstand von 4 m folgt dem äusseren Rand, weil sein Abstand dem Radius entspricht."
+    },
+    {
+      "index": 70,
+      "erste": "rund-radius",
+      "zweite": "rund-durchmesser",
+      "vorlage": "Ein runder Tisch hat einen Radius von 50 cm. Wie weit ist es vom Rand bis zur Mitte und wie weit vom Rand durch die Mitte bis zum anderen Rand?",
+      "offeneAntwort": "Vom Rand zur Mitte sind es 50 cm. Durch die Mitte zum gegenüberliegenden Rand sind es 100 cm."
+    },
+    {
+      "index": 71,
+      "erste": "rund-durchmesser",
+      "zweite": "rund-kreis",
+      "vorlage": "A, B und C liegen auf einer Kreislinie. Nur AB geht durch die Mitte. Vergleiche ihre Abstände zur Mitte. Wo ist der Durchmesser?",
+      "offeneAntwort": "A, B und C sind alle einen Radius von der Mitte entfernt. Die Strecke AB ist der Durchmesser."
+    },
+    {
+      "index": 72,
+      "erste": "daten-anzahl",
+      "zweite": "daten-anteil",
+      "vorlage": "Mia trifft 4 von 8 Würfen, Ben 4 von 12. Was ist bei den Trefferzahlen gleich und was ist bei den Anteilen anders?",
+      "offeneAntwort": "Beide treffen viermal. Mia trifft bei der Hälfte ihrer Würfe, Ben bei einem Drittel. Mias Anteil ist grösser."
+    },
+    {
+      "index": 73,
+      "erste": "daten-anteil",
+      "zweite": "daten-mittel",
+      "vorlage": "Bei je sechs Würfen triffst du in Runde eins zweimal, in Runde zwei viermal. Wie hoch sind der Schnitt pro Runde und der Trefferanteil insgesamt?",
+      "offeneAntwort": "Im Schnitt triffst du dreimal pro Runde. Insgesamt sind 6 von 12 Würfen Treffer, also die Hälfte oder 50 Prozent."
+    },
+    {
+      "index": 74,
+      "erste": "daten-mittel",
+      "zweite": "daten-anzahl",
+      "vorlage": "An vier Tagen liest du 2, 4, 2 und 4 Seiten. Wie oft liest du genau zwei Seiten und wie viele Seiten liest du im Durchschnitt pro Tag?",
+      "offeneAntwort": "Du liest zweimal genau zwei Seiten. Im Durchschnitt liest du drei Seiten pro Tag."
+    },
+    {
+      "index": 75,
+      "erste": "wortart-nomen",
+      "zweite": "wortart-verb",
+      "vorlage": "Aus «Ich winke vor Freude» wird ein Satz mit «du». Welches Wort ändert seine Endung und welches bleibt als Name für ein Gefühl gross?",
+      "offeneAntwort": "«Du winkst vor Freude.» Aus «winke» wird «winkst». «Freude» bleibt als Nomen für ein Gefühl grossgeschrieben.",
+      "frageJetzt": "Aus «Ich winke vor Freude» wird ein Satz mit «du». Welches Wort ändert seine Endung und welches bleibt als Name für ein Gefühl gross?",
+      "erneuteAntwort": "«Du winkst vor Freude.» Aus «winke» wird «winkst». «Freude» ist der Name eines Gefühls und bleibt grossgeschrieben."
+    },
+    {
+      "index": 76,
+      "erste": "wortart-verb",
+      "zweite": "wortart-adjektiv",
+      "vorlage": "«Ich bin müde.» Wie klingt der Satz mit «wir» und was passiert dabei mit dem Verb und dem Adjektiv?",
+      "offeneAntwort": "«Wir sind müde.» Das Verb «bin» wird zu «sind». Das Adjektiv «müde» bleibt unverändert."
+    },
+    {
+      "index": 77,
+      "erste": "wortart-adjektiv",
+      "zweite": "wortart-nomen",
+      "vorlage": "«Der Drache ist mutig.» «Der Drache hat Mut.» Warum schreibst du «mutig» klein und «Mut» gross?",
+      "offeneAntwort": "«mutig» ist ein Adjektiv und beschreibt, wie der Drache ist. «Mut» ist ein Nomen und benennt eine Eigenschaft. Deshalb wird es grossgeschrieben."
+    },
+    {
+      "index": 78,
+      "erste": "zeichen-ende",
+      "zweite": "zeichen-komma",
+      "vorlage": "Du willst mit «Hast du Äpfel Birnen und Nüsse» etwas fragen. Welche Zeichen fehlen in der Liste und am Satzende?",
+      "offeneAntwort": "«Hast du Äpfel, Birnen und Nüsse?» Nach «Äpfel» fehlt ein Komma und am Satzende ein Fragezeichen."
+    },
+    {
+      "index": 79,
+      "erste": "zeichen-komma",
+      "zweite": "zeichen-rede",
+      "vorlage": "«Ich sehe Enten, Gänse und Schwäne!», ruft Lia. Welches Komma gehört zur Liste und woran erkennst du das Ende von Lias Worten?",
+      "offeneAntwort": "Das Komma nach «Enten» trennt zwei Teile der Liste. Das Schlusszeichen » nach dem Ausrufezeichen beendet Lias Worte. Das folgende Komma trennt die direkte Rede vom Begleitsatz."
+    },
+    {
+      "index": 80,
+      "erste": "zeichen-rede",
+      "zweite": "zeichen-ende",
+      "vorlage": "«Du bist da?», fragt Tim. «Du bist da!», jubelt Eva. Woran erkennst du die gesprochenen Wörter und wer eine Antwort erwartet?",
+      "offeneAntwort": "Die gesprochenen Wörter stehen zwischen « und ». Tim erwartet eine Antwort, das zeigen das Fragezeichen und «fragt». Eva jubelt."
+    },
+    {
+      "index": 81,
+      "erste": "wortbau-stamm",
+      "zweite": "wortbau-grundwort",
+      "vorlage": "Warum gehören «Spielplatz» und «Spielzeug» zur selben Wortfamilie, obwohl es «der Spielplatz» und «das Spielzeug» heisst?",
+      "offeneAntwort": "Beide haben den Wortstamm «spiel». Den Artikel bestimmt jeweils das letzte Wort, also «der Platz» oder «das Zeug»."
+    },
+    {
+      "index": 82,
+      "erste": "wortbau-grundwort",
+      "zweite": "wortbau-chen",
+      "vorlage": "Im Garten stehen ein Baumhaus und ein Bäumchen. Welches Wort meint ein kleines Gewächs und welches eine Art Haus? Woran erkennst du das?",
+      "offeneAntwort": "Ein Bäumchen ist ein kleiner Baum, das zeigt die Endung «-chen». Ein Baumhaus ist eine Art Haus, erkennbar am letzten Wortteil «Haus»."
+    },
+    {
+      "index": 83,
+      "erste": "wortbau-chen",
+      "zweite": "wortbau-stamm",
+      "vorlage": "Wie gehören «Stein», «Steinmauer» und «Steinchen» zusammen und welches Wort meint einen besonders kleinen Stein?",
+      "offeneAntwort": "Alle drei gehören zur Wortfamilie «Stein». Das Steinchen ist ein besonders kleiner Stein."
+    },
+    {
+      "index": 84,
+      "erste": "satz-zweit",
+      "zweite": "satz-frage",
+      "vorlage": "«Auf der Wiese schläft ein Hund.» Wie fragst du mit dem Verb zuerst nach und welchen Platz hat das Verb in beiden Sätzen?",
+      "offeneAntwort": "«Schläft ein Hund auf der Wiese?» In der Aussage steht «schläft» an zweiter Stelle nach «Auf der Wiese», in der Frage an erster Stelle."
+    },
+    {
+      "index": 85,
+      "erste": "satz-frage",
+      "zweite": "satz-klammer",
+      "vorlage": "«Du machst die Tür zu.» Wie wird daraus eine Ja-Nein-Frage mit dem Verb am Anfang und wo stehen die beiden Teile von «zumachen»?",
+      "offeneAntwort": "«Machst du die Tür zu?» «Machst» steht am Anfang, «zu» am Ende."
+    },
+    {
+      "index": 86,
+      "erste": "satz-klammer",
+      "zweite": "satz-zweit",
+      "vorlage": "«Ich räume nach dem Essen den Tisch ab.» Wie klingt der Satz mit «Nach dem Essen» am Anfang und wo stehen die Teile von «abräumen»?",
+      "offeneAntwort": "«Nach dem Essen räume ich den Tisch ab.» «Räume» steht an zweiter Stelle nach «Nach dem Essen», «ab» ganz am Schluss."
+    },
+    {
+      "index": 87,
+      "erste": "sinn-synonym",
+      "zweite": "sinn-gegenteil",
+      "vorlage": "Der Hase rennt schnell. Welches der Wörter «rasch» und «langsam» meint dasselbe wie «schnell» und welches das Gegenteil?",
+      "offeneAntwort": "«Rasch» bedeutet dasselbe wie «schnell», «langsam» das Gegenteil."
+    },
+    {
+      "index": 88,
+      "erste": "sinn-gegenteil",
+      "zweite": "sinn-doppelt",
+      "vorlage": "«Der Ball rollt langsam.» «Auf dem Ball tanzen wir schnell.» Welche Wörter sind Gegenteile und welches Wort wechselt seine Bedeutung?",
+      "offeneAntwort": "«Langsam» und «schnell» sind Gegenteile. «Ball» meint zuerst einen Spielball und dann ein Tanzfest."
+    },
+    {
+      "index": 89,
+      "erste": "sinn-doppelt",
+      "zweite": "sinn-synonym",
+      "vorlage": "«Der Ball beginnt.» Kannst du «beginnt» durch «fängt an» ersetzen? Was bedeutet «Ball» hier und was in «Der Ball rollt»?",
+      "offeneAntwort": "Ja, «Der Ball fängt an.» Hier geht es um ein Tanzfest, beim rollenden Ball um einen Spielball."
+    },
+    {
+      "index": 90,
+      "erste": "luzern-kapellbruecke",
+      "zweite": "luzern-spreuerbruecke",
+      "vorlage": "Was verraten die Bilder der Kapellbrücke und der Name der Spreuerbrücke über das frühere Luzern?",
+      "offeneAntwort": "Die Bilder erzählen von der Geschichte Luzerns und seinen Schutzheiligen. Der Name Spreuerbrücke erinnert daran, dass die Müller dort Spreu in die Reuss werfen durften."
+    },
+    {
+      "index": 91,
+      "erste": "luzern-spreuerbruecke",
+      "zweite": "luzern-nadelwehr",
+      "vorlage": "Was sollte die Reuss bei der Spreuerbrücke wegtragen und was halten die Holznadeln am Luzerner Wehr zurück?",
+      "offeneAntwort": "Die Reuss sollte die Spreu aus den Mühlen wegtragen. Die Holznadeln stauen das Wasser des Vierwaldstättersees."
+    },
+    {
+      "index": 92,
+      "erste": "luzern-nadelwehr",
+      "zweite": "luzern-kapellbruecke",
+      "vorlage": "Am Luzerner Wehr fehlt eine Holznadel, auf der Kapellbrücke ein Bild. Was ändert sich durch die beiden Lücken?",
+      "offeneAntwort": "Durch die Lücke im Wehr fliesst mehr Wasser ab. Auf der Brücke fehlt ein Teil der Bildergeschichte."
+    },
+    {
+      "index": 93,
+      "erste": "bern-aareschlaufe",
+      "zweite": "bern-zytglogge",
+      "vorlage": "Du zeichnest, wie Bern über die alte Stadtgrenze hinauswächst. Wo ist beim Zytglogge Platz für neue Häuser, ohne die Aare zu überqueren?",
+      "offeneAntwort": "Westlich des Zytglogge, stadtauswärts vor dem alten Stadttor, hat es auf der Landseite der Aareschlaufe Platz.",
+      "frageJetzt": "Du zeichnest, wie Bern über die alte Stadtgrenze hinauswächst. Wo ist beim Zytglogge Platz für neue Häuser, ohne die Aare zu überqueren?",
+      "erneuteAntwort": "Westlich des Zytglogge, ausserhalb der damaligen Stadtmauer in Richtung der heutigen Marktgasse, ist auf derselben Seite der Aare Platz."
+    },
+    {
+      "index": 94,
+      "erste": "bern-zytglogge",
+      "zweite": "bern-lauben",
+      "vorlage": "In Bern regnet es und du möchtest wissen, wie spät es ist. Wie helfen dir die Lauben und der Zytglogge?",
+      "offeneAntwort": "Unter den Lauben gehe ich im Trockenen. Am Zifferblatt des Zytglogge lese ich die Zeit ab."
+    },
+    {
+      "index": 95,
+      "erste": "bern-lauben",
+      "zweite": "bern-aareschlaufe",
+      "vorlage": "Wie hilft dir die offene Seite der Berner Aareschlaufe beim Wandern und warum kann die offene Seite der Lauben bei Regen stören?",
+      "offeneAntwort": "Auf der offenen Landseite kann ich die Altstadt ohne Brücke verlassen. Unter die Lauben kann der Wind von der offenen Seite her Regen treiben."
+    },
+    {
+      "index": 96,
+      "erste": "alpen-grimsel",
+      "zweite": "alpen-wassen",
+      "vorlage": "An der Grimsel war der Weg zu schmal für Wagen. Bei Wassen wäre die direkte Bahnstrecke zu steil. Was half jeweils?",
+      "offeneAntwort": "Auf dem schmalen Grimselweg trugen Saumtiere die Lasten. Bei Wassen verlängern Kehrtunnel die Strecke und verringern so die Steigung."
+    },
+    {
+      "index": 97,
+      "erste": "alpen-wassen",
+      "zweite": "alpen-rigi",
+      "vorlage": "Was hilft den Zügen bei Wassen und auf der Rigi, steile Hänge zu meistern?",
+      "offeneAntwort": "Bei Wassen gewinnen die Züge in weiten Kehren und Kehrtunneln allmählich Höhe. Auf der Rigi greift ein Zahnrad in eine Zahnstange."
+    },
+    {
+      "index": 98,
+      "erste": "alpen-rigi",
+      "zweite": "alpen-grimsel",
+      "vorlage": "Im Museum liegen ein Sattel und eine Zahnstange. Was passt zur Reise über die Grimsel, was zur Fahrt auf die Rigi und warum?",
+      "offeneAntwort": "Der Saumsattel gehört zur Grimsel, wo Tiere Lasten über den Pass trugen. Die Zahnstange gibt dem Zahnrad der Rigibahn auf dem steilen Weg Halt."
+    },
+    {
+      "index": 99,
+      "erste": "seen-brienzersee",
+      "zweite": "seen-genfersee",
+      "vorlage": "Ein Körnchen Gesteinsmehl gelangt in den Brienzersee, ein Tropfen der Rhone in den Genfersee. Wohin können sie von dort aus gelangen?",
+      "offeneAntwort": "Das Gesteinsmehl kann auf den Seegrund sinken oder mit der Aare Richtung Thunersee treiben. Der Tropfen kann bei Genf mit der Rhone weiter bis ins Mittelmeer fliessen."
+    },
+    {
+      "index": 100,
+      "erste": "seen-genfersee",
+      "zweite": "seen-bodensee",
+      "vorlage": "Auf einer Karte steht zweimal «Rhone» am Genfersee. Am Bodenseeufer stehen drei Ländernamen. Wie kann beides stimmen?",
+      "offeneAntwort": "Die Rhone fliesst in den Genfersee hinein und bei Genf wieder heraus. Die Schweiz, Deutschland und Österreich haben alle ein Ufer am Bodensee."
+    },
+    {
+      "index": 101,
+      "erste": "seen-bodensee",
+      "zweite": "seen-brienzersee",
+      "vorlage": "Wieso können zwei Fotos vom Brienzersee verschiedene Wasserfarben zeigen und zwei vom Bodensee aus verschiedenen Ländern stammen?",
+      "offeneAntwort": "Je nach Menge des feinen Gesteinsmehls im Wasser und je nach Licht wirkt der Brienzersee anders gefärbt. Den Bodensee kann man vom Schweizer, deutschen oder österreichischen Ufer aus fotografieren.",
+      "frageJetzt": "Wie können Teilchen im Brienzersee die Farbe auf Fotos verändern und warum können Fotos vom Bodensee aus verschiedenen Ländern stammen?",
+      "erneuteAntwort": "Feine Gesteinsteilchen streuen das Licht und lassen das Wasser türkis erscheinen. Der Bodensee hat Ufer in der Schweiz, in Deutschland und in Österreich."
+    },
+    {
+      "index": 102,
+      "erste": "alltag-eisschrank",
+      "zweite": "alltag-waschtag",
+      "vorlage": "Warum war Wärme früher beim grossen Waschtag nützlich, beim Eisschrank aber unerwünscht?",
+      "offeneAntwort": "Heisses Wasser half, Schmutz aus der Wäsche zu lösen. Im Eisschrank liess Wärme das Eis schneller schmelzen, sodass die Lebensmittel weniger lange kühl blieben.",
+      "frageJetzt": "Wofür machten die Familien beim grossen Waschtag Feuer und warum sollte wenig Wärme in den Eisschrank gelangen?",
+      "erneuteAntwort": "Mit dem Feuer erhitzten die Familien das Waschwasser. Im Eisschrank sollte das Eis möglichst langsam schmelzen, damit die Lebensmittel lange kühl blieben."
+    },
+    {
+      "index": 103,
+      "erste": "alltag-waschtag",
+      "zweite": "alltag-schiefertafel",
+      "vorlage": "Warum war eine vollgeschriebene Schiefertafel früher schneller wieder sauber als ein Stapel Leintücher?",
+      "offeneAntwort": "Die Tafel wischte man mit einem feuchten Schwamm ab. Die Leintücher musste man mühsam waschen, spülen, auswringen und trocknen."
+    },
+    {
+      "index": 104,
+      "erste": "alltag-schiefertafel",
+      "zweite": "alltag-eisschrank",
+      "vorlage": "Die Schiefertafel ist voll, der Eisblock geschmolzen. Was konnte eine Familie früher gleich wieder benutzen und was brauchte sie neu?",
+      "offeneAntwort": "Die Tafel konnte man abwischen und gleich wieder beschreiben. Für den Eisschrank brauchte man einen neuen Eisblock."
+    },
+    {
+      "index": 105,
+      "erste": "saiten-geige",
+      "zweite": "saiten-gitarre",
+      "vorlage": "Der Geigenbogen rutscht über die Saite, ohne sie mitzunehmen. Auf der Gitarre klingt ein Ton zu tief. Was hilft jeweils?",
+      "offeneAntwort": "Kolophonium gibt den Bogenhaaren mehr Halt auf der Saite. Die zu tief gestimmte Gitarrensaite spannt man mit dem Stimmwirbel etwas stärker.",
+      "frageJetzt": "Wie hilft Harz, wenn der Geigenbogen über die Saite rutscht? Wie greifst du auf einer Gitarrensaite einen höheren Ton als zuvor?",
+      "erneuteAntwort": "Harz lässt die Bogenhaare an der Saite haften und sie beim Streichen zum Schwingen bringen. Auf der Gitarre greife ich näher am Steg, damit der schwingende Teil der Saite kürzer wird."
+    },
+    {
+      "index": 106,
+      "erste": "saiten-gitarre",
+      "zweite": "saiten-klavier",
+      "vorlage": "Ein Kind drückt eine Gitarrensaite am Griffbrett ab, ein anderes drückt eine Klaviertaste. Was bewirkt der Druck jeweils?",
+      "offeneAntwort": "Das Abdrücken verkürzt den schwingenden Teil der Gitarrensaite und erhöht beim Zupfen den Ton. Die Klaviertaste löst einen Hammerschlag auf die Saiten aus."
+    },
+    {
+      "index": 107,
+      "erste": "saiten-klavier",
+      "zweite": "saiten-geige",
+      "vorlage": "Wie bringen der Geigenbogen und der kleine Hammer im Klavier die Saiten zum Schwingen?",
+      "offeneAntwort": "Die Bogenhaare nehmen die Saite beim Streichen immer wieder mit und lassen sie los. Der Klavierhammer schlägt kurz gegen die Saite und springt zurück."
+    },
+    {
+      "index": 108,
+      "erste": "blasen-klarinette",
+      "zweite": "blasen-querfloete",
+      "vorlage": "Bei der Querflöte suchst du vergeblich nach einem Klarinettenblättchen. Wie kommt die Luft in beiden Instrumenten zum Schwingen?",
+      "offeneAntwort": "Bei der Querflöte trifft der Luftstrahl auf die gegenüberliegende Kante des Anblaslochs. Bei der Klarinette schwingt das angeblasene Blättchen. Beides regt die Luft im Rohr zum Schwingen an."
+    },
+    {
+      "index": 109,
+      "erste": "blasen-querfloete",
+      "zweite": "blasen-posaune",
+      "vorlage": "Ein Pfeil zeigt den Luftstrahl an der Querflöte, einer die Bewegung des Posaunenzugs für einen tieferen Ton. Wohin zeigen die Pfeile?",
+      "offeneAntwort": "Bei der Querflöte zeigt der Pfeil quer über das Anblasloch zur gegenüberliegenden Kante. Bei der Posaune zeigt er nach aussen, vom Körper weg."
+    },
+    {
+      "index": 110,
+      "erste": "blasen-posaune",
+      "zweite": "blasen-klarinette",
+      "vorlage": "Das Blättchen der Klarinette zittert, der Zug der Posaune gleitet nach aussen. Was bewirken die beiden Bewegungen?",
+      "offeneAntwort": "Das Blättchen versetzt die Luft in der Klarinette in Schwingung. Der ausgezogene Posaunenzug verlängert die Luftsäule und macht den Ton tiefer."
+    },
+    {
+      "index": 111,
+      "erste": "schlag-pauke",
+      "zweite": "schlag-trommel",
+      "vorlage": "Die Pauke soll höher klingen, die kleine Trommel soll nicht mehr schnarren. Was muss sich jeweils ändern?",
+      "offeneAntwort": "Das Paukenfell muss stärker gespannt werden. Bei der kleinen Trommel hebt man den Schnarrteppich vom unteren Fell ab."
+    },
+    {
+      "index": 112,
+      "erste": "schlag-trommel",
+      "zweite": "schlag-xylophon",
+      "vorlage": "Warum reicht ein Schlag für das Schnarren der kleinen Trommel, aber nicht für einen Wirbel auf dem Xylophon?",
+      "offeneAntwort": "Ein Schlag lässt das untere Fell und damit die anliegenden Schnarrsaiten vibrieren. Für den Wirbel braucht es viele rasche Schläge abwechselnd mit beiden Schlägeln."
+    },
+    {
+      "index": 113,
+      "erste": "schlag-xylophon",
+      "zweite": "schlag-pauke",
+      "vorlage": "Der Ton auf dem Xylophon soll länger wirken, der nächste Paukenton höher klingen. Wo helfen beide Hände und wo hilft ein Fuss?",
+      "offeneAntwort": "Am Xylophon schlagen beide Hände abwechselnd schnell auf dieselbe Klangplatte. An der Pauke spannt der Fuss mit dem Pedal das Fell stärker."
+    },
+    {
+      "index": 114,
+      "erste": "tanz-spiegel",
+      "zweite": "tanz-kanon",
+      "vorlage": "Dein Gegenüber hebt bei eins die rechte Hand. Was machst du als Spiegelkind und was im Kanon, wenn du einen Schlag später beginnst?",
+      "offeneAntwort": "Als Spiegelkind hebe ich bei eins die linke Hand. Im Kanon hebe ich bei zwei die rechte Hand."
+    },
+    {
+      "index": 115,
+      "erste": "tanz-kanon",
+      "zweite": "tanz-hoehe",
+      "vorlage": "Die Hände kreisen pro Schlag einmal, erst tief, dann mittig, dann hoch. Gruppe B folgt A einen Schlag später. Wo kreist B, wenn A oben ist?",
+      "offeneAntwort": "Gruppe B kreist auf mittlerer Höhe, weil A dort einen Schlag zuvor gekreist hat."
+    },
+    {
+      "index": 116,
+      "erste": "tanz-hoehe",
+      "zweite": "tanz-spiegel",
+      "vorlage": "Dein Gegenüber zeichnet mit der linken Hand Kreise vor den Knien, vor der Brust und über dem Kopf. Wie tanzt du das Spiegelbild?",
+      "offeneAntwort": "Ich kreise gleichzeitig mit der rechten Hand vor den Knien, vor der Brust und über dem Kopf. Die Bewegung verläuft spiegelverkehrt."
+    },
+    {
+      "index": 117,
+      "erste": "textil-spinnen",
+      "zweite": "textil-weben",
+      "vorlage": "Aus loser Wolle soll ein Tuch in Leinwandbindung werden. Warum kommt das Spinnen vor dem Weben?",
+      "offeneAntwort": "Beim Spinnen werden die losen Fasern zu einem haltbaren Faden verdreht. Zum Weben braucht man solche Fäden für Kette und Schuss."
+    },
+    {
+      "index": 118,
+      "erste": "textil-weben",
+      "zweite": "textil-stricken",
+      "vorlage": "Du schaust zwei Schals mit einer Lupe an. Woran erkennst du, welcher in Leinwandbindung gewebt und welcher gestrickt ist?",
+      "offeneAntwort": "Bei der Leinwandbindung kreuzen sich zwei Fadensysteme abwechselnd über und untereinander. Beim Stricken erkenne ich ineinandergezogene Maschen."
+    },
+    {
+      "index": 119,
+      "erste": "textil-stricken",
+      "zweite": "textil-spinnen",
+      "vorlage": "Was hält die kurzen Fasern im Wollfaden zusammen und was verbindet die Maschen im gestrickten Schal?",
+      "offeneAntwort": "Im Wollfaden halten die Verdrehung und die Reibung die Fasern zusammen. Beim Stricken wird jede neue Fadenschlinge durch eine bestehende Masche gezogen."
+    }
+  ]
+}

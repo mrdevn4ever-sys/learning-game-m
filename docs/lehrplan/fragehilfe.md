@@ -2,6 +2,10 @@
 
 Der erste Band stammt vom 27. Dezember 2026, der zweite und dritte vom 28. Dezember 2026. Im Reiseheft unter Lernreise → Lernen mit Beispielen → Fragehilfe. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
 
+## Zwei Begriffe in einer Frage
+
+[Zwei Karten vergleichen](kartenvergleich.md) funktioniert über die Fragehilfe oder die beiden verwandten Karten. Es gibt 120 eigene Fragen mit zwei getrennten Hinweisen, einer verdeckten Beispielantwort und zwei Belegen. Bei einer unbekannten Seite lässt sich die fehlende Karte auswählen.
+
 ## Die 120 Karten finden
 
 «Fragen entdecken» öffnet alle 40 Themen. Im Menü «Themenbereich» lassen sich Mathematik, Wörter und Sätze, Unterwegs in der Schweiz, Musik und Gestalten, Natur und Technik sowie Geschichte und Zusammenleben einzeln auswählen. Über «Alle Themen» sind wieder alle Einstiege erreichbar. Der Themenfilter grenzt nur das Verzeichnis ein. Die freie Suche und der geschützte Quellenbericht behalten jeweils ihren eigenen Zugang. Es wird kein Suchverlauf angelegt.

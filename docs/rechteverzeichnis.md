@@ -225,3 +225,7 @@ Die [60 Karten und 60 Probeaufgaben](../produkt/inhalte/lernreise/wissen-v3.json
 ## Mit dem Zug oder dem Schiff nach Luzern
 
 Die [36 Aufgaben zu den beiden Anreisen](../produkt/Packages/Sources/TaskEngine/Fahrplan.swift) verwenden eigens formulierte Geschichten und erfundene Fahrpläne. Die [Ansicht](../produkt/App/Chnobel/Views/LernreiseView.swift) verwendet das bestehende [selbst gezeichnete Panorama](../produkt/App/Chnobel/Views/LuzernPanorama.swift), Systemsymbole, Text und die verfügbare Systemstimme. Keine fremden Fahrplandaten, Kartenausschnitte, Firmenzeichen oder Tonaufnahmen wurden hinzugefügt. Unabhängige Prüfung der App und der Nutzungsrechte weiterhin offen.
+
+## Aufgaben zum Vergleich zweier Karten
+
+Die [120 Vergleichsaufgaben](../produkt/inhalte/lernreise/kartenvergleich-v1.json) sind neu formulierte Fragen und Beispielantworten. Die beiden Kennungen pro Aufgabe verweisen auf die bereits erfassten Karten der drei Wissensbände. In der [Fragehilfe](lehrplan/kartenvergleich.md) erscheinen die beiden Belegtexte und Quellen getrennt. Die neuen Beispiele sind keine Zitate der genannten Quellen. Die unabhängige redaktionelle und rechtliche Prüfung bleibt offen.

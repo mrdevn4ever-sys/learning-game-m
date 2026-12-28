@@ -136,3 +136,7 @@ Die Freigabe für das Abspielen der gerade gewählten Kartenpassage liegt im Spe
 ### Prüfung von Schreibvarianten
 
 Die zweite Auswertung eines unklaren Bogens verwendet dieselben lokalen Strichpunkte im Arbeitsspeicher. Sie legt weder eine Schriftvorlage pro Profil noch eine zusätzliche Verlaufskopie an. Die [Bewegungsprobe](../../steuerung/werkzeuge/lernreise/bewegung/README.md) arbeitet getrennt von der App mit künstlichen Punkten. Die Auswertung enthält keine Aufzeichnungen von Personen.
+
+## Zwei Wissenskarten
+
+Die [Vergleichsansicht](../lehrplan/kartenvergleich.md) verwendet nur lokale, feste Kartentexte und Fragen. Das Ergebnis enthält Karten aus dem Katalog. Der Vergleich führt keinen zusätzlichen Eintrag im Lernstand, im Bericht oder im Export. Die Auswahl und geöffnete Hinweise gehören zur laufenden Ansicht. Bei neuer Suche, Profilwechsel oder beim Wechsel in den Hintergrund wird der vorherige Vergleich verworfen. Die Suchprüfung ist regelbasiert und erkennt nicht jede persönliche Formulierung. Die Geräteprüfung steht aus.

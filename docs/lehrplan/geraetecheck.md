@@ -205,6 +205,19 @@ Der [gebundene Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/
 3. Mit VoiceOver und grösster Schrift Auswahlzustand, Bestätigung und Inhalt der vorgeschlagenen Seite kontrollieren. Nach einem Wechsel in den Hintergrund auf Überdeckung der privaten Inhalte achten. Bei einem provozierten Schreibfehler in einer Testkopie darf keine Erfolgsbestätigung erscheinen.
 4. Im gleichen Bildprofil zu Bern wechseln, anschliessend zu Luzern zurück. Im anderen Kanton dürfen die Luzerner Angaben nicht in der Liste erscheinen. Im geschützten Bericht müssen die ursprüngliche Klasse, der Kanton, die Angabe und der geöffnete Tipp erkennbar bleiben. Den freien Entwurf darf der Export nicht enthalten. Löschung nur im gewählten Testprofil prüfen.
 
+## Zwei Karten, zwei Belege · 4181e21
+
+Die [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210) enthält im vollständigen Testprojekt und in den Fachproben zwei neue Fälle zum [Kartenvergleich](kartenvergleich.md). Beide brauchen einen eigenen Befund im Ergebnis von Xcode.
+
+1. **testVergleichMitZweiBelegenUndVerdeckterLoesung** prüft Radius und Durchmesser, die verdeckte Lösung, zwei Hinweise und getrennte Belege. Nach dem Tauschen muss der Durchmesser an erster Stelle stehen. Lösung und Beleg müssen geschlossen sein.
+2. **testZuerstKreisAuswaehlenDannVonKarteWeiterVergleichen** verlangt eine Auswahl bei «Kreis», öffnet die gewählte Karte und wechselt zur Kreislinie. Die anschliessende persönliche Eingabe beendet den Vergleich.
+
+Auf dem iPad zusätzlich beide Reihenfolgen in der grössten Schrift und mit VoiceOver lesen. Die zweite Karte bei geteiltem Bildschirm über die Themenliste wechseln. Nach dem Wechsel in den Hintergrund dürfen das alte Paar und die aufgedeckte Antwort nicht mehr sichtbar sein. Audio vor und nach dem Tausch prüfen.
+
+Im [früheren Einzelversuch](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) bestand der Lesefensterfall in 288,939 Sekunden. Die nächste Probe wählte eine Lesart, beendete die App und meldete um 03:25:46 UTC den Start. Bis zur Zeitüberschreitung um 03:32:44 UTC ist keine weitere Bedienaktion protokolliert. Auch nachfolgende Gruppen überschritten ihr Zeitlimit. Mehrere Ergebnisdateien fehlten. Daraus lässt sich keine Ursache im App-Code ableiten. Der Lauf wurde abgebrochen.
+
+Die neue Diagnose startet nach einem fehlgeschlagenen Gruppenlauf vor der nächsten separaten Testgruppe nur den ausgewählten Simulator neu. Sie erhält die fehlgeschlagenen Schritte und die bisherigen Ergebnisdateien. Die ungeteilte Prüfung aller nativen Fälle bleibt eine eigene Pflichtprobe. Die Wirkung der Neustarts ist auf dem Runner zu prüfen.
+
 ## Zahlenprobe und Fundstelle · f0a13e1
 
 Die [Xcode-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833) enthält zwei neue Fälle im vollständigen Testprojekt. Die Registrierung bestätigt keine erfolgreiche Ausführung.
