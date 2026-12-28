@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "1fc57b42ed9740f8e78fffe844fe7ca24a419415"
-INVENTAR = "af8280bd93e21e73c61fae1ba538f2961b25b79e52ddfd21c2bf965540730ce8"
-ANZAHL = {"packages": 1370, "swiftdata": 46, "ui": 187}
+STAND = "af94d4f2c667b8fef802a569e3bb1d753fa5fdea"
+INVENTAR = "0e97eb407c6105e8d8191bf25838493297b89e245ea8741aaf1dd4afdb9ca1c6"
+ANZAHL = {"packages": 1391, "swiftdata": 46, "ui": 193}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
@@ -72,12 +72,36 @@ def erweiterung():
     return zeiten, fehler
 
 
+def einzelproben():
+    daten = (BERICHTE / "ipad-zeitwerte-116.json").read_bytes()
+    verlange(hashlib.sha256(daten).hexdigest() ==
+             "425d981e7c54b916e0add8e65db022e87b50edb003c9d6ff099e8a6b9de73063", "Andere Einzelproben")
+    bericht = json.loads(daten)
+    zeiten, fehler = {}, set()
+    for z in bericht["zeilen"]:
+        name = "ChnobelUITests." + z["name"].replace("/", ".")
+        verlange(name not in zeiten and type(z["maxMS"]) is int and z["maxMS"] > 0
+                 and 0 <= z["fehlgeschlagen"] <= z["beendet"], "Einzelzeiten")
+        zeiten[name] = z["maxMS"]
+        if z["fehlgeschlagen"]:
+            fehler.add(name)
+    verlange(len(zeiten) == 86 and len(fehler) == 11 and
+             sum(z["beendet"] for z in bericht["zeilen"]) == 93 and
+             sum(z["fehlgeschlagen"] for z in bericht["zeilen"]) == 12, "Einzelproben fehlen")
+    return zeiten, fehler
+
+
 def verteilen(daten):
     soll = binden(daten)
     zeiten, fehler, abbruch = zeitwerte()
     weitere, auffällig = erweiterung()
     for name, ms in weitere.items():
         zeiten[name] = max(ms, zeiten.get(name, 0))
+    neueZeiten, ausfälle = einzelproben()
+    for name, ms in neueZeiten.items():
+        zeiten[name] = max(ms, zeiten.get(name, 0))
+    neu = ausfälle - (auffällig | fehler)
+    verlange(len(neu) == 6, "Überschneidungen bei Einzelproben")
     zusätzlich = auffällig - fehler
     verlange(len(zusätzlich) == 15, "Frühere Abweichungen")
     namen = {r["id"] for r in soll["ui"]}
@@ -85,7 +109,7 @@ def verteilen(daten):
     # Grössere der beobachteten Dauern, mindestens sechs Minuten für ungesehene
     # oder fehlgeschlagene Fälle. Kein Testlimit und keine Laufzeitprognose.
     def gewicht(name):
-        return max(zeiten.get(name, 360000), 360000 if name in fehler | zusätzlich else 0,
+        return max(zeiten.get(name, 360000), 360000 if name in fehler | zusätzlich | neu else 0,
                    900000 if name in abbruch else 0)
 
     sonder = [r for r in soll["ui"] if not r["name"].startswith("test")]
@@ -110,13 +134,15 @@ def verteilen(daten):
             return 0
         if ids & fehler:
             return 1
-        return 2 if ids & zusätzlich else 3
+        if ids & zusätzlich:
+            return 2
+        return 3 if ids & neu else 4
 
-    # Zuerst die zwei Abbrüche getrennt verteilen. Die beiden Gruppen
+    # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] + FOLGEN - 1) // FOLGEN
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
-        heikel = kategorie(block) < 3
+        heikel = kategorie(block) < 4
         platz = [i for i in range(FOLGEN) if len(folgen[i]["ui"]) + len(block) <= grenze]
         verlange(platz, "Zusammenhängender Testblock passt in keine Folge")
         index = min(platz, key=lambda i: (risiko[i] if heikel else 0, zeit[i], i))
@@ -155,6 +181,7 @@ def filterliste(folge):
 def kennzahlen(folgen):
     zeiten, fehler, abbruch = zeitwerte()
     weitere, auffällig = erweiterung()
+    separat, einzel = einzelproben()
     for n, f in enumerate(folgen, 1):
         namen = {r["id"] for r in expected_rows(f["ui"])}
         yield {"folge": n, "inventar": hashwert(f), "ui": len(namen),
@@ -163,6 +190,9 @@ def kennzahlen(folgen):
                "mitZusatzfehler": len(namen & (auffällig - fehler)),
                "alleFehler": len(namen & (auffällig | fehler)),
                "alleZeitwerte": len(namen & (set(zeiten) | set(weitere))),
+               "neueFehler": len(namen & (einzel - (auffällig | fehler))),
+               "vereinigtFehler": len(namen & (einzel | auffällig | fehler)),
+               "vereinigtZeiten": len(namen & (set(zeiten) | set(weitere) | set(separat))),
                "mitAbbruch": len(namen & abbruch), "lesetipp": LESETIPP in namen}
 
 

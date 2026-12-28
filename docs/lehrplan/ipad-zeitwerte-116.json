@@ -1,0 +1,525 @@
+{
+  "hinweis": "Zeitwerte einer früheren Diagnose zur Aufteilung der Folgeprüfungen. Keine Freigabe. Die Zahlen beziehen sich auf abgeschlossene UI-Testmeldungen.",
+  "produkt": "58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546/job/161510467397",
+  "abschluss": "2026-12-28T15:31:10Z",
+  "ergebnis": "failure",
+  "zeilen": [
+    {
+      "name": "LernmaterialUITests/testBildfundEinzahlUndMehrzahlInDerErstenKlasse",
+      "maxMS": 84568,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildfundEnglischInLuzernErstErinnernDannAufdecken",
+      "maxMS": 50328,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildfundFahrradUndTippfehlerMitBestaetigung",
+      "maxMS": 48359,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildfundFranzoesischInBernVomFremdwortZumBild",
+      "maxMS": 33522,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildfundPrivateAngabenUndHilferufEntfernenTreffer",
+      "maxMS": 97969,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildmengeZaehlenUndSechsmalOhneAntwort",
+      "maxMS": 99311,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern",
+      "maxMS": 78619,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testBildwortPaarMitHilfeUndWahlNachNeustart",
+      "maxMS": 72247,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "maxMS": 51619,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+      "maxMS": 126056,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBruchwegKuerzenUndNeustartOhneAlteAntwort",
+      "maxMS": 117207,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+      "maxMS": 150283,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+      "maxMS": 128920,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testBruchwegZeichenNachFalschemVergleichVerbessern",
+      "maxMS": 76814,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "maxMS": 41817,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "maxMS": 150001,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "maxMS": 46249,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "maxMS": 36179,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "maxMS": 62456,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGanzeFrageErstBestaetigenDannRichtigstellen",
+      "maxMS": 39574,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGrundFehlwahlZeigtZweitenWegTrotzRichtigerHauptantwort",
+      "maxMS": 63180,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGrundFreiesProbierenVorUndNachFalscherZielantwort",
+      "maxMS": 74877,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGrundKurzaufgabeUndNachlesenBeginnenMitLeererVoruebung",
+      "maxMS": 124338,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGrundModulhilfeAendertDieBestaetigteWahlNicht",
+      "maxMS": 39825,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testGrundWahlNachNeustartErstBestaetigenDannSelbstRechnen",
+      "maxMS": 82756,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+      "maxMS": 85914,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+      "maxMS": 116266,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+      "maxMS": 82429,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "maxMS": 148900,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild",
+      "maxMS": 98931,
+      "beendet": 2,
+      "fehlgeschlagen": 2
+    },
+    {
+      "name": "LernmaterialUITests/testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+      "maxMS": 71489,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer",
+      "maxMS": 118566,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen",
+      "maxMS": 105217,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "maxMS": 87227,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testLesefensterBleibtVomVersuchGetrennt",
+      "maxMS": 64760,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testLesetextAuftragUndAntwortenBleibenGetrennt",
+      "maxMS": 34986,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "maxMS": 45480,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMehrteiligeRechnungMitFreiemMalSchritt",
+      "maxMS": 48257,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMessblattGeldErstNachKorrekturUndPruefung",
+      "maxMS": 95740,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMessblattMassVomFingerZurTaste",
+      "maxMS": 70867,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMessblattUhrAbbrechenUndMinutenKorrigieren",
+      "maxMS": 123636,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "maxMS": 35871,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testModulhinweisPasstZurWahlImGrundpaar",
+      "maxMS": 22830,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl",
+      "maxMS": 82389,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMusikOhneRasterBleibtAusfuehrungOffen",
+      "maxMS": 36742,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testMusikWiedergabeOderZugaenglicheZeichen",
+      "maxMS": 33742,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+      "maxMS": 60524,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "maxMS": 44740,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testOpenNumberSheetDoesNotChooseTheStrategy",
+      "maxMS": 28704,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "maxMS": 76493,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren",
+      "maxMS": 123098,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "maxMS": 58181,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "maxMS": 26512,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "maxMS": 31120,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "maxMS": 65456,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "maxMS": 63579,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+      "maxMS": 70572,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testTageszielWahlPauseNeustartUndStation",
+      "maxMS": 50421,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testTermblattMitKommaUndNegativerKorrektur",
+      "maxMS": 103519,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "maxMS": 137300,
+      "beendet": 2,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testTwoSevensAndOneRemainDifferentFromTheModel",
+      "maxMS": 18803,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testVermutungVorBefundUndErklaerungImForscherheft",
+      "maxMS": 80834,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+      "maxMS": 96381,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testVomTageszielZumUebungswegUndGetrenntZurueck",
+      "maxMS": 76601,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWeiterAeltereModulrundeNebenDemTagesziel",
+      "maxMS": 40643,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWeiterBildwahlNurImPassendenKantonNachNeustart",
+      "maxMS": 74563,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testWeiterLaborMerktHilfenBisZurBestaetigung",
+      "maxMS": 55075,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWeiterOffenerUebungsteilBleibtInSeinemKanton",
+      "maxMS": 49578,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWeiterZusatzfrageMitTippOhnePrivatenEntwurf",
+      "maxMS": 62111,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "maxMS": 90756,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+      "maxMS": 44569,
+      "beendet": 1,
+      "fehlgeschlagen": 1
+    },
+    {
+      "name": "LernmaterialUITests/testWortErstNachDemVergleichenAufdecken",
+      "maxMS": 92584,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testWritingProbeHidesItsModelAndChecksTheEnteredOrder",
+      "maxMS": 57193,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZahlenhinweisVeraetKeinenUngeoeffnetenTipp",
+      "maxMS": 70428,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZielblattOhneLesefunktionMitGetrennterRueckfrage",
+      "maxMS": 75468,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZusatzfrageMitAndererZahlTippUndNeustart",
+      "maxMS": 95771,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "maxMS": 74694,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZweiPaketeZuerstVermutenDannVergleichen",
+      "maxMS": 33423,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "LernmaterialUITests/testZweiteAufgabeMitUebungswunschUndNeustart",
+      "maxMS": 72471,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "NotebookUITests/testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "maxMS": 14628,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "Phase0UITests/phase0SyntheticCorrectionAndKeypad",
+      "maxMS": 10778,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "ReiseheftUITests/testBestaetigteLesartBleibtKeineOffeneFrage",
+      "maxMS": 37004,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "ReiseheftUITests/testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg",
+      "maxMS": 10659,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "ReiseheftUITests/testReadingHintCanBeRepeatedOrReadWithoutAVoice",
+      "maxMS": 13915,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "ReiseheftUITests/testReadingHintReportsTwoPlaybackStarts",
+      "maxMS": 14989,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    },
+    {
+      "name": "ReiseheftUITests/testRechenblattRandstrichNachDrehungUndFeldwechsel",
+      "maxMS": 29404,
+      "beendet": 1,
+      "fehlgeschlagen": 0
+    }
+  ]
+}

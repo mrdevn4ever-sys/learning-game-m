@@ -1,6 +1,6 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 1fc57b4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’370 Paketfälle und 233 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 187 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle af94d4f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af94d4f2c667b8fef802a569e3bb1d753fa5fdea) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’391 Paketfälle und 239 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 193 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
@@ -8,7 +8,9 @@ Zwei frühere Jobs brachen nach je 305 Minuten ab. Die [erste Beobachtung](../..
 
 Die [zusätzliche Auswertung](../../../../docs/lehrplan/ipad-zeitwerte-115.json) enthält elf beendete Jobs in damals noch wartenden Abläufen. Sieben dieser Jobs lieferten 354 abgeschlossene UI-Testmeldungen zu 142 unterschiedlichen Methoden. Darin sind 25 Methoden mit Fehler enthalten, 15 davon kommen zur bisherigen Fehlerliste hinzu. Der Lauf auf 87b835d ist in beiden Auswertungen sichtbar. Die Vereinigung führt jeden Namen nur einmal und enthält 26 unterschiedliche Fehlermeldungen auf Methodenebene. Die vier Paketjobs tragen keine UI-Zeiten bei.
 
-Der Plan bildet pro UI-Fall das Maximum der beobachteten Zeiten. Unbeobachtete und zuvor fehlgeschlagene Fälle erhalten mindestens sechs Minuten als Gewicht, abgebrochene mindestens 15 Minuten. Er verteilt zuerst die beiden abgebrochenen Fälle, die bisher bekannten und dann die zusätzlich festgestellten Fehler. Innerhalb jeder Gruppe haben die zeitaufwendigsten Fälle Vorrang. Jeder Teil enthält höchstens zwei der elf ursprünglichen und höchstens zwei der 15 zusätzlichen Fälle, insgesamt höchstens drei verschiedene Fehlerfälle. Alle bisherigen Grenzen für die Anzahl von Tests pro Gruppe bleiben erhalten. Die zehn ausdrücklich registrierten Methoden der Klasse Phase0UITests bleiben gemeinsam. Die Gewichte sind keine Laufzeitgarantie. Der lokale Beobachter beendet einen Xcode-Prozess nach 30 Minuten ohne Ausgabe als Fehler. Das Zeitlimit für eine Gruppe bleibt bei 305 Minuten. Kein abgebrochener Teil ergibt einen positiven Nachweis.
+Die [Einzelproben vom 28. Dezember](../../../../docs/lehrplan/ipad-zeitwerte-116.json) auf [58b57ad](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546/job/161510467397) brachten weitere 93 abgeschlossene Testmeldungen zu 86 Methoden. Zwölf Fehlermeldungen betrafen elf verschiedene Methoden. Sechs davon kamen zur bisherigen Liste hinzu. Es gibt damit Zeitmessungen zu 156 Methoden und 32 nachzuprüfende Fälle. Die Kennzahlen «alleFehler» und «alleZeitwerte» bleiben für die beiden bisherigen Gruppen bestehen. «vereinigtFehler» und «vereinigtZeiten» berücksichtigen alle drei Auswertungen. Die sechs neu hinzugekommenen Fehler werden einzeln in sechs verschiedenen Teilen nachgeprüft.
+
+Der Plan bildet pro UI-Fall das Maximum der beobachteten Zeiten. Unbeobachtete und zuvor fehlgeschlagene Fälle erhalten mindestens sechs Minuten als Gewicht, abgebrochene mindestens 15 Minuten. Er verteilt zuerst die beiden abgebrochenen Fälle, die bisher bekannten und dann die zusätzlich festgestellten Fehler. Innerhalb jeder Gruppe haben die zeitaufwendigsten Fälle Vorrang. Jeder Teil enthält höchstens zwei der elf ursprünglichen und höchstens zwei der 15 zusätzlichen Fälle, zusammen höchstens drei aus diesen beiden Gruppen. Mit der neuen Einzelprobe kommen je Teil höchstens vier verschiedene Fehlerfälle vor. Alle bisherigen Grenzen für die Anzahl von Tests pro Gruppe bleiben erhalten. Die zehn ausdrücklich registrierten Methoden der Klasse Phase0UITests bleiben gemeinsam. Die Gewichte sind keine Laufzeitgarantie. Der lokale Beobachter beendet einen Xcode-Prozess nach 30 Minuten ohne Ausgabe als Fehler. Das Zeitlimit für eine Gruppe bleibt bei 305 Minuten. Kein abgebrochener Teil ergibt einen positiven Nachweis.
 
 Die 13 globalen Swift-Tests bleiben gemeinsam im ersten Teil. Er wählt ihr Modul und schliesst alle vier benannten Suites aus, deren Fälle in den übrigen acht Teilen laufen. Jeder Teil enthält mindestens einen Fall aus beiden Gruppen. Der vollständige ungeteilte Integrationslauf bleibt separat erforderlich.
 
@@ -20,7 +22,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 1fc57b42ed9740f8e78fffe844fe7ca24a419415
+git -C "$werkzeug" worktree add --detach "$ordner/app" af94d4f2c667b8fef802a569e3bb1d753fa5fdea
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
