@@ -113,22 +113,28 @@ public struct Stationsjournal: Equatable, Sendable {
             case .zahl: passt ? "Deine Zahl passt." : "Deine Zahl hat einen anderen Wert."
             }
         }
+        var grund: String { blatt.neueFrage == true ? blatt.station.antwortgrund : blatt.station.warum }
+
+        var vergleichstipp: String? {
+            guard !passt else { return nil }
+            if eingabe == .zahl(.anderer) {
+                return "Lies noch einmal, welche Zahl gesucht ist. Prüfe auch die Eingabe und die Einheit."
+            }
+            if blatt.neueFrage == true && !blatt.auswahl {
+                return "Vergleiche deine Eingabe mit dem Beispiel. An welcher Stelle unterscheiden sich die beiden Wege?"
+            }
+            return "Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel."
+        }
+
         public var erklärung: String {
             let s = blatt.station
             var zeilen = [String]()
             if case .wahl(let i) = eingabe { zeilen.append("Gewählt wurde «\(blatt.antworten[i])».") }
-            zeilen.append("Hier passt «\(s.antworten[s.richtig])». " + s.warum)
+            zeilen.append("Hier passt «\(s.antworten[s.richtig])». " + grund)
             if let weitere = s.varianten, !weitere.isEmpty {
                 zeilen.append("Auch möglich · " + weitere.joined(separator: " · "))
             }
-            if !passt {
-                switch eingabe {
-                case .zahl(.anderer):
-                    zeilen.append("Lies noch einmal, welche Zahl gesucht ist. Prüfe auch die Eingabe und die Einheit.")
-                default:
-                    zeilen.append("Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel.")
-                }
-            }
+            if let vergleichstipp { zeilen.append(vergleichstipp) }
             return zeilen.joined(separator: " ")
         }
         public var hilfen: String {

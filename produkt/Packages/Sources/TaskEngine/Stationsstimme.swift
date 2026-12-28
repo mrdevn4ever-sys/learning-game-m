@@ -95,13 +95,35 @@ public struct Sprachstück: Equatable, Sendable {
     public let text: String
     public let fach: Reisefach
 
-    /// Die Redaktion setzt zielsprachliche Teile paarweise in «…».
+    /// Ein Sprachvergleich kann auch eine deutsche Übersetzung oder die
+    /// andere Schulsprache zitieren. Nur ausdrücklich geprüfte Zitate umstellen.
+    private static func zitat(_ text: String, fach: Reisefach) -> Reisefach {
+        guard fach == .englisch || fach == .franzoesisch else { return fach }
+        switch text {
+        case "Bring bitte drei Bälle in die Turnhalle. Wir brauchen sie für unser Spiel.": return .deutsch
+        case "Bring am Dienstag bitte ein Buch und ein Lineal mit.": return .deutsch
+        case "Bring am Montag ein Buch mit.": return .deutsch
+        case "Bringt bitte eine Flasche Wasser mit. Wir singen heute draussen, weil die Halle geschlossen ist.": return .deutsch
+        case "Du bist dran": return .deutsch
+        case "Hier ist": return .deutsch
+        case "ich mag": return .deutsch
+        case "ich möchte": return .deutsch
+        case "ich trage nicht": return .deutsch
+        case "Ich trage den Mantel nicht": return .deutsch
+        case "Wir sind müde": return .deutsch
+        case "Plus lentement, s’il vous plaît": return .franzoesisch
+        case "two apples, please": return .englisch
+        default: return fach
+        }
+    }
+
+    /// Die Redaktion setzt Zitate und zielsprachliche Teile paarweise in «…».
     public static func teilen(_ s: String, fach: Reisefach) -> [Self] {
         let teile = s.split(omittingEmptySubsequences: false) { $0 == "«" || $0 == "»" }
         return teile.enumerated().compactMap { i, teil in
             let text = String(teil).trimmingCharacters(in: .whitespacesAndNewlines)
             guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return nil }
-            return Self(text: text, fach: i.isMultiple(of: 2) ? .deutsch : fach)
+            return Self(text: text, fach: i.isMultiple(of: 2) ? .deutsch : zitat(text, fach: fach))
         }
     }
 }
@@ -182,4 +204,31 @@ public extension Stationsjournal.Blatt {
     }
 
     func vorlesetext(_ ziel: Stationsstimme.Ziel) -> String? { passage(ziel)?.text }
+}
+
+public extension Stationsjournal.Beleg {
+    /// Nur die hinterlegten Formulierungen und die gespeicherte Wahl.
+    /// Eine freie Eingabe wird weder gespeichert noch der Stimme übergeben.
+    var rückmeldeteile: [Sprachstück] {
+        let s = blatt.station
+        guard s.fremdsprache else { return [] }
+        let antwortfach: Reisefach = s.zielsprache == true ? s.fach : .deutsch
+        var folge = Sprachstück.anweisung(blatt.fragestellung, fach: s.fach)
+        folge.append(Sprachstück(text: ergebnis, fach: .deutsch))
+        if case .wahl(let i) = eingabe {
+            folge.append(Sprachstück(text: "Gewählt wurde", fach: .deutsch))
+            folge.append(Sprachstück(text: blatt.antworten[i], fach: antwortfach))
+        }
+        folge.append(Sprachstück(text: "Hier passt", fach: .deutsch))
+        folge.append(Sprachstück(text: s.antworten[s.richtig], fach: antwortfach))
+        folge += Sprachstück.anweisung(grund, fach: s.fach)
+        if let weitere = s.varianten, !weitere.isEmpty {
+            folge.append(Sprachstück(text: "Auch möglich", fach: .deutsch))
+            folge += weitere.map { Sprachstück(text: $0, fach: antwortfach) }
+        }
+        if let anregung = vergleichstipp {
+            folge.append(Sprachstück(text: anregung, fach: .deutsch))
+        }
+        return folge
+    }
 }

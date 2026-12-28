@@ -169,4 +169,97 @@ struct KontrollfrageTests: Stationsprobe {
         let bericht = try #require(h.stationen.letzter(.bern, s.code))
         #expect(bericht.passt && bericht.bericht.contains(s.kontrollfrage))
     }
+
+    @Test func rueckmeldungAuchOhneGeoeffneteOptionenUndOhneWortlautDerEingabe() throws {
+        var codes = Set<String>(), geändert = Set<String>(), fremd = Set<String>()
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for fach in k.fächer(stufe: klasse) {
+                    for s in Lernstation.angebot(k, klasse, fach: fach) {
+                        guard !codes.contains(s.code) else { continue }
+                        codes.insert(s.code)
+                        if s.antwortgrund != s.warum { geändert.insert(s.code) }
+                        var (h, id) = try start(s, k)
+                        try setze(&h, id, .zurFrageV2)
+                        for i in 0...1 {
+                            var reise = h
+                            let e = try #require(s.lesen(s.antworten[i]))
+                            try setze(&reise, id, .abgeben(e))
+                            let b = try #require(reise.stationen.letzter(k, s.code))
+                            #expect(b.passt == (i == s.richtig))
+                            #expect(b.bericht.contains(s.antwortgrund))
+                            #expect(!b.erklärung.contains("Gewählt wurde"))
+                            #expect(!b.erklärung.contains("was an der anderen Antwort"))
+                            if !s.fremdsprache {
+                                #expect(b.rückmeldeteile.isEmpty)
+                                continue
+                            }
+                            fremd.insert(s.code)
+                            let sprache: Reisefach = s.zielsprache == true ? s.fach : .deutsch
+                            let teile = b.rückmeldeteile
+                            #expect(teile.contains(Sprachstück(text: s.antworten[s.richtig], fach: sprache)))
+                            #expect(!teile.contains { $0.text == "Gewählt wurde" })
+                            for v in s.varianten ?? [] {
+                                #expect(teile.contains(Sprachstück(text: v, fach: sprache)))
+                            }
+                            var auswahl = h
+                            try setze(&auswahl, id, .auswahlV2(vertauscht: true))
+                            try setze(&auswahl, id, .abgeben(.wahl(1 - i)))
+                            let w = try #require(auswahl.stationen.letzter(k, s.code))
+                            let ton = w.rückmeldeteile
+                            let index = try #require(ton.firstIndex { $0.text == "Gewählt wurde" })
+                            try #require(ton.indices.contains(index + 1))
+                            #expect(ton[index + 1] == Sprachstück(text: s.antworten[i], fach: sprache))
+                        }
+                    }
+                }
+            }
+        }
+        #expect(codes.count == 1_405 && geändert.count == 160 && fremd.count == 248)
+    }
+
+    @Test func uebersetzungenUndZitateMitEigenerStimme() throws {
+        let proben: [(String, String, String, Reisefach)] = [
+            ("FS1E.1.C.1.a", "beispiel", "Bring bitte drei Bälle in die Turnhalle. Wir brauchen sie für unser Spiel.", .deutsch),
+            ("FS1F.1.C.1.a", "beispiel", "Bring am Dienstag bitte ein Buch und ein Lineal mit.", .deutsch),
+            ("FS1F.1.C.1.a", "pruefen", "Bring am Montag ein Buch mit.", .deutsch),
+            ("FS2E.1.C.1.a", "beispiel", "Bringt bitte eine Flasche Wasser mit. Wir singen heute draussen, weil die Halle geschlossen ist.", .deutsch),
+            ("FS1E.5.B.1.a", "frage", "Du bist dran", .deutsch),
+            ("FS1F.3.B.1.a", "wissen", "Hier ist", .deutsch),
+            ("FS1F.3.B.1.b", "wissen", "ich mag", .deutsch),
+            ("FS1F.5.B.1.a", "wissen", "ich möchte", .deutsch),
+            ("FS1F.5.D.1.a", "wissen", "ich trage nicht", .deutsch),
+            ("FS1F.5.D.1.a", "frage", "Ich trage den Mantel nicht", .deutsch),
+            ("FS2E.5.D.1.a", "frage", "Wir sind müde", .deutsch),
+            ("FS2E.3.C.1.a", "wissen", "Plus lentement, s’il vous plaît", .franzoesisch),
+            ("FS2F.3.C.1.a", "wissen", "two apples, please", .englisch)
+        ]
+        for (code, feld, zitat, sprache) in proben {
+            let s = try #require(Lernstation.finden(code))
+            let texte = ["wissen": s.wissen, "beispiel": s.beispiel,
+                         "pruefen": s.pruefen, "frage": s.kontrollfrage]
+            let text = try #require(texte[feld])
+            let teile = Sprachstück.anweisung(text, fach: s.fach)
+            #expect(teile.contains(Sprachstück(text: zitat, fach: sprache)))
+            #expect(!teile.contains { $0.text == zitat && $0.fach != sprache })
+        }
+        let fremd = Sprachstück.teilen("«Hier ist» und «voici»", fach: .franzoesisch)
+        #expect(fremd.map(\.fach) == [.deutsch, .deutsch, .franzoesisch])
+    }
+
+    @Test func alteBegruendungBleibtImAltenVersuchUndNeueBeziehtSichAufDieBilder() throws {
+        let s = try #require(Lernstation.finden("NMG.9.2.d"))
+        for alt in [false, true] {
+            var (h, id) = try start(s, .luzern)
+            try setze(&h, id, alt ? .zurFrage : .zurFrageV2)
+            try setze(&h, id, .abgeben(.wort(s.richtig)))
+            let b = try #require(h.stationen.letzter(.luzern, s.code))
+            #expect(b.erklärung.contains("Beide Texte") == alt)
+            #expect(b.erklärung.contains("Auf beiden Bildern") != alt)
+        }
+        let plan = try #require(Lernstation.finden("MI.2.2.f"))
+        #expect(plan.antwortgrund.contains("bei 0") && plan.antwortgrund.contains("A auf 4 und B auf 3"))
+        let buch = try #require(Lernstation.finden("NMG.1.5.b"))
+        #expect(buch.lesen("Vulva") == .umschreibung && buch.lesen("Penis") == .umschreibung)
+    }
 }

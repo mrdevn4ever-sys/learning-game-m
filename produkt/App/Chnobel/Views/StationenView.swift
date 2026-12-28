@@ -898,7 +898,7 @@ private struct Stationsblatt: View {
             Text(plan.bericht).accessibilityIdentifier("plan-bericht")
         }
         if s.fremdsprache {
-            nachhören("Rückmeldung", blatt.fragestellung + " " + b.ergebnis + " " + s.warum)
+            nachhören("Rückmeldung", teile: b.rückmeldeteile)
             Button("Passende Antwort hören") {
                 nachspielen(s.antworten[s.richtig], s.zielsprache == true ? s.fach : .deutsch)
             }
