@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand ca10299 am 28. Dezember 2026
+
+Die [Reiseseite und der Übungsabstand](../docs/lehrplan/luzernfahrt.md) sind im Paket geprüft. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870), tatsächliche Bedienung mit allen Zugangsarten, akustische Prüfung und unabhängige Sichtprüfung sind für [ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca10299af3fb08d078a3a271890c3bb161841e20) gesondert zu belegen. Die ausgeführten Fälle mit Testdaten liefern keine unabhängige pädagogische Abnahme.
+
+[521 erhaltene und 879 zusätzliche Definitionen](../docs/lehrplan/erhaltung-ca10299.json) sowie [201, 181 und 170 weitere Commits](../docs/lehrplan/vergleich-ca10299.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Konflikte im historischen Testregister](../docs/lehrplan/betriebsnachweis-ca10299.md) bleiben offen. Für die Abnahme fehlen unter anderem die getrennten Prüf- und Freigabeidentitäten, die externe Bestätigung der Quellrevision, unabhängige Freigaben, bestätigter Zugang zu App Store Connect, gültige Signierung und die Apple-Verarbeitung desselben Stands. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand b3dab44 am 28. Dezember 2026
 
 Der [Swift-Abgleich zu RT-17](../docs/lehrplan/rueckweg.md) prüft neue Gegenzüge getrennt von echten Rücknahmen im Entwicklungsheft. Die Änderung muss unabhängig überprüft werden. Der frühere Befund und die abweichenden Anforderungen an die gesonderte Phase-0-Beurteilung bleiben im Original erhalten.

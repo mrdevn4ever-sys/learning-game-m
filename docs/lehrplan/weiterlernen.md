@@ -7,6 +7,7 @@
 | Einstieg | Gespeicherter Stand | Was das Kind noch selbst macht |
 |---|---|---|
 | Karten, Vertiefung, Wiederholung und Modultest | Dieselbe Runde und Kartenreihenfolge mit Tipp, Wahl oder bereits bestätigter Antwort | Wahl bei Bedarf ändern und bestätigen oder nach einer Rückmeldung weitergehen |
+| [Ausflug nach Luzern](luzernfahrt.md) | Reisemittel, Halt, Tipp, offene Wahl oder bestätigter Vergleich und vorbereitete Buchseite | Weiterfahren oder auf der Karte den Weg wechseln. Seite und Ort selbst auswählen und bestätigen. |
 | Bilder entdecken | Bildaufgabe, Hilfe, Wahl und erster oder zweiter Durchgang | Punkte neu markieren, offene Wahl bestätigen |
 | Tagesziel | Gewählter Auftrag mit bereits geöffnetem Beispielweg | Weiterarbeiten, einschätzen oder ohne Angabe beenden |
 | Übungsweg | Genauer Teil und gegebenenfalls die offene Zusatzfrage, einschliesslich Hilfen | Zahl oder Text neu eingeben, alternativ die Wahl öffnen |

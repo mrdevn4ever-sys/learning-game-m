@@ -1,9 +1,10 @@
 # Lernreise auf dem iPad
 
-Stand 27. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
+Stand 28. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
 
 ## Wo finde ich was?
 
+- **Lernreise → Mit Zug oder Schiff nach Luzern** öffnet die [beiden Spielwege und das eigene Reisebuch](lehrplan/luzernfahrt.md). Jede Fahrt umfasst drei Halte. Auch mit Tipp stehen am Ende alle drei Orte zur Wahl. Nach dem ersten Eintrag heisst der Einstieg bei geschlossenem Ausflug **Meine Reiseseiten · Luzern**.
 - **Lernreise → 1. Klasse → Dein Rechenweg** führt zur [freien Zahl und zum Plättchenbild](lehrplan/rechenweg.md). Die Auswertung beginnt erst bei «Prüfen und eintragen».
 - **Lernreise → Lernchecks und Jahresbilanz** führt zum [Prüfheft](lehrplan/pruefheft.md). Je Fach gibt es Lernseiten, einzelne und gemischte Modulfragen und offene Kapitelaufgaben. Überspringen zählt nicht als Antwort. Angefangene Runden lassen sich wieder aufnehmen.
 - **Lernreise → Lernen mit Beispielen** bietet die Fragehilfe, Fachseiten, offene Aufgaben und die Jahreswege. «Meine Themen» bezieht sich auf bestätigte Spielkarten.

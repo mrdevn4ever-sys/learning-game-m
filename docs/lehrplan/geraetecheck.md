@@ -184,3 +184,14 @@ Der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/
 4. Im freigegebenen Reisebuch unabhängig von der Suche dieselbe Region wählen. Belege zur Kapellbrücke und zum Nadelwehr kontrollieren. Eine Adresse als Text darf keinen Browser öffnen. Gerät sperren. Bei Rückkehr muss der Bericht wieder geschützt sein.
 
 Für eine Beobachtung am Gerät sind Produktstand, iPadOS, Bedienung und Ergebnis gesondert festzuhalten.
+
+## Eigene Reiseseite und Vorschläge in beiden Kantonen · ca10299
+
+Im [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870) sind zwei neue Oberflächentests für denselben Stand registriert. Die Beobachtungen am Gerät sind offen.
+
+1. Im Bildprofil zuerst Schiff wählen, dann in der Lernreise trotzdem mit dem Zug fahren. Vor dem Bestätigen die Hilfe holen und eine Antwort wählen. Nach dem Neustart über «Hier weitermachen» müssen Tipp und Wahl erhalten und die Rückmeldung noch verdeckt sein. Die Anweisung zweimal vorlesen und einmal stoppen. Nach der Bestätigung soll der Fokus die Erklärung erreichen. Auch nach erneutem Öffnen einer bereits bestätigten Frage muss die Erklärung erreichbar sein.
+2. Die Fahrt mit dem Schiff ohne Tipp ergänzen. Für beide Wege die drei Ortsoptionen vergleichen. Die erste Fahrt und das Seeufer ins Buch übernehmen. Nach einem Wechsel der Station und des Bildprofils neu starten. Die gewählte Seite darf nur im richtigen Heft erscheinen. Mit grosser Schrift sowie VoiceOver, Schaltersteuerung und Hardware-Tastatur wiederholen. Die Anzeige und die Ansage eines Fahrplans vor und nach dem Aufdecken vergleichen.
+3. Im Erwachsenenbericht bestätigte Wahlen und übernommene Reiseseiten prüfen. Unbestätigte Antworten und nur vorgemerkte Ziele dürfen weder im Export noch in der Berichtsvorschau auftauchen. Nach der Löschung und einem Neustart darf das Profil keine Reise mehr enthalten.
+4. In der ersten Klasse bei «Doppelt» in Luzern den Einstieg öffnen, in Bern das Üben mit Tipp beginnen. Nach dem Neustart über den Tagesvorschlag in Bern zum Üben mit Tipp zurückkehren. Nach dem Wechsel nach Luzern muss der Einstieg ohne den Berner Tipp offen sein. Beide Kantonsreihenfolgen prüfen.
+
+Die [Ablaufprüfung ohne Gerät](luzernfahrt.md) ist getrennt dokumentiert.

@@ -221,3 +221,7 @@ Die [2’810 Hinweise](../produkt/Packages/Sources/TaskEngine/Wechselhilfen.swif
 ## Dritter Band der Fragehilfe
 
 Die [60 Karten und 60 Probeaufgaben](../produkt/inhalte/lernreise/wissen-v3.json) enthalten eigene deutschsprachige Kurztexte, Erklärungen, Anwendungsaufgaben und Beispiele. Die [Einzelnachweise](../produkt/inhalte/lernreise/wissen-quellen-v3.json) nennen die jeweilige Institution, den Titel, die Adresse, den Abrufstand und die zugrunde liegende Sachangabe. Die kurze Belegbeschreibung ist selbst formuliert. Die Quellen liefern keine Illustration oder Tonaufnahme für die App. Es werden keine fremden Bilder, Dokumente, Tonspuren oder gesamten Webseiten mitgeliefert. Die Adressen stehen nur als Text im bereits geschützten Quellenbericht. Unabhängige Prüfung von Herkunft und Nutzungsrechten offen.
+
+## Mit dem Zug oder dem Schiff nach Luzern
+
+Die [36 Aufgaben zu den beiden Anreisen](../produkt/Packages/Sources/TaskEngine/Fahrplan.swift) verwenden eigens formulierte Geschichten und erfundene Fahrpläne. Die [Ansicht](../produkt/App/Chnobel/Views/LernreiseView.swift) verwendet das bestehende [selbst gezeichnete Panorama](../produkt/App/Chnobel/Views/LuzernPanorama.swift), Systemsymbole, Text und die verfügbare Systemstimme. Keine fremden Fahrplandaten, Kartenausschnitte, Firmenzeichen oder Tonaufnahmen wurden hinzugefügt. Unabhängige Prüfung der App und der Nutzungsrechte weiterhin offen.
