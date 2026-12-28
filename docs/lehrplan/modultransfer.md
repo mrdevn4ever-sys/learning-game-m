@@ -34,3 +34,7 @@ Für die Gegenprobe erhielten getrennte Prüfagenten jeweils nur Fragen und zuf�
 - [Pakettests der Aufgaben](../../produkt/Packages/Tests/TaskEngineTests/ModultransferTests.swift) vergleichen alle 120 kantonalen Fachwege und spielen jede der drei Antworten aller neuen Fragen in gemischten Runden durch.
 - [Pakettests des Zeitplans](../../produkt/Packages/Tests/TaskEngineTests/ModulplanTests.swift) prüfen unter anderem die Fristgrenzen, früh geöffnete Varianten, mehrfaches Auslassen, Kantonswechsel, den Neustart nach jedem Schritt und die Abgrenzung zwischen Antwort und Überspringen.
 - [iPad-Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) durchläuft drei Runden mit Neustarts, prüft den konkreten Hinweis und die Kennzeichnung als Wiederholung. Der Ausführungsstand steht im [Abnahmeprotokoll](abnahme.md).
+
+## Volle Pause nach freiwilligem Üben
+
+Die [Zeitprobe](lektionschecks.md) misst von der letzten Bestätigung bis zur ersten Anzeige der Folgefrage. Der fällige Termin bleibt bei frühem Üben bestehen. Wer eine Sekunde vor dem Termin übt und am Termin eine neue Frage öffnet, hat den Termin erreicht. Diese Sekunde reicht für eine Verlängerung nicht aus. Auch das Pausieren einer bereits geöffneten Frage ersetzt keinen neuen Start. [Prüfungen für Grundpaar und Anwendung](../../produkt/Packages/Tests/TaskEngineTests/ModulabstandTests.swift).

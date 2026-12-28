@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand 323deec am 28. Dezember 2026
+
+[Neue Lektionschecks und Zeitregeln](../docs/lehrplan/lektionschecks.md) sind im Paket geprüft. Für [323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd) fehlen der vollständige [Apple-Nachweis](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266), die Bedienung am iPad mit Sprache und Hilfstechniken sowie die unabhängige inhaltliche Prüfung der Aufgaben. Ein [früherer unsignierter Build](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371401429) gehört zu einem anderen Quellstand.
+
+[521 erhaltene und 926 zusätzliche Definitionen](../docs/lehrplan/erhaltung-323deec.json) sowie [203, 183 und 172 weitere Commits](../docs/lehrplan/vergleich-323deec.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Konflikte im historischen Testregister](../docs/lehrplan/betriebsnachweis-323deec.md) bleiben offen. Die getrennten Prüf- und Freigabeidentitäten, die externe Bindung der Quellrevision, unabhängige Freigaben, der Zugang zu App Store Connect und die gültige Signierung sind weiterhin nicht bestätigt. Für den [Abschluss](../docs/lehrplan/abnahme.md) fehlt auch die Verarbeitung des internen Builds bei Apple. Keine Einladung, Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand ca10299 am 28. Dezember 2026
 
 Die [Reiseseite und der Übungsabstand](../docs/lehrplan/luzernfahrt.md) sind im Paket geprüft. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870), tatsächliche Bedienung mit allen Zugangsarten, akustische Prüfung und unabhängige Sichtprüfung sind für [ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca10299af3fb08d078a3a271890c3bb161841e20) gesondert zu belegen. Die ausgeführten Fälle mit Testdaten liefern keine unabhängige pädagogische Abnahme.

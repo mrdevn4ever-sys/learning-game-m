@@ -117,3 +117,7 @@ Die Abgabe der Kontrollfrage ist der Zeitanker. Nach einer Abweichung, einer ge�
 Bei zurückgestellter oder unklarer Uhr erscheint kein erfundener Termin. Offene Versuche bleiben fortsetzbar. In **Jetzt wiederholen** stehen bis zu drei fällige Fragen der gewählten Klasse und des Fachs in zeitlicher Reihenfolge. Die Anzahl berücksichtigt auch weitere Treffer unter dem aktuellen Filter. Im bisherigen Stationsverzeichnis bleiben alle Aufgaben erreichbar.
 
 Die [Ablaufprüfung](../../produkt/Packages/Tests/TaskEngineTests/StationswegTests.swift) prüft die vier Angaben, falsche Reihenfolgen, Hilfen, Wechsel zwischen Profilen und Kantonen, Wiederaufnahme, Uhrwechsel und das Sperren älterer Versuche. Die [iPad-Probe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) ist separat auszuführen. Das [Datenflussverzeichnis](../datenschutz/lernreise.md) beschreibt die Grenzen der Speicherung.
+
+## Früh geöffnete Kontrollfrage
+
+Die [Frist der Station](../../produkt/Packages/Tests/TaskEngineTests/StationsfristTests.swift) bleibt bei einer vorzeitig begonnenen, passenden Wiederholung ohne geöffnete Hilfe erhalten, auch wenn das Kind erst nach dem Termin bestätigt. Bei unklarer Zeit bleibt der Zeitpunkt offen. Fällige Stationen sind nach Termin und bei Gleichstand nach Kennung geordnet. Der Verlauf der verknüpften Übungswege zeigt für ältere und neue Bestätigungen die jeweils verwendete Frage.

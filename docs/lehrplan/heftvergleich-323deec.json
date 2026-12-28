@@ -1,0 +1,38 @@
+{
+  "stand": "323deecb0348aaf1f95732f82c43cc8fc09c13cd",
+  "diagnose": "013320126e21aa8544dd1077941b4e27a1c981ce",
+  "katalog": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581859924",
+  "ergebnis": {
+    "profile": {
+      "LU": {
+        "wege": 60,
+        "teilziele": 142,
+        "lektionen": 378,
+        "anwendungen": 62,
+        "wortpaare": 166
+      },
+      "BE": {
+        "wege": 60,
+        "teilziele": 143,
+        "lektionen": 378,
+        "anwendungen": 62,
+        "wortpaare": 162
+      }
+    },
+    "lektionen": 390,
+    "teilziele": 147,
+    "anwendungen": 64,
+    "atelier": 108,
+    "fachlicheFreigabe": false,
+    "vollständigerLehrplan": false,
+    "erkannteGegenproben": 8
+  },
+  "register": {
+    "gesamt": 414,
+    "jeKanton": 402
+  },
+  "heftwechsel": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581860447",
+  "alt": "ebc4019c29bfb94fe2917785cf70d4398e988b3c",
+  "hefte": 276,
+  "freigabe": false
+}

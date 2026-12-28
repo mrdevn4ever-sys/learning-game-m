@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Lektionschecks und Übungsfristen am 28. Dezember 2026
+
+Aktueller Produktstand [323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-323deec.md). Keine Freigabe.
+
+- [Eigene Angabe zum Vergleich](../docs/lehrplan/lektionschecks.md) und passender Wiedereinstieg in die 390 aktiven Lektionen. Keine automatische Beurteilung eigener Lösungen. Bestätigung, getrennte Bildprofile, Bericht und Löschung sind im Paket geprüft.
+- [Fristenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251295052/job/161582940883) für 147 Lernziele in elf Fachbereichen und zwölf Klassenprofilen. Je Zuordnung drei Versuche im Tagesheft, drei Modulversuche und eine weitere Frage direkt nach einer freiwilligen Übung. Bei den 1’995 Fällen gab es in ca10299 insgesamt 1’425 Abweichungen, im aktuellen Stand keine. Auch im [Vergleich über 88 weitere Folgen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581860540) stimmt die Ausgabe. Das sind technische Prüfungen mit synthetischen Angaben.
+- [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581859924) mit 378 Lektionen je Kanton und acht erkannten Gegenproben. [276 ältere Hefte](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250952120/job/161581860447) gelesen und weitergeführt. Rückblick auf die verwendete Frage und Auswirkung der eigenen Angabe zur zweiten Stationsaufgabe geprüft.
+- [1’236 Swift-Tests in 144 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250940156/job/161581821423) bestanden, 430 Swift-Dateien statisch geprüft. 204 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. 551 von 554 Prüfungen der ursprünglichen CI bestanden.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266) mit 165 Oberflächen-, 40 Speicher- und sechs Tonfällen im Inventar. Die Registrierung bestätigt keine erfolgreiche Ausführung. Keine bestätigte interne TestFlight-Verarbeitung.
+
 ## Zwei Wege nach Luzern und Wiederholung am 28. Dezember 2026
 
-Aktueller Produktstand [ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca10299af3fb08d078a3a271890c3bb161841e20). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-ca10299.md). Keine Freigabe.
+Früherer Produktstand [ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca10299af3fb08d078a3a271890c3bb161841e20). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-ca10299.md). Keine Freigabe.
 
 - [Zug und Schiff](../docs/lehrplan/luzernfahrt.md) mit 36 Aufgaben, 108 Antwortmöglichkeiten und 72 konkreten Korrekturen. Die Kinder wählen, welche ihrer Fahrten und welchen Ort sie ins Reisebuch übernehmen. 96 Ankünfte, davon ausgehend 288 Ortswahlen. Eigene Seite und angefangene Reise nach einem Sprung der Testuhr um sieben Tage wiederhergestellt.
 - [88 identische Folgen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52248214249/job/161573133966) mit dem vorherigen und dem aktuellen Swift-Paket. Von 40 Zeitfolgen und 48 Kantonswechseln wichen vorher jeweils 24 ab. Im neuen Stand stimmen alle 88. Auch eine passende weitere Wahl eine Sekunde nach einer freiwilligen Übung begründet keine längere Frist.

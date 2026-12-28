@@ -195,3 +195,12 @@ Im [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/5
 4. In der ersten Klasse bei «Doppelt» in Luzern den Einstieg öffnen, in Bern das Üben mit Tipp beginnen. Nach dem Neustart über den Tagesvorschlag in Bern zum Üben mit Tipp zurückkehren. Nach dem Wechsel nach Luzern muss der Einstieg ohne den Berner Tipp offen sein. Beide Kantonsreihenfolgen prüfen.
 
 Die [Ablaufprüfung ohne Gerät](luzernfahrt.md) ist getrennt dokumentiert.
+
+## Lektionscheck und erneutes Öffnen · 323deec
+
+Der [gebundene Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266) enthält einen automatisierten Neustartfall. Für die ergänzenden Bedienprüfungen sind diese Schritte vorgesehen.
+
+1. Luzern, 1. Klasse, Deutsch, Reim auf Maus. Bei «Mitmachen» Tipp öffnen. Zu «Selbst probieren» wechseln. Vor dem Vergleich darf keine eigene Angabe angeboten werden. Wahl nach dem Vergleich ändern und die Seite ohne Bestätigung schliessen. Noch kein Eintrag.
+2. Erneut öffnen, Tipp aufdecken und nach dem Vergleich «Ich brauche noch einen Schritt» bestätigen. Während der Sicherung bleibt die Bestätigung gesperrt. Nach dem Neustart denselben Check öffnen. «Mitmachen» muss mit geschlossenem Tipp starten.
+3. Mit VoiceOver und grösster Schrift Auswahlzustand, Bestätigung und Inhalt der vorgeschlagenen Seite kontrollieren. Nach einem Wechsel in den Hintergrund auf Überdeckung der privaten Inhalte achten. Bei einem provozierten Schreibfehler in einer Testkopie darf keine Erfolgsbestätigung erscheinen.
+4. Im gleichen Bildprofil zu Bern wechseln, anschliessend zu Luzern zurück. Im anderen Kanton dürfen die Luzerner Angaben nicht in der Liste erscheinen. Im geschützten Bericht müssen die ursprüngliche Klasse, der Kanton, die Angabe und der geöffnete Tipp erkennbar bleiben. Den freien Entwurf darf der Export nicht enthalten. Löschung nur im gewählten Testprofil prüfen.

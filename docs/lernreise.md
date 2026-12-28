@@ -1,5 +1,7 @@
 # Lernreise auf dem iPad
 
+Nach dem Vergleich auf einer Lernseite kannst du festhalten, was dir noch helfen würde. Über [Meine Lektionschecks](lehrplan/lektionschecks.md) öffnest du die Seite später beim Beispiel, im Teil «Mitmachen» oder bei der eigenen Aufgabe. Auch ohne Eintrag kannst du üben.
+
 Stand 28. Dezember 2026. Entwicklungszweig [feat/chnobel-lernwege-18](https://github.com/mrdevn4ever-sys/learning-game-m/tree/feat/chnobel-lernwege-18). Es gibt keine interne TestFlight-Freigabe. Alle beschriebenen Versuche verwenden künstliche Bildprofile.
 
 ## Wo finde ich was?

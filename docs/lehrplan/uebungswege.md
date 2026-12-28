@@ -59,3 +59,7 @@ python3 -I -B steuerung/werkzeuge/lernreise/zielvergleich.py
 python3 -B steuerung/werkzeuge/lernreise/test_zielvergleich.py
 swift test --package-path produkt/Packages --filter ZielwegTests
 ```
+
+## Freiwilliger Versuch vor dem Termin
+
+Nach frühem Üben bleibt der bisherige Termin erhalten oder rückt vor. Das gilt auch bei überlappenden Blättern. Die [Terminprüfungen](../../produkt/Packages/Tests/TaskEngineTests/ZielterminTests.swift) decken das Öffnen vor und das Absenden nach der Frist, Zusatzfragen und den Wechsel der Uhrzeit ab.
