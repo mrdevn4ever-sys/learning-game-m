@@ -8,10 +8,12 @@ import TaskEngine
 struct LernsucheView: View {
     let kanton: Reisekanton
     let stufe: Int
+    var einstieg: Lernsuche.Hausfund? = nil
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @State private var index: Lernsuche?
     @State private var geladen: String?
+    @State private var einstiegOffen = true
     @State private var frage = ""
     @State private var wissensbereich = Wissensbibliothek.Bereich.alle
     @State private var faden: Fragefaden?
@@ -166,6 +168,11 @@ struct LernsucheView: View {
                     .accessibilityIdentifier("lernsuche-neu")
             }
         }
+        .disabled(einstieg != nil && einstiegOffen)
+        .writingToolsBehavior(.disabled)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
         .navigationTitle("Fragehilfe")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: profil) {
@@ -179,9 +186,24 @@ struct LernsucheView: View {
                 Lernsuche.lerntexteOrdnen()
                 return Lernsuche(kanton: k, stufe: klasse)
             }.value
-            if !Task.isCancelled { index = katalog; geladen = profil }
+            guard !Task.isCancelled, kanton == k, stufe == klasse else { return }
+            index = katalog
+            geladen = profil
         }
-        .onChange(of: phase) { if phase == .background { zurücksetzen() } }
+        .onChange(of: geladen) { einstiegPrüfen() }
+        .onChange(of: phase) {
+            if phase == .background {
+                einstiegOffen = false
+                zurücksetzen()
+            } else { einstiegPrüfen() }
+        }
+    }
+
+    private func einstiegPrüfen() {
+        guard einstiegOffen, geladen == profil, phase == .active else { return }
+        einstiegOffen = false
+        guard frage.isEmpty, !schreibt, let fund = einstieg?.öffnen(kanton, stufe) else { return }
+        anzeigen(fund)
     }
 
     private var passendeTexte: some View {
@@ -358,9 +380,16 @@ struct LernsucheView: View {
 
     private func suchen(_ text: String) {
         guard let index else { return }
+        anzeigen(index.auskunft(text, nach: faden))
+        // Rechnungen werden nur bei direkter Eingabe in der Fragehilfe übernommen.
+        if vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty {
+            bruchaufgabe = try? Bruchwerkstatt(text)
+        }
+    }
+
+    private func anzeigen(_ fund: Lernsuche.Auskunft) {
         schreibt = false
         frage = ""
-        let fund = index.auskunft(text, nach: faden)
         faden = fund.faden
         vergleich = fund.vergleich
         bild = fund.bild
@@ -371,8 +400,7 @@ struct LernsucheView: View {
         karten = fund.sprache
         sachwissen = fund.sachwissen
         stellen = fund.stellen
-        // Keine Weitergabe von Freitext, persönlichen oder sensiblen Fragen.
-        bruchaufgabe = vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty ? (try? Bruchwerkstatt(text)) : nil
+        bruchaufgabe = nil
         nummer += 1
     }
 
@@ -968,7 +996,8 @@ private struct KartenvergleichView: View {
     let öffnen: (Fragefaden) -> Void
     @State private var aufgelöst = false
     @State private var hilfe = false
-    @State private var bereich = Wissensbibliothek.Bereich.alle
+    @State private var bereichA = Wissensbibliothek.Bereich.alle
+    @State private var bereichB = Wissensbibliothek.Bereich.alle
 
     var body: some View {
         if wahl.eindeutig, let a = wahl.erste.first, let b = wahl.zweite.first {
@@ -1028,12 +1057,12 @@ private struct KartenvergleichView: View {
         Zielton(text: text, fach: fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
     }
 
-    private func nehmen(_ k: Wissenskarte, _ zuerst: Bool) -> some View {
+    private func nehmen(_ k: Wissenskarte, _ zuerst: Bool, liste: Bool = false) -> some View {
         Button(k.titel) {
             if let neu = wahl.wählen(k, zuerst: zuerst) { wechseln(neu) }
         }
         .multilineTextAlignment(.leading).frame(minHeight: 44)
-        .accessibilityIdentifier((zuerst ? "paar-erst-" : "paar-dann-") + k.id)
+        .accessibilityIdentifier((zuerst ? "paar-erst-" : "paar-dann-") + (liste ? "liste-" : "") + k.id)
     }
 
     @ViewBuilder private func auswahl(_ karten: [Wissenskarte], zuerst: Bool) -> some View {
@@ -1052,10 +1081,10 @@ private struct KartenvergleichView: View {
     private func andereKarte(_ zuerst: Bool) -> some View {
         Section {
             DisclosureGroup(zuerst ? "Erste Karte wählen" : "Zweite Karte wählen") {
-                Themenwahl(bereich: $bereich, ort: zuerst ? "paar-filter-a" : "paar-filter-b")
-                ForEach(Wissensbibliothek.themen(bereich)) { thema in
+                Themenwahl(bereich: zuerst ? $bereichA : $bereichB, ort: zuerst ? "paar-filter-a" : "paar-filter-b")
+                ForEach(Wissensbibliothek.themen(zuerst ? bereichA : bereichB)) { thema in
                     DisclosureGroup(thema.titel) {
-                        ForEach(thema.karten) { k in nehmen(k, zuerst) }
+                        ForEach(thema.karten) { k in nehmen(k, zuerst, liste: true) }
                     }
                 }
             }

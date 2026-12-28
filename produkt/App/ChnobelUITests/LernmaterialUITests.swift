@@ -1053,6 +1053,10 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bildfund-zurueck", app)
         XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
         XCTAssertEqual(finde("bildfund-quelle", app).label, quelle)
+        tippe("lernsuche-neu", app)
+        bildfrage("Wie heisst auf Englisch die Katze?", app)
+        XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the cat")
+        XCTAssertEqual(finde("bildfund-quelle", app).label, quelle)
     }
 
     @MainActor func testBildfundFranzoesischInBernVomFremdwortZumBild() {
@@ -3818,6 +3822,15 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("haus-auftrag", app).exists)
         XCTAssertFalse(element("haus-oeffnen", app).exists)
         XCTAssertNotEqual(element("haus-auftrag", app).value as? String, "Nenne zwei Farben")
+        eingeben("haus-auftrag", "Mond", app)
+        tippe("haus-tastatur", app)
+        tippe("haus-finden", app)
+        tippe("haus-nachlesen", app)
+        warteAufText("wissen-quelle", "NASA", app)
+        XCTAssertFalse((finde("lernsuche-frage", app).value as? String ?? "").contains("Mond"))
+        tippe("haus-zurueck", app)
+        XCTAssertEqual(finde("haus-auftrag", app).value as? String, "Mond")
+        XCTAssertFalse(element("haus-oeffnen", app).exists)
     }
 
     @MainActor func testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer() {
@@ -4144,6 +4157,14 @@ final class LernmaterialUITests: XCTestCase {
             XCTAssertEqual(finde("bild-feld-\(i)", app).value as? String, "Leer", "Feld \(i)")
         }
         XCTAssertFalse(finde("bild-rueckgaengig", app).isEnabled)
+        fachprobe(app, "gestalten", 6, "beleg")
+        let mond = finde("werkstatt-mond", app)
+        XCTAssertTrue((mond.value as? String ?? "").contains("Noch offen"))
+        tippe("lernen-weiter", app)
+        tippe("werkstatt-0-1", app)
+        let pfeile = finde("werkstatt-pfeile", app).value as? String ?? ""
+        XCTAssertTrue(pfeile.contains("breiter") && pfeile.contains("Noch offen"))
+        XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
     }
 
     @MainActor func testSameEnvelopeWithAChangedPlan() {
@@ -4203,6 +4224,13 @@ final class LernmaterialUITests: XCTestCase {
         let kurve = finde("werkstatt-staffel", app).value as? String ?? ""
         XCTAssertTrue(kurve.contains("hinter der Kurve") && kurve.contains("noch offen"))
         XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
+        fachprobe(app, "sport", 4, "beobachtung")
+        tippe("werkstatt-0-1", app)
+        tippe("werkstatt-1-0", app)
+        XCTAssertTrue((finde("werkstatt-schritte", app).value as? String ?? "").contains("wieder am Start"))
+        tippe("lernen-weiter", app)
+        let tanz = finde("werkstatt-tanzbilder", app).value as? String ?? ""
+        XCTAssertTrue(tanz.contains("aufrecht nach rechts") && tanz.contains("tief in den Knien nach rechts"))
     }
 
     @MainActor func testEnglishMessageSeparatesReadingHelpAndTheNextAttempt() {

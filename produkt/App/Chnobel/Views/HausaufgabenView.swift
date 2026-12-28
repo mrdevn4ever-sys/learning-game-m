@@ -29,6 +29,7 @@ struct HausaufgabenView: View {
     @State private var skizzeOffen = false
     @AccessibilityFocusState private var skizzenfokus: Bool
     @State private var themen: [Lernlektion]?
+    @State private var nachlesen: Lernsuche.Hausfund?
     @State private var sucht = false
     @State private var suche = UUID()
     @State private var bildDefekt = false
@@ -97,7 +98,10 @@ struct HausaufgabenView: View {
         .privacySensitive()
         .interactiveDismissDisabled(geändert || beschäftigt)
         .task { if ort == nil { laden() } }
-        .onChange(of: phase) { if phase != .active { schreibt = nil } }
+        .onChange(of: phase) {
+            if phase != .active { schreibt = nil }
+            if phase == .background && sucht { sucheLöschen() }
+        }
         .onChange(of: blatt) { alt, neu in
             if alt.auftrag != neu.auftrag || alt.hinweis != neu.hinweis { sucheLöschen() }
             if geändert { meldung = "" }
@@ -261,10 +265,20 @@ struct HausaufgabenView: View {
             if !blatt.auftrag.isEmpty && blatt.hinweis == nil {
                 Button("Thema zum Auftrag suchen") { suchen() }
                     .disabled(sucht).accessibilityIdentifier("haus-finden")
+                if let nachlesen {
+                    NavigationLink {
+                        Hausnachschlag(kanton: blatt.kanton, klasse: blatt.klasse, fund: nachlesen)
+                    } label: {
+                        Label(nachlesen.titel, systemImage: "book.pages")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }.accessibilityIdentifier("haus-nachlesen")
+                    Text("Prüfe, was zu deinem Auftrag passt. Dein Entwurf bleibt hier auf dem Blatt.")
+                        .font(.callout)
+                }
                 if let themen {
-                    if themen.isEmpty {
+                    if themen.isEmpty && nachlesen == nil {
                         Text("Ich finde dazu kein sicheres Thema aus deiner Klasse. Wähle es selbst oder frag jemanden, der die Aufgabe kennt.")
-                    } else {
+                    } else if !themen.isEmpty {
                         Text("Prüfe selbst, welche Lernseite passt.")
                         ForEach(themen) { l in
                             Button(l.fach.titel + " · " + l.titel) { blatt.thema = l.id }
@@ -272,6 +286,12 @@ struct HausaufgabenView: View {
                     }
                 }
             }
+            NavigationLink {
+                Hausnachschlag(kanton: blatt.kanton, klasse: blatt.klasse, fund: nil)
+            } label: {
+                Label("Eine eigene Frage stellen", systemImage: "questionmark.bubble")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("haus-fragehilfe")
             NavigationLink {
                 Hausthemen(blatt: $blatt)
             } label: {
@@ -433,18 +453,24 @@ struct HausaufgabenView: View {
 
     private func suchen() {
         schreibt = nil
-        let id = UUID()
-        suche = id
-        themen = nil
+        guard phase == .active, blatt.hinweis == nil, !beschäftigt, !sucht else { return }
+        sucheLöschen()
+        let id = suche
         sucht = true
-        let anfrage = blatt
+        let ort = blatt.kanton, klasse = blatt.klasse, text = blatt.auftrag
         Task {
-            let kandidaten = await Task.detached(priority: .userInitiated) {
-                anfrage.themenvorschläge(in: Lernsuche(kanton: anfrage.kanton, stufe: anfrage.klasse))
+            let ergebnis = await Task.detached(priority: .userInitiated) {
+                let index = Lernsuche(kanton: ort, stufe: klasse)
+                var anfrage = Hausblatt(kanton: ort, klasse: klasse)
+                anfrage.auftrag = text
+                return (anfrage.themenvorschläge(in: index), Lernsuche.Hausfund(anfrage, in: index))
             }.value
             guard id == suche else { return }
-            themen = kandidaten
             sucht = false
+            guard phase != .background, blatt.hinweis == nil,
+                  blatt.kanton == ort, blatt.klasse == klasse, blatt.auftrag == text else { return }
+            themen = ergebnis.0
+            nachlesen = ergebnis.1
         }
     }
 
@@ -452,6 +478,7 @@ struct HausaufgabenView: View {
         suche = UUID()
         sucht = false
         themen = nil
+        nachlesen = nil
     }
 
     private func laden(öffnen: Bool = false) {
@@ -504,6 +531,23 @@ struct HausaufgabenView: View {
                 meldung = "Speichern oder Löschen nicht bestätigt. Vielleicht hat sich das Blatt oder das Profil geändert. Prüfe oben den Speicherstand. Dein Entwurf ist noch hier."
             }
         }
+    }
+}
+
+@MainActor
+private struct Hausnachschlag: View {
+    let kanton: Reisekanton
+    let klasse: Int
+    let fund: Lernsuche.Hausfund?
+    @Environment(\.dismiss) private var zurück
+
+    var body: some View {
+        LernsucheView(kanton: kanton, stufe: klasse, einstieg: fund)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Zum Blatt") { zurück() }.accessibilityIdentifier("haus-zurueck")
+                }
+            }
     }
 }
 

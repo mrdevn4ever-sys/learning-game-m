@@ -198,18 +198,25 @@ public struct Lernsuche: Sendable {
         default: return []
         }
         guard (1...6).contains(klasse) else { return [] }
-        let anfrage = Lernstation.schreibform(roh).lowercased()
-        func passt(_ s: String) -> Bool { anfrage == s || anfrage == s + "?" }
+        var anfrage = Lernstation.schreibform(roh).lowercased().replacingOccurrences(of: "\u{00df}", with: "ss")
+        if anfrage.hasSuffix("?") { anfrage.removeLast() }
+        let rahmen = Sprachziel.fragen.first { anfrage.hasPrefix($0) }
+        let rest = String(anfrage.dropFirst(rahmen?.count ?? 0))
+        guard let ziel = Sprachziel(rest) else { return [] }
+        func passt(_ text: String, zu gesucht: String) -> Bool {
+            let form = Lernstation.schreibform(text).lowercased()
+            return gesucht == form || (form.hasSuffix("?") && gesucht == String(form.dropLast()))
+        }
         return Lernstation.wortschatz.filter { s in
             guard s.kanton == ort, s.klasse <= klasse, let wort = s.wort, let sinn = s.sinn else { return false }
-            let o = Lernstation.schreibform(wort).lowercased()
-            let ausdruck = o.hasSuffix("?") ? String(o.dropLast()) : o
-            let bedeutung = Lernstation.schreibform(sinn).lowercased()
-            let deutsch = bedeutung.hasSuffix("?") ? String(bedeutung.dropLast()) : bedeutung
-            let ziel = deutsch + " auf " + s.fach.titel.lowercased()
-            return passt(ausdruck) || passt(deutsch) || passt("was heisst " + ausdruck) ||
-                passt("was bedeutet " + ausdruck) || passt("was heisst " + ausdruck + " auf deutsch") ||
-                passt("wie heisst " + ziel) || passt("was heisst " + ziel) || passt("wie sagt man " + ziel)
+            if let fach = ziel.fach {
+                if fach == .deutsch { return passt(wort, zu: ziel.wort) }
+                return fach == s.fach && passt(sinn, zu: ziel.wort)
+            }
+            // «Wie heisst das?» ist selbst eine vollständige Wortkarte.
+            let direkt = rahmen == nil ? ziel.wort : anfrage
+            if passt(wort, zu: direkt) || passt(sinn, zu: direkt) { return true }
+            return (rahmen == "was heisst " || rahmen == "was bedeutet ") && passt(wort, zu: ziel.wort)
         }
     }
 
@@ -249,11 +256,7 @@ public struct Lernsuche: Sendable {
         let teile = Self.teile(text)
         let alle = Set(teile)
         let satz = teile.joined(separator: " ")
-        if Self.brauchtHilfe(alle, satz) {
-            guard alle.intersection(Self.gefahr) == ["blute"],
-                  Wissenskarte.bestäubungsfrage(text),
-                  !Self.brauchtHilfe(alle.subtracting(["blute"]), satz) else { return .hilfe }
-        }
+        if Self.schutzsignal(alle, satz, text) { return .hilfe }
         if Self.enthältKontaktdaten(alle, text) { return .persönlich }
         guard !seiten.isEmpty else { return .unbekannt }
         if let ids = werkstätten[satz] { return .werkstatt(ids) }
@@ -559,6 +562,16 @@ public struct Lernsuche: Sendable {
         "missbraucht", "bedrohen", "erpresst", "erpressung", "mobben", "mobbt", "cybermobbing"]
     private static let privat: Set<String> = ["passwort", "passworter", "telefon", "telefonnummer", "handynummer",
         "adresse", "wohnort", "strasse", "postleitzahl", "email", "mailadresse", "nachname", "familienname", "pin"]
+    /// Dieselbe enge Ausnahme je Eingabefeld. Ein anderes Feld oder
+    /// ein Satzanhang darf nicht unter der botanischen Frage verschwinden.
+    private static func schutzsignal(_ wörter: Set<String>, _ satz: String, _ original: String) -> Bool {
+        guard brauchtHilfe(wörter, satz) else { return false }
+        guard wörter.intersection(gefahr) == ["blute"],
+              Wissenskarte.bestäubungsfrage(original),
+              !brauchtHilfe(wörter.subtracting(["blute"]), satz) else { return true }
+        return false
+    }
+
     private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
         if !wörter.isDisjoint(with: gefahr) || satz == "hilfe" || satz == "hilfe bitte" ||
             satz == "bitte hilf mir" || satz.contains("mir weh") { return true }
@@ -602,7 +615,7 @@ public struct Lernsuche: Sendable {
             let teile = Self.teile(text)
             let satz = teile.joined(separator: " ")
             let wörter = Set(teile)
-            if brauchtHilfe(wörter, satz) { return .hilfe }
+            if schutzsignal(wörter, satz, text) { return .hilfe }
             if enthältKontaktdaten(wörter, text) || ["ich heisse", "mein name", "ich wohne", "ich bin",
                     "mein geburtstag", "meine schule", "my name is", "i live", "je m appelle", "j habite"]
                     .contains(where: { (" " + satz + " ").contains(" " + $0 + " ") }) {

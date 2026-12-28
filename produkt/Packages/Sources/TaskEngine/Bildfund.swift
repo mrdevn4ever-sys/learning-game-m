@@ -1,5 +1,43 @@
 import Foundation
 
+/// Ein Sprachwunsch kann vor oder nach dem vollständigen Ausdruck stehen.
+/// Nur den Rahmen abtrennen. Akzente, Artikel und Wortfolge bleiben erhalten.
+struct Sprachziel {
+    private static let fächer: [String: Reisefach] = [
+        "deutsch": .deutsch, "englisch": .englisch,
+        "französisch": .franzoesisch, "franzoesisch": .franzoesisch
+    ]
+    static let fragen = [
+        "wie sagt man ", "wie heisst ", "was heisst ", "wie heissen ", "was heissen ",
+        "was bedeutet ", "was bedeuten ", "übersetze "
+    ]
+    private static let zitate: [Character: Character] = [
+        "«": "»", "‹": "›", "„": "“", "“": "”", "\"": "\""
+    ]
+
+    let wort: String
+    let fach: Reisefach?
+
+    init?(_ text: String) {
+        func sprache(_ paar: ArraySlice<Substring>) -> Reisefach? {
+            guard paar.count == 2, paar.first == "auf", let name = paar.last else { return nil }
+            return Self.fächer[String(name)]
+        }
+        let teile = text.split(separator: " ")
+        let vorn = sprache(teile.prefix(2))
+        let hinten = sprache(teile.suffix(2))
+        guard vorn == nil || hinten == nil else { return nil }
+        fach = vorn ?? hinten
+        var rest = teile.dropFirst(vorn == nil ? 0 : 2).dropLast(hinten == nil ? 0 : 2).joined(separator: " ")
+        if let anfang = rest.first, let ende = Self.zitate[anfang] {
+            guard rest.count >= 2, rest.last == ende else { return nil }
+            rest = String(rest.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)
+        }
+        guard !rest.isEmpty else { return nil }
+        wort = rest
+    }
+}
+
 /// Ein Treffer bezeichnet ausschliesslich die feste Bildkarte. Die Eingabe
 /// verlässt die Suche nicht und eignet sich weder als Antwort noch als Beleg.
 public struct Bildfund: Sendable, Equatable {
@@ -19,14 +57,8 @@ public struct Bildfund: Sendable, Equatable {
         let titel: String
     }
 
-    private static let ziele: [String: Reisefach] = [
-        "deutsch": .deutsch, "englisch": .englisch,
-        "französisch": .franzoesisch, "franzoesisch": .franzoesisch
-    ]
-    private static let rahmen = [
-        "wie sagt man ", "wie heisst ", "was heisst ", "wie heissen ", "was heissen ",
-        "was bedeutet ", "was bedeuten ", "was ist ", "was sind ", "übersetze ",
-        "zeig mir ", "zeige mir ", "bild von "
+    private static let rahmen = Sprachziel.fragen + [
+        "was ist ", "was sind ", "zeig mir ", "zeige mir ", "bild von "
     ]
 
     private static func norm(_ ausdruck: String) -> String {
@@ -88,17 +120,13 @@ public struct Bildfund: Sendable, Equatable {
     static func nachsehen(_ text: String, ort: Reisekanton, klasse: Int, korrektur: Bool) -> Self? {
         let sprachen = Bildwort.sprachen(ort, klasse)
         guard !sprachen.isEmpty, text.utf8.count <= 600, text.count <= 160 else { return nil }
-        var wort = norm(text).trimmingCharacters(in: CharacterSet(charactersIn: "?.! "))
-        if let anfang = rahmen.first(where: { wort.hasPrefix($0) }) { wort.removeFirst(anfang.count) }
-        var ziel: Reisefach?
-        if let ende = wort.split(separator: " ").last, let fach = ziele[String(ende)] {
-            guard sprachen.contains(fach), wort.hasSuffix(" auf " + ende) else { return nil }
-            ziel = fach
-            wort.removeLast(5 + ende.count)
-        }
-        wort = wort.trimmingCharacters(in: CharacterSet(charactersIn: "«»„“”\" "))
+        var satz = norm(text).trimmingCharacters(in: CharacterSet(charactersIn: "?.! "))
+        if let anfang = rahmen.first(where: { satz.hasPrefix($0) }) { satz.removeFirst(anfang.count) }
+        guard let anfrage = Sprachziel(satz) else { return nil }
+        if let ziel = anfrage.fach, !sprachen.contains(ziel) { return nil }
+        let wort = anfrage.wort
         func treffer(_ form: Form, unsicher: Bool) -> Self {
-            Self(bild: form.bild, sprachen: sprachen, ziel: ziel,
+            Self(bild: form.bild, sprachen: sprachen, ziel: anfrage.fach,
                  istVorschlag: unsicher, stichwort: form.titel)
         }
         if let exakt = index[wort] {

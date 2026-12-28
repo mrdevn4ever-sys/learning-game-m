@@ -21,17 +21,29 @@ public enum Auftragswort: String, Codable, CaseIterable, Sendable {
                 frei.append(" ")
             } else { frei.append(c) }
         }
-        let teile = frei.split { !$0.isLetter }.map(String.init)
+        let sätze = frei.split { ".!?;:\n".contains($0) }.map { satz in
+            satz.split { !$0.isLetter }.map(String.init)
+        }
+        let teile = sätze.flatMap { $0 }
         let nein = ["nicht","oder","statt","ohne","nie","kein","keine","keinen","keiner","keinem","keines"]
         guard ende == nil, Set(teile).isDisjoint(with: nein) else { return [] }
         var liste = [Auftragswort]()
-        for (index, teil) in teile.enumerated() {
-            for wort in allCases where !liste.contains(wort) {
-                if teil == wort.rawValue || wort.plan.formen.contains(where: { form in
+        // «auf» als Ortsangabe ist kein Teil von «aufzählen». Eine
+        // Fortsetzung in einem neuen Satz ergänzt das Verb ebenfalls nicht.
+        for satz in sätze {
+            for (index, teil) in satz.enumerated() {
+                func passt(_ form: String) -> Bool {
+                    if teil == form { return true }
                     let paar = form.split(separator: "-")
-                    return form == teil || (paar.count == 2 && paar[0] == teil &&
-                        teile.dropFirst(index + 1).contains(String(paar[1])))
-                }) { liste.append(wort) }
+                    guard paar.count == 2 && paar[0] == teil else { return false }
+                    return satz.indices.dropFirst(index + 1).contains { i in
+                        guard satz[i] == paar[1] else { return false }
+                        return i == satz.count - 1 || ["und", "dann", "danach", "bitte"].contains(satz[i + 1])
+                    }
+                }
+                for wort in allCases where !liste.contains(wort) {
+                    if teil == wort.rawValue || wort.plan.formen.contains(where: passt) { liste.append(wort) }
+                }
             }
         }
         return liste

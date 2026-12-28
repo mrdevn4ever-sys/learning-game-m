@@ -74,6 +74,27 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
 
     public var herkunft: String { "\(quelle) · \(ausgabe) · \(stand)" }
 
+    /// Zusätzliche Formen mit derselben Bedeutung. Keine freie Stamm-
+    /// kürzung. Einträge werden auch für den Vergleich zweier Karten benutzt.
+    static let wortformen: [String: [String]] = [
+        "wortart-nomen": ["Substantive", "Namenwörter"],
+        "wortart-verb": ["Verben", "Tunwort", "Tunwörter", "Personalformen", "Verbendungen"],
+        "wortart-adjektiv": ["Adjektive", "Wiewörter", "Eigenschaftswörter"],
+        "wortbau-stamm": ["Wortfamilien", "Wortstämme"],
+        "wortbau-grundwort": ["Grundwörter", "Bestimmungswörter", "Komposita"],
+        "wortbau-chen": ["Verkleinerungsformen", "Verkleinerungen"],
+        "sinn-gegenteil": ["Gegenteile", "Antonyme", "Gegenwörter"],
+        "sinn-doppelt": ["Doppelbedeutungen"],
+        "zeichen-komma": ["Kommas", "Kommata"],
+        "zahlen-nachbarn": ["Nachbarzahl"],
+        "zahlen-buendel": ["Stellenwerte", "Stellenwerttafeln"],
+        "rund-kreis": ["Kreislinien", "Kreismittelpunkte"],
+        "natur-raupe": ["Raupen"],
+        "technik-rampe": ["Rampen"],
+        "technik-seilrolle": ["Seilrollen"],
+        "kultur-kuhglocke": ["Kuhglocken"]
+    ]
+
     private static let fragen: [String: [Fragefaden]] = {
         var werte = [String: [Fragefaden]]()
         func eintragen(_ text: String, _ karte: Self, _ sicht: Fragefaden.Sicht) {
@@ -89,7 +110,8 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
             if !werte[satz, default: []].contains(f) { werte[satz, default: []].append(f) }
         }
         for karte in Wissensbibliothek.karten {
-            for wort in karte.begriffe + [karte.titel] {
+            let formen = karte.begriffe + [karte.titel] + (wortformen[karte.id] ?? [])
+            for wort in formen {
                 let wörter = Lernsuche.teile(wort)
                 if Wissensbibliothek.register[karte.id] != nil && wort.hasSuffix("?") && wörter.first != "warum" {
                     eintragen(wort, karte, .warum)
@@ -134,7 +156,8 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         for anfang in [["kannst", "du", "mir", "bitte", "erklaren"], ["kannst", "du", "mir", "bitte", "sagen"],
                        ["kannst", "du", "mir", "erklaren"], ["kannst", "du", "mir", "sagen"],
                        ["ich", "mochte", "wissen"], ["ich", "wurde", "gern", "wissen"],
-                       ["erklare", "mir", "bitte"], ["erklare", "mir"], ["sag", "mir", "bitte"], ["sag", "mir"]] {
+                       ["erklare", "mir", "bitte"], ["erklare", "mir"], ["erklar", "mir", "bitte"], ["erklar", "mir"],
+                       ["sag", "mir", "bitte"], ["sag", "mir"]] {
             if teile.count > anfang.count && teile.starts(with: anfang) {
                 teile.removeFirst(anfang.count)
                 break
@@ -175,7 +198,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
             for i in teile.indices where teile[i] != wörter[i] {
                 unterschied += 1
                 let a = teile[i], b = wörter[i]
-                guard unterschied == 1, min(a.count, b.count) >= 5,
+                guard unterschied == 1, a.count >= 4, b.count >= 5,
                       !gesperrt.contains(a), !gesperrt.contains(b),
                       a.allSatisfy(\.isLetter), b.allSatisfy(\.isLetter),
                       Lernsuche.ähnlich(a, b) else {
@@ -256,8 +279,13 @@ public struct Fragefaden: Sendable, Equatable {
     fileprivate func mitVorschlag(_ wörter: [String]) -> Self {
         guard let karte, sicht == .warum else { return self }
         var f = self
+        func normal(_ teile: [String]) -> [String] {
+            guard let erstes = teile.first, ["wieso", "weshalb"].contains(erstes) else { return teile }
+            return ["warum"] + teile.dropFirst()
+        }
+        let satz = normal(wörter)
         f.formulierungsindex = karte.begriffe.firstIndex {
-            Lernsuche.teile($0) == wörter && $0.contains(" ")
+            normal(Lernsuche.teile($0)) == satz && $0.contains(" ")
         }
         return f
     }
@@ -405,6 +433,56 @@ public extension Lernsuche {
             self.fortsetzung = fortsetzung
             self.bild = bild
             self.vergleich = vergleich
+        }
+    }
+
+    /// Die Hausaufgabe bleibt auf ihrem Blatt. Der Übergang enthält nur
+    /// geprüfte Kataloginhalte, keine Rechnung, eigene Aussage oder Skizze.
+    struct Hausfund: Equatable, Sendable {
+        private let ort: Reisekanton
+        private let stufe: Int
+        private let fund: Auskunft
+
+        public init?(_ blatt: Hausblatt, in suche: Lernsuche) {
+            guard blatt.hinweis == nil, blatt.kanton == suche.ort, blatt.klasse == suche.klasse,
+                  !blatt.auftrag.isEmpty else { return nil }
+            let antwort = suche.auskunft(blatt.auftrag)
+            switch antwort.antwort {
+            case .gefunden, .nachfragen, .unbekannt, .ähnlich: break
+            default: return nil
+            }
+            let karte = antwort.faden?.karte == nil ? nil : antwort.faden
+            let ideen = antwort.vorschläge.filter { $0.karte != nil }
+            let paar: Kartenvergleich? = antwort.vergleich.flatMap { p in
+                p.erste.isEmpty && p.zweite.isEmpty ? nil : p
+            }
+            guard karte != nil || !ideen.isEmpty || paar != nil || antwort.bild != nil ||
+                    !antwort.sprache.isEmpty || !antwort.sachwissen.isEmpty || !antwort.stellen.isEmpty else { return nil }
+            ort = blatt.kanton
+            stufe = blatt.klasse
+            fund = Auskunft(.unbekannt, sprache: antwort.sprache, sachwissen: antwort.sachwissen,
+                            stellen: antwort.stellen, faden: karte, vorschläge: ideen,
+                            bild: antwort.bild, vergleich: paar)
+        }
+
+        public func öffnen(_ kanton: Reisekanton, _ klasse: Int) -> Auskunft? {
+            guard kanton == ort, klasse == stufe else { return nil }
+            return fund
+        }
+
+        public var titel: String {
+            if let p = fund.vergleich {
+                if p.eindeutig, let a = p.erste.first, let b = p.zweite.first {
+                    return a.titel + " und " + b.titel + " vergleichen"
+                }
+                return "Begriffe für den Vergleich wählen"
+            }
+            if !fund.vorschläge.isEmpty || fund.bild?.istVorschlag == true { return "Vorschläge im Lernmaterial prüfen" }
+            if let k = fund.faden?.karte { return "Nachlesen · " + k.titel }
+            if fund.bild != nil { return "Bild und Wörter anschauen" }
+            if !fund.sprache.isEmpty { return "Im Wortschatz nachschlagen" }
+            if !fund.sachwissen.isEmpty { return "Im Sachlexikon nachschlagen" }
+            return "Textstellen zum Vergleichen lesen"
         }
     }
 

@@ -78,6 +78,8 @@ struct FachwerkstattView: View {
     @ViewBuilder private func vorschau(_ versuch: Fachversuch) -> some View {
         if let bild = Fachvorschau.für(lektion.id, teil: teil, plan: plan) {
             Werkstattbild(bild: bild)
+        } else if let vergleich = Werkstattvergleich.für(lektion.id, teil: teil, plan: plan) {
+            Vergleichsbild(vergleich: vergleich)
         } else {
             weitereVorschau(versuch)
         }
@@ -385,5 +387,217 @@ private struct Werkstattbild: View {
                 }
             }
         }.aspectRatio(360.0 / 156, contentMode: .fit)
+    }
+}
+
+/// Gleich grosse Vergleichsfelder mit sichtbarem Text und demselben
+/// Wortlaut für VoiceOver. Kein Hinweis hängt allein von der Farbe ab.
+private struct Vergleichsbild: View {
+    let vergleich: Werkstattvergleich
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            zeichnung
+                .frame(maxWidth: 510)
+                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.secondary))
+                .frame(maxWidth: .infinity)
+            Text(vergleich.beschreibung).font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(titel))
+        .accessibilityValue(Text(vergleich.beschreibung))
+        .accessibilityAddTraits(.isImage)
+        .accessibilityIdentifier(kennung)
+    }
+
+    private var titel: String {
+        switch vergleich {
+        case .mond: "Drei Mondbilder und deine Schritte"
+        case .pfeile: "Vorlage und zwei Pfeilbilder"
+        case .schritte: "Zwei gleich lange Schritte"
+        case .folge: "Zwei Tanzbilder und deine Beobachtung"
+        }
+    }
+
+    private var kennung: String {
+        switch vergleich {
+        case .mond: "werkstatt-mond"
+        case .pfeile: "werkstatt-pfeile"
+        case .schritte: "werkstatt-schritte"
+        case .folge: "werkstatt-tanzbilder"
+        }
+    }
+
+    @ViewBuilder private var zeichnung: some View {
+        switch vergleich {
+        case .mond(let schritte): mondbilder(schritte)
+        case .pfeile(let a, let b): pfeilbilder(a, b)
+        case .schritte(let weg): schrittbilder(weg)
+        case .folge(let folge): tanzbilder(folge)
+        }
+    }
+
+    private func mondbilder(_ schritte: [Werkstattvergleich.Mondschritt?]) -> some View {
+        Canvas { ctx, size in
+            ctx.scaleBy(x: size.width / 360, y: size.height / 186)
+            let hell = Color(red: 0.82, green: 0.88, blue: 0.94)
+            let dunkel = Color(red: 0.09, green: 0.17, blue: 0.29)
+            func mond(_ x: CGFloat, _ y: CGFloat, _ breite: CGFloat, _ höhe: CGFloat,
+                      nacht: Bool = false, rand: Bool = false) {
+                let himmel = CGRect(x: x - breite / 2, y: y - höhe / 2, width: breite, height: höhe)
+                ctx.fill(Path(roundedRect: himmel, cornerRadius: 6), with: .color(nacht ? dunkel : hell))
+                let r = min(breite, höhe) * 0.32
+                let kreis = Path(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r))
+                ctx.fill(kreis, with: .color(.white))
+                if rand { ctx.stroke(kreis, with: .color(dunkel), lineWidth: 3) }
+            }
+            mond(60, 47, 108, 78)
+            mond(180, 47, 108, 78, nacht: true)
+            mond(300, 47, 108, 78, rand: true)
+            for (i, schritt) in schritte.enumerated() {
+                let x = 60 + CGFloat(i) * 120
+                ctx.draw(Text(String(i + 1)).font(.system(size: 16, weight: .bold)).foregroundColor(dunkel),
+                         at: CGPoint(x: x, y: 103))
+                switch schritt {
+                case .anfang: mond(x, 146, 92, 58)
+                case .kontur: mond(x, 146, 92, 58, rand: true)
+                case .vergleich:
+                    mond(x - 27, 146, 50, 58, nacht: true)
+                    mond(x + 27, 146, 50, 58, rand: true)
+                case nil:
+                    ctx.draw(Text("?").font(.system(size: 24, weight: .bold)).foregroundColor(dunkel),
+                             at: CGPoint(x: x, y: 146))
+                }
+            }
+        }.aspectRatio(360.0 / 186, contentMode: .fit)
+    }
+
+    private func pfeilbilder(_ a: Werkstattvergleich.Pfeil?, _ b: Werkstattvergleich.Pfeil?) -> some View {
+        Canvas { ctx, size in
+            ctx.scaleBy(x: size.width / 360, y: size.height / 132)
+            let motive: [Werkstattvergleich.Pfeil?] = [.vorlage, a, b]
+            let namen = ["Vorlage", "A", "B"]
+            let tinte = Color(red: 0.10, green: 0.18, blue: 0.29)
+            for (i, bild) in motive.enumerated() {
+                let x = 60 + CGFloat(i) * 120
+                ctx.draw(Text(namen[i]).font(.system(size: 17, weight: .bold)).foregroundColor(tinte),
+                         at: CGPoint(x: x, y: 18))
+                guard let bild else {
+                    ctx.draw(Text("?").font(.system(size: 24, weight: .bold)).foregroundColor(tinte),
+                             at: CGPoint(x: x, y: 77))
+                    continue
+                }
+                var umfeld = Path()
+                for abstand in bild.linien {
+                    let y = 77 + CGFloat(abstand)
+                    umfeld.move(to: CGPoint(x: x - 48, y: y))
+                    umfeld.addLine(to: CGPoint(x: x + 48, y: y))
+                }
+                ctx.stroke(umfeld, with: .color(tinte), lineWidth: 3)
+                var pfeil = Path()
+                pfeil.move(to: CGPoint(x: x - 40, y: 77))
+                pfeil.addLine(to: CGPoint(x: x + 40, y: 77))
+                pfeil.move(to: CGPoint(x: x + 26, y: 63))
+                pfeil.addLine(to: CGPoint(x: x + 40, y: 77))
+                pfeil.addLine(to: CGPoint(x: x + 26, y: 91))
+                ctx.stroke(pfeil, with: .color(tinte),
+                           style: StrokeStyle(lineWidth: CGFloat(bild.strichbreite), lineCap: .round, lineJoin: .round))
+            }
+        }.aspectRatio(360.0 / 132, contentMode: .fit)
+    }
+
+    private func schrittbilder(_ weg: Werkstattvergleich.Schritte) -> some View {
+        Canvas { ctx, size in
+            ctx.scaleBy(x: size.width / 360, y: size.height / 145)
+            let tinte = Color(red: 0.10, green: 0.18, blue: 0.29)
+            let spur = Color(red: 0.00, green: 0.32, blue: 0.39)
+            let frage = Text("?").font(.system(size: 22, weight: .bold)).foregroundColor(tinte)
+            ctx.draw(Text("Start").font(.system(size: 15, weight: .bold)).foregroundColor(tinte),
+                     at: CGPoint(x: 192, y: 15))
+            for i in -2...2 {
+                let x = 192 + 68 * CGFloat(i)
+                var gitter = Path()
+                gitter.move(to: CGPoint(x: x, y: 29))
+                gitter.addLine(to: CGPoint(x: x, y: 131))
+                ctx.stroke(gitter, with: .color(tinte.opacity(0.5)), lineWidth: i == 0 ? 2 : 1)
+            }
+            for i in 0...1 {
+                let y: CGFloat = i == 0 ? 50 : 108
+                ctx.draw(Text(String(i + 1)).font(.system(size: 17, weight: .bold)).foregroundColor(tinte),
+                         at: CGPoint(x: 18, y: y))
+                guard let richtung = i == 0 ? weg.erster : weg.zweiter else {
+                    ctx.draw(frage, at: CGPoint(x: 40, y: y))
+                    continue
+                }
+                let d = CGFloat(richtung.schritt)
+                if i == 1 && weg.erster == nil {
+                    // Die Richtung ist gewählt, der Startpunkt aber noch offen.
+                    let zeichen = richtung == .links ? "←" : "→"
+                    ctx.draw(Text(zeichen + " ?").font(.system(size: 23, weight: .bold)).foregroundColor(tinte),
+                             at: CGPoint(x: 90, y: y))
+                    continue
+                }
+                let x = 192 + CGFloat(i == 0 ? 0 : (weg.erster?.schritt ?? 0)) * 68
+                let ziel = x + d * 68
+                if i == 1 {
+                    var anschluss = Path()
+                    anschluss.move(to: CGPoint(x: x, y: 55))
+                    anschluss.addLine(to: CGPoint(x: x, y: y - 6))
+                    ctx.stroke(anschluss, with: .color(spur), style: StrokeStyle(lineWidth: 3, dash: [4, 3]))
+                }
+                ctx.fill(Path(ellipseIn: CGRect(x: x - 5, y: y - 5, width: 10, height: 10)), with: .color(spur))
+                Self.pfeil(&ctx, von: x, bis: ziel, höhe: y, farbe: spur)
+            }
+        }.aspectRatio(360.0 / 145, contentMode: .fit)
+    }
+
+    private func tanzbilder(_ folge: Werkstattvergleich.Folge) -> some View {
+        Canvas { ctx, size in
+            ctx.scaleBy(x: size.width / 360, y: size.height / 158)
+            let tinte = Color(red: 0.10, green: 0.18, blue: 0.29)
+            let stoff = Color(red: 0.00, green: 0.35, blue: 0.40)
+            ctx.fill(Path(CGRect(x: 16, y: 116, width: 328, height: 2)), with: .color(tinte))
+            for (i, haltung) in folge.haltungen.enumerated() {
+                let x = 90 + CGFloat(i) * 180
+                let tief = haltung == .hocke
+                let hüfte: CGFloat = tief ? 86 : 68
+                let schulter = hüfte - (tief ? 27 : 33)
+                let vor: CGFloat = tief ? 13 : 2
+                func zug(_ punkte: [CGPoint], _ farbe: Color, _ breite: CGFloat) {
+                    var pfad = Path()
+                    pfad.addLines(punkte)
+                    ctx.stroke(pfad, with: .color(farbe),
+                               style: StrokeStyle(lineWidth: breite, lineCap: .round, lineJoin: .round))
+                }
+                for seite: CGFloat in [-1, 1] {
+                    let knie = x + (tief ? 20 : 2) + seite * 13
+                    let fuss = x + seite * 24
+                    zug([CGPoint(x: x, y: hüfte), CGPoint(x: knie, y: tief ? 88 : 91),
+                         CGPoint(x: fuss, y: 112), CGPoint(x: fuss + 8, y: 112)], tinte, 7)
+                    zug([CGPoint(x: x + vor, y: schulter + 2),
+                         CGPoint(x: x + vor + seite * 16, y: schulter + 13),
+                         CGPoint(x: x + vor + seite * 29, y: schulter + (seite > 0 ? 4 : 20))], tinte, 6)
+                }
+                zug([CGPoint(x: x, y: hüfte), CGPoint(x: x + vor, y: schulter)], stoff, 15)
+                let kopf = CGRect(x: x + vor - 10, y: schulter - 27, width: 20, height: 20)
+                ctx.fill(Path(ellipseIn: kopf), with: .color(tinte))
+                let d = CGFloat(folge.weg[i].schritt)
+                Self.pfeil(&ctx, von: x - d * 34, bis: x + d * 34, höhe: 137, farbe: stoff)
+            }
+        }.aspectRatio(360.0 / 158, contentMode: .fit)
+    }
+
+    private nonisolated static func pfeil(_ ctx: inout GraphicsContext, von x: CGFloat, bis ziel: CGFloat,
+                                          höhe y: CGFloat, farbe: Color) {
+        let seite: CGFloat = ziel > x ? 1 : -1
+        var p = Path()
+        p.move(to: CGPoint(x: x, y: y))
+        p.addLine(to: CGPoint(x: ziel, y: y))
+        p.move(to: CGPoint(x: ziel - 11 * seite, y: y - 8))
+        p.addLine(to: CGPoint(x: ziel, y: y))
+        p.addLine(to: CGPoint(x: ziel - 11 * seite, y: y + 8))
+        ctx.stroke(p, with: .color(farbe), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
     }
 }
