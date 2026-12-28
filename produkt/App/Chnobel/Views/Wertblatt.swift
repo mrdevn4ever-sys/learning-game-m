@@ -90,6 +90,8 @@ private struct Wertblatt: View {
         case .vorzeichen: "Für eine negative Zahl setze zuerst das Minus in ein eigenes Feld."
         case .zwischenwert: "Ein Minus kommt ganz nach vorne. Für Nachkommastellen gibt es die Kommataste."
         case .rechnung: "Jedes Zeichen hat ein Feld. Kommas und Klammern wählst du mit den Tasten."
+        case .bruchaufgabe: "Setze den Bruchstrich mit der Taste /. Zum Teilen brauchst du ÷, zum Vergleichen das Fragezeichen. Beispiel 1/2 ? 2/3."
+        case .bruchwert: "Eine Ziffer pro Feld. Für einen Bruch setze zwischen die Zahlen die Taste /. Ein Minus kommt ganz nach vorne."
         }
     }
 
@@ -103,7 +105,8 @@ private struct Wertblatt: View {
     }
 
     private var mitZeichen: Bool {
-        blatt.art == .rechnung || (blatt.active == 0 && (blatt.art == .vorzeichen || blatt.art == .zwischenwert))
+        blatt.art == .rechnung || blatt.art == .bruchaufgabe ||
+            (blatt.active == 0 && (blatt.art == .vorzeichen || blatt.art == .zwischenwert || blatt.art == .bruchwert))
     }
 
     var body: some View {
@@ -169,6 +172,8 @@ private struct Wertblatt: View {
         case "−": "minus"
         case "×": "mal"
         case "÷": "geteilt durch"
+        case "/": "Bruchstrich"
+        case "?": "Vergleichen"
         case "(": "Klammer auf"
         case ")": "Klammer zu"
         case ",": "Komma"
@@ -314,7 +319,7 @@ private struct Wertblatt: View {
             return feld.previewed ? "Ich lese vielleicht " + wort(zeichen) + ". Stimmt das?" : "Gewählt · " + wort(zeichen)
         }
         if feld.previewed { return "Was meinst du? Wähle selbst oder schreibe neu." }
-        return mitZeichen ? "Wähle ein Zeichen." : "Wähle eine Ziffer."
+        return mitZeichen || blatt.art == .bruchwert ? "Wähle ein Zeichen." : "Wähle eine Ziffer."
     }
 
     private var block: some View {
@@ -331,6 +336,12 @@ private struct Wertblatt: View {
                 reihe(["0", "+", "−"])
                 reihe(["×", "÷", ","])
                 reihe(["(", ")"])
+            } else if blatt.art == .bruchaufgabe {
+                reihe(["0", "/", "?"])
+                reihe(["+", "−", "×"])
+                reihe(["÷", "(", ")"])
+            } else if blatt.art == .bruchwert {
+                reihe(mitZeichen ? ["0", "/", "−"] : ["0", "/"])
             } else {
                 reihe(mitZeichen ? ["0", "−"] : ["0"])
             }
@@ -348,7 +359,7 @@ private struct Wertblatt: View {
     }
 
     private func kürzel(_ wert: String) -> KeyEquivalent {
-        let ersatz = ["−": "-", "×": "*", "÷": "/"]
+        let ersatz = ["−": "-", "×": "*", "÷": blatt.art == .bruchaufgabe ? ":" : "/"]
         return KeyEquivalent(Character(ersatz[wert] ?? wert))
     }
 

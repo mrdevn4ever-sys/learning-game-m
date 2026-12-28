@@ -2,7 +2,7 @@
 /// Ein Trennzeichen setzt das Kind selbst über eine eigene Taste.
 public struct Stellenblatt: Sendable, Equatable {
     public enum Art: Sendable, Hashable {
-        case uhr, geld, mass, ganz, rechnung, vorzeichen, zwischenwert
+        case uhr, geld, mass, ganz, rechnung, vorzeichen, zwischenwert, bruchaufgabe, bruchwert
 
         fileprivate var ganzeStellen: Int {
             switch self {
@@ -11,6 +11,8 @@ public struct Stellenblatt: Sendable, Equatable {
             case .mass, .ganz, .vorzeichen: 15
             case .zwischenwert: 12
             case .rechnung: 160
+            case .bruchaufgabe: 27
+            case .bruchwert: 12
             }
         }
 
@@ -19,7 +21,7 @@ public struct Stellenblatt: Sendable, Equatable {
             case .uhr, .geld: 2
             case .mass: 9
             case .zwischenwert: 6
-            case .ganz, .vorzeichen, .rechnung: 0
+            case .ganz, .vorzeichen, .rechnung, .bruchaufgabe, .bruchwert: 0
             }
         }
 
@@ -65,7 +67,7 @@ public struct Stellenblatt: Sendable, Equatable {
     /// Eine einzelne Rappenziffer könnte z. B. 5 oder 50 Rappen bedeuten.
     public var hinweis: String? {
         if let i = fields.firstIndex(where: { !$0.confirmed }) {
-            let zeichen = art == .rechnung || (i == 0 && art.mitVorzeichen)
+            let zeichen = art == .rechnung || art == .bruchaufgabe || art == .bruchwert || (i == 0 && art.mitVorzeichen)
             if fields[i].choice == nil {
                 let was = zeichen ? "ein Zeichen" : "eine Ziffer"
                 return fields[i].previewed
@@ -93,6 +95,8 @@ public struct Stellenblatt: Sendable, Equatable {
                 let ort = art == .zwischenwert ? " vor dem Komma" : ""
                 return "Prüfe das erste Feld. Hier kannst du höchstens \(art.ganzeStellen) Ziffern\(ort) schreiben."
             }
+        case .bruchaufgabe, .bruchwert:
+            return Bruchschrift.hinweis(fields.compactMap(\.choice), aufgabe: art == .bruchaufgabe)
         case .mass, .ganz, .rechnung:
             break
         }
@@ -110,7 +114,7 @@ public struct Stellenblatt: Sendable, Equatable {
                 case .uhr: text += ":"
                 case .geld: text += "."
                 case .mass, .zwischenwert: text += ","
-                case .ganz, .rechnung, .vorzeichen: return nil
+                case .ganz, .rechnung, .vorzeichen, .bruchaufgabe, .bruchwert: return nil
                 }
             }
             text += choice
@@ -131,6 +135,13 @@ public struct Stellenblatt: Sendable, Equatable {
 
     private func erlaubt(_ text: String, vorschlag: Bool) -> Bool {
         if text.utf8.count == 1, let byte = text.utf8.first, (48...57).contains(byte) { return true }
+        if art == .bruchwert {
+            return (active == 0 && text == "−") || (!vorschlag && text == "/")
+        }
+        if art == .bruchaufgabe {
+            if ["+", "−", "×", "÷"].contains(text) { return true }
+            return !vorschlag && ["/", "?", "(", ")"].contains(text)
+        }
         if art == .rechnung {
             if ["+", "−", "×", "÷"].contains(text) { return true }
             return !vorschlag && [",", "(", ")"].contains(text)

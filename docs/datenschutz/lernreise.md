@@ -114,3 +114,7 @@ Das Journal rekonstruiert die sichtbare Auswahl aus Aktionsfolge, Kartennummer u
 Die lokalen Schutzprüfungen der Fragehilfe laufen vor der Wortsuche. Erst danach kommt ein vollständiger Katalogtreffer oder ein Vorschlag zur Bestätigung infrage. Abgleich und Darstellung verwenden die Klasse und den Kanton. Der Suchtext ist weder Teil der Bildkennung noch der Vorlesedaten. Die Vorlesefunktion erhält nur ein fest hinterlegtes Wort oder einen Beispielsatz. Beim Zudecken, Verlassen oder Inaktivwerden stoppt sie. Eine neue Suche setzt die Bestätigung zurück, der Hintergrundwechsel leert den Suchkontext.
 
 Für die Selbstübung gibt es keine Speicherung, Aufnahme, Punkte oder Einträge im Lernverlauf. Die zeitlich begrenzte Erwachsenenansicht zeigt den vollständigen Bestand mit festen Inhaltskennungen. Eine fehlerhafte Zuordnung lässt sich damit ohne kindbezogene Daten beschreiben. Der Geräteversuch und die unabhängige Datenschutzprüfung bleiben offen.
+
+## Bruchwerkstatt am 28. Dezember 2026
+
+Die Einstiegswahl, Rechenwerte und Beobachtungen zu den Hilfen bleiben im offenen Rechenweg. Die Zusammenfassung enthält pro Schritt nur Merkmale wie Tipp geöffnet, Lösung aufgedeckt, abweichender Wert und Kürzung. Die App übernimmt daraus weder eine Note noch eine Elternmeldung. Das Schliessen oder eine neue Aufgabe beendet den Versuch. Beim Wechsel in den Hintergrund verwirft die Ansicht den Rechenweg und das Schreibblatt seine Striche. Die Darstellung verwendet keine externen Dienste.

@@ -2953,6 +2953,183 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lernreise-feedback", app).exists)
     }
 
+    @MainActor private func bruchwerkstatt(_ app: XCUIApplication) {
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("lernsuche-bruchwerkstatt", app)
+    }
+
+    @MainActor private func bruchschritt(_ zahl: String, _ app: XCUIApplication) {
+        eingeben("bruch-antwort", zahl, app)
+        tippe("bruch-pruefen", app)
+        XCTAssertTrue(finde("bruch-erklaerung", app).exists)
+        XCTAssertFalse(element("bruch-hinweis", app).exists)
+        tippe("bruch-weiter", app)
+    }
+
+    @MainActor private func bruchbilanz(_ app: XCUIApplication) -> String {
+        finde("bruch-bilanz", app).label.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+
+    @MainActor func testBruchwegAdditionOhneHilfeUndNeueAufgabe() {
+        let app = start()
+        bruchwerkstatt(app)
+        tippe("bruch-beispiel-Zusammenzählen", app)
+        let vorher = finde("bruch-aufgabe", app).label
+        XCTAssertTrue(vorher.contains("plus"))
+        XCTAssertTrue(finde("bruch-startfrage", app).exists)
+        XCTAssertFalse(element("bruch-starthilfe", app).exists)
+        XCTAssertFalse(element("bruch-folge", app).exists)
+        // Die freiwillige Anfangsfrage darf den ersten Versuch nicht sperren.
+        for zahl in ["12", "3", "4", "7"] { bruchschritt(zahl, app) }
+        XCTAssertTrue(finde("bruch-ergebnis", app).label.contains("7/12"))
+        XCTAssertTrue(finde("bruch-streifen-Ergebnis", app).label.contains("7 von 12 Teilen"))
+        let bilanz = bruchbilanz(app)
+        XCTAssertTrue(bilanz.contains("Passend eingegeben · 4"))
+        XCTAssertTrue(bilanz.contains("Lösung aufgedeckt · 0"))
+        XCTAssertTrue(bilanz.contains("Tipp geöffnet · 0"))
+        XCTAssertTrue(bilanz.contains("Streifen feiner eingeteilt · nein"))
+        tippe("bruch-folge", app)
+        XCTAssertTrue(element("bruch-ergebnis", app).waitForNonExistence(timeout: 8))
+        let nachher = finde("bruch-aufgabe", app).label
+        XCTAssertTrue(nachher.contains("plus"))
+        XCTAssertNotEqual(vorher, nachher)
+        XCTAssertTrue(finde("bruch-startfrage", app).exists)
+        XCTAssertFalse(element("bruch-bilanz", app).exists)
+        XCTAssertFalse(element("bruch-erklaerung", app).exists)
+        XCTAssertFalse(element("bruch-tipptext", app).exists)
+    }
+
+    @MainActor func testBruchwegNennerVerwechseltTippUndStreifenGetrennt() {
+        let app = start()
+        bruchwerkstatt(app)
+        tippe("bruch-beispiel-Zusammenzählen", app)
+        tippe("bruch-start-nenner", app)
+        XCTAssertTrue(finde("bruch-starthilfe", app).label.contains("grösseren Nenners"))
+        eingeben("bruch-antwort", "7", app)
+        tippe("bruch-pruefen", app)
+        XCTAssertTrue(finde("bruch-hinweis", app).label.contains("zusammengezählt"))
+        XCTAssertFalse(element("bruch-erklaerung", app).exists)
+        XCTAssertFalse(element("bruch-weiter", app).exists)
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+        tippe("bruch-tipp", app)
+        let tipp = finde("bruch-tipptext", app).label
+        tippe("bruch-tipp", app)
+        XCTAssertTrue(element("bruch-tipptext", app).waitForNonExistence(timeout: 8))
+        tippe("bruch-tipp", app)
+        XCTAssertEqual(finde("bruch-tipptext", app).label, tipp)
+        tippe("bruch-zeigen", app)
+        XCTAssertTrue(finde("bruch-erklaerung", app).label.contains("12"))
+        tippe("bruch-weiter", app)
+        tippe("bruch-erweitern", app)
+        XCTAssertTrue(finde("bruch-streifen-Erste Zahl", app).label.contains("3 von 12 Teilen"))
+        for zahl in ["3", "4", "7"] { bruchschritt(zahl, app) }
+        let bilanz = bruchbilanz(app)
+        XCTAssertTrue(bilanz.contains("Passend eingegeben · 3"))
+        XCTAssertTrue(bilanz.contains("Lösung aufgedeckt · 1"))
+        XCTAssertTrue(bilanz.contains("Tipp geöffnet · 1"))
+        XCTAssertTrue(bilanz.contains("Anderer Wert oder anderes Zeichen · 1"))
+        XCTAssertTrue(bilanz.contains("Streifen feiner eingeteilt · ja"))
+        tippe("bruch-nochmals", app)
+        XCTAssertTrue(finde("bruch-startfrage", app).exists)
+        XCTAssertFalse(element("bruch-starthilfe", app).exists)
+        XCTAssertFalse(element("bruch-hinweis", app).exists)
+        XCTAssertFalse(element("bruch-erweitern", app).exists)
+        XCTAssertFalse(element("bruch-bilanz", app).exists)
+    }
+
+    @MainActor func testBruchwegZeichenNachFalschemVergleichVerbessern() {
+        let app = start()
+        bruchwerkstatt(app)
+        tippe("bruch-beispiel-Vergleichen", app)
+        bruchschritt("6", app)
+        bruchschritt("3", app)
+        tippe("bruch-zeichen-groesser", app)
+        XCTAssertTrue(finde("bruch-hinweis", app).label.contains("auf beiden Seiten 3 Teile"))
+        XCTAssertFalse(element("bruch-weiter", app).exists)
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+        tippe("bruch-zeichen-gleich", app)
+        XCTAssertTrue(finde("bruch-erklaerung", app).label.contains("3 = 3"))
+        tippe("bruch-weiter", app)
+        XCTAssertTrue(finde("bruch-ergebnis", app).label.contains("1/2 = 3/6"))
+        let bilanz = bruchbilanz(app)
+        XCTAssertTrue(bilanz.contains("Passend eingegeben · 3"))
+        XCTAssertTrue(bilanz.contains("Anderer Wert oder anderes Zeichen · 1"))
+        XCTAssertTrue(bilanz.contains("Lösung aufgedeckt · 0"))
+        XCTAssertFalse(element("bruch-streifen-Ergebnis", app).exists)
+    }
+
+    @MainActor func testBruchwegSchreibblattTrenntBruchstrichUndDivision() {
+        let app = start()
+        bruchwerkstatt(app)
+        func übernehmen(_ folge: String) {
+            XCTAssertTrue(finde("wert-stift", app).exists)
+            for (i, zeichen) in folge.enumerated() {
+                if i > 0 { tippe("wert-weiter", app) }
+                tippe("wert-taste-" + String(zeichen), app)
+                XCTAssertFalse(element("wert-uebernehmen", app).exists)
+                tippe("wert-bestaetigen", app)
+            }
+            tippe("wert-uebernehmen", app)
+        }
+        tippe("bruch-blatt-aufgabe", app)
+        übernehmen("1/4÷2")
+        XCTAssertEqual(finde("bruch-eingabe", app).value as? String, "1/4÷2")
+        XCTAssertFalse(element("bruch-aufgabe", app).exists)
+        tippe("bruch-beginnen", app)
+        XCTAssertTrue(finde("bruch-frage", app).label.contains("Kehrwert"))
+        tippe("bruch-blatt-schritt", app)
+        let stift = finde("wert-stift", app)
+        XCTAssertTrue(freilegen(stift, "wert-stift", app))
+        let oben = stift.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+        let unten = stift.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        tippe("wert-lesen", app)
+        // Auch ein lesbarer Strich darf die erste Ziffer nicht selbst bestätigen.
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        XCTAssertFalse(finde("wert-weiter", app).isEnabled)
+        übernehmen("1/2")
+        XCTAssertEqual(finde("bruch-antwort", app).value as? String, "1/2")
+        XCTAssertFalse(element("bruch-erklaerung", app).exists)
+        tippe("bruch-pruefen", app)
+        XCTAssertTrue(finde("bruch-erklaerung", app).label.contains("1/2"))
+        tippe("bruch-weiter", app)
+        bruchschritt("8", app)
+        bruchschritt("1", app)
+        XCTAssertTrue(finde("bruch-ergebnis", app).label.contains("1/8"))
+    }
+
+    @MainActor func testBruchwegKuerzenUndNeustartOhneAlteAntwort() {
+        let app = start()
+        bruchwerkstatt(app)
+        tippe("bruch-beispiel-Teilen", app)
+        for _ in 0..<3 {
+            tippe("bruch-zeigen", app)
+            tippe("bruch-weiter", app)
+        }
+        XCTAssertTrue(finde("bruch-frage", app).label.contains("24/4"))
+        eingeben("bruch-antwort", "12/2", app)
+        tippe("bruch-pruefen", app)
+        XCTAssertTrue(finde("bruch-kuerzen", app).label.contains("Der Wert stimmt"))
+        XCTAssertFalse(element("bruch-hinweis", app).exists)
+        XCTAssertFalse(element("bruch-weiter", app).exists)
+        tippe("bruch-zeigen", app)
+        tippe("bruch-weiter", app)
+        let bilanz = bruchbilanz(app)
+        XCTAssertTrue(bilanz.contains("Gleicher Wert, noch zu kürzen · 1"))
+        XCTAssertTrue(bilanz.contains("Lösung aufgedeckt · 4"))
+        XCTAssertTrue(bilanz.contains("Anderer Wert oder anderes Zeichen · 0"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        bruchwerkstatt(app)
+        XCTAssertTrue(finde("bruch-beispiel-Teilen", app).exists)
+        XCTAssertFalse(finde("bruch-beginnen", app).isEnabled)
+        XCTAssertFalse(element("bruch-bilanz", app).exists)
+        XCTAssertFalse(element("bruch-aufgabe", app).exists)
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+    }
+
     @MainActor func testBruchstreifenErstNachBewussterHilfeUnterteilen() {
         let app = start()
         tippe("lernreise-material", app)

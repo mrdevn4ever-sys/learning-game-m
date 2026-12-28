@@ -62,6 +62,16 @@ public struct Bruchwerkstatt: Sendable, Equatable {
         public let tipp: String
         public let erklärung: String
         fileprivate let ziel: Ziel
+        let blick: Blick
+        enum Blick: Sendable, Equatable {
+            case vielfache(Int, Int)
+            case erweitern(Bruch, Int)
+            case vergleich(Int, Int, Int)
+            case zähler(Int, Int, Rechenart, Int)
+            case kehrwert(Bruch)
+            case produkt(Int, Int, oben: Bool)
+            case kürzen(Bruch)
+        }
         public var istVergleich: Bool {
             if case .zeichen = ziel { return true }
             return false
@@ -161,7 +171,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                 frage: "Welche kleinste positive Zahl lässt sich durch \(a.nenner) und \(b.nenner) ohne Rest teilen?",
                 tipp: "Zähle in Schritten von \(max(a.nenner, b.nenner)). Prüfe jedes Mal, ob auch der kleinere Nenner passt.",
                 erklärung: "Teile beide gleich langen Streifen in je \(n) gleiche Teile. Jetzt hat jedes Stück dieselbe Grösse.",
-                ziel: .zahl(n)))
+                ziel: .zahl(n), blick: .vielfache(a.nenner, b.nenner)))
             for bruch in [a, b] where bruch.nenner != n {
                 let faktor = n / bruch.nenner
                 let z = bruch.zähler * faktor
@@ -169,7 +179,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                     frage: "Welcher Zähler fehlt?  \(bruch.text) = ?/\(n)",
                     tipp: "Teile jedes Stück in \(faktor) kleinere Teile. Multipliziere auch die obere Zahl mit \(faktor).",
                     erklärung: "\(bruch.text) = \(Bruch(z, n).text). Es gibt mehr Stücke. Die gefärbte Länge bleibt gleich.",
-                    ziel: .zahl(z)))
+                    ziel: .zahl(z), blick: .erweitern(bruch, n)))
             }
             let x = a.zähler * (n / a.nenner)
             let y = b.zähler * (n / b.nenner)
@@ -178,7 +188,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                 weg.append(Schritt(titel: "Vergleichen", frage: "Wie verhält sich \(a.text) zu \(b.text)?",
                     tipp: "Schau bei gleichem Nenner nur noch auf die Zähler. Auf der Zahlengeraden liegt der kleinere Wert weiter links.",
                     erklärung: "Beide Nenner sind jetzt \(n). Vergleiche die Zähler. \(x) \(zeichen) \(y).",
-                    ziel: .zeichen(zeichen)))
+                    ziel: .zeichen(zeichen), blick: .vergleich(x, y, n)))
                 return (weg, nil)
             }
             let z = art == .plus ? x + y : x - y
@@ -188,7 +198,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                 frage: "Welcher Zähler entsteht?  \(x) \(art.rawValue) \(rechts) = ?",
                 tipp: "Der Nenner bleibt \(n). Er beschreibt die Grösse der Stücke.",
                 erklärung: "\(x) \(art.rawValue) \(rechts) ergibt \(z). Der Bruch ist \(roh.text).",
-                ziel: .zahl(z)))
+                ziel: .zahl(z), blick: .zähler(x, y, art, n)))
         case .mal, .geteilt:
             let faktor = art == .geteilt ? Bruch(b.nenner, b.zähler) : b
             if art == .geteilt {
@@ -196,7 +206,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                     frage: "Was ist der gekürzte Kehrwert von \(b.text)?",
                     tipp: "Vertausche Zähler und Nenner. Das Vorzeichen bleibt. Beim Malnehmen muss zusammen 1 entstehen.",
                     erklärung: "Gesucht ist die Zahl in ? × \(b.text) = \(a.text). Multipliziere beide Seiten mit \(faktor.gekürzt.text). Links wird \(b.text) × \(faktor.gekürzt.text) zu 1. So bleibt dort nur die gesuchte Zahl.",
-                    ziel: .bruch(faktor.gekürzt)))
+                    ziel: .bruch(faktor.gekürzt), blick: .kehrwert(b)))
             }
             let zweiter = art == .geteilt ? faktor.gekürzt : faktor
             let n = a.nenner * zweiter.nenner
@@ -206,11 +216,12 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                 frage: "Rechne \(a.text) × \(zweiter.text). Wie viel ist \(a.nenner) × \(zweiter.nenner)?",
                 tipp: "Zerlege jedes der \(a.nenner) Stücke nochmals in \(zweiter.nenner) gleiche Teile. Eine ganze Zahl hat den Nenner 1.",
                 erklärung: "Das Ganze besteht nun aus \(n) gleich grossen Teilen.",
-                ziel: .zahl(n)))
+                ziel: .zahl(n), blick: .produkt(a.nenner, zweiter.nenner, oben: false)))
             weg.append(Schritt(titel: "Zähler mal Zähler",
                 frage: "Wie viel ist \(a.zähler) × \(zweiter.zähler)?",
                 tipp: "Multipliziere die beiden oberen Zahlen. Bei genau einem Minus wird das Ergebnis negativ.",
-                erklärung: "Über dem Nenner \(n) steht \(z). Das ergibt \(roh.text).", ziel: .zahl(z)))
+                erklärung: "Über dem Nenner \(n) steht \(z). Das ergibt \(roh.text).", ziel: .zahl(z),
+                blick: .produkt(a.zähler, zweiter.zähler, oben: true)))
         }
         let wert = roh.gekürzt
         if roh != wert {
@@ -218,13 +229,21 @@ public struct Bruchwerkstatt: Sendable, Equatable {
             weg.append(Schritt(titel: "Kürzen", frage: "Wie schreibst du \(roh.text) vollständig gekürzt?",
                 tipp: "Teile die obere und die untere Zahl jeweils durch \(teiler).",
                 erklärung: "\(roh.text) = \(wert.text). Die Stücke sind zusammengefasst. Der Wert bleibt gleich.",
-                ziel: .bruch(wert)))
+                ziel: .bruch(wert), blick: .kürzen(roh)))
         }
         return (weg, wert)
     }
 
     /// Liest die ganze Eingabe. Kein Überspringen fremder Wörter,
     /// mehrdeutiger Zahlengruppen, zusätzlicher Operationen oder Restzeichen.
+    /// Erst nach der normalen Längen- und Formprüfung aufrufen.
+    static func lesbareZahl(_ text: String) -> Bruch? {
+        guard text.utf8.count <= 64 else { return nil }
+        var leser = Leser(text)
+        guard let zahl = try? leser.bruch(grenze: 99_999, nenner: 99_999), leser.ende else { return nil }
+        return zahl
+    }
+
     private struct Leser {
         private var rest: ArraySlice<Character>
         private(set) var anzahlBrüche = 0

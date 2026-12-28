@@ -181,3 +181,7 @@ Die Texte zum [Wiedereinstieg](../produkt/Packages/Sources/TaskEngine/Weiterlern
 ## Bilderwörterbuch am 28. Dezember 2026
 
 Die [Wortsuche](../produkt/Packages/Sources/TaskEngine/Bildfund.swift) und die [Darstellung mit Aufdeckübung und Quellenverzeichnis](../produkt/App/Chnobel/Views/BildfundView.swift) greifen auf den oben beschriebenen eigenen Bildwortbestand zurück. Die zusätzlichen Schreibweisen, die Satzrahmen und die Bedienhinweise wurden für Chnobel erstellt. Es kamen keine Bilder, Tonaufnahmen oder Wörterbuchdateien von Dritten hinzu. Die Herkunftsanzeige ersetzt keine unabhängige Prüfung.
+
+## Bruchwerkstatt am 28. Dezember 2026
+
+Die Einstiegsfragen, Rechenhinweise, Beobachtungstexte und die Bildung verwandter Aufgaben wurden für dieses Projekt erstellt. Die Streifen verwenden die eigenen Formen. Die Werkstatt nutzt die vorhandene lokale Zeichenerkennung. Die separat ausführbare Python-Referenz verwendet die Standardbibliothek und wird nicht in die App eingebettet. Keine neuen Bilder, fremden Aufnahmen oder erhobenen Handschriftproben. Die unabhängige Prüfung steht aus.

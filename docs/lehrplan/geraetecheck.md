@@ -59,3 +59,7 @@ Die folgenden Beobachtungen sind Prüfaufträge für ein iPad. Die lokalen Paket
 - Für Bildwirkung, Papierbrücke, Musikvariante, Tonstatus und Stempeltaste waren Bedienelemente nicht auffindbar. Die App richtet die Werkzeuge beim Aufklappen, die gespeicherte Musikvariante und die Klangmeldung im sichtbaren Bereich aus. Die neueren Prüfungen kontrollieren das Raster vor dem Speichern und jede Stempelanzeige. Der Bericht zur Mathematikstation wird nach dem Neustart über den Stufencode gesucht. Vor der Medienaufgabe wird die erfolgte Klassenwahl geprüft.
 
 Die beobachteten Abweichungen sind Befunde des früheren Laufs. Die genauen Ursachen und die Wirkung der Änderungen bleiben bis zum erneuten Geräteversuch offen.
+
+## Bruchwerkstatt am 28. Dezember 2026
+
+Fünf zusätzliche [iPad-Tests](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) mit Präfix `testBruchweg` prüfen die Eingabe aller vier Additionsschritte, eine falsche Nenneraddition mit zweimal geöffnetem Tipp und Lösung, eine Zeichenkorrektur, einen Fingerstrich mit bewusster Übernahme sowie das Kürzen und den Neustart. Zusätzlich am Gerät mit VoiceOver, grosser Schrift und ohne Erkennung testen. Bei einer Drehung müssen bisherige Eingaben erhalten bleiben. Nach dem Hintergrundwechsel muss die Aufgabe leer sein. Bei der Folgeaufgabe darf die vorige Bilanz nicht sichtbar bleiben. Die Ausführung und der unabhängige Abgleich sind noch offen.

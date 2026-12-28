@@ -53,3 +53,9 @@ swiftc -swift-version 6 -I "$bin/Modules" steuerung/werkzeuge/lernreise/Stellenv
 ## Offene Geräteprüfung
 
 Die fünf zusätzlichen [Oberflächentests](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen Abbruch und Uhrzeitkorrektur, Franken und Rappen, Wechsel vom Finger zur Taste, einen negativen Dezimalwert und eine Zusatzfrage bei deaktivierter Erkennung. Ihre Ausführung ist separat nachzuweisen. Beim Geräteversuch zusätzlich beide Seiten der Schreibfläche, grösste Schrift, VoiceOver, Schaltersteuerung, Tastatur, Pencil, Handballenkontakt sowie Hintergrund und Profilwechsel kontrollieren. Die offenen technischen Proben erlauben keine Aussage über Fehlerraten bei Kindern. Die verdeckte Prüfung des Projektauftrags steht aus.
+
+## Bruchaufgaben und Bruchwerte
+
+Die [zwei zusätzlichen Formate](../../produkt/Packages/Sources/InputKit/Bruchschrift.swift) unterscheiden einen ganzen Auftrag von einem einzelnen Zwischenwert. Die Taste / setzt ausschliesslich einen Bruchstrich. Eine Division braucht ÷ und ein Vergleich die Taste ?. Bruchstriche, Klammern und Vergleichszeichen sind immer selbst zu wählen. Zahlen und Rechenzeichen erhalten erst nach Bestätigung einen Wert. Das Blatt kennt keine Musterlösung und löst keine Prüfung aus.
+
+Das [Schreibblatt in der Bruchwerkstatt](../../produkt/App/Chnobel/Views/BruchEingabe.swift) übernimmt nur den vollständigen bestätigten Text. Änderungen an einem Zeichen, eine fehlende Zahl unter dem Strich oder ein Nenner null verhindern die Übernahme. Das Rechnen und die Prüfung der Division durch null bleiben bei der Werkstatt. [Technische Gegenproben und Grenzen](hausaufgaben.md) gelten für Tasteneingaben und eingesetzte Zeichen. Kinderhandschriften, tatsächliche Gerätebedingungen und die Erkennung sind gesondert zu prüfen.

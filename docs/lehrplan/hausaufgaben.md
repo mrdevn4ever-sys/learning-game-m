@@ -73,3 +73,40 @@ Die [getrennte Bearbeitung](../../steuerung/werkzeuge/lernreise/sachfragen-zweit
 Für [64 separat erstellte Rechnungen](../../steuerung/werkzeuge/lernreise/term-gegenprobe.json) prüft der [Termvergleich](../../steuerung/werkzeuge/lernreise/Termvergleich.swift) den Endwert und die Erhaltung dieses Wertes nach jedem Schritt. Bei 48 gültigen Rechnungen wurden in zwei Durchgängen 456 Teilschritte geprüft. Ein Durchgang nimmt jeweils den ersten möglichen Teil, der andere den letzten. Die 16 nicht zulässigen oder nicht exakt darstellbaren Eingaben blieben offen. Diese Fälle sind offengelegt und ersetzen keine verdeckte Prüfung.
 
 Die Bruchwerkstatt verlangt bei «1/2/3/4» eine Klärung. Bei der Eingabe «Vergleiche» darf kein Additionsauftrag unterstellt werden. Die Messhilfe unterscheidet die Gross- und Kleinschreibung von Einheitenzeichen. Bei «1000 Mg» für ein Gramm darf die App keine Übereinstimmung mit Milligramm melden. Die Gegenfrage in der Zahlenhilfe verrät nach einer abweichenden Eingabe nicht mehr sofort ihren Lösungsweg.
+
+## Eine eigene Bruchrechnung bearbeiten
+
+Die [Bruchwerkstatt](../../produkt/App/Chnobel/Views/BruchwerkstattView.swift) fragt zu Beginn freiwillig nach dem bisherigen Versuch. Sie hat unterschiedliche Einstiege für Streifen, die Suche nach dem Nenner und den ersten Schritt. Wer selbst anfangen möchte, kann die Einstiegsfrage auslassen. Zwei Zahlen mit mindestens einem Bruch lassen sich addieren, subtrahieren, multiplizieren, dividieren oder vergleichen. Auch Minuszeichen, ganze Zahlen und Klammern um die zweite Zahl sind möglich. Die Ausgangswerte dürfen oben bis 99 und unten von 1 bis 24 reichen.
+
+Für das Beispiel **1/4 + 1/3** sucht das Kind zuerst einen gemeinsamen Nenner, danach die beiden fehlenden Zähler und schliesslich den Zähler der Summe.
+
+- 7 stimmt mit der Summe der beiden Nenner überein. Bei der Teilung durch 4 bleibt ein Rest. Die App beschreibt diesen Zusammenhang, ohne eine Rechenstrategie zu unterstellen. Bei 24 fragt sie nach einem kleineren gemeinsamen Vielfachen. Bei 12 kann das Kind zum Erweitern übergehen.
+- Die beiden Streifen können nach dem ersten Schritt in 3 und 4 von je 12 Teilen angezeigt werden. Die Darstellung lässt sich jederzeit zurücknehmen. Eine offene Hilfe bleibt in der [Zusammenfassung](../../produkt/Packages/Sources/TaskEngine/Bruchspur.swift) erkennbar, auch wenn das Kind sie vor dem Weitergehen wieder schliesst.
+- Bei 1/8 + 5/8 wird der Schritt zum Kürzen benötigt. Für die Eingabe 9/12 wird der richtige Wert erkannt und auf den gemeinsamen Teiler 3 hingewiesen. Bereits 3/4 wäre vollständig gekürzt. Auch Vorzeichen, Kehrwert, Multiplikation und die Richtung eines Vergleichszeichens haben [eigene Rückfragen](../../produkt/Packages/Sources/TaskEngine/Bruchhinweis.swift).
+
+Nach dem letzten Schritt zeigt die Werkstatt die Rechnung und die tatsächlich beobachteten Schritte. Ein Tipp und die anschliessend passende Eingabe können beide zur selben Zeile des Rechenwegs gehören. Das Öffnen der Lösung zählt nie als passende Eingabe. Leere oder unbekannte Antworten bleiben ohne Wertung. Eine verbesserte Zahl beweist weder die ursprüngliche Fehlerursache noch das selbstständige Beherrschen des Themas.
+
+«Noch einmal probieren» startet dieselbe Rechnung von vorn. «Mit anderen Zahlen probieren» beginnt eine [neue Rechnung](../../produkt/Packages/Sources/TaskEngine/Bruchfolge.swift) derselben Art mit anderem Ergebnis oder Vergleichszeichen. Die Position ganzer Zahlen sowie die Beziehung der Nenner bleiben erhalten. Bei gemischten Vorzeichen kann das Minus im Vergleich die Seite wechseln. Weder Lösung noch Eingabe oder Hilfen der vorherigen Rechnung werden übernommen.
+
+### Offene technische Gegenproben vom 28. Dezember 2026
+
+| Gegenprobe | Ergebnis |
+|---|---|
+| [Referenz mit Python-Brüchen](../../steuerung/werkzeuge/lernreise/bruchblattvergleich.py) und [Übergabe über die Tasten](../../steuerung/werkzeuge/lernreise/Bruchblattvergleich.swift) | 5’760 Aufgaben mit allen 24 × 24 Nennerpaaren und fünf Rechenarten. 20’262 passende Antworten, 20’262 abweichende Werte oder Zeichen, 40’524 leere oder ungültige Eingaben und 2’838 gleichwertige noch zu kürzende Brüche wie erwartet unterschieden. |
+| [Neue Zahlen](../../steuerung/werkzeuge/lernreise/Bruchreihen.swift) | 1’028’736 Ausgangsaufgaben mit 19 ausgewählten Zählern je Seite einschliesslich 0 und ±99. Die Probe lässt Divisionen durch null aus. Für jedes Paar werden Rechenart, Wert oder Zeichen der Folgeaufgabe und Bedingungen zur Schwierigkeit überprüft. |
+| [Rückblick](../../produkt/Packages/Tests/TaskEngineTests/BruchspurTests.swift) | Alle 256 Kombinationen für vier Schritte mit oder ohne Tipp und mit aufgedeckter Lösung oder eigener Korrektur. Nach dem Abschluss kann kein nachträglicher Tastendruck eine gezeigte Lösung zum eigenen Versuch machen. |
+
+Für den Vergleich ab der Projektwurzel unter Linux mit Swift 6.2 und Python 3.11 oder neuer die folgenden Befehle ausführen. Der separate Lauf für die neuen Zahlen ist in der verlinkten Datei beschrieben.
+
+```bash
+set -eu
+ordner=$(mktemp -d)
+swift build -j 4 --package-path produkt/Packages --scratch-path "$ordner/build" --target TaskEngine
+swift build -j 4 --package-path produkt/Packages --scratch-path "$ordner/build" --target InputKit
+pfad="$ordner/build/debug"
+swiftc -swift-version 6 -I "$pfad/Modules" steuerung/werkzeuge/lernreise/Bruchblattvergleich.swift \
+    "$pfad"/{CoreDomain,TaskEngine,ObservationLog,InputKit}.build/*.swift.o -o "$ordner/vergleich"
+python -I -B steuerung/werkzeuge/lernreise/bruchblattvergleich.py "$ordner/vergleich"
+```
+
+Die beiden Berechnungen sind technisch getrennt. Es gibt noch keine unabhängige fachliche oder pädagogische Abnahme. Die flüchtige Bilanz der Bruchwerkstatt ist kein gespeicherter Leistungsnachweis.
