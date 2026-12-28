@@ -112,7 +112,7 @@ public extension Lernreise {
                             grund = "Du möchtest einen Schritt üben. Zeige diesen Schritt in einem Beispiel."
                         } else if b.klärung.angabe == .offen {
                             grund = "Du hast angegeben, dass du noch unsicher bist."
-                        } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
+                        } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag mit Wertung ab." }
                         else if b.formhilfe { grund = "Die Antwort passte. Du hattest die Übung zur Antwortform angefragt." }
                         else if b.formhinweis { grund = "Die Antwort passte. Du hattest einen Hinweis zur Antwortform angefragt." }
                         else if b.hilfen == 0 && b.vorlesen { grund = "Die Antwort passte. Du hattest Vorlesen angefragt." }
@@ -120,7 +120,7 @@ public extension Lernreise {
                         let aktuell = b.fertig ? "" : "Die Korrektur ist noch offen. "
                         infos[id.ziel] = (.kurz, .einstieg, aktuell + grund + " Probiere die Idee in kleinen Schritten.", nr)
                     } else {
-                        infos[id.ziel] = (.kurz, .knacknuss, "Dein erster Eintrag in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
+                        infos[id.ziel] = (.kurz, .knacknuss, "Deine erste gewertete Antwort in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
                     }
                 default: continue
                 }

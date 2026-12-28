@@ -1071,6 +1071,10 @@ private struct Freiarbeit: View {
         }
     }
 
+    private var offeneForm: String {
+        "Diese Form kann ich nicht sicher prüfen. Sie zählt nicht als Fehler. Schreib es anders oder vergleiche selbst."
+    }
+
     private func prüfen() {
         guard phase == .active, !beschäftigt, !blatt.fertig else { return }
         schreibt = false
@@ -1079,11 +1083,11 @@ private struct Freiarbeit: View {
             let tipp = f.eingabehinweis(text)
             formhinweis = tipp.map { $0 + " " + grund }
             // Auch der Rückgabetext kann die Bedeutung oder die Endung verraten.
-            meldung = tipp == nil ? grund : "Prüfe die Form deiner Eingabe. Dein Versuch bleibt offen."
+            meldung = tipp == nil ? grund : offeneForm
             fokus = .auskunft
         case .offen:
             formhinweis = f.eingabehinweis(text)
-            meldung = "Diese Form kann ich nicht sicher prüfen. Sie zählt nicht als Fehler. Schreib es anders oder vergleiche selbst."
+            meldung = offeneForm
             fokus = .auskunft
         case .erkannt(let b):
             vortrag.stoppe()
@@ -1106,7 +1110,7 @@ private struct Freiarbeit: View {
                     vortrag.stoppe()
                     senden(.formhinweisV1)
                 } label: {
-                    Label("Hinweis zur Schreibweise holen", systemImage: "text.magnifyingglass")
+                    Label("Hinweis zu deiner Eingabe holen", systemImage: "text.magnifyingglass")
                         .multilineTextAlignment(.leading).frame(minHeight: 44)
                 }.accessibilityIdentifier("frei-form-tipp")
             }
@@ -1425,7 +1429,7 @@ private struct FormbeispielView: View {
             }
             .navigationDestination(isPresented: $selbstSchreiben) {
                 if let probe = runde.schreibprobe, phase == .active {
-                    SchreibprobeView(probe: probe, zurück: { schliessen() })
+                    FormschreibprobeView(probe: probe, zurück: { schliessen() })
                 }
             }
             .navigationTitle("Antwortform üben")
@@ -1475,13 +1479,14 @@ private struct FormbeispielView: View {
 }
 
 @MainActor
-private struct SchreibprobeView: View {
-    @State var probe: Schreibprobe
+private struct FormschreibprobeView: View {
+    @State var probe: Formschreibprobe
     let zurück: () -> Void
     @State private var text = ""
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
-    @AccessibilityFocusState private var beiAntwort: Bool
+    private enum Leseziel: Hashable { case aufgabe, antwort, vergleich }
+    @AccessibilityFocusState private var leseziel: Leseziel?
 
     private var sprechtext: String {
         probe.rückmeldung ?? (probe.frage + " " + probe.format)
@@ -1492,6 +1497,7 @@ private struct SchreibprobeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Ein neuer Versuch zum Üben").font(.headline).accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($leseziel, equals: .aufgabe)
                         .id("aufgabe")
                     Text(probe.frage).font(.title3).lineSpacing(4).accessibilityIdentifier("schreib-frage")
                     Lesefenster(text: probe.frage, fach: probe.fach, ort: "schreib-frage")
@@ -1512,6 +1518,7 @@ private struct SchreibprobeView: View {
                             text = ""
                             probe.neu()
                             scroll.scrollTo("aufgabe", anchor: .top)
+                            leseziel = .aufgabe
                         }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
                     } else {
                         Button("Eintrag prüfen") {
@@ -1526,7 +1533,7 @@ private struct SchreibprobeView: View {
                     }
                     if let meldung = probe.rückmeldung {
                         Text(meldung).font(.headline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                            .accessibilityFocused($beiAntwort)
+                            .accessibilityFocused($leseziel, equals: probe.stand == .verglichen ? .vergleich : .antwort)
                             .accessibilityIdentifier("schreib-antwort").id("antwort")
                         if probe.kannVergleichen {
                             Button("Lösung und Erklärung vergleichen") { probe.vergleichen() }
@@ -1544,7 +1551,7 @@ private struct SchreibprobeView: View {
             .onChange(of: probe.stand) {
                 if probe.rückmeldung != nil {
                     scroll.scrollTo("antwort", anchor: .top)
-                    beiAntwort = true
+                    leseziel = probe.stand == .verglichen ? .vergleich : .antwort
                 }
             }
         }

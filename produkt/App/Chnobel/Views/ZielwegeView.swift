@@ -980,7 +980,7 @@ private struct Familienkarte: View {
                 DisclosureGroup {
                     Verlaufseinträge(blick: blick)
                     if let text = blick.ersteKurzantwortOhneHilfe {
-                        Text("Letzter erster Kurzversuch ohne Tipp, Beispiel oder Vorlesewunsch").font(.headline)
+                        Text("Erste Abgabe ohne vermerkte Hilfsanfrage").font(.headline)
                         Text(text).accessibilityIdentifier("familie-kurz-ohne")
                     }
                 } label: {

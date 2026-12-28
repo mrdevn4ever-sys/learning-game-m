@@ -52,9 +52,9 @@ public struct Formübung: Equatable, Sendable, Identifiable {
 
     public var id: String { blatt.id + "-" + String(abgaben.count) }
     public var frage: String { fall.frage }
-    public var schreibprobe: Schreibprobe? {
+    public var schreibprobe: Formschreibprobe? {
         guard bestätigt else { return nil }
-        return Schreibprobe(für: fall.abschnitt)
+        return Formschreibprobe(für: fall.abschnitt)
     }
     public var rückmeldung: String? {
         guard bestätigt, let wahl else { return nil }

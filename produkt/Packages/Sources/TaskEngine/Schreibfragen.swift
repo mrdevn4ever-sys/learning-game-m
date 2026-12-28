@@ -1,5 +1,5 @@
 // Aus schreibprobe-v1.json. Der Inhaltstest vergleicht beide Fassungen.
-extension Schreibprobe {
+extension Formschreibprobe {
     static let inhalt = #"""
 [
   {

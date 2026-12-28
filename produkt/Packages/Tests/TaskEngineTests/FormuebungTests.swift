@@ -208,7 +208,7 @@ struct FormuebungTests {
     }
 
     @Test func schreibprobeErstNachWahlUndGetrenntVonDerHauptaufgabe() throws {
-        #expect(Schreibprobe.aufgaben.count == 147)
+        #expect(Formschreibprobe.aufgaben.count == 147)
         var geprüft = 0
         for f in Freifrage.alle.values {
             var h = Freiheft()
@@ -216,7 +216,7 @@ struct FormuebungTests {
             let alt = try öffnen(&h, f.id, ort: ort)
             let b = try weiter(&h, alt, .formhilfeV1)
             let vorher = h
-            let daten = try #require(Schreibprobe.aufgaben[f.id])
+            let daten = try #require(Formschreibprobe.aufgaben[f.id])
             for index in [0, 1] {
                 var r = try #require(Formübung(auf: b, tauschen: false))
                 #expect(r.schreibprobe == nil)
@@ -252,8 +252,9 @@ struct FormuebungTests {
 
     @Test func schreibprobeKeineDatenKeineEinheitUndKeinLoesungsleck() throws {
         for f in Freifrage.alle.values {
-            var p = try #require(Schreibprobe(für: f.id))
-            for text in ["meine Adresse", "123456", "ich habe Angst", "aaa@b.ch"] {
+            var p = try #require(Formschreibprobe(für: f.id))
+            for text in ["meine Adresse", "123456", "ich habe Angst", "aaa@b.ch",
+                         "ich habe Angst " + String(repeating: "a", count: 80), String(repeating: "b", count: 2049)] {
                 p.prüfen(text)
                 guard case .geschützt = p.stand else { Issue.record("Schutz fehlt"); continue }
                 p.vergleichen()
@@ -264,17 +265,17 @@ struct FormuebungTests {
                 #expect(!p.kannVergleichen)
             }
             if f.art == .zahl {
-                let zahl = try #require(Schreibprobe.aufgaben[f.id]?.loesungen.first)
+                let zahl = try #require(Formschreibprobe.aufgaben[f.id]?.loesungen.first)
                 p.prüfen(zahl + " cm")
                 #expect(!p.kannVergleichen && p.stand != .passt)
             }
         }
-        var code = try #require(Schreibprobe(für: "informatik-4-pixel-v2"))
+        var code = try #require(Formschreibprobe(für: "informatik-4-pixel-v2"))
         code.prüfen("110")
         #expect(code.stand == .offen)
         code.prüfen("0110")
         #expect(code.stand == .passt)
-        var wort = try #require(Schreibprobe(für: "englisch-3-farbe-v1"))
+        var wort = try #require(Formschreibprobe(für: "englisch-3-farbe-v1"))
         for text in ["rot", "nicht rote", "rot oder rote", "grüne", "grünes"] {
             wort.prüfen(text)
             #expect(wort.stand == .offen)
@@ -284,7 +285,7 @@ struct FormuebungTests {
     }
 
     @Test func schreibprobeAbweichendeZuordnungOderFremderSchluesselSperrtKatalog() throws {
-        let zeilen = try #require(JSONSerialization.jsonObject(with: Data(Schreibprobe.inhalt.utf8)) as? [[String: Any]])
+        let zeilen = try #require(JSONSerialization.jsonObject(with: Data(Formschreibprobe.inhalt.utf8)) as? [[String: Any]])
         for (feld, wert): (String, Any) in [
             ("bezug", "Fremde Frage"), ("art", "genau"), ("loesungen", ["1"]),
             ("loesungen", ["3"]), ("loesungen", ["2", "02"]), ("loesungen", ["12345"]),
@@ -293,7 +294,7 @@ struct FormuebungTests {
             var probe = zeilen
             probe[0][feld] = wert
             let daten = try JSONSerialization.data(withJSONObject: probe)
-            #expect(Schreibprobe.lesen(String(decoding: daten, as: UTF8.self)).isEmpty)
+            #expect(Formschreibprobe.lesen(String(decoding: daten, as: UTF8.self)).isEmpty)
         }
     }
 }

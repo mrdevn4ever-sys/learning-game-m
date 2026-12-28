@@ -93,7 +93,7 @@ public extension Zielblick {
     var ersteKurzantwortOhneHilfe: String? {
         guard let k = kurzOhneTipp, let a = k.abgaben.first else { return nil }
         let stand = k.id == kurz?.id ? "In diesem Versuch" : "In einem früheren Versuch"
-        let wert = a.befund.passt ? "passte die erste Eingabe." : "wich die erste Eingabe ab."
-        return stand + " " + wert + " Bis dahin waren Tipp und Beispiel zu. Vorlesen wurde bis dahin nicht angefragt. Andere Hilfen bleiben unbekannt."
+        let wert = a.befund.passt ? "passte die erste gewertete Abgabe." : "wich die erste gewertete Abgabe ab."
+        return stand + " " + wert + " Bis dahin ist keine Anfrage für Tipp, Beispiel, Formhilfe oder Vorlesen vermerkt. In älteren Heften konnten Formhinweise ohne Vermerk erscheinen. Andere Hilfen bleiben unbekannt."
     }
 }

@@ -71,6 +71,8 @@ struct FormheftTests {
         try #require(h.anwenden(.freiversuchV1(neu, .abgeben(ok)), zeit: 200) == true)
         let zielstand = try #require(h.zielübersicht(kanton: .luzern, klasse: 1).first { $0.id == ziel })
         #expect(zielstand.kurzOhneTipp?.id == erst && zielstand.kurz?.id == neu)
+        #expect(zielstand.ersteKurzantwortOhneHilfe?.contains("erste gewertete Abgabe") == true)
+        #expect(zielstand.ersteKurzantwortOhneHilfe?.contains("ohne Vermerk") == true)
         #expect(h.tagesideen([w], jetzt: 200).first?.wiederaufnahme?.ab == 86600)
     }
 
