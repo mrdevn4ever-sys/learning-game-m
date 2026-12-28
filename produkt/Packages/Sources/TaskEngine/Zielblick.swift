@@ -125,7 +125,7 @@ public extension Lernreise {
         var erster = [String: Freiheft.Blatt]()
         for b in freiheft.blätter where b.id.ort == kanton && ziele.contains(b.id.ziel) {
             if b.selbstVerglichen || !b.abgaben.isEmpty { kurz[b.id.ziel] = b }
-            if let a = b.abgaben.first, a.hilfen == 0 && !a.vorlesen { erster[b.id.ziel] = b }
+            if let a = b.abgaben.first, a.ohneHilfe { erster[b.id.ziel] = b }
         }
         return angebot.map { ziel in
             let reihe = gruppen[ziel.id] ?? []

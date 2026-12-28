@@ -908,6 +908,9 @@ private struct Freiarbeit: View {
     @State private var notiz = Lernnotiz()
     @State private var zweiterWeg = Lernnotiz()
     @State private var spur: Antwortspur?
+    @State private var formhinweis: String?
+    @State private var angefragt = false
+    @State private var beispiel: Formübung?
     @State private var vortrag = Vorleseauftrag()
     @State private var stimme: String?
     @State private var tonfehler = false
@@ -965,13 +968,29 @@ private struct Freiarbeit: View {
                 }
             }
         }
+        .sheet(item: $beispiel) { runde in
+            if phase == .active, runde.gilt(auf: blatt) {
+                FormbeispielView(runde: runde)
+            }
+        }
+        .onChange(of: blatt.formhilfe) {
+            guard angefragt, phase == .active, blatt.formhilfe else { return }
+            angefragt = false
+            beispiel = Formübung(auf: blatt)
+        }
         .onChange(of: blatt.abgaben.count) {
+            beispiel = nil
+            formhinweis = nil
+            angefragt = false
             text = ""
             meldung = ""
             fokus = .rückblick
         }
         .onChange(of: blatt.fertig) {
             if blatt.fertig {
+                beispiel = nil
+                formhinweis = nil
+                angefragt = false
                 text = ""
                 meldung = ""
                 vortrag.stoppe()
@@ -985,6 +1004,11 @@ private struct Freiarbeit: View {
                 schreibt = false
                 vortrag.stoppe()
                 spur = nil
+                beispiel = nil
+                angefragt = false
+                formhinweis = nil
+                meldung = ""
+                if phase == .background { text = "" }
             }
         }
         .onDisappear {
@@ -1049,15 +1073,41 @@ private struct Freiarbeit: View {
         schreibt = false
         switch f.prüfen(text) {
         case .zurück(let grund):
+            formhinweis = f.eingabehinweis(text)
             meldung = grund
             fokus = .auskunft
         case .offen:
+            formhinweis = f.eingabehinweis(text)
             meldung = "Diese Form kann ich nicht sicher prüfen. Sie zählt nicht als Fehler. Schreib es anders oder vergleiche selbst."
             fokus = .auskunft
         case .erkannt(let b):
             vortrag.stoppe()
             spur = Antwortspur(blatt: blatt, eingabe: text)
             senden(.abgeben(b))
+        }
+    }
+
+    @ViewBuilder private var formhilfe: some View {
+        if let formhinweis {
+            Text(formhinweis).lineSpacing(4).accessibilityIdentifier("frei-form-hinweis")
+            Button {
+                guard !beschäftigt, phase == .active, !blatt.fertig, blatt.klärung.offen == nil,
+                      f.eingabehinweis(text) != nil else { return }
+                schreibt = false
+                vortrag.stoppe()
+                if blatt.formhilfe {
+                    beispiel = Formübung(auf: blatt)
+                } else {
+                    angefragt = true
+                    senden(.formhilfeV1)
+                }
+            } label: {
+                Label("Antwortform am Beispiel üben", systemImage: "square.and.pencil")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("frei-form-start")
+            Text("Das zählt als Hilfe. Deine Antwort bleibt im Feld. Die Wahl im Beispiel wird nicht gespeichert.")
+                .font(.footnote)
         }
     }
 
@@ -1074,7 +1124,11 @@ private struct Freiarbeit: View {
                 .focused($schreibt).submitLabel(.done)
                 .onSubmit { schreibt = false }
                 .accessibilityIdentifier("frei-antwort")
-                .onChange(of: text) { meldung = "" }
+                .onChange(of: text) {
+                    meldung = ""
+                    formhinweis = nil
+                    angefragt = false
+                }
             if f.art == .zahl {
                 WertblattTaste(art: .ganz, titel: "Deine Antwort", kennung: "frei-blatt", wert: $text) {
                     schreibt = false
@@ -1084,6 +1138,7 @@ private struct Freiarbeit: View {
             if !meldung.isEmpty {
                 Text(meldung).accessibilityIdentifier("frei-offen")
                     .accessibilityFocused($fokus, equals: .auskunft)
+                formhilfe
                 if !text.isEmpty {
                     Button("Eingabe leeren") {
                         text = ""
@@ -1279,5 +1334,106 @@ private struct Klärblatt: View {
                 .font(.footnote)
         }
         .onAppear { fokus = true }
+    }
+}
+
+@MainActor
+private struct FormbeispielView: View {
+    @State var runde: Formübung
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var erklärt: Bool
+
+    private var sprechtext: String {
+        if let ergebnis = runde.rückmeldung { return ergebnis }
+        let optionen = runde.angebote.indices.compactMap { i in
+            runde.lesart(i).map { "Eingabe \(i + 1). " + $0 }
+        }
+        return ([runde.frage] + optionen).joined(separator: " … ")
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Ein anderes Beispiel").font(.headline).accessibilityAddTraits(.isHeader)
+                        Text(runde.frage).font(.title3).lineSpacing(4)
+                            .accessibilityIdentifier("form-frage")
+                        Lesefenster(text: runde.frage, fach: runde.fach, ort: "form-frage")
+                        ForEach(runde.angebote.indices, id: \.self) { i in
+                            wahl(i)
+                        }
+                        if let grund = runde.rückmeldung {
+                            Text(grund).font(.headline).lineSpacing(4)
+                                .accessibilityFocused($erklärt)
+                                .accessibilityIdentifier("form-grund").id("grund")
+                            Lesefenster(text: grund, fach: runde.fach, ort: "form-grund")
+                        } else {
+                            Button("Wahl prüfen") { runde.prüfen() }
+                                .buttonStyle(.borderedProminent)
+                                .frame(minHeight: 44)
+                                .disabled(runde.wahl == nil).accessibilityIdentifier("form-pruefen")
+                        }
+                        Zielton(text: sprechtext, fach: runde.fach, freigegeben: true,
+                                kennung: "form-ton", anfragen: {})
+                            .id(runde.bestätigt)
+                        Button("Zurück zu meiner Antwort") { schliessen() }
+                            .frame(minHeight: 44).accessibilityIdentifier("form-zurueck")
+                        Text("Ändere deine Antwort im eigenen Feld, wenn du möchtest. Dort kannst du sie prüfen lassen.")
+                            .font(.callout)
+                    }
+                    .frame(maxWidth: 640, alignment: .leading).padding()
+                }
+                .onChange(of: runde.bestätigt) {
+                    if runde.bestätigt {
+                        scroll.scrollTo("grund", anchor: .center)
+                        erklärt = true
+                    }
+                }
+            }
+            .navigationTitle("Antwortform üben")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }
+                }
+            }
+        }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .onChange(of: phase) { if phase != .active { schliessen() } }
+    }
+
+    private func wahl(_ i: Int) -> some View {
+        let markiert = runde.wahl == i
+        let urteil = runde.passt(i)
+        let beschreibung = urteil.map { $0 ? "Passt zum Beispiel" : "Passt hier nicht" } ?? ""
+        return Button {
+            runde.wählen(i)
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Image(systemName: markiert ? "checkmark.circle.fill" : "circle").accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(runde.angebote[i]).font(.title3.weight(.medium))
+                        .multilineTextAlignment(.leading)
+                    if urteil != nil {
+                        Label(beschreibung, systemImage: urteil == true ? "checkmark" : "xmark")
+                            .font(.callout)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .padding(12).contentShape(Rectangle())
+            .background(runde.fach.farbe.opacity(markiert ? 0.16 : 0.06), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(.primary, lineWidth: markiert ? 2 : 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Eingabe \(i + 1). " + (runde.lesart(i) ?? ""))
+        .accessibilityValue(beschreibung)
+        .accessibilityAddTraits(markiert ? .isSelected : [])
+        .disabled(runde.bestätigt)
+        .accessibilityIdentifier("form-wahl-\(i)")
     }
 }

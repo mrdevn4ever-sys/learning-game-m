@@ -62,6 +62,7 @@ public struct Antwortspur: Sendable {
     private let befund: Freifrage.Befund
     private let hilfen: Int
     private let vorlesen: Bool
+    private let formhilfe: Bool
     private let hinweis: Hinweis
 
     public init?(blatt b: Freiheft.Blatt, eingabe: String) {
@@ -83,12 +84,14 @@ public struct Antwortspur: Sendable {
         befund = wert
         hilfen = b.hilfen
         vorlesen = b.vorlesen
+        formhilfe = b.formhilfe
     }
 
     public func anzeigen(auf b: Freiheft.Blatt) -> Hinweis? {
         guard b.id == id, b.beginn == beginn, !b.selbstVerglichen, !b.wechsel, b.klärung.offen == nil,
               b.abgaben.count == davor.count + 1, b.abgaben.starts(with: davor),
-              let a = b.abgaben.last, a.befund == befund, a.hilfen == hilfen, a.vorlesen == vorlesen
+              let a = b.abgaben.last, a.befund == befund, a.hilfen == hilfen, a.vorlesen == vorlesen,
+              a.formhilfe == formhilfe
             else { return nil }
         return hinweis
     }
