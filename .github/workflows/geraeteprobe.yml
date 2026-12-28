@@ -1,0 +1,38 @@
+name: Chnobel · Einzelprüfungen im Reisebuch ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-eltern-107]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: 'de611e684687505124fad0d40d424a0edd03a6f3'
+  STAND: 'de611e684687505124fad0d40d424a0edd03a6f3'
+jobs:
+  eltern:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'de611e684687505124fad0d40d424a0edd03a6f3'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Erwachsene, Daten und getrennte Berichtsbereiche
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          mkdir "$RUNNER_TEMP/ausgabe"
+          if ! docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages:/code:ro" -v "$RUNNER_TEMP/ausgabe:/ausgabe" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 swift test --package-path . --scratch-path /ausgabe/pakete --jobs 4 --filter ElternberichtTests > "$RUNNER_TEMP/gesamt.log" 2>&1; then
+            grep -m 45 -E "error:|✘|failed|warning:" "$RUNNER_TEMP/gesamt.log" | cut -c1-300 || true
+            exit 1
+          fi
+          grep -E "Test run with|Test case |✔ Test |warning:" "$RUNNER_TEMP/gesamt.log" | tail -60
+          grep -q "Test run with 11 tests .*passed" "$RUNNER_TEMP/gesamt.log"
+          test -z "$(git status --porcelain)"
