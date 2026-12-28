@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand 13b8aa2 am 28. Dezember 2026
+
+[Produkt 13b8aa2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13b8aa23ba80c0f9e151262c40caf990eb659d24) · [Abnahme](../docs/lehrplan/abnahme.md) · [Termine](../docs/lehrplan/uebungszeiten.md)
+
+### Geräte und Lernangebot
+
+Der [erste Versuch](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52338573385/job/161875659083) bestand die unveränderte Prüfung zur eigenen Frist nach einer Formübung nicht. Die getrennten Termine sind im neuen [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52340081290/job/161880862500) geprüft. Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341384424) wartet in der Diagnosegruppe auf den vorherigen Lauf. Sie ist kein positiver Nachweis. Die neun Gruppen enthalten 201 UI-Fälle und 46 native Fälle zu Speicherung und Ton. Weiter zu prüfen sind alle [34 früheren Fehlermethoden und 3 Unterbrechungen](../docs/lehrplan/geraetecheck.md). Der [vorherige wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335923558) wurde von GitHub innerhalb der Diagnosegruppe ersetzt. Er hat kein positives Ergebnis.
+
+Der [nachträglich eingetroffene Mac-Lauf für c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987/job/161388758262) meldet 965 bestandene Pakettests und einen Abbruch in Zeile 751 der erzeugten Sprachprobe. Das frühere Prüfprogramm ist mit dem auf [9abb1f8](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52212662044/job/161459942409) identisch. Es erwartete trotz Abbruch eine Startbestätigung. Die [aktuelle simulierte Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52340081290/job/161880862664) hat die neun Unterbrechungen ohne Startbestätigung in beiden Compiler-Einstellungen geprüft. Die drei Quellkonflikte im selben Auftrag bleiben bestehen. Ein Test mit realer Tonausgabe steht aus.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-13b8aa2.md) bestanden. Zwei Vergleiche erwarten die frühere App-Struktur, ein dritter die historische Änderungsliste. [GitHub-Vergleich](../docs/lehrplan/vergleich-13b8aa2.json) mit 277, 257 und 246 weiteren Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) bleiben offen. Für die 13 Kriterien fehlen weiterhin unabhängige Belege, darunter für fachliche Tiefe, Bildschirm, Handschrift, Zugänglichkeit und Datenschutz.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für 13b8aa2 vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand b24720b am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b24720bd31980e0a96b50553c3535beed6573340) · [Prüfstand](../docs/lehrplan/abnahme.md) · [Wortrunde](../docs/lehrplan/wortrunde.md)

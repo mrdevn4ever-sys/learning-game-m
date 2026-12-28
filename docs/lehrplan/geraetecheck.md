@@ -434,3 +434,28 @@ Der [aktuelle Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 | 8 | 22 | 4 | 4 | 0 |
 | 9 | 23 | 4 | 5 | 0 |
 | Gesamt | 199 | 46 | 34 | 3 |
+
+## Frühes Üben und Forscheraufträge · 13b8aa2
+
+[Produkt 13b8aa2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13b8aa23ba80c0f9e151262c40caf990eb659d24) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341384424) · [Inventar der neun Gruppen](ipadfolgen-13b8aa2.json) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341188658/job/161884668211)
+
+Die Zusatzdiagnose wartet in der Diagnosegruppe auf den vorherigen Lauf. Kontrolliert sind die Verteilung und die Auswertung mit nachgebildeten Ergebnissen. Die neuen UI-Methoden sind registriert und noch ohne bestätigtes Geräteergebnis.
+
+1. Beim ersten Forscherfall passt nur die Idee. Den Zeitpunkt im Rückblick festhalten. Die Runde nochmals aufdecken und nach einem App-Neustart über «Zuletzt» öffnen. Der Auftrag zum Begründen soll sichtbar und vorlesbar sein. Keine frühere Antwort darf ausgewählt sein. Nach passendem Vergleich und zweiter Wahl muss die bisherige Frist erhalten bleiben.
+2. Im zweiten Fall eine abweichende Wahl treffen. Im erneuten Durchgang vor der zweiten Auswahl prüfen, ob der Auftrag den Wechsel der Situation nennt. Die Lösung muss bis zur bewussten Wahl oder Anforderung geschlossen bleiben.
+3. Im Tagesziel die Anzeige nach einer angefragten Formübung mit bestätigter Abgabe prüfen. Die Kurzfrage darf ihren früheren Termin behalten. Die neue Anwendung hat einen getrennten Termin. Bei grosser Schrift und mit VoiceOver müssen beide Angaben verständlich bleiben.
+
+Der [nachträglich eingetroffene Mac-Lauf für c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987/job/161388758262) meldet 965 bestandene Pakettests und einen Abbruch in Zeile 751 der erzeugten Sprachprobe. Das frühere Prüfprogramm ist mit dem auf [9abb1f8](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52212662044/job/161459942409) identisch. Es erwartete trotz Abbruch eine Startbestätigung. Die [aktuelle simulierte Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52340081290/job/161880862664) hat die neun Unterbrechungen ohne Startbestätigung in beiden Compiler-Einstellungen geprüft. Die drei Quellkonflikte im selben Auftrag bleiben bestehen. Ein Test mit realer Tonausgabe steht aus.
+
+| Gruppe | Oberfläche | Speicher und Ton | Frühere Fehler | Unterbrechung |
+|---:|---:|---:|---:|---:|
+| 1 | 22 | 13 | 3 | 1 |
+| 2 | 21 | 5 | 3 | 2 |
+| 3 | 22 | 4 | 3 | 0 |
+| 4 | 23 | 4 | 4 | 0 |
+| 5 | 23 | 4 | 4 | 0 |
+| 6 | 23 | 4 | 4 | 0 |
+| 7 | 22 | 4 | 4 | 0 |
+| 8 | 23 | 4 | 4 | 0 |
+| 9 | 22 | 4 | 5 | 0 |
+| Gesamt | 201 | 46 | 34 | 3 |

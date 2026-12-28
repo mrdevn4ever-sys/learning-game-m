@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Frühes Üben und Forscheraufträge am 28. Dezember 2026
+
+[Produkt 13b8aa2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13b8aa23ba80c0f9e151262c40caf990eb659d24) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Ergebnisse und Grenzen](../docs/lehrplan/uebungszeiten.md) · [Betriebsprüfung](../docs/lehrplan/betriebsnachweis-13b8aa2.md). Keine Freigabe.
+
+- Beim erneuten Forschen gibt es je nach letztem Vergleich einen Auftrag zum Begründen, zu Idee und Beobachtung, zum selbstständigen Versuch, zur zweiten Situation oder zu einer veränderten Spur. Die alte Wahl bleibt verdeckt.
+- [4’740 Zeitfolgen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52340176601) für Forscherfälle, Kurzfragen, Rechenstation und Karten verglichen. Auf b24720b gab es 2’148 Abweichungen von der erwarteten Terminregel, auf 13b8aa2 keine. Die Anwendung nach einer Abgabe mit angefragter Formübung hat ihren eigenen Termin.
+- [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52340081290/job/161880862500) mit 1’434 bestandenen Tests in 163 Suites, 112 App-Werkzeugtests und 260 Lernwerkzeugtests. Der [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341188658/job/161884668211) umfasst unter anderem 25 Ersatzkarten, 64 Jahresaufträge und die 36 Prüfungen zur [Geräteplanung](../docs/lehrplan/ipadfolgen-13b8aa2.json). Die [Textauswertung](../docs/lehrplan/textinventar.md) erfasst 65’224 Katalogstellen sowie 20’385 Zeichenketten in 304 Swift-Dateien. Überschneidungen möglich.
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341384424) wartet in der Diagnosegruppe auf den vorherigen Lauf. Sie ist kein positiver Nachweis. Die neun Gruppen enthalten 201 UI-Fälle und 46 native Fälle zu Speicherung und Ton. Weiter zu prüfen sind alle [34 früheren Fehlermethoden und 3 Unterbrechungen](../docs/lehrplan/geraetecheck.md). Der Vergleich der beiden Forscherabläufe mit dem Bildschirm und der Vorlesestimme ist offen. Die historische Integration, die unabhängige Prüfung und die signierte Apple-Verarbeitung fehlen.
+
 ## Wortkarten, Satzpaare und Tagesziel am 28. Dezember 2026
 
 [Produkt b24720b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b24720bd31980e0a96b50553c3535beed6573340) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsprüfung](../docs/lehrplan/betriebsnachweis-b24720b.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335923558). Keine Freigabe.

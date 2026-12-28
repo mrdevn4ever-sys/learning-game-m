@@ -1,6 +1,6 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
-[Produkt b24720b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b24720bd31980e0a96b50553c3535beed6573340) · [Ergebnis mit allen Kennungen](auftragsabgleich-b24720b.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335720081/job/161865894448) · [Abnahme](abnahme.md)
+[Produkt 13b8aa2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13b8aa23ba80c0f9e151262c40caf990eb659d24) · [Ergebnis mit allen Kennungen](auftragsabgleich-13b8aa2.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341188658/job/161884668211) · [Abnahme](abnahme.md)
 
 Das Register nennt für jede der 25 früheren Karten genau einen Nachfolger. Alle Nachfolger enthalten je einen begleiteten und einen selbstständigen Teil. Für beide Kantone stimmen die Kennung im Grundregister, der Stufencode und das PDF-Blatt mit der Zuordnung der Karte überein. Die Zuordnung beschreibt die geplante Tätigkeit. Wie selbstständig ein Kind sie tatsächlich bearbeitet und ob es sie beherrscht, bleibt offen.
 
@@ -15,7 +15,7 @@ Die sechs [BNE-Anwendungen](bne-zusatz-lernziele.json) ergänzen die [58 Kapitel
 
 Pro Kanton sind 60 Kombinationen aus Fach und Klasse vertreten. Die Mathematik enthält in Klasse 1 und 5 jeweils zwei Aufträge. 60 Aufträge verwenden beide Profile. Die je zwei übrigen betreffen Englisch in Klasse 3 und 4 in Luzern sowie Französisch in Klasse 3 und 4 in Bern. Die Summe von 124 Zuordnungen zählt deshalb dieselben Texte zum Teil doppelt.
 
-Bei «Die Karte mit der Papiereule» vergleicht ein Kind eine Papiertüte und eine Mehrwegdose. Für beide Profile ist nur das BNE-Thema belegt. Diese Aufgabe hat keinen Stufencode. Für die anderen 61 Angebote je Profil lässt sich jeweils ein Stufenbezug im [Luzerner](stufen-LU.tsv) oder [Berner Register](stufen-BE.tsv) finden. Fünf davon kommen über die BNE-Zusatztabelle.
+Im [Jahresauftrag «Die Karte mit der Papiereule»](../../produkt/inhalte/lernreise/jahresaufgaben-v1.json) vergleicht das Kind eine feste Leihmappe und eine dünne Hülle zum Wegwerfen. Es begründet seine Wahl für den vollen Schulrucksack und überdenkt sie beim kurzen Weg zum Nachbartisch. Der Vergleich von Papiertüte und Mehrwegdose beim Transport eines Apfels gehört zur [anderen Aufgabe zum selben Thema](../../produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift). Für den Jahresauftrag ist in beiden Profilen das BNE-Thema belegt. Er hat keinen eigenen Stufencode. Für die anderen 61 Angebote je Profil lässt sich jeweils ein Stufenbezug im [Luzerner](stufen-LU.tsv) oder [Berner Register](stufen-BE.tsv) finden. Fünf davon kommen über die BNE-Zusatztabelle.
 
 ## Nachprüfen
 
@@ -23,14 +23,14 @@ Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die se
 
 Die [acht Tests](../../steuerung/werkzeuge/lernreise/test_auftragsbezug.py) prüfen eine vollständige Eingabe und sieben absichtlich veränderte Eingaben. Sie erkennen ein doppeltes Kapitel, einen fehlenden Selbstversuch, ein falsches Quellenblatt, vertauschte Sprachprofile, eine unberechtigte Stufenzuordnung, einen ungültigen Lösungsindex und einen leeren Vergleichstext für die zweite Anwendung.
 
-Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `b24720b`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [d975361](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d9753613fed6b1fdae8fdca02a76596dd18f6a86) und den erzeugten Prüfbericht.
+Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `13b8aa2`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [d975361](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d9753613fed6b1fdae8fdca02a76596dd18f6a86) und den erzeugten Prüfbericht.
 
 ```bash
 set -euo pipefail
 export CHNOBEL_AUFTRAG
-test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "b24720bd31980e0a96b50553c3535beed6573340"
+test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "13b8aa23ba80c0f9e151262c40caf990eb659d24"
 python -B steuerung/werkzeuge/lernreise/auftragsbezug.py "$CHNOBEL_AUFTRAG" |
   python -m json.tool --no-ensure-ascii --indent 2 |
-  diff -u docs/lehrplan/auftragsabgleich-b24720b.json -
+  diff -u docs/lehrplan/auftragsabgleich-13b8aa2.json -
 python -B steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
 ```
