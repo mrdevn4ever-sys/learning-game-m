@@ -1,5 +1,27 @@
 import Foundation
 
+public enum Berichtsteil: String, CaseIterable, Sendable, Hashable {
+    case auswahl = "Auswahlaufgaben und Modultests"
+    case lektionen = "Lektionschecks"
+    case ausflüge = "Fahrten nach Luzern"
+    case bilder = "Bilder entdecken"
+    case tage = "Tagesziele"
+    case kurz = "Kurzaufgaben"
+    case sprachen = "Wortkarten und Nachrichten"
+    case stationen = "Lernstationen"
+    case medien = "Medienlabor"
+    case wege = "Übungswege"
+    case plättchen = "Rechnen mit Plättchen"
+    case jahr = "Jahresaufträge"
+    case kapitel = "Kapitelaufgaben"
+    case termine = "Wiedervorlage"
+}
+
+public struct Berichtsposten: Identifiable, Sendable, Equatable {
+    public let id: Berichtsteil
+    public let anzahl: Int
+}
+
 /// Bestätigte Wahlen und getrennt davon ausdrücklich eingetragene
 /// Selbstauskünfte. Keine Entwürfe, Profilnamen, Fotos oder Aufnahmen.
 public extension Lernreise {
@@ -22,20 +44,61 @@ public extension Lernreise {
         return erfasst.filter { offen[$0.id] != nil } + neueste.reversed()
     }
 
-    func bericht() -> String {
+    /// Nur Bereiche, die tatsächlich Zeilen zum Bericht beitragen. Die
+    /// Anzahl bezeichnet Einträge, keine richtige Antwort und keine Note.
+    var berichtsposten: [Berichtsposten] {
+        Berichtsteil.allCases.compactMap { teil in
+            let n = switch teil {
+            case .auswahl: verlauf.count
+            case .lektionen: lektionen.einträge.count
+            case .ausflüge: album.ausflüge.compactMap(\.bericht).count
+            case .bilder: bildheft.einträge.count
+            case .tage: tagesheft.blätter.count
+            case .kurz: kurzberichte.count
+            case .sprachen: sprache.einträge.count
+            case .stationen: stationen.belege.count
+            case .medien: laborjournal.belege.count
+            case .wege: zieljournal.belege.count
+            case .plättchen: legeeinträge.count
+            case .jahr: jahresmappe.blätter.count
+            case .kapitel: kapitelnotizen.count
+            case .termine: vormerkungen.count
+            }
+            return n > 0 ? Berichtsposten(id: teil, anzahl: n) : nil
+        }
+    }
+
+    /// Eine leere oder veraltete Auswahl darf keinen Vollbericht ergeben.
+    func bericht(teile: Set<Berichtsteil>) -> String? {
+        guard !teile.isEmpty, teile.isSubset(of: Set(berichtsposten.map(\.id))) else { return nil }
+        return formatieren(teile)
+    }
+
+    func bericht() -> String { formatieren(nil) }
+
+    private func formatieren(_ auswahl: Set<Berichtsteil>?) -> String {
+        let teile = auswahl ?? Set(Berichtsteil.allCases)
         var zeilen = [
             "Chnobel · Lernreise",
             "Auswahlaufgaben · Version 1",
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
+        if auswahl != nil {
+            zeilen = ["Chnobel · Lernreise", "Ausgewählte Bereiche · " +
+                Berichtsteil.allCases.filter { teile.contains($0) }.map(\.rawValue).joined(separator: ", "),
+                "Zeiten laut Geräteuhr. Die Einträge belegen keine dauerhafte Beherrschung."]
+            if teile.contains(.auswahl) {
+                zeilen.append("Tipp und Vorlesewunsch beziehen sich auf die einzelne Abgabe. Eine Wahl belegt weder eine freie Antwort noch die praktische Ausführung.")
+            }
+        }
         let freie = kurzberichte
         let reisen = album.ausflüge.compactMap(\.bericht)
-        if reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
-        for a in verlauf {
+        for a in verlauf where teile.contains(.auswahl) {
             let k = a.karte
             let zeit = a.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(a.zeit)))
             zeilen.append("")
@@ -57,26 +120,26 @@ public extension Lernreise {
                 zeilen.append(a.kartenstimme.bericht)
             }
         }
-        if !lektionen.einträge.isEmpty {
+        if teile.contains(.lektionen), !lektionen.einträge.isEmpty {
             zeilen += ["", "Lektionschecks · Freiwillige Angaben nach dem Vergleich"]
             for e in lektionen.einträge {
                 let datum = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen += ["", datum, e.bericht]
             }
         }
-        if !reisen.isEmpty {
+        if teile.contains(.ausflüge), !reisen.isEmpty {
             zeilen += ["", "Nach Luzern · Spielpläne und bestätigte Wahlen",
                        "Die Halte und Zeiten sind erfunden. Alle Wege und Orte stehen auch mit Hilfe offen."]
             zeilen += reisen
         }
-        if !bildheft.einträge.isEmpty {
+        if teile.contains(.bilder), !bildheft.einträge.isEmpty {
             zeilen += ["", "Bilder entdecken · bestätigte Wahlen"]
             for e in bildheft.einträge {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen += ["", zeit, e.bericht]
             }
         }
-        if !tagesheft.blätter.isEmpty {
+        if teile.contains(.tage), !tagesheft.blätter.isEmpty {
             zeilen += ["", "Tagesziele · Offene Aufgaben und freiwillige Angaben"]
             for b in tagesheft.blätter {
                 let t = b.ende ?? b.beginn
@@ -84,7 +147,7 @@ public extension Lernreise {
                 zeilen += ["", (b.ende == nil ? "Beginn · " : "Ende · ") + zeit, b.bericht]
             }
         }
-        if !freie.isEmpty {
+        if teile.contains(.kurz), !freie.isEmpty {
             zeilen += ["", "Kurzaufgaben ohne Antwortvorschläge",
                        "Die App vergleicht kurze Eingaben mit hinterlegten Lösungen. Der eingegebene Text bleibt ausserhalb des Hefts."]
             for b in freie {
@@ -93,7 +156,7 @@ public extension Lernreise {
                 zeilen += ["", b.zeitbezug + " · " + zeit, b.bericht]
             }
         }
-        if !sprache.einträge.isEmpty {
+        if teile.contains(.sprachen), !sprache.einträge.isEmpty {
             zeilen += ["", "Wortkarten und Nachrichten",
                        "Ein Wortvergleich erfasst die Form auf der Karte. Ein Tonstart belegt kein Zuhören. Weitere Hilfen sind unbekannt."]
             for e in sprache.einträge {
@@ -101,7 +164,7 @@ public extension Lernreise {
                 zeilen += ["", zeit, e.bericht]
             }
         }
-        if !stationen.belege.isEmpty {
+        if teile.contains(.stationen), !stationen.belege.isEmpty {
             zeilen += ["", "Lernstationen · Kontrollfragen",
                        "Das Heft unterscheidet Eingabe und Auswahl. Werkzeugnutzung, eigener Lösungsweg und Übertragung bleiben offen."]
             for b in stationen.belege {
@@ -109,7 +172,7 @@ public extension Lernreise {
                 zeilen += ["", zeit, b.bericht]
             }
         }
-        if !laborjournal.belege.isEmpty {
+        if teile.contains(.medien), !laborjournal.belege.isEmpty {
             zeilen += ["", "Medienlabor · Verständnisfragen",
                        "Die Wahl belegt keine praktische Ausführung. Hilfen beziehen sich auf dieses Blatt."]
             for b in laborjournal.belege {
@@ -117,7 +180,7 @@ public extension Lernreise {
                 zeilen += ["", zeit, b.bericht]
             }
         }
-        if !zieljournal.belege.isEmpty {
+        if teile.contains(.wege), !zieljournal.belege.isEmpty {
             zeilen += ["", "Meine Übungswege · Version 1",
                 "Eine passende Eingabe oder Wahl belegt keine freie Erklärung, praktische Ausführung oder dauerhafte Beherrschung. Andere Hilfen sind unbekannt."]
             for b in zieljournal.belege {
@@ -125,7 +188,7 @@ public extension Lernreise {
                 zeilen += ["", zeit, zieljournal.bericht(b)]
             }
         }
-        if !legeeinträge.isEmpty {
+        if teile.contains(.plättchen), !legeeinträge.isEmpty {
             zeilen.append("")
             zeilen.append("Rechnen mit Plättchen · Bestätigte Zahlen und Bilder")
             for e in legeeinträge {
@@ -137,14 +200,14 @@ public extension Lernreise {
                 zeilen.append("Zum Besprechen · " + e.rückfrage)
             }
         }
-        if !jahresmappe.blätter.isEmpty {
+        if teile.contains(.jahr), !jahresmappe.blätter.isEmpty {
             zeilen += ["", "Jahresaufträge · Praktische Arbeit und getrennte Kontrollfrage"]
             for b in jahresmappe.blätter {
                 let datum = b.zeitangabe { format.string(from: $0) }
                 zeilen += ["", (b.abgabe == nil ? "Beginn · " : "Abgabe · ") + datum, b.bericht]
             }
         }
-        if !kapitelnotizen.isEmpty {
+        if teile.contains(.kapitel), !kapitelnotizen.isEmpty {
             zeilen.append("")
             zeilen.append("Kapitelaufgaben · Eigene Angaben des Kindes")
             zeilen.append("Die App hat die Arbeit und ihren Inhalt nicht bewertet.")
@@ -157,7 +220,7 @@ public extension Lernreise {
                 zeilen.append(n.angabe.hilfen)
             }
         }
-        if !vormerkungen.isEmpty {
+        if teile.contains(.termine), !vormerkungen.isEmpty {
             zeilen.append("")
             zeilen.append("Wiedervorlage · selbst gewählte Termine laut Geräteuhr. Daraus folgt keine Aussage über die Ausführung oder das Behalten.")
             for v in vormerkungen {

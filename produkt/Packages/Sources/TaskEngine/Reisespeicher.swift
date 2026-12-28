@@ -45,9 +45,36 @@ public struct Reisespeicher: Sendable {
         return try encoder.encode(Hülle(daten: daten, summe: prüfsumme(daten)))
     }
 
+    /// Nur der Speicher darf auf die beim Laden abgelehnten Bytes zugreifen.
+    /// Sie werden weder in den Bericht übernommen noch zusätzlich abgelegt.
+    public struct Schaden: Sendable {
+        fileprivate let datei: URL
+        fileprivate let roh: Data
+        fileprivate let sitzung: Heftsitzung
+    }
+
+    public enum Lesestand: Sendable {
+        case bereit(Lernreise)
+        case beschädigt(Schaden)
+    }
+
     public func laden() throws -> Lernreise {
+        switch try lesen() {
+        case .bereit(let heft): return heft
+        case .beschädigt: throw Fehler.beschädigt
+        }
+    }
+
+    fileprivate func lesen() throws -> Lesestand {
         try sitzung.prüfen()
-        guard let roh = try bytes() else { return Lernreise() }
+        guard let roh = try bytes() else { return .bereit(Lernreise()) }
+        do { return .bereit(try dekodieren(roh)) }
+        catch Fehler.beschädigt {
+            return .beschädigt(Schaden(datei: datei, roh: roh, sitzung: sitzung))
+        }
+    }
+
+    private func dekodieren(_ roh: Data) throws -> Lernreise {
         let decoder = JSONDecoder()
         guard let hülle = try? decoder.decode(Hülle.self, from: roh),
               hülle.summe == prüfsumme(hülle.daten),
@@ -76,6 +103,58 @@ public struct Reisespeicher: Sendable {
             try ordner.setResourceValues(flags)
             #endif
             try roh.write(to: datei, options: [.atomic, .completeFileProtection])
+        }
+    }
+
+    /// Auch zwei identisch aufgebaute Journale gehören nach einem
+    /// Zurücksetzen zu verschiedenen Sitzungen. Vor und nach dem Replay prüfen.
+    fileprivate func bericht(_ erwartet: Lernreise, auftrag: Buchauftrag? = nil) throws -> String {
+        let vergleich = try kodieren(erwartet)
+        func prüfen(abschluss: Bool) throws {
+            try sitzung.ändern(beiKonflikt: Fehler.geändert) {
+                if let auftrag { try sitzung.abgleichen(auftrag) }
+                guard try bytes() == vergleich else { throw Fehler.geändert }
+                if abschluss, let auftrag {
+                    try auftrag.einmal(für: profil, zweck: auftrag.zweck) {}
+                }
+            }
+        }
+        try prüfen(abschluss: false)
+        let tatsächlich = try laden()
+        guard tatsächlich == erwartet else { throw Fehler.geändert }
+        let ausgabe: String
+        if let auftrag {
+            guard case .export(let teile) = auftrag.zweck,
+                  let wert = tatsächlich.bericht(teile: teile) else { throw Fehler.geändert }
+            ausgabe = wert
+        } else {
+            ausgabe = tatsächlich.bericht()
+        }
+        try prüfen(abschluss: true)
+        return ausgabe
+    }
+
+    fileprivate func entfernen(_ erwartet: Lesestand, auftrag: Buchauftrag) throws {
+        let vergleich: Data?
+        let zweck: Buchauftrag.Zweck
+        let ursprung: Heftsitzung
+        switch erwartet {
+        case .bereit(let heft):
+            vergleich = try kodieren(heft)
+            zweck = .zurücksetzen
+            ursprung = sitzung
+        case .beschädigt(let schaden):
+            guard schaden.datei == datei else { throw Fehler.geändert }
+            vergleich = schaden.roh
+            zweck = .beschädigt
+            ursprung = schaden.sitzung
+        }
+        try ursprung.ändern(beiKonflikt: Fehler.geändert, entwerten: true) {
+            try ursprung.abgleichen(auftrag)
+            guard try bytes() == vergleich else { throw Fehler.geändert }
+            try auftrag.einmal(für: profil, zweck: zweck) {
+                if vergleich != nil { try FileManager.default.removeItem(at: datei) }
+            }
         }
     }
 
@@ -113,9 +192,21 @@ public actor Reiseablage {
     /// Einen gelöschten oder in einem anderen Fenster geänderten Stand nie
     /// über den noch sichtbaren alten Bericht weitergeben.
     public func bericht(_ ort: Reisespeicher, erwartet: Lernreise) throws -> String {
-        let aktuell = try ort.laden()
-        guard aktuell == erwartet else { throw Reisespeicher.Fehler.geändert }
-        return aktuell.bericht()
+        try ort.bericht(erwartet)
+    }
+
+    public func lesen(_ ort: Reisespeicher) throws -> Reisespeicher.Lesestand {
+        try ort.lesen()
+    }
+
+    public func ausgeben(_ ort: Reisespeicher, erwartet: Lernreise, auftrag: Buchauftrag) throws -> String {
+        defer { auftrag.abbrechen() }
+        return try ort.bericht(erwartet, auftrag: auftrag)
+    }
+
+    public func entfernen(_ ort: Reisespeicher, erwartet: Reisespeicher.Lesestand, auftrag: Buchauftrag) throws {
+        defer { auftrag.abbrechen() }
+        try ort.entfernen(erwartet, auftrag: auftrag)
     }
 
     public func löschen(_ ort: Reisespeicher, erwartet: Lernreise?) throws {

@@ -46,6 +46,16 @@ struct Heftsitzung: Sendable {
         }
     }
 
+    /// Hinter einer bereits erteilten Gerätefreigabe muss dieselbe Figur
+    /// mit demselben Lesezeichen stehen. Aufruf unter der Schreibsperre.
+    func abgleichen(_ auftrag: Buchauftrag) throws {
+        let neu = try Reisezeichen.laden(in: basis)
+        guard neu.profil.rawValue == profil, neu.löschauftrag == nil,
+              auftrag.stand == nil || auftrag.stand == neu else {
+            throw Reisespeicher.Fehler.geändert
+        }
+    }
+
     func ändern(beiKonflikt fehler: any Error, entwerten: Bool = false, _ schreiben: () throws -> Void) throws {
         try Self.generationen.withLock { stände in
             guard stände[pfad] == generation else { throw fehler }
