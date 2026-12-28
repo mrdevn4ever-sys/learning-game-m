@@ -120,7 +120,8 @@ public extension Stationsjournal {
         guard blatt(k, code) == nil, let b = letzter(k, code),
               zeitGültig(k, code, jetzt: jetzt) else { return nil }
         let ab = b.zeit + (b.frühWiederholen ? 86_400 : 259_200)
-        return ab <= 253_402_300_799 ? ab : nil
+        guard ab <= 253_402_300_799 else { return nil }
+        return min(ab, b.beibehaltenerTermin ?? ab)
     }
 
     func wiederholen(_ auswahl: [Lernstation], kanton: Reisekanton, jetzt: Int64) -> [Lernstation] {

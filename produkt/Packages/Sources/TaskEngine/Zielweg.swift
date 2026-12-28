@@ -263,7 +263,10 @@ public struct Zieljournal: Equatable, Sendable {
         public fileprivate(set) var offen = [Zielweg.Teil: Zielweg.Versuch]()
         public fileprivate(set) var zuletzt = [Zielweg.Teil: Zielweg.Beobachtung]()
         public fileprivate(set) var letzte: Zielweg.Beobachtung?
+        // Der Abstand bezieht sich auf die letzte Übungsantwort. Eine
+        // früh begonnene Übung kann den bisherigen Termin offen lassen.
         fileprivate var anker: Zielweg.Beobachtung?
+        fileprivate var offenerTermin: Int64?
         fileprivate var jeKanton = [Reisekanton: [Zielweg.Teil: Zielweg.Beobachtung]]()
 
         public func letzteAntwort(_ teil: Zielweg.Teil, kanton: Reisekanton) -> Zielweg.Beobachtung? {
@@ -344,6 +347,16 @@ public struct Zieljournal: Equatable, Sendable {
         zeit = neu
     }
 
+    /// Eine Rückfrage kann die Frist ab der zugehörigen Abgabe verkürzen.
+    /// Auch dann gilt ein noch früherer, nicht erledigter Termin weiter.
+    private func übungsfrist(_ spur: Spur, im abschnitt: Int) -> Int64? {
+        guard let b = spur.anker, b.abschnitt == abschnitt, b.zeit > 0 else { return nil }
+        let tage = proben[b.id]?.früherÜben == true ? 1 : b.tage
+        let neu = b.zeit + Int64(tage) * Self.tag
+        let ab = min(spur.offenerTermin ?? neu, neu)
+        return ab <= 253_402_300_799 ? ab : nil
+    }
+
     mutating func anwenden(_ id: Zielkennung, _ schritt: Zielweg.Schritt, kanton: Reisekanton,
                            klasse: Int, jetzt: Int64) -> Bool {
         guard let weg = Zielweg.finden(id.ziel), weg.klasse == klasse,
@@ -389,18 +402,18 @@ public struct Zieljournal: Equatable, Sendable {
             var abstand: Int64?
             var tage = 1
             if id.teil != .einstieg, let vorher = spur.anker, jetzt > 0,
-               epoche == v.abschnitt, epoche == vorher.abschnitt, vorher.zeit > 0,
-               v.start >= vorher.zeit {
-                let pause = v.start - vorher.zeit
-                abstand = pause
+               epoche == vorher.abschnitt, vorher.zeit > 0 {
+                if epoche == v.abschnitt, v.start >= vorher.zeit {
+                    abstand = v.start - vorher.zeit
+                }
                 // Erst eine andere Aufgabe nach der vorgesehenen Pause darf
                 // den Übungsabstand erhöhen. Eine am Vortag geöffnete Aufgabe
                 // wird durch späteres Absenden nicht zu einer neuen Begegnung.
                 if befund == .ziel && !v.hilfe && vorher.passt && !vorher.versuch.hilfe &&
                     proben[vorher.id]?.früherÜben != true {
                     tage = vorher.tage
-                    if id.teil != vorher.id.teil, id.teil != .üben,
-                       pause >= Int64(tage) * Self.tag {
+                    if let abstand, id.teil != vorher.id.teil, id.teil != .üben,
+                       abstand >= Int64(tage) * Self.tag {
                         tage = [1: 3, 3: 7, 7: 14, 14: 28][tage] ?? 28
                     }
                 }
@@ -411,7 +424,14 @@ public struct Zieljournal: Equatable, Sendable {
             spur.zuletzt[id.teil] = eintrag
             spur.jeKanton[kanton, default: [:]][id.teil] = eintrag
             spur.letzte = eintrag
-            if id.teil != .einstieg { spur.anker = eintrag }
+            if id.teil != .einstieg {
+                // Nur ein ab dem Termin geöffnetes Blatt erledigt ihn.
+                // Die neue Antwort zählt trotzdem für den nächsten Abstand.
+                spur.offenerTermin = übungsfrist(spur, im: epoche).flatMap { ab in
+                    v.abschnitt == epoche && v.start >= ab ? nil : ab
+                }
+                spur.anker = eintrag
+            }
             spur.offen[id.teil] = nil
             spuren[id.ziel] = spur
             belege.append(eintrag)
@@ -426,15 +446,9 @@ public struct Zieljournal: Equatable, Sendable {
                            fortsetzen: Bool = true, kanton: Reisekanton? = nil) -> Empfehlung {
         let spur = spur(id)
         let anker = spur.anker
-        let zuverlässig = !uhrUnsicher && (1...253_402_300_799).contains(jetzt)
-            && (zeit ?? 0) <= jetzt && anker?.abschnitt == abschnitt && (anker?.zeit ?? 0) > 0
-        // Eine Rückfrage kann verkürzen, nie verlängern. Als Beginn
-        // gilt weiter die ursprüngliche Abgabe, auch bei späterem Öffnen.
+        let zuverlässig = !uhrUnsicher && (1...253_402_300_799).contains(jetzt) && (zeit ?? 0) <= jetzt
         let kurz = anker.map { proben[$0.id]?.früherÜben == true } ?? false
-        let termin: Int64? = zuverlässig ? anker.flatMap { b -> Int64? in
-            let datum = b.zeit + Int64(kurz ? 1 : b.tage) * Self.tag
-            return datum <= 253_402_300_799 ? datum : nil
-        } : nil
+        let termin = zuverlässig ? übungsfrist(spur, im: abschnitt) : nil
         let fällig = termin.map { $0 <= jetzt } ?? false
         func vorschlag(_ teil: Zielweg.Teil, _ text: String) -> Empfehlung {
             Empfehlung(teil: teil, grund: text, fällig: fällig,

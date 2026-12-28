@@ -40,7 +40,7 @@ struct PrüfheftView: View {
     private func fachübersicht(_ fach: Reisefach) -> some View {
         TimelineView(.periodic(from: .now, by: 60)) { _ in
             if let bilanz = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
-                FachbilanzView(bilanz: bilanz, starten: starten, lernen: lernen, anwenden: anwenden,
+                FachbilanzView(bilanz: bilanz, lektionen: heft.lektionen, starten: starten, lernen: lernen, anwenden: anwenden,
                                mappe: heft.jahresmappe, prüfen: prüfen, frei: frei, protokoll: heft.freiheft) {
                     if let aktuell = Jahresbilanz(heft: heft, fach: fach, auswahl: .mitAnwendung) {
                         starten(aktuell.start)
@@ -91,6 +91,7 @@ struct PrüfheftView: View {
 @MainActor
 private struct FachbilanzView: View {
     let bilanz: Jahresbilanz
+    let lektionen: Lektionsheft
     let starten: (Lernreise.Aktion) -> Void
     let lernen: (Lernlektion) -> Void
     let anwenden: (Transferaufgabe) -> Void
@@ -211,6 +212,12 @@ private struct FachbilanzView: View {
                             .multilineTextAlignment(.leading)
                     }
                     .accessibilityIdentifier("pruefheft-lektion-" + lektion.id)
+                    if let eintrag = lektionen.letzter(bilanz.pfad.kanton, lektion.id) {
+                        Text("Deine letzte Angabe · " + eintrag.angabe.text).font(.headline)
+                        Text(eintrag.angabe.vorschlag).font(.callout)
+                        Text("In «Meine Lektionschecks» kannst du an dieser Stelle beginnen.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
                 }
                 if let aktion = bilanz.einzelfrage(stand.id) {
                     Text(stand.grund)
@@ -377,11 +384,8 @@ struct Jahresbericht: View {
             ForEach(mappe.blätter.suffix(20).reversed()) { b in
                 VStack(alignment: .leading, spacing: 8) {
                     Divider()
-                    let zeit = b.abgabe ?? b.beginn
-                    if zeit > 0 {
-                        Text(b.abgabe == nil ? "Begonnen" : "Kontrollfrage bestätigt").font(.headline)
-                        Text(Date(timeIntervalSince1970: TimeInterval(zeit)).formatted())
-                    }
+                    Text(b.abgabe == nil ? "Begonnen" : "Kontrollfrage bestätigt").font(.headline)
+                    Text(b.zeitangabe { $0.formatted() })
                     Text(b.bericht).lineSpacing(4)
                     if let bezug = b.aufgabe.einordnung(b.id.ort) {
                         Text(bezug).font(.footnote)

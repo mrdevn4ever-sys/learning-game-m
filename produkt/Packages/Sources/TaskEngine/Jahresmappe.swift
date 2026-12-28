@@ -165,6 +165,14 @@ public struct Jahresmappe: Equatable, Sendable {
             return 3
         }
 
+        /// Eine bestätigte Wahl mit unbekannter Uhrzeit behält den Zeitbezug
+        /// der Abgabe, auch wenn der Beginn des Versuchs bekannt ist.
+        public func zeitangabe(_ format: (Date) -> String) -> String {
+            let zeit = abgabe ?? beginn
+            guard zeit > 0 else { return "Zeit offen" }
+            return format(Date(timeIntervalSince1970: TimeInterval(zeit)))
+        }
+
         public var ergebnis: String {
             guard let passt, let wahl else { return "Noch keine bestätigte Wahl zur Kontrollfrage." }
             let wert = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
@@ -214,9 +222,11 @@ public struct Jahresmappe: Equatable, Sendable {
     public func empfehlung(_ id: Kennung, jetzt: Int64 = Int64(Date().timeIntervalSince1970),
                            uhrUnsicher: Bool = false) -> Empfehlung? {
         guard let b = blätter.last(where: { $0.id == id }), b.phase == .pause, let start = b.pauseAb else { return nil }
+        let maximum: Int64 = 253_402_300_799
+        let dauer = Int64(b.tage) * 86_400
         guard !uhrUnsicher, b.zeitabschnitt == zeitabschnitt, start > 0,
-              jetzt >= letzteZeit, jetzt <= 253_402_300_799 else { return .zeitOffen }
-        let rest = Int64(b.tage) * 86_400 - (jetzt - start)
+              start <= maximum - dauer, jetzt >= letzteZeit, jetzt <= maximum else { return .zeitOffen }
+        let rest = start + dauer - jetzt
         return rest <= 0 ? .fällig : .inTagen(Int((rest + 86_399) / 86_400))
     }
 

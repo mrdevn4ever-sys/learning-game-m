@@ -5,11 +5,13 @@ import TaskEngine
 enum Lernstart: Identifiable {
     case bibliothek
     case aufgabe(Lernlektion)
+    case wiedersehen(Lektionsheft.Eintrag)
 
     var id: String {
         switch self {
         case .bibliothek: "bibliothek"
         case .aufgabe(let l): l.id
+        case .wiedersehen(let e): "wieder-\(e.id)"
         }
     }
 }
@@ -34,6 +36,8 @@ struct LernmaterialView: View {
             switch start {
             case .bibliothek: katalog
             case .aufgabe(let l): LernlektionView(lektion: l)
+            case .wiedersehen(let e):
+                LernlektionView(lektion: e.lektion, einstieg: e.angabe.einstieg)
             }
         }
         .fontDesign(.rounded)
@@ -192,7 +196,18 @@ private struct Themenliste: View {
 @MainActor
 struct LernlektionView: View {
     let lektion: Lernlektion
-    @State private var seite = Lernseite()
+    @Environment(\.lektionszugang) private var zugang
+    @State private var seite: Lernseite
+    @State private var höchsteHilfe = 0
+    @State private var angabe: Lektionsheft.Angabe?
+    @State private var erwartet: Int?
+
+    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen) {
+        self.lektion = lektion
+        var blatt = Lernseite()
+        blatt.wechseln(einstieg)
+        _seite = State(initialValue: blatt)
+    }
     @State private var zusammen = Lernnotiz()
     @State private var allein = Lernnotiz()
     @State private var schreibtext = ""
@@ -449,6 +464,7 @@ struct LernlektionView: View {
                 Button {
                     gelesen.stoppe()
                     seite.aufdecken()
+                    höchsteHilfe = max(höchsteHilfe, seite.hilfen)
                 } label: {
                     Label(["Tipp zeigen", "Nächsten Schritt zeigen", "Lösungsweg zeigen"][min(2, seite.hilfen)],
                           systemImage: "lightbulb").frame(minHeight: 44)
@@ -465,9 +481,14 @@ struct LernlektionView: View {
             Button(seite.verglichen ? "Vergleich ausblenden" : "Mit Lösung vergleichen") {
                 gelesen.stoppe()
                 seite.aufdecken()
+                if !seite.verglichen { angabe = nil }
             }
             .frame(minHeight: 44).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("lernen-vergleichen")
+            if seite.verglichen, let z = zugang, z.heft.aktiv(lektion, kanton: z.kanton, klasse: z.klasse) {
+                Lektionsangabe(zugang: z, lektion: lektion, hilfen: höchsteHilfe, angabe: $angabe,
+                               erwartet: $erwartet) { gelesen.stoppe() }
+            }
             if let probe = Schreibprobe.aufgabe(lektion.id) {
                 SchreibprobeView(probe: probe, eingabe: $schreibtext, mitHilfe: $schreibHilfe,
                                   stimme: anweisungsStimme, geprüft: geprüft, lesen: gelesen,
@@ -480,6 +501,7 @@ struct LernlektionView: View {
     private func wechseln(_ teil: Lernseite.Teil) {
         gelesen.stoppe()
         wiedergabeFehlt = false
+        if teil != seite.teil { angabe = nil }
         seite.wechseln(teil)
     }
 
@@ -862,5 +884,85 @@ private struct Leseausschnitt: View {
             }
             .buttonStyle(.bordered).accessibilityIdentifier("streifen-anfang")
         }
+    }
+}
+
+@MainActor
+struct Lektionszugang {
+    let heft: Lektionsheft
+    let kanton: Reisekanton
+    let klasse: Int
+    let beschäftigt, bereit: Bool
+    let speichern: (Lernreise.Aktion) -> Void
+}
+
+extension EnvironmentValues {
+    @Entry var lektionszugang: Lektionszugang? = nil
+}
+
+@MainActor
+private struct Lektionsangabe: View {
+    let zugang: Lektionszugang
+    let lektion: Lernlektion
+    let hilfen: Int
+    @Binding var angabe: Lektionsheft.Angabe?
+    @Binding var erwartet: Int?
+    let stoppen: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Mein Lektionscheck", systemImage: "bookmark")
+                .font(.title3.bold()).accessibilityAddTraits(.isHeader)
+            if !zugang.bereit {
+                Text("Dein Eintrag ist nicht bestätigt. Schliesse die Seite und lade das Heft neu.")
+                    .accessibilityIdentifier("lektionscheck-fehler")
+            } else if let erwartet {
+                if let e = zugang.heft.letzter(zugang.kanton, lektion.id), e.id == erwartet {
+                    Text("Gespeichert · " + e.angabe.text).font(.headline)
+                        .accessibilityFocused($fokus).accessibilityIdentifier("lektionscheck-gespeichert")
+                    Text(e.angabe.vorschlag)
+                    Text("Du findest die Seite in der Lernreise unter «Meine Lektionschecks».")
+                } else if zugang.beschäftigt {
+                    ProgressView("Eintrag sichern …")
+                } else {
+                    Text("Die Angabe konnte nicht bestätigt werden. Öffne die Lektion erneut.")
+                }
+            } else {
+                Text("Wie ging es dir beim Vergleichen? Du darfst diesen Schritt auslassen.")
+                ForEach(Lektionsheft.Angabe.allCases, id: \.self) { wert in
+                    let gewählt = angabe == wert
+                    Button {
+                        stoppen()
+                        angabe = wert
+                    } label: {
+                        Label(wert.text, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }.buttonStyle(.bordered)
+                        .accessibilityAddTraits(gewählt ? .isSelected : [])
+                        .accessibilityIdentifier("lektionscheck-" + wert.rawValue)
+                }
+                if let angabe {
+                    Text(angabe.vorschlag).font(.headline)
+                    Text("Im Heft und im Bericht für Erwachsene stehen deine Angabe und die geöffneten Tipps bei «Mitmachen». Dein Entwurf bleibt auf dieser Seite. Es gibt keine Note.")
+                        .font(.callout)
+                    Button("Angabe ins Heft eintragen") {
+                        guard !zugang.beschäftigt, zugang.bereit, phase == .active, erwartet == nil else { return }
+                        stoppen()
+                        erwartet = zugang.heft.revision
+                        zugang.speichern(.lektionscheckV1(zugang.kanton, zugang.klasse, zugang.heft.revision,
+                                                        lektion.id, angabe, hilfen))
+                    }
+                    .buttonStyle(.borderedProminent).controlSize(.large)
+                    .accessibilityIdentifier("lektionscheck-speichern")
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16).background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .disabled(zugang.beschäftigt || !zugang.bereit || phase != .active)
+        .onChange(of: zugang.heft.revision) { if erwartet != nil { fokus = true } }
+        .privacySensitive()
     }
 }

@@ -108,7 +108,7 @@ public struct Sprachjournal: Equatable, Sendable {
     public func stand(_ s: Lernstation, _ richtung: Richtung, jetzt: Int64) -> Stationsjournal.Stand {
         guard let i = karte[Schlüssel(code: s.code, richtung: richtung)] else { return .neu }
         let e = einträge[i]
-        guard i >= zeitgrenze, jetzt >= zuletzt, e.zeit > 0,
+        guard (1...253_402_300_799).contains(jetzt), i >= zeitgrenze, jetzt >= zuletzt, e.zeit > 0,
               case .karte(_, _, let wert) = e.inhalt else { return .zeitUnklar }
         let ab = e.zeit + (wert == .gleich ? 259_200 : 86_400)
         guard ab <= 253_402_300_799 else { return .zeitUnklar }

@@ -33,6 +33,8 @@ public struct Stationsjournal: Equatable, Sendable {
         public let id: Kennung
         public let station: Lernstation
         public let start: Int64
+        /// Beim Öffnen aus dem Vorgänger abgeleitet. Kein weiteres Speicherfeld.
+        fileprivate var frühererTermin: Int64?
         public fileprivate(set) var tipps = 0
         public fileprivate(set) var prüft = false
         public fileprivate(set) var auswahl = false
@@ -96,6 +98,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var erneuterWeg: Eigenweg?
         public let passt: Bool
         public let zeit: Int64
+        var beibehaltenerTermin: Int64?
         public var id: Kennung { blatt.id }
         public var art: String {
             switch eingabe {
@@ -239,6 +242,7 @@ public struct Stationsjournal: Equatable, Sendable {
         if case .forschen(let token) = schritt {
             guard s.forschen, offen[key] == nil else { return false }
             var neu = Blatt(id: id, station: s, start: zeit)
+            neu.frühererTermin = termin(kanton, id.code, jetzt: zeit)
             neu.forschungsID = token
             offen[key] = neu
             return true
@@ -246,6 +250,7 @@ public struct Stationsjournal: Equatable, Sendable {
         if schritt == .öffnen {
             guard !s.forschen, offen[key] == nil else { return false }
             var neu = Blatt(id: id, station: s, start: zeit)
+            neu.frühererTermin = termin(kanton, id.code, jetzt: zeit)
             if s.werkstation {
                 guard let werk = Werkspur(s) else { return false }
                 neu.werk = werk
@@ -304,8 +309,15 @@ public struct Stationsjournal: Equatable, Sendable {
             guard s.fach != .mathematik, b.stimme.melden(nr, status) else { return false }
         case .abgeben(let e):
             guard b.prüft, let passt = b.passt(e) else { return false }
+            var beleg = Beleg(blatt: b, eingabe: e, passt: passt, zeit: zeit)
+            // Eine schon vor der Frist begonnene Aufgabe gilt als freies Üben.
+            // Eine Uhrkorrektur während der Arbeit löst die alte Verknüpfung.
+            if !beleg.frühWiederholen, let ab = b.frühererTermin, b.start < ab,
+               zeitGültig(kanton, id.code, jetzt: zeit) {
+                beleg.beibehaltenerTermin = ab
+            }
             letzte[key] = belege.count
-            belege.append(Beleg(blatt: b, eingabe: e, passt: passt, zeit: zeit))
+            belege.append(beleg)
             offen.removeValue(forKey: key)
             return true
         default: return false
@@ -379,6 +391,9 @@ public struct Stationsjournal: Equatable, Sendable {
             let rechts = stand(k, $1.code, jetzt: jetzt).rang
             if links != rechts { return links < rechts }
             if links == 0 { return (blatt(k, $0.code)?.start ?? 0) > (blatt(k, $1.code)?.start ?? 0) }
+            if links == 1, let a = termin(k, $0.code, jetzt: jetzt), let b = termin(k, $1.code, jetzt: jetzt) {
+                return (a, $0.code) < (b, $1.code)
+            }
             return (letzter(k, $0.code)?.zeit ?? 0) < (letzter(k, $1.code)?.zeit ?? 0)
         }
     }

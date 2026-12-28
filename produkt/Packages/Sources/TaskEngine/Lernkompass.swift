@@ -89,7 +89,7 @@ public struct Lernkompass: Equatable, Sendable {
         zeitabschnitt(heft, jetzt: jetzt, unsicher: unsicher).abgabe
     }
 
-    private static func zeitabschnitt(_ heft: Lernreise, jetzt: Int64, unsicher: Bool)
+    static func zeitabschnitt(_ heft: Lernreise, jetzt: Int64, unsicher: Bool)
         -> (abgabe: Int, schritt: Int) {
         let unbekannt = (heft.verlauf.count, heft.schritte.count)
         guard !unsicher, (1...253_402_300_799).contains(jetzt) else { return unbekannt }
@@ -177,8 +177,7 @@ public struct Lernkompass: Equatable, Sendable {
                 guard Self.festeIDs.contains(k.id) else { continue }
                 id = k.id
             }
-            let anzeige = a.anzeigeSchritt >= beginn.schritt && heft.schritte.indices.contains(a.anzeigeSchritt)
-                ? heft.schritte[a.anzeigeSchritt].zeit : nil
+            let anzeige = heft.ersteAnzeige(a, ab: beginn.schritt)
             folgen[id, default: Folge()].ergänzen(a, index: index, zeitAb: beginn.abgabe, anzeige: anzeige)
         }
 
@@ -239,5 +238,15 @@ public struct Lernkompass: Equatable, Sendable {
         vorschlag = Vorschlag(grund: .abwechseln, fach: fach,
                               aktion: fach == .mathematik ? .klassenmathe : .fachrunde(fach),
                               thema: nil, weitereFrage: false)
+    }
+}
+
+extension Lernreise {
+    /// Die Abgabe kann kurz vor dem Prüfen aus einer Pause zurückgeholt
+    /// worden sein. Massgeblich ist der Beginn dieser Karte im Journal.
+    func ersteAnzeige(_ a: Antwort, ab beginn: Int) -> Int64? {
+        guard a.anzeigeSchritt >= beginn, schritte.indices.contains(a.anzeigeSchritt) else { return nil }
+        let zeit = schritte[a.anzeigeSchritt].zeit
+        return zeit > 0 && zeit <= a.zeit ? zeit : nil
     }
 }

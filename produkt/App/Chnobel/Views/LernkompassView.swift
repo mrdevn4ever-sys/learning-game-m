@@ -338,7 +338,7 @@ struct TageszieleView: View {
                 weiterüben(w, kurz)
             }
             if idee.tageszielFällig {
-                Text("Seit deiner Angabe zum Tagesziel ist die Übungspause laut Geräteuhr vorbei.")
+                Text("Das Tagesziel ist laut Geräteuhr wieder fällig.")
             } else if let t = idee.tagesfrist {
                 Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted())
             } else if idee.tagesfristOffen {

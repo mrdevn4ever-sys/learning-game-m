@@ -124,17 +124,9 @@ public extension Lernreise {
                 }
             case .stationV1(let id, let s):
                 guard id.kanton == kanton, let ziele = nachCode[id.code],
-                      let b = stationen.letzter(kanton, id.code), b.id == id else { continue }
-                switch s {
-                case .abgeben, .zweiteAngabe:
-                    let klein = b.frühWiederholen
-                    let grund: String
-                    if !b.passt { grund = "Die Kontrollfrage der Station führte zu einer anderen Antwort." }
-                    else if klein { grund = "Die Antwort der Station passte. Du kannst die Idee vor der nächsten Anwendung nochmals in Ruhe ausprobieren." }
-                    else { grund = "Die Antwort der Station passte. Versuche jetzt eine andere Aufgabe und erkläre deinen Weg." }
-                    for ziel in ziele { infos[ziel] = (.station, klein ? .einstieg : .knacknuss, grund, nr) }
-                default: continue
-                }
+                      let b = stationen.letzter(kanton, id.code), b.id == id,
+                      let rat = Tagesidee.rat(b, s) else { continue }
+                for ziel in ziele { infos[ziel] = (.station, rat.art, rat.grund, nr) }
             case .tageszielV1(let id, let s):
                 guard id.ort == kanton, gesehen.contains(id.ziel) else { continue }
                 switch s {
@@ -208,6 +200,41 @@ public extension Lernreise {
 }
 
 private extension Tagesidee {
+    /// Der Beleg enthält auch spätere Hilfen. Für die Kontrollfrage zählt
+    /// nur ihr eigenes Blatt. Erst eine bestätigte Angabe zum zweiten Auftrag
+    /// erhält ihren eigenen Platz in der Folge der Rückmeldungen.
+    static func rat(_ b: Stationsjournal.Beleg, _ schritt: Stationsjournal.Schritt)
+        -> (art: Tagesweg.Art, grund: String)? {
+        let angabe: Stationsjournal.Anwendung?
+        let arbeit: Stationsjournal.Eigenweg?
+        switch schritt {
+        case .abgeben:
+            angabe = nil
+            arbeit = nil
+        case .zweiteAngabe(let wert):
+            angabe = wert
+            arbeit = nil
+        case .eigenwegV1(let abruf, .einschätzen(let wert)):
+            angabe = wert
+            arbeit = abruf == .zuerst ? b.ersterWeg : b.erneuterWeg
+        default: return nil
+        }
+        var klein = b.hilfeGenutzt || b.praxisErneut
+        var text = ""
+        if let angabe {
+            klein = klein || angabe != .passt || (arbeit?.hilfen ?? 0) > 0
+            let wann = arbeit?.abruf == .nachPause ? " nach der Pause" : ""
+            text = "Deine Angabe zur zweiten Aufgabe\(wann) · «\(angabe.titel)» "
+        }
+        if !b.passt {
+            return (.einstieg, text + "Die Kontrollfrage der Station führte zu einer anderen Antwort.")
+        }
+        if klein {
+            return (.einstieg, text + "Die Antwort auf die Kontrollfrage der Station passte. Probiere die Idee an einem kleinen Beispiel aus.")
+        }
+        return (.knacknuss, text + "Die Antwort auf die Kontrollfrage der Station passte. Versuche jetzt eine andere Aufgabe und erkläre deinen Weg.")
+    }
+
     /// Eine geöffnete Zusatzfrage allein ändert die Tagesempfehlung nicht.
     /// Der ursprüngliche Vergleich bleibt auch bei einer später passenden
     /// Zusatzantwort erhalten.

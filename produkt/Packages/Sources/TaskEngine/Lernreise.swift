@@ -64,6 +64,7 @@ public struct Lernreise: Equatable, Sendable {
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
         case ausflugV1(Reisekanton, Int, Int, Ausflug.Schritt)
+        case lektionscheckV1(Reisekanton, Int, Int, String, Lektionsheft.Angabe, Int)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
@@ -93,6 +94,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var runde: Runde?
     public private(set) var verlauf = [Antwort]()
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
+    public private(set) var lektionen = Lektionsheft()
     public private(set) var album = Reisealbum()
     public private(set) var bildheft = Bildheft()
     public private(set) var tagesheft = Tagesheft()
@@ -214,6 +216,10 @@ public struct Lernreise: Equatable, Sendable {
         case .medienlaborV1(let id, let nr, let schritt):
             guard runde == nil, laborjournal.anwenden(id, ort: kanton, klasse: stufe, nummer: nr,
                                                       schritt: schritt, zeit: zeit) else { return false }
+        case .lektionscheckV1(let ort, let klasse, let stand, let id, let angabe, let hilfen):
+            guard runde == nil, ort == kanton, klasse == stufe,
+                  lektionen.übernehmen(angabe, id, hilfen, ort: ort, klasse: klasse, stand: stand, zeit: zeit)
+                else { return false }
         case .ausflugV1(let ort, let klasse, let revision, let schritt):
             guard runde == nil, ort == kanton, klasse == stufe,
                   album.anwenden(schritt, kanton: kanton, klasse: stufe, stand: revision, zeit: zeit)
@@ -387,6 +393,7 @@ public struct Lernreise: Equatable, Sendable {
         }
         // Freiheft erfasst bei eigenen Einträgen auch im flüchtigen Betrieb die Gerätezeit.
         if case .freiversuchV1 = aktion { } else { freiheft.gerätezeit(zeit) }
+        lektionen.gerätezeit(zeit)
         tagesheft.gerätezeit(zeit)
         jahresmappe.gerätezeit(zeit)
         zieljournal.gerätezeit(zeit)

@@ -1,0 +1,333 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct LektionsheftTests {
+    private let ziel = "ma-1-doppelt"
+    private let tag: Int64 = 86_400
+
+    private func eintragen(_ h: inout Lernreise, _ id: String, _ art: Lektionsheft.Angabe,
+                           _ zeit: Int64, hilfen: Int = 0) throws {
+        let a = Lernreise.Aktion.lektionscheckV1(h.kanton, h.stufe, h.lektionen.revision, id, art, hilfen)
+        try #require(h.anwenden(a, zeit: zeit) == true)
+    }
+
+    private func abweisen(_ h: inout Lernreise, _ a: Lernreise.Aktion, zeit: Int64 = 0) {
+        let alt = h
+        #expect(h.anwenden(a, zeit: zeit) == false)
+        #expect(h == alt)
+    }
+
+    private func vorschlag(_ h: Lernreise, _ zeit: Int64) throws -> Lektionsheft.Vorschlag {
+        try #require(h.lektionen.plan(h.kanton, h.stufe, jetzt: zeit).first { $0.id == ziel })
+    }
+
+    @Test func alleAktivenLektionenInBeidenKantonenUndSechsKlassen() throws {
+        var alle = Set<String>()
+        var h = Lernreise()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>()
+            for klasse in 1...6 {
+                if h.kanton != ort || h.stufe != klasse {
+                    try #require(h.anwenden(.profil(ort, klasse), zeit: 100) == true)
+                }
+                var ids = Set<String>()
+                for fach in ort.fächer(stufe: klasse) {
+                    let pfad = try #require(Lernpfad(fach: fach, stufe: klasse, kanton: ort))
+                    for l in pfad.abschnitte.flatMap(\.lektionen) {
+                        #expect(l.fach == fach && l.stufe == klasse)
+                        #expect(h.lektionen.aktiv(l, kanton: ort, klasse: klasse))
+                        #expect(!h.lektionen.aktiv(l, kanton: ort, klasse: klasse == 1 ? 2 : 1))
+                        #expect(hier.insert(l.id).inserted)
+                        ids.insert(l.id)
+                        try eintragen(&h, l.id, .ausprobieren, 100)
+                        let e = try #require(h.lektionen.letzter(ort, l.id))
+                        #expect(e.lektion == l && e.kanton == ort && e.id == h.lektionen.revision - 1)
+                    }
+                }
+                let plan = h.lektionen.plan(ort, klasse, jetzt: 100)
+                #expect(plan.count == ids.count && Set(plan.map(\.id)) == ids)
+            }
+            #expect(hier.count == 378)
+            alle.formUnion(hier)
+        }
+        #expect(alle.count == 390 && h.lektionen.revision == 756)
+        #expect(h.verlauf.isEmpty && h.kapitelnotizen.isEmpty && h.weiterlernen.isEmpty)
+    }
+
+    @Test func sprachbeginnUndRueckblickBleibenBeimPassendenSchuljahr() throws {
+        for ort in Reisekanton.allCases {
+            let andere: Reisekanton = ort == .luzern ? .bern : .luzern
+            let fach: Reisefach = ort == .luzern ? .englisch : .franzoesisch
+            var h = Lernreise()
+            for klasse in 3...4 {
+                try #require(h.anwenden(.profil(andere, klasse), zeit: 100) == true)
+                let seiten = Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: ort)
+                try #require(!seiten.isEmpty)
+                for l in seiten {
+                    #expect(!h.lektionen.aktiv(l, kanton: andere, klasse: klasse))
+                    abweisen(&h, .lektionscheckV1(andere, klasse, 0, l.id, .schritt, 1))
+                }
+            }
+            let start = try #require(Lernpfad(fach: fach, stufe: 5, kanton: andere))
+            #expect(start.einstieg.rückblick == nil)
+            let später = try #require(Lernpfad(fach: fach, stufe: 6, kanton: andere))
+            let vorjahr = try #require(später.einstieg.rückblick)
+            try #require(h.anwenden(.profil(andere, 6), zeit: 110) == true)
+            #expect(!h.lektionen.aktiv(vorjahr, kanton: andere, klasse: 6))
+            abweisen(&h, .lektionscheckV1(andere, 6, 0, vorjahr.id, .schritt, 1))
+            try #require(h.anwenden(.profil(andere, 5), zeit: 120) == true)
+            try eintragen(&h, vorjahr.id, .erklären, 130)
+            #expect(h.lektionen.letzter(andere, vorjahr.id)?.lektion == vorjahr)
+            #expect(h.lektionen.plan(andere, 6, jetzt: 130).isEmpty)
+            #expect(h.lektionen.letzter(ort, vorjahr.id) == nil)
+        }
+    }
+
+    @Test func archivseitenBleibenLesbarOhneAktiveAngabe() throws {
+        var archiv = Set<String>()
+        for klasse in 1...6 {
+            var h = Lernreise()
+            if klasse > 1 { try #require(h.anwenden(.profil(.luzern, klasse), zeit: 100) == true) }
+            let aktuell = Lernmaterial.themen(fach: .mathematik, stufe: klasse, kanton: .luzern)
+            for seed in Array(UInt64(0)..<128) + [UInt64.max] {
+                let karte = try #require(ReiseMathe.karte(stufe: klasse, seed: seed))
+                let l = try #require(Lernmaterial.zurKarte(karte))
+                guard !aktuell.contains(l), archiv.insert(l.id).inserted else { continue }
+                #expect(!h.lektionen.aktiv(l, kanton: .luzern, klasse: klasse))
+                abweisen(&h, .lektionscheckV1(.luzern, klasse, 0, l.id, .erklären, 0))
+            }
+        }
+        #expect(archiv.count == 10)
+    }
+
+    @Test func falscherStandOrtKlasseKennungHilfeOderZeitAendernNichts() throws {
+        var h = Lernreise()
+        let erste = Lernreise.Aktion.lektionscheckV1(.luzern, 1, 0, ziel, .schritt, 2)
+        for t: Int64 in [-1, 253_402_300_800] { abweisen(&h, erste, zeit: t) }
+        try #require(h.anwenden(erste, zeit: 100) == true)
+        let l = try #require(h.lektionen.einträge.first?.lektion)
+        let falsch = Lernlektion(id: l.id, fach: .deutsch, stufe: l.stufe, aufbau: l.aufbau,
+                                 titel: l.titel, wissen: l.wissen, beispiel: l.beispiel, versuchen: l.versuchen,
+                                 tipp: l.tipp, schritt: l.schritt, lösung: l.lösung, anwenden: l.anwenden,
+                                 vergleich: l.vergleich)
+        #expect(!h.lektionen.aktiv(falsch, kanton: .luzern, klasse: 1))
+        abweisen(&h, erste)
+        for stand in [Int.min, -1, 0, 2, Int.max] {
+            abweisen(&h, .lektionscheckV1(.luzern, 1, stand, "ma-1-summe", .beispiel, 0))
+        }
+        for anzahl in [-1, 4, Int.max] {
+            abweisen(&h, .lektionscheckV1(.luzern, 1, 1, ziel, .beispiel, anzahl))
+        }
+        for id in ["", "ma-2-doppelt", "modul-v1-A-" + ziel, "fremde-seite"] {
+            abweisen(&h, .lektionscheckV1(.luzern, 1, 1, id, .beispiel, 0))
+        }
+        abweisen(&h, .lektionscheckV1(.bern, 1, 1, ziel, .erklären, 0))
+        abweisen(&h, .lektionscheckV1(.luzern, 2, 1, "ma-2-doppelt", .erklären, 0))
+        #expect(try vorschlag(h, 100 + tag).fällig)
+    }
+
+    @Test func aufdeckenIstFreiwilligUndVeraendertKeineSpielwahl() throws {
+        var h = Lernreise()
+        let l = try #require(Lernmaterial.fachthemen(fach: .mathematik, stufe: 1, kanton: .luzern)
+            .first { $0.id == ziel })
+        let leer = h.bericht()
+        var seite = Lernseite()
+        seite.wechseln(.mitmachen)
+        for _ in 1...3 { seite.aufdecken() }
+        let hilfen = seite.hilfen
+        seite.wechseln(.selbst)
+        seite.aufdecken()
+        #expect(seite.lesestoff(l) == [l.anwenden, l.vergleich])
+        #expect(h.bericht() == leer && h.lektionen.einträge.isEmpty)
+        let a = Lernreise.Aktion.lektionscheckV1(.luzern, 1, 0, ziel, .ausprobieren, hilfen)
+        try #require(h.anwenden(.klassenmathe, zeit: 100) == true)
+        try #require(h.anwenden(.wählen(1), zeit: 101) == true)
+        abweisen(&h, a)
+        try #require(h.anwenden(.beenden, zeit: 102) == true)
+        let pause = try #require(h.pausen.first)
+        try #require(h.anwenden(.legewegV1(.öffnen(.start)), zeit: 103) == true)
+        abweisen(&h, a)
+        try #require(h.anwenden(.legewegV1(.schliessen), zeit: 104) == true)
+        try #require(h.anwenden(a, zeit: 105) == true)
+        #expect(h.lektionen.einträge.first?.hilfen == 3 && h.verlauf.isEmpty)
+        try #require(h.anwenden(.fortsetzen(pause.nummer), zeit: 106) == true)
+        #expect(h.runde == pause && h.runde?.wahl == 1 && h.runde?.abgabe == nil)
+    }
+
+    @Test func alleAngabenUndHilfestufenMitPassendemWiedereinstieg() throws {
+        let fälle: [(Lektionsheft.Angabe, Lernseite.Teil, String, Int)] = [
+            (.erklären, .selbst, "Pause", 3), (.schritt, .mitmachen, "Mitmachen", 1),
+            (.beispiel, .verstehen, "Verstehen", 1), (.ausprobieren, .selbst, "Selbst probieren", 1)
+        ]
+        let merkmale = ["Kein Tipp", "der Tipp geöffnet", "Tipp und ein Schritt", "Schritt und Lösungsweg"]
+        for (art, teil, wort, tage) in fälle {
+            #expect(art.einstieg == teil && art.vorschlag.contains(wort) && art.tage == tage)
+            for hilfen in 0...3 {
+                var h = Lernreise()
+                try eintragen(&h, ziel, art, 100, hilfen: hilfen)
+                let ab = 100 + Int64(tage) * tag
+                let vor = try vorschlag(h, ab - 1)
+                #expect(vor.termin == ab && !vor.fällig && vor.text.contains("vor dem Termin"))
+                let jetzt = try vorschlag(h, ab)
+                #expect(jetzt.fällig && jetzt.text.contains("jetzt dran"))
+                let e = jetzt.eintrag
+                #expect(e.angabe == art && e.hilfen == hilfen && e.hilfetext.contains(merkmale[hilfen]))
+                #expect(e.bericht.contains(art.text) && e.bericht.contains(e.hilfetext))
+                #expect(e.bericht.contains("nicht geprüft"))
+            }
+        }
+    }
+
+    @Test func frueheAngabeDarfDenTerminVerkuerzenAberNichtVerschieben() throws {
+        var h = Lernreise()
+        try eintragen(&h, ziel, .erklären, 100)
+        let früher = try #require(h.lektionen.letzter(.luzern, ziel))
+        try eintragen(&h, ziel, .schritt, 110, hilfen: 2)
+        try eintragen(&h, ziel, .erklären, 120)
+        let ab = 110 + tag
+        let p = try vorschlag(h, ab)
+        #expect(p.fällig && p.termin == ab && p.eintrag.zeit == 120)
+        #expect(h.lektionen.plan(.luzern, 1, jetzt: ab).count == 1)
+        try eintragen(&h, ziel, .erklären, ab)
+        #expect(try vorschlag(h, ab).termin == ab + 3 * tag)
+        #expect(h.lektionen.revision == 4 && h.lektionen.einträge.first == früher)
+        #expect(h.lektionen.einträge.map(\.hilfen) == [0, 2, 0, 0])
+    }
+
+    @Test func vorschlaegeOrdnenFaelligeUnklareUndSpaetereTermineJeProfil() throws {
+        var h = Lernreise()
+        try eintragen(&h, ziel, .erklären, 0)
+        try eintragen(&h, "ma-1-enten", .schritt, 100)
+        try eintragen(&h, "ma-1-summe", .schritt, 110)
+        try eintragen(&h, "ma-1-differenz", .beispiel, 110)
+        try eintragen(&h, "ma-1-ergänzen", .erklären, 120)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 130) == true)
+        try eintragen(&h, ziel, .schritt, 140)
+        let jetzt = tag + 110
+        let lu = h.lektionen.plan(.luzern, 1, jetzt: jetzt)
+        #expect(lu.map(\.id) == ["ma-1-enten", "ma-1-differenz", "ma-1-summe", ziel, "ma-1-ergänzen"])
+        #expect(lu.filter(\.fällig).count == 3)
+        #expect(h.lektionen.plan(.bern, 1, jetzt: jetzt).map(\.id) == [ziel])
+        #expect(h.lektionen.plan(.luzern, 2, jetzt: jetzt).isEmpty)
+        #expect(h.lektionen.letzter(.luzern, ziel)?.zeit == 0)
+        #expect(h.lektionen.letzter(.bern, ziel)?.zeit == 140)
+    }
+
+    @Test func uhrwechselAuchInAndererKlasseTrenntDieFristen() throws {
+        for wechsel: Int64 in [0, 90] {
+            var h = Lernreise()
+            try eintragen(&h, ziel, .beispiel, 100)
+            for zeit in [Int64.min, 0, 99, Int64.max] {
+                let p = try vorschlag(h, zeit)
+                #expect(!p.fällig && p.termin == nil && p.text.contains("unklar"))
+            }
+            try #require(h.anwenden(.profil(.bern, 2), zeit: wechsel) == true)
+            try #require(h.anwenden(.profil(.luzern, 1), zeit: 110) == true)
+            #expect(try vorschlag(h, tag + 100).termin == nil)
+            try eintragen(&h, ziel, .erklären, 120)
+            #expect(try vorschlag(h, 120).termin == 120 + 3 * tag)
+            #expect(h.lektionen.einträge.first?.zeit == 100)
+        }
+    }
+
+    @Test func letzteErreichbareFristBleibtAuchBeiFrueherAngabeErhalten() throws {
+        let maximum: Int64 = 253_402_300_799
+        for art in [Lektionsheft.Angabe.schritt, .erklären] {
+            let grenze = maximum - Int64(art.tage) * tag
+            var gültig = Lernreise()
+            try eintragen(&gültig, ziel, art, grenze)
+            #expect(try vorschlag(gültig, maximum - 1).termin == maximum)
+            try eintragen(&gültig, ziel, .erklären, grenze + 1)
+            #expect(try vorschlag(gültig, maximum).fällig)
+            var spät = Lernreise()
+            try eintragen(&spät, ziel, art, grenze + 1)
+            #expect(try vorschlag(spät, maximum).termin == nil)
+        }
+    }
+
+    @Test func berichtZeigtEigeneAngabenUndZeitOhneUebungstexte() throws {
+        var h = Lernreise()
+        try eintragen(&h, ziel, .schritt, 100, hilfen: 2)
+        try eintragen(&h, ziel, .ausprobieren, 0)
+        let anfang = try #require(h.lektionen.einträge.first)
+        let ende = try #require(h.lektionen.einträge.last)
+        let text = h.bericht()
+        let erste = try #require(text.range(of: anfang.bericht))
+        let zweite = try #require(text.range(of: ende.bericht))
+        #expect(erste.upperBound < zweite.lowerBound)
+        #expect(text[..<erste.lowerBound].contains("1970-01-01T00:01:40Z"))
+        #expect(text[erste.upperBound..<zweite.lowerBound].contains("Zeit offen"))
+        #expect(!text.contains("1970-01-01T00:00:00Z"))
+        let l = anfang.lektion
+        let daten = try JSONEncoder().encode(h.schritte)
+        let journal = String(decoding: daten, as: UTF8.self)
+        #expect(journal.contains("lektionscheckV1") && journal.contains(l.id))
+        for inhalt in [l.wissen, l.beispiel, l.versuchen, l.tipp, l.schritt, l.lösung, l.anwenden, l.vergleich] {
+            #expect(!text.contains(inhalt) && !journal.contains(inhalt))
+        }
+    }
+
+    private struct Ablage {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        func datei(_ profil: String) throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: profil) { $0.base64EncodedString() }
+        }
+
+        func weiter(_ h: inout Lernreise, _ profil: String, _ a: Lernreise.Aktion, _ zeit: Int64) throws {
+            var neu = h
+            try #require(neu.anwenden(a, zeit: zeit) == true)
+            try datei(profil).speichern(neu, nach: h)
+            h = try datei(profil).laden()
+            try #require(h == neu)
+            #expect(h.bericht() == neu.bericht())
+        }
+    }
+
+    @Test func neustartNachJedemSchrittUndLoeschungNurImGewaehltenProfil() async throws {
+        let a = Ablage()
+        defer { try? FileManager.default.removeItem(at: a.basis) }
+        var hase = Lernreise()
+        var vogel = Lernreise()
+        try a.weiter(&hase, "hase", .lektionscheckV1(.luzern, 1, 0, ziel, .schritt, 1), 100)
+        try a.weiter(&vogel, "vogel", .lektionscheckV1(.luzern, 1, 0, ziel, .erklären, 0), 120)
+        try a.weiter(&hase, "hase", .profil(.bern, 1), 99)
+        try a.weiter(&hase, "hase", .lektionscheckV1(.bern, 1, 1, ziel, .beispiel, 3), 130)
+        try a.weiter(&hase, "hase", .profil(.luzern, 1), 140)
+        #expect(try vorschlag(hase, 3 * tag + 120).termin == nil)
+        #expect(try vorschlag(vogel, 3 * tag + 120).fällig)
+        #expect(hase.lektionen.letzter(.bern, ziel)?.hilfen == 3)
+        #expect(hase.lektionen.letzter(.luzern, ziel)?.hilfen == 1)
+        let alt = try a.datei("hase")
+        let export = try await Reiseablage.gemeinsam.bericht(alt, erwartet: hase)
+        #expect(export == hase.bericht() && !export.contains("hase"))
+        try a.datei("hase").löschen(hase)
+        #expect(try a.datei("hase").laden() == Lernreise())
+        #expect(try a.datei("vogel").laden() == vogel)
+        #expect(throws: Reisespeicher.Fehler.geändert) { try alt.löschen(hase) }
+    }
+
+    @Test func aelteresJournalOhneLektionsangabeWirdErstBeimSpeichernErgaenzt() throws {
+        struct Hülle: Codable {
+            let daten: Data
+            let summe: String
+        }
+        let a = Ablage()
+        defer { try? FileManager.default.removeItem(at: a.basis) }
+        let datei = a.basis.appendingPathComponent("Lernreise/hase.json")
+        let alt = #"{"profil":"hase","schritte":[{"aktion":{"profil":{"_0":"Bern","_1":2}},"zeit":80}],"version":"lernreise-v1"}"#
+        let daten = Data(alt.utf8)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let roh = try encoder.encode(Hülle(daten: daten, summe: daten.base64EncodedString()))
+        try FileManager.default.createDirectory(at: datei.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try roh.write(to: datei)
+        var h = try a.datei("hase").laden()
+        #expect(try Data(contentsOf: datei) == roh)
+        #expect(h.lektionen.revision == 0 && h.kanton == .bern && h.stufe == 2)
+        let neu = Lernreise.Aktion.lektionscheckV1(.bern, 2, 0, "ma-2-doppelt", .erklären, 0)
+        try a.weiter(&h, "hase", neu, 120)
+        #expect(h.lektionen.revision == 1 && h.lektionen.letzter(.bern, "ma-2-doppelt")?.zeit == 120)
+        abweisen(&h, neu)
+    }
+}

@@ -57,6 +57,13 @@ public extension Lernreise {
                 zeilen.append(a.kartenstimme.bericht)
             }
         }
+        if !lektionen.einträge.isEmpty {
+            zeilen += ["", "Lektionschecks · Freiwillige Angaben nach dem Vergleich"]
+            for e in lektionen.einträge {
+                let datum = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
+                zeilen += ["", datum, e.bericht]
+            }
+        }
         if !reisen.isEmpty {
             zeilen += ["", "Nach Luzern · Spielpläne und bestätigte Wahlen",
                        "Die Halte und Zeiten sind erfunden. Alle Wege und Orte stehen auch mit Hilfe offen."]
@@ -133,8 +140,7 @@ public extension Lernreise {
         if !jahresmappe.blätter.isEmpty {
             zeilen += ["", "Jahresaufträge · Praktische Arbeit und getrennte Kontrollfrage"]
             for b in jahresmappe.blätter {
-                let zeit = b.abgabe ?? b.beginn
-                let datum = zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(zeit)))
+                let datum = b.zeitangabe { format.string(from: $0) }
                 zeilen += ["", (b.abgabe == nil ? "Beginn · " : "Abgabe · ") + datum, b.bericht]
             }
         }

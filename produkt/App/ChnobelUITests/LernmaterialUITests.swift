@@ -3025,6 +3025,35 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("geschichte-transfer", app).exists)
     }
 
+    @MainActor func testLektionscheckMitEigenerAngabeUndVerdecktemTippNachNeustart() {
+        let app = start()
+        XCTAssertFalse(element("lektionscheck-liste", app).exists)
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-thema-deutsch-1-reim-v1", app)
+        tippe("lernen-weiter", app)
+        tippe("lernen-hilfe", app)
+        XCTAssertTrue(element("lernen-hilfe-1", app).waitForExistence(timeout: 8))
+        tippe("lernen-weiter", app)
+        XCTAssertTrue(element("lernen-selbst", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("lektionscheck-schritt", app).exists)
+        tippe("lernen-vergleichen", app)
+        tippe("lektionscheck-schritt", app)
+        XCTAssertTrue(finde("lektionscheck-schritt", app).isSelected)
+        XCTAssertFalse(element("lektionscheck-gespeichert", app).exists)
+        tippe("lektionscheck-speichern", app)
+        XCTAssertTrue(finde("lektionscheck-gespeichert", app).label.contains("Schritt"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lektionscheck-liste", app)
+        tippe("lektionscheck-start-deutsch-1-reim-v1", app)
+        XCTAssertTrue(element("lernen-versuch", app).waitForExistence(timeout: 10))
+        XCTAssertFalse(element("lernen-hilfe-1", app).exists)
+        XCTAssertFalse(element("lernen-vergleich", app).exists)
+        XCTAssertFalse(element("lektionscheck-gespeichert", app).exists)
+    }
+
     @MainActor func testLearnFromLibraryBeforeStartingARound() {
         let app = start()
         tippe("lernreise-material", app)

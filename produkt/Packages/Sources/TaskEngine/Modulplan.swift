@@ -30,18 +30,18 @@ public struct Modulplan: Sendable {
         if zuletztÜbersprungen { return "Zuletzt übersprungen. Du kannst gleich einen anderen Fall probieren." }
         guard let tage else { return nil }
         guard fälligAb != nil else { return "Der Zeitabstand ist unklar. Du kannst frei üben." }
-        let dauer = tage == 1 ? "einem Tag" : "\(tage) Tagen"
         if fällig {
-            return "Zeit für eine neue Runde. Laut Geräteuhr " + (tage == 1 ? "ist mindestens ein Tag um." : "sind mindestens \(tage) Tage um.")
+            return "Der geplante Termin ist laut Geräteuhr erreicht. Du kannst eine neue Frage öffnen."
         }
-        return "Versuch es nach " + dauer + " Pause noch einmal. Du darfst auch jetzt üben."
+        let dauer = tage == 1 ? "ein Tag" : "\(tage) Tage"
+        return "Geplanter Abstand · " + dauer + ". Du kannst auch jetzt üben."
     }
 
-    init?(ziel: String, spuren: [Modulspur], heft: Lernreise, beginn: Int, jetzt: Int64) {
+    init?(ziel: String, spuren: [Modulspur], heft: Lernreise, beginn: Int, schrittAb: Int, jetzt: Int64) {
         let familie = Modulfrage.familie(ziel)
         guard familie.count == 3 else { return nil }
         var zuletzt = [String: Int]()
-        var eröffnet = [String: Int64]()
+        var vorigeAbgabe: Int64?
         var erstmals = Set<String>()
         var ausgelassen = 0
         var offen = false
@@ -51,7 +51,6 @@ public struct Modulplan: Sendable {
             // Auch bei einem Umzug bekannte Fragen zurückstellen. Die
             // Leistungsangaben und Fristen bleiben dagegen beim Kanton.
             if spur.art == .gezeigt {
-                if spur.kanton == heft.kanton { eröffnet[spur.id] = spur.zeit }
                 if zuletzt[spur.id] == nil { erstmals.insert(spur.id) }
                 else { erstmals.remove(spur.id) }
             }
@@ -68,6 +67,8 @@ public struct Modulplan: Sendable {
                 offen = false
                 guard heft.verlauf.indices.contains(index), heft.verlauf[index].karte.id == spur.id else { return nil }
                 let a = heft.verlauf[index]
+                let vorher = vorigeAbgabe
+                vorigeAbgabe = index < beginn ? nil : a.zeit
                 guard a.passt, !a.mitTipp else {
                     intervall = nil
                     termin = nil
@@ -83,8 +84,11 @@ public struct Modulplan: Sendable {
                 // nach der Pause verlängert den Abstand.
                 if let bis = termin {
                     // Eine lange offen liegende Frage ist kein neuer Versuch nach der Pause.
-                    guard let start = eröffnet[spur.id], start >= bis, start <= a.zeit else { continue }
-                    if erstmals.contains(spur.id) {
+                    guard let start = heft.ersteAnzeige(a, ab: schrittAb), start >= bis else { continue }
+                    // Die Frist bleibt beim frühen Üben bestehen. Der kurze
+                    // Abstand zur letzten Wahl darf sie nicht vergrössern.
+                    if erstmals.contains(spur.id), let vorher, let tage = intervall,
+                       start - vorher >= Int64(tage) * 86_400 {
                         intervall = intervall == 1 ? 3 : 7
                     }
                 } else { intervall = 1 }

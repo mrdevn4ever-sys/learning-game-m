@@ -280,7 +280,7 @@ struct LernreiseView: View {
                 }
                 Button("Behalten", role: .cancel) {}
             } message: {
-                Text("Alle Fächer, Pausen, Antworten, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+                Text("Alle Fächer, Pausen, Antworten, Lektionschecks, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -295,6 +295,15 @@ struct LernreiseView: View {
             }
     }
 
+    private var lektionszugang: Lektionszugang? {
+        guard heft.runde == nil, heft.legeweg == nil, sitzung == nil else { return nil }
+        return Lektionszugang(heft: heft.lektionen, kanton: heft.kanton, klasse: heft.stufe,
+                              beschäftigt: beschäftigt, bereit: status == .bereit) { aktion in
+            guard phase == .active, !beschäftigt, lernstart != nil else { return }
+            ändern(aktion)
+        }
+    }
+
     private var lernseiten: some View {
         dialoge
             .sheet(item: $lernstart) { start in
@@ -302,6 +311,7 @@ struct LernreiseView: View {
                 // im NavigationStack bleiben unabhängig von der Präsentation.
                 VStack(spacing: 0) {
                     LernmaterialView(start: start, kanton: heft.kanton, stufe: heft.stufe)
+                        .environment(\.lektionszugang, lektionszugang)
                         .environment(\.schreibrahmen, schreibrahmen)
                     Divider()
                     HStack {
@@ -310,11 +320,13 @@ struct LernreiseView: View {
                             Label("Schliessen", systemImage: "xmark.circle")
                                 .font(.headline).frame(minHeight: 44)
                         }
+                        .disabled(beschäftigt)
                         .accessibilityIdentifier("lernen-schliessen")
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 4)
                 }
+                .interactiveDismissDisabled(beschäftigt)
                 .presentationDetents([.large])
             }
             .sheet(item: $stationen) { wahl in
@@ -523,6 +535,12 @@ struct LernreiseView: View {
                 .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
                 .disabled(beschäftigt || phase != .active)
             zielknopf
+            Lektionsliste(heft: heft) { eintrag in
+                stoppen()
+                lernstart = .wiedersehen(eintrag)
+            }
+            .id("checks-\(heft.kanton.rawValue)-\(heft.stufe)")
+            .disabled(beschäftigt || phase != .active)
             reiseknopf
             Button {
                 stoppen()
@@ -733,6 +751,7 @@ struct LernreiseView: View {
                     }
                 }
             }
+            Lektionsbericht(heft: heft.lektionen)
             Bildbericht(heft: heft.bildheft)
             FragequellenView()
             BildquellenView()
@@ -787,7 +806,7 @@ struct LernreiseView: View {
             }
             Divider()
             Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Ausflügen auch Tipps und gespeicherte Reiseseiten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, eigene Lektionsangaben mit Datum und geöffneten Hilfen, bei den Ausflügen auch Tipps und gespeicherte Reiseseiten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                 .font(.body)
             if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                 Button("Bericht sichern") { geschützt(.exportieren) }
@@ -1817,6 +1836,100 @@ private struct Luzernfahrt: View {
                         .background(.background, in: RoundedRectangle(cornerRadius: 15))
                 }
             }
+        }
+    }
+}
+
+@MainActor
+private struct Lektionsliste: View {
+    let heft: Lernreise
+    let öffnen: (Lektionsheft.Eintrag) -> Void
+    @State private var offen = false
+    @State private var anzahl = 5
+
+    var body: some View {
+        if heft.lektionen.revision > 0 {
+            TimelineView(.periodic(from: .now, by: 60)) { zeit in
+                let liste = heft.lektionen.plan(heft.kanton, heft.stufe, jetzt: Int64(zeit.date.timeIntervalSince1970))
+                if !liste.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Button {
+                            offen.toggle()
+                            anzahl = 5
+                        } label: {
+                            Label("Meine Lektionschecks · \(liste.count)",
+                                  systemImage: offen ? "chevron.up" : "bookmark")
+                                .multilineTextAlignment(.leading).font(.headline).frame(minHeight: 44)
+                        }
+                        .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+                        .accessibilityIdentifier("lektionscheck-liste")
+                        if let erste = liste.first, erste.fällig {
+                            Text("Jetzt wiederholen · " + erste.eintrag.lektion.titel).font(.headline)
+                        }
+                        if offen {
+                            Text("Hier steht deine letzte Angabe zu jeder Seite. Du kannst jederzeit üben. Die Tipps sind beim Start wieder zu.")
+                            ForEach(liste.prefix(anzahl)) { punkt in
+                                vorschlag(punkt)
+                            }
+                            if anzahl < liste.count {
+                                Button("Weitere Seiten zeigen") { anzahl += 5 }
+                                    .frame(minHeight: 44).accessibilityIdentifier("lektionscheck-mehr")
+                            }
+                        }
+                    }
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.background, in: RoundedRectangle(cornerRadius: 18))
+                    .privacySensitive()
+                }
+            }
+        }
+    }
+
+    private func vorschlag(_ punkt: Lektionsheft.Vorschlag) -> some View {
+        let e = punkt.eintrag
+        return VStack(alignment: .leading, spacing: 8) {
+            Divider()
+            Text(e.lektion.fach.titel + " · " + e.lektion.titel)
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            Text("Deine Angabe · " + e.angabe.text)
+            Text(e.angabe.vorschlag)
+            if let ab = punkt.termin {
+                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab)).formatted())
+                    .font(.callout)
+            }
+            Text(punkt.text).font(.callout)
+            Button {
+                öffnen(e)
+            } label: {
+                Label(e.angabe.einstieg.titel, systemImage: "book")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .accessibilityLabel(e.angabe.einstieg.titel + " · " + e.lektion.titel)
+            .accessibilityIdentifier("lektionscheck-start-" + punkt.id)
+            .buttonStyle(.bordered)
+        }
+    }
+}
+
+@MainActor
+private struct Lektionsbericht: View {
+    let heft: Lektionsheft
+    var body: some View {
+        if !heft.einträge.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Lektionschecks · \(heft.revision)").font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Freiwillige Angaben nach dem Vergleich. Sie verändern das Ergebnis der Lernfragen nicht.")
+                if heft.revision > 20 { Text("Hier siehst du die letzten 20. Im Export stehen alle Einträge.") }
+                ForEach(heft.einträge.suffix(20).reversed()) { e in
+                    Divider()
+                    if e.zeit > 0 {
+                        Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted())
+                    } else {
+                        Text("Zeit offen")
+                    }
+                    Text(e.bericht)
+                }
+            }.privacySensitive()
         }
     }
 }

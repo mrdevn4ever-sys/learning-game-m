@@ -32,6 +32,7 @@ public struct Tagesheft: Sendable, Equatable {
         public fileprivate(set) var ende: Int64?
         public fileprivate(set) var angabe: Angabe?
         fileprivate let epoche: Int
+        fileprivate var beibehaltenerTermin: Int64?
         public var aufgabe: String { weg.aufgabe(id.art) }
         public var beispiel: String { weg.beispiel(id.art) }
         public var status: String {
@@ -83,7 +84,8 @@ public struct Tagesheft: Sendable, Equatable {
         guard let ende = b.ende, let wert = b.angabe, b.beginn > 0, b.epoche == epoche,
               letzterEintrag(b.id.ort, ziel: b.id.ziel) == b,
               (1...253_402_300_799).contains(jetzt), ende > 0, jetzt >= (zeit ?? ende) else { return nil }
-        let ab = ende + (wert == .erklärt ? 259_200 : 86_400)
+        let neu = ende + (wert == .erklärt ? 259_200 : 86_400)
+        let ab = min(neu, b.beibehaltenerTermin ?? neu)
         return ab <= 253_402_300_799 ? ab : nil
     }
 
@@ -115,6 +117,12 @@ public struct Tagesheft: Sendable, Equatable {
             break
         case .einschätzen(let wert):
             guard blätter[i].vergleich else { return false }
+            // Erst ein ab dem Termin begonnenes Blatt löst die Erinnerung
+            // ab. Eine frühere Einschätzung kann die Frist nur verkürzen.
+            if let vorher = letzterEintrag(ort, ziel: id.ziel),
+               let ab = termin(vorher, jetzt: t), blätter[i].beginn < ab {
+                blätter[i].beibehaltenerTermin = ab
+            }
             blätter[i].angabe = wert
             zuletzt[Bezug(ort: ort, ziel: id.ziel)] = i
         }

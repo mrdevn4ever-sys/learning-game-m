@@ -70,7 +70,7 @@ public extension Zielblick {
             if s.lesefassung { infos.append("Lesefassung geöffnet.") }
             infos.append(b.zweite.beschreibung)
             liste.append(Eintrag(id: "station", titel: "Verbundene Station · " + s.station.titel,
-                frage: s.station.frage, ergebnis: b.ergebnis, hilfen: infos.joined(separator: " "),
+                frage: s.fragestellung, ergebnis: b.ergebnis, hilfen: infos.joined(separator: " "),
                 grenze: "Hier zählt nur die Kontrollfrage der Station. Sie gehört zu einem verwandten Thema.",
                 zeit: b.zeit))
         }
