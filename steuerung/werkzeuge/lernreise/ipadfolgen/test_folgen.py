@@ -1,0 +1,167 @@
+"""Echtes Quellinventar, synthetische Ergebnisbäume und lokale Testprozesse."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+from beleg import TON, ergebnis, lesen, sammeln, tonpruefung
+from lauf import befehl, beobachten
+from plan import (ANZAHL, FOLGEN, GRUPPEN, LESETIPP, REGISTRIERT, filterliste,
+                  inventory, kennzahlen, verteilen)
+
+IPAD = "00000001-2222-3333-4444-555555555555"
+KONTEXT = ("a" * 40, "234", "1")
+START = "Test Case '-[ChnobelUITests.ReiseheftUITests testReadingHintReportsTwoPlaybackStarts]' "
+TEXT = START + "started.\n" + TON + "\n" + START + "passed (12.0 seconds)."
+
+
+def probe(folge):
+    zeilen = [r for g in GRUPPEN for r in folge[g]["definitions"]]
+    summary = {"totalTestCount": len(zeilen), "passedTests": len(zeilen),
+               "failedTests": 0, "skippedTests": 0, "expectedFailures": 0,
+               "result": "Passed", "testFailures": [],
+               "devicesAndConfigurations": [{"device": {"deviceId": IPAD}}]}
+    faelle = [{"nodeType": "Test Case", "name": r["id"] + "()",
+               "nodeIdentifier": r["id"].replace(".", "/"), "result": "Passed"}
+              for r in zeilen]
+    text = TEXT if LESETIPP in [r["id"] for r in zeilen] else ""
+    return [summary, {"testNodes": faelle}, text]
+
+
+class Folgen(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.daten = inventory()
+        cls.folgen = verteilen(cls.daten)
+        cls.jobs = {}
+        for nr, f in enumerate(cls.folgen, 1):
+            beleg = ergebnis(nr, f, KONTEXT, IPAD, 0, *probe(f))
+            cls.jobs[f"folge{nr}"] = {"result": "success", "outputs": {"beleg": json.dumps(beleg)}}
+
+    def test_gesamt(self):
+        self.assertEqual(sammeln(self.daten, KONTEXT, self.jobs), {g: ANZAHL[g] for g in GRUPPEN})
+
+    def test_last(self):
+        zahlen = list(kennzahlen(self.folgen))
+        self.assertEqual(len(zahlen), FOLGEN)
+        self.assertEqual(sum(z["mitFehler"] for z in zahlen), 11)
+        self.assertEqual(sum(z["mitAbbruch"] for z in zahlen), 2)
+        self.assertEqual(sum(z["mitZeit"] for z in zahlen), 69)
+        self.assertEqual(sum(z["lesetipp"] for z in zahlen), 1)
+        self.assertTrue(all(z["nativ"] >= 5 and 14 <= z["ui"] <= 24 for z in zahlen))
+        self.assertTrue(all(z["mitFehler"] <= 2 and z["mitAbbruch"] <= 1 for z in zahlen))
+
+    def test_filter_unabhaengig_aufloesen(self):
+        for f in self.folgen:
+            ist = []
+            for opt in filterliste(f):
+                self.assertTrue(opt.startswith("-only-testing:"))
+                name = opt.split(":", 1)[1].replace("/", ".")
+                self.assertEqual(name.startswith("ChnobelTests."), name.endswith("()"))
+                for g in GRUPPEN:
+                    for r in self.daten[g]["definitions"]:
+                        if r["id"] == name.removesuffix("()") or (
+                                name == REGISTRIERT and r["suite"] == "Phase0UITests"):
+                            ist.append(r["id"])
+            self.assertCountEqual(ist, [r["id"] for g in GRUPPEN for r in f[g]["definitions"]])
+
+    def test_aenderung_an_definition_bei_gleicher_anzahl(self):
+        for g in ANZAHL:
+            falsch = deepcopy(self.daten)
+            falsch[g]["definitions"][0]["definitionSha256"] = "0" * 64
+            with self.assertRaises(ValueError):
+                verteilen(falsch)
+
+    def test_abbruch_und_auslassung(self):
+        for art in ("cancelled", "failure", "skipped", None):
+            jobs = deepcopy(self.jobs)
+            if art:
+                jobs["folge1"]["result"] = art
+            else:
+                del jobs["folge1"]
+            with self.assertRaises(ValueError):
+                sammeln(self.daten, KONTEXT, jobs)
+
+    def test_fremde_teile(self):
+        for position in range(3):
+            falsch = list(KONTEXT)
+            falsch[position] = ("f" * 40, "888", "3")[position]
+            with self.assertRaises(ValueError):
+                sammeln(self.daten, falsch, self.jobs)
+        with self.assertRaises(ValueError):
+            sammeln(self.daten, KONTEXT, {**self.jobs, "folge2": self.jobs["folge1"]})
+        with self.assertRaises(ValueError):
+            sammeln(self.daten, KONTEXT, {**self.jobs, "folge0": self.jobs["folge1"]})
+
+    def test_einzelvertauschungen(self):
+        for g in GRUPPEN:
+            for art in ("tausch", "doppelt", "fremd"):
+                jobs = deepcopy(self.jobs)
+                a, b = [lesen(jobs[k]["outputs"]["beleg"]) for k in ("folge1", "folge2")]
+                x, y = a["ids"][g], b["ids"][g]
+                if art == "tausch":
+                    x[0], y[0] = y[0], x[0]
+                else:
+                    x[0] = x[1] if art == "doppelt" else "Fremder.Fall"
+                for i, teil in enumerate((a, b), 1):
+                    jobs[f"folge{i}"]["outputs"]["beleg"] = json.dumps(teil)
+                with self.assertRaises(ValueError):
+                    sammeln(self.daten, KONTEXT, jobs)
+
+    def test_doppelte_json_felder(self):
+        with self.assertRaises(ValueError):
+            lesen('{"folge1":{"result":"failure","result":"success"}}')
+
+    def test_falsches_xcode_ergebnis(self):
+        f = self.folgen[0]
+        for feld, wert in [("failedTests", 1), ("passedTests", True), ("expectedFailures", 1),
+                           ("skippedTests", 1), ("warningCount", 1), ("result", "Failed"),
+                           ("devicesAndConfigurations", []), ("testFailures", [{}])]:
+            s, b, p = probe(f)
+            s[feld] = wert
+            with self.assertRaises(ValueError):
+                ergebnis(1, f, KONTEXT, IPAD, 0, s, b, p)
+        with self.assertRaises(ValueError):
+            ergebnis(1, f, KONTEXT, "8" + IPAD[1:], 0, *probe(f))
+        with self.assertRaises(ValueError):
+            ergebnis(1, f, KONTEXT, IPAD, 65, *probe(f))
+
+    def test_baum_und_warnung(self):
+        f = self.folgen[0]
+        for aenderung in ({"result": "Skipped"}, {"nodeIdentifier": "Fremder.Fall"},
+                          {"children": [{"nodeType": "Runtime Warning", "name": "Main Thread"}]}):
+            s, b, p = probe(f)
+            b["testNodes"][0].update(aenderung)
+            with self.assertRaises(ValueError):
+                ergebnis(1, f, KONTEXT, IPAD, 0, s, b, p)
+
+    def test_ton_nur_im_richtigen_fall(self):
+        tonpruefung(TEXT, True)
+        for falsch in ("", TON, TEXT + TEXT, TEXT.replace(TON, "Lesetipp ohne installierte Stimme."),
+                       TEXT.replace("passed", "failed"), TEXT.replace("Reports", "Unbekannt")):
+            with self.assertRaises(ValueError):
+                tonpruefung(falsch, True)
+        with self.assertRaises(ValueError):
+            tonpruefung(TEXT, False)
+
+    def test_vorhandene_ausgabe_abweisen(self):
+        with tempfile.TemporaryDirectory() as pfad:
+            t = Path(pfad)
+            f = self.folgen[0]
+            with self.assertRaises(ValueError):
+                befehl(f, IPAD, t)
+            (t / "DerivedData").mkdir()
+            self.assertEqual(befehl(f, IPAD, t)[-1], "test-without-building")
+            (t / "gruppe.xcresult").mkdir()
+            with self.assertRaises(ValueError):
+                befehl(f, IPAD, t)
+
+    def test_prozessausgang(self):
+        self.assertEqual(beobachten([sys.executable, "-c", "print('Zeile');exit(65)"], 5),
+                         (65, "Zeile\n"))
+
+    def test_stillstand_stoppt_echten_unterprozess(self):
+        with self.assertRaises(TimeoutError):
+            beobachten([sys.executable, "-c", "import time;print('Start',flush=True);time.sleep(9)"], 0.5)
