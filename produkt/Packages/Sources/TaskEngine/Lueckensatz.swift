@@ -91,7 +91,7 @@ public enum Schreibstelle {
 /// Eine lokale Übung nach dem ersten Vergleich. Es gibt bewusst keine
 /// Aktion für das Reiseheft und keinen Rückschluss auf selbstständiges Können.
 public struct Lückenrunde: Equatable, Sendable {
-    public enum Abschluss: Equatable, Sendable { case gleich, nachgeschaut }
+    public enum Abschluss: Equatable, Sendable { case gleich, anders, nachgeschaut }
     public let satz: Lückensatz?
     public let ziel, auftrag, tipp: String
     public let sprache: Reisefach
@@ -138,6 +138,16 @@ public struct Lückenrunde: Equatable, Sendable {
         return anzahl + " im Beispiel. Es beginnt mit «" + String(ziel.prefix(1)) + "»."
     }
 
+    public var variante: Lückenvariante? {
+        guard ende == .anders, let satz else { return nil }
+        return Lückenvariante.für(satz)
+    }
+
+    public var weitererSatz: String? {
+        guard let satz, let variante else { return nil }
+        return satz.davor + variante.alternative + satz.danach
+    }
+
     public var lesetext: String { satz?.beispiel ?? ziel }
     public var titel: String { satz == nil ? "Noch einmal aus dem Kopf" : "Setze den Ausdruck ein" }
 
@@ -160,11 +170,22 @@ public struct Lückenrunde: Equatable, Sendable {
         if Lernstation.schreibform(text) == Lernstation.schreibform(ziel) {
             ende = .gleich
             hinweis = nil
-        } else if let satz, Lernstation.schreibform(text) == Lernstation.schreibform(satz.beispiel) {
+        } else if let satz, let v = Lückenvariante.für(satz),
+                  Lernstation.schreibform(text) == Lernstation.schreibform(v.alternative) {
+            ende = .anders
+            hinweis = nil
+        } else if let satz, ganz(text, in: satz) {
             hinweis = "Du hast den ganzen Beispielsatz geschrieben. Trage nur den Teil für die Lücke ein."
         } else {
             hinweis = Schreibstelle.hinweis(text, ziel: ziel)
         }
+    }
+
+    private func ganz(_ text: String, in l: Lückensatz) -> Bool {
+        let ganz = Lernstation.schreibform(text)
+        if ganz == Lernstation.schreibform(l.beispiel) { return true }
+        guard let v = Lückenvariante.für(l) else { return false }
+        return ganz == Lernstation.schreibform(l.davor + v.alternative + l.danach)
     }
 
     public mutating func zeigen() {

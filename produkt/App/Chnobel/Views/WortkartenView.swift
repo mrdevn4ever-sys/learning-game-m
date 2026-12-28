@@ -380,7 +380,7 @@ private struct Nachversuch: View {
     }
 
     @ViewBuilder private func auflösung(_ ende: Lückenrunde.Abschluss) -> some View {
-        Text(ende == .gleich ? "Der Wortlaut stimmt jetzt mit dem Beispiel überein." : "Du hast das Beispiel geöffnet.")
+        Text(rückmeldung(ende))
             .font(.headline).id("ende").accessibilityFocused($fokus, equals: "ende")
             .accessibilityIdentifier("nachversuch-ergebnis")
         if !eingabe.isEmpty {
@@ -388,16 +388,20 @@ private struct Nachversuch: View {
             Text(eingabe).environment(\.locale, runde.sprache.sprachort)
         }
         if runde.hilfen > 0 { Text(runde.hilfen == 1 ? "Ein Tipp geöffnet" : "Zwei Tipps geöffnet") }
+        if ende == .anders { Text("Mit dem Ausdruck der Karte").font(.headline) }
         Text(runde.lesetext).font(.title2.bold()).environment(\.locale, runde.sprache.sprachort)
             .accessibilityIdentifier("nachversuch-beispiel")
-        Button("Beispiel hören") {
-            guard phase == .active else { return }
-            guard let stimme else { status = "Keine passende Stimme. Lies das Beispiel selbst."; return }
-            guard !ton.bearbeitet(runde.lesetext, stimmenID: stimme) else { return }
-            status = "Ton wird vorbereitet …"
-            ton.sprich(runde.lesetext, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
-                       fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })
-        }.disabled(!geprüft).accessibilityIdentifier("nachversuch-ton")
+        Button("Beispiel hören") { lies(runde.lesetext) }
+            .disabled(!geprüft).accessibilityIdentifier("nachversuch-ton")
+        if let v = runde.variante, let beispiel = runde.weitererSatz {
+            Text("Mit deinem Ausdruck").font(.headline)
+            Text(beispiel).font(.title2.bold()).environment(\.locale, runde.sprache.sprachort)
+                .accessibilityIdentifier("nachversuch-variante")
+            Button("Zweite Fassung hören") { lies(beispiel) }
+                .disabled(!geprüft).accessibilityIdentifier("nachversuch-variante-ton")
+            Text(v.vergleich).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("nachversuch-unterschied")
+        }
         if !status.isEmpty {
             Text(status)
             Button("Ton stoppen") { stoppen() }
@@ -406,6 +410,23 @@ private struct Nachversuch: View {
             Button("Zum Satzpaar") { stoppen(); weiter() }
                 .accessibilityIdentifier("nachversuch-satzbau")
         }
+    }
+
+    private func rückmeldung(_ ende: Lückenrunde.Abschluss) -> String {
+        switch ende {
+        case .gleich: "Der Wortlaut stimmt jetzt mit dem Beispiel überein."
+        case .anders: "Dein Ausdruck steht in unserem zweiten Beispiel. Vergleiche beide Sätze."
+        case .nachgeschaut: "Du hast das Beispiel geöffnet."
+        }
+    }
+
+    private func lies(_ text: String) {
+        guard phase == .active else { return }
+        guard let stimme else { status = "Keine passende Stimme. Lies das Beispiel selbst."; return }
+        guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
+        status = "Ton wird vorbereitet …"
+        ton.sprich(text, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
+                   fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })
     }
 
     private func stoppen() { ton.stoppe(); status = ""; schreibt = false }

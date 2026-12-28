@@ -130,6 +130,30 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("wort-rueckmeldung", "Nachschauen", app)
     }
 
+    @MainActor func testAndereWendungZeigtZweiFassungenUndErklaerung() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["6. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["6. Klasse"].tap()
+        tippe("lernreise-englisch", app)
+        tippe("sprache-wortschatz", app)
+        eingeben("wort-suche", "by mistake", app)
+        tippe("wort-FS1E.2.A.1.c", app)
+        tippe("wort-aufdecken", app)
+        tippe("wort-luecke", app)
+        XCTAssertTrue(finde("nachversuch-text", app).exists)
+        XCTAssertFalse(element("nachversuch-variante", app).exists)
+        eingeben("nachversuch-text", "by accident", app)
+        tippe("nachversuch-pruefen", app)
+        warteAufText("nachversuch-ergebnis", "zweiten Beispiel", app)
+        warteAufText("nachversuch-beispiel", "by mistake", app)
+        warteAufText("nachversuch-variante", "by accident", app)
+        warteAufText("nachversuch-unterschied", "Versehen", app)
+        XCTAssertTrue(finde("nachversuch-variante-ton", app).exists)
+        tippe("nachversuch-zurueck", app)
+        warteAufText("wort-rueckmeldung", "Nachschauen", app)
+    }
+
     @MainActor func testDirekteFrageMitQuelleSchliessenUndNeuOeffnen() {
         let app = start()
         tippe("lernreise-suche", app)

@@ -75,3 +75,21 @@ class Luecken(unittest.TestCase):
                                ("satz", z["satz"].replace("]", "")), ("deutsch", "")]:
                 with self.assertRaises(ValueError):
                     pruefen({**z, feld: wert}, k, self.alt)
+
+    def test_varianten_nur_an_der_passenden_stelle(self):
+        varianten = json.loads((KATALOG.parent / "lueckenvarianten-v1.json").read_text(encoding="utf-8"))
+        block, = re.findall(r'#"""(.*?)"""#', (SWIFT.parent / "Lueckenvarianten.swift").read_text(encoding="utf-8"), re.S)
+        self.assertEqual(json.loads(block), varianten)
+        self.assertEqual(len(varianten), 50)
+        self.assertEqual(len({z["code"] for z in varianten}), 50)
+        alle = {z["code"]: z for z in self.daten}
+        sätze = set(self.alt)
+        sätze.update(norm(z["satz"].replace("[", "").replace("]", "")) for z in self.daten)
+        for v in varianten:
+            k = alle[v["code"]]
+            self.assertEqual(k["satz"], v["satz"])
+            self.assertNotIn(norm(v["alternative"]), norm(k["tipp"]))
+            self.assertTrue(20 <= len(v["vergleich"]) <= 180)
+            self.assertFalse(re.search(r"[\[\]\t\n\r<>]", v["alternative"]+v["vergleich"]))
+            sätze.add(norm(re.sub(r"\[.*?\]", v["alternative"], k["satz"])))
+        self.assertEqual(len(sätze), 794)

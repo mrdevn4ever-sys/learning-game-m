@@ -265,4 +265,342 @@ struct LueckensatzTests {
         let ok = j.eintragen(zweiter, ort: .luzern, klasse: 3, nummer: 2, zeit: 101)
         #expect(ok && j.bestätigt(zweiter, an: 1, ort: .luzern, klasse: 3))
     }
+
+    @Test func nebenformenGeltenNurFuerIhrenSatzUndMachenKeinenErstversuch() throws {
+        var anzahl = 0
+        var formen = Set<String>()
+        for s in Lernstation.wortschatz {
+            let l = try #require(Lückensatz.finden(s.code))
+            guard let v = Lückenvariante.für(l) else { continue }
+            anzahl += 1
+            var r = Lückenrunde(l)
+            #expect(r.variante == nil && r.weitererSatz == nil)
+            r.vergleichen(v.alternative.replacingOccurrences(of: "’", with: "'"))
+            #expect(r.ende == .anders && r.variante == v && r.hinweis == nil)
+            let ganz = try #require(r.weitererSatz)
+            #expect(ganz == l.davor + v.alternative + l.danach)
+            #expect(ganz != l.beispiel && !v.vergleich.isEmpty)
+            formen.insert(ganz)
+            let vor = r
+            r.zeigen()
+            r.vergleichen(l.ausdruck)
+            #expect(r == vor)
+            var wort = Lückenrunde(s, richtung: .schreiben, abgleich: .aufgedeckt)
+            wort.vergleichen(v.alternative)
+            #expect(wort.ende == nil && wort.variante == nil)
+        }
+        #expect(anzahl == 50 && formen.count == 50)
+    }
+
+    @Test func alleFuenfzigVariantenGegenJedeFremdeLuecke() throws {
+        let werte = Lernstation.wortschatz.compactMap { Lückensatz.finden($0.code) }
+        let varianten = werte.compactMap { Lückenvariante.für($0) }
+        var geprüft = 0, fremd = 0
+        for v in varianten {
+            for l in werte where v.code != l.code {
+                var r = Lückenrunde(l)
+                r.vergleichen(v.alternative)
+                if r.ende == .anders || r.variante != nil { fremd += 1 }
+                if r.ende == .gleich && Lernstation.schreibform(v.alternative) != Lernstation.schreibform(l.ausdruck) {
+                    Issue.record("Fremde Bestätigung in " + l.code)
+                }
+                geprüft += 1
+            }
+        }
+        #expect(geprüft == 12_350 && fremd == 0)
+    }
+
+    @Test func zusaetzeVerneinungUndVollsatzErhaltenKeineBestaetigung() throws {
+        var geprüft = 0
+        for s in Lernstation.wortschatz {
+            let l = try #require(Lückensatz.finden(s.code))
+            guard let v = Lückenvariante.für(l) else { continue }
+            var r = Lückenrunde(l)
+            for fremd in [v.alternative + " Privatwort", "not " + v.alternative,
+                          "ne " + v.alternative + " pas", l.davor + v.alternative + l.danach] {
+                r.vergleichen(fremd)
+                #expect(r.ende == nil && r.variante == nil && r.hinweis != nil)
+                geprüft += 1
+            }
+            #expect(r.hinweis?.contains("ganzen Beispielsatz") == true)
+            r.zeigen()
+            #expect(r.ende == .nachgeschaut && r.weitererSatz == nil)
+        }
+        #expect(geprüft == 200)
+    }
+
+    @Test func manipulierterKontextOderGleicherAusdruckBleibtGesperrt() {
+        let roh = Lückenvariante.daten
+        for falsch in [roh.replacingOccurrences(of: "[by mistake]", with: "[by accident]"),
+                       roh.replacingOccurrences(of: "by accident", with: "by mistake"),
+                       roh.replacingOccurrences(of: "by accident", with: ""),
+                       roh.replacingOccurrences(of: "FS1E.2.A.1.c", with: "ausserhalb"), "[]"] {
+            #expect(falsch != roh && Lückenvariante.lesen(falsch).isEmpty)
+        }
+    }
+
+    @Test func offeneAntwortenAusDreiGetrenntenDurchgaengenVorDerErweiterung() throws {
+        // Bei der Erhebung waren nur Lücke, Übersetzung und Hinweis sichtbar.
+        // Die Daten sind jetzt bekannt. Dies ist eine Regression, kein neuer Blindtest.
+        let antworten: [String: String] = [
+            "FS1E.1.A.1.a": "Touch",
+            "FS1E.1.A.1.b": "pick up",
+            "FS1E.1.A.1.c": "instead",
+            "FS1E.1.A.2.a": "a warm bed",
+            "FS1E.1.B.1.a": "wings",
+            "FS1E.1.B.1.b": "guitar",
+            "FS1E.1.B.1.c": "after lunch",
+            "FS1E.1.C.1.a": "three balls",
+            "FS1E.2.A.1.a": "Friday",
+            "FS1E.2.A.1.b": "grapes",
+            "FS1E.2.A.1.c": "by mistake",
+            "FS1E.2.A.2.a": "hat",
+            "FS1E.2.A.2.b": "on board",
+            "FS1E.2.B.1.a": "red tent",
+            "FS1E.2.B.1.b": "The little robot",
+            "FS1E.2.B.1.c": "tracks",
+            "FS1E.2.C.1.a": "at the door",
+            "FS1E.3.A.1.a": "apple juice",
+            "FS1E.3.A.1.b": "cap",
+            "FS1E.3.A.1.c": "I’m looking for",
+            "FS1E.3.B.1.a": "a ruler",
+            "FS1E.3.B.1.b": "eggs",
+            "FS1E.3.B.1.c": "a long tail",
+            "FS1E.3.B.2.a": "snails",
+            "FS1E.3.B.2.b": "Thunder rumbles",
+            "FS1E.3.C.1.a": "again",
+            "FS1E.3.C.1.b": "next to",
+            "FS1E.3.C.1.c": "I mean",
+            "FS1E.3.D.1.a": "art class",
+            "FS1E.4.A.1.a": "a bag",
+            "FS1E.4.A.1.b": "two compartments",
+            "FS1E.4.A.2.a": "down",
+            "FS1E.4.B.1.a": "I see",
+            "FS1E.4.B.1.b": "tree house",
+            "FS1E.4.C.1.a": "What do we need",
+            "FS1E.5.A.1.a": "Please come in",
+            "FS1E.5.A.2.a": "Good evening",
+            "FS1E.5.B.1.a": "my turn",
+            "FS1E.5.B.1.b": "Would you like",
+            "FS1E.5.B.2.a": "a pair of gloves",
+            "FS1E.5.B.2.b": "pick the beans",
+            "FS1E.5.C.1.a": "Sit down",
+            "FS1E.5.C.1.b": "is carrying",
+            "FS1E.5.C.2.a": "thin",
+            "FS1E.5.C.2.b": "You found it",
+            "FS1E.5.C.2.c": "bright light",
+            "FS1E.5.D.1.a": "one star",
+            "FS1E.5.D.1.b": "by the door",
+            "FS1E.5.D.2.a": "three stars",
+            "FS1E.5.E.1.a": "yellow socks",
+            "FS1E.5.E.1.b": "blanket",
+            "FS1E.5.E.2.a": "Sometimes",
+            "FS1E.5.E.2.b": "on Tuesday",
+            "FS1E.5.F.1.a": "I can name four animals",
+            "FS1E.5.F.1.b": "How far is it",
+            "FS1E.6.A.1.a": "two towers",
+            "FS1E.6.A.1.b": "in a circle",
+            "FS1E.6.A.1.c": "never",
+            "FS1E.6.B.1.a": "a silent wave",
+            "FS1E.6.C.1.a": "paper stars",
+            "FS1E.6.C.1.b": "draw with chalk",
+            "FS1E.6.C.1.c": "together",
+            "FS2F.1.A.1.a": "un lion",
+            "FS2F.1.A.1.b": "une étoile",
+            "FS2F.1.A.1.c": "devant la fontaine",
+            "FS2F.1.A.2.a": "Il pleut",
+            "FS2F.1.B.1.a": "Je répète",
+            "FS2F.1.B.1.b": "du judo",
+            "FS2F.1.B.1.c": "plus de sucre",
+            "FS2F.1.C.1.a": "cette semaine",
+            "FS2F.2.A.1.a": "la place du village",
+            "FS2F.2.A.1.b": "un carnet",
+            "FS2F.2.A.1.c": "une petite tache noire",
+            "FS2F.2.A.2.a": "une feuille",
+            "FS2F.2.A.2.b": "mon verre d’eau",
+            "FS2F.2.B.1.a": "un tour de magie",
+            "FS2F.2.B.1.b": "une banque",
+            "FS2F.2.B.1.c": "le panier est vide",
+            "FS2F.2.C.1.a": "parler doucement",
+            "FS2F.3.A.1.a": "s’il vous plaît",
+            "FS2F.3.A.1.b": "Et toi ?",
+            "FS2F.3.A.1.c": "tout au fond",
+            "FS2F.3.B.1.a": "une fourchette",
+            "FS2F.3.B.1.b": "Je préfère le pantalon blanc",
+            "FS2F.3.B.1.c": "Suis le chemin",
+            "FS2F.3.B.2.a": "une horloge",
+            "FS2F.3.B.2.b": "troisième étage",
+            "FS2F.3.C.1.a": "deux pommes",
+            "FS2F.3.C.1.b": "les ciseaux",
+            "FS2F.3.C.1.c": "notre émission",
+            "FS2F.3.D.1.a": "la salle de classe",
+            "FS2F.4.A.1.a": "un zèbre",
+            "FS2F.4.A.1.b": "Tu viens ?",
+            "FS2F.4.A.2.a": "Le tambour",
+            "FS2F.4.B.1.a": "Le canard",
+            "FS2F.4.B.1.b": "D’abord",
+            "FS2F.4.C.1.a": "Le hérisson",
+            "FS2F.5.A.1.a": "À midi",
+            "FS2F.5.A.2.a": "un violon",
+            "FS2F.5.B.1.a": "un crayon",
+            "FS2F.5.B.1.b": "bonne idée",
+            "FS2F.5.B.2.a": "sous la boîte",
+            "FS2F.5.B.2.b": "Je mélange",
+            "FS2F.5.C.1.a": "une souris",
+            "FS2F.5.C.1.b": "Restez ici",
+            "FS2F.5.C.2.a": "Le jardin",
+            "FS2F.5.C.2.b": "C’est toi ?",
+            "FS2F.5.C.2.c": "Le bateau",
+            "FS2F.5.D.1.a": "Où",
+            "FS2F.5.D.1.b": "Combien de cartes",
+            "FS2F.5.D.2.a": "Je ne danse pas",
+            "FS2F.5.E.1.a": "Ma tante",
+            "FS2F.5.E.1.b": "Qui est là",
+            "FS2F.5.E.2.a": "un glaçon",
+            "FS2F.5.E.2.b": "Le jeudi",
+            "FS2F.5.F.1.a": "un vélo",
+            "FS2F.5.F.1.b": "Un dragon",
+            "FS2F.6.A.1.a": "je prends le métro",
+            "FS2F.6.A.1.b": "Chaque enfant",
+            "FS2F.6.A.1.c": "sans jardin",
+            "FS2F.6.B.1.a": "à gauche",
+            "FS2F.6.C.1.a": "dans des paniers",
+            "FS2F.6.C.1.b": "deux livres",
+            "FS2F.6.C.1.c": "À la cantine",
+            "FS1F.1.A.1.a": "un balai",
+            "FS1F.1.A.1.b": "le jardin",
+            "FS1F.1.A.1.c": "devant la caisse",
+            "FS1F.1.A.2.a": "Une étoile",
+            "FS1F.1.B.1.a": "encore à gauche",
+            "FS1F.1.B.1.b": "Le kangourou",
+            "FS1F.1.B.1.c": "dans la vallée",
+            "FS1F.1.C.1.a": "une règle",
+            "FS1F.2.A.1.a": "mercredi",
+            "FS1F.2.A.1.b": "ton billet",
+            "FS1F.2.A.1.c": "derrière le canapé",
+            "FS1F.2.A.2.a": "dans la fontaine",
+            "FS1F.2.A.2.b": "deux longues oreilles",
+            "FS1F.2.B.1.a": "devant la maison",
+            "FS1F.2.B.1.b": "salade du soleil",
+            "FS1F.2.B.1.c": "vos manteaux",
+            "FS1F.2.C.1.a": "entrée gratuite",
+            "FS1F.3.A.1.a": "une banane",
+            "FS1F.3.A.1.b": "le jeu",
+            "FS1F.3.A.1.c": "c’est trop cher",
+            "FS1F.3.B.1.a": "Voici",
+            "FS1F.3.B.1.b": "Je préfère",
+            "FS1F.3.B.1.c": "Je sais jongler",
+            "FS1F.3.B.2.a": "papa prépare du pop-corn",
+            "FS1F.3.B.2.b": "dans le tiroir",
+            "FS1F.3.C.1.a": "comment ça s’appelle ?",
+            "FS1F.3.C.1.b": "deux billets",
+            "FS1F.3.C.1.c": "un jus de poire",
+            "FS1F.3.D.1.a": "L’entrée coûte",
+            "FS1F.4.A.1.a": "une poire",
+            "FS1F.4.A.1.b": "j’ai trouvé",
+            "FS1F.4.A.2.a": "Une fleur",
+            "FS1F.4.B.1.a": "une plume",
+            "FS1F.4.B.1.b": "On commence",
+            "FS1F.4.C.1.a": "bonnet bleu",
+            "FS1F.5.A.1.a": "Lance le dé",
+            "FS1F.5.A.2.a": "une voiture rouge",
+            "FS1F.5.B.1.a": "Je voudrais",
+            "FS1F.5.B.1.b": "une gourde",
+            "FS1F.5.B.2.a": "un citron",
+            "FS1F.5.B.2.b": "une noisette",
+            "FS1F.5.C.1.a": "Merci beaucoup",
+            "FS1F.5.C.1.b": "les oiseaux",
+            "FS1F.5.C.2.a": "trois chats noirs",
+            "FS1F.5.C.2.b": "avec nous",
+            "FS1F.5.C.2.c": "Une poule rouge",
+            "FS1F.5.D.1.a": "Le chapeau",
+            "FS1F.5.D.1.b": "dans la salle de musique",
+            "FS1F.5.D.2.a": "les verres",
+            "FS1F.5.E.1.a": "du thé",
+            "FS1F.5.E.1.b": "Tu viens aussi",
+            "FS1F.5.E.2.a": "en été",
+            "FS1F.5.E.2.b": "l’île",
+            "FS1F.5.F.1.a": "Bonne nuit",
+            "FS1F.5.F.1.b": "Combien ça coûte",
+            "FS1F.6.A.1.a": "au bord du lac",
+            "FS1F.6.A.1.b": "une grande affiche",
+            "FS1F.6.A.1.c": "il préfère le vélo",
+            "FS1F.6.B.1.a": "on joue avec les mots",
+            "FS1F.6.C.1.a": "nous échangeons les jouets",
+            "FS1F.6.C.1.b": "avec mon oncle",
+            "FS1F.6.C.1.c": "on dessine dehors",
+            "FS2E.1.A.1.a": "Do you like",
+            "FS2E.1.A.1.b": "is missing",
+            "FS2E.1.A.1.c": "the stage",
+            "FS2E.1.A.2.a": "small light",
+            "FS2E.1.B.1.a": "goes home",
+            "FS2E.1.B.1.b": "rocket",
+            "FS2E.1.B.1.c": "a noise",
+            "FS2E.1.C.1.a": "a bottle of water",
+            "FS2E.2.A.1.a": "the blue line",
+            "FS2E.2.A.1.b": "included",
+            "FS2E.2.A.1.c": "pushes it back",
+            "FS2E.2.A.2.a": "Who’s there",
+            "FS2E.2.A.2.b": "between my toes",
+            "FS2E.2.B.1.a": "on the farm",
+            "FS2E.2.B.1.b": "on the menu",
+            "FS2E.2.B.1.c": "wins",
+            "FS2E.2.C.1.a": "at the swimming pool",
+            "FS2E.3.A.1.a": "See you soon",
+            "FS2E.3.A.1.b": "Is it my turn?",
+            "FS2E.3.A.1.c": "write the title",
+            "FS2E.3.B.1.a": "my pencil case",
+            "FS2E.3.B.1.b": "trainers",
+            "FS2E.3.B.1.c": "a smile",
+            "FS2E.3.B.2.a": "Can you hear me",
+            "FS2E.3.B.2.b": "You did it",
+            "FS2E.3.C.1.a": "more slowly",
+            "FS2E.3.C.1.b": "Which",
+            "FS2E.3.C.1.c": "something to draw with",
+            "FS2E.3.D.1.a": "When do we play",
+            "FS2E.4.A.1.a": "a hill",
+            "FS2E.4.A.1.b": "a chest",
+            "FS2E.4.A.2.a": "the moon",
+            "FS2E.4.B.1.a": "I wish for",
+            "FS2E.4.B.1.b": "We sell",
+            "FS2E.4.C.1.a": "Bring",
+            "FS2E.5.A.1.a": "The film",
+            "FS2E.5.A.2.a": "school bag",
+            "FS2E.5.B.1.a": "Thank you",
+            "FS2E.5.B.1.b": "How about a game of cards",
+            "FS2E.5.B.2.a": "snow",
+            "FS2E.5.B.2.b": "An owl",
+            "FS2E.5.C.1.a": "a ruler",
+            "FS2E.5.C.1.b": "a blue bike",
+            "FS2E.5.C.2.a": "west",
+            "FS2E.5.C.2.b": "Get in",
+            "FS2E.5.C.2.c": "green",
+            "FS2E.5.D.1.a": "ready",
+            "FS2E.5.D.1.b": "They clap",
+            "FS2E.5.D.2.a": "The horse",
+            "FS2E.5.E.1.a": "climbing frame",
+            "FS2E.5.E.1.b": "is ready",
+            "FS2E.5.E.2.a": "When",
+            "FS2E.5.E.2.b": "We’re ready",
+            "FS2E.5.F.1.a": "Clap your hands",
+            "FS2E.5.F.1.b": "How much",
+            "FS2E.6.A.1.a": "flows through",
+            "FS2E.6.A.1.b": "we bow",
+            "FS2E.6.A.1.c": "I love swimming",
+            "FS2E.6.B.1.a": "We sing",
+            "FS2E.6.C.1.a": "we swap books",
+            "FS2E.6.C.1.b": "I put on slippers",
+            "FS2E.6.C.1.c": "at break",
+        ]
+        var gleich = 0, anders = 0
+        for (code, text) in antworten {
+            let l = try #require(Lückensatz.finden(code))
+            var r = Lückenrunde(l)
+            r.vergleichen(text)
+            if r.ende == .gleich { gleich += 1 }
+            if r.ende == .anders { anders += 1 }
+            #expect(r.ende != nil, "Offener Vergleich bei \(code)")
+        }
+        #expect(antworten.count == 248 && gleich == 237 && anders == 11)
+    }
 }

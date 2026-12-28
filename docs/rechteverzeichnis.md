@@ -237,3 +237,5 @@ Die [147 Übungsbeispiele](../produkt/inhalte/lernreise/formuebung-v1.json) enth
 ## Wortkarten und Lückensätze
 
 Die [248 neuen Lückensätze](../produkt/inhalte/lernreise/lueckensaetze-v1.json), ihre deutschen Übersetzungen und die Hinweise sind eigene Formulierungen. Die Ausdrücke sind den vorhandenen Wortkarten zugeordnet. Die Sätze und die deutschen Übertragungen dienen als Beispiele. Sie sind weder Zitate aus Lehrmitteln noch amtliche Lehrplanformulierungen. Für das Anhören wird ausschliesslich die bestehende lokale Systemstimme angefragt. Es wurden keine Sprachaufnahmen oder fremden Medien eingebunden. Die unabhängige Prüfung der Texte und Rechte bleibt offen.
+
+Für [50 Zweitfassungen](../produkt/inhalte/lernreise/lueckenvarianten-v1.json) sind der vollständige Satz der ersten Fassung, eine weitere Wendung und eine selbst formulierte Erklärung hinterlegt. Die offene Schreibprobe in den Pakettests verwendet eigens erstellte Lösungen zu diesen Übungstexten. Sie enthält weder Daten von Kindern noch verdeckte Testgruppen. Für das Vorlesen werden ausschliesslich feste Beispielsätze aus diesem Bestand verwendet.
