@@ -350,7 +350,7 @@ private struct Nachversuch: View {
         if let t = runde.hinweis {
             VStack(alignment: .leading, spacing: 6) {
                 Label(t, systemImage: "text.magnifyingglass").font(.headline)
-                Text("Der Wortlaut weicht vom Beispiel ab. Andere Formulierungen können passen.")
+                Text("Vergleiche den gesuchten Teil. Auch andere Formulierungen können passen.")
                 Button("Ändern") { schreibt = true }.accessibilityIdentifier("nachversuch-aendern")
             }.id("stelle").accessibilityElement(children: .contain)
                 .accessibilityFocused($fokus, equals: "stelle").accessibilityIdentifier("nachversuch-stelle")
@@ -428,9 +428,9 @@ struct Satzliste: View {
     var body: some View {
         Group {
             if let start, let s = Lernstation.finden(start.karte.code) {
-                Satzblatt(s: s, start: start, nächste: journal.satzbeginn(s), bereit: bereit,
+                Satzblatt(s: s, start: start, journal: journal, ort: ort, klasse: klasse, bereit: bereit,
                           eintragen: eintragen, wählen: { self.start = $0 })
-                    .id("\(start.karte.code)/\(start.nummer)")
+                    .id("\(ort.rawValue)/\(klasse)/\(start.karte.code)/\(start.nummer)")
             } else {
                 TimelineView(.periodic(from: .now, by: 60)) { zeit in
                     liste(Int64(zeit.date.timeIntervalSince1970))
@@ -494,7 +494,15 @@ struct Satzliste: View {
 @MainActor
 private struct Satzblatt: View {
     let s: Lernstation
-    let nächste: Satzrunde?
+    let journal: Sprachjournal
+    let ort: Reisekanton
+    let klasse: Int
+    @State private var position: Int?
+    private var nächste: Satzrunde? { journal.satzbeginn(s) }
+    private var bestätigt: Bool {
+        guard bereit, let position, let v = runde.ergebnis, nächste?.nummer == runde.nummer + 1 else { return false }
+        return journal.bestätigt(.satzV1(s.code, runde.nummer, v), an: position, ort: ort, klasse: klasse)
+    }
     let bereit: Bool
     let eintragen: (Sprachjournal.Inhalt) -> Void
     let wählen: (Satzrunde?) -> Void
@@ -510,10 +518,12 @@ private struct Satzblatt: View {
     @AccessibilityFocusState private var fokus: String?
     @ScaledMetric(relativeTo: .body) private var mindestbreite: CGFloat = 155
 
-    init(s: Lernstation, start: Satzrunde, nächste: Satzrunde?, bereit: Bool,
+    init(s: Lernstation, start: Satzrunde, journal: Sprachjournal, ort: Reisekanton, klasse: Int, bereit: Bool,
          eintragen: @escaping (Sprachjournal.Inhalt) -> Void, wählen: @escaping (Satzrunde?) -> Void) {
         self.s = s
-        self.nächste = nächste
+        self.journal = journal
+        self.ort = ort
+        self.klasse = klasse
         self.bereit = bereit
         self.eintragen = eintragen
         self.wählen = wählen
@@ -521,7 +531,7 @@ private struct Satzblatt: View {
     }
 
     @ViewBuilder var body: some View {
-        if let neu {
+        if let neu, bestätigt {
             Nachversuch(start: neu, fach: s.fach, zurück: { self.neu = nil })
         } else {
             satzansicht
@@ -535,12 +545,17 @@ private struct Satzblatt: View {
                     Button("Alle Satzpaare") { wählen(nil) }.accessibilityIdentifier("satz-liste")
                     Text(runde.zweiter ? "Satz 2 von 2" : "Satz 1 von 2")
                         .font(.headline).accessibilityAddTraits(.isHeader).accessibilityIdentifier("satz-nummer")
-                    ProgressView(value: (runde.zweiter ? 1.0 : 0.0) + (runde.ergebnis == nil ? 0.0 : 1.0), total: 2.0)
+                    ProgressView(value: (runde.zweiter ? 1.0 : 0.0) + (bestätigt ? 1.0 : 0.0), total: 2.0)
                         .accessibilityLabel("Verglichene Sätze")
                     Text(runde.ziel).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("satz-ziel")
                     if let v = runde.ergebnis {
-                        vergleich(v)
+                        if bestätigt {
+                            vergleich(v)
+                        } else {
+                            Text("Der Eintrag ist noch nicht bestätigt. Prüfe die Meldung im Lernheft.")
+                                .accessibilityIdentifier("satz-ausstehend")
+                        }
                     } else {
                         aufgabe
                     }
@@ -549,8 +564,8 @@ private struct Satzblatt: View {
                 .buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 680, alignment: .leading).padding().frame(maxWidth: .infinity)
             }
-            .onChange(of: runde.ergebnis) {
-                if runde.ergebnis != nil { bild.scrollTo("ergebnis", anchor: .top); fokus = "ergebnis" }
+            .onChange(of: bestätigt) {
+                if bestätigt { bild.scrollTo("ergebnis", anchor: .top); fokus = "ergebnis" }
             }
             .onChange(of: runde.hilfen) {
                 bild.scrollTo("hilfe", anchor: .center)
@@ -653,7 +668,7 @@ private struct Satzblatt: View {
         if v.befund != .gezeigt, let ort = Schreibstelle.hinweis(v.gelegt ? runde.gelegt : entwurf, ziel: runde.vorlage) {
             Label(ort, systemImage: "text.magnifyingglass").accessibilityIdentifier("satz-stelle")
         }
-        if nächste?.nummer == runde.nummer + 1 && bereit {
+        if bestätigt {
             Button("Satz noch einmal schreiben") {
                 satztonBeenden()
                 neu = Lückenrunde(runde, fach: s.fach)
@@ -664,7 +679,7 @@ private struct Satzblatt: View {
             Label("Jetzt bist du dran", systemImage: "bubble.left").font(.headline)
             Text(runde.karte.frage).accessibilityIdentifier("satz-frage")
             Text("Sprich deine Idee aus oder schreib sie auf Papier. Besprecht, ob sie zu der Frage passt.")
-            if nächste?.nummer == runde.nummer + 1 {
+            if bestätigt {
                 let stand = v.befund == .vorlage && !v.teileGesehen && v.hilfen == 0 &&
                     runde.vorher?.befund == .vorlage && runde.vorher?.hilfen == 0
                 Text(stand ? "Wiederhole das Paar nach drei Tagen." : "Versuch das Paar morgen noch einmal.")
@@ -672,24 +687,22 @@ private struct Satzblatt: View {
             }
             Button("Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("satz-fertig")
-        } else if let nächste, nächste.nummer == runde.nummer + 1 {
+        } else if bestätigt, let nächste {
             Button("Weiter zum zweiten Satz") { satztonBeenden(); wählen(nächste) }.buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("satz-weiter")
-        }
-        if nächste?.nummer != runde.nummer + 1 {
-            Text("Der Eintrag ist noch nicht bestätigt. Prüfe die Meldung im Lernheft.")
         }
     }
 
     private func abschliessen(_ zeigen: Bool) {
-        guard phase == .active, bereit, nächste?.nummer == runde.nummer,
+        guard phase == .active, bereit, position == nil, nächste?.nummer == runde.nummer,
               let ereignis = runde.abschliessen(entwurf, nachschauen: zeigen) else { return }
         schreibt = false
+        position = journal.einträge.count
         eintragen(ereignis)
     }
 
     private func hören() {
-        guard phase == .active, runde.ergebnis != nil else { return }
+        guard phase == .active, bestätigt else { return }
         guard let stimme else {
             status = "Keine passende Stimme verfügbar. Lies das Beispiel selbst oder mit jemandem zusammen."
             return

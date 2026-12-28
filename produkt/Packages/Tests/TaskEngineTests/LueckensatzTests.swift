@@ -174,6 +174,7 @@ struct LueckensatzTests {
         let s = try #require(Lernstation.finden(code))
         var h = Lernreise()
         let p = h.anwenden(.profil(.luzern, 3), zeit: 100)
+        let nachProfil = h
         let k = h.anwenden(.spracheV1(.luzern, 3, 1, .karte(code, .verstehen, .zeichen)), zeit: 101)
         try #require(p && k)
         let alt = h
@@ -186,7 +187,10 @@ struct LueckensatzTests {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         defer { try? FileManager.default.removeItem(at: basis) }
         let speicher = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
-        try speicher.speichern(h, nach: Lernreise())
+        // Der Speicher erwartet pro Schreibvorgang genau eine neue Aktion.
+        #expect(throws: Reisespeicher.Fehler.geändert) { try speicher.speichern(h, nach: Lernreise()) }
+        try speicher.speichern(nachProfil, nach: Lernreise())
+        try speicher.speichern(h, nach: nachProfil)
         let kopie = try speicher.laden()
         #expect(kopie == alt && kopie.sprache.einträge.count == 1)
         #expect(kopie.sprache.stand(s, .verstehen, jetzt: 86_501) == .fällig)
@@ -233,5 +237,32 @@ struct LueckensatzTests {
                        daten.replacingOccurrences(of: code, with: "MA.1.A.1.a")] {
             #expect(Lückensatz.lesen(falsch).isEmpty)
         }
+    }
+
+    @Test func satzbestaetigungNurFuerDenselbenVergleichUndDasRichtigePaar() throws {
+        let s = try #require(Lernstation.finden(code))
+        var j = Sprachjournal()
+        var start = try #require(j.satzbeginn(s))
+        for i in start.teile.indices { start.wählen(i) }
+        let ersterWert = start.abschliessen("")
+        let zug = try #require(ersterWert)
+        #expect(!j.bestätigt(zug, an: 0, ort: .luzern, klasse: 3))
+        let gespeichert = j.eintragen(zug, ort: .luzern, klasse: 3, nummer: 1, zeit: 100)
+        try #require(gespeichert)
+        #expect(j.bestätigt(zug, an: 0, ort: .luzern, klasse: 3))
+        #expect(!j.bestätigt(zug, an: 0, ort: .bern, klasse: 3))
+        #expect(!j.bestätigt(zug, an: 0, ort: .luzern, klasse: 6))
+        #expect(!j.bestätigt(zug, an: 1, ort: .luzern, klasse: 3))
+        var andere = Satzrunde(start.karte, nummer: 1, vorher: nil)
+        let alternative = andere.abschliessen("", nachschauen: true)
+        let aufgedeckt = try #require(alternative)
+        #expect(!j.bestätigt(aufgedeckt, an: 0, ort: .luzern, klasse: 3))
+        var folge = try #require(j.satzbeginn(s))
+        let text = folge.vorlage
+        let zweiterWert = folge.abschliessen(text)
+        let zweiter = try #require(zweiterWert)
+        #expect(!j.bestätigt(zweiter, an: 0, ort: .luzern, klasse: 3))
+        let ok = j.eintragen(zweiter, ort: .luzern, klasse: 3, nummer: 2, zeit: 101)
+        #expect(ok && j.bestätigt(zweiter, an: 1, ort: .luzern, klasse: 3))
     }
 }
