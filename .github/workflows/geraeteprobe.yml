@@ -1,0 +1,247 @@
+name: Chnobel · Schrift im Swift-Quellstand · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-folgen-116text]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'af94d4f2c667b8fef802a569e3bb1d753fa5fdea'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'af94d4f2c667b8fef802a569e3bb1d753fa5fdea'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'af94d4f2c667b8fef802a569e3bb1d753fa5fdea'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'af94d4f2c667b8fef802a569e3bb1d753fa5fdea'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Werkzeuge im temporären Verzeichnis erstellen
+        run: |
+          mkdir -p "$RUNNER_TEMP/stellen"
+          cat > "$RUNNER_TEMP/stellen/swifttexte.py" <<'PY'
+          """Erfasst Swift-Zeichenketten an ihren Quellstellen, ohne Wirkungsurteil.
+          
+          Im ausgecheckten Produktstand ausführen. PYTHONPATH zeigt auf dessen Wurzel.
+          Mit --zeilen entstehen offene Einträge nach dem Belegstatus v1. Zeichenketten
+          werden einschliesslich Anführungszeichen und Platzhaltern protokolliert.
+          """
+          import argparse
+          from collections import Counter
+          from datetime import datetime
+          import hashlib
+          import json
+          import re
+          import sys
+          
+          from tree_sitter import Language, Parser
+          import tree_sitter_swift
+          
+          from produkt.werkzeuge.lernreise.textinventar import (
+              REGEL, daten, eindeutig, git, offen, prüfe_offen,
+          )
+          
+          SPRACHE = Language(tree_sitter_swift.language())
+          ORDNER = ("produkt/App/Chnobel/", "produkt/Packages/Sources/")
+          ARTEN = {SPRACHE.node_kind_for_id(i) for i in range(SPRACHE.node_kind_count)
+                   if SPRACHE.node_kind_is_named(i)
+                   and SPRACHE.node_kind_for_id(i).endswith("string_literal")}
+          
+          
+          def stellen(quelle, parser):
+              wurzel = parser.parse(quelle).root_node
+              if wurzel.has_error:
+                  raise ValueError("Swift konnte nicht vollständig gelesen werden")
+              stapel = [wurzel]
+              while stapel:
+                  knoten = stapel.pop()
+                  if knoten.type in ARTEN:
+                      start, ende = knoten.start_byte, knoten.end_byte
+                      zeile, spalte = knoten.start_point
+                      yield (knoten.type, start, ende, zeile+1, spalte+1,
+                             quelle[start:ende].decode("utf-8"))
+                  # Auch eine Einfügung innerhalb eines Textes kann selbst ein
+                  # Literal im Ausdruck für die dynamische Auswahl enthalten.
+                  stapel.extend(reversed(knoten.named_children))
+          
+          
+          def ausgabe(pfad, quelle, parser, stand, zeit, regel):
+              for art, start, ende, z, sp, wort in stellen(quelle, parser):
+                  ort = f"{pfad}#L{z}.C{sp}.UTF8-{start}-{ende}"
+                  beleg = offen(stand, zeit, ort, wort)
+                  prüfe_offen(beleg, regel)
+                  yield art, daten(beleg) + b"\n"
+          
+          
+          def baum(stand):
+              if not re.fullmatch("[a-f0-9]{40}", stand):
+                  raise ValueError("Vollständige Commitkennung nötig")
+              if git("rev-parse", "--verify", stand + "^{commit}").decode().strip() != stand:
+                  raise ValueError("Fremde Quelle")
+              index = {}
+              for zeile in git("ls-tree", "-rz", stand, "--", *ORDNER, REGEL).split(b"\0"):
+                  if not zeile:
+                      continue
+                  meta, pfad = zeile.decode().split("\t", 1)
+                  modus, art, oid = meta.split()
+                  if modus not in ("100644", "100755") or art != "blob":
+                      raise ValueError("Unerwarteter Dateityp")
+                  if pfad.endswith(".swift") or pfad == REGEL:
+                      index[pfad] = oid
+              if not all(any(p.startswith(o) for p in index) for o in ORDNER):
+                  raise ValueError("Quellordner fehlt")
+              return index
+          
+          
+          def main():
+              p = argparse.ArgumentParser(description=__doc__)
+              p.add_argument("stand")
+              p.add_argument("--zeilen", action="store_true")
+              p.add_argument("--datei", help="Genauer Git-Pfad für eine Datei")
+              a = p.parse_args()
+              index = baum(a.stand)
+              zeit = git("show", "-s", "--format=%cI", a.stand).decode().strip()
+              if datetime.fromisoformat(zeit).tzinfo is None:
+                  raise ValueError("Zeitbezug fehlt")
+              schema = index.pop(REGEL)
+              regel = json.loads(git("cat-file", "blob", schema), object_pairs_hook=eindeutig)
+              if a.datei:
+                  if a.datei not in index:
+                      raise ValueError("Datei nicht im geprüften Bestand")
+                  index = {a.datei: index[a.datei]}
+              parser = Parser(SPRACHE)
+              summe, arten, gruppen = hashlib.sha256(), Counter(), Counter()
+              for pfad, oid in sorted(index.items()):
+                  gruppe = next(o for o in ORDNER if pfad.startswith(o))
+                  quelle = git("cat-file", "blob", oid)
+                  teil, anzahl = hashlib.sha256(), 0
+                  for art, roh in ausgabe(pfad, quelle, parser, a.stand, zeit, regel):
+                      if a.zeilen:
+                          sys.stdout.buffer.write(roh)
+                      summe.update(roh)
+                      teil.update(roh)
+                      arten[art] += 1
+                      gruppen[gruppe] += 1
+                      anzahl += 1
+                  if not a.zeilen:
+                      print("SWIFTDATEI-V1", daten(dict(datei=pfad, blob=oid, stellen=anzahl,
+                                                      zeilenSHA256=teil.hexdigest())).decode())
+              if not a.datei and not all(gruppen[o] for o in ORDNER):
+                  raise ValueError("Leerer Textbestand")
+              if not a.zeilen:
+                  info = dict(stand=a.stand, schema=schema, standzeit=zeit, dateien=len(index),
+                              offen=sum(arten.values()), nachArt=arten, nachOrdner=gruppen,
+                              zeilenSHA256=summe.hexdigest())
+                  print("SWIFTTEXTE-V1", daten(info).decode())
+          
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          cat > "$RUNNER_TEMP/stellen/test_swifttexte.py" <<'PY'
+          import json
+          import unittest
+          
+          from swifttexte import (
+              Parser, SPRACHE, REGEL, ausgabe, baum, eindeutig, git, stellen,
+          )
+          
+          
+          class TestSwifttexte(unittest.TestCase):
+              def setUp(self):
+                  self.parser = Parser(SPRACHE)
+          
+              def texte(self, text):
+                  return [x[-1] for x in stellen(text.encode(), self.parser)]
+          
+              def test_wiederholung_ist_eine_neue_stelle(self):
+                  quelle = 'let ü = ["Üben", "Üben"]'.encode()
+                  a, b = stellen(quelle, self.parser)
+                  self.assertEqual(a[-1], b[-1])
+                  self.assertEqual(a[1], quelle.index(b'"'))
+                  self.assertEqual(a[1]+1, a[4])
+                  self.assertLess(a[1], b[1])
+                  self.assertEqual(quelle[b[1]:b[2]].decode(), '"Üben"')
+          
+              def test_keine_kommentare(self):
+                  text = '/* Text("Nein") */\nlet a = "" // "Kommentar"\n'
+                  self.assertEqual(self.texte(text), ['""'])
+          
+              def test_roh_mehrzeilig_und_escape(self):
+                  roh = '#"Ein "Wort" im Text"#'
+                  mehr = '"""\nErste Zeile\nZweite Zeile\n"""'
+                  buch = r'"Das \"Buch\""'
+                  text = f'let a = {roh}\nlet b = {mehr}\nlet c = {buch}\n'
+                  self.assertEqual(self.texte(text), [roh, mehr, buch])
+          
+              def test_interpolation_mit_verschachtelten_ausdruecken(self):
+                  wort = r'"Noch \(bereit ? "eins" : "zwei")"'
+                  self.assertEqual(self.texte("let a = " + wort), [wort, '"eins"', '"zwei"'])
+          
+              def test_unvollstaendiges_literal_stoppt(self):
+                  with self.assertRaises(ValueError):
+                      self.texte('let a = "offen')
+          
+              def test_unvollstaendige_kennung_stoppt(self):
+                  with self.assertRaises(ValueError):
+                      baum("HEAD")
+          
+              def test_nur_offene_eintraege_am_echten_stand(self):
+                  stand = git("rev-parse", "HEAD").decode().strip()
+                  index = baum(stand)
+                  self.assertFalse(any("/Tests/" in p or "ChnobelUITests" in p for p in index))
+                  regel = json.loads(git("cat-file", "blob", index[REGEL]), object_pairs_hook=eindeutig)
+                  zeit = git("show", "-s", "--format=%cI", stand).decode().strip()
+                  pfad = "produkt/App/Chnobel/Views/WortkartenView.swift"
+                  quelle = git("cat-file", "blob", index[pfad])
+                  belege = [json.loads(d) for _, d in ausgabe(pfad, quelle, self.parser, stand, zeit, regel)]
+                  self.assertIn('"In einem neuen Satz üben"', [b["claim"] for b in belege])
+                  self.assertIn('"nachversuch-luecke"', [b["claim"] for b in belege])
+                  self.assertEqual(len(belege), len({b["geltungsbereich"]["ziel"] for b in belege}))
+                  for b in belege:
+                      self.assertEqual(b["ergebnis"], "open")
+                      self.assertEqual(b["verfahren"], "none")
+                      self.assertEqual(b["geltungsbereich"]["kandidat"], stand)
+                      z = b["geltungsbereich"]["ziel"]
+                      self.assertTrue(z.startswith(pfad+"#L"))
+                      i, j = map(int, z.rsplit("-", 2)[1:])
+                      self.assertEqual(quelle[i:j].decode(), b["claim"])
+          
+          
+          if __name__ == "__main__":
+              unittest.main()
+          PY
+      - name: Zeichenketten der App und Pakete prüfen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          t="$RUNNER_TEMP/stellen"
+          python -B -m unittest discover -s "$t" -v
+          python -B "$t/swifttexte.py" "af94d4f2c667b8fef802a569e3bb1d753fa5fdea" | tee "$RUNNER_TEMP/swift.txt"
+          erwartet="$(sed -n 's/^SWIFTTEXTE-V1 //p' "$RUNNER_TEMP/swift.txt" | python -c 'import json, sys; print(json.load(sys.stdin)["zeilenSHA256"])')"
+          test "${#erwartet}" -eq 64
+          kontrollwert="$(python -B "$t/swifttexte.py" "af94d4f2c667b8fef802a569e3bb1d753fa5fdea" --zeilen | sha256sum | cut -d ' ' -f 1)"
+          test "$kontrollwert" = "$erwartet"
+          echo "SWIFTZEILEN-V1 $erwartet"
+          test -z "$(git status --porcelain)"
