@@ -9,6 +9,7 @@ struct ZielwegeView: View {
     let heft: Lernreise
     let beschäftigt: Bool
     let verfügbar: Bool
+    var startziel: String? = nil
     let senden: (Lernreise.Aktion) -> Void
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -48,7 +49,7 @@ struct ZielwegeView: View {
                     Button("Schliessen") { schliessen() }
                         .accessibilityIdentifier("ziel-schliessen")
                 }
-                if ziel != nil {
+                if ziel != nil && (seite != nil || startziel == nil) {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(seite == nil ? "Alle Ziele" : "Zum Ziel") {
                             if seite != nil { seite = nil } else { ziel = nil }
@@ -71,7 +72,15 @@ struct ZielwegeView: View {
             let wege = await Task.detached(priority: .userInitiated) {
                 Zielweg.angebot(ort, klasse)
             }.value
-            if !Task.isCancelled { liste = wege }
+            guard !Task.isCancelled, heft.kanton == ort, heft.stufe == klasse else { return }
+            if let startziel {
+                guard let passendesZiel = wege.first(where: { $0.id == startziel }) else {
+                    liste = []
+                    return
+                }
+                ziel = passendesZiel
+            }
+            liste = wege
         }
     }
 
@@ -806,20 +815,21 @@ struct FamilienzieleView: View {
     }
 
     @ViewBuilder private var übersicht: some View {
-        let liste = zeilen.filter { (fach == nil || $0.ziel.fach == fach) && (!nurBesucht || $0.hatEintrag) }
+        let liste = zeilen.filter { (fach == nil || $0.ziel.fach == fach) && (!nurBesucht || $0.hatVerlauf) }
         Picker("Fach", selection: $fach) {
             Text("Alle Fächer").tag(nil as Reisefach?)
             ForEach(kanton.fächer(stufe: klasse), id: \.self) { gebiet in
                 Text(gebiet.titel).tag(Optional(gebiet))
             }
         }.accessibilityIdentifier("familie-fach")
-        Toggle("Nur Ziele mit Übungsantwort oder Modultest", isOn: $nurBesucht)
+        Toggle("Nur Ziele mit Eintrag oder verbundener Stationsantwort", isOn: $nurBesucht)
+            .accessibilityIdentifier("familie-belegt")
         if zeilen.isEmpty {
             Text("Die Lernziele konnten nicht geladen werden.")
         } else if liste.isEmpty {
-            Text("In dieser Auswahl gibt es noch keine bestätigte Antwort. Schalte den Filter aus, um die Übungen für zu Hause zu sehen.")
+            Text("In dieser Auswahl gibt es noch keinen Eintrag. Schalte den Filter aus, um die Übungen für zu Hause zu sehen.")
         } else {
-            let aktiv = liste.first(where: { $0.id == auswahl }) ?? liste.first(where: \.hatEintrag) ?? liste[0]
+            let aktiv = liste.first(where: { $0.id == auswahl }) ?? liste.first(where: \.hatVerlauf) ?? liste[0]
             Picker("Lernziel", selection: Binding<String>(get: { aktiv.id }, set: { auswahl = $0 })) {
                 ForEach(liste) { eintrag in
                     Text(eintrag.ziel.fach.titel + " · " + eintrag.ziel.titel).tag(eintrag.id)
@@ -839,6 +849,18 @@ private struct Familienkarte: View {
             Divider()
             Label(blick.ziel.fach.titel + " · " + blick.ziel.titel, systemImage: blick.ziel.fach.symbol)
                 .font(.headline).accessibilityAddTraits(.isHeader)
+            if blick.hatVerlauf {
+                DisclosureGroup {
+                    Verlaufseinträge(blick: blick)
+                    if let text = blick.ersteKurzantwortOhneHilfe {
+                        Text("Letzter erster Kurzversuch ohne Tipp, Beispiel oder Vorlesewunsch").font(.headline)
+                        Text(text).accessibilityIdentifier("familie-kurz-ohne")
+                    }
+                } label: {
+                    Label("Einträge zu diesem Thema", systemImage: "list.bullet.rectangle")
+                        .frame(minHeight: 44).accessibilityIdentifier("familie-eintraege")
+                }
+            }
             if let b = blick.letzte {
                 beobachtung("Letzte Übungsantwort", b)
                 if let probe = blick.zusatz, !probe.blätter.isEmpty {

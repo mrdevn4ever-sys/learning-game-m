@@ -2,7 +2,7 @@ import Foundation
 
 public struct Tagesidee: Sendable, Identifiable, Equatable {
     public enum Anlass: Sendable, Equatable {
-        case start, kurz, modul, station, eigeneAngabe, abgelegt
+        case start, kurz, modul, station, übung, eigeneAngabe, abgelegt
     }
     public let weg: Tagesweg
     public let art: Tagesweg.Art
@@ -16,7 +16,7 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     fileprivate var rang: Int {
         if fällig { return 0 }
         switch anlass {
-        case .kurz, .modul, .station: return art == .einstieg ? 1 : 2
+        case .kurz, .modul, .station, .übung: return art == .einstieg ? 1 : 2
         case .start: return 3
         case .eigeneAngabe: return 4
         case .abgelegt: return 5
@@ -44,6 +44,10 @@ public extension Lernreise {
             (!b.abgaben.isEmpty || b.selbstVerglichen) {
             kurzbelege[b.id.ziel] = b
         }
+        var übungen = [String: Zielweg.Beobachtung]()
+        for b in zieljournal.belege where b.kanton == kanton && gesehen.contains(b.id.ziel) {
+            übungen[b.id.ziel] = b
+        }
         for (nr, schritt) in schritte.enumerated() {
             switch schritt.aktion {
             case .prüfen:
@@ -55,6 +59,15 @@ public extension Lernreise {
                     infos[m.abschnitt] = (.modul, .einstieg, "Im Modultest war der Tipp offen. Probiere den ersten Schritt in einer anderen Aufgabe selbst.", nr)
                 } else {
                     infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
+                }
+            case .zielwegV1(let id, let aktion):
+                guard let b = übungen[id.ziel], b.id == id else { continue }
+                let probe = zieljournal.probe(id)
+                switch aktion {
+                case .abgeben, .probeV1(.einschätzen), .probeV1(.antwort):
+                    let rat = Tagesidee.rat(b, probe)
+                    infos[id.ziel] = (.übung, rat.art, rat.grund, nr)
+                default: continue
                 }
             case .freiversuchV1(let id, let s):
                 guard let b = kurzbelege[id.ziel], b.id == id else { continue }
@@ -120,5 +133,43 @@ public extension Lernreise {
             if a.fällig && a.ab != b.ab { return (a.ab ?? 0) < (b.ab ?? 0) }
             return a.folge < b.folge
         }
+    }
+}
+
+private extension Tagesidee {
+    /// Eine geöffnete Zusatzfrage allein ändert die Tagesempfehlung nicht.
+    /// Der ursprüngliche Vergleich bleibt auch bei einer später passenden
+    /// Zusatzantwort erhalten.
+    static func rat(_ b: Zielweg.Beobachtung, _ probe: Zielprobe?) -> (art: Tagesweg.Art, grund: String) {
+        let teil = "Im Übungsweg bei «" + b.id.teil.titel + "» "
+        if let anders = probe?.blätter.last(where: { $0.vergleich != nil && $0.vergleich != .ziel }) {
+            let text: String
+            switch anders.art {
+            case .auftrag: text = "Sag zuerst in deinen Worten, was gesucht ist."
+            case .schritt: text = "Zeige nur den ersten Schritt und erkläre ihn."
+            case .wechsel: text = "Vergleiche beide Situationen. Was hat sich geändert?"
+            }
+            return (.einstieg, teil + "wich eine Zusatzantwort ab. " + text)
+        }
+        if let eigene = probe?.angabe {
+            let text: String
+            switch eigene {
+            case .eingabe: text = "du etwas anderes eingeben wolltest. Prüfe deine Eingabe in Ruhe."
+            case .auftrag: text = "du den Auftrag anders verstanden hast. Erkläre zuerst, was gesucht ist."
+            case .schritt: text = "du einen Schritt üben möchtest. Nimm dir diesen Schritt einzeln vor."
+            case .unsicher: text = "du noch unsicher bist. Beginne mit einem kleinen Beispiel."
+            }
+            return (.einstieg, teil + "hast du angegeben, dass " + text)
+        }
+        if !b.passt {
+            return (.einstieg, teil + "passte die Antwort noch nicht. Probiere den ersten Schritt an einem anderen Beispiel.")
+        }
+        if b.versuch.hilfe || probe?.blätter.contains(where: { $0.vergleich != nil && $0.hilfe }) == true {
+            return (.einstieg, teil + "passte die Antwort. Du hast dort oder bei einer Zusatzfrage eine Hilfe geöffnet oder Vorlesen angefragt. Versuche es an einem anderen Beispiel.")
+        }
+        if case .auswahl = b.eingabe {
+            return (.knacknuss, teil + "passte deine Wahl. Versuche jetzt eine Aufgabe mit einem eigenen Weg.")
+        }
+        return (.knacknuss, teil + "passte deine Eingabe. Kannst du die Idee in einer anderen Aufgabe erklären?")
     }
 }

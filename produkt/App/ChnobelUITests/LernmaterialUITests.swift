@@ -222,10 +222,7 @@ final class LernmaterialUITests: XCTestCase {
             if bereich == "lernreise-ziele" { tippe("ziel-teil-üben", app) }
             let öffnen = elemente.matching(NSPredicate(format: "label == %@", "Schreiben oder zeichnen")).firstMatch
             XCTAssertTrue(öffnen.waitForExistence(timeout: 8), bereich)
-            for _ in 0..<4 {
-                if öffnen.isHittable { break }
-                app.swipeUp()
-            }
+            XCTAssertTrue(freilegen(öffnen, "Schreiben oder zeichnen", app, nachLabel: true, schritte: 4), bereich)
             XCTAssertTrue(öffnen.wait(for: \.isEnabled, toEqual: true, timeout: 5), bereich)
             öffnen.tap()
             XCTAssertTrue(finde("lernen-entwurf", app).isEnabled, bereich)
@@ -1089,6 +1086,60 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("wissen-thema", app).waitForNonExistence(timeout: 5))
     }
 
+    @MainActor func testVomTageszielZumUebungswegUndGetrenntZurueck() {
+        let app = start()
+        tippe("lernreise-tagesziel", app)
+        tippe("tag-thema-ma-1-doppelt", app)
+        let titel = finde("tag-ziel", app).label
+        tippe("tag-verlauf", app)
+        XCTAssertTrue(finde("verlauf-leer", app).exists)
+        tippe("verlauf-schliessen", app)
+        tippe("tag-uebungsweg", app)
+        tippe("ziel-teil-üben", app)
+        tippe("ziel-tipp", app)
+        XCTAssertTrue(finde("ziel-hilfe-1", app).exists)
+        eingeben("ziel-eingabe", "9", app)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("anderen Wert"))
+        tippe("ziel-schliessen", app)
+        XCTAssertEqual(finde("tag-ziel", app).label, titel)
+        XCTAssertTrue(finde("tag-grund", app).label.contains("Schritt für Schritt"))
+        tippe("tag-verlauf", app)
+        XCTAssertTrue(finde("verlauf-teile", app).label.contains("eine von vier"))
+        XCTAssertTrue(finde("verlauf-ergebnis-üben", app).label.contains("anderen Wert"))
+        XCTAssertTrue(finde("verlauf-hilfen-üben", app).label.contains("Hilfe 1"))
+        XCTAssertFalse(element("verlauf-ergebnis-kurz", app).exists)
+        XCTAssertFalse(element("verlauf-ergebnis-tag", app).exists)
+        tippe("verlauf-schliessen", app)
+        XCTAssertFalse(element("tag-aufgabe", app).exists)
+    }
+
+    @MainActor func testKurzantwortBleibtNachNeustartImRueckblickGetrennt() {
+        let app = start()
+        tippe("lernreise-tagesziel", app)
+        tippe("tag-kurz", app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "5", app)
+        tippe("frei-pruefen", app)
+        tippe("frei-hilfe", app)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-loesung", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-tagesziel", app)
+        tippe("tag-verlauf", app)
+        let text = finde("verlauf-ergebnis-kurz", app).label
+        XCTAssertTrue(text.contains("Erster Versuch") && text.contains("Korrektur"))
+        XCTAssertTrue(text.contains("Weder Tipp noch Beispiel") && text.contains("Tipp geöffnet"))
+        XCTAssertTrue(finde("verlauf-teile", app).label.contains("starten"))
+        XCTAssertFalse(element("verlauf-ergebnis-üben", app).exists)
+        XCTAssertFalse(element("verlauf-ergebnis-modul", app).exists)
+        tippe("verlauf-schliessen", app)
+        XCTAssertTrue(finde("tag-grund", app).label.contains("erster Eintrag"))
+    }
+
     @MainActor private func start() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -1102,45 +1153,140 @@ final class LernmaterialUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
-    // Ein LazyVGrid kann nach dem Sprung zum Bericht oben oder unten
-    // ausserhalb des geladenen Bereichs liegen. Erst die Existenz prüfen,
-    // danach je nach Auftrag den Zustand lesen oder die Taste bedienen.
+    // Die Scrollfläche kann im Blatt kleiner als das Fenster sein. Erst bei
+    // einem verdeckten oder noch nicht geladenen Ziel die Geometrie abfragen.
+    @MainActor private struct Scrollbild {
+        private static let aussparen: [XCUIElement.ElementType] = [
+            .keyboard, .navigationBar, .toolbar, .tabBar, .textView, .textField, .secureTextField, .slider, .pickerWheel
+        ]
+        let fenster: CGRect
+        private var seite: CGRect?
+        private var ersatz: CGRect?
+        private var bereich: CGRect?
+        private var ziel: CGRect?
+        private var sperren = [CGRect]()
+
+        init(_ bild: any XCUIElementSnapshot, id: String, nachLabel: Bool) {
+            fenster = bild.frame
+            lesen(bild, id: id, nachLabel: nachLabel, umgebung: nil)
+        }
+
+        private mutating func lesen(_ knoten: any XCUIElementSnapshot, id: String, nachLabel: Bool,
+                                     umgebung: CGRect?) {
+            let art = knoten.elementType
+            let rahmen = knoten.frame
+            let sichtbar = rahmen.intersection(fenster)
+            var innen = umgebung
+            if (nachLabel ? knoten.label : knoten.identifier) == id && ziel == nil && !rahmen.isEmpty {
+                ziel = rahmen
+                bereich = umgebung
+            }
+            // Eine Wischgeste darf weder einen Strich erzeugen noch den
+            // Cursor in einem Textfeld verschieben oder die Tastatur bedienen.
+            let zeichenfeld = ["blatt-feld", "zeichen-stift", "sach-skizze"].contains(knoten.identifier)
+                || ["Platz zum Zeichnen", "Platz für deine eigene Skizze"].contains(knoten.label)
+            if zeichenfeld || Self.aussparen.contains(art) {
+                if !sichtbar.isEmpty { sperren.append(sichtbar.insetBy(dx: -3, dy: -3)) }
+                return
+            }
+            if !sichtbar.isEmpty {
+                switch art {
+                case .sheet:
+                    seite = sichtbar
+                    innen = sichtbar
+                    ersatz = nil
+                case .scrollView, .collectionView, .table:
+                    let feld = sichtbar.intersection(umgebung ?? fenster)
+                    if feld.width >= 90 && feld.height >= 100 {
+                        innen = feld
+                        if feld.height >= (ersatz?.height ?? 0) { ersatz = feld }
+                    }
+                default: break
+                }
+            }
+            for kind in knoten.children {
+                lesen(kind, id: id, nachLabel: nachLabel, umgebung: innen)
+            }
+        }
+
+        // Nutze einen zusammenhängenden freien Streifen am Rand. Beim
+        // Drehen, Einblenden der Tastatur oder Öffnen eines weiteren Blatts
+        // werden alle Koordinaten aus einem neuen Schnappschuss bestimmt.
+        func wischen(in app: XCUIApplication, spätereZeile: Bool) -> Bool {
+            guard !fenster.isEmpty, !fenster.isInfinite else { return false }
+            var feld = bereich ?? ersatz ?? seite ?? fenster
+            if let seite { feld = feld.intersection(seite) }
+            guard feld.width >= 90, feld.height >= 100 else { return false }
+            feld = feld.insetBy(dx: 12, dy: min(45, feld.height * 0.1))
+            var streifen = CGRect.zero
+            for x in [feld.maxX, feld.minX] {
+                var frei = [CGRect(x: x, y: feld.minY, width: 1, height: feld.height)]
+                for sperre in sperren where x >= sperre.minX && x <= sperre.maxX {
+                    var rest = [CGRect]()
+                    for teil in frei {
+                        if !teil.intersects(sperre) { rest.append(teil); continue }
+                        if teil.minY < sperre.minY {
+                            rest.append(CGRect(x: x, y: teil.minY, width: 1, height: sperre.minY - teil.minY))
+                        }
+                        if teil.maxY > sperre.maxY {
+                            rest.append(CGRect(x: x, y: sperre.maxY, width: 1, height: teil.maxY - sperre.maxY))
+                        }
+                    }
+                    frei = rest
+                }
+                for teil in frei where teil.height > streifen.height { streifen = teil }
+            }
+            guard streifen.height >= 64 else { return false }
+            let delta: CGFloat? = ziel.flatMap { $0.midY.isFinite ? $0.midY - streifen.midY : nil }
+            let weiter = delta.map { $0 > 0 } ?? spätereZeile
+            let strecke = min(streifen.height * 0.78, max(48, abs(delta ?? streifen.height)))
+            let weg = (weiter ? strecke : -strecke) / 2
+            let x = (streifen.minX - fenster.minX) / fenster.width
+            let y = streifen.midY - fenster.minY
+            let von = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: (y + weg) / fenster.height))
+            let bis = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: (y - weg) / fenster.height))
+            von.press(forDuration: 0.05, thenDragTo: bis, withVelocity: .fast, thenHoldForDuration: 0.12)
+            return true
+        }
+    }
+
+    // Bei fehlendem Ziel zunächst weitere Listenzeilen laden, dann in die
+    // Gegenrichtung suchen. Ein bereits bekannter Rahmen gibt die Richtung vor.
+    @MainActor private func wischen(_ app: XCUIApplication, _ id: String, weiter: Bool,
+                                    nachLabel: Bool = false) -> Bool {
+        guard let bild = try? app.snapshot() else { return false }
+        return Scrollbild(bild, id: id, nachLabel: nachLabel).wischen(in: app, spätereZeile: weiter)
+    }
+
     @MainActor private func finde(_ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let ziel = element(id, app)
         var vorhanden = ziel.exists || ziel.waitForExistence(timeout: 5)
-        if !vorhanden {
-            for _ in 0..<4 {
-                if vorhanden { break }
-                app.swipeUp()
-                vorhanden = ziel.exists
-            }
-            for _ in 0..<8 {
-                if vorhanden { break }
-                app.swipeDown()
-                vorhanden = ziel.exists
-            }
-            if !vorhanden { vorhanden = ziel.waitForExistence(timeout: 7) }
+        for schritt in 0..<12 {
+            if vorhanden || !wischen(app, id, weiter: schritt < 4) { break }
+            vorhanden = ziel.exists
         }
+        if !vorhanden { vorhanden = ziel.waitForExistence(timeout: 7) }
         XCTAssertTrue(vorhanden, id, file: file, line: line)
         return ziel
     }
 
-    @MainActor private func tippe(_ id: String, _ app: XCUIApplication) {
-        let ziel = finde(id, app)
-        var erreichbar = ziel.isHittable
-        for _ in 0..<4 {
-            if erreichbar { break }
-            app.swipeUp()
-            erreichbar = ziel.isHittable
+    @MainActor private func freilegen(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
+                                      nachLabel: Bool = false, schritte: Int = 8) -> Bool {
+        if ziel.isHittable { return true }
+        for schritt in 0..<schritte {
+            if !wischen(app, id, weiter: schritt < schritte / 3, nachLabel: nachLabel) { break }
+            if ziel.exists && ziel.isHittable { return true }
         }
-        for _ in 0..<4 {
-            if erreichbar { break }
-            app.swipeDown()
-            erreichbar = ziel.isHittable
-        }
-        XCTAssertTrue(erreichbar, id)
-        XCTAssertTrue(ziel.isEnabled || ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
+        return false
+    }
+
+    @MainActor private func tippe(_ id: String, _ app: XCUIApplication,
+                                  file: StaticString = #filePath, line: UInt = #line) {
+        let ziel = finde(id, app, file: file, line: line)
+        XCTAssertTrue(ziel.isEnabled || ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5),
+                      id, file: file, line: line)
+        XCTAssertTrue(freilegen(ziel, id, app), id, file: file, line: line)
         ziel.tap()
     }
 

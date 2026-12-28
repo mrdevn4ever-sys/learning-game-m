@@ -35,8 +35,15 @@ public struct Zielblick: Identifiable, Sendable, Equatable {
     public let einschätzung: Zielprobe.Angabe?
     public let modul: Lernreise.Antwort?
     public let aufgaben: Int
+    public let teile: [Zielweg.Beobachtung]
+    let abstände: [Zielkennung: Int64]
+    public let kurz: Freiheft.Blatt?
+    public let kurzOhneTipp: Freiheft.Blatt?
+    public let tagesangabe: Tagesheft.Blatt?
+    public let station: Stationsjournal.Beleg?
 
     public var hatEintrag: Bool { letzte != nil || modul != nil }
+    public var hatVerlauf: Bool { hatEintrag || kurz != nil || tagesangabe != nil || station != nil }
 
     public var fortschritt: String { Self.fortschritt(aufgaben) }
 
@@ -94,8 +101,16 @@ public extension Lernreise {
         let angebot = Zielweg.angebot(kanton, klasse)
         let ziele = Set(angebot.map(\.id))
         var gruppen = [String: [Zielweg.Beobachtung]]()
-        for b in zieljournal.belege where b.kanton == kanton && ziele.contains(b.id.ziel) {
-            gruppen[b.id.ziel, default: []].append(b)
+        var zuletzt = [String: Reisekanton]()
+        var pausen = [Zielkennung: Int64]()
+        for b in zieljournal.belege where ziele.contains(b.id.ziel) {
+            if b.kanton == kanton {
+                gruppen[b.id.ziel, default: []].append(b)
+                if b.versuch.kanton == kanton && zuletzt[b.id.ziel] == kanton, let pause = b.pause {
+                    pausen[b.id] = pause
+                }
+            }
+            if b.id.teil != .einstieg { zuletzt[b.id.ziel] = b.kanton }
         }
         var module = [String: Lernreise.Antwort]()
         for a in verlauf.reversed() where a.kanton == kanton && a.karte.stufe == klasse {
@@ -103,8 +118,17 @@ public extension Lernreise {
                 module[frage.abschnitt] = a
             }
         }
+        var kurz = [String: Freiheft.Blatt]()
+        var erster = [String: Freiheft.Blatt]()
+        for b in freiheft.blätter where b.id.ort == kanton && ziele.contains(b.id.ziel) {
+            if b.selbstVerglichen || !b.abgaben.isEmpty { kurz[b.id.ziel] = b }
+            if let a = b.abgaben.first, a.hilfen == 0 && !a.vorlesen { erster[b.id.ziel] = b }
+        }
         return angebot.map { ziel in
             let reihe = gruppen[ziel.id] ?? []
+            let teile = Zielweg.Teil.allCases.compactMap { teil in reihe.last { $0.id.teil == teil } }
+            var abstände = [Zielkennung: Int64]()
+            for b in teile { abstände[b.id] = pausen[b.id] }
             let eigen = reihe.last { b in
                 if case .tastatur = b.eingabe { return !b.versuch.hilfe }
                 return false
@@ -115,7 +139,11 @@ public extension Lernreise {
                 zusatz: reihe.last.flatMap { zieljournal.probe($0.id) },
                 eigeneAngabe: angabe,
                 einschätzung: angabe.flatMap { zieljournal.probe($0.id)?.angabe },
-                modul: module[ziel.id], aufgaben: Set(reihe.map(\.id.teil)).count)
+                modul: module[ziel.id], aufgaben: Set(reihe.map(\.id.teil)).count,
+                teile: teile, abstände: abstände,
+                kurz: kurz[ziel.id], kurzOhneTipp: erster[ziel.id],
+                tagesangabe: tagesheft.letzterEintrag(kanton, ziel: ziel.id),
+                station: Tagesweg.finden(ziel.id, ort: kanton).flatMap { stationen.letzter(kanton, $0.station.code) })
         }
     }
 }

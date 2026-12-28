@@ -475,6 +475,9 @@ public extension Zieljournal {
         }) { return versucht }
         var gesehen = Set<String>()
         for abgabe in modul.reversed() {
+            // Erst das angeforderte Profil wählen. Ein neuerer Treffer im
+            // anderen Kanton darf die eigene Modulantwort nicht verdecken.
+            if let kanton, abgabe.kanton != kanton { continue }
             guard let frage = Modulfrage.finden(abgabe.karte.id), gesehen.insert(frage.abschnitt).inserted,
                   (!abgabe.passt || abgabe.mitTipp),
                   let einstieg = vorschläge.first(where: { $0.id == frage.abschnitt }),

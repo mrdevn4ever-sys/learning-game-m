@@ -34,3 +34,16 @@ python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py 2f419ac99b
 ```
 
 Der separate Abgleich der 112 Fälle ändert weder die historische Registry mit 102 IDs noch die externe Bindung. Die Angaben zu `phase0CI` und `native` beziehen sich nur auf die Arbeit dieses Skripts. Der [Prüfbericht](../../../../docs/lernreise.md) nennt die gesonderten Läufe.
+
+## Zusätzlicher Erhaltungsabgleich
+
+[erhaltung.py](erhaltung.py) vergleicht die sechs alten Teilbäume, den vollständigen historischen Payload, die zehn damals benannten Änderungspfade und die Testdefinitionen von Phase 0 über den Heftstand bis zum angegebenen Commit. Es liest die bestehenden Vorgaben. Keine alten Pins werden erzeugt oder ersetzt. Das Ergebnis beschreibt, welche Dateien und Testdefinitionen erhalten blieben und welche Unterschiede die Integrationsprüfung weiterhin sperren.
+
+Mit vollständiger Historie und installiertem Swift-Grammatikparser vom Projektstamm aus ausführen. Die beiden Variablen stehen für den zu prüfenden Produktcommit und den vorab festgehaltenen SHA-256-Wert des kanonischen Testinventars.
+
+```sh
+python -I -B steuerung/werkzeuge/lernreise/quellen/test_erhaltung.py
+python -I -B steuerung/werkzeuge/lernreise/quellen/erhaltung.py "$PRODUKT_COMMIT" --inventar "$INVENTAR_SHA256"
+```
+
+Der Modus mit `--export` liest vollständige Git-Baumexporte und prüft die für den Vergleich benötigten Blobinhalte. Er weist die Abstammung und Zuordnung der Commits zu Bäumen nicht unabhängig nach. Die zusätzlichen Gegenproben verwerfen unter anderem veränderte alte Definitionen, umbenannte Dateien, unvollständige Bäume und inkonsistente Werkzeugbindungen. Keine Variante führt die historischen Pflichtläufe oder die Geräteprüfung aus.

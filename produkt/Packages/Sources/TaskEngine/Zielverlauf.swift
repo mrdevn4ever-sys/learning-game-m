@@ -1,0 +1,93 @@
+/// Ein rein lesender Blick auf die zuletzt bestätigte Arbeit je Aufgabenart.
+/// In der Kinderansicht bleiben die richtigen Antworten und die Codes verborgen.
+/// Die Reihenfolge folgt dem Aufbau der Übung, nicht der Gerätezeit.
+public extension Zielblick {
+    struct Eintrag: Identifiable, Sendable, Equatable {
+        public let id, titel, frage, ergebnis, hilfen, grenze: String
+        public let zeit: Int64
+    }
+
+    var einträge: [Eintrag] {
+        var liste = [Eintrag]()
+        for b in teile {
+            var grenze = "Die Antwort zeigt noch nicht, wie du vorgegangen bist."
+            if b.kanton != b.versuch.kanton {
+                grenze += " Begonnen in " + b.versuch.kanton.rawValue + "."
+            }
+            if b.id.teil == .anwenden || b.id.teil == .wiederholen {
+                if let abstand = abstände[b.id] {
+                    if abstand >= 86_400 {
+                        grenze += " Laut Geräteuhr begann diese Aufgabe mindestens einen Tag nach deiner vorigen Übung. Der Einstieg zählt dabei nicht."
+                    } else {
+                        grenze += " Laut Geräteuhr begann die Aufgabe weniger als einen Tag nach deiner vorigen Übung. Der Einstieg zählt dabei nicht."
+                    }
+                } else {
+                    grenze += " Eine frühere Übung mit sicherem Zeitabstand ist hier nicht belegt."
+                }
+            }
+            liste.append(Eintrag(id: b.id.teil.rawValue, titel: b.id.teil.titel,
+                frage: ziel.fall(b.id.teil).frage, ergebnis: b.ergebnis,
+                hilfen: b.hilfetext, grenze: grenze, zeit: b.zeit))
+        }
+        if let k = kurz {
+            let erster = k.abgaben.first.map { "Erster Versuch · " + $0.beschreibung }
+            let zweiter = k.abgaben.dropFirst().first.map { "Korrektur · " + $0.beschreibung }
+            let selbst = k.selbstVerglichen ? "Du hast die Lösung selbst verglichen." : nil
+            let auskunft = [erster, zweiter, selbst].compactMap { $0 }.joined(separator: "\n")
+            var dazu = [String]()
+            if k.schonBearbeitet { dazu.append("Du hast diese Aufgabe schon einmal geöffnet.") }
+            if k.selbstVerglichen {
+                dazu.append("Beim eigenen Vergleich · Hilfe \(k.hilfen) von 2." + (k.vorlesen ? " Vorlesen angefragt." : ""))
+            }
+            if k.klärung.benutzt {
+                if let angabe = k.klärung.angabe { dazu.append("Eigene Angabe · " + angabe.text) }
+                for blatt in k.klärung.blätter {
+                    let stand = blatt.passt.map { $0 ? "Wahl passt" : "Wahl weicht ab" }
+                        ?? (blatt.ausgelassen ? "ausgelassen" : "offen")
+                    dazu.append(blatt.art.titel + " · " + stand + (blatt.vorlesen ? " · Vorlesen angefragt" : ""))
+                }
+            }
+            if k.wechsel { dazu.append("Vergleich zur zweiten Aufgabe geöffnet.") }
+            if let wert = k.eindruck { dazu.append("Eigene Angabe · " + wert.text) }
+            liste.append(Eintrag(id: "kurz", titel: "Kurzaufgabe", frage: k.frage.frage,
+                ergebnis: auskunft, hilfen: dazu.joined(separator: "\n"),
+                grenze: "Ein eigener Vergleich ist keine geprüfte Antwort. Dein Lösungsweg bleibt offen.",
+                zeit: k.abschluss ?? k.abgaben.last?.zeit ?? 0))
+        }
+        if let a = modul {
+            let tipp = a.mitTipp ? "Kartentipp geöffnet." : "Kartentipp blieb zu."
+            liste.append(Eintrag(id: "modul", titel: "Modultest", frage: a.karte.frage,
+                ergebnis: a.passt ? "Die Wahl passte." : "Die Wahl passte noch nicht.",
+                hilfen: tipp + (a.tonAngefordert ? " Vorlesen angefragt." : ""),
+                grenze: "Hier wurde nur deine Wahl geprüft.", zeit: a.zeit))
+        }
+        if let b = station {
+            let s = b.blatt
+            var infos = ["Tipps zum Auftrag · \(s.tipps) von 3."]
+            if s.ton || s.stimme.nummer > 0 { infos.append("Ton angefragt.") }
+            if s.material { infos.append("Werkzeug geöffnet.") }
+            if s.worthilfe { infos.append("Wortkarte geöffnet.") }
+            if s.lesefassung { infos.append("Lesefassung geöffnet.") }
+            infos.append(b.zweite.beschreibung)
+            liste.append(Eintrag(id: "station", titel: "Verbundene Station · " + s.station.titel,
+                frage: s.station.frage, ergebnis: b.ergebnis, hilfen: infos.joined(separator: " "),
+                grenze: "Hier zählt nur die Kontrollfrage der Station. Sie gehört zu einem verwandten Thema.",
+                zeit: b.zeit))
+        }
+        if let b = tagesangabe {
+            liste.append(Eintrag(id: "tag", titel: "Tagesziel · " + b.id.art.titel, frage: b.aufgabe,
+                ergebnis: b.status, hilfen: b.vergleich ? "Beispielweg geöffnet." : "Beispielweg blieb zu.",
+                grenze: "Das ist deine Einschätzung. Die App hat deine Arbeit nicht geprüft.", zeit: b.ende ?? 0))
+        }
+        return liste
+    }
+
+    /// Kein Anspruch auf Eigenständigkeit. Ein früherer Eintrag wird auch
+    /// nach einer neueren Lösung mit Hilfe nicht als deren Ergebnis ausgegeben.
+    var ersteKurzantwortOhneHilfe: String? {
+        guard let k = kurzOhneTipp, let a = k.abgaben.first else { return nil }
+        let stand = k.id == kurz?.id ? "In diesem Versuch" : "In einem früheren Versuch"
+        let wert = a.befund.passt ? "passte die erste Eingabe." : "wich die erste Eingabe ab."
+        return stand + " " + wert + " Bis dahin waren Tipp und Beispiel zu. Vorlesen wurde bis dahin nicht angefragt. Andere Hilfen bleiben unbekannt."
+    }
+}

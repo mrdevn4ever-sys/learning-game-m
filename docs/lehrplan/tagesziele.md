@@ -16,6 +16,8 @@ Die [Auswertung](../../produkt/Packages/Sources/TaskEngine/Tagesidee.swift) folg
 
 | Letzte Beobachtung | Vorschlag |
 |---|---|
+| Übungsweg | Eine abweichende Antwort oder eine geöffnete Hilfe führt zum Einstieg. Nach passender Wahl oder Eingabe ohne diese Signale ist eine Knacknuss möglich. |
+| Zusatzfragen zum Übungsweg | Eine eigene Angabe oder bestätigte Antwort kann den Vorschlag ändern. Bei einer abweichenden Zusatzantwort leitet die App zum Auftrag, zum einzelnen Schritt oder zum Vergleich der Situationen zurück. |
 | Erste Kurzantwort wich ab, es gab eine Hilfe, einen Vorlesewunsch, einen eigenen Vergleich oder angegebene Unsicherheit | Mit dem Einstieg arbeiten. Auch nach Korrektur bleibt der erste Versuch erkennbar. |
 | Erste Kurzantwort passte ohne diese Signale | Knacknuss wählen und den Weg erklären. |
 | Modulantwort mit geöffnetem Kartentipp oder unpassende Wahl | Einstieg mit einem anderen Beispiel. |
@@ -24,6 +26,12 @@ Die [Auswertung](../../produkt/Packages/Sources/TaskEngine/Tagesidee.swift) folg
 | Eigene Angabe zum Tagesziel | Nach «Ich konnte meinen Weg erklären» nach drei Tagen wiederholen. Bei Übungswunsch oder Unsicherheit nach einem Tag. |
 
 Fällige Tagesziele stehen zuerst, in der Reihenfolge der Termine. Danach kommen empfohlene Einstiege, schwierigere Anwendungen, weitere Themen und bereits bearbeitete Tagesaufträge. Eine bekannte Frage kann nochmals erscheinen. Das Heft weist auf einen bereits geöffneten Tagesauftrag hin. Neue Aufgaben können jederzeit frei gewählt werden. Die Frist beginnt mit der freiwilligen Angabe. Sie ist ein Übungsvorschlag auf Basis der Geräteuhr. Bei einem Rücklauf oder fehlender Zeit wird kein zuverlässiger Abstand behauptet. Die Abstände [im Modultest](modultransfer.md) und [in den Stationen](stationsweg.md) bleiben eigenständig.
+
+## Zwischen den Aufgaben wechseln
+
+«Zum Übungsweg mit vier Aufgaben» öffnet direkt denselben Abschnitt, ohne eine Abgabe auszulösen. «Was ich schon probiert habe» zeigt den [gemeinsamen Rückblick](familienziele.md). Wer vom Übungsweg, von der Kurzaufgabe oder von der Station zurückkommt, kann beim gewählten Thema bleiben, auch wenn eine Antwort die Sortierung ändert.
+
+Bei den Tagesideen gelten nur die Bestätigungen des gewählten Kantons. Beim eigenen Vorschlag im Übungsweg wird die letzte Modulantwort ebenfalls zuerst nach Kanton gefiltert. Eine neuere Modulwahl in Bern kann damit die frühere Wahl in Luzern weder verdecken noch ersetzen. Ein bereits begonnenes Übungsblatt bleibt beim Wechsel weiterhin erreichbar. Für gleichlautende Übungsaufgaben weist die Detailansicht auf eine letzte Abgabe im anderen Kanton hin.
 
 ## Abgleich der Lernangebote
 

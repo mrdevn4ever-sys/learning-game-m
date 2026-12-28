@@ -1,6 +1,6 @@
 # Lernziele im Reisebuch
 
-Auf der Startseite und in der Lernreise öffnet «Reisebuch für Erwachsene» nach bestätigtem Gerätecode eine eigene Ansicht. Auch nach Ablauf der Kinderzeit ist der Zugang über die Startseite erreichbar. Das Berichtsfeld lässt sich nach Kanton, Klasse und Fach filtern. «Nur Ziele mit Übungsantwort oder Modultest» blendet Ziele ohne diese beiden Arten von Einträgen aus. Eine offene Übung allein erscheint dort noch nicht. Die Auswahl im Bericht hat keinen Einfluss auf das Heft des Kindes.
+Auf der Startseite und in der Lernreise öffnet «Reisebuch für Erwachsene» nach bestätigtem Gerätecode eine eigene Ansicht. Auch nach Ablauf der Kinderzeit ist der Zugang über die Startseite erreichbar. Das Berichtsfeld lässt sich nach Kanton, Klasse und Fach filtern. «Nur Ziele mit Eintrag oder verbundener Stationsantwort» zeigt Ziele mit bestätigter Übungs- oder Modulantwort, einer Kurzabgabe, einem eigenen Lösungsvergleich, einer verbundenen Stationsantwort oder einer Einschätzung zum Tagesziel. Eine offene Übung allein erscheint dort noch nicht. Die Auswahl im Bericht hat keinen Einfluss auf das Heft des Kindes.
 
 ## Was die Anzeige bedeutet
 
@@ -18,9 +18,20 @@ Die [147 Aufgaben für zu Hause](../../produkt/inhalte/lernreise/daheim-v1.json)
 
 Beispiel aus der ersten Klasse im Ziel «ma-1-doppelt». Auf einem Schmetterlingsflügel sind vier Punkte. Die Familie malt auf dem zweiten Flügel gleich viele dazu. Sie bespricht, wie das Kind von einer Seite auf die Gesamtzahl kommt. Ob das Kind selbst verdoppelt oder alle Punkte einzeln zählt, können die Anwesenden beobachten. Die App leitet das aus der Zahl allein nicht ab.
 
+## Gemeinsamer Rückblick
+
+Die [Einträge zum Thema](../../produkt/Packages/Sources/TaskEngine/Zielverlauf.swift) sind im freigegebenen Reisebuch und über «Was ich schon probiert habe» beim gewählten Tagesziel erreichbar. Das Kind sieht nur sein aktuelles Thema im aktuellen Profil. Die Reihenfolge entspricht dem Aufbau der Übung. Pro Teil erscheint die jüngste bestätigte Abgabe. Eine Wiederholung ersetzt die vorige Abgabe erst nach Bestätigung. Beginn und Abgabe in unterschiedlichen Kantonen werden kenntlich gemacht.
+
+Erst wenn der vorherige Übungsanker sowie Beginn und Abgabe zum selben Kanton gehören und die aufgezeichnete Gerätezeit einen Abstand zulässt, steht bei Anwendung oder Wiederholung ein Zeitvergleich. Der Zeitraum reicht von der vorigen Abgabe bis zum Öffnen des nächsten Blatts. Der Einstieg ist kein Anker. Eine Pause belegt kein Behalten.
+
+Die Kurzaufgabe zeigt erste Antwort und Korrektur samt damaliger Hilfestufe. Ein eigener Lösungsvergleich bleibt von beiden unterscheidbar. Die Erwachsenen sehen zusätzlich, ob die letzte erste Kurzantwort vor Tipp, Beispiel und Vorlesewunsch zum hinterlegten Ergebnis passte. Auch eine ältere abweichende Antwort kann hier stehen. Eine spätere Korrektur gilt nie als erste Antwort ohne Hilfe. Fremde Hilfen bleiben unbekannt.
+
+Eine verbundene Station kann bei mehreren verwandten Themen erscheinen. Der Rückblick löscht und vervielfacht keine Journalzeile. Die Stationsantwort, ein gewähltes Tagesziel oder ein eigener Vergleich erhöhen die Zahl bearbeiteter Übungsteile nicht. Eine noch offene Aufgabe und ein ohne Einschätzung abgelegtes Tagesziel erzeugen keinen zusätzlichen Erfolgsbeleg. Es werden weder neue Profilfelder noch Kopien der Originaleingaben gespeichert.
+
 ## Nachvollziehen
 
 - [Erzeugung](../../produkt/werkzeuge/lernreise/daheim.py) vergleicht die Zielkennungen und die Reihenfolge mit den drei Übungskatalogen und prüft den eingebetteten Swift-Stand. [Gegenproben](../../produkt/werkzeuge/lernreise/test_daheim.py) verändern Texte, Zuordnung, Umfang und Felder.
+- [ZielverlaufTests](../../produkt/Packages/Tests/TaskEngineTests/ZielverlaufTests.swift) prüfen die vier Übungsteile in 285 kantonalen Wegen, Tagesvorschläge, Hilfen, Wechsel des Kantons, Zeitabstände und Wiederaufnahme mit einzeln geschriebenen Schritten.
 - [ZielblickTests](../../produkt/Packages/Tests/TaskEngineTests/ZielblickTests.swift) prüfen beide Kantone, die Klassen 1 bis 6, die Unterscheidung von Auswahl und Eingabe, einen früheren Fehler vor 21 neueren Antworten mit Hilfe, einen Kantonswechsel, offene und ausgelassene Zusatzfragen und eine alleinige Modulwahl.
 - [BuchfreigabeTests](../../produkt/Packages/Tests/TaskEngineTests/BuchfreigabeTests.swift) prüfen die Freigabe einschliesslich verspäteter Antworten, Profilwechsel, Zeitende und Löschauftrag mit künstlichen Zuständen. Die Systemabfrage und die Darstellung auf dem iPad sind getrennt zu prüfen.
 

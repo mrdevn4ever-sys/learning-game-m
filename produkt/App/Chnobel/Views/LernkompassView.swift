@@ -188,9 +188,11 @@ struct TageszieleView: View {
     @Environment(\.scenePhase) private var phase
 
     private enum Besuch: Identifiable {
-        case frage(Tagesweg), station(Tagesweg)
+        case frage(Tagesweg), station(Tagesweg), übung(Tagesweg), verlauf(Tagesweg)
         var id: String {
             switch self {
+            case .übung(let w): "übung-" + w.id
+            case .verlauf(let w): "verlauf-" + w.id
             case .frage(let w): "frage-" + w.id
             case .station(let w): "station-" + w.station.code
             }
@@ -249,6 +251,14 @@ struct TageszieleView: View {
 
     @ViewBuilder private func ziel(_ wahl: Besuch) -> some View {
         switch wahl {
+        case .verlauf(let w):
+            MeinZielverlauf(heft: heft, weg: w)
+        case .übung(let w):
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar, startziel: w.id) { aktion in
+                guard !beschäftigt, verfügbar, phase == .active, besuch?.id == wahl.id,
+                      case .zielwegV1(let id, _) = aktion, id.ziel == w.id else { return }
+                senden(aktion)
+            }
         case .station(let w):
             StationenView(fach: w.station.fach, heft: heft, beschäftigt: beschäftigt,
                           verfügbar: verfügbar, startcode: w.station.code) { aktion in
@@ -351,14 +361,28 @@ struct TageszieleView: View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
             Text("Zum selben Thema weiterlernen").font(.headline)
-            Button("Selbst antworten · Kurzaufgabe") { besuch = .frage(w) }
+            Button("Selbst antworten · Kurzaufgabe") { auswahl = w.id; besuch = .frage(w) }
                 .frame(minHeight: 44).accessibilityIdentifier("tag-kurz")
             Text(w.verbindung)
-            Button { besuch = .station(w) } label: {
+            Button { auswahl = w.id; besuch = .station(w) } label: {
                 Label(w.station.titel, systemImage: w.station.fach.symbol)
                     .multilineTextAlignment(.leading).frame(minHeight: 44)
             }.accessibilityIdentifier("tag-station")
-            Text("Die Kurzaufgabe und die Station haben eigene Einträge im Reiseheft.").font(.callout)
+            Button {
+                auswahl = w.id
+                besuch = .übung(w)
+            } label: {
+                Label("Zum Übungsweg mit vier Aufgaben", systemImage: "list.number")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }.accessibilityIdentifier("tag-uebungsweg")
+            Button {
+                auswahl = w.id
+                besuch = .verlauf(w)
+            } label: {
+                Label("Was ich schon probiert habe", systemImage: "list.bullet.rectangle")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }.accessibilityIdentifier("tag-verlauf")
+            Text("Die Kurzaufgabe, die Station und der Übungsweg haben eigene Einträge im Reiseheft.").font(.callout)
         }
     }
 
@@ -459,6 +483,98 @@ struct Tagesbericht: View {
                     if let bezug = b.weg.bezug { Text(verbatim: bezug).font(.footnote) }
                 }
             }.accessibilityIdentifier("tag-bericht")
+        }
+    }
+}
+
+/// Derselbe, unveränderliche Ausschnitt wie im geschützten Reisebuch.
+/// Keine weiteren Profile, Quelladressen oder Eingabetexte.
+@MainActor
+private struct MeinZielverlauf: View {
+    let heft: Lernreise
+    let weg: Tagesweg
+    @State private var blick: Zielblick?
+    @State private var geladen = false
+    @Environment(\.dismiss) private var zurück
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(weg.frage.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                    if let blick {
+                        Verlaufseinträge(blick: blick)
+                    } else if geladen {
+                        Text("Der Rückblick lässt sich gerade nicht laden.")
+                    } else { ProgressView("Einträge ordnen …") }
+                }
+                .frame(maxWidth: 660, alignment: .leading).padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .navigationTitle("Mein Rückblick").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Zurück") { zurück() }.accessibilityIdentifier("verlauf-schliessen")
+                }
+            }
+        }
+        .task(id: heft) {
+            let stand = heft
+            let id = weg.id
+            let ort = weg.ort
+            let stufe = weg.frage.klasse
+            let neu = await Task.detached(priority: .userInitiated) {
+                stand.zielübersicht(kanton: ort, klasse: stufe).first { $0.id == id }
+            }.value
+            guard !Task.isCancelled, ort == heft.kanton, stufe == heft.stufe else { return }
+            blick = neu
+            geladen = true
+        }
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+}
+
+@MainActor
+struct Verlaufseinträge: View {
+    let blick: Zielblick
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label(blick.fortschritt, systemImage: "list.number")
+                .font(.headline).accessibilityIdentifier("verlauf-teile")
+            Text("Die vier Aufgaben gehören zum Übungsweg. Andere Aufgaben stehen einzeln darunter.")
+                .font(.callout)
+            if blick.hatVerlauf {
+                Text("Hier siehst du den letzten Eintrag jeder Art in \(blick.kanton.rawValue). Ein neuer Versuch ersetzt ihn erst, wenn du eine Antwort, eine Angabe oder einen Vergleich bestätigt hast.")
+                    .font(.callout)
+                ForEach(blick.einträge) { e in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(e.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                        Text(e.frage).lineSpacing(4)
+                        Text(e.ergebnis).font(.body.weight(.medium))
+                            .accessibilityIdentifier("verlauf-ergebnis-" + e.id)
+                        if !e.hilfen.isEmpty {
+                            Text(e.hilfen).accessibilityIdentifier("verlauf-hilfen-" + e.id)
+                        }
+                        Text(e.grenze).font(.callout)
+                        if e.zeit > 0 {
+                            Text("Gerätezeit · " + Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted())
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(blick.ziel.fach.farbe.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+                }
+            } else {
+                Text("Hier steht noch kein Eintrag. Du bestimmst, womit du anfängst.")
+                    .accessibilityIdentifier("verlauf-leer")
+            }
+            Text("Wer dir sonst geholfen hat, weiss Chnobel nicht.").font(.callout)
         }
     }
 }
