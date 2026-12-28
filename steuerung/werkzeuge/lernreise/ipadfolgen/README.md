@@ -1,0 +1,40 @@
+# Getrennte iPad-Diagnose für Chnobel
+
+Die Ausführung prüft die [unveränderte Produktquelle 3fe424a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3fe424a53d7d58b7dfd8d2f439cdc749107f36ed) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’294 Paketfälle und 217 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 171 UI-Fälle. Die Paketprüfung bleibt separat.
+
+## Warum neun Gruppen
+
+Zwei frühere Jobs brachen nach je 305 Minuten ab. Die [erste Beobachtung](../../../../docs/lehrplan/ipad-d476ff6-b23fde2.json) enthält 66 abgeschlossene Oberflächenfälle und die [zweite](../../../../docs/lehrplan/ipad-87b835d-b23fde2.json) enthält 57. Zusammen gibt es 69 unterschiedliche gemessene Fälle. Elf davon scheiterten mindestens einmal. Beim zweiten Lauf gab Xcode nach dem Start der nächsten App während 7’876 Sekunden nichts mehr aus. Das sagt nichts über die fachliche Richtigkeit der Textaufgabe.
+
+Der Plan bildet pro UI-Fall das Maximum der beobachteten Zeiten. Unbeobachtete und zuvor fehlgeschlagene Fälle erhalten mindestens sechs Minuten als Gewicht, abgebrochene mindestens 15 Minuten. Er legt zuerst die schwersten Blöcke ab und verteilt Fehlerfälle möglichst gleichmässig. Die zehn ausdrücklich registrierten Methoden der Klasse Phase0UITests bleiben gemeinsam. Die Gewichte sind keine Laufzeitgarantie. Der lokale Beobachter beendet einen Xcode-Prozess nach 30 Minuten ohne Ausgabe als Fehler. Das Zeitlimit für eine Gruppe bleibt bei 305 Minuten. Kein abgebrochener Teil ergibt einen positiven Nachweis.
+
+Die 13 globalen Swift-Tests bleiben gemeinsam im ersten Teil. Er wählt ihr Modul und schliesst alle vier benannten Suites aus, deren Fälle in den übrigen acht Teilen laufen. Jeder Teil enthält mindestens einen Fall aus beiden Gruppen. Der vollständige ungeteilte Integrationslauf bleibt separat erforderlich.
+
+## Lokale Kontrolle ohne Xcode
+
+Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Verzeichnis auschecken. Benötigt werden Python 3.14 und die im Produkt gebundenen Prüfbibliotheken. Die Befehle starten weder einen Build noch einen Upload.
+
+```bash
+set -euo pipefail
+werkzeug="$(git rev-parse --show-toplevel)"
+ordner="$(mktemp -d)"
+git -C "$werkzeug" worktree add --detach "$ordner/app" 3fe424a53d7d58b7dfd8d2f439cdc749107f36ed
+python3.14 -m venv "$ordner/venv"
+cd "$ordner/app"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
+"$ordner/venv/bin/python" -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+"$ordner/venv/bin/python" "$werkzeug/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py"
+"$ordner/venv/bin/python" -m unittest discover -s "$werkzeug/steuerung/werkzeuge/lernreise/ipadfolgen/" -v
+cd "$werkzeug"
+git worktree remove "$ordner/app"
+```
+
+Die Tests prüfen den echten Quellstand, bauen jedoch künstliche Ergebnisbäume. Eine Gegenprobe startet und beendet einen absichtlich stillen Unterprozess. Der vollständige Durchstich durch die Kommandozeile ruft Git tatsächlich auf, ersetzt aber Xcode und das Auslesen seines Ergebnisbündels durch kontrollierte Antworten. Diese Prüfung liefert keine Gerätemessung.
+
+## Auswertung auf dem Mac
+
+- Vor und nach der Ausführung müssen beide Checkouts sauber sein. Das Testprojekt wird für einen verfügbaren iPad-Simulator lokal mit Ad-hoc-Signatur gebaut. Der festgelegte Stand und die Werkzeuge werden jeweils durch die vollständige Commitkennung gebunden.
+- Jeder Teil verlangt einen erfolgreichen Prozess, genau das erwartete Zielgerät, einen fehlerfreien Testbaum ohne Laufzeitwarnung und das genaue Teilinventar. Der unveränderte Prüfer im Produkt wertet die Identitäten aus. Auch das lokale XCTest-Protokoll muss zu jeder UI-Identität genau einen Start und ein erfolgreiches Ende enthalten. Die beiden Wiedergabestarts müssen im vorgesehenen Lesetipp liegen.
+- Nur die geprüften Testkennungen und die Angaben zur Zuordnung werden intern an die Zusammenführung übergeben. Die Reihenfolge der Jobs spielt keine Rolle. Kein Ergebnisbündel, Bildschirmbild, Archiv oder Rohprotokoll wird als Artefakt hochgeladen.
+- Die Zusammenführung prüft die neun direkt abhängigen Jobs, den Versuch, alle Gruppen und jede Kennung. Nach einer Teilwiederholung mit anderer Versuchsnummer bleiben gemischte Ergebnisse gesperrt.
+- Selbst eine erfolgreiche Zusatzdiagnose liefert weder das unabhängige Urteil noch eine Freigabe für TestFlight.

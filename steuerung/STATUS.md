@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Klangvergleich und iPad-Teilläufe am 28. Dezember 2026
+
+Aktueller Produktstand [3fe424a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3fe424a53d7d58b7dfd8d2f439cdc749107f36ed). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-3fe424a.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112). Keine Freigabe.
+
+- [Klangraster](../docs/lehrplan/klangvergleich.md) mit Lesezielen für die Bearbeitung, den Vergleich und die gespeicherte Variante. Geprüfte Übergänge für 110 Musikstationen einschliesslich Verwerfen und Wiederaufnahme. Lage des Textanfangs, VoiceOver und Ton auf dem Gerät bleiben offen.
+- [1’294 Pakettests in 150 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52277432887/job/161669040505) bestanden. 444 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 229 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzfälle bestanden. Drei von 554 ursprünglichen CI-Prüfungen sperren die Integration. Der [Abgleich](../docs/lehrplan/erhaltung-3fe424a.json) erfasst 521 erhaltene und 990 zusätzliche Definitionen.
+- Nach zwei Zeitüberschreitungen [neun Teilinventare](../docs/lehrplan/ipadfolgen-3fe424a.json) für 46 Speicher- und Tonfälle sowie 171 Oberflächentests. [17 Gegenprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52278975143/job/161674202146) mit tatsächlichen Git-Quellen und synthetischen Xcode-Antworten bestanden. Die Apple-Diagnose wurde eingereiht. Keine abgeschlossene Simulatorprüfung für diesen Stand belegt.
+- Die [unabhängigen Freigaben und der interne Apple-Build](BLOCKER.md) bleiben offen. Kein Upload und keine Einladung.
+
 ## Elternbericht und Hausaufgaben am 28. Dezember 2026
 
-Aktueller Produktstand [b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-b23fde2.md). Keine Freigabe.
+Früherer Produktstand [b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-b23fde2.md). Keine Freigabe.
 
 - [Bericht für Erwachsene](../docs/lehrplan/elternbericht.md) mit 14 einzeln wählbaren Bereichen. Die Auswahl beginnt leer. Sechs zuvor allein nicht exportierbare Bereiche sind berücksichtigt. [Alle 16’384 Kombinationen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273484425/job/161655943264) geprüft, 16’383 Ausgaben mit den Einzelheften verglichen und ebenso viele veränderte Ausgaben erkannt.
 - 15 Tests zur Auswahl, Sitzungsdauer, Kopie und zum Schutz vor nicht mehr aktuellen Daten. Profilwechsel mit Rückkehr, identischer Neuaufbau, offene Zeit und geänderte beschädigte Datei als Gegenproben. Für das Zurücksetzen eines unlesbaren Hefts ist der Weg über das geschützte Reisebuch vorgesehen.
