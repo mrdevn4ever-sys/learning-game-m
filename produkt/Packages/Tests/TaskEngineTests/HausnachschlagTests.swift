@@ -113,7 +113,8 @@ struct HausnachschlagTests {
             #expect(!t.ausKatalog)
             let a = Lernsuche.Hausfund(b, in: Self.lu)?.öffnen(.luzern, 6)
             #expect(a?.faden?.seite == nil)
-            #expect(treffer(a?.antwort ?? .unbekannt).isEmpty)
+            let seiten = treffer(a?.antwort ?? .unbekannt)
+            #expect(seiten.isEmpty)
         }
         #expect(Lernsuche.Hausfund(blatt("27 + 9", Self.lu), in: Self.lu) == nil)
     }
