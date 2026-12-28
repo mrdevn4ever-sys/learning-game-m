@@ -171,4 +171,23 @@ struct UnterbruchTests {
             #expect(Schriftleser.lesen(form, expected: .digits) == nil)
         }
     }
+
+    @Test func nullBrauchtAuchGeneigtEineGeschlosseneRundung() {
+        let rund = oval.map { p in
+            StrokePoint(x: p.x + 0.23 * p.y, y: 1.75 * p.y, elapsed: p.elapsed)
+        }
+        let ganz = StrokeInput(strokes: [rund])
+        #expect(Schriftleser.lesen(ganz, expected: .digits) == "0")
+        let offen = StrokeInput(strokes: [Array(rund.dropLast(14))])
+        #expect(Schriftleser.lesen(offen, expected: .digits) != "0")
+    }
+
+    @Test func geneigtesPlusBrauchtEinenMittigenSchnitt() {
+        let quer = linie(0, 38, 100, 62)
+        let kreuz = StrokeInput(strokes: [quer, linie(62, 0, 38, 100)])
+        #expect(Schriftleser.lesen(kreuz, expected: .digitsAndOperators) == "+")
+        #expect(Schriftleser.lesen(kreuz, expected: .digits) == nil)
+        let daneben = StrokeInput(strokes: [quer, linie(110, 0, 86, 100)])
+        #expect(Schriftleser.lesen(daneben, expected: .digitsAndOperators) != "+")
+    }
 }

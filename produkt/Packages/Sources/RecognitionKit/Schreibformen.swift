@@ -17,6 +17,7 @@ enum Schreibformen {
         guard (18...2048).contains(länge) else { return [] }
         var lesarten = Set<String>()
         if let ziffer = DigitReader.druckschrift(input) { lesarten.insert(ziffer) }
+        if let form = lage(input) { lesarten.insert(form) }
         if linien.count <= 2, linien.allSatisfy({ $0.count >= 12 }), alle.count >= 32,
            höhe >= 30, breite < 1.15 * höhe {
             // Zweite Ansicht für mässig geneigte und breit geschriebene
@@ -62,12 +63,59 @@ enum Schreibformen {
                 lesarten.insert(wert)
             }
             if let ziffer = DigitReader.druckschrift(neu) { lesarten.insert(ziffer) }
+            if let form = lage(neu) { lesarten.insert(form) }
             if zweiteiligeNeun(verbunden, links, oben, breite, höhe) { lesarten.insert("9") }
             if verbunden.count == 1, schleifenZwei(folge, links, oben, breite, höhe) {
                 lesarten.insert("2")
             }
         }
         return lesarten
+    }
+
+    // Nur in der zweiten Ansicht. Eine geneigte Zeile kippt alle Zeichen
+    // gemeinsam. Eine schmale Null behält nach dem Ausgleich dieselbe Naht.
+    private static func lage(_ eingabe: StrokeInput) -> String? {
+        let linien = eingabe.strokes
+        guard let weg = linien.first, let a = weg.first, let b = weg.last else { return nil }
+        if linien.count == 1 {
+            guard weg.count >= 24, let oben = weg.map(\.y).min(), let unten = weg.map(\.y).max(),
+                  let links = weg.map(\.x).min(), let rechts = weg.map(\.x).max() else { return nil }
+            let h = unten - oben, w = rechts - links
+            guard h >= 24 else { return nil }
+            if (0.36...0.91).contains(w / h), abstand(a,b) <= 0.10 * h {
+                for neigung in [0.0, 0.15, -0.15, 0.30, -0.30] {
+                    let xs = weg.map { $0.x - links + neigung * ($0.y - oben) }
+                    guard let l = xs.min(), let r = xs.max(), r - l > 0.30 * h else { continue }
+                    let oval = zip(xs, weg).map { x, p in
+                        Punkt(x: 66 * (x - l) / (r - l), y: 100 * (p.y - oben) / h, elapsed: p.elapsed)
+                    }
+                    if DigitReader().suggest(StrokeInput(strokes: [oval])) == 0 { return "0" }
+                }
+            }
+            let dy = b.y - a.y, dx = b.x - a.x
+            guard abs(dy) >= 0.98 * h, abs(dx) <= 0.26 * h,
+                  weg.allSatisfy({ abs(($0.x - a.x) - dx * ($0.y - a.y) / dy) <= 0.042 * h })
+            else { return nil }
+            let gerade = weg.map { p in
+                Punkt(x: p.x - dx * (p.y - a.y) / dy, y: p.y, elapsed: p.elapsed)
+            }
+            return DigitReader().suggest(StrokeInput(strokes: [gerade])) == 1 ? "1" : nil
+        }
+        guard (2...3).contains(linien.count), linien.contains(where: { $0.count >= 18 }) else { return nil }
+        var gefunden = Set<String>()
+        for faktor in [-0.14,0.14] {
+            let norm = (1 + faktor * faktor).squareRoot()
+            let gedreht = linien.map { linie in
+                linie.map { p in
+                    let x = p.x - a.x, y = p.y - a.y
+                    return Punkt(x: (x - faktor * y) / norm, y: (y + faktor * x) / norm, elapsed: p.elapsed)
+                }
+            }
+            let bild = StrokeInput(strokes: gedreht)
+            if let wert = SymbolReader().suggest(bild, expected: .digitsAndOperators),
+               ["+", "÷", "8"].contains(wert) { gefunden.insert(wert) }
+        }
+        return gefunden.count == 1 ? gefunden.first : nil
     }
 
     private static func abstand(_ a: Punkt, _ b: Punkt) -> Double {
