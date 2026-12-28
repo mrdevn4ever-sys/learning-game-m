@@ -169,8 +169,12 @@ private struct Wortblatt: View {
 
     private func sprechen(_ text: String?) {
         guard phase == .active, let text else { return }
-        stoppen()
-        guard let stimme else { status = "Keine passende Stimme. Lies den Ausdruck selbst."; return }
+        guard let stimme else {
+            stoppen()
+            status = "Keine passende Stimme. Lies den Ausdruck selbst."
+            return
+        }
+        guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
         status = "Ton wird vorbereitet …"
         ton.sprich(text, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
                    fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })

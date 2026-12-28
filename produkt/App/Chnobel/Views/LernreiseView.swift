@@ -105,6 +105,7 @@ struct LernreiseView: View {
     @State private var sichtbar = false
     @State private var abfrage: LAContext?
     @State private var vortrag = Vorleseauftrag()
+    @State private var kartenton = Kartenstimme.Wiedergabe()
     @State private var stimmenID: String?
     @State private var kartenstimmen = [Reisefach: String]()
     @State private var wiedergabeFehlt = false
@@ -1145,6 +1146,10 @@ struct LernreiseView: View {
             if case .kapitelfrageV1 = aktion { kapitelFehler = true }
             return
         }
+        // Auch die Übernahme aus dem Schreibblatt führt über diesen Weg.
+        // Eine ungültige oder bereits gewählte Antwort unterbricht nichts.
+        if case .wählen = aktion { stoppen() }
+        if let ton { kartenton.vormerken(ton.0) }
         beschäftigt = true
         Task { @MainActor [neu] in
             defer { beschäftigt = false }
@@ -1249,7 +1254,7 @@ struct LernreiseView: View {
     }
 
     private func tonStarten(_ bezug: Kartenstimme.Bezug, text: String, stimme: String) {
-        guard sichtbar, phase == .active else { return }
+        guard sichtbar, phase == .active, kartenton.erlaubt(bezug, in: heft) else { return }
         vortrag.sprich(text, stimmenID: stimme, gestartet: {
             tonAntwort(bezug, start: true)
         }, fehlt: {
@@ -1258,8 +1263,8 @@ struct LernreiseView: View {
     }
 
     private func tonAntwort(_ bezug: Kartenstimme.Bezug, start: Bool) {
-        guard phase == .active, sichtbar, !beschäftigt, let r = heft.runde, r.nummer == bezug.runde,
-              r.karte?.id == bezug.karte, r.abgabe == nil, r.kartenstimme.einträge.count == bezug.nummer else { return }
+        guard phase == .active, sichtbar, !beschäftigt, kartenton.erlaubt(bezug, in: heft) else { return }
+        kartenton.stoppen()
         wiedergabeFehlt = !start
         ändern(.kartentonV1(bezug, .rückmeldung(gestartet: start)))
     }
@@ -1273,6 +1278,7 @@ struct LernreiseView: View {
     }
 
     private func stoppen() {
+        kartenton.stoppen()
         wiedergabeFehlt = false
         vortrag.stoppe()
     }

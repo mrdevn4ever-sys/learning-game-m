@@ -38,6 +38,28 @@ public struct Kartenstimme: Sendable, Equatable {
         public let teil: Teil
     }
 
+    /// Lebt nur in der Ansicht. Ein gespeicherter Vorlesewunsch startet
+    /// nach einer Unterbrechung von sich aus keine neue Wiedergabe.
+    public struct Wiedergabe: Sendable {
+        private var vorgemerkt: Bezug?
+
+        public init() {}
+
+        public mutating func vormerken(_ bezug: Bezug) {
+            vorgemerkt = bezug
+        }
+
+        public mutating func stoppen() {
+            vorgemerkt = nil
+        }
+
+        public func erlaubt(_ bezug: Bezug, in heft: Lernreise) -> Bool {
+            guard vorgemerkt == bezug, let r = heft.runde, r.abgabe == nil,
+                  r.nummer == bezug.runde, r.karte?.id == bezug.karte else { return false }
+            return r.kartenstimme.offen == bezug
+        }
+    }
+
     public enum Schritt: Sendable, Equatable, Codable {
         case anfragen
         case rückmeldung(gestartet: Bool)

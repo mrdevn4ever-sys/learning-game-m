@@ -19,7 +19,7 @@ function auswerten(plan, sha, plattform, log) {
         if (pos === -1) continue;
         const t = zeile.slice(pos).split('|');
         if (t[1] === 'Anfang' || t[1] === 'Ende') {
-            fordere(pos === 0 && t.length === 4 && t[2] === sha && t[3] === plattform,
+            fordere(pos === 0 && t[0] === kennung && t.length === 4 && t[2] === sha && t[3] === plattform,
                 'Laufgrenze ohne passenden Stand');
             if (t[1] === 'Anfang') {
                 fordere(!offen && !fertig, 'Mehrere Anfänge');

@@ -348,7 +348,8 @@ final class BetriebUITests: XCTestCase {
             let us = s * 1_000_000 + (a + 999_999_999_999) / 1_000_000_000_000
             app.buttons["station-lernreise"].tap()
             let klasse = app.buttons["lernreise-klasse"]
-            guard klasse.waitForExistence(timeout: 15), klasse.isEnabled else {
+            guard klasse.waitForExistence(timeout: 15),
+                  klasse.wait(for: \.isEnabled, toEqual: true, timeout: 3) else {
                 return XCTFail("Die Lernreise hat sich nicht geöffnet")
             }
             print("ChnobelBetrieb1|\(plattform)|start|\(nr)|\(us)")

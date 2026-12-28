@@ -193,11 +193,13 @@ struct AblagemessungTests {
         }
         let pause = try #require(wieder.pause(fach: .mathematik))
         try #require(pause.tipp && pause.wahl == 1 && pause.abgabe == nil)
+        try #require(wieder.weiterlernen.first?.weg == Weiterstelle.Weg.runde(pause.nummer))
         let fortgesetzt = wieder.anwenden(.fortsetzen(pause.nummer), zeit: 1_750_000_224)
         try #require(fortgesetzt && wieder.runde == pause)
         try await dienst.sichern(speicher(), neu: wieder, nach: heft)
         let offen = try await dienst.laden(speicher())
         try #require(offen == wieder && offen.verlauf.count == 60)
+        try #require(offen.weiterlernen.isEmpty)
         try Task.checkCancellation()
         for (i, zeit) in zeiten.enumerated() { Betriebswert.zeit("sichern", i + 1, zeit) }
         for (i, zeit) in laden.enumerated() { Betriebswert.zeit("lesen", i + 1, zeit) }

@@ -11,9 +11,59 @@ const faelle = [
     'ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel'
 ];
 
+// Isolierter UI-Test mit XCTMemoryMetric(application: app). Die Kennung
+// ohne Bundle-Zusatz gehört dem Testprozess, nicht der Chnobel-App.
+const appMetrik = 'com.apple.dt.XCTMetric_Memory-ch.chnobel.app.';
+function passtZumFall(fall, wert) {
+    if (typeof wert !== 'string') return false;
+    const name = fall.replace(/\(\)$/, '');
+    const id = wert.replace(/\(\)$/, '');
+    return id === name || id === name.slice(name.indexOf('/') + 1) || id === name.replace('/', '.');
+}
+
+function inByte(kb) {
+    if (typeof kb !== 'number' || !Number.isFinite(kb) || kb <= 0) throw new Error('Speicherwert');
+    // XCTest gibt dezimale kB aus. Bruchteile von Bytes aufrunden.
+    const bytes = Math.ceil(kb * 1000);
+    if (!Number.isSafeInteger(bytes)) throw new Error('Speicherbereich');
+    return bytes;
+}
+
+const simulatorID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+
+function spitzen(daten, regel, ziel) {
+    if (regel.einheit !== 'Byte' || regel.anzahl !== 5 || regel.maximum !== 268435456) {
+        throw new Error('Speicherplan');
+    }
+    if (!Array.isArray(daten) || daten.length !== 1 || !passtZumFall(faelle[3], daten[0].testIdentifier) ||
+        !Array.isArray(daten[0].testRuns) || daten[0].testRuns.length !== 1) throw new Error('Testzuordnung');
+    const lauf = daten[0].testRuns[0];
+    if (!simulatorID.test(ziel) || typeof lauf.device?.deviceId !== 'string' ||
+        lauf.device.deviceId.toLowerCase() !== ziel.toLowerCase()) throw new Error('Falsches Zielgerät');
+    const reihen = lauf.metrics;
+    if (!Array.isArray(reihen)) throw new Error('Messung fehlt');
+    const andere = [appMetrik + 'physical', appMetrik + 'physical_absolute'];
+    const spitze = reihen.filter(r => !andere.includes(r.identifier));
+    if (spitze.length !== 1 || new Set(reihen.map(r => r.identifier)).size !== reihen.length) {
+        throw new Error('Metrik mehrdeutig');
+    }
+    const m = spitze[0];
+    if (m.identifier !== appMetrik + 'physical_peak' || m.displayName !== 'Memory Peak Physical (Chnobel)' ||
+        m.unitOfMeasurement !== 'kB' || m.polarity !== 'prefers smaller' ||
+        !Array.isArray(m.measurements) || m.measurements.length !== regel.anzahl) {
+        throw new Error('Spitzenwerte der App fehlen');
+    }
+    const werte = Array.from(m.measurements, inByte);
+    const maximum = Math.max(...werte);
+    return { einheit: 'Byte', anzahl: werte.length, maximum, ausserhalb: maximum > regel.maximum,
+        messwerte: werte, quelle: 'xcresult der Einzelprobe', bündelUnabhängigGeprüft: false };
+}
+
 function untersuchen(fall, code, status, baum) {
     if (!faelle.includes(fall) || code !== 0 || status.result !== 'Passed' ||
         status.totalTestCount !== 1 || status.passedTests !== 1 ||
+        status.failedTests !== 0 || status.skippedTests !== 0 || status.expectedFailures !== 0 ||
+        !Array.isArray(status.testFailures) || status.testFailures.length !== 0 ||
         !Array.isArray(baum.testNodes)) return false;
     const liste = [];
     function knoten(e) {
@@ -23,17 +73,17 @@ function untersuchen(fall, code, status, baum) {
     baum.testNodes.forEach(knoten);
     const tests = liste.filter(e => e.nodeType === 'Test Case');
     if (tests.length !== 1 || tests[0].result !== 'Passed' ||
-        liste.some(e => e.nodeType === 'Runtime Warning')) return false;
-    const name = fall.replace(/\(\)$/, '');
-    const id = String(tests[0].nodeIdentifier).replace(/\(\)$/, '');
-    return id === name || id === name.slice(name.indexOf('/') + 1);
+        liste.some(e => e.nodeType === 'Runtime Warning' || e.result === 'Failed' ||
+            e.result === 'Skipped' || (e.testFailures && e.testFailures.length))) return false;
+    return passtZumFall(fall, tests[0].nodeIdentifier);
 }
 
 function messen(sha, temp, ziel, starten) {
-    if (!/^[a-f0-9]{40}$/.test(sha) || !/^[0-9A-Fa-f-]{36}$/.test(ziel) ||
+    if (!/^[a-f0-9]{40}$/.test(sha) || !simulatorID.test(ziel) ||
         !temp || !temp.startsWith('/')) throw new Error('Konfiguration');
     const zeilen = ['ChnobelBetrieb1|Anfang|' + sha + '|simulator'];
     const fehlgeschlagen = [];
+    let arbeitsspeicher = null;
     for (const [nr, test] of faelle.entries()) {
         const pfad = temp + '/betriebsprobe-' + nr + '.xcresult';
         try {
@@ -47,10 +97,14 @@ function messen(sha, temp, ziel, starten) {
                 if (r.status !== 0) throw new Error('Ergebnisdatei');
                 return JSON.parse(r.stdout);
             }
-            if (!untersuchen(test, lauf.status, lesen('summary'), lesen('tests'))) fehlgeschlagen.push(test);
+            if (!untersuchen(test, lauf.status, lesen('summary'), lesen('tests'))) {
+                fehlgeschlagen.push(test);
+                continue;
+            }
+            if (nr === 3) arbeitsspeicher = spitzen(lesen('metrics'), plan.arbeitsspeicher, ziel);
             const art = [['sichern', 'lesen', 'datei'], ['stimme', 'wiederholen', 'musik'], ['start'], []][nr];
             for (const s of lauf.stdout.split(/\r?\n/)) {
-                const pos = s.indexOf('ChnobelBetrieb1|');
+                const pos = s.indexOf('ChnobelBetrieb1');
                 if (pos < 0) continue;
                 const zeile = s.slice(pos);
                 if (!art.includes(zeile.split('|')[2])) throw new Error('Andere Testquelle');
@@ -63,11 +117,13 @@ function messen(sha, temp, ziel, starten) {
     zeilen.push('ChnobelBetrieb1|Ende|' + sha + '|simulator');
     let messung = null;
     try { messung = auswerten(plan, sha, 'simulator', zeilen.join('\n')); } catch { /* bleibt offen */ }
-    return { fehlgeschlagen, messung, diagnoseOK: fehlgeschlagen.length === 0 && messung !== null && !messung.auffällig,
+    return { fehlgeschlagen, messung, arbeitsspeicher,
+        diagnoseOK: fehlgeschlagen.length === 0 && messung !== null && !messung.auffällig &&
+            arbeitsspeicher !== null && !arbeitsspeicher.ausserhalb,
         freigabe: false };
 }
 
-module.exports = { messen, untersuchen, faelle };
+module.exports = { messen, untersuchen, faelle, spitzen };
 if (require.main === module) {
     const { spawnSync } = require('node:child_process');
     const sha = process.argv[2];
@@ -84,6 +140,12 @@ if (require.main === module) {
     }
     try {
         stand();
+        const fs = require('node:fs');
+        for (const i of faelle.keys()) {
+            if (fs.existsSync(process.env.RUNNER_TEMP + '/betriebsprobe-' + i + '.xcresult')) {
+                throw new Error('Ergebnis bereits vorhanden');
+            }
+        }
         const ergebnis = messen(sha, process.env.RUNNER_TEMP, process.env.IPAD_ID, starten);
         stand();
         console.log(JSON.stringify(ergebnis));

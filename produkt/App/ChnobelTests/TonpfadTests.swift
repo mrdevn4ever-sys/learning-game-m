@@ -123,7 +123,7 @@ struct TonpfadTests {
         let beispiel = try #require(Musikbeispiel.beispiel(id: "musik-1-klang-v1"))
         let ersterStart = await dienst.spielen { beispiel.wav }
         let zweiterStart = await dienst.spielen { beispiel.wav }
-        await dienst.stoppe()
+        await Task.detached(priority: .medium) { await dienst.stoppe() }.value
         // Ein abgebrochener Wiedergabeauftrag meldet keinen Abspielfehler.
         // Daraus darf keine Startbestätigung entstehen.
         try Task.checkCancellation()

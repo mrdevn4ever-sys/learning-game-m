@@ -55,6 +55,8 @@ for (const ersatz of ['constructor', '__proto__', 'unbekannt']) ablehnen(gut.rep
 ablehnen('');
 ablehnen(gut + '\n' + gut);
 ablehnen(gut.replace(kopf, ''));
+ablehnen(gut.replace(kopf, kopf.replace('1|', '1XYZ|')));
+ablehnen(gut.replace(ende, ende.replace('1|', '1XYZ|')));
 ablehnen(gut.replace(ende, ''));
 ablehnen(gut.replace(start, start.replace(art, 'geraet')));
 ablehnen(gut.replace(sha, 'e'.repeat(40)));

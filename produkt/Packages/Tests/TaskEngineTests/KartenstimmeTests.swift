@@ -179,4 +179,62 @@ struct KartenstimmeTests {
         try sichern(.beenden)
         #expect(h.verlauf.count == 1 && !h.bericht().contains("Wiedergabe gestartet"))
     }
+
+    @Test func wahlUnterbrichtNurBeiAngenommenerAenderungDenKartenton() throws {
+        for vorher in 0..<3 {
+            for nachher in -1...3 {
+                var h = Lernreise()
+                try #require(h.anwenden(.fachrunde(.deutsch), zeit: 1) == true)
+                try #require(h.anwenden(.wählen(vorher), zeit: 2) == true)
+                let b = try #require(h.runde?.bezug(.erste))
+                var ton = Kartenstimme.Wiedergabe()
+                ton.vormerken(b)
+                #expect(!ton.erlaubt(b, in: h))
+                try #require(h.anwenden(.kartentonV1(b, .anfragen), zeit: 3) == true)
+                #expect(ton.erlaubt(b, in: h))
+
+                let gültig = (0..<3).contains(nachher) && nachher != vorher
+                let gewählt = h.anwenden(.wählen(nachher), zeit: 4)
+                #expect(gewählt == gültig)
+                #expect(ton.erlaubt(b, in: h) == !gültig)
+                for start in [true, false] {
+                    var probe = h
+                    let antwort = probe.anwenden(.kartentonV1(b, .rückmeldung(gestartet: start)), zeit: 5)
+                    #expect(antwort == !gültig)
+                    #expect(!ton.erlaubt(b, in: probe))
+                    if gültig {
+                        #expect(probe == h)
+                        #expect(probe.runde?.kartenstimme.einträge.last?.gestartet == nil)
+                    }
+                }
+                #expect(h.verlauf.isEmpty)
+            }
+        }
+    }
+
+    @Test func unterbruchBeimSichernStartetKeineAlteStimme() throws {
+        var h = Lernreise()
+        try #require(h.anwenden(.fachrunde(.deutsch), zeit: 1) == true)
+        let b = try #require(h.runde?.bezug(.auftrag))
+        var ton = Kartenstimme.Wiedergabe()
+        ton.vormerken(b)
+        var gesichert = h
+        try #require(gesichert.anwenden(.kartentonV1(b, .anfragen), zeit: 2) == true)
+        #expect(ton.erlaubt(b, in: gesichert))
+        ton.stoppen()
+        h = gesichert
+        #expect(!ton.erlaubt(b, in: h))
+        #expect(!Kartenstimme.Wiedergabe().erlaubt(b, in: h))
+        let neu = try #require(h.runde?.bezug(.auftrag))
+        ton.vormerken(neu)
+        #expect(!ton.erlaubt(neu, in: h))
+        try #require(h.anwenden(.kartentonV1(neu, .anfragen), zeit: 3) == true)
+        #expect(!ton.erlaubt(b, in: h))
+        #expect(ton.erlaubt(neu, in: h))
+        try #require(h.anwenden(.beenden, zeit: 4) == true)
+        #expect(!ton.erlaubt(neu, in: h))
+        try #require(h.anwenden(.fortsetzen(1), zeit: 5) == true)
+        #expect(!ton.erlaubt(neu, in: h))
+        #expect(h.runde?.kartenstimme.einträge.map(\.gestartet) == [nil, nil])
+    }
 }
