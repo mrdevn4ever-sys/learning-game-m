@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Tagesziele und Stationsverbindungen am 28. Dezember 2026
+
+Aktueller Produktstand [ad5dbd7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ad5dbd7027744ac3aaaac51a97b3f583f40f0bfa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- **Mein Tagesziel** bietet 147 Abschnitte mit zwei wählbaren Aufgabenarten an. Aus den unterschiedlichen Sprachfolgen ergeben sich [155 Paare mit 310 Aufgaben](../docs/lehrplan/tagesziele.md). Im jeweiligen Profil führen [142 bzw. 143 Verweise](../docs/lehrplan/tageswege.tsv) zur Station derselben Klasse. Die Stufencodes und Quellen in der Tabelle betreffen jeweils die Station.
+- Die Begründung für einen Vorschlag nutzt die letzte bestätigte Beobachtung, einschliesslich der Kurzaufgabe und der freiwilligen Angabe zur zweiten Stationsaufgabe. Ein offener Auftrag kann nach einem Neustart fortgesetzt werden. Eigene Angaben erzeugen Vorschläge nach einem oder drei Tagen. Entwürfe werden nicht gespeichert.
+- Fünf Korrekturen zu Bündeln, Bonuskarten, Tageslisten, dem gemeinsamen Schlusston und der Achteltriole. Alle 199 Gegenproben zu den zusätzlichen Stationen und alle 110 früheren Musikfragen bleiben gültig. Bei den Tageszielen wurden auch vertauschte Sprachfolgen in den Klassen 5 und 6 erkannt.
+- 984 Swift-Tests in 109 Suites lokal bestanden. Beide Berichte abgeglichen. 358 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 186 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. 47 ältere Lesestände und 276 synthetische Hefte abgeglichen. Die Stufenlisten enthalten 1’281 Teilbezüge je Kanton.
+- Die [Apple-Diagnose 52192200605](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52192200605) bindet 984 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 115 Oberflächenfälle an ad5dbd7. [Geräteprüfung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Eigene Eingaben in allen Abschnitten am 28. Dezember 2026
 
-Aktueller Produktstand [c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c70145f59694d1014e2d7177ac1a85cce764c402). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c70145f59694d1014e2d7177ac1a85cce764c402). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Das Prüfheft und die Hausaufgabenhilfe bieten [147 neue Kurzaufgaben](../docs/lehrplan/freifragen.md) an. Die 74 Zahlenfragen, 69 Wortfragen und vier Aufgaben zur genauen Schreibweise betreffen alle elf Bereiche in ihren jeweiligen Klassen. Die Hausübung verändert weder Blatt noch Lernstand.
 - Eine erkannte Abweichung erhält eine Rückfrage. Die Korrektur bleibt getrennt. Unbekannte Wörter erhalten keine Fehlerwertung. Zwei Hilfen, eigenes Zeichnen, eine Erklärung, die zugehörige Lernseite und eine zweite Aufgabe mit eigenem Vergleich sind erreichbar. Das Heft speichert bei der Eingabe nur die Zuordnung zum Schlüssel. Variantenpositionen können auf die hinterlegte Form schliessen lassen.

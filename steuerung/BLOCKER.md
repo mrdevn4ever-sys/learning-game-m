@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand ad5dbd7 am 28. Dezember 2026
+
+Die [Apple-Diagnose 52192200605](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52192200605) ist für [ad5dbd7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ad5dbd7027744ac3aaaac51a97b3f583f40f0bfa) angefordert. Die 159 nativen Fälle dieser Fassung bleiben offen. Der [Paketjob zu ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298/job/161366112880) hat einschliesslich des unsignierten Geräte- und Simulatorbuilds bestanden. Beim [älteren Stand 24dbbcb](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52181767575/job/161360688959) ist der Fehler der Typprüfung in LernreiseView.swift auf beiden Buildpfaden bestätigt.
+
+Die [Tagesziele](../docs/lehrplan/tagesziele.md) benötigen den Abgleich mit echten Interaktionen am iPad, Tastatur, Vorlesen und VoiceOver. Die fachliche Beurteilung von Schwierigkeit, Lösungswegen und Passung der verbundenen Stationen steht aus. Eine eigene Angabe belegt kein Beherrschen. Die neuen Verweise enthalten keine zusätzlichen Lehrplanstufen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige Fach-, Sicherheits-, Rechts-, Datenschutz- und Zugänglichkeitsprüfungen sind offen. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Für ad5dbd7 gibt es kein signiertes Archiv und keinen nachgewiesenen verarbeiteten internen TestFlight-Build. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand c70145f am 28. Dezember 2026
 
 Die [Apple-Diagnose 52190474987](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987) für [c70145f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c70145f59694d1014e2d7177ac1a85cce764c402) ist angefordert. Die 157 nativen Fälle für diesen Stand sind offen. Auf dem [älteren Apple-Runner für ed4ae5c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298/job/161366112880) ist der Schritt «Gerätebuild ohne Signatur für iPadOS prüfen» nach dem Aufteilen der grossen SwiftUI-Ansicht erfolgreich durchgelaufen. Das belegt weder die vollständigen Simulatorläufe noch den Build dieser neuen Fassung.
