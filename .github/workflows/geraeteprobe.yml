@@ -1,0 +1,949 @@
+name: Chnobel · iPad in neun Teilen · Lernwege und Gegenproben ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-denkwege-125b]
+concurrency:
+  group: chnobel-lernreise-ipad-zusatzdiagnose-v1
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  pakete:
+    runs-on: macos-26
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          if counts != {"packages": 1529, "swiftdata": 46, "ui": 203} or hashlib.sha256(raw).hexdigest() != "a406dfb6cad89980f5d93b49da6abfc9978de7eced5003cf0a7dfa27eb910a9f":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand d1d48f5a65270f36a0c0f0cf50a71da9ca70263b", counts, "a406dfb6cad89980f5d93b49da6abfc9978de7eced5003cf0a7dfa27eb910a9f")
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: SDK und unterstützte Exportoptionen für interne Builds feststellen
+        run: |
+          python - <<'PY'
+          import subprocess, re
+          sdk=subprocess.check_output(["xcrun","--sdk","iphoneos","--show-sdk-version"],text=True).strip()
+          print("iPadOS SDK",sdk)
+          if int(sdk.split(".")[0])<26:
+              raise SystemExit("SDK zu alt")
+          cli=subprocess.check_output(["xcodebuild","-help"],stderr=subprocess.STDOUT,text=True)
+          for key in ("testFlightInternalTestingOnly","destination","manageAppVersionAndBuildNumber","method","uploadSymbols"):
+              hit=re.search(r"(?m)^\s*"+key+r"\s*:\s*([A-Za-z]+)",cli)
+              if not hit:
+                  raise SystemExit("Fehlende Exportoption "+key)
+              print("Exportoption",key,hit.group(1))
+          PY
+      - name: Release-Einstellungen und Gegenproben für den Gerätebuild
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          export APP_SOURCE_SHA=d1d48f5a65270f36a0c0f0cf50a71da9ca70263b
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
+          python - <<'PY'
+          import tempfile,pathlib
+          t=pathlib.Path(tempfile.gettempdir())
+          if t != t.resolve(strict=True):
+              raise SystemExit("Umgeleitetes Verzeichnis")
+          PY
+          plutil -lint steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist
+          python -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight -v
+          python -I -B steuerung/werkzeuge/lernreise/testflight/signatur.py --help > /dev/null
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python produkt/App/Tools/generate_project.py --check
+          python produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 203
+          python -I -B steuerung/werkzeuge/lernreise/grundvergleich.py
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+      - name: Gerätebuild ohne Signatur für iPadOS prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          test "$(git rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/Chnobel.app"
+          xcrun vtool -show-build "$app/Chnobel"
+          xcrun lipo -archs "$app/Chnobel"
+          python - "$app" <<'PY'
+          import pathlib,plistlib,sys
+          app=pathlib.Path(sys.argv[1])
+          info=plistlib.loads((app/"Info.plist").read_bytes())
+          for key in ("UIDeviceFamily","MinimumOSVersion","CFBundleIcons~ipad","CFBundleIcons","DTSDKName","CFBundleShortVersionString","CFBundleVersion"):
+              print(key,info.get(key))
+          print([x.name for x in app.glob("*.png")])
+          PY
+          python steuerung/werkzeuge/lernreise/geraet.py "$app"
+          python - "$app/Chnobel" <<'PY'
+          from pathlib import Path
+          from steuerung.werkzeuge.lernreise.testflight.binaer import kennung
+          import sys
+          programm=Path(sys.argv[1])
+          with programm.open("rb") as f:
+              uuid,sdk=kennung(f,programm.stat().st_size)
+          if len(uuid)!=16 or sdk>>16<26:
+              raise SystemExit("Unpassende Gerätekennung")
+          print("Programmkennung und iPadOS-Geräteplattform geprüft")
+          PY
+      - name: Doppeltipp mit verzögerter Tonspur im Speicher prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: MACOSX_DEPLOYMENT_TARGET=15.0 python steuerung/werkzeuge/lernreise/stimmprobe.py
+      - name: Offene Swift-Pakete mit vollständiger Identitätsprüfung
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          python -B produkt/werkzeuge/lernreise/heimregister.py
+          xcrun swift test --package-path produkt/Packages --scratch-path "$RUNNER_TEMP/Packages" --parallel --num-workers 1 --xunit-output "$RUNNER_TEMP/swift.xml"
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, xml.etree.ElementTree as ET
+          from leser import pakete
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "a406dfb6cad89980f5d93b49da6abfc9978de7eced5003cf0a7dfa27eb910a9f":
+              raise SystemExit("Geändertes Paket-Inventar")
+          for path in sorted(temp.glob("swift*.xml")):
+              root = ET.parse(path).getroot()
+              print(path.name, root.tag, sorted(root.attrib), [(s.tag, sorted(s.attrib), len(s)) for s in root][:16])
+          result = pakete(temp / "swift.xml", temp / "swift-swift-testing.xml", json.loads(raw)["packages"])
+          print("Vollständig geprüfte Swift-Pakete", result["executed"], result["frameworks"])
+          PY
+      - name: Unsignierter Release-Build nur für den Simulator
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          echo "Projekt wird gebaut"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO build
+      - name: Unveränderte Produktquellen abschliessend prüfen
+        if: ${{ !cancelled() && steps.binding.outcome == 'success' }}
+        run: |
+          test "$(git rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          git diff --exit-code --quiet HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+  folge1:
+    needs: [pakete]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 1 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 1
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge2:
+    needs: [pakete]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 2 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 2
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge3:
+    needs: [pakete]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 3 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 3
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge4:
+    needs: [pakete, folge1]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 4 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 4
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge5:
+    needs: [pakete, folge2]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 5 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 5
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge6:
+    needs: [pakete, folge3]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 6 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 6
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge7:
+    needs: [pakete, folge4]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 7 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 7
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge8:
+    needs: [pakete, folge5]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 8 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 8
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  folge9:
+    needs: [pakete, folge6]
+    if: ${{ !cancelled() && needs.pakete.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 355
+    outputs:
+      beleg: ${{ steps.abgleich.outputs.beleg }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Teil 9 mit Testbaum und lokalem Tonprotokoll prüfen
+        id: abgleich
+        timeout-minutes: 305
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 9
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  vereinigung:
+    needs: [folge1, folge2, folge3, folge4, folge5, folge6, folge7, folge8, folge9]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6fb5d0df9557c784f717843f17b296fadbe4f156'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'd1d48f5a65270f36a0c0f0cf50a71da9ca70263b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Jede der 249 Identitäten für diesen Versuch genau einmal abgleichen
+        env:
+          FOLGENBELEGE: ${{ toJSON(needs) }}
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/lauf.py 0
