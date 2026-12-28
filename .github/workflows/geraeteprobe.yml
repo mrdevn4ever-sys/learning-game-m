@@ -1,0 +1,50 @@
+name: Chnobel · Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/ipad-folgen-108a]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'b51db95d28d3cb5e6e4535eab2db128876b9ede0'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b23fde24c7c371da6f4469df4a14d8676ac5cde6'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b51db95d28d3cb5e6e4535eab2db128876b9ede0'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'b23fde24c7c371da6f4469df4a14d8676ac5cde6'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
