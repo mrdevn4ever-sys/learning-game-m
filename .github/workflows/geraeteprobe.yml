@@ -1,0 +1,46 @@
+name: Chnobel · Offene Lernstationen ohne Freigabe
+on:
+  push:
+    branches: [ci/zweite-aufgabe-96]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STAND: '30593a7f8e2223d26a6e67b2e8eb690707cca50a'
+jobs:
+  formen:
+    name: Wiederaufnahme und eigener Versuch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '30593a7f8e2223d26a6e67b2e8eb690707cca50a'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Speichern, Wiederöffnen und erneuter Abruf über beide Kantone
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          python3 -B -m unittest discover -s produkt/werkzeuge/lernreise -p test_parallelstationen.py
+          tmp=$(mktemp -d)
+          mkdir "$tmp/Sources" "$tmp/Tests"
+          cp -r produkt/Packages/Sources/{CoreDomain,ObservationLog,TaskEngine} "$tmp/Sources/"
+          mkdir "$tmp/Tests/TaskEngineTests"
+          cp produkt/Packages/Tests/TaskEngineTests/{EigenwegTests,Stationsprobe,StationspauseTests,StationswegTests,StationswechselTests}.swift "$tmp/Tests/TaskEngineTests/"
+          cat > "$tmp/Package.swift" <<'SWIFT'
+          // swift-tools-version: 6.0
+          import PackageDescription
+          let package = Package(name: "Wechselprobe", targets: [
+              .target(name: "CoreDomain"),
+              .target(name: "ObservationLog", dependencies: ["CoreDomain"]),
+              .target(name: "TaskEngine", dependencies: ["CoreDomain", "ObservationLog"]),
+              .testTarget(name: "TaskEngineTests", dependencies: ["CoreDomain", "ObservationLog", "TaskEngine"])
+          ])
+          SWIFT
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$tmp:/src:ro" --workdir /src "$bild" swift test --scratch-path /tmp/probe --jobs 4
+          test -z "$(git status --porcelain)"
