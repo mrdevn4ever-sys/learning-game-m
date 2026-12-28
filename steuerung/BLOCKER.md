@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 6afaa79 am 28. Dezember 2026
+
+Für [6afaa79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6afaa7992bddf2a1ba127afcf8098e4b3486f2f5) ist die [Apple-Diagnose 52198705652](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52198705652) angefordert. 171 native Fälle sind offen. Zum [Schreibblatt](../docs/lehrplan/stellenblatt.md) fehlen der iPad-Lauf, beide Anordnungen bei grösster Schrift, VoiceOver, Schaltersteuerung, Hardwaretastatur, Finger- und Pencil-Prüfung und die verdeckte Abnahme der Erkennung. Die bisherigen Anforderungen einschliesslich Ton- und Drehungsprüfung bleiben bestehen.
+
+Der [Erhaltungsabgleich](../docs/lehrplan/erhaltung-6afaa79.json) mit Baum `c988ac83201ed0028a9f02351f99b6910ef0c3ef` zeigt 521 erhaltene Testdefinitionen und 685 weitere. Gegenüber b8580c2 sind 655 Dateien neu, 19 geändert und keine gelöscht. Vier der sechs historischen Teilbäume stimmen überein, App und Packages unterscheiden sich. 674 Pfade liegen ausserhalb der damaligen Zehnerliste. Der [separate GitHub-Vergleich](../docs/lehrplan/vergleich-6afaa79.json) weist die drei Vorgänger mit 143, 123 und 112 zusätzlichen Commits aus. Der Baumexport allein enthält keinen lokalen Abstammungsnachweis. Die [drei historischen Konflikte](werkzeuge/lernreise/quellen/README.md) bleiben offen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige Prüfungen zu Fachinhalt, Pädagogik, Sicherheit, Recht, Datenschutz und Zugänglichkeit bleiben offen. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv oder bei Apple verarbeiteter interner Build für 6afaa79. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 7dca926 am 28. Dezember 2026
 
 Für [7dca926](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7dca92657041fbc53533edc9f10a63cb1e52b9a4) ist die [Apple-Diagnose 52196930228](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52196930228) angefordert. Die 166 nativen Fälle bleiben offen. Prüfschwerpunkte sind der direkte Weg zur Übung, die getrennten Einträge nach Neustart, gerichtetes Scrollen im iPad-Test, Schreibprobe, Drehung und Lesetipp. Das [Tonwerkzeug](werkzeuge/lernreise/tonphasen.py) ordnet Meldungen zeitlich ein. Es belegt weder eine Ursache noch das Ausbleiben von Laufzeitwarnungen. Die bisherigen Prüfungen bleiben verbindlich.

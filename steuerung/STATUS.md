@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Schreibblatt für Zahlen und Rechnungen am 28. Dezember 2026
+
+Aktueller Produktstand [6afaa79](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6afaa7992bddf2a1ba127afcf8098e4b3486f2f5). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Das [Schreibblatt](../docs/lehrplan/stellenblatt.md) ergänzt Hausaufgaben, Matheatelier, Kurzversuche und Übungswege mit Zusatzfragen. Stunden und Minuten, Franken und Rappen, Masse, negative Zwischenwerte und ganze Rechnungen lassen sich stellenweise bestätigen und korrigieren. Ursprüngliche Zeichnung, Eingabefeld und ausdrückliche Prüfung sind getrennt.
+- Eingabeweg über 285 kantonale Übungswege geprüft. Das Blatt ist für 160 Aufgaben und 189 Zusatzfragen mit Ganzzahlen verfügbar. Ein unverändert übernommener Wert bleibt als Eingabe vom Blatt erkennbar. Zeichnungen und Zahlen aus diesen Feldern gelangen nicht ins Journal.
+- 1’035 Swift-Tests in 118 Suites lokal bestanden. Beide Berichte gegen das Inventar geprüft. 375 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs- und acht Erhaltungsproben bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- 11’000 Zeitangaben im Eingabetest. Der [Stellenvergleich](werkzeuge/lernreise/Stellenvergleich.swift) prüft 1’440 Fahrten und 44 Umrechnungsrichtungen. Vier künstliche Lesarten und vier künstliche Strichfolgen zählen getrennt. Eine unabhängige Prüfung mit verdeckten Strichfamilien bleibt offen.
+- Die [Apple-Diagnose 52198705652](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52198705652) bindet 1’035 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 127 Oberflächentests. Fünf zusätzliche iPad-Fälle zum Schreibblatt. [Geräteprüfung, unabhängige Abnahme und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Rückblick über fünf Aufgabenarten am 28. Dezember 2026
 
-Aktueller Produktstand [7dca926](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7dca92657041fbc53533edc9f10a63cb1e52b9a4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [7dca926](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7dca92657041fbc53533edc9f10a63cb1e52b9a4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Über «Mein Tagesziel» direkt zum Übungsweg desselben Abschnitts und zum [gemeinsamen Rückblick](../docs/lehrplan/familienziele.md). Vier Teile je Übungsweg über alle 285 kantonalen Wege geprüft. Kurzversuch, Korrektur, Station, Modultest und Selbsteinschätzung bleiben im Rückblick getrennt.
 - Eine bestätigte Übung oder Zusatzantwort kann die Tagesempfehlung verändern. Eine Modulwahl aus dem anderen Kanton verdrängt die eigene Modulantwort im Übungsvorschlag nicht mehr. Die Erwachsenenansicht zeigt die zuletzt ohne vorab geöffneten Tipp, Beispiel oder Vorlesewunsch abgegebene erste Kurzantwort als Beobachtung. Sie enthält keinen ursprünglichen Eingabetext.
