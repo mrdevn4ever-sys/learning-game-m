@@ -17,6 +17,8 @@
 
 Ein unmittelbar laufender Karten- oder Plättchenversuch hat Vorrang vor der Auswahl. Ein abgeschlossener Bilddurchgang ist über das Bildspiel einsehbar. Bereits abgegebene Einzelbeobachtungen der Sprachkarten und Werkstatttermine sind keine unterbrochenen Aufgaben. Hausaufgabenblatt, Forscherheft und Schreibheft verwenden eigene Speicher. In der Liste stehen keine Texte oder Skizzen daraus.
 
+Für die [Kurzaufgaben](freifragen.md) wird im Rückblick zwischen noch offener Korrektur und letzter abgeschlossener Aufgabe unterschieden. Nach dem Öffnen einer zweiten Lösung kann eine freiwillige Einschätzung noch ausstehen. Sie ist über den Rückblick erreichbar. Ein erneuter Start ist eine eigene Entscheidung. Der Wiederholungstermin im [Tagesziel](tagesziele.md) eröffnet keinen Versuch.
+
 ## Zuordnung und Grenzen
 
 Der [Index](../../produkt/Packages/Sources/TaskEngine/Weiterlernen.swift) entsteht im Arbeitsspeicher aus angenommenen Schritten des bisherigen Journals. Seine Reihenfolge folgt der Speicherung, auch bei gleichen oder rückläufigen Uhrzeiten. Der Einstieg vergibt keine Punkte, ändert keinen Abgabetermin und erzeugt keine Antwort. Für eine Kartenpause gilt weiterhin die bestehende Aktion zum Fortsetzen. Alle anderen Schaltflächen zeigen vorhandene Blätter. Eine in einem anderen Kanton begonnene Hauptaufgabe im selben Übungsteil bleibt dort erreichbar. Die Teilwahl nennt den ursprünglichen Kanton. Auch wenn dort schon eine neue Hauptaufgabe läuft, bleibt die eigene Zusatzfrage erhalten.

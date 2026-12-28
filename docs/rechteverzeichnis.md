@@ -197,3 +197,7 @@ Die Wortkartenprobe übernimmt die Steuerung direkt aus der projekteigenen Ansic
 ## Anwendungsfragen zu Wissen 1 und Wissen 2
 
 Die [60 Fälle](../produkt/Packages/Sources/TaskEngine/Wissensprobe.swift) sind eigene redaktionelle Beispiele mit Auswahl, Tipp und Begründung. Die Kennung verweist jeweils auf die bestehende Karte und deren Eintrag in [Band 1](../produkt/inhalte/lernreise/wissen-quellen-v1.json) oder [Band 2](../produkt/inhalte/lernreise/wissen-quellen-v2.json). Die Quellen sind keine Urheber der Aufgaben. Keine fremden Abbildungen oder Aufnahmen hinzugefügt. Unabhängige inhaltliche und rechtliche Prüfung offen.
+
+## Kurzaufgaben und erneute Anwendung
+
+Die [Aufträge zu Schild, Lift und Schatzkarte](lehrplan/freifragen.md), die dazugehörige Farbfrage, die Texte beim erneuten Öffnen und die Hinweise zu den beiden Terminen sind eigene Formulierungen für Chnobel. Der neue Verweis nutzt bestehende Aufgaben aus dem [Übungsweg](lehrplan/uebungswege.md). Es wurden keine zusätzlichen Bild-, Ton- oder Lehrmitteldateien übernommen. Unabhängige Prüfung offen.

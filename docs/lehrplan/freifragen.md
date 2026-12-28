@@ -25,14 +25,26 @@ Die erste erkannte Abweichung gibt einen Hinweis und lässt eine Korrektur zu. W
 
 Die Vorlesetaste fordert nur die deutsche Aufgabenstellung mit Eingabeformat an. In den beiden Fremdsprachen erscheint diese Taste hier nicht. Die [gesonderten Sprechfassungen der Spielkarten](kartenstimme.md) bleiben erhalten. Ein Vorlesewunsch belegt keine Wiedergabe.
 
-Wer die erste Eingabe ohne geöffnete Hilfen oder Vorlesewunsch passend abgegeben hat, bekommt nach 24 Stunden laut Geräteuhr einen erneuten Versuch mit derselben Frage empfohlen. Nach Selbstvergleich, Korrektur, Hilfe oder eigener Unsicherheit steht die Erklärung im Vordergrund. Bei unklarer Zeit gibt es keine Aussage zum Abstand. Die Frage bleibt bewusst dieselbe. Die [drei anderen Modulvarianten](pruefheft.md) und ihre Wiederholungsabstände bleiben separat.
+Wer einen abgeschlossenen Versuch wieder öffnet, entscheidet zuerst zwischen Rückblick und neuem Versuch. Die frühere Frage, der Tipp und beide Lösungen sind zunächst verdeckt. Die zweite Aufgabe lässt sich im Rückblick noch einschätzen. Ein neuer Versuch beginnt mit derselben Frage und leerer Eingabe. Ein angefangener Versuch bleibt dagegen mit den bereits genutzten Hilfen erreichbar. Die Anzeige sagt nichts darüber aus, an welche Lösung sich ein Kind erinnert.
+
+Im [Tagesziel](tagesziele.md) gibt es nach einem Tag zusätzlich eine andere Aufgabe zum selben Abschnitt. Das gilt auch nach einer Korrektur, einer geöffneten Hilfe oder dem Öffnen der Lösung zum Selbstvergleich. Die [drei anderen Modulvarianten](pruefheft.md) und ihre Wiederholungsabstände bleiben separat.
+
+## Präzisierte Aufgaben
+
+| Beispiel | Was jetzt im Auftrag steht | Warum |
+|---|---|---|
+| Stand eines Schildes | Auf beiden Plänen sind die Kästchen gleich gross. | Vier Kästchen sind dann ein grösserer Abstand als zwei. |
+| Lift im Zeichentrick | Aufeinanderfolgende Zahlen mit gleichen Abständen, vier Bildwechsel von Marke 6 bis Marke 22. | Pro Wechsel sind es vier Marken. Das zweite Bild zeigt Marke 10. |
+| Schatzkarte | Das Farbwort darf allein oder in «die … Kiste» stehen. | «Grün» und «grüne» passen jeweils zu einer der beiden verlangten Formen. |
+
+Die drei geänderten Aufträge und die Rückfrage zur Farbe wurden ohne eingeblendete Antwortschlüssel erneut gelöst. Die [Gegenprobe zur Farbe](../../steuerung/werkzeuge/lernreise/klaerantworten-v1.json) und die [drei Zweitantworten](../../steuerung/werkzeuge/lernreise/freiantworten-v1.json) verwenden den neuen Wortlaut. Antworten, Variantenpositionen und frühere Einträge bleiben erhalten. Beim Rückblick zeigt die App auch für frühere Einträge den heutigen Wortlaut.
 
 ## Technische Gegenproben
 
 - Der [Katalogabgleich](../../produkt/werkzeuge/lernreise/freifragen.py) prüft die Verknüpfung, Antwortformen, Varianten, 147 verschiedene Rückfragen und den generierten Swift-Inhalt. Die [zweite Antwort](../../steuerung/werkzeuge/lernreise/freiantworten-v1.json) entstand aus Frage und Eingabeformat ohne Lösungsschlüssel. Geänderte Aufgaben wurden erneut auf diese Weise bearbeitet. Der Abgleich hat unter anderem einen Fehler im gedrehten Orientierungsplan aufgedeckt. Bei einem Nordpfeil nach links weist Westen nach unten.
 - Die [Negativproben](../../produkt/werkzeuge/lernreise/test_freifragen.py) verändern Daten gezielt. [Swift](../../produkt/Packages/Tests/TaskEngineTests/FreifrageTests.swift) prüft die 345 akzeptierten und 295 gezielt abweichenden Formen. Eine Antwort ausserhalb der hinterlegten Wörter kann sachlich stimmen. Das Verfahren erkennt keine allgemeine Bedeutung freier Sätze.
 - Die [Ablaufproben](../../produkt/Packages/Tests/TaskEngineTests/FreiheftTests.swift) durchlaufen Fehler, Hilfen, zweite Abgabe und Vergleich für jede angebotene Frage in beiden Kantonen. Die [Speicherproben](../../produkt/Packages/Tests/TaskEngineTests/FreiversuchTests.swift) laden das Heft nach jedem Schritt erneut. Sie prüfen insbesondere eine spätere Änderung der Gerätezeit, parallele Fenster, Löschung und störende Eingaben während anderer Spielzüge.
-- Die beiden [Bildschirmproben](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen die Korrektur nach Neustart und die flüchtige Hausübung. Ihre Definition ist kein Ausführungsbeleg.
+- Die [Bildschirmproben](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen unter anderem die Korrektur nach Neustart, die flüchtige Hausübung, den verdeckten Rückblick und den Wechsel zur anderen Aufgabe. Ihre Definition ist kein Ausführungsbeleg.
 
 Die Gegenproben sind technische Prüfungen innerhalb der Entwicklung. Unabhängige fachliche Prüfung, Zugänglichkeit auf dem Gerät, Wirksamkeit und der vollständige Lehrplanabgleich sind damit nicht belegt.
 

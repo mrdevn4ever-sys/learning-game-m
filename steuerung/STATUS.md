@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Kurzaufgaben nach einer Pause am 28. Dezember 2026
+
+Aktueller Produktstand [6569679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6569679d0752ac92900fa3db62abd70854dacafa). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-6569679.md). Keine Freigabe.
+
+- Bei den [147 Kurzaufgaben](../docs/lehrplan/freifragen.md) sind der frühere Tipp und die Lösungen beim Wiederöffnen zunächst verdeckt. Eine offene Korrektur bleibt als solche erkennbar. Drei Aufträge und eine zugehörige Rückfrage präzisiert und erneut ohne sichtbaren Schlüssel gelöst. Die Variantenpositionen bleiben unverändert.
+- Der [Tagesvorschlag](../docs/lehrplan/tagesziele.md) bietet nach 24 Stunden eine andere Aufgabe an. Das eigene Tagesziel hat eine getrennte Frist. Bei einem in Bern oder Luzern offenen Teil bleibt eine andere passende Aufgabe wählbar, wenn sie frei ist. Beginn und bestätigte Antwort müssen zum selben Kanton und zum selben Zeitabschnitt gehören. Die Antwort selbst wird getrennt vom Einhalten der Pause betrachtet.
+- Im geschützten Reisebuch folgen Kurzaufgaben der Reihenfolge der letzten Antwort oder des Öffnens zum Vergleich. Ein Vorlesewunsch belegt keine Wiedergabe. Die [Datenbeschreibung](../docs/datenschutz/lernreise.md) benennt auch die Verwendung der heutigen Aufgabentexte in früheren Versuchen.
+- [1’116 Pakettests in 130 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52221370433/job/161487841548). Die Abgleichproben prüfen alle 285 kantonalen Zuordnungen je zweimal vor und an der Tagesgrenze. 129 Windows-Prüfungen und 656 Referenzprüfungen bestanden. In der ursprünglichen CI 551 von 554 bestanden. Drei Konflikte bleiben offen.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52221957826) für 40 Speicher-, sechs Ton- und 156 Oberflächenfälle angefordert. Neun gezielte Oberflächenfälle werden zusätzlich einzeln aus den Xcode-Ergebnissen geprüft. Der Auftrag für die neue Fassung ist kein Ergebnis. Die [Geräteproben](../docs/lehrplan/geraetecheck.md) bleiben offen.
+
 ## Wissensproben und Textaufgaben am 28. Dezember 2026
 
-Aktueller Produktstand [4ea3166](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4ea31662d1f688a0596e5effc244f1d6cb17cbf2). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-4ea3166.md). Keine Freigabe.
+Früherer Produktstand [4ea3166](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4ea31662d1f688a0596e5effc244f1d6cb17cbf2). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-4ea3166.md). Keine Freigabe.
 
 - Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) ergänzt [60 Sachkarten um je ein neues Beispiel](../docs/lehrplan/wissensproben-4ea3166.md). Auswahl, Tipp, Korrektur und Aufdecken bleiben getrennt. Das Kind kann die andere Antwort lesen, hören, begründen und zur eigenen Zeichnung wechseln. Die Übung verändert den Lernstand nicht.
 - Beleg, Skizze und Vergleich haben getrennte Schalter. Bei der Gegenrichtung eines Fremdworts bleibt die Antwort im Titel verdeckt. In der [Textaufgabe](../docs/lehrplan/hausaufgaben.md) werden Zeichen und Vorlesewörter nach Wiederaufnahme getrennt verglichen.

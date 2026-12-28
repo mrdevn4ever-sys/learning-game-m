@@ -25,7 +25,21 @@ Die [Auswertung](../../produkt/Packages/Sources/TaskEngine/Tagesidee.swift) folg
 | Kontrollfrage der verbundenen Station | Bei Abweichung, Hilfe, angegebener Unsicherheit oder Übungsbedarf Einstieg. Sonst Knacknuss. |
 | Eigene Angabe zum Tagesziel | Nach «Ich konnte meinen Weg erklären» nach drei Tagen wiederholen. Bei Übungswunsch oder Unsicherheit nach einem Tag. |
 
-Fällige Tagesziele stehen zuerst, in der Reihenfolge der Termine. Danach kommen empfohlene Einstiege, schwierigere Anwendungen, weitere Themen und bereits bearbeitete Tagesaufträge. Eine bekannte Frage kann nochmals erscheinen. Das Heft weist auf einen bereits geöffneten Tagesauftrag hin. Neue Aufgaben können jederzeit frei gewählt werden. Die Frist beginnt mit der freiwilligen Angabe. Sie ist ein Übungsvorschlag auf Basis der Geräteuhr. Bei einem Rücklauf oder fehlender Zeit wird kein zuverlässiger Abstand behauptet. Die Abstände [im Modultest](modultransfer.md) und [in den Stationen](stationsweg.md) bleiben eigenständig.
+Fällige Wiederholungen stehen zuerst, geordnet nach dem frühesten Termin des Themas. Danach kommen empfohlene Einstiege, schwierigere Anwendungen, weitere Themen und bereits bearbeitete Tagesaufträge. Eine bekannte Frage kann nochmals erscheinen. Das Heft weist auf einen bereits geöffneten Tagesauftrag hin. Neue Aufgaben können jederzeit frei gewählt werden. Die Frist beginnt mit der freiwilligen Angabe. Sie ist ein Übungsvorschlag auf Basis der Geräteuhr. Bei einem Rücklauf oder fehlender Zeit wird kein zuverlässiger Abstand behauptet. Die Abstände [im Modultest](modultransfer.md) und [in den Stationen](stationsweg.md) bleiben eigenständig.
+
+## Eine andere Aufgabe nach einem Tag
+
+Das Tagesziel und die Kurzaufgabe haben zwei eigene Termine. Im Filter «Nur fällige Wiederholungen» genügt einer davon. Die Angabe zum Tagesziel ändert die Frist der Kurzaufgabe nicht. Eine noch offene Korrektur und der letzte Abschluss sind getrennt beschriftet.
+
+1. In der ersten Klasse fehlt für sechs Kinder mit fünf Billetten noch ein Billett. Mit der bestätigten Lösung, der zweiten erkannten Eingabe oder dem Öffnen zum Selbstvergleich ist der Versuch abgeschlossen. Ab diesem Zeitpunkt schlägt Chnobel eine Pause von 24 Stunden vor.
+2. Unter «Mein Tagesziel» lässt sich eine andere Aufgabe öffnen. Im ersten Durchgang sind es sechs Fensterplätze, zwei davon sind besetzt. Die Antwort lautet vier. Das Öffnen legt keine Antwort fest. Wer schon früher übt, sieht den Termin weiterhin.
+3. Die Anwendung zählt, wenn sie frühestens zum Termin beginnt und das Kind sie bestätigt. Ein Versuch zählt auch mit Tipp oder unpassender Antwort. Diese Signale wirken sich auf die weitere Empfehlung aus. Der Abschluss belegt weder einen Lernerfolg noch eine selbstständige Leistung.
+
+Es kommen die Teile «In einer neuen Situation» und «Noch einmal anders» infrage. Bei der Auswahl wechselt die Reihenfolge. Wortlaut und hinterlegte Lösung müssen sich von der Kurzaufgabe unterscheiden. Bei drei Abschnitten fällt dadurch eine Möglichkeit weg. Ist ein Teil im anderen Kanton offen, hat die freie passende Aufgabe Vorrang. Sind alle geeigneten Teile belegt, zeigt das Tagesziel den Kanton an. Ein bereits bestätigter passender Versuch zählt auch nach dem Freigeben des anderen Teils.
+
+Die Geräteuhr muss den Abstand tragen. Aus einem fehlenden Zeitwert oder einem Rücksprung folgt kein bestätigter Abstand. Beginn und Abgabe müssen zum selben Kanton und zum selben ununterbrochenen Zeitabschnitt gehören. Eine ältere kantonsübergreifende Abgabe bleibt im Bericht erhalten.
+
+Die [Zuordnungsproben](../../produkt/Packages/Tests/TaskEngineTests/TageswegTests.swift) prüfen für 285 kantonale Zuordnungen je zwei Ausgangsreihenfolgen sowie je zwei Abschlüsse unmittelbar vor und an der Tagesgrenze. Die [Ablaufproben](../../produkt/Packages/Tests/TaskEngineTests/TagesfolgeTests.swift) variieren unter anderem Tipp, Bestätigung, Korrektur, Uhr und Kanton.
 
 ## Zwischen den Aufgaben wechseln
 

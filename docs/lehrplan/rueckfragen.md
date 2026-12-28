@@ -4,6 +4,8 @@ Stand 28. Dezember 2026
 
 Sechs Kinder möchten in den Zoo. Fünf Billette sind da. Wer «5» einträgt, erhält eine Rückmeldung zur gesuchten Anzahl. Das Kind kann direkt korrigieren oder «Wo hakt es?» öffnen. Die erste Rückfrage prüft, welche Kinder zu zählen sind. Die zweite nutzt eine kleinere Gruppe. Nach der Wahl ist noch ein eigener Tastendruck nötig. Erst dann zeigt Chnobel die passende Antwort und den Grund.
 
+Solange eine Rückfrage offen ist, bleibt der automatische Hinweis zur ersten Abgabe verdeckt. Beim Billettbeispiel könnte er sonst die gesuchte Gruppe nennen. Ein vorher gesehener Hinweis kann die Wahl trotzdem beeinflussen. Der Rückblick kennzeichnet diese Grenze. Eine gelungene Korrektur ändert die erste Abgabe nicht.
+
 ## Geltungsbereich
 
 Die [294 Rückfragen](../../produkt/inhalte/lernreise/klaerungen-v1.json) beziehen sich paarweise auf die [147 Kurzaufgaben](freifragen.md). Die konkrete Aufgabenstellung entscheidet über den Inhalt. Ein Abschnittstitel allein reicht dafür nicht. Dieselbe Aufgabe kann in beiden Kantonen auftreten. 285 Wege in den Klassen 1 bis 6 führen zu diesen 147 Aufgaben.

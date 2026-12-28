@@ -92,3 +92,16 @@ Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actio
 | Textaufgabe nach Neustart | Auf dem Bildschirm «5 + 4 = 9» und mit VoiceOver «5 plus 4 gleich 9» prüfen. Die Rückfrage bleibt sichtbar. Der nächste Auftrag beginnt ohne Lösung. |
 
 Dieselben Abläufe mit stark vergrösserter Schrift, VoiceOver, Schaltersteuerung und ohne lokale Vorlesestimme prüfen. Bei geschlossener Lösung darf kein Fokus auf verdeckte Inhalte gelangen.
+
+## Nach einer Kurzaufgabe
+
+Mit einem neuen Testprofil in Luzern, Klasse 1, beginnen. Bei jeder Zeile auch grossen Text, Querformat und VoiceOver prüfen. Keine Zeitmanipulation an einem privat verwendeten Gerät. Die Prüfung der Tagesgrenze auf dem Gerät benötigt zwei zeitlich getrennte Sitzungen.
+
+| Versuch | Erwartetes Verhalten |
+|---|---|
+| In der Billettaufgabe Tipp öffnen, 1 abgeben, zweite Lösung öffnen, App neu starten und Aufgabe wieder aufrufen | Vor der Entscheidung bleiben Frage, Tipp, Eingabe und beide Lösungen verdeckt. Im Rückblick ist die freiwillige Angabe noch erreichbar. Nach Schliessen und erneutem Öffnen ist die Aufgabe wieder verdeckt. Ein frischer Versuch beginnt ohne Tipp und ohne Eingabe. |
+| Nach einer passenden ersten Runde im neuen Versuch 5 abgeben und die Korrektur offen lassen | Der aktuelle Hinweis gehört zur offenen Korrektur. Die Wiederholung gehört erkennbar zum letzten abgeschlossenen Versuch. In der Rückfrage ist der verräterische Hinweis zur Gruppe der Kinder ausgeblendet. |
+| Im Tagesziel die andere Aufgabe für den ersten Abschluss wählen | Der Weg öffnet ohne automatische Antwort. Erst bei «Beginnen» erscheint die Aufgabe mit Fensterplätzen. 4 passt. Vor Ablauf eines Tages bleibt der Termin erhalten. |
+| Zu Beginn zusätzlich «Ich konnte meinen Weg erklären» beim Tagesziel angeben | Nach einem Tag ist nur die Wiederholung der Kurzaufgabe fällig. Erst ein neu begonnener bestätigter Versuch entfernt diesen Hinweis. Der separate Dreitagestermin bleibt bestehen. |
+| Die Fensterplätze in Bern offen lassen und in Luzern die erste Billettaufgabe abschliessen | Das Heft bietet in Luzern den freien anderen Teil an. Wird er fristgerecht beantwortet, kehrt die erledigte Frist nach Abschluss des Berner Versuchs nicht zurück. Sind beide Teile in Bern offen, steht der Kanton an der Stelle der unbenutzbaren Taste. |
+| Im geschützten Reisebuch einen früh begonnenen, erst nach zwanzig anderen Einträgen abgeschlossenen Versuch suchen | Ausschlaggebend ist die letzte Antwort oder das Öffnen zum Vergleich. Die Zeit muss zu diesem Ereignis gehören. Bei unbekannter Zeit steht keine erfundene Uhrzeit. |
