@@ -1539,6 +1539,21 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
         XCTAssertFalse(element("station-zweit-passt", app).exists)
         XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
+
+        // Neue Gegenprobe im selben Heft. Die Bedienung kennt keine Lösung.
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        let antworten = Denkbedienung.spielen(app, gebiet: "Beide Seiten gleich", schritte: [
+            .init(wahl: "12", hilfe: false, sicher: true),
+            .init(wahl: "7", hilfe: true, sicher: false),
+            .init(wahl: nil, hilfe: false, sicher: false)
+        ])
+        XCTAssertEqual(antworten.count, 3)
+        guard antworten.count == 3 else { return }
+        XCTAssertTrue(antworten[0].hasPrefix("Das passt hier noch nicht."))
+        XCTAssertTrue(antworten[1].hasPrefix("Das passt. Du hast den Tipp geöffnet. Du hast «unsicher» gewählt."))
+        XCTAssertTrue(antworten[2].hasPrefix("Du lässt die Wahl offen. Du hast «unsicher» gewählt."))
     }
 
     @MainActor func testMedienstationDerZweitenKlasseMitEigenemBeleg() {
@@ -5077,5 +5092,76 @@ final class LernmaterialUITests: XCTestCase {
         tippe("wort-liste", app)
         XCTAssertTrue(finde("wort-richtung", app).exists)
         XCTAssertFalse(element("wort-runde-titel", app).exists)
+    }
+}
+
+@MainActor
+enum Denkbedienung {
+    struct Eingabe {
+        let wahl: String?
+        let hilfe: Bool
+        let sicher: Bool
+    }
+
+    static func spielen(_ app: XCUIApplication, gebiet: String, schritte: [Eingabe]) -> [String] {
+        guard schritte.count == 3 else {
+            XCTFail("Für ein Gebiet braucht es drei Eingaben.")
+            return []
+        }
+
+        @MainActor func tippen(_ titel: String) -> Bool {
+            let tasten = app.buttons.matching(NSPredicate(format: "label == %@", titel))
+            guard let taste = sichtbar(app, tasten, titel) else { return false }
+            taste.tap()
+            return true
+        }
+
+        guard tippen("Noch einmal anders"), tippen(gebiet) else { return [] }
+
+        let anfang = "Deine Rückmeldung "
+        let texte = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", anfang))
+        var gelesen: [String] = []
+        for (index, eingabe) in schritte.enumerated() {
+            guard !eingabe.hilfe || tippen("Tipp öffnen"),
+                  tippen(eingabe.wahl ?? "Ich lasse es offen"),
+                  tippen(eingabe.sicher ? "Sicher abgeben" : "Unsicher abgeben"),
+                  let text = sichtbar(app, texte, anfang) else { return gelesen }
+            gelesen.append(String(text.label.dropFirst(anfang.count)))
+            guard tippen(index < 2 ? "Anders probieren" : "Zur Übersicht") else { return gelesen }
+        }
+        _ = tippen("Schliessen")
+        return gelesen
+    }
+
+    private static func sichtbar(
+        _ app: XCUIApplication, _ treffer: XCUIElementQuery, _ titel: String
+    ) -> XCUIElement? {
+        // Nach einem Wechsel können gleich beschriftete Elemente noch verdeckt sein.
+        for zug in 0...16 {
+            let ende = Date(timeIntervalSinceNow: zug == 0 ? 1.5 : 0.25)
+            repeat {
+                if let ziel = treffer.allElementsBoundByIndex.last(where: {
+                    $0.exists && $0.isHittable && $0.isEnabled
+                }) {
+                    return ziel
+                }
+                RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+            } while Date() < ende
+
+            guard zug < 16 else { break }
+            let bereich = app.scrollViews.allElementsBoundByIndex.last {
+                $0.exists && $0.isHittable
+            } ?? app
+            // Die nächste Aufgabe kann mit der Scrollposition der vorigen beginnen.
+            let ziel = treffer.allElementsBoundByIndex.last { $0.exists && !$0.frame.isEmpty }
+            let oben = ziel.map { $0.frame.midY < bereich.frame.midY } ?? (zug >= 8)
+            if oben {
+                bereich.swipeDown(velocity: .slow)
+            } else {
+                bereich.swipeUp(velocity: .slow)
+            }
+        }
+        XCTFail("Nicht erreichbar: «\(titel)»")
+        return nil
     }
 }

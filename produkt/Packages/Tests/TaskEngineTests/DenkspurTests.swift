@@ -1,0 +1,264 @@
+import Foundation
+import Testing
+@testable import TaskEngine
+
+struct DenkspurTests {
+    private func id(_ b: Denkbuch, _ g: Denkgebiet = .gleich) -> Denkkennung {
+        b.kennung(g, ort: "Luzern", klasse: 1)
+    }
+
+    private func fertig(_ g: Denkgebiet = .gleich) throws -> Denkbuch {
+        var b = Denkbuch()
+        for n in 0..<3 {
+            let k = id(b, g)
+            try #require(b.anwenden(k, .antwort(k.aufgabe.ziel, sicher: true), zeit: 100) == true)
+            if n < 2 {
+                let weiter = id(b, g)
+                try #require(b.anwenden(weiter, .weiter, zeit: 100) == true)
+            }
+        }
+        return b
+    }
+
+    @Test func siebenFragenfolgenMitDreiDarstellungen() {
+        #expect(Denkgebiet.allCases.count == 7)
+        let alle = Denkgebiet.allCases.flatMap(\.aufgaben)
+        #expect(Set(alle.map(\.frage)).count == 21)
+        for a in alle {
+            #expect(a.antworten.count == 3)
+            #expect(Set(a.antworten).count == 3)
+            #expect(a.antworten.indices.contains(a.ziel))
+            #expect(a.vergleich.count == 3)
+            #expect(Set(a.vergleich).count == 3)
+            #expect(Set([a.tipp, a.teilschritt, a.weg, a.auftrag]).count == 4)
+        }
+    }
+
+    @Test func loesungenNachWertStattPosition() throws {
+        let werte: [Denkgebiet: [String]] = [
+            .menge: ["7", "7", "7"], .stelle: ["304", "304", "502"],
+            .gleich: ["7", "7", "6"], .bruch: ["1/3", "gleich gross", "1/5"],
+            .laut: ["Sch", "Sch", "Sch"], .wasser: ["Masse allein reicht nicht", "Holzplatte", "Form"],
+            .schleife: ["Drehung", "Schritt", "Stampfen"]
+        ]
+        for g in Denkgebiet.allCases {
+            let buch = try fertig(g)
+            #expect(buch.belege.allSatisfy { $0.art == .passend })
+            let wahlen = buch.belege.map { b in b.wahl.map { b.id.aufgabe.antworten[$0] } ?? "" }
+            #expect(wahlen == werte[g])
+        }
+    }
+
+    @Test func identischeZwoelfOhneZuschreibung() throws {
+        var b = Denkbuch()
+        let k = id(b)
+        try #require(b.anwenden(k, .antwort(0, sicher: true), zeit: 1) == true)
+        let text = try #require(b.belege.last?.text)
+        #expect(text.hasPrefix("Das passt hier noch nicht."))
+        #expect(text.contains("17"))
+        #expect(!text.contains("Du hast"))
+        #expect(!text.contains("verwechselt"))
+        let belegt = id(b)
+        try #require(b.anwenden(belegt, .weiter, zeit: 2) == true)
+        #expect(id(b).aufgabe.frage.contains("Waage"))
+        var c = b
+        let waage = id(b)
+        b.anwenden(waage, .antwort(2, sicher: true), zeit: 3)
+        c.anwenden(waage, .antwort(1, sicher: true), zeit: 3)
+        #expect(b.belege.first == c.belege.first)
+        #expect(b.belege.last?.art == .passend)
+        #expect(c.belege.last?.art == .abweichend)
+        #expect(b.belege.last?.anschluss != c.belege.last?.anschluss)
+    }
+
+    @Test func alleWahlenUndHilfestufenOhnePauschalesUrteil() throws {
+        for g in Denkgebiet.allCases {
+            var b = Denkbuch()
+            for n in 0..<3 {
+                var t = b
+                for stufe in 0...3 {
+                    let k = id(t, g)
+                    #expect(k.hilfen == stufe)
+                    for wahl in [nil, 0, 1, 2] as [Int?] {
+                        for sicher in [false, true] {
+                            var probe = t
+                            try #require(probe.anwenden(k, .antwort(wahl, sicher: sicher), zeit: 20) == true)
+                            let z = try #require(probe.belege.last)
+                            #expect(z.id.hilfen == stufe)
+                            #expect(z.text.contains("Tipp geöffnet") == (stufe > 0))
+                            #expect(z.text.contains("unsicher") == !sicher)
+                            #expect(z.text.contains("Zwischenschritt war") == (stufe > 1))
+                            #expect(z.text.contains("Lösungsweg war") == (stufe == 3))
+                            #expect((z.art == .offen) == (wahl == nil))
+                            #expect((z.art == .passend) == (wahl == k.aufgabe.ziel))
+                            #expect(!z.text.contains("gemeistert"))
+                        }
+                    }
+                    let ok = t.anwenden(k, .hilfe, zeit: 20)
+                    #expect(ok == (stufe < 3))
+                }
+                let k = id(b, g)
+                b.anwenden(k, .antwort(nil, sicher: false), zeit: 20)
+                let nach = id(b, g)
+                let ok = b.anwenden(nach, .weiter, zeit: 20)
+                #expect(ok == (n < 2))
+            }
+        }
+    }
+
+    @Test func tippsUndUnsicherheitAendernDenAuftrag() throws {
+        var aufträge = Set<String>()
+        for typ in 0..<4 {
+            var b = Denkbuch()
+            let start = id(b)
+            if typ == 1 { b.anwenden(start, .hilfe, zeit: 12) }
+            let k = id(b)
+            b.anwenden(k, .antwort(typ == 3 ? nil : 1, sicher: typ != 2), zeit: 12)
+            let a = try #require(b.belege.last)
+            aufträge.insert(a.anschluss)
+        }
+        #expect(aufträge.count == 4)
+    }
+
+    @Test func veralteteTastenUndUngueltigeEingabenBleibenOhneWirkung() {
+        var b = Denkbuch()
+        let k = id(b)
+        let vor = b
+        for w in [Int.min, -1, 3, Int.max] {
+            let ok = b.anwenden(k, .antwort(w, sicher: true), zeit: 10)
+            #expect(!ok)
+        }
+        for aktion in [Denkaktion.weiter, .nochmals] {
+            let ok = b.anwenden(k, aktion, zeit: 10)
+            #expect(!ok)
+        }
+        #expect(b == vor)
+        b.anwenden(k, .hilfe, zeit: 10)
+        let nach = b
+        for aktion in [Denkaktion.hilfe, .antwort(0, sicher: true)] {
+            let ok = b.anwenden(k, aktion, zeit: 11)
+            #expect(!ok)
+        }
+        #expect(b == nach)
+    }
+
+    @Test func doppelteAntwortOderHilfeNachAbgabeGesperrt() {
+        var b = Denkbuch()
+        let k = id(b)
+        b.anwenden(k, .antwort(0, sicher: false), zeit: 13)
+        let nach = b
+        for taste in [k, id(b)] {
+            for schritt in [Denkaktion.antwort(1, sicher: true), .hilfe, .nochmals] {
+                let ok = b.anwenden(taste, schritt, zeit: 14)
+                #expect(!ok)
+            }
+        }
+        #expect(b == nach)
+    }
+
+    @Test func fristAbLetzterAbgabeUndNeuerDurchlauf() throws {
+        var b = try fertig()
+        let alt = id(b)
+        #expect(b.termin(alt) == 86_500)
+        let zuFrüh = b.anwenden(alt, .nochmals, zeit: 86_499)
+        #expect(!zuFrüh)
+        try #require(b.anwenden(alt, .nochmals, zeit: 86_500) == true)
+        let neu = id(b)
+        #expect(neu.lauf == 2)
+        #expect(neu.schritt == 0)
+        #expect(neu.hilfen == 0)
+        #expect(b.termin(neu) == nil)
+        #expect(b.runde(neu).isEmpty)
+        #expect(b.belege.count == 3)
+        let doppelt = b.anwenden(alt, .nochmals, zeit: 100_000)
+        #expect(!doppelt)
+        b.anwenden(neu, .antwort(1, sicher: false), zeit: 86_501)
+        #expect(b.belege.last?.bericht.contains("24 Stunden Gerätezeit") == true)
+    }
+
+    @Test func uhrZurueckKeinVerfruehterTermin() {
+        var b = Denkbuch()
+        let k = id(b)
+        b.anwenden(k, .hilfe, zeit: 500)
+        let mitTipp = id(b)
+        for t in [Int64.min, 0, 499, 253402300800, Int64.max] {
+            let ok = b.anwenden(mitTipp, .antwort(1, sicher: true), zeit: t)
+            #expect(!ok)
+        }
+        #expect(b.belege.isEmpty)
+        #expect(b.letzteZeit(mitTipp) == 500)
+    }
+
+    @Test func falscheKlasseFalscherKantonUndLaufendeRunde() {
+        var h = Lernreise()
+        let b = h.denkbuch
+        let kennungen = [b.kennung(.stelle, ort: "Bern", klasse: 1),
+                         b.kennung(.stelle, ort: "Luzern", klasse: 2)]
+        for k in kennungen {
+            let ok = h.anwenden(.denkV1(k, .hilfe), zeit: 1)
+            #expect(!ok)
+        }
+        h.anwenden(.starten(.mathematik), zeit: 2)
+        #expect(h.runde != nil)
+        let ok = h.anwenden(.denkV1(id(b), .hilfe), zeit: 3)
+        #expect(!ok)
+        #expect(h.denkbuch == b)
+    }
+
+    @Test func keinTransferZwischenSchulortenKlassenUndGebieten() {
+        var h = Lernreise()
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                h.anwenden(.profil(ort, klasse), zeit: 1)
+                for g in Denkgebiet.allCases {
+                    let k = h.denkbuch.kennung(g, ort: ort.rawValue, klasse: klasse)
+                    #expect(k.hilfen == 0)
+                    let ok = h.anwenden(.denkV1(k, .hilfe), zeit: 2)
+                    #expect(ok)
+                }
+            }
+        }
+        #expect(h.berichtsposten.isEmpty)
+        #expect(h.denkbuch.belege.isEmpty)
+    }
+
+    @Test func hilfenUndOffeneAntwortNachNeustart() throws {
+        let pfad = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: pfad) }
+        let speicher = try Reisespeicher(basis: pfad, profileID: "hase") { $0.base64EncodedString() }
+        let anderes = try Reisespeicher(basis: pfad, profileID: "vogel") { $0.base64EncodedString() }
+        var h = try speicher.laden()
+        for aktion in [Denkaktion.hilfe, .hilfe, .antwort(nil, sicher: false), .weiter, .antwort(1, sicher: true)] {
+            let alt = h
+            let k = id(h.denkbuch, .wasser)
+            try #require(h.anwenden(.denkV1(k, aktion), zeit: 5) == true)
+            try speicher.speichern(h, nach: alt)
+            let neu = try speicher.laden()
+            #expect(h == neu)
+            h = neu
+        }
+        #expect(h.denkbuch.belege.first?.art == .offen)
+        #expect(h.denkbuch.belege.first?.id.hilfen == 2)
+        #expect(h.denkbuch.belege.last?.id.hilfen == 0)
+        #expect(h.denkbuch.belege.last?.art == .passend)
+        let fremd = try anderes.laden()
+        #expect(fremd == Lernreise())
+    }
+
+    @Test func berichtAusdruecklichAusgewaehltUndOhneDiagnose() throws {
+        var h = Lernreise()
+        let k = id(h.denkbuch)
+        h.anwenden(.denkV1(k, .hilfe), zeit: 1)
+        #expect(h.bericht(teile: [.stationen]) == nil)
+        let mit = id(h.denkbuch)
+        h.anwenden(.denkV1(mit, .antwort(nil, sicher: false)), zeit: 2)
+        #expect(h.berichtsposten == [Berichtsposten(id: .stationen, anzahl: 1)])
+        #expect(h.bericht(teile: [.wege]) == nil)
+        let text = try #require(h.bericht(teile: [.stationen]))
+        #expect(text.contains("keine Wertung"))
+        #expect(text.contains("unsicher gewählt"))
+        #expect(text.contains("Tipp geöffnet"))
+        #expect(!text.contains("verwechselt"))
+        #expect(h.bericht().contains("Noch einmal anders"))
+    }
+}

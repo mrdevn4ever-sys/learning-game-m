@@ -689,3 +689,393 @@ struct Verlaufseinträge: View {
         }
     }
 }
+
+@MainActor
+struct Denkbericht: View {
+    let buch: Denkbuch
+
+    var body: some View {
+        if !buch.belege.isEmpty {
+            DisclosureGroup("Noch einmal anders · \(buch.belege.count) Wahlen") {
+                Text("Die letzten 20 bestätigten Wahlen. Die Selbsteinschätzung stammt vom Kind. Ursache, Hören und eigenes Vorgehen bleiben offen. Eine Wiederholung enthält dieselben Fragen.")
+                ForEach(Array(buch.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                    Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted())
+                    Text(b.bericht)
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+struct DenkwegeView: View {
+    let heft: Lernreise
+    let beschäftigt, verfügbar: Bool
+    let senden: (Denkkennung, Denkaktion) -> Void
+    @State private var gebiet: Denkgebiet?
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+
+    private func stand(_ g: Denkgebiet) -> Denkkennung {
+        heft.denkbuch.kennung(g, ort: heft.kanton.rawValue, klasse: heft.stufe)
+    }
+
+    private var auswahl: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Eine Idee, drei Versuche").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text("Du entscheidest, womit du anfängst. Als Nächstes siehst du die Idee in einer anderen Aufgabe. Wie du gedacht hast, weisst du selbst am besten.")
+                ForEach(Denkgebiet.allCases, id: \.self) { g in
+                    let id = stand(g)
+                    let fertig = heft.denkbuch.termin(id) != nil
+                    let zahl = id.schritt + (id.abgegeben ? 1 : 0)
+                    let ort = fertig ? "Rückblick und Wiederholung" : "\(zahl) von 3 abgegeben"
+                    Button {
+                        gebiet = g
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(g.titel).font(.headline)
+                                Text(ort).font(.callout)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                        }
+                        .multilineTextAlignment(.leading).padding(8).frame(minHeight: 52)
+                    }.buttonStyle(.bordered).accessibilityLabel(g.titel).accessibilityValue(ort)
+                }
+                Text("Im Reisebuch stehen deine bestätigten Wahlen, geöffnete Hilfen und wie sicher du warst. Was du hier nur ausprobierst, wird nicht als Antwort gespeichert.")
+                    .font(.callout)
+            }.padding().frame(maxWidth: 680)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if !verfügbar {
+                    Text("Deine letzte Änderung konnte nicht bestätigt werden. Schliesse diese Seite und prüfe den Hinweis im Reiseheft.").padding()
+                } else if let g = gebiet {
+                    let id = stand(g)
+                    TimelineView(.periodic(from: .now, by: 30)) { uhr in
+                        if Int64(uhr.date.timeIntervalSince1970) < heft.denkbuch.letzteZeit(id) {
+                            Text("Die Uhr zeigt eine frühere Zeit als beim letzten Versuch. Prüfe die Gerätezeit.").padding()
+                        } else {
+                            Denkseite(id: id, buch: heft.denkbuch, senden: { senden(id, $0) }, zurück: { gebiet = nil })
+                                .id("\(g.rawValue)-\(id.lauf)-\(id.schritt)-\(id.abgegeben)")
+                        }
+                    }
+                } else {
+                    auswahl
+                }
+            }
+            .disabled(beschäftigt || phase != .active)
+            .navigationTitle(gebiet?.titel ?? "Noch einmal anders")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if gebiet != nil {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Themen") { gebiet = nil }.disabled(beschäftigt)
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Schliessen") { schliessen() }.disabled(beschäftigt)
+                }
+            }
+        }
+        .interactiveDismissDisabled(beschäftigt)
+        .presentationDetents([.large])
+    }
+}
+
+@MainActor
+private struct Denkseite: View {
+    let id: Denkkennung
+    let buch: Denkbuch
+    let senden: (Denkaktion) -> Void
+    let zurück: () -> Void
+    @State private var auswahl: Int?
+    @State private var offen = false
+    @State private var beobachtet = false
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: Bool
+    private var a: Denkaufgabe { id.aufgabe }
+
+    private var ton: String {
+        if id.gebiet == .laut {
+            return id.schritt == 2
+                ? "Lies das Wort. Suche die Buchstaben für den letzten Laut."
+                : "Lies das Wort. Suche die Buchstaben für den ersten Laut."
+        }
+        if id.gebiet == .menge && id.schritt == 0 {
+            return "Wie viele Plättchen sind in der Reihe? Gehe von links nach rechts."
+        }
+        return a.frage.replacingOccurrences(of: "□", with: "Kästchen")
+    }
+
+    private func vorlesen(_ text: String, _ name: String) -> some View {
+        Zielton(text: text, fach: .deutsch, freigegeben: true, kennung: "denk-ton-" + name) {}
+    }
+
+    private func wahl(_ nummer: Int?) -> some View {
+        let aktiv = nummer.map { auswahl == $0 } ?? offen
+        let titel = nummer.map { a.antworten[$0] } ?? "Ich lasse es offen"
+        return Button {
+            auswahl = nummer
+            offen = nummer == nil
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: aktiv ? "checkmark.circle.fill" : "circle")
+                Text(titel).multilineTextAlignment(.leading)
+                Spacer()
+            }.frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel(titel)
+        .accessibilityAddTraits(aktiv ? .isSelected : [])
+    }
+
+    @ViewBuilder private var hilfen: some View {
+        if id.hilfen > 0 {
+            Text(a.tipp).font(.headline)
+            if id.hilfen > 1 { Text(a.teilschritt) }
+            if id.hilfen > 2 { Text(a.weg) }
+            let teile = [a.tipp, a.teilschritt, a.weg].prefix(id.hilfen)
+            vorlesen(teile.joined(separator: " "), "hilfe")
+        }
+        if id.hilfen < 3 {
+            let titel = ["Tipp öffnen", "Einen Schritt zeigen", "Lösungsweg zeigen"][id.hilfen]
+            Button(titel) { senden(.hilfe) }.frame(minHeight: 44)
+        }
+    }
+
+    private var frage: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let vorher = buch.runde(id).last {
+                Text(vorher.anschluss)
+                    .padding(12).background(.indigo.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+            }
+            if id.gebiet == .wasser && id.schritt == 0 && !beobachtet {
+                Text("Vermute zuerst, was mit einem schweren Holzklotz und einer leichten Glasmurmel im Wasser passiert.")
+                Button("Beobachtung ansehen") { beobachtet = true }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+            } else {
+                Text(a.frage).font(.title3.bold())
+                Denkbild(id: id)
+                vorlesen(ton, "frage")
+                hilfen
+                ForEach(a.antworten.indices, id: \.self) { wahl($0) }
+                wahl(nil)
+                if auswahl != nil || offen {
+                    Text("Wie sicher fühlst du dich bei deiner Wahl?").font(.headline)
+                    Button("Sicher abgeben") { senden(.antwort(auswahl, sicher: true)) }
+                        .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                    Button("Unsicher abgeben") { senden(.antwort(auswahl, sicher: false)) }
+                        .buttonStyle(.bordered).frame(minHeight: 44)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func ergebnis(_ beleg: Denkbeleg) -> some View {
+        Text("Deine Rückmeldung " + beleg.text)
+            .padding().background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+        vorlesen(beleg.text, "beleg")
+        Text(a.frage)
+        if let i = beleg.wahl { Text("Deine Wahl · " + a.antworten[i]).font(.headline) }
+        if let termin = buch.termin(id) {
+            Text("Zum Ausprobieren").font(.headline)
+            Text(a.auftrag)
+            if id.gebiet == .wasser {
+                Text("Vergleiche deine Vermutung mit der Beobachtung. Wie würdest du deine Regel jetzt formulieren?")
+            }
+            ForEach(buch.runde(id), id: \.id) { b in
+                Text("Aufgabe \(b.id.schritt + 1) · " + b.text).font(.callout)
+            }
+            Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
+            TimelineView(.periodic(from: .now, by: 30)) { uhr in
+                if uhr.date.timeIntervalSince1970 >= Double(termin) {
+                    Button("Nach der Pause wiederholen") { senden(.nochmals) }
+                        .buttonStyle(.bordered).frame(minHeight: 44)
+                } else {
+                    Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
+                }
+            }
+            Button("Zur Übersicht", action: zurück).buttonStyle(.borderedProminent).frame(minHeight: 44)
+        } else {
+            Button("Anders probieren") { senden(.weiter) }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Runde \(id.lauf) · Aufgabe \(id.schritt + 1) von 3")
+                    .font(.headline).foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus)
+                if id.abgegeben, let b = buch.runde(id).last { ergebnis(b) }
+                else { frage }
+            }.padding().frame(maxWidth: 680, alignment: .leading)
+        }
+        .onAppear { fokus = true }
+        .onChange(of: phase) {
+            if phase != .active { auswahl = nil; offen = false }
+        }
+    }
+}
+
+/// Zum Ausprobieren. Markierungen sind flüchtig und lösen keine Abgabe aus.
+@MainActor
+private struct Denkbild: View {
+    let id: Denkkennung
+    @State private var marken = Set<Int>()
+    @State private var hunderter = 0
+    @State private var einer = 0
+    private var schritt: Int { id.schritt }
+
+    private func punkte(_ plätze: Range<Int>) -> some View {
+        HStack(spacing: 1) {
+            ForEach(plätze, id: \.self) { n in
+                if schritt == 2 && [2, 6, 9].contains(n) {
+                    Circle().strokeBorder(.secondary, style: StrokeStyle(lineWidth: 2, dash: [3]))
+                        .frame(width: 32, height: 32).frame(width: 44, height: 44)
+                        .accessibilityElement().accessibilityLabel("Leer")
+                } else {
+                    Button {
+                        if !marken.insert(n).inserted { marken.remove(n) }
+                    } label: {
+                        Circle().fill(.indigo).frame(width: 34, height: 34)
+                            .overlay { if marken.contains(n) { Image(systemName: "checkmark").foregroundStyle(.white) } }
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Plättchen")
+                    .accessibilityValue(marken.contains(n) ? "markiert" : "frei")
+                }
+            }
+        }
+    }
+
+    private var zählen: some View {
+        VStack(alignment: .leading) {
+            Text("Tippe beim Zählen auf jedes Plättchen. Tippe nochmals, um den Haken wegzunehmen.").font(.callout)
+            ScrollView(.horizontal) {
+                VStack(alignment: .leading, spacing: 3) {
+                    switch schritt {
+                    case 0: punkte(0..<7)
+                    case 1:
+                        punkte(0..<4)
+                        punkte(4..<7)
+                    default:
+                        punkte(0..<5)
+                        punkte(5..<10)
+                    }
+                }
+            }
+        }
+    }
+
+    private func material(_ titel: String, _ anzahl: Int, _ gross: Bool) -> some View {
+        VStack(alignment: .leading) {
+            Text(titel).font(.headline)
+            HStack(spacing: 5) {
+                if anzahl == 0 { Text("leer").foregroundStyle(.secondary) }
+                ForEach(0..<anzahl, id: \.self) { _ in
+                    if gross {
+                        VStack(spacing: 1) {
+                            ForEach(0..<10, id: \.self) { _ in
+                                HStack(spacing: 1) {
+                                    ForEach(0..<10, id: \.self) { _ in
+                                        Rectangle().fill(.indigo).frame(width: 3, height: 3)
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Rectangle().fill(.teal).frame(width: 9, height: 9)
+                    }
+                }
+            }.frame(minHeight: 40)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(anzahl) \(titel)")
+    }
+
+    private var legen: some View {
+        VStack(alignment: .leading) {
+            if schritt == 0 {
+                Stepper("Hunderter legen", value: $hunderter, in: 0...5)
+                material("Hunderter", hunderter, true)
+                material("Zehner", 0, false)
+                Stepper("Einer legen", value: $einer, in: 0...5)
+                material("Einer", einer, false)
+                Text("Die App vergleicht nur die gewählte Zahl.").font(.callout)
+            } else if schritt == 1 {
+                material("Einer", 4, false)
+                material("Hunderter", 3, true)
+            } else {
+                material("Hunderter", 5, true)
+                material("Zehner", 0, false)
+                material("Einer", 2, false)
+            }
+        }
+    }
+
+    private func streifen(_ länge: Int, _ teile: Int) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("\(länge) cm · \(teile) gleiche Teile")
+            GeometryReader { platz in
+                HStack(spacing: 0) {
+                    ForEach(0..<teile, id: \.self) { n in
+                        Rectangle().fill(n == 0 ? Color.indigo : Color.indigo.opacity(0.08))
+                            .overlay { Rectangle().strokeBorder(.primary) }
+                    }
+                }.frame(width: platz.size.width * CGFloat(länge) / 25)
+            }.frame(height: 34)
+        }.accessibilityElement(children: .combine)
+    }
+
+    private var waage: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .bottom) {
+                Text("12").frame(maxWidth: .infinity).padding(.vertical, 9)
+                    .background(.indigo.opacity(0.13), in: RoundedRectangle(cornerRadius: 9))
+                Text("5 + ?").frame(maxWidth: .infinity).padding(.vertical, 9)
+                    .background(.teal.opacity(0.13), in: RoundedRectangle(cornerRadius: 9))
+            }
+            Rectangle().frame(height: 4)
+            Image(systemName: "triangle.fill").font(.title)
+        }.font(.title.bold()).accessibilityElement(children: .ignore)
+            .accessibilityLabel("Waage im Gleichgewicht. Links zwölf, rechts fünf und ein Beutel.")
+    }
+
+    @ViewBuilder var body: some View {
+        switch id.gebiet {
+        case .menge: zählen
+        case .stelle: legen
+        case .gleich:
+            if schritt == 1 { waage }
+        case .bruch:
+            streifen([25, 15, 12][schritt], schritt == 0 ? 5 : 3)
+            streifen(25, schritt == 0 ? 3 : 5)
+            Text("Vergleiche jeweils das erste, ausgefüllte Stück.").font(.callout)
+        case .schleife:
+            VStack(alignment: .leading) {
+                Text(schritt == 2 ? "2 Runden" : "3 Runden").font(.headline)
+                Text(schritt == 2 ? "Klatschen → Stampfen" : "Schritt → Drehung")
+                    .font(.title2).padding().overlay { RoundedRectangle(cornerRadius: 12).stroke(.indigo, lineWidth: 2) }
+            }
+        case .wasser:
+            if schritt == 1 {
+                VStack(spacing: 0) {
+                    Text("Holzplatte").padding(6).background(.orange.opacity(0.24))
+                    Rectangle().fill(.blue).frame(height: 3)
+                    Text("Glaskugel").padding(.top, 30).padding(.bottom, 5)
+                        .frame(maxWidth: .infinity).background(.cyan.opacity(0.15))
+                }.accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Holzplatte an der Wasseroberfläche, Glaskugel am Boden.")
+            }
+        case .laut:
+            Text(["Schal", "Schumo", "Fisch"][schritt]).font(.largeTitle.bold()).accessibilityHidden(true)
+        }
+    }
+}

@@ -104,6 +104,7 @@ struct LernreiseView: View {
             }
         }
     }
+    @State private var denkwege = false
     @State private var stationen: Stationsfach?
     private var schreibrahmen: Schreibrahmen { Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil) }
     @State private var medienlabor = false
@@ -356,6 +357,12 @@ struct LernreiseView: View {
                 }
                 .interactiveDismissDisabled(beschäftigt)
                 .presentationDetents([.large])
+            }
+            .sheet(isPresented: $denkwege) {
+                DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { id, schritt in
+                    guard phase == .active, denkwege, !beschäftigt else { return }
+                    ändern(.denkV1(id, schritt))
+                }
             }
             .sheet(item: $stationen) { wahl in
                 StationenView(fach: wahl.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -689,6 +696,9 @@ struct LernreiseView: View {
                     forscherliste = true
                 }
                 angebot("Meine Übungswege", "signpost.right.and.left.fill", "lernreise-ziele") { übungsziel = nil; zielwege = true }
+                angebot("Noch einmal anders", "arrow.triangle.2.circlepath", "lernreise-denkwege", farbe: .indigo) {
+                    denkwege = true
+                }
                 angebot("Medienlabor", "rectangle.on.rectangle", "lernreise-labor", farbe: .purple) { medienlabor = true }
             }
         }
@@ -934,7 +944,7 @@ struct LernreiseView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(eintrag.id.rawValue).font(.headline)
                                 if eintrag.id == .stationen {
-                                    Text("Enthält auch abgeschlossene Forscherfälle mit Vermutung, gewählten Antworten und Hilfen.")
+                                    Text("Enthält auch abgeschlossene Forscherfälle und «Noch einmal anders» mit Auswahl, Hilfen und Selbsteinschätzung.")
                                         .font(.callout)
                                 }
                                 if eintrag.id == .sprachen {
@@ -994,6 +1004,7 @@ struct LernreiseView: View {
                 }
             }
             Lektionsbericht(heft: heft.lektionen)
+            Denkbericht(buch: heft.denkbuch)
             Bildbericht(heft: heft.bildheft)
             FragequellenView()
             BildquellenView()

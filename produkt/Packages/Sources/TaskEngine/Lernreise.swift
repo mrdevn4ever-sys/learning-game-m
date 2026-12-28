@@ -64,6 +64,7 @@ public struct Lernreise: Equatable, Sendable {
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case deutschpaarV1(Paarjournal.Kennung, Paarjournal.Schritt)
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
+        case denkV1(Denkkennung, Denkaktion)
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
         case ausflugV1(Reisekanton, Int, Int, Ausflug.Schritt)
@@ -109,6 +110,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var sprache = Sprachjournal()
     public private(set) var deutschjournal = Paarjournal(fach: .deutsch)
     public private(set) var mathejournal = Mathejournal()
+    public private(set) var denkbuch = Denkbuch()
     public private(set) var stationen = Stationsjournal()
     public private(set) var pausen = [Runde]()
     public private(set) var legeweg: Legeweg?
@@ -225,6 +227,9 @@ public struct Lernreise: Equatable, Sendable {
         case .mathepaarV1(let id, let schritt):
             guard runde == nil, mathejournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
+        case .denkV1(let id, let aktion):
+            guard runde == nil, kanton.rawValue == id.ort, stufe == id.klasse,
+                  denkbuch.anwenden(id, aktion, zeit: zeit) else { return false }
         case .stationV1(let id, let schritt):
             guard runde == nil, stationen.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
