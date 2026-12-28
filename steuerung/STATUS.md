@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Bilderwörterbuch und iPad-Befunde am 28. Dezember 2026
+
+Aktueller Produktstand [fc0d67a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc0d67a15fb100a9704d15f583d930805d38284b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) findet alle 48 Bildkarten, auch über Mehrzahl, Schweizer Wortformen und Übersetzungsfragen. Vorschläge verlangen Bestätigung. Die Aufdeckübung verdeckt weitere Antworten, behält das Merkmal und bewertet keine Aussprache. Im geschützten Reisebuch sind alle Kennungen und Sprachfassungen unabhängig von der Verwendung einsehbar.
+- 576 freigegebene und 576 gesperrte Fremdwortkombinationen in zwölf Profilen jeweils mit direkter und übersetzender Frage geprüft. In der [Geräteprüfung](../docs/lehrplan/geraetecheck.md) sind die früheren Befunde, die Änderung der Streifenhilfe und die Sichtbarkeit der Aufgaben dokumentiert.
+- 1’077 Pakettests in 126 Suites, 397 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs-, acht Erhaltungs- und fünf zusätzliche Selektorprüfungen bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- Die [Apple-Diagnose 52205886906](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52205886906) bindet 1’077 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 145 Oberflächentests. Ausführung am iPad, unabhängige Abnahme und [interner TestFlight-Build](BLOCKER.md) bleiben offen.
+
 ## Vorwissen gezielt üben am 28. Dezember 2026
 
-Aktueller Produktstand [b707f60](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b707f60b3d07a1fc13a9bc9f26a931985995ac08). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [b707f60](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b707f60b3d07a1fc13a9bc9f26a931985995ac08). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [147 Vorübungen](../docs/lehrplan/voruebung.md) führen über ein Beispiel und eine eigene Frage zum Vorwissen der Abschnitte. Erreichbar für 390 Lernseiten und über die zugeordneten Ziele mit vier Teilen. Eine abweichende Vorwahl öffnet einen zweiten Weg und beeinflusst den nächsten Vorschlag. Offene Wahl, bestätigte Vorwahl und Hauptantwort bleiben getrennt.
 - 588 Kombinationen von Lage und Antwort sowie 1’140 Übungsteile technisch geprüft. In drei offenen KI-Durchgängen mit neu gemischten Antworten stimmten 145, 147 und 147 der 147 Wahlen überein. Die beiden anfangs unklaren Aufträge und weitere Formulierungen wurden korrigiert. [Alle 147 einzeln vertauschten Schlüssel](werkzeuge/lernreise/grundvergleich.py) beim Vergleich mit den vorgelegten Texten erkannt.
