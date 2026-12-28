@@ -380,6 +380,10 @@ struct Forscherliste: View {
         }
         .interactiveDismissDisabled(beschäftigt)
         .disabled(beschäftigt)
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     }
 
     private func liste(_ jetzt: Int64) -> some View {

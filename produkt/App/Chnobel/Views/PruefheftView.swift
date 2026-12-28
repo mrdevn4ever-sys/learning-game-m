@@ -888,6 +888,11 @@ struct FreifrageView: View {
                     Button("Schliessen") { schliessen() }
                         .disabled(beschäftigt).accessibilityIdentifier("frei-schliessen")
                 }
+            } else {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Zur Themenliste") { schliessen() }
+                        .disabled(beschäftigt).accessibilityIdentifier("frei-themen")
+                }
             }
         }
         .writingToolsBehavior(.disabled)

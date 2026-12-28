@@ -243,6 +243,7 @@ private struct Bruchweg: View {
             ForEach(Bruchstart.allCases, id: \.rawValue) { weg in
                 Button {
                     start = start == weg ? nil : weg
+                    if start != nil { zeige("bruch-starthilfe") }
                 } label: {
                     Label(weg.titel, systemImage: start == weg ? "checkmark.circle.fill" : "circle")
                         .frame(minHeight: 44)
@@ -252,6 +253,7 @@ private struct Bruchweg: View {
             }
             if let start {
                 Text(start.hinweis(rechnung)).lineSpacing(4).accessibilityIdentifier("bruch-starthilfe")
+                    .id("bruch-starthilfe")
             }
         }
     }

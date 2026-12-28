@@ -687,7 +687,8 @@ private struct Stationsblatt: View {
                                 Label("Werkzeug öffnen", systemImage: "ruler")
                             }.accessibilityIdentifier("station-werkzeug")
                         }
-                        Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen)
+                        Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen,
+                                    tastatur: $schreibtEntwurf)
                         Group {
                             if s.werkstation {
                                 Text("Die einzelnen Schritte der Werkmappe bleiben im Heft, auch wenn du etwas änderst oder rückgängig machst. Freie Notizen und der Antworttext verschwinden beim Verlassen.")

@@ -588,6 +588,7 @@ struct LernreiseView: View {
                         }
                     }
             }.accessibilityHidden(phase != .active)
+            .writingToolsBehavior(.disabled)
             .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
         default:
             Button("Zurück zur Lernreise") { wiederholung = nil }
@@ -2324,7 +2325,7 @@ private struct Wiederleiste: View {
 private struct Reiseraster: Layout {
     let gross: Bool
     var minimum: CGFloat = 224
-    private let lücke: CGFloat = 12
+    private var lücke: CGFloat { 12 }
 
     private func zeilen(_ breite: CGFloat, _ felder: Subviews) -> (CGSize, [CGRect]) {
         let w = breite.isFinite ? max(breite, 1) : minimum

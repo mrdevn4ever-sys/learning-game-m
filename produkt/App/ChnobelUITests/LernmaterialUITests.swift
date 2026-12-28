@@ -269,9 +269,11 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bildweg-start-wort-englisch", app)
         XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
         tippe("bildweg-hilfe", app)
+        XCTAssertTrue(element("bildweg-hilfe", app).waitForNonExistence(timeout: 8))
         let tipp = finde("bildweg-hinweis", app).label
         XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
         tippe("bildweg-schliessen", app)
+        XCTAssertTrue(element("bildweg-schliessen", app).waitForNonExistence(timeout: 8))
 
         tippe("lernreise-kanton", app)
         XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
@@ -294,6 +296,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("bildweg-name-franzoesisch", app).label, "le chat")
         XCTAssertEqual(finde("bildweg-satz-franzoesisch", app).label, "Le chat dort dans le panier.")
         tippe("bildweg-schliessen", app)
+        XCTAssertTrue(element("bildweg-schliessen", app).waitForNonExistence(timeout: 8))
 
         tippe("lernreise-kanton", app)
         XCTAssertTrue(app.buttons["Luzern"].waitForExistence(timeout: 8))
@@ -1364,6 +1367,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-sport", app)
         tippe("sport-taktik", app)
         tippe("taktik-B1", app)
+        warteAufText("taktik-spur", "B2 → B1", app)
         tippe("taktik-pruefen", app)
         XCTAssertTrue(finde("taktik-antwort", app).label.contains("Freier Pass"))
         tippe("taktik-wechsel", app)
@@ -1372,11 +1376,14 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("taktik-listenanfang", app).exists)
         XCTAssertTrue(finde("taktik-B1", app).label.contains("Abwehr"))
         tippe("taktik-C2", app)
+        warteAufText("taktik-spur", "B2 → C2", app)
         tippe("taktik-C1", app)
+        warteAufText("taktik-spur", "B2 → C2 → C1", app)
         tippe("taktik-pruefen", app)
         XCTAssertTrue(finde("taktik-antwort", app).label.contains("Abwehr auf B1"))
         tippe("taktik-leeren", app)
         tippe("taktik-A2", app)
+        warteAufText("taktik-spur", "B2 → A2", app)
         tippe("taktik-pruefen", app)
         XCTAssertTrue(finde("taktik-vergleich", app).exists)
     }
@@ -2149,7 +2156,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-selbst", app)
         XCTAssertTrue(finde("frei-loesung", app).label.contains("«F»"))
         XCTAssertTrue(finde("frei-stand", app).label.contains("eigenen Vergleich"))
-        app.navigationBars.buttons.firstMatch.tap()
+        tippe("frei-themen", app)
+        XCTAssertTrue(element("frei-stand", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde(id, app).exists)
         tippe(id, app)
         XCTAssertTrue(finde("frei-start", app).exists)
         XCTAssertFalse(element("frei-stand", app).exists)
@@ -2523,7 +2532,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernsuche-suchen", app)
         XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Oxidation"))
         XCTAssertTrue(finde("wissen-quelle", app).label.contains("NASA"))
-        tippe("wissen-herkunft", app)
+        aufklappen("wissen-herkunft", app)
         let beleg = finde("wissen-beleg", app).label
         XCTAssertTrue(beleg.contains("Mars"))
         XCTAssertFalse(beleg.contains("https"))
@@ -2531,6 +2540,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("streifen-teil", app).label.contains("Mars"))
         tippe("streifen-schliessen", app)
         tippe("wissen-weiter-weltall-saturn", app)
+        warteAufText("wissen-text-warum", "Saturn", app)
+        XCTAssertTrue(element("wissen-beleg", app).waitForNonExistence(timeout: 8))
         XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Saturn"))
         XCTAssertFalse(element("wissen-beleg", app).exists)
         tippe("wissen-verlassen", app)
@@ -2660,7 +2671,8 @@ final class LernmaterialUITests: XCTestCase {
                 return
             }
             if !sichtbar.isEmpty {
-                if umgebung != nil && !knoten.identifier.isEmpty {
+                if umgebung != nil && !knoten.identifier.isEmpty &&
+                    art != .sheet && art != .scrollView && art != .collectionView && art != .table {
                     anker.append(knoten.identifier + "@" + String(Double(rahmen.minY.rounded())))
                 }
                 switch art {
@@ -3368,6 +3380,8 @@ final class LernmaterialUITests: XCTestCase {
         wertZiffer(1, app)
         XCTAssertFalse(element("wert-uebernehmen", app).exists)
         tippe("wert-schliessen", app)
+        XCTAssertTrue(element("wert-schliessen", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(element("wert-bestaetigen", app).waitForNonExistence(timeout: 8))
         XCTAssertEqual(finde("mess-eins", app).value as? String, "23:45")
         XCTAssertEqual(finde("mess-zwei", app).value as? String, "00:20")
 
@@ -4139,6 +4153,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bruch-beispiel-Zusammenzählen", app)
         tippe("bruch-start-nenner", app)
         XCTAssertTrue(finde("bruch-starthilfe", app).label.contains("grösseren Nenners"))
+        XCTAssertTrue(finde("bruch-frage", app).exists)
         eingeben("bruch-antwort", "7", app)
         tippe("bruch-pruefen", app)
         XCTAssertTrue(finde("bruch-hinweis", app).label.contains("zusammengezählt"))

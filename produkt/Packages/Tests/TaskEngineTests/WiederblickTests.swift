@@ -139,8 +139,15 @@ struct WiederblickTests {
                 if k != h.kanton || stufe != h.stufe { try schritt(&h, .profil(k, stufe)) }
                 for fach in [Reisefach.mathematik, .deutsch] {
                     let liste = Lernstation.angebot(k, stufe, fach: fach)
-                    let c = try #require(liste.first?.code)
-                    for z in schritte {
+                    let station = try #require(liste.first)
+                    let c = station.code
+                    var ablauf = schritte
+                    if station.hörtext {
+                        ablauf.insert(.hörtextAnfragen, at: 1)
+                        let wechsel = try #require(ablauf.firstIndex(of: .wechseln))
+                        ablauf.insert(.lesefassung, at: wechsel + 1)
+                    }
+                    for z in ablauf {
                         let j = fach == .deutsch ? h.deutschjournal : h.mathejournal
                         let id = j.nächste(k, c)
                         try schritt(&h, fach == .deutsch ? .deutschpaarV1(id, z) : .mathepaarV1(id, z))
@@ -174,10 +181,20 @@ struct WiederblickTests {
         #expect(p.punkte.map(\.weg) == [.station(code)])
         #expect(p.werkstätten == 1)
         try schritt(&h, .profil(.bern, 1), 90)
-        try schritt(&h, .profil(.luzern, 1), 120)
+        try schritt(&h, .profil(.luzern, 1), 95)
+        #expect(plan(h, 95).zeitUnklar)
+        #expect(plan(h, 95).werkstätten == 0)
+        // Der eigene Termin gilt wieder, sobald die Gerätezeit aufgeholt hat.
+        // Der Stationsabstand bleibt unklar.
         #expect(plan(h).zeitUnklar)
         #expect(plan(h).punkte.isEmpty)
+        #expect(plan(h).werkstätten == 1)
+        try schritt(&h, .werkstattzeitNeuV1, 96)
         #expect(plan(h).werkstätten == 0)
+        #expect(plan(h).zeitUnklar)
+        try schritt(&h, .werkstattV1(werk, .tag), 97)
+        #expect(plan(h, tag + 96).werkstätten == 0)
+        #expect(plan(h, tag + 97).werkstätten == 1)
     }
 
     @Test func keineFristBeiUeberlaufOderUnklaremZeitpunkt() throws {
