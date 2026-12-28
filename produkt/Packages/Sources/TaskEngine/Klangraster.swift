@@ -78,6 +78,18 @@ public struct Klangraster: Equatable, Sendable {
         return werte.count == 8 && werte.contains(where: { $0 != .pause }) ? werte : nil
     }
     public var verändert: Bool { folge != nil && folge != letzter?.felder }
+    public enum Lesestelle: Hashable, Sendable { case eingabe, vergleich, variante }
+
+    /// Ein anderer Ton innerhalb der Bearbeitung soll die Auswahl nicht verschieben.
+    /// Beim Wiedereinstieg ist kein voriger Bildschirminhalt bekannt.
+    public func lesestelle(nach vorher: Self?) -> Lesestelle? {
+        guard wahl != nil, !ausgelassen else { return nil }
+        if let vorher, vorher.bearbeitet == bearbeitet { return nil }
+        if bearbeitet { return .eingabe }
+        if variante != nil && (vorher == nil || vorher?.variante != variante) { return .variante }
+        return hinweis != nil ? .vergleich : nil
+    }
+
     public var hinweis: String? {
         guard !bearbeitet, let letzter else { return nil }
         return letzter.hinweis

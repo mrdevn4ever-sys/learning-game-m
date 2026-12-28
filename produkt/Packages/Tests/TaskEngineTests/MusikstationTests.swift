@@ -310,4 +310,44 @@ struct MusikstationTests {
             }
         }
     }
+
+    @Test func lesestellenBeiVergleichRueckkehrUndVarianteAnAllenMusikstationen() throws {
+        try #require(Lernstation.musik.count == 110)
+        for station in Lernstation.musik {
+            let motiv = try #require(station.motiv)
+            var r = try #require(Klangraster(motiv: motiv, versuch: 1))
+            #expect(r.lesestelle(nach: nil) == nil)
+            try schritt(&r, .zeichen)
+            try schritt(&r, .wählen(r.gleich))
+            #expect(r.lesestelle(nach: nil) == .eingabe)
+            let vorlage = r.spur(.vorlage)
+            for (i, ton) in vorlage.enumerated() {
+                let alt = r
+                try schritt(&r, .legen(i, ton))
+                #expect(r.lesestelle(nach: alt) == nil)
+            }
+            let vorAbgabe = r
+            try schritt(&r, .prüfen)
+            #expect(r.lesestelle(nach: vorAbgabe) == .vergleich)
+            #expect(r.lesestelle(nach: nil) == .vergleich)
+            let vergleich = r
+            let andererTon: Klangraster.Ton = vorlage[0] == .g ? .c : .g
+            try schritt(&r, .verbessern)
+            #expect(r.lesestelle(nach: vergleich) == .eingabe)
+            try schritt(&r, .legen(0, andererTon))
+            let vorRückkehr = r
+            try schritt(&r, .verwerfen)
+            #expect(r == vergleich)
+            #expect(r.lesestelle(nach: vorRückkehr) == .vergleich)
+            try schritt(&r, .abwandeln)
+            #expect(r.lesestelle(nach: vergleich) == .eingabe)
+            try schritt(&r, .legen(0, andererTon))
+            let vorSpeichern = r
+            try schritt(&r, .behalten)
+            #expect(r.lesestelle(nach: vorSpeichern) == .variante)
+            #expect(r.lesestelle(nach: nil) == .variante)
+            #expect(r.lesestelle(nach: r) == nil)
+            #expect(r.prüfungen == 1)
+        }
+    }
 }

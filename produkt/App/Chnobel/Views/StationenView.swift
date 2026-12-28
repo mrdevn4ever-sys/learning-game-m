@@ -643,6 +643,9 @@ private struct Stationsblatt: View {
                 guard fortsetzung else { return }
                 if beleg?.zweite == .verglichen { gehe(.zweitauftrag, proxy) }
                 else if beleg == nil && blatt.prüft { gehe(.frage, proxy) }
+                else if beleg == nil && !nurSichern, let ort = blatt.musik?.lesestelle(nach: nil) {
+                    proxy.scrollTo(ort, anchor: .top)
+                }
                 else if beleg == nil && blatt.tipps > 0 { gehe(.hilfe, proxy) }
             }
             .onDisappear { anhalten() }
@@ -654,14 +657,9 @@ private struct Stationsblatt: View {
             .onChange(of: werkzeugOffen) {
                 if werkzeugOffen { proxy.scrollTo("werk-anfang", anchor: .top) }
             }
-            .onChange(of: blatt.musik?.prüfungen) {
-                if blatt.musik?.hinweis != nil && !nurSichern && !blatt.prüft && beleg == nil {
-                    proxy.scrollTo("klang-vergleich", anchor: .center)
-                }
-            }
-            .onChange(of: blatt.musik?.variante) {
-                if blatt.musik?.variante != nil && !blatt.prüft && beleg == nil {
-                    proxy.scrollTo("klang-gesichert", anchor: .center)
+            .onChange(of: blatt.musik) { alt, neu in
+                if !nurSichern && !blatt.prüft && beleg == nil, let ort = neu?.lesestelle(nach: alt) {
+                    proxy.scrollTo(ort, anchor: .top)
                 }
             }
             .onChange(of: rasterStart) {
@@ -734,7 +732,7 @@ private struct Stationsblatt: View {
         if let musik = blatt.musik {
             abschnitte(.auftrag)
             KlangrasterView(r: musik, senden: { schritt in anhalten(); senden(.musik(schritt)) },
-                            spielen: spielen, stoppen: anhalten, meldung: meldung)
+                            spielen: spielen, stoppen: anhalten, meldung: meldung, fortsetzen: fortsetzung)
         }
         if let plan = blatt.plan {
             abschnitte(.auftrag)

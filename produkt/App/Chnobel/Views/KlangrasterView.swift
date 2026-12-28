@@ -11,10 +11,11 @@ struct KlangrasterView: View {
     let stoppen: () -> Void
     let meldung: String
     var rückblick = false
+    var fortsetzen = false
     @State private var platz: Int?
     @State private var schnell = false
     @Environment(\.dynamicTypeSize) private var schrift
-    @AccessibilityFocusState private var beiHinweis: Bool
+    @AccessibilityFocusState private var leseziel: Klangraster.Lesestelle?
     private var schlag: Int { platz ?? r.raster.firstIndex(of: nil) ?? 0 }
     private var spalten: [GridItem] {
         Array(repeating: GridItem(.flexible(minimum: 44), spacing: 6), count: schrift.isAccessibilitySize ? 2 : 4)
@@ -39,7 +40,12 @@ struct KlangrasterView: View {
             }
         }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
             .background(.background, in: RoundedRectangle(cornerRadius: 18))
-            .onChange(of: r.prüfungen) { beiHinweis = true }
+            .onAppear {
+                if fortsetzen && !rückblick { leseziel = r.lesestelle(nach: nil) }
+            }
+            .onChange(of: r) { alt, neu in
+                if !rückblick, let ort = neu.lesestelle(nach: alt) { leseziel = ort }
+            }
     }
 
     @ViewBuilder private var archiv: some View {
@@ -116,6 +122,10 @@ struct KlangrasterView: View {
         Text("Von tief nach hoch · C, D, E, F, G. Der Strich ist eine Pause. Jede Zeile im Tonbild dauert vier Schläge.")
         if r.bearbeitet {
             Text("Wähle einen Schlag und setze darunter einen Ton oder eine Pause. Danach springt die Auswahl weiter.")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("klang-eingabe")
+                .accessibilityFocused($leseziel, equals: .eingabe)
+                .id(Klangraster.Lesestelle.eingabe)
             tasten
         } else if let f = r.folge {
             notation("Mein Raster", f)
@@ -124,8 +134,9 @@ struct KlangrasterView: View {
         if r.bearbeitet { abgeben }
         if let hinweis = r.hinweis {
             Text(hinweis).font(.headline).accessibilityIdentifier("klang-hinweis")
-                .accessibilityFocused($beiHinweis)
-                .id("klang-vergleich")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityFocused($leseziel, equals: .vergleich)
+                .id(Klangraster.Lesestelle.vergleich)
             Button("Im Raster verbessern") { platz = 0; senden(.verbessern) }
                 .accessibilityIdentifier("klang-verbessern")
             Button("Eine eigene Variante erfinden") { platz = 0; senden(.abwandeln) }
@@ -137,7 +148,8 @@ struct KlangrasterView: View {
     @ViewBuilder private var variante: some View {
         if let töne = r.variante {
             Text("Gespeicherte Variante").font(.headline).accessibilityAddTraits(.isHeader)
-                .id("klang-gesichert")
+                .accessibilityFocused($leseziel, equals: .variante)
+                .id(Klangraster.Lesestelle.variante)
             notation("Variante", töne)
             Button("Variante abspielen") { spielen(nil, schnell, true) }
                 .accessibilityIdentifier("klang-variante")

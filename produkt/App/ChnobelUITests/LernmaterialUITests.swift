@@ -1096,7 +1096,17 @@ final class LernmaterialUITests: XCTestCase {
         let hinweis = element("klang-hinweis", app)
         XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
         XCTAssertTrue(hinweis.label.contains("Töne passen"))
-        XCTAssertTrue(app.frame.intersects(hinweis.frame), "Der Vergleich muss ohne Wischen sichtbar sein")
+        sichtbarerAnfang("klang-hinweis", app)
+        tippe("klang-verbessern", app)
+        XCTAssertTrue(element("klang-eingabe", app).waitForExistence(timeout: 8))
+        sichtbarerAnfang("klang-eingabe", app)
+        tippe("klang-ton-G", app)
+        XCTAssertTrue(finde("klang-feld-0", app).wait(for: \.label, toEqual: "Schlag 1, G", timeout: 8))
+        tippe("klang-zurueck", app)
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
+        XCTAssertTrue(hinweis.label.contains("Töne passen"))
+        sichtbarerAnfang("klang-hinweis", app)
+        XCTAssertTrue(finde("klang-bild-Mein Raster", app).label.contains("1 C"))
         tippe("klang-erfinden", app)
         tippe("klang-ton-G", app)
         XCTAssertTrue(finde("klang-feld-0", app).wait(for: \.label, toEqual: "Schlag 1, G", timeout: 8))
@@ -2201,6 +2211,14 @@ final class LernmaterialUITests: XCTestCase {
             }
         }
 
+        var textanfangSichtbar: Bool {
+            guard let ziel, let bereich, ziel.width > 0, ziel.height > 0 else { return false }
+            let ausschnitt = bereich.intersection(seite ?? fenster).intersection(fenster)
+            let anfang = CGRect(x: ziel.minX, y: ziel.minY, width: ziel.width, height: min(24, ziel.height))
+            return ausschnitt.insetBy(dx: -1, dy: -1).contains(anfang)
+                && !sperren.contains(where: { $0.insetBy(dx: 3, dy: 3).intersects(anfang) })
+        }
+
         // Nutze einen zusammenhängenden freien Streifen am Rand. Beim
         // Drehen, Einblenden der Tastatur oder Öffnen eines weiteren Blatts
         // werden alle Koordinaten aus einem neuen Schnappschuss bestimmt.
@@ -2240,6 +2258,16 @@ final class LernmaterialUITests: XCTestCase {
             von.press(forDuration: 0.05, thenDragTo: bis, withVelocity: .fast, thenHoldForDuration: 0.12)
             return true
         }
+    }
+
+    @MainActor private func sichtbarerAnfang(_ id: String, _ app: XCUIApplication,
+                                             file: StaticString = #filePath, line: UInt = #line) {
+        guard let bild = try? app.snapshot() else {
+            XCTFail("Kein Bildschirminhalt für " + id, file: file, line: line)
+            return
+        }
+        XCTAssertTrue(Scrollbild(bild, id: id, nachLabel: false).textanfangSichtbar,
+                      id + " muss ohne Wischen im Blatt lesbar sein", file: file, line: line)
     }
 
     // Bei fehlendem Ziel zunächst weitere Listenzeilen laden, dann in die
