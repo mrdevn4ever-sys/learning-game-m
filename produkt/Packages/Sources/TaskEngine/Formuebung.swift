@@ -22,10 +22,14 @@ public struct Formübung: Equatable, Sendable, Identifiable {
                   (1...70).contains(eintrag.passt.count), (1...70).contains(eintrag.anders.count),
                   eintrag.passt != eintrag.anders else { return [:] }
             let auswahl = [eintrag.passt, eintrag.anders]
-            for w in auswahl {
-                if case .erkannt = f.prüfen(w) { return [:] }
-                if let n = Freifrage.norm(w, f.art), Antwortspur.formfrage(n, für: f.id) != nil { return [:] }
-            }
+            // Die numerische Prüfung hat auch für jede beliebige andere
+            // ganze Zahl einen Befund. Nur die in dieser Aufgabe konkret
+            // aufgeführten Antworten sind für das neue Beispiel gesperrt.
+            guard let v = Antwortspur.vorgaben[f.id] else { return [:] }
+            let wörter = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
+            let belegt = Set(wörter.compactMap { Freifrage.norm($0, f.art) })
+            guard auswahl.compactMap({ Freifrage.norm($0, f.art) }).allSatisfy({ !belegt.contains($0) })
+            else { return [:] }
             guard (auswahl + [eintrag.frage, eintrag.grund]).allSatisfy({
                 $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) &&
                 !$0.contains("://") && !$0.contains("@") && !$0.contains("\n") && !$0.contains("\r")

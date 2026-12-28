@@ -36,7 +36,15 @@ struct FormuebungTests {
                 let v = try #require(Formübung.beispiele[f.id])
                 #expect(v.auftrag == f.frage && v.format == f.format && v.frage != f.frage)
                 for text in [v.passt, v.anders] {
-                    if case .erkannt = f.prüfen(text) { Issue.record("Beispiel enthält Eintrag zu \(f.id)") }
+                    if f.art == .zahl, let n = Int(text) {
+                        let passend = try #require(Antwortspur.vorgaben[f.id])
+                        #expect(!(passend.passend + passend.abweichend).compactMap { Int($0) }.contains(n))
+                        let abgabe = try befund(f, text)
+                        #expect(!abgabe.passt)
+                        #expect(f.prüfschritt(abgabe) == "Prüfe noch einmal die gesuchte Grösse und deine Zahl.")
+                    } else if case .erkannt = f.prüfen(text) {
+                        Issue.record("Beispiel enthält Eintrag zu \(f.id)")
+                    }
                 }
                 for getauscht in [false, true] {
                     for i in 0...1 {
@@ -167,6 +175,21 @@ struct FormuebungTests {
         let e = try weiter(&h, d, .formhilfeV1)
         #expect(!r.gilt(auf: c) && !r.gilt(auf: e))
         #expect(!d.formhilfe && d.abgaben.isEmpty)
+    }
+
+    @Test func andereZahlenErlaubenAberVorgegebeneWerteAuchMitNullenSperren() throws {
+        let roh = try #require(JSONSerialization.jsonObject(with: Data(Formübung.inhalt.utf8)) as? [[String: String]])
+        let f = try #require(Freifrage.finden(ziel))
+        #expect(roh[0]["abschnitt"] == f.id)
+        for (zahl, zulässig) in [("0001", false), ("0005", false), ("3", true), ("9999", true)] {
+            var neu = roh
+            neu[0]["passt"] = zahl
+            let daten = try JSONSerialization.data(withJSONObject: neu)
+            let probe = Formübung.lesen(String(decoding: daten, as: UTF8.self))
+            #expect(probe.count == (zulässig ? 147 : 0))
+            let b = try befund(f, zahl)
+            #expect(b.passt == (zahl == "0001"))
+        }
     }
 
     @Test func ungueltigeVorlageSperrtNurDasFormbeispiel() throws {
