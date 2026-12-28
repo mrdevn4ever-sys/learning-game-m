@@ -3,7 +3,7 @@ import Testing
 import TaskEngine
 
 struct HausblattTests {
-    @Test func verbzusatzGehörtZumSelbenSatzUndIstKeineOrtsangabe() {
+    @Test func verbzusatzGehoertZumSelbenSatzUndIstKeineOrtsangabe() {
         #expect(Auftragswort.ideen("Zähle die Bücher auf dem Tisch.").isEmpty)
         #expect(Auftragswort.ideen("Fasse den Ball. Arbeitet zusammen.").isEmpty)
         #expect(Auftragswort.ideen("Zählt bis zehn! Auf die Plätze.").isEmpty)

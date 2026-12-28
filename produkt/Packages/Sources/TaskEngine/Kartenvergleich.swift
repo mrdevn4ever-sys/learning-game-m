@@ -80,6 +80,11 @@ public struct Kartenvergleich: Equatable, Sendable {
         let dazu = ["flaeche-rechteck": ["Fläche", "Flächeninhalt", "Rechteckfläche"],
                     "flaeche-rand": ["Umfang eines Rechteckes"],
                     "saiten-geige": ["Geige"], "zeichen-ende": ["Punkt"]]
+        // «mit Adjektiven», «mit Namenwörtern» und ähnliche Dativformen
+        // sind auf die folgenden bekannten Mehrzahlen begrenzt.
+        let mitN: Set<String> = ["Substantive", "Namenwörter", "Tunwörter", "Adjektive", "Wiewörter",
+            "Eigenschaftswörter", "Wortstämme", "Grundwörter", "Bestimmungswörter", "Gegenteile",
+            "Antonyme", "Gegenwörter", "Stellenwerte", "Kreismittelpunkte"]
         for k in Wissensbibliothek.karten {
             eintragen(k.titel, k)
             for b in k.begriffe where !b.hasSuffix("?") {
@@ -89,7 +94,10 @@ public struct Kartenvergleich: Equatable, Sendable {
                 }
             }
             for b in dazu[k.id] ?? [] { eintragen(b, k) }
-            for b in Wissenskarte.wortformen[k.id] ?? [] { eintragen(b, k) }
+            for b in Wissenskarte.wortformen[k.id] ?? [] {
+                eintragen(b, k)
+                if mitN.contains(b) { eintragen(b + "n", k) }
+            }
             if k.id.hasPrefix("rund-") { eintragen("Kreis", k) }
             if k.id.hasPrefix("zahlen-") { eintragen("Zahlen", k) }
             if ["natur-verdunstung", "natur-kondensation", "natur-regen"].contains(k.id) {

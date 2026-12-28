@@ -64,14 +64,13 @@ struct KlangrasterView: View {
     }
 
     @ViewBuilder private var vergleich: some View {
-        Label("Acht Schläge", systemImage: "music.note.list")
-            .font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text("Beginne leise. " + Klangraster.frage)
         Text(Klangraster.zeichenhilfe).font(.callout)
         ForEach(Klangraster.Spur.allCases, id: \.rawValue) { s in
             Button { spielen(s, false, false) } label: {
                 Label(s.rawValue + " · \(s.tempo) Schläge pro Minute", systemImage: "play.fill")
-                    .frame(minHeight: 44, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
             }.accessibilityIdentifier("klang-spielen-" + s.rawValue)
             if let töne = r.bild(s) { notation(s.rawValue, töne) }
         }

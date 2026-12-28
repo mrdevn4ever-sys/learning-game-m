@@ -570,7 +570,7 @@ private struct Stationsblatt: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee }
+    private enum Ort: Hashable { case start, klang, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee }
     private var s: Lernstation { blatt.station }
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
@@ -649,6 +649,11 @@ private struct Stationsblatt: View {
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
                         .accessibilityIdentifier("station-titel-" + s.code)
                     if !nurSichern {
+                        if beleg == nil, !blatt.prüft, let musik = blatt.musik, !musik.ausgelassen {
+                            Button { gehe(.klang, proxy) } label: {
+                                Label("Zum Klangraster", systemImage: "music.note.list").frame(minHeight: 44)
+                            }.accessibilityIdentifier("station-zum-klang")
+                        }
                         if s.musikstation && beleg != nil {
                             Button("Rückmeldung und zweite Aufgabe hören") { nachspielen(gelesen, .deutsch) }
                             Button("Ton stoppen") { anhalten() }
@@ -818,6 +823,12 @@ private struct Stationsblatt: View {
         }
         if let musik = blatt.musik {
             abschnitte(.auftrag)
+            if !musik.ausgelassen {
+                Label("Acht Schläge", systemImage: "music.note.list")
+                    .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($fokus, equals: .klang).id(Ort.klang)
+                    .accessibilityIdentifier("station-klang-anfang")
+            }
             KlangrasterView(r: musik, senden: { schritt in anhalten(); senden(.musik(schritt)) },
                             spielen: spielen, stoppen: anhalten, meldung: meldung, fortsetzen: fortsetzung)
         }

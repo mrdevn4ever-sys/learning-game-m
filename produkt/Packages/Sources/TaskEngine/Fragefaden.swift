@@ -149,7 +149,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
 
     /// Ein vollständiger Satz darf eine Höflichkeitsform haben. Keine Suche
     /// nach enthaltenen Teilfragen und keine Entfernung einer Verneinung.
-    private static func kern(_ text: String) -> [String] {
+    fileprivate static func kern(_ text: String) -> [String] {
         var teile = Lernsuche.teile(text)
         if teile.first == "bitte" { teile.removeFirst() }
         if teile.last == "bitte" { teile.removeLast() }
@@ -446,7 +446,18 @@ public extension Lernsuche {
         public init?(_ blatt: Hausblatt, in suche: Lernsuche) {
             guard blatt.hinweis == nil, blatt.kanton == suche.ort, blatt.klasse == suche.klasse,
                   !blatt.auftrag.isEmpty else { return nil }
-            let antwort = suche.auskunft(blatt.auftrag)
+            var antwort = suche.auskunft(blatt.auftrag)
+            // Eine höfliche Einleitung darf zur selben Karte nicht andere
+            // Begleitbilder oder Belegstellen liefern. Erst die ganze Eingabe
+            // prüfen, dann nur einen genau passenden Katalogbegriff einsetzen.
+            if let f = antwort.faden, f.sicht == .kurz, let k = f.karte {
+                let kern = Wissenskarte.kern(blatt.auftrag)
+                if kern != Lernsuche.teile(blatt.auftrag),
+                   let wort = k.begriffe.first(where: { Lernsuche.teile($0) == kern }) {
+                    let direkt = suche.auskunft(wort)
+                    if direkt.faden == f { antwort = direkt }
+                }
+            }
             switch antwort.antwort {
             case .gefunden, .nachfragen, .unbekannt, .ähnlich: break
             default: return nil

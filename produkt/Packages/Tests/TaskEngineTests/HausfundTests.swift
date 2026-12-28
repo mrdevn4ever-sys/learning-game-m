@@ -11,7 +11,7 @@ struct HausfundTests {
         return b
     }
 
-    @Test func alleBegründungenUndGegenbeispieleBleibenAnIhrerQuelle() throws {
+    @Test func alleBegruendungenUndGegenbeispieleBleibenAnIhrerQuelle() throws {
         try #require(Wissensbibliothek.karten.count == 120)
         for k in Wissensbibliothek.karten {
             for frage in [k.frage, k.irrtum] {
@@ -43,7 +43,7 @@ struct HausfundTests {
         #expect(anzahl == 240)
     }
 
-    @Test func blüteIstNurInGanzenSachfragenUnbedenklich() throws {
+    @Test func blueteIstNurInGanzenSachfragenUnbedenklich() throws {
         for text in ["Was ist eine Blüte?", "Wie hilft eine Biene einer Blüte bei der Bestäubung?",
                      "Müssen Bienen jede Blüte bestäuben?", "Erklär mir bitte, was ist eine Blüte?"] {
             let b = blatt(text)
@@ -96,7 +96,7 @@ struct HausfundTests {
         #expect(!stelle.stellen.isEmpty)
     }
 
-    @Test func wortformenFürBegriffeUndVergleich() throws {
+    @Test func wortformenFuerBegriffeUndVergleich() throws {
         #expect(Wissenskarte.wortformen.values.flatMap { $0 }.count == 32)
         for (id, formen) in Wissenskarte.wortformen {
             for wort in formen {
@@ -108,9 +108,19 @@ struct HausfundTests {
         let p = try #require(fund.vergleich)
         #expect(p.erste.map(\.id) == ["wortart-verb"])
         #expect(p.zweite.map(\.id) == ["wortart-adjektiv"])
+        for (wort, id) in [("Substantiven", "wortart-nomen"), ("Namenwörtern", "wortart-nomen"),
+                           ("Tunwörtern", "wortart-verb"), ("Adjektiven", "wortart-adjektiv"),
+                           ("Wiewörtern", "wortart-adjektiv"), ("Eigenschaftswörtern", "wortart-adjektiv"),
+                           ("Wortstämmen", "wortbau-stamm"), ("Grundwörtern", "wortbau-grundwort"),
+                           ("Bestimmungswörtern", "wortbau-grundwort"), ("Gegenteilen", "sinn-gegenteil"),
+                           ("Antonymen", "sinn-gegenteil"), ("Gegenwörtern", "sinn-gegenteil"),
+                           ("Stellenwerten", "zahlen-buendel"), ("Kreismittelpunkten", "rund-kreis")] {
+            let paar = try #require(Self.lu.auskunft("Vergleiche Mond mit " + wort).vergleich)
+            #expect(paar.zweite.map(\.id) == [id], "\(wort)")
+        }
     }
 
-    @Test func keineUnbestätigteRechtschreibkorrekturOderFalscheWarumFrage() throws {
+    @Test func keineUnbestaetigteRechtschreibkorrekturOderFalscheWarumFrage() throws {
         for (text, ziel) in [("Warum leuchtet die Sone?", "Warum leuchtet die Sonne?"),
                              ("Wieso entstehen Wolkne?", "Warum entstehen Wolken?"),
                              ("Weshalb entstehen Wolkne?", "Warum entstehen Wolken?")] {

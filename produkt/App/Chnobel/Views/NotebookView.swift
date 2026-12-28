@@ -7,15 +7,22 @@ struct NotebookView: View {
     @Bindable var session: NotebookSession
     @State private var showingReport = false
     @State private var confirmingReset = false
+    @AccessibilityFocusState private var tastaturFokus: Bool
 
     var body: some View {
-        // Bericht und Heft teilen dieselbe Sitzung. Der Seitenwechsel
-        // benötigt keine zweite Präsentation eines iPad-Blatts nach dem Drehen.
-        Group {
+        // Beim Wechsel behält der Ziffernblock seine Geometrie. Der
+        // verdeckte Teil bekommt weder Anschläge noch VoiceOver-Fokus.
+        ZStack {
+            blatt
+                .disabled(showingReport)
+                .allowsHitTesting(!showingReport)
+                .accessibilityHidden(showingReport)
+                .opacity(showingReport ? 0 : 1)
             if showingReport {
-                ReportView(session: session) { showingReport = false }
-            } else {
-                blatt
+                ReportView(session: session) {
+                    showingReport = false
+                    tastaturFokus = true
+                }
             }
         }
         .tint(.indigo)
@@ -88,7 +95,10 @@ struct NotebookView: View {
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                NumberPadView(session: session) { showingReport = true }
+                NumberPadView(session: session, titelFokus: $tastaturFokus) {
+                    tastaturFokus = false
+                    showingReport = true
+                }
             }
         }
         .confirmationDialog("Aktuelle synthetische Seite ersetzen?", isPresented: $confirmingReset, titleVisibility: .visible) {

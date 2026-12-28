@@ -3,6 +3,7 @@ import SwiftUI
 @MainActor
 struct NumberPadView: View {
     @Bindable var session: NotebookSession
+    let titelFokus: AccessibilityFocusState<Bool>.Binding
     let berichtÖffnen: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -14,6 +15,7 @@ struct NumberPadView: View {
         VStack(spacing: 8) {
             HStack {
                 Text("Ziffernblock").font(.headline).accessibilityIdentifier("number-pad-title")
+                    .accessibilityFocused(titelFokus)
                 Spacer(minLength: 4)
                 Button(action: berichtÖffnen) {
                     Label("Bericht", systemImage: "list.bullet.rectangle")
@@ -30,14 +32,20 @@ struct NumberPadView: View {
                     .font(.title3.monospacedDigit()).accessibilityIdentifier("answer-draft")
             }
             layout {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
-                    ForEach(1...9, id: \.self) { digit in digitButton(digit) }
-                    Button(action: session.deleteDigit) {
-                        Image(systemName: "delete.left").frame(maxWidth: .infinity, minHeight: 48)
-                    }.accessibilityLabel("Letzte Ziffer löschen").accessibilityIdentifier("digit-delete")
-                    digitButton(0)
-                    Button("Leeren", action: session.clearDigits)
-                        .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("digit-clear")
+                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                    ForEach(0..<3, id: \.self) { zeile in
+                        GridRow {
+                            ForEach(1...3, id: \.self) { spalte in digitButton(zeile * 3 + spalte) }
+                        }
+                    }
+                    GridRow {
+                        Button(action: session.deleteDigit) {
+                            Image(systemName: "delete.left").frame(maxWidth: .infinity, minHeight: 48)
+                        }.accessibilityLabel("Letzte Ziffer löschen").accessibilityIdentifier("digit-delete")
+                        digitButton(0)
+                        Button("Leeren", action: session.clearDigits)
+                            .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("digit-clear")
+                    }
                 }.buttonStyle(.bordered)
                 .disabled(session.state.isClosed)
                 Button(action: session.submit) {

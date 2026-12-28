@@ -1733,6 +1733,8 @@ final class LernmaterialUITests: XCTestCase {
         let app = start()
         tippe("lernreise-musik", app)
         tippe("station-vorschlag", app)
+        tippe("station-zum-klang", app)
+        sichtbarerAnfang("station-klang-anfang", app)
         tippe("klang-spielen-Vorlage", app)
         let meldung = finde("klang-status", app)
         let fertig = NSPredicate(format: "label CONTAINS 'gestartet' OR label CONTAINS 'konnte nicht starten'")
