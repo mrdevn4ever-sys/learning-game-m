@@ -60,6 +60,7 @@ public struct Lernreise: Equatable, Sendable {
         case zielwegV1(Zielkennung, Zielweg.Schritt)
         case bildwegV1(Reisekanton, Int, Int, Bildheft.Zug)
         case medienlaborV1(String, Int, Laborjournal.Schritt)
+        case forschenV1(Forscherjournal.Kennung, Int, Forscherjournal.Zug)
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case deutschpaarV1(Paarjournal.Kennung, Paarjournal.Schritt)
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
@@ -104,6 +105,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var jahresmappe = Jahresmappe()
     public private(set) var zieljournal = Zieljournal()
     public private(set) var laborjournal = Laborjournal()
+    public private(set) var forschen = Forscherjournal()
     public private(set) var sprache = Sprachjournal()
     public private(set) var deutschjournal = Paarjournal(fach: .deutsch)
     public private(set) var mathejournal = Mathejournal()
@@ -211,6 +213,9 @@ public struct Lernreise: Equatable, Sendable {
             guard case .legewegV1 = aktion else { return false }
         }
         switch aktion {
+        case .forschenV1(let id, let nr, let zug):
+            guard runde == nil, forschen.anwenden(id, nr, zug, kanton: kanton, klasse: stufe, zeit: zeit)
+                else { return false }
         case .spracheV1(let ort, let klasse, let nummer, let inhalt):
             guard runde == nil, ort == kanton, klasse == stufe,
                   sprache.eintragen(inhalt, ort: ort, klasse: klasse, nummer: nummer, zeit: zeit) else { return false }
@@ -410,6 +415,7 @@ public struct Lernreise: Equatable, Sendable {
         deutschjournal.gerätezeit(zeit)
         mathejournal.gerätezeit(zeit)
         stationen.gerätezeit(zeit)
+        forschen.gerätezeit(zeit)
         sprache.gerätezeit(zeit)
         spätesteGerätezeit = max(spätesteGerätezeit, zeit)
         schritte.append(Schritt(aktion: aktion, zeit: zeit, karte: vor))

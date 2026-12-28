@@ -10,6 +10,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case ziel(Zielkennung)
         case frei(Freiheft.Kennung)
         case jahr(Jahresmappe.Kennung)
+        case forschen(Forscherjournal.Kennung)
         case deutschpaar(Paarjournal.Kennung)
         case mathepaar(Mathejournal.Kennung)
         case station(Stationsjournal.Kennung, Reisefach)
@@ -31,6 +32,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case .ziel(let k): "ziel-\(k.ziel)-\(k.teil.rawValue)-\(k.nummer)"
         case .frei(let k): "frei-" + k.id
         case .jahr(let k): "jahr-" + k.id
+        case .forschen(let k): "forschen-\(kanton.rawValue)-\(k.fallID)-\(k.nummer)"
         case .deutschpaar(let k): "deutschpaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .mathepaar(let k): "mathepaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .station(let k, _): "station-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
@@ -45,6 +47,7 @@ enum Unterbruch: Hashable, Sendable {
     case runde(Int), tag(Reisekanton, Int), bild(Reisekanton, Int)
     case ausflug(Reisekanton, Int)
     case ziel(Zielkennung), frei(Reisekanton, String), jahr(Reisekanton, String)
+    case forschen(Reisekanton, String)
     case deutschpaar(Reisekanton, String)
     case mathepaar(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
@@ -96,6 +99,13 @@ extension Lernreise {
             unterbrüche[.frei(kanton, id.ziel)] = freistelle(id)
         case .jahresauftragV1(let id, _):
             unterbrüche[.jahr(kanton, id.aufgabe)] = jahresstelle(id)
+        case .forschenV1(let id, _, _):
+            let key = Unterbruch.forschen(kanton, id.fallID)
+            guard let b = forschen.letzter(kanton, id.fallID), !b.fertig else {
+                unterbrüche[key] = nil
+                return
+            }
+            unterbrüche[key] = stelle(.forschen(b.id), "Forscherfall · " + b.runde.fall.titel, b.hinweis)
         case .deutschpaarV1(let id, _):
             unterbrüche[.deutschpaar(kanton, id.code)] = deutschjournal.blatt(kanton, id.code).map {
                 let art = Deutschvertiefung.finden(id.code)?.bereich ?? "Deutsch"

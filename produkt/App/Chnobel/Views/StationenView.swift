@@ -12,6 +12,7 @@ struct StationenView: View {
     var startpaar: Paarjournal.Kennung? = nil
     @State private var paarcode: String?
     @State private var paare = false
+    @State private var forscherliste = false
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var vorgemerkt: Stationsjournal.Kennung?
@@ -94,6 +95,10 @@ struct StationenView: View {
                     }
                 }
             }
+        }
+        .sheet(isPresented: $forscherliste) {
+            Forscherliste(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar, fach: .nmg,
+                          senden: senden)
         }
         .task {
             guard themen == nil else { return }
@@ -425,6 +430,9 @@ struct StationenView: View {
             }
             if fach == .nmg {
                 Section("Entdecken und festhalten") {
+                    Button { forscherliste = true } label: {
+                        Label("Forscherfälle mit Lernstand", systemImage: "magnifyingglass.circle")
+                    }.accessibilityIdentifier("nmg-forscherliste")
                     NavigationLink {
                         Sachlexikon(klasse: heft.stufe)
                     } label: {

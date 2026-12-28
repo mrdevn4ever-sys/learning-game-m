@@ -2,7 +2,7 @@ import Foundation
 
 /// Die Beobachtung ist ein vorgegebenes Stück der Geschichte.
 /// Daraus folgt keine Aussage über einen selbst ausgeführten Versuch.
-public struct Forscherfall: Decodable, Sendable, Identifiable {
+public struct Forscherfall: Decodable, Sendable, Identifiable, Equatable {
     public let id, code, titel, ziel, vorwissen, einstieg, frage: String
     public let klasse, passend, grund, folgeindex: Int
     public let vermutungen, gruende, folgeideen: [String]
@@ -22,7 +22,7 @@ public struct Forscherfall: Decodable, Sendable, Identifiable {
     }
 }
 
-public struct Forscherrunde: Sendable {
+public struct Forscherrunde: Sendable, Equatable {
     public enum Schritt: Sendable { case vermuten, beobachten, vergleichen, übertragen, rückblick }
     public enum Spur: Sendable {
         case ohneVermutung, beibehalten, geändert, nachErklärung

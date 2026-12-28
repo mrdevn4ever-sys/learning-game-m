@@ -13,7 +13,64 @@ struct ForscherView: View {
     private enum Ziel: Hashable { case oben, hinweis, erklaerung }
     private var fall: Forscherfall { runde.fall }
 
-    init(_ fall: Forscherfall) { _runde = State(initialValue: Forscherrunde(fall)) }
+    private let blatt: Forscherjournal.Blatt?
+    private let senden: ((Forscherjournal.Zug) -> Void)?
+    private let erneut: (() -> Void)?
+
+    init(_ fall: Forscherfall) {
+        _runde = State(initialValue: Forscherrunde(fall))
+        blatt = nil
+        senden = nil
+        erneut = nil
+    }
+
+    init(blatt: Forscherjournal.Blatt, senden: @escaping (Forscherjournal.Zug) -> Void,
+         erneut: @escaping () -> Void) {
+        self.blatt = blatt
+        self.senden = senden
+        self.erneut = erneut
+        _runde = State(initialValue: blatt.runde)
+    }
+
+    private func übernehmen(_ b: Forscherjournal.Blatt, _ scroll: ScrollViewProxy) {
+        let alt = runde
+        runde = b.runde
+        if alt.schritt == .beobachten && runde.schritt == .beobachten {
+            // Nur in der sichtbaren Ansicht behalten. Die noch nicht
+            // verglichene Wahl ist kein gespeicherter erster Vergleich.
+            if let i = alt.idee { runde.deuten(i) }
+            if let g = alt.grund { runde.begründen(g) }
+        }
+        if runde.schritt != alt.schritt { zeigen(.oben, scroll) }
+        else if runde.hilfen > alt.hilfen { zeigen(.hinweis, scroll) }
+        else { zeigen(.erklaerung, scroll) }
+    }
+
+    private func ausführen(_ zug: Forscherjournal.Zug, _ scroll: ScrollViewProxy) {
+        guard phase == .active else { return }
+        vorlesen.stoppe()
+        if let senden {
+            senden(zug)
+            return
+        }
+        // Die frei zugänglichen Beispiele im Lernmaterial bleiben flüchtig.
+        switch zug {
+        case .aufdecken: runde.aufdecken()
+        case .hilfe:
+            runde.helfen()
+            zeigen(.hinweis, scroll)
+            return
+        case .erklärung, .folgehilfe:
+            runde.erklären()
+            zeigen(.erklaerung, scroll)
+            return
+        case .vergleichen: runde.vergleichen()
+        case .überdenken: runde.überdenken()
+        case .weiter: runde.weiter()
+        case .übertragen(let i): runde.übertragen(i)
+        }
+        zeigen(.oben, scroll)
+    }
 
     private var schritt: String {
         switch runde.schritt {
@@ -32,6 +89,12 @@ struct ForscherView: View {
                     Text(schritt).font(.headline).foregroundStyle(.secondary)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .oben).id(Ziel.oben)
+                    if blatt != nil {
+                        Text("Forscherfälle · Im Heft ab dem Aufdecken").font(.callout)
+                        Text(fall.ziel).font(.headline)
+                    } else {
+                        Text("Übung ohne Eintrag im Heft").font(.callout)
+                    }
                     if gesucht && stimme == nil {
                         Text("Keine passende Stimme gefunden. Du kannst mit jemandem zusammen lesen.").font(.callout)
                     } else if tonFehlt { Tonhinweis() }
@@ -45,6 +108,9 @@ struct ForscherView: View {
                 }
                 .font(.title3).frame(maxWidth: 660, alignment: .leading)
                 .padding(20).frame(maxWidth: .infinity)
+            }
+            .onChange(of: blatt?.schritte) {
+                if let blatt { übernehmen(blatt, scroll) }
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
@@ -72,7 +138,7 @@ struct ForscherView: View {
         wahl(fall.vermutungen, runde.vermutung, "vermuten") { i in
             runde.vermuten(runde.vermutung == i ? nil : i)
         }
-        Button("Aufdecken") { runde.aufdecken(); zeigen(.oben, scroll) }
+        Button("Aufdecken") { ausführen(.aufdecken(runde.vermutung), scroll) }
             .buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("forschen-aufdecken")
     }
 
@@ -84,9 +150,8 @@ struct ForscherView: View {
         }
         if runde.hilfen < 2 {
             Button(runde.hilfen == 0 ? "Gib mir einen Tipp" : "Zeig mir einen anderen Weg") {
-                runde.helfen()
-                zeigen(.hinweis, scroll)
-            }.frame(minHeight: 44)
+                ausführen(.hilfe(runde.hilfen + 1), scroll)
+            }.frame(minHeight: 44).accessibilityIdentifier("forschen-hilfe")
         }
         if runde.hilfen > 0 {
             karte("Tipp", fall.hilfe + (runde.hilfen > 1 ? "\n\n" + fall.darstellung : ""))
@@ -97,7 +162,9 @@ struct ForscherView: View {
         wahl(fall.vermutungen, runde.idee, "deuten") { runde.deuten($0) }
         Text("Welcher Grund spricht am stärksten dafür?").font(.headline)
         wahl(fall.gruende, runde.grund, "begruenden") { runde.begründen($0) }
-        Button("Idee und Grund vergleichen") { runde.vergleichen(); zeigen(.oben, scroll) }
+        Button("Idee und Grund vergleichen") {
+            if let i = runde.idee, let g = runde.grund { ausführen(.vergleichen(i, g), scroll) }
+        }
             .buttonStyle(.borderedProminent).controlSize(.large)
             .disabled(runde.idee == nil || runde.grund == nil)
             .accessibilityIdentifier("forschen-vergleichen")
@@ -113,12 +180,11 @@ struct ForscherView: View {
             if wert.hilfen > 0 { Text("Vor diesem Vergleich war eine Hilfe geöffnet.") }
             if wert.abgleich != .beides {
                 Button("Mit Hilfe noch einmal überlegen") {
-                    runde.überdenken()
-                    zeigen(.oben, scroll)
-                }.buttonStyle(.borderedProminent).controlSize(.large)
+                    ausführen(.überdenken, scroll)
+                }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("forschen-nochmal")
             }
             erklärung(scroll)
-            Button("Einen neuen Fall lösen") { runde.weiter(); zeigen(.oben, scroll) }
+            Button("Einen neuen Fall lösen") { ausführen(.weiter, scroll) }
                 .buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("forschen-weiter")
         }
     }
@@ -129,9 +195,8 @@ struct ForscherView: View {
                 .id(Ziel.erklaerung).accessibilityFocused($fokus, equals: .erklaerung)
         } else {
             Button("Lösung und Erklärung anschauen") {
-                runde.erklären()
-                zeigen(.erklaerung, scroll)
-            }.frame(minHeight: 44)
+                ausführen(.erklärung, scroll)
+            }.frame(minHeight: 44).accessibilityIdentifier("forschen-loesung")
         }
     }
 
@@ -139,17 +204,15 @@ struct ForscherView: View {
         karte("Was passt hier?", fall.folgefrage)
         Text("Wähle eine Antwort. Danach siehst du die Erklärung.").font(.headline)
         wahl(fall.folgeideen, nil, "folgen") { i in
-            runde.übertragen(i)
-            zeigen(.oben, scroll)
+            ausführen(.übertragen(i), scroll)
         }
         if runde.folgeErklärt {
             karte("So kannst du es herausfinden", fall.folgegrund)
                 .id(Ziel.erklaerung).accessibilityFocused($fokus, equals: .erklaerung)
         } else {
             Button("Erst die Erklärung anschauen") {
-                runde.erklären()
-                zeigen(.erklaerung, scroll)
-            }.frame(minHeight: 44)
+                ausführen(.folgehilfe, scroll)
+            }.frame(minHeight: 44).accessibilityIdentifier("forschen-folgehilfe")
         }
     }
 
@@ -166,11 +229,32 @@ struct ForscherView: View {
             karte("Dein erster Vergleich", vorher.spur.text + " " + vorher.abgleich.text
                   + (vorher.hilfen > 0 ? " Eine Hilfe war dabei." : ""))
             karte("Das war die erste Spur", fall.erklaerung)
-            Text("Erkläre mit deinen Worten, woran du es erkannt hast. Diese Runde bleibt auf dieser Seite.")
+            if let blatt {
+                karte("Zum Weiterdenken", blatt.vertiefung)
+                    .accessibilityIdentifier("forschen-denkfrage")
+                Text(blatt.kurzePause ? "Vorschlag · nach einem Tag wiederholen" : "Vorschlag · nach drei Tagen wiederholen")
+                    .font(.headline).accessibilityIdentifier("forschen-abstand")
+                Text("Dein erster Vergleich bleibt im Heft. Die Spur stammt aus der Geschichte. Wie du selbst erklärst, besprecht ihr miteinander.")
+                if fall.id.hasPrefix("spur-"), let s = Lernstation.finden(fall.code) {
+                    karte("Mach es selbst", s.wechsel)
+                    DisclosureGroup("Ein Beispiel dazu anschauen") {
+                        karte("Zum Vergleichen", s.pruefen)
+                    }
+                    Text("Aus der Lernstation «" + s.titel + "» · " + s.code)
+                        .font(.callout).accessibilityIdentifier("forschen-quelle")
+                    Text("Die eigene Aufgabe wird nicht bewertet oder gespeichert.").font(.footnote)
+                }
+            } else {
+                Text("Erkläre mit deinen Worten, woran du es erkannt hast. Diese Runde bleibt auf dieser Seite.")
+            }
             Button("Noch einmal forschen") {
-                runde = Forscherrunde(fall)
-                zeigen(.oben, scroll)
-            }.buttonStyle(.borderedProminent).controlSize(.large)
+                vorlesen.stoppe()
+                if let erneut { erneut() }
+                else {
+                    runde = Forscherrunde(fall)
+                    zeigen(.oben, scroll)
+                }
+            }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("forschen-neu")
         }
     }
 
@@ -219,5 +303,119 @@ struct ForscherView: View {
             scroll.scrollTo(ziel, anchor: .top)
             fokus = ziel
         }
+    }
+}
+
+@MainActor
+struct Forscherliste: View {
+    let heft: Lernreise
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let senden: (Lernreise.Aktion) -> Void
+    @State private var auswahl: Forscherjournal.Kennung?
+    @State private var fach: Reisefach?
+    @State private var suche = ""
+    @State private var fällige = false
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+
+    init(heft: Lernreise, beschäftigt: Bool, verfügbar: Bool,
+         start: Forscherjournal.Kennung? = nil, fach: Reisefach? = nil,
+         senden: @escaping (Lernreise.Aktion) -> Void) {
+        self.heft = heft
+        self.beschäftigt = beschäftigt
+        self.verfügbar = verfügbar
+        self.senden = senden
+        _auswahl = State(initialValue: start)
+        _fach = State(initialValue: fach)
+    }
+
+    private var ort: Reisekanton { heft.kanton }
+    private var journal: Forscherjournal { heft.forschen }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let id = auswahl, id.ort == ort, let b = journal.blatt(id), b.runde.fall.klasse == heft.stufe {
+                    ForscherView(blatt: b, senden: { zug in
+                        guard phase == .active, !beschäftigt, verfügbar else { return }
+                        senden(.forschenV1(id, b.schritte + 1, zug))
+                    }, erneut: { auswahl = journal.einstieg(ort, id.fallID) })
+                    .id(id)
+                } else {
+                    TimelineView(.periodic(from: .now, by: 60)) { zeit in
+                        liste(Int64(zeit.date.timeIntervalSince1970))
+                    }.navigationTitle("Forscherfälle").navigationBarTitleDisplayMode(.inline)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if !verfügbar {
+                    Text("Der letzte Schritt ist nicht bestätigt. Öffne die Lernreise erneut und prüfe deinen Stand.")
+                        .font(.callout.bold()).padding().background(.regularMaterial)
+                } else if beschäftigt {
+                    ProgressView("Sichern …").padding().background(.regularMaterial)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(auswahl == nil ? "Schliessen" : "Alle Fälle") {
+                        if auswahl == nil { schliessen() } else { auswahl = nil }
+                    }.accessibilityIdentifier("fall-liste")
+                }
+            }
+        }
+        .interactiveDismissDisabled(beschäftigt)
+        .disabled(beschäftigt)
+    }
+
+    private func liste(_ jetzt: Int64) -> some View {
+        let alle = Forscherfall.forschungsfälle(klasse: heft.stufe, kanton: ort)
+        let liste = alle.filter { f in
+            let stand = journal.stand(ort, f.id, jetzt: jetzt)
+            let passt = suche.isEmpty || [f.titel, f.code, f.rubrik, f.ziel]
+                .contains { $0.localizedStandardContains(suche) }
+            return (fach == nil || fach == f.fach) && passt && (!fällige || stand == .offen || stand == .fällig)
+        }
+        return List {
+            Section {
+                Text("\(ort.rawValue) · \(heft.stufe). Klasse").font(.headline)
+                Text("Du darfst zuerst raten. Decke eine Spur auf und prüfe, welche Idee dazu passt. Im zweiten Fall ändert sich etwas.")
+                Text("Ab dem Aufdecken merkt sich dein Heft deine Wahl, Hilfen und Vergleiche. Offene Fälle stehen vor fälligen. Du kannst auch ohne Vermutung beginnen.").font(.callout)
+                Picker("Fach", selection: $fach) {
+                    Text("Alle Fächer").tag(nil as Reisefach?)
+                    ForEach([Reisefach.nmg, .deutsch, .informatik], id: \.self) { f in
+                        Text(f.titel).tag(Optional(f))
+                    }
+                }.accessibilityIdentifier("fall-fach")
+                TextField("Titel, Thema oder Code suchen", text: $suche)
+                    .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .accessibilityIdentifier("fall-suche")
+                if !suche.isEmpty { Button("Suche leeren") { suche = "" } }
+                Toggle("Fortsetzen und heute wiederholen", isOn: $fällige)
+                    .accessibilityIdentifier("fall-faellig")
+            }
+            Section("\(liste.count) von \(alle.count) Fällen") {
+                if liste.isEmpty { Text(fällige ? "In dieser Auswahl ist nichts offen oder fällig." : "Probiere einen kürzeren Suchbegriff oder ein anderes Fach.") }
+                ForEach(journal.sortieren(liste, ort, jetzt: jetzt)) { f in
+                    let stand = journal.stand(ort, f.id, jetzt: jetzt)
+                    Button {
+                        auswahl = journal.einstieg(ort, f.id)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(f.titel).font(.headline)
+                            Text(f.rubrik + " · " + f.ziel).foregroundStyle(.primary)
+                            Text(stand.titel + " · " + f.code).font(.callout.bold())
+                            if stand == .offen, let b = journal.letzter(ort, f.id) {
+                                Text(b.hinweis).font(.callout)
+                            }
+                            if case .warten(let zeit) = stand {
+                                Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
+                                    .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                            }
+                        }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
+                    }.accessibilityIdentifier("fall-" + f.id)
+                }
+            }
+        }.scrollDismissesKeyboard(.interactively)
     }
 }

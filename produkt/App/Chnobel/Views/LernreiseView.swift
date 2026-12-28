@@ -96,6 +96,7 @@ struct LernreiseView: View {
     private var schreibrahmen: Schreibrahmen { Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil) }
     @State private var medienlabor = false
     @State private var werkstattliste = false
+    @State private var forscherliste = false
     @State private var kapitel: Transferaufgabe?
     @State private var kapitelFehler = false
     @State private var freifrage: Freifrage?
@@ -361,7 +362,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .ziel, .station, .deutschpaar, .mathepaar, .labor: einstieg = stelle
+        case .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
         }
     }
 
@@ -376,6 +377,10 @@ struct LernreiseView: View {
         case .ziel(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startkennung: id) { senden($0, aus: stelle) }
+        case .forschen(let id):
+            Forscherliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) {
+                senden($0, aus: stelle)
+            }
         case .deutschpaar(let id):
             StationenView(fach: .deutsch, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startpaar: id) { senden($0, aus: stelle) }
@@ -438,6 +443,12 @@ struct LernreiseView: View {
             }
             .sheet(isPresented: $hausaufgaben) {
                 HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
+            }
+            .sheet(isPresented: $forscherliste) {
+                Forscherliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, forscherliste, !beschäftigt else { return }
+                    ändern(aktion)
+                }
             }
             .sheet(isPresented: $werkstattliste) {
                 Werkstattliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -585,6 +596,13 @@ struct LernreiseView: View {
                     .font(.headline).frame(minHeight: 44)
             }
             .buttonStyle(.bordered).accessibilityIdentifier("lernreise-hausaufgaben")
+            Button {
+                stoppen()
+                forscherliste = true
+            } label: {
+                Label("Forscherfälle", systemImage: "magnifyingglass.circle")
+                    .font(.headline).frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-forschen")
             Button {
                 stoppen()
                 werkstattliste = true
@@ -774,6 +792,10 @@ struct LernreiseView: View {
                         })) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(eintrag.id.rawValue).font(.headline)
+                                if eintrag.id == .stationen {
+                                    Text("Enthält auch abgeschlossene Forscherfälle mit Vermutung, gewählten Antworten und Hilfen.")
+                                        .font(.callout)
+                                }
                                 if eintrag.id == .sprachen {
                                     Text("Enthält auch Satzbau mit Beispiel, Hilfen und Vergleich. Eigene Sätze bleiben privat.")
                                         .font(.callout)
@@ -851,6 +873,15 @@ struct LernreiseView: View {
                         Text(e.bericht)
                     }
                 }
+            }
+            if !heft.forschen.abschlüsse.isEmpty {
+                DisclosureGroup("Forscherfälle · \(heft.forschen.abschlüsse.count) abgeschlossene Runden") {
+                    Text("Bis zu 20 Einträge. Die Beobachtung stammt aus einer Geschichte. Eine Auswahl belegt keine eigene praktische Durchführung.")
+                    ForEach(Array(heft.forschen.abschlüsse.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                        if b.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted()) }
+                        Text(b.bericht)
+                    }
+                }.accessibilityIdentifier("eltern-forschen")
             }
             if !heft.deutschjournal.einträge.isEmpty {
                 DisclosureGroup("Deutsch vertiefen · \(heft.deutschjournal.einträge.count) Aufgabenpaare") {
