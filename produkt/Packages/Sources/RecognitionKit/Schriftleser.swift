@@ -22,7 +22,7 @@ public enum Schriftleser {
     /// Die native Schicht liefert die Ähnlichkeiten. Nur wenn Rundung
     /// an einer Entscheidungsgrenze eine Rolle spielen kann, erneut in
     /// fester Reihenfolge rechnen. Keine Nutzerprobe dient dem Laden.
-    static func entscheid<T: Equatable>(_ spur: [Float], _ wahl: ([Float]) -> T) -> T {
+    static func entscheid<T: Equatable & Sendable>(_ spur: [Float], _ wahl: ([Float]) -> T) -> T {
         if let werte = ausführen(spur), werte.allSatisfy({ $0.isFinite && abs($0) <= 1.001 }) {
             let wert = wahl(werte)
             // Alle Entscheidungsgrenzen hängen vom Maximum je Zeichen
