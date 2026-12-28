@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Hausaufgaben, Wortbedeutung und indirekte Fragen am 28. Dezember 2026
+
+[Produkt c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-c57f076.md). Keine Freigabe.
+
+- Die [Hausaufgabenhilfe](../docs/lehrplan/hausaufgaben.md) öffnet bei «Wie teile ich?» drei getrennte Lesarten. 756 Titelzuordnungen aus beiden Kantonen führen zu 390 verschiedenen Lernseiten. Bei geändertem Auftrag können Thema und Auftragswort neu gewählt werden. Eigene Fassungen und Skizze bleiben erhalten.
+- Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) trennt Übersetzungsrichtung, Artikel und Akzente. «sûr» wird nicht mehr zu «sur» und «la montre» nicht zur Aufforderung «montre». Einträge mit unbekannter Bedeutung bleiben offen. Beim [Wortvergleich](../docs/lehrplan/fragehilfe.md) gibt es 26 zusätzliche Antwortformen für 18 Wortpaare und 14 Merkhilfen.
+- 240 indirekte Fragesätze gehören zu den bestehenden Begründungen und Richtigstellungen der 120 Wissenskarten. Zehn weitere Fragen verdeutlichen den Zusammenhang. Der [Wortabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) erfasst alle drei Bände, 112 Fragen mit «ob» und sieben abgewiesene Änderungen an Testkopien. Die zusätzliche Bedienprobe prüft die Auswahl einer Bedeutung und die Rückkehr von der Fotoregel auf das eigene Blatt.
+- [1’588 Pakettests in 183 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 22’745 Zeichenketten in 323 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-c57f076.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-c57f076.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Hilfe zur zweiten Aufgabe und weitere Übungen am 28. Dezember 2026
 
 [Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-552d1e8.md). Keine Freigabe.

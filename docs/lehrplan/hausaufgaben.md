@@ -137,3 +137,21 @@ Bei «Zähle die Bücher auf dem Tisch» kennzeichnet «auf» den Ort. «Zähle 
 «Was ist eine Blüte?» führt zur Karte über Bestäubung. Die Ausnahme gilt nur für hinterlegte Sachfragen mit dem Umlaut. Das Schutzsignal «ich blute» gilt weiterhin, auch als Zusatz im Auftrag oder in einem anderen Feld. Der Filter kann nicht alle persönlichen Daten oder Gefahren erkennen.
 
 Die Tests führen die 120 Begründungsfragen und 120 Irrtumsfragen in Luzern sowie die 240 gerichteten Kartenvergleiche in Bern über das Blatt. Sie prüfen auch Bild, Wortschatz, Textstellen, unbekannte Fragen, unerlaubte Übergaben und Korrekturvorschläge. Die Wirkung im Unterricht ist offen.
+
+## Mehrere Bedeutungen und Wechsel des Auftrags · c57f076
+
+[Produkt c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) · [Frageformen](fragehilfe.md) · [iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790)
+
+Eine [erste Gegenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52389975487/job/162051753225) zeigte, dass «Was bedeutet teilen?» durch einen Korrekturvorschlag verdrängt werden konnte. «Teilen» unterscheidet sich in einem Buchstaben von «Teiler». Die direkte Auswahl der drei Bedeutungen hat jetzt Vorrang. «Was bedeutet Teiler?» führt weiter zum mathematischen Begriff.
+
+Bei «Wie teile ich?» zeigt der Weg über «Thema zum Auftrag suchen» eine Auswahl zum Rechnen, fairen Verteilen und Weitergeben eines Fotos. Erst nach der Wahl kommt die Erklärung. «Sag es anders» und «Zeig es mir» beziehen sich auf diese Wahl. Beispiel zum Foto ist ein Kind, das sein Gesicht nicht im Gruppenchat sehen möchte.
+
+Das Nachschlagen kann in eine benachbarte Klasse führen. Auf dem Blatt selbst sind nur Themen der eigenen Klasse im richtigen Kanton wählbar. Die [Prüfung der Titel](../../produkt/Packages/Tests/TaskEngineTests/HausnachschlagTests.swift) umfasst 378 Zuordnungen je Kanton, zusammen 390 verschiedene Lernseiten. Der Übergang enthält ausschliesslich Katalogdaten. Ein selbst eingegebener Zahlenwert in einer Erklärung zu geraden und ungeraden Zahlen bleibt auf der ursprünglichen Seite. Eigene Texte, Rechenwege und Zeichnungen werden nicht in die Suchzeile übertragen.
+
+Wer den Auftrag ändert, kann das bisherige Auftragswort und das Thema einzeln wiederwählen. Inzwischen bleiben die Hinweise und Musterlösungen geschlossen. Eigene Notizen, Skizze und ein unabhängiges Rechenbeispiel bleiben erhalten. Ein an den alten Auftrag gebundener eigener Rechenweg löst sich wie bisher. Die unbestätigte Wiederwahl wird nicht gespeichert. Die [Wechseltests](../../produkt/Packages/Tests/TaskEngineTests/HauswechselTests.swift) vergleichen die alte gespeicherte Fassung, den geänderten Entwurf und den erneut gelesenen Stand.
+
+### Am Gerät noch nachzuweisen
+
+1. «Wie teile ich?» suchen. Die Fotoerklärung darf erst nach Wahl erscheinen. Mit «Zum Blatt» zurückkehren. Originalfrage und leerer Speicherplatz bleiben erhalten. Diese Schritte sind in der [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) enthalten.
+2. In Klasse 3 «Vergleiche die beiden Schatten» eingeben. «Vergleichen» wählen und ein Thema aus der eigenen Klasse öffnen. Alle Hinweise und den Vergleich einblenden. Den Auftrag ändern, dann das bisherige Thema erneut wählen. Der erste Hinweis und der Vergleich sollen wieder verdeckt sein.
+3. Ein anderes Blatt mit demselben Thema öffnen. Auftragswort, aktuelle Hilfe und Wiederwahl müssen zum neuen Blatt passen. Gespeicherte und ungesicherte Fassungen getrennt kontrollieren. Auch VoiceOver, grosse Schrift, Rotation und Wechsel in den Hintergrund prüfen.

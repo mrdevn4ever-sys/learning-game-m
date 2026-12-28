@@ -592,3 +592,7 @@ Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions
 ## Übungsweg aus der Station · 552d1e8
 
 [Prüfpunkte zum Einstieg aus einer Station](weiterueben.md) im [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565). In derselben Sitzung und nach Neustart die alte Wahl und den Termin vor und nach dem Wechsel vergleichen. Auch grosse Schrift, Schaltersteuerung und VoiceOver prüfen.
+
+## Nachschlagen vom Hausblatt · c57f076
+
+[Auswahl bei «Wie teile ich?» und Wechsel des Auftrags](hausaufgaben.md) im [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790) und mit VoiceOver, grosser Schrift und wechselnder Ausrichtung prüfen. Beim Zurückkehren bleiben Notizen und Skizze auf dem Blatt. Nach Wechsel der Aufgabe darf die alte Musterlösung nicht erscheinen.

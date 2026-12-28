@@ -1,6 +1,6 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
-[Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [Ergebnis mit allen Kennungen](auftragsabgleich-552d1e8.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) · [Abnahme](abnahme.md)
+[Produkt c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) · [Ergebnis mit allen Kennungen](auftragsabgleich-c57f076.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) · [Abnahme](abnahme.md)
 
 Das Register nennt für jede der 25 früheren Karten genau einen Nachfolger. Alle Nachfolger enthalten je einen begleiteten und einen selbstständigen Teil. Für beide Kantone stimmen die Kennung im Grundregister, der Stufencode und das PDF-Blatt mit der Zuordnung der Karte überein. Die Zuordnung beschreibt die geplante Tätigkeit. Wie selbstständig ein Kind sie tatsächlich bearbeitet und ob es sie beherrscht, bleibt offen.
 
@@ -19,19 +19,19 @@ Im [Jahresauftrag «Die Karte mit der Papiereule»](../../produkt/inhalte/lernre
 
 ## Nachprüfen
 
-Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die sechs Eingaben direkt aus dem Git-Commit. Gegenüber dem [ursprünglichen Abgleich](auftragsabgleich-b23fde2.json) sind fünf der sechs Git-Kennungen gleich geblieben. Die Datei der Jahresaufträge hat sich geändert. In zehn Aufträgen wurden elf Textfelder präzisiert. Alle 64 Bezüge, Titel, Kontrollfragen, Antwortoptionen und Lösungsschlüssel stimmen mit dem [Vergleich vor der Präzisierung](auftragsabgleich-13b8aa2.json) überein. Alle sechs Dateien sind gegenüber dem [letzten Vergleich](auftragsabgleich-ddad47b.json) unverändert. Geprüft werden unter anderem die 64 Kennungen, Titel, Pflichttexte, unterscheidbare Antworten und ein gültiger Lösungsindex. Das Verfahren bewertet die inhaltliche Richtigkeit einer Antwort nicht.
+Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die sechs Eingaben direkt aus dem Git-Commit. Gegenüber dem [ursprünglichen Abgleich](auftragsabgleich-b23fde2.json) sind fünf der sechs Git-Kennungen gleich geblieben. Die Datei der Jahresaufträge hat sich geändert. In zehn Aufträgen wurden elf Textfelder präzisiert. Alle 64 Bezüge, Titel, Kontrollfragen, Antwortoptionen und Lösungsschlüssel stimmen mit dem [Vergleich vor der Präzisierung](auftragsabgleich-13b8aa2.json) überein. Alle sechs Dateien sind gegenüber dem [letzten Vergleich](auftragsabgleich-552d1e8.json) unverändert. Geprüft werden unter anderem die 64 Kennungen, Titel, Pflichttexte, unterscheidbare Antworten und ein gültiger Lösungsindex. Das Verfahren bewertet die inhaltliche Richtigkeit einer Antwort nicht.
 
 Die [acht Tests](../../steuerung/werkzeuge/lernreise/test_auftragsbezug.py) prüfen eine vollständige Eingabe und sieben absichtlich veränderte Eingaben. Sie erkennen ein doppeltes Kapitel, einen fehlenden Selbstversuch, ein falsches Quellenblatt, vertauschte Sprachprofile, eine unberechtigte Stufenzuordnung, einen ungültigen Lösungsindex und einen leeren Vergleichstext für die zweite Anwendung.
 
-Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `552d1e8`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [f6c9ab7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f6c9ab74c7f25b7aa72f09b0923ee333c77eab2c) und den erzeugten Prüfbericht.
+Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `c57f076`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [07b5c10](https://github.com/mrdevn4ever-sys/learning-game-m/commit/07b5c102a1f9c5a2484763213a2bd641014d19e6) und den erzeugten Prüfbericht.
 
 ```bash
 set -euo pipefail
 export CHNOBEL_AUFTRAG
-test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "552d1e889fb95bf8546917832986803a7045d439"
+test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "c57f0762f88c2924cc26dd97ae4e970d8100bdb1"
 python -B steuerung/werkzeuge/lernreise/auftragsbezug.py "$CHNOBEL_AUFTRAG" |
   python -m json.tool --no-ensure-ascii --indent 2 |
-  diff -u docs/lehrplan/auftragsabgleich-552d1e8.json -
+  diff -u docs/lehrplan/auftragsabgleich-c57f076.json -
 python -B steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
 ```
 
@@ -42,9 +42,9 @@ python -B steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
 - Musik 5, vier Töne. In «Mitmachen» ändert jede gewählte Lautstärke den zugehörigen Punkt. In «Selbst probieren» kann sich zusätzlich der Abstand am Schluss ändern. Die Striche unter den Punkten zeigen die Lage der Mitte. Ein Fragezeichen steht für eine noch offene Wahl.
 - Bewegung und Sport 3, Staffel. Bei der geraden Strecke können zwei Pfeile nach rechts oder aufeinander zu zeigen. Ein Ring markiert den gewählten Ort. Hinter der Kurve gilt ein eigenes Signal. Der Plan beschreibt die getroffene Wahl. Ob jemand gelaufen ist, bleibt offen.
 
-Der [Vergleich mit der Fachübersicht](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) überprüfte die ausgegebenen Tabellen und sechs Gegenproben, darunter eine vertauschte Hilfeseite. Die [120 Zeilen](fachuebersicht.md) enthalten 140 Verweise auf die in den Registern vermerkten Blätter. Die Links wurden aus der Quelle und der Blattnummer zusammengesetzt. Eine erneute Sichtung aller Originalseiten ist damit nicht belegt.
+Der [Vergleich mit der Fachübersicht](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) überprüfte die ausgegebenen Tabellen und sechs Gegenproben, darunter eine vertauschte Hilfeseite. Die [120 Zeilen](fachuebersicht.md) enthalten 140 Verweise auf die in den Registern vermerkten Blätter. Die Links wurden aus der Quelle und der Blattnummer zusammengesetzt. Eine erneute Sichtung aller Originalseiten ist damit nicht belegt.
 
-Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170) umfasst bei der Musik 625 Belegungen der vier Tonstärken einschliesslich offener Stellen und neun Belegungen der beiden Felder des eigenen Versuchs. Bei der Staffel sind es neun Belegungen pro Aufgabe. Ein offenes Feld bleibt auch dann offen, wenn das Kind von hinten beginnt. Geprüft wurden die Daten und Beschreibungen. Darstellung, Bedienung und Vorlesen auf dem Gerät bleiben zu prüfen.
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) umfasst bei der Musik 625 Belegungen der vier Tonstärken einschliesslich offener Stellen und neun Belegungen der beiden Felder des eigenen Versuchs. Bei der Staffel sind es neun Belegungen pro Aufgabe. Ein offenes Feld bleibt auch dann offen, wenn das Kind von hinten beginnt. Geprüft wurden die Daten und Beschreibungen. Darstellung, Bedienung und Vorlesen auf dem Gerät bleiben zu prüfen.
 
 ## Gestaltung und Sport mit eigener Vorschau
 
@@ -53,4 +53,4 @@ Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 - Gestalten 6. Drei Varianten des Mondes zeigen die Wirkung von Hintergrund und Kontur. Das Kind ordnet die Arbeitsschritte. Beim zweiten Versuch kann es Linien neben einem Pfeil weglassen oder den Pfeil verbreitern. Die Vorlage bleibt daneben sichtbar.
 - Bewegung und Sport 4. Zwei gleich lange Schritte führen vom Start nach links, nach rechts oder wieder zum Start. Solange ein Schritt fehlt, bleibt der Endpunkt offen. Im zweiten Versuch beurteilt das Kind die Richtung und die Höhe bei zwei vorgegebenen Haltungen. Die Wahl verändert diese Haltungen nicht.
 
-Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170) erfasst 64 Belegungen beim Mond und je neun bei den Pfeilen, Schritten und Haltungen, jeweils einschliesslich offener Felder. Für VoiceOver gibt es zu jeder Darstellung eine Beschreibung. Ob die Zeichnung die Unterschiede deutlich zeigt und der Text beim Bedienen verständlich ist, bleibt am Gerät zu prüfen. Eine tatsächliche Bewegung oder Gestaltung wurde nicht beobachtet.
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) erfasst 64 Belegungen beim Mond und je neun bei den Pfeilen, Schritten und Haltungen, jeweils einschliesslich offener Felder. Für VoiceOver gibt es zu jeder Darstellung eine Beschreibung. Ob die Zeichnung die Unterschiede deutlich zeigt und der Text beim Bedienen verständlich ist, bleibt am Gerät zu prüfen. Eine tatsächliche Bewegung oder Gestaltung wurde nicht beobachtet.

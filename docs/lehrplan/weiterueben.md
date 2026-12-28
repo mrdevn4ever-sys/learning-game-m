@@ -1,6 +1,6 @@
 # Von der Antwort zur nächsten Übung
 
-[Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565)
+[Produkt c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790)
 
 ## Beispiel für die Rückkehr
 
@@ -17,12 +17,12 @@ Bei direktem Öffnen des Vergleichs kommt ebenfalls die Hilfe zu den Stofftieren
 ## Was am Material möglich ist
 
 - Nach der Abgabe lassen sich die Plättchen erneut zählen, Hunderter und Einer legen und Buchstabengruppen in Wörtern abdecken. Die Stellenwertdarstellung beginnt bei der ersten Rückmeldung mit drei Hundertern und vier Einern. Diese Darstellung ist ein Beispiel, keine Aufzeichnung des zuvor gelegten Materials.
-- Bei beiden Gleichungen sind die Zahlen von 0 bis 20 einsetzbar. Beide Seiten werden ausgewertet. Bei der Waage lassen sich bis zu fünf Gewichte auf jeder Seite zugleich wegnehmen. Nach fünf Schritten liegen links sieben Gewichte, rechts bleibt nur der Beutel. Bei den Befehlen kann das Kind die Runden Schritt für Schritt aufdecken.
+- Bei beiden Gleichungen sind die Zahlen von 0 bis 20 einsetzbar. Beide Seiten werden ausgewertet. Bei der Waage lassen sich bis zu fünf Gewichte auf jeder Seite zugleich wegnehmen. Nur rechts bleibt dann der Beutel. Bei den Befehlen kann das Kind die Runden Schritt für Schritt aufdecken.
 - Nach der letzten Abgabe lassen sich die beiden früheren Aufgaben der aktuellen Runde mit Frage, eigener Wahl, Erklärung und Auftrag einzeln öffnen und vorlesen. Die aktuelle Rückmeldung bleibt direkt sichtbar. Eine neu begonnene Runde enthält keine frühere Auflösung.
 
 ## Eine zusätzliche Aufgabe pro Runde
 
-Die App wählt für jedes Thema zwischen zwei neuen Beispielen. Eine abweichende oder offengelassene Wahl, eine unsichere Angabe oder eine geöffnete Hilfe führt zur kürzeren Variante. Drei passende, als sicher bestätigte Wahlen ohne geöffnete Hilfe führen zur anderen Anwendung. Der Hinweis erscheint erst auf Wunsch, der Vergleich erst nach einer Auswahl. Jede der drei Möglichkeiten lässt sich ausprobieren. Der Versuch ist flüchtig und geht weder in den Lernbericht noch in die Frist ein.
+Je Thema stehen zwei neue Beispiele zur Wahl durch die Lernlogik. Eine abweichende oder offengelassene Wahl, eine unsichere Angabe oder eine geöffnete Hilfe führt zur kürzeren Variante. Drei passende, als sicher bestätigte Wahlen ohne geöffnete Hilfe führen zur anderen Anwendung. Der Hinweis erscheint erst auf Wunsch, der Vergleich erst nach einer Auswahl. Jede der drei Möglichkeiten lässt sich ausprobieren. Der Versuch ist flüchtig und geht weder in den Lernbericht noch in die Frist ein.
 
 | Thema | Kurze Variante | Andere Anwendung |
 |---|---|---|

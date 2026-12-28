@@ -133,3 +133,50 @@ Die [Tests der Bibliothek](../../produkt/Packages/Tests/TaskEngineTests/WissenDr
 Für Sachfragen sind 32 weitere Wortformen erfasst. Beim Vergleich kommen 14 Dativformen hinzu, etwa «Vergleiche Verben mit Adjektiven». Die Listen für die erste und zweite Karte haben getrennte Filter. Ein Tippfehler in einem mehrteiligen Fragesatz kann einen Vorschlag ergeben. Das Kind muss ihn bestätigen. «Wieso entstehen Wolkne?» bietet «Warum entstehen Wolken?» an. Der Vorschlag stammt vollständig aus der passenden Kartenfrage.
 
 Eine frei formulierte Frage kann weiterhin ausserhalb des Katalogs liegen. Eine Fundstelle belegt ihren eigenen Wortlaut. Die Suche erfindet dazu keine aktuelle Nachricht, Bewertung oder zusätzliche Quelle.
+
+## Fragen in eigener Satzstellung · c57f076
+
+[Produkt c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) · [Wortabgleich mit den drei Originalbänden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790)
+
+Zu allen 120 Wissenskarten gibt es [240 vollständige Nebensätze](../../produkt/Packages/Sources/TaskEngine/IndirekteFragen.swift). Eine Frage kann mit «Ich frage mich», «Ich möchte wissen» oder «Kannst du mir bitte erklären» anfangen. Es wird jeweils der ganze verbleibende Satz verglichen. Zehn weitere Formulierungen ergänzen den Zusammenhang. So nennt eine Rückfrage die Kirche in Wassen ausdrücklich, eine andere enthält den vollständigen Satz «Ich räume mein Zimmer auf».
+
+| Eingabe | Was die Suche macht |
+|---|---|
+| Ich möchte wissen, warum es Tag und Nacht gibt. | Die Karte «Tag und Nacht» begründet den Wechsel. |
+| Sag mir, warum die Sonne nachts ausgeht. | Dieselbe Karte zeigt die Vermutung und ihre Richtigstellung. |
+| Ich frage mich, warum die Sonne nachts nicht ausgeht. | Die Verneinung bleibt im Satz. Es gibt keine Gleichsetzung mit der vorherigen Behauptung. |
+| Wie heisst der Hut auf Englisch? | Im englischen Wortschatz steht «hat». |
+| Wie heisst hat auf Englisch? | Die Übereinstimmung auf der englischen Seite belegt keine Übersetzung des deutschen Verbs. |
+| Was heisst sur auf Deutsch? | Beim Berner Profil der 4. Klasse ist «auf» belegt. Der Ausdruck «sûr» erhält diese Antwort nicht. |
+| Was heisst la montre auf Deutsch? | Die Verbform «montre» allein belegt keine Übersetzung der Wortgruppe. |
+
+Die [Sprachtests](../../produkt/Packages/Tests/TaskEngineTests/WortauswahlTests.swift) prüfen zusätzlich französische Artikel, die Sprachrichtung, zusammengesetzte Akzente, Synonyme und Schutzhinweise. Fehlende Akzente bei «velo» oder «prenom» werden toleriert. Bei «ou» wird die Bedeutung «où» nicht angenommen. Das betrifft den Wortschatz der Lernseiten. Der gesamte Offline-Bestand ist kein vollständiges Wörterbuch.
+
+### Was bei der zweiten Übertragung auffiel
+
+Zwei getrennte Lesedurchgänge durch KI-Agenten bekamen ausschliesslich die 110 englischen bzw. 109 französischen Ausdrücke mit laufender Nummer. Die dazu hinterlegten deutschen Wörter und die Lernaufgaben waren nicht Teil der Eingabe. Im [offenen Vergleich](wortvergleich.tsv) sind die Ausdrücke nachträglich ihrer Lernseite zugeordnet. Das [Prüfprogramm](../../steuerung/werkzeuge/lernreise/wortvergleich.py) gleicht Grossschreibung, Apostrophe und abschliessende Satzzeichen für den Wortvergleich an.
+
+Bei 213 der 219 Zeilen kam das hinterlegte Wort in den bis zu drei Vorschlägen vor. Die sechs Abweichungen lassen sich mit den zusätzlichen Formen der App überbrücken.
+
+| Ausdruck | Hinterlegte Form | Ebenfalls passend |
+|---|---|---|
+| jump | springe | spring |
+| half past | dreissig Minuten nach | eine halbe Stunde nach |
+| turn left | biege links ab | bieg links ab |
+| turn right | biege rechts ab | bieg rechts ab |
+| tu peux répéter | kannst du wiederholen | kannst du das wiederholen |
+| avant de rentrer | vor der Heimkehr | vor der Rückkehr |
+
+Insgesamt gelten 26 zusätzliche Antworten bei 18 Wortpaaren. Die Lernseite zeigt sie erst nach dem Vergleichen oder Öffnen. 14 Ausdrücke haben eine Merkhilfe. Bei «half past two» ist es 2.30 Uhr, also «halb drei». Das einzelne «halb» genügt hier nicht als Antwort. Die [Wortübung](../../produkt/Packages/Sources/TaskEngine/Wortschatz.swift) stuft «sûr» bei «sur» und «ou» bei «où» als andere Formulierungen ein und erklärt den Unterschied.
+
+Die [Prüfung der Teilhandlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52391941465/job/162058454451) vergleicht die 15 Dateien des [Registers](primarstufe/teilhandlungen.json) mit dem [früheren Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0ded108af715d8fb2142596b277ff973ba96e698). Geändert ist die Hilfe und die Antwortprüfung in Wortschatz.swift. Das Laden und der Bestand der Wortpaare sind bytegleich. Alle 374 Zuordnungen bleiben gleich. Die 30 Sprachbezüge pro Kanton führen zusammen auf 34 verschiedene Lernseiten. Die aktualisierte Prüfsumme ist keine fachliche Freigabe.
+
+Einige Ausdrücke haben je nach Zusammenhang weitere Bedeutungen. Die Übertragungen im Vergleich sind keine Liste erlaubter Antworten. Auch wenn eine Antwort anders lautet, fordert die App zum Vergleichen auf. Die Probe ist eine offene Entwicklungsprüfung. Sie zählt nicht als verdeckte Schlussabnahme.
+
+### Welche Aussagen die Prüfungen erlauben
+
+Die [Swift-Tests](../../produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTests.swift) vergleichen die 240 Formen für Luzern in der 1. Klasse und über das Berner Hausblatt in der 6. Klasse mit der jeweiligen Originalkarte und ihrer Lesart. Beim Blütenthema gilt die enge Ausnahme nur für die hinterlegten Formulierungen mit Umlaut. Eine zusätzliche Gefahrenmeldung bleibt vorrangig.
+
+Der [separate Abgleich](../../steuerung/werkzeuge/lernreise/frageformen.py) vergleicht die drei JSON-Originale direkt mit den ergänzten Sätzen. 112 der 240 Formen beginnen mit «ob». Trennbare Verben werden für die Zählung wieder in ihre Bestandteile aufgeteilt. Sieben veränderte Testkopien wurden zurückgewiesen, unter anderem nach Austausch einer Jahreszahl und einer Verneinung. Aufruf im Wurzelordner mit `python3 -B steuerung/werkzeuge/lernreise/frageformen.py .`.
+
+Der Wortabgleich kann einen grammatischen Fehler mit gleicher Wortmenge übersehen. Der fachliche Gegencheck durch eine unabhängige Person und die Prüfung mit Kindern stehen aus. Bei einem unbekannten Thema gilt weiterhin die [Grenze der lokalen Suche](hausaufgaben.md).
