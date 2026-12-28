@@ -233,3 +233,7 @@ Die [120 Vergleichsaufgaben](../produkt/inhalte/lernreise/kartenvergleich-v1.jso
 ## Hilfe zur Eingabeform
 
 Die [147 Übungsbeispiele](../produkt/inhalte/lernreise/formuebung-v1.json) enthalten neu formulierte Aufgaben mit jeweils zwei kurzen Eingaben und einer Begründung. Die ursprünglichen Aufträge und Formatangaben stammen aus den Kurzaufgaben und dienen der festen Zuordnung. Die [Gegenprobe](lehrplan/formuebung.md) belegt eine redaktionelle Modellwahl. Eine unabhängige Prüfung von Inhalt und Rechten steht aus.
+
+## Wortkarten und Lückensätze
+
+Die [248 neuen Lückensätze](../produkt/inhalte/lernreise/lueckensaetze-v1.json), ihre deutschen Übersetzungen und die Hinweise sind eigene Formulierungen. Die Ausdrücke sind den vorhandenen Wortkarten zugeordnet. Die Sätze und die deutschen Übertragungen dienen als Beispiele. Sie sind weder Zitate aus Lehrmitteln noch amtliche Lehrplanformulierungen. Für das Anhören wird ausschliesslich die bestehende lokale Systemstimme angefragt. Es wurden keine Sprachaufnahmen oder fremden Medien eingebunden. Die unabhängige Prüfung der Texte und Rechte bleibt offen.

@@ -44,7 +44,7 @@ public struct Satzrunde: Equatable, Sendable {
             case .gross: "Schau auf die grossen und kleinen Buchstaben."
             case .zeichen: "Schau auf die Zeichen über oder unter den Buchstaben. Sie können die Bedeutung ändern."
             case .ende: "Vergleiche das Satzzeichen am Schluss. Ist der Satz eine Frage, eine Aussage oder ein Ausruf?"
-            case .verneinung: "Ein Satz enthält eine Verneinung. Meinen beide Sätze dasselbe? Achte auf «not» oder auf «ne … pas»."
+            case .verneinung: "Vergleiche die Verneinung. Achte auf «not», «never» oder «ne … pas». Ändert sich der Sinn?"
             case .kürzer: "Im Beispiel steht ein Wort mehr. Vergleiche, was es am Sinn ändert."
             case .länger: "In deinem Satz steht ein Wort mehr. Was ändert sich dadurch?"
             case .offen: "Du hast es anders formuliert. Auch andere Sätze können passen. Vergleicht die Bedeutung zusammen."
@@ -140,7 +140,7 @@ public struct Satzrunde: Equatable, Sendable {
         case .gross: return rahmen + "Prüfe den Satzanfang und die Namen."
         case .zeichen: return rahmen + "Schau auf die kleinen Zeichen an den Buchstaben."
         case .ende: return rahmen + "Welches Zeichen beendet diesmal den Satz?"
-        case .verneinung: return rahmen + "Suche im deutschen Satz nach «nicht» oder «kein». Brauchst du eine Verneinung?"
+        case .verneinung: return rahmen + "Suche im deutschen Satz nach «nicht», «nie» oder einer Form von «kein». Brauchst du eine Verneinung?"
         case .kürzer, .länger: return rahmen + "Gehe die Aussage Stück für Stück durch. Wer macht was?"
         case .offen, .gezeigt: return rahmen + "Lies zuerst den deutschen Satz laut. Was hat sich geändert?"
         case .vorlage:
@@ -155,6 +155,10 @@ public struct Satzrunde: Equatable, Sendable {
     }
 
     public static func vergleichen(_ eingabe: String, mit beispiel: String) -> Befund? {
+        prüfen(eingabe, mit: beispiel, fach: nil)
+    }
+
+    private static func prüfen(_ eingabe: String, mit beispiel: String, fach: Reisefach?) -> Befund? {
         guard eingabe.utf8.count <= 1024, eingabe.count <= 240 else { return nil }
         let text = Lernstation.schreibform(eingabe)
         let ziel = Lernstation.schreibform(beispiel)
@@ -177,14 +181,40 @@ public struct Satzrunde: Equatable, Sendable {
             for wort in lang where i < kurz.count && kurz[i] == wort { i += 1 }
             return i == kurz.count
         }
-        func ohneVerneinung(_ teile: [Substring]) -> [Substring] {
-            let ohneNot = teile.filter { $0.lowercased() != "not" }
-            if ohneNot != teile { return ohneNot }
-            guard let ne = teile.firstIndex(where: { $0.lowercased() == "ne" }),
-                  let pas = teile.lastIndex(where: { $0.lowercased() == "pas" }), ne + 1 < pas else { return teile }
-            return teile.indices.compactMap { $0 == ne || $0 == pas ? nil : teile[$0] }
+        // Nur eine isoliert entfernte Form vergleichen. «pas» kann
+        // auch Schritte bezeichnen. Ohne «ne» bzw. «n’» bleibt das offen.
+        func ohneVerneinung(_ satz: [Substring], wie andere: [Substring]) -> Bool {
+            let worte = satz.map(String.init)
+            let ziel = andere.map(String.init)
+            let klein = worte.map { $0.lowercased() }
+            let englisch = klein.indices.filter { ["not", "never"].contains(klein[$0]) }
+            if fach != .franzoesisch, englisch.count == 1, let i = englisch.first,
+               i > 0, i + 1 < worte.count,
+               !klein.contains("ne"), !klein.contains("pas"),
+               !klein.contains(where: { $0.hasPrefix("n'") }) {
+                var ohne = worte
+                ohne.remove(at: i)
+                if ohne == ziel { return true }
+            }
+            let starts = klein.indices.filter { klein[$0] == "ne" || klein[$0].hasPrefix("n'") }
+            let enden = klein.indices.filter { ["pas", "pas,"].contains(klein[$0]) }
+            guard fach != .englisch, starts.count == 1, enden.count == 1,
+                  let i = starts.first, let j = enden.first, i < j,
+                  (klein[i] == "ne" ? j > i + 1 : klein[i].count > 2) else { return false }
+            var ohne = worte
+            if klein[j] == "pas," { ohne[j - 1].append(",") }
+            ohne.remove(at: j)
+            if klein[i] == "ne" { ohne.remove(at: i) } else { ohne[i] = String(ohne[i].dropFirst(2)) }
+            if ohne == ziel { return true }
+            // Beim Wechsel von «pas de» zu «du» oder «des» kann auch
+            // der Artikel abweichen. Alle übrigen Wörter müssen gleich bleiben.
+            let pos = klein[i] == "ne" ? j - 1 : j
+            guard ohne.count == ziel.count, pos + 1 < ohne.count, ohne[pos] == "de",
+                  ["du", "des"].contains(ziel[pos]) else { return false }
+            ohne[pos] = ziel[pos]
+            return ohne == ziel
         }
-        if ohneVerneinung(z) == w || ohneVerneinung(w) == z { return .verneinung }
+        if ohneVerneinung(z, wie: w) || ohneVerneinung(w, wie: z) { return .verneinung }
         if einsMehr(z, w) { return .kürzer }
         if einsMehr(w, z) { return .länger }
         return .offen
@@ -192,7 +222,7 @@ public struct Satzrunde: Equatable, Sendable {
 
     public func befund(_ eingabe: String) -> Befund? {
         guard ergebnis == nil else { return nil }
-        if !legen { return Self.vergleichen(eingabe, mit: vorlage) }
+        if !legen { return Self.prüfen(eingabe, mit: vorlage, fach: Lernstation.finden(karte.code)?.fach) }
         guard reihe.count == teile.count else { return nil }
         return reihe == Array(teile.indices) ? .vorlage : .folge
     }

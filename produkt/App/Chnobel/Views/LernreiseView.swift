@@ -603,7 +603,7 @@ struct LernreiseView: View {
             Text("Bitte schliesse die Seite und lade das Heft erneut. Der letzte Schritt ist unklar.")
         } else if case .wort(let code, let r) = p.weg {
             WortkartenView(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,
-                           eintragen: eintragen, einstieg: (code, r))
+                           eintragen: eintragen, bereit: !beschäftigt, einstieg: (code, r))
                 .disabled(beschäftigt)
         } else if case .satz(let code) = p.weg {
             Satzliste(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,

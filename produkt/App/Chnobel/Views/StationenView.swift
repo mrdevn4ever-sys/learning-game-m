@@ -468,7 +468,8 @@ struct StationenView: View {
             if fach == .englisch || fach == .franzoesisch {
                 Section("Wörter und Nachrichten") {
                     NavigationLink {
-                        WortkartenView(ort: kanton, klasse: heft.stufe, fach: fach, journal: heft.sprache, eintragen: eintragen)
+                        WortkartenView(ort: kanton, klasse: heft.stufe, fach: fach, journal: heft.sprache,
+                                       eintragen: eintragen, bereit: !beschäftigt && verfügbar)
                     } label: {
                         Label("Mein Wortschatz", systemImage: "rectangle.on.rectangle.angled")
                     }.accessibilityIdentifier("sprache-wortschatz")

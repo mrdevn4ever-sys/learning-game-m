@@ -19,6 +19,8 @@ struct WortkartenView: View {
     let fach: Reisefach
     let journal: Sprachjournal
     let eintragen: (Sprachjournal.Inhalt) -> Void
+    let bereit: Bool
+    @State private var satzcode: String?
     var einstieg: (String, Sprachjournal.Richtung)? = nil
     @State private var geöffnet = false
     @State private var richtung = Sprachjournal.Richtung.verstehen
@@ -28,9 +30,18 @@ struct WortkartenView: View {
 
     var body: some View {
         Group {
-            if let s = auswahl {
-                Wortblatt(s: s, richtung: richtung, eintragen: eintragen, zurück: { auswahl = nil })
-                    .id(s.id)
+            if let satzcode {
+                VStack(alignment: .leading) {
+                    Button("Zum Wortschatz") { self.satzcode = nil }
+                        .frame(minHeight: 44).padding(.horizontal).accessibilityIdentifier("wort-zurueck")
+                    Satzliste(ort: ort, klasse: klasse, fach: fach, journal: journal,
+                              bereit: bereit, eintragen: eintragen, startcode: satzcode)
+                }
+            } else if let s = auswahl {
+                Wortblatt(s: s, richtung: richtung, journal: journal, ort: ort, klasse: klasse,
+                          bereit: bereit, eintragen: eintragen, zurück: { auswahl = nil },
+                          weiter: { auswahl = nil; satzcode = s.code })
+                    .id("\(ort.rawValue)-\(klasse)-\(richtung.rawValue)-\(s.id)")
             } else {
                 TimelineView(.periodic(from: .now, by: 60)) { datum in
                     liste(Int64(datum.date.timeIntervalSince1970))
@@ -97,8 +108,15 @@ struct WortkartenView: View {
 private struct Wortblatt: View {
     let s: Lernstation
     let richtung: Sprachjournal.Richtung
+    let journal: Sprachjournal
+    let ort: Reisekanton
+    let klasse: Int
+    let bereit: Bool
     let eintragen: (Sprachjournal.Inhalt) -> Void
     let zurück: () -> Void
+    let weiter: () -> Void
+    @State private var position: Int?
+    @State private var übung: Lückenrunde?
     @State private var versuch = ""
     @State private var vergleich: Sprachjournal.Abgleich?
     @State private var ton = Vorleseauftrag()
@@ -111,7 +129,52 @@ private struct Wortblatt: View {
 
     private var verstehen: Bool { richtung == .verstehen }
 
-    var body: some View {
+    private var bestätigt: Bool {
+        guard bereit, let position, let vergleich else { return false }
+        return journal.bestätigt(.karte(s.code, richtung, vergleich), an: position, ort: ort, klasse: klasse)
+    }
+
+    private var satzwechsel: some View {
+        Button(journal.satzbeginn(s)?.zweiter == true ? "Zweiten Satz fortsetzen" : "Zwei Sätze bauen") {
+            guard phase == .active, bestätigt else { return }
+            stoppen()
+            weiter()
+        }.accessibilityIdentifier("wort-satzbau")
+    }
+
+    @ViewBuilder private func ergebnistext(_ vergleich: Sprachjournal.Abgleich) -> some View {
+        Text(vergleich.text).font(.headline).accessibilityFocused($ergebnis)
+            .accessibilityIdentifier("wort-rueckmeldung")
+        if vergleich != .aufgedeckt {
+            Text("Deine Eingabe · " + versuch).privacySensitive()
+            if let stelle = Schreibstelle.hinweis(versuch, ziel: richtung.erwartung(s)) {
+                Label(stelle, systemImage: "text.magnifyingglass")
+                    .accessibilityIdentifier("wort-stelle")
+            }
+        }
+        Text(richtung.erwartung(s)).font(.title.bold())
+            .environment(\.locale, verstehen ? Reisefach.deutsch.sprachort : s.fach.sprachort)
+            .accessibilityIdentifier("wort-hinten")
+        if !verstehen { abspielen }
+        Text("Im Zusammenhang · " + s.titel).font(.headline).accessibilityIdentifier("wort-titel")
+        Text(s.impuls ?? "").font(.title3).environment(\.locale, s.fach.sprachort)
+        Button("Ganzen Text hören") { sprechen(s.impuls) }.disabled(!geprüft)
+        Text("Sprich den Ausdruck nach. Kannst du ihn in einem anderen Satz brauchen?")
+        Button("Ausdruck noch einmal schreiben") {
+            stoppen()
+            übung = Lückenrunde(s, richtung: richtung, abgleich: vergleich)
+        }.accessibilityIdentifier("wort-neu")
+        if let frage = Lückensatz.finden(s.code) {
+            Button("In einem neuen Satz üben") {
+                stoppen()
+                übung = Lückenrunde(frage)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("wort-luecke")
+        }
+        satzwechsel
+        Button("Weitere Karte wählen", action: zurück)
+    }
+
+    private var karte: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Button("Alle Wortkarten", action: zurück).accessibilityIdentifier("wort-liste")
@@ -121,30 +184,25 @@ private struct Wortblatt: View {
                     .accessibilityIdentifier("wort-vorn")
                 if verstehen { abspielen }
                 if let vergleich {
-                    Text(vergleich.text).font(.headline).accessibilityFocused($ergebnis)
-                        .accessibilityIdentifier("wort-rueckmeldung")
-                    if vergleich != .aufgedeckt { Text("Deine Eingabe · " + versuch) }
-                    Text(richtung.erwartung(s)).font(.title.bold())
-                        .environment(\.locale, verstehen ? Reisefach.deutsch.sprachort : s.fach.sprachort)
-                        .accessibilityIdentifier("wort-hinten")
-                    if !verstehen { abspielen }
-                    Text("Im Zusammenhang · " + s.titel).font(.headline).accessibilityIdentifier("wort-titel")
-                    Text(s.impuls ?? "").font(.title3).environment(\.locale, s.fach.sprachort)
-                    Button("Ganzen Text hören") { sprechen(s.impuls) }.disabled(!geprüft)
-                    Text("Sprich den Ausdruck nach. Kannst du ihn in einem anderen Satz brauchen?")
-                    Button("Weitere Karte wählen", action: zurück).buttonStyle(.borderedProminent)
+                    if bestätigt {
+                        ergebnistext(vergleich)
+                    } else {
+                        Text("Der Eintrag ist noch nicht bestätigt. Prüfe die Meldung im Lernheft.")
+                            .accessibilityIdentifier("wort-ausstehend")
+                    }
                 } else {
                     Text(verstehen ? "Was bedeutet der Ausdruck auf Deutsch?" : "Wie heisst der Ausdruck aus der Station auf " + s.fach.titel + "?")
                     TextField("Mein Versuch", text: $versuch, axis: .vertical)
                         .focused($schreibt).textFieldStyle(.roundedBorder)
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
                         .accessibilityIdentifier("wort-eingabe")
+                    if versuch.utf8.count > 600 { Text("Deine Eingabe ist zu lang. Schreibe nur den gesuchten Ausdruck.") }
                     Text("Das Heft merkt sich die Karte, die Richtung und das Vergleichsergebnis. Deine Eingabe bleibt auf dieser Seite.").font(.callout)
                     Button("Wortlaut vergleichen") {
                         if let v = richtung.vergleich(versuch, mit: s) { abschliessen(v) }
-                    }.disabled(richtung.vergleich(versuch, mit: s) == nil)
+                    }.disabled(!bereit || richtung.vergleich(versuch, mit: s) == nil)
                         .buttonStyle(.borderedProminent).accessibilityIdentifier("wort-vergleichen")
-                    Button("Direkt nachschauen") { abschliessen(.aufgedeckt) }.accessibilityIdentifier("wort-aufdecken")
+                    Button("Direkt nachschauen") { abschliessen(.aufgedeckt) }.disabled(!bereit).accessibilityIdentifier("wort-aufdecken")
                 }
                 if !status.isEmpty {
                     Text(status)
@@ -153,12 +211,25 @@ private struct Wortblatt: View {
             }.buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
         }
+        .onChange(of: bestätigt) { if bestätigt { ergebnis = true } }
+    }
+
+    var body: some View {
+        Group {
+            if let übung, bestätigt {
+                Nachversuch(start: übung, fach: s.fach, zurück: { self.übung = nil }, weiter: weiter)
+            } else {
+                karte
+            }
+        }
+        .writingToolsBehavior(.disabled)
+        .privacySensitive()
         .task {
             let id = await ton.stimme(für: s.fach.sprachstimmen)
             if !Task.isCancelled { stimme = id; geprüft = true }
         }
         .onDisappear { stoppen() }
-        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onChange(of: phase) { if phase != .active { stoppen(); schreibt = false } }
         .scrollDismissesKeyboard(.interactively)
     }
 
@@ -168,11 +239,11 @@ private struct Wortblatt: View {
     }
 
     private func abschliessen(_ wert: Sprachjournal.Abgleich) {
-        guard phase == .active, vergleich == nil else { return }
+        guard phase == .active, bereit, vergleich == nil, position == nil else { return }
         stoppen()
         schreibt = false
+        position = journal.einträge.count
         vergleich = wert
-        ergebnis = true
         eintragen(.karte(s.code, richtung, wert))
     }
 
@@ -190,6 +261,154 @@ private struct Wortblatt: View {
     }
 
     private func stoppen() { ton.stoppe(); status = "" }
+}
+
+@MainActor
+private struct Nachversuch: View {
+    let fach: Reisefach
+    let zurück: () -> Void
+    let weiter: (() -> Void)?
+    @State private var runde: Lückenrunde
+    @State private var eingabe = ""
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var geprüft = false
+    @State private var status = ""
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: String?
+
+    init(start: Lückenrunde, fach: Reisefach, zurück: @escaping () -> Void, weiter: (() -> Void)? = nil) {
+        self.fach = fach
+        self.zurück = zurück
+        self.weiter = weiter
+        _runde = State(initialValue: start)
+    }
+
+    var body: some View {
+        ScrollViewReader { seite in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Button("Zurück zum ersten Vergleich") { stoppen(); zurück() }
+                        .accessibilityIdentifier("nachversuch-zurueck")
+                    Text(runde.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text(runde.auftrag).font(.title3)
+                        .environment(\.locale, runde.sprache == .deutsch ? fach.sprachort : Reisefach.deutsch.sprachort)
+                        .accessibilityIdentifier("nachversuch-auftrag")
+                    if let l = runde.satz {
+                        Text(l.aufgabe).font(.title.bold()).fixedSize(horizontal: false, vertical: true)
+                            .environment(\.locale, fach.sprachort)
+                            .accessibilityLabel(Text(l.davor + " Lücke " + l.danach))
+                            .accessibilityIdentifier("nachversuch-luecke")
+                    }
+                    if let ende = runde.ende {
+                        auflösung(ende)
+                    } else {
+                        schreiben
+                    }
+                    Text("Hier übst du für dich. Der erste Vergleich im Heft bleibt gleich. Dieser Versuch wird nicht gespeichert.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .buttonStyle(.bordered).controlSize(.large)
+                .frame(maxWidth: 650, alignment: .leading).padding().frame(maxWidth: .infinity)
+            }
+            .onChange(of: runde.hilfen) {
+                seite.scrollTo("hilfe", anchor: .center)
+                fokus = "hilfe"
+            }
+            .onChange(of: runde.hinweis) {
+                if runde.hinweis != nil { seite.scrollTo("stelle", anchor: .center); fokus = "stelle" }
+            }
+            .onChange(of: runde.ende) {
+                if runde.ende != nil { seite.scrollTo("ende", anchor: .top); fokus = "ende" }
+            }
+        }
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .task {
+            let id = await ton.stimme(für: runde.sprache.sprachstimmen)
+            if !Task.isCancelled { stimme = id; geprüft = true }
+        }
+        .onDisappear { stoppen() }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    @ViewBuilder private var schreiben: some View {
+        Text(runde.satz == nil ? "Schreibe das Beispiel auf " + runde.sprache.titel + "."
+             : "Schreibe nur den fehlenden Teil auf " + fach.titel + ". Achte auf den Satzanfang.")
+        TextField("Mein neuer Versuch", text: $eingabe, axis: .vertical)
+            .textFieldStyle(.roundedBorder).focused($schreibt)
+            .autocorrectionDisabled().textInputAutocapitalization(.never)
+            .accessibilityIdentifier("nachversuch-text")
+            .onChange(of: eingabe) { runde.ändern() }
+        if !eingabe.isEmpty && !runde.möglich(eingabe) {
+            Text(eingabe.contains(where: { $0.isLetter || $0.isNumber })
+                 ? "Dein Text ist zu lang. Kürze ihn für diesen Vergleich."
+                 : "Trage auch Buchstaben oder Zahlen ein.")
+        }
+        if let t = runde.hinweis {
+            VStack(alignment: .leading, spacing: 6) {
+                Label(t, systemImage: "text.magnifyingglass").font(.headline)
+                Text("Der Wortlaut weicht vom Beispiel ab. Andere Formulierungen können passen.")
+                Button("Ändern") { schreibt = true }.accessibilityIdentifier("nachversuch-aendern")
+            }.id("stelle").accessibilityElement(children: .contain)
+                .accessibilityFocused($fokus, equals: "stelle").accessibilityIdentifier("nachversuch-stelle")
+        }
+        Button("Noch einmal vergleichen") {
+            guard phase == .active else { return }
+            schreibt = false
+            runde.vergleichen(eingabe)
+        }.disabled(!runde.möglich(eingabe)).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("nachversuch-pruefen")
+        if runde.hilfen > 0 {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(runde.tipp).accessibilityIdentifier("nachversuch-tipp")
+                if runde.hilfen > 1 { Text(runde.starthilfe).accessibilityIdentifier("nachversuch-start") }
+            }.id("hilfe").accessibilityElement(children: .contain).accessibilityFocused($fokus, equals: "hilfe")
+        }
+        if runde.hilfen < 2 {
+            Button(runde.hilfen == 0 ? "Tipp holen" : "Anfang zeigen") {
+                schreibt = false
+                runde.helfen()
+            }.accessibilityIdentifier("nachversuch-hilfe")
+        }
+        Button("Beispiel zeigen") {
+            schreibt = false
+            runde.zeigen()
+        }.accessibilityIdentifier("nachversuch-zeigen")
+    }
+
+    @ViewBuilder private func auflösung(_ ende: Lückenrunde.Abschluss) -> some View {
+        Text(ende == .gleich ? "Der Wortlaut stimmt jetzt mit dem Beispiel überein." : "Du hast das Beispiel geöffnet.")
+            .font(.headline).id("ende").accessibilityFocused($fokus, equals: "ende")
+            .accessibilityIdentifier("nachversuch-ergebnis")
+        if !eingabe.isEmpty {
+            Text("Deine Eingabe").font(.headline)
+            Text(eingabe).environment(\.locale, runde.sprache.sprachort)
+        }
+        if runde.hilfen > 0 { Text(runde.hilfen == 1 ? "Ein Tipp geöffnet" : "Zwei Tipps geöffnet") }
+        Text(runde.lesetext).font(.title2.bold()).environment(\.locale, runde.sprache.sprachort)
+            .accessibilityIdentifier("nachversuch-beispiel")
+        Button("Beispiel hören") {
+            guard phase == .active else { return }
+            guard let stimme else { status = "Keine passende Stimme. Lies das Beispiel selbst."; return }
+            guard !ton.bearbeitet(runde.lesetext, stimmenID: stimme) else { return }
+            status = "Ton wird vorbereitet …"
+            ton.sprich(runde.lesetext, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
+                       fehlt: { status = "Ton fehlt. Der Text bleibt sichtbar." })
+        }.disabled(!geprüft).accessibilityIdentifier("nachversuch-ton")
+        if !status.isEmpty {
+            Text(status)
+            Button("Ton stoppen") { stoppen() }
+        }
+        if let weiter {
+            Button("Zum Satzpaar") { stoppen(); weiter() }
+                .accessibilityIdentifier("nachversuch-satzbau")
+        }
+    }
+
+    private func stoppen() { ton.stoppe(); status = ""; schreibt = false }
 }
 
 @MainActor
@@ -280,6 +499,7 @@ private struct Satzblatt: View {
     let eintragen: (Sprachjournal.Inhalt) -> Void
     let wählen: (Satzrunde?) -> Void
     @State private var runde: Satzrunde
+    @State private var neu: Lückenrunde?
     @State private var entwurf = ""
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
@@ -300,7 +520,15 @@ private struct Satzblatt: View {
         _runde = State(initialValue: start)
     }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if let neu {
+            Nachversuch(start: neu, fach: s.fach, zurück: { self.neu = nil })
+        } else {
+            satzansicht
+        }
+    }
+
+    private var satzansicht: some View {
         ScrollViewReader { bild in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -422,6 +650,15 @@ private struct Satzblatt: View {
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding()
             .background(Color.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+        if v.befund != .gezeigt, let ort = Schreibstelle.hinweis(v.gelegt ? runde.gelegt : entwurf, ziel: runde.vorlage) {
+            Label(ort, systemImage: "text.magnifyingglass").accessibilityIdentifier("satz-stelle")
+        }
+        if nächste?.nummer == runde.nummer + 1 && bereit {
+            Button("Satz noch einmal schreiben") {
+                satztonBeenden()
+                neu = Lückenrunde(runde, fach: s.fach)
+            }.accessibilityIdentifier("satz-neu")
+        }
         if !runde.zweiter { Text(runde.karte.tipp).accessibilityIdentifier("satz-erklaerung") }
         if runde.zweiter {
             Label("Jetzt bist du dran", systemImage: "bubble.left").font(.headline)

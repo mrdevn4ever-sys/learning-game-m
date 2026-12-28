@@ -2,6 +2,81 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor private func englischeWortkarte(_ app: XCUIApplication) {
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["3. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["3. Klasse"].tap()
+        tippe("lernreise-englisch", app)
+        tippe("sprache-wortschatz", app)
+        tippe("wort-FS1E.1.A.1.a", app)
+        warteAufText("wort-vorn", "touch", app)
+        XCTAssertFalse(element("wort-luecke", app).exists)
+    }
+
+    @MainActor func testWortstelleErneutSchreibenErsterVergleichBleibt() {
+        let app = start()
+        englischeWortkarte(app)
+        eingeben("wort-eingabe", "beruhren", app)
+        tippe("wort-vergleichen", app)
+        warteAufText("wort-stelle", "Zeichen 4", app)
+        tippe("wort-neu", app)
+        warteAufText("nachversuch-auftrag", "touch", app)
+        XCTAssertFalse(element("wort-hinten", app).exists)
+        XCTAssertFalse(element("nachversuch-beispiel", app).exists)
+        eingeben("nachversuch-text", "berühren", app)
+        tippe("nachversuch-pruefen", app)
+        warteAufText("nachversuch-ergebnis", "stimmt", app)
+        tippe("nachversuch-zurueck", app)
+        warteAufText("wort-rueckmeldung", "Zeichen", app)
+        tippe("wort-liste", app)
+        eingeben("wort-suche", "touch", app)
+        warteAufText("wort-FS1E.1.A.1.a", "Noch einmal anschauen", app)
+    }
+
+    @MainActor func testLueckeMitZweiTippsUndUebergangZumSatzpaar() {
+        let app = start()
+        englischeWortkarte(app)
+        tippe("wort-aufdecken", app)
+        tippe("wort-luecke", app)
+        warteAufText("nachversuch-auftrag", "Nase", app)
+        let feld = finde("nachversuch-luecke", app)
+        XCTAssertTrue(feld.label.contains("nose"))
+        XCTAssertFalse(feld.label.contains("Touch"))
+        XCTAssertFalse(element("nachversuch-beispiel", app).exists)
+        tippe("nachversuch-hilfe", app)
+        warteAufText("nachversuch-tipp", "Befehl", app)
+        tippe("nachversuch-hilfe", app)
+        warteAufText("nachversuch-start", "«T»", app)
+        XCTAssertFalse(element("nachversuch-hilfe", app).exists)
+        eingeben("nachversuch-text", "Touch", app)
+        tippe("nachversuch-pruefen", app)
+        warteAufText("nachversuch-beispiel", "Touch your nose!", app)
+        tippe("nachversuch-satzbau", app)
+        warteAufText("satz-nummer", "Satz 1 von 2", app)
+        XCTAssertFalse(element("satz-vorlage", app).exists)
+    }
+
+    @MainActor func testSatzkorrekturBleibtGetrenntVomZweitenSatz() {
+        let app = start()
+        englischeWortkarte(app)
+        tippe("wort-aufdecken", app)
+        tippe("wort-satzbau", app)
+        for i in [1, 0, 2] { tippe("satz-teil-\(i)", app) }
+        tippe("satz-pruefen", app)
+        warteAufText("satz-befund", "Reihenfolge", app)
+        tippe("satz-neu", app)
+        XCTAssertTrue(finde("nachversuch-text", app).exists)
+        XCTAssertFalse(element("satz-vorlage", app).exists)
+        tippe("nachversuch-zeigen", app)
+        warteAufText("nachversuch-ergebnis", "geöffnet", app)
+        tippe("nachversuch-zurueck", app)
+        warteAufText("satz-befund", "Reihenfolge", app)
+        tippe("satz-weiter", app)
+        warteAufText("satz-nummer", "Satz 2 von 2", app)
+        XCTAssertFalse(element("satz-vorlage", app).exists)
+        XCTAssertFalse(element("nachversuch-beispiel", app).exists)
+    }
+
     @MainActor func testDirekteFrageMitQuelleSchliessenUndNeuOeffnen() {
         let app = start()
         tippe("lernreise-suche", app)

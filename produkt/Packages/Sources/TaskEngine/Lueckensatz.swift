@@ -1,0 +1,185 @@
+import Foundation
+
+/// Drittes, eigenständiges Beispiel nach einer Wortkarte. Die Markierung
+/// enthält genau den Ausdruck in der Schreibweise, die im Satz nötig ist.
+public struct Lückensatz: Sendable, Equatable {
+    public let code, davor, ausdruck, danach, deutsch, tipp: String
+    public var beispiel: String { davor + ausdruck + danach }
+    public var aufgabe: String { davor + "____" + danach }
+
+    private struct Zeile: Decodable {
+        let code, satz, deutsch, tipp: String
+    }
+
+    private static let alle: [String: Self] = lesen(texte)
+
+    static func lesen(_ daten: String) -> [String: Self] {
+        guard let zeilen = try? JSONDecoder().decode([Zeile].self, from: Data(daten.utf8)),
+              zeilen.count == 248 else { return [:] }
+        var result = [String: Self]()
+        var sätze = Set<String>()
+        for z in zeilen {
+            let paare = z.satz.components(separatedBy: "[")
+            guard paare.count == 2, !paare[0].contains("]") else { return [:] }
+            let rechts = paare[1].components(separatedBy: "]")
+            guard rechts.count == 2, result[z.code] == nil,
+                  let station = Lernstation.finden(z.code), station.fremdsprache,
+                  let wort = station.wort, let paar = Satzbau.finden(z.code),
+                  !z.tipp.isEmpty, !z.deutsch.isEmpty,
+                  !Lernstation.schreibform(paare[0] + rechts[1]).isEmpty,
+                  Lernstation.schreibform(wort).lowercased() == Lernstation.schreibform(rechts[0]).lowercased()
+            else { return [:] }
+            let l = Self(code: z.code, davor: paare[0], ausdruck: rechts[0], danach: rechts[1],
+                         deutsch: z.deutsch, tipp: z.tipp)
+            let text = Lernstation.schreibform(l.beispiel).lowercased()
+            guard sätze.insert(text).inserted, [false, true].allSatisfy({
+                text != Lernstation.schreibform(paar.teile(zweiter: $0).joined(separator: " ")).lowercased()
+            }) else { return [:] }
+            result[z.code] = l
+        }
+        return result
+    }
+
+    public static func finden(_ code: String) -> Self? { alle[code] }
+
+    public var starthilfe: String {
+        let teile = ausdruck.split(whereSeparator: \.isWhitespace).filter { $0.contains(where: \.isLetter) }
+        let länge = teile.count == 1 ? "Ein Wort" : "\(teile.count) Wörter"
+        let ende = ausdruck.hasSuffix("?") ? " Das Fragezeichen gehört in die Lücke." : ""
+        let start = ausdruck.first.map { " Beginne mit «\($0)»." } ?? ""
+        return länge + " gesucht." + start + ende
+    }
+}
+
+/// Liefert ausschliesslich einen Ort im vorgegebenen Text. Keine
+/// Wiederholung des Freitexts in Hinweisen, Audio oder Journal.
+public enum Schreibstelle {
+    public static func hinweis(_ eingabe: String, ziel: String) -> String? {
+        guard eingabe.utf8.count <= 1024, ziel.utf8.count <= 1024 else { return nil }
+        let ist = Lernstation.schreibform(eingabe)
+        let soll = Lernstation.schreibform(ziel)
+        guard ist.contains(where: { $0.isLetter || $0.isNumber }),
+              soll.contains(where: { $0.isLetter || $0.isNumber }), ist != soll else { return nil }
+        let a = ist.split(separator: " "), b = soll.split(separator: " ")
+        let gemeinsam = zip(a, b).prefix(while: { $0.0 == $0.1 }).count
+        if gemeinsam == a.count { return "Schau ans Ende. Im Beispiel geht es nach deiner Eingabe noch weiter." }
+        if gemeinsam == b.count { return "Vergleiche den Schluss. Das Beispiel endet früher." }
+        let nummer = gemeinsam + 1
+        let teil = "Wort \(nummer)"
+        let x = String(a[gemeinsam]), y = String(b[gemeinsam])
+        let stelle = zip(x, y).prefix(while: { $0.0 == $0.1 }).count + 1
+        let ort = teil + ", Zeichen \(stelle)"
+        if x.lowercased() == y.lowercased() {
+            return ort + " · Schau auf die Gross- und Kleinschreibung."
+        }
+        if x.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) ==
+           y.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) {
+            return ort + " · Vergleiche die Buchstaben und ihre kleinen Zeichen."
+        }
+        if a.sorted() == b.sorted() { return teil + " · Ab hier ändert sich die Reihenfolge. Sprich beide Fassungen langsam." }
+        if a.count != b.count {
+            return "Ab " + teil + " unterscheiden sich die Texte. Zähle die Wörter und prüfe die Abstände."
+        }
+        if x.count >= 3, y.count >= 3, stelle > 1,
+           abs(x.count - y.count) <= 1, x.dropFirst(stelle).suffix(1) == y.dropFirst(stelle).suffix(1) {
+            return ort + " · Hier beginnt der Unterschied. Vergleiche auch den Rest des Wortes."
+        }
+        return teil + " sieht im Beispiel anders aus. Passt die Bedeutung in diesem Satz?"
+    }
+}
+
+/// Eine lokale Übung nach dem ersten Vergleich. Es gibt bewusst keine
+/// Aktion für das Reiseheft und keinen Rückschluss auf selbstständiges Können.
+public struct Lückenrunde: Equatable, Sendable {
+    public enum Abschluss: Equatable, Sendable { case gleich, nachgeschaut }
+    public let satz: Lückensatz?
+    public let ziel, auftrag, tipp: String
+    public let sprache: Reisefach
+    public let ganzerSatz: Bool
+    public private(set) var hilfen = 0
+    public private(set) var hinweis: String?
+    public private(set) var ende: Abschluss?
+
+    public init(_ l: Lückensatz) {
+        satz = l
+        ziel = l.ausdruck
+        auftrag = l.deutsch
+        tipp = l.tipp
+        sprache = l.code.prefix(4).last == "E" ? .englisch : .franzoesisch
+        ganzerSatz = false
+    }
+
+    public init(_ s: Lernstation, richtung: Sprachjournal.Richtung, abgleich: Sprachjournal.Abgleich) {
+        satz = nil
+        ziel = richtung.erwartung(s)
+        auftrag = richtung.aufgabe(s)
+        sprache = richtung == .verstehen ? .deutsch : s.fach
+        ganzerSatz = false
+        switch abgleich {
+        case .zeichen: tipp = "Achte besonders auf kleine Zeichen über und unter den Buchstaben."
+        case .schreibung: tipp = "Welche Buchstaben sind gross? Denke an die genaue Form auf der Karte."
+        default: tipp = "Sprich den Ausdruck langsam. Welche Wörter hörst du?"
+        }
+    }
+
+    public init(_ r: Satzrunde, fach: Reisefach) {
+        satz = nil
+        ziel = r.vorlage
+        auftrag = r.ziel
+        sprache = fach
+        ganzerSatz = true
+        tipp = r.ersteHilfe
+    }
+
+    public var starthilfe: String {
+        if let satz { return satz.starthilfe }
+        let worte = ziel.split(whereSeparator: \.isWhitespace).filter { $0.contains(where: \.isLetter) }
+        let anzahl = worte.count == 1 ? "Ein Wort" : "\(worte.count) Wörter"
+        return anzahl + " im Beispiel. Es beginnt mit «" + String(ziel.prefix(1)) + "»."
+    }
+
+    public var lesetext: String { satz?.beispiel ?? ziel }
+    public var titel: String { satz == nil ? "Noch einmal aus dem Kopf" : "Setze den Ausdruck ein" }
+
+    public func möglich(_ text: String) -> Bool {
+        ende == nil && !ziel.isEmpty && text.utf8.count <= (ganzerSatz ? 1024 : 600)
+            && (!ganzerSatz || text.count <= 240) && text.contains { $0.isLetter || $0.isNumber }
+    }
+
+    public mutating func helfen() {
+        guard ende == nil, hilfen < 2 else { return }
+        hilfen += 1
+    }
+
+    public mutating func ändern() {
+        if ende == nil { hinweis = nil }
+    }
+
+    public mutating func vergleichen(_ text: String) {
+        guard möglich(text) else { return }
+        if Lernstation.schreibform(text) == Lernstation.schreibform(ziel) {
+            ende = .gleich
+            hinweis = nil
+        } else if let satz, Lernstation.schreibform(text) == Lernstation.schreibform(satz.beispiel) {
+            hinweis = "Du hast den ganzen Beispielsatz geschrieben. Trage nur den Teil für die Lücke ein."
+        } else {
+            hinweis = Schreibstelle.hinweis(text, ziel: ziel)
+        }
+    }
+
+    public mutating func zeigen() {
+        guard ende == nil else { return }
+        hinweis = nil
+        ende = .nachgeschaut
+    }
+}
+
+extension Sprachjournal {
+    /// Eine frühere gleiche Karte reicht für die Bestätigung eines neuen
+    /// Versuchs nicht aus. Auch der Zugriff aus einer höheren Klasse zählt.
+    public func bestätigt(_ wert: Inhalt, an stelle: Int, ort: Reisekanton, klasse: Int) -> Bool {
+        guard einträge.indices.contains(stelle) else { return false }
+        let e = einträge[stelle]
+        return e.kanton == ort && e.klasse == klasse && e.inhalt == wert
+    }
+}
