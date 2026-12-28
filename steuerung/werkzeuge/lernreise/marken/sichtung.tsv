@@ -1,0 +1,597 @@
+Kanton	Code	Zyklus1	Zyklus2	Grund1	Grund2	Orientierung	Ausgabe	Blatt	Quelle	Gegenquelle	Gegenblatt
+LU	MA.1.A.1	abcd	defgh	c	g	f	2016-02-29	12	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.A.2	abcd	defgh	c	g	f	2016-02-29	13	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.A.3	abc	cdefg	b	f	e	2016-02-29	14	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.A.4	abcd	defgh	c	g	f	2016-02-29	15	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.B.1	abcd	defghi	c	h	f	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.B.2	abcd	defgh	c	g	e	2016-02-29	18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.B.3	ab	cdef	b	-	d	2016-02-29	19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.C.1	abcd	defg	c	f	e	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.1.C.2	abcd	defgh	c	g	f	2016-02-29	20,21	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.A.1	abcd	defgh	c	g	e	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.A.2	abc	defg	c	f	e	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.A.3	abc	cdef	b	e	d	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.B.1	abcd	defgh	c	g	e	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.B.2	a	abcd	-	c	b	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.C.1	abcd	defgh	c	g	e	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.C.2	abcd	defg	c	f	e	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.C.3	abc	de	c	e	-	2016-02-29	29	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.2.C.4	abc	cdefg	b	f	d	2016-02-29	29,30	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.A.1	abcd	defghi	c	h	f	2016-02-29	31	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.A.2	abcd	defgh	c	h	f	2016-02-29	32	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.A.3	ab	cdef	b	e	d	2016-02-29	33	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.B.1	abcd	defg	c	e	e	2016-02-29	35	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.B.2	a	bcd	a	c	b	2016-02-29	36	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.C.1	abc	cdefg	b	f	d	2016-02-29	37	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.C.2	abc	cde	b	e	d	2016-02-29	38	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MA.3.C.3	abcd	def	c	f	e	2016-02-29	39	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MA.pdf		
+LU	MI.1.1	a	bc	a	c	c	2016-02-29	13	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.1.2	abc	cde	b	e	d	2016-02-29	14	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.1.3	ab	cdef	b	e	d	2016-02-29	15	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.1.4	a	bc	a	b	b	2016-02-29	15,16	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.2.1	a	bcdefg	a	e	>	2016-02-29	17,9	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.2.2	a	bcdef	a	f	>	2016-02-29	18,9	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MI.2.3	abcd	defghijk	c	h	>	2016-02-29	19,9	https://lu.lehrplan.ch/container/LU_DE_Modul_MI.pdf		
+LU	MU.1.A.1	abcde	efghi	d	h	g	2016-02-29	10	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.1.B.1/1	abcd	efgh	d	h	g	2016-02-29	11	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.1.B.1/2	abcd	defg	c	f	e	2016-02-29	11	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.1.C.1	abcd	defg	c	f	e	2016-02-29	12	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.2.A.1	ab	cde	b	d	c	2016-02-29	13	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.2.B.1	abc	def	b	f	e	2016-02-29	14	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.2.C.1/1	abc	def	c	e	d	2016-02-29	15	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.2.C.1/2		a	-	a	a	2016-02-29	15	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.3.A.1	abcdef	fg	e	g	g	2016-02-29	16	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.3.B.1	abc	def	c	e	e	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.3.C.1	abcd	defg	c	f	e	2016-02-29	18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.4.A.1	abc	def	c	e	d	2016-02-29	19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.4.B.1/1	abcd	def	c	e	e	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.4.B.1/2		abc	-	b	a	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.4.C.1	abc	cdefgh	b	f	e	2016-02-29	21	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.5.A.1	ab	cd	b	d	c	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.5.B.1	ab	cde	b	d	c	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.5.C.1	ab	cde	b	d	c	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.6.A.1/1	abcd	efg	d	f	e	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.6.A.1/2	abcd	defg	c	f	e	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.6.A.1/3		a	-	-	-	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	MU.6.B.1	abcd	defg	c	g	f	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf		
+LU	BS.1.A.1/1	abc	cde	b	d	d	2016-02-29	12	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.A.1/2	abc	cde	b	d	d	2016-02-29	12	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.A.1/3	abc	de	c	e	d	2016-02-29	13	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.B.1/1	abc	cd	b	d	d	2016-02-29	14	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.B.1/2	ab	cde	b	d	d	2016-02-29	14	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.B.1/3	ab	cde	b	d	d	2016-02-29	14,15	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.C.1/1	ab	cd	b	c	c	2016-02-29	16	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.1.C.1/2		a	-	-	-	2016-02-29	16	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/1	abc	cde	b	d	d	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/2	abc	cde	b	d	d	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/3	abc	cd	b	d	d	2016-02-29	17,18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/4	abcd	def	c	e	e	2016-02-29	18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/5	ab	cd	b	c	c	2016-02-29	18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.A.1/6	abc	cde	b	d	d	2016-02-29	18,19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.B.1/1	abc	cd	b	d	d	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.2.B.1/2	ab	bc	a	c	c	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.A.1	abc	cdef	b	e	e	2016-02-29	21	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.B.1/1	abc	cde	b	d	d	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.B.1/2	abc	cde	b	d	d	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.C.1/1	ab	c	b	c	c	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.C.1/2	ab	cde	b	d	c	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.3.C.1/3	ab	c	b	c	c	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.A.1	abc	cde	b	d	d	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/1	abc	cde	b	d	d	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/2	ab	bc	a	c	c	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/3	ab	bc	a	c	c	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/4	ab	bcd	a	c	c	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/5	abc	cd	b	d	d	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.B.1/6	ab	cd	b	c	c	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.C.1/1	a	abc	-	b	b	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.4.C.1/2	abc	cde	b	d	d	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.5.1/1	ab	c	b	c	c	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.5.1/2	ab	cd	b	c	c	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.5.1/3	abc	cdef	b	e	d	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.6.A.1	abc	cdefg	b	d	d	2016-02-29	30	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.6.B.1	abcd	cdef	b	e	e	2016-02-29	31	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.6.C.1/1	ab	cde	b	d	c	2016-02-29	32	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BS.6.C.1/2	a	b	a	b	b	2016-02-29	32	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf		
+LU	BG.1.A.1	a	b	a	b	-	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.1.A.2/1	a	b	a	b	-	2016-02-29	17	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.1.A.2/2	ab	bcd	a	c	-	2016-02-29	17,18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.1.A.3	a	bc	a	b	-	2016-02-29	18	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.1.B.1/1	a	b	a	b	-	2016-02-29	19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.1.B.1/2	a	b	a	b	-	2016-02-29	19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.A.1	a	b	a	b	-	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.A.2/1	ab	bcd	a	c	-	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.A.2/2	a	b	a	b	-	2016-02-29	21	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.B.1/1	a	b	a	b	-	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.B.1/2	a	b	a	b	-	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.B.1/3	a	b	a	b	-	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.B.1/4	a	b	a	b	-	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.B.1/5	a	b	a	b	-	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/1	ab	bcd	a	c	-	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/2	ab	bcd	a	c	-	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/3	ab	bcd	a	c	-	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/4	ab	bcd	a	c	-	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/5	a	b	a	b	-	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.1/6	a	bc	a	b	-	2016-02-29	25	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.C.2	ab	bcd	a	c	-	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.D.1/1	ab	bcd	a	c	-	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.D.1/2	ab	bcd	a	c	-	2016-02-29	27	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.2.D.1/3	a	b	a	b	-	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.3.A.1/1	a	b	a	b	-	2016-02-29	29	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.3.A.1/2	a	b	a	b	-	2016-02-29	29	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.3.A.1/3	a	b	a	b	-	2016-02-29	29	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.3.B.1/1	a	b	a	b	-	2016-02-29	30	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	BG.3.B.1/2	a	b	a	b	-	2016-02-29	30	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.1.A.1	a	b	a	b	-	2016-02-29	32	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.1.B.1/1	a	b	a	b	-	2016-02-29	33	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.1.B.1/2	a	b	a	b	-	2016-02-29	33	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.1.B.2	a	b	a	b	-	2016-02-29	33	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.A.1	a	b	a	b	-	2016-02-29	34	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.A.2	a	b	a	b	-	2016-02-29	34	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.A.3	a	b	a	b	-	2016-02-29	35	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.B.1/1	ab	bc	a	c	-	2016-02-29	36	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.B.1/2	ab	bcd	a	c	-	2016-02-29	36	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.B.1/3	ab	bcd	a	c	-	2016-02-29	37	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.B.1/4	ab	bcd	a	c	-	2016-02-29	37	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.B.1/5	ab	bcd	a	c	-	2016-02-29	38	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.C.1/1	a	b	a	b	-	2016-02-29	39	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.C.1/2	a	b	a	b	-	2016-02-29	39	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.C.1/3	a	b	a	b	-	2016-02-29	39	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.D.1/1	a	b	a	b	-	2016-02-29	40	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.D.1/2	a	b	a	b	-	2016-02-29	40	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.D.1/3	a	b	a	b	-	2016-02-29	40	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.D.1/4	a	b	a	b	-	2016-02-29	41	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.D.1/5	a	b	a	b	-	2016-02-29	41	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.E.1/1	a	b	a	b	-	2016-02-29	42	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.2.E.1/2	a	b	a	b	-	2016-02-29	42	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.A.1	a	b	a	b	-	2016-02-29	43	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.A.2	a	b	a	b	-	2016-02-29	43	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.B.1		a	-	a	-	2016-02-29	44	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.B.2	a	b	a	b	-	2016-02-29	44	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.B.3	a	b	a	b	-	2016-02-29	45	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	TTG.3.B.4	a	b	a	b	-	2016-02-29	45	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf		
+LU	D.1.A.1	abcde	efg	d	f	f	2016-02-29	19	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.1.B.1	abcd	def	c	f	e	2016-02-29	20	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.1.C.1	abc	cdef	b	e	d	2016-02-29	21	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.1.D.1	a	bc	a	c	b	2016-02-29	22	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.2.A.1	abcd	defg	c	f	e	2016-02-29	23	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.2.B.1	abcd	defg	c	f	e	2016-02-29	24	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.2.C.1	abcd	defg	c	f	e	2016-02-29	26	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.2.D.1	ab	bc	a	c	c	2016-02-29	28	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.3.A.1	abc	cd	b	d	d	2016-02-29	29	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.3.B.1	abcd	defg	c	f	e	2016-02-29	30	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.3.C.1	abc	def	c	e	d	2016-02-29	31	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.3.D.1	a	bcd	a	c	b	2016-02-29	33	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.A.1	abcde	efgh	d	g	f	2016-02-29	34	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.B.1	abc	def	c	e	d	2016-02-29	35	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.C.1	abc	cdef	b	e	d	2016-02-29	36	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.D.1	abc	cd	b	d	d	2016-02-29	37	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.E.1	ab	bcde	a	d	c	2016-02-29	38	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.F.1	ab	bcde	a	d	c	2016-02-29	39	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.4.G.1	ab	bcde	a	d	c	2016-02-29	40	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.5.A.1	a	b	a	b	b	2016-02-29	41	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.5.B.1	ab	c	b	c	c	2016-02-29	42	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.5.C.1	abc	d	c	d	d	2016-02-29	43	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.5.D.1	a	bcd	a	c	b	2016-02-29	44	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.5.E.1	ab	cde	b	d	c	2016-02-29	45	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.6.A.1	abc	def	c	e	d	2016-02-29	46	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.6.A.2	abcd	defg	c	f	e	2016-02-29	47	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.6.B.1	a	bcd	a	c	b	2016-02-29	48	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	D.6.C.1	abcd	defg	c	f	e	2016-02-29	49	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.1.A.1		abc	-	c	b	2016-02-29	52	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.1.A.2		a	-	a	a	2016-02-29	53	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.1.B.1		abc	-	c	b	2016-02-29	54	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.1.C.1		a	-	a	a	2016-02-29	55	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.2.A.1		abc	-	c	b	2016-02-29	56	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.2.A.2		ab	-	a	a	2016-02-29	57	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.2.B.1		abc	-	c	b	2016-02-29	58	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.2.C.1		a	-	a	a	2016-02-29	59	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.3.A.1		abc	-	c	b	2016-02-29	60	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.3.B.1		abc	-	c	b	2016-02-29	61	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.3.B.2		ab	-	a	a	2016-02-29	62	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.3.C.1		abc	-	b	b	2016-02-29	63	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.3.D.1		a	-	a	a	2016-02-29	64	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.4.A.1		ab	-	b	b	2016-02-29	65	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.4.A.2		a	-	a	a	2016-02-29	66	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.4.B.1		ab	-	b	b	2016-02-29	67	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.4.C.1		a	-	a	a	2016-02-29	68	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.A.1		a	-	a	a	2016-02-29	69	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.A.2		a	-	a	a	2016-02-29	69	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.B.1		ab	-	b	a	2016-02-29	70	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.B.2		ab	-	b	a	2016-02-29	70	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.C.1		ab	-	b	a	2016-02-29	71	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.C.2		abc	-	c	b	2016-02-29	71	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.D.1		ab	-	b	a	2016-02-29	72	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.D.2		a	-	a	a	2016-02-29	73	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.E.1		ab	-	b	a	2016-02-29	74	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.E.2		ab	-	b	a	2016-02-29	74	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.5.F.1		ab	-	b	a	2016-02-29	75	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.6.A.1		abc	-	b	b	2016-02-29	76	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.6.B.1		a	-	-	a	2016-02-29	77	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS1E.6.C.1		abc	-	b	a	2016-02-29	78	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.1.A.1		abc	-	b	-	2016-02-29	80	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.1.A.2		a	-	a	-	2016-02-29	81	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.1.B.1		abc	-	c	-	2016-02-29	82	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.1.C.1		a	-	-	-	2016-02-29	83	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.2.A.1		abc	-	b	-	2016-02-29	84	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.2.A.2		ab	-	a	-	2016-02-29	85	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.2.B.1		abc	-	c	-	2016-02-29	86	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.2.C.1		a	-	-	-	2016-02-29	87	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.3.A.1		abc	-	b	-	2016-02-29	88	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.3.B.1		abc	-	b	-	2016-02-29	89	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.3.B.2		ab	-	a	-	2016-02-29	90	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.3.C.1		abc	-	b	-	2016-02-29	91	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.3.D.1		a	-	-	-	2016-02-29	92	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.4.A.1		ab	-	b	-	2016-02-29	93	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.4.A.2		a	-	a	-	2016-02-29	94	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.4.B.1		ab	-	b	-	2016-02-29	95	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.4.C.1		a	-	-	-	2016-02-29	96	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.A.1		a	-	a	-	2016-02-29	97	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.A.2		a	-	a	-	2016-02-29	97	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.B.1		ab	-	b	-	2016-02-29	98	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.B.2		ab	-	b	-	2016-02-29	98	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.C.1		ab	-	b	-	2016-02-29	99	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.C.2		abc	-	c	-	2016-02-29	99	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.D.1		ab	-	a	-	2016-02-29	100	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.D.2		a	-	a	-	2016-02-29	101	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.E.1		ab	-	b	-	2016-02-29	102	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.E.2		ab	-	b	-	2016-02-29	102	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.5.F.1		ab	-	b	-	2016-02-29	103	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.6.A.1		abc	-	b	-	2016-02-29	104	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.6.B.1		a	-	-	-	2016-02-29	105	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	FS2F.6.C.1		abc	-	b	-	2016-02-29	106	https://lu.lehrplan.ch/container/LU_DE_Fachbereich_SPR.pdf		
+LU	NMG.1.1	ab	cde	-	c	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+LU	NMG.1.2	ab	cdef	b	e	c	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+LU	NMG.1.3	abc	defg	c	f	d	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+LU	NMG.1.4	abc	cdef	b	e	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=4&kb_id=1		
+LU	NMG.1.5	ab	bcdefgh	a	f	c	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=5&kb_id=1		
+LU	NMG.1.6	ab	bcd	a	-	c	2016-02-29	4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+LU	NMG.2.1	ab	cde	b	d	c	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+LU	NMG.2.2	ab	cdefg	b	f	d	2016-02-29	1,2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+LU	NMG.2.3	abc	cdef	b	f	d	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+LU	NMG.2.4	abc	cdef	b	e	d	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+LU	NMG.2.5	a	bcdef	a	e	c	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=5&kb_id=2		
+LU	NMG.2.6	abcd	defgh	c	g	f	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=6&kb_id=2		
+LU	NMG.3.1	abcd	defgh	c	g	e	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+LU	NMG.3.2	ab	cdef	b	e	c	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+LU	NMG.3.3	abc	cdef	b	e	d	2016-02-29	2,3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+LU	NMG.3.4	ab	cd	b	d	c	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+LU	NMG.4.1	abc	cdef	b	e	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=1&kb_id=4	1
+LU	NMG.4.2	ab	bcde	a	d	c	2016-02-29	1,2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=2&kb_id=4	1
+LU	NMG.4.3	abc	cdefg	b	f	d	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+LU	NMG.4.4/1	abc	cdefg	b	f	d	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=4&kb_id=4	1
+LU	NMG.4.4/2	ab	cde	b	e	c	2016-02-29	3,4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=4&kb_id=4	1,2
+LU	NMG.4.5	ab	cdef	b	e	d	2016-02-29	4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+LU	NMG.5.1	abc	cdef	b	f	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+LU	NMG.5.2/1	ab	bcdef	a	e	d	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+LU	NMG.5.2/2	ab	cde	b	d	c	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+LU	NMG.5.3	ab	bcdefg	a	f	d	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+LU	NMG.6.1	abc	cdef	b	e	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+LU	NMG.6.2	abc	cde	b	e	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+LU	NMG.6.3	ab	cdef	b	e	c	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+LU	NMG.6.4	abc	cdefgh	b	f	d	2016-02-29	2,3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+LU	NMG.6.5	abcd	defgh	c	g	e	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+LU	NMG.7.1	ab	cde	-	-	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+LU	NMG.7.2	abc	cdefg	b	f	d	2016-02-29	1,2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+LU	NMG.7.3	abc	defgh	c	g	e	2016-02-29	2,3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+LU	NMG.7.4	ab	cdefg	b	f	d	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+LU	NMG.8.1	ab	cdefg	b	f	d	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+LU	NMG.8.2	ab	cdef	b	e	c	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+LU	NMG.8.3	a	bcde	a	e	c	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+LU	NMG.8.4	ab	cdefg	b	f	d	2016-02-29	3,4	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=4&kb_id=8	1
+LU	NMG.8.5	abcd	defghi	c	h	f	2016-02-29	4,5	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=5&kb_id=8	1
+LU	NMG.9.1	abcde	defgh	c	g	f	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+LU	NMG.9.2	abcd	def	c	e	e	2016-02-29	1,2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+LU	NMG.9.3	abcd	defg	c	e	e	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+LU	NMG.9.4	ab	cdef	b	d	c	2016-02-29	2,3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+LU	NMG.10.1	abc	def	-	-	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+LU	NMG.10.2	ab	cde	-	-	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+LU	NMG.10.3	abc	cdefg	b	e	e	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+LU	NMG.10.4	abcd	cdefghi	b	g	f	2016-02-29	2,3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+LU	NMG.10.5	ab	bcde	a	d	c	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+LU	NMG.11.1	a	bcd	-	-	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+LU	NMG.11.2	ab	c	-	-	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+LU	NMG.11.3	ab	cdef	-	-	-	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+LU	NMG.11.4	ab	cd	-	-	-	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+LU	NMG.12.1	ab	cd	-	c	-	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+LU	NMG.12.2	ab	cde	-	c	c	2016-02-29	1	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+LU	NMG.12.3	ab	cde	-	d	-	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+LU	NMG.12.4	ab	cd	-	c	-	2016-02-29	2	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+LU	NMG.12.5	ab	cde	-	d	-	2016-02-29	3	https://lu.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+BE	MA.1.A.1	abcd	defgh	c	g	f	2016-06-23	12	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.A.2	abcd	defgh	c	g	f	2016-06-23	13	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.A.3	abc	cdefg	b	f	e	2016-06-23	14	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.A.4	abcd	defgh	c	g	f	2016-06-23	15	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.B.1	abcd	defghi	c	h	f	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.B.2	abcd	defgh	c	g	e	2016-06-23	18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.B.3	ab	cdef	b	-	d	2016-06-23	19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.C.1	abcd	defg	c	f	e	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.1.C.2	abcd	defgh	c	g	f	2016-06-23	20,21	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.A.1	abcd	defgh	c	g	e	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.A.2	abc	defg	c	f	e	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.A.3	abc	cdef	b	e	d	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.B.1	abcd	defgh	c	g	e	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.B.2	a	abcd	-	c	b	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.C.1	abcd	defgh	c	g	e	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.C.2	abcd	defg	c	f	e	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.C.3	abc	de	c	e	-	2016-06-23	29	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.2.C.4	abc	cdefg	b	f	d	2016-06-23	29,30	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.A.1	abcd	defghi	c	h	f	2016-06-23	31	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.A.2	abcd	defgh	c	h	f	2016-06-23	32	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.A.3	ab	cdef	b	e	d	2016-06-23	33	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.B.1	abcd	defg	c	e	e	2016-06-23	35	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.B.2	a	bcd	a	c	b	2016-06-23	36	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.C.1	abc	cdefg	b	f	d	2016-06-23	37	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.C.2	abc	cde	b	e	d	2016-06-23	38	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MA.3.C.3	abcd	def	c	f	e	2016-06-23	39	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MA.pdf		
+BE	MI.1.1	a	bc	a	c	c	2016-06-23	13	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.1.2	abc	cde	b	e	d	2016-06-23	14	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.1.3	ab	cdef	b	e	d	2016-06-23	15	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.1.4	a	bc	a	b	b	2016-06-23	15,16	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.2.1	a	bcdefg	a	e	>	2016-06-23	17,9	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.2.2	a	bcdef	a	f	>	2016-06-23	18,9	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MI.2.3	abcd	defghijk	c	h	>	2016-06-23	19,9	https://be.lehrplan.ch/container/BE_DE_Modul_MI.pdf		
+BE	MU.1.A.1	abcde	efghi	d	h	g	2016-06-23	10	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.1.B.1/1	abcd	efgh	d	h	g	2016-06-23	11	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.1.B.1/2	abcd	defg	c	f	e	2016-06-23	11	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.1.C.1	abcd	defg	c	f	e	2016-06-23	12	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.2.A.1	ab	cde	b	d	c	2016-06-23	13	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.2.B.1	abc	def	b	f	e	2016-06-23	14	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.2.C.1/1	abc	def	c	e	d	2016-06-23	15	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.2.C.1/2		a	-	a	a	2016-06-23	15	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.3.A.1	abcdef	fg	e	g	g	2016-06-23	16	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.3.B.1	abc	def	c	e	e	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.3.C.1	abcd	defg	c	f	e	2016-06-23	18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.4.A.1	abc	def	c	e	d	2016-06-23	19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.4.B.1/1	abcd	def	c	e	e	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.4.B.1/2		abc	-	b	a	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.4.C.1	abc	cdefgh	b	f	e	2016-06-23	21	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.5.A.1	ab	cd	b	d	c	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.5.B.1	ab	cde	b	d	c	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.5.C.1	ab	cde	b	d	c	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.6.A.1/1	abcd	efg	d	f	e	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.6.A.1/2	abcd	defg	c	f	e	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.6.A.1/3		a	-	-	-	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	MU.6.B.1	abcd	defg	c	g	f	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf		
+BE	BS.1.A.1/1	abc	cde	b	d	d	2016-06-23	12	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.A.1/2	abc	cde	b	d	d	2016-06-23	12	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.A.1/3	abc	de	c	e	d	2016-06-23	13	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.B.1/1	abc	cd	b	d	d	2016-06-23	14	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.B.1/2	ab	cde	b	d	d	2016-06-23	14	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.B.1/3	ab	cde	b	d	d	2016-06-23	14,15	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.C.1/1	ab	cd	b	c	c	2016-06-23	16	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.1.C.1/2		a	-	-	-	2016-06-23	16	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/1	abc	cde	b	d	d	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/2	abc	cde	b	d	d	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/3	abc	cd	b	d	d	2016-06-23	17,18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/4	abcd	def	c	e	e	2016-06-23	18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/5	ab	cd	b	c	c	2016-06-23	18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.A.1/6	abc	cde	b	d	d	2016-06-23	18,19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.B.1/1	abc	cd	b	d	d	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.2.B.1/2	ab	bc	a	c	c	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.A.1	abc	cdef	b	e	e	2016-06-23	21	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.B.1/1	abc	cde	b	d	d	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.B.1/2	abc	cde	b	d	d	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.C.1/1	ab	c	b	c	c	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.C.1/2	ab	cde	b	d	c	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.3.C.1/3	ab	c	b	c	c	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.A.1	abc	cde	b	d	d	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/1	abc	cde	b	d	d	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/2	ab	bc	a	c	c	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/3	ab	bc	a	c	c	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/4	ab	bcd	a	c	c	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/5	abc	cd	b	d	d	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.B.1/6	ab	cd	b	c	c	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.C.1/1	a	abc	-	b	b	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.4.C.1/2	abc	cde	b	d	d	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.5.1/1	ab	c	b	c	c	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.5.1/2	ab	cd	b	c	c	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.5.1/3	abc	cdef	b	e	d	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.6.A.1	abc	cdefg	b	d	d	2016-06-23	30	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.6.B.1	abcd	cdef	b	e	e	2016-06-23	31	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.6.C.1/1	ab	cde	b	d	c	2016-06-23	32	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BS.6.C.1/2	a	b	a	b	b	2016-06-23	32	https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf		
+BE	BG.1.A.1	a	b	a	b	-	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.1.A.2/1	a	b	a	b	-	2016-06-23	17	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.1.A.2/2	ab	bcd	a	c	-	2016-06-23	17,18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.1.A.3	a	bc	a	b	-	2016-06-23	18	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.1.B.1/1	a	b	a	b	-	2016-06-23	19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.1.B.1/2	a	b	a	b	-	2016-06-23	19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.A.1	a	b	a	b	-	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.A.2/1	ab	bcd	a	c	-	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.A.2/2	a	b	a	b	-	2016-06-23	21	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.B.1/1	a	b	a	b	-	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.B.1/2	a	b	a	b	-	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.B.1/3	a	b	a	b	-	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.B.1/4	a	b	a	b	-	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.B.1/5	a	b	a	b	-	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/1	ab	bcd	a	c	-	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/2	ab	bcd	a	c	-	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/3	ab	bcd	a	c	-	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/4	ab	bcd	a	c	-	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/5	a	b	a	b	-	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.1/6	a	bc	a	b	-	2016-06-23	25	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.C.2	ab	bcd	a	c	-	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.D.1/1	ab	bcd	a	c	-	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.D.1/2	ab	bcd	a	c	-	2016-06-23	27	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.2.D.1/3	a	b	a	b	-	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.3.A.1/1	a	b	a	b	-	2016-06-23	29	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.3.A.1/2	a	b	a	b	-	2016-06-23	29	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.3.A.1/3	a	b	a	b	-	2016-06-23	29	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.3.B.1/1	a	b	a	b	-	2016-06-23	30	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	BG.3.B.1/2	a	b	a	b	-	2016-06-23	30	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.1.A.1	a	b	a	b	-	2016-06-23	32	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.1.B.1/1	a	b	a	b	-	2016-06-23	33	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.1.B.1/2	a	b	a	b	-	2016-06-23	33	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.1.B.2	a	b	a	b	-	2016-06-23	33	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.A.1	a	b	a	b	-	2016-06-23	34	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.A.2	a	b	a	b	-	2016-06-23	34	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.A.3	a	b	a	b	-	2016-06-23	35	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.B.1/1	ab	bc	a	c	-	2016-06-23	36	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.B.1/2	ab	bcd	a	c	-	2016-06-23	36	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.B.1/3	ab	bcd	a	c	-	2016-06-23	37	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.B.1/4	ab	bcd	a	c	-	2016-06-23	37	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.B.1/5	ab	bcd	a	c	-	2016-06-23	38	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.C.1/1	a	b	a	b	-	2016-06-23	39	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.C.1/2	a	b	a	b	-	2016-06-23	39	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.C.1/3	a	b	a	b	-	2016-06-23	39	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.D.1/1	a	b	a	b	-	2016-06-23	40	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.D.1/2	a	b	a	b	-	2016-06-23	40	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.D.1/3	a	b	a	b	-	2016-06-23	40	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.D.1/4	a	b	a	b	-	2016-06-23	41	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.D.1/5	a	b	a	b	-	2016-06-23	41	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.E.1/1	a	b	a	b	-	2016-06-23	42	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.2.E.1/2	a	b	a	b	-	2016-06-23	42	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.A.1	a	b	a	b	-	2016-06-23	43	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.A.2	a	b	a	b	-	2016-06-23	43	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.B.1		a	-	a	-	2016-06-23	44	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.B.2	a	b	a	b	-	2016-06-23	44	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.B.3	a	b	a	b	-	2016-06-23	45	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	TTG.3.B.4	a	b	a	b	-	2016-06-23	45	https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf		
+BE	D.1.A.1	abcde	efg	d	f	f	2016-06-23	19	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=1	1
+BE	D.1.B.1	abcd	def	c	f	e	2016-06-23	20	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=1	2
+BE	D.1.C.1	abc	cdef	b	e	d	2016-06-23	21	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=1	3
+BE	D.1.D.1	a	bc	a	c	b	2016-06-23	22	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=1	4
+BE	D.2.A.1	abcd	defg	c	f	e	2016-06-23	23	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=2	1
+BE	D.2.B.1	abcd	defg	c	f	e	2016-06-23	24	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=2	2
+BE	D.2.C.1	abcd	defg	c	f	e	2016-06-23	26	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=2	4
+BE	D.2.D.1	ab	bc	a	c	c	2016-06-23	28	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=2	6
+BE	D.3.A.1	abc	cd	b	d	d	2016-06-23	29	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=3	1
+BE	D.3.B.1	abcd	defg	c	f	e	2016-06-23	30	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=3	2
+BE	D.3.C.1	abc	def	c	e	d	2016-06-23	31	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&ha_id=3&k=1&k_id=1&kb_id=3	1
+BE	D.3.D.1	a	bcd	a	c	b	2016-06-23	33	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&ha_id=4&k=1&k_id=1&kb_id=3	1
+BE	D.4.A.1	abcde	efgh	d	g	f	2016-06-23	34	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1&z=1 https://be.lehrplan.ch/lehrplan_printout.php?ekalias=0&f_id=11&fb_id=1&k=1&z=2	16
+BE	D.4.B.1	abc	def	c	e	d	2016-06-23	35	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	2
+BE	D.4.C.1	abc	cdef	b	e	d	2016-06-23	36	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	3
+BE	D.4.D.1	abc	cd	b	d	d	2016-06-23	37	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	4
+BE	D.4.E.1	ab	bcde	a	d	c	2016-06-23	38	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	5
+BE	D.4.F.1	ab	bcde	a	d	c	2016-06-23	39	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	6
+BE	D.4.G.1	ab	bcde	a	d	c	2016-06-23	40	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=4	7
+BE	D.5.A.1	a	b	a	b	b	2016-06-23	41	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=5	1
+BE	D.5.B.1	ab	c	b	c	c	2016-06-23	42	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=5	2
+BE	D.5.C.1	abc	d	c	d	d	2016-06-23	43	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=5	3
+BE	D.5.D.1	a	bcd	a	c	b	2016-06-23	44	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=5	4
+BE	D.5.E.1	ab	cde	b	d	c	2016-06-23	45	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=5	5
+BE	D.6.A.1	abc	def	c	e	d	2016-06-23	46	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=6	1
+BE	D.6.A.2	abcd	defg	c	f	e	2016-06-23	47	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=6	2
+BE	D.6.B.1	a	bcd	a	c	b	2016-06-23	48	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=6	3
+BE	D.6.C.1	abcd	defg	c	f	e	2016-06-23	49	https://be.lehrplan.ch/container/BE_DE_Fachbereich_SPR.pdf	https://be.lehrplan.ch/lehrplan_printout.php?f_id=11&fb_id=1&k=1&kb_id=6	4
+BE	FS1F.1.A.1		abc	-	c	b	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1		
+BE	FS1F.1.A.2		a	-	a	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1		
+BE	FS1F.1.B.1		abc	-	c	b	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1		
+BE	FS1F.1.C.1		a	-	a	a	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=1		
+BE	FS1F.2.A.1		abc	-	c	b	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2		
+BE	FS1F.2.A.2		ab	-	a	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2		
+BE	FS1F.2.B.1		abc	-	c	b	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2		
+BE	FS1F.2.C.1		a	-	a	a	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=2		
+BE	FS1F.3.A.1		abc	-	c	b	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3		
+BE	FS1F.3.B.1		abc	-	c	b	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3		
+BE	FS1F.3.B.2		ab	-	a	a	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3		
+BE	FS1F.3.C.1		abc	-	b	b	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3		
+BE	FS1F.3.D.1		a	-	a	a	2022-08-01	5	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=3		
+BE	FS1F.4.A.1		ab	-	b	b	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=4		
+BE	FS1F.4.A.2		a	-	a	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=4		
+BE	FS1F.4.B.1		ab	-	b	b	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=4		
+BE	FS1F.4.C.1		a	-	a	a	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=4		
+BE	FS1F.5.A.1		a	-	a	a	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.A.2		a	-	a	a	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.B.1		ab	-	b	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.B.2		ab	-	b	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.C.1		ab	-	b	a	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.C.2		abc	-	c	b	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.D.1		ab	-	b	a	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.D.2		a	-	a	a	2022-08-01	5	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.E.1		ab	-	b	a	2022-08-01	6	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.E.2		ab	-	b	a	2022-08-01	6	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.5.F.1		ab	-	b	a	2022-08-01	7	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=5		
+BE	FS1F.6.A.1		abc	-	b	b	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=6		
+BE	FS1F.6.B.1		a	-	-	a	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=6		
+BE	FS1F.6.C.1		abc	-	b	a	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=23&fb_id=1&k=1&kb_id=6		
+BE	FS2E.1.A.1		abc	-	b	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1		
+BE	FS2E.1.A.2		a	-	a	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1		
+BE	FS2E.1.B.1		abc	-	c	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1		
+BE	FS2E.1.C.1		a	-	-	-	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=1		
+BE	FS2E.2.A.1		abc	-	b	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2		
+BE	FS2E.2.A.2		ab	-	a	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2		
+BE	FS2E.2.B.1		abc	-	c	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2		
+BE	FS2E.2.C.1		a	-	-	-	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=2		
+BE	FS2E.3.A.1		abc	-	b	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3		
+BE	FS2E.3.B.1		abc	-	b	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3		
+BE	FS2E.3.B.2		ab	-	a	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3		
+BE	FS2E.3.C.1		abc	-	b	-	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3		
+BE	FS2E.3.D.1		a	-	-	-	2022-08-01	5	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=3		
+BE	FS2E.4.A.1		ab	-	b	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=4		
+BE	FS2E.4.A.2		a	-	a	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=4		
+BE	FS2E.4.B.1		ab	-	b	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=4		
+BE	FS2E.4.C.1		a	-	-	-	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=4		
+BE	FS2E.5.A.1		a	-	a	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.A.2		a	-	a	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.B.1		ab	-	b	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.B.2		ab	-	b	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.C.1		ab	-	b	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.C.2		abc	-	c	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.D.1		ab	-	a	-	2022-08-01	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.D.2		a	-	a	-	2022-08-01	5	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.E.1		ab	-	b	-	2022-08-01	6	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.E.2		ab	-	b	-	2022-08-01	6	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.5.F.1		ab	-	b	-	2022-08-01	7	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=5		
+BE	FS2E.6.A.1		abc	-	b	-	2022-08-01	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=6		
+BE	FS2E.6.B.1		a	-	-	-	2022-08-01	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=6		
+BE	FS2E.6.C.1		abc	-	b	-	2022-08-01	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=34&fb_id=1&k=1&kb_id=6		
+BE	NMG.1.1	ab	cde	-	c	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+BE	NMG.1.2	ab	cdef	b	e	c	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+BE	NMG.1.3	abc	defg	c	f	d	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+BE	NMG.1.4	abc	cdef	b	e	d	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+BE	NMG.1.5	ab	bcdefgh	a	f	c	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=1		
+BE	NMG.1.6	ab	bcd	a	-	c	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=6&kb_id=1		
+BE	NMG.2.1	ab	cde	b	d	c	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.2.2	ab	cdefg	b	f	d	2016-06-23	1,2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.2.3	abc	cdef	b	f	d	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.2.4	abc	cdef	b	e	d	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.2.5	a	bcdef	a	e	c	2016-06-23	3,4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.2.6	abcd	defgh	c	g	f	2016-06-23	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=2		
+BE	NMG.3.1	abcd	defgh	c	g	e	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+BE	NMG.3.2	ab	cdef	b	e	c	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+BE	NMG.3.3	abc	cdef	b	e	d	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+BE	NMG.3.4	ab	cd	b	d	c	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=3		
+BE	NMG.4.1	abc	cdef	b	e	d	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=1&kb_id=4		
+BE	NMG.4.2	ab	bcde	a	d	c	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=2&kb_id=4		
+BE	NMG.4.3	abc	cdefg	b	f	d	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+BE	NMG.4.4/1	abc	cdefg	b	f	d	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+BE	NMG.4.4/2	ab	cde	b	e	c	2016-06-23	3,4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+BE	NMG.4.5	ab	cdef	b	e	d	2016-06-23	4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=4		
+BE	NMG.5.1	abc	cdef	b	f	d	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=1&kb_id=5		
+BE	NMG.5.2/1	ab	bcdef	a	e	d	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+BE	NMG.5.2/2	ab	cde	b	d	c	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+BE	NMG.5.3	ab	bcdefg	a	f	d	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=5		
+BE	NMG.6.1	abc	cdef	b	e	d	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+BE	NMG.6.2	abc	cde	b	e	d	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+BE	NMG.6.3	ab	cdef	b	e	c	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+BE	NMG.6.4	abc	cdefgh	b	f	d	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+BE	NMG.6.5	abcd	defgh	c	g	e	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=6		
+BE	NMG.7.1	ab	cde	-	-	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+BE	NMG.7.2	abc	cdefg	b	f	d	2016-06-23	1,2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+BE	NMG.7.3	abc	defgh	c	g	e	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+BE	NMG.7.4	ab	cdefg	b	f	d	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=7		
+BE	NMG.8.1	ab	cdefg	b	f	d	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+BE	NMG.8.2	ab	cdef	b	e	c	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+BE	NMG.8.3	a	bcde	a	e	c	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8		
+BE	NMG.8.4	ab	cdefg	b	f	d	2016-06-23	3,4	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=4&kb_id=8	1
+BE	NMG.8.5	abcd	defghi	c	h	f	2016-06-23	4,5	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=8	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&ha_id=0&k=1&k_id=5&kb_id=8	1
+BE	NMG.9.1	abcde	defgh	c	g	f	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+BE	NMG.9.2	abcd	def	c	e	e	2016-06-23	1,2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+BE	NMG.9.3	abcd	defg	c	e	e	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+BE	NMG.9.4	ab	cdef	b	d	c	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=9		
+BE	NMG.10.1	abc	def	-	-	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+BE	NMG.10.2	ab	cde	-	-	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+BE	NMG.10.3	abc	cdefg	b	e	e	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+BE	NMG.10.4	abcd	cdefghi	b	g	f	2016-06-23	2,3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+BE	NMG.10.5	ab	bcde	a	d	c	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=10		
+BE	NMG.11.1	a	bcd	-	-	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+BE	NMG.11.2	ab	c	-	-	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+BE	NMG.11.3	ab	cdef	-	-	-	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+BE	NMG.11.4	ab	cd	-	-	-	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=11		
+BE	NMG.12.1	ab	cd	-	c	-	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+BE	NMG.12.2	ab	cde	-	c	c	2016-06-23	1	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+BE	NMG.12.3	ab	cde	-	d	-	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+BE	NMG.12.4	ab	cd	-	c	-	2016-06-23	2	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
+BE	NMG.12.5	ab	cde	-	d	-	2016-06-23	3	https://be.lehrplan.ch/lehrplan_printout.php?f_id=1&fb_id=6&k=1&kb_id=12		
