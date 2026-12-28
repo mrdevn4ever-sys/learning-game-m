@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Erneuter Versuch und Schutz der Notizen am 28. Dezember 2026
+
+Aktueller Produktstand [d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-d91b3c0.md). Keine Freigabe.
+
+- [Erneuter Versuch](../docs/lehrplan/stationsweg.md) auch ausserhalb der ersten drei fälligen Stationen. Die frühere Lösung bleibt vor der Wahl verborgen, einschliesslich der Vorlesefassung. Bereits offene Versuche werden nicht doppelt gezählt. Einschätzungen der beiden Versuche bleiben getrennt. Die erste Vorlage nennt die Ausgangsdaten, die ergänzende Erklärung verlangt die zweite Hilfe.
+- Vor dem Sperren eines Forschungsfelds lässt sich eine beanstandete Eingabe korrigieren oder entfernen. Leere Felder bleiben zulässig. Beim Wechsel aus einer Forschungsstation mit ungesicherter Notiz kann das Kind bleiben. Bei einem Schreibfehler des Reisejournals bleibt das Blatt zum getrennten Sichern erhalten. Die [Konfliktprobe](../produkt/Packages/Tests/TaskEngineTests/ForscherheftTests.swift) prüft zwei konkurrierende Änderungen und die Trennung vom Bericht. [Prüfrunden am Gerät](../docs/lehrplan/geraetecheck.md) bleiben offen.
+- [1’139 Pakettests in 131 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52233873560/job/161527638880). [28 Stationsdateien und zwei Register](../docs/lehrplan/stationsabgleich-d91b3c0.json) stimmen mit a12e20b überein. Beide offenen Strichproben behielten die bisherigen richtigen Vorschläge. 129 Wiederherstellungs- und 656 Referenzprüfungen bestanden. Drei der 554 ursprünglichen Prüfungen sperren die Integration.
+- [Frühere iPad-Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52183455298/job/161366113122) mit 134 von 148 bestandenen Fällen. Die aktuelle Fassung trennt Bedientasten von Archivtexten und Werkzeugen, bietet direkte Rückwege aus dem Vergleich, hält die Filtertasten bei offener Hilfe an ihrem Platz und scrollt vor der Prüfung der Fachwahl. [Alle 14 früheren Fehler](../docs/lehrplan/geraetecheck.md) sind einzeln zugeordnet.
+- [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241) mit 161 Oberflächen-, 40 Speicher- und sechs Tonfällen. Die drei ergänzenden Gruppen wählen 96 verschiedene Oberflächenfälle in 103 Aufrufen aus. Dazu kommen fünf getrennte Kaltstarts für Tonprüfungen. Für 33 Bedienfälle sind einzelne Auswertungen vorgesehen. Die früheren iPad-Fehler sind damit nicht als behoben belegt. Unabhängige Abnahme und interner TestFlight-Nachweis fehlen.
+
 ## Zweite Aufgabe vor dem Vergleich am 28. Dezember 2026
 
-Aktueller Produktstand [a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-a12e20b.md). Keine Freigabe.
+Früherer Produktstand [a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-a12e20b.md). Keine Freigabe.
 
 - [Eigener Versuch und erneuter Abruf](../docs/lehrplan/stationsweg.md) sind mit allen 1’405 Stationen verbunden. Der [Quellenabgleich](../docs/lehrplan/stationsabgleich-a12e20b.json) umfasst je 1’281 Zuordnungen in Luzern und im deutschsprachigen Bern. Die Zuordnung belegt keine vollständige fachliche Abdeckung.
 - Das Kind kann seine Idee zeichnen oder schreiben, laut erklären, Papier oder Gegenstände verwenden oder den Versuch auslassen. Bei einer Unterbrechung bleiben gewählte Arbeitsform, geöffnete Hilfen und Vergleichsstand erhalten. Freie Entwürfe werden verworfen. Ein anderer Einstieg zeigt die zweite Aufgabe nach einer Pause erneut ohne frühere Lösung. Die Fragen zum Briefwechsel und den drei Zeichen nennen beide Möglichkeiten ausdrücklich.

@@ -1,6 +1,6 @@
 # Zweite Aufgabe und Wiederholung in den Lernstationen
 
-[Produktstand a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32) · [Abgleich der Stationsquellen und Register](stationsabgleich-a12e20b.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
+[Produktstand d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e) · [Abgleich der Stationsquellen und Register](stationsabgleich-d91b3c0.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
 
 ## Ein zweiter Versuch mit verdecktem Vergleich
 
@@ -18,6 +18,22 @@ Das eigene Blatt bietet mehrere Wege.
 ## Nach einer Pause
 
 Die Kontrollfrage und die zweite Aufgabe sind getrennt erreichbar. Für einen weiteren eigenen Versuch muss die ursprüngliche Wiederholung fällig und der erste Vergleich mindestens 24 Stunden her sein. Der spätere Zeitpunkt zählt. Das schützt auch bei einem erst spät geöffneten Vergleich vor einer sofortigen Wiederholung. Die erste Angabe bleibt erhalten. Auf dem neuen Blatt sind Hilfen, Wahl und Kontrolle zunächst wieder geschlossen. Das Lernheft registriert höchstens einen solchen erneuten Abruf je bestätigter Kontrollfrage. Über **Bekannte Frage erneut üben** ist ein weiterer Durchgang möglich.
+
+Auch bei mehr als drei fälligen Stationen bietet die vollständige Liste **Zweite Aufgabe ohne Lösung** an. Beim Öffnen über eine frühere Station entscheidet das Kind zuerst zwischen einem neuen Versuch und dem Rückblick. Bis zur Wahl bleibt die alte Rückmeldung auch für die Vorlesefunktion geschlossen. Ein laufender Versuch zählt als offen. Der Termin für die bekannte Kontrollfrage bleibt erhalten.
+
+Die erste Einschätzung bleibt vom erneuten Versuch getrennt. Wer bereits eine Arbeitsform gewählt hat, bekommt beim Einschätzen keine widersprüchliche Auswahl zum Auslassen. Wer ganz ausgelassen hat, kann ohne Einschätzung abschliessen.
+
+## Vorlagen und Vorlesen
+
+Die Vorlage zeigt die Ausgangsdaten. Hintergrundwissen kann die Lösung verraten, etwa bei den Sportstationen BS.6.A.1.e und BS.6.A.1.f. Es wird deshalb in der Vorlage erst mit der zweiten Hilfe ergänzt. Die Daten der Budgetfrage NMG.6.5.g bleiben schon vorher sichtbar. Englische und französische Vorlagen erhalten ihre Zielsprache. Ein deutscher Musikauftrag bleibt auch mit einer zitierten Silbe deutsch. Die Pakettests prüfen die Zuordnung. Die tatsächliche Tonausgabe gehört zur [Geräteprüfung](geraetecheck.md).
+
+## Eigene Notizen in Natur, Mensch, Gesellschaft
+
+Vor dem Aufdecken der Spur und vor dem Wechsel zur Kontrollfrage prüft die App, ob der lokale Schreibschutz auf die Eingabe reagiert. Der Hinweis bleibt direkt beim betroffenen Entwurf. Bis zur Korrektur oder zum Leeren des Felds bleiben die betreffenden Tasten gesperrt. Ohne Text sind die mündliche Vermutung und das freiwillige Auslassen weiterhin möglich. Die Prüfung erkennt ausgewählte Muster. Sie garantiert keine vollständige Erkennung persönlicher Angaben.
+
+Ein Wechsel zur zweiten Aufgabe mit einer offenen Forschungsnotiz verlangt eine Entscheidung. **Hier bleiben** erhält den Entwurf. Das Kind kann ihn bewusst im Forscherheft sichern oder beim Verlassen verwerfen. Scheitert die Bestätigung eines Lernschritts, bleibt bei offener Notiz dasselbe Blatt zum Sichern bestehen. Die übrigen Lernschritte sind gesperrt. Eine bereits aufgedeckte Vermutung bleibt unveränderlich.
+
+Der [Konflikttest](../../produkt/Packages/Tests/TaskEngineTests/ForscherheftTests.swift) speichert zuerst einen anderen gültigen Lernschritt auf demselben Stand. Das Reisejournal weist den veralteten Schreibversuch ab. Das getrennte Sichern der Notiz verändert weder die gültige Wahl noch den Bericht. Der Test belegt den Speicherpfad. Die Sichtbarkeit des Entwurfs beim tatsächlichen Fensterwechsel und bei einem Fehler ist am Gerät zu prüfen. Ungesicherte Texte überstehen kein Beenden der App. Diese Funktion betrifft nur die Forschungsnotiz, keine flüchtige Zeichnung oder Antwort.
 
 ## Prüfung beider Profile
 

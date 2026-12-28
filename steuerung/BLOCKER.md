@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand d91b3c0 am 28. Dezember 2026
+
+Für [d91b3c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d91b3c0f588b730c5f3d76c0863190461b5e011e) fehlt das Endergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241). Im [älteren Lauf 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) meldeten bei der Sichtung sieben Gruppen Fehlschläge. Die Ursache je Fall ist aus dem Gruppenstatus allein nicht bestimmbar. Die neue Diagnose trennt die ergänzenden Gruppen und gewährt längere Laufzeiten. Die vollständige Prüfung mit 207 nativen Fällen, Zeitgrenzen, Identitätsvergleich und Kontrolle der Laufzeitwarnungen bleiben erhalten.
+
+Offen sind unter anderem die [Prüfung der Notiz beim Schreibfehler](../docs/lehrplan/geraetecheck.md), die tatsächliche Ausgabe der Sprachabschnitte, Fokus, Bedienungshilfen, Drehung, geteiltes Fenster und Stift. Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52233873560/job/161527638880) liefert dafür keinen Gerätenachweis. Für fachliche Tiefe, Lehrplanabdeckung, verdeckte Handschriftproben, Rechte, Datenschutz und Kinderbereich fehlen unabhängige Nachweise.
+
+[521 bestehende und 825 zusätzliche Testdefinitionen](../docs/lehrplan/erhaltung-d91b3c0.json) und [187, 167 und 156 weitere Commits](../docs/lehrplan/vergleich-d91b3c0.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Sperren der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-d91b3c0.md) verlangen die externe Bindung von Produktquellen und Änderungen. Getrennte Prüf- und Freigabeidentitäten, bestätigter Zugang zu App Store Connect, passendes Signierprofil, signiertes Archiv und bestätigte Apple-Verarbeitung sind offen. Keine Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand a12e20b am 28. Dezember 2026
 
 Für [a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32) fehlt das Endergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230939401) mit 206 nativen Fällen. Im [älteren Lauf 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) hatten bei der Sichtung 6 Gruppen Fehlschläge gemeldet. Darunter sind die Rückfrage, das Tagesziel, die Kurzaufgabe, Lesehilfen und Wahl, der Modultest und der Jahresauftrag. Zwischen zwei Eingaben mit derselben Tastenkennung prüft der neue Modultest ausdrücklich den Kartenwechsel. Die Ursache der alten Fehlschläge bleibt offen. Die zusätzliche Einzelauswertung ersetzt weder die vollständige Ausführung noch den physischen iPad-Versuch.

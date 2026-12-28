@@ -1,0 +1,98 @@
+{
+  "stand": "d91b3c0f588b730c5f3d76c0863190461b5e011e",
+  "art": "Struktureller Abgleich der 28 Stationsquellen mit den zwei Stufenlisten",
+  "fachlicheFreigabe": false,
+  "verschiedeneWortlaute": {
+    "code": 1405,
+    "auftrag": 1405,
+    "beispiel": 1405,
+    "frage": 1405,
+    "wechsel": 1405,
+    "pruefen": 1405
+  },
+  "profile": {
+    "LU": {
+      "zeilen": 1281,
+      "eindeutigeStufen": 1281,
+      "nurStationInZuordnung": 1018,
+      "klassen": [
+        237,
+        222,
+        198,
+        197,
+        226,
+        201
+      ],
+      "fächer": {
+        "BG": 78,
+        "BS": 166,
+        "D": 148,
+        "FS1E": 62,
+        "FS2F": 62,
+        "MA": 181,
+        "MI": 41,
+        "MU": 128,
+        "NMG": 351,
+        "TTG": 64
+      }
+    },
+    "BE": {
+      "zeilen": 1281,
+      "eindeutigeStufen": 1281,
+      "nurStationInZuordnung": 1017,
+      "klassen": [
+        237,
+        222,
+        197,
+        198,
+        226,
+        201
+      ],
+      "fächer": {
+        "BG": 78,
+        "BS": 166,
+        "D": 148,
+        "FS1F": 62,
+        "FS2E": 62,
+        "MA": 181,
+        "MI": 41,
+        "MU": 128,
+        "NMG": 351,
+        "TTG": 64
+      }
+    }
+  },
+  "gitBlobs": {
+    "produkt/Packages/Sources/TaskEngine/Deutschinhalt.swift": "5f37d6d389d3a73f8d3c31516c786a45d4657dfc",
+    "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift": "160f2046929406d1078c227985492d9f8937ace6",
+    "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift": "acb2dae961f429b0fdab390414db5677443a98a4",
+    "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift": "051c464a62ad98569605c4b1658155d489b2e984",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift": "e629bca575b518a9adf9af7a79421a8072fda608",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift": "b4c5ffe0d1a02054910a31116ff2cf5beb719a3d",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift": "d9299462a9ee9c869b3d5bb68d3889c689a17bdf",
+    "produkt/Packages/Sources/TaskEngine/Naturinhalt1.swift": "2422d89bf9dae80fd3285d23df17ea72a4c330f9",
+    "produkt/Packages/Sources/TaskEngine/Naturinhalt2.swift": "920a3c3fa5aa1598df85397adeb09eb987758b79",
+    "produkt/Packages/Sources/TaskEngine/Naturinhalt3.swift": "f34d02c0e108269062f9977fd319c5ee45afb316",
+    "produkt/Packages/Sources/TaskEngine/Naturinhalt4.swift": "84be23088deaece389194a6b6b92245632b4205b",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot1.swift": "9b01c9155345c640e2e9a4729c9a2e0263c7fdd2",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot2.swift": "9b4b36ce6d744ea4870ecb877110d20eee3f5e23",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot3.swift": "9d36c88860e42010053c11c4f9b054a7fa7eafee",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot4.swift": "d03f81dd5d710a4367ee116648bcd66732f6e6f4",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot5.swift": "fb96c551d99347f01e61d806f08201a6cc579327",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot6.swift": "ae331866f3752ed7bec191954c454981dd7591f2",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot7.swift": "df784dd99fe60eec4cce0f4b40d7918a2fc474c2",
+    "produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift": "b016ca3d455e189bd5ce3ea4d47fa5527222d71a",
+    "produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift": "bc574e03385cbb5259b16f5b0ccd49d59faeb2e2",
+    "produkt/Packages/Sources/TaskEngine/Sportinhalt3.swift": "1301b5698202e52109bdeaaad85b9072ac4ab59d",
+    "produkt/Packages/Sources/TaskEngine/SprachinhaltE.swift": "1c7bd3e622ddfa32fea655e8a04a626ecf4e06d9",
+    "produkt/Packages/Sources/TaskEngine/SprachinhaltF.swift": "8a8a1f517cda333a2ba90e4e5f253fcff24e7e24",
+    "produkt/Packages/Sources/TaskEngine/Stationsinhalt.swift": "77eb936c848fcfd1744113c44adf2ed8305f50bd",
+    "produkt/Packages/Sources/TaskEngine/Zusatzinhalt1.swift": "bf98ca569321955fbf0ebd798b5bf01428847985",
+    "produkt/Packages/Sources/TaskEngine/Zusatzinhalt2.swift": "f0101cd8a0496080d53e3c75b5ec1b165fc50593",
+    "produkt/Packages/Sources/TaskEngine/Zusatzinhalt3.swift": "c91644f744d592268b7869a685455b3efa0e3cae",
+    "produkt/Packages/Sources/TaskEngine/Zusatzinhalt4.swift": "70c2aaaf963697b28824afd78b71e5f08df1516e",
+    "docs/lehrplan/stufen-LU.tsv": "4b0f03e3949ea798010e185982cfd89e6be515e9",
+    "docs/lehrplan/stufen-BE.tsv": "a339d9ef612497abfc5b1c42dbb478453f459e39"
+  },
+  "übernahme": "Alle 28 Stationsquellen und beide Kantonsregister stimmen in ihren Git-Objekten mit a12e20b überein."
+}
