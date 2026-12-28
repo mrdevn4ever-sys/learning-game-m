@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand a47a998 am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a47a9982a988928c6bd3ca2143e2d9eaf85d19cd) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Forscherfälle](../docs/lehrplan/forscherfaelle.md) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312418088/job/161786063086)
+
+### Behobene Punkte im Lernablauf
+
+Die [erste Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52310034448/job/161778055174) bestand. Die zusätzliche Durchsicht zeigte zwei Lücken. Bei nicht bestätigter Speicherung blieben Tasten bedienbar. Ein interner Rückblick konnte eine ausstehende Anschlussfrage bereits als Abweichung deuten. Das Journal wartet jetzt auf die Antwort. Bei einem Speicherfehler sperrt die Ansicht die Auswahl und lässt den Rückweg offen. Der Löschhinweis trennt die Forscherfälle vom separaten Forscherheft. [Alle 1’358 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52311056118/job/161781499305) einschliesslich der erweiterten Prüfung zu offenen Runden sind erneut bestanden. Das Verhalten der Tasten ist am Gerät zu prüfen.
+
+### Bestehende Sperren
+
+Von den [554 ursprünglichen Prüfungen](../docs/lehrplan/betriebsnachweis-a47a998.md) bestanden 551. Zwei Vergleiche erwarten den historischen App-Baum, eine Prüfung die damalige Änderungsliste. [253, 233 und 222 zusätzliche Commits](../docs/lehrplan/vergleich-a47a998.json) gegenüber Basis, Heft und Werkzeugstand. Der verbindliche Ersatzbeleg erfordert externe Prüfwerte, einen unabhängigen Nachweis und eine Quittung gemäss [ADR 0011](../docs/adr/0011-externe-revisionsbindung.md). Die [Ausnahme für Speicherdateien](../docs/adr/0012-geraeteproben-und-lernheft.md) wurde nicht erweitert.
+
+Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/161786677897) wartete bei der Erfassung ohne zugewiesenen Mac. Vor dem Start waren bereits 39 frühere iPad-Aufträge in der Warteschlange. Die Ursache ist unbekannt. Weder der ungeteilte Pflichtlauf noch die [neun Gruppen](../docs/lehrplan/ipadfolgen-a47a998.json) mit 183 UI- und 46 nativen Speicher- und Tonfällen sind auf dem aktuellen Stand bestanden. Für die [elf unterschiedlichen Fehler](../docs/lehrplan/geraetecheck.md) aus zwei früheren Simulatorläufen ist die Wiederholungsprüfung offen.
+
+Die Gegenlesung der Entwürfe und die Prüfung des Quellenregisters ersetzen keine unabhängige Fachprüfung. Insbesondere sind die Übertragbarkeit auf eigene Arbeiten und die Verständlichkeit für die jeweilige Klasse offen. Alle elf Lernbereiche, reale iPads, Barrierefreiheit, Audio, verdeckte Handschriftprüfung, Datenschutz und Betrieb brauchen weitere Nachweise. Apple-Mitgliedschaft und Vertragslage sind unbestätigt. Nutzbare Zugänge für Signierung und App Store Connect fehlen. Es liegt kein signiertes Archiv und kein von Apple verarbeiteter interner TestFlight-Build vor. Kein Upload, keine Einladungen und keine Veröffentlichung.
+
 ## Entwicklungsstand 24cc8fc am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24cc8fc712a7d3f3675beac8f36581c2b94394d8) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Satzbau](../docs/lehrplan/satzbau.md) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972)

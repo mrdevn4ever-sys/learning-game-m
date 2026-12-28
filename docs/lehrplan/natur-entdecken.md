@@ -3,6 +3,8 @@
 **Einstieg in der App**  
 In der Lernreise den Kanton und die Klasse wählen. Unter **Natur, Mensch, Gesellschaft entdecken** gibt es eine vorgeschlagene Station, eine Themenauswahl, das Sachlexikon, das eigene Forscherheft, das Wasserbecken und die verfügbaren Fälle aus «Mit Ideen und Gründen». Ein Kind kann einen eigenen Weg wählen.
 
+Über **Forscherfälle mit Lernstand** sind in jeder Klasse 14 Geschichten dieses Fachs erreichbar. Bei den [72 neuen Fällen](forscherfaelle.md) gehört zu jedem eigenen Auftrag eine Wissenskarte der entsprechenden Station. Das Forscherheft mit den eigenen Notizen bleibt getrennt.
+
 ## So verläuft eine Station
 
 In der 1. Klasse tragen zwei Bären blaue Mützen. Woran kann man sie unterscheiden? Erst eine Vermutung aufschreiben, laut aussprechen oder überspringen. Die neue Spur verrät die Farbe ihrer Ohren und was sie gern tun. Das Kind spielt einen der Bären, vergleicht seine Vermutung mit der Spur und kann einzeln festhalten, was es beobachtet und wie es den Unterschied erklärt. Eine passende erste Idee darf bestehen bleiben. Wenn die Idee übersprungen wurde, fordert die App keine Bestätigung oder Änderung ein.
