@@ -1,0 +1,73 @@
+name: Chnobel · Offene Bewegungsprobe ohne Freigabe
+on:
+  push:
+    branches: [ci/strichbewegung-95c]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  STAND: '58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51'
+jobs:
+  bewegung:
+    name: Bewegungsprobe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prüfmatrix und Trennung von Stiftbewegung und Zielantwort
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          python3 --version
+          python3 -B -m unittest discover -s steuerung/werkzeuge/lernreise/bewegung -p test_bewegung.py -v
+      - name: Öffentliche Strichfolgen zweimal ohne Netz lesen und alle Eingaben abgleichen
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          docker pull swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          python3 -B steuerung/werkzeuge/lernreise/bewegung/pruefen.py "$STAND"
+          python3 -B steuerung/werkzeuge/lernreise/bewegung/vergleich.py "$STAND"
+          test -z "$(git status --porcelain)"
+  formen:
+    name: Geometrie und Bestätigung
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Getrennte Swift-Probe für Eingabefelder und Striche
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          tmp=$(mktemp -d)
+          mkdir "$tmp/Sources" "$tmp/Tests"
+          cp -r produkt/Packages/Sources/{InputKit,RecognitionKit} "$tmp/Sources/"
+          cp -r produkt/Packages/Tests/RecognitionKitTests "$tmp/Tests/"
+          cat > "$tmp/Package.swift" <<'SWIFT'
+          // swift-tools-version: 6.0
+          import PackageDescription
+          let package = Package(name: "OffeneStrichprobe", targets: [
+              .target(name: "InputKit"),
+              .target(name: "RecognitionKit", dependencies: ["InputKit"]),
+              .testTarget(name: "RecognitionKitTests", dependencies: ["InputKit", "RecognitionKit"])
+          ])
+          SWIFT
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$tmp:/src:ro" --workdir /src "$bild" swift test --scratch-path /tmp/probe --jobs 4
+          test -z "$(git status --porcelain)"
