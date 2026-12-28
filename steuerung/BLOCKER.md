@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand 50f70ee am 28. Dezember 2026
+
+### Was der Stand nachweist
+
+Im [ersten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52286843467/job/161700318733) scheiterte die Probe zur zweiten Elternfreigabe nach rund 100 Sekunden mit «geändert». Das Protokoll unterscheidet die möglichen Gründe dieses Fehlers nicht. Die Wartezeit auf die Ablage konnte die 60 Sekunden der Freigabe überschreiten. Die positive Einmalprobe wird nun auf der isolierten Ablage mit frischer Erlaubnis gestartet. Sie verlangt ausdrücklich, dass die zweite Ausgabe trotz noch laufender Frist scheitert. Eine zusätzliche asynchrone Prüfung verlangt die Ablehnung einer bereits abgelaufenen ersten Ausgabe. Das Zeitfenster im Produkt ist unverändert. Der [erneute Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52287777497/job/161703493713) bestand alle 1’311 Pakettests.
+
+Der [Abgleich mit den kantonalen Dokumenten](../docs/lehrplan/stufenblick.md) erfasst Aufbauten und Markierungen. Beim Berner Fachbereich Deutsch blieben die bisherigen Seitenzahlen im Gesamtband bei dieser Sichtung unbestätigt. Zu allen 28 Aufbauten sind gesonderte Teildrucke eingetragen. Acht NMG-Einträge wurden über die Kombination von PDF-Text und Seitenbild eines weiteren Ausdrucks überprüft. Auch bei korrektem Code bleiben der fachliche Gehalt der Teilhandlungen und deren Eignung für die empfohlene Klasse zu beurteilen.
+
+### Was die Freigabe sperrt
+
+[235, 215 und 204 zusätzliche Commits](../docs/lehrplan/vergleich-50f70ee.json) gegenüber Basis, Heft und Werkzeugstand. Zwei historische Tests beanstanden den früheren Baum von `produkt/App`, einer die damalige Änderungsliste. Die [unveränderte Prüfung](../docs/lehrplan/betriebsnachweis-50f70ee.md) sperrt die Integration. Die externe Revisionsbindung und die getrennte Prüfung bleiben erforderlich.
+
+Vor der neuen [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52288626305) warteten 35 frühere Aufträge. Die geprüften Beispiele nutzten macOS 15 mit und ohne Intel-Vorgabe. Der neue Versuch verwendet das [Standardabbild macOS 26](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md) mit derselben Xcode-Version 26.3. Zuerst muss der Paket- und Buildauftrag erfolgreich sein. Bei der Erfassung lautete sein Status «queued». Die Ursache der Wartezeit ist nicht belegt. Die [Gruppentests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52288522089/job/161705980311) bestätigen die Aufteilung und Fehlererkennung. Sie liefern keine Xcode-Ergebnisse für die App. Die elf unterschiedlichen Fehler aus den früheren Zeitüberschreitungen, der ungeteilte Pflichtlauf, tatsächliche Tastatur-, Sprach- und Fokusprüfungen, reale Geräte sowie verdeckte Handschriftproben sind offen.
+
+Die 13 Kriterien erfordern weiterhin die unabhängigen fachlichen, didaktischen und technischen Nachweise am selben Stand. Für den freigegebenen Lauf fehlen bestätigte Apple-Mitgliedschaft und Verträge sowie verwendbare Signier- und App-Store-Connect-Zugänge. Kein signiertes Archiv, kein Upload, keine bestätigte Verarbeitung bei Apple. Es gab keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand de9507a am 28. Dezember 2026
 
 Für [de9507a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/de9507a9bcb3894b0801893b83e1d0f29544d0e5) liegen [1’303 bestandene Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52283769446/job/161690104177) vor. Die [drei historischen Konflikte](../docs/lehrplan/betriebsnachweis-de9507a.md) betreffen zweimal den früheren App-Baum und einmal die historische Änderungsliste. 551 von 554 Fällen bestanden. Der [Vergleich](../docs/lehrplan/vergleich-de9507a.json) mit Basis, Heft und Werkzeugstand ergibt 231, 211 und 200 zusätzliche Commits. Eine externe Revisionsbindung und getrennte Prüfidentitäten sind weiterhin erforderlich.
