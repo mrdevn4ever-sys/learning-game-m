@@ -549,6 +549,7 @@ struct Lernentwurf: View {
     var tastatur: FocusState<Bool>.Binding? = nil
     enum Abschnitt { case einzeln, ersteIdee, weitereIdee }
     var abschnitt: Abschnitt = .einzeln
+    @Environment(\.schreibrahmen) private var schreibrahmen
     private var folge: Bool { abschnitt == .weitereIdee }
     private var titel: String {
         switch abschnitt {
@@ -601,8 +602,8 @@ struct Lernentwurf: View {
                     Button("Tastatur schliessen") { tastaturSchliessen() }
                         .frame(minHeight: 44).accessibilityIdentifier(folge ? "weiter-entwurf-fertig" : "lernen-entwurf-fertig")
                 }
-                if mitSchreibknopf && !notiz.text.isEmpty {
-                    Text("Du kannst deinen Text ins Schreibheft mitnehmen und dort speichern. Die Zeichnung bleibt hier.")
+                if mitSchreibknopf && schreibrahmen != nil && !notiz.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text("Ins Schreibheft kommt nur dein Text. Dort entscheidest du, ob du ihn sicherst. Die Zeichnung bleibt hier.")
                         .font(.callout)
                     Schreibknopf(text: notiz.text, titel: "Text ins Schreibheft mitnehmen")
                 }

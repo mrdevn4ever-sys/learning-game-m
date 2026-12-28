@@ -445,7 +445,7 @@ struct LernreiseView: View {
                 MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                     guard phase == .active, medienlabor, !beschäftigt else { return }
                     ändern(aktion)
-                }
+                }.environment(\.schreibrahmen, schreibrahmen)
             }
             .sheet(isPresented: $tagesziel) {
                 TageszieleView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
@@ -457,7 +457,7 @@ struct LernreiseView: View {
                 ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                     guard phase == .active, zielwege, !beschäftigt else { return }
                     ändern(aktion)
-                }
+                }.environment(\.schreibrahmen, schreibrahmen)
             }
             .sheet(isPresented: $hausaufgaben) {
                 HausaufgabenView(kanton: heft.kanton, klasse: heft.stufe, profil: profil)
