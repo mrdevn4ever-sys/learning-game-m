@@ -139,6 +139,17 @@ struct LernsucheView: View {
     private var inhalt: some View {
         List {
             suchfeld
+            if frage.isEmpty && ergebnis == .leer {
+                Section {
+                    NavigationLink {
+                        BruchwerkstattView()
+                    } label: {
+                        Label("Brüche zeichnen, vergleichen und rechnen", systemImage: "rectangle.split.3x1")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lernsuche-bruchwerkstatt")
+                }
+            }
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
             } else if frage.isEmpty {
@@ -184,15 +195,6 @@ struct LernsucheView: View {
     @ViewBuilder private var antwort: some View {
         switch ergebnis {
         case .leer:
-            Section {
-                NavigationLink {
-                    BruchwerkstattView()
-                } label: {
-                    Label("Brüche zeichnen, vergleichen und rechnen", systemImage: "rectangle.split.3x1")
-                        .frame(minHeight: 44)
-                }
-                .accessibilityIdentifier("lernsuche-bruchwerkstatt")
-            }
             Section {
                 DisclosureGroup("Fragen entdecken") {
                     ForEach(Wissenskarte.themen) { thema in
@@ -600,6 +602,144 @@ private struct Rechenschritt: View {
     }
 }
 
+@MainActor
+private struct Wissensschalter: View {
+    let titel, kennung: String
+    @Binding var offen: Bool
+
+    var body: some View {
+        Button { offen.toggle() } label: {
+            HStack(spacing: 12) {
+                Text(titel).multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                Image(systemName: offen ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+        .accessibilityHint(Text(offen ? "Inhalt ausblenden" : "Inhalt anzeigen"))
+        .accessibilityIdentifier(kennung)
+    }
+}
+
+@MainActor
+private struct WissensprobeView: View {
+    @State var probe: Wissensprobe
+    let anwenden: () -> Void
+    @Environment(\.dismiss) private var schliessen
+
+    private var meldung: String {
+        switch probe.stand {
+        case .offen: return "Wähle eine Antwort."
+        case .nochmals: return "Schau noch einmal hin."
+        case .passend: return probe.mitTipp ? "Das passt mit dem Tipp." : "Das passt!"
+        case .verbessert: return "Du hast deine Idee verbessert."
+        case .aufgedeckt: return "Zum Vergleichen aufgedeckt"
+        }
+    }
+
+    private var lesetext: String {
+        var teile = [probe.frage]
+        if let antwort = probe.antwort {
+            teile += [meldung, antwort]
+        } else {
+            teile += ["Eins. " + probe.möglichkeiten[0], "Zwei. " + probe.möglichkeiten[1]]
+            if let tipp = probe.tipp { teile += ["Tipp.", tipp] }
+            if probe.stand == .nochmals { teile.append(meldung) }
+        }
+        if let grund = probe.erklärung { teile.append(grund) }
+        return teile.joined(separator: "\n")
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text(probe.frage).font(.title3.bold()).lineSpacing(4)
+                        .accessibilityAddTraits(.isHeader).accessibilityIdentifier("wissen-fall")
+                    Zielton(text: lesetext, fach: .nmg, freigegeben: true,
+                            kennung: "wissen-fall-ton", anfragen: {})
+                        .buttonStyle(.borderless).id(lesetext)
+                } header: {
+                    Text(probe.karte.titel)
+                }
+                if let antwort = probe.antwort {
+                    Section {
+                        Text(meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
+                        Text(antwort).font(.title3).accessibilityIdentifier("wissen-fall-antwort")
+                        begründung
+                        Text("Erkläre mit eigenen Worten, warum die andere Antwort nicht passt.")
+                        Button { anwenden() } label: {
+                            Label("Jetzt selbst ausprobieren", systemImage: "hand.draw").frame(minHeight: 44)
+                        }.accessibilityIdentifier("wissen-fall-anwenden")
+                    }
+                } else {
+                    auswahl
+                }
+                Section {
+                    Text(probe.karte.herkunft).font(.footnote).accessibilityIdentifier("wissen-fall-quelle")
+                } footer: {
+                    Text("Eigenes Beispiel von Chnobel zur Quelle dieser Karte. Deine Wahl bleibt nur hier und zählt nicht für deinen Lernstand.")
+                }
+            }
+            .navigationTitle("Deine Idee")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("wissen-fall-zu")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var begründung: some View {
+        if let grund = probe.erklärung {
+            Text(grund).lineSpacing(4).accessibilityIdentifier("wissen-fall-grund")
+        }
+    }
+
+    private var auswahl: some View {
+        Section {
+            if probe.stand == .nochmals {
+                Text(meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
+                begründung
+            }
+            if let tipp = probe.tipp {
+                Label(tipp, systemImage: "lightbulb").accessibilityIdentifier("wissen-fall-tipp")
+            }
+            ForEach(probe.möglichkeiten.indices, id: \.self) { i in
+                let gewählt = probe.wahl == i
+                Button { probe.wählen(i) } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Image(systemName: gewählt ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                        Text(probe.möglichkeiten[i]).multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(gewählt ? .isSelected : [])
+                .accessibilityIdentifier("wissen-fall-wahl-\(i)")
+            }
+            Button("Antwort prüfen") { probe.prüfen() }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44).disabled(probe.wahl == nil)
+                .accessibilityIdentifier("wissen-fall-pruefen")
+            if !probe.mitTipp {
+                Button("Ich brauche einen Tipp") { probe.helfen() }
+                    .frame(minHeight: 44).accessibilityIdentifier("wissen-fall-hilfe")
+            }
+            Button("Lösung zeigen") { probe.aufdecken() }
+                .frame(minHeight: 44).accessibilityIdentifier("wissen-fall-loesung")
+        } header: {
+            Text("Welche Antwort passt?")
+        }
+    }
+}
+
 /// Der aktive Bezug enthält nur einen festen Fund. Jeder Wechsel baut
 /// Vorlesen, Vergleich und Zeichenfläche neu auf.
 @MainActor
@@ -609,6 +749,11 @@ private struct FragekarteView: View {
     @Environment(\.scenePhase) private var phase
     @State private var zeichnung: PKDrawing?
     @State private var blatt = UUID()
+    @State private var quelleOffen = false
+    @State private var bildOffen = false
+    @State private var vergleichOffen = false
+    @State private var probe: Wissensprobe?
+    @State private var anwenden = false
 
     var body: some View {
         Section {
@@ -621,13 +766,15 @@ private struct FragekarteView: View {
             Text(faden.quelle).font(.footnote)
                 .accessibilityIdentifier("wissen-quelle")
             if let k = faden.karte {
-                DisclosureGroup("Woher weiss Chnobel das?") {
+                Wissensschalter(titel: "Woher weiss Chnobel das?", kennung: "wissen-herkunft", offen: $quelleOffen)
+                if quelleOffen {
                     Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
-                }.accessibilityIdentifier("wissen-herkunft")
+                }
             }
             Zielton(text: faden.text, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
-                DisclosureGroup("Meine Idee zeichnen") {
+                Wissensschalter(titel: "Meine Idee zeichnen", kennung: "wissen-zeichnen", offen: $bildOffen)
+                if bildOffen {
                     Text("Zeichne ohne Namen. Du kannst deine Idee auch erzählen. Beim Wechsel verschwindet die Zeichnung.")
                     let id = blatt
                     Ziffernfeld(original: zeichnung) { bild in
@@ -641,14 +788,19 @@ private struct FragekarteView: View {
                         .frame(minHeight: 44)
                         .disabled(zeichnung == nil)
                 }
-                .accessibilityIdentifier("wissen-zeichnen")
             }
             if let vergleich = faden.vergleich {
-                DisclosureGroup("Mit deiner Idee vergleichen") {
+                Wissensschalter(titel: "Mit deiner Idee vergleichen", kennung: "wissen-vergleichen", offen: $vergleichOffen)
+                if vergleichOffen {
                     Text(vergleich).lineSpacing(4).accessibilityIdentifier("wissen-probe")
                     Zielton(text: vergleich, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
                 }
-                .accessibilityIdentifier("wissen-vergleichen")
+            }
+            if let karte = faden.karte {
+                Button { probe = Wissensprobe(karte) } label: {
+                    Label("An einem neuen Beispiel üben", systemImage: "questionmark.circle")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("wissen-fall-start")
             }
             if let seite = faden.seite {
                 NavigationLink {
@@ -659,6 +811,20 @@ private struct FragekarteView: View {
             }
         } header: {
             Text(faden.sicht.titel)
+        }
+        .sheet(item: $probe, onDismiss: {
+            guard anwenden, phase == .active else { anwenden = false; return }
+            anwenden = false
+            if faden.sicht == .zeigen {
+                vergleichOffen = false
+            } else {
+                wählen(faden.wechseln(.zeigen))
+            }
+        }) { runde in
+            WissensprobeView(probe: runde) {
+                anwenden = true
+                probe = nil
+            }
         }
         Fragewechsel(faden: faden, wählen: wählen)
         if let karte = faden.karte {

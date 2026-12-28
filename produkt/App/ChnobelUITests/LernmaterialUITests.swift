@@ -597,6 +597,64 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
     }
 
+    @MainActor func testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe() {
+        let app = start()
+        bildsuche(app)
+        bildfrage("Mond", app)
+        let quelle = finde("wissen-quelle", app).label
+        tippe("wissen-fall-start", app)
+        XCTAssertTrue(finde("wissen-fall", app).label.contains("Mondsichel"))
+        XCTAssertEqual(finde("wissen-fall-quelle", app).label, quelle)
+        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        XCTAssertFalse(element("wissen-fall-antwort", app).exists)
+        tippe("wissen-fall-hilfe", app)
+        XCTAssertTrue(finde("wissen-fall-tipp", app).label.contains("helle Hälfte"))
+        XCTAssertFalse(element("wissen-fall-grund", app).exists)
+        let tasten = ["wissen-fall-wahl-0", "wissen-fall-wahl-1"]
+        let namen = tasten.map { finde($0, app).label }
+        guard let i = namen.firstIndex(of: "Die Sonne beleuchtet nur einen Streifen.") else {
+            return XCTFail("Die zweite Erklärung fehlt.")
+        }
+        tippe(tasten[i], app)
+        tippe("wissen-fall-pruefen", app)
+        XCTAssertTrue(finde("wissen-fall-grund", app).label.contains("von uns weg"))
+        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        XCTAssertFalse(element("wissen-fall-antwort", app).exists)
+        tippe(tasten[1 - i], app)
+        tippe("wissen-fall-pruefen", app)
+        XCTAssertEqual(finde("wissen-fall-antwort", app).label, "Wir sehen wenig von der hellen Mondhälfte.")
+        XCTAssertTrue(finde("wissen-fall-stand", app).label.contains("verbessert"))
+        tippe("wissen-fall-anwenden", app)
+        XCTAssertTrue(finde("wissen-text-zeigen", app).label.contains("Kreise"))
+        XCTAssertEqual(finde("wissen-quelle", app).label, quelle)
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        tippe("wissen-fall-start", app)
+        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        XCTAssertFalse(element("wissen-fall-tipp", app).exists)
+        tippe("wissen-fall-loesung", app)
+        XCTAssertEqual(finde("wissen-fall-stand", app).label, "Zum Vergleichen aufgedeckt")
+        XCTAssertFalse(element("wissen-fall-pruefen", app).exists)
+        tippe("wissen-fall-zu", app)
+        XCTAssertTrue(element("wissen-fall", app).waitForNonExistence(timeout: 8))
+    }
+
+    @MainActor func testWortErstNachDemVergleichenAufdecken() {
+        let app = start()
+        bildsuche(app, klasse: 6)
+        bildfrage("Wie heisst warum auf Englisch?", app)
+        tippe("wissen-sicht-anders", app)
+        XCTAssertEqual(finde("wissen-thema", app).label, "Englisch · warum")
+        XCTAssertFalse(finde("wissen-text-anders", app).label.lowercased().contains("why"))
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        tippe("wissen-vergleichen", app)
+        XCTAssertEqual(finde("wissen-probe", app).label, "why")
+        tippe("wissen-sicht-zeigen", app)
+        XCTAssertEqual(finde("wissen-thema", app).label, "Englisch · warum")
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        tippe("wissen-sicht-anders", app)
+        XCTAssertEqual(finde("wissen-vergleichen", app).value as? String, "Geschlossen")
+    }
+
     @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
         let app = start()
         tippe("lernreise-material", app)
@@ -615,6 +673,16 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("wissen-probe", app).exists)
         tippe("wissen-vergleichen", app)
         XCTAssertTrue(finde("wissen-probe", app).label.contains("Halbmond"))
+        XCTAssertEqual(finde("wissen-vergleichen", app).value as? String, "Geöffnet")
+        tippe("wissen-vergleichen", app)
+        XCTAssertTrue(element("wissen-probe", app).waitForNonExistence(timeout: 5))
+        tippe("wissen-vergleichen", app)
+        XCTAssertTrue(finde("wissen-probe", app).label.contains("Halbmond"))
+        tippe("wissen-sicht-anders", app)
+        tippe("wissen-sicht-zeigen", app)
+        XCTAssertEqual(finde("wissen-vergleichen", app).value as? String, "Geschlossen")
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        XCTAssertEqual(finde("wissen-quelle", app).label, quelle)
         tippe("wissen-verlassen", app)
         XCTAssertTrue(element("wissen-thema", app).waitForNonExistence(timeout: 5))
     }
@@ -2120,7 +2188,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("sach-zeichen-Plus", app)
         eingeben("sach-zahl", "9", app)
         tippe("sach-pruefen", app)
-        XCTAssertTrue(finde("sach-vergleich", app).label.contains("= 9"))
+        XCTAssertTrue(finde("sach-vergleich", app).wait(for: \.label, toEqual: "5 plus 4 gleich 9", timeout: 8))
         XCTAssertTrue(finde("sach-hilfen", app).label.contains("Rückfrage"))
         tippe("sach-andere", app)
         let weiter = app.alerts.buttons["Weiter"]

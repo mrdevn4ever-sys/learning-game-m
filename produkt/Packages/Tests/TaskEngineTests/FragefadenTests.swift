@@ -5,6 +5,104 @@ struct FragefadenTests {
     private static let lu = Lernsuche(kanton: .luzern, stufe: 6)
     private static let be = Lernsuche(kanton: .bern, stufe: 1)
 
+    @Test func sechzigNeueBeispieleMitVerdeckterAntwortInBeidenReihenfolgen() throws {
+        var fragen = Set<String>()
+        var tipps = Set<String>()
+        var gründe = Set<String>()
+        for k in Wissenskarte.alle {
+            let a = try #require(Wissensprobe(k, tauschen: false))
+            var b = try #require(Wissensprobe(k, tauschen: true))
+            #expect(a.karte == k && a.id == k.id && b.karte.herkunft == k.herkunft)
+            #expect(a.frage == b.frage && a.frage.hasSuffix("?"))
+            #expect(![k.frage, k.irrtum, k.probiere].contains(a.frage))
+            #expect(a.möglichkeiten.count == 2 && Set(a.möglichkeiten).count == 2)
+            #expect(a.möglichkeiten == Array(b.möglichkeiten.reversed()))
+            #expect(a.möglichkeiten.allSatisfy { !$0.isEmpty && $0.count <= 80 })
+            #expect(b.wahl == nil && b.tipp == nil && b.antwort == nil && b.erklärung == nil)
+            b.wählen(-1)
+            b.wählen(2)
+            b.prüfen()
+            #expect(b.wahl == nil && !b.fertig && b.stand == .offen)
+            b.helfen()
+            let tipp = try #require(b.tipp)
+            #expect(!tipp.isEmpty && b.antwort == nil && b.erklärung == nil)
+            b.wählen(0)
+            b.wählen(1)
+            #expect(b.antwort == nil && b.erklärung == nil && b.stand == .offen)
+            b.prüfen()
+            #expect(b.stand == .passend && b.mitTipp && b.tipp == nil)
+            #expect(b.antwort == a.möglichkeiten.first && b.fertig)
+            let grund = try #require(b.erklärung)
+            #expect(grund != tipp && !grund.isEmpty)
+            fragen.insert(a.frage)
+            tipps.insert(tipp)
+            gründe.insert(grund)
+        }
+        #expect(fragen.count == 60 && tipps.count == 60 && gründe.count == 60)
+    }
+
+    @Test func ersteWahlKorrekturUndAufdeckenBleibenVerschieden() throws {
+        for k in Wissenskarte.alle {
+            for drehen in [true, false] {
+                let index = drehen ? 1 : 0
+                let neu = try #require(Wissensprobe(k, tauschen: drehen))
+                var sofort = neu
+                sofort.wählen(index)
+                sofort.prüfen()
+                #expect(sofort.stand == .passend && !sofort.mitTipp)
+                var üben = neu
+                üben.wählen(1 - index)
+                üben.prüfen()
+                #expect(üben.stand == .nochmals && üben.wahl == nil && !üben.fertig)
+                #expect(üben.antwort == nil && üben.erklärung == sofort.erklärung)
+                üben.prüfen()
+                #expect(üben.stand == .nochmals)
+                var auflösung = üben
+                auflösung.aufdecken()
+                #expect(auflösung.stand == .aufgedeckt && auflösung.wahl == nil)
+                üben.helfen()
+                üben.wählen(index)
+                üben.prüfen()
+                #expect(üben.stand == .verbessert && üben.mitTipp)
+                for ende in [üben, sofort, auflösung] {
+                    var kopie = ende
+                    kopie.wählen(1 - index)
+                    kopie.helfen()
+                    kopie.prüfen()
+                    kopie.aufdecken()
+                    #expect(kopie == ende && ende.antwort == neu.möglichkeiten[index])
+                }
+                #expect(Wissensprobe(k, tauschen: drehen) == neu)
+            }
+        }
+    }
+
+    @Test func mondbeispielUnterscheidetSichtUndBeleuchtung() throws {
+        let mond = try #require(Self.be.auskunft("Mond").faden?.karte)
+        var runde = try #require(Wissensprobe(mond, tauschen: false))
+        #expect(runde.möglichkeiten[1] == "Die Sonne beleuchtet nur einen Streifen.")
+        runde.wählen(1)
+        runde.aufdecken()
+        #expect(runde.wahl == nil && runde.stand == .aufgedeckt)
+        #expect(runde.antwort == "Wir sehen wenig von der hellen Mondhälfte.")
+        #expect(runde.erklärung == "Die Sonne beleuchtet eine Hälfte. Diese zeigt gerade fast ganz von uns weg.")
+        #expect(runde.karte.herkunft.contains("NASA"))
+    }
+
+    @Test func wortInDerGegenrichtungErstBeimVergleichSichtbar() throws {
+        let en = try #require(Self.lu.auskunft("Wie heisst warum auf Englisch?").faden)
+        #expect(en.titel == "why — warum" && en.vergleich == nil)
+        for sicht in [Fragefaden.Sicht.anders, .zeigen] {
+            let auftrag = en.wechseln(sicht)
+            #expect(auftrag.titel == "Englisch · warum")
+            #expect(!auftrag.text.lowercased().contains("why"))
+            #expect(auftrag.vergleich == (sicht == .anders ? "why" : nil))
+            #expect(auftrag.quelle == en.quelle)
+            #expect(auftrag.wechseln(.kurz) == en)
+        }
+        #expect(Self.be.auskunft("Sag es anders", nach: en).faden == nil)
+    }
+
     @Test func jedeKarteMitBelegUndZweiWechselseitigenVerweisen() {
         let alle = Wissenskarte.alle.filter { $0.ausgabe == "Wissen 1" }
         #expect(alle.count == 24)

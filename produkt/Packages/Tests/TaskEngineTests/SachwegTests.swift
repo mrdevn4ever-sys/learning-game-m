@@ -56,6 +56,27 @@ struct SachwegTests {
         (.packen, (9072, 144), (9792, 204))
     ]
 
+    @Test func nachWiederaufnahmeBleibenRechnungUndSprechtextVollstaendig() throws {
+        var weg = try #require(Sachweg(klasse: 1, aufgabe: "k1-1a"))
+        weg.anfangen(.suchen)
+        abweichung(weg.zuordnen(.weg))
+        try weiter(weg.zuordnen(.zusammen))
+        try weiter(weg.einsetzen("5", "4"))
+        weg.darstellen()
+        let daten = try JSONEncoder().encode(weg)
+        var neu = try JSONDecoder().decode(Sachweg.self, from: daten)
+        #expect(neu.gültig && neu.rückfrage && neu.bild && neu.schritt == .zeichen)
+        #expect(neu.vergleich == nil)
+        try weiter(neu.wählen(.plus))
+        #expect(neu.vergleich == nil)
+        try weiter(neu.prüfen("9"))
+        let sichtbar = try #require(neu.vergleich)
+        #expect(sichtbar == "5 + 4 = 9")
+        #expect(Reisekarte.sprechtext(sichtbar, fach: .mathematik) == "5 plus 4 gleich 9")
+        #expect(neu.hilfetext == "Nach einem Versuch gab es eine Rückfrage.")
+        #expect(neu.andere?.id == "k1-1b")
+    }
+
     @Test func jedeGeschichteMitZahlenrollenRechnungUndTransfer() throws {
         for index in 0..<48 { try geschichte(index) }
     }

@@ -231,7 +231,12 @@ public struct Fragefaden: Sendable, Equatable {
     public let karte: Wissenskarte?
     public let seite: Lernsuche.Treffer?
     public let sicht: Sicht
-    public var titel: String { karte?.titel ?? seite?.titel ?? "" }
+    public var titel: String {
+        if let seite, case .wort(let paar) = seite.art, sicht == .anders || sicht == .zeigen {
+            return seite.lektion.fach.titel + " · " + paar.deutsch
+        }
+        return karte?.titel ?? seite?.titel ?? ""
+    }
     // Der Vorschlag enthält ausschliesslich die feste Frage aus dem
     // Katalog. Keine Teile der ursprünglichen Eingabe übernehmen.
     private var formulierungsindex: Int?
