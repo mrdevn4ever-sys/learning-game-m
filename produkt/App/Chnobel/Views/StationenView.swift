@@ -471,6 +471,7 @@ private struct Stationsblatt: View {
     @State private var antwort = ""
     @State private var wahl: Int?
     @State private var unklar = false
+    @State private var ideeOffen = false
     @State private var archivVergleich = false
     @State private var rückblickGewählt = false
     @State private var eingestiegen = Int64(Date().timeIntervalSince1970)
@@ -491,7 +492,7 @@ private struct Stationsblatt: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel }
+    private enum Ort: Hashable { case start, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee }
     private var s: Lernstation { blatt.station }
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
@@ -529,6 +530,7 @@ private struct Stationsblatt: View {
         .onChange(of: phase) {
             if phase != .active {
                 anhalten()
+                ideeOffen = false
                 if phase == .background { neuerEntwurf() }
             }
         }
@@ -675,6 +677,9 @@ private struct Stationsblatt: View {
             }
             .onChange(of: blatt.auswahl) { gehe(.auswahl, proxy) }
             .onChange(of: beleg != nil) { gehe(.start, proxy) }
+            .onChange(of: ideeOffen) {
+                if phase == .active && !nurSichern && beleg != nil { gehe(ideeOffen ? .idee : .einstieg, proxy) }
+            }
             .onChange(of: unklar) { if unklar { gehe(.unklar, proxy) } }
             .onChange(of: zeigen) { if zeigen { gehe(.wechsel, proxy) } }
             .onChange(of: (blatt.material || beleg != nil) && materialOffen) {
@@ -878,6 +883,41 @@ private struct Stationsblatt: View {
         }
     }
 
+    @ViewBuilder private func einstieg(_ karte: Stationsjournal.Rückblick) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                anhalten()
+                ideeOffen.toggle()
+            } label: {
+                Label(ideeOffen ? "Lernidee schliessen" : "Noch eine Idee anschauen",
+                      systemImage: ideeOffen ? "chevron.up" : "lightbulb")
+                    .frame(minHeight: 44)
+            }
+            .id(Ort.einstieg).accessibilityFocused($fokus, equals: .einstieg)
+            .accessibilityIdentifier("station-idee-start")
+            if ideeOffen {
+                Text(karte.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                    .id(Ort.idee).accessibilityFocused($fokus, equals: .idee)
+                    .accessibilityIdentifier("station-idee-titel")
+                Text(karte.idee).accessibilityIdentifier("station-idee-wissen")
+                Text(karte.ziel)
+                Text(karte.impuls).font(.body.bold())
+                Text("Du kannst es laut erklären oder zeichnen. Das wird hier nicht geprüft.").font(.callout)
+                if s.fremdsprache {
+                    nachhören("Lernidee", karte.text)
+                } else {
+                    Zielton(text: karte.text, fach: s.fach, freigegeben: true, kennung: "station-idee-ton") {}
+                }
+                Button("Zurück zu meinem Schritt") {
+                    anhalten()
+                    ideeOffen = false
+                }.frame(minHeight: 44).accessibilityIdentifier("station-idee-zurueck")
+            }
+        }
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.indigo.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+    }
+
     @ViewBuilder private func rückmeldung(_ b: Stationsjournal.Beleg) -> some View {
         Text(blatt.fragestellung).font(.headline)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
@@ -977,7 +1017,11 @@ private struct Stationsblatt: View {
         if let plan = journal.nächsterSchritt(b.id) {
             lernschritt(plan, b)
         }
-        if let nachbar {
+        let idee = journal.rückblick(b.id)
+        if let idee {
+            einstieg(idee)
+        }
+        if let nachbar, idee == nil || nachbar.code == idee?.code {
             Button("Zum selben Thema · " + nachbar.titel) { öffnen(nachbar) }
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("station-nachbar")
         }

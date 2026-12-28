@@ -10,6 +10,8 @@ struct PrimarstufenView: View {
     @State private var fach = Reisefach.mathematik
     @State private var zyklus = 0
     @State private var beleg = 0
+    @State private var gezielt = false
+    @State private var auswahlziel: Werkstattregister.Auswahl = .klasse(1)
     private var lücken: Bool { beleg == 1 }
     @State private var suche = ""
     @State private var register: Werkstattregister?
@@ -29,7 +31,13 @@ struct PrimarstufenView: View {
                         if fach == .bne {
                             querschnitt(register.plan)
                         } else {
-                            auswahl(register)
+                            Toggle("Stationen nach Klasse oder Lehrplanmarke", isOn: $gezielt)
+                                .accessibilityIdentifier("stufen-gezielt")
+                            if gezielt {
+                                stationen(register)
+                            } else {
+                                auswahl(register)
+                            }
                         }
                     } else if fehlend {
                         Text("Das Stufenregister ist nicht verfügbar.")
@@ -50,6 +58,40 @@ struct PrimarstufenView: View {
                 .frame(minHeight: 44)
         }
         .accessibilityIdentifier("reisebuch-primarstufen")
+    }
+
+    @ViewBuilder private func stationen(_ register: Werkstattregister) -> some View {
+        let ergebnis = register.stationen(fach: fach, auswahl: auswahlziel, suche: suche)
+        let marken: [Werkstattregister.Auswahl] = [.grund1, .orientierung, .grund2]
+        Picker("Klasse oder Marke", selection: $auswahlziel) {
+            ForEach(1...6, id: \.self) { k in
+                Text("\(k). Klasse").tag(Werkstattregister.Auswahl.klasse(k))
+            }
+            ForEach(marken, id: \.self) { m in Text(m.titel).tag(m) }
+        }
+        .accessibilityIdentifier("stufen-auswahlziel")
+        TextField("Thema, Aufgabentitel oder Code", text: $suche)
+            .textInputAutocapitalization(.never).autocorrectionDisabled()
+            .textFieldStyle(.roundedBorder).privacySensitive()
+            .accessibilityIdentifier("stufen-gezielt-suche")
+        Text("Die Klasse ist eine Empfehlung von Chnobel. Bei einer Lehrplanmarke erscheint nur die jeweils markierte Stufe. Der Orientierungspunkt hilft bei der Unterrichtsplanung. Er bewertet kein Kind.")
+            .font(.subheadline)
+        if fach == .informatik && auswahlziel == .orientierung {
+            Text("Im Bereich Informatik bezeichnet ein Pfeil den Beginn in der 5. Klasse. Hier erscheinen deshalb nur die Buchstabenstufen des Bereichs Medien.")
+        }
+        if case .klasse(let k) = auswahlziel, !kanton.fächer(stufe: k).contains(fach) {
+            if let beginn = (1...6).first(where: { kanton.fächer(stufe: $0).contains(fach) }) {
+                Text("\(fach.titel) beginnt im gewählten Kanton in der \(beginn). Klasse.")
+            }
+        } else if ergebnis.isEmpty {
+            Text("Kein Treffer. Prüfe die Auswahl oder sieh dir den ganzen Aufbau an. Es gibt auch Stufen ohne Marke.")
+        } else {
+            Text("Gefundene Stationen · \(ergebnis.count)").font(.headline)
+                .accessibilityIdentifier("stufen-treffer")
+            ForEach(ergebnis) { fund in
+                Stufenfund(fund: fund, kanton: kanton)
+            }
+        }
     }
 
     @ViewBuilder private func auswahl(_ register: Werkstattregister) -> some View {
@@ -226,15 +268,15 @@ private struct Aufbauzeile: View {
         DisclosureGroup(isExpanded: $offen) {
             if offen {
                 VStack(alignment: .leading, spacing: 8) {
+                    if let bedingung = aufbau.geltung(in: register.kanton) {
+                        Label(bedingung, systemImage: "info.circle")
+                    }
                     if zyklus != 2 {
-                        Text("Grundanspruch 1 · " + aufbau.marke(aufbau.grund1))
+                        Text(aufbau.grundtext(1))
                     }
                     if zyklus != 1 {
-                        if aufbau.code.hasPrefix("MI.2.") {
-                            Text("Im zweiten Zyklus ist Informatik ab der 5. Klasse vorgesehen. Frühere Aufgaben dazu sind ein Vorgriff.")
-                        }
-                        Text("Orientierung · " + aufbau.marke(aufbau.orientierung))
-                        Text("Grundanspruch 2 · " + aufbau.marke(aufbau.grund2))
+                        Text(aufbau.orientierungstext)
+                        Text(aufbau.grundtext(2))
                     }
                     ForEach(stufen, id: \.self) { stufe in
                         let code = aufbau.verweis(stufe)
@@ -378,5 +420,47 @@ private struct Vorschlagzeile: View {
         } label: {
             Text("Vorschlag · \(klasse). Klasse · " + vorschlag.taetigkeit).frame(minHeight: 44)
         }
+    }
+}
+
+private struct Stufenfund: View {
+    let fund: Werkstattregister.Fundstelle
+    let kanton: Reisekanton
+    @State private var offen = false
+
+    var body: some View {
+        let s = fund.station
+        let z = fund.aufbau
+        DisclosureGroup(isExpanded: $offen) {
+            if offen {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let hinweis = z.geltung(in: kanton) {
+                        Label(hinweis, systemImage: "info.circle")
+                    }
+                    if z.informatikbeginn { Text(z.orientierungstext) }
+                    ForEach(fund.markierungen, id: \.self) { marke in
+                        Label(marke, systemImage: "bookmark")
+                    }
+                    Text(s.ziel).font(.headline)
+                    Text(s.wissen)
+                    Text("Erster Versuch").font(.subheadline.bold())
+                    Text(s.auftrag)
+                    Text("Bei Bedarf").font(.subheadline.bold())
+                    Text(s.tipp)
+                    Text("In einer anderen Situation").font(.subheadline.bold())
+                    Text(s.wechsel)
+                    Text(s.grenze).font(.callout)
+                    Text("Wähle in der Lernreise die \(s.klasse). Klasse und das Fach \(s.fach.titel). Suche in den Stationen nach \(fund.id).")
+                    Text("Ausgabe \(z.ausgabe) · Abruf 27.12.2026").font(.footnote)
+                    Text("PDF-Blatt " + z.seiten.map { String($0) }.joined(separator: ", "))
+                    Text(verbatim: z.url).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(s.titel).font(.headline)
+                Text("\(fund.id) · Empfehlung für die \(s.klasse). Klasse")
+            }.frame(minHeight: 44)
+        }.accessibilityIdentifier("stufen-fund-" + fund.id)
     }
 }

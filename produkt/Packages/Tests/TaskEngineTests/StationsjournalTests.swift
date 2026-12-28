@@ -278,4 +278,40 @@ struct StationsjournalTests {
         #expect(try speicher(.fuchs).laden() == heft)
         #expect(try speicher(.vogel).laden() == Lernreise())
     }
+
+    @Test func rueckblickNurNachAbgabeOhneAenderungAmHeft() throws {
+        var heft = Lernreise()
+        let a = try #require(Lernstation.finden("MA.2.A.1.a"))
+        let b = try #require(Lernstation.finden("MA.2.A.1.b"))
+        let fremd = try #require(Lernstation.finden("FS1E.1.A.1.b"))
+        #expect(fremd.davor(in: .bern) { _ in false } == nil)
+        let gut = try lösen(&heft, b, zeit: 10)
+        #expect(heft.stationen.rückblick(gut.id) == nil)
+        let anders = try lösen(&heft, b, zeit: 20, passend: false)
+        let vorher = heft
+        let t = try #require(heft.stationen.rückblick(anders.id))
+        #expect(t.code == a.code && t.titel == a.titel && t.idee == a.wissen)
+        #expect(t.text.contains(b.ziel) && !t.text.contains(b.pruefen))
+        #expect(heft == vorher)
+        #expect(heft.stationen.letzter(.luzern, a.code) == nil)
+        #expect(heft.stationen.rückblick(Kennung(b.code, .bern, 2)) == nil)
+        let mitTipp = try lösen(&heft, b, zeit: 30, hilfen: [.hilfe(1)])
+        #expect(heft.stationen.rückblick(anders.id) == nil)
+        #expect(heft.stationen.rückblick(mitTipp.id)?.code == a.code)
+        try eintragen(&heft, Kennung(a.code, .luzern, 1), [.öffnen], zeit: 31)
+        #expect(heft.stationen.rückblick(mitTipp.id)?.code == b.code)
+        try eintragen(&heft, Kennung(b.code, .luzern, 4), [.öffnen], zeit: 32)
+        #expect(heft.stationen.rückblick(mitTipp.id) == nil)
+    }
+
+    @Test func rueckblickBeiUnsicherheitUndOffenemZweitblatt() throws {
+        var heft = Lernreise()
+        let s = try #require(Lernstation.finden("MA.2.A.1.a"))
+        let b = try lösen(&heft, s, zeit: 1)
+        try eintragen(&heft, b.id, [.zweiteÖffnen, .zweiteAngabe(.unsicher)], zeit: 2)
+        #expect(heft.stationen.rückblick(b.id)?.idee == s.wissen)
+        let neu = try lösen(&heft, s, zeit: 3, passend: false)
+        try eintragen(&heft, neu.id, [.eigenwegV1(.zuerst, .beginnen)], zeit: 4)
+        #expect(heft.stationen.rückblick(neu.id) == nil)
+    }
 }

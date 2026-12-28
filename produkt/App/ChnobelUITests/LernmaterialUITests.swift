@@ -1544,6 +1544,29 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("station-kontrolle", app).label.contains("vier Finger"))
     }
 
+    @MainActor func testLernideeBleibtBeimErgebnisUndStartetKeinAnderesBlatt() {
+        let app = start()
+        tippe("lernreise-stationen", app)
+        eingeben("station-suche", "MA.2.A.1.b", app)
+        tippe("station-vorschlag", app)
+        tippe("station-weiter", app)
+        eingeben("station-eingabe", "6", app)
+        tippe("station-pruefen", app)
+        XCTAssertTrue(finde("station-ergebnis", app).label.contains("anderen Wert"))
+        let frist = finde("station-termin", app).label
+        XCTAssertFalse(element("station-idee-wissen", app).exists)
+        tippe("station-idee-start", app)
+        XCTAssertTrue(finde("station-idee-titel", app).label.contains("Drachen am Himmel"))
+        XCTAssertTrue(finde("station-idee-wissen", app).label.contains("Lineal"))
+        XCTAssertFalse(element("station-kontrolle", app).exists)
+        tippe("station-idee-zurueck", app)
+        XCTAssertFalse(element("station-idee-wissen", app).exists)
+        XCTAssertEqual(finde("station-termin", app).label, frist)
+        tippe("station-erneut", app)
+        XCTAssertTrue(finde("station-titel-MA.2.A.1.b", app).exists)
+        XCTAssertFalse(element("station-idee-start", app).exists)
+    }
+
     @MainActor func testMatheSucheWerkzeugUndEigeneZahlOhneWahl() {
         let app = start()
         tippe("lernreise-stationen", app)
