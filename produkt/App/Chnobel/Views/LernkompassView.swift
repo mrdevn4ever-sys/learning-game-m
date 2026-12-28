@@ -1102,7 +1102,17 @@ private struct Denkbild: View {
     @State private var marken = Set<Int>()
     @State private var hunderter = 0
     @State private var einer = 0
+    @State private var probe = 0
+    @State private var zeigeWortteil = false
     private var schritt: Int { id.schritt }
+
+    init(id: Denkkennung) {
+        self.id = id
+        if id.abgegeben && id.gebiet == .stelle && id.schritt == 0 {
+            _hunderter = State(initialValue: 3)
+            _einer = State(initialValue: 4)
+        }
+    }
 
     private func punkte(_ plätze: Range<Int>) -> some View {
         HStack(spacing: 1) {
@@ -1130,6 +1140,10 @@ private struct Denkbild: View {
     private var zählen: some View {
         VStack(alignment: .leading) {
             Text("Tippe beim Zählen auf jedes Plättchen. Tippe nochmals, um den Haken wegzunehmen.").font(.callout)
+            if id.abgegeben {
+                Text("Neu markiert · " + String(marken.count)).font(.headline)
+                Button("Alle Haken entfernen") { marken.removeAll() }.disabled(marken.isEmpty)
+            }
             Group {
                 VStack(alignment: .leading, spacing: 3) {
                     switch schritt {
@@ -1182,11 +1196,21 @@ private struct Denkbild: View {
     private var legen: some View {
         VStack(alignment: .leading) {
             if schritt == 0 {
+                if id.abgegeben { Text("Das Beispiel ist neu gelegt. Verändere die Anzahl und lies die Zahl.") }
                 Stepper("Hunderter legen", value: $hunderter, in: 0...5)
+                    .accessibilityValue(String(hunderter))
                 material("Hunderter", hunderter, true)
                 material("Zehner", 0, false)
                 Stepper("Einer legen", value: $einer, in: 0...5)
+                    .accessibilityValue(String(einer))
                 material("Einer", einer, false)
+                if id.abgegeben {
+                    Text("Jetzt gelegt · " + String(hunderter * 100 + einer)).font(.title2.bold())
+                    Button("Beispiel wiederherstellen") {
+                        hunderter = 3
+                        einer = 4
+                    }
+                }
                 Text("Die App vergleicht nur die gewählte Zahl.").font(.callout)
             } else if schritt == 1 {
                 material("Einer", 4, false)
@@ -1232,7 +1256,21 @@ private struct Denkbild: View {
         case .menge: zählen
         case .stelle: legen
         case .gleich:
-            if schritt == 1 { waage }
+            if schritt == 1 && (!id.abgegeben || probe == 0) { waage }
+            if let text = id.waagenprobe(probe) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Stepper(value: $probe, in: 0...(schritt == 1 ? 5 : 20)) {
+                        Text((schritt == 1 ? "Auf jeder Seite wegnehmen · " : "Im Kästchen · ") + String(probe))
+                    }.accessibilityValue(String(probe))
+                    Text(text).accessibilityIdentifier("denk-gleich-probe")
+                    if schritt != 1 {
+                        ForEach(id.aufgabe.antworten, id: \.self) { zahl in
+                            Button(zahl + " einsetzen") { probe = Int(zahl) ?? 0 }
+                                .frame(minHeight: 44)
+                        }
+                    }
+                }
+            }
         case .bruch:
             streifen([25, 15, 12][schritt], schritt == 0 ? 5 : 3)
             streifen(25, schritt == 0 ? 3 : 5)
@@ -1242,6 +1280,14 @@ private struct Denkbild: View {
                 Text(schritt == 2 ? "2 Runden" : "3 Runden").font(.headline)
                 Text(schritt == 2 ? "Klatschen → Stampfen" : "Schritt → Drehung")
                     .font(.title2).padding().overlay { RoundedRectangle(cornerRadius: 12).stroke(.indigo, lineWidth: 2) }
+                if !id.befehle.isEmpty {
+                    let befehle = id.befehle
+                    Stepper("Befehle anzeigen", value: $probe, in: 0...befehle.count)
+                        .accessibilityValue(String(probe))
+                    ForEach(0..<min(probe, befehle.count), id: \.self) { i in
+                        Text("Runde \(i / 2 + 1) · Befehl \(i + 1) · " + befehle[i])
+                    }
+                }
             }
         case .wasser:
             if schritt == 1 {
@@ -1254,7 +1300,23 @@ private struct Denkbild: View {
                     .accessibilityLabel("Holzplatte an der Wasseroberfläche, Glaskugel am Boden.")
             }
         case .laut:
-            EmptyView()
+            if id.abgegeben {
+                if schritt == 0 {
+                    Stepper("Für jeden Laut einen Stein legen", value: $probe, in: 0...6)
+                        .accessibilityValue(String(probe))
+                    HStack(spacing: 6) {
+                        ForEach(0..<probe, id: \.self) { _ in
+                            Circle().fill(.indigo).frame(width: 24, height: 24)
+                        }
+                    }.accessibilityElement(children: .ignore).accessibilityLabel("\(probe) Steine")
+                    Text("Zum Vergleichen · Sch – a – l").font(.headline)
+                } else {
+                    Toggle("Nur die gesuchte Gruppe zeigen", isOn: $zeigeWortteil)
+                    Text(schritt == 1 ? (zeigeWortteil ? "Sch…" : "Schumo") : (zeigeWortteil ? "…sch" : "Fisch"))
+                        .font(.largeTitle.bold())
+                        .accessibilityLabel(zeigeWortteil ? "S, C, H" : (schritt == 1 ? "Schumo" : "Fisch"))
+                }
+            }
         }
     }
 }

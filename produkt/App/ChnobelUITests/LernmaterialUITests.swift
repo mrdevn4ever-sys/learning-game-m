@@ -1540,6 +1540,23 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("station-zweit-passt", app).exists)
         XCTAssertTrue(finde("station-ergebnis", app).label.contains("Wahl passt"))
 
+        // Der Abstecher führt zur passenden ersten Frage. Ohne Aktion
+        // bleibt das Blatt unverändert, auch für den folgenden Neustart.
+        let einstieg = finde("station-denkangebot", app)
+        XCTAssertTrue(einstieg.label.contains("Beide Seiten gleich"))
+        tippe("station-denkangebot", app)
+        let frage = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "8 plus 4")).firstMatch
+        XCTAssertTrue(frage.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["Themen"].exists)
+        let zurück = app.buttons["Zur Station"].firstMatch
+        guard zurück.waitForExistence(timeout: 8) else {
+            XCTFail("Rückkehr zum Stationsblatt fehlt.")
+            return
+        }
+        zurück.tap()
+        XCTAssertEqual(finde("station-termin", app).label, vorher)
+        XCTAssertTrue(finde("station-zweitwahl", app).label.contains("unsicher"))
+
         // Neue Gegenprobe im selben Heft. Die Bedienung kennt keine Lösung.
         app.terminate()
         app.launch()

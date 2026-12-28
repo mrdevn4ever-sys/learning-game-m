@@ -436,4 +436,58 @@ struct DenkangebotTests: Stationsprobe {
         }
         #expect(h.denkangebot(nr)?.start.lauf == 2)
     }
+
+    @Test func jedeStelleDerGleichungenUndAlleWaagenschritte() throws {
+        var b = Denkbuch()
+        for i in 0...2 {
+            let k = b.kennung(.gleich, ort: "Luzern", klasse: 1)
+            #expect(k.waagenprobe(0) == nil)
+            let ok = b.anwenden(k, .antwort(nil, sicher: false), zeit: 50)
+            try #require(ok)
+            let id = b.kennung(.gleich, ort: "Luzern", klasse: 1)
+            let davor = b
+            #expect(id.waagenprobe(-1) == nil)
+            if i == 1 {
+                for zahl in 0...5 {
+                    let t = try #require(id.waagenprobe(zahl))
+                    #expect(t.contains("noch \(12 - zahl) Gewichte"))
+                    #expect(t.contains("nur der Beutel") == (zahl == 5))
+                    if zahl < 4 { #expect(t.contains("\(5 - zahl) Gewichte und der Beutel")) }
+                    if zahl == 4 { #expect(t.contains("ein Gewicht und der Beutel")) }
+                }
+                #expect(id.waagenprobe(6) == nil)
+            } else {
+                for zahl in 0...20 {
+                    let t = try #require(id.waagenprobe(zahl))
+                    let soll = i == 0 ? 7 : 6
+                    #expect(t.contains("Beide Seiten sind gleich viel") == (zahl == soll))
+                    if zahl != soll {
+                        let links = i == 0 ? zahl < soll : zahl > soll
+                        let wo = links ? "Links" : "Rechts"
+                        #expect(t.hasSuffix("\(wo) sind es \(abs(zahl - soll)) mehr."))
+                    }
+                }
+                #expect(id.waagenprobe(21) == nil)
+            }
+            #expect(b == davor)
+            #expect(id.befehle.isEmpty)
+            if i < 2 { b.anwenden(id, .weiter, zeit: 50) }
+        }
+    }
+
+    @Test func dieGanzeBefehlsfolgeErstNachDerWahl() throws {
+        var b = Denkbuch()
+        let drei = ["Schritt", "Drehung", "Schritt", "Drehung", "Schritt", "Drehung"]
+        let zwei = ["Klatschen", "Stampfen", "Klatschen", "Stampfen"]
+        for i in 0...2 {
+            let k = b.kennung(.schleife, ort: "Bern", klasse: 5)
+            #expect(k.befehle.isEmpty)
+            let ok = b.anwenden(k, .antwort(1, sicher: false), zeit: 60)
+            try #require(ok)
+            let id = b.kennung(.schleife, ort: "Bern", klasse: 5)
+            #expect(id.befehle == (i == 2 ? zwei : drei))
+            #expect(id.waagenprobe(0) == nil)
+            if i < 2 { b.anwenden(id, .weiter, zeit: 60) }
+        }
+    }
 }

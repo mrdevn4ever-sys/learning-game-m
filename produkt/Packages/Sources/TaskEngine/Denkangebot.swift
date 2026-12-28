@@ -215,3 +215,30 @@ public extension Denkbuch {
         return .frage(id.gebiet, einfach: einfach, grund: grund)
     }
 }
+
+/// Kleine Modelle für das bestätigte Blatt. Die Eingaben sind flüchtig.
+public extension Denkkennung {
+    func waagenprobe(_ zahl: Int) -> String? {
+        guard abgegeben, gebiet == .gleich else { return nil }
+        if schritt == 1 {
+            guard (0...5).contains(zahl) else { return nil }
+            let rechts = zahl == 5 ? "nur der Beutel" : (zahl == 4 ? "ein Gewicht und der Beutel" : "\(5 - zahl) Gewichte und der Beutel")
+            return "Links sind noch \(12 - zahl) Gewichte. Rechts siehst du \(rechts)."
+        }
+        guard (0...20).contains(zahl) else { return nil }
+        let links = schritt == 0 ? 12 : 6 + zahl
+        let rechts = schritt == 0 ? zahl + 5 : 12
+        let rechnung = schritt == 0
+            ? "Links ist acht plus vier gleich zwölf. Rechts ist \(zahl) plus fünf gleich \(rechts)."
+            : "Links ist sechs plus \(zahl) gleich \(links). Rechts ist neun plus drei gleich zwölf."
+        if links == rechts { return rechnung + " Beide Seiten sind gleich viel." }
+        let seite = links > rechts ? "Links" : "Rechts"
+        return rechnung + " \(seite) sind es \(abs(links - rechts)) mehr."
+    }
+
+    var befehle: [String] {
+        guard abgegeben, gebiet == .schleife else { return [] }
+        let paar = schritt == 2 ? ["Klatschen", "Stampfen"] : ["Schritt", "Drehung"]
+        return Array(repeating: paar, count: schritt == 2 ? 2 : 3).flatMap { $0 }
+    }
+}
