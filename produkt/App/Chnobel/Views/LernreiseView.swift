@@ -558,6 +558,7 @@ struct LernreiseView: View {
             if let e = heft.lektionen.letzter(heft.kanton, id) { lernstart = .wiedersehen(e) }
         case .karte(let id): ändern(.kompass(id))
         case .kurz(let id): freifrage = Freifrage.finden(id)
+        case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .station, .paar, .wort, .satz, .forschen: wiederholung = p
         }
     }

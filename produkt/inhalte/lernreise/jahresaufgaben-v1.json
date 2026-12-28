@@ -28,7 +28,7 @@
     "frage": "Ein Heft hat Platz für 10 Punkte. 6 sind schon drin. Welche Zerlegung der 9 neuen Punkte füllt das Heft genau und zeigt den Rest?",
     "richtig": 1,
     "grund": "Neben 6 ist Platz für 4. 9 zerfällt in 4 und 5. Nach dem Auffüllen bleiben 5 neben dem Heft.",
-    "wechsel": "Trage 7 und dann 9 Punkte auf zwei Reihen mit je zehn Plätzen ein. Welche Zahl steht in der zweiten Reihe?",
+    "wechsel": "Lege zuerst 7, dann 9 Punkte in zwei Reihen mit je zehn Plätzen. Fülle zuerst die obere Reihe. Wie viele Punkte liegen unten?",
     "probe": "Die ersten 7 bekommen 3 dazu. Von 9 bleiben 6 für die zweite Reihe. Zusammen sind es 16.",
     "antworten": [
       "3 ins Heft und 6 daneben",
@@ -110,7 +110,7 @@
   {
     "bezug": "mathematik-5-garten-v1",
     "titel": "Rahmen aus Schnur",
-    "auftrag": "Eine Schnur ist 24 cm lang. Lege in Gedanken zwei rechteckige Rahmen daraus, deren Flächen verschieden gross sind. Zeichne beide auf Häuschenpapier und beschrifte die vier Seiten. Was beweist dein Vergleich?",
+    "auftrag": "Deine Schnur ist 24 cm lang. Lege mit der ganzen Schnur zuerst einen rechteckigen Rahmen und danach einen zweiten mit anderer Fläche. Zeichne beide auf Häuschenpapier. Beschrifte alle Seiten. Berechne für jeden Rahmen Umfang und Fläche. Was zeigt der Vergleich?",
     "tipp": "Welche zwei Seitenlängen ergeben zusammen die Hälfte der Schnur?",
     "schritt": "Beginne mit einer Breite von 2 cm. Berechne die Länge. Versuche es dann mit einer Breite von 5 cm.",
     "kriterium": "Ich berechne für zwei Rahmen je den ganzen Rand und die Fläche und vergleiche die Ergebnisse.",
@@ -132,7 +132,7 @@
     "tipp": "Schau auf die beiden Punkte in der Mitte und auf den Punkt weit rechts.",
     "schritt": "Addiere die vier Zeiten pro Tisch und teile jeweils durch vier. Ändere dann nur den letzten Wert von B.",
     "kriterium": "Ich unterscheide die Lage der mittleren Werte vom Einfluss einer einzelnen langen Runde auf den Mittelwert.",
-    "beispiel": "Beide Summen sind 28, beide Mittelwerte 7 Minuten. In der Mitte liegen bei A 7 und 7, bei B 3 und 4. Die 19 zieht den Mittelwert bei B hoch. Mit 7 statt 19 ergibt die Summe 16 und der Mittelwert 4. Die beiden mittleren Zeiten von B bleiben 3 und 4.",
+    "beispiel": "Beide Summen sind 28, beide Mittelwerte 7 Minuten. In der Mitte liegen bei A 7 und 7, bei B 3 und 4. Die 19 zieht den Mittelwert bei B hoch. Mit 7 statt 19 beträgt die Summe 16 Minuten und der Mittelwert 4 Minuten. Die beiden mittleren Zeiten von B bleiben 3 und 4.",
     "frage": "Bei vier Zeiten steigt nur die längste Zeit um 8 Minuten. Wie stark steigt der Mittelwert?",
     "richtig": 0,
     "grund": "Die Summe steigt um 8 Minuten. Diese Änderung verteilt sich beim Mittelwert auf vier Werte. 8 geteilt durch 4 ergibt 2.",
@@ -218,7 +218,7 @@
   {
     "bezug": "nmg-5-praxis-v1",
     "titel": "Der Bahnhof auf zwei Plänen",
-    "auftrag": "Zwei gleich grosse Planausschnitte im selben Massstab zeigen von Nord nach Süd im Jahr 2010 einen Garten, Gleise und einen Kiosk, im Jahr 2025 einen Veloplatz, Gleise und ein Café. Skizziere den Wechsel. Beweist er, dass mehr Leute mit dem Zug fahren?",
+    "auftrag": "Zwei gleich grosse Pläne im selben Massstab zeigen von Nord nach Süd 2010 einen Garten, Gleise und einen Kiosk, 2025 einen Veloplatz, Gleise und ein Café. Skizziere die Änderung. Beweist sie, dass mehr Leute Zug fahren? Welche weitere Quelle hilft dir dabei?",
     "tipp": "Suche zuerst ein Merkmal, das auf beiden Plänen gleich ist.",
     "schritt": "Setze die Gleise in die Mitte. Prüfe, ob auf einem der Pläne Fahrgäste gezählt wurden.",
     "kriterium": "Ich zeige, was blieb und was sich änderte. Für die Vermutung nenne ich eine weitere passende Quelle.",
@@ -236,7 +236,7 @@
   {
     "bezug": "nmg-6-praxis-v1",
     "titel": "Die kalten Märzmorgen",
-    "auftrag": "An einer erfundenen Station zeigt das Thermometer im März um sieben Uhr an vier Tagen 1, 3, 4 und 0 Grad. Der langjährige Märzwert um sieben Uhr beträgt 5 Grad. Zeichne eine Tabelle, berechne den Unterschied und prüfe die Aussage «Es wird hier immer kälter».",
+    "auftrag": "An einer erfundenen Station misst man an vier Märzmorgen um sieben Uhr 1, 3, 4 und 0 Grad. Erstelle eine Tabelle. Wie weit liegt der Mittelwert vom langjährigen Märzwert um sieben Uhr (5 Grad) entfernt? Welche Messungen brauchst du für die Aussage «Es wird hier immer kälter»?",
     "tipp": "Vergleiche den Mittelwert der vier Morgen mit dem langjährigen Wert zur selben Uhrzeit.",
     "schritt": "Addiere die vier Zahlen und teile die Summe durch vier. Welche Tage des Monats fehlen?",
     "kriterium": "Ich berechne Mittelwert und Abstand, begrenze die Aussage auf die gemessenen Morgen und beschreibe eine geeignete längere Reihe.",
@@ -374,7 +374,7 @@
     ],
     "richtig": 1,
     "grund": "In der Reihe «Blau, Rot, Gelb» kommt jede Farbe einmal vor. Bei «Rot, Blau, Rot» bekommt Rot den Ball zweimal und Gelb gar nie.",
-    "wechsel": "Plane eine dritte Theaterrunde. Alle Tiere sollen am Ende einmal gespielt, einmal den Vorhang geöffnet und einmal zugeschaut haben.",
+    "wechsel": "Prüfe, ob ein Tier zweimal dieselbe Rolle hat. Ändere den Plan bei Bedarf. Plane die dritte Runde so, dass jedes Tier am Ende jede Rolle einmal hatte.",
     "probe": "Wenn du den Beispielplan nutzt, spielt nun der Fuchs, der Igel öffnet den Vorhang und der Bär schaut zu. So hatte jedes Tier jede Rolle einmal."
   },
   {
@@ -452,7 +452,7 @@
   {
     "bezug": "bne-6-praxis-v1",
     "titel": "Zwei Seiten für die Schulzeitung",
-    "auftrag": "Die Redaktion hat zwei freie Seiten. 13 Kinder wünschen Comics, 7 Rätsel. Jede Gruppe möchte beide Seiten. Zeichne einen Vorschlag für die nächste Ausgabe. Zeige, wer bei einem reinen Mehrheitsentscheid zu kurz käme und wie ihr die Lösung überprüft.",
+    "auftrag": "Die Redaktion hat zwei freie Seiten. 13 Kinder wünschen sich Comics und 7 Kinder wünschen sich Rätsel. Jede Gruppe möchte beide Seiten. Zeichne einen Vorschlag für die nächste Ausgabe. Zeige, wer bei einem reinen Mehrheitsentscheid zu kurz käme und wie ihr die Lösung überprüft.",
     "tipp": "Was finden Kinder mit dem kleineren Stimmenanteil in einem reinen Comicteil?",
     "schritt": "Teile die zwei Seiten probeweise auf. Lege fest, wen du nach dem Lesen was fragen willst.",
     "kriterium": "Ich erkläre beide Wünsche, die Folge einer Mehrheitsentscheidung, die Aufteilung und eine spätere Prüfung mit beiden Gruppen.",
@@ -806,7 +806,7 @@
     ],
     "richtig": 1,
     "grund": "Aus K M K N K wird K M K M K. Die drei Stellen von K bleiben erhalten. Auf beiden anderen Plätzen klingt nun M.",
-    "wechsel": "Erfinde mit denselben drei Klängen eine Folge aus fünf Teilen, die mit dem zweiten Klang beginnt und endet. Der erste Klang soll zweimal vorkommen.",
+    "wechsel": "Nutze Reiben, Tippen und Summen für eine Folge aus fünf Teilen. Beginne und ende mit Tippen. Reiben soll zweimal vorkommen, Summen einmal.",
     "probe": "Bei T R S R T rahmt das Tippen die Folge ein. Das Reiben steht an zweiter und vierter Stelle. In der Mitte ist einmal Summen zu hören."
   },
   {
@@ -905,8 +905,8 @@
     "auftrag": "Entwirf zwei Ansichten desselben Aquariums mit Fisch, Muschel, Sand und Steinen. Lenke den Blick zuerst auf den Fisch, dann auf die Muschel. Spiele mit Nähe und dem Unterschied zwischen Hell und Dunkel. Erkläre je eine Entscheidung.",
     "tipp": "Betrachte dein Bild aus etwas Abstand. Welche helle oder dunkle Form springt heraus?",
     "schritt": "Plane zuerst für den Fisch einen Platz ganz vorne. Wähle für den Bereich hinter ihm einen deutlich anderen Helligkeitswert.",
-    "kriterium": "Beide Bilder enthalten Fisch, Muschel und Steine. Ich kann bei jedem Blickfang Nähe und Hell-Dunkel-Unterschied zeigen.",
-    "beispiel": "Im ersten Bild schwimmt der grosse helle Fisch vorne vor dunklen Steinen. Die Muschel ist klein und grau. Im zweiten liegt eine dunkle Muschel gross vorne auf hellem Sand. Der Fisch ist weiter hinten und hebt sich wenig vom Wasser ab.",
+    "kriterium": "Beide Bilder enthalten Fisch, Muschel, Sand und Steine. Ich zeige, wie Nähe und der Unterschied zwischen Hell und Dunkel den Blick lenken.",
+    "beispiel": "In beiden Bildern liegt heller Sand zwischen dunklen Steinen. Zuerst schwimmt der grosse helle Fisch vorne vor den Steinen. Die Muschel ist klein und grau. Im zweiten Bild liegt die dunkle Muschel gross vorne auf hellem Sand. Der Fisch hinten hebt sich kaum vom Wasser ab.",
     "frage": "Eine weisse Muschel soll bei gleicher Grösse allein durch den Hell-Dunkel-Unterschied auffallen. Vor welchem Hintergrund gelingt das deutlicher?",
     "antworten": [
       "Vor einer schwarzen Fläche",
@@ -1118,7 +1118,7 @@
   {
     "bezug": "sport-5-praxis-v1",
     "titel": "Ein Schritt aus der Deckung",
-    "auftrag": "Zeichne ein Feld mit fünf Spalten und sechs Reihen. In Spalte 2 liegt der Ball ganz oben und das Ziel ganz unten. Eine Figur deckt nur das Feld in Spalte 2, Reihe 4. Versetze sie vom Start aus einmal nach links, einmal nach oben. Wann ist der direkte Pass frei?",
+    "auftrag": "Zeichne fünf Spalten und sechs Reihen. In Spalte 2 ist der Ball ganz oben und das Ziel ganz unten. Die Figur deckt nur ihr Feld. Starte beide Male in Spalte 2, Reihe 4. Gehe einmal ein Feld nach links. Starte neu und gehe ein Feld nach oben. Wann ist der direkte Pass frei?",
     "tipp": "Lege ein Lineal auf die Mittelpunkte von Start und Ziel. Welche Spalte durchquert der Pass?",
     "schritt": "Markiere die beiden möglichen neuen Plätze mit L und O. Zähle die Reihen von oben und die Spalten von links. Liegt L oder O auf der Linie?",
     "kriterium": "Ich vergleiche beide neuen Plätze mit derselben Passlinie und kann erklären, wann die Figur die Linie verlässt.",

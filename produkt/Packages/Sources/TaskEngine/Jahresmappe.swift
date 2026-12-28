@@ -53,9 +53,7 @@ public struct Jahresauftrag: Decodable, Sendable, Equatable, Identifiable {
     }
     public func einordnung(_ ort: Reisekanton) -> String? {
         guard ort.fächer(stufe: stufe).contains(fach) else { return nil }
-        if fach == .bne { return "Zusammenleben und Umwelt · fächerübergreifender Themenbezug" }
-        guard let quelle = Kapitelbezug.für(bezug, kanton: ort) else { return nil }
-        return "Verwandtes Kapitel · \(quelle.fundstelle) · \(quelle.einordnung)"
+        return nachweis(ort)?.einordnung
     }
 }
 
@@ -132,6 +130,18 @@ public struct Jahresmappe: Equatable, Sendable {
         public fileprivate(set) var angabe: Eindruck?
         public fileprivate(set) var pauseAb: Int64?
         fileprivate var zeitabschnitt: Int?
+        fileprivate var offeneFrist: Int64?
+        fileprivate var vorherigerAbschnitt: Int?
+        fileprivate var ab: Int64? {
+            guard let start = pauseAb, start > 0 else { return nil }
+            let neu = start + Int64(tage) * 86_400
+            let frist = min(neu, offeneFrist ?? neu)
+            return frist <= 253_402_300_799 ? frist : nil
+        }
+        public var frühGeübt: Bool {
+            guard let ab, let neuerStart, abstand != nil else { return false }
+            return neuerStart < ab
+        }
         public fileprivate(set) var neuerStart: Int64?
         public fileprivate(set) var abstand: Int64?
         public fileprivate(set) var rückblick: Eindruck?
@@ -153,7 +163,7 @@ public struct Jahresmappe: Equatable, Sendable {
         }
 
         public var vorschlag: String {
-            if passt == false { return "Prüfe die beiden Antworten mit der Erklärung und versuche den neuen Auftrag mit einer Skizze." }
+            if passt == false { return "Deine Wahl wich ab. Prüfe zuerst die Erklärung und probiere die kleine Frage zum selben Thema." }
             if angabe == .unsicher || angabe == .üben { return "Schau nochmals auf den Prüfpunkt. Besprich eine Stelle, bei der du unsicher bist." }
             if hilfe > 0 { return "Du hast eine Hilfe geöffnet. Probiere die nächste Aufgabe zuerst mit einer eigenen Idee." }
             if angabe == .offen || weg == .offen { return "Probiere die neue Aufgabe. Du kannst deinen Weg zeigen oder erzählen." }
@@ -194,6 +204,7 @@ public struct Jahresmappe: Equatable, Sendable {
                     s.append("Anderer Auftrag geöffnet · \(abstand / 86_400) volle Tage Abstand laut Gerätezeit.")
                 } else { s.append("Anderer Auftrag geöffnet · Abstand unklar.") }
             }
+            if frühGeübt { s.append("Die zweite Aufgabe wurde vor dem geplanten Termin geöffnet.") }
             if phase == .vergleichen || phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
             if let rückblick { s.append("Eigene Angabe zur zweiten Aufgabe · " + rückblick.text) }
             s.append("Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.")
@@ -219,14 +230,23 @@ public struct Jahresmappe: Equatable, Sendable {
         case zeitOffen, fällig, inTagen(Int)
     }
 
+    /// Ein früh geöffneter zweiter Auftrag ist freies Üben. Die
+    /// Erinnerung ist nach dem Rückblick wieder sichtbar. Offene Arbeiten
+    /// bleiben bis dahin im eigenen Bereich zum Fortsetzen.
+    public func termin(_ id: Kennung, jetzt: Int64) -> Int64? {
+        guard let b = blätter.last(where: { $0.id.ort == id.ort && $0.id.aufgabe == id.aufgabe }),
+              b.id == id, b.phase == .pause || (b.phase == .fertig && b.frühGeübt),
+              b.zeitabschnitt == zeitabschnitt, jetzt >= letzteZeit,
+              (1...253_402_300_799).contains(jetzt) else { return nil }
+        return b.ab
+    }
+
     public func empfehlung(_ id: Kennung, jetzt: Int64 = Int64(Date().timeIntervalSince1970),
                            uhrUnsicher: Bool = false) -> Empfehlung? {
-        guard let b = blätter.last(where: { $0.id == id }), b.phase == .pause, let start = b.pauseAb else { return nil }
-        let maximum: Int64 = 253_402_300_799
-        let dauer = Int64(b.tage) * 86_400
-        guard !uhrUnsicher, b.zeitabschnitt == zeitabschnitt, start > 0,
-              start <= maximum - dauer, jetzt >= letzteZeit, jetzt <= maximum else { return .zeitOffen }
-        let rest = start + dauer - jetzt
+        guard let b = blätter.last(where: { $0.id.ort == id.ort && $0.id.aufgabe == id.aufgabe }),
+              b.id == id, b.phase == .pause || (b.phase == .fertig && b.frühGeübt) else { return nil }
+        guard !uhrUnsicher, let ab = termin(id, jetzt: jetzt) else { return .zeitOffen }
+        let rest = ab - jetzt
         return rest <= 0 ? .fällig : .inTagen(Int((rest + 86_399) / 86_400))
     }
 
@@ -240,7 +260,12 @@ public struct Jahresmappe: Equatable, Sendable {
               ort.fächer(stufe: klasse).contains(a.fach), nächsteKennung(a, in: ort) == id else { return false }
         if schritt == .öffnen {
             guard letzter(a, in: ort)?.id != id else { return false }
-            blätter.append(Blatt(id: id, aufgabe: a, beginn: zeit))
+            var neu = Blatt(id: id, aufgabe: a, beginn: zeit)
+            if let alt = letzter(a, in: ort), let ab = termin(alt.id, jetzt: zeit), zeit < ab {
+                neu.offeneFrist = ab
+                neu.vorherigerAbschnitt = zeitabschnitt
+            }
+            blätter.append(neu)
             return true
         }
         guard let index = blätter.lastIndex(where: { $0.id == id }) else { return false }
@@ -268,6 +293,7 @@ public struct Jahresmappe: Equatable, Sendable {
             b.angabe = angabe
             b.pauseAb = zeit
             b.zeitabschnitt = zeit > 0 ? zeitabschnitt + (zeit < letzteZeit ? 1 : 0) : nil
+            if b.vorherigerAbschnitt != b.zeitabschnitt { b.offeneFrist = nil }
             b.phase = .pause
         case (.pause, .übertragen):
             guard let start = b.pauseAb else { return false }

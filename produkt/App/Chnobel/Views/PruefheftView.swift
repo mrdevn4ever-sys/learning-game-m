@@ -347,7 +347,15 @@ private struct Jahresliste: View {
                     Text(b.ergebnis).font(.callout)
                         .accessibilityIdentifier("jahr-stand-" + a.bezug)
                     if let note = b.angabe { Text("Dein Vergleich · " + note.text) }
-                    if let termin = mappe.empfehlung(b.id) { Text(termin.hinweis).font(.callout) }
+                    if let termin = mappe.empfehlung(b.id) {
+                        let jetzt = Int64(Date().timeIntervalSince1970)
+                        if let ab = mappe.termin(b.id, jetzt: jetzt), ab > jetzt {
+                            Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(ab))
+                                .formatted(date: .abbreviated, time: .standard)).font(.callout)
+                        } else if b.phase == .fertig && termin == .fällig {
+                            Text("Dein Jahresauftrag ist zum Wiederholen bereit.").font(.callout)
+                        } else { Text(termin.hinweis).font(.callout) }
+                    }
                     if let zweite = b.rückblick { Text("Beim neuen Auftrag · " + zweite.text) }
                 }
                 Button { prüfen(a) } label: {
@@ -387,8 +395,24 @@ struct Jahresbericht: View {
                     Text(b.abgabe == nil ? "Begonnen" : "Kontrollfrage bestätigt").font(.headline)
                     Text(b.zeitangabe { $0.formatted() })
                     Text(b.bericht).lineSpacing(4)
-                    if let bezug = b.aufgabe.einordnung(b.id.ort) {
-                        Text(bezug).font(.footnote)
+                    if let bezug = b.aufgabe.nachweis(b.id.ort) {
+                        Text(bezug.einordnung).font(.footnote)
+                        DisclosureGroup("Woher kommt der Bezug?") {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(bezug.hinweis)
+                                Text("Jahresauftrag · " + bezug.titel).font(.headline)
+                                Text(bezug.prüfpunkt)
+                                Text("Verwandtes Kapitel · " + bezug.kapitel).font(.headline)
+                                Text(bezug.kapitelziel)
+                                Text(bezug.kapitelgrenze)
+                                ForEach(bezug.marken.indices, id: \.self) { i in Text(bezug.marken[i]) }
+                                Text("Lehrplanquellen").font(.headline)
+                                ForEach(bezug.funde.indices, id: \.self) { i in
+                                    Text(verbatim: bezug.funde[i]).font(.footnote)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }.accessibilityIdentifier("jahr-bezug-" + b.id.id)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -409,6 +433,11 @@ struct JahresblattView: View {
     @State private var generation = UUID()
     @State private var entwurf = Lernnotiz()
     @State private var später = Lernnotiz()
+    @State private var rückfrage = false
+    @State private var hinweisOffen = false
+    @State private var lösungOffen = false
+    @State private var ausgangOffen = false
+    @State private var lesetextOffen = false
     @State private var vortrag = Vorleseauftrag()
     @State private var ton = Kapitelton()
     @State private var deutsch: String?
@@ -448,6 +477,11 @@ struct JahresblattView: View {
                     anhalten()
                     scroll.scrollTo("jahr-oben", anchor: .top)
                     titelFokus = true
+                    rückfrage = false
+                    hinweisOffen = false
+                    lösungOffen = false
+                    ausgangOffen = false
+                    lesetextOffen = false
                     if blatt?.phase == .arbeiten {
                         entwurf = Lernnotiz()
                         später = Lernnotiz()
@@ -523,8 +557,10 @@ struct JahresblattView: View {
     private func arbeit(_ b: Jahresmappe.Blatt) -> some View {
         Text("1 · Dein Weg").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         auftragstext(b)
+        jahresbilder(.arbeiten)
         Text("Darauf achte ich").font(.headline)
         Text(aufgabe.kriterium)
+        hören(aufgabe.kriterium)
         if aufgabe.fach == .mathematik && aufgabe.stufe <= 2 {
             PunktefeldView(mitZehnern: aufgabe.stufe == 2)
         }
@@ -596,6 +632,7 @@ struct JahresblattView: View {
         Text("2 · Eine andere Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.frage).font(.title3).accessibilityIdentifier("jahr-frage")
         hören(aufgabe.frage)
+        jahresbilder(.wählen)
         ForEach(aufgabe.antworten.indices, id: \.self) { i in
             Button {
                 if b.wahl != i { ändern(b, .wählen(i)) }
@@ -639,9 +676,9 @@ struct JahresblattView: View {
     private func pause(_ b: Jahresmappe.Blatt) -> some View {
         Text("4 · Deine nächste Aufgabe").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(b.vorschlag)
-        if let empfehlung = heft.jahresmappe.empfehlung(b.id) {
-            Text(empfehlung.hinweis).font(.headline).accessibilityIdentifier("jahr-pause")
-        }
+        hören(b.vorschlag)
+        pauseAnzeigen(b)
+        kleineFrage(b)
         Text("Du kannst schliessen und wiederkommen. Beim Schliessen verschwinden Text und Zeichnung.")
         Button("Pause machen") { schliessen() }.frame(minHeight: 44)
             .accessibilityIdentifier("jahr-pausieren")
@@ -650,11 +687,112 @@ struct JahresblattView: View {
     }
 
     @ViewBuilder
+    private func pauseAnzeigen(_ b: Jahresmappe.Blatt) -> some View {
+        TimelineView(.periodic(from: .now, by: 60)) { zeit in
+            let jetzt = Int64(zeit.date.timeIntervalSince1970)
+            if let rat = heft.jahresmappe.empfehlung(b.id, jetzt: jetzt) {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let ab = heft.jahresmappe.termin(b.id, jetzt: jetzt), ab > jetzt {
+                        let text = b.frühGeübt
+                            ? "Du hast schon geübt. Die geplante Wiederholung bleibt."
+                            : ab == (b.pauseAb ?? 0) + Int64(b.tage) * 86_400
+                                ? (b.tage == 1 ? "Vorschlag · Pause von einem Tag." : "Vorschlag · Pause von 3 Tagen.")
+                                : "Du hast vor dem Termin begonnen. Die kürzere Pause gilt."
+                        Text(text).font(.headline).accessibilityIdentifier("jahr-pause")
+                        Text("Weiter ab " + Date(timeIntervalSince1970: TimeInterval(ab))
+                            .formatted(date: .abbreviated, time: .standard) + " laut Geräteuhr.")
+                            .accessibilityIdentifier("jahr-termin")
+                    } else {
+                        Text(b.phase == .fertig && rat == .fällig
+                             ? "Die Wiederholung ist jetzt dran. Du kannst den Jahresauftrag erneut beginnen."
+                             : rat.hinweis)
+                            .font(.headline).accessibilityIdentifier("jahr-pause")
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func kleineFrage(_ b: Jahresmappe.Blatt) -> some View {
+        if let weg = b.übungsweg, let übung = aufgabe.zusatzfrage {
+            VStack(alignment: .leading, spacing: 12) {
+                Button {
+                    anhalten()
+                    rückfrage.toggle()
+                    hinweisOffen = false
+                    lösungOffen = false
+                } label: {
+                    Label(rückfrage ? "Kleine Frage schliessen" : "Eine kleine Frage ausprobieren",
+                          systemImage: rückfrage ? "chevron.up" : "lightbulb")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("jahr-vertiefen")
+                if rückfrage {
+                    Text(weg.titel).font(.headline).accessibilityIdentifier("jahr-denkweg")
+                    Text(weg.hinweis)
+                    hören(weg.hinweis)
+                    Text(übung.frage).font(.title3.bold()).accessibilityIdentifier("jahr-klein")
+                    hören(übung.frage)
+                    Text("Sag oder zeige deine Idee. Hier bleibt im Heft alles wie zuvor.").font(.callout)
+                    if !hinweisOffen && !lösungOffen {
+                        Button("Hinweis anschauen") { anhalten(); hinweisOffen = true }
+                            .frame(minHeight: 44).accessibilityIdentifier("jahr-klein-tipp")
+                    }
+                    if hinweisOffen {
+                        Text(übung.hinweis).accessibilityIdentifier("jahr-klein-hinweis")
+                        hören(übung.hinweis)
+                    }
+                    if lösungOffen {
+                        Text("Zum Vergleichen").font(.headline)
+                        Text(übung.beispiel).accessibilityIdentifier("jahr-klein-beispiel")
+                        hören(übung.beispiel)
+                    } else {
+                        Button("Meine Idee vergleichen") { anhalten(); lösungOffen = true }
+                            .frame(minHeight: 44).accessibilityIdentifier("jahr-klein-vergleich")
+                    }
+                }
+            }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    private var ausgang: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                anhalten()
+                ausgangOffen.toggle()
+                lesetextOffen = false
+            } label: {
+                Label(ausgangOffen ? "Ersten Auftrag schliessen" : "Ersten Auftrag nochmals anschauen",
+                      systemImage: ausgangOffen ? "chevron.up" : "book")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("jahr-ausgang")
+            if ausgangOffen {
+                Text(aufgabe.anleitung).accessibilityIdentifier("jahr-ausgang-text")
+                hören(aufgabe.anleitung)
+                if let text = aufgabe.hörtext {
+                    fremdHören(text)
+                    Button(lesetextOffen ? "Lesefassung schliessen" : "Lesefassung nochmals öffnen") {
+                        anhalten()
+                        lesetextOffen.toggle()
+                    }.frame(minHeight: 44).accessibilityIdentifier("jahr-ausgang-mitlesen")
+                    if lesetextOffen {
+                        Text(text).environment(\.locale, aufgabe.fach.sprachort)
+                            .accessibilityIdentifier("jahr-ausgang-sprache")
+                    }
+                }
+                Text("Die erste Lösung bleibt hier verdeckt. Deine frühere Wahl bleibt im Heft.").font(.callout)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
     private func wechsel(_ b: Jahresmappe.Blatt) -> some View {
         Text("5 · Noch einmal anders").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.wechsel).font(.title3).lineSpacing(4)
             .accessibilityIdentifier("jahr-anderer-auftrag")
         hören(aufgabe.wechsel)
+        jahresbilder(.übertragen)
+        ausgang
         Lernentwurf(notiz: $später, mitSchreibknopf: false).id(generation)
         if b.phase == .übertragen {
             Button("Mit einem Beispiel vergleichen") { ändern(b, .vergleichen) }
@@ -682,6 +820,7 @@ struct JahresblattView: View {
     private func schluss(_ b: Jahresmappe.Blatt) -> some View {
         Text("Dein Rückblick").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
+        if b.frühGeübt { pauseAnzeigen(b) }
         Button("Zur Jahresbilanz") { schliessen() }.frame(minHeight: 44)
         Button("Gleichen Jahresauftrag erneut beginnen") { starten() }
             .frame(minHeight: 44).accessibilityIdentifier("jahr-neu")
@@ -736,9 +875,126 @@ struct JahresblattView: View {
         }
     }
 
+    @ViewBuilder private func jahresbilder(_ schritt: Jahresmappe.Phase) -> some View {
+        let folge = Jahresbild.folge(aufgabe.bezug, bei: schritt)
+        if !folge.isEmpty {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 124, maximum: 230), spacing: 10)], spacing: 12) {
+                ForEach(folge, id: \.self) { bild in
+                    VStack(spacing: 6) {
+                        Bildzeichen(bild: bild)
+                            .aspectRatio(1.5, contentMode: .fit)
+                            .background(Color(red: 0.94, green: 0.96, blue: 0.96), in: RoundedRectangle(cornerRadius: 14))
+                            .accessibilityHidden(true)
+                        Text(bild.name).font(.callout.bold()).multilineTextAlignment(.center)
+                    }.accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text(bild.name + ". " + bild.beschreibung))
+                        .accessibilityIdentifier("jahr-bild-" + bild.rawValue)
+                }
+            }
+            hören(folge.map { $0.name + ". " + $0.beschreibung }.joined(separator: " "))
+        }
+    }
+
     private func anhalten() {
         ton.unterbrechen()
         vortrag.stoppe()
+    }
+}
+
+/// Feste Ansicht derselben Karten und Schälchen in beiden Grössenklassen.
+private struct Bildzeichen: View {
+    let bild: Jahresbild
+
+    var body: some View {
+        Canvas { ctx, size in
+            let faktor = min(size.width / 150, size.height / 100)
+            ctx.translateBy(x: (size.width - 150 * faktor) / 2, y: (size.height - 100 * faktor) / 2)
+            ctx.scaleBy(x: faktor, y: faktor)
+            let tinte = Color(red: 0.12, green: 0.19, blue: 0.24)
+            let gold = Color(red: 1, green: 0.79, blue: 0.17)
+            let braun = Color(red: 0.58, green: 0.33, blue: 0.19)
+            let rot = Color(red: 0.94, green: 0.24, blue: 0.24)
+            let blau = Color(red: 0.11, green: 0.49, blue: 0.85)
+            func oval(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ farbe: Color, rand: CGFloat = 2) {
+                let p = Path(ellipseIn: CGRect(x: x, y: y, width: w, height: h))
+                ctx.fill(p, with: .color(farbe))
+                if rand > 0 { ctx.stroke(p, with: .color(tinte), lineWidth: rand) }
+            }
+            func linie(_ werte: [CGFloat], _ farbe: Color? = nil) {
+                var p = Path()
+                p.move(to: CGPoint(x: werte[0], y: werte[1]))
+                for i in stride(from: 2, to: werte.count, by: 2) {
+                    p.addLine(to: CGPoint(x: werte[i], y: werte[i + 1]))
+                }
+                if let farbe { p.closeSubpath(); ctx.fill(p, with: .color(farbe)) }
+                ctx.stroke(p, with: .color(tinte), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+            }
+            switch bild {
+            case .falter:
+                for x: CGFloat in [22, 77] {
+                    oval(x, 12, 51, 48, gold)
+                    oval(x + 6, 50, 39, 36, gold)
+                    oval(x + 16, 24, 15, 15, .orange, rand: 1)
+                    oval(x + 20, 62, 9, 9, .white, rand: 1)
+                }
+                linie([62, 13, 75, 33, 88, 13])
+                oval(70, 28, 10, 48, tinte)
+            case .schnecke:
+                linie([106, 53, 107, 29])
+                linie([114, 53, 127, 32])
+                oval(104, 26, 6, 6, tinte)
+                oval(124, 29, 6, 6, tinte)
+                oval(22, 65, 99, 16, gold)
+                oval(98, 45, 24, 33, gold)
+                oval(34, 19, 60, 54, gold)
+                oval(49, 29, 34, 33, .orange)
+                oval(57, 38, 15, 14, gold)
+            case .amsel:
+                linie([65, 66, 63, 84, 71, 84])
+                linie([83, 64, 82, 84, 91, 84])
+                linie([55, 48, 14, 35, 40, 64, 55, 64], braun)
+                oval(41, 30, 71, 43, braun)
+                linie([112, 29, 136, 36, 112, 40], gold)
+                oval(84, 15, 34, 35, braun)
+                oval(103, 25, 6, 6, .white)
+                linie([45, 45, 82, 40, 91, 52, 75, 61, 46, 56], Color(red: 0.74, green: 0.5, blue: 0.31))
+            case .käfer, .roterKäfer:
+                for y: CGFloat in [31, 48, 65] { linie([42, y + 5, 75, y - 2, 108, y + 5]) }
+                oval(60, 11, 30, 25, tinte)
+                oval(49, 23, 52, 63, bild == .käfer ? braun : rot)
+                linie([75, 24, 75, 85])
+                for x: CGFloat in [60, 82] {
+                    oval(x, 39, 8, 8, tinte)
+                    oval(x, 59, 8, 8, tinte)
+                }
+            case .blauerFisch, .roterFisch:
+                let farbe = bild == .blauerFisch ? blau : rot
+                linie([20, 25, 58, 49, 20, 75], farbe)
+                oval(40, 25, 87, 49, farbe)
+                linie([77, 48, 63, 58, 79, 59], .white)
+                oval(102, 38, 11, 11, .white)
+                oval(107, 41, 4, 4, tinte)
+            case .schnee, .beides, .wasser:
+                linie([16, 44, 37, 82, 113, 82, 134, 44], .white)
+                oval(16, 30, 118, 30, .white)
+                if bild != .schnee {
+                    oval(23, 35, 104, 21, Color(red: 0.48, green: 0.81, blue: 0.94), rand: 1)
+                }
+                if bild == .schnee {
+                    oval(31, 23, 75, 29, .white)
+                    oval(62, 14, 52, 35, .white)
+                    oval(40, 17, 43, 24, .white)
+                } else if bild == .beides {
+                    oval(45, 28, 43, 22, .white)
+                    oval(55, 22, 24, 17, .white)
+                }
+            case .butter:
+                oval(62, 45, 67, 34, gold)
+                linie([23, 36, 75, 36, 75, 70, 23, 70], Color(red: 1, green: 0.91, blue: 0.55))
+                linie([23, 36, 40, 23, 92, 23, 75, 36], .yellow)
+                linie([75, 36, 92, 23, 92, 55, 75, 70], gold)
+            }
+        }
     }
 }
 

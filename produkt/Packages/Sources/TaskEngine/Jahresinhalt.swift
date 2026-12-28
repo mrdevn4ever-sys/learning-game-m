@@ -180,7 +180,7 @@ extension Jahresauftrag {
   "stufe": 1,
   "tipp": "Schau zuerst, wer in Runde eins keinen Platz hat.",
   "titel": "Vorhang auf für drei Tiere",
-  "wechsel": "Plane eine dritte Theaterrunde. Alle Tiere sollen am Ende einmal gespielt, einmal den Vorhang geöffnet und einmal zugeschaut haben."
+  "wechsel": "Prüfe, ob ein Tier zweimal dieselbe Rolle hat. Ändere den Plan bei Bedarf. Plane die dritte Runde so, dass jedes Tier am Ende jede Rolle einmal hatte."
  },
  {
   "antworten": [
@@ -887,7 +887,7 @@ extension Jahresauftrag {
    "Die Bibliothek hat in beiden Jahren die gleiche Grundfläche.",
    "Auf den beiden Plänen sind gleich viele Kästchen bedeckt."
   ],
-  "auftrag": "Zwei gleich grosse Planausschnitte im selben Massstab zeigen von Nord nach Süd im Jahr 2010 einen Garten, Gleise und einen Kiosk, im Jahr 2025 einen Veloplatz, Gleise und ein Café. Skizziere den Wechsel. Beweist er, dass mehr Leute mit dem Zug fahren?",
+  "auftrag": "Zwei gleich grosse Pläne im selben Massstab zeigen von Nord nach Süd 2010 einen Garten, Gleise und einen Kiosk, 2025 einen Veloplatz, Gleise und ein Café. Skizziere die Änderung. Beweist sie, dass mehr Leute Zug fahren? Welche weitere Quelle hilft dir dabei?",
   "beispiel": "Die Gleise liegen weiter in der Mitte. Nördlich davon wurde aus dem Garten ein Veloplatz, südlich aus dem Kiosk ein Café. Die Zahl der Fahrgäste fehlt. Dafür würde ich vergleichbare Zählungen der Einsteigenden an diesem Bahnhof von 2010 und 2025 suchen.",
   "bezug": "nmg-5-praxis-v1",
   "fach": "nmg",
@@ -940,7 +940,7 @@ extension Jahresauftrag {
   "stufe": 5,
   "tipp": "Achte darauf, welcher Klang nach einer Unterbrechung wiederkehrt.",
   "titel": "Die Pausenplatzband",
-  "wechsel": "Erfinde mit denselben drei Klängen eine Folge aus fünf Teilen, die mit dem zweiten Klang beginnt und endet. Der erste Klang soll zweimal vorkommen."
+  "wechsel": "Nutze Reiben, Tippen und Summen für eine Folge aus fünf Teilen. Beginne und ende mit Tippen. Reiben soll zweimal vorkommen, Summen einmal."
  },
  {
   "antworten": [
@@ -948,12 +948,12 @@ extension Jahresauftrag {
    "Vor einer weissen Fläche"
   ],
   "auftrag": "Entwirf zwei Ansichten desselben Aquariums mit Fisch, Muschel, Sand und Steinen. Lenke den Blick zuerst auf den Fisch, dann auf die Muschel. Spiele mit Nähe und dem Unterschied zwischen Hell und Dunkel. Erkläre je eine Entscheidung.",
-  "beispiel": "Im ersten Bild schwimmt der grosse helle Fisch vorne vor dunklen Steinen. Die Muschel ist klein und grau. Im zweiten liegt eine dunkle Muschel gross vorne auf hellem Sand. Der Fisch ist weiter hinten und hebt sich wenig vom Wasser ab.",
+  "beispiel": "In beiden Bildern liegt heller Sand zwischen dunklen Steinen. Zuerst schwimmt der grosse helle Fisch vorne vor den Steinen. Die Muschel ist klein und grau. Im zweiten Bild liegt die dunkle Muschel gross vorne auf hellem Sand. Der Fisch hinten hebt sich kaum vom Wasser ab.",
   "bezug": "gestalten-5-praxis-v1",
   "fach": "gestalten",
   "frage": "Eine weisse Muschel soll bei gleicher Grösse allein durch den Hell-Dunkel-Unterschied auffallen. Vor welchem Hintergrund gelingt das deutlicher?",
   "grund": "Zwischen Weiss und Schwarz ist der Helligkeitsunterschied grösser als zwischen zwei weissen Flächen.",
-  "kriterium": "Beide Bilder enthalten Fisch, Muschel und Steine. Ich kann bei jedem Blickfang Nähe und Hell-Dunkel-Unterschied zeigen.",
+  "kriterium": "Beide Bilder enthalten Fisch, Muschel, Sand und Steine. Ich zeige, wie Nähe und der Unterschied zwischen Hell und Dunkel den Blick lenken.",
   "probe": "Ich mache die kleine Muschel sehr hell und ihre Umgebung dunkel. Fisch und Steine erhalten ähnliche Grautöne. So kann auch eine kleine Form ins Auge fallen.",
   "richtig": 0,
   "schritt": "Plane zuerst für den Fisch einen Platz ganz vorne. Wähle für den Bereich hinter ihm einen deutlich anderen Helligkeitswert.",
@@ -987,7 +987,7 @@ extension Jahresauftrag {
    "Spalte 4, Reihe 5",
    "Spalte 3, Reihe 5"
   ],
-  "auftrag": "Zeichne ein Feld mit fünf Spalten und sechs Reihen. In Spalte 2 liegt der Ball ganz oben und das Ziel ganz unten. Eine Figur deckt nur das Feld in Spalte 2, Reihe 4. Versetze sie vom Start aus einmal nach links, einmal nach oben. Wann ist der direkte Pass frei?",
+  "auftrag": "Zeichne fünf Spalten und sechs Reihen. In Spalte 2 ist der Ball ganz oben und das Ziel ganz unten. Die Figur deckt nur ihr Feld. Starte beide Male in Spalte 2, Reihe 4. Gehe einmal ein Feld nach links. Starte neu und gehe ein Feld nach oben. Wann ist der direkte Pass frei?",
   "beispiel": "Die Passlinie verläuft durch Spalte 2. Links landet die Figur in Spalte 1, Reihe 4. Der Pass wird frei. Oben landet sie in Spalte 2, Reihe 3. Dieser Platz liegt immer noch auf der Passlinie.",
   "bezug": "sport-5-praxis-v1",
   "fach": "sport",
@@ -1028,7 +1028,7 @@ extension Jahresauftrag {
    "Um 8 Minuten"
   ],
   "auftrag": "Vier Spielrunden dauern am Tisch A 6, 7, 7 und 8 Minuten, am Tisch B 2, 3, 4 und 19 Minuten. Zeichne zwei Punktreihen auf einer Zeitachse. Vergleiche Mittelwert und mittlere Werte. Was ändert sich, wenn 19 durch 7 ersetzt wird?",
-  "beispiel": "Beide Summen sind 28, beide Mittelwerte 7 Minuten. In der Mitte liegen bei A 7 und 7, bei B 3 und 4. Die 19 zieht den Mittelwert bei B hoch. Mit 7 statt 19 ergibt die Summe 16 und der Mittelwert 4. Die beiden mittleren Zeiten von B bleiben 3 und 4.",
+  "beispiel": "Beide Summen sind 28, beide Mittelwerte 7 Minuten. In der Mitte liegen bei A 7 und 7, bei B 3 und 4. Die 19 zieht den Mittelwert bei B hoch. Mit 7 statt 19 beträgt die Summe 16 Minuten und der Mittelwert 4 Minuten. Die beiden mittleren Zeiten von B bleiben 3 und 4.",
   "bezug": "mathematik-6-praxis-v1",
   "fach": "mathematik",
   "frage": "Bei vier Zeiten steigt nur die längste Zeit um 8 Minuten. Wie stark steigt der Mittelwert?",
@@ -1107,7 +1107,7 @@ extension Jahresauftrag {
    "Diese zwei Abende lagen im Mittel 1 Grad über dem Vergleichswert.",
    "Der gesamte April war im Mittel 1 Grad wärmer als sonst."
   ],
-  "auftrag": "An einer erfundenen Station zeigt das Thermometer im März um sieben Uhr an vier Tagen 1, 3, 4 und 0 Grad. Der langjährige Märzwert um sieben Uhr beträgt 5 Grad. Zeichne eine Tabelle, berechne den Unterschied und prüfe die Aussage «Es wird hier immer kälter».",
+  "auftrag": "An einer erfundenen Station misst man an vier Märzmorgen um sieben Uhr 1, 3, 4 und 0 Grad. Erstelle eine Tabelle. Wie weit liegt der Mittelwert vom langjährigen Märzwert um sieben Uhr (5 Grad) entfernt? Welche Messungen brauchst du für die Aussage «Es wird hier immer kälter»?",
   "beispiel": "Die Summe ist 8 Grad. Geteilt durch vier ergibt das 2 Grad. Diese vier Morgen liegen im Mittel 3 Grad unter dem Vergleichswert. Über die anderen Märztage weiss ich nichts. Für einen Trend brauche ich vergleichbare Märzwerte aus vielen Jahren.",
   "bezug": "nmg-6-praxis-v1",
   "fach": "nmg",
@@ -1227,7 +1227,7 @@ extension Jahresauftrag {
    "Mehr als die Hälfte der 20 Stimmen entfiel auf A.",
    "Alle 20 Beteiligten finden A gut."
   ],
-  "auftrag": "Die Redaktion hat zwei freie Seiten. 13 Kinder wünschen Comics, 7 Rätsel. Jede Gruppe möchte beide Seiten. Zeichne einen Vorschlag für die nächste Ausgabe. Zeige, wer bei einem reinen Mehrheitsentscheid zu kurz käme und wie ihr die Lösung überprüft.",
+  "auftrag": "Die Redaktion hat zwei freie Seiten. 13 Kinder wünschen sich Comics und 7 Kinder wünschen sich Rätsel. Jede Gruppe möchte beide Seiten. Zeichne einen Vorschlag für die nächste Ausgabe. Zeige, wer bei einem reinen Mehrheitsentscheid zu kurz käme und wie ihr die Lösung überprüft.",
   "beispiel": "13 Kinder möchten Geschichten in Bildern lesen, 7 lieber Aufgaben lösen. Bei zwei Comicseiten gäbe es kein Rätsel. Wir geben beiden eine Seite. Nach der Ausgabe fragen wir beide Gruppen, welche Seite sie genutzt haben und was ihnen fehlte. Danach beraten wir erneut.",
   "bezug": "bne-6-praxis-v1",
   "fach": "bne",
@@ -1260,14 +1260,14 @@ extension Jahresauftrag {
   "stufe": 1,
   "tipp": "Wie viele Felder sind noch leer?",
   "titel": "Das volle Punkteheft",
-  "wechsel": "Trage 7 und dann 9 Punkte auf zwei Reihen mit je zehn Plätzen ein. Welche Zahl steht in der zweiten Reihe?"
+  "wechsel": "Lege zuerst 7, dann 9 Punkte in zwei Reihen mit je zehn Plätzen. Fülle zuerst die obere Reihe. Wie viele Punkte liegen unten?"
  },
  {
   "antworten": [
    "6 cm und 2 cm",
    "5 cm und 2 cm"
   ],
-  "auftrag": "Eine Schnur ist 24 cm lang. Lege in Gedanken zwei rechteckige Rahmen daraus, deren Flächen verschieden gross sind. Zeichne beide auf Häuschenpapier und beschrifte die vier Seiten. Was beweist dein Vergleich?",
+  "auftrag": "Deine Schnur ist 24 cm lang. Lege mit der ganzen Schnur zuerst einen rechteckigen Rahmen und danach einen zweiten mit anderer Fläche. Zeichne beide auf Häuschenpapier. Beschrifte alle Seiten. Berechne für jeden Rahmen Umfang und Fläche. Was zeigt der Vergleich?",
   "beispiel": "Bei 2 cm und 10 cm ist der Umfang 24 cm, die Fläche 20 cm². Bei 5 cm und 7 cm ist der Umfang ebenfalls 24 cm, die Fläche 35 cm². Die gleiche Randlänge legt die Fläche also nicht fest.",
   "bezug": "mathematik-5-garten-v1",
   "fach": "mathematik",

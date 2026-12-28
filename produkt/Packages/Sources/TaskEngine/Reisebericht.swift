@@ -235,6 +235,9 @@ public extension Lernreise {
             for b in jahresmappe.blätter {
                 let datum = b.zeitangabe { format.string(from: $0) }
                 zeilen += ["", (b.abgabe == nil ? "Beginn · " : "Abgabe · ") + datum, b.bericht]
+                if let bezug = b.aufgabe.nachweis(b.id.ort) {
+                    zeilen += ["Zugehöriges Kapitel · " + bezug.kapitel, bezug.einordnung, bezug.hinweis]
+                }
             }
         }
         if teile.contains(.kapitel), !kapitelnotizen.isEmpty {

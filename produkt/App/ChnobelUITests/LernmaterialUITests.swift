@@ -828,6 +828,59 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("modul-wechsel", app).label.contains("Wiederholung"))
     }
 
+    @MainActor func testJahresfrageMitTippBeispielUndGeschlossenemVergleich() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("jahr-öffnen-mathematik-1-praxis-v1", app)
+        tippe("jahr-start", app)
+        tippe("jahr-weg-zeichnen", app)
+        tippe("jahr-wahl-1", app)
+        XCTAssertFalse(element("jahr-vertiefen", app).exists)
+        tippe("jahr-bestätigen", app)
+        tippe("jahr-erster-passt", app)
+        let termin = finde("jahr-termin", app).label
+        tippe("jahr-vertiefen", app)
+        warteAufText("jahr-denkweg", "entscheidet", app)
+        warteAufText("jahr-klein", "Murmeln", app)
+        XCTAssertFalse(element("jahr-klein-beispiel", app).exists)
+        tippe("jahr-klein-tipp", app)
+        warteAufText("jahr-klein-hinweis", "leeren Plätze", app)
+        tippe("jahr-klein-vergleich", app)
+        warteAufText("jahr-klein-beispiel", "bleiben 3", app)
+        tippe("jahr-vertiefen", app)
+        XCTAssertEqual(finde("jahr-termin", app).label, termin)
+        tippe("jahr-wechsel", app)
+        XCTAssertFalse(element("jahr-probe", app).exists)
+        tippe("jahr-ausgang", app)
+        warteAufText("jahr-ausgang-text", "Briefe", app)
+        XCTAssertFalse(element("jahr-klein-beispiel", app).exists)
+        XCTAssertFalse(element("jahr-probe", app).exists)
+    }
+
+    @MainActor func testWiesenbilderUndErneutesOeffnenNachPause() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-nmg", app)
+        tippe("jahr-öffnen-nmg-1-praxis-v1", app)
+        tippe("jahr-start", app)
+        warteAufText("jahr-bild-falter", "Gelber Falter", app)
+        warteAufText("jahr-bild-schnecke", "keine Flügel", app)
+        XCTAssertFalse(element("jahr-bild-käfer", app).exists)
+        tippe("jahr-weg-zeichnen", app)
+        warteAufText("jahr-bild-roterKäfer", "Roter Käfer", app)
+        XCTAssertFalse(element("jahr-bild-amsel", app).exists)
+        tippe("jahr-wahl-1", app)
+        tippe("jahr-bestätigen", app)
+        tippe("jahr-erster-passt", app)
+        tippe("jahr-wechsel", app)
+        warteAufText("jahr-bild-käfer", "Brauner Käfer", app)
+        tippe("jahr-vergleichen", app)
+        tippe("jahr-zweiter-passt", app)
+        warteAufText("jahr-pause", "Wiederholung bleibt", app)
+        XCTAssertTrue(finde("jahr-termin", app).exists)
+    }
+
     @MainActor func testJahresauftragMitTeilschrittUndNeustartVorBestaetigung() {
         let app = start()
         let id = "mathematik-1-praxis-v1"

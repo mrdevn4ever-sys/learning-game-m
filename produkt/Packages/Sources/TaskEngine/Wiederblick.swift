@@ -4,6 +4,7 @@ public struct Wiederblick: Equatable, Sendable {
     public enum Weg: Hashable, Sendable {
         case lektion(String), karte(String), kurz(String)
         case station(String), paar(String), forschen(String)
+        case jahr(Jahresmappe.Kennung)
         case satz(String), wort(String, Sprachjournal.Richtung)
     }
 
@@ -25,6 +26,7 @@ public struct Wiederblick: Equatable, Sendable {
             case .station(let code): kennung = "station-" + code
             case .paar(let code): kennung = "paar-" + code
             case .forschen(let id): kennung = "forschen-" + id
+            case .jahr(let id): kennung = "jahr-" + id.id
             case .satz(let code): kennung = "satz-" + code
             case .wort(let code, let richtung): kennung = "wort-" + richtung.rawValue + "-" + code
             }
@@ -99,6 +101,17 @@ public struct Wiederblick: Equatable, Sendable {
             guard h.freiheft.letztes(b.id.ziel, ort: k)?.id == b.id else { continue }
             guard let ab = h.freiheft.nächsterTag(b, jetzt: jetzt) else { unsicher = true; continue }
             if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel)) }
+        }
+        var jahre = Set<String>()
+        for b in h.jahresmappe.blätter.reversed() where b.id.ort == k && b.aufgabe.stufe == klasse {
+            guard jahre.insert(b.id.aufgabe).inserted else { continue }
+            switch h.jahresmappe.empfehlung(b.id, jetzt: jetzt) {
+            case .fällig:
+                aufnehmen(b.aufgabe.fach, b.aufgabe.titel,
+                          b.phase == .pause ? "Zweiter Jahresauftrag" : "Jahresauftrag", .jahr(b.id))
+            case .zeitOffen: unsicher = true
+            default: break
+            }
         }
         for b in h.forschen.abschlüsse.reversed() where b.id.ort == k && b.runde.fall.klasse == klasse {
             let f = b.runde.fall
