@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 7dca926 am 28. Dezember 2026
+
+Für [7dca926](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7dca92657041fbc53533edc9f10a63cb1e52b9a4) ist die [Apple-Diagnose 52196930228](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52196930228) angefordert. Die 166 nativen Fälle bleiben offen. Prüfschwerpunkte sind der direkte Weg zur Übung, die getrennten Einträge nach Neustart, gerichtetes Scrollen im iPad-Test, Schreibprobe, Drehung und Lesetipp. Das [Tonwerkzeug](werkzeuge/lernreise/tonphasen.py) ordnet Meldungen zeitlich ein. Es belegt weder eine Ursache noch das Ausbleiben von Laufzeitwarnungen. Die bisherigen Prüfungen bleiben verbindlich.
+
+Der [Erhaltungsabgleich](../docs/lehrplan/erhaltung-7dca926.json) mit dem GitHub-Baum `6ffa7a27bcdd8e2a2b0bc7f40b31a5956605df90` zeigt 521 erhaltene Testdefinitionen und 659 weitere. Gegenüber b8580c2 sind 646 Dateien neu, 19 geändert und keine gelöscht. Vier der sechs historischen Teilbäume stimmen überein. App und Packages unterscheiden sich. 665 Pfade liegen ausserhalb der damaligen Zehnerliste. Der separat über GitHub zugeordnete Baumexport liefert selbst keinen Nachweis der Abstammung. Die [drei historischen Konflikte](werkzeuge/lernreise/quellen/README.md) bleiben offen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige Prüfungen zu Fachinhalt, Pädagogik, Sicherheit, Recht, Datenschutz und Zugänglichkeit bleiben offen. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv oder bei Apple verarbeiteter interner Build für 7dca926. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 8313352 am 28. Dezember 2026
 
 Die [Apple-Diagnose 52195553150](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52195553150) für [8313352](https://github.com/mrdevn4ever-sys/learning-game-m/commit/831335256b70ad061fc4c084de6a36140b790d93) enthält 164 noch offene native Fälle. Die gesonderte iPad-Probe umfasst die Schreibprobe, eine Rückfrage vor der Richtigstellung und den Quellenwechsel von Mars zu Saturn. Im [älteren Test 161211106168](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134/job/161211106168) war die Rückmeldung nach dem Vergleich der vertauschten Buchstaben nicht sichtbar. Inzwischen löscht eine unveränderte Tastaturmeldung das Ergebnis nicht mehr und die App scrollt zur Rückmeldung. Die Bestätigung am Gerät für den aktuellen Stand fehlt. Frühere Laufzeitwarnungen und abgebrochene Bedienprüfungen bleiben nachzuprüfen.

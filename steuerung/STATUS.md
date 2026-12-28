@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Rückblick über fünf Aufgabenarten am 28. Dezember 2026
+
+Aktueller Produktstand [7dca926](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7dca92657041fbc53533edc9f10a63cb1e52b9a4). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- Über «Mein Tagesziel» direkt zum Übungsweg desselben Abschnitts und zum [gemeinsamen Rückblick](../docs/lehrplan/familienziele.md). Vier Teile je Übungsweg über alle 285 kantonalen Wege geprüft. Kurzversuch, Korrektur, Station, Modultest und Selbsteinschätzung bleiben im Rückblick getrennt.
+- Eine bestätigte Übung oder Zusatzantwort kann die Tagesempfehlung verändern. Eine Modulwahl aus dem anderen Kanton verdrängt die eigene Modulantwort im Übungsvorschlag nicht mehr. Die Erwachsenenansicht zeigt die zuletzt ohne vorab geöffneten Tipp, Beispiel oder Vorlesewunsch abgegebene erste Kurzantwort als Beobachtung. Sie enthält keinen ursprünglichen Eingabetext.
+- 1’014 Swift-Tests in 115 Suites lokal bestanden. Berichte und Inventar abgeglichen. 369 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. Zusätzlich acht Gegenproben zum [Quellenvergleich](../docs/lehrplan/erhaltung-7dca926.json) und zehn zur zeitlichen Einordnung der Tonmeldungen. 47 ältere Lesestände und 276 synthetische Hefte abgeglichen. 1’281 Teilbezüge je Kanton.
+- Die [Apple-Diagnose 52196930228](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52196930228) bindet 1’014 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 122 Oberflächenfälle an 7dca926. Die iPad-Tests suchen verdeckte Ziele mit gerichteten Gesten am Rand der Scrollfläche. Ein weiterer Schritt trennt Tonmeldungen und Zeitfenster je Prozess. [Gerät, unabhängige Prüfungen und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Offline-Fragehilfe mit 60 Sachkarten am 28. Dezember 2026
 
-Aktueller Produktstand [8313352](https://github.com/mrdevn4ever-sys/learning-game-m/commit/831335256b70ad061fc4c084de6a36140b790d93). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [8313352](https://github.com/mrdevn4ever-sys/learning-game-m/commit/831335256b70ad061fc4c084de6a36140b790d93). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [60 Sachkarten in 20 Themen](../docs/lehrplan/fragehilfe.md), 365 hinterlegte Suchformen und 120 Verweise. 36 zusätzliche Erklärungen samt Beispielen, Gegenbeispielen, Anwendung und Vergleich. Der Quellenhinweis ist in der Kinderansicht lesbar, die Webadressen stehen ausschliesslich als Text im geschützten Bericht.
 - Höfliche Einleitungen, Vorschlag vor einer Korrektur und Lesefenster in der Fragehilfe. Die Suchnormalisierung hatte «Blüte» und «blute» verwechselt. Bei vollständigen, hinterlegten Sachfragen wird der Umlaut jetzt gesondert geprüft. Zusätzliche Hilferufe beenden den bisherigen Bezug.
