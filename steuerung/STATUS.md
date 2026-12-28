@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Sieben Gegenproben am 28. Dezember 2026
+
+[Produkt d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-d1d48f5.md). Keine Freigabe.
+
+- [Sieben Themen und 21 Fragen](../docs/lehrplan/denkwege.md) mit drei Hilfestufen, differenziertem Anschluss, Selbstangabe zur Sicherheit, getrenntem Elternbericht und derselben Folge nach 24 Stunden Gerätezeit. Der praktische Lösungsweg bleibt offen.
+- [104 offene Verläufe](../docs/lehrplan/denkwege-d1d48f5.json) mit 191 passenden, 86 abweichenden und 35 offenen Wahlen. Alle 63 Antwortoptionen und alle 21 Möglichkeiten zum Auslassen kamen vor. In sieben Paaren mit verschiedener angenommener Ursache und gleicher erster Eingabe blieb die erste Rückmeldung identisch. Der Gerätetest der lesefähigen Persona ist separat nachzuweisen.
+- Die [66 gestarteten Methoden der älteren iPad-Probe](../docs/lehrplan/ipad-einzelproben-b707f60.json) ergaben 47 Erfolge, acht Fehler und elf Fälle ohne Abschluss. Die Methoden sind im aktuellen Bestand enthalten. Keine Anerkennung als neuer Gerätelauf.
+- [1’529 Pakettests in 176 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52372950670/job/161993612407), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374444696/job/161998734455) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 21’787 Zeichenketten in 319 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374725439) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-d1d48f5.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-d1d48f5.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Handschrift und Rückfrage am 28. Dezember 2026
 
 [Produkt c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-c7f731a.md). Keine Freigabe.

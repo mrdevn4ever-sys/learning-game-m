@@ -2,7 +2,7 @@
 
 ## Alle Fächer nach Klasse und Kanton
 
-Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52368830959/job/161979450341) verwendet die Lernwege und Modulfragen aus [c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) und die in den beiden Kantonslisten eingetragenen Blattnummern.
+Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374444696/job/161998734455) verwendet die Lernwege und Modulfragen aus [d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) und die in den beiden Kantonslisten eingetragenen Blattnummern.
 
 ## Erneute Prüfung am 28. Dezember 2026
 

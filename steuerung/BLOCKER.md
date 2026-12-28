@@ -1,5 +1,19 @@
 # Blocker
 
+## Entwicklungsstand d1d48f5 am 28. Dezember 2026
+
+[Produkt d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-d1d48f5.md)
+
+### Geräteprüfung
+
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374725439) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-d1d48f5.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-d1d48f5.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Der [frühere wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52369107416) wurde in der Diagnosegruppe von GitHub ersetzt und hat kein positives Ergebnis. Die [Gegenproben](../docs/lehrplan/denkwege.md) prüfen Antworten, die Zugehörigkeit der Hinweise und die offene Formulierung. Die lesefähige Bedienprobe, der Zugang ohne Lesefähigkeit und die Nutzung von VoiceOver sind am Gerät nicht nachgewiesen. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52372950670/job/161993612407) prüfen die Referenz in Swift. Die [separate Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374444696/job/161998734455) kontrolliert die Auftragsbezüge und die Aufteilung. [Die Messung](../docs/lehrplan/schreibbewegung.md) entstand an offenen Pfaden. Die native Berechnung, die Zuordnung der Rückfrage, der Seitenwechsel, VoiceOver, grosse Schrift und die praktische Bedienung mit Stift und Finger brauchen einen erfolgreichen Apple-Lauf. Frühere Abweichungen zu Sieben, Rappenfeld, Bruchstreifen, Vorlesen und englischer Mitteilung bleiben bis zur Nachprüfung offen.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-d1d48f5.md) bestanden. Zwei Vergleiche setzen den früheren App-Baum voraus, der dritte die historische Änderungsliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-d1d48f5.json) ergab 308, 288 und 277 weitere Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) fehlen. Für die 13 Kriterien fehlen insbesondere unabhängige Belege für fachliche Tiefe, Zugänglichkeit, Handschrift und Datenschutz.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für d1d48f5 vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand c7f731a am 28. Dezember 2026
 
 [Produkt c7f731a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-c7f731a.md)

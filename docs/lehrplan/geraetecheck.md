@@ -580,3 +580,7 @@ Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions
 ## Schreiben und Rückfrage · c7f731a
 
 [Acht offene Prüfungen](schreibbewegung.md) für den [aktuellen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c7f731a654821cf1ac9ac0b6d02590b23da567c0) mit eigenem [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52369107416). Die Messungen unter Linux geben keine Auskunft über Stift, Fokus oder native Berechnung.
+
+## Gegenproben · d1d48f5
+
+[Sieben fachliche Kontraste und die offene Bedienprobe](denkwege.md) im [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374725439). Beim [früheren Lauf b707f60](ipad-einzelproben-b707f60.json) starteten 66 verschiedene Methoden. 47 bestanden, acht schlugen fehl und elf haben keinen Abschluss. Alle 66 Namen sind weiterhin im neuen Bestand enthalten. Es gibt keine Übertragung von Ergebnissen auf den neuen Quellstand.
