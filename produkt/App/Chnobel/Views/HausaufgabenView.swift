@@ -30,6 +30,7 @@ struct HausaufgabenView: View {
     @State private var sucht = false
     @State private var suche = UUID()
     @State private var bildDefekt = false
+    @State private var übungswort: Auftragswort?
     @FocusState private var schreibt: String?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -62,6 +63,9 @@ struct HausaufgabenView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Hausaufgaben")
+            .navigationDestination(item: $übungswort) { wort in
+                AuftragsprobeView(wort).id(wort)
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -226,11 +230,18 @@ struct HausaufgabenView: View {
             Section(wort.rawValue.capitalized) {
                 Text(wort.plan.ziel).font(.headline)
                 Auftragsschritte(plan: wort.plan)
-                NavigationLink {
-                    AuftragsprobeView(wort).id(wort)
+                Button {
+                    guard phase == .active, !beschäftigt, übungswort == nil, blatt.schlüssel == wort else { return }
+                    schreibt = nil
+                    übungswort = wort
                 } label: {
                     Label("An zwei Beispielen üben", systemImage: "list.bullet.clipboard")
-                }.accessibilityIdentifier("haus-probe")
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityHint("Öffnet eine Übung. Dein eigenes Blatt bleibt erhalten.")
+                .accessibilityIdentifier("haus-probe")
                 Text(wort.plan.kontrolle)
             }
         }
