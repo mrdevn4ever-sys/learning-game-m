@@ -712,13 +712,15 @@ struct DenkwegeView: View {
     let heft: Lernreise
     let beschäftigt, verfügbar: Bool
     let senden: (Denkkennung, Denkaktion) -> Void
+    let ausStation: Bool
     @State private var gebiet: Denkgebiet?
     @State private var rückblick: Denkkennung?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
     init(heft: Lernreise, beschäftigt: Bool, verfügbar: Bool, start: Denkkennung? = nil,
-         senden: @escaping (Denkkennung, Denkaktion) -> Void) {
+         ausStation: Bool = false, senden: @escaping (Denkkennung, Denkaktion) -> Void) {
+        self.ausStation = ausStation
         self.heft = heft
         self.beschäftigt = beschäftigt
         self.verfügbar = verfügbar
@@ -793,7 +795,10 @@ struct DenkwegeView: View {
                                   rückblick != id {
                             nachPause(id)
                         } else {
-                            Denkseite(id: id, buch: heft.denkbuch, senden: { senden(id, $0) }, zurück: { gebiet = nil })
+                            Denkseite(id: id, buch: heft.denkbuch, ausStation: ausStation,
+                                      senden: { senden(id, $0) }, zurück: {
+                                if ausStation { schliessen() } else { gebiet = nil }
+                            })
                                 .id("\(id.ort)-\(id.klasse)-\(g.rawValue)-\(id.lauf)-\(id.schritt)-\(id.abgegeben)")
                         }
                     }
@@ -805,13 +810,13 @@ struct DenkwegeView: View {
             .navigationTitle(gebiet?.titel ?? "Noch einmal anders")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if gebiet != nil {
+                if gebiet != nil && !ausStation {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Themen") { gebiet = nil }.disabled(beschäftigt)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Schliessen") { schliessen() }.disabled(beschäftigt)
+                    Button(ausStation ? "Zur Station" : "Schliessen") { schliessen() }.disabled(beschäftigt)
                 }
             }
         }
@@ -824,6 +829,7 @@ struct DenkwegeView: View {
 private struct Denkseite: View {
     let id: Denkkennung
     let buch: Denkbuch
+    let ausStation: Bool
     let senden: (Denkaktion) -> Void
     let zurück: () -> Void
     @State private var auswahl: Int?
@@ -839,6 +845,11 @@ private struct Denkseite: View {
     @State private var gestartet: String?
     @State private var wartet: String?
     private var ansage: Denkansage? { buch.ansage(id, beobachtet: beobachtet) }
+    @State private var extraOffen = false
+    @State private var extraTipp = false
+    @State private var extraWahl: Int?
+    @State private var frühere: Denkkennung?
+    @AccessibilityFocusState private var extraFokus: Bool
 
     private func bestätigen(_ aktion: Denkaktion) {
         stoppen()
@@ -954,21 +965,80 @@ private struct Denkseite: View {
         }
     }
 
+    private func frühereAufgabe(_ blatt: Denkvergleich) -> some View {
+        let nr = blatt.id.schritt + 1
+        return DisclosureGroup(isExpanded: Binding(get: { frühere == blatt.id }, set: { auf in
+            stoppen()
+            frühere = auf ? blatt.id : nil
+        })) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(blatt.id.aufgabe.frage).font(.headline)
+                Text(blatt.wahl)
+                Text(blatt.text)
+                Text(blatt.id.aufgabe.auftrag)
+                Denkbild(id: blatt.id)
+                vorlesen(blatt.ansage, "Aufgabe \(nr) und Wahl hören", "alt-\(nr)")
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text("Aufgabe \(nr) mit meiner Wahl ansehen").frame(minHeight: 44)
+        }
+    }
+
+    private func ausprobieren(_ x: Denkbeispiel) -> some View {
+        DisclosureGroup(isExpanded: $extraOffen) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(x.grund)
+                Text("Probiere jede Möglichkeit aus. Deine Wahl hier wird nicht gespeichert.").font(.callout)
+                Text(x.frage).font(.headline)
+                vorlesen(x.ansage, "Beispiel und Möglichkeiten hören", "extra")
+                if extraTipp {
+                    Text(x.tipp)
+                    vorlesen(x.tipp, "Diesen Tipp hören", "extratipp")
+                } else {
+                    taste("Tipp zum Beispiel") {
+                        stoppen()
+                        extraTipp = true
+                    }
+                }
+                ForEach(x.antworten.indices, id: \.self) { i in
+                    Button {
+                        stoppen()
+                        extraWahl = i
+                        extraFokus = true
+                    } label: {
+                        Label(x.antworten[i], systemImage: extraWahl == i ? "record.circle" : "circle")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .multilineTextAlignment(.leading)
+                    }.buttonStyle(.bordered)
+                        .accessibilityAddTraits(extraWahl == i ? .isSelected : [])
+                        .accessibilityIdentifier("denk-extra-\(i)")
+                }
+                if let text = x.rückmeldung(extraWahl) {
+                    Text(text).accessibilityFocused($extraFokus).accessibilityIdentifier("denk-extra-vergleich")
+                    vorlesen(text, "Vergleich hören", "extravergleich")
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Label("Ein neues Beispiel ausprobieren", systemImage: "lightbulb")
+                .font(.headline).frame(minHeight: 44)
+        }.onChange(of: extraOffen) { stoppen() }
+    }
+
     @ViewBuilder private func ergebnis(_ beleg: Denkbeleg) -> some View {
         Text("Deine Rückmeldung " + beleg.text)
             .padding().background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
         vorlesen(ansage?.rückmeldung, "Rückmeldung hören", "beleg")
-        Text(a.frage)
+        Text(a.frage).accessibilityLabel(Text(ansage?.frageAmBildschirm ?? a.frage))
         if let i = beleg.wahl { Text("Deine Wahl · " + a.antworten[i]).font(.headline) }
         Text("Zum Ausprobieren").font(.headline)
         Text(a.auftrag)
+        Denkbild(id: id)
         if let termin = buch.termin(id) {
             if id.gebiet == .wasser {
                 Text("Vergleiche deine Vermutung mit der Beobachtung. Wie würdest du deine Regel jetzt formulieren?")
             }
-            ForEach(buch.runde(id), id: \.id) { b in
-                Text("Aufgabe \(b.id.schritt + 1) · " + b.text).font(.callout)
-            }
+            if let beispiel = buch.beispiel(id) { ausprobieren(beispiel) }
+            ForEach(buch.rückblick(id)) { blatt in frühereAufgabe(blatt) }
             Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
             TimelineView(.periodic(from: .now, by: 30)) { uhr in
                 if uhr.date.timeIntervalSince1970 >= Double(termin) {
@@ -978,7 +1048,7 @@ private struct Denkseite: View {
                     Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
                 }
             }
-            taste("Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)
+            taste(ausStation ? "Zurück zum Stationsblatt" : "Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)
         } else {
             taste("Anders probieren") { bestätigen(.weiter) }.buttonStyle(.borderedProminent)
         }
@@ -1016,6 +1086,10 @@ private struct Denkseite: View {
                 stoppen()
                 auswahl = nil
                 offen = false
+                extraWahl = nil
+                extraOffen = false
+                extraTipp = false
+                frühere = nil
             }
         }
     }

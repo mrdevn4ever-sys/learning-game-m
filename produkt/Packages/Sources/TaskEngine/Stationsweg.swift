@@ -76,14 +76,29 @@ public extension Stationsjournal {
                 grund: "Du hast den Vergleich ohne eigenen Versuch geöffnet. Probier es einmal mit einer Skizze.",
                 auftrag: s.wechsel)
         }
+        // Das zweite Blatt hat einen eigenen Auftrag mit anderen Angaben.
+        // Bei direktem Vergleich bleibt die erste Aufgabe ausdrücklich ein Beispiel.
+        if let weg = b.eigenerWeg, weg.fertig, let wahl = weg.vergleich.angabe {
+            switch wahl {
+            case .unsicher:
+                return Lernschritt(weg: .hinweis,
+                    grund: "Du bist bei der zweiten Aufgabe noch unsicher. Prüfe diese Stelle.",
+                    auftrag: s.hilfenZumWechsel[0])
+            case .üben:
+                return Lernschritt(weg: .ersterSchritt,
+                    grund: "Du möchtest die zweite Aufgabe üben. Probiere diesen Schritt.",
+                    auftrag: s.hilfenZumWechsel[1])
+            case .offen, .passt: break
+            }
+        }
         switch (b.erneuterWeg?.vergleich ?? b.zweite).angabe {
         case .unsicher:
             return Lernschritt(weg: .beispiel,
-                grund: "Du bist bei der zweiten Aufgabe noch unsicher. Welche Idee aus dem Beispiel hilft dir weiter?",
+                grund: "Du bist bei der zweiten Aufgabe noch unsicher. " + s.hilfenZumWechsel[0] + " Vergleiche danach mit dem Beispiel aus der ersten Aufgabe.",
                 auftrag: s.beispiel)
         case .üben:
             return Lernschritt(weg: .ersterSchritt,
-                grund: "Du möchtest nochmals üben. Beginne beim ersten Schritt und probiere danach die zweite Aufgabe erneut.",
+                grund: "Für die zweite Aufgabe kannst du so beginnen. " + s.hilfenZumWechsel[1] + " Zum Vergleichen folgt der erste Schritt der ersten Aufgabe.",
                 auftrag: s.schritt)
         case .offen:
             return Lernschritt(weg: .andersAnwenden,
@@ -91,10 +106,37 @@ public extension Stationsjournal {
                 auftrag: s.wechsel)
         default: break
         }
-        if b.praxisErneut {
-            return Lernschritt(weg: .praktisch,
-                grund: "Deine Antwort passt zur Frage. Schau dir auch die Übung dazu noch einmal an.",
-                auftrag: s.auftrag)
+        // Ein offener Blick braucht einen Hinweis. Die Fristen gespeicherter
+        // V1-Versuche beruhen weiterhin auf der bisherigen Wiederholungsregel.
+        if let werk = b.blatt.werk, werk.wiederholen || werk.aktuell?.blick == .offen {
+            let grund = werk.schritte.isEmpty
+                ? "Du hast den Werkplan ausgelassen. Wähle eine Idee und achte auf dieses Merkmal."
+                : werk.hinweis
+            return Lernschritt(weg: .praktisch, grund: grund, auftrag: werk.merkmal)
+        }
+        if let plan = b.blatt.plan, plan.wiederholen {
+            let grund: String
+            if plan.ausgelassen {
+                grund = "Der letzte Plan blieb offen. Lege die drei Karten in eine Reihenfolge."
+            } else if plan.letzter?.passt == true {
+                grund = "Dein neuer Plan passt jetzt. Erkläre, was du umgestellt hast. Die App hat nur die Karten verglichen."
+            } else {
+                grund = "Deine Antwort zur Frage passt. Vergleiche auch die Reihenfolge der Bewegungskarten."
+            }
+            return Lernschritt(weg: .praktisch, grund: grund, auftrag: s.auftrag)
+        }
+        if let musik = b.blatt.musik, musik.wiederholen {
+            let grund: String
+            if musik.ausgelassen {
+                grund = "Das Klangraster blieb offen. Schau die Zeichen an oder höre die Vorlage."
+            } else if musik.letzter?.gleich == true && musik.erster?.gleich == false {
+                grund = "Dein neues Raster passt jetzt zur Vorlage. Zeige, welches Feld du verändert hast."
+            } else if musik.letzter?.gleich == true {
+                grund = "Dein Raster passt. Vergleiche die beiden Beispiele noch einmal, Feld für Feld."
+            } else {
+                grund = "Deine Antwort zur Frage passt. Vergleiche dein Raster mit der Vorlage."
+            }
+            return Lernschritt(weg: .praktisch, grund: grund, auftrag: s.auftrag)
         }
         if b.hilfeGenutzt {
             return Lernschritt(weg: .hinweis,

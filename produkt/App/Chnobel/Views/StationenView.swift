@@ -14,6 +14,7 @@ struct StationenView: View {
     @State private var paarcode: String?
     @State private var paare = false
     @State private var forscherliste = false
+    @State private var übung: Denkangebot?
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var vorgemerkt: Stationsjournal.Kennung?
@@ -95,6 +96,14 @@ struct StationenView: View {
                         Button("Alle Stationen") { verlassen(.liste) }.disabled(schreibtHeft).accessibilityIdentifier("station-liste")
                     }
                 }
+            }
+        }
+        .sheet(item: $übung) { ziel in
+            DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar,
+                         start: ziel.start, ausStation: true) { k, aktion in
+                guard verfügbar, !beschäftigt, phase == .active, seite == ziel.id,
+                      übung == ziel, heft.nimmtAn(ziel, k) else { return }
+                senden(.denkV1(k, aktion))
             }
         }
         .sheet(isPresented: $forscherliste) {
@@ -199,8 +208,12 @@ struct StationenView: View {
            nr.kanton == kanton, b.station.klasse == heft.stufe, b.station.fach == fach {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
                           journal: journal, fortsetzung: startkennung == nr || (beleg == nil && b.musik?.wahl != nil),
-                          nurSichern: !verfügbar,
-                          senden: { schritt in
+                          nurSichern: !verfügbar, angebot: heft.denkangebot(nr), übt: übung != nil,
+                          ausprobieren: { angebot in
+                guard verfügbar, !beschäftigt, !schreibtHeft, phase == .active, seite == nr,
+                      übung == nil, heft.denkangebot(nr) == angebot else { return }
+                übung = angebot
+            }, senden: { schritt in
                 guard verfügbar, !beschäftigt, phase == .active, seite == nr, kanton == nr.kanton else { return }
                 if case .eigenwegV1(let art, .beginnen) = schritt {
                     verlassen(.eigenweg(nr, art))
@@ -541,6 +554,9 @@ private struct Stationsblatt: View {
     let journal: Stationsjournal
     let fortsetzung: Bool
     let nurSichern: Bool
+    let angebot: Denkangebot?
+    let übt: Bool
+    let ausprobieren: (Denkangebot) -> Void
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
     @Binding var ungesichert: Bool
@@ -584,6 +600,7 @@ private struct Stationsblatt: View {
                 teile += beleg.einschätzungen
             }
             if let plan = journal.nächsterSchritt(beleg.id) { teile.append(plan.text) }
+            if let angebot { teile.append(angebot.text) }
         } else if blatt.prüft {
             teile.append(blatt.fragestellung)
             if blatt.auswahl { teile += blatt.antworten }
@@ -659,7 +676,9 @@ private struct Stationsblatt: View {
                             Button("Ton stoppen") { anhalten() }
                             if !meldung.isEmpty { Text(meldung).font(.callout) }
                         } else if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
-                            Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                            if !übt {
+                                Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                            }
                         } else {
                             sprechleiste
                         }
@@ -1107,6 +1126,26 @@ private struct Stationsblatt: View {
         }
         if let plan = journal.nächsterSchritt(b.id) {
             lernschritt(plan, b)
+        }
+        if let angebot {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Noch einmal anders").font(.headline).accessibilityAddTraits(.isHeader)
+                Text(angebot.grund)
+                Text(angebot.verbindung)
+                Button {
+                    anhalten()
+                    schreibt = false
+                    schreibtEntwurf = false
+                    ausprobieren(angebot)
+                } label: {
+                    Label(angebot.taste, systemImage: "square.on.square")
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .disabled(schreibtHeft).accessibilityIdentifier("station-denkangebot")
+                Text("Du kommst danach zu diesem Blatt zurück. Deine Antwort bleibt hier.")
+                    .font(.callout)
+            }.padding(14).background(.indigo.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
         }
         let idee = journal.rückblick(b.id)
         if let idee {

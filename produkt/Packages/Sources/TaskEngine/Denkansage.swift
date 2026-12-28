@@ -70,21 +70,22 @@ public struct Denkansage: Sendable {
         frageAmBildschirm = frage
         wort = laut && !id.abgegeben ? ["Schal", "Schumo", "Fisch"][id.schritt] : nil
         auftrag = (id.abgegeben ? "" : vorher) + frage
+        func wahltext(_ text: String) -> String {
+            if laut { return Self.buchstabieren(text) }
+            if id.gebiet == .bruch {
+                return fassung(text.replacingOccurrences(of: "1/3", with: "ein Drittel")
+                    .replacingOccurrences(of: "1/5", with: "ein Fünftel"))
+            }
+            return fassung(text)
+        }
         if id.abgegeben, let beleg = verlauf.last {
-            let wahl = beleg.wahl.map { "Deine Wahl. " + a.antworten[$0] + ". " } ?? ""
-            rückmeldung = fassung(wahl + beleg.text + " " + a.auftrag)
+            let wahl = beleg.wahl.map { "Deine Wahl. " + wahltext(a.antworten[$0]) + ". " } ?? ""
+            rückmeldung = wahl + fassung(beleg.text + " " + a.auftrag)
             antworten = []
             hilfen = []
         } else {
             rückmeldung = nil
-            antworten = warten ? [] : a.antworten.map { text in
-                if laut { return Self.buchstabieren(text) }
-                if id.gebiet == .bruch {
-                    return fassung(text.replacingOccurrences(of: "1/3", with: "ein Drittel")
-                        .replacingOccurrences(of: "1/5", with: "ein Fünftel"))
-                }
-                return fassung(text)
-            }
+            antworten = warten ? [] : a.antworten.map(wahltext)
             var teile = [a.tipp, a.teilschritt, a.weg]
             if laut && id.schritt == 2 {
                 teile[0] = "Sprich das Wort langsam. Was hörst du nach dem i?"
@@ -103,5 +104,29 @@ public extension Denkbuch {
         let bisher = runde(id)
         guard bisher.count == id.schritt + (id.abgegeben ? 1 : 0) else { return nil }
         return Denkansage(id: id, verlauf: bisher, beobachtet: beobachtet)
+    }
+}
+
+public struct Denkvergleich: Identifiable, Sendable {
+    public let id: Denkkennung
+    public let wahl, text, ansage: String
+}
+
+public extension Denkbuch {
+    /// Nur die beiden abgeschlossenen Aufgaben vor der letzten. Der aktuelle
+    /// Versuch hat seine eigene Ergebnisansicht. Kein Zugriff aus einer
+    /// laufenden oder abgelösten Runde auf frühere Lösungen.
+    func rückblick(_ id: Denkkennung) -> [Denkvergleich] {
+        guard id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse),
+              termin(id) != nil else { return [] }
+        let alle = runde(id)
+        return alle.dropLast().enumerated().map { n, b in
+            let k = Denkkennung(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse,
+                                 lauf: id.lauf, schritt: n, hilfen: b.id.hilfen, abgegeben: true)
+            let sprechtext = Denkansage(id: k, verlauf: Array(alle.prefix(n + 1)), beobachtet: true)
+            let wahl = b.wahl.map { "Deine Wahl · " + k.aufgabe.antworten[$0] } ?? "Wahl offengelassen"
+            return Denkvergleich(id: k, wahl: wahl, text: b.text,
+                                 ansage: sprechtext.auftrag + " " + (sprechtext.rückmeldung ?? ""))
+        }
     }
 }
