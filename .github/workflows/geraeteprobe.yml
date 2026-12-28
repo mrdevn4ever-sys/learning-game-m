@@ -1,0 +1,60 @@
+name: Chnobel · Lernkatalog und Übernahme alter Hefte ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-katalog-101b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+  STAND: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+jobs:
+  katalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lernzielabgleich mit acht Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 python3 -B produkt/werkzeuge/lernreise/lernziele.py --gegenproben
+          test -z "$(git status --porcelain)"
+      - name: Eingebettete Zuordnung zum Elternbericht
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 python3 -B produkt/werkzeuge/lernreise/heimregister.py
+          test -z "$(git status --porcelain)"
+  heftwechsel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b3dab4432992cb484b863e6e6711cfc807868ba2'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vorherige Hefte schreiben und im neuen Paket weiterverwenden
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLSTAND-V1 $STAND"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD:/code:ro" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 bash steuerung/werkzeuge/lernreise/heftwechsel.sh
+          test -z "$(git status --porcelain)"
