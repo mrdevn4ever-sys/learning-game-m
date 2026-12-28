@@ -9,17 +9,37 @@ import InputKit
 @MainActor
 public enum Schriftleser {
     public static func vorschlag(_ input: StrokeInput, expected: ExpectedSymbols) -> String? {
-        guard let text = SymbolReader().suggest(input, expected: expected),
-              let spur = Schriftraster.spur(input) else { return nil }
-        let lokal = Schriftraster.vergleich(spur)
-        let offen = Schriftraster.widerspruch(text, lokal, expected)
-        if let werte = ausführen(spur), gleichwertig(werte, lokal) {
-            // Selbst an einer Rundungsgrenze dieselbe Rückfrage vor und
-            // nach dem Laden. Eine Abweichung liefert nie eine neue Lesart.
-            let neu = Schriftraster.widerspruch(text, werte, expected)
-            if neu == offen { return neu ? nil : text }
-        }
+        guard let text = SymbolReader().suggest(input, expected: expected) else { return nil }
+        return bestätigen(text, input, expected)
+    }
+
+    static func bestätigen(_ text: String, _ input: StrokeInput, _ expected: ExpectedSymbols) -> String? {
+        guard let spur = Schriftraster.spur(input) else { return nil }
+        let offen = entscheid(spur) { Schriftraster.widerspruch(text, $0, expected) }
         return offen ? nil : text
+    }
+
+    /// Die native Schicht liefert die Ähnlichkeiten. Nur wenn Rundung
+    /// an einer Entscheidungsgrenze eine Rolle spielen kann, erneut in
+    /// fester Reihenfolge rechnen. Keine Nutzerprobe dient dem Laden.
+    static func entscheid<T: Equatable>(_ spur: [Float], _ wahl: ([Float]) -> T) -> T {
+        if let werte = ausführen(spur), werte.allSatisfy({ $0.isFinite && abs($0) <= 1.001 }) {
+            let wert = wahl(werte)
+            // Alle Entscheidungsgrenzen hängen vom Maximum je Zeichen
+            // oder dem Abstand zweier solcher Maxima ab.
+            var stabil = true
+            for name in Set(Schriftraster.vorlagen.map({ $0.0 })) {
+                let delta = Schriftraster.vorlagen.map { $0.0 == name ? Float(0.001) : -0.001 }
+                let plus = zip(werte, delta).map { $0 + $1 }
+                let minus = zip(werte, delta).map { $0 - $1 }
+                if wahl(plus) != wert || wahl(minus) != wert {
+                    stabil = false
+                    break
+                }
+            }
+            if stabil { return wert }
+        }
+        return wahl(Schriftraster.vergleich(spur))
     }
 
     static func gleichwertig(_ a: [Float], _ b: [Float]) -> Bool {
@@ -43,6 +63,12 @@ public enum Schriftleser {
                 let konfiguration = MLModelConfiguration()
                 konfiguration.computeUnits = .cpuOnly
                 modell = try await MLModel.load(asset: quelle, configuration: konfiguration)
+                for probe in Schriftraster.gewichte {
+                    guard let ausgabe = ausführen(probe), gleichwertig(ausgabe, Schriftraster.vergleich(probe)) else {
+                        modell = nil
+                        return false
+                    }
+                }
                 return true
             } catch { return false }
         }

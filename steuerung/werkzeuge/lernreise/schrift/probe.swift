@@ -101,7 +101,10 @@ enum Schriftprobe {
         let neu = Schriftleser.vorschlag(eingabe, expected: typ)
         precondition(neu == nil || neu == alt)
         precondition(Schriftleser.vorschlag(eingabe, expected: typ) == neu)
-        return Paar(vorher: alt, nachher: neu)
+        let gesehen = Schriftleser.lesen(eingabe, expected: typ)
+        precondition(alt == nil || gesehen == neu)
+        precondition(gesehen == Schriftleser.lesen(eingabe, expected: typ))
+        return Paar(vorher: alt, nachher: gesehen)
     }
 
     private static func folge(_ teile: [Paar]) -> Paar {

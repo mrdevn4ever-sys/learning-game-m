@@ -345,7 +345,7 @@ struct SchreibblattView: View {
 
     private static func read(_ drawing: PKDrawing) -> Int? {
         guard let daten = eingabe(drawing),
-              let text = Schriftleser.vorschlag(daten, expected: .digits) else { return nil }
+              let text = Schriftleser.lesen(daten, expected: .digits) else { return nil }
         return Int(text)
     }
 
@@ -513,7 +513,7 @@ struct Rechenblatt: View {
         Blattzahl(bestätigt: blatt.confirmedText, ausVorschau: blatt.fields.map(\.previewed)) { i in
             guard handschrift, felder[i].zifferGezeigt, let bild = felder[i].original,
                   let daten = SchreibblattView.eingabe(bild, punkte: true) else { return nil }
-            return Schriftleser.vorschlag(daten, expected: .digits)
+            return Schriftleser.lesen(daten, expected: .digits)
         }
     }
 
@@ -698,7 +698,7 @@ struct Rechenblatt: View {
                           let bild = felder[i].original else { return }
                     let daten = SchreibblattView.eingabe(bild, punkte: true)
                     let art: ExpectedSymbols = zahlÜbernehmen == nil ? .digitsAndOperators : .digits
-                    blatt.preview(daten.flatMap { Schriftleser.vorschlag($0, expected: art) })
+                    blatt.preview(daten.flatMap { Schriftleser.lesen($0, expected: art) })
                     felder[i].zifferGezeigt = blatt.current.choice != nil
                     sprung.zeige(.rückfrage)
                 }

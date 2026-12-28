@@ -297,7 +297,7 @@ struct Wertblatt: View {
                           let original = spuren[i].bild else { return }
                     let art: ExpectedSymbols = mitZeichen ? .digitsAndOperators : .digits
                     let daten = SchreibblattView.eingabe(original, punkte: true)
-                    blatt.preview(daten.flatMap { Schriftleser.vorschlag($0, expected: art) })
+                    blatt.preview(daten.flatMap { Schriftleser.lesen($0, expected: art) })
                     zeige(.vorschau)
                 }
                 .id("lesen-" + id.uuidString)
