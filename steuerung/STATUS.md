@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Vorwissen gezielt üben am 28. Dezember 2026
+
+Aktueller Produktstand [b707f60](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b707f60b3d07a1fc13a9bc9f26a931985995ac08). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [147 Vorübungen](../docs/lehrplan/voruebung.md) führen über ein Beispiel und eine eigene Frage zum Vorwissen der Abschnitte. Erreichbar für 390 Lernseiten und über die zugeordneten Ziele mit vier Teilen. Eine abweichende Vorwahl öffnet einen zweiten Weg und beeinflusst den nächsten Vorschlag. Offene Wahl, bestätigte Vorwahl und Hauptantwort bleiben getrennt.
+- 588 Kombinationen von Lage und Antwort sowie 1’140 Übungsteile technisch geprüft. In drei offenen KI-Durchgängen mit neu gemischten Antworten stimmten 145, 147 und 147 der 147 Wahlen überein. Die beiden anfangs unklaren Aufträge und weitere Formulierungen wurden korrigiert. [Alle 147 einzeln vertauschten Schlüssel](werkzeuge/lernreise/grundvergleich.py) beim Vergleich mit den vorgelegten Texten erkannt.
+- 1’069 Swift-Tests in 125 Suites lokal bestanden. Beide Berichte gegen das Inventar geprüft. 394 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs-, acht Erhaltungs- und fünf zusätzliche Selektorprüfungen bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- Die [Apple-Diagnose 52204190914](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52204190914) bindet 1’069 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 140 Oberflächentests. Fünf neue Proben zur Vorübung. [Geräteprüfung, unabhängige Abnahme und interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Hier weitermachen am 28. Dezember 2026
 
-Aktueller Produktstand [8c83d24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8c83d244a8aae68aa96d2250ef443879175a59c6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [8c83d24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8c83d244a8aae68aa96d2250ef443879175a59c6). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - [Offene Aufgaben](../docs/lehrplan/weiterlernen.md) in acht Bereichen sind in der aktiven Klasse und im aktiven Kanton direkt erreichbar. Ältere Unterbrüche bleiben zugänglich, ab sieben mit Titelsuche. Der Einstieg erzeugt keine Bewertung und keine zweite Datei.
 - 2’562 Stationsfälle, 42 Medienaufträge, 1’140 Übungsteile und 124 Jahresaufträge über zwei Kantone. Gemischte Hefte nach Neustart, Profil- und Klassenwechsel, vor- und zurückgestellte Gerätezeit, erneute Pause und Abschluss geprüft.
