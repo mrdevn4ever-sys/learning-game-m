@@ -1,0 +1,37 @@
+name: Chnobel · Doppeltipp bei der Wortkarte ohne Freigabe
+on:
+  push:
+    branches: [ci/wortkarte-ton-90]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '50ecfdfd4a5b5f394d3915ba37ff45f709e9cc93'
+jobs:
+  pruefung:
+    name: Wortkarte und Vorlesedienst
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: '50ecfdfd4a5b5f394d3915ba37ff45f709e9cc93'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Exakte Quellbindung
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Gepinnte Phase0-Pruefabhaengigkeiten
+        run: python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Synthetische Stimme in Debug und Optimierung
+        run: |
+          set -euo pipefail
+          swift --version
+          for wiederholung in 1 2 3; do
+            python -B steuerung/werkzeuge/lernreise/stimmprobe.py
+          done
+          test -z "$(git status --porcelain)"
