@@ -1,0 +1,57 @@
+name: Chnobel · Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/ipad-folgen-109p]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '3fde2613d18afd5be135a4a8d44c76a7a4cf3258'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'de9507a9bcb3894b0801893b83e1d0f29544d0e5'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '3fde2613d18afd5be135a4a8d44c76a7a4cf3258'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'de9507a9bcb3894b0801893b83e1d0f29544d0e5'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Zweite Lesung gegen denselben Katalog prüfen
+        run: |
+          cmp app/produkt/inhalte/lernreise/schreibprobe-v1.json quelle/produkt/inhalte/lernreise/schreibprobe-v1.json
+          cmp app/produkt/werkzeuge/lernreise/test_schreibprobe.py quelle/produkt/werkzeuge/lernreise/test_schreibprobe.py
+          cd quelle
+          python -m unittest -v steuerung.werkzeuge.lernreise.test_zweitlesung
+          test -z "$(git status --porcelain)"
