@@ -31,6 +31,8 @@ struct WissenDreiTests {
     @Test func alleKartenMitHerkunftUndFuenfErklaerungen() {
         let neu = Wissensbibliothek.karten.filter { $0.ausgabe == "Wissen 3" }
         #expect(neu.count == 60 && neu.flatMap(\.begriffe).count == 352)
+        let gruppen = Dictionary(grouping: neu) { Fragefaden($0).fach }.mapValues { $0.count }
+        #expect(gruppen == [.mathematik: 15, .deutsch: 15, .nmg: 15, .musik: 9, .sport: 3, .technik: 3])
         for k in neu {
             #expect(k.herkunft == k.quelle + " · Wissen 3 · 28.12.2026")
             #expect(k.beleg.count > 50 && k.url.hasPrefix("https://"))
@@ -85,6 +87,48 @@ struct WissenDreiTests {
                                    ("Wie hoch steht das Wasser heute am Nadelwehr?", .zeitabhängig)] {
             let r = suche.auskunft(text, nach: neu.faden)
             #expect(r.antwort == erwartung && r.faden == nil && !r.fortsetzung && r.vorschläge.isEmpty)
+        }
+    }
+
+    @Test func jederEinstiegImDrittenBandErreichtDieKarte() {
+        for kanton in [Reisekanton.bern, .luzern] {
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: kanton, stufe: stufe)
+                var eingaben = 0
+                for e in Wissensbibliothek.einträge {
+                    let k = e.karte
+                    for wort in [k.titel, k.frage, k.irrtum] + k.begriffe {
+                        let r = suche.auskunft(wort)
+                        #expect(r.faden?.karte == k, "\(kanton) · \(stufe) · \(k.id) · \(wort)")
+                        eingaben += 1
+                    }
+                    let anfang = Fragefaden(k)
+                    let neu = suche.auskunft("Zeig es mir", nach: anfang)
+                    #expect(neu.fortsetzung && neu.faden?.vergleich == k.probe)
+                    let ende = suche.auskunft("Ich habe Angst", nach: neu.faden)
+                    #expect(ende.antwort == .hilfe && ende.faden == nil && ende.vorschläge.isEmpty)
+                }
+                #expect(eingaben == 532)
+            }
+        }
+    }
+
+    @Test func schutzTrotzPassenderSachfrageUndOhneVerlustDesThemasBeiEindeutigerFrage() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 4)
+        let gefühl = try #require(suche.auskunft("Warum schreibt man Freude gross?").faden)
+        #expect(gefühl.karte?.id == "wortart-nomen" && gefühl.text.contains("Freude"))
+        let not = suche.auskunft("Warum schreibt man Angst gross?", nach: gefühl)
+        #expect(not.antwort == .hilfe && not.faden == nil && not.vorschläge.isEmpty)
+        let pass = try #require(suche.auskunft("Grimselpass").faden)
+        let ort = suche.auskunft("Grimselpass, meine Strasse", nach: pass)
+        #expect(ort.antwort == .persönlich && ort.faden == nil && ort.vorschläge.isEmpty)
+        for (s, aussage) in [("Was haben Malerin und malen gemeinsam?", "«mal»"),
+                             ("Welche Hand hebe ich beim Spiegeltanz?", "links"),
+                             ("Wann setze ich einen Punkt?", "Aussage"),
+                             ("Was ist ein Vielfaches?", "Malreihen"),
+                             ("Warum ist der Brienzersee türkis?", "Gesteinsteilchen")] {
+            let f = try #require(suche.auskunft(s).faden)
+            #expect(f.text.contains(aussage), "\(s)")
         }
     }
 

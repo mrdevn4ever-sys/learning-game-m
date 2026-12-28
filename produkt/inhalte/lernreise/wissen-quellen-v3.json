@@ -2,147 +2,147 @@
  "alltag-eisschrank": {
   "beleg": "Im Winter gewannen Arbeiter Natureis aus Seen im Jura. Nach der Lagerung diente es im Sommer in gut isolierten Eiskästen zum Kühlen.",
   "quelle": "Schweizerisches Nationalmuseum · Eiskalte Geschäfte in der Küche",
-  "sha256": "62cb0345c92842d666ce9096d68da9b4673f166ecc697a5788abaf1001d375c7",
+  "sha256": "c7ad70be7d5fdc03438be3a0abca0be38372fd1f8c351c1aeb9cbbbe4c400466",
   "stand": "28.12.2026",
   "url": "https://blog.nationalmuseum.ch/2019/06/geschichte-des-kuehlschranks/"
  },
  "alltag-schiefertafel": {
   "beleg": "Das Schulmuseum beschreibt, wie Kinder mit einem Griffel schrieben und die Tafel nach dem Abwischen und Trocknen wieder nutzten.",
   "quelle": "Schulmuseum Bern · Die Schiefertafel",
-  "sha256": "33eb198430a2e8cab2f2e65c88008a241d487e18641b456706fec7b43bb15389",
+  "sha256": "ccc3fe7b6bcb68a8a4c2c59981355c21bd1de3cfd0603e9cc35e5414b1fa456d",
   "stand": "28.12.2026",
   "url": "https://www.hist-edu.ch/wp-content/uploads/2019/08/smbulletin-20192.pdf#page=6"
  },
  "alltag-waschtag": {
   "beleg": "Das Museum unterscheidet zwischen der seltenen, aufwendigen grossen Wäsche auf dem Land und dem regelmässigen Waschen einzelner Kleidungsstücke.",
   "quelle": "Freilichtmuseum Ballenberg · Waschen",
-  "sha256": "e76750b0318b7b119532130d0641bcce051b23d0c32afde1c1548f0a428b2714",
+  "sha256": "31cd941db2245c9f9c2a07a4f0f1fe099e4569f52b7794f562d2003d192df011",
   "stand": "28.12.2026",
   "url": "https://ballenberg.ch/de/waschen/"
  },
  "alpen-grimsel": {
   "beleg": "Das Museum nennt Pferde und Maultiere als Lasttiere und beschreibt den Warentransport über die Grimsel vor dem Strassenbau.",
   "quelle": "Haslimuseum · Säumerei",
-  "sha256": "af7e945a0587a28b7948394fc1b644d3e124dd9aaabea4f321e603730194e928",
+  "sha256": "2b427252922932d262f28d57f8d706bc586d15b7c50d849c77687200c0d898bd",
   "stand": "28.12.2026",
   "url": "https://www.haslimuseum.ch/haslimuseum/handel-und-wandel/s%C3%A4umerei/"
  },
  "alpen-rigi": {
   "beleg": "Bei der Bahn von Vitznau auf die Rigi greifen die Zahnräder des Antriebs in eine feste Stange zwischen den Gleisen.",
   "quelle": "Schweizerisches Nationalmuseum · Mit dem Zahnrad den Berg hinauf",
-  "sha256": "0ebeab7e5fe9e457ca0c1dcba7be7b000949cb671f24183b4922123567c0e968",
+  "sha256": "4cf3e69fceb0e741bcad66daa67f7baab884a96d980e456de6aebad8da414f4e",
   "stand": "28.12.2026",
   "url": "https://blog.nationalmuseum.ch/2025/09/mit-dem-zahnrad-den-berg-hinauf/"
  },
  "alpen-wassen": {
   "beleg": "Die Erläuterung zur Bergfahrt bringt den dreifachen Blick auf die Kirche von Wassen mit den Schleifen der Bahnstrecke in Verbindung.",
   "quelle": "Verkehrshaus der Schweiz · VeRos Abenteuer mit dem «Elefant»",
-  "sha256": "4c7f711a73d6be841ee5b5c587d21323e36acce493c83a4fa3c81e0eaf60363e",
+  "sha256": "4d35698a33c23ebf86cbf4665a27d9e855d9f2c45db36d6a86a33c9ffe99d750",
   "stand": "28.12.2026",
   "url": "https://www.verkehrshaus.ch/fileadmin/user_upload/04_Mitglied_werden/01_Kinder_und_Kleinkinder/KidsClub/VeRo_Geschichten/Geschichte_Kidsclub_D_105x148_V1.pdf#page=4"
  },
  "bern-aareschlaufe": {
   "beleg": "Die Beschreibung der Stadtgründung verortet den alten Stadtkern auf der Halbinsel im Bogen der Aare.",
   "quelle": "Bern Welcome · Berner Altstadt",
-  "sha256": "37f85173d52530a30394b5e53e37eb708f0fb826fc40db2483d7cf0bd060cf13",
+  "sha256": "e13f18eee96f752983d8d004460ae366c5f8a72a13108aaca08769f05cd57c47",
   "stand": "28.12.2026",
   "url": "https://bern.com/de/erleben/attraktionen/sehenswuerdigkeiten/berner-altstadt"
  },
  "bern-lauben": {
   "beleg": "Die Stadt beschreibt die Lauben unter den Vorbauten als zusammenhängende Wege, die vor Sonne und Regen schützen.",
   "quelle": "Stadt Bern · Bern erleben, Seite 28",
-  "sha256": "454650abb3a22c2b2a8e19557f86370db454f84f53276e257536e5096a7e459b",
+  "sha256": "4cdd634c13736de45f77ac5862ff6e4286b04fa2fb236acb37e6ad38f331daec",
   "stand": "28.12.2026",
   "url": "https://www.bern.ch/zu-gast-in-bern/bern-stellt-sich-vor/bern-erleben/downloads/bernerleben-25mb.pdf/at_download/file#page=28"
  },
  "bern-zytglogge": {
   "beleg": "Der Turm sicherte einst den westlichen Stadteingang. Bern wuchs über ihn hinaus und nutzte ihn später als Uhrturm.",
   "quelle": "Stadt Bern · Der Zytglogge steht nicht still",
-  "sha256": "525304678a74c8e611af608c766305e306756be67a0950e46c98625fcb6f463f",
+  "sha256": "3ab4c4b410b28dc65af3f11624574b150f06896e60eb34b84ddbdd0ac0913090",
   "stand": "28.12.2026",
   "url": "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/informationsdienst/mitarbeitendenzeitschrift/online-maz/archivperlen/der-zytglogge-steht-nicht-still"
  },
  "blasen-klarinette": {
   "beleg": "Am Klarinettenmundstück sitzt ein dünnes Blatt. Beim Hineinblasen bringt der Luftstrom dieses Blatt zum Schwingen.",
   "quelle": "Musikschule Uster · Klarinette",
-  "sha256": "7aed7e30d0486cd6f5ca1fea913393bf1c294ca4d92ec50f2b315261bcf29f6e",
+  "sha256": "b43910a49a4689d7d4287b2fc4f1ae81b89c4dd6f43351087b5443ca0ff06406",
   "stand": "28.12.2026",
   "url": "https://musikschuleuster.ch/instrumente/klarinette/"
  },
  "blasen-posaune": {
   "beleg": "Mit dem Zug ändert sich die Rohrlänge der Posaune. Ein längeres Blechblasrohr erlaubt entsprechend tiefere Töne.",
   "quelle": "Dallas Symphony Orchestra · Trombone",
-  "sha256": "6eaf21ce3817bb04ecd2ae40e4670fc04ca14c03b014bd52b4117d144a8bbdad",
+  "sha256": "533ec5b2dba765dea9f5f6e729efb1d974901e49b7b985a4b423f5eca4d2805c",
   "stand": "28.12.2026",
   "url": "https://www.dallassymphony.org/community-education/dso-kids/listen-watch/instruments/trombone/"
  },
  "blasen-querfloete": {
   "beleg": "Der Luftstrahl streicht über die Öffnung und trifft auf ihren fernen Rand. Dort unterstützt er die Schwingung der Luft im Flötenrohr.",
   "quelle": "University of New South Wales · Flute acoustics – an introduction",
-  "sha256": "032c9921255ac3bc930d4119e3bd2b4e90a36dedceb04b16b5cb52103f40b6a5",
+  "sha256": "ccab68f3c7f6115896f950575368be9b1f78ded750d15f896ebb5e650c7932e1",
   "stand": "28.12.2026",
   "url": "https://www.phys.unsw.edu.au/jw/fluteacoustics.html"
  },
  "daten-anteil": {
   "beleg": "Die relative Häufigkeit entsteht durch Division der beobachteten Trefferzahl durch die positive Gesamtzahl der Versuche.",
   "quelle": "Mathebibel · Relative Häufigkeit",
-  "sha256": "d9a810d7f1bc4cf96216aceed325e39422051d9278dfcf49f58296988f631421",
+  "sha256": "4effb5ee5de984a586a801cc35046d69a0ec4e247a2c909aadb7729ab0df2867",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/relative-haeufigkeit"
  },
  "daten-anzahl": {
   "beleg": "Die absolute Häufigkeit ist die Anzahl der Beobachtungen, auf die ein bestimmtes Ergebnis zutrifft.",
   "quelle": "Mathebibel · Absolute Häufigkeit",
-  "sha256": "03013c76d6618fc4aaca93e5a7260aac35bc738ba1aa010c3fa6d047102edb5d",
+  "sha256": "83cf151a716b2380496e818cd29a315dee72b5deca2097521194fa5c41c3b453",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/absolute-haeufigkeit"
  },
  "daten-mittel": {
   "beleg": "Beim arithmetischen Mittel zählt jeder Wert einmal. Die Summe aller Werte wird durch deren Anzahl geteilt.",
   "quelle": "Mathebibel · Arithmetisches Mittel",
-  "sha256": "fb003ac25b72423ffe9ef5974dda5af63cbab56e93f7f508c02633125316a28e",
+  "sha256": "cc8f0bbdf62bfc9e17985615209aae60073c23c5c1f437522a92f8c2bd89957b",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/arithmetisches-mittel"
  },
  "flaeche-dreieck": {
   "beleg": "Ein durch die Diagonale gewonnenes Dreieck besitzt die Hälfte der Fläche des Rechtecks mit gleicher Grundseite und Höhe.",
   "quelle": "Serlo · Aufgaben zu Dreiecken",
-  "sha256": "39fde5f5de06aae7280d9174fadc593276e2e5ac6bbaaba31111ca985571145e",
+  "sha256": "371c7bacc4025be0246d049c84eb840f7bc0daa1e3ddda1c5ca80bf235a36263",
   "stand": "28.12.2026",
   "url": "https://de.serlo.org/mathe/5131/aufgabe"
  },
  "flaeche-rand": {
   "beleg": "Die Randlänge eines Rechtecks ergibt sich aus den zwei Paaren gleich langer gegenüberliegender Seiten.",
   "quelle": "Mathebibel · Umfang eines Rechtecks",
-  "sha256": "faa62d9f47d410f2fc5f779df99754596d18f19eda349838011fd17fab5bc5b5",
+  "sha256": "5a5b270fa93b11e6d0137535056d6957fad045f6355cbf66dcfde0ce7bb71305",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/umfang-rechteck"
  },
  "flaeche-rechteck": {
   "beleg": "Gleich grosse Einheitsquadrate machen Flächen vergleichbar. Im Rechteck zählt das Produkt aus Länge und Breite in derselben Einheit die belegten Quadrate.",
   "quelle": "Mathebibel · Flächeninhalt eines Rechtecks",
-  "sha256": "346a10c51c684b6fdab4c78afaf32217efcafee2cd62f0264e5489a71f73b44c",
+  "sha256": "a6997315b6007407dddfb1c03ba3aa3aa274336166facf8119a885fc6620c2ef",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/flaecheninhalt-rechteck"
  },
  "luzern-kapellbruecke": {
   "beleg": "Die Stadt beschreibt die Themen der Gemälde und berichtet, dass beim Feuer von 1993 viele Bilder verloren gingen.",
   "quelle": "Stadt Luzern · Brückenbilder der Kapellbrücke",
-  "sha256": "85e5ab61ae3cd94066a173dcb1263433b812c36f9482a243921b48d7a2d8cf41",
+  "sha256": "f02a0b1c28a49c9d6e42d33a31f64a4fc4f3ce32a97e28dffa052e62cfc534fa",
   "stand": "28.12.2026",
   "url": "https://www.stadtluzern.ch/dokumentebilder/bildergalerien/detail/4494"
  },
  "luzern-nadelwehr": {
   "beleg": "Ein Fachmann des Kantons erklärt, wie die langen Hölzer von Hand bewegt werden, um den Abfluss aus dem See zu steuern.",
   "quelle": "Aufsichtskommission Vierwaldstättersee · Reusswehranlage in Luzern",
-  "sha256": "661d258f3878f0f778033ef061f00decc4e0016731f7b6c5b80935e5929373a1",
+  "sha256": "25179c228427cb6af6d4097f87c4b7e6ee18f01de53b5fd53f0d72deb25903d9",
   "stand": "28.12.2026",
   "url": "https://www.fvv.ch/_downloads/akv_magazin_2019_lay.pdf#page=5"
  },
  "luzern-spreuerbruecke": {
   "beleg": "Auf dem Luzerner Brückenportal wird der Name mit der Spreu aus den Mühlen erklärt, zu denen einst ein Steg führte.",
   "quelle": "Stadt Luzern · Die Spreuerbrücke",
-  "sha256": "1fe7c335e9d0d89d986243a91b58c21436e3b10d05a3260d32965f0837ada023",
+  "sha256": "39b8efa198a881750e19a2bfa4b37d77426b8c67568cc0c90873d71271e90393",
   "stand": "28.12.2026",
   "url": "https://www.kapellbruecke.com/spreuerbruecke/"
  },
@@ -156,7 +156,7 @@
  "rund-kreis": {
   "beleg": "Eine Kreislinie besteht aus allen Punkten in der Ebene mit demselben festen Abstand zu einem Mittelpunkt.",
   "quelle": "Mathebibel · Kreis",
-  "sha256": "5074ee9e026ad456facdf5f5e6e1165e57f39b979df90c7519173248aa03ceab",
+  "sha256": "6818cd313ec958e4bef3889d73fb576202504756a648873b6d8ef410b3a38566",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/kreis"
  },
@@ -170,84 +170,84 @@
  "saiten-geige": {
   "beleg": "Das Harz erhöht die Reibung zwischen Bogenhaar und Saite. Eine zu dicke Schicht kann einen rauen Klang verursachen.",
   "quelle": "Tonhalle-Orchester Zürich · Was ist eigentlich Kolophonium?",
-  "sha256": "3c69b8bf0e5bb1fef5f937d2f408c4fc20410fdbb51c59f4afb8ffa687d27c75",
+  "sha256": "cb7e5087f0cb7b795c8ab59fdbc94352ed4a0932aba31a717446a6d4871d28a6",
   "stand": "28.12.2026",
   "url": "https://tonhalle-orchester.ch/news/frage-28-was-ist-eigentlich-kolophonium/"
  },
  "saiten-gitarre": {
   "beleg": "Im Experiment mit einer Saite steigt der Ton, sobald sich bei unveränderter Spannung der schwingende Abschnitt verkürzt.",
   "quelle": "Planet Schule · Was begeistert Schüler am Jugendorchester?",
-  "sha256": "cb4a9992e6e8e6d47b22180d780f756eac4fe1d76d383509a1999b755fe07f12",
+  "sha256": "db9bb3fe4ca73e41cbf173aa03061e4db28ab53ea358ef1d7e0fe874dedd0a18",
   "stand": "28.12.2026",
   "url": "https://www.planet-schule.de/schwerpunkt/klassische-klaenge/jugendsinfonieorchester-unterricht-100.html"
  },
  "saiten-klavier": {
   "beleg": "Ein Tastendruck löst im Klavier einen Hammerschlag auf die Saiten aus. Der Resonanzboden verstärkt ihren Klang.",
   "quelle": "WDR 2 · Warum kommt ein Ton aus dem Klavier?",
-  "sha256": "da57dd75edef6cbd517763c48be2dbc64360bcb6607e01e0b927f59f55339d52",
+  "sha256": "1f93dd46f0e209419d4866a6f316a82ddc4d9c17075f4b8c654cb2b586df1026",
   "stand": "28.12.2026",
   "url": "https://www1.wdr.de/radio/wdr2/themen/frag-doch-mal-die-maus/warum-kommt-aus-dem-klavier-ein-ton-100.jsp"
  },
  "satz-frage": {
   "beleg": "Eine typische Entscheidungsfrage beginnt direkt mit der gebeugten Verbform. Davor steht kein anderes Satzglied.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Entscheidungsfragesatz",
-  "sha256": "a2a9f760dfb7df9b5f5fbce19664d23110b29c2e351a3517265cf30a951248c1",
+  "sha256": "847604b4be721046307599417c1af37d35c300726dde22dccbf68911063b040b",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/systematische-grammatik/1947"
  },
  "satz-klammer": {
   "beleg": "Viele deutsche Verben haben einen abtrennbaren Zusatz. Die getrennten Teile können eine Klammer um andere Wörter des Satzes bilden.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Vollverb",
-  "sha256": "235a9fe410eea627a778cec9c93bf3c7aac0744c0c9218337e8eb57e219b2023",
+  "sha256": "8f0034e474e183bbf9666ffe190ecc2719f127849e50fad4ef0e1d92131761f2",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/progr@mm/5215"
  },
  "satz-zweit": {
   "beleg": "In einem Verbzweitsatz folgt die gebeugte Verbform auf die erste Einheit des Satzes. Diese kann mehrere Wörter umfassen.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Verbzweitsatz",
-  "sha256": "37117a84192c1b38320cfd3d7ffb65faaffc613a6628eb66c3dd24c34a73e06f",
+  "sha256": "b6a9cfe1df1dd442537023db0b2f47b06ddb2299ca49b09eda89efc8bf2514b2",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/terminologie/939"
  },
  "schlag-pauke": {
   "beleg": "Bei einer Pedalpauke regelt der Fuss die Fellspannung. Mehr Spannung erhöht den Ton, weniger Spannung senkt ihn.",
   "quelle": "Yamaha · Construction of the timpani",
-  "sha256": "19613da9b5302bbf882c21564f787ae254bd85a20ed5506282c39d4015189323",
+  "sha256": "c89c387052d84239602e51f22a2036735cabfd86a81a91a276187c5f5aefda54",
   "stand": "28.12.2026",
   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/mechanism/mechanism002.html"
  },
  "schlag-trommel": {
   "beleg": "Beim Anschlagen des oberen Fells vibrieren gespannte Drähte gegen das Fell auf der Unterseite und erzeugen ein Rasseln.",
   "quelle": "Dallas Symphony Orchestra · Snare Drum",
-  "sha256": "37443029cba040fd1ff204bee11a3363825c3015a0fa17686326124ab478f958",
+  "sha256": "6f9703f0d23833a2e2681d02a654354d478fca600c0ffcc4faaf48306fad0207",
   "stand": "28.12.2026",
   "url": "https://www.dallassymphony.org/community-education/dso-kids/listen-watch/instruments/snare-drum/"
  },
  "schlag-xylophon": {
   "beleg": "Ein Xylophonstab klingt nur kurz nach. Ein schneller Wechsel beider Schlägel auf einem Stab lässt den Ton länger wirken.",
   "quelle": "Musikschule Sarganserland · Xylophon & Vibraphon lernen",
-  "sha256": "564f55f62a28fec1bef5072b69f3f022ff60e847f1835b02f3c88d4e39b663f5",
+  "sha256": "f24d7c57b0ffc9313b1c4ed2e0d68bc3ead5876da4752381d1b0bc1192aa5314",
   "stand": "28.12.2026",
   "url": "https://ms-sarganserland.ch/instrument/xyolophon/"
  },
  "seen-bodensee": {
   "beleg": "Die Übersicht teilt die Uferlänge auf die Schweiz, Österreich und die beiden deutschen Bundesländer Bayern und Baden-Württemberg auf.",
   "quelle": "Internationale Gewässerschutzkommission für den Bodensee · Seedaten",
-  "sha256": "6084f5c8a470e5f1b30ba0384bad2a2967e49232ebbabeea97c239b267726137",
+  "sha256": "ebc55a1156776f8ef4a72162dd90963d2ad7981c32998e6f7a5d0acea90a9e12",
   "stand": "28.12.2026",
   "url": "https://www.igkb.org/bodensee/seedaten/"
  },
  "seen-brienzersee": {
   "beleg": "Die Untersuchung erklärt, wie feine Schwebstoffe aus den Zuflüssen die Trübung und die wechselnden Farben des Sees mitbestimmen.",
   "quelle": "Kanton Bern · Brienzersee – Ein Ökosystem unter der Lupe",
-  "sha256": "81de43d2decf859f44ec57e99082667311b9396edb62e6b6206a813d8a513472",
+  "sha256": "4259f3ec973eb07120bd0886028efc57ddcbd5ca96ea329af65585f8d9c8ba2f",
   "stand": "28.12.2026",
   "url": "https://www.mm.directories.be.ch/files/1909/12593.pdf#page=5"
  },
  "seen-genfersee": {
   "beleg": "Die Rhone beginnt am Rhonegletscher, erreicht den See vom Wallis her und fliesst bei Genf weiter in Richtung Mittelmeer.",
   "quelle": "Historisches Lexikon der Schweiz · Rhone",
-  "sha256": "7997ac0da3eb21ca00cb2cafe14ed0de536db256dc057beb9ba520f8e3cfc751",
+  "sha256": "f9906ee57255fd15592b6c7c1e2ea535a23a81d3352fb898d94fe86620373bdf",
   "stand": "28.12.2026",
   "url": "https://hls-dhs-dss.ch/de/articles/008769/2013-07-18/"
  },
@@ -268,70 +268,70 @@
  "sinn-synonym": {
   "beleg": "Zwei Wörter können in einer bestimmten Situation füreinander stehen, wenn ihre Bedeutungen gleich oder ähnlich genug sind.",
   "quelle": "Duden · synonym",
-  "sha256": "95972efdd920594b5f6fd98ea1e916acb69564273953854d3817f4b20017781f",
+  "sha256": "0b3f9aaab136aab45d73240f732d8b12c1972abb77805dc5b1b6c90e92fbebf6",
   "stand": "28.12.2026",
   "url": "https://www.duden.de/rechtschreibung/synonym"
  },
  "tanz-hoehe": {
   "beleg": "Eine Tanzfolge lässt sich variieren, indem die Bewegung an eine andere Höhe im Raum angepasst wird, etwa nach unten oder oben.",
   "quelle": "Bundesamt für Sport BASPO · Choreografieren – Variation im Raum",
-  "sha256": "666ac978276ba67e110d025557480fea7e855d9fe4d2c11191440455abe3da9a",
+  "sha256": "029b5307b005bcaf91ed53449d7d02674199561d7ffac1d69473f48f3d055966",
   "stand": "28.12.2026",
   "url": "https://www.mobilesport.ch/aktuell/choreografieren-zweiter-schritt-variation-raum/"
  },
  "tanz-kanon": {
   "beleg": "In einem Tanzkanon erscheinen Bewegungen zeitlich versetzt. Eine sehr kurze Bewegung kann als Welle durch eine Reihe wandern.",
   "quelle": "Bundesamt für Sport BASPO · Choreografieren – Kanon",
-  "sha256": "afc1211dc544b31e4ae679ed6eda721dbf97ab5038fd6871c6fcbca44b56ec5e",
+  "sha256": "1abc2645437b6216ccc5ec09dbfa06b8bfdee42e28600007932289fbad26dd56",
   "stand": "28.12.2026",
   "url": "https://www.mobilesport.ch/aktuell/choreografieren-dritter-schritt-kanon/"
  },
  "tanz-spiegel": {
   "beleg": "Zwei Kinder schauen einander an. Eines führt langsame Bewegungen vor, das andere übernimmt sie möglichst gleichzeitig als Spiegelbild.",
   "quelle": "Bundesamt für Sport BASPO · Darstellen und Tanzen – Spiegelbild",
-  "sha256": "96e13cd8ce7fc00a69153cc4973000460c2d4098c4be1569c243773ab9f1d85d",
+  "sha256": "19516f0353ea8832f004f1b70aed6c208d8343a6c74030b0930e2f71aee8a78d",
   "stand": "28.12.2026",
   "url": "https://www.mobilesport.ch/actualite/sport-und-inklusion-darstellen-und-tanzen-spiegelbild/"
  },
  "textil-spinnen": {
   "beleg": "Vor dem Spinnen werden die Wollfasern gekämmt und geordnet. Durch Verdrehen entsteht daraus ein fester Faden ohne Knoten.",
   "quelle": "Freilichtmuseum Hessenpark · Wollverarbeitung",
-  "sha256": "460a290484f6b2106c0ed1140e708ee6b78d7aa9dabfc7ac3c9ab5766ab28050",
+  "sha256": "0a614c58531696a046c8bc1d6db3f4d3d969c953662011c67387c80b13450c62",
   "stand": "28.12.2026",
   "url": "https://www.hessenpark.de/lexikon/handwerk/vorfuehrungen/wollverarbeitung/"
  },
  "textil-stricken": {
   "beleg": "Beim Stricken entsteht aus ineinandergreifenden Garnschlaufen ein dehnbarer Stoff. Das geht auch mit den Fingern.",
   "quelle": "Victoria and Albert Museum · How things are made – Knitting",
-  "sha256": "187a887c0bf33448fddb2cad72c13105f79ff9e4fc38cf6da874f1029b1cc783",
+  "sha256": "b08b4546b1d398da82e57528f14a915e3594050a4555679994724db147c3d6e6",
   "stand": "28.12.2026",
   "url": "https://www.vam.ac.uk/blog/museum-life/how-things-are-made-knitting"
  },
  "textil-weben": {
   "beleg": "Beim einfachen Gewebe kreuzt der quer laufende Schuss die straff gehaltenen Kettfäden einzeln im Wechsel von oben und unten.",
   "quelle": "Victoria and Albert Museum · An A–Z of Opus Anglicanum",
-  "sha256": "e51e12cad33f776fc6a880b97851a0c9e4a2bf012645b572c8ff52ce63222e66",
+  "sha256": "747b6358921232b31b7bbd02e96c0fb05873930bddfbc44ec8282fc24aa95262",
   "stand": "28.12.2026",
   "url": "https://www.vam.ac.uk/articles/a-z-opus-anglicanum"
  },
  "wortart-adjektiv": {
   "beleg": "Adjektive geben Eigenschaften an. Sie können unmittelbar zu einem Nomen gehören oder mit einem Verb wie «sein» stehen.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Adjektiv",
-  "sha256": "d7c9edad0a4b86184aa80fc04ec7743b12f8ed5072181a408413be011a84e695",
+  "sha256": "5cc6cad09e322b5a7c63b064a9830eeeb0fa19ada99640d3b8d350d8d5ad3c4c",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/kontrastive-grammatik/3985"
  },
  "wortart-nomen": {
   "beleg": "Die Regel zur Grossschreibung von Nomen gilt auch für Bezeichnungen von etwas, das man sich nur vorstellen oder empfinden kann.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Substantive und Desubstantivierungen",
-  "sha256": "c508dda2bbf7bc4b24cd3ad9ef58ad1316ac33a22a1201b4c308a77dba5ae13b",
+  "sha256": "de87aca94afce180137b2021c488f6ecaedef1af693e13b999644768f05962b5",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6193"
  },
  "wortart-verb": {
   "beleg": "Die Personalform eines Verbs passt zum Subjekt. Sie richtet sich nach der grammatischen Person und danach, ob Einzahl oder Mehrzahl gemeint ist.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · finite Verbform",
-  "sha256": "2de93b2b6667c5ecc895c6a4a531ff174325acc61050d64fd6c09bf8665dcb42",
+  "sha256": "f63d662aac009080134c3851f2df8a1caff6c0976cd3b59094b7e8efa8329b9a",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/terminologie/317"
  },
@@ -345,63 +345,63 @@
  "wortbau-grundwort": {
   "beleg": "Bei dieser Art der Zusammensetzung gibt der rechte Bestandteil die grammatischen Merkmale und die Grundbedeutung vor. Der linke schränkt sie ein.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Determinativkompositum",
-  "sha256": "6bf796360079fb686fca6dd72139444ce478930188f88d51bf4a4e0e87158597",
+  "sha256": "550b36d6c5f92be0b6c512436227ceeb556881c77313266267c4e7a36df2a1f4",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/terminologie/374"
  },
  "wortbau-stamm": {
   "beleg": "Zur selben Wortfamilie zählen Wörter, die einen gemeinsamen sprachlichen Ursprung haben oder auf dasselbe Grundwort zurückgehen.",
   "quelle": "Duden · Wortfamilie",
-  "sha256": "f393163ceb9f05dd618430bb9c180ad05719bef7adc1f05dba2632e908c025b9",
+  "sha256": "772ade5e93e4328277668dbb5182d37693a59f3a53ba2b78af80667c225ced58",
   "stand": "28.12.2026",
   "url": "https://www.duden.de/rechtschreibung/Wortfamilie"
  },
  "zahlen-buendel": {
   "beleg": "In der Stellentafel wird gebündelt. Beim Ablesen des Zahlzeichens müssen unbesetzte Stellen zwischen den Ziffern mit Nullen berücksichtigt werden.",
   "quelle": "Mahiko · Bündeln in der Stellentafel",
-  "sha256": "231e793f923cca573c9b981861cf6dc1060e3b7e4ff2c5afdd16d1f53ab0ff0a",
+  "sha256": "b5fee1eb50f5cafafb15d5b55a66e5fd3db43e21021d5cb32cc3af8d58b76b27",
   "stand": "28.12.2026",
   "url": "https://mahiko.dzlm.de/sites/mahiko/files/uploads/3_schuljahr/HunderterZehnerEiner/pdf/hunderter_zehner_einer_zr1000_bundeln_in_der_stellentafel.pdf"
  },
  "zahlen-nachbarn": {
   "beleg": "Für natürliche Zahlen im Hunderterraum werden die unmittelbar vorausgehende und die unmittelbar folgende Zahl als Nachbarn gesucht.",
   "quelle": "Mahiko · Zahlenkarten ordnen und Nachbarzahlen finden",
-  "sha256": "5bda3093cdcb40310f4f9b383cdf076519aa445643f5dc9e7cb09a7cfa894ebe",
+  "sha256": "25e765fdf29698ab8056d61d54f605f34337a6c6ef0aabb1be935f869ad54218",
   "stand": "28.12.2026",
   "url": "https://mahiko.dzlm.de/sites/mahiko/files/uploads/2_schuljahr/ZahlenVergleichenOrdnen/pdf/zahlen_vergleichen_und_ordnen_zr100_zahlenkarten_ordnen_und_nachbarzahlen_benennen.pdf"
  },
  "zahlen-strahl": {
   "beleg": "Zahlen auf einem Zahlenstrahl werden mit einer festen Längeneinheit an entsprechend weit entfernten Punkten markiert.",
   "quelle": "Mathebibel · Zahlenstrahl",
-  "sha256": "7cee3b24528d7a3e9798199fddc993297dc9b8303e48e3172541a6c23238b0f4",
+  "sha256": "de28faa9cafe1365fc9925385207544bee5aea67141e550fe712bd496a5b87d6",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/zahlenstrahl"
  },
  "zahlreihe-primzahl": {
   "beleg": "Primzahlen sind natürliche Zahlen über eins, deren einzige positiven Teiler eins und die Zahl selbst sind.",
   "quelle": "Serlo · Primzahlen",
-  "sha256": "b3d135b6fb15c31fb277842cb3feb5e85f67caa830de265c6741202a1fb51151",
+  "sha256": "4509badac5fad5fbe179cd410929a226745f802c06d03530e45554692b302e5d",
   "stand": "28.12.2026",
   "url": "https://de.serlo.org/mathe/1767/primzahlen"
  },
  "zahlreihe-teiler": {
   "beleg": "Eine positive ganze Zahl teilt eine andere ganze Zahl, wenn bei der Division kein Rest übrig bleibt.",
   "quelle": "Mathebibel · Teiler",
-  "sha256": "555503fe34b2d46811c80599940c73c452ee116d1eb992b3488a5f858e741766",
+  "sha256": "df7b7f1ab7f89e77160d65a7188980fefad10fce1a47b06b3e1ab0f414a96a87",
   "stand": "28.12.2026",
   "url": "https://www.mathebibel.de/teiler"
  },
  "zahlreihe-vielfache": {
   "beleg": "In den Vielfachen zweier positiver ganzer Zahlen lässt sich das kleinste gemeinsame positive Ergebnis suchen.",
   "quelle": "Serlo · Kleinstes gemeinsames Vielfaches",
-  "sha256": "2670b5e5d11ccf24f6efc442dc3ca5db8a824ea2db4d7df0878c2f0b98db0d8f",
+  "sha256": "005c6bc32121936f51cace2ec22b58e74c00639a7fe59b980cdbc3703ed737c4",
   "stand": "28.12.2026",
   "url": "https://de.serlo.org/mathe/1497/kleinstes-gemeinsames-vielfaches"
  },
  "zeichen-ende": {
   "beleg": "Ein Punkt beendet im laufenden Text eine neutrale Aussage. Das Fragezeichen markiert Fragen und das Ausrufezeichen verleiht Worten mehr Gewicht.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Schlusszeichen",
-  "sha256": "d8cfbfff2668ad32c6bad19b232226fd2ecd107e790450257852a4918134ea2b",
+  "sha256": "a1391b78aee87db4abf6b51e4b0dee9780beb6ca6041cd8efadd18786ab34eed",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6200"
  },
@@ -415,7 +415,7 @@
  "zeichen-rede": {
   "beleg": "Bei der direkten Rede steht ein Anführungszeichen vor und eines nach dem Wortlaut. Der begleitende Satz liegt ausserhalb des Paars.",
   "quelle": "Leibniz-Institut für Deutsche Sprache · Anführungszeichen",
-  "sha256": "d0e9b4683089b2beda25105942fa18b085729a61ce1277e76abdc261f82a9397",
+  "sha256": "b67997d0a3380ca5704a2c3e0bd5d28ac1c8d140b4b28eb62cdd3079197158f8",
   "stand": "28.12.2026",
   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6211"
  }

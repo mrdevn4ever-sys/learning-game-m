@@ -91,6 +91,10 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         for karte in Wissensbibliothek.karten {
             for wort in karte.begriffe + [karte.titel] {
                 let wörter = Lernsuche.teile(wort)
+                if Wissensbibliothek.register[karte.id] != nil && wort.hasSuffix("?") && wörter.first != "warum" {
+                    eintragen(wort, karte, .warum)
+                    continue
+                }
                 if let erstes = wörter.first, ["warum", "wie", "was", "welche"].contains(erstes) {
                     let sicht: Fragefaden.Sicht = erstes == "welche" ? .kurz : .warum
                     eintragen(wort, karte, sicht)
@@ -271,7 +275,18 @@ public struct Fragefaden: Sendable, Equatable {
         return sicht == .kurz ? id : id + "-" + sicht.rawValue
     }
     public var quelle: String { karte?.herkunft ?? seite?.quelle ?? "" }
-    public var fach: Reisefach { seite?.lektion.fach ?? .nmg }
+    public var fach: Reisefach {
+        guard let karte, let e = Wissensbibliothek.register[karte.id] else { return seite?.lektion.fach ?? .nmg }
+        switch e.bereich {
+        case "rechnen": return .mathematik
+        case "sprache": return .deutsch
+        case "klang":
+            if karte.id.hasPrefix("textil-") { return .technik }
+            if karte.id.hasPrefix("tanz-") { return .sport }
+            return .musik
+        default: return .nmg
+        }
+    }
     public var auswahl: [Sicht] {
         if karte != nil { return Sicht.allCases }
         return [.kurz, .anders, .zeigen]
