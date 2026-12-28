@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Zweite Aufgabe vor dem Vergleich am 28. Dezember 2026
+
+Aktueller Produktstand [a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-a12e20b.md). Keine Freigabe.
+
+- [Eigener Versuch und erneuter Abruf](../docs/lehrplan/stationsweg.md) sind mit allen 1’405 Stationen verbunden. Der [Quellenabgleich](../docs/lehrplan/stationsabgleich-a12e20b.json) umfasst je 1’281 Zuordnungen in Luzern und im deutschsprachigen Bern. Die Zuordnung belegt keine vollständige fachliche Abdeckung.
+- Das Kind kann seine Idee zeichnen oder schreiben, laut erklären, Papier oder Gegenstände verwenden oder den Versuch auslassen. Bei einer Unterbrechung bleiben gewählte Arbeitsform, geöffnete Hilfen und Vergleichsstand erhalten. Freie Entwürfe werden verworfen. Ein anderer Einstieg zeigt die zweite Aufgabe nach einer Pause erneut ohne frühere Lösung. Die Fragen zum Briefwechsel und den drei Zeichen nennen beide Möglichkeiten ausdrücklich.
+- [1’133 Pakettests in 131 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230171715/job/161515940225). Die [zusätzliche Bewegungsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230171715/job/161515940355) und die separate Strichprobe behielten sämtliche bisherigen richtigen Vorschläge. 129 Wiederherstellungs- und 656 Referenzprüfungen bestanden. Drei der 554 ursprünglichen Prüfungen beanstanden weiterhin den Quellstand.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230939401) umfasst 160 Oberflächen-, 40 Speicher- und sechs Tonfälle. Für 18 Bedienfälle sind einzelne Auswertungen vorgesehen. Die zusätzlichen Fälle prüfen Wiederaufnahme vor dem Vergleich und Auslassen ohne Einschätzung. Der Modultest wartet vor dem zweiten Auslassen auf den sichtbaren Kartenwechsel. Eine Behebung der früheren Gerätefehler ist nicht belegt.
+
 ## Stiftbewegungen und Schreibvarianten am 28. Dezember 2026
 
-Aktueller Produktstand [58b57ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-58b57ad.md). Keine Freigabe.
+Früherer Produktstand [58b57ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-58b57ad.md). Keine Freigabe.
 
 - Die Vorschau prüft bei einem bisher offenen Bogen auch die Neigung. Anfang und Ende einer Acht dürfen ein kurzes Stück übereinanderliegen. Die Neun kann mit einem nach links gebogenen Fuss enden. Der Vorschlag erfordert weiterhin eine Bestätigung. Bei offener Stelle bleibt die Folge unvollständig.
 - Die neue [Bewegungsprobe](werkzeuge/lernreise/bewegung/README.md) enthält 2’448 synthetische Eingaben. Im [Paarvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52227687715/job/161508006168) blieben alle 1’387 bisherigen richtigen Vorschläge erhalten. 173 kamen hinzu. Von 480 Ziffern wurden 473 vorgeschlagen, von 720 Einzelzeichen im Rechenfeld 709 und von 288 Folgen 282. Kein falscher Vorschlag in dieser Probe. Die [getrennte Strichprobe](../docs/lehrplan/striche-58b57ad.json) mit 2’074 Eingaben verlor keinen bisher richtigen Vorschlag. Die Messungen erlauben keine Aussage zur Genauigkeit bei Kindern.

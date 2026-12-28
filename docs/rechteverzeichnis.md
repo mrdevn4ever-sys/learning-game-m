@@ -209,3 +209,7 @@ Die Striche in den [Ziffernproben](../produkt/Packages/Tests/RecognitionKitTests
 ## Synthetische Stiftbewegungen
 
 Die [Bewegungsprobe](../steuerung/werkzeuge/lernreise/bewegung/README.md) verwendet zwei für dieses Projekt entworfene Zeichenreihen, acht eigene Gegenformen und ein selbst implementiertes Bewegungsmodell. Die Pfade wurden getrennt ohne Vorlagen aus dem Erkennungsmodul erzeugt. Sie dienen ausschliesslich der Entwicklung und sind kein Teil des App-Inhalts. Die zusätzliche Form der Neun und die Beispiele der [Formprüfung](../produkt/Packages/Tests/RecognitionKitTests/SymbolFormTests.swift) sind ebenfalls eigene Koordinaten. Die unabhängige Prüfung bleibt offen.
+
+## Eigener Weg in der zweiten Situation
+
+Die [Hinweise](../produkt/Packages/Sources/TaskEngine/Eigenweg.swift), Beschriftungen und Änderungen zu Briefwechsel und Zeichenfolgen im [Medienangebot](../produkt/inhalte/lernreise/parallel-medien-v1.json) sind für Chnobel formuliert. Der erneute Abruf verwendet vorhandene Aufgaben und die bereits im Projekt erzeugten Tonfolgen. Er übernimmt keine neuen externen Audio-, Bild- oder Textquellen. Unabhängige Prüfung offen.

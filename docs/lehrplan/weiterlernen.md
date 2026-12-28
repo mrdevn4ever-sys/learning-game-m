@@ -12,7 +12,7 @@
 | Übungsweg | Genauer Teil und gegebenenfalls die offene Zusatzfrage, einschliesslich Hilfen | Zahl oder Text neu eingeben, alternativ die Wahl öffnen |
 | Selbst antworten | Hilfestufe, bestätigter Befund, Klärungsfrage oder offener zweiter Vergleich | Entwurf neu schreiben, bei Bedarf vergleichen und freiwillig einschätzen |
 | Jahresauftrag | Hilfen, Kontrollwahl, Vergleich, Pause oder zweiter Auftrag | Zeitpunkt des zweiten Versuchs selbst wählen |
-| Lernstation | Ursprünglicher Auftrag, Kontrollfrage oder bereits geöffneter zweiter Vergleich | Offene Eingaben bearbeiten oder freiwillig einschätzen |
+| Lernstation | Auftrag, Kontrollfrage, [eigenes Blatt](stationsweg.md) mit Hilfen und gewählter Arbeitsform vor oder nach dem Vergleich, auch beim erneuten Abruf | Text oder Zeichnung bei Bedarf neu erstellen. Selbst vergleichen oder ohne Einschätzung abschliessen. |
 | Medienlabor | Auftrag mit geöffneten Hilfen | Unbestätigte Wahl erneut treffen. Skizze und Übungsgerät bleiben flüchtig |
 
 Ein unmittelbar laufender Karten- oder Plättchenversuch hat Vorrang vor der Auswahl. Ein abgeschlossener Bilddurchgang ist über das Bildspiel einsehbar. Bereits abgegebene Einzelbeobachtungen der Sprachkarten und Werkstatttermine sind keine unterbrochenen Aufgaben. Hausaufgabenblatt, Forscherheft und Schreibheft verwenden eigene Speicher. In der Liste stehen keine Texte oder Skizzen daraus.

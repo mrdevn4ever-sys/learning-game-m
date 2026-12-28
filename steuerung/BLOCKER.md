@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand a12e20b am 28. Dezember 2026
+
+Für [a12e20b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a12e20b4ad9c479a5c929ba8a5060bf8cc495b32) fehlt das Endergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230939401) mit 206 nativen Fällen. Im [älteren Lauf 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) hatten bei der Sichtung 6 Gruppen Fehlschläge gemeldet. Darunter sind die Rückfrage, das Tagesziel, die Kurzaufgabe, Lesehilfen und Wahl, der Modultest und der Jahresauftrag. Zwischen zwei Eingaben mit derselben Tastenkennung prüft der neue Modultest ausdrücklich den Kartenwechsel. Die Ursache der alten Fehlschläge bleibt offen. Die zusätzliche Einzelauswertung ersetzt weder die vollständige Ausführung noch den physischen iPad-Versuch.
+
+Die [eigenen Wege](../docs/lehrplan/stationsweg.md) führen zu keiner automatischen Aussage über den Inhalt eines Entwurfs. Die unabhängige Prüfung der fachlichen Tiefe, der verständlichen Formulierungen, der praktischen Aufgaben und des Bildschirms mit Ton steht aus. Die offenen Handschriftproben belegen keine statistischen Grenzen an verdeckten Gruppen.
+
+[521 bestehende und 818 zusätzliche Testdefinitionen](../docs/lehrplan/erhaltung-a12e20b.json) und [182, 162 und 151 weitere Commits](../docs/lehrplan/vergleich-a12e20b.json) gegenüber Basis, Heft und Werkzeugstand sind abgeglichen. Die [drei Sperren der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-a12e20b.md) verlangen die externe Bindung von Produktquellen und Änderungen. Offen bleiben die unabhängigen fachlichen, rechtlichen, Datenschutz- und Zugänglichkeitsprüfungen, getrennte Prüf- und Freigabeidentitäten, bestätigter Zugang zu App Store Connect, das passende Signierprofil, signiertes Archiv und Apple-Verarbeitung. Keine Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 58b57ad am 28. Dezember 2026
 
 Für [58b57ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/58b57add9f0e8c1e3cdc3cf7e9c2a0863de4fc51) fehlt das Ergebnis der [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546). Im [älteren Lauf mit 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400857597) meldeten bei der Sichtung fünf Gruppen Fehlschläge. Die fehlgeschlagenen Gruppen sind unten aufgeführt. Eine konkrete Ursache ist aus dem Gruppenstatus allein nicht ableitbar. Die neue Diagnose ordnet 16 ausgewählte Bedienfälle einzeln zu, einschliesslich des Modultests und beider Jahresaufträge. Die übrigen Prüfungen bleiben bestehen. Der physische iPad-Versuch mit Stift, geteiltem Fenster, Vergrösserung und Zugangshilfen steht aus.
