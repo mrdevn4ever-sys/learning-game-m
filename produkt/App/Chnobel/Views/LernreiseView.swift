@@ -1333,7 +1333,7 @@ struct LernreiseView: View {
                                 .accessibilityLabel(Text(karte.sprechtext(hilfe.beispiel)))
                                 .accessibilityIdentifier("modul-beispiel")
                             lernstimmen.tasten("Beispiel vorlesen", hilfe.beispiel, karte)
-                        }
+                        }.onDisappear { stoppen() }
                     }.id(karte.id + "-beispiel").frame(minHeight: 44)
                 }
                 Text("Aus dem Abschnitt · " + hilfe.seite.titel).font(.callout)
@@ -1358,7 +1358,8 @@ struct LernreiseView: View {
 
     private var lernstimmen: Lernstimmen {
         Lernstimmen(stimmen: kartenstimmen, geprüft: geprüft, fehlt: wiedergabeFehlt, stoppen: stoppen) { text, id in
-            guard phase == .active, sichtbar, !beschäftigt, sitzung == nil else { return }
+            guard phase == .active, sichtbar, !beschäftigt, sitzung == nil,
+                  !vortrag.bearbeitet(text, stimmenID: id) else { return }
             stoppen()
             vortrag.sprich(text, stimmenID: id) { wiedergabeFehlt = true }
         }

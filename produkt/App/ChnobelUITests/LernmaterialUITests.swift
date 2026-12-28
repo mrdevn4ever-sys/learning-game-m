@@ -236,6 +236,22 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("rueckblick-oeffnen", app).value as? String, "Geschlossen")
         XCTAssertFalse(element("rueckblick-leer", app).exists)
         XCTAssertTrue(finde("lernreise-bne", app).exists)
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-franzoesisch", app)
+        tippe("lernen-thema-franzoesisch-3-familie-v1", app)
+        XCTAssertTrue(finde("lernen-ton-wissen", app).exists)
+        tippe("lernen-weiter", app)
+        XCTAssertTrue(finde("lernen-ton-versuch", app).exists)
+        XCTAssertFalse(element("lernen-ton-hilfe-1", app).exists)
+        tippe("lernen-hilfe", app)
+        XCTAssertTrue(finde("lernen-ton-hilfe-1", app).exists)
+        tippe("lernen-weiter", app)
+        XCTAssertTrue(finde("lernen-ton-selbst", app).exists)
+        XCTAssertFalse(element("lernen-ton-vergleich", app).exists)
+        tippe("lernen-vergleichen", app)
+        XCTAssertTrue(finde("lernen-ton-vergleich", app).exists)
+        tippe("lernen-vergleichen", app)
+        XCTAssertTrue(element("lernen-ton-vergleich", app).waitForNonExistence(timeout: 8))
     }
 
     @MainActor func testForscherfallFrueherNeustartBehaeltFristUndAuftrag() {
@@ -827,7 +843,7 @@ final class LernmaterialUITests: XCTestCase {
         neuLaden()
         XCTAssertTrue(finde("modul-wechsel", app).label.contains("Wiederholung"))
         let ziel = "mathematik-1-paare-zusatz"
-        tippe("pruefheft-abschnitt-" + ziel, app)
+        aufklappen("pruefheft-abschnitt-" + ziel, app)
         XCTAssertFalse(element("modul-alte-wahl", app).exists)
         aufklappen("modul-rueckblick-" + ziel, app)
         XCTAssertEqual(finde("modul-alte-wahl", app).label, "Deine Wahl · 2")
@@ -4178,6 +4194,15 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(grenze.label.contains("keine Bewegung"))
         XCTAssertTrue(app.staticTexts["Deine Angabe · Ausprobiert"].exists)
         XCTAssertTrue(app.staticTexts["Deine Angabe · Keine Angabe"].exists)
+        fachprobe(app, "sport", 3, "staffel")
+        tippe("werkstatt-0-1", app)
+        tippe("werkstatt-1-0", app)
+        let bahn = finde("werkstatt-staffel", app).value as? String ?? ""
+        XCTAssertTrue(bahn.contains("im gelben Feld") && bahn.contains("nach rechts"))
+        tippe("lernen-weiter", app)
+        let kurve = finde("werkstatt-staffel", app).value as? String ?? ""
+        XCTAssertTrue(kurve.contains("hinter der Kurve") && kurve.contains("noch offen"))
+        XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
     }
 
     @MainActor func testEnglishMessageSeparatesReadingHelpAndTheNextAttempt() {
@@ -4308,6 +4333,10 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lektionscheck-erneut", app)
         XCTAssertFalse(element("lektionscheck-speichern", app).exists)
         XCTAssertFalse(finde("lektionscheck-schritt", app).isSelected)
+        tippe("lektionscheck-beispiel", app)
+        tippe("lektionscheck-speichern", app)
+        warteAufText("lektionscheck-gespeichert", "unsicher", app)
+        tippe("lektionscheck-erneut", app)
         tippe("lektionscheck-schritt", app)
         tippe("lektionscheck-speichern", app)
         XCTAssertTrue(finde("lektionscheck-gespeichert", app).label.contains("Schritt"))
@@ -4320,6 +4349,14 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lernen-hilfe-1", app).exists)
         XCTAssertFalse(element("lernen-vergleich", app).exists)
         XCTAssertFalse(element("lektionscheck-gespeichert", app).exists)
+        tippe("lernen-schliessen", app)
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-deutsch", app)
+        aufklappen("pruefheft-abschnitt-deutsch-1-laute-zusatz", app)
+        tippe("pruefheft-lektion-deutsch-1-reim-v1", app)
+        XCTAssertTrue(finde("lernen-versuch", app).exists)
+        XCTAssertFalse(element("lernen-hilfe-1", app).exists)
+        XCTAssertFalse(element("lernen-vergleich", app).exists)
     }
 
     @MainActor func testLearnFromLibraryBeforeStartingARound() {
@@ -4540,6 +4577,19 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
     }
 
+    @MainActor private func fachprobe(_ app: XCUIApplication, _ fach: String, _ stufe: Int, _ thema: String) {
+        tippe("lernen-schliessen", app)
+        tippe("lernreise-klasse", app)
+        let klasse = app.buttons["\(stufe). Klasse"]
+        XCTAssertTrue(klasse.waitForExistence(timeout: 8))
+        klasse.tap()
+        XCTAssertTrue(element("lernreise-profilwechsel", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-" + fach, app)
+        tippe("lernen-thema-\(fach)-\(stufe)-\(thema)-v2", app)
+        tippe("lernen-weiter", app)
+    }
+
     @MainActor func testMusicAlsoOffersAReadablePattern() {
         let app = start()
         tippe("lernreise-material", app)
@@ -4548,6 +4598,16 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-klang", app)
         tippe("lernen-spur-oeffnen", app)
         XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 10))
+        fachprobe(app, "musik", 5, "begriffe")
+        XCTAssertTrue(finde("werkstatt-punktfolge", app).exists)
+        tippe("lernen-weiter", app)
+        tippe("werkstatt-1-0", app)
+        let punkte = finde("werkstatt-punktfolge", app)
+        XCTAssertTrue((punkte.value as? String ?? "").contains("kürzer"))
+        XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
+        tippe("werkstatt-0-1", app)
+        XCTAssertTrue((finde("werkstatt-punktfolge", app).value as? String ?? "").contains("kleiner"))
+        XCTAssertTrue(finde("werkstatt-pruefen", app).isEnabled)
     }
 
     @MainActor func testOpenApplicationKeepsHelpAndSolutionSeparate() {

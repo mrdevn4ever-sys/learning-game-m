@@ -108,6 +108,7 @@ private struct FachbilanzView: View {
     let modulstart: () -> Void
 
     @State private var eingabenOffen = false
+    @State private var abschnitte = Set<String>()
 
     @ViewBuilder private var eigeneAntwort: some View {
         Heftschalter(titel: "Selbst antworten · ohne Auswahl", symbol: "text.cursor",
@@ -186,8 +187,14 @@ private struct FachbilanzView: View {
         .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
     }
 
-    private func abschnitt(_ stand: Jahresbilanz.Abschnitt) -> some View {
-        DisclosureGroup {
+    @ViewBuilder private func abschnitt(_ stand: Jahresbilanz.Abschnitt) -> some View {
+        let offen = Binding(get: { abschnitte.contains(stand.id) }, set: { wert in
+            if wert { abschnitte.insert(stand.id) }
+            else { ton.stoppen(); abschnitte.remove(stand.id) }
+        })
+        Heftschalter(titel: stand.ziel.titel, symbol: "list.bullet.rectangle",
+                     kennung: "pruefheft-abschnitt-" + stand.id, offen: offen)
+        if offen.wrappedValue {
             VStack(alignment: .leading, spacing: 12) {
                 Text(stand.hinweis)
                 if let blick = Modulrückblick(stand) {
@@ -255,9 +262,7 @@ private struct FachbilanzView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
-        } label: {
-            Text(stand.ziel.titel).font(.headline).frame(minHeight: 44)
-        }.accessibilityIdentifier("pruefheft-abschnitt-" + stand.id)
+        }
     }
 }
 
@@ -266,6 +271,7 @@ private struct Modulrückschau: View {
     let blick: Modulrückblick
     let ausgelassen: Bool
     let ton: Lernstimmen
+    @State private var stimmwahl = false
     @State private var offen = false
 
     var body: some View {
@@ -297,7 +303,7 @@ private struct Modulrückschau: View {
             $0.id == .auftrag || $0.id == .lesetext ||
             $0.id == plätze[a.wahl] || $0.id == plätze[a.karte.richtig]
         }
-        return DisclosureGroup {
+        return DisclosureGroup(isExpanded: $stimmwahl) {
             ForEach(felder) { feld in
                 let titel = feld.id == plätze[a.wahl] ? "Deine Wahl" :
                     (feld.id == plätze[a.karte.richtig] ? "Passende Antwort" : feld.id.titel)
@@ -307,7 +313,7 @@ private struct Modulrückschau: View {
             if ton.fehlt { Tonhinweis() }
         } label: {
             Label("Frage und Wahl hören", systemImage: "ear").frame(minHeight: 44)
-        }
+        }.onChange(of: stimmwahl) { if !stimmwahl { ton.stoppen() } }
     }
 }
 
@@ -343,6 +349,7 @@ struct GegenfrageView: View {
                 Text("Du darfst wählen oder die kleine Frage direkt probieren. Diese Angabe bleibt hier.")
                 ForEach(Anlass.allCases, id: \.self) { wahl in
                     Button {
+                        ton.stoppen()
                         grund = grund == wahl ? nil : wahl
                     } label: {
                         Label(wahl.rawValue, systemImage: grund == wahl ? "checkmark.circle.fill" : "circle")
@@ -360,6 +367,7 @@ struct GegenfrageView: View {
             ton.tasten("Kleine Frage hören", frage.anschluss, antwort.karte)
             Lernentwurf(notiz: $notiz)
             Button(vergleich ? "Vergleich zudecken" : "Meinen Weg vergleichen") {
+                ton.stoppen()
                 vergleich.toggle()
             }
             .frame(minHeight: 44).accessibilityIdentifier("modul-vergleichen")
