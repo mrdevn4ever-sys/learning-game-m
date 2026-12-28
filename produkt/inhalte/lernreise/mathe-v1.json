@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "stand": "2026-12-23",
+  "stand": "2026-12-28",
   "fach": "Mathematik",
   "schulsprache": "de",
   "geltung": "LU und BE (deutschsprachig), Primarklassen 1 bis 6. Teilbezüge der offenen Entwicklungskarten. Keine vollständige Lehrplanmatrix oder Freigabe.",
@@ -22,10 +22,10 @@
   },
   "produkt": {
     "generator": "produkt/Packages/Sources/TaskEngine/ReiseMathe.swift",
-    "generatorSha256": "c106a14cd736bdb15e79d0bc253c9fd493bfb48f5cadcff83147636229ae4ccd",
+    "generatorSha256": "f113c3ec00dc3efd66cc960aeffa276a7874bfa6bb655983f5102abaa1071aae",
     "kartenformat": "ma-v1-<Klasse>-<Startwert>",
     "leitfall": "produkt/Packages/Sources/TaskEngine/TaskEngine.swift",
-    "leitfallSha256": "eaa79b9d3e68a8be25ed1fc8a82c00d44a760902ffc1b31bc13bfaf6def3806c"
+    "leitfallSha256": "1eba4250ea8c0e61612bcd9c7eb2821d9a263fdf9a30cafc29bde0c5f798aa1c"
   },
   "lesehilfe": {
     "fundstelle": "Die acht Aufbauten und ihre Markierungen wurden in beiden Ausgaben verglichen. Die PDF-Seiten zählen ab Deckblatt und lassen sich mit #page=N an beide URLs anhängen. Die Legende steht jeweils auf PDF-Seite 2.",
