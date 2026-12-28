@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 3abcd4b am 28. Dezember 2026
+
+Für [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa) ist die [Apple-Diagnose 52207555099](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099) angefordert. 194 native Fälle sind offen. Die [Bruchwerkstatt](../docs/lehrplan/geraetecheck.md) braucht insbesondere den Geräteabgleich für die Streifenhilfe, den Wechsel der Folgen, die reale Stifteingabe, Drehung, Fokus und die Darstellung bei grosser Schrift. Die offenen technischen Vergleiche bestätigen die vorgelegten Rechenfälle. Die Verständlichkeit der Hinweise und die Wirksamkeit des Lernwegs sind nicht unabhängig nachgewiesen. Die Anforderungen aus den früheren Befunden bleiben bestehen.
+
+Der [Erhaltungsabgleich](../docs/lehrplan/erhaltung-3abcd4b.json) mit Baum `6b8020c74e90b3b37ead22e9b7d1df52dd4b4a8b` zeigt 521 erhaltene Testdefinitionen und 767 weitere. Gegenüber b8580c2 sind 706 Dateien neu, 19 geändert und keine gelöscht. Vier der sechs historischen Teilbäume stimmen überein, App und Packages unterscheiden sich. 725 Pfade liegen ausserhalb der damaligen Zehnerliste. Der [separate GitHub-Vergleich](../docs/lehrplan/vergleich-3abcd4b.json) weist die drei Vorgänger mit 155, 135 und 124 zusätzlichen Commits aus. Der Baumexport allein enthält keinen lokalen Abstammungsnachweis. Die [drei historischen Konflikte](werkzeuge/lernreise/quellen/README.md) bleiben offen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Unabhängige Prüfungen zu Fachinhalt, Pädagogik, Sicherheit, Recht, Datenschutz und Zugänglichkeit bleiben offen. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Kein signiertes Archiv oder bei Apple verarbeiteter interner Build für 3abcd4b. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand fc0d67a am 28. Dezember 2026
 
 Für [fc0d67a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc0d67a15fb100a9704d15f583d930805d38284b) ist die [Apple-Diagnose 52205886906](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52205886906) angefordert. 189 native Fälle sind offen. Der [Gerätecheck](../docs/lehrplan/geraetecheck.md) nennt die älteren iPad-Befunde aus Lauf 52173498376. Die aktuellen Änderungen an der Streifenhilfe, den Bild- und Papierwerkzeugen, den Musikrückmeldungen und den Prüfungen nach dem Speichern müssen im Simulator und am Gerät bestätigt werden. Für das Bilderwörterbuch sind die Wortformen, die Verständlichkeit der Merkmale, die Sprachwahl und die verdeckte Antwort unabhängig zu prüfen. Die früheren Anforderungen an Handschrift, Ton, Drehung, Datenschutz und Wiederherstellung bleiben bestehen.

@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Bruchwerkstatt mit Folgeaufgaben am 28. Dezember 2026
+
+Aktueller Produktstand [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- In der [Bruchwerkstatt](../docs/lehrplan/hausaufgaben.md) kann das Kind seinen ersten Weg nennen, einzelne Zahlen und Zeichen prüfen, bei Bedarf eine Hilfe nutzen und dieselbe Art von Aufgabe mit anderen Zahlen versuchen. Die flüchtige Zusammenfassung trennt Korrektur, passende Angabe, Tipp, aufgedeckte Erklärung und noch nicht gekürzten Bruch. Das [Schreibblatt](../docs/lehrplan/stellenblatt.md) unterscheidet Bruchstrich und Division.
+- Der [getrennte Referenzvergleich](werkzeuge/lernreise/bruchblattvergleich.py) mit 5’760 Brüchen und Vergleichen hat 20’262 passende, 20’262 abweichende, 40’524 leere oder unklare und 2’838 noch zu kürzende Werte geprüft. Neues Buildverzeichnis mit identischem Ergebnis. [1’028’736 Ausgangsaufgaben](werkzeuge/lernreise/Bruchreihen.swift) mit Folgeaufgabe geprüft. Alle 256 Kombinationen im vierteiligen Rückblick bestanden.
+- 1’094 Pakettests in 130 Suites, 406 Swift-Dateien syntaktisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Gerätediagnosetests, 26 TestFlight-Werkzeugtests, zehn Tonzuordnungs-, acht Erhaltungs- und fünf zusätzliche Selektorprüfungen bestanden. 47 alte Lesestände und 276 synthetische Hefte geprüft.
+- Die [Apple-Diagnose 52207555099](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099) bindet 1’094 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 150 Oberflächentests. Ausführung am iPad, unabhängige Abnahme und [interner TestFlight-Build](BLOCKER.md) bleiben offen.
+
 ## Bilderwörterbuch und iPad-Befunde am 28. Dezember 2026
 
-Aktueller Produktstand [fc0d67a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc0d67a15fb100a9704d15f583d930805d38284b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [fc0d67a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc0d67a15fb100a9704d15f583d930805d38284b). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) findet alle 48 Bildkarten, auch über Mehrzahl, Schweizer Wortformen und Übersetzungsfragen. Vorschläge verlangen Bestätigung. Die Aufdeckübung verdeckt weitere Antworten, behält das Merkmal und bewertet keine Aussprache. Im geschützten Reisebuch sind alle Kennungen und Sprachfassungen unabhängig von der Verwendung einsehbar.
 - 576 freigegebene und 576 gesperrte Fremdwortkombinationen in zwölf Profilen jeweils mit direkter und übersetzender Frage geprüft. In der [Geräteprüfung](../docs/lehrplan/geraetecheck.md) sind die früheren Befunde, die Änderung der Streifenhilfe und die Sichtbarkeit der Aufgaben dokumentiert.
