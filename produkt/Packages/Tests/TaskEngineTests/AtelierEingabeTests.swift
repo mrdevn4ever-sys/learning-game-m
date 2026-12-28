@@ -63,6 +63,21 @@ struct AtelierEingabeTests {
         #expect(Matheatelier.serien(6)[2][0].abgleich("10 Prozent") == .passt)
     }
 
+    @Test func massblattBehaeltEndnullenAberRundetNicht() {
+        let band = Matheatelier.serien(5)[1][0]
+        for n in 0...8 {
+            let nullen = String(repeating: "0", count: n)
+            #expect(band.abgleich("1,7" + nullen) == .passt)
+            #expect(band.abgleich("1.7" + nullen + " m") == .passt)
+            #expect(band.abgleich("1,8" + nullen) == .prüfen)
+        }
+        for fehler in ["1,701", "1,700000001", "1,7000000000", "1,70 0", "1,7000 cm", "1.70.0"] {
+            #expect(band.abgleich(fehler) == .format)
+        }
+        #expect(Matheatelier.Format.hundertstel("Franken").lesen("1,7000") == nil)
+        #expect(Matheatelier.Format.zahl("g").lesen("1,000") == nil)
+    }
+
     @Test func uhrzeitBleibtVonDauerUndDezimalzahlGetrennt() {
         let uhr = Matheatelier.Format.uhrzeit
         for text in ["8:05", "08.05", "8.05 Uhr", "08:05 Uhr", "8:05\u{00A0}Uhr"] {

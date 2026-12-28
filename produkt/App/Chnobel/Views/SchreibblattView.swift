@@ -175,9 +175,10 @@ struct SchreibblattView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
-            if sheet.current.previewed {
+            if sheet.current.previewed && !sheet.current.confirmed {
                 if let suggestion = chosen {
                     Text("Ich lese vielleicht \(suggestion). Stimmt das?")
+                        .accessibilityIdentifier("blatt-vorschlag")
                 } else {
                     Text("Ich bin mir nicht sicher. Welche Ziffer meinst du?")
                 }

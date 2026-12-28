@@ -39,6 +39,34 @@ struct DigitReaderTests {
         }
     }
 
+    @Test func fehlenderAnschlussUndZickzackBleibenOffen() {
+        let getrennt: [Drawing] = [
+            [[(41,0),(8,51)],[(0,75),(74,75)],[(45,40),(45,100)]],
+            [[(0,33),(33,0),(33,83)],[(0,100),(66,100)]],
+            [[(0,0),(16,20),(0,40),(16,60),(0,80),(16,100)]]
+        ]
+        for form in getrennt {
+            for richtung in [form, form.reversed().map { Array($0.reversed()) }] {
+                for faktor in [0.4, 1.0, 2.1] {
+                    let feld = ink(richtung, scale: faktor)
+                    #expect(reader.suggest(feld) == nil)
+                    #expect(SymbolReader().suggest(feld, expected: .digits) == nil)
+                    #expect(SymbolReader().suggest(feld, expected: .digitsAndOperators) == nil)
+                }
+            }
+        }
+    }
+
+    @Test func kurzeLueckenAnDerNahtSindKeineAbgesetztenStriche() {
+        let vier: Drawing = [[(41,0),(5,63)],[(0,65),(74,65)],[(54,35),(54,100)]]
+        let eins: Drawing = [[(0,33),(33,0),(33,97)],[(0,100),(66,100)]]
+        for (zeichnung, ziffer) in [(vier, 4), (eins, 1)] {
+            for masstab in [0.4, 1.0, 2.1] {
+                #expect(reader.suggest(ink(zeichnung, scale: masstab)) == ziffer)
+            }
+        }
+    }
+
     @Test func gapsAmbiguityAndExtraStrokes() {
         let examples: [Drawing] = [
             [[(0,0),(100,0)]],

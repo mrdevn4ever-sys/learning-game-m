@@ -15,6 +15,17 @@ public struct DigitReader: Sendable {
     func read(_ input: StrokeInput) -> (digit: Int?, canDenoise: Bool) {
         guard let ink = Self.normalise(input) else { return (nil, false) }
 
+        // Alle mehrteiligen Ziffern im Katalog bilden eine zusammenhängende
+        // Form. Bei zwei oder drei Strichen genügt ein Nachbar je Strich,
+        // bei grösseren Mengen würde das keine Verbindung garantieren.
+        if ink.count > 1 {
+            for i in ink.indices {
+                guard ink.indices.contains(where: { $0 != i && ink[i].near(ink[$0]) }) else {
+                    return (nil, false)
+                }
+            }
+        }
+
         // Mehrere Schreibweisen derselben Ziffer sind keine konkurrierenden Lesarten.
         var scores = Array(repeating: Double.infinity, count: 10)
         for model in Self.models where model.strokes.count == ink.count {
@@ -111,6 +122,12 @@ public struct DigitReader: Sendable {
             }
         }
 
+        func near(_ other: Line) -> Bool {
+            samples.contains { a in
+                other.samples.contains { a.distance(to: $0) <= 0.115 }
+            }
+        }
+
         var hasLoopAtEnd: Bool {
             // Bei einer Sechs oder Neun trifft ein Ende die eigene Linie.
             (7...19).contains { i in
@@ -163,7 +180,14 @@ public struct DigitReader: Sendable {
             if (digit == 6 || digit == 9) && !ink[0].hasLoopAtEnd { return .infinity }
             if digit == 1 && strokes[0].samples.allSatisfy({ $0.x == 0 }) {
                 // Die einfache Eins ohne Aufstrich muss fast senkrecht sein.
-                guard ink[0].samples.allSatisfy({ abs($0.x) <= 0.09 }) else { return .infinity }
+                // Ein enges Zickzack hat ebenfalls wenig Gesamtbreite,
+                // legt aber seitlich einen langen Weg zurück.
+                let samples = ink[0].samples
+                guard samples.allSatisfy({ abs($0.x) <= 0.09 }) else { return .infinity }
+                let sideways = zip(samples, samples.dropFirst()).reduce(0.0) { result, pair in
+                    result + abs(pair.0.x - pair.1.x)
+                }
+                guard sideways <= 0.52 else { return .infinity }
             }
             // Auch der am wenigsten passende Strich muss zur Ziffer gehören.
             // Höchstens drei Striche, also maximal sechs Reihenfolgen.

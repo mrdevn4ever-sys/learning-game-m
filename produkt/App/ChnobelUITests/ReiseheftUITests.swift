@@ -246,6 +246,35 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(result.exists)
     }
 
+    @MainActor func testBestaetigteLesartBleibtKeineOffeneFrage() {
+        let app = start()
+        tap("station-schreiben", in: app)
+        let feld = app.descendants(matching: .any).matching(identifier: "blatt-feld").firstMatch
+        let frage = app.staticTexts["blatt-vorschlag"]
+        let ergebnis = app.staticTexts["blatt-bestaetigt"]
+        XCTAssertTrue(feld.waitForExistence(timeout: 10))
+        let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+        let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        XCTAssertTrue(app.buttons["blatt-lesen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        for _ in 0..<2 {
+            tap("blatt-lesen", in: app)
+            XCTAssertTrue(frage.waitForExistence(timeout: 8))
+            XCTAssertEqual(frage.label, "Ich lese vielleicht 1. Stimmt das?")
+            XCTAssertFalse(ergebnis.exists)
+            tap("blatt-bestaetigen", in: app)
+            XCTAssertTrue(ergebnis.waitForExistence(timeout: 8))
+            XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 1 gewählt.")
+            XCTAssertTrue(frage.waitForNonExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+        }
+        tap("blatt-ziffer-5", in: app)
+        XCTAssertTrue(ergebnis.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(frage.exists)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 5 gewählt.")
+    }
+
     @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {
         let app = start()
         tap("station-schreiben", in: app)

@@ -146,6 +146,41 @@ struct SymbolReaderTests {
         }
     }
 
+    @Test func gekreuzteUndBeruehrendeBalkenSindKeinGleichheitszeichen() {
+        for abstand in [-2.0, 0.0, 0.5] {
+            let form: Drawing = [[(0,0),(80,15),(100,9)],[(0,28),(80,15 + abstand),(100,19)]]
+            for reihenfolge in [form, form.reversed().map { Array($0.reversed()) }] {
+                for faktor in [0.32, 0.75, 1.0, 2.0] {
+                    let feld = ink(reihenfolge, scale: faktor, offset: 227)
+                    #expect(reader.suggest(feld, expected: .digitsAndOperators) == nil)
+                }
+            }
+        }
+        // Die senkrechten Wertebereiche überlappen, die schrägen
+        // Geraden mit gemeinsamer Steigung bleiben aber getrennt.
+        let geneigt: Drawing = [[(0,0),(100,19)],[(0,18.5),(100,37.5)]]
+        #expect(reader.suggest(ink(geneigt), expected: .digitsAndOperators) == "=")
+    }
+
+    @Test func kleineBalkenSindAuchVerkleinertKeineDivisionspunkte() {
+        let strich: [(Double, Double)] = [(0,35),(100,35)]
+        let punkt: [(Double, Double)] = [(50,60)]
+        let varianten: Drawing = [[(45,10),(55,10)], [(45,5),(55,15)], [(45,10),(55,10),(45,10)]]
+        for oben in varianten {
+            let form: Drawing = [strich, oben, punkt]
+            for reihenfolge in [form, form.reversed().map { Array($0.reversed()) }] {
+                for faktor in [0.32, 0.75, 1.0, 2.0] {
+                    let feld = ink(reihenfolge, scale: faktor, offset: 227)
+                    #expect(reader.suggest(feld, expected: .digitsAndOperators) == nil)
+                }
+            }
+        }
+        let balken: Drawing = [strich, [(45,10),(55,10)], [(45,60),(55,60)]]
+        #expect(reader.suggest(ink(balken), expected: .digitsAndOperators) == nil)
+        let punkte: Drawing = [strich, [(50,10),(51,11)], punkt]
+        #expect(reader.suggest(ink(punkte), expected: .digitsAndOperators) == "÷")
+    }
+
     @Test func onlyPairedDotsBelongToDivision() {
         let dots: Drawing = [[(51,19)],[(50,83)]]
         for lines in [dots + bar, bar + dots, [dots[0]] + bar + [dots[1]]] {

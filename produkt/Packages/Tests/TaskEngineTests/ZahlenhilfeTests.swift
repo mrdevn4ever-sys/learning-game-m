@@ -102,8 +102,8 @@ struct ZahlenhilfeTests {
     @Test func gegenprobeMitKorrekturBleibtAufDiesenSchrittBegrenzt() throws {
         let h = try #require(Zahlenhilfe("415−9"))
         let s = try #require(h.schritte(.direkt)?.first)
-        for (eingabe, art, wert) in [("4’06", Zahlenhilfe.Hinweis.eingabe, 405), ("46", .stellenwert, 406),
-                                     ("460", .stellenwert, 406), ("424", .auftrag, 6), ("407", .rechnen, 8)] {
+        for (eingabe, art, wert) in [("4’06", Zahlenhilfe.Hinweis.eingabe, 405), ("46", .stellenwert, 307),
+                                     ("460", .stellenwert, 307), ("424", .auftrag, 6), ("407", .rechnen, 8)] {
             switch s.prüfen(eingabe) {
             case .passt: Issue.record("Falscher Wert übernommen")
             case .offen(let probe), .abweichung(_, let probe):
@@ -114,6 +114,38 @@ struct ZahlenhilfeTests {
             }
         }
         #expect(s.prüfen("406") == .passt("415 − 9 = 406"))
+    }
+
+    @Test func stellenvergleichVerraetAuchBeiMinusNichtDieGesuchteZahl() throws {
+        for (rechnung, falsch, ziel, anders) in [("415−9", "46", 406, 307), ("9−415", "−460", -406, 307),
+                                               ("300+7", "37", 307, 406), ("7−314", "−370", -307, 406)] {
+            let s = try #require(Zahlenhilfe(rechnung)?.schritte(.direkt)?.first)
+            guard case .abweichung(_, let probe) = s.prüfen(falsch) else {
+                Issue.record("Stellenwertfrage fehlt")
+                continue
+            }
+            #expect(probe.art == .stellenwert)
+            #expect(probe.prüfen(String(anders)) == true)
+            #expect(probe.prüfen(String(ziel)) == false && probe.prüfen(String(abs(ziel))) == false)
+            #expect(!probe.frage.contains(String(abs(ziel))) && !probe.erklärung.contains(String(abs(ziel))))
+            #expect(probe.prüfen("12.5") == nil)
+        }
+    }
+
+    @Test func fuehrendeNullenVomStellenblattBleibenOhneEinflussAufDenWert() throws {
+        let plus = try #require(Zahlenhilfe("2+2")?.schritte(.direkt)?.first)
+        let minus = try #require(Zahlenhilfe("2−6")?.schritte(.direkt)?.first)
+        for i in 0...14 {
+            let text = String(repeating: "0", count: i) + "4"
+            #expect(plus.prüfen(text) == .passt("2 + 2 = 4"))
+            #expect(minus.prüfen("−" + text) == .passt("2 − 6 = −4"))
+        }
+        for text in ["1234567890123", "0000000000000004", "0000000 04", "000000004,0", "−−004"] {
+            guard case .offen = plus.prüfen(text) else {
+                Issue.record("Unklare Zahl gewertet")
+                continue
+            }
+        }
     }
 
     @Test func nachbaraufgabenBleibenRechenbarUndVerschieden() throws {

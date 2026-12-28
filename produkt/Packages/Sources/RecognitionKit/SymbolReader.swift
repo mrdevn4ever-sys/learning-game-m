@@ -8,7 +8,7 @@ public struct SymbolReader: Sendable {
     public func suggest(_ input: StrokeInput, expected: ExpectedSymbols) -> String? {
         guard let marks = Self.marks(input) else { return nil }
         let (digit, erneut) = DigitReader().read(input)
-        if expected == .digitsAndOperators, let symbol = Self.operation(marks) {
+        if expected == .digitsAndOperators, let symbol = Self.operation(marks, original: input) {
             // Bei zwei möglichen Lesarten bleibt auch die Vorschau offen.
             return digit == nil ? symbol : nil
         }
@@ -17,7 +17,7 @@ public struct SymbolReader: Sendable {
         let geglaettet = StrokeInput(strokes: input.strokes.map(Self.gerade))
         if geglaettet != input {
             let eins = input.strokes.count == 2 && DigitReader().suggest(geglaettet) == 1
-            if expected == .digitsAndOperators, let neu = Self.marks(geglaettet), let symbol = Self.operation(neu) {
+            if expected == .digitsAndOperators, let neu = Self.marks(geglaettet), let symbol = Self.operation(neu, original: input) {
                 return eins ? nil : symbol
             }
             if eins { return "1" }
@@ -57,7 +57,7 @@ public struct SymbolReader: Sendable {
         }
         if expected == .digitsAndOperators, linien != input.strokes {
             let geraden = StrokeInput(strokes: linien.map(gerade))
-            if let neu = marks(geraden), let symbol = operation(neu) {
+            if let neu = marks(geraden), let symbol = operation(neu, original: input) {
                 return lesart == nil ? symbol : nil
             }
         }
@@ -175,7 +175,7 @@ public struct SymbolReader: Sendable {
         return marks
     }
 
-    private static func operation(_ marks: [Mark]) -> String? {
+    private static func operation(_ marks: [Mark], original: StrokeInput) -> String? {
         switch marks.count {
         case 1:
             return marks[0].horizontal ? "−" : nil
@@ -183,7 +183,16 @@ public struct SymbolReader: Sendable {
             let a = marks[0], b = marks[1]
             guard a.straight, b.straight else { return nil }
             if a.horizontal && b.horizontal {
-                return a.formsEquals(with: b) ? "=" : nil
+                guard a.formsEquals(with: b) else { return nil }
+                // Auch nach dem Glätten müssen die beiden ursprünglichen
+                // Spuren getrennt bleiben. Gemeinsame Neigung herausrechnen.
+                let slope = (a.dy / a.dx + b.dy / b.dx) / 2
+                let upper = a.y < b.y ? 0 : 1
+                let pivot = a.x
+                func level(_ p: StrokePoint) -> Double { p.y - slope * (p.x - pivot) }
+                let lowerEdge = original.strokes[upper].reduce(-Double.infinity) { max($0, level($1)) }
+                let upperEdge = original.strokes[1 - upper].reduce(Double.infinity) { min($0, level($1)) }
+                return upperEdge - lowerEdge > 0.02 * max(a.length, b.length) ? "=" : nil
             }
             guard a.crossesNearMiddle(of: b) else { return nil }
             if (a.horizontal && b.vertical) || (a.vertical && b.horizontal) { return "+" }
@@ -191,9 +200,11 @@ public struct SymbolReader: Sendable {
             return nil
         case 3:
             guard let index = marks.firstIndex(where: { $0.horizontal }) else { return nil }
-            var marks = marks
-            let bar = marks.remove(at: index)
-            return bar.hasDivisionDots(marks[0], marks[1]) ? "÷" : nil
+            let bar = marks[index]
+            let dots = marks.indices.filter { $0 != index }
+            guard bar.hasDivisionDots(marks[dots[0]], marks[dots[1]]),
+                  dots.allSatisfy({ bar.compactDot(original.strokes[$0]) }) else { return nil }
+            return "÷"
         default:
             return nil
         }
@@ -261,6 +272,30 @@ public struct SymbolReader: Sendable {
             let u = other.x - x, v = other.y - y
             return abs(u * other.dy - v * other.dx) <= 0.25 * area &&
                 abs(u * dy - v * dx) <= 0.25 * area
+        }
+
+        // Die Mindestlänge für einen Rechenstrich ist absolut. Eine
+        // verkleinerte Linie wird dadurch noch nicht zum Divisionspunkt.
+        // Für die Form zählt die Breite relativ zum Balken. Auch ein
+        // Hin- und Rückstrich kann dieselben beiden Endpunkte haben.
+        func compactDot(_ points: [StrokePoint]) -> Bool {
+            guard let first = points.first else { return false }
+            var left = first, right = first, top = first, bottom = first
+            for p in points {
+                if p.x < left.x { left = p }
+                if p.x > right.x { right = p }
+                if p.y < top.y { top = p }
+                if p.y > bottom.y { bottom = p }
+            }
+            let wide = right.x - left.x >= bottom.y - top.y
+            let start = wide ? left : top
+            let end = wide ? right : bottom
+            let u = end.x - start.x, v = end.y - start.y
+            let squared = u * u + v * v
+            if squared <= 0.0025 * length * length { return true }
+            return points.contains { p in
+                abs((p.x - start.x) * v - (p.y - start.y) * u) > 0.15 * squared
+            }
         }
 
         func hasDivisionDots(_ a: Mark, _ b: Mark) -> Bool {

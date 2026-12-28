@@ -38,7 +38,11 @@ public struct Zahlenhilfe: Equatable, Sendable {
         guard let erstes = teile.first, !erstes.isEmpty,
               teile.count == 1 || (erstes.count <= 3 && teile.dropFirst().allSatisfy { $0.count == 3 }) else { return nil }
         let ziffern = teile.joined()
-        guard ziffern.utf8.count <= 12, ziffern.utf8.allSatisfy({ (48...57).contains($0) }),
+        // Das Antwortblatt hat bis zu 15 Felder für Ziffern. Führende
+        // Nullen ändern den Wert nicht. Operanden behalten ihre Grenze.
+        guard ziffern.utf8.count <= (vorzeichen ? 15 : 12),
+              ziffern.drop(while: { $0 == "0" }).utf8.count <= 12,
+              ziffern.utf8.allSatisfy({ (48...57).contains($0) }),
               let wert = Int(ziffern) else { return nil }
         return negativ ? -wert : wert
     }
@@ -203,8 +207,13 @@ public struct Zahlenhilfe: Equatable, Sendable {
                                   erklärung: "Drei Paare verbrauchen 6 Steine. Einer bleibt übrig.", soll: 3)
                 }
             } else if e.sorted() == s.sorted() || e != s && e.filter({ $0 != "0" }) == s.filter({ $0 != "0" }) {
-                probe = Probe(art: .stellenwert, frage: "Welchen Wert haben 4 Hunderter, kein Zehner und 6 Einer zusammen?",
-                              erklärung: "400 + 0 + 6 = 406. Auch ohne Zehner braucht es die Null in der Mitte.", soll: 406)
+                if soll.magnitude == 406 {
+                    probe = Probe(art: .stellenwert, frage: "Welche Zahl hat 3 Hunderter, keinen Zehner und 7 Einer?",
+                                  erklärung: "300 + 0 + 7 = 307. Die Null hält den Platz für die Zehner frei.", soll: 307)
+                } else {
+                    probe = Probe(art: .stellenwert, frage: "Welchen Wert haben 4 Hunderter, kein Zehner und 6 Einer zusammen?",
+                                  erklärung: "400 + 0 + 6 = 406. Auch ohne Zehner braucht es die Null in der Mitte.", soll: 406)
+                }
             } else {
                 switch art {
                 case .plus:

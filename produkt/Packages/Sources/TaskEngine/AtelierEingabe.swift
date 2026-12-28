@@ -13,9 +13,11 @@ extension Matheatelier.Format {
             return Self.geld(text)
         case .hundertstel(let einheit), .zahl(let einheit):
             let zahl = Self.ohneEinheit(text, Self.schreibweisen(einheit)) ?? text
-            guard let wert = Self.dezimal(zahl) else { return nil }
-            if case .zahl = self { return wert % 100 == 0 ? wert / 100 : nil }
-            return wert
+            if case .zahl = self {
+                guard let wert = Self.dezimal(zahl), wert % 100 == 0 else { return nil }
+                return wert / 100
+            }
+            return Self.dezimal(zahl, mass: true)
         }
     }
 
@@ -58,11 +60,15 @@ extension Matheatelier.Format {
     }
 
     /// Rechnet ausschliesslich in ganzen Hundertsteln.
-    private static func dezimal(_ text: String) -> Int? {
+    private static func dezimal(_ text: String, mass: Bool = false) -> Int? {
         let teile = text.split(omittingEmptySubsequences: false) { $0 == "," || $0 == "." }
         guard (1...2).contains(teile.count), let vor = ganz(teile[0]) else { return nil }
         if teile.count == 1 { return vor * 100 }
-        guard let nach = ziffern(teile[1], bis: 2) else { return nil }
+        // Das Massblatt hat neun Nachkommastellen. Nur wenn alle
+        // weiteren Stellen null sind, ist der Wert exakt darstellbar.
+        let rest = teile[1].dropFirst(2)
+        guard rest.isEmpty || (mass && teile[1].utf8.count <= 9 && rest.allSatisfy({ $0 == "0" })),
+              let nach = ziffern(teile[1].prefix(2), bis: 2) else { return nil }
         return vor * 100 + (teile[1].count == 1 ? nach * 10 : nach)
     }
 
