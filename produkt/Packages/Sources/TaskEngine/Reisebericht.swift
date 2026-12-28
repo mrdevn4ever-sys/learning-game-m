@@ -56,7 +56,7 @@ public extension Lernreise {
             case .tage: tagesheft.blätter.count
             case .kurz: kurzberichte.count
             case .sprachen: sprache.einträge.count
-            case .stationen: stationen.belege.count
+            case .stationen: stationen.belege.count + mathejournal.einträge.count
             case .medien: laborjournal.belege.count
             case .wege: zieljournal.belege.count
             case .plättchen: legeeinträge.count
@@ -94,7 +94,7 @@ public extension Lernreise {
         }
         let freie = kurzberichte
         let reisen = album.ausflüge.compactMap(\.bericht)
-        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && mathejournal.einträge.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -170,6 +170,15 @@ public extension Lernreise {
             for b in stationen.belege {
                 let zeit = b.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(b.zeit)))
                 zeilen += ["", zeit, b.bericht]
+            }
+        }
+        if teile.contains(.stationen), !mathejournal.einträge.isEmpty {
+            zeilen += ["", "Mathe vertiefen · abgeschlossene Aufgabenpaare",
+                       "Selbstauskünfte und geöffnete Hilfen. Keine Prüfung der eigenen Wege. Die Pause bezieht sich auf die Gerätezeit beim Start."]
+            for e in mathejournal.einträge {
+                let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
+                zeilen.append(zeit + " · " + e.rückblick)
+                if let b = Mathevertiefung.finden(e.blatt.id.code) { zeilen.append(b.grenze) }
             }
         }
         if teile.contains(.medien), !laborjournal.belege.isEmpty {

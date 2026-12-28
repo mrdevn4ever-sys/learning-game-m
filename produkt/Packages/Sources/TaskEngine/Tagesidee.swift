@@ -124,6 +124,23 @@ public extension Lernreise {
                     }
                 default: continue
                 }
+            case .mathepaarV1(let id, .abschliessen):
+                guard id.kanton == kanton, let ziele = nachCode[id.code],
+                      let b = mathejournal.letzter(kanton, id.code)?.blatt, b.id == id,
+                      let erste = b.erste.blick, let zweite = b.zweite?.blick else { continue }
+                let sicher = erste == .passend && zweite == .passend
+                let frei = b.erste.hilfen == 0 && b.zweite?.hilfen == 0
+                let weiter = sicher && frei
+                let text: String
+                if !sicher {
+                    text = "Bei «Mathe vertiefen» warst du nach eigener Angabe noch unsicher. "
+                        + (zweite == .passend ? erste : zweite).impuls
+                } else if !frei {
+                    text = "Bei «Mathe vertiefen» passten für dich beide Wege. Du hast eine Hilfe geöffnet. Versuche ein kleines Beispiel ohne Tipp."
+                } else {
+                    text = "Bei «Mathe vertiefen» passten für dich beide Wege ohne geöffnete Hilfen. Probiere eine Knacknuss."
+                }
+                for ziel in ziele { infos[ziel] = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, text, nr) }
             case .stationV1(let id, let s):
                 guard id.kanton == kanton, let ziele = nachCode[id.code],
                       let b = stationen.letzter(kanton, id.code), b.id == id,

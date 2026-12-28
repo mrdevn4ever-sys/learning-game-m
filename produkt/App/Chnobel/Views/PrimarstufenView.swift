@@ -457,6 +457,15 @@ private struct Stufenfund: View {
                     Text("In einer anderen Situation").font(.subheadline.bold())
                     Text(s.wechsel)
                     Text(s.grenze).font(.callout)
+                    if let b = Mathevertiefung.finden(s.code) {
+                        DisclosureGroup("Mathe vertiefen · zwei weitere Aufgaben") {
+                            Text(b.ziel).bold()
+                            Text(b.auftrag)
+                            Text(b.wechsel)
+                            Text(b.grenze).font(.callout)
+                            Text("Unter «Mathe vertiefen» findest du zu beiden Aufgaben Hilfen und einen Lösungsweg.")
+                        }.accessibilityIdentifier("stufe-mathepaar")
+                    }
                     Text("Wähle in der Lernreise die \(s.klasse). Klasse und das Fach \(s.fach.titel). Suche in den Stationen nach \(fund.id).")
                     Text("Ausgabe \(z.ausgabe) · Abruf 27.12.2026").font(.footnote)
                     Text("PDF-Blatt " + z.seiten.map { String($0) }.joined(separator: ", "))

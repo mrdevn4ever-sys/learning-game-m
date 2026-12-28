@@ -361,7 +361,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .ziel, .station, .labor: einstieg = stelle
+        case .ziel, .station, .mathepaar, .labor: einstieg = stelle
         }
     }
 
@@ -376,6 +376,9 @@ struct LernreiseView: View {
         case .ziel(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startkennung: id) { senden($0, aus: stelle) }
+        case .mathepaar(let id):
+            StationenView(fach: .mathematik, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          startpaar: id) { senden($0, aus: stelle) }
         case .station(let id, let fach):
             StationenView(fach: fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startkennung: id) { senden($0, aus: stelle) }
@@ -841,6 +844,19 @@ struct LernreiseView: View {
                         Text(e.bericht)
                     }
                 }
+            }
+            if !heft.mathejournal.einträge.isEmpty {
+                DisclosureGroup("Mathe vertiefen · \(heft.mathejournal.einträge.count) Aufgabenpaare") {
+                    Text("Die letzten 20 Vergleiche. Die Aussagen stammen vom Kind. Die App kennt die geöffneten Hilfen, prüft aber keine eigenen Rechnungen oder Zeichnungen. Die Pause richtet sich nach der Gerätezeit beim Start. Die Auswahl «Lernstationen» im Bericht enthält die abgeschlossenen Paare.")
+                    ForEach(Array(heft.mathejournal.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
+                        if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
+                        if let b = Mathevertiefung.finden(e.blatt.id.code) {
+                            Text(b.ziel).bold()
+                            Text(e.rückblick)
+                            Text(b.grenze).font(.callout)
+                        }
+                    }
+                }.accessibilityIdentifier("eltern-mathepaar")
             }
             if !heft.stationen.belege.isEmpty {
                 DisclosureGroup("Lernstationen · \(heft.stationen.belege.count) bestätigte Antworten") {

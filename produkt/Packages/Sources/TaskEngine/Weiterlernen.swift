@@ -10,6 +10,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case ziel(Zielkennung)
         case frei(Freiheft.Kennung)
         case jahr(Jahresmappe.Kennung)
+        case mathepaar(Mathejournal.Kennung)
         case station(Stationsjournal.Kennung, Reisefach)
         case labor(String, Int)
     }
@@ -29,6 +30,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case .ziel(let k): "ziel-\(k.ziel)-\(k.teil.rawValue)-\(k.nummer)"
         case .frei(let k): "frei-" + k.id
         case .jahr(let k): "jahr-" + k.id
+        case .mathepaar(let k): "mathepaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .station(let k, _): "station-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .labor(let id, let n): "labor-\(kanton.rawValue)-\(id)-\(n)"
         }
@@ -41,6 +43,7 @@ enum Unterbruch: Hashable, Sendable {
     case runde(Int), tag(Reisekanton, Int), bild(Reisekanton, Int)
     case ausflug(Reisekanton, Int)
     case ziel(Zielkennung), frei(Reisekanton, String), jahr(Reisekanton, String)
+    case mathepaar(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
 }
 
@@ -90,6 +93,10 @@ extension Lernreise {
             unterbrüche[.frei(kanton, id.ziel)] = freistelle(id)
         case .jahresauftragV1(let id, _):
             unterbrüche[.jahr(kanton, id.aufgabe)] = jahresstelle(id)
+        case .mathepaarV1(let id, _):
+            unterbrüche[.mathepaar(kanton, id.code)] = mathejournal.blatt(kanton, id.code).map {
+                stelle(.mathepaar($0.id), "Mathe vertiefen · " + (Lernstation.finden(id.code)?.titel ?? id.code), $0.hinweis)
+            }
         case .stationV1(let id, _):
             unterbrüche[.station(kanton, id.code)] = stationsstelle(id)
         case .medienlaborV1(let id, let nr, _):

@@ -9,6 +9,9 @@ struct StationenView: View {
     let verfügbar: Bool
     var startcode: String? = nil
     var startkennung: Stationsjournal.Kennung? = nil
+    var startpaar: Mathejournal.Kennung? = nil
+    @State private var paarcode: String?
+    @State private var paare = false
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var vorgemerkt: Stationsjournal.Kennung?
@@ -55,7 +58,12 @@ struct StationenView: View {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse die Stationen und lade dein Heft erneut."))
                 } else if let themen {
-                    if themen.isEmpty {
+                    if fach == .mathematik, let c = paarcode,
+                       let s = themen.first(where: { $0.code == c }),
+                       let aufgaben = Mathevertiefung.finden(c) {
+                        MathepaarView(s: s, inhalt: aufgaben, journal: heft.mathejournal, k: kanton,
+                                     senden: senden).id(c)
+                    } else if themen.isEmpty {
                         Text("Die Lernstationen konnten nicht geladen werden. Die übrigen Aufgaben bleiben verfügbar.")
                     } else {
                         TimelineView(.periodic(from: .now, by: 60)) { zeit in
@@ -70,7 +78,13 @@ struct StationenView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { verlassen(.schliessen) }.disabled(schreibtHeft).accessibilityIdentifier("station-schliessen")
                 }
-                if seite != nil {
+                if paarcode != nil || paare {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(paarcode == nil ? "Stationen" : "Zur Auswahl") {
+                            if paarcode != nil { paarcode = nil } else { paare = false }
+                        }.accessibilityIdentifier("mathepaar-liste")
+                    }
+                } else if seite != nil {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Alle Stationen") { verlassen(.liste) }.disabled(schreibtHeft).accessibilityIdentifier("station-liste")
                     }
@@ -83,7 +97,12 @@ struct StationenView: View {
             let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
             guard !Task.isCancelled, kanton == ort, heft.stufe == klasse, fach == bereich else { return }
             themen = daten
-            if let nr = startkennung {
+            if let nr = startpaar, fach == .mathematik, nr.kanton == ort,
+               daten.contains(where: { $0.code == nr.code }),
+               heft.mathejournal.blatt(ort, nr.code)?.id == nr {
+                paare = true
+                paarcode = nr.code
+            } else if let nr = startkennung {
                 fortsetzen(nr, in: daten)
             } else if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
                 öffnen(ziel)
@@ -249,12 +268,20 @@ struct StationenView: View {
     }
 
     private func übersicht(_ alle: [Lernstation], _ jetzt: Int64) -> some View {
-        let liste = alle.filter { (bereich.isEmpty || $0.bereich == bereich) && $0.enthält(suche) }
+        let liste = alle.filter { s in
+            guard bereich.isEmpty || s.bereich == bereich else { return false }
+            if s.enthält(suche) { return true }
+            guard paare, let b = Mathevertiefung.finden(s.code) else { return false }
+            return [b.ziel, b.auftrag, b.wechsel].contains { $0.localizedStandardContains(suche) }
+        }
         let gruppen = Set(alle.map(\.bereich)).sorted()
         let fällig = journal.wiederholen(liste, kanton: kanton, jetzt: jetzt)
         return List {
             Section {
-                if let s = journal.vorschlag(liste, kanton, jetzt: jetzt) {
+                if paare {
+                    Text("Mathe vertiefen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text("Wähle zwei Aufgaben zum selben Thema. Nach einer Pause kannst du sie noch einmal lösen.")
+                } else if let s = journal.vorschlag(liste, kanton, jetzt: jetzt) {
                     Button {
                         öffnen(s)
                     } label: {
@@ -266,7 +293,7 @@ struct StationenView: View {
                         }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 8)
                     }.accessibilityIdentifier("station-vorschlag")
                 }
-                Text("Ein Vorschlag für dich. Du darfst auch selbst wählen und jederzeit pausieren.")
+                if !paare { Text("Ein Vorschlag für dich. Du darfst auch selbst wählen und jederzeit pausieren.") }
                 TextField("Thema, Titel oder Code suchen", text: $suche)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
                     .focused($sucht).submitLabel(.search)
@@ -277,10 +304,27 @@ struct StationenView: View {
                     Text("Alles").tag("")
                     ForEach(gruppen, id: \.self) { g in Text(g).tag(g) }
                 }
-                if liste.count == 1, let treffer = liste.first { rückblickknopf(treffer) }
+                if fach == .mathematik && !paare {
+                    Button {
+                        sucht = false
+                        paare = true
+                    } label: {
+                        Label("Mathe vertiefen · \(liste.count) Aufgabenpaare", systemImage: "rectangle.stack")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("mathepaar-katalog")
+                    let anzahl = liste.filter { heft.mathejournal.fällig(kanton, $0.code, jetzt: jetzt) }.count
+                    if anzahl > 0 { Text("Nach der Pause wieder bereit · \(anzahl)") }
+                }
+                if !paare, liste.count == 1, let treffer = liste.first { rückblickknopf(treffer) }
                 if liste.isEmpty { Text("Kein Treffer. Versuche ein einzelnes Wort oder wähle «Alles».") }
             } header: { Text("\(kanton.rawValue) · \(heft.stufe). Klasse") }
-            if !fällig.isEmpty {
+            if paare {
+                Matheauswahl(liste: liste, journal: heft.mathejournal, k: kanton, jetzt: jetzt) {
+                    sucht = false
+                    paarcode = $0
+                }
+            }
+            if !paare && !fällig.isEmpty {
                 Section("Jetzt wiederholen · \(fällig.count)") {
                     Text("Hier stehen bekannte Fragen aus deiner Auswahl. Der älteste Termin kommt zuerst.").font(.callout)
                     ForEach(fällig.prefix(3)) { s in
@@ -419,7 +463,7 @@ struct StationenView: View {
                     Text("Das Heft merkt sich Tonstart, geöffnete Lesefassungen und Wortkarten in einer Station. Der Wortschatz enthält auch Ausdrücke aus früheren Klassen.").font(.callout)
                 }
             }
-            ForEach(gruppen, id: \.self) { g in
+            ForEach(paare ? [] : gruppen, id: \.self) { g in
                 let passend = liste.filter { $0.bereich == g }
                 if !passend.isEmpty {
                     Section(g) {
@@ -444,11 +488,17 @@ struct StationenView: View {
                     }
                 }
             }
-            Section {
-                Text("Die Geräteuhr erinnert dich nach einem oder drei Tagen an bekannte Fragen. Bei einem unsicheren Zeitpunkt entscheidest du selbst.")
-                Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Bei der zweiten Aufgabe bleiben Arbeitsform, geöffnete Hilfen, Vergleich und freiwillige Einschätzung im Heft. Deine Eingabe in die Kontrollfrage und Zeichnungen bleiben nur im Blatt. Lass persönliche Angaben weg.")
-                if fach == .deutsch {
-                    Text("Das Heft unterscheidet Tonstart und Lesefassung. Im Schreibheft kannst du einen eigenen Text separat sichern.")
+            if paare {
+                Section {
+                    Text("Das Heft merkt sich deine Schritte, Hilfen und Einschätzungen. Deine Zeichnung und dein Text verschwinden beim Wechsel der Aufgabe oder beim Verlassen. Persönliche Angaben gehören hier nicht hinein.")
+                }
+            } else {
+                Section {
+                    Text("Die Geräteuhr erinnert dich nach einem oder drei Tagen an bekannte Fragen. Bei einem unsicheren Zeitpunkt entscheidest du selbst.")
+                    Text("Das Heft merkt sich offene Stationen, Hilfen, Vorlesewünsche, das Öffnen von Material und das Ergebnis bestätigter Antworten. Bei der zweiten Aufgabe bleiben Arbeitsform, geöffnete Hilfen, Vergleich und freiwillige Einschätzung im Heft. Deine Eingabe in die Kontrollfrage und Zeichnungen bleiben nur im Blatt. Lass persönliche Angaben weg.")
+                    if fach == .deutsch {
+                        Text("Das Heft unterscheidet Tonstart und Lesefassung. Im Schreibheft kannst du einen eigenen Text separat sichern.")
+                    }
                 }
             }
         }.scrollDismissesKeyboard(.interactively)
@@ -1320,5 +1370,183 @@ private extension Stationsblatt {
         }
         Button("Ohne Einschätzung abschliessen") { eintragen(arbeit, .ohneAngabe) }
             .accessibilityIdentifier("eigen-fertig")
+    }
+}
+
+@MainActor
+private struct Matheauswahl: View {
+    let liste: [Lernstation]
+    let journal: Mathejournal
+    let k: Reisekanton
+    let jetzt: Int64
+    let öffnen: (String) -> Void
+
+    var body: some View {
+        let offen = liste.filter { journal.blatt(k, $0.code) != nil }
+        let fällig = liste.filter { journal.fällig(k, $0.code, jetzt: jetzt) }.sorted {
+            (journal.termin(k, $0.code, jetzt: jetzt) ?? 0) < (journal.termin(k, $1.code, jetzt: jetzt) ?? 0)
+        }
+        let andere = liste.filter { journal.blatt(k, $0.code) == nil && !journal.fällig(k, $0.code, jetzt: jetzt) }
+        gruppe("Hier warst du", offen)
+        gruppe("Nach der Pause", fällig)
+        ForEach(Set(andere.map(\.bereich)).sorted(), id: \.self) { name in
+            gruppe(name, andere.filter { $0.bereich == name })
+        }
+    }
+
+    @ViewBuilder private func gruppe(_ titel: String, _ reihe: [Lernstation]) -> some View {
+        if !reihe.isEmpty {
+            Section(titel) {
+                ForEach(reihe) { s in
+                    if let b = Mathevertiefung.finden(s.code) {
+                        Button { öffnen(s.code) } label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(b.ziel).font(.headline)
+                                Text(s.code + " · " + s.titel).font(.callout).foregroundStyle(.secondary)
+                                if let alt = journal.blatt(k, s.code) { Text(alt.hinweis) }
+                                else if let termin = journal.termin(k, s.code, jetzt: jetzt) {
+                                    Text(termin <= jetzt ? "Noch einmal lösen" : "Noch einmal ab " +
+                                        Date(timeIntervalSince1970: TimeInterval(termin)).formatted(date: .abbreviated, time: .shortened))
+                                }
+                            }.frame(minHeight: 44).padding(.vertical, 6)
+                        }.accessibilityIdentifier("mathepaar-" + s.code)
+                    } else { Text("Aufgaben zu " + s.code + " konnten nicht geladen werden.") }
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+private struct MathepaarView: View {
+    let s: Lernstation
+    let inhalt: Mathevertiefung
+    let journal: Mathejournal
+    let k: Reisekanton
+    let senden: (Lernreise.Aktion) -> Void
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(inhalt.ziel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($fokus, equals: "anfang").id("anfang")
+                    Text(s.bereich + " · " + s.code).font(.callout).foregroundStyle(.secondary)
+                    if let b = journal.blatt(k, s.code) {
+                        arbeit(b)
+                    } else {
+                        einstieg
+                    }
+                }.buttonStyle(.bordered).controlSize(.large)
+                    .frame(maxWidth: 680, alignment: .leading).padding()
+                    .frame(maxWidth: .infinity)
+            }.scrollDismissesKeyboard(.interactively)
+                .onChange(of: journal.blatt(k, s.code)) { alt, neu in
+                    var ziel = "anfang"
+                    if let neu, alt?.id.nummer == neu.id.nummer, (alt?.zweite == nil) == (neu.zweite == nil) {
+                        ziel = neu.aktuell.versuch != nil && (neu.aktuell.blick != nil || !neu.aktuell.verglichen)
+                            ? "wahl" : "text-\(neu.texte(inhalt).count - 1)"
+                    }
+                    proxy.scrollTo(ziel, anchor: .top)
+                    fokus = ziel
+                }
+        }
+    }
+
+    @ViewBuilder private var einstieg: some View {
+        if let alt = journal.letzter(k, s.code) {
+            Text("Beide Wege verglichen").font(.headline).accessibilityIdentifier("mathepaar-fertig")
+            Text(alt.rückblick)
+            if let t = journal.termin(k, s.code, jetzt: Int64(Date().timeIntervalSince1970)) {
+                Text("Vorschlag für die nächste Übung ab " +
+                     Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .shortened))
+            } else { Text("Der Zeitpunkt ist unklar. Wähle selbst, wann du wieder üben willst.") }
+            Text("Es sind dieselben Aufgaben. Probiere es noch einmal, ohne den Weg nachzuschauen.")
+        }
+        Text("Zeige deinen Weg auf Papier, auf dem Bildschirm oder mit Worten. Du vergleichst ihn selbst. Es gibt keine Note.")
+        Text("Das Heft behält deine Auswahl und die geöffneten Hilfen. Text und Zeichnung verschwinden beim Wechsel oder beim Verlassen.").font(.callout)
+        Button(journal.letzter(k, s.code) == nil ? "Erste Aufgabe starten" : "Noch einmal üben") {
+            senden(.mathepaarV1(journal.nächste(k, s.code), .beginnen))
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("mathepaar-start")
+    }
+
+    @ViewBuilder private func arbeit(_ b: Mathejournal.Blatt) -> some View {
+        let texte = b.texte(inhalt)
+        let teil = b.aktuell
+        let nummer = b.zweite == nil ? 1 : 2
+        Text("Aufgabe \(nummer) von 2").font(.headline)
+        ProgressView(value: Double(nummer - 1) + (teil.blick == nil ? 0 : 1), total: 2)
+            .accessibilityLabel("Verglichene Aufgaben")
+        ForEach(Array(texte.enumerated()), id: \.offset) { i, t in
+            let vergleich = teil.verglichen && i == texte.count - 1
+            let titel = vergleich ? "Ein möglicher Weg" : (i == 0 ? "Deine Aufgabe" : "Hilfe \(i)")
+            VStack(alignment: .leading, spacing: 10) {
+                Label(titel, systemImage: vergleich ? "arrow.left.arrow.right" : (i == 0 ? "pencil" : "lightbulb"))
+                    .font(.headline)
+                Text(t).fixedSize(horizontal: false, vertical: true)
+            }.frame(maxWidth: .infinity, alignment: .leading).padding()
+                .background((vergleich ? Color.green : Color.blue).opacity(0.11), in: RoundedRectangle(cornerRadius: 18))
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier(vergleich ? "mathepaar-weg" : "mathepaar-text-\(i)")
+                .accessibilityFocused($fokus, equals: "text-\(i)").id("text-\(i)")
+        }
+        Zielton(text: texte.joined(separator: "\n"), fach: .mathematik, freigegeben: true,
+                kennung: "mathepaar-ton") {}
+        Matheentwurf(code: s.code, gesperrt: teil.verglichen).id(nummer)
+        entscheidung(b, teil)
+    }
+
+    @ViewBuilder private func entscheidung(_ b: Mathejournal.Blatt, _ t: Mathejournal.Teil) -> some View {
+        if let blick = t.blick {
+            Text(blick.titel).font(.headline).accessibilityFocused($fokus, equals: "wahl").id("wahl")
+            Text(blick.impuls)
+            if b.zweite == nil {
+                Text("Dein Entwurf verschwindet bei der nächsten Aufgabe.").font(.callout)
+                knopf("Zur zweiten Aufgabe", "wechsel", b.id, .wechseln)
+            } else {
+                Text("Beide Einschätzungen bleiben im Heft. Dein Entwurf verschwindet.").font(.callout)
+                knopf("Vergleich abschliessen", "abschluss", b.id, .abschliessen)
+            }
+        } else if t.verglichen {
+            Text("Was passt zu deinem Weg? Auch andere Wege können stimmen.").font(.headline)
+            ForEach(t.möglich, id: \.rawValue) { blick in
+                knopf(blick.titel, blick.rawValue, b.id, .einschätzen(blick))
+            }
+        } else if let versuch = t.versuch {
+            Text(versuch.titel).font(.headline).accessibilityFocused($fokus, equals: "wahl").id("wahl")
+            knopf("Beispiel öffnen und vergleichen", "vergleich", b.id, .vergleichen)
+            knopf("Meinen Versuch ändern", "aendern", b.id, .ändern)
+        } else {
+            if t.hilfen < 2 {
+                let zweite = b.zweite == nil ? "Zeig mir den ersten Schritt" : "Zeig mir das erste Beispiel"
+                knopf(t.hilfen == 0 ? "Gib mir einen Tipp" : zweite,
+                      "hilfe-\(t.hilfen + 1)", b.id, .hilfe)
+            }
+            Text("Wie hast du es versucht?").font(.headline)
+            knopf(Mathejournal.Versuch.aufgeschrieben.titel, "papier", b.id, .versuch(.aufgeschrieben))
+            knopf(Mathejournal.Versuch.erklärt.titel, "laut", b.id, .versuch(.erklärt))
+            knopf(Mathejournal.Versuch.offen.titel, "offen", b.id, .versuch(.offen))
+        }
+    }
+
+    private func knopf(_ titel: String, _ name: String, _ id: Mathejournal.Kennung,
+                       _ schritt: Mathejournal.Schritt) -> some View {
+        Button { senden(.mathepaarV1(id, schritt)) } label: {
+            Text(titel).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: 44)
+        }.accessibilityIdentifier("mathepaar-" + name)
+    }
+}
+
+@MainActor
+private struct Matheentwurf: View {
+    let code: String
+    let gesperrt: Bool
+    @State private var notiz = Lernnotiz()
+    var body: some View {
+        DisclosureGroup("Mit einem Werkzeug ausprobieren") {
+            MathematerialView(code: code)
+        }
+        Lernentwurf(notiz: $notiz, mitSchreibknopf: false, schreibgeschützt: gesperrt)
     }
 }
