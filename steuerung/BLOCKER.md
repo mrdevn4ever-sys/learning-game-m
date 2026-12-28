@@ -1,5 +1,19 @@
 # Blocker
 
+## Entwicklungsstand 9c62e00 am 28. Dezember 2026
+
+[Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Abnahme](../docs/lehrplan/abnahme.md) · [Jahresaufträge](../docs/lehrplan/jahresaufgaben.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-9c62e00.md)
+
+### Geräte und Unterricht
+
+Der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347333511) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die Diagnose umfasst neun Gruppen mit 203 UI-Fällen und 46 nativen Speicher- und Tonfällen. Der Plan berücksichtigt 34 frühere Fehlermethoden und drei Unterbrechungen. [Zwei inzwischen beendete Läufe](../docs/lehrplan/ipad-zeitwerte-120.json) erhöhen die Nachprüfung auf 37 Fehlermethoden und fünf Unterbrechungen. Auch diese sind in den [neun Gruppen](../docs/lehrplan/geraetecheck.md) enthalten. Ohne Ergebnis für diesen Stand bleibt die Geräteprüfung offen. Der [vorherige wartende Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52341384424) wurde in derselben Diagnosegruppe von GitHub abgelöst. Er liefert keinen Erfolgsnachweis. Die neuen [Prüfungen im Paket](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52346097197/job/161901483807) decken unter anderem die Übergänge zwischen Aufgaben, den Wiedereinstieg und die Zuordnungen ab. Für das Vorlesen, die tatsächlich sichtbaren Darstellungen, VoiceOver, Handschrift, Datenschutz und die fachliche Tiefe der Aufträge fehlen unabhängige Belege.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen der ursprünglichen CI](../docs/lehrplan/betriebsnachweis-9c62e00.md) bestanden. Zwei Prüfungen erwarten frühere Quelldateien und eine die ursprüngliche Änderungsliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-9c62e00.json) ergab 281, 261 und 250 weitere Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Gerätelauf](../docs/adr/0012-geraeteproben-und-lernheft.md) bleiben offen. Die alten Prüfvorgaben gelten unverändert.
+
+Die Zweigübersicht hat vier Pflichtprüfungen für main bestätigt. Der verfügbare GitHub-Zugriff gestattet hier keine Liste der konfigurierten Schlüssel für release-internal. Ihr Fehlen ist damit ebenfalls nicht belegt. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für 9c62e00 vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand 13b8aa2 am 28. Dezember 2026
 
 [Produkt 13b8aa2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13b8aa23ba80c0f9e151262c40caf990eb659d24) · [Abnahme](../docs/lehrplan/abnahme.md) · [Termine](../docs/lehrplan/uebungszeiten.md)

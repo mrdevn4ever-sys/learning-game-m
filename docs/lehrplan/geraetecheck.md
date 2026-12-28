@@ -459,3 +459,51 @@ Der [nachträglich eingetroffene Mac-Lauf für c70145f](https://github.com/mrdev
 | 8 | 23 | 4 | 4 | 0 |
 | 9 | 22 | 4 | 5 | 0 |
 | Gesamt | 201 | 46 | 34 | 3 |
+
+## Jahresaufträge und Wiederaufnahme · 9c62e00
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Zuordnung der 249 Fälle](ipadfolgen-9c62e00.json) · [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347333511) · [Paketvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52346097197/job/161901483807). Die Aufteilung ist geprüft. Für die Ausführung gibt es hier noch kein positives Ergebnis.
+
+1. Mathematik 1, Post in zwei Farben. Vier Karten wählen und bestätigen. Nach der Einschätzung die Rückschau öffnen. Als eigene Wahl müssen vier, als passende Lösung drei Karten zu sehen sein. Nach dem Schliessen müssen zuerst der Hinweis und erst auf Wunsch das Beispiel zur Murmelfrage erscheinen. Der Termin bleibt gleich. In der zweiten Aufgabe den ersten Auftrag nochmals öffnen. Weder die alte Lösung noch das zweite Beispiel dürfen sichtbar sein.
+2. NMG 1, Wiese. Falter, Schnecke und Amsel mit Beschreibungen prüfen. Bei der Kontrollfrage wechseln die Motive zu zwei Fischen und einem roten Käfer. Beim zweiten Auftrag kommt zum ersten Bildsatz ein brauner Käfer hinzu. Bei frühem Beginn muss nach dem Vergleich der Zeitpunkt weiterhin angezeigt werden.
+3. Mit grosser Schrift, VoiceOver und fehlender Fremdsprachenstimme in beiden Profilen prüfen. Eine Hörübung nochmals öffnen, Lesefassung getrennt anzeigen und ausblenden. In der Rückschau müssen die beiden möglichen Antworten und die eigene Wahl verständlich bleiben. Begonnenes Vorlesen beim Wechsel stoppen. Die Uhrgrenze im offenen Heft prüfen und danach den Eintrag unter «Heute wiederholen» aufrufen.
+
+| Gruppe | Oberfläche | Speicher und Ton | Frühere Fehler | Unterbrechung |
+|---:|---:|---:|---:|---:|
+| 1 | 22 | 13 | 3 | 1 |
+| 2 | 22 | 5 | 3 | 2 |
+| 3 | 21 | 4 | 3 | 0 |
+| 4 | 23 | 4 | 4 | 0 |
+| 5 | 23 | 4 | 4 | 0 |
+| 6 | 23 | 4 | 4 | 0 |
+| 7 | 23 | 4 | 4 | 0 |
+| 8 | 23 | 4 | 4 | 0 |
+| 9 | 23 | 4 | 5 | 0 |
+| Gesamt | 203 | 46 | 34 | 3 |
+
+## Früheres Verhalten von Bruchweg, Sprachmittlung und Rappenfeld
+
+[Zwei verspätet abgeschlossene Simulatorläufe](ipad-zeitwerte-120.json) mit je 305 Minuten bis zum Abbruch lieferten 136 abgeschlossene Meldungen zu 86 verschiedenen UI-Methoden. 18 Fehlermeldungen betreffen 14 Methoden. Elf davon sind in der bisherigen Liste enthalten. Zusammen mit den drei zusätzlichen Methoden sind 37 Fehlerfälle und fünf Fälle ohne Abschluss nachzuprüfen. Eine Methode kann in beiden Mengen vorkommen. Alle sind in den 203 UI-Fällen des [aktuellen Plans](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52348074216/job/161908285552) enthalten. Der vorab festgelegte Prüfplan bleibt unverändert.
+
+| Stand | Abgeschlossen | Fehlgeschlagen | Ohne Abschluss |
+|---|---:|---:|---|
+| [8c83d24](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202654201/job/161427826550) | 71 | 12 | Tagesziel mit Pause und Neustart |
+| [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099/job/161443483565) | 65 | 6 | Wissenskarte mit Lesefenster und Wechsel |
+
+- Gruppe 1, Bruchaddition. Beim Suchen war das Feld «bruch-antwort» nicht erreichbar. Den Feldwechsel nach der Erklärung und bei sichtbarer Tastatur prüfen.
+- Gruppe 2, englische Mitteilung. Beim Einstieg ins Lernmaterial kam keine rechtzeitige Antwort auf die Abfrage der Oberfläche. Die Lesefassung war zu diesem Zeitpunkt noch nicht erreicht.
+- Gruppe 4, Rückgeld. Nach dem Antippen der Bestätigung für die 6 meldete die Abfrage die Taste für Rappen nicht als aktiviert. Das Protokoll zeigt nicht, ob eine Bestätigung wirksam wurde. Beide nicht abgeschlossenen Aufrufe gehören zu Gruppe 9.
+- Beide Stände der [Eingabeprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52348619140) bestanden je 10’000 Durchgänge für Beträge von 0.00 bis 9.99 mit jeder möglichen Korrektur der letzten Stelle. Nach dem Löschen und vor der neuen Bestätigung durfte keine vollständige Antwort vorliegen. Das Beispiel 6.26 wurde zu 6.25. Das [Programm](../../steuerung/werkzeuge/lernreise/jahreszeiten/Rappenprobe.swift) prüft die Datenlogik. Es sendet keine Berührungen und keine Zeichenereignisse an ein Gerät.
+
+| Gruppe | Alle bisherigen Fehlermethoden | Ohne Abschluss |
+|---:|---:|---:|
+| 1 | 4 | 1 |
+| 2 | 4 | 2 |
+| 3 | 3 | 0 |
+| 4 | 5 | 0 |
+| 5 | 4 | 0 |
+| 6 | 4 | 0 |
+| 7 | 4 | 0 |
+| 8 | 4 | 0 |
+| 9 | 5 | 2 |
+| Gesamt | 37 | 5 |
