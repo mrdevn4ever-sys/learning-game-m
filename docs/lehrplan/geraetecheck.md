@@ -608,3 +608,20 @@ Im Luzerner Profil der dritten Klasse «touch» mit «beruhren» vergleichen. Be
 Der [Mac-Lauf für 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400858164) brach in der synthetischen Probe in Zeile 751 der erzeugten Datei Stimme.swift ab. Im [damaligen Prüfprogramm](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87d7ec52373bde6372a0e5f31db0f919044cdf1a/steuerung/werkzeuge/lernreise/stimmprobe.py) entspricht das der Bedingung «prüfen(erledigt)» nach dem Wechsel vom wartenden Auftrag zum Tipp. Der alte Rückgabewert wurde als bestätigter Start erwartet. Beim Verwerfen der ersten Synthese hat ausschliesslich der neue Auftrag den Player gestartet.
 
 Die [Probe für 3ff9d86](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52398062278/job/162079180193) prüft den neuen Start, die Kennung des Tipps, den ausgebliebenen Start der ersten Synthese und deren Abbruch separat. Auch die erneute Wiedergabe und der Übergang zum natürlichen Tonende sind in der Simulation enthalten. Beide Optimierungsstufen liefen unter Linux durch. Das ist kein Ergebnis von AVFoundation oder eines neuen Mac-Laufs.
+
+## Rechenhilfen und Suchwahl · dd13600
+
+[Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52405201467) · [Atelier](atelierhilfe.md) · [Fragehilfe](fragehilfe.md)
+
+Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564007005) betrifft die [frühere Produktfassung b3dab44](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b3dab4432992cb484b863e6e6711cfc807868ba2). Die folgenden Schritte sind am aktuellen Stand erneut auszuführen. Die neue Zuordnung der Bedienziele allein belegt keine Fehlerbehebung auf dem Gerät.
+
+| Stelle | Nachprüfung |
+|---|---|
+| Fragen entdecken | Der Öffnungsknopf meldet seinen Zustand. Danach den separaten Filter auf «Unterwegs in der Schweiz» stellen und die Kapellbrücke öffnen. |
+| Sachaufgabe | Skizze vor dem Sichern und nach Neustart und Fortsetzen abfragen. Die Zeichnung und die neue Zahlenwahl getrennt prüfen. Eine fehlende Kennung beweist keinen Verlust der Daten. |
+| Kontrast | Nach Wahl von Dunkelblau müssen die ausgewählte Taste und die sichtbare Angabe dieselbe Farbe zeigen. Erst bei der Änderung des Bildes muss das frühere Urteil zurückgesetzt werden. |
+| Bauraster | Bei verdeckten Feldern die Ansicht scrollen. Existenz, Erreichbarkeit und Aktivierung vor dem Tippen prüfen. Jeder Fehlschlag bleibt ein Testfehler. |
+| Rechenatelier | In Klasse 1 bei vier Kindern und zwei Stühlen erst leer prüfen, dann 6 eingeben. Den Zwischenschritt mit 2 beantworten. Die 6 bleibt im ersten Feld. Nach Korrektur auf 2 die Zusatzaufgabe mit 3 lösen. Die nächste Aufgabe enthält keine alte Lösung. |
+| Lesart | 1/2 als Bruch öffnen, 0,5 prüfen, zu ganzen Gruppen wechseln und den zurückgesetzten Zustand prüfen. Im Querformat und mit VoiceOver wiederholen. |
+
+Am physischen Gerät die Sprachausgabe vor und nach einer Unterbrechung, fehlende Systemstimmen, Schreibblatt und Tastatur, Fokus und grosse Schrift getrennt protokollieren. Die Skizzen zu den ersten beiden Klassen zusätzlich ohne Lesefähigkeit erproben.

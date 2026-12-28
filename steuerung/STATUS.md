@@ -3,7 +3,17 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-28
+LETZTE_AKTUALISIERUNG: 2026-12-29
+
+## Rechenwege, Rückfragen und mehrdeutige Schreibweisen am 29. Dezember 2026
+
+[Produkt dd13600](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dd1360094c89384c1154df93cdba7d30f272fa5e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-dd13600.md). Keine Freigabe.
+
+- Das [Matheatelier](../docs/lehrplan/atelierhilfe.md) bietet zu 108 Sachaufgaben je einen prüfbaren Zwischenschritt und eine Zusatzaufgabe. Die Kontrollrechnung prüft die drei Felder je Aufgabe mit insgesamt 972 Eingaben. Für alle 36 Situationen der ersten beiden Klassen gibt es Skizzen. Die Hilfen, die Erklärung und die Rückmeldung können einzeln vorgelesen werden.
+- Für 192 Aufgaben der Lernreise wurden 384 Fehlwahlen mit dem tatsächlichen Abstand und der Richtung abgeglichen. Die [Rückfragen](../docs/lehrplan/atelierhilfe.md) verwenden die vollständig verglichene Karte. Der ursprüngliche Generator und seine Prüfsumme blieben im geprüften Ergebnis erhalten.
+- In der [Fragehilfe](../docs/lehrplan/fragehilfe.md) lassen sich Bruch und Uhrzeit von der Rechnung mit Rest unterscheiden. Die Begriffe «der Morgen» und «morgen» haben eigene Erklärungen. Weitere Hilfesätze werden vor aktuellen Meldungen erkannt. Die [Geräteproben](../docs/lehrplan/geraetecheck.md) umfassen den Themenfilter, die Skizze nach dem Neustart, die Farbwahl, die Zusatzfelder und den Wechsel der Lesart.
+- [1’614 Pakettests in 187 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098213023), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52404931816/job/162102420101) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 23’346 Zeichenketten in 327 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52405201467) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-dd13600.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-dd13600.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
 
 ## Wortpaare, Sprachrichtung und Tonende am 28. Dezember 2026
 

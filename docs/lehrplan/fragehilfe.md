@@ -180,3 +180,20 @@ Die [Swift-Tests](../../produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTe
 Der [separate Abgleich](../../steuerung/werkzeuge/lernreise/frageformen.py) vergleicht die drei JSON-Originale direkt mit den ergänzten Sätzen. 112 der 240 Formen beginnen mit «ob». Trennbare Verben werden für die Zählung wieder in ihre Bestandteile aufgeteilt. Sieben veränderte Testkopien wurden zurückgewiesen, unter anderem nach Austausch einer Jahreszahl und einer Verneinung. Aufruf im Wurzelordner mit `python3 -B steuerung/werkzeuge/lernreise/frageformen.py .`.
 
 Der Wortabgleich kann einen grammatischen Fehler mit gleicher Wortmenge übersehen. Der fachliche Gegencheck durch eine unabhängige Person und die Prüfung mit Kindern stehen aus. Bei einem unbekannten Thema gilt weiterhin die [Grenze der lokalen Suche](hausaufgaben.md).
+
+## Was die Schreibweise bedeuten kann · dd13600
+
+[App und Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dd1360094c89384c1154df93cdba7d30f272fa5e) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098213023) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52405201467)
+
+| Eingabe | Lokale Antwort |
+|---|---|
+| Was ist 1/2? | Zuerst Bruch oder ganze Gruppen wählen. Als Bruch sind 0,5 und 2/4 gleichwertig. Bei ganzen Gruppen bleibt ein Rest. |
+| 3/9 | Exakt ein Drittel. Eine endliche Folge von Dreien nach dem Komma ist ein Näherungswert. |
+| 12:30 | Uhrzeit oder Division wählen. Bei der Uhrzeit fragt Chnobel nach der Anzahl Minuten bis zur nächsten vollen Stunde. |
+| 12 ÷ 30 | Direkt mit ganzen Gruppen und Rest rechnen. |
+| Was bedeutet ein Massstab von 1:25000? | Dieselbe lokale Karte wie bei ausgeschriebener Zahl. Nur die vollständig erkannte Frage darf die fünfstellige Zahl enthalten. |
+| Wie heisst der Morgen auf Englisch? | «Morning» als Tageszeit mit einem Hinweis auf «tomorrow» für den nächsten Tag. Die Antwort nennt die zugehörige Lektion. |
+
+Der genaue Vergleich mit einem Bruch arbeitet in ganzen Zahlen. Die Eingabe unterstützt bis zu zwölf Ziffern pro Teil und höchstens 64 UTF-8-Bytes. Bei einer Uhrzeit mit zwei Minutenstellen und ohne Zwischenraum erscheint die Wahl. Die ursprüngliche Rechnung mit Rest bleibt separat verfügbar. Ein Wechsel der Lesart entfernt die vorherige Eingabe und den Vergleich.
+
+Die [Gegenproben](../../produkt/Packages/Tests/TaskEngineTests/LesartenTests.swift) prüfen ausserdem Hilfesätze mit passiven Verbformen und Familienbezeichnungen sowie Eingaben zum Verschlucken von Gegenständen. Ein passender Hinweis hat Vorrang vor der Einordnung als aktuelle Nachricht oder persönliche Angabe. Bei den geprüften Hilfesätzen bleiben die fachlichen Treffer leer. Die lokale Wortprüfung kann andere Formulierungen übersehen oder ungefährliche Sätze falsch einordnen. Eine unabhängige Prüfung des Kinderschutzes steht aus.
