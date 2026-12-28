@@ -276,6 +276,19 @@ public struct DigitReader: Sendable {
         (-4,56),(12,52),(25,40),(29,24),(29,51),(26,71),(16,89),(0,99),(-16,100),(-28,93)
     ])
 
+    // Eigene offene Stützpunkte für den Rastervergleich. Keine Inhalte
+    // aus den getrennten Bewegungsproben oder aus Kinderprofilen.
+    static var vorlagen: [(String, StrokeInput)] {
+        (models + [neunMitRundemFuss]).map { form in
+            let spuren = form.strokes.map { linie in
+                linie.samples.enumerated().map { index, punkt in
+                    StrokePoint(x: 100 * punkt.x, y: 100 * punkt.y, elapsed: Double(index) / 32)
+                }
+            }
+            return (String(form.digit), StrokeInput(strokes: spuren))
+        }
+    }
+
     private static let models = [
         Model(0, [(0,0),(18,7),(30,24),(33,50),(29,77),(17,94),(0,100),(-18,94),(-30,75),(-33,50),(-30,25),(-18,6),(0,0)]),
         Model(1, [(0,0),(0,100)]),

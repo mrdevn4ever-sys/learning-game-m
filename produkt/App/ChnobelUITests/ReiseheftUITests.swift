@@ -207,11 +207,73 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["leseprobe-tipptext"].exists)
     }
 
+    /// Nur zum Knopf scrollen. Sein Ziel muss nach dem Antippen von selbst
+    /// erreichbar sein. Der rechte Rand bleibt auch im Hochformat frei von Tinte.
+    @MainActor private func blattSprung(_ id: String, zu ziel: XCUIElement, in app: XCUIApplication) {
+        let knopf = app.buttons[id]
+        guard knopf.waitForExistence(timeout: 8) else { return XCTFail("Sprung fehlt: " + id) }
+        if !knopf.isHittable {
+            let seite = app.scrollViews.containing(.button, identifier: id).firstMatch
+            guard seite.exists else { return XCTFail("Blatt nicht gefunden: " + id) }
+            let x = 1 - 8 / max(32, seite.frame.width)
+            let oben = seite.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.25))
+            let unten = seite.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.72))
+            for versuch in 0..<8 {
+                if knopf.isHittable { break }
+                let nachOben = knopf.frame.isEmpty ? versuch >= 4 : knopf.frame.midY < seite.frame.midY
+                if nachOben {
+                    oben.press(forDuration: 0.12, thenDragTo: unten)
+                } else {
+                    unten.press(forDuration: 0.12, thenDragTo: oben)
+                }
+            }
+        }
+        guard knopf.isEnabled, knopf.isHittable else { return XCTFail("Knopf nicht bedienbar: " + id) }
+        knopf.tap()
+        XCTAssertTrue(ziel.wait(for: \.isHittable, toEqual: true, timeout: 8), "Sprungziel nicht sichtbar: " + id)
+    }
+
+    @MainActor private func blattSeiteWechseln(_ id: String, feld: XCUIElement, taste: XCUIElement,
+                                                in app: XCUIApplication) {
+        let knopf = app.buttons[id]
+        XCTAssertTrue(knopf.waitForExistence(timeout: 8))
+        let vorher = knopf.label
+        let danach: String
+        switch vorher {
+        case "Schreibfläche nach rechts": danach = "Schreibfläche nach links"
+        case "Schreibfläche nach links": danach = "Schreibfläche nach rechts"
+        case "Schreibfläche nach unten": danach = "Schreibfläche nach oben"
+        case "Schreibfläche nach oben": danach = "Schreibfläche nach unten"
+        default: return XCTFail("Unverständliche Lage der Schreibfläche: " + vorher)
+        }
+        blattSprung(id, zu: feld, in: app)
+        XCTAssertTrue(knopf.wait(for: \.label, toEqual: danach, timeout: 8))
+        XCTAssertTrue(taste.waitForExistence(timeout: 8))
+        switch vorher {
+        case "Schreibfläche nach rechts": XCTAssertGreaterThan(feld.frame.minX, taste.frame.maxX)
+        case "Schreibfläche nach links": XCTAssertLessThan(feld.frame.maxX, taste.frame.minX)
+        case "Schreibfläche nach unten": XCTAssertGreaterThan(feld.frame.minY, taste.frame.maxY)
+        default: XCTAssertLessThan(feld.frame.maxY, taste.frame.minY)
+        }
+    }
+
     @MainActor func testSchreibblattChoiceAndCorrection() {
         let app = start()
         tap("station-schreiben", in: app)
         XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+        if app.buttons["blatt-direkt"].exists {
+            blattSprung("blatt-direkt", zu: app.buttons["blatt-ziffer-1"], in: app)
+        }
         tap("blatt-ziffer-6", in: app)
+        let feld = app.descendants(matching: .any).matching(identifier: "blatt-feld").firstMatch
+        let taste = app.buttons["blatt-ziffer-1"]
+        blattSeiteWechseln("blatt-seite", feld: feld, taste: taste, in: app)
+        XCTAssertEqual(app.staticTexts["blatt-wahl"].label, "Deine Wahl: 6")
+        XCTAssertFalse(app.staticTexts["blatt-bestaetigt"].exists)
+        blattSprung("blatt-zu-tasten", zu: taste, in: app)
+        blattSprung("blatt-zu-stift", zu: feld, in: app)
+        blattSprung("blatt-zu-tasten", zu: taste, in: app)
+        XCTAssertTrue(app.buttons["blatt-ziffer-6"].isSelected)
         tap("blatt-ziffer-5", in: app)
         tap("blatt-bestaetigen", in: app)
         XCTAssertTrue(app.staticTexts["blatt-bestaetigt"].waitForExistence(timeout: 5))
@@ -227,6 +289,9 @@ final class ReiseheftUITests: XCTestCase {
         let read = app.buttons["blatt-lesen"]
         let result = app.staticTexts["blatt-bestaetigt"]
         XCTAssertTrue(canvas.waitForExistence(timeout: 10))
+        if !canvas.isHittable || !app.frame.contains(canvas.frame) {
+            blattSprung("blatt-zu-stift", zu: canvas, in: app)
+        }
         XCTAssertFalse(read.isEnabled)
         let top = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
         let bottom = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
@@ -235,8 +300,14 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
         tap("blatt-lesen", in: app)
         XCTAssertEqual(app.staticTexts["blatt-wahl"].label, "Deine Wahl: 1")
+        let frage = app.staticTexts["blatt-vorschlag"]
+        XCTAssertTrue(frage.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        blattSprung("blatt-zu-rueckfrage", zu: frage, in: app)
+        XCTAssertEqual(frage.label, "Ich lese vielleicht 1. Stimmt das?")
         XCTAssertFalse(result.exists)
         tap("blatt-ziffer-7", in: app)
+        XCTAssertTrue(frage.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["blatt-zu-rueckfrage"].exists)
         XCTAssertFalse(result.exists)
         tap("blatt-bestaetigen", in: app)
         XCTAssertEqual(result.label, "Du hast die Ziffer 7 gewählt.")
@@ -253,6 +324,9 @@ final class ReiseheftUITests: XCTestCase {
         let frage = app.staticTexts["blatt-vorschlag"]
         let ergebnis = app.staticTexts["blatt-bestaetigt"]
         XCTAssertTrue(feld.waitForExistence(timeout: 10))
+        if !feld.isHittable || !app.frame.contains(feld.frame) {
+            blattSprung("blatt-zu-stift", zu: feld, in: app)
+        }
         let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
         let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
         oben.press(forDuration: 0.15, thenDragTo: unten)
@@ -271,6 +345,7 @@ final class ReiseheftUITests: XCTestCase {
             XCTAssertTrue(ergebnis.waitForExistence(timeout: 8))
             XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 1 gewählt.")
             XCTAssertTrue(frage.waitForNonExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["blatt-zu-rueckfrage"].exists)
             XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
         }
         tap("blatt-ziffer-5", in: app)
@@ -330,23 +405,43 @@ final class ReiseheftUITests: XCTestCase {
         let folge = app.staticTexts["zeichen-folge"]
         XCTAssertTrue(feld.waitForExistence(timeout: 10))
         XCTAssertGreaterThan(app.frame.width, app.frame.height)
+        if app.buttons["zeichen-direkt"].exists {
+            blattSprung("zeichen-direkt", zu: feld, in: app)
+        }
+        if !feld.isHittable || !app.frame.contains(feld.frame) {
+            blattSprung("zeichen-zu-stift", zu: feld, in: app)
+        }
         XCTAssertFalse(randstrichSichtbar(feld))
         let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.20))
         let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.8))
         oben.press(forDuration: 0.15, thenDragTo: unten)
         XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: true, timeout: 8))
         XCTAssertTrue(randstrichSichtbar(feld))
+        let taste = app.buttons["zeichen-taste-1"]
+        blattSeiteWechseln("zeichen-seite", feld: feld, taste: taste, in: app)
+        XCTAssertTrue(randstrichSichtbar(feld))
+        XCTAssertTrue(lesen.isEnabled)
         tap("zeichen-lesen", in: app)
+        let frage = app.staticTexts["zeichen-vorschlag"]
+        XCTAssertTrue(frage.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        blattSprung("zeichen-zu-rueckfrage", zu: frage, in: app)
+        XCTAssertEqual(frage.label, "Ich lese vielleicht 1. Stimmt das?")
         XCTAssertFalse(folge.exists)
         tap("zeichen-bestaetigen", in: app)
         XCTAssertEqual(folge.label, "1")
+        XCTAssertTrue(frage.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["zeichen-zu-rueckfrage"].exists)
         tap("zeichen-weiter", in: app)
         tap("zeichen-taste-5", in: app)
         tap("zeichen-bestaetigen", in: app)
         XCTAssertEqual(folge.label, "1, 5")
+        blattSprung("zeichen-zu-feldern", zu: app.buttons["zeichen-feld-0"], in: app)
         gerät.orientation = .portrait
         tap("zeichen-feld-0", in: app)
         XCTAssertGreaterThan(app.frame.height, app.frame.width)
+        blattSprung("zeichen-zu-stift", zu: feld, in: app)
+        blattSprung("zeichen-zu-tasten", zu: taste, in: app)
+        blattSprung("zeichen-zu-stift", zu: feld, in: app)
         XCTAssertTrue(lesen.isEnabled)
         XCTAssertTrue(randstrichSichtbar(feld))
         XCTAssertEqual(folge.label, "1, 5")
@@ -355,6 +450,7 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertTrue(erneut.waitForExistence(timeout: 8))
         erneut.tap()
         XCTAssertTrue(folge.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(frage.wait(for: \.isHittable, toEqual: true, timeout: 8))
         tap("zeichen-bestaetigen", in: app)
         XCTAssertEqual(folge.label, "1, 5")
         tap("zeichen-leeren", in: app)
@@ -379,6 +475,7 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(result.exists)
         tap("blatt-bestaetigen", in: app)
         XCTAssertEqual(result.label, "Deine Ziffern: 15")
+        blattSprung("blatt-zu-feldern", zu: result, in: app)
 
         tap("blatt-feldwahl-1", in: app)
         tap("blatt-ziffer-5", in: app)
