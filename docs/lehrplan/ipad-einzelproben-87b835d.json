@@ -1,0 +1,320 @@
+{
+  "produkt": "87b835d82e2a41db968d14310e1a9f4bc40e1eb4",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508/job/161383125472",
+  "abschluss": "2026-12-28T18:15:45Z",
+  "ergebnis": "failure",
+  "schritte": [
+    "Offline nachfragen, Quellenbezug und private Angaben",
+    "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge",
+    "Bericht und alle Ziffern nach der Korrektur in beiden Ausrichtungen prüfen",
+    "Drehung und Laufzeitwarnungen auswerten",
+    "Beide Lesetipps auf Laufzeitwarnungen prüfen",
+    "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe",
+    "Werkmappe, Kontrast und Papierbrücke",
+    "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart",
+    "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+  ],
+  "zeitgrenzen": [
+    "The action 'Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe' has timed out after 22 minutes.",
+    "The action 'Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad' has timed out after 20 minutes."
+  ],
+  "gestartet": 39,
+  "bestanden": 28,
+  "fehler": 9,
+  "unterbrochen": 2,
+  "zusätzlich": [
+    [
+      6,
+      "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "failed"
+    ],
+    [
+      3,
+      "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+      "unterbrochen"
+    ],
+    [
+      9,
+      "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+      "failed"
+    ],
+    [
+      4,
+      "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+      "unterbrochen"
+    ]
+  ],
+  "einträge": [
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLesetextAuftragUndAntwortenBleibenGetrennt",
+      "beginn": "2026-12-28T15:55:25.2781180Z",
+      "folge": 5,
+      "ergebnis": "passed",
+      "sekunden": 85.768
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModulhinweisPasstZurWahlImGrundpaar",
+      "beginn": "2026-12-28T15:56:50.6816550Z",
+      "folge": 1,
+      "ergebnis": "passed",
+      "sekunden": 50.853
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl",
+      "beginn": "2026-12-28T15:58:15.1981760Z",
+      "folge": 5,
+      "ergebnis": "passed",
+      "sekunden": 196.21
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+      "beginn": "2026-12-28T16:02:01.7865840Z",
+      "folge": 1,
+      "ergebnis": "passed",
+      "sekunden": 231.533
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+      "beginn": "2026-12-28T16:05:53.1080860Z",
+      "folge": 2,
+      "ergebnis": "passed",
+      "sekunden": 190.481
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "beginn": "2026-12-28T16:09:34.0593460Z",
+      "folge": 6,
+      "ergebnis": "failed",
+      "sekunden": 341.608
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "beginn": "2026-12-28T16:15:15.5606350Z",
+      "folge": 5,
+      "ergebnis": "passed",
+      "sekunden": 208.086
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "beginn": "2026-12-28T16:20:41.5310050Z",
+      "folge": 9,
+      "ergebnis": "passed",
+      "sekunden": 217.856
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMehrteiligeRechnungMitFreiemMalSchritt",
+      "beginn": "2026-12-28T16:24:19.2869970Z",
+      "folge": 1,
+      "ergebnis": "passed",
+      "sekunden": 157.735
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "beginn": "2026-12-28T16:26:57.0082280Z",
+      "folge": 1,
+      "ergebnis": "failed",
+      "sekunden": 294.835
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "beginn": "2026-12-28T16:33:29.9059730Z",
+      "folge": 8,
+      "ergebnis": "passed",
+      "sekunden": 257.085
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg",
+      "beginn": "2026-12-28T16:37:47.4417480Z",
+      "folge": 8,
+      "ergebnis": "passed",
+      "sekunden": 45.541
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "beginn": "2026-12-28T16:40:11.9132950Z",
+      "folge": 6,
+      "ergebnis": "failed",
+      "sekunden": 58.71
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0SyntheticCorrectionAndKeypad",
+      "beginn": "2026-12-28T16:41:10.8495910Z",
+      "folge": 4,
+      "ergebnis": "passed",
+      "sekunden": 49.152
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintCanBeRepeatedOrReadWithoutAVoice",
+      "beginn": "2026-12-28T16:46:47.4019460Z",
+      "folge": 2,
+      "ergebnis": "passed",
+      "sekunden": 65.197
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts",
+      "beginn": "2026-12-28T16:47:52.4783370Z",
+      "folge": 5,
+      "ergebnis": "passed",
+      "sekunden": 47.398
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "beginn": "2026-12-28T16:51:22.5236290Z",
+      "folge": 3,
+      "ergebnis": "passed",
+      "sekunden": 112.169
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpenNumberSheetDoesNotChooseTheStrategy",
+      "beginn": "2026-12-28T16:53:14.5009190Z",
+      "folge": 9,
+      "ergebnis": "passed",
+      "sekunden": 86.805
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "beginn": "2026-12-28T16:54:41.2498260Z",
+      "folge": 2,
+      "ergebnis": "passed",
+      "sekunden": 76.14
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTwoSevensAndOneRemainDifferentFromTheModel",
+      "beginn": "2026-12-28T16:55:57.4292860Z",
+      "folge": 9,
+      "ergebnis": "passed",
+      "sekunden": 59.393
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "beginn": "2026-12-28T16:57:41.9652570Z",
+      "folge": 1,
+      "ergebnis": "passed",
+      "sekunden": 200.564
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "beginn": "2026-12-28T17:01:02.2777200Z",
+      "folge": 8,
+      "ergebnis": "failed",
+      "sekunden": 193.456
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageMitAndererZahlTippUndNeustart",
+      "beginn": "2026-12-28T17:04:15.9458340Z",
+      "folge": 9,
+      "ergebnis": "passed",
+      "sekunden": 399.708
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "beginn": "2026-12-28T17:10:55.4703350Z",
+      "folge": 7,
+      "ergebnis": "passed",
+      "sekunden": 278.389
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+      "beginn": "2026-12-28T17:15:33.7638180Z",
+      "folge": 3,
+      "ergebnis": "unterbrochen"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+      "beginn": "2026-12-28T17:20:49.2571280Z",
+      "folge": 9,
+      "ergebnis": "failed",
+      "sekunden": 291.806
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "beginn": "2026-12-28T17:25:41.0713700Z",
+      "folge": 7,
+      "ergebnis": "failed",
+      "sekunden": 192.067
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "beginn": "2026-12-28T17:28:52.8994900Z",
+      "folge": 2,
+      "ergebnis": "passed",
+      "sekunden": 355.551
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "beginn": "2026-12-28T17:37:11.0939750Z",
+      "folge": 7,
+      "ergebnis": "failed",
+      "sekunden": 194.582
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "beginn": "2026-12-28T17:40:25.4281430Z",
+      "folge": 3,
+      "ergebnis": "passed",
+      "sekunden": 194.618
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "beginn": "2026-12-28T17:43:40.2913490Z",
+      "folge": 3,
+      "ergebnis": "failed",
+      "sekunden": 118.896
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikOhneRasterBleibtAusfuehrungOffen",
+      "beginn": "2026-12-28T17:45:38.9929050Z",
+      "folge": 6,
+      "ergebnis": "passed",
+      "sekunden": 161.947
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+      "beginn": "2026-12-28T17:48:20.9270800Z",
+      "folge": 9,
+      "ergebnis": "failed",
+      "sekunden": 135.446
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "beginn": "2026-12-28T17:50:36.3068490Z",
+      "folge": 5,
+      "ergebnis": "passed",
+      "sekunden": 166.67
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "beginn": "2026-12-28T17:55:08.8526830Z",
+      "folge": 7,
+      "ergebnis": "passed",
+      "sekunden": 199.759
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "beginn": "2026-12-28T17:58:28.3113560Z",
+      "folge": 3,
+      "ergebnis": "passed",
+      "sekunden": 162.779
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "beginn": "2026-12-28T18:01:11.2840520Z",
+      "folge": 3,
+      "ergebnis": "passed",
+      "sekunden": 343.352
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "beginn": "2026-12-28T18:06:54.7651860Z",
+      "folge": 7,
+      "ergebnis": "passed",
+      "sekunden": 139.763
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+      "beginn": "2026-12-28T18:09:14.2295380Z",
+      "folge": 4,
+      "ergebnis": "unterbrochen"
+    }
+  ]
+}
