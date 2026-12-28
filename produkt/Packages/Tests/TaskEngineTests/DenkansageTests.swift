@@ -142,4 +142,179 @@ struct DenkansageTests {
         #expect(vor.ansage(neu, beobachtet: true) == nil)
         #expect(b.ansage(neu, beobachtet: true)?.hilfen.count == 1)
     }
+
+    private func kennung(_ h: Lernreise, _ g: Denkgebiet) -> Denkkennung {
+        h.denkbuch.kennung(g, ort: h.kanton.rawValue, klasse: h.stufe)
+    }
+
+    private func sende(_ h: inout Lernreise, _ g: Denkgebiet,
+                       _ aktion: Denkaktion, zeit: Int64 = 100) throws {
+        let k = kennung(h, g)
+        let ok = h.anwenden(.denkV1(k, aktion), zeit: zeit)
+        try #require(ok)
+    }
+
+    private func fertig(_ h: inout Lernreise, _ g: Denkgebiet, zeit: Int64 = 100) throws {
+        for nr in 0..<3 {
+            try sende(&h, g, .antwort(nil, sicher: false), zeit: zeit)
+            if nr < 2 { try sende(&h, g, .weiter, zeit: zeit) }
+        }
+    }
+
+    @Test func einstiegFolgtDerHilfeUndDerAbgabe() throws {
+        var h = Lernreise()
+        for nr in 1...3 {
+            let alt = h.weiterlernen.first
+            try sende(&h, .gleich, .hilfe)
+            let punkt = try #require(h.weiterlernen.first)
+            #expect(punkt.weg == .denk(kennung(h, .gleich)))
+            #expect(h.weiterlernen.count == 1)
+            #expect(punkt != alt)
+            #expect(punkt.hinweis.contains("Lösungsweg") == (nr == 3))
+        }
+        let vor = h.weiterlernen
+        let k = kennung(h, .gleich)
+        let verworfen = h.anwenden(.denkV1(k, .hilfe), zeit: 101)
+        #expect(!verworfen)
+        #expect(h.weiterlernen == vor)
+        try sende(&h, .gleich, .antwort(0, sicher: true))
+        let nach = try #require(h.weiterlernen.first)
+        #expect(nach.hinweis.contains("Rückmeldung"))
+        #expect(!vor.contains(nach))
+        try sende(&h, .gleich, .weiter)
+        let neu = try #require(h.weiterlernen.first)
+        #expect(neu.hinweis.contains("Aufgabe 2 von 3"))
+        #expect(neu.weg == .denk(kennung(h, .gleich)))
+        #expect(!neu.hinweis.contains("Lösungsweg"))
+    }
+
+    @Test func wegweiserGibtWederWahlNochSicherheitPreis() throws {
+        for g in Denkgebiet.allCases {
+            var a = Lernreise(), b = Lernreise()
+            try sende(&a, g, .antwort(0, sicher: true))
+            try sende(&b, g, .antwort(nil, sicher: false))
+            #expect(a.denkbuch != b.denkbuch)
+            #expect(a.weiterlernen == b.weiterlernen)
+            #expect(a.weiterlernen.count == 1)
+        }
+    }
+
+    @Test func siebenFristenInBeidenKantonenUndAllenKlassen() throws {
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                var h = Lernreise()
+                h.anwenden(.profil(ort, stufe), zeit: 1)
+                for g in Denkgebiet.allCases { try fertig(&h, g) }
+                #expect(h.weiterlernen.isEmpty)
+                #expect(Wiederblick(h, jetzt: 86_499).punkte.isEmpty)
+                let fällig = Wiederblick(h, jetzt: 86_500)
+                #expect(Set(fällig.punkte.map(\.id)).count == 7)
+                #expect(fällig.punkte.count == 7)
+                #expect(fällig.bereich(.mathematik).count == 4)
+                #expect(fällig.bereich(.deutsch).count == 1)
+                #expect(fällig.bereich(.informatik).count == 1)
+                #expect(fällig.bereich(.nmg).count == 1)
+                for g in Denkgebiet.allCases {
+                    let k = kennung(h, g)
+                    let p = try #require(fällig.punkte.first { $0.weg == .denk(k) })
+                    #expect(p.kanton == ort)
+                    #expect(p.klasse == stufe)
+                    #expect(p.fach == g.fach)
+                    #expect(!p.fortsetzen)
+                }
+            }
+        }
+    }
+
+    @Test func nurDerNeuesteLaufIstFaellig() throws {
+        var h = Lernreise()
+        try fertig(&h, .menge)
+        let k = kennung(h, .menge)
+        let zuFrüh = h.anwenden(.denkV1(k, .nochmals), zeit: 86_499)
+        #expect(!zuFrüh)
+        try sende(&h, .menge, .nochmals, zeit: 86_500)
+        let neu = kennung(h, .menge)
+        #expect(neu.lauf == 2)
+        #expect(neu.schritt == 0 && neu.hilfen == 0 && !neu.abgegeben)
+        #expect(h.denkbuch.runde(neu).isEmpty)
+        #expect(h.denkbuch.belege.count == 3)
+        #expect(h.weiterlernen.first?.weg == .denk(neu))
+        #expect(Wiederblick(h, jetzt: 86_501).punkte.isEmpty)
+        let doppelt = h.anwenden(.denkV1(k, .nochmals), zeit: 86_501)
+        #expect(!doppelt)
+        try fertig(&h, .menge, zeit: 86_510)
+        #expect(h.weiterlernen.isEmpty)
+        #expect(Wiederblick(h, jetzt: 172_909).punkte.isEmpty)
+        let punkte = Wiederblick(h, jetzt: 172_910).punkte
+        #expect(punkte.count == 1)
+        #expect(punkte.first?.weg == .denk(kennung(h, .menge)))
+    }
+
+    @Test func letzteHandlungSortiertUnabhaengigVonDerGeraetezeit() throws {
+        var h = Lernreise()
+        try sende(&h, .laut, .hilfe, zeit: 250)
+        try sende(&h, .wasser, .hilfe, zeit: 150)
+        try sende(&h, .laut, .hilfe, zeit: 250)
+        #expect(h.weiterlernen.map(\.weg) == [.denk(kennung(h, .laut)), .denk(kennung(h, .wasser))])
+        try fertig(&h, .laut, zeit: 250)
+        #expect(h.weiterlernen.map(\.weg) == [.denk(kennung(h, .wasser))])
+        #expect(Wiederblick(h, jetzt: 249).zeitUnklar)
+        #expect(Wiederblick(h, jetzt: 0).punkte.isEmpty)
+        #expect(Wiederblick(h, jetzt: Int64.max).punkte.isEmpty)
+    }
+
+    @Test func keinUebertragBeimWechselDerKlasseOderDesKantons() throws {
+        var h = Lernreise()
+        h.anwenden(.profil(.luzern, 3), zeit: 1)
+        try sende(&h, .schleife, .hilfe)
+        try fertig(&h, .bruch)
+        let offen = h.weiterlernen
+        let fällig = Wiederblick(h, jetzt: 90_000).punkte
+        for (ort, stufe) in [(Reisekanton.bern, 3), (.luzern, 4)] {
+            h.anwenden(.profil(ort, stufe), zeit: 101)
+            #expect(h.weiterlernen.isEmpty)
+            #expect(Wiederblick(h, jetzt: 90_000).punkte.isEmpty)
+            try sende(&h, .schleife, .hilfe, zeit: 102)
+            #expect(h.weiterlernen.first?.id != offen.first?.id)
+        }
+        h.anwenden(.profil(.luzern, 3), zeit: 103)
+        #expect(h.weiterlernen == offen)
+        #expect(Wiederblick(h, jetzt: 90_000).punkte == fällig)
+    }
+
+    @Test func laufendeKartenVerdraengenBeideEinstiege() throws {
+        var h = Lernreise()
+        try fertig(&h, .stelle)
+        try sende(&h, .laut, .hilfe)
+        #expect(h.weiterlernen.count == 1)
+        #expect(Wiederblick(h, jetzt: 86_501).punkte.count == 1)
+        h.anwenden(.starten(.mathematik), zeit: 86_501)
+        try #require(h.runde != nil)
+        #expect(h.weiterlernen.isEmpty)
+        #expect(Wiederblick(h, jetzt: 86_501).punkte.isEmpty)
+    }
+
+    @Test func neustartErhaeltWegUndFristNurImEigenenBildprofil() throws {
+        let pfad = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: pfad) }
+        let speicher = try Reisespeicher(basis: pfad, profileID: "hase") { $0.base64EncodedString() }
+        let anderes = try Reisespeicher(basis: pfad, profileID: "vogel") { $0.base64EncodedString() }
+        var h = try speicher.laden()
+        for aktion in [Denkaktion.hilfe, .antwort(0, sicher: false), .weiter, .antwort(nil, sicher: false),
+                       .weiter, .hilfe, .antwort(1, sicher: true), .nochmals, .hilfe] {
+            let alt = h
+            let zeit: Int64 = h.denkbuch.belege.count == 3 ? 86_501 : 100
+            try sende(&h, .wasser, aktion, zeit: zeit)
+            try speicher.speichern(h, nach: alt)
+            let neu = try speicher.laden()
+            #expect(neu.weiterlernen == h.weiterlernen)
+            #expect(Wiederblick(neu, jetzt: 90_000) == Wiederblick(h, jetzt: 90_000))
+            h = neu
+        }
+        #expect(kennung(h, .wasser).lauf == 2)
+        #expect(h.weiterlernen.first?.weg == .denk(kennung(h, .wasser)))
+        let fremd = try anderes.laden()
+        #expect(fremd.weiterlernen.isEmpty)
+        #expect(Wiederblick(fremd, jetzt: 90_000).punkte.isEmpty)
+    }
 }

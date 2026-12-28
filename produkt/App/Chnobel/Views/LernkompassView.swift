@@ -713,11 +713,39 @@ struct DenkwegeView: View {
     let beschäftigt, verfügbar: Bool
     let senden: (Denkkennung, Denkaktion) -> Void
     @State private var gebiet: Denkgebiet?
+    @State private var rückblick: Denkkennung?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
+    init(heft: Lernreise, beschäftigt: Bool, verfügbar: Bool, start: Denkkennung? = nil,
+         senden: @escaping (Denkkennung, Denkaktion) -> Void) {
+        self.heft = heft
+        self.beschäftigt = beschäftigt
+        self.verfügbar = verfügbar
+        self.senden = senden
+        _gebiet = State(initialValue: start?.gebiet)
+    }
+
     private func stand(_ g: Denkgebiet) -> Denkkennung {
         heft.denkbuch.kennung(g, ort: heft.kanton.rawValue, klasse: heft.stufe)
+    }
+
+    private func nachPause(_ id: Denkkennung) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Nach der Pause").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
+                Button { senden(id, .nochmals) } label: {
+                    Label("Ohne Rückblick beginnen", systemImage: "arrow.clockwise")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }.buttonStyle(.borderedProminent).accessibilityIdentifier("denk-neu")
+                Button { rückblick = id } label: {
+                    Label("Früheren Versuch ansehen", systemImage: "book")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }.buttonStyle(.bordered).accessibilityIdentifier("denk-rueckblick")
+                Text("Du entscheidest. Es gibt keine Note.").font(.callout)
+            }.padding().frame(maxWidth: 680)
+        }
     }
 
     private var auswahl: some View {
@@ -731,6 +759,7 @@ struct DenkwegeView: View {
                     let zahl = id.schritt + (id.abgegeben ? 1 : 0)
                     let ort = fertig ? "Rückblick und Wiederholung" : "\(zahl) von 3 abgegeben"
                     Button {
+                        rückblick = nil
                         gebiet = g
                     } label: {
                         HStack {
@@ -760,9 +789,12 @@ struct DenkwegeView: View {
                     TimelineView(.periodic(from: .now, by: 30)) { uhr in
                         if Int64(uhr.date.timeIntervalSince1970) < heft.denkbuch.letzteZeit(id) {
                             Text("Die Uhr zeigt eine frühere Zeit als beim letzten Versuch. Prüfe die Gerätezeit.").padding()
+                        } else if let ab = heft.denkbuch.termin(id), uhr.date.timeIntervalSince1970 >= Double(ab),
+                                  rückblick != id {
+                            nachPause(id)
                         } else {
                             Denkseite(id: id, buch: heft.denkbuch, senden: { senden(id, $0) }, zurück: { gebiet = nil })
-                                .id("\(g.rawValue)-\(id.lauf)-\(id.schritt)-\(id.abgegeben)")
+                                .id("\(id.ort)-\(id.klasse)-\(g.rawValue)-\(id.lauf)-\(id.schritt)-\(id.abgegeben)")
                         }
                     }
                 } else {
@@ -807,6 +839,11 @@ private struct Denkseite: View {
     @State private var gestartet: String?
     @State private var wartet: String?
     private var ansage: Denkansage? { buch.ansage(id, beobachtet: beobachtet) }
+
+    private func bestätigen(_ aktion: Denkaktion) {
+        stoppen()
+        senden(aktion)
+    }
 
     private func stoppen() {
         wartet = nil
@@ -880,7 +917,7 @@ private struct Denkseite: View {
         }
         if id.hilfen < 3 {
             let titel = ["Tipp öffnen", "Einen Schritt zeigen", "Lösungsweg zeigen"][id.hilfen]
-            taste(titel) { senden(.hilfe) }
+            taste(titel) { bestätigen(.hilfe) }
         }
     }
 
@@ -908,9 +945,9 @@ private struct Denkseite: View {
                 wahl(nil)
                 if auswahl != nil || offen {
                     Text("Wie sicher fühlst du dich bei deiner Wahl?").font(.headline)
-                    taste("Sicher abgeben") { senden(.antwort(auswahl, sicher: true)) }
+                    taste("Sicher abgeben") { bestätigen(.antwort(auswahl, sicher: true)) }
                         .buttonStyle(.borderedProminent)
-                    taste("Unsicher abgeben") { senden(.antwort(auswahl, sicher: false)) }
+                    taste("Unsicher abgeben") { bestätigen(.antwort(auswahl, sicher: false)) }
                         .buttonStyle(.bordered)
                 }
             }
@@ -935,7 +972,7 @@ private struct Denkseite: View {
             Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
             TimelineView(.periodic(from: .now, by: 30)) { uhr in
                 if uhr.date.timeIntervalSince1970 >= Double(termin) {
-                    taste("Nach der Pause wiederholen") { senden(.nochmals) }
+                    taste("Nach der Pause wiederholen") { bestätigen(.nochmals) }
                         .buttonStyle(.bordered)
                 } else {
                     Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
@@ -943,7 +980,7 @@ private struct Denkseite: View {
             }
             taste("Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)
         } else {
-            taste("Anders probieren") { senden(.weiter) }.buttonStyle(.borderedProminent)
+            taste("Anders probieren") { bestätigen(.weiter) }.buttonStyle(.borderedProminent)
         }
     }
 

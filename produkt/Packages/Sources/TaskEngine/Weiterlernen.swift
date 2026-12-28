@@ -4,6 +4,7 @@
 public struct Weiterstelle: Identifiable, Equatable, Sendable {
     public enum Weg: Equatable, Sendable {
         case runde(Int)
+        case denk(Denkkennung)
         case tag(Tagesheft.Kennung)
         case bild(Int)
         case ausflug(Int)
@@ -25,6 +26,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
 
     public var id: String {
         switch weg {
+        case .denk(let k): "denk-\(kanton.rawValue)-\(klasse)-\(k.gebiet.rawValue)-\(k.lauf)"
         case .runde(let n): "runde-\(n)"
         case .tag(let k): "tag-\(k.nummer)"
         case .ausflug(let n): "ausflug-\(n)"
@@ -45,6 +47,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
 /// beim Abspielen desselben Journals und wird nie separat geschrieben.
 enum Unterbruch: Hashable, Sendable {
     case runde(Int), tag(Reisekanton, Int), bild(Reisekanton, Int)
+    case denk(Reisekanton, Int, Denkgebiet)
     case ausflug(Reisekanton, Int)
     case ziel(Zielkennung), frei(Reisekanton, String), jahr(Reisekanton, String)
     case forschen(Reisekanton, String)
@@ -115,6 +118,21 @@ extension Lernreise {
             unterbrüche[.mathepaar(kanton, id.code)] = mathejournal.blatt(kanton, id.code).map {
                 stelle(.mathepaar($0.id), "Mathe vertiefen · " + (Lernstation.finden(id.code)?.titel ?? id.code), $0.hinweis)
             }
+        case .denkV1(let vorher, _):
+            let g = vorher.gebiet
+            let key = Unterbruch.denk(kanton, stufe, g)
+            let id = denkbuch.kennung(g, ort: kanton.rawValue, klasse: stufe)
+            guard denkbuch.termin(id) == nil else {
+                unterbrüche[key] = nil
+                return
+            }
+            let text: String
+            if id.abgegeben { text = "Lies deine Rückmeldung." }
+            else if id.hilfen == 3 { text = "Der Lösungsweg ist offen." }
+            else if id.hilfen > 0 { text = "Deine Hilfe ist offen." }
+            else { text = "Du kannst die Aufgabe jetzt ausprobieren." }
+            unterbrüche[key] = stelle(.denk(id), "Noch einmal anders · " + g.titel,
+                                        "Aufgabe \(id.schritt + 1) von 3. " + text)
         case .stationV1(let id, _):
             unterbrüche[.station(kanton, id.code)] = stationsstelle(id)
         case .medienlaborV1(let id, let nr, _):

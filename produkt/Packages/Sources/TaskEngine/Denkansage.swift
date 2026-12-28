@@ -1,3 +1,14 @@
+public extension Denkgebiet {
+    var fach: Reisefach {
+        switch self {
+        case .menge, .stelle, .gleich, .bruch: .mathematik
+        case .laut: .deutsch
+        case .wasser: .nmg
+        case .schleife: .informatik
+        }
+    }
+}
+
 /// Die Ansage ist eine flüchtige Lesefassung des aktuellen Blattes.
 /// Beim Vorlesen wird weder eine Wahl noch ein erfolgreicher Hörversuch gebucht.
 public struct Denkansage: Sendable {
@@ -29,12 +40,7 @@ public struct Denkansage: Sendable {
         let vorher = id.schritt > 0 ? verlauf[id.schritt - 1].anschluss + " " : ""
         let laut = id.gebiet == .laut
         let warten = id.gebiet == .wasser && id.schritt == 0 && !beobachtet && !id.abgegeben
-        let fach: Reisefach = switch id.gebiet {
-        case .menge, .stelle, .gleich, .bruch: .mathematik
-        case .laut: .deutsch
-        case .wasser: .nmg
-        case .schleife: .informatik
-        }
+        let fach = id.gebiet.fach
 
         func fassung(_ text: String) -> String {
             if id.gebiet == .schleife {

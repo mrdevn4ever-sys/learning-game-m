@@ -3,6 +3,7 @@
 public struct Wiederblick: Equatable, Sendable {
     public enum Weg: Hashable, Sendable {
         case lektion(String), karte(String), kurz(String)
+        case denk(Denkkennung)
         case station(String), paar(String), forschen(String)
         case jahr(Jahresmappe.Kennung)
         case modul(String), modulpause(Int), übungsweg(String)
@@ -21,6 +22,7 @@ public struct Wiederblick: Equatable, Sendable {
         public var id: String {
             let kennung: String
             switch weg {
+            case .denk(let id): kennung = "denk-\(id.gebiet.rawValue)-\(id.lauf)"
             case .lektion(let id): kennung = "lektion-" + id
             case .karte(let id): kennung = "karte-" + id
             case .kurz(let id): kennung = "kurz-" + id
@@ -190,6 +192,16 @@ public struct Wiederblick: Equatable, Sendable {
                 let a = t.letzte
                 guard a.kanton == k, a.karte.stufe == klasse, Lernkompass.aktiv(a.karte) else { continue }
                 aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id))
+            }
+        }
+        // Im Heft ist für jedes Thema nur der letzte Durchlauf fällig.
+        // Alte Fristen verschwinden bei der ersten bewussten Wiederaufnahme.
+        for g in Denkgebiet.allCases {
+            let id = h.denkbuch.kennung(g, ort: k.rawValue, klasse: klasse)
+            guard let ab = h.denkbuch.termin(id) else { continue }
+            if jetzt < h.denkbuch.letzteZeit(id) { unsicher = true }
+            if jetzt >= ab {
+                aufnehmen(g.fach, g.titel, "Noch einmal anders · dieselben drei Aufgaben", .denk(id))
             }
         }
         // Bei mehreren Fächern steht zunächst eines pro Fach bereit. Keine

@@ -383,7 +383,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
+        case .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
         }
     }
 
@@ -395,6 +395,10 @@ struct LernreiseView: View {
 
     @ViewBuilder private func wiederaufnahme(_ stelle: Weiterstelle) -> some View {
         switch stelle.weg {
+        case .denk(let id):
+            DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) { k, aktion in
+                senden(.denkV1(k, aktion), aus: stelle)
+            }
         case .ziel(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startkennung: id) { senden($0, aus: stelle) }
@@ -569,7 +573,7 @@ struct LernreiseView: View {
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .modul, .modulpause:
             if let aktion = heft.modulaktion(p, jetzt: jetzt) { ändern(aktion) }
-        case .station, .paar, .wort, .satz, .forschen, .übungsweg: wiederholung = p
+        case .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg: wiederholung = p
         }
     }
 
@@ -581,6 +585,10 @@ struct LernreiseView: View {
 
     @ViewBuilder private func wiederholen(_ p: Wiederblick.Punkt) -> some View {
         switch p.weg {
+        case .denk(let id):
+            DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) { k, aktion in
+                schritt(.denkV1(k, aktion), für: p)
+            }
         case .übungsweg(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startziel: id) { schritt($0, für: p) }
