@@ -92,8 +92,11 @@ public struct AttemptState: Sendable, Equatable {
         } else if event.actor == .app {
             // App-Detour/App-Undo ist kein neuer Kind-Zug. Nur den unveränderten
             // Kind-Anker wieder sichtbar machen, nie mit heutiger Hilfe neu datieren.
-            if case .actionUndone = event.payload, ownLayout,
-               let anchor = retainedLearnerTenAnchor, anchor.positions == positions {
+            guard case .actionUndone = event.payload else {
+                currentTenAnchor = nil
+                return
+            }
+            if ownLayout, let anchor = retainedLearnerTenAnchor, anchor.positions == positions {
                 currentTenAnchor = anchor
             } else {
                 currentTenAnchor = nil
