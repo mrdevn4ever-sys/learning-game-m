@@ -25,9 +25,19 @@ WEGE = {
         "weiter-entwurf-oeffnen weiter-entwurf weiter-entwurf-fertig weiter-striche "
         "weiter-strich-vor weiter-strich-zurueck",
     "testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite":
-        "lernreise-klasse lernreise-englisch sprache-wortschatz",
+        "lernreise-klasse lernreise-sprachen lernreise-zu-faechern lernreise-fachbereich "
+        "lernreise-englisch sprache-wortschatz",
     "testKurzantwortBleibtNachNeustartImRueckblickGetrennt":
-        "lernreise-tagesziel tag-kurz frei-start",
+        "lernreise-tagesziel tag-kurz frei-titel frei-einstieg frei-start frei-frage frei-antwort "
+        "frei-schliessen frei-pruefen frei-stand frei-loesung frei-rueckkehr",
+    "testWortrundeNurGefilterteKarteSchreibstelleUndRueckweg":
+        "wort-suche wort-runde-start wort-runde-platz wort-termin wort-runde-weiter "
+        "wort-runde-titel nachversuch-zurueck wort-runde-ende",
+    "testFrueheWortwiederholungErhaeltTerminNachNeustart":
+        "wort-aufdecken wort-vergleichen wort-termin wort-liste wort-suche",
+    "testWortrundeBernFranzoesischOhneUebertragungZumZweitenWort":
+        "lernreise-kanton lernreise-zu-faechern wort-runde-start wort-runde-platz "
+        "wort-runde-weiter wort-vorn wort-eingabe wort-liste",
 }
 REIHEN = {name: frozenset(werte.split()) for name, werte in WEGE.items()}
 ZEIT = re.compile(r'^\s*t =\s*([0-9]{1,6})(?:\.([0-9]{1,3}))?s\s+(.*)$')

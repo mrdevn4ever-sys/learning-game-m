@@ -64,11 +64,11 @@ class AblaufTests(unittest.TestCase):
             self.x.lesen('t = 1s Tap "tag-wiederholen" Button')
             self.assertIsNone(self.x.lesen(grenze(n, "failed", k)))
 
-    def test_alle_elf_methoden_und_kennungen(self):
+    def test_alle_vierzehn_methoden_und_kennungen(self):
         p = Path("produkt/App")
         tests = (p / "ChnobelUITests/LernmaterialUITests.swift").read_text(encoding="utf-8")
         ansichten = [f.read_text(encoding="utf-8") for f in (p / "Chnobel/Views").glob("*.swift")]
-        self.assertEqual(len(WEGE), 11)
+        self.assertEqual(len(WEGE), 14)
         for name, werte in WEGE.items():
             start = "func " + name + "()"
             self.assertEqual(tests.count(start), 1)
@@ -79,6 +79,14 @@ class AblaufTests(unittest.TestCase):
                     muster = r'.accessibilityIdentifier("bildweg-wahl-\(i)")'
                 elif wert in ("bruch-blatt-aufgabe", "bruch-blatt-schritt"):
                     muster = '.accessibilityIdentifier(aufgabe ? "bruch-blatt-aufgabe" : "bruch-blatt-schritt")'
+                elif wert in ("wort-termin", "wort-eingabe"):
+                    karten = (p / "Chnobel/Views/WortkartenView.swift").read_text(encoding="utf-8")
+                    muster = '.accessibilityIdentifier("' + wert + '")'
+                    self.assertEqual(karten.count(muster), 2 if wert == "wort-termin" else 1)
+                    if wert == "wort-termin":
+                        self.assertIn('Text(termin.hinweis)' + muster, karten)
+                        self.assertIn('Text("Der Zeitpunkt für die Wiederholung ist offen.")' + muster, karten)
+                    continue
                 elif wert == "lernreise-englisch":
                     muster = 'self == .mathe ? "lernreise-stationen" : "lernreise-" + rawValue'
                     reise = (p / "Chnobel/Views/LernreiseView.swift").read_text(encoding="utf-8")
@@ -132,3 +140,28 @@ class AblaufTests(unittest.TestCase):
         for name in ("medienlabor", "zielwege"):
             teil = reise.split(f".sheet(isPresented: ${name})")[1].split(".sheet(")[0]
             self.assertIn(r".environment(\.schreibrahmen, schreibrahmen)", teil)
+
+    def test_wortrunde_ohne_freie_werte_im_bericht(self):
+        ziel = "testWortrundeNurGefilterteKarteSchreibstelleUndRueckweg"
+        self.x.lesen(grenze(ziel, "started"))
+        self.x.lesen('t = 9.00s Tap "wort-runde-start" Button')
+        self.x.lesen('t = 13.01s Find the "wort-termin" Any')
+        self.x.lesen('t = 13.42s Find the "Eigener Text" TextView')
+        self.x.lesen('t = 14.71s Find the "wort-runde-wert-meinwort" Any')
+        self.assertEqual(self.x.lesen(grenze(ziel, "failed")),
+                         dict(methode=ziel, taste="wort-runde-start",
+                              letzteSuche="wort-termin", suchvorgänge=1,
+                              wischversuche=0, abstandMS=5710))
+
+    def test_auswahl_und_kurzfrage_getrennt_von_eingaben(self):
+        ziel = "testKurzantwortBleibtNachNeustartImRueckblickGetrennt"
+        self.x.lesen(grenze(ziel, "started"))
+        self.x.lesen('t = 5.00s Tap "tag-kurz" Button')
+        self.x.lesen('t = 7.50s Find the "frei-start" Any')
+        self.assertEqual(self.x.bericht()["letzteSuche"], "frei-start")
+        self.x.lesen('t = 8.00s Tap "frei-start" Button')
+        self.x.lesen('t = 8.20s Find the "frei-antwort" Any')
+        self.x.lesen('t = 8.30s Type text "5"')
+        self.assertEqual(self.x.lesen(grenze(ziel, "failed")),
+                         dict(methode=ziel, taste="frei-start", letzteSuche="frei-antwort",
+                              suchvorgänge=1, wischversuche=0, abstandMS=300))
