@@ -64,6 +64,7 @@ public struct Lernreise: Equatable, Sendable {
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case deutschpaarV1(Paarjournal.Kennung, Paarjournal.Schritt)
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
+        case atelierV1(Atelierplan.Ziel, Atelierplan.Zug)
         case denkV1(Denkkennung, Denkaktion)
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
@@ -110,6 +111,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var sprache = Sprachjournal()
     public private(set) var deutschjournal = Paarjournal(fach: .deutsch)
     public private(set) var mathejournal = Mathejournal()
+    public private(set) var atelier = Atelierplan()
     public private(set) var denkbuch = Denkbuch()
     public private(set) var stationen = Stationsjournal()
     public private(set) var pausen = [Runde]()
@@ -227,6 +229,9 @@ public struct Lernreise: Equatable, Sendable {
         case .mathepaarV1(let id, let schritt):
             guard runde == nil, mathejournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
+        case .atelierV1(let z, let zug):
+            guard runde == nil, kanton == z.ort, stufe == z.klasse,
+                  atelier.anwenden(z, zug, zeit: zeit) else { return false }
         case .denkV1(let id, let aktion):
             guard runde == nil, kanton.rawValue == id.ort, stufe == id.klasse,
                   denkbuch.anwenden(id, aktion, zeit: zeit) else { return false }
@@ -413,6 +418,8 @@ public struct Lernreise: Equatable, Sendable {
         }
         // Freiheft erfasst bei eigenen Einträgen auch im flüchtigen Betrieb die Gerätezeit.
         if case .freiversuchV1 = aktion { } else { freiheft.gerätezeit(zeit) }
+        if case .denkV1 = aktion { } else { denkbuch.gerätezeit(zeit) }
+        if case .atelierV1 = aktion { } else { atelier.gerätezeit(zeit) }
         lektionen.gerätezeit(zeit)
         tagesheft.gerätezeit(zeit)
         jahresmappe.gerätezeit(zeit)

@@ -56,7 +56,7 @@ public extension Lernreise {
             case .tage: tagesheft.blätter.count
             case .kurz: kurzberichte.count
             case .sprachen: sprache.einträge.count
-            case .stationen: denkbuch.belege.count + stationen.belege.count + mathejournal.einträge.count + deutschjournal.einträge.count + forschen.abschlüsse.count
+            case .stationen: atelier.blätter.count + denkbuch.belege.count + stationen.belege.count + mathejournal.einträge.count + deutschjournal.einträge.count + forschen.abschlüsse.count
             case .medien: laborjournal.belege.count
             case .wege: zieljournal.belege.count
             case .plättchen: legeeinträge.count
@@ -94,7 +94,7 @@ public extension Lernreise {
         }
         let freie = kurzberichte
         let reisen = album.ausflüge.compactMap(\.bericht)
-        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && mathejournal.einträge.isEmpty && deutschjournal.einträge.isEmpty && sprache.einträge.isEmpty && forschen.abschlüsse.isEmpty && denkbuch.belege.isEmpty {
+        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && mathejournal.einträge.isEmpty && deutschjournal.einträge.isEmpty && sprache.einträge.isEmpty && forschen.abschlüsse.isEmpty && denkbuch.belege.isEmpty && atelier.blätter.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -162,6 +162,14 @@ public extension Lernreise {
             for e in sprache.einträge {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen += ["", zeit, e.bericht]
+            }
+        }
+        if teile.contains(.stationen), !atelier.blätter.isEmpty {
+            zeilen += ["", "Matheatelier · freiwillig gemerkte Vergleiche",
+                       "Nur die geprüften Felder auf dem jeweiligen Blatt. Rechenweg, weitere Hilfe und Behalten bleiben offen."]
+            for b in atelier.blätter {
+                let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(b.zeit)))
+                zeilen.append(zeit + " · " + b.bericht)
             }
         }
         if teile.contains(.stationen), !denkbuch.belege.isEmpty {

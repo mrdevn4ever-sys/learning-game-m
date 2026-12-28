@@ -5,11 +5,13 @@ import TaskEngine
 
 enum Lernstart: Identifiable {
     case bibliothek, suche, zusammenleben
+    case atelier(Atelierplan.Ziel)
     case aufgabe(Lernlektion)
     case wiedersehen(Lektionsheft.Eintrag)
 
     var id: String {
         switch self {
+        case .atelier(let z): "atelier-\(z.klasse)-\(z.reihe)-\(z.stelle)-\(z.stand)"
         case .bibliothek: "bibliothek"
         case .suche: "frage"
         case .zusammenleben: "zusammenleben"
@@ -37,6 +39,10 @@ struct LernmaterialView: View {
     var body: some View {
         NavigationStack {
             switch start {
+            case .atelier(let z):
+                if let fall = z.fall, z.klasse == stufe, z.ort == kanton {
+                    Atelierserie(reihe: [fall], thema: z.reihe, start: z)
+                }
             case .bibliothek: katalog
             case .suche: LernsucheView(kanton: kanton, stufe: stufe)
             case .zusammenleben:
@@ -1122,6 +1128,7 @@ private struct Leseausschnitt: View {
 @MainActor
 struct Lektionszugang {
     let heft: Lektionsheft
+    let atelier: Atelierplan
     let kanton: Reisekanton
     let klasse: Int
     let beschäftigt, bereit: Bool

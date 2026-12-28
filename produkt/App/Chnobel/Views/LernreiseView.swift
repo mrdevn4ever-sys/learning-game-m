@@ -309,7 +309,7 @@ struct LernreiseView: View {
                 }
                 Button("Behalten", role: .cancel) {}
             } message: {
-                Text("Alle Fächer, Pausen, Antworten, Lektionschecks, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Forscherfälle, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+                Text("Alle Fächer, Pausen, Antworten, Lektionschecks, Ausflüge, Reiseseiten, Tagesziele, gemerkte Matheaufgaben, Übungswege, Forscherfälle, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -326,7 +326,7 @@ struct LernreiseView: View {
 
     private var lektionszugang: Lektionszugang? {
         guard heft.runde == nil, heft.legeweg == nil, sitzung == nil else { return nil }
-        return Lektionszugang(heft: heft.lektionen, kanton: heft.kanton, klasse: heft.stufe,
+        return Lektionszugang(heft: heft.lektionen, atelier: heft.atelier, kanton: heft.kanton, klasse: heft.stufe,
                               beschäftigt: beschäftigt, bereit: status == .bereit) { aktion in
             guard phase == .active, !beschäftigt, lernstart != nil else { return }
             ändern(aktion)
@@ -573,7 +573,8 @@ struct LernreiseView: View {
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .modul, .modulpause:
             if let aktion = heft.modulaktion(p, jetzt: jetzt) { ändern(aktion) }
-        case .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg: wiederholung = p
+        case .atelier(let z): lernstart = .atelier(z)
+        case .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg, .tag, .anwendung: wiederholung = p
         }
     }
 
@@ -589,6 +590,12 @@ struct LernreiseView: View {
             DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) { k, aktion in
                 schritt(.denkV1(k, aktion), für: p)
             }
+        case .tag(let id):
+            TageszieleView(heft: heft, startziel: id, beschäftigt: beschäftigt,
+                           verfügbar: status == .bereit) { schritt($0, für: p) }
+        case .anwendung(let id, let teil):
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                         startziel: id, startteil: teil) { schritt($0, für: p) }
         case .übungsweg(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startziel: id) { schritt($0, für: p) }
@@ -1013,6 +1020,14 @@ struct LernreiseView: View {
             }
             Lektionsbericht(heft: heft.lektionen)
             Denkbericht(buch: heft.denkbuch)
+            if !heft.atelier.blätter.isEmpty {
+                DisclosureGroup("Matheatelier · gemerkte Vergleiche") {
+                    Text("Die letzten 20 gemerkten Blätter. Nur die geprüften Zahlenfelder zählen hier. Der eigene Rechenweg und weitere Hilfe bleiben offen. Im Bericht findest du diese Einträge unter «Lernstationen».")
+                    ForEach(Array(heft.atelier.blätter.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+                        Text(b.bericht).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
             Bildbericht(heft: heft.bildheft)
             FragequellenView()
             BildquellenView()

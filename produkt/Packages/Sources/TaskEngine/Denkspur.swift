@@ -41,6 +41,7 @@ public struct Denkbeleg: Equatable, Sendable {
     public let wahl: Int?
     public let sicher: Bool
     public let zeit: Int64
+    let nachPause: Bool
     public var art: Art {
         guard let wahl else { return .offen }
         return wahl == id.aufgabe.ziel ? .passend : .abweichend
@@ -126,7 +127,8 @@ public struct Denkbeleg: Equatable, Sendable {
         let ergebnis = art == .passend ? "passend" : art == .abweichend ? "abweichend" : "keine Wertung"
         let hilfe = ["kein Tipp geöffnet", "Tipp geöffnet", "bis zum Zwischenschritt", "bis zum Lösungsweg"][id.hilfen]
         let sicherheit = sicher ? "sicher gewählt" : "unsicher gewählt"
-        let zeitpunkt = id.lauf == 1 ? "erste Runde" : "wiederholt nach mindestens 24 Stunden Gerätezeit"
+        let zeitpunkt = id.lauf == 1 ? "erste Runde" :
+            nachPause ? "wiederholt nach mindestens 24 Stunden Gerätezeit" : "erneut gezeigt, Zeitabstand unklar"
         return "\(id.ort) · Klasse \(id.klasse) · \(id.gebiet.titel) · \(zeitpunkt) · \(id.schritt + 1)/3 · Auswahl \(antwort) · \(ergebnis) · \(hilfe) · \(sicherheit)"
     }
 }
@@ -139,6 +141,8 @@ public struct Denkbuch: Equatable, Sendable {
     }
     private struct Seite: Equatable, Sendable {
         var letzteZeit: Int64 = 0
+        var abschnitt = 0
+        var nachPause = false
         var lauf = 1
         var schritt = 0
         var hilfen = 0
@@ -147,6 +151,27 @@ public struct Denkbuch: Equatable, Sendable {
     }
 
     private var seiten = [Ort: Seite]()
+    private var uhr: Int64?
+    private var abschnitt = 0
+
+    mutating func gerätezeit(_ t: Int64) {
+        guard !seiten.isEmpty else { return }
+        if t == 0 || t < (uhr ?? 0) { abschnitt += 1 }
+        uhr = t
+    }
+
+    public func fertig(_ id: Denkkennung) -> Bool {
+        id.abgegeben && id.schritt == 2 && runde(id).count == 3
+    }
+
+    /// Technisch zulässiger Neustart und belegbarer Zeitabstand sind getrennt.
+    public func frist(_ id: Denkkennung, jetzt: Int64) -> Int64? {
+        let ort = Ort(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse)
+        guard (1...253_402_300_799).contains(jetzt), jetzt >= (uhr ?? 0),
+              seiten[ort]?.abschnitt == abschnitt else { return nil }
+        return termin(id)
+    }
+
     public private(set) var belege = [Denkbeleg]()
     public init() {}
 
@@ -167,7 +192,7 @@ public struct Denkbuch: Equatable, Sendable {
     }
 
     public func termin(_ id: Denkkennung) -> Int64? {
-        guard id.abgegeben, id.schritt == 2, let ende = runde(id).last else { return nil }
+        guard fertig(id), let ende = runde(id).last, ende.zeit <= 253_402_300_799 - 86_400 else { return nil }
         return ende.zeit + 86_400
     }
 
@@ -178,6 +203,7 @@ public struct Denkbuch: Equatable, Sendable {
         let ort = Ort(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse)
         var s = seiten[ort] ?? Seite()
         guard zeit >= s.letzteZeit else { return false }
+        let epoche = abschnitt + (zeit < (uhr ?? 0) ? 1 : 0)
         switch aktion {
         case .hilfe:
             guard !s.abgegeben, s.hilfen < 3 else { return false }
@@ -185,7 +211,9 @@ public struct Denkbuch: Equatable, Sendable {
         case .antwort(let wahl, let sicher):
             guard !s.abgegeben else { return false }
             if let wahl, !id.aufgabe.antworten.indices.contains(wahl) { return false }
-            let b = Denkbeleg(id: id, wahl: wahl, sicher: sicher, zeit: zeit)
+            let b = Denkbeleg(id: id, wahl: wahl, sicher: sicher, zeit: zeit,
+                              nachPause: s.nachPause && s.abschnitt == epoche)
+            if id.schritt == 2 { s.abschnitt = epoche }
             s.belege.append(b)
             belege.append(b)
         case .weiter:
@@ -194,10 +222,11 @@ public struct Denkbuch: Equatable, Sendable {
             s.hilfen = 0
         case .nochmals:
             guard let ab = termin(id), zeit >= ab else { return false }
-            s = Seite(lauf: s.lauf + 1)
+            s = Seite(abschnitt: epoche, nachPause: frist(id, jetzt: zeit) != nil, lauf: s.lauf + 1)
         }
         s.letzteZeit = zeit
         seiten[ort] = s
+        gerätezeit(zeit)
         return true
     }
 }

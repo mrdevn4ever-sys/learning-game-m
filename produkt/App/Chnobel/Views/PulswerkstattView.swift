@@ -69,10 +69,10 @@ private struct Pulsrunde: View {
                 Notenzeile(punktZuerst: r.nummer == 0)
             }
             Pulsreihe(felder: r.muster.felder, länge: r.muster.felder.count, name: "Beispiel")
-            Text(r.muster.raster + " Ein Stern steht für Stark, ein Punkt für Leicht. Ein Strich lässt den Einsatz aus.")
+            Text(r.muster.legende)
                 .font(.body)
-            let anleitung = " Ein Stern bedeutet Stark, ein Punkt Leicht, ein Strich Pause. Du kannst im Takt tippen oder ohne Zeitdruck Feld für Feld legen."
-            vorlesen("Auftrag vorlesen", r.muster.auftrag + " " + r.muster.merkvers + ". " + r.muster.raster + anleitung, stimme ?? "")
+            let anleitung = " Du kannst im Takt tippen oder ohne Zeitdruck Feld für Feld legen."
+            vorlesen("Auftrag vorlesen", r.muster.auftrag + " " + r.muster.merkvers + ". " + r.muster.legende + anleitung, stimme ?? "")
                 .disabled(stimme == nil)
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)

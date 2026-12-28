@@ -5,16 +5,27 @@ import TaskEngine
 @MainActor
 struct MatheatelierView: View {
     let klasse: Int
+    @Environment(\.lektionszugang) private var zugang
 
     var body: some View {
         List {
             Section {
                 Text("Wähle eine Reihe. Du kannst die Zahlen selbst eingeben, einen Tipp holen oder den Weg vergleichen. Das Übungsblatt bleibt bis zum Verlassen der Reihe geöffnet.")
             }
+            if let zugang, zugang.klasse == klasse {
+                Section("Üben mit Pause") {
+                    Text("Nach dem Prüfen kannst du einen Vergleich im Reisebuch merken. Bei einem Tipp, einer geöffneten Lösung oder einer abweichenden Zahl kommt schon nach einem Tag eine ähnliche Aufgabe. Sonst sind es drei Tage, mit passendem Zusatz sieben.")
+                    ForEach(0..<3, id: \.self) { thema in
+                        if let b = zugang.atelier.blatt(zugang.kanton, klasse, thema) {
+                            Ateliertermin(b: b, zugang: zugang)
+                        }
+                    }
+                }
+            }
             ForEach(Array(Matheatelier.serien(klasse).enumerated()), id: \.offset) { index, reihe in
                 if let erste = reihe.first {
                     NavigationLink {
-                        Atelierserie(reihe: reihe)
+                        Atelierserie(reihe: reihe, thema: index)
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(erste.titel).font(.headline)
@@ -33,6 +44,9 @@ struct MatheatelierView: View {
 }
 
 private struct Arbeitsstand {
+    var spur: Ateliervergleich
+    let beginn = Int64(Date().timeIntervalSince1970)
+    var ziel: Atelierplan.Ziel?
     var antwort = ""
     var tipp = false
     var weg = false
@@ -43,7 +57,10 @@ private struct Arbeitsstand {
 }
 
 @MainActor
-private struct Atelierserie: View {
+struct Atelierserie: View {
+    @Environment(\.lektionszugang) private var zugang
+    let thema: Int
+    let start: Atelierplan.Ziel?
     let reihe: [Matheatelier]
     @State private var position = 0
     @State private var blätter: [Arbeitsstand]
@@ -71,9 +88,11 @@ private struct Atelierserie: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var beginn: Bool
 
-    init(reihe: [Matheatelier]) {
+    init(reihe: [Matheatelier], thema: Int, start: Atelierplan.Ziel? = nil) {
         self.reihe = reihe
-        _blätter = State(initialValue: reihe.map { _ in Arbeitsstand() })
+        self.thema = thema
+        self.start = start
+        _blätter = State(initialValue: reihe.map { Arbeitsstand(spur: Ateliervergleich($0)) })
     }
 
     var body: some View {
@@ -82,7 +101,7 @@ private struct Atelierserie: View {
                 VStack(alignment: .leading, spacing: 18) {
                     if reihe.indices.contains(position), blätter.indices.contains(position) {
                         let fall = reihe[position]
-                        Text("Aufgabe \(position + 1) von \(reihe.count)")
+                        Text(start == nil ? "Aufgabe \(position + 1) von \(reihe.count)" : "Nach der Pause · eine neue Zahlenfrage")
                             .font(.headline).accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($beginn).id("anfang")
                         ProgressView(value: Double(position + 1), total: Double(reihe.count))
@@ -96,9 +115,16 @@ private struct Atelierserie: View {
                         Atelierskizze(bild: fall.bild)
                         if let motiv = fall.hilfe.bild { Anfangsbild(motiv: motiv) }
                         Atelierantwort(aufgabe: fall, stand: $blätter[position], ton: lesen, sprung: $sprung).id(fall.id)
-                        Button("Zurück zur vorigen Aufgabe") { wechseln(-1) }
-                            .disabled(position == 0).frame(minHeight: 44)
-                        if position + 1 < reihe.count {
+                        if let zugang, let ziel = blätter[position].ziel {
+                            Ateliermerken(stand: blätter[position], ziel: ziel, zugang: zugang, ton: lesen)
+                        }
+                        if start == nil {
+                            Button("Zurück zur vorigen Aufgabe") { wechseln(-1) }
+                                .disabled(position == 0).frame(minHeight: 44)
+                        }
+                        if start != nil {
+                            Text("Hier endet dein Übungsblatt. Du kannst es schliessen oder deine Antwort nochmals prüfen.")
+                        } else if position + 1 < reihe.count {
                             Button("Nächste Aufgabe") { wechseln(1) }.buttonStyle(.borderedProminent)
                                 .frame(minHeight: 44).accessibilityIdentifier("atelier-weiter")
                         } else {
@@ -127,6 +153,13 @@ private struct Atelierserie: View {
                     .accessibilityIdentifier("atelier-ton-stopp")
             } else if fehlt {
                 Tonhinweis().padding(8).background(.regularMaterial)
+            }
+        }
+        .onAppear {
+            guard let zugang else { return }
+            for i in reihe.indices where blätter[i].ziel == nil {
+                let z = start ?? zugang.atelier.ziel(zugang.kanton, zugang.klasse, thema, i)
+                if z?.fall?.id == reihe[i].id { blätter[i].ziel = z }
             }
         }
         .task(id: lauf) {
@@ -166,6 +199,92 @@ private struct Atelierserie: View {
                 }
             }
         }
+    }
+}
+
+
+@MainActor
+private struct Ateliertermin: View {
+    let b: Atelierplan.Blatt
+    let zugang: Lektionszugang
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(b.bericht).fixedSize(horizontal: false, vertical: true)
+            TimelineView(.periodic(from: .now, by: 60)) { uhr in
+                let jetzt = Int64(uhr.date.timeIntervalSince1970)
+                if !zugang.bereit {
+                    Text("Änderung nicht bestätigt. Schliesse das Blatt und prüfe die Lernreise.")
+                } else if !zugang.atelier.uhrStimmt(b.ziel, jetzt: jetzt) {
+                    Text("Die Gerätezeit ist unklar. Du kannst frei üben oder den Termin entfernen.")
+                } else if jetzt >= b.ab, let fall = b.nächstes.fall {
+                    NavigationLink {
+                        Atelierserie(reihe: [fall], thema: b.ziel.reihe, start: b.nächstes)
+                    } label: {
+                        Label("Mit anderen Zahlen wiederholen", systemImage: "arrow.clockwise")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("atelier-wiederholen-\(b.ziel.reihe)")
+                } else {
+                    Text("Wieder ab " + Date(timeIntervalSince1970: Double(b.ab)).formatted() + " laut Geräteuhr.")
+                        .accessibilityIdentifier("atelier-termin-\(b.ziel.reihe)")
+                }
+            }
+            Button("Termin entfernen") {
+                guard phase == .active, !zugang.beschäftigt, zugang.bereit else { return }
+                zugang.speichern(.atelierV1(b.nächstes, .entfernen))
+            }.buttonStyle(.borderless).frame(minHeight: 44)
+                .disabled(zugang.beschäftigt || !zugang.bereit)
+                .accessibilityIdentifier("atelier-entfernen-\(b.ziel.reihe)")
+            Text("Das gemerkte Blatt bleibt im Reisebuch.").font(.footnote)
+        }
+    }
+}
+
+@MainActor
+private struct Ateliermerken: View {
+    let stand: Arbeitsstand
+    let ziel: Atelierplan.Ziel
+    let zugang: Lektionszugang
+    let ton: Atelierlesen
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        let plan = zugang.atelier
+        let alt = plan.blatt(ziel.ort, ziel.klasse, ziel.reihe)
+        let spur = stand.spur
+        let jetzt = Int64(Date().timeIntervalSince1970)
+        VStack(alignment: .leading, spacing: 10) {
+            if !zugang.bereit {
+                Text("Das Speichern wurde nicht bestätigt. Prüfe das Reisebuch nach dem Schliessen.")
+            } else if let alt, alt.ziel == ziel {
+                Text("Für die nächste Übung gemerkt.").font(.headline).accessibilityIdentifier("atelier-gemerkt")
+                Text(alt.spur.text)
+                Text("Weitere Versuche auf diesem Blatt sind frei. Den Termin findest du im Matheatelier.")
+            } else if stand.prüfung == .passt || stand.prüfung == .prüfen {
+                Text(spur.anstoss).fixedSize(horizontal: false, vertical: true)
+                ton.taste("Vorschlag hören", spur.anstoss, "atelier-vorschlag-ton")
+                if !plan.uhrStimmt(ziel, jetzt: jetzt) {
+                    Text("Die Gerätezeit ist unklar. Du kannst hier frei weiterüben.")
+                } else if plan.möglich(ziel, spur, beginn: stand.beginn, jetzt: jetzt) {
+                    let abstand = spur.tage == 1 ? "in einem Tag" : "in \(spur.tage) Tagen"
+                    let text = spur.text + " Eine ähnliche Aufgabe kommt " + abstand + " zu «Heute wiederholen»."
+                    Text(text).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    ton.taste("Vergleich und Termin hören", text, "atelier-termin-ton")
+                    Button("Für die nächste Übung merken") {
+                        let zeit = Int64(Date().timeIntervalSince1970)
+                        guard phase == .active, zugang.bereit, !zugang.beschäftigt,
+                              plan.möglich(ziel, spur, beginn: stand.beginn, jetzt: zeit) else { return }
+                        ton.stoppen()
+                        zugang.speichern(.atelierV1(ziel, .merken(spur, beginn: stand.beginn)))
+                    }.buttonStyle(.borderedProminent).frame(minHeight: 44).disabled(zugang.beschäftigt)
+                        .accessibilityIdentifier("atelier-merken")
+                    Text("Nur dieser Vergleich und dein Termin kommen ins Reisebuch. Deine Zahlen, Notizen und Bilder bleiben auf dem Übungsblatt.").font(.footnote)
+                } else if alt != nil {
+                    Text("Für diese Reihe gibt es schon einen Termin im Matheatelier. Hier kannst du frei üben.")
+                }
+            }
+        }.fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -245,7 +364,9 @@ private struct Atelierantwort: View {
                 guard phase == .active else { return }
                 ton.stoppen()
                 schreiben = false
-                stand.prüfung = aufgabe.abgleich(stand.antwort)
+                let vergleich = aufgabe.abgleich(stand.antwort)
+                stand.prüfung = vergleich
+                stand.spur.vergleichen(.frage, vergleich)
                 if stand.prüfung == .prüfen { stand.hilfeBenutzt = true }
                 ergebnis = true
                 sprung = "atelier-rückmeldung"
@@ -259,6 +380,7 @@ private struct Atelierantwort: View {
                 ton.stoppen()
                 schreiben = false
                 stand.tipp.toggle()
+                if stand.tipp { stand.spur.öffnen(.tipp) }
                 stand.hilfeBenutzt = true
             }.frame(minHeight: 44).accessibilityIdentifier("atelier-tipp-schalter")
             if stand.tipp {
@@ -269,6 +391,7 @@ private struct Atelierantwort: View {
                 ton.stoppen()
                 schreiben = false
                 stand.weg.toggle()
+                if stand.weg { stand.spur.öffnen(.weg) }
                 stand.hilfeBenutzt = true
             }.frame(minHeight: 44).buttonStyle(.bordered)
             if stand.weg {
@@ -295,10 +418,10 @@ private struct Atelierantwort: View {
             Button(stand.schritt ? "Zwischenschritt schliessen" : "Einen Schritt probieren") {
                 ton.stoppen()
                 stand.schritt.toggle()
-                if stand.schritt { sprung = "zwischen-frage" }
+                if stand.schritt { stand.spur.öffnen(.zwischenschritt); sprung = "zwischen-frage" }
             }.frame(minHeight: 44).accessibilityIdentifier("atelier-zwischen")
             if stand.schritt {
-                Zusatzfrage(schritt: aufgabe.hilfe.zwischen, art: "zwischen", ton: ton, sprung: $sprung) {
+                Zusatzfrage(schritt: aufgabe.hilfe.zwischen, art: "zwischen", ton: ton, sprung: $sprung, spur: $stand.spur) {
                     ton.stoppen()
                     stand.schritt = false
                     sprung = "atelier-antwort"
@@ -312,7 +435,7 @@ private struct Atelierantwort: View {
                 if stand.schritt { sprung = "weiterdenken-frage" }
             }.buttonStyle(.bordered).frame(minHeight: 44).accessibilityIdentifier("atelier-transfer")
             if stand.schritt {
-                Zusatzfrage(schritt: aufgabe.hilfe.weiter, art: "weiterdenken", ton: ton, sprung: $sprung, zurück: nil)
+                Zusatzfrage(schritt: aufgabe.hilfe.weiter, art: "weiterdenken", ton: ton, sprung: $sprung, spur: $stand.spur, zurück: nil)
             }
             Text(aufgabe.vertiefung).font(.title3)
             ton.taste("Denkfrage hören", aufgabe.vertiefung, "atelier-denkfrage-ton")
@@ -335,6 +458,7 @@ private struct Zusatzfrage: View {
     let art: String
     let ton: Atelierlesen
     @Binding var sprung: String?
+    @Binding var spur: Ateliervergleich
     let zurück: (() -> Void)?
     @Environment(\.scenePhase) private var phase
     @State private var text = ""
@@ -374,7 +498,9 @@ private struct Zusatzfrage: View {
                 guard phase == .active else { return }
                 ton.stoppen()
                 schreibt = false
-                prüfung = schritt.prüfen(text)
+                let ergebnis = schritt.prüfen(text)
+                prüfung = ergebnis
+                spur.vergleichen(zurück == nil ? .zusatz : .zwischen, ergebnis)
                 sprung = art + "-antwort"
                 fokus = "antwort"
             }.buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier(art + "-prüfen")
@@ -387,6 +513,7 @@ private struct Zusatzfrage: View {
                     Button(weg ? "Erklärung zudecken" : "Erklärung anschauen") {
                         ton.stoppen()
                         weg.toggle()
+                        if weg && zurück == nil { spur.öffnen(.zusatzweg) }
                         if weg { sprung = art + "-weg"; fokus = "weg" }
                     }.frame(minHeight: 44).accessibilityIdentifier(art + "-anzeigen")
                     if weg {
@@ -400,7 +527,7 @@ private struct Zusatzfrage: View {
                 Button("Zur ersten Frage", action: zurück).frame(minHeight: 44)
                     .accessibilityIdentifier("zwischen-zurueck")
             }
-            Text("Du übst hier für dich. Auf deinem Blatt bleibt die erste Aufgabe stehen.").font(.footnote)
+            Text("Wenn du zurückgehst, bleibt die erste Aufgabe auf dem Blatt.").font(.footnote)
         }
         .padding(14).background(Color.indigo.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .onAppear { fokus = "frage" }

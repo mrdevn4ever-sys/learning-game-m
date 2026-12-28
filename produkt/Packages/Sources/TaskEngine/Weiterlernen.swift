@@ -122,7 +122,7 @@ extension Lernreise {
             let g = vorher.gebiet
             let key = Unterbruch.denk(kanton, stufe, g)
             let id = denkbuch.kennung(g, ort: kanton.rawValue, klasse: stufe)
-            guard denkbuch.termin(id) == nil else {
+            guard !denkbuch.fertig(id) else {
                 unterbrüche[key] = nil
                 return
             }

@@ -4,6 +4,7 @@ public struct Wiederblick: Equatable, Sendable {
     public enum Weg: Hashable, Sendable {
         case lektion(String), karte(String), kurz(String)
         case denk(Denkkennung)
+        case atelier(Atelierplan.Ziel), tag(String), anwendung(String, Zielweg.Teil)
         case station(String), paar(String), forschen(String)
         case jahr(Jahresmappe.Kennung)
         case modul(String), modulpause(Int), übungsweg(String)
@@ -22,6 +23,9 @@ public struct Wiederblick: Equatable, Sendable {
         public var id: String {
             let kennung: String
             switch weg {
+            case .atelier(let z): kennung = "atelier-\(z.reihe)-\(z.stand)-\(z.stelle)"
+            case .tag(let id): kennung = "tag-" + id
+            case .anwendung(let id, let teil): kennung = "anwendung-" + id + "-" + teil.rawValue
             case .denk(let id): kennung = "denk-\(id.gebiet.rawValue)-\(id.lauf)"
             case .lektion(let id): kennung = "lektion-" + id
             case .karte(let id): kennung = "karte-" + id
@@ -103,7 +107,9 @@ public struct Wiederblick: Equatable, Sendable {
             for z in Zielweg.angebot(k, klasse) {
                 let e = journal.empfehlung(z.id, jetzt: jetzt, kanton: k)
                 if e.zeitOffen { unsicher = true }
-                if e.fällig && journal.spur(z.id).offen.isEmpty && journal.fortsetzen(z.id, kanton: k) == nil {
+                let offene = journal.spur(z.id).offen
+                if e.fällig && offene[e.teil] == nil && !offene.values.contains(where: { $0.kanton == k })
+                    && journal.fortsetzen(z.id, kanton: k) == nil {
                     aufnehmen(z.fach, z.titel, "Übungsweg", .übungsweg(z.id))
                 }
             }
@@ -141,6 +147,37 @@ public struct Wiederblick: Equatable, Sendable {
             guard h.freiheft.letztes(b.id.ziel, ort: k)?.id == b.id else { continue }
             guard let ab = h.freiheft.nächsterTag(b, jetzt: jetzt) else { unsicher = true; continue }
             if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel)) }
+        }
+        // Ein Tagesblatt, die Kurzaufgabe und die andere Anwendung haben
+        // eigene Fristen. Ein offenes Tagesblatt hat im Tagesheft Vorrang.
+        if !h.tagesheft.blätter.isEmpty || !h.freiheft.blätter.isEmpty {
+            let aktiv = h.tagesheft.aktiv(k, klasse: klasse)
+            if let b = aktiv {
+                aufnehmen(b.weg.frage.fach, b.weg.frage.titel, "Tagesziel", .tag(b.id.ziel), weiter: true)
+            }
+            let wege = Tagesweg.angebot(k, klasse: klasse)
+            for idee in h.tagesideen(wege, jetzt: jetzt) {
+                let frage = idee.weg.frage
+                if idee.zeitOffen { unsicher = true }
+                if aktiv == nil, idee.tageszielFällig {
+                    aufnehmen(frage.fach, frage.titel, "Tagesziel", .tag(idee.id))
+                }
+                if let a = idee.wiederaufnahme, a.fällig, a.belegtIn == nil {
+                    let offen = journal.spur(idee.id).offen[a.teil]
+                    aufnehmen(frage.fach, frage.titel, "Andere Anwendung nach der Kurzaufgabe",
+                              .anwendung(idee.id, a.teil), weiter: offen?.kanton == k)
+                }
+            }
+        }
+        for b in h.atelier.fällig(k, klasse, jetzt: jetzt) {
+            if let fall = b.nächstes.fall {
+                aufnehmen(.mathematik, fall.titel, "Matheatelier · andere Zahlen", .atelier(b.nächstes))
+            }
+        }
+        if (0..<3).compactMap({ h.atelier.blatt(k, klasse, $0) }).contains(where: {
+            !h.atelier.uhrStimmt($0.ziel, jetzt: jetzt)
+        }) {
+            unsicher = true
         }
         var jahre = Set<String>()
         for b in h.jahresmappe.blätter.reversed() where b.id.ort == k && b.aufgabe.stufe == klasse {
@@ -198,8 +235,8 @@ public struct Wiederblick: Equatable, Sendable {
         // Alte Fristen verschwinden bei der ersten bewussten Wiederaufnahme.
         for g in Denkgebiet.allCases {
             let id = h.denkbuch.kennung(g, ort: k.rawValue, klasse: klasse)
-            guard let ab = h.denkbuch.termin(id) else { continue }
-            if jetzt < h.denkbuch.letzteZeit(id) { unsicher = true }
+            guard h.denkbuch.fertig(id) else { continue }
+            guard let ab = h.denkbuch.frist(id, jetzt: jetzt) else { unsicher = true; continue }
             if jetzt >= ab {
                 aufnehmen(g.fach, g.titel, "Noch einmal anders · dieselben drei Aufgaben", .denk(id))
             }

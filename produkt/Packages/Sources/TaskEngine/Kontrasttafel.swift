@@ -113,7 +113,11 @@ public struct Kontrasttafel: Sendable, Equatable {
     public private(set) var anzahl = 0
     public private(set) var vorlageGeöffnet = false
     public private(set) var bearbeitet = true
-    public var begonnen: Bool { vorlageGeöffnet || erster != nil || !vorher.isEmpty || stand.herkunft != .raster }
+    public var begonnen: Bool {
+        // Nach 32 Rücknahmen kann das älteste noch erreichbare Bild farbig sein.
+        vorlageGeöffnet || erster != nil || !vorher.isEmpty || stand.herkunft != .raster
+            || stand.farben.contains { $0 != .frei }
+    }
     public var kannZurück: Bool { bearbeitet && !vorher.isEmpty }
     public var kannVorlage: Bool { bearbeitet && farben != Self.beispiel }
     public var vergleichbar: Bool {

@@ -118,7 +118,7 @@ public extension Denkbuch {
     /// laufenden oder abgelösten Runde auf frühere Lösungen.
     func rückblick(_ id: Denkkennung) -> [Denkvergleich] {
         guard id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse),
-              termin(id) != nil else { return [] }
+              fertig(id) else { return [] }
         let alle = runde(id)
         return alle.dropLast().enumerated().map { n, b in
             let k = Denkkennung(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse,

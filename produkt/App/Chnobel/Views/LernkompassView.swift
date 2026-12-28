@@ -174,6 +174,7 @@ struct LernkompassView: View {
 @MainActor
 struct TageszieleView: View {
     let heft: Lernreise
+    var startziel: String? = nil
     let beschäftigt: Bool
     let verfügbar: Bool
     let senden: (Lernreise.Aktion) -> Void
@@ -236,7 +237,10 @@ struct TageszieleView: View {
         .task {
             let ort = heft.kanton, klasse = heft.stufe
             let werte = await Task.detached(priority: .userInitiated) { Tagesweg.angebot(ort, klasse: klasse) }.value
-            if !Task.isCancelled { wege = werte }
+            if !Task.isCancelled {
+                if let startziel, werte.contains(where: { $0.id == startziel }) { auswahl = startziel }
+                wege = werte
+            }
         }
         .onChange(of: aktiv?.id) { alt, neu in
             beendet = neu == nil ? alt : nil
@@ -732,10 +736,10 @@ struct DenkwegeView: View {
         heft.denkbuch.kennung(g, ort: heft.kanton.rawValue, klasse: heft.stufe)
     }
 
-    private func nachPause(_ id: Denkkennung) -> some View {
+    private func nachPause(_ id: Denkkennung, sicher: Bool) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Nach der Pause").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text(sicher ? "Nach der Pause" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
                 Button { senden(id, .nochmals) } label: {
                     Label("Ohne Rückblick beginnen", systemImage: "arrow.clockwise")
@@ -757,7 +761,7 @@ struct DenkwegeView: View {
                 Text("Du entscheidest, womit du anfängst. Als Nächstes siehst du die Idee in einer anderen Aufgabe. Wie du gedacht hast, weisst du selbst am besten.")
                 ForEach(Denkgebiet.allCases, id: \.self) { g in
                     let id = stand(g)
-                    let fertig = heft.denkbuch.termin(id) != nil
+                    let fertig = heft.denkbuch.fertig(id)
                     let zahl = id.schritt + (id.abgegeben ? 1 : 0)
                     let ort = fertig ? "Rückblick und Wiederholung" : "\(zahl) von 3 abgegeben"
                     Button {
@@ -793,7 +797,7 @@ struct DenkwegeView: View {
                             Text("Die Uhr zeigt eine frühere Zeit als beim letzten Versuch. Prüfe die Gerätezeit.").padding()
                         } else if let ab = heft.denkbuch.termin(id), uhr.date.timeIntervalSince1970 >= Double(ab),
                                   rückblick != id {
-                            nachPause(id)
+                            nachPause(id, sicher: heft.denkbuch.frist(id, jetzt: Int64(uhr.date.timeIntervalSince1970)) != nil)
                         } else {
                             Denkseite(id: id, buch: heft.denkbuch, ausStation: ausStation,
                                       senden: { senden(id, $0) }, zurück: {
@@ -1033,19 +1037,26 @@ private struct Denkseite: View {
         Text("Zum Ausprobieren").font(.headline)
         Text(a.auftrag)
         Denkbild(id: id)
-        if let termin = buch.termin(id) {
+        if buch.fertig(id) {
             if id.gebiet == .wasser {
                 Text("Vergleiche deine Vermutung mit der Beobachtung. Wie würdest du deine Regel jetzt formulieren?")
             }
             if let beispiel = buch.beispiel(id) { ausprobieren(beispiel) }
             ForEach(buch.rückblick(id)) { blatt in frühereAufgabe(blatt) }
-            Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
             TimelineView(.periodic(from: .now, by: 30)) { uhr in
-                if uhr.date.timeIntervalSince1970 >= Double(termin) {
-                    taste("Nach der Pause wiederholen") { bestätigen(.nochmals) }
-                        .buttonStyle(.bordered)
+                let jetzt = Int64(uhr.date.timeIntervalSince1970)
+                if let termin = buch.frist(id, jetzt: jetzt) {
+                    Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
+                    if jetzt >= termin {
+                        taste("Nach der Pause wiederholen") { bestätigen(.nochmals) }.buttonStyle(.bordered)
+                    } else {
+                        Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
+                    }
                 } else {
-                    Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
+                    Text("Die Zeit ist unklar. Deine drei Antworten bleiben im Rückblick.")
+                    if let ab = buch.termin(id), jetzt >= ab {
+                        taste("Erneut ausprobieren") { bestätigen(.nochmals) }.buttonStyle(.bordered)
+                    }
                 }
             }
             taste(ausStation ? "Zurück zum Stationsblatt" : "Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)

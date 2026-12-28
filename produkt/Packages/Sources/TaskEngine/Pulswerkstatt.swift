@@ -34,6 +34,9 @@ public struct Pulswerkstatt: Sendable {
         }
 
         public var einsätze: [Int] { felder.indices.filter { felder[$0] != .still } }
+        public var legende: String {
+            raster + " Ein Stern steht für Stark, ein Punkt für Leicht. Ein Strich heisst, dass kein neuer Ton beginnt. Zähle das Feld mit."
+        }
         public var raster: String {
             switch teilung {
             case 2: "Zwei Felder füllen einen Puls."

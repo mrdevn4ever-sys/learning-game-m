@@ -13,6 +13,33 @@ struct MusikstationTests {
         if !erlaubt { #expect(h == alt) }
     }
 
+    @Test func pausenDuerfenInDerEigenenVarianteWandern() throws {
+        var r = try #require(Klangraster(motiv: "E-GDEF-C", versuch: 1))
+        try schritt(&r, .zeichen)
+        try schritt(&r, .wählen(r.gleich))
+        for (i, t) in r.spur(.vorlage).enumerated() { try schritt(&r, .legen(i, t)) }
+        try schritt(&r, .prüfen)
+        let hinweis = try #require(r.hinweis)
+        #expect(!hinweis.contains("behalte die Pausen") && hinweis.contains("Auftrag"))
+        try schritt(&r, .abwandeln)
+        try schritt(&r, .legen(1, .g))
+        try schritt(&r, .legen(2, .pause))
+        try schritt(&r, .legen(6, .c))
+        try schritt(&r, .legen(7, .pause))
+        try schritt(&r, .behalten)
+        let reihe = try #require(r.variante)
+        #expect(reihe.map(\.rawValue).joined() == "EG-DEFC-")
+    }
+
+    @Test func keinEinsatzIstAuchBeiDerPunktiertenAchtelMoeglich() throws {
+        for klasse in 1...6 {
+            let r = try #require(Pulswerkstatt(klasse: klasse))
+            #expect(r.muster.legende.contains("kein neuer Ton"))
+            #expect(!r.muster.legende.contains("Pause"))
+            if klasse == 5 { #expect(r.muster.einsätze == [0, 3, 4, 5, 6, 7]) }
+        }
+    }
+
     @Test func zweiProfileMitAllenStrangkennungenUndPassenderKlasse() throws {
         let neu = Lernstation.musik
         try #require(neu.count == 110 && Set(neu.map(\.code)).count == 110)

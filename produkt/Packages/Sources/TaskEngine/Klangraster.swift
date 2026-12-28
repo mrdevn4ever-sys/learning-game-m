@@ -180,7 +180,7 @@ public struct Klangraster: Equatable, Sendable {
             let richtung = ziel[i].hertz > f[i].hertz ? "höher" : "tiefer"
             tipp = "Dein Rhythmus passt. Auf Schlag \(i + 1) klingt der Ton in der Vorlage \(richtung)."
         } else {
-            tipp = "Rhythmus und Töne passen im Raster. Ändere jetzt einen Ton und behalte die Pausen."
+            tipp = "Rhythmus und Töne passen im Raster. Lies den Auftrag für deine eigene Variante nochmals. Was soll sich ändern?"
         }
         return Vergleich(felder: f, abstände: stelle == nil, gleich: ziel == f, hilfen: hilfen,
                          mitZeichen: sichtbar, hinweis: tipp)

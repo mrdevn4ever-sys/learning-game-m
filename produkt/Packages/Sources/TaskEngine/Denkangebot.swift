@@ -65,7 +65,7 @@ public extension Lernreise {
         }
         let start = denkbuch.kennung(thema, ort: kanton.rawValue, klasse: stufe)
         let titel: String
-        if denkbuch.termin(start) != nil { titel = "Zur fertigen Runde" }
+        if denkbuch.fertig(start) { titel = "Zur fertigen Runde" }
         else if start.abgegeben || start.hilfen > 0 || start.lauf > 1 || start.schritt > 0 {
             titel = "Weiterüben"
         } else { titel = "Ausprobieren" }
@@ -192,7 +192,7 @@ public struct Denkbeispiel: Equatable, Sendable {
 public extension Denkbuch {
     func beispiel(_ id: Denkkennung) -> Denkbeispiel? {
         guard id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse),
-              termin(id) != nil else { return nil }
+              fertig(id) else { return nil }
         let belege = runde(id)
         let grund: String
         let einfach: Bool

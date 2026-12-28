@@ -14,6 +14,55 @@ struct WiederblickTests {
         Wiederblick(h, jetzt: jetzt)
     }
 
+    @Test func tageszielUnterscheidetFortsetzenVonFaelligkeit() throws {
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if h.kanton != k || klasse != h.stufe { try schritt(&h, .profil(k, klasse)) }
+                let w = try #require(Tagesweg.angebot(k, klasse: klasse).first)
+                let id = h.tagesheft.nächstes(w, art: .einstieg)
+                try schritt(&h, .tageszielV1(id, .beginnen))
+                let weiter = try #require(plan(h).punkte.first)
+                #expect(weiter.weg == .tag(w.id) && weiter.fortsetzen)
+                try schritt(&h, .tageszielV1(id, .vergleichen))
+                try schritt(&h, .tageszielV1(id, .einschätzen(.üben)))
+                #expect(plan(h, 100 + tag - 1).punkte.isEmpty)
+                let wieder = try #require(plan(h, 100 + tag).punkte.first)
+                #expect(wieder.weg == .tag(w.id) && !wieder.fortsetzen)
+                #expect(!h.verfügbar(weiter, jetzt: 100 + tag))
+                #expect(wieder.titel == w.frage.titel && wieder.fach == w.frage.fach)
+            }
+        }
+    }
+
+    @Test func fremderEinstiegSperrtNichtDieAndereAnwendung() throws {
+        var h = Lernreise()
+        let z = "ma-1-doppelt"
+        let nr = h.zieljournal.nächste(z, .üben)
+        try schritt(&h, .zielwegV1(nr, .beginnen))
+        try schritt(&h, .zielwegV1(nr, .abgeben(.tastatur(.ziel))))
+        try schritt(&h, .profil(.bern, 1))
+        let start = h.zieljournal.nächste(z, .einstieg)
+        try schritt(&h, .zielwegV1(start, .beginnen))
+        try schritt(&h, .profil(.luzern, 1))
+        let e = h.zieljournal.empfehlung(z, jetzt: 100 + tag, kanton: .luzern)
+        #expect(e.fällig && e.teil == .anwenden)
+        #expect(plan(h, 100 + tag).punkte.map(\.weg) == [.übungsweg(z)])
+    }
+
+    @Test func anwendungHatAuchOhneTagesblattEinenDirektenWeg() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.finden("ma-1-doppelt", ort: .luzern))
+        let nr = h.freiheft.nächste(w.id, ort: .luzern)
+        try schritt(&h, .freiversuchV1(nr, .beginnen))
+        try schritt(&h, .freiversuchV1(nr, .vergleichen))
+        let idee = try #require(h.tagesideen([w], jetzt: 1_000_000).first?.wiederaufnahme)
+        let ab = try #require(idee.ab)
+        let ziel = Wiederblick.Weg.anwendung(w.id, idee.teil)
+        #expect(!plan(h, ab - 1).punkte.map(\.weg).contains(ziel))
+        #expect(plan(h, ab).punkte.map(\.weg).contains(ziel))
+    }
+
     @Test func alleKlassenUndFaecherBeiderProfileMitEigenemLektionsziel() throws {
         var anzahl = 0
         for k in Reisekanton.allCases {

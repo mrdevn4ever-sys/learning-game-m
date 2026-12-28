@@ -20,6 +20,62 @@ struct DenkspurTests {
         return b
     }
 
+    private func reihe(_ zeit: Int64) throws -> Lernreise {
+        var h = Lernreise()
+        for a in [Denkaktion.antwort(0, sicher: true), .weiter, .antwort(nil, sicher: false), .weiter, .antwort(1, sicher: true)] {
+            let k = id(h.denkbuch)
+            try #require(h.anwenden(.denkV1(k, a), zeit: zeit) == true)
+        }
+        return h
+    }
+
+    @Test func uhrsprungEntwertetDenAbstandAuchNachWiedergabe() throws {
+        for t in [Int64(0), 20] {
+            var h = try reihe(100)
+            let k = id(h.denkbuch)
+            #expect(Wiederblick(h, jetzt: 86_500).punkte.map(\.weg) == [.denk(k)])
+            try #require(h.anwenden(.profil(.bern, 1), zeit: 100_000) == true)
+            try #require(h.anwenden(.profil(.luzern, 1), zeit: t) == true)
+            let plan = Wiederblick(h, jetzt: 150_000)
+            #expect(plan.zeitUnklar && plan.punkte.isEmpty)
+            #expect(h.denkbuch.fertig(k) && h.weiterlernen.isEmpty)
+            try #require(h.anwenden(.denkV1(k, .nochmals), zeit: 150_000) == true)
+            let neu = id(h.denkbuch)
+            try #require(h.anwenden(.denkV1(neu, .antwort(nil, sicher: false)), zeit: 150_001) == true)
+            let text = try #require(h.denkbuch.belege.last?.bericht)
+            #expect(text.contains("Zeitabstand unklar") && !text.contains("24 Stunden"))
+            var kopie = Lernreise()
+            for s in h.schritte { try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true) }
+            #expect(kopie == h)
+        }
+    }
+
+    @Test func ablesezeitVorLetztemHeftschrittIstKeinSichererAbstand() throws {
+        var h = try reihe(100)
+        let k = id(h.denkbuch)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 100_000) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 100_001) == true)
+        #expect(h.denkbuch.frist(k, jetzt: 86_500) == nil)
+        #expect(h.denkbuch.frist(k, jetzt: 100_001) == 86_500)
+        try #require(h.anwenden(.denkV1(k, .nochmals), zeit: 86_500) == true)
+        let neu = id(h.denkbuch)
+        try #require(h.anwenden(.denkV1(neu, .antwort(0, sicher: false)), zeit: 86_500) == true)
+        #expect(h.denkbuch.belege.last?.bericht.contains("Zeitabstand unklar") == true)
+    }
+
+    @Test func denkabschlussAuchOhneDarstellbareFrist() throws {
+        let maxZeit: Int64 = 253_402_300_799
+        let h = try reihe(maxZeit)
+        let k = id(h.denkbuch)
+        #expect(h.denkbuch.fertig(k) && h.denkbuch.termin(k) == nil)
+        #expect(h.denkbuch.beispiel(k) != nil)
+        #expect(h.denkbuch.rückblick(k).count == 2)
+        #expect(h.weiterlernen.isEmpty)
+        #expect(Wiederblick(h, jetzt: maxZeit).zeitUnklar)
+        let normal = try reihe(maxZeit - 86_400)
+        #expect(normal.denkbuch.frist(k, jetzt: maxZeit) == maxZeit)
+    }
+
     @Test func siebenFragenfolgenMitDreiDarstellungen() {
         #expect(Denkgebiet.allCases.count == 7)
         let alle = Denkgebiet.allCases.flatMap(\.aufgaben)

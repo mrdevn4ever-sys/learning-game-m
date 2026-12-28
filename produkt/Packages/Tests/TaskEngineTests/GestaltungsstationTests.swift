@@ -3,6 +3,21 @@ import Testing
 @testable import TaskEngine
 
 struct GestaltungsstationTests {
+    @Test func zeichnungBleibtNachAusschoepfenDerRuecknahmenSichtbar() throws {
+        var bild = Kontrasttafel()
+        try #require(bild.anwenden(.malen(0, .sonne)) == true)
+        try #require(bild.anwenden(.zurück) == true)
+        #expect(!bild.begonnen)
+        try #require(bild.anwenden(.malen(0, .sonne)) == true)
+        for n in 0..<32 {
+            let farbe: Kontrasttafel.Farbe = n.isMultiple(of: 2) ? .nacht : .beere
+            try #require(bild.anwenden(.malen(1, farbe)) == true)
+        }
+        for _ in 0..<32 { try #require(bild.anwenden(.zurück) == true) }
+        #expect(!bild.kannZurück && bild.farben[0] == .sonne && bild.begonnen)
+        #expect(bild.bericht.contains("Entwurf noch offen"))
+    }
+
     typealias ID = Stationsjournal.Kennung
     typealias Schritt = Stationsjournal.Schritt
 
