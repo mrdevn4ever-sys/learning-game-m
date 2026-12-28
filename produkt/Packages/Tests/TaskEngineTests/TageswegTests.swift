@@ -62,6 +62,65 @@ struct TageswegTests {
         #expect(Tagesweg.angebot(.luzern, klasse: 7).isEmpty)
     }
 
+    @Test func jedeKurzaufgabeHatAndereAnwendungMitAbweichenderLoesung() throws {
+        struct Aufgaben: Decodable { let id: String; let fragen: [[String]] }
+        let kurz = try JSONDecoder().decode([Freifrage.Inhalt].self, from: Data(Freifrage.inhalt.utf8))
+        let lang = try JSONDecoder().decode([Aufgaben].self, from: Data(Zielweg.inhalt.utf8))
+        var verschieden = Set<String>()
+        var geprüft = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for w in Tagesweg.angebot(ort, klasse: klasse) {
+                    let f = try #require(kurz.first { $0.abschnitt == w.id })
+                    let fragen = try #require(lang.first { $0.id == w.id }?.fragen)
+                    let weg = try #require(Zielweg.finden(w.id))
+                    let vergleich = Set(f.passend.map { $0.lowercased() })
+                    for start in [Zielweg.Teil.anwenden, .wiederholen] {
+                        let teil = try #require(weg.anwendung(nach: w.frage, zuerst: start))
+                        #expect(teil == .anwenden || teil == .wiederholen)
+                        let paar = fragen[teil == .anwenden ? 2 : 3]
+                        #expect(paar[0] != f.frage && paar[0] != f.zeigen)
+                        #expect(!vergleich.contains(paar[1].lowercased()))
+                        #expect(weg.fall(teil).vergleichen(paar[1]) == .ziel)
+                        for antwort in f.passend { #expect(weg.fall(teil).vergleichen(antwort) != .ziel) }
+                        if start != teil { verschieden.insert(w.id) }
+                        geprüft += 1
+                    }
+                }
+            }
+        }
+        #expect(geprüft == 570)
+        #expect(verschieden == Set(["mathematik-2-spiegel-zusatz", "nmg-1-sinn-v1", "informatik-5-testfall-v1"]))
+    }
+
+    @Test func beideKantoneMitJeZweiAbschluessenUndExakterTagesgrenze() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for w in Tagesweg.angebot(ort, klasse: klasse) {
+                    var h = Lernreise()
+                    h.anwenden(.profil(ort, klasse), zeit: 10)
+                    for runde in 1...2 {
+                        let id = h.freiheft.nächste(w.id, ort: ort)
+                        let beginn = Int64(runde * 200_000)
+                        let ab = beginn + 86_405
+                        try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: beginn) == true)
+                        try #require(h.anwenden(.freiversuchV1(id, .vergleichen), zeit: beginn + 5) == true)
+                        let vorher = try #require(h.tagesideen([w], jetzt: ab - 1).first)
+                        #expect(!vorher.fällig && vorher.ab == ab && vorher.tagesfrist == nil)
+                        let jetzt = try #require(h.tagesideen([w], jetzt: ab).first)
+                        #expect(jetzt.fällig && !jetzt.tageszielFällig && !jetzt.zeitOffen)
+                        let kurz = try #require(jetzt.wiederaufnahme)
+                        #expect(kurz.ab == ab && kurz.fällig && kurz.grund.contains("geöffnet"))
+                        #expect(h.tagesheft.blätter.isEmpty && h.zieljournal.belege.isEmpty)
+                        anzahl += 1
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 570)
+    }
+
     @Test func falscherKatalogGibtKeineTeilplaeneFrei() throws {
         let daten = Data(Tagesweg.inhalt.utf8)
         let l = try #require(JSONSerialization.jsonObject(with: daten) as? [[String: String]])

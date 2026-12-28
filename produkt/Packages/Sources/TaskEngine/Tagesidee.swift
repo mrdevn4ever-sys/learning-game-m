@@ -8,9 +8,21 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     public let art: Tagesweg.Art
     public let anlass: Anlass
     public let grund: String
-    public let fällig: Bool
-    public let ab: Int64?
-    public let zeitOffen: Bool
+    public struct Wiederaufnahme: Sendable, Equatable {
+        public let teil: Zielweg.Teil
+        public let ab: Int64?
+        public let fällig: Bool
+        public let grund: String
+    }
+    public let wiederaufnahme: Wiederaufnahme?
+    public let tagesfrist: Int64?
+    public let tagesfristOffen: Bool
+    public let tageszielFällig: Bool
+    public var fällig: Bool { tageszielFällig || wiederaufnahme?.fällig == true }
+    public var ab: Int64? { [tagesfrist, wiederaufnahme?.ab].compactMap { $0 }.min() }
+    public var zeitOffen: Bool {
+        tagesfristOffen || (wiederaufnahme != nil && wiederaufnahme?.ab == nil)
+    }
     public var id: String { weg.id }
     fileprivate let folge: Int
     fileprivate var rang: Int {
@@ -40,9 +52,11 @@ public extension Lernreise {
         // Eine neu geöffnete Wiederholung hat noch keinen eigenen Befund.
         // Wie bei stationen.letzter zählt bis dahin der vorige Versuch.
         var kurzbelege = [String: Freiheft.Blatt]()
+        var abschlüsse = [String: Freiheft.Blatt]()
         for b in freiheft.blätter where b.id.ort == kanton && gesehen.contains(b.id.ziel) &&
             (!b.abgaben.isEmpty || b.selbstVerglichen) {
             kurzbelege[b.id.ziel] = b
+            if b.fertig { abschlüsse[b.id.ziel] = b }
         }
         var übungen = [String: Zielweg.Beobachtung]()
         for b in zieljournal.belege where b.kanton == kanton && gesehen.contains(b.id.ziel) {
@@ -75,7 +89,7 @@ public extension Lernreise {
                 case .abgeben, .vergleichen, .einschätzen, .rückfrageV1(.angeben), .rückfrageV1(.bestätigen):
                     if b.üben {
                         let grund: String
-                        if b.selbstVerglichen { grund = "Du hast die Lösung der Kurzaufgabe selbst verglichen." }
+                        if b.selbstVerglichen { grund = "Die Lösung der Kurzaufgabe war offen. Ob du selbst verglichen hast, bleibt offen." }
                         else if b.eindruck == .unsicher { grund = "Du möchtest die Kurzaufgabe noch einmal üben." }
                         else if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
                             grund = "In der Kurzaufgabe wich deine Wahl zum Auftrag ab. Sag zuerst, was du suchst."
@@ -83,8 +97,15 @@ public extension Lernreise {
                             grund = "Beim kleinen Schritt der Kurzaufgabe wich deine Wahl ab. Zeige diesen Schritt noch einmal."
                         } else if b.klärung.angabe == .eingabe {
                             grund = "Du wolltest bei der Kurzaufgabe etwas anderes eingeben. Prüfe die Schreibweise."
+                        } else if b.klärung.angabe == .auftrag {
+                            grund = "Du hast angegeben, dass du die Frage anders verstanden hast. Sag zuerst, was gesucht ist."
+                        } else if b.klärung.angabe == .schritt {
+                            grund = "Du möchtest einen Schritt üben. Zeige diesen Schritt in einem Beispiel."
+                        } else if b.klärung.angabe == .offen {
+                            grund = "Du hast angegeben, dass du noch unsicher bist."
                         } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
-                        else { grund = "Bei der Kurzaufgabe hattest du Hilfe oder Vorlesen gewählt." }
+                        else if b.hilfen == 0 && b.vorlesen { grund = "Die Antwort passte. Du hattest Vorlesen angefragt." }
+                        else { grund = "Bei der Kurzaufgabe war ein Tipp oder Beispiel offen." }
                         infos[id.ziel] = (.kurz, .einstieg, grund + " Probiere die Idee in kleinen Schritten.", nr)
                     } else {
                         infos[id.ziel] = (.kurz, .knacknuss, "Dein erster Eintrag in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
@@ -124,15 +145,48 @@ public extension Lernreise {
             let info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
             let b = tagesheft.letzterEintrag(kanton, ziel: w.id)
             let t = b.flatMap { tagesheft.termin($0, jetzt: jetzt) }
+            let kurz = abschlüsse[w.id].flatMap { nachKurzaufgabe($0, jetzt: jetzt) }
             return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2,
-                            fällig: t.map { $0 <= jetzt } ?? false, ab: t, zeitOffen: b != nil && t == nil,
-                            folge: info.3)
+                             wiederaufnahme: kurz, tagesfrist: t, tagesfristOffen: b != nil && t == nil,
+                             tageszielFällig: t.map { $0 <= jetzt } ?? false, folge: info.3)
         }
         return ergebnis.sorted { a, b in
             if a.rang != b.rang { return a.rang < b.rang }
             if a.fällig && a.ab != b.ab { return (a.ab ?? 0) < (b.ab ?? 0) }
             return a.folge < b.folge
         }
+    }
+
+    /// Ein Vergleich im Tagesheft ist keine neue Abgabe. Für die andere
+    /// Aufgabe zählt erst ein nach der Pause begonnener, bestätigter Versuch
+    /// im selben Kanton. Auch eine abweichende Antwort ist ein Versuch.
+    private func nachKurzaufgabe(_ b: Freiheft.Blatt, jetzt: Int64) -> Tagesidee.Wiederaufnahme? {
+        guard let weg = Zielweg.finden(b.id.ziel),
+              let teil = weg.anwendung(nach: b.frage, zuerst: b.id.nummer.isMultiple(of: 2) ? .wiederholen : .anwenden)
+        else { return nil }
+        let ab = freiheft.nächsterTag(b, jetzt: jetzt)
+        if let ab, let versuch = zieljournal.spur(weg.id).letzteAntwort(teil, kanton: kanton),
+           versuch.versuch.kanton == kanton, versuch.versuch.start >= ab,
+           versuch.zeit >= versuch.versuch.start, versuch.zeit <= jetzt {
+            return nil
+        }
+        let grund: String
+        if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
+            grund = "Bei der Rückfrage zum Auftrag wich deine Wahl ab. Beschreibe zuerst, was du suchst."
+        } else if b.klärung.blätter.contains(where: { $0.art == .grundlage && $0.passt == false }) {
+            grund = "Bei der Rückfrage zum kleinen Schritt wich deine Wahl ab. Zeige den ersten Schritt."
+        } else if b.eindruck == .unsicher {
+            grund = "Du möchtest noch einmal üben. Probiere es an einer anderen Aufgabe."
+        } else if b.selbstVerglichen {
+            grund = "Du hast die Lösung zum Vergleich geöffnet. Probiere die andere Aufgabe zuerst selbst."
+        } else if b.abgaben.first?.befund.passt == false {
+            grund = "Deine erste Kurzantwort wich ab. Lies die andere Aufgabe und sage, was gesucht ist."
+        } else if b.hilfen > 0 {
+            grund = "Bei der Kurzaufgabe war eine Hilfe offen. Wähle bei Bedarf wieder einen Tipp."
+        } else {
+            grund = "Deine erste Kurzantwort passte. Wie gehst du bei einer anderen Aufgabe vor?"
+        }
+        return .init(teil: teil, ab: ab, fällig: ab.map { $0 <= jetzt } ?? false, grund: grund)
     }
 }
 

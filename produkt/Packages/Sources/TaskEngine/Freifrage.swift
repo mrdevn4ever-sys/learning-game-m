@@ -71,6 +71,15 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         }
     }
 
+    /// Nur feste Redaktionsdaten vergleichen. Keine Lösung nach aussen geben.
+    func gleicheAntwort(_ wert: String, bei fall: Zielweg.Fall) -> Bool {
+        let normiert = Self.norm(wert, art)
+        return daten.passend.contains { eintrag in
+            if let normiert, Self.norm(eintrag, art) == normiert { return true }
+            return fall.vergleichen(eintrag) == .ziel
+        }
+    }
+
     public func prüfen(_ roh: String) -> Prüfung {
         guard roh.utf8.count <= 320, roh.count <= 80 else { return .zurück("Schreibe höchstens 80 Zeichen.") }
         if let schutz = Lernsuche.schreibschutz([roh]) { return .zurück(schutz.text) }

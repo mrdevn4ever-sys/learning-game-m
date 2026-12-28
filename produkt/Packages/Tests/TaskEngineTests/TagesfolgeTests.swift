@@ -65,6 +65,98 @@ struct TagesfolgeTests {
         }
     }
 
+    private func ersteKurzantwort(zeit: Int64 = 70) throws -> Lernreise {
+        let f = try #require(Freifrage.finden(ziel))
+        var h = Lernreise()
+        let id = h.freiheft.nächste(ziel, ort: .luzern)
+        guard case .erkannt(let wert) = f.prüfen("1") else {
+            Issue.record("Kurzantwort fehlt")
+            return h
+        }
+        try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: zeit) == true)
+        try #require(h.anwenden(.freiversuchV1(id, .abgeben(wert)), zeit: zeit) == true)
+        return h
+    }
+
+    @Test func fristZaehltAbBeginnUndErstEineBestaetigteAbgabeBeendetSie() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        var h = try ersteKurzantwort()
+        let plan = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+        #expect(plan.teil == .anwenden && plan.fällig)
+        let alt = h.zieljournal.nächste(ziel, plan.teil)
+        try #require(h.anwenden(.zielwegV1(alt, .beginnen), zeit: 86_469) == true)
+        try #require(h.anwenden(.zielwegV1(alt, .abgeben(.tastatur(.ziel))), zeit: 86_471) == true)
+        #expect(h.tagesideen([w], jetzt: 86_471).first?.wiederaufnahme == plan)
+        let neu = h.zieljournal.nächste(ziel, plan.teil)
+        for s: Zielweg.Schritt in [.beginnen, .tipp] {
+            try #require(h.anwenden(.zielwegV1(neu, s), zeit: 86_472) == true)
+            #expect(h.tagesideen([w], jetzt: 86_472).first?.wiederaufnahme == plan)
+        }
+        try #require(h.anwenden(.zielwegV1(neu, .abgeben(.tastatur(.alternative))), zeit: 86_473) == true)
+        let ende = try #require(h.tagesideen([w], jetzt: 86_473).first)
+        #expect(ende.wiederaufnahme == nil && !ende.fällig && ende.anlass == .übung)
+        #expect(ende.art == .einstieg && h.zieljournal.belege.last?.passt == false)
+        #expect(h.freiheft.blätter.count == 1 && h.tagesheft.blätter.isEmpty)
+    }
+
+    @Test func tageseinschaetzungGleicheFrageUndKantonswechselErsetzenKeinenTransfer() throws {
+        var h = try ersteKurzantwort()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let nr = h.tagesheft.nächstes(w, art: .knacknuss)
+        for s: Tagesheft.Schritt in [.beginnen, .vergleichen, .einschätzen(.erklärt)] {
+            try #require(h.anwenden(.tageszielV1(nr, s), zeit: 80) == true)
+        }
+        let neu = h.freiheft.nächste(ziel, ort: .luzern)
+        try #require(h.anwenden(.freiversuchV1(neu, .beginnen), zeit: 81) == true)
+        let plan = try #require(h.tagesideen([w], jetzt: 86_470).first)
+        #expect(plan.fällig && !plan.tageszielFällig && plan.ab == 86_470 && plan.tagesfrist == 259_280)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 86_470) == true)
+        let id = h.zieljournal.nächste(ziel, .anwenden)
+        try #require(h.anwenden(.zielwegV1(id, .beginnen), zeit: 86_470) == true)
+        try #require(h.anwenden(.zielwegV1(id, .abgeben(.tastatur(.ziel))), zeit: 86_471) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 86_472) == true)
+        #expect(h.tagesideen([w], jetzt: 86_472).first?.wiederaufnahme == plan.wiederaufnahme)
+        let id2 = h.zieljournal.nächste(ziel, .anwenden)
+        try #require(h.anwenden(.zielwegV1(id2, .beginnen), zeit: 86_473) == true)
+        try #require(h.anwenden(.zielwegV1(id2, .abgeben(.tastatur(.ziel))), zeit: 86_474) == true)
+        let danach = try #require(h.tagesideen([w], jetzt: 86_474).first)
+        #expect(!danach.fällig && danach.wiederaufnahme == nil && danach.ab == 259_280)
+        #expect(h.tagesideen([w], jetzt: 259_280).first?.tageszielFällig == true)
+    }
+
+    @Test func ohneVerlaesslicheUhrKeineKurzfristUndKeinVermeintlicherAbstand() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        for zeit: Int64 in [0, 253_402_300_799] {
+            let h = try ersteKurzantwort(zeit: zeit)
+            let plan = try #require(h.tagesideen([w], jetzt: 253_402_300_799).first)
+            #expect(plan.zeitOffen && !plan.fällig && plan.ab == nil)
+        }
+        var h = try ersteKurzantwort()
+        for zeit: Int64 in [Int64.min, 69, Int64.max] {
+            #expect(h.tagesideen([w], jetzt: zeit).first?.zeitOffen == true)
+        }
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 10) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 11) == true)
+        let plan = try #require(h.tagesideen([w], jetzt: 180_000).first)
+        #expect(plan.zeitOffen && plan.ab == nil && !plan.fällig)
+    }
+
+    @Test func letzteAbgabeStattOeffnungOderUhrBestimmtDieZwanzigEintraege() throws {
+        var h = Lernreise()
+        let langeOffen = h.freiheft.nächste(ziel, ort: .luzern)
+        try #require(h.anwenden(.freiversuchV1(langeOffen, .beginnen), zeit: 200) == true)
+        for _ in 0..<21 {
+            let id = h.freiheft.nächste("ma-1-doppelt", ort: .luzern)
+            try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: 201) == true)
+            try #require(h.anwenden(.freiversuchV1(id, .vergleichen), zeit: 201) == true)
+        }
+        #expect(h.kurzberichte.count == 21)
+        try #require(h.anwenden(.freiversuchV1(langeOffen, .vergleichen), zeit: 0) == true)
+        #expect(h.kurzberichte.count == 22 && h.kurzberichte.last?.id == langeOffen)
+        #expect(h.kurzberichte.suffix(20).first?.id.nummer == 3)
+        #expect(Set(h.kurzberichte.map(\.id)).count == 22)
+    }
+
     @Test func stationBehaeltIhrenBelegBisZurNaechstenAbgabe() throws {
         var h = Lernreise()
         let w = try #require(Tagesweg.finden(ziel, ort: .luzern))

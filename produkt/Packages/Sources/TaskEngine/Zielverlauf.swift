@@ -32,7 +32,7 @@ public extension Zielblick {
         if let k = kurz {
             let erster = k.abgaben.first.map { "Erster Versuch · " + $0.beschreibung }
             let zweiter = k.abgaben.dropFirst().first.map { "Korrektur · " + $0.beschreibung }
-            let selbst = k.selbstVerglichen ? "Du hast die Lösung selbst verglichen." : nil
+            let selbst = k.selbstVerglichen ? "Die Lösung wurde zum eigenen Vergleich geöffnet." : nil
             let auskunft = [erster, zweiter, selbst].compactMap { $0 }.joined(separator: "\n")
             var dazu = [String]()
             if k.schonBearbeitet { dazu.append("Du hast diese Aufgabe schon einmal geöffnet.") }

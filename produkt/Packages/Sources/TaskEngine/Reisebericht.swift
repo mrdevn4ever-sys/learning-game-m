@@ -3,6 +3,25 @@ import Foundation
 /// Bestätigte Wahlen und getrennt davon ausdrücklich eingetragene
 /// Selbstauskünfte. Keine Entwürfe, Profilnamen, Fotos oder Aufnahmen.
 public extension Lernreise {
+    /// Journalreihenfolge der letzten Abgabe oder des eigenen Vergleichs.
+    /// Weder die Öffnungsreihenfolge noch eine verstellte Uhr sortiert um.
+    var kurzberichte: [Freiheft.Blatt] {
+        let erfasst = freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        guard erfasst.count > 1 else { return erfasst }
+        var offen = Dictionary(uniqueKeysWithValues: erfasst.map { ($0.id, $0) })
+        var neueste = [Freiheft.Blatt]()
+        for eintrag in schritte.reversed() {
+            guard case .freiversuchV1(let id, let schritt) = eintrag.aktion else { continue }
+            switch schritt {
+            case .abgeben, .vergleichen:
+                if let b = offen.removeValue(forKey: id) { neueste.append(b) }
+            default: continue
+            }
+            if offen.isEmpty { break }
+        }
+        return erfasst.filter { offen[$0.id] != nil } + neueste.reversed()
+    }
+
     func bericht() -> String {
         var zeilen = [
             "Chnobel · Lernreise",
@@ -10,7 +29,7 @@ public extension Lernreise {
             "Die Daten stammen von der Geräteuhr. Die Auswahl belegt weder eine freie Antwort noch eine praktische Ausführung.",
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
-        let freie = freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        let freie = kurzberichte
         if bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
@@ -56,9 +75,9 @@ public extension Lernreise {
             zeilen += ["", "Kurzaufgaben ohne Antwortvorschläge",
                        "Die App vergleicht kurze Eingaben mit hinterlegten Lösungen. Der eingegebene Text bleibt ausserhalb des Hefts."]
             for b in freie {
-                let t = b.abschluss ?? b.abgaben.last?.zeit ?? 0
+                let t = b.berichtszeit
                 let zeit = t == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(t)))
-                zeilen += ["", zeit, b.bericht]
+                zeilen += ["", b.zeitbezug + " · " + zeit, b.bericht]
             }
         }
         if !sprache.einträge.isEmpty {

@@ -188,10 +188,10 @@ struct TageszieleView: View {
     @Environment(\.scenePhase) private var phase
 
     private enum Besuch: Identifiable {
-        case frage(Tagesweg), station(Tagesweg), übung(Tagesweg), verlauf(Tagesweg)
+        case frage(Tagesweg), station(Tagesweg), übung(Tagesweg, Zielweg.Teil?), verlauf(Tagesweg)
         var id: String {
             switch self {
-            case .übung(let w): "übung-" + w.id
+            case .übung(let w, let teil): "übung-" + w.id + "-" + (teil?.rawValue ?? "alle")
             case .verlauf(let w): "verlauf-" + w.id
             case .frage(let w): "frage-" + w.id
             case .station(let w): "station-" + w.station.code
@@ -217,8 +217,8 @@ struct TageszieleView: View {
                 } else if let beendet, let b = heft.tagesheft.blätter.last(where: { $0.id == beendet }) {
                     rückblick(b)
                 } else if let wege {
-                    TimelineView(.periodic(from: .now, by: 60)) { t in
-                        liste(heft.tagesideen(wege, jetzt: Int64(t.date.timeIntervalSince1970)))
+                    TimelineView(.periodic(from: .now, by: 60)) { _ in
+                        liste(heft.tagesideen(wege, jetzt: Int64(Date().timeIntervalSince1970)))
                     }
                 } else { ProgressView("Aufgaben holen …") }
             }
@@ -253,8 +253,9 @@ struct TageszieleView: View {
         switch wahl {
         case .verlauf(let w):
             MeinZielverlauf(heft: heft, weg: w)
-        case .übung(let w):
-            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar, startziel: w.id) { aktion in
+        case .übung(let w, let teil):
+            ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar,
+                         startziel: w.id, startteil: teil) { aktion in
                 guard !beschäftigt, verfügbar, phase == .active, besuch?.id == wahl.id,
                       case .zielwegV1(let id, _) = aktion, id.ziel == w.id else { return }
                 senden(aktion)
@@ -286,7 +287,7 @@ struct TageszieleView: View {
                         Text("Alle Fächer").tag(nil as Reisefach?)
                         ForEach(heft.fächer, id: \.self) { f in Text(f.titel).tag(Optional(f)) }
                     }.accessibilityIdentifier("tag-fach")
-                    Toggle("Nur fällige Tagesziele", isOn: $wiederholen)
+                    Toggle("Nur fällige Wiederholungen", isOn: $wiederholen)
                         .accessibilityIdentifier("tag-wiederholen")
                 } header: {
                     Text("\(heft.kanton.rawValue) · \(heft.stufe). Klasse")
@@ -300,7 +301,7 @@ struct TageszieleView: View {
                 } else if alle.isEmpty {
                     Text("Die Tagesziele konnten nicht geladen werden. Die übrigen Bereiche bleiben verfügbar.")
                 } else {
-                    Text("Für diese Auswahl gibt es gerade keine fälligen Tagesziele. Du kannst auch frei üben.")
+                    Text("Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. Du kannst auch frei üben.")
                         .accessibilityIdentifier("tag-leer")
                 }
                 if passend.count > 1 {
@@ -333,12 +334,15 @@ struct TageszieleView: View {
             Text(w.frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("tag-ziel")
             Text(idee.grund).accessibilityIdentifier("tag-grund")
-            if idee.fällig {
-                Text("Seit deiner Angabe ist die Übungspause laut Geräteuhr vorbei.")
-            } else if let t = idee.ab {
-                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted())
-            } else if idee.zeitOffen {
-                Text("Die Zeit ist unklar. Du kannst frei üben.")
+            if let kurz = idee.wiederaufnahme {
+                weiterüben(w, kurz)
+            }
+            if idee.tageszielFällig {
+                Text("Seit deiner Angabe zum Tagesziel ist die Übungspause laut Geräteuhr vorbei.")
+            } else if let t = idee.tagesfrist {
+                Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted())
+            } else if idee.tagesfristOffen {
+                Text("Die Zeit beim Tagesziel ist unklar. Du kannst frei üben.")
             }
             Text("Empfohlen · " + idee.art.titel).font(.headline)
             ForEach([idee.art, idee.art == .einstieg ? .knacknuss : .einstieg], id: \.rawValue) { art in
@@ -357,6 +361,36 @@ struct TageszieleView: View {
         }
     }
 
+    private func weiterüben(_ w: Tagesweg, _ plan: Tagesidee.Wiederaufnahme) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Nach deiner Kurzaufgabe", systemImage: "calendar.badge.clock")
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            if plan.fällig {
+                Text("Seit dem Abschluss ist laut Geräteuhr mindestens ein Tag vorbei.")
+                    .accessibilityIdentifier("tag-kurz-faellig")
+            } else if let t = plan.ab {
+                Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted() +
+                     " nach Geräteuhr. Du kannst auch gleich üben.")
+                    .accessibilityIdentifier("tag-kurz-termin")
+            } else {
+                Text("Der Zeitabstand ist unklar. Du kannst frei üben.")
+                    .accessibilityIdentifier("tag-kurz-zeit-offen")
+            }
+            Text(plan.grund)
+            Button {
+                auswahl = w.id
+                besuch = .übung(w, plan.teil)
+            } label: {
+                Label("Zum Übungsweg · " + plan.teil.titel, systemImage: plan.teil.symbol)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("tag-kurz-anders")
+        }
+        .padding(12)
+        .background(w.frage.fach.farbe.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    }
+
     private func andereWege(_ w: Tagesweg) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
@@ -370,7 +404,7 @@ struct TageszieleView: View {
             }.accessibilityIdentifier("tag-station")
             Button {
                 auswahl = w.id
-                besuch = .übung(w)
+                besuch = .übung(w, nil)
             } label: {
                 Label("Zum Übungsweg mit vier Aufgaben", systemImage: "list.number")
                     .multilineTextAlignment(.leading).frame(minHeight: 44)

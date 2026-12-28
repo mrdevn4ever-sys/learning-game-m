@@ -10,6 +10,7 @@ struct ZielwegeView: View {
     let beschäftigt: Bool
     let verfügbar: Bool
     var startziel: String? = nil
+    var startteil: Zielweg.Teil? = nil
     var startkennung: Zielkennung? = nil
     let senden: (Lernreise.Aktion) -> Void
     @Environment(\.dismiss) private var schliessen
@@ -258,6 +259,27 @@ struct ZielwegeView: View {
         let plan = journal.empfehlung(weg.id, jetzt: jetzt)
         let spur = journal.spur(weg.id)
         VStack(alignment: .leading, spacing: 14) {
+            if let teil = startteil, startziel == weg.id,
+               let tagesweg = Tagesweg.finden(weg.id, ort: heft.kanton),
+               let plan = heft.tagesideen([tagesweg], jetzt: jetzt).first?.wiederaufnahme,
+               plan.teil == teil {
+                Text("Andere Aufgabe zur Kurzantwort").font(.headline).accessibilityAddTraits(.isHeader)
+                if let ort = andererKanton(weg.id, teil) {
+                    Text("Dieser Teil ist in " + ort.rawValue + " offen. Dort kannst du ihn fortsetzen.")
+                } else {
+                    let offen = spur.offen[teil] != nil || offeneFrage(weg.id, teil) != nil
+                    if offen {
+                        Text("Hier ist noch ein Versuch oder eine Rückfrage offen. Erst ein nach der Pause begonnener und abgegebener Versuch zählt für diese Wiederholung.")
+                    }
+                    Button {
+                        starten(weg, teil)
+                    } label: {
+                        Label((offen ? "Fortsetzen · " : "Beginnen · ") + teil.titel, systemImage: teil.symbol)
+                            .frame(minHeight: 44)
+                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-kurz-anders")
+                }
+                Divider()
+            }
             Label("Prüfe, ob das für dich schon stimmt", systemImage: "lightbulb").font(.headline)
             Text(weg.vorwissen)
             if let kurs = Grundkurs.finden(weg.id) {

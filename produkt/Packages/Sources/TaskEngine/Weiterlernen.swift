@@ -139,6 +139,11 @@ extension Lernreise {
         } else {
             text = "Schreibe deine Antwort. Dein Entwurf wurde nicht gespeichert."
         }
+        if b.klärung.offen != nil {
+            let später = b.hilfen == 2 ? " Danach siehst du Tipp und Beispiel wieder." :
+                b.hilfen == 1 ? " Danach siehst du deinen Tipp wieder." : ""
+            return stelle(.frei(id), "Selbst antworten · " + b.frage.titel, text + später)
+        }
         let tipps = b.hilfen == 2 ? " Tipp und Beispiel sind offen." : b.hilfen == 1 ? " Dein Tipp ist offen." : ""
         return stelle(.frei(id), "Selbst antworten · " + b.frage.titel, text + (b.fertig ? "" : tipps))
     }

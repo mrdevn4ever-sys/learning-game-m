@@ -1416,6 +1416,68 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-oeffnen-mathematik-1-paare-zusatz", app)
     }
 
+    @MainActor func testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        tippe("frei-hilfe", app)
+        XCTAssertTrue(finde("frei-tipp", app).exists)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("sechste Kind"))
+        tippe("frei-zeigen", app)
+        XCTAssertTrue(finde("frei-vergleich", app).label.contains("2 Billette"))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        freieFrage(app)
+        XCTAssertTrue(finde("frei-rueckkehr", app).exists)
+        for id in ["frei-loesung", "frei-vergleich", "frei-tipp", "frei-antwort", "frei-frage"] {
+            XCTAssertFalse(element(id, app).exists, id)
+        }
+        tippe("frei-rueckblick", app)
+        XCTAssertTrue(finde("frei-vergleich", app).label.contains("2 Billette"))
+        tippe("frei-eindruck-versucht", app)
+        XCTAssertTrue(finde("frei-eigen", app).label.contains("ausprobiert"))
+        tippe("frei-schliessen", app)
+        XCTAssertTrue(element("frei-schliessen", app).waitForNonExistence(timeout: 8))
+        tippe("frei-oeffnen-mathematik-1-paare-zusatz", app)
+        XCTAssertTrue(finde("frei-rueckkehr", app).exists)
+        XCTAssertFalse(element("frei-loesung", app).exists)
+        tippe("frei-nochmal", app)
+        XCTAssertTrue(finde("frei-frage", app).label.contains("Billette"))
+        XCTAssertFalse(finde("frei-pruefen", app).isEnabled)
+        for id in ["frei-loesung", "frei-vergleich", "frei-tipp", "frei-rueckblick"] {
+            XCTAssertFalse(element(id, app).exists, id)
+        }
+    }
+
+    @MainActor func testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort() {
+        let app = start()
+        tippe("lernreise-tagesziel", app)
+        let titel = finde("tag-ziel", app).label
+        tippe("tag-kurz", app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("sechste Kind"))
+        tippe("frei-schliessen", app)
+        XCTAssertTrue(finde("tag-kurz-termin", app).label.contains("Geräteuhr"))
+        XCTAssertEqual(finde("tag-ziel", app).label, titel)
+        XCTAssertFalse(element("tag-kurz-faellig", app).exists)
+        tippe("tag-kurz-anders", app)
+        XCTAssertFalse(element("ziel-frage", app).exists)
+        tippe("ziel-kurz-anders", app)
+        XCTAssertTrue(finde("ziel-frage", app).label.contains("Fensterplätze"))
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+        eingeben("ziel-eingabe", "4", app)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("Eingabe passt"))
+        tippe("ziel-schliessen", app)
+        XCTAssertTrue(finde("tag-kurz-termin", app).label.contains("Geräteuhr"))
+        XCTAssertFalse(element("tag-aufgabe", app).exists)
+    }
+
     @MainActor func testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer() {
         let app = start()
         freieFrage(app)
@@ -1527,8 +1589,13 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-start", app)
         eingeben("frei-antwort", "5", app)
         tippe("frei-pruefen", app)
+        XCTAssertTrue(finde("frei-pruefschritt", app).label.contains("ohne Billett"))
+        tippe("frei-hilfe", app)
+        XCTAssertTrue(finde("frei-tipp", app).exists)
         tippe("klaer-menue", app)
         tippe("klaer-start-auftrag", app)
+        XCTAssertTrue(element("frei-pruefschritt", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("frei-tipp", app).exists)
         XCTAssertTrue(finde("klaer-frage", app).label.contains("zählst"))
         XCTAssertFalse(element("frei-antwort", app).exists)
         XCTAssertFalse(finde("klaer-pruefen", app).isEnabled)
@@ -1542,12 +1609,16 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("klaer-frage", app).label.contains("zählst"))
         XCTAssertFalse(finde("klaer-pruefen", app).isEnabled)
         XCTAssertFalse(element("klaer-antwort-auftrag", app).exists)
+        XCTAssertFalse(element("frei-pruefschritt", app).exists)
+        XCTAssertFalse(element("frei-tipp", app).exists)
         let falsch = finde("klaer-wahl-0", app).label.contains("mit Billett") ? 0 : 1
         XCTAssertTrue(finde("klaer-wahl-\(falsch)", app).label.contains("mit Billett"))
         tippe("klaer-wahl-\(falsch)", app)
         tippe("klaer-pruefen", app)
         XCTAssertTrue(finde("klaer-antwort-auftrag", app).label.contains("Vergleiche"))
         XCTAssertTrue(finde("klaer-rat", app).label.contains("zum Auftrag"))
+        XCTAssertTrue(finde("frei-tipp", app).exists)
+        XCTAssertTrue(finde("frei-pruefschritt", app).label.contains("ohne Billett"))
         tippe("klaer-start-grundlage", app)
         tippe("klaer-auslassen", app)
         XCTAssertTrue(finde("klaer-leer-grundlage", app).label.contains("ohne Wertung"))
@@ -1567,9 +1638,14 @@ final class LernmaterialUITests: XCTestCase {
         let anfang = finde("streifen-teil", app).label
         XCTAssertTrue(anfang.contains("Zoo"))
         XCTAssertFalse(finde("streifen-zurueck", app).isEnabled)
-        tippe("streifen-gross", app)
-        tippe("streifen-weit", app)
-        tippe("streifen-luft", app)
+        for (id, vorher, nachher) in [("streifen-gross", "0", "1"),
+                                     ("streifen-weit", "1", "0"),
+                                     ("streifen-luft", "1", "0")] {
+            let schalter = finde(id, app)
+            XCTAssertEqual(schalter.value as? String, vorher)
+            tippe(id, app)
+            XCTAssertEqual(schalter.value as? String, nachher)
+        }
         XCTAssertEqual(finde("streifen-teil", app).label, anfang)
         tippe("streifen-weiter", app)
         XCTAssertTrue(finde("streifen-position", app).label.contains("Teil 2"))
@@ -1597,7 +1673,11 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("frei-tipp", app).exists)
         eingeben("frei-antwort", "1", app)
         tippe("frei-pruefen", app)
-        XCTAssertTrue(finde("frei-stand", app).label.contains("Tipp geöffnet"))
+        XCTAssertTrue(finde("frei-loesung", app).label.contains("sechste Kind"))
+        XCTAssertFalse(element("frei-antwort", app).exists)
+        let stand = finde("frei-stand", app).label
+        XCTAssertTrue(stand.contains("Nach dem Prüfhinweis"))
+        XCTAssertTrue(stand.contains("Tipp geöffnet"))
     }
 
     @MainActor func testGanzeFrageErstBestaetigenDannRichtigstellen() {

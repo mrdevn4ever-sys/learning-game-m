@@ -146,7 +146,7 @@ public struct Klärung: Sendable, Equatable {
         var zeilen = [String]()
         if let angabe { zeilen.append("Eigene Angabe zum ersten Versuch · " + angabe.text) }
         if !blätter.isEmpty {
-            zeilen.append("Freiwillige Rückfragen vor der Korrektur")
+            zeilen.append("Rückfragen nach der ersten Abgabe. Der Prüfhinweis zur ersten Abgabe kann bei der Wahl helfen.")
             zeilen += blätter.map(\.bericht)
         }
         if benutzt { zeilen.append("Die Ursache der ersten Abweichung bleibt offen.") }

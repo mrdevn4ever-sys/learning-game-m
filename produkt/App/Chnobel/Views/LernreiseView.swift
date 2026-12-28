@@ -704,7 +704,7 @@ struct LernreiseView: View {
             FragequellenView()
             BildquellenView()
             Tagesbericht(heft: heft.tagesheft)
-            Freibericht(heft: heft.freiheft)
+            Freibericht(heft: heft)
             if !heft.jahresmappe.blätter.isEmpty {
                 Jahresbericht(mappe: heft.jahresmappe)
             }

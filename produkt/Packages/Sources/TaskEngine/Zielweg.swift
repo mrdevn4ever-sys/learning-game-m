@@ -109,6 +109,18 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
     public func fall(_ teil: Teil) -> Fall { fragen[teil.stelle] }
 
+    /// Nur eine andere Aufgabe und ein anderer Lösungswortlaut sind
+    /// gesichert. Über die selbstständige Übertragung ist damit nichts gesagt.
+    func anwendung(nach frage: Freifrage, zuerst: Teil) -> Teil? {
+        guard id == frage.id, fach == frage.fach, klasse == frage.klasse else { return nil }
+        let teile: [Teil] = zuerst == .wiederholen ? [.wiederholen, .anwenden] : [.anwenden, .wiederholen]
+        return teile.first { teil in
+            let aufgabe = self.fall(teil)
+            guard aufgabe.frage != frage.frage, aufgabe.frage != frage.zeigen else { return false }
+            return !frage.gleicheAntwort(aufgabe.lösung, bei: aufgabe)
+        }
+    }
+
     public static func finden(_ id: String) -> Self? { katalog[id] }
 
     public static func angebot(_ kanton: Reisekanton, _ klasse: Int) -> [Self] {

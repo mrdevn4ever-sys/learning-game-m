@@ -2,6 +2,28 @@ import PencilKit
 import SwiftUI
 import TaskEngine
 
+@MainActor
+private struct Heftschalter: View {
+    let titel, symbol, kennung: String
+    @Binding var offen: Bool
+
+    var body: some View {
+        Button { offen.toggle() } label: {
+            HStack(spacing: 12) {
+                Label(titel, systemImage: symbol).font(.headline).multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                Image(systemName: offen ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+        .accessibilityIdentifier(kennung)
+    }
+}
+
 /// Das Prüfheft liegt in der Lernreise und teilt deren Schreibsperre, Pausen,
 /// Gerätezeit, Abbruch bei Speicherfehlern und das lokale Bildprofil.
 @MainActor
@@ -31,7 +53,9 @@ struct PrüfheftView: View {
     }
 
     var body: some View {
-        DisclosureGroup(isExpanded: $offen) {
+        VStack(alignment: .leading, spacing: 8) {
+            Heftschalter(titel: "Lernchecks und Jahresbilanz", symbol: "list.clipboard",
+                         kennung: "pruefheft-oeffnen", offen: $offen)
             if offen {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("\(heft.kanton.rawValue) · \(heft.stufe). Klasse").font(.headline)
@@ -57,10 +81,6 @@ struct PrüfheftView: View {
                 }
                 .padding(.top, 10)
             }
-        } label: {
-            Label("Lernchecks und Jahresbilanz", systemImage: "list.clipboard")
-                .font(.headline).frame(minHeight: 44)
-                .accessibilityIdentifier("pruefheft-oeffnen")
         }
         .padding(14)
         .background(.background, in: RoundedRectangle(cornerRadius: 18))
@@ -80,8 +100,12 @@ private struct FachbilanzView: View {
     let protokoll: Freiheft
     let modulstart: () -> Void
 
-    private var eigeneAntwort: some View {
-        DisclosureGroup {
+    @State private var eingabenOffen = false
+
+    @ViewBuilder private var eigeneAntwort: some View {
+        Heftschalter(titel: "Selbst antworten · ohne Auswahl", symbol: "text.cursor",
+                     kennung: "frei-fach-" + bilanz.pfad.fach.rawValue, offen: $eingabenOffen)
+        if eingabenOffen {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Schreibe eine Zahl oder ein Wort. Du kannst Tipps holen. Diese Aufgabe zählt getrennt vom Modultest.")
                 ForEach(Freifrage.angebot(bilanz.pfad)) { frage in
@@ -97,10 +121,6 @@ private struct FachbilanzView: View {
                     Text(protokoll.hinweis(frage.id, ort: ort)).font(.callout)
                 }
             }
-        } label: {
-            Label("Selbst antworten · ohne Auswahl", systemImage: "text.cursor")
-                .font(.headline).frame(minHeight: 44)
-                .accessibilityIdentifier("frei-fach-" + bilanz.pfad.fach.rawValue)
         }
     }
 
@@ -747,17 +767,18 @@ struct FreieThemen: View {
 
 @MainActor
 struct Freibericht: View {
-    let heft: Freiheft
+    let heft: Lernreise
     var body: some View {
-        let werte = heft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        let werte = heft.kurzberichte
         if !werte.isEmpty {
             DisclosureGroup("Kurzaufgaben ohne Auswahl · \(werte.count) Einträge") {
-                Text("Die letzten 20 Einträge. Eine Übereinstimmung betrifft nur den kurzen Eintrag. Der Export enthält alle Vergleiche. Die Hausaufgabenhilfe führt kein solches Heft.")
+                Text("Bis zu 20 Einträge in der Reihenfolge der letzten Abgabe oder des eigenen Vergleichs, die jüngsten zuerst. Eine Übereinstimmung betrifft nur den kurzen Eintrag. Der Export enthält alle Vergleiche. Die Hausaufgabenhilfe führt kein solches Heft.")
                     .font(.callout)
                 ForEach(werte.suffix(20).reversed()) { b in
-                    let t = b.abschluss ?? b.abgaben.last?.zeit ?? 0
+                    let t = b.berichtszeit
+                    let zeit = t > 0 ? Date(timeIntervalSince1970: TimeInterval(t)).formatted() : "Zeit offen"
                     Divider()
-                    if t > 0 { Text(Date(timeIntervalSince1970: TimeInterval(t)).formatted()) }
+                    Text(b.zeitbezug + " · " + zeit)
                     Text(b.bericht).lineSpacing(4)
                 }
             }.accessibilityIdentifier("frei-bericht")
@@ -776,6 +797,7 @@ struct FreifrageView: View {
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     @State private var übung = Freiheft()
+    @State private var rückblick: Freiheft.Kennung?
 
     static func zuhause(_ f: Freifrage, ort: Reisekanton) -> Self {
         Self(frage: f, ort: ort, protokoll: nil, beschäftigt: false, verfügbar: true, speichern: { _, _ in })
@@ -785,6 +807,10 @@ struct FreifrageView: View {
 
     private func senden(_ id: Freiheft.Kennung, _ schritt: Freiheft.Schritt) {
         guard verfügbar, !beschäftigt, phase == .active else { return }
+        switch schritt {
+        case .abgeben, .vergleichen: rückblick = id
+        default: break
+        }
         if protokoll == nil {
             übung.anwenden(id, schritt, ort: ort, klasse: frage.klasse)
         } else {
@@ -792,8 +818,14 @@ struct FreifrageView: View {
         }
     }
 
-    private func beginnen() {
-        senden(buch.nächste(frage.id, ort: ort), .beginnen)
+    private var wiederholen: some View {
+        Button {
+            senden(buch.nächste(frage.id, ort: ort), .beginnen)
+        } label: {
+            Label("Dieselbe Frage wiederholen", systemImage: "arrow.counterclockwise").frame(minHeight: 44)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("frei-nochmal")
     }
 
     var body: some View {
@@ -806,12 +838,27 @@ struct FreifrageView: View {
                     Text("Das Heft ist gesperrt. Schliesse diese Aufgabe und öffne die Lernreise neu. Der letzte Schritt ist nicht bestätigt.")
                         .accessibilityIdentifier("frei-fehler")
                 } else if let b = buch.letztes(frage.id, ort: ort) {
-                    Freiarbeit(blatt: b, beschäftigt: beschäftigt) { senden(b.id, $0) }
-                    if b.fertig {
-                        Divider()
+                    if b.fertig && rückblick != b.id {
+                        Text("Du hast diese Aufgabe schon abgeschlossen. Du kannst neu anfangen, ohne die letzte Lösung anzusehen.")
+                            .accessibilityIdentifier("frei-rueckkehr")
                         Text(buch.hinweis(frage.id, ort: ort))
-                        Button("Dieselbe Frage wiederholen") { beginnen() }
-                            .frame(minHeight: 44).accessibilityIdentifier("frei-nochmal")
+                        wiederholen
+                        Button {
+                            rückblick = b.id
+                        } label: {
+                            let offen = b.wechsel && b.eindruck == nil
+                            Label(offen ? "Letzte Lösung und zweite Aufgabe einschätzen" : "Letzten Versuch mit Lösung ansehen",
+                                  systemImage: "book")
+                                .frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("frei-rueckblick")
+                    } else {
+                        Freiarbeit(blatt: b, beschäftigt: beschäftigt) { senden(b.id, $0) }
+                        if b.fertig {
+                            Divider()
+                            Text(buch.hinweis(frage.id, ort: ort))
+                            wiederholen
+                        }
                     }
                 } else {
                     Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
@@ -819,7 +866,7 @@ struct FreifrageView: View {
                          ? "Beim Zurückgehen endet die Übung. Sie bleibt ausserhalb deines Hausblatts und Reisebuchs."
                          : "Das Heft merkt sich den Beginn, die Hilfen und das Ergebnis. Dein Text und deine Zeichnung verschwinden beim Schliessen.")
                         .font(.callout)
-                    Button { beginnen() } label: {
+                    Button { senden(buch.nächste(frage.id, ort: ort), .beginnen) } label: {
                         Label("Aufgabe öffnen", systemImage: "pencil").frame(minHeight: 44)
                     }.buttonStyle(.borderedProminent).accessibilityIdentifier("frei-start")
                 }
@@ -875,7 +922,7 @@ private struct Freiarbeit: View {
                 Text(blatt.text).accessibilityIdentifier("frei-stand")
                     .accessibilityFocused($fokus, equals: .rückblick)
             }
-            if let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {
+            if blatt.klärung.offen == nil, let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {
                 Text("Zu deinem ersten Versuch · " + s).font(.headline)
                     .accessibilityIdentifier("frei-pruefschritt")
             }
@@ -1078,7 +1125,9 @@ private struct Klärhilfe: View {
                     Text(hilfe.rückblick).font(.headline)
                         .accessibilityIdentifier("klaer-rat").accessibilityFocused($fokus)
                 }
-                DisclosureGroup(isExpanded: $ausgeklappt) {
+                Heftschalter(titel: hilfe.benutzt ? "Meine Rückfragen" : "Wo hakt es? Zwei kurze Fragen",
+                             symbol: "text.magnifyingglass", kennung: "klaer-menue", offen: $ausgeklappt)
+                if ausgeklappt {
                     VStack(alignment: .leading, spacing: 12) {
                         if let a = hilfe.angabe {
                             Text("Deine Angabe · " + a.text).accessibilityIdentifier("klaer-eigen")
@@ -1088,11 +1137,6 @@ private struct Klärhilfe: View {
                         }
                         if blatt.darfNachfragen { auswahl }
                     }.padding(.top, 8)
-                } label: {
-                    Label(hilfe.benutzt ? "Meine Rückfragen" : "Wo hakt es? Zwei kurze Fragen",
-                          systemImage: "text.magnifyingglass")
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("klaer-menue")
                 }
             }
         }

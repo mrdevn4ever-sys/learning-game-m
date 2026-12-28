@@ -74,8 +74,11 @@ public struct Freiheft: Sendable, Equatable {
             for (i, a) in abgaben.enumerated() {
                 sätze.append((i == 0 ? "Erster Versuch · " : "Nach dem Prüfhinweis · ") + a.beschreibung)
             }
-            if klärung.benutzt {
-                sätze.append("Zusätzliche Rückfragen und eigene Angaben bleiben von der Kurzantwort getrennt.")
+            if darfNachfragen { sätze.append("Die zweite Eingabe ist noch offen.") }
+            if !klärung.blätter.isEmpty {
+                sätze.append("Die Rückfragen zählen getrennt von der Kurzantwort.")
+            } else if klärung.angabe != nil {
+                sätze.append("Deine eigene Angabe zählt getrennt von der Kurzantwort.")
             }
             if selbstVerglichen {
                 sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
@@ -86,9 +89,18 @@ public struct Freiheft: Sendable, Equatable {
             return sätze.joined(separator: " ")
         }
 
+        public var berichtszeit: Int64 { abschluss ?? abgaben.last?.zeit ?? 0 }
+        public var zeitbezug: String {
+            if selbstVerglichen { return "Lösung zum Vergleich geöffnet" }
+            return abgaben.count == 2 ? "Zweite Abgabe" : "Erste Abgabe"
+        }
+
         public var bericht: String {
             var zeilen = ["Kurzaufgabe ohne Auswahl · \(id.ort.rawValue) · \(frage.klasse). Klasse · \(frage.fach.titel) · \(frage.titel)",
                           frage.frage, text]
+            if !abgaben.isEmpty {
+                zeilen.append("Die Hilfen und der Vorlesewunsch gelten jeweils bis zu dieser Abgabe. Ein Wunsch belegt kein Zuhören.")
+            }
             if klärung.benutzt { zeilen.append(klärung.bericht) }
             if selbstVerglichen {
                 zeilen.append("Beim Vergleich · Hilfestufe \(hilfen) von 2." + (vorlesen ? " Vorlesen angefragt." : ""))
@@ -119,15 +131,27 @@ public struct Freiheft: Sendable, Equatable {
         Kennung(ort: ort, ziel: ziel, nummer: (letztes(ziel, ort: ort)?.id.nummer ?? 0) + 1)
     }
 
+    /// Die Zeit der Kurzaufgabe bleibt von der freiwilligen Einschätzung
+    /// im Tagesheft getrennt. Ein bloss begonnener Versuch hat kein Ende.
+    func nächsterTag(_ b: Blatt, jetzt: Int64) -> Int64? {
+        let maximum: Int64 = 253_402_300_799
+        guard let ende = b.abschluss, b.zeitabschnitt == epoche, b.epoche == epoche,
+              b.beginn > 0, ende >= b.beginn, ende <= maximum - 86_400,
+              (1...maximum).contains(jetzt), jetzt >= (letzteZeit ?? ende) else { return nil }
+        return ende + 86_400
+    }
+
     public func hinweis(_ ziel: String, ort: Reisekanton, jetzt: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
         guard let b = letztes(ziel, ort: ort) else { return "Probiere eine Kurzaufgabe ohne Antwortvorschläge." }
-        guard let ende = b.abschluss else { return "Du kannst deine offene Kurzaufgabe fortsetzen." }
-        if b.üben { return "Schau dir den Lösungsweg an. Du kannst dieselbe Frage noch einmal versuchen." }
-        guard b.zeitabschnitt == epoche, b.epoche == epoche, b.beginn > 0,
-              (1...253_402_300_799).contains(jetzt), jetzt >= (letzteZeit ?? ende), ende > 0 else {
-            return "Der Zeitabstand ist unklar. Du kannst frei üben."
+        guard b.fertig else { return "Du kannst deine offene Kurzaufgabe fortsetzen." }
+        let weg = b.üben ? "Du kannst den Lösungsweg anschauen oder selbst noch einmal beginnen. " : ""
+        guard let ab = nächsterTag(b, jetzt: jetzt) else {
+            return weg + "Der Zeitabstand ist unklar. Du kannst frei üben."
         }
-        return jetzt - ende >= 86_400
+        if b.üben {
+            return weg + (jetzt >= ab ? "Laut Geräteuhr ist mindestens ein Tag vorbei." : "Probiere es nach einem Tag wieder.")
+        }
+        return jetzt >= ab
             ? "Seit der Abgabe ist laut Geräteuhr mindestens ein Tag vorbei. Erkläre deinen Weg noch einmal."
             : "Versuche die Aufgabe nach einem Tag noch einmal. Die Frage bleibt gleich."
     }

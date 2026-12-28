@@ -55,6 +55,68 @@ struct FreiversuchTests {
 
     private enum Fehler: Error { case keineZuordnung }
 
+    @Test func bestaetigteRueckfrageAuslassenUndKorrekturUeberJedenNeustart() throws {
+        var p = Probe()
+        defer { p.entfernen() }
+        let id = p.heft.freiheft.nächste(ziel, ort: .luzern)
+        try p.frei(id, .beginnen)
+        try p.frei(id, .abgeben(befund("5")), zeit: 110)
+        try p.frei(id, .hilfe(1), zeit: 112)
+        try p.frei(id, .rückfrageV1(.öffnen(.auftrag)), zeit: 113)
+        try p.frei(id, .rückfrageV1(.vorlesen(.auftrag)), zeit: 114)
+        let hinweis = try #require(p.heft.weiterlernen.first { $0.weg == .frei(id) }?.hinweis)
+        #expect(hinweis.contains("Danach siehst du deinen Tipp wieder.") && !hinweis.contains("Tipp ist offen"))
+        let offen = try #require(p.heft.kurzberichte.first)
+        #expect(offen.berichtszeit == 110 && offen.zeitbezug == "Erste Abgabe")
+        #expect(offen.bericht.contains("zweite Eingabe ist noch offen"))
+        #expect(offen.bericht.contains("Prüfhinweis zur ersten Abgabe kann bei der Wahl helfen"))
+        #expect(offen.bericht.contains("Noch offen. Vorlesen angefragt."))
+        try p.gesperrt(id, .abgeben(befund("1")))
+        let position = try #require(offen.klärung.offen?.optionen.firstIndex(of: "Die Kinder mit Billett"))
+        try p.frei(id, .rückfrageV1(.bestätigen(.auftrag, position)), zeit: 115)
+        try p.frei(id, .rückfrageV1(.öffnen(.grundlage)), zeit: 116)
+        try p.frei(id, .rückfrageV1(.auslassen(.grundlage)), zeit: 117)
+        try p.frei(id, .frageHören, zeit: 118)
+        try p.frei(id, .abgeben(befund("0001")), zeit: 120)
+        let b = try #require(p.heft.kurzberichte.first)
+        #expect(b.berichtszeit == 120 && b.zeitbezug == "Zweite Abgabe" && b.üben && b.fertig)
+        #expect(b.abgaben.map(\.hilfen) == [0, 1] && b.abgaben.map(\.vorlesen) == [false, true])
+        #expect(b.abgaben.map(\.befund.passt) == [false, true])
+        #expect(b.klärung.blätter.map(\.vorlesen) == [true, false])
+        #expect(b.klärung.blätter.first?.passt == false && b.klärung.blätter.last?.ausgelassen == true)
+        #expect(b.klärung.blätter.last?.passt == nil)
+        #expect(!b.bericht.contains("zweite Eingabe ist noch offen") && !p.heft.bericht().contains("0001"))
+        #expect(p.heft.weiterlernen.isEmpty && p.heft.verlauf.isEmpty)
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let t = try #require(p.heft.tagesideen([w], jetzt: 86_520).first?.wiederaufnahme)
+        #expect(t.fällig && t.grund.contains("zum Auftrag") && t.teil == .anwenden)
+        let antwort = p.heft.zieljournal.nächste(ziel, t.teil)
+        try p.weiter(.zielwegV1(antwort, .beginnen), zeit: 86_520)
+        #expect(p.heft.tagesideen([w], jetzt: 86_520).first?.fällig == true)
+        try p.weiter(.zielwegV1(antwort, .abgeben(.tastatur(.ziel))), zeit: 86_521)
+        #expect(p.heft.tagesideen([w], jetzt: 86_521).first?.wiederaufnahme == nil)
+        #expect(p.heft.kurzberichte.first == b)
+    }
+
+    @Test func nachEigenerAngabeOhneKorrekturKeineBehauptungUeberEineWahl() throws {
+        var p = Probe()
+        defer { p.entfernen() }
+        let id = p.heft.freiheft.nächste(ziel, ort: .luzern)
+        try p.frei(id, .beginnen)
+        try p.frei(id, .abgeben(befund("5")))
+        try p.frei(id, .rückfrageV1(.angeben(.auftrag)))
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        #expect(p.heft.tagesideen([w], jetzt: 100).first?.grund.contains("angegeben") == true)
+        try p.frei(id, .vergleichen, zeit: 0)
+        let b = try #require(p.heft.kurzberichte.first)
+        #expect(b.berichtszeit == 0 && b.zeitbezug == "Lösung zum Vergleich geöffnet")
+        #expect(b.bericht.contains("Eigene Angabe zum ersten Versuch") && !b.bericht.contains("Rückfragen"))
+        #expect(!b.bericht.contains("Korrektur") && !b.bericht.contains("zweite Eingabe ist noch offen"))
+        #expect(p.heft.bericht().contains("Lösung zum Vergleich geöffnet · Zeit offen"))
+        let plan = try #require(p.heft.tagesideen([w], jetzt: 180_000).first)
+        #expect(plan.zeitOffen && !plan.fällig && plan.grund.contains("Ob du selbst verglichen hast, bleibt offen."))
+    }
+
     @Test func freiKorrekturNachNeustartTrenntHilfenUndBewahrtKeineEingabetexte() async throws {
         var p = Probe()
         defer { p.entfernen() }
