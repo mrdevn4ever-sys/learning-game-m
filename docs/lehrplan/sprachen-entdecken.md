@@ -4,6 +4,8 @@ Kanton und Klasse in der **Lernreise** wählen. In Luzern erscheint zuerst **Eng
 
 Mit [Sätze bauen](satzbau.md) üben die Kinder alle 248 Ausdrücke der vier Profile in zwei Situationen. Sie legen einen Satz aus Teilen und können den zweiten frei eingeben. Die Vorlagen stehen in der [Tabelle mit Fundstellen](satzbau.tsv).
 
+Jeder Ausdruck hat eine [zusätzliche Übung mit einer Lücke](lueckensaetze.md). Die Kinder können eine Karte nach dem ersten Vergleich nochmals schreiben und direkt zum zugehörigen Satzpaar wechseln. Bei 50 Lücken zeigt der Vergleich auch eine zweite mögliche Formulierung.
+
 ## Was die Kinder tun
 
 **Ein Hörbeispiel aus Luzern, 3. Klasse.** In «Die Hände tanzen» hört ein Kind zwei englische Anweisungen und setzt sie nacheinander um. Es kann den Ausdruck «touch» nachschlagen oder die Lesefassung öffnen. Die neue Frage verlangt eine andere Bewegung. «Auf deine Ohren zeigen» und «Mit dem Finger auf die Ohren zeigen» sind beide gültig. Aus der Antwort ergibt sich keine Aussage darüber, ob das Kind die ersten beiden Bewegungen tatsächlich ausgeführt hat.

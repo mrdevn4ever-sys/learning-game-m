@@ -2,7 +2,9 @@
 
 [Alle 248 Wortkarten mit Beispielen und Quellen](satzbau.tsv) · [Wortschatz und Nachrichten](sprachen-entdecken.md) · [Datenfluss](../datenschutz/lernreise.md) · [Abnahme](abnahme.md)
 
-[Produkt 24cc8fc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24cc8fc712a7d3f3675beac8f36581c2b94394d8) · [Prüfung des Materials und der Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52304905557/job/161760681456) · [Abgleich der Quellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972)
+[Ergänzung auf af94d4f](lueckensaetze.md) mit Rückmeldung zur Schreibstelle, Nachversuch, zusätzlichen Lücken und Übergang von der Wortkarte.
+
+[Ursprünglicher Stand 24cc8fc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24cc8fc712a7d3f3675beac8f36581c2b94394d8) · [Prüfung des Materials und der Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52304905557/job/161760681456) · [Abgleich der Quellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52305997486/job/161764372972)
 
 ## So funktioniert eine Runde
 
@@ -18,7 +20,7 @@ In der Lernreise Kanton und Klasse wählen. Unter «Englisch entdecken» oder «
 
 - Beim Legen lässt sich jeder Teil genau einmal verwenden. Die App vergleicht die gewählte Reihenfolge mit der vorgegebenen Möglichkeit. Bei einem weiteren Durchgang wechseln die Startpositionen.
 - Beim Schreiben bleiben Wortlaut, Akzente und Grossschreibung erhalten. Gerade und typografische Apostrophe sowie zusätzliche Abstände werden angeglichen. Die Hinweise unterscheiden unter anderem ein anderes Satzende, vertauschte Wörter, einen Akzent und ein zusätzliches oder fehlendes Wort.
-- Bei einzeln geschriebenem «not» oder «ne … pas» gibt es bei sonst übereinstimmenden Wörtern einen Hinweis auf die veränderte Aussage. Zusammengezogene Formen und frei umgestellte Sätze können offen bleiben. Eine nicht hinterlegte Übersetzung wird nicht als falsch benotet.
+- Die Übung weist bei einem eng begrenzten Unterschied auf «not», «never», «ne … pas» oder die verkürzte Form «n’… pas» hin. Bei einer französischen Verneinung kann auch ein Wechsel von «de» zu «du» oder «des» erkannt werden. In «deux pas» bezeichnet «pas» Schritte. Dieses einzelne Wort löst den Hinweis nicht aus. Zusammengezogene Formen und frei umgestellte Sätze können offen bleiben. Eine nicht hinterlegte Übersetzung wird nicht als falsch benotet.
 - Der erste Tipp zum zweiten Beispiel bezieht sich auf den vorangegangenen Vergleich. Die zweite Hilfe gibt den Anfang des neuen Satzes. «Nur nachschauen» öffnet das Beispiel ohne eigenen Vergleich. Die App nutzt eine verfügbare Systemstimme. Ohne passende Stimme kann das Kind den Satz lesen oder gemeinsam vorlesen.
 - Die App nimmt keine Stimme auf und bewertet weder Aussprache noch Gestik. Das Kind kann ohne Ziehen oder Sprechen arbeiten. Die selbst formulierte weitere Anwendung wird nicht automatisch gewertet.
 

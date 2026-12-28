@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Vom Wort zum eigenen Satz am 28. Dezember 2026
+
+Aktueller Produktstand [af94d4f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af94d4f2c667b8fef802a569e3bb1d753fa5fdea). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsprüfung](../docs/lehrplan/betriebsnachweis-af94d4f.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419). Keine Freigabe.
+
+- [Wortkarten und Lücken](../docs/lehrplan/lueckensaetze.md) mit einem eigenen weiteren Kontext je Wortkarte, zwei Hilfen und freiwilligem Nachversuch. Die Kinder können das Wort oder den ganzen Satz nochmals schreiben. Der erste Vergleich und der Wiederholungstermin bleiben erhalten. Die Ansicht wartet auf den passenden Eintrag, bevor sie die Lösung und den Wechsel zur Folgeaufgabe anbietet.
+- [248 zusätzliche Aufgaben](../docs/lehrplan/lueckensaetze.tsv) mit Fundstellen. Bei 50 Aufgaben kann die App eine weitere Wendung im selben Satz erkennen und beide Fassungen vorlesen. Die [offene Gegenprobe](../docs/lehrplan/wortlaut-8ed4869.tsv) ergab 237 Antworten im Wortlaut und elf weitere Formulierungen. Die zusätzlichen Varianten sind keine allgemeine Prüfung der Bedeutung.
+- [1’391 Pakettests in 157 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52326606941/job/161834633870). 21 neue Tests mit 12’350 Vergleichen der 50 Wendungen in anderen Lücken, 200 veränderten Eingaben sowie Prüfungen zu Gerätedaten, Speicher und Neustart. 476 Swift-Dateien statisch gelesen, 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. [65’224 Stellen einschliesslich Metadaten in 101 Katalogen](../docs/lehrplan/textinventar.md). Beim separaten Abgleich von [20’232 Zeichenketten in 302 Swift-Dateien](../docs/lehrplan/swifttexte-af94d4f.json) ergaben beide Durchläufe dieselbe Prüfsumme. Die Einträge bleiben fachlich offen.
+- [Quellen und Testaufteilung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327761687/job/161838594104) mit 248 Wortkarten und Lücken, 496 Satzbeispielen, 72 Forscherfällen, 181 Mathematikpaaren, 148 Deutschpaaren sowie [25 Ersatzkarten und 64 Jahresaufträgen](../docs/lehrplan/auftragsbezug.md) kontrolliert. Die 21 technischen Prüfungen zur Verteilung und Rückmeldung der Gerätegruppen verwenden nachgebildete Xcode-Antworten.
+- Die [sechs neuen Bedienfälle](../docs/lehrplan/geraetecheck.md) sind in den [239 Gerätefällen](../docs/lehrplan/ipadfolgen-af94d4f.json) enthalten. [Erster Job](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419/job/161839015975) wartete bei der Abfrage auf einen Mac. Die Nachprüfung der 32 früher auffälligen UI-Fälle, die drei historischen Konflikte, die unabhängige Abnahme und der signierte Apple-Build bleiben offen.
+
 ## Startseite und fällige Aufgaben am 28. Dezember 2026
 
 Aktueller Produktstand [1fc57b4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1fc57b42ed9740f8e78fffe844fe7ca24a419415). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-1fc57b4.md) · [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181). Keine Freigabe.
