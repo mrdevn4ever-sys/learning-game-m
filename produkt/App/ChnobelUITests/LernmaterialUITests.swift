@@ -4169,6 +4169,15 @@ final class LernmaterialUITests: XCTestCase {
         let pfeile = finde("werkstatt-pfeile", app).value as? String ?? ""
         XCTAssertTrue(pfeile.contains("breiter") && pfeile.contains("Noch offen"))
         XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
+        tippe("praxisweg-versuchen", app)
+        XCTAssertTrue(finde("praxisweg-text-versuchen-1", app).label.contains("Wegpfeil"))
+        XCTAssertFalse(element("praxisweg-text-vergleichen-0", app).exists)
+        tippe("praxisweg-vergleichen", app)
+        XCTAssertTrue(finde("praxisweg-text-vergleichen-0", app).label.contains("Pfeilspitze"))
+        tippe("praxisweg-anders", app)
+        XCTAssertTrue(finde("praxisweg-text-anders-0", app).label.contains("Papierstreifen"))
+        XCTAssertFalse(element("praxisweg-text-vergleichen-0", app).exists)
+        XCTAssertFalse(finde("werkstatt-pruefen", app).isEnabled)
     }
 
     @MainActor func testSameEnvelopeWithAChangedPlan() {
@@ -4235,6 +4244,11 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-weiter", app)
         let tanz = finde("werkstatt-tanzbilder", app).value as? String ?? ""
         XCTAssertTrue(tanz.contains("aufrecht nach rechts") && tanz.contains("tief in den Knien nach rechts"))
+        tippe("praxisweg-versuchen", app)
+        XCTAssertTrue(finde("praxisweg-text-versuchen-0", app).label.contains("erwachsenen Person"))
+        tippe("praxisweg-verändern", app)
+        XCTAssertTrue(finde("praxisweg-text-verändern-1", app).label.contains("zurück"))
+        XCTAssertFalse(element("praxisweg-text-vergleichen-0", app).exists)
     }
 
     @MainActor func testEnglishMessageSeparatesReadingHelpAndTheNextAttempt() {

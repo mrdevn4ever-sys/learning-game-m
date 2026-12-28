@@ -44,6 +44,10 @@ struct FachwerkstattView: View {
                 }
                 .frame(minHeight: 44).disabled(plan.isEmpty)
                 .accessibilityIdentifier("werkstatt-leeren")
+                if let praxis = Werkstattpraxis.für(lektion.id, teil: teil) {
+                    Divider()
+                    Praxisvergleich(praxis: praxis)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -599,5 +603,46 @@ private struct Vergleichsbild: View {
         p.addLine(to: CGPoint(x: ziel, y: y))
         p.addLine(to: CGPoint(x: ziel - 11 * seite, y: y + 8))
         ctx.stroke(p, with: .color(farbe), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+    }
+}
+
+@MainActor
+private struct Praxisvergleich: View {
+    let praxis: Werkstattpraxis
+    @State private var weg: Werkstattpraxis.Weg?
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Vom Plan zum Versuch").font(.headline).accessibilityAddTraits(.isHeader)
+            Text("Du kannst einen der ersten beiden Wege ausprobieren. Vergleiche danach mit dem Beispiel. Die App sieht deinen Versuch nicht.")
+                .font(.callout)
+            ForEach(Werkstattpraxis.Weg.allCases, id: \.rawValue) { schritt in
+                let offen = weg == schritt
+                Button { weg = offen ? nil : schritt } label: {
+                    Label(schritt.titel, systemImage: offen ? "chevron.up" : "chevron.down")
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.bordered)
+                .accessibilityValue(offen ? "Offen" : "Geschlossen")
+                .accessibilityIdentifier("praxisweg-" + schritt.rawValue)
+                if offen {
+                    let teile = praxis.abschnitte(schritt)
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach(teile.indices, id: \.self) { i in
+                            Text(teile[i]).font(.body).lineSpacing(3)
+                                .accessibilityIdentifier("praxisweg-text-" + schritt.rawValue + "-" + String(i))
+                        }
+                        Zielton(text: teile.joined(separator: "\n"), fach: .deutsch, freigegeben: true,
+                                kennung: "praxisweg-ton-" + schritt.rawValue, anfragen: {})
+                    }
+                    .id(schritt.rawValue)
+                    .padding(.vertical, 6)
+                }
+            }
+        }
+        .onChange(of: phase) { if phase == .background { weg = nil } }
     }
 }
