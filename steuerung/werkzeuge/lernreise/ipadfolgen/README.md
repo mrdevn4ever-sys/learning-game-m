@@ -1,6 +1,6 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’444 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle 18b88f9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18b88f94e4d5f789056d0a3f49954dc9eca5ae94) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’449 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
@@ -30,7 +30,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 9c62e00584de418a39fae0d0fd03484315e19a24
+git -C "$werkzeug" worktree add --detach "$ordner/app" 18b88f94e4d5f789056d0a3f49954dc9eca5ae94
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
@@ -50,3 +50,7 @@ Die Tests prüfen den echten Quellstand, bauen jedoch künstliche Ergebnisbäume
 - Nur die geprüften Testkennungen und die Angaben zur Zuordnung werden intern an die Zusammenführung übergeben. Die Reihenfolge der Jobs spielt keine Rolle. Kein Ergebnisbündel, Bildschirmbild, Archiv oder Rohprotokoll wird als Artefakt hochgeladen.
 - Die Zusammenführung prüft die neun direkt abhängigen Jobs, den Versuch, alle Gruppen und jede Kennung. Nach einer Teilwiederholung mit anderer Versuchsnummer bleiben gemischte Ergebnisse gesperrt.
 - Selbst eine erfolgreiche Zusatzdiagnose liefert weder das unabhängige Urteil noch eine Freigabe für TestFlight.
+
+## Zwei ältere, nach der Planung eingetroffene Läufe
+
+[Nachprüfung](nachpruefen.py) und [sieben zusätzliche Kontrollen](test_nachpruefen.py) vergleichen die 249 Zuordnungen mit der [belegten Verteilung auf 9c62e00](../../../../docs/lehrplan/ipad-zeitwerte-120.json). Die zwei abgebrochenen Läufe bringen drei früher nicht erfasste Fehlermethoden und zwei weitere Fälle ohne Abschluss. Die ältere Auswertung bleibt unverändert. Insgesamt sind 37 Methoden mit Fehler und fünf mit Unterbrechung nachzuprüfen. Die Einträge dürfen sich überschneiden. Keine der Zeitangaben ist ein Ergebnis für die neue App.

@@ -1,0 +1,62 @@
+"""Nach der Planung eingetroffene Prüfungen, keine Freigabewertung."""
+from collections import Counter
+import hashlib
+import json
+
+from plan import BERICHTE, GRUPPEN, kennzahlen, verteilen, inventory, verlange
+
+
+def lesen():
+    roh = (BERICHTE / "ipad-zeitwerte-120.json").read_bytes()
+    verlange(hashlib.sha256(roh).hexdigest() ==
+             "32b7cb75487dc632257d684c6f4fdc77a4b4f7a0ecc79de34804d9379def131c", "Unbekannte Zeitquelle")
+    return json.loads(roh)
+
+
+def zuordnen(folgen, daten):
+    lauf1, lauf2 = daten["läufe"]
+    alle = {(nummer, art, z["id"]) for nummer, g in enumerate(folgen, 1)
+            for art in GRUPPEN for z in g[art]["definitions"]}
+    vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
+    verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
+             and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")
+    aktiv = {name: n for n, art, name in alle if art == "ui"}
+    gruppen = list(kennzahlen(folgen))
+    fehler = {name for g in gruppen for name in g["nachprüfen"]}
+    abbruch = {name for g in gruppen for name in g["unterbrochen"]}
+    verlange(len(fehler) == 34 and len(abbruch) == 3, "Unvollständiger Ausgangsstand")
+    erfasst, mängel = set(), set()
+
+    def methode(name):
+        key = "ChnobelUITests." + name.replace("/", ".")
+        verlange(key in aktiv, "Unbekannte Oberflächenprüfung")
+        return key
+
+    for lauf, stand, anzahl, rot in [(lauf1, "8c83d24", 71, 12), (lauf2, "3abcd4b", 65, 6)]:
+        zeilen = lauf["einträge"]
+        verlange(lauf["produkt"].startswith(stand) and lauf["ergebnis"] == "failure"
+                 and lauf["schritt"]["conclusion"] == "failure"
+                 and len(zeilen) == lauf["beendet"] == anzahl and lauf["begonnen"] == anzahl + 1
+                 and lauf["fehler"] == rot and len(lauf["ohneAbschluss"]) == 1,
+                 "Anderer Ablauf")
+        offen = methode(lauf["ohneAbschluss"][0])
+        namen = {methode(z["name"]) for z in zeilen}
+        verlange(len(namen) == anzahl and offen not in namen and
+                 all(0 < z["sekunden"] < 305 * 60 for z in zeilen)
+                 and Counter(z["ergebnis"] for z in zeilen) ==
+                 Counter(failed=rot, passed=anzahl - rot), "Unvollständige Meldungen")
+        abbruch.add(offen)
+        erfasst.update(namen)
+        mängel.update(methode(z["name"]) for z in zeilen if z["ergebnis"] == "failed")
+    fehler.update(mängel)
+    verlange(len(erfasst) == 86 and len(mängel) == 14 and len(fehler) == 37 and len(abbruch) == 5,
+             "Unvollständiger Nachlauf")
+    erg = [{"folge": i, "fehler": sorted(x for x in fehler if aktiv[x] == i),
+            "unterbrochen": sorted(x for x in abbruch if aktiv[x] == i)} for i in range(1, 10)]
+    verlange(erg == daten["zuordnung"]["gruppen"], "Andere Zuordnung")
+    return erg
+
+
+if __name__ == "__main__":
+    for zeile in zuordnen(verteilen(inventory()), lesen()):
+        print("NACHPRUEFUNG-V1", json.dumps(zeile, sort_keys=True))
