@@ -37,8 +37,8 @@ struct DenkspurTests {
     @Test func loesungenNachWertStattPosition() throws {
         let werte: [Denkgebiet: [String]] = [
             .menge: ["7", "7", "7"], .stelle: ["304", "304", "502"],
-            .gleich: ["7", "7", "6"], .bruch: ["1/3", "gleich gross", "1/5"],
-            .laut: ["Sch", "Sch", "Sch"], .wasser: ["Masse allein reicht nicht", "Holzplatte", "Form"],
+            .gleich: ["7", "7", "6"], .bruch: ["1/3", "gleich lang", "1/5 von 25 cm"],
+            .laut: ["Sch", "Sch", "sch"], .wasser: ["Die Masse allein reicht nicht", "Holzplatte", "Form"],
             .schleife: ["Drehung", "Schritt", "Stampfen"]
         ]
         for g in Denkgebiet.allCases {
@@ -92,6 +92,12 @@ struct DenkspurTests {
                             #expect((z.art == .offen) == (wahl == nil))
                             #expect((z.art == .passend) == (wahl == k.aufgabe.ziel))
                             #expect(!z.text.contains("gemeistert"))
+                            #expect(z.anschluss.isEmpty == (n == 2))
+                            if n < 2 {
+                                #expect(!z.anschluss.contains(k.aufgabe.auftrag))
+                                if wahl == nil { #expect(z.anschluss.contains(g.aufgaben[n + 1].auftrag)) }
+                                if g == .laut && n == 1 { #expect(!z.anschluss.contains("abdecken")) }
+                            }
                         }
                     }
                     let ok = t.anwenden(k, .hilfe, zeit: 20)

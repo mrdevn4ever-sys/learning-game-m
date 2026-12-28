@@ -17,13 +17,14 @@ AUFGABEN = {
     # Bei den ersten beiden Aufgaben gilt 12 minus 5, bei der letzten 12 minus 6.
     "gleich": [("7", "12", "17"), ("7", "5", "12"), ("6", "12", "3")],
     # Beim selben Ganzen ist ein Drittel länger. Dann 5 gegen 5 und 4 gegen 5.
-    "bruch": [("1/3", "1/5", "gleich gross"), ("gleich gross", "1/3", "1/5"),
-              ("1/5", "gleich gross", "1/3")],
+    "bruch": [("1/3", "1/5", "gleich lang"),
+              ("gleich lang", "1/3 von 15 cm", "1/5 von 25 cm"),
+              ("1/5 von 25 cm", "gleich lang", "1/3 von 12 cm")],
     # Der Laut am Anfang und am Ende wird mit den drei Buchstaben geschrieben.
-    "laut": [("Sch", "S", "Ch"), ("Sch", "Ch", "S"), ("Sch", "S", "Ch")],
+    "laut": [("Sch", "S", "Ch"), ("Sch", "Ch", "S"), ("sch", "s", "ch")],
     # Die Beobachtungen entscheiden weder über eine allgemeine Ursache
     # noch über zusätzliche Regeln für andere Körper.
-    "wasser": [("Masse allein reicht nicht", "Masse allein", "Beide sinken"),
+    "wasser": [("Die Masse allein reicht nicht", "Das schwerere Stück sinkt immer", "Beide sinken"),
                ("Holzplatte", "Glaskugel", "beide"), ("Form", "Masse", "Farbe")],
     # Ausgeschrieben: Schritt, Drehung, Schritt ... bzw. Klatschen, Stampfen ...
     "schleife": [("Drehung", "Schritt", "Stopp"), ("Schritt", "Drehung", "Stopp"),
@@ -73,6 +74,7 @@ def pruefe(daten):
     gebiete = {g: dict(verlaeufe=0, paare=0, ungleiche_paare=0,
                        urteile=zahlen(), kindersatz=zahlen(),
                        kontraste=[dict.fromkeys(SATZ, 0) for _ in FOLGE],
+                       auswahl=[dict.fromkeys(optionen, 0) for optionen in AUFGABEN[g]],
                        passend_mit_tipp=0, passend_unsicher=0)
                for g in AUFGABEN}
 
@@ -114,6 +116,8 @@ def pruefe(daten):
             wahl = s["wahl"]
             soll = "offen" if wahl is None else "passend" if wahl == optionen[0] else "abweichend"
             bericht["kontraste"][i][soll] += 1
+            if wahl is not None:
+                bericht["auswahl"][i][wahl] += 1
             a = ausgabe[i] if i < len(ausgabe) and type(ausgabe[i]) is dict else {}
             art = a.get("art") if type(a.get("art")) is str else None
             bilanz(bericht["urteile"], soll, art)
@@ -162,6 +166,9 @@ def pruefe(daten):
             for art, anzahl in kontraste.items():
                 if not anzahl:
                     melde("Kontrast fehlt für " + art, g, None, i)
+            for wahl, anzahl in bericht["auswahl"][i].items():
+                if not anzahl:
+                    melde("Wahl fehlt für «" + wahl + "»", g, None, i)
     return dict(umfang=dict(verlaeufe=len(daten),
                             schritte=sum(a["soll"] for v in gebiete.values() for a in v["urteile"].values()),
                             paare=sum(v["paare"] for v in gebiete.values())),
@@ -191,6 +198,10 @@ def eigene_faelle():
 def selbsttest():
     basis = eigene_faelle()
     ergebnis = {"unverändert": not pruefe(basis)["fehler"]}
+    # Beide Werte weichen von sieben ab. Der dreifache Kontrast bleibt bestehen.
+    luecke = deepcopy(basis)
+    luecke[2]["schritte"][0]["wahl"] = "6"
+    ergebnis["Wahl fehlt trotz aller Kontraste"] = pruefe(luecke)["fehler"] == {"Wahl fehlt für «8»": 1}
     for name, n, i, aenderung, grund in [
         ("verdreht", 1, 2, {"art": "passend"}, "Urteil falsch oder fehlt"),
         ("offen als falsch", 3, 1, {"art": "abweichend"}, "Urteil falsch oder fehlt"),

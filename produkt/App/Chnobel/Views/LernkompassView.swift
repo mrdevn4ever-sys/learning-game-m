@@ -808,7 +808,7 @@ private struct Denkseite: View {
                 : "Lies das Wort. Suche die Buchstaben für den ersten Laut."
         }
         if id.gebiet == .menge && id.schritt == 0 {
-            return "Wie viele Plättchen sind in der Reihe? Gehe von links nach rechts."
+            return "Wie viele Plättchen siehst du? Zähle von links nach rechts."
         }
         return a.frage.replacingOccurrences(of: "□", with: "Kästchen")
     }
@@ -835,6 +835,12 @@ private struct Denkseite: View {
         .accessibilityAddTraits(aktiv ? .isSelected : [])
     }
 
+    private func taste(_ titel: String, aktion: @escaping () -> Void) -> some View {
+        Button(action: aktion) {
+            Text(titel).frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+        }
+    }
+
     @ViewBuilder private var hilfen: some View {
         if id.hilfen > 0 {
             Text(a.tipp).font(.headline)
@@ -845,7 +851,7 @@ private struct Denkseite: View {
         }
         if id.hilfen < 3 {
             let titel = ["Tipp öffnen", "Einen Schritt zeigen", "Lösungsweg zeigen"][id.hilfen]
-            Button(titel) { senden(.hilfe) }.frame(minHeight: 44)
+            taste(titel) { senden(.hilfe) }
         }
     }
 
@@ -857,20 +863,20 @@ private struct Denkseite: View {
             }
             if id.gebiet == .wasser && id.schritt == 0 && !beobachtet {
                 Text("Vermute zuerst, was mit einem schweren Holzklotz und einer leichten Glasmurmel im Wasser passiert.")
-                Button("Beobachtung ansehen") { beobachtet = true }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+                taste("Beobachtung ansehen") { beobachtet = true }.buttonStyle(.borderedProminent)
             } else {
                 Text(a.frage).font(.title3.bold())
                 Denkbild(id: id)
-                vorlesen(ton, "frage")
+                vorlesen((buch.runde(id).last.map { $0.anschluss + " " } ?? "") + ton, "frage")
                 hilfen
                 ForEach(a.antworten.indices, id: \.self) { wahl($0) }
                 wahl(nil)
                 if auswahl != nil || offen {
                     Text("Wie sicher fühlst du dich bei deiner Wahl?").font(.headline)
-                    Button("Sicher abgeben") { senden(.antwort(auswahl, sicher: true)) }
-                        .buttonStyle(.borderedProminent).frame(minHeight: 44)
-                    Button("Unsicher abgeben") { senden(.antwort(auswahl, sicher: false)) }
-                        .buttonStyle(.bordered).frame(minHeight: 44)
+                    taste("Sicher abgeben") { senden(.antwort(auswahl, sicher: true)) }
+                        .buttonStyle(.borderedProminent)
+                    taste("Unsicher abgeben") { senden(.antwort(auswahl, sicher: false)) }
+                        .buttonStyle(.bordered)
                 }
             }
         }
@@ -882,9 +888,9 @@ private struct Denkseite: View {
         vorlesen(beleg.text, "beleg")
         Text(a.frage)
         if let i = beleg.wahl { Text("Deine Wahl · " + a.antworten[i]).font(.headline) }
+        Text("Zum Ausprobieren").font(.headline)
+        Text(a.auftrag)
         if let termin = buch.termin(id) {
-            Text("Zum Ausprobieren").font(.headline)
-            Text(a.auftrag)
             if id.gebiet == .wasser {
                 Text("Vergleiche deine Vermutung mit der Beobachtung. Wie würdest du deine Regel jetzt formulieren?")
             }
@@ -894,15 +900,15 @@ private struct Denkseite: View {
             Text("Nach einem Tag kannst du dieselben drei Aufgaben wiederholen. Die Uhr des Geräts bestimmt den Zeitpunkt.")
             TimelineView(.periodic(from: .now, by: 30)) { uhr in
                 if uhr.date.timeIntervalSince1970 >= Double(termin) {
-                    Button("Nach der Pause wiederholen") { senden(.nochmals) }
-                        .buttonStyle(.bordered).frame(minHeight: 44)
+                    taste("Nach der Pause wiederholen") { senden(.nochmals) }
+                        .buttonStyle(.bordered)
                 } else {
                     Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
                 }
             }
-            Button("Zur Übersicht", action: zurück).buttonStyle(.borderedProminent).frame(minHeight: 44)
+            taste("Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)
         } else {
-            Button("Anders probieren") { senden(.weiter) }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+            taste("Anders probieren") { senden(.weiter) }.buttonStyle(.borderedProminent)
         }
     }
 
@@ -958,10 +964,17 @@ private struct Denkbild: View {
     private var zählen: some View {
         VStack(alignment: .leading) {
             Text("Tippe beim Zählen auf jedes Plättchen. Tippe nochmals, um den Haken wegzunehmen.").font(.callout)
-            ScrollView(.horizontal) {
+            Group {
                 VStack(alignment: .leading, spacing: 3) {
                     switch schritt {
-                    case 0: punkte(0..<7)
+                    case 0:
+                        ViewThatFits(in: .horizontal) {
+                            punkte(0..<7).fixedSize()
+                            VStack(alignment: .leading) {
+                                punkte(0..<5)
+                                punkte(5..<7)
+                            }
+                        }
                     case 1:
                         punkte(0..<4)
                         punkte(4..<7)

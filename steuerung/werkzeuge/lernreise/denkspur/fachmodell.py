@@ -24,10 +24,11 @@ OPTIONEN = {
     "menge": (("6", "7", "8"), ("8", "6", "7"), ("3", "7", "10")),
     "stelle": (("304", "34", "340"), ("403", "34", "304"), ("52", "520", "502")),
     "gleich": (("12", "7", "17"), ("5", "12", "7"), ("12", "6", "3")),
-    "bruch": (("1/5", "1/3", "gleich gross"), ("gleich gross", "1/3", "1/5"),
-              ("1/5", "gleich gross", "1/3")),
-    "laut": (("S", "Sch", "Ch"), ("Ch", "S", "Sch"), ("Sch", "S", "Ch")),
-    "wasser": (("Masse allein", "Masse allein reicht nicht", "Beide sinken"),
+    "bruch": (("1/5", "1/3", "gleich lang"),
+              ("gleich lang", "1/3 von 15 cm", "1/5 von 25 cm"),
+              ("1/5 von 25 cm", "gleich lang", "1/3 von 12 cm")),
+    "laut": (("S", "Sch", "Ch"), ("Ch", "S", "Sch"), ("sch", "s", "ch")),
+    "wasser": (("Das schwerere Stück sinkt immer", "Die Masse allein reicht nicht", "Beide sinken"),
                ("Glaskugel", "Holzplatte", "beide"), ("Masse", "Farbe", "Form")),
     "schleife": (("Schritt", "Drehung", "Stopp"), ("Drehung", "Stopp", "Schritt"),
                  ("Stampfen", "Klatschen", "Stopp")),
@@ -63,23 +64,23 @@ WEGE = {
     "bruch": (
         Weg("Für jedes Stück die Länge des ganzen Streifens durch die Zahl "
             "der gleichen Teile teilen und die Längen vergleichen.",
-            ("1/3", "gleich gross", "1/5")),
+            ("1/3", "gleich lang", "1/5 von 25 cm")),
         Weg("Den grösseren Nenner als Zeichen für das grössere Stück lesen, "
-            "unabhängig von der Länge des ganzen Streifens.", ("1/5", "1/5", "1/5")),
+            "unabhängig von der Länge des ganzen Streifens.", ("1/5", "1/5 von 25 cm", "1/5 von 25 cm")),
     ),
     "laut": (
         Weg("Die drei Buchstaben Sch für einen Laut zusammen lesen, auch am "
-            "Wortende.", ("Sch", "Sch", "Sch")),
+            "Wortende.", ("Sch", "Sch", "sch")),
         Weg("Sch in S und Ch zerlegen. Am Anfang das erste Teilstück wählen, "
-            "am Ende das letzte.", ("S", "S", "Ch")),
+            "am Ende das letzte.", ("S", "S", "ch")),
     ),
     "wasser": (
         Weg("Die beiden Beobachtungen mit der Massenregel vergleichen, im "
             "Protokoll den schwimmenden Gegenstand suchen und bei der Knete "
-            "die Veränderung benennen.", ("Masse allein reicht nicht", "Holzplatte", "Form")),
+            "die Veränderung benennen.", ("Die Masse allein reicht nicht", "Holzplatte", "Form")),
         Weg("Allein von der Masse ausgehen. Leichtes müsste oben bleiben und "
             "bei verändertem Schwimmen müsste sich die Masse geändert haben.",
-            ("Masse allein", "Glaskugel", "Masse")),
+            ("Das schwerere Stück sinkt immer", "Glaskugel", "Masse")),
     ),
     "schleife": (
         Weg("Die ganze Befehlsfolge wiederholen und die ausgeführten Befehle "
@@ -135,6 +136,29 @@ def faelle(gebiet):
                     unsicher=(1,))
 
 
+def einzelwechsel(bisher):
+    """Jeweils nur eine Wahl verändern, ohne Tipp oder Unsicherheit.
+
+    Ausgangspunkt ist die durchgehende Anwendung des ersten Fachwegs.
+    Einmaliges Vertippen kann jede andere angebotene Option treffen.
+    Bereits vorhandene Eingabefolgen behalten ihre ursprüngliche Annahme.
+    """
+    zeitpunkte = ("Beim Start", "Bei der Gegenprobe", "In der anderen Darstellung")
+    for gebiet, optionen in OPTIONEN.items():
+        gruppe = [fall for fall in bisher if fall["gebiet"] == gebiet]
+        basis = next(fall for fall in gruppe if fall["id"] == gebiet + "-durchgehend")
+        for index, angebot in enumerate(optionen):
+            for platz, wahl in enumerate(angebot, 1):
+                schritte = [schritt.copy() for schritt in basis["schritte"]]
+                schritte[index]["wahl"] = wahl
+                if any(schritte == fall["schritte"] for fall in gruppe):
+                    continue
+                gedanke = (f"{zeitpunkte[index]} versehentlich «{wahl}» berührt. "
+                           "Das beabsichtigte Vorgehen bleibt gleich. " + basis["annahme"])
+                yield {"id": f"{gebiet}-wahl-{index + 1}-{platz}", "gebiet": gebiet,
+                       "paar": None, "annahme": gedanke, "schritte": schritte}
+
+
 def pruefen(daten):
     assert set(OPTIONEN) == set(WEGE) and len(WEGE) == 7
     assert len({fall["id"] for fall in daten}) == len(daten)
@@ -162,6 +186,14 @@ def pruefen(daten):
                 assert schritt["wahl"] is not None or not schritt["sicher"]
             sichtbar.add(json.dumps(fall["schritte"], sort_keys=True))
         assert len(sichtbar) == len(gruppe)
+        # Jede Option kommt auch bei unveränderten übrigen Eingaben vor.
+        for index, angebot in enumerate(optionen):
+            vergleich = {fall["schritte"][index]["wahl"] for fall in gruppe
+                         if all(s["sicher"] and not s["hilfe"] and
+                                (j == index or s["wahl"] == WEGE[gebiet][0].wahlen[j])
+                                for j, s in enumerate(fall["schritte"]))}
+            assert vergleich == set(angebot)
+            assert any(fall["schritte"][index]["wahl"] is None for fall in gruppe)
         if gebiet == "wasser":
             start = {fall["id"]: fall["schritte"][0] for fall in gruppe}
             assert start["wasser-beide-sinken"]["wahl"] == "Beide sinken"
@@ -170,5 +202,6 @@ def pruefen(daten):
 
 if __name__ == "__main__":
     daten = [fall for gebiet in OPTIONEN for fall in faelle(gebiet)]
+    daten += list(einzelwechsel(daten))
     pruefen(daten)
     print(json.dumps(daten, ensure_ascii=False, indent=2))

@@ -61,12 +61,63 @@ public struct Denkbeleg: Equatable, Sendable {
         return satz + " " + id.aufgabe.weg
     }
 
-    /// Der Auftrag variiert, die Vergleichsfrage und ihr Massstab bleiben gleich.
+    /// Hier steht nur der Auftrag zur kommenden Darstellung. Die Erklärung
+    /// und die Zahlen der letzten Aufgabe bleiben bei ihrem Ergebnis.
     public var anschluss: String {
-        if art == .offen { return "Nimm dir Zeit. " + id.aufgabe.auftrag }
-        if art == .abweichend, let wahl { return id.aufgabe.vergleich[wahl] + " " + id.aufgabe.auftrag }
-        if id.hilfen > 0 { return "Probiere es zuerst ohne Tipp. " + id.aufgabe.auftrag }
-        if !sicher { return "Prüfe deine Idee noch einmal. " + id.aufgabe.auftrag }
+        let fragen = id.gebiet.aufgaben
+        let weiter = id.schritt + 1
+        guard fragen.indices.contains(weiter) else { return "" }
+        let auftrag = fragen[weiter].auftrag
+        if art == .offen { return "Nimm dir Zeit. " + auftrag }
+        if art == .abweichend, let wahl {
+            switch (id.gebiet, id.schritt) {
+            case (.menge, 0):
+                return wahl == 0 ? "Prüfe am Ende jeder Reihe, ob noch ein Plättchen frei ist."
+                    : "Markiere jedes gezählte Plättchen, damit es nur einmal zählt."
+            case (.menge, 1):
+                return wahl == 0 ? "Zähle im neuen Feld nur die besetzten Plätze."
+                    : "Überprüfe deine Anzahl mit den Lücken im neuen Feld."
+            case (.stelle, 0):
+                return wahl == 1 ? "Zeichne drei Felder, auch wenn eine Sorte fehlt."
+                    : "Zeige auf die Einer. Wo stehen sie in deiner Zahl?"
+            case (.stelle, 1):
+                return wahl == 0 ? "Beginne diesmal beim grössten Stellenwert."
+                    : "Prüfe die Stelle zwischen Hundertern und Einern."
+            case (.gleich, 0):
+                return wahl == 0 ? "Suche auf der Waage nur den Inhalt des Beutels."
+                    : "Was bleibt im Gleichgewicht, wenn du auf beiden Seiten gleich viel wegnimmst?"
+            case (.gleich, 1):
+                return wahl == 0 ? "Setze die Zahl links ein und prüfe die ganze linke Seite."
+                    : "Was steht auf der Seite mit der Lücke schon da?"
+            case (.bruch, 0):
+                return wahl == 0 ? "Prüfe, wie lang jetzt ein einziges Stück von jedem Streifen ist."
+                    : "Vergleiche die ersten Trennlinien. Verwende den gleichen Startpunkt."
+            case (.bruch, 1):
+                return wahl == 1 ? "Schau auf die neue Länge des ersten Streifens."
+                    : "Vergleiche diesmal zwei Längen in Zentimetern."
+            case (.laut, 0):
+                return wahl == 0 ? "Prüfe, welche Buchstaben vor dem ersten Vokal zusammengehören."
+                    : "Beginne beim ersten Buchstaben des neuen Wortes."
+            case (.laut, 1):
+                return wahl == 0 ? "Schau diesmal vom letzten Vokal bis zum Wortende."
+                    : "Prüfe, ob mehrere Buchstaben am Ende zusammengehören."
+            case (.wasser, 0):
+                return wahl == 0 ? "Lies im Protokoll nach, wo der schwerere Gegenstand liegt."
+                    : "Suche im Protokoll getrennt nach oben und unten."
+            case (.wasser, 1):
+                return wahl == 0 ? "Vergleiche den Gegenstand vor und nach dem Umformen."
+                    : "Nenne zuerst, was bei beiden Versuchen gleich bleibt."
+            case (.schleife, 0):
+                return wahl == 0 ? "Markiere den Anfang jeder ganzen Runde."
+                    : "Fahre nach einer Klammer mit der nächsten Runde fort."
+            case (.schleife, 1):
+                return wahl == 0 ? "Spiele die neuen Befehle langsam in der angegebenen Reihenfolge."
+                    : "Spiele jede Klammer bis zum Ende."
+            default: return auftrag
+            }
+        }
+        if id.hilfen > 0 { return "Probiere es zuerst ohne Tipp. " + auftrag }
+        if !sicher { return "Prüfe deine Idee noch einmal. " + auftrag }
         return "Erkläre, was sich an der nächsten Aufgabe ändert."
     }
 

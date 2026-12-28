@@ -17,13 +17,13 @@ extension Denkgebiet {
         case .menge:
             [
                 Denkaufgabe(
-                    "Wie viele Plättchen siehst du in der Reihe?",
+                    "Wie viele Plättchen siehst du insgesamt?",
                     "Berühre jedes Plättchen genau einmal. Nenne dann die ganze Anzahl.",
                     ["6","7","8"], 1,
                     "Fange links an und wandere nach rechts.",
                     "Markiere zuerst fünf. Zähle von dort weiter.",
                     "Fünf und noch zwei sind sieben. Das letzte Zahlwort nennt die Anzahl aller Plättchen.",
-                    ["Nach dem sechsten liegt rechts noch eins.","Prüfe die Zahl auch nach dem Umlegen.","In der Reihe gibt es keinen achten Platz."]),
+                    ["Nach dem sechsten bleibt noch eins übrig.","Prüfe die Zahl auch nach dem Umlegen.","Es gibt keinen achten Platz."]),
                 Denkaufgabe(
                     "Dieselben Plättchen liegen jetzt in einer Gruppe. Wie viele sind es zusammen?",
                     "Lege die Gruppe in Gedanken zurück in eine Reihe.",
@@ -56,7 +56,7 @@ extension Denkgebiet {
                     "Sortiere das Material nach Grösse. Lass Platz für leere Stellen.",
                     ["403","34","304"], 2,
                     "Schau auf den Wert, auch wenn die Einer vorne liegen.",
-                    "Die grössten Teile gehören links ins Hunderterfeld.",
+                    "Denke zuerst an die Hunderter, dann an die Zehner und zuletzt an die Einer.",
                     "In der Zahl stehen erst drei Hunderter, dann null Zehner, dann vier Einer. Das ergibt 304.",
                     ["403 braucht vier Hunderter und drei Einer.","Für 34 wären drei Zehner nötig.","Die Reihenfolge beim Legen ändert die Summe nicht."]),
                 Denkaufgabe(
@@ -85,7 +85,7 @@ extension Denkgebiet {
                     "Vergleiche die ganzen Waagschalen.",
                     "Nimm rechts die fünf weg und links ebenfalls fünf.",
                     "Links bleiben sieben Gewichte, rechts nur der Beutel. Er enthält also sieben.",
-                    ["Zwei Fünfer ergeben nur zehn.","Zwölf und fünf wären mehr als links.","Fünf mit sieben gleichen Gewichten gleicht zwölf aus."]),
+                    ["Zwei Fünfer ergeben nur zehn.","Zwölf und fünf wären mehr als links.","Fünf Gewichte und sieben weitere gleichen die zwölf Gewichte auf der anderen Seite aus."]),
                 Denkaufgabe(
                     "6 + □ = 9 + 3. Was gehört jetzt links ins Kästchen?",
                     "Rechne beide Seiten zur Probe aus.",
@@ -100,23 +100,23 @@ extension Denkgebiet {
                 Denkaufgabe(
                     "Zwei gleich lange Streifen. Was ist länger, ein Fünftel oder ein Drittel?",
                     "Schau erst auf die ganzen Streifen, dann auf ein Stück.",
-                    ["1/5","1/3","gleich gross"], 1,
+                    ["1/5","1/3","gleich lang"], 1,
                     "Teile jeden Streifen in gleich lange Stücke.",
                     "Für fünf Stücke braucht es mehr Trennlinien als für drei.",
                     "Bei gleicher Länge ist eines von drei gleichen Stücken länger als eines von fünf.",
-                    ["Mehr Teile machen jedes Stück kürzer.","Vergleiche die Länge vom Anfang bis zur ersten Trennlinie.","Nur die ganzen Streifen sind hier gleich lang."]),
+                    ["Bei gleich langen Streifen machen mehr gleich grosse Teile jedes Stück kürzer.","Vergleiche die Längen vom Anfang bis zur ersten Trennlinie.","Nur die ganzen Streifen sind hier gleich lang."]),
                 Denkaufgabe(
                     "Was ist länger, ein Drittel von 15 cm oder ein Fünftel von 25 cm?",
                     "Rechne beide Stücke in Zentimeter um.",
-                    ["gleich gross","1/3","1/5"], 0,
+                    ["gleich lang","1/3 von 15 cm","1/5 von 25 cm"], 0,
                     "Die ganzen Streifen sind diesmal verschieden lang.",
                     "Teile 15 durch drei und 25 durch fünf.",
                     "Beide Stücke sind fünf Zentimeter lang. Ein grösseres Ganzes kann den Unterschied ausgleichen.",
                     ["Die ersten Trennlinien liegen gleich weit vom Anfang entfernt.","Die Regel für gleich lange Streifen reicht hier nicht.","Die 25 cm werden auf fünf Stücke verteilt."]),
                 Denkaufgabe(
                     "Was ist länger, ein Drittel von 12 cm oder ein Fünftel von 25 cm?",
-                    "Vergleiche beide Stücklängen mit einem Lineal.",
-                    ["1/5","gleich gross","1/3"], 0,
+                    "Zeichne beide Stücke mit einem Lineal auf Papier und vergleiche sie.",
+                    ["1/5 von 25 cm","gleich lang","1/3 von 12 cm"], 0,
                     "Nur der erste Streifen wurde kürzer.",
                     "Ein Drittel von zwölf sind vier Zentimeter.",
                     "Ein Fünftel von 25 cm misst fünf Zentimeter. Das ist ein Zentimeter mehr als vier.",
@@ -128,7 +128,7 @@ extension Denkgebiet {
                     "Welche Buchstabengruppe steht in «Schal» für den ganzen ersten Laut?",
                     "Sprich das Wort langsam. Schiebe für jeden Laut einen Stein vor.",
                     ["S","Sch","Ch"], 1,
-                    "Ein Laut kann aus mehreren Buchstaben bestehen.",
+                    "Manchmal schreiben wir einen Laut mit mehreren Buchstaben.",
                     "Halte den ersten Laut bis kurz vor dem a aus.",
                     "Sch gehört zusammen. Erst beim a beginnt der nächste Laut.",
                     ["Nach dem S gehören hier noch zwei Buchstaben zur Gruppe.","Drei Buchstaben bilden hier einen Laut.","Ch lässt den ersten Buchstaben aus."]),
@@ -143,8 +143,8 @@ extension Denkgebiet {
                 Denkaufgabe(
                     "Welche Buchstabengruppe steht am Ende von «Fisch» für einen einzigen Laut?",
                     "Fahre vom letzten Vokal bis zum Ende.",
-                    ["Sch","S","Ch"], 0,
-                    "Die Antworten beginnen alle mit einem Grossbuchstaben.",
+                    ["sch","s","ch"], 0,
+                    "Sprich Fisch langsam. Was hörst du nach dem i?",
                     "Schau auf alle Buchstaben nach dem i.",
                     "Am Ende von Fisch steht sch. Die drei kleinen Buchstaben stehen für einen Laut.",
                     ["Diese Gruppe kommt auch am Wortende vor.","Nach dem s folgen noch zwei Buchstaben.","Zum letzten Laut gehört auch das s."])
@@ -153,8 +153,8 @@ extension Denkgebiet {
             [
                 Denkaufgabe(
                     "Ein schwerer Holzklotz schwimmt. Eine leichte Glasmurmel sinkt. Welche Aussage passt dazu?",
-                    "Vergleiche, was die Regel vorhersagt, mit der Beobachtung.",
-                    ["Masse allein","Masse allein reicht nicht","Beide sinken"], 1,
+                    "Vergleiche deine Vermutung mit der Beobachtung.",
+                    ["Das schwerere Stück sinkt immer","Die Masse allein reicht nicht","Beide sinken"], 1,
                     "Frage dich, ob das schwerere Stück hier sinkt.",
                     "Der Klotz hat mehr Masse und bleibt trotzdem oben.",
                     "Die Masse allein entscheidet nicht. Es kommt auch darauf an, wie viel Wasser ein Gegenstand verdrängen kann.",

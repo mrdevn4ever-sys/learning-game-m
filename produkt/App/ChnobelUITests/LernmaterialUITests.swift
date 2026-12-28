@@ -5122,6 +5122,9 @@ enum Denkbedienung {
         let texte = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", anfang))
         var gelesen: [String] = []
         for (index, eingabe) in schritte.enumerated() {
+            if gebiet == "Oben oder unten", index == 0 {
+                guard tippen("Beobachtung ansehen") else { return gelesen }
+            }
             guard !eingabe.hilfe || tippen("Tipp öffnen"),
                   tippen(eingabe.wahl ?? "Ich lasse es offen"),
                   tippen(eingabe.sicher ? "Sicher abgeben" : "Unsicher abgeben"),
@@ -5149,9 +5152,9 @@ enum Denkbedienung {
             } while Date() < ende
 
             guard zug < 16 else { break }
-            let bereich = app.scrollViews.allElementsBoundByIndex.last {
+            let bereich = app.scrollViews.allElementsBoundByIndex.filter {
                 $0.exists && $0.isHittable
-            } ?? app
+            }.max { $0.frame.height < $1.frame.height } ?? app
             // Die nächste Aufgabe kann mit der Scrollposition der vorigen beginnen.
             let ziel = treffer.allElementsBoundByIndex.last { $0.exists && !$0.frame.isEmpty }
             let oben = ziel.map { $0.frame.midY < bereich.frame.midY } ?? (zug >= 8)
