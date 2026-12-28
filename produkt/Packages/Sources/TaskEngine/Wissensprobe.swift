@@ -16,8 +16,14 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
     private let hilfe, grund: String
 
     public init?(_ karte: Wissenskarte, tauschen: Bool = Bool.random()) {
-        guard Wissenskarte.alle.contains(karte),
-              let beispiel = Self.beispiele.first(where: { $0.id == karte.id }) else { return nil }
+        guard Wissensbibliothek.nachID[karte.id] == karte else { return nil }
+        let beispiel: Beispiel
+        if let f = Wissensbibliothek.register[karte.id]?.fall {
+            beispiel = Beispiel(id: karte.id, frage: f.frage, passend: f.passend,
+                                andere: f.andere, tipp: f.tipp, grund: f.grund)
+        } else if let alt = Self.beispiele.first(where: { $0.id == karte.id }) {
+            beispiel = alt
+        } else { return nil }
         self.karte = karte
         frage = beispiel.frage
         möglichkeiten = tauschen ? [beispiel.andere, beispiel.passend] : [beispiel.passend, beispiel.andere]

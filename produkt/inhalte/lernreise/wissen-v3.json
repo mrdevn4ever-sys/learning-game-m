@@ -1,0 +1,2334 @@
+[
+ {
+  "bereich": "rechnen",
+  "thema": "Die Nachbarn einer Zahl",
+  "karte": {
+   "id": "zahlen-strahl",
+   "titel": "Der Zahlenstrahl",
+   "frage": "Warum sind die Schritte auf dem Zahlenstrahl gleich lang?",
+   "kurz": "Auf dem Zahlenstrahl bekommt derselbe Zahlenunterschied immer gleich viel Platz.",
+   "anders": "Stell dir ein Brettspiel mit gleich breiten Feldern vor. Von zwei auf drei gehst du genauso weit wie von acht auf neun.",
+   "warum": "Lege fest, wie lang ein Einer ist. Jeder nächste Einer braucht genau diese Länge. In der doppelten Strecke stecken dann zwei Einer.",
+   "irrtum": "Bedeutet jeder Strich auf einem Zahlenstrahl immer einen Einer?",
+   "richtig": "Du darfst auch nur jeden zweiten oder jeden zehnten Schritt markieren. Schau zuerst nach, welche Zahlen an zwei Strichen stehen.",
+   "probiere": "Von null bis acht sind vier gleich lange Sprünge gezeichnet. Nenne die Zahlen an den drei Landestellen dazwischen.",
+   "probe": "Du springst jedes Mal zwei weiter. Zwischen null und acht landest du bei zwei, vier und sechs.",
+   "begriffe": [
+    "Zahlenstrahl",
+    "Zahlenstrahlen",
+    "Schritte am Zahlenstrahl",
+    "Zahlenstrahl lesen",
+    "Wie lese ich einen Zahlenstrahl"
+   ],
+   "quelle": "Mathebibel · Zahlenstrahl",
+   "url": "https://www.mathebibel.de/zahlenstrahl",
+   "beleg": "Zahlen auf einem Zahlenstrahl werden mit einer festen Längeneinheit an entsprechend weit entfernten Punkten markiert.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlen-nachbarn",
+    "zahlen-buendel"
+   ]
+  },
+  "fall": {
+   "frage": "Zwischen 10 und 20 liegen fünf gleich lange Sprünge. Wo landest du nach dem ersten Sprung von 10 aus?",
+   "passend": "Bei 12.",
+   "andere": "Bei 15.",
+   "tipp": "Verteile zuerst den Abstand von 10 bis 20 auf alle fünf Sprünge.",
+   "grund": "Der Abstand beträgt zehn. Jeder Sprung ist zwei lang. Zehn und zwei sind zwölf."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Die Nachbarn einer Zahl",
+  "karte": {
+   "id": "zahlen-nachbarn",
+   "titel": "Nachbarzahlen",
+   "frage": "Wie finde ich die Nachbarzahlen einer Zahl?",
+   "kurz": "Bei einer positiven ganzen Zahl findest du die Nachbarn, indem du eins abziehst oder eins dazuzählst.",
+   "anders": "Stell dir nummerierte Garderobenplätze in einer Reihe vor. Links und rechts von Platz 18 stehen 17 und 19.",
+   "warum": "Beim Zählen kommt vor einer Zahl ihr Vorgänger. Er ist um eins kleiner. Der Nachfolger ist um eins grösser. Auch am Ende einer Zehnerreihe geht es so weiter.",
+   "irrtum": "Sind die Nachbarn der Vierzig beide kleiner als vierzig?",
+   "richtig": "Der Vorgänger ist 39, der Nachfolger 41. Ein Nachbar ist kleiner, der andere grösser.",
+   "probiere": "Auf drei aufeinanderfolgenden Plätzen steht in der Mitte 70. Welche Zahlen fehlen links und rechts?",
+   "probe": "Links steht 69, rechts 71. Zähle zur Probe alle drei nacheinander.",
+   "begriffe": [
+    "Nachbarzahlen",
+    "Vorgänger einer Zahl",
+    "Nachfolger einer Zahl",
+    "Zahlennachbarn",
+    "Was sind Nachbarzahlen"
+   ],
+   "quelle": "Mahiko · Zahlenkarten ordnen und Nachbarzahlen finden",
+   "url": "https://mahiko.dzlm.de/sites/mahiko/files/uploads/2_schuljahr/ZahlenVergleichenOrdnen/pdf/zahlen_vergleichen_und_ordnen_zr100_zahlenkarten_ordnen_und_nachbarzahlen_benennen.pdf",
+   "beleg": "Für natürliche Zahlen im Hunderterraum werden die unmittelbar vorausgehende und die unmittelbar folgende Zahl als Nachbarn gesucht.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlen-strahl",
+    "zahlen-buendel"
+   ]
+  },
+  "fall": {
+   "frage": "Drei Zahlen stehen in Zählreihenfolge ohne Lücke. Die erste ist 28 und die letzte 30. Welche fehlt?",
+   "passend": "29",
+   "andere": "31",
+   "tipp": "Beginne beim kleinsten Platz und gehe einen Schritt nach rechts.",
+   "grund": "Direkt nach 28 kommt 29. Der nächste Schritt führt zu 30."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Die Nachbarn einer Zahl",
+  "karte": {
+   "id": "zahlen-buendel",
+   "titel": "Einer und Zehner",
+   "frage": "Wozu brauche ich die Null in der Stellenwerttafel?",
+   "kurz": "Eine Null hält eine leere Stelle frei. Bei 205 gibt es zwei Hunderter, keine Zehner und fünf Einer.",
+   "anders": "Denk an drei Schubladen für Hunderter, Zehner und Einer. Die mittlere darf leer sein. Die beiden anderen behalten ihren Platz.",
+   "warum": "Zehn Einer bilden einen Zehner. Zehn Zehner bilden einen Hunderter. Beim Schreiben bestimmt der Platz, wie viel eine Ziffer zählt. Ohne die Null würde aus 205 die Zahl 25.",
+   "irrtum": "Kann ich bei einer ganzen Zahl eine Null in der Mitte einfach weglassen?",
+   "richtig": "Bei 302 steht die Drei für drei Hunderter. In 32 steht sie nur für drei Zehner. Der Wert hat sich geändert.",
+   "probiere": "Du hast einen Hunderter, neun Zehner und zwölf Einer. Bündle die Einer und dann die Zehner. Welche Zahl entsteht?",
+   "probe": "Zwölf Einer ergeben einen Zehner und zwei Einer. Mit den neun Zehnern sind das zehn Zehner, also ein weiterer Hunderter. Die Zahl ist 202.",
+   "begriffe": [
+    "Stellenwerttafel",
+    "Stellentafel",
+    "Zehnerbündel",
+    "Zehner und Einer",
+    "Stellenwert",
+    "Wie bündle ich Einer"
+   ],
+   "quelle": "Mahiko · Bündeln in der Stellentafel",
+   "url": "https://mahiko.dzlm.de/sites/mahiko/files/uploads/3_schuljahr/HunderterZehnerEiner/pdf/hunderter_zehner_einer_zr1000_bundeln_in_der_stellentafel.pdf",
+   "beleg": "In der Stellentafel wird gebündelt. Beim Ablesen des Zahlzeichens müssen unbesetzte Stellen zwischen den Ziffern mit Nullen berücksichtigt werden.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlen-strahl",
+    "zahlen-nachbarn"
+   ]
+  },
+  "fall": {
+   "frage": "Mia legt drei Hunderter und vier Einer in die Stellentafel. Alle anderen Spalten bleiben leer. Was schreibt sie?",
+   "passend": "304",
+   "andere": "340",
+   "tipp": "Wo ist die Lücke zwischen den besetzten Spalten?",
+   "grund": "Die Zehner fehlen. Die Null steht in der Mitte und die vier Einer bleiben ganz rechts."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Teiler und Malreihen",
+  "karte": {
+   "id": "zahlreihe-teiler",
+   "titel": "Teiler finden",
+   "frage": "Wie erkenne ich einen Teiler einer Zahl?",
+   "kurz": "Geht das Aufteilen in gleich grosse Gruppen ohne Rest auf, ist die Gruppengrösse ein Teiler.",
+   "anders": "Du verteilst zwölf Plättchen auf Vierergruppen. Du brauchst drei Gruppen und kein Plättchen bleibt übrig.",
+   "warum": "Eine passende Malrechnung prüft das Teilen. Drei mal vier ergibt zwölf. Vier ist darum ein Teiler von zwölf, und drei auch.",
+   "irrtum": "Ist jede kleinere positive ganze Zahl ein Teiler der grösseren?",
+   "richtig": "Fünf ist kleiner als zwölf. Aus zwölf kannst du aber nur zwei volle Fünfergruppen bilden und zwei bleiben übrig.",
+   "probiere": "Finde alle positiven Teiler von 18. Beginne mit einer Gruppe, die alles enthält.",
+   "probe": "Die Paare sind eins und achtzehn, zwei und neun, drei und sechs. Die sechs Teiler sind 1, 2, 3, 6, 9 und 18.",
+   "begriffe": [
+    "Teiler",
+    "Teilermenge",
+    "ohne Rest teilen",
+    "Teiler finden",
+    "Was bedeutet teilbar"
+   ],
+   "quelle": "Mathebibel · Teiler",
+   "url": "https://www.mathebibel.de/teiler",
+   "beleg": "Eine positive ganze Zahl teilt eine andere ganze Zahl, wenn bei der Division kein Rest übrig bleibt.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlreihe-vielfache",
+    "zahlreihe-primzahl"
+   ]
+  },
+  "fall": {
+   "frage": "Du packst 21 Stifte in gleich grosse volle Beutel. Welche Grösse lässt keinen Stift übrig?",
+   "passend": "Sieben Stifte pro Beutel.",
+   "andere": "Fünf Stifte pro Beutel.",
+   "tipp": "Suche die Malreihe, in der 21 vorkommt.",
+   "grund": "Drei Siebnergruppen geben 21. Vier Fünfergruppen geben 20 und ein Stift bleibt übrig."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Teiler und Malreihen",
+  "karte": {
+   "id": "zahlreihe-vielfache",
+   "titel": "Gemeinsame Vielfache",
+   "frage": "Wie finde ich das erste positive gemeinsame Vielfache?",
+   "kurz": "Schreibe beide Malreihen ab dem ersten positiven Ergebnis auf. Suche die kleinste gemeinsame Zahl.",
+   "anders": "Ein Licht blinkt alle zwei Sekunden, ein anderes alle drei. Beide starten gleichzeitig. Nach zwei, vier und sechs Sekunden siehst du das erste Licht, nach drei und sechs das andere.",
+   "warum": "Jede Blinkzeit ist ein Vielfaches des jeweiligen Zeitabstands. Die erste gemeinsame Zeit nach dem Start liegt bei sechs Sekunden. Sie gehört zu beiden Reihen.",
+   "irrtum": "Muss ich für das kleinste gemeinsame Vielfache immer beide Zahlen malnehmen?",
+   "richtig": "Vier mal sechs gibt 24. Schon 12 ist in beiden Malreihen enthalten. Das erste gemeinsame positive Ergebnis kann kleiner als das Produkt sein.",
+   "probiere": "Ein Gong ertönt alle vier Schläge, eine Glocke alle zehn. Sie beginnen zusammen. Nach wie vielen Schlägen hörst du sie erstmals wieder zusammen?",
+   "probe": "Die Viererreihe beginnt mit 4, 8, 12, 16 und 20. Die Zehnerreihe mit 10 und 20. Nach 20 Schlägen treffen sie sich wieder.",
+   "begriffe": [
+    "Vielfache",
+    "gemeinsames Vielfaches",
+    "kleinstes gemeinsames Vielfaches",
+    "kgV",
+    "Vielfache finden",
+    "Was ist ein Vielfaches"
+   ],
+   "quelle": "Serlo · Kleinstes gemeinsames Vielfaches",
+   "url": "https://de.serlo.org/mathe/1497/kleinstes-gemeinsames-vielfaches",
+   "beleg": "In den Vielfachen zweier positiver ganzer Zahlen lässt sich das kleinste gemeinsame positive Ergebnis suchen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlreihe-teiler",
+    "zahlreihe-primzahl"
+   ]
+  },
+  "fall": {
+   "frage": "Zwei Figuren starten bei null. Eine springt immer drei Felder vorwärts, die andere sechs. Welches ist das kleinste Feld nach null, auf dem beide einmal landen?",
+   "passend": "Feld 6.",
+   "andere": "Feld 18.",
+   "tipp": "Notiere für jede Figur die ersten drei Landefelder.",
+   "grund": "Bei sechs landet die erste Figur mit dem zweiten Sprung und die andere schon mit dem ersten. Auch 18 ist gemeinsam, aber grösser."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Teiler und Malreihen",
+  "karte": {
+   "id": "zahlreihe-primzahl",
+   "titel": "Primzahlen",
+   "frage": "Warum ist die Eins keine Primzahl?",
+   "kurz": "Eine Primzahl hat genau zwei verschiedene positive Teiler. Die Eins hat nur einen.",
+   "anders": "Lege sieben Punkte in gleich lange Reihen ohne Lücken. Es geht mit einer Reihe von sieben oder mit sieben Reihen von einem Punkt.",
+   "warum": "Die Sieben lässt sich nur durch eins und sieben ohne Rest teilen. Bei der Eins fallen diese beiden Möglichkeiten zusammen. Es gibt keinen zweiten positiven Teiler.",
+   "irrtum": "Sind alle ungeraden Zahlen Primzahlen?",
+   "richtig": "Neun ist ungerade, doch drei mal drei ergibt neun. Neben eins und neun ist auch drei ein Teiler.",
+   "probiere": "Vergleiche elf und zwölf. Welche Zahl lässt sich in mehrere gleiche Reihen mit jeweils mehr als einem Punkt legen?",
+   "probe": "Zwölf geht etwa mit drei Reihen von vier Punkten. Bei elf geht das nicht. Elf hat nur die Teiler eins und elf und ist eine Primzahl.",
+   "begriffe": [
+    "Primzahl",
+    "Primzahlen",
+    "positive Teiler",
+    "Primzahl erkennen",
+    "Wie erkenne ich eine Primzahl"
+   ],
+   "quelle": "Serlo · Primzahlen",
+   "url": "https://de.serlo.org/mathe/1767/primzahlen",
+   "beleg": "Primzahlen sind natürliche Zahlen über eins, deren einzige positiven Teiler eins und die Zahl selbst sind.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zahlreihe-teiler",
+    "zahlreihe-vielfache"
+   ]
+  },
+  "fall": {
+   "frage": "Nur eine der beiden Zahlen ist eine Primzahl. Welche?",
+   "passend": "Die 13.",
+   "andere": "Die 15.",
+   "tipp": "Prüfe unter anderem die Dreierreihe.",
+   "grund": "15 ist drei mal fünf. Bei 13 ergeben sich nur eins und dreizehn als positive Teiler."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Flächen und ihr Rand",
+  "karte": {
+   "id": "flaeche-rand",
+   "titel": "Der Umfang eines Rechtecks",
+   "frage": "Wie berechne ich den Umfang eines Rechtecks?",
+   "kurz": "Zähle die Längen aller vier Seiten zusammen. Miss jede Seite mit derselben Einheit.",
+   "anders": "Stell dir eine Ameise vor, die einen rechteckigen Bilderrahmen einmal ganz am Rand entlangläuft. Die Länge ihres Wegs ist der Umfang.",
+   "warum": "Die gegenüberliegenden Seiten sind gleich lang. Bei einem Rahmen von vier und drei Zentimetern läuft die Ameise vier, drei, vier und drei Zentimeter. Zusammen sind das 14 Zentimeter.",
+   "irrtum": "Genügen zwei Nachbarseiten zusammen schon als ganzer Umfang?",
+   "richtig": "Mit zwei Seiten bist du erst an der gegenüberliegenden Ecke. Für den Rückweg am Rand brauchst du die beiden anderen Seiten.",
+   "probiere": "Ein rechteckiges Beet ist sechs Meter lang und zwei Meter breit. Wie viel Band braucht Sofie für genau eine Runde am Rand ohne Überlappung?",
+   "probe": "Sechs und zwei ergeben acht Meter bis zur gegenüberliegenden Ecke. Für den Rest kommen nochmals acht Meter hinzu. Zusammen sind es 16 Meter.",
+   "begriffe": [
+    "Umfang eines Rechtecks",
+    "Rechteckumfang",
+    "Umfang Rechteck",
+    "Randlänge",
+    "Umfang berechnen",
+    "Umfang"
+   ],
+   "quelle": "Mathebibel · Umfang eines Rechtecks",
+   "url": "https://www.mathebibel.de/umfang-rechteck",
+   "beleg": "Die Randlänge eines Rechtecks ergibt sich aus den zwei Paaren gleich langer gegenüberliegender Seiten.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "flaeche-rechteck",
+    "flaeche-dreieck"
+   ]
+  },
+  "fall": {
+   "frage": "Ein rechteckiger Teppich ist drei Meter lang und einen Meter breit. Wie lang muss ein Band sein, das einmal um den ganzen Rand reicht?",
+   "passend": "Acht Meter.",
+   "andere": "Vier Meter.",
+   "tipp": "Zeichne mit dem Finger den ganzen Weg bis zum Ausgangspunkt nach.",
+   "grund": "Die vier Seiten messen drei, eins, drei und eins Meter. Der ganze Rand ist acht Meter lang."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Flächen und ihr Rand",
+  "karte": {
+   "id": "flaeche-rechteck",
+   "titel": "Fläche im Rechteck",
+   "frage": "Wie kann ich die Fläche eines Rechtecks mit Kästchen messen?",
+   "kurz": "Zähle die Kästchen einer Reihe und multipliziere mit der Zahl der Reihen.",
+   "anders": "Stell dir einen rechteckigen Boden mit vier Reihen zu je fünf gleich grossen quadratischen Platten vor. Zusammen sind es zwanzig Platten.",
+   "warum": "Reihe für Reihe kommt dieselbe Zahl an Kästchen dazu. Ist jedes Kästchen einen Quadratzentimeter gross, geben vier Reihen zu je fünf Kästchen zwanzig Quadratzentimeter.",
+   "irrtum": "Ist ein Rechteck mit längerem Rand immer auch grösser in der Fläche?",
+   "richtig": "Ein Rechteck aus einer Reihe mit sieben Kästchen hat sechzehn Kantenlängen als Rand. Drei Reihen mit je drei Kästchen haben nur zwölf Kantenlängen als Rand, bedecken aber neun statt sieben Kästchen.",
+   "probiere": "Ein Bild aus quadratischen Mosaiksteinen hat fünf Reihen mit je sechs Steinen. Jeder Stein bedeckt einen Quadratzentimeter. Wie gross ist das lückenlose Bild?",
+   "probe": "Fünfmal sechs ergibt dreissig. Das Bild bedeckt 30 Quadratzentimeter.",
+   "begriffe": [
+    "Flächeninhalt Rechteck",
+    "Rechtecksfläche",
+    "Fläche eines Rechtecks",
+    "Flächeninhalt eines Rechtecks",
+    "Quadratzentimeter",
+    "Wie berechne ich die Fläche eines Rechtecks"
+   ],
+   "quelle": "Mathebibel · Flächeninhalt eines Rechtecks",
+   "url": "https://www.mathebibel.de/flaecheninhalt-rechteck",
+   "beleg": "Gleich grosse Einheitsquadrate machen Flächen vergleichbar. Im Rechteck zählt das Produkt aus Länge und Breite in derselben Einheit die belegten Quadrate.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "flaeche-rand",
+    "flaeche-dreieck"
+   ]
+  },
+  "fall": {
+   "frage": "Ein rechteckiges Schild ist drei Kästchen hoch und sieben Kästchen breit. Wie viele Kästchen malst du aus, wenn du das ganze Schild ausmalst?",
+   "passend": "21 Kästchen.",
+   "andere": "20 Kästchen.",
+   "tipp": "Zähle zuerst nur die oberste Reihe. Wie oft siehst du eine solche Reihe?",
+   "grund": "In drei Reihen zu je sieben Kästchen liegen 21. Zwanzig wäre die Anzahl der kurzen Kanten rund um den Rand."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Flächen und ihr Rand",
+  "karte": {
+   "id": "flaeche-dreieck",
+   "titel": "Ein halbes Rechteck",
+   "frage": "Warum halbiert eine Diagonale die Fläche eines Rechtecks?",
+   "kurz": "Die Verbindung zweier gegenüberliegender Ecken teilt ein Rechteck in zwei genau gleich grosse Dreiecke.",
+   "anders": "Stell dir vor, die beiden Dreiecke sind Puzzleteile. Drehst du eines um eine halbe Umdrehung, passt es genau auf das andere.",
+   "warum": "Jedes Teil hat eine lange und eine kurze Rechteckseite. Die schräge Trennlinie ist für beide gleich lang. Beide Dreiecke decken zusammen das ganze Rechteck ab und haben denselben Flächeninhalt.",
+   "irrtum": "Bedeckt jedes Dreieck in einem Rechteck genau die Hälfte?",
+   "richtig": "Ein winziges Dreieck in einer Ecke tut das nicht. Die Verbindung der gegenüberliegenden Ecken erzeugt zwei gleich grosse Teile.",
+   "probiere": "Ein Rechteck ist acht Kästchen breit und drei hoch. Eine Diagonale trennt es in zwei Teile. Wie viele ganze Kästchen bedeckt ein Teil, wenn du angeschnittene Stücke zusammendenkst?",
+   "probe": "Drei Reihen mit je acht Kästchen ergeben 24. Die Hälfte davon entspricht zwölf ganzen Kästchen.",
+   "begriffe": [
+    "Diagonale im Rechteck",
+    "halbes Rechteck",
+    "Dreiecksfläche",
+    "Fläche eines Dreiecks",
+    "Rechteck halbieren"
+   ],
+   "quelle": "Serlo · Aufgaben zu Dreiecken",
+   "url": "https://de.serlo.org/mathe/5131/aufgabe",
+   "beleg": "Ein durch die Diagonale gewonnenes Dreieck besitzt die Hälfte der Fläche des Rechtecks mit gleicher Grundseite und Höhe.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "flaeche-rand",
+    "flaeche-rechteck"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Rechteck aus 36 Kästchen wird von Ecke zu gegenüberliegender Ecke geteilt. Wie gross ist ein Dreieck?",
+   "passend": "So gross wie 18 Kästchen.",
+   "andere": "So gross wie neun Kästchen.",
+   "tipp": "Wie viele gleich grosse Teile entstehen mit einer einzigen Diagonale?",
+   "grund": "Zwei gleich grosse Teile ergeben zusammen 36. Beide entsprechen je 18 Kästchen."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Rund um den Kreis",
+  "karte": {
+   "id": "rund-kreis",
+   "titel": "Die Kreislinie",
+   "frage": "Was ist das Besondere an einer Kreislinie?",
+   "kurz": "Jeder Punkt auf der Kreislinie ist gleich weit vom Mittelpunkt entfernt.",
+   "anders": "Denk an ein Karussell. Ein Pferd dreht sich in gleichbleibendem Abstand um die Mitte. Von oben betrachtet folgt es einer Kreislinie.",
+   "warum": "Ein festgelegter Mittelpunkt und ein fester Abstand bestimmen die Kreislinie. Bleibt der Abstand beim Drehen gleich, endet die Spur nach einer ganzen Runde wieder am Anfang.",
+   "irrtum": "Gehört der Mittelpunkt selbst zur Kreislinie eines Münzrands?",
+   "richtig": "Von der Mitte bis zum Münzrand ist es ein Stück. Der Mittelpunkt liegt innerhalb der Linie und hat zu sich selbst den Abstand null.",
+   "probiere": "Am Rand eines runden Platzes stehen zwei Bänke. Die erste ist fünf Meter vom Mittelpunkt entfernt. Wie weit ist die zweite vom Mittelpunkt entfernt, wenn beide genau auf derselben Kreislinie stehen?",
+   "probe": "Beide Bänke sind fünf Meter von der Mitte entfernt. Wo sie am Rand stehen, ändert daran nichts.",
+   "begriffe": [
+    "Kreislinie",
+    "Kreismittelpunkt",
+    "Kreisrand",
+    "Punkte auf dem Kreis",
+    "Mittelpunkt eines Kreises"
+   ],
+   "quelle": "Mathebibel · Kreis",
+   "url": "https://www.mathebibel.de/kreis",
+   "beleg": "Eine Kreislinie besteht aus allen Punkten in der Ebene mit demselben festen Abstand zu einem Mittelpunkt.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "rund-radius",
+    "rund-durchmesser"
+   ]
+  },
+  "fall": {
+   "frage": "Zwei Markierungen sind vier und sechs Meter von einem Pflock entfernt. Können beide auf derselben Kreislinie mit diesem Pflock als Mitte liegen?",
+   "passend": "Nein, ihre Abstände zur Mitte sind verschieden.",
+   "andere": "Ja, die beiden Markierungen liegen beide ausserhalb der Mitte.",
+   "tipp": "Vergleiche die Entfernungen mit dem Pflock als gemeinsamem Ausgangspunkt.",
+   "grund": "Auf derselben Kreislinie um den Pflock müssten beide Abstände gleich sein. Vier Meter und sechs Meter sind verschieden."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Rund um den Kreis",
+  "karte": {
+   "id": "rund-radius",
+   "titel": "Der Radius",
+   "frage": "Wo beginnt und endet der Radius eines Kreises?",
+   "kurz": "Ein Radius führt vom Mittelpunkt gerade bis zur Kreislinie.",
+   "anders": "Stell dir das Zifferblatt einer runden Uhr vor. Ein Zeiger, der von der Mitte genau bis zum Rand reicht, zeigt einen Radius.",
+   "warum": "Für jeden Punkt auf der Kreislinie ist der Abstand zur Mitte gleich. Deshalb sind alle Radien eines Kreises gleich lang. Du kannst jeden davon zum Messen nehmen.",
+   "irrtum": "Wird der Radius länger, wenn er schräg nach oben zeigt?",
+   "richtig": "Die Richtung kann sich ändern. Der Abstand vom Mittelpunkt zur Kreislinie bleibt gleich.",
+   "probiere": "Von der Mitte einer runden Zielscheibe bis zum Rand sind es nach rechts neun Zentimeter. Wie lang ist der Radius schräg nach links unten?",
+   "probe": "Auch dieser Radius misst neun Zentimeter. Er verbindet denselben Mittelpunkt mit einer anderen Stelle am gleich weit entfernten Rand.",
+   "begriffe": [
+    "Radius",
+    "Kreisradius",
+    "Radien",
+    "Halbmesser",
+    "Radius eines Kreises"
+   ],
+   "quelle": "Mathebibel · Radius",
+   "url": "https://www.mathebibel.de/radius",
+   "beleg": "Der Radius bezeichnet sowohl die Verbindung vom Mittelpunkt zur Kreislinie als auch deren Länge.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "rund-kreis",
+    "rund-durchmesser"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Kreis hat einen Radius von vier Zentimetern. Ein Punkt ist drei Zentimeter von der Mitte entfernt. Wo liegt er?",
+   "passend": "Im Inneren des Kreises.",
+   "andere": "Auf der Kreislinie.",
+   "tipp": "Wie weit müsstest du von der Mitte gehen, um den Rand zu erreichen?",
+   "grund": "Drei Zentimeter reichen noch nicht bis zur vier Zentimeter entfernten Kreislinie. Ein Zentimeter fehlt."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Rund um den Kreis",
+  "karte": {
+   "id": "rund-durchmesser",
+   "titel": "Der Durchmesser",
+   "frage": "Warum ist der Durchmesser doppelt so lang wie der Radius?",
+   "kurz": "Ein Durchmesser führt von Rand zu Rand durch die Mitte. Darin stecken zwei Radien.",
+   "anders": "Eine runde Pizza wird mit einem geraden Schnitt durch die Mitte geteilt. Links von der Mitte liegt ein Radius und rechts noch einer.",
+   "warum": "Vom Rand bis zur Mitte ist es genau ein Radius. Auf der anderen Seite geht es noch einmal gleich weit bis zum Rand. Beide Strecken bilden zusammen den Durchmesser.",
+   "irrtum": "Ist jede Strecke zwischen zwei Punkten der Kreislinie ein Durchmesser?",
+   "richtig": "Nur wenn die Strecke durch die Mitte geht. Verläuft sie neben der Mitte, ist sie kürzer.",
+   "probiere": "Ein runder Deckel misst von Rand zu Rand durch die Mitte 18 Zentimeter. Wie weit ist es von der Mitte zum Rand?",
+   "probe": "Die Mitte teilt die 18 Zentimeter in zwei gleiche Stücke. Vom Mittelpunkt zum Rand sind es neun Zentimeter.",
+   "begriffe": [
+    "Durchmesser",
+    "Kreisdurchmesser",
+    "Durchmesser eines Kreises",
+    "Radius und Durchmesser",
+    "Durchmesser berechnen"
+   ],
+   "quelle": "Mathebibel · Durchmesser",
+   "url": "https://www.mathebibel.de/durchmesser",
+   "beleg": "Ein Durchmesser verbindet zwei Punkte der Kreislinie über ihren Mittelpunkt. Seine Länge entspricht der doppelten Radiuslänge.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "rund-kreis",
+    "rund-radius"
+   ]
+  },
+  "fall": {
+   "frage": "Ein runder Tisch hat einen Radius von 45 Zentimetern. Welche Breite hat er durch die Mitte gemessen?",
+   "passend": "90 Zentimeter.",
+   "andere": "45 Zentimeter.",
+   "tipp": "Lege in Gedanken eine Strecke auf jede Seite der Mitte.",
+   "grund": "Zwei Radien zu je 45 Zentimetern ergeben 90 Zentimeter."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Mit Daten rechnen",
+  "karte": {
+   "id": "daten-anzahl",
+   "titel": "Die absolute Häufigkeit",
+   "frage": "Was sagt die absolute Häufigkeit aus?",
+   "kurz": "Sie sagt, wie oft etwas in einer Liste vorkommt.",
+   "anders": "Für jedes rote Velo malst du einen Strich neben das Wort Rot. Die Anzahl dieser Striche ist die absolute Häufigkeit von Rot.",
+   "warum": "Du wählst ein Merkmal und zählst jedes passende Ergebnis genau einmal. Die übrigen Einträge zählen für dieses Merkmal nicht mit.",
+   "irrtum": "Muss ich für die absolute Häufigkeit durch die Gesamtzahl teilen?",
+   "richtig": "Für die absolute Häufigkeit genügt Zählen. Erst bei der Frage nach dem Anteil brauchst du die Gesamtzahl.",
+   "probiere": "Eine Liste zeigt Apfel, Birne, Apfel, Traube, Birne, Apfel. Wie gross ist die absolute Häufigkeit von Apfel?",
+   "probe": "Der Apfel steht an der ersten, dritten und sechsten Stelle. Seine absolute Häufigkeit ist drei.",
+   "begriffe": [
+    "absolute Häufigkeit",
+    "Häufigkeiten zählen",
+    "Strichliste",
+    "Anzahl Treffer",
+    "Wie zähle ich die absolute Häufigkeit"
+   ],
+   "quelle": "Mathebibel · Absolute Häufigkeit",
+   "url": "https://www.mathebibel.de/absolute-haeufigkeit",
+   "beleg": "Die absolute Häufigkeit ist die Anzahl der Beobachtungen, auf die ein bestimmtes Ergebnis zutrifft.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "daten-anteil",
+    "daten-mittel"
+   ]
+  },
+  "fall": {
+   "frage": "Das Rad stoppt auf Blau, Rot, Rot, Blau, Rot. Welche absolute Häufigkeit hat Rot?",
+   "passend": "Drei.",
+   "andere": "Fünf.",
+   "tipp": "Setze nur dann einen Strich, wenn du Rot liest.",
+   "grund": "Rot kommt dreimal vor. Fünf ist die Zahl aller Drehungen."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Mit Daten rechnen",
+  "karte": {
+   "id": "daten-anteil",
+   "titel": "Die relative Häufigkeit",
+   "frage": "Wie kann ich Treffer bei unterschiedlich vielen Versuchen vergleichen?",
+   "kurz": "Vergleiche die Anteile. Teile für jede Runde die Zahl der Treffer durch die Zahl aller Versuche dieser Runde.",
+   "anders": "Du triffst zweimal bei vier Würfen, Leo dreimal bei neun. Du triffst bei der Hälfte deiner Würfe, Leo bei einem Drittel seiner Würfe.",
+   "warum": "Die relative Häufigkeit zeigt, welchen Anteil die Treffer an allen Versuchen haben. Wenn die Anzahl der Versuche verschieden ist, kann der grössere Anteil zur kleineren Trefferzahl gehören.",
+   "irrtum": "Bedeuten mehr Treffer immer einen grösseren Trefferanteil?",
+   "richtig": "Vier von acht sind die Hälfte. Fünf von zwanzig sind nur ein Viertel. Fünf Treffer sind mehr, aber ihr Anteil ist kleiner.",
+   "probiere": "Bei Gruppe Blau gelingen drei von sechs Versuchen, bei Gelb vier von zwölf. Welche Gruppe hat den grösseren Anteil?",
+   "probe": "Blau erreicht die Hälfte. Gelb erreicht ein Drittel. Der Anteil von Blau ist grösser.",
+   "begriffe": [
+    "relative Häufigkeit",
+    "Trefferanteil",
+    "Trefferquote",
+    "relative Häufigkeit berechnen",
+    "Treffer vergleichen"
+   ],
+   "quelle": "Mathebibel · Relative Häufigkeit",
+   "url": "https://www.mathebibel.de/relative-haeufigkeit",
+   "beleg": "Die relative Häufigkeit entsteht durch Division der beobachteten Trefferzahl durch die positive Gesamtzahl der Versuche.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "daten-anzahl",
+    "daten-mittel"
+   ]
+  },
+  "fall": {
+   "frage": "Mila trifft sechsmal bei zwölf Versuchen. Jan trifft viermal bei acht Versuchen. Welche Aussage passt?",
+   "passend": "Beide treffen in der Hälfte ihrer Versuche.",
+   "andere": "Mila hat den grösseren Trefferanteil.",
+   "tipp": "Verdopple die Zahl der Treffer jeder Person. Was bemerkst du?",
+   "grund": "Sechs ist die Hälfte von zwölf und vier die Hälfte von acht. Beide Anteile sind gleich."
+  }
+ },
+ {
+  "bereich": "rechnen",
+  "thema": "Mit Daten rechnen",
+  "karte": {
+   "id": "daten-mittel",
+   "titel": "Der Durchschnitt",
+   "frage": "Wie berechne ich den Durchschnitt mehrerer Zahlen?",
+   "kurz": "Zähle alle Werte zusammen und teile die Summe durch die Anzahl der Werte.",
+   "anders": "Auf drei Tellern liegen zwei, drei und sieben Trauben. Verteile alle zwölf gleichmässig. Auf jedem Teller liegen dann vier.",
+   "warum": "Beim gleichmässigen Verteilen bleibt die Summe gleich. Jeder Teller bekommt denselben Anteil. Dieser gemeinsame Wert ist der Durchschnitt, auch arithmetisches Mittel genannt.",
+   "irrtum": "Muss der Durchschnitt schon in der Liste vorkommen?",
+   "richtig": "Bei zwei und sechs ist der Durchschnitt vier. Die Vier steht vorher nicht in der Liste.",
+   "probiere": "Ein Kind liest am Montag sechs Seiten, am Dienstag keine und am Mittwoch neun. Wie viele Seiten sind es im Durchschnitt pro Tag über diese drei Tage?",
+   "probe": "Sechs plus null plus neun ergibt fünfzehn. Auch der Tag ohne Seiten zählt. Fünfzehn geteilt durch drei ergibt fünf Seiten pro Tag.",
+   "begriffe": [
+    "Durchschnitt",
+    "Mittelwert",
+    "arithmetisches Mittel",
+    "Durchschnitt berechnen",
+    "Wie berechne ich den Mittelwert"
+   ],
+   "quelle": "Mathebibel · Arithmetisches Mittel",
+   "url": "https://www.mathebibel.de/arithmetisches-mittel",
+   "beleg": "Beim arithmetischen Mittel zählt jeder Wert einmal. Die Summe aller Werte wird durch deren Anzahl geteilt.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "daten-anzahl",
+    "daten-anteil"
+   ]
+  },
+  "fall": {
+   "frage": "Eine Raupe aus Papier wächst an drei Tagen um vier, zwei und zwölf Glieder. Wie viele Glieder kommen im Durchschnitt pro Tag dazu?",
+   "passend": "Sechs Glieder.",
+   "andere": "Neun Glieder.",
+   "tipp": "Zähle, an wie vielen Tagen die Raupe gewachsen ist.",
+   "grund": "Vier, zwei und zwölf ergeben 18 Glieder. Auf drei Tage verteilt sind das sechs Glieder pro Tag."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortarten",
+  "karte": {
+   "id": "wortart-nomen",
+   "titel": "Nomen für Gefühle",
+   "frage": "Warum schreibe ich «Freude» gross, obwohl ich sie nicht anfassen kann?",
+   "kurz": "Freude ist ein Nomen. Auch Gefühle haben Namen, die wir grossschreiben.",
+   "anders": "Du kannst den Pokal hochheben und den Stolz spüren. Für beides gibt es ein Nomen.",
+   "warum": "Nomen benennen Dinge, Lebewesen und auch das, was in uns vorgeht. Bei «die Freude» ist «die» der Begleiter des Nomens.",
+   "irrtum": "Sind nur Dinge, die ich anfassen kann, Nomen?",
+   "richtig": "Auch die Angst und der Mut sind Nomen. Du kannst beides spüren, ohne es in der Hand zu halten.",
+   "probiere": "Lies «Im Bauch kribbelt die Aufregung.» Welches Nomen nennt ein Gefühl und welches einen Körperteil?",
+   "probe": "Die Aufregung ist das Gefühl. Der Bauch ist der Körperteil. Beide Wörter beginnen gross.",
+   "begriffe": [
+    "Nomen",
+    "Substantiv",
+    "Gefühle grossschreiben",
+    "Namenwort",
+    "Ist Freude ein Nomen?",
+    "Warum schreibt man Angst gross?"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Substantive und Desubstantivierungen",
+   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6193",
+   "beleg": "Die Regel zur Grossschreibung von Nomen gilt auch für Bezeichnungen von etwas, das man sich nur vorstellen oder empfinden kann.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortart-verb",
+    "wortart-adjektiv"
+   ]
+  },
+  "fall": {
+   "frage": "«Vor dem Auftritt spüre ich die Nervosität.» Warum beginnt «Nervosität» mit einem grossen Buchstaben?",
+   "passend": "Das Wort ist ein Nomen und benennt ein Gefühl.",
+   "andere": "Das Wort steht ganz am Anfang des Satzes.",
+   "tipp": "Suche den Satzanfang. Überlege dann, was das Wort nach «die» bezeichnet.",
+   "grund": "Am Satzanfang steht «Vor». «Nervosität» steht mitten im Satz und ist der Name eines Gefühls."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortarten",
+  "karte": {
+   "id": "wortart-verb",
+   "titel": "Verben passen sich an",
+   "frage": "Warum sage ich «ich winke», aber «du winkst»?",
+   "kurz": "«Winke» und «winkst» sind zwei Formen des Verbs «winken». Die Form passt zu der Person, die winkt.",
+   "anders": "Du winkst vor dem Spiegel. «Ich winke» passt zu dir. «Du winkst» könntest du zu deinem Spiegelbild sagen.",
+   "warum": "«Ich» und «du» zeigen, von wem die Rede ist. Am Ende von «winke» und «winkst» hörst du den Unterschied noch einmal.",
+   "irrtum": "Muss ich ein Verb im Satz immer in der Grundform lassen?",
+   "richtig": "«Winken» ist die Grundform. Zu «ich» passt hier «winke», zu «du» passt «winkst».",
+   "probiere": "Sag «Ich tauche.» Beginne den Satz noch einmal mit «du» und danach mit «wir». Was ändert sich am Verb?",
+   "probe": "Du tauchst. Wir tauchen. An «tauch» hängen nun «st» und «en» statt «e».",
+   "begriffe": [
+    "Verb",
+    "Verben verändern",
+    "Personalform",
+    "Verbendung",
+    "konjugieren",
+    "Was ist ein Tunwort?",
+    "ich winke du winkst"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · finite Verbform",
+   "url": "https://grammis.ids-mannheim.de/terminologie/317",
+   "beleg": "Die Personalform eines Verbs passt zum Subjekt. Sie richtet sich nach der grammatischen Person und danach, ob Einzahl oder Mehrzahl gemeint ist.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortart-nomen",
+    "wortart-adjektiv"
+   ]
+  },
+  "fall": {
+   "frage": "Du berichtest von dir und zwei Freunden. Welcher Satz passt zu «wir»?",
+   "passend": "Wir paddeln ans Ufer.",
+   "andere": "Wir paddelst ans Ufer.",
+   "tipp": "Sag zuerst den Satz mit «du». Was müsste sich beim Wechsel zu «wir» ändern?",
+   "grund": "«Wir» meint hier alle drei zusammen. Dazu passt «paddeln». «Paddelst» gehört zu «du»."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortarten",
+  "karte": {
+   "id": "wortart-adjektiv",
+   "titel": "Mit Adjektiven beschreiben",
+   "frage": "Was verrät mir ein Adjektiv über einen Drachen?",
+   "kurz": "Ein Adjektiv beschreibt, wie etwas ist. Ein Drache kann grün, winzig oder frech sein.",
+   "anders": "Stell dir zuerst einen schläfrigen Drachen vor und dann einen wütenden. Was machen seine Augen?",
+   "warum": "«Drache» sagt dir, welches Wesen gemeint ist. Mit «schläfrig» oder «wütend» erfährst du auch etwas über seinen Zustand.",
+   "irrtum": "Muss ein Adjektiv immer direkt vor einem Nomen stehen?",
+   "richtig": "Du kannst «der müde Drache» oder «Der Drache ist müde» sagen. In beiden Fällen ist «müde» ein Adjektiv.",
+   "probiere": "Lies «Die Decke ist weich.» Setze «weich» zwischen «die» und «Decke». Wie klingt das Wort dort?",
+   "probe": "Du sagst «die weiche Decke». Vor «Decke» bekommt «weich» in dieser Wortgruppe ein «e».",
+   "begriffe": [
+    "Adjektiv",
+    "Eigenschaftswort",
+    "Wiewort",
+    "Wie beschreibe ich etwas?",
+    "Adjektiv vor Nomen",
+    "Was ist ein Adjektiv?"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Adjektiv",
+   "url": "https://grammis.ids-mannheim.de/kontrastive-grammatik/3985",
+   "beleg": "Adjektive geben Eigenschaften an. Sie können unmittelbar zu einem Nomen gehören oder mit einem Verb wie «sein» stehen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortart-nomen",
+    "wortart-verb"
+   ]
+  },
+  "fall": {
+   "frage": "Im Satz «Der Kiesel ist glatt» beschreibt ein Wort die Oberfläche. Welches?",
+   "passend": "glatt",
+   "andere": "Kiesel",
+   "tipp": "Wie würdest du die Oberfläche beschreiben, wenn du mit einem Finger darüberstreichst?",
+   "grund": "«Glatt» beschreibt, wie sich der Stein anfühlt. «Kiesel» benennt den Stein."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzzeichen",
+  "karte": {
+   "id": "zeichen-ende",
+   "titel": "Punkt, Fragezeichen oder Ausrufezeichen",
+   "frage": "Wie kann «Du kommst mit» einmal eine Frage und einmal ein Befehl sein?",
+   "kurz": "«Du kommst mit?» fragt nach. «Du kommst mit!» kann ein Befehl sein. Achte auf das Zeichen am Ende.",
+   "anders": "Lies zuerst die ruhige Aussage «Du kommst mit.» Lies dann die überraschte Frage «Du kommst mit?» Hörst du den Unterschied?",
+   "warum": "Beim Lesen fehlt die Stimme. Ein Punkt schliesst eine einfache Aussage ab. Ein Fragezeichen zeigt eine Frage an. Ein Ausrufezeichen gibt den Worten Nachdruck.",
+   "irrtum": "Muss nach einem Fragezeichen am Satzende noch ein Punkt stehen?",
+   "richtig": "Das Fragezeichen schliesst die Frage bereits ab. Auch ein Ausrufezeichen braucht keinen zusätzlichen Punkt.",
+   "probiere": "Wie liest du «Schon fertig?» und «Schon fertig!» vor, wenn du zuerst nachfragen und dann jubeln willst?",
+   "probe": "Bei «Schon fertig?» wartest du auf eine Antwort. Mit «Schon fertig!» kannst du dich freuen, dass du es geschafft hast.",
+   "begriffe": [
+    "Satzschlusszeichen",
+    "Satzende",
+    "Fragezeichen",
+    "Ausrufezeichen",
+    "Wann setze ich einen Punkt?",
+    "Welche Satzzeichen gibt es am Ende?"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Schlusszeichen",
+   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6200",
+   "beleg": "Ein Punkt beendet im laufenden Text eine neutrale Aussage. Das Fragezeichen markiert Fragen und das Ausrufezeichen verleiht Worten mehr Gewicht.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zeichen-komma",
+    "zeichen-rede"
+   ]
+  },
+  "fall": {
+   "frage": "Lio sucht sein Velo. Wie endet seine direkte Frage «Wo steht mein Velo»?",
+   "passend": "Mit einem Fragezeichen",
+   "andere": "Mit einem Punkt",
+   "tipp": "Überlege, ob Lio etwas erzählt oder eine Antwort erwartet.",
+   "grund": "Lio fragt direkt nach einem Ort. Die Frage «Wo steht mein Velo?» endet mit einem Fragezeichen."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzzeichen",
+  "karte": {
+   "id": "zeichen-komma",
+   "titel": "Kommas beim Aufzählen",
+   "frage": "Wieso steht in «Hut, Schal und Jacke» nur ein Komma?",
+   "kurz": "Das Komma trennt «Hut» und «Schal». Zwischen «Schal» und «Jacke» steht schon «und».",
+   "anders": "Sag die Liste ohne «und». In «Hut, Schal, Jacke» siehst du zweimal ein Komma. Setzt du vor «Jacke» ein «und», fällt das zweite Komma weg.",
+   "warum": "Das Komma macht sichtbar, wo der nächste Teil der Liste beginnt. «Und» verbindet die letzten beiden Dinge schon deutlich genug.",
+   "irrtum": "Brauche ich in einer einfachen Liste vor jedem «und» ein Komma?",
+   "richtig": "Wenn «und» zwei Dinge in deiner Liste verbindet, setzt du dazwischen kein Komma.",
+   "probiere": "Im Satz «Wir packen Brot Käse Gurken und Nüsse ein» fehlen zwei Kommas. Nach welchen Wörtern gehören sie hin?",
+   "probe": "Wir packen Brot, Käse, Gurken und Nüsse ein. Die Kommas stehen nach «Brot» und «Käse».",
+   "begriffe": [
+    "Komma",
+    "Kommasetzung",
+    "Aufzählung",
+    "Komma vor und",
+    "Wie trenne ich Wörter in einer Liste?",
+    "Kommas bei Aufzählungen"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Komma bei Reihungen",
+   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6201",
+   "beleg": "Gleichrangige Wörter einer Aufzählung werden durch Kommas getrennt. Verbindet «und» zwei solche Wörter, entfällt dort das Komma.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zeichen-ende",
+    "zeichen-rede"
+   ]
+  },
+  "fall": {
+   "frage": "In «Im Wald leben Füchse Rehe und Dachse» fehlt ein Komma. Wo gehört es hin?",
+   "passend": "Nach «Füchse»",
+   "andere": "Nach «Rehe»",
+   "tipp": "Prüfe für jede Lücke, wie die Tiernamen miteinander verbunden sind.",
+   "grund": "Im Wald leben Füchse, Rehe und Dachse. Das Komma steht nach «Füchse». «Rehe» und «Dachse» verbindet schon das Wort «und»."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzzeichen",
+  "karte": {
+   "id": "zeichen-rede",
+   "titel": "Anführungszeichen bei direkter Rede",
+   "frage": "Woran sehe ich in einer Geschichte, was eine Figur genau sagt?",
+   "kurz": "Bei direkter Rede umschliessen Anführungszeichen die genauen Worte der Figur.",
+   "anders": "«Ich sehe Land!», ruft Mia. Stell dir die Wörter zwischen den Zeichen als Inhalt einer Sprechblase vor.",
+   "warum": "Die Anführungszeichen zeigen den Anfang und das Ende der Rede. So erkennst du auch, wo die Erzählerin wieder übernimmt.",
+   "irrtum": "Muss auch der Begleitsatz «ruft Mia» zwischen den Anführungszeichen stehen?",
+   "richtig": "«Ruft Mia» verrät uns, wer spricht. Diese Wörter stehen hier ausserhalb der Anführungszeichen.",
+   "probiere": "«Wer klopft da?», flüstert Jan. Lies nur vor, was Jan flüstert. Wo hört seine Frage auf?",
+   "probe": "Die Frage lautet «Wer klopft da?» Das Fragezeichen gehört noch zu Jans Worten. Die Erzählerin fügt «flüstert Jan» hinzu.",
+   "begriffe": [
+    "Anführungszeichen",
+    "direkte Rede",
+    "wörtliche Rede",
+    "Gänsefüsschen",
+    "Begleitsatz",
+    "Was sagt die Figur?"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Anführungszeichen",
+   "url": "https://grammis.ids-mannheim.de/rechtschreibung/6211",
+   "beleg": "Bei der direkten Rede steht ein Anführungszeichen vor und eines nach dem Wortlaut. Der begleitende Satz liegt ausserhalb des Paars.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "zeichen-ende",
+    "zeichen-komma"
+   ]
+  },
+  "fall": {
+   "frage": "«Bleib hier!», ruft Ela dem Hund nach. Welcher Teil verrät, wer spricht?",
+   "passend": "«ruft Ela dem Hund nach»",
+   "andere": "«Bleib hier!»",
+   "tipp": "Lies die Stelle mit einer Stimme für die Figur und einer für den Erzähler.",
+   "grund": "«Bleib hier!» sind die Worte, die der Hund hört. Im Begleitsatz erfährst du, dass Ela die Worte ruft."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbildung",
+  "karte": {
+   "id": "wortbau-stamm",
+   "titel": "Wörter aus einer Familie",
+   "frage": "Was hat ein Spielplatz mit einer Spielerin zu tun?",
+   "kurz": "Beide Wörter gehören zur Wortfamilie von «spielen». Darin steckt der gemeinsame Wortstamm «spiel».",
+   "anders": "Auf einem Spielplatz kannst du spielen. Eine Spielerin spielt zum Beispiel Tennis. Du erkennst die Verwandtschaft am Klang und an der Bedeutung.",
+   "warum": "Aus einem Wortstamm können viele neue Wörter entstehen. Der Stamm verrät oft noch, worum es bei allen geht.",
+   "irrtum": "Gehört «Ball» zur Wortfamilie von «spielen», weil ich damit spielen kann?",
+   "richtig": "«Ball» passt zum Thema Spielen. Ihm fehlt aber der gemeinsame Wortstamm, den «Spielzeug» und «spielen» haben.",
+   "probiere": "Welcher Wortstamm versteckt sich in «malen», «Malerin» und «ausmalen»? Sprich die Wörter langsam.",
+   "probe": "In allen dreien hörst du «mal». Die Malerin malt. Beim Ausmalen füllst du eine Fläche mit Farbe.",
+   "begriffe": [
+    "Wortfamilie",
+    "Wortstamm",
+    "verwandte Wörter",
+    "Wortfamilie spielen",
+    "Was haben Malerin und malen gemeinsam?",
+    "Wie erkenne ich eine Wortfamilie?"
+   ],
+   "quelle": "Duden · Wortfamilie",
+   "url": "https://www.duden.de/rechtschreibung/Wortfamilie",
+   "beleg": "Zur selben Wortfamilie zählen Wörter, die einen gemeinsamen sprachlichen Ursprung haben oder auf dasselbe Grundwort zurückgehen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortbau-grundwort",
+    "wortbau-chen"
+   ]
+  },
+  "fall": {
+   "frage": "Welches Wort gehört zur Wortfamilie von «lesen»?",
+   "passend": "Lesebrille",
+   "andere": "Buch",
+   "tipp": "Achte auf den Klang und die Bedeutung. Das gleiche Thema allein genügt noch nicht.",
+   "grund": "In «Lesebrille» steckt «les» wie in «lesen». Ein Buch kann man lesen, doch sein Name hat einen anderen Stamm."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbildung",
+  "karte": {
+   "id": "wortbau-grundwort",
+   "titel": "Das letzte Wort entscheidet",
+   "frage": "Warum heisst es «die Haustür», obwohl es «das Haus» heisst?",
+   "kurz": "In «Haustür» ist «Tür» das Grundwort. Es bestimmt hier den Artikel. Darum heisst es «die Haustür».",
+   "anders": "Eine Haustür ist eine Tür am Haus. Ein Baumhaus ist ein Haus im Baum. Frag dich bei beiden, was für ein Ding du vor dir hast.",
+   "warum": "In solchen zusammengesetzten Nomen steht das Grundwort hinten. Der vordere Teil verrät genauer, welche Tür oder welches Haus gemeint ist.",
+   "irrtum": "Bestimmt bei «das Baumhaus» der Baum den Artikel?",
+   "richtig": "Du sagst «der Baum», aber «das Haus». Weil das Baumhaus eine Art Haus ist, heisst es «das Baumhaus».",
+   "probiere": "Vergleiche «Milchschokolade» und «Schokoladenmilch». Welches Wort bezeichnet ein Getränk?",
+   "probe": "Milchschokolade ist Schokolade mit Milch. Schokoladenmilch ist Milch mit Schokoladengeschmack und damit das Getränk.",
+   "begriffe": [
+    "Grundwort",
+    "Bestimmungswort",
+    "zusammengesetzte Nomen",
+    "Kompositum",
+    "Welcher Artikel passt zur Haustür?",
+    "Nomen zusammensetzen"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Determinativkompositum",
+   "url": "https://grammis.ids-mannheim.de/terminologie/374",
+   "beleg": "Bei dieser Art der Zusammensetzung gibt der rechte Bestandteil die grammatischen Merkmale und die Grundbedeutung vor. Der linke schränkt sie ein.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortbau-stamm",
+    "wortbau-chen"
+   ]
+  },
+  "fall": {
+   "frage": "Wie heisst ein Hut, der vor der Sonne schützt, mit dem passenden Artikel?",
+   "passend": "der Sonnenhut",
+   "andere": "die Sonnenhut",
+   "tipp": "Teile das Wort in seine zwei Teile. Welchen davon kannst du aufsetzen?",
+   "grund": "Du setzt einen Hut auf. Das Grundwort «Hut» gibt dem ganzen Wort den Artikel «der»."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbildung",
+  "karte": {
+   "id": "wortbau-chen",
+   "titel": "Kleine Dinge mit «-chen»",
+   "frage": "Wie wird aus einem Haus ein Häuschen?",
+   "kurz": "Du hängst «-chen» an und machst aus «au» ein «äu». Ein Häuschen ist oft ein kleines Haus.",
+   "anders": "Stell dir ein Dorf für Mäuse vor. Vor dem Häuschen steht ein Bäumchen. Am Fenster hängt ein Glöckchen.",
+   "warum": "Mit der Endung «-chen» kannst du etwas klein oder besonders lieb wirken lassen. Dabei verändert sich oft auch ein Laut im Wort.",
+   "irrtum": "Muss sich bei «-chen» immer auch ein Laut im Wort verändern?",
+   "richtig": "Bei «Baum» wird «au» zu «äu». Bei «Stein» bleibt der Klang im Wort «Steinchen» gleich.",
+   "probiere": "Verkleinere «Brot» und «Heft» mit «-chen». In welchem Wort verändert sich der Vokal im Wortstamm?",
+   "probe": "In «Brötchen» wird «o» zu «ö». In «Heftchen» bleibt das «e» im Wortstamm erhalten.",
+   "begriffe": [
+    "Verkleinerungsform",
+    "Verkleinerung",
+    "Endung -chen",
+    "Nachsilbe -chen",
+    "Häuschen",
+    "Was bedeutet -chen am Wortende?",
+    "Diminutiv"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · -chen (Herzchen)",
+   "url": "https://grammis.ids-mannheim.de/affixe/299346",
+   "beleg": "Die Endung «-chen» kann auf geringe Grösse oder eine gefühlsbetonte Sicht hinweisen. Bei vielen Bildungen entsteht ein Umlaut.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "wortbau-stamm",
+    "wortbau-grundwort"
+   ]
+  },
+  "fall": {
+   "frage": "Eine Fee trägt einen winzigen Hut. Was geschieht mit dem «u», wenn du «-chen» anhängst?",
+   "passend": "Es wird zu «ü».",
+   "andere": "Es bleibt ein «u».",
+   "tipp": "Sprich dir die kleine Form von «Hut» langsam vor. Achte dabei auf den ersten Vokal.",
+   "grund": "Der kleine Hut heisst «Hütchen». Aus «u» wird in diesem Wort «ü»."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzbau",
+  "karte": {
+   "id": "satz-zweit",
+   "titel": "Der zweite Platz im Satz",
+   "frage": "Steht das Verb in «Auf dem Dach sitzt ein Spatz» wirklich an zweiter Stelle?",
+   "kurz": "Ja. «Auf dem Dach» gehört zusammen und besetzt den ersten Platz. Dann kommt «sitzt».",
+   "anders": "Stell dir vor, die drei Wörter «auf dem Dach» sitzen zusammen auf einer Bank. Auf der nächsten Bank sitzt das Verb.",
+   "warum": "In einem einfachen Aussagesatz steht die passende Verbform meist an zweiter Stelle. Beim Zählen gilt die ganze Wortgruppe davor als ein Satzglied.",
+   "irrtum": "Muss das Verb in einem solchen Aussagesatz immer das zweite Wort sein?",
+   "richtig": "Im Satz mit dem Spatz ist «sitzt» das vierte Wort. Trotzdem ist es an zweiter Stelle, weil die drei Wörter davor ein Satzglied bilden.",
+   "probiere": "Stell «Ein Igel schläft unter dem Laub» so um, dass der Satz mit «Unter dem Laub» beginnt. Was kommt gleich danach?",
+   "probe": "Unter dem Laub schläft ein Igel. Die drei Wörter am Anfang bilden eine Ortsangabe. Danach kommt «schläft».",
+   "begriffe": [
+    "Verb an zweiter Stelle",
+    "Verbzweitsatz",
+    "Aussagesatz",
+    "Satzglieder verschieben",
+    "Wortstellung im Aussagesatz",
+    "Umstellprobe"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Verbzweitsatz",
+   "url": "https://grammis.ids-mannheim.de/terminologie/939",
+   "beleg": "In einem Verbzweitsatz folgt die gebeugte Verbform auf die erste Einheit des Satzes. Diese kann mehrere Wörter umfassen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "satz-frage",
+    "satz-klammer"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Satz soll mit «Nach der Pause» beginnen. Wie erzählst du dann weiter?",
+   "passend": "Nach der Pause malen wir.",
+   "andere": "Nach der Pause wir malen.",
+   "tipp": "Frag zuerst, wann ihr malt. Welche Wörter gehören als Antwort zusammen?",
+   "grund": "«Nach der Pause» ist eine Zeitangabe. Sie besetzt den ersten Platz. Die Verbform «malen» folgt direkt darauf."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzbau",
+  "karte": {
+   "id": "satz-frage",
+   "titel": "Fragen mit Ja oder Nein",
+   "frage": "Wie mache ich aus «Du magst Birnen» eine Frage, die mit dem Verb anfängt?",
+   "kurz": "Zieh «magst» nach vorne. Die Frage lautet «Magst du Birnen?»",
+   "anders": "Stell dir vor, du verteilst Obst. «Was magst du?» lässt viele Antworten offen. Mit «Magst du Birnen?» fragst du gezielt nach einer Möglichkeit.",
+   "warum": "Bei einer typischen Ja-Nein-Frage steht das Verb ganz vorn. Die andere Person kann dann bestätigen, was du vermutest, oder es verneinen.",
+   "irrtum": "Muss jede Frage mit einem Fragewort wie «wer» oder «wann» anfangen?",
+   "richtig": "Die Frage «Kommst du?» beginnt mit dem Verb. «Ja» oder «Nein» reicht als Antwort.",
+   "probiere": "Aus «Der Bus hält hier» soll eine Frage werden. Beginne mit dem Verb und lass alle Wörter im Satz.",
+   "probe": "Hält der Bus hier? «Hält» ist an den Anfang gerückt. «Der Bus» bleibt zusammen.",
+   "begriffe": [
+    "Ja-Nein-Frage",
+    "Entscheidungsfrage",
+    "Entscheidungsfragesatz",
+    "Verb am Anfang",
+    "Frage ohne Fragewort",
+    "Wie mache ich aus einem Satz eine Frage?"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Entscheidungsfragesatz",
+   "url": "https://grammis.ids-mannheim.de/systematische-grammatik/1947",
+   "beleg": "Eine typische Entscheidungsfrage beginnt direkt mit der gebeugten Verbform. Davor steht kein anderes Satzglied.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "satz-zweit",
+    "satz-klammer"
+   ]
+  },
+  "fall": {
+   "frage": "Bei welcher Frage ist «Ja» allein eine vollständige Antwort?",
+   "passend": "Schläft der Hund schon?",
+   "andere": "Wo schläft der Hund?",
+   "tipp": "Überlege, welche Information die fragende Person jeweils sucht.",
+   "grund": "Mit «Ja» bestätigst du, dass der Hund schon schläft. Auf die Frage mit «Wo» müsstest du einen Ort nennen."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Satzbau",
+  "karte": {
+   "id": "satz-klammer",
+   "titel": "Ein Verb in zwei Teilen",
+   "frage": "Warum steht «auf» in «Ich räume mein Zimmer auf» ganz hinten?",
+   "kurz": "«Aufräumen» ist ein trennbares Verb. Hier stehen «räume» und «auf» an zwei verschiedenen Stellen.",
+   "anders": "«Räume» und «auf» umschliessen «mein Zimmer» wie eine Klammer. Darum nennt man das eine Satzklammer.",
+   "warum": "Bei solchen Verben kann sich der erste Teil der Grundform lösen. Im einfachen Aussagesatz bekommt er oft einen Platz weit hinten.",
+   "irrtum": "Sind «räume» und «auf» in diesem Satz zwei verschiedene Tätigkeiten?",
+   "richtig": "Die beiden Teile gehören zu einer einzigen Tätigkeit. In «Ich will mein Zimmer aufräumen» siehst du sie wieder zusammen.",
+   "probiere": "Sag «Wir wollen das Fenster zumachen» ohne «wollen». Welche Teile des Verbs stehen nun um «das Fenster» herum?",
+   "probe": "Wir machen das Fenster zu. «Machen» und «zu» bilden die Klammer. Zusammen ergeben sie «zumachen».",
+   "begriffe": [
+    "Satzklammer",
+    "trennbare Verben",
+    "Verbzusatz",
+    "trennbare Verbteile",
+    "Warum steht auf am Ende?",
+    "Verben mit zwei Teilen"
+   ],
+   "quelle": "Leibniz-Institut für Deutsche Sprache · Vollverb",
+   "url": "https://grammis.ids-mannheim.de/progr@mm/5215",
+   "beleg": "Viele deutsche Verben haben einen abtrennbaren Zusatz. Die getrennten Teile können eine Klammer um andere Wörter des Satzes bilden.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "satz-zweit",
+    "satz-frage"
+   ]
+  },
+  "fall": {
+   "frage": "«Lina ruft ihren Opa an.» Welche Grundform ergibt sich aus beiden Verbteilen?",
+   "passend": "anrufen",
+   "andere": "aufrufen",
+   "tipp": "Lies den Satz bis zum letzten Wort und suche dann die beiden Teile, die zusammengehören.",
+   "grund": "Im Satz steht «ruft» zusammen mit «an». Daraus wird «anrufen». Bei «aufrufen» müsste am Ende «auf» stehen."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbedeutungen",
+  "karte": {
+   "id": "sinn-synonym",
+   "titel": "Wörter mit ähnlicher Bedeutung",
+   "frage": "Kann ich für «beginnen» auch «anfangen» sagen?",
+   "kurz": "Ja. «Das Spiel beginnt» und «Das Spiel fängt an» bedeuten hier dasselbe. Die Verben sind Synonyme.",
+   "anders": "«Der Film startet gleich.» Wenn du das im Kino hörst, weisst du, dass der Film bald beginnt.",
+   "warum": "Manche Wörter haben dieselbe oder eine ähnliche Bedeutung. Ob man sie gut austauschen kann, hängt vom ganzen Satz ab.",
+   "irrtum": "Kann ich ähnliche Wörter in jedem Satz beliebig tauschen?",
+   "richtig": "Eine schwere Aufgabe kann schwierig sein. Ein schwerer Rucksack wiegt viel. «Schwierig» verrät dir sein Gewicht nicht.",
+   "probiere": "Ersetze «rasch» in «Der Fuchs läuft rasch davon» durch «schnell» und dann durch «langsam». Wann bleibt die Bedeutung gleich?",
+   "probe": "Der Fuchs läuft schnell davon. «Schnell» passt hier zu «rasch». Mit «langsam» änderst du das Tempo des Fuchses.",
+   "begriffe": [
+    "Synonym",
+    "Synonyme",
+    "sinnverwandte Wörter",
+    "Wörter mit gleicher Bedeutung",
+    "anderes Wort für beginnen",
+    "Wie kann ich Wörter ersetzen?"
+   ],
+   "quelle": "Duden · synonym",
+   "url": "https://www.duden.de/rechtschreibung/synonym",
+   "beleg": "Zwei Wörter können in einer bestimmten Situation füreinander stehen, wenn ihre Bedeutungen gleich oder ähnlich genug sind.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "sinn-gegenteil",
+    "sinn-doppelt"
+   ]
+  },
+  "fall": {
+   "frage": "«Oma ist froh über den Besuch.» Welches Wort ersetzt «froh», ohne den Sinn stark zu verändern?",
+   "passend": "glücklich",
+   "andere": "traurig",
+   "tipp": "Stell dir vor, wie Oma die Tür öffnet. Wie sieht ihr Gesicht im ersten Satz aus?",
+   "grund": "«Glücklich» und «froh» drücken hier beide Freude aus. «Traurig» beschreibt ein ganz anderes Gefühl."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbedeutungen",
+  "karte": {
+   "id": "sinn-gegenteil",
+   "titel": "Gegenteile finden",
+   "frage": "Was macht «leise» zum Gegenteil von «laut»?",
+   "kurz": "«Leise» und «laut» beschreiben Gegensätze bei der Lautstärke. Solche Wörter heissen Gegenwörter oder Antonyme.",
+   "anders": "Du kannst ein Lied schnell und dabei ganz leise singen. Wenn du nur lauter singst, bleibt das Tempo gleich.",
+   "warum": "Gegenwörter beschreiben entgegengesetzte Seiten derselben Eigenschaft. Zu «langsam» passt also «schnell», denn beide sagen etwas über das Tempo.",
+   "irrtum": "Ist jedes Wort mit einer anderen Bedeutung schon ein Gegenwort?",
+   "richtig": "«Rund» und «kalt» sind verschieden, doch beides passt zu derselben Schneekugel. «Heiss» und «kalt» sind Gegensätze.",
+   "probiere": "Stell dir eine lange, schmale Brücke vor. Tausche nur «schmal» durch sein Gegenteil aus. Wie sieht die Brücke jetzt aus?",
+   "probe": "Die Brücke ist jetzt lang und breit. An ihrer Länge hast du nichts verändert.",
+   "begriffe": [
+    "Gegenteil",
+    "Gegenwort",
+    "Antonym",
+    "Gegensätze",
+    "Gegenteil von laut",
+    "Wie finde ich ein Gegensatzpaar?"
+   ],
+   "quelle": "Duden · Antonym",
+   "url": "https://www.duden.de/rechtschreibung/Antonym",
+   "beleg": "Ein Antonym bezeichnet das Gegenstück zu einem anderen Wort, dessen Bedeutung ihm entgegengesetzt ist.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "sinn-synonym",
+    "sinn-doppelt"
+   ]
+  },
+  "fall": {
+   "frage": "Die Kiste ist leer. Welches Wort beschreibt das Gegenteil von «leer»?",
+   "passend": "voll",
+   "andere": "offen",
+   "tipp": "Frag dich, ob es um den Inhalt oder den Deckel der Kiste geht.",
+   "grund": "Eine volle Kiste ist das Gegenteil einer leeren Kiste. Eine offene Kiste könnte leer oder voll sein."
+  }
+ },
+ {
+  "bereich": "sprache",
+  "thema": "Wortbedeutungen",
+  "karte": {
+   "id": "sinn-doppelt",
+   "titel": "Gleiche Form, anderer Sinn",
+   "frage": "Wie kann «Ball» ein Spielzeug und auch ein Tanzfest bedeuten?",
+   "kurz": "Zwei Wörter klingen gleich und sehen gleich aus. «Ball» kann ein Spielgerät oder ein Tanzfest meinen.",
+   "anders": "«Der Ball rollt ins Tor.» «Auf dem Ball tanzen wir Walzer.» Die Wörter rund um «Ball» helfen dir beim Rätseln.",
+   "warum": "Verschiedene Wörter können dieselbe Form haben. Solche Wörter nennt man Homonyme. Erst der Zusammenhang macht oft klar, welches gemeint ist.",
+   "irrtum": "Müssen zwei Wörter dasselbe bedeuten, wenn sie genau gleich geschrieben und gesprochen werden?",
+   "richtig": "Mit einem Ball kannst du spielen. Zu einem Ball kannst du eingeladen werden, um dort zu tanzen.",
+   "probiere": "Vergleiche «Die Kiefer trägt Zapfen» und «Im Kiefer sitzen Zähne». Wo ist ein Baum gemeint und woran merkst du es?",
+   "probe": "Die Zapfen verraten den Baum im ersten Satz. Im zweiten Satz zeigen die Zähne, dass es um einen Knochen im Kopf geht.",
+   "begriffe": [
+    "Homonym",
+    "Homonyme",
+    "Teekesselchen",
+    "Doppelbedeutung",
+    "gleich klingende Wörter",
+    "Welche zwei Bedeutungen hat Ball?",
+    "Ein Wort hat mehrere Bedeutungen"
+   ],
+   "quelle": "Duden · Homonym",
+   "url": "https://www.duden.de/rechtschreibung/Homonym",
+   "beleg": "Homonyme stimmen in ihrer sprachlichen Form überein, bezeichnen jedoch unterschiedliche Dinge oder Sachverhalte.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "sinn-synonym",
+    "sinn-gegenteil"
+   ]
+  },
+  "fall": {
+   "frage": "«Ein dickes Tau hält das Schiff am Steg fest.» Was bedeutet «Tau» hier?",
+   "passend": "ein starkes Seil",
+   "andere": "kleine Wassertropfen am Morgen",
+   "tipp": "Stell dir vor, was am Steg passiert, wenn das Schiff von einer Welle bewegt wird.",
+   "grund": "Um ein Schiff am Steg festzubinden, braucht man ein Seil. Der Tau auf dem Gras besteht aus Wassertropfen."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Luzern an der Reuss",
+  "karte": {
+   "id": "luzern-kapellbruecke",
+   "titel": "Bilder über den Köpfen",
+   "frage": "Was erzählen die Bilder unter dem Dach der Luzerner Kapellbrücke?",
+   "kurz": "Manche Bilder zeigen die Geschichte Luzerns und der Schweiz. Andere erzählen vom Leben zweier Heiliger.",
+   "anders": "Stell dir einen Spaziergang durch ein Bilderbuch vor. Statt umzublättern, gehst du bis zum nächsten Bild.",
+   "warum": "Die Bilder hängen oben zwischen den Dachbalken. Dort ist Platz für viele Szenen, und der Weg darunter bleibt frei.",
+   "irrtum": "Haben alle alten Bilder den Brand von 1993 überstanden?",
+   "richtig": "Viele Bilder verbrannten. Fachleute besserten die erhaltenen Bilder sorgfältig aus.",
+   "probiere": "Stell dir drei Bilder vor. Auf dem ersten entsteht ein Boot, auf dem zweiten fährt es los, auf dem dritten legt es an. Was fehlt, wenn das mittlere Bild verbrennt?",
+   "probe": "Du siehst noch den Bau und die Ankunft. Wie das Boot losfährt, kannst du dir nur vorstellen.",
+   "begriffe": [
+    "Kapellbrücke",
+    "Dreieckbilder Kapellbrücke",
+    "Brückenbilder",
+    "Bilder unter dem Brückendach",
+    "Brand der Kapellbrücke",
+    "Was zeigen die Bilder auf der Kapellbrücke?"
+   ],
+   "quelle": "Stadt Luzern · Brückenbilder der Kapellbrücke",
+   "url": "https://www.stadtluzern.ch/dokumentebilder/bildergalerien/detail/4494",
+   "beleg": "Die Stadt beschreibt die Themen der Gemälde und berichtet, dass beim Feuer von 1993 viele Bilder verloren gingen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "luzern-spreuerbruecke",
+    "luzern-nadelwehr"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Foto vom Schulfest zeigt alle Kinder vor dem Start eines Rennens. Was verrät dir dieses eine Bild?",
+   "passend": "Welche Kinder am Start standen.",
+   "andere": "In welcher Reihenfolge sie ins Ziel liefen.",
+   "tipp": "Überlege, zu welchem Zeitpunkt das Foto entstand.",
+   "grund": "Das Foto zeigt die Menschen am Start. Der Zieleinlauf fand erst später statt."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Luzern an der Reuss",
+  "karte": {
+   "id": "luzern-spreuerbruecke",
+   "titel": "Eine Brücke zu den Mühlen",
+   "frage": "Warum heisst die Spreuerbrücke in Luzern so?",
+   "kurz": "Der Name kommt von der Spreu. So heissen die leichten Hüllen, die beim Verarbeiten von Getreide übrig bleiben.",
+   "anders": "Stell dir vor, du stehst auf dem alten Steg. Er führt dich nur bis zu den Mühlen auf den Inseln mitten in der Reuss.",
+   "warum": "Die Menschen in den Mühlen kippten die Spreu damals oft von der Brücke in den Fluss. Das gab der Brücke ihren Namen.",
+   "irrtum": "Führte der erste Steg schon bis ans andere Ufer der Reuss?",
+   "richtig": "Er reichte nur etwa bis zur Flussmitte. Erst später baute man die Brücke bis zum anderen Ufer weiter.",
+   "probiere": "Stell dir eine Mühle mitten im Fluss vor. Ein Steg führt vom linken Ufer zur Mühle. Welches Stück fehlt für den Weg ganz hinüber?",
+   "probe": "Von links kommst du zur Mühle. Von dort brauchst du noch einen Steg zum rechten Ufer.",
+   "begriffe": [
+    "Spreuerbrücke",
+    "Spreuerbrücke in Luzern",
+    "Spreu der Mühlen",
+    "Mühlesteg Luzern",
+    "Mühlenplatz Reuss",
+    "Woher kommt der Name Spreuerbrücke?"
+   ],
+   "quelle": "Stadt Luzern · Die Spreuerbrücke",
+   "url": "https://www.kapellbruecke.com/spreuerbruecke/",
+   "beleg": "Auf dem Luzerner Brückenportal wird der Name mit der Spreu aus den Mühlen erklärt, zu denen einst ein Steg führte.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "luzern-kapellbruecke",
+    "luzern-nadelwehr"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Dorf hat eine alte Gerbergasse. Welche Tätigkeit könnte der Gasse ihren Namen gegeben haben?",
+   "passend": "Gerber verarbeiten dort Tierhäute zu Leder.",
+   "andere": "Bäcker kneten dort Teig für Brote.",
+   "tipp": "Welche Teile des Gassennamens erkennst du wieder?",
+   "grund": "In «Gerbergasse» steckt das Wort «Gerber». Der Name kann daran erinnern, welches Handwerk die Leute dort ausübten."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Luzern an der Reuss",
+  "karte": {
+   "id": "luzern-nadelwehr",
+   "titel": "Riesige Nadeln aus Holz",
+   "frage": "Wozu stecken in der Reuss in Luzern so grosse Nadeln?",
+   "kurz": "Die langen Hölzer regeln, wie viel Wasser aus dem Vierwaldstättersee in die Reuss fliesst.",
+   "anders": "Stell dir einen Zaun im Wasser vor. Wo ein Brett fehlt, ist eine Lücke für den Wasserstrom.",
+   "warum": "Beim Nadelwehr können Fachleute einzelne Hölzer entfernen oder einsetzen. Durch grössere Lücken kann mehr Wasser in der Reuss weiterfliessen.",
+   "irrtum": "Kann man mit den Nadeln im Reusswehr ein Loch in einer Socke flicken?",
+   "richtig": "Die Holznadeln sind mehrere Meter lang und viel zu gross zum Nähen. Sie stehen nebeneinander und halten Wasser zurück.",
+   "probiere": "Halte deine Finger dicht zusammen und spreize sie dann. Wann siehst du mehr von dem, was hinter deiner Hand liegt?",
+   "probe": "Zwischen den gespreizten Fingern öffnen sich grössere Lücken. Am Wehr machen solche Lücken Platz für Wasser.",
+   "begriffe": [
+    "Nadelwehr",
+    "Reusswehr",
+    "Holznadeln",
+    "Wasserstand Vierwaldstättersee",
+    "Abfluss der Reuss",
+    "Was sind die Nadeln in Luzern?"
+   ],
+   "quelle": "Aufsichtskommission Vierwaldstättersee · Reusswehranlage in Luzern",
+   "url": "https://www.fvv.ch/_downloads/akv_magazin_2019_lay.pdf#page=5",
+   "beleg": "Ein Fachmann des Kantons erklärt, wie die langen Hölzer von Hand bewegt werden, um den Abfluss aus dem See zu steuern.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "luzern-kapellbruecke",
+    "luzern-spreuerbruecke"
+   ]
+  },
+  "fall": {
+   "frage": "Aus einem Trichter rieselt Sand. Wie kann bei gleichem Sand mehr auf einmal unten herausfallen?",
+   "passend": "Die Öffnung unten vergrössern.",
+   "andere": "Die Öffnung unten verkleinern.",
+   "tipp": "Denke an zwei Sandkörner, die nebeneinander liegen.",
+   "grund": "Durch ein breiteres Loch passen mehr Sandkörner gleichzeitig."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Die Berner Altstadt",
+  "karte": {
+   "id": "bern-aareschlaufe",
+   "titel": "Eine Stadt in der Flusskurve",
+   "frage": "Liegt die Berner Altstadt auf einer Insel?",
+   "kurz": "Nein, die Altstadt liegt auf einer Halbinsel. Die Aare macht einen grossen Bogen um sie.",
+   "anders": "Zeichne mit dem Finger ein grosses U in die Luft. Stell dir vor, die Linie ist die Aare und zwischen den Armen des U stehen Häuser.",
+   "warum": "Die Flussschlaufe bleibt auf einer Seite offen. Dort geht das Land der Altstadt ohne Fluss dazwischen weiter.",
+   "irrtum": "Müsste man von der Altstadt aus in jeder Richtung über die Aare, um aufs übrige Land zu kommen?",
+   "richtig": "An der offenen Seite kannst du auf dem Land bleiben. Bei einer Insel müsstest du ringsum Wasser überqueren.",
+   "probiere": "Ein O und ein U sind auf einer erfundenen Karte Wasserläufe. In welcher Form kommt eine Ameise aus der Mitte heraus, ohne über Wasser zu gehen?",
+   "probe": "Beim U läuft sie durch die Öffnung. Beim O stösst sie auf jedem Weg nach draussen auf Wasser.",
+   "begriffe": [
+    "Aareschlaufe",
+    "Aarebogen Bern",
+    "Halbinsel Bern",
+    "Berner Altstadt Insel",
+    "Flussschlaufe Bern",
+    "Welcher Fluss umgibt die Berner Altstadt?"
+   ],
+   "quelle": "Bern Welcome · Berner Altstadt",
+   "url": "https://bern.com/de/erleben/attraktionen/sehenswuerdigkeiten/berner-altstadt",
+   "beleg": "Die Beschreibung der Stadtgründung verortet den alten Stadtkern auf der Halbinsel im Bogen der Aare.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "bern-zytglogge",
+    "bern-lauben"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Schatz liegt auf einem Stück Land, das fast ganz von Wasser umgeben ist. Ein trockener Sandstreifen verbindet es mit dem Festland. Was ist es?",
+   "passend": "Eine Halbinsel.",
+   "andere": "Eine Insel.",
+   "tipp": "Denke dir einen Weg vom Schatz zum Festland.",
+   "grund": "Der Sandstreifen verbindet beide Landstücke. Darum ist die Landzunge eine Halbinsel."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Die Berner Altstadt",
+  "karte": {
+   "id": "bern-zytglogge",
+   "titel": "Der Turm, der stehen blieb",
+   "frage": "Wie kam der Zytglogge vom Rand der Stadt Bern mitten in die Altstadt?",
+   "kurz": "Der Turm blieb an seinem Platz. Die Stadt wuchs über ihren alten Rand hinaus.",
+   "anders": "Früher begann beim Turm auf einer Seite das Land vor der Stadt. Später standen auch dort Häuser der Stadt.",
+   "warum": "Am alten Stadtrand bewachte der Turm den Zugang zu Bern. Als die Stadt grösser wurde, bekam er neue Aufgaben. Später zeigte seine Uhr den Menschen die Zeit.",
+   "irrtum": "Wurde der Zytglogge abgebaut und in der Stadtmitte wieder aufgebaut?",
+   "richtig": "Der Stadtrand verschob sich. Der Turm blieb stehen.",
+   "probiere": "Stell dir fünf Häuser in einer Reihe vor. Das fünfte steht ganz am Rand. Nun kommen vier Häuser hinter dem fünften dazu. Wo steht das fünfte jetzt?",
+   "probe": "Von den neun Häusern stehen vier davor und vier dahinter. Das fünfte Haus steht nun genau in der Mitte.",
+   "begriffe": [
+    "Zytglogge",
+    "Zeitglockenturm",
+    "Wehrturm Bern",
+    "Uhrturm Bern",
+    "Stadtrand Bern",
+    "Warum steht der Zytglogge in der Altstadt?"
+   ],
+   "quelle": "Stadt Bern · Der Zytglogge steht nicht still",
+   "url": "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/informationsdienst/mitarbeitendenzeitschrift/online-maz/archivperlen/der-zytglogge-steht-nicht-still",
+   "beleg": "Der Turm sicherte einst den westlichen Stadteingang. Bern wuchs über ihn hinaus und nutzte ihn später als Uhrturm.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "bern-aareschlaufe",
+    "bern-lauben"
+   ]
+  },
+  "fall": {
+   "frage": "Eine Eiche stand am Rand eines Pausenplatzes. Nun kann man auf allen Seiten des Baums spielen. Der Baum blieb stehen. Was erklärt das?",
+   "passend": "Der Platz wurde über die Eiche hinaus vergrössert.",
+   "andere": "Der Platz wurde am gegenüberliegenden Ende verkürzt.",
+   "tipp": "Stell dir den alten Rand direkt beim Baum vor.",
+   "grund": "Wenn der Platz über den Baum hinausreicht, liegt die Eiche innerhalb des Platzes."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Die Berner Altstadt",
+  "karte": {
+   "id": "bern-lauben",
+   "titel": "Spazieren unter Häusern",
+   "frage": "Wie kann ich in Bern bei Regen durch die Gassen gehen und dabei oft im Trockenen bleiben?",
+   "kurz": "Unter den Lauben. Das sind gedeckte Wege entlang der Häuser in der Altstadt.",
+   "anders": "Über deinem Kopf kann ein Zimmer liegen. Neben dir öffnet sich der Weg durch grosse Bögen zur Gasse.",
+   "warum": "Viele dieser Gänge schliessen direkt aneinander an. Die Gebäudeteile darüber halten Regen von oben ab und spenden Schatten.",
+   "irrtum": "Sind die Berner Lauben unterirdische Gänge?",
+   "richtig": "Du gehst neben der Gasse auf Strassenhöhe und kannst zwischen den Bögen nach draussen schauen.",
+   "probiere": "Stell dir einen Gang vor, der oben gedeckt und links offen ist. Wann könntest du trotzdem nass werden?",
+   "probe": "Fällt der Regen gerade herunter, schützt dich das Dach. Weht der Wind die Tropfen von links herein, können sie dich treffen.",
+   "begriffe": [
+    "Berner Lauben",
+    "Laubengänge",
+    "Arkaden in Bern",
+    "gedeckte Gassen Bern",
+    "Regenschutz Altstadt",
+    "Was sind die Lauben in Bern?"
+   ],
+   "quelle": "Stadt Bern · Bern erleben, Seite 28",
+   "url": "https://www.bern.ch/zu-gast-in-bern/bern-stellt-sich-vor/bern-erleben/downloads/bernerleben-25mb.pdf/at_download/file#page=28",
+   "beleg": "Die Stadt beschreibt die Lauben unter den Vorbauten als zusammenhängende Wege, die vor Sonne und Regen schützen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "bern-aareschlaufe",
+    "bern-zytglogge"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Unterstand hat ein Dach aus dicken Holzbrettern ohne Lücken. Die Seiten sind offen. Woher kann die tief im Westen stehende Sonne hereinscheinen?",
+   "passend": "Von der offenen Westseite.",
+   "andere": "Durch die Holzbretter im Dach.",
+   "tipp": "Denke an die Richtung, aus der die Strahlen kommen.",
+   "grund": "Tief stehende Sonne leuchtet seitlich unter das Dach."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Wege durch die Alpen",
+  "karte": {
+   "id": "alpen-grimsel",
+   "titel": "Mit Gepäck über den Grimselpass",
+   "frage": "Wie kamen Waren über den Grimselpass, bevor es dort eine Strasse gab?",
+   "kurz": "Säumer führten Pferde oder Maultiere über den Pass. Die Tiere trugen Waren auf dem Rücken.",
+   "anders": "Ein Saumtier war wie ein Wanderer mit Gepäck. Die Last lag auf einem besonderen Sattel.",
+   "warum": "Auf schmalen Bergwegen fehlte oft der Platz für einen breiten Wagen. Ein Tier mit Gepäck konnte auf dem Pfad gehen.",
+   "irrtum": "Hatten die Saumtiere immer einen Wagen hinter sich?",
+   "richtig": "Ein Saumtier trägt seine Last selbst. Es braucht dafür weder Wagen noch Räder.",
+   "probiere": "Ein langer Pfad ist so schmal, dass zwei Tiere nicht nebeneinander gehen können. Wie ordnest du drei Tiere auf dem Pfad an?",
+   "probe": "Alle drei gehen in einer Reihe. Dafür muss der Weg nur so breit sein wie ein Tier mit seiner Last.",
+   "begriffe": [
+    "Grimselpass",
+    "Säumer",
+    "Säumerei",
+    "Saumtiere",
+    "Maultiere am Pass",
+    "Wie transportierte man Waren über die Grimsel?"
+   ],
+   "quelle": "Haslimuseum · Säumerei",
+   "url": "https://www.haslimuseum.ch/haslimuseum/handel-und-wandel/s%C3%A4umerei/",
+   "beleg": "Das Museum nennt Pferde und Maultiere als Lasttiere und beschreibt den Warentransport über die Grimsel vor dem Strassenbau.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alpen-wassen",
+    "alpen-rigi"
+   ]
+  },
+  "fall": {
+   "frage": "Eine Tür ist 80 Zentimeter breit. Du willst Bücher hindurchbringen. Was passt ohne Kippen oder Drehen durch die Tür?",
+   "passend": "Ein Rucksack mit 40 Zentimetern Breite.",
+   "andere": "Ein Rollwagen mit 90 Zentimetern Breite.",
+   "tipp": "Vergleiche die Breite der Tür mit der Breite des Gepäcks.",
+   "grund": "40 Zentimeter sind weniger als 80. Der Wagen ist 10 Zentimeter zu breit."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Wege durch die Alpen",
+  "karte": {
+   "id": "alpen-wassen",
+   "titel": "Dreimal dieselbe Kirche",
+   "frage": "Wieso kann ich im Zug auf der Gotthard-Bergstrecke die Kirche von Wassen dreimal sehen?",
+   "kurz": "Die Gleise machen grosse Kurven. Der Zug fährt auf verschiedenen Höhen an derselben Kirche vorbei.",
+   "anders": "Schau in Gedanken aus dem Zugfenster. Erst siehst du die Kirche, dann ist es im Tunnel dunkel. Nach einer Kurve taucht die Kirche von einer anderen Seite wieder auf.",
+   "warum": "Mit den Kurven und den Kehrtunneln wird der Weg länger. So gewinnt der Zug Höhe, ohne dass die Gleise zu steil werden.",
+   "irrtum": "Stehen dort drei genau gleiche Kirchen nebeneinander?",
+   "richtig": "Es ist dieselbe Kirche. Höhe und Blickrichtung wechseln während der Fahrt.",
+   "probiere": "Denk dir in einem Turm eine Wendeltreppe mit einem Fenster nach jeder Runde. Du schaust dreimal auf denselben Baum im Hof. Was ändert sich beim Hinaufsteigen?",
+   "probe": "Der Baum bleibt am selben Ort. Du siehst ihn bei jeder Runde von weiter oben.",
+   "begriffe": [
+    "Wassen",
+    "Chileli von Wassen",
+    "Kirche von Wassen",
+    "Kehrtunnel Gotthard",
+    "Gotthardbahn Kurven",
+    "Warum sieht man die Kirche dreimal?"
+   ],
+   "quelle": "Verkehrshaus der Schweiz · VeRos Abenteuer mit dem «Elefant»",
+   "url": "https://www.verkehrshaus.ch/fileadmin/user_upload/04_Mitglied_werden/01_Kinder_und_Kleinkinder/KidsClub/VeRo_Geschichten/Geschichte_Kidsclub_D_105x148_V1.pdf#page=4",
+   "beleg": "Die Erläuterung zur Bergfahrt bringt den dreifachen Blick auf die Kirche von Wassen mit den Schleifen der Bahnstrecke in Verbindung.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alpen-grimsel",
+    "alpen-rigi"
+   ]
+  },
+  "fall": {
+   "frage": "Zwei gerade Rampen überwinden denselben Höhenunterschied. Welche steigt sanfter an?",
+   "passend": "Die längere Rampe.",
+   "andere": "Die kürzere Rampe.",
+   "tipp": "Überlege, wie sich dieselbe Höhe auf die Länge des Wegs verteilt.",
+   "grund": "Auf dem längeren Weg geht es mit jedem gleich langen Schritt weniger weit nach oben."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Wege durch die Alpen",
+  "karte": {
+   "id": "alpen-rigi",
+   "titel": "Die Leiter zwischen den Schienen",
+   "frage": "Warum liegt auf der Bahnstrecke von Vitznau auf die Rigi eine Art Leiter zwischen den Schienen?",
+   "kurz": "Das ist eine Zahnstange. Ein Zahnrad am Zug greift hinein und bewegt ihn bergauf.",
+   "anders": "Stell dir vor, wie du beim Klettern von Sprosse zu Sprosse greifst. Beim Zug fasst ein Zahn nach dem anderen in die Lücken.",
+   "warum": "An einem steilen Hang können glatte Räder durchdrehen. Die Zähne stützen sich an den festen Sprossen ab.",
+   "irrtum": "Ist die Leiter zwischen den Schienen für Menschen zum Klettern gedacht?",
+   "richtig": "Sie ist ein Teil des Antriebs der Zahnradbahn. Der Zug braucht sie zum Fahren.",
+   "probiere": "Stell dir vor, ein Rad mit Zähnen dreht sich über einer ganz glatten Leiste ohne Lücken. Wo könnte ein Zahn einhaken?",
+   "probe": "Auf der glatten Leiste fehlt ein Platz zum Einhaken. Zwischen zwei Sprossen der Zahnstange findet der Zahn Halt.",
+   "begriffe": [
+    "Rigibahn",
+    "Zahnradbahn",
+    "Zahnstange",
+    "Leiterzahnstange",
+    "Vitznau Rigi",
+    "Wie fährt die Bahn auf die Rigi?"
+   ],
+   "quelle": "Schweizerisches Nationalmuseum · Mit dem Zahnrad den Berg hinauf",
+   "url": "https://blog.nationalmuseum.ch/2025/09/mit-dem-zahnrad-den-berg-hinauf/",
+   "beleg": "Bei der Bahn von Vitznau auf die Rigi greifen die Zahnräder des Antriebs in eine feste Stange zwischen den Gleisen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alpen-grimsel",
+    "alpen-wassen"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Papierstreifen hat eine Reihe kleiner Löcher. Ein Rad soll ihn Loch für Loch weiterschieben. Welches Rad greift in die Löcher?",
+   "passend": "Ein Rad mit passend verteilten Stiften.",
+   "andere": "Ein Rad mit einem glatten Gummirand.",
+   "tipp": "Stell dir den Augenblick vor, in dem das Rad über einem Loch steht.",
+   "grund": "Jeder Stift kann in ein Loch eintauchen. Beim Weiterdrehen nimmt er das Papier mit."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Drei Seen der Schweiz",
+  "karte": {
+   "id": "seen-brienzersee",
+   "titel": "Wenn der Brienzersee türkis leuchtet",
+   "frage": "Warum sieht der Brienzersee manchmal türkis und ein wenig milchig aus?",
+   "kurz": "Winzige Gesteinsteilchen aus den Bergen gelangen in den See. Sie streuen das Licht im Wasser.",
+   "anders": "Stell dir ganz feinen Staub vor, der im Wasser schwebt. Das trübe Wasser vom Gletscher heisst deshalb auch Gletschermilch.",
+   "warum": "Wenn im Sommer viel Eis schmilzt, bringen die Flüsse viele Teilchen in den See. Sie streuen das Licht. Sinken sie später ab, wird das Wasser wieder klarer.",
+   "irrtum": "Hat der Brienzersee das ganze Jahr genau dieselbe Farbe?",
+   "richtig": "Im Winter wirkt er oft klarer und blauer. Im Sommer kann er grünlicher und trüber aussehen.",
+   "probiere": "Stell dir einen See vor, in dem keine neuen Teilchen ankommen. Viele sinken auf den Grund. Siehst du einen Stein im flachen Wasser danach besser oder schlechter?",
+   "probe": "Besser. Zwischen deinen Augen und dem Stein schweben nun weniger Teilchen.",
+   "begriffe": [
+    "Brienzersee",
+    "Gletschermilch",
+    "türkiser See",
+    "Farbe Brienzersee",
+    "Gesteinsmehl im See",
+    "Warum ist der Brienzersee so blau?"
+   ],
+   "quelle": "Kanton Bern · Brienzersee – Ein Ökosystem unter der Lupe",
+   "url": "https://www.mm.directories.be.ch/files/1909/12593.pdf#page=5",
+   "beleg": "Die Untersuchung erklärt, wie feine Schwebstoffe aus den Zuflüssen die Trübung und die wechselnden Farben des Sees mitbestimmen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "seen-genfersee",
+    "seen-bodensee"
+   ]
+  },
+  "fall": {
+   "frage": "Auf dem Boden von zwei gleich tiefen Pfützen liegt das gleiche Muster aus Kieseln. Auf beide scheint die Sonne. Wo erkennst du das Muster besser?",
+   "passend": "In der Pfütze mit klarem Wasser.",
+   "andere": "In der Pfütze mit aufgewirbeltem Schlamm.",
+   "tipp": "Denke an den Weg des Lichts zwischen Boden und Auge.",
+   "grund": "Im klaren Wasser versperren weniger schwebende Teilchen den Blick auf das Muster."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Drei Seen der Schweiz",
+  "karte": {
+   "id": "seen-genfersee",
+   "titel": "Ein Fluss mit einem See dazwischen",
+   "frage": "Wo bleibt die Rhone, wenn sie in den Genfersee fliesst?",
+   "kurz": "Das Flusswasser mischt sich mit dem Seewasser. In Genf fliesst die Rhone aus dem See weiter.",
+   "anders": "Verfolge die Rhone in Gedanken. Aus dem Wallis führt ihr Weg in den Genfersee, dann durch Genf und schliesslich bis zum Mittelmeer.",
+   "warum": "Der Genfersee hat einen Zufluss und einen Abfluss mit demselben Namen. Am Zufluss kommt Wasser an, am Abfluss verlässt es den See.",
+   "irrtum": "Entspringt die Rhone erst in der Stadt Genf?",
+   "richtig": "Ihre Quelle liegt beim Rhonegletscher. Auf dem Weg nach Genf hat sie schon das Wallis durchquert.",
+   "probiere": "Ein Wassertropfen folgt der Rhone vom Gletscher bis zum Meer. Was kommt zuerst, die Stadt Genf oder der Genfersee?",
+   "probe": "Der Tropfen gelangt zuerst in den See. Erst an dessen Ausfluss erreicht er die Stadt Genf.",
+   "begriffe": [
+    "Rhone",
+    "Welche Stadt liegt am Ausfluss der Rhone?",
+    "Genfersee",
+    "Rhonegletscher",
+    "Abfluss Genfersee",
+    "Welcher Fluss fliesst durch Genf?"
+   ],
+   "quelle": "Historisches Lexikon der Schweiz · Rhone",
+   "url": "https://hls-dhs-dss.ch/de/articles/008769/2013-07-18/",
+   "beleg": "Die Rhone beginnt am Rhonegletscher, erreicht den See vom Wallis her und fliesst bei Genf weiter in Richtung Mittelmeer.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "seen-brienzersee",
+    "seen-bodensee"
+   ]
+  },
+  "fall": {
+   "frage": "Durch ein Rohr strömt Wasser in einen Teich. Auf der anderen Seite fliesst es in einem Bach davon. Was ist der Abfluss des Teichs?",
+   "passend": "Der Bach.",
+   "andere": "Das Rohr.",
+   "tipp": "Stell dir vor, du beobachtest vom Teich aus die Richtung des Wassers.",
+   "grund": "Durch den Bach verlässt das Wasser den Teich. Das Rohr bringt neues Wasser hinein."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Drei Seen der Schweiz",
+  "karte": {
+   "id": "seen-bodensee",
+   "titel": "Ein See in drei Ländern",
+   "frage": "Welche drei Länder haben ein Ufer am Bodensee?",
+   "kurz": "Die Schweiz, Deutschland und Österreich liegen am Bodensee.",
+   "anders": "Stell dir eine Reise am ganzen See entlang vor. Das Wasser bleibt das des Bodensees, auch wenn du von einem Land ins nächste kommst.",
+   "warum": "Das Ufer ist die Linie zwischen Land und Wasser. Verschiedene Abschnitte dieser langen Linie liegen in verschiedenen Ländern.",
+   "irrtum": "Liegt das ganze Bodenseeufer in der Schweiz?",
+   "richtig": "Die Schweiz hat einen Teil des Ufers. Andere Abschnitte liegen in Österreich und in den deutschen Bundesländern Bayern und Baden-Württemberg.",
+   "probiere": "Ein Kind sammelt für jedes Land am Bodensee genau eine Ansichtskarte. Es hat schon eine aus der Schweiz und eine aus Österreich. Welche fehlt?",
+   "probe": "Die Karte aus Deutschland fehlt. Mit ihr hat das Kind drei Karten für drei Länder.",
+   "begriffe": [
+    "Bodensee",
+    "Bodenseeufer",
+    "Länder am Bodensee",
+    "Anrainer Bodensee",
+    "Bodensee Österreich",
+    "Welche Länder grenzen an den Bodensee?"
+   ],
+   "quelle": "Internationale Gewässerschutzkommission für den Bodensee · Seedaten",
+   "url": "https://www.igkb.org/bodensee/seedaten/",
+   "beleg": "Die Übersicht teilt die Uferlänge auf die Schweiz, Österreich und die beiden deutschen Bundesländer Bayern und Baden-Württemberg auf.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "seen-brienzersee",
+    "seen-genfersee"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Weiher liegt genau da, wo drei Wiesen zusammentreffen. Jede Wiese reicht bis ans Wasser. Wie viele Wiesen haben ein Stück Ufer?",
+   "passend": "Alle drei Wiesen.",
+   "andere": "Nur eine Wiese.",
+   "tipp": "Gehe in Gedanken am Wasser entlang. An welchen Wiesen kommst du vorbei?",
+   "grund": "Überall, wo eine Wiese ans Wasser stösst, hat sie ein Stück Ufer. Mehrere Wiesen können am selben Weiher liegen."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Alltag in der Schweiz früher",
+  "karte": {
+   "id": "alltag-eisschrank",
+   "titel": "Eis vom See für die Küche",
+   "frage": "Wie hielten Familien früher Essen kühl, wenn sie keinen Strom hatten?",
+   "kurz": "Manche Familien hatten einen Eisschrank. Darin kühlte ein grosser Block aus echtem Eis die Lebensmittel.",
+   "anders": "Stell dir eine Kühlbox vor. Statt eines Kühlbeutels liegt darin ein Stück Eis aus einem im Winter zugefrorenen See.",
+   "warum": "Beim Schmelzen nimmt das Eis Wärme auf. Die Wände des Schranks lassen nur langsam Wärme von aussen hinein.",
+   "irrtum": "Konnte der alte Eisschrank einen geschmolzenen Eisblock selbst wieder gefrieren lassen?",
+   "richtig": "Wenn das Eis geschmolzen war, brauchte die Familie neues Eis. Das kam zum Beispiel vom Lac de Joux im Waadtländer Jura.",
+   "probiere": "Im Winter wurde das Eis aus dem See geholt. Im Sommer kam es in die Stadt. Was musste in der Zeit dazwischen geschehen?",
+   "probe": "Das Eis musste möglichst kühl gelagert werden. In der warmen Küche wäre es längst geschmolzen.",
+   "begriffe": [
+    "Eisschrank",
+    "Eiskasten",
+    "Natureis",
+    "Eis vom Lac de Joux",
+    "Kühlen ohne Strom",
+    "Wie kühlte man Essen früher?"
+   ],
+   "quelle": "Schweizerisches Nationalmuseum · Eiskalte Geschäfte in der Küche",
+   "url": "https://blog.nationalmuseum.ch/2019/06/geschichte-des-kuehlschranks/",
+   "beleg": "Im Winter gewannen Arbeiter Natureis aus Seen im Jura. Nach der Lagerung diente es im Sommer in gut isolierten Eiskästen zum Kühlen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alltag-waschtag",
+    "alltag-schiefertafel"
+   ]
+  },
+  "fall": {
+   "frage": "Zwei gleich grosse Schneebälle liegen im warmen Zimmer. Einer steckt in einer dicken, trockenen Wolldecke. Welcher schmilzt langsamer?",
+   "passend": "Der eingewickelte Schneeball.",
+   "andere": "Der offen daliegende Schneeball.",
+   "tipp": "Überlege, woher die Wärme zum Schmelzen kommt.",
+   "grund": "Die Decke bremst den Weg der Wärme aus dem Zimmer zum kalten Schnee."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Alltag in der Schweiz früher",
+  "karte": {
+   "id": "alltag-waschtag",
+   "titel": "Ein Waschtag, der Tage dauerte",
+   "frage": "Warum brauchten Familien auf dem Land früher oft mehrere Tage für die grosse Wäsche?",
+   "kurz": "Sie sammelten viel Wäsche. Einweichen, Waschen, Spülen und Trocknen brauchten Zeit.",
+   "anders": "Stell dir vor, schon vor dem ersten sauberen Leintuch müssen Holz fürs Feuer bereitliegen und lange Wäscheleinen gespannt sein.",
+   "warum": "Bei der grossen Wäsche waren viele einzelne Arbeiten von Hand nötig. Oft halfen mehrere Leute mit.",
+   "irrtum": "Wurden früher auch die Windeln nur bei der grossen Wäsche gewaschen?",
+   "richtig": "Windeln und Kinderkleider wuschen die Familien zwischendurch regelmässig von Hand.",
+   "probiere": "Einweichen, aufhängen und ausspülen sind drei Schritte beim Wäschewaschen. In welcher Reihenfolge kommen sie dran?",
+   "probe": "Zuerst weicht die Wäsche ein. Nach dem Waschen wird sie ausgespült. Erst dann kommt sie zum Trocknen auf die Leine.",
+   "begriffe": [
+    "grosse Wäsche",
+    "Waschtag früher",
+    "Wäsche einweichen",
+    "Wäsche von Hand",
+    "Waschfrauen",
+    "Wie wusch man ohne Waschmaschine?"
+   ],
+   "quelle": "Freilichtmuseum Ballenberg · Waschen",
+   "url": "https://ballenberg.ch/de/waschen/",
+   "beleg": "Das Museum unterscheidet zwischen der seltenen, aufwendigen grossen Wäsche auf dem Land und dem regelmässigen Waschen einzelner Kleidungsstücke.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alltag-eisschrank",
+    "alltag-schiefertafel"
+   ]
+  },
+  "fall": {
+   "frage": "Die Klasse räumt nach dem Malen auf. Welche zwei Arbeiten können zwei Kinder gleichzeitig erledigen?",
+   "passend": "Eines wäscht die Pinsel aus, das andere hängt die Bilder auf.",
+   "andere": "Eines wäscht den Pinsel aus, das andere räumt ihn trocken weg.",
+   "tipp": "Überlege, ob ein Kind erst auf das andere warten muss.",
+   "grund": "Pinsel und Bilder sind verschiedene Dinge. Denselben Pinsel kann man erst nach dem Auswaschen fertig wegräumen."
+  }
+ },
+ {
+  "bereich": "region",
+  "thema": "Alltag in der Schweiz früher",
+  "karte": {
+   "id": "alltag-schiefertafel",
+   "titel": "Ein Heft aus Stein?",
+   "frage": "Wie übten Schulkinder früher das Schreiben auf einer kleinen Steintafel?",
+   "kurz": "Sie schrieben mit einem Griffel auf Schiefer. Mit einem feuchten Schwamm wischten sie die Schrift ab.",
+   "anders": "Die Tafel war wie eine Heftseite, auf der nach dem Abwischen wieder Platz für neue Wörter war.",
+   "warum": "Schiefer ist ein Stein, aus dem man dünne Platten machen kann. Die Kinder trockneten die abgewischte Fläche mit einem Tuch und konnten gleich weiterüben.",
+   "irrtum": "Brauchte ein Kind für jedes neue Wort eine neue Schiefertafel?",
+   "richtig": "Eine einzige Tafel reichte für viele Übungen. Alte Wörter verschwanden beim Wischen.",
+   "probiere": "Auf deiner Tafel steht HASE. Du wischst nur das H weg und setzt ein N an seine Stelle. Welches Wort steht jetzt da?",
+   "probe": "Aus HASE wird NASE. Die letzten drei Buchstaben bleiben stehen.",
+   "begriffe": [
+    "Schiefertafel",
+    "Schreibgriffel",
+    "Griffel und Schwamm",
+    "Schreibtafel früher",
+    "Schulmuseum Schiefertafel",
+    "Worauf schrieben Kinder früher?"
+   ],
+   "quelle": "Schulmuseum Bern · Die Schiefertafel",
+   "url": "https://www.hist-edu.ch/wp-content/uploads/2019/08/smbulletin-20192.pdf#page=6",
+   "beleg": "Das Schulmuseum beschreibt, wie Kinder mit einem Griffel schrieben und die Tafel nach dem Abwischen und Trocknen wieder nutzten.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "alltag-eisschrank",
+    "alltag-waschtag"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Team möchte nach jedem Tor den Spielstand ändern und immer dieselbe Fläche benutzen. Was eignet sich besser?",
+   "passend": "Eine abwischbare Tafel mit passendem Stift.",
+   "andere": "Eine Steinplatte, in die jede Zahl eingeritzt wird.",
+   "tipp": "Was soll mit dem alten Spielstand geschehen?",
+   "grund": "Auf der Tafel lässt sich die alte Zahl entfernen. Eingeritzte Zahlen bleiben sichtbar."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Saiten und ihre Töne",
+  "karte": {
+   "id": "saiten-geige",
+   "titel": "Harz am Geigenbogen",
+   "frage": "Warum reibt die Geigerin Harz auf die Haare ihres Bogens?",
+   "kurz": "Das Harz heisst Kolophonium. Es gibt den Bogenhaaren Halt auf der Saite.",
+   "anders": "Denk an eine Schuhsohle auf glattem Boden. Mit etwas mehr Halt kannst du dich besser abstossen.",
+   "warum": "Beim Streichen nimmt der Bogen die Saite kurz mit. Sie schnellt zurück. Das wiederholt sich so schnell, dass ein Ton erklingt.",
+   "irrtum": "Soll das Harz den Bogen möglichst rutschig machen?",
+   "richtig": "Das Harz erhöht die Reibung. Zu wenig davon macht den Klang dünn. Zu viel kann ihn kratzig machen.",
+   "probiere": "Stell dir zwei Bogenstriche vor. Bei einem rutschen die Haare nur vorbei. Beim anderen ziehen sie die Saite kurz mit. Wann bewegt sich die Saite stärker?",
+   "probe": "Wenn die Haare die Saite mitziehen, bewegt sie sich stärker als beim blossen Vorbeirutschen.",
+   "begriffe": [
+    "Geigenbogen",
+    "Kolophonium",
+    "Bogenharz",
+    "Bogenhaare",
+    "Harz auf dem Bogen",
+    "Wozu braucht die Geige Harz?"
+   ],
+   "quelle": "Tonhalle-Orchester Zürich · Was ist eigentlich Kolophonium?",
+   "url": "https://tonhalle-orchester.ch/news/frage-28-was-ist-eigentlich-kolophonium/",
+   "beleg": "Das Harz erhöht die Reibung zwischen Bogenhaar und Saite. Eine zu dicke Schicht kann einen rauen Klang verursachen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "saiten-gitarre",
+    "saiten-klavier"
+   ]
+  },
+  "fall": {
+   "frage": "Nach einer dicken Schicht Harz klingt der Cellobogen plötzlich kratzig. Wie könnte die Cellistin den Bogen beim nächsten Mal vorbereiten?",
+   "passend": "Weniger Harz auftragen.",
+   "andere": "Mehr Harz auftragen.",
+   "tipp": "Vergleiche die Wirkung einer dünnen und einer dicken Harzschicht auf den Klang.",
+   "grund": "Auch der Cellobogen braucht nur genug Halt zum Streichen. Eine zu dicke Harzschicht macht den Klang rau."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Saiten und ihre Töne",
+  "karte": {
+   "id": "saiten-gitarre",
+   "titel": "Der Griff auf der Gitarre",
+   "frage": "Wie kann ich auf derselben Gitarrensaite einen höheren Ton spielen?",
+   "kurz": "Drücke die Saite so auf das Griffbrett, dass ein kürzeres Stück frei schwingt.",
+   "anders": "Die Saiten laufen über eine kleine Brücke am Bauch der Gitarre. Sie heisst Steg. Greifst du näher am Steg, bleibt weniger Platz zum Schwingen.",
+   "warum": "Bei gleicher Spannung schwingt das kürzere Stück derselben Saite schneller hin und her. Das hörst du als höheren Ton.",
+   "irrtum": "Muss ich für jeden neuen Ton eine andere Saite zupfen?",
+   "richtig": "Mit verschiedenen Griffen kannst du die Länge des schwingenden Stücks auf einer einzigen Saite ändern.",
+   "probiere": "Erst schwingen 30 Zentimeter einer Saite, dann 20. Die Spannung bleibt gleich. Bei welchem Griff klingt der Ton höher?",
+   "probe": "Das 20 Zentimeter lange Stück schwingt schneller und klingt höher als das 30 Zentimeter lange Stück.",
+   "begriffe": [
+    "Gitarre",
+    "Gitarrengriff",
+    "Gitarrensaite",
+    "Saitenlänge",
+    "Griffbrett der Gitarre",
+    "Wie greife ich auf der Gitarre einen höheren Ton?"
+   ],
+   "quelle": "Planet Schule · Was begeistert Schüler am Jugendorchester?",
+   "url": "https://www.planet-schule.de/schwerpunkt/klassische-klaenge/jugendsinfonieorchester-unterricht-100.html",
+   "beleg": "Im Experiment mit einer Saite steigt der Ton, sobald sich bei unveränderter Spannung der schwingende Abschnitt verkürzt.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "saiten-geige",
+    "saiten-klavier"
+   ]
+  },
+  "fall": {
+   "frage": "Für die Bärenstimme zupft Nino zwei Saiten aus gleichem Material. Sie sind gleich dick und gleich straff, aber verschieden lang. Welche klingt tiefer?",
+   "passend": "Die längere Saite.",
+   "andere": "Die kürzere Saite.",
+   "tipp": "Stell dir vor, wie oft jede Saite in einer Sekunde hin und her schwingt.",
+   "grund": "Die längere Saite schwingt langsamer. Von diesen beiden Saiten liefert sie den tieferen Ton."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Saiten und ihre Töne",
+  "karte": {
+   "id": "saiten-klavier",
+   "titel": "Hämmer im Klavier",
+   "frage": "Was passiert im Klavier, wenn ich eine Taste drücke?",
+   "kurz": "Bei einem Klavier mit Saiten bewegt die Taste einen kleinen Hammer. Er trifft eine oder mehrere Saiten.",
+   "anders": "Dein Finger bleibt draussen. Drinnen übernimmt ein kleiner Hammer den letzten Stups.",
+   "warum": "Der Schlag bringt die Saiten zum Schwingen. Eine Holzplatte schwingt mit und macht den Ton gut hörbar. Sie heisst Resonanzboden.",
+   "irrtum": "Kommt der ganze Klavierton aus der Taste selbst?",
+   "richtig": "Die Taste löst den Schlag aus. Den Ton hörst du dank der schwingenden Saiten und dem Resonanzboden.",
+   "probiere": "Ordne im Kopf, was zuerst passiert und was zuletzt. Die Saite schwingt, der Finger drückt die Taste, der Hammer trifft die Saite.",
+   "probe": "Zuerst drückt der Finger die Taste. Dann trifft der Hammer die Saite. Erst dadurch beginnt sie zu schwingen.",
+   "begriffe": [
+    "Klavier",
+    "Klavierhammer",
+    "Klaviertaste",
+    "Resonanzboden",
+    "Saiten im Flügel",
+    "Wie entsteht ein Klavierton?"
+   ],
+   "quelle": "WDR 2 · Warum kommt ein Ton aus dem Klavier?",
+   "url": "https://www1.wdr.de/radio/wdr2/themen/frag-doch-mal-die-maus/warum-kommt-aus-dem-klavier-ein-ton-100.jsp",
+   "beleg": "Ein Tastendruck löst im Klavier einen Hammerschlag auf die Saiten aus. Der Resonanzboden verstärkt ihren Klang.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "saiten-geige",
+    "saiten-gitarre"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Klaviermodell hat Saiten und Hämmer. Die Saiten schwingen schon, klingen aber sehr leise. Welche Ergänzung soll den Klang verstärken?",
+   "passend": "Eine Holzplatte, die mitschwingt.",
+   "andere": "Eine starre, unbewegte Holzplatte.",
+   "tipp": "Denke daran, was die Luft um das Modell herum in Bewegung bringen kann.",
+   "grund": "Die mitschwingende Platte bewegt viel Luft. So hilft sie wie der Resonanzboden im Klavier, den Ton hörbar zu machen."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Blasinstrumente",
+  "karte": {
+   "id": "blasen-klarinette",
+   "titel": "Das Blatt der Klarinette",
+   "frage": "Wozu hat die Klarinette ein dünnes Blättchen am Mundstück?",
+   "kurz": "Wenn du hineinbläst, schwingt das Blättchen. So entsteht zusammen mit der Luft im Rohr der Ton.",
+   "anders": "Stell dir eine winzige Tür vor, die ganz schnell auf und zu geht. So ähnlich bewegt sich die Spitze des Blättchens.",
+   "warum": "Die Spitze kann sich biegen. Dadurch lässt sie abwechselnd mehr und weniger Luft durch. Die Luft im Instrument schwingt mit.",
+   "irrtum": "Ist das Blättchen bloss ein Schmuckstück am Mundstück?",
+   "richtig": "Es gehört zum Klang der Klarinette. Seine freie Spitze muss sich beim Spielen bewegen können.",
+   "probiere": "Stell dir vor, deine Hand ist das Blättchen. Halte das Handgelenk ruhig und bewege die Fingerspitzen auf und ab. Welcher Teil zeigt die freie Spitze?",
+   "probe": "Die Fingerspitzen bewegen sich wie die Blattspitze. Das ruhige Handgelenk steht für das befestigte Ende.",
+   "begriffe": [
+    "Klarinette",
+    "Klarinettenblatt",
+    "Klarinettenmundstück",
+    "Rohrblatt der Klarinette",
+    "Holzblättchen am Mundstück",
+    "Wie entsteht der Klarinettenton?"
+   ],
+   "quelle": "Musikschule Uster · Klarinette",
+   "url": "https://musikschuleuster.ch/instrumente/klarinette/",
+   "beleg": "Am Klarinettenmundstück sitzt ein dünnes Blatt. Beim Hineinblasen bringt der Luftstrom dieses Blatt zum Schwingen.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "blasen-querfloete",
+    "blasen-posaune"
+   ]
+  },
+  "fall": {
+   "frage": "In einer Spielzeugpfeife soll ein dünner Streifen wie ein Klarinettenblatt arbeiten. Wie sollte er am Luftschlitz sitzen?",
+   "passend": "Nur an einem Ende festgeklebt.",
+   "andere": "Auf ganzer Länge festgeklebt.",
+   "tipp": "Was muss beim Durchströmen der Luft passieren können?",
+   "grund": "Wenn ein Ende frei bleibt, kann es sich im Luftstrom hin und her bewegen. Ein ganz festgeklebter Streifen bleibt starr."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Blasinstrumente",
+  "karte": {
+   "id": "blasen-querfloete",
+   "titel": "Luft an der Flötenkante",
+   "frage": "Wohin blase ich bei einer Querflöte?",
+   "kurz": "Du bläst über das Mundloch hinweg auf die gegenüberliegende Kante.",
+   "anders": "Stell dir vor, du möchtest über eine kleine Schlucht zum anderen Rand pusten. Das Mundloch ist die Schlucht.",
+   "warum": "An der Kante strömt die Luft abwechselnd ins Loch und darüber hinweg. So bleibt die Luft in der Flöte in Schwingung.",
+   "irrtum": "Muss ich das ganze Mundloch mit den Lippen dicht verschliessen?",
+   "richtig": "Das Loch bleibt zum Teil offen. Der Luftstrahl braucht den Weg bis zur Kante auf der anderen Seite.",
+   "probiere": "Zeichne mit dem Finger einen Kreis in die Luft. Das ist das Mundloch. Deine Lippen wären unten. Zeige, wo der Luftstrahl die gegenüberliegende Kante trifft.",
+   "probe": "Du zeigst zum oberen Rand des Kreises. Die Mitte liegt auf dem Weg dorthin.",
+   "begriffe": [
+    "Querflöte",
+    "Mundloch",
+    "Anblaskante",
+    "Querflöte anblasen",
+    "Luftstrahl der Querflöte",
+    "Wie bläst man in eine Querflöte?"
+   ],
+   "quelle": "University of New South Wales · Flute acoustics – an introduction",
+   "url": "https://www.phys.unsw.edu.au/jw/fluteacoustics.html",
+   "beleg": "Der Luftstrahl streicht über die Öffnung und trifft auf ihren fernen Rand. Dort unterstützt er die Schwingung der Luft im Flötenrohr.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "blasen-klarinette",
+    "blasen-posaune"
+   ]
+  },
+  "fall": {
+   "frage": "Lina möchte mit einer Flasche wie auf einer Querflöte einen Ton spielen. In welche Richtung bläst sie?",
+   "passend": "Quer über die Öffnung zum Rand.",
+   "andere": "Senkrecht hinunter zum Boden.",
+   "tipp": "Stell dir die Flaschenöffnung als besonders grosses Mundloch vor.",
+   "grund": "Auch bei der Flasche kann ein Luftstrahl über die Öffnung an der Kante die Luft im Innern zum Schwingen bringen."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Blasinstrumente",
+  "karte": {
+   "id": "blasen-posaune",
+   "titel": "Der Zug der Posaune",
+   "frage": "Warum schiebt der Posaunist beim Spielen ein Rohr vor und zurück?",
+   "kurz": "Das bewegliche Rohr heisst Zug. Damit kann der Posaunist den Ton höher oder tiefer gleiten lassen.",
+   "anders": "Denk an einen Weg in Form eines U. Schiebst du die Kurve weiter weg, werden Hinweg und Rückweg länger.",
+   "warum": "Beim Herausschieben wird das Rohr länger. Spielst du den Ton ohne Sprung weiter, schwingt die Luft langsamer und der Ton wird tiefer.",
+   "irrtum": "Wird das Rohr der Zugposaune beim Herausschieben kürzer?",
+   "richtig": "Der Zug verlängert das Rohr beim Herausschieben. Beim Zurückziehen verkürzt er es wieder.",
+   "probiere": "Summe einen Ton und lass ihn tiefer gleiten. Stelle mit der Hand den Zug nach. Bewegt sich die Hand von dir weg oder zu dir hin?",
+   "probe": "Zum sinkenden Ton passt die Bewegung von dir weg. Ziehst du den Zug wieder heran, steigt der Ton.",
+   "begriffe": [
+    "Posaune",
+    "Zugposaune",
+    "Posaunenzug",
+    "Rohr der Posaune",
+    "Posaune ausziehen",
+    "Warum bewegt sich der Zug der Posaune?"
+   ],
+   "quelle": "Dallas Symphony Orchestra · Trombone",
+   "url": "https://www.dallassymphony.org/community-education/dso-kids/listen-watch/instruments/trombone/",
+   "beleg": "Mit dem Zug ändert sich die Rohrlänge der Posaune. Ein längeres Blechblasrohr erlaubt entsprechend tiefere Töne.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "blasen-klarinette",
+    "blasen-querfloete"
+   ]
+  },
+  "fall": {
+   "frage": "In einem Film soll ein Posaunenton erst tiefer und dann wieder höher gleiten. Wie bewegt sich dazu der Zug?",
+   "passend": "Erst hinaus, dann wieder herein.",
+   "andere": "Erst herein, dann wieder hinaus.",
+   "tipp": "Vergleiche bei beiden Bewegungen die Länge des ganzen Rohrs.",
+   "grund": "Auf dem Weg nach draussen wird das Rohr länger und der Ton sinkt. Auf dem Rückweg wird das Rohr kürzer und der Ton steigt."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Schlaginstrumente",
+  "karte": {
+   "id": "schlag-pauke",
+   "titel": "Das Pedal der Pauke",
+   "frage": "Wozu braucht die Paukenspielerin einen Fuss, wenn sie mit den Händen spielt?",
+   "kurz": "Mit dem Fuss kann sie über ein Pedal das Paukenfell spannen oder lockern. So ändert sie die Tonhöhe.",
+   "anders": "Die Hände schlagen den Rhythmus. Gleichzeitig stellt der Fuss ein, wie hoch der nächste Schlag klingt.",
+   "warum": "Ein straffer gespanntes Fell schwingt schneller. So klingt dieselbe Pauke höher. Lockert sich das Fell etwas, klingt sie tiefer.",
+   "irrtum": "Ist das Pedal einer Pedalpauke nur ein Schalter für laut und leise?",
+   "richtig": "Es ändert die Spannung des Fells. Dadurch lässt sich die Pauke auf verschiedene Töne stimmen.",
+   "probiere": "Denk an drei gleich starke Schläge auf eine Pauke. Vor jedem neuen Schlag wird das Fell etwas straffer. Welcher Schlag klingt am höchsten?",
+   "probe": "Der dritte Schlag klingt am höchsten. Beim ersten Schlag war das Fell noch am lockersten.",
+   "begriffe": [
+    "Pauke",
+    "Paukenfell",
+    "Pedalpauke",
+    "Paukenpedal",
+    "Pauke stimmen",
+    "Wie verändert die Pauke ihre Tonhöhe?"
+   ],
+   "quelle": "Yamaha · Construction of the timpani",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/mechanism/mechanism002.html",
+   "beleg": "Bei einer Pedalpauke regelt der Fuss die Fellspannung. Mehr Spannung erhöht den Ton, weniger Spannung senkt ihn.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "schlag-trommel",
+    "schlag-xylophon"
+   ]
+  },
+  "fall": {
+   "frage": "In einem Stück soll dieselbe Pauke beim zweiten Schlag tiefer klingen. Welche Anweisung passt für die Pause dazwischen?",
+   "passend": "Das Fell etwas lockerer einstellen.",
+   "andere": "Das Fell etwas straffer einstellen.",
+   "tipp": "Denke an den Unterschied zwischen einer schnellen und einer langsamen Schwingung.",
+   "grund": "Das etwas lockerere Fell schwingt langsamer. So erklingt beim zweiten Schlag der tiefere Ton."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Schlaginstrumente",
+  "karte": {
+   "id": "schlag-trommel",
+   "titel": "Das Schnarren der kleinen Trommel",
+   "frage": "Warum schnarrt die kleine Trommel, obwohl ich nur oben draufschlage?",
+   "kurz": "Die kleine Trommel hat auch unten ein Fell. Daran liegen oft feine Drähte, die bei jedem Schlag mitrasseln.",
+   "anders": "Stell dir vor, auf einer zitternden Fläche liegen kleine Stäbchen. Sie hüpfen und klappern gegen die Fläche.",
+   "warum": "Der Schlag oben bringt auch das untere Fell in Bewegung. Die Drähte schlagen schnell dagegen. Zusammen heissen sie Schnarrteppich.",
+   "irrtum": "Müssen die Stöcke direkt auf die Drähte schlagen, damit es schnarrt?",
+   "richtig": "Der Stock trifft das obere Fell. Die Drähte schnarren am unteren Fell mit.",
+   "probiere": "Stell dir vor, die Drähte sind weit genug vom unteren Fell abgehoben. Was fällt beim nächsten Schlag weg?",
+   "probe": "Der Trommelschlag bleibt hörbar. Das typische Schnarren der Drähte fehlt, weil sie das Fell nicht mehr berühren.",
+   "begriffe": [
+    "Kleine Trommel",
+    "Snare Drum",
+    "Schnarrteppich",
+    "Schnarrsaiten",
+    "Trommeldrähte",
+    "Warum schnarrt die Trommel?"
+   ],
+   "quelle": "Dallas Symphony Orchestra · Snare Drum",
+   "url": "https://www.dallassymphony.org/community-education/dso-kids/listen-watch/instruments/snare-drum/",
+   "beleg": "Beim Anschlagen des oberen Fells vibrieren gespannte Drähte gegen das Fell auf der Unterseite und erzeugen ein Rasseln.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "schlag-pauke",
+    "schlag-xylophon"
+   ]
+  },
+  "fall": {
+   "frage": "Die Trommel hat oben und unten je ein Fell. Wenn das Kind auf das obere Fell schlägt, sollen Drähte mitschnarren. Wo bringt es sie an?",
+   "passend": "Direkt am unteren Trommelfell.",
+   "andere": "Am Fuss des Trommelständers.",
+   "tipp": "Überlege, welche Teile beim Schlag direkt gegeneinander zittern sollen.",
+   "grund": "Die Drähte müssen am schwingenden Fell liegen. Drähte am Ständer erzeugen dort keinen Schnarrklang."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Schlaginstrumente",
+  "karte": {
+   "id": "schlag-xylophon",
+   "titel": "Ein Wirbel auf dem Xylophon",
+   "frage": "Wie spiele ich einen langen Ton auf dem Xylophon, wenn jeder Ton so kurz klingt?",
+   "kurz": "Du schlägst mit zwei Schlägeln ganz schnell abwechselnd auf denselben Klangstab. Das heisst Wirbel.",
+   "anders": "Sag mehrmals kurz «da». Wenn die Silben dicht aufeinanderfolgen, hörst du dazwischen kaum noch Pausen.",
+   "warum": "Jeder Schlag lässt den Holzstab von Neuem klingen. Zusammen wirken viele kurze Töne fast wie ein langer.",
+   "irrtum": "Reicht ein einziger Schlag für einen langen Xylophonwirbel?",
+   "richtig": "Ein Schlag klingt rasch aus. Beim Wirbel sorgen viele neue Schläge dafür, dass der Klang weitergeht.",
+   "probiere": "Tippe mit zwei Fingern abwechselnd auf deinen Handrücken. Lass zuerst grosse Pausen und tippe dann schneller. Wann kannst du die Tupfer leichter einzeln zählen?",
+   "probe": "Mit langen Pausen sind die einzelnen Tupfer leichter zu zählen. Bei schnellen Tupfern musst du gut aufpassen, um sie zu unterscheiden.",
+   "begriffe": [
+    "Xylophon",
+    "Xylofon",
+    "Xylophonwirbel",
+    "Holzklangstab",
+    "Xylophonschlägel",
+    "Wie halte ich einen Ton auf dem Xylophon?"
+   ],
+   "quelle": "Musikschule Sarganserland · Xylophon & Vibraphon lernen",
+   "url": "https://ms-sarganserland.ch/instrument/xyolophon/",
+   "beleg": "Ein Xylophonstab klingt nur kurz nach. Ein schneller Wechsel beider Schlägel auf einem Stab lässt den Ton länger wirken.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "schlag-pauke",
+    "schlag-trommel"
+   ]
+  },
+  "fall": {
+   "frage": "Jeder Stab am Xylophon klingt anders. Du schlägst mit zwei Schlägeln schnell abwechselnd. Wohin zielst du, um denselben Ton zu halten?",
+   "passend": "Immer wieder auf denselben Klangstab.",
+   "andere": "Abwechselnd auf zwei Nachbarstäbe.",
+   "tipp": "Überlege, wodurch sich bei einem Xylophon die Tonhöhe ändert.",
+   "grund": "Jeder Schlag auf denselben Stab erneuert den gleichen Ton. Bei zwei verschieden gestimmten Stäben würdest du wechselnde Tonhöhen hören."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Tanzideen",
+  "karte": {
+   "id": "tanz-spiegel",
+   "titel": "Spiegeltanz",
+   "frage": "Wie kann ich beim Tanzen das Spiegelbild von jemandem spielen?",
+   "kurz": "Ihr steht einander gegenüber. Ein Kind macht vor, das andere tanzt wie sein Spiegelbild mit.",
+   "anders": "Stell dir eine Glasscheibe zwischen euch vor. Legst du die Hand daran, trifft die Hand deines Gegenübers genau dieselbe Stelle von der anderen Seite.",
+   "warum": "Weil ihr euch anschaut, liegt dem rechten Arm des einen Kindes der linke Arm des anderen gegenüber.",
+   "irrtum": "Soll das Spiegelkind warten, bis der ganze Tanz fertig ist?",
+   "richtig": "Es schaut beim Tanzen genau hin und bewegt sich gleich mit. Langsame Bewegungen machen das leichter.",
+   "probiere": "Dein Gegenüber berührt mit der linken Hand das linke Ohr. Du spielst den Spiegel. Welches Ohr berührst du?",
+   "probe": "Du berührst mit der rechten Hand dein rechtes Ohr. Es liegt dem linken Ohr des anderen Kindes gegenüber.",
+   "begriffe": [
+    "Spiegeltanz",
+    "Spiegelkind",
+    "Spiegelbild beim Tanzen",
+    "Bewegungen spiegeln",
+    "Tanzen zu zweit wie im Spiegel",
+    "Welche Hand hebe ich beim Spiegeltanz?"
+   ],
+   "quelle": "Bundesamt für Sport BASPO · Darstellen und Tanzen – Spiegelbild",
+   "url": "https://www.mobilesport.ch/actualite/sport-und-inklusion-darstellen-und-tanzen-spiegelbild/",
+   "beleg": "Zwei Kinder schauen einander an. Eines führt langsame Bewegungen vor, das andere übernimmt sie möglichst gleichzeitig als Spiegelbild.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "tanz-kanon",
+    "tanz-hoehe"
+   ]
+  },
+  "fall": {
+   "frage": "Im Spiegeltanz gehen zwei Kinder gleichzeitig in die Hocke. Nun kommt das führende Kind ganz langsam hoch. Was macht das Spiegelkind?",
+   "passend": "Es kommt im selben Tempo hoch.",
+   "andere": "Es wartet, bis das andere oben ist.",
+   "tipp": "Stell dir vor, du siehst beide Köpfe durch ein Fenster. Wie verändern sich ihre Höhen?",
+   "grund": "Im Spiegel bewegen sich beide zur gleichen Zeit. Auch das Aufrichten läuft bei beiden gleich langsam ab."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Tanzideen",
+  "karte": {
+   "id": "tanz-kanon",
+   "titel": "Ein Kanon mit Schritten",
+   "frage": "Kann man einen Kanon auch tanzen?",
+   "kurz": "Ja. Eine Gruppe beginnt eine Folge von Bewegungen. Eine zweite macht dieselbe Folge etwas später.",
+   "anders": "Stell dir eine Welle im Stadion vor. Erst gehen hier die Arme hoch, dann gleich daneben und danach weiter hinten.",
+   "warum": "Beide Gruppen tanzen dieselben Schritte. Fängt die zweite an, während die erste noch tanzt, siehst du zwei Teile des Tanzes auf einmal.",
+   "irrtum": "Muss jede Gruppe für einen Tanzkanon ganz andere Schritte erfinden?",
+   "richtig": "Für einen einfachen Kanon reicht eine gemeinsame Folge. Der Unterschied liegt im Startzeitpunkt.",
+   "probiere": "Die Folge ist Klatschen, Stampfen, Winken. Du machst bei jeder Zahl eine Bewegung. Du startest bei eins, die zweite Gruppe bei zwei. Was macht sie, wenn du winkst?",
+   "probe": "Bei drei winkst du schon. Die zweite Gruppe ist erst bei ihrer zweiten Bewegung und stampft.",
+   "begriffe": [
+    "Tanzkanon",
+    "Kanon tanzen",
+    "Kanon mit Schritten",
+    "Bewegungskanon",
+    "Zeitversetzt tanzen",
+    "Wie tanzt man einen Kanon?"
+   ],
+   "quelle": "Bundesamt für Sport BASPO · Choreografieren – Kanon",
+   "url": "https://www.mobilesport.ch/aktuell/choreografieren-dritter-schritt-kanon/",
+   "beleg": "In einem Tanzkanon erscheinen Bewegungen zeitlich versetzt. Eine sehr kurze Bewegung kann als Welle durch eine Reihe wandern.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "tanz-spiegel",
+    "tanz-hoehe"
+   ]
+  },
+  "fall": {
+   "frage": "Vier Kinder in einer Reihe wollen eine Welle zeigen. Jedes hebt einmal beide Arme und senkt sie wieder. Was passt dazu?",
+   "passend": "Sie beginnen kurz nacheinander.",
+   "andere": "Sie beginnen alle gleichzeitig.",
+   "tipp": "Stell dir vor, du verfolgst mit den Augen den höchsten Punkt der Welle.",
+   "grund": "Beginnt ein Kind nach dem anderen, wandert die Bewegung durch die Reihe. Bei einem gemeinsamen Start gehen alle Arme zur selben Zeit hoch."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Tanzideen",
+  "karte": {
+   "id": "tanz-hoehe",
+   "titel": "Bewegungen auf drei Höhen",
+   "frage": "Wie kann ich dieselbe Tanzbewegung auf drei Höhen zeigen?",
+   "kurz": "Behalte die Bewegung bei und zeige sie einmal weit unten, einmal in der Mitte und einmal weit oben.",
+   "anders": "Deine Hand ist ein Schmetterling. Sie fliegt in Kreisen über dem Gras, vor einer Blüte und hoch über deinem Kopf.",
+   "warum": "Das Publikum erkennt die Kreisform wieder. Es sieht aber auch, an welcher Stelle im Raum der Kreis auftaucht.",
+   "irrtum": "Muss ich für eine tiefe Bewegung immer langsamer tanzen?",
+   "richtig": "Die Höhe beschreibt den Ort der Bewegung. Das Tempo sagt, wie schnell du dich bewegst. Du kannst beides getrennt ändern.",
+   "probiere": "Stell dir drei gleich grosse Handkreise vor. Einer liegt über deinem Kopf, einer vor den Knien, einer vor der Brust. Ordne sie von unten nach oben.",
+   "probe": "Der Kreis vor den Knien kommt zuerst. Dann folgt der Kreis vor der Brust, zuletzt der über dem Kopf.",
+   "begriffe": [
+    "Tanzhöhe",
+    "Bewegungshöhe",
+    "Bewegung im Raum",
+    "Hoch und tief tanzen",
+    "Tanz auf drei Höhen",
+    "Wie ändere ich die Höhe einer Tanzbewegung?"
+   ],
+   "quelle": "Bundesamt für Sport BASPO · Choreografieren – Variation im Raum",
+   "url": "https://www.mobilesport.ch/aktuell/choreografieren-zweiter-schritt-variation-raum/",
+   "beleg": "Eine Tanzfolge lässt sich variieren, indem die Bewegung an eine andere Höhe im Raum angepasst wird, etwa nach unten oder oben.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "tanz-spiegel",
+    "tanz-kanon"
+   ]
+  },
+  "fall": {
+   "frage": "Du winkst vor der Brust. Nun soll sich nur die Höhe ändern. Welche Fortsetzung passt?",
+   "passend": "Im gleichen Tempo über dem Kopf winken.",
+   "andere": "Doppelt so schnell vor der Brust winken.",
+   "tipp": "Beachte getrennt, wo sich die Hand bewegt und wie lange das Winken dauert.",
+   "grund": "Über dem Kopf liegt die Bewegung höher. Bleibt die Hand vor der Brust und winkt schneller, ändert sich das Tempo."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Von der Wolle zum Stoff",
+  "karte": {
+   "id": "textil-spinnen",
+   "titel": "Aus Wolle wird Garn",
+   "frage": "Wie entsteht ein langer Faden aus lauter kurzen Wollfasern?",
+   "kurz": "Du ziehst einige Fasern aus der Wolle und drehst sie zusammen. Dabei kommen immer neue Fasern dazu.",
+   "anders": "Stell dir viele kurze Härchen vor. Das nächste beginnt schon, bevor das vorige endet. Gemeinsam bilden sie eine lange, gedrehte Schnur.",
+   "warum": "Die Drehung drückt die Fasern aneinander. Sie rutschen dann weniger leicht auseinander und halten auch ohne Knoten.",
+   "irrtum": "Muss man beim Spinnen jedes einzelne Wollhaar ans nächste knüpfen?",
+   "richtig": "Die Fasern überlappen sich. Durch das Verdrehen entsteht daraus ein zusammenhängender Faden.",
+   "probiere": "Lege in Gedanken zwei kurze Fasern erst Spitze an Spitze und dann ein Stück nebeneinander. Wann kannst du sie miteinander verdrehen?",
+   "probe": "Liegen sie ein Stück nebeneinander, lassen sie sich dort verdrehen. Spitze an Spitze fehlt der gemeinsame Abschnitt.",
+   "begriffe": [
+    "Wolle spinnen",
+    "Wollfasern",
+    "Garn spinnen",
+    "Spinnrad",
+    "Handspindel",
+    "Wie wird aus Wolle ein Faden?"
+   ],
+   "quelle": "Freilichtmuseum Hessenpark · Wollverarbeitung",
+   "url": "https://www.hessenpark.de/lexikon/handwerk/vorfuehrungen/wollverarbeitung/",
+   "beleg": "Vor dem Spinnen werden die Wollfasern gekämmt und geordnet. Durch Verdrehen entsteht daraus ein fester Faden ohne Knoten.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "textil-weben",
+    "textil-stricken"
+   ]
+  },
+  "fall": {
+   "frage": "Die Wolle ist gewaschen und gekämmt. Die Fasern liegen lose nebeneinander. Wie macht die Spinnerin daraus Garn?",
+   "passend": "Sie verdreht die Fasern miteinander.",
+   "andere": "Sie kämmt die Fasern erneut.",
+   "tipp": "Stell dir vor, du ziehst später vorsichtig an den Enden des Fadens. Was hält die Fasern beieinander?",
+   "grund": "Kämmen ordnet die Fasern. Erst beim Spinnen bekommen die Fasern durch die Drehung Halt aneinander."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Von der Wolle zum Stoff",
+  "karte": {
+   "id": "textil-weben",
+   "titel": "Drüber und drunter",
+   "frage": "Wie geht der Faden beim einfachen Weben durch die anderen Fäden?",
+   "kurz": "Bei der Leinwandbindung führt der Querfaden abwechselnd über und unter je einem gespannten Faden hindurch.",
+   "anders": "Denk an einen Delfin, der über ein Seil springt und unter dem nächsten hindurchtaucht. So bewegt sich der Querfaden zwischen den gespannten Fäden.",
+   "warum": "Die gespannten Fäden heissen Kette. Der Querfaden heisst Schuss. Weil er mal oben und mal unten liegt, greifen die Fäden ineinander.",
+   "irrtum": "Kann der Querfaden bei der Leinwandbindung einfach über allen Fäden liegen bleiben?",
+   "richtig": "Er muss nach jeder Kreuzung die Seite wechseln. Obenauf würde er lose über den anderen Fäden liegen.",
+   "probiere": "Dein Querfaden läuft über den ersten Faden, unter den zweiten und über den dritten. Wie geht es beim vierten und fünften weiter?",
+   "probe": "Er läuft unter den vierten und über den fünften. So wechselt die Lage bei jedem Faden.",
+   "begriffe": [
+    "Weben",
+    "Leinwandbindung",
+    "Kettfäden",
+    "Schussfaden",
+    "Webrahmen",
+    "Wie funktioniert das Weben?"
+   ],
+   "quelle": "Victoria and Albert Museum · An A–Z of Opus Anglicanum",
+   "url": "https://www.vam.ac.uk/articles/a-z-opus-anglicanum",
+   "beleg": "Beim einfachen Gewebe kreuzt der quer laufende Schuss die straff gehaltenen Kettfäden einzeln im Wechsel von oben und unten.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "textil-spinnen",
+    "textil-stricken"
+   ]
+  },
+  "fall": {
+   "frage": "Ein Papierstreifen beginnt unter dem ersten von fünf Bändern und wechselt nach jedem Band die Seite. Wo läuft er beim dritten Band?",
+   "passend": "Unter dem dritten Band.",
+   "andere": "Über dem dritten Band.",
+   "tipp": "Verfolge den Weg Band für Band. Stelle dir auch die Stelle am zweiten Band vor.",
+   "grund": "Nach dem Start unter dem ersten Band läuft der Streifen über das zweite. Beim dritten ist er wieder unten."
+  }
+ },
+ {
+  "bereich": "klang",
+  "thema": "Von der Wolle zum Stoff",
+  "karte": {
+   "id": "textil-stricken",
+   "titel": "Maschen im Schal",
+   "frage": "Wieso kann sich ein gestrickter Schal dehnen?",
+   "kurz": "Der Faden bildet viele Schlaufen. Diese Maschen greifen ineinander und können beim Ziehen ihre Form ändern.",
+   "anders": "Stell dir einen runden Fadenring vor. Du kannst ihn zu einem langen, schmalen Oval ziehen, ohne dass der Faden selbst länger wird.",
+   "warum": "In jeder Masche steckt ein gebogenes Stück Faden. Viele Maschen können sich gleichzeitig in die Länge ziehen. So gibt der Schal nach.",
+   "irrtum": "Besteht ein gestrickter Schal aus lauter geraden Fäden, die nur nebeneinanderliegen?",
+   "richtig": "Beim Stricken zieht man neue Schlaufen durch ältere. So hängen die Maschen zusammen.",
+   "probiere": "Stell dir eine runde Fadenschlaufe vor. Du ziehst sie nach oben und unten in die Länge. Wie ändert sich dabei der Abstand zwischen der linken und der rechten Seite?",
+   "probe": "Die Seiten rücken näher zusammen. Die Schlaufe wird länger und schmaler, obwohl der Faden gleich lang bleibt.",
+   "begriffe": [
+    "Stricken",
+    "Strickmaschen",
+    "Gestrick",
+    "Gestrickter Schal",
+    "Maschen stricken",
+    "Warum ist ein Strickpulli dehnbar?"
+   ],
+   "quelle": "Victoria and Albert Museum · How things are made – Knitting",
+   "url": "https://www.vam.ac.uk/blog/museum-life/how-things-are-made-knitting",
+   "beleg": "Beim Stricken entsteht aus ineinandergreifenden Garnschlaufen ein dehnbarer Stoff. Das geht auch mit den Fingern.",
+   "stand": "28.12.2026",
+   "weiter": [
+    "textil-spinnen",
+    "textil-weben"
+   ]
+  },
+  "fall": {
+   "frage": "Für eine Mütze ist die erste Reihe fertig gestrickt. Wie kommt die nächste Reihe dazu?",
+   "passend": "Neue Schlaufen greifen in die alten hinein.",
+   "andere": "Neue Schlaufen liegen lose daneben.",
+   "tipp": "Denke daran, was beim Anheben der Mütze mit der nächsten Reihe geschieht.",
+   "grund": "Die verbundenen Schlaufen halten die Reihen der Mütze zusammen. Lose Kreise würden beim Anheben auseinanderfallen."
+  }
+ }
+]

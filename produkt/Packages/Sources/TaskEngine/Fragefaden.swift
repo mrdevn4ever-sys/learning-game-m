@@ -10,7 +10,10 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
     /// Beide datierten Bestände werden getrennt versiegelt und zusammen
     /// nachgeschlagen. Jeder Themenkreis besteht aus drei verknüpften Karten.
     public static let fassung = "Wissen 2"
-    public var ausgabe: String { stand == "27.12.2026" ? "Wissen 1" : Self.fassung }
+    public var ausgabe: String {
+        if Wissensbibliothek.register[id]?.karte == self { return "Wissen 3" }
+        return stand == "27.12.2026" ? "Wissen 1" : Self.fassung
+    }
 
     public struct Thema: Sendable, Identifiable, Equatable {
         public let id, titel: String
@@ -61,11 +64,12 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         return benutzt.count == alle.count ? themen : []
     }
 
+    /// Versiegelter Doppelband. Die aktive Suche verwendet die gesamte Wissensbibliothek.
     public static let themen = ordnen(inhalt, bandZwei)
     public static let alle: [Self] = themen.flatMap(\.karten)
 
     public var verwandte: [Self] {
-        weiter.compactMap { id in Self.alle.first { $0.id == id } }
+        weiter.compactMap { Wissensbibliothek.nachID[$0] }
     }
 
     public var herkunft: String { "\(quelle) · \(ausgabe) · \(stand)" }
@@ -84,7 +88,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
             }
             if !werte[satz, default: []].contains(f) { werte[satz, default: []].append(f) }
         }
-        for karte in alle {
+        for karte in Wissensbibliothek.karten {
             for wort in karte.begriffe + [karte.titel] {
                 let wörter = Lernsuche.teile(wort)
                 if let erstes = wörter.first, ["warum", "wie", "was", "welche"].contains(erstes) {
@@ -193,7 +197,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         if let wert = fragen[satz] { return (wert, []) }
         if teile.count > 1 { return ([], vertippt(teile)) }
         guard ähnlich, (4...32).contains(satz.count) else { return ([], []) }
-        return ([], alle.filter { k in
+        return ([], Wissensbibliothek.karten.filter { k in
             k.begriffe.contains { wort in
                 let kürzel = Lernsuche.teile(wort).joined(separator: " ")
                 return !kürzel.contains(" ") && Lernsuche.ähnlich(kürzel, satz)
@@ -320,7 +324,9 @@ public struct Fragefaden: Sendable, Equatable {
             switch sicht {
             case .kurz: return k.kurz
             case .anders: return k.anders
-            case .warum: return k.frage + "\n\n" + k.warum
+            case .warum:
+                let kurz = Wissensbibliothek.register[k.id] == nil ? "" : k.kurz + "\n\n"
+                return k.frage + "\n\n" + kurz + k.warum
             case .irrtum: return k.irrtum + "\n\n" + k.richtig
             case .zeigen: return k.probiere
             }

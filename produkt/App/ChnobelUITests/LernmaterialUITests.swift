@@ -1812,6 +1812,37 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element(id, app).exists)
     }
 
+    @MainActor func testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        tippe("wissen-entdecken", app)
+        tippe("wissen-filter", app)
+        let region = app.buttons["Unterwegs in der Schweiz"]
+        XCTAssertTrue(region.waitForExistence(timeout: 8))
+        region.tap()
+        tippe("wissen-gruppe-luzern", app)
+        tippe("wissen-start-luzern-kapellbruecke", app)
+        let antwort = finde("wissen-text-warum", app).label
+        XCTAssertTrue(antwort.contains("Geschichte Luzerns"))
+        XCTAssertTrue(antwort.contains("Dachbalken"))
+        let quelle = finde("wissen-quelle", app).label
+        XCTAssertTrue(quelle.contains("Stadt Luzern") && quelle.contains("Wissen 3"))
+        XCTAssertFalse(quelle.contains("https"))
+        tippe("wissen-fall-start", app)
+        XCTAssertTrue(finde("wissen-fall", app).label.contains("Schulfest"))
+        tippe("wissen-fall-hilfe", app)
+        XCTAssertTrue(finde("wissen-fall-tipp", app).label.contains("Zeitpunkt"))
+        XCTAssertFalse(element("wissen-fall-antwort", app).exists)
+        tippe("wissen-fall-loesung", app)
+        XCTAssertEqual(finde("wissen-fall-antwort", app).label, "Welche Kinder am Start standen.")
+        tippe("wissen-fall-zu", app)
+        tippe("wissen-weiter-luzern-nadelwehr", app)
+        XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Wasser"))
+        XCTAssertFalse(element("wissen-fall-antwort", app).exists)
+        XCTAssertNotEqual(finde("wissen-quelle", app).label, quelle)
+    }
+
     @MainActor func testNeuesWissenMitBelegLesefensterUndThemenwechsel() {
         let app = start()
         tippe("lernreise-material", app)

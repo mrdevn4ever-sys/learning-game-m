@@ -13,6 +13,7 @@ struct LernsucheView: View {
     @State private var index: Lernsuche?
     @State private var geladen: String?
     @State private var frage = ""
+    @State private var wissensbereich = Wissensbibliothek.Bereich.alle
     @State private var faden: Fragefaden?
     @State private var bild: Bildfund?
     @State private var bildseite = BildfundView.Seite.wörter
@@ -197,7 +198,8 @@ struct LernsucheView: View {
         case .leer:
             Section {
                 DisclosureGroup("Fragen entdecken") {
-                    ForEach(Wissenskarte.themen) { thema in
+                    Themenwahl(bereich: $wissensbereich, ort: "wissen-filter")
+                    ForEach(Wissensbibliothek.themen(wissensbereich)) { thema in
                         DisclosureGroup {
                             ForEach(thema.karten) { karte in
                                 Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
@@ -836,15 +838,35 @@ private struct Fragewechsel: View {
     }
 }
 
+@MainActor
+private struct Themenwahl: View {
+    @Binding var bereich: Wissensbibliothek.Bereich
+    let ort: String
+
+    var body: some View {
+        Picker("Themenbereich", selection: $bereich) {
+            ForEach(Wissensbibliothek.Bereich.allCases) { b in
+                Text(b.rawValue).tag(b)
+            }
+        }
+        .pickerStyle(.menu)
+        .frame(minHeight: 44)
+        .accessibilityIdentifier(ort)
+    }
+}
+
 /// Nur im bereits authentisierten, zeitlich begrenzten Elternbericht.
 /// Die Adressen sind reiner Text und öffnen keinen Browser.
 @MainActor
 struct FragequellenView: View {
+    @State private var bereich = Wissensbibliothek.Bereich.alle
+
     var body: some View {
-        DisclosureGroup("Quellen der Fragehilfe · \(Wissenskarte.alle.count) Wissenskarten") {
+        DisclosureGroup("Quellen der Fragehilfe · \(Wissensbibliothek.karten.count) Wissenskarten") {
             Text("Hier stehen alle Karten, unabhängig von der Nutzung. Die Erklärungen, Beispiele und Aufgaben hat Chnobel für Kinder formuliert. Der Stand bezieht sich auf den Quellenabruf.")
                 .font(.callout)
-            ForEach(Wissenskarte.alle) { karte in
+            Themenwahl(bereich: $bereich, ort: "wissen-quellen-filter")
+            ForEach(Wissensbibliothek.themen(bereich).flatMap(\.karten)) { karte in
                 DisclosureGroup {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(karte.herkunft).font(.headline)
