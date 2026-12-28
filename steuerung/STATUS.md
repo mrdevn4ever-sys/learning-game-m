@@ -5,9 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Offline-Fragehilfe mit 60 Sachkarten am 28. Dezember 2026
+
+Aktueller Produktstand [8313352](https://github.com/mrdevn4ever-sys/learning-game-m/commit/831335256b70ad061fc4c084de6a36140b790d93). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+
+- [60 Sachkarten in 20 Themen](../docs/lehrplan/fragehilfe.md), 365 hinterlegte Suchformen und 120 Verweise. 36 zusätzliche Erklärungen samt Beispielen, Gegenbeispielen, Anwendung und Vergleich. Der Quellenhinweis ist in der Kinderansicht lesbar, die Webadressen stehen ausschliesslich als Text im geschützten Bericht.
+- Höfliche Einleitungen, Vorschlag vor einer Korrektur und Lesefenster in der Fragehilfe. Die Suchnormalisierung hatte «Blüte» und «blute» verwechselt. Bei vollständigen, hinterlegten Sachfragen wird der Umlaut jetzt gesondert geprüft. Zusätzliche Hilferufe beenden den bisherigen Bezug.
+- 288 und 432 offline geprüfte Folgen mit insgesamt 5’040 Eingaben. 1’008 Swift-Tests in 114 Suites lokal bestanden. Beide Testberichte abgeglichen. 367 Swift-Dateien statisch geprüft. 112 App-Werkzeugtests, 199 Lernwerkzeugtests, elf Geräte- und 26 TestFlight-Werkzeugtests bestanden. 47 ältere Lesestände und 276 synthetische Hefte abgeglichen. 1’281 Lehrplan-Teilbezüge je Kanton.
+- Die [Apple-Diagnose 52195553150](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52195553150) bindet 1’008 Pakettests, 39 Speicherfälle, fünf Tonprüfungen und 120 Oberflächenfälle an 8313352. [Geräteprüfung, unabhängige Prüfungen und verarbeiteter interner TestFlight-Build](BLOCKER.md) offen.
+
 ## Rückfragen und Lesen in kleinen Teilen am 28. Dezember 2026
 
-Aktueller Produktstand [87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87d7ec52373bde6372a0e5f31db0f919044cdf1a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87d7ec52373bde6372a0e5f31db0f919044cdf1a). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - Für die 147 Kurzaufgaben gibt es [294 Rückfragen](../docs/lehrplan/rueckfragen.md) mit Erklärung. Eigene Angaben, offene Fragen, bestätigte Wahl, Vorlesewunsch und Auslassen bleiben unterscheidbar. Die 285 kantonalen Wege wurden in zwei Versuchen mit beiden Fragen geprüft. Die technische Zweitwahl stimmte in allen 294 Fällen überein. 7’203 gezielte Änderungen wurden erkannt.
 - Das Lesefenster lässt sich an neun Stellen öffnen. Die Textteile behalten die ursprünglichen Zeichen. Grösse und Abstände sind getrennt wählbar. Ein unbekannter Zahlenwert löst einen Prüfhinweis aus, der den noch geschlossenen Tipp nicht verrät.

@@ -1,5 +1,13 @@
 # Blocker
 
+## Entwicklungsstand 8313352 am 28. Dezember 2026
+
+Die [Apple-Diagnose 52195553150](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52195553150) für [8313352](https://github.com/mrdevn4ever-sys/learning-game-m/commit/831335256b70ad061fc4c084de6a36140b790d93) enthält 164 noch offene native Fälle. Die gesonderte iPad-Probe umfasst die Schreibprobe, eine Rückfrage vor der Richtigstellung und den Quellenwechsel von Mars zu Saturn. Im [älteren Test 161211106168](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52135222134/job/161211106168) war die Rückmeldung nach dem Vergleich der vertauschten Buchstaben nicht sichtbar. Inzwischen löscht eine unveränderte Tastaturmeldung das Ergebnis nicht mehr und die App scrollt zur Rückmeldung. Die Bestätigung am Gerät für den aktuellen Stand fehlt. Frühere Laufzeitwarnungen und abgebrochene Bedienprüfungen bleiben nachzuprüfen.
+
+Die [60 Wissenskarten](../docs/lehrplan/fragehilfe.md) sind eine begrenzte, lokal hinterlegte Auswahl. Technische Tests mit festen Formulierungen belegen keine vollständige Beantwortung freier Fragen. Die pädagogische, fachliche und unabhängige Prüfung der Quellen, Rechte, Sicherheit, Zugänglichkeit und Datenverarbeitung bleibt offen.
+
+Die [13 Kriterien](../docs/lehrplan/abnahme.md) sind nicht gemeinsam erfüllt. Geschützte Signierung mit passender App-ID und App-Store-Connect-Zugang sind nicht bestätigt. Für 8313352 gibt es kein signiertes Archiv und keinen nachgewiesenen verarbeiteten internen TestFlight-Build. Keine externe Verteilung oder Veröffentlichung.
+
 ## Entwicklungsstand 87d7ec5 am 28. Dezember 2026
 
 Die [Apple-Diagnose 52194244812](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812) ist für [87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87d7ec52373bde6372a0e5f31db0f919044cdf1a) angefordert. Die 162 nativen Fälle dieser Fassung sind noch offen. Das Lesefenster ist mit grosser Schrift, VoiceOver, Tastatur, Schaltersteuerung und beiden Ausrichtungen zu prüfen. Beim Wechsel zwischen Kurzaufgabe und Rückfrage müssen die Fokusfolge, eine noch unbestätigte Wahl und die Rückkehr nach einer Pause am Gerät geprüft werden.
