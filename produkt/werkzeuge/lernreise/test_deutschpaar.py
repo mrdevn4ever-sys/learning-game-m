@@ -75,6 +75,26 @@ class DeutschpaarTests(unittest.TestCase):
             self.assertNotEqual(b["auftrag"], b["wechsel"])
         self.assertEqual(len(neu), 296)
 
+    def test_balken_und_sprechversuch(self):
+        register = {b["code"]: b for b in self.paare}
+        balken = register["D.2.B.1.g"]
+        for aufgabe, lösung, wert, marken in [
+            ("stoff", "weg", 5, ("Mai", "Juni", "Juli")),
+            ("stoff2", "vergleich", 2, ("Montag", "Mittwoch", "Freitag")),
+        ]:
+            for marke in marken:
+                fund = re.search(rf"{marke} (▰+)", balken[aufgabe])
+                self.assertIsNotNone(fund)
+                anzahl = len(fund[1]) * wert
+                self.assertIn(f"{marke} {anzahl}", balken[lösung])
+        self.assertIn("zehn Minuten", balken["stoff2"])
+        self.assertIn("fünf", balken["stoff2"])
+        drehen = register["D.3.B.1.d"]
+        self.assertIn("neun Sekunden", drehen["stoff2"])
+        self.assertIn("viereckige fünf", drehen["stoff2"])
+        self.assertIn("Kreis mit einer 9", drehen["vergleich"])
+        self.assertIn("Viereck mit einer 5", drehen["vergleich"])
+
     def test_lesbare_felder_und_getrennte_loesungen(self):
         for b in self.paare:
             with self.subTest(code=b["code"]):

@@ -1453,6 +1453,33 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("post-ende", app).exists)
     }
 
+    @MainActor func testDeutschpaarBearbeitenVergleichtErstNachFreigabe() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let stufe = app.buttons["3. Klasse"]
+        XCTAssertTrue(stufe.waitForExistence(timeout: 8))
+        stufe.tap()
+        tippe("lernreise-deutsch", app)
+        eingeben("station-suche", "D.4.A.1.e", app)
+        tippe("deutschpaar-katalog", app)
+        tippe("deutschpaar-D.4.A.1.e", app)
+        tippe("deutschpaar-start", app)
+        eingeben("deutschpaar-bearbeiten", "x", app)
+        XCTAssertTrue(finde("deutschpaar-zuruecksetzen", app).exists)
+        XCTAssertFalse(element("deutschpaar-bearbeitungshinweis", app).exists)
+        tippe("deutschpaar-zuruecksetzen", app)
+        XCTAssertTrue(element("deutschpaar-zuruecksetzen", app).waitForNonExistence(timeout: 8))
+        tippe("deutschpaar-offen", app)
+        XCTAssertFalse(element("deutschpaar-bearbeitungshinweis", app).exists)
+        tippe("deutschpaar-vergleich", app)
+        XCTAssertTrue(finde("deutschpaar-bearbeitungshinweis", app).label.contains("erste Fassung"))
+        tippe("deutschpaar-gelesen", app)
+        tippe("deutschpaar-wechsel", app)
+        XCTAssertTrue(element("deutschpaar-bearbeitungshinweis", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("deutschpaar-vorlage", app).label.contains("rote Hüte"))
+        XCTAssertTrue(finde("deutschpaar-bearbeiten", app).isEnabled)
+    }
+
     @MainActor func testDeutschpaarTrenntZweiHoerstueckeAuchBeimNeustart() {
         let app = start()
         tippe("lernreise-deutsch", app)
