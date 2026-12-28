@@ -183,17 +183,17 @@ struct TageszieleView: View {
     @State private var wiederholen = false
     @State private var auswahl: String?
     @State private var besuch: Besuch?
+    @State private var kurzweg: Tagesweg?
     @State private var beendet: Tagesheft.Kennung?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
     private enum Besuch: Identifiable {
-        case frage(Tagesweg), station(Tagesweg), übung(Tagesweg, Zielweg.Teil?), verlauf(Tagesweg)
+        case station(Tagesweg), übung(Tagesweg, Zielweg.Teil?), verlauf(Tagesweg)
         var id: String {
             switch self {
             case .übung(let w, let teil): "übung-" + w.id + "-" + (teil?.rawValue ?? "alle")
             case .verlauf(let w): "verlauf-" + w.id
-            case .frage(let w): "frage-" + w.id
             case .station(let w): "station-" + w.station.code
             }
         }
@@ -243,6 +243,18 @@ struct TageszieleView: View {
             auswahl = nil
         }
         .sheet(item: $besuch) { wahl in ziel(wahl) }
+        // Die Frage gehört zum gewählten Weg und bleibt vom neu berechneten
+        // Vorschlag sowie vom Lebenszyklus der Listenzelle unabhängig.
+        .fullScreenCover(item: $kurzweg) { w in
+            NavigationStack {
+                FreifrageView(frage: w.frage, ort: w.ort, protokoll: heft.freiheft,
+                              beschäftigt: beschäftigt, verfügbar: verfügbar && passt(w)) { id, schritt in
+                    guard phase == .active, verfügbar, !beschäftigt, passt(w),
+                          kurzweg == w, id.ort == w.ort, id.ziel == w.id else { return }
+                    senden(.freiversuchV1(id, schritt))
+                }
+            }
+        }
         .privacySensitive()
         .writingToolsBehavior(.disabled)
         .accessibilityHidden(phase != .active)
@@ -266,14 +278,6 @@ struct TageszieleView: View {
                 guard !beschäftigt, phase == .active, besuch?.id == wahl.id else { return }
                 senden(aktion)
             }
-        case .frage(let w):
-            NavigationStack {
-                FreifrageView(frage: w.frage, ort: w.ort, protokoll: heft.freiheft,
-                              beschäftigt: beschäftigt, verfügbar: verfügbar) { id, schritt in
-                    guard !beschäftigt, phase == .active, besuch?.id == wahl.id, id.ziel == w.id else { return }
-                    senden(.freiversuchV1(id, schritt))
-                }
-            }.interactiveDismissDisabled(beschäftigt)
         }
     }
 
@@ -351,6 +355,7 @@ struct TageszieleView: View {
             Text(w.frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("tag-ziel")
             Text(idee.grund).accessibilityIdentifier("tag-grund")
+            kurzaufgabe(w)
             if let kurz = idee.wiederaufnahme {
                 weiterüben(w, kurz)
             }
@@ -418,12 +423,52 @@ struct TageszieleView: View {
         .background(w.frage.fach.farbe.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
     }
 
+    private func passt(_ w: Tagesweg) -> Bool {
+        w.ort == heft.kanton && w.frage.klasse == heft.stufe && heft.fächer.contains(w.frage.fach)
+    }
+
+    private func kurzaufgabe(_ w: Tagesweg) -> some View {
+        let blatt = heft.freiheft.letztes(w.id, ort: w.ort)
+        let hinweis: String
+        if let blatt {
+            if blatt.fertig {
+                hinweis = "Abgeschlossen. Du kannst neu beginnen oder die letzte Lösung ansehen."
+            } else if blatt.klärung.offen != nil {
+                hinweis = "Deine Rückfrage ist noch offen."
+            } else if !blatt.abgaben.isEmpty {
+                hinweis = "Die Korrektur ist noch offen. Mach hier weiter."
+            } else {
+                hinweis = "Die Frage ist offen. Du kannst weiterarbeiten."
+            }
+        } else {
+            hinweis = "Schau zuerst, wie es geht. Du entscheidest, ob du die Frage öffnest."
+        }
+        return Button {
+            guard phase == .active, verfügbar, !beschäftigt, passt(w),
+                  besuch == nil, kurzweg == nil else { return }
+            auswahl = w.id
+            kurzweg = w
+        } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                Label("Selbst antworten · Kurzaufgabe", systemImage: "square.and.pencil")
+                    .font(.headline)
+                Text(hinweis).font(.callout)
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel("Selbst antworten · Kurzaufgabe")
+        .accessibilityValue(Text(hinweis))
+        .accessibilityIdentifier("tag-kurz")
+    }
+
     private func andereWege(_ w: Tagesweg) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
             Text("Zum selben Thema weiterlernen").font(.headline)
-            Button("Selbst antworten · Kurzaufgabe") { auswahl = w.id; besuch = .frage(w) }
-                .frame(minHeight: 44).accessibilityIdentifier("tag-kurz")
             Text(w.verbindung)
             Button { auswahl = w.id; besuch = .station(w) } label: {
                 Label(w.station.titel, systemImage: w.station.fach.symbol)
@@ -457,6 +502,7 @@ struct TageszieleView: View {
                 }
                 Button("Zur Themenwahl") { beendet = nil }.frame(minHeight: 44)
                     .accessibilityIdentifier("tag-liste")
+                kurzaufgabe(b.weg)
                 andereWege(b.weg)
             }.frame(maxWidth: 680, alignment: .leading).padding()
         }

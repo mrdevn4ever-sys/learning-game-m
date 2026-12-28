@@ -60,7 +60,7 @@ struct LernreiseView: View {
         ende()
     }
     private enum Laden { case start, bereit, beschädigt, fehler }
-    private enum Fokus: Hashable { case titel, tipp, antwort }
+    private enum Fokus: Hashable { case titel, profil, fächer, tipp, antwort }
     @State private var heft = Lernreise()
     @State private var schreibort: Reisespeicher?
     @State private var status = Laden.start
@@ -113,6 +113,7 @@ struct LernreiseView: View {
     @State private var freifrage: Freifrage?
     @State private var jahresauftrag: Jahresauftrag?
     @State private var beschäftigt = false
+    @State private var profilwechsel = false
     @State private var meldung = ""
     @State private var meldungZeigen = false
     @State private var posten = [Berichtsposten]()
@@ -141,7 +142,7 @@ struct LernreiseView: View {
         return .ziel
     }
 
-    private var reiseinhalt: some View {
+    private func reiseinhalt(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             switch status {
             case .start:
@@ -160,7 +161,7 @@ struct LernreiseView: View {
                     if let karte = runde.karte { aufgabe(runde, karte) }
                     else { ziel(runde) }
                 } else {
-                    auswahl
+                    auswahl(scroll)
                 }
             case .beschädigt, .fehler:
                 Label("Lernreise nicht verfügbar", systemImage: "exclamationmark.triangle")
@@ -190,7 +191,7 @@ struct LernreiseView: View {
     private var rollen: some View {
         ScrollViewReader { scroll in
             ScrollView {
-                reiseinhalt
+                reiseinhalt(scroll)
             }
             .onChange(of: seite) {
                 stoppen()
@@ -686,11 +687,18 @@ struct LernreiseView: View {
         }
     }
 
+    private var klassenangabe: String { "\(heft.kanton.rawValue) · \(heft.stufe). Klasse" }
+
     private var fachangebote: some View {
-        Group {
+        let fächer = heft.fächer
+        return Group {
             abschnitt("Fächer und Themen", "square.grid.2x2")
+                .accessibilityValue(Text(klassenangabe))
+                .accessibilityIdentifier("lernreise-fachbereich")
+                .accessibilityFocused($fokus, equals: .fächer)
+                .id(Fokus.fächer)
             Reiseraster(gross: schrift.isAccessibilitySize) {
-                ForEach(Stationsfach.allCases.filter { heft.fächer.contains($0.fach) }) { f in
+                ForEach(Stationsfach.allCases.filter { fächer.contains($0.fach) }) { f in
                     angebot(f.name, f.fach.symbol, f.taste, farbe: f.fach.farbe) {
                         stationen = f
                     }
@@ -770,17 +778,28 @@ struct LernreiseView: View {
         }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
     }
 
-    private var auswahl: some View {
+    private func auswahl(_ scroll: ScrollViewProxy) -> some View {
         Group {
             Label("Wohin geht die Reise?", systemImage: "map.fill").font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: .titel)
             starttipps
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 18) { einstellungen }.fixedSize(horizontal: true, vertical: false)
-                VStack(alignment: .leading) { einstellungen }
+                HStack(spacing: 18) { einstellungen(scroll) }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading) { einstellungen(scroll) }
+            }
+            if profilwechsel {
+                ProgressView("Die Auswahl wird gespeichert …")
+                    .accessibilityIdentifier("lernreise-profilwechsel")
             }
             Text(sprachen).font(.callout).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityValue(Text(klassenangabe))
                 .accessibilityIdentifier("lernreise-sprachen")
+                .accessibilityFocused($fokus, equals: .profil)
+                .onChange(of: klassenangabe) {
+                    // Erst der bestätigte Heftstand ändert den Hinweis.
+                    if phase == .active && sichtbar { fokus = .profil }
+                }
             direkt
             Weiterwahl(stellen: heft.weiterlernen, öffnen: weiter)
                 .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
@@ -1157,10 +1176,11 @@ struct LernreiseView: View {
                                       : "Französisch · Englisch ab der 5. Klasse"
     }
 
-    @ViewBuilder private var einstellungen: some View {
+    @ViewBuilder private func einstellungen(_ scroll: ScrollViewProxy) -> some View {
         Menu {
             ForEach(Reisekanton.allCases, id: \.self) { ort in
                 Button(ort.rawValue) { ändern(.profil(ort, heft.stufe)) }
+                    .accessibilityAddTraits(heft.kanton == ort ? .isSelected : [])
             }
         } label: {
             Label(heft.kanton.rawValue, systemImage: "mappin.and.ellipse").frame(minHeight: 44)
@@ -1169,11 +1189,25 @@ struct LernreiseView: View {
         Menu {
             ForEach(1...6, id: \.self) { stufe in
                 Button("\(stufe). Klasse") { ändern(.profil(heft.kanton, stufe)) }
+                    .accessibilityAddTraits(heft.stufe == stufe ? .isSelected : [])
             }
         } label: {
             Label("\(heft.stufe). Klasse", systemImage: "graduationcap.fill").frame(minHeight: 44)
         }
         .buttonStyle(.bordered).accessibilityIdentifier("lernreise-klasse")
+        Button {
+            guard phase == .active, !beschäftigt, status == .bereit, sitzung == nil else { return }
+            stoppen()
+            scroll.scrollTo(Fokus.fächer, anchor: .top)
+            fokus = .fächer
+        } label: {
+            Label("Zu den Fächern", systemImage: "square.grid.2x2")
+                .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityValue(Text(klassenangabe))
+        .accessibilityIdentifier("lernreise-zu-faechern")
     }
 
     private func fachKnopf(_ fach: Reisefach) -> some View {
@@ -1478,10 +1512,17 @@ struct LernreiseView: View {
         // Auch die Übernahme aus dem Schreibblatt führt über diesen Weg.
         // Eine ungültige oder bereits gewählte Antwort unterbricht nichts.
         if case .wählen = aktion { stoppen() }
+        if case .profil = aktion {
+            stoppen()
+            profilwechsel = true
+        }
         if let ton { kartenton.vormerken(ton.0) }
         beschäftigt = true
         Task { @MainActor [neu] in
-            defer { beschäftigt = false }
+            defer {
+                profilwechsel = false
+                beschäftigt = false
+            }
             do {
                 try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
                 heft = neu

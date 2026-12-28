@@ -802,6 +802,32 @@ struct FreifrageView: View {
     @Environment(\.scenePhase) private var phase
     @State private var übung = Freiheft()
     @State private var rückblick: Freiheft.Kennung?
+    @State private var offen: Freiheft.Kennung?
+    @State private var verlassen: Wechsel?
+    @AccessibilityFocusState private var startfokus: Bool
+
+    private enum Wechsel { case schliessen, wiederholen }
+
+    private var hatEntwurf: Bool {
+        guard let offen else { return false }
+        return offen == buch.letztes(frage.id, ort: ort)?.id
+    }
+
+    private func wechseln(_ ziel: Wechsel) {
+        guard !beschäftigt, phase == .active else { return }
+        if hatEntwurf { verlassen = ziel }
+        else { ausführen(ziel) }
+    }
+
+    private func ausführen(_ ziel: Wechsel) {
+        guard !beschäftigt, phase == .active else { return }
+        switch ziel {
+        case .schliessen: schliessen()
+        case .wiederholen:
+            guard buch.letztes(frage.id, ort: ort)?.fertig == true else { return }
+            senden(buch.nächste(frage.id, ort: ort), .beginnen)
+        }
+    }
 
     static func zuhause(_ f: Freifrage, ort: Reisekanton) -> Self {
         Self(frage: f, ort: ort, protokoll: nil, beschäftigt: false, verfügbar: true, speichern: { _, _ in })
@@ -810,7 +836,12 @@ struct FreifrageView: View {
     private var buch: Freiheft { protokoll ?? übung }
 
     private func senden(_ id: Freiheft.Kennung, _ schritt: Freiheft.Schritt) {
-        guard verfügbar, !beschäftigt, phase == .active else { return }
+        guard verfügbar, !beschäftigt, phase == .active, id.ort == ort, id.ziel == frage.id else { return }
+        if schritt == .beginnen {
+            guard id == buch.nächste(frage.id, ort: ort), buch.letztes(frage.id, ort: ort)?.fertig != false else { return }
+        } else {
+            guard id == buch.letztes(frage.id, ort: ort)?.id else { return }
+        }
         switch schritt {
         case .abgeben, .vergleichen: rückblick = id
         default: break
@@ -824,7 +855,7 @@ struct FreifrageView: View {
 
     private var wiederholen: some View {
         Button {
-            senden(buch.nächste(frage.id, ort: ort), .beginnen)
+            wechseln(.wiederholen)
         } label: {
             Label("Dieselbe Frage wiederholen", systemImage: "arrow.counterclockwise").frame(minHeight: 44)
         }
@@ -838,6 +869,8 @@ struct FreifrageView: View {
                 Label("\(frage.fach.titel) · \(frage.klasse). Klasse", systemImage: frage.fach.symbol)
                     .font(.headline)
                 Text(frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("frei-titel")
+                    .accessibilityFocused($startfokus)
                 if !verfügbar {
                     Text("Das Heft ist gesperrt. Schliesse diese Aufgabe und öffne die Lernreise neu. Der letzte Schritt ist nicht bestätigt.")
                         .accessibilityIdentifier("frei-fehler")
@@ -857,7 +890,7 @@ struct FreifrageView: View {
                         }
                         .accessibilityIdentifier("frei-rueckblick")
                     } else {
-                        Freiarbeit(blatt: b, beschäftigt: beschäftigt) { senden(b.id, $0) }
+                        Freiarbeit(blatt: b, beschäftigt: beschäftigt, offen: $offen) { senden(b.id, $0) }
                         if b.fertig {
                             Divider()
                             Text(buch.hinweis(frage.id, ort: ort))
@@ -866,13 +899,19 @@ struct FreifrageView: View {
                     }
                 } else {
                     Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
+                        .accessibilityIdentifier("frei-einstieg")
                     Text(protokoll == nil
                          ? "Beim Zurückgehen endet die Übung. Sie bleibt ausserhalb deines Hausblatts und Reisebuchs."
                          : "Das Heft merkt sich den Beginn, die Hilfen und das Ergebnis. Dein Text und deine Zeichnung verschwinden beim Schliessen.")
                         .font(.callout)
                     Button { senden(buch.nächste(frage.id, ort: ort), .beginnen) } label: {
-                        Label("Aufgabe öffnen", systemImage: "pencil").frame(minHeight: 44)
-                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("frei-start")
+                        Label("Aufgabe öffnen", systemImage: "pencil")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("frei-start")
+                    .accessibilityHint("Zeigt dir zuerst die Frage. Deine Antwort prüfst du danach selbst mit der Prüftaste.")
                 }
             }
             .disabled(beschäftigt || phase != .active)
@@ -882,18 +921,34 @@ struct FreifrageView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Selbst antworten")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(protokoll == nil && hatEntwurf)
         .toolbar {
             if protokoll != nil {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Schliessen") { schliessen() }
+                    Button("Schliessen") { wechseln(.schliessen) }
                         .disabled(beschäftigt).accessibilityIdentifier("frei-schliessen")
                 }
             } else {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Zur Themenliste") { schliessen() }
+                    Button("Zur Themenliste") { wechseln(.schliessen) }
                         .disabled(beschäftigt).accessibilityIdentifier("frei-themen")
                 }
             }
+        }
+        .interactiveDismissDisabled(beschäftigt || hatEntwurf)
+        .onAppear { startfokus = true }
+        .onChange(of: buch.letztes(frage.id, ort: ort)?.id) {
+            verlassen = nil
+            offen = nil
+        }
+        .onChange(of: phase) { if phase != .active { verlassen = nil } }
+        .alert("Offene Eingaben verwerfen?", isPresented: Binding(
+            get: { verlassen != nil }, set: { if !$0 { verlassen = nil } }
+        ), presenting: verlassen) { ziel in
+            Button("Weiterarbeiten", role: .cancel) { verlassen = nil }
+            Button("Verwerfen", role: .destructive) { ausführen(ziel) }
+        } message: { _ in
+            Text("Deine Eingaben und Skizzen auf diesem Blatt gehen dabei verloren.")
         }
         .writingToolsBehavior(.disabled)
         .privacySensitive()
@@ -906,6 +961,7 @@ struct FreifrageView: View {
 private struct Freiarbeit: View {
     let blatt: Freiheft.Blatt
     let beschäftigt: Bool
+    @Binding var offen: Freiheft.Kennung?
     let senden: (Freiheft.Schritt) -> Void
     @Environment(\.scenePhase) private var phase
     @State private var text = ""
@@ -924,6 +980,13 @@ private struct Freiarbeit: View {
 
     private enum Ziel: Hashable { case auskunft, rückblick, tipp, beispiel, vergleich, formtipp }
     private var f: Freifrage { blatt.frage }
+
+    // Nur die Blattkennung geht an die Navigation. Auch vollständig
+    // zurückgenommene Striche lassen sich hier noch wiederherstellen.
+    private var hatEntwurf: Bool {
+        !text.isEmpty || !notiz.text.isEmpty || notiz.skizze.kannZurück || notiz.skizze.kannVor ||
+        !zweiterWeg.text.isEmpty || zweiterWeg.skizze.kannZurück || zweiterWeg.skizze.kannVor
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -977,6 +1040,10 @@ private struct Freiarbeit: View {
             if phase == .active, runde.gilt(auf: blatt) {
                 FormbeispielView(runde: runde)
             }
+        }
+        .onChange(of: hatEntwurf) {
+            if hatEntwurf { offen = blatt.id }
+            else if offen == blatt.id { offen = nil }
         }
         .onChange(of: blatt.formhinweis) {
             if phase == .active && blatt.formhinweis && formhinweis != nil { fokus = .formtipp }

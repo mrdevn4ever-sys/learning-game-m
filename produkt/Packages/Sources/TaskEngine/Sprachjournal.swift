@@ -55,11 +55,63 @@ public struct Sprachjournal: Equatable, Sendable {
         let code: String
         let richtung: Richtung
     }
-    private var karte = [Schlüssel: Int]()
+    /// Nur aus dem Ereignisverlauf abgeleitet. Ein Zusatzversuch füllt
+    /// das Journal, darf aber einen bestehenden Termin nicht hinausschieben.
+    public struct Termin: Equatable, Sendable {
+        public enum Anlass: Sendable { case erster, wiederholt, beibehalten, vorgezogen }
+        public let ab: Int64
+        public let bald: Bool
+        public let anlass: Anlass
+        fileprivate let anfang, index: Int
+
+        public var hinweis: String {
+            switch anlass {
+            case .beibehalten:
+                "Du hast vor dem Termin geübt. Die geplante Wiederholung bleibt."
+            case .vorgezogen:
+                "Die Wiederholung rückt vor. Versuch es morgen wieder."
+            case .erster, .wiederholt:
+                bald ? "Versuch es morgen wieder." : "Wiederhole nach drei Tagen."
+            }
+        }
+    }
+
+    private var karte = [Schlüssel: Termin]()
+
+    private func planen(_ alt: Termin?, start: Int, zeit: Int64, bald: Bool) -> Termin {
+        let i = einträge.count
+        let ab = zeit + (bald ? 86_400 : 259_200)
+        let beginn = start == i ? zeit : einträge[start].zeit
+        guard let alt, alt.anfang >= zeitgrenze, alt.ab <= 253_402_300_799,
+              einträge[alt.anfang].zeit > 0, beginn >= einträge[alt.index].zeit,
+              zeit >= zuletzt, beginn > 0 else {
+            return Termin(ab: ab, bald: bald, anlass: .erster, anfang: start, index: i)
+        }
+        if beginn >= alt.ab {
+            return Termin(ab: ab, bald: bald, anlass: .wiederholt, anfang: start, index: i)
+        }
+        return Termin(ab: min(ab, alt.ab), bald: bald || alt.bald,
+                      anlass: ab < alt.ab ? .vorgezogen : .beibehalten, anfang: start, index: i)
+    }
+
+    private func gültig(_ t: Termin?, jetzt: Int64) -> Termin? {
+        guard let t, (1...253_402_300_799).contains(jetzt), jetzt >= zuletzt,
+              t.anfang >= zeitgrenze, einträge[t.anfang].zeit > 0,
+              jetzt >= einträge[t.index].zeit, t.ab <= 253_402_300_799 else { return nil }
+        return t
+    }
+
+    private func einordnen(_ t: Termin, jetzt: Int64) -> Stationsjournal.Stand {
+        guard let t = gültig(t, jetzt: jetzt) else { return .zeitUnklar }
+        if jetzt >= t.ab { return .fällig }
+        return t.bald ? .nochmals : .warten(t.ab)
+    }
+
     private struct Satzspur: Equatable, Sendable {
         let nummer, index, anfang: Int
         let letzter: Satzrunde.Versuch
         let bald: Bool
+        let termin: Termin?
     }
     private var sätze = [String: Satzspur]()
     private var zeitgrenze = 0
@@ -79,7 +131,8 @@ public struct Sprachjournal: Equatable, Sendable {
                   ort.fächer(stufe: klasse).contains(s.fach) else { return false }
             text += "\(s.fach.titel) · \(code) · Wortkarte aus Klasse \(s.klasse)\n"
             text += richtung.titel + " · " + richtung.aufgabe(s) + " → " + richtung.erwartung(s) + "\n" + stand.text
-            karte[Schlüssel(code: code, richtung: richtung)] = einträge.count
+            let k = Schlüssel(code: code, richtung: richtung)
+            karte[k] = planen(karte[k], start: einträge.count, zeit: zeit, bald: stand != .gleich)
         case .satzV1(let code, let nr, let v):
             guard let s = Lernstation.finden(code), s.fremdsprache, s.kanton == ort, s.klasse <= klasse,
                   ort.fächer(stufe: klasse).contains(s.fach), let b = Satzbau.finden(code),
@@ -89,7 +142,11 @@ public struct Sprachjournal: Equatable, Sendable {
             let i = einträge.count
             let start = zweiter ? (sätze[code]?.index ?? i) : i
             let bald = v.kurzerAbstand || (zweiter && (v.teileGesehen || sätze[code]?.bald == true))
-            sätze[code] = Satzspur(nummer: nr, index: i, anfang: start, letzter: v, bald: bald)
+            // Während Satz 2 offen ist, bleibt der vorherige Termin intern
+            // verfügbar. Erst ein vollständig beendetes Paar setzt einen neuen.
+            let vorher = sätze[code]?.termin
+            let frist = zweiter ? planen(vorher, start: start, zeit: zeit, bald: bald) : vorher
+            sätze[code] = Satzspur(nummer: nr, index: i, anfang: start, letzter: v, bald: bald, termin: frist)
             text += "\(s.fach.titel) · \(code) · Satzbau aus Klasse \(s.klasse) · Runde \((nr + 1) / 2)\n"
             text += "Satz \(zweiter ? 2 : 1) · " + b.teile(zweiter: zweiter).joined(separator: " ") + "\n"
             text += v.bericht + " Der Vergleich betrifft nur das gezeigte Beispiel. Andere Formulierungen bleiben offen."
@@ -130,13 +187,13 @@ public struct Sprachjournal: Equatable, Sendable {
     public func satzstand(_ s: Lernstation, jetzt: Int64) -> Stationsjournal.Stand {
         guard let spur = sätze[s.code] else { return .neu }
         if !spur.nummer.isMultiple(of: 2) { return .offen }
-        let ende = einträge[spur.index].zeit
-        let ab = ende + (spur.bald ? 86_400 : 259_200)
-        guard (1...253_402_300_799).contains(jetzt), jetzt >= zuletzt, jetzt >= ende,
-              spur.anfang >= zeitgrenze, einträge[spur.anfang].zeit > 0, ab <= 253_402_300_799
-        else { return .zeitUnklar }
-        if jetzt >= ab { return .fällig }
-        return spur.bald ? .nochmals : .warten(ab)
+        guard let t = spur.termin else { return .zeitUnklar }
+        return einordnen(t, jetzt: jetzt)
+    }
+
+    public func satztermin(_ s: Lernstation, jetzt: Int64) -> Termin? {
+        guard let spur = sätze[s.code], spur.nummer.isMultiple(of: 2) else { return nil }
+        return gültig(spur.termin, jetzt: jetzt)
     }
 
     public func satzfolge(_ liste: [Lernstation], jetzt: Int64) -> [Lernstation] {
@@ -161,14 +218,12 @@ public struct Sprachjournal: Equatable, Sendable {
     }
 
     public func stand(_ s: Lernstation, _ richtung: Richtung, jetzt: Int64) -> Stationsjournal.Stand {
-        guard let i = karte[Schlüssel(code: s.code, richtung: richtung)] else { return .neu }
-        let e = einträge[i]
-        guard (1...253_402_300_799).contains(jetzt), i >= zeitgrenze, jetzt >= zuletzt, e.zeit > 0,
-              case .karte(_, _, let wert) = e.inhalt else { return .zeitUnklar }
-        let ab = e.zeit + (wert == .gleich ? 259_200 : 86_400)
-        guard ab <= 253_402_300_799 else { return .zeitUnklar }
-        if jetzt >= ab { return .fällig }
-        return wert == .gleich ? .warten(ab) : .nochmals
+        guard let t = karte[Schlüssel(code: s.code, richtung: richtung)] else { return .neu }
+        return einordnen(t, jetzt: jetzt)
+    }
+
+    public func worttermin(_ s: Lernstation, _ richtung: Richtung, jetzt: Int64) -> Termin? {
+        gültig(karte[Schlüssel(code: s.code, richtung: richtung)], jetzt: jetzt)
     }
 
     public func sortieren(_ liste: [Lernstation], _ richtung: Richtung, jetzt: Int64) -> [Lernstation] {
@@ -181,7 +236,7 @@ public struct Sprachjournal: Equatable, Sendable {
             default: 4
             }
         }
-        func platz(_ s: Lernstation) -> Int { karte[Schlüssel(code: s.code, richtung: richtung)] ?? -1 }
+        func platz(_ s: Lernstation) -> Int { karte[Schlüssel(code: s.code, richtung: richtung)]?.index ?? -1 }
         return liste.sorted {
             (rang($0), platz($0), $0.klasse, $0.code) < (rang($1), platz($1), $1.klasse, $1.code)
         }
