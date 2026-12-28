@@ -68,6 +68,10 @@ struct LesartenTests {
     @Test func bruchUndGanzeGruppenSindGetrennteFragen() throws {
         let b = try rechnung("Was ist 1/2?")
         #expect(b.lesart == .bruch)
+        #expect(Lernsuche.Rechenweg.brauchtAuswahl(" 1/2 "))
+        #expect(Lernsuche.Rechenweg.brauchtAuswahl("12:30"))
+        #expect(!Lernsuche.Rechenweg.brauchtAuswahl("12 ÷ 30"))
+        #expect(!Lernsuche.Rechenweg.brauchtAuswahl("Zu lang " + String(repeating: "1", count: 601)))
         #expect(b.original == "1/2")
         #expect(b.andereErklärung?.contains("0,5") == true)
         for text in ["0,5", "0.50", "2/4", "2 / 4", "1/2", "500/1000"] {

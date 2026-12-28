@@ -762,6 +762,11 @@ extension Lernsuche {
         }
         public let lesart: Lesart?
 
+        public static func brauchtAuswahl(_ text: String) -> Bool {
+            guard text.utf8.count <= 600, text.count <= 160 else { return false }
+            return Self(text.trimmingCharacters(in: .whitespacesAndNewlines))?.lesart != nil
+        }
+
         public var original: String {
             switch lesart {
             case .zeit: Matheatelier.Format.uhrzeit.zeigen(a * 60 + b)

@@ -76,7 +76,7 @@ struct LernsucheView: View {
             }
             .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityIdentifier("lernsuche-suchen")
-            if let zahl = Zahlenhilfe(frage) {
+            if let zahl = Zahlenhilfe(frage), !Lernsuche.Rechenweg.brauchtAuswahl(frage) {
                 NavigationLink {
                     ZahlenhilfeView(start: zahl.aufgabe)
                 } label: {
@@ -587,12 +587,14 @@ private struct Rechenlesart: View {
 
     var body: some View {
         if let lesart = weg.lesart {
-            Section("Wie meinst du das?") {
+            Section("Was möchtest du wissen?") {
                 Text(weg.original).font(.title.bold()).id("rechnung-start")
                 Button(lesart == .bruch ? "Einen Bruch verstehen" : "Eine Uhrzeit lesen") { wählen(false) }
+                    .frame(minHeight: 44)
                     .accessibilityAddTraits(division == false ? .isSelected : [])
                     .accessibilityIdentifier("lernsuche-andere-art")
                 Button("In ganze Gruppen teilen und den Rest bestimmen") { wählen(true) }
+                    .frame(minHeight: 44)
                     .accessibilityAddTraits(division == true ? .isSelected : [])
                     .accessibilityIdentifier("lernsuche-restwahl")
             }.buttonStyle(.borderless)
