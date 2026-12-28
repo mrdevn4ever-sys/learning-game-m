@@ -347,8 +347,8 @@ private struct Jahresliste: View {
                     Text(b.ergebnis).font(.callout)
                         .accessibilityIdentifier("jahr-stand-" + a.bezug)
                     if let note = b.angabe { Text("Dein Vergleich · " + note.text) }
-                    if let termin = mappe.empfehlung(b.id) {
-                        let jetzt = Int64(Date().timeIntervalSince1970)
+                    let jetzt = Int64(Date().timeIntervalSince1970)
+                    if let termin = mappe.empfehlung(b.id, jetzt: jetzt) {
                         if let ab = mappe.termin(b.id, jetzt: jetzt), ab > jetzt {
                             Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(ab))
                                 .formatted(date: .abbreviated, time: .standard)).font(.callout)
@@ -433,6 +433,7 @@ struct JahresblattView: View {
     @State private var generation = UUID()
     @State private var entwurf = Lernnotiz()
     @State private var später = Lernnotiz()
+    @State private var rückschauOffen = false
     @State private var rückfrage = false
     @State private var hinweisOffen = false
     @State private var lösungOffen = false
@@ -477,6 +478,7 @@ struct JahresblattView: View {
                     anhalten()
                     scroll.scrollTo("jahr-oben", anchor: .top)
                     titelFokus = true
+                    rückschauOffen = false
                     rückfrage = false
                     hinweisOffen = false
                     lösungOffen = false
@@ -678,6 +680,7 @@ struct JahresblattView: View {
         Text(b.vorschlag)
         hören(b.vorschlag)
         pauseAnzeigen(b)
+        rückschau(b)
         kleineFrage(b)
         Text("Du kannst schliessen und wiederkommen. Beim Schliessen verschwinden Text und Zeichnung.")
         Button("Pause machen") { schliessen() }.frame(minHeight: 44)
@@ -711,6 +714,42 @@ struct JahresblattView: View {
                 }
             }
         }
+    }
+
+    private func rückschau(_ b: Jahresmappe.Blatt) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                anhalten()
+                rückschauOffen.toggle()
+            } label: {
+                Label(rückschauOffen ? "Rückschau schliessen" : "Kontrollfrage und Prüfpunkt anschauen",
+                      systemImage: rückschauOffen ? "chevron.up" : "book")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("jahr-rueckschau")
+            if rückschauOffen {
+                Text("Dein Prüfpunkt").font(.headline)
+                Text(aufgabe.kriterium).accessibilityIdentifier("jahr-rueckschau-ziel")
+                hören(aufgabe.kriterium)
+                Text(aufgabe.frage).font(.headline)
+                hören(aufgabe.frage)
+                jahresbilder(.wählen)
+                ForEach(aufgabe.antworten.indices, id: \.self) { i in
+                    let gewählt = b.wahl == i
+                    let passt = i == aufgabe.richtig
+                    let beschriftung = gewählt
+                        ? (passt ? "Deine Wahl passt." : "Deine Wahl passt noch nicht.")
+                        : (passt ? "Diese Antwort passt." : "Die andere Antwort")
+                    Text(beschriftung).font(.callout.bold())
+                        .accessibilityIdentifier("jahr-rueckschau-wahl-\(i)")
+                    Text(aufgabe.antworten[i]).environment(\.locale, aufgabe.antwortsprache.sprachort)
+                        .accessibilityIdentifier("jahr-rueckschau-antwort-\(i)")
+                    if aufgabe.antwortsprache == .deutsch { hören(aufgabe.antworten[i]) }
+                    else { fremdHören(aufgabe.antworten[i]) }
+                }
+                Text(aufgabe.grund).accessibilityIdentifier("jahr-rueckschau-grund")
+                hören(aufgabe.grund)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder private func kleineFrage(_ b: Jahresmappe.Blatt) -> some View {

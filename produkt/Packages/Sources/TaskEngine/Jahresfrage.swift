@@ -15,8 +15,8 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Male so viele Punkte, wie noch Platz haben.",
             beispiel: "6 kommen ins Feld, 2 bleiben auf dem Tisch. 6 und 2 sind wieder 8."),
         "mathematik-2-praxis-v1": .init(
-            frage: "Du öffnest eine von drei vollen Zehnerschachteln. Daneben lagen schon 4 Stifte. Was liegt jetzt vor dir?",
-            hinweis: "Lege die zehn Stifte zur einzelnen Vierergruppe.",
+            frage: "Du hast drei Schachteln mit je 10 Stiften und 4 lose Stifte. Leere eine Schachtel aus. Wie viele volle Schachteln und lose Stifte hast du jetzt?",
+            hinweis: "Lege die Stifte aus der Schachtel zu den 4 losen Stiften.",
             beispiel: "2 volle Schachteln und 14 lose Stifte ergeben dieselben 34 Stifte."),
         "mathematik-3-praxis-v1": .init(
             frage: "18 Fotos kommen zu je 3 in eine Reihe. Was bedeutet die 6 hier?",
@@ -44,7 +44,7 @@ public struct Jahresfrage: Equatable, Sendable {
             beispiel: "Die rote Blüte passt zum roten Blatt und zur weissen Blüte."),
         "nmg-2-praxis-v1": .init(
             frage: "Ein Foto zeigt einen nassen Schirm auf dem Boden. Weisst du sicher, ob es gerade regnet?",
-            hinweis: "Welche Stelle auf dem Foto zeigt das Wetter draussen?",
+            hinweis: "Zeigt dir der nasse Schirm, wann er nass geworden ist?",
             beispiel: "Sicher sehe ich den nassen Schirm. Er könnte schon vor einer Stunde nass geworden sein."),
         "nmg-3-praxis-v1": .init(
             frage: "Ein Strich ist drei Kästchen lang, ein anderer vier. Wann ist der zweite sicher länger?",
@@ -87,7 +87,7 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Wer wurde gefragt und wer fehlt?",
             beispiel: "80 Prozent der Befragten im Chor sagten Ja. Über die anderen Menschen der Schule weiss ich zu wenig."),
         "bne-1-praxis-v1": .init(
-            frage: "Drei Tiere sollen je einmal klatschen. Du hörst Bär, Bär, Hase. Wer fehlt, wenn auch der Fuchs dabei ist?",
+            frage: "Bär, Fuchs und Hase sollen je einmal klatschen. Erst klatscht der Bär, dann nochmals der Bär, dann der Hase. Wer fehlt?",
             hinweis: "Lege für jedes Tier einen Stein. Schiebe ihn beim ersten Klatschen weg.",
             beispiel: "Der Fuchs fehlt. Der Bär war zweimal dran. Eine Möglichkeit ist Bär, Fuchs, Hase."),
         "bne-2-praxis-v1": .init(
@@ -119,7 +119,7 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Nenne, was nur an einer Mütze zu sehen ist.",
             beispiel: "Ich suche die grüne Mütze mit dem Stern im Flur."),
         "deutsch-3-praxis-v1": .init(
-            frage: "Du gehst bis zum Brunnen, dort rechts zur Brücke. Im Zettel steht nur «Geh zur Brücke». Was fehlt?",
+            frage: "Du gehst bis zum Brunnen, dort rechts zur Brücke. Auf dem Zettel steht nur «Geh zur Brücke». Was fehlt?",
             hinweis: "Wo kann sich jemand für einen anderen Weg entscheiden?",
             beispiel: "Der Brunnen und das Abbiegen fehlen. «Geh zum Brunnen und dort rechts zur Brücke.»"),
         "deutsch-4-praxis-v1": .init(
@@ -127,9 +127,9 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Was tut Lea im Satz wirklich?",
             beispiel: "Das Hinlegen steht da. Hunger ist eine Vermutung. Vielleicht deckt sie für jemand anderen."),
         "deutsch-5-praxis-v1": .init(
-            frage: "Ein Artikel erwähnt 9 Filme und 7 Regieteams. Welches Team hat zwei Filme gezeigt?",
+            frage: "Ein Artikel nennt 9 Filme und 7 Regieteams. Geht daraus hervor, ob ein Team genau zwei Filme gezeigt hat?",
             hinweis: "Was verraten die beiden Zahlen über die einzelnen Teams?",
-            beispiel: "Die Namen fehlen. Ich brauche die Liste der Filme mit ihren jeweiligen Teams."),
+            beispiel: "Nein. Ein Team könnte 3 Filme und die anderen je 1 gezeigt haben. Ich brauche die Liste der Filme mit ihren Teams."),
         "deutsch-6-praxis-v1": .init(
             frage: "Eine Gruppe schlägt einen Film vor. Eine andere befürchtet, die Zeit reiche nicht. Wie prüfst du den Einwand?",
             hinweis: "Was musst du ausser der Länge des Films kennen?",
@@ -148,11 +148,11 @@ public struct Jahresfrage: Equatable, Sendable {
             beispiel: "«Go through the tunnel.» Der Tunnel ist offen."),
         "englisch-6-praxis-v1": .init(
             frage: "«We meet at five fifty, not five fifteen. Room two.» Nenne Uhrzeit und Raum auf Englisch.",
-            hinweis: "Die beiden Minutenangaben klingen ähnlich. Welche folgt auf «not»?",
+            hinweis: "Welche Zeit schliesst das Wort «not» aus? Welche Zeit bleibt übrig?",
             beispiel: "«We meet at five fifty in room two.» Es ist zehn vor sechs."),
         "franzoesisch-3-praxis-v1": .init(
             frage: "Du bist Lou und stellst deinen Freund Tom vor. Wie sagst du beides auf Französisch?",
-            hinweis: "Beginne mit «Je m’appelle». Wen zeigst du danach?",
+            hinweis: "Beginne mit «Je m’appelle». Wen stellst du danach vor?",
             beispiel: "«Je m’appelle Lou. Voici Tom.» Der erste Satz nennt deinen eigenen Namen."),
         "franzoesisch-4-praxis-v1": .init(
             frage: "Du brauchst fünf Bälle. «Il reste trois ballons rouges et quatre ballons bleus.» Nimm alle roten. Wie bestellst du?",
@@ -187,7 +187,7 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Schreibe die fünf Buchstaben nach der Änderung auf.",
             beispiel: "A C A C A. An zweiter und vierter Stelle steht nun derselbe Teil."),
         "musik-6-praxis-v1": .init(
-            frage: "Vier Töne behalten Höhe und Dauer. Sie werden nach und nach leiser. Was hat sich verändert?",
+            frage: "Vier Töne behalten ihre Höhe und Dauer. Sie beginnen weiter im gleichen Abstand, werden aber nach und nach leiser. Was ändert sich?",
             hinweis: "Denke getrennt an Tonhöhe, Zeit und Lautstärke.",
             beispiel: "Nur die Lautstärke ändert sich. Deswegen wird die Folge nicht langsamer."),
         "gestalten-1-praxis-v1": .init(
@@ -199,7 +199,7 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Zu welchen Türen könnte der Griff allein gehören?",
             beispiel: "Jetzt könnte ich eine Fahrzeugtür erkennen. Der Griff allein könnte auch an einer Haustür sein."),
         "gestalten-3-praxis-v1": .init(
-            frage: "Eine undurchsichtige Wolke verdeckt einen Teil des Mondes. Welche Linie unterbrichst du?",
+            frage: "Eine undurchsichtige Wolke verdeckt einen Teil des Mondrands. Welche Linie unterbrichst du?",
             hinweis: "Welche Form liegt im Bild vorne?",
             beispiel: "Der Mondrand endet an der Wolke und geht dahinter weiter. Der Wolkenrand bleibt sichtbar."),
         "gestalten-4-praxis-v1": .init(
@@ -231,7 +231,7 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Wechsle bei jedem Kontakt die Richtung.",
             beispiel: "Das zweite läuft gegen den Uhrzeigersinn. Das dritte läuft wieder im Uhrzeigersinn."),
         "technik-5-praxis-v1": .init(
-            frage: "Ein Bild ist 3 cm breit und 5 cm hoch. Zwei solche Bilder liegen ohne Lücke übereinander. Welche Masse hat das neue Bild?",
+            frage: "Ein Bild ist 3 cm breit und 5 cm hoch. Du klebst ein gleiches Bild direkt darunter. Beide linken Ränder sind bündig. Wie breit und hoch ist das Ganze?",
             hinweis: "Wird das Bild bei dieser Anordnung breiter oder höher?",
             beispiel: "Die Breite bleibt bei 3 cm. Die Höhen addieren sich zu 10 cm."),
         "technik-6-praxis-v1": .init(
@@ -240,7 +240,7 @@ public struct Jahresfrage: Equatable, Sendable {
             beispiel: "Ich öffne und schliesse jedes Modell zehnmal auf dieselbe Weise. Ich notiere, wann eine Lasche nachgibt."),
         "sport-1-praxis-v1": .init(
             frage: "Auf dem Plan führt der linke Weg zum Tor. Rechts liegt eine Sperre. Welchen Weg zeigst du?",
-            hinweis: "Fahre mit dem Finger beide Wege bis zum Ende ab.",
+            hinweis: "Zeichne zwei Wege zum Tor. Markiere die Sperre auf dem rechten Weg.",
             beispiel: "Links komme ich bis zum Tor. Rechts müsste ich vor der Sperre anhalten."),
         "sport-2-praxis-v1": .init(
             frage: "Mia zeigt eine Bewegung, Noa macht sie nach. Beim Stern wechseln sie. Wer zeigt nach zwei Sternen?",
