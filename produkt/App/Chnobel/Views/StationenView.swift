@@ -20,6 +20,7 @@ struct StationenView: View {
     }
     @State private var ungesichert = false
     @State private var schreibtHeft = false
+    @State private var notizBeiFehler: Stationsjournal.Kennung?
     @State private var ziel: Ausgang?
     private enum Ausgang: Identifiable {
         case schliessen, liste, neu(Lernstation)
@@ -45,11 +46,13 @@ struct StationenView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if !verfügbar {
+                // Dieselbe Ansicht behält den Entwurf, auch wenn die
+                // Lernreise einen Schritt nicht speichern konnte.
+                if let seite, verfügbar || ungesichert || schreibtHeft || notizBeiFehler == seite {
+                    detail(seite)
+                } else if !verfügbar {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse die Stationen und lade dein Heft erneut."))
-                } else if let seite {
-                    detail(seite)
                 } else if let themen {
                     if themen.isEmpty {
                         Text("Die Lernstationen konnten nicht geladen werden. Die übrigen Aufgaben bleiben verfügbar.")
@@ -84,6 +87,10 @@ struct StationenView: View {
             } else if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
                 öffnen(ziel)
             }
+        }
+        .onChange(of: verfügbar) {
+            // Die Bestätigung des getrennten Speicherns bleibt lesbar.
+            notizBeiFehler = !verfügbar && ungesichert ? seite : nil
         }
         .onChange(of: neuerAbruf) {
             // Die vorige Rückmeldung darf auch während der Sicherung
@@ -135,7 +142,7 @@ struct StationenView: View {
         switch ausgang {
         case .eigenweg(let nr, let art):
             senden(.stationV1(nr, .eigenwegV1(art, .beginnen)))
-        case .liste: seite = nil
+        case .liste: notizBeiFehler = nil; seite = nil
         case .schliessen: schliessen()
         case .neu(let s):
             guard verfügbar else { return }
@@ -156,7 +163,7 @@ struct StationenView: View {
         if let b = beleg?.blatt ?? journal.blatt(kanton, nr.code), b.id == nr,
            nr.kanton == kanton, b.station.klasse == heft.stufe, b.station.fach == fach {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
-                          journal: journal, fortsetzung: startkennung == nr,
+                          journal: journal, fortsetzung: startkennung == nr, nurSichern: !verfügbar,
                           senden: { schritt in
                 guard verfügbar, !beschäftigt, phase == .active, seite == nr, kanton == nr.kanton else { return }
                 if case .eigenwegV1(let art, .beginnen) = schritt {
@@ -443,6 +450,7 @@ private struct Stationsblatt: View {
     let nachbar: Lernstation?
     let journal: Stationsjournal
     let fortsetzung: Bool
+    let nurSichern: Bool
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
     @Binding var ungesichert: Bool
@@ -498,7 +506,7 @@ private struct Stationsblatt: View {
         Group {
             if let beleg, journal.istAktuell(beleg.id), let arbeit = beleg.arbeitsblatt {
                 eigeneSeite(arbeit)
-            } else if let beleg, !rückblickGewählt, !ungesichert, !schreibtHeft,
+            } else if let beleg, !nurSichern, !rückblickGewählt, !ungesichert, !schreibtHeft,
                       journal.abrufBereit(beleg.id, jetzt: eingestiegen) {
                 abrufwahl
             } else {
@@ -547,56 +555,61 @@ private struct Stationsblatt: View {
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
                         .accessibilityIdentifier("station-titel-" + s.code)
-                    if s.musikstation && beleg != nil {
-                        Button("Rückmeldung und zweite Aufgabe hören") { nachspielen(gelesen, .deutsch) }
-                        Button("Ton stoppen") { anhalten() }
-                        if !meldung.isEmpty { Text(meldung).font(.callout) }
-                    } else if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
-                        Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
-                    } else {
-                        sprechleiste
+                    if !nurSichern {
+                        if s.musikstation && beleg != nil {
+                            Button("Rückmeldung und zweite Aufgabe hören") { nachspielen(gelesen, .deutsch) }
+                            Button("Ton stoppen") { anhalten() }
+                            if !meldung.isEmpty { Text(meldung).font(.callout) }
+                        } else if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
+                            Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                        } else {
+                            sprechleiste
+                        }
                     }
                     if s.forschen {
-                        Forschertisch(blatt: blatt, ungesichert: $ungesichert, arbeitet: $schreibtHeft,
+                        Forschertisch(blatt: blatt, nurSichern: nurSichern, ungesichert: $ungesichert,
+                                      arbeitet: $schreibtHeft,
                                       senden: { schritt in anhalten(); senden(schritt) }, hören: hören)
                     }
-                    if let beleg { rückmeldung(beleg) }
-                    else if blatt.prüft { frage }
-                    else if !s.forschen { auftrag }
-                    else if blatt.ersteIdee != nil { hilfsweg }
-                    if s.fach == .deutsch {
-                        Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
-                    } else if s.fremdsprache {
-                        if notiz.text.isEmpty { Schreibknopf() }
-                    } else if s.forschen || s.sportplanung || s.musikstation || s.werkstation {
-                        EmptyView()
-                    } else if (blatt.material || beleg != nil) && materialOffen {
-                        Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                            .accessibilityFocused($fokus, equals: .material).id(Ort.material)
-                        MathematerialView(code: s.code)
-                    } else {
-                        Button {
-                            schreibt = false
-                            if !blatt.material && beleg == nil { senden(.material) }
-                            materialOffen = true
-                        } label: {
-                            Label("Werkzeug öffnen", systemImage: "ruler")
-                        }.accessibilityIdentifier("station-werkzeug")
-                    }
-                    Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen)
-                    Group {
-                        if s.werkstation {
-                            Text("Die einzelnen Schritte der Werkmappe bleiben im Heft, auch wenn du etwas änderst oder rückgängig machst. Freie Notizen und der Antworttext verschwinden beim Verlassen.")
-                        } else if s.musikstation {
-                            Text("Das Heft merkt sich gestartete Beispiele, Zeichenhilfe, Wahl und gelegte Töne. Deine Stimme wird nicht aufgenommen. Skizze und Antworttext verschwinden beim Verlassen.")
-                        } else if s.sportplanung {
-                            Text("Das Heft merkt sich Karten, Vergleich und freiwillige Angaben. Deine Skizze und der getippte Antworttext verschwinden beim Verlassen.")
-                        } else if s.forschen {
-                            Text("Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen.")
+                    if !nurSichern {
+                        if let beleg { rückmeldung(beleg) }
+                        else if blatt.prüft { frage }
+                        else if !s.forschen { auftrag }
+                        else if blatt.ersteIdee != nil { hilfsweg }
+                        if s.fach == .deutsch {
+                            Schreibknopf(code: s.code, text: notiz.text, titel: notiz.text.isEmpty ? "Im Schreibheft arbeiten" : "Text im Schreibheft überarbeiten")
+                        } else if s.fremdsprache {
+                            if notiz.text.isEmpty { Schreibknopf() }
+                        } else if s.forschen || s.sportplanung || s.musikstation || s.werkstation {
+                            EmptyView()
+                        } else if (blatt.material || beleg != nil) && materialOffen {
+                            Text("Werkzeug").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                .accessibilityFocused($fokus, equals: .material).id(Ort.material)
+                            MathematerialView(code: s.code)
                         } else {
-                            Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
+                            Button {
+                                schreibt = false
+                                if !blatt.material && beleg == nil { senden(.material) }
+                                materialOffen = true
+                            } label: {
+                                Label("Werkzeug öffnen", systemImage: "ruler")
+                            }.accessibilityIdentifier("station-werkzeug")
                         }
-                    }.font(.footnote).foregroundStyle(.secondary)
+                        Lernentwurf(notiz: $notiz, mitSchreibknopf: s.fach != .deutsch && !s.forschen)
+                        Group {
+                            if s.werkstation {
+                                Text("Die einzelnen Schritte der Werkmappe bleiben im Heft, auch wenn du etwas änderst oder rückgängig machst. Freie Notizen und der Antworttext verschwinden beim Verlassen.")
+                            } else if s.musikstation {
+                                Text("Das Heft merkt sich gestartete Beispiele, Zeichenhilfe, Wahl und gelegte Töne. Deine Stimme wird nicht aufgenommen. Skizze und Antworttext verschwinden beim Verlassen.")
+                            } else if s.sportplanung {
+                                Text("Das Heft merkt sich Karten, Vergleich und freiwillige Angaben. Deine Skizze und der getippte Antworttext verschwinden beim Verlassen.")
+                            } else if s.forschen {
+                                Text("Du kannst auch zeichnen oder laut erklären. Nur bewusst gesicherte Texte bleiben im Forscherheft. Skizzen werden verworfen.")
+                            } else {
+                                Text("Zeichne auf Papier oder erkläre deinen Weg laut. Beim Verlassen verschwinden die Skizze und die Eingaben dieses Blatts.")
+                            }
+                        }.font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 .buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 680, alignment: .leading).padding(20).frame(maxWidth: .infinity)
@@ -621,7 +634,10 @@ private struct Stationsblatt: View {
             }
             .onDisappear { anhalten() }
             .onChange(of: phase) { if phase != .active { anhalten() } }
-            .onChange(of: blatt.stimme.nummer) { starteTon() }
+            .onChange(of: nurSichern) {
+                if nurSichern { anhalten(); gehe(.start, proxy) }
+            }
+            .onChange(of: blatt.stimme.nummer) { if !nurSichern { starteTon() } }
             .onChange(of: werkzeugOffen) {
                 if werkzeugOffen { proxy.scrollTo("werk-anfang", anchor: .top) }
             }

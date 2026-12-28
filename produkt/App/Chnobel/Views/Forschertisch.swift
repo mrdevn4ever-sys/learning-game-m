@@ -13,6 +13,7 @@ private extension Schreibrahmen {
 @MainActor
 struct Forschertisch<Ton: View>: View {
     let blatt: Stationsjournal.Blatt
+    let nurSichern: Bool
     @Binding var ungesichert: Bool
     @Binding var arbeitet: Bool
     let senden: (Stationsjournal.Schritt) -> Void
@@ -34,7 +35,16 @@ struct Forschertisch<Ton: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if !blatt.prüft {
+            if nurSichern {
+                Label("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle")
+                    .font(.headline).accessibilityIdentifier("nmg-schritt-ungewiss")
+                if ungesichert { Text("Deine Notiz ist noch hier. Du kannst sie im Forscherheft sichern.") }
+                Text("Schliesse danach die Stationen und lade die Lernreise erneut.")
+                if entwurf.gehört(zu: blatt) {
+                    forschungsentwurf
+                    sichern
+                }
+            } else if !blatt.prüft {
                 Text(s.ziel).font(.headline)
                 if let vorher = s.vorwissen {
                     Label("Das hilft dir", systemImage: "backpack").font(.headline)
@@ -63,6 +73,19 @@ struct Forschertisch<Ton: View>: View {
             Button("Behalten", role: .cancel) {}
         } message: {
             Text("Pro Station und Kanton bleibt ein Blatt im Forscherheft. Die bisherige Notiz wird ersetzt.")
+        }
+    }
+
+    @ViewBuilder private var forschungsentwurf: some View {
+        // Eine schon aufgedeckte Vermutung bleibt auch nach einem
+        // Schreibfehler gesperrt. Noch offene Felder lassen sich kürzen.
+        ForEach([Forschernotiz.Feld.vermutung, .beobachtung, .erklärung], id: \.rawValue) { teil in
+            if !blatt.prüft && (teil == .vermutung) == (blatt.ersteIdee == nil) {
+                feld(teil)
+            } else if !entwurf[teil].isEmpty {
+                Text(teil.titel).font(.headline)
+                Text(entwurf[teil]).privacySensitive()
+            }
         }
     }
 
@@ -188,7 +211,8 @@ struct Forschertisch<Ton: View>: View {
     }
 
     private func speichern() {
-        guard phase == .active, let stand, let mappe, !arbeitet, entwurf.hinweis == nil else { return }
+        guard phase == .active, let stand, let mappe, !arbeitet, entwurf.gehört(zu: blatt),
+              entwurf.hinweis == nil else { return }
         let neu = entwurf
         arbeitet = true
         Task {

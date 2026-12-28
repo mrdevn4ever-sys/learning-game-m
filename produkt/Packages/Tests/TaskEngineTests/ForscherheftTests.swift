@@ -86,6 +86,47 @@ struct ForscherheftTests {
         #expect(neu.id == n.id && neu.start == n.start && !n.gehört(zu: neu))
     }
 
+    @Test func nachReisekonfliktNurDieOffeneForschernotizSichern() async throws {
+        let u = try ordner()
+        defer { try? dateien.removeItem(at: u) }
+        let m = ort(u)
+        let s = try Reisespeicher(basis: u, profileID: Bildprofil.fuchs.rawValue) { $0.base64EncodedString() }
+        let leer = try s.laden()
+        var reise = leer
+        if reise.anwenden(.profil(.luzern, 1), zeit: 100) { try s.speichern(reise, nach: leer) }
+        let alt = reise
+        let id = Stationsjournal.Kennung("NMG.1.1.a", .luzern, 1)
+        let start = reise.anwenden(.stationV1(id, .forschen(UUID())), zeit: 101)
+        try #require(start)
+        try s.speichern(reise, nach: alt)
+        let b = try #require(reise.stationen.blatt(.luzern, id.code))
+        var entwurf = Forschernotiz(b)
+        let notiert = entwurf.notieren(.vermutung, "Die Ohren sind verschieden.", bei: b)
+        try #require(notiert)
+        let vorher = try await ablage.forscherheft(m)
+        var anderesFenster = try s.laden()
+        let geöffnet = anderesFenster.anwenden(.stationV1(id, .aufdecken(.ohneText)), zeit: 102)
+        try #require(geöffnet)
+        try s.speichern(anderesFenster, nach: reise)
+        var lokal = reise
+        let versucht = lokal.anwenden(.stationV1(id, .aufdecken(.notiz)), zeit: 103)
+        try #require(versucht)
+        #expect(throws: Reisespeicher.Fehler.geändert) {
+            try s.speichern(lokal, nach: reise)
+        }
+        let nochLeer = try await ablage.forscherheft(m)
+        #expect(nochLeer.blätter.isEmpty)
+        _ = try await ablage.forscherheft(m, notiz: entwurf, nach: vorher)
+        let archiv = try await ablage.forscherheft(ort(u))
+        #expect(archiv.blätter == [entwurf])
+        let danach = try s.laden()
+        #expect(danach == anderesFenster)
+        #expect(danach.stationen.blatt(.luzern, id.code)?.ersteIdee == .ohneText)
+        #expect(!danach.bericht().contains(entwurf.vermutung))
+        let daten = try JSONEncoder().encode(danach.schritte)
+        #expect(!String(decoding: daten, as: UTF8.self).contains(entwurf.vermutung))
+    }
+
     @Test func privatangabenUndUeberlaengeAbweisen() async throws {
         let u = try ordner()
         defer { try? dateien.removeItem(at: u) }
