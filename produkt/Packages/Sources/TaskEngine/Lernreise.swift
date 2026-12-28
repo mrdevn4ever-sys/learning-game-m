@@ -54,6 +54,7 @@ public struct Lernreise: Equatable, Sendable {
         case werkstattV1(String, Werkstattabstand)
         case werkstattzeitNeuV1
         case zielwegV1(Zielkennung, Zielweg.Schritt)
+        case bildwegV1(Reisekanton, Int, Int, Bildheft.Zug)
         case medienlaborV1(String, Int, Laborjournal.Schritt)
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
@@ -87,6 +88,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var runde: Runde?
     public private(set) var verlauf = [Antwort]()
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
+    public private(set) var bildheft = Bildheft()
     public private(set) var tagesheft = Tagesheft()
     public private(set) var freiheft = Freiheft()
     public private(set) var jahresmappe = Jahresmappe()
@@ -204,6 +206,10 @@ public struct Lernreise: Equatable, Sendable {
         case .medienlaborV1(let id, let nr, let schritt):
             guard runde == nil, laborjournal.anwenden(id, ort: kanton, klasse: stufe, nummer: nr,
                                                       schritt: schritt, zeit: zeit) else { return false }
+        case .bildwegV1(let ort, let klasse, let revision, let zug):
+            guard runde == nil, ort == kanton, klasse == stufe,
+                  bildheft.anwenden(zug, revision: revision, ort: .init(ort, klasse), zeit: zeit)
+                else { return false }
         case .zielwegV1(let id, let schritt):
             guard runde == nil, zieljournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, jetzt: zeit)
                 else { return false }

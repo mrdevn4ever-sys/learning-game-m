@@ -1,0 +1,495 @@
+import SwiftUI
+import TaskEngine
+
+/// Die Wörter lassen sich ohne Eintrag erkunden. Die Bildrunde verwendet das
+/// Profiljournal und denselben Schreibschutz wie die anderen Lernwege.
+@MainActor
+struct BildwegView: View {
+    let heft: Lernreise
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let speichern: (Lernreise.Aktion) -> Void
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var grösse
+    @State private var gruppe: Int?
+    @State private var artikel: Bildwort?
+    @State private var aufhören = false
+    @State private var ton = Vorleseauftrag()
+    @State private var stimmen = [Reisefach: String]()
+    @State private var bereit = false
+    @State private var tonFehlt = false
+    @State private var tonNachRevision: Int?
+    @State private var nachSpeichern: Sprung?
+    @State private var ziel = Sprung.oben
+    @State private var wechsel = 0
+    @AccessibilityFocusState private var fokus: Sprung?
+    private enum Sprung: Hashable { case oben, hilfe, ergebnis, prüfen, fehler }
+
+    private var ort: Bildheft.Ort { .init(heft.kanton, heft.stufe) }
+    private var runde: Bildheft.Runde? { heft.bildheft.runde(ort) }
+    private var sprachen: [Reisefach] { Bildwort.sprachen(ort.kanton, ort.klasse) }
+    private var gesperrt: Bool { beschäftigt || !verfügbar || phase != .active }
+    private var titel: String {
+        if let runde { return runde.spiel.titel }
+        if let artikel { return artikel.wort }
+        if let gruppe { return Bildwort.gruppen[gruppe] }
+        return "Bilder entdecken"
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($fokus, equals: .oben).id(Sprung.oben)
+                        if !verfügbar {
+                            Text("Speichern hat nicht geklappt. Schliesse das Blatt und öffne die Lernreise erneut.")
+                                .accessibilityFocused($fokus, equals: .fehler).id(Sprung.fehler)
+                                .accessibilityIdentifier("bildweg-fehler")
+                        } else if let runde {
+                            rundeninhalt(runde)
+                        } else if let artikel {
+                            wörterbuch(artikel)
+                        } else if let gruppe {
+                            thema(gruppe)
+                        } else {
+                            gruppen
+                        }
+                    }
+                    .disabled(gesperrt)
+                    .fontDesign(.rounded)
+                    .frame(maxWidth: 720, alignment: .leading).padding(18)
+                    .frame(maxWidth: .infinity)
+                }
+                .onChange(of: wechsel) {
+                    scroll.scrollTo(ziel, anchor: ziel == .oben ? .top : .center)
+                    fokus = ziel
+                }
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { navigation }
+        }
+        .interactiveDismissDisabled(beschäftigt)
+        .privacySensitive()
+        .opacity(phase == .active ? 1 : 0)
+        .accessibilityHidden(phase != .active)
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onDisappear { stoppen() }
+        .onChange(of: verfügbar) { if !verfügbar { stoppen(); springe(.fehler) } }
+        .onChange(of: heft.bildheft.revision) { _, neu in gespeichert(neu) }
+        .task {
+            for fach in sprachen {
+                let stimme = await ton.stimme(für: fach.sprachstimmen)
+                guard !Task.isCancelled else { return }
+                stimmen[fach] = stimme
+            }
+            bereit = true
+        }
+        .confirmationDialog("Diese Runde abschliessen?", isPresented: $aufhören, titleVisibility: .visible) {
+            Button("Runde abschliessen") { senden(.schliessen) }
+            Button("Weiterspielen", role: .cancel) {}
+        } message: {
+            Text("Bestätigte Antworten bleiben im Reisebuch. Offene Aufgaben werden nicht gewertet.")
+        }
+    }
+
+    @ToolbarContentBuilder private var navigation: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button {
+                stoppen()
+                schliessen()
+            } label: {
+                Label(runde == nil || !verfügbar ? "Schliessen" : "Pause",
+                      systemImage: runde == nil || !verfügbar ? "xmark.circle" : "pause.circle.fill")
+            }.disabled(beschäftigt).accessibilityIdentifier("bildweg-schliessen")
+        }
+        if runde == nil && gruppe != nil {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    stoppen()
+                    if artikel != nil { artikel = nil } else { gruppe = nil }
+                    springe(.oben)
+                } label: {
+                    Label("Zurück", systemImage: "chevron.backward")
+                }.accessibilityIdentifier("bildweg-zurueck")
+            }
+        }
+    }
+
+    private func springe(_ ort: Sprung) {
+        ziel = ort
+        wechsel += 1
+    }
+
+    private func stoppen() {
+        tonNachRevision = nil
+        tonFehlt = false
+        ton.stoppe()
+    }
+
+    private func senden(_ zug: Bildheft.Zug) {
+        guard !gesperrt else { return }
+        stoppen()
+        switch zug {
+        case .vorlesen:
+            nachSpeichern = nil
+            tonNachRevision = heft.bildheft.revision + 1
+        case .hilfe: nachSpeichern = .hilfe
+        case .wählen: nachSpeichern = .prüfen
+        case .prüfen: nachSpeichern = .ergebnis
+        default: nachSpeichern = .oben
+        }
+        speichern(.bildwegV1(heft.kanton, heft.stufe, heft.bildheft.revision, zug))
+    }
+
+    private func gespeichert(_ revision: Int) {
+        if tonNachRevision == revision {
+            tonNachRevision = nil
+            if let runde, runde.vorlesen, let k = runde.karte, runde.abgabe == nil {
+                sprich(k.sprechtext, k.spiel.sprache)
+            }
+            return
+        }
+        springe(nachSpeichern ?? .oben)
+        nachSpeichern = nil
+    }
+
+    private func sprich(_ text: String, _ sprache: Reisefach) {
+        guard phase == .active, let stimme = stimmen[sprache] else { return }
+        tonFehlt = false
+        ton.sprich(text, stimmenID: stimme) { tonFehlt = true }
+    }
+
+    @ViewBuilder private func hörbar(_ text: String, fach: Reisefach, id: String, titel: String,
+                                     anfordern: Bool = false) -> some View {
+        if stimmen[fach] != nil {
+            Button {
+                if anfordern { senden(.vorlesen) } else { sprich(text, fach) }
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
+            }.accessibilityLabel(Text(titel + " · " + fach.titel))
+                .accessibilityIdentifier("bildweg-ton-" + id)
+        } else if bereit {
+            Label("Kein Ton für " + fach.titel + ". Du kannst die Bilder anschauen.",
+                  systemImage: "speaker.slash").font(.callout)
+        }
+    }
+
+    @ViewBuilder private var tonsteuerung: some View {
+        if !stimmen.isEmpty {
+            Button { stoppen() } label: {
+                Label("Ton stoppen", systemImage: "stop.circle").frame(minHeight: 44)
+            }.accessibilityIdentifier("bildweg-ton-stopp")
+        }
+        if tonFehlt { Tonhinweis() }
+    }
+
+    private var spalten: [GridItem] {
+        [GridItem(.adaptive(minimum: grösse.isAccessibilitySize ? 230 : 142), spacing: 12)]
+    }
+
+    private var gruppen: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Tippe auf ein Bild.", systemImage: "hand.tap.fill").font(.headline)
+            LazyVGrid(columns: spalten, spacing: 12) {
+                ForEach(Bildwort.gruppen.indices, id: \.self) { i in
+                    if let wort = Bildwort.alle.first(where: { $0.gruppe == i }) {
+                        bildtaste(wort, titel: Bildwort.gruppen[i], id: "gruppe-\(i)") {
+                            gruppe = i
+                            springe(.oben)
+                        }
+                    }
+                }
+            }
+            Text("Du kannst Bilder und Wörter anschauen oder sechs Bilder in einer Runde ausprobieren.")
+                .font(.callout)
+        }
+    }
+
+    private func bildtaste(_ wort: Bildwort, titel: String, id: String, aktion: @escaping () -> Void) -> some View {
+        Button(action: aktion) {
+            VStack(spacing: 8) {
+                Bildmotiv(id: wort.id, seite: 112)
+                Text(titel).font(.headline).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }.padding(10).frame(maxWidth: .infinity, minHeight: 142)
+                .background(.background, in: RoundedRectangle(cornerRadius: 18))
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel(Text(titel)).accessibilityIdentifier("bildweg-" + id)
+    }
+
+    private func thema(_ gruppe: Int) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            LazyVGrid(columns: spalten, spacing: 12) {
+                ForEach(Bildwort.alle.filter { $0.gruppe == gruppe }) { bild in
+                    bildtaste(bild, titel: bild.wort, id: "wort-" + bild.id) {
+                        artikel = bild
+                        springe(.oben)
+                    }
+                }
+            }
+            Label("Mit Bildern spielen", systemImage: "play.circle.fill")
+                .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            spielknopf(gruppe, .paar, "square.on.square", "paar")
+            spielknopf(gruppe, .menge, "circle.grid.2x2.fill", "menge")
+            spielknopf(gruppe, .reihe, "ellipsis.rectangle", "reihe")
+            spielknopf(gruppe, .rätsel, "questionmark.circle", "raetsel")
+            ForEach(sprachen, id: \.self) { fach in
+                spielknopf(gruppe, .wort(fach), "text.bubble", "wort-" + fach.rawValue)
+            }
+            Text("Bei Pause bleiben Auswahl und Hilfe auf dem iPad. Eine Antwort zählt erst nach dem Häkchen.")
+                .font(.callout)
+        }
+    }
+
+    private func spielknopf(_ gruppe: Int, _ spiel: Bildheft.Spiel, _ symbol: String, _ id: String) -> some View {
+        Button {
+            senden(.starten(gruppe, spiel))
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    Label(spiel.titel, systemImage: symbol).font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer()
+                    Image(systemName: "play.fill")
+                }.frame(minHeight: 44)
+                if spiel == .paar || spiel == .menge || spiel == .reihe {
+                    Bildbeispiel(spiel: spiel, gruppe: gruppe)
+                }
+            }
+        }.buttonStyle(.bordered).accessibilityIdentifier("bildweg-start-" + id)
+    }
+
+    private func wörterbuch(_ bild: Bildwort) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Bildmotiv(id: bild.id, seite: 220).frame(maxWidth: .infinity)
+                .accessibilityElement(children: .ignore).accessibilityLabel(Text(bild.merkmal))
+            Text(bild.merkmal).font(.title3)
+            ForEach(sprachen, id: \.self) { fach in
+                wortkarte(bild, fach)
+            }
+            tonsteuerung
+            if let gruppe {
+                spielknopf(gruppe, .paar, "square.on.square", "paar")
+            }
+        }
+    }
+
+    private func wortkarte(_ bild: Bildwort, _ fach: Reisefach) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(fach.titel).font(.subheadline.bold())
+            Text(bild.name(fach)).font(.title2.bold())
+                .environment(\.locale, fach.sprachort)
+                .accessibilityIdentifier("bildweg-name-" + fach.rawValue)
+            if fach == .deutsch && !bild.mehrzahl.isEmpty {
+                Text("Mehrzahl · " + bild.mehrzahl)
+            }
+            hörbar(bild.name(fach), fach: fach, id: "wort-" + fach.rawValue, titel: "Wort hören")
+            Text(bild.beispiel(fach)).font(.title3).fixedSize(horizontal: false, vertical: true)
+                .environment(\.locale, fach.sprachort)
+                .accessibilityIdentifier("bildweg-satz-" + fach.rawValue)
+            hörbar(bild.beispiel(fach), fach: fach, id: "satz-" + fach.rawValue, titel: "Satz hören")
+        }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    @ViewBuilder private func rundeninhalt(_ r: Bildheft.Runde) -> some View {
+        if r.fertig {
+            ende(r)
+        } else if let k = r.karte {
+            Text(r.zweiterDurchgang ? "Noch einmal · Bild \(r.position - 5) von \(r.umfang - 6)"
+                 : "Bild \(r.position + 1) von 6")
+                .font(.headline).accessibilityIdentifier("bildweg-nummer")
+            if let e = r.abgabe {
+                auflösung(e)
+            } else {
+                auftrag(r, k)
+            }
+            tonsteuerung
+            Divider()
+            Button {
+                stoppen()
+                aufhören = true
+            } label: {
+                Label("Runde beenden", systemImage: "stop.fill").frame(minHeight: 44)
+            }.accessibilityIdentifier("bildweg-abbrechen")
+        }
+    }
+
+    @ViewBuilder private func auftrag(_ r: Bildheft.Runde, _ k: Bildheft.Karte) -> some View {
+        Text(k.spiel.auftrag).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("bildweg-auftrag")
+        if r.position == 0 || r.hilfe {
+            Bildbeispiel(spiel: r.spiel, gruppe: r.gruppe)
+        }
+        vorlage(k, hilfe: r.hilfe).id("vorlage-\(r.nummer)-\(r.position)")
+        if r.hilfe {
+            Text(k.tipp).font(.headline)
+                .accessibilityFocused($fokus, equals: .hilfe).id(Sprung.hilfe)
+                .accessibilityIdentifier("bildweg-hinweis")
+        }
+        hörbar(k.sprechtext, fach: k.spiel.sprache, id: "auftrag",
+                titel: k.spiel.sprache == .deutsch && k.spiel != .wort(.deutsch) ? "Auftrag hören" : "Wort hören",
+                anfordern: !r.vorlesen)
+        optionen(r, k)
+        if !r.hilfe {
+            Button { senden(.hilfe) } label: {
+                Label("Zeig es mir", systemImage: "lightbulb.fill").frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("bildweg-hilfe")
+        }
+        Button { senden(.prüfen) } label: {
+            Label("Meine Wahl prüfen", systemImage: "checkmark.circle.fill").font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 48)
+        }
+        .buttonStyle(.borderedProminent).disabled(r.wahl == nil)
+        .accessibilityFocused($fokus, equals: .prüfen).id(Sprung.prüfen)
+        .keyboardShortcut(.defaultAction).accessibilityIdentifier("bildweg-pruefen")
+        Button { senden(.auslassen) } label: {
+            Label("Ohne Antwort weiter", systemImage: "forward.end.fill").frame(minHeight: 44)
+        }.accessibilityIdentifier("bildweg-auslassen")
+    }
+
+    @ViewBuilder private func vorlage(_ k: Bildheft.Karte, hilfe: Bool) -> some View {
+        switch k.spiel {
+        case .paar:
+            VStack {
+                Bildmotiv(id: k.motiv.id, seite: hilfe ? 214 : 136)
+                Image(systemName: "arrow.down").font(.title2)
+            }.frame(maxWidth: .infinity)
+                .accessibilityElement(children: .ignore).accessibilityLabel(Text(k.vorlage))
+                .accessibilityIdentifier("bildweg-vorlage")
+        case .menge:
+            Punkterahmen(anzahl: k.punkte, zählen: hilfe)
+        case .reihe:
+            Bildreihe(karte: k, gruppiert: hilfe)
+                .accessibilityIdentifier("bildweg-muster")
+        case .wort(let fach):
+            Text(k.vorlage).font(.largeTitle.bold()).fixedSize(horizontal: false, vertical: true)
+                .environment(\.locale, fach.sprachort).accessibilityIdentifier("bildweg-lesewort")
+        case .rätsel:
+            Text(k.vorlage).font(.title2).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("bildweg-raetsel")
+        }
+    }
+
+    private func optionen(_ r: Bildheft.Runde, _ k: Bildheft.Karte) -> some View {
+        let breite: CGFloat = grösse.isAccessibilitySize ? 210 : 140
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: breite), spacing: 12)], spacing: 12) {
+            ForEach(k.auswahl.indices, id: \.self) { i in
+                bildwahl(k, i, gewählt: r.wahl == i, hilfe: r.hilfe)
+            }
+        }
+    }
+
+    private func bildwahl(_ k: Bildheft.Karte, _ i: Int, gewählt: Bool, hilfe: Bool) -> some View {
+        let option = k.auswahl[i]
+        let label: String
+        if case .wort = k.spiel {
+            // Der deutsche Name wäre schon die Lösung der Wortfrage.
+            label = option.bild.merkmal
+        } else { label = option.beschreibung }
+        return Button { senden(.wählen(i)) } label: {
+            VStack(spacing: 6) {
+                Bildmenge(option: option, rahmen: hilfe && k.spiel == .menge)
+                    .frame(maxWidth: .infinity, minHeight: 145)
+                Image(systemName: gewählt ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+            }
+            .padding(10).frame(maxWidth: .infinity)
+            .background(.background, in: RoundedRectangle(cornerRadius: 18))
+            .overlay {
+                if gewählt {
+                    RoundedRectangle(cornerRadius: 18).strokeBorder(Color.indigo, lineWidth: 4)
+                }
+            }.contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(label))
+        .accessibilityAddTraits(gewählt ? .isSelected : [])
+        .accessibilityIdentifier("bildweg-wahl-\(i)")
+    }
+
+    @ViewBuilder private func auflösung(_ eintrag: Bildheft.Eintrag) -> some View {
+        let k = eintrag.karte
+        let richtig = k.auswahl[k.richtig]
+        let gewählt = k.auswahl[eintrag.wahl]
+        Label(eintrag.passt ? "Das passt!" : "Schau auf den Unterschied.",
+              systemImage: eintrag.passt ? "checkmark.circle.fill" : "magnifyingglass")
+            .font(.title2.bold()).accessibilityFocused($fokus, equals: .ergebnis)
+            .id(Sprung.ergebnis).accessibilityIdentifier("bildweg-ergebnis")
+        if k.spiel == .reihe {
+            Bildreihe(karte: k, gruppiert: true)
+        } else if k.spiel == .menge {
+            Punkterahmen(anzahl: k.punkte, zählen: false)
+        } else if k.spiel == .rätsel {
+            Text(k.vorlage).font(.headline)
+        }
+        if !eintrag.passt {
+            vergleich(gewählt, titel: "Deine Wahl", symbol: "hand.tap.fill", rahmen: k.spiel == .menge)
+        }
+        vergleich(richtig, titel: "Das passt dazu", symbol: "checkmark.circle.fill", rahmen: k.spiel == .menge)
+        Text(k.grund).fixedSize(horizontal: false, vertical: true)
+        if eintrag.hilfe { Label("Hilfe geöffnet", systemImage: "lightbulb.fill").font(.callout) }
+        Button { senden(.weiter) } label: {
+            Label("Weiter", systemImage: "arrow.right.circle.fill")
+                .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("bildweg-weiter")
+        wortkarte(richtig.bild, k.spiel.sprache)
+    }
+
+    private func vergleich(_ option: Bildheft.Wahl, titel: String, symbol: String, rahmen: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(titel, systemImage: symbol).font(.headline)
+            Bildmenge(option: option, rahmen: rahmen)
+            Text(option.beschreibung)
+        }
+        .accessibilityElement(children: .combine)
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    @ViewBuilder private func ende(_ r: Bildheft.Runde) -> some View {
+        Label("Geschafft · Runde zu Ende", systemImage: "flag.checkered")
+            .font(.title2.bold()).accessibilityIdentifier("bildweg-ende")
+        Text("Bestätigt · \(r.antworten.count)   Ohne Antwort · \(r.ausgelassen)")
+            .accessibilityIdentifier("bildweg-bilanz")
+        Button {
+            gruppe = r.gruppe
+            artikel = nil
+            senden(.schliessen)
+        } label: {
+            Label("Zu den Bildern", systemImage: "square.grid.2x2").frame(minHeight: 44)
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("bildweg-fertig")
+        ForEach(Array(r.antworten.enumerated()), id: \.offset) { _, e in
+            let w = e.karte.auswahl[e.karte.richtig]
+            HStack(alignment: .center, spacing: 12) {
+                Bildmotiv(id: w.bild.id, seite: 62).frame(width: 62, height: 62)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(e.karte.spiel == .menge ? w.beschreibung : w.bild.name(e.karte.spiel.sprache))
+                    Label(e.passt ? "Wahl passt" : "Noch einmal anschauen",
+                          systemImage: e.passt ? "checkmark.circle" : "magnifyingglass").font(.callout)
+                    if e.karte.wiederholt { Text("Zweiter Durchgang").font(.callout) }
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+struct Bildbericht: View {
+    let heft: Bildheft
+    var body: some View {
+        if !heft.einträge.isEmpty {
+            DisclosureGroup("Bilder entdecken · \(heft.einträge.count) bestätigte Wahlen") {
+                Text("Die letzten 20 Wahlen. Bildvergleich, Menge, Muster und Sprache bleiben getrennt. Andere Hilfen sind unbekannt.")
+                ForEach(Array(heft.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
+                    if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
+                    Text(e.bericht)
+                }
+            }
+        }
+    }
+}

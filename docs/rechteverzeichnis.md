@@ -169,3 +169,7 @@ Die [36 zusätzlichen Sachkarten](../produkt/inhalte/lernreise/wissen-v2.json) v
 ## Schreibblatt für Werte und Rechnungen am 28. Dezember 2026
 
 Die [Bildschirmtexte](../produkt/App/Chnobel/Views/Wertblatt.swift), [Formathinweise](../produkt/Packages/Sources/InputKit/Stellenblatt.swift) und [technischen Beispiele](../steuerung/werkzeuge/lernreise/Stellenvergleich.swift) sind für das Projekt erstellt. Das Blatt verwendet die bestehende lokale Erkennung und die bereits verwendeten Systemkomponenten. Die Strichfolgen im Prüfwerkzeug sind künstlich. Keine Kinderhandschriften, fremden Modelle oder neuen Bild- und Tondateien. Die unabhängige Prüfung bleibt offen.
+
+## Bilder entdecken am 28. Dezember 2026
+
+Die 48 [Bildwörter und Beispielsätze](../produkt/Packages/Sources/TaskEngine/Bildwort.swift) sowie die [Aufgaben und sichtbaren Merkmale](../produkt/Packages/Sources/TaskEngine/Bildheft.swift) wurden für Chnobel geschrieben. Die 24 [Naturmotive](../produkt/App/Chnobel/Views/BildweltNatur.swift) und 24 [Alltagsmotive](../produkt/App/Chnobel/Views/BildweltAlltag.swift) sind eigene Vektorzeichnungen aus Linien, Kurven und Flächen. Die [Prüftafel](lehrplan/bildwoerter.svg) verwendet diese Formen und die drei Benennungen. Keine zugekauften Stimmen, fremden Zeichnungen oder eingebetteten Schriften. Die App nutzt die schon eingesetzten Systemkomponenten. Die unabhängige Prüfung bleibt offen.

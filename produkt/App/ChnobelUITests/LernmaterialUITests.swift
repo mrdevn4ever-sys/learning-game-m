@@ -2,6 +2,149 @@ import CoreGraphics
 import XCTest
 
 final class LernmaterialUITests: XCTestCase {
+    @MainActor func testBildwortPaarMitHilfeUndWahlNachNeustart() {
+        let app = start()
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        tippe("bildweg-wort-katze", app)
+        XCTAssertEqual(finde("bildweg-name-deutsch", app).label, "die Katze")
+        XCTAssertEqual(finde("bildweg-satz-deutsch", app).label, "Die Katze schläft im Korb.")
+        for fach in ["englisch", "franzoesisch"] {
+            XCTAssertFalse(element("bildweg-name-" + fach, app).exists)
+            XCTAssertFalse(element("bildweg-satz-" + fach, app).exists)
+            XCTAssertFalse(element("bildweg-ton-wort-" + fach, app).exists)
+        }
+        tippe("bildweg-start-paar", app)
+        XCTAssertEqual(finde("bildweg-vorlage", app).label, "die Katze")
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        tippe("bildweg-hilfe", app)
+        let tipp = finde("bildweg-hinweis", app).label
+        XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
+        let tasten = (0..<3).map { "bildweg-wahl-\($0)" }
+        let namen = tasten.map { finde($0, app).label }
+        guard let index = namen.firstIndex(of: "die Katze") else { return XCTFail("Das gleiche Bild fehlt.") }
+        XCTAssertEqual(Set(namen).count, 3)
+        tippe(tasten[index], app)
+        XCTAssertTrue(finde("bildweg-pruefen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertTrue(finde(tasten[index], app).isSelected)
+        XCTAssertFalse(element("bildweg-ergebnis", app).exists)
+
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-bilder", app)
+        XCTAssertEqual(finde("bildweg-nummer", app).label, "Bild 1 von 6")
+        XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
+        XCTAssertEqual(tasten.map { finde($0, app).label }, namen)
+        XCTAssertEqual(tasten.filter { finde($0, app).isSelected }, [tasten[index]])
+        XCTAssertFalse(element("bildweg-ergebnis", app).exists)
+        tippe("bildweg-pruefen", app)
+        XCTAssertTrue(finde("bildweg-ergebnis", app).label.contains("Das passt!"))
+        XCTAssertEqual(finde("bildweg-name-deutsch", app).label, "die Katze")
+        XCTAssertFalse(element("bildweg-pruefen", app).exists)
+        tippe("bildweg-weiter", app)
+        XCTAssertTrue(finde("bildweg-nummer", app).wait(for: \.label, toEqual: "Bild 2 von 6", timeout: 8))
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        XCTAssertFalse(element("bildweg-hinweis", app).exists)
+    }
+
+    @MainActor func testBildmengeZaehlenUndSechsmalOhneAntwort() {
+        let app = start()
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        tippe("bildweg-start-menge", app)
+        tippe("bildweg-hilfe", app)
+        XCTAssertTrue(finde("bildweg-hinweis", app).label.contains("Zähle die Punkte"))
+        let stand = finde("bildweg-gezaehlt", app)
+        XCTAssertEqual(stand.label, "Gezählt · 0")
+        tippe("bildweg-punkt-0", app)
+        XCTAssertTrue(stand.wait(for: \.label, toEqual: "Gezählt · 1", timeout: 8))
+        XCTAssertEqual(finde("bildweg-punkt-0", app).value as? String, "Gezählt")
+        tippe("bildweg-punkt-0", app)
+        XCTAssertTrue(stand.wait(for: \.label, toEqual: "Gezählt · 0", timeout: 8))
+        tippe("bildweg-punkt-1", app)
+        XCTAssertTrue(stand.wait(for: \.label, toEqual: "Gezählt · 1", timeout: 8))
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        // Auch eine angetippte, unbestätigte Wahl muss ohne Wertung verschwinden.
+        tippe("bildweg-wahl-0", app)
+        XCTAssertTrue(finde("bildweg-pruefen", app).wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        tippe("bildweg-auslassen", app)
+        for nr in 2...6 {
+            let nummer = finde("bildweg-nummer", app)
+            XCTAssertTrue(nummer.wait(for: \.label, toEqual: "Bild \(nr) von 6", timeout: 8))
+            XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+            XCTAssertFalse(element("bildweg-ergebnis", app).exists)
+            XCTAssertFalse(element("bildweg-gezaehlt", app).exists)
+            XCTAssertFalse(element("bildweg-hinweis", app).exists)
+            tippe("bildweg-auslassen", app)
+        }
+        XCTAssertTrue(finde("bildweg-ende", app).exists)
+        let bilanz = finde("bildweg-bilanz", app).label.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        XCTAssertEqual(bilanz, "Bestätigt · 0 Ohne Antwort · 6")
+        XCTAssertFalse(element("bildweg-auslassen", app).exists)
+        tippe("bildweg-fertig", app)
+        XCTAssertTrue(finde("bildweg-wort-katze", app).exists)
+        tippe("bildweg-schliessen", app)
+        tippe("lernreise-bilder", app)
+        XCTAssertTrue(finde("bildweg-gruppe-0", app).exists)
+        XCTAssertFalse(element("bildweg-ende", app).exists)
+        XCTAssertFalse(element("bildweg-nummer", app).exists)
+    }
+
+    @MainActor func testBildspracheWechseltZwischenLuzernUndBern() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["3. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["3. Klasse"].tap()
+        let sprachen = finde("lernreise-sprachen", app)
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Englisch · Französisch ab der 5. Klasse", timeout: 8))
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        tippe("bildweg-wort-katze", app)
+        XCTAssertEqual(finde("bildweg-name-englisch", app).label, "the cat")
+        XCTAssertEqual(finde("bildweg-satz-englisch", app).label, "The cat sleeps in the basket.")
+        XCTAssertFalse(element("bildweg-name-franzoesisch", app).exists)
+        tippe("bildweg-zurueck", app)
+        tippe("bildweg-start-wort-englisch", app)
+        XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
+        tippe("bildweg-hilfe", app)
+        let tipp = finde("bildweg-hinweis", app).label
+        XCTAssertEqual(tipp, "Suche die spitzen Ohren und die langen Haare neben der Nase.")
+        tippe("bildweg-schliessen", app)
+
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+        app.buttons["Bern"].tap()
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Französisch · Englisch ab der 5. Klasse", timeout: 8))
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        XCTAssertFalse(element("bildweg-start-wort-englisch", app).exists)
+        tippe("bildweg-start-wort-franzoesisch", app)
+        XCTAssertEqual(finde("bildweg-lesewort", app).label, "le chat")
+        XCTAssertFalse(element("bildweg-hinweis", app).exists)
+        let tasten = (0..<3).map { "bildweg-wahl-\($0)" }
+        let beschreibungen = tasten.map { finde($0, app).label }
+        XCTAssertTrue(Set(beschreibungen).isDisjoint(with: ["die Katze", "le chat", "the cat"]))
+        XCTAssertFalse(beschreibungen.contains(tipp))
+        guard let index = beschreibungen.firstIndex(of: "Dieses Tier schnurrt und macht Miau.") else { return XCTFail("Die Beschreibung zur Katze fehlt.") }
+        tippe(tasten[index], app)
+        tippe("bildweg-pruefen", app)
+        XCTAssertTrue(finde("bildweg-ergebnis", app).label.contains("Das passt!"))
+        XCTAssertEqual(finde("bildweg-name-franzoesisch", app).label, "le chat")
+        XCTAssertEqual(finde("bildweg-satz-franzoesisch", app).label, "Le chat dort dans le panier.")
+        tippe("bildweg-schliessen", app)
+
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Luzern"].waitForExistence(timeout: 8))
+        app.buttons["Luzern"].tap()
+        XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Englisch · Französisch ab der 5. Klasse", timeout: 8))
+        tippe("lernreise-bilder", app)
+        XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
+        XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        XCTAssertFalse(element("bildweg-ergebnis", app).exists)
+    }
+
     @MainActor func testLesetextAuftragUndAntwortenBleibenGetrennt() {
         let app = start()
         tippe("lernreise-fach-deutsch", app)

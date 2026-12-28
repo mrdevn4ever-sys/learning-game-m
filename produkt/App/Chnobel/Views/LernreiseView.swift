@@ -69,6 +69,7 @@ struct LernreiseView: View {
     @State private var hausaufgaben = false
     @State private var tagesziel = false
     @State private var zielwege = false
+    @State private var bilder = false
     private enum Stationsfach: String, Identifiable {
         case deutsch, mathe, englisch, franzoesisch, nmg, informatik, sport, musik, gestalten, technik
         var id: String { rawValue }
@@ -264,7 +265,7 @@ struct LernreiseView: View {
                 }
                 Button("Behalten", role: .cancel) {}
             } message: {
-                Text("Alle Fächer, Pausen, Antworten, Tagesziele, Übungswege, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+                Text("Alle Fächer, Pausen, Antworten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -309,8 +310,18 @@ struct LernreiseView: View {
             }
     }
 
-    private var weitereWerkstätten: some View {
+    private var bildseiten: some View {
         lernseiten
+            .sheet(isPresented: $bilder) {
+                BildwegView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    guard phase == .active, bilder, !beschäftigt else { return }
+                    ändern(aktion)
+                }
+            }
+    }
+
+    private var weitereWerkstätten: some View {
+        bildseiten
             .sheet(isPresented: $medienlabor) {
                 MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                     guard phase == .active, medienlabor, !beschäftigt else { return }
@@ -432,6 +443,12 @@ struct LernreiseView: View {
             Text(sprachen).font(.callout).foregroundStyle(.secondary)
                 .accessibilityIdentifier("lernreise-sprachen")
             zielknopf
+            Button {
+                stoppen()
+                bilder = true
+            } label: {
+                BilderEinstieg(weiter: heft.bildheft.runde(.init(heft.kanton, heft.stufe)) != nil)
+            }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-bilder")
             Button {
                 stoppen()
                 lernstart = .bibliothek
@@ -626,6 +643,7 @@ struct LernreiseView: View {
             Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                 .font(.callout)
             FamilienzieleView(heft: heft)
+            Bildbericht(heft: heft.bildheft)
             FragequellenView()
             Tagesbericht(heft: heft.tagesheft)
             Freibericht(heft: heft.freiheft)
@@ -678,7 +696,7 @@ struct LernreiseView: View {
             }
             Divider()
             Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                 .font(.body)
             if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                 Button("Bericht sichern") { geschützt(.exportieren) }

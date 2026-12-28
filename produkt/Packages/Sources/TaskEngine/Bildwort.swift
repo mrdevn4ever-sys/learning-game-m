@@ -1,0 +1,242 @@
+/// Jedes Motiv behält seine Kennung beim Sprachwechsel. Das Merkmal
+/// beschreibt den Gegenstand, ohne die gesuchte Bezeichnung vorzusagen.
+public struct Bildwort: Sendable, Equatable, Identifiable {
+    public let id: String
+    public let gruppe: Int
+    public let wort: String
+    /// Leer, wenn im gezeigten Alltagssinn keine Mehrzahl geübt wird.
+    public let mehrzahl: String
+    public let satz: String
+    public let englisch: String
+    public let englischSatz: String
+    public let französisch: String
+    public let französischSatz: String
+    public let merkmal: String
+
+    private init(_ id: String, _ gruppe: Int, _ wort: String, _ mehrzahl: String, _ satz: String,
+                 en: String, _ englischSatz: String, fr: String, _ französischSatz: String,
+                 merkmal: String) {
+        self.id = id
+        self.gruppe = gruppe
+        self.wort = wort
+        self.mehrzahl = mehrzahl
+        self.satz = satz
+        englisch = en
+        self.englischSatz = englischSatz
+        französisch = fr
+        self.französischSatz = französischSatz
+        self.merkmal = merkmal
+    }
+
+    public static func finden(_ id: String) -> Bildwort? {
+        alle.first { $0.id == id }
+    }
+
+    public static let gruppen = [
+        "Tiere", "Essen", "Himmel und Wetter", "Natur",
+        "Schulsachen", "Zu Hause", "Unterwegs", "Spiel und Musik"
+    ]
+
+    public static let alle: [Bildwort] = [
+        Bildwort("katze", 0, "die Katze", "die Katzen", "Die Katze schläft im Korb.",
+                 en: "the cat", "The cat sleeps in the basket.",
+                 fr: "le chat", "Le chat dort dans le panier.",
+                 merkmal: "Dieses Tier schnurrt und macht Miau."),
+        Bildwort("hund", 0, "der Hund", "die Hunde", "Der Hund holt den Ball.",
+                 en: "the dog", "The dog fetches the ball.",
+                 fr: "le chien", "Le chien va chercher la balle.",
+                 merkmal: "Dieses Tier bellt und wedelt mit dem Schwanz."),
+        Bildwort("fisch", 0, "der Fisch", "die Fische", "Der Fisch schwimmt unter dem Boot.",
+                 en: "the fish", "The fish swims under the boat.",
+                 fr: "le poisson", "Le poisson nage sous le bateau.",
+                 merkmal: "Dieses Tier schwimmt mit Flossen und atmet durch Kiemen."),
+        Bildwort("vogel", 0, "der Vogel", "die Vögel", "Der Vogel trägt einen Zweig.",
+                 en: "the bird", "The bird carries a twig.",
+                 fr: "l’oiseau", "L’oiseau porte une brindille.",
+                 merkmal: "Dieses Tier hat Federn und einen Schnabel."),
+        Bildwort("hase", 0, "der Hase", "die Hasen", "Der Hase springt über einen Stein.",
+                 en: "the hare", "The hare jumps over a stone.",
+                 fr: "le lièvre", "Le lièvre saute par-dessus une pierre.",
+                 merkmal: "Dieses Tier hat lange Ohren und hoppelt über das Feld."),
+        Bildwort("schmetterling", 0, "der Schmetterling", "die Schmetterlinge",
+                 "Der Schmetterling landet auf einer Blume.",
+                 en: "the butterfly", "The butterfly lands on a flower.",
+                 fr: "le papillon", "Le papillon se pose sur une fleur.",
+                 merkmal: "Dieses Insekt hat vier Flügel. Früher war es eine Raupe."),
+
+        Bildwort("apfel", 1, "der Apfel", "die Äpfel", "Der Apfel fällt ins Gras.",
+                 en: "the apple", "The apple falls into the grass.",
+                 fr: "la pomme", "La pomme tombe dans l’herbe.",
+                 merkmal: "Diese runde Frucht hat ein Kerngehäuse. Beim Hineinbeissen knackt es."),
+        Bildwort("birne", 1, "die Birne", "die Birnen", "Die Birne ist weich und süss.",
+                 en: "the pear", "The pear is soft and sweet.",
+                 fr: "la poire", "La poire est tendre et sucrée.",
+                 merkmal: "Diese Frucht hat einen dicken Bauch und wird zum Stiel hin schmal."),
+        Bildwort("banane", 1, "die Banane", "die Bananen", "Ich schäle die Banane.",
+                 en: "the banana", "I peel the banana.",
+                 fr: "la banane", "J’épluche la banane.",
+                 merkmal: "Diese lange, krumme Frucht kannst du von Hand schälen."),
+        Bildwort("karotte", 1, "die Karotte", "die Karotten", "Die Karotte wächst im Garten.",
+                 en: "the carrot", "The carrot grows in the garden.",
+                 fr: "la carotte", "La carotte pousse dans le jardin.",
+                 merkmal: "Von diesem Gemüse essen wir die lange, spitze Wurzel."),
+        Bildwort("brot", 1, "das Brot", "die Brote", "Das Brot kommt aus dem Ofen.",
+                 en: "the bread", "The bread comes out of the oven.",
+                 fr: "le pain", "Le pain sort du four.",
+                 merkmal: "Der Bäcker formt aus Teig einen Laib mit einer Kruste."),
+        Bildwort("kaese", 1, "der Käse", "", "Der Käse schmilzt in der Pfanne.",
+                 en: "the cheese", "The cheese melts in the pan.",
+                 fr: "le fromage", "Le fromage fond dans la poêle.",
+                 merkmal: "Aus Milch entsteht ein Laib, der manchmal Löcher hat."),
+
+        Bildwort("sonne", 2, "die Sonne", "die Sonnen", "Die Sonne wärmt mein Gesicht.",
+                 en: "the sun", "The sun warms my face.",
+                 fr: "le soleil", "Le soleil réchauffe mon visage.",
+                 merkmal: "Sie macht den Tag hell und wärmt die Erde."),
+        Bildwort("mond", 2, "der Mond", "die Monde", "Der Mond steht über dem See.",
+                 en: "the moon", "The moon is above the lake.",
+                 fr: "la lune", "La lune est au-dessus du lac.",
+                 merkmal: "Er kreist um die Erde. Mal siehst du eine Sichel, mal eine Scheibe."),
+        Bildwort("stern", 2, "der Stern", "die Sterne", "Ein Stern funkelt am Himmel.",
+                 en: "the star", "A star twinkles in the sky.",
+                 fr: "l’étoile", "Une étoile scintille dans le ciel.",
+                 merkmal: "Nachts sieht er wie ein winziger Lichtpunkt aus. Wir malen ihn oft mit fünf Zacken."),
+        Bildwort("wolke", 2, "die Wolke", "die Wolken", "Die Wolke verdeckt die Sonne.",
+                 en: "the cloud", "The cloud hides the sun.",
+                 fr: "le nuage", "Le nuage cache le soleil.",
+                 merkmal: "Sie schwebt am Himmel und sieht manchmal wie Watte aus."),
+        Bildwort("regen", 2, "der Regen", "", "Der Regen klopft ans Fenster.",
+                 en: "the rain", "The rain taps on the window.",
+                 fr: "la pluie", "La pluie frappe à la fenêtre.",
+                 merkmal: "Viele Wassertropfen fallen vom Himmel und bilden Pfützen."),
+        Bildwort("schnee", 2, "der Schnee", "", "Im Schnee sehe ich Spuren.",
+                 en: "the snow", "I see tracks in the snow.",
+                 fr: "la neige", "Je vois des traces dans la neige.",
+                 merkmal: "Er fällt in Flocken. Du kannst daraus eine Kugel formen."),
+
+        Bildwort("baum", 3, "der Baum", "die Bäume", "Der Baum gibt uns Schatten.",
+                 en: "the tree", "The tree gives us shade.",
+                 fr: "l’arbre", "L’arbre nous donne de l’ombre.",
+                 merkmal: "Aus einem hohen Stamm wachsen Äste und Zweige."),
+        Bildwort("blume", 3, "die Blume", "die Blumen", "Eine Biene besucht die Blume.",
+                 en: "the flower", "A bee visits the flower.",
+                 fr: "la fleur", "Une abeille visite la fleur.",
+                 merkmal: "Am Ende des Stängels sitzt eine Blüte. Dort sammeln Bienen Nektar."),
+        Bildwort("blatt", 3, "das Blatt", "die Blätter", "Das Blatt tanzt im Wind.",
+                 en: "the leaf", "The leaf dances in the wind.",
+                 fr: "la feuille", "La feuille danse dans le vent.",
+                 merkmal: "Es hängt am Zweig und hat feine Adern."),
+        Bildwort("pilz", 3, "der Pilz", "die Pilze", "Der Pilz wächst im Moos.",
+                 en: "the mushroom", "The mushroom grows in the moss.",
+                 fr: "le champignon", "Le champignon pousse dans la mousse.",
+                 merkmal: "Im Wald steht ein Hut auf einem Stiel."),
+        Bildwort("berg", 3, "der Berg", "die Berge", "Auf dem Berg liegt Schnee.",
+                 en: "the mountain", "There is snow on the mountain.",
+                 fr: "la montagne", "Il y a de la neige sur la montagne.",
+                 merkmal: "Ein steiler Weg führt vom Tal hinauf bis zum Gipfel."),
+        Bildwort("fluss", 3, "der Fluss", "die Flüsse", "Eine Brücke führt über den Fluss.",
+                 en: "the river", "A bridge crosses the river.",
+                 fr: "la rivière", "Un pont traverse la rivière.",
+                 merkmal: "Zwischen zwei Ufern strömt Wasser durch das Tal."),
+
+        Bildwort("buch", 4, "das Buch", "die Bücher", "Ich öffne das Buch.",
+                 en: "the book", "I open the book.",
+                 fr: "le livre", "J’ouvre le livre.",
+                 merkmal: "Zwischen zwei Deckeln kannst du viele Seiten umblättern."),
+        Bildwort("stift", 4, "der Bleistift", "die Bleistifte", "Ich spitze den Bleistift.",
+                 en: "the pencil", "I sharpen the pencil.",
+                 fr: "le crayon", "Je taille le crayon.",
+                 merkmal: "Die Mine steckt im Holz. Deine Striche kannst du ausradieren."),
+        Bildwort("schere", 4, "die Schere", "die Scheren", "Ich schneide mit der Schere Papier.",
+                 en: "the scissors", "I cut paper with the scissors.",
+                 fr: "les ciseaux", "Je découpe du papier avec les ciseaux.",
+                 merkmal: "Zwei Klingen öffnen und schliessen sich beim Schneiden."),
+        Bildwort("lineal", 4, "das Lineal", "die Lineale", "Ich messe das Heft mit dem Lineal.",
+                 en: "the ruler", "I measure the notebook with the ruler.",
+                 fr: "la règle", "Je mesure le cahier avec la règle.",
+                 merkmal: "Die gerade Kante und die kleinen Striche helfen dir beim Messen."),
+        Bildwort("rucksack", 4, "der Rucksack", "die Rucksäcke", "Mein Heft steckt im Rucksack.",
+                 en: "the backpack", "My notebook is in the backpack.",
+                 fr: "le sac à dos", "Mon cahier est dans le sac à dos.",
+                 merkmal: "Diese Tasche trägst du mit zwei Trägern über den Schultern."),
+        Bildwort("pinsel", 4, "der Pinsel", "die Pinsel", "Ich wasche den Pinsel aus.",
+                 en: "the paintbrush", "I wash the paintbrush.",
+                 fr: "le pinceau", "Je lave le pinceau.",
+                 merkmal: "Am Griff sitzen weiche Haare. Damit malst du auf Papier."),
+
+        Bildwort("haus", 5, "das Haus", "die Häuser", "Das Haus steht am See.",
+                 en: "the house", "The house is by the lake.",
+                 fr: "la maison", "La maison est au bord du lac.",
+                 merkmal: "Es hat ein Dach, Türen und Fenster. Menschen wohnen darin."),
+        Bildwort("stuhl", 5, "der Stuhl", "die Stühle", "Ich stelle den Stuhl ans Fenster.",
+                 en: "the chair", "I put the chair by the window.",
+                 fr: "la chaise", "Je place la chaise près de la fenêtre.",
+                 merkmal: "Du sitzt auf einer Fläche und lehnst dich mit dem Rücken an."),
+        Bildwort("tisch", 5, "der Tisch", "die Tische", "Wir decken den Tisch.",
+                 en: "the table", "We set the table.",
+                 fr: "la table", "Nous mettons la table.",
+                 merkmal: "Auf der grossen Platte stehen beim Essen die Teller."),
+        Bildwort("bett", 5, "das Bett", "die Betten", "Mein Teddy sitzt auf dem Bett.",
+                 en: "the bed", "My teddy bear is sitting on the bed.",
+                 fr: "le lit", "Mon ours en peluche est assis sur le lit.",
+                 merkmal: "Hier schläfst du auf einer Matratze unter der Decke."),
+        Bildwort("lampe", 5, "die Lampe", "die Lampen", "Ich schalte die Lampe ein.",
+                 en: "the lamp", "I switch on the lamp.",
+                 fr: "la lampe", "J’allume la lampe.",
+                 merkmal: "Du schaltest sie ein, damit es im Zimmer hell wird."),
+        Bildwort("uhr", 5, "die Uhr", "die Uhren", "Die Uhr hängt an der Wand.",
+                 en: "the clock", "The clock hangs on the wall.",
+                 fr: "l’horloge", "L’horloge est accrochée au mur.",
+                 merkmal: "Zwei Zeiger zeigen dir die Stunden und die Minuten."),
+
+        Bildwort("velo", 6, "das Velo", "die Velos", "Ich fahre mit dem Velo zum See.",
+                 en: "the bicycle", "I ride the bicycle to the lake.",
+                 fr: "le vélo", "Je vais au lac à vélo.",
+                 merkmal: "Es hat zwei Räder. Du trittst in die Pedale."),
+        Bildwort("bus", 6, "der Bus", "die Busse", "Der Bus hält vor der Schule.",
+                 en: "the bus", "The bus stops in front of the school.",
+                 fr: "le bus", "Le bus s’arrête devant l’école.",
+                 merkmal: "Es fährt auf der Strasse. Viele Menschen steigen an der Haltestelle ein."),
+        Bildwort("zug", 6, "der Zug", "die Züge", "Der Zug fährt durch den Tunnel.",
+                 en: "the train", "The train goes through the tunnel.",
+                 fr: "le train", "Le train passe dans le tunnel.",
+                 merkmal: "Viele Wagen rollen zusammen auf Schienen."),
+        Bildwort("auto", 6, "das Auto", "die Autos", "Das Auto steht in der Garage.",
+                 en: "the car", "The car is in the garage.",
+                 fr: "la voiture", "La voiture est dans le garage.",
+                 merkmal: "Dieses Fahrzeug hat vier Räder und Platz für eine Familie."),
+        Bildwort("schiff", 6, "das Schiff", "die Schiffe", "Das Schiff verlässt den Hafen.",
+                 en: "the ship", "The ship leaves the harbour.",
+                 fr: "le bateau", "Le bateau quitte le port.",
+                 merkmal: "Es fährt auf dem Wasser. Zum Festmachen braucht es Seile."),
+        Bildwort("flugzeug", 6, "das Flugzeug", "die Flugzeuge", "Das Flugzeug landet im Nebel.",
+                 en: "the plane", "The plane lands in the fog.",
+                 fr: "l’avion", "L’avion atterrit dans le brouillard.",
+                 merkmal: "Es hat zwei lange Tragflächen und bringt Menschen durch die Luft."),
+
+        Bildwort("ball", 7, "der Ball", "die Bälle", "Der Ball rollt ins Tor.",
+                 en: "the ball", "The ball rolls into the goal.",
+                 fr: "le ballon", "Le ballon roule dans le but.",
+                 merkmal: "Er ist rund. Mit dem Fuss kannst du ihn ins Tor schiessen."),
+        Bildwort("trommel", 7, "die Trommel", "die Trommeln", "Ich klopfe auf die Trommel.",
+                 en: "the drum", "I tap the drum.",
+                 fr: "le tambour", "Je tape sur le tambour.",
+                 merkmal: "Auf ein gespanntes Fell schlägst du mit zwei Stöcken."),
+        Bildwort("gitarre", 7, "die Gitarre", "die Gitarren", "Die Gitarre hat sechs Saiten.",
+                 en: "the guitar", "The guitar has six strings.",
+                 fr: "la guitare", "La guitare a six cordes.",
+                 merkmal: "Du zupfst die Saiten. Die andere Hand hält den langen Hals."),
+        Bildwort("drachen", 7, "der Drachen", "die Drachen", "Der Drachen steigt im Wind.",
+                 en: "the kite", "The kite rises in the wind.",
+                 fr: "le cerf-volant", "Le cerf-volant monte dans le vent.",
+                 merkmal: "Du hältst die Schnur fest. Der Wind trägt ihn hoch in die Luft."),
+        Bildwort("puzzle", 7, "das Puzzle", "die Puzzles", "Dem Puzzle fehlt ein Teil.",
+                 en: "the jigsaw puzzle", "The jigsaw puzzle is missing a piece.",
+                 fr: "le puzzle", "Il manque une pièce au puzzle.",
+                 merkmal: "Viele kleine Teile passen genau ineinander und ergeben ein Bild."),
+        Bildwort("wuerfel", 7, "der Würfel", "die Würfel", "Ich werfe den Würfel.",
+                 en: "the die", "I roll the die.",
+                 fr: "le dé", "Je lance le dé.",
+                 merkmal: "Seine sechs Seiten tragen Punkte. Du wirfst ihn beim Spielen.")
+    ]
+}
