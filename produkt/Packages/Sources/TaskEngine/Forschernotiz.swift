@@ -87,6 +87,12 @@ public struct Forschernotiz: Codable, Equatable, Sendable, Identifiable {
 
     public var hatIdee: Bool { !vermutung.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
+    /// Leere Felder dürfen übersprungen werden. Eine beanstandete Eingabe
+    /// muss vor dem Wechsel noch korrigiert oder entfernt werden können.
+    public var brauchtKorrektur: Bool {
+        Lernsuche.schreibschutz([vermutung, beobachtung, erklärung]) != nil
+    }
+
     public var hinweis: String? {
         let texte = [vermutung, beobachtung, erklärung]
         if texte.allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {

@@ -127,6 +127,33 @@ struct ForscherheftTests {
         #expect(!String(decoding: daten, as: UTF8.self).contains(entwurf.vermutung))
     }
 
+    @Test func schreibschutzVorDemSperrenJedesFeldsPruefenUndAufheben() throws {
+        var h = Lernreise()
+        _ = h.anwenden(.profil(.luzern, 1), zeit: 100)
+        let id = Stationsjournal.Kennung("NMG.1.1.a", .luzern, 1)
+        _ = h.anwenden(.stationV1(id, .forschen(UUID())), zeit: 100)
+        let start = try #require(h.stationen.blatt(.luzern, id.code))
+        var n = Forschernotiz(start)
+        #expect(!n.brauchtKorrektur && n.hinweis != nil)
+        n.notieren(.vermutung, "Meine Adresse", bei: start)
+        #expect(n.brauchtKorrektur && n.hinweis != nil)
+        n.notieren(.vermutung, "", bei: start)
+        #expect(!n.brauchtKorrektur)
+        n.notieren(.vermutung, "Ich sehe zwei Ohren", bei: start)
+        #expect(!n.brauchtKorrektur && n.hinweis == nil)
+        _ = h.anwenden(.stationV1(id, .aufdecken(.notiz)), zeit: 101)
+        let offen = try #require(h.stationen.blatt(.luzern, id.code))
+        try #require(offen.ersteIdee == .notiz)
+        n.notieren(.beobachtung, "Mein Name", bei: offen)
+        n.notieren(.erklärung, "Meine Schule", bei: offen)
+        #expect(n.brauchtKorrektur)
+        n.notieren(.beobachtung, "Ein Ohr ist braun.", bei: offen)
+        #expect(n.brauchtKorrektur)
+        n.notieren(.erklärung, "Die Farben sind verschieden.", bei: offen)
+        #expect(!n.brauchtKorrektur && n.hinweis == nil)
+        #expect(n.vermutung == "Ich sehe zwei Ohren")
+    }
+
     @Test func privatangabenUndUeberlaengeAbweisen() async throws {
         let u = try ordner()
         defer { try? dateien.removeItem(at: u) }

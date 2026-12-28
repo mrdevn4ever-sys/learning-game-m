@@ -16,6 +16,7 @@ struct Forschertisch<Ton: View>: View {
     let nurSichern: Bool
     @Binding var ungesichert: Bool
     @Binding var arbeitet: Bool
+    @Binding var brauchtKorrektur: Bool
     let senden: (Stationsjournal.Schritt) -> Void
     let hören: (Stationsstimme.Ziel) -> Ton
 
@@ -38,7 +39,7 @@ struct Forschertisch<Ton: View>: View {
             if nurSichern {
                 Label("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle")
                     .font(.headline).accessibilityIdentifier("nmg-schritt-ungewiss")
-                if ungesichert { Text("Deine Notiz ist noch hier. Du kannst sie im Forscherheft sichern.") }
+                if ungesichert { Text("Deine Notiz ist noch hier. Prüfe sie vor dem Sichern.") }
                 Text("Schliesse danach die Stationen und lade die Lernreise erneut.")
                 if entwurf.gehört(zu: blatt) {
                     forschungsentwurf
@@ -95,7 +96,8 @@ struct Forschertisch<Ton: View>: View {
         sichern
         if entwurf.hatIdee {
             Button("Meine Idee steht · Spur öffnen") { öffnen(.notiz) }
-                .buttonStyle(.borderedProminent).accessibilityIdentifier("nmg-aufdecken")
+                .buttonStyle(.borderedProminent).disabled(entwurf.brauchtKorrektur)
+                .accessibilityIdentifier("nmg-aufdecken")
         } else {
             Button("Ich habe eine Idee im Kopf · Spur öffnen") { öffnen(.ohneText) }
                 .buttonStyle(.borderedProminent).accessibilityIdentifier("nmg-kopf")
@@ -104,6 +106,7 @@ struct Forschertisch<Ton: View>: View {
     }
 
     private func öffnen(_ wert: Forscherstart) {
+        guard !entwurf.brauchtKorrektur else { return }
         schreibt = nil
         senden(.aufdecken(wert))
     }
@@ -155,6 +158,7 @@ struct Forschertisch<Ton: View>: View {
                     return
                 }
                 notiz = neu
+                brauchtKorrektur = neu.brauchtKorrektur
                 let gespeichert = stand?.eintrag(blatt.id)
                 let passend = gespeichert.flatMap { $0.gehört(zu: blatt) ? $0 : nil }
                 ungesichert = neu != (passend ?? Forschernotiz(blatt))
@@ -176,6 +180,10 @@ struct Forschertisch<Ton: View>: View {
         Text("Speichere nur Gedanken zur Aufgabe. Wer dein Bildprofil öffnet, kann die Texte lesen. Im Bericht stehen keine Notiztexte.").font(.callout)
         if let hinweis = entwurf.hinweis, ungesichert {
             Text(hinweis).accessibilityIdentifier("nmg-hinweis")
+            if entwurf.brauchtKorrektur {
+                Text("Ändere die Stelle oder leere das Feld. Dann kannst du weitergehen.")
+                    .accessibilityIdentifier("nmg-korrigieren")
+            }
         }
         if stand == nil {
             Button("Speicherstand neu prüfen") { Task { await laden(erstmals: false) } }

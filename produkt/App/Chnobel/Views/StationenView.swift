@@ -463,6 +463,7 @@ private struct Stationsblatt: View {
     @State private var rückblickGewählt = false
     @State private var eingestiegen = Int64(Date().timeIntervalSince1970)
     @State private var eigenerEntwurf = Lernnotiz()
+    @State private var forschungKorrigieren = false
     @State private var entwurfNummer = 0
     private var zeigen: Bool { archivVergleich || beleg?.zweite.sichtbar == true }
     @State private var materialOffen = false
@@ -568,7 +569,7 @@ private struct Stationsblatt: View {
                     }
                     if s.forschen {
                         Forschertisch(blatt: blatt, nurSichern: nurSichern, ungesichert: $ungesichert,
-                                      arbeitet: $schreibtHeft,
+                                      arbeitet: $schreibtHeft, brauchtKorrektur: $forschungKorrigieren,
                                       senden: { schritt in anhalten(); senden(schritt) }, hören: hören)
                     }
                     if !nurSichern {
@@ -748,8 +749,16 @@ private struct Stationsblatt: View {
             }.accessibilityIdentifier("station-tipp")
         }
         if blatt.plan?.fertig != false && blatt.musik?.fertig != false && blatt.werk?.fertig != false {
-            Button("Neue Frage zum Thema") { anhalten(); senden(.zurFrage) }
-                .buttonStyle(.borderedProminent).accessibilityIdentifier("station-weiter")
+            Button("Neue Frage zum Thema") {
+                guard !forschungKorrigieren else { return }
+                anhalten()
+                senden(.zurFrage)
+            }
+            .buttonStyle(.borderedProminent).disabled(forschungKorrigieren)
+            .accessibilityIdentifier("station-weiter")
+            if forschungKorrigieren {
+                Text("Prüfe zuerst den Hinweis bei deiner Notiz.")
+            }
             Text(s.sportplanung ? "Der Plan und die nächste Frage zählen getrennt. Wie du dich bewegst, kann Chnobel nicht sehen." : "Deinen eigenen Weg besprichst du am besten mit jemandem. Chnobel prüft die nächste Frage.")
                 .font(.callout)
         }
