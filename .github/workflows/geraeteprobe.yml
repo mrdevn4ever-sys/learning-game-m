@@ -1,0 +1,37 @@
+name: Chnobel · Lernmaterial im zweiten Durchlauf ohne Freigabe
+on:
+  push:
+    branches: [ci/lernmaterial-pruefung-128r]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '1bf4140b457fe6147034560b08eacb9c46771c59'
+  STAND: '1bf4140b457fe6147034560b08eacb9c46771c59'
+jobs:
+  inventar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '1bf4140b457fe6147034560b08eacb9c46771c59'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Isolierte Prüfung der Lernmaterialien und der Gerätewerkzeuge
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python -B -m unittest discover -v -s produkt/werkzeuge/lernreise
+          python -B -m unittest discover -v -s steuerung/werkzeuge/lernreise -p test_geraet.py
+          python -B -m unittest discover -v -s steuerung/werkzeuge/lernreise/testflight
+          test -z "$(git status --porcelain)"
