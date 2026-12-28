@@ -1,0 +1,65 @@
+name: Chnobel · Namen und Zuordnung der 249 iPad-Prüfungen ohne Geräteausführung
+on:
+  push:
+    branches: [ci/ipad-abgleich-120m]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'c2ed25335ab9c800047c5ca4acc3b83c60f04e9c'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '9c62e00584de418a39fae0d0fd03484315e19a24'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c2ed25335ab9c800047c5ca4acc3b83c60f04e9c'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '9c62e00584de418a39fae0d0fd03484315e19a24'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          echo 'df2f4ca0911dfd356ea35d86775636a4365f7a2f34fbe0414cf00037f518df1f  quelle/steuerung/werkzeuge/lernreise/sprachzeiten/Sprachzeiten.swift' | sha256sum -c -
+          echo '8318716e1128ff09be5ca1eb43050bb2e19cde69d92fcda7dcdb071e016a63b2  quelle/steuerung/werkzeuge/lernreise/uebungszeiten/Uebungszeiten.swift' | sha256sum -c -
+          echo '3d8c2156145c3f8865290123227b685c00d82b38e6b006ff6b232ef0f78981d8  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Jahreszeiten.swift' | sha256sum -c -
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Gerätekennungen den unveränderten Gruppen zuordnen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD:$PWD/../quelle/steuerung/werkzeuge/lernreise/ipadfolgen"
+          python -B - <<'PY'
+          import json
+          import plan
+          gruppen = plan.verteilen(plan.inventory())
+          zahlen = plan.kennzahlen(gruppen)
+          alle = set()
+          for i, g in enumerate(gruppen, 1):
+              for art in ("ui", "swiftdata"):
+                  for zeile in g[art]["definitions"]:
+                      name = zeile["id"]
+                      assert name not in alle
+                      alle.add(name)
+                      print("ZUORDNUNG-V1", i, art, name)
+          assert len(alle) == 249
+          for z in zahlen:
+              print("GRUPPE-V1", json.dumps(z, sort_keys=True))
+          PY
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
