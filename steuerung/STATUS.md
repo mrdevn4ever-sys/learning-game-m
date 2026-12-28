@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Vorlesen, Wiederaufnahme und sichtbare Hilfe am 28. Dezember 2026
+
+[Produkt ddad47b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ddad47bc8256303f083cf61ee597421c11897873) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-ddad47b.md). Keine Freigabe.
+
+- Der [Stationsabgleich](../docs/lehrplan/stationsabgleich.md) fand zu allen 1’281 Einträgen pro Kanton eine Station mit zwölf befüllten Textfeldern. Die Ausgangsprüfung und sieben Gegenproben mit gezielten Fehlern in Kopien der Daten sind bestanden. Die fachliche Prüfung bleibt offen.
+- Die [Lesefassungen](../docs/lehrplan/lesefassungen.md) trennen Auftrag, verfügbare Wahlmöglichkeiten und Hilfestufen. Beim Lautvergleich bleiben die Buchstaben mit der Bildschirmlesefunktion zugänglich. Schweizer Beträge, Fahrplanzeiten und Dezimalstellen haben eine eigene Sprechfassung.
+- Die [Textprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382227852/job/162025390111) hat 688 Teiltexte aus zwei Rechentabellen und einer Modultabelle geprüft. Davon haben 265 eine andere Leseform. Für alle 1’440 Tagesminuten, 10’000 Rappenbeträge und 2’000 Zahlenpaare wurden je zwei Darstellungen geprüft. Die [104 offenen Verläufe](../docs/lehrplan/denkwege-ddad47b.json) ergaben dieselben schriftlichen Urteile wie auf d1d48f5. Keine Aussage zur tatsächlichen Tonwiedergabe.
+- [Acht Tests zur Wiederaufnahme](../docs/lehrplan/lesefassungen.md) prüfen den Einstieg über «Weiterlernen» und «Wiederholen» auf Ebene des Lernhefts. Die sieben Themen erscheinen nach der letzten Abgabe ab 24 Stunden Gerätezeit erneut. Die Ansicht zeigt den früheren Lösungsweg erst auf Wunsch.
+- Vier bestehende Bildproben verlangen den sichtbaren Anfang der Hilfe ohne Suchgeste. Die Wirkung des oberen Sprungziels auf dem iPad bleibt offen.
+- [1’553 Pakettests in 178 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52380256714/job/162018672876), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382227852/job/162025390111) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 21’964 Zeichenketten in 321 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382554726) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-ddad47b.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-ddad47b.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Sieben Gegenproben am 28. Dezember 2026
 
 [Produkt d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-d1d48f5.md). Keine Freigabe.

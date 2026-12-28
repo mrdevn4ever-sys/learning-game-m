@@ -1,8 +1,12 @@
 # Was in den beiden Primarschulprofilen erreichbar ist
 
+## Vom Lehrplaneintrag zur passenden Aufgabe
+
+Der [Abgleich aller 2’562 Registerzeilen](stationsabgleich.md) verbindet die Einträge mit 1’405 verschiedenen Stationscodes. Er prüft die Zuordnung und die vorhandenen Texte. Die fachliche Abnahme der einzelnen Tätigkeiten bleibt offen.
+
 ## Alle Fächer nach Klasse und Kanton
 
-Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374444696/job/161998734455) verwendet die Lernwege und Modulfragen aus [d1d48f5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d1d48f5a65270f36a0c0f0cf50a71da9ca70263b) und die in den beiden Kantonslisten eingetragenen Blattnummern.
+Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382227852/job/162025390111) verwendet die Lernwege und Modulfragen aus [ddad47b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ddad47bc8256303f083cf61ee597421c11897873) und die in den beiden Kantonslisten eingetragenen Blattnummern.
 
 ## Erneute Prüfung am 28. Dezember 2026
 

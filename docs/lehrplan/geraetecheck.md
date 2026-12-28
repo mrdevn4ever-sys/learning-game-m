@@ -584,3 +584,7 @@ Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions
 ## Gegenproben · d1d48f5
 
 [Sieben fachliche Kontraste und die offene Bedienprobe](denkwege.md) im [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52374725439). Beim [früheren Lauf b707f60](ipad-einzelproben-b707f60.json) starteten 66 verschiedene Methoden. 47 bestanden, acht schlugen fehl und elf haben keinen Abschluss. Alle 66 Namen sind weiterhin im neuen Bestand enthalten. Es gibt keine Übertragung von Ergebnissen auf den neuen Quellstand.
+
+## Lesefassungen und Bildhilfe · ddad47b
+
+[Anleitung mit getrennten Prüfpunkten](lesefassungen.md) für den [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382554726). Vier bestehende Bildtests verlangen den sichtbaren Anfang vor jeder Suchgeste. Für die sieben Themen nach einer Abgabe und nach einer Pause über die beiden Einträge im Reiseheft einsteigen. Ansagen sowie Reihenfolge von Rückblick und neuer Aufgabe prüfen. Diese Prüfungen sind am Gerät noch auszuführen.
