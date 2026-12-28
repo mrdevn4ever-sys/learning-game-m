@@ -18,7 +18,16 @@ WEGE = {
     "testSkizzeStrichRueckgaengigUndTextBisZumLeeren":
         "lernen-entwurf-oeffnen lernen-striche lernen-strich-zurueck lernen-strich-vor lernen-leeren",
     "testSkizzeNurMitTastaturOhneUebertragBeimAufgabenwechsel":
-        "lernen-entwurf-oeffnen lernen-entwurf lernen-striche labor-schliessen lernen-leeren",
+        "lernen-entwurf-oeffnen lernen-entwurf lernen-striche labor-schliessen lernen-leeren "
+        "schreibheft-oeffnen schreibheft-schliessen schreibheft-laden",
+    "testKurzaufgabeLetztenStrichNachVergleichWiederherstellen":
+        "frei-selbst frei-loesung lernen-entwurf-oeffnen lernen-strich-zurueck lernen-strich-vor "
+        "weiter-entwurf-oeffnen weiter-entwurf weiter-entwurf-fertig weiter-striche "
+        "weiter-strich-vor weiter-strich-zurueck",
+    "testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite":
+        "lernreise-klasse lernreise-englisch sprache-wortschatz",
+    "testKurzantwortBleibtNachNeustartImRueckblickGetrennt":
+        "lernreise-tagesziel tag-kurz frei-start",
 }
 REIHEN = {name: frozenset(werte.split()) for name, werte in WEGE.items()}
 ZEIT = re.compile(r'^\s*t =\s*([0-9]{1,6})(?:\.([0-9]{1,3}))?s\s+(.*)$')

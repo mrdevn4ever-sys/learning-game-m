@@ -1,6 +1,6 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 4069043](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4069043c9c48a0601457876d52d83ef23aad97c3) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’401 Paketfälle und 241 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 195 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle da7125f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da7125faa4bd39145a869646643f172de2d16885) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’401 Paketfälle und 242 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 196 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
@@ -16,7 +16,7 @@ Die 13 globalen Swift-Tests bleiben gemeinsam im ersten Teil. Er wählt ihr Modu
 
 ## Bedienung bei einem Fehlschlag
 
-Für [acht konkret benannte Methoden](ablauf.py) liest die Diagnose die ausgegebenen Zeitangaben und Aktionen von XCTest mit. Bei einem Fehlschlag oder einem Abbruch wegen Stille gibt sie, falls erkennbar, einen Eintrag mit festgelegten Kennungen und Zählern aus. Ein neuer Tastendruck verwirft die vorherige Zuordnung. Die letzte gesuchte Stelle ist kein Nachweis, dass sie sichtbar oder erreichbar war. Der Zeitabstand reicht vom letzten bekannten Tastendruck bis zur letzten beobachteten Zeitangabe. Andere Geräte, Sprachen und Xcode-Versionen können eine andere Ausgabe liefern.
+Für [elf konkret benannte Methoden](ablauf.py) liest die Diagnose die ausgegebenen Zeitangaben und Aktionen von XCTest mit. Bei einem Fehlschlag oder einem Abbruch wegen Stille gibt sie, falls erkennbar, einen Eintrag mit festgelegten Kennungen und Zählern aus. Ein neuer Tastendruck verwirft die vorherige Zuordnung. Die letzte gesuchte Stelle ist kein Nachweis, dass sie sichtbar oder erreichbar war. Der Zeitabstand reicht vom letzten bekannten Tastendruck bis zur letzten beobachteten Zeitangabe. Andere Geräte, Sprachen und Xcode-Versionen können eine andere Ausgabe liefern.
 
 Die [Gegenproben](test_ablauf.py) prüfen die Fälle einzeln und vergleichen die erlaubten Kennungen mit den Ansichten und Tests. Eine weitere Probe in [test_folgen.py](test_folgen.py) führt einen Unterprozess aus, der einen fehlgeschlagenen Test nachbildet. Der Status 65 und das vollständige interne Protokoll müssen unverändert bleiben. Die Zusammenfassung darf keinen freien Beispieltext ausgeben. Die ursprünglichen Kriterien zur Auswertung der Xcode-Ergebnisse bleiben bestehen.
 
@@ -28,7 +28,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 4069043c9c48a0601457876d52d83ef23aad97c3
+git -C "$werkzeug" worktree add --detach "$ordner/app" da7125faa4bd39145a869646643f172de2d16885
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"

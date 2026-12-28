@@ -64,11 +64,11 @@ class AblaufTests(unittest.TestCase):
             self.x.lesen('t = 1s Tap "tag-wiederholen" Button')
             self.assertIsNone(self.x.lesen(grenze(n, "failed", k)))
 
-    def test_alle_acht_methoden_und_kennungen(self):
+    def test_alle_elf_methoden_und_kennungen(self):
         p = Path("produkt/App")
         tests = (p / "ChnobelUITests/LernmaterialUITests.swift").read_text(encoding="utf-8")
         ansichten = [f.read_text(encoding="utf-8") for f in (p / "Chnobel/Views").glob("*.swift")]
-        self.assertEqual(len(WEGE), 8)
+        self.assertEqual(len(WEGE), 11)
         for name, werte in WEGE.items():
             start = "func " + name + "()"
             self.assertEqual(tests.count(start), 1)
@@ -79,6 +79,56 @@ class AblaufTests(unittest.TestCase):
                     muster = r'.accessibilityIdentifier("bildweg-wahl-\(i)")'
                 elif wert in ("bruch-blatt-aufgabe", "bruch-blatt-schritt"):
                     muster = '.accessibilityIdentifier(aufgabe ? "bruch-blatt-aufgabe" : "bruch-blatt-schritt")'
+                elif wert == "lernreise-englisch":
+                    muster = 'self == .mathe ? "lernreise-stationen" : "lernreise-" + rawValue'
+                    reise = (p / "Chnobel/Views/LernreiseView.swift").read_text(encoding="utf-8")
+                    self.assertIn("case deutsch, mathe, englisch,", reise)
+                    self.assertIn("angebot(f.name, f.fach.symbol, f.taste,", reise)
+                elif wert.startswith(("lernen-", "weiter-")):
+                    ende = wert.split("-", 1)[1]
+                    muster = f'.accessibilityIdentifier(folge ? "weiter-{ende}" : "lernen-{ende}")'
                 else:
                     muster = '.accessibilityIdentifier("' + wert + '")'
                 self.assertEqual(sum(x.count(muster) for x in ansichten), 1, wert)
+
+    def test_letzter_strich_bleibt_dem_ersten_entwurf_zugeordnet(self):
+        kurz = "testKurzaufgabeLetztenStrichNachVergleichWiederherstellen"
+        self.x.lesen(grenze(kurz, "started"))
+        self.x.lesen('t = 10.00s Tap "lernen-strich-zurueck" Button')
+        self.x.lesen('t = 11.04s Checking existence of `"lernen-strich-vor" Button`')
+        self.assertEqual(self.x.bericht()["letzteSuche"], "lernen-strich-vor")
+        self.x.lesen('t = 19.75s Tap "weiter-entwurf-oeffnen" Button')
+        self.x.lesen('t = 20.02s Find the "weiter-strich-vor" Button')
+        self.x.lesen('t = 20.05s Type text "Mein persönlicher Plan"')
+        self.assertEqual(self.x.lesen(grenze(kurz, "failed")),
+                         dict(methode=kurz, taste="weiter-entwurf-oeffnen",
+                              letzteSuche="weiter-strich-vor", suchvorgänge=1,
+                              wischversuche=0, abstandMS=300))
+
+    def test_beide_blaetter_auch_bei_leerem_text_einzeln_adressierbar(self):
+        p = Path("produkt/App/Chnobel/Views")
+        lern = (p / "LernmaterialView.swift").read_text(encoding="utf-8")
+        heft = (p / "PruefheftView.swift").read_text(encoding="utf-8")
+        vergleich = heft.split("private struct Freiarbeit: View")[1].split("private var lösung: some View")[1]
+        vergleich = vergleich.split("if blatt.wechsel {")[0]
+        for name, rolle in (("notiz", "ersteIdee"), ("zweiterWeg", "weitereIdee")):
+            self.assertEqual(vergleich.count(
+                f"Lernentwurf(notiz: ${name}, mitSchreibknopf: false, abschnitt: .{rolle})"), 1)
+        self.assertNotIn("if !notiz", vergleich)
+        self.assertNotIn("notiz.hatInhalt", vergleich)
+        self.assertIn("private var folge: Bool { abschnitt == .weitereIdee }", lern)
+        for ende in ("entwurf-oeffnen", "entwurf", "entwurf-fertig", "skizze", "striche",
+                     "leeren", "strich-zurueck", "strich-vor"):
+            self.assertEqual(lern.count(
+                f'.accessibilityIdentifier(folge ? "weiter-{ende}" : "lernen-{ende}")'), 1)
+
+    def test_uebernahme_nur_mit_schreibrahmen_und_aktivem_profil(self):
+        p = Path("produkt/App/Chnobel/Views")
+        lern = (p / "LernmaterialView.swift").read_text(encoding="utf-8")
+        reise = (p / "LernreiseView.swift").read_text(encoding="utf-8")
+        self.assertIn("if mitSchreibknopf && schreibrahmen != nil && !notiz.text.trimmingCharacters", lern)
+        self.assertIn("Schreibknopf(text: notiz.text,", lern)
+        self.assertIn("Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil)", reise)
+        for name in ("medienlabor", "zielwege"):
+            teil = reise.split(f".sheet(isPresented: ${name})")[1].split(".sheet(")[0]
+            self.assertIn(r".environment(\.schreibrahmen, schreibrahmen)", teil)

@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "4069043c9c48a0601457876d52d83ef23aad97c3"
-INVENTAR = "49a5908f6af39bda9e59f593bb7f010c898eb1d131824f2d8a3eecd1b5284b22"
-ANZAHL = {"packages": 1401, "swiftdata": 46, "ui": 195}
+STAND = "da7125faa4bd39145a869646643f172de2d16885"
+INVENTAR = "07d7690f668387fdb1d6e3b413ba60de4ec8afec043840f914e5f37a365d81f7"
+ANZAHL = {"packages": 1401, "swiftdata": 46, "ui": 196}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
@@ -178,10 +178,30 @@ def filterliste(folge):
     return ["-only-testing:" + f for f in filterwerte] + ausnahmen
 
 
+def nachlauf():
+    daten = (BERICHTE / "ipad-zeitwerte-117.json").read_bytes()
+    verlange(hashlib.sha256(daten).hexdigest() ==
+             "6cfe7b1ebe43c60aff89e25a49201054bba54629c55f6924a089cb1d969630c2", "Anderer Nachlauf")
+    bericht = json.loads(daten)
+    zeilen = bericht["einträge"]
+    def name(eintrag):
+        return "ChnobelUITests." + eintrag.replace("/", ".")
+    alle = {name(z["name"]) for z in zeilen}
+    fehler = {name(z["name"]) for z in zeilen if z["ergebnis"] == "failed"}
+    offen = {name(n) for n in bericht["ohneAbschluss"]}
+    verlange(len(alle) == len(zeilen) == 67 and len(fehler) == 10 and len(offen) == 1
+             and not alle & offen and bericht["begonnen"] == 68, "Nachlauf unvollständig")
+    return alle, fehler, offen
+
+
 def kennzahlen(folgen):
     zeiten, fehler, abbruch = zeitwerte()
     weitere, auffällig = erweiterung()
     separat, einzel = einzelproben()
+    gemessen, ergänzung, letzter = nachlauf()
+    gruppe = einzel | auffällig | fehler
+    verlange(gemessen <= (set(zeiten) | set(weitere) | set(separat)) and
+             len(ergänzung - gruppe) == 2, "Abweichung der Zeitquellen")
     for n, f in enumerate(folgen, 1):
         namen = {r["id"] for r in expected_rows(f["ui"])}
         yield {"folge": n, "inventar": hashwert(f), "ui": len(namen),
@@ -193,6 +213,9 @@ def kennzahlen(folgen):
                "neueFehler": len(namen & (einzel - (auffällig | fehler))),
                "vereinigtFehler": len(namen & (einzel | auffällig | fehler)),
                "vereinigtZeiten": len(namen & (set(zeiten) | set(weitere) | set(separat))),
+               "nachlauf": sorted(namen & (ergänzung - gruppe)),
+               "nachprüfen": sorted(namen & (gruppe | ergänzung)),
+               "unterbrochen": sorted(namen & (abbruch | letzter)),
                "mitAbbruch": len(namen & abbruch), "lesetipp": LESETIPP in namen}
 
 
