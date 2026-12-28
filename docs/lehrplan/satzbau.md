@@ -52,7 +52,7 @@ Für die Stufe 5.D.1.a des jeweiligen Sprachfachs wurden die Fundstellen im offi
 
 Nach dem ersten gespeicherten Vergleich steht die zweite Aufgabe auch nach einem Neustart bereit. Unbestätigte Eingaben gehen beim Verlassen verloren. Der Satzbau wird je Sprachprofil getrennt von den beiden Wortkartenrichtungen und den Kontrollfragen erfasst. Ein Kantonswechsel ordnet den bisherigen Vergleich keiner anderen Karte zu.
 
-Der nächste Vorschlag richtet sich zuerst nach offenen zweiten Sätzen, dann nach fälligen und neuen Paaren. Hat das Kind eine Hilfe geöffnet, nachgeschaut, abweichend formuliert oder die Teile der zweiten Aufgabe gesehen, erscheint das Paar nach einem Tag erneut. Ansonsten beträgt der Abstand drei Tage ab dem zweiten Vergleich. Bei unstimmigen Uhrzeiten bleibt der Termin offen. Diese Abstände sind Lernvorschläge.
+Der nächste Vorschlag richtet sich zuerst nach offenen zweiten Sätzen, dann nach fälligen und neuen Paaren. Hat das Kind eine Hilfe geöffnet, nachgeschaut, abweichend formuliert oder die Teile der zweiten Aufgabe gesehen, erscheint das Paar nach einem Tag erneut. Ansonsten beträgt der Abstand drei Tage ab dem zweiten Vergleich. Bei einer [frühen Wiederholung](wortrunde.md) zählt das Datum der ersten bestätigten Abgabe im Paar. Der bisherige Termin wird dabei höchstens vorgezogen. Ist er bei der zweiten Abgabe bereits erreicht, bleibt das Paar fällig. Bei unstimmigen Uhrzeiten bleibt der Termin offen. Diese Abstände sind Lernvorschläge.
 
 Im Bericht unter «Wortkarten und Nachrichten» stehen das vorgegebene Beispiel, die Art der Eingabe, die eingeblendeten Hilfen und der Vergleich. Der selbst geschriebene Satz und die Reihenfolge der einzelnen Berührungen stehen nicht im Journal oder Bericht.
 

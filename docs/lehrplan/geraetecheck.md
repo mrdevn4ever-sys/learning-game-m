@@ -417,3 +417,20 @@ Die Liste weist frühere Fehlermeldungen den heutigen Methoden zu. Die gesondert
 - **Gruppe 7** · [BruchstreifenErstNachBewussterHilfeUnterteilen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4622) · [BruchwegSchreibblattTrenntBruchstrichUndDivision](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4536) · [FreilaufenWechselSperrtDasErsteZielAuchInDerListe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1624) · [PapierbrueckePlanUndBeobachtungBleibenGetrennt](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1473)
 - **Gruppe 8** · [DeutschHoertextBleibtBisZumMitlesenVerdeckt](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2055) · [FreieEntwuerfeUndSkizzenOhneHandschrifterkennung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1212) · [MessblattUhrAbbrechenUndMinutenKorrigieren](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3700) · [StationsstelleNachCodeMitQuellennachweisUndLeeren](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1274)
 - **Gruppe 9** · [KontrastUrteilErstZumGeaendertenBild](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1440) · [KurzantwortBleibtNachNeustartImRueckblickGetrennt](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2904) · [NeuesWissenMitBelegLesefensterUndThemenwechsel](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2852) · [StoryNeedsTwoDifferentIdeasBeforeItsNewCase](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4062) · [TageszielEigeneAntwortUndFreiwilligeWiederholung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/da7125faa4bd39145a869646643f172de2d16885/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2502)
+
+## Wortkarten und Kurzaufgabe auf b24720b
+
+Der [aktuelle Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335923558) wartet in der Diagnosegruppe auf den vorherigen Lauf. Im [neuen Plan](ipadfolgen-b24720b.json) sind die 34 früher auffälligen Methoden erneut enthalten. Die Aufteilung hat sich geändert. Die obige Tabelle gilt für da7125f. Die [fünf neuen oder erweiterten Abläufe](wortrunde.md) betreffen den Wechsel zur 6. Klasse, den Einstieg in die Kurzaufgabe einschliesslich Abbruch und Rückkehr, die gefilterte Einzelkarte, die frühe Wiederholung und die französische Runde.
+
+| Gruppe | Oberfläche | Speicher und Ton | Frühere Fehler | Unterbrechung |
+|---:|---:|---:|---:|---:|
+| 1 | 21 | 13 | 3 | 1 |
+| 2 | 22 | 5 | 3 | 1 |
+| 3 | 21 | 4 | 3 | 0 |
+| 4 | 23 | 4 | 4 | 0 |
+| 5 | 23 | 4 | 4 | 0 |
+| 6 | 22 | 4 | 4 | 1 |
+| 7 | 22 | 4 | 4 | 0 |
+| 8 | 22 | 4 | 4 | 0 |
+| 9 | 23 | 4 | 5 | 0 |
+| Gesamt | 199 | 46 | 34 | 3 |

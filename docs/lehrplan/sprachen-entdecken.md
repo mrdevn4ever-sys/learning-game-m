@@ -40,7 +40,7 @@ Vier [eigene Bildfolgen](../../produkt/App/Chnobel/Views/Sprachbilder.swift) zei
 
 Offene Stationen haben Vorrang, danach fällige und neue Aufgaben. Bei einem abweichenden Vergleich oder einer im Auftrag geöffneten Wortkarte oder Lösungshilfe wird die Frage nach einem Tag erneut vorgeschlagen, sonst nach drei Tagen. Die Lesefassung ist als Zugang vermerkt. Eine passende Kontrollfrage bei offener Lesefassung beweist kein Hörverstehen. Bei einem weiteren Auftrag zum gleichen Aufbau kann das Kind dort weiterüben.
 
-Im Wortschatz sind die beiden Richtungen unabhängig. Alle Ausdrücke der gewählten und früheren Klassen bleiben erreichbar. Ein Abgleich mit dem Kartenwortlaut hat drei Tage Abstand, Nachschauen und Abweichungen einen Tag. Bei einem Rücksprung der Gerätezeit bleibt die Fälligkeit früherer Einträge unsicher. Weder Suchtreffer noch Stationsantworten gelten als Wortkartenwiederholungen. Beim Kantonswechsel bleiben Einträge im ursprünglichen Profilkontext. Details stehen im [Datenfluss](../datenschutz/lernreise.md).
+Die [kurze Wortrunde](wortrunde.md) umfasst bis zu fünf verschiedene Vorderseiten aus der aktuellen Auswahl. Im Wortschatz sind die beiden Richtungen unabhängig. Alle Ausdrücke der gewählten und früheren Klassen bleiben erreichbar. Ein Abgleich mit dem Kartenwortlaut hat drei Tage Abstand, Nachschauen und Abweichungen einen Tag. Ein Vergleich vor dem bisherigen Termin darf diesen vorziehen oder beibehalten. Bei einem Rücksprung der Gerätezeit bleibt die Fälligkeit früherer Einträge unsicher. Weder Suchtreffer noch Stationsantworten gelten als Wortkartenwiederholungen. Beim Kantonswechsel bleiben Einträge im ursprünglichen Profilkontext. Details stehen im [Datenfluss](../datenschutz/lernreise.md).
 
 ## Lehrplan und Nachweise
 

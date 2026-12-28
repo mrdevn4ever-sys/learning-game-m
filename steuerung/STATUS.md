@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Wortkarten, Satzpaare und Tagesziel am 28. Dezember 2026
+
+[Produkt b24720b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b24720bd31980e0a96b50553c3535beed6573340) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsprüfung](../docs/lehrplan/betriebsnachweis-b24720b.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335923558). Keine Freigabe.
+
+- Im Wortschatz gibt es eine [Runde mit bis zu fünf Karten](../docs/lehrplan/wortrunde.md). Zuerst kommen fällige, dann neue Ausdrücke aus der aktuellen Auswahl. Beim Rückblick führt je nach Vergleich eine weitere Übung zum Ausdruck oder zum Satz. Es gibt keine Gesamtnote.
+- Zusätzliches Üben vor dem Termin verschiebt die Wiederholung höchstens nach vorne. Im [Vergleich beider Versionen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52334728108) weichen von 49’600 Wortkarten- und 1’984 Satzpaarfällen jetzt jeweils null von der Terminregel ab. Beim vorherigen Stand waren es 22’816 und 992. Synthetische Eingaben, kein Wirksamkeitsnachweis.
+- Der Wechsel zu den Fächern zeigt das gesicherte Profil. Die Kurzaufgabe hat einen getrennten Einstieg und eine Rückfrage beim Verlassen eines offenen Entwurfs. Zwei frühere Prüfungen sind erweitert, drei weitere betreffen die Wortrunde und ihre Termine.
+- [1’421 Pakettests in 161 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52334404852/job/161861415861) bestanden, dazu 112 App-Werkzeugtests und 260 Lernwerkzeugtests. 482 Swift-Dateien statisch geprüft. [36 Prüfungen zur Verteilung der Gerätefälle und Auswertung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335720081/job/161865894448) mit dem Inventar und nachgebildeten Geräteantworten bestanden. Der [Quellenabgleich](../docs/lehrplan/auftragsbezug.md) erfasst 25 Ersatzkarten und 64 Jahresaufträge. Der [Textbestand](../docs/lehrplan/textinventar.md) enthält 65’224 Textwerte aus den Katalogen und 20’364 Zeichenketten aus 304 Swift-Dateien. Beide Mengen überschneiden sich.
+- Die [245 Gerätefälle](../docs/lehrplan/ipadfolgen-b24720b.json) stehen aus. Die Zusatzdiagnose wartet in der Diagnosegruppe auf den vorherigen Lauf. Bei der nächsten Auswertung zuerst die beiden Zugänge der früheren Fehler aus b707f60 und die drei neuen Sprachfälle überprüfen. Alle 34 früheren Fehlermethoden und drei Unterbrechungen sind separat zu verfolgen. Drei Konflikte der ursprünglichen Pflichtprüfung, die unabhängige Abnahme und der signierte Apple-Durchlauf bleiben offen.
+
 ## Freies Zeichnen und sechs Bedienwege am 28. Dezember 2026
 
 Aktueller Produktstand [da7125f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da7125faa4bd39145a869646643f172de2d16885). [Abgleich aller 13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-da7125f.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52332588097). Keine Freigabe.

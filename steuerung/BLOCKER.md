@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand b24720b am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b24720bd31980e0a96b50553c3535beed6573340) · [Prüfstand](../docs/lehrplan/abnahme.md) · [Wortrunde](../docs/lehrplan/wortrunde.md)
+
+### Geräte und Lernangebot
+
+Die bisherigen Wort- und Satztermine konnten durch eine frühe Wiederholung nach hinten rutschen. Die [Vergleichsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52334728108) bestätigt die Abweichungen auf da7125f und die Korrektur für die geprüften Zeitfolgen auf b24720b. [Paketdurchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52334404852/job/161861415861) und [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335720081/job/161865894448) bestanden. Die Registrierung der UI-Fälle belegt noch keine Ausführung.
+
+Die [neue Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52335923558) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die Gruppe lässt eine zusätzliche Diagnose gleichzeitig zu. GitHub hat den [wartenden Zwischenstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52332588097) durch die aktuelle Diagnose ersetzt. Der ältere Auftrag liefert kein Testergebnis. Die gemeinsamen Pflichtläufe werden davon nicht berührt. Die zwei in b707f60 zusätzlich erfassten Fälle betrafen einen Zeitablauf bei der Suche nach Englisch und die Starttaste der Kurzaufgabe. Erst ein Gerätelauf mit Kontrolle des Bildschirms, der Ansage und der Eingaben kann klären, ob beide Wege verlässlich funktionieren. Insgesamt sind [34 frühere Fehler und drei Unterbrechungen](../docs/lehrplan/geraetecheck.md) offen.
+
+### Integration und interne Verarbeitung
+
+[551 von 554 Prüfungen des ursprünglichen Ablaufs](../docs/lehrplan/betriebsnachweis-b24720b.md) bestanden. Zwei Quellvergleiche erwarten den historischen App-Baum, einer die frühere Liste geänderter Dateien. [Vergleich der Historie](../docs/lehrplan/vergleich-b24720b.json) mit 273, 253 und 242 weiteren Commits. Die [externe Bindung](../docs/adr/0011-externe-revisionsbindung.md) und die [gemeinsame Geräteprobe](../docs/adr/0012-geraeteproben-und-lernheft.md) bleiben nötig. Die unabhängige Abnahme, darunter fachliche Tiefe, Bildschirmvergleich, Handschrift, Zugänglichkeit und Datenschutz, ist offen.
+
+Die Zweigübersicht nennt vier Pflichtprüfungen für main. Die beiden privaten Projekte chnobel-pruefung und chnobel-archiv liefern allein durch ihre Existenz keine unabhängigen Freigaben. Der direkte TestFlight-Aufruf am 28. Dezember führte zur Apple-Anmeldung. Für die Umgebung release-internal sind API-Zugriff, Signierung, aktive Mitgliedschaft und aktuelle Verträge nicht bestätigt. Es liegt kein Nachweis eines verarbeiteten internen Builds für b24720b vor. Keine Einladung, kein Upload, keine Veröffentlichung.
+
 ## Entwicklungsstand da7125f am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da7125faa4bd39145a869646643f172de2d16885) · [Prüfstand](../docs/lehrplan/abnahme.md) · [Bedienwege](../docs/lehrplan/skizzieren.md)
