@@ -302,7 +302,7 @@ struct LueckensatzTests {
                 r.vergleichen(v.alternative)
                 if r.ende == .anders || r.variante != nil { fremd += 1 }
                 if r.ende == .gleich && Lernstation.schreibform(v.alternative) != Lernstation.schreibform(l.ausdruck) {
-                    Issue.record("Fremde Bestätigung in " + l.code)
+                    Issue.record("Fremde Bestätigung in \(l.code)")
                 }
                 geprüft += 1
             }
