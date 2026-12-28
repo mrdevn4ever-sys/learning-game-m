@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand 55092a9 am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/55092a9625559b08807131dee8483d38c491ad78) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Deutsch](../docs/lehrplan/deutschpaare.md) · [Ursprünglicher Aufgabenumfang](../docs/lehrplan/auftragsbezug.md)
+
+### Geprüfter Umfang
+
+[1’332 Pakettests auf Linux](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52298618729/job/161739594897) und [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52299855623/job/161743773480) bestanden. Bei den 64 Jahresaufträgen gibt es 62 Angebote je Profil, verteilt auf 60 Fach- und Klassenkombinationen. Ein BNE-Auftrag ist pro Profil nur thematisch zugeordnet. Aus dem Prüfergebnis lässt sich keine vollständige fachliche Abdeckung herleiten. In Deutsch bleiben die Auswahl der Textschwierigkeit, die offenen Gesprächsfragen und der Umgang mit abweichenden richtigen Formulierungen im Unterricht zu beurteilen.
+
+### Was die Freigabe sperrt
+
+[244, 224 und 213 zusätzliche Commits](../docs/lehrplan/vergleich-55092a9.json) gegenüber Basis, Heft und Werkzeugstand. [551 von 554 ursprünglichen Prüfungen bestanden](../docs/lehrplan/betriebsnachweis-55092a9.md). Zwei Vergleiche beanstanden den App-Baum, der dritte die Änderungsliste. Für den gemeinsamen Nachweis fehlen die externe Bindung der Prüfwerte, der unabhängige Beleg und die zugehörige Quittung gemäss [ADR 0011](../docs/adr/0011-externe-revisionsbindung.md). Der Umfang der [Ausnahme für die Speicherdateien](../docs/adr/0012-geraeteproben-und-lernheft.md) bleibt unverändert.
+
+Der [erste Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603/job/161744311996) wartete bei der Erfassung ohne zugeordneten Runner. Die Ursache ist unbekannt. Keine der 178 UI-, 40 Speicher- oder sechs Tonprüfungen ist für diesen Produktstand als bestanden belegt. Die elf historischen Fehlschläge, der gemeinsame ungeteilte Lauf und die Geräteproben bleiben offen. Insbesondere sind getrennte Lesefassungen, Fokus, Vorlesereihenfolge, Suche und Tastaturbedienung am iPad zu erproben.
+
+Die unabhängigen fachlichen Prüfungen für alle elf Bereiche, Unterrichts- und Betriebsnachweise, Geräte-, Handschrift-, Barrierefreiheits- und Datenschutzprüfungen sind nicht abgeschlossen. Die Mitgliedschaft und Vertragslage bei Apple sind nicht bestätigt. Nutzbare Zugänge für Signierung und App Store Connect fehlen. Es liegt weder ein signiertes Archiv noch ein von Apple verarbeiteter interner TestFlight-Build vor. Kein Upload, keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand 25b10d5 am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/25b10d554316c54167fb0bdd52c71d2c95c1de8d) · [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Aufgaben und Aussagegrenzen](../docs/lehrplan/mathepaare.md)

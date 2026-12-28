@@ -2,6 +2,8 @@
 
 In der **Lernreise** Klasse und Kanton einstellen und **Deutsch entdecken** wählen. Das Blatt lässt sich nach einem Wort aus Auftrag, Titel, Ziel oder Erklärung sowie nach dem Code der Lehrplanstufe suchen. Die Textvorlage und die richtige Antwort sind vom Suchindex ausgenommen. So kann man eine Hörstation finden, ohne in der Trefferliste den Hörtext zu lesen. Unter **Eigene Wege** gibt es in jeder Klasse eine Geschichte mit zwei möglichen Lesarten und das lokale Schreibheft.
 
+Über [Deutsch vertiefen](deutschpaare.md) kann das Kind zu jeder der 148 Stufen zwei weitere Aufgaben mit eigenen Vorlagen bearbeiten. Bei Hörstücken lässt sich die Lesefassung für jede Aufgabe einzeln öffnen. Die Wortsuche durchsucht die gerade sichtbare Vorlage.
+
 ## Was ein Kind tun kann
 
 **1. Klasse, Hören.** In «Mina im Laub» hebt Mina ein Blatt an. Das Kind hört, was darunter liegt, und kann die Bewegung mit der Hand zeigen. Die Vorlage ist zunächst verdeckt. Auftrag, Hörtext, freigegebene Hilfen, Kontrollfrage und die zur Wahl stehenden Antworten kann das Kind einzeln anhören. Über «Zum Mitlesen öffnen» wird der Text zugänglich. Beim Öffnen des angefangenen Blatts bleibt dieser Zugriff sichtbar. Der Kontrollpunkt ist eine andere Geschichte. In der Rückmeldung geht es nur um die bestätigte Antwort.

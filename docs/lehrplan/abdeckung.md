@@ -4,6 +4,8 @@
 
 Der [Vergleich der kantonalen Lehrpläne mit der App](stufenblick.md) zählt in jedem Profil 298 Aufbauten und 1’281 Stufen. Er trennt die Klassenempfehlung von der Lehrplanmarkierung. Die ergänzenden Fundstellen für Deutsch und NMG stehen im [Sichtprotokoll](../../steuerung/werkzeuge/lernreise/marken/sichtung.tsv). Der Vergleich deckt die Struktur ab. Die fachliche Abnahme der Tätigkeiten je Stufe bleibt offen.
 
+Für Deutsch weist die [Tabelle zu den zusätzlichen Aufgaben](deutschpaare.tsv) je Stufe eine konkrete Tätigkeit und eine offene Frage aus. Die 148 [Paare mit je zwei eigenen Vorlagen](deutschpaare.md) werden in beiden Kantonen verwendet.
+
 Für Mathematik verknüpft die [Stufentabelle](mathepaare.tsv) alle 181 Stufen mit [je zwei zusätzlichen offenen Aufgaben](mathepaare.md). Die sechs Verbindungen zu einem Tagesziel tragen keine neuen Stufen bei.
 
 Der [Abgleich der Tagesziele](tagesziele.md) weist die Verbindungen zwischen allen 147 Abschnitten und den zugehörigen Stationen für beide Kantone aus. Die [285 Einzelnachweise](tageswege.tsv) verwenden den Code und die Fundstelle der jeweiligen Station. Sie erhöhen die Zahl abgedeckter Stufen nicht.

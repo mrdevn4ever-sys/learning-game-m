@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Deutsch vertiefen und ursprüngliche Prüffälle am 28. Dezember 2026
+
+Aktueller Produktstand [55092a9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/55092a9625559b08807131dee8483d38c491ad78). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-55092a9.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603). Keine Freigabe.
+
+- Für alle [148 Deutschstufen](../docs/lehrplan/deutschpaare.md) gibt es zwei weitere Aufgaben, je eine Vorlage, zwei Hilfen und einen Vergleich. 148 Rückfragen zum Besprechen. Die Verteilung auf die Klassen ist eine Empfehlung der App. 44 Hörstücke mit je eigener Lesefassung. Die erste Tonanforderung wird getrennt vom Öffnen der Lesefassung erfasst. Sie belegt keine Wiedergabe.
+- Lokale Wortsuche in der sichtbaren Vorlage. Bei D.4.A.1.e kann das Kind direkt im Ausgangssatz arbeiten und nach dem Vergleich eine konkrete Rückmeldung lesen. Suchtext und eigener Satz bleiben ausserhalb des Journals und des Elternexports. Freies Sprechen, eigene Erklärungen und Zeichnungen werden nicht automatisch benotet.
+- [1’332 Pakettests in 153 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52298618729/job/161739594897). 459 Swift-Dateien statisch geprüft. Der [getrennte Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52299855623/job/161743773480) bestätigt 296 Fundstellen in Deutsch und 362 in Mathematik, die [25 Nachfolger mit 50 Varianten und 64 Jahresaufträge](../docs/lehrplan/auftragsbezug.md) sowie die Verteilung der 224 Apple-Fälle auf neun Gruppen. 17 Prüfungen zur Verteilung, sieben zu den Registern und acht zu den Aufträgen erfolgreich. Geprüft wurden Definitionen und Zuordnungen.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603) wartete bei der Erfassung ohne zugeteilten Mac. Für diesen Stand liegt kein iPad-Ergebnis vor. Drei historische Prüfungen, unabhängige Belege für alle elf Bereiche und ein verarbeiteter interner TestFlight-Build sind weiterhin offen. [Einzelheiten](BLOCKER.md).
+
 ## Zwei offene Mathematikaufgaben je Stufe am 28. Dezember 2026
 
 Aktueller Produktstand [25b10d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/25b10d554316c54167fb0bdd52c71d2c95c1de8d). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-25b10d5.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293830160). Keine Freigabe.

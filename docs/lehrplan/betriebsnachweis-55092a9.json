@@ -1,0 +1,72 @@
+{
+  "stand": "55092a9625559b08807131dee8483d38c491ad78",
+  "baum": "84c214f13474dbdb55529c356f7b9fd11693ddfd",
+  "registerSha256": "677c03a916a20f262b5244c87ea9bed06e41787e85243aa767626d71fae4ee6c",
+  "umfang": "Offene Prüfungen der Referenzen und der Betriebssteuerung. Keine integrierte Abnahme.",
+  "gruppen": [
+    {
+      "gruppe": "recovery-volume",
+      "identitätenSha256": "b368ab2f57d27ae15e206d348ffe91755885a417d57998a034dfd2f88ebf61f2",
+      "erwartet": 8,
+      "ausgeführt": 8,
+      "status": "PASS",
+      "job": "161739595022"
+    },
+    {
+      "gruppe": "recovery-context",
+      "identitätenSha256": "0841afcbbeb34e005e68a0c0c83347190ce391743be9781aaa0e1b743760880e",
+      "erwartet": 38,
+      "ausgeführt": 38,
+      "status": "PASS",
+      "job": "161739595022"
+    },
+    {
+      "gruppe": "recovery-controller",
+      "identitätenSha256": "dfdc7ca52e0a8619300c4746a2119b5ca3c962c09726c9a17e98d85f22c1237a",
+      "erwartet": 83,
+      "ausgeführt": 83,
+      "status": "PASS",
+      "job": "161739595022"
+    },
+    {
+      "gruppe": "reference-legacy",
+      "identitätenSha256": "209bed484e53ae7434f5baad0064cc286be01a61b8382caca6e6b267ec7359b4",
+      "erwartet": 232,
+      "ausgeführt": 232,
+      "status": "PASS",
+      "job": "161739594795"
+    },
+    {
+      "gruppe": "reference-phase0",
+      "identitätenSha256": "c4d4ab102c9372f5e4f421dc05d7091aa7ff44c7687b4ef560d06846312ad3cf",
+      "erwartet": 424,
+      "ausgeführt": 424,
+      "status": "PASS",
+      "job": "161739594795"
+    }
+  ],
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52298618729",
+  "windows": {
+    "werkzeug": "fc400b34980be3c3e14b9715e10c061a892e122e",
+    "blob": "d3f703198012cdab57f7d57a4e6223b7edcfe4e5",
+    "vorbereitungUndBereinigungBestätigt": true,
+    "windowsPfadBestätigt": true,
+    "kontexttestsDesWerkzeugsSeparat": 38
+  },
+  "gemeinsameFreigabe": false,
+  "upload": false,
+  "integration": {
+    "gruppe": "phase0-ci",
+    "job": "161739594483",
+    "identitätenSha256": "6aa33e2836a787dc046628017a9ed28126a84efb21237a7b29298f1ac2cfd4cb",
+    "erwartet": 554,
+    "ausgeführt": 554,
+    "bestanden": 551,
+    "status": "FAIL",
+    "abweichungen": [
+      "test_phase0_binding.Phase0BindingTests.test_real_snapshot_and_all_qualified_definitions",
+      "test_phase0_preflight.SourceTests.test_actual_candidate_and_current_snapshot",
+      "test_phase0_revision_wiring.RevisionWiringTests.test_positive_current_s_to_c_retains_every_boundary"
+    ]
+  }
+}
