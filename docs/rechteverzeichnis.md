@@ -201,3 +201,7 @@ Die [60 Fälle](../produkt/Packages/Sources/TaskEngine/Wissensprobe.swift) sind 
 ## Kurzaufgaben und erneute Anwendung
 
 Die [Aufträge zu Schild, Lift und Schatzkarte](lehrplan/freifragen.md), die dazugehörige Farbfrage, die Texte beim erneuten Öffnen und die Hinweise zu den beiden Terminen sind eigene Formulierungen für Chnobel. Der neue Verweis nutzt bestehende Aufgaben aus dem [Übungsweg](lehrplan/uebungswege.md). Es wurden keine zusätzlichen Bild-, Ton- oder Lehrmitteldateien übernommen. Unabhängige Prüfung offen.
+
+## Zeichenerkennung und Zahlenformate
+
+Die Striche in den [Ziffernproben](../produkt/Packages/Tests/RecognitionKitTests/DigitReaderTests.swift) und [Zeichenproben](../produkt/Packages/Tests/RecognitionKitTests/SymbolReaderTests.swift) sind eigene, künstlich festgelegte Koordinaten. Die Zwischenfrage zu drei Hundertern und sieben Einern sowie die Dialogtexte zum erneuten Lesen sind eigene Aufgaben und Formulierungen. Die Sichtprobe kontrolliert ausschliesslich eine gezeichnete Testziffer im Simulator. Es sind keine Handschriften von Personen oder weitere Datensätze hinzugekommen.

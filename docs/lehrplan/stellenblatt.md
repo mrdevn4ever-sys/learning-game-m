@@ -12,6 +12,12 @@ Im Reiseheft unter **Lernreise → Hausaufgaben → Geld, Zeit und Masse** gibt 
 
 Die Schreibfläche kann links oder rechts der Tasten stehen. Bei grosser Schrift oder wenig Platz ordnen sich die beiden Bereiche untereinander an. Sprungtasten führen zu Stift, Zifferntasten und Feldübersicht. Für jedes Zeichen nennt der Bedienungsbaum Position, Wert und Bestätigung. Weder Stiftbesitz noch eingeschaltete Handschrifterkennung sind Voraussetzung.
 
+## Was mit einer bestätigten Ziffer passiert
+
+Auf dem freien Blatt ist ein Vorschlag eine Frage. Nach «Das meine ich» verschwindet die Frage. Ein erneuter Lesewunsch bei bereits bestätigter Stelle verlangt eine Entscheidung. «Meine Wahl behalten» lässt die Auswahl unverändert. «Neu lesen» verwirft die Bestätigung nur für dieses Feld. Zeichnen und Korrigieren mit den Tasten bleiben direkt möglich.
+
+Beim Drehen und beim Wechsel zwischen Feldern verwendet das [Schreibblatt](../../produkt/App/Chnobel/Views/SchreibblattView.swift) für eine Ziffer eine Fläche von 220 × 220 Punkten. Rechenblatt und Wertblatt verwenden 320 × 200 Punkte. Bei wenig Platz wird die gesamte Ansicht gleichmässig verkleinert. Die Striche werden durch den Grössenwechsel nicht neu geschrieben. Freie Zeichnungen im Hausblatt und im Lernmaterial behalten ihre bisherigen Flächen.
+
 ## Grenzen der Eingabe
 
 | Blatt | Zeichen und Rückfrage |
@@ -24,6 +30,11 @@ Die Schreibfläche kann links oder rechts der Tasten stehen. Bei grosser Schrift
 | Rechnung | Bis 160 einzeln bestätigte Zeichen. Die Tasten bieten zusätzlich Klammern und Komma an. Die Fachlogik prüft Zahlen, Klammern, Rechenzeichen und Rechenregeln erst ausserhalb des Schreibblatts. |
 
 Diese Grenzen beschreiben das Schreibblatt. Jede Fachaufgabe hat weiter ihre eigenen Wertebereiche. Der [Zahlenvergleich](../../produkt/Packages/Sources/TaskEngine/AtelierEingabe.swift) erkennt auch 19’999’998 Rp. als 199’999.98 Franken. Bei einer Frage nach Franken bleibt der Wechsel zur gefragten Einheit erforderlich. Führende Nullen bleiben erhalten, auch bei der Zahl der Tageswechsel.
+
+## Gleiche Zahlen in unterschiedlichen Schreibweisen
+
+- Beim [Matheatelier](../../produkt/Packages/Sources/TaskEngine/AtelierEingabe.swift) dürfen eine ganze Zahl und ein Längenwert führende Nullen enthalten. Die Grenze von sechs Stellen für den Wert bleibt erhalten. Bei der Frage nach Metern sind 1,7 und 1,7000 derselbe Wert. Eine nicht verschwindende dritte Nachkommastelle wie bei 1,701 wird nicht gerundet. Die Geld- und Uhrzeitformate bleiben getrennt.
+- Die [Zahlenhilfe](../../produkt/Packages/Sources/TaskEngine/Zahlenhilfe.swift) erkennt eine Antwort mit bis zu 15 Ziffern, wenn nach führenden Nullen höchstens zwölf Stellen bleiben. Beim Vergleich der Stellenwerte zu 415 − 9 liefert die Zwischenfrage ein anderes Beispiel. Wer 46 angibt, sieht drei Hunderter und sieben Einer als Vergleich. Die Lösung der ursprünglichen Rechnung steht nicht in der Auflösung der Zwischenfrage.
 
 ## Eingabe und Lernstand
 

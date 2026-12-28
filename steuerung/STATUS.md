@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Schreibblatt und Zahlenhilfe am 28. Dezember 2026
+
+Aktueller Produktstand [0cbcd03](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0cbcd0367eb4484e2b2869b805ed74a2722bfff5). [Prüfstand der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-0cbcd03.md). Keine Freigabe.
+
+- Auf dem [Schreibblatt](../docs/lehrplan/stellenblatt.md) verschwindet die Rückfrage nach Bestätigung einer Ziffer. Das erneute Lesen einer bestätigten Stelle setzt eine bewusste Entscheidung voraus. Der Ansichtswechsel skaliert die Zeichenfläche. Die beiden zusätzlichen [Geräteproben](../docs/lehrplan/geraetecheck.md) prüfen auch den sichtbaren Strich am rechten Rand.
+- Die Zahlenhilfe verwendet bei einer Stellenwertabweichung zu 406 einen anderen Vergleichswert. Führende Nullen bei Antworten und reine Endnullen bei der Meteraufgabe ändern den Wert in den zulässigen Eingabebereichen nicht.
+- Getrennte Ziffernteile, Zickzack, sich kreuzende Gleichheitsbalken und Striche statt Divisionspunkten erhalten eigene Gegenproben. Der [Strichvergleich](werkzeuge/lernreise/striche/README.md) verhinderte die Übernahme eines Zwischenstands mit sechs verlorenen Folgen. Beim erneuten Vergleich stimmen alle 2’074 Ergebniszeilen mit dem Ausgangsstand überein. Die offenen künstlichen Beispiele sind kein Nachweis für Handschriften von Kindern.
+- [1’125 Pakettests in 130 Suites bestanden](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52224942268/job/161499273464). 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. 551 der 554 ursprünglichen Prüfungen bestanden. Die drei Abweichungen der Quellprüfung bleiben bestehen.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52225571153) ist angefordert. Sie enthält 40 Speicher-, sechs Ton- und 158 Oberflächenfälle. Die getrennt auswertbaren Einzelbefunde gehören zu den bereits erfassten Oberflächenfällen.
+
 ## Kurzaufgaben nach einer Pause am 28. Dezember 2026
 
-Aktueller Produktstand [6569679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6569679d0752ac92900fa3db62abd70854dacafa). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-6569679.md). Keine Freigabe.
+Früherer Produktstand [6569679](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6569679d0752ac92900fa3db62abd70854dacafa). [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md) und [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-6569679.md). Keine Freigabe.
 
 - Bei den [147 Kurzaufgaben](../docs/lehrplan/freifragen.md) sind der frühere Tipp und die Lösungen beim Wiederöffnen zunächst verdeckt. Eine offene Korrektur bleibt als solche erkennbar. Drei Aufträge und eine zugehörige Rückfrage präzisiert und erneut ohne sichtbaren Schlüssel gelöst. Die Variantenpositionen bleiben unverändert.
 - Der [Tagesvorschlag](../docs/lehrplan/tagesziele.md) bietet nach 24 Stunden eine andere Aufgabe an. Das eigene Tagesziel hat eine getrennte Frist. Bei einem in Bern oder Luzern offenen Teil bleibt eine andere passende Aufgabe wählbar, wenn sie frei ist. Beginn und bestätigte Antwort müssen zum selben Kanton und zum selben Zeitabschnitt gehören. Die Antwort selbst wird getrennt vom Einhalten der Pause betrachtet.

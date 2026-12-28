@@ -105,3 +105,14 @@ Mit einem neuen Testprofil in Luzern, Klasse 1, beginnen. Bei jeder Zeile auch g
 | Zu Beginn zusätzlich «Ich konnte meinen Weg erklären» beim Tagesziel angeben | Nach einem Tag ist nur die Wiederholung der Kurzaufgabe fällig. Erst ein neu begonnener bestätigter Versuch entfernt diesen Hinweis. Der separate Dreitagestermin bleibt bestehen. |
 | Die Fensterplätze in Bern offen lassen und in Luzern die erste Billettaufgabe abschliessen | Das Heft bietet in Luzern den freien anderen Teil an. Wird er fristgerecht beantwortet, kehrt die erledigte Frist nach Abschluss des Berner Versuchs nicht zurück. Sind beide Teile in Bern offen, steht der Kanton an der Stelle der unbenutzbaren Taste. |
 | Im geschützten Reisebuch einen früh begonnenen, erst nach zwanzig anderen Einträgen abgeschlossenen Versuch suchen | Ausschlaggebend ist die letzte Antwort oder das Öffnen zum Vergleich. Die Zeit muss zu diesem Ereignis gehören. Bei unbekannter Zeit steht keine erfundene Uhrzeit. |
+
+## Schreiben am Rand und bestätigte Wahl
+
+Die [beiden neuen iPad-Proben](../../produkt/App/ChnobelUITests/ReiseheftUITests.swift) behandeln die folgenden Wege. Bei der Sichtprüfung zählt das gerenderte Feld zusätzlich zur Lesart.
+
+| Versuch | Erwartetes Verhalten |
+|---|---|
+| Im Schreibblatt eine Eins zeichnen und die vorgeschlagene Ziffer direkt bestätigen | Vorher ist die Rückfrage sichtbar. Nach Bestätigung erscheint die gewählte 1 ohne offene Rückfrage. |
+| Erneut lesen, dann per Taste zu 5 ändern und bestätigen. Nochmals lesen und «Meine Wahl behalten» wählen | Erst eine bewusst neue Lesart hebt die Bestätigung auf. Beim Behalten bleibt die bestätigte 5 stehen. |
+| Im Rechenblatt im Querformat eine Eins am rechten Rand zeichnen, 5 im zweiten Feld ergänzen, Gerät drehen und zum ersten Feld wechseln | Die Eins bleibt gezeichnet. Im zuvor leeren Innenbereich rechts muss dunkle Tinte zu sehen sein, in der Mitte nicht. Die bestätigte Reihenfolge bleibt 1 und 5. Nach dem Leeren des ersten Felds verschwindet der Strich. |
+| Am Gerät zusätzlich das Fenster verkleinern und wieder vergrössern. Das Wertblatt mit links und rechts angeordneter Schreibfläche wiederholen | Keine abgeschnittene Tinte. Eingaben treffen die sichtbare Stelle. Sind die Breiten vor und nach einer Drehung gleich, ist die Verkleinerung damit noch nicht belegt. |
