@@ -62,7 +62,7 @@ struct MathejournalTests {
         }
     }
 
-    @Test func beschädigtesRegisterVerwirftAuchTeillieferung() throws {
+    @Test func beschaedigtesRegisterVerwirftAuchTeillieferung() throws {
         let alle = Lernstation.liste(.mathematik)
         let a = Mathevertiefung.zahlenV1
         let b = Mathevertiefung.formenV1
@@ -127,7 +127,7 @@ struct MathejournalTests {
         try gehe(&h, [.hilfe], erlaubt: false)
     }
 
-    @Test func jedeEinschätzungLenktDieErsteHilfeImWechsel() throws {
+    @Test func jedeEinschaetzungLenktDieErsteHilfeImWechsel() throws {
         let b = try #require(Mathevertiefung.finden(c))
         var hilfen = Set<String>()
         for blick in [Mathejournal.Blick.passend, .verstehen, .ausführen, .begründen, .gelesen] {
@@ -143,7 +143,7 @@ struct MathejournalTests {
         #expect(hilfen.count == 5)
     }
 
-    @Test func früheWiederholungVerschiebtTerminNichtUndOffenesBlattIstKeinePause() throws {
+    @Test func frueheWiederholungVerschiebtTerminNichtUndOffenesBlattIstKeinePause() throws {
         var h = Lernreise()
         try gehe(&h, glatt)
         let t = 100 + 3 * tag
@@ -160,7 +160,7 @@ struct MathejournalTests {
         #expect(h.mathejournal.termin(.luzern, c, jetzt: t + 1) == t + 1 + 3 * tag)
     }
 
-    @Test func unklareZeitRücksprungUndDatumsgrenzeErfindenKeinePause() throws {
+    @Test func unklareZeitRuecksprungUndDatumsgrenzeErfindenKeinePause() throws {
         for zeit: Int64 in [0, 253402300799] {
             var h = Lernreise()
             try gehe(&h, glatt, zeit: zeit)

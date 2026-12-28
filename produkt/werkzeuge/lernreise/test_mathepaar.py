@@ -84,6 +84,10 @@ class MathepaarTests(unittest.TestCase):
         self.assertEqual(len(neu), 362)
 
     def test_stichproben_zu_den_rechenwegen(self):
+        treppe = self.paare["MA.1.C.2.f"]
+        self.assertIn("drei Punkten mehr", treppe["auftrag"])
+        self.assertIn(f"{sum(range(3, 16, 3))} Punkte", treppe["weg"])
+        self.assertIn(str(sum(range(1, 8, 2))), treppe["vergleich"])
         bruch = self.paare["MA.1.A.2.g"]
         werte = {n: Fraction(x) for n, x in zip("ABC", ["3/5", "3/4", "7/10"])}
         self.assertIn(", ".join(sorted(werte, key=werte.get)), bruch["weg"])
