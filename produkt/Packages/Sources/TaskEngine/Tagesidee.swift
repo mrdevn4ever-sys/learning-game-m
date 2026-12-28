@@ -37,6 +37,13 @@ public extension Lernreise {
             $0.ort == kanton && $0.frage.klasse == stufe && gesehen.insert($0.id).inserted
         }
         for w in hier { nachCode[w.station.code, default: []].append(w.id) }
+        // Eine neu geöffnete Wiederholung hat noch keinen eigenen Befund.
+        // Wie bei stationen.letzter zählt bis dahin der vorige Versuch.
+        var kurzbelege = [String: Freiheft.Blatt]()
+        for b in freiheft.blätter where b.id.ort == kanton && gesehen.contains(b.id.ziel) &&
+            (!b.abgaben.isEmpty || b.selbstVerglichen) {
+            kurzbelege[b.id.ziel] = b
+        }
         for (nr, schritt) in schritte.enumerated() {
             switch schritt.aktion {
             case .prüfen:
@@ -50,15 +57,20 @@ public extension Lernreise {
                     infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
                 }
             case .freiversuchV1(let id, let s):
-                guard id.ort == kanton, gesehen.contains(id.ziel),
-                      let b = freiheft.letztes(id.ziel, ort: kanton), b.id == id else { continue }
+                guard let b = kurzbelege[id.ziel], b.id == id else { continue }
                 switch s {
-                case .abgeben, .vergleichen, .einschätzen:
+                case .abgeben, .vergleichen, .einschätzen, .rückfrageV1(.angeben), .rückfrageV1(.bestätigen):
                     if b.üben {
                         let grund: String
                         if b.selbstVerglichen { grund = "Du hast die Lösung der Kurzaufgabe selbst verglichen." }
                         else if b.eindruck == .unsicher { grund = "Du möchtest die Kurzaufgabe noch einmal üben." }
-                        else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
+                        else if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
+                            grund = "In der Kurzaufgabe wich deine Wahl zum Auftrag ab. Sag zuerst, was du suchst."
+                        } else if b.klärung.blätter.contains(where: { $0.art == .grundlage && $0.passt == false }) {
+                            grund = "Beim kleinen Schritt der Kurzaufgabe wich deine Wahl ab. Zeige diesen Schritt noch einmal."
+                        } else if b.klärung.angabe == .eingabe {
+                            grund = "Du wolltest bei der Kurzaufgabe etwas anderes eingeben. Prüfe die Schreibweise."
+                        } else if b.abgaben.first?.befund.passt == false { grund = "In der Kurzaufgabe wich dein erster Eintrag ab." }
                         else { grund = "Bei der Kurzaufgabe hattest du Hilfe oder Vorlesen gewählt." }
                         infos[id.ziel] = (.kurz, .einstieg, grund + " Probiere die Idee in kleinen Schritten.", nr)
                     } else {

@@ -394,6 +394,7 @@ private struct Tagesauftrag: View {
                 if blatt.bekannt { Text("Du hast diese Aufgabe schon einmal gesehen.") }
                 Text(blatt.aufgabe).font(.title3).lineSpacing(4)
                     .accessibilityIdentifier("tag-aufgabe")
+                Lesefenster(text: blatt.aufgabe, fach: blatt.weg.frage.fach, ort: "tagesziel")
                 Zielton(text: blatt.aufgabe + (blatt.vergleich ? " … " + blatt.beispiel : ""),
                         fach: blatt.weg.frage.fach, freigegeben: true, anfragen: {})
                 Text("Du kannst laut erklären, schreiben oder zeichnen. Dein Entwurf verschwindet auch bei einer Pause. Lass persönliche Angaben weg.")

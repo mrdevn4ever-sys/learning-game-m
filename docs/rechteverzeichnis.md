@@ -157,3 +157,7 @@ Die [147 Kurzaufgaben](../produkt/inhalte/lernreise/freifragen-v1.json) mit Antw
 ## Tagesziele und Stationsverweise am 28. Dezember 2026
 
 Die [155 Aufgabenpaare](../produkt/inhalte/lernreise/tageswege-v1.json), Beispielwege und Verbindungen sind für Chnobel erstellte synthetische Texte. Die [Tabelle](lehrplan/tageswege.tsv) übernimmt die Quellenverweise und eigenen Zusammenfassungen aus dem bestehenden Stufenregister. Fünf eigene Stationsinhalte wurden präzisiert. Die Aufgaben nutzen die vorhandene Systemstimme und dieselbe Zeicheneingabe. Keine neuen Tondateien oder Bilder. Die unabhängige Prüfung der Rechte und Inhalte bleibt offen.
+
+## Rückfragen und Lesefenster am 28. Dezember 2026
+
+Die [294 Rückfragen mit je zwei Möglichkeiten und Erklärung](../produkt/inhalte/lernreise/klaerungen-v1.json) sind eigene synthetische Unterrichtssituationen für die Kurzaufgaben. Die [separaten technischen Antworten](../steuerung/werkzeuge/lernreise/klaerantworten-v1.json) stammen aus automatisierten Gegenproben. Das Lesefenster zeigt bereits freigegebenen Text der jeweiligen Aufgabe mit Systemschriften und Systemzeichen. Keine zusätzlichen fremden Texte, Aufnahmen oder Kinderdaten.

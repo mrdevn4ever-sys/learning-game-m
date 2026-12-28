@@ -354,6 +354,7 @@ private struct Zielblatt: View {
             Text("\(versuch.id.teil.titel) · Versuch \(versuch.id.nummer)").font(.headline)
             Text(fall.frage).font(.title2.bold()).accessibilityIdentifier("ziel-frage")
                 .accessibilityLabel(Text(Reisekarte.sprechtext(fall.frage, fach: weg.fach)))
+            Lesefenster(text: fall.frage, fach: weg.fach, ort: "ziel")
             Zielton(text: sichtbar, fach: weg.fach, freigegeben: versuch.vorlesen) {
                 schreibt = false
                 ausführen(.vorlesen)
@@ -570,6 +571,7 @@ private struct ProbeAufgabeView: View {
             Text(blatt.aufgabe.frage).font(.title3.bold())
                 .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.aufgabe.frage, fach: fach)))
                 .accessibilityIdentifier("probe-frage")
+            Lesefenster(text: blatt.aufgabe.frage, fach: fach, ort: "probe")
             Zielton(text: blatt.vorlage, fach: fach, freigegeben: blatt.vorlesen) {
                 schreibt = false
                 senden(.vorlesen(blatt.art))

@@ -96,12 +96,19 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         }
     }
 
+    /// Komplette Hilfefassung. Bei einer unbekannten Zahl enthält sie auch den Tipp.
     public func hinweis(_ b: Befund) -> String? {
+        guard let text = prüfschritt(b) else { return nil }
+        return b.wert == .andereZahl ? text + " " + tipp : text
+    }
+
+    /// Für die automatische Rückmeldung bleibt der optionale Tipp noch geschlossen.
+    public func prüfschritt(_ b: Befund) -> String? {
         guard gültig(b) else { return nil }
         switch b.wert {
         case .passend: return nil
         case .abweichend: return daten.hinweis
-        case .andereZahl: return "Prüfe noch einmal die gesuchte Grösse und deine Zahl. " + tipp
+        case .andereZahl: return "Prüfe noch einmal die gesuchte Grösse und deine Zahl."
         }
     }
 

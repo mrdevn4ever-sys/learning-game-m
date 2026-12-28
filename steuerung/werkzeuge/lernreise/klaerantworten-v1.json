@@ -1,0 +1,2354 @@
+[
+  {
+    "frage": "Jedes Kind braucht ein Billett. Du sollst herausfinden, wie viele Billette fehlen. Welche Kinder zählst du dafür?",
+    "optionen": [
+      "Die Kinder ohne Billett",
+      "Die Kinder mit Billett"
+    ],
+    "wahl": "Die Kinder ohne Billett"
+  },
+  {
+    "frage": "Vier Kinder möchten malen. Zwei haben schon je einen Stift. Wie viele Kinder warten noch auf einen Stift?",
+    "optionen": [
+      "2 Kinder",
+      "4 Kinder"
+    ],
+    "wahl": "2 Kinder"
+  },
+  {
+    "frage": "Ein Lift fährt einige Stockwerke nach unten. Die Frage lautet «In welchem Stock hält er?» Welche Zahl suchst du?",
+    "optionen": [
+      "Die Nummer des Zielstocks",
+      "Die Zahl der gefahrenen Stockwerke"
+    ],
+    "wahl": "Die Nummer des Zielstocks"
+  },
+  {
+    "frage": "Der Lift startet im 5. Stock. Er fährt einen Stock nach unten. Wo hält er?",
+    "optionen": [
+      "Im 5. Stock",
+      "Im 4. Stock"
+    ],
+    "wahl": "Im 4. Stock"
+  },
+  {
+    "frage": "In einem Laden liegen Birnen in Kisten und lose daneben. Neue Birnen kommen dazu. Welche gehören zur Gesamtzahl im Laden?",
+    "optionen": [
+      "Nur die neu gelieferten Birnen",
+      "Alle bisherigen und alle neuen Birnen"
+    ],
+    "wahl": "Alle bisherigen und alle neuen Birnen"
+  },
+  {
+    "frage": "Eine volle Kiste hat 10 Äpfel. Neben zwei vollen Kisten liegen drei Äpfel. Wie viele sind es insgesamt?",
+    "optionen": [
+      "23 Äpfel",
+      "5 Äpfel"
+    ],
+    "wahl": "23 Äpfel"
+  },
+  {
+    "frage": "Zwei gleich lange Teile einer Girlande haben gleich viele Fähnchen. Was zählt für die ganze Girlande?",
+    "optionen": [
+      "Die Fähnchen eines Teils allein",
+      "Die Fähnchen beider Teile zusammen"
+    ],
+    "wahl": "Die Fähnchen beider Teile zusammen"
+  },
+  {
+    "frage": "Auf einem Ärmel sind drei Sterne. Am anderen Ärmel sind genauso viele. Wie viele Sterne sind es zusammen?",
+    "optionen": [
+      "6 Sterne",
+      "5 Sterne"
+    ],
+    "wahl": "6 Sterne"
+  },
+  {
+    "frage": "Ein Punkt und sein Spiegelpunkt liegen auf verschiedenen Seiten der Spiegellinie. Wo endet die Strecke vom Punkt bis zu seinem Spiegelpunkt?",
+    "optionen": [
+      "An der Spiegellinie",
+      "Beim Punkt auf der anderen Seite"
+    ],
+    "wahl": "Beim Punkt auf der anderen Seite"
+  },
+  {
+    "frage": "Ein Punkt ist drei Kästchen rechts von einer senkrechten Spiegelachse. Wo liegt sein Spiegelpunkt?",
+    "optionen": [
+      "Drei Kästchen links von der Achse",
+      "Sechs Kästchen links von der Achse"
+    ],
+    "wahl": "Drei Kästchen links von der Achse"
+  },
+  {
+    "frage": "Du verteilst Töpfe auf Träger und füllst jeden Platz. Die Plätze pro Träger sind bekannt. Du sollst die Träger zählen. Was suchst du?",
+    "optionen": [
+      "Die Anzahl der vollen Träger",
+      "Die Anzahl der Plätze auf einem Träger"
+    ],
+    "wahl": "Die Anzahl der vollen Träger"
+  },
+  {
+    "frage": "Du packst 12 Gläser in Schachteln mit je 3 Plätzen. Wie viele Schachteln füllst du?",
+    "optionen": [
+      "3 Schachteln",
+      "4 Schachteln"
+    ],
+    "wahl": "4 Schachteln"
+  },
+  {
+    "frage": "Du kaufst einen Zopf und bekommst Rückgeld. Was musst du ausrechnen, wenn der Betrag in Rappen gefragt ist?",
+    "optionen": [
+      "Nur die Rappen nach dem Punkt auf dem Preisschild",
+      "Den Unterschied zwischen Zahlung und Preis in Rappen"
+    ],
+    "wahl": "Den Unterschied zwischen Zahlung und Preis in Rappen"
+  },
+  {
+    "frage": "Ein Heft kostet 80 Rappen. Du zahlst mit einem Franken. Wie viele Rappen bekommst du zurück?",
+    "optionen": [
+      "20 Rappen",
+      "80 Rappen"
+    ],
+    "wahl": "20 Rappen"
+  },
+  {
+    "frage": "Im Diagramm steht jedes Kästchen für mehrere Bücher. In welcher Einheit sollst du den Unterschied der Ausleihen angeben, wenn nach Büchern gefragt ist?",
+    "optionen": [
+      "In Kästchen",
+      "In Büchern"
+    ],
+    "wahl": "In Büchern"
+  },
+  {
+    "frage": "Ein Kästchen steht für drei Hefte. Ein Balken ist zwei Kästchen länger als der andere. Wie viele Hefte mehr sind das?",
+    "optionen": [
+      "6 Hefte",
+      "2 Hefte"
+    ],
+    "wahl": "6 Hefte"
+  },
+  {
+    "frage": "«Runde zuerst jede Anzahl auf Hunderter und zähle dann zusammen.» Wann rundest du die beiden Zahlen?",
+    "optionen": [
+      "Vor dem Zusammenzählen, jede für sich",
+      "Erst nach dem Zusammenzählen, nur die Summe"
+    ],
+    "wahl": "Vor dem Zusammenzählen, jede für sich"
+  },
+  {
+    "frage": "Ein Saal hat 768 Plätze. Welcher Hunderter liegt näher an 768?",
+    "optionen": [
+      "800",
+      "700"
+    ],
+    "wahl": "800"
+  },
+  {
+    "frage": "Für ein Abzeichen wählst du genau ein Tier und einen Rand. Was zählst du, wenn alle möglichen Abzeichen gefragt sind?",
+    "optionen": [
+      "Die Tiere und die Ränder einzeln",
+      "Die verschiedenen Paare aus Tier und Rand"
+    ],
+    "wahl": "Die verschiedenen Paare aus Tier und Rand"
+  },
+  {
+    "frage": "Du hast zwei Bilder. Für jedes Bild gibt es einen roten, einen blauen und einen gelben Rahmen. Wie viele Bild-Rahmen-Paare sind möglich?",
+    "optionen": [
+      "6 Paare",
+      "5 Paare"
+    ],
+    "wahl": "6 Paare"
+  },
+  {
+    "frage": "Ein Teil der Fotos zeigt Landschaften. Gesucht ist die Zahl der Landschaftsfotos. Was gibt deine Antwort an?",
+    "optionen": [
+      "Wie viele Bilder zu diesem Teil gehören",
+      "In wie viele gleich grosse Teile du alle Bilder teilst"
+    ],
+    "wahl": "Wie viele Bilder zu diesem Teil gehören"
+  },
+  {
+    "frage": "Acht Karten liegen in vier gleich grossen Stapeln. Wie viele Karten sind in drei dieser Stapel zusammen?",
+    "optionen": [
+      "2 Karten",
+      "6 Karten"
+    ],
+    "wahl": "6 Karten"
+  },
+  {
+    "frage": "Ein Band folgt dem Rand eines rechteckigen Deckels einmal ganz herum. Was musst du dafür messen?",
+    "optionen": [
+      "Die Summe aller vier Seitenlängen",
+      "Die Fläche der Oberseite"
+    ],
+    "wahl": "Die Summe aller vier Seitenlängen"
+  },
+  {
+    "frage": "Ein Rechteck ist 5 cm lang und 2 cm breit. Wie lang sind die beiden langen Seiten zusammen?",
+    "optionen": [
+      "10 cm",
+      "7 cm"
+    ],
+    "wahl": "10 cm"
+  },
+  {
+    "frage": "Ein Team kennt seine ersten beiden Ergebnisse und den gewünschten Durchschnitt nach drei Spielen. Welche Zahl fehlt noch?",
+    "optionen": [
+      "Die nötige Punktzahl im dritten Spiel",
+      "Der gewünschte Durchschnitt pro Spiel"
+    ],
+    "wahl": "Die nötige Punktzahl im dritten Spiel"
+  },
+  {
+    "frage": "Ein Team möchte in zwei Spielen im Durchschnitt 8 Punkte pro Spiel erreichen. Wie viele Punkte braucht es insgesamt?",
+    "optionen": [
+      "16 Punkte",
+      "8 Punkte"
+    ],
+    "wahl": "16 Punkte"
+  },
+  {
+    "frage": "Du kennst Start und Ende einer Probe. Was suchst du, wenn du die Dauer in Minuten angeben sollst?",
+    "optionen": [
+      "Die Minutenanzeige der Uhr am Ende",
+      "Die Zahl der Minuten zwischen Start und Ende"
+    ],
+    "wahl": "Die Zahl der Minuten zwischen Start und Ende"
+  },
+  {
+    "frage": "Wie viele Minuten vergehen von 9.55 Uhr bis 10.00 Uhr?",
+    "optionen": [
+      "45 Minuten",
+      "5 Minuten"
+    ],
+    "wahl": "5 Minuten"
+  },
+  {
+    "frage": "Freiwilliger Zusatz. Eine Weglänge ändert sich. Welche Liste brauchst du für den Median nach der Änderung?",
+    "optionen": [
+      "Die geordneten Längen von vor der Änderung",
+      "Die neu geordneten, aktualisierten Längen"
+    ],
+    "wahl": "Die neu geordneten, aktualisierten Längen"
+  },
+  {
+    "frage": "Freiwilliger Zusatz. Drei Strecken sind 8, 2 und 5 km lang. Welche Länge steht nach dem Ordnen in der Mitte?",
+    "optionen": [
+      "5 km",
+      "2 km"
+    ],
+    "wahl": "5 km"
+  },
+  {
+    "frage": "Ein Teil des Spielplatzes ist mit Sand bedeckt. Welchen Teil sollst du für die Fläche ohne Sand angeben?",
+    "optionen": [
+      "Den Rest der Fläche nach Abzug der Sandfläche",
+      "Nur die Fläche mit Sand"
+    ],
+    "wahl": "Den Rest der Fläche nach Abzug der Sandfläche"
+  },
+  {
+    "frage": "Ein Beet hat vier gleich grosse Felder. Ein Feld ist bepflanzt. Welcher Anteil liegt noch frei?",
+    "optionen": [
+      "Ein Viertel",
+      "Drei Viertel"
+    ],
+    "wahl": "Drei Viertel"
+  },
+  {
+    "frage": "Rot und Blau haben gleich viele Marken. Es gibt grosse und kleine Marken. Was ist gesucht, wenn die Angabe zu den kleinen Marken bei Blau fehlt?",
+    "optionen": [
+      "Der fehlende Teil der blauen Sammlung",
+      "Die Gesamtzahl beider Sammlungen zusammen"
+    ],
+    "wahl": "Der fehlende Teil der blauen Sammlung"
+  },
+  {
+    "frage": "Zwei Beutel enthalten gleich viele Kugeln, alle rot oder weiss. Im zweiten sind drei rote mehr. Wie ändert sich dort die Zahl der weissen Kugeln?",
+    "optionen": [
+      "Es sind drei weisse mehr.",
+      "Es sind drei weisse weniger."
+    ],
+    "wahl": "Es sind drei weisse weniger."
+  },
+  {
+    "frage": "Alle Eintritte kosten gleich viel. Die Klasse zahlt mit einer grossen Note. Wann bist du mit einer Frage nach dem Rückgeld fertig?",
+    "optionen": [
+      "Wenn du den Kaufpreis von der Zahlung abgezogen hast",
+      "Sobald du den Kaufpreis aller Eintritte kennst"
+    ],
+    "wahl": "Wenn du den Kaufpreis von der Zahlung abgezogen hast"
+  },
+  {
+    "frage": "Drei gleiche Fahrkarten kosten zusammen 24 Franken. Wie viel kostet eine Karte?",
+    "optionen": [
+      "21 Franken",
+      "8 Franken"
+    ],
+    "wahl": "8 Franken"
+  },
+  {
+    "frage": "Du sollst den Buchstaben zum ersten Laut von zwei Wörtern finden. Auf welche Stelle hörst du?",
+    "optionen": [
+      "Auf die Mitte der Wörter",
+      "Auf den Anfang der Wörter"
+    ],
+    "wahl": "Auf den Anfang der Wörter"
+  },
+  {
+    "frage": "Sag «Maus» und «Mond». Welcher Buchstabe passt zum ersten Laut beider Wörter?",
+    "optionen": [
+      "S",
+      "M"
+    ],
+    "wahl": "M"
+  },
+  {
+    "frage": "Du klatschst für jede Silbe eines Wortes einmal. Was gibst du als Zahl an?",
+    "optionen": [
+      "Wie viele Buchstaben das Wort hat",
+      "Wie oft du beim Wort klatschst"
+    ],
+    "wahl": "Wie oft du beim Wort klatschst"
+  },
+  {
+    "frage": "Sag «Banane» ganz langsam. Wie oft klatschst du für die Silben?",
+    "optionen": [
+      "3 Mal",
+      "2 Mal"
+    ],
+    "wahl": "3 Mal"
+  },
+  {
+    "frage": "Im Satz steht vor der Lücke «viele». Du sollst nur das fehlende Nomen schreiben. Welche Form passt?",
+    "optionen": [
+      "Die Einzahl mit kleinem Anfangsbuchstaben",
+      "Die Mehrzahl mit grossem Anfangsbuchstaben"
+    ],
+    "wahl": "Die Mehrzahl mit grossem Anfangsbuchstaben"
+  },
+  {
+    "frage": "Aus einem Haus werden zwei. Wie schreibst du das fehlende Wort in «zwei …»?",
+    "optionen": [
+      "Hauser",
+      "Häuser"
+    ],
+    "wahl": "Häuser"
+  },
+  {
+    "frage": "Eine Geschichte erzählt zwei Dinge. Ergänze «Zuerst … Nela die Rüben.» Was suchst du im Text?",
+    "optionen": [
+      "Das Wort für die Handlung, die später passiert",
+      "Das Wort für die Handlung, die früher passiert"
+    ],
+    "wahl": "Das Wort für die Handlung, die früher passiert"
+  },
+  {
+    "frage": "«Bevor Jan frühstückt, zieht er sich an.» Was tut Jan zuerst?",
+    "optionen": [
+      "Er frühstückt.",
+      "Er zieht sich an."
+    ],
+    "wahl": "Er zieht sich an."
+  },
+  {
+    "frage": "Du denkst dir beim Lesen mehrere Kinder statt Lina. Abschreiben sollst du aber die Verbform für Lina. Welche Form tippst du ein?",
+    "optionen": [
+      "Die neue Form für mehrere Kinder",
+      "Die Form aus dem ursprünglichen Satz mit Lina"
+    ],
+    "wahl": "Die Form aus dem ursprünglichen Satz mit Lina"
+  },
+  {
+    "frage": "«Das Mädchen singt.» Nun singen mehrere Mädchen. Welches Wort im ersten Satz verändert dabei seine Form als Verb?",
+    "optionen": [
+      "singt",
+      "Mädchen"
+    ],
+    "wahl": "singt"
+  },
+  {
+    "frage": "Ein Drache erzählt allein von sich selbst. Welche Rolle soll das gesuchte persönliche Fürwort im Satz zeigen?",
+    "optionen": [
+      "Eine Gruppe, die gemeinsam spricht",
+      "Die Person, die gerade selbst spricht"
+    ],
+    "wahl": "Die Person, die gerade selbst spricht"
+  },
+  {
+    "frage": "Zwei Kinder sagen zusammen «… spielen gern Ball.» Welches Fürwort passt, wenn sie von sich selbst sprechen?",
+    "optionen": [
+      "Wir",
+      "Sie"
+    ],
+    "wahl": "Wir"
+  },
+  {
+    "frage": "Du suchst das Grundwort eines zusammengesetzten Nomens. Was sollst du abschreiben?",
+    "optionen": [
+      "Nur den ersten Wortteil",
+      "Den letzten Wortteil, der die Art des Gegenstands nennt"
+    ],
+    "wahl": "Den letzten Wortteil, der die Art des Gegenstands nennt"
+  },
+  {
+    "frage": "Ein «Gartenstuhl» steht draussen. Welches Wort ist das Grundwort?",
+    "optionen": [
+      "Stuhl",
+      "Garten"
+    ],
+    "wahl": "Stuhl"
+  },
+  {
+    "frage": "Am Steg liegen zwei Boote. Gesucht ist die Farbe des Boots mit dem Eimer. Welche Textstelle hilft dir, das richtige Boot zu finden?",
+    "optionen": [
+      "Die Stelle, die den Eimer einem Boot zuordnet",
+      "Die Stelle, an der Leo am Ufer wartet"
+    ],
+    "wahl": "Die Stelle, die den Eimer einem Boot zuordnet"
+  },
+  {
+    "frage": "«Das rote Velo hat eine Glocke. Am weissen Velo hängt ein Korb.» Welche Farbe hat das Velo mit der Glocke?",
+    "optionen": [
+      "weiss",
+      "rot"
+    ],
+    "wahl": "rot"
+  },
+  {
+    "frage": "Du sollst «laufen» in dieselbe Zeit wie «Es wurde dunkel» setzen. Welche Zeitform verlangt die Aufgabe?",
+    "optionen": [
+      "Präteritum",
+      "Präsens"
+    ],
+    "wahl": "Präteritum"
+  },
+  {
+    "frage": "Welche Form von «gehen» steht in «Ein Hase … über die Wiese» im Präteritum?",
+    "optionen": [
+      "geht",
+      "ging"
+    ],
+    "wahl": "ging"
+  },
+  {
+    "frage": "Eine Reporterin soll die Zahl der vorhandenen Bänke im Park prüfen. Welche Angabe kann sie vor Ort durch Zählen überprüfen?",
+    "optionen": [
+      "Wie viele Bänke sie sich wünscht",
+      "Wie viele Bänke dort stehen"
+    ],
+    "wahl": "Wie viele Bänke dort stehen"
+  },
+  {
+    "frage": "«Hier hängen vier Bilder. Ich hätte lieber acht.» Welche Zahl nennt den vorhandenen Bestand?",
+    "optionen": [
+      "4",
+      "8"
+    ],
+    "wahl": "4"
+  },
+  {
+    "frage": "Schreibe den ganzen Aussagesatz mit seinem Schlusspunkt ab und ergänze ein Komma. Die Reihenfolge der Wörter bleibt gleich. Was gibst du ein?",
+    "optionen": [
+      "Den ganzen Satz mit Komma und Schlusspunkt",
+      "Nur das Wort nach dem Komma"
+    ],
+    "wahl": "Den ganzen Satz mit Komma und Schlusspunkt"
+  },
+  {
+    "frage": "Wo gehört das Komma im Satz «Lea lacht weil der Witz lustig ist.» hin?",
+    "optionen": [
+      "Zwischen «weil» und «der»",
+      "Zwischen «lacht» und «weil»"
+    ],
+    "wahl": "Zwischen «lacht» und «weil»"
+  },
+  {
+    "frage": "Es gibt einen alten Plan, eine datierte Korrektur der Chorleitung für dieselbe Probe und einen undatierten Zettel. Welchen Raum suchst du?",
+    "optionen": [
+      "Den Raum aus der gültigen Korrektur",
+      "Den Raum aus dem ursprünglichen Plan"
+    ],
+    "wahl": "Den Raum aus der gültigen Korrektur"
+  },
+  {
+    "frage": "Die Spielleitung schreibt am Dienstag «Start um zehn». Am Mittwoch korrigiert sie denselben Start auf elf Uhr. Wann geht es los?",
+    "optionen": [
+      "Um zehn Uhr",
+      "Um elf Uhr"
+    ],
+    "wahl": "Um elf Uhr"
+  },
+  {
+    "frage": "Ein Satz beschreibt, was jemand möglicherweise denkt. Gesucht ist ein einzelnes Signalwort für eine Vermutung. Was muss dieses Wort anzeigen?",
+    "optionen": [
+      "Dass die Aussage nicht sicher ist",
+      "Welche Tätigkeit beschrieben wird"
+    ],
+    "wahl": "Dass die Aussage nicht sicher ist"
+  },
+  {
+    "frage": "«Vielleicht kommt der Bus pünktlich.» Welches Wort markiert die Unsicherheit?",
+    "optionen": [
+      "Vielleicht",
+      "pünktlich"
+    ],
+    "wahl": "Vielleicht"
+  },
+  {
+    "frage": "Die Schatzkarte ist auf Englisch. Du ergänzt auf Deutsch «Die Kiste ist …» mit ihrer Farbe. Was schreibst du?",
+    "optionen": [
+      "Den englischen Namen des Gegenstands",
+      "Ein deutsches Farbwort"
+    ],
+    "wahl": "Ein deutsches Farbwort"
+  },
+  {
+    "frage": "«Find the blue cup.» «Cup» ist eine Tasse. Welches Wort im Auftrag nennt ihre Farbe?",
+    "optionen": [
+      "blue",
+      "cup"
+    ],
+    "wahl": "blue"
+  },
+  {
+    "frage": "Am Abend kommt ein Gast an. Du sollst ihn mit einem englischen Gruss begrüssen. Was möchtest du mit deinem Gruss tun?",
+    "optionen": [
+      "Den Gast bei der Ankunft willkommen heissen",
+      "Dich vor dem Schlafengehen verabschieden"
+    ],
+    "wahl": "Den Gast bei der Ankunft willkommen heissen"
+  },
+  {
+    "frage": "Es ist acht Uhr morgens. Wie begrüsst du einen Gast auf Englisch mit einem Gruss, der zur Tageszeit passt?",
+    "optionen": [
+      "Good afternoon",
+      "Good morning"
+    ],
+    "wahl": "Good morning"
+  },
+  {
+    "frage": "Eine Gruppe braucht Aufkleber und Karten. Im englischen Satz stehen «stickers» und «cards». Du suchst die Zahl der Aufkleber. Zu welchem Wort gehört sie?",
+    "optionen": [
+      "cards",
+      "stickers"
+    ],
+    "wahl": "stickers"
+  },
+  {
+    "frage": "Du liest «thirteen pencils». «Pencils» sind Stifte. Wie viele sind es?",
+    "optionen": [
+      "13",
+      "30"
+    ],
+    "wahl": "13"
+  },
+  {
+    "frage": "Du sollst «Der Schlüssel liegt … der Uhr.» mit einer Ortsangabe aus einem englischen Satz ergänzen. Was gehört in die Lücke?",
+    "optionen": [
+      "Das englische Wort für Schlüssel",
+      "Ein deutsches Wort für die Lage"
+    ],
+    "wahl": "Ein deutsches Wort für die Lage"
+  },
+  {
+    "frage": "«The ball is on the chair.» «Chair» bedeutet Stuhl. Wo liegt der Ball?",
+    "optionen": [
+      "Neben dem Stuhl",
+      "Auf dem Stuhl"
+    ],
+    "wahl": "Auf dem Stuhl"
+  },
+  {
+    "frage": "Ein Pfeil zeigt den Weg bis zum Baum. Dann biegst du ab. Für welchen Abschnitt sollst du die Richtung direkt nach dem Baum nennen?",
+    "optionen": [
+      "Für den ersten Pfeil nach dem Abbiegen",
+      "Für den Pfeil auf dem Weg zum Baum"
+    ],
+    "wahl": "Für den ersten Pfeil nach dem Abbiegen"
+  },
+  {
+    "frage": "Dein Pfeil zeigt auf dem Blatt nach oben. Du liest «Go straight on.» Wohin zeigt der nächste Pfeil?",
+    "optionen": [
+      "Nach oben",
+      "Nach unten"
+    ],
+    "wahl": "Nach oben"
+  },
+  {
+    "frage": "Trage Tag und Uhrzeit der Chorprobe auf Deutsch ein. Im Programm steht beides auf Englisch. Die Uhrzeit hast du eingetragen. Was fehlt?",
+    "optionen": [
+      "Der Wochentag auf Deutsch",
+      "Die Uhrzeit ausgeschrieben auf Englisch"
+    ],
+    "wahl": "Der Wochentag auf Deutsch"
+  },
+  {
+    "frage": "«Music on Tuesday at four.» Welches Wort nennt den Wochentag?",
+    "optionen": [
+      "four",
+      "Tuesday"
+    ],
+    "wahl": "Tuesday"
+  },
+  {
+    "frage": "Du sollst auf Deutsch angeben, an welchem Schultag die Bibliothek ausnahmsweise früher schliesst. Was schreibst du auf?",
+    "optionen": [
+      "Den deutschen Namen des abweichenden Tages",
+      "Die übliche Schliesszeit als Zahl"
+    ],
+    "wahl": "Den deutschen Namen des abweichenden Tages"
+  },
+  {
+    "frage": "«The shop opens at nine every day except Monday.» An welchem Tag gilt die Regel mit neun Uhr nicht?",
+    "optionen": [
+      "Am Dienstag",
+      "Am Montag"
+    ],
+    "wahl": "Am Montag"
+  },
+  {
+    "frage": "Im englischen Text stehen mehrere Handlungen. Du sollst das Verb der Handlung abschreiben, die zuerst passierte. Worauf achtest du?",
+    "optionen": [
+      "Auf die zeitliche Reihenfolge der Ereignisse",
+      "Nur darauf, welches Verb zuerst im Satz steht"
+    ],
+    "wahl": "Auf die zeitliche Reihenfolge der Ereignisse"
+  },
+  {
+    "frage": "«Before I ran, I tied my shoes.» «I tied my shoes» heisst «Ich band meine Schuhe». Was geschah zuerst?",
+    "optionen": [
+      "I tied my shoes.",
+      "I ran."
+    ],
+    "wahl": "I tied my shoes."
+  },
+  {
+    "frage": "Lou zeigt im Fotoalbum auf ein Mädchen. Du sollst auf Deutsch sagen, wie die beiden verwandt sind. Welche Angabe suchst du?",
+    "optionen": [
+      "Ein Wort für die Rolle in der Familie",
+      "Den Vornamen des Mädchens"
+    ],
+    "wahl": "Ein Wort für die Rolle in der Familie"
+  },
+  {
+    "frage": "«Voici ma tante.» «Tante» heisst auch auf Deutsch Tante. Wie stellst du die Frau mit diesem Satz vor?",
+    "optionen": [
+      "Das ist deine Tante.",
+      "Das ist meine Tante."
+    ],
+    "wahl": "Das ist meine Tante."
+  },
+  {
+    "frage": "Im französischen Malauftrag stehen ein Tier und eine Farbe. Die Frage lautet «Welches Tier?» Was gehört als einzelnes Wort in die Antwort auf Deutsch?",
+    "optionen": [
+      "Der Tiername mit der Farbe",
+      "Nur das Wort für ein Tier"
+    ],
+    "wahl": "Nur das Wort für ein Tier"
+  },
+  {
+    "frage": "«Dessine un lapin gris.» «Gris» heisst grau und «dessine» bedeutet zeichne. Welches Wort nennt das Tier?",
+    "optionen": [
+      "gris",
+      "lapin"
+    ],
+    "wahl": "lapin"
+  },
+  {
+    "frage": "Noé sagt auf Französisch, welches Obst er mag und welches er nicht mag. Was wird mit der Frage «Welches Obst mag Noé?» gesucht?",
+    "optionen": [
+      "Die Frucht, die er ablehnt",
+      "Die Frucht, die ihm schmeckt"
+    ],
+    "wahl": "Die Frucht, die ihm schmeckt"
+  },
+  {
+    "frage": "«J’aime les poires. Je n’aime pas les fraises.» «Poires» sind Birnen, «fraises» Erdbeeren. Was mag die Person?",
+    "optionen": [
+      "Birnen",
+      "Erdbeeren"
+    ],
+    "wahl": "Birnen"
+  },
+  {
+    "frage": "Du sollst den französischen Namen des ersten Gegenstands ohne Begleiter abschreiben. Welchen Teil der Anweisung brauchst du dafür?",
+    "optionen": [
+      "Das Nomen für den Gegenstand allein",
+      "Das Wort für die Handlung allein"
+    ],
+    "wahl": "Das Nomen für den Gegenstand allein"
+  },
+  {
+    "frage": "«Prends ton livre, puis ton sac.» «Livre» heisst Buch, «sac» heisst Tasche. Was nimmst du zuerst?",
+    "optionen": [
+      "Die Tasche",
+      "Das Buch"
+    ],
+    "wahl": "Das Buch"
+  },
+  {
+    "frage": "Zwei Karten zeigen französische Monatsnamen. Gesucht ist der frühere Monat im selben Jahr. Welchen Monat nennst du auf Deutsch?",
+    "optionen": [
+      "Den Monat, der im Kalender zuerst kommt",
+      "Den Monat, dessen Karte zuerst vorgelesen wird"
+    ],
+    "wahl": "Den Monat, der im Kalender zuerst kommt"
+  },
+  {
+    "frage": "Auf zwei Karten steht «juin» und «avril». «Juin» ist Juni und «avril» April. Welcher kommt im selben Jahr früher?",
+    "optionen": [
+      "April",
+      "Juni"
+    ],
+    "wahl": "April"
+  },
+  {
+    "frage": "Am Kiosk sind «cartes» und «enveloppes» übrig. Du sollst nur die Anzahl Karten nennen. Welche Zahl suchst du?",
+    "optionen": [
+      "Die Zahl bei «cartes»",
+      "Die Summe beider Mengen"
+    ],
+    "wahl": "Die Zahl bei «cartes»"
+  },
+  {
+    "frage": "«Il reste dix-huit images.» «Images» sind Bilder. Wie viele Bilder sind noch da?",
+    "optionen": [
+      "18",
+      "8"
+    ],
+    "wahl": "18"
+  },
+  {
+    "frage": "Der französische Weg führt erst geradeaus zur Post. Gefragt ist die Richtung nach der Post. Welcher Satzteil hilft dir?",
+    "optionen": [
+      "Der Teil mit dem Weg bis zur Post",
+      "Der Teil mit dem Abbiegen nach der Post"
+    ],
+    "wahl": "Der Teil mit dem Abbiegen nach der Post"
+  },
+  {
+    "frage": "«Va tout droit. Après le pont, tourne à gauche.» «Le pont» ist die Brücke. Was machst du danach?",
+    "optionen": [
+      "Ich gehe weiter geradeaus.",
+      "Ich biege links ab."
+    ],
+    "wahl": "Ich biege links ab."
+  },
+  {
+    "frage": "Eine Nachricht nennt einen Tag ohne Spiel und einen Tag mit Spiel. Welchen Tag trägst du als Spieltermin ein?",
+    "optionen": [
+      "Den Tag aus dem Satz, der das Spiel verneint",
+      "Den Tag aus dem Satz, der das Spiel bestätigt"
+    ],
+    "wahl": "Den Tag aus dem Satz, der das Spiel bestätigt"
+  },
+  {
+    "frage": "«Nous ne jouons pas mardi. Nous jouons jeudi.» «Mardi» ist Dienstag, «jeudi» Donnerstag. Wann spielt die Gruppe?",
+    "optionen": [
+      "Am Dienstag",
+      "Am Donnerstag"
+    ],
+    "wahl": "Am Donnerstag"
+  },
+  {
+    "frage": "«Ich schliesse das Fenster, weil es …» Du sollst den Wettergrund mit einem deutschen Verb ergänzen. Was musst du aus dem französischen Satz übernehmen?",
+    "optionen": [
+      "Was die Person mit dem Fenster tut",
+      "Was draussen passiert"
+    ],
+    "wahl": "Was draussen passiert"
+  },
+  {
+    "frage": "«Je reste ici parce qu’il fait froid.» «Je reste ici» heisst «Ich bleibe hier». «Il fait froid» heisst «Es ist kalt». Warum bleibt die Person hier?",
+    "optionen": [
+      "Weil es warm ist.",
+      "Weil es kalt ist."
+    ],
+    "wahl": "Weil es kalt ist."
+  },
+  {
+    "frage": "«Welches Tier sitzt beim Käfer auf dem Ast?» Wo suchst du das Tier?",
+    "optionen": [
+      "Auf demselben Ast wie der Käfer",
+      "Auf einem anderen Ast"
+    ],
+    "wahl": "Auf demselben Ast wie der Käfer"
+  },
+  {
+    "frage": "Ein Spatz sitzt mit einer Amsel auf dem Zaun. Die Ente schwimmt im Teich. Wer sitzt beim Spatz?",
+    "optionen": [
+      "Die Ente",
+      "Die Amsel"
+    ],
+    "wahl": "Die Amsel"
+  },
+  {
+    "frage": "Du hörst «Wann hängt der Klee?» Was sollst du nennen?",
+    "optionen": [
+      "Eine Tageszeit",
+      "Eine Farbe"
+    ],
+    "wahl": "Eine Tageszeit"
+  },
+  {
+    "frage": "Am Morgen ist die Blume offen. Am Abend ist sie zu. Wann ist sie offen?",
+    "optionen": [
+      "Am Abend",
+      "Am Morgen"
+    ],
+    "wahl": "Am Morgen"
+  },
+  {
+    "frage": "«Wann siehst du das Rad zum ersten Mal drehen?» Du siehst es mehrmals drehen. Welche Zeit suchst du?",
+    "optionen": [
+      "Die späteste Zeit mit Drehung",
+      "Die früheste Zeit mit Drehung"
+    ],
+    "wahl": "Die früheste Zeit mit Drehung"
+  },
+  {
+    "frage": "Um 2 Uhr steht das Karussell. Um 3 und um 4 Uhr fährt es. Wann siehst du es erstmals fahren?",
+    "optionen": [
+      "Um 4 Uhr",
+      "Um 3 Uhr"
+    ],
+    "wahl": "Um 3 Uhr"
+  },
+  {
+    "frage": "Auf dem Rückweg suchst du den nächsten Ort nach dem Laden. Bei welchem Ende des Hinwegs beginnt der Rückweg?",
+    "optionen": [
+      "Beim Start des Hinwegs",
+      "Beim Ziel des Hinwegs"
+    ],
+    "wahl": "Beim Ziel des Hinwegs"
+  },
+  {
+    "frage": "Du gehst vom Turm über die Brücke zum See. Wo kommst du auf demselben Weg vom See zurück zuerst vorbei?",
+    "optionen": [
+      "Bei der Brücke",
+      "Beim Turm"
+    ],
+    "wahl": "Bei der Brücke"
+  },
+  {
+    "frage": "«Um wie viele Zentimeter ist der Schatten kürzer geworden?» Welche Länge ist gefragt?",
+    "optionen": [
+      "Die Länge auf dem zweiten Foto",
+      "Der Unterschied zwischen den Längen"
+    ],
+    "wahl": "Der Unterschied zwischen den Längen"
+  },
+  {
+    "frage": "Ein Streifen war 9 cm lang. Nun ist er noch 5 cm lang. Wie lang ist das fehlende Stück?",
+    "optionen": [
+      "5 cm",
+      "4 cm"
+    ],
+    "wahl": "4 cm"
+  },
+  {
+    "frage": "«Was erhält die Schreinerin vom Sägewerk?» Welchen Weg der Ware musst du verfolgen?",
+    "optionen": [
+      "Vom Sägewerk zur Schreinerin",
+      "Von der Försterin zum Sägewerk"
+    ],
+    "wahl": "Vom Sägewerk zur Schreinerin"
+  },
+  {
+    "frage": "Ein Bauernhof liefert Korn zur Mühle. Die Mühle liefert Mehl zur Bäckerei. Was kommt bei der Bäckerei an?",
+    "optionen": [
+      "Korn",
+      "Mehl"
+    ],
+    "wahl": "Mehl"
+  },
+  {
+    "frage": "«Aus welchem Jahr stammt das Bild mit dem Kiosk?» Welches Merkmal hilft dir, das richtige Bild zu finden?",
+    "optionen": [
+      "Der abgebildete Kiosk",
+      "Das älteste Datum der Reihe"
+    ],
+    "wahl": "Der abgebildete Kiosk"
+  },
+  {
+    "frage": "Auf dem Bild von 1940 steht ein Stall. Das Bild von 1980 zeigt einen Spielplatz. Welches Jahr gehört zum Stall?",
+    "optionen": [
+      "1980",
+      "1940"
+    ],
+    "wahl": "1940"
+  },
+  {
+    "frage": "«Was soll beim Bau verschieden sein?» Geht es um eine Wahl vor dem Flug oder um ein Ergebnis nach dem Flug?",
+    "optionen": [
+      "Um das Ergebnis nach dem Flug",
+      "Um eine Wahl vor dem Flug"
+    ],
+    "wahl": "Um eine Wahl vor dem Flug"
+  },
+  {
+    "frage": "Du vergleichst zwei Papierstreifen. Einer ist breit, einer schmal. Beide sind gleich lang und aus gleichem Papier. Was hast du verändert?",
+    "optionen": [
+      "Die Länge",
+      "Die Breite"
+    ],
+    "wahl": "Die Breite"
+  },
+  {
+    "frage": "Du willst die erste Richtung beim Zurückgehen bestimmen. Welches Stück des Hinwegs musst du dafür umkehren?",
+    "optionen": [
+      "Das letzte Stück",
+      "Das erste Stück"
+    ],
+    "wahl": "Das letzte Stück"
+  },
+  {
+    "frage": "Norden liegt oben. Du gehst auf dem Plan nach rechts und kehrst auf demselben Weg um. In welche Richtung gehst du zurück?",
+    "optionen": [
+      "Nach Osten",
+      "Nach Westen"
+    ],
+    "wahl": "Nach Westen"
+  },
+  {
+    "frage": "Mehrere Gruppen nutzen die Halle. Wen fragst du nach der erwarteten Gästezahl für die Lesung?",
+    "optionen": [
+      "Die Gruppe, die die Lesung organisiert",
+      "Die Gruppe, die am nächsten Tag kommt"
+    ],
+    "wahl": "Die Gruppe, die die Lesung organisiert"
+  },
+  {
+    "frage": "Der Chor lädt zum Konzert ein. Der Turnverein lädt zum Sporttag ein. Wer plant den Sporttag?",
+    "optionen": [
+      "Der Turnverein",
+      "Der Chor"
+    ],
+    "wahl": "Der Turnverein"
+  },
+  {
+    "frage": "«Wie viele Obstgärten weniger stehen im zweiten Verzeichnis?» Welche Angabe wird verlangt?",
+    "optionen": [
+      "Der Rückgang zwischen den Verzeichnissen",
+      "Die Anzahl im jüngeren Verzeichnis"
+    ],
+    "wahl": "Der Rückgang zwischen den Verzeichnissen"
+  },
+  {
+    "frage": "In einer Liste standen 16 Läden, in der neuen noch 13. Wie gross ist der Rückgang?",
+    "optionen": [
+      "13 Läden",
+      "3 Läden"
+    ],
+    "wahl": "3 Läden"
+  },
+  {
+    "frage": "Du suchst einen Tag, der «Im Schatten ist es immer kühler» widerlegt. Welche Beobachtung ist dafür geeignet?",
+    "optionen": [
+      "Im Schatten ist es kühler.",
+      "Im Schatten ist es nicht kühler."
+    ],
+    "wahl": "Im Schatten ist es nicht kühler."
+  },
+  {
+    "frage": "Die Regel lautet «Der erste Stab ist immer kürzer als der zweite.» Welches Längenpaar widerlegt sie?",
+    "optionen": [
+      "Erst 7 cm, dann 7 cm",
+      "Erst 5 cm, dann 7 cm"
+    ],
+    "wahl": "Erst 7 cm, dann 7 cm"
+  },
+  {
+    "frage": "Der Stand zahlt der Flechterin nur einen Teil des Verkaufspreises. Von welchem Betrag zieht sie ihre Materialkosten ab, um ihren Rest zu berechnen?",
+    "optionen": [
+      "Von der Zahlung an die Flechterin",
+      "Vom ganzen Verkaufspreis am Stand"
+    ],
+    "wahl": "Von der Zahlung an die Flechterin"
+  },
+  {
+    "frage": "Eine Malerin bekommt 20 Franken für ein Bild. Die Farbe kostet sie 6 Franken. Was bleibt ihr vor weiteren Kosten?",
+    "optionen": [
+      "14 Franken",
+      "26 Franken"
+    ],
+    "wahl": "14 Franken"
+  },
+  {
+    "frage": "In zwei Alleen stehen unterschiedlich viele Bäume. Was vergleichst du für die Frage «Wie viele Nester mehr pro Baum im Mittel»?",
+    "optionen": [
+      "Die beiden Werte je Baum",
+      "Die Gesamtzahlen beider Alleen"
+    ],
+    "wahl": "Die beiden Werte je Baum"
+  },
+  {
+    "frage": "In 4 Kisten liegen zusammen 20 Bälle. Wie viele Bälle sind es im Mittel je Kiste?",
+    "optionen": [
+      "5",
+      "16"
+    ],
+    "wahl": "5"
+  },
+  {
+    "frage": "Eine Probe beginnt im Hof und endet im Saal. Du suchst nur die Dauer im Saal. Wo setzt du den Anfang der Zeitspanne?",
+    "optionen": [
+      "Beim Wechsel in den Saal",
+      "Beim Beginn der Probe im Hof"
+    ],
+    "wahl": "Beim Wechsel in den Saal"
+  },
+  {
+    "frage": "Eine Gruppe ist von 13 Uhr bis 16 Uhr im Musikzimmer. Wie lange ist sie dort?",
+    "optionen": [
+      "4 Stunden",
+      "3 Stunden"
+    ],
+    "wahl": "3 Stunden"
+  },
+  {
+    "frage": "Auf dem Band stimmt eine Farbe nicht. «Welche Farbe muss an die dritte Stelle?» Was suchst du?",
+    "optionen": [
+      "Die Farbe, die laut Muster dorthin gehört",
+      "Die Farbe, die dort falsch steht"
+    ],
+    "wahl": "Die Farbe, die laut Muster dorthin gehört"
+  },
+  {
+    "frage": "Immer abwechselnd kommen Stern und Herz. Du beginnst mit dem Stern. Was kommt nach Stern, Herz?",
+    "optionen": [
+      "Stern",
+      "Herz"
+    ],
+    "wahl": "Stern"
+  },
+  {
+    "frage": "«Alle Dinge mit einem Loch kommen in die rote Dose.» Was prüfst du an jedem Ding?",
+    "optionen": [
+      "Hat es ein Loch?",
+      "Ist es rot?"
+    ],
+    "wahl": "Hat es ein Loch?"
+  },
+  {
+    "frage": "Nur Dinge mit Ecken kommen in die Kiste. Du hast einen Würfel und einen Ball. Was passt in die Kiste?",
+    "optionen": [
+      "Der Ball",
+      "Der Würfel"
+    ],
+    "wahl": "Der Würfel"
+  },
+  {
+    "frage": "Du drückst erst Mond und dann Sonne. Gefragt ist, was am Ende zu hören ist. Wann hörst du hin?",
+    "optionen": [
+      "Nach beiden Tasten",
+      "Nur nach der ersten Taste"
+    ],
+    "wahl": "Nach beiden Tasten"
+  },
+  {
+    "frage": "Der Stern macht das Licht an. Die Wolke macht es aus. Du drückst Stern und dann Wolke. Wie ist es am Ende?",
+    "optionen": [
+      "Dunkel",
+      "Hell"
+    ],
+    "wahl": "Dunkel"
+  },
+  {
+    "frage": "Auf einem Plakat sind ein Bild und ein Satz. Du suchst die Farbe des Huts im Bild. Was schaust du dafür an?",
+    "optionen": [
+      "Das Farbwort im Satz zur Lieblingsfarbe",
+      "Den gezeichneten Hut"
+    ],
+    "wahl": "Den gezeichneten Hut"
+  },
+  {
+    "frage": "Ein Bild zeigt einen blauen Ball. Darunter steht «Ich mag grüne Bälle.» Welche Farbe siehst du am gezeichneten Ball?",
+    "optionen": [
+      "Blau",
+      "Grün"
+    ],
+    "wahl": "Blau"
+  },
+  {
+    "frage": "Ein Fisch schwimmt bei einer Welle und wartet bei einer Muschel. Du suchst die Strecke. Bei welchem Zeichen kommen Felder dazu?",
+    "optionen": [
+      "Bei der Welle",
+      "Bei der Muschel"
+    ],
+    "wahl": "Bei der Welle"
+  },
+  {
+    "frage": "Bei jeder Pfote rückt der Hund zwei Felder vor. Beim Napf wartet er. Wie weit kommt er bei Pfote, Napf, Pfote?",
+    "optionen": [
+      "6 Felder",
+      "4 Felder"
+    ],
+    "wahl": "4 Felder"
+  },
+  {
+    "frage": "Die Maschine zeichnet Boote und Segel. Du suchst die Zahl der Segel am Schluss. Was zählst du in jeder Runde dazu?",
+    "optionen": [
+      "Die neu gezeichneten Boote",
+      "Die neu gezeichneten Segel"
+    ],
+    "wahl": "Die neu gezeichneten Segel"
+  },
+  {
+    "frage": "Pro Runde malt der Drucker eine Sonne und zwei Sterne. Er macht drei Runden auf einem leeren Blatt. Wie viele Sterne sind nun da?",
+    "optionen": [
+      "6",
+      "3"
+    ],
+    "wahl": "6"
+  },
+  {
+    "frage": "Ein Kind gibt eine Meldung weiter und nennt die Quelle. «Wer hat die Änderung laut dem Kind gemeldet?» Nach wem wird gefragt?",
+    "optionen": [
+      "Nach dem Kind, das die Nachricht weitergibt",
+      "Nach der genannten Quelle"
+    ],
+    "wahl": "Nach der genannten Quelle"
+  },
+  {
+    "frage": "Ana liest vor «Der Zoo meldet die Geburt eines Zebras.» Von wem kommt die Meldung laut dem Satz?",
+    "optionen": [
+      "Vom Zoo",
+      "Von Ana"
+    ],
+    "wahl": "Vom Zoo"
+  },
+  {
+    "frage": "Du sollst vier Lampen von links nach rechts als Code schreiben. Welche Lampe liefert die erste Ziffer?",
+    "optionen": [
+      "Die Lampe ganz rechts",
+      "Die Lampe ganz links"
+    ],
+    "wahl": "Die Lampe ganz links"
+  },
+  {
+    "frage": "Eins heisst an, null heisst aus. Zwei Lampen sind von links nach rechts an und aus. Welcher Code passt?",
+    "optionen": [
+      "10",
+      "01"
+    ],
+    "wahl": "10"
+  },
+  {
+    "frage": "Die Punktzahl steigt. «Welches Zeichen erscheint jetzt?» Welchen Wert vergleichst du mit der Grenze?",
+    "optionen": [
+      "Den Punktestand vor dem Anstieg",
+      "Den neuen Punktestand"
+    ],
+    "wahl": "Den neuen Punktestand"
+  },
+  {
+    "frage": "Unter 8 Punkten erscheint ein Stern, sonst ein Herz. Welches Zeichen siehst du bei genau 8 Punkten?",
+    "optionen": [
+      "Einen Stern",
+      "Ein Herz"
+    ],
+    "wahl": "Ein Herz"
+  },
+  {
+    "frage": "Du brauchst eine geschriebene Beschreibung zum Lesen. Alle Dateien haben denselben Namen vor dem Punkt. Welche Angabe unterscheidet die Dateitypen?",
+    "optionen": [
+      "Der gemeinsame Teil vor dem Punkt",
+      "Die Endung nach dem Punkt"
+    ],
+    "wahl": "Die Endung nach dem Punkt"
+  },
+  {
+    "frage": "Im Spiel bedeutet «bild» ein Foto und «ton» ein Geräusch. Welche Datei wählst du dort für das Rauschen des Meers?",
+    "optionen": [
+      "Meer.ton",
+      "Meer.bild"
+    ],
+    "wahl": "Meer.ton"
+  },
+  {
+    "frage": "Zwei Programme rechnen in Schritten. Du suchst den ersten Unterschied ihrer Werte. Wann hältst du beim Vergleichen an?",
+    "optionen": [
+      "Sobald erstmals verschiedene Rechenzeichen vorkommen",
+      "Sobald die Ergebnisse erstmals verschieden sind"
+    ],
+    "wahl": "Sobald die Ergebnisse erstmals verschieden sind"
+  },
+  {
+    "frage": "A und B starten mit 4. A verdoppelt, B zählt 4 dazu. Sind die neuen Werte verschieden?",
+    "optionen": [
+      "Nein, beide erhalten 8.",
+      "Ja, denn die Rechenarten sind verschieden."
+    ],
+    "wahl": "Nein, beide erhalten 8."
+  },
+  {
+    "frage": "Eine Schlagzeile nennt eine Summe. Du sollst sie mit den Einzelzahlen im vollständigen Wochenbericht prüfen. Wie gehst du vor?",
+    "optionen": [
+      "Die Zahl aus der Schlagzeile abschreiben",
+      "Die Teilzahlen des Berichts einmal zusammenzählen"
+    ],
+    "wahl": "Die Teilzahlen des Berichts einmal zusammenzählen"
+  },
+  {
+    "frage": "Ein Bericht nennt vier Besuche am Samstag und sechs am Sonntag. Die Überschrift sagt «Zwölf Besuche am Wochenende». Was ergibt die Liste?",
+    "optionen": [
+      "10 Besuche",
+      "12 Besuche"
+    ],
+    "wahl": "10 Besuche"
+  },
+  {
+    "frage": "Für wie viele Gäste liegt eine Antwort vor? Manche sagen Ja, andere Nein. Welche Antworten zählen bei dieser Frage?",
+    "optionen": [
+      "Nur Ja",
+      "Ja und Nein"
+    ],
+    "wahl": "Ja und Nein"
+  },
+  {
+    "frage": "Von 20 Kindern antworten 8 mit Ja und 4 mit Nein. Die anderen antworten nicht. Wie viele haben geantwortet?",
+    "optionen": [
+      "8 Kinder",
+      "12 Kinder"
+    ],
+    "wahl": "12 Kinder"
+  },
+  {
+    "frage": "«Welche Zahl lässt nur A durch?» Welche zwei Bedingungen muss diese Zahl erfüllen?",
+    "optionen": [
+      "A nimmt sie an und B lehnt sie ab.",
+      "A und B nehmen sie beide an."
+    ],
+    "wahl": "A nimmt sie an und B lehnt sie ab."
+  },
+  {
+    "frage": "Ein Tor öffnet sich bei mehr als 6 Punkten, ein zweites bei mindestens 6. Welches öffnet sich bei genau 6?",
+    "optionen": [
+      "Nur das zweite Tor",
+      "Beide Tore"
+    ],
+    "wahl": "Nur das zweite Tor"
+  },
+  {
+    "frage": "Ein Programm zeigt einen Text und hängt danach noch einen Buchstaben an. Gesucht ist die Anzeige dieser Runde. Was liest du ab?",
+    "optionen": [
+      "Den Text im Moment des Anzeigens",
+      "Den Text nach dem letzten Anhängen"
+    ],
+    "wahl": "Den Text im Moment des Anzeigens"
+  },
+  {
+    "frage": "Starte mit I. Setze M davor, zeige den Text an und hänge dann T an. Was liest du beim Anzeigen?",
+    "optionen": [
+      "MI",
+      "MIT"
+    ],
+    "wahl": "MI"
+  },
+  {
+    "frage": "«Von wem fehlt noch ein Wunsch?» Was sollst du nennen?",
+    "optionen": [
+      "Den Namen eines Spiels",
+      "Den Namen des Kindes, dessen Wunsch fehlt"
+    ],
+    "wahl": "Den Namen des Kindes, dessen Wunsch fehlt"
+  },
+  {
+    "frage": "Bär und Fuchs planen ein Fest. Bisher hat nur der Bär eine Idee genannt. Er möchte singen. Wessen Idee fehlt noch?",
+    "optionen": [
+      "Die Idee des Bären",
+      "Die Idee des Fuchses"
+    ],
+    "wahl": "Die Idee des Fuchses"
+  },
+  {
+    "frage": "Du suchst die Farbe des leeren Rahmens. Welchen Rahmen schaust du an?",
+    "optionen": [
+      "Den Rahmen ohne Inhalt",
+      "Den Rahmen mit einem Bild"
+    ],
+    "wahl": "Den Rahmen ohne Inhalt"
+  },
+  {
+    "frage": "Im grossen Korb liegt ein Ball. Im kleinen Korb ist nichts. Welcher Korb ist leer?",
+    "optionen": [
+      "Der grosse Korb",
+      "Der kleine Korb"
+    ],
+    "wahl": "Der kleine Korb"
+  },
+  {
+    "frage": "Die Notiz lautet «Mia möchte trommeln und Noé möchte …». Wessen Wunsch gehört in die Lücke?",
+    "optionen": [
+      "Der Wunsch von Mia",
+      "Der Wunsch von Noé"
+    ],
+    "wahl": "Der Wunsch von Noé"
+  },
+  {
+    "frage": "Eli möchte malen. Jo möchte singen. Wie ergänzt du «Eli möchte …» mit dem passenden Wort?",
+    "optionen": [
+      "singen",
+      "malen"
+    ],
+    "wahl": "malen"
+  },
+  {
+    "frage": "Die Kinder geben die Rahmen nach der Pause weiter. Worauf achtest du, wenn möglichst wenige Rahmen reichen sollen?",
+    "optionen": [
+      "Wie viele Kinder am ganzen Tag weben",
+      "Wie viele Kinder gleichzeitig weben"
+    ],
+    "wahl": "Wie viele Kinder gleichzeitig weben"
+  },
+  {
+    "frage": "Drei Kinder malen nacheinander. Jedes braucht einen Pinsel. Sie geben ihn weiter. Wie viele Pinsel reichen gerade?",
+    "optionen": [
+      "1",
+      "3"
+    ],
+    "wahl": "1"
+  },
+  {
+    "frage": "«An welchem Tag werden mehr Hefte mitgenommen?» Was vergleichst du für beide Tage?",
+    "optionen": [
+      "Die Zahl der mitgenommenen Hefte",
+      "Die Zahl der morgens bereitgelegten Hefte"
+    ],
+    "wahl": "Die Zahl der mitgenommenen Hefte"
+  },
+  {
+    "frage": "Am Morgen liegen 12 Karten da. Kinder nehmen Karten mit. Es kommen keine dazu. Am Abend bleiben 5. Wie viele wurden mitgenommen?",
+    "optionen": [
+      "5",
+      "7"
+    ],
+    "wahl": "7"
+  },
+  {
+    "frage": "Ein Plakat nennt eine Anzahl und lobt etwas als besonders schön. Welchen Teil kannst du durch Zählen prüfen?",
+    "optionen": [
+      "Die angegebene Anzahl",
+      "Das Urteil über die Schönheit"
+    ],
+    "wahl": "Die angegebene Anzahl"
+  },
+  {
+    "frage": "«Im Park stehen vier Bäume und ein gemütlicher Tisch.» Was zählst du, um die Angabe «vier» zu prüfen?",
+    "optionen": [
+      "Die Bäume",
+      "Die Tische"
+    ],
+    "wahl": "Die Bäume"
+  },
+  {
+    "frage": "Ein Raum braucht einen Vorhang und eine bestimmte Mindestzahl an Plätzen. Wann erfüllt ein Raum den Auftrag?",
+    "optionen": [
+      "Wenn beides zutrifft",
+      "Wenn eine der beiden Bedingungen zutrifft"
+    ],
+    "wahl": "Wenn beides zutrifft"
+  },
+  {
+    "frage": "Ein Bus braucht mindestens 9 freie Plätze. Es sind genau 9 Plätze frei. Reichen sie?",
+    "optionen": [
+      "Ja, genau 9 reichen.",
+      "Nein, es müssen mehr als 9 sein."
+    ],
+    "wahl": "Ja, genau 9 reichen."
+  },
+  {
+    "frage": "In einer Monatsliste fehlt ein Eintrag. Du sollst den Monat nennen. Welchen Monat suchst du?",
+    "optionen": [
+      "Einen vorgesehenen Monat, der nicht in der Liste steht",
+      "Einen Monat, der schon eingetragen ist"
+    ],
+    "wahl": "Einen vorgesehenen Monat, der nicht in der Liste steht"
+  },
+  {
+    "frage": "Von März bis und mit Juni soll jeden Monat gezählt werden. In der Liste stehen März, Mai und Juni. Was fehlt?",
+    "optionen": [
+      "Februar",
+      "April"
+    ],
+    "wahl": "April"
+  },
+  {
+    "frage": "Du vergleichst ein Spielauto mit seiner Teileliste. Was musst du nachbestellen, damit das Auto wieder vollständig ist?",
+    "optionen": [
+      "Das Teil, das in der Liste steht und am Auto fehlt",
+      "Ein Teil, das am Auto schon heil vorhanden ist"
+    ],
+    "wahl": "Das Teil, das in der Liste steht und am Auto fehlt"
+  },
+  {
+    "frage": "Zum Spiel gehören ein Würfel und vier Figuren. Vier Figuren sind da, sonst nichts. Was fehlt?",
+    "optionen": [
+      "Eine Figur",
+      "Ein Würfel"
+    ],
+    "wahl": "Ein Würfel"
+  },
+  {
+    "frage": "Zwei Packungen enthalten unterschiedlich viele Hefte. Du suchst das günstigere Angebot pro Heft. Was musst du vergleichen?",
+    "optionen": [
+      "Die Preise für je eine ganze Packung",
+      "Die Preise für je ein Heft"
+    ],
+    "wahl": "Die Preise für je ein Heft"
+  },
+  {
+    "frage": "Vier gleich teure Stifte kosten zusammen 12 Franken. Wie viel kostet ein Stift?",
+    "optionen": [
+      "8 Franken",
+      "3 Franken"
+    ],
+    "wahl": "3 Franken"
+  },
+  {
+    "frage": "Es gibt getrennte Zusagen für den Klassenraum und den Elternabend. Du suchst die noch fehlenden Zusagen für den Elternabend. Welche Liste prüfst du?",
+    "optionen": [
+      "Die Zusagen für den Elternabend",
+      "Die Zusagen für den Klassenraum"
+    ],
+    "wahl": "Die Zusagen für den Elternabend"
+  },
+  {
+    "frage": "Für ein Spiel sollen alle 10 Kinder zusagen. 6 haben schon zugesagt. Wie viele Zusagen fehlen noch?",
+    "optionen": [
+      "4",
+      "6"
+    ],
+    "wahl": "4"
+  },
+  {
+    "frage": "Die Werkzeit soll im Verhältnis der Stimmen aufgeteilt werden. Was erhält dabei jeweils gleich viele Minuten?",
+    "optionen": [
+      "Jede der beiden Tätigkeiten",
+      "Jede einzelne Stimme"
+    ],
+    "wahl": "Jede einzelne Stimme"
+  },
+  {
+    "frage": "Zwei Gruppen teilen 20 Minuten im Verhältnis 3 zu 2. Wie lange dauert ein einzelner Anteil?",
+    "optionen": [
+      "4 Minuten",
+      "10 Minuten"
+    ],
+    "wahl": "4 Minuten"
+  },
+  {
+    "frage": "Ein Betrieb verbraucht weniger Karton, der andere mehr. Wie wirkt sich der Mehrverbrauch auf die gemeinsame Ersparnis aus?",
+    "optionen": [
+      "Er verkleinert die Ersparnis.",
+      "Er vergrössert die Ersparnis."
+    ],
+    "wahl": "Er verkleinert die Ersparnis."
+  },
+  {
+    "frage": "Eine Klasse braucht 9 Bögen Papier weniger, eine andere 3 mehr. Sonst ändert sich nichts. Wie viele Bögen sparen sie zusammen?",
+    "optionen": [
+      "12 Bögen",
+      "6 Bögen"
+    ],
+    "wahl": "6 Bögen"
+  },
+  {
+    "frage": "Die Maus macht eine Pause. «In welchem Feld?» Was sollst du sagen?",
+    "optionen": [
+      "Die Nummer des Feldes",
+      "Die Zahl aller Pausen"
+    ],
+    "wahl": "Die Nummer des Feldes"
+  },
+  {
+    "frage": "Du liest «Punkt, leer, Punkt». Beim Punkt klingt es. Wo ist es still?",
+    "optionen": [
+      "Im ersten Feld",
+      "Im zweiten Feld"
+    ],
+    "wahl": "Im zweiten Feld"
+  },
+  {
+    "frage": "«Wer piepst am häufigsten?» Was verrät dir die Antwort?",
+    "optionen": [
+      "Welcher Vogel am häufigsten ruft",
+      "Welcher Vogel am lautesten piepst"
+    ],
+    "wahl": "Welcher Vogel am häufigsten ruft"
+  },
+  {
+    "frage": "Ein Spatz ruft einmal, eine Amsel dreimal. Wer ruft öfter?",
+    "optionen": [
+      "Die Amsel",
+      "Der Spatz"
+    ],
+    "wahl": "Die Amsel"
+  },
+  {
+    "frage": "Du sollst sagen, auf welcher Zahl der starke Schlag liegt. Wonach suchst du?",
+    "optionen": [
+      "Nach dem Platz des starken Schlags",
+      "Nach der Länge des Lieds"
+    ],
+    "wahl": "Nach dem Platz des starken Schlags"
+  },
+  {
+    "frage": "Ein Plan zeigt «weich, kräftig, weich». Nur der kräftige Schlag ist betont. Welcher ist das?",
+    "optionen": [
+      "Der zweite",
+      "Der dritte"
+    ],
+    "wahl": "Der zweite"
+  },
+  {
+    "frage": "Ein Echo soll einen Ruf genau nachmachen. «Wie oft klingt ein kurzer Ton im Echo?» Was zählst du?",
+    "optionen": [
+      "Alle Töne von Ruf und Echo zusammen",
+      "Nur die kurzen Töne im Echo"
+    ],
+    "wahl": "Nur die kurzen Töne im Echo"
+  },
+  {
+    "frage": "Der Ruf ist «kurz, lang, kurz, kurz». Das Echo klingt gleich. Wie viele kurze Töne hat das Echo?",
+    "optionen": [
+      "Einen",
+      "Drei"
+    ],
+    "wahl": "Drei"
+  },
+  {
+    "frage": "Für jedes Lied und jeden Klatschteil gibt es einen Buchstaben. Wie zeigst du den Ablauf des Fests?",
+    "optionen": [
+      "Ich schreibe die Zeichen in Spielreihenfolge.",
+      "Ich ordne die Zeichen nach dem Alphabet."
+    ],
+    "wahl": "Ich schreibe die Zeichen in Spielreihenfolge."
+  },
+  {
+    "frage": "P heisst pfeifen, T heisst trommeln. Du pfeifst einmal und trommelst dann zweimal. Wie sieht der Plan aus?",
+    "optionen": [
+      "PTT",
+      "PPT"
+    ],
+    "wahl": "PTT"
+  },
+  {
+    "frage": "Der Text im Schattenspiel soll gut zu hören sein. Nur die Lautstärke der Pauke darf sich ändern. Was bleibt sicher gleich?",
+    "optionen": [
+      "Die Lautstärke der Pauke",
+      "Die Lautstärke der Stimme"
+    ],
+    "wahl": "Die Lautstärke der Stimme"
+  },
+  {
+    "frage": "Ein lautes Rasseln verdeckt eine Melodie. Was hilft dir, die Melodie zu hören, wenn sie gleich bleibt?",
+    "optionen": [
+      "Schneller und kräftiger rasseln",
+      "Weniger kräftig rasseln"
+    ],
+    "wahl": "Weniger kräftig rasseln"
+  },
+  {
+    "frage": "Im Kanon sollst du den Einsatz der zweiten Stimme angeben. Welche Zahl suchst du?",
+    "optionen": [
+      "Den ersten Schlag, auf dem sie singt",
+      "Den letzten Schlag, auf dem sie noch wartet"
+    ],
+    "wahl": "Den ersten Schlag, auf dem sie singt"
+  },
+  {
+    "frage": "Ab Schlag 3 wartet ein Chor zwei ganze Schläge. Auf welchem Schlag beginnt er?",
+    "optionen": [
+      "5",
+      "4"
+    ],
+    "wahl": "5"
+  },
+  {
+    "frage": "Ein Kreis zeigt mit seiner Grösse die Lautstärke und mit seiner Lage die Tonhöhe. Was vergleichst du für den lautesten Ton?",
+    "optionen": [
+      "Die Höhen im Bild",
+      "Die Durchmesser"
+    ],
+    "wahl": "Die Durchmesser"
+  },
+  {
+    "frage": "Ein grosser Kreis liegt links, ein kleiner rechts. Ein grösserer Kreis heisst lauter. Wo liegt der leisere Ton?",
+    "optionen": [
+      "Beim linken Kreis",
+      "Beim rechten Kreis"
+    ],
+    "wahl": "Beim rechten Kreis"
+  },
+  {
+    "frage": "In einem Tanzplan sollen Achtel die freie Zeit füllen. Was ist am Ende gefragt?",
+    "optionen": [
+      "Die Zahl der noch nötigen Achtel",
+      "Die Zahl aller schon eingetragenen Noten"
+    ],
+    "wahl": "Die Zahl der noch nötigen Achtel"
+  },
+  {
+    "frage": "Es fehlen drei Schläge. Ein Achtel dauert einen halben Schlag. Wie viele Achtel brauchst du?",
+    "optionen": [
+      "Sechs",
+      "Drei"
+    ],
+    "wahl": "Sechs"
+  },
+  {
+    "frage": "Ein Musikstück hat zwei gleich lange Teile. Du suchst die Schlagzahl des zweiten Teils. Was ist für beide Teile gleich?",
+    "optionen": [
+      "Die Dauer in Sekunden",
+      "Die Zahl der Schläge bei jedem Tempo"
+    ],
+    "wahl": "Die Dauer in Sekunden"
+  },
+  {
+    "frage": "Ein Liedteil dauert drei Sekunden. Ein Schlag dauert eine halbe Sekunde. Wie viele Schläge passen in diesen Teil?",
+    "optionen": [
+      "Sechs",
+      "Drei"
+    ],
+    "wahl": "Sechs"
+  },
+  {
+    "frage": "Wenn ein Instrument ausfällt, sollst du die übrigen verschiedenen Melodien zählen. Was zählt als eine Melodie?",
+    "optionen": [
+      "Eine Tonfolge, auch wenn mehrere sie spielen",
+      "Jedes Instrument, das die gleiche Tonfolge spielt"
+    ],
+    "wahl": "Eine Tonfolge, auch wenn mehrere sie spielen"
+  },
+  {
+    "frage": "Zwei Geigen spielen im Gleichklang dieselbe Melodie. Eine Geige verstummt. Wie viele Melodien dieser Geigen bleiben hörbar?",
+    "optionen": [
+      "Eine",
+      "Keine"
+    ],
+    "wahl": "Eine"
+  },
+  {
+    "frage": "«Wann setzen beide erstmals wieder zusammen ein?» Welchen Schlag suchst du?",
+    "optionen": [
+      "Den nächsten gemeinsamen Einsatz nach dem Start",
+      "Den ersten gemeinsamen Start selbst"
+    ],
+    "wahl": "Den nächsten gemeinsamen Einsatz nach dem Start"
+  },
+  {
+    "frage": "Eine Glocke erklingt ab Schlag 1 alle zwei Schläge, eine Trommel ab Schlag 1 alle drei. Wann treffen sie danach erstmals zusammen?",
+    "optionen": [
+      "Auf Schlag 7",
+      "Auf Schlag 6"
+    ],
+    "wahl": "Auf Schlag 7"
+  },
+  {
+    "frage": "«Wie verläuft die Linie?» Was sollst du beschreiben?",
+    "optionen": [
+      "Die Farbe des Strichs",
+      "Den Weg des Strichs"
+    ],
+    "wahl": "Den Weg des Strichs"
+  },
+  {
+    "frage": "Ein Strich führt um eine spitze Ecke. Was hat er dort?",
+    "optionen": [
+      "Einen Knick",
+      "Einen runden Bogen"
+    ],
+    "wahl": "Einen Knick"
+  },
+  {
+    "frage": "«Wie viele dunkle Monde siehst du?» Welche Monde zählst du?",
+    "optionen": [
+      "Nur die dunklen Monde",
+      "Alle hellen und dunklen Monde"
+    ],
+    "wahl": "Nur die dunklen Monde"
+  },
+  {
+    "frage": "Du siehst fünf Sterne. Einer ist dunkel. Alle anderen sind hell. Wie viele sind hell?",
+    "optionen": [
+      "Vier Sterne",
+      "Ein Stern"
+    ],
+    "wahl": "Vier Sterne"
+  },
+  {
+    "frage": "Durch ein kleines Loch siehst du nur einen Teil des Bildes. «Was siehst du im Loch?» Wonach suchst du?",
+    "optionen": [
+      "Nach allen verdeckten Dingen",
+      "Nach dem sichtbaren Gegenstand"
+    ],
+    "wahl": "Nach dem sichtbaren Gegenstand"
+  },
+  {
+    "frage": "Links liegt ein Blatt, rechts eine Feder. Das Loch ist ganz links über dem Bild. Was zeigt es?",
+    "optionen": [
+      "Das Blatt",
+      "Die Feder"
+    ],
+    "wahl": "Das Blatt"
+  },
+  {
+    "frage": "«Welche Form hat der rote Abdruck?» Was sollst du nennen?",
+    "optionen": [
+      "Die Farbe des Abdrucks",
+      "Die Figur, die der Rand zeigt"
+    ],
+    "wahl": "Die Figur, die der Rand zeigt"
+  },
+  {
+    "frage": "Die ganze runde Fläche eines Stempels hinterlässt Farbe auf dem Papier. Was siehst du?",
+    "optionen": [
+      "Ein Dreieck",
+      "Einen Kreis"
+    ],
+    "wahl": "Einen Kreis"
+  },
+  {
+    "frage": "Drei Papierlagen liegen übereinander. Wo liegt die mittlere Lage?",
+    "optionen": [
+      "Sie liegt vor einer und hinter der anderen Lage.",
+      "Sie liegt vor beiden anderen Lagen."
+    ],
+    "wahl": "Sie liegt vor einer und hinter der anderen Lage."
+  },
+  {
+    "frage": "Auf einem Bild verdeckt ein Baum einen Teil der Mauer. Was ist dort weiter vorne?",
+    "optionen": [
+      "Der Baum",
+      "Die Mauer"
+    ],
+    "wahl": "Der Baum"
+  },
+  {
+    "frage": "Ein Muster zeigt zweimal dasselbe Stück. Du suchst die Zahl der Zeichen in einem Stück. Was zählst du?",
+    "optionen": [
+      "Die Zeichen einer einzigen Wiederholung",
+      "Die Zeichen beider Stücke zusammen"
+    ],
+    "wahl": "Die Zeichen einer einzigen Wiederholung"
+  },
+  {
+    "frage": "Die Borte zeigt «Sonne, Ring, Blatt, Sonne, Ring, Blatt». Wie viele Zeichen hat die kleinste sich wiederholende Gruppe?",
+    "optionen": [
+      "Zwei",
+      "Drei"
+    ],
+    "wahl": "Drei"
+  },
+  {
+    "frage": "«In welchem Bild ist der Abstand zum Boden am grössten?» Was bedeutet das für die Feder?",
+    "optionen": [
+      "Sie ist am höchsten über dem Boden.",
+      "Sie ist dem Boden am nächsten."
+    ],
+    "wahl": "Sie ist am höchsten über dem Boden."
+  },
+  {
+    "frage": "Bild 1 zeigt den Ball tief. In Bild 2 liegt er höher als in Bild 1. In Bild 3 ist er tiefer als in Bild 2. Welches Bild zeigt ihn am höchsten?",
+    "optionen": [
+      "In Bild 2",
+      "In Bild 3"
+    ],
+    "wahl": "In Bild 2"
+  },
+  {
+    "frage": "Du willst wissen, vor welchem Hintergrund der Rand eines Sterns deutlicher ist. Was vergleichst du?",
+    "optionen": [
+      "Den Unterschied zum Hintergrund",
+      "Die Zahl der Zacken"
+    ],
+    "wahl": "Den Unterschied zum Hintergrund"
+  },
+  {
+    "frage": "Ein schwarzer Punkt liegt einmal auf Weiss und einmal auf Dunkelgrau. Wo ist der Helligkeitsunterschied grösser?",
+    "optionen": [
+      "Auf Weiss",
+      "Auf Dunkelgrau"
+    ],
+    "wahl": "Auf Weiss"
+  },
+  {
+    "frage": "«Wie hoch ist der nächste Baum im Bild?» Welche Grösse suchst du?",
+    "optionen": [
+      "Die Höhe der Zeichnung dieses Baums",
+      "Die wirkliche Höhe des Baums draussen"
+    ],
+    "wahl": "Die Höhe der Zeichnung dieses Baums"
+  },
+  {
+    "frage": "Zwei gleich hohe Pfähle sind gezeichnet. Weiter weg heisst im Bild kleiner. Welcher ist weiter weg, der 2 cm oder der 5 cm hohe?",
+    "optionen": [
+      "Der 2 cm hohe",
+      "Der 5 cm hohe"
+    ],
+    "wahl": "Der 2 cm hohe"
+  },
+  {
+    "frage": "Du kennst das gewünschte Druckbild und sollst die Richtung auf der Druckfläche angeben. Worauf blickst du für die Antwort?",
+    "optionen": [
+      "Auf das fertige Bild auf Papier",
+      "Auf die Seite des Stempels mit dem Motiv"
+    ],
+    "wahl": "Auf die Seite des Stempels mit dem Motiv"
+  },
+  {
+    "frage": "Ein Pfeil zeigt auf der Druckfläche nach rechts. Beim Stempeln bleibt oben oben. Wohin zeigt der Pfeil im einmaligen Abdruck?",
+    "optionen": [
+      "Nach rechts",
+      "Nach links"
+    ],
+    "wahl": "Nach links"
+  },
+  {
+    "frage": "Ein Lift steht in Bild 1 am Start. Er fährt pro Bild einen Schritt. Wie viele Schritte brauchst du, um seine Marke im zweiten Bild zu finden?",
+    "optionen": [
+      "Ein Schritt",
+      "Zwei Schritte"
+    ],
+    "wahl": "Ein Schritt"
+  },
+  {
+    "frage": "Ein Punkt wandert von Bild 1 bis Bild 4 in gleich grossen Schritten 12 Kästchen weit. Wie lang ist ein Schritt?",
+    "optionen": [
+      "3 Kästchen",
+      "4 Kästchen"
+    ],
+    "wahl": "4 Kästchen"
+  },
+  {
+    "frage": "«Wie viele Kinder mehr nennen den Preis mit Kreis richtig?» Welche beiden Zahlen brauchst du?",
+    "optionen": [
+      "Die Anzahlen richtiger Nennungen je Plakat",
+      "Die Anzahlen aller Kinder je Plakat"
+    ],
+    "wahl": "Die Anzahlen richtiger Nennungen je Plakat"
+  },
+  {
+    "frage": "Auf Schild A lesen 15 Kinder die Zeit richtig, auf B sind es 10. Wie viele mehr sind es bei A?",
+    "optionen": [
+      "25",
+      "5"
+    ],
+    "wahl": "5"
+  },
+  {
+    "frage": "Ein Modell beginnt am Massstab erst hinter der Null. Was gibt seine Länge an?",
+    "optionen": [
+      "Die Zahl am hinteren Ende allein",
+      "Der Abstand zwischen den beiden Endmarken"
+    ],
+    "wahl": "Der Abstand zwischen den beiden Endmarken"
+  },
+  {
+    "frage": "Eine gezeichnete Kiste reicht am Massstab von 3 bis 7 cm. Wie breit ist sie?",
+    "optionen": [
+      "7 cm",
+      "4 cm"
+    ],
+    "wahl": "4 cm"
+  },
+  {
+    "frage": "Zwei Schilder sind auf gleich grossen Kästchen geplant. Was vergleichst du, um zu sehen, welches breiter steht?",
+    "optionen": [
+      "Die Höhe der Schilder",
+      "Den Abstand der Füsse"
+    ],
+    "wahl": "Den Abstand der Füsse"
+  },
+  {
+    "frage": "Im Plan sind bei Schild A drei Kästchen zwischen den Füssen, bei B ist es eines. Wo sind die Füsse näher beisammen?",
+    "optionen": [
+      "Bei A",
+      "Bei B"
+    ],
+    "wahl": "Bei B"
+  },
+  {
+    "frage": "Ein Teil soll ein Loch genau schliessen. «Welche Form braucht es?» Was ist wichtig?",
+    "optionen": [
+      "Der Rand des Lochs",
+      "Die Farbe der Schachtel"
+    ],
+    "wahl": "Der Rand des Lochs"
+  },
+  {
+    "frage": "Auf dem Plan ist ein kreisrundes Loch. Was deckt es genau bis zum Rand ab?",
+    "optionen": [
+      "Ein gleich grosser Kreis",
+      "Ein kleines Dreieck"
+    ],
+    "wahl": "Ein gleich grosser Kreis"
+  },
+  {
+    "frage": "Ein Foto braucht links und rechts etwas freien Platz. Was gehört zur ganzen Breite der Öffnung?",
+    "optionen": [
+      "Nur das Bild und der linke Rand",
+      "Das Bild und beide freien Ränder"
+    ],
+    "wahl": "Das Bild und beide freien Ränder"
+  },
+  {
+    "frage": "Im Plan ist eine Karte drei Felder breit. Auf jeder Seite kommt ein Feld dazu. Wie breit ist das Ganze?",
+    "optionen": [
+      "Vier Felder",
+      "Fünf Felder"
+    ],
+    "wahl": "Fünf Felder"
+  },
+  {
+    "frage": "Eine Murmel soll auf dem Plan von einem Ende einer schrägen Bahn abwärts zum anderen rollen. Welches Ende ist das Ziel?",
+    "optionen": [
+      "Das höhere Ende",
+      "Das tiefere Ende"
+    ],
+    "wahl": "Das tiefere Ende"
+  },
+  {
+    "frage": "Im Bild ist ein Ende beim Baum oben und das andere beim See unten. Wo endet der Weg bergab?",
+    "optionen": [
+      "Beim See",
+      "Beim Baum"
+    ],
+    "wahl": "Beim See"
+  },
+  {
+    "frage": "Eine Streifenfolge beginnt immer wieder von vorn. Du suchst den nächsten Streifen. Was musst du herausfinden?",
+    "optionen": [
+      "Wie viele Streifen der ganze Schal hat",
+      "Welche Farbe jetzt an der Reihe ist"
+    ],
+    "wahl": "Welche Farbe jetzt an der Reihe ist"
+  },
+  {
+    "frage": "Das Muster wiederholt «weiss, gelb, grau». Du liest «weiss, gelb, grau, weiss». Was kommt danach?",
+    "optionen": [
+      "Gelb",
+      "Grau"
+    ],
+    "wahl": "Gelb"
+  },
+  {
+    "frage": "«An welchem Platz weicht der Webplan zuerst ab?» Welchen Platz gibst du an, wenn es mehrere Fehler gibt?",
+    "optionen": [
+      "Den letzten Fehler der ganzen Reihe",
+      "Den ersten Fehler von links beim Lesen"
+    ],
+    "wahl": "Den ersten Fehler von links beim Lesen"
+  },
+  {
+    "frage": "Ein Muster wechselt immer «hell, dunkel». Der Anfang stimmt. An welcher Stelle ist «hell, dunkel, dunkel, hell» zuerst falsch?",
+    "optionen": [
+      "An Stelle 4",
+      "An Stelle 3"
+    ],
+    "wahl": "An Stelle 3"
+  },
+  {
+    "frage": "Die fertige Fahne hat oben und unten umgelegte Ränder. Gesucht ist die Stoffhöhe vor dem Umlegen. Was muss der Plan zeigen?",
+    "optionen": [
+      "Nur die fertige Höhe",
+      "Die fertige Höhe und beide Zugaben"
+    ],
+    "wahl": "Die fertige Höhe und beide Zugaben"
+  },
+  {
+    "frage": "Ein Plan zeigt eine fertige Höhe von 12 cm und nur oben 3 cm zum Umlegen. Wie lang ist der Stoff davor?",
+    "optionen": [
+      "15 cm",
+      "9 cm"
+    ],
+    "wahl": "15 cm"
+  },
+  {
+    "frage": "Du suchst die Strecke vom rechten Rand einer Lücke bis genau in ihre Mitte. Welcher Teil der Lücke ist das?",
+    "optionen": [
+      "Eine Hälfte",
+      "Die ganze Lücke"
+    ],
+    "wahl": "Eine Hälfte"
+  },
+  {
+    "frage": "Ein Plan zeigt einen Steg über zehn freie Felder. Wie viele Felder liegen vom linken Rand bis zur Mitte der Lücke?",
+    "optionen": [
+      "Zehn",
+      "Fünf"
+    ],
+    "wahl": "Fünf"
+  },
+  {
+    "frage": "Zwei Zahnräder liegen waagrecht nebeneinander und greifen ineinander. Du sollst die Bewegung ganz oben am zweiten Rad zeigen. Welcher Pfeil fehlt dafür?",
+    "optionen": [
+      "Der am höchsten Punkt des zweiten Rads",
+      "Der an der Berührungsstelle der Räder"
+    ],
+    "wahl": "Der am höchsten Punkt des zweiten Rads"
+  },
+  {
+    "frage": "Zwei gleich grosse Zahnräder greifen aussen ineinander. Du schaust im Plan von vorn auf beide. Wie drehen sie sich zueinander?",
+    "optionen": [
+      "In der gleichen Richtung",
+      "In entgegengesetzten Richtungen"
+    ],
+    "wahl": "In entgegengesetzten Richtungen"
+  },
+  {
+    "frage": "Eine Karte soll in einen Stoffumschlag passen. Welche Kante suchst du, wenn nach der Einschubseite gefragt ist?",
+    "optionen": [
+      "Die offene Kante",
+      "Eine zugenähte Kante"
+    ],
+    "wahl": "Die offene Kante"
+  },
+  {
+    "frage": "Eine Skizze zeigt ein Rechteck. Links, rechts und unten sind die Ränder geschlossen. Wo bleibt es offen?",
+    "optionen": [
+      "Unten",
+      "Oben"
+    ],
+    "wahl": "Oben"
+  },
+  {
+    "frage": "Du vergleichst zwei Papierstreifen. Nur die Papiersorte soll wechseln. Was muss für die Breite gelten?",
+    "optionen": [
+      "Der zweite Streifen muss schmaler sein.",
+      "Beide Streifen sind gleich breit."
+    ],
+    "wahl": "Beide Streifen sind gleich breit."
+  },
+  {
+    "frage": "Ein Vergleichsplan verlangt gleich breite Streifen. A ist 9 cm breit und B erst 6 cm. Wie viel Breite fehlt B?",
+    "optionen": [
+      "9 cm",
+      "3 cm"
+    ],
+    "wahl": "3 cm"
+  },
+  {
+    "frage": "Ein Stoffplan zeigt mehrere Reihen gleich grosser Rechtecke. Was ist mit «Wie viele Teile passen darauf?» gemeint?",
+    "optionen": [
+      "Nur die Anzahl der Teile in der ersten Reihe",
+      "Die Anzahl der Teile in allen Reihen zusammen"
+    ],
+    "wahl": "Die Anzahl der Teile in allen Reihen zusammen"
+  },
+  {
+    "frage": "Eine Skizze zeigt vier Reihen mit je zwei Stoffstücken. Wie viele Rechtecke sind es insgesamt?",
+    "optionen": [
+      "Acht",
+      "Sechs"
+    ],
+    "wahl": "Acht"
+  },
+  {
+    "frage": "«Wie viele Zentimeter weiter rollte das Modell?» Welche Grösse sollst du aus den beiden Messwerten bestimmen?",
+    "optionen": [
+      "Die Summe der Rollwege",
+      "Den Unterschied der Rollwege"
+    ],
+    "wahl": "Den Unterschied der Rollwege"
+  },
+  {
+    "frage": "Ein Protokoll nennt für zwei Rollwege 52 cm und 60 cm. Um wie viel übertrifft der längere den kürzeren?",
+    "optionen": [
+      "8 cm",
+      "112 cm"
+    ],
+    "wahl": "8 cm"
+  },
+  {
+    "frage": "Ein rechteckiger Flicken soll das Loch samt Rand bedecken. Du kennst seine Breite und Höhe. Was rechnest du für seine Fläche?",
+    "optionen": [
+      "Breite plus Höhe",
+      "Breite mal Höhe"
+    ],
+    "wahl": "Breite mal Höhe"
+  },
+  {
+    "frage": "Die Schadstelle ist im Plan 5 cm breit. Der Flicken ragt links und rechts je 2 cm darüber hinaus. Wie breit ist er?",
+    "optionen": [
+      "7 cm",
+      "9 cm"
+    ],
+    "wahl": "9 cm"
+  },
+  {
+    "frage": "«Wie viele Räder drehen sich wie das erste, wenn es selbst mitzählt?» Was machst du mit Rad 1?",
+    "optionen": [
+      "Ich zähle es von Anfang an mit.",
+      "Ich beginne erst bei Rad 2 zu zählen."
+    ],
+    "wahl": "Ich zähle es von Anfang an mit."
+  },
+  {
+    "frage": "Zwei Zahnräder greifen im Plan aussen ineinander. Rad A dreht im Uhrzeigersinn. Wie dreht sich Rad B von derselben Seite aus gesehen?",
+    "optionen": [
+      "Gegen den Uhrzeigersinn",
+      "Im Uhrzeigersinn"
+    ],
+    "wahl": "Gegen den Uhrzeigersinn"
+  },
+  {
+    "frage": "Zwei Wege führen am Turm vorbei. Ein Zaun sperrt einen davon ganz. Der andere Weg ist offen. Welchen Weg suchst du für einen freien Durchgang?",
+    "optionen": [
+      "Den Weg mit Zaun",
+      "Den Weg ohne Zaun"
+    ],
+    "wahl": "Den Weg ohne Zaun"
+  },
+  {
+    "frage": "Ein Weg geht am Baum vorbei, einer am Teich. Nur am Teich steht eine Sperre. Wo ist der Weg frei?",
+    "optionen": [
+      "Am Baum",
+      "Am Teich"
+    ],
+    "wahl": "Am Baum"
+  },
+  {
+    "frage": "Du bekommst Sterne für Punkte im Feld oder auf dem Rand. Welche Punkte zählst du?",
+    "optionen": [
+      "Die im Feld und die auf dem Rand",
+      "Nur die im Feld"
+    ],
+    "wahl": "Die im Feld und die auf dem Rand"
+  },
+  {
+    "frage": "Im Bild gibt es für jeden Punkt im Kreis oder auf dem Rand einen Stern. Ein Punkt liegt auf dem Rand und einer draussen. Wie viele Sterne gibt es?",
+    "optionen": [
+      "Keinen",
+      "Einen"
+    ],
+    "wahl": "Einen"
+  },
+  {
+    "frage": "Nur das erste Bild einer Reihe soll neu sein. Du suchst das Wort im letzten Bild. Wohin schaust du?",
+    "optionen": [
+      "Ans Ende der Reihe",
+      "An den Anfang der Reihe"
+    ],
+    "wahl": "Ans Ende der Reihe"
+  },
+  {
+    "frage": "Auf zwei Karten steht erst «Tanzen», dann «Singen». Die erste Karte wird zu «Hüpfen». Was steht jetzt am Schluss?",
+    "optionen": [
+      "Singen",
+      "Hüpfen"
+    ],
+    "wahl": "Singen"
+  },
+  {
+    "frage": "Ein Stern wechselt bei jedem Ton das Kind. Gesucht ist, wer ihn am Ende hat. Was sollst du angeben?",
+    "optionen": [
+      "Die Zahl der Töne",
+      "Den Namen nach dem letzten Zeichen"
+    ],
+    "wahl": "Den Namen nach dem letzten Zeichen"
+  },
+  {
+    "frage": "Im Spielplan wechselt ein Punkt bei Ton zwischen Rot und Blau. Bei Licht bleibt er liegen. Er startet bei Rot. Erst Ton, dann Licht. Wo ist er jetzt?",
+    "optionen": [
+      "Bei Blau",
+      "Bei Rot"
+    ],
+    "wahl": "Bei Blau"
+  },
+  {
+    "frage": "Auf dem Rückweg gilt die umgekehrte Reihenfolge. Wo beginnst du, wenn du die neue Folge aufschreibst?",
+    "optionen": [
+      "Beim ersten Zeichen des Hinwegs",
+      "Beim letzten Zeichen des Hinwegs"
+    ],
+    "wahl": "Beim letzten Zeichen des Hinwegs"
+  },
+  {
+    "frage": "Auf dem Hinweg steht «Schritt, Schritt, Pause». Lies die Zeichen rückwärts. Wo steht jetzt der erste Schritt?",
+    "optionen": [
+      "An erster Stelle",
+      "An zweiter Stelle"
+    ],
+    "wahl": "An zweiter Stelle"
+  },
+  {
+    "frage": "Gesucht ist die Nummer der gestreiften Fahne an der Uhr. Worauf musst du gleichzeitig achten?",
+    "optionen": [
+      "Nur auf das Muster",
+      "Auf Muster und Standort"
+    ],
+    "wahl": "Auf Muster und Standort"
+  },
+  {
+    "frage": "Fahne 4 am See hat Punkte. Fahne 9 am Tor hat auch Punkte. Welche ist die gepunktete Fahne am Tor?",
+    "optionen": [
+      "Fahne 9",
+      "Fahne 4"
+    ],
+    "wahl": "Fahne 9"
+  },
+  {
+    "frage": "Im Plan muss eine Bahn frei sein und genau einen Bodenkontakt zeigen. Welche Bahn kommt infrage?",
+    "optionen": [
+      "Eine, die beide Bedingungen erfüllt",
+      "Eine freie Bahn mit beliebig vielen Kontakten"
+    ],
+    "wahl": "Eine, die beide Bedingungen erfüllt"
+  },
+  {
+    "frage": "Im Plan ist die rote Bahn gesperrt. Sie hat einen Bodenkontakt. Die freie blaue Bahn hat auch einen. Welche ist frei und hat genau einen Kontakt?",
+    "optionen": [
+      "Die blaue Bahn",
+      "Die rote Bahn"
+    ],
+    "wahl": "Die blaue Bahn"
+  },
+  {
+    "frage": "Du suchst im Plan einen freien direkten Passweg. Welche Linie überprüfst du für jedes mögliche Ziel?",
+    "optionen": [
+      "Die gerade Verbindung zum Ziel",
+      "Einen Umweg um die Abwehr herum"
+    ],
+    "wahl": "Die gerade Verbindung zum Ziel"
+  },
+  {
+    "frage": "Im Plan liegt eine Abwehrfigur auf der Passlinie zum Stern. Die Linie zum Kreis ist leer. Wohin ist ein direkter Pass frei?",
+    "optionen": [
+      "Zum Kreis",
+      "Zum Stern"
+    ],
+    "wahl": "Zum Kreis"
+  },
+  {
+    "frage": "Der gemeinsame Tanzteil beginnt auf dem ersten Schlag nach dem Gruss. Welchen Schlag suchst du?",
+    "optionen": [
+      "Den letzten Schlag des Grusses",
+      "Den Schlag direkt nach dem letzten Grussschlag"
+    ],
+    "wahl": "Den Schlag direkt nach dem letzten Grussschlag"
+  },
+  {
+    "frage": "Im Plan beginnt eine Drehung auf Schlag 2 und dauert zwei ganze Schläge. Wann beginnt der nächste Teil ohne Pause?",
+    "optionen": [
+      "Auf Schlag 4",
+      "Auf Schlag 3"
+    ],
+    "wahl": "Auf Schlag 4"
+  },
+  {
+    "frage": "Eine Uhr läuft vom Start über die Brücke bis zum Ziel. Gesucht ist die Zeit von der Brücke bis zum Ziel. Was ziehst du von der Zielzeit ab?",
+    "optionen": [
+      "Die Anzeige ganz am Start",
+      "Die Anzeige an der Brücke"
+    ],
+    "wahl": "Die Anzeige an der Brücke"
+  },
+  {
+    "frage": "Eine Zeitliste zeigt am Baum 12 Sekunden und am Tor 20 Sekunden. Die Uhr läuft weiter. Wie lange dauert der Weg vom Baum zum Tor?",
+    "optionen": [
+      "20 Sekunden",
+      "8 Sekunden"
+    ],
+    "wahl": "8 Sekunden"
+  },
+  {
+    "frage": "Du suchst im Plan ein Feld mit freiem Passweg und freiem Platz zum Fangen. Was muss gleichzeitig frei sein?",
+    "optionen": [
+      "Nur das Zielfeld",
+      "Die Linie und das Zielfeld"
+    ],
+    "wahl": "Die Linie und das Zielfeld"
+  },
+  {
+    "frage": "Zum Mond und zur Sonne sind die Linien frei. Das Mondfeld ist besetzt, das Sonnenfeld leer. Wo sind Weg und Platz frei?",
+    "optionen": [
+      "Bei der Sonne",
+      "Beim Mond"
+    ],
+    "wahl": "Bei der Sonne"
+  },
+  {
+    "frage": "Ein gedrehter Plan zeigt den gesuchten Weg nach Westen. Gefragt ist, zu welchem Blattrand er führt. Was sollst du nennen?",
+    "optionen": [
+      "Noch einmal die Himmelsrichtung",
+      "Die Richtung auf dem Papier"
+    ],
+    "wahl": "Die Richtung auf dem Papier"
+  },
+  {
+    "frage": "Auf einer Karte zeigt Norden nach oben. Welche Vierteldrehung führt von Norden nach Westen?",
+    "optionen": [
+      "Im Uhrzeigersinn",
+      "Gegen den Uhrzeigersinn"
+    ],
+    "wahl": "Gegen den Uhrzeigersinn"
+  },
+  {
+    "frage": "Gesucht ist der dritte Akzent in einer durchgezählten Schlagfolge. Wie gibst du seine Stelle an?",
+    "optionen": [
+      "Als Schlagnummer seit Beginn der Folge",
+      "Als Platz innerhalb einer einzelnen Gruppe"
+    ],
+    "wahl": "Als Schlagnummer seit Beginn der Folge"
+  },
+  {
+    "frage": "Vierergruppen folgen ohne Pause. Der erste Akzent liegt auf Schlag 2. Immer derselbe Platz wird betont. Wann folgt der zweite Akzent?",
+    "optionen": [
+      "Auf Schlag 4",
+      "Auf Schlag 6"
+    ],
+    "wahl": "Auf Schlag 6"
+  },
+  {
+    "frage": "Im Kreis hat die Startfigur den Ball schon. Alle Figuren sollen ihn einmal haben. Welche Vorgabe gilt, wenn kein Rückpass nötig ist?",
+    "optionen": [
+      "Der Ball muss wieder zur Startfigur gelangen.",
+      "Nach der letzten neuen Figur darf die Folge enden."
+    ],
+    "wahl": "Nach der letzten neuen Figur darf die Folge enden."
+  },
+  {
+    "frage": "Vier Figuren A, B, C und D stehen so im Kreis. A hat den Ball. Die Pässe folgen dieser Reihenfolge. Nach wie vielen Pässen hatten alle den Ball?",
+    "optionen": [
+      "Nach vier Pässen",
+      "Nach drei Pässen"
+    ],
+    "wahl": "Nach drei Pässen"
+  },
+  {
+    "frage": "Ein gültiger Fang mit beiden Füssen im Feld bringt einen Punkt. Was zählst du für den Spielstand?",
+    "optionen": [
+      "Die einzelnen Füsse im Feld",
+      "Die gültigen Fänge"
+    ],
+    "wahl": "Die gültigen Fänge"
+  },
+  {
+    "frage": "Im Plan gehört die Linie zum Feld. Für einen gültigen Fang müssen beide Füsse im Feld sein. Ein Fuss steht innen, der andere auf der Linie. Zählt der Fang?",
+    "optionen": [
+      "Ja",
+      "Nein"
+    ],
+    "wahl": "Ja"
+  },
+  {
+    "frage": "Nach dem ersten Standbild folgt ein Wechsel über mehrere Schläge. Wann beginnt das zweite Standbild?",
+    "optionen": [
+      "Direkt nach dem letzten Wechselschlag",
+      "Mit dem ersten Wechselschlag"
+    ],
+    "wahl": "Direkt nach dem letzten Wechselschlag"
+  },
+  {
+    "frage": "Im Plan endet das erste Bild mit Schlag 3. Der Wechsel dauert zwei ganze Schläge. Auf welchem Schlag beginnt das nächste Bild ohne Pause?",
+    "optionen": [
+      "Auf Schlag 5",
+      "Auf Schlag 6"
+    ],
+    "wahl": "Auf Schlag 6"
+  }
+]

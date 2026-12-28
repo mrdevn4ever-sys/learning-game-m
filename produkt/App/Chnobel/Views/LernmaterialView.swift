@@ -296,6 +296,7 @@ struct LernlektionView: View {
                 .tint(.teal).accessibilityHidden(true)
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
+            Lesefenster(text: seite.lesestoff(lektion).joined(separator: "\n"), fach: lektion.fach, ort: "lektion")
             if !fremdsprache, let stimme {
                 Button {
                     guard phase == .active else { return }
@@ -723,5 +724,131 @@ private struct Sprachkarten: View {
         eingabe = ""
         prüfung = nil
         offen = false
+    }
+}
+
+/// Zeigt nur Text, den die aktuelle Aufgabe bereits freigegeben hat.
+/// Weder eine Antwort noch ein Ereignis im Lernheft wird hier erzeugt.
+@MainActor
+struct Lesefenster: View {
+    let text: String
+    let fach: Reisefach
+    let ort: String
+    @State private var offen = false
+
+    var body: some View {
+        Button {
+            offen = true
+        } label: {
+            Label("In kleinen Teilen lesen", systemImage: "text.magnifyingglass")
+                .multilineTextAlignment(.leading)
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("lesefenster-" + ort)
+        .sheet(isPresented: $offen) {
+            Leseausschnitt(streifen: Lesestreifen(text), fach: fach).id(text)
+        }
+    }
+}
+
+@MainActor
+private struct Leseausschnitt: View {
+    let streifen: Lesestreifen
+    let fach: Reisefach
+    @Environment(\.dismiss) private var zurück
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: Bool
+    @State private var index = 0
+    @State private var gross = false
+    @State private var weit = true
+    @State private var luft = true
+
+    private var stand: String { "Teil \(index + 1) von \(streifen.teile.count)" }
+    private var teil: String { streifen.teile[index] }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        Text(stand).font(.headline)
+                            .accessibilityIdentifier("streifen-position").id("anfang")
+                        ProgressView(value: Double(index + 1), total: Double(streifen.teile.count))
+                            .accessibilityHidden(true)
+                        ausschnitt
+                        if streifen.teile.count > 1 {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 14) { navigation }.fixedSize(horizontal: true, vertical: false)
+                                VStack(alignment: .leading, spacing: 12) { navigation }
+                            }
+                        }
+                        Divider()
+                        Toggle("Grössere Schrift", isOn: $gross).accessibilityIdentifier("streifen-gross")
+                        Toggle("Mehr Wortabstand", isOn: $weit).accessibilityIdentifier("streifen-weit")
+                        Toggle("Mehr Zeilenabstand", isOn: $luft).accessibilityIdentifier("streifen-luft")
+                    }
+                    .frame(maxWidth: 680, alignment: .leading)
+                    .padding(20).frame(maxWidth: .infinity)
+                }
+                .onChange(of: index) {
+                    scroll.scrollTo("anfang", anchor: .top)
+                    fokus = true
+                }
+            }
+            .navigationTitle("Lesefenster").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Zurück") { zurück() }
+                        .accessibilityIdentifier("streifen-schliessen")
+                }
+            }
+        }
+        .onAppear { fokus = true }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay {
+            if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() }
+        }
+    }
+
+    private var ausschnitt: some View {
+        Text(verbatim: Lesestreifen.anzeige(teil, weit: weit))
+            .font(gross ? .largeTitle : .title2)
+            .fontDesign(.rounded)
+            .lineSpacing(luft ? 12 : 4)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityIdentifier("streifen-teil")
+            .accessibilityLabel(Text(Reisekarte.sprechtext(teil, fach: fach)))
+            .accessibilityValue(Text(stand))
+            .accessibilityFocused($fokus)
+            .accessibilityAdjustableAction { richtung in
+                switch richtung {
+                case .increment: index = min(index + 1, streifen.teile.count - 1)
+                case .decrement: index = max(0, index - 1)
+                @unknown default: break
+                }
+            }
+            .id(index)
+    }
+
+    @ViewBuilder private var navigation: some View {
+        Button { index = max(0, index - 1) } label: {
+            Label("Vorheriger Teil", systemImage: "chevron.left").frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered).disabled(index == 0)
+        .accessibilityIdentifier("streifen-zurueck")
+        if index + 1 < streifen.teile.count {
+            Button { index = min(index + 1, streifen.teile.count - 1) } label: {
+                Label("Weiter", systemImage: "chevron.right").frame(minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("streifen-weiter")
+        } else {
+            Button { index = 0 } label: {
+                Label("Von vorn", systemImage: "arrow.counterclockwise").frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("streifen-anfang")
+        }
     }
 }

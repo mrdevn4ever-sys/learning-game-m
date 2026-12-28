@@ -72,6 +72,9 @@ struct FreifrageTests {
             return
         }
         #expect(!ab.passt && menge.hinweis(ab)?.contains(menge.tipp) == true)
+        let erster = try #require(menge.prüfschritt(ab))
+        #expect(!erster.contains(menge.tipp) && !erster.isEmpty)
+        #expect(menge.hinweis(ab) == erster + " " + menge.tipp)
         let reihe = try #require(Freifrage.finden("informatik-4-pixel-v2"))
         #expect(reihe.prüfen("101") == .offen)
         #expect(reihe.prüfen("0101") != .offen)

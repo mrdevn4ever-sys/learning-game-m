@@ -534,6 +534,7 @@ private struct Stationsblatt: View {
         Text("Jetzt du").font(.title2.bold())
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
+        Lesefenster(text: s.auftrag, fach: s.fach, ort: "station-auftrag")
         if let impuls = s.impuls {
             abschnitte(.auftrag)
             vorlage(impuls)
@@ -598,6 +599,7 @@ private struct Stationsblatt: View {
     @ViewBuilder private var frage: some View {
         Text(s.frage).font(.title2.bold()).accessibilityIdentifier("station-frage")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.frage, fach: s.fach)))
+        Lesefenster(text: s.frage, fach: s.fach, ort: "station-frage")
         if s.fach != .mathematik { abschnitte(.frage) }
         if blatt.auswahl {
             Text("Wähle eine Antwort").font(.headline).id(Ort.auswahl)

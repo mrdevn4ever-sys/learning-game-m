@@ -35,3 +35,7 @@ Wer die erste Eingabe ohne geöffnete Hilfen oder Vorlesewunsch passend abgegebe
 - Die beiden [Bildschirmproben](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen die Korrektur nach Neustart und die flüchtige Hausübung. Ihre Definition ist kein Ausführungsbeleg.
 
 Die Gegenproben sind technische Prüfungen innerhalb der Entwicklung. Unabhängige fachliche Prüfung, Zugänglichkeit auf dem Gerät, Wirksamkeit und der vollständige Lehrplanabgleich sind damit nicht belegt.
+
+## Den ersten Versuch genauer anschauen
+
+Nach einer abweichenden Antwort sind [zwei kurze Rückfragen](rueckfragen.md) möglich. Die erste betrifft den Auftrag, die zweite einen kleinen Schritt. Der automatisch angezeigte Prüfschritt lässt den Tipp auch bei einer unerwarteten Zahl geschlossen. Das Lesefenster bietet eine weitere Darstellung des Auftrags.

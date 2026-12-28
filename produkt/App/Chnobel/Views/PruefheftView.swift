@@ -869,20 +869,30 @@ private struct Freiarbeit: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(f.frage).font(.title3.weight(.medium)).lineSpacing(4)
                 .accessibilityIdentifier("frei-frage")
-            if !blatt.fertig { vorlesen }
+            Lesefenster(text: f.frage, fach: f.fach, ort: "kurz")
+            if !blatt.fertig && blatt.klärung.offen == nil { vorlesen }
             if !blatt.abgaben.isEmpty || blatt.fertig {
                 Text(blatt.text).accessibilityIdentifier("frei-stand")
                     .accessibilityFocused($fokus, equals: .rückblick)
             }
-            if let a = blatt.abgaben.first, let s = f.hinweis(a.befund) {
+            if let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {
                 Text("Zu deinem ersten Versuch · " + s).font(.headline)
                     .accessibilityIdentifier("frei-pruefschritt")
             }
-            hilfen
-            if !blatt.fertig {
-                eingabe
-            } else {
-                lösung
+            if blatt.darfNachfragen || blatt.klärung.benutzt {
+                Klärhilfe(blatt: blatt) { schritt in
+                    schreibt = false
+                    vortrag.stoppe()
+                    senden(.rückfrageV1(schritt))
+                }
+            }
+            if blatt.klärung.offen == nil {
+                hilfen
+                if !blatt.fertig {
+                    eingabe
+                } else {
+                    lösung
+                }
             }
         }
         .onChange(of: blatt.abgaben.count) {
@@ -1036,5 +1046,140 @@ private struct Freiarbeit: View {
                     .frame(minHeight: 44).accessibilityIdentifier("frei-zeigen")
             }
         }
+    }
+}
+
+/// Beim eigenen Vergleich zu Hause bleiben auch die Rückfragen flüchtig.
+/// Eine Wahl wird erst mit der gesonderten Taste ins Heft übernommen.
+@MainActor
+private struct Klärhilfe: View {
+    let blatt: Freiheft.Blatt
+    let senden: (Klärung.Schritt) -> Void
+    @State private var ausgeklappt = false
+    @State private var angabe = false
+    @AccessibilityFocusState private var fokus: Bool
+    private var hilfe: Klärung { blatt.klärung }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let offen = hilfe.offen {
+                Klärblatt(probe: offen, fach: blatt.frage.fach, senden: senden).id(offen.id)
+            } else {
+                if hilfe.benutzt && blatt.darfNachfragen {
+                    Text(hilfe.rückblick).font(.headline)
+                        .accessibilityIdentifier("klaer-rat").accessibilityFocused($fokus)
+                }
+                DisclosureGroup(isExpanded: $ausgeklappt) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        if let a = hilfe.angabe {
+                            Text("Deine Angabe · " + a.text).accessibilityIdentifier("klaer-eigen")
+                        }
+                        ForEach(hilfe.blätter) { b in
+                            ergebnis(b)
+                        }
+                        if blatt.darfNachfragen { auswahl }
+                    }.padding(.top, 8)
+                } label: {
+                    Label(hilfe.benutzt ? "Meine Rückfragen" : "Wo hakt es? Zwei kurze Fragen",
+                          systemImage: "text.magnifyingglass")
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("klaer-menue")
+                }
+            }
+        }
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(blatt.frage.fach.farbe.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        .onChange(of: hilfe.offen?.art) { alt, neu in
+            if alt != nil && neu == nil {
+                ausgeklappt = true
+                fokus = true
+            }
+        }
+        .onChange(of: blatt.fertig) { if blatt.fertig { ausgeklappt = false } }
+        .onChange(of: hilfe.angabe) { fokus = true }
+    }
+
+    @ViewBuilder private var auswahl: some View {
+        if !hilfe.benutzt {
+            Text("Die Fragen sind freiwillig. Du kannst auch direkt eine zweite Antwort eingeben.")
+            DisclosureGroup("Das wollte ich sagen", isExpanded: $angabe) {
+                ForEach(Klärung.EigeneAngabe.allCases, id: \.rawValue) { a in
+                    Button(a.text) { senden(.angeben(a)) }
+                        .frame(minHeight: 44).accessibilityIdentifier("klaer-angabe-" + a.rawValue)
+                }
+            }.accessibilityIdentifier("klaer-angaben")
+        }
+        if let vorschlag = hilfe.vorschlag {
+            Text("Mein Vorschlag · " + vorschlag.titel).font(.callout)
+        }
+        ForEach(hilfe.verbleibend, id: \.rawValue) { art in
+            Button {
+                senden(.öffnen(art))
+            } label: {
+                Label(art.titel, systemImage: art == .auftrag ? "text.alignleft" : "pencil")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("klaer-start-" + art.rawValue)
+        }
+        Text("Das Ergebnis deines ersten Versuchs bleibt erhalten. Die Fragen geben keine Note.").font(.footnote)
+    }
+
+    @ViewBuilder private func ergebnis(_ b: Klärung.Blatt) -> some View {
+        Divider()
+        Text(b.frage).font(.headline)
+        if let w = b.wahl, let erklärung = b.auflösung {
+            Text("Deine Wahl · " + b.optionen[w])
+            Text(erklärung).accessibilityIdentifier("klaer-antwort-" + b.art.rawValue)
+        } else if b.ausgelassen {
+            Text("Ausgelassen · ohne Wertung").accessibilityIdentifier("klaer-leer-" + b.art.rawValue)
+        }
+    }
+}
+
+@MainActor
+private struct Klärblatt: View {
+    let probe: Klärung.Blatt
+    let fach: Reisefach
+    let senden: (Klärung.Schritt) -> Void
+    @State private var auswahl: Int?
+    @AccessibilityFocusState private var fokus: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(probe.art.titel).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(probe.frage).font(.title3).lineSpacing(4)
+                .accessibilityIdentifier("klaer-frage").accessibilityFocused($fokus)
+            Lesefenster(text: probe.frage, fach: fach, ort: "rueckfrage")
+            if fach != .englisch && fach != .franzoesisch {
+                Zielton(text: probe.sprechtext, fach: fach, freigegeben: probe.vorlesen) {
+                    senden(.vorlesen(probe.art))
+                }
+            }
+            ForEach(probe.optionen.indices, id: \.self) { i in
+                Button {
+                    auswahl = i
+                } label: {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: auswahl == i ? "checkmark.circle.fill" : "circle")
+                            .accessibilityHidden(true)
+                        Text(probe.optionen[i]).multilineTextAlignment(.leading)
+                    }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityAddTraits(auswahl == i ? .isSelected : [])
+                .accessibilityIdentifier("klaer-wahl-\(i)")
+            }
+            Button("Wahl prüfen") {
+                if let auswahl { senden(.bestätigen(probe.art, auswahl)) }
+            }
+            .buttonStyle(.borderedProminent).disabled(auswahl == nil)
+            .frame(minHeight: 44).accessibilityIdentifier("klaer-pruefen")
+            Button("Ohne Antwort zurück zur Kurzaufgabe") { senden(.auslassen(probe.art)) }
+                .frame(minHeight: 44).accessibilityIdentifier("klaer-auslassen")
+            Text("Die Taste «Ohne Antwort zurück zur Kurzaufgabe» lässt diese Frage aus. Eine Wahl zählt erst nach «Wahl prüfen».")
+                .font(.footnote)
+        }
+        .onAppear { fokus = true }
     }
 }

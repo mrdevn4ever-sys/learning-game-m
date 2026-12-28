@@ -25,6 +25,7 @@ public struct Freiheft: Sendable, Equatable {
         case beginnen
         case hilfe(Int)
         case frageHören
+        case rückfrageV1(Klärung.Schritt)
         case abgeben(Freifrage.Befund)
         case vergleichen
         case zeigen
@@ -53,6 +54,10 @@ public struct Freiheft: Sendable, Equatable {
         public fileprivate(set) var hilfen = 0
         public fileprivate(set) var vorlesen = false
         public fileprivate(set) var abgaben = [Abgabe]()
+        public fileprivate(set) var klärung = Klärung()
+        public var darfNachfragen: Bool {
+            !fertig && abgaben.count == 1 && abgaben.first?.befund.passt == false
+        }
         public fileprivate(set) var selbstVerglichen = false
         public fileprivate(set) var wechsel = false
         public fileprivate(set) var eindruck: Eindruck?
@@ -69,6 +74,9 @@ public struct Freiheft: Sendable, Equatable {
             for (i, a) in abgaben.enumerated() {
                 sätze.append((i == 0 ? "Erster Versuch · " : "Nach dem Prüfhinweis · ") + a.beschreibung)
             }
+            if klärung.benutzt {
+                sätze.append("Zusätzliche Rückfragen und eigene Angaben bleiben von der Kurzantwort getrennt.")
+            }
             if selbstVerglichen {
                 sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
             }
@@ -81,6 +89,7 @@ public struct Freiheft: Sendable, Equatable {
         public var bericht: String {
             var zeilen = ["Kurzaufgabe ohne Auswahl · \(id.ort.rawValue) · \(frage.klasse). Klasse · \(frage.fach.titel) · \(frage.titel)",
                           frage.frage, text]
+            if klärung.benutzt { zeilen.append(klärung.bericht) }
             if selbstVerglichen {
                 zeilen.append("Beim Vergleich · Hilfestufe \(hilfen) von 2." + (vorlesen ? " Vorlesen angefragt." : ""))
             }
@@ -146,8 +155,13 @@ public struct Freiheft: Sendable, Equatable {
         }
         guard let i = index[key], blätter[i].id == id else { return false }
         var b = blätter[i]
+        if b.klärung.offen != nil {
+            guard case .rückfrageV1 = schritt else { return false }
+        }
         switch schritt {
         case .beginnen: return false
+        case .rückfrageV1(let aktion):
+            guard b.darfNachfragen, b.klärung.anwenden(aktion, id: id, frage: f) else { return false }
         case .hilfe(let stufe):
             guard !b.fertig, stufe == b.hilfen + 1, stufe <= 2 else { return false }
             b.hilfen = stufe
