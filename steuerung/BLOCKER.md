@@ -1,5 +1,21 @@
 # Blocker
 
+## Entwicklungsstand da7125f am 28. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da7125faa4bd39145a869646643f172de2d16885) · [Prüfstand](../docs/lehrplan/abnahme.md) · [Bedienwege](../docs/lehrplan/skizzieren.md)
+
+### Was die Proben zeigen
+
+Bei vier der sechs auf 58b57ad zusätzlich aufgefallenen Methoden waren im alten Lauf zwölf Wischversuche zu sehen. Die zwei übrigen Fälle scheiterten bei der Suche nach der Quelle und der Zeichenfläche. Aus der [weiteren Auswertung](../docs/lehrplan/ipad-zeitwerte-117.json) auf b707f60 kommen die Suche nach Englisch und der Start der Kurzaufgabe hinzu. Die Stelle im Protokoll beweist keine bestimmte Ursache. [1’401 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52331547998/job/161851679281) und [34 Prüfungen zur iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52332427585/job/161854652076) haben bestanden. Die Zeichentests in den Paketen nutzen Stellvertreter für Striche. Echte Stifteingabe, grosse Schrift, Ansage, Fokus und Wiederaufnahme müssen am Gerät geprüft werden.
+
+Der [neue Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52332588097) wartet in der Diagnosegruppe auf den vorherigen Lauf. Der [Vorgänger](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) wartete bei der Abfrage auf einen Mac. Der [vorige wartende Zwischenstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52330606454) wurde in derselben Gruppe durch den neueren Stand ersetzt und ist abgebrochen. Kein Ergebnis wird angerechnet. Die Gruppe startet höchstens eine Zusatzdiagnose gleichzeitig. Bei der Erhebung um 16.01 Uhr UTC wiesen 42 ältere iPad-Abläufe den Status «queued» auf. Von 136 Teilaufträgen waren 118 in der Warteschlange, fünf aktiv und 13 abgeschlossen. Ein wartender Gesamtlauf kann also schon einzelne Ergebnisse liefern. Der [älteste dieser Läufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52186819265) hatte bereits zwei Geräteaufträge beendet. Die Pflichtprüfungen bleiben davon getrennt. [34 frühere Fehler](../docs/lehrplan/geraetecheck.md), darunter die sechs überarbeiteten Fälle, bleiben offen. Ohne Ausführung gilt keiner der 196 Oberflächenfälle und 46 Speicher- und Tonfälle als bestanden.
+
+### Voraussetzungen für die Integration
+
+Bei der [ursprünglichen Prüfung](../docs/lehrplan/betriebsnachweis-da7125f.md) bestanden 551 von 554 Fällen. Zwei Vergleiche prüfen einen älteren Stand von produkt/App. Die dritte Prüfung erwartet die damalige Änderungsliste. Gegenüber Basis, Heft und Werkzeugstand liegen [270, 250 und 239 weitere Commits](../docs/lehrplan/vergleich-da7125f.json) vor. Keine Schwelle wurde verändert. Erforderlich sind die unabhängig vorgegebenen Prüfwerte, Nachweise und Quittungen nach [ADR 0011](../docs/adr/0011-externe-revisionsbindung.md) und die [Geräteprüfung nach ADR 0012](../docs/adr/0012-geraeteproben-und-lernheft.md).
+
+Die GitHub-Übersicht bestätigt den Schutz von main mit vier Pflichtprüfungen und die privaten Projekte chnobel-pruefung und chnobel-archiv. Das belegt keine unabhängige Abnahme, keine wirksame Freigabeberechtigung und keinen verdeckten Testdurchlauf. Für die Umgebung release-internal fehlt der bestätigte Nachweis des Signier- und Uploadwegs. Die direkte Abfrage von TestFlight führte am 28. Dezember zur Apple-Anmeldung. Mitgliedschaft, Verträge, aktuelle Buildliste, verwendbarer API-Zugang und Signierung bleiben unbestätigt. Kein signiertes Archiv für diesen Stand, kein Nachweis einer verarbeiteten internen Version, kein Upload, keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand af94d4f am 28. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af94d4f2c667b8fef802a569e3bb1d753fa5fdea) · [Prüfstand](../docs/lehrplan/abnahme.md) · [Wortkarten und Satzkorrektur](../docs/lehrplan/lueckensaetze.md) · [Quellenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327761687/job/161838594104)

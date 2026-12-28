@@ -1,6 +1,6 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
-[Produkt af94d4f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af94d4f2c667b8fef802a569e3bb1d753fa5fdea) · [Ergebnis mit allen Kennungen](auftragsabgleich-af94d4f.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327761687/job/161838594104) · [Abnahme](abnahme.md)
+[Produkt da7125f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da7125faa4bd39145a869646643f172de2d16885) · [Ergebnis mit allen Kennungen](auftragsabgleich-da7125f.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52332427585/job/161854652076) · [Abnahme](abnahme.md)
 
 Das Register nennt für jede der 25 früheren Karten genau einen Nachfolger. Alle Nachfolger enthalten je einen begleiteten und einen selbstständigen Teil. Für beide Kantone stimmen die Kennung im Grundregister, der Stufencode und das PDF-Blatt mit der Zuordnung der Karte überein. Die Zuordnung beschreibt die geplante Tätigkeit. Wie selbstständig ein Kind sie tatsächlich bearbeitet und ob es sie beherrscht, bleibt offen.
 
@@ -23,14 +23,14 @@ Der [Prüfer](../../steuerung/werkzeuge/lernreise/auftragsbezug.py) liest die se
 
 Die [acht Tests](../../steuerung/werkzeuge/lernreise/test_auftragsbezug.py) prüfen eine vollständige Eingabe und sieben absichtlich veränderte Eingaben. Sie erkennen ein doppeltes Kapitel, einen fehlenden Selbstversuch, ein falsches Quellenblatt, vertauschte Sprachprofile, eine unberechtigte Stufenzuordnung, einen ungültigen Lösungsindex und einen leeren Vergleichstext für die zweite Anwendung.
 
-Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `af94d4f`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [dd81cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dd81cf538edd81c415be78e201e14ed62165cc95) und den erzeugten Prüfbericht.
+Für die Wiederholung zeigt die Umgebungsvariable `CHNOBEL_AUFTRAG` auf einen sauberen Git-Checkout von `da7125f`. Das aktuelle Arbeitsverzeichnis enthält die Werkzeuge aus [a963967](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a963967571da4596198536e181b47c143154eaa4) und den erzeugten Prüfbericht.
 
 ```bash
 set -euo pipefail
 export CHNOBEL_AUFTRAG
-test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "af94d4f2c667b8fef802a569e3bb1d753fa5fdea"
+test "$(git -C "$CHNOBEL_AUFTRAG" rev-parse HEAD)" = "da7125faa4bd39145a869646643f172de2d16885"
 python -B steuerung/werkzeuge/lernreise/auftragsbezug.py "$CHNOBEL_AUFTRAG" |
   python -m json.tool --no-ensure-ascii --indent 2 |
-  diff -u docs/lehrplan/auftragsabgleich-af94d4f.json -
+  diff -u docs/lehrplan/auftragsabgleich-da7125f.json -
 python -B steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
 ```
