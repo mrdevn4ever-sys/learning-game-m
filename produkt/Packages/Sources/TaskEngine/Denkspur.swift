@@ -152,11 +152,15 @@ public struct Denkbuch: Equatable, Sendable {
 
     private var seiten = [Ort: Seite]()
     private var uhr: Int64?
+    private var letzteGrenze: Int64 = 0
     private var abschnitt = 0
 
     mutating func gerätezeit(_ t: Int64) {
         guard !seiten.isEmpty else { return }
-        if t == 0 || t < (uhr ?? 0) { abschnitt += 1 }
+        if t == 0 || t < (uhr ?? 0) {
+            abschnitt += 1
+            letzteGrenze = max(letzteGrenze, uhr ?? 0)
+        }
         uhr = t
     }
 
@@ -165,6 +169,15 @@ public struct Denkbuch: Equatable, Sendable {
     }
 
     /// Technisch zulässiger Neustart und belegbarer Zeitabstand sind getrennt.
+    /// Bei einem Uhrbruch darf erst einen vollen Gerätetag nach der letzten
+    /// hohen Zeit wieder ein Vorschlag erscheinen. Der Zeitbeleg bleibt offen.
+    public func vorschlagAb(_ id: Denkkennung, jetzt: Int64) -> Int64? {
+        if let normal = frist(id, jetzt: jetzt) { return normal }
+        guard (1...253_402_300_799).contains(jetzt), jetzt >= (uhr ?? 0),
+              let ab = termin(id), letzteGrenze <= 253_402_300_799 - 86_400 else { return nil }
+        return max(ab, letzteGrenze + 86_400)
+    }
+
     public func frist(_ id: Denkkennung, jetzt: Int64) -> Int64? {
         let ort = Ort(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse)
         guard (1...253_402_300_799).contains(jetzt), jetzt >= (uhr ?? 0),

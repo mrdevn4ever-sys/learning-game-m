@@ -4853,6 +4853,20 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(hinweis.waitForNonExistence(timeout: 8))
         XCTAssertTrue(feld.waitForExistence(timeout: 8))
         XCTAssertNotEqual(feld.label, erste)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-mathematik", app)
+        tippe("lernen-atelier", app)
+        warteAufText("atelier-termin-0", "Wieder ab", app)
+        XCTAssertFalse(element("atelier-wiederholen-0", app).exists)
+        tippe("atelier-entfernen-0", app)
+        XCTAssertTrue(element("atelier-termin-0", app).waitForNonExistence(timeout: 8))
+        tippe("atelier-reihe-0", app)
+        warteAufText("atelier-frage", erste, app)
+        XCTAssertFalse(element("atelier-gemerkt", app).exists)
+        XCTAssertFalse(element("atelier-rückmeldung", app).exists)
     }
 
     @MainActor func testYearPathStartsWithAnUnansweredTask() {

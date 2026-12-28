@@ -59,8 +59,14 @@ struct WiederblickTests {
         let idee = try #require(h.tagesideen([w], jetzt: 1_000_000).first?.wiederaufnahme)
         let ab = try #require(idee.ab)
         let ziel = Wiederblick.Weg.anwendung(w.id, idee.teil)
-        #expect(!plan(h, ab - 1).punkte.map(\.weg).contains(ziel))
-        #expect(plan(h, ab).punkte.map(\.weg).contains(ziel))
+        #expect(!plan(h, ab - 1).anwendungen.map(\.weg).contains(ziel))
+        #expect(plan(h, ab).anwendungen.map(\.weg) == [ziel])
+        #expect(plan(h, ab).punkte.map(\.weg) == [.kurz(w.id)])
+        let p = try #require(plan(h, ab).anwendungen.first)
+        #expect(!h.verfügbar(p, jetzt: ab - 1) && h.verfügbar(p, jetzt: ab))
+        let neu = h.freiheft.nächste(w.id, ort: .luzern)
+        try schritt(&h, .freiversuchV1(neu, .beginnen), ab)
+        #expect(!h.verfügbar(p, jetzt: ab))
     }
 
     @Test func alleKlassenUndFaecherBeiderProfileMitEigenemLektionsziel() throws {

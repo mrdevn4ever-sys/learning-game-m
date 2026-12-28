@@ -5,6 +5,7 @@ import TaskEngine
 @MainActor
 struct MatheatelierView: View {
     let klasse: Int
+    @State private var wiederholen: Atelierplan.Ziel?
     @Environment(\.lektionszugang) private var zugang
 
     var body: some View {
@@ -17,7 +18,7 @@ struct MatheatelierView: View {
                     Text("Nach dem Prüfen kannst du einen Vergleich im Reisebuch merken. Bei einem Tipp, einer geöffneten Lösung oder einer abweichenden Zahl kommt schon nach einem Tag eine ähnliche Aufgabe. Sonst sind es drei Tage, mit passendem Zusatz sieben.")
                     ForEach(0..<3, id: \.self) { thema in
                         if let b = zugang.atelier.blatt(zugang.kanton, klasse, thema) {
-                            Ateliertermin(b: b, zugang: zugang)
+                            Ateliertermin(b: b, zugang: zugang) { wiederholen = $0 }
                         }
                     }
                 }
@@ -37,6 +38,13 @@ struct MatheatelierView: View {
                         }.padding(.vertical, 8)
                     }.accessibilityIdentifier("atelier-reihe-\(index)")
                 }
+            }
+        }
+        // Das Ziel bleibt auch dann auf dem Stapel, wenn das Sichern den
+        // ursprünglichen Wiederholungsknopf durch ein neues Datum ersetzt.
+        .navigationDestination(item: $wiederholen) { z in
+            if let fall = z.fall, z.klasse == klasse, z.ort == zugang?.kanton {
+                Atelierserie(reihe: [fall], thema: z.reihe, start: z)
             }
         }
         .navigationTitle("Matheatelier · \(klasse). Klasse")
@@ -207,6 +215,7 @@ struct Atelierserie: View {
 private struct Ateliertermin: View {
     let b: Atelierplan.Blatt
     let zugang: Lektionszugang
+    let öffnen: (Atelierplan.Ziel) -> Void
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -218,13 +227,17 @@ private struct Ateliertermin: View {
                     Text("Änderung nicht bestätigt. Schliesse das Blatt und prüfe die Lernreise.")
                 } else if !zugang.atelier.uhrStimmt(b.ziel, jetzt: jetzt) {
                     Text("Die Gerätezeit ist unklar. Du kannst frei üben oder den Termin entfernen.")
-                } else if jetzt >= b.ab, let fall = b.nächstes.fall {
-                    NavigationLink {
-                        Atelierserie(reihe: [fall], thema: b.ziel.reihe, start: b.nächstes)
+                } else if jetzt >= b.ab, b.nächstes.fall != nil {
+                    Button {
+                        let zeit = Int64(Date().timeIntervalSince1970)
+                        guard phase == .active, zugang.bereit, !zugang.beschäftigt,
+                              zugang.atelier.fällig(b.ziel.ort, b.ziel.klasse, jetzt: zeit).contains(b) else { return }
+                        öffnen(b.nächstes)
                     } label: {
                         Label("Mit anderen Zahlen wiederholen", systemImage: "arrow.clockwise")
                             .frame(minHeight: 44)
-                    }.accessibilityIdentifier("atelier-wiederholen-\(b.ziel.reihe)")
+                    }.buttonStyle(.borderless).disabled(zugang.beschäftigt)
+                        .accessibilityIdentifier("atelier-wiederholen-\(b.ziel.reihe)")
                 } else {
                     Text("Wieder ab " + Date(timeIntervalSince1970: Double(b.ab)).formatted() + " laut Geräteuhr.")
                         .accessibilityIdentifier("atelier-termin-\(b.ziel.reihe)")

@@ -156,7 +156,9 @@ struct AtelierplanTests {
         try eintragen(&h, .profil(.luzern, 2))
         abweisen(&h, a)
         try eintragen(&h, .profil(.luzern, 1))
-        try eintragen(&h, .fachrunde(.mathematik))
+        abweisen(&h, .fachrunde(.mathematik))
+        try eintragen(&h, .klassenmathe)
+        #expect(h.runde != nil)
         abweisen(&h, a)
         #expect(h.atelier.ziel(.bern, -1, 0, 0) == nil)
         #expect(h.atelier.ziel(.bern, 3, Int.max, 0) == nil)
@@ -206,7 +208,9 @@ struct AtelierplanTests {
         let z = try kennung(h)
         let fall = try #require(z.fall)
         var spur = Ateliervergleich(fall)
-        let eingabe = "762354192"
+        #expect(fall.abgleich("762354192") == .format)
+        let eingabe = "762354"
+        #expect(fall.abgleich(eingabe) == .prüfen)
         spur.vergleichen(.frage, fall.abgleich(eingabe))
         try eintragen(&h, .atelierV1(z, .merken(spur, beginn: 97)))
         try speicher.speichern(h, nach: alt)

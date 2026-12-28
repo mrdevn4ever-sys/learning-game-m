@@ -2365,9 +2365,12 @@ private struct Wiederleiste: View {
     }
 
     @ViewBuilder private func liste(_ plan: Wiederblick) -> some View {
-        let fächer = heft.fächer.filter { !plan.bereich($0).isEmpty }
+        let fächer = heft.fächer.filter { fach in
+            !plan.bereich(fach).isEmpty || plan.anwendungen.contains { $0.fach == fach }
+        }
         let aktiv = fach.flatMap { fächer.contains($0) ? $0 : nil }
         let punkte = plan.bereich(aktiv)
+        let anwendungen = plan.anwendungen.filter { aktiv == nil || $0.fach == aktiv }
         if plan.zeitUnklar {
             Text("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür zeigen wir keinen Termin. Du kannst jederzeit üben.")
                 .font(.callout).accessibilityIdentifier("rueckblick-uhr")
@@ -2380,7 +2383,7 @@ private struct Wiederleiste: View {
             Button("Meine Werkstätten · \(plan.werkstätten) zum Wiederholen", action: werkstätten)
                 .frame(minHeight: 44).accessibilityIdentifier("rueckblick-werk")
         }
-        if plan.punkte.isEmpty {
+        if plan.punkte.isEmpty && plan.anwendungen.isEmpty {
             Text(plan.kartenpause || plan.werkstätten > 0
                  ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
                  : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
@@ -2417,7 +2420,20 @@ private struct Wiederleiste: View {
                 }
                 .buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
             }
-            if anzahl < punkte.count {
+            if !anwendungen.isEmpty {
+                Text("Mit einer anderen Aufgabe ausprobieren").font(.headline).accessibilityAddTraits(.isHeader)
+                ForEach(anwendungen.prefix(anzahl)) { p in
+                    Button { öffnen(p) } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(p.titel).font(.headline)
+                            Text((p.fortsetzen ? "Weiter" : "Anwenden") + " · " + p.fach.titel + " · " + p.art)
+                                .font(.callout)
+                        }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    }.buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
+                }
+            }
+            if anzahl < max(punkte.count, anwendungen.count) {
                 Button("Mehr zeigen") { anzahl += 6 }
                     .frame(minHeight: 44).accessibilityIdentifier("rueckblick-mehr")
             }

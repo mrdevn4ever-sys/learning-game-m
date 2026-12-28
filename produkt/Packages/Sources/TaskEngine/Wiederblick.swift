@@ -45,6 +45,8 @@ public struct Wiederblick: Equatable, Sendable {
     }
 
     public let punkte: [Punkt]
+    /// Der Termin einer anderen Anwendung gehört nicht zum Aufgabentermin.
+    public let anwendungen: [Punkt]
     public let zeitUnklar: Bool
     public let werkstätten: Int
     public let kartenpause: Bool
@@ -59,6 +61,7 @@ public struct Wiederblick: Equatable, Sendable {
         let pause = h.pause(fach: nil) != nil
         guard h.runde == nil, h.legeweg == nil else {
             punkte = []
+            anwendungen = []
             zeitUnklar = false
             werkstätten = 0
             kartenpause = false
@@ -72,6 +75,7 @@ public struct Wiederblick: Equatable, Sendable {
         let erlaubt = Set(h.fächer)
         var ziele = Set<Weg>()
         var liste = [Punkt]()
+        var transfer = [Punkt]()
         func aufnehmen(_ fach: Reisefach, _ titel: String, _ art: String, _ weg: Weg,
                        weiter: Bool = false) {
             guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
@@ -162,10 +166,12 @@ public struct Wiederblick: Equatable, Sendable {
                 if aktiv == nil, idee.tageszielFällig {
                     aufnehmen(frage.fach, frage.titel, "Tagesziel", .tag(idee.id))
                 }
-                if let a = idee.wiederaufnahme, a.fällig, a.belegtIn == nil {
+                if let a = idee.wiederaufnahme, a.fällig, a.belegtIn == nil, gültig,
+                   erlaubt.contains(frage.fach), h.freiheft.letztes(idee.id, ort: k)?.fertig == true {
                     let offen = journal.spur(idee.id).offen[a.teil]
-                    aufnehmen(frage.fach, frage.titel, "Andere Anwendung nach der Kurzaufgabe",
-                              .anwendung(idee.id, a.teil), weiter: offen?.kanton == k)
+                    transfer.append(Punkt(kanton: k, klasse: klasse, fach: frage.fach, titel: frage.titel,
+                                          art: "Andere Anwendung nach der Kurzaufgabe",
+                                          weg: .anwendung(idee.id, a.teil), fortsetzen: offen?.kanton == k))
                 }
             }
         }
@@ -236,7 +242,8 @@ public struct Wiederblick: Equatable, Sendable {
         for g in Denkgebiet.allCases {
             let id = h.denkbuch.kennung(g, ort: k.rawValue, klasse: klasse)
             guard h.denkbuch.fertig(id) else { continue }
-            guard let ab = h.denkbuch.frist(id, jetzt: jetzt) else { unsicher = true; continue }
+            if h.denkbuch.frist(id, jetzt: jetzt) == nil { unsicher = true }
+            guard let ab = h.denkbuch.vorschlagAb(id, jetzt: jetzt) else { continue }
             if jetzt >= ab {
                 aufnehmen(g.fach, g.titel, "Noch einmal anders · dieselben drei Aufgaben", .denk(id))
             }
@@ -248,6 +255,7 @@ public struct Wiederblick: Equatable, Sendable {
             if gesehen.insert(p.fach).inserted { ordnung.append(p) } else { rest.append(p) }
         }
         punkte = ordnung + rest
+        anwendungen = transfer
         zeitUnklar = unsicher
     }
 }
@@ -265,6 +273,8 @@ extension Lernreise {
     /// Vor dem Öffnen erneut am tatsächlichen Profil und der aktuellen
     /// Gerätezeit prüfen. Alte oder inzwischen erledigte Zeilen verfallen.
     public func verfügbar(_ p: Wiederblick.Punkt, jetzt: Int64) -> Bool {
-        p.kanton == kanton && p.klasse == stufe && Wiederblick(self, jetzt: jetzt).punkte.contains(p)
+        guard p.kanton == kanton, p.klasse == stufe else { return false }
+        let plan = Wiederblick(self, jetzt: jetzt)
+        return plan.punkte.contains(p) || plan.anwendungen.contains(p)
     }
 }
