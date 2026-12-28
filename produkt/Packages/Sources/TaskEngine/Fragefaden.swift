@@ -531,7 +531,8 @@ public extension Lernsuche {
 
     /// Persönliche, zeitabhängige und sensible Eingaben beenden den alten
     /// Zusammenhang vor jeder Fortsetzung. Mehrdeutigkeit erfordert Auswahl.
-    func auskunft(_ text: String, nach vorher: Fragefaden? = nil) -> Auskunft {
+    func auskunft(_ eingabe: String, nach vorher: Fragefaden? = nil) -> Auskunft {
+        let text = Self.massstabsfrage(eingabe)
         let basis = grundauskunft(text, nach: vorher)
         // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
         // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des

@@ -1655,6 +1655,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe(ruhig, app)
         XCTAssertTrue(finde(ruhig, app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-farbe-N", app)
+        warteAufText("hell-auswahl", "Dunkelblau", app)
         XCTAssertTrue(finde("hell-farbe-N", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
         tippe("hell-feld-B1", app)
         XCTAssertTrue(finde("hell-feld-B1", app).wait(for: \.label, toEqual: "Mein Bild · B1 · Dunkelblau", timeout: 8))
@@ -3049,7 +3050,7 @@ final class LernmaterialUITests: XCTestCase {
         let app = start()
         tippe("lernreise-material", app)
         tippe("lernen-suche", app)
-        tippe("wissen-entdecken", app)
+        aufklappen("wissen-entdecken", app)
         tippe("wissen-filter", app)
         let region = app.buttons["Unterwegs in der Schweiz"]
         XCTAssertTrue(region.waitForExistence(timeout: 8))
@@ -3417,9 +3418,16 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor private func tippe(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(ziel.isEnabled || ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5),
-                      id, file: file, line: line)
-        XCTAssertTrue(freilegen(ziel, id, app), id, file: file, line: line)
+        guard ziel.waitForExistence(timeout: 5), freilegen(ziel, id, app) else {
+            XCTFail("Ziel fehlt oder ist verdeckt · " + id, file: file, line: line)
+            return
+        }
+        guard ziel.waitForExistence(timeout: 5),
+              ziel.wait(for: \.isEnabled, toEqual: true, timeout: 5),
+              ziel.wait(for: \.isHittable, toEqual: true, timeout: 5) else {
+            XCTFail("Ziel nicht bedienbar · " + id, file: file, line: line)
+            return
+        }
         ziel.tap()
     }
 
@@ -3784,6 +3792,7 @@ final class LernmaterialUITests: XCTestCase {
         eingeben("sach-rechts", "4", app)
         tippe("sach-zuordnung", app)
         tippe("sach-bild", app)
+        XCTAssertTrue(finde("sach-skizze", app).exists)
         tippe("sach-merken", app)
         XCTAssertTrue(finde("haus-sach-weiter", app).exists)
         tippe("haus-sichern", app)
@@ -4772,6 +4781,17 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lernsuche-lösung", app).exists)
         tippe("lernsuche-neu", app)
         XCTAssertTrue(element("lernsuche-rechnung", app).waitForNonExistence(timeout: 8))
+        eingeben("lernsuche-frage", "Was ist 1/2?", app)
+        tippe("lernsuche-suchen", app)
+        tippe("lernsuche-andere-art", app)
+        XCTAssertFalse(element("lernsuche-rechnung", app).exists)
+        eingeben("lernsuche-andere-zahl", "0,5", app)
+        tippe("lernsuche-andere-pruefen", app)
+        warteAufText("lernsuche-andere-antwort", "passt", app)
+        tippe("lernsuche-restwahl", app)
+        warteAufText("lernsuche-rechnung", "1 ÷ 2", app)
+        XCTAssertFalse(element("lernsuche-andere-antwort", app).exists)
+        tippe("lernsuche-neu", app)
         tippe("lernen-schliessen", app)
         XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
     }
@@ -4806,7 +4826,27 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
         XCTAssertTrue(hinweis.label.contains("zuerst"))
         XCTAssertFalse(element("atelier-weg", app).exists)
+        XCTAssertFalse(element("atelier-zwischen", app).exists)
+        eingeben("atelier-antwort", "6", app)
+        tippe("atelier-prüfen", app)
+        warteAufText("atelier-spur", "Paare", app)
+        tippe("atelier-zwischen", app)
+        XCTAssertFalse(element("zwischen-weg", app).exists)
+        eingeben("zwischen-wert", "2", app)
+        tippe("zwischen-prüfen", app)
+        warteAufText("zwischen-antwort", "Schritt passt", app)
+        tippe("zwischen-zurueck", app)
+        XCTAssertEqual(finde("atelier-antwort", app).value as? String, "6")
+        XCTAssertFalse(element("atelier-transfer", app).exists)
+        eingeben("atelier-antwort", XCUIKeyboardKey.delete.rawValue + "2", app)
+        tippe("atelier-prüfen", app)
+        tippe("atelier-transfer", app)
+        XCTAssertFalse(element("weiterdenken-weg", app).exists)
+        eingeben("weiterdenken-wert", "3", app)
+        tippe("weiterdenken-prüfen", app)
+        warteAufText("weiterdenken-antwort", "passt auch", app)
         tippe("atelier-weiter", app)
+        XCTAssertFalse(element("weiterdenken-antwort", app).exists)
         XCTAssertTrue(hinweis.waitForNonExistence(timeout: 8))
         XCTAssertTrue(feld.waitForExistence(timeout: 8))
         XCTAssertNotEqual(feld.label, erste)

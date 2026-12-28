@@ -1309,6 +1309,11 @@ struct LernreiseView: View {
                 lernstimmen.tasten("Erklärung hören", karte.grund, karte)
                 GegenfrageView(frage: frage, antwort: antwort, ton: lernstimmen)
                     .id(karte.id)
+            } else if let tipp = ReiseMathe.rückfrage(karte, wahl: antwort.wahl) {
+                Text(tipp).font(.title3).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text(karte.sprechtext(tipp)))
+                    .accessibilityIdentifier("lernreise-rechenspur")
+                lernstimmen.tasten("Deine Wahl prüfen", tipp, karte)
             }
             Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
                 stoppen()

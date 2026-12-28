@@ -349,6 +349,15 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
                 .accessibilityIdentifier("zahlhilfe-pruefen")
             if let rückmeldung {
                 switch rückmeldung {
+                case .offen(let probe) where probe.nurHinweis:
+                    Text(probe.frage)
+                        .accessibilityFocused($fokus, equals: .antwort)
+                        .accessibilityIdentifier("zahlhilfe-eingabehinweis")
+                    vorlesen(probe.frage)
+                    Button("Meine Zahl eingeben") {
+                        stoppen()
+                        schreibt = .antwort
+                    }.frame(minHeight: 44).accessibilityIdentifier("zahlhilfe-zum-wert")
                 case .offen(let probe):
                     gegenfrage("Diese Eingabe ist nicht eindeutig. Schreibe nur die Zahl.", probe)
                 case .abweichung(let wert, let probe):

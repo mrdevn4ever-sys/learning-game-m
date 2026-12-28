@@ -155,10 +155,11 @@ public struct Zahlenhilfe: Equatable, Sendable {
     public struct Probe: Equatable, Sendable {
         public let art: Hinweis
         public let frage, erklärung: String
-        fileprivate let soll: Int
+        fileprivate let soll: Int?
+        public var nurHinweis: Bool { soll == nil }
 
         public func prüfen(_ text: String) -> Bool? {
-            guard let n = Zahlenhilfe.zahl(text, vorzeichen: true) else { return nil }
+            guard let soll, let n = Zahlenhilfe.zahl(text, vorzeichen: true) else { return nil }
             return n == soll
         }
     }
@@ -181,6 +182,16 @@ public struct Zahlenhilfe: Equatable, Sendable {
         /// ausschliesslich eine neue Eingabe an einem kleinen Vergleichsfall.
         public func prüfen(_ text: String) -> Prüfung {
             guard let n = Zahlenhilfe.zahl(text, vorzeichen: true) else {
+                if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    return .offen(Probe(art: .eingabe,
+                        frage: "Tippe auf «Meine Zahl». Gib deine Zahl ein oder schreibe sie auf dem Blatt.",
+                        erklärung: "", soll: nil))
+                }
+                if soll.magnitude < 100 {
+                    let beispiel = soll.magnitude == 7 ? 5 : 7
+                    return .offen(Probe(art: .eingabe, frage: "Schreibe die Zahl \(beispiel).",
+                        erklärung: "Tippe die Ziffer \(beispiel) ins Feld.", soll: beispiel))
+                }
                 if soll == 405 {
                     return .offen(Probe(art: .eingabe, frage: "Schreibe die Zahl 302 noch einmal.",
                         erklärung: "Lass den Zehnerplatz nicht weg. Schreibe dort eine Null.", soll: 302))
@@ -207,7 +218,15 @@ public struct Zahlenhilfe: Equatable, Sendable {
                                   erklärung: "Drei Paare verbrauchen 6 Steine. Einer bleibt übrig.", soll: 3)
                 }
             } else if e.sorted() == s.sorted() || e != s && e.filter({ $0 != "0" }) == s.filter({ $0 != "0" }) {
-                if soll.magnitude == 406 {
+                if soll.magnitude < 100 {
+                    if soll.magnitude == 13 {
+                        probe = Probe(art: .stellenwert, frage: "Ein Zehner und vier Einer. Welche Zahl ist das?",
+                                      erklärung: "Ein Zehner ist zehn. Vier dazu ergeben vierzehn.", soll: 14)
+                    } else {
+                        probe = Probe(art: .stellenwert, frage: "Ein Zehner und drei Einer. Welche Zahl ist das?",
+                                      erklärung: "Ein Zehner ist zehn. Drei dazu ergeben dreizehn.", soll: 13)
+                    }
+                } else if soll.magnitude == 406 {
                     probe = Probe(art: .stellenwert, frage: "Welche Zahl hat 3 Hunderter, keinen Zehner und 7 Einer?",
                                   erklärung: "300 + 0 + 7 = 307. Die Null hält den Platz für die Zehner frei.", soll: 307)
                 } else {

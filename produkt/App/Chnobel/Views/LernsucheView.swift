@@ -16,6 +16,7 @@ struct LernsucheView: View {
     @State private var einstiegOffen = true
     @State private var frage = ""
     @State private var wissensbereich = Wissensbibliothek.Bereich.alle
+    @State private var entdecken = false
     @State private var faden: Fragefaden?
     @State private var vergleich: Kartenvergleich?
     @State private var bild: Bildfund?
@@ -223,7 +224,14 @@ struct LernsucheView: View {
         switch ergebnis {
         case .leer:
             Section {
-                DisclosureGroup("Fragen entdecken") {
+                Button {
+                    entdecken.toggle()
+                } label: {
+                    Label("Fragen entdecken", systemImage: entdecken ? "chevron.down" : "chevron.right")
+                        .frame(minHeight: 44)
+                }.accessibilityValue(entdecken ? "Geöffnet" : "Geschlossen")
+                    .accessibilityIdentifier("wissen-entdecken")
+                if entdecken {
                     Themenwahl(bereich: $wissensbereich, ort: "wissen-filter")
                     ForEach(Wissensbibliothek.themen(wissensbereich)) { thema in
                         DisclosureGroup {
@@ -237,7 +245,7 @@ struct LernsucheView: View {
                                 .accessibilityIdentifier("wissen-gruppe-" + thema.id)
                         }
                     }
-                }.accessibilityIdentifier("wissen-entdecken")
+                }
             }
             Section("Probier eine Frage aus") {
                 beispiel("Warum entsteht ein Schatten?", "sun.max")
@@ -333,15 +341,7 @@ struct LernsucheView: View {
                 Text("Eigene Geschichte von Chnobel · Das Beispiel ist erfunden.")
             }
         case .rechnung(let weg):
-            RechnungProbieren(start: weg)
-            if Zahlenhilfe(weg.aufgabe) != nil {
-                NavigationLink {
-                    ZahlenhilfeView(start: weg.aufgabe)
-                } label: {
-                    Label("Andere Rechenwege probieren", systemImage: "arrow.triangle.branch")
-                        .frame(minHeight: 44)
-                }.accessibilityIdentifier("lernsuche-zahlenhilfe")
-            }
+            Rechenlesart(weg: weg)
         }
     }
 
@@ -426,6 +426,7 @@ struct LernsucheView: View {
     }
 
     private func zurücksetzen() {
+        entdecken = false
         faden = nil
         vergleich = nil
         bild = nil
@@ -575,6 +576,76 @@ private struct Brotvergleich: View {
 }
 
 @MainActor
+private struct Rechenlesart: View {
+    let weg: Lernsuche.Rechenweg
+    @State private var division: Bool?
+    @State private var text = ""
+    @State private var meldung: String?
+    @State private var offen = false
+    @FocusState private var schreibt: Bool
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        if let lesart = weg.lesart {
+            Section("Wie meinst du das?") {
+                Text(weg.original).font(.title.bold()).id("rechnung-start")
+                Button(lesart == .bruch ? "Einen Bruch verstehen" : "Eine Uhrzeit lesen") { wählen(false) }
+                    .accessibilityAddTraits(division == false ? .isSelected : [])
+                    .accessibilityIdentifier("lernsuche-andere-art")
+                Button("In ganze Gruppen teilen und den Rest bestimmen") { wählen(true) }
+                    .accessibilityAddTraits(division == true ? .isSelected : [])
+                    .accessibilityIdentifier("lernsuche-restwahl")
+            }.buttonStyle(.borderless)
+        }
+        if weg.lesart == nil || division == true {
+            RechnungProbieren(start: weg)
+            if Zahlenhilfe(weg.aufgabe) != nil {
+                NavigationLink {
+                    ZahlenhilfeView(start: weg.aufgabe)
+                } label: {
+                    Label("Andere Rechenwege probieren", systemImage: "arrow.triangle.branch")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("lernsuche-zahlenhilfe")
+            }
+        } else if division == false, let frage = weg.andereFrage, let erklärung = weg.andereErklärung {
+            Section {
+                Text(frage).font(.headline).accessibilityIdentifier("lernsuche-andere-frage")
+                TextField(weg.lesart == .zeit ? "Minuten" : "Dein Wert", text: $text)
+                    .textFieldStyle(.roundedBorder).autocorrectionDisabled()
+                    .writingToolsBehavior(.disabled).privacySensitive().focused($schreibt)
+                    .onChange(of: text) { meldung = nil; offen = false }
+                    .accessibilityIdentifier("lernsuche-andere-zahl")
+                Button("Meine Antwort prüfen") {
+                    guard phase == .active else { return }
+                    schreibt = false
+                    if let passt = weg.andereAntwort(text) {
+                        meldung = passt ? "Das passt." : (weg.lesart == .zeit ?
+                            "Ergänze die angezeigten Minuten auf 60." : "Vergleiche die Werte genau. Eine gerundete Zahl kann ganz nahe liegen.")
+                    } else {
+                        meldung = weg.lesart == .zeit ? "Gib eine ganze Anzahl Minuten ein." :
+                            "Schreibe eine Zahl oder zwei ganze Zahlen mit einem Bruchstrich. Unten darf keine Null stehen."
+                    }
+                }.accessibilityIdentifier("lernsuche-andere-pruefen")
+                if let meldung { Text(meldung).accessibilityIdentifier("lernsuche-andere-antwort") }
+                DisclosureGroup("Erklärung anzeigen", isExpanded: $offen) {
+                    Text(erklärung).accessibilityLabel(Text(Lernansage.rechnung(erklärung)))
+                    Lesefenster(text: erklärung, fach: .mathematik, ort: "lesart").buttonStyle(.borderless)
+                }
+            }
+        }
+    }
+
+    private func wählen(_ neu: Bool) {
+        guard phase == .active, neu != division else { return }
+        schreibt = false
+        text = ""
+        meldung = nil
+        offen = false
+        division = neu
+    }
+}
+
+@MainActor
 private struct RechnungProbieren: View {
     let start: Lernsuche.Rechenweg
     @State private var neue: Lernsuche.Rechenweg?
@@ -586,7 +657,7 @@ private struct RechnungProbieren: View {
     var body: some View {
         Section {
             Text(weg.aufgabe).font(.title.bold()).accessibilityIdentifier("lernsuche-rechnung")
-                .id("rechnung-start")
+                .id(start.lesart == nil ? "rechnung-start" : "rechnung-division")
             if let lösung = weg.lösung, let probe = weg.probe {
                 Text("Wie weit bist du schon gekommen? Probiere zuerst selbst.")
                 if let schritt = weg.schritt {

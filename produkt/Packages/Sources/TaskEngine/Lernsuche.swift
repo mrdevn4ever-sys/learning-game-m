@@ -277,9 +277,19 @@ public struct Lernsuche: Sendable {
         }.sorted { (abs(klasse - $0.klasse), $0.code) < (abs(klasse - $1.klasse), $1.code) }
     }
 
+    /// Nur diese vollständige Katalogfrage erlaubt die fünfstellige Zahl.
+    /// Zusätze und andere Zahlen durchlaufen weiterhin den Kontaktschutz.
+    static func massstabsfrage(_ roh: String) -> String {
+        guard roh.utf8.count <= 600, roh.count <= 160 else { return roh }
+        let s = roh.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard s.range(of: #"^was bedeutet ein massstab von 1\h*:\h*25[ ’' ]?000\??$"#,
+                      options: .regularExpression) != nil else { return roh }
+        return "Was bedeutet ein Massstab von eins zu fünfundzwanzigtausend?"
+    }
+
     public func frage(_ roh: String) -> Ergebnis {
         guard roh.utf8.count <= 600, roh.count <= 160 else { return .zuLang }
-        let text = roh.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = Self.massstabsfrage(roh).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return .leer }
         let teile = Self.teile(text)
         let alle = Set(teile)
@@ -316,6 +326,22 @@ public struct Lernsuche: Sendable {
         if ["ich heisse ", "mein name ", "ich wohne ", "mein geburtstag ", "ich bin ", "meine schule ",
             "my name is ", "i live ", "je m appelle ", "j habite "].contains(where: { rest.contains($0) }) {
             return .persönlich
+        }
+        if ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
+            guard übersetzung, !alle.contains("deutsch"), alle.intersection(sprachen).count <= 1 else { return .unbekannt }
+            let morgen = rest.hasSuffix("morgen")
+            let basis = morgen ? "morgen" : "bitte"
+            let paare = (wörter[basis] ?? []).compactMap { fund -> Treffer? in
+                guard case .wort(let paar) = fund.art, paar.deutsch == basis,
+                      sprache == nil || sprache == fund.lektion.fach else { return nil }
+                let fremd = fund.lektion.fach == .englisch
+                let titel = morgen ? (fremd ? "morning — der Morgen" : "le matin — der Morgen") :
+                    (fremd ? "a request — eine Bitte" : "une demande — eine Bitte")
+                let regel = morgen ? "Der Morgen ist die Tageszeit nach der Nacht. «Morgen» im Sinn von «am nächsten Tag» heisst dagegen «" + paar.original + "»." :
+                    "Eine Bitte ist ein Wunsch, den du jemandem sagst. Das höfliche Wort «bitte» heisst dagegen «" + paar.original + "»."
+                return Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
+            }
+            return paare.isEmpty ? .unbekannt : Self.antwort(paare)
         }
         let wort = Self.wortschlüssel(ausdruck)
         let exakt = seiten.filter { $0.titel == satz }.map { Treffer(lektion: $0.lektion, art: .thema) }
@@ -595,7 +621,7 @@ public struct Lernsuche: Sendable {
             // Wort und «la montre» ist nicht die Aufforderung «montre».
             if let gruppe = französischeArtikel[erstes] {
                 guard !deutsch, let wort = ziel.first, französischeArtikel[wort] == gruppe else { return false }
-            } else if !deutsch { return false }
+            } else if !deutsch || ["morgen", "bitte"].contains(eintrag.lowercased()) { return false }
             gesucht.removeFirst()
         }
         if ziel.count > 1, let erstes = ziel.first, artikel.contains(erstes) { ziel.removeFirst() }
@@ -656,15 +682,18 @@ public struct Lernsuche: Sendable {
             .contains(where: { begrenzt.contains(" " + $0 + " ") }) { return true }
         // Das einzelne Wort «Haut» oder «geschlagen» kann auch Teil eines
         // Sachtextes über den Körper oder eines Sportauftrags sein.
-        let passiv = !wörter.isDisjoint(with: ["werde", "wurde", "werden", "wurden"]) &&
-            !wörter.isDisjoint(with: ["ich", "er", "sie", "wir", "kind", "kinder"])
+        let personen: Set<String> = ["ich", "du", "er", "sie", "wir", "ihr", "kind", "kinder", "baby",
+            "freund", "freundin", "freunde", "freundinnen", "bruder", "schwester", "mama", "papa", "mutter",
+            "vater", "schuler", "schulerin", "madchen", "junge", "bub", "jemand", "jemanden"]
+        let passiv = !wörter.isDisjoint(with: ["werde", "wurde", "werden", "wurden", "wird", "wirst",
+                                              "werdet", "wurdest", "wurdet"]) && !wörter.isDisjoint(with: personen)
         if (passiv || !wörter.isDisjoint(with: ["mich", "uns", "ihn"])) &&
             !wörter.isDisjoint(with: ["geschlagen", "gehauen", "angefasst", "verfolgt", "geschubst",
                                       "schubst", "hauen", "schlagen", "getreten", "gewurgt"]) { return true }
         if ["haut mich", "haut uns", "fasst mich an", "tritt mich", "fasst uns an"]
             .contains(where: { begrenzt.contains(" " + $0 + " ") }) { return true }
-        if !wörter.isDisjoint(with: ["geschluckt", "verschluckt", "getrunken"]) &&
-            !wörter.isDisjoint(with: ["batterie", "batterien", "knopfzelle", "reiniger", "putzmittel",
+        if !wörter.isDisjoint(with: ["geschluckt", "verschluckt", "getrunken", "gegessen", "runtergeschluckt", "verschlucke", "verschluckte"]) &&
+            !wörter.isDisjoint(with: ["batterie", "batterien", "knopfzelle", "knopfzellen", "reiniger", "putzmittel",
                                       "waschmittel", "spulmittel", "chemikalien", "medikament", "medikamente"]) { return true }
         let fremd = !wörter.isDisjoint(with: ["fremder", "fremde", "unbekannter", "unbekannte", "fremden"])
         if fremd && wörter.contains("mich") && wörter.contains("treffen") { return true }
@@ -726,6 +755,82 @@ extension Lernsuche {
         private let zeichen: Character
         public var aufgabe: String { "\(a) \(zeichen) \(b)" }
 
+        /// Schreibweisen wie 1/2 und 12:30 sind ohne Kontext mehrdeutig.
+        /// Die Ganzzahldivision bleibt als ausdrücklich wählbarer Weg erhalten.
+        public enum Lesart: Equatable, Sendable {
+            case bruch, zeit
+        }
+        public let lesart: Lesart?
+
+        public var original: String {
+            switch lesart {
+            case .zeit: Matheatelier.Format.uhrzeit.zeigen(a * 60 + b)
+            case .bruch: "\(a)/\(b)"
+            case nil: aufgabe
+            }
+        }
+
+        public var andereFrage: String? {
+            switch lesart {
+            case .zeit: "Wie viele Minuten fehlen bis zur nächsten vollen Stunde?"
+            case .bruch: "Welchen Wert hat der Bruch? Schreibe eine genaue Kommazahl oder einen gleichwertigen Bruch."
+            case nil: nil
+            }
+        }
+
+        public var andereErklärung: String? {
+            switch lesart {
+            case .zeit:
+                let folge = Matheatelier.Format.uhrzeit.zeigen((a + 1) % 24 * 60)
+                return "Die Uhr zeigt \(original) Uhr. Nach \(60 - b) Minuten ist es \(folge) Uhr. Eine Stunde hat 60 Minuten."
+            case .bruch:
+                var x = a, y = b
+                while y > 0 { (x, y) = (y, x % y) }
+                let kurz = b / x == 1 ? String(a / x) : "\(a / x)/\(b / x)"
+                var text = "Der Nenner \(b) sagt, in wie viele gleiche Teile ein Ganzes geteilt ist. Der Zähler \(a) sagt, wie viele solcher Teile du nimmst."
+                if kurz != original { text += " Gekürzt ergibt das \(kurz)." }
+                var rest = a % b
+                if rest == 0 { return text }
+                var stellen = ""
+                // Höchstens neun Nachkommastellen für endliche Brüche mit Nenner bis 999.
+                for _ in 0..<9 where rest != 0 {
+                    rest *= 10
+                    stellen += String(rest / b)
+                    rest %= b
+                }
+                if rest == 0 { return text + " Als Kommazahl ist das \(a / b),\(stellen)." }
+                return text + " Die Nachkommastellen wiederholen sich. Mit \(kurz) bleibt der Wert genau."
+            case nil: return nil
+            }
+        }
+
+        /// nil kennzeichnet unlesbare Eingaben. Kein Runden von periodischen Brüchen.
+        public func andereAntwort(_ text: String) -> Bool? {
+            guard text.utf8.count <= 64, let lesart else { return nil }
+            if lesart == .zeit {
+                return Matheatelier.Format.zahl("Minuten").lesen(text).map { $0 == 60 - b }
+            }
+            let eingabe = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            func ziffern(_ t: Substring) -> Int? {
+                guard (1...12).contains(t.utf8.count), t.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
+                return Int(t)
+            }
+            if eingabe.contains("/") {
+                let teile = eingabe.split(separator: "/", omittingEmptySubsequences: false)
+                guard teile.count == 2,
+                      let oben = ziffern(teile[0].trimmingCharacters(in: .whitespaces)[...]),
+                      let unten = ziffern(teile[1].trimmingCharacters(in: .whitespaces)[...]),
+                      unten > 0 else { return nil }
+                return oben * b == unten * a
+            }
+            let teile = eingabe.split(omittingEmptySubsequences: false) { $0 == "," || $0 == "." }
+            guard (1...2).contains(teile.count), let ganz = ziffern(teile[0]) else { return nil }
+            if teile.count == 1 { return ganz * b == a }
+            guard let rest = ziffern(teile[1]) else { return nil }
+            let faktor = teile[1].reduce(1) { wert, _ in wert * 10 }
+            return ganz == a / b && rest * b == (a % b) * faktor
+        }
+
         fileprivate init?(_ text: String) {
             var rechnung = text.lowercased()
             for anfang in ["wie viel ist ", "was ist ", "wieviel ist "] where rechnung.hasPrefix(anfang) {
@@ -744,6 +849,14 @@ extension Lernsuche {
                   let a = Int(links), let b = Int(rechts) else { return nil }
             self.a = a
             self.b = b
+            if rechnung[i] == "/", b > 0 {
+                lesart = .bruch
+            } else if rechnung[i] == ":", a < 24, b < 60, links.count <= 2, rechts.count == 2,
+                      !rechnung.contains(where: \.isWhitespace) {
+                lesart = .zeit
+            } else {
+                lesart = nil
+            }
             switch rechnung[i] {
             case "+": zeichen = "+"
             case "-", "−": zeichen = "−"

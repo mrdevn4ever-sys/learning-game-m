@@ -1057,6 +1057,7 @@ private struct Sachbild: View {
             }
             Label(modell.gesucht, systemImage: "questionmark.diamond")
         }.padding(14).background(Color.indigo.opacity(0.09), in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("sach-skizze")
     }
 

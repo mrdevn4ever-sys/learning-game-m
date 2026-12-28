@@ -89,12 +89,17 @@ struct KontrasttafelView: View {
                     kachel(f).frame(width: 48)
                     Text(f.rawValue)
                     if f == farbe { Image(systemName: "checkmark") }
-                }.frame(minHeight: 44)
-            }.accessibilityAddTraits(f == farbe ? .isSelected : [])
+                }
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+                .buttonStyle(.bordered)
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(f == farbe ? .isSelected : [])
                 .accessibilityLabel(Text(f.zeichen + " · " + f.rawValue))
                 .accessibilityIdentifier("hell-farbe-" + f.zeichen)
         }
-        Text("Gewählt · " + farbe.rawValue).font(.headline)
+        Text("Gewählt · " + farbe.rawValue).font(.headline).accessibilityIdentifier("hell-auswahl")
         tafelbild(tafel.farben, name: "Mein Bild", änderbar: true)
         Button("Zurück um ein Feld oder eine Aktion") { senden(.zurück) }
             .disabled(!tafel.kannZurück).accessibilityIdentifier("hell-zurueck")

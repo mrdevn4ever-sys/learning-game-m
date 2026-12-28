@@ -35,6 +35,14 @@ extension Matheatelier.Format {
         case "Personen": ["person", "personen"]
         case "Kombinationen": ["kombination", "kombinationen"]
         case "Äpfel": ["apfel", "äpfel"]
+        case "Rappen": ["rappen", "rp.", "rp"]
+        case "Minuten": ["minuten", "minute", "min", "min."]
+        case "Kugeln": ["kugel", "kugeln"]
+        case "Stimmen": ["stimme", "stimmen"]
+        case "Kinder": ["kind", "kinder"]
+        case "Pakete": ["paket", "pakete"]
+        case "mm": ["mm", "millimeter"]
+        case "Sprünge": ["sprung", "sprünge"]
         default: []
         }
     }

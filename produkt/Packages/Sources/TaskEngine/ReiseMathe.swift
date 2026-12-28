@@ -86,6 +86,65 @@ public enum ReiseMathe {
     }
 
     public static func karte(stufe: Int, seed: UInt64) -> Reisekarte? {
+        daten(stufe: stufe, seed: seed)?.karte
+    }
+
+    /// Nur nach der bestätigten Wahl zeigen. Eine Abweichung ist beobachtbar,
+    /// die Ursache der Abweichung lässt sich daraus nicht ableiten.
+    public static func rückfrage(_ karte: Reisekarte, wahl: Int) -> String? {
+        let prefix = "ma-v1-\(karte.stufe)-"
+        guard karte.fach == .mathematik, karte.id.hasPrefix(prefix),
+              let seed = UInt64(karte.id.dropFirst(prefix.count)),
+              let satz = daten(stufe: karte.stufe, seed: seed), satz.karte == karte,
+              satz.werte.indices.contains(wahl), wahl != karte.richtig else { return nil }
+        let abstand = satz.werte[wahl] - satz.werte[karte.richtig]
+        let n = abs(abstand)
+        let einheit: String
+        switch satz.art {
+        case .uhr, .mittelwert: einheit = n == 1 ? " Minute" : " Minuten"
+        case .geld: einheit = " Rappen"
+        case .umfang: einheit = " Meter"
+        case .fläche: einheit = " Quadratmeter"
+        case .anteil: einheit = " Kilometer"
+        case .preise, .rabatt: einheit = " Franken"
+        default: einheit = ""
+        }
+        let blick: String
+        switch satz.art {
+        case .summe:
+            if karte.stufe <= 2 {
+                blick = n == 1 ? "Beginne bei der ersten Zahl. Der erste Schritt landet auf der nächsten Zahl." :
+                    "Lege beide Mengen mit Plättchen. Bilde immer zuerst einen vollen Zehner, wenn das geht."
+            } else {
+                blick = "Lege Einer unter Einer und Zehner unter Zehner. Wo entsteht ein neuer Zehner?"
+            }
+        case .differenz: blick = "Gehe von der kleineren Zahl zur grösseren. Wie viele Schritte machst du?"
+        case .enten: blick = "Streiche für jede weggeflogene Ente einen Punkt durch. Zähle nur die übrigen Punkte."
+        case .ergänzen: blick = "Setze deine Zahl in die Lücke. Landest du vor oder nach der Zielzahl?"
+        case .doppelt: blick = "Teile deine Wahl in zwei gleich grosse Gruppen. Hat jede so viele wie am Anfang?"
+        case .reihen: blick = "Zeichne für jeden Wagen einen Strich. Gehe je Strich um die Plätze eines Wagens weiter."
+        case .teilen: blick = "Stelle dir vor, jede Gruppe bekommt so viele Karten wie in deiner Wahl. Reichen alle Karten genau?"
+        case .uhr: blick = "Gehe von deiner Ankunftszeit um die Fahrtdauer zurück. Wo müsstest du starten?"
+        case .geld: blick = "Lege Preis und gewähltes Rückgeld zusammen. Vergleiche die Summe mit dem bezahlten Betrag."
+        case .umfang: blick = "Fahre einmal um das Rechteck. Wie oft kommst du an einer langen und an einer kurzen Seite vorbei?"
+        case .fläche: blick = "Zähle die Quadrate einer Reihe. Wie oft kommt diese Reihe vor?"
+        case .anteil: blick = "Teile die ganze Strecke zuerst durch den Nenner. Wie viele solcher Teile brauchst du?"
+        case .ausgleich: blick = "Setze deine Wahl ein. Vergleiche die beiden Summen links und rechts vom Gleichheitszeichen."
+        case .preise: blick = "Bestimme zuerst den Preis eines einzigen Heftes. Wie viele Hefte brauchst du?"
+        case .mittelwert: blick = "Nimm deine Zeit dreimal. Vergleiche das mit der Summe der drei Fahrzeiten."
+        case .rabatt: blick = "Ergänze deinen Preis um den Rabattbetrag. Ergibt das den ursprünglichen Preis?"
+        }
+        let ort = abstand > 0 ? "zu hoch" : "zu tief"
+        return "Deine Wahl liegt um \(n)\(einheit) \(ort). " + blick
+    }
+
+    private struct Kartendaten {
+        let karte: Reisekarte
+        let werte: [Int]
+        let art: Familie
+    }
+
+    private static func daten(stufe: Int, seed: UInt64) -> Kartendaten? {
         guard (1...6).contains(stufe) else { return nil }
         let plan = familien(stufe)
         let familie = plan[Int(seed % UInt64(plan.count))]
@@ -98,7 +157,7 @@ public enum ReiseMathe {
             _ frage: String, _ wert: Int, _ tipp: String, _ grund: String,
             schritt: Int = 1, bereich: ClosedRange<Int>? = nil,
             format: (Int) -> String = ReiseMathe.zahl
-        ) -> Reisekarte {
+        ) -> Kartendaten {
             let grenzen = bereich ?? 0...maximum
             var varianten: [Int] = []
             for abstand in [1, -1, 2, -2, 5, -5] {
@@ -110,9 +169,12 @@ public enum ReiseMathe {
             let position = folge.ziehe(0...2)
             var antworten = [format(a), format(b)]
             antworten.insert(format(wert), at: position)
-            return Reisekarte(id: "ma-v1-\(stufe)-\(seed)", fach: .mathematik,
+            var werte = [a, b]
+            werte.insert(wert, at: position)
+            let karte = Reisekarte(id: "ma-v1-\(stufe)-\(seed)", fach: .mathematik,
                               stufe: stufe, frage: frage, antworten: antworten,
                               richtig: position, tipp: tipp, grund: grund)
+            return Kartendaten(karte: karte, werte: werte, art: familie)
         }
 
         switch familie {
