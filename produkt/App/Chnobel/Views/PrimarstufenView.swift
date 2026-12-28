@@ -457,6 +457,17 @@ private struct Stufenfund: View {
                     Text("In einer anderen Situation").font(.subheadline.bold())
                     Text(s.wechsel)
                     Text(s.grenze).font(.callout)
+                    if let b = Deutschvertiefung.finden(s.code) {
+                        DisclosureGroup("Deutsch vertiefen · " + b.bereich) {
+                            Text(b.ziel).bold()
+                            Text(b.stoff)
+                            Text(b.auftrag)
+                            Text(b.stoff2)
+                            Text(b.wechsel)
+                            Text(b.grenze).font(.callout)
+                            Text("In den Lernstationen unter «Deutsch vertiefen» findest du Hilfen und einen Vergleich zu beiden Aufgaben.")
+                        }.accessibilityIdentifier("stufe-deutschpaar")
+                    }
                     if let b = Mathevertiefung.finden(s.code) {
                         DisclosureGroup("Mathe vertiefen · zwei weitere Aufgaben") {
                             Text(b.ziel).bold()

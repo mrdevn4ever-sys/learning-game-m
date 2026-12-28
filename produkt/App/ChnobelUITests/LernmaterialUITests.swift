@@ -1453,6 +1453,78 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("post-ende", app).exists)
     }
 
+    @MainActor func testDeutschpaarTrenntZweiHoerstueckeAuchBeimNeustart() {
+        let app = start()
+        tippe("lernreise-deutsch", app)
+        eingeben("station-suche", "D.1.A.1.a", app)
+        tippe("deutschpaar-katalog", app)
+        tippe("deutschpaar-D.1.A.1.a", app)
+        tippe("deutschpaar-start", app)
+        XCTAssertTrue(finde("deutschpaar-lesen", app).exists)
+        XCTAssertFalse(element("deutschpaar-vorlage", app).exists)
+        XCTAssertFalse(element("deutschpaar-wort", app).exists)
+        XCTAssertFalse(element("deutschpaar-vergleich", app).exists)
+        tippe("deutschpaar-lesen", app)
+        let erste = finde("deutschpaar-vorlage", app).label
+        XCTAssertFalse(erste.isEmpty)
+        tippe("deutschpaar-hilfe-1", app)
+        tippe("deutschpaar-laut", app)
+        XCTAssertFalse(element("deutschpaar-weg", app).exists)
+        tippe("deutschpaar-vergleich", app)
+        XCTAssertTrue(finde("deutschpaar-weg", app).exists)
+        tippe("deutschpaar-begründen", app)
+        tippe("deutschpaar-wechsel", app)
+        XCTAssertTrue(finde("deutschpaar-lesen", app).exists)
+        XCTAssertTrue(element("deutschpaar-vorlage", app).waitForNonExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertTrue(finde("deutschpaar-lesen", app).exists)
+        XCTAssertFalse(element("deutschpaar-vorlage", app).exists)
+        XCTAssertFalse(element("deutschpaar-weg", app).exists)
+        tippe("deutschpaar-lesen", app)
+        XCTAssertNotEqual(finde("deutschpaar-vorlage", app).label, erste)
+        tippe("deutschpaar-offen", app)
+        tippe("deutschpaar-vergleich", app)
+        XCTAssertFalse(element("deutschpaar-passend", app).exists)
+        tippe("deutschpaar-gelesen", app)
+        XCTAssertTrue(finde("deutschpaar-gespraech", app).exists)
+        tippe("deutschpaar-abschluss", app)
+        XCTAssertTrue(finde("deutschpaar-fertig", app).exists)
+    }
+
+    @MainActor func testDeutschpaarSuchtNurInDerOffenenVorlageUndLoeschtBeimWechsel() {
+        let app = start()
+        tippe("lernreise-deutsch", app)
+        eingeben("station-suche", "D.2.B.1.a", app)
+        tippe("deutschpaar-katalog", app)
+        tippe("deutschpaar-D.2.B.1.a", app)
+        tippe("deutschpaar-start", app)
+        let vorlage = finde("deutschpaar-vorlage", app).label
+        guard let wort = vorlage.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).first else {
+            XCTFail("Vorlage ohne Wörter")
+            return
+        }
+        tippe("deutschpaar-suche", app)
+        eingeben("deutschpaar-wort", String(wort), app)
+        XCTAssertTrue(finde("deutschpaar-fund", app).label.contains(String(wort)))
+        tippe("deutschpaar-leeren", app)
+        eingeben("deutschpaar-wort", "xyzxyzxyz", app)
+        XCTAssertTrue(finde("deutschpaar-ohne-fund", app).exists)
+        XCTAssertFalse(element("deutschpaar-weg", app).exists)
+        tippe("deutschpaar-papier", app)
+        tippe("deutschpaar-vergleich", app)
+        tippe("deutschpaar-passend", app)
+        tippe("deutschpaar-wechsel", app)
+        XCTAssertTrue(element("deutschpaar-ohne-fund", app).waitForNonExistence(timeout: 8))
+        XCTAssertNotEqual(finde("deutschpaar-vorlage", app).label, vorlage)
+        tippe("deutschpaar-suche", app)
+        XCTAssertTrue(finde("deutschpaar-wort", app).exists)
+        XCTAssertFalse(element("deutschpaar-leeren", app).exists)
+        XCTAssertFalse(element("deutschpaar-fund", app).exists)
+    }
+
     @MainActor func testDeutschHoertextBleibtBisZumMitlesenVerdeckt() {
         let app = start()
         tippe("lernreise-deutsch", app)

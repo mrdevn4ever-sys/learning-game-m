@@ -9,7 +9,7 @@ struct StationenView: View {
     let verfügbar: Bool
     var startcode: String? = nil
     var startkennung: Stationsjournal.Kennung? = nil
-    var startpaar: Mathejournal.Kennung? = nil
+    var startpaar: Paarjournal.Kennung? = nil
     @State private var paarcode: String?
     @State private var paare = false
     let senden: (Lernreise.Aktion) -> Void
@@ -45,6 +45,10 @@ struct StationenView: View {
     @Environment(\.scenePhase) private var phase
 
     private var journal: Stationsjournal { heft.stationen }
+    private var hatPaare: Bool { fach == .mathematik || fach == .deutsch }
+    private var paarjournal: Paarjournal { fach == .deutsch ? heft.deutschjournal : heft.mathejournal }
+    private var paartitel: String { fach == .deutsch ? "Deutsch vertiefen" : "Mathe vertiefen" }
+    private var paarID: String { fach == .deutsch ? "deutschpaar-" : "mathepaar-" }
     private var kanton: Reisekanton { heft.kanton }
 
     var body: some View {
@@ -58,10 +62,10 @@ struct StationenView: View {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse die Stationen und lade dein Heft erneut."))
                 } else if let themen {
-                    if fach == .mathematik, let c = paarcode,
+                    if hatPaare, let c = paarcode,
                        let s = themen.first(where: { $0.code == c }),
-                       let aufgaben = Mathevertiefung.finden(c) {
-                        MathepaarView(s: s, inhalt: aufgaben, journal: heft.mathejournal, k: kanton,
+                       let aufgaben = s.aufgabenpaar {
+                        AufgabenpaarView(s: s, inhalt: aufgaben, journal: paarjournal, k: kanton,
                                      senden: senden).id(c)
                     } else if themen.isEmpty {
                         Text("Die Lernstationen konnten nicht geladen werden. Die übrigen Aufgaben bleiben verfügbar.")
@@ -82,7 +86,7 @@ struct StationenView: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(paarcode == nil ? "Stationen" : "Zur Auswahl") {
                             if paarcode != nil { paarcode = nil } else { paare = false }
-                        }.accessibilityIdentifier("mathepaar-liste")
+                        }.accessibilityIdentifier(paarID + "liste")
                     }
                 } else if seite != nil {
                     ToolbarItem(placement: .confirmationAction) {
@@ -97,9 +101,9 @@ struct StationenView: View {
             let daten = await Task.detached(priority: .userInitiated) { Lernstation.angebot(ort, klasse, fach: bereich) }.value
             guard !Task.isCancelled, kanton == ort, heft.stufe == klasse, fach == bereich else { return }
             themen = daten
-            if let nr = startpaar, fach == .mathematik, nr.kanton == ort,
+            if let nr = startpaar, hatPaare, nr.kanton == ort,
                daten.contains(where: { $0.code == nr.code }),
-               heft.mathejournal.blatt(ort, nr.code)?.id == nr {
+               paarjournal.blatt(ort, nr.code)?.id == nr {
                 paare = true
                 paarcode = nr.code
             } else if let nr = startkennung {
@@ -271,7 +275,8 @@ struct StationenView: View {
         let liste = alle.filter { s in
             guard bereich.isEmpty || s.bereich == bereich else { return false }
             if s.enthält(suche) { return true }
-            guard paare, let b = Mathevertiefung.finden(s.code) else { return false }
+            guard paare, let b = s.aufgabenpaar else { return false }
+            if let d = b as? Deutschvertiefung, d.bereich.localizedStandardContains(suche) { return true }
             return [b.ziel, b.auftrag, b.wechsel].contains { $0.localizedStandardContains(suche) }
         }
         let gruppen = Set(alle.map(\.bereich)).sorted()
@@ -279,7 +284,7 @@ struct StationenView: View {
         return List {
             Section {
                 if paare {
-                    Text("Mathe vertiefen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text(paartitel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                     Text("Wähle zwei Aufgaben zum selben Thema. Nach einer Pause kannst du sie noch einmal lösen.")
                 } else if let s = journal.vorschlag(liste, kanton, jetzt: jetzt) {
                     Button {
@@ -304,22 +309,22 @@ struct StationenView: View {
                     Text("Alles").tag("")
                     ForEach(gruppen, id: \.self) { g in Text(g).tag(g) }
                 }
-                if fach == .mathematik && !paare {
+                if hatPaare && !paare {
                     Button {
                         sucht = false
                         paare = true
                     } label: {
-                        Label("Mathe vertiefen · \(liste.count) Aufgabenpaare", systemImage: "rectangle.stack")
+                        Label(paartitel + " · \(liste.count) Aufgabenpaare", systemImage: "rectangle.stack")
                             .frame(minHeight: 44)
-                    }.accessibilityIdentifier("mathepaar-katalog")
-                    let anzahl = liste.filter { heft.mathejournal.fällig(kanton, $0.code, jetzt: jetzt) }.count
+                    }.accessibilityIdentifier(paarID + "katalog")
+                    let anzahl = liste.filter { paarjournal.fällig(kanton, $0.code, jetzt: jetzt) }.count
                     if anzahl > 0 { Text("Nach der Pause wieder bereit · \(anzahl)") }
                 }
                 if !paare, liste.count == 1, let treffer = liste.first { rückblickknopf(treffer) }
                 if liste.isEmpty { Text("Kein Treffer. Versuche ein einzelnes Wort oder wähle «Alles».") }
             } header: { Text("\(kanton.rawValue) · \(heft.stufe). Klasse") }
             if paare {
-                Matheauswahl(liste: liste, journal: heft.mathejournal, k: kanton, jetzt: jetzt) {
+                Paarauswahl(liste: liste, journal: paarjournal, k: kanton, jetzt: jetzt) {
                     sucht = false
                     paarcode = $0
                 }
@@ -335,7 +340,7 @@ struct StationenView: View {
                     }
                 }
             }
-            if fach == .deutsch {
+            if fach == .deutsch && !paare {
                 Section("Eigene Wege") {
                     if let spur = Lesespur.für(heft.stufe) {
                         NavigationLink {
@@ -491,6 +496,7 @@ struct StationenView: View {
             if paare {
                 Section {
                     Text("Das Heft merkt sich deine Schritte, Hilfen und Einschätzungen. Deine Zeichnung und dein Text verschwinden beim Wechsel der Aufgabe oder beim Verlassen. Persönliche Angaben gehören hier nicht hinein.")
+                    if fach == .deutsch { Text("Bei Hörstücken bleiben Tonwunsch und Lesefassung im Heft. Deine Stimme wird nicht aufgenommen.") }
                 }
             } else {
                 Section {
@@ -1374,9 +1380,9 @@ private extension Stationsblatt {
 }
 
 @MainActor
-private struct Matheauswahl: View {
+private struct Paarauswahl: View {
     let liste: [Lernstation]
-    let journal: Mathejournal
+    let journal: Paarjournal
     let k: Reisekanton
     let jetzt: Int64
     let öffnen: (String) -> Void
@@ -1398,7 +1404,7 @@ private struct Matheauswahl: View {
         if !reihe.isEmpty {
             Section(titel) {
                 ForEach(reihe) { s in
-                    if let b = Mathevertiefung.finden(s.code) {
+                    if let b = s.aufgabenpaar {
                         Button { öffnen(s.code) } label: {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(b.ziel).font(.headline)
@@ -1409,7 +1415,7 @@ private struct Matheauswahl: View {
                                         Date(timeIntervalSince1970: TimeInterval(termin)).formatted(date: .abbreviated, time: .shortened))
                                 }
                             }.frame(minHeight: 44).padding(.vertical, 6)
-                        }.accessibilityIdentifier("mathepaar-" + s.code)
+                        }.accessibilityIdentifier((s.fach == .deutsch ? "deutschpaar-" : "mathepaar-") + s.code)
                     } else { Text("Aufgaben zu " + s.code + " konnten nicht geladen werden.") }
                 }
             }
@@ -1418,10 +1424,14 @@ private struct Matheauswahl: View {
 }
 
 @MainActor
-private struct MathepaarView: View {
+private struct AufgabenpaarView: View {
     let s: Lernstation
-    let inhalt: Mathevertiefung
-    let journal: Mathejournal
+    let inhalt: any Aufgabenpaar
+    let journal: Paarjournal
+    private var präfix: String { s.fach == .deutsch ? "deutschpaar-" : "mathepaar-" }
+    private func paarSchritt(_ id: Paarjournal.Kennung, _ zug: Paarjournal.Schritt) {
+        senden(s.fach == .deutsch ? .deutschpaarV1(id, zug) : .mathepaarV1(id, zug))
+    }
     let k: Reisekanton
     let senden: (Lernreise.Aktion) -> Void
     @AccessibilityFocusState private var fokus: String?
@@ -1447,7 +1457,13 @@ private struct MathepaarView: View {
                     if let neu, alt?.id.nummer == neu.id.nummer, (alt?.zweite == nil) == (neu.zweite == nil) {
                         let wahl = neu.aktuell.versuch != nil && (!neu.aktuell.verglichen ||
                             (neu.erste.blick != nil && neu.zweite == nil))
-                        ziel = wahl ? "wahl" : "text-\(neu.texte(inhalt).count - 1)"
+                        if alt?.aktuell.lesefassung == false && neu.aktuell.lesefassung {
+                            ziel = "vorlage"
+                        } else if alt?.aktuell.hörwunsch != neu.aktuell.hörwunsch {
+                            return
+                        } else {
+                            ziel = wahl ? "wahl" : "text-\(neu.texte(inhalt).count - 1)"
+                        }
                     }
                     proxy.scrollTo(ziel, anchor: .top)
                     fokus = ziel
@@ -1457,7 +1473,7 @@ private struct MathepaarView: View {
 
     @ViewBuilder private var einstieg: some View {
         if let alt = journal.letzter(k, s.code) {
-            Text("Beide Wege verglichen").font(.headline).accessibilityIdentifier("mathepaar-fertig")
+            Text("Beide Wege verglichen").font(.headline).accessibilityIdentifier(präfix + "fertig")
             Text(alt.rückblick)
             if let t = journal.termin(k, s.code, jetzt: Int64(Date().timeIntervalSince1970)) {
                 Text("Vorschlag für die nächste Übung ab " +
@@ -1467,18 +1483,24 @@ private struct MathepaarView: View {
         }
         Text("Zeige deinen Weg auf Papier, auf dem Bildschirm oder mit Worten. Du vergleichst ihn selbst. Es gibt keine Note.")
         Text("Das Heft behält deine Auswahl und die geöffneten Hilfen. Text und Zeichnung verschwinden beim Wechsel oder beim Verlassen.").font(.callout)
+        if s.hörtext {
+            Text("Du kannst das Stück hören oder zum Lesen öffnen. Das Heft merkt sich deine Wahl. Deine Stimme wird nicht aufgenommen.")
+        }
         Button(journal.letzter(k, s.code) == nil ? "Erste Aufgabe starten" : "Noch einmal üben") {
-            senden(.mathepaarV1(journal.nächste(k, s.code), .beginnen))
-        }.buttonStyle(.borderedProminent).accessibilityIdentifier("mathepaar-start")
+            paarSchritt(journal.nächste(k, s.code), .beginnen)
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier(präfix + "start")
     }
 
-    @ViewBuilder private func arbeit(_ b: Mathejournal.Blatt) -> some View {
+    @ViewBuilder private func arbeit(_ b: Paarjournal.Blatt) -> some View {
         let texte = b.texte(inhalt)
         let teil = b.aktuell
         let nummer = b.zweite == nil ? 1 : 2
         Text("Aufgabe \(nummer) von 2").font(.headline)
         ProgressView(value: Double(nummer - 1) + (teil.blick == nil ? 0 : 1), total: 2)
             .accessibilityLabel("Verglichene Aufgaben")
+        if let d = inhalt as? Deutschvertiefung {
+            vorlage(d, b).id(nummer)
+        }
         ForEach(Array(texte.enumerated()), id: \.offset) { i, t in
             let gespräch = b.zweite?.blick != nil && i == texte.count - 1
             let vergleich = teil.verglichen && i == teil.hilfen + 1
@@ -1488,22 +1510,52 @@ private struct MathepaarView: View {
                 Label(titel, systemImage: gespräch ? "bubble.left" : vergleich ? "arrow.left.arrow.right" : (i == 0 ? "pencil" : "lightbulb"))
                     .font(.headline)
                 Text(t).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(s.fach == .deutsch ? Deutschvertiefung.sprechfassung(t) : t)
             }.frame(maxWidth: .infinity, alignment: .leading).padding()
                 .background((vergleich ? Color.green : Color.blue).opacity(0.11), in: RoundedRectangle(cornerRadius: 18))
                 .accessibilityElement(children: .combine)
-                .accessibilityIdentifier(gespräch ? "mathepaar-gespraech" : vergleich ? "mathepaar-weg" : "mathepaar-text-\(i)")
+                .accessibilityIdentifier(präfix + (gespräch ? "gespraech" : vergleich ? "weg" : "text-\(i)"))
                 .accessibilityFocused($fokus, equals: "text-\(i)").id("text-\(i)")
         }
-        Zielton(text: texte.joined(separator: "\n"), fach: .mathematik, freigegeben: true,
-                kennung: "mathepaar-ton") {}
-        Matheentwurf(code: s.code, gesperrt: teil.verglichen).id(nummer)
-        entscheidung(b, teil)
+        Zielton(text: b.ton(inhalt), fach: s.fach, freigegeben: !s.hörtext || teil.hörwunsch,
+                kennung: präfix + "ton") { paarSchritt(b.id, .hörtextAnfragen) }
+            .id("ton-\(nummer)")
+        if !s.hörtext || teil.lesefassung || teil.hörwunsch {
+            Paarentwurf(s: s, gesperrt: teil.verglichen).id("idee-\(nummer)")
+            entscheidung(b, teil)
+        } else {
+            Text("Wähle «Vorlesen» oder öffne die Lesefassung. Danach kannst du eine Hilfe holen und deinen Weg vergleichen.")
+        }
     }
 
-    @ViewBuilder private func entscheidung(_ b: Mathejournal.Blatt, _ t: Mathejournal.Teil) -> some View {
+    @ViewBuilder private func vorlage(_ d: Deutschvertiefung, _ b: Paarjournal.Blatt) -> some View {
+        if let stück = b.vorlage(d) {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(d.hörstück ? "Lesefassung" : d.bereich, systemImage: "text.book.closed")
+                    .font(.headline).accessibilityAddTraits(.isHeader)
+                Text(stück).font(.title3).fixedSize(horizontal: false, vertical: true)
+                    .lineSpacing(5)
+                    .accessibilityLabel(Deutschvertiefung.sprechfassung(stück))
+                    .accessibilityIdentifier("deutschpaar-vorlage")
+                    .accessibilityFocused($fokus, equals: "vorlage")
+                    .id("vorlage")
+                WortfundView(stück: stück)
+                if let feld = Wortwechsel(d, zweite: b.zweite != nil) {
+                    WortwechselView(feld: feld, verglichen: b.aktuell.verglichen)
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding()
+                .background(Color.secondary.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+        } else {
+            Label("Hörstück", systemImage: "ear").font(.headline)
+            Text("Lies zuerst die Aufgabe. Mit «Vorlesen» hörst du die Aufgabe und das Stück. Du kannst es auch lesen.")
+            knopf("Lesefassung öffnen", "lesen", b.id, .lesefassung)
+        }
+    }
+
+    @ViewBuilder private func entscheidung(_ b: Paarjournal.Blatt, _ t: Paarjournal.Teil) -> some View {
         if let blick = t.blick {
             Text(blick.titel).font(.headline).accessibilityFocused($fokus, equals: "wahl").id("wahl")
-            Text(blick.impuls)
+            Text(blick.anregung(s.fach))
             if b.zweite == nil {
                 Text("Dein Entwurf verschwindet bei der nächsten Aufgabe.").font(.callout)
                 knopf("Zur zweiten Aufgabe", "wechsel", b.id, .wechseln)
@@ -1527,29 +1579,104 @@ private struct MathepaarView: View {
                       "hilfe-\(t.hilfen + 1)", b.id, .hilfe)
             }
             Text("Wie hast du es versucht?").font(.headline)
-            knopf(Mathejournal.Versuch.aufgeschrieben.titel, "papier", b.id, .versuch(.aufgeschrieben))
-            knopf(Mathejournal.Versuch.erklärt.titel, "laut", b.id, .versuch(.erklärt))
-            knopf(Mathejournal.Versuch.offen.titel, "offen", b.id, .versuch(.offen))
+            knopf(Paarjournal.Versuch.aufgeschrieben.titel, "papier", b.id, .versuch(.aufgeschrieben))
+            knopf(Paarjournal.Versuch.erklärt.titel, "laut", b.id, .versuch(.erklärt))
+            knopf(Paarjournal.Versuch.offen.titel, "offen", b.id, .versuch(.offen))
         }
     }
 
-    private func knopf(_ titel: String, _ name: String, _ id: Mathejournal.Kennung,
-                       _ schritt: Mathejournal.Schritt) -> some View {
-        Button { senden(.mathepaarV1(id, schritt)) } label: {
+    private func knopf(_ titel: String, _ name: String, _ id: Paarjournal.Kennung,
+                       _ schritt: Paarjournal.Schritt) -> some View {
+        Button { paarSchritt(id, schritt) } label: {
             Text(titel).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: 44)
-        }.accessibilityIdentifier("mathepaar-" + name)
+        }.accessibilityIdentifier(präfix + name)
     }
 }
 
 @MainActor
-private struct Matheentwurf: View {
-    let code: String
+private struct Paarentwurf: View {
+    let s: Lernstation
     let gesperrt: Bool
     @State private var notiz = Lernnotiz()
     var body: some View {
-        DisclosureGroup("Mit einem Werkzeug ausprobieren") {
-            MathematerialView(code: code)
+        if s.fach == .mathematik {
+            DisclosureGroup("Mit einem Werkzeug ausprobieren") {
+                MathematerialView(code: s.code)
+            }
         }
         Lernentwurf(notiz: $notiz, mitSchreibknopf: false, schreibgeschützt: gesperrt)
+    }
+}
+
+@MainActor
+private struct WortfundView: View {
+    let stück: String
+    @State private var anfrage = ""
+    @State private var offen = false
+    @Environment(\.scenePhase) private var phase
+    @FocusState private var schreibt: Bool
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $offen) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Die Suche zeigt dir die erste Stelle. Ob deine Antwort passt, besprichst du selbst. Deine Suche wird nicht gespeichert.")
+                    .font(.callout)
+                TextField("Wort oder Wortfolge", text: $anfrage)
+                    .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .focused($schreibt).textFieldStyle(.roundedBorder)
+                    .submitLabel(.search).onSubmit { schreibt = false }
+                    .accessibilityIdentifier("deutschpaar-wort")
+                switch Wortfund.suchen(anfrage, in: stück) {
+                case .leer:
+                    Text("Tippe ein Wort aus dem Text ein.")
+                case .zuLang:
+                    Text("Wähle einen kürzeren Ausschnitt mit höchstens 120 Zeichen.")
+                case .nichtGefunden:
+                    Text("Diese Wortfolge finde ich hier nicht. Suche mit einem einzelnen ganzen Wort und achte auf ä, ö und ü.")
+                        .accessibilityIdentifier("deutschpaar-ohne-fund")
+                case .gefunden(let fund):
+                    Text(fund.anzahl == 1 ? "Einmal gefunden" : "\(fund.anzahl) Mal gefunden")
+                        .font(.headline).accessibilityIdentifier("deutschpaar-anzahl")
+                    Text("\(fund.davor)\(Text(fund.stelle).bold().underline())\(fund.danach)")
+                        .accessibilityLabel("Erste Fundstelle · " + fund.stelle)
+                        .accessibilityIdentifier("deutschpaar-fund")
+                }
+                if !anfrage.isEmpty {
+                    Button("Suche löschen") { anfrage = ""; schreibt = false }
+                        .accessibilityIdentifier("deutschpaar-leeren")
+                }
+            }.padding(.vertical, 8)
+        } label: {
+            Text("Wörter in diesem Text finden").accessibilityIdentifier("deutschpaar-suche")
+        }
+            .onChange(of: phase) { if phase != .active { anfrage = ""; schreibt = false } }
+            .onChange(of: offen) { if !offen { anfrage = ""; schreibt = false } }
+    }
+}
+
+@MainActor
+private struct WortwechselView: View {
+    let feld: Wortwechsel
+    let verglichen: Bool
+    @State private var entwurf: String?
+
+    var body: some View {
+        let text = Binding<String>(get: { entwurf ?? feld.start }, set: { entwurf = String($0.prefix(160)) })
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Ändere den Satz", systemImage: "pencil.line").font(.headline)
+            TextField("Deine Fassung", text: text, axis: .vertical)
+                .textFieldStyle(.roundedBorder).autocorrectionDisabled()
+                .textInputAutocapitalization(.never).disabled(verglichen)
+                .accessibilityIdentifier("deutschpaar-bearbeiten")
+            if let hinweis = feld.rückmeldung(text.wrappedValue, verglichen: verglichen) {
+                Text(hinweis.rawValue).accessibilityIdentifier("deutschpaar-bearbeitungshinweis")
+            } else {
+                Text("Halte den Finger auf ein Wort, um es auszuwählen. Die Zeile bleibt nur bis zum Wechsel oder Verlassen.").font(.callout)
+                if let entwurf, entwurf != feld.start {
+                    Button("Ausgangssatz wiederherstellen") { self.entwurf = nil }
+                        .accessibilityIdentifier("deutschpaar-zuruecksetzen")
+                }
+            }
+        }.padding(.vertical, 6)
     }
 }

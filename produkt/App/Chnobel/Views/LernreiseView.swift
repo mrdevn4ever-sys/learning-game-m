@@ -361,7 +361,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .ziel, .station, .mathepaar, .labor: einstieg = stelle
+        case .ziel, .station, .deutschpaar, .mathepaar, .labor: einstieg = stelle
         }
     }
 
@@ -376,6 +376,9 @@ struct LernreiseView: View {
         case .ziel(let id):
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                          startkennung: id) { senden($0, aus: stelle) }
+        case .deutschpaar(let id):
+            StationenView(fach: .deutsch, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                          startpaar: id) { senden($0, aus: stelle) }
         case .mathepaar(let id):
             StationenView(fach: .mathematik, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startpaar: id) { senden($0, aus: stelle) }
@@ -844,6 +847,23 @@ struct LernreiseView: View {
                         Text(e.bericht)
                     }
                 }
+            }
+            if !heft.deutschjournal.einträge.isEmpty {
+                DisclosureGroup("Deutsch vertiefen · \(heft.deutschjournal.einträge.count) Aufgabenpaare") {
+                    Text("Die letzten 20 abgeschlossenen Paare. Die Einschätzungen stammen vom Kind. Die Tonanfrage sagt nichts über Wiedergabe oder Hörverstehen aus. Textsuche, freie Notizen und Zeichnungen bleiben ausserhalb des Journals. Die Auswahl «Lernstationen» im Bericht enthält diese Paare.")
+                    ForEach(Array(heft.deutschjournal.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
+                        if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
+                        if let b = Deutschvertiefung.finden(e.blatt.id.code) {
+                            Text(b.ziel).bold()
+                            Text(e.rückblick)
+                            Text(b.stoff2)
+                            Text(b.wechsel)
+                            Text("Zum Besprechen").font(.headline)
+                            Text(b.rueckfrage)
+                            Text(b.grenze).font(.callout)
+                        }
+                    }
+                }.accessibilityIdentifier("eltern-deutschpaar")
             }
             if !heft.mathejournal.einträge.isEmpty {
                 DisclosureGroup("Mathe vertiefen · \(heft.mathejournal.einträge.count) Aufgabenpaare") {

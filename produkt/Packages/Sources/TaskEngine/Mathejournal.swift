@@ -1,6 +1,9 @@
 /// Zwei offene Aufträge. Im Journal landen nur feste Entscheidungen.
 /// Jede Aktion muss zur Ausgabe, zum Versuch und zum aktuellen Schritt passen.
-public struct Mathejournal: Equatable, Sendable {
+public struct Paarjournal: Equatable, Sendable {
+    public let fach: Reisefach
+    init(fach: Reisefach = .mathematik) { self.fach = fach }
+
     public struct Kennung: Equatable, Codable, Sendable {
         public let kanton: Reisekanton
         public let code: String
@@ -29,6 +32,16 @@ public struct Mathejournal: Equatable, Sendable {
             case .gelesen: "Ich habe mir den Weg angesehen."
             }
         }
+        public func anregung(_ fach: Reisefach) -> String {
+            guard fach == .deutsch else { return impuls }
+            switch self {
+            case .passend: return "Erkläre deine Idee noch einmal mit anderen Worten."
+            case .verstehen: return "Was sollst du tun? Sage es in einem kurzen Satz."
+            case .ausführen: return "Zeige die schwierige Stelle. Probiere dort einen anderen Anfang."
+            case .begründen: return "Nenne eine Stelle oder ein Beispiel, das zu deiner Idee passt. Beginne mit «Ich denke das, weil …»."
+            case .gelesen: return "Wähle ein wichtiges Wort aus. Was fällt dir dazu ein?"
+            }
+        }
         public var impuls: String {
             switch self {
             case .passend: "Zeige denselben Gedanken noch auf eine andere Art."
@@ -41,10 +54,13 @@ public struct Mathejournal: Equatable, Sendable {
     }
 
     public enum Schritt: Codable, Equatable, Sendable {
+        case hörtextAnfragen, lesefassung
         case beginnen, hilfe, versuch(Versuch), ändern, vergleichen, einschätzen(Blick), wechseln, abschliessen
     }
 
     public struct Teil: Equatable, Sendable {
+        public fileprivate(set) var hörwunsch = false
+        public fileprivate(set) var lesefassung = false
         public fileprivate(set) var hilfen = 0
         public fileprivate(set) var versuch: Versuch?
         public fileprivate(set) var verglichen = false
@@ -56,8 +72,18 @@ public struct Mathejournal: Equatable, Sendable {
                                       [.passend, .verstehen, .ausführen, .begründen]
         }
 
-        fileprivate mutating func anwenden(_ zug: Schritt) -> Bool {
-            guard blick == nil else { return false }
+        fileprivate mutating func anwenden(_ zug: Schritt, hörstück: Bool) -> Bool {
+            if zug == .hörtextAnfragen {
+                guard hörstück, !hörwunsch else { return false }
+                hörwunsch = true
+                return true
+            }
+            if zug == .lesefassung {
+                guard hörstück, !lesefassung else { return false }
+                lesefassung = true
+                return true
+            }
+            guard blick == nil, !hörstück || hörwunsch || lesefassung else { return false }
             switch zug {
             case .hilfe where hilfen < 2 && versuch == nil: hilfen += 1
             case .versuch(let w) where versuch == nil: versuch = w
@@ -71,7 +97,9 @@ public struct Mathejournal: Equatable, Sendable {
 
         fileprivate var selbständig: Bool { hilfen == 0 && blick == .passend }
         fileprivate var text: String {
-            "Hilfen \(hilfen) · \(versuch?.titel ?? "") \(blick?.titel ?? "")"
+            let ton = hörwunsch ? "Ton angefragt · " : ""
+            let lesen = lesefassung ? "Lesefassung geöffnet · " : ""
+            return ton + lesen + "Hilfen \(hilfen) · \(versuch?.titel ?? "") \(blick?.titel ?? "")"
         }
     }
 
@@ -89,16 +117,36 @@ public struct Mathejournal: Equatable, Sendable {
             return teil + " · Hilfen \(aktuell.hilfen) von 2"
         }
 
-        /// Nur momentan sichtbares Material, auch für Vorlesen und VoiceOver.
-        public func texte(_ b: Mathevertiefung) -> [String] {
+        public func vorlage(_ b: Deutschvertiefung) -> String? {
+            guard id.code == b.code, !b.hörstück || aktuell.lesefassung else { return nil }
+            return b.vorlage(zweite: zweite != nil)
+        }
+
+        /// Der verdeckte Hörtext ist nur für die ausdrückliche Vorleseaktion bestimmt.
+        public func ton(_ b: any Aufgabenpaar) -> String {
+            guard id.code == b.code else { return "" }
+            var teile = texte(b)
+            if let d = b as? Deutschvertiefung {
+                teile.insert(d.vorlage(zweite: zweite != nil), at: 1)
+                return Deutschvertiefung.sprechfassung(teile.joined(separator: "\n"))
+            }
+            return teile.joined(separator: "\n")
+        }
+
+        /// Die Vorlage hat bei Hörstücken eine eigene, ausdrückliche Freigabe.
+        public func texte(_ b: any Aufgabenpaar) -> [String] {
             guard id.code == b.code else { return [] }
+            let sprache = b as? Deutschvertiefung
+            let fach = sprache == nil ? Reisefach.mathematik : .deutsch
             var t = [zweite == nil ? b.auftrag : b.wechsel]
             if aktuell.hilfen >= 1 {
-                t.append(zweite == nil ? b.tipp : (erste.blick?.impuls ?? "") + "\n" + b.bruecke)
+                t.append(zweite == nil ? b.tipp : (erste.blick?.anregung(fach) ?? "") + "\n" + b.bruecke)
             }
             if aktuell.hilfen >= 2 {
-                t.append(zweite == nil ? b.schritt :
-                    "Suche einen ähnlichen Schritt im ersten Beispiel. Was ist jetzt anders?\n" + b.auftrag + "\n" + b.schritt + "\n" + b.weg)
+                var beispiel = ["Suche einen ähnlichen Schritt im ersten Beispiel. Was ist jetzt anders?"]
+                if let d = sprache, !d.hörstück || erste.lesefassung { beispiel.append(d.stoff) }
+                beispiel += [b.auftrag, b.schritt, b.weg]
+                t.append(zweite == nil ? b.schritt : beispiel.joined(separator: "\n"))
             }
             if aktuell.verglichen {
                 let weg = aktuell.hilfen == 2 ? b.weg : b.schritt + "\n" + b.weg
@@ -156,9 +204,9 @@ public struct Mathejournal: Equatable, Sendable {
 
     mutating func anwenden(_ id: Kennung, _ zug: Schritt, kanton: Reisekanton, klasse: Int, zeit: Int64) -> Bool {
         let c = id.code
-        guard id.kanton == kanton, c.utf8.count <= 64, Mathevertiefung.finden(c) != nil,
-              let s = Lernstation.finden(c), s.fach == .mathematik, s.klasse == klasse,
-              s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(.mathematik),
+        guard id.kanton == kanton, c.utf8.count <= 64,
+              let s = Lernstation.finden(c), s.fach == fach, s.klasse == klasse, s.aufgabenpaar != nil,
+              s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(fach),
               id == nächste(kanton, c) else { return false }
         let ort = Ort(kanton, c)
         let neu = Kennung(kanton: kanton, code: c, nummer: id.nummer, stand: id.stand + 1)
@@ -189,10 +237,10 @@ public struct Mathejournal: Equatable, Sendable {
             return true
         default:
             if var zweite = b.zweite {
-                guard zweite.anwenden(zug) else { return false }
+                guard zweite.anwenden(zug, hörstück: s.hörtext) else { return false }
                 b.zweite = zweite
             } else {
-                guard b.erste.anwenden(zug) else { return false }
+                guard b.erste.anwenden(zug, hörstück: s.hörtext) else { return false }
             }
         }
         b.id = neu
@@ -200,3 +248,6 @@ public struct Mathejournal: Equatable, Sendable {
         return true
     }
 }
+
+// Vorhandene Aufrufer und die gespeicherten Fälle von mathepaarV1 behalten ihre Namen.
+public typealias Mathejournal = Paarjournal
