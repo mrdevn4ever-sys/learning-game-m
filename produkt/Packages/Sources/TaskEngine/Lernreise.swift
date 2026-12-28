@@ -11,6 +11,8 @@ public struct Lernreise: Equatable, Sendable {
         public let tonAngefordert: Bool
         public let kartenstimme: Kartenstimme
         public let zeit: Int64
+        // Beim Abspielen abgeleitet. Im Journal steht weiterhin nur der Schritt.
+        fileprivate(set) var anzeigeSchritt = 0
         public var passt: Bool { wahl == karte.richtig }
     }
 
@@ -20,6 +22,8 @@ public struct Lernreise: Equatable, Sendable {
         public let karten: [Reisekarte]
         public let wiederholung: Bool
         public let nummer: Int
+        // Die erste Anzeige der aktuellen Karte überdauert eine Pause.
+        fileprivate(set) var anzeigeSchritt = 0
         public fileprivate(set) var index = 0
         public fileprivate(set) var wahl: Int?
         public fileprivate(set) var tipp = false
@@ -59,6 +63,7 @@ public struct Lernreise: Equatable, Sendable {
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
+        case ausflugV1(Reisekanton, Int, Int, Ausflug.Schritt)
         case kompass(String)
         // Eigene Aktionskennung, damit alte v1-Runden dieselben Karten behalten.
         case klassenmathe
@@ -88,6 +93,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var runde: Runde?
     public private(set) var verlauf = [Antwort]()
     public private(set) var kapitelnotizen = [Kapitelnotiz]()
+    public private(set) var album = Reisealbum()
     public private(set) var bildheft = Bildheft()
     public private(set) var tagesheft = Tagesheft()
     public private(set) var freiheft = Freiheft()
@@ -184,7 +190,8 @@ public struct Lernreise: Equatable, Sendable {
                   && $0.antworten.indices.contains($0.richtig) }) else { return false }
         let sortiert = karten.enumerated().map { mischen($0.element, platz: $0.offset) }
         rundenZahl += 1
-        runde = Runde(kanton: kanton, stufe: stufe, karten: sortiert, wiederholung: wiederholung, nummer: rundenZahl)
+        runde = Runde(kanton: kanton, stufe: stufe, karten: sortiert, wiederholung: wiederholung,
+                      nummer: rundenZahl, anzeigeSchritt: schritte.count)
         return true
     }
 
@@ -207,6 +214,10 @@ public struct Lernreise: Equatable, Sendable {
         case .medienlaborV1(let id, let nr, let schritt):
             guard runde == nil, laborjournal.anwenden(id, ort: kanton, klasse: stufe, nummer: nr,
                                                       schritt: schritt, zeit: zeit) else { return false }
+        case .ausflugV1(let ort, let klasse, let revision, let schritt):
+            guard runde == nil, ort == kanton, klasse == stufe,
+                  album.anwenden(schritt, kanton: kanton, klasse: stufe, stand: revision, zeit: zeit)
+                else { return false }
         case .bildwegV1(let ort, let klasse, let revision, let zug):
             guard runde == nil, ort == kanton, klasse == stufe,
                   bildheft.anwenden(zug, revision: revision, ort: .init(ort, klasse), zeit: zeit)
@@ -327,6 +338,7 @@ public struct Lernreise: Equatable, Sendable {
                     guard aktuell.abgabe != nil else { return false }
                 }
                 aktuell.index += 1
+                aktuell.anzeigeSchritt = schritte.count
                 aktuell.wahl = nil
                 aktuell.tipp = false
                 aktuell.ton = false
@@ -348,7 +360,8 @@ public struct Lernreise: Equatable, Sendable {
                 case .prüfen:
                     guard let wahl = aktuell.wahl else { return false }
                     let antwort = Antwort(karte: karte, kanton: kanton, wahl: wahl, mitTipp: aktuell.tipp,
-                                          tonAngefordert: aktuell.ton, kartenstimme: aktuell.kartenstimme, zeit: zeit)
+                                          tonAngefordert: aktuell.ton, kartenstimme: aktuell.kartenstimme,
+                                          zeit: zeit, anzeigeSchritt: aktuell.anzeigeSchritt)
                     aktuell.antworten.append(antwort)
                     verlauf.append(antwort)
                 default: return false

@@ -41,6 +41,8 @@ struct LernreiseView: View {
 
     let profil: Reiseprofil
     let auftrag: Auftrag
+    var reisewunsch: Reiseweg? = nil
+    @State private var ausflug = false
     @State private var verdeckt = false
     private var sitzung: Buchfreigabe.Sitzung? {
         if case .lesen(let wert, _, _) = auftrag { return wert }
@@ -278,7 +280,7 @@ struct LernreiseView: View {
                 }
                 Button("Behalten", role: .cancel) {}
             } message: {
-                Text("Alle Fächer, Pausen, Antworten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
+                Text("Alle Fächer, Pausen, Antworten, Ausflüge, Reiseseiten, Tagesziele, Übungswege, Bildrunden, Plättchenwege, Übungstermine und Kapitelangaben der Lernreise dieses Bildprofils werden gelöscht. Das Hausaufgabenblatt, das Schreibheft, das Forscherheft, die anderen Heftseiten und externe Berichte bleiben erhalten.")
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {
@@ -331,6 +333,7 @@ struct LernreiseView: View {
         case .runde(let n): ändern(.fortsetzen(n))
         case .tag: tagesziel = true
         case .bild: bilder = true
+        case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
         case .ziel, .station, .labor: einstieg = stelle
@@ -366,6 +369,14 @@ struct LernreiseView: View {
 
     private var bildseiten: some View {
         fortsetzung
+            .sheet(isPresented: $ausflug) {
+                Luzernfahrt(heft: heft, wunsch: reisewunsch, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                            stimme: stimmenID != nil, tonfehler: wiedergabeFehlt, lesen: vorlesen, stoppen: stoppen) { aktion in
+                    guard phase == .active, ausflug, !beschäftigt else { return }
+                    stoppen()
+                    ändern(aktion)
+                }
+            }
             .sheet(isPresented: $bilder) {
                 BildwegView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
                     guard phase == .active, bilder, !beschäftigt else { return }
@@ -474,6 +485,18 @@ struct LernreiseView: View {
         }
     }
 
+    private var reiseknopf: some View {
+        let offen = heft.album.offen(heft.kanton, heft.stufe) != nil
+        let buch = !heft.album.seiten(heft.kanton, heft.stufe).isEmpty
+        return Button {
+            stoppen()
+            ausflug = true
+        } label: {
+            Label(offen ? "Weiter nach Luzern" : buch ? "Meine Reiseseiten · Luzern" : "Mit Zug oder Schiff nach Luzern",
+                  systemImage: "map").font(.headline).frame(minHeight: 44)
+        }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-ausflug")
+    }
+
     private var zielknopf: some View {
         Button {
             stoppen()
@@ -500,6 +523,7 @@ struct LernreiseView: View {
                 .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
                 .disabled(beschäftigt || phase != .active)
             zielknopf
+            reiseknopf
             Button {
                 stoppen()
                 bilder = true
@@ -700,6 +724,15 @@ struct LernreiseView: View {
             Text("Dieses Reisebuch schliesst nach einer Minute und beim Verlassen der App.")
                 .font(.callout)
             FamilienzieleView(heft: heft)
+            if !heft.album.ausflüge.isEmpty {
+                DisclosureGroup("Nach Luzern · bestätigte Wahlen") {
+                    Text("Die Halte und Zeiten gehören zum Spiel. Eine gespeicherte Reise ist keine Leistungsstufe.")
+                    ForEach(Array(heft.album.ausflüge.compactMap(\.bericht).suffix(20).reversed().enumerated()),
+                            id: \.offset) { _, eintrag in
+                        Text(eintrag).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
             Bildbericht(heft: heft.bildheft)
             FragequellenView()
             BildquellenView()
@@ -754,7 +787,7 @@ struct LernreiseView: View {
             }
             Divider()
             Label("Für Erwachsene", systemImage: "lock.fill").font(.headline)
-            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
+            Text("Export und Löschung brauchen eine neue Gerätefreigabe. Der Bericht enthält bestätigte Antworten, bei den Ausflügen auch Tipps und gespeicherte Reiseseiten, bei den Spielkarten auch Vorlesewünsche und gemeldete Tonstarts. Für Tagesziele nennt er Aufträge, geöffnete Beispiele, Zeiten und eigene Angaben. Bei Kurzaufgaben enthält er die Aufgabe, Vergleichsergebnisse, Hilfestufen, Vorlesewünsche, eigene Angaben und die geöffneten Rückfragen mit bestätigter Wahl oder noch offenem oder übersprungenem Stand. Die eingegebenen Wörter und Zahlen bleiben draussen. Er enthält Antworten aus den Lernstationen, dort geöffnete zweite Vergleiche und eigene Einschätzungen, Angaben zu Vermutungen ohne die Texte, erste und letzte Planvergleiche und letzte freiwillige Angaben aus Sportstationen, Einträge zu Wortkarten und Nachrichten, bestätigte Wahlen in Bildrunden mit Hilfe und Vorlesewunsch, Antworten aus dem Medienlabor und den Übungswegen mit Eingabeart und Hilfen, Plättchenbilder mit Eingabeart und selbst eingetragene Kapitelangaben mit Datum und Hilfen sowie die offenen Übungstermine. Bei Musik enthält er Angaben zu gestarteten Beispielen, Rhythmuswahl und Rastervergleich. Beim Gestalten nennt er ausgewählte Werkideen, Änderungen, Einschätzungen und Vergleiche, auch noch offene Brückenpläne. Profilnamen, freie Skizzen, vollständige Bildraster und Aufnahmen sind nicht enthalten. Externe Kopien bleiben nach einer Löschung auf dem iPad erhalten.")
                 .font(.body)
             if !heft.verlauf.isEmpty || !heft.stationen.belege.isEmpty || !heft.sprache.einträge.isEmpty || !heft.laborjournal.belege.isEmpty || !heft.zieljournal.belege.isEmpty || !heft.kapitelnotizen.isEmpty || !heft.legeeinträge.isEmpty || !heft.alleVormerkungen.isEmpty {
                 Button("Bericht sichern") { geschützt(.exportieren) }
@@ -1483,5 +1516,305 @@ private struct Weiterwahl: View {
         .accessibilityLabel(stelle.titel + ". " + stelle.hinweis)
         .accessibilityHint("An dieser Stelle weitermachen.")
         .accessibilityIdentifier(kennung)
+    }
+}
+
+/// Die Kinderseite bleibt von der geschützten Erwachsenenansicht getrennt.
+/// Nur abgeschlossene und ausdrücklich übernommene Seiten kommen ins Album.
+@MainActor
+private struct Luzernfahrt: View {
+    let heft: Lernreise
+    let wunsch: Reiseweg?
+    let beschäftigt, verfügbar, stimme, tonfehler: Bool
+    let lesen: (String) -> Void
+    let stoppen: () -> Void
+    let senden: (Lernreise.Aktion) -> Void
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.dynamicTypeSize) private var grösse
+    @State private var seite: Int?
+    @AccessibilityFocusState private var fokus: Ziel?
+    private enum Ziel: Hashable { case kopf, hilfe, ergebnis, ort, eintrag }
+    private var blatt: Ausflug? { heft.album.offen(heft.kanton, heft.stufe) }
+    private var seiten: [Ausflug] { heft.album.seiten(heft.kanton, heft.stufe) }
+    private var rückblick: Ausflug? { seiten.first { $0.nummer == seite } }
+    private var ziel: Ziel {
+        if !verfügbar || rückblick != nil { return .kopf }
+        if blatt?.ort != nil { return .eintrag }
+        if blatt?.vorgemerkt != nil { return .ort }
+        if blatt?.fahrt?.halt?.bestätigt == true { return .ergebnis }
+        if blatt?.fahrt?.halt?.hilfe == true { return .hilfe }
+        return .kopf
+    }
+    private var titel: String {
+        if !verfügbar { return "Bitte öffne die Lernreise erneut." }
+        if let rückblick { return rückblick.seitentitel }
+        if let f = blatt?.fahrt { return "\(f.weg.name) · Halt \(f.position + 1) von 3" }
+        return blatt?.angekommen == true ? "Willkommen in Luzern!" : "Meine Reise nach Luzern"
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("ausflug-titel").id(Ziel.kopf)
+                            .accessibilityFocused($fokus, equals: .kopf)
+                        if !verfügbar {
+                            Text("Der letzte Schritt konnte nicht bestätigt werden.")
+                        } else if let rückblick {
+                            buchseite(rückblick)
+                        } else if let f = blatt?.fahrt, let h = f.halt {
+                            unterwegs(f, h)
+                        } else {
+                            übersicht
+                        }
+                    }
+                    .disabled(beschäftigt || !verfügbar || phase != .active)
+                    .frame(maxWidth: 720, alignment: .leading).padding(20)
+                    .frame(maxWidth: .infinity)
+                }
+                .onChange(of: ziel) {
+                    scroll.scrollTo(ziel, anchor: ziel == .kopf ? .top : .center)
+                    fokus = ziel
+                }
+                .onChange(of: titel) {
+                    scroll.scrollTo(Ziel.kopf, anchor: .top)
+                    fokus = .kopf
+                }
+                .onChange(of: blatt?.nummer) { alt, neu in
+                    if let alt, neu == nil, seiten.contains(where: { $0.nummer == alt }) { seite = alt }
+                }
+                .onChange(of: seite) {
+                    stoppen()
+                    scroll.scrollTo(Ziel.kopf, anchor: .top)
+                    fokus = .kopf
+                }
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .fontDesign(.rounded).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(blatt == nil ? "Schliessen" : "Pause") {
+                        stoppen()
+                        schliessen()
+                    }.disabled(beschäftigt).accessibilityIdentifier("ausflug-schliessen")
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Stopp", action: stoppen).accessibilityLabel("Vorlesen stoppen")
+                        .accessibilityIdentifier("ausflug-stopp")
+                }
+            }
+        }
+        .interactiveDismissDisabled(beschäftigt)
+        .privacySensitive().opacity(phase == .active ? 1 : 0)
+        .accessibilityHidden(phase != .active)
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onDisappear { stoppen() }
+    }
+
+    private func zug(_ schritt: Ausflug.Schritt) {
+        guard verfügbar, !beschäftigt, phase == .active else { return }
+        senden(.ausflugV1(heft.kanton, heft.stufe, heft.album.revision, schritt))
+    }
+
+    private func symbol(_ weg: Ausflug.Weg) -> Reiseweg { weg == .zug ? .zug : .schiff }
+
+    @ViewBuilder private func ton(_ text: String) -> some View {
+        if stimme {
+            Button { stoppen(); lesen(text) } label: {
+                Label("Vorlesen", systemImage: "speaker.wave.2").frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("ausflug-vorlesen")
+        }
+        if !stimme || tonfehler {
+            Text("Der Ton ist gerade nicht verfügbar. Du kannst alles hier mitlesen.")
+                .font(.callout).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func wahl(_ text: String, bild: String, aktiv: Bool, id: String,
+                      aktion: @escaping () -> Void) -> some View {
+        Button(action: aktion) {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: bild).font(.title2)
+                Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: aktiv ? "checkmark.circle.fill" : "circle")
+            }
+            .padding(12).frame(minHeight: 52).contentShape(Rectangle())
+            .background(.background, in: RoundedRectangle(cornerRadius: 15))
+            .overlay {
+                RoundedRectangle(cornerRadius: 15)
+                    .strokeBorder(aktiv ? Color.accentColor : Color.secondary.opacity(0.35), lineWidth: aktiv ? 3 : 1)
+            }
+        }
+        .multilineTextAlignment(.leading).buttonStyle(.plain).accessibilityLabel(Text(text))
+        .accessibilityAddTraits(aktiv ? .isSelected : []).accessibilityIdentifier(id)
+    }
+
+    private var wege: [Ausflug.Weg] { wunsch == .schiff ? [.schiff, .zug] : [.zug, .schiff] }
+
+    @ViewBuilder private var übersicht: some View {
+        let info = "Wähle den Zug oder das Schiff. Drei Halte führen nach Luzern. Jeder Weg zählt, auch mit Tipp. Die Fahrpläne gehören zum Spiel."
+        LuzernPanorama(weg: blatt?.vorgemerkt.map { symbol($0) } ?? wunsch)
+            .aspectRatio(2.65, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 18))
+            .accessibilityHidden(true)
+        if let blatt, blatt.angekommen {
+            ankunft(blatt)
+        } else {
+            Text(info)
+            ton(info)
+        }
+        ForEach(wege, id: \.self) { weg in
+            let f = blatt?.fahrten.first { $0.weg == weg }
+            if f?.fertig != true {
+                let prefix = f != nil ? "Weiter mit dem " : (blatt?.angekommen == true ? "Auch mit dem " : "Mit dem ")
+                let orte = Fahrplan.karten(weg, klasse: heft.stufe).map(\.ort).joined(separator: " · ")
+                Button { zug(.fahren(weg)) } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(prefix + weg.name, systemImage: symbol(weg).symbol).font(.title3.bold())
+                        Text(orte).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    }.frame(maxWidth: .infinity, minHeight: 50, alignment: .leading).padding(8)
+                }
+                .buttonStyle(.bordered).multilineTextAlignment(.leading)
+                .accessibilityIdentifier("ausflug-fahren-" + weg.rawValue)
+            }
+        }
+        if let blatt, !blatt.angekommen, blatt.fahrten.contains(where: \.fertig) {
+            Text("Ein Weg ist geschafft. Bring den anderen zu Ende, dann kannst du beide vergleichen.")
+        }
+        if !seiten.isEmpty {
+            Text("Mein Reisebuch").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            ForEach(seiten, id: \.nummer) { s in
+                Button { seite = s.nummer } label: {
+                    Label("Seite \(s.nummer) · " + s.seitentitel, systemImage: "book")
+                        .frame(minHeight: 46).multilineTextAlignment(.leading)
+                }.buttonStyle(.bordered).accessibilityIdentifier("ausflug-seite-\(s.nummer)")
+            }
+        }
+    }
+
+    @ViewBuilder private func ankunft(_ a: Ausflug) -> some View {
+        let info = a.fahrten.count == 1
+            ? "Willst du diesen Weg eintragen oder zuerst auch den anderen ausprobieren?"
+            : "Beide Wege führen nach Luzern. Welchen nimmst du in dein Buch?"
+        Text(info).font(.headline)
+        ton(info + " " + a.fahrten.map { $0.weg.name }.joined(separator: ", ") +
+            ". " + a.ortswahl.map(\.name).joined(separator: ", ") + ". " + (a.ort?.idee ?? ""))
+        ForEach(a.fahrten, id: \.weg) { f in
+            wahl("Den " + f.weg.name + " ins Buch nehmen", bild: symbol(f.weg).symbol,
+                 aktiv: a.vorgemerkt == f.weg, id: "ausflug-merken-" + f.weg.rawValue) {
+                zug(.vormerken(f.weg))
+            }
+        }
+        if a.vorgemerkt != nil {
+            Text("Was möchtest du in Luzern entdecken?").font(.headline).id(Ziel.ort)
+                .accessibilityFocused($fokus, equals: .ort)
+            ForEach(a.ortswahl, id: \.self) { ort in
+                wahl(ort.name, bild: "mappin", aktiv: a.ort == ort, id: "ausflug-ort-" + ort.rawValue) {
+                    zug(.ort(ort))
+                }
+            }
+            if let ort = a.ort {
+                Text(a.seitentitel).font(.headline).id(Ziel.eintrag)
+                    .accessibilityFocused($fokus, equals: .eintrag)
+                Text(ort.idee)
+                Button("Seite ins Reisebuch eintragen") { zug(.eintragen) }
+                    .buttonStyle(.borderedProminent).controlSize(.large)
+                    .accessibilityIdentifier("ausflug-eintragen")
+            }
+        }
+    }
+
+    @ViewBuilder private func unterwegs(_ f: Ausflug.Fahrt, _ h: Ausflug.Halt) -> some View {
+        strecke(f)
+        Text(h.aufgabe.frage).font(.title3.weight(.medium))
+            .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("ausflug-frage")
+        ton(h.lesetext)
+        if h.hilfe {
+            Label(h.aufgabe.tipp, systemImage: "lightbulb.fill")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("ausflug-hilfe").id(Ziel.hilfe)
+                .accessibilityFocused($fokus, equals: .hilfe)
+        } else if !h.bestätigt {
+            Button("Tipp öffnen") { zug(.tipp) }.buttonStyle(.bordered).controlSize(.large)
+                .accessibilityIdentifier("ausflug-tipp")
+        }
+        ForEach(h.aufgabe.antworten.indices, id: \.self) { i in
+            wahl(h.aufgabe.antworten[i], bild: "\(i + 1).circle", aktiv: h.wahl == i, id: "ausflug-wahl-\(i)") {
+                zug(.wählen(i))
+            }
+            .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
+            .disabled(h.bestätigt)
+        }
+        if let text = h.rückmeldung {
+            Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("ausflug-antwort").id(Ziel.ergebnis)
+                .accessibilityFocused($fokus, equals: .ergebnis)
+            Button(f.position == 2 ? "In Luzern ankommen" : "Zum nächsten Halt") { zug(.weiter) }
+                .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
+                .accessibilityIdentifier("ausflug-weiter")
+        } else {
+            Button("Wahl prüfen") { zug(.prüfen) }
+                .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
+                .disabled(h.wahl == nil).accessibilityIdentifier("ausflug-pruefen")
+        }
+        Button("Zur Karte · Weg wechseln") { zug(.zurKarte) }
+            .buttonStyle(.bordered).controlSize(.large).accessibilityIdentifier("ausflug-karte")
+    }
+
+    private func strecke(_ f: Ausflug.Fahrt) -> some View {
+        let verlauf = f.halte.map { $0.aufgabe.ort }.joined(separator: ", dann ")
+        let jetzt = f.halt.map { ". Jetzt in " + $0.aufgabe.ort } ?? ". Angekommen"
+        let reihe = grösse.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) :
+            AnyLayout(HStackLayout(alignment: .top, spacing: 5))
+        return reihe {
+            ForEach(f.halte.indices, id: \.self) { i in
+                if i > 0 {
+                    Image(systemName: grösse.isAccessibilitySize ? "arrow.down" : "arrow.right")
+                        .foregroundStyle(.secondary)
+                }
+                let hier = i == f.position
+                VStack(spacing: 5) {
+                    Image(systemName: hier ? symbol(f.weg).symbol : i < f.position ? "checkmark.circle" : "circle")
+                        .font(.title2)
+                    Text(f.halte[i].aufgabe.ort).font(.callout.weight(hier ? .bold : .regular))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            }
+        }
+        .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 16))
+        .accessibilityElement(children: .ignore).accessibilityLabel("Spielroute. " + verlauf + jetzt)
+    }
+
+    @ViewBuilder private func buchseite(_ a: Ausflug) -> some View {
+        if let f = a.buchfahrt, let ort = a.ort {
+            LuzernPanorama(weg: symbol(f.weg)).aspectRatio(2.65, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 18)).accessibilityHidden(true)
+            Label("Seite \(a.nummer) · Mein Reisebuch", systemImage: "bookmark.fill").font(.headline)
+                .accessibilityIdentifier("ausflug-buch")
+            strecke(f)
+            Text(ort.idee).font(.title3)
+            ton(a.seitentitel + ". " + ort.idee)
+            Button("Alle Reisen zeigen") { seite = nil }.buttonStyle(.borderedProminent)
+                .controlSize(.large).accessibilityIdentifier("ausflug-alle")
+            ForEach(f.halte.indices, id: \.self) { i in
+                let h = f.halte[i]
+                if let w = h.wahl, let antwort = h.rückmeldung {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(h.aufgabe.ort).font(.headline)
+                        Text(h.aufgabe.frage)
+                        Text("Meine Wahl · " + h.aufgabe.antworten[w])
+                        if h.hilfe { Label(h.aufgabe.tipp, systemImage: "lightbulb.fill") }
+                        Text(antwort)
+                        Button("Halt \(i + 1) vorlesen") { stoppen(); lesen(h.lesetext) }
+                            .buttonStyle(.bordered).controlSize(.large).disabled(!stimme)
+                    }.padding().frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 15))
+                }
+            }
+        }
     }
 }

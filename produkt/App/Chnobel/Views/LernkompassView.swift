@@ -67,7 +67,7 @@ struct LernkompassView: View {
         case .mitTipp:
             return jung ? "Deine Wahl hat mit Tipp gepasst. Magst du es nochmals versuchen?" : "Bei der letzten passenden Wahl war der Kartentipp offen. Probiere es noch einmal. Der Tipp bleibt erreichbar."
         case .nachAbstand:
-            return jung ? "Zeit für eine kleine Wiederholung." : "Nach der Geräteuhr liegt die letzte Antwort eine Weile zurück. Erinnerst du dich noch an den Weg?"
+            return jung ? "Zeit für eine kleine Wiederholung." : "Nach der Geräteuhr ist es Zeit für eine Wiederholung. Erinnerst du dich noch an den Weg?"
         }
     }
 

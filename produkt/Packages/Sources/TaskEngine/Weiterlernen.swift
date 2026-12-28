@@ -6,6 +6,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case runde(Int)
         case tag(Tagesheft.Kennung)
         case bild(Int)
+        case ausflug(Int)
         case ziel(Zielkennung)
         case frei(Freiheft.Kennung)
         case jahr(Jahresmappe.Kennung)
@@ -23,6 +24,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         switch weg {
         case .runde(let n): "runde-\(n)"
         case .tag(let k): "tag-\(k.nummer)"
+        case .ausflug(let n): "ausflug-\(n)"
         case .bild(let n): "bild-\(kanton.rawValue)-\(klasse)-\(n)"
         case .ziel(let k): "ziel-\(k.ziel)-\(k.teil.rawValue)-\(k.nummer)"
         case .frei(let k): "frei-" + k.id
@@ -37,6 +39,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
 /// beim Abspielen desselben Journals und wird nie separat geschrieben.
 enum Unterbruch: Hashable, Sendable {
     case runde(Int), tag(Reisekanton, Int), bild(Reisekanton, Int)
+    case ausflug(Reisekanton, Int)
     case ziel(Zielkennung), frei(Reisekanton, String), jahr(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
 }
@@ -61,6 +64,10 @@ extension Lernreise {
                 stand + Self.wahltext(b.tipp, b.wahl, b.abgabe != nil))
         case .fortsetzen(let n):
             unterbrüche[.runde(n)] = nil
+        case .ausflugV1(let ort, let klasse, _, _):
+            unterbrüche[.ausflug(ort, klasse)] = album.offen(ort, klasse).map {
+                stelle(.ausflug($0.nummer), "Meine Reise nach Luzern", $0.hinweis)
+            }
         case .bildwegV1(let ort, let klasse, _, _):
             let key = Unterbruch.bild(ort, klasse)
             guard let b = bildheft.runde(.init(ort, klasse)), !b.fertig else {

@@ -222,6 +222,44 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("modul-anschluss", app).exists)
     }
 
+    @MainActor func testTagesvorschlagSetztEigenesBlattDesselbenZielsNachNeustartFort() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-teil-einstieg", app)
+        let einstieg = finde("ziel-frage", app).label
+        tippe("ziel-schliessen", app)
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Bern"].waitForExistence(timeout: 8))
+        app.buttons["Bern"].tap()
+        XCTAssertTrue(element("weiter-zuletzt", app).waitForNonExistence(timeout: 8))
+        übungsweg(app)
+        XCTAssertTrue(finde("ziel-anderer-kanton-einstieg", app).label.contains("Luzern"))
+        tippe("ziel-teil-üben", app)
+        let übung = finde("ziel-frage", app).label
+        XCTAssertNotEqual(übung, einstieg)
+        tippe("ziel-tipp", app)
+        let tipp = finde("ziel-hilfe-1", app).label
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-ziele", app)
+        tippe("ziel-heute", app)
+        tippe("ziel-start", app)
+        XCTAssertEqual(finde("ziel-frage", app).label, übung)
+        XCTAssertEqual(finde("ziel-hilfe-1", app).label, tipp)
+        tippe("ziel-schliessen", app)
+        tippe("lernreise-kanton", app)
+        XCTAssertTrue(app.buttons["Luzern"].waitForExistence(timeout: 8))
+        app.buttons["Luzern"].tap()
+        tippe("lernreise-ziele", app)
+        tippe("ziel-heute", app)
+        XCTAssertTrue(finde("ziel-anderer-kanton-üben", app).label.contains("Bern"))
+        tippe("ziel-start", app)
+        XCTAssertEqual(finde("ziel-frage", app).label, einstieg)
+        XCTAssertFalse(element("ziel-hilfe-1", app).exists)
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+    }
+
     @MainActor func testWeiterOffenerUebungsteilBleibtInSeinemKanton() {
         let app = start()
         übungsweg(app)

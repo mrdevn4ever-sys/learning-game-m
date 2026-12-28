@@ -45,6 +45,47 @@ final class LernreiseUITests: XCTestCase {
         button.tap()
     }
 
+    @MainActor func testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch() {
+        let app = start()
+        tap("lernreise-ausflug", app)
+        for weg in ["zug", "schiff"] {
+            tap("ausflug-fahren-" + weg, app)
+            for i in 0..<3 {
+                if weg == "zug" { tap("ausflug-tipp", app) }
+                tap("ausflug-wahl-0", app)
+                if weg == "zug" && i == 0 {
+                    XCTAssertTrue(app.buttons["ausflug-pruefen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
+                    app.terminate()
+                    app.launch()
+                    tap("weiterlernen", app)
+                    tap("weiter-zuletzt", app)
+                    XCTAssertTrue(app.staticTexts["ausflug-hilfe"].waitForExistence(timeout: 8))
+                    XCTAssertTrue(app.buttons["ausflug-wahl-0"].isSelected)
+                    XCTAssertFalse(app.staticTexts["ausflug-antwort"].exists)
+                }
+                tap("ausflug-pruefen", app)
+                XCTAssertTrue(app.staticTexts["ausflug-antwort"].waitForExistence(timeout: 8))
+                tap("ausflug-weiter", app)
+            }
+            tap("ausflug-merken-" + weg, app)
+            for ort in ["brücke", "see", "turm"] {
+                XCTAssertTrue(app.buttons["ausflug-ort-" + ort].waitForExistence(timeout: 8))
+            }
+        }
+        tap("ausflug-merken-zug", app)
+        tap("ausflug-ort-see", app)
+        tap("ausflug-eintragen", app)
+        XCTAssertTrue(app.staticTexts["ausflug-buch"].waitForExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        tap("weiterlernen", app)
+        tap("lernreise-ausflug", app)
+        tap("ausflug-seite-1", app)
+        XCTAssertTrue(app.staticTexts["ausflug-buch"].waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts["ausflug-titel"].label, "Mit dem Zug nach Luzern · Seeufer")
+        XCTAssertFalse(app.buttons["ausflug-eintragen"].exists)
+    }
+
     @MainActor func testLernreiseRetainsUnconfirmedAnswerAcrossRestart() {
         let app = start()
         tap("lernreise-fach-mathematik", app)

@@ -30,7 +30,8 @@ public extension Lernreise {
             "Tipp und Vorlesewunsch beziehen sich auf diese einzelne Abgabe."
         ]
         let freie = kurzberichte
-        if bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
+        let reisen = album.ausflüge.compactMap(\.bericht)
+        if reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && sprache.einträge.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -55,6 +56,11 @@ public extension Lernreise {
                 zeilen.append("Vorlesen angefordert.")
                 zeilen.append(a.kartenstimme.bericht)
             }
+        }
+        if !reisen.isEmpty {
+            zeilen += ["", "Nach Luzern · Spielpläne und bestätigte Wahlen",
+                       "Die Halte und Zeiten sind erfunden. Alle Wege und Orte stehen auch mit Hilfe offen."]
+            zeilen += reisen
         }
         if !bildheft.einträge.isEmpty {
             zeilen += ["", "Bilder entdecken · bestätigte Wahlen"]

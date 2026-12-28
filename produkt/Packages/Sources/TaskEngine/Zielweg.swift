@@ -423,7 +423,7 @@ public struct Zieljournal: Equatable, Sendable {
     }
 
     public func empfehlung(_ id: String, jetzt: Int64, uhrUnsicher: Bool = false,
-                           fortsetzen: Bool = true) -> Empfehlung {
+                           fortsetzen: Bool = true, kanton: Reisekanton? = nil) -> Empfehlung {
         let spur = spur(id)
         let anker = spur.anker
         let zuverlässig = !uhrUnsicher && (1...253_402_300_799).contains(jetzt)
@@ -440,7 +440,12 @@ public struct Zieljournal: Equatable, Sendable {
             Empfehlung(teil: teil, grund: text, fällig: fällig,
                        zeitOffen: anker != nil && termin == nil, ab: termin)
         }
-        if fortsetzen, let teil = Zielweg.Teil.allCases.first(where: { spur.offen[$0] != nil }) {
+        // Der Übungstermin gehört weiter zum Ziel. Fortsetzen lässt sich
+        // im gewählten Kanton nur ein dort begonnenes Blatt.
+        if fortsetzen, let teil = Zielweg.Teil.allCases.first(where: { teil in
+            guard let versuch = spur.offen[teil] else { return false }
+            return kanton == nil || versuch.kanton == kanton
+        }) {
             return vorschlag(teil, "Hier hast du schon angefangen. Deine geöffneten Hilfen bleiben erhalten.")
         }
         guard let letzte = spur.letzte else {
@@ -497,15 +502,20 @@ public extension Zieljournal {
     func tagesziel(_ angebot: [Zielweg], jetzt: Int64,
                    modul: [Lernreise.Antwort] = [], uhrUnsicher: Bool = false,
                    kanton: Reisekanton? = nil) -> Vorschlag? {
-        let vorschläge = angebot.map { weg in
-            let wahl = empfehlung(weg.id, jetzt: jetzt, uhrUnsicher: uhrUnsicher)
-            return Vorschlag(weg: weg, wahl: wahl, hinweis: wahl.grund)
+        var vorschläge = [Vorschlag]()
+        for weg in angebot {
+            let wahl = empfehlung(weg.id, jetzt: jetzt, uhrUnsicher: uhrUnsicher, kanton: kanton)
+            // Die eigene Rückfrage bleibt auch neben einem neuen Versuch
+            // desselben Teils im anderen Kanton erreichbar.
+            if let kanton, let frage = fortsetzen(weg.id, kanton: kanton) {
+                let direkt = Empfehlung(teil: frage.teil, grund: "Zu diesem Ziel hast du noch eine Zusatzfrage offen.",
+                                        fällig: wahl.fällig, zeitOffen: wahl.zeitOffen, ab: wahl.ab)
+                return Vorschlag(weg: weg, wahl: direkt, hinweis: direkt.grund)
+            }
+            if let kanton, let ort = spur(weg.id).offen[wahl.teil]?.kanton, ort != kanton { continue }
+            vorschläge.append(Vorschlag(weg: weg, wahl: wahl, hinweis: wahl.grund))
         }
-        if let kanton, let treffer = vorschläge.first(where: { fortsetzen($0.id, kanton: kanton) != nil }) {
-            return Vorschlag(weg: treffer.weg, wahl: treffer.wahl,
-                             hinweis: "Zu diesem Ziel hast du noch eine Zusatzfrage offen.")
-        }
-        if let offen = vorschläge.first(where: { !spur($0.id).offen.isEmpty }) { return offen }
+        if let offen = vorschläge.first(where: { spur($0.id).offen[$0.wahl.teil] != nil }) { return offen }
         if let fällig = vorschläge.filter({ $0.wahl.fällig }).min(by: { ($0.wahl.ab ?? 0) < ($1.wahl.ab ?? 0) }) {
             return fällig
         }

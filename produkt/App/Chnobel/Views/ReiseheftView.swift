@@ -163,7 +163,9 @@ struct ReiseheftView: View {
             .navigationDestination(for: Station.self) { station in
                 Group {
                     switch station {
-                    case .lernreise: LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen))
+                    case .lernreise:
+                        LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen),
+                                      reisewunsch: bookmark.weg)
                     case .rechnen: Phase0RootView(profile: profile)
                     case .lesen: LeseprobeView(profileID: profile.rawValue)
                     case .schreiben: SchreibblattView()

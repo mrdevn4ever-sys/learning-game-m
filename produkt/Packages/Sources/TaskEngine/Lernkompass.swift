@@ -24,9 +24,12 @@ public struct Lernkompass: Equatable, Sendable {
         public let mitTipp: Int
         public let mitVorlesewunsch: Int
         public let begegnung: Begegnung
-        /// Gerätezeit in Sekunden. nil bei unklarer Zeit oder ohne Vorgänger.
+        /// Sekunden von der vorigen Abgabe bis zur ersten Anzeige dieser Karte.
+        /// nil bei unklarer Zeit, überlappenden Versuchen oder ohne Vorgänger.
         public let abstand: Int64?
         public let intervallInTagen: Int?
+        /// Ein frühes Üben lässt den schon geplanten Termin bestehen.
+        public let fälligAb: Int64?
         public let fällig: Bool
     }
 
@@ -83,16 +86,22 @@ public struct Lernkompass: Equatable, Sendable {
     /// Bei einem Uhrenrücksprung beginnt ein neuer Zeitabschnitt. Alte
     /// Antworten bleiben sichtbar, liefern aber keinen zeitlichen Vergleich.
     static func zeitbeginn(_ heft: Lernreise, jetzt: Int64, unsicher: Bool) -> Int {
-        guard !unsicher, (1...253_402_300_799).contains(jetzt) else { return heft.verlauf.count }
-        var abgaben = 0, beginn = 0
+        zeitabschnitt(heft, jetzt: jetzt, unsicher: unsicher).abgabe
+    }
+
+    private static func zeitabschnitt(_ heft: Lernreise, jetzt: Int64, unsicher: Bool)
+        -> (abgabe: Int, schritt: Int) {
+        let unbekannt = (heft.verlauf.count, heft.schritte.count)
+        guard !unsicher, (1...253_402_300_799).contains(jetzt) else { return unbekannt }
+        var abgaben = 0, beginn = (0, 0)
         var vorher: Int64 = 0
-        for schritt in heft.schritte {
-            if schritt.zeit < vorher { beginn = abgaben }
+        for (index, schritt) in heft.schritte.enumerated() {
+            if schritt.zeit < vorher { beginn = (abgaben, index) }
             if schritt.aktion == .prüfen { abgaben += 1 }
-            if schritt.zeit == 0 { beginn = abgaben }
+            if schritt.zeit == 0 { beginn = (abgaben, index + 1) }
             vorher = schritt.zeit
         }
-        return vorher > jetzt || abgaben != heft.verlauf.count ? heft.verlauf.count : beginn
+        return vorher > jetzt || abgaben != heft.verlauf.count ? unbekannt : beginn
     }
 
     private struct Folge {
@@ -104,10 +113,11 @@ public struct Lernkompass: Equatable, Sendable {
         var zeit: Int64?
         var abstand: Int64?
         var intervall = 0
+        var termin: Int64?
         var position = 0
         var hilferunden = 0
 
-        mutating func ergänzen(_ a: Lernreise.Antwort, index: Int, zeitAb: Int) {
+        mutating func ergänzen(_ a: Lernreise.Antwort, index: Int, zeitAb: Int, anzeige: Int64?) {
             let neu = fragen.insert(a.karte.frage).inserted
             begegnung = abgaben == 0 ? .ersteFrage : (neu ? .andereFrage : .gleicheFrage)
             abgaben += 1
@@ -115,15 +125,24 @@ public struct Lernkompass: Equatable, Sendable {
             if a.mitTipp { tipps += 1 }
             else { ohneTipp = a }
             if a.tonAngefordert { ton += 1 }
-            abstand = index >= zeitAb ? zeit.map { a.zeit - $0 } : nil
+            if let zeit, let anzeige, anzeige >= zeit { abstand = anzeige - zeit }
+            else { abstand = nil }
             zeit = index >= zeitAb ? a.zeit : nil
             let üben = !a.passt || a.mitTipp
-            if üben || abstand == nil || hilferunden > 0 {
+            // Der Termin hängt von der ersten Anzeige ab. Weder frühes Üben
+            // noch spätes Bestätigen einer offenen Karte verschiebt ihn.
+            let nachPause = termin.map { (anzeige ?? 0) >= $0 } ?? false
+            if zeit == nil {
                 intervall = 0
-            } else if neu, let abstand, abstand >= Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag {
-                // Eine vertraute Frage verlängert die Frist auch dann nicht,
-                // wenn die Antwortpositionen neu gemischt wurden.
-                intervall = min(intervall + 1, Lernkompass.abstände.count - 1)
+                termin = nil
+            } else if üben || termin == nil || nachPause {
+                if üben || termin == nil || hilferunden > 0 {
+                    intervall = 0
+                } else if neu {
+                    intervall = min(intervall + 1, Lernkompass.abstände.count - 1)
+                }
+                let nächster = a.zeit + Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag
+                termin = nächster <= 253_402_300_799 ? nächster : nil
             }
             hilferunden = üben ? hilferunden + 1 : 0
             letzte = a
@@ -132,17 +151,17 @@ public struct Lernkompass: Equatable, Sendable {
 
         func stand(_ lektion: Lernlektion, jetzt: Int64) -> Thema? {
             guard let letzte else { return nil }
-            let tage = zeit == nil ? nil : Lernkompass.abstände[intervall]
-            let fällig = zeit.map { jetzt - $0 >= Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag } ?? false
+            let tage = termin == nil ? nil : Lernkompass.abstände[intervall]
+            let fällig = termin.map { jetzt >= $0 } ?? false
             return Thema(lektion: lektion, letzte: letzte, letzteOhneKartentipp: ohneTipp, abgaben: abgaben,
                          verschiedeneFragen: fragen.count, passendeWahlen: passend,
                          mitTipp: tipps, mitVorlesewunsch: ton, begegnung: begegnung,
-                         abstand: abstand, intervallInTagen: tage, fällig: fällig)
+                         abstand: abstand, intervallInTagen: tage, fälligAb: termin, fällig: fällig)
         }
     }
 
     public init(heft: Lernreise, jetzt: Int64 = Int64(Date().timeIntervalSince1970), uhrUnsicher: Bool = false) {
-        let beginn = Self.zeitbeginn(heft, jetzt: jetzt, unsicher: uhrUnsicher)
+        let beginn = Self.zeitabschnitt(heft, jetzt: jetzt, unsicher: uhrUnsicher)
         let fächer = heft.fächer
         var folgen = [String: Folge]()
         var zuletzt = [Reisefach: Int]()
@@ -156,7 +175,9 @@ public struct Lernkompass: Equatable, Sendable {
                 guard Self.festeIDs.contains(k.id) else { continue }
                 id = k.id
             }
-            folgen[id, default: Folge()].ergänzen(a, index: index, zeitAb: beginn)
+            let anzeige = a.anzeigeSchritt >= beginn.schritt && heft.schritte.indices.contains(a.anzeigeSchritt)
+                ? heft.schritte[a.anzeigeSchritt].zeit : nil
+            folgen[id, default: Folge()].ergänzen(a, index: index, zeitAb: beginn.abgabe, anzeige: anzeige)
         }
 
         let lektionen = fächer.flatMap {
@@ -165,7 +186,7 @@ public struct Lernkompass: Equatable, Sendable {
         let stand = lektionen.compactMap { folgen[$0.id]?.stand($0, jetzt: jetzt) }
         themen = stand
         zeitUnklar = stand.contains { $0.intervallInTagen == nil }
-        guard heft.runde == nil else { vorschlag = nil; return }
+        guard heft.runde == nil, heft.legeweg == nil else { vorschlag = nil; return }
 
         // Eine offene Seite darf nie durch eine Empfehlung verdrängt werden.
         if let pause = heft.pausen.last(where: { $0.kanton == heft.kanton && $0.stufe == heft.stufe }),
@@ -186,8 +207,7 @@ public struct Lernkompass: Equatable, Sendable {
             if folge.hilferunden == 1 && folge.position < (offen?.1 ?? Int.max) {
                 offen = (thema, folge.position)
             }
-            if thema.fällig, let tage = thema.intervallInTagen {
-                let termin = thema.letzte.zeit + Int64(tage) * Self.tag
+            if thema.fällig, let termin = thema.fälligAb {
                 if termin < (fällig?.1 ?? Int64.max) { fällig = (thema, termin) }
             }
         }

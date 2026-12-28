@@ -116,22 +116,13 @@ struct ZielwegeView: View {
         return ort
     }
 
-    private func tagesziel(_ alle: [Zielweg], jetzt: Int64) -> Zieljournal.Vorschlag? {
-        let auswahl = alle.filter { weg in
-            if journal.fortsetzen(weg.id, kanton: heft.kanton) != nil { return true }
-            let teil = journal.empfehlung(weg.id, jetzt: jetzt).teil
-            return andererKanton(weg.id, teil) == nil
-        }
-        return journal.tagesziel(auswahl, jetzt: jetzt, modul: heft.verlauf, kanton: heft.kanton)
-    }
-
     private func übersicht(_ alle: [Zielweg], jetzt: Int64) -> some View {
         let wege = alle.filter { weg in
             (fach == nil || fach == weg.fach) && (sucht.isEmpty || weg.titel.localizedCaseInsensitiveContains(sucht)
                 || weg.fach.titel.localizedCaseInsensitiveContains(sucht))
         }
-        let heute = tagesziel(wege, jetzt: jetzt)
-        let fällig = wege.filter { journal.empfehlung($0.id, jetzt: jetzt).fällig }
+        let heute = journal.tagesziel(wege, jetzt: jetzt, modul: heft.verlauf, kanton: heft.kanton)
+        let fällig = wege.filter { journal.empfehlung($0.id, jetzt: jetzt, kanton: heft.kanton).fällig }
         return List {
             if let heute {
                 Section {
@@ -256,7 +247,7 @@ struct ZielwegeView: View {
     }
 
     @ViewBuilder private func auswahl(_ weg: Zielweg, jetzt: Int64) -> some View {
-        let plan = journal.empfehlung(weg.id, jetzt: jetzt)
+        let plan = journal.empfehlung(weg.id, jetzt: jetzt, kanton: heft.kanton)
         let spur = journal.spur(weg.id)
         VStack(alignment: .leading, spacing: 14) {
             if let teil = startteil, startziel == weg.id,
@@ -387,7 +378,8 @@ struct ZielwegeView: View {
     @ViewBuilder private func rückmeldung(_ weg: Zielweg, _ b: Zielweg.Beobachtung) -> some View {
         let fall = weg.fall(b.id.teil)
         let aktuell = journal.spur(weg.id).letzte?.id == b.id
-        let plan = journal.empfehlung(weg.id, jetzt: Int64(Date().timeIntervalSince1970), fortsetzen: false)
+        let plan = journal.empfehlung(weg.id, jetzt: Int64(Date().timeIntervalSince1970),
+                                      fortsetzen: false, kanton: heft.kanton)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title3.bold()).accessibilityIdentifier("ziel-ergebnis")
             .accessibilityFocused($ergebnis).id("rückmeldung")
