@@ -7,12 +7,13 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "b23fde24c7c371da6f4469df4a14d8676ac5cde6"
-INVENTAR = "58e9f6b559fbba2749a4ca84a67ca20c8fb4b9dbaf1f2b28ffa89367e3b637df"
-ANZAHL = {"packages": 1293, "swiftdata": 46, "ui": 171}
+STAND = "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed"
+INVENTAR = "33003bc95da1cdf7873922034837ab20623db6975f433531ab6efcad896f3831"
+ANZAHL = {"packages": 1294, "swiftdata": 46, "ui": 171}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
+SUITES = ("Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
 LESETIPP = "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts"
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
@@ -37,7 +38,7 @@ def zeitwerte():
     # Ausschliesslich zur Verteilung. Historische Resultate zählen nie als Beleg.
     zeiten, fehler, abbruch = {}, set(), set()
     for stand in QUELLEN:
-        quelle = BERICHTE / f"ipad-{stand}-{STAND[:7]}.json"
+        quelle = BERICHTE / f"ipad-{stand}-b23fde2.json"
         bericht = json.loads(quelle.read_text(encoding="utf-8"))
         verlange(bericht["stand"].startswith(stand), "Zeitquelle verwechselt")
         for eintrag in bericht["einträge"]:
@@ -69,7 +70,13 @@ def verteilen(daten):
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
-    folgen = [{"swiftdata": soll["swiftdata"][i::FOLGEN], "ui": []} for i in range(FOLGEN)]
+    # Globale Swift-Tests haben keinen Suite-Teil im Namen. Wähle sie gemeinsam
+    # über das Modul und nimm die drei benannten Suites nur in den Folgeteilen auf.
+    frei = [r for r in soll["swiftdata"] if not r["suite"]]
+    gebunden = [r for r in soll["swiftdata"] if r["suite"]]
+    verlange(len(frei) == 13 and {r["suite"] for r in gebunden} == set(SUITES), "Swift-Suiten")
+    folgen = [{"swiftdata": frei, "ui": []}]
+    folgen.extend({"swiftdata": gebunden[i::FOLGEN - 1], "ui": []} for i in range(FOLGEN - 1))
     zeit = [0] * FOLGEN
     risiko = [0] * FOLGEN
     for block in sorted(bloecke, key=rang):
@@ -87,8 +94,14 @@ def verteilen(daten):
 
 def filterliste(folge):
     filterwerte = []
+    ausnahmen = []
     for g in GRUPPEN:
-        for r in expected_rows(folge[g]):
+        zeilen = expected_rows(folge[g])
+        if g == "swiftdata" and all(not r["suite"] for r in zeilen):
+            filterwerte.append("ChnobelTests")
+            ausnahmen = ["-skip-testing:ChnobelTests/" + s for s in SUITES]
+            continue
+        for r in zeilen:
             if r["id"].startswith(REGISTRIERT + "."):
                 argument = REGISTRIERT.replace(".", "/")
                 if argument in filterwerte:
@@ -98,7 +111,7 @@ def filterliste(folge):
                 if r["framework"] == "swift-testing":
                     argument += "()"
             filterwerte.append(argument)
-    return ["-only-testing:" + f for f in filterwerte]
+    return ["-only-testing:" + f for f in filterwerte] + ausnahmen
 
 
 def kennzahlen(folgen):

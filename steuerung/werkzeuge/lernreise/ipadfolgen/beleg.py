@@ -39,6 +39,25 @@ def tonpruefung(protokoll, pflicht):
     verlange((starts, treffer, ende) == (int(pflicht),) * 3, "Wiedergaben nicht belegt")
 
 
+def ui_verlauf(protokoll, namen):
+    # Keine übergangenen Erstfehler und keine unvollständigen Wiederanläufe.
+    aktuell = None
+    bestanden = Counter()
+    for zeile in protokoll.splitlines():
+        m = UT.search(zeile)
+        if not m:
+            continue
+        name = m[1] + "." + m[2]
+        if m[3] == "started":
+            verlange(aktuell is None, "Überlappende oder abgebrochene Tests")
+            aktuell = name
+        else:
+            verlange(name == aktuell and m[3] == "passed", "Fehler oder unerwartetes Testende")
+            bestanden[name] += 1
+            aktuell = None
+    verlange(aktuell is None and bestanden == Counter(namen), "Lücken im Xcode-Protokoll")
+
+
 def zuordnung(nr, gruppe, quelle, lauf, versuch):
     verlange(type(nr) is int and 1 <= nr <= FOLGEN, "Folgennummer")
     verlange(re.fullmatch(r"[0-9a-f]{40}", quelle) and
@@ -60,6 +79,7 @@ def ergebnis(nr, gruppe, kontext, ipad, status, summary, baum, protokoll):
     # Unveränderter Prüfer. Ein Runtime-Warning-Kind am Testfall sperrt den Teil.
     geprueft = validate_ipad(summary, baum, gruppe)
     ids = {g: geprueft[g]["executedTestIds"] for g in GRUPPEN}
+    ui_verlauf(protokoll, ids["ui"])
     tonpruefung(protokoll, LESETIPP in ids["ui"])
     return {"bindung": zuordnung(nr, gruppe, *kontext), "ids": ids}
 

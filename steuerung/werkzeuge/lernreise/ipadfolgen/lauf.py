@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import selectors
 import signal
@@ -38,6 +39,13 @@ def beobachten(befehl, stille=STILLE):
                     fall = UT.search(zeile.decode(errors="replace"))
                     if fall:
                         print(fall[1], fall[2], fall[3], flush=True)
+                    elif b"error:" in zeile:
+                        # Veröffentliche nur Quellort und keine unkontrollierten Meldungen.
+                        ort = re.search(rb"/([A-Za-z0-9_]+\.swift):(\d+)(?::\d+)?: error:", zeile)
+                        if ort:
+                            print("Xcode-Fehler", ort[1].decode(), ort[2].decode(), flush=True)
+                    elif b"unexpected termination of ch.chnobel.app" in zeile:
+                        print("Xcode meldet unerwartetes Ende der App", flush=True)
             return lauf.wait(timeout=stille), ausgabe.decode(errors="replace")
         except BaseException:
             try:

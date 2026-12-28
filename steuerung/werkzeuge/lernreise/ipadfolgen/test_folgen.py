@@ -1,13 +1,18 @@
 """Echtes Quellinventar, synthetische Ergebnisbäume und lokale Testprozesse."""
 from copy import deepcopy
+from contextlib import redirect_stdout
+from io import StringIO
 import json
+import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from beleg import TON, ergebnis, lesen, sammeln, tonpruefung
-from lauf import befehl, beobachten
+from beleg import TON, ergebnis, lesen, sammeln, tonpruefung, ui_verlauf
+from lauf import ausfuehren, befehl, beobachten, stand
 from plan import (ANZAHL, FOLGEN, GRUPPEN, LESETIPP, REGISTRIERT, filterliste,
                   inventory, kennzahlen, verteilen)
 
@@ -26,7 +31,14 @@ def probe(folge):
     faelle = [{"nodeType": "Test Case", "name": r["id"] + "()",
                "nodeIdentifier": r["id"].replace(".", "/"), "result": "Passed"}
               for r in zeilen]
-    text = TEXT if LESETIPP in [r["id"] for r in zeilen] else ""
+    protokoll = []
+    for r in folge["ui"]["definitions"]:
+        kopf = "Test Case '-[" + r["module"] + "." + r["suite"] + " " + r["name"] + "]' "
+        protokoll.append(kopf + "started.")
+        if r["id"] == LESETIPP:
+            protokoll.append(TON)
+        protokoll.append(kopf + "passed (0.01 seconds).")
+    text = "\n".join(protokoll)
     return [summary, {"testNodes": faelle}, text]
 
 
@@ -50,19 +62,25 @@ class Folgen(unittest.TestCase):
         self.assertEqual(sum(z["mitAbbruch"] for z in zahlen), 2)
         self.assertEqual(sum(z["mitZeit"] for z in zahlen), 69)
         self.assertEqual(sum(z["lesetipp"] for z in zahlen), 1)
-        self.assertTrue(all(z["nativ"] >= 5 and 14 <= z["ui"] <= 24 for z in zahlen))
+        self.assertTrue(all(4 <= z["nativ"] <= 13 and 14 <= z["ui"] <= 24 for z in zahlen))
         self.assertTrue(all(z["mitFehler"] <= 2 and z["mitAbbruch"] <= 1 for z in zahlen))
 
     def test_filter_unabhaengig_aufloesen(self):
         for f in self.folgen:
             ist = []
-            for opt in filterliste(f):
+            optionen = filterliste(f)
+            weg = [o.split(":", 1)[1].replace("/", ".") for o in optionen if o.startswith("-skip-testing:")]
+            for opt in optionen:
+                if opt.startswith("-skip-testing:"):
+                    continue
                 self.assertTrue(opt.startswith("-only-testing:"))
                 name = opt.split(":", 1)[1].replace("/", ".")
                 self.assertEqual(name.startswith("ChnobelTests."), name.endswith("()"))
                 for g in GRUPPEN:
                     for r in self.daten[g]["definitions"]:
-                        if r["id"] == name.removesuffix("()") or (
+                        if any(r["id"].startswith(p + ".") for p in weg):
+                            continue
+                        if (r["id"] == name.removesuffix("()") or r["module"] == name or
                                 name == REGISTRIERT and r["suite"] == "Phase0UITests"):
                             ist.append(r["id"])
             self.assertCountEqual(ist, [r["id"] for g in GRUPPEN for r in f[g]["definitions"]])
@@ -145,6 +163,60 @@ class Folgen(unittest.TestCase):
                 tonpruefung(falsch, True)
         with self.assertRaises(ValueError):
             tonpruefung(TEXT, False)
+
+    def test_verlauf_ohne_uebergangenen_fehlversuch(self):
+        ui_verlauf(TEXT, [LESETIPP])
+        for falsch in (TEXT + "\n" + TEXT, TEXT.replace("passed", "failed") + "\n" + TEXT,
+                       START + "started.\n" + TEXT, TEXT + "\n" + START + "started.",
+                       TEXT.replace("started", "skipped"), "", TEXT.replace("Reports", "Fremd")):
+            with self.assertRaises(ValueError):
+                ui_verlauf(falsch, [LESETIPP])
+
+    def test_global_und_drei_suiten(self):
+        optionen = filterliste(self.folgen[0])
+        self.assertIn("-only-testing:ChnobelTests", optionen)
+        self.assertEqual(len([s for s in optionen if s.startswith("-skip-testing:")]), 3)
+        self.assertEqual(self.folgen[0]["swiftdata"]["expected"], 13)
+        for f in self.folgen[1:]:
+            self.assertFalse(any(s.startswith("-skip-testing:") for s in filterliste(f)))
+            self.assertTrue(all(r["suite"] for r in f["swiftdata"]["definitions"]))
+
+    def test_cli_mit_echten_git_quellen_und_nachgebildetem_xcode(self):
+        wurzel = Path(__file__).resolve().parents[4]
+        abruf = subprocess.check_output
+        sha = abruf(["git", "-C", str(wurzel), "rev-parse", "HEAD"]).decode().strip()
+        stand(wurzel, sha)
+        with self.assertRaises(ValueError):
+            stand(wurzel, "b" * 40)
+        with tempfile.TemporaryDirectory() as ordner:
+            temp = Path(ordner)
+            (temp / "DerivedData").mkdir()
+            ausgabe = temp / "jobs"
+            env = {"GITHUB_RUN_ID": "1234", "GITHUB_RUN_ATTEMPT": "1", "WERKZEUG": sha,
+                   "IPAD_ID": IPAD, "RUNNER_TEMP": ordner, "GITHUB_OUTPUT": str(ausgabe)}
+            jobs = {}
+            with patch.dict(os.environ, env), redirect_stdout(StringIO()) as bericht:
+                for i, f in enumerate(self.folgen, 1):
+                    s, b, protokoll = probe(f)
+                    def auslesen(cmd, **kw):
+                        if cmd[0] == "git":
+                            return abruf(cmd, **kw)
+                        self.assertEqual(cmd[:4], ["xcrun", "xcresulttool", "get", "test-results"])
+                        return json.dumps({"summary": s, "tests": b}[cmd[4]]).encode()
+                    with patch("lauf.beobachten", return_value=(0, protokoll)) as start, \
+                            patch("lauf.subprocess.check_output", side_effect=auslesen):
+                        ausfuehren(i)
+                        start.assert_called_once_with(befehl(f, IPAD, temp))
+                    zeilen = ausgabe.read_text().splitlines()
+                    self.assertEqual(len(zeilen), i)
+                    self.assertTrue(zeilen[-1].startswith("beleg="))
+                    jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
+                os.environ["FOLGENBELEGE"] = json.dumps(jobs)
+                ausfuehren(0)
+                self.assertIn("{'swiftdata': 46, 'ui': 171}", bericht.getvalue())
+                os.environ["GITHUB_RUN_ATTEMPT"] = "2"
+                with self.assertRaises(ValueError):
+                    ausfuehren(0)
 
     def test_vorhandene_ausgabe_abweisen(self):
         with tempfile.TemporaryDirectory() as pfad:
