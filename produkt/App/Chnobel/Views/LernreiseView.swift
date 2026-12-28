@@ -853,6 +853,9 @@ struct LernreiseView: View {
                         if let b = Mathevertiefung.finden(e.blatt.id.code) {
                             Text(b.ziel).bold()
                             Text(e.rückblick)
+                            Text(b.wechsel)
+                            Text("Zum Besprechen").font(.headline)
+                            Text(b.rueckfrage)
                             Text(b.grenze).font(.callout)
                         }
                     }

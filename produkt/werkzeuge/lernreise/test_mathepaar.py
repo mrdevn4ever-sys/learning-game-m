@@ -11,7 +11,7 @@ PRODUKT = Path(__file__).resolve().parents[2]
 ORT = PRODUKT / "inhalte" / "lernreise"
 QUELLE = PRODUKT / "Packages" / "Sources" / "TaskEngine"
 REGISTER = PRODUKT.parent / "docs" / "lehrplan" / "primarstufe" / "MA.json"
-FELDER = set("code ziel auftrag tipp schritt weg wechsel vergleich grenze".split())
+FELDER = set("code ziel auftrag tipp schritt weg wechsel vergleich grenze bruecke rueckfrage".split())
 
 
 def eindeutig(paare):
@@ -69,6 +69,8 @@ class MathepaarTests(unittest.TestCase):
                 self.assertEqual(set(b), FELDER)
                 self.assertTrue(b["ziel"].startswith("Du "))
                 self.assertEqual(len(set(b.values())), len(b))
+                for schlüssel in ("bruecke", "rueckfrage"):
+                    self.assertLessEqual(len(b[schlüssel]), 200)
                 for text in b.values():
                     self.assertIsInstance(text, str)
                     self.assertTrue(text.strip() and text == text.strip())
@@ -79,9 +81,12 @@ class MathepaarTests(unittest.TestCase):
                     self.assertNotIn(text, alt | neu)
                     neu.add(text)
                 for k in ("weg", "vergleich"):
-                    for verdeckt in ("auftrag", "wechsel", "tipp", "schritt"):
+                    for verdeckt in ("auftrag", "wechsel", "tipp", "schritt", "bruecke"):
                         self.assertNotIn(b[k], b[verdeckt])
         self.assertEqual(len(neu), 362)
+        self.assertEqual(len({b["bruecke"] for b in self.paare.values()}), 181)
+        self.assertEqual(len({b["rueckfrage"] for b in self.paare.values()}), 181)
+        self.assertTrue(all(b["rueckfrage"].endswith("?") for b in self.paare.values()))
 
     def test_stichproben_zu_den_rechenwegen(self):
         treppe = self.paare["MA.1.C.2.f"]

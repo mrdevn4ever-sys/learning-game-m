@@ -178,7 +178,9 @@ public extension Lernreise {
             for e in mathejournal.einträge {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen.append(zeit + " · " + e.rückblick)
-                if let b = Mathevertiefung.finden(e.blatt.id.code) { zeilen.append(b.grenze) }
+                if let b = Mathevertiefung.finden(e.blatt.id.code) {
+                    zeilen += ["Frage zur zweiten Aufgabe · " + b.wechsel, b.rueckfrage, b.grenze]
+                }
             }
         }
         if teile.contains(.medien), !laborjournal.belege.isEmpty {

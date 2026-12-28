@@ -125,7 +125,8 @@ public extension Lernreise {
                 default: continue
                 }
             case .mathepaarV1(let id, .abschliessen):
-                guard id.kanton == kanton, let ziele = nachCode[id.code],
+                guard id.kanton == kanton, let bezug = Mathevertiefung.finden(id.code)?.anschluss,
+                      nachCode[id.code]?.contains(bezug.ziel) == true,
                       let b = mathejournal.letzter(kanton, id.code)?.blatt, b.id == id,
                       let erste = b.erste.blick, let zweite = b.zweite?.blick else { continue }
                 let sicher = erste == .passend && zweite == .passend
@@ -140,7 +141,9 @@ public extension Lernreise {
                 } else {
                     text = "Bei «Mathe vertiefen» passten für dich beide Wege ohne geöffnete Hilfen. Probiere eine Knacknuss."
                 }
-                for ziel in ziele { infos[ziel] = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, text, nr) }
+                // Eine Selbstauskunft überschreibt keinen fachlichen Befund.
+                if let alt = infos[bezug.ziel], alt.0 != .eigeneAngabe && alt.0 != .abgelegt { continue }
+                infos[bezug.ziel] = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, text + " " + bezug.grund, nr)
             case .stationV1(let id, let s):
                 guard id.kanton == kanton, let ziele = nachCode[id.code],
                       let b = stationen.letzter(kanton, id.code), b.id == id,

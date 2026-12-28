@@ -1445,8 +1445,9 @@ private struct MathepaarView: View {
                 .onChange(of: journal.blatt(k, s.code)) { alt, neu in
                     var ziel = "anfang"
                     if let neu, alt?.id.nummer == neu.id.nummer, (alt?.zweite == nil) == (neu.zweite == nil) {
-                        ziel = neu.aktuell.versuch != nil && (neu.aktuell.blick != nil || !neu.aktuell.verglichen)
-                            ? "wahl" : "text-\(neu.texte(inhalt).count - 1)"
+                        let wahl = neu.aktuell.versuch != nil && (!neu.aktuell.verglichen ||
+                            (neu.erste.blick != nil && neu.zweite == nil))
+                        ziel = wahl ? "wahl" : "text-\(neu.texte(inhalt).count - 1)"
                     }
                     proxy.scrollTo(ziel, anchor: .top)
                     fokus = ziel
@@ -1479,16 +1480,18 @@ private struct MathepaarView: View {
         ProgressView(value: Double(nummer - 1) + (teil.blick == nil ? 0 : 1), total: 2)
             .accessibilityLabel("Verglichene Aufgaben")
         ForEach(Array(texte.enumerated()), id: \.offset) { i, t in
-            let vergleich = teil.verglichen && i == texte.count - 1
-            let titel = vergleich ? "Ein möglicher Weg" : (i == 0 ? "Deine Aufgabe" : "Hilfe \(i)")
+            let gespräch = b.zweite?.blick != nil && i == texte.count - 1
+            let vergleich = teil.verglichen && i == teil.hilfen + 1
+            let label = vergleich ? "Ein möglicher Weg" : (i == 0 ? "Deine Aufgabe" : "Hilfe \(i)")
+            let titel = gespräch ? "Erzähl deinen Gedanken" : label
             VStack(alignment: .leading, spacing: 10) {
-                Label(titel, systemImage: vergleich ? "arrow.left.arrow.right" : (i == 0 ? "pencil" : "lightbulb"))
+                Label(titel, systemImage: gespräch ? "bubble.left" : vergleich ? "arrow.left.arrow.right" : (i == 0 ? "pencil" : "lightbulb"))
                     .font(.headline)
                 Text(t).fixedSize(horizontal: false, vertical: true)
             }.frame(maxWidth: .infinity, alignment: .leading).padding()
                 .background((vergleich ? Color.green : Color.blue).opacity(0.11), in: RoundedRectangle(cornerRadius: 18))
                 .accessibilityElement(children: .combine)
-                .accessibilityIdentifier(vergleich ? "mathepaar-weg" : "mathepaar-text-\(i)")
+                .accessibilityIdentifier(gespräch ? "mathepaar-gespraech" : vergleich ? "mathepaar-weg" : "mathepaar-text-\(i)")
                 .accessibilityFocused($fokus, equals: "text-\(i)").id("text-\(i)")
         }
         Zielton(text: texte.joined(separator: "\n"), fach: .mathematik, freigegeben: true,

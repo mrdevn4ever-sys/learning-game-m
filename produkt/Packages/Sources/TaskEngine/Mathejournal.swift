@@ -94,7 +94,7 @@ public struct Mathejournal: Equatable, Sendable {
             guard id.code == b.code else { return [] }
             var t = [zweite == nil ? b.auftrag : b.wechsel]
             if aktuell.hilfen >= 1 {
-                t.append(zweite == nil ? b.tipp : (erste.blick?.impuls ?? ""))
+                t.append(zweite == nil ? b.tipp : (erste.blick?.impuls ?? "") + "\n" + b.bruecke)
             }
             if aktuell.hilfen >= 2 {
                 t.append(zweite == nil ? b.schritt :
@@ -104,6 +104,7 @@ public struct Mathejournal: Equatable, Sendable {
                 let weg = aktuell.hilfen == 2 ? b.weg : b.schritt + "\n" + b.weg
                 t.append(zweite == nil ? weg : b.vergleich)
             }
+            if zweite?.blick != nil { t.append(b.rueckfrage) }
             return t
         }
     }

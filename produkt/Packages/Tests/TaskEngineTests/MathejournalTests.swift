@@ -48,11 +48,14 @@ struct MathejournalTests {
                     try gehe(&h, [.hilfe, .hilfe, .versuch(.aufgeschrieben)], code: code)
                     let sichtbar = try #require(h.mathejournal.blatt(k, code)?.texte(b))
                     #expect(sichtbar.count == 3 && !sichtbar.contains(b.vergleich))
-                    #expect(sichtbar[1] == Mathejournal.Blick.begründen.impuls)
+                    #expect(sichtbar[1] == Mathejournal.Blick.begründen.impuls + "\n" + b.bruecke)
                     #expect(sichtbar.last?.contains(b.weg) == true)
                     try gehe(&h, [.vergleichen], code: code)
                     #expect(h.mathejournal.blatt(k, code)?.texte(b).last == b.vergleich)
-                    try gehe(&h, [.einschätzen(.passend), .abschliessen], code: code)
+                    #expect(h.mathejournal.blatt(k, code)?.texte(b).contains(b.rueckfrage) == false)
+                    try gehe(&h, [.einschätzen(.passend)], code: code)
+                    #expect(h.mathejournal.blatt(k, code)?.texte(b).last == b.rueckfrage)
+                    try gehe(&h, [.abschliessen], code: code)
                     #expect(h.mathejournal.einträge.count == 1 && h.weiterlernen.isEmpty)
                     #expect(h.mathejournal.termin(k, code, jetzt: 100) == 100 + tag)
                 }
@@ -135,7 +138,7 @@ struct MathejournalTests {
             try gehe(&h, [.beginnen, .versuch(blick == .gelesen ? .offen : .erklärt),
                           .vergleichen, .einschätzen(blick), .wechseln, .hilfe])
             let t = try #require(h.mathejournal.blatt(.luzern, c)?.texte(b))
-            #expect(t == [b.wechsel, blick.impuls])
+            #expect(t == [b.wechsel, blick.impuls + "\n" + b.bruecke])
             hilfen.insert(t[1])
             try gehe(&h, [.versuch(.erklärt), .vergleichen, .einschätzen(.passend), .abschliessen])
             #expect(h.mathejournal.termin(.luzern, c, jetzt: 100) == 100 + tag)
@@ -179,9 +182,11 @@ struct MathejournalTests {
     }
 
     @Test func tagesideeNutztNurPassendesAbgeschlossenesPaarAlsEigenangabe() throws {
-        let wege = Tagesweg.angebot(.luzern, klasse: 1)
-        let w = try #require(wege.first { $0.station.fach == .mathematik })
+        let wege = Tagesweg.angebot(.luzern, klasse: 2)
+        let w = try #require(wege.first { $0.id == "mathematik-2-zehner-zusatz" })
         var h = Lernreise()
+        let ok = h.anwenden(.profil(.luzern, 2), zeit: 2)
+        try #require(ok)
         try gehe(&h, glatt, code: w.station.code)
         let frei = try #require(h.tagesideen([w], jetzt: 101).first)
         #expect(frei.art == .knacknuss && frei.anlass == .eigeneAngabe)
@@ -194,9 +199,46 @@ struct MathejournalTests {
         try gehe(&h, [.abschliessen], code: w.station.code)
         let neu = try #require(h.tagesideen([w], jetzt: 104).first)
         #expect(neu.art == .einstieg && neu.grund.contains(Mathejournal.Blick.begründen.impuls))
-        let wechsel = h.anwenden(.profil(.bern, 1), zeit: 105)
+        let id = h.stationen.nächste(.luzern, w.station.code)
+        let andere = try #require(w.station.antworten.indices.first { $0 != w.station.richtig })
+        for schritt: Stationsjournal.Schritt in [.öffnen, .zurFrage, .auswahl, .abgeben(.wahl(andere))] {
+            let angenommen = h.anwenden(.stationV1(id, schritt), zeit: 104)
+            try #require(angenommen)
+        }
+        let beobachtet = try #require(h.tagesideen([w], jetzt: 104).first)
+        #expect(beobachtet.anlass == .station && beobachtet.art == .einstieg)
+        try gehe(&h, glatt, code: w.station.code, zeit: 105)
+        #expect(h.tagesideen([w], jetzt: 105).first == beobachtet)
+        let wechsel = h.anwenden(.profil(.bern, 2), zeit: 105)
         try #require(wechsel)
-        #expect(h.tagesideen(Tagesweg.angebot(.bern, klasse: 1), jetzt: 105).allSatisfy { $0.anlass == .start })
+        #expect(h.tagesideen(Tagesweg.angebot(.bern, klasse: 2), jetzt: 105).allSatisfy { $0.anlass == .start })
+    }
+
+    @Test func keineUebertragungVonUhrzeitZuRueckgeldOderAnderenFremdenTaetigkeiten() throws {
+        for ort in [Reisekanton.luzern, .bern] {
+            var verknüpft = Set<String>()
+            for klasse in 1...6 {
+                let wege = Tagesweg.angebot(ort, klasse: klasse)
+                for s in Lernstation.angebot(ort, klasse, fach: .mathematik) {
+                    var h = Lernreise()
+                    if ort != .luzern || klasse != 1 {
+                        let ok = h.anwenden(.profil(ort, klasse), zeit: 1)
+                        try #require(ok)
+                    }
+                    try gehe(&h, glatt, code: s.code)
+                    let ideen = h.tagesideen(wege, jetzt: 101).filter { $0.anlass != .start }
+                    if let bezug = Mathevertiefung.finden(s.code)?.anschluss {
+                        #expect(ideen.map(\.id) == [bezug.ziel])
+                        #expect(ideen.first?.grund.contains(bezug.grund) == true)
+                        verknüpft.insert(bezug.ziel)
+                    } else { #expect(ideen.isEmpty) }
+                }
+            }
+            #expect(verknüpft == Set(["mathematik-2-zehner-zusatz", "mathematik-3-raster-zusatz",
+                                       "mathematik-4-schaetzen-zusatz", "ma-6-mittelwert",
+                                       "mathematik-6-plaene-zusatz", "ma-6-preise"]))
+            #expect(!verknüpft.contains("ma-3-summe"))
+        }
     }
 
     @Test func speichernNeuladenUndBerichtNurBeiAuswahlNachBeidenVergleichen() throws {
@@ -226,6 +268,7 @@ struct MathejournalTests {
         let bericht = try #require(h.bericht(teile: [.stationen]))
         let b = try #require(Mathevertiefung.finden(c))
         #expect(bericht.contains(c) && bericht.contains(b.grenze) && bericht.contains("Selbstauskünfte"))
+        #expect(bericht.contains(b.rueckfrage))
         #expect(!bericht.contains(b.weg) && !bericht.contains(b.vergleich))
         #expect(!h.bericht().contains("Noch keine bestätigten Antworten."))
         #expect(h.stationen.belege.isEmpty && h.verlauf.isEmpty && h.weiterlernen.isEmpty)
