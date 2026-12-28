@@ -57,7 +57,6 @@ def prüfe(ort, zeilen, tafeln):
         fordere(z["Zyklen"] in ("1", "2", "1+2") and
                 ("1" if nr <= 2 else "2") in z["Zyklen"].split("+"), f"{code} Zyklus")
         klassen[nr] += 1
-        fordere(s["titel"] == z["Stationstitel"], f"{code} Titel")
         fordere(z["Quelle"].startswith(f"https://{ort.lower()}.lehrplan.ch/") and
                 re.fullmatch(r"[1-9][0-9]*( [1-9][0-9]*)*", z["PDF-Blatt"]),
                 f"{code} Fundstelle")
@@ -65,6 +64,7 @@ def prüfe(ort, zeilen, tafeln):
             t = s.get(key)
             fordere(isinstance(t, str) and t.strip(), f"{code} {key}")
             werte[key][t.strip()] += 1
+        fordere(s["titel"] == z["Stationstitel"], f"{code} Titel")
         fordere(s["auftrag"].strip() != s["wechsel"].strip(), f"{code} Wechsel")
         a, index = s.get("antworten"), s.get("richtig")
         fordere(isinstance(a, list) and len(a) >= 2 and
