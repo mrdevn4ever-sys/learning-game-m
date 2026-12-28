@@ -278,19 +278,19 @@ private struct Wertblatt: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Schreibfläche · Feld \(i + 1)").font(.headline)
                 .accessibilityFocused($fokus, equals: .stift)
-            Ziffernfeld(original: spuren[i].bild) { bild in
+            AngepasstesZiffernfeld(original: spuren[i].bild, breit: true) { bild in
                 guard phase == .active, i == blatt.active, spuren.indices.contains(i),
                       spuren[i].id == id, bild != spuren[i].bild else { return }
                 spuren[i].bild = bild
                 blatt.drawingChanged(at: i)
             }
-            .id(id).frame(maxWidth: .infinity).frame(height: 200)
+            .id(id).frame(maxWidth: 320, maxHeight: 200)
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.indigo, lineWidth: 2).allowsHitTesting(false) }
             .accessibilityLabel("Schreibfläche für Feld \(i + 1)")
             .accessibilityIdentifier("wert-stift")
             if handschrift {
-                Button("Zeichen lesen") {
+                ZeichenLesetaste(titel: "Zeichen lesen", bestätigt: blatt.current.confirmed) {
                     guard phase == .active, handschrift, i == blatt.active, id == spuren[i].id,
                           let original = spuren[i].bild else { return }
                     let art: ExpectedSymbols = mitZeichen ? .digitsAndOperators : .digits
@@ -298,6 +298,7 @@ private struct Wertblatt: View {
                     blatt.preview(daten.flatMap { SymbolReader().suggest($0, expected: art) })
                     zeige(.vorschau)
                 }
+                .id("lesen-" + id.uuidString)
                 .disabled(spuren[i].bild?.bounds.isEmpty != false)
                 .frame(minHeight: 44).accessibilityIdentifier("wert-lesen")
             } else {

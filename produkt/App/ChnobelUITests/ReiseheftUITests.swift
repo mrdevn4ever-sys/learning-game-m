@@ -257,8 +257,13 @@ final class ReiseheftUITests: XCTestCase {
         let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
         oben.press(forDuration: 0.15, thenDragTo: unten)
         XCTAssertTrue(app.buttons["blatt-lesen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
-        for _ in 0..<2 {
+        for runde in 0..<2 {
             tap("blatt-lesen", in: app)
+            if runde == 1 {
+                let erneut = app.alerts.buttons["Neu lesen"]
+                XCTAssertTrue(erneut.waitForExistence(timeout: 8))
+                erneut.tap()
+            }
             XCTAssertTrue(frage.waitForExistence(timeout: 8))
             XCTAssertEqual(frage.label, "Ich lese vielleicht 1. Stimmt das?")
             XCTAssertFalse(ergebnis.exists)
@@ -273,6 +278,51 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(frage.exists)
         tap("blatt-bestaetigen", in: app)
         XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 5 gewählt.")
+        tap("blatt-lesen", in: app)
+        let behalten = app.alerts.buttons["Meine Wahl behalten"]
+        XCTAssertTrue(behalten.waitForExistence(timeout: 8))
+        behalten.tap()
+        XCTAssertTrue(behalten.waitForNonExistence(timeout: 8))
+        XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 5 gewählt.")
+        XCTAssertFalse(frage.exists)
+    }
+
+    @MainActor func testRechenblattRandstrichNachDrehungUndFeldwechsel() {
+        let app = start()
+        let gerät = XCUIDevice.shared
+        defer { gerät.orientation = .portrait }
+        gerät.orientation = .landscapeLeft
+        tap("station-schreiben", in: app)
+        tap("blatt-rechnen", in: app)
+        let feld = app.descendants(matching: .any).matching(identifier: "zeichen-stift").firstMatch
+        let lesen = app.buttons["zeichen-lesen"]
+        let folge = app.staticTexts["zeichen-folge"]
+        XCTAssertTrue(feld.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(app.frame.width, app.frame.height)
+        let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.20))
+        let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.8))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        tap("zeichen-lesen", in: app)
+        XCTAssertFalse(folge.exists)
+        tap("zeichen-bestaetigen", in: app)
+        XCTAssertEqual(folge.label, "1")
+        tap("zeichen-weiter", in: app)
+        tap("zeichen-taste-5", in: app)
+        tap("zeichen-bestaetigen", in: app)
+        XCTAssertEqual(folge.label, "1, 5")
+        gerät.orientation = .portrait
+        tap("zeichen-feld-0", in: app)
+        XCTAssertGreaterThan(app.frame.height, app.frame.width)
+        XCTAssertTrue(lesen.isEnabled)
+        XCTAssertEqual(folge.label, "1, 5")
+        tap("zeichen-lesen", in: app)
+        let erneut = app.alerts.buttons["Neu lesen"]
+        XCTAssertTrue(erneut.waitForExistence(timeout: 8))
+        erneut.tap()
+        XCTAssertTrue(folge.waitForNonExistence(timeout: 8))
+        tap("zeichen-bestaetigen", in: app)
+        XCTAssertEqual(folge.label, "1, 5")
     }
 
     @MainActor func testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder() {

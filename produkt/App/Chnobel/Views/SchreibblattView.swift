@@ -88,14 +88,13 @@ struct SchreibblattView: View {
                     .accessibilityIdentifier("blatt-zweite")
                 }
             }
-            Button {
+            ZeichenLesetaste(titel: "Ziffer lesen", bestätigt: sheet.current.confirmed) {
                 guard let original = pages[sheet.active].drawing else { return }
                 guard handschrift else { return }
                 let reading = Self.read(original)
                 sheet.preview(reading)
-            } label: {
-                Label("Ziffer lesen", systemImage: "eye").frame(minHeight: 44)
             }
+            .id("lesen-" + pages[sheet.active].id.uuidString)
             .disabled(!handschrift || !pages[sheet.active].hatTinte)
             .accessibilityIdentifier("blatt-lesen")
             if !handschrift {
@@ -125,9 +124,9 @@ struct SchreibblattView: View {
         let id = pages[index].id
         let title = index == 0 ? "Erste Ziffer" : "Zweite Ziffer"
         return VStack(spacing: 8) {
-            Ziffernfeld(original: pages[index].drawing) { value in
+            AngepasstesZiffernfeld(original: pages[index].drawing) { value in
                 // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
-                guard pages[index].id == id else { return }
+                guard pages[index].id == id, pages[index].drawing != value else { return }
                 // Keine Strichlisten während der Geste für die Aktualisierung
                 // der Schaltflächen erstellen. Erst «Ziffer lesen» benötigt sie.
                 pages[index].drawing = value
@@ -135,8 +134,7 @@ struct SchreibblattView: View {
                 sheet.drawingChanged(at: index)
             }
             .id(id)
-            .frame(maxWidth: .infinity)
-            .frame(height: 220)
+            .frame(maxWidth: 220, maxHeight: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .overlay {
                 RoundedRectangle(cornerRadius: 20)
@@ -238,6 +236,51 @@ struct SchreibblattView: View {
             })
         }
         return StrokeInput(strokes: samples)
+    }
+}
+
+/// Eine bestätigte Korrektur bleibt beim erneuten Antippen erhalten.
+/// Erst die ausdrückliche Wahl im Dialog erstellt eine neue Vorschau.
+struct ZeichenLesetaste: View {
+    let titel: String
+    let bestätigt: Bool
+    let lesen: () -> Void
+    @State private var rückfrage = false
+
+    var body: some View {
+        Button {
+            if bestätigt { rückfrage = true } else { lesen() }
+        } label: {
+            Label(titel, systemImage: "eye").frame(minHeight: 44)
+        }
+        .alert("Bestätigte Wahl ändern?", isPresented: $rückfrage) {
+            Button("Meine Wahl behalten", role: .cancel) { }
+            Button("Neu lesen") { lesen() }
+        } message: {
+            Text("Wenn du die Zeichnung neu liest, musst du dieses Feld nochmals bestätigen.")
+        }
+    }
+}
+
+/// Pro Zeichen bleibt die Zeichenfläche im selben Koordinatensystem.
+/// Nur die Darstellung wird gleichmässig skaliert. Das gilt auch beim
+/// Wechsel in ein anderes Feld und nach dem Drehen im geteilten Fenster.
+struct AngepasstesZiffernfeld: View {
+    let original: PKDrawing?
+    var breit = false
+    let changed: (PKDrawing) -> Void
+
+    var body: some View {
+        let breite: CGFloat = breit ? 320 : 220
+        let höhe: CGFloat = breit ? 200 : 220
+        GeometryReader { platz in
+            let faktor = min(platz.size.width / breite, platz.size.height / höhe)
+            Ziffernfeld(original: original, changed: changed)
+                .frame(width: breite, height: höhe)
+                .scaleEffect(faktor)
+                .position(x: platz.size.width / 2, y: platz.size.height / 2)
+        }
+        .aspectRatio(breite / höhe, contentMode: .fit)
     }
 }
 
@@ -448,25 +491,26 @@ struct Rechenblatt: View {
         let id = felder[i].id
         return VStack(spacing: 10) {
             Text("Feld \(i + 1) von \(blatt.fields.count)").font(.headline)
-            Ziffernfeld(original: felder[i].original) { wert in
+            AngepasstesZiffernfeld(original: felder[i].original, breit: true) { wert in
                 guard i == blatt.active, id == felder[i].id,
                       wert != felder[i].original else { return }
                 felder[i].original = wert
                 felder[i].zifferGezeigt = false
                 blatt.drawingChanged(at: i)
             }
-            .id(id).frame(maxWidth: .infinity).frame(height: 200)
+            .id(id).frame(maxWidth: 320, maxHeight: 200)
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Color.indigo, lineWidth: 2).allowsHitTesting(false) }
             .accessibilityLabel("Schreibfeld \(i + 1)").accessibilityIdentifier("zeichen-stift")
             if handschrift {
-                Button("Zeichen lesen") {
+                ZeichenLesetaste(titel: "Zeichen lesen", bestätigt: blatt.current.confirmed) {
                     guard handschrift, i == blatt.active, id == felder[i].id, let bild = felder[i].original else { return }
                     let daten = SchreibblattView.eingabe(bild, punkte: true)
                     let art: ExpectedSymbols = zahlÜbernehmen == nil ? .digitsAndOperators : .digits
                     blatt.preview(daten.flatMap { SymbolReader().suggest($0, expected: art) })
                     felder[i].zifferGezeigt = blatt.current.choice != nil
                 }
+                .id("lesen-" + id.uuidString)
                 .disabled(felder[i].original?.bounds.isEmpty != false)
                 .frame(minHeight: 44).accessibilityIdentifier("zeichen-lesen")
             } else {
