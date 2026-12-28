@@ -125,7 +125,7 @@ extension Kartenvergleich {
   {
     "eins": "kultur-kuhglocke",
     "zwei": "kultur-alphorn",
-    "frage": "Eine Kuhglocke hat ein Bild, ein Alphorn ein gebogenes Ende. Welche Geschichten könnten diese Spuren erzählen?",
+    "frage": "Welche Geschichte kann ein Bild auf der Kuhglocke erzählen und welche Baumform hat die Biegung des Alphorns vorgegeben?",
     "lösung": "Das Bild kann etwas über die Menschen erzählen, die die Glocke nutzten. Die Biegung des Alphorns erinnert an eine krumm gewachsene Tanne am Hang."
   },
   {
@@ -161,14 +161,14 @@ extension Kartenvergleich {
   {
     "eins": "technik-rampe",
     "zwei": "technik-hebel",
-    "frage": "Was muss länger werden, damit sich ein Wagen leichter hochziehen und eine Tür leichter aufdrücken lässt?",
-    "lösung": "Beim Wagen hilft eine längere, flachere Rampe für dieselbe Höhe. Bei der Tür hilft ein längerer Hebelarm. Dazu sitzt der Griff weiter vom Scharnier weg."
+    "frage": "Wie verändern ein längerer Weg auf einer Rampe und ein Türgriff weiter weg vom Scharnier die nötige Kraft?",
+    "lösung": "Bei gleicher Höhe ziehst du den Wagen auf der längeren, flacheren Rampe mit weniger Kraft hoch. An der Tür brauchst du dank dem längeren Hebelarm ebenfalls weniger Kraft."
   },
   {
     "eins": "weltall-sonne",
     "zwei": "weltall-mars",
     "frage": "Lea meint, der Mars sei rot, weil er wie die Sonne glühe. Wie erklärst du das Sonnenlicht und die Marsfarbe?",
-    "lösung": "Die Sonne leuchtet dank der Energie, die beim Verschmelzen von Wasserstoffkernen frei wird. Der Mars sieht wegen rötlicher Eisenverbindungen in seinem Staub rot aus."
+    "lösung": "Die Sonne leuchtet, weil beim Verschmelzen von Wasserstoffkernen Energie frei wird. Die rote Farbe des Mars erklärt der eisenhaltige Staub am Boden. Die Farbe allein zeigt kein Glühen."
   },
   {
     "eins": "weltall-mars",
@@ -185,14 +185,14 @@ extension Kartenvergleich {
   {
     "eins": "wetter-wind",
     "zwei": "wetter-prognose",
-    "frage": "Was bringt die Fahne heute zum Flattern und warum sagen zwei Wetterberichte für morgen verschieden starken Wind voraus?",
+    "frage": "Was bewegt die Fahne heute und warum können schon leicht verschiedene Messwerte zu anderen Windvorhersagen für morgen führen?",
     "lösung": "Luftdruckunterschiede treiben die Luft an, die heute die Fahne bewegt. Für morgen können schon kleine Unterschiede bei den Startwerten zu verschiedenen Vorhersagen führen."
   },
   {
     "eins": "wetter-prognose",
     "zwei": "wetter-klima",
-    "frage": "Wie findest du heraus, ob es morgen regnen könnte und ob es hier im Frühling oft regnet?",
-    "lösung": "Für morgen vergleichst du mehrere Wetterberechnungen. Für das typische Frühlingsklima schaust du nach, wie oft es hier in vielen vergangenen Frühlingen geregnet hat."
+    "frage": "Welche Angaben helfen dir bei der Frage nach Regen morgen und welche zeigen, wie oft es hier im Frühling regnet?",
+    "lösung": "Für morgen hilft eine Wetterprognose. Du kannst mehrere Berechnungen vergleichen. Für das typische Frühlingsklima schaust du nach, wie oft es hier in vielen vergangenen Frühlingen geregnet hat."
   },
   {
     "eins": "wetter-klima",
@@ -221,7 +221,7 @@ extension Kartenvergleich {
   {
     "eins": "schweiz-foederalismus",
     "zwei": "schweiz-parlament",
-    "frage": "Ein kleiner Kanton hat ein eigenes Parlament. Wie kann er auch bei Regeln für die ganze Schweiz mitreden?",
+    "frage": "Welche Aufgaben bespricht ein Kanton im eigenen Parlament und wo ist der Kanton bei Regeln für die ganze Schweiz vertreten?",
     "lösung": "Das eigene Parlament berät über kantonale Aufgaben. Im Schweizer Parlament vertritt der Ständerat die Kantone. Dort hat jeder Kanton einen oder zwei Sitze."
   },
   {
@@ -323,7 +323,7 @@ extension Kartenvergleich {
   {
     "eins": "wald-laub",
     "zwei": "wald-totholz",
-    "frage": "Im Wald liegen alte Blätter und ein toter Stamm mit einer Spechthöhle. Wie nutzen Tiere diese beiden Orte?",
+    "frage": "Wie nutzen Asseln und Regenwürmer alte Blätter und wozu kann eine Fledermaus die Spechthöhle in einem toten Stamm brauchen?",
     "lösung": "Asseln und Regenwürmer zerkleinern die alten Blätter. Im Stamm kann eine Fledermaus die frühere Spechthöhle als Unterschlupf nutzen."
   },
   {
@@ -383,7 +383,7 @@ extension Kartenvergleich {
   {
     "eins": "zahlreihe-teiler",
     "zwei": "zahlreihe-vielfache",
-    "frage": "Wie viele Perlen brauchst du mindestens, um sie entweder in volle Dreiergruppen oder in volle Fünfergruppen zu teilen?",
+    "frage": "Du legst alle Perlen in volle Dreiergruppen. Mit denselben Perlen gelingen auch volle Fünfergruppen. Was ist die kleinste Anzahl über null?",
     "lösung": "15 ist die erste Zahl über null in beiden Malreihen. Du kannst fünf Dreiergruppen oder drei Fünfergruppen bilden. 3 und 5 sind also Teiler von 15."
   },
   {
@@ -408,7 +408,7 @@ extension Kartenvergleich {
     "eins": "flaeche-rechteck",
     "zwei": "flaeche-dreieck",
     "frage": "Ein Rechteck misst 7 mal 4 Kästchen. Ist ein Dreieck, das die Diagonale abtrennt, so gross wie ein Rechteck aus 7 mal 2 Kästchen?",
-    "lösung": "Ja. Das erste Rechteck bedeckt 28 Kästchen. Die Diagonale halbiert diese Fläche. Das Dreieck bedeckt also 14 Kästchen, gleich viele wie das zweite Rechteck."
+    "lösung": "Ja. Das erste Rechteck hat eine Fläche von 28 Kästchen. Die Diagonale halbiert sie. Das Dreieck hat also eine Fläche von 14 Kästchen, genau wie das zweite Rechteck."
   },
   {
     "eins": "flaeche-dreieck",
@@ -456,7 +456,7 @@ extension Kartenvergleich {
     "eins": "wortart-nomen",
     "zwei": "wortart-verb",
     "frage": "Aus «Ich winke vor Freude» wird ein Satz mit «du». Welches Wort ändert seine Endung und welches bleibt als Name für ein Gefühl gross?",
-    "lösung": "«Du winkst vor Freude.» Das Verb «winke» wird zu «winkst», weil jetzt «du» davorsteht. Das Nomen «Freude» benennt das Gefühl und bleibt gross."
+    "lösung": "«Du winkst vor Freude.» Das Verb «winke» wird zu «winkst». Es passt sich dem neuen Subjekt «du» an. Das Nomen «Freude» benennt das Gefühl und bleibt gross."
   },
   {
     "eins": "wortart-verb",
@@ -564,7 +564,7 @@ extension Kartenvergleich {
     "eins": "bern-aareschlaufe",
     "zwei": "bern-zytglogge",
     "frage": "Du zeichnest, wie Bern über die alte Stadtgrenze hinauswächst. Wo ist beim Zytglogge Platz für neue Häuser, ohne die Aare zu überqueren?",
-    "lösung": "Auf der offenen Seite der Aareschlaufe geht das Land weiter. Dort kannst du hinter dem Turm Häuser einzeichnen. Der Turm bleibt an seinem Platz."
+    "lösung": "Auf der offenen Seite der Aareschlaufe geht das Land weiter. Beim Turm kannst du dort Häuser einzeichnen, wo früher das Land vor der Stadt begann. Der Turm bleibt stehen."
   },
   {
     "eins": "bern-zytglogge",
@@ -611,13 +611,13 @@ extension Kartenvergleich {
   {
     "eins": "seen-bodensee",
     "zwei": "seen-brienzersee",
-    "frage": "Wieso können zwei Fotos vom Brienzersee verschiedene Wasserfarben zeigen und zwei vom Bodensee aus verschiedenen Ländern stammen?",
+    "frage": "Wie können Teilchen im Brienzersee die Farbe auf Fotos verändern und warum können Fotos vom Bodensee aus verschiedenen Ländern stammen?",
     "lösung": "Im Sommer schweben oft mehr Gesteinsteilchen im Brienzersee. Sie streuen Licht. Sinken sie ab, wird das Wasser klarer. Am Bodenseeufer kann man in der Schweiz, in Deutschland oder in Österreich stehen."
   },
   {
     "eins": "alltag-eisschrank",
     "zwei": "alltag-waschtag",
-    "frage": "Warum war Wärme früher beim grossen Waschtag nützlich, beim Eisschrank aber unerwünscht?",
+    "frage": "Wofür machten die Familien beim grossen Waschtag Feuer und warum sollte wenig Wärme in den Eisschrank gelangen?",
     "lösung": "Die Familien erhitzten Wasser für die Wäsche. Im Eisschrank liess Wärme den Eisblock schmelzen. Darum liessen seine Wände nur wenig Wärme von aussen hinein."
   },
   {
@@ -635,7 +635,7 @@ extension Kartenvergleich {
   {
     "eins": "saiten-geige",
     "zwei": "saiten-gitarre",
-    "frage": "Der Geigenbogen rutscht über die Saite, ohne sie mitzunehmen. Auf der Gitarre klingt ein Ton zu tief. Was hilft jeweils?",
+    "frage": "Wie hilft Harz, wenn der Geigenbogen über die Saite rutscht? Wie greifst du auf einer Gitarrensaite einen höheren Ton als zuvor?",
     "lösung": "Harz gibt den Bogenhaaren Halt auf der Geigensaite. Auf der Gitarre greifst du so, dass ein kürzeres Stück der Saite schwingt. Dann klingt der Ton höher."
   },
   {

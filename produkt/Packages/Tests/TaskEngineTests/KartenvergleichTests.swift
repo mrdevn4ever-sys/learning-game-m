@@ -76,6 +76,23 @@ struct KartenvergleichTests {
         #expect(d.aufgabe?.lösung.contains("winkst") == true)
     }
 
+    @Test func genauerTitelOeffnetDieLektionUndExpliziterVergleichDieKarte() throws {
+        for ort in [Reisekanton.luzern, .bern] {
+            let suche = Lernsuche(kanton: ort, stufe: 6)
+            let seite = suche.auskunft("Wetter oder Klima?")
+            #expect(seite.vergleich == nil)
+            let treffer: [Lernsuche.Treffer]
+            switch seite.antwort {
+            case .gefunden(let t): treffer = [t]
+            case .nachfragen(let t): treffer = t
+            default: treffer = []
+            }
+            #expect(treffer.contains { $0.lektion.id == "nmg-6-daten-v1" })
+            let paar = try #require(suche.auskunft("Vergleiche Wetter mit Klima").vergleich)
+            #expect(paar.gleicheKarte && paar.erste.first?.id == "wetter-klima")
+        }
+    }
+
     @Test func bekannteEinzelfragenHabenVorrang() {
         var n = 0
         let suche = Lernsuche(kanton: .luzern, stufe: 4)

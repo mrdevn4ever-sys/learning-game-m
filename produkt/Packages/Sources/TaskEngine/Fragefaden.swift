@@ -435,7 +435,8 @@ public extension Lernsuche {
         default: return Auskunft(fund.antwort)
         }
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
-        if let vergleich = Kartenvergleich.suchen(text), !Wissenskarte.exakterEintrag(text) {
+        if let vergleich = Kartenvergleich.suchen(text),
+           !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)
         }
         if let vorher, let sicht = Fragefaden.anschluss(text) {
@@ -484,6 +485,19 @@ public extension Lernsuche {
         if case .gefunden(let seite) = fund.antwort { faden = Fragefaden(seite) } else { faden = nil }
         return Auskunft(fund.antwort, sprache: fund.sprache, sachwissen: fund.sachwissen,
                         stellen: fund.stellen, faden: faden)
+    }
+
+    // Der Titel «Wetter oder Klima?» öffnet in beiden Kantonen die
+    // Lernseite. Ein ausdrücklicher Vergleich bleibt zusätzlich möglich.
+    private func exakteLernseite(_ text: String, in antwort: Ergebnis) -> Bool {
+        let treffer: [Treffer]
+        switch antwort {
+        case .gefunden(let t): treffer = [t]
+        case .nachfragen(let t): treffer = t
+        default: return false
+        }
+        let titel = Self.teile(text)
+        return treffer.contains { Self.teile($0.lektion.titel) == titel }
     }
 
     private func kantonsseite(_ seite: Lernlektion) -> Bool {
