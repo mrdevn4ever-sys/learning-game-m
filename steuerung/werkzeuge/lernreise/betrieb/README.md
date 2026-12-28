@@ -1,0 +1,38 @@
+# Betriebsprobe 1
+
+Die [vorab festgelegten Werte](https://github.com/mrdevn4ever-sys/learning-game-m/blob/13c04d2d01628adc2d2de4c2656950c851814cb2/steuerung/werkzeuge/lernreise/betrieb/grenzen-v1.json) und die [Bedingungen](../../../../docs/lehrplan/betriebsmessung.md) gelten für die erste Messreihe. Die Erfassung liegt ausschliesslich in Testzielen. Sie fügt der ausgelieferten App keine Protokollierung hinzu.
+
+## Probe wiederholen
+
+Ab der Projektwurzel mit Node.js ab 18 lassen sich zuerst die beiden Gegenproben ohne Xcode ausführen. Sie verwenden synthetische Ausgaben. Keine Abhängigkeit installieren.
+
+```bash
+node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+```
+
+Die erste Gegenprobe prüft Vollständigkeit, Zuordnung, Einheiten, Perzentil, Randwerte und ungültige Eingaben. Die zweite spielt die Antworten der Xcode-Werkzeuge nach, auch für fremde Fälle, Ausfälle und Laufzeitwarnungen. Ein bestandener Gegenlauf belegt eine Eigenschaft des Messverfahrens. Er enthält keine Gerätewerte.
+
+Der getrennte Apple-Diagnoselauf verwendet den vorab benannten Quellstand und ein frisch gebautes Testprojekt. `simulator.cjs` erhält den vollen Commit als einziges Argument, die Simulatoradresse über `IPAD_ID` und das temporäre Verzeichnis über `RUNNER_TEMP`. Dort muss unter `DerivedData` das Projekt dieses Laufs vorliegen. Die vier Ergebnisbündel dürfen vorher nicht existieren. Es werden keine Dateien hochgeladen und keine Signatur für Geräte oder TestFlight erstellt.
+
+| Ausgewählter Test | Erfasste Grösse |
+|---|---|
+| AblagemessungTests.betriebsprobeReiseheft | Sichern, Lesen und logische Länge der Hülle nach 224 Schritten. Die anschliessende Fortsetzung ist eine zusätzliche Funktionsprüfung. |
+| TonpfadTests.betriebsprobeLesetippUndMusik | Zeit bis zum vom Dienst bestätigten Start einschliesslich Stimmensuche, direkte Wiederholung und Musik. Fünf neue Dienste in einem Prozess. Es gibt keine Aufzeichnung. |
+| BetriebUITests.testBetriebsprobeStartBisLernreise | Fünf Starts mit neuer isolierter Ablage. Erst nach erfolgreicher Navigation wird eine Zeit ausgegeben. |
+| BetriebUITests.testBetriebsprobeSpeicherBeimWegwechsel | Fünf gewertete Durchgänge mit zwei Wechseln. Die [XCTest-Speichermessung](https://developer.apple.com/documentation/xctest/xctmemorymetric/init(application:)) bezieht sich auf die Ziel-App. |
+
+Jeder Einzellauf muss genau den gewünschten Test enthalten und bestehen. Eine Laufzeitwarnung lässt die Zuordnung scheitern. In der Auswertung bleiben der Name fehlgeschlagener Tests und die numerischen Reihen getrennt, damit eine vorliegende Zeit keinen fehlgeschlagenen Test verdeckt. Fehlende Werte werden niemals mit null aufgefüllt. Die Ausgabe enthält keine ungefilterten Protokolle.
+
+## Hardware und Gegenprüfung
+
+Auf einer freigegebenen Testinstallation ausschliesslich synthetische Ablagen nutzen. Die vier Tests einzeln aus demselben gebundenen Build ohne Parallelisierung ausführen. Im Geräteprotokoll jede Messreihe mit dem Ergebnisbündel und der tatsächlichen Testidentität abgleichen. Ein Marker ist kein Nachweis für die Herkunft einer Datei. Messungen aus einem anderen Prozesslauf, anderen Build oder Gerät verwerfen. Die für die Plattform passenden Zahlenzeilen in Ausführungsreihenfolge zwischen die folgenden zwei Zeilen setzen. Dabei steht COMMIT für die vorher überprüfte vollständige Git-Kennung.
+
+```text
+ChnobelBetrieb1|Anfang|COMMIT|geraet
+ChnobelBetrieb1|Ende|COMMIT|geraet
+```
+
+Mit `node steuerung/werkzeuge/lernreise/betrieb/auswerten.cjs COMMIT geraet DATEI` werden ausschliesslich die sieben Zahlenreihen verglichen. Status 0 bedeutet vollständige Reihen innerhalb der gesetzten Werte, 1 bedeutet Überschreitung und 2 eine fehlende oder unzulässige Auswertung. Keiner dieser Zustände erteilt eine Freigabe.
+
+Den Arbeitsspeicher im Ergebnisbündel des vierten Tests gesondert kontrollieren. Fünf verwertbare Spitzenwerte der Ziel-App und ihre Einheit sind nötig. Ein Durchschnitt oder ein Wachstum allein genügt nicht. Einheiten vor dem Vergleich in Bytes umrechnen. Fehlende oder unklare Angaben bleiben offen. Die Gerätegruppen und Bedingungen sind getrennt zu dokumentieren. Die Betriebsprobe ersetzt weder die gesamte Testsuite noch die Beobachtung auf einem physischen iPad.

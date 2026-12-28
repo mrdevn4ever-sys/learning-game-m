@@ -63,3 +63,7 @@ Die beobachteten Abweichungen sind Befunde des früheren Laufs. Die genauen Ursa
 ## Bruchwerkstatt am 28. Dezember 2026
 
 Fünf zusätzliche [iPad-Tests](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) mit Präfix `testBruchweg` prüfen die Eingabe aller vier Additionsschritte, eine falsche Nenneraddition mit zweimal geöffnetem Tipp und Lösung, eine Zeichenkorrektur, einen Fingerstrich mit bewusster Übernahme sowie das Kürzen und den Neustart. Zusätzlich am Gerät mit VoiceOver, grosser Schrift und ohne Erkennung testen. Bei einer Drehung müssen bisherige Eingaben erhalten bleiben. Nach dem Hintergrundwechsel muss die Aufgabe leer sein. Bei der Folgeaufgabe darf die vorige Bilanz nicht sichtbar bleiben. Die Ausführung und der unabhängige Abgleich sind noch offen.
+
+## Sieben Messreihen und Arbeitsspeicher
+
+Die [vier Betriebsproben](../../steuerung/werkzeuge/lernreise/betrieb/README.md) auf jedem vorgesehenen Gerät getrennt ausführen. [Messplan 1](betriebsmessung.md) verlangt fünf neue Prozesse für die Startzeit. Das Wiederöffnen des gespeicherten Hefts geschieht im selben Prozess mit möglicherweise gepufferten Daten. Beim Sichern wird der Aufruf der Ablage mit Dateizugriff gemessen. Das vorausgehende Anwenden des Spielzugs ist darin nicht enthalten. Beim Wiederholen des Lesetipps kann die Stimme neu synthetisiert werden. Den hörbaren Start separat prüfen. Die fünf Spitzenwerte der Ziel-App beim Wegwechsel im Ergebnisbündel kontrollieren. Simulator und Hardware getrennt beurteilen.

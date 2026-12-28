@@ -118,3 +118,7 @@ Für die Selbstübung gibt es keine Speicherung, Aufnahme, Punkte oder Einträge
 ## Bruchwerkstatt am 28. Dezember 2026
 
 Die Einstiegswahl, Rechenwerte und Beobachtungen zu den Hilfen bleiben im offenen Rechenweg. Die Zusammenfassung enthält pro Schritt nur Merkmale wie Tipp geöffnet, Lösung aufgedeckt, abweichender Wert und Kürzung. Die App übernimmt daraus weder eine Note noch eine Elternmeldung. Das Schliessen oder eine neue Aufgabe beendet den Versuch. Beim Wechsel in den Hintergrund verwirft die Ansicht den Rechenweg und das Schreibblatt seine Striche. Die Darstellung verwendet keine externen Dienste.
+
+## Betriebsprobe am 28. Dezember 2026
+
+Nur die Testziele erzeugen Zahlenreihen für ein künstliches Heft. Die lokale Ausgabe enthält je Messpunkt die Fassung, Plattform, Messart, Position und Zahl. Die Auswertung gibt keine Profilangaben, Texte, Stimmenkennungen oder rohen Geräteprotokolle aus. Der Diagnoseablauf veröffentlicht keine Ergebnisbündel und nutzt keine echten Kinderprofile. Es gibt keine zusätzliche Protokollierung in der App.

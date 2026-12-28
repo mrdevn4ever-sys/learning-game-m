@@ -5,13 +5,21 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Betriebsproben am 28. Dezember 2026
+
+Aktueller Produktstand [f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f2d47184e20b65d4bf76f980473c3e50ec9b4475). [Die vier Tests](werkzeuge/lernreise/betrieb/README.md) verwenden die isolierte Reiseablage, den Vorlesedienst und die iPad-Oberfläche. Der [Messplan](../docs/lehrplan/betriebsmessung.md) wurde in [13c04d2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/13c04d2d01628adc2d2de4c2656950c851814cb2) vorab festgelegt. Die ausgelieferte App erhält keine Messfunktion.
+
+- [Vorprüfung mit Swift 6.4.3](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52209291293) bis zur Berichtskontrolle. Der Prozess endete erfolgreich, der Prüfer wies das unbekannte xUnit-Aggregatformat zurück. Dieser Lauf zählt nicht als Testnachweis.
+- [Erneute Vorprüfung mit Swift 6.2.1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210078915) am selben Stand bestanden. 1’094 Tests in 130 Suites und beide XML-Berichte gegen das Quellinventar geprüft. 406 Swift-Dateien geparst, Projektdateien kontrolliert, 112 App-Werkzeugtests, fünf Registrierungsprüfungen sowie 74 und 46 synthetische Gegenproben bestanden. Die beiden Läufe liefern denselben [Erhaltungsabgleich aus Git](../docs/lehrplan/erhaltung-f2d4718.json).
+- [Apple-Lauf 52210096100](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100) angefordert. 46 native Speicher- und Tonprüfungen und 152 UI-Fälle. Die Beurteilung der fünf Speicherspitzen bleibt getrennt offen. Ein positiver Simulatorstatus allein genügt nicht. Grenzen und offene Prüfungen stehen in [BLOCKER.md](BLOCKER.md) und im [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md).
+
 ## Messplan für das Reiseheft am 28. Dezember 2026
 
 Vor Beginn der Messungen sind [sieben Zahlenreihen und die gesonderte Speicherprüfung](../docs/lehrplan/betriebsmessung.md) festgelegt. Keine Messung, kein Gerätenachweis und keine Freigabe allein durch diese Festlegung. Der letzte lokal geprüfte Produktstand ist unten aufgeführt.
 
 ## Bruchwerkstatt mit Folgeaufgaben am 28. Dezember 2026
 
-Aktueller Produktstand [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
+Früherer Produktstand [3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa). Die [13 Abschlusskriterien](../docs/lehrplan/abnahme.md) sind weiterhin nicht gemeinsam belegt.
 
 - In der [Bruchwerkstatt](../docs/lehrplan/hausaufgaben.md) kann das Kind seinen ersten Weg nennen, einzelne Zahlen und Zeichen prüfen, bei Bedarf eine Hilfe nutzen und dieselbe Art von Aufgabe mit anderen Zahlen versuchen. Die flüchtige Zusammenfassung trennt Korrektur, passende Angabe, Tipp, aufgedeckte Erklärung und noch nicht gekürzten Bruch. Das [Schreibblatt](../docs/lehrplan/stellenblatt.md) unterscheidet Bruchstrich und Division.
 - Der [getrennte Referenzvergleich](werkzeuge/lernreise/bruchblattvergleich.py) mit 5’760 Brüchen und Vergleichen hat 20’262 passende, 20’262 abweichende, 40’524 leere oder unklare und 2’838 noch zu kürzende Werte geprüft. Neues Buildverzeichnis mit identischem Ergebnis. [1’028’736 Ausgangsaufgaben](werkzeuge/lernreise/Bruchreihen.swift) mit Folgeaufgabe geprüft. Alle 256 Kombinationen im vierteiligen Rückblick bestanden.

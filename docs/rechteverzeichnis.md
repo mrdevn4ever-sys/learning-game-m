@@ -185,3 +185,7 @@ Die [Wortsuche](../produkt/Packages/Sources/TaskEngine/Bildfund.swift) und die [
 ## Bruchwerkstatt am 28. Dezember 2026
 
 Die Einstiegsfragen, Rechenhinweise, Beobachtungstexte und die Bildung verwandter Aufgaben wurden für dieses Projekt erstellt. Die Streifen verwenden die eigenen Formen. Die Werkstatt nutzt die vorhandene lokale Zeichenerkennung. Die separat ausführbare Python-Referenz verwendet die Standardbibliothek und wird nicht in die App eingebettet. Keine neuen Bilder, fremden Aufnahmen oder erhobenen Handschriftproben. Die unabhängige Prüfung steht aus.
+
+## Betriebsprobe am 28. Dezember 2026
+
+Das Projekt verwendet die bereits vorhandenen Lese- und Musikbeispiele in den Tests. Die Auswertungsprogramme arbeiten mit den Standardmodulen von Node.js. XCTest und die Systemstimme werden in der Testumgebung genutzt. Es werden weder neue Aufnahmen noch fremde Probehefte in die App übernommen.
