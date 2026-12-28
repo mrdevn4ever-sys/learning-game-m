@@ -31,6 +31,35 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
     public var erklärung: String? { stand == .offen ? nil : grund }
     public var antwort: String? { fertig ? möglichkeiten[lösung] : nil }
 
+    public var gegenfrage: String? {
+        guard fertig else { return nil }
+        return "Was passt an dieser Antwort nicht? «\(möglichkeiten[1 - lösung])» Erkläre es mit eigenen Worten."
+    }
+
+    public var meldung: String {
+        switch stand {
+        case .offen: return "Wähle eine Antwort."
+        case .nochmals: return "Schau noch einmal hin."
+        case .passend: return mitTipp ? "Das passt mit dem Tipp." : "Das passt!"
+        case .verbessert: return "Du hast deine Idee verbessert."
+        case .aufgedeckt: return "Zum Vergleichen aufgedeckt"
+        }
+    }
+
+    public var lesetext: String {
+        var teile = [frage]
+        if let antwort {
+            teile += [meldung, antwort]
+        } else {
+            teile += ["Eins. " + möglichkeiten[0], "Zwei. " + möglichkeiten[1]]
+            if let tipp { teile += ["Tipp.", tipp] }
+            if stand == .nochmals { teile.append(meldung) }
+        }
+        if let grund = erklärung { teile.append(grund) }
+        if let gegenfrage { teile.append(gegenfrage) }
+        return teile.joined(separator: "\n")
+    }
+
     public mutating func wählen(_ index: Int) {
         guard !fertig, möglichkeiten.indices.contains(index) else { return }
         wahl = index
@@ -79,7 +108,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Wohin zeigt die helle Hälfte des Mondes?",
                  grund: "Die Sonne beleuchtet eine Hälfte. Diese zeigt gerade fast ganz von uns weg."),
         Beispiel(id: "natur-verdunstung",
-                 frage: "Auf einem glatten Fensterbrett trocknet eine kleine Pfütze. Wo ist das Wasser jetzt?",
+                 frage: "Die kleine Pfütze auf dem glatten Fensterbrett ist ganz getrocknet. Wo ist das Wasser jetzt?",
                  passend: "Es ist als Wasserdampf in der Luft.", andere: "Es liegt unsichtbar auf dem Brett.",
                  tipp: "Muss Wasser kochen, um in die Luft zu gelangen?",
                  grund: "Auch bei Zimmertemperatur kann Wasser verdunsten. Es verlässt das Brett als Gas."),
@@ -94,7 +123,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Welchen Tropfen kann die Luft leichter mit nach oben nehmen?",
                  grund: "Winzige Tropfen bleiben leichter im Aufwind. Der grosse Tropfen fällt schneller."),
         Beispiel(id: "natur-fuchs",
-                 frage: "Der Schulgarten hat nur Blumen. Was fehlt den Raupen des Kleinen Fuchses, auch wenn der Falter Nektar findet?",
+                 frage: "Im Schulgarten wachsen nur Disteln und Löwenzahn. Was fehlt den Raupen des Kleinen Fuchses?",
                  passend: "Blätter von Brennnesseln", andere: "Noch mehr bunte Blüten",
                  tipp: "Fressen Raupen dasselbe wie erwachsene Falter?",
                  grund: "Blüten helfen dem Falter. Die Raupen brauchen Brennnesseln als Futter."),
@@ -114,7 +143,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Woher kam das Licht auf dem Tuch?",
                  grund: "Das Tuch wirft Licht zurück. Ohne den Scheinwerfer fehlt ihm dieses Licht."),
         Beispiel(id: "natur-schatten",
-                 frage: "Im Puppentheater leuchten zwei kleine Lampen. Auf einen Fleck der Wand fällt nur das Licht einer Lampe. Was ist dort?",
+                 frage: "Zwei kleine Lampen beleuchten dieselbe Wand. Die Puppe verdeckt an einem Fleck nur eine Lampe. Welcher Schatten entsteht dort?",
                  passend: "Ein hellerer Halbschatten", andere: "Ein dunkler Kernschatten",
                  tipp: "Wie viele Lampen muss die Puppe für den dunkelsten Schatten verdecken?",
                  grund: "Im Kernschatten fehlt das Licht beider Lampen. Hier kommt noch Licht von einer an."),
@@ -124,12 +153,12 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Der Strahl kommt genau auf dem Lot an. Wie gross ist der Winkel zum Lot?",
                  grund: "Der Winkel zum Lot ist null. Der zurückgeworfene Strahl läuft deshalb ebenfalls auf dem Lot."),
         Beispiel(id: "kultur-wasserleitung",
-                 frage: "In Augusta Raurica kommt kein Wasser mehr am Wasserturm an. Wo fehlt nun das Wasser aus dieser Leitung?",
-                 passend: "In den Bädern und an den Brunnen", andere: "In den Bädern allein",
+                 frage: "In Augusta Raurica erhalten ein Bad und ein Brunnen Wasser vom Turm. Der Zufluss zum Turm fällt aus. Wo fehlt dieses Wasser nach dem Leerlaufen?",
+                 passend: "Im Bad und am Brunnen", andere: "Nur im Bad",
                  tipp: "Welche Orte bekamen ihr Wasser vom Turm?",
                  grund: "Auch die Brunnen waren angeschlossen. Vom Turm floss Wasser zu beiden Orten."),
         Beispiel(id: "kultur-hypokaust",
-                 frage: "Jan füllt im Modell eines römischen Saals die Lücken zwischen den Bodenpfeilern. Was kann jetzt nicht mehr hindurchströmen?",
+                 frage: "Jan baut den römischen Speisesaal nach. Was strömte zum Heizen zwischen den Bodenpfeilern hindurch?",
                  passend: "Heisse Luft aus dem Heizkanal", andere: "Heisses Wasser aus einem Kessel",
                  tipp: "Was stieg nach dem Weg unter dem Boden in den Wandröhren auf?",
                  grund: "In diesem Saal heizte heisse Luft den Boden. Dafür brauchte sie freie Wege zwischen den Pfeilern."),
@@ -184,7 +213,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Was kann eine Stoppuhr messen?",
                  grund: "Die Uhr belegt die Dauer von drei Minuten. Ob dir das zu lange ist, bleibt deine Meinung."),
         Beispiel(id: "technik-hebel",
-                 frage: "An einer Balkenwaage hängen zwei gleiche Beutel gleich weit von der Mitte. Du schiebst den linken zur Mitte. Welcher sinkt?",
+                 frage: "An einer Balkenwaage hängen zwei gleich schwere Beutel gleich weit vom Drehpunkt. Du schiebst den linken zur Mitte. Welcher sinkt?",
                  passend: "Der rechte Beutel", andere: "Der linke Beutel",
                  tipp: "Vergleiche die Abstände zum Drehpunkt.",
                  grund: "Der rechte Beutel hängt weiter aussen und dreht den Balken stärker."),
@@ -194,7 +223,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  tipp: "Beobachte, ob die Rolle ihren Platz wechselt.",
                  grund: "Die lose Rolle steigt mit dem Vorhang. Eine feste Rolle bleibt an ihrem Platz."),
         Beispiel(id: "technik-rampe",
-                 frage: "Ein Wagen kommt auf einer Rampe mit halber Zugkraft gleichmässig auf dieselbe Bühne. Wie lang ist die neue Rampe ohne Reibung?",
+                 frage: "Du ziehst denselben Wagen gleichmässig auf dieselbe Bühne. Du ziehst jeweils entlang der Rampe und ohne Reibung. Bei der zweiten Rampe brauchst du halb so viel Kraft. Wie lang ist sie?",
                  passend: "Doppelt so lang wie vorher", andere: "Halb so lang wie vorher",
                  tipp: "Wie verändert sich die Kraft auf einem längeren Weg?",
                  grund: "Der Wagen gewinnt auf jedem Stück weniger Höhe. Für die halbe Zugkraft brauchst du den doppelten Weg."),
@@ -297,7 +326,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
                  frage: "Du malst eine rote Mohnblume. Welche Farbe wählst du als Gegenfarbe im Malfarbkreis mit Rot, Gelb und Blau als Grundfarben?",
                  passend: "Grün", andere: "Orange",
                  tipp: "Gehe von Rot gerade durch die Kreismitte.",
-                 grund: "Orange liegt hier neben Rot. Auf der anderen Seite des Kreises liegt Grün."),
+                 grund: "In diesem Malfarbkreis liegt Grün gegenüber von Rot. Orange liegt gegenüber von Blau."),
         Beispiel(id: "kunst-hochdruck",
                  frage: "Auf einer Druckplatte stehen zwei schmale Streifen hoch. Dazwischen liegt eine tiefe Rille. Wo entsteht der rote Abdruck beim Hochdruck?",
                  passend: "An den beiden Streifen", andere: "In der Rille dazwischen",
@@ -346,13 +375,13 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
         Beispiel(id: "tierwelt-storch",
                  frage: "An zwei Orten ist es gleich kalt. An einem findet der Weissstorch genug Futter, am anderen kaum etwas. Wo kann er eher überwintern?",
                  passend: "Am Ort mit genügend Futter", andere: "Am Ort mit wenig Futter",
-                 tipp: "Was braucht der Storch zum Fressen, wenn alles verschneit ist?",
+                 tipp: "Was wird für den Storch knapp, wenn Schnee die Wiesen bedeckt?",
                  grund: "Wenn Schnee die Nahrung knapp macht, kann der Storch an einen Ort mit mehr erreichbarem Futter ausweichen."),
         Beispiel(id: "stoffe-papier",
-                 frage: "Eine Fabrik macht gleich viele Hefte wie bisher. Sie kann diesmal mehr brauchbare Fasern aus Altpapier nutzen. Was ändert sich beim Holzbedarf?",
+                 frage: "Eine Fabrik stellt gleich viel Papier wie bisher her. Diesmal verwendet sie mehr Fasern aus Altpapier. Was ändert sich beim Holzbedarf?",
                  passend: "Sie braucht weniger frisches Holz.", andere: "Sie braucht mehr frisches Holz.",
                  tipp: "Welche Fasern können die gesammelten Papierfasern ersetzen?",
-                 grund: "Die alten Fasern ersetzen einen Teil der frischen Holzfasern. Für gleich viele Hefte genügt dann weniger Holz."),
+                 grund: "Die alten Fasern ersetzen einen Teil der frischen Holzfasern. Für gleich viel Papier genügt dann weniger Holz."),
         Beispiel(id: "stoffe-glas",
                  frage: "In einer Glasfabrik liegen farblose, braune und grüne Scherben gemischt vor. Welche neuen Flaschen lassen sich aus dieser Mischung herstellen?",
                  passend: "Grüne Glasflaschen", andere: "Farblose Glasflaschen",

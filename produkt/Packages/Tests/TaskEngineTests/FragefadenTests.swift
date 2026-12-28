@@ -77,6 +77,42 @@ struct FragefadenTests {
         }
     }
 
+    @Test func lesefassungNenntDieGegenantwortErstBeiDerNachfrage() throws {
+        for k in Wissenskarte.alle {
+            for drehen in [true, false] {
+                var probe = try #require(Wissensprobe(k, tauschen: drehen))
+                let start = probe.lesetext
+                #expect(probe.gegenfrage == nil && start.hasPrefix(probe.frage))
+                #expect(start.contains("Eins. " + probe.möglichkeiten[0]))
+                #expect(start.contains("Zwei. " + probe.möglichkeiten[1]))
+                probe.wählen(0)
+                #expect(probe.lesetext == start)
+                probe.helfen()
+                let hilfe = try #require(probe.tipp)
+                #expect(probe.lesetext.contains(hilfe) && probe.gegenfrage == nil)
+                var aufgedeckt = probe
+                aufgedeckt.aufdecken()
+                var direkt = probe
+                direkt.wählen(drehen ? 1 : 0)
+                direkt.prüfen()
+                probe.wählen(drehen ? 0 : 1)
+                probe.prüfen()
+                let grund = try #require(probe.erklärung)
+                #expect(probe.lesetext.contains(grund) && probe.gegenfrage == nil)
+                probe.wählen(drehen ? 1 : 0)
+                probe.prüfen()
+                for ende in [direkt, aufgedeckt, probe] {
+                    let auftrag = try #require(ende.gegenfrage)
+                    let richtig = try #require(ende.antwort)
+                    #expect(auftrag.contains("«" + ende.möglichkeiten[drehen ? 0 : 1] + "»"))
+                    #expect(ende.lesetext.hasSuffix(auftrag) && ende.lesetext.contains(richtig))
+                    #expect(ende.lesetext.contains(ende.meldung) && ende.lesetext.contains(grund))
+                    #expect(!ende.lesetext.contains("Tipp.\n"))
+                }
+            }
+        }
+    }
+
     @Test func mondbeispielUnterscheidetSichtUndBeleuchtung() throws {
         let mond = try #require(Self.be.auskunft("Mond").faden?.karte)
         var runde = try #require(Wissensprobe(mond, tauschen: false))

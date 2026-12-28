@@ -631,47 +631,26 @@ private struct WissensprobeView: View {
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
 
-    private var meldung: String {
-        switch probe.stand {
-        case .offen: return "Wähle eine Antwort."
-        case .nochmals: return "Schau noch einmal hin."
-        case .passend: return probe.mitTipp ? "Das passt mit dem Tipp." : "Das passt!"
-        case .verbessert: return "Du hast deine Idee verbessert."
-        case .aufgedeckt: return "Zum Vergleichen aufgedeckt"
-        }
-    }
-
-    private var lesetext: String {
-        var teile = [probe.frage]
-        if let antwort = probe.antwort {
-            teile += [meldung, antwort]
-        } else {
-            teile += ["Eins. " + probe.möglichkeiten[0], "Zwei. " + probe.möglichkeiten[1]]
-            if let tipp = probe.tipp { teile += ["Tipp.", tipp] }
-            if probe.stand == .nochmals { teile.append(meldung) }
-        }
-        if let grund = probe.erklärung { teile.append(grund) }
-        return teile.joined(separator: "\n")
-    }
-
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     Text(probe.frage).font(.title3.bold()).lineSpacing(4)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("wissen-fall")
-                    Zielton(text: lesetext, fach: .nmg, freigegeben: true,
+                    Zielton(text: probe.lesetext, fach: .nmg, freigegeben: true,
                             kennung: "wissen-fall-ton", anfragen: {})
-                        .buttonStyle(.borderless).id(lesetext)
+                        .buttonStyle(.borderless).id(probe.lesetext)
                 } header: {
                     Text(probe.karte.titel)
                 }
                 if let antwort = probe.antwort {
                     Section {
-                        Text(meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
+                        Text(probe.meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
                         Text(antwort).font(.title3).accessibilityIdentifier("wissen-fall-antwort")
                         begründung
-                        Text("Erkläre mit eigenen Worten, warum die andere Antwort nicht passt.")
+                        if let frage = probe.gegenfrage {
+                            Text(frage).lineSpacing(4).accessibilityIdentifier("wissen-fall-gegenfrage")
+                        }
                         Button { anwenden() } label: {
                             Label("Jetzt selbst ausprobieren", systemImage: "hand.draw").frame(minHeight: 44)
                         }.accessibilityIdentifier("wissen-fall-anwenden")
@@ -704,7 +683,7 @@ private struct WissensprobeView: View {
     private var auswahl: some View {
         Section {
             if probe.stand == .nochmals {
-                Text(meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
+                Text(probe.meldung).font(.headline).accessibilityIdentifier("wissen-fall-stand")
                 begründung
             }
             if let tipp = probe.tipp {
