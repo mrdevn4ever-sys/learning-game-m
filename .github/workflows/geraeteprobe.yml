@@ -1,0 +1,58 @@
+name: Chnobel · Quellenvergleich und Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-folgen-111p]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '961e1c5ecc0198a64aec93b66cdad9713da17da6'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '25b10d554316c54167fb0bdd52c71d2c95c1de8d'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '961e1c5ecc0198a64aec93b66cdad9713da17da6'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '25b10d554316c54167fb0bdd52c71d2c95c1de8d'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Beide Lehrplanprofile gegen das Sichtprotokoll prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/marken/pruefen.py "$PWD/app"
+          python -B -m unittest discover -v -s quelle/steuerung/werkzeuge/lernreise/marken
+          python -B quelle/steuerung/werkzeuge/lernreise/mathepaare.py "$PWD/app" --pruefen
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
