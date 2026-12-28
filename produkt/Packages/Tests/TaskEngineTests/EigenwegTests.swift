@@ -55,12 +55,24 @@ struct EigenwegTests: Stationsprobe {
                         } else {
                             #expect(vorlage.sprechfolge.allSatisfy { $0.fach == .deutsch })
                         }
+                        let paar = try #require(Wechselhilfe.register[s.code])
+                        #expect(paar.passt(zu: s))
                         try zug(&h, nr, .zuerst, .hilfe(1))
+                        let blick = try #require(h.stationen.letzter(k, s.code)?.arbeitsblatt)
+                        #expect(blick.hilfen == [paar.blick] && blick.kontrolle == nil)
+                        #expect(blick.ausgang == vorlage.ausgang)
+                        #expect(blick.vorlesen.hasSuffix(paar.blick) && !blick.vorlesen.contains(paar.schritt))
+                        let anfang = Sprachstück.anweisung(paar.blick, fach: s.fach)
+                        #expect(blick.sprechfolge == vorlage.sprechfolge + anfang)
                         try zug(&h, nr, .zuerst, .hilfe(2))
                         try zug(&h, nr, .zuerst, .festhalten(.papier))
                         let plan = try #require(h.stationen.letzter(k, s.code)?.arbeitsblatt)
                         #expect(plan.ausgang == [s.impuls, s.befund, s.wissen, s.auftrag].compactMap { $0 })
                         #expect(plan.hilfen.count == 2 && plan.kontrolle == nil)
+                        #expect(plan.hilfen == paar.texte)
+                        let beide = anfang + Sprachstück.anweisung(paar.schritt, fach: s.fach)
+                        #expect(Array(plan.sprechfolge.suffix(beide.count)) == beide)
+                        #expect(plan.vorlesen.hasSuffix(paar.schritt))
                         #expect(!plan.vorlesen.contains(s.pruefen))
                         try zug(&h, nr, .zuerst, .vergleichen)
                         #expect(h.stationen.letzter(k, s.code)?.arbeitsblatt?.kontrolle == s.pruefen)
@@ -93,6 +105,7 @@ struct EigenwegTests: Stationsprobe {
             codes.formUnion(hier)
         }
         #expect(codes.count == 1405)
+        #expect(Set(Wechselhilfe.register.keys) == codes)
     }
 
     @Test func alteTastenUndUeberspringenLegenKeinenErfolgFest() throws {
@@ -165,12 +178,23 @@ struct EigenwegTests: Stationsprobe {
             try sichere(schritt)
         }
         #expect(h.stationen.belege[0].arbeitsblatt?.kontrolle == nil)
+        let erster = try #require(h.stationen.belege[0].arbeitsblatt)
+        #expect(erster.hilfen == ["Zeige zuerst nur die Vögel, die am Anfang auf dem Ast sitzen."])
+        #expect(!erster.vorlesen.contains("Beuge") && !erster.vorlesen.contains("vier Finger"))
         #expect(h.weiterlernen.count == 1)
         #expect(try ort("vogel").laden().weiterlernen.isEmpty)
         try sichere(.eigenwegV1(.zuerst, .vergleichen))
         try sichere(.eigenwegV1(.zuerst, .einschätzen(.üben)))
         try sichere(.eigenwegV1(.nachPause, .beginnen), zeit: 86_500)
         #expect(h.stationen.belege[0].arbeitsblatt?.vorlesen.contains("vier Finger") == false)
+        #expect(h.stationen.belege[0].arbeitsblatt?.hilfen == [])
+        try sichere(.eigenwegV1(.nachPause, .hilfe(1)), zeit: 86_500)
+        try sichere(.eigenwegV1(.nachPause, .hilfe(2)), zeit: 86_500)
+        let später = try #require(h.stationen.belege[0].arbeitsblatt)
+        #expect(später.hilfen.first == erster.hilfen.first)
+        #expect(später.hilfen.last?.hasPrefix("Beuge für jeden Vogel") == true)
+        #expect(später.kontrolle == nil && !später.vorlesen.contains("vier Finger"))
+        #expect(h.stationen.belege[0].ersterWeg?.hilfen == 1)
         #expect(h.stationen.belege[0].bericht.contains("Entwurf auf dem Blatt bestätigt"))
         try sichere(.eigenwegV1(.nachPause, .festhalten(.papier)), zeit: 86_500)
         try sichere(.eigenwegV1(.nachPause, .vergleichen), zeit: 86_500)
@@ -178,6 +202,90 @@ struct EigenwegTests: Stationsprobe {
         #expect(h.weiterlernen.isEmpty)
         try speicher.löschen(h)
         #expect(try ort("hase").laden().stationen.belege.isEmpty)
+    }
+
+    @Test func jedeZweiteAufgabeHatEinEigenesPaarOhneVergleichstext() throws {
+        let register = Wechselhilfe.register
+        try #require(register.count == 1405)
+        var paare = Set<[String]>()
+        for (code, hilfe) in register {
+            let s = try #require(Lernstation.finden(code))
+            #expect(hilfe.code == code && hilfe.auftrag == s.wechsel)
+            #expect(s.hilfenZumWechsel == hilfe.texte && hilfe.blick != hilfe.schritt)
+            let neu = paare.insert(hilfe.texte).inserted
+            #expect(neu)
+            for text in hilfe.texte {
+                #expect(text.count >= 13 && text.count <= 185)
+                #expect(!text.contains(s.pruefen) && text != s.wechsel && text != s.beispiel)
+                #expect(text != s.auftrag && text != s.tipp && text != s.schritt)
+                #expect(!text.contains("\n") && !text.contains("\t"))
+            }
+        }
+        #expect(paare.count == 1405)
+    }
+
+    @Test func fehlendeLeereUndMehrdeutigeHilfenAbweisen() throws {
+        let gut = #"{"code":"MA.1.A.1.b","auftrag":"Andere Vögel.","blick":"Wo sind sie?","schritt":"Zeichne einen Ast."}"#
+        let register = try #require(Wechselhilfe.lesen("[" + gut + "]"))
+        let falsch = try #require(register["MA.1.A.1.b"])
+        let teich = try #require(Lernstation.finden("MA.1.A.1.b"))
+        #expect(!falsch.passt(zu: teich))
+        let fremd = Wechselhilfe(code: "MA.1.A.1.a", auftrag: teich.wechsel, blick: falsch.blick, schritt: falsch.schritt)
+        #expect(!fremd.passt(zu: teich))
+        let andereZeile = gut.replacingOccurrences(of: "Andere Vögel.", with: "Neuer Auftrag.")
+        #expect(Wechselhilfe.lesen("[" + gut + "," + andereZeile + "]") == nil)
+        for ersatz in ["", " ", "Wo sind sie?"] {
+            let defekt = gut.replacingOccurrences(of: "Zeichne einen Ast.", with: ersatz)
+            #expect(Wechselhilfe.lesen("[" + defekt + "]") == nil)
+        }
+        #expect(Wechselhilfe.lesen("[]") == nil)
+        #expect(Wechselhilfe.lesen("[{}]") == nil)
+        #expect(Wechselhilfe.lesen("[") == nil)
+    }
+
+    @Test func zielstimmenSindAufMarkierteTeileDerHilfeBegrenzt() throws {
+        var sprachen = Set<Reisefach>()
+        for hilfe in Wechselhilfe.register.values {
+            let station = try #require(Lernstation.finden(hilfe.code))
+            for text in hilfe.texte {
+                let gesprochen = Sprachstück.anweisung(text, fach: station.fach)
+                if !station.fremdsprache {
+                    #expect(gesprochen == [Sprachstück(text: text, fach: .deutsch)])
+                    continue
+                }
+                var zieltexte = [String]()
+                var teil: String?
+                for zeichen in text {
+                    if zeichen == "«" {
+                        try #require(teil == nil)
+                        teil = ""
+                    } else if zeichen == "»" {
+                        let wort = try #require(teil)
+                        try #require(!wort.isEmpty)
+                        zieltexte.append(wort)
+                        teil = nil
+                    } else if teil != nil { teil?.append(zeichen) }
+                }
+                #expect(teil == nil)
+                #expect(gesprochen.allSatisfy { $0.fach == .deutsch || $0.fach == station.fach })
+                #expect(gesprochen.filter { $0.fach == station.fach }.map(\.text) == zieltexte)
+                if !zieltexte.isEmpty { sprachen.insert(station.fach) }
+            }
+        }
+        #expect(sprachen == Set([Reisefach.englisch, .franzoesisch]))
+    }
+
+    @Test func richtigeZahlenUndBezugZurAusgangsaufgabe() throws {
+        let waage = try #require(Wechselhilfe.register["MA.3.A.2.h"])
+        #expect(waage.blick.contains("leeren Kiste") && waage.schritt.contains("Gramm"))
+        #expect(!waage.schritt.contains("5100") && !waage.schritt.contains("5.1"))
+        let raum = try #require(Wechselhilfe.register["MA.2.C.4.g"])
+        #expect(raum.blick.contains("acht Meter") && raum.blick.contains("sechs Meter"))
+        #expect(raum.schritt.contains("ein Zentimeter für zwei Meter"))
+        let reden = try #require(Wechselhilfe.register["FS1E.1.A.1.b"])
+        #expect(reden.schritt.contains("«First»") && reden.schritt.contains("«Then»"))
+        let schilf = try #require(Wechselhilfe.register["NMG.8.3.e"])
+        #expect(schilf.schritt.contains("Schilf") && !schilf.schritt.contains("Terrasse"))
     }
 
     @Test func beideMedienfragenNennenIhreAusgangsdaten() throws {

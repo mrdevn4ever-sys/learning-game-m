@@ -151,7 +151,7 @@ public extension Stationsjournal.Beleg {
             // Es erscheint erst mit der ausdrücklich geöffneten zweiten Hilfe.
             let erklärung = weg.hilfen == 2 ? s.wissen : nil
             ausgang = weg.mitVorlage ? [s.impuls, s.befund, erklärung, s.auftrag].compactMap { $0 } : []
-            hilfen = Array(s.hilfenZumWechsel.prefix(weg.hilfen))
+            hilfen = weg.hilfen == 0 ? [] : Array(s.hilfenZumWechsel.prefix(weg.hilfen))
             kontrolle = weg.vergleich.sichtbar ? s.pruefen : nil
 
             var teile = [Sprachstück(text: titel, fach: .deutsch)]
@@ -184,21 +184,11 @@ extension Lernstation {
     /// Erst die neue Aufgabe untersuchen, dann einen möglichen Weg
     /// ausprobieren. Die ursprüngliche Musterlösung bleibt geschlossen.
     var hilfenZumWechsel: [String] {
-        switch code {
-        case "MA.1.A.1.b":
-            return ["Zeige zuerst nur die Vögel, die am Anfang auf dem Ast sitzen.",
-                    "Beuge für jeden Vogel, der wegfliegt, einen Finger. Was machst du, wenn einer landet?"]
-        case "MA.1.A.4.h":
-            return ["Wie oft bekommst du die beiden Bonuskarten in dieser Runde?",
-                    "Lege die Bonuskarten zur Seite. Teile die übrigen Karten gleichmässig auf die Päckli auf."]
-        case "MI.1.4.a":
-            return ["Welches kleine Wort in der Frage des Hasen hat sich geändert?",
-                    "Stelle dir vor, du willst mitspielen. Welche Nachricht hilft dir, rechtzeitig zu kommen?"]
-        case "MI.2.1.g":
-            return ["Zeichne die beiden erlaubten Reihen untereinander.",
-                    "Vergleiche jede Reihe mit der Nachricht. Male für jede andere Stelle einen Punkt. Wie viele Punkte sind jetzt erlaubt?"]
-        default: break
+        if let hilfe = Wechselhilfe.register[code], hilfe.passt(zu: self) {
+            return hilfe.texte
         }
+        // Bei geänderten Aufgaben niemals alte Angaben oder Zahlen vorlesen.
+        // Der vollständige Abgleich beider Kantone verlangt ein passendes Paar.
         let erster: String
         let zweiter: String
         switch fach {
