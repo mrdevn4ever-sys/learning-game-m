@@ -120,6 +120,7 @@ public struct Zielprobe: Equatable, Sendable {
             switch eingabe {
             case .auswahl(let i): art = "Deine Wahl «" + optionen[i] + "»"
             case .tastatur: art = "Deine Eingabe"
+            case .schreibblattV1: art = "Deine Zahl vom Schreibblatt"
             }
             switch vergleich {
             case .ziel: return art + " passt hier."
@@ -134,6 +135,7 @@ public struct Zielprobe: Equatable, Sendable {
             if tipp { details.append("Tipp geöffnet") }
             if vorlesen { details.append("Vorlesen angefordert") }
             if details.isEmpty { details.append("Kein Tipp oder Vorlesen auf diesem Blatt") }
+            if case .schreibblattV1 = eingabe { details.append("Zahl vom Schreibblatt übernommen") }
             if begegnung > 1 { details.append("Frage schon einmal geöffnet") }
             return details.joined(separator: " · ")
         }
@@ -143,6 +145,9 @@ public struct Zielprobe: Equatable, Sendable {
             case .auswahl(let i):
                 guard auswahl, optionen.indices.contains(i) else { return false }
                 vergleich = ((i == 1) == rechts) ? .ziel : .alternative
+            case .schreibblattV1(let wert):
+                guard !auswahl, aufgabe.ganzeZahlen else { return false }
+                vergleich = wert
             case .tastatur(let wert):
                 guard !auswahl, wert != .andererWert || aufgabe.ganzeZahlen else { return false }
                 vergleich = wert

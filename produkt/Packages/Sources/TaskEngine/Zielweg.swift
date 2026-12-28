@@ -135,6 +135,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
     public enum Eingabe: Codable, Equatable, Sendable {
         case auswahl(Int)
         case tastatur(Fall.Vergleich)
+        case schreibblattV1(Fall.Vergleich)
     }
 
     public enum Schritt: Codable, Equatable, Sendable {
@@ -178,6 +179,9 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
             case .auswahl(let index):
                 guard auswahl, index == 0 || index == 1 else { return nil }
                 return (index == 1) == rechts ? .ziel : .alternative
+            case .schreibblattV1(let art):
+                guard !auswahl, fall.ganzeZahlen else { return nil }
+                return art
             case .tastatur(let art):
                 guard !auswahl, art != .andererWert || fall.ganzeZahlen else { return nil }
                 return art
@@ -202,9 +206,9 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
             switch (eingabe, vergleich) {
             case (.auswahl, .ziel): "Die gewählte Antwort passt."
             case (.auswahl, _): "Die gewählte Antwort passt hier noch nicht."
-            case (.tastatur, .ziel): "Die Eingabe passt zur hinterlegten Lösung."
-            case (.tastatur, .andererWert): "Die eingegebene Zahl hat einen anderen Wert."
-            case (.tastatur, .alternative): "Diese Eingabe passt hier noch nicht."
+            case (.tastatur, .ziel), (.schreibblattV1, .ziel): "Die Eingabe passt zur hinterlegten Lösung."
+            case (.tastatur, .andererWert), (.schreibblattV1, .andererWert): "Die eingegebene Zahl hat einen anderen Wert."
+            case (.tastatur, .alternative), (.schreibblattV1, .alternative): "Diese Eingabe passt hier noch nicht."
             }
         }
 
@@ -215,6 +219,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
             if versuch.tipps > 0 { teile.append("Hilfe \(versuch.tipps) von 3 geöffnet") }
             if versuch.vorlesen { teile.append("Vorlesen angefordert") }
             if teile.isEmpty { teile.append("Keine Hilfe auf diesem Blatt geöffnet") }
+            if case .schreibblattV1 = eingabe { teile.append("Zahl vom Schreibblatt übernommen") }
             if früherBearbeitet { teile.append("Aufgabe schon einmal beantwortet") }
             return teile.joined(separator: " · ")
         }
@@ -508,6 +513,8 @@ public extension Zieljournal {
         }
         if case .auswahl(let i) = b.eingabe, b.versuch.möglichkeiten.indices.contains(i) {
             teile.append("Auswahl · " + b.versuch.möglichkeiten[i])
+        } else if case .schreibblattV1 = b.eingabe {
+            teile.append("Schreibblatt · Das Vergleichsergebnis bleibt gespeichert. Ob Stift, Finger oder Tasten verwendet wurden, ist offen.")
         } else {
             teile.append("Tastatureingabe · Nur das Vergleichsergebnis wurde gespeichert.")
         }

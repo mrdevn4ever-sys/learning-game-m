@@ -4,6 +4,7 @@ import TaskEngine
 @MainActor
 struct ZahlenhilfeView: View {
     @Environment(\.scenePhase) private var phase
+    @State private var blattOffen = false
     @State private var rechnung: Zahlenhilfe?
     @State private var eingabe = ""
     @State private var ungültig = false
@@ -85,7 +86,11 @@ struct ZahlenhilfeView: View {
             stimme = id
             gesucht = true
         }
-        .onDisappear { neu(nil) }
+        .environment(\.wertblattOffen, $blattOffen)
+        .onDisappear {
+            ton.stoppe()
+            if !blattOffen { neu(nil) }
+        }
         .onChange(of: phase) {
             if phase != .active { ton.stoppe() }
             if phase == .background { neu(nil) }
@@ -123,7 +128,7 @@ struct ZahlenhilfeView: View {
         }
     }
 
-    private func feld(_ titel: String, id: String, weiter: @escaping () -> Void) -> some View {
+    @ViewBuilder private func feld(_ titel: String, id: String, weiter: @escaping () -> Void) -> some View {
         TextField(titel, text: $eingabe)
             .accessibilityLabel(Text(titel))
             .accessibilityIdentifier("zahlhilfe-" + id)
@@ -134,6 +139,11 @@ struct ZahlenhilfeView: View {
             .focused($schreibt)
             .onChange(of: eingabe) { ungültig = false }
             .onSubmit(weiter)
+        WertblattTaste(art: id == "eingabe" ? .rechnung : .ganz, titel: titel,
+                       kennung: "zahlhilfe-blatt-" + id, wert: $eingabe) {
+            schreibt = false
+            ton.stoppe()
+        }
     }
 
     private func beginnen() {
@@ -211,7 +221,7 @@ struct ZahlenhilfeView: View {
 
     @ViewBuilder private func schritt(_ h: Zahlenhilfe, _ w: Zahlenhilfe.Weg, _ s: Zahlenhilfe.Schritt) -> some View {
         Text("Schritt \(zeilen.count + 1) von \(plan.count) · \(h.titel(w))").font(.headline)
-        ZahlenhilfeAntwort(s: s, vorlesen: { hören($0) }) { gleichung, gezeigt in
+        ZahlenhilfeAntwort(s: s, vorlesen: { hören($0) }, stoppen: { ton.stoppe() }) { gleichung, gezeigt in
             lösungGezeigt = lösungGezeigt || gezeigt
             zeilen.append(gleichung)
             wechseln()
@@ -274,6 +284,7 @@ struct ZahlenhilfeView: View {
 private struct ZahlenhilfeAntwort<Ton: View>: View {
     let s: Zahlenhilfe.Schritt
     let vorlesen: (String) -> Ton
+    let stoppen: () -> Void
     let weiter: (String, Bool) -> Void
     @State private var antwort = ""
     @State private var rückmeldung: Zahlenhilfe.Prüfung?
@@ -284,7 +295,9 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
     @AccessibilityFocusState private var fokus: Ort?
     private enum Ort: Hashable { case hilfe, antwort, probe }
 
-    init(s: Zahlenhilfe.Schritt, vorlesen: @escaping (String) -> Ton, weiter: @escaping (String, Bool) -> Void) {
+    init(s: Zahlenhilfe.Schritt, vorlesen: @escaping (String) -> Ton,
+         stoppen: @escaping () -> Void, weiter: @escaping (String, Bool) -> Void) {
+        self.stoppen = stoppen
         self.s = s
         self.vorlesen = vorlesen
         self.weiter = weiter
@@ -320,6 +333,10 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
             .onChange(of: antwort) { löschen() }
             .accessibilityLabel("Meine Zahl für diesen Schritt")
             .accessibilityIdentifier("zahlhilfe-wert")
+        WertblattTaste(art: .vorzeichen, titel: "Meine Zahl", kennung: "zahlhilfe-blatt-wert", wert: $antwort) {
+            stoppen()
+            schreibt = nil
+        }
         if let rückmeldung, case .passt(let gleichung) = rückmeldung {
             Label("Diese Zahl passt.", systemImage: "checkmark.circle")
                 .accessibilityFocused($fokus, equals: .antwort)
@@ -391,6 +408,10 @@ private struct ZahlenhilfeAntwort<Ton: View>: View {
                 .onSubmit { vergleichen(probe) }
                 .accessibilityLabel("Meine Zahl zur Zwischenfrage")
                 .accessibilityIdentifier("zahlhilfe-gegentest")
+            WertblattTaste(art: .vorzeichen, titel: "Zwischenfrage", kennung: "zahlhilfe-blatt-gegentest", wert: $test) {
+                stoppen()
+                schreibt = nil
+            }
             Button("Zwischenfrage prüfen") { vergleichen(probe) }
                 .accessibilityIdentifier("zahlhilfe-gegenpruefen")
             if let antwortTest {
@@ -549,7 +570,7 @@ struct RechenschritteView: View {
         Zielton(text: gesprochen(text), fach: .mathematik, freigegeben: true) {}
     }
 
-    private func feld(_ titel: String, id: String, wert: Binding<String>,
+    @ViewBuilder private func feld(_ titel: String, id: String, wert: Binding<String>,
                       art: Feld, senden: @escaping () -> Void) -> some View {
         TextField(titel, text: wert)
             .textFieldStyle(.roundedBorder)
@@ -562,6 +583,10 @@ struct RechenschritteView: View {
             .focused($fokus, equals: art)
             .onSubmit(senden)
             .onChange(of: wert.wrappedValue) { meldung = "" }
+        WertblattTaste(art: art == .wert ? .zwischenwert : .rechnung, titel: titel,
+                       kennung: "term-blatt-" + id, wert: wert) {
+            fokus = nil
+        }
     }
 
     @ViewBuilder private var nachricht: some View {

@@ -338,7 +338,7 @@ private struct Zielblatt: View {
     let versuch: Zielweg.Versuch
     let scroll: ScrollViewProxy
     let ausführen: (Zielweg.Schritt) -> Void
-    @State private var eingabe = ""
+    @State private var eingabe = Zielentwurf()
     @State private var wahl: Int?
     @State private var offen = false
     @State private var notiz = Lernnotiz()
@@ -371,7 +371,7 @@ private struct Zielblatt: View {
             if versuch.auswahl { antworten } else { tastatur }
             Lernentwurf(notiz: $notiz)
             hilfen
-            Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und dein getippter Text.")
+            Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und deine offene Eingabe.")
                 .font(.callout).foregroundStyle(.secondary)
         }
         .onChange(of: versuch.tipps) { zeigen(.tipp) }
@@ -409,13 +409,13 @@ private struct Zielblatt: View {
             if let wahl { ausführen(.abgeben(.auswahl(wahl))) }
         }.disabled(wahl == nil).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("ziel-wahl-pruefen")
-        Button("Zur Tastatureingabe") { ausführen(.tastaturV1) }.accessibilityIdentifier("ziel-zur-tastatur")
+        Button("Zur eigenen Eingabe") { ausführen(.tastaturV1) }.accessibilityIdentifier("ziel-zur-tastatur")
     }
 
     @ViewBuilder private var tastatur: some View {
         Text(fall.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort versuchen. Ich erkenne hier nur einzelne vorgegebene Formulierungen.")
             .font(.callout)
-        TextField("Meine Antwort", text: $eingabe, axis: .vertical)
+        TextField("Meine Antwort", text: $eingabe.text, axis: .vertical)
             .textFieldStyle(.roundedBorder)
             .autocorrectionDisabled().textInputAutocapitalization(.never)
             .lineLimit(1...5)
@@ -423,15 +423,19 @@ private struct Zielblatt: View {
             .onChange(of: eingabe) { offen = false }
             .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
             .accessibilityIdentifier("ziel-eingabe")
+        if fall.ganzeZahlen {
+            WertblattTaste(art: .vorzeichen, titel: "Meine Antwort", kennung: "ziel-blatt",
+                           wert: $eingabe.blatt) { schreibt = false }
+        }
         if versuch.zurückZurEingabe {
             Text("Du hast die Antworten schon gesehen. Das bleibt beim Versuch vermerkt.").font(.callout)
         }
         Button("Meine Eingabe prüfen") {
             schreibt = false
-            if let art = fall.vergleichen(eingabe) {
-                ausführen(.abgeben(.tastatur(art)))
+            if let art = eingabe.vergleichen(fall) {
+                ausführen(.abgeben(art))
             } else { offen = true }
-        }.disabled(eingabe.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }.disabled(eingabe.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-eingabe-pruefen")
         if offen {
             Text(fall.ganzeZahlen
@@ -561,7 +565,7 @@ private struct ProbeAufgabeView: View {
     let fach: Reisefach
     let scroll: ScrollViewProxy
     let senden: (Zielprobe.Schritt) -> Void
-    @State private var text = ""
+    @State private var text = Zielentwurf()
     @State private var wahl: Int?
     @State private var unklar = false
     @State private var verlassen = false
@@ -626,21 +630,25 @@ private struct ProbeAufgabeView: View {
     @ViewBuilder private var eingeben: some View {
         Text(blatt.aufgabe.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort eingeben. Ich kenne nur wenige genaue Formulierungen.")
             .font(.callout)
-        TextField("Meine Antwort", text: $text, axis: .vertical)
+        TextField("Meine Antwort", text: $text.text, axis: .vertical)
             .textFieldStyle(.roundedBorder).focused($schreibt)
             .autocorrectionDisabled().textInputAutocapitalization(.never).lineLimit(1...5)
             .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
             .accessibilityIdentifier("probe-text")
             .onChange(of: text) { unklar = false }
+        if blatt.aufgabe.ganzeZahlen {
+            WertblattTaste(art: .vorzeichen, titel: "Meine Antwort", kennung: "probe-blatt",
+                           wert: $text.blatt) { schreibt = false }
+        }
         if blatt.zurückZurEingabe {
             Text("Du hast die Antworten schon gesehen. Das bleibt beim Versuch vermerkt.").font(.callout)
                 .accessibilityIdentifier("probe-wechselhinweis")
         }
         Button("Eingabe bestätigen") {
             schreibt = false
-            if let wert = blatt.aufgabe.vergleichen(text) { senden(.antwort(blatt.art, .tastatur(wert))) }
+            if let wert = text.vergleichen(blatt.aufgabe) { senden(.antwort(blatt.art, wert)) }
             else { unklar = true }
-        }.disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }.disabled(text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-pruefen")
         if unklar {
             Text(blatt.aufgabe.ganzeZahlen
@@ -673,7 +681,7 @@ private struct ProbeAufgabeView: View {
             if let wahl { senden(.antwort(blatt.art, .auswahl(wahl))) }
         }.disabled(wahl == nil).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("probe-bestaetigen")
-        Button("Zur Tastatureingabe") { senden(.tastatur(blatt.art)) }
+        Button("Zur eigenen Eingabe") { senden(.tastatur(blatt.art)) }
             .accessibilityIdentifier("probe-zur-tastatur")
     }
 }

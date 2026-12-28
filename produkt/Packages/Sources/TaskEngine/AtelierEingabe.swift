@@ -47,15 +47,14 @@ extension Matheatelier.Format {
         return Int(teil)
     }
 
-    /// Bis sechs Stellen. Eine Gruppierung muss genau drei Endziffern
-    /// abtrennen. Punkt und Komma bleiben ausschliesslich Dezimalzeichen.
-    private static func ganz(_ teil: Substring) -> Int? {
+    /// Jede Gruppe nach der ersten hat drei Stellen. Punkt und Komma
+    /// bleiben ausschliesslich Dezimalzeichen.
+    private static func ganz(_ teil: Substring, bis: Int = 6) -> Int? {
         let gruppen = teil.split(omittingEmptySubsequences: false) { "'’ \u{00A0}\u{202F}\u{2009}".contains($0) }
-        if gruppen.count == 1 { return ziffern(teil, bis: 6) }
-        guard gruppen.count == 2, gruppen[1].count == 3,
-              let vorne = ziffern(gruppen[0], bis: 3),
-              let hinten = ziffern(gruppen[1], bis: 3) else { return nil }
-        return vorne * 1000 + hinten
+        if gruppen.count == 1 { return ziffern(teil, bis: bis) }
+        guard let erste = gruppen.first, (1...3).contains(erste.count),
+              gruppen.dropFirst().allSatisfy({ $0.count == 3 }) else { return nil }
+        return ziffern(gruppen.joined()[...], bis: bis)
     }
 
     /// Rechnet ausschliesslich in ganzen Hundertsteln.
@@ -79,7 +78,9 @@ extension Matheatelier.Format {
                 guard let fr = ganz(links[...]), let rp = ziffern(rechts[...], bis: 2) else { return nil }
                 return fr * 100 + rp
             }
-            return ganz(betrag[...])
+            // Sechs Frankenstellen plus die beiden Rappenstellen beim
+            // Wechsel der Einheit. Ohne Rappenangabe bleibt die alte Grenze.
+            return ganz(betrag[...], bis: 8)
         }
         if let prefix = franken.first(where: { text.hasPrefix($0) }) {
             return dezimal(text.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces))

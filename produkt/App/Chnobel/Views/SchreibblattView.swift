@@ -56,6 +56,14 @@ struct SchreibblattView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .fullScreenCover(isPresented: $rechnen) { Rechenblatt() }
+        .onChange(of: handschrift) { _, aktiv in
+            guard !aktiv else { return }
+            let vorher = sheet.active
+            for i in sheet.fields.indices where sheet.fields[i].previewed {
+                sheet.drawingChanged(at: i)
+            }
+            sheet.select(vorher)
+        }
     }
 
     private var writingArea: some View {
@@ -214,7 +222,7 @@ struct SchreibblattView: View {
         return Int(text)
     }
 
-    fileprivate static func eingabe(_ drawing: PKDrawing, punkte: Bool = false) -> StrokeInput? {
+    static func eingabe(_ drawing: PKDrawing, punkte: Bool = false) -> StrokeInput? {
         let strokes = drawing.strokes
         guard (1...3).contains(strokes.count) else { return nil }
         var remaining = 2048
@@ -374,7 +382,7 @@ struct Rechenblatt: View {
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .onChange(of: handschrift) { _, aktiv in
-                guard !aktiv, zahlÜbernehmen != nil else { return }
+                guard !aktiv else { return }
                 // Auch bei einer Änderung im offenen Blatt keine neue
                 // Auswertung. Die Zeichnungen und Tastenwahl bleiben sichtbar.
                 let vorher = blatt.active

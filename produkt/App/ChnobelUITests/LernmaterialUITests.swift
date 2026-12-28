@@ -1183,7 +1183,7 @@ final class LernmaterialUITests: XCTestCase {
             }
             // Eine Wischgeste darf weder einen Strich erzeugen noch den
             // Cursor in einem Textfeld verschieben oder die Tastatur bedienen.
-            let zeichenfeld = ["blatt-feld", "zeichen-stift", "sach-skizze"].contains(knoten.identifier)
+            let zeichenfeld = ["blatt-feld", "zeichen-stift", "wert-stift", "sach-skizze"].contains(knoten.identifier)
                 || ["Platz zum Zeichnen", "Platz für deine eigene Skizze"].contains(knoten.label)
             if zeichenfeld || Self.aussparen.contains(art) {
                 if !sichtbar.isEmpty { sperren.append(sichtbar.insetBy(dx: -3, dy: -3)) }
@@ -1475,6 +1475,40 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("sach-vergleich", app).exists)
     }
 
+    @MainActor func testTermblattMitKommaUndNegativerKorrektur() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-terme", app)
+        tippe("term-blatt-eingabe", app)
+        for (i, zeichen) in "1,5−2".enumerated() {
+            if i > 0 { tippe("wert-weiter", app) }
+            tippe("wert-taste-" + String(zeichen), app)
+            tippe("wert-bestaetigen", app)
+        }
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("term-eingabe", app).value as? String, "1,5−2")
+        XCTAssertFalse(element("term-direkt", app).exists)
+        tippe("term-beginnen", app)
+        tippe("term-direkt", app)
+        tippe("term-blatt-antwort", app)
+        tippe("wert-taste-−", app)
+        tippe("wert-bestaetigen", app)
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        tippe("wert-weiter", app)
+        wertZiffer(0, app)
+        tippe("wert-trennen", app)
+        wertZiffer(6, app)
+        XCTAssertTrue(finde("wert-uebernehmen", app).exists)
+        tippe("wert-taste-5", app)
+        XCTAssertTrue(element("wert-uebernehmen", app).waitForNonExistence(timeout: 5))
+        tippe("wert-bestaetigen", app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("term-antwort", app).value as? String, "−0,5")
+        XCTAssertFalse(element("term-fertig", app).exists)
+        tippe("term-pruefen", app)
+        XCTAssertTrue(finde("term-fertig", app).label.hasSuffix("0 Komma fünf"))
+    }
+
     @MainActor func testMehrteiligeRechnungMitFreiemMalSchritt() {
         let app = start()
         tippe("lernreise-hausaufgaben", app)
@@ -1566,6 +1600,152 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(probe.label.contains("6'185 + 2'966 = 9'151"))
         tippe("zahlhilfe-folge", app)
         XCTAssertTrue(probe.waitForNonExistence(timeout: 6))
+    }
+
+    @MainActor private func wertZiffer(_ ziffer: Int, _ app: XCUIApplication) {
+        tippe("wert-taste-\(ziffer)", app)
+        tippe("wert-bestaetigen", app)
+    }
+
+    @MainActor func testZielblattOhneLesefunktionMitGetrennterRueckfrage() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-ohne-erkennung"]
+        app.launch()
+        tippe("station-lernreise", app)
+        übungsweg(app)
+        tippe("ziel-teil-üben", app)
+        tippe("ziel-blatt", app)
+        XCTAssertTrue(finde("wert-stift", app).exists)
+        XCTAssertFalse(element("wert-lesen", app).exists)
+        wertZiffer(9, app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("ziel-eingabe", app).value as? String, "9")
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("anderen Wert"))
+        tippe("probe-start-schritt", app)
+        tippe("probe-blatt", app)
+        XCTAssertFalse(finde("wert-bestaetigen", app).isEnabled)
+        XCTAssertFalse(element("wert-lesen", app).exists)
+        wertZiffer(6, app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("probe-text", app).value as? String, "6")
+        XCTAssertFalse(element("probe-ergebnis-schritt", app).exists)
+        tippe("probe-pruefen", app)
+        XCTAssertTrue(finde("probe-ergebnis-schritt", app).label.contains("Schreibblatt passt hier."))
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("anderen Wert"))
+    }
+
+    @MainActor func testMessblattUhrAbbrechenUndMinutenKorrigieren() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-messen", app)
+        tippe("mess-beispiel", app)
+        tippe("mess-blatt-eins", app)
+        wertZiffer(1, app)
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        tippe("wert-schliessen", app)
+        XCTAssertEqual(finde("mess-eins", app).value as? String, "23:45")
+        XCTAssertEqual(finde("mess-zwei", app).value as? String, "00:20")
+
+        tippe("mess-blatt-zwei", app)
+        XCTAssertFalse(finde("wert-bestaetigen", app).isEnabled)
+        wertZiffer(0, app)
+        tippe("wert-weiter", app)
+        wertZiffer(0, app)
+        tippe("wert-trennen", app)
+        wertZiffer(6, app)
+        tippe("wert-weiter", app)
+        wertZiffer(0, app)
+        // 00:60 darf weder als 01:00 noch als unvollständige Uhrzeit ins Feld.
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        tippe("wert-feld-2", app)
+        wertZiffer(1, app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("mess-zwei", app).value as? String, "00:10")
+        XCTAssertEqual(finde("mess-eins", app).value as? String, "23:45")
+        tippe("mess-start", app)
+        tippe("mess-direkt", app)
+        tippe("mess-blatt-antwort", app)
+        XCTAssertFalse(element("wert-trennen", app).exists)
+        wertZiffer(2, app)
+        tippe("wert-weiter", app)
+        wertZiffer(5, app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("mess-antwort", app).value as? String, "25")
+        XCTAssertFalse(element("mess-status", app).exists)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("25 min passt zu diesem Schritt."))
+    }
+
+    @MainActor func testMessblattGeldErstNachKorrekturUndPruefung() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-messen", app)
+        tippe("mess-art", app)
+        let wechsel = app.buttons["Rückgeld oder Fehlbetrag"]
+        XCTAssertTrue(wechsel.waitForExistence(timeout: 8))
+        wechsel.tap()
+        tippe("mess-beispiel", app)
+        tippe("mess-start", app)
+        tippe("mess-direkt", app)
+        tippe("mess-blatt-antwort", app)
+        wertZiffer(6, app)
+        tippe("wert-trennen", app)
+        wertZiffer(2, app)
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        tippe("wert-weiter", app)
+        wertZiffer(6, app)
+        let übernehmen = finde("wert-uebernehmen", app)
+        XCTAssertTrue(finde("wert-folge", app).exists)
+        tippe("wert-leeren", app)
+        XCTAssertTrue(übernehmen.waitForNonExistence(timeout: 5))
+        tippe("wert-taste-5", app)
+        XCTAssertFalse(übernehmen.exists)
+        tippe("wert-bestaetigen", app)
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("mess-antwort", app).value as? String, "6.25")
+        XCTAssertFalse(element("mess-status", app).exists)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("Wähle einen Satz"))
+        XCTAssertFalse(element("mess-weiter", app).exists)
+        tippe("mess-satz-zurück", app)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("Ich bekomme Geld zurück."))
+    }
+
+    @MainActor func testMessblattMassVomFingerZurTaste() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-messen", app)
+        tippe("mess-art", app)
+        let länge = app.buttons["Längen umrechnen"]
+        XCTAssertTrue(länge.waitForExistence(timeout: 8))
+        länge.tap()
+        tippe("mess-blatt-eins", app)
+        let stift = finde("wert-stift", app)
+        let lesen = finde("wert-lesen", app)
+        XCTAssertFalse(lesen.isEnabled)
+        XCTAssertTrue(freilegen(stift, "wert-stift", app))
+        let oben = stift.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))
+        let unten = stift.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        tippe("wert-lesen", app)
+        XCTAssertFalse(element("wert-uebernehmen", app).exists)
+        wertZiffer(2, app)
+        tippe("wert-trennen", app)
+        XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: false, timeout: 5))
+        wertZiffer(5, app)
+        tippe("wert-feld-0", app)
+        XCTAssertTrue(lesen.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        tippe("wert-uebernehmen", app)
+        XCTAssertEqual(finde("mess-eins", app).value as? String, "2,5")
+        tippe("mess-start", app)
+        tippe("mess-direkt", app)
+        eingeben("mess-antwort", "250", app)
+        tippe("mess-pruefen", app)
+        XCTAssertTrue(finde("mess-status", app).label.contains("250 cm passt zu diesem Schritt."))
     }
 
     @MainActor func testRightAmountAloneDoesNotSettleChangeDirection() {

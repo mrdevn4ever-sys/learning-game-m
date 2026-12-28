@@ -1,6 +1,6 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
-Entwicklungsstand vom 27. Dezember 2026. Aufruf im Reiseheft unter Lernreise → Hausaufgaben. Die [Ansicht](../../produkt/App/Chnobel/Views/HausaufgabenView.swift) übernimmt Klasse, Kanton und Bildprofil. Ein gespeichertes Blatt behält seinen ursprünglichen Jahrgang. Die Lernreise selbst wechselt dadurch weder Klasse noch Kanton.
+Entwicklungsstand vom 28. Dezember 2026. Aufruf im Reiseheft unter Lernreise → Hausaufgaben. Die [Ansicht](../../produkt/App/Chnobel/Views/HausaufgabenView.swift) übernimmt Klasse, Kanton und Bildprofil. Ein gespeichertes Blatt behält seinen ursprünglichen Jahrgang. Die Lernreise selbst wechselt dadurch weder Klasse noch Kanton.
 
 ## Ablauf
 
@@ -13,6 +13,8 @@ Unter **Direkt üben** stehen die [Kurzaufgaben ohne Auswahl](freifragen.md) fü
 5. Ein [Vergleich](../../produkt/Packages/Sources/TaskEngine/Hausblatt.swift) nennt die erste abweichende Wortposition. Dabei zählen Grossschreibung und Satzzeichen mit, wiederholte Leerzeichen werden zusammengefasst. Der Inhalt freier Texte oder Zeichnungen braucht eigene Prüfung. Es gibt keine Bewertung im Journal und keinen Eintrag im Bericht.
 
 ## Gezielte Hilfen
+
+Das [Schreibblatt für Zahlen, Uhrzeit, Geld, Masse und Rechnungen](stellenblatt.md) unterstützt auch den Wechsel zwischen Zeichnung und Tasten. Jede Stelle lässt sich vor der Übernahme nochmals öffnen.
 
 | Bereich | Was das Kind tun kann | Was geprüft wird |
 |---|---|---|

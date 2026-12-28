@@ -992,6 +992,12 @@ private struct Freiarbeit: View {
                 .onSubmit { schreibt = false }
                 .accessibilityIdentifier("frei-antwort")
                 .onChange(of: text) { meldung = "" }
+            if f.art == .zahl {
+                WertblattTaste(art: .ganz, titel: "Deine Antwort", kennung: "frei-blatt", wert: $text) {
+                    schreibt = false
+                    vortrag.stoppe()
+                }
+            }
             if !meldung.isEmpty {
                 Text(meldung).accessibilityIdentifier("frei-offen")
                     .accessibilityFocused($fokus, equals: .auskunft)

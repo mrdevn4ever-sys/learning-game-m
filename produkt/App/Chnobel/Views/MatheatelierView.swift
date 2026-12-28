@@ -1,3 +1,4 @@
+import InputKit
 import SwiftUI
 import TaskEngine
 
@@ -81,7 +82,7 @@ private struct Atelierserie: View {
                             if fehlt { Tonhinweis() }
                         }
                         Atelierskizze(bild: fall.bild)
-                        Atelierantwort(aufgabe: fall, stand: $blätter[position]).id(fall.id)
+                        Atelierantwort(aufgabe: fall, stand: $blätter[position], stoppen: { ton.stoppe() }).id(fall.id)
                         Button("Zurück zur vorigen Aufgabe") { wechseln(-1) }
                             .disabled(position == 0).frame(minHeight: 44)
                         if position + 1 < reihe.count {
@@ -138,6 +139,16 @@ private struct Atelierserie: View {
 private struct Atelierantwort: View {
     let aufgabe: Matheatelier
     @Binding var stand: Arbeitsstand
+    let stoppen: () -> Void
+
+    private var schreibart: Stellenblatt.Art {
+        switch aufgabe.format {
+        case .uhrzeit: .uhr
+        case .hundertstel("Franken"): .geld
+        case .hundertstel: .mass
+        case .zahl: .ganz
+        }
+    }
     @FocusState private var schreiben: Bool
     @AccessibilityFocusState private var ergebnis: Bool
 
@@ -160,6 +171,14 @@ private struct Atelierantwort: View {
             .autocorrectionDisabled().textFieldStyle(.roundedBorder).focused($schreiben)
             .accessibilityLabel(aufgabe.format.vorgabe)
             .accessibilityIdentifier("atelier-antwort")
+            WertblattTaste(art: schreibart, titel: aufgabe.format.vorgabe, kennung: "atelier-blatt",
+                           wert: Binding(get: { stand.antwort }, set: { wert in
+                               stand.antwort = wert
+                               stand.prüfung = nil
+                           })) {
+                schreiben = false
+                stoppen()
+            }
             Button("Eingabe prüfen") {
                 schreiben = false
                 stand.prüfung = aufgabe.abgleich(stand.antwort)

@@ -773,6 +773,9 @@ private struct SachaufgabeView: View {
                 .focused($tastatur, equals: id).autocorrectionDisabled()
                 .accessibilityLabel(Text(titel)).accessibilityIdentifier(id)
                 .onChange(of: wert.wrappedValue) { meldung = nil }
+            WertblattTaste(art: .ganz, titel: titel, kennung: id + "-blatt", wert: wert) {
+                tastatur = nil
+            }
         }
     }
 

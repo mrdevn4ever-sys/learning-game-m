@@ -215,6 +215,19 @@ public struct Messhilfe: Sendable, Equatable {
     }
 
     public struct Schritt: Sendable, Equatable {
+        /// Legt nur die verfügbaren Trennzeichen fest. Werte, Anzahl der
+        /// Lösungsstellen und Vergleiche bleiben dem Schreibblatt unbekannt.
+        public enum Schreibart: Sendable, Equatable { case ganz, geld, uhr, mass }
+
+        public var schreibart: Schreibart {
+            switch feld {
+            case .rappen, .minuten, .tage: .ganz
+            case .franken: .geld
+            case .uhr: .uhr
+            case .mass: .mass
+            }
+        }
+
         fileprivate enum Feld: Sendable, Equatable {
             case rappen, franken, minuten, uhr, tage, mass(Einheit)
         }
@@ -295,8 +308,10 @@ public struct Messhilfe: Sendable, Equatable {
                 antwort = Messhilfe.uhr(n) + " Uhr"
                 hinweis = "Nach 23:59 kommt 00:00. Teile die Minuten seit Mitternacht durch 60. Der Rest steht rechts vom Doppelpunkt."
             case .tage:
-                guard text == "0" || text == "1" else { return .format("0 heisst am selben Tag, 1 am nächsten Tag.") }
-                gelesen = text == "1" ? 1 : 0
+                guard let tage = Messhilfe.ganz(text), tage <= 1 else {
+                    return .format("0 heisst am selben Tag, 1 am nächsten Tag.")
+                }
+                gelesen = tage
                 antwort = gelesen == 1 ? "Am nächsten Tag" : "Am selben Tag"
                 hinweis = "Ein ganzer Tag hat 24 mal 60 Minuten. Prüfe, ob die Fahrt über Mitternacht führt."
             case .mass(let e):

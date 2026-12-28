@@ -1,3 +1,4 @@
+import InputKit
 import SwiftUI
 import TaskEngine
 
@@ -5,6 +6,7 @@ import TaskEngine
 /// die geprüfte Aufgabe und sichtbare Hinweise, nie den eingetippten Rohtext.
 @MainActor
 struct MesshilfeView: View {
+    @State private var blattOffen = false
     @State private var eingabe = Messhilfe.Eingabe(.dauer)
     @State private var aufgabe: Messhilfe?
     @State private var nummer: Int?
@@ -60,7 +62,11 @@ struct MesshilfeView: View {
             if phase != .active { ton.stoppe() }
             if phase == .background { leeren() }
         }
-        .onDisappear { leeren() }
+        .environment(\.wertblattOffen, $blattOffen)
+        .onDisappear {
+            ton.stoppe()
+            if !blattOffen { leeren() }
+        }
     }
 
     private var formular: some View {
@@ -147,6 +153,25 @@ struct MesshilfeView: View {
         }
     }
 
+    /// Ausschliesslich die Einheit und die Rolle des Felds entscheiden über
+    /// die Tasten. Auch eine falsche Antwort lässt sich vollständig eintragen.
+    private func schreibart(_ id: String) -> Stellenblatt.Art {
+        if id == "antwort", let aufgabe, let nummer, aufgabe.schritte.indices.contains(nummer) {
+            switch aufgabe.schritte[nummer].schreibart {
+            case .ganz: return .ganz
+            case .geld: return .geld
+            case .uhr: return .uhr
+            case .mass: return .mass
+            }
+        }
+        switch eingabe.art {
+        case .dauer: return .uhr
+        case .ankunft: return id == "eins" ? .uhr : .ganz
+        case .wechsel, .zusammen: return .geld
+        case .laenge, .gewicht, .inhalt: return .mass
+        }
+    }
+
     private func feld(_ name: String, _ beispiel: String, _ id: String, _ wert: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(name).font(.headline)
@@ -160,6 +185,10 @@ struct MesshilfeView: View {
                 .focused($schreibt, equals: id)
                 .accessibilityLabel(name)
                 .accessibilityIdentifier("mess-" + id)
+            WertblattTaste(art: schreibart(id), titel: name, kennung: "mess-blatt-" + id, wert: wert) {
+                schreibt = nil
+                ton.stoppe()
+            }
         }
     }
 
