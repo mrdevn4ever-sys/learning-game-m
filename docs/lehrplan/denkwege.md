@@ -1,8 +1,10 @@
 # Noch einmal anders
 
-[Produkt ddad47b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ddad47bc8256303f083cf61ee597421c11897873) · [Aufgaben](../../produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift) · [Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkspur.swift) · [Offener Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52380256714/job/162018672977) · [Einzelne Zählungen](denkwege-ddad47b.json)
+[Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [Aufgaben](../../produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift) · [Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkspur.swift) · [Offener Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189069) · [Einzelne Zählungen](denkwege-552d1e8.json)
 
 ## Was das Kind sieht
+
+Die [22 Stationen](anschluss.md) führen bei Bedarf zum jeweiligen Thema. [Weitere Beispiele und Material](weiterueben.md) sind nach der Abgabe verfügbar.
 
 Im Reiseheft unter «Etwas entdecken» führt «Noch einmal anders» zu sieben Themen. Jedes hat drei Aufgaben. Bei 8 + 4 = □ + 5 ist 12 eine mögliche Eingabe. Die Rückmeldung zeigt, dass die rechte Seite damit 17 ergäbe. Sie erklärt die Gleichheit, ohne dem Kind eine Ursache zuzuschreiben. Anschliessend verteilt es Gewichte gedanklich auf einer Waage und setzt beim dritten Versuch auf der linken Seite ein.
 
@@ -41,11 +43,11 @@ Der [erste Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs
 
 Für jede der drei Kategorien gab es null falsche Zuschreibungen unter den als solche ausgegebenen Fällen und null ausgelassene Urteile unter den erwarteten Fällen. Die Nenner sind jeweils 191, 86 und 35. Das gilt für die Kategorie und den ersten Satz. Wortmuster für pauschale Zuschreibungen erfassen keine beliebigen Umschreibungen. Die getesteten Fälle sind offen und beim Entwickeln bekannt. Das ist keine unabhängige verdeckte Abnahme.
 
-Die [13 Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkspurTests.swift) im [gesamten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52380256714/job/162018672876) prüfen zusätzlich 672 Kombinationen aus Aufgabe, Wahl einschliesslich Auslassen, vier Hilfeständen und zwei Selbsteinschätzungen. Darin enthalten sind separate Tests für Profilgrenzen, doppelte Eingaben, den zeitlichen Abstand, das Ablehnen veralteter Eingaben und das Wiederladen bestätigter Einträge.
+Die [13 Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkspurTests.swift) im [gesamten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170) prüfen zusätzlich 672 Kombinationen aus Aufgabe, Wahl einschliesslich Auslassen, vier Hilfeständen und zwei Selbsteinschätzungen. Darin enthalten sind separate Tests für Profilgrenzen, doppelte Eingaben, den zeitlichen Abstand, das Ablehnen veralteter Eingaben und das Wiederladen bestätigter Einträge.
 
 ## Was am Gerät offen ist
 
-Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) für lesefähige Kinder nutzt nach dem Öffnen des Reisehefts sichtbare Beschriftungen. Die Bedienfunktion kennt keine Lösung. Für den Fall zur Gleichheit prüft der aufrufende Test nach dem Neustart drei angezeigte Rückmeldungen. Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382554726) ist separat nachzuweisen. Die 104 durch die Lernlogik geprüften Verläufe sind keine 104 Bedienläufe.
+Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) für lesefähige Kinder nutzt nach dem Öffnen des Reisehefts sichtbare Beschriftungen. Die Bedienfunktion kennt keine Lösung. Für den Fall zur Gleichheit prüft der aufrufende Test nach dem Neustart drei angezeigte Rückmeldungen. Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565) ist separat nachzuweisen. Die 104 durch die Lernlogik geprüften Verläufe sind keine 104 Bedienläufe.
 
 - Auf kleinem und grossem Bildschirm alle Plättchen ohne seitliches Suchen markieren, einzeln zurücknehmen und neu anordnen lassen. Stimmen Zahl, Haken und zugänglicher Zustand überein?
 - Bei «Fisch» nach dem Wechsel vom erfundenen Wort prüfen, dass die neue Anleitung zum Ende führt. Den Vorleseknopf vor der Wahl getrennt von VoiceOver prüfen. Der Vorleseknopf spricht die Anweisung ohne das Prüfwort. VoiceOver soll die Buchstaben einzeln zugänglich machen. Die [Lesefassungen](lesefassungen.md) enthalten die erwarteten Ansagen und den Ablauf nach einer Pause.

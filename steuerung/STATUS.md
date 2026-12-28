@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Hilfe zur zweiten Aufgabe und weitere Übungen am 28. Dezember 2026
+
+[Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-552d1e8.md). Keine Freigabe.
+
+- Bei [22 ausgewählten Stationen](../docs/lehrplan/anschluss.md) gibt es einen direkten Weg zu einer Aufgabe im selben Themenbereich. Der [Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) zählt 44 Zuordnungen, 62 Blattverweise und vier abgefangene Änderungen in Kopien der Prüfdaten.
+- [16 Pakettests](../docs/lehrplan/weiterueben.md) prüfen unter anderem 5’124 Zuordnungen der Hilfe zum zweiten Auftrag mit je zwei Wegen, 88 abweichende Antworten in den ausgewählten Stationen, 14 neue Beispiele mit 42 Möglichkeiten, 63 Ansagen der ausgewählten Antwort und die Rückkehr zu früheren Versuchen. Die 104 schon vorhandenen offenen Verläufe liefern dieselben schriftlichen Urteile wie auf ddad47b.
+- Die [Rückmeldung](../docs/lehrplan/weiterueben.md) greift das aktuelle Material wieder auf. Bei Werk, Sport und Musik reagiert sie auf den zuletzt bestätigten Stand. Die V1-Termine bleiben erhalten. Die neue Bedienprobe öffnet die Übung aus «Am Teich» und überprüft nach der Rückkehr die frühere Einschätzung und den Termin.
+- [1’569 Pakettests in 179 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 22’218 Zeichenketten in 322 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-552d1e8.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-552d1e8.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die interne signierte Verarbeitung bei Apple bleiben offen.
+
 ## Vorlesen, Wiederaufnahme und sichtbare Hilfe am 28. Dezember 2026
 
 [Produkt ddad47b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ddad47bc8256303f083cf61ee597421c11897873) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-ddad47b.md). Keine Freigabe.

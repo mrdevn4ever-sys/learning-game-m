@@ -588,3 +588,7 @@ Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions
 ## Lesefassungen und Bildhilfe · ddad47b
 
 [Anleitung mit getrennten Prüfpunkten](lesefassungen.md) für den [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382554726). Vier bestehende Bildtests verlangen den sichtbaren Anfang vor jeder Suchgeste. Für die sieben Themen nach einer Abgabe und nach einer Pause über die beiden Einträge im Reiseheft einsteigen. Ansagen sowie Reihenfolge von Rückblick und neuer Aufgabe prüfen. Diese Prüfungen sind am Gerät noch auszuführen.
+
+## Übungsweg aus der Station · 552d1e8
+
+[Prüfpunkte zum Einstieg aus einer Station](weiterueben.md) im [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565). In derselben Sitzung und nach Neustart die alte Wahl und den Termin vor und nach dem Wechsel vergleichen. Auch grosse Schrift, Schaltersteuerung und VoiceOver prüfen.

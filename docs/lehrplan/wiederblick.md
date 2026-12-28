@@ -10,6 +10,12 @@
 - **Fächer und Themen.** Der Kanton und die Klasse bestimmen die Auswahl. In der dritten Klasse erscheint in Luzern Englisch und in Bern Französisch. Über «Zusammenleben und Umwelt» findest du pro Klasse zwei [Geschichten](geschichten.md) mit unterschiedlichen Standpunkten.
 - **Heute wiederholen.** Öffne die Liste, wenn du etwas nochmals ausprobieren möchtest. Die ersten Vorschläge wechseln das Fach, solange es weitere Fächer mit offenen Vorschlägen gibt. Mit «Mehr zeigen» kommen bis zu sechs weitere dazu. Über «Alle Fächer» kannst du ein Fach auswählen.
 
+## Eine zusätzliche Übung fortsetzen
+
+In [22 Lernstationen](anschluss.md) führt ein eigener Knopf bei Bedarf direkt zum Thema. Nach der ersten bestätigten Handlung steht der Weg unter «Weiterlernen». Sobald alle drei Antworten abgegeben sind, wechselt er nach 24 Stunden Gerätezeit zu «Wiederholen». Beim Einstieg kannst du zuerst selbst probieren oder die frühere Wahl ansehen. Dein Stationsversuch bleibt davon getrennt.
+
+Die [freiwillige Zusatzfrage](weiterueben.md) am Ende wird beim Verlassen geschlossen. Dafür entsteht kein eigener Termin.
+
 ## Warum steht diese Aufgabe hier?
 
 | Beispiel | Was dabei geschieht |

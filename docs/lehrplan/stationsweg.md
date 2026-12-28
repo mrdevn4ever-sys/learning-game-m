@@ -2,6 +2,12 @@
 
 [Produktstand ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) · [Abgleich der Stationsquellen und Register](stationsabgleich-ff556d5.json) · [Ausführbare Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/EigenwegTests.swift)
 
+## Hinweise nach dem Vergleich
+
+[Stand 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [Überprüfung am zweiten Auftrag](weiterueben.md) · [Stationen mit direktem Übungsweg](anschluss.md)
+
+Bei einer passenden Antwort auf die Kontrollfrage kommt die Hilfe zur zweiten Aufgabe aus deren eigenem Hinweispaar. Nach einem eigenen Versuch ist das bei Unsicherheit die erste Frage und bei einem Übungswunsch der konkrete Schritt. Beim direkten Vergleich wird die zusätzliche Vorlage ausdrücklich der ersten Aufgabe zugeordnet. Bei einer abweichenden Kontrollantwort hat die Klärung dieser Antwort Vorrang.
+
 ## Kontrollfrage vor dem zweiten Blatt
 
 [40 präzisierte Fragen](kontrollfragen.md) enthalten zum Beispiel die benötigten Spielregeln, Zahlen oder die Zettel am Kiosk. Eine neue Auswahl erhält beim ersten Öffnen eine zufällige Reihenfolge, die für diesen Versuch erhalten bleibt. Das Lehrplanverzeichnis zeigt die aktuelle Kontrollfrage. Die App ordnet den Vorlesetasten die zugehörigen Antworten zu. Alte Journale behalten die damalige Frage und die bereits geöffnete Antwortfolge.
@@ -101,7 +107,7 @@ Die erste zutreffende Bedingung bestimmt die sichtbare Hilfe. Bei mehreren Versu
 | Zwei aufeinanderfolgende Antworten weichen ab | Beispiel Schritt für Schritt erklären |
 | Eingegebene Zahl weicht von beiden Vergleichswerten ab | Gesuchte Grösse und ersten Schritt prüfen |
 | Andere Abweichung | Den Tipp auf den Unterschied anwenden |
-| Antwort passend, zweite Aufgabe noch unsicher | Am Beispiel eine hilfreiche Idee suchen |
+| Antwort passend, zweite Aufgabe noch unsicher | Die erste Hilfe zur zweiten Aufgabe nutzen |
 | Antwort passend, Übung gewünscht | Ersten Schritt für die zweite Aufgabe nutzen |
 | Antwort passend, zweite Aufgabe noch nicht versucht | Andere Situation mit Skizze oder laut angehen |
 | Praktische Teilaufgabe für eine Wiederholung vorgesehen | Auftrag noch einmal anschauen |

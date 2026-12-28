@@ -1,6 +1,6 @@
 # Was die Vorlesetaste sagt
 
-[Produkt ddad47b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ddad47bc8256303f083cf61ee597421c11897873) · [Textregeln](../../produkt/Packages/Sources/TaskEngine/Lernansage.swift) · [Ansagen pro Aufgabe](../../produkt/Packages/Sources/TaskEngine/Denkansage.swift) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382554726)
+[Produkt 552d1e8](https://github.com/mrdevn4ever-sys/learning-game-m/commit/552d1e889fb95bf8546917832986803a7045d439) · [Textregeln](../../produkt/Packages/Sources/TaskEngine/Lernansage.swift) · [Ansagen pro Aufgabe](../../produkt/Packages/Sources/TaskEngine/Denkansage.swift) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387651565)
 
 ## Zuordnung der Ansagen
 
@@ -21,11 +21,11 @@ Bei «Noch einmal anders» teilen sich Auftrag, Möglichkeiten, geöffnete Hilfe
 
 ## Automatische Entwicklungsproben
 
-[Neun Prüfungen zu Texten und Fahrplan](../../produkt/Packages/Tests/TaskEngineTests/LernansageTests.swift) und [sieben zu Ansagen im Lernheft](../../produkt/Packages/Tests/TaskEngineTests/DenkansageTests.swift) im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52380256714/job/162018672876) betreffen unter anderem die 36 Spielhalte, 84 Situationen vor Abgabe und 672 Varianten der bestätigten Antwort. Die Fälle berücksichtigen vier Hilfestände, drei Wahlmöglichkeiten sowie Auslassen, sichere und unsichere Selbstauskunft. Ein alter Aufruf darf keine erst danach geöffnete Hilfe erhalten.
+[Neun Prüfungen zu Texten und Fahrplan](../../produkt/Packages/Tests/TaskEngineTests/LernansageTests.swift) und [sieben zu Ansagen im Lernheft](../../produkt/Packages/Tests/TaskEngineTests/DenkansageTests.swift) im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52386278098/job/162039189170) betreffen unter anderem die 36 Spielhalte, 84 Situationen vor Abgabe und 672 Varianten der bestätigten Antwort. Die Fälle berücksichtigen vier Hilfestände, drei Wahlmöglichkeiten sowie Auslassen, sichere und unsichere Selbstauskunft. Ein alter Aufruf darf keine erst danach geöffnete Hilfe erhalten.
 
 Im [ersten Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52377294428/job/162008480849) fiel die Rückwandlung von «17,5 km» auf. Der Dezimalteil war in der Zwischenfassung bereits in Sprechtext umgewandelt. Nach der Rückwandlung blieb ein zusätzliches Leerzeichen nach dem Komma. Die Umwandlung für dieses Feld erfolgt jetzt bei der Vorbereitung der Ansage. Der ursprüngliche Vergleich bleibt aktiv.
 
-Der [zusätzliche Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52382227852/job/162025390111) übersetzt die [Messung](../../steuerung/werkzeuge/lernreise/lesefassungen/Lesefassungen.swift) mit der unveränderten Textfunktion aus dem geprüften Produkt. Er läuft ohne Netz im Swift-Container.
+Der [zusätzliche Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52387383686/job/162042978207) übersetzt die [Messung](../../steuerung/werkzeuge/lernreise/lesefassungen/Lesefassungen.swift) mit der unveränderten Textfunktion aus dem geprüften Produkt. Er läuft ohne Netz im Swift-Container.
 
 | Gegenstand | Umfang | Kontrolle |
 |---|---:|---|
@@ -34,7 +34,7 @@ Der [zusätzliche Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/
 | Geld | 10’000 Beträge | 0 bis 9’999 Rappen. Je ein Betrag mit vorangestelltem Fr. und nachgestelltem CHF gegen die erwarteten Franken und Rappen. |
 | Rechnung | 2’000 Zahlenpaare | Je mit und ohne Abstände gegen dieselbe erwartete Addition mit offener Lücke. |
 
-Die 688 Felder stammen aus 64 Rechenzeilen einschliesslich früherer Fassungen und 14 Modulzeilen. Sie sind keine Zählung verschiedener aktiver Lektionen. Die Zeichenprüfung ist auf die im Messprogramm genannten Zeichen begrenzt. In den [104 getrennten Verläufen](denkwege-ddad47b.json) waren Ein- und Ausgaben der schriftlichen Urteile bytegleich zum [vorigen Stand](denkwege-d1d48f5.json).
+Die 688 Felder stammen aus 64 Rechenzeilen einschliesslich früherer Fassungen und 14 Modulzeilen. Sie sind keine Zählung verschiedener aktiver Lektionen. Die Zeichenprüfung ist auf die im Messprogramm genannten Zeichen begrenzt. In den [104 getrennten Verläufen](denkwege-552d1e8.json) waren Ein- und Ausgaben der schriftlichen Urteile bytegleich zum [vorigen Stand](denkwege-ddad47b.json).
 
 ## Wiederaufnahme
 
@@ -43,6 +43,10 @@ Unter «Weiterlernen» erscheint eine Aufgabe nach der ersten bestätigten Handl
 Nach 24 Stunden Gerätezeit erscheint das Thema unter «Wiederholen». Die frühere Lösung bleibt beim Einstieg verdeckt. «Früheren Versuch ansehen» zeigt sie auf Wunsch. «Ohne Rückblick beginnen» öffnet die erste Aufgabe ohne Hinweise. Die drei Aufgaben sind dieselben. Eine richtige Wahl nach der Pause kann daher auch auf Erinnerung an das Blatt beruhen.
 
 [Acht zusätzliche Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkansageTests.swift) prüfen unter anderem die Grenze zwischen Sekunde 86’399 und 86’400 nach der letzten Abgabe, sieben Themen in zwölf Kombinationen aus Kanton und Klasse, eine zurückgestellte Geräteuhr, eine bereits laufende Kartenrunde und den erneuten Aufbau aus einem gespeicherten Heft. Der Wiederaufbau verwendet zwei getrennte Testprofile mit einem Testverfahren für die Speicherung. Verschlüsselung und Bedienung der Ansicht werden dadurch nicht nachgewiesen.
+
+## Neue Beispiele und Rückblick
+
+Bei einer bestätigten Wahl werden die Buchstaben und Brüche mit derselben Leseregel angesagt wie vor der Auswahl. Für den Rückblick gehören Frage, Wahl, Erklärung und Arbeitsauftrag immer zur selben Aufgabe. Die [Bedienung und Grenzen der Prüfung](weiterueben.md) sind gesondert festgehalten.
 
 ## Noch am Gerät zu prüfen
 
