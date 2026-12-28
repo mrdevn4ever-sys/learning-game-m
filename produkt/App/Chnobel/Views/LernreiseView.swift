@@ -840,8 +840,8 @@ struct LernreiseView: View {
                 Text("Frei gewählte Übungstermine im Bildprofil · \(heft.alleVormerkungen.count). Sie geben keine Auskunft über gelöste Aufgaben oder das Behalten.")
             }
             if !heft.sprache.einträge.isEmpty {
-                DisclosureGroup("Wortkarten und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
-                    Text("Bis zu 20 Einträge. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
+                DisclosureGroup("Wortkarten, Sätze und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
+                    Text("Bis zu 20 Einträge. Beim Satzbau ist nur der Vergleich mit einem Beispiel erfasst. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
                     ForEach(Array(heft.sprache.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
                         if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
                         Text(e.bericht)

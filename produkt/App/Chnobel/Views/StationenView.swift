@@ -457,6 +457,12 @@ struct StationenView: View {
                     } label: {
                         Label("Mein Wortschatz", systemImage: "rectangle.on.rectangle.angled")
                     }.accessibilityIdentifier("sprache-wortschatz")
+                    NavigationLink {
+                        Satzliste(ort: kanton, klasse: heft.stufe, fach: fach, journal: heft.sprache,
+                                  bereit: !beschäftigt && verfügbar, eintragen: eintragen)
+                    } label: {
+                        Label("Sätze bauen", systemImage: "text.alignleft")
+                    }.accessibilityIdentifier("sprache-satzbau")
                     if let serie = Sprachmittlung.angebot(fach, klasse: heft.stufe, kanton: kanton),
                        let start = Nachrichtenrunde(serie) {
                         NavigationLink {

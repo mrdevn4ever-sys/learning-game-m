@@ -39,6 +39,7 @@ public struct Sprachjournal: Equatable, Sendable {
     public enum Inhalt: Equatable, Codable, Sendable {
         case karte(String, Richtung, Abgleich)
         case nachricht(String, Int, Nachrichtenrunde.Versuch)
+        case satzV1(String, Int, Satzrunde.Versuch)
     }
 
     public struct Eintrag: Equatable, Sendable {
@@ -55,6 +56,12 @@ public struct Sprachjournal: Equatable, Sendable {
         let richtung: Richtung
     }
     private var karte = [Schlüssel: Int]()
+    private struct Satzspur: Equatable, Sendable {
+        let nummer, index, anfang: Int
+        let letzter: Satzrunde.Versuch
+        let bald: Bool
+    }
+    private var sätze = [String: Satzspur]()
     private var zeitgrenze = 0
     private var zuletzt: Int64 = 0
 
@@ -73,6 +80,19 @@ public struct Sprachjournal: Equatable, Sendable {
             text += "\(s.fach.titel) · \(code) · Wortkarte aus Klasse \(s.klasse)\n"
             text += richtung.titel + " · " + richtung.aufgabe(s) + " → " + richtung.erwartung(s) + "\n" + stand.text
             karte[Schlüssel(code: code, richtung: richtung)] = einträge.count
+        case .satzV1(let code, let nr, let v):
+            guard let s = Lernstation.finden(code), s.fremdsprache, s.kanton == ort, s.klasse <= klasse,
+                  ort.fächer(stufe: klasse).contains(s.fach), let b = Satzbau.finden(code),
+                  nr == (sätze[code]?.nummer ?? 0) + 1, v.plausibel,
+                  nr.isMultiple(of: 2) || v.teileGesehen else { return false }
+            let zweiter = nr.isMultiple(of: 2)
+            let i = einträge.count
+            let start = zweiter ? (sätze[code]?.index ?? i) : i
+            let bald = v.kurzerAbstand || (zweiter && (v.teileGesehen || sätze[code]?.bald == true))
+            sätze[code] = Satzspur(nummer: nr, index: i, anfang: start, letzter: v, bald: bald)
+            text += "\(s.fach.titel) · \(code) · Satzbau aus Klasse \(s.klasse) · Runde \((nr + 1) / 2)\n"
+            text += "Satz \(zweiter ? 2 : 1) · " + b.teile(zweiter: zweiter).joined(separator: " ") + "\n"
+            text += v.bericht + " Der Vergleich betrifft nur das gezeigte Beispiel. Andere Formulierungen bleiben offen."
         case .nachricht(let id, let nr, let v):
             guard let serie = Sprachmittlung.alle.first(where: { $0.id == id }), serie.stufe == klasse,
                   let fach = Reisefach(rawValue: serie.fach), ort.fächer(stufe: klasse).contains(fach),
@@ -98,6 +118,41 @@ public struct Sprachjournal: Equatable, Sendable {
         }
         einträge.append(Eintrag(kanton: ort, klasse: klasse, zeit: zeit, inhalt: inhalt, bericht: text))
         return true
+    }
+
+    public func satzbeginn(_ s: Lernstation) -> Satzrunde? {
+        guard s.fremdsprache, let b = Satzbau.finden(s.code) else { return nil }
+        let spur = sätze[s.code]
+        let nr = (spur?.nummer ?? 0) + 1
+        return Satzrunde(b, nummer: nr, vorher: nr.isMultiple(of: 2) ? spur?.letzter : nil)
+    }
+
+    public func satzstand(_ s: Lernstation, jetzt: Int64) -> Stationsjournal.Stand {
+        guard let spur = sätze[s.code] else { return .neu }
+        if !spur.nummer.isMultiple(of: 2) { return .offen }
+        let ende = einträge[spur.index].zeit
+        let ab = ende + (spur.bald ? 86_400 : 259_200)
+        guard (1...253_402_300_799).contains(jetzt), jetzt >= zuletzt, jetzt >= ende,
+              spur.anfang >= zeitgrenze, einträge[spur.anfang].zeit > 0, ab <= 253_402_300_799
+        else { return .zeitUnklar }
+        if jetzt >= ab { return .fällig }
+        return spur.bald ? .nochmals : .warten(ab)
+    }
+
+    public func satzfolge(_ liste: [Lernstation], jetzt: Int64) -> [Lernstation] {
+        func schlüssel(_ s: Lernstation) -> (Int, Int, Int, String) {
+            let rang: Int
+            switch satzstand(s, jetzt: jetzt) {
+            case .offen: rang = 0
+            case .fällig: rang = 1
+            case .neu: rang = 2
+            case .nochmals: rang = 3
+            case .zeitUnklar: rang = 4
+            case .warten: rang = 5
+            }
+            return (rang, sätze[s.code]?.index ?? -1, s.klasse, s.code)
+        }
+        return liste.sorted { schlüssel($0) < schlüssel($1) }
     }
 
     public static func vorrat(_ ort: Reisekanton, _ klasse: Int, _ fach: Reisefach) -> [Lernstation] {
