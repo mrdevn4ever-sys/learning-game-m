@@ -1,0 +1,121 @@
+name: Chnobel · Zwei Versionen und die Wiederholungstermine
+on:
+  push:
+    branches: [ci/sprachzeiten-118z]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - quelle: 'da7125faa4bd39145a869646643f172de2d16885'
+            erwartet: 'SPRACHZEIT-V1 49600 22816 1984 992'
+          - quelle: 'b24720bd31980e0a96b50553c3535beed6573340'
+            erwartet: 'SPRACHZEIT-V1 49600 0 1984 0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.quelle }}
+          persist-credentials: false
+      - name: Feste Termine für beide Sprachrichtungen und Satzpaare vergleichen
+        shell: bash
+        env:
+          STAND: ${{ matrix.quelle }}
+          ERWARTET: ${{ matrix.erwartet }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          echo "QUELLE-V1 $STAND"
+          cat > "$RUNNER_TEMP/Sprachzeiten.swift" <<'ENDE'
+          import TaskEngine
+          
+          // Die Zeitpunkte werden unabhängig von stand(), worttermin() und satztermin()
+          // vorgegeben. Diese Probe läuft unverändert auch auf dem früheren Stand.
+          @main struct Sprachzeiten {
+              static func schritt(_ h: inout Lernreise, _ inhalt: Sprachjournal.Inhalt, _ zeit: Int64) {
+                  let nr = h.sprache.einträge.count + 1
+                  let a = Lernreise.Aktion.spracheV1(h.kanton, h.stufe, nr, inhalt)
+                  precondition(h.anwenden(a, zeit: zeit))
+              }
+          
+              static func paar(_ h: inout Lernreise, _ s: Lernstation, _ erster: Int64, _ zweiter: Int64, _ tipp: Bool) {
+                  var r = h.sprache.satzbeginn(s)!
+                  if tipp { r.helfen() }
+                  for i in r.teile.indices { r.wählen(i) }
+                  schritt(&h, r.abschliessen("")!, erster)
+                  precondition(h.sprache.satzstand(s, jetzt: erster) == .offen)
+                  var z = h.sprache.satzbeginn(s)!
+                  let text = z.vorlage
+                  schritt(&h, z.abschliessen(text)!, zweiter)
+              }
+          
+              static func main() {
+                  var wort = 0, daneben = 0, satz = 0, abweichend = 0
+                  let vorlagen = Lernstation.wortschatz
+                  precondition(vorlagen.count == 248 && Set(vorlagen.map(\.code)).count == 248)
+                  let werte: [Sprachjournal.Abgleich] = [.zeichen, .aufgedeckt, .gleich, .schreibung, .offen]
+                  for s in vorlagen {
+                      var start = Lernreise()
+                      precondition(start.anwenden(.profil(s.kanton!, s.klasse), zeit: 100))
+                      for richtung in Sprachjournal.Richtung.allCases {
+                          for a in werte {
+                              var original = start
+                              schritt(&original, .karte(s.code, richtung, a), 1_000)
+                              let faellig: Int64 = a == .gleich ? 260_200 : 87_400
+                              for b in werte {
+                                  for zeit in [44_200, faellig - 1, faellig, faellig + 1] {
+                                      var h = original
+                                      schritt(&h, .karte(s.code, richtung, b), zeit)
+                                      let kandidat: Int64 = zeit + (b == .gleich ? 259_200 : 86_400)
+                                      let soll = zeit < faellig ? min(faellig, kandidat) : kandidat
+                                      let kurz = b != .gleich || (a != .gleich && zeit < faellig)
+                                      let davor: Stationsjournal.Stand = kurz ? .nochmals : .warten(soll)
+                                      let ok = h.sprache.stand(s, richtung, jetzt: soll - 1) == davor &&
+                                               h.sprache.stand(s, richtung, jetzt: soll) == .fällig
+                                      wort += 1
+                                      if !ok { daneben += 1 }
+                                  }
+                              }
+                          }
+                      }
+                      for kurz in [false, true] {
+                          var original = start
+                          paar(&original, s, 101, 110, kurz)
+                          let ab: Int64 = kurz ? 86_510 : 259_310
+                          let zeiten: [(Int64, Int64)] = [(200, 220), (ab - 1, ab + 1), (ab, ab + 1), (ab + 1, ab + 2)]
+                          for (a, b) in zeiten {
+                              var h = original
+                              paar(&h, s, a, b, false)
+                              let soll = a < ab ? ab : b + 259_200
+                              let sofort: Stationsjournal.Stand = soll <= b ? .fällig :
+                                  (a < ab && kurz ? .nochmals : .warten(soll))
+                              let ok = h.sprache.satzstand(s, jetzt: b) == sofort &&
+                                       h.sprache.satzstand(s, jetzt: max(b, soll)) == .fällig
+                              satz += 1
+                              if !ok { abweichend += 1 }
+                          }
+                      }
+                  }
+                  precondition(wort == 49_600 && satz == 1_984)
+                  print("SPRACHZEIT-V1 \(wort) \(daneben) \(satz) \(abweichend)")
+              }
+          }
+          ENDE
+          sha256sum "$RUNNER_TEMP/Sprachzeiten.swift"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/produkt/Packages/Sources:/src:ro" -v "$RUNNER_TEMP/Sprachzeiten.swift:/Sprachzeiten.swift:ro" --workdir /tmp "$bild" bash -eu -c '
+            flag=(-swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -I /tmp -module-cache-path /tmp/cache)
+            for m in CoreDomain ObservationLog TaskEngine; do
+              swiftc "${flag[@]}" -module-name "$m" -whole-module-optimization -emit-module -emit-module-path "/tmp/$m.swiftmodule" -emit-object -o "/tmp/$m.o" /src/"$m"/*.swift
+            done
+            swiftc "${flag[@]}" -module-name Zeitprobe /Sprachzeiten.swift CoreDomain.o ObservationLog.o TaskEngine.o -lm -o Probe
+            ./Probe
+          ' | tee "$RUNNER_TEMP/ergebnis"
+          test "$(cat "$RUNNER_TEMP/ergebnis")" = "$ERWARTET"
+          test -z "$(git status --porcelain)"
