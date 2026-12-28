@@ -37,3 +37,16 @@ Dies sind offene Abnahmefälle. Keine Testdaten echter Kinder verwenden.
 ## Stellen einzeln bestätigen
 
 [Schreibblatt für Zeit, Preise, Masse und Rechnungen](stellenblatt.md) im schmalen Fenster öffnen. Die Minuten von 00:60 auf 00:10 ändern. Bei 3.05 die erste Rappenstelle neu zeichnen, zur Taste wechseln, zurückspringen und das Original kontrollieren. Bei deaktivierter Erkennung dieselben Werte über Tasten übernehmen. Bei aktivem Netzschutz und grösster Schrift über beide Seiten der Schreibfläche, Tastatur, VoiceOver und Schaltersteuerung zu jeder einzelnen Position wechseln. Ergebnisse im Textfeld erst durch die separate Prüfung bestätigen. Beim Abbruch bleibt das frühere Textfeld erhalten. Beim Wechsel in den Hintergrund dürfen die Zeichnungen im Schreibblatt nicht wieder erscheinen. Für Geräte- und Pencil-Beobachtungen die benutzte Hardware dokumentieren.
+
+## Offene Aufgaben und Vorübungen
+
+Die folgenden Beobachtungen sind Prüfaufträge für ein iPad. Die lokalen Pakettests reichen als Beleg dafür nicht aus.
+
+| Prüfweg | Erwartete Beobachtung |
+|---|---|
+| Vier Klassenpausen | Im selben Bildprofil vier verschiedene Kartenrunden der ersten Klasse unterbrechen. Unter **Hier weitermachen** die älteste über **Weitere offene Aufgaben** erreichen. Nur dieselbe Runde und ihr eigener Tipp erscheinen. |
+| Wechsel und Titelsuche | Mindestens sieben Aufgaben unterbrechen. Die offenen Titel durchsuchen, Klasse und Kanton wechseln und zur Ausgangsauswahl zurückkehren. Die Titelsuche ist geleert, alte Aufgaben im ursprünglichen Profil sind erhalten. |
+| Freie Vorübung | Beim Verdoppeln **Das zuerst üben** wählen. Eine Antwort antippen, das Blatt schliessen und neu öffnen. Beide Antworten sind wieder unmarkiert. Es gibt keine neue Abgabe im Reisebuch. |
+| Übung mit Hilfe | Beim Verdoppeln **Schritt für Schritt** öffnen, dann die leichtere Vorübung. «Vier und drei» wählen, die App beenden und wieder öffnen. Die Wahl ist nach der Wiederaufnahme markiert und noch ohne Urteil. Erst nach Bestätigung erscheint der Vergleich mit den Fingerspitzen. |
+| Hauptantwort | Zur Fensterfrage zurückkehren und sechs eingeben. Die Antwort passt. Der Hinweis auf die Vorübung bleibt davon getrennt. Mit Erwachsenenfreigabe den Bericht vergleichen. |
+| Zugänglichkeit | Jede Strecke mit maximaler Schrift, schmalem Fenster, Drehung, VoiceOver und fehlender Systemstimme durchführen. Vor der Bestätigung darf keine Rückmeldung vorgelesen werden. Bei geschlossener Vorübung muss der Fokus zurück zur Hauptfrage gelangen. |
