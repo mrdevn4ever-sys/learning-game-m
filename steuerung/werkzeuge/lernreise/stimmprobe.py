@@ -483,11 +483,18 @@ extension Vorleseauftrag {
 }
 
 @MainActor
-private final class Wortkartenprobe {
+private struct Wortkartenprobe {
+    // Wie die SwiftUI-Ansicht bleibt die Karte ein Werttyp. Die drei
+    // veränderlichen Felder können auch die Rückrufe der Ansicht ablesen.
+    @MainActor @propertyWrapper
+    private final class Feld<T> {
+        var wrappedValue: T
+        init(wrappedValue: T) { self.wrappedValue = wrappedValue }
+    }
     private enum Phase { case active, inactive }
-    private var phase = Phase.active
-    private var stimme: String? = "de-CH"
-    private var status = ""
+    @Feld private var phase = Phase.active
+    @Feld private var stimme: String? = "de-CH"
+    @Feld private var status = ""
     private let ton = Vorleseauftrag()
 ''' + methoden + '''
 
