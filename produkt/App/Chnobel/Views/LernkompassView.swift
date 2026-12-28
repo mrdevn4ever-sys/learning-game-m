@@ -387,6 +387,10 @@ struct TageszieleView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("Deine letzte abgeschlossene Kurzaufgabe", systemImage: "calendar.badge.clock")
                 .font(.headline).accessibilityAddTraits(.isHeader)
+            if plan.eigeneFormfrist {
+                Text("Für die andere Aufgabe zählt die Abgabe nach deiner Frage zur Antwortform. Die Kurzaufgabe hat einen eigenen Termin.")
+                    .font(.callout).accessibilityIdentifier("tag-kurz-formfrist")
+            }
             if let ort = plan.belegtIn {
                 Text("Die passende Übung ist in " + ort.rawValue + " offen. Schliesse sie dort ab. Hier kannst du inzwischen ein Tagesziel wählen.")
                     .accessibilityIdentifier("tag-kurz-belegt")

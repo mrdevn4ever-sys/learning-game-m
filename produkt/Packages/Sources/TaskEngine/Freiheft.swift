@@ -73,6 +73,7 @@ public struct Freiheft: Sendable, Equatable {
         public fileprivate(set) var abschluss: Int64?
         fileprivate var zeitabschnitt: Int?
         fileprivate var beibehaltenerTermin: Int64?
+        fileprivate var formtermin: Int64?
         public var fertig: Bool { abschluss != nil }
         public var üben: Bool {
             abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhinweis || formhilfe || eindruck == .unsicher
@@ -165,6 +166,15 @@ public struct Freiheft: Sendable, Equatable {
         return ab <= maximum ? ab : nil
     }
 
+    /// Nach einer bestätigten Abgabe mit angefragter Formübung hat die
+    /// Übertragung auf eine andere Aufgabe einen eigenen Tagesabstand.
+    /// Die Wiederholung derselben Kurzfrage bleibt davon unabhängig.
+    func anwendungAb(_ b: Blatt, jetzt: Int64) -> Int64? {
+        guard let wiederholung = nächsterTag(b, jetzt: jetzt) else { return nil }
+        guard let t = b.formtermin else { return wiederholung }
+        return t <= 253_402_300_799 ? t : nil
+    }
+
     public func hinweis(_ ziel: String, ort: Reisekanton, jetzt: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
         guard let b = letztes(ziel, ort: ort) else { return "Probiere eine Kurzaufgabe ohne Antwortvorschläge." }
         guard b.fertig else { return "Du kannst deine offene Kurzaufgabe fortsetzen." }
@@ -201,8 +211,9 @@ public struct Freiheft: Sendable, Equatable {
         if schritt == .beginnen {
             guard id == nächste(id.ziel, ort: ort), letztes(id.ziel, ort: ort)?.fertig != false else { return false }
             var neu = Blatt(id: id, frage: f, beginn: zeit, schonBearbeitet: gezeigt.contains(f.id), epoche: takt)
-            if let alt = letztes(id.ziel, ort: ort), let ab = nächsterTag(alt, jetzt: zeit), zeit < ab {
-                neu.beibehaltenerTermin = ab
+            if let alt = letztes(id.ziel, ort: ort), let ab = nächsterTag(alt, jetzt: zeit) {
+                if zeit < ab { neu.beibehaltenerTermin = ab }
+                if let t = alt.formtermin, zeit < t { neu.formtermin = t }
             }
             index[key] = blätter.count
             blätter.append(neu)
@@ -249,6 +260,12 @@ public struct Freiheft: Sendable, Equatable {
         case .einschätzen(let eindruck):
             guard b.wechsel, b.eindruck == nil else { return false }
             b.eindruck = eindruck
+        }
+        // Die Anfrage allein löst keine Frist aus. Ein schon früher
+        // begonnener Versuch lässt auch die Anwendungsfrist stehen.
+        if b.fertig, !blätter[i].fertig, b.formtermin == nil,
+           b.abgaben.contains(where: { $0.formhilfe }) {
+            b.formtermin = zeit + 86_400
         }
         blätter[i] = b
         gerätezeit(zeit)

@@ -74,6 +74,63 @@ struct FruehesUebenTests {
         #expect(Wiederblick(neu, jetzt: tag + 220).punkte.map(\.weg) == [.kurz(ziel)])
     }
 
+    @Test func formuebungMitAbgabeHatEigenenTransferterminInAllenTageswegen() throws {
+        var anzahl = 0
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for w in Tagesweg.angebot(k, klasse: klasse) {
+                    var h = Lernreise()
+                    h.anwenden(.profil(k, klasse), zeit: 50)
+                    let wert = try #require(Antwortspur.vorgaben[w.id]?.passend.first)
+                    guard case .erkannt(let ok) = w.frage.prüfen(wert) else {
+                        Issue.record("Passende Antwort fehlt")
+                        continue
+                    }
+                    for zeit: Int64 in [100, 200, 300] {
+                        let id = h.freiheft.nächste(w.id, ort: k)
+                        try aktionen(&h, [.freiversuchV1(id, .beginnen)], zeit)
+                        if zeit != 100 { try aktionen(&h, [.freiversuchV1(id, .formhilfeV1)], zeit) }
+                        try aktionen(&h, [.freiversuchV1(id, .abgeben(ok))], zeit)
+                    }
+                    let b = try #require(h.freiheft.letztes(w.id, ort: k))
+                    #expect(h.freiheft.nächsterTag(b, jetzt: 300) == 100 + tag)
+                    #expect(h.freiheft.anwendungAb(b, jetzt: 300) == 200 + tag)
+                    let plan = try #require(h.tagesideen([w], jetzt: 100 + tag).first?.wiederaufnahme)
+                    #expect(plan.eigeneFormfrist && !plan.fällig && plan.ab == 200 + tag)
+                    #expect(h.tagesideen([w], jetzt: 200 + tag).first?.wiederaufnahme?.fällig == true)
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 285)
+    }
+
+    @Test func anfrageOhneAntwortUndSpaetererWechselZwischenBeidenFristen() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        guard case .erkannt(let ok) = w.frage.prüfen("1") else {
+            Issue.record("Billettaufgabe fehlt")
+            return
+        }
+        try kurz(&h, 100, 100)
+        let a = h.freiheft.nächste(ziel, ort: .luzern)
+        try aktionen(&h, [.freiversuchV1(a, .beginnen), .freiversuchV1(a, .formhilfeV1),
+                          .freiversuchV1(a, .vergleichen)], 110)
+        #expect(h.tagesideen([w], jetzt: 110).first?.wiederaufnahme?.eigeneFormfrist == false)
+        let b = h.freiheft.nächste(ziel, ort: .luzern)
+        try aktionen(&h, [.freiversuchV1(b, .beginnen), .freiversuchV1(b, .formhilfeV1),
+                          .freiversuchV1(b, .abgeben(ok))], 200)
+        #expect(Wiederblick(h, jetzt: tag + 100).punkte.map(\.weg) == [.kurz(ziel)])
+        try kurz(&h, 100 + tag, 110 + tag)
+        #expect(Wiederblick(h, jetzt: tag + 200).punkte.isEmpty)
+        #expect(h.tagesideen([w], jetzt: tag + 200).first?.wiederaufnahme?.fällig == true)
+        try kurz(&h, tag + 201, tag + 202)
+        #expect(h.tagesideen([w], jetzt: tag + 202).first?.wiederaufnahme?.ab == 110 + 2 * tag)
+        h.anwenden(.profil(.bern, 1), zeit: 50)
+        h.anwenden(.profil(.luzern, 1), zeit: 100)
+        #expect(h.tagesideen([w], jetzt: tag + 202).first?.wiederaufnahme?.ab == nil)
+    }
+
     @Test func kurzaufgabeUhrsprungUndLetzteDarstellbareFrist() throws {
         var h = Lernreise()
         try kurz(&h, 100, 120)

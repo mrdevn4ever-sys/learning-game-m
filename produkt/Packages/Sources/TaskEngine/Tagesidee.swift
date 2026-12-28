@@ -11,6 +11,7 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     public struct Wiederaufnahme: Sendable, Equatable {
         public let teil: Zielweg.Teil
         public let belegtIn: Reisekanton?
+        public let eigeneFormfrist: Bool
         public let ab: Int64?
         public let fällig: Bool
         public let grund: String
@@ -191,7 +192,8 @@ public extension Lernreise {
         guard let weg = Zielweg.finden(b.id.ziel) else { return nil }
         let teile = weg.anwendungen(nach: b.frage, zuerst: b.id.nummer.isMultiple(of: 2) ? .wiederholen : .anwenden)
         guard let erster = teile.first else { return nil }
-        let ab = freiheft.nächsterTag(b, jetzt: jetzt)
+        let ab = freiheft.anwendungAb(b, jetzt: jetzt)
+        let eigeneFormfrist = ab != nil && ab != freiheft.nächsterTag(b, jetzt: jetzt)
         // Der andere passende Teil zählt auch dann noch, wenn ein im
         // zweiten Kanton offener Versuch inzwischen abgeschlossen wurde.
         if let ab, teile.contains(where: { (beginn[$0] ?? 0) >= ab }) { return nil }
@@ -221,7 +223,8 @@ public extension Lernreise {
         } else {
             grund = "Deine erste Kurzantwort passte. Wie gehst du bei einer anderen Aufgabe vor?"
         }
-        return .init(teil: teil, belegtIn: belegtIn, ab: ab, fällig: ab.map { $0 <= jetzt } ?? false, grund: grund)
+        return .init(teil: teil, belegtIn: belegtIn, eigeneFormfrist: eigeneFormfrist,
+                     ab: ab, fällig: ab.map { $0 <= jetzt } ?? false, grund: grund)
     }
 }
 
