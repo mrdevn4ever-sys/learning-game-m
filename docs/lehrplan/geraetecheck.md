@@ -596,3 +596,15 @@ Der [erste Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions
 ## Nachschlagen vom Hausblatt · c57f076
 
 [Auswahl bei «Wie teile ich?» und Wechsel des Auftrags](hausaufgaben.md) im [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52393171790) und mit VoiceOver, grosser Schrift und wechselnder Ausrichtung prüfen. Beim Zurückkehren bleiben Notizen und Skizze auf dem Blatt. Nach Wechsel der Aufgabe darf die alte Musterlösung nicht erscheinen.
+
+## Wortpaare und Hörstatus · 3ff9d86
+
+[Übung und Grenzen](wortvergleich.md) · [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52399438621)
+
+Im Luzerner Profil der dritten Klasse «touch» mit «beruhren» vergleichen. Beide Fragen beantworten, zurückkehren und die ursprüngliche Rückmeldung erneut lesen. Anschliessend direkt von der zweiten Frage zum neuen Satz wechseln. Im Berner Profil derselben Klasse «voici» öffnen und zu «ma sœur» blättern. Die vorige Übersetzung darf weder zu sehen noch zu hören sein. «Ton stoppen» beim Start, nach dem letzten Laut, nach Abbruch und bei fehlender Stimme prüfen. Kein nachträglicher Ton nach dem Schliessen. Der bestätigte erste Hörversuch in der Mitteilung bleibt für den Vergleich erhalten.
+
+### Frühere Meldung zum Tonwechsel
+
+Der [Mac-Lauf für 87d7ec5](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52194244812/job/161400858164) brach in der synthetischen Probe in Zeile 751 der erzeugten Datei Stimme.swift ab. Im [damaligen Prüfprogramm](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87d7ec52373bde6372a0e5f31db0f919044cdf1a/steuerung/werkzeuge/lernreise/stimmprobe.py) entspricht das der Bedingung «prüfen(erledigt)» nach dem Wechsel vom wartenden Auftrag zum Tipp. Der alte Rückgabewert wurde als bestätigter Start erwartet. Beim Verwerfen der ersten Synthese hat ausschliesslich der neue Auftrag den Player gestartet.
+
+Die [Probe für 3ff9d86](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52398062278/job/162079180193) prüft den neuen Start, die Kennung des Tipps, den ausgebliebenen Start der ersten Synthese und deren Abbruch separat. Auch die erneute Wiedergabe und der Übergang zum natürlichen Tonende sind in der Simulation enthalten. Beide Optimierungsstufen liefen unter Linux durch. Das ist kein Ergebnis von AVFoundation oder eines neuen Mac-Laufs.

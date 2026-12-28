@@ -6,7 +6,7 @@ Der [Abgleich aller 2’562 Registerzeilen](stationsabgleich.md) verbindet die E
 
 ## Alle Fächer nach Klasse und Kanton
 
-Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52392913391/job/162061748503) verwendet die Lernwege und Modulfragen aus [c57f076](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c57f0762f88c2924cc26dd97ae4e970d8100bdb1) und die in den beiden Kantonslisten eingetragenen Blattnummern.
+Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52399186956/job/162082994699) verwendet die Lernwege und Modulfragen aus [3ff9d86](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3ff9d8698b9f30959ad20d72afbec580d9b8b8fa) und die in den beiden Kantonslisten eingetragenen Blattnummern.
 
 ## Erneute Prüfung am 28. Dezember 2026
 

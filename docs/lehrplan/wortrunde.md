@@ -46,3 +46,7 @@ Beide Vergleichsläufe haben dieselbe Swift-Datei mit SHA-256 `df2f4ca0911dfd356
 | [Französische Runde in Bern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/b24720bd31980e0a96b50553c3535beed6573340/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4779) | Nach dem Wechsel zur zweiten Karte bleiben deren Rückseite und Termin bis zum eigenen Vergleich verdeckt. |
 
 Die zwei früheren Befunde stammen aus dem [älteren Simulatorlauf](ipad-zeitwerte-117.json). Die genaue Fehlerursache ist offen. Das Auslesen von Testmethoden und Bedienelementen ersetzt weder den Gerätelauf noch den unabhängigen Vergleich der Anzeigen, Ansagen und Eingaben.
+
+## Zwei Bedeutungen im Vergleich · 3ff9d86
+
+[Nach der Wortkarte](wortvergleich.md) kann das Kind beide Ausdrücke vergleichen, in die andere Richtung wechseln und den Ausdruck anschliessend in einem neuen Satz verwenden. Der erste Eintrag und der Termin bleiben bestehen.

@@ -1,0 +1,700 @@
+{
+  "stand": "3ff9d8698b9f30959ad20d72afbec580d9b8b8fa",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52398062278/job/162079180217",
+  "workflow": "2aec9f3e7839d7e50acc78ae1322f578fee9e0f0",
+  "eingabeSHA256": "fe424c95144fff04c152eff6afe6a526493b7b30dbda2f982ea5a537fafc79f0",
+  "ausgabeSHA256": "1835ecf8ad5c0e66a2cf4f8de27e40267c8c637e2ac492d45ba48dd082bd63f6",
+  "quellen": {
+    "produkt/App/Chnobel/Views/LernkompassView.swift": "ac3995cc3f06089ead22269f1655c6968051122e",
+    "produkt/App/ChnobelUITests/LernmaterialUITests.swift": "955d15058b4a296f7f0e634cee9a5b4972fcfc24",
+    "produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift": "fb7901b7fad70358502a630ec4566054dc6aa670",
+    "produkt/Packages/Sources/TaskEngine/Denkspur.swift": "234ff1249311f618eba420eec2cf65119534550f",
+    "produkt/Packages/Tests/TaskEngineTests/DenkspurTests.swift": "ce0a1c2707c0e318abdc59c962cca5819cb86519",
+    "steuerung/werkzeuge/lernreise/denkspur/Lernprobe.swift": "e31f19c92e895877b2cc4fbbd271a23bd0dbfc5b",
+    "steuerung/werkzeuge/lernreise/denkspur/beobachter.py": "18aab11c56bc11c876d1c6c1160ea192bf3df9ee",
+    "steuerung/werkzeuge/lernreise/denkspur/fachmodell.py": "bfb3062430fa268c8e49b2ce4774bbd57684c997"
+  },
+  "bericht": {
+    "beispiele": [],
+    "fehler": {},
+    "gebiete": {
+      "bruch": {
+        "auswahl": [
+          {
+            "1/3": 8,
+            "1/5": 4,
+            "gleich lang": 1
+          },
+          {
+            "1/3 von 15 cm": 1,
+            "1/5 von 25 cm": 2,
+            "gleich lang": 8
+          },
+          {
+            "1/3 von 12 cm": 1,
+            "1/5 von 25 cm": 11,
+            "gleich lang": 1
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 10,
+            "richtig": 10,
+            "soll": 10,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 8
+          },
+          {
+            "abweichend": 3,
+            "offen": 3,
+            "passend": 8
+          },
+          {
+            "abweichend": 2,
+            "offen": 1,
+            "passend": 11
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 10,
+            "richtig": 10,
+            "soll": 10,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 14
+      },
+      "gleich": {
+        "auswahl": [
+          {
+            "7": 9,
+            "12": 4,
+            "17": 1
+          },
+          {
+            "5": 1,
+            "7": 8,
+            "12": 3
+          },
+          {
+            "3": 1,
+            "6": 10,
+            "12": 3
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 3,
+            "passend": 8
+          },
+          {
+            "abweichend": 4,
+            "offen": 1,
+            "passend": 10
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 15
+      },
+      "laut": {
+        "auswahl": [
+          {
+            "Ch": 1,
+            "S": 4,
+            "Sch": 9
+          },
+          {
+            "Ch": 1,
+            "S": 3,
+            "Sch": 8
+          },
+          {
+            "ch": 3,
+            "s": 1,
+            "sch": 10
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 3,
+            "passend": 8
+          },
+          {
+            "abweichend": 4,
+            "offen": 1,
+            "passend": 10
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 15
+      },
+      "menge": {
+        "auswahl": [
+          {
+            "6": 1,
+            "7": 9,
+            "8": 4
+          },
+          {
+            "6": 3,
+            "7": 8,
+            "8": 1
+          },
+          {
+            "3": 1,
+            "7": 10,
+            "10": 3
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 3,
+            "passend": 8
+          },
+          {
+            "abweichend": 4,
+            "offen": 1,
+            "passend": 10
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 15
+      },
+      "schleife": {
+        "auswahl": [
+          {
+            "Drehung": 8,
+            "Schritt": 4,
+            "Stopp": 1
+          },
+          {
+            "Drehung": 1,
+            "Schritt": 9,
+            "Stopp": 1
+          },
+          {
+            "Klatschen": 2,
+            "Stampfen": 10,
+            "Stopp": 1
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 10,
+            "richtig": 10,
+            "soll": 10,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 8
+          },
+          {
+            "abweichend": 2,
+            "offen": 3,
+            "passend": 9
+          },
+          {
+            "abweichend": 3,
+            "offen": 1,
+            "passend": 10
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 10,
+            "richtig": 10,
+            "soll": 10,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 14
+      },
+      "stelle": {
+        "auswahl": [
+          {
+            "34": 4,
+            "304": 9,
+            "340": 1
+          },
+          {
+            "34": 3,
+            "304": 8,
+            "403": 1
+          },
+          {
+            "52": 3,
+            "502": 10,
+            "520": 1
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 5,
+            "offen": 1,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 3,
+            "passend": 8
+          },
+          {
+            "abweichend": 4,
+            "offen": 1,
+            "passend": 10
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 13,
+            "richtig": 13,
+            "soll": 13,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 27,
+            "richtig": 27,
+            "soll": 27,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 15
+      },
+      "wasser": {
+        "auswahl": [
+          {
+            "Beide sinken": 2,
+            "Das schwerere Stück sinkt immer": 4,
+            "Die Masse allein reicht nicht": 9
+          },
+          {
+            "Glaskugel": 3,
+            "Holzplatte": 9,
+            "beide": 1
+          },
+          {
+            "Farbe": 1,
+            "Form": 11,
+            "Masse": 3
+          }
+        ],
+        "kindersatz": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 14,
+            "richtig": 14,
+            "soll": 14,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 29,
+            "richtig": 29,
+            "soll": 29,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "kontraste": [
+          {
+            "abweichend": 6,
+            "offen": 1,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 3,
+            "passend": 9
+          },
+          {
+            "abweichend": 4,
+            "offen": 1,
+            "passend": 11
+          }
+        ],
+        "paare": 1,
+        "passend_mit_tipp": 2,
+        "passend_unsicher": 3,
+        "ungleiche_paare": 0,
+        "urteile": {
+          "abweichend": {
+            "falsch_behauptet": 0,
+            "ist": 14,
+            "richtig": 14,
+            "soll": 14,
+            "zu_unrecht_unterlassen": 0
+          },
+          "offen": {
+            "falsch_behauptet": 0,
+            "ist": 5,
+            "richtig": 5,
+            "soll": 5,
+            "zu_unrecht_unterlassen": 0
+          },
+          "passend": {
+            "falsch_behauptet": 0,
+            "ist": 29,
+            "richtig": 29,
+            "soll": 29,
+            "zu_unrecht_unterlassen": 0
+          }
+        },
+        "verlaeufe": 16
+      }
+    },
+    "grenzen": "Nur übergebene Schritte und Ausgaben. Keine Bildschirmbeobachtung. Wortprüfungen können harmlose Sätze markieren und Umschreibungen übersehen. Kein Nachweis eines Denkwegs oder selbstständigen Könnens.",
+    "ok": true,
+    "satzfolge": {
+      "bei_hilfe": "Du hast den Tipp geöffnet.",
+      "bei_unsicherheit": "Du hast «unsicher» gewählt.",
+      "urteil": {
+        "abweichend": "Das passt hier noch nicht.",
+        "offen": "Du lässt die Wahl offen.",
+        "passend": "Das passt."
+      }
+    },
+    "selbsttests": {
+      "Angabe umgekehrt": true,
+      "Kindersatz verdreht": true,
+      "Können behauptet": true,
+      "Paar abweichend": true,
+      "Schritt übersprungen": true,
+      "Strategie unterstellt": true,
+      "Tipp verschwiegen": true,
+      "Unsicherheit fehlt": true,
+      "Wahl fehlt trotz aller Kontraste": true,
+      "ausgelassen": true,
+      "offen als falsch": true,
+      "unverändert": true,
+      "verdreht": true
+    },
+    "solltexte": {
+      "bruch": [
+        "1/3",
+        "gleich lang",
+        "1/5 von 25 cm"
+      ],
+      "gleich": [
+        "7",
+        "7",
+        "6"
+      ],
+      "laut": [
+        "Sch",
+        "Sch",
+        "sch"
+      ],
+      "menge": [
+        "7",
+        "7",
+        "7"
+      ],
+      "schleife": [
+        "Drehung",
+        "Schritt",
+        "Stampfen"
+      ],
+      "stelle": [
+        "304",
+        "304",
+        "502"
+      ],
+      "wasser": [
+        "Die Masse allein reicht nicht",
+        "Holzplatte",
+        "Form"
+      ]
+    },
+    "umfang": {
+      "paare": 7,
+      "schritte": 312,
+      "verlaeufe": 104
+    }
+  }
+}
