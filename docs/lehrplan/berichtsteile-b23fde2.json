@@ -1,0 +1,23 @@
+{
+  "stand": "b23fde24c7c371da6f4469df4a14d8676ac5cde6",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273484425/job/161655943264",
+  "diagnose": "dcc51454560d90121142875122b93aab16fa485d",
+  "probe": "01499406ddc2e738df8d3fcf255cfb45e04cf934",
+  "bereiche": 14,
+  "kombinationen": 16384,
+  "leer": 1,
+  "ausgaben": 16383,
+  "enthalten": 114688,
+  "ausgelassen": 114688,
+  "gegenproben": 16383,
+  "gitBlobs": {
+    "produkt/Packages/Sources/TaskEngine/Reisebericht.swift": "132a1393f5fdc308c13bb784a9c33f13639e2c42",
+    "produkt/Packages/Sources/TaskEngine/Buchfreigabe.swift": "a6b17c1333b5430abcfd325ed00fe3299c2c2c1a",
+    "produkt/Packages/Sources/TaskEngine/Buchauftrag.swift": "e3c0eae67186ad8e069842bc0abef2462cf95be2",
+    "produkt/Packages/Sources/TaskEngine/Profilverwaltung.swift": "e0fd591b989982f955ecb8524737f31a2666a7d4",
+    "produkt/Packages/Sources/TaskEngine/Reisespeicher.swift": "18b3e3e20a5965b00d4a36e57609391f5c78c75a",
+    "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift": "5ed7b2b6d263aaac420c22a827076bc7e8855a58",
+    "produkt/App/Chnobel/Views/ReiseheftView.swift": "606e7487dcaf3317a354c7420b5bfd3e7794a121",
+    "produkt/App/Chnobel/Views/LernreiseView.swift": "c3fa48e7d001e83177f32a11beb7ab745a15f2c9"
+  }
+}

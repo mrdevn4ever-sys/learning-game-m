@@ -205,6 +205,26 @@ Der [gebundene Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/
 3. Mit VoiceOver und grösster Schrift Auswahlzustand, Bestätigung und Inhalt der vorgeschlagenen Seite kontrollieren. Nach einem Wechsel in den Hintergrund auf Überdeckung der privaten Inhalte achten. Bei einem provozierten Schreibfehler in einer Testkopie darf keine Erfolgsbestätigung erscheinen.
 4. Im gleichen Bildprofil zu Bern wechseln, anschliessend zu Luzern zurück. Im anderen Kanton dürfen die Luzerner Angaben nicht in der Liste erscheinen. Im geschützten Bericht müssen die ursprüngliche Klasse, der Kanton, die Angabe und der geöffnete Tipp erkennbar bleiben. Den freien Entwurf darf der Export nicht enthalten. Löschung nur im gewählten Testprofil prüfen.
 
+## Elternbericht und Auftragswort · b23fde2
+
+[Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023) · [Auswahl im Elternbericht](elternbericht.md) · [Protokoll der vorherigen UI-Fälle](ipad-d476ff6-b23fde2.json)
+
+Im [früheren Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371401269) auf d476ff6 waren 42 native Tests im Protokoll bestanden. Unter 67 gestarteten UI-Fällen waren 57 erfolgreich, neun gescheitert und einer bei Ablauf der 305 Minuten noch ohne Ergebnis. Das Ergebnisbündel war unvollständig. Der Abbruch ist kein Nachweis über die übrigen Fälle. Die folgenden Fehler sind für b23fde2 im vollständigen Projekt und als Einzelauswertung vorgesehen.
+
+| Frühere Beobachtung | Am neuen Stand prüfen |
+|---|---|
+| Die Übungsfrage war nach dem Öffnen bei «Nenne zwei Tiere» nicht auffindbar. | Die Hausaufgabenseite übernimmt das gewählte Wort in ein eigenes Navigationsziel. Die Frage bleibt im aufgebauten Seiteninhalt mit eigenem Lesefokus. «Papier», Wiederholung, Wechsel zu geraden Zahlen und Rückweg zum eigenen Blatt prüfen. |
+| Der deutsche Hörtext war nach dem Wechsel zur Kontrollfrage noch auffindbar. | Zuerst die Frage abwarten und anschliessend prüfen, dass die Vorlage verschwunden ist. Vor der Freigabe zum Mitlesen bleibt sie verdeckt. Ton für die erste und zweite Option getrennt kontrollieren. |
+| Weitere sieben Fehlschläge | Bruchstreifen, Fragefaden, Kontrast, Papierbrücke, Fundstelle MA.1.A.1.b, Textrechnung und Forscherheft. Die jeweiligen Beobachtungen bleiben bis zum aktuellen Ergebnis offen. |
+
+### Mit synthetischen Bildprofilen am Gerät
+
+1. Ein Heft mit ausschliesslich einem Lektionscheck öffnen. Die Anzahl ablesen. Ohne Auswahl darf keine Datei entstehen. Beim Abbrechen der Systemabfrage darf keine Datei angeboten werden.
+2. Im selben Profil einen Sporttermin setzen. Nur Lektionschecks sichern und den Termin in der Datei ausschliessen. Umgekehrt nur die Wiedervorlage wählen. Bildschirmleser, grösste Schrift und geteilten Bildschirm einbeziehen. Im neuen Blatt müssen die Schalter wieder ausgeschaltet sein.
+3. Den Dateidialog vor der Übergabe in den Hintergrund bringen und den Ablauf der Minute abwarten. Prüfen, wann der Systemdienst die Daten tatsächlich übernimmt. Eine bereits gespeicherte Kopie darf beim Löschen des Profils nicht entfernt werden.
+4. Das Sichern der Einstellungen und die Löschbestätigung unmittelbar vor und nach der Minutengrenze versuchen. Abbruch und verspätete Rückkehr der Systemabfrage prüfen. Danach das Profil wechseln und sicherstellen, dass der vorherige Timer keine neue Sitzung beendet.
+5. Ausschliesslich in einem entbehrlichen Testordner ein beschädigtes Journal öffnen. Die Kinderseite verweist auf den geschützten Bereich. Nach dem Öffnen und vor Bestätigung die synthetische Datei wechseln. Erst nach erneutem Laden und erneuter ausdrücklicher Freigabe darf das nun geöffnete Journal entfernt werden.
+
 ## Hilfe zur Antwortform · 02cf1e1
 
 Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) enthält zwei neue Fälle zur [Formübung](formuebung.md) im vollständigen Projekt und in der Fachprobe. Die Ausführung ist offen.

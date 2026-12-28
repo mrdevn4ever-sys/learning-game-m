@@ -1,6 +1,6 @@
 # Welche Lerntexte gehören zu diesem Stand?
 
-[Quellstand 02cf1e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02cf1e13a70e16a7919afd994b459e879ea9e05a) · [Ergebnis je Datei](textinventar-02cf1e1.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52266977172/job/161634278473) · [Abnahme](abnahme.md)
+[Quellstand b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6) · [Ergebnis je Datei](textinventar-b23fde2.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273548890/job/161656155631) · [Abnahme](abnahme.md)
 
 Für das Kind ist entscheidend, ob die Aufgabe, die Hilfe und die Auflösung zusammenpassen. Der Vergleich erfasst die Zuordnung in den Quelldateien. Beispielsweise kann «grün» in zwei Aufgaben richtig sein. Wenn eine der Aufgaben fehlt, genügt das Vorkommen des Wortes in der anderen Aufgabe nicht. Der Eintragsvergleich prüft deshalb alle Felder zusammen.
 
@@ -53,14 +53,14 @@ Der Vergleich der Auswahl in «familien» mit den Klassen aller zugehörigen Tei
 Aus einem Git-Arbeitsverzeichnis mit dem angegebenen Commit. Für eine identische Ausgabe den gespeicherten Zeitpunkt der Erhebung verwenden.
 
 ```bash
-stand=02cf1e13a70e16a7919afd994b459e879ea9e05a
-zeit=2026-12-28T09:32:27.954Z
+stand=b23fde24c7c371da6f4469df4a14d8676ac5cde6
+zeit=2026-12-28T10:13:23.830Z
 python3 -B -m unittest discover -s produkt/werkzeuge/lernreise -p test_textinventar.py -v
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit"
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit" --zeilen | sha256sum
 ```
 
-Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Die Ausgabe mit den einzelnen Zeilen ergab in einem zweiten Durchgang dieselbe Prüfsumme wie die zusammenfassende Auswertung. SHA-256 der Zeilen ist `4b34457383d612eab001b7b656678dc5e346e1e18e18b561ed224e8bc69023aa`.
+Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Die Ausgabe mit den einzelnen Zeilen ergab in einem zweiten Durchgang dieselbe Prüfsumme wie die zusammenfassende Auswertung. SHA-256 der Zeilen ist `213e770482701135e509eca538670fea3619ee83e0562fb358b971ea532e702b`.
 
 ## Grenzen
 

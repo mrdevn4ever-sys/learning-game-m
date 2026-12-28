@@ -1,5 +1,11 @@
 # Blocker
 
+## Entwicklungsstand b23fde2 am 28. Dezember 2026
+
+Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371401269) auf d476ff6 endete ohne auswertbares vollständiges Ergebnisbündel nach 305 Minuten. Von 66 abgeschlossenen UI-Fällen waren 57 bestanden und neun gescheitert. Diese neun Fälle bleiben für [b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6) in der [aktuellen Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023) einzeln zu prüfen. Im [Prüfblatt](../docs/lehrplan/geraetecheck.md) stehen die Kontrollen für Auftragswort, Hörtext, Bedienungshilfen und Dateidialog. Die [Auswahlprüfung](../docs/lehrplan/elternbericht.md) liefert keine Bestätigung des Verhaltens bei der Systemübergabe. Der gemeinsame Gerätecode trennt Erwachsene und Kinder mit Kenntnis des Codes nicht.
+
+[521 erhaltene und 989 zusätzliche Definitionen](../docs/lehrplan/erhaltung-b23fde2.json) und [218, 198 und 187 zusätzliche Commits](../docs/lehrplan/vergleich-b23fde2.json) gegenüber Basis, Heft und Werkzeugstand abgeglichen. [Drei historische Integrationskonflikte](../docs/lehrplan/betriebsnachweis-b23fde2.md) bleiben bestehen. Für die unabhängige Prüfung der Quellen, der Kompetenzen beider Kantone, der Rechte, der technischen Grenzen und der Geräteeigenschaften liegen keine vollständigen Freigaben vor. Getrennte Prüfidentitäten, die externe Revisionsbindung, Apple-Signierung, App Store Connect und die Verarbeitung des internen Builds sind unbestätigt. Keine Einladungen und keine Veröffentlichung.
+
 ## Entwicklungsstand 02cf1e1 am 28. Dezember 2026
 
 Das [Textinventar](../docs/lehrplan/textinventar.md) belegt Zuordnungen in den Quellen. Für sichtbare, gesprochene und ausgegebene Aussagen ist eine unabhängige Prüfung offen. Die [Formhilfe](../docs/lehrplan/formuebung.md) ist im Paket geprüft. Für [02cf1e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02cf1e13a70e16a7919afd994b459e879ea9e05a) stehen die [Apple-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239), die Bedienung auf dem iPad mit Ton und Hilfsmitteln, die unabhängige Fachprüfung und der vollständige Kompetenzabgleich aus. Die offene Modellprobe erfüllt keine dieser Bedingungen.

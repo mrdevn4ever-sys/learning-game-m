@@ -1,0 +1,361 @@
+{
+  "stand": "d476ff627f6808d8bcbe9acd8797658a9c6ed93b",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52185085503/job/161371401269",
+  "ergebnis": "Zeitüberschreitung nach 305 Minuten ohne vollständiges Ergebnisbündel",
+  "nativeImProtokoll": 42,
+  "uiBegonnen": 67,
+  "uiAbgeschlossen": 66,
+  "uiBestanden": 57,
+  "uiGescheitert": 9,
+  "ohneAbschluss": [
+    "LernmaterialUITests/testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+  ],
+  "einträge": [
+    {
+      "name": "KorrekturUITests/testCorrectedAnswerSurvivesRotationWithoutRetyping",
+      "ergebnis": "passed",
+      "sekunden": 68.737
+    },
+    {
+      "name": "LernmaterialUITests/testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+      "ergebnis": "failed",
+      "sekunden": 300.193
+    },
+    {
+      "name": "LernmaterialUITests/testAtelierSeparatesBlankEntryFromAnIncorrectAnswer",
+      "ergebnis": "passed",
+      "sekunden": 129.604
+    },
+    {
+      "name": "LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "ergebnis": "failed",
+      "sekunden": 237.777
+    },
+    {
+      "name": "LernmaterialUITests/testCardLessonReturnsToSameUngradedQuestion",
+      "ergebnis": "passed",
+      "sekunden": 71.727
+    },
+    {
+      "name": "LernmaterialUITests/testChapterKeepsPlaybackStartSeparateFromReadingAndSelfReport",
+      "ergebnis": "passed",
+      "sekunden": 191.062
+    },
+    {
+      "name": "LernmaterialUITests/testChapterOnlyRecordsAnExplicitSelfReport",
+      "ergebnis": "passed",
+      "sekunden": 184.707
+    },
+    {
+      "name": "LernmaterialUITests/testCompensatedSubtractionAndReverseCheck",
+      "ergebnis": "passed",
+      "sekunden": 293.895
+    },
+    {
+      "name": "LernmaterialUITests/testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+      "ergebnis": "failed",
+      "sekunden": 132.235
+    },
+    {
+      "name": "LernmaterialUITests/testDeutschSchreibheftZweiFassungenNachNeustart",
+      "ergebnis": "passed",
+      "sekunden": 313.039
+    },
+    {
+      "name": "LernmaterialUITests/testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+      "ergebnis": "passed",
+      "sekunden": 230.84
+    },
+    {
+      "name": "LernmaterialUITests/testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "ergebnis": "passed",
+      "sekunden": 142.979
+    },
+    {
+      "name": "LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "ergebnis": "failed",
+      "sekunden": 341.513
+    },
+    {
+      "name": "LernmaterialUITests/testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "ergebnis": "passed",
+      "sekunden": 308.286
+    },
+    {
+      "name": "LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "ergebnis": "passed",
+      "sekunden": 311.649
+    },
+    {
+      "name": "LernmaterialUITests/testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "ergebnis": "passed",
+      "sekunden": 273.738
+    },
+    {
+      "name": "LernmaterialUITests/testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+      "ergebnis": "passed",
+      "sekunden": 288.274
+    },
+    {
+      "name": "LernmaterialUITests/testGoalResumesAllOpenedHintsAndSeparatesNewAttempt",
+      "ergebnis": "passed",
+      "sekunden": 259.647
+    },
+    {
+      "name": "LernmaterialUITests/testGoalSeparatesUnknownWordingFromNumberAndTransfersToNewProblem",
+      "ergebnis": "passed",
+      "sekunden": 325.284
+    },
+    {
+      "name": "LernmaterialUITests/testHomeworkSheetRequiresExplicitSavingOpeningAndDeletion",
+      "ergebnis": "passed",
+      "sekunden": 470.483
+    },
+    {
+      "name": "LernmaterialUITests/testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+      "ergebnis": "passed",
+      "sekunden": 400.828
+    },
+    {
+      "name": "LernmaterialUITests/testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+      "ergebnis": "passed",
+      "sekunden": 337.972
+    },
+    {
+      "name": "LernmaterialUITests/testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "ergebnis": "passed",
+      "sekunden": 793.665
+    },
+    {
+      "name": "LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild",
+      "ergebnis": "failed",
+      "sekunden": 274.007
+    },
+    {
+      "name": "LernmaterialUITests/testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "ergebnis": "passed",
+      "sekunden": 382.038
+    },
+    {
+      "name": "LernmaterialUITests/testLaborKartenfilterUndHilfeVorDerWahl",
+      "ergebnis": "passed",
+      "sekunden": 230.628
+    },
+    {
+      "name": "LernmaterialUITests/testLearnFromLibraryBeforeStartingARound",
+      "ergebnis": "passed",
+      "sekunden": 217.187
+    },
+    {
+      "name": "LernmaterialUITests/testMatheOffeneHilfeBleibtNachNeustartUndVergleichFolgtErstNachAbgabe",
+      "ergebnis": "passed",
+      "sekunden": 363.38
+    },
+    {
+      "name": "LernmaterialUITests/testMatheSucheWerkzeugUndEigeneZahlOhneWahl",
+      "ergebnis": "passed",
+      "sekunden": 406.863
+    },
+    {
+      "name": "LernmaterialUITests/testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "ergebnis": "passed",
+      "sekunden": 295.939
+    },
+    {
+      "name": "LernmaterialUITests/testMehrteiligeRechnungMitFreiemMalSchritt",
+      "ergebnis": "passed",
+      "sekunden": 365.643
+    },
+    {
+      "name": "LernmaterialUITests/testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "ergebnis": "passed",
+      "sekunden": 114.821
+    },
+    {
+      "name": "LernmaterialUITests/testMusicAlsoOffersAReadablePattern",
+      "ergebnis": "passed",
+      "sekunden": 142.107
+    },
+    {
+      "name": "LernmaterialUITests/testMusikOhneRasterBleibtAusfuehrungOffen",
+      "ergebnis": "passed",
+      "sekunden": 188.765
+    },
+    {
+      "name": "LernmaterialUITests/testMusikWiedergabeOderZugaenglicheZeichen",
+      "ergebnis": "passed",
+      "sekunden": 208.515
+    },
+    {
+      "name": "LernmaterialUITests/testNeueFranzoesischeEinladungMitTagUhrzeitUndOrtswechsel",
+      "ergebnis": "passed",
+      "sekunden": 322.482
+    },
+    {
+      "name": "LernmaterialUITests/testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "ergebnis": "passed",
+      "sekunden": 214.132
+    },
+    {
+      "name": "LernmaterialUITests/testOpenApplicationKeepsHelpAndSolutionSeparate",
+      "ergebnis": "passed",
+      "sekunden": 114.617
+    },
+    {
+      "name": "LernmaterialUITests/testOpenNumberSheetDoesNotChooseTheStrategy",
+      "ergebnis": "passed",
+      "sekunden": 87.68
+    },
+    {
+      "name": "LernmaterialUITests/testOpinionAloneAndRepeatedReasonDoNotCountAsProof",
+      "ergebnis": "passed",
+      "sekunden": 340.815
+    },
+    {
+      "name": "LernmaterialUITests/testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "ergebnis": "failed",
+      "sekunden": 213.098
+    },
+    {
+      "name": "LernmaterialUITests/testQuestionCorrectsOddNumberAndClearsAnswer",
+      "ergebnis": "passed",
+      "sekunden": 171.772
+    },
+    {
+      "name": "LernmaterialUITests/testRhythmGridSeparatesPatternFromTiming",
+      "ergebnis": "passed",
+      "sekunden": 179.192
+    },
+    {
+      "name": "LernmaterialUITests/testRightAmountAloneDoesNotSettleChangeDirection",
+      "ergebnis": "passed",
+      "sekunden": 239.134
+    },
+    {
+      "name": "LernmaterialUITests/testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "ergebnis": "passed",
+      "sekunden": 204.508
+    },
+    {
+      "name": "LernmaterialUITests/testSameEnvelopeWithAChangedPlan",
+      "ergebnis": "passed",
+      "sekunden": 231.727
+    },
+    {
+      "name": "LernmaterialUITests/testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "ergebnis": "passed",
+      "sekunden": 75.998
+    },
+    {
+      "name": "LernmaterialUITests/testSportPlanAndOptionalReportStaySeparate",
+      "ergebnis": "passed",
+      "sekunden": 368.07
+    },
+    {
+      "name": "LernmaterialUITests/testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "ergebnis": "passed",
+      "sekunden": 383.57
+    },
+    {
+      "name": "LernmaterialUITests/testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "ergebnis": "passed",
+      "sekunden": 207.2
+    },
+    {
+      "name": "LernmaterialUITests/testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+      "ergebnis": "passed",
+      "sekunden": 390.806
+    },
+    {
+      "name": "LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "ergebnis": "failed",
+      "sekunden": 255.865
+    },
+    {
+      "name": "LernmaterialUITests/testStoryInvestigationSeparatesFirstGuessReasonAndNewScene",
+      "ergebnis": "passed",
+      "sekunden": 388.697
+    },
+    {
+      "name": "LernmaterialUITests/testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+      "ergebnis": "passed",
+      "sekunden": 303.194
+    },
+    {
+      "name": "LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "ergebnis": "failed",
+      "sekunden": 519.032
+    },
+    {
+      "name": "LernmaterialUITests/testThreeShapesAndNextBlankCanvas",
+      "ergebnis": "passed",
+      "sekunden": 275.703
+    },
+    {
+      "name": "LernmaterialUITests/testTimeAcrossMidnightAndIndependentFollowup",
+      "ergebnis": "passed",
+      "sekunden": 211.477
+    },
+    {
+      "name": "LernmaterialUITests/testTwoSevensAndOneRemainDifferentFromTheModel",
+      "ergebnis": "passed",
+      "sekunden": 66.915
+    },
+    {
+      "name": "LernmaterialUITests/testVermutungVorBefundUndErklaerungImForscherheft",
+      "ergebnis": "failed",
+      "sekunden": 658.351
+    },
+    {
+      "name": "LernmaterialUITests/testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "ergebnis": "passed",
+      "sekunden": 444.376
+    },
+    {
+      "name": "LernmaterialUITests/testWorkshopDateSurvivesRelaunchAndCanBeRemoved",
+      "ergebnis": "passed",
+      "sekunden": 218.28
+    },
+    {
+      "name": "LernmaterialUITests/testWortschatzImLokalenNachschlagenMitQuelleUndZuruecksetzen",
+      "ergebnis": "passed",
+      "sekunden": 218.49
+    },
+    {
+      "name": "LernmaterialUITests/testWritingProbeHidesItsModelAndChecksTheEnteredOrder",
+      "ergebnis": "passed",
+      "sekunden": 362.991
+    },
+    {
+      "name": "LernmaterialUITests/testYearPathStartsWithAnUnansweredTask",
+      "ergebnis": "passed",
+      "sekunden": 89.313
+    },
+    {
+      "name": "LernmaterialUITests/testZusatzfrageMitAndererZahlTippUndNeustart",
+      "ergebnis": "passed",
+      "sekunden": 427.201
+    },
+    {
+      "name": "LernmaterialUITests/testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "ergebnis": "passed",
+      "sekunden": 330.212
+    }
+  ],
+  "nachprüfung": {
+    "stand": "b23fde24c7c371da6f4469df4a14d8676ac5cde6",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023",
+    "einzelnVorgesehen": [
+      "LernmaterialUITests/testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+      "LernmaterialUITests/testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "LernmaterialUITests/testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+      "LernmaterialUITests/testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild",
+      "LernmaterialUITests/testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "LernmaterialUITests/testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "LernmaterialUITests/testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "LernmaterialUITests/testVermutungVorBefundUndErklaerungImForscherheft"
+    ],
+    "freigabe": false
+  }
+}

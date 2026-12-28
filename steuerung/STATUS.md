@@ -5,9 +5,19 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-28
 
+## Elternbericht und Hausaufgaben am 28. Dezember 2026
+
+Aktueller Produktstand [b23fde2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b23fde24c7c371da6f4469df4a14d8676ac5cde6). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-b23fde2.md). Keine Freigabe.
+
+- [Bericht für Erwachsene](../docs/lehrplan/elternbericht.md) mit 14 einzeln wählbaren Bereichen. Die Auswahl beginnt leer. Sechs zuvor allein nicht exportierbare Bereiche sind berücksichtigt. [Alle 16’384 Kombinationen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273484425/job/161655943264) geprüft, 16’383 Ausgaben mit den Einzelheften verglichen und ebenso viele veränderte Ausgaben erkannt.
+- 15 Tests zur Auswahl, Sitzungsdauer, Kopie und zum Schutz vor nicht mehr aktuellen Daten. Profilwechsel mit Rückkehr, identischer Neuaufbau, offene Zeit und geänderte beschädigte Datei als Gegenproben. Für das Zurücksetzen eines unlesbaren Hefts ist der Weg über das geschützte Reisebuch vorgesehen.
+- [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273349872/job/161655500451) mit 390 unterschiedlichen Lektionen, [276 übernommene ältere Testhefte](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273349872/job/161655500504), [88 frühere Abläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273349872/job/161655500061), [1’995 Fristvergleiche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273467568/job/161655889154), [249 Eingaben](../docs/lehrplan/wortprobe-b23fde2.json) und [85 Katalogdateien](../docs/lehrplan/textinventar.md). Eine unabhängige Freigabe der Inhalte fehlt.
+- [1’293 Swift-Tests in 150 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52273322716/job/161655408949) bestanden. 444 Swift-Dateien statisch geprüft, 229 Lernwerkzeugtests, 129 Wiederherstellungsprüfungen und 656 Referenzprüfungen bestanden. 551 von 554 Prüfungen der ursprünglichen CI bestanden.
+- [iPad-Vorgeschichte](../docs/lehrplan/ipad-d476ff6-b23fde2.json) mit Abbruch nach 305 Minuten. Bei den Hausaufgaben führt das gewählte Wort gezielt zur Übung. Die Frage ist ein eigenes Leseziel. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023) umfasst 171 Oberflächenfälle und 46 native Speicher- und Tonfälle. Alle neun Fehler aus dem abgebrochenen Lauf haben eine gesonderte Prüfung. Ausführung am aktuellen Stand und interner Apple-Build offen.
+
 ## Freiwillige Übung zur Antwortform am 28. Dezember 2026
 
-Aktueller Produktstand [02cf1e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02cf1e13a70e16a7919afd994b459e879ea9e05a). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-02cf1e1.md). Keine Freigabe.
+Früherer Produktstand [02cf1e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02cf1e13a70e16a7919afd994b459e879ea9e05a). [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweise](../docs/lehrplan/betriebsnachweis-02cf1e1.md). Keine Freigabe.
 
 - [Abgleich der 85 Katalogdateien](../docs/lehrplan/textinventar.md) einschliesslich der Quellen zum Mathematikgenerator und zu 8 + 7. Die 55’803 erfassten Textstellen enthalten auch Metadaten. Die Prüfungen der Anzeige, des Tons und der fachlichen Aussagen bleiben offen.
 - [147 zusätzliche Beispiele zur Eingabe](../docs/lehrplan/formuebung.md). Nach einem unklaren Eintrag kann ein Kind zwei Möglichkeiten an einer anderen Aufgabe prüfen. Eine bestätigte Anforderung zählt als Hilfe. Die Beispielwahl wird nicht gespeichert. Bei 285 kantonalen Zuordnungen 1’140 Entscheidungen in beiden Anordnungen geprüft. [Gegenlesung](../docs/lehrplan/formwahl-02cf1e1.json) mit 147 Wahlen und 13 erneuten Wahlen nach Präzisierung.
