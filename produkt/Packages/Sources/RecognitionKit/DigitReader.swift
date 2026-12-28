@@ -39,6 +39,27 @@ public struct DigitReader: Sendable {
         return (best, false)
     }
 
+    /// Zweite Ansicht nur für einen bislang offenen einzelnen Bogen.
+    /// Neigungsvarianten bleiben an dieselben Modelle, Abstandsschranken
+    /// und die ursprüngliche Strichreihenfolge gebunden.
+    func schleife(_ input: StrokeInput) -> Int? {
+        guard input.strokes.count == 1, let roh = input.strokes.first, roh.count >= 12,
+              let linie = Self.normalise(input)?.first, (2.1...4.6).contains(linie.length),
+              let links = roh.map(\.x).min(), let rechts = roh.map(\.x).max(),
+              let oben = roh.map(\.y).min(), let unten = roh.map(\.y).max(),
+              (0.36...0.95).contains((rechts - links) / (unten - oben)) else { return nil }
+        var möglich = Set<Int>()
+        for neigung in [-0.25, -0.125, 0.125, 0.25] {
+            let punkte = roh.map { p in
+                StrokePoint(x: p.x + neigung * (p.y - (oben + unten) / 2), y: p.y, elapsed: p.elapsed)
+            }
+            if let n = suggest(StrokeInput(strokes: [punkte])) { möglich.insert(n) }
+        }
+        if linie.schliesstAcht { möglich.insert(8) }
+        guard möglich.count == 1, let n = möglich.first, [0, 6, 8, 9].contains(n) else { return nil }
+        return n
+    }
+
     private static func normalise(_ input: StrokeInput) -> [Line]? {
         let strokes = input.strokes
         guard (1...3).contains(strokes.count),
@@ -126,6 +147,34 @@ public struct DigitReader: Sendable {
             samples.contains { a in
                 other.samples.contains { a.distance(to: $0) <= 0.115 }
             }
+        }
+
+        // Der letzte Strich einer Acht kann ein kurzes Stück des
+        // Anfangs nachfahren. Beide Enden müssen auf der Gegenspur im
+        // mittleren Bereich liegen. Ein frei auslaufendes Ende bleibt offen.
+        var schliesstAcht: Bool {
+            let a = samples[0], b = samples[32]
+            guard (2.45...4.6).contains(length), (0.10...0.29).contains(endGap),
+                  abs(a.y - 0.5) < 0.15, abs(b.y - 0.5) < 0.15,
+                  abs(a.x) < 0.23, abs(b.x) < 0.23 else { return false }
+            for n in 1...3 {
+                guard a.distance(to: samples[32 - n]) <= 0.085,
+                      b.distance(to: samples[n]) <= 0.085 else { continue }
+                let abdeckung = (0...n).allSatisfy {
+                    samples[$0].distance(to: samples[32 - n + $0]) <= 0.085
+                }
+                guard abdeckung else { continue }
+                for rest in [samples.dropLast(n), samples.dropFirst(n)] {
+                    for neigung in [0.0, -0.20, 0.20] {
+                        let punkte = rest.enumerated().map { i, p in
+                            StrokePoint(x: 100 * (p.x + neigung * (p.y - 0.5)),
+                                        y: 100 * p.y, elapsed: Double(i) / 100)
+                        }
+                        if DigitReader().suggest(StrokeInput(strokes: [punkte])) == 8 { return true }
+                    }
+                }
+            }
+            return false
         }
 
         var hasLoopAtEnd: Bool {

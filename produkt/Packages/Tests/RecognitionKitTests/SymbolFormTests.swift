@@ -15,6 +15,57 @@ struct SymbolFormTests {
         }
     }
 
+    private func feld(_ punkte: [(Double, Double)], neigung: Double, rückwärts: Bool) -> StrokeInput {
+        let spur = rückwärts ? Array(punkte.reversed()) : punkte
+        let werte = spur.enumerated().map { i, p in
+            StrokePoint(x: p.0 + neigung * (p.1 - 50), y: p.1, elapsed: Double(i) / 80)
+        }
+        return StrokeInput(strokes: [werte])
+    }
+
+    @Test func geneigterRingUndKleineUeberschneidungBleibenVorschlaege() {
+        let null = ring(0,50,50).map { (0.66 * $0.x, $0.y) }
+        let acht: [(Double, Double)] = [
+            (50,50),(35,39),(24,25),(26,10),(43,0),(61,2),(74,13),(75,27),
+            (63,40),(50,50),(30,63),(21,77),(28,93),(45,100),(66,96),(79,83),
+            (75,68),(60,55),(50,50),(35,39)
+        ]
+        for rückwärts in [false, true] {
+            for neigung in [-0.26, 0.26] {
+                let kreis = feld(null, neigung: neigung, rückwärts: rückwärts)
+                let schleife = feld(acht, neigung: neigung, rückwärts: rückwärts)
+                for art in [ExpectedSymbols.digits, .digitsAndOperators] {
+                    #expect(leser.suggest(kreis, expected: art) == "0")
+                    #expect(leser.suggest(schleife, expected: art) == "8")
+                    #expect(leser.suggest([kreis, schleife], expected: art) == "08")
+                }
+                var blatt = SymbolSheet()
+                blatt.preview(leser.suggest(schleife, expected: .digits))
+                #expect(blatt.confirmedText == nil)
+                blatt.choose("3")
+                blatt.confirm()
+                #expect(blatt.confirmedText == "3")
+            }
+        }
+    }
+
+    @Test func offeneBoegenUndSchraegeEckenBleibenOhneLesart() {
+        let rand: [(Double, Double)] = [
+            (0,0),(25,0),(55,0),(55,25),(55,50),(55,75),(55,100),
+            (25,100),(0,100),(0,75),(0,50),(0,25),(0,0)
+        ]
+        let offen = ring(0,50,50).dropLast(3).map { (0.66 * $0.x, $0.y) }
+        for spur in [rand, offen + [(-20, 4), (2, 0)]] {
+            for neigung in [-0.25, 0.0, 0.25] {
+                for rückwärts in [false, true] {
+                    let leer = feld(spur, neigung: neigung, rückwärts: rückwärts)
+                    #expect(leser.suggest(leer, expected: .digits) == nil)
+                    #expect(leser.suggest(leer, expected: .digitsAndOperators) == nil)
+                }
+            }
+        }
+    }
+
     @Test func stackedClosedLoopsAreOneEightInEitherOrder() {
         let oben = ring(41,23,21), unten = ring(40,69,26)
         for striche in [[oben,unten],[unten,oben]] {

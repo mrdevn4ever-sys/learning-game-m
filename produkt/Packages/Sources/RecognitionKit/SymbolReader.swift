@@ -22,7 +22,9 @@ public struct SymbolReader: Sendable {
             }
             if eins { return "1" }
         }
-        return Self.nachAbtastung(input, expected, zifferErneut: erneut)
+        if let wert = Self.nachAbtastung(input, expected, zifferErneut: erneut) { return wert }
+        guard erneut, let bogen = DigitReader().schleife(input) else { return nil }
+        return String(bogen)
     }
 
     /// Kein Überspringen von Lücken und keine Zahlenumwandlung, auch bei führenden Nullen.
