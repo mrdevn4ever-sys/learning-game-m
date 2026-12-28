@@ -4,6 +4,8 @@ Entwicklungsstand 27. Dezember 2026. Im Reiseheft unter **Lernreise → Meine Ü
 
 Zu jeder der 147 Zielkennungen gibt es zusätzlich [drei freiwillige Fragen](zusatzfragen.md). Sie betreffen den Auftrag, einen einzelnen Schritt und eine andere Situation. Das sind 441 weitere Aufgaben neben den 588 unten beschriebenen Fragen. Die ursprüngliche Antwort bleibt erhalten.
 
+Für alle 147 Ziele gibt es [Vorübungen zum Vorwissen](voruebung.md). Das Kind kann sie vor dem Einstieg frei ausprobieren oder während einer offenen Aufgabe als Hilfe nutzen. Die kleinere Aufgabe und die eigentliche Zielantwort werden getrennt behandelt.
+
 ## Beispiel für die 1. Klasse
 
 Beim Verdoppeln geht es zuerst um zwei rote Steine und gleich viele blaue Steine. Die erste Frage lautet, wie viele Steine blau sind. Die Übung fragt nach den Fenstern von zwei Häusern mit je drei Fenstern. Die nächste Situation wechselt das Bild. Eine Spielfigur springt zweimal vier Felder vorwärts. Die vierte Frage handelt von hellen und dunklen Speichen eines Rads.

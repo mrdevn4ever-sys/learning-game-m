@@ -1031,6 +1031,9 @@ private struct Freiarbeit: View {
             } label: {
                 Label("Nachlesen · " + f.seite.titel, systemImage: "book").frame(minHeight: 44)
             }.accessibilityIdentifier("frei-lernen")
+            if let kurs = Grundkurs.finden(f.id) {
+                GrundkursKnopf(kurs: kurs, kennung: "frei-grundlage", stoppen: { vortrag.stoppe() })
+            }
             Divider()
             Text("Jetzt anders").font(.headline).accessibilityAddTraits(.isHeader)
             Text(f.zeigen).accessibilityIdentifier("frei-transfer")

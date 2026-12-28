@@ -434,6 +434,9 @@ struct LernlektionView: View {
         case .verstehen:
             block("So geht es", lektion.wissen, "lightbulb.fill", "wissen")
             block("Ein Beispiel", lektion.beispiel, "book.fill", "beispiel")
+            if let kurs = Grundkurs.für(lektion) {
+                GrundkursKnopf(kurs: kurs, kennung: "lernen-grundlage", stoppen: { gelesen.stoppe() })
+            }
             hören
         case .mitmachen:
             block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")

@@ -81,6 +81,9 @@ public struct Zielblick: Identifiable, Sendable, Equatable {
             case .wechsel: return "Legt beide Situationen nebeneinander. Was bleibt gleich, was ändert sich?"
             }
         }
+        if let probe = letzte.versuch.vorübung, probe.passt == false, let beispiel = probe.alternative {
+            return "In der Vorübung wich die Wahl ab. Probiert das gemeinsam. " + beispiel + " Was fällt euch auf?"
+        }
         if letzte.vergleich == .andererWert { return "Lasst die Zahl vorlesen. Prüft dann gemeinsam, wie sie zustande kam." }
         if !letzte.passt { return "Lasst euch zuerst den Auftrag zeigen. Besprecht eine Stelle, an der ihr anders vorgehen könnt." }
         if letzte.versuch.hilfe || zusatz?.früherÜben == true {

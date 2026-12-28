@@ -260,6 +260,9 @@ struct ZielwegeView: View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Prüfe, ob das für dich schon stimmt", systemImage: "lightbulb").font(.headline)
             Text(weg.vorwissen)
+            if let kurs = Grundkurs.finden(weg.id) {
+                GrundkursKnopf(kurs: kurs, kennung: "ziel-grundlage")
+            }
             let anzahl = Zielweg.Teil.allCases.filter { spur.letzteAntwort($0, kanton: heft.kanton) != nil }.count
             Label(Zielblick.fortschritt(anzahl), systemImage: "list.bullet")
                 .accessibilityIdentifier("ziel-fortschritt")
@@ -373,9 +376,16 @@ struct ZielwegeView: View {
         Text(fall.auflösung).accessibilityIdentifier("ziel-grund")
         Text(b.hilfetext).font(.callout)
         let zeigen = !b.passt || (b.id.teil == .einstieg && b.versuch.hilfe)
+        if let grund = b.versuch.vorübung, grund.passt == false, let weg = grund.alternative {
+            Text("Vorübung · Noch einmal zum Nachmachen").font(.headline)
+            Text(weg).accessibilityIdentifier("ziel-voruebung-weg")
+        }
         if zeigen {
             Label("Anders erklärt", systemImage: "eye").font(.headline)
             Text(weg.darstellung)
+            if let kurs = Grundkurs.finden(weg.id) {
+                GrundkursKnopf(kurs: kurs, kennung: "ziel-grundlage-nochmals")
+            }
         }
         if aktuell {
             vorschlag(weg, plan, kennung: "ziel-folge")
@@ -386,7 +396,9 @@ struct ZielwegeView: View {
         }
         Button("Zurück zu diesem Ziel") { seite = nil }.accessibilityIdentifier("ziel-uebersicht")
         let zusatz = journal.rückfrage(b.id, kanton: heft.kanton)?.rückblickZumHören ?? ""
-        let lesetext = [b.ergebnis, fall.auflösung, zeigen ? weg.darstellung : "", aktuell ? hinweis(weg, plan) : "", zusatz]
+        let grund = b.versuch.vorübung
+        let übung = grund?.passt == false ? grund?.alternative ?? "" : ""
+        let lesetext = [b.ergebnis, fall.auflösung, übung, zeigen ? weg.darstellung : "", aktuell ? hinweis(weg, plan) : "", zusatz]
         Zielton(text: lesetext.joined(separator: " "), fach: weg.fach, freigegeben: true) {}
     }
 }
@@ -405,7 +417,7 @@ private struct Zielblatt: View {
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
     @Environment(\.scenePhase) private var phase
-    private enum Ort: Hashable { case tipp, unsicher, bild, optionen, eingabe }
+    private enum Ort: Hashable { case tipp, unsicher, bild, optionen, eingabe, vorübung, aufgabe }
 
     private var fall: Zielweg.Fall { weg.fall(versuch.id.teil) }
     private var sichtbar: String {
@@ -422,6 +434,7 @@ private struct Zielblatt: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("\(versuch.id.teil.titel) · Versuch \(versuch.id.nummer)").font(.headline)
             Text(fall.frage).font(.title2.bold()).accessibilityIdentifier("ziel-frage")
+                .accessibilityFocused($fokus, equals: .aufgabe).id(Ort.aufgabe)
                 .accessibilityLabel(Text(Reisekarte.sprechtext(fall.frage, fach: weg.fach)))
             Lesefenster(text: fall.frage, fach: weg.fach, ort: "ziel")
             Zielton(text: sichtbar, fach: weg.fach, freigegeben: versuch.vorlesen) {
@@ -430,14 +443,19 @@ private struct Zielblatt: View {
             }
             if versuch.auswahl { antworten } else { tastatur }
             Lernentwurf(notiz: $notiz)
+            vorübung
             hilfen
             Text("Die bestätigte Wahl und geöffnete Hilfen bleiben gespeichert. Beim Zurückgehen verschwinden deine Skizze und deine offene Eingabe.")
                 .font(.callout).foregroundStyle(.secondary)
         }
         .onAppear {
             guard fortsetzung else { return }
-            if versuch.tipps > 0 { zeigen(.tipp) }
+            if versuch.vorübung?.offen == true { zeigen(.vorübung) }
+            else if versuch.tipps > 0 { zeigen(.tipp) }
             else if versuch.darstellung { zeigen(.bild) }
+        }
+        .onChange(of: versuch.vorübung?.offen) {
+            zeigen(versuch.vorübung?.offen == true ? .vorübung : .aufgabe)
         }
         .onChange(of: versuch.tipps) { zeigen(.tipp) }
         .onChange(of: versuch.darstellung) { zeigen(.bild) }
@@ -517,6 +535,27 @@ private struct Zielblatt: View {
         }.accessibilityIdentifier("ziel-optionen")
     }
 
+    @ViewBuilder private var vorübung: some View {
+        if let v = versuch.vorübung, v.offen {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Vorübung").font(.headline).accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($fokus, equals: .vorübung).id(Ort.vorübung)
+                Grundarbeit(übung: v, scroll: scroll, gespeichert: true) { schritt in
+                    ausführen(.grundlageV1(schritt))
+                }
+            }
+            .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 16))
+        } else if Grundkurs.finden(weg.id) != nil {
+            Button {
+                schreibt = false
+                ausführen(.grundlageV1(.öffnen))
+            } label: {
+                let titel = versuch.vorübung == nil ? "Leichtere Vorübung als Hilfe" : "Vorübung wieder öffnen"
+                Label(titel, systemImage: "square.stack").frame(minHeight: 44)
+            }.accessibilityIdentifier("ziel-voruebung")
+        }
+    }
+
     @ViewBuilder private var hilfen: some View {
         if versuch.darstellung {
             Text(weg.darstellung).padding(14)
@@ -559,6 +598,7 @@ struct Zielton: View {
     let text: String
     let fach: Reisefach
     let freigegeben: Bool
+    var kennung: String = "ziel-ton"
     let anfragen: () -> Void
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
@@ -574,7 +614,7 @@ struct Zielton: View {
                     else { wartet = true; anfragen() }
                 } label: {
                     Label("Vorlesen", systemImage: "speaker.wave.2")
-                }.accessibilityIdentifier("ziel-ton")
+                }.accessibilityIdentifier(kennung)
                 Button("Ton stoppen") { stoppen() }
                 if fach == .englisch || fach == .franzoesisch {
                     Text("Die Vorlesestimme spricht Deutsch. Fremde Wörter können anders klingen.").font(.callout)

@@ -1619,6 +1619,178 @@ final class LernmaterialUITests: XCTestCase {
         tippe("ziel-liste-ma-1-doppelt", app)
     }
 
+    // Die Tasten können je nach Versuch die Plätze tauschen.
+    @MainActor private func grundwahl(_ text: String, _ app: XCUIApplication) -> String {
+        let id = finde("grund-wahl-0", app).label == text ? "grund-wahl-0" : "grund-wahl-1"
+        XCTAssertEqual(finde(id, app).label, text)
+        tippe(id, app)
+        XCTAssertTrue(finde(id, app).wait(for: \.isSelected, toEqual: true, timeout: 8))
+        return id
+    }
+
+    @MainActor func testGrundWahlNachNeustartErstBestaetigenDannSelbstRechnen() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-teil-üben", app)
+        let fenster = finde("ziel-frage", app).label
+        XCTAssertTrue(fenster.contains("Fenster"))
+        tippe("ziel-voruebung", app)
+        XCTAssertTrue(finde("grund-beispiel", app).label.contains("Nuss"))
+        let äpfel = finde("grund-frage", app).label
+        XCTAssertTrue(äpfel.contains("Äpfel"))
+        XCTAssertTrue(finde("grund-getrennt", app).label.contains("bleibt offen"))
+        XCTAssertFalse(finde("grund-pruefen", app).isEnabled)
+        let wahl = grundwahl("Vier und vier", app)
+        XCTAssertFalse(element("grund-rueckmeldung", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("weiter-zuletzt", app)
+        XCTAssertEqual(finde("grund-frage", app).label, äpfel)
+        XCTAssertEqual(finde(wahl, app).label, "Vier und vier")
+        XCTAssertTrue(finde(wahl, app).isSelected)
+        XCTAssertFalse(element("grund-rueckmeldung", app).exists)
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+        tippe("grund-pruefen", app)
+        XCTAssertTrue(finde("grund-rueckmeldung", app).label.contains("Das passt zur Vorübung"))
+        XCTAssertFalse(element("grund-anders", app).exists)
+        tippe("grund-zurueck", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("ziel-frage", app).label, fenster)
+        XCTAssertFalse(finde("ziel-eingabe-pruefen", app).isEnabled)
+        XCTAssertFalse(element("ziel-ergebnis", app).exists)
+        eingeben("ziel-eingabe", "6", app)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("Eingabe passt"))
+        XCTAssertFalse(element("ziel-voruebung-weg", app).exists)
+        tippe("ziel-folge", app)
+        XCTAssertTrue(finde("ziel-frage", app).label.contains("springt"))
+        XCTAssertFalse(element("grund-frage", app).exists)
+    }
+
+    @MainActor func testGrundFehlwahlZeigtZweitenWegTrotzRichtigerHauptantwort() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-teil-üben", app)
+        tippe("ziel-voruebung", app)
+        _ = grundwahl("Vier und drei", app)
+        XCTAssertFalse(element("grund-anders", app).exists)
+        tippe("grund-pruefen", app)
+        XCTAssertTrue(finde("grund-rueckmeldung", app).label.contains("Vergleiche die beiden Antworten"))
+        let weg = finde("grund-anders", app).label
+        XCTAssertTrue(weg.contains("Fingerspitze"))
+        tippe("grund-zurueck", app)
+        XCTAssertFalse(finde("ziel-eingabe-pruefen", app).isEnabled)
+        tippe("ziel-voruebung", app)
+        XCTAssertEqual(finde("grund-anders", app).label, weg)
+        XCTAssertFalse(element("grund-pruefen", app).exists)
+        tippe("grund-zurueck", app)
+        eingeben("ziel-eingabe", "6", app)
+        tippe("ziel-eingabe-pruefen", app)
+        XCTAssertTrue(finde("ziel-ergebnis", app).label.contains("Eingabe passt"))
+        XCTAssertTrue(finde("ziel-grund", app).label.contains("Drei und drei"))
+        XCTAssertEqual(finde("ziel-voruebung-weg", app).label, weg)
+        tippe("ziel-folge", app)
+        XCTAssertTrue(finde("ziel-frage", app).label.contains("blau"))
+        XCTAssertFalse(element("ziel-voruebung-weg", app).exists)
+        XCTAssertFalse(element("grund-anders", app).exists)
+    }
+
+    @MainActor func testGrundFreiesProbierenVorUndNachFalscherZielantwort() {
+        let app = start()
+        übungsweg(app)
+        tippe("ziel-grundlage", app)
+        let frage = finde("grund-frage", app).label
+        XCTAssertFalse(element("grund-getrennt", app).exists)
+        _ = grundwahl("Vier und vier", app)
+        tippe("grund-zeigen", app)
+        XCTAssertTrue(finde("grund-anders", app).label.contains("Fingerspitze"))
+        tippe("grund-schliessen", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        tippe("ziel-teil-üben", app)
+        XCTAssertFalse(element("ziel-grundlage-nochmals", app).exists)
+        eingeben("ziel-eingabe", "9", app)
+        tippe("ziel-eingabe-pruefen", app)
+        let ergebnis = finde("ziel-ergebnis", app).label
+        XCTAssertTrue(ergebnis.contains("anderen Wert"))
+        tippe("ziel-grundlage-nochmals", app)
+        XCTAssertEqual(finde("grund-frage", app).label, frage)
+        XCTAssertFalse(finde("grund-pruefen", app).isEnabled)
+        XCTAssertFalse(element("grund-anders", app).exists)
+        _ = grundwahl("Vier und vier", app)
+        tippe("grund-pruefen", app)
+        XCTAssertTrue(finde("grund-rueckmeldung", app).label.contains("Das passt zur Vorübung"))
+        tippe("grund-zurueck", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("ziel-ergebnis", app).label, ergebnis)
+        XCTAssertFalse(element("ziel-voruebung-weg", app).exists)
+        tippe("probe-start-schritt", app)
+        XCTAssertTrue(finde("probe-frage", app).label.contains("Nüsse"))
+        XCTAssertFalse(finde("probe-pruefen", app).isEnabled)
+    }
+
+    @MainActor func testGrundKurzaufgabeUndNachlesenBeginnenMitLeererVoruebung() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        XCTAssertFalse(element("frei-grundlage", app).exists)
+        eingeben("frei-antwort", "1", app)
+        tippe("frei-pruefen", app)
+        let stand = finde("frei-stand", app).label
+        tippe("frei-grundlage", app)
+        let frage = finde("grund-frage", app).label
+        XCTAssertTrue(frage.contains("Socken"))
+        XCTAssertFalse(finde("grund-pruefen", app).isEnabled)
+        _ = grundwahl("Eine Socke", app)
+        tippe("grund-pruefen", app)
+        XCTAssertTrue(finde("grund-anders", app).label.contains("Hände"))
+        tippe("grund-zurueck", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("frei-stand", app).label, stand)
+        XCTAssertFalse(element("frei-vergleich", app).exists)
+        tippe("frei-lernen", app)
+        let beispiel = finde("lernen-beispiel", app).label
+        tippe("lernen-grundlage", app)
+        XCTAssertEqual(finde("grund-frage", app).label, frage)
+        XCTAssertFalse(finde("grund-pruefen", app).isEnabled)
+        XCTAssertFalse(element("grund-anders", app).exists)
+        XCTAssertFalse(element("grund-rueckmeldung", app).exists)
+        _ = grundwahl("Zwei Socken", app)
+        tippe("grund-schliessen", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("lernen-beispiel", app).label, beispiel)
+        tippe("lernen-grundlage", app)
+        XCTAssertFalse(finde("grund-pruefen", app).isEnabled)
+    }
+
+    @MainActor func testGrundModulhilfeAendertDieBestaetigteWahlNicht() {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("pruefheft-start-mathematik", app)
+        XCTAssertTrue(finde("lernreise-frage", app).label.contains("Dosen"))
+        XCTAssertFalse(element("modul-grundlage", app).exists)
+        XCTAssertEqual(finde("lernreise-wahl-1", app).label, "3")
+        tippe("lernreise-wahl-1", app)
+        tippe("lernreise-pruefen", app)
+        let rückmeldung = finde("lernreise-feedback", app).label
+        let schritt = finde("modul-pruefschritt", app).label
+        XCTAssertTrue(schritt.contains("offenen Dosen"))
+        tippe("modul-grundlage", app)
+        XCTAssertTrue(finde("grund-frage", app).label.contains("Socken"))
+        _ = grundwahl("Zwei Socken", app)
+        tippe("grund-pruefen", app)
+        XCTAssertTrue(finde("grund-rueckmeldung", app).label.contains("Das passt zur Vorübung"))
+        tippe("grund-zurueck", app)
+        XCTAssertTrue(element("grund-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("lernreise-feedback", app).label, rückmeldung)
+        XCTAssertEqual(finde("modul-pruefschritt", app).label, schritt)
+        XCTAssertFalse(element("modul-vergleich", app).exists)
+        tippe("lernreise-weiter", app)
+        XCTAssertTrue(element("modul-grundlage", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(finde("lernreise-pruefen", app).isEnabled)
+    }
+
     @MainActor func testZusatzfrageMitAndererZahlTippUndNeustart() {
         let app = start()
         übungsweg(app)

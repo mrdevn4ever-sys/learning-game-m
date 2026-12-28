@@ -916,6 +916,10 @@ struct LernreiseView: View {
             .frame(maxWidth: .infinity, alignment: .leading).padding(20)
             .background(.background, in: RoundedRectangle(cornerRadius: 18)).id(Fokus.antwort)
             if let frage = Modulfrage.finden(karte.id) {
+                if !antwort.passt, let kurs = Grundkurs.finden(frage.abschnitt) {
+                    GrundkursKnopf(kurs: kurs, kennung: "modul-grundlage", stoppen: stoppen)
+                        .id("vorübung-" + karte.id)
+                }
                 GegenfrageView(frage: frage, antwort: antwort, hören: leser(karte))
                     .id(karte.id)
             }

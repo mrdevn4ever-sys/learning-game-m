@@ -142,6 +142,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         case beginnen, auswahl, darstellung, tipp, vorlesen, abgeben(Eingabe)
         case probeV1(Zielprobe.Schritt)
         case tastaturV1
+        case grundlageV1(Grundversuch.Schritt)
     }
 
     /// Ein angefangener Versuch bleibt auf diesem Blatt geparkt. Beim
@@ -162,7 +163,8 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public fileprivate(set) var tipps = 0
         public fileprivate(set) var vorlesen = false
 
-        public var hilfe: Bool { tipps > 0 || darstellung || vorlesen || zurückZurEingabe }
+        public fileprivate(set) var vorübung: Grundversuch?
+        public var hilfe: Bool { tipps > 0 || darstellung || vorlesen || zurückZurEingabe || vorübung != nil }
         fileprivate var rechts: Bool {
             var mix = UInt64(id.teil.stelle + 1)
             for zeichen in id.ziel.utf8 { mix = mix &* 131 &+ UInt64(zeichen) }
@@ -215,6 +217,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public var hilfetext: String {
             var teile = [String]()
             if versuch.zurückZurEingabe { teile.append("Antworten vor der Rückkehr zur Eingabe gesehen") }
+            if let grund = versuch.vorübung { teile.append(grund.einordnung) }
             if versuch.darstellung { teile.append("Andere Erklärung geöffnet") }
             if versuch.tipps > 0 { teile.append("Hilfe \(versuch.tipps) von 3 geöffnet") }
             if versuch.vorlesen { teile.append("Vorlesen angefordert") }
@@ -338,6 +341,11 @@ public struct Zieljournal: Equatable, Sendable {
         guard var v = spur.offen[id.teil], v.id == id else { return false }
         switch schritt {
         case .beginnen, .probeV1: return false
+        case .grundlageV1(let zug):
+            guard v.kanton == kanton, let kurs = Grundkurs.finden(id.ziel) else { return false }
+            var grund = v.vorübung ?? Grundversuch(kurs, nummer: id.nummer)
+            guard grund.anwenden(zug) else { return false }
+            v.vorübung = grund
         case .auswahl:
             guard !v.auswahl else { return false }
             v.auswahl = true
@@ -415,6 +423,11 @@ public struct Zieljournal: Equatable, Sendable {
         }
         guard let letzte = spur.letzte else {
             return vorschlag(.einstieg, "Mit einer kleinen Frage kannst du prüfen, was du schon kennst. Du darfst sie überspringen.")
+        }
+        if let g = letzte.versuch.vorübung, g.passt == false {
+            let teil: Zielweg.Teil = letzte.id.teil == .einstieg ? .üben : .einstieg
+            let stand = letzte.passt ? "Deine eigentliche Antwort passt." : "Probier einen kleineren Schritt."
+            return vorschlag(teil, stand + " Bei der Vorübung war deine Wahl anders. Schau dir das Beispiel zum Nachmachen an und probiere dann diese Aufgabe.")
         }
         if letzte.id.teil == .einstieg {
             if !letzte.passt || letzte.versuch.hilfe {
@@ -519,6 +532,13 @@ public extension Zieljournal {
             teile.append("Tastatureingabe · Nur das Vergleichsergebnis wurde gespeichert.")
         }
         teile += [b.ergebnis, b.hilfetext, fall.auflösung]
+        if let grund = b.versuch.vorübung {
+            teile.append("Getrennte Vorübung · " + grund.kurs.frage)
+            if let i = grund.wahl, grund.geprüft {
+                teile.append("Bestätigte Wahl in der Vorübung · " + grund.möglichkeiten[i])
+            }
+            teile.append("Diese Hilfe ist keine weitere Zielantwort. Andere Hilfen bleiben unbekannt.")
+        }
         if let pause = b.pause {
             teile.append("Gerätezeit seit der vorherigen Übungsantwort bis zum Öffnen · \(pause) Sekunden.")
         } else {

@@ -116,6 +116,10 @@ extension Lernreise {
         }
         guard let v = zieljournal.versuch(id) else { return nil }
         var text = id.teil.titel
+        if let übung = v.vorübung {
+            if übung.offen { text += " · Vorübung offen" }
+            else { text += " · Vorübung angeschaut" }
+        }
         if v.darstellung { text += " · Beispiel geöffnet" }
         if v.tipps > 0 { text += " · Tipp \(v.tipps)" }
         if v.auswahl { text += " · Antworten zur Auswahl" }

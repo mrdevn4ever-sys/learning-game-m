@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "verfahren": "Drei offene Lösungsdurchgänge mit gesonderten KI-Sitzungen. Pro Zeile wurden nur Laufnummer, Frage und zwei zufällig angeordnete Optionen vorgelegt. X markiert einen unklaren Fall. Keine unabhängige Schlussabnahme.",
+  "ziele": [
+    "mathematik-1-paare-zusatz",
+    "ma-1-doppelt",
+    "mathematik-2-zehner-zusatz",
+    "ma-2-doppelt",
+    "mathematik-2-spiegel-zusatz",
+    "ma-3-reihen",
+    "ma-3-summe",
+    "mathematik-3-raster-zusatz",
+    "mathematik-4-schaetzen-zusatz",
+    "ma-4-reihen",
+    "ma-5-teilen",
+    "ma-5-umfang",
+    "ma-5-reihen",
+    "mathematik-5-komma-zusatz",
+    "ma-6-mittelwert",
+    "mathematik-6-plaene-zusatz",
+    "ma-6-reihen",
+    "ma-6-preise",
+    "deutsch-1-laute-zusatz",
+    "deutsch-1-silben-v1",
+    "deutsch-2-nomen-zusatz",
+    "deutsch-2-ablauf-v1",
+    "deutsch-3-verb-v1",
+    "deutsch-3-perspektive-v1",
+    "deutsch-3-wortbau-v1",
+    "deutsch-4-hinweis-v1",
+    "deutsch-4-zeit-v1",
+    "deutsch-5-fakten-zusatz",
+    "deutsch-5-bezug-v1",
+    "deutsch-6-quellen-zusatz",
+    "deutsch-6-sicht-v1",
+    "englisch-3-farbe-v1",
+    "englisch-3-gruss-v1",
+    "englisch-4-zahl-v1",
+    "englisch-4-lage-v1",
+    "englisch-5-help-zusatz",
+    "englisch-5-days-zusatz",
+    "englisch-6-ausnahme-v1",
+    "englisch-6-zeitfolge-v1",
+    "franzoesisch-3-gruss-v1",
+    "franzoesisch-3-animaux-zusatz",
+    "franzoesisch-4-gout-zusatz",
+    "franzoesisch-4-ecole-zusatz",
+    "franzoesisch-4-semaine-zusatz",
+    "franzoesisch-5-menge-v1",
+    "franzoesisch-5-ville-zusatz",
+    "franzoesisch-6-verneinung-v1",
+    "franzoesisch-6-meteo-zusatz",
+    "nmg-1-sinn-v1",
+    "nmg-1-pflanze-v1",
+    "nmg-2-wasser-v1",
+    "nmg-2-karte-v1",
+    "nmg-3-schatten-v1",
+    "nmg-3-beruf-v1",
+    "nmg-3-zeit-v1",
+    "nmg-4-vergleich-v2",
+    "nmg-4-richtung-v1",
+    "nmg-4-gemeinde-v1",
+    "nmg-5-quellen-v1",
+    "nmg-5-versuch-v1",
+    "nmg-5-arbeit-v1",
+    "nmg-6-versuchgrenze-v1",
+    "nmg-6-mitreden-v1",
+    "informatik-1-muster-v2",
+    "informatik-1-sortieren-v1",
+    "informatik-1-vertiefung-ton-v1",
+    "informatik-2-medium-v1",
+    "informatik-2-zeichen-v1",
+    "informatik-3-schleife-v1",
+    "informatik-3-quelle-v2",
+    "informatik-4-pixel-v2",
+    "informatik-4-verzweigung-v1",
+    "informatik-4-daten-v1",
+    "informatik-5-testfall-v1",
+    "informatik-5-beleg-v1",
+    "informatik-6-ausschnitt-v1",
+    "informatik-6-bedingung-v1",
+    "informatik-6-schleifen-v1",
+    "bne-1-reden-v1",
+    "bne-1-nochmal-v1",
+    "bne-2-wunsch-v1",
+    "bne-2-tausch-v1",
+    "bne-3-verpackung-v1",
+    "bne-3-platz-v1",
+    "bne-4-nachfragen-zusatz",
+    "bne-4-wege-v1",
+    "bne-4-reparatur-v1",
+    "bne-5-vergleich-v1",
+    "bne-5-zweck-v1",
+    "bne-6-konflikt-v1",
+    "bne-6-quellen-zusatz",
+    "musik-1-klang-v1",
+    "musik-1-paar-v2",
+    "musik-2-tempo-v1",
+    "musik-2-saite-v1",
+    "musik-3-melodie-v1",
+    "musik-3-lautstaerke-v1",
+    "musik-4-puls-v1",
+    "musik-4-vertiefung-zeichen-v1",
+    "musik-5-werte-v1",
+    "musik-5-begriffe-v2",
+    "musik-6-aufnahme-v2",
+    "musik-6-tempozahl-v2",
+    "gestalten-1-linie-v1",
+    "gestalten-1-form-v1",
+    "gestalten-2-bildteil-v2",
+    "gestalten-2-spur-v1",
+    "gestalten-3-vertiefung-spielzeug-v1",
+    "gestalten-3-vertiefung-schablone-v2",
+    "gestalten-4-sicht-v1",
+    "gestalten-4-vertiefung-himmel-v1",
+    "gestalten-5-tiefe-v1",
+    "gestalten-5-druck-v1",
+    "gestalten-5-vertiefung-film-v1",
+    "gestalten-6-vertiefung-plakate-v1",
+    "gestalten-6-perspektive-v2",
+    "technik-1-stoff-v1",
+    "technik-1-rollen-v1",
+    "technik-2-plan-v1",
+    "technik-2-vertiefung-bahn-v1",
+    "technik-2-faden-v1",
+    "technik-3-weben-v1",
+    "technik-3-messen-v2",
+    "technik-3-modell-v2",
+    "technik-4-vertiefung-rad-v1",
+    "technik-4-schnitt-v1",
+    "technik-4-vergleich-v1",
+    "technik-5-vertiefung-stoff-v1",
+    "technik-5-vertiefung-gummi-v1",
+    "technik-6-test-v1",
+    "technik-6-vertiefung-wechsel-v1",
+    "sport-1-richtung-v2",
+    "sport-1-punkte-v2",
+    "sport-1-folge-v1",
+    "sport-2-signal-v1",
+    "sport-2-muster-v1",
+    "sport-3-staffel-v2",
+    "sport-3-bogen-v2",
+    "sport-4-vertiefung-freilauf-v1",
+    "sport-4-choreo-v1",
+    "sport-4-zeit-v1",
+    "sport-5-taktik-v1",
+    "sport-5-orientierung-v1",
+    "sport-5-rhythmus-v2",
+    "sport-6-teilung-v2",
+    "sport-6-vergleich-v1",
+    "sport-6-vertiefung-folge-v1"
+  ],
+  "durchgänge": [
+    {
+      "reihenfolge": "BBBABAABBABAAAABBABAAAABAAABABBBBABABBAABBBAABAABBABAAABBBBABABABABAAAABABBBABABBBBAABABBAABBBABBBBABBABBBABBBBAABBBABBAAAABAABBABBBAABBBBBAABBABAA",
+      "antworten": "BBBABAABBABAAAABBABAAAABAAABABBBBABABBAABBBAABAABBABAAABBBBABABABABAAAABABBBABABBBBAABABBAABBBABBXBABBABBBABBBBAABBBABBAAAABAABBABBBAABXBBBAABBABAA",
+      "vorher": {
+        "mathematik-2-zehner-zusatz": [
+          "Neun Halme liegen bereit. Wie viele Halme fehlen bis zum Zehner?",
+          "Einen Halm",
+          "Zehn Halme"
+        ],
+        "mathematik-6-plaene-zusatz": [
+          "Auf einem anderen Plan steht 1 cm für 4 m. Welche echte Länge zeigt eine Strecke von 2 cm?",
+          "8 m",
+          "6 m"
+        ],
+        "deutsch-1-silben-v1": [
+          "Wie oft klatschst du beim langsamen Sprechen von «Ki-no»?",
+          "Zweimal",
+          "Einmal"
+        ],
+        "deutsch-3-perspektive-v1": [
+          "Ravi sagt «Ella liest.» Wer spricht diesen Satz?",
+          "Ravi",
+          "Ella"
+        ],
+        "englisch-5-help-zusatz": [
+          "Jemand sagt «Where is the pool?» Das bedeutet «Wo ist das Schwimmbad?» Was macht die Person?",
+          "Sie fragt nach einem Ort.",
+          "Sie erklärt den Weg."
+        ],
+        "englisch-6-ausnahme-v1": [
+          "«Take all pencils except the green one.» Nimm alle Stifte ausser dem grünen. Welcher bleibt liegen?",
+          "Der grüne Stift",
+          "Der blaue Stift"
+        ],
+        "franzoesisch-3-gruss-v1": [
+          "Nora sagt zu Max «Moi, c’est Nora.» Wer hört zu?",
+          "Max",
+          "Nora"
+        ],
+        "franzoesisch-4-ecole-zusatz": [
+          "«La gomme est à côté du livre.» Der Gummi liegt neben dem Buch. Wo suchst du ihn?",
+          "Direkt neben dem Buch",
+          "Zwischen den Buchseiten"
+        ],
+        "nmg-1-sinn-v1": [
+          "Auf dem Bild ist ein grüner Frosch auf einem braunen Stein. Welche Farbe hat der Frosch?",
+          "Grün",
+          "Braun"
+        ],
+        "nmg-3-schatten-v1": [
+          "Ich male mit demselben Pinsel erst einen gelben und dann einen blauen Strich. Was wechsle ich?",
+          "Die Farbe",
+          "Der Pinsel"
+        ],
+        "nmg-4-vergleich-v2": [
+          "Wir wollen testen, ob die Breite eines Papierstreifens eine Rolle spielt. Was ändern wir gezielt?",
+          "Die Breite",
+          "Die Farbe"
+        ],
+        "informatik-3-schleife-v1": [
+          "Vier Karten liegen in einer Reihe. Du bildest Paare. Wie viele Paare sind es?",
+          "Zwei",
+          "Vier"
+        ],
+        "informatik-6-ausschnitt-v1": [
+          "Im Obstgarten stehen fünf Apfelbäume. Du untersuchst nur einen. Für welche Äpfel hast du direkte Beobachtungen?",
+          "Für die Äpfel dieses Baums",
+          "Für alle Äpfel im Garten"
+        ],
+        "bne-2-wunsch-v1": [
+          "«Ich möchte am Abend puzzeln.» Wann soll es losgehen?",
+          "Am Abend",
+          "Am Morgen"
+        ],
+        "bne-4-reparatur-v1": [
+          "Der Stoff eines Etuis ist ganz. Am Reissverschluss fehlt der Griff zum Ziehen. Welches Teil fehlt?",
+          "Der Griff",
+          "Der Stoff des Etuis"
+        ],
+        "bne-5-zweck-v1": [
+          "Ein Verein leiht Bänke für einen Flohmarkt aus. Für welchen Anlass ist die Ausleihe zugesagt?",
+          "Für den Flohmarkt",
+          "Für den Sporttag"
+        ],
+        "bne-6-quellen-zusatz": [
+          "Am Montagmorgen wurden am Steg sieben Boote gezählt. Worauf bezieht sich die Sieben?",
+          "Auf den Steg am Montagmorgen",
+          "Auf den ganzen See am Montag"
+        ],
+        "musik-1-paar-v2": [
+          "Ein Drachen fliegt weit oben über den Bäumen. Welches Wort passt zu seiner Höhe?",
+          "Hoch",
+          "Tief"
+        ],
+        "musik-3-lautstaerke-v1": [
+          "Eine Geige spielt leiser als ein Klavier. Welches Instrument klingt in diesem Stück stärker?",
+          "Das Klavier",
+          "Die Geige"
+        ],
+        "musik-4-puls-v1": [
+          "Du tippst einmal aufs Blatt und einmal lautlos in die Luft. Wie viele Schläge zählst du mit?",
+          "Zwei",
+          "Einen"
+        ],
+        "musik-5-werte-v1": [
+          "Ein Schlag besteht aus einem sehr kurzen und einem langen Ton. Sind das gleich lange Hälften?",
+          "Nein",
+          "Ja"
+        ],
+        "gestalten-6-vertiefung-plakate-v1": [
+          "Zwei Entwürfe zeigen ein blaues Velo. In A zeigt das Vorderrad nach links, in B nach rechts. Was bleibt gleich?",
+          "Die Farbe des Velos",
+          "Die Richtung des Velos"
+        ],
+        "technik-6-vertiefung-wechsel-v1": [
+          "Ein Zahn drückt am gemeinsamen Kontakt nach oben. Wohin wird der passende Zahn des Nachbarrads dort geschoben?",
+          "Nach oben",
+          "Nach unten"
+        ],
+        "sport-2-muster-v1": [
+          "Eine Figur wartet einen Schlag und tippt dann einen Schlag. Wie viele Plätze braucht der Plan?",
+          "Zwei",
+          "Einen"
+        ],
+        "sport-3-bogen-v2": [
+          "Der Weg muss am Teich entlangführen. Beide Spuren sind frei. A folgt dem Ufer, B führt weit weg vom Teich durch den Wald. Welche Spur passt?",
+          "Spur A",
+          "Spur B"
+        ]
+      }
+    },
+    {
+      "reihenfolge": "BABAABBBBBAAABABBABAAAABABABBBABBABBBAAABBBAAABABAAABAABAABAABABABABAABAABABBBBAAAAAAABABABAABAAAABBAABAAABBABABBBBBAAABBBBABAABBBABAAABBBBABBAABAB",
+      "antworten": "BABAABBBBBAAABABBABAAAABABABBBABBABBBAAABBBAAABABAAABAABAABAABABABABAABAABABBBBAAAAAAABABABAABAAAABBAABAAABBABABBBBBAAABBBBABAABBBABAAABBBBABBAABAB",
+      "vorher": {
+        "englisch-5-help-zusatz": [
+          "«Where is the pool?», fragt ein Kind. Auf Deutsch heisst das «Wo ist das Schwimmbad?» Was macht das Kind?",
+          "Sie fragt nach einem Ort.",
+          "Sie erklärt den Weg."
+        ],
+        "bne-2-wunsch-v1": [
+          "«Ich möchte am Abend puzzeln.» Wann soll es losgehen?",
+          "Am Abend",
+          "Am Morgen"
+        ],
+        "sport-2-muster-v1": [
+          "Für jeden Schlag braucht es ein Feld im Plan, auch beim Warten. Eine Figur wartet einen Schlag und tippt dann einen Schlag. Wie viele Felder braucht sie?",
+          "Zwei",
+          "Einen"
+        ]
+      }
+    },
+    {
+      "reihenfolge": "BABBABBBBAAAABBBBAAABABAABAABABBAABAABAAAAAABBBBBAABBBAAAAAABBAAABABBBBABABBABBAAABAABBBABBAABAABABABABAAABAAAAABBAAABBAAABBABABBBAAABABBBBBABBBBBB",
+      "antworten": "BABBABBBBAAAABBBBAAABABAABAABABBAABAABAAAAAABBBBBAABBBAAAAAABBAAABABBBBABABBABBAAABAABBBABBAABAABABABABAAABAAAAABBAAABBAAABBABABBBAAABABBBBBABBBBBB",
+      "vorher": {}
+    }
+  ],
+  "vorgelegt": {
+    "mathematik-1-paare-zusatz": [
+      "Wie viele Socken gehören zu einem Paar?",
+      "Eine Socke",
+      "Zwei Socken"
+    ],
+    "ma-1-doppelt": [
+      "Welche zwei Körbe haben gleich viele Äpfel?",
+      "Vier und vier",
+      "Vier und drei"
+    ],
+    "mathematik-2-zehner-zusatz": [
+      "Neun Halme liegen bereit. Wie viele Halme fehlen bis zum Zehner?",
+      "Zehn Halme",
+      "Ein Halm"
+    ],
+    "ma-2-doppelt": [
+      "Sechs Muscheln kommen gleich verteilt in zwei Schalen. Was liegt in jeder Schale?",
+      "Zwei Muscheln",
+      "Drei Muscheln"
+    ],
+    "mathematik-2-spiegel-zusatz": [
+      "Du färbst von der Linie aus das erste, zweite und dritte Feld rechts. Welche Felder sind bunt?",
+      "Drei Felder rechts",
+      "Drei Felder links"
+    ],
+    "ma-3-reihen": [
+      "Im ersten Säckli sind drei Nüsse, im zweiten drei und im dritten auch drei. Welcher Zettel passt?",
+      "Drei Säckli mit je neun Nüssen",
+      "Drei Säckli mit je drei Nüssen"
+    ],
+    "ma-3-summe": [
+      "Wie viele Schritte von 13 bis 16 sind es, wenn du immer eins weiterzählst?",
+      "Vier Schritte",
+      "Drei Schritte"
+    ],
+    "mathematik-3-raster-zusatz": [
+      "Du verbindest fünf benachbarte Punkte einer geraden Rasterlinie. Wie viele gleich lange Stücke zeichnest du zwischen den Punkten?",
+      "Fünf Stücke",
+      "Vier Stücke"
+    ],
+    "mathematik-4-schaetzen-zusatz": [
+      "Welcher Zehner ist näher bei 83?",
+      "90",
+      "80"
+    ],
+    "ma-4-reihen": [
+      "Drei Hunde haben je vier Pfoten. Welche Rechnung zählt alle Pfoten?",
+      "4 + 4 + 4",
+      "3 + 4"
+    ],
+    "ma-5-teilen": [
+      "Zehn Spielsteine sollen in zwei gleich grosse Gruppen. Welche Aufteilung passt?",
+      "Fünf und fünf",
+      "Vier und sechs"
+    ],
+    "ma-5-umfang": [
+      "Ein Rechteck ist 6 cm lang und 2 cm breit. Welche Summe erfasst den ganzen Rand?",
+      "6 + 2 + 6 + 2",
+      "6 + 2"
+    ],
+    "ma-5-reihen": [
+      "In drei Dosen sind je 19 Murmeln. Wie korrigierst du die Rechnung 3 mal 20?",
+      "Drei abziehen",
+      "Eine abziehen"
+    ],
+    "mathematik-5-komma-zusatz": [
+      "Wie viele Rappen sind 1 Franken und 5 Rappen?",
+      "15 Rappen",
+      "105 Rappen"
+    ],
+    "ma-6-mittelwert": [
+      "In drei Körben liegen eine, zwei und sechs Birnen. Du verteilst alle gleich auf die drei Körbe. Wie viele sind danach in jedem?",
+      "Neun Birnen",
+      "Drei Birnen"
+    ],
+    "mathematik-6-plaene-zusatz": [
+      "Auf einem Plan steht 1 cm für 4 m. Welche echte Länge zeigt eine Strecke von 2 cm?",
+      "6 m",
+      "8 m"
+    ],
+    "ma-6-reihen": [
+      "Welche Rechnung hat denselben Wert wie 7 + 4?",
+      "8 + 4",
+      "8 + 3"
+    ],
+    "ma-6-preise": [
+      "Drei gleich teure Säfte kosten zusammen 9 Franken. Was kostet einer?",
+      "3 Franken",
+      "6 Franken"
+    ],
+    "deutsch-1-laute-zusatz": [
+      "Bei welchem Wort hörst du «nnn» am Anfang wie bei «Nebel»?",
+      "Nudel",
+      "Zahn"
+    ],
+    "deutsch-1-silben-v1": [
+      "Klatsche einmal pro Silbe. Wie oft klatschst du bei «Ki-no»?",
+      "Zweimal",
+      "Einmal"
+    ],
+    "deutsch-2-nomen-zusatz": [
+      "In «grüne Birne» beschreibt ein Wort die Farbe. Welches?",
+      "Birne",
+      "grüne"
+    ],
+    "deutsch-2-ablauf-v1": [
+      "«Erst stelle ich das Glas hin. Dann giesse ich Wasser ein.» Was geschieht als Zweites?",
+      "Ich giesse Wasser ein.",
+      "Ich stelle das Glas hin."
+    ],
+    "deutsch-3-verb-v1": [
+      "«Lea schiebt den Wagen.» Welches Wort sagt, was Lea tut?",
+      "Wagen",
+      "schiebt"
+    ],
+    "deutsch-3-perspektive-v1": [
+      "«Ella liest», sagt Ravi. Wer spricht diesen Satz?",
+      "Ravi",
+      "Ella"
+    ],
+    "deutsch-3-wortbau-v1": [
+      "Welche Wörter hörst du nacheinander in «Haustür»?",
+      "Haus und Tür",
+      "Haut und Tür"
+    ],
+    "deutsch-4-hinweis-v1": [
+      "«Im Hof spielt die Klasse am Morgen.» Welche Wörter nennen den Ort?",
+      "am Morgen",
+      "Im Hof"
+    ],
+    "deutsch-4-zeit-v1": [
+      "Welcher Satz erzählt mit der Verbform, dass das Suchen schon geschehen ist?",
+      "Wir suchten die Katze.",
+      "Wir suchen die Katze."
+    ],
+    "deutsch-5-fakten-zusatz": [
+      "Welche Aussage kannst du durch Nachzählen prüfen?",
+      "Die Zeichnung zeigt fünf Sterne.",
+      "Die Zeichnung ist wunderschön."
+    ],
+    "deutsch-5-bezug-v1": [
+      "«Das Pferd trabt.» Welcher Satz ersetzt «das Pferd» durch das passende Pronomen?",
+      "Er trabt.",
+      "Es trabt."
+    ],
+    "deutsch-6-quellen-zusatz": [
+      "Du prüfst «Im Kurs sind zwölf Kinder angemeldet». Welche Unterlage enthält genau die nötigen Angaben?",
+      "Die aktuelle Anmeldeliste des Kurses",
+      "Der Plan mit allen Sitzplätzen im Kursraum"
+    ],
+    "deutsch-6-sicht-v1": [
+      "Du beobachtest, wie ein Kind den Kopf senkt. Welche Notiz lässt den Grund offen?",
+      "Das Kind schämt sich.",
+      "Das Kind senkt den Kopf."
+    ],
+    "englisch-3-farbe-v1": [
+      "«A pink cup» ist eine rosa Tasse. Welches Wort nennt die Farbe?",
+      "cup",
+      "pink"
+    ],
+    "englisch-3-gruss-v1": [
+      "Nach dem Spielen gehst du heim. Was sagst du auf Englisch zum Abschied?",
+      "Bye!",
+      "Hi!"
+    ],
+    "englisch-4-zahl-v1": [
+      "«Three apples, please» heisst «Drei Äpfel, bitte». Welches Wort sagt, wie viele?",
+      "three",
+      "apples"
+    ],
+    "englisch-4-lage-v1": [
+      "«Near the park» heisst «nahe beim Park». Welches Wort nennt den Ort, an dem du dich orientierst?",
+      "near",
+      "park"
+    ],
+    "englisch-5-help-zusatz": [
+      "«Where is the pool?», fragt ein Kind. Auf Deutsch heisst das «Wo ist das Schwimmbad?» Was macht das Kind?",
+      "Es fragt nach einem Ort.",
+      "Es erklärt den Weg."
+    ],
+    "englisch-5-days-zusatz": [
+      "«Friday at six» bedeutet «Freitag um sechs Uhr». Welches Wort nennt den Wochentag?",
+      "Friday",
+      "six"
+    ],
+    "englisch-6-ausnahme-v1": [
+      "«Take all the pencils except the green one.» Nimm alle Stifte ausser dem grünen. Welcher bleibt liegen?",
+      "Der blaue Stift",
+      "Der grüne Stift"
+    ],
+    "englisch-6-zeitfolge-v1": [
+      "«I sing before I dance» bedeutet «Ich singe, bevor ich tanze». Welche Reihenfolge passt?",
+      "Singen, dann tanzen",
+      "Tanzen, dann singen"
+    ],
+    "franzoesisch-3-gruss-v1": [
+      "«Moi, c’est Nora», sagt Nora zu Max. An wen richtet sich Nora?",
+      "Max",
+      "Nora"
+    ],
+    "franzoesisch-3-animaux-zusatz": [
+      "«Un poisson jaune» ist ein gelber Fisch. Welches Wort benennt das Tier?",
+      "poisson",
+      "jaune"
+    ],
+    "franzoesisch-4-gout-zusatz": [
+      "Am Kiosk hörst du «Un jus, s’il vous plaît». Das heisst «Einen Saft, bitte». Was hörst du?",
+      "Eine Bestellung",
+      "Eine Aussage darüber, was jemand mag"
+    ],
+    "franzoesisch-4-ecole-zusatz": [
+      "«La gomme est à côté du livre.» Der Radiergummi liegt neben dem Buch. Wo suchst du ihn?",
+      "Direkt neben dem Buch",
+      "Zwischen den Buchseiten"
+    ],
+    "franzoesisch-4-semaine-zusatz": [
+      "«Jeudi» heisst Donnerstag und «mai» heisst Mai. Was kommt jede Woche genau einmal vor?",
+      "jeudi",
+      "mai"
+    ],
+    "franzoesisch-5-menge-v1": [
+      "«Deux enfants à quatre heures» heisst «Zwei Kinder um vier Uhr». Was nennt die Anzahl der Kinder?",
+      "à quatre heures",
+      "deux enfants"
+    ],
+    "franzoesisch-5-ville-zusatz": [
+      "Eine Figur schaut dich direkt an. Sie hebt ihre linke Hand. Auf welcher Seite siehst du die Hand aus deiner Sicht?",
+      "Auf meiner linken Seite",
+      "Auf meiner rechten Seite"
+    ],
+    "franzoesisch-6-verneinung-v1": [
+      "«Je lis. Je ne dessine pas.» Das heisst «Ich lese. Ich zeichne nicht.» Welche Tätigkeit ist verneint?",
+      "Das Lesen",
+      "Das Zeichnen"
+    ],
+    "franzoesisch-6-meteo-zusatz": [
+      "«Je ferme la fenêtre parce que j’ai froid. Puis je lis.» Ich schliesse das Fenster, weil mir kalt ist. Dann lese ich. Was erklärt das Schliessen?",
+      "Ich lese danach.",
+      "Mir ist kalt."
+    ],
+    "nmg-1-sinn-v1": [
+      "Stell dir einen grünen Frosch auf einem braunen Stein vor. Welche Farbe hat der Frosch?",
+      "Braun",
+      "Grün"
+    ],
+    "nmg-1-pflanze-v1": [
+      "Erst ist die Schachtel leer. Dann lege ich ein Auto hinein. Welches Bild kommt zuerst?",
+      "Die leere Schachtel",
+      "Die Schachtel mit Auto"
+    ],
+    "nmg-2-wasser-v1": [
+      "Ein Punkt liegt zwischen dem Strich und dem unteren Blattrand. Wo ist er?",
+      "Unter dem Strich",
+      "Über dem Strich"
+    ],
+    "nmg-2-karte-v1": [
+      "Auf dem Blatt steht «So». Auf welcher Seite des Wortes ist das o?",
+      "Links",
+      "Rechts"
+    ],
+    "nmg-3-schatten-v1": [
+      "Ich male mit demselben Pinsel erst einen gelben und dann einen blauen Strich. Was wechsle ich?",
+      "Den Pinsel",
+      "Die Farbe"
+    ],
+    "nmg-3-beruf-v1": [
+      "Eine Töpferei formt aus Ton einen Krug. Was gibt sie als fertiges Stück weiter?",
+      "Ton als Klumpen",
+      "Einen Krug"
+    ],
+    "nmg-3-zeit-v1": [
+      "Ein Heft trägt die Jahreszahl 2008, ein zweites die Zahl 2006. Welches Jahr war früher?",
+      "2006",
+      "2008"
+    ],
+    "nmg-4-vergleich-v2": [
+      "Wir prüfen, ob ein breiterer Papierstreifen mehr trägt. Was ändern wir dafür gezielt?",
+      "Die Breite",
+      "Die Farbe"
+    ],
+    "nmg-4-richtung-v1": [
+      "Der Nordpfeil zeigt nach oben. Welche Richtung liegt auf dem Plan unten?",
+      "Süden",
+      "Westen"
+    ],
+    "nmg-4-gemeinde-v1": [
+      "Beim Fest verteilt Team A die Getränke. Team B stellt die Stühle auf. Wer soll einen fehlenden Stuhl ergänzen?",
+      "Team B",
+      "Team A"
+    ],
+    "nmg-5-quellen-v1": [
+      "Auf dem Plan steht ein Kreis für eine Haltestelle und ein Stern für ein Museum. Was markiert ein Stern?",
+      "Ein Museum",
+      "Eine Haltestelle"
+    ],
+    "nmg-5-versuch-v1": [
+      "Ein Band misst 18 cm, ein anderes 13 cm. Welches ist kürzer?",
+      "Das Band mit 13 cm",
+      "Das Band mit 18 cm"
+    ],
+    "nmg-5-arbeit-v1": [
+      "Ein Veloladen bezahlt die Rechnung für neue Reifen. In welche Richtung fliesst das Geld?",
+      "In den Laden hinein",
+      "Aus dem Laden heraus"
+    ],
+    "nmg-6-versuchgrenze-v1": [
+      "Zehn Hefte kommen gleichmässig in zwei Fächer. Wie viele Hefte kommen in jedes Fach?",
+      "2",
+      "5"
+    ],
+    "nmg-6-mitreden-v1": [
+      "Das Veloteam möchte einen Unterstand. Die Fussballgruppe möchte neue Netze. Was wünscht die Fussballgruppe?",
+      "Neue Netze",
+      "Einen Unterstand"
+    ],
+    "informatik-1-muster-v2": [
+      "Sprich «ma, mu, ma, mu». Was sagst du direkt nach dem ersten «ma»?",
+      "mu",
+      "ma"
+    ],
+    "informatik-1-sortieren-v1": [
+      "Du malst ein rotes Quadrat. Welches Wort nennt die Form?",
+      "Quadrat",
+      "Rot"
+    ],
+    "informatik-1-vertiefung-ton-v1": [
+      "Ein Wecker klingelt. Ist in diesem Moment ein Geräusch zu hören?",
+      "Nein",
+      "Ja"
+    ],
+    "informatik-2-medium-v1": [
+      "Auf einem Foto hat ein Velo einen Korb am Lenker. Was ist auf dem Foto zu sehen?",
+      "Der Korb",
+      "Der Klang der Glocke"
+    ],
+    "informatik-2-zeichen-v1": [
+      "Beim Spiel bedeutet ein Hut «nicken» und ein Schuh «tippen». Du siehst einen Schuh. Was tust du?",
+      "Nicken",
+      "Tippen"
+    ],
+    "informatik-3-schleife-v1": [
+      "Vier Karten liegen da. Du legst immer zwei zu einem Paar zusammen. Wie viele Paare entstehen insgesamt?",
+      "Vier",
+      "Zwei"
+    ],
+    "informatik-3-quelle-v2": [
+      "Der Koch nennt das Menü. Ein Kind erzählt es am Tisch weiter. Wer gibt die Nachricht am Tisch weiter?",
+      "Der Koch",
+      "Das Kind"
+    ],
+    "informatik-4-pixel-v2": [
+      "Die Felder heissen von links nach rechts «Hund, Maus, Igel, Kuh». Wer ist im dritten Feld?",
+      "Maus",
+      "Igel"
+    ],
+    "informatik-4-verzweigung-v1": [
+      "Bei einem Spiel sind höchstens neun Karten erlaubt. Darfst du genau neun nehmen?",
+      "Ja, neun sind erlaubt.",
+      "Nein, nur bis acht."
+    ],
+    "informatik-4-daten-v1": [
+      "Die Datei heisst «Lied.mp3». Welcher Teil steht vor dem Punkt?",
+      "mp3",
+      "Lied"
+    ],
+    "informatik-5-testfall-v1": [
+      "Start bei 5. Zuerst kommt 1 dazu, dann wird verdoppelt. Welche beiden Werte notierst du nach den Befehlen?",
+      "6 und 12",
+      "5 und 12"
+    ],
+    "informatik-5-beleg-v1": [
+      "In der Spalte «Verkaufte Billette» steht 27. Was zählt diese Zahl?",
+      "Verschiedene Käuferinnen und Käufer",
+      "Verkaufte Billette"
+    ],
+    "informatik-6-ausschnitt-v1": [
+      "Im Obstgarten stehen fünf Apfelbäume. Du untersuchst nur die Äpfel eines Baums. Für welche Äpfel hast du direkte Beobachtungen?",
+      "Für alle Äpfel im Garten",
+      "Für die Äpfel dieses Baums"
+    ],
+    "informatik-6-bedingung-v1": [
+      "Gesucht ist ein Wort mit vier Buchstaben und einem M am Anfang. Was trifft auf «Mond» zu?",
+      "Beide Merkmale passen.",
+      "Nur der Anfang passt."
+    ],
+    "informatik-6-schleifen-v1": [
+      "Im Speicher steht «Sole». Du ersetzt «Sole» durch «Luna». Erst dann zeigst du den Namen an. Was erscheint?",
+      "Sole",
+      "Luna"
+    ],
+    "bne-1-reden-v1": [
+      "Das Schaf will singen. Der Esel will bauen. Wer möchte bauen?",
+      "Das Schaf",
+      "Der Esel"
+    ],
+    "bne-1-nochmal-v1": [
+      "Am ersten Haken hängt eine Jacke. Der zweite ist leer. Wo kann deine Jacke allein hängen?",
+      "Am zweiten Haken",
+      "Am ersten Haken"
+    ],
+    "bne-2-wunsch-v1": [
+      "«Ich möchte am Abend puzzeln.» Wann möchte ich puzzeln?",
+      "Am Abend",
+      "Am Morgen"
+    ],
+    "bne-2-tausch-v1": [
+      "Vier Kinder essen gleichzeitig. Jedes braucht einen eigenen Löffel. Wie viele Löffel brauchen sie zusammen?",
+      "Vier",
+      "Einen"
+    ],
+    "bne-3-verpackung-v1": [
+      "Zehn Perlen sollen in Gruppen zu je fünf liegen. Wie viele Gruppen werden voll?",
+      "Fünf",
+      "Zwei"
+    ],
+    "bne-3-platz-v1": [
+      "Ein Rad bedeutet Veloplatz. Ein Schirm bedeutet Schattenplatz. Was zeigt ein Rad auf diesem Plan?",
+      "Einen Veloplatz",
+      "Einen Schattenplatz"
+    ],
+    "bne-4-nachfragen-zusatz": [
+      "Ein Team sucht ein Zimmer mit Fenster und Waschbecken. Was muss der Plan enthalten?",
+      "Fenster und Waschbecken",
+      "Fenster und Schrank"
+    ],
+    "bne-4-wege-v1": [
+      "Du beobachtest von 14 bis 17 Uhr. Bei welcher Uhrzeit markierst du das Ende?",
+      "14 Uhr",
+      "17 Uhr"
+    ],
+    "bne-4-reparatur-v1": [
+      "Der Stoff am Etui ist ganz. Am Reissverschluss fehlt das kleine Teil, an dem du ziehst. Was fehlt?",
+      "Der Stoff des Etuis",
+      "Der Griff"
+    ],
+    "bne-5-vergleich-v1": [
+      "Vier gleich teure Tassen kosten zusammen 20 Franken. Wie viel kostet eine Tasse?",
+      "4 Franken",
+      "5 Franken"
+    ],
+    "bne-5-zweck-v1": [
+      "Ein Verein verspricht, uns für den Flohmarkt Bänke zu leihen. Wofür gilt diese Zusage?",
+      "Für den Flohmarkt",
+      "Für den Sporttag"
+    ],
+    "bne-6-konflikt-v1": [
+      "Ein Team will Saft verkaufen, das andere Brot. Sie losen die erste Schicht aus. Was ist ihre Entscheidungsregel?",
+      "Ein Team möchte Saft anbieten.",
+      "Das Los bestimmt, wer beginnt."
+    ],
+    "bne-6-quellen-zusatz": [
+      "Am Montagmorgen wurden am Steg sieben Boote gezählt. Worauf bezieht sich die Sieben?",
+      "Auf alle Boote auf dem See am Montag",
+      "Auf die Boote am Steg am Montagmorgen"
+    ],
+    "musik-1-klang-v1": [
+      "Du singst «mi» und machst dann eine Pause. Wann klingt deine Stimme?",
+      "Beim «mi»",
+      "In der Pause"
+    ],
+    "musik-1-paar-v2": [
+      "Ein Papierdrachen fliegt weit oben über den Bäumen. Welches Wort passt zu seiner Höhe?",
+      "Hoch",
+      "Tief"
+    ],
+    "musik-2-tempo-v1": [
+      "Der erste Schlag ist kaum zu hören. Der zweite klingt viel lauter. Welcher ist leiser?",
+      "Der zweite Schlag",
+      "Der erste Schlag"
+    ],
+    "musik-2-saite-v1": [
+      "Ein Ton dauert eine Sekunde. Der andere dauert zwei Sekunden. Welcher ist kürzer?",
+      "Der Ton mit einer Sekunde",
+      "Der Ton mit zwei Sekunden"
+    ],
+    "musik-3-melodie-v1": [
+      "Ein Ruf geht erst tief, dann hoch. Welcher Ruf hat genau dieselbe Folge von Tonhöhen?",
+      "Tief, hoch",
+      "Hoch, tief"
+    ],
+    "musik-3-lautstaerke-v1": [
+      "Eine Geige spielt leiser als ein Klavier. Welches Instrument klingt in diesem Stück lauter?",
+      "Die Geige",
+      "Das Klavier"
+    ],
+    "musik-4-puls-v1": [
+      "Jede Bewegung zählt als ein Schlag, auch die lautlose. Du tippst einmal aufs Blatt und einmal in die Luft. Wie viele Schläge zählst du?",
+      "Zwei",
+      "Einen"
+    ],
+    "musik-4-vertiefung-zeichen-v1": [
+      "Ein breites Band liegt ganz oben im Bild. Welches Wort beschreibt seinen Ort?",
+      "Breit",
+      "Oben"
+    ],
+    "musik-5-werte-v1": [
+      "Ein Schlag besteht aus einem sehr kurzen und einem langen Ton. Sind die beiden Töne gleich lang?",
+      "Nein",
+      "Ja"
+    ],
+    "musik-5-begriffe-v2": [
+      "Du tippst jedes Mal gleich sanft. Nun wartest du länger bis zum nächsten Tipp. Was änderst du?",
+      "Die Stärke",
+      "Den zeitlichen Abstand"
+    ],
+    "musik-6-aufnahme-v2": [
+      "Du hörst zuerst «kurzes mi, kurzes fa», dann «langes mi, kurzes fa». Was hat sich geändert?",
+      "Die Dauer des ersten Tons",
+      "Die Reihenfolge der Tonnamen"
+    ],
+    "musik-6-tempozahl-v2": [
+      "Du zählst laut «acht, neun, zehn». Wie oft geht es von einer Zahl zur nächsten?",
+      "Dreimal",
+      "Zweimal"
+    ],
+    "gestalten-1-linie-v1": [
+      "Fahre ein grosses U nach. Was hat das U unten in einer runden Schrift?",
+      "Einen Bogen",
+      "Eine Spitze"
+    ],
+    "gestalten-1-form-v1": [
+      "Male ein grosses Z aus drei geraden Strichen. Wie oft knickt die Linie ab?",
+      "Zweimal",
+      "Dreimal"
+    ],
+    "gestalten-2-bildteil-v2": [
+      "Auf deinem Blatt steht links ein Igel und rechts eine Maus. Welches Tier ist näher am rechten Rand?",
+      "Die Maus",
+      "Der Igel"
+    ],
+    "gestalten-2-spur-v1": [
+      "Bei einem Stempel ragt eine Nase vor. Die Wangen bleiben in der Luft. Was berührt das Blatt?",
+      "Die Wangen",
+      "Die Nase"
+    ],
+    "gestalten-3-vertiefung-spielzeug-v1": [
+      "Eine gelbe Papiersonne verschwindet zum Teil unter einem blauen Streifen. Was liegt an der Kreuzung oben?",
+      "Der blaue Streifen",
+      "Die gelbe Sonne"
+    ],
+    "gestalten-3-vertiefung-schablone-v2": [
+      "Die Reihe zeigt «Haus, Fisch, Baum, Fisch». Was steht an Platz zwei und vier?",
+      "Ein Fisch",
+      "Ein Baum"
+    ],
+    "gestalten-4-sicht-v1": [
+      "Auf dem ersten Bild sitzt ein Vogel im Nest. Im zweiten sitzt er auf einem Ast weit daneben. Wo war er am Anfang?",
+      "Im Nest",
+      "Auf dem Ast daneben"
+    ],
+    "gestalten-4-vertiefung-himmel-v1": [
+      "Ein schneeweisses Feld liegt direkt neben einem schwarzen. Auf beide fällt gleich viel Licht. Welches wirkt heller?",
+      "Das weisse Feld",
+      "Das schwarze Feld"
+    ],
+    "gestalten-5-tiefe-v1": [
+      "Du schiebst ein Heft auf dem Tisch von dir weg. Es wirkt nun kleiner. Was ist wirklich anders?",
+      "Sein Abstand zu dir",
+      "Seine echte Breite"
+    ],
+    "gestalten-5-druck-v1": [
+      "Ein Herz hat auf der Seite deiner rechten Hand einen kleinen Fleck. Auf welcher Bildseite sitzt er?",
+      "Links",
+      "Rechts"
+    ],
+    "gestalten-5-vertiefung-film-v1": [
+      "Ein Film zeigt eine Feder in Bild 1 am Hut, in Bild 2 in der Luft, in Bild 3 am Boden. Wo ist sie direkt nach dem ersten Bild?",
+      "Am Boden",
+      "In der Luft"
+    ],
+    "gestalten-6-vertiefung-plakate-v1": [
+      "Zwei Entwürfe zeigen ein blaues Velo. Im ersten Bild fährt es nach links, im zweiten nach rechts. Was bleibt gleich?",
+      "Die Farbe des Velos",
+      "Die Richtung des Velos"
+    ],
+    "gestalten-6-perspektive-v2": [
+      "Das ganze Bild zeigt einen Markt mit vielen Ständen. Du siehst in einem Rahmen nur drei Äpfel eines Stands. Was zeigt der Rahmen?",
+      "Einen Ausschnitt",
+      "Die ganze Marktszene"
+    ],
+    "technik-1-stoff-v1": [
+      "Eine Karte steht auf ihrer kurzen Kante. Die lange Kante zeigt nach oben. Was berührt den Tisch auf der ganzen Länge?",
+      "Die kurze Kante unten",
+      "Die lange Kante an der Seite"
+    ],
+    "technik-1-rollen-v1": [
+      "Ein Blatt rollt sich schon bei leichtem Druck. Was weisst du jetzt?",
+      "Es bleibt ganz steif",
+      "Es lässt sich leicht biegen"
+    ],
+    "technik-2-plan-v1": [
+      "Ein Schild ist drei Kästchen breit, ein anderes zwei. Alle Kästchen sind gleich gross. Welches Schild ist schmaler?",
+      "Das mit drei Kästchen",
+      "Das mit zwei Kästchen"
+    ],
+    "technik-2-vertiefung-bahn-v1": [
+      "Auf einem Bild hängt ein Seil schräg. Ein Ende ist am Fuss eines Baums, das andere hoch in den Zweigen. Welches Ende ist tiefer?",
+      "Das am Fuss des Baums",
+      "Das in den Zweigen"
+    ],
+    "technik-2-faden-v1": [
+      "Deine Gruppe heisst «Rosa, Lila». Du hast Rosa und Lila gelegt. Womit beginnt die nächste gleiche Gruppe?",
+      "Mit Rosa",
+      "Mit Lila"
+    ],
+    "technik-3-weben-v1": [
+      "Ein rotes Band kreuzt ein gelbes. An der Kreuzung ist nur Gelb zu sehen. Wo verläuft das rote Band?",
+      "Unter dem gelben",
+      "Über dem gelben"
+    ],
+    "technik-3-messen-v2": [
+      "Ein Stück Papier beginnt bei 1 cm und endet bei 4 cm auf dem Lineal. Wie lang ist es?",
+      "4 cm",
+      "3 cm"
+    ],
+    "technik-3-modell-v2": [
+      "Zwei Modelle sind gleich grosse rote Würfel. Nur einer hat einen Punkt auf der Oberseite. Was ist verschieden?",
+      "Die Grösse",
+      "Die Markierung"
+    ],
+    "technik-4-vertiefung-rad-v1": [
+      "Du zeichnest eine Uhr von vorn. Auf welcher Seite der Zwölf liegt die Eins?",
+      "Rechts davon",
+      "Links davon"
+    ],
+    "technik-4-schnitt-v1": [
+      "Du siehst auf einer Zeichnung die Aussenkante und etwas weiter innen die Naht. Wo liegt der zusätzliche Stoffrand?",
+      "Mitten auf der fertigen Fläche",
+      "Zwischen Naht und Aussenkante"
+    ],
+    "technik-4-vergleich-v1": [
+      "Ein Filzstück ist 5 cm breit. Du beobachtest es 20 Sekunden lang. Was nennt die Prüfzeit?",
+      "20 Sekunden",
+      "5 cm"
+    ],
+    "technik-5-vertiefung-stoff-v1": [
+      "Auf einem Stoff fliegen Raketen gerade nach oben. Du misst von der linken zur rechten Kante. Was misst du?",
+      "Die Höhe",
+      "Die Breite"
+    ],
+    "technik-5-vertiefung-gummi-v1": [
+      "Ein Modell fällt nach 8 Sekunden um. Vielleicht war sein Fuss zu klein. Was wurde mit der Uhr gemessen?",
+      "Der zu kleine Fuss als Grund",
+      "Die 8 Sekunden bis zum Umfallen"
+    ],
+    "technik-6-test-v1": [
+      "Ein Schild muss lesbar sein. Glitzer ist ein Wunsch. Was darf bei einem brauchbaren Schild fehlen?",
+      "Die Lesbarkeit",
+      "Der Glitzer"
+    ],
+    "technik-6-vertiefung-wechsel-v1": [
+      "Zwei Zahnräder greifen ineinander. Ein Zahn drückt an der Berührungsstelle nach oben. Wohin schiebt er den Zahn des Nachbarrads?",
+      "Nach oben",
+      "Nach unten"
+    ],
+    "sport-1-richtung-v2": [
+      "Zur Ente ist der Weg leer. Eine Mauer sperrt den Weg zum Fisch. Wohin kommt dein Finger auf freiem Weg?",
+      "Zur Ente",
+      "Zum Fisch"
+    ],
+    "sport-1-punkte-v2": [
+      "Auf dem Bild liegt ein Ball in einem Ring. Ein Stück des Balls ragt aus dem Ring. Ist der ganze Ball drin?",
+      "Nein",
+      "Ja"
+    ],
+    "sport-1-folge-v1": [
+      "Du liest von links nach rechts. Links ist ein Fisch, rechts ein Vogel. Was siehst du zuerst auf dem Plan?",
+      "Den Vogel",
+      "Den Fisch"
+    ],
+    "sport-2-signal-v1": [
+      "Rot führt, Blau folgt. Nur ein Klopfen tauscht die Rollen. Du hörst ein Summen. Wer führt jetzt?",
+      "Rot",
+      "Blau"
+    ],
+    "sport-2-muster-v1": [
+      "Für jeden Schlag braucht es ein Feld im Plan, auch beim Warten. Eine Figur wartet einen Schlag und tippt dann einen Schlag. Wie viele Felder braucht sie?",
+      "Ein Feld",
+      "Zwei Felder"
+    ],
+    "sport-3-staffel-v2": [
+      "Eine Figur wartet an der roten Bank auf einen Lichtblitz. Was sagt ihr, wann es losgeht?",
+      "Die rote Bank",
+      "Der Lichtblitz"
+    ],
+    "sport-3-bogen-v2": [
+      "Der Weg muss am Teich entlangführen. Der Uferweg folgt dem Teich, der Waldweg führt weit davon weg. Beide Wege sind frei. Welcher passt?",
+      "Der Waldweg",
+      "Der Uferweg"
+    ],
+    "sport-4-vertiefung-freilauf-v1": [
+      "Von der Maus zum Käse führt eine gerade Spur. Eine zweite Spur macht einen Knick. Welche kannst du mit einer einzigen geraden Kante nachfahren?",
+      "Die Spur mit Knick",
+      "Die gerade Spur"
+    ],
+    "sport-4-choreo-v1": [
+      "Dein Finger gleitet auf vier und fünf über den Tisch. Auf sechs ruht er. Welcher Schlag gehört zuletzt zum Gleiten?",
+      "Sechs",
+      "Fünf"
+    ],
+    "sport-4-zeit-v1": [
+      "Die Uhr startet bei null. Nach vier Sekunden macht die Figur eine Sekunde Pause. Die Uhr läuft weiter. Was zeigt sie danach?",
+      "5 Sekunden",
+      "1 Sekunde"
+    ],
+    "sport-5-taktik-v1": [
+      "Ein Punkt markiert den Fangort. Auf halber Strecke davor steht ein Hindernis. Der Punkt ist leer. Welcher Teil ist frei?",
+      "Der ganze Weg dorthin",
+      "Der Fangort"
+    ],
+    "sport-5-orientierung-v1": [
+      "Du gehst mit dem Finger auf der Windrose im Uhrzeigersinn von Ost zur nächsten der vier Hauptrichtungen. Welche ist das?",
+      "Nord",
+      "Süd"
+    ],
+    "sport-5-rhythmus-v2": [
+      "Du zählst «eins, zwei, drei, vier, fünf, sechs». Nur bei «vier» tippst du etwas kräftiger. Auf welchem Platz liegt die Betonung?",
+      "Auf Platz fünf",
+      "Auf Platz vier"
+    ],
+    "sport-6-teilung-v2": [
+      "Sechs Figuren liegen in einem Team. Immer zwei gehören zusammen. Wie viele vollständige Paare kannst du legen?",
+      "Sechs Paare",
+      "Drei Paare"
+    ],
+    "sport-6-vergleich-v1": [
+      "Der Spielplan sagt «Nur das Innere gilt, der Rand bleibt frei». Darfst du deinen Punkt genau auf den Rand setzen?",
+      "Ja",
+      "Nein"
+    ],
+    "sport-6-vertiefung-folge-v1": [
+      "Auf dem Tisch schiebst du eine Papierfigur vom Bach zur Wiese. Welcher Teil zeigt die Bewegung?",
+      "Das Stehen auf der Wiese",
+      "Das Schieben zur Wiese"
+    ]
+  }
+}
