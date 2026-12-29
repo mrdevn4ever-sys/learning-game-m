@@ -4,6 +4,7 @@
 
 [Stand 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3a5cb7c.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
 
+- GitHub hat die [Betriebsprobe zu 5650a43](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402/job/162699043798) am 29. Dezember 2026 um 18:48 UTC als abgebrochenen Job in einem fehlgeschlagenen Lauf ausgewiesen. Der Job enthält keinen ausgeführten Schritt und keinen Runnernamen. Ein Ausführungsprotokoll war nicht abrufbar. Die Ursache ist unbestätigt. Aus diesem Auftrag liegt kein Messwert vor.
 - Für die [separate Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) liegen keine bestätigten Zeiten und Speicherwerte vor. Die künstlichen Gegenproben prüfen nur die Auswertung.
 
 - Für die 294 Fälle der [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) liegt noch kein vollständiges Ergebnis vor. Der unabhängige Abgleich von Bildschirm und Ton sowie die Prüfung mit echten Unterbrüchen bleiben offen.
