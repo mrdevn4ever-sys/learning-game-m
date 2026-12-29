@@ -1,3 +1,5 @@
+import AVFoundation
+import Combine
 import PencilKit
 import SwiftUI
 import TaskEngine
@@ -1718,6 +1720,7 @@ private struct Freiarbeit: View {
     @State private var stimmenBereit = false
     @State private var aufgeklappt = false
     @State private var tonwunsch: Int?
+    @State private var deutscherTonGewünscht = false
     @State private var schreibvergleich: String?
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ziel?
@@ -1767,7 +1770,7 @@ private struct Freiarbeit: View {
             if blatt.darfNachfragen || blatt.klärung.benutzt {
                 Klärhilfe(blatt: blatt) { schritt in
                     schreibt = false
-                    vortrag.stoppe()
+                    tonAnhalten()
                     senden(.rückfrageV1(schritt))
                 }
             }
@@ -1812,19 +1815,23 @@ private struct Freiarbeit: View {
                 angefragt = false
                 text = ""
                 meldung = ""
-                vortrag.stoppe()
+                tonAnhalten()
                 fokus = .rückblick
             }
         }
         .onChange(of: blatt.hilfen) { fokus = blatt.hilfen == 1 ? .tipp : .beispiel }
         .onChange(of: blatt.wechsel) { fokus = .vergleich }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: RunLoop.main)) { _ in
+            tonAnhalten()
+        }
         .onChange(of: phase) {
             if phase != .active {
                 schreibt = false
-                vortrag.stoppe()
+                tonAnhalten()
+                stimmenVergessen()
                 spur = nil
                 schreibvergleich = nil
-                tonwunsch = nil
                 aufgeklappt = false
                 beispiel = nil
                 angefragt = false
@@ -1835,11 +1842,25 @@ private struct Freiarbeit: View {
             }
         }
         .onDisappear {
-            vortrag.stoppe()
+            tonAnhalten()
+            stimmenVergessen()
+            aufgeklappt = false
             spur = nil
-            tonwunsch = nil
             schreibvergleich = nil
         }
+    }
+
+    private func tonAnhalten() {
+        deutscherTonGewünscht = false
+        tonwunsch = nil
+        vortrag.stoppe()
+    }
+
+    private func stimmenVergessen() {
+        stimme = nil
+        fremdstimme = nil
+        stimmenBereit = false
+        tonfehler = false
     }
 
     private var auftrag: String {
@@ -1854,21 +1875,39 @@ private struct Freiarbeit: View {
 
     @ViewBuilder private var vorlesen: some View {
         if f.fach != .englisch && f.fach != .franzoesisch {
+            Text("Vorlesen zählt als Hilfe.").font(.callout)
             Button {
-                if blatt.vorlesen { sprechen() } else { senden(.frageHören) }
+                guard phase == .active, !beschäftigt, stimme != nil, !blatt.fertig else { return }
+                schreibt = false
+                if blatt.vorlesen {
+                    sprechen()
+                } else {
+                    deutscherTonGewünscht = true
+                    senden(.frageHören)
+                }
             } label: {
                 Label("Frage vorlesen", systemImage: "speaker.wave.2")
                     .frame(minHeight: 44)
             }
             .accessibilityIdentifier("frei-ton")
-            .disabled(stimme == nil)
-            .task {
+            .disabled(stimme == nil || beschäftigt)
+            .task(id: phase) {
+                guard phase == .active else { return }
                 let s = await vortrag.stimme(für: ["de-CH", "de-DE"])
                 guard !Task.isCancelled else { return }
                 stimme = s
                 tonfehler = s == nil
             }
-            .onChange(of: blatt.vorlesen) { if blatt.vorlesen { sprechen() } }
+            .onChange(of: blatt.vorlesen) {
+                guard blatt.vorlesen, deutscherTonGewünscht else { return }
+                deutscherTonGewünscht = false
+                sprechen()
+            }
+            if blatt.vorlesen {
+                Button { tonAnhalten() } label: {
+                    Label("Vorlesen stoppen", systemImage: "stop.circle").frame(minHeight: 44)
+                }.accessibilityIdentifier("frei-ton-stopp")
+            }
             if tonfehler { Text("Die deutsche Stimme ist gerade nicht verfügbar.") }
         } else if !f.sprachabschnitte.isEmpty {
             sprachvorlesen
@@ -1877,7 +1916,7 @@ private struct Freiarbeit: View {
 
     private func abschnittHören(_ i: Int) {
         let teile = f.sprachabschnitte
-        guard phase == .active, aufgeklappt, blatt.vorlesen, !blatt.fertig,
+        guard phase == .active, aufgeklappt, stimmenBereit, blatt.vorlesen, !blatt.fertig,
               blatt.klärung.offen == nil, teile.indices.contains(i) else { return }
         let teil = teile[i]
         guard let id = teil.sprache == .deutsch ? stimme : fremdstimme else { return }
@@ -1901,7 +1940,7 @@ private struct Freiarbeit: View {
                     if teil.text.contains(where: { $0.isLetter || $0.isNumber }) {
                         let fehlt = teil.sprache == .deutsch ? stimme == nil : fremdstimme == nil
                         Button {
-                            guard phase == .active, !beschäftigt, !blatt.fertig, !fehlt else { return }
+                            guard phase == .active, stimmenBereit, !beschäftigt, !blatt.fertig, !fehlt else { return }
                             schreibt = false
                             if blatt.vorlesen {
                                 abschnittHören(i)
@@ -1910,22 +1949,18 @@ private struct Freiarbeit: View {
                                 senden(.sprachfrageHörenV1)
                             }
                         } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Label("Teil \(i + 1) · \(teil.sprache.titel) hören", systemImage: "speaker.wave.2")
-                                Text(teil.text.trimmingCharacters(in: .whitespacesAndNewlines))
-                                    .foregroundStyle(.primary).font(.callout)
-                            }.multilineTextAlignment(.leading).frame(minHeight: 44)
+                            Label("Teil \(i + 1) · \(teil.sprache.titel) hören", systemImage: "speaker.wave.2")
+                                .multilineTextAlignment(.leading).frame(minHeight: 44)
                         }
-                        .disabled(fehlt || beschäftigt)
+                        .disabled(!stimmenBereit || fehlt || beschäftigt)
                         .accessibilityIdentifier("frei-sprachton-\(i)")
+                        Text(teil.text.trimmingCharacters(in: .whitespacesAndNewlines))
+                            .font(.callout).environment(\.locale, teil.sprache.sprachort)
                     }
                 }
                 if tonfehler { Text("Der Ton ist nicht gestartet. Versuch es noch einmal oder lies mit.") }
                 if blatt.vorlesen {
-                    Button {
-                        tonwunsch = nil
-                        vortrag.stoppe()
-                    } label: {
+                    Button { tonAnhalten() } label: {
                         Label("Vorlesen stoppen", systemImage: "stop.circle").frame(minHeight: 44)
                     }.accessibilityIdentifier("frei-sprachton-stopp")
                 }
@@ -1936,8 +1971,8 @@ private struct Freiarbeit: View {
         }
         .accessibilityIdentifier("frei-sprachton")
         .task(id: aufgeklappt) {
-            guard aufgeklappt else { return }
-            stimmenBereit = false
+            guard aufgeklappt, phase == .active else { return }
+            stimmenVergessen()
             let deutsch = await vortrag.stimme(für: ["de-CH", "de-DE"])
             guard !Task.isCancelled else { return }
             let andere = await vortrag.stimme(für: f.fach == .englisch ? ["en-GB", "en-US"] : ["fr-CH", "fr-FR"])
@@ -1953,8 +1988,8 @@ private struct Freiarbeit: View {
         }
         .onChange(of: aufgeklappt) {
             if !aufgeklappt {
-                tonwunsch = nil
-                vortrag.stoppe()
+                tonAnhalten()
+                stimmenVergessen()
             }
         }
     }
@@ -2000,7 +2035,7 @@ private struct Freiarbeit: View {
             meldung = offeneForm
             fokus = .auskunft
         case .erkannt(let b):
-            vortrag.stoppe()
+            tonAnhalten()
             schreibvergleich = b.passt ? f.schreibvergleich(text) : nil
             spur = Antwortspur(blatt: blatt, eingabe: text)
             senden(.abgeben(b))
@@ -2018,7 +2053,7 @@ private struct Freiarbeit: View {
                     guard !beschäftigt, phase == .active, !blatt.fertig,
                           blatt.klärung.offen == nil, f.eingabehinweis(text) != nil else { return }
                     schreibt = false
-                    vortrag.stoppe()
+                    tonAnhalten()
                     senden(.formhinweisV1)
                 } label: {
                     Label("Hinweis zu deiner Eingabe holen", systemImage: "text.magnifyingglass")
@@ -2029,7 +2064,7 @@ private struct Freiarbeit: View {
                 guard !beschäftigt, phase == .active, !blatt.fertig, blatt.klärung.offen == nil,
                       f.eingabehinweis(text) != nil else { return }
                 schreibt = false
-                vortrag.stoppe()
+                tonAnhalten()
                 if blatt.formhilfe {
                     beispiel = Formübung(auf: blatt)
                 } else {
@@ -2067,7 +2102,7 @@ private struct Freiarbeit: View {
             if f.art == .zahl {
                 WertblattTaste(art: .ganz, titel: "Deine Antwort", kennung: "frei-blatt", wert: $text) {
                     schreibt = false
-                    vortrag.stoppe()
+                    tonAnhalten()
                 }
             }
             if !meldung.isEmpty {
@@ -2093,7 +2128,7 @@ private struct Freiarbeit: View {
                 .font(.callout)
             Button("Beenden und selbst vergleichen") {
                 schreibt = false
-                vortrag.stoppe()
+                tonAnhalten()
                 spur = nil
                 senden(.vergleichen)
             }.frame(minHeight: 44).accessibilityIdentifier("frei-selbst")
@@ -2118,7 +2153,7 @@ private struct Freiarbeit: View {
                 Label("Nachlesen · " + f.seite.titel, systemImage: "book").frame(minHeight: 44)
             }.accessibilityIdentifier("frei-lernen")
             if let kurs = Grundkurs.finden(f.id) {
-                GrundkursKnopf(kurs: kurs, kennung: "frei-grundlage", stoppen: { vortrag.stoppe() })
+                GrundkursKnopf(kurs: kurs, kennung: "frei-grundlage", stoppen: { tonAnhalten() })
             }
             Divider()
             Text("Jetzt anders").font(.headline).accessibilityAddTraits(.isHeader)

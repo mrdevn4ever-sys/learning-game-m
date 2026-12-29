@@ -262,7 +262,10 @@ public struct Freiheft: Sendable, Equatable {
             guard !b.fertig, !b.formhilfe else { return false }
             b.formhilfe = true
         case .sprachfrageHörenV1:
-            guard !b.fertig, !b.vorlesen, !f.sprachabschnitte.isEmpty else { return false }
+            // Wie beim deutschen Vorlesewunsch gilt beim Wiederlesen
+            // das Fach. Änderungen an den Zitaten oder Stimmen dürfen
+            // einen bereits gespeicherten Wunsch nicht ungültig machen.
+            guard !b.fertig, !b.vorlesen, f.fach == .englisch || f.fach == .franzoesisch else { return false }
             b.vorlesen = true
         case .frageHören:
             guard !b.fertig, !b.vorlesen, f.fach != .englisch, f.fach != .franzoesisch else { return false }

@@ -95,6 +95,62 @@ struct FreifrageTests {
         }
     }
 
+    @Test func offeneGegenprobenHabenKonkreteFreiwilligeRueckfragen() throws {
+        var offen = Set<String>()
+        var abweichend = 0
+        var zurück = 0
+        for (id, richtig, eingabe) in wortpaare {
+            let f = try #require(Freifrage.finden(id))
+            switch f.prüfen(eingabe) {
+            case .erkannt(let b):
+                if !b.passt { abweichend += 1 }
+            case .zurück:
+                zurück += 1
+            case .offen:
+                offen.insert(id)
+                let probe = try #require(Antwortspur.nachsehen[id])
+                #expect(probe.eingabe == eingabe)
+                let hinweis = try #require(f.eingabehinweis(" " + eingabe + "\n"))
+                #expect(hinweis == probe.impuls)
+                #expect((35...160).contains(hinweis.count))
+                #expect(f.eingabehinweis(richtig) == nil)
+                #expect(f.eingabehinweis(eingabe + " 12345") == nil)
+                #expect(f.eingabehinweis("nicht " + eingabe) != hinweis)
+                #expect(f.prüfen(eingabe) == .offen)
+            }
+        }
+        #expect(offen.count == 20 && offen == Set(Antwortspur.nachsehen.keys))
+        #expect(Set(Antwortspur.nachsehen.values.map { $0.impuls }).count == 20)
+        #expect(abweichend == 49 && zurück == 1)
+    }
+
+    @Test func nachlesenBrauchtKeineAbgabeUndErlaubtDieErsteLoesung() throws {
+        for (id, probe) in Antwortspur.nachsehen {
+            let f = try #require(Freifrage.finden(id))
+            let v = try #require(Antwortspur.vorgaben[id])
+            guard case .erkannt(let wert) = f.prüfen(v.passend[0]), wert.passt else {
+                Issue.record("Grundform fehlt")
+                continue
+            }
+            for ort in Reisekanton.allCases where ort.fächer(stufe: f.klasse).contains(f.fach) {
+                var h = Freiheft()
+                let blatt = h.nächste(id, ort: ort)
+                let start = h.anwenden(blatt, .beginnen, ort: ort, klasse: f.klasse, zeit: 10)
+                try #require(start)
+                let vorher = h
+                #expect(f.eingabehinweis(probe.eingabe) == probe.impuls)
+                #expect(h == vorher)
+                let tipp = h.anwenden(blatt, .formhinweisV1, ort: ort, klasse: f.klasse, zeit: 12)
+                #expect(tipp && h.blätter.last?.abgaben.isEmpty == true)
+                let abgabe = h.anwenden(blatt, .abgeben(wert), ort: ort, klasse: f.klasse, zeit: 15)
+                let b = try #require(h.letztes(id, ort: ort))
+                #expect(abgabe && b.fertig && b.abgaben.count == 1)
+                let a = try #require(b.abgaben.first)
+                #expect(a.befund.passt && a.formhinweis && !a.ohneHilfe)
+            }
+        }
+    }
+
     @Test func gegenprobenTrennenInhaltUndAbschrift() throws {
         let feedback: Set<String> = ["deutsch-6-sicht-v1", "englisch-5-days-zusatz", "nmg-5-versuch-v1"]
         var getroffen = Set<String>()

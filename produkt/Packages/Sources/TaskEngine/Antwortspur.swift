@@ -70,6 +70,58 @@ public struct Antwortspur: Sendable {
         return zusatz.formen.contains { Freifrage.norm($0, .wort) == norm }
     }
 
+    // Diese Schreibweisen bleiben offen. Der Schritt zum Hinweis wird
+    // nur auf Wunsch des Kindes als Hilfe verbucht, nie als Abgabe.
+    static let nachsehen: [String: (eingabe: String, impuls: String)] = [
+        "deutsch-1-laute-zusatz": ("V",
+            "Schau beide Wörter noch einmal an. Ein Laut kann verschieden geschrieben werden. Welchen Buchstaben siehst du hier bei beiden ganz vorne?"),
+        "deutsch-2-nomen-zusatz": ("bäume",
+            "Du hast an die Mehrzahl gedacht. Ein Nomen beginnt auch mitten im Satz mit einem grossen Buchstaben. Prüfe die erste Stelle."),
+        "deutsch-2-ablauf-v1": ("schälen",
+            "Die Handlung passt. Sprich den Satz mit «sie» und vergleiche die Endung mit der Stelle vor «sie die Rüben»."),
+        "deutsch-3-perspektive-v1": ("Wir",
+            "Wie viele Drachen sprechen hier? Sag den Satz laut mit «puste». Passt die Endung zu einer Person oder zu mehreren?"),
+        "englisch-4-lage-v1": ("vor",
+            "Zeichne die Uhr auf ein Blatt. «Behind» bedeutet, dass die Uhr den Schlüssel verdeckt. Wo liegt der Schlüssel von dir aus gesehen?"),
+        "englisch-6-zeitfolge-v1": ("wash",
+            "Du hast die Handlung gefunden. Sie ist schon vorbei. Suche das Verb in der Geschichte und übernimm auch die beiden Buchstaben am Schluss."),
+        "franzoesisch-3-gruss-v1": ("Cousine",
+            "Eine Cousine wäre zum Beispiel das Kind einer Tante. «Ma sœur» bezeichnet hier ein Mädchen, das mit Lou zusammen ein Geschwisterpaar bildet."),
+        "franzoesisch-3-animaux-zusatz": ("Katzen",
+            "Die Tierart passt. «Un» zeigt, dass du nur ein Tier zeichnen sollst. Wie heisst es allein?"),
+        "franzoesisch-6-meteo-zusatz": ("schneien",
+            "Die Wetterart passt. Sprich «weil es …» laut. Vergleiche die Endung mit «weil es regnet»."),
+        "nmg-3-beruf-v1": ("Brett",
+            "Das Material stimmt. Die Schreinerin erhält mehrere Stücke davon. Sprich «ein Stück, viele Stücke» und ändere dann dein Wort."),
+        "nmg-4-vergleich-v2": ("Flügelbreite",
+            "Die Breite steht bei den Dingen, die gleich bleiben. Suche im ersten Satz den Unterschied zwischen den Fliegern."),
+        "informatik-4-daten-v1": ("Wald.jpg",
+            "Schau in die Liste über den Dateien. Die Endung nach dem Punkt steht hier für ein Foto. Welche Endung braucht der geschriebene Text?"),
+        "bne-1-reden-v1": ("Lou",
+            "Lou möchte Fangen spielen. Decke Lou und das Kind mit dem Wunsch nach Verstecken ab. Welcher Name bleibt sichtbar?"),
+        "bne-2-wunsch-v1": ("tanzt",
+            "Die Tätigkeit stimmt. Nach «möchte» brauchst du die Grundform. Vergleiche mit «Mia möchte trommeln»."),
+        "bne-3-platz-v1": ("Bank",
+            "Du hast eine Sitzgelegenheit genannt. Auf dem Plakat stehen mehrere. Lies das Wort direkt nach der Zahl noch einmal."),
+        "bne-4-reparatur-v1": ("Türen",
+            "Das Teil stimmt. Von den beiden fehlt nur eines. Was schreibst du nach «eine» auf die Bestellliste?"),
+        "musik-3-melodie-v1": ("SKSK",
+            "Schau auf die beiden Plätze in der Mitte. Dort kommen zwei Klatschteile direkt hintereinander. Anfang und Ende sollen gleich sein."),
+        "gestalten-2-spur-v1": ("Kreis",
+            "Vergleiche den Rand des Stempels mit einem runden Kreis. Bei welcher Form findest du unten eine Spitze und oben zwei Bögen?"),
+        "technik-1-rollen-v1": ("Herz",
+            "Vergleiche die Ecken des Lochs mit der runden Oberseite deiner Form. Welche Form aus der Aufgabe füllt auch die Zacken?"),
+        "technik-4-schnitt-v1": ("links",
+            "Links ist schon zugenäht. Streiche die drei geschlossenen Seiten auf einer Skizze durch. Wo kannst du die Karte noch einschieben?"),
+    ]
+
+    static func frageZumVergleich(_ text: String, für id: String) -> String? {
+        guard let v = vorgaben[id], v.art != .zahl, let probe = nachsehen[id],
+              let norm = Freifrage.norm(text, v.art),
+              Freifrage.norm(probe.eingabe, v.art) == norm else { return nil }
+        return probe.impuls
+    }
+
     static func formfrage(_ norm: String, für id: String) -> String? {
         vorgaben[id]?.erneut.first { Freifrage.norm($0.key, .wort) == norm }?.value
     }

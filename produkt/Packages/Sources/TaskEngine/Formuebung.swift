@@ -131,14 +131,19 @@ public struct Formübung: Equatable, Sendable, Identifiable {
 public extension Freifrage {
     var hatFormübung: Bool { Formübung.beispiele[id] != nil }
 
-    /// Ein Hinweis beschreibt nur die Eingabeform. Kein Herauslösen von
+    /// Auf Wunsch die Eingabeform oder eine passende Stelle zum Nachlesen zeigen. Kein Herauslösen von
     /// Zahlen, keine automatische Korrektur und keine Bewertung des Inhalts.
     func eingabehinweis(_ text: String) -> String? {
         guard text.utf8.count <= 320, text.count <= 80,
               Lernsuche.schreibschutz([text]) == nil, hatFormübung else { return nil }
         let wert = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !wert.isEmpty else { return nil }
-        if case .erkannt = prüfen(wert) { return nil }
+        switch prüfen(wert) {
+        case .erkannt: return nil
+        case .offen:
+            if let frage = Antwortspur.frageZumVergleich(wert, für: id) { return frage }
+        case .zurück: break
+        }
         switch art {
         case .zahl:
             if wert.allSatisfy(\.isLetter) {
