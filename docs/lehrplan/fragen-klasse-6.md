@@ -2,6 +2,8 @@
 
 [Alle Klassen](lektionswahl.md) · 72 Übungen · [In der App finden](lektionswahl.md#in-der-app)
 
+Du kannst jede Frage in der App öffnen. Gib in der Fragehilfe oder auf dem Hausaufgabenblatt «Heft 6 Frage 1» ein und ersetze die 1 am Schluss durch die Nummer deiner Frage. In der App kann die Reihenfolge der Antworten anders sein. Achte auf die Wörter.
+
 Wähle A oder B und sage, warum. Wenn du unsicher bist, öffne den Tipp. Sieh dir dann die Begründung an. Löse «Jetzt du» zuerst selbst. Du kannst erzählen, schreiben oder zeichnen.
 
 <a name="faecher"></a>
@@ -48,7 +50,7 @@ Nach zwei Dritteln einer 900 m langen Strecke fehlt wie viel bis zum Ziel?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-anteil
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 1**
 
 ### 2 · Welche Idee passt?
 
@@ -84,7 +86,7 @@ Berechne die bekannte Summe. Wie viel fehlt rechts bis zu dieser Summe?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-ausgleich
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 2**
 
 ### 3 · Welche Idee passt?
 
@@ -120,7 +122,7 @@ Wie gross ist eine rechteckige Fläche von 48 m auf 25 m?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-fläche
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 3**
 
 ### 4 · Welche Idee passt?
 
@@ -156,28 +158,28 @@ Du zahlst 50 Franken und bekommst 12 Franken 85 zurück. Was hat der Einkauf gek
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-geld
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 4**
 
 ### 5 · Welche Idee passt?
 
-Vier Messungen ergeben 48, 51, 50 und 55 cm. Wie gross ist ihr Mittelwert?
+Vier Messungen ergeben 8, 11, 10 und 15 cm. Wie gross ist ihr Mittelwert?
 
-- **A**  51 cm
-- **B**  54 cm
+- **A**  11 cm
+- **B**  14 cm
 
 <details>
 <summary>Tipp</summary>
 
-Vergleiche jede Länge mit 50 cm und verteile die gesamte Abweichung.
+Vergleiche jede Länge mit 10 cm und verteile die gesamte Abweichung.
 
 </details>
 
 <details>
 <summary>Auflösung und Begründung</summary>
 
-**A**  51 cm
+**A**  11 cm
 
-Gegenüber 50 cm fehlen 2 und es kommen 1 und 5 dazu. Die 4 cm Überschuss verteilen sich auf vier Messungen. Nur 1 cm kommt zum Mittel hinzu.
+Gegenüber 10 cm fehlen 2 und es kommen 1 und 5 dazu. Die 4 cm Überschuss verteilen sich auf vier Messungen. Nur 1 cm kommt zum Mittel hinzu.
 
 </details>
 
@@ -192,7 +194,7 @@ Fünf Längen sind 19, 22, 18, 20 und 26 cm. Wie gross ist der Mittelwert?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-mittelwert
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 5**
 
 ### 6 · Welche Idee passt?
 
@@ -228,7 +230,7 @@ Zwei Mappen kosten 9 Franken. Zu 18 Franken kommen also 9 dazu. Mit 22 Franken 5
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-preise
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 6**
 
 ### 7 · Welche Idee passt?
 
@@ -264,7 +266,7 @@ Wie viel ist 29 mal 37?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-reihen
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 7**
 
 ### 8 · Welche Idee passt?
 
@@ -300,7 +302,7 @@ Auf 24 gleiche Stapel verteilst du 1’800 Karten. Wie viele liegen auf jedem? P
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-teilen
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 8**
 
 ### 9 · Welche Idee passt?
 
@@ -336,7 +338,7 @@ Um 15 Uhr 25. Nach einer Stunde ist es 14 Uhr 40. Von den 45 Minuten brauche ich
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-uhr
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 9**
 
 ### 10 · Welche Idee passt?
 
@@ -372,7 +374,7 @@ Die Fläche ist bei beiden 36 m². Die Ränder sind 24 m und 26 m lang.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-6-umfang
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 10**
 
 ### 11 · Welche Idee passt?
 
@@ -408,7 +410,7 @@ Bestimme den Median von 18, 5, 11, 8 und 6.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-6-daten-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 11**
 
 ### 12 · Welche Idee passt?
 
@@ -444,7 +446,7 @@ Ein zweiter Weg ist 600 m lang. Wie viele Zentimeter misst er auf demselben Plan
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-6-plaene-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 12**
 
 <a name="fach-deutsch"></a>
 
@@ -484,7 +486,7 @@ In einer beschrifteten Kiste finden Kinder verlorene Sachen schneller, weil sie 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-argument-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 13**
 
 ### 14 · Welche Idee passt?
 
@@ -520,7 +522,7 @@ Du darfst im Saal keine Fotos machen. Bei «Du musst keine Fotos machen» bleibt
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-indirekt-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 14**
 
 ### 15 · Welche Idee passt?
 
@@ -556,7 +558,7 @@ Bei den Veranstaltern. Beide Angaben sind aktuell, doch die Veranstalter bestimm
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-quellen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 15**
 
 ### 16 · Welche Idee passt?
 
@@ -592,7 +594,7 @@ Vielleicht gefällt ihm ein ausgestelltes Buch. Vielleicht wartet er auf jemande
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-sicht-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 16**
 
 ### 17 · Welche Idee passt?
 
@@ -628,7 +630,7 @@ Gebt die Lesetagebücher bis Freitag im Klassenzimmer ab. Jetzt sind Gegenstand,
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-ueberarbeiten-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 17**
 
 ### 18 · Welche Idee passt?
 
@@ -664,7 +666,7 @@ Weil die Bühne dunkel ist, schaltet Sam den Scheinwerfer ein. Die Mütze ist da
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-6-zusammenfassen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 18**
 
 <a name="fach-englisch"></a>
 
@@ -704,7 +706,7 @@ Wie formulierst du, dass das Bad jeden Tag ausser Mittwoch offen ist?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-ausnahme-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 19**
 
 ### 20 · Welche Idee passt?
 
@@ -740,7 +742,7 @@ Welche Verbindung zeigt einen Grund?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-because-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 20**
 
 ### 21 · Welche Idee passt?
 
@@ -776,7 +778,7 @@ Die Tasche kommt mit. Der Ball bleibt daheim. «But» trennt die Anweisungen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-einladung-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 21**
 
 ### 22 · Welche Idee passt?
 
@@ -812,7 +814,7 @@ Plane für Sonntag einen Schwimmausflug. Wie sagst du, dass du am Sonntag schwim
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-plan-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 22**
 
 ### 23 · Welche Idee passt?
 
@@ -848,7 +850,7 @@ Wie fragst du höflich nach dem Velo der anderen Person? Nutze «bike».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-request-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 23**
 
 ### 24 · Welche Idee passt?
 
@@ -884,7 +886,7 @@ Erst tanzten wir, dann sangen wir. «After» kennzeichnet das Tanzen hier als fr
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-6-zeitfolge-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 24**
 
 <a name="fach-franzoesisch"></a>
 
@@ -924,7 +926,7 @@ Ich lese zuerst. Das Schlafen folgt nach «avant de» und kommt später.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-folge-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 25**
 
 ### 26 · Welche Idee passt?
 
@@ -960,7 +962,7 @@ Wie meldest du Hitze und sagst, dass du Shorts anziehst? Nutze «un short».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-meteo-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 26**
 
 ### 27 · Welche Idee passt?
 
@@ -996,7 +998,7 @@ Wie sagst du, dass du morgen tanzen wirst? Nutze «danser».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-projet-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 27**
 
 ### 28 · Welche Idee passt?
 
@@ -1032,7 +1034,7 @@ Verbinde «Je chante» und «j’aime la musique» so, dass die Liebe zur Musik 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-raison-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 28**
 
 ### 29 · Stimmt das?
 
@@ -1068,7 +1070,7 @@ Wie lautet der französische Satz, wenn der Zug doch abfährt?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-verneinung-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 29**
 
 ### 30 · Welche Idee passt?
 
@@ -1104,7 +1106,7 @@ Das Spiel wird von Montag auf Donnerstag um 8 Uhr morgens verschoben. «Reporté
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-6-verschoben-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 30**
 
 <a name="fach-nmg"></a>
 
@@ -1144,7 +1146,7 @@ Ich vergleiche über viele Jahre, an wie vielen Herbsttagen dort nach derselben 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-daten-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 31**
 
 ### 32 · Welche Idee passt?
 
@@ -1180,7 +1182,7 @@ Sie bekommen dieselbe Frage und vor der Auswertung einen eigenen Antworttermin. 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-mitreden-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 32**
 
 ### 33 · Welche Idee passt?
 
@@ -1216,7 +1218,7 @@ Gleichzeitig beginnen und gleich lange suchen. So unterscheiden sich Tageszeit u
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-versuchgrenze-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 33**
 
 ### 34 · Welche Idee passt?
 
@@ -1252,7 +1254,7 @@ Ein Zugang am Spielfeld vorbei. Auch der Weg zur Bank soll vom Spiel getrennt se
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-vertiefung-quartier-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 34**
 
 ### 35 · Welche Idee passt?
 
@@ -1288,7 +1290,7 @@ Die Fahrtdauer lässt sich nachmessen. «Wunderbar» beschreibt eine persönlich
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-vertiefung-rat-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 35**
 
 ### 36 · Welche Idee passt?
 
@@ -1324,7 +1326,7 @@ Zwei Gruppen zählen gleichzeitig gleich lange auf gleich grossen Flächen nach 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-6-vertiefung-wiese-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 36**
 
 <a name="fach-informatik"></a>
 
@@ -1364,7 +1366,7 @@ Der Blick auf alle anderen Ständer zum selben Zeitpunkt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-ausschnitt-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 37**
 
 ### 38 · Welche Idee passt?
 
@@ -1400,7 +1402,7 @@ Ein Filter lässt mehr als 20 und höchstens 23 zu. Welche ganzen Zahlen sind da
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-bedingung-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 38**
 
 ### 39 · Welche Idee passt?
 
@@ -1436,7 +1438,7 @@ Fünfmal wiederholt die Maschine «zweimal drei Sterne drucken, dann einen Kreis
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-schleifen-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 39**
 
 ### 40 · Welche Idee passt?
 
@@ -1472,7 +1474,7 @@ Ich frage in allen Klassen auch nach Nichtbesuchen. Am Ausleihschalter erreiche 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-vertiefung-auswahl-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 40**
 
 ### 41 · Welche Idee passt?
 
@@ -1508,7 +1510,7 @@ Im Speicher steht 12. Sichtbar bleibt 6, weil die Anzeige vor dem Verdoppeln erf
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-vertiefung-schleife-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 41**
 
 ### 42 · Welche Idee passt?
 
@@ -1544,7 +1546,7 @@ C markiert ganze Zahlen unter 15, D solche unter 12. Welche Testwerte trennen C 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-6-vertiefung-test-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 42**
 
 <a name="fach-bne"></a>
 
@@ -1584,7 +1586,7 @@ Statt früher 8 kg gibt es 4 kg Abfall in der Küche und 3 kg im Saal. Was ände
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-gesamtwirkung-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 43**
 
 ### 44 · Welche Idee passt?
 
@@ -1620,7 +1622,7 @@ Mir ist Gesprächszeit wichtig. Ich würde die Nachrichten nur zu Beginn senden,
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-konflikt-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 44**
 
 ### 45 · Welche Idee passt?
 
@@ -1656,7 +1658,7 @@ Fragen vorlesen und genügend Zeit lassen. Das Quiz bleibt, schnelles Lesen wird
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-mitsprache-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 45**
 
 ### 46 · Stimmt das?
 
@@ -1692,7 +1694,7 @@ Ich lade alle Klassen ein, auch Kinder, die das Angebot selten nutzen. Ich nenne
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-quellen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 46**
 
 ### 47 · Welche Idee passt?
 
@@ -1728,7 +1730,7 @@ Ich frage in allen Klassen auch Kinder, die nicht mitspielen, nach ihren Wünsch
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-stimmen-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 47**
 
 ### 48 · Welche Idee passt?
 
@@ -1764,7 +1766,7 @@ Es waren 66 Bücher. Die Prognose lag um sechs zu hoch.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-6-zukunft-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 48**
 
 <a name="fach-musik"></a>
 
@@ -1804,7 +1806,7 @@ Ich halte den vorigen Ton länger und lasse seinen Anfang am gleichen Platz.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-aufnahme-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 49**
 
 ### 50 · Stimmt das?
 
@@ -1840,7 +1842,7 @@ Drei Sekunden. Ich teile sechs Schläge durch zwei Schläge pro Sekunde.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-tempozahl-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 50**
 
 ### 51 · Welche Idee passt?
 
@@ -1876,7 +1878,7 @@ Dasselbe Instrument spielt die Melodie langsamer mit gleichen Tonhöhen, Lautst�
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-variation-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 51**
 
 ### 52 · Welche Idee passt?
 
@@ -1912,7 +1914,7 @@ Drei Schläge. Die letzte Pause und die beiden ersten folgen aufeinander.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-vertiefung-muster-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 52**
 
 ### 53 · Welche Idee passt?
 
@@ -1948,7 +1950,7 @@ Fünf Sekunden. Jede Dauer wird gedrittelt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-vertiefung-puls-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 53**
 
 ### 54 · Welche Idee passt?
 
@@ -1984,7 +1986,7 @@ Zwei verschiedene Stimmen erklingen gleichzeitig. Eine bleibt liegen, die andere
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-6-vertiefung-vergleich-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 54**
 
 <a name="fach-gestalten"></a>
 
@@ -2024,7 +2026,7 @@ Vorher war die Schrift hellgrau auf Weiss. Jetzt ist sie dunkelblau auf Weiss. D
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-beleg-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 55**
 
 ### 56 · Welche Idee passt?
 
@@ -2060,7 +2062,7 @@ Ich ändere nur die Textfarbe und prüfe die Lesbarkeit bei gleichem Licht und A
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-entwurf-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 56**
 
 ### 57 · Stimmt das?
 
@@ -2096,7 +2098,7 @@ Ich lege die blaue Form so auf die rote, dass jetzt die blaue Kante durchgehend 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-perspektive-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 57**
 
 ### 58 · Welche Idee passt?
 
@@ -2132,7 +2134,7 @@ Seine Tiefe bleibt offen. Es gibt hier keine Überschneidung als Hinweis.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-vertiefung-berge-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 58**
 
 ### 59 · Welche Idee passt?
 
@@ -2168,7 +2170,7 @@ Ich setze den hellen Kreis weit nach oben. Der übrige Grund bleibt dunkel.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-vertiefung-plakate-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 59**
 
 ### 60 · Welche Idee passt?
 
@@ -2204,7 +2206,7 @@ Ich verschiebe den Ausschnitt etwas nach links. Der freie Platz rechts reicht da
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-6-vertiefung-spiegel-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 60**
 
 <a name="fach-technik"></a>
 
@@ -2244,11 +2246,11 @@ Ich zeichne sie vor dem Zusammenfügen ein und markiere die Kontaktflächen. So 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-nachweis-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 61**
 
 ### 62 · Welche Idee passt?
 
-Zwei Modellboote fahren unter gleichen Bedingungen dreimal. A schafft 28, 29 und 30 Zentimeter. B schafft 20, 45 und 22. Welche Strecken liegen enger zusammen?
+Zwei Modellboote fahren unter gleichen Bedingungen dreimal. A schafft 7, 8 und 9 Zentimeter. B schafft 6, 31 und 8. Welche Strecken liegen enger zusammen?
 
 - **A**  Die von A
 - **B**  Die von B
@@ -2271,7 +2273,7 @@ Bei A liegen zwei Zentimeter dazwischen, bei B sind es 25. Der weiteste Einzelve
 
 **Jetzt du**
 
-Wie gehst du mit den 45 Zentimetern um?
+Wie gehst du mit den 31 Zentimetern um?
 
 <details>
 <summary>Mit einem Beispiel vergleichen</summary>
@@ -2280,7 +2282,7 @@ Ich behalte den Wert und wiederhole den Versuch. So kann ich nach einer Ursache 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-test-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 62**
 
 ### 63 · Stimmt das?
 
@@ -2316,7 +2318,7 @@ Vier Streifen ergeben 80 Zentimeter. Drei Verbindungen kosten zusammen 6 Zentime
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-verbrauch-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 63**
 
 ### 64 · Welche Idee passt?
 
@@ -2352,7 +2354,7 @@ Der Flicken braucht Halt im festen Stoff ausserhalb der schwachen Zone.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-vertiefung-flicken-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 64**
 
 ### 65 · Welche Idee passt?
 
@@ -2388,7 +2390,7 @@ Ein Streifen von vier mal einem Zentimeter. In der Länge bleibt ein Zentimeter 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-vertiefung-verschnitt-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 65**
 
 ### 66 · Welche Idee passt?
 
@@ -2424,7 +2426,7 @@ Ein zusätzlicher Kontakt kehrt die bisherige Endrichtung um.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-6-vertiefung-wechsel-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 66**
 
 <a name="fach-sport"></a>
 
@@ -2464,7 +2466,7 @@ Beide beschriebenen Pässe sind gesperrt. Ich suche eine weitere freie Möglichk
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-plan-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 67**
 
 ### 68 · Stimmt das?
 
@@ -2500,11 +2502,11 @@ Zone 2. Bis dorthin liegt keine Deckung auf dem Weg.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-teilung-v2
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 68**
 
 ### 69 · Welche Idee passt?
 
-Eine Gruppe startet auf ein Signal. Die andere darf schon vor der Zeitmessung anlaufen. Beide laufen 60 m. Was muss für einen fairen Vergleich noch gleich sein?
+Ein Team startet auf ein Signal. Das andere darf vor der Zeitmessung anlaufen. Beide laufen 60 m. Was muss für einen fairen Vergleich gleich sein?
 
 - **A**  Die Startart
 - **B**  Die Farbe der Leibchen
@@ -2536,7 +2538,7 @@ Beide laufen denselben Weg. So hat kein Team allein die Kurve zu bewältigen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-vergleich-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 69**
 
 ### 70 · Welche Idee passt?
 
@@ -2572,7 +2574,7 @@ Vier mehr. Zwölf wären aktiv, bisher waren es acht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-vertiefung-felder-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 70**
 
 ### 71 · Welche Idee passt?
 
@@ -2608,7 +2610,7 @@ Die Bewegungsart. Der Einsatz passt bereits, der Ruck unterbricht aber den flies
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-vertiefung-folge-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 71**
 
 ### 72 · Welche Idee passt?
 
@@ -2644,6 +2646,6 @@ Ja. Beide Füsse gehören beim Fangen zur erlaubten Fläche, weil die Linie jetz
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-6-vertiefung-linienball-v1
+[Zur Fächerwahl](#faecher) · **Heft 6 Frage 72**
 
 [Zurück zur Übersicht](lektionswahl.md)

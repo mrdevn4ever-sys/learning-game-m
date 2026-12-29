@@ -2,6 +2,8 @@
 
 [Alle Klassen](lektionswahl.md) · 72 Übungen · [In der App finden](lektionswahl.md#in-der-app)
 
+Du kannst jede Frage in der App öffnen. Gib in der Fragehilfe oder auf dem Hausaufgabenblatt «Heft 5 Frage 1» ein und ersetze die 1 am Schluss durch die Nummer deiner Frage. In der App kann die Reihenfolge der Antworten anders sein. Achte auf die Wörter.
+
 Wähle A oder B und sage, warum. Wenn du unsicher bist, öffne den Tipp. Sieh dir dann die Begründung an. Löse «Jetzt du» zuerst selbst. Du kannst erzählen, schreiben oder zeichnen.
 
 <a name="faecher"></a>
@@ -48,7 +50,7 @@ Von 40 Marken sind zwei Fünftel grün. Wie viele sind das?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-anteil
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 1**
 
 ### 2 · Stimmt das?
 
@@ -84,7 +86,7 @@ Ich lege rechts zwei Würfel dazu, die zusammen genauso schwer sind wie die beid
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-ausgleich
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 2**
 
 ### 3 · Welche Idee passt?
 
@@ -120,7 +122,7 @@ Ein Schild misst 12 cm auf 4 cm. Wie gross ist die rechteckige Vorderseite?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-fläche
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 3**
 
 ### 4 · Welche Idee passt?
 
@@ -156,7 +158,7 @@ Du gibst 50 Franken für einen Einkauf von 36 Franken 80. Was erhältst du zurü
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-geld
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 4**
 
 ### 5 · Welche Idee passt?
 
@@ -192,7 +194,7 @@ Vier Schalen enthalten 4, 7, 9 und 12 Nüsse. Wie viele sind es im Mittel?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-mittelwert
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 5**
 
 ### 6 · Welche Idee passt?
 
@@ -228,7 +230,7 @@ Von den 12 Franken entfallen 2 auf jedes Heft. Die restlichen 300 Rappen ergeben
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-preise
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 6**
 
 ### 7 · Welche Idee passt?
 
@@ -264,7 +266,7 @@ Denke an 10 volle Kisten und 4 weitere volle Kisten.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-reihen
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 7**
 
 ### 8 · Welche Idee passt?
 
@@ -300,7 +302,7 @@ Wie viele Karten sind in jedem von 7 gleichen Stapeln mit zusammen 651 Karten?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-teilen
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 8**
 
 ### 9 · Welche Idee passt?
 
@@ -336,7 +338,7 @@ Um 14 Uhr 23. Nach 25 Minuten ist es 14 Uhr und es bleiben 23 Minuten.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-uhr
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 9**
 
 ### 10 · Welche Idee passt?
 
@@ -372,7 +374,7 @@ Ein rechteckiger Rahmen ist 18 cm breit und 12 cm hoch. Wie lang ist sein Rand?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-5-umfang
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 10**
 
 ### 11 · Stimmt das?
 
@@ -408,7 +410,7 @@ Ich zeige auf 105 cm und auf 150 cm. Das zweite Brett ist 45 cm länger.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-5-komma-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 11**
 
 ### 12 · Welche Idee passt?
 
@@ -444,7 +446,7 @@ Acht Zwölftel. In jedes Drittel passen vier Zwölftel.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-5-streifen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 12**
 
 <a name="fach-deutsch"></a>
 
@@ -484,7 +486,7 @@ Die Katze. «Klettert» steht in der Einzahl, zu den Hunden würde «klettern» 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-bezug-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 13**
 
 ### 14 · Welche Idee passt?
 
@@ -520,7 +522,7 @@ Vier Strophen lassen sich zählen. «Langweilig» ist eine persönliche Bewertun
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-fakten-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 14**
 
 ### 15 · Welche Idee passt?
 
@@ -556,7 +558,7 @@ Weil der Bus ausfällt, nehmen wir das Velo. Der vorangestellte Grund endet mit 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-komma-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 15**
 
 ### 16 · Welche Idee passt?
 
@@ -592,7 +594,7 @@ Ich sehe, wie sie sich vorbeugt und die Hände auf die Knie stützt. Ihre Gefüh
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-perspektive-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 16**
 
 ### 17 · Welche Idee passt?
 
@@ -628,7 +630,7 @@ Juni – Klasse – Geld sammeln – Lager. Zeit und Zweck sind dabei.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-stichworte-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 17**
 
 ### 18 · Welche Idee passt?
 
@@ -664,7 +666,7 @@ Die Rinde fühlt sich an wie Schleifpapier. Beide Oberflächen kratzen an den Fi
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-5-vergleich-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 18**
 
 <a name="fach-englisch"></a>
 
@@ -704,7 +706,7 @@ Sage auf Englisch, dass du am Montag singst. Beginne mit dem Tag.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-days-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 19**
 
 ### 20 · Welche Idee passt?
 
@@ -740,7 +742,7 @@ Bitte auf Englisch darum, die Zahl nochmals langsam zu sagen. «Slowly» heisst 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-help-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 20**
 
 ### 21 · Welche Idee passt?
 
@@ -776,7 +778,7 @@ Wie änderst du «He plays chess» für eine Gruppe, die von sich erzählt?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-sports-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 21**
 
 ### 22 · Stimmt das?
 
@@ -812,7 +814,7 @@ Wie sagst du «halb neun» auf Englisch?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-uhr-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 22**
 
 ### 23 · Welche Idee passt?
 
@@ -848,7 +850,7 @@ Wie heisst es auf Englisch, wenn die rote Schachtel grösser als die blaue ist?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-vergleich-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 23**
 
 ### 24 · Welche Idee passt?
 
@@ -884,7 +886,7 @@ Gib auf Englisch den Auftrag, rechts abzubiegen und dann geradeaus zu gehen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-5-weg-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 24**
 
 <a name="fach-franzoesisch"></a>
 
@@ -924,7 +926,7 @@ Bitte ein Kind höflich, das Gesagte zu wiederholen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-aide-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 25**
 
 ### 26 · Welche Idee passt?
 
@@ -960,7 +962,7 @@ Wir treffen uns am Mittwoch um 8 Uhr morgens. «Mercredi» legt den Tag fest.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-einladung-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 26**
 
 ### 27 · Welche Idee passt?
 
@@ -996,7 +998,7 @@ Wie sagst du zwölf Billette und wie fünfzehn Billette auf Französisch?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-menge-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 27**
 
 ### 28 · Welche Idee passt?
 
@@ -1032,7 +1034,7 @@ Die Tasche heisst «le sac», die Uhr «la montre». Wie nennst du jeweils deine
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-mon-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 28**
 
 ### 29 · Welche Idee passt?
 
@@ -1068,7 +1070,7 @@ Was antwortet eine Figur aus Zürich, wenn sie in Lyon wohnt?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-ville-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 29**
 
 ### 30 · Welche Idee passt?
 
@@ -1104,7 +1106,7 @@ Gib die Anweisung, vor der Schule links abzubiegen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-5-weg-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 30**
 
 <a name="fach-nmg"></a>
 
@@ -1144,7 +1146,7 @@ Die Ziegelei formt den Ton und brennt ihn zu festen Ziegeln. So entstehen Bautei
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-arbeit-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 31**
 
 ### 32 · Welche Idee passt?
 
@@ -1180,7 +1182,7 @@ Nein. Die Aufnahme zeigt nur einen Augenblick einer Fahrt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-quellen-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 32**
 
 ### 33 · Welche Idee passt?
 
@@ -1216,7 +1218,7 @@ Mindestens ein Stein ist rau. Über die übrigen sagt der Fund allein nichts.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-versuch-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 33**
 
 ### 34 · Welche Idee passt?
 
@@ -1252,7 +1254,7 @@ Ich suche einen datierten Eröffnungsbericht zum gleichen Tunnel. Er beschreibt 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-vertiefung-brunnen-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 34**
 
 ### 35 · Welche Idee passt?
 
@@ -1288,11 +1290,11 @@ Alle erhalten die gleiche Menge. Der jeweilige Bedarf ändert die Anzahl nicht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-vertiefung-wert-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 35**
 
 ### 36 · Welche Idee passt?
 
-Im Hof sind es um 10 Uhr 12 Grad Celsius, um 16 Uhr 15 Grad Celsius. Was ist belegt?
+Im Hof sind es um zehn Uhr 12 Grad Celsius, um vier Uhr nachmittags 15 Grad Celsius. Was ist belegt?
 
 - **A**  Beim zweiten Ablesen waren es 3 Grad mehr.
 - **B**  Die Temperatur stieg sechs Stunden lang ohne Pause.
@@ -1324,7 +1326,7 @@ Lufttemperatur, Ort, Datum und Uhrzeit. So lässt sich der Wert zuordnen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-5-vertiefung-wetter-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 36**
 
 <a name="fach-informatik"></a>
 
@@ -1364,7 +1366,7 @@ Die Einheit. Erst sie erklärt, auf welcher Skala die 19 steht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-beleg-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 37**
 
 ### 38 · Welche Idee passt?
 
@@ -1400,7 +1402,7 @@ Vier. Nach dem Start fehlen acht Töne, also vier Paare.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-fehler-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 38**
 
 ### 39 · Welche Idee passt?
 
@@ -1436,7 +1438,7 @@ Bei 8. Abziehen ergibt 6, Halbieren ergibt 4.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-testfall-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 39**
 
 ### 40 · Welche Idee passt?
 
@@ -1472,7 +1474,7 @@ Ich vertausche B und C. Danach stimmen alle vier Plätze.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-vertiefung-fehler-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 40**
 
 ### 41 · Welche Idee passt?
 
@@ -1508,7 +1510,7 @@ Ja. Auf einer Fahrt können mehrere Menschen mitfahren. Fahrten und Personen sin
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-vertiefung-quelle-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 41**
 
 ### 42 · Welche Idee passt?
 
@@ -1544,7 +1546,7 @@ Ich nenne zusätzlich den Raum. Mit Raum, Farbe und Nummer ist das Fach eindeuti
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-5-vertiefung-tabelle-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 42**
 
 <a name="fach-bne"></a>
 
@@ -1584,7 +1586,7 @@ Ich fotografiere eine Werkbank ohne Personen. Das zeigt die Arbeit und respektie
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-bildrechte-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 43**
 
 ### 44 · Welche Idee passt?
 
@@ -1620,7 +1622,7 @@ Alle sollen selbst den Weg finden können. Darum schlage ich an jeder Abzweigung
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-meinung-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 44**
 
 ### 45 · Welche Idee passt?
 
@@ -1656,7 +1658,7 @@ Acht Kinder verwenden 24 Schnüre. Wie viele brauchen zwölf beim gleichen Durch
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-vergleich-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 45**
 
 ### 46 · Welche Idee passt?
 
@@ -1692,7 +1694,7 @@ Tanzen in der Halle, Lesen in der Nische. So bekommt jede Gruppe, was sie brauch
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-verteilung-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 46**
 
 ### 47 · Stimmt das?
 
@@ -1728,7 +1730,7 @@ Beide Einzelfahrten ergeben 16 km. Mit 3 km Umweg erreicht die gemeinsame Fahrt 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-wege-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 47**
 
 ### 48 · Welche Idee passt?
 
@@ -1764,7 +1766,7 @@ Ein gut sichtbares Schild zeigt den Gästen, wo sie hinausgehen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-5-zweck-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 48**
 
 <a name="fach-musik"></a>
 
@@ -1804,7 +1806,7 @@ Ich lasse die Punkte gleich gross und mache die Abstände immer kleiner.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-begriffe-v2
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 49**
 
 ### 50 · Welche Idee passt?
 
@@ -1840,7 +1842,7 @@ Eins, fünf, neun und dreizehn. Jeder neue Anfang liegt vier Schläge weiter.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-gruppe-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 50**
 
 ### 51 · Welche Idee passt?
 
@@ -1876,7 +1878,7 @@ Ein gleichmässiger Klick gibt die Zeiten vor. Die Schläge sollen mit ihm zusam
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-vertiefung-dynamik-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 51**
 
 ### 52 · Welche Idee passt?
 
@@ -1912,7 +1914,7 @@ Eine Viertelnote und eine halbe Note ergeben zusammen drei Schläge.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-vertiefung-noten-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 52**
 
 ### 53 · Welche Idee passt?
 
@@ -1948,7 +1950,7 @@ Fünfmal. Zum ersten A kommen vier Rückkehrstellen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-vertiefung-rondo-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 53**
 
 ### 54 · Welche Idee passt?
 
@@ -1984,7 +1986,7 @@ Einen Schlag. Die sechs Achtel füllen drei Schläge.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-5-werte-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 54**
 
 <a name="fach-gestalten"></a>
 
@@ -2024,7 +2026,7 @@ Ein weiterer Ausschnitt zeigt die Blume und den Weg gemeinsam.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-ausschnitt-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 55**
 
 ### 56 · Welche Idee passt?
 
@@ -2060,7 +2062,7 @@ Ein Herz mit gleichen Hälften. Die Seiten passen aufeinander.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-druck-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 56**
 
 ### 57 · Welche Idee passt?
 
@@ -2096,7 +2098,7 @@ Das bleibt offen. Schon die Entfernung kann den Unterschied erklären.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-tiefe-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 57**
 
 ### 58 · Welche Idee passt?
 
@@ -2132,7 +2134,7 @@ Mehr Weg pro Aufnahme bringt das Boot in derselben Zeit weiter.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-vertiefung-film-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 58**
 
 ### 59 · Welche Idee passt?
 
@@ -2168,7 +2170,7 @@ Mond, Wolke, Ast. Jedes Teil verdeckt etwas vom vorherigen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-vertiefung-kulisse-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 59**
 
 ### 60 · Welche Idee passt?
 
@@ -2204,7 +2206,7 @@ Ich färbe den Zwischenraum blau. So verschmelzen sie nicht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-5-vertiefung-negativ-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 60**
 
 <a name="fach-technik"></a>
 
@@ -2244,7 +2246,7 @@ Ich kann schauen, ob beim Öffnen der Griff an eine andere Schublade stösst.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-massstab-v2
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 61**
 
 ### 62 · Stimmt das?
 
@@ -2280,7 +2282,7 @@ Ich verschiebe sie gerade oder seitlich. Ich lasse den Pfeil nach oben zeigen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-muster-v2
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 62**
 
 ### 63 · Welche Idee passt?
 
@@ -2316,7 +2318,7 @@ Ich vergleiche zwei sonst gleiche Ständer unter derselben Last und notiere, wie
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-protokoll-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 63**
 
 ### 64 · Welche Idee passt?
 
@@ -2352,7 +2354,7 @@ Ich versuche die obere Kante seitlich zu versetzen. Mit fester Diagonale würde 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-vertiefung-bank-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 64**
 
 ### 65 · Welche Idee passt?
 
@@ -2388,7 +2390,7 @@ Ich lasse Wagen und Umdrehungszahl gleich und wechsle nur den Belag.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-vertiefung-gummi-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 65**
 
 ### 66 · Welche Idee passt?
 
@@ -2424,7 +2426,7 @@ Die Körbe zeigen nach oben. Unterkante und Oberkante tauschen die Plätze.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-5-vertiefung-stoff-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 66**
 
 <a name="fach-sport"></a>
 
@@ -2464,7 +2466,7 @@ Im Nordwesten. Der Rückweg führt nach links oben.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-orientierung-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 67**
 
 ### 68 · Stimmt das?
 
@@ -2500,7 +2502,7 @@ Ich zeichne vier Punkte im gleichen Abstand und mache den zweiten grösser.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-rhythmus-v2
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 68**
 
 ### 69 · Welche Idee passt?
 
@@ -2536,7 +2538,7 @@ Sam kann sich seitlich anbieten, bis Zielort und Verbindung wieder frei sind.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-taktik-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 69**
 
 ### 70 · Welche Idee passt?
 
@@ -2572,7 +2574,7 @@ Auf eins und vier. Nach den ersten drei Schlägen beginnt die zweite Dreiergrupp
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-vertiefung-akzent-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 70**
 
 ### 71 · Welche Idee passt?
 
@@ -2608,7 +2610,7 @@ Je eine Person bleibt am Tor. Die dritte kann sich mit dem Ball verschieben.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-vertiefung-deckung-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 71**
 
 ### 72 · Welche Idee passt?
 
@@ -2644,6 +2646,6 @@ Rechts. Gegen den Uhrzeigersinn geht es von unten eine Vierteldrehung nach recht
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-5-vertiefung-route-v1
+[Zur Fächerwahl](#faecher) · **Heft 5 Frage 72**
 
 [Zurück zur Übersicht](lektionswahl.md)

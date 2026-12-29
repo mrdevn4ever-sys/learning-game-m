@@ -2,6 +2,8 @@
 
 [Alle Klassen](lektionswahl.md) · 55 Übungen · [In der App finden](lektionswahl.md#in-der-app)
 
+Du kannst jede Frage in der App öffnen. Gib in der Fragehilfe oder auf dem Hausaufgabenblatt «Heft 1 Frage 1» ein und ersetze die 1 am Schluss durch die Nummer deiner Frage. In der App kann die Reihenfolge der Antworten anders sein. Achte auf die Wörter.
+
 Wähle A oder B und sage, warum. Wenn du unsicher bist, öffne den Tipp. Sieh dir dann die Begründung an. Löse «Jetzt du» zuerst selbst. Du kannst erzählen, schreiben oder zeichnen.
 
 Eine erwachsene Person kann dir die Fragen vorlesen.
@@ -50,7 +52,7 @@ Auf der 5. Ich gehe über 8, 7 und 6 zur 5.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-1-differenz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 1**
 
 ### 2 · Stimmt das?
 
@@ -86,7 +88,7 @@ Zehn Punkte. Fünf und fünf sind zehn.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-1-doppelt
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 2**
 
 ### 3 · Welche Idee passt?
 
@@ -122,7 +124,7 @@ Von 8 Booten fahren 3 weg. Wie viele sind noch da?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-1-enten
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 3**
 
 ### 4 · Welche Idee passt?
 
@@ -158,7 +160,7 @@ Eine Reihe hat 10 Plätze. 8 sind belegt. Wie viele sind frei?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-1-ergänzen
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 4**
 
 ### 5 · Stimmt das?
 
@@ -194,7 +196,7 @@ Ein roter Knopf. Die fünf Paare und der einzelne Knopf ergeben elf.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-1-summe
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 5**
 
 ### 6 · Welche Idee passt?
 
@@ -230,7 +232,7 @@ Ein Fuss. Ich kann nur 3 Paare bilden.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-1-paare-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 6**
 
 ### 7 · Welche Idee passt?
 
@@ -266,7 +268,7 @@ Zeige 8 Finger. Klappe 5 ein.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-1-zerlegen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 7**
 
 <a name="fach-deutsch"></a>
 
@@ -306,7 +308,7 @@ Bei Seil und Sand hörst du zuerst ein S.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-laute-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 8**
 
 ### 9 · Welche Idee passt?
 
@@ -342,7 +344,7 @@ Neben dem Glas. Drin ist nur der Saft.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-lesen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 9**
 
 ### 10 · Stimmt das?
 
@@ -378,7 +380,7 @@ Maus. Bei Haus und Maus klingt das Ende gleich.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-reim-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 10**
 
 ### 11 · Welche Idee passt?
 
@@ -414,7 +416,7 @@ Zwei Schläge. Ich klatsche einmal bei Blu und einmal bei me.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-silben-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 11**
 
 ### 12 · Welche Idee passt?
 
@@ -450,7 +452,7 @@ Er krabbelt. Das steht gleich hinter «Käfer».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-spur-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 12**
 
 ### 13 · Welche Idee passt?
 
@@ -486,7 +488,7 @@ Ich tanze. Nach «Ich» beginnt das Wort «tanze».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-1-wortgrenzen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 13**
 
 <a name="fach-nmg"></a>
 
@@ -526,7 +528,7 @@ Die Wurzeln nehmen es aus der Erde auf.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-pflanze-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 14**
 
 ### 15 · Welche Idee passt?
 
@@ -562,7 +564,7 @@ Wie weich es ist. Die Farbe kann ich nur sehen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-sinn-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 15**
 
 ### 16 · Welche Idee passt?
 
@@ -598,7 +600,7 @@ Die Katze. Die Taube hat als Vogel Federn.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-tier-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 16**
 
 ### 17 · Welche Idee passt?
 
@@ -634,7 +636,7 @@ Schach spielen. Es macht das oft und gern.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-vertiefung-ich-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 17**
 
 ### 18 · Welche Idee passt?
 
@@ -670,7 +672,7 @@ Obst. Der Nachmittag kommt nach dem Mittag.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-vertiefung-mittag-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 18**
 
 ### 19 · Welche Idee passt?
 
@@ -706,7 +708,7 @@ Oben in den Ästen. Dort kann es Zweige zu einer Kugel bauen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-1-vertiefung-nest-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 19**
 
 <a name="fach-informatik"></a>
 
@@ -746,7 +748,7 @@ Bei der Nuss. Der Rückweg führt zum Start.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-ablauf-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 20**
 
 ### 21 · Stimmt das?
 
@@ -782,7 +784,7 @@ Herz, Stern, Herz, Stern. Der vierte Platz gehört dem Stern.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-muster-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 21**
 
 ### 22 · Welche Idee passt?
 
@@ -818,7 +820,7 @@ Das rote Buch. Beide sind rot.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-sortieren-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 22**
 
 ### 23 · Welche Idee passt?
 
@@ -854,7 +856,7 @@ Neben den Korb. Er ist gross.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-vertiefung-kisten-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 23**
 
 ### 24 · Welche Idee passt?
 
@@ -890,7 +892,7 @@ Zwei Striche. Damit hält die Geschichte kurz an.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-vertiefung-ton-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 24**
 
 ### 25 · Welche Idee passt?
 
@@ -926,7 +928,7 @@ Rechts zum Mond und hinunter zum Haus.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-1-vertiefung-weg-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 25**
 
 <a name="fach-bne"></a>
 
@@ -966,7 +968,7 @@ Ich frage «Möchtest du mitspielen oder lieber noch allein sein?»
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-gefuehle-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 26**
 
 ### 27 · Welche Idee passt?
 
@@ -1002,7 +1004,7 @@ Ein Kind will lieber zuschauen. Was kannst du sagen?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-mitspielen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 27**
 
 ### 28 · Welche Idee passt?
 
@@ -1038,7 +1040,7 @@ Ich lege Kreide hinein. Die Dose hält alles zusammen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-nochmal-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 28**
 
 ### 29 · Welche Idee passt?
 
@@ -1074,7 +1076,7 @@ Ein Kind erzählt von einer Höhle. Was fragst du danach?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-reden-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 29**
 
 ### 30 · Stimmt das?
 
@@ -1110,7 +1112,7 @@ Ich bleibe stehen und zeichne den Flug bis zum Busch mit dem Finger in die Luft.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-spuren-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 30**
 
 ### 31 · Welche Idee passt?
 
@@ -1146,7 +1148,7 @@ Drei Steine. Nach drei Runden sind alle neun verteilt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-1-teilen-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 31**
 
 <a name="fach-musik"></a>
 
@@ -1186,7 +1188,7 @@ Er wird leiser, bis er ganz verstummt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-klang-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 32**
 
 ### 33 · Stimmt das?
 
@@ -1222,7 +1224,7 @@ Beim dritten und vierten Schlag ist es still. Der Puls läuft weiter.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-paar-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 33**
 
 ### 34 · Welche Idee passt?
 
@@ -1258,7 +1260,7 @@ Dreimal. Die vier bleibt still.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-pause-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 34**
 
 ### 35 · Welche Idee passt?
 
@@ -1294,7 +1296,7 @@ Der dritte. Erst da geht es abwärts.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-vertiefung-berg-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 35**
 
 ### 36 · Welche Idee passt?
 
@@ -1330,7 +1332,7 @@ Zwei lange Striche, dann ein kurzer. Jeder Strich zeigt die Dauer eines Rufs.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-vertiefung-klangspur-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 36**
 
 ### 37 · Welche Idee passt?
 
@@ -1366,7 +1368,7 @@ Ich setze viele Punkte dicht zusammen. Die Lücken sind klein.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-1-vertiefung-regen-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 37**
 
 <a name="fach-gestalten"></a>
 
@@ -1406,7 +1408,7 @@ Keine. Sein Rand ist überall rund.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-form-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 38**
 
 ### 39 · Welche Idee passt?
 
@@ -1442,7 +1444,7 @@ Ein heller Grund. Er macht den dunklen Rand gut sichtbar.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-hell-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 39**
 
 ### 40 · Welche Idee passt?
 
@@ -1478,7 +1480,7 @@ Ich male eine Kurve. So führt ihr Weg um den Stein herum.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-linie-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 40**
 
 ### 41 · Welche Idee passt?
 
@@ -1514,7 +1516,7 @@ Ich male zwei Schlaufen ohne Pause. Eine Linie verbindet sie.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-vertiefung-schaf-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 41**
 
 ### 42 · Welche Idee passt?
 
@@ -1550,7 +1552,7 @@ Ich male zwei in jedes Feld. So haben alle gleich viele.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-vertiefung-schnee-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 42**
 
 ### 43 · Welche Idee passt?
 
@@ -1586,7 +1588,7 @@ Blau. Auch dort kommt Farbe aufs Papier.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-1-vertiefung-stempel-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 43**
 
 <a name="fach-technik"></a>
 
@@ -1626,7 +1628,7 @@ Ein Quadrat. Die Falte ist noch zu sehen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-falten-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 44**
 
 ### 45 · Welche Idee passt?
 
@@ -1662,7 +1664,7 @@ Sein Rand hat keine Ecken. Die Mitte bleibt gleich hoch.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-rollen-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 45**
 
 ### 46 · Welche Idee passt?
 
@@ -1698,7 +1700,7 @@ Steifer Karton. Er hält seine Form.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-stoff-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 46**
 
 ### 47 · Welche Idee passt?
 
@@ -1734,7 +1736,7 @@ Ich verbinde die Enden. Dann ist der Weg rundherum zu.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-vertiefung-band-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 47**
 
 ### 48 · Welche Idee passt?
 
@@ -1770,7 +1772,7 @@ Ich suche an allen Seiten nach Lücken. Auch unten muss sie zu sein.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-vertiefung-dose-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 48**
 
 ### 49 · Welche Idee passt?
 
@@ -1806,7 +1808,7 @@ Ich lege unten zwei Steine nebeneinander. So steht der Turm auf mehr Fläche.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-1-vertiefung-turm-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 49**
 
 <a name="fach-sport"></a>
 
@@ -1846,7 +1848,7 @@ Mit Klatschen. Es ist die letzte Bewegung.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-folge-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 50**
 
 ### 51 · Stimmt das?
 
@@ -1882,7 +1884,7 @@ Einen Punkt. Nur der zweite Ball liegt ganz im Kreis.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-punkte-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 51**
 
 ### 52 · Stimmt das?
 
@@ -1918,7 +1920,7 @@ Ich schiebe ihn neben den Weg. Zwischen Ball und Tor liegt nun nichts mehr.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-richtung-v2
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 52**
 
 ### 53 · Welche Idee passt?
 
@@ -1954,7 +1956,7 @@ Ich male viele kurze Pfeile. Jeder zeigt ein Stück weiter um die Inseln.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-vertiefung-ball-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 53**
 
 ### 54 · Welche Idee passt?
 
@@ -1990,7 +1992,7 @@ Er geht zum Körper hin. Hin und weg zeigen verschiedene Richtungen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-vertiefung-spiegel-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 54**
 
 ### 55 · Welche Idee passt?
 
@@ -2026,6 +2028,6 @@ Nein. Am Ende liegt er links und damit ausserhalb des Ziels.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-1-vertiefung-treffer-v1
+[Zur Fächerwahl](#faecher) · **Heft 1 Frage 55**
 
 [Zurück zur Übersicht](lektionswahl.md)

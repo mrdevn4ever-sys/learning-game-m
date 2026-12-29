@@ -2,6 +2,8 @@
 
 [Alle Klassen](lektionswahl.md) · 56 Übungen · [In der App finden](lektionswahl.md#in-der-app)
 
+Du kannst jede Frage in der App öffnen. Gib in der Fragehilfe oder auf dem Hausaufgabenblatt «Heft 2 Frage 1» ein und ersetze die 1 am Schluss durch die Nummer deiner Frage. In der App kann die Reihenfolge der Antworten anders sein. Achte auf die Wörter.
+
 Wähle A oder B und sage, warum. Wenn du unsicher bist, öffne den Tipp. Sieh dir dann die Begründung an. Löse «Jetzt du» zuerst selbst. Du kannst erzählen, schreiben oder zeichnen.
 
 Eine erwachsene Person kann dir die Fragen vorlesen.
@@ -50,7 +52,7 @@ Von 17 Knöpfen sind 9 blau. Wie viele haben eine andere Farbe?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-differenz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 1**
 
 ### 2 · Welche Idee passt?
 
@@ -86,7 +88,7 @@ Zwei Kinder haben je 16 Murmeln. Wie viele haben sie zusammen?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-doppelt
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 2**
 
 ### 3 · Stimmt das?
 
@@ -122,7 +124,7 @@ Bis 60 fehlen vier Perlen. Ich zähle 57, 58, 59, 60.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-ergänzen
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 3**
 
 ### 4 · Welche Idee passt?
 
@@ -158,7 +160,7 @@ Auf 3 Gestellen stehen je 5 Bücher. Wie viele Bücher sind es?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-reihen
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 4**
 
 ### 5 · Welche Idee passt?
 
@@ -194,7 +196,7 @@ Zu 46 Bändern kommen 8 dazu. Wie viele sind es?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-summe
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 5**
 
 ### 6 · Welche Idee passt?
 
@@ -230,7 +232,7 @@ Nach 6 Runden sind alle 18 Perlen verteilt. Mit 3 pro Beutel wären erst 9 verte
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-2-teilen
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 6**
 
 ### 7 · Welche Idee passt?
 
@@ -266,7 +268,7 @@ Genau 2 Kästchen darunter. Beim Falten decken sich die Sterne.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-2-spiegel-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 7**
 
 ### 8 · Welche Idee passt?
 
@@ -302,7 +304,7 @@ Bündle 72 Stäbe in volle Zehner. Was erhältst du?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-2-zehner-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 8**
 
 <a name="fach-deutsch"></a>
 
@@ -342,7 +344,7 @@ Tim holt Wasser. Das Wort «bevor» zeigt, dass das Malen später kommt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-ablauf-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 9**
 
 ### 10 · Welche Idee passt?
 
@@ -378,7 +380,7 @@ Ich fand einen weissen Schal mit Fransen. Farbe und Fransen helfen beim Erkennen
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-beschreiben-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 10**
 
 ### 11 · Welche Idee passt?
 
@@ -414,7 +416,7 @@ Wo ist das Fest? Mit «Wo» fragst du nach dem Ort.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-frage-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 11**
 
 ### 12 · Welche Idee passt?
 
@@ -450,7 +452,7 @@ Viele Zähne. Das a wird zum ä und hinten kommt ein e dazu.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-mehrzahl-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 12**
 
 ### 13 · Welche Idee passt?
 
@@ -486,7 +488,7 @@ Ich sehe das Schiff. Das Schiff ist ein Nomen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-nomen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 13**
 
 ### 14 · Welche Idee passt?
 
@@ -522,7 +524,7 @@ Ein Marienkäfer. Die roten Flügeldecken mit Punkten verraten ihn.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-2-spur-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 14**
 
 <a name="fach-nmg"></a>
 
@@ -562,7 +564,7 @@ Im Oktober. Ich zähle September und Oktober weiter.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-jahr-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 15**
 
 ### 16 · Welche Idee passt?
 
@@ -598,7 +600,7 @@ Nein. Ich schaue bei jedem Plan nach, was der Stern dort bedeutet.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-karte-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 16**
 
 ### 17 · Welche Idee passt?
 
@@ -634,7 +636,7 @@ Ein Kind möchte die Geschichte noch einmal hören. Wie fragst du nach?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-vertiefung-helfen-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 17**
 
 ### 18 · Welche Idee passt?
 
@@ -670,7 +672,7 @@ Von der Post über den Brunnen zum Markt. Die Reihenfolge dreht sich um.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-vertiefung-weg-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 18**
 
 ### 19 · Welche Idee passt?
 
@@ -706,7 +708,7 @@ Es kam Wind auf. Die bewegte Luft drückt gegen den Stoff.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-vertiefung-wind-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 19**
 
 ### 20 · Welche Idee passt?
 
@@ -742,7 +744,7 @@ Gefrieren. Aus flüssigem Wasser wird festes Eis.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-2-wasser-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 20**
 
 <a name="fach-informatik"></a>
 
@@ -782,7 +784,7 @@ Auf 5. Mein Weg führt über 7 zu 5.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-folge-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 21**
 
 ### 22 · Welche Idee passt?
 
@@ -818,7 +820,7 @@ Ein Foto. Darauf sehe ich die Farben und Formen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-medium-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 22**
 
 ### 23 · Welche Idee passt?
 
@@ -854,7 +856,7 @@ Sonne, Regen, Sonne. Der Kreis behält seine Bedeutung.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-vertiefung-bild-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 23**
 
 ### 24 · Welche Idee passt?
 
@@ -890,7 +892,7 @@ Ein Würfel soll in eine Dose. Sie ist zu und soll am Ende wieder zu sein. Wie g
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-vertiefung-folge-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 24**
 
 ### 25 · Welche Idee passt?
 
@@ -926,7 +928,7 @@ Beim Heft stehen 2 Franken. Das ist der Geldbetrag.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-vertiefung-plakat-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 25**
 
 ### 26 · Welche Idee passt?
 
@@ -962,7 +964,7 @@ Grün, Rot, Grün. Das Gehen kommt zweimal vor.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-2-zeichen-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 26**
 
 <a name="fach-bne"></a>
 
@@ -1002,7 +1004,7 @@ Du möchtest beim Erzählen ausreden. Sage zuerst deinen Wunsch. Stelle dann ein
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-ichsatz-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 27**
 
 ### 28 · Stimmt das?
 
@@ -1038,7 +1040,7 @@ Wir können uns tagsüber einen hellen Platz am Fenster suchen und prüfen, ob w
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-licht-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 28**
 
 ### 29 · Stimmt das?
 
@@ -1074,7 +1076,7 @@ Ich sage «Entschuldige. Magst du mir zeigen, wie ich deinen Namen richtig sage?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-namen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 29**
 
 ### 30 · Welche Idee passt?
 
@@ -1110,7 +1112,7 @@ Zwei Namenskarten. Dafür reicht der Streifen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-papier-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 30**
 
 ### 31 · Welche Idee passt?
 
@@ -1146,7 +1148,7 @@ Ein Kind möchte deinen Kreisel leihen. Was macht ihr ab?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-tausch-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 31**
 
 ### 32 · Stimmt das?
 
@@ -1182,7 +1184,7 @@ Zum Beispiel «Was möchtest du im Schatten machen?»
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-2-wunsch-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 32**
 
 <a name="fach-musik"></a>
 
@@ -1222,7 +1224,7 @@ Wie klingt das Echo auf «luuu, la, li»?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-echo-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 33**
 
 ### 34 · Welche Idee passt?
 
@@ -1258,11 +1260,11 @@ Er verklingt. Dann fehlt die Bewegung, die ihn erzeugt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-saite-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 34**
 
 ### 35 · Welche Idee passt?
 
-Zwei Trommeln schlagen regelmässig. Die eine schlägt jede Sekunde, die andere alle zwei Sekunden. Welche gibt das schnellere Tempo vor?
+Zwei Trommeln klingen regelmässig. Eine hörst du jede Sekunde, die andere alle zwei Sekunden. Welche gibt das schnellere Tempo vor?
 
 - **A**  Die mit zwei Sekunden Abstand
 - **B**  Die mit einer Sekunde Abstand
@@ -1294,7 +1296,7 @@ Ich lasse die Abstände wachsen. Jeder nächste Schlag braucht länger.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-tempo-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 35**
 
 ### 36 · Welche Idee passt?
 
@@ -1330,7 +1332,7 @@ Gross, klein, gross. Nur in der Mitte ist der Ton leise.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-vertiefung-punkte-v2
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 36**
 
 ### 37 · Welche Idee passt?
 
@@ -1366,7 +1368,7 @@ Die kleinen Scheiben treffen aufeinander. Dabei schwingen sie und klingen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-vertiefung-rassel-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 37**
 
 ### 38 · Welche Idee passt?
 
@@ -1402,7 +1404,7 @@ Sechs Schritte. Zu jedem Schlag gehört einer.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-2-vertiefung-schritte-v2
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 38**
 
 <a name="fach-gestalten"></a>
 
@@ -1442,7 +1444,7 @@ Ich lege dieselbe Papiersonne einmal oben und einmal unten auf mein Bild.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-bildteil-v2
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 39**
 
 ### 40 · Stimmt das?
 
@@ -1478,7 +1480,7 @@ In zwei gleich grosse Portionen Blau mische ich unterschiedlich viel Weiss.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-mischung-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 40**
 
 ### 41 · Welche Idee passt?
 
@@ -1514,7 +1516,7 @@ Zwei Kreise. Der Stern erreicht das Papier nicht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-spur-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 41**
 
 ### 42 · Welche Idee passt?
 
@@ -1550,7 +1552,7 @@ Eine gewellte Schnur hebt das Papier an. Ihre Spur wird sichtbar.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-vertiefung-blatt-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 42**
 
 ### 43 · Welche Idee passt?
 
@@ -1586,7 +1588,7 @@ Nach oben. So erreicht der Mond das Fenster.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-vertiefung-fenster-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 43**
 
 ### 44 · Welche Idee passt?
 
@@ -1622,7 +1624,7 @@ Sie läuft erst nach unten und biegt nach links ab.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-2-vertiefung-fluss-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 44**
 
 <a name="fach-technik"></a>
 
@@ -1662,7 +1664,7 @@ Vier. Jede Gruppe enthält genau einen weissen Streifen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-faden-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 45**
 
 ### 46 · Welche Idee passt?
 
@@ -1698,7 +1700,7 @@ Ich zeichne ihn ein. So sehe ich, ob er passt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-plan-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 46**
 
 ### 47 · Welche Idee passt?
 
@@ -1734,7 +1736,7 @@ Ein passender loser Deckel sitzt auf dem Rand. Man kann ihn abheben und zurücks
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-verbinden-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 47**
 
 ### 48 · Welche Idee passt?
 
@@ -1770,7 +1772,7 @@ An beiden Längsseiten. So kann die Kugel nicht so leicht seitlich wegrollen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-vertiefung-bahn-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 48**
 
 ### 49 · Welche Idee passt?
 
@@ -1806,7 +1808,7 @@ Ein saugfähiges Tuch. Es nimmt das Wasser in sich auf.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-vertiefung-dach-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 49**
 
 ### 50 · Welche Idee passt?
 
@@ -1842,7 +1844,7 @@ Ich lasse oben eine Öffnung. Dort schiebe ich die Karte hinein.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-2-vertiefung-tasche-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 50**
 
 <a name="fach-sport"></a>
 
@@ -1882,7 +1884,7 @@ Auf vier. Die Pause dauert zwei Schläge.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-muster-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 51**
 
 ### 52 · Welche Idee passt?
 
@@ -1918,7 +1920,7 @@ Ich gehe los. Die beiden Töne zusammen sind das Startzeichen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-signal-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 52**
 
 ### 53 · Welche Idee passt?
 
@@ -1954,7 +1956,7 @@ Kim. Jetzt ist der Stern bei Kim.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-vertiefung-fangen-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 53**
 
 ### 54 · Welche Idee passt?
 
@@ -1990,11 +1992,11 @@ Von der Halle über den Platz zum Tor. Die Reihenfolge kehrt sich um.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-vertiefung-platz-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 54**
 
 ### 55 · Welche Idee passt?
 
-Du klatschst zu jedem Trommelschlag genau einmal. Die Abstände zwischen den Schlägen werden grösser. Was ändert sich?
+Du klatschst zu jedem Trommelschlag genau einmal. Zwischen zwei Tönen liegt nun mehr Zeit. Was ändert sich?
 
 - **A**  Ich klatsche öfter.
 - **B**  Ich klatsche seltener.
@@ -2026,7 +2028,7 @@ Sie klatschen schneller. Zwischen den Schlägen bleibt weniger Zeit.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-vertiefung-trommel-v1
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 55**
 
 ### 56 · Stimmt das?
 
@@ -2062,6 +2064,6 @@ Sam zeigt vor und Mia macht nach.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-2-wechsel-v2
+[Zur Fächerwahl](#faecher) · **Heft 2 Frage 56**
 
 [Zurück zur Übersicht](lektionswahl.md)

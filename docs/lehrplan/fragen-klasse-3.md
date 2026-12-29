@@ -2,6 +2,8 @@
 
 [Alle Klassen](lektionswahl.md) · 68 Übungen · [In der App finden](lektionswahl.md#in-der-app)
 
+Du kannst jede Frage in der App öffnen. Gib in der Fragehilfe oder auf dem Hausaufgabenblatt «Heft 3 Frage 1» ein und ersetze die 1 am Schluss durch die Nummer deiner Frage. In der App kann die Reihenfolge der Antworten anders sein. Achte auf die Wörter.
+
 Wähle A oder B und sage, warum. Wenn du unsicher bist, öffne den Tipp. Sieh dir dann die Begründung an. Löse «Jetzt du» zuerst selbst. Du kannst erzählen, schreiben oder zeichnen.
 
 <a name="faecher"></a>
@@ -48,7 +50,7 @@ Von 352 Marken brauchst du 99. Wie viele bleiben?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-differenz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 1**
 
 ### 2 · Welche Idee passt?
 
@@ -84,7 +86,7 @@ Wie viel fehlt von 458 bis 700?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-ergänzen
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 2**
 
 ### 3 · Welche Idee passt?
 
@@ -120,7 +122,7 @@ Wie viel bekommst du bei 8 Franken 75 von 10 Franken zurück?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-geld
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 3**
 
 ### 4 · Welche Idee passt?
 
@@ -156,7 +158,7 @@ In 7 Reihen liegen je 6 Bilder. Wie viele Bilder sind es?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-reihen
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 4**
 
 ### 5 · Stimmt das?
 
@@ -192,7 +194,7 @@ Wie schreibst du vier Hunderter, sechs Zehner und keine Einer?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-summe
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 5**
 
 ### 6 · Welche Idee passt?
 
@@ -228,7 +230,7 @@ Welche Zahl ergibt mal 7 genau 56?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · ma-3-teilen
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 6**
 
 ### 7 · Welche Idee passt?
 
@@ -264,7 +266,7 @@ Ein Balken hat 9 Kästchen. Ein anderer ist 4 kürzer. Wie viele hat er?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-3-balken-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 7**
 
 ### 8 · Welche Idee passt?
 
@@ -300,7 +302,7 @@ Du gehst von einem Punkt 4 Schritte nach rechts und 2 nach oben. Wie viele Punkt
 
 </details>
 
-[Zur Fächerwahl](#faecher) · mathematik-3-raster-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 8**
 
 <a name="fach-deutsch"></a>
 
@@ -340,7 +342,7 @@ Zeichne einen Kreis. Erst dann hat die Fläche einen Rand.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-anleitung-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 9**
 
 ### 10 · Welche Idee passt?
 
@@ -376,7 +378,7 @@ Mia kommt näher. Die Worte «auf mich zu» zeigen, in welche Richtung sie geht.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-perspektive-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 10**
 
 ### 11 · Welche Idee passt?
 
@@ -412,7 +414,7 @@ Hoi Robin! In Luzern bin ich Schiff gefahren. Liebe Grüsse! Ort und Fahrt sind 
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-postkarte-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 11**
 
 ### 12 · Welche Idee passt?
 
@@ -448,7 +450,7 @@ Du liest ein Buch. Das Verb wechselt von «lese» zu «liest».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-verb-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 12**
 
 ### 13 · Welche Idee passt?
 
@@ -484,7 +486,7 @@ Ich sage Zü-ge. Vor dem e höre ich ein g, also schreibe ich Zug.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-verlaengern-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 13**
 
 ### 14 · Stimmt das?
 
@@ -520,7 +522,7 @@ Es ist ein Griff. Das Grundwort «Griff» steht am Ende.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · deutsch-3-wortbau-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 14**
 
 <a name="fach-englisch"></a>
 
@@ -562,7 +564,7 @@ Ich sage «a blue bag». Vor «bag» kommt «blue» für blau.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-farbe-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 15**
 
 ### 16 · Welche Idee passt?
 
@@ -598,7 +600,7 @@ Achte auf das Essen nach «I like».
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-food-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 16**
 
 ### 17 · Welche Idee passt?
 
@@ -634,7 +636,7 @@ Ein Fuchs verlässt die Spielgruppe am Mittag. Wie sagt er kurz Tschüss?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-gruss-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 17**
 
 ### 18 · Welche Idee passt?
 
@@ -670,7 +672,7 @@ Wie lautet der Auftrag für einmal springen und danach zweimal klatschen?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-move-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 18**
 
 ### 19 · Welche Idee passt?
 
@@ -706,7 +708,7 @@ Der Roboter heisst Zip. Wie antwortet er mit einem Satz?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-name-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 19**
 
 ### 20 · Welche Idee passt?
 
@@ -742,7 +744,7 @@ Einen Fisch und eine Ente. Das Wort «and» verbindet beide.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · englisch-3-tiere-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 20**
 
 <a name="fach-franzoesisch"></a>
 
@@ -784,7 +786,7 @@ Wie sagst du, dass du eine Katze und einen Vogel siehst?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-animaux-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 21**
 
 ### 22 · Welche Idee passt?
 
@@ -820,7 +822,7 @@ Wie bittest du die Puppe, Hand und Fuss zu zeigen?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-corps-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 22**
 
 ### 23 · Welche Idee passt?
 
@@ -856,7 +858,7 @@ Wie stellst du die Tante und den Onkel zusammen vor?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-familie-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 23**
 
 ### 24 · Welche Idee passt?
 
@@ -892,7 +894,7 @@ Eine grüne Tasche. «Sac» nennt das Ding und «vert» seine Farbe.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-farbe-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 24**
 
 ### 25 · Welche Idee passt?
 
@@ -928,7 +930,7 @@ Was sagst du beim Abschied, wenn du die Bäckerei verlässt?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-gruss-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 25**
 
 ### 26 · Welche Idee passt?
 
@@ -964,7 +966,7 @@ Eine Puppe sagt «Je m’appelle Lulu.» Welche Frage könnte davor stehen?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · franzoesisch-3-prenom-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 26**
 
 <a name="fach-nmg"></a>
 
@@ -1004,7 +1006,7 @@ Wer Rechnungen erstellt. Entscheidend ist die Tätigkeit am gemeinsamen Arbeitso
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-beruf-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 27**
 
 ### 28 · Stimmt das?
 
@@ -1040,7 +1042,7 @@ Ich stelle die Lampe rechts und den Schirm links vom Würfel auf.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-schatten-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 28**
 
 ### 29 · Welche Idee passt?
 
@@ -1076,7 +1078,7 @@ Traubensaft. Beim Pressen wird der Saft aus den Trauben gewonnen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-vertiefung-milch-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 29**
 
 ### 30 · Welche Idee passt?
 
@@ -1112,7 +1114,7 @@ Mit runden Löchern von 4 Millimetern Durchmesser. Nur die kleinen Kugeln passen
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-vertiefung-sand-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 30**
 
 ### 31 · Welche Idee passt?
 
@@ -1148,7 +1150,7 @@ Beim Turm. Dort treffen die Gassen zusammen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-vertiefung-schulweg-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 31**
 
 ### 32 · Welche Idee passt?
 
@@ -1184,7 +1186,7 @@ Erst eine, dann zwei, dann drei. Beim Bauen kommt jeweils eine Kugel dazu.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · nmg-3-zeit-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 32**
 
 <a name="fach-informatik"></a>
 
@@ -1224,7 +1226,7 @@ Keines. Bei jedem Auto fehlt eine Bedingung.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-filter-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 33**
 
 ### 34 · Stimmt das?
 
@@ -1260,7 +1262,7 @@ Zum Beispiel die Länge der geschriebenen Linien bei gleichem Druck und gleichem
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-quelle-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 34**
 
 ### 35 · Welche Idee passt?
 
@@ -1296,7 +1298,7 @@ Rot. Nach drei Farben beginnt die Folge wieder von vorn.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-schleife-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 35**
 
 ### 36 · Welche Idee passt?
 
@@ -1332,7 +1334,7 @@ Ja. Für den Klang brauche ich kein Bild der Glocke.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-vertiefung-datei-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 36**
 
 ### 37 · Welche Idee passt?
 
@@ -1368,7 +1370,7 @@ Weiter nach links. Das Schieben ändert nur den Ort.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-vertiefung-regel-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 37**
 
 ### 38 · Welche Idee passt?
 
@@ -1404,7 +1406,7 @@ Zum Beispiel, ob sie warm hält. Der Spruch weckt den Wunsch nach Mut.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · informatik-3-vertiefung-werbung-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 38**
 
 <a name="fach-bne"></a>
 
@@ -1444,7 +1446,7 @@ Erst 17 auslegen, die übrigen nach Bedarf nachlegen.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-buffet-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 39**
 
 ### 40 · Welche Idee passt?
 
@@ -1480,7 +1482,7 @@ Ein lichtdichter Vorhang trennt beide Bereiche. Das Licht stört das Schattenspi
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-platz-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 40**
 
 ### 41 · Welche Idee passt?
 
@@ -1516,7 +1518,7 @@ Drei Hüllen wiegen je 4 Gramm. Wie viel spart eine Hülle zu 9 Gramm?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-verpackung-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 41**
 
 ### 42 · Welche Idee passt?
 
@@ -1552,7 +1554,7 @@ Die Zeiten sind verschieden. Ich vergleiche beide während einer Minute.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-wasser-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 42**
 
 ### 43 · Welche Idee passt?
 
@@ -1588,7 +1590,7 @@ Auf einer Packung steht «Zehn köstliche Guetzli». Was ist Geschmackssache?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-werbung-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 43**
 
 ### 44 · Welche Idee passt?
 
@@ -1624,7 +1626,7 @@ Ich zeichne ein offenes Buch und einen Pfeil. Das Buch zeigt das Ziel, der Pfeil
 
 </details>
 
-[Zur Fächerwahl](#faecher) · bne-3-zeichen-zusatz
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 44**
 
 <a name="fach-musik"></a>
 
@@ -1664,7 +1666,7 @@ A B B A. Das Summen erhält wieder seinen ersten Buchstaben.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-form-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 45**
 
 ### 46 · Welche Idee passt?
 
@@ -1700,7 +1702,7 @@ Die Tonhöhe. Jeder neue Ton liegt höher.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-lautstaerke-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 46**
 
 ### 47 · Welche Idee passt?
 
@@ -1736,7 +1738,7 @@ Erst abwärts, dann waagrecht, dann abwärts. Nur die mittleren Töne sind gleic
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-melodie-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 47**
 
 ### 48 · Welche Idee passt?
 
@@ -1772,7 +1774,7 @@ Ich springe zwei Stufen nach oben. Die Weite bleibt gleich.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-vertiefung-antwort-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 48**
 
 ### 49 · Welche Idee passt?
 
@@ -1808,7 +1810,7 @@ Sie spielt in den Gesangspausen. Während der Frage bleibt sie still.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-vertiefung-begleitung-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 49**
 
 ### 50 · Welche Idee passt?
 
@@ -1844,7 +1846,7 @@ Dreimal, einmal für jede Strophe.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · musik-3-vertiefung-ruf-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 50**
 
 <a name="fach-gestalten"></a>
 
@@ -1884,7 +1886,7 @@ Nur den sichtbaren Teil. Die Linie des Bauchs endet am Topf.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-davor-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 51**
 
 ### 52 · Welche Idee passt?
 
@@ -1920,7 +1922,7 @@ Ich lege je einen Kreis an ein Ende des Streifens. Der freie Teil dazwischen ist
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-flaeche-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 52**
 
 ### 53 · Welche Idee passt?
 
@@ -1956,7 +1958,7 @@ Sechs Herzen. In jede Gruppe kommen zwei.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-muster-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 53**
 
 ### 54 · Welche Idee passt?
 
@@ -1992,7 +1994,7 @@ Schräg nach rechts oben. Auch dort zeigen sie vom Mittelpunkt weg.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-vertiefung-igel-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 54**
 
 ### 55 · Welche Idee passt?
 
@@ -2028,7 +2030,7 @@ Ich versetze die Schablone neben die erste Gruppe. Drei neue Kreise kommen dazu.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-vertiefung-schablone-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 55**
 
 ### 56 · Welche Idee passt?
 
@@ -2064,7 +2066,7 @@ Direkt von oben. So sehe ich die waagrechte Deckelfläche ganz.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · gestalten-3-vertiefung-spielzeug-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 56**
 
 <a name="fach-technik"></a>
 
@@ -2104,7 +2106,7 @@ Du brauchst 20 Zentimeter Umfang und 2 Zentimeter Überlappung. Wie lang soll de
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-messen-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 57**
 
 ### 58 · Stimmt das?
 
@@ -2140,7 +2142,7 @@ Ich schaue, wie tief sich die Mitte unter derselben Last nach unten biegt.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-modell-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 58**
 
 ### 59 · Welche Idee passt?
 
@@ -2176,7 +2178,7 @@ Je fünf Zentimeter. Viermal fünf ergibt zwanzig.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-vertiefung-bruecke-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 59**
 
 ### 60 · Welche Idee passt?
 
@@ -2212,7 +2214,7 @@ Für 25 Zentimeter fertige Länge legst du beide Enden je zwei Zentimeter um. Wi
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-vertiefung-saum-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 60**
 
 ### 61 · Welche Idee passt?
 
@@ -2248,7 +2250,7 @@ Oben. Die geraden Plätze liegen dann alle oben.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-vertiefung-webrahmen-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 61**
 
 ### 62 · Welche Idee passt?
 
@@ -2284,7 +2286,7 @@ Der Querfaden liegt darüber. Die zweite Reihe kehrt jeden Platz um.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · technik-3-weben-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 62**
 
 <a name="fach-sport"></a>
 
@@ -2324,7 +2326,7 @@ Der Brunnen. Was eben noch rechts war, liegt nach der halben Drehung links.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-bogen-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 63**
 
 ### 64 · Welche Idee passt?
 
@@ -2360,7 +2362,7 @@ Wie viele Punkte bringen ein Ring und zwei Treffer in der Mitte?
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-spielregel-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 64**
 
 ### 65 · Stimmt das?
 
@@ -2396,7 +2398,7 @@ Ich setze mein Kreuz in die Mitte des Feldes. Dort darf der Stab wechseln.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-staffel-v2
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 65**
 
 ### 66 · Welche Idee passt?
 
@@ -2432,7 +2434,7 @@ Ich erwähne das runde Fenster über dem Tor. Das Tor allein reicht zur Untersch
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-vertiefung-foto-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 66**
 
 ### 67 · Welche Idee passt?
 
@@ -2468,7 +2470,7 @@ Nein. Beim zweiten Aufprall ist es bereits ein Kontakt zu viel.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-vertiefung-pass-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 67**
 
 ### 68 · Welche Idee passt?
 
@@ -2504,6 +2506,6 @@ Beim blauen Tuch. Grün bedeutet hier den Wechsel.
 
 </details>
 
-[Zur Fächerwahl](#faecher) · sport-3-vertiefung-stab-v1
+[Zur Fächerwahl](#faecher) · **Heft 3 Frage 68**
 
 [Zurück zur Übersicht](lektionswahl.md)
