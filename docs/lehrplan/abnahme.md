@@ -1,5 +1,13 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
+
+[Prüfverfahren](ablagewechsel.md) · [Messwerte](ablagewechsel-1745ed6.json)
+
+Der [erste Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52610738846/job/162800005025) und die [verschärfte Wiederholung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52611668559/job/162803207486) betreffen dieselben 10’248 synthetischen Lernstände. Das Vorgängerpaket legte die Dateien an. Das neue Paket öffnete Kopien, führte die Aufgaben fort und las die gespeicherten Antworten über eine neue Speicherinstanz wieder ein. Die früheren Berichte blieben erhalten. Bei 10’248 zusätzlichen falschen Eingaben im Arbeitsspeicher stimmten Frage, Denkanstoss, nächster Schritt und Erklärung mit den aktuellen Druckheften überein. Die 48 Profilprüfungen liefen unter Linux mit temporären Dateien.
+
+Sobald ein Ereignis der dritten Fragefassung gespeichert ist, kann das getestete Vorgängerpaket dieses Heft nicht mehr öffnen. Beim Leseversuch blieben die Dateien unverändert. Ein unlesbares Heft kann zu einer anderen Version oder einem anderen Profil gehören. Nicht als Reparatur löschen. Die Bewertung von Kriterium 9 bleibt offen.
+
 ## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
 
 [Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](fassungen-1745ed6.md) · [Antwortberichte](archivvergleich-1745ed6.json) · [Prüfplan](ipadfolgen-1745ed6.json)
@@ -24,7 +32,7 @@ Für den [Quellstand 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m
 | 6 · Darstellung | [Elf Testgruppen](ipadfolgen-1745ed6.json) und Auswertung nachgebildeter Ergebnisse geprüft | Unabhängiger Bildschirmabgleich am Kandidaten und Abweisung gezielter Änderungen |
 | 7 · Handschrift | Öffentliche Strichproben mit künstlichen Eingaben in der Entwicklungsprüfung | Verdeckte Testgruppen und statistische Grenzen je Gruppe einschliesslich der nativen Messung |
 | 8 · Zugänglichkeit | Quelltexte und Zuordnung der Sprachstücke im Paket geprüft | [VoiceOver, Fokusfolge, Schriftgrösse, Sprachwechsel und Unterbrechungen](geraetecheck.md) auf allen Lernwegen und ohne offene Auditfehler |
-| 9 · Daten | [Vergleich alter Berichte](archivvergleich-1745ed6.json) und lokale Speicherung zweier Musikfragen mit unterschiedlichem Wortlaut | Offline-Start, Migration, Wiederherstellung, Schlüsselbund und überprüfte Löschung auf dem Gerät |
+| 9 · Daten | [Vergleich alter Berichte](archivvergleich-1745ed6.json), [10’248 fortgesetzte Hefte und 48 Profilprüfungen](ablagewechsel.md) am Swift-Paket | Offline-Start, Versionswechsel, Wiederherstellung, Schlüsselbund und überprüfte Löschung auf dem Gerät |
 | 10 · Kinderbereich | [Datenwege](../datenschutz/lernreise.md) und [Rechteverzeichnis](../rechteverzeichnis.md) vorhanden | Prüfung der geänderten Texte, der Datenflüsse, des Elternbereichs und der Vorgaben für Kinder |
 | 11 · Unabhängiges Urteil | [Bisherige Befunde](../red-team-register.md) bleiben nachlesbar. | Unabhängiger Abschluss ohne offene hohe oder kritische Befunde für diesen Stand |
 | 12 · Belegstatus | [8’430 Feldbezüge](antwortbelege-1745ed6.json) und [27’675 Swift-Textstellen](swifttexte-1745ed6.json) mit offenen Eignungsfragen. Die Verzeichnisse überschneiden sich. | Jede sichtbare, gesprochene und exportierte Aussage mit ihrem zulässigen Geltungsbereich abgleichen |

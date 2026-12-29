@@ -1,0 +1,85 @@
+{
+  "schema": "chnobel-ablagewechsel-1",
+  "produkt": "1745ed62fa5bda15cb2a15aaa77a34c627f2604c",
+  "vorgänger": "c9b592598ed822718c3f5cb14006d948d3906296",
+  "druckvorlageAlt": "8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c",
+  "diagnosen": [
+    {
+      "werkzeuge": "d3b813db07620171382b7ce13faa75e7d863a41d",
+      "workflow": "781a099c1a12eafa6a1ae624528998d7b0bb2927",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52610738846",
+      "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52610738846/job/162800005025",
+      "ende": "2026-12-29T20:51:47Z",
+      "werkzeugtests": 8,
+      "gegenproben": 0,
+      "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e",
+      "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3"
+    },
+    {
+      "werkzeuge": "14c6d883f6521279e6a2ad0bee15a0b2f341d788",
+      "workflow": "3829f41887fc8f6968303d4fa71f7c2a4d99048b",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52611668559",
+      "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52611668559/job/162803207486",
+      "ende": "2026-12-29T20:57:19Z",
+      "werkzeugtests": 15,
+      "gegenproben": 10248,
+      "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e",
+      "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3"
+    }
+  ],
+  "ergebnis": {
+    "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3",
+    "fälle": 10248,
+    "gegenproben": 10248,
+    "geänderteZuordnungen": 14,
+    "klassen": {
+      "BE/1": 948,
+      "BE/2": 888,
+      "BE/3": 788,
+      "BE/4": 792,
+      "BE/5": 904,
+      "BE/6": 804,
+      "LU/1": 948,
+      "LU/2": 888,
+      "LU/3": 792,
+      "LU/4": 788,
+      "LU/5": 904,
+      "LU/6": 804
+    },
+    "kombinationen": {
+      "zurFrage-abgegeben": 2562,
+      "zurFrage-offen": 2562,
+      "zurFrageV2-abgegeben": 2562,
+      "zurFrageV2-offen": 2562
+    },
+    "plan": "7ec6aa98b6dbf9c7db3eb9ed92cbdf17b57a1e1ef345dba70619b475a042f894",
+    "profile": {
+      "hase": 3416,
+      "original": 3416,
+      "vogel": 3416
+    },
+    "profilprüfungen": {
+      "Beschädigung": 10,
+      "Fenster": 9,
+      "Geschwister": 7,
+      "Rücksetzen": 10,
+      "Veraltet": 7,
+      "Wiederöffnen": 5
+    },
+    "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e"
+  },
+  "grenzen": [
+    "Zwei Linux-Pakete, synthetische Profile und getrennte Prozesse",
+    "Die alte Version kann das ergänzte Heft nicht mehr öffnen. Ihre Ablehnung liess die Datei unverändert.",
+    "Die falsche zweite Eingabe ist eine Gegenprobe im Arbeitsspeicher. Nur die passende zweite Antwort wurde gespeichert.",
+    "Keine Prüfung eines iPad-Updates, des Schlüsselbunds, von SwiftData oder realer Lernergebnisse",
+    "Keine unabhängige Abnahme oder Verteilung"
+  ],
+  "rekonstruktion": {
+    "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3",
+    "plan": "7ec6aa98b6dbf9c7db3eb9ed92cbdf17b57a1e1ef345dba70619b475a042f894",
+    "schritteFortgesetzt": 110804,
+    "schritteVorher": 54928,
+    "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e"
+  }
+}

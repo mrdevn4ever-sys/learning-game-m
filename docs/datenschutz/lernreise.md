@@ -2,6 +2,12 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
+
+Die [Übernahmeprobe](../lehrplan/ablagewechsel.md) verwendete getrennte Ordner mit synthetischen Ausgangsdateien und Kopien. Beim erneuten Öffnen zählt für den Wortlaut der erste Aufruf der Frage im jeweiligen Versuch. Der neue Versuch speichert die aktuelle Fragefassung. In den geprüften Antwortschritten stehen Auswahlindex, erkannte Wortposition oder Zahlenkategorie. Die Testdateien und ihre einzelnen Berichte blieben im temporären Lauf. Der gespeicherte Prüfstand im Projekt enthält Summen, Fallzahlen und Verweise.
+
+Sobald ein Ereignis der dritten Fragefassung gespeichert ist, kann das getestete Vorgängerpaket dieses Heft nicht mehr öffnen. Beim Leseversuch blieben die Dateien unverändert. Ein unlesbares Heft kann zu einer anderen Version oder einem anderen Profil gehören. Nicht als Reparatur löschen. Die 48 Prüfungen der Profildaten liefen mit einer nachgebildeten Unterbrechung. Aussagen zum Schlüsselbund, zum Schutz gesperrter Geräte oder zum vollständigen Entfernen des realen Profils erfordern die iPad-Prüfung.
+
 ## Hörvergleiche und eigene Varianten · aae6cf5
 
 Der [Hördetektiv](../lehrplan/klangvergleich.md) erzeugt beide kurzen Folgen lokal aus dem Motiv. Die Wahl eines der vier Plätze und das Aufklappen der Zeichen liegen im Zustand der Ansicht. Es gibt dafür keinen neuen Journalvorgang, keinen Eintrag im Elternbericht und keine Aufnahme. Die eigentliche Rasterwahl, die Zeichenhilfe der Hauptaufgabe und die gespeicherte Variante bleiben wie unten beschrieben. Hinweise zur Variante werden bei der Anzeige neu abgeleitet. Die Ausgabe über Systemstimme und Lautsprecher muss am Gerät geprüft werden.

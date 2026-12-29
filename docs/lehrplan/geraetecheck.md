@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
+
+[Vorprüfung unter Linux](ablagewechsel.md) · [Betroffene Aufgaben](fassungen-1745ed6.md)
+
+Diese Geräteschritte sind offen. Nur dafür angelegte Testprofile verwenden. Keine echte Lernreise ersetzen oder löschen.
+
+1. In der früheren Testversion c9b5925 die Musikfrage MU.1.B.1.2b im ersten Profil aufrufen und zum Auftrag zurückgehen. Im zweiten Profil die Frage beantworten. Im dritten Profil einen eigenen Stand anlegen. Wortlaut, Profil, Klasse und bisherigen Bericht festhalten.
+2. Auf demselben Gerät mit identischer App- und Teamkennung und unverändertem Datencontainer auf 1745ed6 aktualisieren. Offline starten. Je Profil prüfen, ob Aufgabe, Versuchszahl und Hilfen erhalten sind. Ersten Versuch fortsetzen und den alten Wortlaut mit der Ausgangsversion vergleichen.
+3. Einen neuen Versuch beginnen. Die neue Frage mit dem Druckheft abgleichen. Die andere Antwort eingeben, alle Hilfen lesen und mit VoiceOver anhören. Nach einem Neustart beide Belege und die Kennzeichnung im Elternbericht kontrollieren.
+4. Zwei Fenster aus demselben Stand starten. Abweichende Antworten nacheinander speichern. Das zweite Fenster muss einen Konflikt melden und nach erneutem Laden den gültigen Stand zeigen. Gerät sperren, entsperren und prüfen, dass keine fremden Profildaten sichtbar sind.
+5. Bei einem separaten Wegwerfprofil die Erwachsenenbestätigung abbrechen. Prüfen, dass nichts gelöscht wurde. Anschliessend kontrolliert das Testprofil zurücksetzen. Schlüsselbund, SwiftData, lokale Dateien und die unveränderten beiden anderen Profile prüfen. Ein altes Fenster darf den zurückgesetzten Stand nicht wiederherstellen.
+
+Sobald ein Ereignis der dritten Fragefassung gespeichert ist, kann das getestete Vorgängerpaket dieses Heft nicht mehr öffnen. Beim Leseversuch blieben die Dateien unverändert. Ein unlesbares Heft kann zu einer anderen Version oder einem anderen Profil gehören. Nicht als Reparatur löschen.
+
 ## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
 
 [Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](fassungen-1745ed6.md) · [Antwortberichte](archivvergleich-1745ed6.json) · [Prüfplan](ipadfolgen-1745ed6.json)

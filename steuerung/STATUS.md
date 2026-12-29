@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
+
+[Speicherprüfung für 1745ed6](../docs/lehrplan/ablagewechsel.md)
+
+Der [erste Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52610738846/job/162800005025) und die [verschärfte Wiederholung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52611668559/job/162803207486) betreffen dieselben 10’248 synthetischen Lernstände. Das Vorgängerpaket legte die Dateien an. Das neue Paket öffnete Kopien, führte die Aufgaben fort und las die gespeicherten Antworten über eine neue Speicherinstanz wieder ein. Die früheren Berichte blieben erhalten. Bei 10’248 zusätzlichen falschen Eingaben im Arbeitsspeicher stimmten Frage, Denkanstoss, nächster Schritt und Erklärung mit den aktuellen Druckheften überein. Die 48 Kontrollen für Fenster, Rücksetzen und Profiltrennung bestanden in beiden Läufen.
+
+Am 29. Dezember 2026 um 20:57 Uhr UTC waren der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 bei GitHub vorgemerkt. Es gab noch keine Jobs für die beiden Aufträge. Ausstehend bleiben unter anderem die Datenprüfung am iPad, der unabhängige Abgleich, die vier Pflichtprüfungen samt externer Revisionsbindung, die Apple-Signierung und die bestätigte Verarbeitung in App Store Connect. Kein Upload und keine Verteilung.
+
 ## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
 
 [Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](../docs/lehrplan/fassungen-1745ed6.md) · [Antwortberichte](../docs/lehrplan/archivvergleich-1745ed6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-1745ed6.json)

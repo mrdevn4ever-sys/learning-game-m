@@ -1,5 +1,13 @@
 # Blocker
 
+## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
+
+[Speicherprüfung für 1745ed6](../docs/lehrplan/ablagewechsel.md)
+
+Sobald ein Ereignis der dritten Fragefassung gespeichert ist, kann das getestete Vorgängerpaket dieses Heft nicht mehr öffnen. Beim Leseversuch blieben die Dateien unverändert. Ein unlesbares Heft kann zu einer anderen Version oder einem anderen Profil gehören. Nicht als Reparatur löschen. Das Update mit Schlüsselbund und Dateischutz auf dem Gerät bleibt offen.
+
+Am 29. Dezember 2026 um 20:57 Uhr UTC waren der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 bei GitHub vorgemerkt. Es gab noch keine Jobs für die beiden Aufträge. Ausstehend bleiben unter anderem die Datenprüfung am iPad, der unabhängige Abgleich, die vier Pflichtprüfungen samt externer Revisionsbindung, die Apple-Signierung und die bestätigte Verarbeitung in App Store Connect. Kein Upload und keine Verteilung.
+
 ## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
 
 [Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](../docs/lehrplan/fassungen-1745ed6.md) · [Antwortberichte](../docs/lehrplan/archivvergleich-1745ed6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-1745ed6.json)
