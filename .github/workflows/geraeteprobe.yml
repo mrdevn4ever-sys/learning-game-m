@@ -1,0 +1,35 @@
+name: Chnobel · Praxiskarten und verdeckte Antworten
+on:
+  push:
+    branches: [ci/lernplan-praxis-158a]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '020f13e17ad718caa030cdc07f3ca7c2ed63c90a'
+  STAND: '020f13e17ad718caa030cdc07f3ca7c2ed63c90a'
+jobs:
+  inventar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '020f13e17ad718caa030cdc07f3ca7c2ed63c90a'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Karte, Hefte, verdeckte Lösungen und beide Kantone
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test "$(git rev-parse HEAD:produkt)" = 'e700515c4d5298bcf65487ea29e024f0485733ea'
+          python -I -B steuerung/werkzeuge/lernreise/stationsabgleich/praxis.py . | tee "$RUNNER_TEMP/ergebnis"
+          grep -Fx 'PRAXISHEFT-V1 24 264 336' "$RUNNER_TEMP/ergebnis"
+          test -z "$(git status --porcelain)"
