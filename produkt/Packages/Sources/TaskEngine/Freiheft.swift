@@ -93,13 +93,17 @@ public struct Freiheft: Sendable, Equatable {
             abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhinweis || formhilfe || eindruck == .unsicher
         }
 
-        public var text: String {
+        public var text: String { beschreibung(mitNachtrag: true) }
+
+        // Die offene Ansicht zeigt später angeforderte Hilfen sofort.
+        // Der Export behält den Stand der bestätigten Abgabe.
+        private func beschreibung(mitNachtrag: Bool) -> String {
             var sätze = [String]()
             if schonBearbeitet { sätze.append("Die Aufgabe war schon einmal offen.") }
             for (i, a) in abgaben.enumerated() {
                 sätze.append((i == 0 ? "Erster Versuch · " : "Nach dem Prüfhinweis · ") + a.beschreibung)
             }
-            if let nachtrag { sätze.append(nachtrag) }
+            if mitNachtrag, let nachtrag { sätze.append(nachtrag) }
             if darfNachfragen { sätze.append("Die zweite Eingabe ist noch offen.") }
             if !klärung.blätter.isEmpty {
                 sätze.append("Die Rückfragen zählen getrennt von der Kurzantwort.")
@@ -129,7 +133,7 @@ public struct Freiheft: Sendable, Equatable {
 
         public var bericht: String {
             var zeilen = ["Kurzaufgabe ohne Auswahl · \(id.ort.rawValue) · \(frage.klasse). Klasse · \(frage.fach.titel) · \(frage.titel)",
-                          frage.frage, text]
+                          frage.frage, beschreibung(mitNachtrag: false)]
             if !abgaben.isEmpty {
                 zeilen.append("Die Angaben beim Versuch beschreiben die Hilfen bis zu dieser Abgabe. Ein Vorlesewunsch belegt kein Zuhören.")
             }

@@ -213,7 +213,8 @@ struct ZielverlaufTests {
         }
         let k = try #require(h.freiheft.letztes(z, ort: .luzern))
         let text = try #require(k.nachtrag)
-        #expect(k.abgaben.first?.ohneHilfe == true && k.bericht.contains(text))
+        #expect(k.abgaben.first?.ohneHilfe == true && k.text.contains(text))
+        #expect(!k.bericht.contains(text) && !h.bericht().contains(text))
         #expect(text.contains("Tipp geöffnet") && text.contains("Vorlesen angefragt"))
         let stand = try zeile(h)
         #expect(stand.einträge.first?.hilfen.contains(text) == true)

@@ -110,7 +110,7 @@ public struct Kapitelnotiz: Sendable, Equatable {
             if beispiel { teile.append("Beispiel") }
             if mitgelesen { teile.append("Lesefassung") }
             let seite = teile.isEmpty ? "Erste Aufgabe · Kein Tipp, Beispiel oder Lesetext geöffnet." :
-                "Erste Aufgabe · " + teile.joined(separator: ", ")
+                "Auf dieser Seite geöffnet · " + teile.joined(separator: ", ") + " (erste Aufgabe)."
             let andere = folgehilfe.map { "Neue Frage · Geöffnet bis zur Stufe «" + $0.text + "»." }
             return [seite, ton?.text, andere].compactMap { $0 }.joined(separator: " ")
         }
