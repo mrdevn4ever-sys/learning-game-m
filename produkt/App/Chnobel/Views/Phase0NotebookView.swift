@@ -1,5 +1,6 @@
 import EvidenceKit
 import SwiftUI
+import TaskEngine
 
 @MainActor
 struct Phase0RootView: View {
@@ -63,6 +64,7 @@ struct Phase0RootView: View {
 struct Phase0NotebookView:View {
     @Bindable var session:Phase0Session
     @State private var confirmRestart = false
+    @Environment(\.colorScheme) private var farben
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
     @ScaledMetric(relativeTo: .title) private var tokenSize: CGFloat = 48
@@ -120,7 +122,15 @@ struct Phase0NotebookView:View {
         let cellSize = max(48, tokenSize)
         ScrollView {
             VStack(alignment:.leading,spacing:18) {
-                Text("Wie viel ist 8 + 7?").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                HStack(spacing: 12) {
+                    Text("Wie viel ist 8 + 7?")
+                        .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    if session.canEdit {
+                        Heftbildtaste(weg: .rechnen, erlaubt: !confirmRestart)
+                    }
+                }
                 Text("Wähle Plättchen aus einem Feld. Tippe dann auf den Knopf im Zielfeld. Du kannst auch direkt eine Zahl eingeben.")
                     .font(.title3)
                 Text("Die Handschrifterkennung ist ausgeschaltet.").font(.footnote).foregroundStyle(.secondary)
@@ -153,7 +163,7 @@ struct Phase0NotebookView:View {
                                 }
                             }
                             Button { session.place(zone) } label: {
-                                Text(destination)
+                                Label(destination, systemImage: "tray.and.arrow.down")
                                     .fixedSize(horizontal: false, vertical: true)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                                     .contentShape(Rectangle())
@@ -165,9 +175,9 @@ struct Phase0NotebookView:View {
                     }
                 }
                 row {
-                    Button("Hinweis") { session.help() }.accessibilityIdentifier("phase0-help")
-                    Button("App zeigt vor") { session.demo() }.disabled(!session.canDemonstrate).accessibilityIdentifier("phase0-demo")
-                    Button("Rückgängig") { session.undo() }.disabled(session.activeMoves.isEmpty).accessibilityIdentifier("phase0-undo")
+                    Button("Hinweis", systemImage: "lightbulb.fill") { session.help() }.accessibilityIdentifier("phase0-help")
+                    Button("App zeigt vor", systemImage: "eye.fill") { session.demo() }.disabled(!session.canDemonstrate).accessibilityIdentifier("phase0-demo")
+                    Button("Rückgängig", systemImage: "arrow.uturn.backward") { session.undo() }.disabled(session.activeMoves.isEmpty).accessibilityIdentifier("phase0-undo")
                 }.buttonStyle(.bordered).disabled(!session.canEdit)
                 if let text=session.visibleHelp { Text(text).accessibilityIdentifier("phase0-help-text").accessibilityLabel(text) }
                 #if DEBUG
@@ -184,11 +194,13 @@ struct Phase0NotebookView:View {
                     .font(.title2).accessibilityIdentifier("phase0-draft")
                 ziffernblock
                 row {
-                    Button("Eingabe leeren") { session.clear() }.accessibilityIdentifier("phase0-clear")
-                    Button("Zahl übernehmen") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
-                    Button("Versuch abgeben") { session.finish() }.disabled(!session.draft.isEmpty || session.events.count == 1).accessibilityIdentifier("phase0-finish")
-                    Button("Abbrechen") { session.finish(aborted:true) }.accessibilityIdentifier("phase0-abort")
-                }.buttonStyle(.borderedProminent).disabled(!session.canEdit)
+                    Button("Eingabe leeren", systemImage: "delete.left") { session.clear() }.accessibilityIdentifier("phase0-clear")
+                    Button("Zahl übernehmen", systemImage: "square.and.arrow.down") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
+                    Button("Versuch abgeben", systemImage: "flag.fill") { session.finish() }.disabled(!session.draft.isEmpty || session.events.count == 1).accessibilityIdentifier("phase0-finish")
+                    Button("Abbrechen", systemImage: "xmark.circle") { session.finish(aborted:true) }.accessibilityIdentifier("phase0-abort")
+                }.buttonStyle(.borderedProminent)
+                    .tint(Color(red: 0.025, green: 0.37, blue: 0.40))
+                    .disabled(!session.canEdit)
                 if session.canEdit && !session.draft.isEmpty {
                     Text("Wähle «Zahl übernehmen», bevor du abgibst.").font(.callout)
                 }
@@ -208,7 +220,7 @@ struct Phase0NotebookView:View {
                 }
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background(.background, in: RoundedRectangle(cornerRadius: 22))
-                Button("Neuer Versuch") {
+                Button("Neuer Versuch", systemImage: "arrow.clockwise") {
                     if session.canEdit && (!session.draft.isEmpty || session.events.count > 1) {
                         confirmRestart = true
                     } else { session.newAttempt() }
@@ -256,7 +268,7 @@ struct Phase0NotebookView:View {
             }.frame(maxWidth: 980).padding(24).controlSize(.large).fontDesign(.rounded)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .tint(.teal)
+        .tint(farben == .dark ? Color.teal : Color(red: 0.025, green: 0.40, blue: 0.43))
 
     }
 }

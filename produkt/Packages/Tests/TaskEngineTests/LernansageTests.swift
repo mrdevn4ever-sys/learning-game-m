@@ -111,4 +111,95 @@ struct LernansageTests {
         }
         #expect(alle == 36)
     }
+
+    @Test func startansageTrenntSeiteUndProfilwechsel() {
+        let basis = Heftanleitung.start(weiter: false, geschützt: false).bilder
+        for weiter in [true, false] {
+            for schutz in [true, false] {
+                let b = Heftanleitung.start(weiter: weiter, geschützt: schutz).bilder
+                #expect(b.count == 8)
+                #expect(b.first?.satz.contains("letzten Seite") == weiter)
+                #expect(b.last?.satz.contains("erwachsene Person") == schutz)
+                #expect(b.map(\.id) == basis.map(\.id))
+                #expect(b.dropFirst().dropLast().elementsEqual(basis.dropFirst().dropLast()))
+                #expect(!b.contains { $0.satz.contains("Fuchs") || $0.satz.contains("Hase") || $0.satz.contains("Vogel") })
+            }
+        }
+    }
+
+    @Test func bildanleitungOhneLoesungOderRichtung() {
+        let b = Heftanleitung.rechnen.bilder
+        #expect(b.map(\.id) == ["frage", "waehlen", "legen", "zurueck", "eingabe", "uebernehmen", "abgabe", "tipp", "vormachen"])
+        #expect(b.first?.satz == "Wie viel ist acht plus sieben? Du kannst Plättchen legen oder eine Zahl eintippen.")
+        let text = b.map(\.satz).joined(separator: " ").lowercased()
+        for wort in ["zwei", "zehn", "fünf", "verdopp", "ergänz", "von b", "feld a", "feld b", "links", "rechts", "richtig", "falsch"] {
+            #expect(!text.contains(wort))
+        }
+        #expect(!text.contains { $0.isNumber })
+        #expect(b[1].symbole == ["circle.fill", "hand.tap", "checkmark.circle.fill"])
+        #expect(b[2].symbole == ["checkmark.circle.fill", "tray.and.arrow.down"])
+        #expect(b[5].symbole != b[6].symbole)
+    }
+
+    @Test func eineBildzeileProBedienhandlung() {
+        let wege: [Heftanleitung] = [.start(weiter: true, geschützt: true), .rechnen]
+        for weg in wege {
+            let bilder = weg.bilder
+            #expect(!bilder.isEmpty)
+            #expect(Set(bilder.map(\.id)).count == bilder.count)
+            #expect(Set(bilder.map(\.satz)).count == bilder.count)
+            for bild in bilder {
+                #expect((1...3).contains(bild.symbole.count))
+                #expect(!bild.symbole.contains(""))
+                #expect((1...115).contains(bild.satz.count))
+            }
+        }
+    }
+
+    @Test func spaeterTonNachStoppOderNeustartBleibtStill() throws {
+        let b = Heftanleitung.rechnen.bilder
+        for alt in b {
+            for neu in b {
+                var w = Heftwiedergabe()
+                w.wählen(alt)
+                let a = try #require(w.auftrag)
+                w.stoppen()
+                #expect((w.melde(.spielt, für: a)) == false)
+                w.wählen(neu)
+                let n = try #require(w.auftrag)
+                #expect(a != n)
+                #expect((w.melde(.stumm, für: a)) == false)
+                #expect((w.melde(.fehler, für: a)) == false)
+                #expect((w.melde(.spielt, für: a)) == false)
+                #expect(w.auftrag?.bild == neu)
+                #expect((w.melde(.spielt, für: n)) == true)
+                #expect((w.melde(.ruhe, für: a)) == false)
+                #expect(w.stand == .spielt)
+                #expect((w.melde(.ruhe, für: n)) == true)
+                #expect(w.stand == .ruhe)
+                #expect(w.auftrag == nil)
+            }
+        }
+    }
+
+    @Test func fehlerUndFehlendeStimmeErlaubenNeuenVersuch() throws {
+        var w = Heftwiedergabe()
+        let bild = Heftanleitung.start(weiter: false, geschützt: false).bilder[0]
+        for stand in [Heftwiedergabe.Stand.stumm, .fehler] {
+            w.wählen(bild)
+            let a = try #require(w.auftrag)
+            #expect((w.melde(.ruhe, für: a)) == false)
+            #expect((w.melde(stand, für: a)) == true)
+            #expect(w.auftrag == nil)
+            #expect(w.stand == stand)
+            #expect((w.melde(.spielt, für: a)) == false)
+            w.wählen(bild)
+            let neu = try #require(w.auftrag)
+            #expect((w.melde(.spielt, für: neu)) == true)
+            #expect((w.melde(.fehler, für: neu)) == false)
+            w.stoppen()
+            #expect(w.stand == .ruhe)
+            #expect((w.melde(.ruhe, für: neu)) == false)
+        }
+    }
 }

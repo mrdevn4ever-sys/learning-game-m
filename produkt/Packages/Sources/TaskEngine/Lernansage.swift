@@ -119,3 +119,99 @@ public enum Lernansage {
         return s.trimmingCharacters(in: .whitespaces)
     }
 }
+
+/// Die Anleitung kennt nur feste Bedienhandlungen. Sie bekommt weder
+/// Zahlen aus einem Versuch noch Ereignisse, Antworten oder ein Profil.
+public enum Heftanleitung: Equatable, Sendable {
+    case start(weiter: Bool, geschützt: Bool)
+    case rechnen
+
+    public struct Bild: Equatable, Sendable, Identifiable {
+        public let id: String
+        public let symbole: [String]
+        public let satz: String
+
+        fileprivate init(_ id: String, _ symbole: [String], _ satz: String) {
+            self.id = id
+            self.symbole = symbole
+            self.satz = satz
+        }
+    }
+
+    public var bilder: [Bild] {
+        switch self {
+        case .start(let weiter, let geschützt):
+            return [
+                Bild("anfang", ["arrow.right.circle.fill"], weiter
+                    ? "Der Pfeil im Kreis bringt dich zu deiner letzten Seite."
+                    : "Mit dem Pfeil im Kreis kommst du zum Rechnen."),
+                Bild("reise", ["tram.fill", "ferry.fill"], "Möchtest du mit dem Zug oder mit dem Schiff fahren? Tippe auf dein Bild."),
+                Bild("faecher", ["map.fill"], "Tippe auf die Landkarte. Dort findest du deine Fächer."),
+                Bild("rechnen", ["circle.grid.3x3.fill"], "Mit den Punkten kannst du rechnen."),
+                Bild("lesen", ["book.fill"], "Mit dem offenen Buch kannst du Laute und Wörter entdecken."),
+                Bild("gruss", ["hand.wave.fill"], "Mit der Hand kannst du einen Gruss erfinden."),
+                Bild("schreiben", ["pencil.tip"], "Beim Stift kannst du schreiben und zeichnen."),
+                Bild("tier", ["person.crop.circle"], geschützt
+                    ? "Willst du dein Tier wechseln? Tippe auf das Tier und hol eine erwachsene Person dazu."
+                    : "Tippe auf dein Tier, wenn du ein anderes wählen möchtest.")
+            ]
+        case .rechnen:
+            return [
+                Bild("frage", ["plus"], "Wie viel ist acht plus sieben? Du kannst Plättchen legen oder eine Zahl eintippen."),
+                Bild("waehlen", ["circle.fill", "hand.tap", "checkmark.circle.fill"],
+                     "Tippe auf ein Plättchen. Ein Häkchen zeigt deine Wahl. Tippe noch einmal, um sie aufzuheben."),
+                Bild("legen", ["checkmark.circle.fill", "tray.and.arrow.down"],
+                     "Wähle Plättchen aus demselben Feld. Tippe dann auf die Schale im anderen Feld, wo sie hin sollen."),
+                Bild("zurueck", ["arrow.uturn.backward"], "Der gebogene Pfeil nimmt den letzten Zug zurück."),
+                Bild("eingabe", ["number", "delete.left"], "Tippe deine Zahl unten ein. Die Löschtaste leert die ganze Eingabe."),
+                Bild("uebernehmen", ["square.and.arrow.down"], "Tippe auf den Pfeil im Kästchen, um deine Zahl zu übernehmen."),
+                Bild("abgabe", ["flag.fill"], "Du bist fertig? Mit der Fahne gibst du deinen Versuch ab."),
+                Bild("tipp", ["lightbulb.fill"], "Tippe auf die Glühbirne, wenn du einen Hinweis möchtest."),
+                Bild("vormachen", ["eye.fill"], "Beim Auge kann dir die App etwas vorzeigen.")
+            ]
+        }
+    }
+}
+
+/// Ein Auftrag gilt nur bis zum nächsten Tippen oder Verlassen. Selbst
+/// ein später Rückruf zum selben Bild darf keine neue Ansage verändern.
+public struct Heftwiedergabe: Sendable {
+    public struct Auftrag: Equatable, Sendable {
+        public let bild: Heftanleitung.Bild
+        fileprivate let id = UUID()
+        fileprivate init(_ bild: Heftanleitung.Bild) { self.bild = bild }
+    }
+
+    public enum Stand: Sendable, Equatable {
+        case ruhe, sucht, spielt, stumm, fehler
+    }
+
+    public private(set) var stand: Stand = .ruhe
+    public private(set) var auftrag: Auftrag?
+    public init() {}
+
+    public mutating func wählen(_ bild: Heftanleitung.Bild) {
+        auftrag = Auftrag(bild)
+        stand = .sucht
+    }
+
+    @discardableResult
+    public mutating func melde(_ neu: Stand, für a: Auftrag) -> Bool {
+        guard auftrag == a else { return false }
+        switch (stand, neu) {
+        case (.sucht, .spielt):
+            stand = neu
+        case (.sucht, .stumm), (.sucht, .fehler), (.spielt, .ruhe):
+            auftrag = nil
+            stand = neu
+        default:
+            return false
+        }
+        return true
+    }
+
+    public mutating func stoppen() {
+        auftrag = nil
+        stand = .ruhe
+    }
+}

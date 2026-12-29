@@ -530,6 +530,67 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(confirm.isEnabled)
     }
 
+
+    @MainActor private func bildstart() -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--bildhilfe-ohne-stimme"]
+        app.launch()
+        let bereit = app.buttons["start-bildhilfe"]
+        XCTAssertTrue(bereit.waitForExistence(timeout: 20))
+        XCTAssertTrue(bereit.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        return app
+    }
+
+    @MainActor func testBildhilfeStartOhneTonUndWiederkehr() {
+        let app = bildstart()
+        tap("start-bildhilfe", in: app)
+        tap("bildhilfe-anfang", in: app)
+        XCTAssertTrue(app.staticTexts["bildhilfe-stumm"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["bildhilfe-anfang"].label.contains("zum Rechnen"))
+        XCTAssertTrue(app.buttons["bildhilfe-faecher"].label.contains("Landkarte"))
+        XCTAssertFalse(app.buttons["bildhilfe-stopp"].isEnabled)
+        tap("bildhilfe-zu", in: app)
+        XCTAssertTrue(app.buttons["bildhilfe-zu"].waitForNonExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["reiseweg-zug"].isSelected)
+        XCTAssertFalse(app.buttons["reiseweg-schiff"].isSelected)
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(app.buttons["rechnen-bildhilfe"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("start-bildhilfe", in: app)
+        XCTAssertTrue(app.buttons["bildhilfe-anfang"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["bildhilfe-anfang"].label.contains("letzten Seite"))
+        tap("bildhilfe-zu", in: app)
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(app.buttons["rechnen-bildhilfe"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor func testBildhilfeRechnenOhneHinweisOderEingabe() {
+        let app = bildstart()
+        tap("weiterlernen", in: app)
+        XCTAssertTrue(app.buttons["rechnen-bildhilfe"].waitForExistence(timeout: 10))
+        tap("phase0-item-0", in: app)
+        tap("phase0-digit-3", in: app)
+        tap("rechnen-bildhilfe", in: app)
+        for id in ["frage", "legen", "tipp", "vormachen", "abgabe"] {
+            tap("bildhilfe-" + id, in: app)
+            XCTAssertTrue(app.staticTexts["bildhilfe-stumm"].waitForExistence(timeout: 8))
+        }
+        tap("bildhilfe-zu", in: app)
+        XCTAssertTrue(app.buttons["bildhilfe-zu"].waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["phase0-item-0"].isSelected)
+        XCTAssertEqual(app.staticTexts["phase0-count-left"].label, "A: 8 Plättchen")
+        XCTAssertEqual(app.staticTexts["phase0-count-right"].label, "B: 7 Plättchen")
+        XCTAssertEqual(app.staticTexts["phase0-draft"].label, "Antwort: 3")
+        XCTAssertTrue(app.buttons["phase0-submit"].isEnabled)
+        XCTAssertFalse(app.buttons["phase0-finish"].isEnabled)
+        XCTAssertFalse(app.staticTexts["phase0-help-text"].exists)
+        XCTAssertEqual(app.staticTexts["phase0-logged-help-count"].label, "Protokollierte Hilfen: 0")
+        tap("phase0-help", in: app)
+        XCTAssertTrue(app.staticTexts["phase0-help-text"].waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts["phase0-logged-help-count"].label, "Protokollierte Hilfen: 1")
+    }
+
     @MainActor func testIndependentProfileDrafts() {
         let app = start()
         tap("station-rechnen", in: app)

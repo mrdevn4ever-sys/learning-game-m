@@ -325,65 +325,75 @@ struct ReiseheftView: View {
     }
 
     private var header: some View {
-        let anordnung = typeSize.isAccessibilitySize
+        let anordnung = compact || typeSize >= .xxLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout())
         return anordnung {
             Label("Chnobel", systemImage: "book.closed.fill").font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
-            if !typeSize.isAccessibilitySize { Spacer() }
-            Button { profiles = true } label: {
-                HStack {
-                    Text(loaded ? profile.icon : "👤").font(.title)
-                    if !compact { Text(loaded ? profile.name : "Profil wählen").font(.headline) }
-                    Image(systemName: "chevron.down").font(.footnote.bold())
+            if !compact && typeSize < .xxLarge { Spacer() }
+            HStack(spacing: 12) {
+                if bereit {
+                    Heftbildtaste(weg: .start(weiter: bookmark.seiten[profile] != nil, geschützt: bookmark.wechselGeschützt),
+                                  erlaubt: path.isEmpty && !profiles && !abgewiesen)
                 }
-                .padding(.horizontal, 15).frame(minHeight: 54)
-                .background(.white, in: Capsule())
-            }
-            .accessibilityLabel(loaded ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
-            .disabled(!loaded || anfrage != nil || unterbrochen || entfernen)
-            .accessibilityIdentifier("profil-wechseln")
-            .popover(isPresented: $profiles) {
-                ScrollView {
-                    VStack(alignment: .leading) {
-                        Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(bookmark.wechselGeschützt
-                             ? "Zum Wechseln brauchst du den Gerätecode."
-                             : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
-                            .font(.callout).fixedSize(horizontal: false, vertical: true)
-                        if wartet {
-                            Text("Beim Profilwechsel gehen die Entwürfe aus der Zeitpause verloren. Gesicherte Blätter bleiben.")
-                                .font(.callout).fixedSize(horizontal: false, vertical: true)
-                        }
-                        ForEach(Reiseprofil.allCases, id: \.self) { item in
-                            Button {
-                                profiles = false
-                                guard item != profile, phase == .active, anfrage == nil, !eltern, !zugang.pausiert else { return }
-                                if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
-                                else { wechseln(item) }
-                            } label: {
-                                HStack {
-                                    Text(item.icon).font(.title)
-                                    Text(item.name).font(.headline)
-                                    Spacer()
-                                    if loaded && profile == item { Image(systemName: "checkmark") }
-                                }.frame(minHeight: 58).contentShape(Rectangle())
-                            }
-                            .accessibilityLabel(Text(item.name))
-                            .accessibilityAddTraits(loaded && profile == item ? .isSelected : [])
-                            .accessibilityIdentifier("profil-" + item.rawValue)
-                        }
-                    }
-                    .padding(24).frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(idealWidth: typeSize.isAccessibilitySize ? 380 : 300, idealHeight: 480)
-                .foregroundStyle(.primary).background(.background)
-                .reiseheftVerdecken(phase != .active)
+                profilknopf
             }
         }
         .buttonStyle(.plain)
+    }
+
+    private var profilknopf: some View {
+        Button { profiles = true } label: {
+            HStack {
+                Text(loaded ? profile.icon : "👤").font(.title)
+                if !compact { Text(loaded ? profile.name : "Profil wählen").font(.headline) }
+                Image(systemName: "chevron.down").font(.footnote.bold())
+            }
+            .padding(.horizontal, 15).frame(minHeight: 54)
+            .background(.white, in: Capsule())
+        }
+        .accessibilityLabel(loaded ? "Bildprofil wechseln, gerade aktiv ist \(profile.name)" : "Bildprofil wählen")
+        .disabled(!loaded || anfrage != nil || unterbrochen || entfernen)
+        .accessibilityIdentifier("profil-wechseln")
+        .popover(isPresented: $profiles) {
+            ScrollView {
+                VStack(alignment: .leading) {
+                    Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(bookmark.wechselGeschützt
+                         ? "Zum Wechseln brauchst du den Gerätecode."
+                         : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
+                    if wartet {
+                        Text("Beim Profilwechsel gehen die Entwürfe aus der Zeitpause verloren. Gesicherte Blätter bleiben.")
+                            .font(.callout).fixedSize(horizontal: false, vertical: true)
+                    }
+                    ForEach(Reiseprofil.allCases, id: \.self) { item in
+                        Button {
+                            profiles = false
+                            guard item != profile, phase == .active, anfrage == nil, !eltern, !zugang.pausiert else { return }
+                            if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
+                            else { wechseln(item) }
+                        } label: {
+                            HStack {
+                                Text(item.icon).font(.title)
+                                Text(item.name).font(.headline)
+                                Spacer()
+                                if loaded && profile == item { Image(systemName: "checkmark") }
+                            }.frame(minHeight: 58).contentShape(Rectangle())
+                        }
+                        .accessibilityLabel(Text(item.name))
+                        .accessibilityAddTraits(loaded && profile == item ? .isSelected : [])
+                        .accessibilityIdentifier("profil-" + item.rawValue)
+                    }
+                }
+                .padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(idealWidth: typeSize.isAccessibilitySize ? 380 : 300, idealHeight: 480)
+            .foregroundStyle(.primary).background(.background)
+            .reiseheftVerdecken(phase != .active)
+        }
     }
 
     private var routeButtons: some View {
@@ -811,5 +821,187 @@ struct ReiseheftView: View {
             anfrage = nil
             schliesseEinstellungen()
         }
+    }
+}
+
+/// Ein bewusster Aufruf öffnet die Bilder. Auf dem Startbildschirm
+/// wird weder eine Stimme gesucht noch eine Audiositzung gestartet.
+@MainActor
+struct Heftbildtaste: View {
+    let weg: Heftanleitung
+    let erlaubt: Bool
+    @State private var offen = false
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.isEnabled) private var aktiv
+
+    private var verfügbar: Bool { erlaubt && aktiv && phase == .active }
+
+    var body: some View {
+        Button {
+            if verfügbar { offen = true }
+        } label: {
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.title3.bold()).frame(width: 50, height: 50)
+                .foregroundStyle(Color(red: 0.065, green: 0.21, blue: 0.23))
+                .background(Color(red: 0.57, green: 0.84, blue: 0.74), in: Circle())
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Anleitung hören und Bilder ansehen")
+        .accessibilityIdentifier(weg == .rechnen ? "rechnen-bildhilfe" : "start-bildhilfe")
+        .disabled(!verfügbar)
+        .onChange(of: verfügbar) { if !verfügbar { offen = false } }
+        .onDisappear { offen = false }
+        .sheet(isPresented: $offen) {
+            if verfügbar {
+                Heftbilder(weg: weg)
+                    .presentationDragIndicator(.visible)
+            }
+        }
+    }
+}
+
+@MainActor
+private struct Heftbilder: View {
+    let weg: Heftanleitung
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var schrift
+    @State private var ton = Vorleseauftrag()
+    @State private var wiedergabe = Heftwiedergabe()
+    @State private var sichtbar = false
+
+    private func stopp() {
+        wiedergabe.stoppen()
+        ton.stoppe()
+    }
+
+    private func zu() {
+        sichtbar = false
+        stopp()
+        schliessen()
+    }
+
+    private func hören(_ bild: Heftanleitung.Bild) {
+        guard sichtbar, phase == .active else { return }
+        stopp()
+        wiedergabe.wählen(bild)
+    }
+
+    private func spielen(_ a: Heftwiedergabe.Auftrag) async {
+        guard sichtbar, phase == .active, wiedergabe.auftrag == a, !Task.isCancelled else { return }
+        #if DEBUG
+        let argumente = ProcessInfo.processInfo.arguments
+        if argumente.contains("--uitest-store") && argumente.contains("--bildhilfe-ohne-stimme") {
+            wiedergabe.melde(.stumm, für: a)
+            return
+        }
+        #endif
+        let stimme = await ton.stimme(für: ["de-CH", "de-DE"])
+        guard !Task.isCancelled, sichtbar, phase == .active, wiedergabe.auftrag == a else { return }
+        guard let stimme else {
+            wiedergabe.melde(.stumm, für: a)
+            return
+        }
+        ton.sprich(a.bild.satz, stimmenID: stimme, gestartet: {
+            wiedergabe.melde(.spielt, für: a)
+        }, fehlt: {
+            wiedergabe.melde(.fehler, für: a)
+        })
+        await ton.bisTonende()
+        guard !Task.isCancelled, sichtbar, phase == .active else { return }
+        wiedergabe.melde(.ruhe, für: a)
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack {
+                Button(action: zu) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title).frame(width: 48, height: 48)
+                }
+                .accessibilityLabel("Anleitung schliessen")
+                .accessibilityIdentifier("bildhilfe-zu")
+                Spacer(minLength: 4)
+                Text("So geht’s").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Button(action: stopp) {
+                    Image(systemName: "stop.circle.fill")
+                        .font(.title).frame(width: 48, height: 48)
+                }
+                .disabled(wiedergabe.auftrag == nil)
+                .accessibilityLabel("Ton stoppen")
+                .accessibilityIdentifier("bildhilfe-stopp")
+            }
+            .padding(.horizontal, 12).padding(.top, 10)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    switch wiedergabe.stand {
+                    case .stumm:
+                        Label("Keine deutsche Stimme verfügbar. Die Bilder zeigen dir die Tasten.", systemImage: "speaker.slash")
+                            .accessibilityIdentifier("bildhilfe-stumm")
+                    case .fehler:
+                        Label("Der Ton konnte nicht starten. Tippe das Bild noch einmal an.", systemImage: "speaker.slash")
+                            .accessibilityIdentifier("bildhilfe-fehler")
+                    case .sucht:
+                        ProgressView("Ton wird vorbereitet …").accessibilityIdentifier("bildhilfe-sucht")
+                    case .spielt, .ruhe: EmptyView()
+                    }
+                    ForEach(weg.bilder) { bild in taste(bild) }
+                }
+                .padding(.horizontal, 16).padding(.bottom, 22)
+            }
+        }
+        .fontDesign(.rounded)
+        .background(Color(uiColor: .systemGroupedBackground))
+        .accessibilityAction(.escape) { zu() }
+        .accessibilityHidden(phase != .active)
+        .onAppear {
+            sichtbar = true
+            if !voiceOver, let erstes = weg.bilder.first { hören(erstes) }
+        }
+        .task(id: wiedergabe.auftrag) { [auftrag = wiedergabe.auftrag] in
+            if let auftrag { await spielen(auftrag) }
+        }
+        .onChange(of: voiceOver) { stopp() }
+        .onChange(of: phase) { if phase != .active { zu() } }
+        .onDisappear { sichtbar = false; stopp() }
+    }
+
+    private func taste(_ bild: Heftanleitung.Bild) -> some View {
+        let läuft = wiedergabe.auftrag?.bild == bild
+        let reihe = schrift >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 14))
+        return Button { hören(bild) } label: {
+            reihe {
+                HStack(spacing: 6) {
+                    ForEach(bild.symbole, id: \.self) { symbol in
+                        Image(systemName: symbol).font(.title2.bold())
+                            .frame(minWidth: 38, minHeight: 44)
+                    }
+                }
+                .foregroundStyle(Color(red: 0.065, green: 0.21, blue: 0.23))
+                .padding(.horizontal, 6)
+                .background(Color(red: 0.73, green: 0.89, blue: 0.97), in: RoundedRectangle(cornerRadius: 14))
+                Text(bild.satz).font(.body).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: läuft ? "waveform" : "speaker.wave.2")
+                    .font(.title3).accessibilityHidden(true)
+            }
+            .padding(14)
+            .background(.background, in: RoundedRectangle(cornerRadius: 19))
+            .overlay {
+                if läuft { RoundedRectangle(cornerRadius: 19).stroke(.primary, lineWidth: 2) }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(bild.satz))
+        .accessibilityHint("Tippe zum Anhören.")
+        .accessibilityIdentifier("bildhilfe-" + bild.id)
     }
 }
