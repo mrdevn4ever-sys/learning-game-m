@@ -139,22 +139,22 @@ struct StationsplusTests {
 
     @Test func kurzeFormenBleibenAnDieGenaueFrageGebunden() throws {
         let paare: [(String, [String], [String])] = [
-            ("D.1.A.1.c", ["rufen", laut", Er ruft"], ["flüstern", flüstert", Er flüstert", leise", ganz leise"]),
+            ("D.1.A.1.c", ["rufen","laut","Er ruft"], ["flüstern","flüstert","Er flüstert","leise","ganz leise"]),
             ("D.1.A.1.d", ["Tisch"], ["Flasche"]),
-            ("D.1.B.1.a", ["unter das Haus", unter dem Haus"], ["über das Haus", über dem Haus", über das Dach", über dem Dach"]),
+            ("D.1.B.1.a", ["unter das Haus","unter dem Haus"], ["über das Haus","über dem Haus","über das Dach","über dem Dach"]),
             ("D.2.A.1.a", ["Lara"], ["Mara"]),
-            ("D.2.A.1.d", ["Fahne", die Fahne"], ["Fahrt", die Fahrt"]),
+            ("D.2.A.1.d", ["Fahne","die Fahne"], ["Fahrt","die Fahrt"]),
             ("D.2.A.1.e", ["Tasse Tee"], ["Becher Milch"]),
-            ("D.2.B.1.b", ["in einer Hülse", in der Hülse"], ["neben einer Hülse", neben der Hülse"]),
+            ("D.2.B.1.b", ["in einer Hülse","in der Hülse"], ["neben einer Hülse","neben der Hülse"]),
             ("D.4.A.1.c", ["M"], ["N"]),
             ("D.4.D.1.a", ["schleicht"], ["hüpft"]),
-            ("D.4.F.1.a", ["D", Das", Das Rad dreht sich."], ["d", das", das Rad dreht sich."]),
+            ("D.4.F.1.a", ["D","Das","Das Rad dreht sich."], ["d","das","das Rad dreht sich."]),
             ("D.4.F.1.b", ["Scht"], ["St"]),
-            ("D.4.F.1.c", ["nach Stifte", Nach Stifte", vor und"], ["nach Hefte", Nach Hefte", vor Stifte"]),
+            ("D.4.F.1.c", ["nach Stifte","Nach Stifte","vor und"], ["nach Hefte","Nach Hefte","vor Stifte"]),
             ("D.5.C.1.a", ["Mund"], ["Haus"]),
-            ("D.5.C.1.b", ["4", vier", vier Wörter", 4 Wörter"], ["3", drei", drei Wörter", 3 Wörter"]),
-            ("D.5.D.1.a", ["müde", Müde"], ["gähnt", Gähnt"]),
-            ("D.5.D.1.b", ["Mond, Licht", Mond + Licht"], ["Mond, Lampe", Mond + Lampe"]),
+            ("D.5.C.1.b", ["4","vier","vier Wörter","4 Wörter"], ["3","drei","drei Wörter","3 Wörter"]),
+            ("D.5.D.1.a", ["müde","Müde"], ["gähnt","Gähnt"]),
+            ("D.5.D.1.b", ["Mond, Licht","Mond + Licht"], ["Mond, Lampe","Mond + Lampe"]),
             ("D.5.E.1.a", ["O"], ["N"]),
             ("D.5.E.1.b", ["Sp"], ["Schp"])
         ]
