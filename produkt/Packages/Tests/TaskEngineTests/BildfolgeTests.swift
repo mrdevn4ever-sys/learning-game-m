@@ -44,6 +44,10 @@ struct BildfolgeTests {
                     let satz = try #require(Bildsatz.finden(bild, fach, erneut: später))
                     #expect(satz.text.hasSuffix(".") && satz.text.first?.isUppercase == true)
                     #expect(satz.text != bild.beispiel(fach) && satz.text != bild.merkmal)
+                    let name = bild.name(fach).lowercased()
+                    let ohneArtikel = name.hasPrefix("l’") ? String(name.dropFirst(2)) :
+                        name.split(separator: " ").dropFirst().joined(separator: " ")
+                    #expect(!ohneArtikel.isEmpty && !satz.text.lowercased().contains(ohneArtikel))
                     #expect(satz.teile.count == 3 && Set(satz.teile).count == 3)
                     #expect(!satz.text.contains("  ") && !satz.text.contains("~"))
                     let neu = sätze.insert(satz.text).inserted

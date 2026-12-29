@@ -29,8 +29,11 @@ struct BildheftTests {
     @Test func satzwahlImHeftNachJedemSchrittUndBeimWiederholen() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }
-        func speicher() throws -> Reisespeicher {
+        #expect(throws: Reisespeicher.Fehler.profil) {
             try Reisespeicher(basis: basis, profileID: "dachs") { $0.base64EncodedString() }
+        }
+        func speicher() throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
         }
         var h = Lernreise()
         for zug in [Bildheft.Zug.starten(0, .satz(.deutsch)), .hilfe, .vorlesen, .wählen(2),

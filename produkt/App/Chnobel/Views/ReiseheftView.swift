@@ -165,7 +165,11 @@ struct ReiseheftView: View {
                         Label(warning, systemImage: "exclamationmark.circle")
                     }
                     if !loaded {
-                        Button("Erneut laden", action: laden).buttonStyle(.bordered)
+                        if warning == nil {
+                            ProgressView("Reiseheft öffnen …")
+                        } else {
+                            Button("Erneut laden", action: laden).buttonStyle(.bordered)
+                        }
                     } else if entfernen {
                         ProgressView("Profildaten werden entfernt …")
                     } else if unterbrochen {
@@ -279,7 +283,8 @@ struct ReiseheftView: View {
     }
 
     @ViewBuilder private var angebote: some View {
-        panorama
+        // In schmalen Fenstern und bei grosser Schrift bleibt der Einstieg vor dem hohen Reisemotiv.
+        if !compact { panorama }
         Button { open(.lernreise) } label: {
             HStack(spacing: 16) {
                 Image(systemName: Station.lernreise.symbol).font(.largeTitle)
@@ -298,6 +303,7 @@ struct ReiseheftView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("station-lernreise")
+        if compact { panorama }
 
         Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
         LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
@@ -506,10 +512,11 @@ struct ReiseheftView: View {
 
     private func laden() {
         do {
+            let basis = try Profilverwaltung.basis()
             #if DEBUG
-            try pausenprobe(Profilverwaltung.basis())
+            try pausenprobe(basis)
             #endif
-            bookmark = try Reisezeichen.laden(in: Profilverwaltung.basis())
+            bookmark = try Reisezeichen.laden(in: basis)
             loaded = true
             warning = nil
             starten()

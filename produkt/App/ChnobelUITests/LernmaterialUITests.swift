@@ -782,16 +782,27 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildweg-hinweis", app).exists)
         XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
         let bilder = (0..<3).map { "bildweg-wahl-\($0)" }
-        guard let hund = bilder.first(where: { finde($0, app).label.contains("hängenden Ohren") }) else {
-            return XCTFail("Das Bild mit den hängenden Ohren fehlt.")
+        let merkmale = bilder.map { finde($0, app).label }
+        XCTAssertFalse(merkmale.contains("Suche die hängenden Ohren und die herausgestreckte Zunge."))
+        guard let index = merkmale.firstIndex(of: "Dieses Tier bellt und wedelt mit dem Schwanz.") else {
+            return XCTFail("Die Beschreibung zum Hund fehlt.")
         }
-        tippe(hund, app)
+        tippe(bilder[index], app)
         tippe("bildweg-pruefen", app)
         XCTAssertTrue(finde("bildweg-grund", app).label.contains("bellt"))
         tippe("streifen-start", app)
         XCTAssertTrue(element("streifen-auftrag", app).waitForExistence(timeout: 8))
         sichtbarerAnfang("streifen-auftrag", app)
         XCTAssertFalse(element("streifen-vorlage", app).exists)
+        let satz = "Am Gartentor belle ich ganz laut."
+        let vorlage = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", satz))
+        XCTAssertEqual(vorlage.count, 0)
+        XCTAssertFalse(element("bildweg-grund", app).exists)
+        tippe("streifen-zeigen", app)
+        XCTAssertEqual(finde("streifen-vorlage", app).label, satz)
+        tippe("streifen-zeigen", app)
+        XCTAssertTrue(element("streifen-vorlage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(vorlage.count, 0)
         let teile = (0..<3).map { "streifen-teil-\($0)" }
         let worte = teile.map { finde($0, app).label }
         guard let a = worte.firstIndex(of: "Am Gartentor"), let b = worte.firstIndex(of: "belle ich"),
@@ -808,6 +819,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("streifen-vergleich", app).label.contains("nachgebaut"))
         XCTAssertEqual(finde("streifen-satz", app).label, "Am Gartentor belle ich ganz laut.")
         tippe("streifen-schliessen", app)
+        XCTAssertTrue(finde("bildweg-grund", app).label.contains("bellt"))
         tippe("bildweg-weiter", app)
         XCTAssertTrue(finde("bildweg-nummer", app).wait(for: \.label, toEqual: "Bild 2 von 6", timeout: 8))
         XCTAssertFalse(element("streifen-satz", app).exists)
@@ -915,6 +927,9 @@ final class LernmaterialUITests: XCTestCase {
         app.terminate()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         app.launch()
+        let einstieg = app.buttons["station-lernreise"]
+        XCTAssertTrue(einstieg.waitForExistence(timeout: 20))
+        XCTAssertTrue(einstieg.wait(for: \.isHittable, toEqual: true, timeout: 5))
         tippe("station-lernreise", app)
         tippe("weiter-zuletzt", app)
         XCTAssertEqual(neuerBildhinweis(app).label, tipp)

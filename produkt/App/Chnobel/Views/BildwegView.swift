@@ -255,7 +255,7 @@ struct BildwegView: View {
             ForEach(sprachen, id: \.self) { fach in
                 spielknopf(gruppe, .satz(fach), "text.quote", "satz-" + fach.rawValue)
             }
-            Text("Bei Pause bleiben Auswahl und Hilfe auf dem iPad. Eine Antwort zählt erst nach dem Häkchen.")
+            Text("Bei Pause bleiben Auswahl und Hilfe auf dem iPad. Eine Antwort zählt erst nach dem Häkchen. Die freiwillige Satzübung wird geschlossen.")
                 .font(.callout)
         }
     }
@@ -423,8 +423,7 @@ struct BildwegView: View {
         let option = k.auswahl[i]
         let label: String
         switch k.spiel {
-        case .wort: label = option.bild.merkmal
-        case .satz: label = option.bild.bildhinweis
+        case .wort, .satz: label = option.bild.merkmal
         default: label = option.beschreibung
         }
         return Button { senden(.wählen(i)) } label: {
@@ -467,14 +466,16 @@ struct BildwegView: View {
             vergleich(gewählt, titel: "Deine Wahl", symbol: "hand.tap.fill", rahmen: k.spiel == .menge)
         }
         vergleich(richtig, titel: "Das passt dazu", symbol: "checkmark.circle.fill", rahmen: k.spiel == .menge)
-        if let satz = k.bildsatz {
-            Text(satz.text).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
-                .environment(\.locale, k.spiel.sprache.sprachort)
-            hörbar(satz.text, fach: k.spiel.sprache, id: "vergleich", titel: "Satz noch einmal hören")
+        if streifen == nil {
+            if let satz = k.bildsatz {
+                Text(satz.text).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, k.spiel.sprache.sprachort)
+                hörbar(satz.text, fach: k.spiel.sprache, id: "vergleich", titel: "Satz noch einmal hören")
+            }
+            Text(eintrag.erklärung).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("bildweg-grund")
+            hörbar(eintrag.erklärung, fach: .deutsch, id: "grund", titel: "Erklärung hören")
         }
-        Text(eintrag.erklärung).fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("bildweg-grund")
-        hörbar(eintrag.erklärung, fach: .deutsch, id: "grund", titel: "Erklärung hören")
         if let satz = k.bildsatz {
             streifenaufgabe(satz, k.spiel.sprache)
         }
@@ -531,7 +532,8 @@ struct BildwegView: View {
                                 Button { sprich(r.auswahl[i], fach) } label: {
                                     Image(systemName: "speaker.wave.2").frame(width: 48, height: 48)
                                 }
-                                .accessibilityLabel("Teil \(i + 1) hören")
+                                .accessibilityLabel("Auswahl \(i + 1) hören")
+                                .accessibilityValue(r.gelegt.firstIndex(of: i).map { "An Stelle \($0 + 1)" } ?? "Noch frei")
                                 .accessibilityIdentifier("streifen-hoeren-\(i)")
                             }
                         }
@@ -547,7 +549,7 @@ struct BildwegView: View {
                         .accessibilityFocused($fokus, equals: .vergleich).id(Sprung.vergleich)
                         .accessibilityIdentifier("streifen-vergleich")
                     hörbar(meldung, fach: .deutsch, id: "streifen-vergleich", titel: "Rückmeldung hören")
-                    if r.versuche > 1 && !r.fertig {
+                    if r.offen && r.versuche > 1 && !r.fertig {
                         ForEach(satz.teile.indices, id: \.self) { i in
                             Text("\(i + 1). " + satz.teile[i]).environment(\.locale, fach.sprachort)
                         }
