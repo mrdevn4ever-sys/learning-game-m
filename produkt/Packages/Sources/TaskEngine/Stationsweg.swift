@@ -274,14 +274,24 @@ public extension Stationsjournal.Beleg {
 }
 
 extension Lernstation {
-    func denkanstoss(zur wortlaut: String) -> (String, String) {
-        let hinweis: Fragenhinweis? = switch fach {
+    /// Nur den zum Fach gehörenden Vorrat einlesen.
+    var fragenhinweis: Fragenhinweis? {
+        switch fach {
         case .mathematik: Self.rechenhilfen[code]
         case .deutsch: Self.deutschhilfen[code]
         case .englisch, .franzoesisch: Self.sprachhilfen[code]
+        case .gestalten: Self.bildhilfen[code]
+        case .technik: Self.werkhilfen[code]
+        case .sport: Self.bewegungshilfen[code]
+        case .nmg: Self.naturhilfen[code]
+        case .informatik: Self.medienhilfen[code]
+        case .musik: Self.musikhilfen[code]
         default: nil
         }
-        if let h = hinweis, h.gehört(zu: self, frage: wortlaut) {
+    }
+
+    func denkanstoss(zur wortlaut: String) -> (String, String) {
+        if let h = fragenhinweis, h.gehört(zu: self, frage: wortlaut) {
             return (h.impuls, h.schritt)
         }
         switch fach {

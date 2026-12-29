@@ -41,6 +41,15 @@ struct KontrollfrageTests: Stationsprobe {
                                 try setze(&weg, id, .abgeben(.wahl(platz)))
                                 let beleg = try #require(weg.stationen.letzter(k, s.code))
                                 #expect(beleg.passt == (quelle == s.richtig))
+                                if beleg.passt {
+                                    #expect(beleg.fragehilfe == nil)
+                                } else {
+                                    let hilfe = try #require(beleg.fragehilfe)
+                                    let t = try #require(s.fragenhinweis)
+                                    let plan = try #require(weg.stationen.nächsterSchritt(id))
+                                    #expect(plan.auftrag == t.impuls && plan.weitereHilfe(hilfe) == t.schritt)
+                                    #expect(hilfe.vergleich == s.antwortgrund)
+                                }
                                 #expect(beleg.erklärung.contains("Gewählt wurde «" + wort + "»."))
                                 #expect(beleg.bericht.contains("\n" + b.fragestellung + "\n"))
                             }
@@ -555,5 +564,108 @@ struct KontrollfrageTests: Stationsprobe {
             #expect((b.andererVorschlagZumHören?.contains("Point d’exclamation") == true) == neu)
             #expect((b.hörbareRückmeldeteile != b.rückmeldeteile) == neu)
         }
+    }
+
+    @Test func alleKontrollfragenHabenZweiPassendeHinweise() throws {
+        let indexe = [
+            Lernstation.rechenhilfen, Lernstation.deutschhilfen, Lernstation.sprachhilfen,
+            Lernstation.bildhilfen, Lernstation.werkhilfen, Lernstation.bewegungshilfen,
+            Lernstation.naturhilfen, Lernstation.medienhilfen, Lernstation.musikhilfen
+        ]
+        #expect(indexe.map { $0.count } == [181, 148, 248, 78, 64, 166, 351, 41, 128])
+        let codes = Set(indexe.flatMap { $0.keys })
+        var gefunden = Set<String>(), texte = Set<String>()
+        for k in Reisekanton.allCases {
+            var hier = Set<String>()
+            for klasse in 1...6 {
+                for fach in k.fächer(stufe: klasse) {
+                    for s in Lernstation.angebot(k, klasse, fach: fach) {
+                        let neu = hier.insert(s.code).inserted
+                        try #require(neu)
+                        let t = try #require(s.fragenhinweis)
+                        let aktuell = s.denkanstoss(zur: s.kontrollfrage)
+                        #expect(t.gehört(zu: s, frage: s.kontrollfrage))
+                        #expect(aktuell.0 == t.impuls && aktuell.1 == t.schritt)
+                        let alt = s.denkanstoss(zur: s.kontrollfrage + "!")
+                        #expect(alt.0 != t.impuls && alt.1 != t.schritt)
+                        if gefunden.insert(s.code).inserted {
+                            for text in [t.impuls, t.schritt] {
+                                texte.insert(text)
+                                #expect(![s.tipp, s.schritt, s.beispiel, s.pruefen, s.antwortgrund].contains(text))
+                            }
+                        }
+                    }
+                }
+            }
+            #expect(hier.count == 1_281)
+        }
+        #expect(gefunden == codes && gefunden.count == 1_405)
+        #expect(texte.count == 2_810)
+    }
+
+    @Test func vertauschteQuellantwortenUndGeaenderterSchluesselSperrenHinweise() throws {
+        for index in [Lernstation.bildhilfen, Lernstation.werkhilfen, Lernstation.bewegungshilfen,
+                      Lernstation.naturhilfen, Lernstation.medienhilfen, Lernstation.musikhilfen] {
+            for t in index.values {
+                let s = try #require(Lernstation.finden(t.code))
+                func geändert(_ code: String, _ antworten: [String], _ richtig: Int) -> Lernstation.Fragenhinweis {
+                    .init(code: code, frage: t.frage, impuls: t.impuls, schritt: t.schritt,
+                          antworten: antworten, richtig: richtig)
+                }
+                let andere = 1 - t.richtig
+                let falsch = [
+                    geändert(t.code + ".x", t.antworten, t.richtig),
+                    geändert(t.code, t.antworten, andere),
+                    geändert(t.code, Array(t.antworten.reversed()), andere),
+                    geändert(t.code, [t.antworten[0] + "!", t.antworten[1]], t.richtig),
+                    geändert(t.code, [t.antworten[0], t.antworten[1] + "!"], t.richtig)
+                ]
+                for probe in falsch {
+                    #expect(!probe.gehört(zu: s, frage: s.kontrollfrage))
+                }
+            }
+        }
+    }
+
+    @Test func fachhilfenBeiWiederholungVomEigenenWortZurWahl() throws {
+        var anzahl = 0
+        let fächer: [Reisefach] = [.gestalten, .technik, .sport, .nmg, .informatik, .musik]
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for fach in fächer {
+                    let s = try #require(Lernstation.angebot(k, klasse, fach: fach).first)
+                    let t = try #require(s.fragenhinweis)
+                    var (h, id) = try start(s, k)
+                    for n in 1...4 {
+                        if n > 1 {
+                            id = ID(s.code, k, n)
+                            try vorbereiten(&h, id, s)
+                        }
+                        try setze(&h, id, .zurFrageV2)
+                        if n == 1 || n == 4 {
+                            let wort = s.antworten[n == 4 ? s.richtig : 1 - s.richtig]
+                            let e = try #require(s.lesen(wort))
+                            try setze(&h, id, .abgeben(e))
+                        } else {
+                            try setze(&h, id, .auswahlV2(vertauscht: n == 3))
+                            try setze(&h, id, .abgeben(.wahl(n == 3 ? s.richtig : 1 - s.richtig)))
+                        }
+                        let b = try #require(h.stationen.letzter(k, s.code))
+                        if n == 4 {
+                            #expect(b.passt && b.fragehilfe == nil)
+                            continue
+                        }
+                        let hilfe = try #require(b.fragehilfe)
+                        let plan = try #require(h.stationen.nächsterSchritt(id))
+                        #expect(plan.auftrag == [t.impuls, t.schritt, s.antwortgrund][n - 1])
+                        let zusatz = [t.schritt, t.impuls, t.impuls + " " + t.schritt]
+                        #expect(plan.weitereHilfe(hilfe) == zusatz[n - 1])
+                        #expect((b.andererVorschlag != nil) == (n == 1))
+                    }
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 72)
     }
 }
