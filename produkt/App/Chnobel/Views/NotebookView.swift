@@ -100,7 +100,7 @@ struct NotebookView: View {
         let schmal = breite == .compact || schrift >= .xxLarge
         let zeile = schmal ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
-        VStack(alignment: .leading, spacing: 20) {
+        return VStack(alignment: .leading, spacing: 20) {
             Text("Synthetisches Profil · Entwicklungsheft")
                 .font(.subheadline).foregroundStyle(.secondary)
                 .accessibilityIdentifier("synthetic-profile")
