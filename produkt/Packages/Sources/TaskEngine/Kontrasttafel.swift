@@ -78,6 +78,84 @@ public struct Kontrasttafel: Sendable, Equatable {
         case gemischt = "Vorlage verändert"
         case fremd = "Fremdes Bild"
     }
+    /// Offene Versuche auf Papier nach dem Vergleich. Keine Übernahme ins Bild.
+    public enum Papieridee: Int, CaseIterable, Sendable {
+        case paar, ecke, winkel, insel, streifen, wechsel
+
+        public var blatt: (titel: String, auftrag: String, tipp: String, raster: String, vergleich: String, weiter: String) {
+            switch self {
+            case .paar:
+                ("Ein leuchtendes Paar",
+                 "Zeichne zwei Felder nebeneinander. Male eines hell und eines dunkel. Zeige die Seite, die beide teilen.",
+                 "Beginne links. Fahre am rechten Rand des ersten Feldes entlang.",
+                 "SN../..../..../....",
+                 "A1 und B1 teilen genau eine Seite. Auf einer Seite der Linie siehst du Hellgelb, auf der anderen Dunkelblau.",
+                 "Drehe dein Blatt um eine Vierteldrehung. Zeige dieselbe Seite wieder.")
+            case .ecke:
+                ("Nur eine Ecke",
+                 "Male A1 hell und B2 dunkel. Können beide Felder eine ganze Seite teilen? Versuche es mit einem weiteren dunklen Feld.",
+                 "Fahre von A1 zuerst nach rechts und dann nach unten. Welches Feld liegt auf deinem Weg?",
+                 "SN../.N../..../....",
+                 "A1 und B2 teilen nur einen Punkt. Das zusätzliche dunkle B1 bildet mit A1 eine gemeinsame Seite.",
+                 "Lass B1 wieder frei. An welcher anderen Stelle hilft dir ein dunkles Feld?")
+            case .winkel:
+                ("Ein Winkel aus zwei Seiten",
+                 "Male genau zwei dunkle Felder so um ein helles Feld, dass du zwei Seiten wie bei einem L nachfahren kannst.",
+                 "Lege einen Finger auf das helle Feld. Wo wäre ein Nachbar rechts und einer darunter?",
+                 "..../.EN./.B../....",
+                 "Am hellen B2 bilden die Seiten zu C2 und B3 den Winkel. Die zwei dunklen Felder treffen einander nur an einer Ecke.",
+                 "Drehe das L auf dem Papier. Bleibt die Zahl der gemeinsamen Seiten gleich?")
+            case .insel:
+                ("Eine helle Insel",
+                 "Zeichne eine helle Insel aus einem Feld. Umgib sie mit vier dunklen Feldern. Wie viele Seiten der Insel siehst du?",
+                 "Wähle ein Feld, das keinen Rand des Blattes berührt. Beginne darüber.",
+                 ".N../NSN./.N../....",
+                 "B2 teilt mit B1, A2, C2 und B3 je eine Seite. Das sind vier Hell-Dunkel-Kanten.",
+                 "Verschiebe die Insel in eine Ecke. Wie viele direkte Nachbarn passen dort hin?")
+            case .streifen:
+                ("Vier breite Streifen",
+                 "Male vier volle Zeilen. Wechsle nach jeder Zeile zwischen hell und dunkel. Wie viele kurze Seiten trennen die Streifen?",
+                 "Betrachte erst die Grenze zwischen Zeile 1 und 2. Zähle die kurzen Stücke von links nach rechts.",
+                 "EEEE/BBBB/EEEE/BBBB",
+                 "Es gibt drei Grenzen mit je vier kurzen Seiten. Zusammen sind es zwölf. Innerhalb jeder Zeile bleibt es gleich hell.",
+                 "Male jetzt senkrechte Streifen. Welche Richtung hat die Grenze? Zähle noch einmal.")
+            case .wechsel:
+                ("Das ganze Fenster",
+                 "Fülle alle 16 Felder. Schaffst du es, dass an jeder gemeinsamen Seite ein helles und ein dunkles Feld liegen?",
+                 "Wechsle nach jedem Feld. Beginne die nächste Zeile mit der anderen Helligkeit.",
+                 "SNSN/NSNS/SNSN/NSNS",
+                 "Jede Zeile hat drei Farbwechsel. In vier Zeilen sind es zwölf. In den Spalten sind es noch einmal zwölf. Zusammen sind es 24.",
+                 "Wechsle die Helligkeit in einem der vier mittleren Felder. Wie viele der 24 Seiten verlieren den Unterschied? Versuche dasselbe an einer Ecke.")
+            }
+        }
+
+        public var auflösung: String {
+            switch self {
+            case .paar: "Die gemeinsame Seite dreht sich mit. Sie verläuft jetzt von links nach rechts."
+            case .ecke: "A2 liegt unter A1. Male A2 dunkel. Nun teilen A1 und A2 eine Seite."
+            case .winkel: "Auch nach der Drehung bleiben zwei Seiten. Nur ihre Lage ändert sich."
+            case .insel: "Eine Insel in A1 hat nur zwei direkte Nachbarn. Das sind B1 und A2."
+            case .streifen: "Die drei Grenzen verlaufen von oben nach unten. Drei mal vier ergibt wieder zwölf."
+            case .wechsel: "Mit der anderen Helligkeit verliert ein mittleres Feld vier Hell-Dunkel-Kanten. An der Ecke sind es zwei. Es bleiben 20 oder 22."
+            }
+        }
+
+        public var beispiel: [Farbe] {
+            blatt.raster.compactMap { zeichen -> Farbe? in
+                switch zeichen {
+                case "S": Farbe.sonne
+                case "E": Farbe.eis
+                case "N": Farbe.nacht
+                case "B": Farbe.beere
+                case ".": Farbe.frei
+                default: nil
+                }
+            }
+        }
+
+        public var nächste: Self { Self(rawValue: rawValue + 1) ?? .paar }
+    }
+
     public struct Bild: Equatable, Sendable {
         public let farben: [Farbe]
         public let herkunft: Herkunft
@@ -95,6 +173,18 @@ public struct Kontrasttafel: Sendable, Equatable {
             }
             return paare
         }
+        public var papieridee: Papieridee {
+            switch kanten.count {
+            case 0:
+                let beide = farben.contains { $0.hell == true } && farben.contains { $0.hell == false }
+                return beide ? .ecke : .paar
+            case 1...3: return .winkel
+            case 4...7: return .insel
+            case 8...15: return .streifen
+            default: return .wechsel
+            }
+        }
+
         /// Die Lupe am verglichenen Bild zählt jede gemeinsame Seite
         /// einmal. Sie ändert weder Raster noch Bericht.
         public var kantenwege: [String] {

@@ -12,6 +12,9 @@ struct KontrasttafelView: View {
     private var eindruck: Kontrasttafel.Wirkung? { wahl?.aktuell(tafel) }
     @State private var grund: Kontrasttafel.Grund?
     @State private var lupeOffen = false
+    @State private var papier: Kontrasttafel.Papieridee?
+    @State private var stufe = 0
+    @State private var nummer = 1
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -40,7 +43,10 @@ struct KontrasttafelView: View {
                 Text("Die Vorlage wurde geöffnet. Was du selbst gestaltet hast, besprichst du mit einer Person.")
                     .font(.callout)
             }
-            if !tafel.bearbeitet, let bild = tafel.letzter { lupe(bild) }
+            if !tafel.bearbeitet, let bild = tafel.letzter {
+                lupe(bild)
+                if !rückblick { versuch(bild) }
+            }
             if !rückblick && !tafel.bearbeitet { überarbeitung }
             Text("Der Vergleich sucht gemeinsame Kanten. Deine Idee und deine Wirkung werden nicht benotet.").font(.callout)
         }.padding(.vertical, 10)
@@ -73,6 +79,51 @@ struct KontrasttafelView: View {
                     Text(wege[i]).accessibilityIdentifier("hell-kante-\(i)")
                 }
             }
+        }
+    }
+
+    @ViewBuilder private func versuch(_ bild: Kontrasttafel.Bild) -> some View {
+        if let idee = papier {
+            let blatt = idee.blatt
+            Text("Auf Papier · \(nummer) von 6 · " + blatt.titel)
+                .font(.headline).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("hell-papiertitel")
+            Text("Zeichne vier Reihen mit je vier Kästchen. Oben stehen A bis D, links 1 bis 4. Du kannst auch auf die Felder zeigen und die Farben nennen.")
+            Text(blatt.auftrag).accessibilityIdentifier("hell-papierauftrag")
+            if stufe > 0 { Text(blatt.tipp).accessibilityIdentifier("hell-papiertipp") }
+            if stufe > 1 {
+                Text("Ein Beispiel auf Papier").font(.headline)
+                tafelbild(idee.beispiel, name: "Beispiel")
+                Text(blatt.vergleich).accessibilityIdentifier("hell-papierbeispiel")
+                Text(blatt.weiter).font(.headline)
+            }
+            if stufe > 2 {
+                Text(idee.auflösung).accessibilityIdentifier("hell-papierantwort")
+            } else {
+                Button(stufe == 0 ? "Einen Tipp holen" : stufe == 1 ? "Mit einem Beispiel vergleichen" : "Zweite Frage auflösen") {
+                    stufe = min(3, stufe + 1)
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("hell-papierhilfe")
+            }
+            if nummer < Kontrasttafel.Papieridee.allCases.count {
+                Button("Andere Papieridee") {
+                    stufe = 0
+                    nummer += 1
+                    papier = idee.nächste
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("hell-papierweiter")
+            } else {
+                Text("Das war die letzte Idee. Welches Bild möchtest du jemandem zeigen?")
+            }
+            Button("Zurück zu meinem Bild") { papier = nil }
+                .buttonStyle(.bordered).accessibilityIdentifier("hell-papierzu")
+        } else {
+            Button("Auf Papier weiterprobieren") {
+                stufe = 0
+                nummer = 1
+                papier = bild.papieridee
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("hell-papier")
         }
     }
 
@@ -185,6 +236,7 @@ struct KontrasttafelView: View {
                 wahl = nil
                 grund = nil
                 lupeOffen = false
+                papier = nil
                 senden(.überarbeiten(g))
             }
         }.disabled(grund == nil).accessibilityIdentifier("hell-aendern")

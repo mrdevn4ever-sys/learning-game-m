@@ -156,6 +156,77 @@ struct GestaltungsstationTests {
         if !ok { #expect(t == alt) }
     }
 
+    @Test func papierideenBeginnenBeimBildUndErreichenAlleSechsVersuche() throws {
+        typealias Idee = Kontrasttafel.Papieridee
+        var leer = [Kontrasttafel.Farbe](repeating: .frei, count: 16)
+        leer[0] = .eis
+        #expect(Kontrasttafel.fremdbild(leer)?.papieridee == .paar)
+        leer[5] = .nacht
+        #expect(Kontrasttafel.fremdbild(leer)?.papieridee == .ecke)
+        let starts: [Idee] = [.winkel, .winkel, .winkel, .insel, .streifen, .wechsel]
+        try #require(Idee.allCases.count == starts.count)
+        for (idee, start) in zip(Idee.allCases, starts) {
+            let bild = try #require(Kontrasttafel.fremdbild(idee.beispiel))
+            #expect(bild.papieridee == start)
+            var besucht = Set<Int>()
+            var aktuell = idee
+            for _ in 0..<6 {
+                besucht.insert(aktuell.rawValue)
+                aktuell = aktuell.nächste
+            }
+            #expect(aktuell == idee && besucht.count == 6)
+        }
+    }
+
+    @Test func papierbeispielePruefenZeilenUndSpaltenGetrennt() throws {
+        let soll = [(1, 0), (1, 0), (1, 1), (2, 2), (0, 12), (12, 12)]
+        var texte = Set<String>()
+        for (idee, paar) in zip(Kontrasttafel.Papieridee.allCases, soll) {
+            let b = idee.blatt
+            for text in [b.titel, b.auftrag, b.tipp, b.vergleich, b.weiter, idee.auflösung] {
+                #expect(!text.isEmpty)
+                texte.insert(text)
+            }
+            let zeilen = b.raster.split(separator: "/")
+            try #require(zeilen.count == 4 && zeilen.allSatisfy { $0.count == 4 })
+            let beispiel = try #require(Kontrasttafel.fremdbild(idee.beispiel))
+            let waagrecht = beispiel.kanten.filter { $0.0 / 4 == $0.1 / 4 }
+            let senkrecht = beispiel.kanten.filter { $0.0 % 4 == $0.1 % 4 }
+            #expect(waagrecht.count == paar.0 && senkrecht.count == paar.1)
+            #expect(beispiel.urheberschaft == .unknown && beispiel.kreativität == .unknown)
+        }
+        #expect(texte.count == 36)
+    }
+
+    @Test func einFarbwechselImFensterVeraendertGenauDieNachbarseiten() throws {
+        for i in 0..<16 {
+            var f = Kontrasttafel.Papieridee.wechsel.beispiel
+            try #require(f.count == 16)
+            f[i] = f[i] == .sonne ? .nacht : .sonne
+            let neu = try #require(Kontrasttafel.fremdbild(f))
+            let rand = [i / 4, i % 4].filter { $0 == 0 || $0 == 3 }.count
+            #expect(neu.kanten.count == 20 + rand)
+        }
+    }
+
+    @Test func papierbeispielBleibtVonVorlageUndEigenemWerkGetrennt() throws {
+        var t = Kontrasttafel()
+        try malen(&t, .malen(0, .sonne))
+        try malen(&t, .malen(5, .nacht))
+        try malen(&t, .vergleichen(.lebhaft))
+        let alt = t
+        let bild = try #require(t.letzter)
+        let idee = bild.papieridee
+        #expect(idee == .ecke && bild.kanten.isEmpty)
+        var muster = idee.beispiel
+        try #require(muster.count == 16)
+        muster[1] = .frei
+        muster[4] = .nacht
+        let auch = try #require(Kontrasttafel.fremdbild(muster))
+        #expect(auch.kanten.count == 1 && auch.hinweis.contains("A1 und A2"))
+        #expect(!t.vorlageGeöffnet && t == alt && !t.bericht.contains(idee.blatt.titel))
+    }
+
     @Test func nurEinVergleichbaresBildNimmtDieWahlAn() throws {
         var t = Kontrasttafel()
         #expect(Kontrasttafel.Wirkungswahl(.ruhig, für: t) == nil)
