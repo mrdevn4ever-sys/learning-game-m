@@ -542,11 +542,36 @@ final class ReiseheftUITests: XCTestCase {
         return app
     }
 
+    // Zuerst das automatische Anspielen abwarten. Der alte Hinweis allein
+    // darf keinen weiteren Tipp bestätigen, auch nicht beim selben Bild.
+    @MainActor private func lautlos(_ ids: [String], in app: XCUIApplication) {
+        let hinweis = app.staticTexts["bildhilfe-stumm"]
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
+        var vorher: XCUIElement?
+        for (index, id) in ids.enumerated() {
+            let kennung = "bildhilfe-" + id
+            let taste = app.buttons[kennung]
+            XCTAssertTrue(taste.waitForExistence(timeout: 8), kennung)
+            let satz = taste.label.components(separatedBy: " Kein Ton.")[0]
+            XCTAssertFalse(satz.isEmpty, kennung)
+            if index > 0 { tap(kennung, in: app) }
+            let soll = satz + " Kein Ton. Versuch " + String(index + 1)
+            XCTAssertTrue(taste.wait(for: \.label, toEqual: soll, timeout: 8), kennung)
+            XCTAssertEqual(taste.label, soll)
+            XCTAssertTrue(hinweis.waitForExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["bildhilfe-stopp"].isEnabled)
+            if let vorher, vorher.identifier != kennung {
+                XCTAssertFalse(vorher.label.contains(" Kein Ton."))
+            }
+            vorher = taste
+        }
+    }
+
     @MainActor func testBildhilfeStartOhneTonUndWiederkehr() {
         let app = bildstart()
         tap("start-bildhilfe", in: app)
-        tap("bildhilfe-anfang", in: app)
-        XCTAssertTrue(app.staticTexts["bildhilfe-stumm"].waitForExistence(timeout: 8))
+        lautlos(["anfang", "anfang", "reise", "faecher", "rechnen", "lesen", "gruss",
+                 "schreiben", "tier", "anfang"], in: app)
         XCTAssertTrue(app.buttons["bildhilfe-anfang"].label.contains("zum Rechnen"))
         XCTAssertTrue(app.buttons["bildhilfe-faecher"].label.contains("Landkarte"))
         XCTAssertFalse(app.buttons["bildhilfe-stopp"].isEnabled)
@@ -572,10 +597,8 @@ final class ReiseheftUITests: XCTestCase {
         tap("phase0-item-0", in: app)
         tap("phase0-digit-3", in: app)
         tap("rechnen-bildhilfe", in: app)
-        for id in ["frage", "legen", "tipp", "vormachen", "abgabe"] {
-            tap("bildhilfe-" + id, in: app)
-            XCTAssertTrue(app.staticTexts["bildhilfe-stumm"].waitForExistence(timeout: 8))
-        }
+        lautlos(["frage", "frage", "waehlen", "legen", "zurueck", "eingabe",
+                 "uebernehmen", "abgabe", "tipp", "vormachen", "abgabe"], in: app)
         tap("bildhilfe-zu", in: app)
         XCTAssertTrue(app.buttons["bildhilfe-zu"].waitForNonExistence(timeout: 8))
         XCTAssertTrue(app.buttons["phase0-item-0"].isSelected)

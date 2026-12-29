@@ -870,6 +870,10 @@ private struct Heftbilder: View {
     @Environment(\.dynamicTypeSize) private var schrift
     @State private var ton = Vorleseauftrag()
     @State private var wiedergabe = Heftwiedergabe()
+    #if DEBUG
+    // Nur die simulierte fehlende Stimme erhält eine lokale Folgenummer.
+    @State private var stummeProben = 0
+    #endif
     @State private var sichtbar = false
 
     private func stopp() {
@@ -894,7 +898,7 @@ private struct Heftbilder: View {
         #if DEBUG
         let argumente = ProcessInfo.processInfo.arguments
         if argumente.contains("--uitest-store") && argumente.contains("--bildhilfe-ohne-stimme") {
-            wiedergabe.melde(.stumm, für: a)
+            if wiedergabe.melde(.stumm, für: a) { stummeProben += 1 }
             return
         }
         #endif
@@ -970,8 +974,19 @@ private struct Heftbilder: View {
         .onDisappear { sichtbar = false; stopp() }
     }
 
+    private func beschriftung(_ bild: Heftanleitung.Bild) -> Text {
+        guard wiedergabe.ohneTon?.bild == bild else { return Text(verbatim: bild.satz) }
+        #if DEBUG
+        if stummeProben > 0 {
+            return Text(verbatim: bild.satz + " Kein Ton. Versuch " + String(stummeProben))
+        }
+        #endif
+        return Text(verbatim: bild.satz + " Kein Ton.")
+    }
+
     private func taste(_ bild: Heftanleitung.Bild) -> some View {
         let läuft = wiedergabe.auftrag?.bild == bild
+        let stumm = wiedergabe.ohneTon?.bild == bild
         let reihe = schrift >= .xxLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
             : AnyLayout(HStackLayout(spacing: 14))
@@ -986,10 +1001,16 @@ private struct Heftbilder: View {
                 .foregroundStyle(Color(red: 0.065, green: 0.21, blue: 0.23))
                 .padding(.horizontal, 6)
                 .background(Color(red: 0.73, green: 0.89, blue: 0.97), in: RoundedRectangle(cornerRadius: 14))
-                Text(bild.satz).font(.body).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: läuft ? "waveform" : "speaker.wave.2")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(bild.satz).font(.body).multilineTextAlignment(.leading)
+                    if stumm {
+                        Label("Kein Ton", systemImage: "speaker.slash.fill")
+                            .font(.callout.bold())
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: stumm ? "arrow.clockwise" : (läuft ? "waveform" : "speaker.wave.2"))
                     .font(.title3).accessibilityHidden(true)
             }
             .padding(14)
@@ -1000,8 +1021,8 @@ private struct Heftbilder: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(bild.satz))
-        .accessibilityHint("Tippe zum Anhören.")
+        .accessibilityLabel(beschriftung(bild))
+        .accessibilityHint(stumm ? "Tippe für einen neuen Versuch." : "Tippe zum Anhören.")
         .accessibilityIdentifier("bildhilfe-" + bild.id)
     }
 }

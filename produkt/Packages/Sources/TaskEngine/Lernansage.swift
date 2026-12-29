@@ -188,9 +188,12 @@ public struct Heftwiedergabe: Sendable {
 
     public private(set) var stand: Stand = .ruhe
     public private(set) var auftrag: Auftrag?
+    /// Nur die zuletzt bestätigte fehlende Ansage markiert eine Zeile.
+    public private(set) var ohneTon: Auftrag?
     public init() {}
 
     public mutating func wählen(_ bild: Heftanleitung.Bild) {
+        ohneTon = nil
         auftrag = Auftrag(bild)
         stand = .sucht
     }
@@ -202,6 +205,7 @@ public struct Heftwiedergabe: Sendable {
         case (.sucht, .spielt):
             stand = neu
         case (.sucht, .stumm), (.sucht, .fehler), (.spielt, .ruhe):
+            ohneTon = neu == .ruhe ? nil : a
             auftrag = nil
             stand = neu
         default:
@@ -211,6 +215,7 @@ public struct Heftwiedergabe: Sendable {
     }
 
     public mutating func stoppen() {
+        ohneTon = nil
         auftrag = nil
         stand = .ruhe
     }

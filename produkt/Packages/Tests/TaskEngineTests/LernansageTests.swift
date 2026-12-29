@@ -171,6 +171,7 @@ struct LernansageTests {
                 #expect((w.melde(.stumm, für: a)) == false)
                 #expect((w.melde(.fehler, für: a)) == false)
                 #expect((w.melde(.spielt, für: a)) == false)
+                #expect(w.ohneTon == nil)
                 #expect(w.auftrag?.bild == neu)
                 #expect((w.melde(.spielt, für: n)) == true)
                 #expect((w.melde(.ruhe, für: a)) == false)
@@ -192,14 +193,43 @@ struct LernansageTests {
             #expect((w.melde(stand, für: a)) == true)
             #expect(w.auftrag == nil)
             #expect(w.stand == stand)
+            #expect(w.ohneTon == a)
             #expect((w.melde(.spielt, für: a)) == false)
             w.wählen(bild)
             let neu = try #require(w.auftrag)
+            #expect(w.ohneTon == nil)
+            #expect(a != neu)
             #expect((w.melde(.spielt, für: neu)) == true)
             #expect((w.melde(.fehler, für: neu)) == false)
             w.stoppen()
             #expect(w.stand == .ruhe)
             #expect((w.melde(.ruhe, für: neu)) == false)
+        }
+    }
+
+    @Test func nurDieZuletztAngetippteBildzeileMeldetDenTonausfall() throws {
+        let alle = Heftanleitung.start(weiter: false, geschützt: false).bilder + Heftanleitung.rechnen.bilder
+        for erstes in alle {
+            for zweites in alle {
+                var w = Heftwiedergabe()
+                w.wählen(erstes)
+                let a = try #require(w.auftrag)
+                #expect((w.melde(.stumm, für: a)) == true)
+                #expect(w.ohneTon == a)
+                w.wählen(zweites)
+                let b = try #require(w.auftrag)
+                #expect(a != b)
+                #expect(w.ohneTon == nil)
+                #expect((w.melde(.stumm, für: a)) == false)
+                #expect((w.melde(.stumm, für: b)) == true)
+                #expect((w.melde(.fehler, für: a)) == false)
+                #expect(w.ohneTon == b)
+                #expect(w.ohneTon?.bild == zweites)
+                w.stoppen()
+                #expect(w.ohneTon == nil)
+                #expect((w.melde(.stumm, für: b)) == false)
+                #expect(w.ohneTon == nil)
+            }
         }
     }
 }

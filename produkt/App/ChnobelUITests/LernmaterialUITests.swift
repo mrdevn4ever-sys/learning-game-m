@@ -1654,6 +1654,32 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
     }
 
+    @MainActor private func prüftasteImMondbeispiel(_ app: XCUIApplication, wahl: Int?,
+                                                     file: StaticString = #filePath, line: UInt = #line) {
+        let id = "wissen-fall-pruefen"
+        let tasten = app.buttons.matching(identifier: id)
+        let taste = tasten.firstMatch
+        // Bei einem Fehler bleiben fehlende Taste, doppelte Taste und
+        // falscher Freigabezustand als eigene Prüfstellen unterscheidbar.
+        guard taste.waitForExistence(timeout: 8) else { return XCTFail("Prüftaste fehlt") }
+        XCTAssertEqual(tasten.count, 1)
+        XCTAssertEqual(taste.label, "Antwort prüfen")
+        for i in 0...1 {
+            let option = app.buttons["wissen-fall-wahl-" + String(i)]
+            XCTAssertTrue(option.waitForExistence(timeout: 8))
+            XCTAssertTrue(option.wait(for: \.isSelected, toEqual: wahl == i, timeout: 8))
+            XCTAssertEqual(option.isSelected, wahl == i)
+        }
+        if wahl == nil {
+            XCTAssertTrue(taste.wait(for: \.isEnabled, toEqual: false, timeout: 8))
+            XCTAssertFalse(taste.isEnabled, file: file, line: line)
+        } else {
+            XCTAssertTrue(taste.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+            XCTAssertTrue(taste.isEnabled, file: file, line: line)
+            tippe(taste, id, app, file: file, line: line)
+        }
+    }
+
     @MainActor func testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe() {
         let app = start()
         bildsuche(app)
@@ -1665,7 +1691,7 @@ final class LernmaterialUITests: XCTestCase {
         let herkunft = finde("wissen-fall-quelle", app)
         XCTAssertTrue(herkunft.wait(for: \.label, toEqual: quelle, timeout: 8))
         XCTAssertEqual(herkunft.label, quelle)
-        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        prüftasteImMondbeispiel(app, wahl: nil)
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         tippe("wissen-fall-herkunft", app)
         warteAufText("wissen-fall-beleg", "NASA", app)
@@ -1683,13 +1709,14 @@ final class LernmaterialUITests: XCTestCase {
             return XCTFail("Die zweite Erklärung fehlt.")
         }
         tippe(tasten[i], app)
-        tippe("wissen-fall-pruefen", app)
+        prüftasteImMondbeispiel(app, wahl: i)
         XCTAssertTrue(finde("wissen-fall-grund", app).label.contains("von uns weg"))
-        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        prüftasteImMondbeispiel(app, wahl: nil)
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         tippe(tasten[1 - i], app)
-        tippe("wissen-fall-pruefen", app)
+        prüftasteImMondbeispiel(app, wahl: 1 - i)
         XCTAssertEqual(finde("wissen-fall-antwort", app).label, "Wir sehen wenig von der hellen Mondhälfte.")
+        XCTAssertTrue(app.buttons["wissen-fall-pruefen"].waitForNonExistence(timeout: 8))
         XCTAssertTrue(finde("wissen-fall-stand", app).label.contains("verbessert"))
         XCTAssertTrue(finde("wissen-fall-gegenfrage", app).label.contains("«Die Sonne beleuchtet nur einen Streifen.»"))
         XCTAssertEqual(finde("wissen-fall-quelle", app).label, quelle)
@@ -1698,7 +1725,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("wissen-quelle", app).label, quelle)
         XCTAssertFalse(element("wissen-probe", app).exists)
         tippe("wissen-fall-start", app)
-        XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        prüftasteImMondbeispiel(app, wahl: nil)
         XCTAssertFalse(element("wissen-fall-tipp", app).exists)
         XCTAssertEqual(finde("wissen-fall-quelle", app).label, quelle)
         tippe("wissen-fall-loesung", app)
