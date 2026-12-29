@@ -125,9 +125,9 @@ def verteilen(daten):
     # Die neue Fallfrage erhält ihren eigenen Platz im kürzesten UI-Teil.
     zusatz = [r for r in soll["ui"] if r["id"] == FALLFRAGE]
     verlange(len(zusatz) == 1, "Fallfrage fehlt oder ist doppelt")
-    neu = [r for r in soll["ui"] if r["id"] in NACHLESEN]
-    verlange(Counter(r["id"] for r in neu) == Counter(NACHLESEN), "Leseübungen unvollständig")
-    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + neu]
+    leseproben = [r for r in soll["ui"] if r["id"] in NACHLESEN]
+    verlange(Counter(r["id"] for r in leseproben) == Counter(NACHLESEN), "Leseübungen unvollständig")
+    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + leseproben]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
@@ -168,7 +168,7 @@ def verteilen(daten):
     # drei Gruppen ist jeweils genau ein Platz bis zur Obergrenze frei.
     for i, name in enumerate(NACHLESEN):
         verlange(len(folgen[i]["ui"]) == grenze - 1, "Platz für Leseübungen")
-        folgen[i]["ui"].append(next(r for r in neu if r["id"] == name))
+        folgen[i]["ui"].append(next(r for r in leseproben if r["id"] == name))
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
                  == Counter(r["id"] for r in soll[gruppe]), "Unvollständige Verteilung")
