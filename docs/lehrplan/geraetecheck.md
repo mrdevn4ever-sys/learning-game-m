@@ -1045,3 +1045,19 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 4. Bei «Türen» den Eingabehinweis öffnen, anschliessend «Türe» als ersten Versuch abgeben. Die Lösung zählt, der Hinweis bleibt als Hilfe sichtbar. Die Abgabe im zweiten Profil darf sich dadurch nicht ändern. Bei der Temperaturfrage mit «Di.» prüfen, dass der Vergleich erst nach erfolgreicher Abgabe und ohne Kopie der Eingabe erscheint.
 
 5. Die App neu starten und die Berichte der beiden Profile prüfen. Kein Rohtext, kein flüchtiger Schreibvergleich und kein behaupteter Hörerfolg. Das angeforderte Vorlesen bleibt vermerkt. Die Hörhilfe darf in einer frischen Runde nicht übernommen werden.
+
+## Zahl selbst finden · 87eb192
+
+[Produkt 87eb192](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536582820) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52535866286)
+
+1. Luzern, Mathematik 1 öffnen. Mit VoiceOver nach «Clowns auf der Bühne» suchen. In «Zahlenaufgaben» muss der Treffer zur Station «Am Teich» gehören. Die vorige Station vorlesen lassen. Nach der Stationsantwort über «Neue Frage · Zahl selbst finden» einsteigen. Beim Öffnen muss der alte Ton enden.
+
+2. Text mit der Systemstimme hören. Bei fehlender Stimme mitlesen. Vor dem ersten Versuch sind weder Hilfe noch Lösung zu hören. Einmal mit «5 cm» prüfen. Der Hinweis darf keinen Versuch verbrauchen. Dann 4 eingeben und «Zahl prüfen» wählen. Am Fokus muss die Rückmeldung zur kleineren Zahl erscheinen.
+
+3. Mit VoiceOver beide Hilfen einzeln holen. Der zweite Fokus gehört zum zweiten Schritt. Systemunterbruch auslösen, drehen und nach dem Neustart fortsetzen. Der erste Versuch und die Hilfen bleiben erhalten. Nach der Rückkehr wird der Ton nur auf Wunsch erneut abgespielt.
+
+4. Im Schreibblatt die 5 eingeben, prüfen und den Auftrag mit Münzen zeigen. Das Kind schätzt seinen Weg selbst ein. Das Ergebnis ist eine Korrektur mit zwei Hilfen. Die nächste Wiederholung ist nach einem Tag vorgesehen. Nach Schliessen und Öffnen soll «Letzte Lösung ansehen» vom frischen Versuch getrennt sein.
+
+5. Im Berner Profil mit grosser Schrift eine neue Aufgabe ohne Hilfe gleich richtig lösen und «Ich habe meinen Weg gezeigt» wählen. Den Termin nach drei Tagen, die noch frühere Frist nach verfrühtem Üben und das Verhalten bei fehlender Uhrzeit getrennt prüfen. Einen offenen Entwurf erst behalten und dann verwerfen. Bei einer anderen Aufgabe ohne Abgabe selbst vergleichen.
+
+6. Elternansicht und Export getrennt prüfen. Nach 21 Versuchen zeigt die Übersicht die letzten 20, der gewählte Teil «Lernstationen» enthält alle. Keine Rohzahl, kein als Erfolg verbuchter Selbstvergleich, keine an das andere Kinderprofil übertragene Antwort. Mit Tastatur und Schaltersteuerung im Hoch- und Querformat wiederholen.

@@ -341,3 +341,7 @@ Die [192 zusätzlichen Texte](lehrplan/jahreswechsel.md) und die kurzen Präzisi
 ## Wortantworten, Sprachabschnitte und Lernhefte · 746a22a
 
 Die [sechs Hefte](lehrplan/selbst-antworten.md) verwenden die Lerntexte aus dem vorhandenen [Katalog](../produkt/inhalte/lernreise/freifragen-v1.json). Die 32 ergänzenden Formvarianten, die 20 Rückfragen, die Schreibhinweise und die Formulierungen für Erwachsene wurden mit KI-Unterstützung erstellt. Die Auswahl der Zitate für die Systemstimmen stammt aus den zugehörigen Fragen. Es wurden keine Stimmen aufgenommen und keine echten Antworten von Kindern übernommen. Die unabhängige Prüfung von Inhalt und Rechten steht aus.
+
+## Zahlenaufgaben und sechs Klassenhefte · 87eb192
+
+Die 181 neuen Aufträge mit Titeln, zwei Hilfen, Rechenweg und eigener Anwendung sind mit KI-Unterstützung entstanden. Die [sechs Hefte](lehrplan/zahlenaufgaben.md) verwenden die Texte aus [Zahlenheft.swift](../produkt/Packages/Sources/TaskEngine/Zahlenheft.swift). Die [Vergleichstabelle](lehrplan/zahlenvergleich.tsv) enthält KI-Antworten ohne Lösungsschlüssel. Die Stationsnamen und die Verweise auf die kantonalen Dokumente stammen aus den beiden Projektregistern. Es wurden keine Lehrplanseiten, Schülerarbeiten oder Tonaufnahmen übernommen. Die unabhängige Prüfung steht aus.

@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zahlen selbst bestimmen · 87eb192 · 29. Dezember 2026
+
+[Stand 87eb192](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-87eb192.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52535866286)
+
+Alle 181 Mathematikstationen haben zusätzlich zur ersten Frage eine eigenständige [Zahlenaufgabe](../docs/lehrplan/zahlenaufgaben.md) mit Suchbegriff, zwei Hilfen, Eingabe, Korrektur, Rechenweg und einer offenen Anwendung. Das Kind kann selbst vergleichen, einen Versuch pausieren und getrennt von der Station wiederholen. Die App unterscheidet eine Abgabe vom freiwilligen Öffnen der Lösung und von der eigenen Einschätzung.
+
+Die sechs [Klassenhefte](../docs/lehrplan/zahlenaufgaben.md) enthalten 42, 30, 27, 24, 29 und 29 Aufgaben. Beim [Gegenrechnen ohne Schlüssel](../docs/lehrplan/zahlenvergleich.tsv) stimmten zunächst 180 Ergebnisse. Nach der Klärung der Raupenfrage und zwölf weiteren Präzisierungen stimmen alle 181 Ergebnisse. Die Vergleiche stammen aus getrennten KI-Durchgängen. Das [lokale Prüfprogramm](werkzeuge/lernreise/zahlenaufgaben.py) glich 362 kantonale Zuordnungen ab und erkannte alle 2’172 Veränderungen in Heftkopien.
+
+Im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536582820) bestanden 1’972 Tests in 195 Gruppen. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534863379/job/162537410461) und der [Abgleich der erhaltenen Testdefinitionen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534644664/job/162536645178) bestanden. Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536583353) meldet drei Konflikte. Die [neuen Geräteprüfungen](../docs/lehrplan/geraetecheck.md) stehen aus. Der Stand ist nicht abgenommen.
+
 ## Freie Antworten und sprachlich getrennte Vorlesehilfe · 746a22a · 29. Dezember 2026
 
 [Stand 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-746a22a.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)

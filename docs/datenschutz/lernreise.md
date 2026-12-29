@@ -255,3 +255,11 @@ Das bestehende lokale Reisejournal erfasst neu je bestätigter Hilfe im zweiten 
 Bei den 17 Kurzaufgaben in den Fremdsprachen speichert das Prüfheft den ersten Vorlesewunsch als eigenen Schritt im bestehenden lokalen Journal. Abschnittsnummer der Sprachausgabe, Stimme, Ton, Eingabe und der Text des Schreibvergleichs werden nicht gespeichert. Die Vorlesehilfe kann auch dann vermerkt sein, wenn der Start ausfällt. Die Anforderung belegt kein Hörverstehen. Die neue Schrittart erfordert einen passenden Leser. Ein Zurückwechseln auf ältere App-Versionen mit neuen Einträgen wurde nicht nachgewiesen.
 
 Beim Wechsel in den Hintergrund oder beim Schliessen wird der flüchtige Schreibvergleich entfernt. Die Eingabe im unfertigen Blatt bleibt bei einem App-Wechsel in der verdeckten Ansicht. Für offene Antworten wird nur der angeforderte Formhinweis im bekannten Ablauf vermerkt. Beim flüchtigen Üben ausserhalb des Journals entsteht kein solcher Eintrag.
+
+## Zahl selbst finden · 87eb192
+
+Das lokale Journal hält den Stationscode, das Profil über die Heftzuordnung, den Kanton, die Nummer des Versuchs und Zeitangaben fest. Die Schritte enthalten die erste Anforderung zum Vorlesen vor dem Vergleich, die angeforderten Hilfestufen, je Abgabe die Richtung des Vergleichs oder einen Treffer, den freiwilligen Selbstvergleich und die eigene Einschätzung. Die Anforderung allein belegt keine Wiedergabe.
+
+Die Zahleneingabe und Striche gehören nicht zur gespeicherten Aktion. Unterschiedliche Zahlen mit gleicher Richtung haben im selben Versuch dasselbe Vergleichsergebnis. Zusammen mit dem Lösungswert kann ein Treffer die Zahl verraten und ein abweichender Vergleich den Bereich einschränken. Das Feld kann bei einem kurzen App-Wechsel in der verdeckten Ansicht erhalten bleiben. Nicht bestätigte Zahlen werden beim Verwerfen oder nach dem Schliessen des Blatts nicht wiederhergestellt.
+
+Im Elternbereich sind die letzten 20 begonnenen Versuche zugänglich. Die Auswahl «Lernstationen» im Bericht enthält sämtliche begonnenen Zahlenblätter des Hefts. Der Kurzbericht allein übernimmt sie nicht. Die Prüfung des lokalen Neustarts, des Profilwechsels und der Löschung im Swift-Paket ersetzt keine Prüfung der Dateiablage auf dem iPad und der Handhabung exportierter Berichte. Die Rückkehr zu älteren Lesern nach einem neuen Journaleintrag ist ungeprüft.
