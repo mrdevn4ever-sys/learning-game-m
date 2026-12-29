@@ -94,7 +94,7 @@ class AblaufTests(unittest.TestCase):
                     self.assertIn("angebot(f.name, f.fach.symbol, f.taste,", reise)
                 elif wert.startswith(("lernen-", "weiter-")):
                     ende = wert.split("-", 1)[1]
-                    muster = f'.accessibilityIdentifier(folge ? "weiter-{ende}" : "lernen-{ende}")'
+                    muster = f'.accessibilityIdentifier(kennung("{ende}"))'
                 else:
                     muster = '.accessibilityIdentifier("' + wert + '")'
                 self.assertEqual(sum(x.count(muster) for x in ansichten), 1, wert)
@@ -125,16 +125,24 @@ class AblaufTests(unittest.TestCase):
         self.assertNotIn("if !notiz", vergleich)
         self.assertNotIn("notiz.hatInhalt", vergleich)
         self.assertIn("private var folge: Bool { abschnitt == .weitereIdee }", lern)
+        self.assertEqual(lern.count('''private func kennung(_ name: String) -> String {
+        if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
+        return (folge ? "weiter-" : "lernen-") + name
+    }'''), 1)
+        for zweit, fokus, rolle in (("false", "tippt", "ersteIdee"), ("true", "ändert", "weitereIdee")):
+            start = f"Lernentwurf(notiz: entwurf(zweit: {zweit}), mitSchreibknopf: false, tastatur: ${fokus},"
+            ende = f"abschnitt: .{rolle}, anschluss: true)"
+            self.assertEqual(" ".join(lern.split()).count(start + " " + ende), 1)
         for ende in ("entwurf-oeffnen", "entwurf", "entwurf-fertig", "skizze", "striche",
                      "leeren", "strich-zurueck", "strich-vor"):
             self.assertEqual(lern.count(
-                f'.accessibilityIdentifier(folge ? "weiter-{ende}" : "lernen-{ende}")'), 1)
+                f'.accessibilityIdentifier(kennung("{ende}"))'), 1)
 
     def test_uebernahme_nur_mit_schreibrahmen_und_aktivem_profil(self):
         p = Path("produkt/App/Chnobel/Views")
         lern = (p / "LernmaterialView.swift").read_text(encoding="utf-8")
         reise = (p / "LernreiseView.swift").read_text(encoding="utf-8")
-        self.assertIn("if mitSchreibknopf && schreibrahmen != nil && !notiz.text.trimmingCharacters", lern)
+        self.assertEqual(lern.count("if !anschluss && mitSchreibknopf && schreibrahmen != nil && !notiz.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {"), 1)
         self.assertIn("Schreibknopf(text: notiz.text,", lern)
         self.assertIn("Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil)", reise)
         for name in ("medienlabor", "zielwege"):
