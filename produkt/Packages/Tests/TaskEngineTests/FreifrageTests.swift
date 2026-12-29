@@ -140,7 +140,10 @@ struct FreifrageTests {
             "sport-4-vertiefung-freilauf-v1", "sport-4-choreo-v1", "sport-6-teilung-v2", "sport-6-vergleich-v1"]
         for id in fest {
             let f = try #require(Freifrage.finden(id))
-            for z in ["12", "12 3", "12345"] {
+            // Eine Folge ab fünf Ziffern fällt schon unter den Kontaktschutz.
+            #expect(f.prüfen("12345") == .zurück(Hausblatt.Hinweis.privat.text))
+            #expect(f.eingabehinweis("12345") == nil)
+            for z in ["12", "12 3", "1234"] {
                 let hilfe = try #require(f.eingabehinweis(z))
                 #expect(!hilfe.contains("bis zu vier") && !hilfe.contains("Nullen"))
             }

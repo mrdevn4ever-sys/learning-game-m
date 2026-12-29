@@ -342,14 +342,20 @@ public struct Lernsuche: Sendable {
                     "Eine Bitte ist ein Wunsch, den du jemandem sagst. Das höfliche Wort «bitte» heisst dagegen «" + paar.original + "»."
                 return Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
             }
-            // Für «bitte» gibt es keine französische Wortkarte. Nur die
-            // feste Zusatzfrage an der passenden Seite für Wünsche anbieten.
-            if !morgen, sprache == nil || sprache == .franzoesisch,
-               !paare.contains(where: { $0.lektion.fach == .franzoesisch }),
-               let seite = seiten.first(where: { $0.lektion.id == "franzoesisch-4-snack-v1" }) {
-                let titel = "une demande — eine Bitte"
-                let regel = "Eine Bitte ist ein Wunsch, den du jemandem sagst. Um eine Freundin höflich zu bitten, kannst du «s’il te plaît» sagen."
-                paare.append(Treffer(lektion: seite.lektion, buchtitel: titel, erklärung: titel + ". " + regel))
+            // Die zweite Fremdsprache beginnt im jeweiligen Kanton in
+            // Klasse 5. Eine Seite aus Klasse 4 ist dort nicht im Index.
+            if !morgen {
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    guard sprache == nil || sprache == fach,
+                          !paare.contains(where: { $0.lektion.fach == fach }) else { continue }
+                    let englisch = fach == .englisch
+                    let id = englisch ? "englisch-6-request-zusatz" : "franzoesisch-5-aide-zusatz"
+                    guard let seite = seiten.first(where: { $0.lektion.id == id }) else { continue }
+                    let titel = englisch ? "a request — eine Bitte" : "une demande — eine Bitte"
+                    let höflich = englisch ? "please" : "s’il te plaît"
+                    let regel = "Eine Bitte ist ein Wunsch, den du jemandem sagst. Um eine Freundin höflich zu bitten, kannst du «" + höflich + "» sagen."
+                    paare.append(Treffer(lektion: seite.lektion, buchtitel: titel, erklärung: titel + ". " + regel))
+                }
             }
             return paare.isEmpty ? .unbekannt : Self.antwort(paare)
         }

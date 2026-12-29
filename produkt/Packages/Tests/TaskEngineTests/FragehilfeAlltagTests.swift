@@ -95,12 +95,16 @@ struct FragehilfeAlltagTests {
                                             ("die Bitte", "Englisch", "a request"),
                                             ("der Morgen", "Französisch", "le matin"),
                                             ("der Morgen", "Englisch", "morning")] {
-                let f = try #require(suche.auskunft("Wie heisst \(begriff) auf \(sprache)?").faden)
+                let f = try #require(suche.auskunft("Wie heisst \(begriff) auf \(sprache)?").faden, "\(ort) · \(begriff) · \(sprache)")
+                let lektion = try #require(f.seite?.lektion)
+                #expect(ort.fächer(stufe: lektion.stufe).contains(lektion.fach))
                 #expect(f.lesefach == .deutsch && f.seite?.originalton == wort)
                 #expect(f.seite?.vertiefung != nil && f.seite?.lektion.fach.titel == sprache)
             }
         }
         #expect(Lernsuche(kanton: .luzern, stufe: 1).frage("Wie heisst eine Bitte auf Französisch?") == .unbekannt)
+        #expect(Lernsuche(kanton: .luzern, stufe: 4).frage("Wie heisst eine Bitte auf Französisch?") == .unbekannt)
+        #expect(Lernsuche(kanton: .bern, stufe: 4).frage("Wie heisst eine Bitte auf Englisch?") == .unbekannt)
         for (frage, wort, fach) in [("Wie heisst warum auf Englisch?", "why", Reisefach.englisch),
                                     ("Was heisst où auf Deutsch?", "où", .franzoesisch)] {
             let erster = try #require(Self.lu.auskunft(frage).faden)

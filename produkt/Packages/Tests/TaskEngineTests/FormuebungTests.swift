@@ -39,7 +39,17 @@ struct FormuebungTests {
                     if f.art == .zahl, let n = Int(text) {
                         let passend = try #require(Antwortspur.vorgaben[f.id])
                         #expect(!(passend.passend + passend.abweichend).compactMap { Int($0) }.contains(n))
-                        let abgabe = try befund(f, text)
+                        // «08» ist absichtlich eine unvollständige Jahreszahl.
+                        // Der reine Wert bleibt auch mit vier Stellen eine
+                        // andere Zahl. Nur dann darf ein Befund entstehen.
+                        let jahrKurz = f.id == "nmg-3-zeit-v1" && text == "08"
+                        if jahrKurz {
+                            #expect(v.anders == text && v.passt == "2008")
+                            #expect(f.prüfen(text) == .zurück("Hier ist eine Jahreszahl mit genau vier Ziffern gefragt."))
+                            #expect(Freifrage.norm(text, .zahl) == Freifrage.norm("0008", .zahl))
+                            #expect(f.eingabehinweis(text) != nil)
+                        }
+                        let abgabe = try befund(f, jahrKurz ? "0008" : text)
                         #expect(!abgabe.passt)
                         #expect(f.prüfschritt(abgabe) == "Prüfe noch einmal die gesuchte Grösse und deine Zahl.")
                     } else if case .erkannt = f.prüfen(text) {
