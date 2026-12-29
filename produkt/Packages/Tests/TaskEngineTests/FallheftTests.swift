@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import TaskEngine
 
-struct FallheftTests {
+struct FallheftTests: Stationsprobe {
     private let code = "MU.1.A.1.a"
     private var id: Fallheft.ID { Fallheft.ID(code, .luzern, 1) }
 
@@ -19,9 +19,10 @@ struct FallheftTests {
 
     private func start() throws -> Lernreise {
         var h = Lernreise()
-        for z: Stationsjournal.Schritt in [.öffnen, .zurFrageV2, .auswahlV2(vertauscht: false), .abgeben(.wahl(1))] {
-            try spiel(&h, .stationV1(id, z))
-        }
+        let s = try #require(Lernstation.finden(code))
+        try vorbereiten(&h, id, s)
+        try setze(&h, id, .zurFrageV2)
+        try setze(&h, id, .abgeben(.wort(s.richtig)))
         return h
     }
 
@@ -78,6 +79,20 @@ struct FallheftTests {
                         if a.contains(where: { $0.weg == .fallprobe }) {
                             #expect(a.count == 1 && a[0].von == nr && !a[0].begonnen)
                             #expect(b == a && a[0].kennung == "fallprobe")
+                            // Auch den tatsächlichen Einstieg mitsamt der Fachaufgabe durchspielen.
+                            var reise = h
+                            try vorbereiten(&reise, nr, s)
+                            try setze(&reise, nr, .zurFrageV2)
+                            try setze(&reise, nr, .auswahlV2(vertauscht: false))
+                            try setze(&reise, nr, .abgeben(.wahl(s.richtig)))
+                            let ziel = try #require(reise.zusatzwege(nr).first)
+                            let beleg = reise.stationen
+                            let tausch = k == .bern
+                            try spiel(&reise, .fallprobeV1(nr, .beginnen(vertauscht: tausch)))
+                            try #require(reise.erreichbar(ziel))
+                            try spiel(&reise, .fallprobeV1(nr, .prüfen(tausch ? 1 : 0)))
+                            #expect(reise.fallheft.letzter(k, s.code)?.selbständig == true)
+                            #expect(reise.stationen == beleg)
                             neu.insert(s.code)
                         }
                     }
