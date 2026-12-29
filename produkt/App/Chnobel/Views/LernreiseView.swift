@@ -599,6 +599,18 @@ struct LernreiseView: View {
         }
     }
 
+    private func lernwegÖffnen(_ weg: Lektionsweg, _ zumAbschnitt: Bool) {
+        guard phase == .active, status == .bereit, !beschäftigt, sitzung == nil,
+              lernstart == nil, !zielwege, kartendenken == nil, heft.verfügbar(weg) else { return }
+        stoppen()
+        if zumAbschnitt {
+            übungsziel = weg.abschnitt.id
+            zielwege = true
+        } else {
+            lernstart = .lernweg(weg)
+        }
+    }
+
     private func auswählen(_ p: Wiederblick.Punkt) {
         let jetzt = Int64(Date().timeIntervalSince1970)
         guard phase == .active, sitzung == nil, status == .bereit, !beschäftigt,
@@ -883,7 +895,7 @@ struct LernreiseView: View {
                 zielknopf
                 termineKnopf
             }
-            Lektionsliste(heft: heft) { eintrag in
+            Lektionsliste(heft: heft, abschnitt: { lernwegÖffnen($0, true) }) { eintrag in
                 stoppen()
                 lernstart = .wiedersehen(eintrag)
             }
@@ -965,8 +977,8 @@ struct LernreiseView: View {
                     fachKnopf(fach)
                 }
             }
-            if !vertiefung {
-                LernkompassView(heft: heft, starten: { ändern($0) }, beispiel: { lektion in
+            Group {
+                LernkompassView(heft: heft, ton: lernstimmen, weiter: lernwegÖffnen, starten: { ändern($0) }, beispiel: { lektion in
                     stoppen()
                     lernstart = .aufgabe(lektion)
                 }, anschluss: { angebot in
@@ -2286,6 +2298,7 @@ private struct Luzernfahrt: View {
 @MainActor
 private struct Lektionsliste: View {
     let heft: Lernreise
+    let abschnitt: (Lektionsweg) -> Void
     let öffnen: (Lektionsheft.Eintrag) -> Void
     @State private var offen = false
     @State private var anzahl = 5
@@ -2350,6 +2363,9 @@ private struct Lektionsliste: View {
             .accessibilityLabel(e.angabe.einstieg.titel + " · " + e.lektion.titel)
             .accessibilityIdentifier("lektionscheck-start-" + punkt.id)
             .buttonStyle(.bordered)
+            if let weg = Lektionsweg(eintrag: e, heft: heft.lektionen) {
+                Abschnittstaste(weg: weg, id: "lektionscheck-abschnitt-" + punkt.id) { abschnitt(weg) }
+            }
         }
     }
 }

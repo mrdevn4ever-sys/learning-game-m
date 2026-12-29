@@ -11,10 +11,18 @@ struct LernkompassView: View {
     private let anschluss: (Kartenanschluss) -> Void
     @State private var offen = false
 
-    init(heft: Lernreise, starten: @escaping (Lernreise.Aktion) -> Void,
+    private let ton: Lernstimmen
+    private let weiter: (Lektionsweg, Bool) -> Void
+    @State private var auswahlOffen = Set<Reisefach>()
+    @State private var moduleOffen = false
+
+    init(heft: Lernreise, ton: Lernstimmen, weiter: @escaping (Lektionsweg, Bool) -> Void,
+         starten: @escaping (Lernreise.Aktion) -> Void,
          beispiel: @escaping (Lernlektion) -> Void, anschluss: @escaping (Kartenanschluss) -> Void) {
         self.heft = heft
         self.starten = starten
+        self.ton = ton
+        self.weiter = weiter
         self.beispiel = beispiel
         self.anschluss = anschluss
     }
@@ -34,6 +42,12 @@ struct LernkompassView: View {
                         HStack(spacing: 12) { knöpfe(ziel) }.fixedSize(horizontal: true, vertical: false)
                         VStack(alignment: .leading, spacing: 6) { knöpfe(ziel) }
                     }
+                    ton.deutsch("Vorschlag hören", kurzesZiel(ziel) + ". " + ziel.fach.titel + ". " + grund(ziel), id: "lernkompass")
+                    if let thema = ziel.thema, let weg = Lektionsweg(thema: thema, heft: heft.lektionen) {
+                        wegwahl(weg, id: "lernkompass-startweg", abschnitt: false)
+                    }
+                    let module = heft.modulLernwege
+                    if !module.isEmpty { Divider(); modulangebote(module) }
                     if !kompass.themen.isEmpty {
                         Divider()
                         fortschritt(kompass)
@@ -44,8 +58,49 @@ struct LernkompassView: View {
                 .background(.background, in: RoundedRectangle(cornerRadius: 18))
             }
         }
-        .onChange(of: heft.stufe) { offen = false }
-        .onChange(of: heft.kanton) { offen = false }
+        .onChange(of: heft.stufe) { schliessen() }
+        .onChange(of: heft.kanton) { schliessen() }
+        .privacySensitive()
+    }
+
+    private func schliessen() {
+        offen = false
+        moduleOffen = false
+        auswahlOffen.removeAll()
+        ton.stoppen()
+    }
+
+    private func modulangebote(_ liste: [Lektionsweg]) -> some View {
+        DisclosureGroup(isExpanded: $moduleOffen) {
+            Text("Hier stehen Themen aus Modulfragen mit Tipp oder einer abweichenden Antwort. Es zählt die letzte bestätigte Wahl zur jeweiligen Lernseite.")
+                .font(.callout)
+            ForEach(liste, id: \.lektion.id) { weg in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(weg.lektion.fach.titel + " · " + weg.lektion.titel).font(.headline)
+                    wegwahl(weg, id: "lernkompass-modul-" + weg.lektion.id, abschnitt: true)
+                    Divider()
+                }
+            }
+        } label: {
+            Label("Nach dem Modultest", systemImage: "book.closed")
+                .frame(minHeight: 44).accessibilityValue(moduleOffen ? "Geöffnet" : "Geschlossen")
+                .accessibilityIdentifier("lernkompass-module")
+        }.onChange(of: moduleOffen) { if !moduleOffen { ton.stoppen() } }
+    }
+
+    private func wegwahl(_ weg: Lektionsweg, id: String, abschnitt: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(weg.grund).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(id + "-grund")
+            Button { weiter(weg, false) } label: {
+                Label("Weiter mit «" + weg.einstieg.titel + "»", systemImage: "book.pages")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }.accessibilityHint(Text(weg.lektion.titel)).accessibilityIdentifier(id)
+            if abschnitt {
+                Abschnittstaste(weg: weg, id: id + "-abschnitt") { weiter(weg, true) }
+            }
+            ton.deutsch("Weg hören", weg.ansage, id: id)
+        }
     }
 
     private func kurzesZiel(_ ziel: Lernkompass.Vorschlag) -> String {
@@ -108,13 +163,17 @@ struct LernkompassView: View {
                 ForEach(heft.fächer, id: \.self) { fach in
                     let themen = kompass.themen.filter { $0.lektion.fach == fach }
                     if !themen.isEmpty {
-                        DisclosureGroup {
+                        DisclosureGroup(isExpanded: Binding(get: { auswahlOffen.contains(fach) }, set: { auf in
+                            if auf { auswahlOffen.insert(fach) }
+                            else { auswahlOffen.remove(fach); ton.stoppen() }
+                        })) {
                             ForEach(themen) { thema in
                                 zeile(thema, üben: kompass.vorschlag?.grund != .pause)
                             }
                         } label: {
                             Label(fach.titel, systemImage: fach.symbol)
                                 .font(.headline).frame(minHeight: 44)
+                                .accessibilityValue(auswahlOffen.contains(fach) ? "Geöffnet" : "Geschlossen")
                                 .accessibilityIdentifier("lernkompass-fach-" + fach.rawValue)
                         }
                     }
@@ -125,8 +184,9 @@ struct LernkompassView: View {
             .padding(.top, 10)
         } label: {
             Label("Meine Themen", systemImage: "map")
-                .frame(minHeight: 44).accessibilityIdentifier("lernkompass-stand")
-        }
+                .frame(minHeight: 44).accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+                .accessibilityIdentifier("lernkompass-stand")
+        }.onChange(of: offen) { if !offen { ton.stoppen() } }
     }
 
     private func zeile(_ thema: Lernkompass.Thema, üben: Bool) -> some View {
@@ -151,6 +211,9 @@ struct LernkompassView: View {
             }
             .accessibilityLabel(Text("Beispiel und eigene Aufgabe für " + thema.lektion.titel))
             .accessibilityIdentifier("lernkompass-lesen-" + thema.id)
+            if let weg = Lektionsweg(thema: thema, heft: heft.lektionen) {
+                wegwahl(weg, id: "lernkompass-weiter-" + thema.id, abschnitt: true)
+            }
             if let angebot = thema.anschluss(im: heft.denkbuch) {
                 Text(angebot.auftrag).font(.callout)
                 Button { anschluss(angebot) } label: {
@@ -158,6 +221,7 @@ struct LernkompassView: View {
                 }
                 .accessibilityHint("Öffnet drei Aufgaben im eigenen Heft. Deine Spielkarte bleibt unverändert.")
                 .accessibilityIdentifier("lernkompass-denken-" + thema.id)
+                ton.deutsch("Zusatzfrage hören", angebot.auftrag, id: "lernkompass-denken-" + thema.id)
             }
             Divider()
         }
@@ -1367,5 +1431,21 @@ private struct Denkbild: View {
                 }
             }
         }
+    }
+}
+
+@MainActor
+struct Abschnittstaste: View {
+    let weg: Lektionsweg
+    let id: String
+    let öffnen: () -> Void
+
+    var body: some View {
+        Button(action: öffnen) {
+            Label("Im Abschnitt üben · " + weg.abschnitt.titel, systemImage: "signpost.right")
+                .multilineTextAlignment(.leading).frame(minHeight: 44)
+        }
+        .accessibilityHint("Zeigt vier Übungsaufgaben zum ganzen Abschnitt. Dort können auch andere Themen vorkommen.")
+        .accessibilityIdentifier(id)
     }
 }

@@ -335,4 +335,159 @@ struct LernkompassTests {
         let nachher = try #require(Lernkompass(heft: h, jetzt: t + 6).themen.first { $0.id == karte.id })
         #expect(nachher.anschluss(im: h.denkbuch) == nil)
     }
+
+    @Test func direkterSprungUndUnbekannteAnzeigeSetzenKeinenTermin() throws {
+        for zeiten: [Int64] in [[100_000, 100_000, 1], [0, 1, 1], [100_000, 1, 2], [1, 0, 2]] {
+            var h = Lernreise()
+            try #require(h.anwenden(.fachrunde(.deutsch), zeit: zeiten[0]) == true)
+            let k = try #require(h.runde?.karte)
+            try #require(h.anwenden(.wählen((k.richtig + 1) % 3), zeit: zeiten[1]) == true)
+            try #require(h.anwenden(.prüfen, zeit: zeiten[2]) == true)
+            try #require(h.anwenden(.beenden, zeit: zeiten[2]) == true)
+            let plan = Lernkompass(heft: h, jetzt: 200_000)
+            let stand = try #require(plan.themen.first)
+            #expect(plan.zeitUnklar && !stand.fällig && stand.fälligAb == nil)
+            #expect(stand.abgaben == 1 && !stand.letzte.passt)
+            #expect(!Wiederblick(h, jetzt: 200_000).punkte.contains { $0.weg == .karte(k.id) })
+        }
+    }
+
+    @Test func wechselndePlaetzeSindKeinAndererFehler() throws {
+        var h = Lernreise()
+        let k = try runde(&h, .fachrunde(.deutsch), um: t, falsch: true)
+        let a = try #require(h.verlauf.first)
+        let wahl = k.antworten[a.wahl]
+        let thema = try #require(Lernkompass(heft: h, jetzt: t).themen.first { $0.id == k.id })
+        let weg = try #require(Lektionsweg(thema: thema, heft: h.lektionen))
+        #expect(weg.einstieg == .mitmachen && h.verfügbar(weg))
+        for nummer in 1...3 {
+            try #require(h.anwenden(.kompass(k.id), zeit: t) == true)
+            let frage = try #require(h.runde?.karte)
+            let i = try #require(frage.antworten.indices.first { i in
+                if nummer == 3 { return i == frage.richtig }
+                return i != frage.richtig && (frage.antworten[i] == wahl) == (nummer == 1)
+            })
+            for schritt in [Lernreise.Aktion.wählen(i), .prüfen, .weiter, .beenden] {
+                try #require(h.anwenden(schritt, zeit: t) == true)
+            }
+            let neu = try #require(Lernkompass(heft: h, jetzt: t).themen.first { $0.id == k.id })
+            let folge = try #require(Lektionsweg(thema: neu, heft: h.lektionen))
+            #expect(neu.gleicheAbweichung == (nummer == 1))
+            #expect(neu.abweichungenInFolge == (nummer == 3 ? 0 : nummer + 1))
+            #expect(folge.einstieg == (nummer == 3 ? .selbst : .verstehen))
+            #expect(!h.verfügbar(weg) && h.verfügbar(folge))
+        }
+    }
+
+    @Test func eigeneAngabeBestimmtEinstiegUndAlteTasteVerfaellt() throws {
+        var h = Lernreise()
+        let k = try runde(&h, .fachrunde(.informatik), um: t, tipp: true)
+        let thema = try #require(Lernkompass(heft: h, jetzt: t).themen.first { $0.id == k.id })
+        var weg = try #require(Lektionsweg(thema: thema, heft: h.lektionen))
+        #expect(weg.einstieg == .selbst && weg.grund.contains("Tipp"))
+        let vorher = h.verlauf
+        for art in Lektionsheft.Angabe.allCases {
+            let a = Lernreise.Aktion.lektionscheckV1(.luzern, 1, h.lektionen.revision, k.id, art, 2)
+            try #require(h.anwenden(a, zeit: t) == true)
+            #expect(!h.verfügbar(weg))
+            weg = try #require(Lektionsweg(thema: thema, heft: h.lektionen))
+            #expect(weg.einstieg == art.einstieg && weg.ansage.contains(art.text))
+            #expect(h.verfügbar(weg) && h.verlauf == vorher)
+        }
+        try #require(h.anwenden(.legewegV1(.öffnen(.start)), zeit: t) == true)
+        #expect(!h.verfügbar(weg))
+        try #require(h.anwenden(.legewegV1(.schliessen), zeit: t) == true)
+        try #require(h.anwenden(.klassenmathe, zeit: t) == true)
+        #expect(!h.verfügbar(weg))
+    }
+
+    @Test func alleModulvariantenFuehrenZurKonkretenHilfeseite() throws {
+        var fragen = Set<String>(), seiten = Set<String>(), andere = Set<String>()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>(), anzahl = 0
+            for stufe in 1...6 {
+                for ziel in Zielweg.angebot(ort, stufe) {
+                    for v in ["A", "B", "C"] {
+                        let q = try #require(Modulfrage.finden("modul-v1-" + v + "-" + ziel.id))
+                        let l = try #require(q.hilfe?.seite)
+                        var h = Lernreise()
+                        h.anwenden(.profil(ort, stufe), zeit: t)
+                        let start = Lernreise.Aktion.modultestV1(ziel.fach, [q.id])
+                        try runde(&h, start, um: t, falsch: true)
+                        let weg = try #require(h.modulLernwege.first)
+                        #expect(weg.lektion == l && weg.einstieg == .mitmachen)
+                        #expect(weg.abschnitt == ziel && weg.kanton == ort)
+                        #expect(h.modulLernwege.count == 1 && h.verlauf.count == 1)
+                        if v != "C" && q.lektion != l { andere.insert(q.id) }
+                        fragen.insert(q.id)
+                        seiten.insert(l.id)
+                        hier.insert(l.id)
+                        anzahl += 1
+                    }
+                }
+            }
+            #expect(anzahl == (ort == .luzern ? 426 : 429))
+            #expect(hier.count == (ort == .luzern ? 252 : 254))
+        }
+        #expect(fragen.count == 441 && seiten.count == 262 && andere.count == 174)
+    }
+
+    @Test func fruehereAbschnittsseiteBleibtTrotzGezielterModulhilfeErhalten() throws {
+        for (id, seite) in [("B-ma-1-doppelt", "ma-1-differenz"),
+                            ("B-franzoesisch-4-ecole-zusatz", "franzoesisch-4-ort-v1"),
+                            ("A-musik-1-paar-v2", "musik-1-vertiefung-berg-v2"),
+                            ("B-gestalten-2-bildteil-v2", "gestalten-2-vertiefung-fenster-v1"),
+                            ("A-sport-6-teilung-v2", "sport-6-plan-v2")] {
+            let q = try #require(Modulfrage.finden("modul-v1-" + id))
+            #expect(q.hilfe?.seite.id == seite && q.lektion.id != seite)
+            #expect(Lernmaterial.zurKarte(q.karte) == q.lektion)
+        }
+    }
+
+    @Test func letzteModulwahlJeLektionUndProfilZaehlt() throws {
+        var h = Lernreise()
+        let start = Lernreise.Aktion.modultestV1(.mathematik, ["modul-v1-B-ma-1-doppelt"])
+        try runde(&h, start, um: t, falsch: true)
+        let eins = try #require(h.modulLernwege.first)
+        #expect(h.verfügbar(eins))
+        try runde(&h, start, um: t, tipp: true)
+        let zwei = try #require(h.modulLernwege.first)
+        #expect(zwei.einstieg == .selbst && h.modulLernwege.count == 1 && !h.verfügbar(eins))
+        try #require(h.anwenden(.profil(.bern, 1), zeit: t) == true)
+        #expect(!h.verfügbar(zwei) && h.modulLernwege.isEmpty)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: t) == true)
+        #expect(h.verfügbar(zwei))
+        try runde(&h, start, um: t)
+        #expect(h.modulLernwege.isEmpty && !h.verfügbar(zwei))
+    }
+
+    @Test func alleKartenUndModuleMitEindeutigerSeitenzuordnung() throws {
+        var karten = Set<String>(), gesamt = Set<String>()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>()
+            for klasse in 1...6 {
+                for k in ReiseKarten.aktuell + ReiseVertiefung.aktuell where
+                    k.stufe == klasse && ort.fächer(stufe: klasse).contains(k.fach) {
+                    let l = try #require(Lernmaterial.zurKarte(k))
+                    hier.insert(l.id)
+                    karten.insert(l.id)
+                }
+                for art in ReiseMathe.aktiveLernthemen(stufe: klasse) {
+                    let id = "ma-\(klasse)-\(art)"
+                    hier.insert(id)
+                    karten.insert(id)
+                }
+                for ziel in Zielweg.angebot(ort, klasse) {
+                    for v in ["A", "B", "C"] {
+                        let q = try #require(Modulfrage.finden("modul-v1-" + v + "-" + ziel.id))
+                        let l = try #require(q.hilfe?.seite)
+                        hier.insert(l.id)
+                    }
+                }
+            }
+            #expect(hier.count == (ort == .luzern ? 352 : 353))
+            gesamt.formUnion(hier)
+        }
+        #expect(karten.count == 318 && gesamt.count == 363)
+    }
 }

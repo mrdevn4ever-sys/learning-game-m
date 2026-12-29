@@ -135,7 +135,7 @@ public struct Denkbeleg: Equatable, Sendable {
         }
         let zeitpunkt = id.lauf == 1 ? "erste Runde" :
             nachPause ? "wiederholt nach mindestens 24 Stunden Gerätezeit" : "erneut gezeigt, Zeitabstand unklar"
-        return "\(id.ort) · Klasse \(id.klasse) · \(id.gebiet.titel) · \(zeitpunkt) · \(id.schritt + 1)/3 · Auswahl \(antwort) · \(ergebnis) · \(hilfe) · \(sicherheit)"
+        return "\(id.ort) · Klasse \(id.klasse) · \(id.gebiet.titel) · \(zeitpunkt) · \(id.schritt + 1)/3 · Auswahl \(antwort) · \(ergebnis) · Aktuelle Aufgabe: \(hilfe) · \(sicherheit) · Rückblick und weitere Hilfen unbekannt."
     }
 }
 
@@ -228,7 +228,9 @@ public struct Denkbuch: Equatable, Sendable {
         guard (1...253402300799).contains(zeit), (1...6).contains(id.klasse),
               id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse) else { return false }
         let ort = Ort(gebiet: id.gebiet, ort: id.ort, klasse: id.klasse)
-        var s = seiten[ort] ?? Seite()
+        // Den Abschnitt beim ersten eigenen Schritt binden. Ein Uhrwechsel
+        // mitten im Durchlauf darf durch die letzte Antwort nicht verschwinden.
+        var s = seiten[ort] ?? Seite(abschnitt: abschnitt)
         guard zeit >= s.letzteZeit else { return false }
         let epoche = abschnitt + (zeit < (uhr ?? 0) ? 1 : 0)
         switch aktion {
@@ -240,7 +242,6 @@ public struct Denkbuch: Equatable, Sendable {
             if let wahl, !id.aufgabe.antworten.indices.contains(wahl) { return false }
             let b = Denkbeleg(id: id, wahl: wahl, sicher: sicher, zeit: zeit,
                               nachPause: s.nachPause && s.abschnitt == epoche)
-            if id.schritt == 2 { s.abschnitt = epoche }
             s.belege.append(b)
             belege.append(b)
         case .weiter:

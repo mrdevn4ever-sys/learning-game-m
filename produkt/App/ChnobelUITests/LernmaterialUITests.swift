@@ -4874,6 +4874,99 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("legeweg-demo", app).exists)
     }
 
+    @MainActor func testAussageWahlHinweisUndVerdeckterVergleich() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-thema-deutsch-1-reim-v1", app)
+        tippe("lernen-teil-1", app)
+        tippe("aussage-start", app)
+        warteAufText("aussage-frage", "Hand", app)
+        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
+        tippe("aussage-ja", app)
+        tippe("aussage-hilfe", app)
+        XCTAssertFalse(element("aussage-ergebnis", app).exists)
+        tippe("aussage-nein", app)
+        tippe("aussage-pruefen", app)
+        warteAufText("aussage-ergebnis", "Deine Wahl passt. Der Tipp war geöffnet.", app)
+        XCTAssertFalse(element("aussage-beispiel", app).exists)
+        tippe("aussage-vergleich", app)
+        warteAufText("aussage-beispiel", "Maus", app)
+        tippe("aussage-neu", app)
+        XCTAssertFalse(element("aussage-beispiel", app).exists)
+        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
+        tippe("lernen-schliessen", app)
+        XCTAssertFalse(element("lektionscheck-liste", app).exists)
+    }
+
+    @MainActor func testKompassLektionscheckUndAbschnittBleibenGetrennt() {
+        let app = start()
+        tippe("lernreise-fach-informatik", app)
+        tippe("lernreise-beispiel", app)
+        tippe("lernen-teil-2", app)
+        tippe("lernen-vergleichen", app)
+        warteAufText("lektionscheck-nachschlagen", "vergleichst du nur", app)
+        XCTAssertFalse(element("lektionscheck-schritt", app).exists)
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(finde("lernreise-hilfe", app).exists)
+        for _ in 0..<3 {
+            tippe("lernreise-wahl-0", app)
+            tippe("lernreise-pruefen", app)
+            tippe("lernreise-weiter", app)
+            XCTAssertTrue(element("lernreise-feedback", app).waitForNonExistence(timeout: 8))
+        }
+        tippe("lernreise-ende", app)
+        tippe("lernkompass-stand", app)
+        tippe("lernkompass-fach-informatik", app)
+        let id = "informatik-1-muster-v2"
+        tippe("lernkompass-lesen-" + id, app)
+        tippe("lernen-teil-2", app)
+        tippe("lernen-vergleichen", app)
+        XCTAssertTrue(finde("lektionscheck-schritt", app).exists)
+        if element("lektionscheck-ton", app).waitForExistence(timeout: 5) {
+            tippe("lektionscheck-ton", app)
+            tippe("lektionscheck-stopp", app)
+        } else {
+            XCTAssertTrue(finde("lektionscheck-ton-fehlt", app).exists)
+        }
+        XCTAssertFalse(element("lektionscheck-speichern", app).exists)
+        tippe("lektionscheck-schritt", app)
+        tippe("lektionscheck-speichern", app)
+        warteAufText("lektionscheck-gespeichert", "Schritt", app)
+        tippe("lernen-schliessen", app)
+        let weiter = "lernkompass-weiter-" + id
+        warteAufText(weiter, "Mitmachen", app)
+        tippe(weiter, app)
+        XCTAssertTrue(finde("lernen-versuch", app).exists)
+        XCTAssertFalse(element("lernen-hilfe-1", app).exists)
+        XCTAssertFalse(element("lernen-vergleich", app).exists)
+        tippe("lernen-schliessen", app)
+        tippe(weiter + "-abschnitt", app)
+        XCTAssertTrue(finde("ziel-fortschritt", app).exists)
+        XCTAssertFalse(element("ziel-frage", app).exists)
+        tippe("ziel-schliessen", app)
+    }
+
+    @MainActor func testThemenDirektNachDerVertiefungsrunde() {
+        let app = start()
+        tippe("lernreise-wechsel", app)
+        tippe("lernreise-vertiefen-musik", app)
+        for _ in 0..<3 {
+            tippe("lernreise-tipp", app)
+            tippe("lernreise-wahl-0", app)
+            tippe("lernreise-pruefen", app)
+            tippe("lernreise-weiter", app)
+            XCTAssertTrue(element("lernreise-feedback", app).waitForNonExistence(timeout: 8))
+        }
+        tippe("lernreise-ende", app)
+        tippe("lernkompass-stand", app)
+        tippe("lernkompass-fach-musik", app)
+        tippe("lernkompass-lesen-musik-1-vertiefung-klangspur-v1", app)
+        XCTAssertTrue(finde("lernen-beispiel", app).exists)
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(finde("lernreise-wechsel", app).exists)
+    }
+
     @MainActor func testRechenwegMitZwischenschrittUndRuecknahme() {
         let app = start()
         tippe("legeweg-vorschlag", app)

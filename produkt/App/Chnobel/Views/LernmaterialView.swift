@@ -8,6 +8,7 @@ enum Lernstart: Identifiable {
     case atelier(Atelierplan.Ziel)
     case aufgabe(Lernlektion)
     case wiedersehen(Lektionsheft.Eintrag)
+    case lernweg(Lektionsweg)
 
     var id: String {
         switch self {
@@ -16,6 +17,7 @@ enum Lernstart: Identifiable {
         case .suche: "frage"
         case .zusammenleben: "zusammenleben"
         case .aufgabe(let l): l.id
+        case .lernweg(let w): "weg-" + w.lektion.id
         case .wiedersehen(let e): "wieder-\(e.id)"
         }
     }
@@ -49,6 +51,7 @@ struct LernmaterialView: View {
                 Themenliste(fach: .bne, stufe: stufe, kanton: kanton,
                              lektionen: Lernmaterial.fachthemen(fach: .bne, stufe: stufe, kanton: kanton))
             case .aufgabe(let l): LernlektionView(lektion: l)
+            case .lernweg(let w): LernlektionView(lektion: w.lektion, einstieg: w.einstieg, grund: w.grund)
             case .wiedersehen(let e):
                 LernlektionView(lektion: e.lektion, einstieg: e.angabe.einstieg)
             }
@@ -215,7 +218,9 @@ struct LernlektionView: View {
     @State private var angabe: Lektionsheft.Angabe?
     @State private var erwartet: Int?
 
-    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen) {
+    private let grund: String?
+    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil) {
+        self.grund = grund
         self.lektion = lektion
         var blatt = Lernseite()
         blatt.wechseln(einstieg)
@@ -326,6 +331,9 @@ struct LernlektionView: View {
             }
             ProgressView(value: Double(seite.teil.rawValue + 1), total: 3)
                 .tint(.teal).accessibilityHidden(true)
+            if let grund {
+                Text(grund).font(.callout).accessibilityIdentifier("lernen-weg-grund")
+            }
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
             Lesefenster(text: seite.lesestoff(lektion).joined(separator: "\n"), fach: lektion.fach, ort: "lektion")
@@ -497,6 +505,10 @@ struct LernlektionView: View {
             hören
         case .mitmachen:
             block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
+            if let probe = Aussageprobe.für(lektion) {
+                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen)
+                    .id("probe-" + lektion.id)
+            }
             werkzeug
             Lernentwurf(notiz: $zusammen).id("begleitet")
             if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
@@ -527,9 +539,14 @@ struct LernlektionView: View {
             }
             .frame(minHeight: 44).buttonStyle(.borderedProminent)
             .accessibilityIdentifier("lernen-vergleichen")
-            if seite.verglichen, let z = zugang, z.heft.aktiv(lektion, kanton: z.kanton, klasse: z.klasse) {
-                Lektionsangabe(zugang: z, lektion: lektion, hilfen: höchsteHilfe, angabe: $angabe,
-                               erwartet: $erwartet) { gelesen.stoppe() }
+            if seite.verglichen {
+                if let z = zugang, z.heft.aktiv(lektion, kanton: z.kanton, klasse: z.klasse) {
+                    Lektionsangabe(zugang: z, lektion: lektion, hilfen: höchsteHilfe, angabe: $angabe,
+                                   erwartet: $erwartet, ton: lernstimmen) { gelesen.stoppe() }
+                } else {
+                    Text("Hier vergleichst du nur. Für einen Eintrag öffne die Seite in deiner Klasse über «Lernen mit Beispielen», wenn keine Runde läuft.")
+                        .accessibilityIdentifier("lektionscheck-nachschlagen")
+                }
             }
             if let probe = Schreibprobe.aufgabe(lektion.id) {
                 SchreibprobeView(probe: probe, eingabe: $schreibtext, mitHilfe: $schreibHilfe,
@@ -1155,6 +1172,18 @@ struct Lernstimmen {
     let stoppen: () -> Void
     let sprich: (String, String) -> Void
 
+    @ViewBuilder func deutsch(_ titel: String, _ text: String, id: String) -> some View {
+        if stimmen[.deutsch] != nil {
+            taste(titel, text, .deutsch).accessibilityIdentifier(id + "-ton")
+            Button("Ton stoppen", action: stoppen)
+                .frame(minHeight: 44).accessibilityIdentifier(id + "-stopp")
+            if fehlt { Tonhinweis() }
+        } else if geprüft {
+            Text("Deutsche Stimme fehlt. Du kannst hier mitlesen.")
+                .font(.callout).accessibilityIdentifier(id + "-ton-fehlt")
+        }
+    }
+
     func tasten(_ titel: String, _ text: String, _ karte: Reisekarte) -> some View {
         let fremd = karte.fach == .englisch || karte.fach == .franzoesisch
         return Lesetasten(titel: titel, text: fremd ? text : karte.sprechtext(text), fach: karte.fach, ton: self)
@@ -1210,6 +1239,7 @@ private struct Lektionsangabe: View {
     let hilfen: Int
     @Binding var angabe: Lektionsheft.Angabe?
     @Binding var erwartet: Int?
+    let ton: Lernstimmen
     let stoppen: () -> Void
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Bool
@@ -1227,6 +1257,8 @@ private struct Lektionsangabe: View {
                         .accessibilityFocused($fokus).accessibilityIdentifier("lektionscheck-gespeichert")
                     Text(e.angabe.vorschlag)
                     Text(e.hilfetext)
+                    ton.deutsch("Eintrag hören", "Gespeichert. " + e.angabe.text + " " + e.angabe.vorschlag + " " + e.hilfetext,
+                                id: "lektionscheck-eintrag")
                     Text("Du findest die Seite in der Lernreise unter «Meine Lektionschecks».")
                     if hilfen > e.hilfen {
                         Text("Du hast danach weitere Hilfen aufgedeckt. Sie gehören erst zur nächsten Angabe.")
@@ -1246,6 +1278,7 @@ private struct Lektionsangabe: View {
                 }
             } else {
                 Text("Wie ging es dir beim Vergleichen? Du darfst diesen Schritt auslassen.")
+                ton.deutsch("Möglichkeiten hören", Lektionsheft.ansage(nil), id: "lektionscheck")
                 ForEach(Lektionsheft.Angabe.allCases, id: \.self) { wert in
                     let gewählt = angabe == wert
                     Button {
@@ -1260,8 +1293,9 @@ private struct Lektionsangabe: View {
                 }
                 if let angabe {
                     Text(angabe.vorschlag).font(.headline)
-                    Text("Im Heft und im Bericht für Erwachsene stehen deine Angabe und die geöffneten Tipps bei «Mitmachen». Dein Entwurf bleibt auf dieser Seite. Es gibt keine Note.")
+                    Text(Lektionsheft.speicherhinweis)
                         .font(.callout)
+                    ton.deutsch("Auswahl und Eintrag hören", Lektionsheft.ansage(angabe), id: "lektionscheck-auswahl")
                     Button("Angabe ins Heft eintragen") {
                         guard !zugang.beschäftigt, zugang.bereit, phase == .active, erwartet == nil else { return }
                         stoppen()
@@ -1279,5 +1313,100 @@ private struct Lektionsangabe: View {
         .disabled(zugang.beschäftigt || !zugang.bereit || phase != .active)
         .onChange(of: zugang.heft.revision) { if erwartet != nil { fokus = true } }
         .privacySensitive()
+    }
+}
+
+/// Freiwillig und ohne Heftschritt. Das Prüfen der Aussage und der
+/// Vergleich der anschliessenden eigenen Idee sind zwei getrennte Aktionen.
+@MainActor
+private struct AussageprobeView: View {
+    let anfang: Aussageprobe
+    let fach: Reisefach
+    let ton: Lernstimmen
+    @State private var probe: Aussageprobe
+    @State private var offen = false
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    init(anfang: Aussageprobe, fach: Reisefach, ton: Lernstimmen) {
+        self.anfang = anfang
+        self.fach = fach
+        self.ton = ton
+        _probe = State(initialValue: anfang)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                ton.stoppen()
+                offen.toggle()
+            } label: {
+                Label("Stimmt das?", systemImage: offen ? "chevron.up" : "chevron.down")
+                    .font(.headline).frame(minHeight: 44)
+            }.accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+                .accessibilityIdentifier("aussage-start")
+            if offen {
+                Text("Zum Ausprobieren. Diese Übung bleibt ausserhalb des Hefts.").font(.callout)
+                zeile(probe.aussage, "aussage-frage")
+                if let tipp = probe.tipp { zeile(tipp, "aussage-tipp") }
+                if let ergebnis = probe.rückmeldung, let folge = probe.folge {
+                    zeile(ergebnis, "aussage-ergebnis")
+                    Text("Erkläre oder zeichne deine Idee.").font(.headline)
+                    zeile(folge, "aussage-weiter")
+                    if let beispiel = probe.beispiel { zeile(beispiel, "aussage-beispiel") }
+                    Button(probe.verglichen ? "Beispiel ausblenden" : "Mit einem Beispiel vergleichen") {
+                        ton.stoppen()
+                        probe.vergleichen()
+                        fokus = probe.verglichen ? "aussage-beispiel" : "aussage-weiter"
+                    }.frame(minHeight: 44).accessibilityIdentifier("aussage-vergleich")
+                    Button("Aussage neu prüfen") {
+                        ton.stoppen()
+                        probe = anfang
+                        fokus = "aussage-frage"
+                    }.frame(minHeight: 44).accessibilityIdentifier("aussage-neu")
+                } else {
+                    if !probe.tippOffen {
+                        Button("Einen Hinweis holen") {
+                            ton.stoppen()
+                            probe.helfen()
+                            fokus = "aussage-tipp"
+                        }.frame(minHeight: 44).accessibilityIdentifier("aussage-hilfe")
+                    }
+                    option(true)
+                    option(false)
+                    Button("Meine Wahl prüfen") {
+                        ton.stoppen()
+                        probe.prüfen()
+                        fokus = "aussage-ergebnis"
+                    }.buttonStyle(.borderedProminent).controlSize(.large)
+                        .disabled(probe.wahl == nil).accessibilityIdentifier("aussage-pruefen")
+                }
+                Button("Ton stoppen", action: ton.stoppen)
+                    .frame(minHeight: 44).accessibilityIdentifier("aussage-stopp")
+                if ton.fehlt { Tonhinweis() }
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+        .disabled(phase != .active)
+        .onChange(of: phase) { if phase != .active { offen = false } }
+    }
+
+    private func option(_ wert: Bool) -> some View {
+        Button {
+            ton.stoppen()
+            probe.wählen(wert)
+        } label: {
+            Label(wert ? "Stimmt" : "Stimmt nicht", systemImage: probe.wahl == wert ? "checkmark.circle.fill" : "circle")
+                .frame(minHeight: 44)
+        }.buttonStyle(.bordered).accessibilityAddTraits(probe.wahl == wert ? .isSelected : [])
+            .accessibilityIdentifier(wert ? "aussage-ja" : "aussage-nein")
+    }
+
+    @ViewBuilder private func zeile(_ text: String, _ id: String) -> some View {
+        Text(text).fixedSize(horizontal: false, vertical: true)
+            .accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
+        Lesetasten(titel: "Text hören", text: text, fach: fach, ton: ton)
+            .id(id).accessibilityIdentifier(id + "-ton")
     }
 }

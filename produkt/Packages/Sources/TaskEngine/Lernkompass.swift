@@ -24,6 +24,8 @@ public struct Lernkompass: Equatable, Sendable {
         public let mitTipp: Int
         public let mitVorlesewunsch: Int
         public let begegnung: Begegnung
+        public let abweichungenInFolge: Int
+        public let gleicheAbweichung: Bool
         /// Sekunden von der vorigen Abgabe bis zur ersten Anzeige dieser Karte.
         /// nil bei unklarer Zeit, überlappenden Versuchen oder ohne Vorgänger.
         public let abstand: Int64?
@@ -106,6 +108,8 @@ public struct Lernkompass: Equatable, Sendable {
 
     private struct Folge {
         var fragen = Set<String>()
+        var abweichungen = 0
+        var gleicheWahl = false
         var letzte: Lernreise.Antwort?
         var ohneTipp: Lernreise.Antwort?
         var abgaben = 0, passend = 0, tipps = 0, ton = 0
@@ -118,6 +122,13 @@ public struct Lernkompass: Equatable, Sendable {
         var hilferunden = 0
 
         mutating func ergänzen(_ a: Lernreise.Antwort, index: Int, zeitAb: Int, anzeige: Int64?) {
+            // Ein vertauschter Platz ist keine andere Antwort. Nur bei
+            // derselben Frage und demselben Wortlaut von Wiederholung reden.
+            gleicheWahl = false
+            if let vor = letzte, !vor.passt, !a.passt, vor.karte.frage == a.karte.frage {
+                gleicheWahl = vor.karte.antworten[vor.wahl] == a.karte.antworten[a.wahl]
+            }
+            abweichungen = a.passt ? 0 : abweichungen + 1
             let neu = fragen.insert(a.karte.frage).inserted
             begegnung = abgaben == 0 ? .ersteFrage : (neu ? .andereFrage : .gleicheFrage)
             abgaben += 1
@@ -127,15 +138,17 @@ public struct Lernkompass: Equatable, Sendable {
             if a.tonAngefordert { ton += 1 }
             if let zeit, let anzeige, anzeige >= zeit { abstand = anzeige - zeit }
             else { abstand = nil }
-            zeit = index >= zeitAb ? a.zeit : nil
+            zeit = index >= zeitAb && anzeige != nil ? a.zeit : nil
             let üben = !a.passt || a.mitTipp
             // Der Termin hängt von der ersten Anzeige ab. Weder frühes Üben
             // noch spätes Bestätigen einer offenen Karte verschiebt ihn.
             let nachPause = termin.map { (anzeige ?? 0) >= $0 } ?? false
-            if zeit == nil {
+            if index < zeitAb {
                 intervall = 0
                 termin = nil
-            } else if üben || termin == nil || nachPause {
+            } else if anzeige != nil && (üben || termin == nil || nachPause) {
+                // Eine alte, pausierte Karte ohne belegte Anzeige darf
+                // einen inzwischen gültigen Termin weder setzen noch ersetzen.
                 if üben || termin == nil || hilferunden > 0 {
                     intervall = 0
                 } else if neu, let abstand, abstand >= Int64(Lernkompass.abstände[intervall]) * Lernkompass.tag {
@@ -161,6 +174,7 @@ public struct Lernkompass: Equatable, Sendable {
             return Thema(lektion: lektion, letzte: letzte, letzteOhneKartentipp: ohneTipp, abgaben: abgaben,
                          verschiedeneFragen: fragen.count, passendeWahlen: passend,
                          mitTipp: tipps, mitVorlesewunsch: ton, begegnung: begegnung,
+                         abweichungenInFolge: abweichungen, gleicheAbweichung: gleicheWahl,
                          abstand: abstand, intervallInTagen: tage, fälligAb: termin, fällig: fällig)
         }
     }
@@ -321,5 +335,104 @@ extension Lernreise {
               let aktuell = Lernkompass(heft: self).themen.first(where: { $0.id == angebot.id }),
               aktuell.letzte == angebot.quelle else { return false }
         return aktuell.anschluss(im: denkbuch)?.start == frage
+    }
+}
+
+/// Begründeter Einstieg in eine konkrete Lernseite. Ein Übungsweg gehört
+/// dagegen zum ganzen Abschnitt und kann ein anderes Teilthema behandeln.
+public struct Lektionsweg: Equatable, Sendable {
+    public let lektion: Lernlektion
+    public let kanton: Reisekanton
+    public let einstieg: Lernseite.Teil
+    public let abschnitt: Zielweg
+    public let grund: String
+    fileprivate let angabe: Int?
+    fileprivate let quelle: Lernreise.Antwort?
+
+    private init?(_ seite: Lernlektion, kanton: Reisekanton, heft: Lektionsheft,
+                  thema: Lernkompass.Thema?, modul: Lernreise.Antwort? = nil) {
+        guard heft.aktiv(seite, kanton: kanton, klasse: seite.stufe),
+              let kurs = Grundkurs.für(seite), let ziel = Zielweg.finden(kurs.id),
+              ziel.fach == seite.fach, ziel.klasse == seite.stufe else { return nil }
+        self.kanton = kanton
+        lektion = seite
+        abschnitt = ziel
+        quelle = thema?.letzte ?? modul
+        let check = heft.wiedereinstieg(seite, kanton: kanton, klasse: seite.stufe)
+        angabe = check?.id
+        if let e = check {
+            einstieg = e.angabe.einstieg
+            grund = "Deine letzte Angabe zu dieser Seite war «" + e.angabe.text + "»"
+        } else if let thema {
+            if thema.gleicheAbweichung {
+                einstieg = .verstehen
+                grund = "Du hast bei derselben Frage zweimal dieselbe Antwort gewählt. Sie passte noch nicht. Schau dir ein Beispiel an."
+            } else if thema.abweichungenInFolge >= 2 {
+                einstieg = .verstehen
+                grund = "Die letzten beiden Antworten zum Thema passten noch nicht. Schau dir zuerst ein Beispiel an."
+            } else if !thema.letzte.passt {
+                einstieg = .mitmachen
+                grund = "Deine Wahl passte noch nicht. Probiere die Aufgabe mit einzelnen Schritten."
+            } else {
+                einstieg = .selbst
+                grund = thema.letzte.mitTipp
+                    ? "Deine Wahl passte mit einem Tipp. Probiere eine Aufgabe mit verdeckter Lösung."
+                    : "Deine Wahl passte. Zeig nun deinen eigenen Weg."
+            }
+        } else if let modul {
+            einstieg = modul.passt ? .selbst : .mitmachen
+            grund = modul.passt
+                ? "Bei der passenden Wahl in der Modulfrage war ein Tipp offen. Probiere den Auftrag."
+                : "Diese Wahl in der Modulfrage passte noch nicht. Probiere die Aufgabe mit einzelnen Schritten."
+        } else { return nil }
+    }
+
+    init?(modul: Lernreise.Antwort, heft: Lektionsheft) {
+        guard !modul.passt || modul.mitTipp,
+              let frage = Modulfrage.finden(modul.karte.id),
+              let l = frage.hilfe?.seite, l.stufe == modul.karte.stufe, l.fach == modul.karte.fach else { return nil }
+        self.init(l, kanton: modul.kanton, heft: heft, thema: nil, modul: modul)
+    }
+
+    public init?(thema: Lernkompass.Thema, heft: Lektionsheft) {
+        let k = thema.letzte.karte
+        guard Lernkompass.aktiv(k), Lernmaterial.zurKarte(k) == thema.lektion else { return nil }
+        self.init(thema.lektion, kanton: thema.letzte.kanton, heft: heft, thema: thema)
+    }
+
+    public init?(eintrag: Lektionsheft.Eintrag, heft: Lektionsheft) {
+        guard eintrag == heft.letzter(eintrag.kanton, eintrag.lektion.id) else { return nil }
+        self.init(eintrag.lektion, kanton: eintrag.kanton, heft: heft, thema: nil)
+    }
+
+    public var ansage: String { grund + " Öffne «" + einstieg.titel + "»." }
+}
+
+extension Lernreise {
+    /// Pro konkreter Hilfeseite zählt die jüngste bestätigte Modulwahl.
+    /// Die erste Seite des Abschnitts ist nicht immer die Hilfe der Variante.
+    public var modulLernwege: [Lektionsweg] {
+        var gesehen = Set<String>(), liste = [Lektionsweg]()
+        for a in verlauf.reversed() where a.kanton == kanton && a.karte.stufe == stufe {
+            guard let l = Modulfrage.finden(a.karte.id)?.hilfe?.seite,
+                  gesehen.insert(l.id).inserted, let weg = Lektionsweg(modul: a, heft: lektionen) else { continue }
+            liste.append(weg)
+        }
+        return liste
+    }
+
+    /// Nur beim Öffnen prüfen. Beim Blättern wird noch kein Versuch begonnen.
+    public func verfügbar(_ weg: Lektionsweg) -> Bool {
+        guard runde == nil, legeweg == nil, weg.kanton == kanton, weg.lektion.stufe == stufe,
+              lektionen.letzter(kanton, weg.lektion.id)?.id == weg.angabe,
+              Zielweg.angebot(kanton, stufe).contains(weg.abschnitt) else { return false }
+        if let quelle = weg.quelle {
+            if Modulfrage.finden(quelle.karte.id) != nil { return modulLernwege.contains(weg) }
+            guard let thema = Lernkompass(heft: self).themen.first(where: { $0.id == weg.lektion.id }),
+                  thema.letzte == quelle else { return false }
+            return Lektionsweg(thema: thema, heft: lektionen) == weg
+        }
+        guard let e = lektionen.letzter(kanton, weg.lektion.id) else { return false }
+        return Lektionsweg(eintrag: e, heft: lektionen) == weg
     }
 }

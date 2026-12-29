@@ -330,4 +330,147 @@ struct LektionsheftTests {
         #expect(h.lektionen.revision == 1 && h.lektionen.letzter(.bern, "ma-2-doppelt")?.zeit == 120)
         abweisen(&h, neu)
     }
+
+    @Test func ruecksprungBeiDerAngabeSelbstVerhindertNeuenTermin() throws {
+        for ort in Reisekanton.allCases {
+            for art in Lektionsheft.Angabe.allCases {
+                var h = Lernreise()
+                if ort != h.kanton { try #require(h.anwenden(.profil(ort, 1), zeit: 100) == true) }
+                try eintragen(&h, ziel, .schritt, 100_000)
+                try eintragen(&h, ziel, art, 1)
+                let neu = try vorschlag(h, 4 * tag)
+                #expect(neu.eintrag.angabe == art && neu.termin == nil && !neu.fällig)
+                #expect(Wiederblick(h, jetzt: 4 * tag).punkte.isEmpty)
+                try eintragen(&h, ziel, .schritt, 2)
+                #expect(try vorschlag(h, 2 + tag).fällig)
+            }
+        }
+    }
+
+    @Test func stimmeNenntAlleOptionenUndNurDieBestaetigbareAngabe() {
+        let ansage = Lektionsheft.ansage(nil)
+        for art in Lektionsheft.Angabe.allCases {
+            #expect(ansage.contains(art.text) && !ansage.contains(art.vorschlag))
+            let vorschau = Lektionsheft.ansage(art)
+            #expect(vorschau.contains(art.text) && vorschau.contains(art.vorschlag))
+            #expect(vorschau.contains(Lektionsheft.speicherhinweis) && !vorschau.contains("Gespeichert"))
+        }
+    }
+
+    @Test func jederCheckHatSeineEigeneLektionUndDenRealenAbschnitt() throws {
+        var ids = Set<String>(), abschnitte = Set<String>(), anzahl = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                h.anwenden(.profil(ort, klasse), zeit: 100)
+                let erlaubt = Set(Zielweg.angebot(ort, klasse).map(\.id))
+                for fach in h.fächer {
+                    let pfad = try #require(Lernpfad(fach: fach, stufe: klasse, kanton: ort))
+                    for abschnitt in pfad.abschnitte {
+                        for l in abschnitt.lektionen {
+                            try eintragen(&h, l.id, .schritt, 101)
+                            let e = try #require(h.lektionen.letzter(ort, l.id))
+                            let weg = try #require(Lektionsweg(eintrag: e, heft: h.lektionen))
+                            #expect(weg.lektion == l && weg.abschnitt.id == abschnitt.id)
+                            #expect(erlaubt.contains(weg.abschnitt.id) && weg.kanton == ort)
+                            #expect(weg.einstieg == .mitmachen && weg.grund.contains(e.angabe.text))
+                            ids.insert(l.id)
+                            abschnitte.insert(weg.abschnitt.id)
+                            anzahl += 1
+                        }
+                    }
+                }
+            }
+        }
+        #expect(ids.count == 390 && abschnitte.count == 147 && anzahl == 756)
+    }
+
+    @Test func beimOeffnenNurAktuellerCheckUndRichtigerKanton() throws {
+        var h = Lernreise()
+        try eintragen(&h, ziel, .schritt, 100)
+        let e = try #require(h.lektionen.einträge.last)
+        let weg = try #require(Lektionsweg(eintrag: e, heft: h.lektionen))
+        #expect(h.verfügbar(weg))
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 101) == true)
+        #expect(!h.verfügbar(weg))
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 102) == true)
+        try eintragen(&h, ziel, .erklären, 103)
+        #expect(!h.verfügbar(weg))
+        #expect(Lektionsweg(eintrag: e, heft: h.lektionen) == nil)
+        #expect(h.zieljournal.belege.isEmpty && h.verlauf.isEmpty)
+    }
+
+    @Test func aussageprobenInAllenFachbereichenUndOhneDoppelteTexte() throws {
+        var ids = Set<String>(), fächer = Set<Reisefach>(), fragen = Set<String>(), aufträge = Set<String>()
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    for l in Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: ort) {
+                        guard let p = Aussageprobe.für(l), ids.insert(l.id).inserted else { continue }
+                        #expect(fragen.insert(p.aussage).inserted)
+                        #expect(p.id == l.id && !p.aussage.contains("|") && p.aussage != l.versuchen)
+                        var test = p
+                        test.wählen(false)
+                        test.prüfen()
+                        let folge = try #require(test.folge)
+                        #expect(aufträge.insert(folge).inserted && folge != l.anwenden)
+                        fächer.insert(fach)
+                    }
+                }
+            }
+        }
+        #expect(ids == Set(Aussageprobe.katalog.keys) && ids.count == 50)
+        #expect(fächer == Set(Reisefach.allCases))
+        #expect(ids.filter { $0.hasSuffix("-v2") }.count == 25)
+        #expect(ids.filter { $0.hasSuffix("-zusatz") }.count == 10)
+    }
+
+    @Test func keineLoesungDurchTippOderAuswahlUndKeineWertungDerTransferfrage() throws {
+        for a in Aussageprobe.katalog.values {
+            var probe = a
+            probe.vergleichen()
+            probe.prüfen()
+            #expect(probe == a && probe.tipp == nil && probe.rückmeldung == nil)
+            probe.helfen()
+            probe.wählen(true)
+            probe.wählen(false)
+            probe.vergleichen()
+            #expect(probe.tipp != nil && probe.wahl == false && probe.passend == nil)
+            #expect(probe.folge == nil && probe.beispiel == nil && probe.rückmeldung == nil)
+            probe.prüfen()
+            let alt = probe
+            probe.wählen(true)
+            probe.prüfen()
+            #expect(alt == probe && probe.rückmeldung?.contains("Tipp war geöffnet") == true)
+            #expect(probe.folge != nil && probe.beispiel == nil)
+            probe.vergleichen()
+            #expect(probe.beispiel != nil && probe.passend == alt.passend)
+            probe.vergleichen()
+            #expect(probe == alt)
+        }
+    }
+
+    @Test func beideEntscheidungenProAussageUndBeispielErstAufWunsch() throws {
+        let richtig: Set<String> = [
+            "informatik-1-muster-v2", "informatik-4-pixel-v2", "musik-6-tempozahl-v2",
+            "gestalten-2-bildteil-v2", "gestalten-6-perspektive-v2", "technik-3-modell-v2",
+            "technik-5-massstab-v2", "sport-1-richtung-v2", "sport-2-wechsel-v2",
+            "sport-3-bogen-v2", "sport-5-rhythmus-v2", "sport-6-plan-v2", "deutsch-3-wortbau-v1",
+            "englisch-5-uhr-v1", "franzoesisch-4-ort-v1", "nmg-3-schatten-v1", "bne-4-reparatur-v1",
+            "ma-1-doppelt", "ma-3-summe", "mathematik-5-komma-zusatz", "bne-1-spuren-zusatz",
+            "bne-2-namen-zusatz", "bne-4-nachfragen-zusatz", "bne-5-wege-zusatz"
+        ]
+        #expect(richtig.isSubset(of: Set(Aussageprobe.katalog.keys)) && richtig.count == 24)
+        for p in Aussageprobe.katalog.values {
+            for wahl in [true, false] {
+                var test = p
+                test.wählen(wahl)
+                test.prüfen()
+                #expect(test.passend == (wahl == richtig.contains(p.id)), "\(p.id)")
+                #expect(test.tipp == nil && test.beispiel == nil && test.rückmeldung != nil)
+                test.helfen()
+                #expect(test.tipp == nil)
+            }
+        }
+    }
 }

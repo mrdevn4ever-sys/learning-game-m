@@ -361,4 +361,43 @@ struct DenkspurTests {
             }
         }
     }
+
+    @Test func ruecksprungVorRundenendeVerdecktDenAltenHoechststandNicht() throws {
+        for stelle in 1...4 {
+            var h = Lernreise()
+            let aktionen: [Denkaktion] = [.antwort(0, sicher: true), .weiter, .antwort(1, sicher: true),
+                                          .weiter, .antwort(0, sicher: true)]
+            for (i, a) in aktionen.enumerated() {
+                if i == stelle {
+                    try #require(h.anwenden(.profil(.bern, 1), zeit: 100_000) == true)
+                    try #require(h.anwenden(.profil(.luzern, 1), zeit: 100_001) == true)
+                }
+                let k = id(h.denkbuch)
+                try #require(h.anwenden(.denkV1(k, a), zeit: i < stelle ? 100 : 101) == true)
+            }
+            let ende = id(h.denkbuch)
+            #expect(h.denkbuch.frist(ende, jetzt: 86_501) == nil)
+            #expect(h.denkbuch.vorschlagAb(ende, jetzt: 86_501) == 186_401)
+            #expect(!h.denkbuch.wiederholungFällig(ende, jetzt: 186_400))
+            #expect(h.denkbuch.wiederholungFällig(ende, jetzt: 186_401))
+            try #require(h.anwenden(.denkV1(ende, .nochmals), zeit: 86_501) == true)
+            let neu = id(h.denkbuch)
+            try #require(h.anwenden(.denkV1(neu, .antwort(0, sicher: true)), zeit: 86_502) == true)
+            let bericht = try #require(h.denkbuch.belege.last?.bericht)
+            #expect(bericht.contains("Zeitabstand unklar") && !bericht.contains("24 Stunden"))
+            #expect(bericht.contains("Rückblick und weitere Hilfen unbekannt"))
+        }
+    }
+
+    @Test func neuerDurchlaufNachUhrwechselHatEigeneFrist() throws {
+        var h = try reihe(200)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 100) == true)
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 110) == true)
+        for a in [Denkaktion.antwort(0, sicher: true), .weiter, .antwort(1, sicher: true), .weiter, .antwort(2, sicher: true)] {
+            let k = id(h.denkbuch, .wasser)
+            try #require(h.anwenden(.denkV1(k, a), zeit: 120) == true)
+        }
+        #expect(h.denkbuch.frist(id(h.denkbuch, .wasser), jetzt: 120) == 86_520)
+        #expect(h.denkbuch.frist(id(h.denkbuch), jetzt: 120) == nil)
+    }
 }

@@ -42,10 +42,10 @@ public struct Lektionsheft: Equatable, Sendable {
 
         public var hilfetext: String {
             switch hilfen {
-            case 0: "Kein Tipp im Teil «Mitmachen» bis zu dieser Angabe geöffnet."
-            case 1: "Im Teil «Mitmachen» war der Tipp geöffnet."
-            case 2: "Im Teil «Mitmachen» waren der Tipp und ein Schritt geöffnet."
-            default: "Im Teil «Mitmachen» waren Tipp, Schritt und Lösungsweg geöffnet."
+            case 0: "Kein Tipp im Teil «Mitmachen» bei diesem Besuch bis zur Angabe geöffnet."
+            case 1: "Bei diesem Besuch war im Teil «Mitmachen» der Tipp geöffnet."
+            case 2: "Bei diesem Besuch waren im Teil «Mitmachen» der Tipp und ein Schritt geöffnet."
+            default: "Bei diesem Besuch waren im Teil «Mitmachen» Tipp, Schritt und Lösungsweg geöffnet."
             }
         }
 
@@ -123,7 +123,7 @@ public struct Lektionsheft: Equatable, Sendable {
               l.stufe == klasse else { return false }
         let abschnitt = zeit == 0 || zeit < zuletzt ? epoche + 1 : epoche
         let ziel = zeit + Int64(angabe.tage) * 86_400
-        var ab: Int64? = zeit > 0 && ziel <= 253_402_300_799 ? ziel : nil
+        var ab: Int64? = zeit > 0 && zeit >= zuletzt && ziel <= 253_402_300_799 ? ziel : nil
         // Freiwilliges Vergleichen soll eine bevorstehende Erinnerung nie
         // nach hinten verlegen. Es gibt keine Hochstufung durch Wiederholen.
         if let vor = letzter(ort, id), vor.epoche == abschnitt,
@@ -150,5 +150,18 @@ public struct Lektionsheft: Equatable, Sendable {
             if (a.termin == nil) != (b.termin == nil) { return a.termin == nil }
             return a.eintrag.id > b.eintrag.id
         }
+    }
+}
+
+extension Lektionsheft {
+    public static let speicherhinweis = "Im Heft und im Bericht für Erwachsene stehen deine Angabe und die geöffneten Tipps zur Hauptaufgabe bei «Mitmachen». Dein Entwurf und die Übung «Stimmt das?» bleiben auf dieser Seite. Es gibt keine Note."
+
+    public static func ansage(_ wahl: Angabe?) -> String {
+        if let wahl {
+            return "Du hast gewählt. " + wahl.text + " " + wahl.vorschlag + " " + speicherhinweis
+                + " Möchtest du die Angabe ins Heft eintragen?"
+        }
+        return "Wie ging es dir beim Vergleichen? Du darfst diesen Schritt auslassen. "
+            + Angabe.allCases.map(\.text).joined(separator: " ")
     }
 }
