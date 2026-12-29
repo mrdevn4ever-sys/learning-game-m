@@ -53,7 +53,7 @@ private func öffnen(_ h: inout Lernreise, _ id: ID, _ s: Lernstation) throws {
     if s.sportplanung { try sende(&h, id, .planen(.auslassen)) }
     if s.musikstation { try sende(&h, id, .musik(.auslassen)) }
     if s.werkstation { try sende(&h, id, .werk(.auslassen)) }
-    try sende(&h, id, .zurFrageV2)
+    try sende(&h, id, .zurFrageV3)
 }
 
 private func antwort(_ h: inout Lernreise, _ id: ID, _ e: Lernstation.Eingabe, _ fall: String,

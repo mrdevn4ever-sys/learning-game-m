@@ -1096,7 +1096,7 @@ private struct Stationsblatt: View {
             Button("Neue Frage zum Thema") {
                 guard !forschungKorrigieren else { return }
                 anhalten()
-                senden(.zurFrageV2)
+                senden(.zurFrageV3)
             }
             .buttonStyle(.borderedProminent).disabled(forschungKorrigieren)
             .accessibilityIdentifier("station-weiter")

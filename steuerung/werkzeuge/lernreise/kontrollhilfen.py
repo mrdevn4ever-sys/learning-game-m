@@ -30,7 +30,7 @@ def blatt(quelle, app):
         if z.strip().startswith('"MA.'):
             code = z.split('"')[1]
             gründe[code] = json.loads('[' + ''.join(zeilen[i+1:i+4]).rsplit(')', 1)[0] + ']')
-    prüfen(len(gründe), 6, 'Angepasste Antworten')
+    prüfen(len(gründe), 7, 'Angepasste Antworten')
     links = {}
     for kanton in ('LU', 'BE'):
         with (app / f'docs/lehrplan/stufen-{kanton}.tsv').open(encoding='utf-8') as f:

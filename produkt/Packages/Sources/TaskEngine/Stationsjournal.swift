@@ -16,6 +16,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
         // Die alten Ereignisse bleiben für gespeicherte Reisen unverändert.
         case zurFrageV2, auswahlV2(vertauscht: Bool)
+        case zurFrageV3
         case selbstSchreibenV1, auswahlWiederZeigenV1
         case lesefassung, worthilfe
         case forschen(UUID)
@@ -51,15 +52,21 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var hilfenBeimVergleich: Int?
         public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
-        fileprivate var neueFrage: Bool?
+        fileprivate enum Fassung: Equatable, Sendable { case erste, zweite, dritte }
+        fileprivate var fassung: Fassung?
         fileprivate var umgekehrt: Bool?
         public fileprivate(set) var nachAuswahl = false
 
         public var fragestellung: String {
-            neueFrage == true ? station.kontrollfrage : station.frage
+            switch fassung {
+            case .dritte: station.kontrollfrage
+            case .zweite: station.frageV2
+            default: station.frage
+            }
         }
 
-        var fragtAktuell: Bool { neueFrage == true }
+        var fragtAktuell: Bool { fassung == .zweite || fassung == .dritte }
+        var dritteFassung: Bool { fassung == .dritte }
 
         private var vertauscht: Bool {
             umgekehrt ?? id.nummer.isMultiple(of: 2)
@@ -120,11 +127,17 @@ public struct Stationsjournal: Equatable, Sendable {
             case .zahl: passt ? "Deine Zahl passt." : "Deine Zahl hat einen anderen Wert."
             }
         }
-        var grund: String { blatt.neueFrage == true ? blatt.station.antwortgrund : blatt.station.warum }
+        var grund: String {
+            switch blatt.fassung {
+            case .dritte: blatt.station.antwortgrund
+            case .zweite: blatt.station.antwortgrundV2
+            default: blatt.station.warum
+            }
+        }
 
         var vergleichstipp: String? {
             guard !passt else { return nil }
-            if blatt.neueFrage == true {
+            if blatt.fragtAktuell {
                 return "Zeige in der Frage, woran du die passende Antwort erkennst."
             }
             if eingabe == .zahl(.anderer) {
@@ -302,13 +315,15 @@ public struct Stationsjournal: Equatable, Sendable {
             b.hilfenBeimVergleich = b.tipps
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage, .zurFrageV2:
+        case .zurFrage, .zurFrageV2, .zurFrageV3:
             guard !b.prüft, !s.forschen || b.ersteIdee != nil,
                   !s.sportplanung || b.plan?.fertig == true,
                   !s.musikstation || b.musik?.fertig == true,
                   !s.werkstation || b.werk?.fertig == true else { return false }
             // Auch nach «Zurück zum Auftrag» bleibt die erste Fassung bestehen.
-            if b.neueFrage == nil { b.neueFrage = schritt == .zurFrageV2 }
+            if b.fassung == nil {
+                b.fassung = schritt == .zurFrageV3 ? .dritte : (schritt == .zurFrageV2 ? .zweite : .erste)
+            }
             b.prüft = true
         case .zurück where b.prüft: b.prüft = false
         case .selbstSchreibenV1 where b.prüft && b.auswahl:

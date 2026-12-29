@@ -384,7 +384,7 @@ Im Theater gibt ein Kind einem anderen den halben Apfel. Welche Handlung im Allt
 
 **11**  Zieh das N von «Nase» lang. Sprich dann die beiden Wörter. Bei welchem kannst du genau so beginnen?
 
-**12**  Beide Kinder sitzen im Zug. Suche ein Wort für das Gefühl im Bauch.
+**12**  In beiden Sätzen sitzt das Kind im Zug. Suche ein Wort für sein Gefühl.
 
 **13**  Mach mit deiner Hand eine geschlossene Knospe. Zeige dann die Blüte vom zweiten Bild. Welche Wörter begleiten deine Bewegung?
 

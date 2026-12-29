@@ -250,7 +250,7 @@ Welcher Satz beschreibt einen persönlichen Eindruck nach einem französischen L
 
 **19**  Zeige auf «lac Léman». Das ist der See. Suche nun den Namen der Stadt vor dem Komma.
 
-**20**  Stell dir vor, du hörst den Refrain. Achte darauf, welcher Satz etwas über die Lust zum Mitsingen erzählt.
+**20**  Stell dir vor, du hörst den Refrain. Welcher Satz beschreibt, was du dich danach traust?
 
 ## Lösungen zum Vergleichen
 

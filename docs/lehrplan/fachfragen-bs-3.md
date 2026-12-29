@@ -18,7 +18,7 @@ Ben startet zweimal stehend, einmal bei Licht und einmal bei Ton. Was hat gewech
 
 ### Aufgabe 02
 
-Tims Herz pocht schon weniger. Er atmet noch genauso schnell wie direkt nach dem Lauf. Was ist zuerst ruhiger geworden?
+Nach dem Lauf schlägt Tims Herz schon langsamer. Er atmet noch genauso schnell wie direkt nach dem Lauf. Was ist zuerst ruhiger geworden?
 
 **A**  Der Atem ist ruhiger geworden.
 
@@ -260,7 +260,7 @@ Eva kennt nur ein Becken. Belegt ein Erfolg dort, dass sie bei Strömung gleich 
 
 **01**  Was ist bei Ben beide Male gleich, das Stehen oder das Zeichen?
 
-**02**  Was pocht bei Tim nicht mehr so schnell?
+**02**  Vergleiche bei Tim den Herzschlag und den Atem. Was hat sich schon verändert?
 
 **03**  Wohin schaut die Figur vom Baum aus?
 
@@ -394,7 +394,7 @@ Beide Male steht Ben. Nur der Auslöser ist anders.
 
 **02 · B**  Der Herzschlag ist ruhiger geworden.
 
-Tims Herz pocht weniger stark. Sein Atem hat sich noch nicht verändert.
+Tims Herz schlägt langsamer. Er atmet noch genauso schnell wie direkt nach dem Lauf.
 
 **03 · A**  Links.
 

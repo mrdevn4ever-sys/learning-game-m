@@ -58,7 +58,7 @@ def hefte(quelle, app):
             gleich(nach_code[code]['frage'], alt, code)
             nach_code[code]['frage'] = json.loads(zeilen[i+1])
             neu.add(code)
-    gleich(len(neu), 37, 'Frageänderungen')
+    gleich(len(neu), 39, 'Frageänderungen')
     hilfen = []
     for p, _, zahlen, name in gruppen:
         hilfe = daten(lesen(name))
@@ -81,7 +81,7 @@ def hefte(quelle, app):
         if z.strip().startswith('"') and z.split('"')[1] in nach_code:
             code = z.split('"')[1]
             gründe[code] = json.loads('[' + ''.join(zeilen[i+1:i+4]).rsplit(')', 1)[0] + ']')
-    gleich(len(gründe), 84, 'Zusätzliche Gründe')
+    gleich(len(gründe), 88, 'Zusätzliche Gründe')
     links = {}
     for kanton in ('LU', 'BE'):
         with (app / f'docs/lehrplan/stufen-{kanton}.tsv').open(encoding='utf-8') as f:

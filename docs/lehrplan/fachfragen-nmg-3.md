@@ -778,7 +778,7 @@ Am Vormittag kannst du die Fähre nehmen. Am Abend fährt sie nicht mehr.
 
 **35 · A**  Ali hat eine Minute zu wenig Zeit.
 
-Ali braucht neun Minuten und hat nur acht. Bea hätte noch eine Minute Zeit und könnte eine kurze Aufgabe von Ali übernehmen.
+Ali braucht neun Minuten und hat nur acht. Ihm fehlt eine Minute. Bea braucht sieben ihrer acht Minuten und hat eine Minute übrig.
 
 **36 · A**  Sie arbeitet gern mit Holz.
 

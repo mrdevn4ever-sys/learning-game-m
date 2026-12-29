@@ -42,7 +42,7 @@ Du hörst zweimal D, F und E. Beim zweiten Mal kommt am Ende noch ein D dazu. Wi
 
 ### Aufgabe 05
 
-Du sprichst «Der Hund bellt» auf drei Schläge und machst auf vier Pause. Wann sagst du «bellt»?
+Du sprichst «Der Hund bellt», ein Wort pro Schlag. Du beginnst auf Schlag eins. Auf Schlag vier ist Pause. Wann sagst du «bellt»?
 
 **A**  Ich sage es auf Schlag drei.
 
@@ -382,7 +382,7 @@ Nach dem zweiten E folgt noch der zusätzliche Ton D.
 
 **05 · A**  Ich sage es auf Schlag drei.
 
-«Der» und «Hund» brauchen je einen Schlag. Für «bellt» bleibt der dritte vor der Pause.
+Auf Schlag eins sagst du «Der», auf Schlag zwei «Hund» und auf Schlag drei «bellt». Auf Schlag vier bleibst du still.
 
 **06 · A**  Wir tauschen am Ende der ersten Strophe.
 

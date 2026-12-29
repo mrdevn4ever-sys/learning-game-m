@@ -8,6 +8,30 @@ extension Lernstation {
     }
 
     private static let antwortgründe: [String: (frage: String, antwort: String, grund: String)] = [
+        "BS.1.A.1.2c": (
+            "Nach dem Lauf schlägt Tims Herz schon langsamer. Er atmet noch genauso schnell wie direkt nach dem Lauf. Was ist zuerst ruhiger geworden?",
+            "Der Herzschlag ist ruhiger geworden.",
+            "Tims Herz schlägt langsamer. Er atmet noch genauso schnell wie direkt nach dem Lauf."),
+        "MA.1.B.1.f": (
+            "Du legst aus 30 quadratischen Marken ein Rechteck mit 6 Marken pro Reihe. Wie viele volle Reihen erhältst du, wenn du alle Marken verwendest?",
+            "5",
+            "Vier Reihen mit je sechs Marken ergeben 24. Die sechs übrigen Marken füllen genau eine weitere Reihe. So erhältst du fünf volle Reihen."),
+        "MU.1.B.1.2b": (
+            "Du sprichst «Der Hund bellt», ein Wort pro Schlag. Du beginnst auf Schlag eins. Auf Schlag vier ist Pause. Wann sagst du «bellt»?",
+            "Ich sage es auf Schlag drei.",
+            "Auf Schlag eins sagst du «Der», auf Schlag zwei «Hund» und auf Schlag drei «bellt». Auf Schlag vier bleibst du still."),
+        "NMG.6.1.c": (
+            "Ali und Bea haben je acht Minuten Zeit. Ali braucht für seine Aufgaben neun Minuten. Bea braucht sieben Minuten für ihre Aufgaben. Was passiert, wenn die Aufgaben so verteilt bleiben?",
+            "Ali hat eine Minute zu wenig Zeit.",
+            "Ali braucht neun Minuten und hat nur acht. Ihm fehlt eine Minute. Bea braucht sieben ihrer acht Minuten und hat eine Minute übrig."),
+        "NMG.9.3.g": (
+            "Ein Verein wirbt für die Rückkehr des Markts und zeigt nur alte Bilder voller Stände. Was lässt sich erkennen?",
+            "Die Auswahl passt zu seinem heutigen Ziel.",
+            "Die Bilder mit vielen Ständen passen zum Wunsch, den Markt zurückzuholen. Wie der Markt an anderen Tagen aussah, bleibt offen."),
+        "FS2E.6.C.1.c": (
+            "Eine Klasse schreibt «We make soup.» Wie fragst du auf Englisch nach den Zutaten?",
+            "What do you put in your soup?",
+            "Mit «What» fragst du, was in die Suppe kommt. «Put in» heisst hier hineingeben. Mit «When» fragst du nach der Zeit."),
         "BG.1.A.1.b": (
             "Lea sieht einen Tisch zuerst von oben. Welche zweite Ansicht wechselt den Blickwinkel?",
             "Lea blickt vom Boden unter den Tisch.",

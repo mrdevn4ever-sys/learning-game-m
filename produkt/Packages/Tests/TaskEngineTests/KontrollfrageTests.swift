@@ -23,7 +23,7 @@ struct KontrollfrageTests: Stationsprobe {
                         alle.insert(s.kontrollfrage)
                         if s.frage != s.kontrollfrage { geändert.insert(s.code) }
                         var (h, id) = try start(s, k)
-                        try setze(&h, id, .zurFrageV2)
+                        try setze(&h, id, .zurFrageV3)
                         for tausch in [false, true] {
                             var wahl = h
                             try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
@@ -59,7 +59,7 @@ struct KontrollfrageTests: Stationsprobe {
             }
             #expect(hier.count == 1_281)
         }
-        #expect(alle.count == 1_405 && geändert.count == 40)
+        #expect(alle.count == 1_405 && geändert.count == 42)
     }
 
     @Test func elfFehlendeAngabenStehenBeiDerFrageUndImTon() throws {
@@ -189,7 +189,7 @@ struct KontrollfrageTests: Stationsprobe {
                         codes.insert(s.code)
                         if s.antwortgrund != s.warum { geändert.insert(s.code) }
                         var (h, id) = try start(s, k)
-                        try setze(&h, id, .zurFrageV2)
+                        try setze(&h, id, .zurFrageV3)
                         for i in 0...1 {
                             var reise = h
                             let e = try #require(s.lesen(s.antworten[i]))
@@ -224,7 +224,7 @@ struct KontrollfrageTests: Stationsprobe {
                 }
             }
         }
-        #expect(codes.count == 1_405 && geändert.count == 162 && fremd.count == 248)
+        #expect(codes.count == 1_405 && geändert.count == 168 && fremd.count == 248)
     }
 
     @Test func uebersetzungenUndZitateMitEigenerStimme() throws {
@@ -284,7 +284,7 @@ struct KontrollfrageTests: Stationsprobe {
                         let einmal = gesehen.insert(stelle.code).inserted
                         try #require(einmal && stelle.klasse == klasse && stelle.fach == fach)
                         var (h, id) = try start(s, ort)
-                        try setze(&h, id, .zurFrageV2)
+                        try setze(&h, id, .zurFrageV3)
                         let seite = try #require(h.stationen.blatt(ort, s.code))
                         #expect(seite.fragestellung == stelle.kontrollfrage)
                         if stelle.kontrollfrage != stelle.frage { neu[klasse - 1] += 1 }
@@ -292,7 +292,7 @@ struct KontrollfrageTests: Stationsprobe {
                 }
             }
             #expect(gesehen.count == 1_281)
-            let erwartet = ort == .luzern ? [4, 9, 6, 10, 5, 5] : [4, 9, 6, 10, 5, 4]
+            let erwartet = ort == .luzern ? [4, 10, 7, 10, 5, 5] : [4, 10, 7, 10, 5, 4]
             #expect(neu == erwartet)
         }
     }
@@ -317,7 +317,7 @@ struct KontrollfrageTests: Stationsprobe {
                         texte.insert(text)
                     }
                     var (h, id) = try start(s, k)
-                    try setze(&h, id, .zurFrageV2)
+                    try setze(&h, id, .zurFrageV3)
                     for tausch in [false, true] {
                         var wahl = h
                         try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
@@ -468,7 +468,7 @@ struct KontrollfrageTests: Stationsprobe {
                                 id = ID(s.code, k, i)
                                 try vorbereiten(&h, id, s)
                             }
-                            try setze(&h, id, .zurFrageV2)
+                            try setze(&h, id, .zurFrageV3)
                             if i <= 2 {
                                 try setze(&h, id, .auswahlV2(vertauscht: i == 2))
                                 try setze(&h, id, .abgeben(.wahl(i == 1 ? 1 - s.richtig : s.richtig)))
@@ -641,7 +641,7 @@ struct KontrollfrageTests: Stationsprobe {
                             id = ID(s.code, k, n)
                             try vorbereiten(&h, id, s)
                         }
-                        try setze(&h, id, .zurFrageV2)
+                        try setze(&h, id, .zurFrageV3)
                         if n == 1 || n == 4 {
                             let wort = s.antworten[n == 4 ? s.richtig : 1 - s.richtig]
                             let e = try #require(s.lesen(wort))
@@ -667,5 +667,100 @@ struct KontrollfrageTests: Stationsprobe {
             }
         }
         #expect(anzahl == 72)
+    }
+
+    @Test func ersteFrageBestimmtVergleichUndHilfenAuchNachWechsel() throws {
+        let früher: [(String, String, String, String)] = [
+            ("BS.1.A.1.2c", "Was pocht bei Tim nicht mehr so schnell?",
+             "Zeichne eine Reihe für Herzschläge und eine für Atemzüge. In welcher Reihe werden die Abstände jetzt grösser?",
+             "Tims Herz pocht weniger stark. Sein Atem hat sich noch nicht verändert."),
+            ("D.3.B.1.a", "Bei welchem Satz spürst du, wie es dem Kind geht?",
+             "Beide Kinder sitzen im Zug. Suche ein Wort für das Gefühl im Bauch.",
+             "«Aufgeregt» nennt ein Gefühl. «Im Zug» sagt, wo das Kind ist."),
+            ("MA.1.B.1.f", "Wie viele Marken gehören in eine volle Reihe?",
+             "Zähle von 6 aus in Sechserschritten bis 30. Mache schon bei der ersten 6 einen Strich und danach bei jeder vollen Reihe einen weiteren.",
+             "Fünf Reihen mit je sechs Marken ergeben 30. Bei vier gleich langen Reihen zu sieben blieben zwei Marken übrig."),
+            ("MU.1.B.1.2b", "Wie viele Wörter stehen vor «bellt»?",
+             "Schreibe die drei Wörter unter drei Zahlen. Lass unter der Vier Platz für die Pause.",
+             "«Der» und «Hund» brauchen je einen Schlag. Für «bellt» bleibt der dritte vor der Pause."),
+            ("NMG.6.1.c", "Reichen jedem Kind seine eigenen acht Minuten?",
+             "Zeichne für jedes Kind acht Minutenkästchen. Trage Alis neun und Beas sieben Minuten getrennt ein. Wo fehlt Platz?",
+             "Ali braucht neun Minuten und hat nur acht. Bea hätte noch eine Minute Zeit und könnte eine kurze Aufgabe von Ali übernehmen."),
+            ("NMG.9.3.g", "Welchen Eindruck sollen die vollen Marktstände heute vermitteln?",
+             "Vergleiche den Wunsch des Vereins mit den ausgewählten Bildern. Könnten Fotos von weniger vollen Tagen fehlen?",
+             "Die Auswahl zeigt belebte Tage. Über alle anderen Tage gibt sie keine Auskunft."),
+            ("FS1F.6.B.1.a", "Welche Aussage verrät dir, wie sich jemand beim Hören fühlt?",
+             "Stell dir vor, du hörst den Refrain. Achte darauf, welcher Satz etwas über die Lust zum Mitsingen erzählt.",
+             "Du sagst, dass der Refrain dir Mut macht. So erfahren die anderen, wie das Lied auf dich wirkt."),
+            ("FS2E.6.C.1.c", "Möchtest du Gemüse und Gewürze oder eine Uhrzeit als Antwort hören?",
+             "Stell dir vor, jemand antwortet «Carrots and onions». Passt das zu einer Frage mit «What» oder mit «When»?",
+             "«put in» fragt hier nach dem Inhalt. «When» zielt auf den Zeitpunkt."),
+        ]
+        var geprüft = 0
+        for (code, impuls, schritt, grund) in früher {
+            let s = try #require(Lernstation.finden(code))
+            let t = try #require(s.fragenhinweis)
+            let k: Reisekanton = code.hasPrefix("FS") ? .bern : .luzern
+            #expect(s.kontrollfrage != s.frage || s.antwortgrund != grund || t.impuls != impuls || t.schritt != schritt)
+            for version: Schritt in [.zurFrage, .zurFrageV2, .zurFrageV3] {
+                var (h, id) = try start(s, k)
+                let neu = version == .zurFrageV3
+                let frage = neu ? s.kontrollfrage : s.frage
+                try setze(&h, id, version)
+                try setze(&h, id, .zurFrageV3, ok: false)
+                try setze(&h, id, .zurück)
+                try setze(&h, id, neu ? .zurFrageV2 : .zurFrageV3)
+                let blatt = try #require(h.stationen.blatt(k, code))
+                #expect(blatt.fragestellung == frage)
+                try setze(&h, id, .auswahlV2(vertauscht: true))
+                try setze(&h, id, .abgeben(.wahl(s.richtig)))
+                let b = try #require(h.stationen.letzter(k, code))
+                let hilfe = try #require(b.fragehilfe)
+                #expect(!b.passt && b.bericht.contains("\n" + frage + "\n"))
+                #expect(hilfe.impuls == (neu ? t.impuls : impuls))
+                #expect(hilfe.schritt == (neu ? t.schritt : schritt))
+                let vergleich = neu ? s.antwortgrund : (version == .zurFrageV2 ? grund : s.warum)
+                #expect(hilfe.vergleich == vergleich && b.erklärung.contains(vergleich))
+                geprüft += 1
+            }
+        }
+        #expect(geprüft == 24)
+    }
+
+    @Test func alteUndNeueMusikfrageImGleichenGespeichertenHeft() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        func ort() throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: "hase", prüfsumme: { String($0.count) })
+        }
+        var h = Lernreise()
+        let s = try #require(Lernstation.finden("MU.1.B.1.2b"))
+        func spiel(_ a: Lernreise.Aktion) throws {
+            let vor = h
+            let ok = h.anwenden(a, zeit: 100)
+            try #require(ok)
+            try ort().speichern(h, nach: vor)
+            let geladen = try ort().laden()
+            try #require(geladen == h)
+            h = geladen
+        }
+        try spiel(.profil(.luzern, s.klasse))
+        for n in 1...2 {
+            let id = ID(s.code, .luzern, n)
+            for zug: Schritt in [.öffnen, .musik(.auslassen), n == 1 ? .zurFrageV2 : .zurFrageV3,
+                                 .zurück, .zurFrageV3, .auswahlV2(vertauscht: false),
+                                 .abgeben(.wahl(1 - s.richtig))] {
+                try spiel(.stationV1(id, zug))
+            }
+            // Die erneute Begegnung mit anderem Wortlaut beginnt wieder beim ersten Hinweis.
+            let plan = try #require(h.stationen.nächsterSchritt(id))
+            #expect(plan.weg == .hinweis)
+        }
+        let hefte = try ort().laden().stationen.belege
+        try #require(hefte.count == 2)
+        #expect(hefte[0].blatt.fragestellung == s.frage)
+        #expect(hefte[1].blatt.fragestellung.contains("ein Wort pro Schlag"))
+        #expect(hefte[0].erklärung.contains(s.warum))
+        #expect(hefte[1].erklärung.contains("Auf Schlag vier bleibst du still."))
     }
 }

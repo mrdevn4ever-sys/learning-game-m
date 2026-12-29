@@ -462,7 +462,7 @@ Zu «we» gehört «are». «Am» passt zum einzelnen «I».
 
 **28 · A**  What do you put in your soup?
 
-«put in» fragt hier nach dem Inhalt. «When» zielt auf den Zeitpunkt.
+Mit «What» fragst du, was in die Suppe kommt. «Put in» heisst hier hineingeben. Mit «When» fragst du nach der Zeit.
 
 ## Für Erwachsene
 

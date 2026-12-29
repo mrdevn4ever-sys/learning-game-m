@@ -62,7 +62,7 @@ def hefte(quelle, app):
         if z.strip().startswith('"FS'):
             code = z.split('"')[1]
             gründe[code] = json.loads('[' + ''.join(zeilen[i+1:i+4]).rsplit(')', 1)[0] + ']')
-    gleich(len(gründe), 39, 'Zusätzliche Gründe')
+    gleich(len(gründe), 40, 'Zusätzliche Gründe')
     links = {}
     for kanton, sprachen in [('LU', ('FS1E.', 'FS2F.')), ('BE', ('FS1F.', 'FS2E.'))]:
         with (app / f'docs/lehrplan/stufen-{kanton}.tsv').open(encoding='utf-8') as f:

@@ -594,7 +594,7 @@ Ein Abstimmungsplakat für einen Neubau zeigt einen bekannten Sagenriesen als Ze
 
 **56**  Wie viele Jahre vergehen von 1959 bis 1969?
 
-**57**  Welchen Eindruck sollen die vollen Marktstände heute vermitteln?
+**57**  Welchen Eindruck vermitteln Bilder mit vielen Marktständen?
 
 **58**  Mit welcher Quelle lässt sich die genannte Bauzeit vergleichen?
 
@@ -714,7 +714,7 @@ Ein Abstimmungsplakat für einen Neubau zeigt einen bekannten Sagenriesen als Ze
 
 **56**  Springe von 1959 ein Jahrzehnt vor und dann bis 1971 weiter. Zähle beide Sprünge zusammen.
 
-**57**  Vergleiche den Wunsch des Vereins mit den ausgewählten Bildern. Könnten Fotos von weniger vollen Tagen fehlen?
+**57**  Vergleiche den Wunsch des Vereins mit seiner Bildauswahl. Könnten Fotos von Tagen mit wenigen Ständen fehlen?
 
 **58**  Suche den Hinweis auf ein Datum. Wo könntest du nachlesen, wann die Bauleitung geschrieben hat?
 
@@ -950,7 +950,7 @@ Ein Jahr führt zu 1960, weitere elf zu 1971. Das ergibt zwölf.
 
 **57 · A**  Die Auswahl passt zu seinem heutigen Ziel.
 
-Die Auswahl zeigt belebte Tage. Über alle anderen Tage gibt sie keine Auskunft.
+Die Bilder mit vielen Ständen passen zum Wunsch, den Markt zurückzuholen. Wie der Markt an anderen Tagen aussah, bleibt offen.
 
 **58 · B**  Die genannten Briefe helfen beim Prüfen.
 

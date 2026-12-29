@@ -322,7 +322,7 @@ Je zwei Gruppen mit 23 ergeben eine Gruppe mit 46. So genügen acht Gruppen. Ach
 
 **05 · B**  5
 
-Fünf Reihen mit je sechs Marken ergeben 30. Bei vier gleich langen Reihen zu sieben blieben zwei Marken übrig.
+Vier Reihen mit je sechs Marken ergeben 24. Die sechs übrigen Marken füllen genau eine weitere Reihe. So erhältst du fünf volle Reihen.
 
 **06 · A**  8
 
