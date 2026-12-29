@@ -1,4 +1,4 @@
-"""40 frühere UI-Fälle und die separate Betriebsprobe von ff556d5 prüfen."""
+"""75 frühere UI-Fälle und die separate Betriebsprobe von ff556d5 prüfen."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -52,6 +52,27 @@ def prüfe():
         f = fehler[kennung]
         verlange(f["zeile"] == zeile and f["befund"] == "XCTAssertTrue failed - bildweg-hinweis", name)
         print("BILDHINWEIS-ALT " + json.dumps({"id": kennung, "zeile": zeile, "teil": teile[kennung]}))
+    fach = lesen(quelle / "docs/lehrplan/ipad-fachproben-ff556d5.json")
+    verlange(fach["produkt"] == stand and fach["ergebnis"] == "failure" and
+             fach["lauf"].endswith("52239891565/job/161546726584") and
+             fach["hinweiseZurLaufzeit"] == 2, "Fachlauf")
+    gruppe = fach["einträge"]
+    alle = auszug + gruppe
+    verlange(len(set(r["id"] for r in alle)) == len(alle) == 75 and
+             all(r["id"] in teile and r["ms"] > 0 for r in gruppe) and
+             Counter(r["ergebnis"] for r in gruppe) == {"passed": 32, "failed": 3}, "Fachfälle")
+    befunde = {r["id"]: r for r in gruppe if r["ergebnis"] == "failed"}
+    for name, zeile, befund in [
+        ("TextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen", 2035,
+         "Kein Treffer für haus-sach-weiter in der Momentaufnahme"),
+        ("FreieEntwuerfeUndSkizzenOhneHandschrifterkennung", 737, "XCTAssertTrue failed"),
+        ("KontrastUrteilErstZumGeaendertenBild", 943, "XCTAssertTrue failed")
+    ]:
+        kennung = "ChnobelUITests.LernmaterialUITests.test" + name
+        f = befunde[kennung]
+        verlange(f["zeile"] == zeile and f["befund"] == befund, name)
+        print("FACHPROBE-ALT " + json.dumps({"id": kennung, "zeile": zeile, "teil": teile[kennung]}))
+    print("FACHPROBE-V1", len(gruppe), len(befunde), len(alle), len(fehler) + len(befunde))
     print("BILDHINWEIS-V1", len(auszug), len(fehler), len(reihen), max(start))
 
 
