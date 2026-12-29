@@ -1,6 +1,8 @@
 # Eigene Antworten im Prüfheft und zu Hause
 
-Stand 28. Dezember 2026 · Entwicklungsnachweis
+[Produkt 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)
+
+[Alle sechs Hefte zum Aufklappen](selbst-antworten.md) enthalten die 147 Kurzaufgaben, ihre Tipps und ihre zweiten Anwendungen.
 
 ## Was ein Kind tun kann
 
@@ -27,7 +29,11 @@ Die [147 eigenen Aufgaben](../../produkt/inhalte/lernreise/freifragen-v1.json) s
 
 Die erste erkannte Abweichung gibt einen Hinweis und lässt eine Korrektur zu. Weitere unbekannte Formen verbrauchen diese Gelegenheit nicht. Ein passender Eintrag oder die zweite erkannte Abgabe beendet den Vergleich. Wer direkt selbst vergleicht, sieht die Erklärung ohne Bewertung des Textfelds. Die Lernseite ist dann direkt erreichbar. Für die zweite praktische oder mündliche Aufgabe gibt es eine freiwillige eigene Angabe. Eine Zeichnung, das gesprochene Wort und der Weg werden nicht bewertet.
 
-Die Vorlesetaste fordert nur die deutsche Aufgabenstellung mit Eingabeformat an. In den beiden Fremdsprachen erscheint diese Taste hier nicht. Die [gesonderten Sprechfassungen der Spielkarten](kartenstimme.md) bleiben erhalten. Ein Vorlesewunsch belegt keine Wiedergabe.
+**Vorlesen**
+
+Bei den 17 englischen und französischen Aufgaben öffnet «Frage in beiden Sprachen hören» die Abschnitte zum Mitlesen. Der Text einer Taste gibt an, welche Stimme gebraucht wird. Bei der Frage «Guten Abend» bleibt der Gruss deutsch, während die Vorgabe «Good» englisch gelesen wird. Wenn eine Stimme fehlt, bleiben die anderen Teile bedienbar. Die Eingabe des Kindes wird dem Vorlesedienst nie übergeben.
+
+Das Aufklappen allein zählt noch nicht als Hilfe. Erst die Anforderung der Wiedergabe wird im Prüfheft als Vorlesewunsch vermerkt. Bei den übrigen Fragen liest «Frage vorlesen» den Auftrag und das Eingabeformat auf Deutsch vor. Bei einem Unterbruch kann das Kind die Wiedergabe erneut anfordern. Die [gesonderten Sprechfassungen der Spielkarten](kartenstimme.md) bleiben erhalten. Ein Vorlesewunsch belegt keine Wiedergabe.
 
 Wer einen abgeschlossenen Versuch wieder öffnet, entscheidet zuerst zwischen Rückblick und neuem Versuch. Die frühere Frage, der Tipp und beide Lösungen sind zunächst verdeckt. Die zweite Aufgabe lässt sich im Rückblick noch einschätzen. Ein neuer Versuch beginnt mit derselben Frage und leerer Eingabe. Ein angefangener Versuch bleibt dagegen mit den bereits genutzten Hilfen erreichbar. Die Anzeige sagt nichts darüber aus, an welche Lösung sich ein Kind erinnert.
 

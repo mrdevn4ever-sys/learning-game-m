@@ -15,7 +15,7 @@ Nach dem Vergleich kannst du **Als Diktat üben** wählen. Das geht nach beiden 
 
 Beim Fortsetzen des zweiten Satzes bleiben Wort und Titel in der Liste verborgen. Suche nach Fachbereich oder Stationscode. Beim ersten Tipp kann das Wort erscheinen. Seine Schreibweise richtet sich dann nach der Stelle im aktuellen Satz. Wer nach dem Vergleich nochmal schreibt, bekommt Hilfe zum letzten Versuch.
 
-[Programmstand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) · [Abgleich der Sätze](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) · [Prüfung am iPad](geraetecheck.md)
+[Programmstand 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) · [Abgleich der Sätze](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530360396/job/162521923743) · [Prüfung am iPad](geraetecheck.md)
 
 [Alle 248 Wortkarten mit Beispielen und Quellen](satzbau.tsv) · [Wortschatz und Nachrichten](sprachen-entdecken.md) · [Datenfluss](../datenschutz/lernreise.md) · [Abnahme](abnahme.md)
 

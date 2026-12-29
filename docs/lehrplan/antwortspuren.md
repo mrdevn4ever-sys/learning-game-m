@@ -2,6 +2,16 @@
 
 [App und Pakete f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515) · [Lauf der Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254306791/job/161592654326) · [Auswertung der 249 Antworten](wortprobe-f0a13e1.json)
 
+## 73 Wortaufgaben neu gelöst
+
+[Produkt 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)
+
+Drei getrennte KI-Durchgänge erhielten je 25, 24 und 24 Fragen samt Eingabeformat ohne Lösungsschlüssel. Sie lieferten je eine Lösung und eine Gegenprobe. Die [73 Paare](../../produkt/Packages/Tests/TaskEngineTests/FreifrageTests.swift) sind im Pakettest nachvollziehbar. Alle Erstlösungen passen. Drei der Gegenproben treffen den Inhalt ebenfalls. Bei «vermutlich», «Mittwochs» und «Di.» erscheint nach der bestätigten Abgabe ein kurzer Schreibvergleich. Die übrigen Gegenproben verteilen sich auf 49 bekannte Abweichungen, eine Wortendung mit Rückfrage und 20 offene Eingaben. Diese Auswahl liefert keine Fehlerquote für den Unterricht.
+
+Für die 20 offenen Eingaben gibt es je eine freiwillige [Frage zum Nachlesen](../../produkt/Packages/Sources/TaskEngine/Antwortspur.swift). Bei «Flügelbreite» wird etwa der Unterschied zwischen gleich bleibenden und veränderten Eigenschaften angesprochen. Ein Hinweis gilt als Hilfe. Das Kind hat danach immer noch den ersten Versuch, falls es noch keine Antwort abgegeben hat.
+
+Die elf betroffenen Wortaufgaben erkennen 32 weitere Formulierungen, darunter «Sitzbänke», «Türe» und «das Herz». Jede ist an ihre kurze Aufgabe und deren erste Lösung gebunden. Sie werden wie die 94 bisherigen Zusatzformen an der ersten Position verbucht. Die [Tests](../../produkt/Packages/Tests/TaskEngineTests/AntwortspurTests.swift) vergleichen die gespeicherten Schritte für die neuen Formulierungen mit den bisherigen. Die [sechs Hefte](selbst-antworten.md) zeigen Beispiele.
+
 ## Was das Kind beim Üben sieht
 
 **Sechs Kinder, fünf Billette.** Auf die Frage nach den fehlenden Billetten gibt ein Kind 5 ein. Nach dem Bestätigen zeigt Chnobel die Probe mit dieser Zahl. Mit fünf zusätzlichen Billetten wären es 5 + 5 = 10. Das Kind ordnet die Billette den sechs Kindern zu und überprüft, ob es genau aufgeht. Trägt es danach 2 ein, bezieht sich die neue Probe auf 5 + 2 = 7. Der Text zum ersten Versuch bleibt als solcher gekennzeichnet. Die Vergleichslösung erscheint wie bisher erst nach der Korrektur oder beim ausdrücklichen Selbstvergleich.
@@ -14,17 +24,17 @@ Die gleiche Funktion steht im [Prüfheft](freifragen.md) und in der flüchtigen 
 
 ## Welche Antwortformen zählen
 
-Die [Inhalte](../../produkt/inhalte/lernreise/antwortspuren-v1.json) verknüpfen jeden Hinweis mit Wortlaut, Eingabeformat und Antwortformen der jeweiligen Aufgabe. Die zusätzlichen 94 Formen zählen nur bei der betreffenden Wortaufgabe. So gehört «Bücherei» zur Frage nach der Lesung, «Autotür» zur Teileliste des Spielautos. Die genaue Schreibweise bei den vier Aufgaben zu Grossschreibung, Komma, Lampencode und Zeichenfolge bleibt unverändert.
+Die [Inhalte](../../produkt/inhalte/lernreise/antwortspuren-v1.json) verknüpfen jeden Hinweis mit Wortlaut, Eingabeformat und Antwortformen der jeweiligen Aufgabe. Die 94 Formen aus der ersten Erweiterung zählen nur bei der betreffenden Wortaufgabe. So gehört «Bücherei» zur Frage nach der Lesung, «Autotür» zur Teileliste des Spielautos. Die genaue Schreibweise bei den vier Aufgaben zu Grossschreibung, Komma, Lampencode und Zeichenfolge bleibt unverändert.
 
 Bei neun weiteren Formen gibt die App einen konkreten Hinweis zur Endung oder zum Satz, ohne den Versuch zu verbrauchen. Beispielsweise passt «grüner» zum Rahmen, aber weder als Grundform noch in «die … Kiste». Die Farbangabe allein lässt offen, ob das Kind auch die geforderte Form kennt. Beim Stempelauftrag präzisiert die Lernansicht vor der Eingabe, dass die ganze farbige Fläche gemeint ist. Lesefenster und Vorlesetext enthalten die gleiche Ergänzung.
 
 Der [Generator](../../produkt/werkzeuge/lernreise/antwortspuren.py) vergleicht die Vorlage mit dem ursprünglichen Katalog, prüft die Fundstellen und sperrt direkte Lösungswörter als ganze Wörter in den Hinweisen. Die [acht Gegenproben](../../produkt/werkzeuge/lernreise/test_antwortspuren.py) verändern unter anderem jeden einzelnen Fragetext, hinterlegte Formen, Reihenfolge und Lösungshinweise. Die [Zuordnung im Swift-Paket](../../produkt/Packages/Sources/TaskEngine/Antwortspur.swift) prüft beim Laden erneut Auftrag und Antwortlisten. Wenn die Zuordnung scheitert, bleiben die ursprünglichen Vergleiche verfügbar.
 
-## Vergleich mit getrennt gelesenen Antworten
+## Frühere Gegenlesung zu f0a13e1
 
 Drei getrennte Modellaufrufe sahen je 83 gemischte Zeilen. Jede Zeile enthielt Aufgabe, eingegebene Antwort und Eingabeart. Für jede Zeile gibt es genau ein Urteil. Die Vorgabe war, bei Wortaufgaben auf den Sinn und bei genauer Schreibweise auf die Form zu achten. Es wurden 73 ursprünglich passende Antworten, 73 hinterlegte Abweichungen und 103 zusätzlich vorgeschlagene Formen gemischt. Die Eingaben sind eine gezielte Stichprobe. Die endgültige Behandlung der Endungen wurde nach dieser Gegenlesung angepasst.
 
-| Urteil der Gegenlesung | Fälle | Frühere App bestätigt | Zwischenstand bestätigt | Aktuell bestätigt | Aktuell abweichend | Aktuell zur Klärung |
+| Urteil der Gegenlesung | Fälle | Frühere App bestätigt | Zwischenstand bestätigt | In f0a13e1 bestätigt | In f0a13e1 abweichend | In f0a13e1 zur Klärung |
 |---|---:|---:|---:|---:|---:|---:|
 | Inhaltlich passend | 172 | 73 | 172 | 167 | 0 | 5 |
 | Abweichend | 74 | 0 | 1 | 0 | 73 | 1 |

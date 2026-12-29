@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Freie Antworten und sprachlich getrennte Vorlesehilfe · 746a22a · 29. Dezember 2026
+
+[Stand 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-746a22a.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)
+
+Die [sechs Selbstlernhefte](../docs/lehrplan/selbst-antworten.md) enthalten alle 147 Kurzaufgaben und zweiten Anwendungen. Der [Abgleich](werkzeuge/lernreise/selbstantworten.py) erkannte lokal 1’176 gezielte Änderungen an den Heftkopien. Die drei getrennten KI-Lesungen ohne Schlüssel betreffen die 73 Aufgaben mit Wort- oder Zeicheneingabe. Die App berücksichtigt 32 weitere Schreibweisen, 20 freiwillige Rückfragen und sieben Schreibvergleiche. Die Einstufung der 73 Gegenproben ist [hier dokumentiert](../docs/lehrplan/antwortspuren.md).
+
+Für die 17 Sprachfragen gibt es 61 Abschnitte zum Mitlesen und Vorlesen. Der Vorlesewunsch bleibt von der erfolgreichen Ausgabe getrennt. Die [Geräteprüfungen](../docs/lehrplan/geraetecheck.md) zu Unterbrüchen, Profilwechsel, fehlenden Stimmen und erneuter Abgabe stehen aus.
+
+Im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) bestanden 1’964 Tests in 195 Gruppen. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530360396/job/162521923743) und die [Prüfung der erhaltenen Testdefinitionen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530087427/job/162520994039) bestanden. Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935990) meldet dieselben drei Konflikte. Der Produktstand ist nicht abgenommen.
+
 ## Hilfen und Lösungsvergleiche für die zweite Jahresaufgabe am 29. Dezember 2026
 
 [Stand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3bd6fff.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644)

@@ -1031,3 +1031,17 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 3. Die Telefonaufgabe in Englisch und die französische Probe jeweils mit und ohne passende Stimme öffnen. Hinweise, Teilschritte und Vergleich mit grosser Schrift und VoiceOver nutzen. Nur der jeweilige Sprachabschnitt darf gesprochen werden. Das Öffnen einer Hilfe muss den vorherigen Ton anhalten.
 
 4. Die Schritte zurück und vor nach einem Zeitstopp, Gerätewechsel der Ausrichtung und Unterbruch im Hintergrund prüfen. Die Hilfe muss beim richtigen Blatt bleiben. Es darf keine Aussage über selbstständiges Lösen aus dem Aufklappen abgeleitet werden.
+
+## Freitext und Vorlesen · 746a22a
+
+[Produkt 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)
+
+1. Im Luzerner Profil Englisch 3 den Gruss öffnen. Zuerst nur die Sprachabschnitte zeigen. Ohne Vorlesewunsch bleibt das Blatt ohne Hörhilfe. Danach «Guten Abend» auf Deutsch und «Good» auf Englisch einzeln anfordern. Ohne passende Stimme darf der andere Teil weiter anwählbar sein.
+
+2. In Bern Französisch 3 den Malauftrag mit VoiceOver und grosser Schrift lesen. Die Zitate werden mit französischer Stimme gesprochen. Leerstellen haben keine Taste. Bei geschlossener Gruppe eine Stimme ändern, erneut öffnen und während der Suche antippen. Kein vorzeitiger Vorleseeintrag darf entstehen.
+
+3. Die Wiedergabe stoppen, den Ton extern unterbrechen, in den Hintergrund und zurück wechseln. Bei einer noch ausstehenden Speicherbestätigung muss die Rückkehr stumm bleiben. In einem deutschen Auftrag dieselben Schritte prüfen. Eine unbekannte Eingabe und ihre Skizze dürfen nie gesprochen werden.
+
+4. Bei «Türen» den Eingabehinweis öffnen, anschliessend «Türe» als ersten Versuch abgeben. Die Lösung zählt, der Hinweis bleibt als Hilfe sichtbar. Die Abgabe im zweiten Profil darf sich dadurch nicht ändern. Bei der Temperaturfrage mit «Di.» prüfen, dass der Vergleich erst nach erfolgreicher Abgabe und ohne Kopie der Eingabe erscheint.
+
+5. Die App neu starten und die Berichte der beiden Profile prüfen. Kein Rohtext, kein flüchtiger Schreibvergleich und kein behaupteter Hörerfolg. Das angeforderte Vorlesen bleibt vermerkt. Die Hörhilfe darf in einer frischen Runde nicht übernommen werden.

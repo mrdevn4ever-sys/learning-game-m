@@ -1,6 +1,6 @@
 # Noch einmal anders · 64 Aufgaben mit Lernhilfen
 
-[App 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Lernweg](jahresaufgaben.md) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) · [Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759)
+[App 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Lernweg](jahresaufgaben.md) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250) · [Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530360396/job/162521923743)
 
 ## Wie du das Heft verwendest
 

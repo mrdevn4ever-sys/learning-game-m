@@ -1,6 +1,6 @@
 # Was fällt beim Lösen der Praxiskarten auf?
 
-[Alle Karten](praxiskarten.md) · [Wege nach der Station](weiterwahl.md) · [Quellstand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Aufgabentests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888)
+[Alle Karten](praxiskarten.md) · [Wege nach der Station](weiterwahl.md) · [Quellstand 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [Aufgabentests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935250)
 
 ## Vorgehen und Grenzen
 
@@ -49,4 +49,4 @@ Das [Prüfprogramm](../../steuerung/werkzeuge/lernreise/stationsabgleich/praxis.
 
 Im Projektordner lässt sich die Probe mit `python3 -I -B steuerung/werkzeuge/lernreise/stationsabgleich/praxis.py .` wiederholen.
 
-Der [Lauf mit dem geprüften Heft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) verglich 264 Felder und erkannte 336 Veränderungen. Dazu gehören 72 Fälle, in denen die Lösung ausserhalb der vorgesehenen Klappe lesbar war.
+Der [Lauf mit dem geprüften Heft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530360396/job/162521923743) verglich 264 Felder und erkannte 336 Veränderungen. Dazu gehören 72 Fälle, in denen die Lösung ausserhalb der vorgesehenen Klappe lesbar war.

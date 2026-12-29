@@ -1,5 +1,19 @@
 # Blocker
 
+## Offene Nachweise zu 746a22a am 29. Dezember 2026
+
+[Stand 746a22a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/746a22ab1a5964e42fbaf2c83a751c1eb9e68b10) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-746a22a.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52531334239) liefert bisher kein Ergebnis zum aktuellen Produkt. Die 294 Gerätefälle, der unabhängige Abgleich von Bildschirm und Ton und der Test mit echten Unterbrüchen bleiben offen. Ein Simulatorlauf eines älteren Stands ist dafür kein Nachweis.
+
+- Die [geschützte Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935990) meldet zwei historische Quellbindungen und die frühere Änderungsgrenze. Der heutige [Abgleich der geänderten Bereiche](../docs/lehrplan/spannen.md) ersetzt die unabhängige Revisionsbindung von ADR 0011 nicht.
+
+- Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen unter anderem die unabhängige Unterrichtsprüfung, verdeckte Handschriftgruppen, die Beobachtung der praktischen Aufgaben, die Prüfung der Bedienungshilfen, der Elternberichte, der Rechte und des Datenschutzes. Die Wortvergleiche stammen aus KI-Durchgängen.
+
+- Ein geschützter privater Prüfbereich, Apple-Signierberechtigung, Zugriff auf App Store Connect und die Verarbeitung eines internen Builds für diesen Stand sind unbestätigt. Die Diagnosezweige können weder signieren noch hochladen.
+
+Die folgenden Einträge gehören zu früheren Ständen.
+
 ## Offene Nachweise zu 3bd6fff am 29. Dezember 2026
 
 [Stand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3bd6fff.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644)

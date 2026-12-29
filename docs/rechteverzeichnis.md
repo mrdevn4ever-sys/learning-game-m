@@ -337,3 +337,7 @@ Für die [24 Praxiskarten](lehrplan/praxiskarten.md) sind Aufgaben, Vergleiche, 
 ## Hilfen zu den zweiten Jahresaufträgen · 3bd6fff
 
 Die [192 zusätzlichen Texte](lehrplan/jahreswechsel.md) und die kurzen Präzisierungen in den Jahresaufträgen wurden mit KI-Unterstützung für Chnobel formuliert. Die Ausgangsaufgaben und Beispiele stammen aus dem [bisherigen Katalog](../produkt/inhalte/lernreise/jahresaufgaben-v1.json). Die Verweise auf die Lehrpläne von Luzern und Bern beziehen sich auf die verwandten Kapitel. Es wurden keine eingesandten Kinderantworten, fremden Aufnahmen oder Lehrmittelbilder verwendet. Die unabhängige Beurteilung bleibt offen.
+
+## Wortantworten, Sprachabschnitte und Lernhefte · 746a22a
+
+Die [sechs Hefte](lehrplan/selbst-antworten.md) verwenden die Lerntexte aus dem vorhandenen [Katalog](../produkt/inhalte/lernreise/freifragen-v1.json). Die 32 ergänzenden Formvarianten, die 20 Rückfragen, die Schreibhinweise und die Formulierungen für Erwachsene wurden mit KI-Unterstützung erstellt. Die Auswahl der Zitate für die Systemstimmen stammt aus den zugehörigen Fragen. Es wurden keine Stimmen aufgenommen und keine echten Antworten von Kindern übernommen. Die unabhängige Prüfung von Inhalt und Rechten steht aus.
