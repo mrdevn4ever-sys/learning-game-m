@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "8a9d79b1e0f9c135f4d4d2415eed03051d9317f4"
-INVENTAR = "604f3848273d65f8ac4ae80742936f5169a621327cd5aaf0f5c6f2edaee08120"
-ANZAHL = {"packages": 2102, "swiftdata": 54, "ui": 246}
+STAND = "bb55d4176ee76b7115a055bcf7b7fd3322b1db19"
+INVENTAR = "f6d0481cd86b309c5caef11173e0763d2dfc8bc9b9467a7ff54ce7453d75d13d"
+ANZAHL = {"packages": 2110, "swiftdata": 54, "ui": 248}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
@@ -72,6 +72,10 @@ SCHREIBWEISEN = (
 BILDHILFEN = (
     "ChnobelUITests.ReiseheftUITests.testBildhilfeStartOhneTonUndWiederkehr",
     "ChnobelUITests.ReiseheftUITests.testBildhilfeRechnenOhneHinweisOderEingabe",
+)
+RECHENSTART = (
+    "ChnobelUITests.LernmaterialUITests.testRechenstartWechseltAufLeeresBlattUndHaeltProfil",
+    "ChnobelUITests.LernmaterialUITests.testRechenstartNimmtOffenesBildWiederAuf",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -205,7 +209,12 @@ def verteilen(daten):
     bildhilfen = [r for r in soll["ui"] if r["id"] in BILDHILFEN]
     verlange(len(set(BILDHILFEN)) == 2 and Counter(r["id"] for r in bildhilfen) == Counter(BILDHILFEN),
              "Bildhilfen unvollständig oder doppelt")
-    gebundene_ui = sonder + zusatz + leseproben + rechenproben + lektionen + beispiele + praxis + schreibweisen + bildhilfen
+    rechenstart = [r for r in soll["ui"] if r["id"] in RECHENSTART]
+    verlange(len(RECHENSTART) == len(set(RECHENSTART)) == 2
+             and Counter(r["id"] for r in rechenstart) == Counter(RECHENSTART),
+             "Rechenstart unvollständig oder doppelt")
+    gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
+                    + praxis + schreibweisen + bildhilfen + rechenstart)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
@@ -232,7 +241,7 @@ def verteilen(daten):
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
-              - len(SCHREIBWEISEN) - len(BILDHILFEN) + BISHER - 1) // BISHER
+              - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -275,6 +284,10 @@ def verteilen(daten):
     for i, name in enumerate(BILDHILFEN, BISHER):
         verlange(len(folgen[i]["ui"]) == 14, "Bisherige Belegung vor den Bildhilfen")
         folgen[i]["ui"].append(next(r for r in bildhilfen if r["id"] == name))
+    # Die bisherigen 300 Fälle sind verteilt. Die beiden Rechenstarts folgen den Bildhilfen.
+    for i, name in enumerate(RECHENSTART, BISHER):
+        verlange(len(folgen[i]["ui"]) == 15, "Bisherige Belegung vor dem Rechenstart")
+        folgen[i]["ui"].append(next(r for r in rechenstart if r["id"] == name))
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
@@ -290,6 +303,9 @@ def filterliste(folge):
     ausnahmen = []
     for g in GRUPPEN:
         zeilen = expected_rows(folge[g])
+        if g == "ui":
+            # Die Definitionen bleiben nach Kennung sortiert. Nur den neuen Filter hinten anfügen.
+            zeilen = sorted(zeilen, key=lambda r: r["id"] in RECHENSTART)
         if g == "swiftdata" and all(not r["suite"] for r in zeilen):
             filterwerte.append("ChnobelTests")
             ausnahmen = ["-skip-testing:ChnobelTests/" + s for s in SUITES]

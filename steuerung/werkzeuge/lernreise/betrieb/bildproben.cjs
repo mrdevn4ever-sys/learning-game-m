@@ -1,6 +1,6 @@
 'use strict';
 
-// Fünf einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// Sieben einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
 const { existsSync, readFileSync } = require('node:fs');
@@ -12,7 +12,9 @@ const proben = [
     'ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe',
     'LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben',
     'LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung',
-    'LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe'
+    'LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe',
+    'LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil',
+    'LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf'
 ].map(t => 'ChnobelUITests/' + t);
 
 function prüfen(nr, code, status, baum) {
@@ -85,12 +87,12 @@ function ausführen(sha, temp, ziel, start) {
             eintrag.schritt = 'abgleich';
             eintrag.bestanden = eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle fünf
+            // Nur der feste Schrittname gelangt in den Bericht. Alle sieben
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 5 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 7 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 

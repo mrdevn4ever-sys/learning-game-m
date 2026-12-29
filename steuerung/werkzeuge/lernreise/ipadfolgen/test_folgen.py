@@ -282,7 +282,7 @@ class Folgen(unittest.TestCase):
                     jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
                 os.environ["FOLGENBELEGE"] = json.dumps(jobs)
                 ausfuehren(0)
-                self.assertIn("{'swiftdata': 54, 'ui': 246}", bericht.getvalue())
+                self.assertIn("{'swiftdata': 54, 'ui': 248}", bericht.getvalue())
                 os.environ["GITHUB_RUN_ATTEMPT"] = "2"
                 with self.assertRaises(ValueError):
                     ausfuehren(0)
