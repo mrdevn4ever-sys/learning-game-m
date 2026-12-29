@@ -1,6 +1,6 @@
 # Schulsachen · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 02911e2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/02911e24da0f06b77360f643ce6407218c9a44db)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 15c2a54](https://github.com/mrdevn4ever-sys/learning-game-m/commit/15c2a54ebb4807a61145459828dc1e161283407d)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 
