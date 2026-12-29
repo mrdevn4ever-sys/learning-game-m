@@ -1912,16 +1912,14 @@ private struct Weiterwahl: View {
     @State private var mehr = false
     @State private var suche = ""
 
-    private var treffer: [Weiterstelle] {
-        Weiterstelle.sichtbar(stellen, ausgeklappt: mehr, suche: suche)
-    }
-
     var body: some View {
         if let erste = stellen.first {
+            let treffer = Weiterstelle.sichtbar(stellen, ausgeklappt: mehr, suche: suche)
+            let oben = suche.isEmpty && treffer.first == erste
             VStack(alignment: .leading, spacing: 10) {
                 Label("Hier weitermachen", systemImage: "bookmark.fill")
                     .font(.headline).accessibilityAddTraits(.isHeader)
-                if treffer.first == erste { knopf(erste, kennung: "weiter-zuletzt") }
+                if oben { knopf(erste, kennung: "weiter-zuletzt") }
                 if stellen.count > 1 {
                     Button {
                         mehr.toggle()
@@ -1933,7 +1931,7 @@ private struct Weiterwahl: View {
                     }
                     .accessibilityIdentifier("weiter-mehr")
                     .accessibilityValue(mehr ? "Aufgeklappt" : "Zugeklappt")
-                    if mehr { liste }
+                    if mehr { liste(treffer.dropFirst(oben ? 1 : 0), zuletzt: erste) }
                 }
             }
             .padding(14)
@@ -1945,8 +1943,7 @@ private struct Weiterwahl: View {
         }
     }
 
-    @ViewBuilder private var liste: some View {
-        let weitere = treffer.filter { $0.id != stellen.first?.id }
+    @ViewBuilder private func liste(_ weitere: ArraySlice<Weiterstelle>, zuletzt: Weiterstelle) -> some View {
         if stellen.count > 6 || !suche.isEmpty {
             TextField("Offene Aufgabe suchen", text: $suche)
                 .textFieldStyle(.roundedBorder)
@@ -1955,15 +1952,17 @@ private struct Weiterwahl: View {
                 .writingToolsBehavior(.disabled)
                 .accessibilityIdentifier("weiter-suche")
         }
-        if treffer.isEmpty {
+        if weitere.isEmpty && !suche.isEmpty {
             Text("Unter diesem Titel ist gerade nichts offen.")
+                .accessibilityIdentifier("weiter-leer")
         }
         if !suche.isEmpty {
             Button("Alle zeigen") { suche = "" }.frame(minHeight: 44)
+                .accessibilityIdentifier("weiter-alle")
         }
         LazyVStack(alignment: .leading, spacing: 8) {
             ForEach(weitere) { stelle in
-                knopf(stelle, kennung: "weiter-" + stelle.id)
+                knopf(stelle, kennung: stelle.id == zuletzt.id ? "weiter-zuletzt" : "weiter-" + stelle.id)
             }
         }
     }

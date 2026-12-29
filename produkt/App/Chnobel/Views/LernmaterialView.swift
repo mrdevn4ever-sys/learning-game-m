@@ -865,16 +865,22 @@ struct PunktefeldView: View {
 /// Zwei gleich lange Streifen mit unabhängig wählbarer Unterteilung.
 @MainActor
 private struct Bruchstreifen: View {
+    let nummer: Int
     @State private var teile: Int
     @State private var markiert: Int
 
-    init(teile: Int, markiert: Int) {
+    init(nummer: Int, teile: Int, markiert: Int) {
+        self.nummer = nummer
         _teile = State(initialValue: teile)
         _markiert = State(initialValue: markiert)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            Text("Streifen \(nummer) · \(markiert) von \(teile) gefärbt")
+                .font(.headline).accessibilityAddTraits(.isHeader)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("lernen-bruch-\(nummer)-stand")
             HStack(spacing: 1) {
                 ForEach(0..<teile, id: \.self) { index in
                     Rectangle()
@@ -882,12 +888,35 @@ private struct Bruchstreifen: View {
                         .border(.primary, width: 1)
                 }
             }
-            .frame(height: 40)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("\(markiert) von \(teile) Teilen gefärbt"))
-            Stepper("Teile · \(teile)", value: $teile, in: 1...12)
-                .onChange(of: teile) { markiert = min(teile, markiert) }
-            Stepper("Gefärbt · \(markiert)", value: $markiert, in: 0...teile)
+            .frame(height: 40).accessibilityHidden(true)
+            regler("Teile insgesamt", wert: Binding(get: { teile }, set: { neu in
+                markiert = min(neu, markiert)
+                teile = neu
+            }), bereich: 1...12, anzeige: teile == 1 ? "1 Teil" : "\(teile) Teile", id: "teile")
+            regler("gefärbte Teile", wert: $markiert, bereich: 0...teile,
+                   anzeige: "\(markiert) von \(teile) gefärbt", id: "gefaerbt")
+        }
+    }
+
+    private func regler(_ titel: String, wert: Binding<Int>, bereich: ClosedRange<Int>,
+                        anzeige: String, id: String) -> some View {
+        let text = Text(anzeige).accessibilityHidden(true)
+        let taste = Stepper(titel, value: wert, in: bereich)
+            .labelsHidden()
+            .accessibilityLabel(Text("Streifen \(nummer), \(titel)"))
+            .accessibilityValue(Text(anzeige))
+            .accessibilityIdentifier("lernen-bruch-\(nummer)-" + id)
+            .frame(minHeight: 44)
+        return ViewThatFits(in: .horizontal) {
+            HStack {
+                text.fixedSize()
+                Spacer(minLength: 8)
+                taste
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                text.fixedSize(horizontal: false, vertical: true)
+                taste
+            }
         }
     }
 }
@@ -897,14 +926,19 @@ private struct BrücheVergleichen: View {
     @State private var offen = false
 
     var body: some View {
-        DisclosureGroup("Bruchstreifen ausprobieren", isExpanded: $offen) {
+        DisclosureGroup(isExpanded: $offen) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Beide Streifen sind gleich lang. Ändere die Anzahl Teile und färbe einige davon. Wann ist gleich viel gefärbt?")
-                Bruchstreifen(teile: 2, markiert: 1)
+                Bruchstreifen(nummer: 1, teile: 2, markiert: 1)
                 Divider()
-                Bruchstreifen(teile: 4, markiert: 2)
+                Bruchstreifen(nummer: 2, teile: 4, markiert: 2)
             }.padding(.vertical, 10)
+        } label: {
+            Text("Bruchstreifen ausprobieren")
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
         }
+        .accessibilityIdentifier("lernen-bruchstreifen")
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
     }
 }

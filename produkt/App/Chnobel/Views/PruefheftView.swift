@@ -508,6 +508,8 @@ struct JahresblattView: View {
     let senden: (Jahresmappe.Kennung, Jahresmappe.Schritt) -> Void
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var schrift
+    @State private var rückkehr: Jahresmappe.Kennung?
     @State private var generation = UUID()
     @State private var entwurf = Lernnotiz()
     @State private var ideenrunde: Jahresvergleich?
@@ -555,6 +557,7 @@ struct JahresblattView: View {
                     .disabled(beschäftigt)
                 }
                 .onChange(of: ideenrunde?.phase) { _, neu in
+                    guard phase == .active, blatt?.phase == .fertig, verfügbar else { return }
                     let ziel: String
                     switch neu {
                     case nil: ziel = "jahr-rueckblick"
@@ -567,12 +570,26 @@ struct JahresblattView: View {
                     ideenFokus = ziel
                 }
                 .onChange(of: ideenrunde?.hilfe) { alt, neu in
-                    guard let alt, let neu, neu > alt else { return }
+                    guard phase == .active, let alt, let neu, neu > alt else { return }
                     let ziel = neu == 1 ? "ideen-tipp" : "ideen-schritt"
                     scroll.scrollTo(ziel, anchor: .top)
                     ideenFokus = ziel
                 }
+                .onChange(of: phase) {
+                    if phase != .active {
+                        anhalten()
+                        if let id = ideenrunde?.id { rückkehr = id }
+                        ideenrunde = nil
+                        ideenFokus = nil
+                    } else if let id = rückkehr {
+                        rückkehr = nil
+                        guard verfügbar, blatt?.id == id, blatt?.phase == .fertig else { return }
+                        scroll.scrollTo("jahr-rueckblick", anchor: .top)
+                        ideenFokus = "jahr-rueckblick"
+                    }
+                }
                 .onChange(of: blatt?.phase) {
+                    rückkehr = nil
                     ideenrunde = nil
                     anhalten()
                     scroll.scrollTo("jahr-oben", anchor: .top)
@@ -607,7 +624,6 @@ struct JahresblattView: View {
         .task { await stimmen() }
         .onDisappear { anhalten() }
         .onChange(of: phase) {
-            if phase != .active { anhalten(); ideenrunde = nil }
             if phase == .background { generation = UUID(); entwurf = Lernnotiz(); später = Lernnotiz() }
         }
         .accessibilityHidden(phase != .active)
@@ -631,7 +647,13 @@ struct JahresblattView: View {
         if b.phase == .arbeiten || b.phase == .übertragen {
             Text("Die Schritte bleiben im Heft. Dein Text und deine Zeichnung verschwinden beim Schliessen und im Hintergrund.").font(.footnote)
         }
-        if fehlt { Tonhinweis() }
+        if fehlt || (bereit && deutsch == nil) {
+            Tonhinweis().accessibilityIdentifier("jahr-tonhinweis")
+        }
+        if bereit && aufgabe.sprache && sprache == nil {
+            Text("Für " + aufgabe.fach.titel + " fehlt die Stimme auf diesem Gerät. Du kannst den Text mitlesen.")
+                .font(.callout).accessibilityIdentifier("jahr-fremdstimme-fehlt")
+        }
         switch b.phase {
         case .arbeiten: arbeit(b)
         case .wählen: kontrolle(b)
@@ -663,7 +685,7 @@ struct JahresblattView: View {
         jahresbilder(.arbeiten)
         Text("Darauf achte ich").font(.headline)
         Text(aufgabe.kriterium)
-        hören(aufgabe.kriterium)
+        hören(aufgabe.kriterium, "Prüfpunkt")
         if aufgabe.fach == .mathematik && aufgabe.stufe <= 2 {
             PunktefeldView(mitZehnern: aufgabe.stufe == 2)
         }
@@ -685,11 +707,12 @@ struct JahresblattView: View {
     private func auftragstext(_ b: Jahresmappe.Blatt) -> some View {
         Text(aufgabe.anleitung).font(.title3).lineSpacing(4)
             .accessibilityIdentifier("jahr-auftrag")
-        hören(aufgabe.anleitung)
+        hören(aufgabe.anleitung, "Erster Auftrag")
         if let text = aufgabe.hörtext {
             if let sprache {
                 Button {
                     guard phase == .active, let id = ton.beginnen() else { return }
+                    fehlt = false
                     vortrag.sprich(text, stimmenID: sprache, gestartet: {
                         ton.antwort(id, gestartet: true)
                     }, fehlt: {
@@ -722,7 +745,7 @@ struct JahresblattView: View {
         ForEach(0..<b.hilfe, id: \.self) { i in
             Text(titel[i]).font(.headline)
             Text(texte[i]).lineSpacing(4).accessibilityIdentifier("jahr-hilfe-\(i + 1)")
-            hören(texte[i])
+            hören(texte[i], titel[i])
         }
         if b.hilfe < 3 {
             Button(titel[b.hilfe] + " anzeigen") { ändern(b, .hilfe(b.hilfe + 1)) }
@@ -734,7 +757,7 @@ struct JahresblattView: View {
     private func kontrolle(_ b: Jahresmappe.Blatt) -> some View {
         Text("2 · Eine andere Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.frage).font(.title3).accessibilityIdentifier("jahr-frage")
-        hören(aufgabe.frage)
+        hören(aufgabe.frage, "Prüffrage")
         jahresbilder(.wählen)
         ForEach(aufgabe.antworten.indices, id: \.self) { i in
             Button {
@@ -748,8 +771,8 @@ struct JahresblattView: View {
             .accessibilityAddTraits(b.wahl == i ? .isSelected : [])
             .accessibilityIdentifier("jahr-wahl-\(i)")
             if aufgabe.antwortsprache != .deutsch {
-                fremdHören(aufgabe.antworten[i])
-            } else { hören(aufgabe.antworten[i]) }
+                fremdHören(aufgabe.antworten[i], "Antwort \(i + 1)")
+            } else { hören(aufgabe.antworten[i], "Antwort \(i + 1)") }
         }
         Text("Bis zur Bestätigung kannst du deine Wahl ändern.").font(.callout)
         Button("Wahl bestätigen") { ändern(b, .bestätigen) }
@@ -763,7 +786,7 @@ struct JahresblattView: View {
         Text("3 · Vergleiche selbst").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(b.ergebnis).font(.headline).accessibilityIdentifier("jahr-ergebnis")
         Text(aufgabe.grund)
-        hören(aufgabe.grund)
+        hören(aufgabe.grund, "Erklärung der Prüffrage")
         Divider()
         Text("Zurück zu deinem Weg").font(.headline)
         Text(aufgabe.auftrag).lineSpacing(4)
@@ -771,7 +794,7 @@ struct JahresblattView: View {
         Text(b.hilfetext).font(.callout)
         Text(aufgabe.kriterium).font(.headline)
         Text(aufgabe.beispiel).lineSpacing(4)
-        hören(aufgabe.beispiel)
+        hören(aufgabe.beispiel, "Beispiel zum ersten Auftrag")
         Lernentwurf(notiz: $entwurf, mitSchreibknopf: false).id(generation)
         einschätzung(b, zweite: false)
     }
@@ -780,7 +803,7 @@ struct JahresblattView: View {
     private func pause(_ b: Jahresmappe.Blatt) -> some View {
         Text("4 · Deine nächste Aufgabe").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(b.vorschlag)
-        hören(b.vorschlag)
+        hören(b.vorschlag, "Vorschlag")
         pauseAnzeigen(b)
         rückschau(b)
         kleineFrage(b)
@@ -831,9 +854,9 @@ struct JahresblattView: View {
             if rückschauOffen {
                 Text("Dein Prüfpunkt").font(.headline)
                 Text(aufgabe.kriterium).accessibilityIdentifier("jahr-rueckschau-ziel")
-                hören(aufgabe.kriterium)
+                hören(aufgabe.kriterium, "Prüfpunkt")
                 Text(aufgabe.frage).font(.headline)
-                hören(aufgabe.frage)
+                hören(aufgabe.frage, "Prüffrage")
                 jahresbilder(.wählen)
                 ForEach(aufgabe.antworten.indices, id: \.self) { i in
                     let gewählt = b.wahl == i
@@ -845,11 +868,11 @@ struct JahresblattView: View {
                         .accessibilityIdentifier("jahr-rueckschau-wahl-\(i)")
                     Text(aufgabe.antworten[i]).environment(\.locale, aufgabe.antwortsprache.sprachort)
                         .accessibilityIdentifier("jahr-rueckschau-antwort-\(i)")
-                    if aufgabe.antwortsprache == .deutsch { hören(aufgabe.antworten[i]) }
-                    else { fremdHören(aufgabe.antworten[i]) }
+                    if aufgabe.antwortsprache == .deutsch { hören(aufgabe.antworten[i], "Antwort \(i + 1)") }
+                    else { fremdHören(aufgabe.antworten[i], "Antwort \(i + 1)") }
                 }
                 Text(aufgabe.grund).accessibilityIdentifier("jahr-rueckschau-grund")
-                hören(aufgabe.grund)
+                hören(aufgabe.grund, "Erklärung der Prüffrage")
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -870,9 +893,9 @@ struct JahresblattView: View {
                 if rückfrage {
                     Text(weg.titel).font(.headline).accessibilityIdentifier("jahr-denkweg")
                     Text(weg.hinweis)
-                    hören(weg.hinweis)
+                    hören(weg.hinweis, "Übungsweg")
                     Text(übung.frage).font(.title3.bold()).accessibilityIdentifier("jahr-klein")
-                    hören(übung.frage)
+                    hören(übung.frage, "Zusatzfrage")
                     Text("Sag oder zeige deine Idee. Hier bleibt im Heft alles wie zuvor.").font(.callout)
                     if !hinweisOffen && !lösungOffen {
                         Button("Hinweis anschauen") { anhalten(); hinweisOffen = true }
@@ -880,12 +903,12 @@ struct JahresblattView: View {
                     }
                     if hinweisOffen {
                         Text(übung.hinweis).accessibilityIdentifier("jahr-klein-hinweis")
-                        hören(übung.hinweis)
+                        hören(übung.hinweis, "Tipp zur Zusatzfrage")
                     }
                     if lösungOffen {
                         Text("Zum Vergleichen").font(.headline)
                         Text(übung.beispiel).accessibilityIdentifier("jahr-klein-beispiel")
-                        hören(übung.beispiel)
+                        hören(übung.beispiel, "Beispiel zur Zusatzfrage")
                     } else {
                         Button("Meine Idee vergleichen") { anhalten(); lösungOffen = true }
                             .frame(minHeight: 44).accessibilityIdentifier("jahr-klein-vergleich")
@@ -909,10 +932,10 @@ struct JahresblattView: View {
             }.accessibilityIdentifier("jahr-ausgang")
             if ausgangOffen {
                 Text(aufgabe.anleitung).accessibilityIdentifier("jahr-ausgang-text")
-                hören(aufgabe.anleitung)
-                jahrespläne(.arbeiten)
+                hören(aufgabe.anleitung, "Erster Auftrag")
+                jahresbilder(.arbeiten, ausgang: true)
                 if let text = aufgabe.hörtext {
-                    fremdHören(text)
+                    fremdHören(text, "Erster Auftrag")
                     Button(lesetextOffen ? "Lesefassung schliessen" : "Lesefassung nochmals öffnen") {
                         anhalten()
                         lesetextOffen.toggle()
@@ -932,7 +955,7 @@ struct JahresblattView: View {
         Text("5 · Noch einmal anders").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.wechsel).font(.title3).lineSpacing(4)
             .accessibilityIdentifier("jahr-anderer-auftrag")
-        hören(aufgabe.wechsel)
+        hören(aufgabe.wechsel, "Zweiter Auftrag")
         jahresbilder(.übertragen)
         ausgang
         Lernentwurf(notiz: $später, mitSchreibknopf: false).id(generation)
@@ -942,7 +965,7 @@ struct JahresblattView: View {
                 .accessibilityIdentifier("jahr-vergleichen")
         } else {
             Text(aufgabe.probe).font(.headline).accessibilityIdentifier("jahr-probe")
-            hören(aufgabe.probe)
+            hören(aufgabe.probe, "Beispiel zum zweiten Auftrag")
             einschätzung(b, zweite: true)
         }
     }
@@ -1006,9 +1029,9 @@ struct JahresblattView: View {
 
     @ViewBuilder private func ideenWahl(_ r: Jahresvergleich) -> some View {
         Text(r.weg.einleitung).accessibilityIdentifier("ideen-weg")
-        hören(r.weg.einleitung)
+        hören(r.weg.einleitung, "Einleitung")
         Text(r.karte.frage).font(.title3.bold()).accessibilityIdentifier("ideen-frage")
-        hören(r.karte.frage)
+        hören(r.karte.frage, "Frage zu den Ideen")
         if r.hilfe >= 1 { ideenHilfe("Tipp", r.karte.tipp, "ideen-tipp") }
         if r.hilfe >= 2 { ideenHilfe("Teilschritt", r.karte.schritt, "ideen-schritt") }
         if r.hilfe < 2 {
@@ -1025,7 +1048,7 @@ struct JahresblattView: View {
             .buttonStyle(.bordered)
             .accessibilityAddTraits(r.wahl == i ? .isSelected : [])
             .accessibilityIdentifier("ideen-wahl-\(i)")
-            hören(r.karte.ideen[i])
+            hören(r.karte.ideen[i], "Idee \(i + 1)")
         }
         Button("Wahl prüfen") { reagieren(r, .bestätigen) }
             .buttonStyle(.borderedProminent).frame(minHeight: 44)
@@ -1041,7 +1064,7 @@ struct JahresblattView: View {
             Text(titel).font(.headline).accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($ideenFokus, equals: ziel)
             Text(text).accessibilityIdentifier(ziel)
-            hören(text)
+            hören(text, titel)
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
         .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
@@ -1052,18 +1075,18 @@ struct JahresblattView: View {
         if let meldung = r.rückmeldung {
             Text(meldung).font(.headline).accessibilityIdentifier("ideen-urteil")
                 .id("ideen-erklaerung").accessibilityFocused($ideenFokus, equals: "ideen-erklaerung")
-            hören(meldung)
+            hören(meldung, "Rückmeldung")
         }
         Text(r.karte.frage).font(.title3.bold())
-        hören(r.karte.frage)
+        hören(r.karte.frage, "Frage zu den Ideen")
         ForEach(r.karte.ideen.indices, id: \.self) { i in
             let titel = (r.wahl == i ? "Deine Wahl · " : "") + (i == r.karte.richtig ? "Passt hier" : "Passt hier nicht")
             Text(titel).font(.headline)
             Text(r.karte.ideen[i]).accessibilityIdentifier("ideen-vergleich-\(i)")
-            hören(titel + ". " + r.karte.ideen[i])
+            hören(titel + ". " + r.karte.ideen[i], "Vergleich von Idee \(i + 1)")
         }
         Text(r.karte.grund).font(.headline).accessibilityIdentifier("ideen-grund")
-        hören(r.karte.grund)
+        hören(r.karte.grund, "Begründung")
         Button("Eine neue Frage probieren") { reagieren(r, .wechseln) }
             .buttonStyle(.borderedProminent).frame(minHeight: 44)
             .accessibilityIdentifier("ideen-weiter")
@@ -1072,7 +1095,7 @@ struct JahresblattView: View {
     @ViewBuilder private func ideenWechsel(_ r: Jahresvergleich) -> some View {
         Text(r.karte.weiter).font(.title3.bold()).accessibilityIdentifier("ideen-neu")
             .id("ideen-selber").accessibilityFocused($ideenFokus, equals: "ideen-selber")
-        hören(r.karte.weiter)
+        hören(r.karte.weiter, "Neue Frage")
         Text("Sag oder zeig deine Idee. Du vergleichst selbst.").font(.callout)
         if r.phase == .selber {
             Button("Meine Idee vergleichen") { reagieren(r, .aufdecken) }
@@ -1089,7 +1112,6 @@ struct JahresblattView: View {
         let d = await vortrag.stimme(für: ["de-CH", "de-DE"])
         guard !Task.isCancelled else { return }
         deutsch = d
-        if d == nil { fehlt = true }
         if aufgabe.sprache {
             let namen = aufgabe.fach == .englisch ? ["en-GB", "en-US"] : ["fr-CH", "fr-FR"]
             let s = await vortrag.stimme(für: namen)
@@ -1101,7 +1123,7 @@ struct JahresblattView: View {
     }
 
     @ViewBuilder
-    private func hören(_ text: String) -> some View {
+    private func hören(_ text: String, _ bereich: String) -> some View {
         if let teile = aufgabe.sprechstücke(text) {
             ForEach(teile.indices, id: \.self) { i in
                 let teil = teile[i]
@@ -1109,7 +1131,7 @@ struct JahresblattView: View {
                     let stimme = teil.sprache == .deutsch ? deutsch : sprache
                     if let stimme {
                         let titel = teile.count == 1 ? "Vorlesen" : "Teil \(i + 1) · \(teil.sprache.titel) hören"
-                        sprechtaste(teil.text, stimme, titel)
+                        sprechtaste(teil.text, stimme, titel, bereich, teil: i)
                     }
                 }
             }
@@ -1117,20 +1139,33 @@ struct JahresblattView: View {
     }
 
     @ViewBuilder
-    private func fremdHören(_ text: String) -> some View {
-        if let sprache { sprechtaste(text, sprache, aufgabe.fach.titel + " hören") }
+    private func fremdHören(_ text: String, _ bereich: String) -> some View {
+        if let sprache { sprechtaste(text, sprache, aufgabe.fach.titel + " hören", bereich + " im Original", teil: 0) }
     }
 
-    private func sprechtaste(_ text: String, _ stimme: String, _ titel: String) -> some View {
-        HStack {
+    private func sprechtaste(_ text: String, _ stimme: String, _ titel: String,
+                             _ bereich: String, teil: Int) -> some View {
+        let anordnung = schrift.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 16))
+        let kennung = bereich + "-" + String(teil)
+        return anordnung {
             Button {
                 guard phase == .active else { return }
                 anhalten()
+                fehlt = false
                 vortrag.sprich(Reisekarte.sprechtext(text, fach: aufgabe.fach), stimmenID: stimme) { fehlt = true }
             } label: {
-                Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 44)
+                Label(titel, systemImage: "speaker.wave.2")
+                    .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
             }
-            Button("Stopp") { anhalten() }.frame(minHeight: 44)
+            .accessibilityLabel(Text(titel + " · " + bereich))
+            .accessibilityIdentifier("jahr-ton-" + kennung)
+            Button { anhalten() } label: {
+                Text("Stopp").frame(minWidth: 44, minHeight: 44)
+            }
+            .accessibilityLabel(Text("Stopp · " + bereich + " · " + titel))
+            .accessibilityIdentifier("jahr-stopp-" + kennung)
         }
     }
 
@@ -1142,11 +1177,11 @@ struct JahresblattView: View {
                     Jahresplanzeichen(plan: plan)
                 }
             }.environment(\.layoutDirection, .leftToRight)
-            hören(pläne.map(\.vorlesetext).joined(separator: " "))
+            hören(pläne.map(\.vorlesetext).joined(separator: " "), schritt == .übertragen ? "Neue Pläne" : "Pläne")
         }
     }
 
-    @ViewBuilder private func jahresbilder(_ schritt: Jahresmappe.Phase) -> some View {
+    @ViewBuilder private func jahresbilder(_ schritt: Jahresmappe.Phase, ausgang: Bool = false) -> some View {
         jahrespläne(schritt)
         let folge = Jahresbild.folge(aufgabe.bezug, bei: schritt)
         if !folge.isEmpty {
@@ -1160,10 +1195,11 @@ struct JahresblattView: View {
                         Text(bild.name).font(.callout.bold()).multilineTextAlignment(.center)
                     }.accessibilityElement(children: .ignore)
                         .accessibilityLabel(Text(bild.name + ". " + bild.beschreibung))
-                        .accessibilityIdentifier("jahr-bild-" + bild.rawValue)
+                        .accessibilityIdentifier((ausgang ? "jahr-ausgang-bild-" : "jahr-bild-") + bild.rawValue)
                 }
             }
-            hören(folge.map { $0.name + ". " + $0.beschreibung }.joined(separator: " "))
+            hören(folge.map { $0.name + ". " + $0.beschreibung }.joined(separator: " "),
+                  ausgang ? "Bilder zum ersten Auftrag" : "Bilder")
         }
     }
 

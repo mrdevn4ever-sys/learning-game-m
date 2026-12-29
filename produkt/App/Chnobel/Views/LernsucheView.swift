@@ -11,6 +11,8 @@ struct LernsucheView: View {
     var einstieg: Lernsuche.Hausfund? = nil
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var hinweisFokus: Int?
+    @State private var zahlprüfung = 0
     @State private var index: Lernsuche?
     @State private var geladen: String?
     @State private var einstiegOffen = true
@@ -43,11 +45,19 @@ struct LernsucheView: View {
             inhalt
                 .onChange(of: nummer) {
                     guard phase == .active else { return }
-                    if case .rechnung = ergebnis {
+                    switch ergebnis {
+                    case .hilfe, .persönlich:
+                        scroll.scrollTo(nummer, anchor: .top)
+                        hinweisFokus = nummer
+                    case .rechnung:
                         scroll.scrollTo("rechnung-start", anchor: .top)
-                    } else {
+                    default:
                         scroll.scrollTo("suche-start", anchor: .top)
                     }
+                }
+                .onChange(of: zahlprüfung) {
+                    guard phase == .active, frage.isEmpty, case .rechnung = ergebnis else { return }
+                    scroll.scrollTo("lernsuche-zahlhinweis", anchor: .top)
                 }
         }
     }
@@ -298,9 +308,11 @@ struct LernsucheView: View {
             Text("Das ist zu viel auf einmal. Stelle eine kurze Frage mit höchstens 160 Zeichen.")
         case .persönlich:
             Text("Lass persönliche Angaben weg. Frage zum Beispiel nach einem Wort aus der Aufgabe.")
+                .accessibilityFocused($hinweisFokus, equals: nummer)
                 .accessibilityIdentifier("lernsuche-privat")
         case .hilfe:
             Text("Wenn dir etwas Angst macht oder gefährlich sein könnte, sprich jetzt mit einer erwachsenen Person, der du vertraust. Du musst hier nichts dazu schreiben.")
+                .accessibilityFocused($hinweisFokus, equals: nummer)
                 .accessibilityIdentifier("lernsuche-hilfe")
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
@@ -377,7 +389,7 @@ struct LernsucheView: View {
                 Text("Eigene Geschichte von Chnobel · Das Beispiel ist erfunden.")
             }
         case .rechnung(let weg):
-            Rechenlesart(weg: weg)
+            Rechenlesart(weg: weg, zeigeHinweis: { zahlprüfung &+= 1 })
         }
     }
 
@@ -808,6 +820,7 @@ private struct Brotvergleich: View {
 @MainActor
 struct Rechenlesart: View {
     let weg: Lernsuche.Rechenweg
+    var zeigeHinweis: () -> Void = {}
     @State private var division: Bool?
     @State private var text = ""
     @State private var meldung: String?
@@ -830,7 +843,7 @@ struct Rechenlesart: View {
             }.buttonStyle(.borderless)
         }
         if weg.lesart == nil || division == true {
-            RechnungProbieren(start: weg).id(weg.aufgabe)
+            RechnungProbieren(start: weg, zeigeHinweis: zeigeHinweis).id(weg.aufgabe)
         } else if division == false, let frage = weg.andereFrage, let erklärung = weg.andereErklärung {
             Section {
                 Text(frage).font(.headline).accessibilityIdentifier("lernsuche-andere-frage")
@@ -880,6 +893,8 @@ struct Rechenlesart: View {
 @MainActor
 private struct RechnungProbieren: View {
     let start: Lernsuche.Rechenweg
+    let zeigeHinweis: () -> Void
+    @AccessibilityFocusState private var hinweisFokus: Bool
     @State private var neue: Lernsuche.Rechenweg?
     @State private var tipp = ""
     @State private var getrennt = false
@@ -906,6 +921,21 @@ private struct RechnungProbieren: View {
         offen = false
     }
 
+    private var eingabeFehlt: Bool { getrennt ? gruppen.isEmpty : tipp.isEmpty }
+
+    private func prüfen() {
+        guard phase == .active else { return }
+        if eingabeFehlt {
+            if getrennt { feld = .gruppen }
+            return
+        }
+        schreibt = false
+        feld = nil
+        befund = getrennt ? weg.prüfen(gruppen: gruppen, rest: rest) : weg.prüfen(tipp)
+        zeigeHinweis()
+        hinweisFokus = true
+    }
+
     @ViewBuilder private var werte: some View {
         if weg.division {
             Button(getrennt ? "In einem Feld antworten" : "Gruppen und Rest einzeln eingeben") {
@@ -923,6 +953,8 @@ private struct RechnungProbieren: View {
             TextField("Ganze Gruppen", text: $gruppen)
                 .textFieldStyle(.roundedBorder).focused($feld, equals: .gruppen)
                 .privacySensitive().writingToolsBehavior(.disabled)
+                .submitLabel(.next)
+                .onSubmit { if phase == .active { feld = .rest } }
                 .accessibilityIdentifier("lernsuche-gruppen")
                 .onChange(of: gruppen) { befund = nil; offen = false }
             WertblattTaste(art: .ganz, titel: "Ganze Gruppen", kennung: "rechnung-gruppen", wert: $gruppen) {
@@ -931,6 +963,7 @@ private struct RechnungProbieren: View {
             TextField("Rest, wenn etwas übrig bleibt", text: $rest)
                 .textFieldStyle(.roundedBorder).focused($feld, equals: .rest)
                 .privacySensitive().writingToolsBehavior(.disabled)
+                .submitLabel(.done).onSubmit { prüfen() }
                 .accessibilityIdentifier("lernsuche-rest")
                 .onChange(of: rest) { befund = nil; offen = false }
             WertblattTaste(art: .ganz, titel: "Rest", kennung: "rechnung-rest", wert: $rest) { feld = nil }
@@ -940,6 +973,7 @@ private struct RechnungProbieren: View {
                 .autocorrectionDisabled()
                 .privacySensitive().writingToolsBehavior(.disabled)
                 .focused($schreibt).accessibilityIdentifier("lernsuche-zahlenwert")
+                .submitLabel(.done).onSubmit { prüfen() }
                 .onChange(of: tipp) { befund = nil; offen = false }
             if !weg.division {
                 WertblattTaste(art: .vorzeichen, titel: "Ergebnis", kennung: "rechnung-wert", wert: $tipp) {
@@ -959,16 +993,12 @@ private struct RechnungProbieren: View {
                     Rechenschritt(schritt: schritt).id("schritt-" + weg.aufgabe)
                 }
                 werte
-                Button("Ergebnis prüfen") {
-                    guard phase == .active else { return }
-                    schreibt = false
-                    feld = nil
-                    befund = getrennt ? weg.prüfen(gruppen: gruppen, rest: rest) : weg.prüfen(tipp)
-                }
-                .disabled(getrennt ? gruppen.isEmpty : tipp.isEmpty).accessibilityIdentifier("lernsuche-zahlpruefen")
+                Button("Ergebnis prüfen", action: prüfen)
+                    .disabled(eingabeFehlt).accessibilityIdentifier("lernsuche-zahlpruefen")
                 if let befund {
                     let hinweis = befund.meldung(getrennt: getrennt)
                     Text(hinweis).font(.headline).accessibilityIdentifier("lernsuche-zahlhinweis")
+                        .accessibilityFocused($hinweisFokus).id("lernsuche-zahlhinweis")
                     Zielton(text: hinweis, fach: .mathematik, freigegeben: true, kennung: "lernsuche-hinweiston") {}
                         .buttonStyle(.borderless)
                 }

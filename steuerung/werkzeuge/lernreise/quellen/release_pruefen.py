@@ -108,7 +108,7 @@ def bericht(sha):
     objekte = p.lesen(t[pfad][1] for t in (alt, vorher, neu)
                       for pfad in basisdateien | set(alle) | seit if pfad in t)
     quellen = {pfad: objekte[neu[pfad][1]] for pfad in basisdateien}
-    revision = json.loads(quellen[p.REV])
+    revision = p.revision_lesen(quellen[p.REV])
     wurzeln = []
     for eintrag in revision["currentTrees"]:
         pfad = eintrag["path"]

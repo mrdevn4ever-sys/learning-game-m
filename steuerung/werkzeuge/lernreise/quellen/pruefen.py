@@ -50,6 +50,28 @@ def git(*args, daten=None):
                                     *args], input=daten)
 
 
+# Rohbytes der ersten Revision aus BASIS. Die lokale Bindung prüft auch
+# Exporte ohne Git. Sie ersetzt weder den externen Aussteller noch dessen Belege.
+REV_SHA256 = "99648172a3d69854356181f3e4ffdc1d4ad764fd7d92909badd460675464ec28"
+
+
+def revision_lesen(roh):
+    fordere(digest(roh) == REV_SHA256, "Historische Revisionsdatei abweichend")
+    return json.loads(roh)
+
+
+def verzeichnisse(pfade):
+    # Auch die Schreibweise gemeinsamer Eltern muss eindeutig sein.
+    # Eine Datei darf unter einem anderen Namen kein Verzeichnis belegen.
+    ordner = set()
+    for pfad in pfade:
+        teile = pfad.split("/")
+        for i in range(1, len(teile)):
+            ordner.add("/".join(teile[:i]))
+    formen = {unicodedata.normalize("NFC", p.casefold()) for p in (*pfade, *ordner)}
+    fordere(len(formen) == len(pfade) + len(ordner), "Verzeichniskollision")
+
+
 def dateien(sha):
     fordere(re.fullmatch("[a-f0-9]{40}", sha) and git("cat-file", "-t", sha) == b"commit\n",
             "Vollständige Commit-ID erforderlich")
@@ -65,6 +87,7 @@ def dateien(sha):
                 "Unerwarteter Git-Eintrag")
         eindeutig.add(key)
         ergebnis[pfad] = (modus, blob)
+    verzeichnisse(ergebnis)
     return ergebnis
 
 
@@ -175,7 +198,7 @@ def bericht(sha):
                                                    "produkt/vertraege/"))} | {REG, REV}
     objekte = lesen(t[p][1] for t in [alt, vorher, neu] for p in basisdateien | set(alle) | seit if p in t)
     quellen = {p: objekte[neu[p][1]] for p in basisdateien}
-    revision = json.loads(quellen[REV])
+    revision = revision_lesen(quellen[REV])
     wurzeln = []
     for eintrag in revision["currentTrees"]:
         p = eintrag["path"]

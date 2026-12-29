@@ -124,5 +124,57 @@ class Tests(unittest.TestCase):
                 r.bericht(quelle)
 
 
+    def test_rohbytes_der_revision_einschliesslich_quellen_und_ziele(self):
+        roh = p.git("cat-file", "blob", p.BASIS + ":" + p.REV)
+        rev = p.revision_lesen(roh)
+        self.assertEqual(rev["payloadCommit"], "fcdfab2b4afa97cc2fb7848ffc025d52ec2889fd")
+        start = roh.index(b'"deltaFiles":')
+        for schluessel in (b'"path"', b'"sourceCommit"', b'"sha256"', b'"sourcePath"', b'"blob"'):
+            stelle = roh.index(schluessel + b': "', start) + len(schluessel) + 3
+            falsch = b'1' if roh[stelle:stelle+1] == b'0' else b'0'
+            veraendert = roh[:stelle] + falsch + roh[stelle+1:]
+            self.assertNotEqual(json.loads(veraendert), rev)
+            with self.subTest(feld=schluessel), self.assertRaisesRegex(ValueError, "Revisionsdatei"):
+                p.revision_lesen(veraendert)
+        with self.assertRaises(ValueError):
+            p.revision_lesen(roh + b"\n")
+
+    def test_mehrdeutige_eltern_und_datei_statt_verzeichnis(self):
+        p.verzeichnisse(["App/A", "App/Unterordner/B", "App/Unterordner/C", "D"])
+        for pfade in (["App/A", "app/B"], ["Ordner/Bär/A", "Ordner/Ba\u0308r/B"],
+                      ["App", "APP/B"], ["App/X", "App/X/B"], ["x/Straße/A", "x/STRASSE/B"]):
+            with self.subTest(pfade=pfade), self.assertRaisesRegex(ValueError, "Verzeichniskollision"):
+                p.verzeichnisse(pfade)
+
+    def test_startliste_und_anzahl_unabhaengig_vom_erfolg(self):
+        for fall in ("doppelt", "fehlend", "fremd", "anzahl", "unerwartet"):
+            result = p.Ergebnis()
+            result.testsRun = len(self.ids)
+            result.gestartet = self.ids.copy()
+            result.erfolgreich = self.ids.copy()
+            p.vollstaendig(result, self.ids)
+            if fall == "doppelt":
+                result.gestartet[0] = result.gestartet[1]
+            elif fall == "fehlend":
+                result.gestartet.pop()
+            elif fall == "fremd":
+                result.gestartet[-1] = "fremd"
+            elif fall == "anzahl":
+                result.testsRun += 1
+            else:
+                result.unexpectedSuccesses.append(self.ids[0])
+            with self.subTest(fall=fall), self.assertRaises(ValueError):
+                p.vollstaendig(result, self.ids)
+
+    def test_beide_aenderungslisten_unabhaengig_mit_git_vergleichen(self):
+        zeilen = self.bericht["differenzen"]
+        gesamt = set()
+        for feld, stand in (("seitVorher", p.STAND), ("seitBasis", p.BASIS)):
+            roh = p.git("diff-tree", "-r", "--no-renames", "--name-only", "-z", stand, QUELLE)
+            pfade = set(roh.decode("utf-8").rstrip("\0").split("\0"))
+            self.assertEqual({z["pfad"] for z in zeilen if z[feld]}, pfade)
+            gesamt.update(pfade)
+        self.assertCountEqual([z["pfad"] for z in zeilen], gesamt)
+
 if __name__ == "__main__":
     unittest.main()

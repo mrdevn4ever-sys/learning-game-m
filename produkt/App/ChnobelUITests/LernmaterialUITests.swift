@@ -1101,6 +1101,29 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("jahr-probe", app).exists)
     }
 
+    @MainActor func testBarrierefreiheitVonProfilLernreiseUndJahresauftrag() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft",
+                               "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        app.launch()
+        tippe("profil-wechseln", app)
+        XCTAssertTrue(finde("profil-original", app).isSelected)
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+        tippe("profil-original", app)
+        tippe("station-lernreise", app)
+        XCTAssertTrue(finde("pruefheft-oeffnen", app).exists)
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-nmg", app)
+        tippe("jahr-öffnen-nmg-1-praxis-v1", app)
+        XCTAssertTrue(element("jahr-titel", app).waitForExistence(timeout: 10))
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+        tippe("jahr-start", app)
+        warteAufText("jahr-bild-falter", "Gelber Falter", app)
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+    }
+
     @MainActor func testWiesenbilderUndErneutesOeffnenNachPause() {
         let app = start()
         tippe("pruefheft-oeffnen", app)
@@ -1117,6 +1140,16 @@ final class LernmaterialUITests: XCTestCase {
         tippe("jahr-bestätigen", app)
         tippe("jahr-erster-passt", app)
         tippe("jahr-wechsel", app)
+        warteAufText("jahr-bild-käfer", "Brauner Käfer", app)
+        XCTAssertFalse(element("jahr-ausgang-bild-falter", app).exists)
+        tippe("jahr-ausgang", app)
+        warteAufText("jahr-ausgang-bild-falter", "Gelber Falter", app)
+        warteAufText("jahr-ausgang-bild-schnecke", "keine Flügel", app)
+        warteAufText("jahr-ausgang-bild-amsel", "Braune Amsel", app)
+        XCTAssertFalse(element("jahr-ausgang-bild-käfer", app).exists)
+        XCTAssertFalse(element("jahr-probe", app).exists)
+        tippe("jahr-ausgang", app)
+        XCTAssertTrue(element("jahr-ausgang-bild-falter", app).waitForNonExistence(timeout: 5))
         warteAufText("jahr-bild-käfer", "Brauner Käfer", app)
         tippe("jahr-vergleichen", app)
         tippe("jahr-zweiter-passt", app)
@@ -1213,6 +1246,16 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("ideen-vorzeigen", app).exists)
         tippe("ideen-hilfe", app)
         warteAufText("ideen-schritt", "weisses Ei", app)
+        if element("jahr-tonhinweis", app).exists {
+            XCTAssertFalse(element("jahr-ton-Idee 1-0", app).exists)
+        } else {
+            for bereich in ["Frage zu den Ideen", "Tipp", "Teilschritt", "Idee 1", "Idee 2"] {
+                let ton = finde("jahr-ton-" + bereich + "-0", app)
+                let stopp = finde("jahr-stopp-" + bereich + "-0", app)
+                XCTAssertTrue(ton.label.contains(bereich))
+                XCTAssertTrue(stopp.label.contains("Stopp · " + bereich))
+            }
+        }
         tippe("ideen-wahl-0", app)
         tippe("ideen-vorzeigen", app)
         warteAufText("ideen-urteil", "keine Wahl bestätigt", app)
@@ -1397,6 +1440,8 @@ final class LernmaterialUITests: XCTestCase {
             bildfrage("Katze", app)
             XCTAssertEqual(finde("bildfund-name-deutsch", app).label, "die Katze")
             bildfrage(frage, app)
+            XCTAssertTrue(element(antwort, app).waitForExistence(timeout: 8))
+            sichtbarerAnfang(antwort, app)
             XCTAssertTrue(finde(antwort, app).exists)
             XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
             XCTAssertFalse(element("bildfund-quelle", app).exists)
@@ -1406,6 +1451,8 @@ final class LernmaterialUITests: XCTestCase {
         bildfrage("Schmeterling", app)
         XCTAssertTrue(finde("bildfund-vorschlag", app).exists)
         bildfrage("Hilfe bitte", app)
+        XCTAssertTrue(element("lernsuche-hilfe", app).waitForExistence(timeout: 8))
+        sichtbarerAnfang("lernsuche-hilfe", app)
         XCTAssertTrue(finde("lernsuche-hilfe", app).label.contains("vertraust"))
         XCTAssertFalse(element("bildfund-vorschlag", app).exists)
         XCTAssertFalse(element("bildfund-name-deutsch", app).exists)
@@ -1776,6 +1823,15 @@ final class LernmaterialUITests: XCTestCase {
         eingeben("lernsuche-gruppen", "5", app)
         eingeben("lernsuche-rest", "5", app)
         tippe("lernsuche-zahlpruefen", app)
+        XCTAssertTrue(element("lernsuche-zahlhinweis", app).waitForExistence(timeout: 8))
+        sichtbarerAnfang("lernsuche-zahlhinweis", app)
+        warteAufText("lernsuche-zahlhinweis", "passt", app)
+        tippe("lernsuche-getrennt", app)
+        tippe("lernsuche-getrennt", app)
+        eingeben("lernsuche-gruppen", "5\n", app)
+        element("lernsuche-rest", app).typeText("5\n")
+        XCTAssertTrue(element("lernsuche-zahlhinweis", app).waitForExistence(timeout: 8))
+        sichtbarerAnfang("lernsuche-zahlhinweis", app)
         warteAufText("lernsuche-zahlhinweis", "passt", app)
         tippe("lernsuche-getrennt", app)
         XCTAssertTrue(element("lernsuche-zahlhinweis", app).waitForNonExistence(timeout: 5))

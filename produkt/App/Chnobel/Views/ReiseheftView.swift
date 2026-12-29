@@ -267,10 +267,13 @@ struct ReiseheftView: View {
     }
 
     private var header: some View {
-        HStack {
+        let anordnung = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout())
+        return anordnung {
             Label("Chnobel", systemImage: "book.closed.fill").font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
-            Spacer()
+            if !typeSize.isAccessibilitySize { Spacer() }
             Button { profiles = true } label: {
                 HStack {
                     Text(loaded ? profile.icon : "👤").font(.title)
@@ -284,30 +287,36 @@ struct ReiseheftView: View {
             .disabled(!loaded || anfrage != nil || unterbrochen || entfernen)
             .accessibilityIdentifier("profil-wechseln")
             .popover(isPresented: $profiles) {
-                VStack(alignment: .leading) {
-                    Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
-                    Text(bookmark.wechselGeschützt
-                         ? "Zum Wechseln brauchst du den Gerätecode."
-                         : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
-                        .font(.callout).fixedSize(horizontal: false, vertical: true)
-                    ForEach(Reiseprofil.allCases, id: \.self) { item in
-                        Button {
-                            profiles = false
-                            guard item != profile, phase == .active, anfrage == nil, !eltern, !zugang.pausiert else { return }
-                            if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
-                            else { wechseln(item) }
-                        } label: {
-                            HStack {
-                                Text(item.icon).font(.title)
-                                Text(item.name).font(.headline)
-                                Spacer()
-                                if loaded && profile == item { Image(systemName: "checkmark") }
-                            }.frame(minHeight: 58).contentShape(Rectangle())
+                ScrollView {
+                    VStack(alignment: .leading) {
+                        Text("Dein Bildprofil").font(.title2.bold()).padding(.bottom, 8)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(bookmark.wechselGeschützt
+                             ? "Zum Wechseln brauchst du den Gerätecode."
+                             : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
+                            .font(.callout).fixedSize(horizontal: false, vertical: true)
+                        ForEach(Reiseprofil.allCases, id: \.self) { item in
+                            Button {
+                                profiles = false
+                                guard item != profile, phase == .active, anfrage == nil, !eltern, !zugang.pausiert else { return }
+                                if bookmark.wechselGeschützt { entsperren(.wechseln(item)) }
+                                else { wechseln(item) }
+                            } label: {
+                                HStack {
+                                    Text(item.icon).font(.title)
+                                    Text(item.name).font(.headline)
+                                    Spacer()
+                                    if loaded && profile == item { Image(systemName: "checkmark") }
+                                }.frame(minHeight: 58).contentShape(Rectangle())
+                            }
+                            .accessibilityLabel(Text(item.name))
+                            .accessibilityAddTraits(loaded && profile == item ? .isSelected : [])
+                            .accessibilityIdentifier("profil-" + item.rawValue)
                         }
-                        .accessibilityIdentifier("profil-" + item.rawValue)
                     }
+                    .padding(24).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(24).frame(idealWidth: 300)
+                .frame(idealWidth: typeSize.isAccessibilitySize ? 380 : 300, idealHeight: 480)
                 .foregroundStyle(.primary).background(.background)
             }
         }

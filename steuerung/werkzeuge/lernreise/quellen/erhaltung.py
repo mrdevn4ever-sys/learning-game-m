@@ -170,6 +170,7 @@ def schutz(alt, stand, neu, werkzeuge):
 def historisch(alt, basisbaum, daten):
     p.fordere(p.digest(daten[v.VERTRAG]) == v.VERTRAG_HASH, "Abweichender Phase-0-Vertrag")
     vertrag = json.loads(daten[v.VERTRAG], object_pairs_hook=eindeutig)
+    p.fordere(p.digest(daten[p.REV]) == p.REV_SHA256, "Historische Revisionsdatei abweichend")
     revision = json.loads(daten[p.REV], object_pairs_hook=eindeutig)
     payload = revision["currentFileInventory"]
     dateien = {row["path"]: (row["mode"], row["blob"]) for row in payload}
