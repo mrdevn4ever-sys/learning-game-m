@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Verständnishilfen vor der Antwort am 29. Dezember 2026
+
+[Produkt 799f413](https://github.com/mrdevn4ever-sys/learning-game-m/commit/799f4135af47cda5802ae5e44ea72ec7bc0e498d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-799f413.md). Keine Freigabe.
+
+- Die 652 [Aufgabenpaare](../docs/lehrplan/fallwechsel.md) beginnen mit einer verdeckten Auswahl. Von 1’304 Fragen lassen sich 1’300 in Situation und Frage gliedern. Drei Hilfen führen über den Tipp und die beiden Antwortideen zur begründeten Lösung. Das Heft merkt sich bereits die Vorschau. Wer den Vergleich erneut liest, erhält bei einem Treffer mit dieser Hilfe keine längere Wiederholungsfrist. Die [getrennte Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445884843/job/162239888744) hat 20’864 Abgaben und 11’736 Zeitvarianten mit den Fragen beider Kantone durchgespielt.
+- [1’726 Swift-Pakettests in 195 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445895611/job/162239925110), 112 App-Werkzeugtests, 260 Lernwerkzeugtests und 656 Referenzprüfungen bestanden. Die [Prüfung der Inhalte und des Geräteplans](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446527037/job/162241997766) hat die 25 Karten, 64 Jahresaufträge, 2’562 Registerzuordnungen und 3’163 Verbindungen erneut verglichen. Die 53 Prüfungen der Gruppen und der Auswertung mit nachgebildeten Xcode-Antworten bestanden nach Erhalt aller vorherigen Zuordnungen.
+- Die drei historischen Fehler bleiben bestehen. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446724264) wartet mit 204 UI- und 46 Speicher- und Tonfällen. Die tatsächliche Bedienung, die unabhängigen Nachweise und die Verarbeitung eines intern signierten Builds durch Apple sind offen.
+
 ## Präzisierungen in sechs Fächern am 29. Dezember 2026
 
 [Produkt 5309ad1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-5309ad1.md). Keine Freigabe.

@@ -1,5 +1,14 @@
 # Blocker
 
+## Entwicklungsstand 799f413 am 29. Dezember 2026
+
+[Produkt 799f413](https://github.com/mrdevn4ever-sys/learning-game-m/commit/799f4135af47cda5802ae5e44ea72ec7bc0e498d) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- **iPad und Zugang.** Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446724264) wartet in derselben Gruppe wie der [seit 28. Dezember wartende Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419). Für dessen ersten Auftrag ist kein Mac zugeteilt. GitHub hat den [zuletzt wartenden Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443869882) ersetzt. Die [erste Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446328882/job/162241330194) erkannte die abweichende Fallzahl. Die [Prüfung der Inhalte und des Geräteplans](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446527037/job/162241997766) bestätigte die 249 bisherigen Zuordnungen und die neue Methode in Gruppe drei. Für die [250 Apple-Fälle](../docs/lehrplan/ipadfolgen-799f413.json) fehlen die Ergebnisse dieses Stands. Die Bedienung mit VoiceOver, Stift, Ton, grossen Schriften und bestehenden Profilen sowie die Datenschutzprüfungen am Gerät sind offen.
+- **Lernmaterial.** Die [gegliederten Fragen und Denkaufträge](../docs/lehrplan/fallwechsel.md) sind für beide Kantone maschinell geprüft. Altersbezug, fachliche Eindeutigkeit, selbstständige Anwendung und vollständige Lehrplanabdeckung benötigen unabhängige Befunde. Aus einer richtigen Auswahl lässt sich keine Lernwirkung ableiten.
+- **Integration.** [551 von 554 historischen Prüfungen](../docs/lehrplan/betriebsnachweis-799f413.md) bestanden. Zwei Fehler betreffen den früheren App-Baum und einer die damalige Änderungsliste. Der [Bereichsvergleich](../docs/lehrplan/spannen.md) umfasst 1’587 zusätzliche Pfade ausserhalb der damaligen Zehnerliste. Der [GitHub-Vergleich](../docs/lehrplan/vergleich-799f413.json) belegt die Abstammung von Basis, Heft und Werkzeugstand über 376, 356 und 345 Commits. Die [externe Bestätigung](../docs/adr/0011-externe-revisionsbindung.md) und der [gemeinsame Lauf](../docs/adr/0012-geraeteproben-und-lernheft.md) bleiben offen.
+- **Apple.** Die Berechtigung zur Signierung in release-internal, die dortige Schlüsselkonfiguration und der Zugang zum passenden App-Eintrag sind unbestätigt. Es fehlen die unabhängige Freigabe für denselben Stand und ein bei Apple verarbeiteter interner TestFlight-Build. Kein Upload, keine Einladung und keine Veröffentlichung.
+
 ## Entwicklungsstand 5309ad1 am 29. Dezember 2026
 
 [Produkt 5309ad1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)

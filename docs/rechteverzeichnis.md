@@ -275,3 +275,7 @@ Die 652 Situationen, Antwortmöglichkeiten, Hinweise und Vergleiche wurden für 
 ## Zweite Situationen der Lernstationen · 9de93e9
 
 Die [652 ergänzenden Fragen](lehrplan/fallwechsel.tsv), die kurzen Antwortmöglichkeiten, Tipps und Vergleiche sind für die App formuliert. Die Musikbeispiele verwenden erfundene Rufe und einzelne Notenfolgen. Die Anwendung übernimmt keine fremden Aufnahmen oder Bilder für diese Ergänzung. Die [kantonalen Fundstellen](lehrplan/fallproben.tsv) betreffen das Lernziel der Ausgangsstation. Der blosse Registerabgleich bestätigt weder fachliche Vollständigkeit noch eine unabhängige Rechtefreigabe.
+
+## Fragebeginn und Denkaufträge am 29. Dezember 2026
+
+Im [Fallheft](../produkt/Packages/Sources/TaskEngine/Fallheft.swift) und in der [Stationsansicht](../produkt/App/Chnobel/Views/StationenView.swift) sind eigene kurze Anleitungen zur Gliederung, Wahl und Begründung hinzugekommen. Sie kombinieren die zwei vorhandenen Ideen, die Frage, den Tipp und die Erklärung desselben Falls. Die [Fragentabelle](lehrplan/fallwechsel.tsv) blieb unverändert. Der [separate Abgleich](../steuerung/werkzeuge/lernreise/stationsabgleich/Fallvergleich.swift) enthält synthetische Abläufe. Keine neuen Dritttexte, Aufnahmen oder Antworten von Kindern. Unabhängige Prüfung der Rechte und der Ausgabe am Gerät offen.
