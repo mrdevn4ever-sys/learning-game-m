@@ -3100,22 +3100,72 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("deutschpaar-fund", app).exists)
     }
 
-    @MainActor func testDeutschUmlautBeideBeschriftungenUndRueckkehrZurEingabe() {
-        let app = start()
+    @MainActor private func öffneSchreibvergleich(_ app: XCUIApplication, klasse: String,
+                                                 code: String, titel: String, frage: String) {
         tippe("lernreise-klasse", app)
-        let klasse = app.buttons["6. Klasse"]
-        XCTAssertTrue(klasse.waitForExistence(timeout: 8))
-        klasse.tap()
-        warteAufText("lernreise-klasse", "6. Klasse", app)
+        let knopf = app.buttons[klasse]
+        XCTAssertTrue(knopf.waitForExistence(timeout: 8))
+        knopf.tap()
+        warteAufText("lernreise-klasse", klasse, app)
         tippe("lernreise-deutsch", app)
-        eingeben("station-suche", "D.5.E.1.d", app)
-        warteAufText("station-vorschlag", "Ein Wort zeigt den Weg", app)
+        eingeben("station-suche", code, app)
+        warteAufText("station-vorschlag", titel, app)
         tippe("station-vorschlag", app)
         tippe("station-weiter", app)
-        warteAufText("station-frage", "Stammregel", app)
+        warteAufText("station-frage", frage, app)
         XCTAssertFalse(element("station-wahl-0", app).exists)
         XCTAssertFalse(element("station-ton-Erste Antwort", app).exists)
         tippe("station-optionen", app)
+    }
+
+    @MainActor func testDeutschEinsetzenVorDemGanzenWort() {
+        let app = start()
+        öffneSchreibvergleich(app, klasse: "3. Klasse", code: "D.4.A.1.e", titel: "Vorhang auf", frage: "grüne")
+        warteAufText("station-wahl-0", "hinter das ganze Wort Insel", app)
+        warteAufText("station-wahl-1", "vor das ganze Wort Insel", app)
+        tippe("station-wahl-0", app)
+        tippe("station-bestaetigen", app)
+        warteAufText("station-grund", "L wie Löwe", app)
+        warteAufText("station-grund", "I wie Igel", app)
+        warteAufText("station-weg-auftrag", "Ende des Titels", app)
+        tippe("station-fragehilfe", app)
+        warteAufText("station-fragehilfe-weg", "Zetteln", app)
+        XCTAssertFalse(element("station-kontrolle", app).exists)
+    }
+
+    @MainActor func testDeutschSpielZweiterTippBleibtBeiDerFrage() {
+        let app = start()
+        öffneSchreibvergleich(app, klasse: "2. Klasse", code: "D.5.E.1.b", titel: "Sterne und Spuren", frage: "Spiel")
+        warteAufText("station-wahl-0", "S wie Sonne und dann P wie Post", app)
+        warteAufText("station-wahl-1", "C wie Clown", app)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        warteAufText("station-weg-auftrag", "Spiel", app)
+        let termin = finde("station-termin", app).label
+        tippe("station-fragehilfe", app)
+        warteAufText("station-fragehilfe-weg", "Spatz", app)
+        tippe("station-fragehilfe", app)
+        XCTAssertTrue(element("station-fragehilfe-weg", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("station-termin", app).label, termin)
+    }
+
+    @MainActor func testDeutschSternPassendeWahlOhneFehlertipp() {
+        let app = start()
+        öffneSchreibvergleich(app, klasse: "2. Klasse", code: "D.4.F.1.b", titel: "Eine Frage im Schnee", frage: "Stern")
+        warteAufText("station-wahl-0", "C wie Clown", app)
+        warteAufText("station-wahl-1", "S wie Sonne und T wie Tisch", app)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        warteAufText("station-ergebnis", "Wahl passt", app)
+        warteAufText("station-grund", "T wie Tisch", app)
+        XCTAssertFalse(finde("station-grund", app).label.contains("C wie Clown"))
+        XCTAssertFalse(element("station-fragehilfe", app).exists)
+        XCTAssertFalse(element("station-kontrolle", app).exists)
+    }
+
+    @MainActor func testDeutschUmlautBeideBeschriftungenUndRueckkehrZurEingabe() {
+        let app = start()
+        öffneSchreibvergleich(app, klasse: "6. Klasse", code: "D.5.E.1.d", titel: "Ein Wort zeigt den Weg", frage: "Stammregel")
         // Die Kennung folgt der Schreibweise, auch nach einer zufälligen Vertauschung.
         warteAufText("station-wahl-0", "A mit zwei Punkten", app)
         warteAufText("station-wahl-1", "E wie Emil", app)
