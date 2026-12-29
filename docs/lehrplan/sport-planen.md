@@ -48,3 +48,8 @@ Die Sportwörter enthalten 150 Erklärungen zu 146 verschiedenen Stichwörtern. 
 - Die drei neuen [iPad-Prüffälle](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) betreffen den Wechsel zur Liste und die veränderte Deckung, einen Neustart zwischen zwei Planfassungen sowie das Auslassen ohne Selbstauskunft. Der [Prüfstand](abnahme.md) unterscheidet diese Fälle von den lokalen Paketprüfungen.
 - Die neun Sportkarten mit geänderten Kennungen bleiben in der [bestehenden Ersetzung](ersatz-v2.md) erhalten. Der Unterricht am Gerät, die Beurteilung einer eigenen Bewegung und die unabhängige fachliche und sicherheitsbezogene Abnahme sind separat nachzuweisen.
 
+## Wenn ein gewählter Weg nicht mehr weiterführt · e939813
+
+In der ersten Klasse den Pass von B2 nach B1 planen und prüfen. Beim Wechsel ist B1 durch die Abwehr gesperrt. Wer jetzt B2 → C2 → C1 legt, bekommt keinen freien Pass. Der zweite Tipp nennt den notwendigen Rückweg über zwei Felder. Der dritte zeigt B2 → A2. Der Plan ändert sich erst durch die eigenen Schritte. Ein abgewiesener Zug darf das Kind nicht auf eine gesperrte Prüftaste verweisen.
+
+Beim [Sportplan](../../produkt/Packages/Sources/TaskEngine/Sportplan.swift) bleiben die Fehlstelle und der letzte brauchbare Anfang getrennt. In Klasse 3 fehlt beim Plan 7, 8, 5, 2 am Schluss der Baum. Der Rückweg reicht bis nach Schritt 1. Bei der Zonenfolge 2, 2, 0 in Klasse 6 muss schon das erste Feld neu gewählt werden. Die Zahlen sind die nullbasierten Auswahlpositionen der [Kontrollen](../../produkt/Packages/Tests/TaskEngineTests/SportplanTests.swift). Die Rückmeldung nennt im Spiel die Schritte ab eins. Die Modellprüfung trifft keine Aussage über eine Bewegung auf einem tatsächlichen Spielfeld.

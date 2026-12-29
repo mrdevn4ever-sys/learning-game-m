@@ -301,3 +301,7 @@ Die [Buchstabierhilfe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0
 ## Nachhören, Hausfragen und praktische Aufträge · b745cf1
 
 Die [36 Belege](lehrplan/hoerproben.md) stammen aus den bestehenden [16 eigenen Schulnachrichten](https://github.com/mrdevn4ever-sys/learning-game-m/blob/b745cf1b85ccec4c727fa4eb7f7c27fb80853f87/produkt/inhalte/lernreise/sprachmittlung-v1.json). Erklärungen, die korrigierte Formulierung für die Bestellung, Lesehilfen und Hinweise zu Wortkarten, Hausblatt, Musik und Ateliers wurden für Chnobel mit KI-Unterstützung formuliert. Beim Vorlesen werden vorhandene Systemstimmen verwendet. Keine neuen Aufnahmen, Lernendendaten, importierten Texte, Bilder, Schriften oder externen Sprachdienste. Eine unabhängige Prüfung für den auszuliefernden Stand bleibt offen.
+
+## Begründungen zu den Forscherfällen · e939813
+
+Die [108 Papieraufträge mit Beobachtungshinweisen](lehrplan/forscherheft.md), die [108 Fragen mit zwei Hinweisen](lehrplan/forschertransfer.md), die Arbeitsanweisungen, Tipps und Erklärungen im [Forscherfall](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/produkt/Packages/Sources/TaskEngine/Forscherfall.swift) sowie die zusätzlichen Rückmeldungen in Sport und Wiederholung wurden mit KI-Unterstützung für Chnobel formuliert. Die Situationen sind Unterrichtsbeispiele. Es wurden keine Aufnahmen oder Inhalte Dritter hinzugefügt. Für die Ausgabe werden die vorhandenen Systemstimmen verwendet. Die Prüfung der Rechte und Eignung am auszuliefernden Stand bleibt offen.

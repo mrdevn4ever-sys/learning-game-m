@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Forscheraufgaben, Sportpläne und Termine am 29. Dezember 2026
+
+[Produkt e939813](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e93981321a9379208e27b63205027856fa93dbca) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-e939813.md)
+
+- [108 neue Forscheraufgaben](../docs/lehrplan/forschertransfer.md) für die Klassen 1 bis 6. In jeder Aufgabe stehen zwei Hinweise zur Wahl. Der Einstieg greift auf, ob die eigene Idee, der Grund oder die Übertragung noch offen war. Ein neuer Versuch ändert den ersten Vergleich und den Wiederholungstermin nicht. Das [begleitende Forscherheft](../docs/lehrplan/forscherheft.md) umfasst weitere 108 offene Aufgaben. Der [Registervergleich](../docs/lehrplan/forschertransfer.tsv) zeigt bei 22 Fällen eine abweichende Stationsklasse im selben Zyklus.
+- [Sport und Taktik](../docs/lehrplan/sport-planen.md) zeigen, welche Schritte zurückgenommen werden. Die [Wiederholung](../docs/lehrplan/wiederblick.md) unterscheidet die Prüfung der Uhr vom Neusetzen einzelner Termine. Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) erkennt vollständige indirekte Massstabsfragen sowie die Aufzählung und die Blüte in typografischen Anführungszeichen.
+- [1’822 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52468674096/job/162314799362), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. [Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52468687275/job/162314841538) und [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52468867200/job/162315437563) gehören zum selben Quellstand. [283 Apple-Fälle](../docs/lehrplan/ipadfolgen-e939813.json) sind registriert. Für die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52469888965) stehen Ergebnisse aus.
+- Die fachliche Tiefe für beide Kantone, drei frühere Quellprüfungen, die unabhängige Abnahme und die interne Apple-Verarbeitung bleiben offen. [Sperren und Prüflücken](BLOCKER.md).
+
 ## Hörproben, Hausaufgaben, Gestaltung und Musik am 29. Dezember 2026
 
 [Produkt b745cf1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b745cf1b85ccec4c727fa4eb7f7c27fb80853f87) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-b745cf1.md)

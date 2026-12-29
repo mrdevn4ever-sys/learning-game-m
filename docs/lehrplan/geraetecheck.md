@@ -855,3 +855,13 @@ Die folgenden Geräteprüfungen sind offen. Mit einem künstlichen Profil und oh
 | Musik | Bei MU.6.B.1.c vier, zwei, eins, eins weiterzählen. Bei MU.6.A.1.1f «ta» über zwei Felder halten. Die App gibt die Einsätze wieder. Anweisungen, eigene Variante und Rückmeldung mit VoiceOver abhören. Eine tatsächliche Pause in einer anderen Aufgabe muss weiterhin «Pause» heissen. |
 
 Die vier neuen Tonfälle prüfen erzeugte, voneinander verschiedene PCM-Daten für Bestellung, Einladung, Buchstabieren und musikalische Anweisungen. Lautsprecher, Verständlichkeit, Gleichzeitigkeit, Stummschaltung, Systemlautstärke und hörbares Ende benötigen eigene Beobachtungen. Die Prüfungen der Verteilung verwenden nachgebildete Xcode-Ergebnisse.
+
+## Zwei Hinweise und Rückweg im Sport · e939813
+
+Die folgenden drei [Oberflächenfälle](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) sind in der zehnten Gruppe des [Gerätelaufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52469888965) registriert. Die [zehn Gruppen](ipadfolgen-e939813.json) umfassen zusammen 283 Fälle. Ihre Ausführung steht aus.
+
+- Im ersten Heftfall die Drei-Tages-Frist samt angezeigtem Datum merken. Zuerst den Hinweis zur Zahl der Wege wählen, dann den zur Rollenverteilung. Beide Angaben müssen nach der Lösung weiterhin zugänglich sein. Den unveränderten Termin nach dem Schliessen prüfen.
+- Im freien Märchenfall den Tipp und den anderen Weg öffnen. Die erste Wahl und der Rückblick müssen zwei Hilfen zeigen. Beim Katzenbeispiel den Tipp lesen, anschliessend auch den anderen Hinweis anhören. Kein Hefttermin darf entstehen.
+- Im zweiten Taktikfeld B2 → C2 → C1 legen. Die Hilfe darf den Weg nicht verändern. Nach zwei Schritten zurück die angebotene Alternative selbst legen und vergleichen.
+
+Zusätzlich Fokus, Schriftgrösse, Vorlesen, fehlende Stimme, Abbruch und Rückkehr auf dem Gerät prüfen. Insbesondere darf nach dem Öffnen eines Tipps keine weitere Aufforderung zum Öffnen desselben Tipps stehen. Für diese zusätzlichen Beobachtungen fehlen noch unabhängige Ergebnisse.

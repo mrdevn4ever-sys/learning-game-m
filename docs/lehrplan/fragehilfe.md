@@ -1,6 +1,6 @@
 # Offline nachfragen und vergleichen
 
-## Von der Kinderfrage zur eigenen Wahl · b745cf1
+## Von der Kinderfrage zur eigenen Wahl · e939813
 
 Auch im Hausblatt beginnt die Prüfung einer Aussage mit einer neutralen Bezeichnung. Bei «Was passiert, wenn ich weisse Deckfarbe in Blau mische ?» darf der Lektionstitel die Antwort nicht vorwegnehmen. Das gilt auch bei erneuter Wahl und nach einem Zeilenumbruch vor dem Fragezeichen. Beim Wechsel zu einem anderen Auftrag entfällt die bisherige Themenwahl. Die [Prüfung der 50 Lektionen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verwendet Kurzfrage, Aussage und «Stimmt das?».
 
@@ -21,7 +21,7 @@ Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind 
 
 ### Kurzfragen nach Lektion
 
-Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/b745cf1b85ccec4c727fa4eb7f7c27fb80853f87/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
 
 | Lektion | Eingabe |
 |---|---|
@@ -323,3 +323,7 @@ Bei ganzen Rechnungen prüft die [Suche](../../produkt/Packages/Sources/TaskEngi
 | Schmeterling | Erst die Bestätigung des angebotenen Bildworts führt zum genauen Katalogeintrag. Die Anschlussfrage «Warum?» kann darauf zurückgreifen. |
 
 Fremdsprachige Wörter und Beispielsätze aus den Stationen haben eigene Tasten für die Originalsprache. Die deutsche Bedeutung hat eine weitere Taste. Steht eine Stimme nicht zur Verfügung, bleiben der Text und ein Hinweis zugänglich. Die tatsächliche Ausgabe ist auf dem Gerät zu prüfen.
+
+## Vollständige Massstabsfrage und Anführungszeichen · e939813
+
+«Ich möchte wissen, was ein Massstab von 1:25000 bedeutet.» führt zur gleichen Karte wie die ausgeschriebene direkte Frage. Der [Abgleich](../../produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTests.swift) verwendet fünf Schreibweisen der Zahl. Bei einer anderen Zahl, Verneinung oder weiteren Angaben wird der Satz nicht durch die Katalogfrage ersetzt. Bei der Blüte und bei der Aufzählung «Hut, Schal und Jacke» werden auch die Zeichen „…“, “…” und gerade doppelte Anführungszeichen akzeptiert. Die Unterscheidung zwischen «Blüte» und «Blute» bleibt bestehen. Ein verändertes Komma darf nicht ungeprüft zum gleichen Beispielsatz führen.
