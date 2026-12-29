@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Papieraufträge, Entwürfe und Fragehilfe am 29. Dezember 2026
+
+[Produkt 91bd752](https://github.com/mrdevn4ever-sys/learning-game-m/commit/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-91bd752.md)
+
+- [108 offene Aufgaben](../docs/lehrplan/forscherheft.md) mit 108 eigenen Rückfragen und separat aufdeckbaren Beobachtungen. Das Kind kann direkt über die Nummer oder die passende Geschichte einsteigen. Im Rückblick bleibt der gespeicherte Termin erhalten. Die Skizze und der Text sind [flüchtig](../docs/datenschutz/lernreise.md).
+- Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) unterscheidet weitere Hilferufe von Sachfragen. Verneinte Fragen zu geraden und ungeraden Zahlen erhalten im erfassten Bereich eine Rechnung. Im [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472541756/job/162327426627) wurden die 216 Registerzeilen und 648 gezielt veränderte Papieraufträge geprüft.
+- [1’831 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472160759/job/162326183228), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. [Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472179613/job/162326246340) und [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472541756/job/162327426627) gehören zum selben Quellstand. [286 Apple-Fälle](../docs/lehrplan/ipadfolgen-91bd752.json) sind registriert. Für die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472937076) stehen Ergebnisse aus.
+- Die fachliche Tiefe für beide Kantone, drei frühere Quellprüfungen, die unabhängige Abnahme und die interne Apple-Verarbeitung bleiben offen. [Sperren und Prüflücken](BLOCKER.md).
+
 ## Forscheraufgaben, Sportpläne und Termine am 29. Dezember 2026
 
 [Produkt e939813](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e93981321a9379208e27b63205027856fa93dbca) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-e939813.md)

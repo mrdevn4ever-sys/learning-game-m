@@ -865,3 +865,13 @@ Die folgenden drei [Oberflächenfälle](../../produkt/App/ChnobelUITests/Lernmat
 - Im zweiten Taktikfeld B2 → C2 → C1 legen. Die Hilfe darf den Weg nicht verändern. Nach zwei Schritten zurück die angebotene Alternative selbst legen und vergleichen.
 
 Zusätzlich Fokus, Schriftgrösse, Vorlesen, fehlende Stimme, Abbruch und Rückkehr auf dem Gerät prüfen. Insbesondere darf nach dem Öffnen eines Tipps keine weitere Aufforderung zum Öffnen desselben Tipps stehen. Für diese zusätzlichen Beobachtungen fehlen noch unabhängige Ergebnisse.
+
+## Papierauftrag in der App · 91bd752
+
+Die [drei neuen Methoden](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) sind in der zehnten Gruppe der [286 Apple-Fälle](ipadfolgen-91bd752.json) eingeplant. Die Ausführung [auf dem Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472937076) steht aus.
+
+1. Nach dem Fall mit dem Rollenwechsel im Rückblick die Nummer 1.07 öffnen. Die Rückfrage zur Briefübergabe und die Beobachtung zum Rückweg erscheinen getrennt. Beim Weiterarbeiten sind sie verdeckt. Das Datum des ersten Termins bleibt bestehen.
+2. In der Liste auf Papieraufträge wechseln und 1.01 suchen. Bei einer Bitte um Hilfe erscheint zuerst die Frage zu den Zeichen und erst nach dem Aufdecken die Beobachtung zur Krone. Die Rückfrage ist beim erneuten Öffnen verdeckt.
+3. Text schreiben, das Feld zuklappen und nach der Rückfrage den Entwurf behalten. Nach bestätigtem Verwerfen muss die nächste Sitzung leer sein. Das Wort «Angst» lässt den Vorsichtshinweis erscheinen. Die feste Rückfrage zum Auftrag bleibt erreichbar.
+
+Zusätzlich auf dem Gerät prüfen, wie sich Skizzen bei einem App-Wechsel, einem Fensterwechsel und einer Unterbrechung verhalten. Mit grosser Schrift, offener Tastatur und VoiceOver die Position des Hinweises und die Erreichbarkeit der Tasten prüfen. Die Eingabe selbst darf nicht an die Sprachausgabe des Lernmaterials übergeben werden. Die Prüfung der Darstellung, der hörbaren Ausgabe und der Bedienungshilfen bleibt offen.

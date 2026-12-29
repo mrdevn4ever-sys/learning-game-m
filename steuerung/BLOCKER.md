@@ -1,5 +1,16 @@
 # Blocker
 
+## Entwicklungsstand 91bd752 am 29. Dezember 2026
+
+[Produkt 91bd752](https://github.com/mrdevn4ever-sys/learning-game-m/commit/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- Für den [aktuellen iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472937076) stehen Ergebnisse aus. In dieser Gruppe wartet der [Auftrag vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) noch auf einen Mac. Der [vorher wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52469888965) endete ohne Geräteergebnis. Die [Verteilung der 286 Testidentitäten](../docs/lehrplan/ipadfolgen-91bd752.json) belegt keine Ausführung.
+- Die [Prüfung des früheren Quellstands](../docs/lehrplan/betriebsnachweis-91bd752.md) ergibt 551 von 554. Zwei Sperren betreffen den App-Baum, eine die historische Änderungsliste. Der [Bereichsabgleich](../docs/lehrplan/spannen.md) umfasst 1’709 abweichende Pfade. Die Bestätigung durch die unabhängige Stelle und der gemeinsame Pflichtlauf fehlen.
+- Offen sind unter anderem die fachliche Tiefe beider Profile, die unabhängige Prüfung von Rückmeldungen und Aussagen, Handschrift mit verdeckten Gruppen, Bildschirm und Ton, Bedienung ohne Lesen, VoiceOver, Schaltersteuerung, Datenschutz und Rechte am ausgelieferten Stand.
+- Die GitHub-Verbindung liess den Abruf der Umgebung `release-internal` nicht zu. Der Browser meldete für die GitHub-Projekteinstellungen ohne Anmeldung HTTP 404. App Store Connect zeigte beim Aufruf der internen Builds die Anmeldung. Daraus lässt sich nicht ableiten, welche Signiermittel hinterlegt sind. Für diesen Stand fehlen ein signiertes Archiv und der Nachweis der internen Verarbeitung. Keine Einladung oder Veröffentlichung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Entwicklungsstand e939813 am 29. Dezember 2026
 
 [Produkt e939813](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e93981321a9379208e27b63205027856fa93dbca) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)

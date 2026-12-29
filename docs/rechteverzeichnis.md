@@ -305,3 +305,7 @@ Die [36 Belege](lehrplan/hoerproben.md) stammen aus den bestehenden [16 eigenen 
 ## Begründungen zu den Forscherfällen · e939813
 
 Die [108 Papieraufträge mit Beobachtungshinweisen](lehrplan/forscherheft.md), die [108 Fragen mit zwei Hinweisen](lehrplan/forschertransfer.md), die Arbeitsanweisungen, Tipps und Erklärungen im [Forscherfall](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/produkt/Packages/Sources/TaskEngine/Forscherfall.swift) sowie die zusätzlichen Rückmeldungen in Sport und Wiederholung wurden mit KI-Unterstützung für Chnobel formuliert. Die Situationen sind Unterrichtsbeispiele. Es wurden keine Aufnahmen oder Inhalte Dritter hinzugefügt. Für die Ausgabe werden die vorhandenen Systemstimmen verwendet. Die Prüfung der Rechte und Eignung am auszuliefernden Stand bleibt offen.
+
+## Papieraufträge im Lernmaterial · 91bd752
+
+Die [108 neuen Rückfragen und 21 Präzisierungen](lehrplan/forscherheft.md) und ihre Darstellungen in der App sind eigens für Chnobel mit KI-Unterstützung formuliert. Die Aufgaben verwenden erfundene Szenen. Die Sprachausgabe nutzt vorhandene Systemstimmen. Fremde Bild- und Tonaufnahmen wurden nicht aufgenommen. Der Stand erfordert weiterhin eine unabhängige Prüfung.

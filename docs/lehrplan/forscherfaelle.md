@@ -59,3 +59,7 @@ Im Reisebuch sind die letzten 20 abgeschlossenen Runden sichtbar. Die Berichtsau
 ## Ein dritter Fall zum Begründen · e939813
 
 Alle 72 früheren NMG-Fälle sowie die 36 Werkstattgeschichten haben eine [weitere Aufgabe mit zwei Hinweisen](forschertransfer.md). In der Liste der Forscherfälle werden Fach und Suche vor der Fälligkeit berücksichtigt. Wo für einen abgeschlossenen Treffer die Uhrzeit fehlt, erklärt der Filter, wie er sich trotzdem öffnen lässt. Beim ersten und beim letzten Vergleich werden die Zahl der Hilfen und die geöffnete Lösung getrennt ausgewiesen.
+
+## Eine eigene Arbeit beginnen · 91bd752
+
+[Alle 108 Aufträge](forscherheft.md) lassen sich anhand der Geschichte oder über den separaten Schalter in der Fallliste öffnen. Die vorgegebene Auswahl der Forscherfälle, das Vorlesen und der Vergleich werden von der eigenen Arbeit getrennt. Die Rückfrage dient zum Nachdenken. Sie wertet die Antwort nicht aus. Bei der Rückkehr aus dem Papierauftrag bleibt der ursprüngliche Termin erhalten. Die [Paketprobe](../../produkt/Packages/Tests/TaskEngineTests/ForscherfristTests.swift) sieht beide Kantonsprofile vor.

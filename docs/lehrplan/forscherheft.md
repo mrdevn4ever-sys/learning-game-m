@@ -1,8 +1,16 @@
 # Chnobel · Forscherheft
 
-[Produkt e939813](abnahme.md) · [Vergleich in der App](forschertransfer.md) · [216 kantonale Fundstellen](forschertransfer.tsv)
+[Produkt 91bd752](abnahme.md) · [Vergleich in der App](forschertransfer.md) · [216 kantonale Fundstellen](forschertransfer.tsv)
 
 Hier stehen 108 offene Aufträge für das Gespräch, eine Zeichnung oder einen Versuch auf Papier. Jeder Auftrag gehört zu einer Geschichte in Chnobel und ist eigenständig lösbar. Beim Vorlesen den Auftrag zuerst ohne Hinweis anbieten. Fragen Sie zum Beispiel «Wie bist du darauf gekommen?» oder «Was würdest du ändern, wenn …?». Erst danach gemeinsam die Hinweise ansehen. Andere schlüssige Lösungen sind möglich. Eine einzelne Beobachtung ergibt keine Note.
+
+## In der App
+
+In **Forscherfälle** den Schalter **Papieraufträge ohne Eintrag** einschalten. Das Fach und die Suche bleiben verfügbar. Die Nummer aus dem Heft, der Titel der Geschichte oder ein Wort aus dem Auftrag führen zum richtigen Blatt. Das Blatt ist auch beim Rückblick nach der zweiten Geschichte erreichbar. Die Klasse folgt der Geschichte. Die Termine für die Geschichten bleiben wie zuvor. Die Suche in den Papieraufträgen berücksichtigt weder die Rückfrage noch den Hinweis für Erwachsene.
+
+Der Auftrag funktioniert auf Papier, mit der Tastatur, als Skizze oder im Gespräch. Die App nimmt weder Sprache auf noch vergibt sie für diese Arbeit Punkte. **Ich habe es ausprobiert** und **Ich möchte eine Hilfe** leiten unterschiedlich zur selben Rückfrage. Der Hinweis für Erwachsene öffnet sich erst auf Wunsch. Beim Weiterarbeiten wird er wieder verdeckt. Der Entwurf bleibt sichtbar, wenn man sein Feld wieder öffnet. Text und Striche werden beim Wechseln der App gelöscht. Vor dem Schliessen über die Taste fragt Chnobel bei einem vorhandenen Entwurf nach.
+
+[Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472160759/job/162326183228) · [Nummern und Klassen beider Kantone](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472541756/job/162327426627) · [Geräteproben](geraetecheck.md)
 
 ## Aufträge
 
@@ -14,7 +22,7 @@ Erfinde ein Tier im Märchen. Zeichne es. Gib ihm zwei Zeichen, die verraten, we
 
 **1.02 · Ein Buch zu zweit**
 
-Male ein Buch für zwei Tiere. Der Fuchs erzählt die Geschichte, der Bär malt. Sage, was du für jeden auf den Umschlag schreiben würdest.
+Der Fuchs hat die Geschichte erfunden. Der Bär hat die Bilder gemalt. Male den Umschlag. Was würdest du für die beiden darauf schreiben?
 
 **1.03 · Bunte Schalen**
 
@@ -26,11 +34,11 @@ Male zwei Wege zum Zoo. Auf jedem Weg fährst du mit zwei Fahrzeugen. Eins kommt
 
 **1.05 · Einladung zum Mondfest**
 
-Male eine Einladung zum Mondfest. Gefeiert wird im Garten. Was kannst du schreiben oder sagen, damit alle den Ort finden?
+Male einen Mond auf die Einladung zum Mondfest. Das Fest ist im Garten. Sag, was der Mond zeigt und was du zum Ort dazusagst.
 
 **1.06 · Der Käfer macht Pause**
 
-Zeichne vier Felder. Dein Finger ist der Käfer. Lass ihn von Feld 1 aus zweimal je ein Feld vorgehen und einmal warten. Sage immer, wo er ist.
+Male vier Felder in einer Reihe. Schreibe 1, 2, 3, 4 hinein. Dein Finger ist der Käfer. Starte bei 1. Geh zweimal je ein Feld vor und warte einmal. Wo bist du jeweils?
 
 **1.07 · Post für den Frosch**
 
@@ -42,7 +50,7 @@ Male die Eidechse auf ihrem Stein. Jetzt sucht sie Schatten unter dem Stein. Zei
 
 **1.09 · Ein Schubs zur Seite**
 
-Male eine Bahn mit Kästchen. Ein Ball rollt. Du gibst ihm einen Schubs zur Seite. Fahre mit dem Finger vor und nach dem Schubs über die Bahn. Erzähle, was sich ändert.
+Male eine Bahn für einen Ball. Markiere, wo du ihm einen Schubs zur Seite gibst. Fahre mit dem Finger über die Bahn und erzähle, was sich beim Schubs ändert.
 
 **1.10 · Anker los!**
 
@@ -66,7 +74,7 @@ Im Park ist eine rote Rutsche. Im Hof ist eine blaue Rutsche. Im Garten ist eine
 
 **1.15 · Tanzende Finger**
 
-Lass zwei Finger wie Kreisel auf dem Tisch tanzen. Starte sie zusammen. Lass sie nacheinander anhalten. Sag, welcher länger getanzt hat.
+Lass zwei Finger wie Kreisel auf dem Tisch tanzen. Starte sie zusammen. Lass sie nacheinander anhalten. Sag, welcher Finger länger getanzt hat und woran du das merkst.
 
 **1.16 · Ein Dach für den Turm**
 
@@ -92,11 +100,11 @@ Ein kleines Tier hat Angst vor Lärm. Spiele vor, wie die Maus ihm hilft. Erzäh
 
 **2.03 · Ein Gruss für den Bären**
 
-Erfinde einen Gruss für den Stoffbären. Spiele drei Morgen vor. Am zweiten Morgen kommt etwas dazu. Was bleibt jeden Tag gleich?
+Erfinde einen Gruss für den Stoffbären. Spiele drei Morgen vor. Nur am zweiten Morgen kommt etwas dazu. Was bleibt jeden Tag gleich?
 
 **2.04 · Rascheln und Klopfen**
 
-Raschle mit Papier und klopfe mit den Fingern. Lass dann nur noch ein Geräusch hören. Erzähle, woran man seine Quelle erkennt.
+Raschle mit einer Hand mit Papier. Klopfe zugleich mit der anderen auf den Tisch. Hör mit einer Hand auf. Erkläre, welcher Ton bleibt und woher er kommt.
 
 **2.05 · Ein Boot im Rahmen**
 
@@ -178,7 +186,7 @@ Mach eine kurze Radiosendung über ein erfundenes Schulfest. Baue eine nützlich
 
 **3.06 · Der Paketroboter**
 
-Male vier Pakete, zwei davon mit Pfeil. Spiele den Roboter und drehe nur Pakete mit Pfeil um. Sage, was du bei jedem Paket zuerst tust.
+Male je ein Paket auf vier kleine Zettel. Nur zwei tragen einen Pfeil. Spiele den Roboter. Prüfe jeden Zettel und drehe nur die mit Pfeil um. Erzähle, was du tust.
 
 **3.07 · Drei Türme aus dem Kopf**
 
@@ -240,7 +248,7 @@ Ein Brief landet zuerst im falschen Haus. Erfinde eine überraschende Wendung un
 
 **4.03 · Zwei Wege zum Magneten**
 
-Eine Klammer rückt von 8 auf 3 cm an den Magneten heran. Erfinde für eine zweite Klammer einen anderen Start und ein anderes Ende mit gleich langem Weg. Zeichne beide Wege.
+Zwei Klammern rücken gerade auf einen Magneten zu. Eine rückt von 8 auf 3 cm. Erfinde für die zweite einen anderen Start bei gleichem Weg. Zeichne im selben Massstab.
 
 **4.04 · Umzug zwischen zwei Geburten**
 
@@ -252,7 +260,7 @@ Schreibe für eine erfundene Lesung einen alten Aushang und eine neuere Korrektu
 
 **4.06 · Zwei Automaten im Test**
 
-Ein Automat zeigt immer zwei Punkte. Ein zweiter zeigt so viele wie der Würfel. Erfinde drei Würfe und zeichne beide Anzeigen dazu. Markiere den ersten Unterschied.
+Ein Automat zeigt immer zwei Punkte, der andere die Würfelzahl. Erfinde drei Würfe mit einer Zwei und mindestens einer anderen Zahl. Zeichne beide Anzeigen. Wo weichen sie ab?
 
 **4.07 · Zurück von der Insel**
 
@@ -264,7 +272,7 @@ Auf einer Baumscheibe siehst du zwei Narben. Eine entstand vor 42 Jahren. Erfind
 
 **4.09 · Zwei Griffe an der Tür**
 
-Zeichne eine Tür von oben mit zwei Griffen, nahe und weit weg vom Scharnier. Wie viel Kraft braucht es jeweils zum Öffnen? Zeichne Pfeile. Ein langer Pfeil heisst mehr Kraft.
+Zeichne eine Tür von oben mit einem Griff nahe am Scharnier und einem weiter weg. Drücke jeweils quer zur Tür. Zeichne die Kraft als Pfeil. Länger heisst mehr Kraft.
 
 **4.10 · Drei Tage in Luzern**
 
@@ -322,7 +330,7 @@ Zeichne zwei Pläne eines Dorfes in verschiedenen Jahren. Lass einen Bach und ei
 
 **5.05 · Ein Foto aus dem Bergheft**
 
-Ein Foto von Nora stammt aus dem «Bergheft» vom Mai. Gestalte eine Seite mit einem eigenen Titel und einem leeren Feld für das Foto. Nenne die Quelle und deinen Beitrag.
+Nora hat für die Mai-Ausgabe des «Berghefts» ein Foto gemacht. Gestalte eine Seite mit eigenem Titel und einem leeren Feld für das Foto. Nenne die Quelle und deinen Beitrag.
 
 **5.06 · Die Suche nach der Insel**
 
@@ -342,11 +350,11 @@ Erfinde für die Tonprobe zwei Lieder. Das spätere soll kürzer sein. Notiere a
 
 **5.10 · Der Start im Hörspiel**
 
-Für die Fortsetzung des Hörspiels braucht ihr ein neues Zeichen. Entwirf zwei Signale für denselben Start. Erkläre, woran jemand mit Blick ins Buch den Start bemerkt.
+Erfinde für den Start des Hörspiels ein Zeichen an der Tafel und eines für die Ohren. Erkläre, was ein Kind mit Blick ins Buch davon bemerkt.
 
 **5.11 · Zwei Wege zum Sägeblatt**
 
-Zeichne für die Säge am Wasserrad und die Säge am Windrad je eine Reihe von Pfeilen. Beginne mit dem Antrieb. Zeige mit der Hand, was die Stange in beiden Sägen tut.
+Wasser und Wind treiben je ein Rad an. Ein Stift nahe am Rand jedes Rads ist über eine Stange mit einem Sägeblatt verbunden. Zeichne beide Wege. Zeige die Bewegung der Stangen.
 
 **5.12 · Zehn Kinder, sieben Kreisel**
 
@@ -388,7 +396,7 @@ Verfasse eine Kette aus vier Sätzen. Der letzte Gegenstand eines Satzes eröffn
 
 **6.03 · Neue Bühne für die Lesung**
 
-Eine Lesung wechselt in einen anderen Saal. Entwirf eine Nachricht vom Raumteam an das Technikteam und die Rückfrage, die es vor dem Aufbau stellen muss.
+Eine Lesung wechselt den Saal. Schreibe dem Technikteam eine Nachricht mit neuem Saal und Uhrzeit. Formuliere eine Rückfrage, die das Team vor dem Aufbau klären muss.
 
 **6.04 · Eine halbe Stunde zu zweit**
 
@@ -408,7 +416,7 @@ Erfinde für den Sportladen einen Werbesatz über die Farbwünsche aller Kinder 
 
 **6.08 · Mein Pflanzenschlüssel**
 
-Erfinde drei Pflanzen mit je zwei Merkmalen. Zwei haben die gleiche Blattform. Baue einen Schlüssel mit zwei Fragen. Zeige an einer der beiden Pflanzen, wie er dich zum Ziel führt.
+Male drei Pflanzen. Zwei haben die gleiche Blattform, aber verschiedene Blüten. Baue einen Schlüssel mit zwei Fragen. Frage zuerst nach der Blattform. Zeige den Weg zum Ziel.
 
 **6.09 · Energie für die Reise**
 
@@ -416,11 +424,11 @@ Zwei Modellzüge brauchen Energiepunkte fürs Anfahren und für drei Strecken. E
 
 **6.10 · Ein Stern im Schatten**
 
-Zeichne von der Seite eine Punktlampe, ein Schild und eine Wand. Bestimme die beiden Schattengrenzen. Zeichne einen Stern so an die Wand, dass nur ein Teil im Schatten liegt.
+Zeichne Punktlampe, Schild und Wand von der Seite. Bestimme beide Schattengrenzen. Zeichne die obere Grenze von vorne mit einem Stern, der teils im Schatten liegt.
 
 **6.11 · Wasser und Zeit**
 
-Erfinde einen Wochentest für gleich viele Töpfe. Die neue Anlage soll weniger Wasser, aber mehr Pflegezeit brauchen. Notiere Werte für beide Anlagen und berechne die Unterschiede.
+Vergleiche zwei Giessanlagen für gleich viele Töpfe. Erfinde Liter und Minuten pro Woche. Die neue spart Wasser, braucht aber mehr Zeit. Berechne die Unterschiede.
 
 **6.12 · Zwei Etuis im Vergleich**
 
@@ -436,7 +444,7 @@ Zeichne eine Burg und den Nordpfeil nach links. Setze ein Kreuz für den Brunnen
 
 **6.15 · Die Hüterin des Waldes**
 
-Eine Sage erzählt von einer mutigen Waldhüterin. Erfinde mit ihr einen Spruch für einen neuen Waldpark. Erkläre, wie er wirken soll und welche Frage zum Park offenbleibt.
+Eine mutige Waldhüterin ist die Heldin einer Sage. Erfinde mit ihr einen Spruch zur Abstimmung über einen Waldpark. Erkläre seine Wirkung und nenne eine offene Frage zum Park.
 
 **6.16 · Ein Schneepflug für vier Dörfer**
 
@@ -449,6 +457,454 @@ Zeichne einen verregneten Markttag. Plane Platz für trockene Stände und einen 
 **6.18 · Hoffnung im Garten**
 
 Erfinde zwei Sätze zur Sonnenblume im Kirchengarten. Berichte zuerst, was man sehen kann. Lass dann eine Figur erklären, wie das Gesehene sie an ihre Hoffnung auf Gott erinnert.
+
+## Rückfragen für die Kinder
+
+Schau zuerst auf deine eigene Arbeit. Suche die Nummer deiner Aufgabe und probiere die Frage aus.
+
+### Nachfragen in Klasse 1
+
+**1.01 · Das verzauberte Tier**
+
+Zeig auf die zwei Zeichen an deinem Tier. Was verrät dir jedes davon?
+
+**1.02 · Ein Buch zu zweit**
+
+Schau auf deinen Umschlag. Wie zeigst du, was der Fuchs und was der Bär gemacht hat?
+
+**1.03 · Bunte Schalen**
+
+Zeig mit dem Finger auf dein Paar. Welche Farbe siehst du bei beiden Früchten aussen?
+
+**1.04 · Zwei Wege zum Zoo**
+
+Fahre beide Wege mit dem Finger nach. Welches Fahrzeug findest du auf beiden Wegen?
+
+**1.05 · Einladung zum Mondfest**
+
+Schau auf deine Einladung. Woran erkennst du das Fest und woran den Ort?
+
+**1.06 · Der Käfer macht Pause**
+
+Mach die Pause an einer anderen Stelle. Auf welchem Feld landest du jetzt?
+
+**1.07 · Post für den Frosch**
+
+Schick den Brief hin und zurück. Welche Hand bringt ihn zurück und welches Tier spielt sie?
+
+**1.08 · Ein Platz im Schatten**
+
+Zeig die Eidechse auf beiden Bildern. Wie hilft ihr der Stein auf deinem zweiten Bild?
+
+**1.09 · Ein Schubs zur Seite**
+
+Zeig auf die Stelle mit dem Schubs. In welche Richtung fährt dein Finger davor und in welche danach?
+
+**1.10 · Anker los!**
+
+Mach dein Geräusch noch einmal. Wie kannst du es von Trommel und Pfeife unterscheiden?
+
+**1.11 · Die Tür am Spielstall**
+
+Mach die Tür langsam auf und zu. Was tut der Rand, den du gezeigt hast?
+
+**1.12 · Ein Beruf zum Raten**
+
+Spiel ganz still. An welchen zwei Bewegungen kann man deinen Beruf erraten?
+
+**1.13 · Zwei Morgen mit Musik**
+
+Spiel beide Morgen noch einmal. Was machst du als Lia und als Noé gleich?
+
+**1.14 · Wo ist der Igel?**
+
+Teste deine Tipps an allen drei Orten. Wie viele Orte passen zu beiden Tipps zusammen?
+
+**1.15 · Tanzende Finger**
+
+Lass die Finger noch einmal tanzen. Woran merkst du, welcher länger tanzt?
+
+**1.16 · Ein Dach für den Turm**
+
+Stell dir vor, du bist Sam. Was sagen dir die Worte und was zeigen dir die Hände?
+
+**1.17 · Ein Knacken im Wald**
+
+Sprich noch einmal wie das Häschen. Was hörst du an seiner Stimme, als der Freund kommt?
+
+**1.18 · Ein Fest mit Löffeln**
+
+Mach die Musik ganz langsam. Bei welcher Bewegung deiner Hände hörst du den Klang?
+
+### Nachfragen in Klasse 2
+
+**2.01 · Spuren im Schnee**
+
+Stell dir vor, der Schnee hat alle Fussspuren verdeckt. Wie hilft deine Idee dem Riesen jetzt nach Hause?
+
+**2.02 · Die leise Maus**
+
+Spiel die Maus noch einmal. Was tut sie für das Tier und was verrät dir das über die Maus?
+
+**2.03 · Ein Gruss für den Bären**
+
+Vergleiche deine drei Grüsse. Was kannst du beim zweiten Gruss weglassen, damit alle gleich sind?
+
+**2.04 · Rascheln und Klopfen**
+
+Halte jetzt die andere Hand still. Welches Geräusch hörst du noch und woher kommt es?
+
+**2.05 · Ein Boot im Rahmen**
+
+Decke alles ausserhalb des Rahmens ab. Passt dein Satz noch zu dem Bild, das du siehst?
+
+**2.06 · Wo steckt der Stern?**
+
+Folge deinen Worten. Welchen Ordner öffnest du und wie heisst das Bild, das du suchst?
+
+**2.07 · Tschüss, kleiner Bär**
+
+Hör als Fuchs zu. Wie darfst du dich verabschieden und was sollst du lassen?
+
+**2.08 · Zwei neue Vögel**
+
+Vergleiche deine Vögel vom Schnabel bis zum Schwanz. Wo siehst du etwas Gleiches und wo einen Unterschied?
+
+**2.09 · Das Fernrohr aus Papier**
+
+Leg das Blatt flach hin und lass es los. Was siehst du jetzt noch von der Form deines Fernrohrs?
+
+**2.10 · Ein Wind, zwei Wirkungen**
+
+Zeig den Wind noch einmal. Bei welchem Plan hilft er dir und bei welchem stört er dich?
+
+**2.11 · Ein Tropfen Farbe**
+
+Fahre beide Wege mit dem Finger nach. Wo landet der Tropfen auf jedem deiner Bilder?
+
+**2.12 · Vom Saft zurück zum Apfel**
+
+Starte beim Glas. Wie kommst du über dein mittleres Bild zurück zum Anfang der Geschichte?
+
+**2.13 · Wohnen in Moos**
+
+Erzähle noch einmal als beide Figuren. Woran hörst du, wer auf dem Hausboot wohnt?
+
+**2.14 · Der Dorfplatz im Wandel**
+
+Lege deine Bilder nebeneinander. Wo findest du den einzigen Unterschied?
+
+**2.15 · Die Spur im Hof**
+
+Zeig auf den Ort, den du eingezeichnet hast. Welches Wort im Plan hat dir geholfen?
+
+**2.16 · Im Dorfmuseum**
+
+Spiele einen Gast im Museum. Wie würdest du nach deiner Führung das alte Ding benutzen?
+
+**2.17 · Leiser Mut**
+
+Denk an die mutige Stelle in deiner Geschichte. Wie zeigst du, was der Figur schwerfällt?
+
+**2.18 · Pause im Puppentheater**
+
+Spiele beide Pausen noch einmal. Woran erkennst du bei beiden Stücken, dass die Pause beginnt?
+
+### Nachfragen in Klasse 3
+
+**3.01 · Landung im Ballon**
+
+Erzähle die Landung noch einmal, ohne deinen Platz zu nennen. Woran kann man hören, wo du jeweils bist?
+
+**3.02 · Mein Würfelspiel**
+
+Lies beide Sätze ohne Titel vor. An welchen Wörtern erkennst du den Unterschied zwischen Spielregel und Geschichte?
+
+**3.03 · Der wandernde Bon**
+
+Fahre die Pfeile mit dem Finger nach. Wie zeigst du, dass für beide Einkäufe derselbe Bon reicht?
+
+**3.04 · Die Hummel an der Blüte**
+
+Folge deinem Pfeil mit dem Finger. Was müsstest du an der Blüte sehen, um die Richtung zu prüfen?
+
+**3.05 · Schulfest im Radio**
+
+Sprich die Auskunft ohne den Witz. Was kannst du mit dieser Auskunft für den Besuch am Fest planen?
+
+**3.06 · Der Paketroboter**
+
+Lege die vier Zettel wie am Anfang hin. Prüfe sie in umgekehrter Reihenfolge. Wann drehst du ein Paket um?
+
+**3.07 · Drei Türme aus dem Kopf**
+
+Lege beide Bilder nebeneinander. Wie zeigst du mit den zwei anderen Türmen, ob ein Turm verrutscht ist?
+
+**3.08 · Platz für Kräuter**
+
+Laufe mit zwei Fingern zur Bank und stelle sie dort als Füsse hin. Kommst du dabei irgendwo an die Kräuter?
+
+**3.09 · Drei Dinge in der Küche**
+
+Zeig auf den Holzlöffel. Wie begründest du für jede deiner beiden Regeln, was zu ihm gehört?
+
+**3.10 · Tag und Nacht**
+
+Zeige mit dem Finger, wie das Licht der Lampe fällt. Wie prüfst du damit deine beiden Markierungen?
+
+**3.11 · Muscheln im Gleichgewicht**
+
+Markiere die Mitte der Stange. Welche Abstände vergleichst du, um deine neue Stelle für die Muschel zu prüfen?
+
+**3.12 · Hilfe fürs Schattenspiel**
+
+Male für jede Figur einen Punkt. Wie zeigst du an den Punkten, ob die Zahl der Stäbe in deinem Auftrag passt?
+
+**3.13 · Das Tram zum Töpferkurs**
+
+Zähle von deiner Ankunft bis 14 Uhr weiter. Wie prüfst du mit dem Fahrplan, ob die Wartezeit jeden Freitag passt?
+
+**3.14 · Zeichen im Gartenplan**
+
+Decke den Auftrag zu. Welche drei Pflanzen liest du mit deinen Zeichen von links nach rechts ab?
+
+**3.15 · Drei Abende im Lager**
+
+Lies deinen Plan für die drei Abende vor. Was fällt dir auf, wenn du die Tätigkeiten und die Zeiten am Schluss vergleichst?
+
+**3.16 · Wer spricht für wen?**
+
+Sprich deine beiden Sätze noch einmal als Eli. Mit welchen Wörtern zeigst du, für wen du gerade sprichst?
+
+**3.17 · Der geheime Lagerdienst**
+
+Spiele die beiden Handlungen einzeln vor. Wie erklärst du bei jeder, was sie mit dem Dienst zu tun hat?
+
+**3.18 · Vier Zeilen, zwei Gruppen**
+
+Zeige zu jeder der vier Zeilen dein Handzeichen. Woran können beide Gruppen erkennen, wann du sie aufrufst?
+
+### Nachfragen in Klasse 4
+
+**4.01 · Die leere Schaukel**
+
+Lies beide Sätze ohne die markierten Wörter. Was merkst du jetzt an der Stimmung der beiden Sätze?
+
+**4.02 · Ein Brief auf Umwegen**
+
+Lies nur deine Kurzfassung. Wo hörst du heraus, was den Weg des Briefes so überraschend verändert?
+
+**4.03 · Zwei Wege zum Magneten**
+
+Fahre beide Wege zum Magneten nach. Wie prüfst du mit den Start- und Endzahlen, ob beide Klammern gleich weit rücken?
+
+**4.04 · Umzug zwischen zwei Geburten**
+
+Fahre von der ersten Geburt über den Umzug zur zweiten. Wie viele Jahre erhältst du für den ganzen Weg?
+
+**4.05 · Der korrigierte Aushang**
+
+Vertausche die Aushänge. Woran erkennst du jetzt den neuen und welche Angabe zur Lesung hast du geändert?
+
+**4.06 · Zwei Automaten im Test**
+
+Lies deine drei Würfe der Reihe nach. Bei welchem Wurf siehst du zum ersten Mal verschiedene Anzeigen?
+
+**4.07 · Zurück von der Insel**
+
+Erzähle als Kind an Bord von beiden Fahrten. Wie zeigst du mit deinen Worten, was bleibt und was sich ändert?
+
+**4.08 · Spuren im Holz**
+
+Gehe von der älteren Narbe bis heute. Wie prüfst du mit einem Halt bei der jüngeren Narbe, ob dein Zeitabstand passt?
+
+**4.09 · Zwei Griffe an der Tür**
+
+Zeige mit dem Finger, wie du an jedem Griff drückst. Wie passen Richtung und Länge deiner Pfeile dazu?
+
+**4.10 · Drei Tage in Luzern**
+
+Lies die drei Berichte vor. Was spricht zusammen für Winter und was könntest du auch an einem Sommertag beobachten?
+
+**4.11 · Zwei Papierbrücken**
+
+Zeichne beide Pfeile von derselben Linie aus nach unten. Wie liest du an den Spitzen den Unterschied in Millimetern ab?
+
+**4.12 · Abenddienst im Zug**
+
+Spiele selbst die Lokführerin. Wie kannst du auf deine Frage antworten, damit man vom Dienst und vom Spielen erfährt?
+
+**4.13 · Vier Mikrofone für zwei Klassen**
+
+Lies den Zettel für Rot und dann für Blau. Wie prüfst du, ob jede Klasse die vier Geräte rechtzeitig hat?
+
+**4.14 · Der kleine Campingplatz**
+
+Rechne vom Modell zurück. Welche Längen erhältst du für Zaun und Weg, und passen sie zu deinen echten Längen?
+
+**4.15 · Zwölf Blitze**
+
+Gehe die Läufe von Blitz zu Blitz ab. Wie zeigst du mit den Fingern, was du bei jedem Lauf gezählt hast?
+
+**4.16 · Der versteckte Zählfehler**
+
+Zeige bei jedem Wort auf den passenden Strich. Wie kannst du damit deine Verbesserung erklären?
+
+**4.17 · Eine Jacke, zwei Gründe**
+
+Spiele erst die Grossmutter, dann den Enkel. Welche Wörter änderst du, damit man die beiden Gründe unterscheiden kann?
+
+**4.18 · Die Ostergeschichte**
+
+Zeige deine Szene ohne Titel. Woran lässt du erkennen, dass es um dieselbe Geschichte geht wie am Feuer?
+
+### Nachfragen in Klasse 5
+
+**5.01 · Der verpasste Einsatz**
+
+Wenn du die unterstrichenen Stellen vertauschst, passt dann jeder Bericht noch zu seinem Grund?
+
+**5.02 · Als das Eis brach**
+
+Welche Wörter kannst du in jeder Szene einkreisen, damit klar wird, was «Eis» dort bedeutet?
+
+**5.03 · Licht am Velo**
+
+Wenn du das Rad in Gedanken anhältst, wie weit kommst du dann noch auf dem Weg vom Rad zum Licht?
+
+**5.04 · Vom Grün zum Dorfplatz**
+
+Wie findest du die gleiche Fläche in beiden Jahren wieder, wenn du auf beiden Plänen bei der Brücke startest?
+
+**5.05 · Ein Foto aus dem Bergheft**
+
+Kannst du auf deiner Seite zeigen, woher das Foto stammt, wer es gemacht hat und was von dir ist?
+
+**5.06 · Die Suche nach der Insel**
+
+Wie viele Karten findest du für «Insel», wenn du erst die Kurztexte abdeckst und sie dann wieder aufdeckst?
+
+**5.07 · Das Spiel der Vogelrufe**
+
+Wenn du selbst mitspielst und deine Anleitung hörst, weisst du bei jedem der beiden Rufe, was du tun sollst?
+
+**5.08 · Ein Blick auf den Weiher**
+
+Wenn du den Weg mit dem Finger nachfährst, wo kommst du dem Schilf am nächsten und was siehst du am Ziel?
+
+**5.09 · Welches Lied ist kürzer?**
+
+Welche Dauer erhältst du für jedes Lied, wenn du auf der Uhr vom Anfang bis zum Ende weiterzählst?
+
+**5.10 · Der Start im Hörspiel**
+
+Wenn du das Zeichen an der Tafel verdeckst, woran erkennst du beim Hörsignal den genauen Start?
+
+**5.11 · Zwei Wege zum Sägeblatt**
+
+Wenn du die Pfeile bei beiden Sägen nachfährst, kannst du die Bewegung beider Stangen mit den Händen zeigen?
+
+**5.12 · Zehn Kinder, sieben Kreisel**
+
+Was fällt dir bei den Wünschen, der Zahl der Kreisel und dem Stückpreis auf, wenn du beide Runden vergleichst?
+
+**5.13 · Eine ehrliche Schlagzeile**
+
+Kannst du jedes Wort deiner Schlagzeile mit dem belegen, was du über das eine Chorkind weisst?
+
+**5.14 · Wozu dient die Wiese?**
+
+Wenn du nur die Tätigkeiten auf den beiden Wiesen beschreibst, woran erkennt man, wozu jede Wiese dient?
+
+**5.15 · Hinter dem Festwagen**
+
+Wenn du von jedem Kind eine Linie zum Hund ziehst, passen beide Erzählungen zu dem, was du auf dem Plan siehst?
+
+**5.16 · Der neue Buskurs**
+
+Welche Zeit hörst du in jeder Rolle, wenn du die Freigabe und die Ansage direkt nacheinander sprichst?
+
+**5.17 · Neun Kannen für drei Beete**
+
+Wenn du in beiden Plänen die Kannen nachzählst, wie erklärst du danach, was du jeweils fair findest?
+
+**5.18 · Zwei Kirchgemeinden**
+
+Wie erklärst du die Gemeinsamkeit und den Unterschied, wenn du beide Einträge Zeile für Zeile vergleichst?
+
+### Nachfragen in Klasse 6
+
+**6.01 · Das offene Fenster**
+
+Wenn du deine beiden Schlusssätze abdeckst, welche Gründe passen dann noch zu Aris Handlung?
+
+**6.02 · Vier Sätze am Stück**
+
+Kannst du beim Vorlesen an jedem Übergang die beiden Wörter zeigen, die deine Sätze verbinden?
+
+**6.03 · Neue Bühne für die Lesung**
+
+Was weisst du als Mitglied des Technikteams nach der Nachricht schon und was musst du vor dem Aufbau noch klären?
+
+**6.04 · Eine halbe Stunde zu zweit**
+
+Wenn du die gemeinsame Bauzeit auf deinem Plan markierst, wie lange dauert sie und wessen Zeit hast du verschoben?
+
+**6.05 · Stimmen in Kästchen**
+
+Wie oft passt der kürzeste Balken in den längsten, wenn du die Zahlen abdeckst und die Kästchen zählst?
+
+**6.06 · Ein Stern ab zwölf**
+
+Wenn du deine neue Regel mit 11, 12 und 13 Punkten testest, stimmt jede Anzeige mit deiner Vorhersage überein?
+
+**6.07 · Alle mögen Blau?**
+
+Welche Wörter im Werbesatz musst du prüfen, wenn du die Antwort des Kindes noch einmal liest?
+
+**6.08 · Mein Pflanzenschlüssel**
+
+Wenn du jede Pflanze einzeln mit deinem Schlüssel prüfst, kommst du jedes Mal zu genau einer passenden Pflanze?
+
+**6.09 · Energie für die Reise**
+
+Wenn du bei beiden Zügen die Punkte vom Start bis zum Ziel addierst, wie passt das Ergebnis zu den Startwerten?
+
+**6.10 · Ein Stern im Schatten**
+
+Wenn du den oberen Schattenrand an der Wand markierst, welche Teile deines Sterns liegen im Licht und welche im Schatten?
+
+**6.11 · Wasser und Zeit**
+
+Kannst du beide Unterschiede nachrechnen und zeigen, ob sich deine Werte auf gleich viele Töpfe und dieselbe Zeit beziehen?
+
+**6.12 · Zwei Etuis im Vergleich**
+
+Kannst du bei beiden Etuis den Abstand zwischen Preis und Kosten nachrechnen und dann nur die Klemmer vergleichen?
+
+**6.13 · Was das Foto nicht zeigt**
+
+Kannst du für jede Aussage deiner Bildlegende die Quelle nennen und zeigen, was beide Quellen offenlassen?
+
+**6.14 · Norden zeigt nach links**
+
+Wenn du den Nordpfeil nach oben drehst, wo liegt der Brunnen von der Burg aus und wo das neue Zeichen vom Brunnen aus?
+
+**6.15 · Die Hüterin des Waldes**
+
+Wenn du die Waldhüterin aus dem Spruch weglässt, wie verändert sich seine Wirkung und was bleibt zum Park ungeklärt?
+
+**6.16 · Ein Schneepflug für vier Dörfer**
+
+Kannst du für beide Winter zeigen, wer laut deiner Regel die Route festlegt und was sich für die Dörfer ändert?
+
+**6.17 · Markt im Regen**
+
+Wenn du in deiner Zeichnung erst am Stand stehst und dann Velo fährst, wo könnte es für jede Gruppe noch schwierig werden?
+
+**6.18 · Hoffnung im Garten**
+
+Welche Stelle im ersten Satz kannst du mit den Worten verbinden, mit denen die Figur ihre Hoffnung ausdrückt?
 
 ## Für Erwachsene
 
@@ -650,7 +1106,7 @@ Das Kind markiert die alte und die neue Stelle und zeigt, dass beide Muscheln nu
 
 **3.12 · Hilfe fürs Schattenspiel** (Post für drei Klassen · NMG.6.1.c)
 
-Das Kind nennt die drei Figuren ohne Stab und erklärt, dass das Team vor der Probe noch je einen Stab befestigen muss.
+Das Kind sagt, dass noch drei Stäbe fehlen und jede Figur ohne Stab einen bekommen soll.
 
 **3.13 · Das Tram zum Töpferkurs** (Das Boot zum Musikraum · NMG.7.3.d)
 
@@ -832,7 +1288,7 @@ Beide Lesarten sind mit dem Anfang vereinbar. Die beiden Fortsetzungen liefern u
 
 **6.02 · Vier Sätze am Stück** (Die Werkstatt der Autorin · D.6.B.1.d)
 
-Alle drei Übergänge greifen denselben Gegenstand wieder auf. Der Fall des Nomens darf sich ändern.
+An jedem Übergang greift der neue Satz den letzten Gegenstand des vorherigen auf. Dabei dürfen die drei Gegenstände verschieden sein.
 
 **6.03 · Neue Bühne für die Lesung** (Der Dorfanlass · NMG.10.3.f)
 
@@ -864,7 +1320,7 @@ Das Kind weist für beide Züge alle vier Werte aus und vergleicht die Summen. D
 
 **6.10 · Ein Stern im Schatten** (Das geheime Zeichen an der Wand · NMG.4.3.g)
 
-Das Kind verlängert von der Lampe aus zwei gerade Linien über die Schildkanten bis zur Wand. Der Stern liegt teilweise zwischen den Treffpunkten und ragt darüber hinaus.
+Die Strahlen treffen über die Schildkanten auf die Wand. In der Vorderansicht reicht der Stern über die obere Schattengrenze hinaus.
 
 **6.11 · Wasser und Zeit** (Die Leihstation im Vergleich · NMG.5.3.f)
 
@@ -898,9 +1354,23 @@ Das Kind zeigt für die Standbetreiber den Regenschutz und verfolgt für das Vel
 
 Das Kind trennt ein sichtbares Merkmal der Pflanze von der religiösen Deutung und zeigt, wie die Figur beides miteinander verbindet.
 
+## Gedruckte Ausgabe und App vergleichen
+
+Das Forscherheft für die 1. bis 6. Klasse hat 74 Seiten. Die Aufträge stehen auf den Seiten 3–38, die Rückfragen auf 39–56 und die Beobachtungen auf 57–74. Auf Seite 2 führen die drei Spalten zur gewählten Klasse.
+
+Der [lokale Vergleich](../../steuerung/werkzeuge/lernreise/forscherheft.py) liest die 108 Einträge aus der App und kontrolliert die Zuordnung von Nummer, Titel, Klasse, Geschichte und Code in beiden Kantonen. Er prüft den Text aller 72 Arbeitsseiten mit Seitenzahl und Reihenfolge. Er gleicht Leerraum an. Für jede der 324 Aufgaben, Rückfragen oder Beobachtungen wurde bei einer Gegenprobe der entsprechende Text im ausgelesenen Blatt ersetzt. Alle 324 Änderungen fielen auf.
+
+Im Projektordner mit Python 3 und pdftotext aus Poppler ausführen. Die PDF-Datei als erstes Argument angeben.
+
+```bash
+python3 -I -B steuerung/werkzeuge/lernreise/forscherheft.py Chnobel-Forscherheft.pdf
+```
+
+Die Ausgabe beginnt mit `FORSCHERHEFT-V1 108 72 324`. Danach folgt die SHA-256-Prüfsumme der jeweils gelesenen Datei. Die ursprüngliche und die erneut abgerufene Datei haben unterschiedliche Metadaten. Bei der erneuten Kontrolle stimmten alle 74 Seiten in Text und gerenderter Ansicht überein. Die 92 internen Verweise führen zu vorhandenen Seiten. Der Textvergleich ersetzt weder den Layouttest noch die Prüfung auf dem iPad.
+
 ## Zuordnung und Grenzen
 
-Für jeden der 108 Ausgangsfälle wurde der Stufencode in den vorhandenen Registern von [Luzern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/docs/lehrplan/stufen-LU.tsv) und [Bern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/docs/lehrplan/stufen-BE.tsv) genau einmal gefunden. Bei 36 Fällen wurde die dortige Werkstattkennung verglichen. Für die übrigen 72 Fälle wurden in der [Falltabelle](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e93981321a9379208e27b63205027856fa93dbca/docs/lehrplan/forscherfaelle.tsv) je Kanton Kennung, Titel, Klasse, Code, Lernziel, Grenze, Station und Quellenangaben überprüft. Die [neue Tabelle](forschertransfer.tsv) übernimmt die Fundstellen einschliesslich der Blattangaben in der Schreibweise des Registers. Sie bezieht sich auf den Ausgangsfall. Sie ist keine erneute Sichtprüfung der Originale und kein unabhängiges fachliches Urteil über die Zusatzaufgaben.
+Für jeden der 108 Ausgangsfälle wurde der Stufencode in den vorhandenen Registern von [Luzern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e/docs/lehrplan/stufen-LU.tsv) und [Bern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e/docs/lehrplan/stufen-BE.tsv) genau einmal gefunden. Bei 36 Fällen wurde die dortige Werkstattkennung verglichen. Für die übrigen 72 Fälle wurden in der [Falltabelle](https://github.com/mrdevn4ever-sys/learning-game-m/blob/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e/docs/lehrplan/forscherfaelle.tsv) je Kanton Kennung, Titel, Klasse, Code, Lernziel, Grenze, Station und Quellenangaben überprüft. Die [neue Tabelle](forschertransfer.tsv) übernimmt die Fundstellen einschliesslich der Blattangaben in der Schreibweise des Registers. Sie bezieht sich auf den Ausgangsfall. Sie ist keine erneute Sichtprüfung der Originale und kein unabhängiges fachliches Urteil über die Zusatzaufgaben.
 
 ### Fälle und Stationen mit unterschiedlicher Klasse
 
