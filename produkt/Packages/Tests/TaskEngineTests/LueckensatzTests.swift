@@ -240,6 +240,58 @@ struct LueckensatzTests {
         }
     }
 
+    @Test func verneinungenInDenTatsaechlichenDiktaten() throws {
+        for (code, lücke, gegenteil, merkmal) in [
+            ("FS2E.2.B.1.b", "on the menu", "I can find soup on the menu.", "can’t"),
+            ("FS1F.2.A.1.b", "ton billet", "Oublie ton billet pour le cirque !", "n’"),
+            ("FS1F.2.A.1.b", "ton ticket", "Oublie ton ticket pour le cirque !", "n’"),
+            ("FS2F.1.B.1.c", "plus de sucre", "Il reste du sucre dans le pot.", "plus")
+        ] {
+            var r = Lückenrunde(try #require(Lückensatz.finden(code)))
+            r.vergleichen(lücke)
+            var d = try #require(Satzdiktat.nach(r))
+            let original = d.hörtext
+            #expect(Satzrunde.vergleichen(original, mit: gegenteil) == .verneinung)
+            d.prüfen(gegenteil)
+            #expect(d.hinweis?.contains(merkmal) == true && d.ende == nil && d.lesetext == nil)
+            d.prüfen(original)
+            #expect(d.ende == .getroffen)
+        }
+    }
+
+    @Test func plusUndCanOhneIsoliertenWechselBleibenOffen() {
+        let v = Satzrunde.vergleichen
+        #expect(v("Le tambour est plus grand que moi.", "Le tambour est grand que moi.") == .länger)
+        #expect(v("I can’t find soup.", "I can find sugar.") == .offen)
+        #expect(v("I cannot swim.", "I can swim.") == .verneinung)
+        #expect(v("Il ne reste plus de sucre.", "Il reste du sel.") == .offen)
+        #expect(v("I can find two cans.", "I can find two cans.") == .vorlage)
+    }
+
+    @Test func abstandVorPunktAendertNichtDieFolge() throws {
+        let k = try #require(Satzbau.finden(code))
+        var r = Satzrunde(k, nummer: 2, vorher: nil)
+        let text = "Please touch the blue star ."
+        #expect(r.befund(text) == .ende)
+        _ = r.abschliessen("", nachschauen: true)
+        var d = try #require(Satzdiktat.nach(r))
+        d.prüfen(text)
+        #expect(d.hinweis?.contains("direkt ans letzte Wort") == true)
+        #expect(d.ende == nil)
+    }
+
+    @Test func bringWirdImDeutschenAuftragNichtVorgesagt() throws {
+        let k = try #require(Satzbau.finden("FS2E.4.C.1.a"))
+        let l = try #require(Lückensatz.finden(k.code))
+        for text in [k.deutsch, k.wechsel, l.deutsch] {
+            #expect(!text.lowercased().contains("bring"))
+            #expect(text.hasPrefix("Nimm "))
+        }
+        var r = Lückenrunde(l)
+        r.vergleichen("Bring")
+        #expect(r.ende == .gleich)
+    }
+
     private let code = "FS1E.1.A.1.a"
 
     private func probe() throws -> Lückenrunde {

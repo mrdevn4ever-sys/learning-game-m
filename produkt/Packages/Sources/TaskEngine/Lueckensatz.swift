@@ -93,14 +93,26 @@ public enum Schreibstelle {
         return hinweis(text, ziel: ziel)
     }
 
-    static func zumSatz(_ text: String, ziel: String, fach: Reisefach) -> String? {
+    public static func zumSatz(_ text: String, ziel: String, fach: Reisefach) -> String? {
         guard let befund = Satzrunde.prüfen(text, mit: ziel, fach: fach), befund != .vorlage else { return nil }
         switch befund {
         case .verneinung:
-            return fach == .franzoesisch
-                ? "Prüfe die Verneinung. Stehen «ne» oder «n’» und «pas» an den passenden Stellen?"
-                : "Prüfe die Verneinung. Ändert sich der Sinn durch «not» oder «never»?"
-        case .ende: return befund.text
+            let paar = " " + (text + " " + ziel).lowercased() + " "
+            if fach == .franzoesisch {
+                if paar.contains(" plus ") {
+                    return "Prüfe die Verneinung. «Ne … plus» heisst «nicht mehr». Passt das zum Satz?"
+                }
+                return "Prüfe die Verneinung. Stehen «ne» oder «n’» und «pas» an den passenden Stellen?"
+            }
+            if paar.contains("can’t") || paar.contains("can't") || paar.contains("cannot") {
+                return "Prüfe die Verneinung. «Can» und «can’t» klingen ähnlich. Kann jemand etwas oder nicht?"
+            }
+            return "Prüfe die Verneinung. Ändert sich der Sinn durch «not» oder «never»?"
+        case .ende:
+            if Lernstation.schreibform(text).hasSuffix(" ."), ziel.hasSuffix(".") {
+                return "Schau auf das Satzzeichen. Der Punkt gehört direkt ans letzte Wort."
+            }
+            return befund.text
         case .folge: return "Die Reihenfolge weicht ab. Vergleiche den ersten Teil und schau dann, wo das Verb steht."
         case .kürzer, .länger: return befund.text
         default: return hinweis(text, ziel: ziel) ?? befund.text

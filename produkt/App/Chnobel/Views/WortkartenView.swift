@@ -594,7 +594,7 @@ private struct Nachversuch: View {
     let weiter: (() -> Void)?
     let rückweg: String
     @State private var runde: Lückenrunde
-    @State private var diktat: Satzdiktat?
+    @State private var diktat: Diktatauftrag?
     @State private var zweiteStimme: String?
     @State private var eingabe = ""
     @State private var ton = Vorleseauftrag()
@@ -615,11 +615,9 @@ private struct Nachversuch: View {
         _runde = State(initialValue: start)
     }
 
-    @ViewBuilder var body: some View {
-        if let diktat {
-            SatzdiktatView(start: diktat) { self.diktat = nil }
-        } else {
-            nachversuch
+    var body: some View {
+        nachversuch.fullScreenCover(item: $diktat) { auftrag in
+            SatzdiktatView(start: auftrag.start) { self.diktat = nil }
         }
     }
 
@@ -703,7 +701,10 @@ private struct Nachversuch: View {
             .textFieldStyle(.roundedBorder).focused($schreibt)
             .autocorrectionDisabled().textInputAutocapitalization(.never)
             .accessibilityIdentifier("nachversuch-text")
-            .onChange(of: eingabe) { runde.ändern() }
+            .onChange(of: eingabe) {
+                if runde.hinweis != nil { ton.stoppe(); wiedergabe = nil; status = "" }
+                runde.ändern()
+            }
         if !eingabe.isEmpty && !runde.möglich(eingabe) {
             Text(eingabe.contains(where: { $0.isLetter || $0.isNumber })
                  ? "Dein Text ist zu lang. Kürze ihn für diesen Vergleich."
@@ -774,7 +775,7 @@ private struct Nachversuch: View {
             if wiedergabe != nil { Button("Ton stoppen") { stoppen() } }
         }
         if let start = Satzdiktat.nach(runde) {
-            Button("Als Diktat üben") { stoppen(); diktat = start }
+            Button("Als Diktat üben") { stoppen(); diktat = Diktatauftrag(start: start) }
                 .accessibilityIdentifier("nachversuch-diktat")
         }
         if let weiter {
@@ -855,6 +856,7 @@ struct Satzliste: View {
                 Text("Lege einen Satz aus Teilen. Probiere den zweiten aus dem Kopf. Willst du lieber tippen oder legen? Du kannst bei beiden wechseln.")
                 Text("Bei einem offenen zweiten Satz kannst du nach dem Bereich oder dem Stationscode suchen. Das gesuchte Wort bleibt verdeckt.").font(.callout)
                 TextField("Wort, Bedeutung oder Station suchen", text: $suche)
+                    .privacySensitive().writingToolsBehavior(.disabled)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
                     .accessibilityIdentifier("satz-suche")
                 if !suche.isEmpty { Button("Suche leeren") { suche = "" } }
@@ -910,7 +912,7 @@ struct Satzblatt: View {
     let wählen: (Satzrunde?) -> Void
     @State private var runde: Satzrunde
     @State private var neu: Lückenrunde?
-    @State private var diktat: Satzdiktat?
+    @State private var diktat: Diktatauftrag?
     @State private var deutsch: String?
     @State private var entwurf = ""
     @State private var ton = Vorleseauftrag()
@@ -937,12 +939,12 @@ struct Satzblatt: View {
     }
 
     @ViewBuilder var body: some View {
-        if let diktat, bestätigt {
-            SatzdiktatView(start: diktat) { self.diktat = nil }
-        } else if let neu, bestätigt {
+        if let neu, bestätigt {
             Nachversuch(start: neu, fach: s.fach, zurück: { self.neu = nil })
         } else {
-            satzansicht
+            satzansicht.fullScreenCover(item: $diktat) { auftrag in
+                SatzdiktatView(start: auftrag.start) { self.diktat = nil }
+            }.onChange(of: bestätigt) { if !bestätigt { diktat = nil } }
         }
     }
 
@@ -1099,7 +1101,9 @@ struct Satzblatt: View {
             }
         }.frame(maxWidth: .infinity, alignment: .leading).padding()
             .background(Color.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
-        if v.befund != .gezeigt, let ort = Schreibstelle.hinweis(v.gelegt ? runde.gelegt : entwurf, ziel: runde.vorlage) {
+        if v.befund != .gezeigt,
+           let ort = Schreibstelle.zumSatz(v.gelegt ? runde.gelegt : entwurf, ziel: runde.vorlage, fach: s.fach),
+           ort != v.befund.text {
             Label(ort, systemImage: "text.magnifyingglass").accessibilityIdentifier("satz-stelle")
         }
         if bestätigt {
@@ -1110,7 +1114,7 @@ struct Satzblatt: View {
             if let start = Satzdiktat.nach(runde) {
                 Button("Als Diktat üben") {
                     satztonBeenden()
-                    diktat = start
+                    diktat = Diktatauftrag(start: start)
                 }.accessibilityIdentifier("satz-diktat")
             }
         }
@@ -1172,6 +1176,11 @@ struct Satzblatt: View {
     }
 }
 
+private struct Diktatauftrag: Identifiable {
+    let id = UUID()
+    let start: Satzdiktat
+}
+
 @MainActor
 private struct SatzdiktatView: View {
     let anfang: Satzdiktat
@@ -1199,11 +1208,8 @@ private struct SatzdiktatView: View {
         ScrollViewReader { bild in
             ScrollView {
                 VStack(alignment: .leading, spacing: 15) {
-                    Button("Zurück zum Vergleich") {
-                        stoppen()
-                        if spiel.ende == nil && !eingabe.isEmpty { verwerfen = true }
-                        else { zurück() }
-                    }.accessibilityIdentifier("diktat-zurueck")
+                    Button("Zurück zum Vergleich") { verlassen() }
+                        .accessibilityIdentifier("diktat-zurueck")
                     Text("Satzdiktat · " + spiel.fach.titel)
                         .font(.title2.bold()).accessibilityAddTraits(.isHeader)
                         .id("start").accessibilityFocused($fokus, equals: "start")
@@ -1251,6 +1257,8 @@ private struct SatzdiktatView: View {
         }
         .disabled(phase != .active)
         .privacySensitive().writingToolsBehavior(.disabled).scrollDismissesKeyboard(.interactively)
+        .interactiveDismissDisabled()
+        .accessibilityAction(.escape) { verlassen() }
         .alert("Diktat verlassen?", isPresented: $verwerfen) {
             Button("Behalten", role: .cancel) {}
             Button("Text löschen und zurück", role: .destructive) { leeren(); zurück() }
@@ -1348,8 +1356,15 @@ private struct SatzdiktatView: View {
 
     private func zeige(_ ziel: String) { sprung = ziel }
 
+    private func verlassen() {
+        stoppen()
+        if spiel.ende == nil && !eingabe.isEmpty { verwerfen = true }
+        else { zurück() }
+    }
+
     private func wähle(_ i: Int?) {
         stoppen()
+        fehlt = false
         spiel.wählen(i)
         zeige("abschnitt")
     }
@@ -1363,6 +1378,7 @@ private struct SatzdiktatView: View {
     private func leeren() {
         stoppen()
         verwerfen = false
+        fehlt = false
         spiel = anfang
         eingabe = ""
         fokus = nil

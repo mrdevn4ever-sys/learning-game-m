@@ -44,7 +44,7 @@ public struct Satzrunde: Equatable, Sendable {
             case .gross: "Schau auf die grossen und kleinen Buchstaben."
             case .zeichen: "Schau auf die Zeichen über oder unter den Buchstaben. Sie können die Bedeutung ändern."
             case .ende: "Vergleiche das Satzzeichen am Schluss. Ist der Satz eine Frage, eine Aussage oder ein Ausruf?"
-            case .verneinung: "Vergleiche die Verneinung. Achte auf «not», «never» oder «ne … pas». Ändert sich der Sinn?"
+            case .verneinung: "Vergleiche die Verneinung. Bedeutet der Satz jetzt das Gegenteil oder gilt etwas nicht mehr?"
             case .kürzer: "Im Beispiel steht ein Wort mehr. Vergleiche, was es am Sinn ändert."
             case .länger: "In deinem Satz steht ein Wort mehr. Was ändert sich dadurch?"
             case .offen: "Du hast es anders formuliert. Auch andere Sätze können passen. Vergleicht die Bedeutung zusammen."
@@ -160,8 +160,8 @@ public struct Satzrunde: Equatable, Sendable {
         case .ende: return "Was für ein Satz ist das? Welches Satzzeichen passt am Schluss?"
         case .verneinung:
             return Lernstation.finden(karte.code)?.fach == .franzoesisch
-                ? "Vergleiche den Sinn. Brauchst du «ne» oder «n’» und dazu «pas»?"
-                : "Vergleiche den Sinn. Brauchst du hier «not» oder «never»?"
+                ? "Vergleiche den Sinn. Brauchst du «ne» oder «n’» mit «pas» oder «plus»?"
+                : "Vergleiche den Sinn. Brauchst du hier «not», «never» oder eine Kurzform mit «n’t»?"
         case .kürzer: return "Das Beispiel hatte ein Wort mehr. Prüfe jede Wortgruppe einzeln."
         case .länger: return "Dein erster Satz hatte ein Wort mehr. Vergleiche die Wortgruppen."
         case .vorlage, .gezeigt, .offen: return "Lies den Auftrag nochmals. Sprich den Satz leise vor dich hin und schreibe ihn dann."
@@ -208,7 +208,7 @@ public struct Satzrunde: Equatable, Sendable {
             return String(s.dropLast())
         }
         let a = ohneEnde(text), b = ohneEnde(ziel)
-        if a == b { return .ende }
+        if a.trimmingCharacters(in: .whitespaces) == b.trimmingCharacters(in: .whitespaces) { return .ende }
         let w = a.split(separator: " "), z = b.split(separator: " ")
         if w.sorted() == z.sorted() { return .folge }
         func einsMehr(_ lang: [Substring], _ kurz: [Substring]) -> Bool {
@@ -223,6 +223,12 @@ public struct Satzrunde: Equatable, Sendable {
             let worte = satz.map(String.init)
             let ziel = andere.map(String.init)
             let klein = worte.map { $0.lowercased() }
+            // Nur der Wechsel can ↔ can’t oder cannot bei sonst gleichem Satz.
+            if fach != .franzoesisch, worte.count == ziel.count {
+                let anders = worte.indices.filter { worte[$0] != ziel[$0] }
+                if anders.count == 1, let i = anders.first, i + 1 < worte.count,
+                   ["can't", "cannot"].contains(klein[i]), ziel[i].lowercased() == "can" { return true }
+            }
             let englisch = klein.indices.filter { ["not", "never"].contains(klein[$0]) }
             if fach != .franzoesisch, englisch.count == 1, let i = englisch.first,
                i > 0, i + 1 < worte.count,
@@ -233,14 +239,17 @@ public struct Satzrunde: Equatable, Sendable {
                 if ohne == ziel { return true }
             }
             let starts = klein.indices.filter { klein[$0] == "ne" || klein[$0].hasPrefix("n'") }
-            let enden = klein.indices.filter { ["pas", "pas,"].contains(klein[$0]) }
+            let enden = klein.indices.filter { ["pas", "pas,", "plus", "plus,"].contains(klein[$0]) }
             guard fach != .englisch, starts.count == 1, enden.count == 1,
                   let i = starts.first, let j = enden.first, i < j,
                   (klein[i] == "ne" ? j > i + 1 : klein[i].count > 2) else { return false }
             var ohne = worte
-            if klein[j] == "pas," { ohne[j - 1].append(",") }
+            if klein[j].hasSuffix(",") { ohne[j - 1].append(",") }
             ohne.remove(at: j)
             if klein[i] == "ne" { ohne.remove(at: i) } else { ohne[i] = String(ohne[i].dropFirst(2)) }
+            if i == 0, worte[i].first?.isUppercase == true, let wort = ohne.first, let initiale = wort.first {
+                ohne[0] = initiale.uppercased() + String(wort.dropFirst())
+            }
             if ohne == ziel { return true }
             // Beim Wechsel von «pas de» zu «du» oder «des» kann auch
             // der Artikel abweichen. Alle übrigen Wörter müssen gleich bleiben.
