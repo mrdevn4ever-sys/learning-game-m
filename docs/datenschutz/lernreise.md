@@ -14,6 +14,10 @@ Der [Vergleich](../lehrplan/fassungen.md) ermittelt die geänderten Stellen für
 
 Der [Rückblick](../lehrplan/kapitelhilfe.md) leitet den Zeitpunkt einer Hilfe im Verhältnis zur ersten Antwort aus den vorhandenen Schritten ab. Im offenen Verlauf ist ein nachträglicher Tipp bereits erkennbar. Er verändert den Export der ersten Kurzantwort nicht. Ein Vorlesewunsch belegt keine Wiedergabe. Der Suchtext in der Liste offener Aufgaben gehört zur Ansicht. Die Suche schreibt keinen Journaleintrag.
 
+## Lokale Quellenarbeit · 734ac4a
+
+Bei den [drei Aussagen](../lehrplan/quellenarbeit.md) bleiben Wahl, Hinweise und aufgedeckte Lösung in der offenen Ansicht. Ein Nachlesen während des Wissensbeispiels wird dort bis zum Schliessen angezeigt. Weder die Quellenrunde noch eine Nachfrage schreibt einen Lernstand oder einen Berichtseintrag. Im Hausblatt ist die Lesart von Uhrzeit oder Bruch eine lokale Entscheidung. Der Wechsel zur Fragehilfe übernimmt bei Werkstätten nur Kennungen und bei Geschichten den festen Kataloginhalt. Die eigene Frage, der Entwurf und die Skizze gehören nicht zu dieser Übergabe. Das freiwillige Speichern des Hausblatts ist davon getrennt.
+
 ## Was wird gespeichert?
 
 | Daten | Ort | Zweck und Grenzen |

@@ -683,3 +683,19 @@ Die folgenden Beobachtungen stehen aus. Nur erfundene Antworten in Testprofilen 
 | Sprachen | In Luzern Englisch 3 und in Bern Französisch 3 aufrufen. Die fremde Passage, die deutsche Anleitung und den Fall ohne installierte Zielstimme getrennt anhören oder lesen. |
 | Offene Aufgaben | Mindestens sieben Versuche öffnen. Den obersten Titel suchen, danach einen anderen. Jeden Treffer genau einmal anzeigen, leere Suche zurücksetzen und zum passenden Versuch wechseln. |
 | Wiederholung | Eine alte Zusatzfrage offen lassen. Nach dem Termin die andere Anwendung beginnen, App neu öffnen und zum selben Blatt zurückkehren. Die Zusatzfrage muss weiter erreichbar sein. |
+
+## Nachschlagen, Quellen und Ton · 734ac4a
+
+[Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/734ac4a6666489fc7a4953d21ce111cd7f3b4c82) · [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52427448749) · [Beispiele](quellenarbeit.md)
+
+Die folgenden Bedienproben sind offen. Für jeden Schritt sichtbaren Inhalt, Fokus und tatsächliche Wiedergabe getrennt protokollieren. Mit grosser Schrift, VoiceOver und unterbrochener Tonausgabe wiederholen.
+
+| Weg | Erwartung |
+|---|---|
+| Fragehilfe · Mars | «Woher weiss Chnobel das?» öffnen. Den Text vorlesen und stoppen. In allen drei Aussagen zuerst die Fundstelle, dann den Vergleich und die Lösung aufrufen. Die Frage und die richtige Karte bleiben nach dem Schliessen erhalten. |
+| Mond · neues Beispiel | Lesetext aufklappen, schliessen und eine erste Wahl prüfen. Das Nachlesen bleibt erkennbar. Die richtige Antwort steht vor der Wahl nicht im Antwortfeld. |
+| Bildkorrektur | «Schmeterling» eingeben. Vor dem Antippen bleiben Bildinhalt und Antworten verborgen. Nach Bestätigung «Warum?» fragen und den Schmetterling wiederfinden. |
+| Hausblatt | Bei «12:00» zuerst die Uhrzeit wählen und 60 eingeben. Dann den Rechenweg mit Teiler null prüfen. Bei «1/2» den Bruch mit 0,5 vergleichen. Niemals ungefragt eine Restrechnung anzeigen. |
+| Sprachkarten | In Luzern 3 «touch» und in Bern 3 «un balai» suchen. Wort, deutsche Bedeutung und Beispiel getrennt starten und stoppen. Auch ohne passende Stimme testen. |
+| Zwei Belege und Sachlexikon | Auf jeder Karte den eigenen Beleg starten. Mehrere Sachwörter aufklappen. Kontrollieren, dass die richtige Taste und nur die beabsichtigte Ausgabe reagiert. |
+| Musik | Bei fehlgeschlagenem Ton die automatisch geöffnete Spur ausblenden und wieder einblenden. Bei Erfolg Klang und Vorlesen einzeln stoppen. |

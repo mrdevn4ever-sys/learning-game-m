@@ -259,3 +259,7 @@ Die [Beispiele zum Überarbeiten](../produkt/Packages/Sources/TaskEngine/Fassung
 ## Hilfen zu den zweiten Kapitelaufgaben · 00ff49d
 
 Die [Folgefragen](../produkt/Packages/Sources/TaskEngine/Kapitelfragen.swift) übernehmen die jeweilige zweite Frage der bestehenden [Kapitelaufgaben](../produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift) zum Wortlautvergleich. Tipps, erste Schritte, Lösungsbeispiele und Prüffragen sind für Chnobel verfasst. Die bestehenden Quellenverweise betreffen die Zuordnung zum Unterricht. Für die Vorlesefunktion werden vorhandene Systemstimmen angefragt. Es kommen keine Sprachaufnahmen hinzu.
+
+## Aussagen zu den Wissenskarten · 734ac4a
+
+Die [Behauptungen und offenen Angaben](../produkt/Packages/Sources/TaskEngine/Quellenaussagen.swift) wurden für Chnobel verfasst. Die [Tabelle](lehrplan/quellenfragen.tsv) ordnet die redaktionellen Zusammenfassungen den Quellen der drei vorhandenen Bände zu. Die kurze Fundstelle ist ein Ausschnitt der Chnobel-Zusammenfassung. Es werden keine zusätzlichen Webseiten, Bilder, Tondateien oder Stimmendaten geladen.

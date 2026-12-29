@@ -209,3 +209,18 @@ Für «der Morgen» und «eine Bitte» gibt es in den angebotenen Fremdsprachen 
 Bei ganzen Rechnungen prüft die [Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) die Gruppierung wie die Zahlenhilfe. «6 ÷ 3» akzeptiert «2» und «2 Rest 0». Für «7 ÷ 2» werden fehlender Rest, Rest ab der Gruppengrösse, falsche Anzahl ganzer Gruppen, ein noch zu prüfender Rest und nicht lesbare Schreibweisen unterschieden. Die konkrete Lösung steht erst im Vergleich. Ein weiterer Versuch kann mit oder ohne Rest erfolgen. Die Wahl zwischen Dezimalzahl, Bruch und Gruppenteilung bleibt eine eigene Entscheidung.
 
 [Prüfung beider Kantone](../../produkt/Packages/Tests/TaskEngineTests/FragehilfeAlltagTests.swift) · [Vergleiche](../../produkt/Packages/Tests/TaskEngineTests/KartenvergleichTests.swift) · [Rechenwege](../../produkt/Packages/Tests/TaskEngineTests/LernsucheTests.swift)
+
+## Nachschlagen aus dem Hausblatt · 734ac4a
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/734ac4a6666489fc7a4953d21ce111cd7f3b4c82) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52426125650/job/162173971329) · [Quellenarbeit](quellenarbeit.md)
+
+| Eingabe | Verhalten |
+|---|---|
+| Forschen, Rhythmus üben, Hörverstehen | Das Hausblatt kann direkt auf die für Klasse und Kanton verfügbaren Angebote verweisen. |
+| Was ist ein Rollenbild? | Die zugehörige Geschichte lässt sich öffnen. Der eigene Entwurf bleibt auf dem Hausblatt. |
+| Vergleiche 1/4 mit 1/3 | Das geprüfte Brotmodell hat Vorrang vor der allgemeinen Auswahl zweier Wissenskarten. Eine Rechnung mit einem zusätzlichen Pluszeichen bleibt davon getrennt. |
+| 1/2, 12:30, 12:00 | Vor dem Rechnen wird zwischen Bruch bzw. Uhrzeit und Division gewählt. Bei vollen Stunden bleiben bis zur nächsten vollen Stunde 60 Minuten. Der Divisionsweg erklärt den Fall null. |
+| Was bedeutet ein Massstab von 1:25000? | Die vollständige Katalogfrage wird wie die ausgeschriebene Frage behandelt. Zusätze, andere fünfstellige Zahlen und das Feld für den eigenen Weg durchlaufen weiterhin die allgemeine Schutzprüfung. |
+| Schmeterling | Erst die Bestätigung des angebotenen Bildworts führt zum genauen Katalogeintrag. Die Anschlussfrage «Warum?» kann darauf zurückgreifen. |
+
+Fremdsprachige Wörter und Beispielsätze aus den Stationen haben eigene Tasten für die Originalsprache. Die deutsche Bedeutung hat eine weitere Taste. Steht eine Stimme nicht zur Verfügung, bleiben der Text und ein Hinweis zugänglich. Die tatsächliche Ausgabe ist auf dem Gerät zu prüfen.
