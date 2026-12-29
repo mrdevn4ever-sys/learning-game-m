@@ -9,7 +9,7 @@ from matrix import eindeutig, lesen, muss, zeile
 
 ORT = Path(__file__).resolve().parent
 URTEILE = {"passt", "weicht", "offen"}
-UMFANG = {"mathe": (68, 17), "sprachen": (33, 8), "heft": (45, 9)}
+UMFANG = {"mathe": (92, 17), "sprachen": (33, 8), "heft": (45, 9)}
 
 
 def beispiele(quelle):
@@ -69,7 +69,7 @@ def kontrolle(quelle, messung, neu):
 
 def ausführen(aktion, quelle, ziel):
     liste = list(beispiele(quelle))
-    muss(len(liste) == 7832, "Gesamtumfang")
+    muss(len(liste) == 7856, "Gesamtumfang")
     roh = anfragen(liste)
     plan = ziel / "eingaben.jsonl"
     if aktion == "plan":

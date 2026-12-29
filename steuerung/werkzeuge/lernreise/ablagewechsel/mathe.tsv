@@ -66,3 +66,27 @@ MA.3.A.1.h	Quadratzentimeter	passt
 MA.3.A.1.h	cm^2	passt
 MA.3.A.1.h	Zentimeter	weicht
 MA.3.A.1.h	cm oder cm²	offen
+MA.1.A.3.f	0,375	passt
+MA.1.A.3.f	drei Achtel	passt
+MA.1.A.3.f	0,25	weicht
+MA.1.A.3.f	ein Viertel	weicht
+MA.1.A.3.f	0.37	offen
+MA.1.A.3.f	0,375 oder 0.25	offen
+MA.1.C.1.g	ein Sechstel	passt
+MA.1.C.1.g	Ein Sechstel.	passt
+MA.1.C.1.g	ein Drittel	weicht
+MA.1.C.1.g	Ein Drittel.	weicht
+MA.1.C.1.g	0,167	offen
+MA.1.C.1.g	0,16667	offen
+MA.1.C.2.g	fünf Achtel	passt
+MA.1.C.2.g	0.625	passt
+MA.1.C.2.g	die Hälfte	weicht
+MA.1.C.2.g	0,5	weicht
+MA.1.C.2.g	0.625 oder 0.5	offen
+MA.1.C.2.g	nicht fünf Achtel	offen
+MA.1.C.2.h	12+2x	passt
+MA.1.C.2.h	x + x + 12	passt
+MA.1.C.2.h	6 + x * 2	weicht
+MA.1.C.2.h	6+x+x	weicht
+MA.1.C.2.h	12 + x	offen
+MA.1.C.2.h	12 + 2x + 6	offen
