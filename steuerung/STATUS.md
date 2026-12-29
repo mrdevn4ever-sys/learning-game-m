@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Praktische Karten, Heftstart und Zeitpause am 29. Dezember 2026
+
+[Produkt d2d4df5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Heftstart und Eingaben](../docs/lehrplan/heftstart-d2d4df5.md)
+
+- [1’940 Swift-Tests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628933) bestanden. [521 frühere Heftdefinitionen und 1’713 weitere Fälle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516724527/job/162475683555) sind erfasst. Die vier zusätzlichen Eröffnungsproben verändern keine frühere Testmethode.
+- Die [24 praktischen Aufgaben](../docs/lehrplan/praxiskarten.md) sind in den Fachlisten und in der Rückmeldung ihrer Stationen erreichbar. Auf der [Erklärkarte](../docs/lehrplan/weiterwahl.md) kann ein Kind auch ohne weitere Eingabe arbeiten. Pro Kanton haben 1’117 Stationen mit einem direkten Übungsweg eine solche Ergänzung. Die bisherige Zählung der Versuche bleibt getrennt. Der Gerätebeleg steht aus.
+- Die [Stellenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517072892/job/162476842772) übernimmt 34’320 Möglichkeiten aus Formularen für alle Tagesminuten und Beträge unter hundert Franken. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517853010) verteilt 240 Bedien-, 44 Speicher- und zehn Tonfälle auf zehn Gruppen. Diese Registrierung belegt keine Geräteausführung.
+- [Getrenntes Schreiben](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Tests/RecognitionKitTests/UnterbruchTests.swift) für 1 und 7, Bestätigung im [Nachrichtenjournal](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Tests/TaskEngineTests/SprachjournalTests.swift) und die Rückkehr zu einer offenen Kurzantwort sind im Quellstand enthalten. Das Schreibheft übernimmt die Klasse der Lektion. Neun zusätzliche Paketfälle prüfen die Zeitpause für Hausblatt und Schreibheft.
+- [551 von 554 historischen Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628350) bestanden. Die Freigabesperren bleiben aktiv. Kein Upload, keine Einladung, keine Veröffentlichung.
+
+Die folgenden Einträge beschreiben frühere Stände.
+
 ## Aufgabenansicht und Sprachmittlung am 29. Dezember 2026
 
 [Produkt 7651b0f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7651b0f2fdb27f549c46d20176b4d9b183fea0ef) · [Prüfung der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb und Gerätebuild](../docs/lehrplan/betriebsnachweis-7651b0f.md)

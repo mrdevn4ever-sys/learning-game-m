@@ -1,5 +1,16 @@
 # Blocker
 
+## Offene Nachweise zu d2d4df5 am 29. Dezember 2026
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [Prüfumfang](../docs/lehrplan/abnahme.md) · [Speichergrenze](../docs/lehrplan/heftstart-d2d4df5.md)
+
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517853010) für d2d4df5 hat noch keinen abschliessenden Gerätebefund. Die vorherige Störung der Aufgabenansicht betraf 107eff2. Ein unabhängiger Nachweis der Ausführung auf dem iPad fehlt. Zugriff auf die Signierumgebung und App Store Connect ist nicht bestätigt. Ein signierter, intern verarbeiteter TestFlight-Build ist nicht belegt.
+- Ein bereits früher verwaistes Blatt ohne geschützte Vormerkung kann nicht automatisch zugeordnet werden. Für Hausblatt und Schreibheft ist die Wiederaufnahme bei abgelaufener Lernzeit im selben Prozess umgesetzt. Die tatsächliche Schliessung des Blatts während einer Eingabe ist auf dem iPad noch ungeprüft. Andere Kurzantworten können beim Zeitstopp verloren gehen. Gesichertes Blatt und offene Änderungen, ein Profilwechsel, das Ende der App und der Sichtschutz sind getrennt auf dem Gerät zu prüfen.
+- Die [geschützte Quellenprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628350) meldete dieselben drei offenen historischen Konflikte. [Erhaltungsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516724527/job/162475683555) und [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517093181/job/162476908648) sind Zusatznachweise. Es fehlt weiterhin die externe Bindung des tatsächlichen Produktstands.
+- Unabhängige fachliche Prüfung beider Kantone, Prüfergebnisse zu Hilfe und Übertragung, verdeckte Handschriftgruppen, Bedienung, Ton, Datenschutz und Rechte stehen aus. Der gemeinsame Pflichtlauf ist nicht bestanden.
+
+Die folgenden Einträge beschreiben frühere Stände.
+
 ## Offene Nachweise am 29. Dezember 2026
 
 [Quellstand 7651b0f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7651b0f2fdb27f549c46d20176b4d9b183fea0ef) · [Abnahme](../docs/lehrplan/abnahme.md) · [Gerätekontrolle](../docs/lehrplan/geraetecheck.md)

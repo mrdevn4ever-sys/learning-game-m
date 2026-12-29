@@ -1,0 +1,158 @@
+# Welche Wahl hat ein Kind nach einer Station?
+
+[Quellstand d2d4df5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [Klassenübersicht](fachuebersicht.md) · [App-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628933) · [Zuordnung und Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517072892/job/162476842772) · [Geräteauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517853010)
+
+**Je Kanton gibt es 1’281 registrierte Stationen.** Bei 164 stehen mehrere direkte Übungswege im Heft zur Wahl. Die übrigen 1’117 haben jeweils einen solchen Weg. Neben diesem Weg enthält die App eine Karte für einen eigenen Versuch. In 24 Fällen ist das eine neue [praktische Aufgabe](praxiskarten.md), in 1’093 Fällen eine mündliche oder zeichnerische Erklärung mit Material aus der betreffenden Station. Die 24 praktischen Karten lassen sich auch direkt in der Fachauswahl öffnen. Die Karten werden im Heft nicht als weiterer Übungsweg gezählt.
+
+## Zwei Beispiele
+
+- **Erste Klasse, Musik** · Ein Kind schüttelt Papier, knüllt es und beschreibt beide Geräusche. Anschliessend schüttelt es dasselbe, nun zerknitterte Blatt erneut. Die zweite Beobachtung bleibt bis zum eigenen Vergleich verdeckt.
+- **Erste Klasse, Mathematik** · Bei «Am Teich» geht es darum, wann etwas dazukommt und wann etwas weggeht. Das Kind erinnert sich zuerst an die Idee. Es kann den Tipp wählen. Mit dem Entenbeispiel vor Augen überlegt es, wie sich die Veränderung zeigen lässt. Auf der nächsten Seite verdeckt es das Beispiel und zeigt seinen Weg mit Punkten oder einer Skizze. Beim Vergleichen erscheinen Merksatz und Beispiel wieder.
+
+Die [Kartenlogik](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) liest den aktuellen Ausschnitt vor. Sie nimmt keine Stimme auf und sendet keinen Eintrag an das Heft. Die Hilfe ist freiwillig. Die Karte führt zu keiner weiteren Bewertung und verschiebt keinen Wiederholungstermin. Neue Zuordnungen sind an den konkreten Stationscode und das Angebot des Versuchs gebunden. Ein eigener Auftrag mit einem neuen fachlichen Beispiel liegt bei den 24 Praxiskarten vor. Die übrigen Erklärkarten verwenden das vorhandene Beispiel erneut.
+
+## So liest man die Zahlen
+
+Die Tabelle zählt die gespeicherten Übungswege je Station. «Genau ein Weg» und «Mehrere» teilen die Stationszahl auf. «Fall» ist eine neue Entscheidungssituation mit Übertragung. «Paar» sind zwei offene Aufgaben. «Kurz» gehört zu den Tageszielen. «Forschen» öffnet eine Untersuchung, «Wort» zählt Verstehen und Schreiben getrennt und «Satz» den Satzbau. Weil mehrere Wege zur selben Station gehören können, ist deren Summe grösser als die Stationszahl.
+
+In 31 der 54 Fach- und Klassenkombinationen mit Stationszählung pro Kanton gibt es bei jeder Station genau einen direkten Weg. Dazu zählen alle sechs Jahrgänge in beiden Gestaltungsfächern, in Musik und in Bewegung und Sport. Für «Zusammenleben und Umwelt» weist der Strich auf den fachübergreifenden Bezug hin. Dessen Lektionen und Jahresaufträge stehen in der [Übersicht](fachuebersicht.md). Das Fach hat keine zusätzliche Reihe von Stufencodes.
+
+## Luzern
+
+| Fach | Klasse | Stationen | Genau ein Weg | Mehrere | Fall | Paar | Kurz | Forschen | Wort | Satz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deutsch | 1 | 35 | 33 | 2 | 0 | 35 | 2 | 0 | 0 | 0 |
+| Deutsch | 2 | 30 | 28 | 2 | 0 | 30 | 2 | 0 | 0 | 0 |
+| Deutsch | 3 | 22 | 19 | 3 | 0 | 22 | 3 | 0 | 0 | 0 |
+| Deutsch | 4 | 20 | 17 | 3 | 0 | 20 | 2 | 1 | 0 | 0 |
+| Deutsch | 5 | 21 | 18 | 3 | 0 | 21 | 2 | 1 | 0 | 0 |
+| Deutsch | 6 | 20 | 16 | 4 | 0 | 20 | 2 | 2 | 0 | 0 |
+| Mathematik | 1 | 42 | 40 | 2 | 0 | 42 | 2 | 0 | 0 | 0 |
+| Mathematik | 2 | 30 | 27 | 3 | 0 | 30 | 3 | 0 | 0 | 0 |
+| Mathematik | 3 | 27 | 24 | 3 | 0 | 27 | 3 | 0 | 0 | 0 |
+| Mathematik | 4 | 24 | 22 | 2 | 0 | 24 | 2 | 0 | 0 | 0 |
+| Mathematik | 5 | 29 | 25 | 4 | 0 | 29 | 4 | 0 | 0 | 0 |
+| Mathematik | 6 | 29 | 25 | 4 | 0 | 29 | 4 | 0 | 0 | 0 |
+| Englisch | 3 | 21 | 0 | 21 | 0 | 0 | 2 | 0 | 42 | 21 |
+| Englisch | 4 | 21 | 0 | 21 | 0 | 0 | 2 | 0 | 42 | 21 |
+| Englisch | 5 | 8 | 0 | 8 | 0 | 0 | 2 | 0 | 16 | 8 |
+| Englisch | 6 | 12 | 0 | 12 | 0 | 0 | 2 | 0 | 24 | 12 |
+| Französisch | 5 | 36 | 0 | 36 | 0 | 0 | 2 | 0 | 72 | 36 |
+| Französisch | 6 | 26 | 0 | 26 | 0 | 0 | 2 | 0 | 52 | 26 |
+| Natur, Mensch, Gesellschaft | 1 | 61 | 61 | 0 | 44 | 0 | 4 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 2 | 62 | 62 | 0 | 46 | 0 | 4 | 12 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 3 | 52 | 52 | 0 | 34 | 0 | 5 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 4 | 51 | 50 | 1 | 33 | 0 | 6 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 5 | 66 | 65 | 1 | 50 | 0 | 4 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 6 | 59 | 59 | 0 | 43 | 0 | 4 | 12 | 0 | 0 |
+| Medien und Informatik | 1 | 6 | 5 | 1 | 3 | 0 | 3 | 1 | 0 | 0 |
+| Medien und Informatik | 2 | 6 | 5 | 1 | 3 | 0 | 2 | 2 | 0 | 0 |
+| Medien und Informatik | 3 | 3 | 3 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| Medien und Informatik | 4 | 4 | 4 | 0 | 1 | 0 | 3 | 0 | 0 | 0 |
+| Medien und Informatik | 5 | 14 | 14 | 0 | 10 | 0 | 3 | 1 | 0 | 0 |
+| Medien und Informatik | 6 | 8 | 7 | 1 | 4 | 0 | 3 | 2 | 0 | 0 |
+| Musik | 1 | 28 | 28 | 0 | 26 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 2 | 29 | 29 | 0 | 27 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 3 | 19 | 19 | 0 | 17 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 4 | 18 | 18 | 0 | 16 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 5 | 17 | 17 | 0 | 15 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 6 | 17 | 17 | 0 | 15 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 1 | 16 | 16 | 0 | 14 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 2 | 15 | 15 | 0 | 13 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 3 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 4 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 5 | 10 | 10 | 0 | 7 | 0 | 3 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 6 | 9 | 9 | 0 | 7 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 1 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 2 | 15 | 15 | 0 | 12 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 3 | 9 | 9 | 0 | 6 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 4 | 12 | 12 | 0 | 9 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 5 | 8 | 8 | 0 | 6 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 6 | 6 | 6 | 0 | 4 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 1 | 35 | 35 | 0 | 32 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 2 | 35 | 35 | 0 | 33 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 3 | 31 | 31 | 0 | 29 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 4 | 33 | 33 | 0 | 30 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 5 | 17 | 17 | 0 | 14 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 6 | 15 | 15 | 0 | 12 | 0 | 3 | 0 | 0 | 0 |
+| Zusammenleben und Umwelt | 1 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 2 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 3 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 4 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 5 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 6 | – | – | – | – | – | – | – | – | – |
+| **Gesamt** | 1–6 | 1281 | 1117 | 164 | 652 | 329 | 142 | 86 | 248 | 124 |
+
+## Deutschsprachiges Bern
+
+| Fach | Klasse | Stationen | Genau ein Weg | Mehrere | Fall | Paar | Kurz | Forschen | Wort | Satz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deutsch | 1 | 35 | 33 | 2 | 0 | 35 | 2 | 0 | 0 | 0 |
+| Deutsch | 2 | 30 | 28 | 2 | 0 | 30 | 2 | 0 | 0 | 0 |
+| Deutsch | 3 | 22 | 19 | 3 | 0 | 22 | 3 | 0 | 0 | 0 |
+| Deutsch | 4 | 20 | 17 | 3 | 0 | 20 | 2 | 1 | 0 | 0 |
+| Deutsch | 5 | 21 | 18 | 3 | 0 | 21 | 2 | 1 | 0 | 0 |
+| Deutsch | 6 | 20 | 16 | 4 | 0 | 20 | 2 | 2 | 0 | 0 |
+| Mathematik | 1 | 42 | 40 | 2 | 0 | 42 | 2 | 0 | 0 | 0 |
+| Mathematik | 2 | 30 | 27 | 3 | 0 | 30 | 3 | 0 | 0 | 0 |
+| Mathematik | 3 | 27 | 24 | 3 | 0 | 27 | 3 | 0 | 0 | 0 |
+| Mathematik | 4 | 24 | 22 | 2 | 0 | 24 | 2 | 0 | 0 | 0 |
+| Mathematik | 5 | 29 | 25 | 4 | 0 | 29 | 4 | 0 | 0 | 0 |
+| Mathematik | 6 | 29 | 25 | 4 | 0 | 29 | 4 | 0 | 0 | 0 |
+| Englisch | 5 | 34 | 0 | 34 | 0 | 0 | 2 | 0 | 68 | 34 |
+| Englisch | 6 | 28 | 0 | 28 | 0 | 0 | 2 | 0 | 56 | 28 |
+| Französisch | 3 | 20 | 0 | 20 | 0 | 0 | 2 | 0 | 40 | 20 |
+| Französisch | 4 | 22 | 0 | 22 | 0 | 0 | 3 | 0 | 44 | 22 |
+| Französisch | 5 | 10 | 0 | 10 | 0 | 0 | 2 | 0 | 20 | 10 |
+| Französisch | 6 | 10 | 0 | 10 | 0 | 0 | 2 | 0 | 20 | 10 |
+| Natur, Mensch, Gesellschaft | 1 | 61 | 61 | 0 | 44 | 0 | 4 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 2 | 62 | 62 | 0 | 46 | 0 | 4 | 12 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 3 | 52 | 52 | 0 | 34 | 0 | 5 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 4 | 51 | 50 | 1 | 33 | 0 | 6 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 5 | 66 | 65 | 1 | 50 | 0 | 4 | 13 | 0 | 0 |
+| Natur, Mensch, Gesellschaft | 6 | 59 | 59 | 0 | 43 | 0 | 4 | 12 | 0 | 0 |
+| Medien und Informatik | 1 | 6 | 5 | 1 | 3 | 0 | 3 | 1 | 0 | 0 |
+| Medien und Informatik | 2 | 6 | 5 | 1 | 3 | 0 | 2 | 2 | 0 | 0 |
+| Medien und Informatik | 3 | 3 | 3 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| Medien und Informatik | 4 | 4 | 4 | 0 | 1 | 0 | 3 | 0 | 0 | 0 |
+| Medien und Informatik | 5 | 14 | 14 | 0 | 10 | 0 | 3 | 1 | 0 | 0 |
+| Medien und Informatik | 6 | 8 | 7 | 1 | 4 | 0 | 3 | 2 | 0 | 0 |
+| Musik | 1 | 28 | 28 | 0 | 26 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 2 | 29 | 29 | 0 | 27 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 3 | 19 | 19 | 0 | 17 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 4 | 18 | 18 | 0 | 16 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 5 | 17 | 17 | 0 | 15 | 0 | 2 | 0 | 0 | 0 |
+| Musik | 6 | 17 | 17 | 0 | 15 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 1 | 16 | 16 | 0 | 14 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 2 | 15 | 15 | 0 | 13 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 3 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 4 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 5 | 10 | 10 | 0 | 7 | 0 | 3 | 0 | 0 | 0 |
+| Bildnerisches Gestalten | 6 | 9 | 9 | 0 | 7 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 1 | 14 | 14 | 0 | 12 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 2 | 15 | 15 | 0 | 12 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 3 | 9 | 9 | 0 | 6 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 4 | 12 | 12 | 0 | 9 | 0 | 3 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 5 | 8 | 8 | 0 | 6 | 0 | 2 | 0 | 0 | 0 |
+| Textiles und Technisches Gestalten | 6 | 6 | 6 | 0 | 4 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 1 | 35 | 35 | 0 | 32 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 2 | 35 | 35 | 0 | 33 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 3 | 31 | 31 | 0 | 29 | 0 | 2 | 0 | 0 | 0 |
+| Bewegung und Sport | 4 | 33 | 33 | 0 | 30 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 5 | 17 | 17 | 0 | 14 | 0 | 3 | 0 | 0 | 0 |
+| Bewegung und Sport | 6 | 15 | 15 | 0 | 12 | 0 | 3 | 0 | 0 | 0 |
+| Zusammenleben und Umwelt | 1 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 2 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 3 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 4 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 5 | – | – | – | – | – | – | – | – | – |
+| Zusammenleben und Umwelt | 6 | – | – | – | – | – | – | – | – | – |
+| **Gesamt** | 1–6 | 1281 | 1117 | 164 | 652 | 329 | 143 | 86 | 248 | 124 |
+
+## Herkunft und Grenzen
+
+Die [Auswertung](../../steuerung/werkzeuge/lernreise/stationsabgleich/wege.py) verwendet das [Luzerner Register](stufen-LU.tsv), das [Berner Register](stufen-BE.tsv), die [Verbindungen](stationsplus.tsv), die [Fallzuordnungen](fallproben.tsv) und die [Antwortpaare](fallwechsel.tsv). Sie gleicht Kanton, Stufe, Klasse, Titel, Fundstelle, unterschiedliche Aufgaben, Vollständigkeit und Mehrfachbelegungen ab. [Elf Tests](../../steuerung/werkzeuge/lernreise/stationsabgleich/test_wege.py) enthalten unter anderem Lücken, Doppelungen, eine falsche Quelle und eine künstlich eingetragene Stationszahl beim fachübergreifenden Bereich.
+
+Die [sechs weiteren Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Tests/TaskEngineTests/StationsplusTests.swift) vergleichen die Zuordnung in beiden Kantonen, unpassende Kennungen, die Reihenfolge, die sichtbaren und hörbaren Aussagen und das unveränderte Heft. Der App-Test geht die Papierkarte mit Tipp, Beispiel, Änderung, Vergleich, Zurück und erneutem Öffnen durch. Seine tatsächliche Ausführung am iPad ist offen. Unabhängige Prüfungen der fachlichen Tiefe und der Wirkung der Hilfen fehlen.
+
+Die Zuordnung zum Schuljahr ist eine Empfehlung von Chnobel. Register und Stufencode allein beweisen keine vollständige Unterrichtsabdeckung. Die App kann weder die Ausführung einer Bewegung noch ein eigenes Werk oder eine mündliche Erklärung von sich aus bestätigen.
