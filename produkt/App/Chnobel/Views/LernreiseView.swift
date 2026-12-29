@@ -182,7 +182,20 @@ struct LernreiseView: View {
                         Button("Reisebuch für Erwachsene", action: öffnen)
                             .frame(minHeight: 48)
                             .accessibilityIdentifier("lernreise-schaden-reisebuch")
-                    } else { löschenKnopf }
+                    } else if let schaden, phase == .active, !verdeckt,
+                              sitzung?.gültig(für: profil) == true {
+                        switch schaden.schutz {
+                        case .anderesProfil:
+                            Text("Dieses Heft gehört zu einem anderen Bildprofil. Prüfe die gewählte Figur. Die Datei bleibt unverändert.")
+                                .accessibilityIdentifier("lernreise-anderes-profil")
+                        case .andereFassung:
+                            Text("Diese App kann das Heft nicht lesen. Öffne es mit der passenden App-Version. Setze das Profil dafür nicht zurück.")
+                                .accessibilityIdentifier("lernreise-andere-fassung")
+                        case .beschädigt:
+                            Text("Die Datei ist unvollständig oder ihre Prüfsumme stimmt nicht. Beim Zurücksetzen gehen die gespeicherten Schritte verloren.")
+                            löschenKnopf
+                        }
+                    }
                 }
             }
         }
@@ -1800,7 +1813,7 @@ struct LernreiseView: View {
         guard let ort = schreibort else { return }
         let erwartet: Reisespeicher.Lesestand
         let zweck: Buchauftrag.Zweck
-        if status == .beschädigt, let schaden, aktion == .löschen {
+        if status == .beschädigt, let schaden, schaden.schutz == .beschädigt, aktion == .löschen {
             erwartet = .beschädigt(schaden)
             zweck = .beschädigt
         } else {

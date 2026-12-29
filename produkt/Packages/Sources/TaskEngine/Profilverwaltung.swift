@@ -244,6 +244,12 @@ private struct Profilauftrag {
             _ = try vorhanden(ziel.deletingLastPathComponent(), typ: .typeDirectory)
             _ = try vorhanden(ziel, typ: .typeRegular)
         }
+        // Keine Vormerkung für fremde Daten. Vor dem eigentlichen Löschen
+        // und bei der Wiederaufnahme wird dieselbe Prüfung erneut ausgeführt.
+        let heft = basis.appendingPathComponent("Lernreise").appendingPathComponent(profil.rawValue + ".json")
+        if try vorhanden(heft, typ: .typeRegular),
+           let kennung = Reisespeicher.profilkennung(in: try Data(contentsOf: heft)),
+           kennung != profil.rawValue { throw Reisezeichen.Fehler.profil }
         let quellmarken = try [marke, migration].filter { try vorhanden($0, typ: .typeRegular) }
         guard let quelle = quellmarken.first else { return nil }
         let text = try String(contentsOf: quelle, encoding: .utf8)

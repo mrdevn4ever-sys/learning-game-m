@@ -57,6 +57,16 @@ public struct Stationsjournal: Equatable, Sendable {
         fileprivate var umgekehrt: Bool?
         public fileprivate(set) var nachAuswahl = false
 
+        /// Eine Rückkehr schreibt nur die tatsächlich gezeigte Fassung.
+        /// Damit bleibt ein begonnenes altes Heft für den bisherigen Leser lesbar.
+        public var frageAufruf: Schritt {
+            switch fassung {
+            case .erste: .zurFrage
+            case .zweite: .zurFrageV2
+            case .dritte, nil: .zurFrageV3
+            }
+        }
+
         public var fragestellung: String {
             switch fassung {
             case .dritte: station.kontrollfrage

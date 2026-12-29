@@ -45,9 +45,33 @@ public struct Reisespeicher: Sendable {
         return try encoder.encode(Hülle(daten: daten, summe: prüfsumme(daten)))
     }
 
+    public enum Schutz: Equatable, Sendable {
+        case anderesProfil, andereFassung, beschädigt
+    }
+
+    // Der Kopf lässt sich auch bei unbekannten neuen Schritten lesen.
+    private struct Kopf: Decodable { let profil: String }
+
+    static func profilkennung(in roh: Data) -> String? {
+        let decoder = JSONDecoder()
+        guard let hülle = try? decoder.decode(Hülle.self, from: roh) else { return nil }
+        return (try? decoder.decode(Kopf.self, from: hülle.daten))?.profil
+    }
+
+    /// Eine nicht verstandene Fassung kann intakt sein. Sie darf im
+    /// Reisebuch ebenso wenig zurückgesetzt werden wie ein fremdes Heft.
+    private func schutz(_ roh: Data) -> Schutz {
+        guard let hülle = try? JSONDecoder().decode(Hülle.self, from: roh) else {
+            return (try? JSONSerialization.jsonObject(with: roh)) == nil ? .beschädigt : .andereFassung
+        }
+        if let kennung = Self.profilkennung(in: roh), kennung != profil { return .anderesProfil }
+        return hülle.summe == prüfsumme(hülle.daten) ? .andereFassung : .beschädigt
+    }
+
     /// Nur der Speicher darf auf die beim Laden abgelehnten Bytes zugreifen.
     /// Sie werden weder in den Bericht übernommen noch zusätzlich abgelegt.
     public struct Schaden: Sendable {
+        public let schutz: Schutz
         fileprivate let datei: URL
         fileprivate let roh: Data
         fileprivate let sitzung: Heftsitzung
@@ -70,7 +94,7 @@ public struct Reisespeicher: Sendable {
         guard let roh = try bytes() else { return .bereit(Lernreise()) }
         do { return .bereit(try dekodieren(roh)) }
         catch Fehler.beschädigt {
-            return .beschädigt(Schaden(datei: datei, roh: roh, sitzung: sitzung))
+            return .beschädigt(Schaden(schutz: schutz(roh), datei: datei, roh: roh, sitzung: sitzung))
         }
     }
 
@@ -144,7 +168,7 @@ public struct Reisespeicher: Sendable {
             zweck = .zurücksetzen
             ursprung = sitzung
         case .beschädigt(let schaden):
-            guard schaden.datei == datei else { throw Fehler.geändert }
+            guard schaden.schutz == .beschädigt, schaden.datei == datei else { throw Fehler.geändert }
             vergleich = schaden.roh
             zweck = .beschädigt
             ursprung = schaden.sitzung
@@ -159,15 +183,15 @@ public struct Reisespeicher: Sendable {
     }
 
     /// Die aufrufende Ansicht verlangt eine Bestätigung. Bei Konflikten
-    /// bleibt ein neuerer Stand erhalten. nil gilt nur für unlesbare Inhalte.
+    /// bleibt ein neuerer Stand erhalten. nil gilt nur für einen erkannten Schaden.
     public func löschen(_ erwartet: Lernreise?) throws {
         let vergleich: Data?
         if let erwartet {
             vergleich = try kodieren(erwartet)
         } else {
-            vergleich = try bytes()
-            do { _ = try laden(); throw Fehler.geändert }
-            catch Fehler.beschädigt { }
+            guard case .beschädigt(let schaden) = try lesen(),
+                  schaden.schutz == .beschädigt else { throw Fehler.geändert }
+            vergleich = schaden.roh
         }
         try sitzung.ändern(beiKonflikt: Fehler.geändert, entwerten: true) {
             guard try bytes() == vergleich else { throw Fehler.geändert }
