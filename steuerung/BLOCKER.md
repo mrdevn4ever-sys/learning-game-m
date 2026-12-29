@@ -1,5 +1,15 @@
 # Blocker
 
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+[Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Lesefragen](../docs/lehrplan/nachfragen-cb7fd96.md) · [Messwerte](../docs/lehrplan/nachfragen-cb7fd96.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-cb7fd96.json)
+
+Die Lesefragen haben einen festgelegten Wortlaut. Die inhaltliche Prüfung der zwölf Klassen- und Kantonskombinationen, die Bedienung auf dem iPad und die Abnahme des Elternbereichs bleiben offen.
+
+Um 21:53 Uhr UTC liefen 4 Mac-Jobs und 15 warteten. 8 der 16 offenen iPad-Läufe hatten noch keine Jobs. Für cb7fd96 sind die beiden [Diagnosevorlagen](../docs/lehrplan/ipadfolgen-cb7fd96.json) auf feste Quellen, Leserechte und Befehle geprüft. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die [genauere Betriebsprobe für c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) ist einem älteren Stand zugeordnet.
+
+Die [drei offenen Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre bestehen fort. Eine externe Bindung des Kandidaten, alle vier geschützten Prüfungen und die unabhängigen Abnahmen stehen aus. Für den internen Build fehlen bestätigte Signierung und verarbeiteter Eintrag in App Store Connect. Keine Verteilung.
+
 ## Eigene Antworten und passende Hinweise · 29. Dezember 2026
 
 [Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](../docs/lehrplan/eingabehilfen-c9740dd.md) · [Messwerte](../docs/lehrplan/eingabehilfen-c9740dd.json) · [Apple-Prüfplan](../docs/lehrplan/ipadfolgen-c9740dd.json)

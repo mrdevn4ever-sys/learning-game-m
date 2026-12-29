@@ -1,5 +1,35 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+[Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Lesefragen](nachfragen-cb7fd96.md) · [Messwerte](nachfragen-cb7fd96.json) · [Prüfplan](ipadfolgen-cb7fd96.json)
+
+In der [Swift-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621505464/job/162836924735) bestanden 2’096 Pakettests. Die [separate Paketprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621613762/job/162837295672) prüft 360 feste Fragen für beide Kantone und alle sechs Klassen. Alle 4’320 Zuordnungen stimmten, je 1’440 pro Urteil. In 720 Fällen mit Zusatz blieb das feste Urteil aus. Weitere [7’856 Eingaben](eingabehilfen-cb7fd96.json), [10’248 Wechsel und 5’124 Pausen](ablagewechsel-cb7fd96.json) lieferten die erwarteten Ergebnisse. Die Prüfungen verwenden synthetische Fälle.
+
+Um 21:53 Uhr UTC liefen 4 Mac-Jobs und 15 warteten. 8 der 16 offenen iPad-Läufe hatten noch keine Jobs. Für cb7fd96 sind die beiden [Diagnosevorlagen](ipadfolgen-cb7fd96.json) auf feste Quellen, Leserechte und Befehle geprüft. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die [genauere Betriebsprobe für c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) ist einem älteren Stand zugeordnet.
+
+Die [drei offenen Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre bestehen fort. Eine externe Bindung des Kandidaten, alle vier geschützten Prüfungen und die unabhängigen Abnahmen stehen aus. Für den internen Build fehlen bestätigte Signierung und verarbeiteter Eintrag in App Store Connect. Keine Verteilung.
+
+## Stand der 13 Kriterien · cb7fd96
+
+Für den [Quellstand cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) gibt es folgende Teilnachweise. Jede Zeile enthält mindestens eine offene Prüfung. Aus der Zahl der erfolgreich getesteten Eingaben lässt sich kein prozentualer Fertigstellungsgrad ableiten.
+
+| Kriterium | Was belegt ist | Was offen ist |
+|---|---|---|
+| 1 · Lernangebote | [25 Ersatzkarten, 64 Fach- und Klassenfälle](auftragsabgleich-cb7fd96.json), davon 62 je Kanton. 1’281 Stationscodes pro Profil. [360 Lesefragen](nachfragen-cb7fd96.md) ergänzen 120 bestehende Karten. | Unabhängige Beurteilung von Tiefe, Anwendung und Wiederholung für jede geforderte Kompetenzstufe |
+| 2 · Rückmeldung | [35’868 Antworten](antwortbelege-cb7fd96.json) mit Urteil und Erklärung am Paket verglichen. Die beiden folgenden Hilfestufen wurden je 2’562-mal direkt empfohlen. | Alle tatsächlich angezeigten, ausgegebenen und vorgelesenen Begründungen einschliesslich der offenen praktischen Arbeit |
+| 3 · Aussagegrenzen | In 7’686 Fällen blieb die verfrühte, leere oder unbekannte Eingabe ohne Wertung. Bei 720 veränderten Lesefragen gab es kein festes Texturteil. Auch alle 2’562 Kombinationen aus beiden Antworten blieben im gesonderten Vergleich offen. | Unabhängige Prüfung mehrdeutiger oder widersprüchlicher Eingaben und fehlender Beobachtungen auf allen Wegen |
+| 4 · Pflichtprüfungen | [Herkunft](erhaltung-cb7fd96.json), [Dateibereiche](spannen-cb7fd96.json) und getrennte Entwicklungsprüfungen | Externe Bindung des Kandidaten, alle vier geschützten Prüfungen und Aufhebung der Integrationssperre über das vorgesehene Verfahren |
+| 5 · Fehlerquoten | [7’856 synthetische Eingaben](eingabehilfen-cb7fd96.json) mit 2’637 passenden, 2’604 abweichenden und 2’615 offenen Ergebnissen. Alle drei Gruppen wie erwartet. [4’320 Quellenfragen](nachfragen-cb7fd96.json) mit 1’440 Treffern pro Urteil. Keine Hochrechnung. | Positive, negative und nicht entscheidbare Fälle jeder zentralen Aussage, beide Fehlerarten und festgelegte Grenzen |
+| 6 · Darstellung | [Elf Testgruppen](ipadfolgen-cb7fd96.json) und Auswertung nachgebildeter Ergebnisse geprüft | Unabhängiger Bildschirmabgleich am Kandidaten und Abweisung gezielter Änderungen |
+| 7 · Handschrift | Öffentliche Strichproben mit künstlichen Eingaben in der Entwicklungsprüfung | Verdeckte Testgruppen und statistische Grenzen je Gruppe einschliesslich der nativen Messung |
+| 8 · Zugänglichkeit | Quelltexte und Zuordnung der Sprachstücke im Paket geprüft | [VoiceOver, Fokusfolge, Schriftgrösse, Sprachwechsel und Unterbrechungen](geraetecheck.md) auf allen Lernwegen und ohne offene Auditfehler |
+| 9 · Daten | [10’248 Versionswechsel, 5’124 erhaltene Pausen und 48 Profilprüfungen](ablagewechsel-cb7fd96.json) an synthetischen Heften | Offline-Start, Update, Wiederherstellung, Löschung, Schlüsselbund und Schutz bei gesperrtem Gerät am iPad |
+| 10 · Kinderbereich | [Datenwege](../datenschutz/lernreise.md) und [Rechteverzeichnis](../rechteverzeichnis.md) vorhanden | Prüfung der geänderten Texte, der Datenflüsse, des Elternbereichs und der Vorgaben für Kinder |
+| 11 · Unabhängiges Urteil | [Bisherige Befunde](../red-team-register.md) bleiben nachlesbar. | Unabhängiger Abschluss ohne offene hohe oder kritische Befunde für diesen Stand |
+| 12 · Belegstatus | [8’430 Feldbezüge](antwortbelege-cb7fd96.json) und [27’966 Swift-Textstellen](swifttexte-cb7fd96.json) mit offenen Eignungsfragen. Die Verzeichnisse überschneiden sich. | Jede sichtbare, gesprochene und exportierte Aussage mit ihrem zulässigen Geltungsbereich abgleichen |
+| 13 · Interner Build | Werkzeugprüfungen mit künstlichen Daten | Signiertes Archiv, Export und bestätigte Verarbeitung mit passender Versions- und Buildnummer in App Store Connect |
+
 ## Eigene Antworten und passende Hinweise · 29. Dezember 2026
 
 [Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](eingabehilfen-c9740dd.md) · [Messwerte](eingabehilfen-c9740dd.json) · [Apple-Prüfplan](ipadfolgen-c9740dd.json)

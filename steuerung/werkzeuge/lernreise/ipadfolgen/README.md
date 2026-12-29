@@ -1,14 +1,14 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-[Stand c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-c9740dd.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52618086462/job/162825255628)
+[Stand cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-cb7fd96.json) · [Prüfung der Zuordnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52622064545/job/162838826199)
 
-Das gebundene Inventar enthält 2’081 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
+Das Inventar enthält 2’096 Pakettests, 54 native Tests und 244 Bedienungstests. Die 298 Apple-Fälle sind an diesem Stand noch auszuführen. Die Prüfung der elf Gruppen benutzt nachgebildete Ergebnisse.
 
 Die bisherigen Gruppen eins bis neun enthalten weiterhin je 24 Bedienungstests. Die 249 historischen Zuordnungen werden unverändert verglichen. Vier Aufgaben betreffen «Hand», «Insel», «Spiel» und «Stern». Damit die Grenze von 24 gewahrt bleibt, erhalten die beiden letzten Gruppen je 14 Bedienungstests und vier native Tests. Gruppe zehn enthält die ersten 14 Einträge von NACHRICHTEN und die Tonproben. Gruppe elf enthält die übrigen zehn, die vier Schreibweisen und die Eröffnungstests. Der Vergleich weist eine Verschiebung auch dann ab, wenn die Gesamtzahl stimmt.
 
-In Gruppe fünf prüft die Mathematikaufgabe zusätzlich die wiederholte Eingabe, die Bearbeitung und das Schliessen des Hinweises bei der Auswahl. Die Prüfsumme dieser Gruppe hat sich geändert. Die übrigen zehn Gruppen behalten ihre bisherigen Summen.
+Der Mars-Test in Gruppe neun wählt jetzt eine Frage zur Reisedauer, prüft den fehlenden Beleg und kehrt zum Thema zurück. Die Prüfsumme der Gruppe hat sich geändert. Bei den zehn anderen Gruppen entspricht sie weiterhin dem Stand c9740dd.
 
-Bei der Abfrage um 21:32 Uhr UTC waren 15 frühere iPad-Aufträge offen. 3 Mac-Jobs liefen, 15 warteten und 7 Aufträge hatten noch keine Jobs. Für c9740dd ist die gezielte [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) mit zusätzlicher Zuordnung der fehlgeschlagenen Schritte eingereiht. Die elf Gruppen sind als Vorlage geprüft. Damit sich die offenen Aufträge nicht weiter häufen, wurde kein weiterer vollständiger iPad-Lauf gestartet.
+Um 21:53 Uhr UTC liefen 4 Mac-Jobs und 15 warteten. 8 der 16 offenen iPad-Läufe hatten noch keine Jobs. Für cb7fd96 sind die beiden [Diagnosevorlagen](../../../../docs/lehrplan/ipadfolgen-cb7fd96.json) auf feste Quellen, Leserechte und Befehle geprüft. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die [genauere Betriebsprobe für c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) ist einem älteren Stand zugeordnet.
 
 ## Offene Aufträge
 

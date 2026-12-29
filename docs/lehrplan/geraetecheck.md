@@ -2,6 +2,19 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+[Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Lesefragen](nachfragen-cb7fd96.md) · [Messwerte](nachfragen-cb7fd96.json) · [Prüfplan](ipadfolgen-cb7fd96.json)
+
+Alle Schritte sind am iPad offen. Den Ablauf jeweils mit grosser Schrift, hoher Kontraststufe, VoiceOver und ohne Stift wiederholen. Aus der reinen Ausführung der Pakettests folgt kein Ergebnis für die Bedienung.
+
+1. Im Flugmodus **Mars** aufrufen, die Quelle öffnen und die Aussagen prüfen. Nach der Rückkehr aus dem Lesefenster **Dauert eine Reise zum Mars genau sieben Monate?** wählen. Die Antwort nennt die fehlende Reisezeit. **Warum?** zeigt den vollständigen Beleg zur Oxidation. **Zur Erklärung des Themas** und danach der Wechsel zu Saturn dürfen keine Marsfrage übernehmen.
+2. Jeweils **Hat die Schweiz 26 Kantone?**, **Hat die Schweiz 24 Kantone?** und **Hat die Schweiz 27 Kantone?** eingeben. Bei 27 darf keine der beiden hinterlegten Textantworten erscheinen. Lesefenster, Sprachausgabe, Anschlussfrage und Fokus beim Zurückkehren getrennt prüfen.
+3. Vom Hausblatt die Marsfrage suchen. **Zum Blatt** muss zum passenden Ergebnis führen. Anschliessend mit einer unbekannten Frage und einem mehrdeutigen Suchwort wiederholen. Nach einer Auftragsänderung darf kein altes Ergebnis angesprungen werden.
+4. Bei einer eigenen Textaufgabe einen Weg anfangen, eine Hilfe öffnen und den Weg übernehmen. Den Auftrag ändern, kurz löschen und wieder gleich eingeben. Übernahme erst nach Wahl. Prüfen, ob Hilfe, Zahlen und Zuordnung wieder stimmen. Eigene Notiz und Skizze dürfen sich dabei nicht ändern.
+5. Mit einem verworfenen Vorschlag, einem zweiten Profil, nach einer Unterbrechung im Hintergrund und nach dem Speichern wiederholen. Das Angebot darf nach diesen Schritten nicht mehr erscheinen. Bei einem Hilferuf darf die aktuelle Suche keine normale Antwort zeigen.
+6. In Klasse 6 das Wort **Morgen** mit und ohne Artikel auf Englisch und Französisch suchen. Genau die gewählte Bedeutung vorlesen. Bei **Ich verstehe nicht.** die Verbindung zur aktiven Erklärung und beim ausdrücklichen Übersetzungswunsch den Wechsel zur Sprachkarte prüfen.
+
 ## Eigene Antworten und passende Hinweise · 29. Dezember 2026
 
 [Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](eingabehilfen-c9740dd.md) · [Messwerte](eingabehilfen-c9740dd.json) · [Apple-Prüfplan](ipadfolgen-c9740dd.json)

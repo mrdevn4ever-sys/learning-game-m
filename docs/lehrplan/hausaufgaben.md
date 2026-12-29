@@ -1,5 +1,13 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+Wer eine eigene Textaufgabe bearbeitet und den Auftrag ändert, kann den bisherigen Rechenweg wieder wählen. Dafür muss der Auftrag wieder genau gleich lauten. Schon ein zusätzliches Leerzeichen sperrt die Übernahme. Ein kurzer leerer Auftrag beim Korrigieren ist erlaubt. Eine fremde Aufgabe erhält den Rechenweg auch dann nicht automatisch, wenn die Zahlen gleich sind.
+
+**Meinen Rechenweg wieder aufs Blatt nehmen** erscheint erst beim passenden Auftrag im selben Blatt und Bildprofil. Der Vorschlag wird beim Wechsel des Profils, im Hintergrund, beim Schliessen, bei einem Speicherversuch und beim Verwerfen entfernt. Das Kind kann den aktuellen Text und seine Skizze weiterbearbeiten. Hilferufe haben auch dann Vorrang, wenn sich ein früherer Themenverweis nicht mehr öffnen lässt.
+
+Bei **Dauert eine Reise zum Mars genau sieben Monate?** führt die Themensuche zur [Lesefrage](nachfragen-cb7fd96.md). Der Text zur Farbe nennt keine Reisedauer. Das Kind kann im Missionsbericht Start und Ankunft vergleichen. **Zum Blatt** führt zurück zum Suchergebnis. Die Eingabe im Auftrag und das Speichern des Blatts bleiben eigene Schritte.
+
 ## Den eigenen Weg wiederfinden · 3a5cb7c
 
 Nach **Aufs Blatt übernehmen** führt die Liste zu **Textaufgabe fortsetzen**. Für den nächsten Start das Blatt speichern und über das gleiche Bildprofil wieder öffnen. Die Skizze öffnet sich beim Entwurf. Ihr Rahmen folgt der Grösse der Zeichenfläche. Wer den Stift nicht nutzen möchte, kann **Mein erster Weg** ausfüllen.

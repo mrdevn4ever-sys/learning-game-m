@@ -385,3 +385,7 @@ Die 296 Hilfetexte und acht Beschreibungen der Schreibweise in [Stand 89340b5](h
 ## Sechs weitere Fachgruppen · 29. Dezember 2026
 
 Für [Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) wurden zu 828 bestehenden Kontrollfragen je eine Denkfrage und ein zweiter Lösungsweg mit KI erarbeitet und redaktionell gegengelesen. Die [36 Fachhefte](lehrplan/fachfragen.md) verwenden die vorhandenen Fragen, Vorschläge, Erklärungen und Titel. Die Lehrplanverweise kommen aus den beiden kantonalen Registern. Es wurden keine neuen Lehrbuchtexte, Abbildungen oder Aufnahmen übernommen. Fachliche Abnahme und Rechteprüfung bleiben offen.
+
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+Für [Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) wurden [360 Fragen und 120 Vorschläge zum Nachprüfen](lehrplan/nachfragen.tsv) mit KI auf Grundlage der bestehenden [Lesetexte und Quellenfassungen](lehrplan/quellenfragen.tsv) formuliert. Jede Kennung verweist auf die bisherige Karte. Die Erläuterungen zur Suche, zu zwei Wortbedeutungen und zur Wiederwahl des Rechenwegs sind ebenfalls neue App-Texte. Das Symbol für die Textsuche verwendet den vorhandenen Systemnamen. Es wurden keine neuen Aufnahmen, fremden Lehrmittel, externen Dienste oder Bilddateien eingebunden. Redaktionelle Fachprüfung und unabhängige Rechteprüfung bleiben offen.

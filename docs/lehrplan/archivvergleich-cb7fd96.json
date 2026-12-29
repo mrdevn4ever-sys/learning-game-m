@@ -1,0 +1,22 @@
+{
+  "produkt": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
+  "werkzeug": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
+  "alt": "c9b592598ed822718c3f5cb14006d948d3906296",
+  "belegeAlt": "8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621505464/job/162836924376",
+  "hefte": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52622064545/job/162838826199",
+  "vorher": "123c6fd7e88fd055b4840f7354563a7e6f6300129dfdaa619e6a40c7a2eb4389",
+  "jetzt": "c6b10b87f2093c2fc8b7c33fff8faa7da26d187847d9e0e796e74bc72e4130ff",
+  "codes": [
+    "BS.1.A.1.2c",
+    "D.3.B.1.a",
+    "FS1F.6.B.1.a",
+    "FS2E.6.C.1.c",
+    "MA.1.B.1.f",
+    "MU.1.B.1.2b",
+    "NMG.6.1.c",
+    "NMG.9.3.g"
+  ],
+  "profile": 14,
+  "freigabe": false
+}

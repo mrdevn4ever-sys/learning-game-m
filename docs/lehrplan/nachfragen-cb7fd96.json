@@ -1,0 +1,37 @@
+{
+  "schema": "chnobel-nachfragen-1",
+  "produkt": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
+  "werkzeuge": "e7e1b4649fe588fe18579898185d40267c17f5f6",
+  "workflow": "c88149da2e38d1c21237c676de788de2ce34e702",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621613762",
+  "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621613762/job/162837295672",
+  "ende": "2026-12-29T21:57:43Z",
+  "messung": {
+    "abgewiesen": 720,
+    "beispiele": [],
+    "belegt": 1440,
+    "faelle": 4320,
+    "fehler": 0,
+    "fragen": 360,
+    "karten": 120,
+    "mutationen": 720,
+    "offen": 1440,
+    "profile": 12,
+    "widerspricht": 1440
+  },
+  "fragenSHA256": "021c6fe599809c105c1fde9ef03caf1cdd9c6cf948f956263d341a0845bce77d",
+  "aussagenSHA256": "0eb94fe6cef4c8bcf7cb74f980294891febd839377769156acfe40a7f914c35f",
+  "verknüpfungSHA256": "ad784588e1e182b23e31fef16e2f60718712c1fedd1ae959553ac50010d6b1de",
+  "lokalerAbgleich": {
+    "vertauschteFolgen": 600,
+    "fremdeFelder": 600,
+    "fehlendOderDoppelt": 2,
+    "abgewiesen": 1202
+  },
+  "grenzen": [
+    "Die Referenzfragen und das Programm beruhen auf derselben Redaktion. Die Zuordnung prüft keine externen Tatsachen.",
+    "Die drei Urteile beziehen sich auf die Lesetexte in Chnobel. Fragen und Vorschläge sind für alle zwölf Kombinationen identisch.",
+    "Zusatzeingaben nur in LU 1 und BE 6. Geprüft ist das Ausbleiben eines festen Texturteils. Eine Themenauswahl bleibt möglich.",
+    "Keine Prüfung am iPad oder mit Kindern."
+  ]
+}

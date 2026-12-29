@@ -2,6 +2,12 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
+
+Die [Lesefragen](../lehrplan/nachfragen-cb7fd96.md) und Antworten sind im Paket enthalten. Ein Treffer hält die vorformulierte Frage, das zugeordnete Urteil und den Text der Karte. Die Suche speichert dabei keinen Verlauf und ruft die angegebene Internetadresse nicht ab. Wer eine Frage selbst in den Auftrag schreibt und das Hausblatt speichert, speichert diesen Auftrag weiterhin mit dem Blatt. Die Leistung des Kindes wird aus dem Aufruf der Karte nicht abgeleitet.
+
+Beim Ändern einer eigenen Textaufgabe kann die geöffnete Ansicht den ursprünglichen Auftrag, den Sachweg, Kanton, Bildprofil und die Blattkennung vorübergehend im Arbeitsspeicher halten. Die Zuordnung verwendet die Klasse im Sachweg. Dieser Vorschlag ist kein zusätzliches Datenfeld in der Ablage. Er enthält keine Kopie der separaten Skizze oder der beiden freien Textfelder für die Lösung. Das Blatt selbst behält seine bisherigen Speicherregeln. Ein Verwerfen oder der Beginn eines Speicherversuchs entfernt den Vorschlag. Die Ansicht verwirft ihn auch beim Wechsel des Profils und im Hintergrund. Die [Prüfung am Gerät](../lehrplan/geraetecheck.md) bleibt offen.
+
 ## Eigene Antworten und passende Hinweise · 29. Dezember 2026
 
 Die [Eingabehinweise](../lehrplan/eingabehilfen-c9740dd.md) erscheinen an der Station, ohne den eingegebenen Text zu wiederholen. Bei einer offenen Eingabe wird keine Abgabe gesendet. Die sichtbare Eingabe bleibt bis zum Bearbeiten oder Verlassen verfügbar. Bestätigte Antworten verwenden die vorhandenen Kennungen für die passende Antwort, die bekannte Gegenantwort, die Zahlengruppe oder eine weitere Formulierung. Der zusätzliche Hinweis und die Nummer für die Fokusbewegung gehören zum Bildschirmzustand.
