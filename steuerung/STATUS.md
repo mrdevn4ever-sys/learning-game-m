@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Hörproben, Hausaufgaben, Gestaltung und Musik am 29. Dezember 2026
+
+[Produkt b745cf1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b745cf1b85ccec4c727fa4eb7f7c27fb80853f87) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-b745cf1.md)
+
+- [16 Nachrichten mit 36 Angaben](../docs/lehrplan/hoerproben.md) auf Englisch und Französisch. Nach einer eigenen Antwort kann das Kind fehlende Angaben einzeln mit dem Original vergleichen. Ein zweiter Versuch ändert den ersten Vergleich nicht. Beim Öffnen der Übung bleibt der Entwurf erhalten.
+- Im [Hausblatt](../docs/lehrplan/fragehilfe.md) bleiben Lösungstitel zu 50 Aussagen verdeckt. [Gestalten und Technik](../docs/lehrplan/geraetecheck.md) unterscheiden ein leeres Blatt, geöffnete Hilfen und die Lage der Hülle. Die Musikhilfe trennt Weiterzählen und Pausen. Die Wort- und Satzwiederholung unterscheidet unsichere Uhrzeiten von einer leeren Auswahl.
+- [1’810 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465180094/job/162303328770), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. [Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465194777/job/162303376523) und [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465815035/job/162305421493) gehören zum selben Quellstand. [280 Apple-Fälle](../docs/lehrplan/ipadfolgen-b745cf1.json) sind registriert. Für die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52466099688) stehen Ergebnisse aus.
+- Die fachliche Tiefe für beide Kantone, drei frühere Quellprüfungen, die unabhängige Abnahme und die interne Apple-Verarbeitung bleiben offen. [Sperren und Prüflücken](BLOCKER.md).
+
 ## Antwortvergleich, Modulzeiten und Wortkarten am 29. Dezember 2026
 
 [Produkt 0f41d51](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-0f41d51.md)

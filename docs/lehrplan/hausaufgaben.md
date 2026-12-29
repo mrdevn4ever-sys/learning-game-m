@@ -1,5 +1,9 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
+## Selbst entscheiden, bevor die Lösung sichtbar wird · b745cf1
+
+Bei allen [50 Aussageproben](fragehilfe.md) nennt der Einstieg aus dem Hausblatt das Fach und den Weg zur Prüfung. Der verräterische Lektionstitel bleibt auch nach erneuter Wahl verdeckt. Bei «Ist half past six am Morgen halb sieben ?» führt der Abstand vor dem Fragezeichen nicht mehr aus der Unterrichtsfrage heraus. Auf die drei Felder verteilte Hinweise wie «Hilf» und «mir!» werden gemeinsam betrachtet. Die [Bildschirmprüfung](geraetecheck.md) mit der Frage zur weissen Deckfarbe steht noch aus.
+
 ## Schutz beim Begründen und Hilfe beim Rechnen · 4584ce0
 
 Bei «Eine Meinung begründen» werden Meinung, Grund, Beispiel und Einwand nach jeder angenommenen Änderung einzeln und als Lesetext geprüft. «Hilf» im ersten und «mir» im zweiten Feld lösen gemeinsam einen Hinweis aus. Auch wenn in einem anderen Feld Kontaktdaten stehen, geht der Hilferuf vor. Das Kind kann die Eingabe ändern oder beide Entwürfe löschen. Die Vorlesetaste für den Hinweis spricht nur dessen festen Text.

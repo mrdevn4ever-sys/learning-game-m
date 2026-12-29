@@ -836,3 +836,22 @@ Zusätzlich in Hoch- und Querformat mit grosser Schrift, VoiceOver und Schalters
 ## Wortkarten und Zeitwechsel · 0f41d51
 
 Die [acht Hörbeispiele](wortvergleich.md) jeweils in beiden Richtungen und mit fehlender Stimme prüfen. Zuerst ausschliesslich «???» eingeben. Der Vergleich muss gesperrt bleiben. Die Karte darf dadurch keinen neuen Termin erhalten. Danach einen echten Versuch machen. Bei «Où» und «Ou» die Buchstabiertasten ohne Blick auf den Bildschirm unterscheiden. Im [Modultest](modultransfer.md) die vier Fälle des Zeitwechsels mit einer kontrollierten Testuhr und einem künstlichen Profil prüfen. Keine Uhr an einem produktiv genutzten Gerät verstellen. Diese Prüfungen sind noch offen.
+
+## Hörprobe, Hausblatt und Ateliers · b745cf1
+
+[Aufteilung der 280 Fälle](ipadfolgen-b745cf1.json) · [Arbeitsgrundlage mit den 36 Stellen](hoerproben.md) · [Angeforderte Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52466099688)
+
+Die folgenden Geräteprüfungen sind offen. Mit einem künstlichen Profil und ohne personenbezogene Aufnahmen durchführen. Die Testnamen der zehnten Gruppe sind [im Plan](../../steuerung/werkzeuge/lernreise/ipadfolgen/plan.py) gebunden. In beiden Grössenklassen und bei grosser Schrift Bedienung, Wortlaut, Fokus, Tonbeginn und Abbrüche getrennt protokollieren.
+
+| Aufgabe | Gegenprobe und erwartete Beobachtung |
+|---|---|
+| Klasse 3, Luzern, Englisch | Über das Lernmaterial «rote Tasche» eingeben. Das Buch fehlt. Erst das rote Buch wählen und danach korrigieren. Jetzt muss die Tasche an der Reihe sein. Die Übung schliessen und genau den ursprünglichen Text mit dem bisherigen Ergebnis vorfinden. Das auch im Vollbild, nach Drehen und nach interaktivem Schliessen prüfen. |
+| Getrennter Einstieg über das Heft | Ersten Vergleich mit Lesefassung, zwei Hilfen und Muster festhalten. Nach der Korrektur in der Detailprobe den Eintrag erneut prüfen. Freitext und zusätzliche Wahlfolge dürfen dort nicht erscheinen. Ohne Heft muss die Anzeige auf das Üben ohne Eintrag hinweisen. |
+| Bestellung und Treffpunkt | Mit Standardstimmen die Korrektur von 30 auf 13 Brötchen sowie eine Einladung ohne Gruppengrösse prüfen. Original, Hilfetaste, Wahl und anschliessenden Ausschnitt einzeln auslösen. Bei fehlender Stimme muss weiterhin der passende Text erreichbar sein. Ohne tatsächlichen Tonstart darf keine gehörte Nachricht behauptet werden. |
+| Wechsel der Nachricht | Erst nur Satzzeichen eingeben. Der Erstvergleich bleibt frei. Dann eine echte Antwort prüfen und die zweite Nachricht öffnen. Eingabe, Hilfe, Tonstatus und Muster der ersten dürfen nicht übernommen werden. |
+| Weg und Abfahrt | Bei «Park, Bibliothek» die Zwischenstation zuerst klären. Bei «8.14 Uhr, Gleis 3» die Zeit prüfen. Nach der Klärung darf der Einstiegstipp zur bereits erledigten Stelle nicht erneut erscheinen. |
+| Hausaufgaben und Wortkarte | Die Mischfrage aus Klasse 2 mit Leerzeichen vor dem Fragezeichen stellen. Das Suchergebnis darf das Aufhellen nicht vorwegnehmen. Bei der Wortkarte nur Fragezeichen eingeben. Direktes Nachschauen muss weiterhin möglich sein. |
+| Gestalten und Technik | Leeres Blatt prüfen, einen Stempel setzen, Radierer wählen und rückgängig machen. Anschliessend direkt neu stempeln. Beim Umschlag die zweite Karte bei geschlossenem oberen Rand und danach den Halt der Karte beim Umdrehen unterscheiden. |
+| Musik | Bei MU.6.B.1.c vier, zwei, eins, eins weiterzählen. Bei MU.6.A.1.1f «ta» über zwei Felder halten. Die App gibt die Einsätze wieder. Anweisungen, eigene Variante und Rückmeldung mit VoiceOver abhören. Eine tatsächliche Pause in einer anderen Aufgabe muss weiterhin «Pause» heissen. |
+
+Die vier neuen Tonfälle prüfen erzeugte, voneinander verschiedene PCM-Daten für Bestellung, Einladung, Buchstabieren und musikalische Anweisungen. Lautsprecher, Verständlichkeit, Gleichzeitigkeit, Stummschaltung, Systemlautstärke und hörbares Ende benötigen eigene Beobachtungen. Die Prüfungen der Verteilung verwenden nachgebildete Xcode-Ergebnisse.

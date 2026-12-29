@@ -1,5 +1,15 @@
 # Klangraster auf dem iPad
 
+## Einsätze, Notendauer und Silben · b745cf1
+
+[Produktstand](abnahme.md) · [Gegenprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465815035/job/162305421493) · [Prüfprogramm](../../steuerung/werkzeuge/lernreise/klang/Klangprobe.swift) · [Offene Geräteproben](geraetecheck.md)
+
+Die App spielt in zwei Aufgaben nur die Anfänge. Im Raster **E---G-DC** zu MU.6.B.1.c dauert E vier Schritte, G zwei, D und C je einen. Beim Sprechen von **EFD-G-CE** zu MU.6.A.1.1f bilden die Zweiergruppen «ti-ti», «ta», «ta», «ti-ti». Wer bei einem Strich weiterzählt, soll in diesen Aufgaben keine neue Note beginnen. Die Erklärung zur eigenen Variante spricht ebenfalls vom Einsatz. Bei den übrigen Rastern bleiben die tatsächlichen Pausen als Pausen bezeichnet.
+
+Die Prüfung vergleicht jede der 5’120 Einzeländerungen mit und ohne Aufgabenbezug. Für die zwei fest zugeordneten Motive entstehen 40 Änderungen, bei denen ein Strich eingesetzt oder ersetzt wird. Bei allen 40 müssen die Erklärungen die Richtung der Änderung nennen und eine falsche Pausenansage vermeiden. Ohne den besonderen Auftrag gelten weiter die bisherigen Prüfungen der Pausen. In allen 256 Kurzvergleichen bleiben die Folgen, die Lage der ersten Änderung und beide erzeugten Tonspuren mit und ohne Auftrag identisch. Die zusätzliche Registerprüfung verwirft 2’048 Gegenbeispiele.
+
+## Frühere Ausführungen
+
 [Produkt 3fe424a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3fe424a53d7d58b7dfd8d2f439cdc749107f36ed) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52277432887/job/161669040505) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112) · [Prüfmatrix](abnahme.md)
 
 ## Was sich für Kinder ändert

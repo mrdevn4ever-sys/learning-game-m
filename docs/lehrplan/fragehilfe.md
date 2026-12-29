@@ -1,6 +1,10 @@
 # Offline nachfragen und vergleichen
 
-## Von der Kinderfrage zur eigenen Wahl · 0f41d51
+## Von der Kinderfrage zur eigenen Wahl · b745cf1
+
+Auch im Hausblatt beginnt die Prüfung einer Aussage mit einer neutralen Bezeichnung. Bei «Was passiert, wenn ich weisse Deckfarbe in Blau mische ?» darf der Lektionstitel die Antwort nicht vorwegnehmen. Das gilt auch bei erneuter Wahl und nach einem Zeilenumbruch vor dem Fragezeichen. Beim Wechsel zu einem anderen Auftrag entfällt die bisherige Themenwahl. Die [Prüfung der 50 Lektionen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verwendet Kurzfrage, Aussage und «Stimmt das?».
+
+Der [Hinweis im Hausblatt](../../produkt/Packages/Tests/TaskEngineTests/HausblattTests.swift) reagiert zum Beispiel auch, wenn «Ich», «brauche» und «Hilfe» auf drei Felder verteilt sind. «Hilf mir bei Brüchen» bleibt eine Unterrichtsfrage. Die Beispiele belegen einzelne erkannte Formulierungen. Sie erlauben keine Zusicherung, dass jeder Hilferuf oder jede private Angabe erkannt wird.
 
 Unter **Im Lernmaterial suchen** zum Beispiel «Reimen sich Haus und Hand?» eingeben. Die Fragehilfe zeigt die zu prüfende Aussage sowie die Kennung der Lernseite. Unter **Aussage prüfen und Tipp holen** kann das Kind die Aussage anhören, zunächst selbst entscheiden, eine Hilfe holen oder seine Wahl ändern. **Meine Wahl prüfen** macht die Erklärung sichtbar. Bei der weiteren Frage bleibt die Beispielantwort verdeckt, bis das Kind sie aufruft.
 
@@ -17,7 +21,7 @@ Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind 
 
 ### Kurzfragen nach Lektion
 
-Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/b745cf1b85ccec4c727fa4eb7f7c27fb80853f87/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
 
 | Lektion | Eingabe |
 |---|---|

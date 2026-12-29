@@ -16,6 +16,8 @@ Der [Zustandstest](../../produkt/Packages/Tests/TaskEngineTests/ForscherfallTest
 
 ## Nachrichten in zwei Fremdsprachen
 
+Nach der ersten Eingabe führt **Angaben einzeln prüfen** zu einer [Hörübung mit Originalstellen](hoerproben.md). Über das Lernmaterial bleibt der Vergleich in der aktuellen Runde. Beim Einstieg mit Heft erhält das Heft die erste Beobachtung je Nachricht. Der zusätzliche Versuch verändert sie nicht. Beim Wechsel zur zweiten Nachricht verschwinden Text, geöffnete Hilfen und Muster der ersten.
+
 Im [Nachrichtenbestand](../../produkt/inhalte/lernreise/sprachmittlung-v1.json) gibt es acht Paare mit je zwei unterschiedlichen Mitteilungen. Die neue Nachricht verändert Angaben und Situation. Jedes Profil enthält sechs Paare, denn die zweite Fremdsprache beginnt erst in der 5. Klasse.
 
 | Klasse | Englisch | Französisch |
