@@ -383,7 +383,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
+        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
         }
     }
 
@@ -393,8 +393,38 @@ struct LernreiseView: View {
         ändern(aktion)
     }
 
+    private func fallseite(_ code: String, schliessen: @escaping () -> Void,
+                           senden: @escaping (Lernreise.Aktion) -> Void) -> some View {
+        NavigationStack {
+            Group {
+                if let s = Lernstation.finden(code) {
+                    Fallseite(s: s, heft: heft, bereit: status == .bereit && phase == .active && !beschäftigt,
+                              senden: senden)
+                }
+            }
+            .navigationTitle("Neuer Fall").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen", action: schliessen).disabled(beschäftigt)
+                        .accessibilityIdentifier("fall-schliessen")
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if status != .bereit {
+                    Text("Öffne die Lernreise erneut und prüfe deinen Stand.").padding().background(.regularMaterial)
+                }
+            }
+        }
+        .privacySensitive()
+        .interactiveDismissDisabled(beschäftigt)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
     @ViewBuilder private func wiederaufnahme(_ stelle: Weiterstelle) -> some View {
         switch stelle.weg {
+        case .fallprobe(let id):
+            fallseite(id.code, schliessen: { einstieg = nil }) { senden($0, aus: stelle) }
         case .denk(let id):
             DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) { k, aktion in
                 senden(.denkV1(k, aktion), aus: stelle)
@@ -574,7 +604,7 @@ struct LernreiseView: View {
         case .modul, .modulpause:
             if let aktion = heft.modulaktion(p, jetzt: jetzt) { ändern(aktion) }
         case .atelier(let z): lernstart = .atelier(z)
-        case .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg, .tag, .anwendung: wiederholung = p
+        case .fallprobe, .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg, .tag, .anwendung: wiederholung = p
         }
     }
 
@@ -586,6 +616,8 @@ struct LernreiseView: View {
 
     @ViewBuilder private func wiederholen(_ p: Wiederblick.Punkt) -> some View {
         switch p.weg {
+        case .fallprobe(let code):
+            fallseite(code, schliessen: { wiederholung = nil }) { schritt($0, für: p) }
         case .denk(let id):
             DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit, start: id) { k, aktion in
                 schritt(.denkV1(k, aktion), für: p)

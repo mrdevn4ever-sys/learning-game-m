@@ -216,8 +216,9 @@ struct StationsplusTests {
                     for s in Lernstation.angebot(ort, klasse, fach: fach) {
                         gesamt += 1
                         let nr = ID(s.code, ort, 1)
-                        let mit = h.übungen(s, von: nr, führen: true)
-                        let allein = h.übungen(s, von: nr, führen: false)
+                        // Bestehende Wege vollständig und unabhängig vom neuen Fall prüfen.
+                        let mit = h.übungen(s, von: nr, führen: true).filter { $0.weg != .fallprobe }
+                        let allein = h.übungen(s, von: nr, führen: false).filter { $0.weg != .fallprobe }
                         var soll = Set<String>()
                         if fach == .deutsch || fach == .mathematik { soll.insert("paar") }
                         if fach == .franzoesisch || fach == .englisch {

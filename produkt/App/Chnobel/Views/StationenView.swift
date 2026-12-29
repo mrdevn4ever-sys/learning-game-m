@@ -1748,6 +1748,9 @@ private struct Zusatzblatt: View {
 
     @ViewBuilder private var inhalt: some View {
         switch aktuellerWeg {
+        case .fallprobe:
+            Fallseite(s: s, heft: heft, bereit: bereit, senden: senden)
+                .navigationTitle("Neuer Fall").toolbar { rückweg }
         case .paar:
             if let paar = s.aufgabenpaar {
                 AufgabenpaarView(s: s, inhalt: paar, journal: s.fach == .deutsch ? heft.deutschjournal : heft.mathejournal,
@@ -2114,5 +2117,152 @@ private struct WortwechselView: View {
                 }
             }
         }.padding(.vertical, 6)
+    }
+}
+
+@MainActor
+struct Fallseite: View {
+    let s: Lernstation
+    let heft: Lernreise
+    let bereit: Bool
+    let senden: (Lernreise.Aktion) -> Void
+
+    @State private var auswahl: Int?
+    @State private var abgabe: Fallheft.ID?
+    @State private var nachlesen = false
+    @AccessibilityFocusState private var fokus: Bereich?
+    private enum Bereich: Hashable { case frage, hinweis, vergleich }
+
+    private var k: Reisekanton { heft.kanton }
+    private var blatt: Fallheft.Blatt? { heft.fallheft.blatt(k, s.code) }
+    private var beleg: Fallheft.Beleg? { heft.fallheft.letzter(k, s.code) }
+
+    var body: some View {
+        ScrollViewReader { sprung in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Label(s.titel, systemImage: "lightbulb").font(.headline)
+                    if let b = blatt {
+                        lösen(b)
+                    } else if let f = Fallprobe.finden(s.code) {
+                        if let e = beleg, abgabe == e.blatt.id || nachlesen {
+                            vergleich(e)
+                        } else {
+                            Text(f.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("fall-frage")
+                            Zielton(text: f.frage, fach: .deutsch, freigegeben: true, kennung: "fall-startton") {}
+                            Text("Überlege zuerst selbst. Dann kannst du zwei Ideen vergleichen.")
+                        }
+                        Button {
+                            guard bereit, blatt == nil else { return }
+                            auswahl = nil
+                            nachlesen = false
+                            abgabe = nil
+                            senden(.fallprobeV1(heft.fallheft.nächste(k, s.code), .beginnen(vertauscht: Bool.random())))
+                        } label: {
+                            Label(beleg == nil ? "Ideen zeigen" : "Noch einmal lösen", systemImage: "arrow.right.circle")
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }.buttonStyle(.borderedProminent).accessibilityIdentifier("fall-start")
+                        if beleg != nil && abgabe == nil && !nachlesen {
+                            Button("Letzten Vergleich lesen") { nachlesen = true }
+                                .frame(minHeight: 44).accessibilityIdentifier("fall-nachlesen")
+                        }
+                    }
+                }
+                .frame(maxWidth: 660, alignment: .leading).padding().frame(maxWidth: .infinity)
+            }
+            .onChange(of: blatt?.id) { _, id in
+                let ziel: Bereich = id == nil ? .vergleich : .frage
+                sprung.scrollTo(ziel, anchor: .top)
+                fokus = ziel
+            }
+            .onChange(of: blatt?.hilfen) { _, n in
+                guard let n, n > 0 else { return }
+                sprung.scrollTo(Bereich.hinweis, anchor: .center)
+                fokus = .hinweis
+            }
+        }
+        .disabled(!bereit)
+        .privacySensitive()
+    }
+
+    @ViewBuilder private func lösen(_ b: Fallheft.Blatt) -> some View {
+        Text(b.aufgabe.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($fokus, equals: .frage).id(Bereich.frage)
+            .accessibilityIdentifier("fall-frage")
+        Lesefenster(text: b.aufgabe.frage, fach: .deutsch, ort: "fall-lesen")
+        Zielton(text: b.vorlesen, fach: .deutsch, freigegeben: true, kennung: "fall-ton") {}
+            .id("fall-audio-\(b.hilfen)")
+        ForEach(0..<2, id: \.self) { i in
+            Button {
+                guard bereit else { return }
+                auswahl = i
+            } label: {
+                HStack(alignment: .firstTextBaseline) {
+                    Image(systemName: auswahl == i ? "checkmark.circle.fill" : "circle")
+                        .accessibilityHidden(true)
+                    Text((i == 0 ? "A. " : "B. ") + b.antworten[i])
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                }.frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityAddTraits(auswahl == i ? .isSelected : [])
+            .accessibilityIdentifier("fall-wahl-\(i)")
+        }
+        if b.hilfen > 0 {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(b.hinweise.enumerated()), id: \.offset) { nummer, text in
+                    Label(text, systemImage: nummer == 0 ? "lightbulb" : "book")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }.padding().background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .accessibilityElement(children: .combine)
+                .accessibilityFocused($fokus, equals: .hinweis).id(Bereich.hinweis)
+                .accessibilityIdentifier("fall-hinweis")
+        }
+        if b.hilfen < 2 {
+            Button(b.hilfen == 0 ? "Gib mir einen Tipp" : "Zeig mir das Wissen dazu") {
+                guard bereit else { return }
+                senden(.fallprobeV1(b.id, .hilfe(b.hilfen + 1)))
+            }.frame(minHeight: 44).accessibilityIdentifier("fall-hilfe")
+        }
+        Text("Die Wahl wird erst beim Prüfen gespeichert.").font(.callout)
+        Button {
+            guard bereit, let i = auswahl else { return }
+            abgabe = b.id
+            senden(.fallprobeV1(b.id, .prüfen(i)))
+        } label: {
+            Text("Wahl prüfen").frame(maxWidth: .infinity, minHeight: 44)
+        }.buttonStyle(.borderedProminent).disabled(auswahl == nil).accessibilityIdentifier("fall-pruefen")
+    }
+
+    @ViewBuilder private func vergleich(_ e: Fallheft.Beleg) -> some View {
+        Label(e.titel, systemImage: e.passt ? "checkmark.circle" : "arrow.left.arrow.right")
+            .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($fokus, equals: .vergleich).id(Bereich.vergleich)
+            .accessibilityIdentifier("fall-vergleich")
+        Text(e.blatt.aufgabe.frage).font(.headline)
+        Text("Deine Wahl").font(.headline)
+        Text(e.antwort).accessibilityIdentifier("fall-deine-wahl")
+        if !e.passt {
+            Text("Passender ist").font(.headline)
+            Text(e.blatt.aufgabe.passend)
+        }
+        Text(e.blatt.aufgabe.erklärung).padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityIdentifier("fall-erklaerung")
+        Zielton(text: e.blatt.aufgabe.frage + "\n" + e.vergleich, fach: .deutsch,
+                freigegeben: true, kennung: "fall-vergleichston") {}
+        Lesefenster(text: e.vergleich, fach: .deutsch, ort: "fall-grund")
+        if !e.selbständig {
+            Text("Probiere es aus").font(.headline)
+            Text(s.auftrag)
+        }
+        if let ab = e.ab {
+            Text("Wiederholen ab \(Date(timeIntervalSince1970: TimeInterval(ab)), style: .date)")
+        } else {
+            Text("Die Gerätezeit ist unklar. Du kannst auch ohne Termin weiterüben.")
+        }
     }
 }

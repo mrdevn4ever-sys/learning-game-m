@@ -5,6 +5,7 @@ public struct Wiederblick: Equatable, Sendable {
         case lektion(String), karte(String), kurz(String)
         case denk(Denkkennung)
         case atelier(Atelierplan.Ziel), tag(String), anwendung(String, Zielweg.Teil)
+        case fallprobe(String)
         case station(String), paar(String), forschen(String)
         case jahr(Jahresmappe.Kennung)
         case modul(String), modulpause(Int), übungsweg(String)
@@ -33,6 +34,7 @@ public struct Wiederblick: Equatable, Sendable {
             case .lektion(let id): kennung = "lektion-" + id
             case .karte(let id): kennung = "karte-" + id
             case .kurz(let id): kennung = "kurz-" + id
+            case .fallprobe(let code): kennung = "fallprobe-" + code
             case .station(let code): kennung = "station-" + code
             case .paar(let code): kennung = "paar-" + code
             case .forschen(let id): kennung = "forschen-" + id
@@ -208,6 +210,16 @@ public struct Wiederblick: Equatable, Sendable {
             guard h.forschen.letzter(k, f.id)?.id == b.id else { continue }
             switch h.forschen.stand(k, f.id, jetzt: jetzt) {
             case .fällig: aufnehmen(f.fach, f.titel, "Forscherfall", .forschen(f.id), bezug: [b.id.nummer])
+            case .zeitUnklar: unsicher = true
+            default: break
+            }
+        }
+        for b in h.fallheft.belege.reversed() where b.blatt.id.kanton == k {
+            let id = b.blatt.id
+            guard h.fallheft.letzter(k, id.code)?.blatt.id == id, let s = Lernstation.finden(id.code),
+                  s.klasse == klasse, s.passt(in: k) else { continue }
+            switch h.fallheft.stand(k, id.code, jetzt: jetzt) {
+            case .fällig: aufnehmen(s.fach, s.begriff ?? s.titel, "Fall noch einmal lösen", .fallprobe(s.code), bezug: [id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
             }

@@ -66,6 +66,7 @@ public struct Lernreise: Equatable, Sendable {
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
         case atelierV1(Atelierplan.Ziel, Atelierplan.Zug)
         case denkV1(Denkkennung, Denkaktion)
+        case fallprobeV1(Fallheft.ID, Fallheft.Zug)
         case stationV1(Stationsjournal.Kennung, Stationsjournal.Schritt)
         case legewegV1(Legeweg.Aktion)
         case ausflugV1(Reisekanton, Int, Int, Ausflug.Schritt)
@@ -113,6 +114,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var mathejournal = Mathejournal()
     public private(set) var atelier = Atelierplan()
     public private(set) var denkbuch = Denkbuch()
+    public private(set) var fallheft = Fallheft()
     public private(set) var stationen = Stationsjournal()
     public private(set) var pausen = [Runde]()
     public private(set) var legeweg: Legeweg?
@@ -235,6 +237,11 @@ public struct Lernreise: Equatable, Sendable {
         case .denkV1(let id, let aktion):
             guard runde == nil, kanton.rawValue == id.ort, stufe == id.klasse,
                   denkbuch.anwenden(id, aktion, zeit: zeit) else { return false }
+        case .fallprobeV1(let id, let zug):
+            guard runde == nil, kanton == id.kanton, let s = Lernstation.finden(id.code),
+                  s.klasse == stufe, s.passt(in: kanton), fächer.contains(s.fach),
+                  stationen.letzter(kanton, id.code) != nil,
+                  fallheft.anwenden(id, zug, zeit: zeit) else { return false }
         case .stationV1(let id, let schritt):
             guard runde == nil, stationen.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
@@ -426,6 +433,7 @@ public struct Lernreise: Equatable, Sendable {
         zieljournal.gerätezeit(zeit)
         deutschjournal.gerätezeit(zeit)
         mathejournal.gerätezeit(zeit)
+        fallheft.gerätezeit(zeit)
         stationen.gerätezeit(zeit)
         forschen.gerätezeit(zeit)
         sprache.gerätezeit(zeit)

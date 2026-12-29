@@ -1,8 +1,8 @@
 /// Eine eigene Aufgabe aus dem Katalog. Kein Umdeuten der Stationsantwort
-/// als Ergebnis der Zusatzaufgabe. Es werden keine neuen Daten gespeichert.
+/// als Ergebnis der Zusatzaufgabe. Jeder Weg nutzt sein eigenes Journal.
 public struct Stationsplus: Identifiable, Sendable, Equatable {
     public enum Weg: Equatable, Sendable {
-        case paar, wort(Sprachjournal.Richtung), satz, spur(String), kurz(String)
+        case fallprobe, paar, wort(Sprachjournal.Richtung), satz, spur(String), kurz(String)
     }
     public let von: Stationsjournal.Kennung
     public let weg: Weg
@@ -11,6 +11,7 @@ public struct Stationsplus: Identifiable, Sendable, Equatable {
 
     public var kennung: String {
         switch weg {
+        case .fallprobe: "fallprobe"
         case .paar: "paar"
         case .wort(let r): "wort-" + r.rawValue
         case .satz: "satz"
@@ -81,6 +82,11 @@ extension Lernreise {
         for w in Tagesweg.zurStation(s.code, ort: kanton) where w.station == s && w.frage.klasse == stufe {
             let offen = freiheft.letztes(w.id, ort: kanton)?.fertig == false
             frei.append(ziel(.kurz(w.id), "Kurzaufgabe · " + w.frage.titel, w.verbindung, offen))
+        }
+        if Fallprobe.finden(s.code) != nil {
+            let offen = fallheft.blatt(kanton, s.code) != nil
+            geführt.append(ziel(.fallprobe, "Neuer Fall · " + (s.begriff ?? s.titel),
+                                 "Entscheide in einer anderen Situation und vergleiche deine Wahl.", offen))
         }
         let alle = führen ? geführt + frei : frei + geführt
         return alle.filter(\.begonnen) + alle.filter { !$0.begonnen }

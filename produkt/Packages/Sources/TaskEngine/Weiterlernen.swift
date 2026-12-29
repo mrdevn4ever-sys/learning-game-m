@@ -16,6 +16,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case forschen(Forscherjournal.Kennung)
         case deutschpaar(Paarjournal.Kennung)
         case mathepaar(Mathejournal.Kennung)
+        case fallprobe(Fallheft.ID)
         case station(Stationsjournal.Kennung, Reisefach)
         case labor(String, Int)
     }
@@ -50,6 +51,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case .forschen(let k): "forschen-\(kanton.rawValue)-\(k.fallID)-\(k.nummer)"
         case .deutschpaar(let k): "deutschpaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .mathepaar(let k): "mathepaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
+        case .fallprobe(let k): "fallprobe-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .station(let k, _): "station-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .labor(let id, let n): "labor-\(kanton.rawValue)-\(id)-\(n)"
         }
@@ -66,6 +68,7 @@ enum Unterbruch: Hashable, Sendable {
     case forschen(Reisekanton, String)
     case deutschpaar(Reisekanton, String)
     case mathepaar(Reisekanton, String)
+    case fallprobe(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
 }
 
@@ -146,6 +149,12 @@ extension Lernreise {
             else { text = "Du kannst die Aufgabe jetzt ausprobieren." }
             unterbrüche[key] = stelle(.denk(id), "Noch einmal anders · " + g.titel,
                                         "Aufgabe \(id.schritt + 1) von 3. " + text)
+        case .fallprobeV1(let id, _):
+            unterbrüche[.fallprobe(kanton, id.code)] = fallheft.blatt(kanton, id.code).map {
+                let thema = Lernstation.finden(id.code)?.begriff ?? id.code
+                let text = $0.hilfen == 0 ? "Die Frage ist noch offen." : "Deine Hilfe ist noch da."
+                return stelle(.fallprobe($0.id), "Neuer Fall · " + thema, text)
+            }
         case .stationV1(let id, _):
             unterbrüche[.station(kanton, id.code)] = stationsstelle(id)
         case .medienlaborV1(let id, let nr, _):
