@@ -43,6 +43,14 @@ public extension Stationsjournal {
         public let grund: String
         public let auftrag: String
         public var text: String { [grund, auftrag].joined(separator: " ") }
+
+        public func weitereHilfe(_ hilfe: Fragehilfe) -> String {
+            switch weg {
+            case .hinweis: return hilfe.schritt
+            case .ersterSchritt: return hilfe.impuls
+            default: return hilfe.impuls + " " + hilfe.schritt
+            }
+        }
     }
 
     /// Ein gespeicherter Versuch ist nur veränderbar, solange er der letzte
@@ -56,19 +64,39 @@ public extension Stationsjournal {
         guard b.arbeitsblatt == nil else { return nil }
         let s = b.blatt.station
         let alt = belege.last { $0.id.kanton == id.kanton && $0.id.code == id.code && $0.id.nummer < id.nummer }
+        if let hilfe = b.fragehilfe, b.blatt.fragtAktuell {
+            if let alt, !alt.passt, alt.blatt.fragestellung == b.blatt.fragestellung {
+                let davor = belege.last { $0.id.kanton == id.kanton && $0.id.code == id.code && $0.id.nummer < alt.id.nummer }
+                if let davor, !davor.passt, davor.blatt.fragestellung == b.blatt.fragestellung {
+                    return Lernschritt(weg: .beispiel,
+                        grund: "Du hast es mehrmals versucht. Erkläre die Lösung jemandem in deinen Worten. Was entscheidet zwischen den beiden Antworten?",
+                        auftrag: hilfe.vergleich)
+                }
+                let gleich: Bool
+                if case .wahl(let a) = alt.eingabe, case .wahl(let z) = b.eingabe {
+                    gleich = alt.blatt.antworten[a] == b.blatt.antworten[z]
+                } else { gleich = false }
+                return Lernschritt(weg: .ersterSchritt,
+                    grund: gleich ? "Du hast zweimal dieselbe Antwort gewählt. Probiere diesen Weg."
+                        : "Die letzten beiden Antworten passten noch nicht. Probiere diesen Weg.",
+                    auftrag: hilfe.schritt)
+            }
+            return Lernschritt(weg: .hinweis, grund: hilfe.bezug, auftrag: hilfe.impuls)
+        }
         if !b.passt {
+            // Gespeicherte Erstfassungen behalten die ursprüngliche Lernidee.
             if alt?.passt == false {
                 return Lernschritt(weg: .beispiel,
-                    grund: "Bei den letzten beiden Versuchen wich die Antwort ab. Erkläre das Beispiel Schritt für Schritt.",
+                    grund: "Rückblick auf den ersten Auftrag. Erkläre das frühere Beispiel Schritt für Schritt.",
                     auftrag: s.beispiel)
             }
             if b.eingabe == .zahl(.anderer) {
                 return Lernschritt(weg: .ersterSchritt,
-                    grund: "Die Zahl liegt ausserhalb der beiden Antwortmöglichkeiten. Prüfe, welche Grösse gesucht ist.",
+                    grund: "Rückblick auf den ersten Auftrag. Prüfe dort den ersten Schritt.",
                     auftrag: s.schritt)
             }
             return Lernschritt(weg: .hinweis,
-                grund: "Die Antwort weicht vom Vergleich ab. Suche mit diesem Tipp nach dem Unterschied.",
+                grund: "Dieser Tipp gehört zum ersten Auftrag. Vergleiche ihn mit der Kontrollfrage.",
                 auftrag: s.tipp)
         }
         if let weg = b.eigenerWeg, weg.fertig, weg.form == .offen {
@@ -185,5 +213,80 @@ extension Stationsjournal.Beleg {
         if let weg = ersterWeg, weg.hilfen > 0 || weg.form == .offen { return true }
         if let angabe = zweite.angabe { return angabe != .passt }
         return false
+    }
+}
+
+public extension Stationsjournal {
+    /// Hilfe für die tatsächlich abgegebene Kontrollfrage. Der erste Auftrag
+    /// und die zweite Aufgabe haben jeweils ihre eigenen Angaben und Hilfen.
+    struct Fragehilfe: Equatable, Sendable {
+        public let impuls, schritt: String
+        public let bezug: String
+        public let vergleich: String
+    }
+}
+
+public extension Stationsjournal.Beleg {
+    var fragehilfe: Stationsjournal.Fragehilfe? {
+        guard !passt, arbeitsblatt == nil else { return nil }
+        let s = blatt.station
+        let bezug: String
+        switch eingabe {
+        case .zahl(.anderer):
+            bezug = "Deine Zahl hat einen anderen Wert als beide Vorschläge. Prüfe zuerst, was du zählen oder messen sollst."
+        case .zahl(.gegenwert):
+            bezug = "Deine Zahl hat denselben Wert wie der andere Vorschlag."
+        case .wort:
+            bezug = s.bruchfrage ? "Dein Bruch hat den Wert des anderen Vorschlags."
+                : "Deine Eingabe passt zum anderen Vorschlag."
+        case .wahl:
+            bezug = "Vergleiche deine Wahl mit der Frage."
+        default: return nil
+        }
+        let (impuls, schritt) = s.denkanstoss(zur: blatt.fragestellung)
+        return .init(impuls: impuls, schritt: schritt, bezug: bezug, vergleich: grund)
+    }
+
+    /// Die Selbsteinschätzung zur neuen Situation bleibt auch dann sichtbar,
+    /// wenn für die Kontrollfrage noch eine andere Empfehlung gilt.
+    var zweiteHilfe: String? {
+        guard !passt, arbeitsblatt == nil else { return nil }
+        let s = blatt.station
+        switch (erneuterWeg?.vergleich ?? zweite).angabe {
+        case .unsicher: return "Du bist bei der zweiten Aufgabe noch unsicher. " + s.hilfenZumWechsel[0]
+        case .üben: return "Du möchtest die zweite Aufgabe üben. " + s.hilfenZumWechsel[1]
+        case .offen: return "Die zweite Aufgabe ist noch offen. Zeichne deine Idee oder erkläre sie laut."
+        default: return nil
+        }
+    }
+}
+
+extension Lernstation {
+    func denkanstoss(zur wortlaut: String) -> (String, String) {
+        if fach == .mathematik, let h = Self.rechenhilfen[code], h.gehört(zu: self, frage: wortlaut) {
+            return (h.impuls, h.schritt)
+        }
+        switch fach {
+        case .mathematik:
+            return ("Was ist gesucht?", "Zeichne die Angaben aus der Frage auf. Prüfe die beiden Vorschläge an deiner Zeichnung.")
+        case .deutsch where code.hasPrefix("D.4.") || code.hasPrefix("D.5."):
+            return ("Welche Stelle ist in den beiden Antworten anders?", "Zeige auf den Unterschied. Lies die Frage noch einmal. Auf welches Merkmal kommt es an?")
+        case .deutsch:
+            return ("Welches Wort in der Frage hilft dir beim Entscheiden?", "Sag die Frage mit eigenen Worten. Nenne für jede Antwort eine Stelle, die dafür oder dagegen spricht.")
+        case .englisch, .franzoesisch:
+            return ("Welche Wörter unterscheiden die beiden Antworten?", "Erkläre die Frage auf Deutsch. Vergleiche zuerst die Bedeutung und dann den genauen Wortlaut der Antworten.")
+        case .informatik:
+            return ("Welche Angabe brauchst du für deine Entscheidung?", "Prüfe beide Vorschläge einzeln. Zeige bei jedem, was nach der Regel oder Angabe in der Frage geschieht.")
+        case .nmg:
+            return ("Was kannst du aus der Frage sicher wissen?", "Zeige die passende Beobachtung oder Angabe. Was müsstest du bei der anderen Antwort noch wissen?")
+        case .musik:
+            return ("Auf welches Zeichen oder welchen Klang kommt es an?", "Vergleiche die Beispiele in Gedanken. Zeige den Unterschied mit dem Finger oder beschreibe ihn.")
+        case .sport:
+            return ("Welche Bewegung oder Regel steht in der Frage?", "Bleib am Platz. Zeichne eine Spielfigur und erkläre mit ihr, welcher Vorschlag zur Frage passt.")
+        case .gestalten, .technik:
+            return ("Welches Merkmal ist gefragt?", "Zeichne beide Ideen auf Papier. Kreise die Stelle ein, an der du den Unterschied erkennst.")
+        default:
+            return ("Was ist hier gefragt?", "Erkläre für jeden Vorschlag, welche Angabe dazu passt oder ihm widerspricht.")
+        }
     }
 }

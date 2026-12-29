@@ -718,6 +718,7 @@ private struct Stationsblatt: View {
     @State private var wahl: Int?
     @State private var unklar = false
     @State private var ideeOffen = false
+    @State private var frageVertieft = false
     @State private var archivVergleich = false
     @State private var rückblickGewählt = false
     @State private var eingestiegen = Int64(Date().timeIntervalSince1970)
@@ -739,7 +740,7 @@ private struct Stationsblatt: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case start, klang, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee }
+    private enum Ort: Hashable { case start, klang, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee, vertiefen, fragehilfe }
     private var s: Lernstation { blatt.station }
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
@@ -747,12 +748,19 @@ private struct Stationsblatt: View {
         if beleg == nil, let mathe = blatt.mathematischerLesetext { return mathe }
         var teile = [s.titel]
         if let beleg {
-            teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärung, s.wechsel]
+            teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärung]
+            let plan = journal.nächsterSchritt(beleg.id)
+            if let plan, let hilfe = beleg.fragehilfe {
+                teile.append(plan.text)
+                if frageVertieft { teile.append(plan.weitereHilfe(hilfe)) }
+            }
+            teile.append(s.wechsel)
             if zeigen {
                 teile.append(s.pruefen)
                 teile += beleg.einschätzungen
+                if let rat = beleg.zweiteHilfe { teile.append(rat) }
             }
-            if let plan = journal.nächsterSchritt(beleg.id) { teile.append(plan.text) }
+            if beleg.passt, let plan { teile.append(plan.text) }
             if let angebot { teile.append(angebot.text) }
             if let erster = wege.first { teile += [erster.taste, erster.hinweis] }
         } else if blatt.prüft {
@@ -790,6 +798,7 @@ private struct Stationsblatt: View {
             if phase != .active {
                 anhalten()
                 ideeOffen = false
+                frageVertieft = false
                 if phase == .background { neuerEntwurf() }
             }
         }
@@ -802,12 +811,14 @@ private struct Stationsblatt: View {
             rasterSpur = nil
         }
         .onChange(of: übt) {
-            if übt { anhalten(); schreibt = false; schreibtEntwurf = false }
+            if übt { anhalten(); frageVertieft = false; schreibt = false; schreibtEntwurf = false }
         }
         .onChange(of: nurSichern) {
             if nurSichern { anhalten(); schreibt = false; schreibtEntwurf = false }
         }
-        .onDisappear { anhalten(); neuerEntwurf() }
+        .onChange(of: blatt.id) { frageVertieft = false }
+        .onChange(of: beleg?.arbeitsblatt != nil) { frageVertieft = false }
+        .onDisappear { anhalten(); frageVertieft = false; neuerEntwurf() }
     }
 
     // Die ganze frühere Seite einschliesslich ihrer Vorleseaufträge
@@ -973,6 +984,11 @@ private struct Stationsblatt: View {
                 gehe(blatt.auswahl ? .auswahl : .frage, proxy)
             }
             .onChange(of: beleg != nil) { gehe(.start, proxy) }
+            .onChange(of: frageVertieft) {
+                if phase == .active && !nurSichern && !übt && beleg?.fragehilfe != nil {
+                    gehe(frageVertieft ? .fragehilfe : .vertiefen, proxy)
+                }
+            }
             .onChange(of: ideeOffen) {
                 if phase == .active && !nurSichern && beleg != nil { gehe(ideeOffen ? .idee : .einstieg, proxy) }
             }
@@ -1177,13 +1193,32 @@ private struct Stationsblatt: View {
 
     private func lernschritt(_ plan: Stationsjournal.Lernschritt, _ b: Stationsjournal.Beleg) -> some View {
         VStack(alignment: .leading, spacing: 9) {
-            Label("Dein nächster Schritt", systemImage: "signpost.right")
+            Label(b.passt ? "Dein nächster Schritt" : "Hilfe zur Kontrollfrage", systemImage: "signpost.right")
                 .font(.headline).accessibilityAddTraits(.isHeader)
             Text(plan.grund).accessibilityIdentifier("station-weg-grund")
             if plan.auftrag != s.wechsel {
                 Text(plan.auftrag).font(.body.bold()).accessibilityIdentifier("station-weg-auftrag")
             }
             if s.fremdsprache { nachhören("Nächster Schritt", plan.text) }
+            if let hilfe = b.fragehilfe {
+                Button {
+                    anhalten()
+                    frageVertieft.toggle()
+                } label: {
+                    Label(frageVertieft ? "Hilfe zuklappen" : "Noch eine Hilfe zur Frage",
+                          systemImage: frageVertieft ? "chevron.up" : "lightbulb")
+                        .frame(minHeight: 44)
+                }
+                .id(Ort.vertiefen).accessibilityFocused($fokus, equals: .vertiefen)
+                .accessibilityIdentifier("station-fragehilfe")
+                if frageVertieft {
+                    let text = plan.weitereHilfe(hilfe)
+                    Text(text).fixedSize(horizontal: false, vertical: true)
+                        .id(Ort.fragehilfe).accessibilityFocused($fokus, equals: .fragehilfe)
+                        .accessibilityIdentifier("station-fragehilfe-weg")
+                    if s.fremdsprache { nachhören("Weitere Hilfe", text) }
+                }
+            }
             if journal.istAktuell(b.id) {
                 TimelineView(.periodic(from: .now, by: 60)) { zeit in
                     termin(b.id, jetzt: Int64(zeit.date.timeIntervalSince1970))
@@ -1260,6 +1295,9 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if !b.passt, let plan = journal.nächsterSchritt(b.id) {
+            lernschritt(plan, b)
+        }
         if let werk = b.blatt.werk {
             Text("Getrennt davon · deine Mappe").font(.headline)
             Text(werk.bericht).accessibilityIdentifier("werk-bericht")
@@ -1330,6 +1368,11 @@ private struct Stationsblatt: View {
             } else {
                 einschätzung(b)
             }
+            if let rat = b.zweiteHilfe {
+                Label(rat, systemImage: "lightbulb")
+                    .accessibilityIdentifier("station-wechselhilfe")
+                if s.fremdsprache { nachhören("Hilfe zur zweiten Aufgabe", rat) }
+            }
             if let erneut = b.erneuterWeg {
                 Text(erneut.bericht).accessibilityIdentifier("station-erneut-bericht")
             }
@@ -1352,7 +1395,7 @@ private struct Stationsblatt: View {
                 }
             }
         }
-        if let plan = journal.nächsterSchritt(b.id) {
+        if b.passt, let plan = journal.nächsterSchritt(b.id) {
             lernschritt(plan, b)
         }
         if let angebot {

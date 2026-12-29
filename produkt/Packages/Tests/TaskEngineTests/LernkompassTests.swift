@@ -504,4 +504,65 @@ struct LernkompassTests {
         #expect(ohneKarte.count == 27 && ohneSchreibprobe.count == 10)
         #expect(ohneSchreibprobe == Set(Aussageprobe.katalog.keys.filter { $0.hasSuffix("-zusatz") }))
     }
+
+    @Test func neuereAbgabenBestimmenDenWegAuchBeiGleicherOderRuecklaeufigerUhr() throws {
+        for jetzt in [t, t - 80, Int64(0)] {
+            var h = Lernreise()
+            let k = try runde(&h, .fachrunde(.informatik), um: t, falsch: true)
+            let erste = try #require(h.verlauf.first)
+            let wortlaut = erste.karte.antworten[erste.wahl]
+            try #require(h.anwenden(.lektionscheckV1(.luzern, 1, 0, k.id, .erklären, 0), zeit: t) == true)
+            func einstieg(_ buch: Lernreise) throws -> Lektionsweg {
+                let thema = try #require(Lernkompass(heft: buch, jetzt: t).themen.first { $0.id == k.id })
+                return try #require(Lektionsweg(thema: thema, heft: buch.lektionen))
+            }
+            let alt = try einstieg(h)
+            #expect(alt.einstieg == .selbst)
+            try #require(h.anwenden(.kompass(k.id), zeit: jetzt) == true)
+            let karte = try #require(h.runde?.karte)
+            let i = try #require(karte.antworten.firstIndex(of: wortlaut))
+            for a in [Lernreise.Aktion.wählen(i), .prüfen, .weiter, .beenden] {
+                try #require(h.anwenden(a, zeit: jetzt) == true)
+            }
+            let folge = try einstieg(h)
+            #expect(folge.einstieg == .verstehen && folge.grund.contains("zweimal"))
+            #expect(h.verfügbar(folge) && !h.verfügbar(alt))
+            #expect(h.lektionen.letzter(.luzern, k.id)?.angabe == .erklären)
+            var kopie = Lernreise()
+            for s in h.schritte { try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true) }
+            #expect(try einstieg(kopie) == folge)
+            try #require(h.anwenden(.lektionscheckV1(.luzern, 1, 1, k.id, .schritt, 1), zeit: jetzt) == true)
+            let neu = try einstieg(h)
+            #expect(neu.einstieg == .mitmachen && !h.verfügbar(folge) && h.verfügbar(neu))
+        }
+    }
+
+    @Test func bestaetigungNachPauseZaehltAuchNachZwischenzeitlicherAngabe() throws {
+        for k in Reisekanton.allCases {
+            var h = Lernreise()
+            if k != h.kanton { try #require(h.anwenden(.profil(k, 1), zeit: t) == true) }
+            let id = "modul-v1-B-ma-1-doppelt"
+            let ziel = "ma-1-differenz"
+            let start = Lernreise.Aktion.modultestV1(.mathematik, [id])
+            try #require(h.anwenden(start, zeit: t) == true)
+            let r = try #require(h.runde)
+            let karte = try #require(r.karte)
+            try #require(h.anwenden(.wählen((karte.richtig + 1) % 3), zeit: t) == true)
+            try #require(h.anwenden(.beenden, zeit: t) == true)
+            try #require(h.anwenden(.lektionscheckV1(k, 1, 0, ziel, .erklären, 0), zeit: t) == true)
+            #expect(h.modulLernwege.isEmpty)
+            for a in [Lernreise.Aktion.fortsetzen(r.nummer), .prüfen, .weiter, .beenden] {
+                try #require(h.anwenden(a, zeit: t) == true)
+            }
+            let w = try #require(h.modulLernwege.first)
+            #expect(w.lektion.id == ziel && w.einstieg == .mitmachen && h.verfügbar(w))
+            #expect(h.verlauf.last?.lektionsstand == 1)
+            try #require(h.anwenden(.lektionscheckV1(k, 1, 1, ziel, .beispiel, 2), zeit: t) == true)
+            let neu = try #require(h.modulLernwege.first)
+            #expect(neu.einstieg == .verstehen && h.verfügbar(neu) && !h.verfügbar(w))
+            try runde(&h, start, um: t, tipp: true)
+            let hilfe = try #require(h.modulLernwege.first)
+            #expect(hilfe.einstieg == .selbst && hilfe.grund.contains("Tipp") && !h.verfügbar(neu))
+        }
+    }
 }

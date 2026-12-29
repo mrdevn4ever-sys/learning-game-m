@@ -13,6 +13,9 @@ public struct Lernreise: Equatable, Sendable {
         public let zeit: Int64
         // Beim Abspielen abgeleitet. Im Journal steht weiterhin nur der Schritt.
         fileprivate(set) var anzeigeSchritt = 0
+        // Anzahl der bis zur Abgabe bestätigten Lektionschecks. Auch nach einer
+        // Pause zählt die Reihenfolge im Heft, nicht die Uhrzeit der Anzeige.
+        fileprivate(set) var lektionsstand = 0
         public var passt: Bool { wahl == karte.richtig }
     }
 
@@ -414,7 +417,8 @@ public struct Lernreise: Equatable, Sendable {
                     guard let wahl = aktuell.wahl else { return false }
                     let antwort = Antwort(karte: karte, kanton: kanton, wahl: wahl, mitTipp: aktuell.tipp,
                                           tonAngefordert: aktuell.ton, kartenstimme: aktuell.kartenstimme,
-                                          zeit: zeit, anzeigeSchritt: aktuell.anzeigeSchritt)
+                                          zeit: zeit, anzeigeSchritt: aktuell.anzeigeSchritt,
+                                          lektionsstand: lektionen.revision)
                     aktuell.antworten.append(antwort)
                     verlauf.append(antwort)
                 default: return false

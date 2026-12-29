@@ -59,6 +59,8 @@ public struct Stationsjournal: Equatable, Sendable {
             neueFrage == true ? station.kontrollfrage : station.frage
         }
 
+        var fragtAktuell: Bool { neueFrage == true }
+
         private var vertauscht: Bool {
             umgekehrt ?? id.nummer.isMultiple(of: 2)
         }
@@ -122,11 +124,11 @@ public struct Stationsjournal: Equatable, Sendable {
 
         var vergleichstipp: String? {
             guard !passt else { return nil }
+            if blatt.neueFrage == true {
+                return "Zeige in der Frage, woran du die passende Antwort erkennst."
+            }
             if eingabe == .zahl(.anderer) {
                 return "Lies noch einmal, welche Zahl gesucht ist. Prüfe auch die Eingabe und die Einheit."
-            }
-            if blatt.neueFrage == true && !blatt.auswahl {
-                return "Vergleiche deine Eingabe mit dem Beispiel. An welcher Stelle unterscheiden sich die beiden Wege?"
             }
             return "Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel."
         }

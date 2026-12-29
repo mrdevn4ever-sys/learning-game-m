@@ -359,8 +359,11 @@ public struct Lektionsweg: Equatable, Sendable {
         abschnitt = ziel
         quelle = thema?.letzte ?? modul
         let check = heft.wiedereinstieg(seite, kanton: kanton, klasse: seite.stufe)
+        // Die laufende Nummer der ersten Angabe nach einer Abgabe ist genau
+        // deren Lektionsstand. Die Kennung auch bei älteren Angaben behalten,
+        // damit eine inzwischen ersetzte Empfehlung nicht geöffnet werden kann.
         angabe = check?.id
-        if let e = check {
+        if let e = check, e.id >= (quelle?.lektionsstand ?? 0) {
             einstieg = e.angabe.einstieg
             grund = "Deine letzte Angabe zu dieser Seite war «" + e.angabe.text + "»"
         } else if let thema {

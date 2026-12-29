@@ -152,4 +152,100 @@ struct StationswegTests {
         #expect(h.stationen.nächsterSchritt(id)?.weg == .beispiel)
         #expect(h.stationen.termin(.luzern, code, jetzt: 100) == 86_500)
     }
+
+    @Test func rechenhilfenSindAnDieGenaueFrageGebunden() throws {
+        let liste = Lernstation.liste(.mathematik)
+        #expect(liste.count == 181 && Lernstation.rechenhilfen.count == liste.count)
+        var texte = Set<String>()
+        for s in liste {
+            let hilfe = try #require(Lernstation.rechenhilfen[s.code])
+            #expect(hilfe.gehört(zu: s, frage: s.kontrollfrage))
+            #expect(!hilfe.gehört(zu: s, frage: s.kontrollfrage + "!"))
+            for text in [hilfe.impuls, hilfe.schritt] {
+                #expect(![s.tipp, s.schritt, s.beispiel, s.pruefen, s.antwortgrund].contains(text))
+                texte.insert(text)
+            }
+            let ersatz = s.denkanstoss(zur: "Andere Frage")
+            #expect(ersatz.0 != hilfe.impuls && ersatz.1 != hilfe.schritt)
+        }
+        #expect(texte.count == 362)
+    }
+
+    @Test func kontrollfrageZurNullBleibtBeiSiebenhundertfuenf() throws {
+        let nr = ID("MA.1.A.1.e", .luzern, 1)
+        for eingabe in [Lernstation.Eingabe.zahl(.gegenwert), .zahl(.anderer), .zahl(.passend)] {
+            var h = Lernreise()
+            try #require(h.anwenden(.profil(.luzern, 3), zeit: 90) == true)
+            try anwenden(&h, nr, [.öffnen, .zurFrageV2, .abgeben(eingabe)])
+            let b = try #require(h.stationen.letzter(.luzern, nr.code))
+            if eingabe == .zahl(.passend) {
+                #expect(b.fragehilfe == nil && b.passt)
+                continue
+            }
+            let rat = try #require(h.stationen.nächsterSchritt(nr))
+            let hilfe = try #require(b.fragehilfe)
+            let text = rat.text + rat.weitereHilfe(hilfe)
+            #expect(text.contains("fünfzig") && text.contains("7") && text.contains("5"))
+            for fremd in ["Acht", "408", "480", "903", "930", "die 4"] { #expect(!text.contains(fremd)) }
+            #expect(rat.grund.contains("beide Vorschläge") == (eingabe == .zahl(.anderer)))
+            #expect(h.stationen.termin(.luzern, nr.code, jetzt: 100) == 86_500)
+        }
+    }
+
+    @Test func gleicheWahlAufAnderemPlatzUndUnbekannteZahlen() throws {
+        let s = try #require(Lernstation.finden(code))
+        for wahl in [true, false] {
+            var h = Lernreise()
+            for i in 1...4 {
+                let id = ID(code, .luzern, i)
+                let umgekehrt = i.isMultiple(of: 2)
+                let andere = umgekehrt ? s.richtig : 1 - s.richtig
+                var folge: [Schritt] = [.öffnen, .zurFrageV2]
+                if wahl { folge.append(.auswahlV2(vertauscht: umgekehrt)) }
+                if i == 4 { folge.append(.abgeben(wahl ? .wahl(1 - andere) : .zahl(.passend))) }
+                else { folge.append(.abgeben(wahl ? .wahl(andere) : .zahl(.anderer))) }
+                try anwenden(&h, id, folge)
+                let b = try #require(h.stationen.letzter(.luzern, code))
+                let plan = try #require(h.stationen.nächsterSchritt(id))
+                if i == 4 {
+                    #expect(b.passt && b.fragehilfe == nil && b.zweiteHilfe == nil)
+                    continue
+                }
+                let rat = try #require(b.fragehilfe)
+                #expect(plan.auftrag == [rat.impuls, rat.schritt, rat.vergleich][i - 1])
+                #expect(plan.grund.contains("dieselbe Antwort") == (wahl && i == 2))
+                #expect(h.stationen.nächsterSchritt(ID(code, .bern, i)) == nil)
+                #expect(h.stationen.nächsterSchritt(ID(code, .luzern, 1))?.weg == .hinweis)
+            }
+        }
+    }
+
+    @Test func beiFehlerUndPausenabrufGiltNurDieLetzteEigeneAngabe() throws {
+        for k in Reisekanton.allCases {
+            for art in [Stationsjournal.Anwendung.üben, .unsicher, .passt] {
+                var h = Lernreise()
+                if k != h.kanton { try #require(h.anwenden(.profil(k, 1), zeit: 90) == true) }
+                let id = ID(code, k, 1)
+                try anwenden(&h, id, [.öffnen, .zurFrageV2, .abgeben(.zahl(.gegenwert)),
+                                      .zweiteÖffnen, .zweiteAngabe(.offen)])
+                let vorher = try #require(h.stationen.letzter(k, code))
+                #expect(vorher.zweiteHilfe?.contains("noch offen") == true)
+                let ab = try #require(h.stationen.zweittermin(id, jetzt: 100))
+                try anwenden(&h, id, [.eigenwegV1(.nachPause, .beginnen)], zeit: ab)
+                let offen = try #require(h.stationen.letzter(k, code))
+                #expect(offen.fragehilfe == nil && offen.zweiteHilfe == nil && offen.arbeitsblatt?.kontrolle == nil)
+                try anwenden(&h, id, [.eigenwegV1(.nachPause, .festhalten(.papier)),
+                                      .eigenwegV1(.nachPause, .vergleichen),
+                                      .eigenwegV1(.nachPause, .einschätzen(art))], zeit: ab)
+                let b = try #require(h.stationen.letzter(k, code))
+                #expect(!b.passt && b.fragehilfe == vorher.fragehilfe)
+                if art == .passt { #expect(b.zweiteHilfe == nil) }
+                else {
+                    let index = art == .unsicher ? 0 : 1
+                    #expect(b.zweiteHilfe?.contains(b.blatt.station.hilfenZumWechsel[index]) == true)
+                }
+                #expect(h.stationen.termin(k, code, jetzt: ab) == 86_500)
+            }
+        }
+    }
 }
