@@ -291,7 +291,15 @@ public struct Fragefaden: Sendable, Equatable {
     public let karte: Wissenskarte?
     public let seite: Lernsuche.Treffer?
     public let sicht: Sicht
+    public var istHeftfrage: Bool {
+        sicht == .irrtum && (wahlfrage != nil || aussage != nil)
+    }
+    // Nur die direkte Suche oder eine Heftnummer führt zur Wahlfrage.
+    // Eine freie Anschlussfrage «Stimmt das?» behält ihre bisherige Bedeutung.
+    public private(set) var wahlfrage: Heftfrage?
+    public var überschrift: String { wahlfrage == nil ? sicht.titel : "Welche Idee passt?" }
     public var titel: String {
+        if let wahlfrage { return "Ideen prüfen · " + wahlfrage.lektion.fach.titel }
         // Der Titel der Leseseite kann die Antwort schon nennen.
         if sicht == .irrtum, let s = seite, aussage != nil { return "Aussage prüfen · " + s.lektion.fach.titel }
         if let seite, case .wort(let paar) = seite.art, sicht == .anders || sicht == .zeigen {
@@ -338,6 +346,7 @@ public struct Fragefaden: Sendable, Equatable {
         return Aussageprobe.für(s.lektion)
     }
     public var quelle: String {
+        if let wahlfrage { return "Chnobel · " + wahlfrage.code }
         if sicht == .irrtum, let s = seite, aussage != nil { return "Chnobel · Aussageprobe · " + s.lektion.id }
         return karte?.herkunft ?? seite?.quelle ?? ""
     }
@@ -354,7 +363,7 @@ public struct Fragefaden: Sendable, Equatable {
         }
     }
     public var lesefach: Reisefach {
-        if sicht == .irrtum, aussage != nil { return .deutsch }
+        if istHeftfrage { return .deutsch }
         if let seite, case .wort = seite.art { return .deutsch }
         if seite?.vertiefung != nil && (fach == .englisch || fach == .franzoesisch) { return .deutsch }
         return fach
@@ -364,6 +373,7 @@ public struct Fragefaden: Sendable, Equatable {
         return lesefach
     }
     public var auswahl: [Sicht] {
+        if wahlfrage != nil { return [.irrtum] }
         if karte != nil { return Sicht.allCases }
         var sichten: [Sicht] = [.kurz, .anders]
         if seite?.vertiefung != nil { sichten.append(.warum) }
@@ -387,7 +397,15 @@ public struct Fragefaden: Sendable, Equatable {
         karte = nil
     }
 
+    fileprivate static func übung(_ t: Lernsuche.Treffer) -> Self? {
+        guard t.art == .thema, let frage = Heftfrage.für(t.lektion) else { return nil }
+        var f = Self(t, sicht: .irrtum)
+        if f.aussage == nil { f.wahlfrage = frage }
+        return f
+    }
+
     public func wechseln(_ sicht: Sicht) -> Self {
+        if wahlfrage != nil { return self }
         if let karte { return Self(karte, sicht: sicht) }
         if let seite { return Self(seite, sicht: sicht) }
         return self
@@ -426,6 +444,7 @@ public struct Fragefaden: Sendable, Equatable {
             }
         }
         guard let s = seite else { return "" }
+        if let wahlfrage { return wahlfrage.frage }
         if let v = s.vertiefung {
             switch sicht {
             case .anders: return v.beispiel
@@ -558,8 +577,8 @@ public extension Lernsuche {
             if karte == nil, case .gefunden(let t) = seiten {
                 let blattseite = Fragefaden(t)
                 // Aus dem Blatt nur den Modus derselben Katalogseite übernehmen.
-                if let a = antwort.faden, a.seite == t, a.sicht == .irrtum, blattseite.aussage != nil {
-                    faden = blattseite.wechseln(.irrtum)
+                if let a = antwort.faden, a.seite == t, a.istHeftfrage {
+                    faden = Fragefaden.übung(t)
                 } else { faden = blattseite }
             } else { faden = karte }
             guard seiten != .unbekannt || karte != nil || !ideen.isEmpty || paar != nil || antwort.bild != nil ||
@@ -588,7 +607,7 @@ public extension Lernsuche {
                 return "Begriffe für den Vergleich wählen"
             }
             if !fund.vorschläge.isEmpty || fund.bild?.istVorschlag == true { return "Vorschläge im Lernmaterial prüfen" }
-            if let f = fund.faden, f.sicht == .irrtum, f.aussage != nil { return f.titel }
+            if let f = fund.faden, f.istHeftfrage { return f.titel }
             if let k = fund.faden?.karte { return "Nachlesen · " + k.titel }
             if case .nachfragen = fund.antwort { return "Was meinst du genau? Bedeutung wählen" }
             if fund.bild != nil { return "Bild und Wörter anschauen" }
@@ -604,6 +623,7 @@ public extension Lernsuche {
     func auskunft(_ eingabe: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let text = Self.massstabsfrage(eingabe)
         let basis = grundauskunft(text, nach: vorher)
+        if Heftfrage.kennung(text) != nil { return basis }
         // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
         // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des
         // Verbs gehen einem Tippvorschlag und einem ähnlichen Bild vor.
@@ -653,9 +673,10 @@ public extension Lernsuche {
         }
         // Die Eingabe hat bereits alle Schutzprüfungen durchlaufen.
         // Nur die im aktiven Profil gefundene Unterrichtsseite öffnen.
-        if case .gefunden(let t) = fund.antwort, Self.aussageID(text) == t.lektion.id,
-           t.art == .thema, Aussageprobe.für(t.lektion) != nil {
-            return Auskunft(fund.antwort, faden: Fragefaden(t).wechseln(.irrtum))
+        if let id = Heftfrage.kennung(text) {
+            guard case .gefunden(let t) = fund.antwort, id == t.lektion.id,
+                  let f = Fragefaden.übung(t) else { return Auskunft(.unbekannt) }
+            return Auskunft(fund.antwort, faden: f)
         }
         // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
         // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.
@@ -674,6 +695,7 @@ public extension Lernsuche {
         if let vorher, let sicht = Fragefaden.anschluss(text) {
             if let seite = vorher.seite,
                !kantonsseite(seite.lektion) { return Auskunft(.unbekannt) }
+            if vorher.wahlfrage != nil { return Auskunft(.unbekannt) }
             return Auskunft(.unbekannt, faden: vorher.wechseln(sicht), fortsetzung: true)
         }
         let unsicher: Bool

@@ -339,7 +339,7 @@ struct HausaufgabenView: View {
                     } else if !themen.isEmpty {
                         Text("Prüfe selbst, welche Lernseite passt.")
                         ForEach(themen) { l in
-                            Button(l.fach.titel + " · " + l.titel) { blatt.thema = l.id }
+                            Button(l.fach.titel + " · " + blatt.themenname(l)) { blatt.thema = l.id }
                                 .accessibilityIdentifier("haus-treffer-" + l.id)
                         }
                     }
@@ -365,7 +365,7 @@ struct HausaufgabenView: View {
                 Button("Thema abwählen") { blatt.thema = nil }
             } else if let l = blatt.lektion {
                 Text(l.fach.titel + " · " + l.titel).font(.headline)
-                Hausbeispiel(lektion: l, kanton: blatt.kanton).id("beispiel-\(blattID)-\(l.id)")
+                Hausbeispiel(lektion: l, kanton: blatt.kanton, fragenID: blatt.fragenID).id("beispiel-\(blattID)-\(l.id)")
                 if let f = Freifrage.zumThema(l, ort: blatt.kanton) {
                     NavigationLink {
                         FreifrageView.zuhause(f, ort: blatt.kanton)
@@ -661,6 +661,7 @@ private struct Hausthemen: View {
 private struct Hausbeispiel: View {
     let lektion: Lernlektion
     let kanton: Reisekanton
+    let fragenID: String?
     @State private var stufe = 0
     @State private var vergleich = false
 
@@ -672,7 +673,7 @@ private struct Hausbeispiel: View {
                 Text(start.vorwissen)
                 Text(start.frage).font(.headline)
                 DisclosureGroup("Einstieg vergleichen") { Text(start.vergleich) }
-                if let vorher = start.rückblick {
+                if let vorher = start.rückblick, vorher.id != fragenID {
                     NavigationLink("Noch einmal zurück · " + vorher.titel) { LernlektionView(lektion: vorher) }
                 }
             }

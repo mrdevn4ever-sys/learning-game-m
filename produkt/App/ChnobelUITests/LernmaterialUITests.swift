@@ -5127,6 +5127,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-teil-1", app)
         tippe("wahl-start", app)
         warteAufText("wahl-frage", "Fisch", app)
+        XCTAssertFalse(element("lernen-versuch", app).exists)
+        XCTAssertFalse(element("lernen-hoeren", app).exists)
         XCTAssertFalse(finde("wahl-pruefen", app).isEnabled)
         XCTAssertFalse(element("wahl-grund", app).exists)
         let erste = finde("wahl-antwort-0", app)
@@ -5452,6 +5454,23 @@ final class LernmaterialUITests: XCTestCase {
         tippe("haus-nachlesen", app)
         XCTAssertTrue(finde("wissen-thema", app).label.contains("Aussage prüfen"))
         XCTAssertFalse(element("wissen-thema", app).label.contains("heller"))
+
+        app.terminate()
+        let neu = start()
+        tippe("lernreise-hausaufgaben", neu)
+        eingeben("haus-auftrag", "Heft 1 Frage 8", neu)
+        tippe("haus-tastatur", neu)
+        tippe("haus-finden", neu)
+        warteAufText("haus-nachlesen", "Ideen prüfen", neu)
+        XCTAssertFalse(element("haus-treffer-deutsch-1-laute-zusatz", neu).exists)
+        tippe("haus-nachlesen", neu)
+        warteAufText("wissen-quelle", "Heft 1 Frage 8", neu)
+        warteAufText("wissen-text-irrtum", "Fisch", neu)
+        tippe("lernsuche-lernen", neu)
+        warteAufText("wahl-frage", "Fisch", neu)
+        XCTAssertFalse(element("lernen-wissen", neu).exists)
+        XCTAssertFalse(element("wahl-grund", neu).exists)
+        XCTAssertFalse(finde("wahl-pruefen", neu).isEnabled)
     }
 
     @MainActor func testAussageZweiEntwuerfeUndLeererNeustart() {
@@ -5585,6 +5604,20 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lernen-wissen", app).exists)
         XCTAssertFalse(element("aussage-ergebnis", app).exists)
         XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
+
+        app.terminate()
+        let neu = start()
+        tippe("lernreise-suche", neu)
+        bildfrage("Du stehst auf Feld 8. Gehe 3 Felder zurück. Wo landest du?", neu)
+        warteAufText("wissen-quelle", "Heft 1 Frage 1", neu)
+        warteAufText("wissen-text-irrtum", "Feld 8", neu)
+        XCTAssertFalse(element("wissen-text-irrtum", neu).label.contains("Feld 5"))
+        tippe("lernsuche-lernen", neu)
+        warteAufText("wahl-frage", "Feld 8", neu)
+        warteAufText("wahl-quelle", "Heft 1 Frage 1", neu)
+        XCTAssertFalse(element("wahl-grund", neu).exists)
+        tippe("wahl-hilfe", neu)
+        warteAufText("wahl-tipp", "Schritt", neu)
     }
 
     @MainActor func testKompassLektionscheckUndAbschnittBleibenGetrennt() {

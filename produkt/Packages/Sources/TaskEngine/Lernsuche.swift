@@ -204,6 +204,8 @@ public struct Lernsuche: Sendable {
         // der Französischkarte «aide-moi» immer an die Hilfe.
         if Self.hilfMir(roh) { return (.hilfe, [], [], []) }
         let e = frage(roh)
+        // Im Heft führen wir direkt zur Aufgabe. Nebentreffer könnten die Lösung nennen.
+        if Heftfrage.kennung(roh) != nil { return (e, [], [], []) }
         // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
         if e == .unbekannt, Fragefaden.anschluss(roh) != nil { return (e, [], [], []) }
         // Zu «Wie teile ich ein Foto?» sind Texte mit dem Nomen «Teile»
@@ -350,7 +352,8 @@ public struct Lernsuche: Sendable {
         }
         // Nur ganze, hinterlegte Übungssätze. Ein angehängter Zusatz,
         // ein anderes Vorzeichen oder eine andere Zahl ist kein Treffer.
-        if let id = Self.aussageID(text), let eintrag = seiten.first(where: { $0.lektion.id == id }) {
+        if let id = Heftfrage.kennung(text) {
+            guard let eintrag = seiten.first(where: { $0.lektion.id == id }) else { return .unbekannt }
             return .gefunden(Treffer(lektion: eintrag.lektion, art: .thema))
         }
         if sprachvorsatz && ausdruckEnde != teile.count { return .unbekannt }

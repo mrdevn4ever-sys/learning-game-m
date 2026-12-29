@@ -121,6 +121,26 @@ private struct Fachbild: View {
     }
 }
 
+struct Heftzeilen: View {
+    let kanton: Reisekanton
+    let stufe: Int
+    let fach: Reisefach
+
+    var body: some View {
+        ForEach(Heftfrage.liste(kanton, stufe: stufe, fach: fach)) { eintrag in
+            NavigationLink {
+                LernlektionView(lektion: eintrag.lektion, einstieg: .mitmachen, aussageOffen: true)
+            } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(eintrag.code).font(.subheadline.bold()).foregroundStyle(.secondary)
+                    Text(eintrag.frage).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(eintrag.lektion.sprechtext(eintrag.frage)))
+                }.frame(minHeight: 44)
+            }.accessibilityIdentifier("fragenwahl-" + eintrag.id)
+        }
+    }
+}
+
 private struct Themenliste: View {
     let fach: Reisefach
     let stufe: Int
@@ -142,16 +162,7 @@ private struct Themenliste: View {
                 }.accessibilityIdentifier("fragenwahl-liste")
                     .accessibilityValue(fragenOffen ? "Geöffnet" : "Geschlossen")
                 if fragenOffen {
-                    ForEach(lektionen) { l in
-                        if let frage = Aussageprobe.für(l)?.kurzfrage
-                            ?? Lektionswahl.für(l, passendZuerst: true)?.frage {
-                            NavigationLink {
-                                LernlektionView(lektion: l, einstieg: .mitmachen, aussageOffen: true)
-                            } label: {
-                                Text(frage).fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
-                            }.accessibilityIdentifier("fragenwahl-" + l.id)
-                        }
-                    }
+                    Heftzeilen(kanton: kanton, stufe: stufe, fach: fach)
                 }
                 if let serie = Sprachmittlung.angebot(fach, klasse: stufe, kanton: kanton),
                    let start = Nachrichtenrunde(serie) {
@@ -202,9 +213,11 @@ private struct Themenliste: View {
                     }.accessibilityIdentifier("lernen-transfer-" + probe.id)
                 }
             }
-            Section("Grundlagen") { zeilen(false) }
-            if lektionen.contains(where: \.aufbau) {
-                Section("Weiterdenken") { zeilen(true) }
+            if !fragenOffen {
+                Section("Grundlagen") { zeilen(false) }
+                if lektionen.contains(where: \.aufbau) {
+                    Section("Weiterdenken") { zeilen(true) }
+                }
             }
         }
         .navigationTitle("\(fach.titel) · \(stufe). Klasse")
@@ -297,14 +310,21 @@ struct LernlektionView: View {
                         Text("Eine Frage ausprobieren").font(.title.bold()).accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("lernen-titel")
                         wahlkarte(true)
-                        Text("Chnobel · Lernlektion · " + lektion.id).font(.footnote)
+                        if let eintrag = Heftfrage.für(lektion) {
+                            Text("Chnobel · " + eintrag.code).font(.footnote)
+                                .accessibilityIdentifier("wahl-quelle")
+                        }
                         Button("Zur ganzen Lernseite mit Erklärung") {
                             gelesen.stoppe()
                             wechseln(.verstehen)
                             aussageOffen = false
                         }.frame(minHeight: 44).accessibilityIdentifier("wahl-lesen")
                     } else {
-                        kopf.id("kopf")
+                        if seite.teil == .mitmachen && wahlrunde != nil {
+                            Text("Eine Frage ausprobieren").font(.title.bold())
+                                .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: "titel")
+                                .id("kopf")
+                        } else { kopf.id("kopf") }
                         abschnitte
                         inhalt
                         navigation
@@ -585,28 +605,32 @@ struct LernlektionView: View {
             }
             hören
         case .mitmachen:
-            block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
+            if wahlrunde == nil {
+                block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
+            }
             if let probe = Aussageprobe.für(lektion) {
                 AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: false)
                     .id("probe-" + lektion.id)
             } else if Lektionswahl.für(lektion, passendZuerst: true) != nil {
                 wahlkarte(false)
             }
-            werkzeug
-            Lernentwurf(notiz: $zusammen).id("begleitet")
-            if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
-            if seite.hilfen >= 2 { block("Ein Schritt", lektion.schritt, "arrow.turn.down.right", "hilfe-2") }
-            if seite.hilfen >= 3 { block("So kannst du es lösen", lektion.lösung, "checkmark.circle", "hilfe-3") }
-            if seite.hilfen < 3 {
-                Button {
-                    gelesen.stoppe()
-                    seite.aufdecken()
-                    höchsteHilfe = max(höchsteHilfe, seite.hilfen)
-                } label: {
-                    Label(["Tipp zeigen", "Nächsten Schritt zeigen", "Lösungsweg zeigen"][min(2, seite.hilfen)],
-                          systemImage: "lightbulb").frame(minHeight: 44)
+            if wahlrunde == nil {
+                werkzeug
+                Lernentwurf(notiz: $zusammen).id("begleitet")
+                if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
+                if seite.hilfen >= 2 { block("Ein Schritt", lektion.schritt, "arrow.turn.down.right", "hilfe-2") }
+                if seite.hilfen >= 3 { block("So kannst du es lösen", lektion.lösung, "checkmark.circle", "hilfe-3") }
+                if seite.hilfen < 3 {
+                    Button {
+                        gelesen.stoppe()
+                        seite.aufdecken()
+                        höchsteHilfe = max(höchsteHilfe, seite.hilfen)
+                    } label: {
+                        Label(["Tipp zeigen", "Nächsten Schritt zeigen", "Lösungsweg zeigen"][min(2, seite.hilfen)],
+                              systemImage: "lightbulb").frame(minHeight: 44)
+                    }
+                    .buttonStyle(.bordered).accessibilityIdentifier("lernen-hilfe")
                 }
-                .buttonStyle(.bordered).accessibilityIdentifier("lernen-hilfe")
             }
         case .selbst:
             block("Dein eigener Versuch", lektion.anwenden, "pencil", "selbst")
@@ -643,7 +667,13 @@ struct LernlektionView: View {
     private func wechseln(_ teil: Lernseite.Teil) {
         gelesen.stoppe()
         wiedergabeFehlt = false
-        if teil != seite.teil { angabe = nil }
+        if teil != seite.teil {
+            angabe = nil
+            // Beim Zurückblättern keine bereits aufgedeckte Lösung vorlesen.
+            // Die eigene Skizze und der Text bleiben beim verdeckten Vergleich.
+            if wahlrunde?.phase == .vergleichen { _ = wahlrunde?.ausführen(.verdecken) }
+            if wahlrunde?.phase == .begründen { wahlrunde = nil }
+        }
         seite.wechseln(teil)
     }
 

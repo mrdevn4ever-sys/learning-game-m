@@ -25,7 +25,7 @@ struct LernsucheView: View {
     @State private var bildseite = BildfundView.Seite.wörter
     @State private var auswahl = [Fragefaden]()
     @State private var fortsetzung = false
-    private var zeigtAussage: Bool { faden?.sicht == .irrtum && faden?.aussage != nil }
+    private var zeigtAussage: Bool { faden?.istHeftfrage == true }
 
     private var zeigtKarte: Bool {
         frage.isEmpty && (faden?.karte != nil || fortsetzung || zeigtAussage)
@@ -77,7 +77,9 @@ struct LernsucheView: View {
                 .id("suche-start")
             if let faden, bildseite == .wörter {
                 HStack {
-                    Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote)
+                    if let eintrag = faden.wahlfrage {
+                        Text(eintrag.code).font(.footnote)
+                    } else { Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote) }
                     Spacer()
                     Button("Thema verlassen") { zurücksetzen() }
                         .frame(minHeight: 44)
@@ -193,6 +195,12 @@ struct LernsucheView: View {
                             .frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("lernsuche-bruchwerkstatt")
+                    NavigationLink {
+                        FragenheftView(kanton: kanton, stufe: stufe)
+                    } label: {
+                        Label("Fragenheft · \(stufe). Klasse", systemImage: "book.pages")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernsuche-heft")
                 }
             }
             if index == nil {
@@ -1279,7 +1287,7 @@ private struct FragekarteView: View {
                 }
             }
             Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true,
-                    bezeichnung: faden.sicht.titel, anfragen: {}).buttonStyle(.borderless)
+                    bezeichnung: faden.überschrift, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
                 Wissensschalter(titel: "Meine Idee zeichnen", kennung: "wissen-zeichnen", offen: $bildOffen)
                 if bildOffen {
@@ -1317,17 +1325,18 @@ private struct FragekarteView: View {
                 }.accessibilityIdentifier("wissen-fall-start")
             }
             if let seite = faden.seite {
-                let prüfen = faden.sicht == .irrtum && faden.aussage != nil
+                let prüfen = faden.istHeftfrage
+                let start = faden.wahlfrage == nil ? "Aussage prüfen und Tipp holen" : "Ideen prüfen und Tipp holen"
                 NavigationLink {
                     LernlektionView(lektion: seite.lektion, einstieg: prüfen ? .mitmachen : .verstehen,
                                     aussageOffen: prüfen)
                 } label: {
-                    Label(prüfen ? "Aussage prüfen und Tipp holen" : "Zur Lernseite mit Übungen",
+                    Label(prüfen ? start : "Zur Lernseite mit Übungen",
                           systemImage: "book").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernsuche-lernen")
             }
         } header: {
-            Text(faden.sicht.titel)
+            Text(faden.überschrift)
         }
         .sheet(item: $quellenweg) { weg in QuellenwegView(runde: weg) }
         .sheet(item: $probe, onDismiss: {
@@ -1344,7 +1353,7 @@ private struct FragekarteView: View {
                 probe = nil
             }
         }
-        Fragewechsel(faden: faden, wählen: wählen)
+        if faden.wahlfrage == nil { Fragewechsel(faden: faden, wählen: wählen) }
         if let karte = faden.karte {
             Section("Was hängt damit zusammen?") {
                 ForEach(karte.verwandte) { nächste in
@@ -1368,6 +1377,34 @@ private struct FragekarteView: View {
                 }
             }
         }
+    }
+}
+
+@MainActor
+private struct FragenheftView: View {
+    let kanton: Reisekanton
+    let stufe: Int
+
+    var body: some View {
+        List {
+            Section {
+                Text("Wähle ein Fach und eine Frage. Probiere zuerst selbst. Du kannst jederzeit einen Tipp holen.")
+                Text("Du findest eine Frage auch mit ihrer Nummer. Gib zum Beispiel «Heft \(stufe) Frage 1» in der Fragehilfe oder auf deinem Hausaufgabenblatt ein.")
+                Text("Die Nummern sind in beiden Kantonen gleich. Du siehst die Fächer deiner Klasse.")
+                    .font(.callout)
+            }
+            ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
+                Section {
+                    DisclosureGroup {
+                        Heftzeilen(kanton: kanton, stufe: stufe, fach: fach)
+                    } label: {
+                        Label(fach.titel, systemImage: fach.symbol).frame(minHeight: 44)
+                    }.accessibilityIdentifier("fragenheft-" + fach.rawValue)
+                }
+            }
+        }
+        .navigationTitle("Fragenheft · \(stufe). Klasse")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

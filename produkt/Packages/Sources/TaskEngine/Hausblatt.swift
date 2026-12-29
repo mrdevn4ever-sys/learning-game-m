@@ -87,12 +87,16 @@ public struct Hausblatt: Codable, Sendable, Equatable {
 
     /// Die Fragehilfe kennt auch benachbarte Jahrgänge. Ein Hausblatt
     /// bietet nur Seiten an, die sich hier tatsächlich auswählen lassen.
+    public var fragenID: String? { Heftfrage.kennung(auftrag) }
+
     public func verdecken(_ lektion: Lernlektion) -> Bool {
-        Lernsuche.aussageID(auftrag) == lektion.id
+        fragenID == lektion.id
     }
 
     public func themenname(_ lektion: Lernlektion) -> String {
-        verdecken(lektion) ? "Aussage prüfen · " + lektion.fach.titel : lektion.titel
+        guard verdecken(lektion) else { return lektion.titel }
+        let art = Aussageprobe.für(lektion) == nil ? "Ideen prüfen · " : "Aussage prüfen · "
+        return art + lektion.fach.titel
     }
 
     public func themenvorschläge(in suche: Lernsuche) -> [Lernlektion] {

@@ -4,6 +4,189 @@ import Testing
 
 struct LektionsheftTests {
 
+    @Test func heftregisterDecktAlleSechsHefteLueckenlosAb() throws {
+        var alle = [String: String]()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>()
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    let seiten = Heftfrage.liste(ort, stufe: stufe, fach: fach)
+                    let lektionen = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: ort)
+                    #expect(Set(seiten.map(\.id)) == Set(lektionen.map(\.id)))
+                    #expect(seiten.map(\.nummer) == seiten.map(\.nummer).sorted())
+                    for e in seiten {
+                        #expect(hier.insert(e.id).inserted)
+                        if let alt = alle[e.code] { #expect(alt == e.id) }
+                        alle[e.code] = e.id
+                        #expect(Heftfrage.kennung(e.frage) == e.id)
+                        #expect(Heftfrage.kennung(e.code) == e.id)
+                    }
+                }
+            }
+            #expect(hier.count == 378)
+        }
+        #expect(alle.count == 390)
+        for (i, anzahl) in [55, 56, 68, 67, 72, 72].enumerated() {
+            for n in 1...anzahl { #expect(alle["Heft \(i + 1) Frage \(n)"] != nil) }
+        }
+        #expect(alle["Heft 1 Frage 8"] == "deutsch-1-laute-zusatz")
+        #expect(alle["Heft 2 Frage 13"] == "deutsch-2-nomen-zusatz")
+        #expect(alle["Heft 6 Frage 10"] == "ma-6-umfang")
+        #expect(alle["Heft 6 Frage 20"] == "englisch-6-because-zusatz")
+    }
+
+    @Test func jedeWahlfrageFindetDieEigeneSeiteOhneNebentreffer() throws {
+        var alle = Set<String>()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>()
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: ort, stufe: stufe)
+                for fach in ort.fächer(stufe: stufe) {
+                    for e in Heftfrage.liste(ort, stufe: stufe, fach: fach) where Lektionswahl.katalog[e.id] != nil {
+                        let fund = suche.auskunft(e.frage)
+                        let f = try #require(fund.faden, "\(e.id) · \(fund.antwort)")
+                        #expect(f.wahlfrage == e && f.seite?.lektion == e.lektion)
+                        #expect(f.istHeftfrage && f.aussage == nil && f.vergleich == nil)
+                        #expect(f.text == e.frage && f.quelle == "Chnobel · " + e.code)
+                        #expect(f.auswahl == [.irrtum] && f.lesefach == .deutsch)
+                        #expect(fund.stellen.isEmpty && fund.sprache.isEmpty && fund.sachwissen.isEmpty)
+                        #expect(fund.bild == nil && fund.vergleich == nil && fund.vorschläge.isEmpty)
+                        #expect(!fund.fortsetzung && suche.auskunft(e.code) == fund)
+                        alle.insert(e.id)
+                        hier.insert(e.id)
+                    }
+                }
+            }
+            #expect(hier.count == 329)
+        }
+        #expect(alle.count == 340)
+    }
+
+    @Test func hausblattUebernimmtNurDieHeftfrageImEigenenProfil() throws {
+        var alle = Set<String>()
+        for ort in Reisekanton.allCases {
+            let anderer: Reisekanton = ort == .bern ? .luzern : .bern
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: ort, stufe: stufe)
+                var blatt = Hausblatt(kanton: ort, klasse: stufe)
+                blatt.weg = "Ich möchte zuerst selbst probieren."
+                for fach in ort.fächer(stufe: stufe) {
+                    for e in Heftfrage.liste(ort, stufe: stufe, fach: fach) {
+                        for text in [e.code, e.frage] {
+                            blatt.auftrag = text
+                            #expect(blatt.verdecken(e.lektion) && blatt.fragenID == e.id)
+                            #expect(blatt.themenvorschläge(in: suche).isEmpty)
+                            let fund = try #require(Lernsuche.Hausfund(blatt, in: suche), "\(e.id) · \(text)")
+                            let f = try #require(fund.öffnen(ort, stufe)?.faden)
+                            #expect(f.istHeftfrage && f.seite?.lektion == e.lektion)
+                            #expect(fund.titel == f.titel && f.titel == blatt.themenname(e.lektion))
+                            #expect(!f.text.contains(blatt.weg))
+                            #expect(fund.öffnen(anderer, stufe) == nil && fund.öffnen(ort, stufe % 6 + 1) == nil)
+                        }
+                        alle.insert(e.id)
+                    }
+                }
+            }
+        }
+        #expect(alle.count == 390)
+    }
+
+    @Test func heftcodeBleibtKantonsUndSprachgebunden() throws {
+        for (ort, fremd) in [(Reisekanton.luzern, Reisefach.franzoesisch), (.bern, .englisch)] {
+            let anderer: Reisekanton = ort == .luzern ? .bern : .luzern
+            for stufe in 3...4 {
+                let suche = Lernsuche(kanton: ort, stufe: stufe)
+                let jüngere = Lernsuche(kanton: anderer, stufe: 2)
+                let seiten = Heftfrage.liste(anderer, stufe: stufe, fach: fremd)
+                #expect(!seiten.isEmpty && Heftfrage.liste(ort, stufe: stufe, fach: fremd).isEmpty)
+                for e in seiten {
+                    for text in [e.code, e.frage] {
+                        for index in [suche, jüngere] {
+                            let a = index.auskunft(text)
+                            #expect(a.antwort == .unbekannt && a.faden == nil && a.bild == nil)
+                            #expect(a.sprache.isEmpty && a.stellen.isEmpty && a.vorschläge.isEmpty)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func heftcodeBrauchtBeideZahlenUndVierGanzeWoerter() {
+        #expect(Heftfrage.kennung("  HEFT   1\nfrage 8  ") == "deutsch-1-laute-zusatz")
+        for text in ["Heft 0 Frage 1", "Heft 7 Frage 2", "Heft 6 Frage 73", "Heft 1 Frage 56",
+                     "Heft 1 Frage 0", "Heft 1 Frage -1", "Heft 1 Frage 1.5", "Heft 1 Frage 01",
+                     "Heft 1 Frage 8 nicht", "Heft 1 Frage 8 9", "Frage 8", "Heft 1", "Heft 1 Frage +8",
+                     "Heft 1 Frage " + String(repeating: "8", count: 640)] {
+            #expect(Heftfrage.kennung(text) == nil)
+        }
+    }
+
+    @Test func grossbuchstabenZahlenUndSinnBleibenTeilDerFrage() throws {
+        let s = Lernsuche(kanton: .luzern, stufe: 2)
+        let original = "Welches Wort in «Da steht ein stuhl.» braucht noch einen grossen Buchstaben?"
+        #expect(s.auskunft(original).faden?.wahlfrage?.id == "deutsch-2-nomen-zusatz")
+        for text in [original.replacingOccurrences(of: "stuhl", with: "Stuhl"),
+                     original.replacingOccurrences(of: "einen", with: "keinen"),
+                     "Du stehst auf Feld 9. Gehe 3 Felder zurück. Wo landest du?",
+                     "Du stehst auf Feld 8. Gehe -3 Felder zurück. Wo landest du?",
+                     "Welches Wort beginnt nicht wie «Fisch»?"] {
+            #expect(Heftfrage.kennung(text) == nil && s.auskunft(text).faden?.wahlfrage == nil)
+        }
+    }
+
+    @Test func keinVerratDurchQuelleTitelOderAnsichtswechsel() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 6)
+        for (text, antwort) in [("Heft 6 Frage 10", "umfang"), ("Heft 6 Frage 20", "because")] {
+            let f = try #require(suche.auskunft(text).faden)
+            for teil in [f.quelle, f.titel, f.überschrift, f.vorschlag, f.text] {
+                #expect(!teil.lowercased().contains(antwort))
+            }
+            for sicht in Fragefaden.Sicht.allCases { #expect(f.wechseln(sicht) == f) }
+            #expect(suche.auskunft("Sag es anders", nach: f).faden == nil)
+        }
+    }
+
+    @Test func hilferufKontaktUndZuLangeEingabeGehenImHeftVor() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 1)
+        let f = try #require(suche.auskunft("Heft 1 Frage 8").faden)
+        var blatt = Hausblatt(kanton: .luzern, klasse: 1)
+        for (text, erwartet) in [("Ich habe Angst. Heft 1 Frage 8", Lernsuche.Ergebnis.hilfe),
+                                 ("Heft 1 Frage 8. Meine Adresse ist hier.", .persönlich),
+                                 (String(repeating: " ", count: 161) + "Heft 1 Frage 8", .zuLang)] {
+            let a = suche.auskunft(text, nach: f)
+            #expect(a.antwort == erwartet && a.faden == nil && !a.fortsetzung)
+            blatt.auftrag = text
+            #expect(blatt.fragenID == nil && Lernsuche.Hausfund(blatt, in: suche) == nil)
+        }
+        blatt.auftrag = "Heft 1 Frage 8"
+        blatt.weg = "Meine Adresse ist hier."
+        #expect(Lernsuche.Hausfund(blatt, in: suche) == nil)
+    }
+
+    @Test func freieThemensucheIstKeineWahlfrage() throws {
+        let l = try wahllektion("ma-6-umfang")
+        let treffer = Lernsuche.Treffer(lektion: l, art: .thema)
+        let f = Fragefaden(treffer)
+        #expect(f.titel == l.titel && !f.istHeftfrage && f.wahlfrage == nil)
+        #expect(!f.wechseln(.irrtum).istHeftfrage)
+        var blatt = Hausblatt(kanton: .luzern, klasse: 6)
+        blatt.auftrag = "Heft 6 Frage 10"
+        blatt.thema = l.id
+        #expect(blatt.verdecken(l) && blatt.themenname(l) != l.titel)
+        blatt.auftrag = "Mein neuer Auftrag"
+        #expect(!blatt.verdecken(l) && blatt.themenname(l) == l.titel && blatt.thema == nil)
+    }
+
+    @Test func heftUndAussageprobeFuehrenZurSelbenPruefung() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 1)
+        let a = suche.auskunft("Heft 1 Frage 10")
+        let b = suche.auskunft("Reimen sich Haus und Hand?")
+        #expect(a == b && a.faden?.aussage?.id == "deutsch-1-reim-v1")
+        #expect(a.faden?.wahlfrage == nil && a.faden?.istHeftfrage == true)
+        #expect(a.faden?.wechseln(.kurz).sicht == .kurz)
+    }
+
     private func wahllektion(_ id: String) throws -> Lernlektion {
         let stufe = try #require(Int(String(id.split(separator: "-")[1])))
         for ort in Reisekanton.allCases {
