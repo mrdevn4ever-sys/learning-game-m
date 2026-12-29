@@ -151,4 +151,20 @@ struct SprachjournalTests {
         #expect(try speicher(.hase).laden() == Lernreise())
         #expect(h.stationen.letzter(.bern, s.code) == nil)
     }
+
+    @Test func reineZeichenErgebenKeinenWortversuch() throws {
+        let karten = Lernstation.wortschatz
+        #expect(karten.count == 248)
+        for s in karten {
+            for r in Sprachjournal.Richtung.allCases {
+                for zeichen in ["", "  ", "…", "???", " - ! ", "🙂", "’", "\u{0300}", "\u{200B}"] {
+                    #expect(r.vergleich(zeichen, mit: s) == nil)
+                }
+                #expect(r.vergleich(String(repeating: "é", count: 301), mit: s) == nil)
+                #expect(r.vergleich(String(repeating: "é", count: 300), mit: s) == .offen)
+                #expect(r.vergleich("42", mit: s) == .offen)
+                #expect(r.vergleich(r.erwartung(s), mit: s) == .gleich)
+            }
+        }
+    }
 }

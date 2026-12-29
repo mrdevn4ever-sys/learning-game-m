@@ -66,7 +66,7 @@ public struct Jahresbilanz: Sendable {
         }
 
         fileprivate init?(ziel: Lernpfad.Abschnitt, versuche: [(Int, Lernreise.Antwort)],
-                          beginn: Int, anzeige: Int64?, jetzt: Int64, anderswo: Lernreise.Antwort?, plan: Modulplan?) {
+                          beginn: Int, anzeige: Int64?, davorBekannt: Bool, jetzt: Int64, anderswo: Lernreise.Antwort?, plan: Modulplan?) {
             let paar = Modulfrage.paar(ziel.id)
             guard paar.count == 2 else { return nil }
             let (index, letzte) = versuche.last.map { ($0.0, Optional($0.1)) } ?? (-1, nil)
@@ -86,13 +86,13 @@ public struct Jahresbilanz: Sendable {
             self.varianten = fragen.count
             self.schonGezeigt = plan?.wiederholung ?? fragen.contains(frage.id)
             self.letzteWarNeu = letzte.map { a in !versuche.dropLast().contains { $0.1.karte.id == a.karte.id } } ?? false
-            if let davor = versuche.dropLast().last, davor.0 >= beginn, let anzeige, anzeige >= davor.1.zeit {
+            if davorBekannt, let davor = versuche.dropLast().last, davor.0 >= beginn, let anzeige, anzeige >= davor.1.zeit {
                 abstand = anzeige - davor.1.zeit
             } else { abstand = nil }
             if let letzte {
                 if !letzte.passt { empfehlung = .eingabePrüfen }
                 else if letzte.mitTipp { empfehlung = .neuerVersuch }
-                else if index < beginn || (plan?.tage != nil && plan?.fälligAb == nil) { empfehlung = .zeitOffen }
+                else if index < beginn || anzeige == nil || (plan?.tage != nil && plan?.fälligAb == nil) { empfehlung = .zeitOffen }
                 else if plan?.fällig ?? (jetzt - letzte.zeit >= 86_400) { empfehlung = .nachPause }
                 else { empfehlung = .abwechseln }
             } else { empfehlung = .beginnen }
@@ -143,8 +143,10 @@ public struct Jahresbilanz: Sendable {
             }
             let versuche = nachID[ziel.id, default: []]
             let start = versuche.last.flatMap { heft.ersteAnzeige($0.1, ab: beginn.schritt) }
+            let davor = versuche.dropLast().last.flatMap { heft.ersteAnzeige($0.1, ab: beginn.schritt) }
             return Abschnitt(ziel: ziel, versuche: versuche, beginn: beginn.abgabe,
-                             anzeige: start, jetzt: jetzt, anderswo: anderswo[ziel.id], plan: plan)
+                             anzeige: start, davorBekannt: davor != nil, jetzt: jetzt,
+                             anderswo: anderswo[ziel.id], plan: plan)
         }
         guard teile.count == pfad.abschnitte.count, (1...4).contains(teile.count) else { return nil }
         // Die Modulrunde enthält jeden Abschnitt einmal. Bei gleicher Priorität

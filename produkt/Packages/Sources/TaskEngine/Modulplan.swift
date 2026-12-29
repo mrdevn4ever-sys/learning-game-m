@@ -68,13 +68,16 @@ public struct Modulplan: Sendable {
                 guard heft.verlauf.indices.contains(index), heft.verlauf[index].karte.id == spur.id else { return nil }
                 let a = heft.verlauf[index]
                 let vorher = vorigeAbgabe
-                vorigeAbgabe = index < beginn ? nil : a.zeit
+                // Eine Abgabe nach einer Uhrenkorrektur kann noch zu einer
+                // vorher geöffneten Frage gehören. In diesem Fall fehlt der Anfang.
+                let anzeige = index >= beginn ? heft.ersteAnzeige(a, ab: schrittAb) : nil
+                vorigeAbgabe = anzeige == nil ? nil : a.zeit
                 guard a.passt, !a.mitTipp else {
                     intervall = nil
                     termin = nil
                     continue
                 }
-                guard index >= beginn else {
+                guard let start = anzeige else {
                     intervall = 1
                     termin = nil
                     continue
@@ -84,7 +87,7 @@ public struct Modulplan: Sendable {
                 // nach der Pause verlängert den Abstand.
                 if let bis = termin {
                     // Eine lange offen liegende Frage ist kein neuer Versuch nach der Pause.
-                    guard let start = heft.ersteAnzeige(a, ab: schrittAb), start >= bis else { continue }
+                    guard start >= bis else { continue }
                     // Die Frist bleibt beim frühen Üben bestehen. Der kurze
                     // Abstand zur letzten Wahl darf sie nicht vergrössern.
                     if erstmals.contains(spur.id), let vorher, let tage = intervall,

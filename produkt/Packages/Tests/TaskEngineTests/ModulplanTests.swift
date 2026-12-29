@@ -197,4 +197,59 @@ struct ModulplanTests {
         #expect(try stand(h, 80).wiederholung)
         #expect(try stand(h, 80).frage.variante == "A")
     }
+
+    @Test func offeneModulfrageUeberUhrgrenzePlantKeinePause() throws {
+        for beginn: Int64 in [0, 100_000] {
+            var h = Lernreise()
+            try versuch(&h, beginn, ende: 1)
+            let zeit = 1 + tag
+            let p = try stand(h, zeit)
+            #expect(p.fälligAb == nil)
+            #expect(!p.fällig)
+            for art: Jahresbilanz.Auswahl in [.grundpaar, .mitAnwendung] {
+                let b = try #require(Jahresbilanz(heft: h, fach: .mathematik, jetzt: zeit, auswahl: art))
+                let a = try #require(b.abschnitte.first { $0.id == ziel })
+                #expect(a.empfehlung == .zeitOffen)
+                #expect(a.abgaben == 1 && a.passendOhneKartentipp == 1)
+                #expect(a.grund.contains("unklar"))
+            }
+            let blick = Wiederblick(h, jetzt: zeit)
+            #expect(blick.zeitUnklar)
+            #expect(blick.punkte.allSatisfy { $0.art != "Modulfrage" })
+        }
+    }
+
+    @Test func nachZeitkorrekturBrauchtDerAbstandZweiNeueAnfaenge() throws {
+        var h = Lernreise()
+        try versuch(&h, 100_000, ende: 1)
+        try versuch(&h, 1 + tag)
+        let neu = try stand(h, 1 + tag)
+        #expect(neu.tage == 1)
+        #expect(neu.fälligAb == 1 + 2 * tag)
+        for art: Jahresbilanz.Auswahl in [.grundpaar, .mitAnwendung] {
+            let b = try #require(Jahresbilanz(heft: h, fach: .mathematik, jetzt: 1 + tag, auswahl: art))
+            let a = try #require(b.abschnitte.first { $0.id == ziel })
+            #expect(a.abstand == nil)
+            #expect(a.hinweis.contains("Zeitabstand ist unklar"))
+            #expect(a.empfehlung == .abwechseln)
+        }
+        try versuch(&h, 1 + 2 * tag)
+        let b = try plan(h, 1 + 2 * tag)
+        let a = try #require(b.abschnitte.first { $0.id == ziel })
+        #expect(a.abstand == tag)
+        #expect(a.plan?.tage == 3)
+    }
+
+    @Test func uhrsprungErsetztKeineHilfeBeiTippOderAbweichung() throws {
+        for tipp in [false, true] {
+            var h = Lernreise()
+            try versuch(&h, 100_000, tipp: tipp, passend: tipp, ende: 1)
+            for art: Jahresbilanz.Auswahl in [.grundpaar, .mitAnwendung] {
+                let b = try #require(Jahresbilanz(heft: h, fach: .mathematik, jetzt: 1 + tag, auswahl: art))
+                let a = try #require(b.abschnitte.first { $0.id == ziel })
+                #expect(a.empfehlung == (tipp ? .neuerVersuch : .eingabePrüfen))
+                #expect(a.plan?.fälligAb == nil)
+            }
+        }
+    }
 }

@@ -61,6 +61,35 @@ public struct Wortvergleich: Sendable, Equatable, Decodable {
         }
     }
 
+    /// Nur die zwei fremdsprachigen Druckformen dieser Karte. Die Ansage
+    /// verrät weder die Bedeutung noch die richtige Seite der Aufgabe.
+    public func buchstabieren(_ ausdruck: String) -> String? {
+        guard ausdruck == wort || ausdruck == anderes else { return nil }
+        var teile = [String]()
+        for zeichen in ausdruck {
+            let name: String
+            switch zeichen {
+            case " ": name = "Leerzeichen"
+            case "’", "'": name = "Apostroph"
+            case "-": name = "Bindestrich"
+            case "?": name = "Fragezeichen"
+            case "À", "à": name = "A mit Accent grave"
+            case "ç": name = "C mit Cedille"
+            case "è": name = "E mit Accent grave"
+            case "é": name = "E mit Accent aigu"
+            case "î": name = "I mit Zirkumflex"
+            case "ù": name = "U mit Accent grave"
+            case "û": name = "U mit Zirkumflex"
+            case "u" where code == "FS2F.5.D.1.a": name = "U ohne Akzent"
+            default:
+                guard zeichen.isASCII, zeichen.isLetter else { return nil }
+                name = zeichen.uppercased()
+            }
+            teile.append(zeichen.isUppercase ? "grosses " + name : name)
+        }
+        return teile.joined(separator: ", ") + "."
+    }
+
     public var anlass: String? {
         switch code {
         case "FS1E.2.C.1.a": "Auf dem Schild steht, wo die Schuhe bleiben sollen. Mehrere Wendungen passen."

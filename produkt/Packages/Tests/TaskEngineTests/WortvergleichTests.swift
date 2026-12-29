@@ -151,4 +151,57 @@ struct WortvergleichTests {
             #expect((p.anlass != nil) == text.hasSuffix("door"))
         }
     }
+
+    @Test func beideDruckformenAllerKartenEinzelnBuchstabieren() throws {
+        for karte in Lernstation.wortschatz {
+            let p = try paar(karte)
+            let a = try #require(p.buchstabieren(p.wort))
+            let b = try #require(p.buchstabieren(p.anderes))
+            #expect(a != b)
+            #expect(a.components(separatedBy: ", ").count == p.wort.count)
+            #expect(b.components(separatedBy: ", ").count == p.anderes.count)
+            #expect(p.buchstabieren("") == nil)
+            #expect(p.buchstabieren(p.wort + " eigene Antwort") == nil)
+        }
+    }
+
+    @Test func akzentHoerbarInJederReihenfolgeOhneAufloesung() throws {
+        let s = try #require(Lernstation.finden("FS2F.5.D.1.a"))
+        let p = try paar(s)
+        #expect(p.buchstabieren("Où") == "grosses O, U mit Accent grave.")
+        #expect(p.buchstabieren("Ou") == "grosses O, U ohne Akzent.")
+        #expect(p.buchstabieren("wo") == nil)
+        #expect(p.buchstabieren("oder") == nil)
+        for start in Sprachjournal.Richtung.allCases {
+            for folge in 0..<8 {
+                var r = Bedeutungsrunde(p, start: start, folge: folge)
+                for nr in 1...2 {
+                    let vorher = r
+                    let ausdrücke = r.verstehen ? [r.frage] : r.optionen
+                    for form in ausdrücke {
+                        let ton = try #require(r.paar.buchstabieren(form))
+                        #expect(ton.contains("mit Accent grave") == (form == "Où"))
+                        #expect(ton.contains("ohne Akzent") == (form == "Ou"))
+                    }
+                    #expect(r == vorher)
+                    #expect(r.rückmeldung == nil)
+                    r.wählen(0, bei: nr)
+                    r.wechseln()
+                }
+            }
+        }
+    }
+
+    @Test func akzenteUndWortgrenzenEinzelnBenennen() throws {
+        let formen = try Lernstation.wortschatz.flatMap { s -> [String] in
+            let p = try paar(s)
+            return try [p.wort, p.anderes].map { text in
+                try #require(p.buchstabieren(text))
+            }
+        }
+        for merkmal in ["Apostroph", "Leerzeichen", "Fragezeichen", "Bindestrich",
+                        "Accent grave", "Accent aigu", "Zirkumflex", "Cedille"] {
+            #expect(formen.contains { $0.contains(merkmal) })
+        }
+    }
 }

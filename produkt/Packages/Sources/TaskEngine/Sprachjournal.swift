@@ -13,7 +13,7 @@ public struct Sprachjournal: Equatable, Sendable {
             guard s.fremdsprache, eingabe.utf8.count <= 600 else { return nil }
             let ziel = Lernstation.schreibform(erwartung(s))
             let text = Lernstation.schreibform(eingabe)
-            guard !text.isEmpty else { return nil }
+            guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return nil }
             if text == ziel { return .gleich }
             if text.lowercased() == ziel.lowercased() { return .schreibung }
             if text.folding(options: .diacriticInsensitive, locale: nil) ==

@@ -339,7 +339,12 @@ struct Wortblatt: View {
                         .focused($schreibt).textFieldStyle(.roundedBorder)
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
                         .accessibilityIdentifier("wort-eingabe")
-                    if versuch.utf8.count > 600 { Text("Deine Eingabe ist zu lang. Schreibe nur den gesuchten Ausdruck.") }
+                    if versuch.utf8.count > 600 {
+                        Text("Deine Eingabe ist zu lang. Schreibe nur den gesuchten Ausdruck.")
+                    } else if !versuch.isEmpty && richtung.vergleich(versuch, mit: s) == nil {
+                        Text("Trage auch Buchstaben oder Zahlen ein.")
+                            .accessibilityIdentifier("wort-ohne-buchstaben")
+                    }
                     Text("Das Heft merkt sich die Karte, die Richtung und das Vergleichsergebnis. Deine Eingabe bleibt auf dieser Seite.").font(.callout)
                     Button("Wortlaut vergleichen") {
                         if let v = richtung.vergleich(versuch, mit: s) { abschliessen(v) }
@@ -434,6 +439,7 @@ private struct Bedeutungsprobe: View {
     @AccessibilityFocusState private var fokus: String?
     @State private var ton = Vorleseauftrag()
     @State private var stimmen = [Reisefach: String]()
+    @State private var stimmenGeprüft = false
     @State private var fehlt = false
     @State private var wiedergabe: UUID?
 
@@ -459,7 +465,7 @@ private struct Bedeutungsprobe: View {
                     Text(runde.frage).font(.title.bold()).environment(\.locale, ausgang.sprachort)
                         .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: "frage")
                         .accessibilityIdentifier("unterschied-frage")
-                    tonknopf(runde.frage, in: ausgang, titel: "Frage hören")
+                    hörbereich(runde.frage, in: ausgang, titel: "Frage", id: "frage")
                     if let befund = runde.rückmeldung {
                         erklärung(befund)
                     } else {
@@ -485,6 +491,7 @@ private struct Bedeutungsprobe: View {
                 guard !Task.isCancelled else { return }
                 stimmen[sprache] = stimme
             }
+            stimmenGeprüft = true
         }
         .task(id: wiedergabe) {
             guard let id = wiedergabe else { return }
@@ -509,7 +516,7 @@ private struct Bedeutungsprobe: View {
                     .font(.title3).multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
             }.accessibilityIdentifier("unterschied-wahl-\(i)")
-            tonknopf(ausdruck, in: ziel, titel: "Antwort \(i + 1) hören")
+            hörbereich(ausdruck, in: ziel, titel: "Antwort \(i + 1)", id: "wahl-\(i)")
         }.id(nummer)
     }
 
@@ -548,6 +555,18 @@ private struct Bedeutungsprobe: View {
         }.accessibilityElement(children: .contain)
     }
 
+    @ViewBuilder private func hörbereich(_ text: String, in sprache: Reisefach, titel: String, id: String) -> some View {
+        tonknopf(text, in: sprache, titel: titel + " hören")
+        if sprache == fach, let schrift = runde.paar.buchstabieren(text) {
+            if stimmen[.deutsch] != nil {
+                tonknopf(schrift, in: .deutsch, titel: titel + " buchstabieren")
+                    .accessibilityIdentifier("unterschied-schrift-" + id)
+            } else if stimmenGeprüft {
+                Text(schrift).font(.callout).accessibilityLabel(Text(titel + " buchstabiert. " + schrift))
+            }
+        }
+    }
+
     @ViewBuilder private func tonknopf(_ text: String, in sprache: Reisefach, titel: String) -> some View {
         if let id = stimmen[sprache] {
             Button {
@@ -558,6 +577,9 @@ private struct Bedeutungsprobe: View {
             } label: {
                 Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 44)
             }
+        } else if stimmenGeprüft {
+            Text(titel + " ist gerade nicht möglich. Die Stimme für " + sprache.titel + " fehlt.")
+                .font(.callout)
         }
     }
 
