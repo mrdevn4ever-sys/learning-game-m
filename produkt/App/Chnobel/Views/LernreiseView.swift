@@ -248,9 +248,18 @@ struct LernreiseView: View {
             .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     }
 
+    private var stimmenSuchen: Bool { sichtbar && phase == .active && sitzung == nil }
+
+    private func stimmenLeeren() {
+        geprüft = false
+        stimmenID = nil
+        kartenstimmen = [:]
+    }
+
     private func phaseGeändert() {
         if phase != .active {
             stoppen()
+            stimmenLeeren()
             if sitzung != nil {
                 verdeckt = true
                 // Während der zweiten Systemabfrage bleibt die Ansicht
@@ -281,10 +290,10 @@ struct LernreiseView: View {
                 if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
                 if status == .start { laden() }
             }
-            .task(id: sichtbar) {
-                guard sichtbar, sitzung == nil else { return }
+            .task(id: stimmenSuchen) {
+                guard stimmenSuchen, !Task.isCancelled else { return }
                 let stimmen = await vortrag.reisestimmen()
-                guard !Task.isCancelled, sichtbar, sitzung == nil else { return }
+                guard !Task.isCancelled, stimmenSuchen else { return }
                 stimmenID = stimmen.deutsch
                 var neu = [Reisefach: String]()
                 neu[.deutsch] = stimmen.deutsch
@@ -297,6 +306,7 @@ struct LernreiseView: View {
                 sichtbar = false
                 abbrechen()
                 stoppen()
+                stimmenLeeren()
             }
             .onChange(of: phase) { phaseGeändert() }
             .task(id: sitzung?.id) { await zeitgrenze() }

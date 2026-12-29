@@ -184,6 +184,8 @@ function messen(sha, temp, ziel, starten) {
                 arbeitsspeicher = spitzen(daten, plan.arbeitsspeicher, ziel);
             }
             schritt = 'messzeilen';
+            if ((nr !== 2 && lauf.stdout.includes('ChnobelStart1')) ||
+                (nr !== 3 && lauf.stdout.includes('ChnobelWechsel1'))) throw new Error('Andere Testquelle');
             const art = [['sichern', 'lesen', 'datei'], ['stimme', 'wiederholen', 'musik'], ['start'], []][nr];
             for (const s of lauf.stdout.split(/\r?\n/)) {
                 const pos = s.indexOf('ChnobelBetrieb1');
@@ -202,7 +204,11 @@ function messen(sha, temp, ziel, starten) {
     }
     zeilen.push('ChnobelBetrieb1|Ende|' + sha + '|simulator');
     let messung = null;
-    try { messung = auswerten(plan, sha, 'simulator', zeilen.join('\n')); } catch { /* bleibt offen */ }
+    try {
+        messung = auswerten(plan, sha, 'simulator', zeilen.join('\n'));
+    } catch {
+        if (!fehler.length) fehler.push({ fall: null, schritt: 'auswertung', grund: 'Zahlenreihen ungültig' });
+    }
     return { fehlgeschlagen, messung, arbeitsspeicher, fehler, startzeiten,
         wechselBegonnen, wechselBeendet, wechsel,
         diagnoseOK: fehlgeschlagen.length === 0 && startzeiten !== null && wechsel &&

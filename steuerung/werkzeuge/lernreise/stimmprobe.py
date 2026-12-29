@@ -226,8 +226,8 @@ extension Lesestimme {
         prüfen(reise.deutsch == deutsch && reise.englisch == englisch && reise.französisch == franzoesisch)
         prüfen(AVSpeechSynthesisVoice.abrufe.withLock { $0 } == anfang + 1)
         AVSpeechSynthesisVoice.angebot.withLock { $0 = ["fr-FR", "de-DE", "en-US", "en-GB", "fr-CH"] }
-        let neu = reisestimmen()
-        prüfen(neu.deutsch == "de-DE" && neu.englisch == "en-GB" && neu.französisch == "fr-CH")
+        let nachInstallation = reisestimmen()
+        prüfen(nachInstallation.deutsch == "de-DE" && nachInstallation.englisch == "en-GB" && nachInstallation.französisch == "fr-CH")
         AVSpeechSynthesisVoice.angebot.withLock { $0 = ["de-CH-privat", "en-GB-extra", "it-CH"] }
         let keine = reisestimmen()
         prüfen(keine.deutsch == nil && keine.englisch == nil && keine.französisch == nil)

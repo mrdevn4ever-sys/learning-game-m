@@ -79,10 +79,13 @@ function fall(fehler) {
                 const regel = plan.reihen[name];
                 for (let k = 1; k <= regel.anzahl; k++) {
                     if (fehler === 'Fehlt' && name === 'start' && k === 5) continue;
+                    if (fehler === 'Lücke' && name === 'stimme' && k === 5) continue;
                     const wert = fehler === 'Langsam' && name === 'lesen' ? regel.maximum + 1 : 10;
                     werte.push('ChnobelBetrieb1|simulator|' + name + '|' + k + '|' + wert);
                 }
             }
+            if (fehler === 'Falscher Wechsel' && nummer === 1) werte.push('ChnobelWechsel1|bereit');
+            if (fehler === 'Falscher Start' && nummer === 0) werte.push('ChnobelStart1|simulator|1|7|3|19');
             if (fehler === 'Quelle' && nummer === 3) werte.push('ChnobelBetrieb1|simulator|start|1|2');
             if (nummer === 2) {
                 for (let i = 1; i <= 5; i++) werte.push('ChnobelStart1|simulator|' + i + '|7|3|19');
@@ -155,6 +158,8 @@ assert.equal(passt.fehler.length, 0);
 assert.equal(passt.startzeiten.length, 5);
 assert.ok(passt.wechsel && passt.wechselBegonnen && passt.wechselBeendet);
 const faelleMitFehler = [
+    ['Falscher Wechsel', 1, 'messzeilen', 'Andere Testquelle'],
+    ['Falscher Start', 0, 'messzeilen', 'Andere Testquelle'],
     ['Startfolge', 2, 'messzeilen', 'Startabschnitte'], ['Wechselfolge', 3, 'messzeilen', 'Wechselmarken'],
     ['Zeitgrenze', 3, 'xcodebuild', 'Zeitüberschreitung'], ['Privat', 3, 'xcodebuild', 'Unbekannter Fehler'],
     ['Einheit', 3, 'spitzen', 'Spitzeneinheit'], ['Fremd', 3, 'spitzen', 'Spitzenkennung'],
@@ -172,4 +177,8 @@ for (const [name, nr, schritt, grund] of faelleMitFehler) {
     assert.deepEqual(r.fehler, [{ fall: nr, schritt, grund }]);
     assert.ok(!JSON.stringify(r).includes('Privat-') && !JSON.stringify(r).toLowerCase().includes(ziel));
 }
-console.log('BETRIEBSWEGE-V1 5 14 7 ' + faelleMitFehler.length);
+const lücke = fall('Lücke');
+assert.equal(lücke.messung, null);
+assert.equal(lücke.diagnoseOK, false);
+assert.deepEqual(lücke.fehler, [{ fall: null, schritt: 'auswertung', grund: 'Zahlenreihen ungültig' }]);
+console.log('BETRIEBSWEGE-V1 5 14 7 ' + faelleMitFehler.length + ' 1');

@@ -8,6 +8,7 @@ final class ReiseheftUITests: XCTestCase {
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
         app.launch()
         XCTAssertTrue(app.buttons["profil-wechseln"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["profil-wechseln"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
         return app
     }
 
@@ -45,6 +46,8 @@ final class ReiseheftUITests: XCTestCase {
             if runde == 1 { app.terminate(); app.launch() }
             let bericht = app.buttons["reise-bericht"]
             XCTAssertTrue(bericht.waitForExistence(timeout: 15))
+            XCTAssertTrue(app.descendants(matching: .any)["reisezeit-pause"].waitForExistence(timeout: 8))
+            XCTAssertTrue(bericht.wait(for: \.isEnabled, toEqual: true, timeout: 8))
             XCTAssertTrue(bericht.isEnabled)
             XCTAssertTrue(app.buttons["reise-erwachsene"].isEnabled)
             XCTAssertFalse(app.buttons["station-lernreise"].exists)
