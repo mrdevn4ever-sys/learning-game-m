@@ -981,3 +981,954 @@ public struct Forscherprobe: Sendable, Equatable {
         return (try? JSONDecoder().decode([String: [String]].self, from: Data(text.utf8))) ?? [:]
     }()
 }
+
+/// Freiwillige Arbeiten ohne Journalzug. Die Nummer gehört zum Fall
+/// im Papierheft und darf nicht aus der Klasse einer Lernstation entstehen.
+public struct Papierauftrag: Identifiable, Equatable, Sendable {
+    public let id, nummer, titel, aufgabe, geschichte, code: String
+    public let fach: Reisefach
+    fileprivate let rückfrage, beobachtung: String
+
+    public init?(_ fall: Forscherfall) {
+        guard let r = Self.texte[fall.id], r.count == 6,
+              r[0].hasPrefix(String(fall.klasse) + "."), r[1] == fall.code else { return nil }
+        id = fall.id
+        nummer = r[0]
+        titel = r[2]
+        aufgabe = r[3]
+        rückfrage = r[4]
+        beobachtung = r[5]
+        geschichte = fall.titel
+        code = fall.code
+        fach = fall.fach
+    }
+
+    public static func auswahl(_ kanton: Reisekanton, klasse: Int, fach: Reisefach?, suche: String) -> [Self] {
+        let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Forscherfall.forschungsfälle(klasse: klasse, kanton: kanton)
+            .compactMap { Papierauftrag($0) }
+            .filter { p in
+                (fach == nil || fach == p.fach) &&
+                (wort.isEmpty || [p.nummer, p.titel, p.geschichte, p.aufgabe, p.code].contains {
+                    $0.localizedStandardContains(wort)
+                })
+            }.sorted { $0.nummer < $1.nummer }
+    }
+
+    private static let texte: [String: [String]] = {
+        let papier = #"""
+        {
+         "deutsch-1-tor-forschen-v1": [
+          "1.01",
+          "D.6.C.1.c",
+          "Das verzauberte Tier",
+          "Erfinde ein Tier im Märchen. Zeichne es. Gib ihm zwei Zeichen, die verraten, wer es früher war. Erzähl davon.",
+          "Zeig auf die zwei Zeichen an deinem Tier. Was verrät dir jedes davon?",
+          "Das Kind deutet beide Zeichen, etwa eine Krone und eine Stimme, die einst im Schloss zu hören war."
+         ],
+         "deutsch-1-buchteam-forschen-v1": [
+          "1.02",
+          "D.6.B.1.a",
+          "Ein Buch zu zweit",
+          "Der Fuchs hat die Geschichte erfunden. Der Bär hat die Bilder gemalt. Male den Umschlag. Was würdest du für die beiden darauf schreiben?",
+          "Schau auf deinen Umschlag. Wie zeigst du, was der Fuchs und was der Bär gemacht hat?",
+          "Aus beiden Angaben wird deutlich, wer die Geschichte erfunden und wer die Bilder gemacht hat."
+         ],
+         "nmg-1-fruchtteller-forschen-v1": [
+          "1.03",
+          "NMG.1.3.a",
+          "Bunte Schalen",
+          "Zeichne drei Früchte. Zwei haben aussen dieselbe Farbe. Lege mit dem Finger einen Kreis um das Paar. Sag, was zusammenpasst.",
+          "Zeig mit dem Finger auf dein Paar. Welche Farbe siehst du bei beiden Früchten aussen?",
+          "Die Auswahl richtet sich nach der gezeichneten Schale. Form und Fruchtfleisch können sich unterscheiden."
+         ],
+         "nmg-1-badfahrt-forschen-v1": [
+          "1.04",
+          "NMG.7.3.c",
+          "Zwei Wege zum Zoo",
+          "Male zwei Wege zum Zoo. Auf jedem Weg fährst du mit zwei Fahrzeugen. Eins kommt auf beiden Wegen vor. Zeig es.",
+          "Fahre beide Wege mit dem Finger nach. Welches Fahrzeug findest du auf beiden Wegen?",
+          "Auf jedem Weg ist das gemeinsame Fahrzeug zu finden. Die beiden übrigen sind verschieden."
+         ],
+         "informatik-1-fuchsfest-forschen-v1": [
+          "1.05",
+          "MI.1.2.c",
+          "Einladung zum Mondfest",
+          "Male einen Mond auf die Einladung zum Mondfest. Das Fest ist im Garten. Sag, was der Mond zeigt und was du zum Ort dazusagst.",
+          "Schau auf deine Einladung. Woran erkennst du das Fest und woran den Ort?",
+          "Die Angabe «im Garten» und der Mond als Bild für das Fest haben unterschiedliche Aufgaben."
+         ],
+         "informatik-1-hasen-forschen-v1": [
+          "1.06",
+          "MI.2.2.a",
+          "Der Käfer macht Pause",
+          "Male vier Felder in einer Reihe. Schreibe 1, 2, 3, 4 hinein. Dein Finger ist der Käfer. Starte bei 1. Geh zweimal je ein Feld vor und warte einmal. Wo bist du jeweils?",
+          "Mach die Pause an einer anderen Stelle. Auf welchem Feld landest du jetzt?",
+          "Zwei Bewegungen um je ein Feld führen zu Feld 3. Beim Warten bleibt der Finger an der gleichen Stelle."
+         ],
+         "spur-1-1-v1": [
+          "1.07",
+          "NMG.1.6.a",
+          "Post für den Frosch",
+          "Nimm ein Blatt als Brief. Die eine Hand ist die Ente, die andere der Frosch. Schick den Brief hin und zurück. Sag jedes Mal, wer die Post bringt.",
+          "Schick den Brief hin und zurück. Welche Hand bringt ihn zurück und welches Tier spielt sie?",
+          "Das Kind lässt den Brief die Hand wechseln und nennt auf dem Rückweg das andere Tier als Boten."
+         ],
+         "spur-2-1-v1": [
+          "1.08",
+          "NMG.2.2.b",
+          "Ein Platz im Schatten",
+          "Male die Eidechse auf ihrem Stein. Jetzt sucht sie Schatten unter dem Stein. Zeichne sie noch einmal. Erzähle, wozu ihr der Stein jetzt dient.",
+          "Zeig die Eidechse auf beiden Bildern. Wie hilft ihr der Stein auf deinem zweiten Bild?",
+          "Das Kind zeigt im ersten Bild auf die Oberseite und im zweiten auf den Platz unter dem Stein. Es nennt den Zweck eines Platzes."
+         ],
+         "spur-3-1-v1": [
+          "1.09",
+          "NMG.3.1.a",
+          "Ein Schubs zur Seite",
+          "Male eine Bahn für einen Ball. Markiere, wo du ihm einen Schubs zur Seite gibst. Fahre mit dem Finger über die Bahn und erzähle, was sich beim Schubs ändert.",
+          "Zeig auf die Stelle mit dem Schubs. In welche Richtung fährt dein Finger davor und in welche danach?",
+          "Das Kind markiert den Ort des Schubs und zeigt mit dem Finger, wie die Bahn dort ihre Richtung ändert."
+         ],
+         "spur-4-1-v1": [
+          "1.10",
+          "NMG.4.1.a",
+          "Anker los!",
+          "Trommel und Pfeife sind schon vergeben. Die Piraten wollen den Anker werfen. Erfinde ein neues Geräusch dafür. Mach es vor und spiele mit den Händen, was die Piraten tun.",
+          "Mach dein Geräusch noch einmal. Wie kannst du es von Trommel und Pfeife unterscheiden?",
+          "Das Kind macht ein Geräusch, das sich von Trommel und Pfeife unterscheidet, und zeigt das Ankerwerfen."
+         ],
+         "spur-5-1-v1": [
+          "1.11",
+          "NMG.5.1.a",
+          "Die Tür am Spielstall",
+          "Falte ein Blatt wie eine Tür am Spielstall. Halte eine Hälfte fest. Öffne die Tür. Zeige den Rand, der am Stall bleibt.",
+          "Mach die Tür langsam auf und zu. Was tut der Rand, den du gezeigt hast?",
+          "Das Kind zeigt beim Öffnen auf die Falte, die beide Hälften verbindet. Der freie Rand bewegt sich dabei."
+         ],
+         "spur-6-1-v1": [
+          "1.12",
+          "NMG.6.2.a",
+          "Ein Beruf zum Raten",
+          "Spiele eine Coiffeuse. Zeige nur mit den Händen zwei Dinge, die du mit den Haaren machst. Sag dann, welchen Beruf du spielst.",
+          "Spiel ganz still. An welchen zwei Bewegungen kann man deinen Beruf erraten?",
+          "Das Kind macht etwa Kämmen und Schneiden vor und nennt zu diesen Bewegungen den Beruf."
+         ],
+         "spur-7-1-v1": [
+          "1.13",
+          "NMG.7.1.a",
+          "Zwei Morgen mit Musik",
+          "Denk dir für Lia und Noé je einen Morgen aus. Beide singen. Gib jedem Kind noch etwas Eigenes zu tun. Erzähle davon. Spiele vor, was beide tun.",
+          "Spiel beide Morgen noch einmal. Was machst du als Lia und als Noé gleich?",
+          "Das Kind erzählt zwei verschiedene Abläufe und stellt das Singen als gemeinsame Tätigkeit dar, auch wenn die Lieder verschieden sind."
+         ],
+         "spur-8-1-v1": [
+          "1.14",
+          "NMG.8.1.a",
+          "Wo ist der Igel?",
+          "Im Park ist eine rote Rutsche. Im Hof ist eine blaue Rutsche. Im Garten ist eine rote Schaukel. Verstecke den Igel in Gedanken. Gib Tipps zu Farbe und Spielgerät.",
+          "Teste deine Tipps an allen drei Orten. Wie viele Orte passen zu beiden Tipps zusammen?",
+          "Das Kind nennt die Farbe und das Spielgerät des gewählten Ortes. Die beiden Angaben passen zusammen zu genau einem Ort."
+         ],
+         "spur-9-1-v1": [
+          "1.15",
+          "NMG.9.1.c",
+          "Tanzende Finger",
+          "Lass zwei Finger wie Kreisel auf dem Tisch tanzen. Starte sie zusammen. Lass sie nacheinander anhalten. Sag, welcher Finger länger getanzt hat und woran du das merkst.",
+          "Lass die Finger noch einmal tanzen. Woran merkst du, welcher länger tanzt?",
+          "Beide Finger starten zusammen. Das Kind zeigt, welcher Finger länger in Bewegung war, und erklärt, dass dieser später angehalten hat."
+         ],
+         "spur-10-1-v1": [
+          "1.16",
+          "NMG.10.2.a",
+          "Ein Dach für den Turm",
+          "Stell dir vor, dein Turm ist fast fertig. Lade Sam ein, das Dach zu bauen. Zeig es mit den Händen und sag etwas dazu.",
+          "Stell dir vor, du bist Sam. Was sagen dir die Worte und was zeigen dir die Hände?",
+          "Das Kind zeigt etwa auf die Turmspitze und lädt Sam mit passenden Worten zum Aufsetzen des Dachs ein."
+         ],
+         "spur-11-1-v1": [
+          "1.17",
+          "NMG.11.1.a",
+          "Ein Knacken im Wald",
+          "Der Ast hat geknackt. Da kommt der Freund des Häschens aus dem Wald. Spiel das Häschen. Sag, was jetzt passiert. Lass uns raten, wie es sich fühlt.",
+          "Sprich noch einmal wie das Häschen. Was hörst du an seiner Stimme, als der Freund kommt?",
+          "Das Kind zeigt ein Gefühl mit der Stimme oder mit Worten und verbindet es beim Erzählen mit der Ankunft des Freundes."
+         ],
+         "spur-12-1-v1": [
+          "1.18",
+          "NMG.12.4.a",
+          "Ein Fest mit Löffeln",
+          "Die Trommel ist weg. Der Igel findet zwei Löffel. Zeig mit den Händen, wie er damit beim Fest Musik machen kann. Mach den Klang mit dem Mund nach.",
+          "Mach die Musik ganz langsam. Bei welcher Bewegung deiner Hände hörst du den Klang?",
+          "Das Kind zeigt, wie die Löffel einen Klang erzeugen könnten, und imitiert ein Geräusch oder einen Rhythmus dazu."
+         ],
+         "deutsch-2-sternenfaden-forschen-v1": [
+          "2.01",
+          "D.6.C.1.d",
+          "Spuren im Schnee",
+          "Der Riese will im Schnee den Rückweg finden. Spuren wehen zu. Male, was er vor dem Losgehen mitnimmt und unterwegs tut.",
+          "Stell dir vor, der Schnee hat alle Fussspuren verdeckt. Wie hilft deine Idee dem Riesen jetzt nach Hause?",
+          "Eine Handlung wie das Aufhängen farbiger Bänder hilft auch dort, wo keine Fussspuren mehr zu sehen sind."
+         ],
+         "deutsch-2-igelprobe-forschen-v1": [
+          "2.02",
+          "D.6.A.2.b",
+          "Die leise Maus",
+          "Ein kleines Tier hat Angst vor Lärm. Spiele vor, wie die Maus ihm hilft. Erzähle dann, was das über die Maus sagt.",
+          "Spiel die Maus noch einmal. Was tut sie für das Tier und was verrät dir das über die Maus?",
+          "Das Kind verbindet seine Beschreibung der Maus mit einem Verhalten, das dem anderen Tier hilft."
+         ],
+         "nmg-2-morgenkreis-forschen-v1": [
+          "2.03",
+          "NMG.12.3.a",
+          "Ein Gruss für den Bären",
+          "Erfinde einen Gruss für den Stoffbären. Spiele drei Morgen vor. Nur am zweiten Morgen kommt etwas dazu. Was bleibt jeden Tag gleich?",
+          "Vergleiche deine drei Grüsse. Was kannst du beim zweiten Gruss weglassen, damit alle gleich sind?",
+          "Ein wiederkehrender Teil des Grusses ist an allen drei Tagen zu erkennen und lässt sich von der einmaligen Ergänzung trennen."
+         ],
+         "nmg-2-hoerspiel-forschen-v1": [
+          "2.04",
+          "NMG.4.2.a",
+          "Rascheln und Klopfen",
+          "Raschle mit einer Hand mit Papier. Klopfe zugleich mit der anderen auf den Tisch. Hör mit einer Hand auf. Erkläre, welcher Ton bleibt und woher er kommt.",
+          "Halte jetzt die andere Hand still. Welches Geräusch hörst du noch und woher kommt es?",
+          "Ein Geräusch hört mit der passenden Handlung auf. Das andere kann weiterklingen."
+         ],
+         "informatik-2-bildzeile-forschen-v1": [
+          "2.05",
+          "MI.1.3.b",
+          "Ein Boot im Rahmen",
+          "Male ein Bild mit einem Boot. Zeichne einen Rahmen darum und male aussen etwas dazu. Erfinde eine Zeile nur für das Bild im Rahmen.",
+          "Decke alles ausserhalb des Rahmens ab. Passt dein Satz noch zu dem Bild, das du siehst?",
+          "Der Satz trifft auf das Bild innerhalb des Rahmens zu. Das hinzugefügte Motiv bleibt draussen."
+         ],
+         "informatik-2-bildermappe-forschen-v1": [
+          "2.06",
+          "MI.2.3.c",
+          "Wo steckt der Stern?",
+          "Zeichne zwei Ordner. Gib ihnen Namen. Verteile die Bilder Mond, Wolke und Stern. Beschreibe den Weg zum Stern, ohne darauf zu zeigen.",
+          "Folge deinen Worten. Welchen Ordner öffnest du und wie heisst das Bild, das du suchst?",
+          "Die Wegbeschreibung nennt zuerst den passenden Ordner und dann den Namen des gesuchten Bildes."
+         ],
+         "spur-1-2-v1": [
+          "2.07",
+          "NMG.1.2.b",
+          "Tschüss, kleiner Bär",
+          "Erfinde einen Abschiedsgruss ohne Berührung. Sprich für das Bärenkind. Sag dem Fuchs, was du möchtest und was er lassen soll.",
+          "Hör als Fuchs zu. Wie darfst du dich verabschieden und was sollst du lassen?",
+          "Das Kind nennt einen eigenen Gruss und sagt aus der Sicht des Bärenkindes, welche Berührung es nicht möchte."
+         ],
+         "spur-2-2-v1": [
+          "2.08",
+          "NMG.2.4.a",
+          "Zwei neue Vögel",
+          "Zeichne für die Vogelkarte zwei neue Vögel. Gib ihnen etwas Gleiches und etwas Verschiedenes. Zeige mit dem Finger auf beide Stellen und erzähle davon.",
+          "Vergleiche deine Vögel vom Schnabel bis zum Schwanz. Wo siehst du etwas Gleiches und wo einen Unterschied?",
+          "Das Kind benennt ein Merkmal an beiden Vögeln und beschreibt einen Unterschied, etwa zwei verschiedene Schwanzformen."
+         ],
+         "spur-3-2-v1": [
+          "2.09",
+          "NMG.3.4.b",
+          "Das Fernrohr aus Papier",
+          "Forme aus Papier ein Fernrohr. Öffne es wieder. Beschreibe einer Figur, die beim Basteln nicht dabei war, welche Spur du jetzt noch am Blatt findest.",
+          "Leg das Blatt flach hin und lass es los. Was siehst du jetzt noch von der Form deines Fernrohrs?",
+          "Das Kind zeigt eine sichtbare Spur des Rollens oder beschreibt, dass sich das Blatt wieder glättet und die frühere Form kaum zu erkennen ist."
+         ],
+         "spur-4-2-v1": [
+          "2.10",
+          "NMG.4.4.1b",
+          "Ein Wind, zwei Wirkungen",
+          "Denk dir ein Windbild aus. Ein Papierdrachen fliegt hoch. Auf der Wiese will jemand ein Blatt Papier flach hinlegen. Spiele den Wind mit den Händen und erzähle von beiden Dingen.",
+          "Zeig den Wind noch einmal. Bei welchem Plan hilft er dir und bei welchem stört er dich?",
+          "Das Kind beschreibt, wie der Wind den Drachen trägt und das Papier anhebt oder verschiebt. Es sagt, weshalb das für die beiden Vorhaben verschieden ist."
+         ],
+         "spur-5-2-v1": [
+          "2.11",
+          "NMG.5.3.b",
+          "Ein Tropfen Farbe",
+          "Male den tropfenden Pinsel zweimal. Erfinde für das zweite Bild einen Schutz für den Tisch. Zeichne in beiden Bildern den Weg eines Tropfens.",
+          "Fahre beide Wege mit dem Finger nach. Wo landet der Tropfen auf jedem deiner Bilder?",
+          "Das Kind zeigt, wo der Tropfen zuerst den Tisch trifft und wie die eigene Erfindung ihn vorher auffängt."
+         ],
+         "spur-6-2-v1": [
+          "2.12",
+          "NMG.6.3.b",
+          "Vom Saft zurück zum Apfel",
+          "Male drei Bilder vom Apfel bis zum Saft im Glas. Erzähl die Geschichte rückwärts. Zeige am Ende, woraus der Saft gemacht ist.",
+          "Starte beim Glas. Wie kommst du über dein mittleres Bild zurück zum Anfang der Geschichte?",
+          "Das Kind geht vom Saft über einen Arbeitsschritt wie das Pressen zurück zum ganzen Apfel und benennt ihn als Ausgangsmaterial."
+         ],
+         "spur-7-2-v1": [
+          "2.13",
+          "NMG.7.2.b",
+          "Wohnen in Moos",
+          "Male das Dorf Moos am See. Zeichne ein Hausboot und ein Haus am Ufer. Lass aus jedem Zuhause eine Figur erzählen, wie sie dort wohnt.",
+          "Erzähle noch einmal als beide Figuren. Woran hörst du, wer auf dem Hausboot wohnt?",
+          "Das Kind zeigt zwei Wohnorte im gleichen Dorf und beschreibt einen Unterschied, etwa das Wohnen auf dem Wasser und an Land."
+         ],
+         "spur-8-2-v1": [
+          "2.14",
+          "NMG.8.3.a",
+          "Der Dorfplatz im Wandel",
+          "Male den Dorfplatz mit dem Schachfeld. Male ihn ein Jahr später noch einmal. Ändere genau eine Sache. Zeige sie und erzähle, was gleich geblieben ist.",
+          "Lege deine Bilder nebeneinander. Wo findest du den einzigen Unterschied?",
+          "Das Kind zeigt auf beiden Bildern dieselbe Stelle, beschreibt die Veränderung und nennt ein Merkmal, das auf beiden Bildern zu sehen ist."
+         ],
+         "spur-9-2-v1": [
+          "2.15",
+          "NMG.9.3.b",
+          "Die Spur im Hof",
+          "Male einen Hof von oben. Hinter dem Haus sind Steine im Kreis und daneben steht «Brunnenrand». Zeichne ein, wo früher Wasser geholt wurde. Erkläre deine Zeichnung.",
+          "Zeig auf den Ort, den du eingezeichnet hast. Welches Wort im Plan hat dir geholfen?",
+          "Das Kind setzt den Brunnen beim Steinring hinter dem Haus ein und verweist auf die Beschriftung des Rings."
+         ],
+         "spur-10-2-v1": [
+          "2.16",
+          "NMG.10.3.c",
+          "Im Dorfmuseum",
+          "Denk dir einen alten Gegenstand für das Dorfmuseum aus. Male ihn. Führe die Gäste im Spiel zu deinem Bild und erzähle ihnen, was sie daran über früher lernen können.",
+          "Spiele einen Gast im Museum. Wie würdest du nach deiner Führung das alte Ding benutzen?",
+          "Das Kind stellt einen Gegenstand vor und beschreibt eine frühere Verwendung, die es den Gästen im Museum zeigen möchte."
+         ],
+         "spur-11-2-v1": [
+          "2.17",
+          "NMG.11.2.b",
+          "Leiser Mut",
+          "Erfinde eine kurze Geschichte über leisen Mut. Erzähle, was der Figur schwerfällt und was sie trotzdem tut. Sag, warum das für dich mutig ist.",
+          "Denk an die mutige Stelle in deiner Geschichte. Wie zeigst du, was der Figur schwerfällt?",
+          "Das Kind benennt im eigenen Beispiel eine Schwierigkeit und begründet, warum die leise Handlung der Figur Mut kostet."
+         ],
+         "spur-12-2-v1": [
+          "2.18",
+          "NMG.12.3.b",
+          "Pause im Puppentheater",
+          "Im Puppentheater fehlt die Glocke. Erfinde ein Zeichen für die Pause. Spiel mit den Fingern zwei kurze Stücke. Zeig bei jeder Pause dein Zeichen.",
+          "Spiele beide Pausen noch einmal. Woran erkennst du bei beiden Stücken, dass die Pause beginnt?",
+          "Das Kind wiederholt in beiden Spielen dasselbe erkennbare Zeichen am Übergang zur Pause."
+         ],
+         "deutsch-3-blickwinkel-forschen-v1": [
+          "3.01",
+          "D.6.A.1.d",
+          "Landung im Ballon",
+          "Erzähle dieselbe Landung einmal als Kind im Ballon und einmal als Kind unten. Lass die anderen raten, wer gerade spricht.",
+          "Erzähle die Landung noch einmal, ohne deinen Platz zu nennen. Woran kann man hören, wo du jeweils bist?",
+          "Jede Stimme nennt etwas, das zu ihrem Standort passt. Beispielsweise kommt der Boden näher oder der Korb schwebt von oben herab."
+         ],
+         "deutsch-3-probe-forschen-v1": [
+          "3.02",
+          "D.6.C.1.f",
+          "Mein Würfelspiel",
+          "Erfinde ein Würfelspiel. Schreibe einen Satz für die Anleitung und einen Satz für eine Geschichte über das Spiel. Zeige, woran du sie unterscheidest.",
+          "Lies beide Sätze ohne Titel vor. An welchen Wörtern erkennst du den Unterschied zwischen Spielregel und Geschichte?",
+          "Eine Regel sagt, was bei einem Wurf zu tun ist. Die Geschichte erzählt von einem bestimmten Ereignis."
+         ],
+         "nmg-3-marktspiel-forschen-v1": [
+          "3.03",
+          "NMG.6.4.c",
+          "Der wandernde Bon",
+          "Male drei Marktstände A, B und C. A kauft bei B einen Apfel mit einem Bon. B kauft damit bei C eine Birne. Zeichne Pfeile für den Bon und für die Früchte.",
+          "Fahre die Pfeile mit dem Finger nach. Wie zeigst du, dass für beide Einkäufe derselbe Bon reicht?",
+          "Der Bon wechselt zweimal die Hand. Wer ihn für den Apfel erhält, kann denselben Bon für die Birne weitergeben."
+         ],
+         "nmg-3-hecke-forschen-v1": [
+          "3.04",
+          "NMG.2.1.d",
+          "Die Hummel an der Blüte",
+          "Zeichne eine Hummel und eine Blüte. Zeige mit einem Pfeil, wohin der Nektar gelangt. Welche Beobachtung würde zu deinem Pfeil passen?",
+          "Folge deinem Pfeil mit dem Finger. Was müsstest du an der Blüte sehen, um die Richtung zu prüfen?",
+          "Der Pfeil führt von der Blüte zur Hummel. Die Beschreibung geht über die blosse Nähe beider hinaus."
+         ],
+         "informatik-3-radioblitz-forschen-v1": [
+          "3.05",
+          "MI.1.2.d",
+          "Schulfest im Radio",
+          "Mach eine kurze Radiosendung über ein erfundenes Schulfest. Baue eine nützliche Auskunft und einen Witz ein. Sprich danach nur den Teil mit der Auskunft.",
+          "Sprich die Auskunft ohne den Witz. Was kannst du mit dieser Auskunft für den Besuch am Fest planen?",
+          "Ein verwendbarer Hinweis wie Ort und Zeit bleibt erhalten, wenn das Kind den unterhaltenden Teil weglässt."
+         ],
+         "informatik-3-saatband-forschen-v1": [
+          "3.06",
+          "MI.2.2.c",
+          "Der Paketroboter",
+          "Male je ein Paket auf vier kleine Zettel. Nur zwei tragen einen Pfeil. Spiele den Roboter. Prüfe jeden Zettel und drehe nur die mit Pfeil um. Erzähle, was du tust.",
+          "Lege die vier Zettel wie am Anfang hin. Prüfe sie in umgekehrter Reihenfolge. Wann drehst du ein Paket um?",
+          "Jedes Paket wird geprüft. Die Drehung folgt nur beim Pfeil. Die Reihenfolge der Pakete darf wechseln."
+         ],
+         "spur-1-3-v1": [
+          "3.07",
+          "NMG.1.1.c",
+          "Drei Türme aus dem Kopf",
+          "Zeichne für Kim einen Plan mit drei Türmen. Decke ihn zu und zeichne ihn aus dem Kopf. Zeige an beiden Bildern, wo ein Turm am gleichen Platz steht oder verrutscht ist.",
+          "Lege beide Bilder nebeneinander. Wie zeigst du mit den zwei anderen Türmen, ob ein Turm verrutscht ist?",
+          "Das Kind zeigt auf zwei bestimmte Stellen und beschreibt die Lage eines Turms etwa im Vergleich zu den beiden anderen."
+         ],
+         "spur-2-3-v1": [
+          "3.08",
+          "NMG.2.6.f",
+          "Platz für Kräuter",
+          "Zeichne eine Kräuterinsel zwischen Tor und Bank. Zeichne einen Weg zur Bank und einen Platz für die Füsse beim Sitzen. Erkläre, wie die Kräuter Platz behalten.",
+          "Laufe mit zwei Fingern zur Bank und stelle sie dort als Füsse hin. Kommst du dabei irgendwo an die Kräuter?",
+          "Das Kind zeigt auf dem Plan, wo der Weg an den Pflanzen vorbeiführt und wo beim Sitzen die Füsse stehen, ohne die Kräuter zu treffen."
+         ],
+         "spur-3-3-v1": [
+          "3.09",
+          "NMG.3.3.c",
+          "Drei Dinge in der Küche",
+          "Zeichne einen Holzlöffel, einen Metalllöffel und ein Schneidebrett aus Holz. Bilde zuerst Gruppen nach dem Material, dann nach der Aufgabe. Erkläre den Wechsel.",
+          "Zeig auf den Holzlöffel. Wie begründest du für jede deiner beiden Regeln, was zu ihm gehört?",
+          "Das Kind legt den Holzlöffel einmal zum Holzbrett und einmal zum Metalllöffel. Es nennt jeweils die Regel für die Gruppe."
+         ],
+         "spur-4-3-v1": [
+          "3.10",
+          "NMG.4.5.c",
+          "Tag und Nacht",
+          "Zeichne die Modell-Erde mit der Lampe links daneben. Markiere einen Ort mit Tag und einen mit Nacht. Erkläre, wie du die beiden Plätze gefunden hast.",
+          "Zeige mit dem Finger, wie das Licht der Lampe fällt. Wie prüfst du damit deine beiden Markierungen?",
+          "Das Kind markiert den Tag auf der zur Lampe gewandten Hälfte und die Nacht auf der abgewandten Hälfte. Es zeigt die Richtung des Lichts."
+         ],
+         "spur-5-3-v1": [
+          "3.11",
+          "NMG.5.1.c",
+          "Muscheln im Gleichgewicht",
+          "Eine Stange liegt in der Mitte auf. Links hängt eine Muschel 9 cm von der Mitte, rechts eine gleich schwere 5 cm. Zeichne, wie du eine versetzt, bis die Stange eben ist.",
+          "Markiere die Mitte der Stange. Welche Abstände vergleichst du, um deine neue Stelle für die Muschel zu prüfen?",
+          "Das Kind markiert die alte und die neue Stelle und zeigt, dass beide Muscheln nun gleich weit von der Mitte entfernt sind."
+         ],
+         "spur-6-3-v1": [
+          "3.12",
+          "NMG.6.1.c",
+          "Hilfe fürs Schattenspiel",
+          "Beim Schattenspiel haben erst zwei von fünf fertigen Figuren einen Stab. Für die Probe brauchen alle fünf einen. Sag dem nächsten Team, was noch zu tun ist.",
+          "Male für jede Figur einen Punkt. Wie zeigst du an den Punkten, ob die Zahl der Stäbe in deinem Auftrag passt?",
+          "Das Kind sagt, dass noch drei Stäbe fehlen und jede Figur ohne Stab einen bekommen soll."
+         ],
+         "spur-7-3-v1": [
+          "3.13",
+          "NMG.7.3.d",
+          "Das Tram zum Töpferkurs",
+          "Der Töpferkurs beginnt jeden Freitag um 14 Uhr an der Haltestelle. Schreibe eine passende Zeile für den Tramfahrplan. Erzähle, wie viel Zeit bis zum Kurs bleibt.",
+          "Zähle von deiner Ankunft bis 14 Uhr weiter. Wie prüfst du mit dem Fahrplan, ob die Wartezeit jeden Freitag passt?",
+          "Das Kind nennt eine Ankunft vor 14 Uhr an jedem Freitag und berechnet die Wartezeit passend zur erfundenen Ankunft."
+         ],
+         "spur-8-3-v1": [
+          "3.14",
+          "NMG.8.5.d",
+          "Zeichen im Gartenplan",
+          "Zeichne den Garten von oben. Oben wachsen von links nach rechts Mais, Erbsen und Rüben. Erfinde für jedes Beet ein Zeichen. Erkläre die Zeichen neben dem Plan.",
+          "Decke den Auftrag zu. Welche drei Pflanzen liest du mit deinen Zeichen von links nach rechts ab?",
+          "Das Kind setzt drei verschiedene Zeichen in der beschriebenen Reihenfolge ein und ordnet in der Legende jedem Zeichen die passende Pflanze zu."
+         ],
+         "spur-9-3-v1": [
+          "3.15",
+          "NMG.9.1.d",
+          "Drei Abende im Lager",
+          "Plane drei neue Abende am Lagerfeuer. Jeden Abend soll etwas anderes passieren. Alle drei Abende sollen zur gleichen Zeit enden. Stelle den Plan mit den Uhrzeiten vor.",
+          "Lies deinen Plan für die drei Abende vor. Was fällt dir auf, wenn du die Tätigkeiten und die Zeiten am Schluss vergleichst?",
+          "Das Kind nennt drei verschiedene Tätigkeiten und bei jeder dieselbe Uhrzeit für das Ende."
+         ],
+         "spur-10-3-v1": [
+          "3.16",
+          "NMG.10.5.b",
+          "Wer spricht für wen?",
+          "Spiele Eli am Schulfest. Melde für die Klasse den Flohmarkt an. Sage danach deinen eigenen Wunsch für das Fest. Man soll hören, wer was möchte.",
+          "Sprich deine beiden Sätze noch einmal als Eli. Mit welchen Wörtern zeigst du, für wen du gerade sprichst?",
+          "Das Kind spricht bei der Anmeldung im Namen der Klasse und kennzeichnet einen weiteren Wunsch ausdrücklich als eigenen."
+         ],
+         "spur-11-3-v1": [
+          "3.17",
+          "NMG.11.3.d",
+          "Der geheime Lagerdienst",
+          "Im Lager übernimmt ein Kind einen Dienst am Essplatz. Stell zwei seiner Handlungen vor, ohne den Dienst zu nennen. Verrate dann die Aufgabe und erkläre die Hinweise.",
+          "Spiele die beiden Handlungen einzeln vor. Wie erklärst du bei jeder, was sie mit dem Dienst zu tun hat?",
+          "Das Kind schildert zwei Handlungen, die auf dieselbe Aufgabe hinweisen, und erklärt den Zusammenhang zwischen Handlung und Aufgabe."
+         ],
+         "spur-12-3-v1": [
+          "3.18",
+          "NMG.12.2.c",
+          "Vier Zeilen, zwei Gruppen",
+          "Erfinde für vier Zeilen eines Psalms einen Leseplan für zwei Gruppen. Zeige mit den Händen, wann welche Gruppe spricht. Erkläre, wie die Gruppen sich abwechseln.",
+          "Zeige zu jeder der vier Zeilen dein Handzeichen. Woran können beide Gruppen erkennen, wann du sie aufrufst?",
+          "Das Kind ordnet die vier Zeilen den Gruppen zu. An den Handzeichen ist zu sehen, wann die sprechende Gruppe wechselt."
+         ],
+         "deutsch-4-stimmung-forschen-v1": [
+          "4.01",
+          "D.2.C.1.e",
+          "Die leere Schaukel",
+          "Im Garten hängt eine leere Schaukel. Erzähle in zwei Sätzen zuerst etwas Lustiges, dann etwas Unheimliches darüber. Markiere die Wörter, die die Stimmung verändern.",
+          "Lies beide Sätze ohne die markierten Wörter. Was merkst du jetzt an der Stimmung der beiden Sätze?",
+          "Die beiden Fassungen behalten die Schaukel bei. Konkrete Wörter wie «kichert» oder «knarrt» verändern die Wirkung."
+         ],
+         "deutsch-4-zettel-forschen-v1": [
+          "4.02",
+          "D.6.A.2.d",
+          "Ein Brief auf Umwegen",
+          "Ein Brief landet zuerst im falschen Haus. Erfinde eine überraschende Wendung und fasse die Geschichte in einem Satz zusammen.",
+          "Lies nur deine Kurzfassung. Wo hörst du heraus, was den Weg des Briefes so überraschend verändert?",
+          "In der Kurzfassung kommt vor, wodurch sich der Weg des Briefes ändert. Einzelheiten dürfen wegfallen."
+         ],
+         "nmg-4-magnetprobe-forschen-v1": [
+          "4.03",
+          "NMG.5.2.2c",
+          "Zwei Wege zum Magneten",
+          "Zwei Klammern rücken gerade auf einen Magneten zu. Eine rückt von 8 auf 3 cm. Erfinde für die zweite einen anderen Start bei gleichem Weg. Zeichne im selben Massstab.",
+          "Fahre beide Wege zum Magneten nach. Wie prüfst du mit den Start- und Endzahlen, ob beide Klammern gleich weit rücken?",
+          "Beide Abstände nehmen um 5 cm ab, zum Beispiel von 7 auf 2 cm. Die gezeichneten Wege verwenden denselben Massstab."
+         ],
+         "nmg-4-zeitband-forschen-v1": [
+          "4.04",
+          "NMG.9.1.f",
+          "Umzug zwischen zwei Geburten",
+          "Zeichne ein Zeitband für eine erfundene Familie. Zwei Geburten liegen 20 Jahre auseinander. Trage einen Umzug dazwischen ein und gib die Abstände zu beiden Geburten an.",
+          "Fahre von der ersten Geburt über den Umzug zur zweiten. Wie viele Jahre erhältst du für den ganzen Weg?",
+          "Beide Zeitabstände sind grösser als null und ergeben zusammen 20 Jahre."
+         ],
+         "informatik-4-badifest-forschen-v1": [
+          "4.05",
+          "MI.1.2.e",
+          "Der korrigierte Aushang",
+          "Schreibe für eine erfundene Lesung einen alten Aushang und eine neuere Korrektur. Verlege nur den Ort. Zeige, wie man erkennt, welcher Aushang jetzt gilt.",
+          "Vertausche die Aushänge. Woran erkennst du jetzt den neuen und welche Angabe zur Lesung hast du geändert?",
+          "Datierung und Veranstaltung sind eindeutig. Beide nennen denselben Veranstaltungstag, aber verschiedene Orte."
+         ],
+         "informatik-4-lichtspur-forschen-v1": [
+          "4.06",
+          "MI.2.2.e",
+          "Zwei Automaten im Test",
+          "Ein Automat zeigt immer zwei Punkte, der andere die Würfelzahl. Erfinde drei Würfe mit einer Zwei und mindestens einer anderen Zahl. Zeichne beide Anzeigen. Wo weichen sie ab?",
+          "Lies deine drei Würfe der Reihe nach. Bei welchem Wurf siehst du zum ersten Mal verschiedene Anzeigen?",
+          "Bei einer Zwei stimmen die Anzeigen überein. Bei mindestens einem anderen Wurf unterscheiden sie sich."
+         ],
+         "spur-1-4-v1": [
+          "4.07",
+          "NMG.1.1.d",
+          "Zurück von der Insel",
+          "Die Inselreise geht weiter. Denke dir zwei Rückfahrten aus. Lass eine Sache gleich und ändere eine andere. Erzähle von beiden Reisen so, als wärst du selbst an Bord.",
+          "Erzähle als Kind an Bord von beiden Fahrten. Wie zeigst du mit deinen Worten, was bleibt und was sich ändert?",
+          "Das Kind spricht in der Ichform. Es nennt für beide Fahrten ein gemeinsames Merkmal und beschreibt, was sich verändert hat."
+         ],
+         "spur-2-4-v1": [
+          "4.08",
+          "NMG.2.5.c",
+          "Spuren im Holz",
+          "Auf einer Baumscheibe siehst du zwei Narben. Eine entstand vor 42 Jahren. Erfinde ein Alter für die jüngere. Zeichne beide Zeitpunkte und erkläre ihren Abstand.",
+          "Gehe von der älteren Narbe bis heute. Wie prüfst du mit einem Halt bei der jüngeren Narbe, ob dein Zeitabstand passt?",
+          "Das Kind setzt die jüngere Narbe näher bei heute ein und nennt als Abstand die Differenz der beiden Altersangaben in Jahren."
+         ],
+         "spur-3-4-v1": [
+          "4.09",
+          "NMG.3.1.e",
+          "Zwei Griffe an der Tür",
+          "Zeichne eine Tür von oben mit einem Griff nahe am Scharnier und einem weiter weg. Drücke jeweils quer zur Tür. Zeichne die Kraft als Pfeil. Länger heisst mehr Kraft.",
+          "Zeige mit dem Finger, wie du an jedem Griff drückst. Wie passen Richtung und Länge deiner Pfeile dazu?",
+          "Das Kind zeichnet beide Pfeile quer zur Tür. Es ordnet den kürzeren Kraftpfeil dem Griff mit dem grösseren Abstand zum Scharnier zu."
+         ],
+         "spur-4-4-v1": [
+          "4.10",
+          "NMG.4.4.1d",
+          "Drei Tage in Luzern",
+          "Erfinde für Luzern drei Tage mit Wetter, das eher zum Winter passt. Gib jedem Tag eine Mittagstemperatur. Erkläre, was für den Winter spricht und was auch im Sommer vorkommt.",
+          "Lies die drei Berichte vor. Was spricht zusammen für Winter und was könntest du auch an einem Sommertag beobachten?",
+          "Das Kind vergleicht mehrere Tage und nennt ein Wettermerkmal, das die Jahreszeit allein offenlässt, etwa Wind."
+         ],
+         "spur-5-4-v1": [
+          "4.11",
+          "NMG.5.1.d",
+          "Zwei Papierbrücken",
+          "Zeichne die Enden der Papierbrücken als M und V. Unter dem Auto sinkt die Mitte beim M um 2 mm, beim V um 5 mm. Zeige das mit Pfeilen. Beschreibe den Unterschied in mm.",
+          "Zeichne beide Pfeile von derselben Linie aus nach unten. Wie liest du an den Spitzen den Unterschied in Millimetern ab?",
+          "Das Kind ordnet dem M den kürzeren und dem V den längeren Pfeil nach unten zu und nennt den Unterschied von 3 mm."
+         ],
+         "spur-6-4-v1": [
+          "4.12",
+          "NMG.6.2.d",
+          "Abenddienst im Zug",
+          "Die Lokführerin erzählt «Heute habe ich Abenddienst. Meine Familie und ich spielen erst morgen.» Erfinde eine offene Frage dazu und spiele das Gespräch vor.",
+          "Spiele selbst die Lokführerin. Wie kannst du auf deine Frage antworten, damit man vom Dienst und vom Spielen erfährt?",
+          "Die Frage lädt zum Erzählen ein. In der Antwort verbindet das Kind den Abenddienst mit dem Verschieben der gemeinsamen Spielrunde."
+         ],
+         "spur-7-4-v1": [
+          "4.13",
+          "NMG.7.4.d",
+          "Vier Mikrofone für zwei Klassen",
+          "Rot braucht heute bis 16 Uhr vier Mikrofone, Blau morgen ab 8 Uhr dieselben vier. Verfasse für beide Klassen einen Zettel mit Zeit und Ort der Übergabe. Erkläre den Plan.",
+          "Lies den Zettel für Rot und dann für Blau. Wie prüfst du, ob jede Klasse die vier Geräte rechtzeitig hat?",
+          "Das Kind nennt einen Treffpunkt und legt die Übergabe aller vier Geräte so, dass Rot sie bis 16 Uhr und Blau sie ab 8 Uhr nutzen kann."
+         ],
+         "spur-8-4-v1": [
+          "4.14",
+          "NMG.8.5.f",
+          "Der kleine Campingplatz",
+          "Im Modell des Campingplatzes werden 4 m zu 1 cm. Denk dir Längen für einen Zaun und einen Weg aus. Skizziere beide mit ihren echten und ihren verkleinerten Längen.",
+          "Rechne vom Modell zurück. Welche Längen erhältst du für Zaun und Weg, und passen sie zu deinen echten Längen?",
+          "Das Kind teilt bei beiden Strecken die Meterzahl durch vier und beschriftet die Längen draussen in Metern und im Modell in Zentimetern."
+         ],
+         "spur-9-4-v1": [
+          "4.15",
+          "NMG.9.1.e",
+          "Zwölf Blitze",
+          "Zeichne zwölf Blitze in gleichen Abständen. Markiere zwei verschieden lange Läufe mit Start und Ziel. Erkläre, um wie viele Abstände der längere Lauf den kürzeren übertrifft.",
+          "Gehe die Läufe von Blitz zu Blitz ab. Wie zeigst du mit den Fingern, was du bei jedem Lauf gezählt hast?",
+          "Das Kind zählt bei beiden Läufen die Lücken zwischen den markierten Blitzen und nennt den Unterschied in diesen Einheiten."
+         ],
+         "spur-10-4-v1": [
+          "4.16",
+          "NMG.10.4.e",
+          "Der versteckte Zählfehler",
+          "Erfinde vier verschiedene Wörter für ein Spiel. Jedes Wort zählt einmal. Zeichne eine Strichliste mit einem Zählfehler. Verbessere sie und begründe die Änderung mit der Regel.",
+          "Zeige bei jedem Wort auf den passenden Strich. Wie kannst du damit deine Verbesserung erklären?",
+          "Das Kind ordnet die Striche den Wörtern zu, bezeichnet den eigenen Zählfehler und stellt genau einen Punkt pro Wort her."
+         ],
+         "spur-11-4-v1": [
+          "4.17",
+          "NMG.11.3.e",
+          "Eine Jacke, zwei Gründe",
+          "Erfinde ein Gespräch über eine kaputte Jacke. Die Grossmutter und ihr Enkel wollen sie beide flicken. Gib ihnen verschiedene Gründe. Erkläre, worin sie übereinstimmen.",
+          "Spiele erst die Grossmutter, dann den Enkel. Welche Wörter änderst du, damit man die beiden Gründe unterscheiden kann?",
+          "Das Kind lässt beide Figuren dieselbe Reparatur vorschlagen und ordnet jeder Figur einen anderen Grund dafür zu."
+         ],
+         "spur-12-4-v1": [
+          "4.18",
+          "NMG.12.4.c",
+          "Die Ostergeschichte",
+          "Eine Familie erzählt an Ostern am Feuer von Jesu Auferstehung. Erfinde eine andere Art, dieselbe Geschichte zu zeigen. Berichte, was gleich bleibt und was sich ändert.",
+          "Zeige deine Szene ohne Titel. Woran lässt du erkennen, dass es um dieselbe Geschichte geht wie am Feuer?",
+          "Das Kind nennt den gemeinsamen Inhalt der Darstellungen und beschreibt zwei verschiedene Handlungen, etwa Erzählen und Zeichnen."
+         ],
+         "deutsch-5-spieluhr-forschen-v1": [
+          "5.01",
+          "D.6.A.2.f",
+          "Der verpasste Einsatz",
+          "Jo verpasst den Einsatz. Schreibe zwei kleine Berichte. Im ersten verrät ein Detail Lampenfieber, im zweiten ein zu leises Startsignal. Unterstreiche jedes Detail.",
+          "Wenn du die unterstrichenen Stellen vertauschst, passt dann jeder Bericht noch zu seinem Grund?",
+          "Ein Hinweis bezieht sich auf Jos Aufregung, der andere auf die Hörbarkeit des Signals. Das Verpassen allein erklärt beides noch nicht."
+         ],
+         "deutsch-5-eis-forschen-v1": [
+          "5.02",
+          "D.6.C.1.g",
+          "Als das Eis brach",
+          "Schreibe zwei kurze Szenen mit «Das Eis ist gebrochen». In der einen schmilzt oder bricht echtes Eis. Die andere spielt in einer neuen Klasse. Erkläre den Unterschied.",
+          "Welche Wörter kannst du in jeder Szene einkreisen, damit klar wird, was «Eis» dort bedeutet?",
+          "Die Fortsetzungen geben dem gleichen Ausdruck zwei Bedeutungen. Ein Stück Eis und ein erstes Gespräch sind unterscheidbar."
+         ],
+         "nmg-5-energiekette-forschen-v1": [
+          "5.03",
+          "NMG.3.2.e",
+          "Licht am Velo",
+          "Ein Velodynamo macht aus Bewegung elektrische Energie. Zeichne den Weg vom Rad bis zum Licht. Was ändert sich, wenn das Rad stoppt und es keinen Speicher gibt?",
+          "Wenn du das Rad in Gedanken anhältst, wie weit kommst du dann noch auf dem Weg vom Rad zum Licht?",
+          "Die Skizze unterscheidet Bewegung, elektrische Energie und Licht. Bei stillstehendem Rad liefert der Dynamo der Lampe keine Energie mehr."
+         ],
+         "nmg-5-uferplan-forschen-v1": [
+          "5.04",
+          "NMG.8.3.d",
+          "Vom Grün zum Dorfplatz",
+          "Zeichne zwei Pläne eines Dorfes in verschiedenen Jahren. Lass einen Bach und eine Brücke an derselben Stelle. Zeige, wo aus einer Wiese ein Platz wurde.",
+          "Wie findest du die gleiche Fläche in beiden Jahren wieder, wenn du auf beiden Plänen bei der Brücke startest?",
+          "Zwei datierte Pläne ermöglichen über die festen Bezugspunkte den Vergleich derselben Fläche."
+         ],
+         "informatik-5-teichseite-forschen-v1": [
+          "5.05",
+          "MI.1.3.e",
+          "Ein Foto aus dem Bergheft",
+          "Nora hat für die Mai-Ausgabe des «Berghefts» ein Foto gemacht. Gestalte eine Seite mit eigenem Titel und einem leeren Feld für das Foto. Nenne die Quelle und deinen Beitrag.",
+          "Kannst du auf deiner Seite zeigen, woher das Foto stammt, wer es gemacht hat und was von dir ist?",
+          "Die Beschriftung ordnet Nora das Foto zu und nennt Heft und Monat. Der neue Titel ist als eigener Beitrag erkennbar."
+         ],
+         "informatik-5-suchkarten-forschen-v1": [
+          "5.06",
+          "MI.2.3.i",
+          "Die Suche nach der Insel",
+          "Erfinde drei Karten mit Titel und Kurztext. Für das Wort «Insel» soll die Titelsuche eine und die Suche in Titel und Text zwei Karten finden. Markiere alle Treffer.",
+          "Wie viele Karten findest du für «Insel», wenn du erst die Kurztexte abdeckst und sie dann wieder aufdeckst?",
+          "Eine Karte nennt das Wort im Titel, eine weitere ausschliesslich im Text. Die dritte enthält es nirgends."
+         ],
+         "spur-1-5-v1": [
+          "5.07",
+          "NMG.1.1.e",
+          "Das Spiel der Vogelrufe",
+          "Jan hat nur noch zwei Vogelrufe für sein Spiel. Entwirf den Anfang der Runde und sprich die ersten Sätze als Spielleiter. Wann kommen die Rufe zum Einsatz?",
+          "Wenn du selbst mitspielst und deine Anleitung hörst, weisst du bei jedem der beiden Rufe, was du tun sollst?",
+          "Das Kind baut die beiden Rufe in eine Spielidee ein und gibt den Mitspielenden eine konkrete Anweisung für die erste Runde."
+         ],
+         "spur-2-5-v1": [
+          "5.08",
+          "NMG.2.6.g",
+          "Ein Blick auf den Weiher",
+          "Zeichne den Weiher mit Schilf und zwei Stellen, wo Frösche sitzen. Plane einen Weg zu einem Platz mit Blick auf beide Stellen. Zeige, wie der Weg das Schilf schont.",
+          "Wenn du den Weg mit dem Finger nachfährst, wo kommst du dem Schilf am nächsten und was siehst du am Ziel?",
+          "Das Kind zeichnet den Weg ausserhalb des Schilfs und zeigt vom Beobachtungsplatz zwei freie Blickrichtungen zu den Fröschen."
+         ],
+         "spur-3-5-v1": [
+          "5.09",
+          "NMG.3.1.f",
+          "Welches Lied ist kürzer?",
+          "Erfinde für die Tonprobe zwei Lieder. Das spätere soll kürzer sein. Notiere auf der laufenden Uhr Anfang und Ende beider Lieder. Zeige mit den Zeiten, dass dein Plan passt.",
+          "Welche Dauer erhältst du für jedes Lied, wenn du auf der Uhr vom Anfang bis zum Ende weiterzählst?",
+          "Das Kind nennt vier Zeitpunkte, bildet für jedes Lied den Abstand vom Anfang zum Ende und vergleicht die beiden Dauern."
+         ],
+         "spur-4-5-v1": [
+          "5.10",
+          "NMG.4.1.e",
+          "Der Start im Hörspiel",
+          "Erfinde für den Start des Hörspiels ein Zeichen an der Tafel und eines für die Ohren. Erkläre, was ein Kind mit Blick ins Buch davon bemerkt.",
+          "Wenn du das Zeichen an der Tafel verdeckst, woran erkennst du beim Hörsignal den genauen Start?",
+          "Das Kind beschreibt für denselben Zeitpunkt zwei verschiedene Wege der Wahrnehmung. Es nennt einen, der auch ohne Blick zur Tafel funktioniert."
+         ],
+         "spur-5-5-v1": [
+          "5.11",
+          "NMG.5.1.e",
+          "Zwei Wege zum Sägeblatt",
+          "Wasser und Wind treiben je ein Rad an. Ein Stift nahe am Rand jedes Rads ist über eine Stange mit einem Sägeblatt verbunden. Zeichne beide Wege. Zeige die Bewegung der Stangen.",
+          "Wenn du die Pfeile bei beiden Sägen nachfährst, kannst du die Bewegung beider Stangen mit den Händen zeigen?",
+          "Das Kind führt beide Wege vom jeweiligen Rad über die Stange zum Sägeblatt und zeigt mit der Hand das Schieben und Zurückziehen."
+         ],
+         "spur-6-5-v1": [
+          "5.12",
+          "NMG.6.4.e",
+          "Zehn Kinder, sieben Kreisel",
+          "Zehn Kinder wollen je einen Kreisel. Erst liegen 7 zu je 5 Spielmünzen bereit. Erfinde für die zehn Wünsche eine Runde mit mehr Kreiseln. Lege den Stückpreis fest und vergleiche.",
+          "Was fällt dir bei den Wünschen, der Zahl der Kreisel und dem Stückpreis auf, wenn du beide Runden vergleichst?",
+          "Das Kind hält die zehn Wünsche fest, nennt ein grösseres Angebot und beschreibt, wie sich der Preis pro Kreisel ändert oder gleich bleibt."
+         ],
+         "spur-7-5-v1": [
+          "5.13",
+          "NMG.7.1.e",
+          "Eine ehrliche Schlagzeile",
+          "Ein Chorkind lernt nach Gehör und kann keine Noten lesen. Schreibe die Schlagzeile «Alle im Chor lesen Noten» neu. Erkläre der Redaktion, was über die anderen offenbleibt.",
+          "Kannst du jedes Wort deiner Schlagzeile mit dem belegen, was du über das eine Chorkind weisst?",
+          "Das Kind begrenzt die Aussage auf das bekannte Beispiel und erklärt, weshalb daraus weder eine Mehrheit noch eine genaue Anzahl folgt."
+         ],
+         "spur-8-5-v1": [
+          "5.14",
+          "NMG.8.2.e",
+          "Wozu dient die Wiese?",
+          "Erzähle von zwei Wiesen. Eine liefert Futter für Tiere, die andere dient der Freizeit. Erfinde für jede Wiese eine Szene und erkläre, welche Tätigkeit ihren Zweck zeigt.",
+          "Wenn du nur die Tätigkeiten auf den beiden Wiesen beschreibst, woran erkennt man, wozu jede Wiese dient?",
+          "Das Kind beschreibt für jede Wiese eine sichtbare Handlung, etwa das Verladen von Heu für den Stall und ein Ballspiel, und erklärt daran die Nutzung."
+         ],
+         "spur-9-5-v1": [
+          "5.15",
+          "NMG.9.3.f",
+          "Hinter dem Festwagen",
+          "Zeichne einen hohen Festwagen von oben. Setze einen Hund und zwei Kinder so ein, dass nur eines den Hund sieht. Erzähle die Szene aus beiden Blickwinkeln.",
+          "Wenn du von jedem Kind eine Linie zum Hund ziehst, passen beide Erzählungen zu dem, was du auf dem Plan siehst?",
+          "Das Kind zeichnet oder zeigt die beiden Blicklinien zum Hund. Eine davon trifft auf den Wagen. Dazu passen die zwei Berichte."
+         ],
+         "spur-10-5-v1": [
+          "5.16",
+          "NMG.10.3.g",
+          "Der neue Buskurs",
+          "Das Schulbüro bestimmt die Abfahrtszeit. Spiele das Büro und den Fahrdienst für einen neuen Buskurs. Sprich die Freigabe und die Ansage für die Fahrgäste mit der Zeit.",
+          "Welche Zeit hörst du in jeder Rolle, wenn du die Freigabe und die Ansage direkt nacheinander sprichst?",
+          "Das Kind lässt das Schulbüro eine Zeit freigeben. Anschliessend gibt der Fahrdienst dieselbe Zeit an die Fahrgäste weiter."
+         ],
+         "spur-11-5-v1": [
+          "5.17",
+          "NMG.11.3.f",
+          "Neun Kannen für drei Beete",
+          "Ein Beet ist trocken, zwei sind feucht. Verteile neun Kannen Wasser auf zwei verschiedene Arten. Skizziere beide Pläne. Erkläre, welche Idee von Fairness hinter jedem steckt.",
+          "Wenn du in beiden Plänen die Kannen nachzählst, wie erklärst du danach, was du jeweils fair findest?",
+          "Das Kind verteilt in jedem Plan alle neun Kannen und begründet die Unterschiede etwa mit gleichen Anteilen oder unterschiedlichem Bedarf."
+         ],
+         "spur-12-5-v1": [
+          "5.18",
+          "NMG.12.5.d",
+          "Zwei Kirchgemeinden",
+          "Gestalte für ein Heft die Einträge einer reformierten und einer katholischen Kirchgemeinde. Gib jeweils Religion und Konfession an. Erkläre, warum eine Angabe übereinstimmt.",
+          "Wie erklärst du die Gemeinsamkeit und den Unterschied, wenn du beide Einträge Zeile für Zeile vergleichst?",
+          "Das Kind trägt bei beiden Gemeinden Christentum als Religion ein und ordnet reformiert und katholisch den jeweiligen Konfessionen zu."
+         ],
+         "deutsch-6-fenster-forschen-v1": [
+          "6.01",
+          "D.6.A.2.g",
+          "Das offene Fenster",
+          "Ari schliesst das Fenster. Erfinde einen Anfang, der zwei Gründe offenlässt. Ergänze dann je einen Satz, mit dem einer der Gründe wahrscheinlicher wird.",
+          "Wenn du deine beiden Schlusssätze abdeckst, welche Gründe passen dann noch zu Aris Handlung?",
+          "Beide Lesarten sind mit dem Anfang vereinbar. Die beiden Fortsetzungen liefern unterschiedliche Belege."
+         ],
+         "deutsch-6-satzkette-forschen-v1": [
+          "6.02",
+          "D.6.B.1.d",
+          "Vier Sätze am Stück",
+          "Verfasse eine Kette aus vier Sätzen. Der letzte Gegenstand eines Satzes eröffnet den nächsten. Lies die Kette vor und zeige ihre drei Verbindungen.",
+          "Kannst du beim Vorlesen an jedem Übergang die beiden Wörter zeigen, die deine Sätze verbinden?",
+          "An jedem Übergang greift der neue Satz den letzten Gegenstand des vorherigen auf. Dabei dürfen die drei Gegenstände verschieden sein."
+         ],
+         "nmg-6-gemeindeteams-forschen-v1": [
+          "6.03",
+          "NMG.10.3.f",
+          "Neue Bühne für die Lesung",
+          "Eine Lesung wechselt den Saal. Schreibe dem Technikteam eine Nachricht mit neuem Saal und Uhrzeit. Formuliere eine Rückfrage, die das Team vor dem Aufbau klären muss.",
+          "Was weisst du als Mitglied des Technikteams nach der Nachricht schon und was musst du vor dem Aufbau noch klären?",
+          "Saal und Zeitpunkt sind erkennbar. Die Rückfrage klärt eine Abhängigkeit wie den Zugang oder die Anschlüsse vor Ort."
+         ],
+         "nmg-6-lesezeit-forschen-v1": [
+          "6.04",
+          "NMG.11.4.c",
+          "Eine halbe Stunde zu zweit",
+          "Mia kann von 14 bis 15 Uhr, Tim von 15 bis 16 Uhr. Ein Kind darf seine Zeit um eine halbe Stunde verschieben. Zeichne eine gemeinsame Bauzeit ein und prüfe beide Wünsche.",
+          "Wenn du die gemeinsame Bauzeit auf deinem Plan markierst, wie lange dauert sie und wessen Zeit hast du verschoben?",
+          "Ein Zeitfenster ändert sich um 30 Minuten. Eine gemeinsame halbe Stunde wird sichtbar, zum Beispiel von 14.30 bis 15 Uhr."
+         ],
+         "informatik-6-plakatprobe-forschen-v1": [
+          "6.05",
+          "MI.1.3.f",
+          "Stimmen in Kästchen",
+          "Zeichne ein Balkendiagramm für 10, 15 und 30 Stimmen mit 5 Stimmen pro Kästchen. Erkläre ohne Ablesen der Zahlen, woran du das Verhältnis 1 zu 3 erkennst.",
+          "Wie oft passt der kürzeste Balken in den längsten, wenn du die Zahlen abdeckst und die Kästchen zählst?",
+          "Am gleichen Nullpunkt beginnen Balken von 2, 3 und 6 Kästchen. Der dritte ist dreimal so lang wie der erste."
+         ],
+         "informatik-6-paketband-forschen-v1": [
+          "6.06",
+          "MI.2.2.f",
+          "Ein Stern ab zwölf",
+          "Ab 12 Punkten gibt es einen Stern. Schreibe für 11, 12 und 13 Punkte die erwartete Anzeige auf. Vergleiche sie mit «mehr als 12» und formuliere eine passende Bedingung.",
+          "Wenn du deine neue Regel mit 11, 12 und 13 Punkten testest, stimmt jede Anzeige mit deiner Vorhersage überein?",
+          "Nur bei 12 weichen die Anzeigen ab. «Mindestens 12» oder «mehr als 11» liefert bei ganzzahligen Punkten die gewünschte Folge."
+         ],
+         "spur-1-6-v1": [
+          "6.07",
+          "NMG.1.6.d",
+          "Alle mögen Blau?",
+          "Erfinde für den Sportladen einen Werbesatz über die Farbwünsche aller Kinder im Klub. Lass ein erfundenes Kind darauf antworten. Erkläre, wann der Satz nicht mehr stimmt.",
+          "Welche Wörter im Werbesatz musst du prüfen, wenn du die Antwort des Kindes noch einmal liest?",
+          "Das Kind stellt einer Aussage über alle einen ausdrücklich anderen Wunsch gegenüber. Es erklärt, warum dieser eine Fall genügt."
+         ],
+         "spur-2-6-v1": [
+          "6.08",
+          "NMG.2.4.f",
+          "Mein Pflanzenschlüssel",
+          "Male drei Pflanzen. Zwei haben die gleiche Blattform, aber verschiedene Blüten. Baue einen Schlüssel mit zwei Fragen. Frage zuerst nach der Blattform. Zeige den Weg zum Ziel.",
+          "Wenn du jede Pflanze einzeln mit deinem Schlüssel prüfst, kommst du jedes Mal zu genau einer passenden Pflanze?",
+          "Das Kind nennt beim Durchgehen des Schlüssels zwei sichtbare Merkmale. Das zweite trennt Pflanzen, die beim ersten noch zusammengehören."
+         ],
+         "spur-3-6-v1": [
+          "6.09",
+          "NMG.3.2.f",
+          "Energie für die Reise",
+          "Zwei Modellzüge brauchen Energiepunkte fürs Anfahren und für drei Strecken. Erfinde Zahlen so, dass der Zug mit dem teureren Start insgesamt weniger braucht. Rechne vor.",
+          "Wenn du bei beiden Zügen die Punkte vom Start bis zum Ziel addierst, wie passt das Ergebnis zu den Startwerten?",
+          "Das Kind weist für beide Züge alle vier Werte aus und vergleicht die Summen. Der höhere Startwert gehört zur kleineren Gesamtsumme."
+         ],
+         "spur-4-6-v1": [
+          "6.10",
+          "NMG.4.3.g",
+          "Ein Stern im Schatten",
+          "Zeichne Punktlampe, Schild und Wand von der Seite. Bestimme beide Schattengrenzen. Zeichne die obere Grenze von vorne mit einem Stern, der teils im Schatten liegt.",
+          "Wenn du den oberen Schattenrand an der Wand markierst, welche Teile deines Sterns liegen im Licht und welche im Schatten?",
+          "Die Strahlen treffen über die Schildkanten auf die Wand. In der Vorderansicht reicht der Stern über die obere Schattengrenze hinaus."
+         ],
+         "spur-5-6-v1": [
+          "6.11",
+          "NMG.5.3.f",
+          "Wasser und Zeit",
+          "Vergleiche zwei Giessanlagen für gleich viele Töpfe. Erfinde Liter und Minuten pro Woche. Die neue spart Wasser, braucht aber mehr Zeit. Berechne die Unterschiede.",
+          "Kannst du beide Unterschiede nachrechnen und zeigen, ob sich deine Werte auf gleich viele Töpfe und dieselbe Zeit beziehen?",
+          "Das Kind nennt für jede Anlage Liter und Minuten pro Woche und gibt an, wie viele Liter es spart und wie viele Minuten hinzukommen."
+         ],
+         "spur-6-6-v1": [
+          "6.12",
+          "NMG.6.4.h",
+          "Zwei Etuis im Vergleich",
+          "Erfinde für zwei Etuis Herstellungskosten, Ladenpreis und Zahl der Klemmer beim Öffnen in 100 Versuchen. Vergleiche Preis minus Herstellungskosten und Zahl der Klemmer.",
+          "Kannst du bei beiden Etuis den Abstand zwischen Preis und Kosten nachrechnen und dann nur die Klemmer vergleichen?",
+          "Das Kind zieht für jedes Etui die Kosten vom Preis ab und vergleicht die Zahl der Klemmer gesondert bei gleicher Versuchszahl."
+         ],
+         "spur-7-6-v1": [
+          "6.13",
+          "NMG.7.2.f",
+          "Was das Foto nicht zeigt",
+          "Das Hafenfoto zeigt nur Fischstände. Der Marktbericht nennt den Reisverkauf am Bahnhof derselben Stadt. Schreibe eine Bildlegende mit beiden Quellen und einer offenen Frage.",
+          "Kannst du für jede Aussage deiner Bildlegende die Quelle nennen und zeigen, was beide Quellen offenlassen?",
+          "Das Kind trennt den Bildausschnitt vom Bericht über den Reisverkauf und fragt nach etwas, das beide Quellen offenlassen, etwa weiteren Waren."
+         ],
+         "spur-8-6-v1": [
+          "6.14",
+          "NMG.8.5.i",
+          "Norden zeigt nach links",
+          "Zeichne eine Burg und den Nordpfeil nach links. Setze ein Kreuz für den Brunnen östlich der Burg. Ergänze ein Zeichen für einen Ort südlich des Brunnens. Erkläre den Plan.",
+          "Wenn du den Nordpfeil nach oben drehst, wo liegt der Brunnen von der Burg aus und wo das neue Zeichen vom Brunnen aus?",
+          "Das Kind setzt das Kreuz auf dem Blatt oberhalb der Burg und das neue Zeichen rechts vom Kreuz. Es erklärt beide Richtungen mithilfe des Nordpfeils."
+         ],
+         "spur-9-6-v1": [
+          "6.15",
+          "NMG.9.4.f",
+          "Die Hüterin des Waldes",
+          "Eine mutige Waldhüterin ist die Heldin einer Sage. Erfinde mit ihr einen Spruch zur Abstimmung über einen Waldpark. Erkläre seine Wirkung und nenne eine offene Frage zum Park.",
+          "Wenn du die Waldhüterin aus dem Spruch weglässt, wie verändert sich seine Wirkung und was bleibt zum Park ungeklärt?",
+          "Das Kind verbindet eine Eigenschaft der Figur mit der gewünschten Stimmabgabe und nennt eine offene Sachfrage, etwa zur Grösse des Parks."
+         ],
+         "spur-10-6-v1": [
+          "6.16",
+          "NMG.10.4.h",
+          "Ein Schneepflug für vier Dörfer",
+          "Verfasse für die vier Dörfer eine Regel zum Schneepflug. Lege fest, wer wie oft die Route beschliesst. Zeige an zwei Wintern, wie sich die Route dadurch ändern kann.",
+          "Kannst du für beide Winter zeigen, wer laut deiner Regel die Route festlegt und was sich für die Dörfer ändert?",
+          "Das Kind benennt eine wiederkehrende gemeinsame Entscheidung und zeigt an zwei Beispielen, wie sie die Reihenfolge der geräumten Strassen beeinflusst."
+         ],
+         "spur-11-6-v1": [
+          "6.17",
+          "NMG.11.4.d",
+          "Markt im Regen",
+          "Zeichne einen verregneten Markttag. Plane Platz für trockene Stände und einen freien Veloweg. Erkläre aus Sicht beider Gruppen, wie dein Entwurf ihnen hilft.",
+          "Wenn du in deiner Zeichnung erst am Stand stehst und dann Velo fährst, wo könnte es für jede Gruppe noch schwierig werden?",
+          "Das Kind zeigt für die Standbetreiber den Regenschutz und verfolgt für das Veloteam eine durchgehende Strecke ohne Hindernis."
+         ],
+         "spur-12-6-v1": [
+          "6.18",
+          "NMG.12.2.e",
+          "Hoffnung im Garten",
+          "Erfinde zwei Sätze zur Sonnenblume im Kirchengarten. Berichte zuerst, was man sehen kann. Lass dann eine Figur erklären, wie das Gesehene sie an ihre Hoffnung auf Gott erinnert.",
+          "Welche Stelle im ersten Satz kannst du mit den Worten verbinden, mit denen die Figur ihre Hoffnung ausdrückt?",
+          "Das Kind trennt ein sichtbares Merkmal der Pflanze von der religiösen Deutung und zeigt, wie die Figur beides miteinander verbindet."
+         ]
+        }
+        """#
+        return (try? JSONDecoder().decode([String: [String]].self, from: Data(papier.utf8))) ?? [:]
+    }()
+}
+
+/// Die Selbstauskunft ist ein Wunsch des Kindes. Keine Auswertung von
+/// Handschrift, Sprache oder Text, keine Übernahme in den Lernstand.
+public struct Papierweg: Sendable, Equatable {
+    public enum Wunsch: Sendable { case zeigen, hilfe }
+    public let blatt: Papierauftrag
+    public private(set) var wunsch: Wunsch?
+    public private(set) var gemeinsam = false
+    public private(set) var erneut = false
+
+    public init(_ blatt: Papierauftrag) { self.blatt = blatt }
+
+    public var frage: String? { wunsch == nil ? nil : blatt.rückfrage }
+    public var vergleich: String? { gemeinsam ? blatt.beobachtung : nil }
+    public var anleitung: String? {
+        guard let wunsch else { return nil }
+        switch wunsch {
+        case .zeigen:
+            return erneut ? "Vergleiche noch einmal. Was möchtest du beibehalten oder ändern?" : "Schau noch einmal auf deine Idee."
+        case .hilfe:
+            return "Nimm dir eine Sache vor. Wenn du möchtest, probiere sie mit jemandem zusammen."
+        }
+    }
+
+    public mutating func öffnen(_ wahl: Wunsch) {
+        guard wunsch == nil else { return }
+        wunsch = wahl
+    }
+
+    public mutating func umschalten() {
+        guard wunsch != nil else { return }
+        gemeinsam.toggle()
+    }
+
+    public mutating func weiterarbeiten() {
+        guard wunsch != nil else { return }
+        erneut = true
+        wunsch = nil
+        gemeinsam = false
+    }
+
+    public static func hilferuf(_ text: String) -> String? {
+        Lernsuche.schreibschutz([text]) == .hilfe ? Hausblatt.Hinweis.hilfe.text : nil
+    }
+}

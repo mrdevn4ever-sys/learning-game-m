@@ -13,6 +13,7 @@ struct ForscherView: View {
         let wert: Forscherprobe
     }
     @State private var beleg: Beleg?
+    @State private var papier: Papierauftrag?
     @State private var tonFehlt = false
     @AccessibilityFocusState private var fokus: Ziel?
     @Environment(\.scenePhase) private var phase
@@ -123,6 +124,7 @@ struct ForscherView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .sheet(item: $papier) { blatt in PapierblattView(blatt) }
         .sheet(item: $beleg) { eintrag in
             ForscherprobeView(probe: eintrag.wert, mitHeft: blatt != nil)
         }
@@ -261,6 +263,17 @@ struct ForscherView: View {
                 Label("Zwei Hinweise vergleichen", systemImage: "magnifyingglass").frame(minHeight: 44)
             }
             .buttonStyle(.borderedProminent).accessibilityIdentifier("forschen-belege")
+            if let blatt = Papierauftrag(fall) {
+                Button {
+                    guard phase == .active, papier == nil, beleg == nil else { return }
+                    vorlesen.stoppe()
+                    papier = blatt
+                } label: {
+                    Label("Papierauftrag · " + blatt.titel, systemImage: "pencil.and.outline")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }.buttonStyle(.bordered).accessibilityIdentifier("forschen-papier")
+            }
             karte("Dein erster Vergleich", vorher.spur.text + " " + vorher.abgleich.text
                   + " " + vorher.hilfetext).accessibilityIdentifier("forschen-erster")
             karte("Das war die erste Spur", fall.erklaerung)
@@ -372,6 +385,8 @@ struct Forscherliste: View {
     @State private var fach: Reisefach?
     @State private var suche = ""
     @State private var fällige = false
+    @State private var papierliste = false
+    @State private var papier: Papierauftrag?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
@@ -421,6 +436,9 @@ struct Forscherliste: View {
                 }
             }
         }
+        .sheet(item: $papier) { z in PapierblattView(z) }
+        .onChange(of: heft.stufe) { papier = nil }
+        .onChange(of: ort) { papier = nil }
         .interactiveDismissDisabled(beschäftigt)
         .disabled(beschäftigt)
         .privacySensitive()
@@ -440,8 +458,15 @@ struct Forscherliste: View {
         return List {
             Section {
                 Text("\(ort.rawValue) · \(heft.stufe). Klasse").font(.headline)
-                Text("Du darfst zuerst raten. Decke eine Spur auf und prüfe, welche Idee dazu passt. Im zweiten Fall ändert sich etwas.")
-                Text("Ab dem Aufdecken merkt sich dein Heft deine Wahl, Hilfen und Vergleiche. Offene Fälle stehen vor fälligen. Du kannst auch ohne Vermutung beginnen.").font(.callout)
+                Toggle("Papieraufträge ohne Eintrag", isOn: $papierliste)
+                    .accessibilityIdentifier("fall-papierliste")
+                if papierliste {
+                    Text("Erzähle, schreibe oder zeichne. Suche auch nach der Nummer auf deinem Blatt. Dein Heft und deine Termine bleiben gleich.")
+                        .accessibilityIdentifier("fall-papierinfo")
+                } else {
+                    Text("Du darfst zuerst raten. Decke eine Spur auf und prüfe, welche Idee dazu passt. Im zweiten Fall ändert sich etwas.")
+                    Text("Ab dem Aufdecken merkt sich dein Heft deine Wahl, Hilfen und Vergleiche. Offene Fälle stehen vor fälligen. Du kannst auch ohne Vermutung beginnen.").font(.callout)
+                }
                 Picker("Fach", selection: $fach) {
                     Text("Alle Fächer").tag(nil as Reisefach?)
                     ForEach([Reisefach.nmg, .deutsch, .informatik], id: \.self) { f in
@@ -452,34 +477,60 @@ struct Forscherliste: View {
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
                     .accessibilityIdentifier("fall-suche")
                 if !suche.isEmpty { Button("Suche leeren") { suche = "" } }
-                Toggle("Fortsetzen und heute wiederholen", isOn: $fällige)
-                    .accessibilityIdentifier("fall-faellig")
+                if !papierliste {
+                    Toggle("Fortsetzen und heute wiederholen", isOn: $fällige)
+                        .accessibilityIdentifier("fall-faellig")
+                }
             }
-            Section("\(liste.count) von \(alle.count) Fällen") {
-                if let hinweis { Text(hinweis).accessibilityIdentifier("fall-auswahl-hinweis") }
-                ForEach(journal.sortieren(liste, ort, jetzt: jetzt)) { f in
-                    let stand = journal.stand(ort, f.id, jetzt: jetzt)
-                    Button {
-                        auswahl = journal.einstieg(ort, f.id)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(f.titel).font(.headline)
-                            Text(f.rubrik + " · " + f.ziel).foregroundStyle(.primary)
-                            Text(stand.titel + " · " + f.code).font(.callout.bold())
-                            if stand == .offen, let b = journal.letzter(ort, f.id) {
-                                Text(b.hinweis).font(.callout)
-                            }
-                            if let t = journal.termin(ort, f.id, jetzt: jetzt), t.ab > jetzt {
-                                let zeit = t.ab
-                                Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
-                                    .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
-                            }
-                        }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
-                    }.accessibilityIdentifier("fall-" + f.id)
-                    .disabled(!verfügbar)
+            if papierliste {
+                papierzeilen
+            } else {
+                Section("\(liste.count) von \(alle.count) Fällen") {
+                    if let hinweis { Text(hinweis).accessibilityIdentifier("fall-auswahl-hinweis") }
+                    ForEach(journal.sortieren(liste, ort, jetzt: jetzt)) { f in
+                        let stand = journal.stand(ort, f.id, jetzt: jetzt)
+                        Button {
+                            auswahl = journal.einstieg(ort, f.id)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(f.titel).font(.headline)
+                                Text(f.rubrik + " · " + f.ziel).foregroundStyle(.primary)
+                                Text(stand.titel + " · " + f.code).font(.callout.bold())
+                                if stand == .offen, let b = journal.letzter(ort, f.id) {
+                                    Text(b.hinweis).font(.callout)
+                                }
+                                if let t = journal.termin(ort, f.id, jetzt: jetzt), t.ab > jetzt {
+                                    let zeit = t.ab
+                                    Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
+                                        .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                                }
+                            }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
+                        }.accessibilityIdentifier("fall-" + f.id)
+                        .disabled(!verfügbar)
+                    }
                 }
             }
         }.scrollDismissesKeyboard(.interactively)
+    }
+
+    @ViewBuilder private var papierzeilen: some View {
+        let aufträge = Papierauftrag.auswahl(ort, klasse: heft.stufe, fach: fach, suche: suche)
+        Section("Papieraufträge · \(aufträge.count)") {
+            if aufträge.isEmpty {
+                Text("Kein Auftrag passt. Prüfe die Klasse, das Fach oder deinen Suchbegriff.")
+            }
+            ForEach(aufträge) { p in
+                Button {
+                    guard phase == .active, verfügbar, !beschäftigt else { return }
+                    papier = p
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(p.nummer + " · " + p.titel).font(.headline)
+                        Text(p.geschichte + " · " + p.code).font(.callout).foregroundStyle(.primary)
+                    }.frame(minHeight: 44, alignment: .leading)
+                }.disabled(!verfügbar).accessibilityIdentifier("papier-fall-" + p.id)
+            }
+        }
     }
 }
 
@@ -585,6 +636,164 @@ private struct ForscherprobeView: View {
                 Button("Beide noch einmal vergleichen") { if phase == .active { probe.erneut() } }
                     .accessibilityIdentifier("beleg-erneut")
             }
+        }
+    }
+}
+
+@MainActor
+private struct PapierblattView: View {
+    @State private var weg: Papierweg
+    @State private var notiz = Lernnotiz()
+    @State private var sitzung = UUID()
+    @State private var verwerfen = false
+    @AccessibilityFocusState private var fokus: String?
+    @FocusState private var tippt: Bool
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+
+    init(_ blatt: Papierauftrag) { _weg = State(initialValue: Papierweg(blatt)) }
+
+    private var hatEntwurf: Bool {
+        !notiz.text.isEmpty || notiz.skizze.kannZurück || notiz.skizze.kannVor
+    }
+
+    private var entwurf: Binding<Lernnotiz> {
+        let id = sitzung
+        return Binding(get: {
+            guard sitzung == id, phase == .active else { return Lernnotiz() }
+            return notiz
+        }, set: { neu in
+            guard sitzung == id, phase == .active, !verwerfen else { return }
+            notiz = neu
+        })
+    }
+
+    private func leeren() {
+        sitzung = UUID()
+        tippt = false
+        verwerfen = false
+        notiz = Lernnotiz()
+        weg = Papierweg(weg.blatt)
+        fokus = nil
+    }
+
+    private func ton(_ text: String, _ titel: String, _ id: String) -> some View {
+        Zielton(text: text, fach: .deutsch, freigegeben: phase == .active && !verwerfen,
+                kennung: "papier-ton-" + id, bezeichnung: titel) {}
+    }
+
+    private func zeige(_ id: String, _ scroll: ScrollViewProxy) {
+        tippt = false
+        scroll.scrollTo(id, anchor: .top)
+        fokus = id
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(weg.blatt.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                            .id("oben").accessibilityFocused($fokus, equals: "oben")
+                            .accessibilityIdentifier("papier-titel")
+                        Text(weg.blatt.aufgabe).font(.title3).accessibilityIdentifier("papier-auftrag")
+                        ton(weg.blatt.aufgabe, "Auftrag", "auftrag")
+                        Text("Erzähle, zeige deine Idee oder nutze Papier. Du kannst auch hier schreiben und zeichnen. Lass private Angaben weg. Beim Schliessen und beim Wechseln der App verschwindet dein Entwurf.")
+                            .font(.callout).accessibilityIdentifier("papier-datenschutz")
+                        Lernentwurf(notiz: entwurf, mitSchreibknopf: false, tastatur: $tippt,
+                                    anschluss: true, papier: true)
+                            .id(sitzung)
+                        if let hinweis = Papierweg.hilferuf(notiz.text) {
+                            Text(hinweis).font(.headline).accessibilityIdentifier("papier-hilferuf")
+                            ton(hinweis, "Hinweis", "schutz")
+                        } else {
+                            selbstkontrolle
+                        }
+                        Text("Du entscheidest selbst. Keine Note und kein Eintrag im Heft.")
+                            .font(.footnote).accessibilityIdentifier("papier-ohne")
+                        Text(weg.blatt.geschichte + " · " + weg.blatt.code).font(.caption)
+                    }
+                    .buttonStyle(.bordered).controlSize(.large)
+                    .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .onChange(of: weg) { _, neu in
+                    guard phase == .active, !verwerfen else { return }
+                    if neu.wunsch == nil {
+                        zeige("oben", scroll)
+                    } else {
+                        zeige(neu.gemeinsam ? "vergleich" : "frage", scroll)
+                    }
+                }
+            }
+            .navigationTitle("Papierauftrag " + weg.blatt.nummer)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") {
+                        guard phase == .active else { return }
+                        tippt = false
+                        if hatEntwurf { verwerfen = true }
+                        else { schliessen() }
+                    }.accessibilityIdentifier("papier-zu")
+                }
+            }
+        }
+        .interactiveDismissDisabled(hatEntwurf)
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .disabled(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .onChange(of: phase) { if phase != .active { leeren() } }
+        .onDisappear { leeren() }
+        .alert("Entwurf verwerfen?", isPresented: $verwerfen) {
+            Button("Weiterarbeiten", role: .cancel) {}
+            Button("Verwerfen und schliessen", role: .destructive) {
+                leeren()
+                schliessen()
+            }.accessibilityIdentifier("papier-verwerfen")
+        } message: {
+            Text("Dein Text und deine Striche verschwinden.")
+        }
+    }
+
+    @ViewBuilder private var selbstkontrolle: some View {
+        if let frage = weg.frage, let anleitung = weg.anleitung {
+            Text(anleitung).font(.headline).accessibilityAddTraits(.isHeader)
+                .id("frage").accessibilityFocused($fokus, equals: "frage")
+                .accessibilityIdentifier("papier-weg")
+            Text(frage).font(.title3).accessibilityIdentifier("papier-frage")
+            ton(anleitung + " " + frage, "Rückfrage", "frage")
+            Button(weg.gemeinsam ? "Hinweis ausblenden" : "Hinweis für Erwachsene ansehen") {
+                guard phase == .active, !verwerfen else { return }
+                tippt = false
+                weg.umschalten()
+            }.accessibilityIdentifier("papier-aufdecken")
+            if let inhalt = weg.vergleich {
+                Text("Für Erwachsene · Eine mögliche Beobachtung")
+                    .font(.headline).accessibilityAddTraits(.isHeader)
+                    .id("vergleich").accessibilityFocused($fokus, equals: "vergleich")
+                Text(inhalt).accessibilityIdentifier("papier-beobachtung")
+                ton(inhalt, "Mögliche Beobachtung", "beobachtung")
+                Text("Besprecht zusammen, was zu deiner Idee passt. Andere Wege sind möglich.").font(.callout)
+            }
+            Button("An meiner Idee weiterarbeiten") {
+                guard phase == .active, !verwerfen else { return }
+                tippt = false
+                weg.weiterarbeiten()
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("papier-aendern")
+        } else {
+            Button("Ich habe es ausprobiert") {
+                guard phase == .active, !verwerfen else { return }
+                tippt = false
+                weg.öffnen(.zeigen)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("papier-zeigen")
+            Button("Ich möchte eine Hilfe") {
+                guard phase == .active, !verwerfen else { return }
+                tippt = false
+                weg.öffnen(.hilfe)
+            }.accessibilityIdentifier("papier-hilfe")
         }
     }
 }

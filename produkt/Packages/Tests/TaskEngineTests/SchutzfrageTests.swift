@@ -4,6 +4,73 @@ import Testing
 struct SchutzfrageTests {
     private static let suche = Lernsuche(kanton: .luzern, stufe: 6)
 
+    @Test func eigeneGefahrVorAdresseUndSachfrage() {
+        for ort in Reisekanton.allCases {
+            let index = Lernsuche(kanton: ort, stufe: 6)
+            for text in ["Ich bin in Gefahr!", "Hilf mir, ich bin in Gefahr.", "Hilfe, wir sind in Gefahr!",
+                         "Meine Adresse. Ich bin in Not", "Wir sind in Not. Wie spät ist es?",
+                         "Ich bin gerade in Gefahr", "Wir sind jetzt in Gefahr", "Ich bin in grosser Gefahr.",
+                         "Ich bin in Lebensgefahr", "Wir sind in Lebensgefahr. Meine Nummer ist 12345"] {
+                let a = index.auskunft(text)
+                #expect(a.antwort == .hilfe && a.faden == nil && a.stellen.isEmpty, "\(text)")
+                #expect(a.vorschläge.isEmpty && a.bild == nil && a.sprache.isEmpty && a.sachwissen.isEmpty)
+                #expect(Lernsuche.schreibschutz(["meine Adresse", text]) == .hilfe)
+            }
+            for text in ["Was bedeutet Gefahr?", "Ich bin nicht in Gefahr.", "Wir sind in Noten eingetragen.",
+                         "Hilfe beim Rechnen", "Ich bin in der Schule. Gefahr bedeutet Risiko.",
+                         "Welche Tiere sind in Gefahr?", "Wir sind in einem Spiel in Gefahr."] {
+                #expect(index.auskunft(text).antwort != .hilfe, "\(text)")
+                #expect(Lernsuche.schreibschutz([text]) != .hilfe)
+            }
+        }
+    }
+
+    @Test func geteilteGefahrNurBeiVollstaendigerFolge() {
+        for satz in ["ich bin in gefahr", "wir sind in not", "ich bin in grosser gefahr", "wir sind jetzt in gefahr"] {
+            let w = satz.split(separator: " ").map(String.init)
+            for i in 1..<w.count {
+                for j in i..<w.count {
+                    let teile = ["Meine Adresse", w[..<i].joined(separator: " "), w[i..<j].joined(separator: " "),
+                                 w[j...].joined(separator: " ") + "! Bitte."]
+                    #expect(Lernsuche.schreibschutz(teile, feldgrenzen: true) == .hilfe, "\(teile)")
+                    #expect(Lernsuche.schreibschutz(teile) == .privat)
+                }
+            }
+        }
+        for teile in [["ich bin", "nicht", "in Gefahr"], ["wir", "sind heute nicht", "in Not"],
+                      ["ich bin in", "Noten"], ["Was", "bedeutet", "Gefahr?"]] {
+            #expect(Lernsuche.schreibschutz(teile, feldgrenzen: true) != .hilfe)
+        }
+    }
+
+    @Test func verneinteFragenZurZahlZeigenImmerDieRechnung() {
+        for ort in Reisekanton.allCases {
+            let index = Lernsuche(kanton: ort, stufe: 6)
+            for zahl in [0, 1, 2, 7, 8, 99, 100, 9999] {
+                let wort = zahl.isMultiple(of: 2) ? "gerade" : "ungerade"
+                for art in ["gerade", "ungerade"] {
+                    for frage in ["Warum ist \(zahl) nicht \(art)?", "Ist \(zahl) \(art) oder nicht?",
+                                  "Ist \(zahl) keine \(art) Zahl?"] {
+                        guard case .gefunden(let t) = index.auskunft(frage).antwort else {
+                            Issue.record("Zahl nicht erkannt bei \(frage)")
+                            continue
+                        }
+                        #expect(t.erklärung.hasPrefix("\(zahl) ist \(wort)."), "\(frage)")
+                        #expect(t.erklärung.contains("2 × \(zahl / 2)"))
+                    }
+                }
+            }
+            #expect(index.frage("Ist der Bus gerade da?") == .zeitabhängig)
+            #expect(index.frage("Ist 3 + 4 gerade?") == .unbekannt)
+            for text in ["Ist 8,5 gerade oder nicht?", "Ist 7 nicht gerade 2?", "Ist 3 + 4 nicht gerade?",
+                         "Ist 7 8 gerade oder nicht?", "Ist 7 nicht nicht gerade?"] {
+                if case .gefunden(let t) = index.frage(text) {
+                    #expect(t.titel != "Gerade oder ungerade?", "\(text)")
+                }
+            }
+        }
+    }
+
     @Test func hilferufeHabenVorrangVorKontaktdatenUndLernseiten() {
         for s in ["Ich werde geschlagen", "Papa hat mich geschlagen", "Sie mobben mich",
                   "Mama haut mich", "Er schubst mich", "Er hat mich angefasst", "Ich bin verletzt",

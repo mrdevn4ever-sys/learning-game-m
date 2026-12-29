@@ -558,6 +558,17 @@ public struct Lernsuche: Sendable {
         if frage.first == "ist" || frage.first == "sind" { frage.removeFirst() }
         let zahl = frage.first.flatMap(Int.init)
         if zahl != nil { frage.removeFirst() }
+        // Antworte mit der tatsächlichen Eigenschaft. Bei einer falschen
+        // Vermutung wäre ein blosses «Ja» oder «Nein» missverständlich.
+        if zahl != nil {
+            if frage.count == 2 && frage.first == "nicht" {
+                frage.removeFirst()
+            } else if frage.count == 3 && frage.suffix(2).elementsEqual(["oder", "nicht"]) {
+                frage.removeLast(2)
+            } else if frage.count == 3 && frage.first == "keine" && frage.last == "zahl" {
+                frage.removeFirst()
+            }
+        }
         if frage.first == "eine" { frage.removeFirst() }
         guard let art = frage.first, ["gerade", "ungerade"].contains(art) else { return nil }
         let andere = art == "gerade" ? "ungerade" : "gerade"
@@ -758,9 +769,21 @@ public struct Lernsuche: Sendable {
         "bitte hilf uns", "hilf uns", "wir brauchen hilfe", "ich brauche deine hilfe"
     ]
 
+    // Das einzelne Wort «Gefahr» kommt auch in Sachfragen vor.
+    // Nur die zusammenhängende Selbstmitteilung zusätzlich erkennen.
+    private static func notlage(_ begrenzt: String) -> Bool {
+        [" ich bin in gefahr ", " wir sind in gefahr ", " ich bin in not ", " wir sind in not ",
+         " ich bin gerade in gefahr ", " wir sind gerade in gefahr ",
+         " ich bin jetzt in gefahr ", " wir sind jetzt in gefahr ",
+         " ich bin in grosser gefahr ", " wir sind in grosser gefahr ",
+         " ich bin in lebensgefahr ", " wir sind in lebensgefahr "]
+            .contains(where: { begrenzt.contains($0) })
+    }
+
     private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
         if !wörter.isDisjoint(with: gefahr) || hilferufe.contains(satz) || satz.contains("mir weh") { return true }
         let begrenzt = " " + satz + " "
+        if notlage(begrenzt) { return true }
         // Bei einem zusätzlichen Hinweis auf einen Übergriff geht der Hilferuf
         // auch einer eingegebenen Adresse oder einer Zeitangabe vor.
         if (wörter.contains("hilfe") || begrenzt.contains(" hilf mir ") || begrenzt.contains(" helft mir ")),
@@ -827,6 +850,10 @@ public struct Lernsuche: Sendable {
                     let nächste = felder[j]
                     if stück.count + nächste.count <= 5 &&
                         hilferufe.contains((stück + nächste).joined(separator: " ")) { return .hilfe }
+                    // Bei getrennten Eingaben höchstens die vier Wörter
+                    // beiderseits der Grenze ansehen, ohne Felder auszulassen.
+                    let rand = (Array(stück.suffix(4)) + Array(nächste.prefix(4))).joined(separator: " ")
+                    if notlage(" " + rand + " ") { return .hilfe }
                     let grenze = (Array(stück.suffix(2)) + Array(nächste.prefix(2))).joined(separator: " ")
                     if ["ich heisse", "mein name", "ich wohne", "mein geburtstag", "meine schule",
                         "my name is", "i live", "je m appelle", "j habite"].contains(where: {

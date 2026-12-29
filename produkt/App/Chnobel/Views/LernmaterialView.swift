@@ -619,9 +619,11 @@ struct Lernentwurf: View {
     var abschnitt: Abschnitt = .einzeln
     @Environment(\.schreibrahmen) private var schreibrahmen
     var anschluss = false
+    var papier = false
     @State private var zuLang = false
     private var folge: Bool { abschnitt == .weitereIdee }
     private func kennung(_ name: String) -> String {
+        if papier { return "papier-" + name }
         if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
         return (folge ? "weiter-" : "lernen-") + name
     }

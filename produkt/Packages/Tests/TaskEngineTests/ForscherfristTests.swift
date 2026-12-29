@@ -3,6 +3,32 @@ import Testing
 @testable import TaskEngine
 
 struct ForscherfristTests {
+    @Test func papierauftragOhneAenderungAnJournalUndFrist() throws {
+        for ort in Reisekanton.allCases {
+            for f in Forscherfall.alle + Forscherfall.spuren {
+                var h = Lernreise()
+                if h.kanton != ort || h.stufe != f.klasse {
+                    let ok = h.anwenden(.profil(ort, f.klasse), zeit: 1)
+                    try #require(ok)
+                }
+                try runde(&h, f, von: 10, bis: 20)
+                let alt = h
+                let t = try #require(h.forschen.termin(ort, f.id, jetzt: 21))
+                let b = try #require(h.forschen.letzter(ort, f.id))
+                let papier = try #require(Papierauftrag(b.runde.fall))
+                var weg = Papierweg(papier)
+                weg.öffnen(.hilfe)
+                weg.umschalten()
+                weg.weiterarbeiten()
+                weg.öffnen(.zeigen)
+                weg.umschalten()
+                #expect(weg.vergleich != nil && h == alt)
+                #expect(h.forschen.termin(ort, f.id, jetzt: 21) == t)
+                #expect(h.forschen.letzter(ort, f.id) == b)
+            }
+        }
+    }
+
     @Test func zeitwarnungNurInBetroffenerAuswahl() throws {
         let f = try fall()
         let g = try #require(Forscherfall.forschungsfall("spur-2-1-v1"))

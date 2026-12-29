@@ -2,6 +2,101 @@ import Testing
 import TaskEngine
 
 struct ForscherfallTests {
+    @Test func papierauftraegeBeiderKantoneMitEindeutigerNummer() throws {
+        for ort in Reisekanton.allCases {
+            var ids = Set<String>()
+            for k in 1...6 {
+                let alle = Papierauftrag.auswahl(ort, klasse: k, fach: nil, suche: "")
+                #expect(alle.count == 18)
+                for (i, p) in alle.enumerated() {
+                    let nr = String(k) + "." + (i < 9 ? "0" : "") + String(i + 1)
+                    #expect(p.nummer == nr)
+                    let neu = ids.insert(p.id).inserted
+                    #expect(neu)
+                    let f = try #require(Forscherfall.forschungsfall(p.id))
+                    #expect(f.klasse == k && f.code == p.code && f.titel == p.geschichte && f.fach == p.fach)
+                    #expect(p == Papierauftrag(f))
+                }
+                for (fach, anzahl) in [(Reisefach.deutsch, 2), (.nmg, 14), (.informatik, 2), (.musik, 0)] {
+                    let liste = Papierauftrag.auswahl(ort, klasse: k, fach: fach, suche: "  ")
+                    #expect(liste.count == anzahl)
+                    #expect(liste == alle.filter { $0.fach == fach })
+                }
+            }
+            #expect(ids.count == 108)
+        }
+    }
+
+    @Test func papierSucheMitFallUndGetrennterStationsklasse() {
+        for ort in Reisekanton.allCases {
+            for suche in ["  1.01 ", "VERZAUBERTE", "Es klopft am Tor", "D.6.C.1.c", "wer es früher war"] {
+                let treffer = Papierauftrag.auswahl(ort, klasse: 1, fach: nil, suche: suche)
+                #expect(treffer.map(\.id) == ["deutsch-1-tor-forschen-v1"], "\(suche)")
+                #expect(Papierauftrag.auswahl(ort, klasse: 1, fach: .nmg, suche: suche).isEmpty)
+            }
+            #expect(Papierauftrag.auswahl(ort, klasse: 2, fach: nil, suche: "D.6.C.1.c").isEmpty)
+            #expect(Papierauftrag.auswahl(ort, klasse: 1, fach: nil, suche: "einst im Schloss").isEmpty)
+            #expect(Papierauftrag.auswahl(ort, klasse: 1, fach: nil, suche: "1.07").first?.id == "spur-1-1-v1")
+        }
+    }
+
+    @Test func papierErstEigeneIdeeDannFrageUndBeobachtung() throws {
+        var fragen = Set<String>(), vergleiche = Set<String>()
+        for f in Forscherfall.alle + Forscherfall.spuren {
+            let p = try #require(Papierauftrag(f))
+            var a = Papierweg(p)
+            a.umschalten()
+            a.weiterarbeiten()
+            #expect(a.frage == nil && a.vergleich == nil && a.anleitung == nil && !a.erneut)
+            a.öffnen(.zeigen)
+            let frage = try #require(a.frage)
+            #expect(frage.hasSuffix("?") && a.vergleich == nil && frage != p.aufgabe)
+            fragen.insert(frage)
+            let vorher = a
+            a.öffnen(.hilfe)
+            #expect(a == vorher)
+            a.umschalten()
+            let vergleich = try #require(a.vergleich)
+            #expect(vergleich != frage && !vergleich.isEmpty)
+            vergleiche.insert(vergleich)
+            a.umschalten()
+            #expect(a == vorher)
+            a.umschalten()
+            a.weiterarbeiten()
+            #expect(a.erneut && a.frage == nil && a.vergleich == nil && a.wunsch == nil)
+            a.öffnen(.zeigen)
+            #expect(a.frage == frage && a.anleitung != vorher.anleitung && a.vergleich == nil)
+            #expect(Papierweg(p).frage == nil && Papierweg(p).vergleich == nil)
+        }
+        #expect(fragen.count == 108 && vergleiche.count == 108)
+    }
+
+    @Test func papierHilfeOhneVorgetaeuschteBearbeitung() throws {
+        for f in Forscherfall.alle + Forscherfall.spuren {
+            let p = try #require(Papierauftrag(f))
+            var hilfe = Papierweg(p), eigen = Papierweg(p)
+            hilfe.öffnen(.hilfe)
+            eigen.öffnen(.zeigen)
+            #expect(hilfe.wunsch == .hilfe && hilfe.anleitung != eigen.anleitung)
+            #expect(hilfe.frage == eigen.frage && hilfe.vergleich == nil)
+            hilfe.umschalten()
+            eigen.umschalten()
+            #expect(hilfe.vergleich == eigen.vergleich && hilfe.gemeinsam)
+            hilfe.weiterarbeiten()
+            #expect(hilfe.vergleich == nil && hilfe.frage == nil)
+            #expect(eigen.gemeinsam)
+        }
+    }
+
+    @Test func papierNurVorgegebenerHinweisBeiHilferuf() {
+        for s in ["Hilf mir!", "Ich bin jetzt in Gefahr!", "Hilfe, wir sind in Not. Meine Adresse"] {
+            #expect(Papierweg.hilferuf(s) == Hausblatt.Hinweis.hilfe.text)
+        }
+        for s in ["", "Eine Krone", "Wir sind in einem Märchen.", "Ich bin der Frosch.", "Die Blume ist gelb."] {
+            #expect(Papierweg.hilferuf(s) == nil)
+        }
+    }
+
     @Test func alleBelegeMitBeidenPositionenUndKorrektur() throws {
         var fragen = Set<String>()
         var anzahl = 0
