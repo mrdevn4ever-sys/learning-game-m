@@ -5589,6 +5589,28 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("aussage-beispiel", app).exists)
         tippe("lernen-schliessen", app)
         XCTAssertFalse(element("lektionscheck-liste", app).exists)
+
+        app.terminate()
+        let neu = start()
+        tippe("lernreise-suche", neu)
+        bildfrage("Heft 1 Frage 5", neu)
+        tippe("lernsuche-lernen", neu)
+        warteAufText("aussage-frage", "Knöpfe", neu)
+        tippe("aussage-nein", neu)
+        tippe("aussage-pruefen", neu)
+        XCTAssertFalse(element("zahl-start", neu).exists)
+        tippe("aussage-vergleich", neu)
+        aufklappen("zahl-start", neu)
+        warteAufText("zahl-frage", "Knöpfe", neu)
+        tippe("zahl-hilfe", neu)
+        tippe("zahl-zeigen", neu)
+        warteAufText("zahl-antwort", "Rechenweg geöffnet", neu)
+        warteAufText("zahl-weg", "15 Knöpfe", neu)
+        tippe("zahl-weiter", neu)
+        warteAufText("zahl-frage", "singen", neu)
+        tippe("aussage-vergleich", neu)
+        XCTAssertFalse(element("zahl-start", neu).exists)
+        XCTAssertFalse(element("zahl-antwort", neu).exists)
     }
 
     @MainActor private func höreOderLies(_ id: String, _ app: XCUIApplication) {

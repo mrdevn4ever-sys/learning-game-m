@@ -88,7 +88,7 @@ struct LektionsheftTests {
             ("ma-6-uhr", [2*60+60/4, 3*60/4+18]),
             ("ma-6-umfang", [2*(14+9), 2*(16+8)-2*(12+12)]),
             ("mathematik-6-daten-zusatz", [9, (10+16)/2]),
-            ("mathematik-6-plaene-zusatz", [9*2000/100, 750*100/2500]),
+            ("mathematik-6-plaene-zusatz", [9*200/100, 750*100/2500]),
         ]
         #expect(Set(rechnungen.map { $0.0 }) == Set(Heftrechnung.übungen.keys))
         for (id, zahlen) in rechnungen {
@@ -225,6 +225,8 @@ struct LektionsheftTests {
         for x in ["", a, a + "\n" + b + "\n" + b, a + "\n" + a, a + "\n" + b + "|"] {
             #expect(Heftrechnung.lesen(x) == nil)
         }
+        let zuLang = a.replacingOccurrences(of: "|3|", with: "|18000|")
+        #expect(Heftrechnung.lesen(zuLang + "\n" + b) == nil)
         for z in ["02", "3", "-1", "+2", "", "10000"] {
             let fehler = a.replacingOccurrences(of: "|2|", with: "|" + z + "|")
             #expect(Heftrechnung.lesen(fehler + "\n" + b) == nil)
