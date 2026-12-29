@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Fächer hören und zur Lernseite wechseln · 29. Dezember 2026
+
+[Stand 18cccaa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18cccaa97e37eb7383f0f6ea3e25df5d4ac30a39) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-18cccaa.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177)
+
+Die [Hörwahl](../docs/lehrplan/hoerwahl.md) erreicht alle 390 aktiven Lektionen über den Fach- und Themennamen. Die [Prüfung der Heftcodes](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52556304730/job/162611542652) deckt 120 Fach- und Klassenkombinationen ab. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610222020) bestanden mit 1’996 Fällen in 195 Gruppen. Die Namen und Navigationshinweise sind von den Heftfragen getrennt. Der Vergleich der Fachübersicht ist nach Korrektur ihres Generators erneut gelaufen.
+
+Das [ältere iPad-Protokoll](../docs/lehrplan/ipad-vergleich-6afaa79.md) enthält 14 Fehler und einen unterbrochenen Fall. 47 weitere Oberflächenfälle wurden dort nicht begonnen. Die aktuelle Prüfung führt alle 15 begonnenen Problemfälle im gebundenen Plan. Die [Erhaltungsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555951035/job/162610296118) bestand. Die [geschützte Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610221962) zeigt die drei historischen Abweichungen. Die beobachtete Nutzung mit Kindern, VoiceOver, tatsächlicher Tonstart und Unterbrechungen müssen im [Geräteplan](../docs/lehrplan/geraetecheck.md) nachgewiesen werden. Die unabhängige Abnahme und der verarbeitete interne Build fehlen.
+
 ## Alle 41 Mediencodes mit Laboraufträgen · 29. Dezember 2026
 
 [Stand 76ea2b7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-76ea2b7.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52549048820)

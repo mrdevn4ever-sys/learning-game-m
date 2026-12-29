@@ -1099,3 +1099,25 @@ Pro Beobachtung Build, Gerät, Sprache, Schriftgrösse, Hilfsmittel, Schritte un
 6. In einem synthetischen Profil 21 Runden eröffnen und jeweils eine Angabe wählen. Bericht zuerst mit einem anderen belegten Bereich, danach nur mit «Medienlabor» erzeugen. Die geschützte Ansicht zeigt die 20 zuletzt begonnenen Kartenrunden. Im Medienbericht müssen alle 21 und allfällige bestehende Verständnisfragen getrennt zu lesen sein. Profil löschen und nach Neustart beide Bildprofile vergleichen.
 
 Pro Lauf sind Gerät, Schriftgrösse, Eingabeweg, Ton, letzte sichtbare Stelle und beobachtetes Ergebnis festzuhalten. Keine dieser Beobachtungen ist durch den Swift-Test allein erledigt.
+
+## Hörwahl · 18cccaa
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18cccaa97e37eb7383f0f6ea3e25df5d4ac30a39) · [Hörnamen und Heftcodes](hoerwahl.md) · [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177)
+
+Ausstehende Beobachtungen. Den Gerätetyp, die Systemversion, die Schriftgrösse und das Profil je Versuch dokumentieren. Nur Testprofile verwenden.
+
+1. In Klasse 1 den Kopfhörer öffnen. Den Lautsprecher wiederholen, zur deutschen Sprache blättern, mit dem Ordner die Themen öffnen und zum zweiten Thema gehen. «Einen Satz lesen» und «Thema 2 von 6» sollen erkennbar sein. Der Lesesatz und die Antwortmöglichkeiten bleiben aus. Das Buch öffnet «Was ist im Sack?» im ersten Teil. Zurückkehren und prüfen, ob dasselbe Thema ohne ungefragten Neustart des Tons erreichbar ist.
+
+2. Mit dem Zurückpfeil vom ersten zum letzten Fach, dort vom ersten zum letzten Thema und dann vorwärts blättern. Unter «Zurück zu den Fächern» bleibt das Fach erhalten. Nach Schliessen ohne Übung ist kein Versuch entstanden. Eine offene Aufgabe des normalen Hefts bleibt unverändert.
+
+3. In Klasse 3 je einmal mit Luzern und Bern starten. Nach Deutsch müssen Englisch bzw. Französisch folgen. Bei «Farben und Dinge» darf weder eine Wortfolge noch eine Übersetzung hörbar werden. In «Lernen mit Beispielen» Klasse 5 wählen und beide Sprachen prüfen. Nach Schliessen muss das ursprüngliche Profil erhalten sein. Die Fremdklasse darf keinen Test des Profilhefts schreiben.
+
+4. Mit VoiceOver den Anfangsfokus prüfen. An der Überschrift auf- und abstreichen, danach die grossen Pfeile ausprobieren. Name und Position sollen jeweils erkennbar sein. Keine gleichzeitige automatische Ansage durch die App. Manuelles Vorlesen, Schaltersteuerung, grosse Schrift, Hoch- und Querformat sowie schmales Fenster getrennt beobachten.
+
+5. Sofort nach dem Öffnen stoppen, während der Wiedergabe schnell wechseln, sperren, entsperren und das Blatt schliessen. Auf verspätete Ansagen und überlappende Stimmen achten. Mit fehlender deutscher Stimme und nach einem Ausgabefehler prüfen, ob das Blättern und Öffnen möglich bleiben. Eine Anforderung belegt keinen gehörten Ton.
+
+6. Lernenden einen Zielnamen aus dem Verzeichnis nennen. Ohne Vorsagen des Weges beobachten, ob sie die passende Lernseite finden, zu einer anderen wechseln und die Ansage stoppen können. Hilfen, Fehlwege und selbständige Wahl getrennt dokumentieren. Bei einer inhaltlichen Prüfung die Übungsfrage vor dem Versuch nicht zeigen.
+
+## Frühere Fehler wiederholen · 18cccaa
+
+Die [15 Prüfpunkte aus dem unterbrochenen Lauf](ipad-vergleich-6afaa79.md) sind im aktuellen Plan enthalten. Die beiden in vier Auszügen auffälligen Fälle gesondert beobachten. Für jede Wiederholung mit dem eingesetzten Stand und der Testkennung festhalten, ob die Ansicht erreicht, das Ziel sichtbar, der richtige Inhalt erkennbar und die Aktion bedienbar war. Bei Abbruch keinen Erfolg annehmen.

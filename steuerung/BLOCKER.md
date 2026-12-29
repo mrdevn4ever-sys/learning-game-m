@@ -1,5 +1,19 @@
 # Blocker
 
+## Offene Nachweise zu 18cccaa am 29. Dezember 2026
+
+[Stand 18cccaa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18cccaa97e37eb7383f0f6ea3e25df5d4ac30a39) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-18cccaa.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177) liefert bisher kein Ergebnis zum aktuellen Produkt. Die 294 Gerätefälle, der unabhängige Abgleich von Bildschirm und Ton und der Test mit echten Unterbrüchen bleiben offen. Ein Simulatorlauf eines älteren Stands ist dafür kein Nachweis.
+
+- Die [geschützte Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610221962) meldet zwei historische Quellbindungen und die frühere Änderungsgrenze. Der heutige [Abgleich der geänderten Bereiche](../docs/lehrplan/spannen.md) ersetzt die unabhängige Revisionsbindung von ADR 0011 nicht.
+
+- Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen unter anderem die unabhängige Unterrichtsprüfung, verdeckte Handschriftgruppen, die Beobachtung der praktischen Aufgaben, die Prüfung der Bedienungshilfen, der Elternberichte, der Rechte und des Datenschutzes. Die zusätzlichen Gegenrechnungen und Lesungen der Sachfragen, Medienkarten und Hörnamen sind KI-Durchgänge.
+
+- Die GitHub-Suche zeigt beide privaten Projekte für Prüfung und Archiv. Ihre Existenz bestätigt keine getrennten Rollen oder wirksamen Freigaberegeln. Es liegen keine Bestätigungen der geschützten Release-Umgebung, der Apple-Mitgliedschaft, der Signierberechtigung oder des Zugriffs auf App Store Connect für diesen Build vor. Die Diagnosezweige können weder signieren noch hochladen. Ein verarbeiteter interner Build fehlt.
+
+Die folgenden Einträge gehören zu früheren Ständen.
+
 ## Offene Nachweise zu 76ea2b7 am 29. Dezember 2026
 
 [Stand 76ea2b7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-76ea2b7.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52549048820)

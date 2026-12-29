@@ -1,5 +1,7 @@
 # Welche Idee passt?
 
+[Fächer hören](hoerwahl.md) führt dich zu jedem Thema. Du findest dort die Heftnummer und einen Link zur Frage.
+
 Jedes Fragenheft enthält einen Weg zu allen Fächern der Klasse. Wähle eine Frage und überlege, welche Antwort du erklären kannst. Öffne bei Bedarf erst den Tipp, dann die Begründung. Bei «Jetzt du» löst du eine neue Aufgabe. Vergleiche deine Idee erst danach mit dem Beispiel.
 
 | Fragenheft | Zwei Ideen | Stimmt das? | Übungen |
@@ -42,11 +44,11 @@ Im Heft bleiben die Antworten A und B an ihrem Platz. In der App kann sich die R
 
 ## Hinweise für Erwachsene
 
-Der [Stand 76ea2b7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) verbindet die [340 Fragen mit zweitem Versuch](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) und die [50 bestehenden Aussageproben](lektionschecks.md). Die Hefte enthalten die zugehörigen 390 Fragen mit je einem Tipp, einer Begründung und einer Folgeaufgabe mit Beispiel. Weitergehende Vergleiche der Aussageproben bleiben in der App. Die Nummer unter der Aufgabe ist der Suchbegriff für die App.
+Der [Stand 18cccaa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18cccaa97e37eb7383f0f6ea3e25df5d4ac30a39) verbindet die [340 Fragen mit zweitem Versuch](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) und die [50 bestehenden Aussageproben](lektionschecks.md). Die Hefte enthalten die zugehörigen 390 Fragen mit je einem Tipp, einer Begründung und einer Folgeaufgabe mit Beispiel. Weitergehende Vergleiche der Aussageproben bleiben in der App. Die Nummer unter der Aufgabe ist der Suchbegriff für die App.
 
 - In jedem Kanton stehen 329 neue Fragen und 49 Aussageproben zur Verfügung. Die 378 Einträge je Kanton überschneiden sich weitgehend. Über beide Profile sind es 390 verschiedene Lektionen.
 - Bei der eigenen Angabe «Ich brauche noch einen Schritt» oder «Ich bin unsicher» beginnt die neue Übung in der passenden Lektion und im aktiven Profil mit einem Tipp. Die erste Wahl bleibt bis zum Auflösen unterscheidbar. Das Öffnen der Begründung ohne zweite Abgabe erzeugt keine zweite Antwort.
 - Beim Wechsel zu einem anderen Abschnitt derselben Lektion bleibt der Entwurf für die Folgefrage im Speicher. Die zusätzliche Wahl, der Vergleich und der Entwurf werden weder in die Lektionsangabe noch in den Bericht übernommen. Die getrennte Angabe zur Hauptaufgabe beeinflusst weiterhin die [Wiederholung](lektionschecks.md).
 - Die [Heftprüfung](../../steuerung/werkzeuge/lernreise/heftprobe.py) vergleicht alle 390 Einträge mit beiden Katalogen und verwirft 3’510 absichtlich geänderte Varianten. Die Nummern bleiben in beiden Profilen gleich. Deshalb können in einem Profil einzelne Nummern fehlen.
-- Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) kontrollieren beide Antwortpositionen, den zweiten Versuch, alle 680 neuen Fragetexte, die getrennte Beispielanzeige, den Sprachwechsel und die Zuordnung zu beiden Profilen. In der [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547675329/job/162581513709) wurden 48 Aufgaben kontrolliert und 144 absichtliche Abweichungen erkannt.
+- Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610222020) kontrollieren beide Antwortpositionen, den zweiten Versuch, alle 680 neuen Fragetexte, die getrennte Beispielanzeige, den Sprachwechsel und die Zuordnung zu beiden Profilen. In der [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52556304730/job/162611542652) wurden 48 Aufgaben kontrolliert und 144 absichtliche Abweichungen erkannt.
 - Offen sind die [Prüfung am Gerät](geraetecheck.md), die fachliche und sprachliche Beurteilung und der vollständige Abgleich mit den Unterrichtszielen beider Kantone. Eine zusätzliche Entscheidungsfrage belegt keine Beherrschung des Themas.

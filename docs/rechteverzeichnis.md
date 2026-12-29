@@ -353,3 +353,7 @@ Die [42 Fälle, Vergleiche und Hilfen](lehrplan/klassenrat.md) sind eigens für 
 ## Medienlabor · Karten zuordnen am 29. Dezember 2026
 
 Die [zusätzliche Schulfunkübung](lehrplan/medienredaktion-3.md) und die 20 neuen Szenen, Karten, Hilfen, Änderungen und Beispielantworten in den [sechs Heften](lehrplan/medienlabor.md) wurden für Chnobel mit KI erstellt. Die dargestellten Hefte, Filme, Bilder, Rechnungen und Fundstellen innerhalb der Geschichten sind erfunden. Es werden keine fremden Mediendateien eingebunden. 21 Verständnisaufträge stammen aus dem bestehenden Katalog. Die [Quellverweise](lehrplan/medienlabor-bezuege.tsv) beziehen sich auf die Einordnung der Teilhandlungen. Unabhängige Prüfung offen.
+
+## Fächer hören · 29. Dezember 2026
+
+Die 390 [Hörnamen](lehrplan/hoerwahl.md) und die kurzen Bedienhinweise wurden für Chnobel aus den vorhandenen Lernseiten mit KI formuliert. Die Ansage nutzt die vorhandene Gerätefunktion der App. Die Auswahl enthält weder Sprachaufnahmen noch neue fremde Medien. Unabhängige Prüfung offen.

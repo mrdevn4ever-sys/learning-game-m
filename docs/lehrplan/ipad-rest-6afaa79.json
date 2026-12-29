@@ -1,0 +1,275 @@
+{
+  "produkt": "6afaa7992bddf2a1ba127afcf8098e4b3486f2f5",
+  "baum": "c988ac83201ed0028a9f02351f99b6910ef0c3ef",
+  "quellen": [
+    {
+      "pfad": "produkt/App/ChnobelUITests/KorrekturUITests.swift",
+      "blob": "5961cd24101473cde0008397497db59c7c6896c5"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "blob": "faf9d86ddd01b2fa186660507bc0f8a3cee1de96"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "blob": "1fcbf4c98506ba6606f6044f92f404e00bec3ea5"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "blob": "b520c8f73f11d2d19e80206b053e356f6b4f7d17"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "blob": "ee8ca73d5750fe0bdfa9fcc88d03057da4815137"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "blob": "958319730fc133347b105e34e71e40ca66b7cda1"
+    },
+    {
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "blob": "3e9f70bf48e006fdb1bc2b854e5a42aba485565e"
+    }
+  ],
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52198705652/job/161415243235",
+  "genannt": 117,
+  "registriert": 10,
+  "gestartet": 80,
+  "ohneStartzeile": [
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 249
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiPaketeZuerstVermutenDannVergleichen",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 549
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 597
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 735
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZahlenhinweisVeraetKeinenUngeoeffnetenTipp",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 1033
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageMitAndererZahlTippUndNeustart",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 1315
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 1355
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZielblattOhneLesefunktionMitGetrennterRueckfrage",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 1610
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testYearPathStartsWithAnUnansweredTask",
+      "pfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+      "zeile": 2318
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "zeile": 32
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "zeile": 57
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "zeile": 81
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testMoreCardsKeepTheirOwnPause",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "zeile": 102
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn",
+      "pfad": "produkt/App/ChnobelUITests/LernreiseUITests.swift",
+      "zeile": 123
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testDirectNumberPadSubmission",
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "zeile": 25
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testHelpShowsTheLoggedHintWithoutMovingMaterial",
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "zeile": 40
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testRestartRestoresDraftThenAnswerMaterialAndReport",
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "zeile": 54
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "zeile": 79
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testUndoRemovesOnlyTheEffectiveMove",
+      "pfad": "produkt/App/ChnobelUITests/NotebookUITests.swift",
+      "zeile": 96
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0Direct15",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 38
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0Direct14",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 45
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0SyntheticCorrectionAndKeypad",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 50
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0OwnTenBothOrientations",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 62
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0HintTextAndNoMovement",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 71
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0AppDemoAndRememberedHelp",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 84
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0ChildUndoNewAnchor",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 95
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0GapKeepsFreshResult",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 103
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0AbortAndRestart",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 119
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0IndependentHiddenHintMutation",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift",
+      "zeile": 152
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 32
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testLuzernRouteBelongsToProfileAfterRestart",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 52
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testSwitchingLuzernRouteKeepsReadingHelpAndPage",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 83
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintCanBeRepeatedOrReadWithoutAVoice",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 104
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 128
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingChoicesDoNotRequestTheProtectedText",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 155
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingBookmarkRestoresOwnPage",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 183
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testSchreibblattChoiceAndCorrection",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 200
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testFingerStrokeStaysUnconfirmedAndCanBeCorrected",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 213
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testSchreibblattTwoDigitsNeedSeparateConfirmationAndStayInOrder",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 239
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testIndependentProfileDrafts",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 277
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testFinishBerggrussWithoutNote",
+      "pfad": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+      "zeile": 296
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testNineSixHelpRequiresOneTokenAndPersistsExactText",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 66
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testTenFiveHelpDoesNotAskForExtraTokensOrDowngradeFreeAction",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 84
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testSevenSevenOneHelpPreservesAlternativeWithoutSilentReset",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 97
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testHelpAfterUndoUsesRestoredEightSevenAndKeepsEarlierLog",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 115
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testOwnInitialTokenReturnAfterHelpIsGuidedButHistoricalFreeStepSurvives",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 134
+    },
+    {
+      "id": "ChnobelUITests.RepairNotebookUITests.testOwnUndoAfterHelpIsGuidedButHistoricalFreeStepSurvives",
+      "pfad": "produkt/App/ChnobelUITests/RepairNotebookUITests.swift",
+      "zeile": 149
+    }
+  ]
+}
