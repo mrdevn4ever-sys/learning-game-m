@@ -327,7 +327,6 @@ struct BildwegView: View {
         if r.position == 0 || r.hilfe {
             Bildbeispiel(spiel: r.spiel, gruppe: r.gruppe)
         }
-        vorlage(k, hilfe: r.hilfe).id("vorlage-\(r.nummer)-\(r.position)")
         // Der Tipp ersetzt seinen Auslöser unmittelbar beim Auftrag.
         // Erst die gespeicherte Hilfe ändert die Karte und den Fokus.
         if r.hilfe {
@@ -349,6 +348,7 @@ struct BildwegView: View {
             .accessibilityHint("Zeigt einen Tipp direkt bei der Aufgabe.")
             .accessibilityIdentifier("bildweg-hilfe")
         }
+        vorlage(k, hilfe: r.hilfe).id("vorlage-\(r.nummer)-\(r.position)")
         hörbar(k.sprechtext, fach: k.spiel.sprache, id: "auftrag",
                 titel: k.spiel.sprache == .deutsch && k.spiel != .wort(.deutsch) ? "Auftrag hören" : "Wort hören",
                 anfordern: !r.vorlesen)

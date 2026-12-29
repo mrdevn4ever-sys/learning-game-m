@@ -1488,21 +1488,30 @@ struct FreieThemen: View {
     let klasse: Int
 
     var body: some View {
-        List {
-            Text("\(ort.rawValue) · \(klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
-            ForEach(ort.fächer(stufe: klasse), id: \.self) { fach in
-                if let pfad = Lernpfad(fach: fach, stufe: klasse, kanton: ort) {
-                    Section(fach.titel) {
-                        ForEach(Freifrage.angebot(pfad)) { frage in
-                            NavigationLink {
-                                FreifrageView.zuhause(frage, ort: ort)
-                            } label: {
-                                Text(frage.titel).frame(minHeight: 44)
-                            }.accessibilityIdentifier("haus-frei-" + frage.id)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("\(ort.rawValue) · \(klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
+                ForEach(ort.fächer(stufe: klasse), id: \.self) { fach in
+                    let fragen = Lernpfad(fach: fach, stufe: klasse, kanton: ort).map { Freifrage.angebot($0) } ?? []
+                    Text(fach.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                    if fragen.isEmpty {
+                        Text("Hier sind gerade keine Kurzaufgaben verfügbar. Wähle ein anderes Fach.")
+                    }
+                    ForEach(fragen) { frage in
+                        NavigationLink {
+                            FreifrageView.zuhause(frage, ort: ort)
+                        } label: {
+                            Text(frage.titel).multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
                         }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("haus-frei-" + frage.id)
                     }
                 }
             }
+            .frame(maxWidth: 680, alignment: .leading)
+            .padding(20)
         }.navigationTitle("Selbst antworten")
     }
 }

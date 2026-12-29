@@ -17,6 +17,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case deutschpaar(Paarjournal.Kennung)
         case mathepaar(Mathejournal.Kennung)
         case zahlenaufgabe(Zahlenheft.Kennung)
+        case klassenrat(Ratsbuch.Kennung)
         case fallprobe(Fallheft.ID)
         case station(Stationsjournal.Kennung, Reisefach)
         case labor(String, Int)
@@ -51,6 +52,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case .jahr(let k): "jahr-" + k.id
         case .forschen(let k): "forschen-\(kanton.rawValue)-\(k.fallID)-\(k.nummer)"
         case .deutschpaar(let k): "deutschpaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
+        case .klassenrat(let k): "klassenrat-\(kanton.rawValue)-\(klasse)-\(k.thema.rawValue)-\(k.nr)"
         case .zahlenaufgabe(let k): "zahlenaufgabe-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .mathepaar(let k): "mathepaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .fallprobe(let k): "fallprobe-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
@@ -71,6 +73,7 @@ enum Unterbruch: Hashable, Sendable {
     case deutschpaar(Reisekanton, String)
     case mathepaar(Reisekanton, String)
     case zahlenaufgabe(Reisekanton, String)
+    case klassenrat(Reisekanton, Int, Ratsfall.Thema)
     case fallprobe(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
 }
@@ -132,6 +135,13 @@ extension Lernreise {
             unterbrüche[.deutschpaar(kanton, id.code)] = deutschjournal.blatt(kanton, id.code).map {
                 let art = Deutschvertiefung.finden(id.code)?.bereich ?? "Deutsch"
                 return stelle(.deutschpaar($0.id), art + " · " + id.code, $0.hinweis)
+            }
+        case .klassenratV1(let id, _):
+            let key = Unterbruch.klassenrat(kanton, stufe, id.thema)
+            if let r = Ratsfall.finden(stufe, id.thema), let b = ratsbuch.letztes(kanton, r), !b.fertig {
+                unterbrüche[key] = stelle(.klassenrat(id), "Klassenrat · " + r.titel, b.weiter)
+            } else {
+                unterbrüche[key] = nil
             }
         case .zahlenaufgabeV1(let id, _):
             let key = Unterbruch.zahlenaufgabe(kanton, id.code)

@@ -351,7 +351,7 @@ struct LernreiseView: View {
 
     private var lektionszugang: Lektionszugang? {
         guard heft.runde == nil, heft.legeweg == nil, sitzung == nil else { return nil }
-        return Lektionszugang(heft: heft.lektionen, atelier: heft.atelier, kanton: heft.kanton, klasse: heft.stufe,
+        return Lektionszugang(heft: heft.lektionen, atelier: heft.atelier, ratsbuch: heft.ratsbuch, kanton: heft.kanton, klasse: heft.stufe,
                               beschäftigt: beschäftigt, bereit: status == .bereit) { aktion in
             guard phase == .active, !beschäftigt, lernstart != nil else { return }
             ändern(aktion)
@@ -416,7 +416,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .zahlenaufgabe, .labor: einstieg = stelle
+        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .zahlenaufgabe, .klassenrat, .labor: einstieg = stelle
         }
     }
 
@@ -472,6 +472,23 @@ struct LernreiseView: View {
         case .deutschpaar(let id):
             StationenView(fach: .deutsch, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startpaar: id) { senden($0, aus: stelle) }
+        case .klassenrat(let id):
+            NavigationStack {
+                Group {
+                    if id.kanton == heft.kanton, id.klasse == heft.stufe, let r = Ratsfall.finden(id.klasse, id.thema) {
+                        Ratsrunde(fall: r, buch: heft.ratsbuch, ort: heft.kanton, beschäftigt: beschäftigt,
+                                  verfügbar: status == .bereit) { senden($0, aus: stelle) }
+                    } else {
+                        ContentUnavailableView("Runde nicht verfügbar", systemImage: "questionmark.circle")
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Schliessen") { einstieg = nil }.disabled(beschäftigt)
+                    }
+                }
+            }
+            .interactiveDismissDisabled(beschäftigt)
         case .zahlenaufgabe(let id):
             if let auftrag = Zahlenauftrag.finden(id.code), id.kanton == heft.kanton, auftrag.klasse == heft.stufe {
                 Zahlenblatt(auftrag: auftrag, heft: heft.zahlenheft, ort: heft.kanton,
@@ -1177,14 +1194,23 @@ struct LernreiseView: View {
                     }
                 }.accessibilityIdentifier("eltern-deutschpaar")
             }
+            if !heft.ratsbuch.blätter.isEmpty {
+                DisclosureGroup("Klassenrat · \(heft.ratsbuch.blätter.count) Runden") {
+                    Text("Die letzten 20 Runden. Die Wahl zur Sachfrage, Hilfen und eigene Angaben bleiben getrennt. Im Bericht unter «Lernstationen» stehen alle Runden.")
+                    ForEach(Array(heft.ratsbuch.blätter.suffix(20).reversed())) { b in
+                        Divider()
+                        if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
+                        Text(b.bericht)
+                    }
+                }.accessibilityIdentifier("eltern-klassenrat")
+            }
             if !heft.zahlenheft.blätter.isEmpty {
                 DisclosureGroup("Zahlenaufgaben · \(heft.zahlenheft.blätter.count) Versuche") {
                     Text("Die letzten 20 begonnenen Versuche. Der Bericht unter «Lernstationen» enthält alle Versuche. Das Heft speichert den Vergleich, die benutzten Hilfen und die eigene Einschätzung. Aus einem Treffer kann man den gesuchten Wert ableiten.")
                     ForEach(Array(heft.zahlenheft.blätter.suffix(20).reversed())) { b in
                         if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
                         if let q = Zahlenauftrag.finden(b.id.code) {
-                            Text(q.titel).font(.headline)
-                            Text(q.frage)
+                            Text(q.frage).font(.headline)
                         }
                         Text(b.bericht)
                     }

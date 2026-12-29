@@ -33,6 +33,8 @@ struct HausaufgabenView: View {
     @State private var zeichnung: PKDrawing?
     @State private var skizzeOffen = false
     @AccessibilityFocusState private var skizzenfokus: Bool
+    @AccessibilityFocusState private var sachfokus: Bool
+    @State private var zeigeSachweg = false
     @State private var themen: [Lernlektion]?
     @State private var nachlesen: Lernsuche.Hausfund?
     @State private var sucht = false
@@ -69,6 +71,16 @@ struct HausaufgabenView: View {
                     themenwahl
                     entwürfe
                     sichern
+                }
+                .task(id: zeigeSachweg && phase == .active) {
+                    guard zeigeSachweg, phase == .active else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, phase == .active else { return }
+                    if blatt.sachweg != nil, blatt.hinweis == nil {
+                        liste.scrollTo("haus-sach-weiter", anchor: .center)
+                        sachfokus = true
+                    }
+                    zeigeSachweg = false
                 }
                 .onChange(of: skizzeOffen) {
                     guard skizzeOffen, phase == .active else { return }
@@ -152,20 +164,26 @@ struct HausaufgabenView: View {
         }
     }
 
+    private func übernehmen(_ weg: Sachweg) {
+        blatt.sachweg = weg
+        zeigeSachweg = true
+    }
+
     private var sachfragen: some View {
         Section {
             if let weg = blatt.sachweg, blatt.hinweis == nil {
                 NavigationLink {
-                    SachhilfeView(blatt: blatt, start: weg) { blatt.sachweg = $0 }
+                    SachhilfeView(blatt: blatt, start: weg, merken: übernehmen)
                 } label: {
                     Label("Textaufgabe fortsetzen", systemImage: "bookmark.fill")
-                }.accessibilityIdentifier("haus-sach-weiter")
+                }.id("haus-sach-weiter").accessibilityFocused($sachfokus)
+                    .accessibilityIdentifier("haus-sach-weiter")
                 Text(weg.geschichte?.frage ?? "Die Aufgabe aus deinem Blatt")
                 Button("Rechenweg vom Entwurf nehmen") { blatt.sachweg = nil }
                     .accessibilityIdentifier("haus-sach-entfernen")
             }
             NavigationLink {
-                SachhilfeView(blatt: blatt, start: nil) { blatt.sachweg = $0 }
+                SachhilfeView(blatt: blatt, start: nil, merken: übernehmen)
             } label: {
                 Label("Textaufgaben entdecken", systemImage: "text.badge.checkmark")
             }.accessibilityIdentifier("haus-sach")
@@ -284,7 +302,7 @@ struct HausaufgabenView: View {
             }
             if blatt.hinweis == nil, !blatt.auftrag.isEmpty || blatt.skizze != nil || !blatt.weg.isEmpty {
                 NavigationLink("Zwei Zahlen aus meinem Blatt zuordnen") {
-                    SachhilfeView(blatt: blatt, start: Sachweg(klasse: blatt.klasse)) { blatt.sachweg = $0 }
+                    SachhilfeView(blatt: blatt, start: Sachweg(klasse: blatt.klasse), merken: übernehmen)
                 }.accessibilityIdentifier("haus-sach-eigen")
             }
             wiederwahl
@@ -541,6 +559,7 @@ struct HausaufgabenView: View {
         }
         blatt = neu
         ursprung = neu
+        zeigeSachweg = neu.sachweg != nil && neu.hinweis == nil
     }
 
     private func vorbereiten(_ neu: Hausblatt) -> Bool {

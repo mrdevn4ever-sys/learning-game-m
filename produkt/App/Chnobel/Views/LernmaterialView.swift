@@ -216,6 +216,7 @@ private struct Themenliste: View {
                 }
             }
             if fach == .bne {
+                Ratsauswahl(klasse: stufe, ort: kanton)
                 Section("Du entscheidest") {
                     ForEach(Entscheidungsgeschichte.für(stufe)) { geschichte in
                         NavigationLink {
@@ -1373,6 +1374,7 @@ private struct Leseausschnitt: View {
 struct Lektionszugang {
     let heft: Lektionsheft
     let atelier: Atelierplan
+    let ratsbuch: Ratsbuch
     let kanton: Reisekanton
     let klasse: Int
     let beschäftigt, bereit: Bool

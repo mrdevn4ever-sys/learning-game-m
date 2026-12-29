@@ -60,7 +60,9 @@ struct LernsucheView: View {
                 .onChange(of: lesestart) { _, ziel in
                     guard let ziel else { return }
                     lesestart = nil
-                    guard phase == .active, zeigtKarte, bildseite == .wörter else { return }
+                    let treffer = stellen.contains { ziel == "stelle-\(nummer)-\($0.code)" }
+                    let karte = zeigtKarte && bildseite == .wörter && (ziel == "wissen-beleg" || ziel == "wissen-probe")
+                    guard phase == .active, frage.isEmpty, treffer || karte else { return }
                     scroll.scrollTo(ziel, anchor: .top)
                     textFokus = ziel
                 }
@@ -268,7 +270,8 @@ struct LernsucheView: View {
     private var passendeTexte: some View {
         Section {
             ForEach(stellen) { fund in
-                Lesetreffer(fund: fund, kanton: kanton, stufe: stufe)
+                Lesetreffer(fund: fund, kanton: kanton, stufe: stufe, anker: "stelle-\(nummer)-\(fund.code)",
+                            lesestart: $lesestart, textFokus: $textFokus)
                     .id("stelle-\(nummer)-\(fund.code)")
             }
         } header: {
@@ -526,12 +529,16 @@ private struct Lesetreffer: View {
     let fund: Lernsuche.Lesestelle
     let kanton: Reisekanton
     let stufe: Int
+    let anker: String
+    @Binding var lesestart: String?
+    let textFokus: AccessibilityFocusState<String?>.Binding
     @State private var offen = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Button {
                 offen.toggle()
+                if offen { lesestart = anker }
             } label: {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 5) {
@@ -553,6 +560,7 @@ private struct Lesetreffer: View {
             if offen {
                 Text(fund.text).font(.title3).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused(textFokus, equals: anker)
                     .accessibilityIdentifier("lernsuche-stelle-" + fund.code)
                 Text(fund.quelle).font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1110,7 +1118,8 @@ private struct WissensprobeView: View {
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
 
-    private enum Ziel: Hashable { case tipp, meldung }
+    private enum Ziel: Hashable { case tipp, meldung, beleg }
+    @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Ziel?
 
     var body: some View {
@@ -1127,9 +1136,16 @@ private struct WissensprobeView: View {
                             auswahl
                         }
                         Wissensschalter(titel: "Lesetext zur Quelle", kennung: "wissen-fall-herkunft", offen: $belegOffen)
-                            .onChange(of: belegOffen) { if belegOffen { probe.nachlesen() } }
+                            .onChange(of: belegOffen) {
+                                guard belegOffen else { return }
+                                probe.nachlesen()
+                                guard phase == .active else { return }
+                                scroll.scrollTo(Ziel.beleg, anchor: .top)
+                                fokus = .beleg
+                            }
                         if belegOffen {
                             Text(probe.karte.beleg).lineSpacing(4).accessibilityIdentifier("wissen-fall-beleg")
+                                .accessibilityFocused($fokus, equals: .beleg).id(Ziel.beleg)
                             Lesefenster(text: probe.karte.beleg, fach: .deutsch, ort: "wissen-fall-beleg")
                             Zielton(text: probe.karte.beleg, fach: .deutsch, freigegeben: true,
                                     kennung: "wissen-fall-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
@@ -1148,7 +1164,8 @@ private struct WissensprobeView: View {
                     let ziel: Ziel
                     if jetzt.mitTipp && !vorher.mitTipp {
                         ziel = .tipp
-                    } else if jetzt.fertig || (jetzt.stand == .nochmals && jetzt.wahl == nil) {
+                    } else if (!vorher.fertig && jetzt.fertig)
+                        || (jetzt.stand == .nochmals && jetzt.wahl == nil && vorher.wahl != nil) {
                         ziel = .meldung
                     } else {
                         return

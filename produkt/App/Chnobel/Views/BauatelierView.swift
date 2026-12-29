@@ -23,7 +23,7 @@ private struct Werkbank: View {
     @State private var ton = Vorleseauftrag()
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case oben, plan, tipp, bericht }
+    private enum Ort: Hashable { case oben, plan, tipp(Int), bericht }
 
     init(_ start: Bauatelier) {
         _runde = State(initialValue: start)
@@ -37,9 +37,6 @@ private struct Werkbank: View {
                         .font(.headline).foregroundStyle(.secondary)
                         .accessibilityAddTraits(.isHeader).id(Ort.oben)
                         .accessibilityFocused($fokus, equals: .oben)
-                    if gesucht && stimme == nil {
-                        Text("Keine Stimme gefunden. Lies zusammen mit jemandem.").font(.callout)
-                    } else if fehler { Tonhinweis() }
                     if !runde.fertig {
                         Text(runde.auftrag).font(.title2.bold())
                         Text(runde.wissen)
@@ -52,6 +49,9 @@ private struct Werkbank: View {
                     if let ergebnis = runde.aktuell {
                         bericht(ergebnis, seite)
                     }
+                    if gesucht && stimme == nil {
+                        Text("Keine Stimme gefunden. Lies zusammen mit jemandem.").font(.callout)
+                    } else if fehler { Tonhinweis() }
                 }
                 .font(.title3)
                 .frame(maxWidth: 650, alignment: .leading)
@@ -139,13 +139,18 @@ private struct Werkbank: View {
             .disabled(!runde.zurückMöglich).accessibilityIdentifier("bau-zurueck")
         if runde.hilfen > 0 {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Denkhilfe").font(.headline).accessibilityFocused($fokus, equals: .tipp).id(Ort.tipp)
+                Text("Denkhilfe").font(.headline).accessibilityAddTraits(.isHeader)
                 let hilfe = runde.hilfetexte.prefix(runde.hilfen).joined(separator: "\n")
-                Text(hilfe)
+                ForEach(0..<min(runde.hilfen, runde.hilfetexte.count), id: \.self) { i in
+                    Text(runde.hilfetexte[i])
+                        .accessibilityFocused($fokus, equals: .tipp(i + 1)).id(Ort.tipp(i + 1))
+                        .accessibilityIdentifier("bau-tipp-\(i + 1)")
+                }
                 vorlesen("Hilfe hören", hilfe)
                 if runde.hilfen == 3 {
                     let beispiel = runde.beschreibung(runde.beispiel)
                     Text("Ein möglicher Plan").font(.headline)
+                        .accessibilityFocused($fokus, equals: .tipp(3)).id(Ort.tipp(3))
                     Text(beispiel)
                     vorlesen("Beispiel hören", beispiel)
                     Button("Vorlage in meine Skizze laden") {
@@ -158,7 +163,7 @@ private struct Werkbank: View {
         if runde.hilfen < 3 {
             Button(["Gib mir einen Tipp", "Zeig mir einen Schritt", "Zeig mir ein Beispiel"][runde.hilfen]) {
                 runde.helfen()
-                zeige(.tipp, seite)
+                zeige(.tipp(runde.hilfen), seite)
             }.frame(minHeight: 44).accessibilityIdentifier("bau-hilfe")
         }
         if !runde.vollständig { Text("Wähle für jedes Feld eine Möglichkeit.").font(.callout) }
@@ -218,13 +223,24 @@ private struct Werkbank: View {
     }
 
     @ViewBuilder private func vorlesen(_ titel: String, _ text: String) -> some View {
-        if let stimme {
-            Button {
-                guard phase == .active else { return }
-                fehler = false
-                ton.sprich(text, stimmenID: stimme) { fehler = true }
-            } label: { Label(titel, systemImage: "speaker.wave.2").font(.body).frame(minHeight: 44) }
+        Button {
+            guard phase == .active, let stimme else { return }
+            fehler = false
+            ton.sprich(text, stimmenID: stimme) { fehler = true }
+        } label: {
+            ZStack(alignment: .leading) {
+                Label(titel, systemImage: "speaker.wave.2").hidden().accessibilityHidden(true)
+                Label("Kein Ton", systemImage: "speaker.slash").hidden().accessibilityHidden(true)
+                if fehler || (gesucht && stimme == nil) {
+                    Label("Kein Ton", systemImage: "speaker.slash")
+                } else {
+                    Label(titel, systemImage: "speaker.wave.2")
+                }
+            }.font(.body).frame(minHeight: 44)
         }
+        .disabled(phase != .active || stimme == nil)
+        .accessibilityLabel(Text(titel))
+        .accessibilityHint(Text(fehler ? "Wiedergabe erneut versuchen." : stimme != nil ? "" : gesucht ? "Keine Stimme gefunden." : "Die Stimme wird gesucht."))
     }
 
     private func zeige(_ ort: Ort, _ seite: ScrollViewProxy) {
