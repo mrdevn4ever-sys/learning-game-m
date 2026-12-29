@@ -95,11 +95,12 @@ struct LernkompassView: View {
             Button { weiter(weg, false) } label: {
                 Label("Weiter mit «" + weg.einstieg.titel + "»", systemImage: "book.pages")
                     .multilineTextAlignment(.leading).frame(minHeight: 44)
-            }.accessibilityHint(Text(weg.lektion.titel)).accessibilityIdentifier(id)
+            }.accessibilityLabel(Text("Weiter mit «" + weg.einstieg.titel + "» · " + weg.lektion.titel))
+                .accessibilityIdentifier(id)
             if abschnitt {
                 Abschnittstaste(weg: weg, id: id + "-abschnitt") { weiter(weg, true) }
             }
-            ton.deutsch("Weg hören", weg.ansage, id: id)
+            ton.deutsch("Weg hören · " + weg.lektion.titel, weg.ansage, id: id)
         }
     }
 
@@ -221,7 +222,7 @@ struct LernkompassView: View {
                 }
                 .accessibilityHint("Öffnet drei Aufgaben im eigenen Heft. Deine Spielkarte bleibt unverändert.")
                 .accessibilityIdentifier("lernkompass-denken-" + thema.id)
-                ton.deutsch("Zusatzfrage hören", angebot.auftrag, id: "lernkompass-denken-" + thema.id)
+                ton.deutsch("Zusatzfrage hören · " + thema.lektion.titel, angebot.auftrag, id: "lernkompass-denken-" + thema.id)
             }
             Divider()
         }

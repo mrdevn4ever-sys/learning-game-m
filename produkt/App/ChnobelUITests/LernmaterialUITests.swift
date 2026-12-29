@@ -4923,7 +4923,11 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-teil-2", app)
         tippe("lernen-vergleichen", app)
         XCTAssertTrue(finde("lektionscheck-schritt", app).exists)
-        if element("lektionscheck-ton", app).waitForExistence(timeout: 5) {
+        let stimme = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier IN %@", ["lektionscheck-ton", "lektionscheck-ton-fehlt"] as NSArray)
+        ).firstMatch
+        XCTAssertTrue(stimme.waitForExistence(timeout: 12))
+        if element("lektionscheck-ton", app).exists {
             tippe("lektionscheck-ton", app)
             tippe("lektionscheck-stopp", app)
         } else {

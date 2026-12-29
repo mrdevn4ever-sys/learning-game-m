@@ -1404,9 +1404,19 @@ private struct AussageprobeView: View {
     }
 
     @ViewBuilder private func zeile(_ text: String, _ id: String) -> some View {
+        let titel: String = switch id {
+        case "aussage-frage": "Aussage hören"
+        case "aussage-tipp": "Hinweis hören"
+        case "aussage-ergebnis": "Begründung hören"
+        case "aussage-weiter": "Neue Aufgabe hören"
+        default: "Beispielantwort hören"
+        }
+        let lesetext = Reisekarte.sprechtext(text, fach: fach)
+        let fremd = fach == .englisch || fach == .franzoesisch
         Text(text).fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(Text(lesetext))
             .accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
-        Lesetasten(titel: "Text hören", text: text, fach: fach, ton: ton)
+        Lesetasten(titel: titel, text: fremd ? text : lesetext, fach: fach, ton: ton)
             .id(id).accessibilityIdentifier(id + "-ton")
     }
 }

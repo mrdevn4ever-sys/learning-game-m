@@ -489,5 +489,19 @@ struct LernkompassTests {
             gesamt.formUnion(hier)
         }
         #expect(karten.count == 318 && gesamt.count == 363)
+        var aktiv = Set<String>()
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    let liste = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: ort)
+                    aktiv.formUnion(liste.map(\.id))
+                }
+            }
+        }
+        let ohneKarte = aktiv.subtracting(gesamt)
+        let ohneSchreibprobe = ohneKarte.filter { Schreibprobe.aufgabe($0) == nil }
+        #expect(aktiv.count == 390 && gesamt.isSubset(of: aktiv))
+        #expect(ohneKarte.count == 27 && ohneSchreibprobe.count == 10)
+        #expect(ohneSchreibprobe == Set(Aussageprobe.katalog.keys.filter { $0.hasSuffix("-zusatz") }))
     }
 }

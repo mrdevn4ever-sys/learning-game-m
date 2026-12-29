@@ -457,10 +457,10 @@ struct LektionsheftTests {
             "technik-5-massstab-v2", "sport-1-richtung-v2", "sport-2-wechsel-v2",
             "sport-3-bogen-v2", "sport-5-rhythmus-v2", "sport-6-plan-v2", "deutsch-3-wortbau-v1",
             "englisch-5-uhr-v1", "franzoesisch-4-ort-v1", "nmg-3-schatten-v1", "bne-4-reparatur-v1",
-            "ma-1-doppelt", "ma-3-summe", "mathematik-5-komma-zusatz", "bne-1-spuren-zusatz",
+            "ma-1-doppelt", "ma-2-ergänzen", "ma-3-summe", "mathematik-5-komma-zusatz", "bne-1-spuren-zusatz",
             "bne-2-namen-zusatz", "bne-4-nachfragen-zusatz", "bne-5-wege-zusatz"
         ]
-        #expect(richtig.isSubset(of: Set(Aussageprobe.katalog.keys)) && richtig.count == 24)
+        #expect(richtig.isSubset(of: Set(Aussageprobe.katalog.keys)) && richtig.count == 25)
         for p in Aussageprobe.katalog.values {
             for wahl in [true, false] {
                 var test = p
