@@ -2192,6 +2192,11 @@ struct Fallseite: View {
                 sprung.scrollTo(ziel, anchor: .top)
                 fokus = ziel
             }
+            .onChange(of: blatt?.gegliedert) { _, neu in
+                guard neu == true else { return }
+                sprung.scrollTo(Bereich.frage, anchor: .top)
+                fokus = .frage
+            }
             .onChange(of: blatt?.verdeckt) { _, neu in
                 guard neu != nil else { return }
                 sprung.scrollTo(Bereich.frage, anchor: .top)
@@ -2328,7 +2333,7 @@ struct Fallseite: View {
                 .accessibilityIdentifier("fall-hinweis")
         }
         if b.hilfen > 0 {
-            Lesefenster(text: b.hinweise.joined(separator: "\n"), fach: .deutsch, ort: "fall-hilfen")
+            Lesefenster(text: b.hilfetext, fach: .deutsch, ort: "fall-hilfen")
         }
         if b.hilfen < b.hilfezahl {
             let hilfe = b.fallbezogen

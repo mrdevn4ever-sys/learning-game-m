@@ -273,6 +273,8 @@ struct FallwechselTests: Stationsprobe {
                     let e = try #require(j.letzter(k, c))
                     #expect(e.passt && e.ergebnis == .mitHilfe && e.serie == 0 && e.ab == zeit + tag)
                     #expect(e.lesetext == f.frage + "\n" + e.vergleich)
+                    #expect(e.denkauftrag.contains(f.passend) && e.denkauftrag.contains(f.gegenbeispiel))
+                    #expect(e.blatt.hilfetext.contains(f.aufgeteilt) && e.blatt.hilfetext.contains(f.erklärung))
                     #expect(e.denkauftrag.contains(f.tipp) && e.denkauftrag.contains(f.aufgeteilt))
                     anzahl += 1
                 }
@@ -378,6 +380,13 @@ struct FallwechselTests: Stationsprobe {
         try zug(&h, 1, .prüfen(0), 201)
         let e = try #require(h.fallheft.belege.last)
         #expect(e.zeitUnklar && e.ab == nil && !e.selbständig && e.passt)
+        var ende = try verlauf()
+        let grenze: Int64 = 253_402_300_799
+        try zug(&ende, 1, .frageV3(.ausgang, vertauscht: false), grenze)
+        try zug(&ende, 1, .ideenV3, grenze)
+        try zug(&ende, 1, .prüfen(0), grenze)
+        let bEnde = try #require(ende.fallheft.belege.last)
+        #expect(bEnde.ab == nil && bEnde.serie == 0 && !bEnde.selbständig)
     }
 
     @Test func nachlesenInVorschauUeberlebtNeustart() throws {

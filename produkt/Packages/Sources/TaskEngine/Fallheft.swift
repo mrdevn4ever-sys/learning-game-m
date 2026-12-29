@@ -136,6 +136,11 @@ public struct Fallheft: Equatable, Sendable {
             return Array([aufgabe.tipp, s.wissen, s.beispiel].prefix(hilfen))
         }
 
+        public var hilfetext: String {
+            guard !hinweise.isEmpty else { return "" }
+            return ([aufgabe.aufgeteilt] + hinweise).joined(separator: "\n")
+        }
+
         public var vorlesen: String {
             let frage = gegliedert ? aufgabe.aufgeteilt : aufgabe.frage
             if verdeckt {
@@ -203,8 +208,15 @@ public struct Fallheft: Equatable, Sendable {
             if wahl == nil { anfang = "Was weisst du schon? Erkläre die Frage in eigenen Worten." }
             else if !passt { anfang = "Was spricht gegen deine erste Idee? Suche die Stelle in der Frage." }
             else { anfang = "Begründe deine Wahl. Was müsste sich ändern, damit die andere Idee passt?" }
-            return [anfang, aufgabe.aufgeteilt, "Denke an den Tipp", aufgabe.tipp,
-                    "Du kannst deine Idee sagen oder auf Papier zeigen. Das bleibt für dich."].joined(separator: "\n")
+            let ideen: [String]
+            if let antwort {
+                let andere = passt ? aufgabe.gegenbeispiel : aufgabe.passend
+                ideen = ["Deine Wahl", antwort, "Die andere Idee", andere]
+            } else {
+                ideen = ["Idee A", blatt.antworten[0], "Idee B", blatt.antworten[1]]
+            }
+            return ([anfang, aufgabe.aufgeteilt] + ideen + ["Denke an den Tipp", aufgabe.tipp,
+                    "Du kannst deine Idee sagen oder auf Papier zeigen. Das bleibt für dich."]).joined(separator: "\n")
         }
 
         public var vergleich: String {
@@ -362,7 +374,7 @@ public struct Fallheft: Equatable, Sendable {
         let ab = b.direkt ? min(alt?.ab ?? geplant, geplant) : geplant
         let termin: Int64? = sicher && ab <= 253_402_300_799 ? ab : nil
         letzte[k, default: [:]][c] = belege.count
-        belege.append(Beleg(blatt: b, wahl: n, zeit: zeit, ab: termin, serie: folge, zeitUnklar: termin == nil))
+        belege.append(Beleg(blatt: b, wahl: n, zeit: zeit, ab: termin, serie: termin == nil ? 0 : folge, zeitUnklar: termin == nil))
         arbeiten[k]?[c] = nil
     }
 }
