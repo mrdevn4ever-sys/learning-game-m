@@ -416,7 +416,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .zahlenaufgabe, .klassenrat, .labor: einstieg = stelle
+        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .zahlenaufgabe, .klassenrat, .medienfolge, .labor: einstieg = stelle
         }
     }
 
@@ -504,6 +504,9 @@ struct LernreiseView: View {
         case .station(let id, let fach):
             StationenView(fach: fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startkennung: id) { senden($0, aus: stelle) }
+        case .medienfolge(let id):
+            MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                            startfolge: id) { senden($0, aus: stelle) }
         case .labor(let id, let nr):
             MedienlaborView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                             startblatt: (stelle.kanton, id, nr)) { senden($0, aus: stelle) }
@@ -1240,6 +1243,16 @@ struct LernreiseView: View {
                         Text(b.bericht)
                     }
                 }
+            }
+            if !heft.medienmappe.blätter.isEmpty {
+                DisclosureGroup("Medienlabor · \(heft.medienmappe.blätter.count) Kartenrunden") {
+                    Text("Die letzten 20 begonnenen Runden. Der Bericht «Medienlabor» enthält alle Runden. Vorlesen ist eine Anfrage, die eigene Angabe bleibt ungeprüft.")
+                    ForEach(Array(heft.medienmappe.blätter.suffix(20).reversed())) { b in
+                        Divider()
+                        if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
+                        Text(b.bericht)
+                    }
+                }.accessibilityIdentifier("eltern-medienfolgen")
             }
             if !heft.laborjournal.belege.isEmpty {
                 DisclosureGroup("Medienlabor · \(heft.laborjournal.belege.count) bestätigte Antworten") {

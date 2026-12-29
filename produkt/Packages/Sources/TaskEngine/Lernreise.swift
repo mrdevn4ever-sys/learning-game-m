@@ -66,6 +66,7 @@ public struct Lernreise: Equatable, Sendable {
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
         case zahlenaufgabeV1(Zahlenheft.Kennung, Zahlenheft.Zug)
         case klassenratV1(Ratsbuch.Kennung, Ratsbuch.Zug)
+        case medienfolgeV1(Medienmappe.Kennung, Medienmappe.Zug)
         case atelierV1(Atelierplan.Ziel, Atelierplan.Zug)
         case denkV1(Denkkennung, Denkaktion)
         case fallprobeV1(Fallheft.ID, Fallheft.Zug)
@@ -116,6 +117,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var mathejournal = Mathejournal()
     public private(set) var zahlenheft = Zahlenheft()
     public private(set) var ratsbuch = Ratsbuch()
+    public private(set) var medienmappe = Medienmappe()
     public private(set) var atelier = Atelierplan()
     public private(set) var denkbuch = Denkbuch()
     public private(set) var fallheft = Fallheft()
@@ -231,6 +233,9 @@ public struct Lernreise: Equatable, Sendable {
                   sprache.eintragen(inhalt, ort: ort, klasse: klasse, nummer: nummer, zeit: zeit) else { return false }
         case .deutschpaarV1(let id, let schritt):
             guard runde == nil, deutschjournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
+                else { return false }
+        case .medienfolgeV1(let id, let zug):
+            guard runde == nil, medienmappe.anwenden(id, zug, ort: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
         case .klassenratV1(let id, let zug):
             guard runde == nil, fächer.contains(.bne),
@@ -443,6 +448,7 @@ public struct Lernreise: Equatable, Sendable {
         zieljournal.gerätezeit(zeit)
         deutschjournal.gerätezeit(zeit)
         mathejournal.gerätezeit(zeit)
+        if case .medienfolgeV1 = aktion { } else { medienmappe.gerätezeit(zeit) }
         if case .klassenratV1 = aktion { } else { ratsbuch.gerätezeit(zeit) }
         if case .zahlenaufgabeV1 = aktion { } else { zahlenheft.gerätezeit(zeit) }
         fallheft.gerätezeit(zeit)

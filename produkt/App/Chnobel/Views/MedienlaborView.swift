@@ -7,6 +7,8 @@ struct MedienlaborView: View {
     let beschäftigt: Bool
     let verfügbar: Bool
     var startblatt: (kanton: Reisekanton, id: String, nummer: Int)? = nil
+    var startfolge: Medienmappe.Kennung? = nil
+    @State private var karte: Medienmappe.Kennung?
     let senden: (Lernreise.Aktion) -> Void
     @State private var einstiegGeprüft = false
     @State private var seite: Medienauftrag?
@@ -22,6 +24,8 @@ struct MedienlaborView: View {
                 if !verfügbar {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse das Labor und lade dein Heft erneut."))
+                } else if let karte {
+                    kartenblatt(karte)
                 } else if let a = seite {
                     detail(a)
                 } else {
@@ -34,9 +38,12 @@ struct MedienlaborView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { schliessen() }.accessibilityIdentifier("labor-schliessen")
                 }
-                if seite != nil {
+                if seite != nil || karte != nil {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Alle Aufträge") { seite = nil }.accessibilityIdentifier("labor-liste")
+                        Button("Alle Aufträge") {
+                            seite = nil
+                            karte = nil
+                        }.accessibilityIdentifier("labor-liste")
                     }
                 }
             }
@@ -54,6 +61,11 @@ struct MedienlaborView: View {
     private func fortsetzen() {
         guard !einstiegGeprüft else { return }
         einstiegGeprüft = true
+        if let id = startfolge, verfügbar, id.kanton == heft.kanton, let a = Medienfolge.finden(id.code),
+           heft.stufe == a.klasse, heft.medienmappe.letztes(id.kanton, id.code)?.id == id {
+            karte = id
+            return
+        }
         guard verfügbar, let startblatt, startblatt.kanton == heft.kanton,
               let blatt = journal.blatt(startblatt.kanton, startblatt.id),
               blatt.nummer == startblatt.nummer,
@@ -97,7 +109,9 @@ struct MedienlaborView: View {
                 Text("Das Heft merkt sich offene Aufträge, Tipp, Beispiel, Vorlesewunsch und bestätigte Wahl. Skizze und Übungsgerät verschwinden beim Verlassen des Blatts. Lass persönliche Angaben weg.")
                     .font(.callout)
             } header: { Text("\(heft.kanton.rawValue) · \(heft.stufe). Klasse") }
-            if auswahl.isEmpty { Text("Hier ist gerade kein Auftrag verfügbar.") }
+            if auswahl.isEmpty && Medienfolge.angebot(heft.kanton, heft.stufe).isEmpty {
+                Text("Hier ist gerade kein Auftrag verfügbar.")
+            }
             ForEach(auswahl) { a in
                 Section {
                     Button {
@@ -117,6 +131,54 @@ struct MedienlaborView: View {
                         }.accessibilityIdentifier("labor-zuletzt-" + a.code)
                             .accessibilityLabel(Text(a.titel + " · Letzte Antwort und neue Aufgabe ansehen"))
                     }
+                }
+            }
+            kartenauswahl
+        }
+    }
+
+    @ViewBuilder private func kartenblatt(_ id: Medienmappe.Kennung) -> some View {
+        if let a = Medienfolge.finden(id.code), heft.kanton == id.kanton, heft.stufe == a.klasse,
+           let b = heft.medienmappe.letztes(id.kanton, id.code), b.id == id {
+            Medienkartenblatt(a: a, b: b, senden: { zug in
+                guard verfügbar, !beschäftigt, phase == .active, karte == id else { return }
+                senden(.medienfolgeV1(id, zug))
+            }, neu: { neu(a) }).id(id)
+        } else if beschäftigt { ProgressView("Karten laden …") }
+        else { Text("Die Karten sind nicht verfügbar. Öffne die Übersicht erneut.") }
+    }
+
+    private func neu(_ a: Medienfolge) {
+        guard verfügbar, !beschäftigt, phase == .active, heft.stufe == a.klasse,
+              heft.medienmappe.letztes(heft.kanton, a.code)?.fertig != false else { return }
+        let id = heft.medienmappe.nächste(heft.kanton, a.code)
+        karte = id
+        senden(.medienfolgeV1(id, .start))
+    }
+
+    private var kartenauswahl: some View {
+        Section("Karten zuordnen") {
+            Text("Lege drei Karten passend hin. Das Heft merkt sich die Plätze, Hilfen, die Vorleseanfrage vor der Lösung und deine Versuche. Am Schluss kannst du selbst etwas ausprobieren.")
+            ForEach(Medienfolge.angebot(heft.kanton, heft.stufe)) { a in
+                let b = heft.medienmappe.letztes(heft.kanton, a.code)
+                Button {
+                    if let b { karte = b.id } else { neu(a) }
+                } label: {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Label(a.titel, systemImage: "rectangle.stack").font(.headline)
+                        Text(a.auftrag).foregroundStyle(.primary)
+                        if let b {
+                            if b.fertig {
+                                Text("Vergleich öffnen")
+                                Kartentermin(mappe: heft.medienmappe, id: b.id)
+                            } else { Text("Fortsetzen · " + b.nächsterSchritt) }
+                        }
+                    }.frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("folge-" + a.code)
+                if b?.fertig == true {
+                    Button("Neu üben · " + a.titel) { neu(a) }
+                        .accessibilityIdentifier("folge-neu-" + a.code)
                 }
             }
         }
@@ -321,5 +383,183 @@ private struct Übungsgerät: View {
         }
         .padding(16)
         .background(.background, in: RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+@MainActor
+private struct Kartentermin: View {
+    let mappe: Medienmappe
+    let id: Medienmappe.Kennung
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { zeit in
+            let jetzt = Int64(zeit.date.timeIntervalSince1970)
+            if let t = mappe.termin(id, jetzt: jetzt) {
+                Text(t <= jetzt ? "Bereit zum Wiederholen" :
+                    "Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .shortened))
+            } else {
+                Text("Termin offen. Du kannst üben.")
+            }
+        }
+    }
+}
+
+@MainActor
+private struct Medienkartenblatt: View {
+    let a: Medienfolge
+    let b: Medienmappe.Blatt
+    let senden: (Medienmappe.Zug) -> Void
+    let neu: () -> Void
+
+    private enum Ort: Hashable { case titel, hilfe, schritt, platz, prüfen, meldung, wechsel, beispiel, ende }
+    @AccessibilityFocusState private var fokus: Ort?
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(a.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                        .id(Ort.titel).accessibilityFocused($fokus, equals: .titel)
+                    Text(a.szene).font(.title3).lineSpacing(3)
+                    Text(a.auftrag).font(.headline)
+                    Zielton(text: a.lesetext(b) ?? "", fach: .informatik, freigegeben: b.vergleich || b.ton,
+                            kennung: "folge-ton", bezeichnung: "Offene Karten und Texte") { senden(.hören) }
+                    hilfe
+                    belegung
+                    if b.vergleich {
+                        lösung
+                    } else {
+                        wählen
+                    }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20).frame(maxWidth: .infinity)
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .onChange(of: b, initial: true) { alt, neu in
+                if neu.fertig && !alt.fertig { zeigen(.ende, proxy) }
+                else if neu.beispiel != alt.beispiel { zeigen(.beispiel, proxy) }
+                else if neu.übertragen != alt.übertragen { zeigen(.wechsel, proxy) }
+                else if neu.vergleich != alt.vergleich || neu.versuche != alt.versuche { zeigen(.meldung, proxy) }
+                else if neu.hilfen != alt.hilfen { zeigen(neu.hilfen == 2 ? .schritt : .hilfe, proxy) }
+                else if neu.karten != alt.karten { zeigen(neu.frei == nil ? .prüfen : .platz, proxy) }
+                else if neu == alt { zeigen(.titel, proxy) }
+            }
+        }
+    }
+
+    private func zeigen(_ ort: Ort, _ proxy: ScrollViewProxy) {
+        Task { @MainActor in
+            await Task.yield()
+            guard phase == .active else { return }
+            proxy.scrollTo(ort, anchor: .top)
+            fokus = ort
+        }
+    }
+
+    @ViewBuilder private var hilfe: some View {
+        if b.hilfen >= 1 {
+            Text(a.tipp).padding(12).background(.yellow.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+                .id(Ort.hilfe).accessibilityFocused($fokus, equals: .hilfe)
+        }
+        if b.hilfen >= 2 {
+            Text(a.schritt).id(Ort.schritt).accessibilityFocused($fokus, equals: .schritt)
+                .accessibilityIdentifier("folge-teilschritt")
+        }
+        if !b.vergleich && b.hilfen < 2 {
+            Button(b.hilfen == 0 ? "Gib mir einen Tipp" : "Anders darstellen") { senden(.hilfe(b.hilfen + 1)) }
+                .accessibilityIdentifier("folge-hilfe")
+        }
+    }
+
+    private var belegung: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(b.vergleich ? "Deine Karten" : "Drei Plätze · eine Karte bleibt übrig").font(.headline)
+            ForEach(a.plätze.indices, id: \.self) { p in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(p + 1) · " + a.plätze[p]).font(.headline)
+                    if let k = b.karten[p] {
+                        let name = a.anzeige(k, nr: b.id.nr)
+                        Text(name)
+                        if !b.vergleich {
+                            Button("Karte zurücklegen") { senden(.entfernen(p, k)) }
+                                .accessibilityLabel(Text(a.plätze[p] + " · " + name + " · Karte zurücklegen"))
+                                .accessibilityIdentifier("folge-zurueck-\(p)")
+                        }
+                    } else { Text("Frei") }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+            }
+            if let m = b.meldung {
+                Text(m).font(.headline).id(Ort.meldung).accessibilityFocused($fokus, equals: .meldung)
+                    .accessibilityIdentifier("folge-meldung")
+            }
+        }
+    }
+
+    @ViewBuilder private var wählen: some View {
+        if let p = b.frei {
+            Text("Was gehört zu «" + a.plätze[p] + "»?").font(.headline)
+                .id(Ort.platz).accessibilityFocused($fokus, equals: .platz)
+            ForEach(0..<4, id: \.self) { k in
+                if !b.karten.contains(k) {
+                    Button { senden(.legen(p, k)) } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(a.anzeige(k, nr: b.id.nr))
+                                .fixedSize(horizontal: false, vertical: true)
+                            if a.code == "MI.2.1.b" {
+                                let n = ["Ein Punkt": 1, "Zwei Punkte": 2, "Drei Punkte": 3, "Vier Punkte": 4]
+                                HStack(spacing: 6) {
+                                    ForEach(0..<(n[a.anzeige(k, nr: b.id.nr)] ?? 0), id: \.self) { _ in
+                                        Circle().frame(width: 12, height: 12)
+                                    }
+                                }.accessibilityHidden(true)
+                            }
+                        }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }.accessibilityIdentifier("folge-karte-\(k)")
+                }
+            }
+        } else {
+            Text(b.nächsterSchritt).font(.headline).id(Ort.prüfen).accessibilityFocused($fokus, equals: .prüfen)
+            Button(b.versuche.isEmpty ? "Zuordnung prüfen" : "Neue Zuordnung prüfen") {
+                senden(.prüfen(b.versuche.count + 1))
+            }.disabled(!b.prüfbar).buttonStyle(.borderedProminent).accessibilityIdentifier("folge-pruefen")
+        }
+        Button("Ohne weitere Prüfung zur Lösung") { senden(.zeigen) }.accessibilityIdentifier("folge-zeigen")
+    }
+
+    @ViewBuilder private var lösung: some View {
+        Text("So passt es").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        ForEach(a.zuordnung, id: \.self) { zeile in Text(zeile) }
+        Text(a.grund).accessibilityIdentifier("folge-grund")
+        if b.übertragen {
+            Text(a.wechsel).font(.headline).id(Ort.wechsel).accessibilityFocused($fokus, equals: .wechsel)
+                .accessibilityIdentifier("folge-wechsel")
+            if b.beispiel {
+                Text(a.beispiel).id(Ort.beispiel).accessibilityFocused($fokus, equals: .beispiel)
+                    .accessibilityIdentifier("folge-beispiel")
+            } else if !b.fertig {
+                Button("Eine Möglichkeit ansehen") { senden(.beispiel) }.accessibilityIdentifier("folge-idee")
+            }
+            Text("Deine eigene Arbeit bleibt bei dir. Das Heft merkt sich deine Angabe und prüft nur die Karten.")
+            if let wert = b.angabe {
+                Text("Deine Angabe · " + wert.text).id(Ort.ende).accessibilityFocused($fokus, equals: .ende)
+                    .accessibilityIdentifier("folge-ende")
+                Button("Noch einmal mit gemischten Karten", action: neu).accessibilityIdentifier("folge-neu")
+            } else {
+                ForEach(Medienmappe.Angabe.allCases, id: \.rawValue) { wert in
+                    Button(wert.text) { senden(.abschliessen(wert)) }
+                        .accessibilityIdentifier("folge-angabe-" + wert.rawValue)
+                }
+            }
+        } else {
+            Button("Selber ausprobieren") { senden(.wechseln) }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("folge-weiter")
+        }
     }
 }

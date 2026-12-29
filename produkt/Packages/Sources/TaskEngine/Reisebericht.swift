@@ -59,7 +59,7 @@ public extension Lernreise {
             case .stationen: atelier.blätter.count + denkbuch.belege.count + stationen.belege.count
                 + mathejournal.einträge.count + deutschjournal.einträge.count + forschen.abschlüsse.count
                 + zahlenheft.blätter.count + ratsbuch.blätter.count
-            case .medien: laborjournal.belege.count
+            case .medien: laborjournal.belege.count + medienmappe.blätter.count
             case .wege: zieljournal.belege.count
             case .plättchen: legeeinträge.count
             case .jahr: jahresmappe.blätter.count
@@ -96,7 +96,7 @@ public extension Lernreise {
         }
         let freie = kurzberichte
         let reisen = album.ausflüge.compactMap(\.bericht)
-        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && stationen.belege.isEmpty && zahlenheft.blätter.isEmpty && ratsbuch.blätter.isEmpty && mathejournal.einträge.isEmpty && deutschjournal.einträge.isEmpty && sprache.einträge.isEmpty && forschen.abschlüsse.isEmpty && denkbuch.belege.isEmpty && atelier.blätter.isEmpty {
+        if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && medienmappe.blätter.isEmpty && stationen.belege.isEmpty && zahlenheft.blätter.isEmpty && ratsbuch.blätter.isEmpty && mathejournal.einträge.isEmpty && deutschjournal.einträge.isEmpty && sprache.einträge.isEmpty && forschen.abschlüsse.isEmpty && denkbuch.belege.isEmpty && atelier.blätter.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
         let format = ISO8601DateFormatter()
@@ -232,6 +232,13 @@ public extension Lernreise {
                 if let b = Mathevertiefung.finden(e.blatt.id.code) {
                     zeilen += ["Frage zur zweiten Aufgabe · " + b.wechsel, b.rueckfrage, b.grenze]
                 }
+            }
+        }
+        if teile.contains(.medien), !medienmappe.blätter.isEmpty {
+            zeilen += ["", "Medienlabor · Karten zuordnen"]
+            for b in medienmappe.blätter {
+                let beginn = b.beginn == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(b.beginn)))
+                zeilen += ["", "Beginn · " + beginn, b.bericht]
             }
         }
         if teile.contains(.medien), !laborjournal.belege.isEmpty {

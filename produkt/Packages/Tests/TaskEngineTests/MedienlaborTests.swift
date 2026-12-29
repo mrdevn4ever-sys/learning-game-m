@@ -125,4 +125,269 @@ struct MedienlaborTests {
         let daten = String(decoding: try JSONEncoder().encode(heft.schritte), as: UTF8.self)
         #expect(!daten.contains("Stempel") && !daten.contains("Kreis") && !daten.contains("Mond"))
     }
+
+    private var reihen: [[Int]] {
+        var liste = [[Int]]()
+        for a in 0..<4 {
+            for b in 0..<4 where b != a {
+                for c in 0..<4 where c != a && c != b { liste.append([a, b, c]) }
+            }
+        }
+        return liste
+    }
+
+    @Test func medienfolgeSchliesstGenauDieZwanzigAnderenCodesEin() throws {
+        for k in Reisekanton.allCases {
+            let alle = (1...6).flatMap { Medienfolge.angebot(k, $0) }
+            let codes = Set(alle.map(\.code))
+            let bisher = Set(Medienauftrag.alle.map(\.code))
+            let register = try #require(Werkstattregister(k))
+            let mi = Set(register.plan.zeilen.flatMap { z in z.stufen.map(z.verweis) }.filter { $0.hasPrefix("MI.") })
+            #expect(alle.count == 20 && codes.count == 20 && bisher.count == 21)
+            #expect(codes.isDisjoint(with: bisher) && codes.union(bisher) == mi)
+            #expect(Set(alle.map(\.klasse)) == Set(1...6))
+            for a in alle {
+                let station = try #require(Lernstation.finden(a.code))
+                #expect(station.klasse == a.klasse && station.passt(in: k))
+                #expect(station.titel != a.titel && station.auftrag != a.auftrag)
+                #expect(Set(a.karten(1)).count == 4 && Set(a.plätze).count == 3)
+                #expect(Set((1...4).map { a.karten($0) }).count == 4)
+                #expect(a.karten(1) == a.karten(5))
+                #expect(Medienfolge.angebot(k, a.klasse).contains(a))
+            }
+        }
+    }
+
+    @Test func medienfolgeGegenGeleseneKarten() throws {
+        let erwartet = "BDA ACD CDB ABC CAD ABD ADB BDA BCD BCA CAD CDA ABC CDB BAC CDB CBA CAB DAB DAC".split(separator: " ")
+        let buchstaben = Array("ABCD")
+        try #require(erwartet.count == Medienfolge.alle.count)
+        for (i, a) in Medienfolge.alle.enumerated() {
+            let v = erwartet[i].compactMap { buchstaben.firstIndex(of: $0) }
+            try #require(v.count == 3)
+            let k = a.karten(1)
+            let richtig = a.plätze.indices.map { a.plätze[$0] + " · " + k[v[$0]] }
+            #expect(a.zuordnung == richtig)
+        }
+    }
+
+    @Test func medienfolgeAlleMoeglichenKartenprobenUndKorrekturen() throws {
+        var anzahl = 0, passend = 0
+        let optionen = reihen
+        try #require(optionen.count == 24)
+        for ort in Reisekanton.allCases {
+            for a in Medienfolge.alle {
+                let k = a.karten(1)
+                let ziel = try a.plätze.indices.map { i in
+                    try #require(k.firstIndex(where: { a.plätze[i] + " · " + $0 == a.zuordnung[i] }))
+                }
+                for w in optionen {
+                    var m = Medienmappe()
+                    let id = m.nächste(ort, a.code)
+                    func tue(_ zug: Medienmappe.Zug) throws {
+                        let ok = m.anwenden(id, zug, ort: ort, klasse: a.klasse, zeit: 40)
+                        try #require(ok)
+                    }
+                    try tue(.start)
+                    for i in 0..<3 { try tue(.legen(i, w[i])) }
+                    try tue(.prüfen(1))
+                    let b = try #require(m.blätter.first)
+                    let v = try #require(b.versuche.first)
+                    let ab = (0..<3).filter { ziel[$0] != w[$0] }
+                    #expect(v.abweichungen == ab)
+                    #expect(b.vergleich == ab.isEmpty)
+                    if !ab.isEmpty {
+                        let text = try #require(a.lesetext(b))
+                        #expect(!text.contains(a.grund) && !text.contains(a.wechsel))
+                        #expect(b.meldung?.contains(a.plätze[ab[0]]) == true)
+                        for p in ab { try tue(.entfernen(p, w[p])) }
+                        try tue(.hilfe(1))
+                        for p in ab { try tue(.legen(p, ziel[p])) }
+                        try tue(.prüfen(2))
+                    } else { passend += 1 }
+                    try tue(.wechseln)
+                    try tue(.abschliessen(.gezeigt))
+                    let ende = try #require(m.blätter.first)
+                    #expect(ende.versuche.last?.abweichungen == [])
+                    #expect(ende.versuche.last?.hilfen == (ab.isEmpty ? 0 : 1))
+                    #expect(m.termin(id, jetzt: 40) == (ab.isEmpty ? 259240 : 86440))
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 960 && passend == 40)
+    }
+
+    @Test func medienfolgeVorlesenZweiHilfenUndAbgabeOffen() throws {
+        for a in Medienfolge.alle {
+            var m = Medienmappe()
+            let id = m.nächste(.bern, a.code)
+            func lesen(_ zug: Medienmappe.Zug) throws -> String {
+                let ok = m.anwenden(id, zug, ort: .bern, klasse: a.klasse, zeit: 22)
+                try #require(ok)
+                let b = try #require(m.blätter.first)
+                return try #require(a.lesetext(b))
+            }
+            let anfang = try lesen(.start)
+            let gehört = try lesen(.hören)
+            #expect(anfang == gehört)
+            #expect(a.karten(1).allSatisfy { anfang.contains($0) })
+            #expect(!anfang.contains(a.tipp) && !anfang.contains(a.grund))
+            let tipp = try lesen(.hilfe(1))
+            #expect(tipp.contains(a.tipp) && !tipp.contains(a.schritt))
+            let hilfe = try lesen(.hilfe(2))
+            #expect(hilfe.contains(a.schritt) && !hilfe.contains(a.grund))
+            let antwort = try lesen(.zeigen)
+            #expect(antwort.contains(a.grund) && !antwort.contains(a.wechsel))
+            let wechsel = try lesen(.wechseln)
+            #expect(wechsel.contains(a.wechsel) && !wechsel.contains(a.beispiel))
+            let beispiel = try lesen(.beispiel)
+            #expect(beispiel.contains(a.beispiel))
+            _ = try lesen(.abschliessen(.offen))
+            let b = try #require(m.blätter.first)
+            #expect(b.versuche.isEmpty && b.bericht.contains("Keine Zuordnung geprüft"))
+            #expect(b.bericht.contains("Beispiel geöffnet") && b.bericht.contains("Vorlesen"))
+            #expect(m.termin(id, jetzt: 22) == 86422)
+        }
+    }
+
+    @Test func medienfolgeUnzulaessigeSchritteUndDoppeltipps() throws {
+        var m = Medienmappe()
+        let a = try #require(Medienfolge.finden("MI.2.1.a"))
+        let id = m.nächste(.luzern, a.code)
+        func tue(_ z: Medienmappe.Zug, _ soll: Bool = true, _ t: Int64 = 55) throws {
+            let vorher = m
+            let ok = m.anwenden(id, z, ort: .luzern, klasse: 1, zeit: t)
+            try #require(ok == soll)
+            if !soll { #expect(m == vorher) }
+        }
+        try tue(.start, false, -1)
+        try tue(.start, false, 253402300800)
+        try tue(.legen(0, 1), false)
+        try tue(.start)
+        try tue(.start, false)
+        try tue(.wechseln, false)
+        try tue(.hilfe(2), false)
+        try tue(.legen(-1, 1), false)
+        try tue(.legen(2, 1), false)
+        try tue(.legen(0, 4), false)
+        try tue(.legen(0, 0))
+        try tue(.legen(1, 0), false)
+        try tue(.entfernen(0, 1), false)
+        try tue(.entfernen(3, 0), false)
+        try tue(.prüfen(1), false)
+        try tue(.legen(1, 1))
+        try tue(.legen(2, 2))
+        try tue(.prüfen(2), false)
+        try tue(.prüfen(1))
+        try tue(.prüfen(2), false)
+        try tue(.entfernen(1, 1))
+        try tue(.legen(1, 3))
+        try tue(.prüfen(2))
+        try tue(.hören, false)
+        try tue(.hilfe(1), false)
+        try tue(.zeigen, false)
+        try tue(.prüfen(3), false)
+        try tue(.entfernen(1, 3), false)
+        try tue(.beispiel, false)
+        try tue(.abschliessen(.üben), false)
+        try tue(.wechseln)
+        try tue(.wechseln, false)
+        try tue(.abschliessen(.üben))
+        try tue(.abschliessen(.gezeigt), false)
+        #expect(m.blätter.first?.versuche.count == 2)
+    }
+
+    @Test func medienfolgeZeitwechselKantonUndWiederholung() throws {
+        let a = try #require(Medienfolge.finden("MI.2.2.a"))
+        var m = Medienmappe()
+        let id = m.nächste(.bern, a.code)
+        for (ort, klasse) in [(Reisekanton.bern, 2), (.luzern, 1)] {
+            let ok = m.anwenden(id, .start, ort: ort, klasse: klasse, zeit: 1)
+            #expect(!ok && m.blätter.isEmpty)
+        }
+        func runde(_ t: Int64, _ beispiel: Bool) throws -> Medienmappe.Kennung {
+            let k = m.nächste(.bern, a.code)
+            let karten = a.karten(k.nr)
+            var züge = [Medienmappe.Zug.start, .hören]
+            for i in 0..<3 {
+                let index = try #require(karten.firstIndex { a.zuordnung[i].hasSuffix($0) })
+                züge.append(.legen(i, index))
+            }
+            züge += [.prüfen(1), .wechseln]
+            if beispiel { züge.append(.beispiel) }
+            züge.append(.abschliessen(.gezeigt))
+            for z in züge {
+                let ok = m.anwenden(k, z, ort: .bern, klasse: 1, zeit: t)
+                try #require(ok)
+            }
+            return k
+        }
+        let eins = try runde(1, true)
+        #expect(m.termin(eins, jetzt: 1) == 86401)
+        let zwei = try runde(44, false)
+        #expect(m.termin(eins, jetzt: 44) == nil)
+        #expect(m.termin(zwei, jetzt: 44) == 86401)
+        let drei = try runde(86401, false)
+        #expect(m.termin(drei, jetzt: 86401) == 345601)
+        m.gerätezeit(5)
+        #expect(m.termin(drei, jetzt: 400000) == nil)
+        let vier = try runde(0, false)
+        #expect(m.termin(vier, jetzt: 400000) == nil)
+    }
+
+    @Test func medienfolgeSpeichernNachJedemZugUndBericht() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let speicher = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        var h = Lernreise()
+        let id = h.medienmappe.nächste(.luzern, "MI.2.1.a")
+        func schritt(_ aktion: Lernreise.Aktion) throws {
+            let alt = h
+            let ok = h.anwenden(aktion, zeit: Int64(h.schritte.count + 1))
+            try #require(ok)
+            try speicher.speichern(h, nach: alt)
+            let gelesen = try speicher.laden()
+            #expect(h == gelesen)
+            h = gelesen
+        }
+        try schritt(.medienfolgeV1(id, .start))
+        try schritt(.medienfolgeV1(id, .legen(0, 1)))
+        try schritt(.profil(.bern, 1))
+        #expect(h.weiterlernen.isEmpty)
+        try schritt(.profil(.luzern, 1))
+        #expect(h.weiterlernen.first?.weg == .medienfolge(id))
+        #expect(h.medienmappe.blätter.first?.karten == [1,nil,nil])
+        try schritt(.medienfolgeV1(id, .zeigen))
+        try schritt(.medienfolgeV1(id, .wechseln))
+        try schritt(.medienfolgeV1(id, .abschliessen(.offen)))
+        #expect(h.weiterlernen.isEmpty && h.bericht(teile: [.kurz]) == nil)
+        let b = try #require(h.bericht(teile: [.medien]))
+        #expect(b.contains("Keine Zuordnung geprüft") && b.contains("MI.2.1.a"))
+        #expect(!b.contains("Fisch") && !b.contains("Spinne"))
+        let fremd = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        let leer = try fremd.laden()
+        #expect(leer == Lernreise())
+        try speicher.löschen(h)
+        let nachher = try speicher.laden()
+        #expect(nachher == Lernreise())
+    }
+
+    @Test func medienfolgeBeschaedigteKataloge() throws {
+        let zeilen = Medienfolge.daten.components(separatedBy: "\n")
+        try #require(zeilen.count == 20)
+        for i in zeilen.indices {
+            var original = zeilen[i].components(separatedBy: "|")
+            try #require(original.count == 18)
+            for (feld, ersatz) in [(0, "MA.1.1.a"), (1, "7"), (5, original[7]), (11, original[8]),
+                                   (12, " "), (17, "0122"), (17, "013"), (17, "3210x")] {
+                var kopie = zeilen
+                let vor = original[feld]
+                original[feld] = ersatz
+                kopie[i] = original.joined(separator: "|")
+                #expect(Medienfolge.lesen(kopie.joined(separator: "\n")).isEmpty)
+                original[feld] = vor
+            }
+        }
+    }
 }
