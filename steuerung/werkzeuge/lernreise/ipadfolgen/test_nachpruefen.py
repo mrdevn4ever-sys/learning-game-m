@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, NACHRICHTEN, TONPROBEN, HEFTSTART, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, NACHRICHTEN, TONPROBEN, HEFTSTART, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -79,7 +79,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN for z in teil["ui"]["definitions"]) == (23 if i < 9 else 0)
+        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN for z in teil["ui"]["definitions"]) == (23 if i < 9 else 0)
                             for i, teil in enumerate(self.folgen)))
 
     def test_tausch_trotz_richtiger_anzahl(self):
@@ -95,7 +95,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([sum(z["id"] not in LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN for z in teil["ui"]["definitions"])
+        self.assertEqual([sum(z["id"] not in LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN for z in teil["ui"]["definitions"])
                           for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3 + [0, 0])
 
     def test_rechenwege_vertauscht(self):
@@ -111,7 +111,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([sum(z["id"] not in VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN for z in teil["ui"]["definitions"])
+        self.assertEqual([sum(z["id"] not in VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN for z in teil["ui"]["definitions"])
                           for teil in self.folgen], [23] * 3 + [24] * 6 + [0, 0])
 
     def test_lektionswege_vertauscht(self):
@@ -127,7 +127,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([sum(z["id"] not in NACHRICHTEN + SCHREIBWEISEN for z in teil["ui"]["definitions"])
+        self.assertEqual([sum(z["id"] not in NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN for z in teil["ui"]["definitions"])
                           for teil in self.folgen], [24] * 9 + [0, 0])
 
     def test_antwortvergleiche_vertauscht(self):
@@ -139,15 +139,44 @@ class Nachpruefung(unittest.TestCase):
             zuordnen(folgen, self.daten)
 
     def test_praxisproben_nur_in_ihrem_teil(self):
-        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [14, 14])
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [15, 15])
         self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 7 + [4, 4])
-        for nummer, art, namen in [(9, "ui", NACHRICHTEN[:14]), (9, "swiftdata", TONPROBEN),
-                                   (10, "ui", NACHRICHTEN[14:] + SCHREIBWEISEN), (10, "swiftdata", HEFTSTART)]:
+        for nummer, art, namen in [(9, "ui", NACHRICHTEN[:14] + BILDHILFEN[:1]), (9, "swiftdata", TONPROBEN),
+                                   (10, "ui", NACHRICHTEN[14:] + SCHREIBWEISEN + BILDHILFEN[1:]), (10, "swiftdata", HEFTSTART)]:
             self.assertCountEqual([z["id"] for z in self.folgen[nummer][art]["definitions"]], namen)
             for name in namen:
                 self.assertEqual([j for j, teil in enumerate(self.folgen)
                                   for z in teil[art]["definitions"] if z["id"] == name], [nummer])
                 self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+
+    def test_bildhilfen_je_einmal_zusaetzlich_zur_bisherigen_belegung(self):
+        erwartet = [
+            (10, "ChnobelUITests.ReiseheftUITests.testBildhilfeStartOhneTonUndWiederkehr"),
+            (11, "ChnobelUITests.ReiseheftUITests.testBildhilfeRechnenOhneHinweisOderEingabe"),
+        ]
+        self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
+                          for z in f["ui"]["definitions"] if z["id"] in BILDHILFEN], erwartet)
+        self.assertEqual([sum(z["id"] not in BILDHILFEN for z in f["ui"]["definitions"])
+                          for f in self.folgen], [24] * 9 + [14, 14])
+        self.assertEqual(self.pruefen(), self.daten["zuordnung"]["gruppen"])
+
+    def test_bildhilfen_vertauscht_trotz_gleicher_anzahl(self):
+        folgen = deepcopy(self.folgen)
+        for i, name in enumerate(BILDHILFEN):
+            gruppe = folgen[9 + i]["ui"]["definitions"]
+            next(z for z in gruppe if z["id"] == name)["id"] = BILDHILFEN[1 - i]
+        with self.assertRaisesRegex(ValueError, "Andere Gruppe der Bildhilfen"):
+            zuordnen(folgen, self.daten)
+
+    def test_bildhilfe_fehlt_oder_ist_doppelt(self):
+        for i, name in enumerate(BILDHILFEN):
+            for ersatz in (BILDHILFEN[1 - i], "ChnobelUITests.ReiseheftUITests.testFremdeBildhilfe"):
+                with self.subTest(name=name, ersatz=ersatz):
+                    folgen = deepcopy(self.folgen)
+                    gruppe = folgen[9 + i]["ui"]["definitions"]
+                    next(z for z in gruppe if z["id"] == name)["id"] = ersatz
+                    with self.assertRaises(ValueError):
+                        zuordnen(folgen, self.daten)
 
     def test_verschobene_schreibweise_erkannt(self):
         for code in SCHREIBWEISEN:
