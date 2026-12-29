@@ -1,0 +1,485 @@
+{
+  "produkt": "6afaa7992bddf2a1ba127afcf8098e4b3486f2f5",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52198705652/job/161415243235",
+  "ergebnis": "failure",
+  "zeitgrenzeMinuten": 305,
+  "gestartet": 80,
+  "bestanden": 65,
+  "fehler": 14,
+  "unterbrochen": 1,
+  "einträge": [
+    {
+      "id": "ChnobelUITests.KorrekturUITests.testCorrectedAnswerSurvivesRotationWithoutRetyping",
+      "ergebnis": "passed",
+      "ms": 38545
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+      "ergebnis": "passed",
+      "ms": 216596
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testAtelierSeparatesBlankEntryFromAnIncorrectAnswer",
+      "ergebnis": "passed",
+      "ms": 94367
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "ergebnis": "failed",
+      "zeile": 2345,
+      "befund": "XCTAssertEqual failed: (\"Optional(\"0\")\") is not equal to (\"Optional(\"1\")\")",
+      "ms": 157017
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testCardLessonReturnsToSameUngradedQuestion",
+      "ergebnis": "passed",
+      "ms": 49799
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testChapterKeepsPlaybackStartSeparateFromReadingAndSelfReport",
+      "ergebnis": "passed",
+      "ms": 144198
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testChapterOnlyRecordsAnExplicitSelfReport",
+      "ergebnis": "passed",
+      "ms": 138810
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testCompensatedSubtractionAndReverseCheck",
+      "ergebnis": "passed",
+      "ms": 179075
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+      "ergebnis": "failed",
+      "zeile": 704,
+      "befund": "XCTAssertFalse failed",
+      "ms": 107986
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testDeutschSchreibheftZweiFassungenNachNeustart",
+      "ergebnis": "passed",
+      "ms": 175912
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+      "ergebnis": "passed",
+      "ms": 146541
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "ergebnis": "passed",
+      "ms": 113213
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "ergebnis": "failed",
+      "zeile": 166,
+      "befund": "XCTAssertTrue failed - wissen-probe",
+      "ms": 344437
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "ergebnis": "passed",
+      "ms": 212205
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "ergebnis": "failed",
+      "zeile": 212,
+      "befund": "XCTAssertTrue failed",
+      "ms": 96736
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "ergebnis": "passed",
+      "ms": 248646
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+      "ergebnis": "passed",
+      "ms": 343308
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGanzeFrageErstBestaetigenDannRichtigstellen",
+      "ergebnis": "passed",
+      "ms": 215640
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGoalResumesAllOpenedHintsAndSeparatesNewAttempt",
+      "ergebnis": "passed",
+      "ms": 253094
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGoalSeparatesUnknownWordingFromNumberAndTransfersToNewProblem",
+      "ergebnis": "passed",
+      "ms": 306084
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+      "ergebnis": "failed",
+      "zeile": 918,
+      "befund": "XCTAssertTrue failed - haus-frei-deutsch-1-laute-zusatz",
+      "ms": 203151
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testHomeworkSheetRequiresExplicitSavingOpeningAndDeletion",
+      "ergebnis": "passed",
+      "ms": 424397
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+      "ergebnis": "passed",
+      "ms": 357953
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+      "ergebnis": "passed",
+      "ms": 284618
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "ergebnis": "passed",
+      "ms": 538159
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+      "ergebnis": "failed",
+      "zeile": 329,
+      "befund": "XCTAssertTrue failed - hell-wirkung-Für mich wirkt es ruhig.",
+      "ms": 279126
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+      "ergebnis": "passed",
+      "ms": 395550
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer",
+      "ergebnis": "passed",
+      "ms": 581254
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "ergebnis": "passed",
+      "ms": 321336
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborKartenfilterUndHilfeVorDerWahl",
+      "ergebnis": "passed",
+      "ms": 210594
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLearnFromLibraryBeforeStartingARound",
+      "ergebnis": "passed",
+      "ms": 169454
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLesefensterBleibtVomVersuchGetrennt",
+      "ergebnis": "passed",
+      "ms": 381077
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLesetextAuftragUndAntwortenBleibenGetrennt",
+      "ergebnis": "passed",
+      "ms": 91941
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMatheOffeneHilfeBleibtNachNeustartUndVergleichFolgtErstNachAbgabe",
+      "ergebnis": "passed",
+      "ms": 290660
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMatheSucheWerkzeugUndEigeneZahlOhneWahl",
+      "ergebnis": "passed",
+      "ms": 270619
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "ergebnis": "passed",
+      "ms": 195877
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMehrteiligeRechnungMitFreiemMalSchritt",
+      "ergebnis": "passed",
+      "ms": 225523
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+      "ergebnis": "passed",
+      "ms": 360980
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattMassVomFingerZurTaste",
+      "ergebnis": "passed",
+      "ms": 288494
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+      "ergebnis": "failed",
+      "zeile": 1607,
+      "befund": "XCTAssertTrue failed - wert-bestaetigen",
+      "ms": 169983
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "ergebnis": "passed",
+      "ms": 92876
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModulhinweisPasstZurWahlImGrundpaar",
+      "ergebnis": "passed",
+      "ms": 61559
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl",
+      "ergebnis": "passed",
+      "ms": 249525
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusicAlsoOffersAReadablePattern",
+      "ergebnis": "passed",
+      "ms": 101056
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikOhneRasterBleibtAusfuehrungOffen",
+      "ergebnis": "passed",
+      "ms": 138201
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+      "ergebnis": "passed",
+      "ms": 133443
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testNeueFranzoesischeEinladungMitTagUhrzeitUndOrtswechsel",
+      "ergebnis": "passed",
+      "ms": 262561
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+      "ergebnis": "failed",
+      "zeile": 1076,
+      "befund": "XCTAssertTrue failed - wissen-beleg",
+      "ms": 262886
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "ergebnis": "failed",
+      "zeile": 2277,
+      "befund": "Failed to get matching snapshots: Timed out while evaluating UI query.",
+      "ms": 348480
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpenApplicationKeepsHelpAndSolutionSeparate",
+      "ergebnis": "passed",
+      "ms": 128764
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpenNumberSheetDoesNotChooseTheStrategy",
+      "ergebnis": "passed",
+      "ms": 95331
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpinionAloneAndRepeatedReasonDoNotCountAsProof",
+      "ergebnis": "passed",
+      "ms": 402464
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "ergebnis": "failed",
+      "zeile": 352,
+      "befund": "XCTAssertTrue failed - falt-sichern-A",
+      "ms": 238041
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testQuestionCorrectsOddNumberAndClearsAnswer",
+      "ergebnis": "passed",
+      "ms": 159298
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testRhythmGridSeparatesPatternFromTiming",
+      "ergebnis": "passed",
+      "ms": 181896
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+      "ergebnis": "passed",
+      "ms": 204430
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren",
+      "ergebnis": "passed",
+      "ms": 447501
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "ergebnis": "passed",
+      "ms": 140195
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+      "ergebnis": "passed",
+      "ms": 176775
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "ergebnis": "passed",
+      "ms": 61741
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportPlanAndOptionalReportStaySeparate",
+      "ergebnis": "passed",
+      "ms": 245590
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "ergebnis": "passed",
+      "ms": 309588
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "ergebnis": "passed",
+      "ms": 138921
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+      "ergebnis": "passed",
+      "ms": 324176
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "ergebnis": "failed",
+      "zeile": 242,
+      "befund": "XCTAssertTrue failed - lernsuche-stelle-MA.1.A.1.b",
+      "ms": 201702
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStoryInvestigationSeparatesFirstGuessReasonAndNewScene",
+      "ergebnis": "passed",
+      "ms": 151457
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+      "ergebnis": "passed",
+      "ms": 163693
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+      "ergebnis": "failed",
+      "zeile": 951,
+      "befund": "XCTAssertTrue failed - tag-leer",
+      "ms": 141737
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTageszielWahlPauseNeustartUndStation",
+      "ergebnis": "passed",
+      "ms": 124531
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTermblattMitKommaUndNegativerKorrektur",
+      "ergebnis": "passed",
+      "ms": 424044
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "ergebnis": "failed",
+      "zeile": 1460,
+      "befund": "XCTAssertTrue failed - haus-oeffnen",
+      "ms": 413165
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testThreeShapesAndNextBlankCanvas",
+      "ergebnis": "passed",
+      "ms": 210823
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTimeAcrossMidnightAndIndependentFollowup",
+      "ergebnis": "passed",
+      "ms": 198186
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTwoSevensAndOneRemainDifferentFromTheModel",
+      "ergebnis": "passed",
+      "ms": 70524
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+      "ergebnis": "failed",
+      "zeile": 541,
+      "befund": "XCTAssertTrue failed",
+      "ms": 365399
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVomTageszielZumUebungswegUndGetrenntZurueck",
+      "ergebnis": "passed",
+      "ms": 417882
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "ergebnis": "passed",
+      "ms": 358710
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWorkshopDateSurvivesRelaunchAndCanBeRemoved",
+      "ergebnis": "passed",
+      "ms": 142164
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWortschatzImLokalenNachschlagenMitQuelleUndZuruecksetzen",
+      "ergebnis": "passed",
+      "ms": 152826
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWritingProbeHidesItsModelAndChecksTheEnteredOrder",
+      "ergebnis": "unterbrochen"
+    }
+  ],
+  "nativ": [
+    "swiftDataRoundTripRebuildsTheSameReport",
+    "pendingDigitsSurviveRestartButAreNotAnAnswer",
+    "invalidArchiveIsRejectedRatherThanReplaced",
+    "undoIsAlsoPersisted",
+    "phase0_restore_P0_R01",
+    "phase0_restore_P0_R02",
+    "phase0_restore_P0_R03",
+    "phase0_restore_P0_R04",
+    "phase0_restore_P0_R05",
+    "phase0_restore_P0_B08",
+    "phase0_restore_P0_B09",
+    "phase0_restore_P0_B10",
+    "phase0_restore_P0_B11",
+    "phase0_restore_P0_B12",
+    "phase0_restore_P0_B13",
+    "phase0_restore_P0_B14",
+    "phase0_restore_P0_B15",
+    "phase0_restore_P0_B16",
+    "phase0_restore_P0_B17",
+    "platformCheckpointWritesAndReadsOwnTestValue",
+    "protectedAnchorSurvivesFolderChangeAndRejectsOtherProfile",
+    "missingOrCorruptAnchorNeverCreatesAnEmptyPage",
+    "checkpointFailurePreservesPriorPageAndBlocksContinuation",
+    "snapshotWithoutProtectedCheckpointNeverBecomesEmptyNotebook",
+    "failureBeforeCommitRollsBackDraftAndDatabase",
+    "changedDraftCannotBorrowTheOldRequestBinding",
+    "migrationsabbruchVerwendetBeimNeustartGenauDenselbenAnker",
+    "vorgemerkteLoeschungSperrtOffenesUndNeuesRechenheft",
+    "abgebrocheneFreigabeErlaubtKeineAktion",
+    "rechenentwurfImTemporaerenProfilWirdEntfernt",
+    "staleAnswerRestoresAsUnknownAndNewAnswerRestoresAsCurrent",
+    "stateAwareHelpAndUndoPersistWithoutSilentReset",
+    "helpPreservesTenAndAlternativeLayoutsAcrossRestart",
+    "ownDetourReturnAndUndoStayGuidedAcrossRestart",
+    "appUndoPersistsOriginalActorAndUnchangedLearnerAnchor",
+    "failedSaveRollsBackDiskAndDoesNotPublishHelpOrMoves",
+    "savedEventsBeforeSessionPublicationAreRecovered",
+    "oldAndUnknownLocalFormatsAreRejectedWithoutReplacement",
+    "invalidReadingCannotReplaceLastValidStoredAnswer",
+    "stimmenwahlOhneSynthese",
+    "lesetippAlsWavOhnePlayer",
+    "abbruchVorSyntheseErzeugtKeineStartbestaetigung",
+    "getrennteSprachspurenFuerAuftragLesetextUndAntworten",
+    "musikMitZweiStartsOhneStimme"
+  ]
+}
