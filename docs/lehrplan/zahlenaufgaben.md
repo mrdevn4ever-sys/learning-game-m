@@ -29,7 +29,7 @@ Die App behandelt Wiederholungen und Hilfen getrennt von der ersten Station. Nac
 
 ## Was geprüft wurde
 
-[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) · [Prüfprogramm](../../steuerung/werkzeuge/lernreise/zahlenaufgaben.py) · [Fragen und Antworten im Vergleich](zahlenvergleich.tsv)
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) · [Prüfprogramm](../../steuerung/werkzeuge/lernreise/zahlenaufgaben.py) · [Fragen und Antworten im Vergleich](zahlenvergleich.tsv)
 
 Drei getrennte KI-Durchgänge bearbeiteten 69, 60 und 52 Fragen ohne Lösungsschlüssel. 180 der ersten 181 Antworten entsprachen dem Ziel. Bei der Raupe war unklar, ob nur die fünf neu gezeichneten Beine zählen oder alle zehn. Die Frage verlangt jetzt ausdrücklich beide Reihen. Zwölf überarbeitete Fragen wurden in einem vierten Durchgang gelöst. Bei der anschliessenden Durchsicht wurde auch die Anzahl verfügbarer Lichter für sechs Laternen klargestellt und diese Frage einzeln neu gerechnet. Alle 13 neuen Antworten passen. Eine leere letzte Spalte in der Tabelle bedeutet, dass der Wortlaut gleich blieb.
 

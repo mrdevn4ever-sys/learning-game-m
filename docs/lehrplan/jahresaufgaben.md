@@ -4,7 +4,7 @@ Im Reiseheft unter Lernreise → Lernchecks und Jahresbilanz ein Fach wählen. U
 
 Die Jahresbilanz zeigt die bestätigten Modulwahlen und die Angaben zu den Kapitelaufgaben weiterhin getrennt. Die neue praktische Arbeit, ihre Kontrollfrage und die zweite Anwendung haben [eigene Texte](../../produkt/inhalte/lernreise/jahresaufgaben-v1.json). Keine Schulnote und kein Gesamtwert.
 
-[Produkt 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) · [Vergleich der 64 Aufträge mit dem Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300)
+[Produkt 76ea2b7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) · [Vergleich der 64 Aufträge mit dem Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547675329/job/162581513709)
 
 ## Beim zweiten Versuch eine Hilfe holen
 

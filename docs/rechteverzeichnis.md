@@ -349,3 +349,7 @@ Die 181 neuen Aufträge mit Titeln, zwei Hilfen, Rechenweg und eigener Anwendung
 ## Klassenrat · 29. Dezember 2026
 
 Die [42 Fälle, Vergleiche und Hilfen](lehrplan/klassenrat.md) sind eigens für Chnobel mit KI erstellte deutschsprachige Texte. Die Spiele und Abstimmungen sind fiktiv. Die [Themenmatrix](lehrplan/primarstufe/bne_matrix.json) führt zu den Lehrplänen beider Kantone. Die Einteilung in sechs Klassen ist redaktionell. Die App enthält weder Aufnahmen der Kinder noch mitgelieferte Stimmdateien für diese Fälle. Die unabhängige Rechteprüfung ist offen.
+
+## Medienlabor · Karten zuordnen am 29. Dezember 2026
+
+Die [zusätzliche Schulfunkübung](lehrplan/medienredaktion-3.md) und die 20 neuen Szenen, Karten, Hilfen, Änderungen und Beispielantworten in den [sechs Heften](lehrplan/medienlabor.md) wurden für Chnobel mit KI erstellt. Die dargestellten Hefte, Filme, Bilder, Rechnungen und Fundstellen innerhalb der Geschichten sind erfunden. Es werden keine fremden Mediendateien eingebunden. 21 Verständnisaufträge stammen aus dem bestehenden Katalog. Die [Quellverweise](lehrplan/medienlabor-bezuege.tsv) beziehen sich auf die Einordnung der Teilhandlungen. Unabhängige Prüfung offen.

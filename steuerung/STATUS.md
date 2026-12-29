@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Alle 41 Mediencodes mit Laboraufträgen · 29. Dezember 2026
+
+[Stand 76ea2b7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-76ea2b7.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52549048820)
+
+Die [sechs Medienhefte](../docs/lehrplan/medienlabor.md) ergänzen 21 bisherige Verständnisfragen um 20 Aufgaben mit Karten, Korrektur, praktischer Änderung und späterem Abruf. Der [Inhaltsvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547675329/job/162581513709) umfasst 82 Lehrplanbezüge und 636 Veränderungen in Kopien. Die 41 Codes pro Profil belegen Teilhandlungen. Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) bestand mit 1’988 Tests in 195 Gruppen, darunter alle 960 Erstbelegungen der neuen Karten.
+
+Die [Erhaltungsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547290247/job/162580221845) bestand. Die [ursprüngliche Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030739) weist drei historische Konflikte aus. Die Prüfung der iPad-Darstellung, die unabhängige Bewertung aller Lernwege und der verarbeitete interne Build fehlen. Nächste Schritte sind die [konkreten Geräteproben](../docs/lehrplan/geraetecheck.md) und die unabhängige Gegenprüfung von Lernweg und Übertragung für die einzelnen Stufen.
+
 ## Klassenrat in sechs Klassen und erneute Geräteprüfung · 29. Dezember 2026
 
 [Stand 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-156a4c0.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563)

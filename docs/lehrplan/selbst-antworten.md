@@ -24,6 +24,6 @@ Ein Treffer zeigt, dass eine hinterlegte Antwort passt. Ein bekannter Unterschie
 
 **Zum Nachlesen**
 
-[App und Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Durchlauf der Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) · [Wortformen und offene Antworten](antwortspuren.md) · [Fächer, Klassen und Quellen](fachuebersicht.md)
+[App und Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [Durchlauf der Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) · [Wortformen und offene Antworten](antwortspuren.md) · [Fächer, Klassen und Quellen](fachuebersicht.md)
 
 Die Hefte erschliessen die [147 Kurzaufgaben](../../produkt/inhalte/lernreise/freifragen-v1.json) und ihre zweiten Anwendungen. Sie sind ein Ausschnitt des Lernangebots. Die zusätzlichen Formulierungshilfen stammen aus dem [Vergleich der Wortantworten](../../produkt/Packages/Sources/TaskEngine/Antwortspur.swift). Die fachliche Beurteilung durch unabhängige Lehrpersonen bleibt offen.

@@ -1081,3 +1081,21 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 7. Im Bildweg den Tipp vor dem vergrösserten Bild prüfen. Im Bauatelier beim Laden der Stimmen die Lage der Auswahl und die drei Tippziele vergleichen. In der Hausaufgabe nach der Übernahme und nach der Rückkehr zum nächsten Schritt wechseln. Die freien Themen bis zum letzten Eintrag öffnen. In der Suche die zweite Fundstelle derselben Karte ansteuern. Nach einer falschen Wahl muss die zugehörige Belegstelle erreichbar bleiben.
 
 Pro Beobachtung Build, Gerät, Sprache, Schriftgrösse, Hilfsmittel, Schritte und tatsächliche Wirkung eintragen. Bei Abbruch den letzten sichtbaren Schritt festhalten. Keine echten Kinderdaten für die Probe verwenden.
+
+## Karten im Medienlabor · 76ea2b7
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/76ea2b786d8c4c177e18c78365b5f07b84143d35) · [Kartenhefte](medienlabor.md) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030723) · [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52549048820). Die folgenden Wege sind ergänzende manuelle Beobachtungen. Die 294 registrierten Apple-Fälle enthalten keinen eigenen neuen Test für diese Karten.
+
+1. Im ersten Luzerner Jahr das Tierlotto im Medienlabor öffnen. Die vier Karten müssen als Text mit der Stimme und ohne Netz erreichbar sein. Den Fisch ins erste Fach legen, App schliessen, erneut öffnen und über «Fortsetzen» zurückkehren. Der Fisch bleibt liegen und der nächste freie Platz ist «Zwei Beine». Mit grosser Schrift und im schmalen Fenster zu Auftrag und Vorlesen zurückspringen.
+
+2. Hund ins zweite und Ente ins dritte Fach legen. Bei der ersten Prüfung passt eine Karte. Die Antwort soll den Platz «Zwei Beine» zum Nachschauen nennen. Erneutes Prüfen ohne Änderung muss gesperrt sein. Beide Karten zurücklegen, einen Tipp öffnen, Ente und Hund passend ablegen, erneut prüfen. Im Bericht muss beim ersten Versuch die Hilfe fehlen und beim zweiten erscheinen.
+
+3. In einer neuen Runde im Berner Profil keine Karte bestätigen. Zweite Hilfe aufrufen und per VoiceOver lesen. Die Lösung ohne weitere Prüfung öffnen. App wechseln und über «Weiterlernen» zurückkommen. Zur Änderung gehen, Beispiel vor der eigenen Angabe öffnen und offen abschliessen. Prüfen, dass im Bericht keine richtige oder falsche Antwort erfunden wird.
+
+4. Nach dem Öffnen eines Beispiels, einer Auswertung und nach der letzten Angabe den Fokus einzeln prüfen. Bei «Vergleich öffnen» soll die Auswertung erreichbar sein. Vorlesen anfordern, unmittelbar stoppen, zwischen Profilen wechseln. Auf Ton nach dem Abbruch und die Sichtbarkeit im App-Umschalter achten. Ohne Stimme weiterarbeiten. Keine fremden Karten einblenden.
+
+5. In Klasse 5 bei «Früchte am Pausenkiosk» jede der vier Punktreihen mit der ausgeschriebenen Anzahl abgleichen. Bei der Karte mit zwei Punkten sollen genau zwei Kreise erscheinen. Keine doppelten Ansagen. Die geänderte Liste auf Papier prüfen. In Klasse 6 die Schleife mit acht und neun Perlen durchspielen und beim Wechsel zu vier Perlen die Bedingung anpassen.
+
+6. In einem synthetischen Profil 21 Runden eröffnen und jeweils eine Angabe wählen. Bericht zuerst mit einem anderen belegten Bereich, danach nur mit «Medienlabor» erzeugen. Die geschützte Ansicht zeigt die 20 zuletzt begonnenen Kartenrunden. Im Medienbericht müssen alle 21 und allfällige bestehende Verständnisfragen getrennt zu lesen sein. Profil löschen und nach Neustart beide Bildprofile vergleichen.
+
+Pro Lauf sind Gerät, Schriftgrösse, Eingabeweg, Ton, letzte sichtbare Stelle und beobachtetes Ergebnis festzuhalten. Keine dieser Beobachtungen ist durch den Swift-Test allein erledigt.

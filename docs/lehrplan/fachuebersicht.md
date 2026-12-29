@@ -18,6 +18,10 @@ Bei den Jahresauftr채gen f체hren die Links zu den in den Registern genannten Bl�
 
 Die Zuordnungen und Zahlen belegen den Bestand. Eine unabh채ngige Beurteilung der fachlichen Tiefe und der tats채chlich erreichbaren Kompetenzen steht aus.
 
+### Medien und Informatik
+
+Die [sechs Laborhefte](medienlabor.md) enthalten pro Kanton 41 Auftr채ge. Bei zwei Stufen unterscheiden sich die empfohlenen Schuljahre f체r die Station und den Laborauftrag. [Beide Empfehlungen und die kantonalen Fundstellen](medienlabor-bezuege.tsv) stehen nebeneinander. Die Zahlen in der folgenden Tabelle z채hlen die Schuljahre der Stationen.
+
 ## Luzern
 
 | Fach | Klasse | Lektionen | Abschnitte | Modulfragen | Stationen | Jahresauftr채ge und Fundstellen |
