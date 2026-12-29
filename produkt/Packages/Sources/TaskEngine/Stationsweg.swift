@@ -340,28 +340,28 @@ extension Lernstation {
     private static let frühereHinweise: [String: Fragenhinweis] = [
         "BS.1.A.1.2c": Fragenhinweis(
             code: "BS.1.A.1.2c", frage: "Tims Herz pocht schon weniger. Er atmet noch genauso schnell wie direkt nach dem Lauf. Was ist zuerst ruhiger geworden?",
-            antworten: ["Der Atem ist ruhiger geworden.","Der Herzschlag ist ruhiger geworden."], richtig: 1,
             impuls: "Was pocht bei Tim nicht mehr so schnell?",
-            schritt: "Zeichne eine Reihe für Herzschläge und eine für Atemzüge. In welcher Reihe werden die Abstände jetzt grösser?"),
+            schritt: "Zeichne eine Reihe für Herzschläge und eine für Atemzüge. In welcher Reihe werden die Abstände jetzt grösser?",
+            antworten: ["Der Atem ist ruhiger geworden.", "Der Herzschlag ist ruhiger geworden."], richtig: 1),
         "D.3.B.1.a": Fragenhinweis(
             code: "D.3.B.1.a", frage: "Ein Kind erzählt vom Ausflug. Welcher Satz sagt auch, wie es sich fühlt?",
-            antworten: ["«Ich sitze jetzt im Zug.»","«Ich sitze im Zug und bin aufgeregt.»"], richtig: 1,
             impuls: "Bei welchem Satz spürst du, wie es dem Kind geht?",
-            schritt: "Beide Kinder sitzen im Zug. Suche ein Wort für das Gefühl im Bauch."),
+            schritt: "Beide Kinder sitzen im Zug. Suche ein Wort für das Gefühl im Bauch.",
+            antworten: ["«Ich sitze jetzt im Zug.»", "«Ich sitze im Zug und bin aufgeregt.»"], richtig: 1),
         "MU.1.B.1.2b": Fragenhinweis(
             code: "MU.1.B.1.2b", frage: "Du sprichst «Der Hund bellt» auf drei Schläge und machst auf vier Pause. Wann sagst du «bellt»?",
-            antworten: ["Ich sage es auf Schlag drei.","Ich sage es auf Schlag vier."], richtig: 0,
             impuls: "Wie viele Wörter stehen vor «bellt»?",
-            schritt: "Schreibe die drei Wörter unter drei Zahlen. Lass unter der Vier Platz für die Pause."),
+            schritt: "Schreibe die drei Wörter unter drei Zahlen. Lass unter der Vier Platz für die Pause.",
+            antworten: ["Ich sage es auf Schlag drei.", "Ich sage es auf Schlag vier."], richtig: 0),
         "NMG.9.3.g": Fragenhinweis(
             code: "NMG.9.3.g", frage: "Ein Verein wirbt für die Rückkehr des Markts und zeigt nur alte Bilder voller Stände. Was lässt sich erkennen?",
-            antworten: ["Die Auswahl passt zu seinem heutigen Ziel.","Die Bilder belegen jeden früheren Markttag."], richtig: 0,
             impuls: "Welchen Eindruck sollen die vollen Marktstände heute vermitteln?",
-            schritt: "Vergleiche den Wunsch des Vereins mit den ausgewählten Bildern. Könnten Fotos von weniger vollen Tagen fehlen?"),
+            schritt: "Vergleiche den Wunsch des Vereins mit den ausgewählten Bildern. Könnten Fotos von weniger vollen Tagen fehlen?",
+            antworten: ["Die Auswahl passt zu seinem heutigen Ziel.", "Die Bilder belegen jeden früheren Markttag."], richtig: 0),
         "FS1F.6.B.1.a": Fragenhinweis(
             code: "FS1F.6.B.1.a", frage: "Welcher Satz beschreibt einen persönlichen Eindruck nach einem französischen Lied?",
-            antworten: ["Der Refrain macht mir Mut zum Mitsingen.","Das Lied enthält einen Refrain."], richtig: 0,
             impuls: "Welche Aussage verrät dir, wie sich jemand beim Hören fühlt?",
-            schritt: "Stell dir vor, du hörst den Refrain. Achte darauf, welcher Satz etwas über die Lust zum Mitsingen erzählt."),
+            schritt: "Stell dir vor, du hörst den Refrain. Achte darauf, welcher Satz etwas über die Lust zum Mitsingen erzählt.",
+            antworten: ["Der Refrain macht mir Mut zum Mitsingen.", "Das Lied enthält einen Refrain."], richtig: 0),
     ]
 }
