@@ -1,0 +1,88 @@
+{
+  "schema": "chnobel-eingaben-1",
+  "produkt": "c9740dd423fecfce6c6b934bea26d0565969d21f",
+  "vorgänger": "c9b592598ed822718c3f5cb14006d948d3906296",
+  "werkzeuge": "5329026df4d2489dfe42f6bb17f5cece2b046668",
+  "workflow": "a097522856fa304049dd3925803ea9b0cc00e0ce",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52617861188",
+  "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52617861188/job/162824526329",
+  "ende": "2026-12-29T21:34:09Z",
+  "messung": {
+    "fälle": 7856,
+    "nachher": {
+      "ausgabe": "80b715d78adf0c9007374f58187cf2bbfec704174ee14b01a2b384ec6ea1f356",
+      "sollIst": {
+        "heft": {
+          "offen/offen": 12,
+          "passt/passt": 24,
+          "weicht/weicht": 9
+        },
+        "hefte": {
+          "offen/offen": 2562,
+          "passt/passt": 2562,
+          "weicht/weicht": 2562
+        },
+        "mathe": {
+          "offen/offen": 25,
+          "passt/passt": 42,
+          "weicht/weicht": 25
+        },
+        "sprachen": {
+          "offen/offen": 16,
+          "passt/passt": 9,
+          "weicht/weicht": 8
+        }
+      },
+      "zähler": {
+        "andereSchreibmeldung": 0,
+        "anderesUrteil": 0,
+        "eingabehilfen": 2603,
+        "schreibvergleiche": 8
+      }
+    },
+    "plan": "f25254e54caca84f61920ed12fb5166c4bb642a117d7bce9f97ce0bb27196767",
+    "soll": "41360469cc47c8ef22ce83a3e5d068579a4fc3ccee9d4cd18427cc11018102f3",
+    "vorher": {
+      "ausgabe": "6cbc9216154302368f8891b506adf2eb274c3b2b2c6553d4e4d76d8dbd687b63",
+      "sollIst": {
+        "heft": {
+          "offen/offen": 12,
+          "passt/offen": 5,
+          "passt/passt": 19,
+          "weicht/weicht": 9
+        },
+        "hefte": {
+          "offen/offen": 2562,
+          "passt/passt": 2562,
+          "weicht/weicht": 2562
+        },
+        "mathe": {
+          "offen/offen": 25,
+          "passt/offen": 40,
+          "passt/passt": 2,
+          "weicht/offen": 23,
+          "weicht/weicht": 2
+        },
+        "sprachen": {
+          "offen/offen": 16,
+          "passt/offen": 9,
+          "weicht/offen": 1,
+          "weicht/weicht": 7
+        }
+      },
+      "zähler": {
+        "andereSchreibmeldung": 14,
+        "anderesUrteil": 78,
+        "eingabehilfen": 0,
+        "schreibvergleiche": 18
+      }
+    }
+  },
+  "grenzen": [
+    "Entwicklungsprüfung mit künstlichen Eingaben und bekannten Erwartungen",
+    "Kantonale Varianten können dieselbe Aufgabe enthalten",
+    "Nur Beispiele mit hinterlegter Beurteilung. Keine Hochrechnung auf Unterricht oder beliebige freie Texte.",
+    "Zwölf offene Kurzfragen haben einen separaten Hilfeweg. Bei den Stationen wurde das Vorhandensein des Formattextes geprüft, seine Darstellung und Ansage stehen aus.",
+    "Die frühere Fassung erhält dieselben Eingaben. Bei ihr fehlt die zusätzliche Stationsanzeige im Vergleichsprogramm."
+  ]
+}

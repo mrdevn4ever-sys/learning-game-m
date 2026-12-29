@@ -1,0 +1,406 @@
+{
+  "schema": "chnobel-frühere-geräteläufe-1",
+  "ziel": "c9740dd423fecfce6c6b934bea26d0565969d21f",
+  "quellpfad": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+  "erfasst": "2026-12-29T21:37:15.528Z",
+  "läufe": [
+    {
+      "id": 52274175023,
+      "head": "eaa3f8762239ea17bd56597098a1702ebbbe6c7d",
+      "branch": "ci/ipad-wiederaufnahme-107d",
+      "ende": "2026-12-29T21:09:48Z",
+      "versuch": 1,
+      "ergebnis": "failure",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023",
+      "quellstand": "b23fde24c7c371da6f4469df4a14d8676ac5cde6",
+      "jobs": [
+        {
+          "name": "pakete",
+          "id": 161658215701,
+          "status": "failure",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023/job/161658215701"
+        },
+        {
+          "name": "fachproben",
+          "id": 161658216115,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023/job/161658216115"
+        },
+        {
+          "name": "ipad",
+          "id": 161658216192,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023/job/161658216192"
+        },
+        {
+          "name": "einzelproben",
+          "id": 161658216239,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023/job/161658216239"
+        },
+        {
+          "name": "lernproben",
+          "id": 161658216298,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023/job/161658216298"
+        }
+      ]
+    },
+    {
+      "id": 52260370210,
+      "head": "66edd22a634494b0752a79b62f6deab9e4ebc47c",
+      "branch": "ci/ipad-wiederaufnahme-105b",
+      "ende": "2026-12-29T21:14:20Z",
+      "versuch": 1,
+      "ergebnis": "failure",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210",
+      "quellstand": "4181e210ee60866449a95c75f27818267aea0789",
+      "jobs": [
+        {
+          "name": "ipad",
+          "id": 161612480327,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210/job/161612480327"
+        },
+        {
+          "name": "pakete",
+          "id": 161612480675,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210/job/161612480675"
+        },
+        {
+          "name": "einzelproben",
+          "id": 161612480731,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210/job/161612480731"
+        },
+        {
+          "name": "lernproben",
+          "id": 161612480780,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210/job/161612480780"
+        },
+        {
+          "name": "fachproben",
+          "id": 161612480783,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210/job/161612480783"
+        }
+      ]
+    },
+    {
+      "id": 52251671266,
+      "head": "654803bb0382d5b3dabcec87b180102d6127a33d",
+      "branch": "ci/ipad-wiederaufnahme-103",
+      "ende": "2026-12-29T21:14:48Z",
+      "versuch": 1,
+      "ergebnis": "failure",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266",
+      "quellstand": "323deecb0348aaf1f95732f82c43cc8fc09c13cd",
+      "jobs": [
+        {
+          "name": "einzelproben",
+          "id": 161584158933,
+          "status": "failure",
+          "fehlermeldungen": 5,
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266/job/161584158933"
+        },
+        {
+          "name": "pakete",
+          "id": 161584159301,
+          "status": "success",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266/job/161584159301"
+        },
+        {
+          "name": "ipad",
+          "id": 161584159432,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266/job/161584159432"
+        },
+        {
+          "name": "fachproben",
+          "id": 161584159517,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266/job/161584159517"
+        },
+        {
+          "name": "lernproben",
+          "id": 161584160404,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266/job/161584160404"
+        }
+      ]
+    },
+    {
+      "id": 52245342943,
+      "head": "a880c43dd81329476cb93094a6ee94af8d9b9a43",
+      "branch": "ci/ipad-wiederaufnahme-101b",
+      "ende": "2026-12-29T21:16:49Z",
+      "versuch": 1,
+      "ergebnis": "failure",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943",
+      "quellstand": "b3dab4432992cb484b863e6e6711cfc807868ba2",
+      "jobs": [
+        {
+          "name": "einzelproben",
+          "id": 161564006583,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564006583"
+        },
+        {
+          "name": "pakete",
+          "id": 161564006861,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564006861"
+        },
+        {
+          "name": "lernproben",
+          "id": 161564006915,
+          "status": "cancelled",
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564006915"
+        },
+        {
+          "name": "ipad",
+          "id": 161564007005,
+          "status": "failure",
+          "fehlermeldungen": 12,
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564007005"
+        },
+        {
+          "name": "fachproben",
+          "id": 161564007071,
+          "status": "failure",
+          "fehlermeldungen": 2,
+          "link": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943/job/161564007071"
+        }
+      ]
+    }
+  ],
+  "bedienfälle": [
+    {
+      "test": "testBildspracheWechseltZwischenLuzernUndBern",
+      "zeile": 829,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 105.661
+        }
+      ]
+    },
+    {
+      "test": "testWeiterBildwahlNurImPassendenKantonNachNeustart",
+      "zeile": 891,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 66.3
+        }
+      ]
+    },
+    {
+      "test": "testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+      "zeile": 1657,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 42.799
+        },
+        {
+          "job": 161584158933,
+          "sekunden": 53.351
+        }
+      ]
+    },
+    {
+      "test": "testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "zeile": 1923,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 45.951
+        },
+        {
+          "job": 161564007071,
+          "sekunden": 64.395
+        }
+      ]
+    },
+    {
+      "test": "testKontrastUrteilErstZumGeaendertenBild",
+      "zeile": 2282,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 72.027
+        },
+        {
+          "job": 161564007071,
+          "sekunden": 94.3
+        },
+        {
+          "job": 161584158933,
+          "sekunden": 77.712
+        }
+      ]
+    },
+    {
+      "test": "testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+      "zeile": 3690,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 90.383
+        }
+      ]
+    },
+    {
+      "test": "testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+      "zeile": 3764,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 105.075
+        },
+        {
+          "job": 161584158933,
+          "sekunden": 105.119
+        }
+      ]
+    },
+    {
+      "test": "testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+      "zeile": 3813,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 78.595
+        },
+        {
+          "job": 161584158933,
+          "sekunden": 86.954
+        }
+      ]
+    },
+    {
+      "test": "testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe",
+      "zeile": 4134,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 85.15
+        }
+      ]
+    },
+    {
+      "test": "testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "zeile": 4912,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 153.868
+        },
+        {
+          "job": 161584158933,
+          "sekunden": 203.674
+        }
+      ]
+    },
+    {
+      "test": "testSameEnvelopeWithAChangedPlan",
+      "zeile": 5422,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 46.114
+        }
+      ]
+    },
+    {
+      "test": "testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+      "zeile": 6882,
+      "beobachtungen": [
+        {
+          "job": 161564007005,
+          "sekunden": 188.987
+        }
+      ]
+    }
+  ],
+  "paket": {
+    "job": 161658215701,
+    "fall": "ElternberichtTests.gleichzeitigKannJedeErlaubnisNurEinmalWirken",
+    "erwartet": 1,
+    "beobachtet": 0,
+    "zeit": 153.354
+  },
+  "grenzen": [
+    "Vier ältere Wiederaufnahme-Aufträge und zwei weitere abgeschlossene Diagnosen verschiedener früherer Quellstände. Die separate Liste weiterer Läufe geht nicht in die Zählung der ersten drei UI-Protokolle ein.",
+    "Die drei UI-Protokolle werden pro fehlgeschlagener Testmethode und Job gezählt, nicht als zusätzliche neue Fehler.",
+    "Gleichnamige Methoden dienen nur als Suchhilfe. Die Implementierung kann sich geändert haben.",
+    "Abgebrochene Jobs liefern kein vollständiges Urteil.",
+    "Keine Freigabe oder Aussage zum Bestehen auf dem aktuellen iPad."
+  ],
+  "weitere": [
+    {
+      "lauf": 52589571726,
+      "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726/job/162727241949",
+      "workflow": "1be9281b8adb0fbb48d231eef4656994b9d9350a",
+      "ende": "2026-12-29T21:32:26Z",
+      "quellstand": "3a5cb7c2f0098e51622f3a7fc97429d29873291a",
+      "ergebnis": "failure",
+      "auswertung": {
+        "fehlgeschlagen": [
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+        ],
+        "messung": null,
+        "arbeitsspeicher": null,
+        "fehler": [
+          {
+            "fall": 2,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen"
+          },
+          {
+            "fall": 3,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen"
+          }
+        ],
+        "startzeiten": null,
+        "wechselBegonnen": false,
+        "wechselBeendet": false,
+        "wechsel": false,
+        "diagnoseOK": false,
+        "freigabe": false
+      }
+    },
+    {
+      "lauf": 52202418245,
+      "workflow": "eae5d8b10f1b49fcb49be4a7718152a425a4a62b",
+      "quellen": [
+        "8d328b12fe7481d004d51976a5cd63e13827eefe"
+      ],
+      "jobs": [
+        {
+          "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202418245/job/161427064924",
+          "ende": "2026-12-29T10:36:40Z",
+          "ergebnis": "failure",
+          "schritt": "Release-Einstellungen und Gegenproben für den Gerätebuild"
+        },
+        {
+          "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202418245/job/161427065177",
+          "ende": "2026-12-29T20:08:38Z",
+          "ergebnis": "failure",
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202418245/job/161427065434",
+          "ende": "2026-12-29T21:28:46Z",
+          "ergebnis": "failure",
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        }
+      ]
+    }
+  ]
+}

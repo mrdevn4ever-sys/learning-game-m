@@ -1,5 +1,15 @@
 # Blocker
 
+## Eigene Antworten und passende Hinweise · 29. Dezember 2026
+
+[Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](../docs/lehrplan/eingabehilfen-c9740dd.md) · [Messwerte](../docs/lehrplan/eingabehilfen-c9740dd.json) · [Apple-Prüfplan](../docs/lehrplan/ipadfolgen-c9740dd.json)
+
+Das Paket erkennt zusätzliche Anteile, Rechenzeichen und fremdsprachige Sätze. Ein unbekannter Text bleibt offen. Die Prüfungen belegen die festgelegten Fälle. Allgemeines Sprachverständnis, Unterrichtswirkung und die Bedienung am Gerät sind weiter offen.
+
+Bei der Abfrage um 21:32 Uhr UTC waren 15 frühere iPad-Aufträge offen. 3 Mac-Jobs liefen, 15 warteten und 7 Aufträge hatten noch keine Jobs. Für c9740dd ist die gezielte [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) mit zusätzlicher Zuordnung der fehlgeschlagenen Schritte eingereiht. Die elf Gruppen sind als Vorlage geprüft. Damit sich die offenen Aufträge nicht weiter häufen, wurde kein weiterer vollständiger iPad-Lauf gestartet.
+
+Die [drei Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre bleiben offen. Erforderlich sind die externe Revisionsbindung, die vier geschützten Prüfungen, unabhängige Fach-, Geräte-, Datenschutz- und Rechteprüfungen sowie die bestätigte Signierung und die Verarbeitung des internen Builds in App Store Connect. Kein Upload oder Versand.
+
 ## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
 
 [Produkt 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Ergebnisse](../docs/lehrplan/heftschutz-378f42d.md) · [Messwerte](../docs/lehrplan/ablagewechsel-378f42d.json) · [Apple-Prüfplan](../docs/lehrplan/ipadfolgen-378f42d.json)

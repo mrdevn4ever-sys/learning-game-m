@@ -2,6 +2,12 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eigene Antworten und passende Hinweise · 29. Dezember 2026
+
+Die [Eingabehinweise](../lehrplan/eingabehilfen-c9740dd.md) erscheinen an der Station, ohne den eingegebenen Text zu wiederholen. Bei einer offenen Eingabe wird keine Abgabe gesendet. Die sichtbare Eingabe bleibt bis zum Bearbeiten oder Verlassen verfügbar. Bestätigte Antworten verwenden die vorhandenen Kennungen für die passende Antwort, die bekannte Gegenantwort, die Zahlengruppe oder eine weitere Formulierung. Der zusätzliche Hinweis und die Nummer für die Fokusbewegung gehören zum Bildschirmzustand.
+
+Das eigene Schreibheft, Notizen und ausdrücklich gespeicherte Texte im Forscherheft haben gesonderte Datenwege. Die Versuche verwenden künstliche Beispiele. Speicherung, Absturzprotokoll, Gerätesperre, Tastatur und Löschung am iPad sind damit nicht beurteilt.
+
 ## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
 
 Für die [neue Speicherprüfung](../lehrplan/heftschutz-378f42d.md) werden keine zusätzlichen Angaben in das Heft geschrieben. Der erste Frageaufruf bestimmt die Fassung bei der Rückkehr. Die Zuordnung eines nicht lesbaren Hefts wird aus der lokalen Datei abgeleitet. Das Reisebuch zeigt kein Zurücksetzen an, wenn die gespeicherte Figur abweicht oder sich das Format nicht eindeutig als beschädigt erkennen lässt. Das erneute Laden bleibt möglich.

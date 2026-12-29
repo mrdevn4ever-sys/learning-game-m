@@ -1,0 +1,91 @@
+{
+  "schema": "chnobel-ablagewechsel-2",
+  "produkt": "c9740dd423fecfce6c6b934bea26d0565969d21f",
+  "vorgänger": "c9b592598ed822718c3f5cb14006d948d3906296",
+  "druckvorlageAlt": "8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c",
+  "werkzeuge": "5329026df4d2489dfe42f6bb17f5cece2b046668",
+  "workflow": "a097522856fa304049dd3925803ea9b0cc00e0ce",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52617861188",
+  "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52617861188/job/162824526329",
+  "ende": "2026-12-29T21:34:09Z",
+  "werkzeugtests": 25,
+  "ergebnis": {
+    "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3",
+    "fälle": 10248,
+    "gegenproben": 10248,
+    "geänderteZuordnungen": 14,
+    "klassen": {
+      "BE/1": 948,
+      "BE/2": 888,
+      "BE/3": 788,
+      "BE/4": 792,
+      "BE/5": 904,
+      "BE/6": 804,
+      "LU/1": 948,
+      "LU/2": 888,
+      "LU/3": 792,
+      "LU/4": 788,
+      "LU/5": 904,
+      "LU/6": 804
+    },
+    "kombinationen": {
+      "zurFrage-abgegeben": 2562,
+      "zurFrage-offen": 2562,
+      "zurFrageV2-abgegeben": 2562,
+      "zurFrageV2-offen": 2562
+    },
+    "plan": "7ec6aa98b6dbf9c7db3eb9ed92cbdf17b57a1e1ef345dba70619b475a042f894",
+    "profile": {
+      "hase": 3416,
+      "original": 3416,
+      "vogel": 3416
+    },
+    "profilprüfungen": {
+      "Beschädigung": 10,
+      "Fenster": 9,
+      "Geschwister": 7,
+      "Rücksetzen": 10,
+      "Veraltet": 7,
+      "Wiederöffnen": 5
+    },
+    "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e"
+  },
+  "rückweg": {
+    "erneut": "2b72f8f155941fe82cfb2f1646ee3da01be007f989612d94f775e370f1ce44f0",
+    "fassungen": {
+      "zurFrage": 2562,
+      "zurFrageV2": 2562
+    },
+    "fälle": 5124,
+    "kantone": {
+      "BE": 2562,
+      "LU": 2562
+    },
+    "pausiert": "6eeb79e9eeb282d29023b47a34a582e711f8e952fe62ef74e82121f0bfbcb9c0",
+    "profile": {
+      "hase": 1708,
+      "original": 1708,
+      "vogel": 1708
+    }
+  },
+  "rekonstruktion": {
+    "fortgesetzt": "c8b1a2f366ccbc170c8fec63c6879acd8ee7397be7fdce3ca86b994b367ef6a3",
+    "plan": "7ec6aa98b6dbf9c7db3eb9ed92cbdf17b57a1e1ef345dba70619b475a042f894",
+    "schritteFortgesetzt": 110804,
+    "schritteVorher": 54928,
+    "vorher": "8eaba91c7f0e5ee823a894407b39f24a382a3d3d1fc7c02ba084de801729fa5e",
+    "rückweg": {
+      "erneut": "2b72f8f155941fe82cfb2f1646ee3da01be007f989612d94f775e370f1ce44f0",
+      "fälle": 5124,
+      "pausiert": "6eeb79e9eeb282d29023b47a34a582e711f8e952fe62ef74e82121f0bfbcb9c0",
+      "schritteErneut": 40274,
+      "schrittePause": 24902
+    }
+  },
+  "grenzen": [
+    "Getrennte Linux-Pakete mit Testdateien ohne Apple-Lauf",
+    "Wiederlesen im Vorgängerpaket nur für den abgeschlossenen alten Versuch ohne V3-Ereignis",
+    "Alte Version verweigert weiterhin das Laden bei tatsächlich gespeicherter V3-Frage",
+    "Keine Freigabe oder Verteilung"
+  ]
+}

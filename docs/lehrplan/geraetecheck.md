@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eigene Antworten und passende Hinweise · 29. Dezember 2026
+
+[Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](eingabehilfen-c9740dd.md) · [Messwerte](eingabehilfen-c9740dd.json) · [Apple-Prüfplan](ipadfolgen-c9740dd.json)
+
+Alle folgenden Beobachtungen sind offen. Mit künstlichen Figuren in beiden Kantonen prüfen. Die [älteren Ergebnisse](ipad-rueckblick-c9740dd.json) bleiben den damaligen Fassungen zugeordnet.
+
+1. Im zweiten Schuljahr MA.1.A.3.c öffnen. Erst vorlesen lassen und dann «6x5» prüfen. Die Stimme soll anhalten. Es soll ein Hinweis zum Ausrechnen erscheinen. Der Versuch bleibt offen. Erneut auf Prüfen tippen und die Fokusbewegung mit VoiceOver tatsächlich abhören. Dass der Hinweis noch da ist, genügt dafür nicht.
+2. Den Eintrag bearbeiten. Der Hinweis soll verschwinden. «30» abgeben. Erst nach dem Speichern soll der Fokus auf der Rückmeldung stehen. Es darf keine zweite Abgabe entstehen. Bei grosser Schrift, Querformat und eingeblendeter Tastatur wiederholen.
+3. Im fünften Schuljahr an MA.1.A.3.f «3/0», dann «0,375» prüfen. Nach der ersten Eingabe soll die Erklärung zum Nenner zu hören sein. Beim zweiten Mal die Zuordnung zu drei Achteln prüfen. In einem getrennten Versuch zuerst die Auswahl öffnen, zum Eingabefeld zurückkehren und den Vermerk zur gesehenen Auswahl kontrollieren.
+4. Bei FS2F.3.C.1.b «Comment est-ce que ca s’appelle ?» mit dem vollständigen «ça» vergleichen. Die erste Fassung bleibt offen. Die zweite soll als andere passende Formulierung gelten. Vorlesesprache, Aussprache und Hinweise getrennt prüfen.
+5. Einen kontrollierten Schreibfehler im Testaufbau unmittelbar vor dem Speichern auslösen. Eingabe und Wahl müssen für die Wiederherstellung verfügbar bleiben. Nach einer erfolgreichen Abgabe erst beim folgenden Schritt stören. Die bereits bestätigte Antwort darf in der Speicherwarnung nicht als unbestätigter Entwurf erscheinen. Bei der Rückkehr Profil, Bericht und Zahl der Versuche kontrollieren.
+
 ## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
 
 [Produkt 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Ergebnisse](heftschutz-378f42d.md) · [Messwerte](ablagewechsel-378f42d.json) · [Apple-Prüfplan](ipadfolgen-378f42d.json)

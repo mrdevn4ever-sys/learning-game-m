@@ -2,6 +2,12 @@
 
 [App und Pakete f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f0a13e11d528fad11d28a81840f2bf79734f8515) · [Lauf der Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52254306791/job/161592654326) · [Auswertung der 249 Antworten](wortprobe-f0a13e1.json)
 
+## Eigene Antworten und passende Hinweise · 29. Dezember 2026
+
+[Produkt c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9740dd423fecfce6c6b934bea26d0565969d21f) · [Ergebnisse](eingabehilfen-c9740dd.md) · [Messwerte](eingabehilfen-c9740dd.json) · [Apple-Prüfplan](ipadfolgen-c9740dd.json)
+
+Zwölf kurze Wortaufgaben haben zusammen 38 zusätzliche Formen. Bei Wochentagen kann ein vorangestelltes «am» stehen. Bei «am Mittwoch» ist keine Aufforderung zum Ausschreiben nötig. Eine Abkürzung wie «Mi.» kann inhaltlich passen und nach der Bestätigung den Vergleich mit der ausgeschriebenen Form erhalten. Der offene Eintrag «Kiwi» in der Passaufgabe führt auf Wunsch zur Linie auf dem Feld.
+
 ## 73 Wortaufgaben neu gelöst
 
 [Produkt 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
