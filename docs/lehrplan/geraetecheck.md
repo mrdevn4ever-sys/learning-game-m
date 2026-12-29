@@ -2,6 +2,14 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
+
+[Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](fassungen-1745ed6.md) · [Antwortberichte](archivvergleich-1745ed6.json) · [Prüfplan](ipadfolgen-1745ed6.json)
+
+Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei c9b5925. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
+
+Mit einem künstlichen Profil zuerst in Musik der zweiten Klasse die frühere Frage zu «Der Hund bellt» öffnen, zum Auftrag zurückgehen und die Ablage mit dem neuen Stand wieder öffnen. Die Frage muss dem alten Versuch entsprechen. Im nächsten Versuch gilt ein Wort pro Schlag. Kontrollieren, dass die Wörter und die Pause bei grosser Schrift, VoiceOver und beim Vorlesen in der richtigen Reihenfolge ankommen. Nach zwei abweichenden Antworten auf zwei verschiedene Fassungen darf die erste Hilfe nicht übersprungen werden. Den alten und neuen Wortlaut im Bericht einzeln prüfen. In Bern zusätzlich Englisch der sechsten Klasse mit «What», «Put in» und «When» kontrollieren.
+
 ## Rückkehr zur Aufgabe und Abruf der Mondfrage · c9b5925
 
 Der [Lauf 106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) verwendete 02cf1e1. Beim zweiten Öffnen der Deutschaufgabe fehlte der erwartete Einstieg. Beim Zeichnen wurde die Fläche nicht gefunden. Beide Lesetests bestanden als Bedienfolge. Die gesonderte Diagnose meldete Prioritätswarnungen. Zeitliches Zusammentreffen allein erlaubt keine Zuordnung zu einer bestimmten Tonfunktion.

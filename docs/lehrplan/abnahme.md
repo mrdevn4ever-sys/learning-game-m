@@ -1,5 +1,37 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
+
+[Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](fassungen-1745ed6.md) · [Antwortberichte](archivvergleich-1745ed6.json) · [Prüfplan](ipadfolgen-1745ed6.json)
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608155765/job/162791158579) bestand mit 2’056 Swift-Tests in 195 Gruppen. Die neue Musikfrage und die bisherige Fassung werden gemeinsam gespeichert und aus der Ablage geladen. Für acht bearbeitete Aufgaben prüfen 24 Fälle die drei Fassungen beim Wechsel vom Auftrag zur Frage und zurück. Die [Heftprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608460078/job/162792187373) umfasst 60 Hefte und 7’025 Gegenproben. Die 43’554 synthetischen Fälle ergaben für frühere Versuche dieselbe Prüfsumme wie vor den Änderungen. Neue Antworten und Hilfen unterscheiden sich bei genau 14 kantonalen Einträgen. Aufgabencodes und Lösungen sind unverändert.
+
+Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei c9b5925. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
+
+Die vier Pflichtprüfungen auf main bleiben bestehen. Die [drei früheren Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre sind durch die getrennten Diagnosen nicht aufgehoben. Es fehlen die unabhängige Bewertung einschliesslich Bildschirm, Handschrift, Barrierefreiheit und Rechte sowie eine bestätigte Signierumgebung mit App-Store-Connect-Zugang und einem von Apple verarbeiteten internen Build. Keine Verteilung oder Veröffentlichung.
+
+## Stand der 13 Kriterien · 1745ed6
+
+Für den [Quellstand 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) gibt es folgende Teilnachweise. Jede Zeile enthält mindestens eine offene Prüfung. Aus der Zahl der erfolgreich getesteten Eingaben lässt sich kein prozentualer Fertigstellungsgrad ableiten.
+
+| Kriterium | Was belegt ist | Was offen ist |
+|---|---|---|
+| 1 · Lernangebote | [25 Ersatzkarten, 64 Fach- und Klassenfälle](auftragsabgleich-1745ed6.json), davon 62 je Kanton. 1’281 Stationscodes pro Profil. Der Auftrag zur nachhaltigen Entwicklung hat einen Themenverweis. | Unabhängige Beurteilung von Tiefe, Anwendung und Wiederholung für jede geforderte Kompetenzstufe |
+| 2 · Rückmeldung | [35’868 Antworten](antwortbelege-1745ed6.json) mit Urteil und Erklärung am Paket verglichen. Die beiden folgenden Hilfestufen wurden je 2’562-mal direkt empfohlen. | Alle tatsächlich angezeigten, ausgegebenen und vorgelesenen Begründungen einschliesslich der offenen praktischen Arbeit |
+| 3 · Aussagegrenzen | In 7’686 Fällen blieb die verfrühte, leere oder unbekannte Eingabe ohne Wertung. | Unabhängige Prüfung mehrdeutiger oder widersprüchlicher Eingaben und fehlender Beobachtungen auf allen Wegen |
+| 4 · Pflichtprüfungen | [Herkunft](erhaltung-1745ed6.json), [Dateibereiche](spannen-1745ed6.json) und getrennte Entwicklungsprüfungen | Externe Bindung des Kandidaten, alle vier geschützten Prüfungen und Aufhebung der Integrationssperre über das vorgesehene Verfahren |
+| 5 · Fehlerquoten | 7’025 absichtlich veränderte Zuordnungen in Kopien der Druckhefte wurden erkannt. | Positive, negative und nicht entscheidbare Fälle jeder zentralen Aussage, beide Fehlerarten und festgelegte Grenzen |
+| 6 · Darstellung | [Elf Testgruppen](ipadfolgen-1745ed6.json) und Auswertung nachgebildeter Ergebnisse geprüft | Unabhängiger Bildschirmabgleich am Kandidaten und Abweisung gezielter Änderungen |
+| 7 · Handschrift | Öffentliche Strichproben mit künstlichen Eingaben in der Entwicklungsprüfung | Verdeckte Testgruppen und statistische Grenzen je Gruppe einschliesslich der nativen Messung |
+| 8 · Zugänglichkeit | Quelltexte und Zuordnung der Sprachstücke im Paket geprüft | [VoiceOver, Fokusfolge, Schriftgrösse, Sprachwechsel und Unterbrechungen](geraetecheck.md) auf allen Lernwegen und ohne offene Auditfehler |
+| 9 · Daten | [Vergleich alter Berichte](archivvergleich-1745ed6.json) und lokale Speicherung zweier Musikfragen mit unterschiedlichem Wortlaut | Offline-Start, Migration, Wiederherstellung, Schlüsselbund und überprüfte Löschung auf dem Gerät |
+| 10 · Kinderbereich | [Datenwege](../datenschutz/lernreise.md) und [Rechteverzeichnis](../rechteverzeichnis.md) vorhanden | Prüfung der geänderten Texte, der Datenflüsse, des Elternbereichs und der Vorgaben für Kinder |
+| 11 · Unabhängiges Urteil | [Bisherige Befunde](../red-team-register.md) bleiben nachlesbar. | Unabhängiger Abschluss ohne offene hohe oder kritische Befunde für diesen Stand |
+| 12 · Belegstatus | [8’430 Feldbezüge](antwortbelege-1745ed6.json) und [27’675 Swift-Textstellen](swifttexte-1745ed6.json) mit offenen Eignungsfragen. Die Verzeichnisse überschneiden sich. | Jede sichtbare, gesprochene und exportierte Aussage mit ihrem zulässigen Geltungsbereich abgleichen |
+| 13 · Interner Build | Werkzeugprüfungen mit künstlichen Daten | Signiertes Archiv, Export und bestätigte Verarbeitung mit passender Versions- und Buildnummer in App Store Connect |
+
+Die folgenden Einträge dokumentieren frühere Fassungen.
+
 ## Antwortvergleich mit den Druckheften · 29. Dezember 2026
 
 [Antwortvergleich](antwortbelege.md) · [Prüfsummen](antwortbelege-c9b5925.json) · [Swift-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52604601904/job/162778974618)

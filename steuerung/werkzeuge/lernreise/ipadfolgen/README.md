@@ -1,18 +1,17 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-[Stand c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-c9b5925.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601346824/job/162767762416)
+[Stand 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-1745ed6.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608460078/job/162792187373)
 
-Das gebundene Inventar enthält 2’054 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
+Das gebundene Inventar enthält 2’056 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
 
 Die bisherigen Gruppen eins bis neun enthalten weiterhin je 24 Bedienungstests. Die 249 historischen Zuordnungen werden unverändert verglichen. Vier Aufgaben betreffen «Hand», «Insel», «Spiel» und «Stern». Damit die Grenze von 24 gewahrt bleibt, erhalten die beiden letzten Gruppen je 14 Bedienungstests und vier native Tests. Gruppe zehn enthält die ersten 14 Einträge von NACHRICHTEN und die Tonproben. Gruppe elf enthält die übrigen zehn, die vier Schreibweisen und die Eröffnungstests. Der Vergleich weist eine Verschiebung auch dann ab, wenn die Gesamtzahl stimmt.
 
-Für den gemeinsamen Stand der Sprach- und Fachhilfen sind der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825) bei GitHub eingereiht. Die zugehörigen Ergebnisse stehen aus. Die Vorlagen sind die Kopien der beiden getrennten Diagnoseabläufe. Vor jedem neuen Start zuerst diese beiden Aufträge prüfen.
-
+Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei 1745ed6. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
 ## Offene Aufträge
 
 [Die Auskunft](../warteliste.py) liest mit der GitHub-CLI die noch offenen iPad-Diagnosen und ihre Jobs. Der Aufruf aus dem Projektordner lautet `python3 -IB steuerung/werkzeuge/lernreise/warteliste.py`. Leere Joblisten, bereits laufende Jobs innerhalb wartender Aufträge und wechselnde Stände werden getrennt behandelt. Der Aufruf startet und beendet keine Aufträge. Vor einem Zusatzlauf den jüngsten Produktstand und die offenen Aufträge vergleichen. Änderungen für eine gemeinsame Diagnose bündeln. Die Auskunft ist keine Freigabe und keine Sperre gegen gleichzeitige Starts.
 
-[Vorlage der Fachgruppen](vorlagen/ipad-c9b5925.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-c9b5925.yml). Diese Dateien sind inaktiv und an c9b5925 und den festen Werkzeugstand gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
+[Vorlage der Fachgruppen](vorlagen/ipad-1745ed6.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-1745ed6.yml). Diese Dateien sind inaktiv und an 1745ed6 und den festen Werkzeugstand gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
 
 ## Warum elf Gruppen
 
@@ -42,7 +41,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" c9b592598ed822718c3f5cb14006d948d3906296
+git -C "$werkzeug" worktree add --detach "$ordner/app" 1745ed62fa5bda15cb2a15aaa77a34c627f2604c
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"

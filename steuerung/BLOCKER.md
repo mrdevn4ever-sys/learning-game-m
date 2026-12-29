@@ -1,5 +1,13 @@
 # Blocker
 
+## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
+
+[Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](../docs/lehrplan/fassungen-1745ed6.md) · [Antwortberichte](../docs/lehrplan/archivvergleich-1745ed6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-1745ed6.json)
+
+Um 20:27 Uhr UTC waren 17 frühere Apple-Diagnosen offen. Fünf Jobs liefen, 21 warteten und vier Aufträge hatten noch keine Jobs. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei c9b5925. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
+
+Die vier Pflichtprüfungen auf main bleiben bestehen. Die [drei früheren Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre sind durch die getrennten Diagnosen nicht aufgehoben. Es fehlen die unabhängige Bewertung einschliesslich Bildschirm, Handschrift, Barrierefreiheit und Rechte sowie eine bestätigte Signierumgebung mit App-Store-Connect-Zugang und einem von Apple verarbeiteten internen Build. Keine Verteilung oder Veröffentlichung.
+
 ## Antwortvergleich mit den Druckheften · 29. Dezember 2026
 
 [Antwortvergleich](../docs/lehrplan/antwortbelege.md) · [iPad-Befunde](../docs/lehrplan/geraetecheck.md)

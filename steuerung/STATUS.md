@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Acht präzisierte Aufgaben und frühere Lernberichte · 29. Dezember 2026
+
+[Produkt 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Änderungen](../docs/lehrplan/fassungen-1745ed6.md) · [Antwortberichte](../docs/lehrplan/archivvergleich-1745ed6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-1745ed6.json)
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608155765/job/162791158579) bestand mit 2’056 Swift-Tests in 195 Gruppen. Die neue Musikfrage und die bisherige Fassung werden gemeinsam gespeichert und aus der Ablage geladen. Für acht bearbeitete Aufgaben prüfen 24 Fälle die drei Fassungen beim Wechsel vom Auftrag zur Frage und zurück. Die [Heftprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608460078/job/162792187373) umfasst 60 Hefte und 7’025 Gegenproben. Die 43’554 synthetischen Fälle ergaben für frühere Versuche dieselbe Prüfsumme wie vor den Änderungen. Neue Antworten und Hilfen unterscheiden sich bei genau 14 kantonalen Einträgen. Aufgabencodes und Lösungen sind unverändert.
+
+Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei c9b5925. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
+
 ## Antwortvergleich mit den Druckheften · 29. Dezember 2026
 
 [Antwortvergleich](../docs/lehrplan/antwortbelege.md) · [Prüfsummen](../docs/lehrplan/antwortbelege-c9b5925.json) · [Swift-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52604601904/job/162778974618)
