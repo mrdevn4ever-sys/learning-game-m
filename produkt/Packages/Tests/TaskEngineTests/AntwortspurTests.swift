@@ -3,6 +3,50 @@ import Testing
 @testable import TaskEngine
 
 struct AntwortspurTests {
+    @Test func neueWortformenSindKollisionsfreiUndNurImEigenenAuftragGueltig() throws {
+        var anzahl = 0
+        for (id, zusatz) in Antwortspur.wortvergleich {
+            let v = try #require(Antwortspur.vorgaben[id])
+            let f = try #require(Freifrage.finden(id))
+            #expect(v.art == .wort && v.passend.first == zusatz.ziel)
+            let bisher = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
+            var gesehen = Set(bisher.compactMap { Freifrage.norm($0, .wort) })
+            for wort in zusatz.formen {
+                let norm = try #require(Freifrage.norm(wort, .wort))
+                let neu = gesehen.insert(norm).inserted
+                #expect(neu)
+                #expect(f.prüfen("  " + wort.uppercased() + "!") == f.prüfen(zusatz.ziel))
+                #expect(f.prüfen("nicht " + wort) == .offen)
+                #expect(f.prüfen(wort + " oder etwas anderes") == .offen)
+                #expect(!Antwortspur.weitereForm(norm, für: "deutsch-1-laute-zusatz"))
+                anzahl += 1
+            }
+        }
+        #expect(Antwortspur.wortvergleich.count == 11 && anzahl == 32)
+    }
+
+    @Test func neueFormenHinterlassenNurDenBisherigenBefund() throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        for (id, zusatz) in Antwortspur.wortvergleich {
+            let f = try #require(Freifrage.finden(id))
+            guard case .erkannt(let muster) = f.prüfen(zusatz.ziel) else {
+                Issue.record("Grundform fehlt bei \(id)")
+                continue
+            }
+            let vorher = try encoder.encode(Freiheft.Schritt.abgeben(muster))
+            for form in zusatz.formen {
+                guard case .erkannt(let wert) = f.prüfen(form), wert.passt else {
+                    Issue.record("Wortform fehlt bei \(id)")
+                    continue
+                }
+                let nachher = try encoder.encode(Freiheft.Schritt.abgeben(wert))
+                #expect(nachher == vorher)
+                #expect(f.schreibvergleich(form) == nil)
+            }
+        }
+    }
+
     @Test func jedeAbweichendeZahlMitGegenprobeUndJedeLoesungOhne() {
         var geprüft = 0
         var ziele = 0

@@ -46,8 +46,28 @@ public struct Antwortspur: Sendable {
 
     static let vorgaben = lesen(Data(inhalt.utf8))
 
+    // Ergänzungen aus dem zweiten Wortvergleich. Eine Türe ist hier ein
+    // Ersatzteil. Die Form darf weder bei anderen Fragen noch bei einer
+    // geänderten Musterlösung oder einer exakten Abschrift durchrutschen.
+    static let wortvergleich: [String: (ziel: String, formen: [String])] = [
+        "englisch-5-help-zusatz": ("links", ["linkswärts", "linkswaerts"]),
+        "nmg-1-pflanze-v1": ("Mittag", ["um die Mittagszeit", "Mittagszeit"]),
+        "nmg-2-karte-v1": ("Brunnen", ["an dem Brunnen"]),
+        "nmg-4-vergleich-v2": ("Flügellänge", ["Länge eines Flügels", "die Länge eines Flügels", "Laenge eines Fluegels", "die Laenge eines Fluegels"]),
+        "nmg-4-richtung-v1": ("Süden", ["gen Süden", "gen Sueden"]),
+        "bne-3-platz-v1": ("Bänke", ["Sitzbänke", "die Sitzbänke", "Sitzbaenke", "die Sitzbaenke"]),
+        "bne-4-reparatur-v1": ("Tür", ["Türe", "die Türe", "eine Türe", "Tuere", "die Tuere", "eine Tuere", "Autotüre", "die Autotüre", "eine Autotüre", "Autotuere", "die Autotuere", "eine Autotuere"]),
+        "gestalten-1-linie-v1": ("gerade", ["linealgerade"]),
+        "gestalten-2-spur-v1": ("Herz", ["das Herz"]),
+        "technik-1-rollen-v1": ("Stern", ["der Stern"]),
+        "sport-5-orientierung-v1": ("unten", ["abwärts", "abwaerts"]),
+    ]
+
     static func weitereForm(_ norm: String, für id: String) -> Bool {
-        vorgaben[id]?.weitere.contains { Freifrage.norm($0, .wort) == norm } == true
+        guard let v = vorgaben[id], v.art == .wort else { return false }
+        if v.weitere.contains(where: { Freifrage.norm($0, .wort) == norm }) { return true }
+        guard let zusatz = wortvergleich[id], v.passend.first == zusatz.ziel else { return false }
+        return zusatz.formen.contains { Freifrage.norm($0, .wort) == norm }
     }
 
     static func formfrage(_ norm: String, für id: String) -> String? {

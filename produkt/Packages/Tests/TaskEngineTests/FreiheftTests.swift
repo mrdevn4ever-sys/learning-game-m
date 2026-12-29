@@ -3,6 +3,53 @@ import Testing
 @testable import TaskEngine
 
 struct FreiheftTests {
+    @Test func sprachtonNurAufOffenemSprachblattMitBelegUndWiederholung() throws {
+        let daten = try JSONEncoder().encode(Freiheft.Schritt.sprachfrageHörenV1)
+        let anfrage = try JSONDecoder().decode(Freiheft.Schritt.self, from: daten)
+        #expect(anfrage == .sprachfrageHörenV1)
+        var aufträge = Set<String>()
+        var durchgänge = 0
+        for f in Freifrage.alle.values {
+            for ort in Reisekanton.allCases where ort.fächer(stufe: f.klasse).contains(f.fach) {
+                var h = Freiheft()
+                let id = h.nächste(f.id, ort: ort)
+                let erlaubt = f.fach == .englisch || f.fach == .franzoesisch
+                func anwenden(_ s: Freiheft.Schritt) -> Bool {
+                    h.anwenden(id, s, ort: ort, klasse: f.klasse, zeit: 10)
+                }
+                #expect(anwenden(anfrage) == false)
+                try #require(anwenden(.beginnen) == true)
+                let vorher = h
+                let ton = anwenden(anfrage)
+                #expect(ton == erlaubt)
+                if !erlaubt {
+                    #expect(h == vorher)
+                    continue
+                }
+                durchgänge += 1
+                aufträge.insert(f.id)
+                #expect(anwenden(anfrage) == false)
+                #expect(anwenden(.frageHören) == false)
+                let v = try #require(Antwortspur.vorgaben[f.id])
+                guard case .erkannt(let wert) = f.prüfen(v.passend[0]) else {
+                    Issue.record("Antwort fehlt")
+                    continue
+                }
+                try #require(anwenden(.abgeben(wert)) == true)
+                let b = try #require(h.letztes(f.id, ort: ort))
+                let a = try #require(b.abgaben.first)
+                #expect(a.vorlesen && !a.ohneHilfe && a.hilfen == 0)
+                #expect(b.fertig && b.üben && a.beschreibung.contains("Vorlesen angefragt"))
+                #expect(anwenden(anfrage) == false)
+                let neu = h.nächste(f.id, ort: ort)
+                let beginn = h.anwenden(neu, .beginnen, ort: ort, klasse: f.klasse, zeit: 12)
+                #expect(beginn && h.blätter.last?.vorlesen == false)
+                #expect(anwenden(anfrage) == false)
+            }
+        }
+        #expect(aufträge.count == 17 && durchgänge > 17)
+    }
+
     private let ziel = "mathematik-1-paare-zusatz"
 
     @Test func alleFragenOeffnenFehlerKorrigierenVergleichenUndWiederholen() throws {

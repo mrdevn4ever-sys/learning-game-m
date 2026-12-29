@@ -3,6 +3,180 @@ import Testing
 @testable import TaskEngine
 
 struct FreifrageTests {
+    // Drei getrennte Durchgänge mit Aufgabentext und Eingabeformat.
+    // Die Gegenprobe prüft auch, wo Inhalt und Abschrift auseinanderfallen.
+    private let wortpaare: [(String, String, String)] = [
+        ("deutsch-1-laute-zusatz", "F", "V"),
+        ("deutsch-2-nomen-zusatz", "Bäume", "bäume"),
+        ("deutsch-2-ablauf-v1", "schält", "schälen"),
+        ("deutsch-3-verb-v1", "baut", "bauen"),
+        ("deutsch-3-perspektive-v1", "Ich", "Wir"),
+        ("deutsch-3-wortbau-v1", "Lampe", "Tasche"),
+        ("deutsch-4-hinweis-v1", "blau", "gelb"),
+        ("deutsch-4-zeit-v1", "lief", "läuft"),
+        ("deutsch-5-bezug-v1", "Wir warten, weil der Bus Verspätung hat.", "Wir warten weil der Bus Verspätung hat."),
+        ("deutsch-6-quellen-zusatz", "Musikzimmer", "Aula"),
+        ("deutsch-6-sicht-v1", "Vermutlich", "vermutlich"),
+        ("englisch-3-farbe-v1", "grün", "grünen"),
+        ("englisch-3-gruss-v1", "Good evening", "Good night"),
+        ("englisch-4-lage-v1", "hinter", "vor"),
+        ("englisch-5-help-zusatz", "links", "rechts"),
+        ("englisch-5-days-zusatz", "Mittwoch", "Mittwochs"),
+        ("englisch-6-ausnahme-v1", "Freitag", "Donnerstag"),
+        ("englisch-6-zeitfolge-v1", "washed", "wash"),
+        ("franzoesisch-3-gruss-v1", "Schwester", "Cousine"),
+        ("franzoesisch-3-animaux-zusatz", "Katze", "Katzen"),
+        ("franzoesisch-4-gout-zusatz", "Äpfel", "Bananen"),
+        ("franzoesisch-4-ecole-zusatz", "crayon", "cahier"),
+        ("franzoesisch-4-semaine-zusatz", "Februar", "November"),
+        ("franzoesisch-5-ville-zusatz", "rechts", "links"),
+        ("franzoesisch-6-verneinung-v1", "Sonntag", "Samstag"),
+        ("franzoesisch-6-meteo-zusatz", "schneit", "schneien"),
+        ("nmg-1-sinn-v1", "Raupe", "Biene"),
+        ("nmg-1-pflanze-v1", "Mittag", "am Abend"),
+        ("nmg-2-karte-v1", "Brunnen", "Schule"),
+        ("nmg-3-beruf-v1", "Bretter", "Brett"),
+        ("nmg-4-vergleich-v2", "Flügellänge", "Flügelbreite"),
+        ("nmg-4-richtung-v1", "Süden", "Osten"),
+        ("nmg-4-gemeinde-v1", "Bibliothek", "Feuerwehr"),
+        ("nmg-5-versuch-v1", "Dienstag", "Di."),
+        ("informatik-1-muster-v2", "rot", "blau"),
+        ("informatik-1-sortieren-v1", "Ring", "Kugel"),
+        ("informatik-1-vertiefung-ton-v1", "läuft", "stoppt"),
+        ("informatik-2-medium-v1", "gelb", "rot"),
+        ("informatik-3-quelle-v2", "Bibliothek", "Nino"),
+        ("informatik-4-pixel-v2", "0101", "1010"),
+        ("informatik-4-verzweigung-v1", "Dreieck", "Kreis"),
+        ("informatik-4-daten-v1", "Wald.txt", "Wald.jpg"),
+        ("informatik-6-schleifen-v1", "RRRKAUU", "RRRKAUUU"),
+        ("bne-1-reden-v1", "Ali", "Lou"),
+        ("bne-1-nochmal-v1", "grün", "blau"),
+        ("bne-2-wunsch-v1", "tanzen", "tanzt"),
+        ("bne-3-verpackung-v1", "Dienstag", "Montag"),
+        ("bne-3-platz-v1", "Bänke", "Bank"),
+        ("bne-4-nachfragen-zusatz", "Linde", "Ahorn"),
+        ("bne-4-wege-v1", "November", "Dezember"),
+        ("bne-4-reparatur-v1", "Tür", "Türen"),
+        ("bne-5-vergleich-v1", "Mohn", "Klee"),
+        ("musik-1-paar-v2", "Flo", "Lu"),
+        ("musik-3-melodie-v1", "SKKS", "SKSK"),
+        ("musik-3-lautstaerke-v1", "leiser", "lauter"),
+        ("musik-4-vertiefung-zeichen-v1", "in der Mitte", "oben"),
+        ("gestalten-1-linie-v1", "gerade", "gebogen"),
+        ("gestalten-2-bildteil-v2", "Eis", "Boot"),
+        ("gestalten-2-spur-v1", "Herz", "Kreis"),
+        ("gestalten-3-vertiefung-spielzeug-v1", "Bank", "Korb"),
+        ("gestalten-4-vertiefung-himmel-v1", "Nacht", "Nebel"),
+        ("gestalten-5-druck-v1", "rechts", "links"),
+        ("technik-1-stoff-v1", "Tim", "Pia"),
+        ("technik-1-rollen-v1", "Stern", "Herz"),
+        ("technik-2-vertiefung-bahn-v1", "links", "rechts"),
+        ("technik-2-faden-v1", "rot", "blau"),
+        ("technik-4-vertiefung-rad-v1", "rechts", "links"),
+        ("technik-4-schnitt-v1", "rechts", "links"),
+        ("sport-1-richtung-v2", "rechts", "links"),
+        ("sport-1-folge-v1", "Klatschen", "Winken"),
+        ("sport-2-signal-v1", "Noa", "Mia"),
+        ("sport-5-taktik-v1", "Birne", "Apfel"),
+        ("sport-5-orientierung-v1", "unten", "oben"),
+    ]
+
+    @Test func alleWortfragenAusDreiGetrenntenDurchgaengen() throws {
+        let erwartet = Set(Freifrage.alle.values.filter { $0.art != .zahl }.map(\.id))
+        #expect(wortpaare.count == 73)
+        #expect(Set(wortpaare.map { $0.0 }) == erwartet)
+        for (id, wort, _) in wortpaare {
+            let f = try #require(Freifrage.finden(id))
+            guard case .erkannt(let b) = f.prüfen(wort), b.passt, f.gültig(b) else {
+                Issue.record("Lösung aus der Gegenlesung fehlt bei \(id)")
+                continue
+            }
+            #expect(f.schreibvergleich(wort) == nil)
+        }
+    }
+
+    @Test func gegenprobenTrennenInhaltUndAbschrift() throws {
+        let feedback: Set<String> = ["deutsch-6-sicht-v1", "englisch-5-days-zusatz", "nmg-5-versuch-v1"]
+        var getroffen = Set<String>()
+        for (id, wort, variante) in wortpaare {
+            let f = try #require(Freifrage.finden(id))
+            if case .erkannt(let b) = f.prüfen(variante), b.passt {
+                getroffen.insert(id)
+                let tipp = try #require(f.schreibvergleich(variante))
+                #expect(tipp.contains("«" + wort + "»"))
+            } else {
+                #expect(f.schreibvergleich(variante) == nil)
+            }
+        }
+        #expect(getroffen == feedback)
+    }
+
+    @Test func nurEinPassenderEintragKannEinenSchreibvergleichAusloesen() throws {
+        let beispiele = [
+            ("informatik-4-daten-v1", "wald.TXT", "Wald.txt"),
+            ("englisch-6-ausnahme-v1", "Fr.", "Freitag"),
+            ("franzoesisch-6-verneinung-v1", "sonntags", "Sonntag"),
+            ("bne-3-verpackung-v1", "am Di.", "Dienstag")
+        ]
+        for (id, form, ziel) in beispiele {
+            let f = try #require(Freifrage.finden(id))
+            let text = try #require(f.schreibvergleich(form))
+            #expect(text.contains(ziel))
+            #expect(!text.contains(form))
+            #expect(f.schreibvergleich(" " + ziel + "\n") == nil)
+            #expect(f.schreibvergleich("nicht " + form) == nil)
+            #expect(f.schreibvergleich(form + " 12345") == nil)
+        }
+    }
+
+    @Test func alleSprachabschnitteGebenGenauDenSichtbarenAuftragWieder() {
+        var sprachen = 0
+        var teile = 0
+        var original = 0
+        for f in Freifrage.alle.values {
+            let abschnitte = f.sprachabschnitte
+            if f.fach != .englisch && f.fach != .franzoesisch {
+                #expect(abschnitte.isEmpty)
+                continue
+            }
+            sprachen += 1
+            teile += abschnitte.count
+            let vorlage = [f.frage, f.präzisierung, f.format].compactMap { $0 }.joined(separator: " ")
+            #expect(abschnitte.map(\.text).joined() == vorlage)
+            #expect(abschnitte.last?.sprache == .deutsch)
+            #expect(abschnitte.contains { $0.sprache == f.fach })
+            for teil in abschnitte {
+                #expect(teil.text.contains { $0.isLetter || $0.isNumber })
+                guard teil.sprache != .deutsch else { continue }
+                original += 1
+                #expect(teil.sprache == f.fach)
+                let zitat = teil.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                #expect(zitat.hasPrefix("«") && zitat.hasSuffix("»"))
+                #expect(f.frage.contains(zitat))
+            }
+        }
+        #expect(sprachen == 17 && teile == 61 && original == 27)
+    }
+
+    @Test func deutscheZitateInSprachaufgabenBehaltenDieDeutscheStimme() {
+        let deutsch: Set<String> = ["die … Kiste", "Guten Abend", "Der Schlüssel liegt … der Uhr.",
+            "Das ist Lous …", "es sind noch da", "Nach der Post biege ich nach … ab.",
+            "Ich schliesse das Fenster", "Ich schliesse das Fenster, weil es …"]
+        var gefunden = Set<String>()
+        for f in Freifrage.alle.values where !f.sprachabschnitte.isEmpty {
+            let zitate = f.frage.components(separatedBy: "«").dropFirst().map {
+                $0.components(separatedBy: "»")[0]
+            }
+            for zitat in zitate {
+                let erwartet: Reisefach = deutsch.contains(zitat) ? .deutsch : f.fach
+                if erwartet == .deutsch { gefunden.insert(zitat) }
+                let teile = f.sprachabschnitte.filter { $0.text.contains("«" + zitat + "»") }
+                #expect(teile.count == 1 && teile.first?.sprache == erwartet)
+            }
+        }
+        #expect(gefunden == deutsch)
+    }
+
     @Test func farbeStandUndLiftHabenAlleBenoetigtenAngaben() throws {
         let schild = try #require(Freifrage.finden("technik-1-stoff-v1"))
         let lift = try #require(Freifrage.finden("gestalten-5-vertiefung-film-v1"))

@@ -50,6 +50,69 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
     public var vergleich: String { daten.vergleich }
     public var auflösung: String { "Ein passender Eintrag ist «" + daten.passend[0] + "». " + daten.grund }
 
+    /// Auf dem Blatt steht auch Deutsch in Anführungszeichen. Nur die
+    /// redaktionell benannten Stellen erhalten die Stimme der Fremdsprache.
+    private static let originalton: [String: [String]] = [
+        "englisch-3-farbe-v1": ["«Find the green box.»"],
+        "englisch-3-gruss-v1": ["«Good»"],
+        "englisch-4-zahl-v1": ["«We need sixteen stickers and six cards.»", "«Stickers»"],
+        "englisch-4-lage-v1": ["«The key is behind the clock.»"],
+        "englisch-5-help-zusatz": ["«Go straight to the tree, then turn left.»"],
+        "englisch-5-days-zusatz": ["«Choir on Wednesday at half past six in the evening.»"],
+        "englisch-6-ausnahme-v1": ["«The library closes at five every school day except Friday. On Friday it closes at three.»"],
+        "englisch-6-zeitfolge-v1": ["«Before we opened the box, we washed our hands. Then we painted the lid.»"],
+        "franzoesisch-3-gruss-v1": ["«Voici ma sœur.»"],
+        "franzoesisch-3-animaux-zusatz": ["«Dessine un chat blanc.»", "«Dessine»", "«blanc»"],
+        "franzoesisch-4-gout-zusatz": ["«J’aime les pommes, mais je n’aime pas les bananes.»", "«Mais»"],
+        "franzoesisch-4-ecole-zusatz": ["«Prends ton crayon, puis ouvre ton cahier.»", "«Puis»"],
+        "franzoesisch-4-semaine-zusatz": ["«novembre»", "«février»"],
+        "franzoesisch-5-menge-v1": ["«Il reste dix-sept cartes et sept enveloppes.»", "«Il reste»", "«Enveloppes»"],
+        "franzoesisch-5-ville-zusatz": ["«Va tout droit. Après la poste, tourne à droite.»", "«La poste»"],
+        "franzoesisch-6-verneinung-v1": ["«Nous ne jouons pas samedi. Nous jouons dimanche matin.»"],
+        "franzoesisch-6-meteo-zusatz": ["«Je ferme la fenêtre parce qu’il neige.»", "«Je ferme la fenêtre»"],
+    ]
+
+    public var sprachabschnitte: [Transferaufgabe.Sprechstück] {
+        guard fach == .englisch || fach == .franzoesisch, let zitate = Self.originalton[id] else { return [] }
+        var rest = frage[...]
+        var teile = [Transferaufgabe.Sprechstück]()
+        for zitat in zitate {
+            guard let ort = rest.range(of: zitat) else { return [] }
+            let davor = String(rest[..<ort.lowerBound])
+            if davor.contains(where: { $0.isLetter || $0.isNumber }) {
+                teile.append(.init(text: davor, sprache: .deutsch))
+                teile.append(.init(text: String(rest[ort]), sprache: fach))
+            } else {
+                // Ein Leerzeichen zwischen zwei Zitaten erhält keine eigene Taste.
+                teile.append(.init(text: davor + String(rest[ort]), sprache: fach))
+            }
+            rest = rest[ort.upperBound...]
+        }
+        // Das Eingabeformat gehört zur Frage. Hinweise, Antworten,
+        // Lösung und selbst geschriebene Texte bleiben ausgeschlossen.
+        let ende = ([String(rest)] + [präzisierung, format].compactMap { $0 }).joined(separator: " ")
+        teile.append(.init(text: ende, sprache: .deutsch))
+        return teile
+    }
+
+    /// Nur für bestätigte inhaltliche Treffer. Der Hinweis zitiert nie
+    /// eine Eingabe und ändert den vorhandenen Befund im Journal nicht.
+    public func schreibvergleich(_ roh: String) -> String? {
+        guard art == .wort, case .erkannt(let b) = prüfen(roh), b.passt,
+              let ziel = daten.passend.first,
+              roh.trimmingCharacters(in: .whitespacesAndNewlines) != ziel else { return nil }
+        switch id {
+        case "deutsch-6-sicht-v1":
+            return "Du hast das Signalwort gefunden. Es beginnt hier einen Satz. Schreib beim Abschreiben das V in «Vermutlich» gross."
+        case "englisch-5-days-zusatz", "englisch-6-ausnahme-v1",
+             "franzoesisch-6-verneinung-v1", "nmg-5-versuch-v1", "bne-3-verpackung-v1":
+            return "Der Tag stimmt. Schreib «" + ziel + "» ganz aus und beginne mit einem grossen Buchstaben."
+        case "informatik-4-daten-v1":
+            return "Die Textdatei stimmt. Schau beim Abschreiben auch auf die grossen und kleinen Buchstaben und den Punkt in «Wald.txt»."
+        default: return nil
+        }
+    }
+
     /// Bei einer Zahl gibt es keine Einheitenumwandlung. «3 m» ist darum
     /// kein überprüfter Gegenbeleg zu 3. Die genaue Schreibweise von
     /// Lernwörtern wird nur dann verlangt, wenn der Auftrag das vorsieht.

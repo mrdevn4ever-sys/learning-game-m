@@ -25,6 +25,7 @@ public struct Freiheft: Sendable, Equatable {
         case beginnen
         case hilfe(Int)
         case frageHören
+        case sprachfrageHörenV1
         case formhinweisV1
         case formhilfeV1
         case rückfrageV1(Klärung.Schritt)
@@ -260,6 +261,9 @@ public struct Freiheft: Sendable, Equatable {
             // eines alten Journals darf nicht vom heutigen Katalog abhängen.
             guard !b.fertig, !b.formhilfe else { return false }
             b.formhilfe = true
+        case .sprachfrageHörenV1:
+            guard !b.fertig, !b.vorlesen, !f.sprachabschnitte.isEmpty else { return false }
+            b.vorlesen = true
         case .frageHören:
             guard !b.fertig, !b.vorlesen, f.fach != .englisch, f.fach != .franzoesisch else { return false }
             b.vorlesen = true
