@@ -99,14 +99,21 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
     /// eine Eingabe und ändert den vorhandenen Befund im Journal nicht.
     public func schreibvergleich(_ roh: String) -> String? {
         guard art == .wort, case .erkannt(let b) = prüfen(roh), b.passt,
-              let ziel = daten.passend.first,
-              roh.trimmingCharacters(in: .whitespacesAndNewlines) != ziel else { return nil }
+              let ziel = daten.passend.first else { return nil }
+        var form = roh.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let z = form.last, ".!?".contains(z) { form.removeLast() }
+        form = form.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard form != ziel else { return nil }
         switch id {
         case "deutsch-6-sicht-v1":
             return "Du hast das Signalwort gefunden. Es beginnt hier einen Satz. Schreib beim Abschreiben das V in «Vermutlich» gross."
         case "englisch-5-days-zusatz", "englisch-6-ausnahme-v1",
              "franzoesisch-6-verneinung-v1", "nmg-5-versuch-v1", "bne-3-verpackung-v1":
-            return "Der Tag stimmt. Schreib «" + ziel + "» ganz aus und beginne mit einem grossen Buchstaben."
+            let ohneAm = form.hasPrefix("am ") || form.hasPrefix("Am ") ? String(form.dropFirst(3)) : form
+            if ohneAm == ziel { return nil }
+            if id == "franzoesisch-6-verneinung-v1" &&
+                ["Sonntagmorgen", "Sonntagvormittag"].contains(ohneAm) { return nil }
+            return "Der Tag stimmt. Im Kalender steht der einzelne Wochentag so geschrieben · «" + ziel + "»."
         case "informatik-4-daten-v1":
             return "Die Textdatei stimmt. Schau beim Abschreiben auch auf die grossen und kleinen Buchstaben und den Punkt in «Wald.txt»."
         default: return nil

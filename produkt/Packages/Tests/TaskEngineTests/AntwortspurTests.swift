@@ -22,7 +22,7 @@ struct AntwortspurTests {
                 anzahl += 1
             }
         }
-        #expect(Antwortspur.wortvergleich.count == 11 && anzahl == 32)
+        #expect(Antwortspur.wortvergleich.count == 12 && anzahl == 38)
     }
 
     @Test func neueFormenHinterlassenNurDenBisherigenBefund() throws {

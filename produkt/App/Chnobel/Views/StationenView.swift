@@ -716,7 +716,7 @@ private struct Stationsblatt: View {
     @State private var notiz = Lernnotiz()
     @State private var antwort = ""
     @State private var wahl: Int?
-    @State private var unklar = false
+    @State private var unklar: Lernstation.Eingabehinweis?
     @State private var ideeOffen = false
     @State private var frageVertieft = false
     @State private var archivVergleich = false
@@ -976,12 +976,13 @@ private struct Stationsblatt: View {
             }
             .onChange(of: blatt.tipps) { gehe(.hilfe, proxy) }
             .onChange(of: blatt.prüft) {
+                unklar = nil
                 werkzeugOffen = false
                 gehe(blatt.prüft && beleg == nil ? .frage : .start, proxy)
             }
             .onChange(of: blatt.auswahl) {
                 wahl = nil
-                unklar = false
+                unklar = nil
                 gehe(blatt.auswahl ? .auswahl : .frage, proxy)
             }
             .onChange(of: beleg != nil) { gehe(.start, proxy) }
@@ -993,7 +994,7 @@ private struct Stationsblatt: View {
             .onChange(of: ideeOffen) {
                 if phase == .active && !nurSichern && beleg != nil { gehe(ideeOffen ? .idee : .einstieg, proxy) }
             }
-            .onChange(of: unklar) { if unklar { gehe(.unklar, proxy) } }
+            .onChange(of: unklar) { if unklar != nil { gehe(.unklar, proxy) } }
             .onChange(of: zeigen) { if zeigen { gehe(.wechsel, proxy) } }
             .onChange(of: (blatt.material || beleg != nil) && materialOffen) {
                 if materialOffen { gehe(.material, proxy) }
@@ -1152,16 +1153,22 @@ private struct Stationsblatt: View {
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
-                .onChange(of: antwort) { unklar = false }
+                .onChange(of: antwort) { unklar = nil }
                 .accessibilityIdentifier("station-eingabe")
             Button("Antwort prüfen") {
                 schreibt = false
-                if let e = s.lesen(antwort) { anhalten(); senden(.abgeben(e)) }
-                else { unklar = true }
+                switch s.vergleichen(antwort) {
+                case .erkannt(let e):
+                    unklar = nil
+                    anhalten()
+                    senden(.abgeben(e))
+                case .offen(let hinweis): unklar = hinweis
+                }
             }.disabled(antwort.isEmpty).buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("station-pruefen")
-            if unklar {
-                Text("Ich kann diese Eingabe nicht sicher vergleichen. Die Frage bleibt offen. Versuche es noch einmal oder wähle eine Antwort.")
+            if let unklar {
+                Text(unklar.text)
+                    .fixedSize(horizontal: false, vertical: true)
                     .id(Ort.unklar).accessibilityFocused($fokus, equals: .unklar)
                     .accessibilityIdentifier("station-offen")
             }

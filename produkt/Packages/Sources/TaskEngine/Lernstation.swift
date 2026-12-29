@@ -402,7 +402,8 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
         if fremdsprache {
             let gesucht = Self.schreibform(s)
             if let i = antworten.firstIndex(where: { Self.schreibform($0) == gesucht }) { return .wort(i) }
-            return varianten?.contains(where: { Self.schreibform($0) == gesucht }) == true ? .umschreibung : nil
+            if varianten?.contains(where: { Self.schreibform($0) == gesucht }) == true { return .umschreibung }
+            return sprachform(gesucht)
         }
         guard let i = antworten.firstIndex(of: s) else { return kurzeAntwort(s) }
         return .wort(i)

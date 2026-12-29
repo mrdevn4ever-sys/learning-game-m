@@ -53,7 +53,9 @@ public struct Antwortspur: Sendable {
         "englisch-5-help-zusatz": ("links", ["linkswärts", "linkswaerts"]),
         "nmg-1-pflanze-v1": ("Mittag", ["um die Mittagszeit", "Mittagszeit"]),
         "nmg-2-karte-v1": ("Brunnen", ["an dem Brunnen"]),
-        "nmg-4-vergleich-v2": ("Flügellänge", ["Länge eines Flügels", "die Länge eines Flügels", "Laenge eines Fluegels", "die Laenge eines Fluegels"]),
+        "nmg-4-vergleich-v2": ("Flügellänge", ["Länge eines Flügels", "die Länge eines Flügels", "Laenge eines Fluegels", "die Laenge eines Fluegels",
+            "die Länge der beiden Flügel", "die Länge beider Flügel", "die Laenge der beiden Fluegel", "die Laenge beider Fluegel"]),
+        "franzoesisch-6-verneinung-v1": ("Sonntag", ["Sonntagvormittag", "am Sonntagvormittag"]),
         "nmg-4-richtung-v1": ("Süden", ["gen Süden", "gen Sueden"]),
         "bne-3-platz-v1": ("Bänke", ["Sitzbänke", "die Sitzbänke", "Sitzbaenke", "die Sitzbaenke"]),
         "bne-4-reparatur-v1": ("Tür", ["Türe", "die Türe", "eine Türe", "Tuere", "die Tuere", "eine Tuere", "Autotüre", "die Autotüre", "eine Autotüre", "Autotuere", "die Autotuere", "eine Autotuere"]),
@@ -66,6 +68,8 @@ public struct Antwortspur: Sendable {
     static func weitereForm(_ norm: String, für id: String) -> Bool {
         guard let v = vorgaben[id], v.art == .wort else { return false }
         if v.weitere.contains(where: { Freifrage.norm($0, .wort) == norm }) { return true }
+        if id == "franzoesisch-6-verneinung-v1", v.passend.first == "Sonntag", norm == "am so" { return true }
+        if id == "nmg-5-versuch-v1", v.passend.first == "Dienstag", norm == "am di" { return true }
         guard let zusatz = wortvergleich[id], v.passend.first == zusatz.ziel else { return false }
         return zusatz.formen.contains { Freifrage.norm($0, .wort) == norm }
     }
@@ -116,9 +120,13 @@ public struct Antwortspur: Sendable {
     ]
 
     static func frageZumVergleich(_ text: String, für id: String) -> String? {
-        guard let v = vorgaben[id], v.art != .zahl, let probe = nachsehen[id],
-              let norm = Freifrage.norm(text, v.art),
-              Freifrage.norm(probe.eingabe, v.art) == norm else { return nil }
+        guard let v = vorgaben[id], v.art != .zahl, let norm = Freifrage.norm(text, v.art) else { return nil }
+        if id == "sport-5-taktik-v1", v.passend.first == "Birne",
+           v.frage.contains("Die Linie zu Kiwi ist gesperrt."),
+           ["kiwi", "feld kiwi", "bei kiwi", "das feld kiwi"].contains(norm) {
+            return "Bei Kiwi ist Platz zum Fangen. Fahre die Linie dorthin nach. Hat der Ball auch einen freien Weg?"
+        }
+        guard let probe = nachsehen[id], Freifrage.norm(probe.eingabe, v.art) == norm else { return nil }
         return probe.impuls
     }
 
