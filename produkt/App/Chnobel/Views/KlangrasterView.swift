@@ -245,13 +245,18 @@ struct KlangrasterView: View {
 
     @ViewBuilder private var abgeben: some View {
         if r.gestaltet {
-            Text("Ändere mindestens ein Feld. Deine neue Folge ersetzt beim Speichern eine frühere Variante. Sie wird nicht bewertet.")
+            Text("Deine Variante soll anders als die Vorlage klingen. Sie ersetzt beim Speichern eine frühere Variante. Sie wird nicht bewertet.")
+            if r.folge != nil {
+                if r.folge == r.variante { Text("Diese Variante ist schon gespeichert.") }
+                else if !r.alsVariante { Text("Das ist die Vorlage. Ändere mindestens einen Platz.") }
+                else if !r.verändert { Text("Dein Nachbau klingt schon anders als die Vorlage. Du kannst ihn als eigene Variante speichern.") }
+            }
             if let impuls = r.gestaltung(code)?.auftrag {
                 Text(impuls).font(.headline).accessibilityIdentifier("klang-impuls")
                 Button("Hinweis zur Variante hören") { lesen(impuls) }
             }
             Button("Variante speichern") { senden(.behalten) }
-                .disabled(!r.verändert).accessibilityIdentifier("klang-behalten")
+                .disabled(!r.alsVariante).accessibilityIdentifier("klang-behalten")
         } else {
             Button("Mit der Vorlage vergleichen") { senden(.prüfen) }
                 .disabled(r.folge == nil).accessibilityIdentifier("klang-pruefen")

@@ -130,4 +130,23 @@ struct KlangblickTests {
             #expect(b.vorlesetext(.auftrag)?.contains(art.text) == true)
         }
     }
+
+    @Test func misslungenerNachbauKannGenauDieGesuchteVarianteSein() throws {
+        var r = try gebaut("EC-DFFGE")
+        try #require(r.anwenden(.verbessern, hilfen: 0) == true)
+        try #require(r.anwenden(.legen(1, .g), hilfen: 0) == true)
+        try #require(r.anwenden(.prüfen, hilfen: 0) == true)
+        let zuvor = r.letzter
+        try #require(r.anwenden(.abwandeln, hilfen: 0) == true)
+        #expect(!r.verändert && r.alsVariante)
+        #expect(r.gestaltung("MU.4.B.1.2b")?.auftrag?.contains("Nur der zweite") == true)
+        try #require(r.anwenden(.behalten, hilfen: 0) == true)
+        #expect(r.variante == folge("EG-DFFGE") && r.letzter == zuvor)
+        try #require(r.anwenden(.abwandeln, hilfen: 0) == true)
+        #expect(!r.alsVariante)
+        try #require(r.anwenden(.legen(1, .c), hilfen: 0) == true)
+        #expect(!r.alsVariante)
+        try #require(r.anwenden(.behalten, hilfen: 0) == true)
+        #expect(r.variante == folge("EC-DFFGE"))
+    }
 }

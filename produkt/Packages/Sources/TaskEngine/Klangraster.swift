@@ -78,6 +78,11 @@ public struct Klangraster: Equatable, Sendable {
         return werte.count == 8 && werte.contains(where: { $0 != .pause }) ? werte : nil
     }
     public var verändert: Bool { folge != nil && folge != letzter?.felder }
+    /// Auch ein zuvor ungenauer Nachbau kann die gewünschte freie Fassung sein.
+    public var alsVariante: Bool {
+        guard gestaltet, let folge else { return false }
+        return folge != ziel && folge != variante
+    }
     public enum Lesestelle: Hashable, Sendable { case wahl, eingabe, vergleich, variante }
 
     /// Ein anderer Ton innerhalb der Bearbeitung soll die Auswahl nicht verschieben.
@@ -152,7 +157,9 @@ public struct Klangraster: Equatable, Sendable {
         case .abwandeln where !bearbeitet && letzter != nil:
             bearbeitet = true
             gestaltet = true
-        case .behalten where gestaltet && verändert:
+        // Bisher gültige Journalfolgen bleiben auch dann lesbar, wenn die
+        // alte Oberfläche eine Änderung zurück zur Vorlage gespeichert hat.
+        case .behalten where gestaltet && (verändert || alsVariante):
             variante = folge
             zurück()
         case .verwerfen where bearbeitet && letzter != nil:

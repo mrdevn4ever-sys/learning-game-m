@@ -630,6 +630,14 @@ private struct Stationsblatt: View {
                 if phase == .background { neuerEntwurf() }
             }
         }
+        .task(id: klanglauf) {
+            guard let lauf = klanglauf else { return }
+            await ton.bisTonende()
+            guard !Task.isCancelled, lauf == klanglauf else { return }
+            klanglauf = nil
+            meldung = ""
+            rasterSpur = nil
+        }
         .onDisappear { anhalten(); neuerEntwurf() }
     }
 
@@ -758,14 +766,6 @@ private struct Stationsblatt: View {
             .onChange(of: phase) { if phase != .active { anhalten() } }
             .onChange(of: nurSichern) {
                 if nurSichern { anhalten(); gehe(.start, proxy) }
-            }
-            .task(id: klanglauf) {
-                guard let lauf = klanglauf else { return }
-                await ton.bisTonende()
-                guard !Task.isCancelled, lauf == klanglauf else { return }
-                klanglauf = nil
-                meldung = ""
-                rasterSpur = nil
             }
             .onChange(of: blatt.stimme.nummer) { if !nurSichern { starteTon() } }
             .onChange(of: werkzeugOffen) {
@@ -1215,7 +1215,8 @@ extension Stationsblatt {
         ton.spielen({ frage.klang(zweite: zweite) }, gestartet: {
             guard darfVergleichen else { return }
             klanglauf = UUID()
-            meldung = zweite ? "Zweite Folge läuft." : "Erste Folge läuft."
+            let teil = frage.teil == 1 ? "Erste Hälfte" : "Zweite Hälfte"
+            meldung = teil + (zweite ? " · Zweite Folge läuft." : " · Erste Folge läuft.")
         }, fehlt: { meldung = "Der Ton fehlt. Öffne die Zeichen zum Vergleichen." })
     }
 
@@ -1272,7 +1273,10 @@ extension Stationsblatt {
         anhalten()
         guard let id = fach == .deutsch ? stimmenID : zielspracheID else { meldung = "Keine passende Stimme"; return }
         meldung = "Bereite den Ton vor …"
-        ton.sprich(text, stimmenID: id, gestartet: { meldung = "Ton gestartet" }, fehlt: { meldung = "Ton fehlt" })
+        ton.sprich(text, stimmenID: id, gestartet: {
+            klanglauf = UUID()
+            meldung = "Ton gestartet"
+        }, fehlt: { meldung = "Ton fehlt" })
     }
 
     fileprivate func hören(_ ziel: Stationsstimme.Ziel) -> some View {
@@ -1305,6 +1309,7 @@ extension Stationsblatt {
         guard geplant == nr, phase == .active else { return }
         geplant = nil
         meldung = status.text
+        if status == .gestartet { klanglauf = UUID() }
         senden(.rückmeldung(nr, status))
     }
 

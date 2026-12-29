@@ -1806,7 +1806,16 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [antwort], timeout: 10), .completed)
         XCTAssertTrue(element("klang-spielen-Vorlage", app).isHittable)
         XCTAssertTrue(element("klang-stopp", app).isHittable)
+        let gestartet = meldung.label.contains("gestartet")
         tippe("klang-stopp", app)
+        XCTAssertTrue(meldung.waitForNonExistence(timeout: 4))
+        if gestartet {
+            tippe("klang-spielen-Vorlage", app)
+            let erneut = finde("klang-status", app)
+            let läuft = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'gestartet'"), object: erneut)
+            XCTAssertEqual(XCTWaiter.wait(for: [läuft], timeout: 10), .completed)
+            XCTAssertTrue(erneut.waitForNonExistence(timeout: 12))
+        }
         XCTAssertFalse(element("klang-wahl-A", app).exists)
         tippe("klang-zeichen", app)
         XCTAssertTrue(finde("klang-wahl-A", app).isEnabled)
