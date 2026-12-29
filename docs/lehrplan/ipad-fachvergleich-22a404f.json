@@ -1,0 +1,40 @@
+{
+  "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+  "werkzeuge": "a69ac205d3497d19426e9831af5890f4a7fc6f82",
+  "inventar": "180ffd5d361feb48ea51ae9b0f07d91a992670ce5e8dfac2e8b5404591d3fb02",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574695057/job/162675646012",
+  "alt": [
+    "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565/job/161546726242",
+    "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565/job/161546726584"
+  ],
+  "frühererStand": "ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a",
+  "nurZuordnung": true,
+  "freigabe": false,
+  "verbindung": [
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "altZeile": 2035,
+      "aktuelleGruppe": 1
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "altZeile": 737,
+      "aktuelleGruppe": 8
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+      "altZeile": 943,
+      "aktuelleGruppe": 9
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+      "altZeile": 162,
+      "aktuelleGruppe": 5
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+      "altZeile": 111,
+      "aktuelleGruppe": 2
+    }
+  ]
+}

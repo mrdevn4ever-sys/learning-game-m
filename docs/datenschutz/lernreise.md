@@ -291,3 +291,9 @@ Der Rückweg in der Fragehilfe verwendet die Karten aus dem festen Bestand und i
 «Satz und Bild» ist eine weitere Spielart im bestehenden lokalen Bildheft. Die Sprachwahl gehört zum Spiel. Wie bei einer Wortwahl bleiben Gruppennummer, Profilbezug, getätigte Schritte und bestätigte Wahl im selben lokalen Speicher. Die Ansicht für Erwachsene und der Textbericht verwenden die bestätigten Bildwahlen. Der Vorlesewunsch zur Aufgabe bleibt von der tatsächlichen Wiedergabe getrennt. Eine zusätzlich angehörte Erklärung oder ein Tipp wird nicht als Abspielen der Aufgabe protokolliert.
 
 Die drei frei gelegten Satzteile, ihre Reihenfolge, die Vergleiche und der Zustand der Vorlage werden nur in der geöffneten Ansicht verwendet. Die Schaltfläche zum Hören der eigenen Reihenfolge übergibt dem Vorlesedienst ausschliesslich vorgegebene Satzteile. Beim Verlassen gehen sie zurück in die Auswahl. Weder ein Mikrofon noch eine Übertragung an einen eigenen Server ist vorgesehen. Die Geräteprüfung bleibt offen.
+
+## Bildwirkung, Papierideen und Hausblatt · 29. Dezember 2026
+
+Die noch nicht verglichene Wirkung gehört zur Ansicht. Erst der Vergleich übergibt die Wirkung mit dem bekannten Bildschritt. Die Lupe liest die gesetzten Farben. Das Öffnen, Umblättern und Auflösen der Papierideen bleibt in der Ansicht und ergänzt weder Bericht noch Journal. Keine Aufnahme der Papierarbeit. Aus einem später richtigen Raster lässt sich deshalb keine selbständige Gestaltung ableiten.
+
+Kennungen für den Sprung zum Rechenweg und den Fokus der Skizze gelten lokal für die aktuelle Ansicht. Das Speichern eines Hausblatts kann weiterhin die eigene Zeichnung umfassen. Für die Prüfung sind synthetische Profile und künstliche Striche vorgesehen. Tests zu Sicherung, Löschung, Fokus und Unterbrechung auf dem iPad bleiben offen.

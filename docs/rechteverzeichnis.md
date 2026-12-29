@@ -365,3 +365,7 @@ Die [36 neuen Geschichten](lehrplan/reiseaufgaben.md), Hinweise, Erklärungen un
 ## Satz und Bild · 29. Dezember 2026
 
 Die 288 Beschreibungen in Deutsch, Englisch und Französisch, die Hilfen zum Satzbau und die [acht Übungshefte](lehrplan/satzbilder.md) wurden mit KI für die 48 vorhandenen Motive erstellt. Die Gitarre ist eine Überarbeitung der eigenen Vektorzeichnung. Keine fremden Texte, Musikstücke oder Aufnahmen übernommen. Die Stimmen kommen über den bestehenden Vorlesedienst. Unabhängige Prüfung offen.
+
+## Fensterbilder · 29. Dezember 2026
+
+Die sechs [Papieraufgaben](lehrplan/fensterbilder.md), die Bildbeschreibungen, zusätzlichen Fragen, Lösungen und Raster wurden mit KI für [diesen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) erstellt. Eigene geometrische Anordnungen und die vorhandene Farbpalette. Die Lupe verwendet das Systemsymbol magnifyingglass. Keine Fremdvorlage oder Aufnahme importiert. Die abschliessende Prüfung ist offen.

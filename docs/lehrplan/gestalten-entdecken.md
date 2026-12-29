@@ -19,6 +19,22 @@ Jede Bildstation bietet zusätzlich eine [Kontrasttafel](../../produkt/Packages/
 - Ein exakt passendes Fremdbild bleibt in der Vergleichsprüfung als fremd gekennzeichnet. Die App benötigt dafür keinen Fotoimport. Eine aufgerufene Vorlage bleibt auch nach einer Rücknahme im Verlauf vermerkt.
 - Das Kind gibt an, wie das Bild auf es wirkt und warum es eine Änderung erprobt. Nach einer Bildänderung muss es den Eindruck neu wählen. Stimmen erste und letzte Fassung nach einer Zwischenfassung wieder überein, wird die Rückkehr zum ersten Bild besprochen.
 
+### Eine gemeinsame Seite finden
+
+In der Werkmappe unter **Hell und Dunkel** ein Fenster gestalten und vergleichen. Mit der Lupe die gemeinsame Seite zeigen. Unter **Auf Papier weiterprobieren** gibt es [sechs Bilder zum Zeichnen oder Zeigen](fensterbilder.md). Jede Idee bietet einen Tipp, einen Vergleich und eine zweite Frage. Bei einer neuen Idee sind die Hilfen wieder geschlossen.
+
+Die Farbtaste bestimmt die nächste Farbe. Sie ändert den gewählten Eindruck nicht. Ein gefärbtes Feld, das Radieren, eine Rücknahme oder der Aufruf der Vorlage setzt die Auswahl zurück. Der Vergleich ist nur für einen veränderten Entwurf mit mindestens einem bemalten Feld möglich. Nach der Überarbeitung bleibt die Wirkung des ersten Bilds bei diesem Bild stehen.
+
+Bei A1 hell und B2 dunkel kann das Kind B1 oder A2 dazunehmen. Ist das neue Feld dunkel, teilt es eine Seite mit A1. Ist es hell, teilt es eine Seite mit B2. Die Lupe zeigt eine Möglichkeit. Freie Felder, der äussere Rand und reine Eckkontakte ergeben keine Hell-Dunkel-Kante.
+
+### Wo die Papierideen beginnen
+
+Bei nur einer Helligkeit beginnt die Folge mit zwei Nachbarn. Sind schon beide Helligkeiten ohne gemeinsame Seite vorhanden, beginnt sie bei der Ecke. Bei einer bis drei gemeinsamen Seiten folgt ein Winkel, bei vier bis sieben eine Insel, bei acht bis fünfzehn ein Streifenbild und darüber ein Schachbrett. Diese Reihenfolge bietet zu jedem Einstieg alle sechs Beispiele. Wenige Kanten sagen nichts über die Qualität eines Bilds aus.
+
+Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124808) prüfen 1’920 Kombinationen aus zwei belegten Feldern und vier Farben. 192 haben eine gemeinsame Seite mit verschiedener Helligkeit. Bei 36 möglichen Anordnungen von hell und dunkel an einer Ecke führt der Vorschlag zu einem freien Zwischenfeld. Auf allen 64 Bildern mit nur einem belegten Feld ergibt der Tipp eine gemeinsame Seite. Die [Heftprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574695057/job/162675646012) zählt Zeilen und Spalten neu, vergleicht 24 Lagen der sechs Bilder, verändert jede der 96 Zellen einzeln und prüft die 16 Farbwechsel im Schachbrett.
+
+Die Beispiele stammen aus der App. Sie ändern das eigene Raster nicht. Das Öffnen eines Beispiels, das Zeichnen auf Papier und das Gespräch über eine Lösung gehen nicht in eine Leistungsbewertung ein. Die Probe auf dem [iPad](geraetecheck.md) ist offen.
+
 ## Papierbrücke
 
 Jede technische Station bietet zusätzlich eine [Faltprobe](../../produkt/Packages/Sources/TaskEngine/Faltprobe.swift). Für den Tischversuch mit einer erwachsenen Person genügen zwei gleich dicke Bücher, gleiche Papierblätter und ein bis vier leichte Spielkarten. Die Skizze zeigt die Faltung von vorne. Ein Plan ohne reale Probe ist ebenfalls möglich.

@@ -1151,3 +1151,17 @@ Die [15 Prüfpunkte aus dem unterbrochenen Lauf](ipad-vergleich-6afaa79.md) sind
 5. «Satz nachbauen» öffnen. Die vollständige Vorlage darf jetzt auch oberhalb der Übung nicht lesbar sein. Aufdecken, zudecken, zwei Teile vertauschen, vergleichen und das letzte Stück zurücknehmen. Ein zweiter abweichender Versuch öffnet die Liste. Zudecken muss auch diese Liste verbergen. Dann korrigieren und neu mischen. Den Bildbericht vor und nach dem Üben vergleichen.
 
 6. Die drei weiteren [Fehler aus den Fachproben](ipad-bildproben-ff556d5.md) getrennt nachstellen. Bei der Hausaufgabe «Perlen» abspeichern, die App beenden, die Aufgabe öffnen und auf «Weiter» tippen. Die Skizze bei ausgeschalteter Erkennung öffnen und wieder entfernen. Bei «Hell und Dunkel» A1 hellgelb und B1 dunkelblau setzen. Die alte Wirkung muss nach dem zweiten Feld verschwinden. Danach «lebhaft» wählen und im Vergleich prüfen.
+
+## Hell und dunkel, Skizze und Textaufgabe · 22a404f
+
+Den [neuen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) mit synthetischem Bildprofil, grosser Schrift, engem Fenster und im Vollbild verwenden. Die Zuordnung der [fünf Fehler des früheren Laufs](ipad-fachvergleich-22a404f.json) ist vom heutigen Ergebnis getrennt.
+
+1. Bei «Hell und Dunkel» A1 gelb malen und «ruhig» wählen. Die Farbtaste Dunkelblau antippen. Auswahl, Text und VoiceOver müssen «ruhig» melden. B1 malen. Der Vergleich muss bis zur neuen Wahl gesperrt sein. Wirkung wählen, B2 malen, rückgängig machen. B2 ist leer und B1 bleibt dunkelblau. Auch nach der Rücknahme ist keine Wirkung gesetzt.
+
+2. «Lebhaft» wählen und vergleichen. Unter der Lupe die gemeinsame Seite A1/B1 samt Richtung und Farben überprüfen. Eine Papieraufgabe mit dem Winkel öffnen. Tipp, Beispiel und Antwort in dieser Reihenfolge aufdecken. Zur Insel wechseln und die geschlossenen Hilfen prüfen. Am letzten Bild alle 24 gemeinsamen Seiten zählen. Beim Zurückkehren müssen das erste Raster und seine Wirkung erhalten bleiben.
+
+3. «Eine neue Form» als Grund wählen und überarbeiten. Die Palette und dann die Vorlage benutzen. Die Wirkung offen lassen und erneut vergleichen. Die persönliche Wahl, die geöffnete Vorlage und den ersten Vergleich getrennt kontrollieren. Die offenen Papierbeispiele dürfen weder das eigene Raster noch den Bericht ersetzen.
+
+4. Die Skizze bei abgeschalteter Erkennung aufklappen. Vor dem ersten Wischen prüfen, wo die Fläche und der VoiceOver-Fokus liegen. Bei kleinem Fenster in allen vier Bereichen bis an den sichtbaren Rand zeichnen. Mit Finger und Pencil getrennt prüfen. Zuklappen, öffnen, entfernen und das leere Blatt prüfen. Nach dem Wegscrollen und der Rückkehr darf kein verspäteter Fokus springen.
+
+5. Den Rechenweg mit 5 und 4 und einem geöffneten Bild auf das Hausblatt übernehmen. «Textaufgabe fortsetzen» muss direkt erreichbar sein. Speichern, beenden und beim gleichen Bildprofil das Blatt öffnen. Vor dem ersten Wischen den Fokus und die Bedienbarkeit prüfen, dann fortsetzen. Das Bild bleibt sichtbar. Die Antwort erscheint erst nach der eigenen Prüfung. Den Weg auch bei Blattwechsel und nach Unterbrechung während des Ladens beobachten.

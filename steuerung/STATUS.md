@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Hell und Dunkel, Skizzen und gespeicherte Textaufgaben · 29. Dezember 2026
+
+[Stand 22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-22a404f.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835)
+
+Die [Kontrasttafel](../docs/lehrplan/gestalten-entdecken.md) hält eine persönliche Wirkung am sichtbaren Bild fest. Nach dem Vergleich zeigt eine Lupe die geteilten Seiten. Die [sechs Papierideen](../docs/lehrplan/fensterbilder.md) enthalten je einen Tipp, ein Beispiel und eine zweite Frage mit Auflösung. Die [Hausaufgaben](../docs/lehrplan/hausaufgaben.md) springen nach dem Laden zur richtigen Zeile. Die vorbereiteten iPad-Tests verlangen die Erreichbarkeit ohne Hilfsscrollen.
+
+Im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124808) bestanden 2’030 Tests in 195 Gruppen. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574695057/job/162675646012) prüfte 24 Lagen und erkannte alle 96 geänderten Felder in Heftkopien. Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124976) meldete drei Fehler zur historischen Quellbindung. Die [Zuordnung](../docs/lehrplan/ipad-fachvergleich-22a404f.json) der fünf früheren UI-Fehler ist geprüft. Für diesen Stand fehlt der Nachweis ihrer Behebung im Simulator und am Gerät.
+
+Als Nächstes die zehn Apple-Gruppen einschliesslich der fünf betroffenen Wege prüfen. Die früheren Startzeiten und die fehlende Arbeitsspeicherprobe am aktuellen Stand nachmessen. Hilfen, Zugänglichkeit, fachliche Grenzen und Wiederaufnahme in den weiteren Aufgaben vergleichen. Die unabhängige Abnahme und der verarbeitete interne TestFlight-Build bleiben offen.
+
 ## Sätze verstehen, Bilder wählen und nach der Pause zurückkehren · 29. Dezember 2026
 
 [Stand 4090ceb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-4090ceb.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877)
