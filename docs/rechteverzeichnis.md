@@ -317,3 +317,7 @@ Die [64 Aufgaben mit je zwei Ideen, Hilfen und einer weiteren Frage](lehrplan/ja
 ## Fragenhefte für die Klassen 1 bis 6 · 62e75d6
 
 Die [sechs Fragenhefte](lehrplan/lektionswahl.md) nutzen die bisherigen 50 Aussageproben und 340 neu verfasste Aufgabenpaare mit eigenen Situationen, Antworten, Tipps und Begründungen. Die Texte wurden mit KI-Unterstützung für Chnobel erstellt. Die Hefte verwenden die Aufgabentexte des Paketstands. Sie enthalten keine eingesandten Schülerarbeiten und keine externen Aufnahmen. Eine unabhängige Prüfung von Rechten, Aussagen und Eignung der Texte ist offen.
+
+## Rechenpaare und überarbeitete Fragenhefte · 107eff2
+
+Die 108 [Rechenaufgaben](lehrplan/rechenpaare.md), Vergleichszahlen, Hinweise, Rechenwege und Bedientexte in [Lektionswahl.swift](https://github.com/mrdevn4ever-sys/learning-game-m/blob/107eff290d095195b64821282c5d7fe9ddb74286/produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) wurden mit KI-Unterstützung für Chnobel formuliert. Gleiches gilt für die acht überarbeiteten Stellen der Fragenhefte und die Texte zum Umgang mit Entwürfen. Es wurden keine eingesandten Lösungen oder externen Tonaufnahmen verwendet. Rechte und fachliche Eignung sind noch unabhängig zu prüfen.

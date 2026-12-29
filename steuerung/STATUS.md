@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zwei Rechenfragen pro Mathelektion am 29. Dezember 2026
+
+[Produkt 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/107eff290d095195b64821282c5d7fe9ddb74286) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-107eff2.md)
+
+- Die 54 Mathelektionen der Klassen 1 bis 6 enthalten [108 neue Rechenfragen](../docs/lehrplan/rechenpaare.md). Der Vergleich ist für die eingegebene Zahl definiert. Wer sich einen Weg zeigen lässt, bekommt keine richtige Abgabe zugeschrieben. Eine zweite Frage verlangt eine neue Zahl. Beispiele, Tipps und Vergleiche können vorgelesen werden.
+- Die 50 Aussageproben schützen Entwürfe beim Zuklappen und verdecken beim Üben den Titel der Hauptlektion. Bei der Rückkehr nach einem Hilfewunsch steht der passende Hinweis bereit. Die Fragenhefte enthalten acht redaktionelle Korrekturen.
+- [1’881 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495102245/job/162402685536) bestanden. Die [Inhaltskontrolle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495418033/job/162403734576) prüfte die 108 Ergebnisse mit 540 Gegenproben sowie die 390 Heftaufgaben mit 3’510 Gegenproben. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304) wartet.
+
+Als Nächstes die [beiden Zugänge und das Verhalten beim Zuklappen](../docs/lehrplan/geraetecheck.md) am Gerät prüfen und den fachlichen Vergleich weiterer Aufgabentypen fortführen. Die [Blocker](BLOCKER.md) bestehen fort. Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Nummernwahl im Fragenheft und iPad-Rückwege am 29. Dezember 2026
 
 [Produkt 7ed5c46](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ed5c4667486fb4c548b4e154461995b994cee6b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-7ed5c46.md)

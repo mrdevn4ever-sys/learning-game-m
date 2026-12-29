@@ -14,6 +14,16 @@ Jedes Fragenheft enthält einen Weg zu allen Fächern der Klasse. Wähle eine Fr
 
 Die Hefte enthalten die Themen beider Kantone. In der dritten und vierten Klasse gehört Englisch zum Profil Luzern und Französisch zum deutschsprachigen Berner Profil. In der fünften und sechsten Klasse sind beide Sprachen in beiden Profilen verfügbar.
 
+## Noch einmal mit anderen Zahlen
+
+In Mathematik gibt es nach dem Beispiel **Mit neuen Zahlen üben**. Die [108 Rechenfragen mit aufklappbaren Schritten](rechenpaare.md) gehören zu den 54 Mathelektionen. Du findest sie bei «Welche Idee passt?» und bei «Stimmt das?».
+
+1. Tippe die Zahl ein und wähle **Zahl prüfen**. Achte darauf, ob zum Beispiel nach Rappen oder Franken gefragt wird. Auch 0 kann eine Antwort sein.
+2. Passt die Zahl noch nicht, lies den Hinweis. Bei **Meine Zahl ändern** kannst du mit der Löschtaste die letzte Ziffer entfernen. **Einen Schritt anschauen** hilft dir beim Weiterrechnen. **Rechenweg zeigen** öffnet die ganze Erklärung.
+3. Bei **Zweite Rechenfrage** bekommst du eine verwandte Aufgabe. Die Hinweise sind wieder zugeklappt. Du kannst es zuerst selbst versuchen und dir bei Bedarf nochmals helfen lassen.
+
+Nur die Zahl im Ziffernfeld wird verglichen. Dein Text und deine Zeichnung bleiben davon getrennt. Die Rechenfrage gibt keine Note und legt keinen neuen Termin fest.
+
 ## In der App
 
 **Mit den Zifferntasten.** Öffne in der Fragehilfe das **Fragenheft**. Unter **Fragennummer eingeben** kannst du zum Beispiel in der ersten Klasse auf **8** tippen. Die Frage zum Fisch erscheint. Tippe auf die Frage, um sie zu öffnen. Bei einer zweistelligen Nummer kannst du noch eine Ziffer eingeben. Wenn du aus Versehen **89** eingegeben hast, lösche die **9**. Das Heft zeigt wieder Frage 8. Auch die Zahlentasten einer Tastatur und die Löschtaste sind vorgesehen.
@@ -32,11 +42,11 @@ Im Heft bleiben die Antworten A und B an ihrem Platz. In der App kann sich die R
 
 ## Hinweise für Erwachsene
 
-Der [Stand 7ed5c46](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ed5c4667486fb4c548b4e154461995b994cee6b) verbindet die [340 Fragen mit zweitem Versuch](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) und die [50 bestehenden Aussageproben](lektionschecks.md). Die Hefte enthalten die zugehörigen 390 Fragen mit je einem Tipp, einer Begründung und einer Folgeaufgabe mit Beispiel. Weitergehende Vergleiche der Aussageproben bleiben in der App. Die Nummer unter der Aufgabe ist der Suchbegriff für die App.
+Der [Stand 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/107eff290d095195b64821282c5d7fe9ddb74286) verbindet die [340 Fragen mit zweitem Versuch](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) und die [50 bestehenden Aussageproben](lektionschecks.md). Die Hefte enthalten die zugehörigen 390 Fragen mit je einem Tipp, einer Begründung und einer Folgeaufgabe mit Beispiel. Weitergehende Vergleiche der Aussageproben bleiben in der App. Die Nummer unter der Aufgabe ist der Suchbegriff für die App.
 
 - In jedem Kanton stehen 329 neue Fragen und 49 Aussageproben zur Verfügung. Die 378 Einträge je Kanton überschneiden sich weitgehend. Über beide Profile sind es 390 verschiedene Lektionen.
 - Bei der eigenen Angabe «Ich brauche noch einen Schritt» oder «Ich bin unsicher» beginnt die neue Übung in der passenden Lektion und im aktiven Profil mit einem Tipp. Die erste Wahl bleibt bis zum Auflösen unterscheidbar. Das Öffnen der Begründung ohne zweite Abgabe erzeugt keine zweite Antwort.
 - Beim Wechsel zu einem anderen Abschnitt derselben Lektion bleibt der Entwurf für die Folgefrage im Speicher. Die zusätzliche Wahl, der Vergleich und der Entwurf werden weder in die Lektionsangabe noch in den Bericht übernommen. Die getrennte Angabe zur Hauptaufgabe beeinflusst weiterhin die [Wiederholung](lektionschecks.md).
 - Die [Heftprüfung](../../steuerung/werkzeuge/lernreise/heftprobe.py) vergleicht alle 390 Einträge mit beiden Katalogen und verwirft 3’510 absichtlich geänderte Varianten. Die Nummern bleiben in beiden Profilen gleich. Deshalb können in einem Profil einzelne Nummern fehlen.
-- Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385403949) kontrollieren beide Antwortpositionen, den zweiten Versuch, alle 680 neuen Fragetexte, die getrennte Beispielanzeige, den Sprachwechsel und die Zuordnung zu beiden Profilen. In der [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52490304207/job/162386484745) wurden 48 Aufgaben kontrolliert und 144 absichtliche Abweichungen erkannt.
+- Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495102245/job/162402685536) kontrollieren beide Antwortpositionen, den zweiten Versuch, alle 680 neuen Fragetexte, die getrennte Beispielanzeige, den Sprachwechsel und die Zuordnung zu beiden Profilen. In der [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495418033/job/162403734576) wurden 48 Aufgaben kontrolliert und 144 absichtliche Abweichungen erkannt.
 - Offen sind die [Prüfung am Gerät](geraetecheck.md), die fachliche und sprachliche Beurteilung und der vollständige Abgleich mit den Unterrichtszielen beider Kantone. Eine zusätzliche Entscheidungsfrage belegt keine Beherrschung des Themas.

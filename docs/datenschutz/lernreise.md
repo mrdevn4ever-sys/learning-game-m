@@ -209,3 +209,9 @@ Die [Zuordnung](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) en
 ## Nummerntasten im Fragenheft · 7ed5c46
 
 Die [Fach- und Nummernauswahl](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) verarbeitet im geöffneten Heft höchstens zwei Ziffern. Beim Wechsel des Fachs, beim Schliessen der Nummernwahl und beim Verlassen der Ansicht bleibt kein neuer Eintrag im Lernjournal. Die Auswahl enthält keine Benotung. Die Vorlesetaste nutzt eine auf dem Gerät vorhandene Stimme. Wer die gewählte Übung öffnet und seine Arbeit darin speichert, verwendet die bestehenden Speicherwege der Übung. Die [Prüfungen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) decken die Trennung von Wahl und Übung ab. Die Prüfung am Gerät steht aus.
+
+## Zahlen und Hilfe im Fragenheft · 107eff2
+
+Die [Rechenübung](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) verarbeitet höchstens vier Ziffern pro Eingabe, die erste geprüfte Zahl der offenen Aufgabe, den Stand der Hilfe und die zweite Aufgabe im Arbeitsspeicher. Die Auswahl einer Rückfrage vergleicht die eingegebene Zahl mit einer hinterlegten Zahl. Daraus entsteht keine Aussage über eine Fehlerursache oder persönliche Fähigkeit. Der nächste Fall setzt die Eingabe, die erste Abgabe und die Hilfe zurück. Das Ausblenden des Beispiels und das Verlassen der aktiven App entfernen die Zusatzrunde.
+
+Die [Lernansicht](../../produkt/App/Chnobel/Views/LernmaterialView.swift) trennt beide Freitextentwürfe der Aussageprobe vom Ziffernfeld. Beim Zuklappen einer Aussage mit Entwürfen besteht die Wahl zwischen Behalten und Löschen. Beim Wechsel in den Hintergrund bleiben die bisherigen Löschregeln wirksam. Der Bericht nennt den Umfang der Hilfen zur Hauptaufgabe. Die Rechenrunde legt weder Berichtseintrag noch Wiederholungstermin an. Die Prüfung auf dem iPad bleibt offen.

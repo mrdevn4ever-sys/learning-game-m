@@ -1,6 +1,6 @@
 # Hören und weitergeben
 
-[Abnahmestand 7ed5c46](abnahme.md) · [Nachrichten](../../produkt/inhalte/lernreise/sprachmittlung-v1.json) · [Auswahl und Erklärungen](../../produkt/Packages/Sources/TaskEngine/Sprachmittlung.swift) · [Ablauf in der App](../../produkt/App/Chnobel/Views/SprachmittlungView.swift) · [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/SprachmittlungTests.swift)
+[Abnahmestand 107eff2](abnahme.md) · [Nachrichten](../../produkt/inhalte/lernreise/sprachmittlung-v1.json) · [Auswahl und Erklärungen](../../produkt/Packages/Sources/TaskEngine/Sprachmittlung.swift) · [Ablauf in der App](../../produkt/App/Chnobel/Views/SprachmittlungView.swift) · [Pakettests](../../produkt/Packages/Tests/TaskEngineTests/SprachmittlungTests.swift)
 
 ## Bei einer fehlenden Angabe beginnen
 
@@ -14,7 +14,7 @@ Das Kind kann zur eigenen Nachricht zurückkehren oder nach der letzten Angabe e
 
 Es gibt 16 Nachrichten und 36 Angaben. Für jede Angabe prüft der Pakettest acht Belegungen der Antwortpositionen, einen Fehlversuch und die Korrektur. Über alle Angaben zusammen sind es 288 Durchgänge. Jeder Beleg muss im hinterlegten Nachrichtentext stehen. Jede Wahl muss zur zugehörigen Form oder zur bekannten Verwechslung passen. Die erste Beobachtung muss unverändert bleiben. In der zweiten Bestellung lautet die Korrektur «Sorry, I mean fifteen bags». Genau diese Stelle nennt auch der Hinweis.
 
-Die Codes stammen aus dem Chnobel-Register. Die Texte und Erklärungen sind eigene Beispiele. Die [unabhängige Prüfung des Lehrplanbezugs](abnahme.md), die Verständlichkeit der Stimmen, Bedienung und Übertragung auf unbekannte Nachrichten sind offen. [Geräteprüfungen](geraetecheck.md) und [Verteilung der Apple-Fälle](ipadfolgen-7ed5c46.json) sind separat dokumentiert.
+Die Codes stammen aus dem Chnobel-Register. Die Texte und Erklärungen sind eigene Beispiele. Die [unabhängige Prüfung des Lehrplanbezugs](abnahme.md), die Verständlichkeit der Stimmen, Bedienung und Übertragung auf unbekannte Nachrichten sind offen. [Geräteprüfungen](geraetecheck.md) und [Verteilung der Apple-Fälle](ipadfolgen-107eff2.json) sind separat dokumentiert.
 
 ## Wortlaut und bekannte Verwechslungen
 
