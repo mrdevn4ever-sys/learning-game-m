@@ -108,6 +108,7 @@ public struct Jahresmappe: Equatable, Sendable {
         case bestätigen
         case einschätzen(Eindruck)
         case übertragen
+        case wechselhilfe(Int)
         case vergleichen
         case rückblick(Eindruck)
     }
@@ -122,6 +123,7 @@ public struct Jahresmappe: Equatable, Sendable {
         public let beginn: Int64
         public fileprivate(set) var phase = Phase.arbeiten
         public fileprivate(set) var hilfe = 0
+        public fileprivate(set) var wechselhilfe = 0
         public fileprivate(set) var mitgelesen = false
         public fileprivate(set) var ton: Kapitelton.Beleg?
         public fileprivate(set) var weg: Vorgehen?
@@ -205,6 +207,8 @@ public struct Jahresmappe: Equatable, Sendable {
                 } else { s.append("Anderer Auftrag geöffnet · Abstand unklar.") }
             }
             if frühGeübt { s.append("Die zweite Aufgabe wurde vor dem geplanten Termin geöffnet.") }
+            if wechselhilfe == 1 { s.append("Zum zweiten Auftrag wurde ein Tipp geöffnet.") }
+            if wechselhilfe == 2 { s.append("Zum zweiten Auftrag wurden Tipp und Teilschritt geöffnet.") }
             if phase == .vergleichen || phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
             if let rückblick { s.append("Eigene Angabe zur zweiten Aufgabe · " + rückblick.text) }
             s.append("Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.")
@@ -302,6 +306,9 @@ public struct Jahresmappe: Equatable, Sendable {
             }
             b.neuerStart = zeit
             b.phase = .übertragen
+        case (.übertragen, .wechselhilfe(let n)):
+            guard b.nächsterTipp == n else { return false }
+            b.wechselhilfe = n
         case (.übertragen, .vergleichen):
             b.phase = .vergleichen
         case (.vergleichen, .rückblick(let art)):

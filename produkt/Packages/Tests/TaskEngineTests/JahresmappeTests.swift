@@ -404,3 +404,136 @@ extension JahresmappeTests {
         #expect(zweite == 1 && k.beispiel.contains("noch 2 rote"))
     }
 }
+
+extension JahresmappeTests {
+    @Test func zweiterAuftragHatZweiHilfenUndEigenenVergleich() throws {
+        var alle = Set<String>()
+        #expect(Jahreshilfe.karten.count == 64)
+        for a in Jahresauftrag.alle {
+            let k = try #require(Jahreshilfe.karten[a.bezug])
+            for text in [k.tipp, k.schritt, k.vergleich] {
+                #expect(!text.isEmpty && text.count <= 200)
+                #expect(!text.contains(a.probe) && !text.contains(a.beispiel))
+                #expect(![a.tipp, a.schritt, a.wechsel, a.grund].contains(text))
+                alle.insert(text)
+            }
+        }
+        #expect(alle.count == 192)
+    }
+
+    @Test func alleZweitenAuftraegeMitFreiwilligerHilfeInBeidenKantonen() throws {
+        var anzahl = 0
+        for a in Jahresauftrag.alle {
+            let k = try #require(Jahreshilfe.karten[a.bezug])
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                for stufe in 0...2 {
+                    for wahl in 0...1 {
+                        var heft = Lernreise()
+                        if ort != .luzern || a.stufe != 1 { heft.anwenden(.profil(ort, a.stufe), zeit: 99) }
+                        let id = K(ort, a.id, 1)
+                        for s in [S.öffnen, .vorgehen(.planen, nil), .wählen(wahl), .bestätigen, .einschätzen(.passt)] {
+                            tun(&heft, id, s)
+                        }
+                        let alt = try #require(heft.jahresmappe.blätter.last)
+                        #expect(alt.wechselTipps.isEmpty && alt.nächsterTipp == nil && alt.weitererVergleich == nil)
+                        let zeit = 100 + Int64(alt.tage) * tag
+                        tun(&heft, id, .übertragen, zeit)
+                        for i in 0..<stufe { tun(&heft, id, .wechselhilfe(i + 1), zeit) }
+                        let b = try #require(heft.jahresmappe.blätter.last)
+                        #expect(b.wechselTipps == Array([k.tipp, k.schritt].prefix(stufe)))
+                        #expect(b.weitererVergleich == nil && !b.bericht.contains(k.vergleich))
+                        #expect(b.nächsterTipp == (stufe < 2 ? stufe + 1 : nil))
+                        #expect(b.hilfe == 0 && b.wechselhilfe == stufe && b.ergebnis == alt.ergebnis)
+                        #expect(b.abstand == Int64(alt.tage) * tag && b.tage == alt.tage)
+                        tun(&heft, id, .vergleichen, zeit)
+                        let sichtbar = try #require(heft.jahresmappe.blätter.last)
+                        #expect(sichtbar.weitererVergleich == k.vergleich && sichtbar.nächsterTipp == nil)
+                        tun(&heft, id, .rückblick(.passt), zeit)
+                        let ende = try #require(heft.jahresmappe.blätter.last)
+                        #expect(ende.wechselTipps.isEmpty && ende.weitererVergleich == nil)
+                        #expect(ende.bericht.contains("Zum zweiten Auftrag") == (stufe > 0))
+                        #expect(ende.passt == (a.richtig == wahl) && ende.hilfetext == alt.hilfetext)
+                        if a.richtig != wahl { #expect(Jahresvergleich(ende)?.weg == .unterschied) }
+                        else if stufe > 0 { #expect(Jahresvergleich(ende)?.weg == .eigenerVersuch) }
+                        anzahl += 1
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 744)
+    }
+
+    @Test func hilfenNurInDerUebertragungUndNurInReihenfolge() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-mathematik-1-praxis-v1"))
+        let id = K(.luzern, a.id, 1)
+        var h = Lernreise()
+        for s in [S.öffnen, .hilfe(1), .vorgehen(.legen, nil), .wählen(0), .bestätigen, .einschätzen(.passt)] {
+            tun(&h, id, s)
+            abweisen(&h, id, .wechselhilfe(1))
+        }
+        tun(&h, id, .übertragen)
+        for n in [Int.min, -1, 0, 2, 3, Int.max] { abweisen(&h, id, .wechselhilfe(n)) }
+        abweisen(&h, K(.bern, a.id, 1), .wechselhilfe(1))
+        abweisen(&h, K(.luzern, a.id, 2), .wechselhilfe(1))
+        tun(&h, id, .wechselhilfe(1))
+        abweisen(&h, id, .wechselhilfe(1))
+        abweisen(&h, id, .hilfe(2))
+        tun(&h, id, .wechselhilfe(2))
+        abweisen(&h, id, .wechselhilfe(2))
+        abweisen(&h, id, .wechselhilfe(3))
+        tun(&h, id, .vergleichen)
+        abweisen(&h, id, .wechselhilfe(1))
+        tun(&h, id, .rückblick(.offen))
+        tun(&h, K(.luzern, a.id, 2), .öffnen)
+        abweisen(&h, id, .wechselhilfe(2))
+        let b = try #require(h.jahresmappe.blätter.last)
+        #expect(b.wechselhilfe == 0 && b.hilfe == 0 && b.wechselTipps.isEmpty)
+    }
+
+    @Test func frueherZweiterVersuchMitTippVerschiebtKeinenTermin() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-mathematik-1-zug-v1"))
+        let id = K(.luzern, a.id, 1)
+        var h = Lernreise()
+        for s in [S.öffnen, .vorgehen(.legen, nil), .wählen(a.richtig), .bestätigen, .einschätzen(.passt)] {
+            tun(&h, id, s)
+        }
+        let ziel = try #require(h.jahresmappe.termin(id, jetzt: 100))
+        for s in [S.übertragen, .wechselhilfe(1), .vergleichen, .rückblick(.passt)] { tun(&h, id, s, 110) }
+        let b = try #require(h.jahresmappe.blätter.last)
+        #expect(b.frühGeübt && b.bericht.contains("ein Tipp geöffnet"))
+        #expect(h.jahresmappe.termin(id, jetzt: 110) == ziel && ziel == 100 + 3 * tag)
+        #expect(Jahresvergleich(b)?.weg == .eigenerVersuch)
+    }
+
+    @Test func wechselhilfenLassenSichOhneSprachverlustVorlesen() throws {
+        var aufträge = 0
+        for a in Jahresauftrag.alle {
+            let k = try #require(Jahreshilfe.karten[a.bezug])
+            for zeile in [k.tipp, k.schritt, k.vergleich, a.ersterRahmen, a.zweiterRahmen].compactMap({ $0 }) {
+                let teile = try #require(a.sprechstücke(zeile))
+                #expect(teile.map(\.text).joined() == zeile)
+                for teil in teile where teil.sprache != .deutsch {
+                    #expect(teil.sprache == a.fach && teil.text.hasPrefix("«") && teil.text.hasSuffix("»"))
+                }
+                if a.sprache && zeile.contains("«") { #expect(teile.contains { $0.sprache == a.fach }) }
+            }
+            aufträge += 1
+        }
+        #expect(aufträge == 64)
+    }
+
+    @Test func weitereLoesungenZuSteinenUndVierPaessen() throws {
+        let a = try #require(Jahreshilfe.karten["mathematik-1-praxis-v1"])
+        let hell = (0...5).filter { (0...7).contains(10 - $0) }
+        #expect(hell == [3, 4, 5])
+        #expect(a.vergleich.contains("4 helle und 6 dunkle"))
+        let b = try #require(Jahresauftrag.finden("jahr-v1-sport-6-praxis-v1"))
+        #expect(b.ersterRahmen?.contains("nach dem vierten Pass") == true)
+        let k = try #require(Jahreshilfe.karten[b.bezug])
+        let weg = ["A", "C", "B", "A", "B"]
+        let pässe = zip(weg, weg.dropFirst()).map { $0 + " zu " + $1 }
+        #expect(pässe.count == 4 && k.vergleich.contains(pässe[0] + ", " + pässe[1]))
+        #expect(k.vergleich.contains(pässe[2] + " und " + pässe[3]))
+        #expect(weg.last == "B" && Set(weg).count == 3)
+    }
+}

@@ -199,3 +199,46 @@ struct JahresablageTests {
         #expect(try vogel.laden() == erstes)
     }
 }
+
+extension JahresablageTests {
+    @Test func zweiterTippBleibtNachJedemNeuladenAnDenVersuchGebunden() throws {
+        var p = Probe()
+        defer { p.entfernen() }
+        let a = try auftrag()
+        let id = Jahresmappe.Kennung(.luzern, a.id, 1)
+        for s in [Jahresmappe.Schritt.öffnen, .vorgehen(.zeichnen, nil), .wählen(1), .bestätigen,
+                  .einschätzen(.passt), .übertragen, .wechselhilfe(1)] {
+            try p.jahr(id, s)
+        }
+        let eins = try #require(p.heft.jahresmappe.blätter.last)
+        #expect(eins.wechselTipps.count == 1 && eins.weitererVergleich == nil)
+        #expect(eins.wechselTipps.first?.contains("Häufchen") == true)
+        try p.jahr(id, .wechselhilfe(2))
+        let zwei = try #require(p.heft.jahresmappe.blätter.last)
+        #expect(zwei.wechselTipps.count == 2 && zwei.weitererVergleich == nil && zwei.hilfe == 0)
+        try p.jahr(id, .vergleichen)
+        #expect(p.heft.jahresmappe.blätter.last?.weitererVergleich?.contains("gemischter Rest") == true)
+        try p.jahr(id, .rückblick(.passt))
+        let fertig = try #require(p.heft.jahresmappe.blätter.last)
+        #expect(fertig.passt == false && fertig.bericht.contains("Tipp und Teilschritt geöffnet"))
+        let anderes = try p.ort("vogel").laden()
+        #expect(anderes.jahresmappe.blätter.isEmpty)
+    }
+
+    @Test func hilfeNachKantonswechselNurImUrspruenglichenBlatt() throws {
+        var p = Probe()
+        defer { p.entfernen() }
+        let a = try auftrag()
+        let lu = Jahresmappe.Kennung(.luzern, a.id, 1)
+        let be = Jahresmappe.Kennung(.bern, a.id, 1)
+        for s in [Jahresmappe.Schritt.öffnen, .vorgehen(.legen, nil), .wählen(0), .bestätigen, .einschätzen(.passt),
+                  .übertragen, .wechselhilfe(1)] { try p.jahr(lu, s) }
+        try p.weiter(.profil(.bern, 1))
+        try p.jahr(be, .öffnen)
+        #expect(p.heft.jahresmappe.letzter(a, in: .bern)?.wechselhilfe == 0)
+        try p.weiter(.profil(.luzern, 1))
+        try p.jahr(lu, .wechselhilfe(2))
+        #expect(p.heft.jahresmappe.letzter(a, in: .luzern)?.wechselhilfe == 2)
+        #expect(p.heft.jahresmappe.letzter(a, in: .bern)?.phase == .arbeiten)
+    }
+}

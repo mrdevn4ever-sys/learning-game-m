@@ -569,6 +569,13 @@ struct JahresblattView: View {
                     scroll.scrollTo(ziel, anchor: .top)
                     ideenFokus = ziel
                 }
+                .onChange(of: blatt?.wechselhilfe) { alt, neu in
+                    guard phase == .active, verfügbar, blatt?.phase == .übertragen,
+                          let alt, let neu, neu > alt else { return }
+                    let ziel = "jahr-hilfe-zwei-" + String(neu)
+                    scroll.scrollTo(ziel, anchor: .top)
+                    ideenFokus = ziel
+                }
                 .onChange(of: ideenrunde?.hilfe) { alt, neu in
                     guard phase == .active, let alt, let neu, neu > alt else { return }
                     let ziel = neu == 1 ? "ideen-tipp" : "ideen-schritt"
@@ -682,6 +689,7 @@ struct JahresblattView: View {
     private func arbeit(_ b: Jahresmappe.Blatt) -> some View {
         Text("1 · Dein Weg").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         auftragstext(b)
+        rahmen(aufgabe.ersterRahmen, "Erster Auftrag")
         jahresbilder(.arbeiten)
         Text("Darauf achte ich").font(.headline)
         Text(aufgabe.kriterium)
@@ -790,6 +798,7 @@ struct JahresblattView: View {
         Divider()
         Text("Zurück zu deinem Weg").font(.headline)
         Text(aufgabe.auftrag).lineSpacing(4)
+        rahmen(aufgabe.ersterRahmen, "Erster Auftrag")
         jahrespläne(.abgleichen)
         Text(b.hilfetext).font(.callout)
         Text(aufgabe.kriterium).font(.headline)
@@ -933,6 +942,7 @@ struct JahresblattView: View {
             if ausgangOffen {
                 Text(aufgabe.anleitung).accessibilityIdentifier("jahr-ausgang-text")
                 hören(aufgabe.anleitung, "Erster Auftrag")
+                rahmen(aufgabe.ersterRahmen, "Erster Auftrag")
                 jahresbilder(.arbeiten, ausgang: true)
                 if let text = aufgabe.hörtext {
                     fremdHören(text, "Erster Auftrag")
@@ -951,14 +961,42 @@ struct JahresblattView: View {
     }
 
     @ViewBuilder
+    private func rahmen(_ text: String?, _ titel: String) -> some View {
+        if let text {
+            Text(text).font(.callout).fixedSize(horizontal: false, vertical: true)
+            hören(text, titel + " · Zusatz zur Aufgabe")
+        }
+    }
+
+    @ViewBuilder
+    private func wechselhilfen(_ b: Jahresmappe.Blatt) -> some View {
+        ForEach(Array(b.wechselTipps.enumerated()), id: \.offset) { index, text in
+            let ziel = "jahr-hilfe-zwei-" + String(index + 1)
+            Text(text).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(ziel).id(ziel)
+                .accessibilityFocused($ideenFokus, equals: ziel)
+            hören(text, index == 0 ? "Tipp zum zweiten Auftrag" : "Teilschritt zum zweiten Auftrag")
+        }
+        if let n = b.nächsterTipp {
+            Button(n == 1 ? "Einen Tipp holen" : "Den nächsten Schritt zeigen") {
+                ändern(b, .wechselhilfe(n))
+            }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("jahr-wechselhilfe-" + String(n))
+        }
+    }
+
+    @ViewBuilder
     private func wechsel(_ b: Jahresmappe.Blatt) -> some View {
         Text("5 · Noch einmal anders").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.wechsel).font(.title3).lineSpacing(4)
             .accessibilityIdentifier("jahr-anderer-auftrag")
         hören(aufgabe.wechsel, "Zweiter Auftrag")
+        rahmen(aufgabe.zweiterRahmen, "Zweiter Auftrag")
         jahresbilder(.übertragen)
         ausgang
         Lernentwurf(notiz: $später, mitSchreibknopf: false).id(generation)
+        wechselhilfen(b)
         if b.phase == .übertragen {
             Button("Mit einem Beispiel vergleichen") { ändern(b, .vergleichen) }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44)
@@ -966,6 +1004,12 @@ struct JahresblattView: View {
         } else {
             Text(aufgabe.probe).font(.headline).accessibilityIdentifier("jahr-probe")
             hören(aufgabe.probe, "Beispiel zum zweiten Auftrag")
+            if let text = b.weitererVergleich {
+                Text("Prüfe deinen Weg").font(.headline)
+                Text(text).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("jahr-weiterer-vergleich")
+                hören(text, "Ein weiterer Blick auf den zweiten Auftrag")
+            }
             einschätzung(b, zweite: true)
         }
     }
