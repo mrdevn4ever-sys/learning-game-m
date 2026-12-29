@@ -51,7 +51,7 @@ private struct Zeile: Encodable {
     let nr: Int
     let eingang, ausgang: String
     let vorher: Befund
-    let zusätzlich: Befund?
+    let zusätzlich, gegenprobe: Befund?
 }
 
 private typealias ID = Stationsjournal.Kennung
@@ -143,7 +143,15 @@ private struct Probe {
         nummer = 2
         try öffnen()
         try sende(.zurFrageV3)
-        guard let eingabe = s.lesen(s.antworten[s.richtig]) else { throw Abbruch("Eingabe \(q.nr)") }
+        let vorAntwort = try bytes()
+        var zweig = self
+        guard let andere = s.lesen(s.antworten[1 - s.richtig]),
+              let eingabe = s.lesen(s.antworten[s.richtig]) else { throw Abbruch("Eingabe \(q.nr)") }
+        try zweig.sende(.abgeben(andere), speichern: false)
+        guard let befund = zweig.heft.stationen.letzter(k, q.code), befund.id == id,
+              !befund.passt, zweig.heft.stationen.belege.count == 2,
+              zweig.heft.stationen.blatt(k, q.code) == nil else { throw Abbruch("Zweig \(q.nr)") }
+        try kontrollieren(try bytes() == vorAntwort, "Gegenprobe verändert die Ablage")
         try sende(.abgeben(eingabe))
         let aktuell = try beleg()
         let ende = try bytes()
@@ -153,7 +161,7 @@ private struct Probe {
                           "beide Versuche nach Neustart")
         try kontrollieren(try bytes() == ende, "Änderung beim erneuten Öffnen")
         return Zeile(nr: q.nr, eingang: summe(anfang), ausgang: summe(ende),
-                     vorher: früher, zusätzlich: aktuell)
+                     vorher: früher, zusätzlich: aktuell, gegenprobe: Befund(befund))
     }
     #else
     mutating func vorbereiten() throws -> Zeile {
@@ -174,7 +182,7 @@ private struct Probe {
         let früher = try beleg()
         try kontrollieren(try bytes() == anfang, "veränderte Referenz")
         return Zeile(nr: q.nr, eingang: summe(anfang), ausgang: summe(anfang),
-                     vorher: früher, zusätzlich: nil)
+                     vorher: früher, zusätzlich: nil, gegenprobe: nil)
     }
 
     func ältereVersion() throws {

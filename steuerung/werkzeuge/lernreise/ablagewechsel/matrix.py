@@ -3,15 +3,16 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 import sys
 
-from journal import fassungen, prüfen
+from journal import prüfen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "antwortbelege"))
 from heftdaten import lesen
-from vergleich import eindeutig, muss, zeile
+from vergleich import ART, GESEHEN, MARKER, TIPP, eindeutig, muss, zeile
 
 PROFILE = ("original", "hase", "vogel")
 NUMMERN = {1: "zurFrage", 2: "zurFrageV2", 3: "zurFrageV3"}
@@ -31,45 +32,107 @@ def daten(quelle, vorher):
     muss(n == 10248, "Gesamtzahl")
 
 
-def prüfen_schritte(fall, schritte, fertig):
-    nr = fall["nr"]
-    namen = [NUMMERN[fall["fassung"]]]
-    if fertig:
-        if fall["pause"]:
-            namen.append("zurFrageV3")
-        namen.append("zurFrageV3")
-    muss(fassungen(schritte) == namen, f"Fragefassungen {nr}")
+def erwartete_schritte(fall, heft, fertig):
+    """Vollständiger Ablauf aus Druckheft und Prüfplan, ohne Swift-Protokolle."""
+    nr, code, klasse = fall["nr"], fall["code"], fall["klasse"]
     ort = {"BE": "Bern", "LU": "Luzern"}[fall["kanton"]]
-    wechsel = fall["kanton"] != "LU" or fall["klasse"] != 1
-    züge = {1: [], 2: []}
-    for i, eintrag in enumerate(schritte):
-        a = eintrag["aktion"]
-        muss("karte" not in eintrag, f"Fremde Karte {nr}")
-        if i == 0 and wechsel:
-            muss(a == {"profil": {"_0": ort, "_1": fall["klasse"]}}, f"Klassenwahl {nr}")
-            muss(eintrag["zeit"] == 1000 + nr, f"Profilzeit {nr}")
-            continue
-        muss(set(a) == {"stationV1"}, f"Aktion {nr}")
-        id_ = a["stationV1"]["_0"]
-        versuch = id_["nummer"]
-        muss(versuch in (1, 2) and id_["code"] == fall["code"] and id_["kanton"] == ort,
-             f"Kennung {nr}")
-        muss(eintrag["zeit"] == versuch * 1000 + nr, f"Zeit {nr}")
-        muss(versuch == 2 or not züge[2], f"Versuchsfolge {nr}")
-        züge[versuch].append(next(iter(a["stationV1"]["_1"])))
-    wahl = "auswahl" if fall["fassung"] == 1 else "auswahlV2"
-    ende = [namen[0]]
-    if fall["pause"]:
-        ende.append("zurück")
-        if fertig:
-            ende.append("zurFrageV3")
-    if not fall["pause"] or fertig:
-        ende.extend((wahl, "abgeben"))
-    muss(züge[1][-len(ende):] == ende, f"Erster Versuch {nr}")
-    if fertig:
-        muss(züge[2][-2:] == ["zurFrageV3", "abgeben"], f"Eigener Versuch {nr}")
-    else:
-        muss(not züge[2], f"Zusätzlicher Versuch {nr}")
+    fach = code.partition(".")[0]
+    if ort != "Luzern" or klasse != 1:
+        yield {"zeit": 1000 + nr, "aktion": {"profil": {"_0": ort, "_1": klasse}}}
+
+    for versuch in range(1, 3 if fertig else 2):
+        schritte = []
+        if fach in ("NMG", "MI"):
+            token = f"5954BA63-E751-4D41-8188-{2*nr + versuch:012d}"
+            schritte.extend([{"forschen": {"_0": token}}, {"aufdecken": {"_0": "ohneText"}},
+                             {"einschätzen": {"_0": "ändern"}}])
+        else:
+            schritte.append({"öffnen": {}})
+        praxis = {"BS": "planen", "BG": "werk", "TTG": "werk", "MU": "musik"}.get(fach)
+        if praxis:
+            schritte.append({praxis: {"_0": {"auslassen": {}}}})
+        richtig = heft["richtig"]
+        if versuch == 1:
+            schritte.append({NUMMERN[fall["fassung"]]: {}})
+            if fall["pause"]:
+                schritte.append({"zurück": {}})
+                if fertig:
+                    schritte.append({"zurFrageV3": {}})
+            if fertig or not fall["pause"]:
+                gedreht = fall["fassung"] == 2
+                schritte.append({"auswahlV2": {"vertauscht": True}} if gedreht else {"auswahl": {}})
+                index = richtig if gedreht else 1 - richtig
+                schritte.append({"abgeben": {"_0": {"wahl": {"_0": index}}}})
+        else:
+            zahlen = eingabeart(heft) == "zahl"
+            eingabe = {"zahl": {"_0": "passend"}} if zahlen else {"wort": {"_0": richtig}}
+            schritte.extend([{"zurFrageV3": {}}, {"abgeben": {"_0": eingabe}}])
+        for schritt in schritte:
+            kennung = {"kanton": ort, "code": code, "nummer": versuch}
+            aktion = {"stationV1": {"_0": kennung, "_1": schritt}}
+            yield {"zeit": 1000 * versuch + nr, "aktion": aktion}
+
+
+def prüfen_schritte(fall, heft, schritte, fertig):
+    soll = list(erwartete_schritte(fall, heft, fertig))
+    # Auch zusätzliche Ereignisse, nicht ausgefüllte Felder und true statt 1 zurückweisen.
+    muss(zeile(schritte) == zeile(soll), f"Ereignisfolge {fall['nr']} · fertig={fertig}")
+
+
+def eingabeart(heft):
+    zahl = r"(?:[0-9]+|[0-9]{1,3}(?:\u2009[0-9]{3})+)(?:[.,][0-9]+)?"
+    return "zahl" if all(re.fullmatch(zahl, x) for x in heft["antworten"]) else "wort"
+
+
+def prüfe_beleg(fall, beleg, versuch, typ, passt, vor, tipp, heft):
+    ort = f"Beleg {fall['nr']} · {versuch} · {passt}"
+    texte = {"frage", "bericht", "erklärung", "impuls", "schritt", "grund"}
+    muss(type(beleg) is dict and set(beleg) == texte | {"passt"} and beleg["passt"] is passt
+         and all(type(beleg[k]) is str for k in texte) and beleg["frage"].strip(), ort)
+    if heft:
+        muss(heft["frage"] == beleg["frage"], ort + " Frage")
+    for k in ("impuls", "schritt", "grund"):
+        if passt:
+            muss(beleg[k] == "", ort + " unerwartete Hilfe")
+        else:
+            muss(beleg[k].strip() and (not heft or beleg[k] == heft[k]), ort + " " + k)
+    grund = heft["grund"] if heft else beleg["grund"]
+    anfang = vor + grund
+    e = beleg["erklärung"]
+    muss(e.startswith(anfang) and e.endswith(tipp), ort + " Erklärung")
+    zusatz = e[len(anfang):len(e)-len(tipp)]
+    muss(e == anfang + zusatz + tipp and (not zusatz or re.fullmatch(r" Auch möglich · \S[^\n]*", zusatz))
+         and MARKER not in e and GESEHEN not in e, ort + " weitere Lösungen")
+    ortsname = {"BE": "Bern", "LU": "Luzern"}[fall["kanton"]]
+    kopf = f"{ortsname} · {fall['klasse']}. Klasse · {fall['code']} · "
+    ende = f" · Versuch {versuch}"
+    titel, _, rest = beleg["bericht"].partition("\n")
+    muss(titel.startswith(kopf) and titel.endswith(ende) and titel[len(kopf):-len(ende)].strip(),
+         ort + " Kopfdaten")
+    frage = beleg["frage"] + "\n"
+    muss(rest.startswith(frage), ort + " Frage im Bericht")
+    urteil, _, rest = rest[len(frage):].partition("\n")
+    ende_urteil = " passt." if passt else " weicht ab."
+    muss(urteil in {x + ende_urteil for x in ART[typ]}, ort + " Urteil")
+    muss(rest.startswith(e + "\nGeöffnete Hilfen zum Auftrag · 0 von 3.")
+         and MARKER not in rest and len(rest[len(e)+1:].splitlines()) >= 3, ort + " Hilfen")
+    return zusatz, titel[:-len(ende)]
+
+
+def rückmeldungen(fall, früher, heute, alt, neu):
+    n = fall["nr"]
+    x, y, z = alt["vorher"], neu["zusätzlich"], neu["gegenprobe"]
+    muss(zeile(x) == zeile(neu["vorher"]), f"Alte Rückmeldung {n}")
+    antwort = heute["antworten"][heute["richtig"]]
+    falsch = heute["antworten"][1-heute["richtig"]]
+    vor = f"Hier passt «{antwort}». "
+    v2 = fall["fassung"] == 2
+    tipp = TIPP if v2 else "Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel."
+    a = prüfe_beleg(fall, x, 1, "wahl", False, f"Gewählt wurde «{falsch}». " + vor,
+                    " " + tipp, früher if v2 else None)
+    b = prüfe_beleg(fall, y, 2, eingabeart(heute), True, vor, "", heute)
+    c = prüfe_beleg(fall, z, 2, eingabeart(heute), False, vor, " " + TIPP, heute)
+    muss(a == b == c, f"Zusatz oder Titel verändert {n}")
 
 
 def hashwert(d):
@@ -97,7 +160,7 @@ def abgleich(ziel, liste):
         fall, früher, heute = fall_daten
         n = fall["nr"]
         muss(set(alt) == {"nr", "eingang", "ausgang", "vorher"} and
-             set(neu) == set(alt) | {"zusätzlich"} and
+             set(neu) == set(alt) | {"zusätzlich", "gegenprobe"} and
              type(alt["nr"]) is int and type(neu["nr"]) is int and alt["nr"] == neu["nr"] == n,
              f"Protokoll {n}")
         a = datei(ziel / "original", fall).read_bytes()
@@ -105,25 +168,10 @@ def abgleich(ziel, liste):
         muss(hashwert(a) == alt["eingang"] == alt["ausgang"] == neu["eingang"] and
              hashwert(b) == neu["ausgang"] and a != b, f"Dateivergleich {n}")
         zuvor, danach = [prüfen(x, fall["profil"]) for x in (a, b)]
-        prüfen_schritte(fall, zuvor, False)
-        prüfen_schritte(fall, danach, True)
+        prüfen_schritte(fall, früher, zuvor, False)
+        prüfen_schritte(fall, heute, danach, True)
         muss(zeile(danach[:len(zuvor)]) == zeile(zuvor), f"Vorige Schritte {n}")
-        x, y = alt["vorher"], neu["zusätzlich"]
-        muss(zeile(x) == zeile(neu["vorher"]), f"Alte Rückmeldung {n}")
-        muss(x["passt"] is False and y["passt"] is True and x["impuls"] and x["schritt"]
-             and x["grund"] and not (y["impuls"] or y["schritt"] or y["grund"]), f"Hilfen {n}")
-        antwort = heute["antworten"][heute["richtig"]]
-        falsch = heute["antworten"][1-heute["richtig"]]
-        muss(x["erklärung"].startswith(f"Gewählt wurde «{falsch}». Hier passt «{antwort}». ")
-             and x["grund"] in x["erklärung"], f"Früherer Vergleich {n}")
-        if fall["fassung"] == 2:
-            for k in ("frage", "impuls", "schritt", "grund"):
-                muss(x[k] == früher[k], f"Früheres Heft {k} {n}")
-        muss(y["frage"] == heute["frage"] and
-             y["erklärung"].startswith(f"Hier passt «{antwort}». " + heute["grund"]), f"Heutiges Heft {n}")
-        for bericht, versuch in [(x, 1), (y, 2)]:
-            muss(f" · Versuch {versuch}\n" + bericht["frage"] + "\n" in bericht["bericht"] and
-                 "\n" + bericht["erklärung"] + "\n" in bericht["bericht"], f"Bericht {n}")
+        rückmeldungen(fall, früher, heute, alt, neu)
         if früher != heute:
             geändert.add((fall["kanton"], fall["code"]))
         statistik[namen(fall)] += 1
@@ -134,7 +182,8 @@ def abgleich(ziel, liste):
     muss(len(geändert) == 14 and len({k[1] for k in geändert}) == 8, "Änderungen")
     muss(len(statistik) == 4 and set(statistik.values()) == {2562} and
          profile == {p: 3416 for p in PROFILE} and len(ort) == 12, "Verteilung")
-    return dict(fälle=sum(statistik.values()), kombinationen=statistik, profile=profile,
+    return dict(fälle=sum(statistik.values()), gegenproben=sum(statistik.values()),
+                kombinationen=statistik, profile=profile,
                 klassen=ort, geänderteZuordnungen=len(geändert), vorher=hash_alt.hexdigest(),
                 fortgesetzt=hash_neu.hexdigest())
 
@@ -155,8 +204,8 @@ def ausführen(args):
     muss(pfad.read_bytes() == plan, "Veränderter Prüfplan")
     ergebnis = abgleich(ziel, liste)
     status = json.loads((ziel / "profile.json").read_bytes(), object_pairs_hook=eindeutig)
-    muss(status == {"Fenster": 9, "Rücksetzen": 10, "Geschwister": 7, "Veraltet": 7,
-                    "Wiederöffnen": 5, "Beschädigung": 10}, "Profilprüfungen")
+    muss(zeile(status) == zeile({"Fenster": 9, "Rücksetzen": 10, "Geschwister": 7, "Veraltet": 7,
+                    "Wiederöffnen": 5, "Beschädigung": 10}), "Profilprüfungen")
     ergebnis.update(profilprüfungen=status, plan=hashlib.sha256(plan).hexdigest())
     print("ABLAGEWECHSEL-V1", zeile(ergebnis))
 
