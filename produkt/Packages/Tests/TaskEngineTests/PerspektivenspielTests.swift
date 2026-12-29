@@ -198,7 +198,7 @@ extension PerspektivenspielTests {
         #expect(Ratsfall.lesen(alle.replacingOccurrences(of: zeile, with: "")).isEmpty)
     }
 
-    @Test func ratWegeOhneWerturteilUndOhneVorzeitigeLösung() throws {
+    @Test func ratWegeOhneWerturteilUndOhneVorzeitigeLoesung() throws {
         var n = 0
         for ort in Reisekanton.allCases {
             for r in Ratsfall.alle {
