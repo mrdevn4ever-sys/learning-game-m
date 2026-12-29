@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "e93981321a9379208e27b63205027856fa93dbca"
-INVENTAR = "cba9b08cab9880c526cf8ec1ca20e2b3d9adc4b9ebafff8a5d0d5d81cda4ab46"
-ANZAHL = {"packages": 1822, "swiftdata": 50, "ui": 233}
+STAND = "3cae7a2af9804759f63c77fa207b3487917a90e1"
+INVENTAR = "be4890f451d8da381aa3f4c55ce64ec89a42b0fd25bce0c378cde1df979ad740"
+ANZAHL = {"packages": 1831, "swiftdata": 50, "ui": 236}
 BISHER = 9
 FOLGEN = BISHER + 1
 GRUPPEN = ("swiftdata", "ui")
@@ -38,6 +38,9 @@ VERGLEICHE = (
     "ChnobelUITests.LernmaterialUITests.testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch",
 )
 NACHRICHTEN = (
+    "ChnobelUITests.LernmaterialUITests.testPapierauftragNachRueckblickMitGleicherFrist",
+    "ChnobelUITests.LernmaterialUITests.testPapierblattSuchenHilfeUndWechselOhneEintrag",
+    "ChnobelUITests.LernmaterialUITests.testPapierEntwurfBehaltenUndVerwerfen",
     "ChnobelUITests.LernmaterialUITests.testHinweiseVergleichenKorrekturOhneVerschobenenTermin",
     "ChnobelUITests.LernmaterialUITests.testMaerchenMitZweiHilfenUndFreiemHinweisvergleich",
     "ChnobelUITests.LernmaterialUITests.testFreilaufenRueckwegUeberZweiFelder",
@@ -228,10 +231,10 @@ def verteilen(daten):
     for i, name in enumerate(VERGLEICHE):
         verlange(len(folgen[i]["ui"]) == grenze, "Platz für Antwortvergleiche")
         folgen[i]["ui"].append(next(r for r in beispiele if r["id"] == name))
-    # Die 280 bisherigen Fälle behalten ihre Gruppe und ihre historischen Zuordnungen.
+    # Die 283 bisherigen Fälle behalten ihre Gruppe und ihre historischen Zuordnungen.
     ton = [r for r in soll["swiftdata"] if r["id"] in TONPROBEN]
     verlange(len(ton) == 4 and Counter(r["id"] for r in ton) == Counter(TONPROBEN)
-             and len(praxis) == 17, "Unvollständige Ton- oder Praxisproben")
+             and len(praxis) == 20, "Unvollständige Ton- oder Praxisproben")
     folgen.append({"swiftdata": ton, "ui": praxis})
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
     for gruppe in GRUPPEN:

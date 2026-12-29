@@ -82,6 +82,57 @@ def zahlenprobe(inhalte):
     muss(mengen == [3, 2, 1] and sum(mengen) == 6)
 
 
+def papier(daten, register):
+    if len(daten) != 108 or len(register) != 216:
+        raise ValueError("Anzahl der Papieraufträge")
+    nummern = {f"{k}.{n:02d}" for k in range(1, 7) for n in range(1, 19)}
+    for k, nr, klasse, titel, kanton, code in register:
+        zeile = daten.get(k)
+        if not isinstance(zeile, list) or len(zeile) != 6:
+            raise ValueError("Felder des Papierauftrags")
+        if zeile[:3] != [nr, code, titel] or nr.split(".")[0] != klasse:
+            raise ValueError("Nummer, Stufe oder Titel im Begleitheft")
+        if not all(type(w) is str and w.strip() == w and w for w in zeile):
+            raise ValueError("Leeres Feld")
+        if not all(25 <= len(w) <= n for w, n in zip(zeile[3:], [180, 130, 180], strict=True)):
+            raise ValueError("Textlänge im Begleitheft")
+        if not zeile[4].endswith("?") or len(set(zeile)) != 6:
+            raise ValueError("Rückfrage zur Arbeit")
+    if set((kanton, nr) for _, nr, _, _, kanton, _ in register) != {
+        (kanton, nr) for kanton in ("LU", "BE") for nr in nummern
+    }:
+        raise ValueError("Kanton oder Aufgabe fehlt")
+    if not all(len({w[i] for w in daten.values()}) == 108 for i in range(6)):
+        raise ValueError("Wiederholter Inhalt")
+    if {r[0] for r in register} != set(daten):
+        raise ValueError("Andere Ausgangsfälle")
+
+
+def papierproben(root, swift, katalog):
+    register = []
+    tsv = (root / "docs/lehrplan/forschertransfer.tsv").read_text("utf-8").splitlines()
+    for zeile in tsv[1:]:
+        nr, stufe, titel, ort, code, k, *_ = zeile.split("\t")
+        register.append((k, nr, stufe, titel, ort, code))
+    _, rest = swift.split('let papier = #"""')
+    roh, _ = rest.split('"""#')
+    daten = json.loads(textwrap.dedent(roh), object_pairs_hook=eindeutig)
+    if set(daten) != set(katalog):
+        raise ValueError("Andere Papieraufträge als Fälle")
+    papier(daten, register)
+    abgewiesen = 0
+    for k, t in daten.items():
+        for fehler in [["0.00", *t[1:]], [t[0], "fremd", *t[2:]], t[:2] + ["Vertauscht"] + t[3:],
+                       t[:3] + ["", *t[4:]], t[:4] + [t[4][:-1], t[5]], t[:5] + [t[3]]]:
+            try:
+                papier({**daten, k: fehler}, register)
+            except ValueError:
+                abgewiesen += 1
+            else:
+                raise ValueError("Fehler im Papierauftrag blieb unbemerkt")
+    print("PAPIERAUFTRAG-V1", len(daten), len(register), abgewiesen)
+
+
 def haupt(root):
     ordner = root / "produkt/inhalte/lernreise"
     katalog = {}
@@ -100,7 +151,8 @@ def haupt(root):
         raise ValueError("Stufe")
     swift = (root / "produkt/Packages/Sources/TaskEngine/Forscherfall.swift").read_text("utf-8")
     _, teil = swift.split('let text = #"""')
-    roh, _ = teil.split('"""#')
+    roh, _ = teil.split('"""#', 1)
+    papierproben(root, swift, katalog)
     daten = json.loads(textwrap.dedent(roh), object_pairs_hook=eindeutig)
     prüfen(katalog, daten)
     zahlenprobe(daten)

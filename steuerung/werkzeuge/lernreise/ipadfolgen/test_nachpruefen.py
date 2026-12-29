@@ -139,7 +139,7 @@ class Nachpruefung(unittest.TestCase):
             zuordnen(folgen, self.daten)
 
     def test_praxisproben_nur_in_ihrem_teil(self):
-        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [17])
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [20])
         self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 8)
         for art, namen in [("ui", NACHRICHTEN), ("swiftdata", TONPROBEN)]:
             self.assertCountEqual([z["id"] for z in self.folgen[9][art]["definitions"]], namen)
