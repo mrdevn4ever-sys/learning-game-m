@@ -278,6 +278,7 @@ extension Lernstation {
         let hinweis: Fragenhinweis? = switch fach {
         case .mathematik: Self.rechenhilfen[code]
         case .deutsch: Self.deutschhilfen[code]
+        case .englisch, .franzoesisch: Self.sprachhilfen[code]
         default: nil
         }
         if let h = hinweis, h.gehört(zu: self, frage: wortlaut) {

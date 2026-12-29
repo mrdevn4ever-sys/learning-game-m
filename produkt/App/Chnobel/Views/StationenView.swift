@@ -1325,9 +1325,9 @@ private struct Stationsblatt: View {
             Text(plan.bericht).accessibilityIdentifier("plan-bericht")
         }
         if s.fremdsprache {
-            nachhören("Rückmeldung", teile: b.rückmeldeteile)
+            nachhören("Rückmeldung", teile: b.hörbareRückmeldeteile)
             Button("Passende Antwort hören") {
-                nachspielen(s.antworten[s.richtig], s.zielsprache == true ? s.fach : .deutsch)
+                nachspielen(b.passendeAntwortZumHören, s.zielsprache == true ? s.fach : .deutsch)
             }
         }
         DisclosureGroup("Den ursprünglichen Auftrag vergleichen") {

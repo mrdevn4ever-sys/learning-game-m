@@ -1,5 +1,4 @@
 import Foundation
-import Foundation
 import Testing
 @testable import TaskEngine
 
@@ -216,7 +215,7 @@ struct KontrollfrageTests: Stationsprobe {
                 }
             }
         }
-        #expect(codes.count == 1_405 && geändert.count == 160 && fremd.count == 248)
+        #expect(codes.count == 1_405 && geändert.count == 162 && fremd.count == 248)
     }
 
     @Test func uebersetzungenUndZitateMitEigenerStimme() throws {
@@ -408,6 +407,153 @@ struct KontrollfrageTests: Stationsprobe {
             } else {
                 #expect(b.andererVorschlagZumHören == nil && b.erklärungZumHören == b.erklärung)
             }
+        }
+    }
+
+    @Test func fremdsprachenNachKantonKlasseUndFrage() throws {
+        let index = Lernstation.sprachhilfen
+        var gefunden = Set<String>(), texte = Set<String>()
+        for k in Reisekanton.allCases {
+            for fach in [Reisefach.englisch, .franzoesisch] {
+                var jeKlasse = [Int]()
+                for klasse in 1...6 {
+                    let liste = Lernstation.angebot(k, klasse, fach: fach)
+                    jeKlasse.append(liste.count)
+                    for s in liste {
+                        let t = try #require(index[s.code])
+                        let neu = gefunden.insert(s.code).inserted
+                        #expect(neu && t.gehört(zu: s, frage: s.kontrollfrage))
+                        let ersatz = s.denkanstoss(zur: s.kontrollfrage + "?")
+                        #expect(ersatz.0 != t.impuls && ersatz.1 != t.schritt)
+                        let aktuell = s.denkanstoss(zur: s.kontrollfrage)
+                        #expect(aktuell.0 == t.impuls && aktuell.1 == t.schritt)
+                        for text in [t.impuls, t.schritt] {
+                            texte.insert(text)
+                            #expect(![s.tipp, s.schritt, s.beispiel, s.pruefen, s.antwortgrund].contains(text))
+                            let stücke = Sprachstück.anweisung(text, fach: fach)
+                            #expect(stücke.contains { $0.fach == .deutsch })
+                            #expect(stücke.contains { $0.fach == fach } == text.contains("«"))
+                        }
+                    }
+                }
+                if k == .luzern {
+                    #expect(jeKlasse == (fach == .englisch ? [0, 0, 21, 21, 8, 12] : [0, 0, 0, 0, 36, 26]))
+                } else {
+                    #expect(jeKlasse == (fach == .englisch ? [0, 0, 0, 0, 34, 28] : [0, 0, 20, 22, 10, 10]))
+                }
+            }
+        }
+        #expect(gefunden.count == 248 && gefunden == Set(index.keys))
+        #expect(texte.count == 496)
+    }
+
+    @Test func wiederholterSprachfehlerMitPlatzwechselUndFreierAntwort() throws {
+        for k in Reisekanton.allCases {
+            for klasse in 3...6 {
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    for s in Lernstation.angebot(k, klasse, fach: fach) {
+                        let t = try #require(Lernstation.sprachhilfen[s.code])
+                        var (h, id) = try start(s, k)
+                        for i in 1...4 {
+                            if i > 1 {
+                                id = ID(s.code, k, i)
+                                try vorbereiten(&h, id, s)
+                            }
+                            try setze(&h, id, .zurFrageV2)
+                            if i <= 2 {
+                                try setze(&h, id, .auswahlV2(vertauscht: i == 2))
+                                try setze(&h, id, .abgeben(.wahl(i == 1 ? 1 - s.richtig : s.richtig)))
+                            } else {
+                                let wort = s.antworten[i == 3 ? 1 - s.richtig : s.richtig]
+                                let eingabe = try #require(s.lesen(wort))
+                                try setze(&h, id, .abgeben(eingabe))
+                            }
+                            let b = try #require(h.stationen.letzter(k, s.code))
+                            if i == 4 {
+                                #expect(b.passt && b.fragehilfe == nil)
+                                continue
+                            }
+                            let hilfe = try #require(b.fragehilfe)
+                            let plan = try #require(h.stationen.nächsterSchritt(id))
+                            #expect(plan.auftrag == [t.impuls, t.schritt, s.antwortgrund][i - 1])
+                            #expect(plan.grund.contains("dieselbe Antwort") == (i == 2))
+                            if i == 1 { #expect(plan.weitereHilfe(hilfe) == t.schritt) }
+                            #expect((b.andererVorschlag == nil) == (i != 3))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func fremdeSchreibweisenErstBeiSichtbarerWahlUndInDerAufloesung() throws {
+        let proben: [(String, String, String)] = [
+            ("FS1E.5.E.1.a", "L, T", "L, L"),
+            ("FS1E.5.E.1.b", "Question mark", "Full stop"),
+            ("FS1F.5.E.1.a", "L, A, I, T", "accent aigu"),
+            ("FS1F.5.E.1.b", "Point d’interrogation", "Point d’exclamation"),
+            ("FS1F.5.E.2.a", "V, E accent", "B, E accent"),
+            ("FS1F.5.E.2.b", "apostrophe", "espace"),
+            ("FS2E.5.E.1.a", "space", "W, B"),
+            ("FS2E.5.E.1.b", "Full stop", "Question mark"),
+            ("FS2E.5.E.2.a", "W, H, O", "H, O, W"),
+            ("FS2E.5.E.2.b", "V, E", "R, E"),
+            ("FS2F.5.E.1.a", "trait d’union", "C, O, R"),
+            ("FS2F.5.E.1.b", " Point.", "Point d’interrogation"),
+            ("FS2F.5.E.2.a", "cédille, A", "cédille, O")
+        ]
+        for (code, a, b) in proben {
+            let s = try #require(Lernstation.finden(code))
+            let k: Reisekanton = code.hasPrefix("FS1E") || code.hasPrefix("FS2F") ? .luzern : .bern
+            var (h, id) = try start(s, k)
+            try setze(&h, id, .zurFrageV2)
+            let frei = try #require(h.stationen.blatt(k, code))
+            #expect(frei.sprechfassung(.antwort(0)) == nil && frei.sprechfassung(.antwort(1)) == nil)
+            for tausch in [false, true] {
+                var wahl = h
+                try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
+                let blatt = try #require(wahl.stationen.blatt(k, code))
+                for i in [0, 1] {
+                    let j = tausch ? 1 - i : i
+                    let ton = try #require(blatt.sprechfassung(.antwort(i)))
+                    #expect(ton.hasPrefix(s.antworten[j]) && ton.contains(j == 0 ? a : b))
+                    #expect(!ton.contains(j == 0 ? b : a))
+                    #expect(blatt.vorlesetext(.antwort(i)) == s.antworten[j])
+                    #expect(blatt.passage(.antwort(i))?.fach == s.fach)
+                    var weg = wahl
+                    try setze(&weg, id, .abgeben(.wahl(i)))
+                    let beleg = try #require(weg.stationen.letzter(k, code))
+                    #expect(beleg.passt == (j == s.richtig))
+                    #expect(beleg.erklärungZumHören.contains(ton))
+                    #expect(!beleg.bericht.contains(ton))
+                    #expect(beleg.passendeAntwortZumHören.contains(s.richtig == 0 ? a : b))
+                    let teile = beleg.hörbareRückmeldeteile
+                    #expect(teile.contains { $0.text == ton && $0.fach == s.fach })
+                    #expect(teile.contains { $0.text == beleg.passendeAntwortZumHören && $0.fach == s.fach })
+                    #expect(!beleg.rückmeldeteile.contains { $0.text == ton })
+                }
+                try setze(&wahl, id, .selbstSchreibenV1)
+                let zu = try #require(wahl.stationen.blatt(k, code))
+                #expect(zu.sprechfassung(.antwort(0)) == nil && zu.sprechfassung(.antwort(1)) == nil)
+            }
+        }
+    }
+
+    @Test func franzoesischeZeichenInEigenerEingabeUndAlterFrage() throws {
+        let s = try #require(Lernstation.finden("FS1F.5.E.1.b"))
+        #expect(s.lesen("On part demain") == nil)
+        #expect(s.lesen("On part demain?") == .wort(s.richtig))
+        #expect(s.lesen("On part demain !") == .wort(1 - s.richtig))
+        for neu in [true, false] {
+            var (h, id) = try start(s, .bern)
+            try setze(&h, id, neu ? .zurFrageV2 : .zurFrage)
+            let e = try #require(s.lesen("On part demain!"))
+            try setze(&h, id, .abgeben(e))
+            let b = try #require(h.stationen.letzter(.bern, s.code))
+            #expect(!b.passt && !b.erklärungZumHören.contains("Gewählt wurde"))
+            #expect(b.erklärungZumHören.contains("Point d’interrogation") == neu)
+            #expect((b.andererVorschlagZumHören?.contains("Point d’exclamation") == true) == neu)
+            #expect((b.hörbareRückmeldeteile != b.rückmeldeteile) == neu)
         }
     }
 }

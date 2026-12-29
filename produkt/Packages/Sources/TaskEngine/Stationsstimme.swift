@@ -215,8 +215,45 @@ public extension Stationsjournal.Blatt {
         return text
     }
 
+    /// Neutrale Ansagen zu beiden Schreibungen. Die Stimme bleibt in der Zielsprache.
+    private func fremdeSchreibweise(_ text: String) -> String {
+        let s = station
+        guard fragtAktuell, s.zielsprache == true, let h = Lernstation.sprachhilfen[s.code],
+              h.gehört(zu: s, frage: fragestellung), h.antworten.contains(text) else { return text }
+        switch (s.code, text) {
+        case ("FS1E.5.E.1.a", "A red belt."): return text + " Last word, B, E, L, T."
+        case ("FS1E.5.E.1.a", "A red bell."): return text + " Last word, B, E, L, L."
+        case ("FS1E.5.E.1.b", "Can you see the stars?"): return text + " Question mark."
+        case ("FS1E.5.E.1.b", "You can see the stars."): return text + " Full stop."
+        case ("FS1F.5.E.1.a", "du lait"): return text + ". L, A, I, T."
+        case ("FS1F.5.E.1.a", "du café"): return text + ". C, A, F, E accent aigu."
+        case ("FS1F.5.E.1.b", "On part demain ?"): return text + " Point d’interrogation."
+        case ("FS1F.5.E.1.b", "On part demain !"): return text + " Point d’exclamation."
+        case ("FS1F.5.E.2.a", "vélo"): return text + ". V, E accent aigu, L, O."
+        case ("FS1F.5.E.2.a", "bébé"): return text + ". B, E accent aigu, B, E accent aigu."
+        case ("FS1F.5.E.2.b", "l’orange"): return text + ". L, apostrophe, orange."
+        case ("FS1F.5.E.2.b", "la banane"): return text + ". L, A, espace, banane."
+        case ("FS2E.5.E.1.a", "snow globe"): return text + ". S, N, O, W, space, G, L, O, B, E."
+        case ("FS2E.5.E.1.a", "snowball"): return text + ". S, N, O, W, B, A, L, L."
+        case ("FS2E.5.E.1.b", "You can play too."): return text + " Full stop."
+        case ("FS2E.5.E.1.b", "Can I play too?"): return text + " Question mark."
+        case ("FS2E.5.E.2.a", "Who"): return text + ". W, H, O."
+        case ("FS2E.5.E.2.a", "How"): return text + ". H, O, W."
+        case ("FS2E.5.E.2.b", "They’ve"): return text + ". They, apostrophe, V, E."
+        case ("FS2E.5.E.2.b", "They’re"): return text + ". They, apostrophe, R, E."
+        case ("FS2F.5.E.1.a", "cerf-volant"): return text + ". Cerf, trait d’union, volant."
+        case ("FS2F.5.E.1.a", "corde"): return text + ". C, O, R, D, E."
+        case ("FS2F.5.E.1.b", "Il est caché."): return text + " Point."
+        case ("FS2F.5.E.1.b", "Qui est caché ?"): return text + " Point d’interrogation."
+        case ("FS2F.5.E.2.a", "façade"): return text + ". F, A, C cédille, A, D, E."
+        case ("FS2F.5.E.2.a", "leçon"): return text + ". L, E, C cédille, O, N."
+        default: return text
+        }
+    }
+
     internal func mitSchreibweise(_ text: String) -> String {
         let s = station
+        if s.fremdsprache { return fremdeSchreibweise(text) }
         guard fragtAktuell, s.fach == .deutsch, let h = Lernstation.deutschhilfen[s.code],
               h.gehört(zu: s, frage: fragestellung), h.antworten.contains(text) else { return text }
         switch (s.code, text) {
@@ -240,24 +277,43 @@ public extension Stationsjournal.Blatt {
 }
 
 public extension Stationsjournal.Beleg {
+    var passendeAntwortZumHören: String {
+        let s = blatt.station
+        return blatt.mitSchreibweise(s.antworten[s.richtig])
+    }
+
+    /// Bei der Auflösung genau die gehörten Antwortfassungen wiedergeben.
+    /// Frage, Begründung, freie Eingaben und gespeicherter Bericht bleiben unberührt.
+    var hörbareRückmeldeteile: [Sprachstück] {
+        rückmeldung(mitLesehilfe: true)
+    }
+
+
     /// Nur die hinterlegten Formulierungen und die gespeicherte Wahl.
     /// Eine freie Eingabe wird weder gespeichert noch der Stimme übergeben.
     var rückmeldeteile: [Sprachstück] {
+        rückmeldung(mitLesehilfe: false)
+    }
+
+    private func rückmeldung(mitLesehilfe: Bool) -> [Sprachstück] {
         let s = blatt.station
+        func wortlaut(_ text: String) -> String {
+            mitLesehilfe ? blatt.mitSchreibweise(text) : text
+        }
         guard s.fremdsprache else { return [] }
         let antwortfach: Reisefach = s.zielsprache == true ? s.fach : .deutsch
         var folge = Sprachstück.anweisung(blatt.fragestellung, fach: s.fach)
         folge.append(Sprachstück(text: ergebnis, fach: .deutsch))
         if case .wahl(let i) = eingabe {
             folge.append(Sprachstück(text: "Gewählt wurde", fach: .deutsch))
-            folge.append(Sprachstück(text: blatt.antworten[i], fach: antwortfach))
+            folge.append(Sprachstück(text: wortlaut(blatt.antworten[i]), fach: antwortfach))
         }
         folge.append(Sprachstück(text: "Hier passt", fach: .deutsch))
-        folge.append(Sprachstück(text: s.antworten[s.richtig], fach: antwortfach))
+        folge.append(Sprachstück(text: wortlaut(s.antworten[s.richtig]), fach: antwortfach))
         folge += Sprachstück.anweisung(grund, fach: s.fach)
         if let andererVorschlag {
             folge.append(Sprachstück(text: "Der andere Vorschlag lautet", fach: .deutsch))
-            folge.append(Sprachstück(text: andererVorschlag, fach: antwortfach))
+            folge.append(Sprachstück(text: wortlaut(andererVorschlag), fach: antwortfach))
         }
         if let weitere = s.varianten, !weitere.isEmpty {
             folge.append(Sprachstück(text: "Auch möglich", fach: .deutsch))

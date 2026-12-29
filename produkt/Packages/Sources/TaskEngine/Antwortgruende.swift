@@ -252,6 +252,14 @@ extension Lernstation {
             "Im Theater gibt ein Kind einem anderen den halben Apfel. Welche Handlung im Alltag zeigt auch das Teilen?",
             "Ich gebe jemandem die Hälfte meines Brotes.",
             "Das Kind im Theater gibt die Hälfte des Apfels ab. Du machst mit deinem Brot dasselbe."),
+        "FS1E.5.C.2.c": (
+            "Welches englische Wort enthält wie «night» die Folge «ight» und reimt sich darauf?",
+            "flight",
+            "«Flight» und «night» reimen sich. Bei beiden bleibt «gh» stumm. In «gift» hörst du zwischen dem kurzen i und dem t noch ein f."),
+        "FS2F.6.C.1.b": (
+            "«On rend les livres le lundi.» Die andere Gruppe gibt die Bücher am Freitag zurück. Was unterscheidet sich?",
+            "Der Rückgabetag",
+            "«Le lundi» heisst hier montags. Die andere Gruppe gibt die Bücher am Freitag zurück. Über die Sprache der Bücher erfährst du nichts."),
         "FS1E.1.B.1.c": (
             "Du suchst die Abfahrtszeit in «Meet at nine. The bus leaves at ten.» Auf welche englische Stelle hörst du gezielt?",
             "leaves at ten",
