@@ -2613,7 +2613,12 @@ private struct Reisewerkstatt: View {
             material.markieren(id)
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: gruppe.symbol).font(.title2)
+                if gruppe.symbol.count == 1 {
+                    Text(gruppe.symbol).font(.title2)
+                } else {
+                    Image(systemName: gruppe.symbol).font(.title2)
+                        .foregroundStyle(gruppe.name == "Rot" ? Color.red : gruppe.name == "Gelb" ? Color.yellow : Color.primary)
+                }
                 if gruppe.zahl == 1 {
                     Text(gruppe.name).font(.headline)
                     Spacer(minLength: 0)

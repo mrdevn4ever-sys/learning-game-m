@@ -25,6 +25,7 @@ struct LernsucheView: View {
     @State private var gestartetBei: String?
     @State private var listenanker: String?
     @State private var rückweg = Wissensrückweg()
+    @State private var vergleichsstart: Fragefaden?
     @State private var faden: Fragefaden?
     @State private var vergleich: Kartenvergleich?
     @State private var bild: Bildfund?
@@ -101,6 +102,16 @@ struct LernsucheView: View {
                 .onSubmit { suchen(frage) }
                 .accessibilityIdentifier("lernsuche-frage")
                 .id("suche-start")
+            if frage.isEmpty, vergleich != nil, let ursprung = vergleichsstart {
+                Button {
+                    let pfad = rückweg
+                    karteZeigen(ursprung)
+                    rückweg = pfad
+                } label: {
+                    Label("Zurück zu «" + ursprung.titel + "»", systemImage: "arrow.backward")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }.accessibilityIdentifier("wissen-vom-vergleich")
+            }
             if let faden, bildseite == .wörter {
                 VStack(alignment: .leading, spacing: 4) {
                     if let eintrag = faden.wahlfrage {
@@ -508,10 +519,13 @@ struct LernsucheView: View {
     }
 
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
-        gruppen = []
-        gestartetBei = nil
-        listenanker = nil
-        rückweg = Wissensrückweg()
+        vergleichsstart = nil
+        if !fund.fortsetzung || faden?.karte == nil || faden?.karte != fund.faden?.karte {
+            gruppen = []
+            gestartetBei = nil
+            listenanker = nil
+            rückweg = Wissensrückweg()
+        }
         lesestart = nil
         textFokus = nil
         schreibt = false
@@ -533,15 +547,25 @@ struct LernsucheView: View {
     }
 
     private func vergleichen(_ neu: Kartenvergleich) {
+        let quelle = faden ?? vergleichsstart
+        let offen = gruppen
+        let anker = gestartetBei
+        let pfad = rückweg
         schreibt = false
         zurücksetzen()
+        if let quelle, quelle.karte != nil {
+            gruppen = offen
+            gestartetBei = anker
+            vergleichsstart = quelle
+            rückweg = pfad
+        }
         vergleich = neu
         ergebnis = .unbekannt
     }
 
     private func öffnen(_ neu: Fragefaden) {
         var pfad = rückweg
-        pfad.wechseln(von: faden, zu: neu)
+        pfad.wechseln(von: faden ?? vergleichsstart, zu: neu)
         karteZeigen(neu)
         rückweg = pfad
     }
@@ -565,6 +589,7 @@ struct LernsucheView: View {
     }
 
     private func zurücksetzen() {
+        vergleichsstart = nil
         gruppen = []
         gestartetBei = nil
         listenanker = nil

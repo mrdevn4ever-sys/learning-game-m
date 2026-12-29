@@ -1722,6 +1722,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernsuche-suchen", app)
         _ = finde("lernsuche-privat", app)
         XCTAssertFalse(element("paar-titel", app).exists)
+        XCTAssertFalse(element("wissen-vom-vergleich", app).exists)
+        XCTAssertFalse(element("wissen-zurueck", app).exists)
+        XCTAssertFalse(element("wissen-zur-liste", app).exists)
     }
 
     @MainActor func testFragefadenZeigtBelegUndWechseltDieDarstellung() {
@@ -3950,7 +3953,15 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("wissen-text-warum", app).label.contains("Wasser"))
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         XCTAssertNotEqual(finde("wissen-quelle", app).label, quelle)
+        eingeben("lernsuche-frage", "Sag es anders", app)
+        tippe("lernsuche-suchen", app)
+        XCTAssertTrue(finde("wissen-text-anders", app).exists)
         tippe("wissen-zurueck", app)
+        warteAufText("wissen-text-warum", "Dachbalken", app)
+        tippe("wissen-paar-luzern-nadelwehr", app)
+        XCTAssertTrue(finde("paar-titel", app).exists)
+        tippe("paar-tauschen", app)
+        tippe("wissen-vom-vergleich", app)
         warteAufText("wissen-text-warum", "Dachbalken", app)
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         XCTAssertEqual(finde("wissen-quelle", app).label, quelle)
