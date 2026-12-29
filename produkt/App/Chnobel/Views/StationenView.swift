@@ -749,6 +749,7 @@ private struct Stationsblatt: View {
         var teile = [s.titel]
         if let beleg {
             teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärung]
+            if let anderer = beleg.andererVorschlag { teile.append("Der andere Vorschlag lautet «" + anderer + "».") }
             let plan = journal.nächsterSchritt(beleg.id)
             if let plan, let hilfe = beleg.fragehilfe {
                 teile.append(plan.text)
@@ -1295,6 +1296,10 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+        if let anderer = b.andererVorschlag {
+            Text("Der andere Vorschlag lautet «" + anderer + "».")
+                .accessibilityIdentifier("station-andere-antwort")
+        }
         if !b.passt, let plan = journal.nächsterSchritt(b.id) {
             lernschritt(plan, b)
         }

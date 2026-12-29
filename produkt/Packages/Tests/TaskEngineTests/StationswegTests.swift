@@ -179,12 +179,13 @@ struct StationswegTests {
             try anwenden(&h, nr, [.öffnen, .zurFrageV2, .abgeben(eingabe)])
             let b = try #require(h.stationen.letzter(.luzern, nr.code))
             if eingabe == .zahl(.passend) {
-                #expect(b.fragehilfe == nil && b.passt)
+                #expect(b.fragehilfe == nil && b.andererVorschlag == nil && b.passt)
                 continue
             }
             let rat = try #require(h.stationen.nächsterSchritt(nr))
             let hilfe = try #require(b.fragehilfe)
             let text = rat.text + rat.weitereHilfe(hilfe)
+            #expect(b.andererVorschlag == "750")
             #expect(text.contains("fünfzig") && text.contains("7") && text.contains("5"))
             for fremd in ["Acht", "408", "480", "903", "930", "die 4"] { #expect(!text.contains(fremd)) }
             #expect(rat.grund.contains("beide Vorschläge") == (eingabe == .zahl(.anderer)))
@@ -214,6 +215,7 @@ struct StationswegTests {
                 let rat = try #require(b.fragehilfe)
                 #expect(plan.auftrag == [rat.impuls, rat.schritt, rat.vergleich][i - 1])
                 #expect(plan.grund.contains("dieselbe Antwort") == (wahl && i == 2))
+                #expect((b.andererVorschlag == nil) == wahl)
                 #expect(h.stationen.nächsterSchritt(ID(code, .bern, i)) == nil)
                 #expect(h.stationen.nächsterSchritt(ID(code, .luzern, 1))?.weg == .hinweis)
             }

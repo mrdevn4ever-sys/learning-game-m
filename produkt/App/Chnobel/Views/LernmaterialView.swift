@@ -64,7 +64,7 @@ struct LernmaterialView: View {
                 Themenliste(fach: .bne, stufe: stufe, kanton: kanton,
                              lektionen: Lernmaterial.fachthemen(fach: .bne, stufe: stufe, kanton: kanton))
             case .aufgabe(let l): LernlektionView(lektion: l)
-            case .lernweg(let w): LernlektionView(lektion: w.lektion, einstieg: w.einstieg, grund: w.grund)
+            case .lernweg(let w): LernlektionView(lektion: w.lektion, einstieg: w.einstieg, lernweg: w)
             case .wiedersehen(let e):
                 LernlektionView(lektion: e.lektion, einstieg: e.angabe.einstieg)
             }
@@ -290,14 +290,14 @@ struct LernlektionView: View {
     @State private var angabe: Lektionsheft.Angabe?
     @State private var erwartet: Int?
 
-    private let grund: String?
+    private let lernweg: Lektionsweg?
     @State private var aussageOffen: Bool
     @State private var probeOffen: Bool
-    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil,
+    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, lernweg: Lektionsweg? = nil,
          aussageOffen: Bool = false) {
         _aussageOffen = State(initialValue: aussageOffen)
         _probeOffen = State(initialValue: aussageOffen && Aussageprobe.für(lektion) != nil)
-        self.grund = grund
+        self.lernweg = lernweg
         self.lektion = lektion
         var blatt = Lernseite()
         blatt.wechseln(einstieg)
@@ -461,8 +461,8 @@ struct LernlektionView: View {
             }
             ProgressView(value: Double(seite.teil.rawValue + 1), total: 3)
                 .tint(.teal).accessibilityHidden(true)
-            if let grund {
-                Text(grund).font(.callout).accessibilityIdentifier("lernen-weg-grund")
+            if let lernweg {
+                Text(lernweg.grund).font(.callout).accessibilityIdentifier("lernen-weg-grund")
             }
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
@@ -627,6 +627,7 @@ struct LernlektionView: View {
     private var tippBeimEinstieg: Bool {
         guard let z = zugang, z.bereit,
               let e = z.heft.wiedereinstieg(lektion, kanton: z.kanton, klasse: z.klasse) else { return false }
+        if let lernweg, !lernweg.berücksichtigt(e) { return false }
         return e.angabe == .schritt || e.angabe == .beispiel
     }
 

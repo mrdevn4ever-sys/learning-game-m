@@ -426,4 +426,41 @@ struct EigenwegTests: Stationsprobe {
         }
         #expect(alle.count == 1_405)
     }
+
+    @Test func eigeneEingabeVergleichtNurVorgabenUndLeererAbrufBleibtOffen() throws {
+        var antwortsprachen = Set<Reisefach>()
+        for s in Lernstation.wortschatz {
+            let k = try #require(s.kanton)
+            var h = Lernreise()
+            try #require(h.anwenden(.profil(k, s.klasse), zeit: 90) == true)
+            let nr = ID(s.code, k, 1)
+            try vorbereiten(&h, nr, s)
+            let anders = s.antworten[1 - s.richtig]
+            let eingabe = try #require(s.lesen("  " + anders + "  "))
+            try setze(&h, nr, .zurFrageV2)
+            try setze(&h, nr, .abgeben(eingabe))
+            let b = try #require(h.stationen.letzter(k, s.code))
+            let sprache: Reisefach = s.zielsprache == true ? s.fach : .deutsch
+            antwortsprachen.insert(sprache)
+            #expect(!b.passt && b.andererVorschlag == anders)
+            let teile = b.rückmeldeteile
+            #expect(teile.contains(Sprachstück(text: anders, fach: sprache)))
+            #expect(teile.contains(Sprachstück(text: s.antworten[s.richtig], fach: sprache)))
+            #expect(!teile.contains { $0.text == "  " + anders + "  " })
+            for abruf in [Stationsjournal.Abruf.zuerst, .nachPause] {
+                let zeit: Int64 = abruf == .zuerst ? 100 : 86_500
+                try zug(&h, nr, abruf, .beginnen, zeit)
+                let offen = try #require(h.stationen.letzter(k, s.code))
+                #expect(offen.andererVorschlag == nil && offen.zweiteHilfe == nil)
+                try zug(&h, nr, abruf, .festhalten(.offen), zeit)
+                try zug(&h, nr, abruf, .vergleichen, zeit)
+                try zug(&h, nr, abruf, .ohneAngabe, zeit)
+                let ende = try #require(h.stationen.letzter(k, s.code))
+                #expect(ende.zweiteHilfe?.contains("keinen eigenen Versuch") == true)
+                #expect(ende.andererVorschlag == anders)
+                #expect(h.stationen.termin(k, s.code, jetzt: zeit) == 86_500)
+            }
+        }
+        #expect(antwortsprachen == Set([.deutsch, .englisch, .franzoesisch]))
+    }
 }

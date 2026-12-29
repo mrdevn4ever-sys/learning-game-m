@@ -3333,6 +3333,7 @@ final class LernmaterialUITests: XCTestCase {
         eingeben("station-eingabe", "6", app)
         tippe("station-pruefen", app)
         XCTAssertTrue(finde("station-ergebnis", app).label.contains("anderen Wert"))
+        XCTAssertTrue(finde("station-andere-antwort", app).label.contains("«5»"))
         XCTAssertTrue(finde("station-weg-auftrag", app).label.contains("am weitesten"))
         XCTAssertFalse(element("station-fragehilfe-weg", app).exists)
         let frist = finde("station-termin", app).label

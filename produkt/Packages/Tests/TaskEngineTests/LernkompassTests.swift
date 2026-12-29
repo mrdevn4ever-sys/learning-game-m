@@ -527,7 +527,9 @@ struct LernkompassTests {
             let folge = try einstieg(h)
             #expect(folge.einstieg == .verstehen && folge.grund.contains("zweimal"))
             #expect(h.verfügbar(folge) && !h.verfügbar(alt))
-            #expect(h.lektionen.letzter(.luzern, k.id)?.angabe == .erklären)
+            let eintrag = try #require(h.lektionen.letzter(.luzern, k.id))
+            #expect(eintrag.angabe == .erklären && alt.berücksichtigt(eintrag))
+            #expect(!folge.berücksichtigt(eintrag))
             var kopie = Lernreise()
             for s in h.schritte { try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true) }
             #expect(try einstieg(kopie) == folge)
@@ -560,9 +562,15 @@ struct LernkompassTests {
             try #require(h.anwenden(.lektionscheckV1(k, 1, 1, ziel, .beispiel, 2), zeit: t) == true)
             let neu = try #require(h.modulLernwege.first)
             #expect(neu.einstieg == .verstehen && h.verfügbar(neu) && !h.verfügbar(w))
+            let unsicher = try #require(h.lektionen.letzter(k, ziel))
+            #expect(neu.berücksichtigt(unsicher))
             try runde(&h, start, um: t, tipp: true)
             let hilfe = try #require(h.modulLernwege.first)
             #expect(hilfe.einstieg == .selbst && hilfe.grund.contains("Tipp") && !h.verfügbar(neu))
+            #expect(!hilfe.berücksichtigt(unsicher))
+            try #require(h.anwenden(.lektionscheckV1(k, 1, 2, ziel, .schritt, 0), zeit: t) == true)
+            let danach = try #require(h.lektionen.letzter(k, ziel))
+            #expect(hilfe.berücksichtigt(danach) && !h.verfügbar(hilfe))
         }
     }
 }

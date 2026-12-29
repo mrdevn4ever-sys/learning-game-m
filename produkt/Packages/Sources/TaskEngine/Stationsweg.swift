@@ -227,6 +227,15 @@ public extension Stationsjournal {
 }
 
 public extension Stationsjournal.Beleg {
+    /// Bei eigener Eingabe sind die beiden Möglichkeiten oft noch unbekannt.
+    /// Nur den hinterlegten anderen Vorschlag zeigen, nie den Eingabetext.
+    var andererVorschlag: String? {
+        guard !passt, blatt.fragtAktuell, !blatt.auswahl, arbeitsblatt == nil else { return nil }
+        let s = blatt.station
+        guard s.antworten.count == 2, s.antworten.indices.contains(s.richtig) else { return nil }
+        return s.antworten[1 - s.richtig]
+    }
+
     var fragehilfe: Stationsjournal.Fragehilfe? {
         guard !passt, arbeitsblatt == nil else { return nil }
         let s = blatt.station
@@ -252,6 +261,9 @@ public extension Stationsjournal.Beleg {
     var zweiteHilfe: String? {
         guard !passt, arbeitsblatt == nil else { return nil }
         let s = blatt.station
+        if let weg = eigenerWeg, weg.fertig, weg.form == .offen {
+            return "Du hast noch keinen eigenen Versuch gemacht. Zeichne eine Idee zur zweiten Aufgabe oder erkläre sie laut."
+        }
         switch (erneuterWeg?.vergleich ?? zweite).angabe {
         case .unsicher: return "Du bist bei der zweiten Aufgabe noch unsicher. " + s.hilfenZumWechsel[0]
         case .üben: return "Du möchtest die zweite Aufgabe üben. " + s.hilfenZumWechsel[1]

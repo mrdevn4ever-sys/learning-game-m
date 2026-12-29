@@ -408,6 +408,13 @@ public struct Lektionsweg: Equatable, Sendable {
         self.init(eintrag.lektion, kanton: eintrag.kanton, heft: heft, thema: nil)
     }
 
+    /// Auch die Zusatzfrage darf eine frühere Selbsteinschätzung nicht
+    /// über die jüngere Kartenantwort stellen. Neue Angaben bleiben gültig.
+    public func berücksichtigt(_ eintrag: Lektionsheft.Eintrag) -> Bool {
+        eintrag.kanton == kanton && eintrag.lektion == lektion &&
+            eintrag.id >= (quelle?.lektionsstand ?? 0)
+    }
+
     public var ansage: String {
         lektion.fach.titel + ". " + lektion.titel + ". " + grund + " Öffne «" + einstieg.titel + "»."
     }

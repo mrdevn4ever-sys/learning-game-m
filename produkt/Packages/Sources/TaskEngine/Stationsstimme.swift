@@ -224,6 +224,10 @@ public extension Stationsjournal.Beleg {
         folge.append(Sprachstück(text: "Hier passt", fach: .deutsch))
         folge.append(Sprachstück(text: s.antworten[s.richtig], fach: antwortfach))
         folge += Sprachstück.anweisung(grund, fach: s.fach)
+        if let andererVorschlag {
+            folge.append(Sprachstück(text: "Der andere Vorschlag lautet", fach: .deutsch))
+            folge.append(Sprachstück(text: andererVorschlag, fach: antwortfach))
+        }
         if let weitere = s.varianten, !weitere.isEmpty {
             folge.append(Sprachstück(text: "Auch möglich", fach: .deutsch))
             folge += weitere.map { Sprachstück(text: $0, fach: antwortfach) }
