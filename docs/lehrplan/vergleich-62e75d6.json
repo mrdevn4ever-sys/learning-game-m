@@ -1,0 +1,40 @@
+{
+  "projekt": "mrdevn4ever-sys/learning-game-m",
+  "stand": "62e75d660da1d1d6638456ccf4618b0e1e9e79c8",
+  "baum": "eaeaca116a79e55dd5404407808c6ceb51b8092f",
+  "datum": "2026-12-29",
+  "verfahren": "GitHub Compare, erste und letzte Seite mit je einem Commit. Zusammenfassung der Antwortfelder ohne Namen und E-Mail-Adressen.",
+  "hinweis": "Getrennte Online-Beobachtung. Keine unabhängige Freigabe und kein lokaler Nachweis der Abstammung durch den Baumexport.",
+  "vergleiche": [
+    {
+      "name": "Basis",
+      "vorgänger": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "gemeinsameBasis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "vor": 431,
+      "zurück": 0,
+      "endstand": "62e75d660da1d1d6638456ccf4618b0e1e9e79c8",
+      "baum": "eaeaca116a79e55dd5404407808c6ceb51b8092f",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2...62e75d660da1d1d6638456ccf4618b0e1e9e79c8?per_page=1&page=431"
+    },
+    {
+      "name": "Heft",
+      "vorgänger": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "gemeinsameBasis": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "vor": 411,
+      "zurück": 0,
+      "endstand": "62e75d660da1d1d6638456ccf4618b0e1e9e79c8",
+      "baum": "eaeaca116a79e55dd5404407808c6ceb51b8092f",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/1ce15ff878cd82b2d4e39aab701671ce758a55f9...62e75d660da1d1d6638456ccf4618b0e1e9e79c8?per_page=1&page=411"
+    },
+    {
+      "name": "Werkzeuge",
+      "vorgänger": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "gemeinsameBasis": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "vor": 400,
+      "zurück": 0,
+      "endstand": "62e75d660da1d1d6638456ccf4618b0e1e9e79c8",
+      "baum": "eaeaca116a79e55dd5404407808c6ceb51b8092f",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/4f8bc662dc79ff93f21bb9c3eac1fffd7599734c...62e75d660da1d1d6638456ccf4618b0e1e9e79c8?per_page=1&page=400"
+    }
+  ]
+}
