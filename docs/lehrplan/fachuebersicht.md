@@ -1,6 +1,6 @@
 # Chnobel · Fächer und Klassen im Überblick
 
-[App und Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [Abgleich mit den 13 Kriterien](abnahme.md) · [Prüfung der 25 überarbeiteten Karten und 64 Jahresaufträge](auftragsbezug.md)
+[App und Pakete](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af0804cfe447c3d7ab6567d0b4c20e9f60e3d271) · [Abgleich mit den 13 Kriterien](abnahme.md) · [Prüfung der 25 überarbeiteten Karten und 64 Jahresaufträge](auftragsbezug.md)
 
 **Alle 11 Lernbereiche sind vertreten.** In jedem Kanton gibt es 60 Kombinationen aus Fach und Klasse mit jeweils einem Lernweg. In Luzern beginnt Englisch in Klasse 3, im deutschsprachigen Bern Französisch. Die zweite Fremdsprache kommt jeweils in Klasse 5 dazu.
 
