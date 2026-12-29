@@ -1,5 +1,16 @@
 # Blocker
 
+## Prüfstand 89340b5 · 29. Dezember 2026
+
+[Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Messwerte und Abgrenzung](../docs/lehrplan/deutschvergleich-89340b5.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-89340b5.json)
+
+- Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) betreffen 3a5cb7c. Bei der letzten Abfrage lagen zu diesen beiden Aufträgen keine ausgeführten Testschritte vor. Für 89340b5 sind alle 298 Apple-Fälle, Laufzeitwarnungen, Startzeiten, Ton, Speicherverbrauch und unabhängige Beobachtungen am Gerät offen. Das Ergebnis von [106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) ist in der [Geräteprüfung](../docs/lehrplan/geraetecheck.md) ergänzt.
+- Der [Dateiabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594606567/job/162744589585) ersetzt weder die geschützte [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) mit drei historischen Bindungsfehlern noch die externe Revisionsbindung von ADR 0011. Die Pflichtläufe für diesen Kandidaten und die unabhängige Freigabe sind offen.
+- Die [13 Kriterien](../docs/lehrplan/abnahme.md) erfordern unter anderem unabhängige fachliche Prüfungen, verdeckte Handschriftgruppen, Bildschirm- und Bedienprüfungen, die Kontrolle von Elternbereich, Textbelegen, Urheberrechten und Datenschutz. Die Aufgaben wurden mit KI gegengelesen. Die Wirkung bei Kindern ist unbekannt.
+- Nachweise der getrennten Rollen, der privaten Prüf- und Archivbereiche, des wirksamen Branchschutzes und der geschützten Release-Umgebung fehlen. Die GitHub-Abfragen zu Schutzregeln, Umgebungen und Secret-Namen lieferten keine verifizierbare Auskunft. Die Apple-Developer-Mitgliedschaft, der App-Datensatz mit Bundle-ID, das Signieren und der App-Store-Connect-Zugang für diesen Build sind nicht bestätigt. Es liegt kein verarbeiteter interner TestFlight-Build vor.
+
+Die folgenden Einträge dokumentieren frühere Stände.
+
 ## Offene Nachweise zu 3a5cb7c am 29. Dezember 2026
 
 [Stand 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3a5cb7c.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)

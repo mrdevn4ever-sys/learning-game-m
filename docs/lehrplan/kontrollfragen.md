@@ -1,5 +1,11 @@
 # Kontrollfragen ohne den vorherigen Auftrag
 
+## Deutsch · 89340b5
+
+Was reimt sich auf «Tisch»? Wer «Tuch» wählt, wird zuerst auf den Klang nach dem T aufmerksam. Eine weitere Hilfe lädt dazu ein, beide Wortpaare langsam auszusprechen. Nach einem erneuten Fehlversuch steht dieser Schritt zuerst. Die Lösung und die zweite Anwendung behalten ihre eigenen Texte.
+
+[Sechs Deutschhefte](deutschfragen.md) enthalten alle 148 Fragen, 296 Hilfen und den Vergleich mit der passenden Begründung. 33 Erklärungen stammen aus der präzisierten Antwortfassung der App. Bei vier Stationen beschreiben [Vorlesen und VoiceOver](geraetecheck.md) den Unterschied zwischen den Schreibweisen. Die Zuordnung folgt dem tatsächlichen Vorschlag nach dem Mischen. Gespeicherte ältere Fragefassungen verwenden ihre bisherige Aussprache.
+
 ## Beim Ergebnis die passende Hilfe finden · 3a5cb7c
 
 **Ein Beispiel aus Klasse 3.** Die erste Aufgabe vergleicht 408 und 480. In der Kontrollfrage ist siebenhundertfünf gesucht. Bei der Eingabe 750 hilft der Unterschied zwischen «fünf» und «fünfzig». Mit **Noch eine Hilfe zur Frage** folgt die Arbeit an der Hunderter-, Zehner- und Einerspalte. Die weitere Aufgabe zu 903 und 930 hat eigene Hinweise. Das [Heft für Klasse 3](mathefragen-3.md) enthält die Kontrollfrage und die beiden Hilfen.

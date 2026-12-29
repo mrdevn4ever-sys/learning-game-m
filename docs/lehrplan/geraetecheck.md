@@ -2,6 +2,21 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Vier Schreibweisen bei der Auswahl · 89340b5
+
+Für jede Zeile ein leeres Testprofil verwenden. Die Antworten zuerst ohne Sicht auf den Bildschirm mit VoiceOver unterscheiden. Die beiden Tasten zum Vorlesen gesondert ausprobieren. Bei einem erneuten Aufruf die Positionen mit den sichtbaren Wörtern abgleichen. Die Beschreibung darf den Buchstaben erklären und vor der Bestätigung keine Bewertung verraten.
+
+| Klasse und Station | Beobachtung |
+|---|---|
+| 2 · D.4.F.1.b | «Stern» mit den beiden Buchstaben wählen. In der Rückmeldung nur die gewählte Schreibweise hören. Es darf keine Fehlerhilfe erscheinen. |
+| 2 · D.5.E.1.b | Bei «Spiel» den Vorschlag mit vier Buchstaben wählen. «Spatz» erscheint im zweiten Hinweis. Auf- und Zuklappen verändert den Termin nicht. |
+| 3 · D.4.A.1.e | Die Stellen vor und hinter «Insel» auch mit grosser Schrift unterscheiden. Nach der Wahl hinter dem Wort den Auftrag mit den drei Zetteln öffnen. |
+| 6 · D.5.E.1.d | Die Wahl mit E antippen und zum freien Schreiben zurückkehren. Die Antworttasten und ihr Ton müssen verschwinden. Nach erneuter Auswahl darf keine alte Wahl voreingestellt sein. Die Hinweise zur Einzahl gehören zur Frage, die nächste Lösung bleibt verdeckt. |
+
+[Bedienungstests](https://github.com/mrdevn4ever-sys/learning-game-m/blob/89340b508cc83db74dfe9b2040b040157f288890/produkt/App/ChnobelUITests/LernmaterialUITests.swift) · [Übungshefte](deutschfragen.md). Der [Auftrag für 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) enthält diese vier Fälle noch nicht.
+
+## Allgemeine Geräteprobe
+
 | Versuch | Erwartetes Verhalten |
 |---|---|
 | Erster Start ohne Internet | Bildprofile, zwei Verkehrsmittel, Fachwahl, Hilfen und Antworten bleiben erreichbar. Bei fehlender lokaler Stimme ist weiterhin eine Textfassung verfügbar. |
@@ -227,7 +242,7 @@ Im [früheren Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 
 ## Hilfe zur Antwortform · 02cf1e1
 
-Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) enthält zwei neue Fälle zur [Formübung](formuebung.md) im vollständigen Projekt und in der Fachprobe. Die Ausführung ist offen.
+Die [Apple-Diagnose 106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) für 02cf1e1 lief vom 28. Dezember 2026 um 10.38 Uhr bis zum 29. Dezember um 19.50 Uhr Schweizer Zeit. Im [Fachlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterte nach der Formübung das zweite Öffnen der Deutschaufgabe. Der Neustartfall bestand. Bei der freien Skizze fand der Test die Zeichenfläche nicht. Zwei Vorlesetests bestanden, die gesonderte Auswertung meldete Laufzeitwarnungen. Die drei Jobs ipad, lernproben und einzelproben wurden ohne ausgeführte Schritte abgebrochen. Diese Meldung belegt kein Ergebnis zum heutigen Quellstand.
 
 1. **testAntwortformInHausaufgabeOhneAbgabeUeben** prüft das Beispiel nach «Fisch». Vor der Wahl darf keine Auflösung erscheinen. Nach «Mo» und Bestätigung soll die Erklärung die beiden Buchstaben unterscheiden. Zurück im Feld steht weiterhin «Fisch». Nach der eigenen Abgabe ist die angeforderte Hilfe erkennbar. Beim Schliessen verschwindet der Hausaufgabenversuch.
 2. **testAntwortformNachNeustartOhneEingabeUndOhneBeispielwahl** startet mit einer Zahl samt Einheit. Nach der Wahl die App beenden, neu öffnen und die private Eingabe prüfen. Das Beispiel darf dabei nicht erscheinen. Bei einem ausgeschriebenen Zahlwort erneut öffnen. Die alte Wahl ist verschwunden. Die bestätigte Kurzantwort muss den Hinweis auf die angeforderte Hilfe enthalten und der gewöhnliche Tipp bleibt geschlossen.

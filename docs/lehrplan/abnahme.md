@@ -1,5 +1,23 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Deutschfragen und hörbare Schreibweisen · 29. Dezember 2026
+
+[Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Arbeitshefte](deutschfragen.md) · [Ergebnisse](deutschvergleich-89340b5.json)
+
+Die [Hilfen zur Kontrollfrage](kontrollfragen.md) greifen das entscheidende Merkmal der jeweiligen Deutschaufgabe auf. Bei «Hände» und «Hende» soll die Systemstimme auch den zweiten Buchstaben unterscheiden. Für «Insel», «Stern» und «Spiel» sind ebenfalls eigene Ansagen hinterlegt. Erkennbarkeit, fachliche Wirkung und unabhängige Freigabe bleiben offen.
+
+Die [Paketdiagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52593943178/job/162742315064) bestand mit 2’047 Swift-Tests in 195 Gruppen. Je 148 Deutschfragen für Luzern und Bern wurden mit beiden Antwortreihenfolgen und beiden Wahlmöglichkeiten geprüft. Die sechs Hefte verwenden dieselben 148 Fragen. Der [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743956689) erkannte 740 einzeln veränderte Stellen in Kopien der Hefte. Die zusätzliche Prüfung zu den Rechenheften erkannte alle 905 Änderungen.
+
+Der [erste Dateiabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743957149) scheiterte an 17 Nachweisdateien, die seit 3a5cb7c ausserhalb des Produkts hinzukamen. Der [korrigierte Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594606567/job/162744589585) desselben Produktstands bestätigte die 715 betroffenen Produktpfade, den vollständigen Bestand mit 2’203 Pfaden und die 63 Gegenproben. Die ursprüngliche Fehlermeldung bleibt erhalten.
+
+Der [Plan mit elf Gruppen](ipadfolgen-89340b5.json) verlangt 244 Bedienungsfälle, 44 Speichertests und zehn Tonprüfungen. Die Prüfsummen der Gruppen eins bis neun stimmen mit [3a5cb7c](ipadfolgen-3a5cb7c.json) überein. Die beiden letzten Gruppen enthalten je 14 UI-Fälle und vier native Tests. Der [Werkzeuglauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743956689) bestand mit 65 Prüfungen der Aufteilung und Auswertung einschliesslich nachgebildeter Xcode-Ergebnisse. Die vier neuen Tests zur Schreibung sind im Inventar erfasst. Die [Geräteprobe](geraetecheck.md) steht aus.
+
+Die Pflichtprüfung und die unabhängigen Nachweise sind für 89340b5 nicht vollständig. Der [Textabgleich](deutschvergleich-89340b5.json) zählt 27’509 Swift-Zeichenketten und 65’224 Einträge der Inhaltskataloge mit offenem Belegstatus. Die Mengen überschneiden sich. Der Stand ist weder signiert noch als interner TestFlight-Build bestätigt.
+
+## Bisherige Einzelbelege bis 3a5cb7c
+
+Die folgenden Abschnitte halten die jeweiligen früheren Prüfstände fest. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) für 294 Fälle wurde vor der Ergänzung der vier Deutschprüfungen beauftragt. Ein Ergebnis dieses Laufs gilt ausschliesslich für seine damaligen Quellen.
+
 Stand 29. Dezember 2026 · [App und Pakete 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [iPad-Diagnose in zehn Teilen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
 
 Die [sechs Mathe-Übungshefte](mathefragen.md) enthalten die 181 Kontrollfragen mit 362 auf die jeweilige Frage abgestimmten Hilfen. Der [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) prüft den Wortlaut, die Antworten, die Begründungen und die Zuordnung der Registerseiten für LU und BE. Er erkannte 905 einzeln veränderte Stellen in Kopien.
@@ -72,7 +90,7 @@ Die [248 zusätzlichen Lückensätze](lueckensaetze.md) gehören zu den Wortkart
 
 **Keine Freigabe.** Die rechte Spalte nennt jeweils eine Bedingung, die für den Abschluss noch offen ist. Der verbindliche Umfang steht in [Abschnitt 21 des Masterprompts](../../MASTERPROMPT.md). Die Nummerierung entspricht diesem Abschnitt.
 
-## Kurzüberblick
+## Kurzüberblick bis 3a5cb7c
 
 | Bereich | Nachweis auf dem Entwicklungszweig | Offener Teil der Abnahme |
 |---|---|---|
@@ -81,7 +99,7 @@ Die [248 zusätzlichen Lückensätze](lueckensaetze.md) gehören zu den Wortkart
 | Technik und Geräte | 2’043 bestandene Pakettests. 240 Oberflächen-, 44 Speicher- und zehn Tonfälle sind für Apple registriert. | Drei Prüfungen zum früheren Quellstand sperren die Integration. Die [Geräteproben](geraetecheck.md), die Prüfung der Barrierefreiheit und die verdeckten Handschrifttests sind offen. |
 | Interner Build | Die Werkzeuge für die [Vorbereitung von TestFlight](../../steuerung/werkzeuge/lernreise/testflight/README.md) wurden mit Testdaten geprüft. | Unabhängige Freigabe, bestätigter Zugang zu App Store Connect, signiertes Archiv und bestätigte Verarbeitung bei Apple fehlen. Niemand wurde eingeladen. |
 
-## Einzelnachweise zu den 13 Kriterien
+## Einzelnachweise zu den 13 Kriterien bis 3a5cb7c
 
 | Kriterium | Was vorliegt | Was offen ist |
 |---|---|---|
@@ -99,6 +117,6 @@ Die [248 zusätzlichen Lückensätze](lueckensaetze.md) gehören zu den Wortkart
 | 12 · Aussagegrenzen | [Zeitangaben und Auswahl im Reisebuch](elternbericht.md) mit gekennzeichneten unbekannten Zeitpunkten bei Kapitelnotizen und Plättchen. [65’224 offene Textstellen](textinventar.md) einschliesslich der Metadaten in 101 Katalogen. Zusätzlich [27’482 Zeichenketten in 354 Swift-Dateien](swifttexte-3a5cb7c.json) mit offenem Belegstatus. Beide Zählungen überschneiden sich. 43 vollständige Blöcke, 1’456 einzelne Einträge, 64 Jahresaufträge und die Felder von 168 Auswahlkarten gegen die lokalen Quelldaten geprüft. Die beiden Quellverweise der Mathematik sind aktualisiert. Die [Fahrten](luzernfahrt.md) vergleichen die gewählte Option. Alle drei Ortswahlen bleiben bei jeder Ankunft mit und ohne Hilfe gleich. Im geschützten Reisebuch sind Tätigkeiten und Grenzen für 402 Grundregistereinträge und 56 weitere Fachaufgaben je Kanton hinterlegt. Dazu kommen pro Kanton 66 separat gezählte Aufgabenserien und Fälle auf 62 Stufen. Die 21 Laboraufträge, 144 Mathematikstationen, 114 Deutschstationen, 201 Fremdsprachenstationen, 304 NMG-Stationen, 150 Sportstationen, 110 Musikstationen, 95 Gestaltungsstationen, 88 Zusatzstationen und 199 weitere Stationen enthalten jeweils eine gesonderte Grenze. Stufen, ergänzende Vorschläge und gröbere Bezüge sind getrennt. | Alle sichtbaren, gesprochenen und exportierten Texte mit den tatsächlich zulässigen Aussagen abgleichen. |
 | 13 · TestFlight | Elf Prüfungen der Gerätewerkzeuge und 26 Prüfungen der TestFlight-Werkzeuge mit Testdaten bestanden. | Signiertes Archiv, passender Export, Apple-Verarbeitung und bestätigte interne Testbereitschaft. Keine Einladung, keine Verteilung. |
 
-## Prüfumfang des Produktstands
+## Prüfumfang von 3a5cb7c
 
 Das beim Start der Diagnose gebundene Inventar enthält 2’043 Pakettests, 44 native Speichertests, zehn native Tonprüfungen und 240 Oberflächentests. SHA-256 des kanonischen Inventars ist `f0aeafe06eb726ee25a4b9e560aa43d331c4f43f145121fda7728a96ad31b95d`. Die Zählung nach dem bisherigen Namenspräfix erfasst 230 Methoden. [Fünf separate Prüfungen](../../steuerung/werkzeuge/lernreise/test_registered_ui.py) kontrollieren die zehn zusätzlich registrierten Selektoren. Das vollständige Inventar umfasst beide Gruppen. Die 294 nativen Fälle gehören zur Apple-Diagnose. Sie sind in den 2’043 unter Linux bestandenen Fällen nicht enthalten. [Zehn Gruppen](ipadfolgen-3a5cb7c.json) enthalten zusammen alle 294 Identitäten. [64 Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) mit dem echten Inventar und nachgebildeten Xcode-Antworten kontrollieren die Aufteilung und Auswertung. Der [zusätzliche Abgleich](../../steuerung/werkzeuge/lernreise/ipadfolgen/unterbrueche.py) ordnet alle 66 begonnenen [früheren Einzelprüfungen](ipad-einzelproben-b707f60.json) zu und verwirft vier absichtliche Veränderungen. Über alle berücksichtigten Läufe liegen damit 39 Namen mit Fehlern und 15 mit Unterbrechungen vor. Beide Gruppen können sich überschneiden. Frühere Einzelprüfungen und Wiederholungen werden nicht auf die 294 angerechnet. Der ungeteilte Pflichtlauf, reale Gerätebelege und eine unabhängige Beurteilung bleiben erforderlich.

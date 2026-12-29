@@ -373,3 +373,7 @@ Die sechs [Papieraufgaben](lehrplan/fensterbilder.md), die Bildbeschreibungen, z
 ## Mathematische Kontrollfragen · 29. Dezember 2026
 
 Die 362 Denkanstösse und Schritte zu 181 Fragen wurden mit KI aus den eigenen Kontrollfragen für [diesen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) erstellt und nochmals auf erkennbare Missverständnisse gelesen. Die [sechs Rechenhefte](lehrplan/mathefragen.md) verwenden die bereits im Projekt enthaltenen Aufgabentexte, Lösungen und Hinweise. Die Tabellen verweisen auf die bestehenden kantonalen PDF-Fundstellen. Es wurden keine fremden Bilder, Lehrbuchseiten oder Tonaufnahmen aufgenommen. Die abschliessende unabhängige Quellen-, Fach- und Rechteprüfung steht aus.
+
+## Deutschfragen · 29. Dezember 2026
+
+Die 296 Hilfetexte und acht Beschreibungen der Schreibweise in [Stand 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) sind eigene, mit KI erstellte Ergänzungen der Deutschstationen. Die [sechs Hefte](lehrplan/deutschfragen.md) verwenden die bestehenden 148 Fragen und Lösungen. Die beiden kantonalen Register verweisen auf die Lehrplanseiten. Es wurden keine Sprachaufnahmen, Bilder oder Lehrbuchseiten übernommen. Die Verbindung von Laut, Schrift und Aufgabenstellung bleibt unabhängig zu prüfen.

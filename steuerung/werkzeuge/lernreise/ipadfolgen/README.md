@@ -1,10 +1,18 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 2’043 Paketfälle und 294 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 54 nativen Fälle und 240 UI-Fälle. Die Paketprüfung bleibt separat.
+[Stand 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-89340b5.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743956689)
 
-Die früheren 249 Identitäten und die Fallfrage in Gruppe drei bleiben in ihren bisherigen Gruppen. Die ersten drei Gruppen enthalten je eine neue Prüfung für das Nachlesen, die getrennten Restfelder und den Wechsel zwischen Uhrzeit und Bruchvergleich. In den Gruppen vier, fünf und sechs kommen die Rücknahme von Plättchen, zwei gleiche Gruppen ohne Rest und der Einstieg über den Kartentipp dazu. Die Gruppen sieben bis neun prüfen zusätzlich die Aussageprobe, die eigene Einschätzung im Kompass und den Themenwechsel nach der Vertiefungsrunde. Gruppe eins prüft zusätzlich zwei Entwürfe, Gruppe zwei die drei Vergleichskarten und Gruppe drei die Ansagen beim Wiederholen. Jede der bisherigen neun Gruppen enthält genau 24 Bedienprüfungen. In der zehnten Gruppe liegen 24 weitere Bedienprüfungen, vier Tonproben und vier zusätzliche Speichertests. Dazu gehört die Prüfung von Profilwahl, Lernreise und Jahresauftrag bei grosser Schrift. Alle 290 bisherigen Zuordnungen bleiben gleich. Die vier neuen Methoden in Phase0StoreTests prüfen den ersten Schreibversuch, einen Abbruch zwischen Datenbank und Schlüsselbund, eine unpassende Reservierung sowie den Zustand nach einem fehlgeschlagenen Eintrag. Die Bedienwege zur Farbfrage und zum Reim prüfen zusätzlich den Einstieg über das Hausblatt und die vollständige Heftfrage. Die Deutschprobe zu den Anlauten und die Musikprobe zum Ausklingen enthalten zusätzliche Schritte zum zweiten Versuch und zum Wechsel zwischen Frage und Lektion. Die Grenzen von 14 bis 24 Oberflächen- und 4 bis 13 nativen Fällen gelten für alle zehn Gruppen. Die Zuordnung verlangt alle 294 Methoden genau einmal. Die 64 Werkzeugtests prüfen auch, ob zwei der neuen Methoden unerlaubt die Plätze getauscht haben. Frühere Zeiten und Fehlermeldungen werden ausschliesslich den damals tatsächlich vorhandenen Methoden zugeordnet. Die [aktuelle Aufteilung](../../../../docs/lehrplan/ipadfolgen-3a5cb7c.json) enthält die getrennten Summen und Prüfsummen.
+Das gebundene Inventar enthält 2’047 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
 
-## Warum zehn Gruppen
+Die bisherigen Gruppen eins bis neun enthalten weiterhin je 24 Bedienungstests. Die 249 historischen Zuordnungen werden unverändert verglichen. Die vier neuen Aufgaben betreffen «Hand», «Insel», «Spiel» und «Stern». Damit die Grenze von 24 gewahrt bleibt, erhalten die beiden letzten Gruppen je 14 Bedienungstests und vier native Tests. Gruppe zehn enthält die ersten 14 Einträge von NACHRICHTEN und die Tonproben. Gruppe elf enthält die übrigen zehn, die vier Schreibweisen und die Eröffnungstests. Der Vergleich weist eine Verschiebung auch dann ab, wenn die Gesamtzahl stimmt.
+
+## Offene Aufträge
+
+[Die Auskunft](../warteliste.py) liest mit der GitHub-CLI die noch offenen iPad-Diagnosen und ihre Jobs. Der Aufruf aus dem Projektordner lautet `python3 -IB steuerung/werkzeuge/lernreise/warteliste.py`. Leere Joblisten, bereits laufende Jobs innerhalb wartender Aufträge und wechselnde Stände werden getrennt behandelt. Der Aufruf startet und beendet keine Aufträge. Vor einem Zusatzlauf den jüngsten Produktstand und die offenen Aufträge vergleichen. Änderungen für eine gemeinsame Diagnose bündeln. Die Auskunft ist keine Freigabe und keine Sperre gegen gleichzeitige Starts.
+
+[Vorlage der Fachgruppen](vorlagen/ipad-89340b5.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-89340b5.yml). Diese Dateien sind inaktiv und an 89340b5 und den festen Werkzeugstand gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
+
+## Warum elf Gruppen
 
 Zwei frühere Jobs brachen nach je 305 Minuten ab. Die [erste Beobachtung](../../../../docs/lehrplan/ipad-d476ff6-b23fde2.json) enthält 66 abgeschlossene Oberflächenfälle und die [zweite](../../../../docs/lehrplan/ipad-87b835d-b23fde2.json) enthält 57. Zusammen gibt es 69 unterschiedliche gemessene Fälle. Elf davon scheiterten mindestens einmal. Beim zweiten Lauf gab Xcode nach dem Start der nächsten App während 7’876 Sekunden nichts mehr aus. Das sagt nichts über die fachliche Richtigkeit der Textaufgabe.
 
@@ -32,7 +40,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 3a5cb7c2f0098e51622f3a7fc97429d29873291a
+git -C "$werkzeug" worktree add --detach "$ordner/app" 89340b508cc83db74dfe9b2040b040157f288890
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
@@ -50,7 +58,7 @@ Die Tests prüfen den echten Quellstand, bauen jedoch künstliche Ergebnisbäume
 - Vor und nach der Ausführung müssen beide Checkouts sauber sein. Das Testprojekt wird für einen verfügbaren iPad-Simulator lokal mit Ad-hoc-Signatur gebaut. Der festgelegte Stand und die Werkzeuge werden jeweils durch die vollständige Commitkennung gebunden.
 - Jeder Teil verlangt einen erfolgreichen Prozess, genau das erwartete Zielgerät, einen fehlerfreien Testbaum ohne Laufzeitwarnung und das genaue Teilinventar. Der unveränderte Prüfer im Produkt wertet die Identitäten aus. Auch das lokale XCTest-Protokoll muss zu jeder UI-Identität genau einen Start und ein erfolgreiches Ende enthalten. Die beiden Wiedergabestarts müssen im vorgesehenen Lesetipp liegen.
 - Nur die geprüften Testkennungen und die Angaben zur Zuordnung werden intern an die Zusammenführung übergeben. Die Reihenfolge der Jobs spielt keine Rolle. Kein Ergebnisbündel, Bildschirmbild, Archiv oder Rohprotokoll wird als Artefakt hochgeladen.
-- Die Zusammenführung prüft die zehn direkt abhängigen Jobs, den Versuch, alle Gruppen und jede Kennung. Nach einer Teilwiederholung mit anderer Versuchsnummer bleiben gemischte Ergebnisse gesperrt.
+- Die Zusammenführung prüft die elf direkt abhängigen Jobs, den Versuch, alle Gruppen und jede Kennung. Nach einer Teilwiederholung mit anderer Versuchsnummer bleiben gemischte Ergebnisse gesperrt.
 - Selbst eine erfolgreiche Zusatzdiagnose liefert weder das unabhängige Urteil noch eine Freigabe für TestFlight.
 
 ## Zwei ältere, nach der Planung eingetroffene Läufe
@@ -63,4 +71,4 @@ Die [zusätzliche Kontrolle](unterbrueche.py) ordnet 66 gestartete Fälle aus [b
 
 [Auswertung](spaetlauf.py) liest die öffentlichen Protokollauszüge für [4161ac0](../../../../docs/lehrplan/ipad-einzelproben-4161ac0.json) und [f2d4718](../../../../docs/lehrplan/ipad-durchlauf-f2d4718.json). Sie ordnet begonnene Fälle ihren heutigen Gruppen über die vollständigen Testkennungen zu. Bei den 46 nativen Methoden wird die Menge der aufgezeichneten Namen abgeglichen. Für die vier weiteren Tonprüfungen gibt es in diesem früheren Lauf keinen Treffer. Die Zeitgrenzen und die Aufteilung des [gebundenen Plans](plan.py) bleiben unverändert.
 
-Die [Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) prüfte 56 und 42 begonnene Bedienfälle. Elf Kennungen kamen in beiden Protokollen vor. Bei drei Kennungen stehen in beiden Protokollen Fehler. Die [Liste der zu prüfenden Fälle](../../../../docs/lehrplan/ipad-rueckwege-3a5cb7c.json) trennt fehlgeschlagene von unterbrochenen Fällen und enthält keine Freigabe.
+Die [frühere Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) prüfte 56 und 42 begonnene Bedienfälle. Elf Kennungen kamen in beiden Protokollen vor. Bei drei Kennungen stehen in beiden Protokollen Fehler. Die [Liste der zu prüfenden Fälle](../../../../docs/lehrplan/ipad-rueckwege-3a5cb7c.json) trennt fehlgeschlagene von unterbrochenen Fällen und enthält keine Freigabe.

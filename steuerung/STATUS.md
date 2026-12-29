@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Deutschfragen und hörbare Schreibweisen · 29. Dezember 2026
+
+[Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Arbeitshefte](../docs/lehrplan/deutschfragen.md) · [Ergebnisse](../docs/lehrplan/deutschvergleich-89340b5.json) · [13 Kriterien](../docs/lehrplan/abnahme.md)
+
+Die [Paketdiagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52593943178/job/162742315064) bestand mit 2’047 Swift-Tests in 195 Gruppen. Je 148 Deutschfragen für Luzern und Bern wurden mit beiden Antwortreihenfolgen und beiden Wahlmöglichkeiten geprüft. Die sechs Hefte verwenden dieselben 148 Fragen. Der [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743956689) erkannte 740 einzeln veränderte Stellen in Kopien der Hefte. Die zusätzliche Prüfung zu den Rechenheften erkannte alle 905 Änderungen.
+
+Der [erste Dateiabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743957149) scheiterte an 17 Nachweisdateien, die seit 3a5cb7c ausserhalb des Produkts hinzukamen. Der [korrigierte Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594606567/job/162744589585) desselben Produktstands bestätigte die 715 betroffenen Produktpfade, den vollständigen Bestand mit 2’203 Pfaden und die 63 Gegenproben. Die ursprüngliche Fehlermeldung bleibt erhalten.
+
+Der [Plan mit elf Gruppen](../docs/lehrplan/ipadfolgen-89340b5.json) verlangt 244 Bedienungsfälle, 44 Speichertests und zehn Tonprüfungen. Die Prüfsummen der Gruppen eins bis neun stimmen mit [3a5cb7c](../docs/lehrplan/ipadfolgen-3a5cb7c.json) überein. Die beiden letzten Gruppen enthalten je 14 UI-Fälle und vier native Tests. Der [Werkzeuglauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743956689) bestand mit 65 Prüfungen der Aufteilung und Auswertung einschliesslich nachgebildeter Xcode-Ergebnisse. Die vier neuen Tests zur Schreibung sind im Inventar erfasst. Die [Geräteprobe](../docs/lehrplan/geraetecheck.md) steht aus.
+
+Im [Fachlauf 106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) für 02cf1e1 scheiterten die Rückkehr zur Deutschaufgabe und die Suche nach der Skizzenfläche. Der Neustartfall und die beiden Lesefälle bestanden. Die gesonderte Prüfung erkannte Laufzeitwarnungen. Der damals noch offene Auftrag ist beendet. Die neuen Rückwege, die Skizze und die vier Beschriftungen brauchen eigene Beobachtung.
+
+Die [Warteliste](werkzeuge/lernreise/warteliste.py) zeigte am 29. Dezember um 20.17 Uhr Schweizer Zeit 17 offene iPad-Diagnosen. 26 Mac-Jobs warteten und fünf liefen. Zwei Aufträge hatten noch keine Jobliste. Die Werkzeuge für [Fachgruppen und Betriebsprobe](werkzeuge/lernreise/ipadfolgen/README.md) liegen als inaktive Vorlagen vor. Für 89340b5 wurde kein weiterer Mac-Auftrag eingestellt.
+
+Nächste Kontrolle am aktuellen Produktstand. Die [laufenden Aufträge](../docs/lehrplan/deutschvergleich-89340b5.json) anhand von Lauf und Job abgleichen, ein neues gemeinsames Inventar nur mit passender Quelle ausführen und die früheren Ausfälle einzeln nachprüfen. Die Fachfragen ausserhalb von Mathematik und Deutsch auf eigene Fehlerrückmeldungen, Schreibweisen und Sprache prüfen. [Blocker](BLOCKER.md) und [Gerätenachweise](../docs/lehrplan/geraetecheck.md) bleiben offen.
+
 ## Hilfe zur Kontrollfrage und Reihenfolge im Lernkompass · 29. Dezember 2026
 
 [Stand 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3a5cb7c.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
