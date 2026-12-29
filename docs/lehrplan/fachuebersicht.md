@@ -18,6 +18,10 @@ Bei den Jahresaufträgen führen die Links zu den in den Registern genannten Bl�
 
 Die Zuordnungen und Zahlen belegen den Bestand. Eine unabhängige Beurteilung der fachlichen Tiefe und der tatsächlich erreichbaren Kompetenzen steht aus.
 
+### Fächer hören
+
+Das [Verzeichnis der Hörnamen](hoerwahl.md) führt zu den Fragenheften aller sechs Klassen. Die App zeigt die Fächer des gewählten Profils. Die Hörwahl erschliesst die vorhandenen Lektionen und wird in den Tabellen nicht als eigener Lernweg gezählt.
+
 ### Medien und Informatik
 
 Die [sechs Laborhefte](medienlabor.md) enthalten pro Kanton 41 Aufträge. Bei zwei Stufen unterscheiden sich die empfohlenen Schuljahre für die Station und den Laborauftrag. [Beide Empfehlungen und die kantonalen Fundstellen](medienlabor-bezuege.tsv) stehen nebeneinander. Die Zahlen in der folgenden Tabelle zählen die Schuljahre der Stationen.

@@ -159,7 +159,15 @@ Jeder Abschnitt hat zwei Grundfragen und eine Anwendungsfrage. Jede der drei bie
 
 Bei den Jahresaufträgen führen die Links zu den in den Registern genannten Blättern. Der Stufencode bezeichnet einen Teilbezug. «Zusammenleben und Umwelt» greift fachübergreifende Themen auf und hat keine weitere eigene Stationszählung. Die Papiereule in Klasse 3 ist dem Thema Bildung für Nachhaltige Entwicklung zugeordnet. Dafür liegt kein eigener Stufencode vor.
 
-Die Zuordnungen und Zahlen belegen den Bestand. Eine unabhängige Beurteilung der fachlichen Tiefe und der tatsächlich erreichbaren Kompetenzen steht aus.""".replace("{stand}", link), ""]
+Die Zuordnungen und Zahlen belegen den Bestand. Eine unabhängige Beurteilung der fachlichen Tiefe und der tatsächlich erreichbaren Kompetenzen steht aus.
+
+### Fächer hören
+
+Das [Verzeichnis der Hörnamen](hoerwahl.md) führt zu den Fragenheften aller sechs Klassen. Die App zeigt die Fächer des gewählten Profils. Die Hörwahl erschliesst die vorhandenen Lektionen und wird in den Tabellen nicht als eigener Lernweg gezählt.
+
+### Medien und Informatik
+
+Die [sechs Laborhefte](medienlabor.md) enthalten pro Kanton 41 Aufträge. Bei zwei Stufen unterscheiden sich die empfohlenen Schuljahre für die Station und den Laborauftrag. [Beide Empfehlungen und die kantonalen Fundstellen](medienlabor-bezuege.tsv) stehen nebeneinander. Die Zahlen in der folgenden Tabelle zählen die Schuljahre der Stationen.""".replace("{stand}", link), ""]
     for ort, name in [("LU", "Luzern"), ("BE", "Deutschsprachiges Bern")]:
         ausgabe += [f"## {name}", "",
                     "| Fach | Klasse | Lektionen | Abschnitte | Modulfragen | Stationen | Jahresaufträge und Fundstellen |",
