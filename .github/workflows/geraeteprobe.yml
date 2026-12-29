@@ -1,0 +1,143 @@
+name: Chnobel · Lesefragen, eigene Eingaben und gespeicherte Hefte · ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-nachfragen-178a]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  PRODUKT: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+  ALT: 'c9b592598ed822718c3f5cb14006d948d3906296'
+  HEFTE: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+  WERKZEUG: 'e7e1b4649fe588fe18579898185d40267c17f5f6'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c9b592598ed822718c3f5cb14006d948d3906296'
+          path: alt
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+          path: heft
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'e7e1b4649fe588fe18579898185d40267c17f5f6'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test "$(git -C alt rev-parse HEAD)" = "$ALT"
+          test "$(git -C heft rev-parse HEAD)" = "$HEFTE"
+          test "$(git -C alt rev-parse HEAD:produkt)" = "$(git -C heft rev-parse HEAD:produkt)"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          for p in alt heft app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
+          echo "daten=$RUNNER_TEMP/wechsel" >> "$GITHUB_ENV"
+          echo "q=$PWD/quelle/steuerung/werkzeuge/lernreise/ablagewechsel" >> "$GITHUB_ENV"
+      - name: Speicherformat und vier Startzustände je Kanton und Code prüfen
+        run: |
+          mkdir "$daten" "$daten/profile" "$daten/original"
+          python -B -W error -m unittest discover -s "$q" -p 'test_*.py' -v
+          python -B "$q/matrix.py" plan quelle heft "$daten"
+          python -B "$q/eingaben.py" plan quelle "$daten"
+          echo "f25254e54caca84f61920ed12fb5166c4bb642a117d7bce9f97ce0bb27196767  $daten/eingaben.jsonl" | sha256sum -c -
+          test "$(wc -l < "$daten/plan.jsonl")" -eq 10248
+          echo "7ec6aa98b6dbf9c7db3eb9ed92cbdf17b57a1e1ef345dba70619b475a042f894  $daten/plan.jsonl" | sha256sum -c -
+      - name: Beide Pakete separat im Container ohne Netz bauen
+        run: |
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          echo "bild=$bild" >> "$GITHUB_ENV"
+          docker run --rm --user "$(id -u):$(id -g)" --network none -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/alt/produkt/Packages:/alt:ro" -v "$PWD/app/produkt/Packages:/neu:ro" -v "$q:/probe:ro" -v "$daten:/daten" --workdir /tmp "$bild" bash -euo pipefail -c '
+            swift --version
+            for version in alt neu; do
+              cd "/$version"
+              export SWIFTPM_MODULECACHE_OVERRIDE="/tmp/clang-$version"
+              scratch="/tmp/pakete-$version"
+              swift build --target TaskEngine --jobs 4 --scratch-path "$scratch" > "/tmp/$version.log" 2>&1 || { grep -m 15 "error:" "/tmp/$version.log" | cut -c1-300 || true; tail -8 "/tmp/$version.log"; exit 1; }
+              tail -2 "/tmp/$version.log"
+              bin=$(swift build --show-bin-path --scratch-path "$scratch")
+              if [ "$version" = neu ]; then zusatz=(-D HEUTE /probe/Profilprobe.swift); else zusatz=(); fi
+              swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path "$SWIFTPM_MODULECACHE_OVERRIDE" -I "$bin/Modules" -I /probe /probe/Ablagewechsel.swift "${zusatz[@]}" "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -Xlinker -l:libcrypto.so.3 -o "/daten/$version"
+              if [ "$version" = neu ]; then flag=(-D HEUTE); else flag=(); fi
+              swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path "$SWIFTPM_MODULECACHE_OVERRIDE" -I "$bin/Modules" /probe/Eingaben.swift "${flag[@]}" "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o "/daten/eingaben-$version"
+              if [ "$version" = neu ]; then
+                swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path "$SWIFTPM_MODULECACHE_OVERRIDE" -I "$bin/Modules" /probe/Quellenprobe.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o "/daten/quellenprobe"
+              fi
+            done
+            sha256sum /daten/quellenprobe /daten/alt /daten/neu /daten/eingaben-alt /daten/eingaben-neu
+          '
+      - name: Passende, abweichende und offene Eingaben getrennt mit dem bisherigen Paket vergleichen
+        run: |
+          for version in alt neu; do
+            docker run --rm --user "$(id -u):$(id -g)" -i -e HOME=/tmp --network none -v "$daten:/daten:ro" "$bild" "/daten/eingaben-$version" < "$daten/eingaben.jsonl" > "$daten/eingaben-$version.jsonl"
+            test "$(wc -l < "$daten/eingaben-$version.jsonl")" -eq 7856
+          done
+          python -B "$q/eingaben.py" prüfen quelle "$daten"
+      - name: Alle 360 Lesefragen in jeder Klasse und beiden Kantonen prüfen
+        run: |
+          echo "021c6fe599809c105c1fde9ef03caf1cdd9c6cf948f956263d341a0845bce77d  quelle/docs/lehrplan/nachfragen.tsv" | sha256sum -c -
+          docker run --rm --user "$(id -u):$(id -g)" -i -e HOME=/tmp --network none -v "$daten:/daten:ro" "$bild" /daten/quellenprobe < quelle/docs/lehrplan/nachfragen.tsv
+      - name: Fensterkonflikte, Zurücksetzen und die Geschwisterprofile
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --network none -v "$daten:/daten" "$bild" /daten/neu profile /daten/profile > "$daten/profile.json"
+          cat "$daten/profile.json"
+      - name: Alte Lernstände schreiben und nach dem Versionswechsel weiterarbeiten
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --network none -v "$daten:/daten" "$bild" bash -euo pipefail -c '
+            /daten/alt alt /daten/original < /daten/plan.jsonl > /daten/alt.jsonl
+            test "$(wc -l < /daten/alt.jsonl)" -eq 10248
+            cp -r /daten/original /daten/weiter
+            /daten/neu weiter /daten/weiter < /daten/plan.jsonl > /daten/neu.jsonl
+            test "$(wc -l < /daten/neu.jsonl)" -eq 10248
+            /daten/alt rückweg /daten/weiter < /daten/plan.jsonl
+          '
+      - name: Ereignisfolge, frühere Berichte und neue Erklärungen unabhängig nachlesen
+        run: |
+          python -B "$q/matrix.py" prüfen quelle heft "$daten"
+          for p in alt heft app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
+      - name: Nur pausierte Hefte kopieren, mit dem aktuellen Knopf fortsetzen und im alten Paket lesen
+        run: |
+          python -B - <<'PY'
+          from pathlib import Path
+          import json, os, shutil
+          ziel = Path(os.environ["daten"])
+          pfad = ziel / "erneut"
+          pfad.mkdir()
+          n = 0
+          for i, zeile in enumerate((ziel / "plan.jsonl").read_text().splitlines(), 1):
+              fall = json.loads(zeile)
+              if i != fall["nr"]:
+                  raise ValueError("Reihenfolge")
+              if fall["pause"]:
+                  shutil.copytree(ziel / "original" / str(i), pfad / str(i))
+                  n += 1
+          if n != 5124:
+              raise ValueError("Pausen")
+          PY
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --network none -v "$daten:/daten" "$bild" bash -euo pipefail -c '
+            /daten/neu pause /daten/erneut < /daten/plan.jsonl
+            /daten/alt wieder /daten/erneut < /daten/plan.jsonl > /daten/erneut.jsonl
+            test "$(wc -l < /daten/erneut.jsonl)" -eq 5124
+          '
+          python -B "$q/rueckweg.py" quelle heft "$daten"
+          for p in alt heft app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
