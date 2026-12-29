@@ -12,6 +12,8 @@ struct LernsucheView: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var hinweisFokus: Int?
+    @AccessibilityFocusState private var textFokus: String?
+    @State private var lesestart: String?
     @State private var zahlprüfung = 0
     @State private var index: Lernsuche?
     @State private var geladen: String?
@@ -54,6 +56,11 @@ struct LernsucheView: View {
                     default:
                         scroll.scrollTo("suche-start", anchor: .top)
                     }
+                }
+                .onChange(of: lesestart) { _, ziel in
+                    guard let ziel, phase == .active, zeigtKarte, bildseite == .wörter else { return }
+                    scroll.scrollTo(ziel, anchor: .top)
+                    textFokus = ziel
                 }
                 .onChange(of: zahlprüfung) {
                     guard phase == .active, frage.isEmpty, case .rechnung = ergebnis else { return }
@@ -109,7 +116,8 @@ struct LernsucheView: View {
 
     @ViewBuilder private var ausgabe: some View {
         if bildseite == .wörter, zeigtKarte, let faden {
-            FragekarteView(faden: faden, wählen: öffnen, vergleichen: vergleichen).id("karte-\(nummer)")
+            FragekarteView(faden: faden, wählen: öffnen, vergleichen: vergleichen,
+                            lesestart: $lesestart, textFokus: $textFokus).id("karte-\(nummer)")
         }
         if let bild {
             BildfundView(fund: bild, seite: $bildseite) {
@@ -196,7 +204,7 @@ struct LernsucheView: View {
                     }
                     .accessibilityIdentifier("lernsuche-bruchwerkstatt")
                     NavigationLink {
-                        FragenheftView(kanton: kanton, stufe: stufe)
+                        FragenheftView(kanton: kanton, stufe: stufe).id(profil)
                     } label: {
                         Label("Fragenheft · \(stufe). Klasse", systemImage: "book.pages")
                             .frame(minHeight: 44)
@@ -448,6 +456,8 @@ struct LernsucheView: View {
     }
 
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
+        lesestart = nil
+        textFokus = nil
         schreibt = false
         frage = ""
         faden = fund.faden
@@ -486,6 +496,8 @@ struct LernsucheView: View {
     }
 
     private func zurücksetzen() {
+        lesestart = nil
+        textFokus = nil
         entdecken = false
         faden = nil
         vergleich = nil
@@ -1252,6 +1264,8 @@ private struct FragekarteView: View {
     let faden: Fragefaden
     let wählen: (Fragefaden) -> Void
     let vergleichen: (Kartenvergleich) -> Void
+    @Binding var lesestart: String?
+    let textFokus: AccessibilityFocusState<String?>.Binding
     @Environment(\.scenePhase) private var phase
     @State private var zeichnung: PKDrawing?
     @State private var blatt = UUID()
@@ -1275,7 +1289,9 @@ private struct FragekarteView: View {
             if let k = faden.karte {
                 Wissensschalter(titel: "Woher weiss Chnobel das?", kennung: "wissen-herkunft", offen: $quelleOffen)
                 if quelleOffen {
-                    Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
+                    Text(k.beleg).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("wissen-beleg")
+                        .accessibilityFocused(textFokus, equals: "wissen-beleg").id("wissen-beleg")
                     Lesefenster(text: k.beleg, fach: .deutsch, ort: "wissen-beleg").buttonStyle(.borderless)
                     Zielton(text: k.beleg, fach: .deutsch, freigegeben: true,
                             kennung: "wissen-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
@@ -1310,7 +1326,9 @@ private struct FragekarteView: View {
                 Wissensschalter(titel: "Mit deiner Idee vergleichen", kennung: "wissen-vergleichen", offen: $vergleichOffen)
                 if vergleichOffen {
                     let sprache = faden.antwortsprache
-                    Text(vergleich).lineSpacing(4).accessibilityIdentifier("wissen-probe")
+                    Text(vergleich).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("wissen-probe")
+                        .accessibilityFocused(textFokus, equals: "wissen-probe").id("wissen-probe")
                         .environment(\.locale, sprache.sprachort)
                     Zielton(text: vergleich, fach: sprache, freigegeben: true, kennung: "wissen-probe-ton",
                             originalsprache: sprache == .englisch || sprache == .franzoesisch,
@@ -1338,6 +1356,8 @@ private struct FragekarteView: View {
         } header: {
             Text(faden.überschrift)
         }
+        .onChange(of: quelleOffen) { lesestart = quelleOffen ? "wissen-beleg" : nil }
+        .onChange(of: vergleichOffen) { lesestart = vergleichOffen ? "wissen-probe" : nil }
         .sheet(item: $quellenweg) { weg in QuellenwegView(runde: weg) }
         .sheet(item: $probe, onDismiss: {
             guard anwenden, phase == .active else { anwenden = false; return }
@@ -1382,29 +1402,157 @@ private struct FragekarteView: View {
 
 @MainActor
 private struct FragenheftView: View {
-    let kanton: Reisekanton
-    let stufe: Int
+    @State private var wahl: Heftauswahl
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var fehlt = false
+    @Environment(\.scenePhase) private var phase
+
+    init(kanton: Reisekanton, stufe: Int) {
+        _wahl = State(initialValue: Heftauswahl(kanton: kanton, stufe: stufe))
+    }
+
+    private var anweisung: String {
+        "Wähle ein Fach und dann eine Frage. Wenn du die Nummer deiner Frage kennst, tippe auf das Bild mit den Zahlen."
+    }
 
     var body: some View {
-        List {
-            Section {
-                Text("Wähle ein Fach und eine Frage. Probiere zuerst selbst. Du kannst jederzeit einen Tipp holen.")
-                Text("Du findest eine Frage auch mit ihrer Nummer. Gib zum Beispiel «Heft \(stufe) Frage 1» in der Fragehilfe oder auf deinem Hausaufgabenblatt ein.")
-                Text("Die Nummern sind in beiden Kantonen gleich. Du siehst die Fächer deiner Klasse.")
-                    .font(.callout)
-            }
-            ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
+        ScrollViewReader { scroll in
+            List {
                 Section {
-                    DisclosureGroup {
-                        Heftzeilen(kanton: kanton, stufe: stufe, fach: fach)
-                    } label: {
-                        Label(fach.titel, systemImage: fach.symbol).frame(minHeight: 44)
-                    }.accessibilityIdentifier("fragenheft-" + fach.rawValue)
+                    Text(anweisung).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("fragenheft-anleitung")
+                    vorlesen("Anleitung hören", anweisung, "anleitung")
                 }
+                Section {
+                    schalter(.nummer, "Fragennummer eingeben", "number.square", "nummer")
+                    if wahl.ansicht == .nummer { nummern }
+                }
+                ForEach(wahl.fächer, id: \.self) { fach in
+                    Section {
+                        schalter(.fach(fach), fach.titel, fach.symbol, fach.rawValue)
+                        if wahl.ansicht == .fach(fach) {
+                            Heftzeilen(kanton: wahl.kanton, stufe: wahl.stufe, fach: fach)
+                        }
+                    }
+                }
+                Section {
+                    Text("Die Nummern sind in beiden Kantonen gleich. Du siehst die Fächer deiner Klasse.")
+                    Text("Du kannst auch «Heft \(wahl.stufe) Frage 1» in der Fragehilfe oder auf dem Hausaufgabenblatt eingeben.")
+                }.font(.callout)
+            }
+            .onChange(of: wahl.ansicht) { _, neu in
+                guard phase == .active, neu != .fächer else { return }
+                scroll.scrollTo(neu, anchor: .top)
             }
         }
-        .navigationTitle("Fragenheft · \(stufe). Klasse")
+        .navigationTitle("Fragenheft · \(wahl.stufe). Klasse")
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            fehlt = id == nil
+        }
+        .onChange(of: phase) { if phase != .active { ton.stoppe() } }
+        .onDisappear { ton.stoppe() }
+    }
+
+    private func schalter(_ ansicht: Heftauswahl.Ansicht, _ titel: String,
+                          _ symbol: String, _ kennung: String) -> some View {
+        let offen = wahl.ansicht == ansicht
+        return Button {
+            ton.stoppe()
+            wahl.umschalten(ansicht)
+        } label: {
+            HStack(spacing: 12) {
+                Label(titel, systemImage: symbol)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Image(systemName: offen ? "chevron.up" : "chevron.down").accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .id(ansicht)
+        .accessibilityLabel(Text(titel))
+        .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+        .accessibilityHint(offen ? "Zuklappen" : "Aufklappen")
+        .accessibilityIdentifier("fragenheft-" + kennung)
+    }
+
+    @ViewBuilder private var nummern: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Frage " + (wahl.ziffern.isEmpty ? "…" : wahl.ziffern))
+                .font(.title2.bold().monospacedDigit())
+                .accessibilityIdentifier("fragenheft-eingabe")
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                ForEach(0..<3, id: \.self) { zeile in
+                    GridRow {
+                        ForEach(1...3, id: \.self) { stelle in ziffer(3 * zeile + stelle) }
+                    }
+                }
+                GridRow {
+                    ziffer(0)
+                    Button {
+                        ton.stoppe()
+                        wahl.löschen()
+                    } label: {
+                        Image(systemName: "delete.left").frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(Rectangle())
+                    }
+                    .gridCellColumns(2)
+                    .accessibilityLabel("Letzte Ziffer löschen")
+                    .accessibilityIdentifier("fragenheft-loeschen")
+                    .keyboardShortcut(.delete, modifiers: [])
+                    .disabled(wahl.ziffern.isEmpty)
+                }
+            }
+            .frame(maxWidth: 440)
+            .buttonStyle(.bordered)
+            Text(wahl.hinweis).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("fragenheft-hinweis")
+            vorlesen("Nummer und Hinweis hören", wahl.hinweis, "nummer")
+        }
+        if case .gefunden(let eintrag) = wahl.befund {
+            Heftziel(eintrag: eintrag)
+        }
+    }
+
+    private func ziffer(_ n: Int) -> some View {
+        Button {
+            ton.stoppe()
+            wahl.ergänzen(n)
+        } label: {
+            Text(String(n)).font(.title2.monospacedDigit()).frame(maxWidth: .infinity, minHeight: 48)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel("Ziffer \(n)")
+        .accessibilityIdentifier("fragenheft-ziffer-\(n)")
+        .keyboardShortcut(KeyEquivalent(Character(String(n))), modifiers: [])
+        .disabled(!wahl.möglich(n))
+    }
+
+    @ViewBuilder private func vorlesen(_ titel: String, _ text: String, _ ort: String) -> some View {
+        if let stimme {
+            Button {
+                guard phase == .active else { return }
+                fehlt = false
+                ton.sprich(text, stimmenID: stimme) { fehlt = true }
+            } label: {
+                Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 48)
+                    .fixedSize(horizontal: false, vertical: true)
+            }.buttonStyle(.borderless).accessibilityIdentifier("fragenheft-ton-" + ort)
+            Button("Ton stoppen") { ton.stoppe() }
+                .frame(minHeight: 48).buttonStyle(.borderless)
+                .accessibilityLabel("Ton stoppen · " + titel)
+                .accessibilityIdentifier("fragenheft-stopp-" + ort)
+        }
+        if fehlt {
+            Text("Stimme fehlt. Du kannst die Anleitung lesen oder dir vorlesen lassen.")
+                .font(.callout).accessibilityIdentifier("fragenheft-ton-fehlt-" + ort)
+        }
     }
 }
 

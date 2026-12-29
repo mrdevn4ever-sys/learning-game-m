@@ -1484,6 +1484,7 @@ struct Freibericht: View {
 
 @MainActor
 struct FreifrageView: View {
+    var vonHausblatt = false
     let frage: Freifrage
     let ort: Reisekanton
     let protokoll: Freiheft?
@@ -1521,8 +1522,9 @@ struct FreifrageView: View {
         }
     }
 
-    static func zuhause(_ f: Freifrage, ort: Reisekanton) -> Self {
-        Self(frage: f, ort: ort, protokoll: nil, beschäftigt: false, verfügbar: true, speichern: { _, _ in })
+    static func zuhause(_ f: Freifrage, ort: Reisekanton, vonHausblatt: Bool = false) -> Self {
+        Self(vonHausblatt: vonHausblatt, frage: f, ort: ort, protokoll: nil,
+             beschäftigt: false, verfügbar: true, speichern: { _, _ in })
     }
 
     private var buch: Freiheft { protokoll ?? übung }
@@ -1622,7 +1624,7 @@ struct FreifrageView: View {
                 }
             } else {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Zur Themenliste") { wechseln(.schliessen) }
+                    Button(vonHausblatt ? "Zum Hausblatt" : "Zur Themenliste") { wechseln(.schliessen) }
                         .disabled(beschäftigt).accessibilityIdentifier("frei-themen")
                 }
             }

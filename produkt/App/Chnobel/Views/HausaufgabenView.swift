@@ -368,7 +368,7 @@ struct HausaufgabenView: View {
                 Hausbeispiel(lektion: l, kanton: blatt.kanton, fragenID: blatt.fragenID).id("beispiel-\(blattID)-\(l.id)")
                 if let f = Freifrage.zumThema(l, ort: blatt.kanton) {
                     NavigationLink {
-                        FreifrageView.zuhause(f, ort: blatt.kanton)
+                        FreifrageView.zuhause(f, ort: blatt.kanton, vonHausblatt: true)
                     } label: {
                         Label("Eine Kurzaufgabe aus diesem Abschnitt", systemImage: "pencil.line")
                     }.accessibilityIdentifier("haus-frei-thema")

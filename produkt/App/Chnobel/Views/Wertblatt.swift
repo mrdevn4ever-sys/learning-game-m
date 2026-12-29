@@ -133,8 +133,14 @@ struct Wertblatt: View {
                     }.fontDesign(.rounded).padding(18)
                 }
                 .onChange(of: sprung) {
-                    scroll.scrollTo(ziel, anchor: .top)
-                    fokus = ziel
+                    guard phase == .active else { return }
+                    let nummer = sprung, ort = ziel
+                    Task { @MainActor in
+                        await Task.yield()
+                        guard phase == .active, nummer == sprung, ort == ziel else { return }
+                        scroll.scrollTo(ort, anchor: .top)
+                        fokus = ort
+                    }
                 }
             }
             .navigationTitle("Schreibblatt")
@@ -154,6 +160,7 @@ struct Wertblatt: View {
             if !handschrift { blatt.disablePreview() }
         }
         .onChange(of: phase) {
+            if phase != .active { fokus = nil }
             if phase == .background {
                 blatt = Stellenblatt(blatt.art)
                 spuren = [Spur()]

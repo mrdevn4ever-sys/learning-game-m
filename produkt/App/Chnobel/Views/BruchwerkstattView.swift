@@ -5,6 +5,8 @@ import TaskEngine
 struct BruchwerkstattView: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var eingabefokus: Bool
+    @State private var rückkehr: Int?
     @State private var eingabe: String
     @State private var rechnung: Bruchwerkstatt?
     @State private var fehler: Bruchwerkstatt.Fehler?
@@ -38,7 +40,16 @@ struct BruchwerkstattView: View {
                         }
                         .accessibilityLabel("Deine Bruchrechnung")
                         .accessibilityIdentifier("bruch-eingabe")
+                        .accessibilityFocused($eingabefokus)
                         .id("bruch-start")
+                        .task(id: rückkehr) {
+                            guard let ziel = rückkehr else { return }
+                            await Task.yield()
+                            guard !Task.isCancelled, phase == .active, ziel == versuch, rückkehr == ziel,
+                                  rechnung == nil, schreibziel == nil, eingabe.isEmpty, !schreibt else { return }
+                            eingabefokus = true
+                            rückkehr = nil
+                        }
                     BruchEingabe(eingabe: $eingabe, aufgabe: true, ziel: $schreibziel) { schreibt = false }
                     Button("Schritt für Schritt lösen") { beginnen(eingabe) }
                         .disabled(eingabe.isEmpty)
@@ -87,13 +98,14 @@ struct BruchwerkstattView: View {
                 }
             }
             .onChange(of: versuch) {
+                guard phase == .active else { return }
                 if rechnung != nil {
                     scroll.scrollTo("bruch-bild", anchor: .top)
-                } else if phase == .active {
-                    // Das Feld muss nach dem Entfernen der langen Lösung erst
-                    // wieder zum sichtbaren Bereich der Liste gehören.
+                } else {
+                    // Erst zum leeren Feld zurück. Nur ein bewusstes Antippen öffnet
+                    // die Tastatur. Eine neue Beispielwahl bleibt sofort erreichbar.
                     scroll.scrollTo("bruch-start", anchor: .top)
-                    schreibt = true
+                    rückkehr = versuch
                 }
             }
         }
@@ -105,7 +117,10 @@ struct BruchwerkstattView: View {
         }
         .navigationTitle("Bruchwerkstatt")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: phase) { if phase == .background { leeren() } }
+        .onChange(of: phase) {
+            if phase != .active { rückkehr = nil; eingabefokus = false }
+            if phase == .background { leeren() }
+        }
     }
 
     private func beispiel(_ name: String, _ aufgabe: String) -> some View {
@@ -118,6 +133,8 @@ struct BruchwerkstattView: View {
     }
 
     private func leeren() {
+        rückkehr = nil
+        eingabefokus = false
         schreibziel = nil
         schreibt = false
         eingabe = ""
@@ -126,6 +143,8 @@ struct BruchwerkstattView: View {
     }
 
     private func anzeigen(_ neu: Bruchwerkstatt) {
+        rückkehr = nil
+        eingabefokus = false
         schreibziel = nil
         schreibt = false
         fehler = nil
@@ -339,6 +358,7 @@ private struct SchrittProbieren: View {
     @State private var tippOffen = false
     @State private var spur = Bruchspur()
     @AccessibilityFocusState private var fokus: Bool
+    @State private var ersterAufruf = true
     @FocusState private var schreibt: Bool
 
     var body: some View {
@@ -346,7 +366,11 @@ private struct SchrittProbieren: View {
             .id("bruch-schritt-\(index)")
             .accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus)
-            .onAppear { fokus = true }
+            .onAppear {
+                guard ersterAufruf else { return }
+                ersterAufruf = false
+                fokus = true
+            }
         Text(schritt.frage).font(.title3).accessibilityIdentifier("bruch-frage")
         if !spur.fertig {
             if schritt.istVergleich {

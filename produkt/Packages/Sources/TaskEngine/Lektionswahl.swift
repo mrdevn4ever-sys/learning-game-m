@@ -486,6 +486,20 @@ public struct Heftfrage: Identifiable, Equatable, Sendable {
         return index
     }()
 
+    fileprivate static let grenzen: [Int: Int] = {
+        var liste = [Int: Int]()
+        for e in heft.values {
+            let klasse = e.lektion.stufe
+            liste[klasse] = max(liste[klasse] ?? 0, e.nummer)
+        }
+        return liste
+    }()
+
+    fileprivate static func bei(_ klasse: Int, _ nummer: Int) -> Self? {
+        guard let id = codes["heft \(klasse) frage \(nummer)"] else { return nil }
+        return heft[id]
+    }
+
     public static func für(_ l: Lernlektion) -> Self? {
         guard let eintrag = heft[l.id], eintrag.lektion == l else { return nil }
         return eintrag
@@ -519,5 +533,71 @@ public struct Heftfrage: Identifiable, Equatable, Sendable {
         guard text.utf8.count <= 600, text.count <= 160 else { return nil }
         let form = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         return fragen[form] ?? codes[form.lowercased()] ?? Lernsuche.aussageID(text)
+    }
+}
+
+/// Ein Fach oder eine Nummer im eigenen Heft. Die Nummer entspricht der
+/// gedruckten Ausgabe. Lücken im Sprachprofil werden nie neu nummeriert.
+public struct Heftauswahl: Equatable, Sendable {
+    public enum Ansicht: Hashable, Sendable {
+        case fächer, fach(Reisefach), nummer
+    }
+    public enum Befund: Equatable, Sendable {
+        case leer, ausserhalb, anderesProfil, gefunden(Heftfrage)
+    }
+
+    public let kanton: Reisekanton
+    public let stufe: Int
+    public let letzteNummer: Int
+    public private(set) var ansicht = Ansicht.fächer
+    public private(set) var ziffern = ""
+
+    public init(kanton: Reisekanton, stufe: Int) {
+        self.kanton = kanton
+        self.stufe = stufe
+        letzteNummer = Heftfrage.grenzen[stufe] ?? 0
+    }
+
+    public var fächer: [Reisefach] { kanton.fächer(stufe: stufe) }
+
+    public var befund: Befund {
+        guard ansicht == .nummer, let nummer = Int(ziffern) else { return .leer }
+        guard nummer > 0, nummer <= letzteNummer else { return .ausserhalb }
+        guard let e = Heftfrage.bei(stufe, nummer), fächer.contains(e.lektion.fach),
+              Heftfrage.liste(kanton, stufe: stufe, fach: e.lektion.fach).contains(e)
+        else { return .anderesProfil }
+        return .gefunden(e)
+    }
+
+    public var hinweis: String {
+        switch befund {
+        case .leer:
+            return "Tippe die Nummer aus Heft \(stufe) ein. Wähle dann die Frage."
+        case .anderesProfil:
+            return "Diese Nummer gehört zum anderen Kanton. Wähle ein Fach aus deiner Klasse."
+        case .ausserhalb:
+            return "Die Fragen in Heft \(stufe) gehen von 1 bis \(letzteNummer). Lösche die letzte Ziffer und versuche es nochmals."
+        case .gefunden(let e): return e.code + " · " + e.lektion.fach.titel
+        }
+    }
+
+    public mutating func umschalten(_ neu: Ansicht) {
+        if case .fach(let fach) = neu, !fächer.contains(fach) { return }
+        guard letzteNummer > 0 else { return }
+        ziffern = ""
+        ansicht = ansicht == neu ? .fächer : neu
+    }
+
+    public func möglich(_ ziffer: Int) -> Bool {
+        ansicht == .nummer && (0...9).contains(ziffer) && ziffern.count < String(letzteNummer).count
+            && (ziffer != 0 || !ziffern.isEmpty)
+    }
+
+    public mutating func ergänzen(_ ziffer: Int) {
+        if möglich(ziffer) { ziffern.append(String(ziffer)) }
+    }
+
+    public mutating func löschen() {
+        if !ziffern.isEmpty { ziffern.removeLast() }
     }
 }

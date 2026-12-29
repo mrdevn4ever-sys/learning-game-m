@@ -4,6 +4,166 @@ import Testing
 
 struct LektionsheftTests {
 
+    private func hefteingabe(_ nummer: Int, _ ort: Reisekanton, _ stufe: Int) -> Heftauswahl {
+        var w = Heftauswahl(kanton: ort, stufe: stufe)
+        w.umschalten(.nummer)
+        for n in String(nummer).compactMap(\.wholeNumberValue) { w.ergänzen(n) }
+        return w
+    }
+
+    @Test func nummerntastenErreichenAlleAktivenHeftfragen() {
+        var ids = Set<String>()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>()
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    for eintrag in Heftfrage.liste(ort, stufe: stufe, fach: fach) {
+                        let w = hefteingabe(eintrag.nummer, ort, stufe)
+                        #expect(w.befund == .gefunden(eintrag))
+                        #expect(w.hinweis == eintrag.code + " · " + fach.titel)
+                        #expect(hier.insert(eintrag.id).inserted)
+                        ids.insert(eintrag.id)
+                    }
+                }
+            }
+            #expect(hier.count == 378)
+        }
+        #expect(ids.count == 390)
+    }
+
+    @Test func nummernOhneFachImEigenenKantonBleibenGesperrt() {
+        for ort in Reisekanton.allCases {
+            for (stufe, erste) in [(3, 15), (4, 14)] {
+                let anfang = erste + (ort == .luzern ? 6 : 0)
+                for n in anfang..<(anfang + 6) {
+                    let w = hefteingabe(n, ort, stufe)
+                    #expect(w.befund == .anderesProfil)
+                    #expect(w.hinweis.contains("anderen Kanton"))
+                    let gegenteil = hefteingabe(n, ort == .luzern ? .bern : .luzern, stufe)
+                    if case .gefunden(let e) = gegenteil.befund {
+                        #expect(e.nummer == n && e.lektion.stufe == stufe)
+                    } else { Issue.record("Nummer fehlt in beiden Profilen") }
+                }
+            }
+        }
+    }
+
+    @Test func ungueltigeHeftnummernZeigenKeinAnderesThema() {
+        for (i, letzte) in [55, 56, 68, 67, 72, 72].enumerated() {
+            let w = Heftauswahl(kanton: .luzern, stufe: i + 1)
+            #expect(w.letzteNummer == letzte && w.ansicht == .fächer)
+            for n in (letzte + 1)...99 {
+                let versuch = hefteingabe(n, .luzern, i + 1)
+                #expect(versuch.befund == .ausserhalb)
+                #expect(versuch.hinweis.contains("1 bis " + String(letzte)))
+            }
+        }
+    }
+
+    @Test func ziffernAendernNurDenOffenenNummernweg() {
+        var w = Heftauswahl(kanton: .luzern, stufe: 2)
+        w.ergänzen(7)
+        #expect(w.ziffern.isEmpty && w.befund == .leer)
+        w.umschalten(.fach(.nmg))
+        w.ergänzen(3)
+        #expect(w.ansicht == .fach(.nmg) && w.befund == .leer)
+        w.umschalten(.nummer)
+        for n in [0, -1, 10, Int.min, Int.max] {
+            #expect(!w.möglich(n))
+            w.ergänzen(n)
+            #expect(w.ziffern.isEmpty)
+        }
+        w.ergänzen(1)
+        w.ergänzen(0)
+        let vorher = w
+        for n in 0...9 {
+            #expect(!w.möglich(n))
+            w.ergänzen(n)
+            #expect(w == vorher)
+        }
+    }
+
+    @Test func loeschenWechseltVomFehlerZurAktuellenFrage() {
+        var w = hefteingabe(89, .luzern, 1)
+        #expect(w.befund == .ausserhalb)
+        w.löschen()
+        #expect(w.ziffern == "8" && w.hinweis == "Heft 1 Frage 8 · Deutsch")
+        w.löschen()
+        w.löschen()
+        #expect(w.ziffern.isEmpty && w.befund == .leer)
+        w.ergänzen(1)
+        #expect(w.hinweis == "Heft 1 Frage 1 · Mathematik")
+    }
+
+    @Test func fachwechselVerwirftDieNummerUndSchliesstDasselbeFach() {
+        var w = hefteingabe(8, .luzern, 1)
+        w.umschalten(.fach(.deutsch))
+        #expect(w.ansicht == .fach(.deutsch) && w.ziffern.isEmpty && w.befund == .leer)
+        w.umschalten(.fach(.nmg))
+        #expect(w.ansicht == .fach(.nmg))
+        w.umschalten(.fach(.nmg))
+        #expect(w.ansicht == .fächer)
+        w.umschalten(.nummer)
+        w.ergänzen(2)
+        w.umschalten(.nummer)
+        #expect(w.ansicht == .fächer && w.ziffern.isEmpty)
+    }
+
+    @Test func fremdesFachUndUngueltigeStufeOeffnenKeineNummern() {
+        for ort in Reisekanton.allCases {
+            let fremd: Reisefach = ort == .luzern ? .franzoesisch : .englisch
+            var w = hefteingabe(1, ort, 3)
+            let vorher = w
+            w.umschalten(.fach(fremd))
+            #expect(w == vorher)
+            for stufe in [-1, 0, 7] {
+                let unzulässig = hefteingabe(5, ort, stufe)
+                #expect(unzulässig.letzteNummer == 0 && unzulässig.befund == .leer)
+                #expect(unzulässig.ansicht == .fächer && unzulässig.ziffern.isEmpty)
+            }
+        }
+    }
+
+    @Test func nummernHinweisEnthaeltKeineAntwortOderTechnischeKennung() {
+        for n in [10, 20] {
+            let w = hefteingabe(n, .luzern, 6)
+            let text = w.hinweis.lowercased()
+            #expect(!text.contains("umfang") && !text.contains("because") && !text.contains("-6-"))
+        }
+    }
+
+    @Test func nummernwahlUndSuchfeldHabenInJedemHeftDasselbeZiel() throws {
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: ort, stufe: stufe)
+                let w = Heftauswahl(kanton: ort, stufe: stufe)
+                for n in 1...w.letzteNummer {
+                    let a = suche.auskunft("Heft \(stufe) Frage \(n)")
+                    switch hefteingabe(n, ort, stufe).befund {
+                    case .gefunden(let e):
+                        let f = try #require(a.faden)
+                        #expect(f.istHeftfrage && f.seite?.lektion == e.lektion)
+                    case .anderesProfil: #expect(a.antwort == .unbekannt && a.faden == nil)
+                    default: Issue.record("Fehlende Heftnummer \(n)")
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func nummernwahlUndUebungBleibenGetrennt() throws {
+        let w = hefteingabe(8, .luzern, 1)
+        guard case .gefunden(let e) = w.befund else { Issue.record("Anlaut fehlt"); return }
+        var r = try #require(Lektionswahl.für(e.lektion, passendZuerst: true))
+        #expect(r.ausführen(.wählen(1)))
+        #expect(r.ausführen(.prüfen))
+        #expect(r.tipp != nil)
+        #expect(w == hefteingabe(8, .luzern, 1))
+        let neu = try #require(Lektionswahl.für(e.lektion))
+        #expect(neu.wahl == nil && neu.ersteWahl == nil && neu.tipp == nil)
+        #expect(Freifrage.zumThema(e.lektion, ort: .luzern) != nil)
+    }
+
     @Test func heftregisterDecktAlleSechsHefteLueckenlosAb() throws {
         var alle = [String: String]()
         for ort in Reisekanton.allCases {

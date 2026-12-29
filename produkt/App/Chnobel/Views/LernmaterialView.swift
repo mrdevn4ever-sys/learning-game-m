@@ -128,16 +128,28 @@ struct Heftzeilen: View {
 
     var body: some View {
         ForEach(Heftfrage.liste(kanton, stufe: stufe, fach: fach)) { eintrag in
-            NavigationLink {
-                LernlektionView(lektion: eintrag.lektion, einstieg: .mitmachen, aussageOffen: true)
-            } label: {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(eintrag.code).font(.subheadline.bold()).foregroundStyle(.secondary)
-                    Text(eintrag.frage).fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(Text(eintrag.lektion.sprechtext(eintrag.frage)))
-                }.frame(minHeight: 44)
-            }.accessibilityIdentifier("fragenwahl-" + eintrag.id)
+            Heftziel(eintrag: eintrag)
         }
+    }
+}
+
+struct Heftziel: View {
+    let eintrag: Heftfrage
+
+    var body: some View {
+        NavigationLink {
+            LernlektionView(lektion: eintrag.lektion, einstieg: .mitmachen, aussageOffen: true)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(eintrag.code).font(.subheadline.bold())
+                Text(eintrag.frage).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(eintrag.code + ". " + eintrag.lektion.sprechtext(eintrag.frage)))
+        .accessibilityHint("Frage öffnen und einen Tipp holen")
+        .accessibilityIdentifier("fragenwahl-" + eintrag.id)
     }
 }
 

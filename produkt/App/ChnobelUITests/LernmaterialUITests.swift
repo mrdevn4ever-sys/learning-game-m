@@ -1122,6 +1122,31 @@ final class LernmaterialUITests: XCTestCase {
         tippe("jahr-start", app)
         warteAufText("jahr-bild-falter", "Gelber Falter", app)
         XCTAssertNoThrow(try app.performAccessibilityAudit())
+
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-suche", app)
+        tippe("lernsuche-heft", app)
+        warteAufText("fragenheft-anleitung", "Nummer", app)
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+        aufklappen("fragenheft-deutsch", app)
+        warteAufText("fragenwahl-deutsch-1-laute-zusatz", "Heft 1 Frage 8", app)
+        zuklappen("fragenheft-deutsch", app)
+        XCTAssertTrue(element("fragenwahl-deutsch-1-laute-zusatz", app).waitForNonExistence(timeout: 8))
+        aufklappen("fragenheft-nummer", app)
+        XCTAssertFalse(finde("fragenheft-ziffer-0", app).isEnabled)
+        tippe("fragenheft-ziffer-8", app)
+        tippe("fragenheft-ziffer-9", app)
+        warteAufText("fragenheft-hinweis", "1 bis 55", app)
+        XCTAssertFalse(element("fragenwahl-deutsch-1-laute-zusatz", app).exists)
+        tippe("fragenheft-loeschen", app)
+        warteAufText("fragenheft-eingabe", "Frage 8", app)
+        warteAufText("fragenwahl-deutsch-1-laute-zusatz", "Fisch", app)
+        XCTAssertNoThrow(try app.performAccessibilityAudit())
+        tippe("fragenwahl-deutsch-1-laute-zusatz", app)
+        warteAufText("wahl-frage", "Fisch", app)
+        XCTAssertFalse(element("wahl-grund", app).exists)
     }
 
     @MainActor func testWiesenbilderUndErneutesOeffnenNachPause() {
@@ -1731,7 +1756,10 @@ final class LernmaterialUITests: XCTestCase {
         tippe("blatt-ziffer-7", app)
         tippe("blatt-bestaetigen", app)
         XCTAssertTrue(finde("blatt-bestaetigt", app).label.contains("7"))
-        app.navigationBars.buttons.firstMatch.tap()
+        let zurück = app.navigationBars["Schreibblatt"].buttons.firstMatch
+        XCTAssertTrue(zurück.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        zurück.tap()
+        XCTAssertTrue(element("blatt-bestaetigt", app).waitForNonExistence(timeout: 8))
 
         tippe("station-lernreise", app)
         tippe("lernreise-hausaufgaben", app)
@@ -3467,7 +3495,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("frei-pruefen", app)
         XCTAssertTrue(finde("frei-stand", app).label.contains("Übung zur Antwortform angefragt"))
         XCTAssertFalse(element("frei-form-start", app).exists)
-        app.navigationBars.buttons.firstMatch.tap()
+        warteAufText("frei-themen", "Zur Themenliste", app)
+        tippe("frei-themen", app)
+        XCTAssertTrue(element("frei-stand", app).waitForNonExistence(timeout: 8))
         tippe("haus-frei-deutsch-1-laute-zusatz", app)
         _ = finde("frei-start", app)
         XCTAssertFalse(element("frei-stand", app).exists)
@@ -5471,6 +5501,17 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("lernen-wissen", neu).exists)
         XCTAssertFalse(element("wahl-grund", neu).exists)
         XCTAssertFalse(finde("wahl-pruefen", neu).isEnabled)
+
+        neu.terminate()
+        let direkt = start()
+        tippe("lernreise-hausaufgaben", direkt)
+        tippe("haus-themen", direkt)
+        tippe("haus-thema-deutsch-1-laute-zusatz", direkt)
+        tippe("haus-frei-thema", direkt)
+        warteAufText("frei-themen", "Zum Hausblatt", direkt)
+        tippe("frei-themen", direkt)
+        XCTAssertTrue(finde("haus-frei-thema", direkt).exists)
+        XCTAssertFalse(element("frei-start", direkt).exists)
     }
 
     @MainActor func testAussageZweiEntwuerfeUndLeererNeustart() {
@@ -6230,8 +6271,14 @@ final class LernmaterialUITests: XCTestCase {
             for (i, zeichen) in folge.enumerated() {
                 if i > 0 { tippe("wert-weiter", app) }
                 tippe("wert-taste-" + String(zeichen), app)
+                let wort = zeichen == "/" ? "Bruchstrich" : (zeichen == "÷" ? "geteilt durch" : String(zeichen))
+                warteAufText("wert-vorschau", "Gewählt · " + wort, app)
                 XCTAssertFalse(element("wert-uebernehmen", app).exists)
                 tippe("wert-bestaetigen", app)
+                let feld = finde("wert-feld-\(i)", app)
+                let bestätigt = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Bestätigt'"), object: feld)
+                XCTAssertEqual(XCTWaiter.wait(for: [bestätigt], timeout: 8), .completed)
+                XCTAssertTrue(feld.label.contains("Feld \(i + 1), " + wort))
             }
             tippe("wert-uebernehmen", app)
             XCTAssertTrue(element("wert-schliessen", app).waitForNonExistence(timeout: 8))
@@ -6352,6 +6399,14 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bruch-neu", app)
         XCTAssertTrue(element("bruch-aufgabe", app).waitForNonExistence(timeout: 8))
         XCTAssertTrue(element("bruch-eingabe", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(finde("bruch-beginnen", app).isEnabled)
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(element("bruch-eingabe", app).wait(for: \.isHittable, toEqual: true, timeout: 8))
+        eingeben("bruch-eingabe", "1/2 + 1/4", app)
+        tippe("bruch-beginnen", app)
+        XCTAssertTrue(element("bruch-aufgabe", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("bruch-ergebnis", app).exists)
+        XCTAssertFalse(element("bruch-erklaerung", app).exists)
     }
 
     @MainActor func testWortrundeNurGefilterteKarteSchreibstelleUndRueckweg() {
