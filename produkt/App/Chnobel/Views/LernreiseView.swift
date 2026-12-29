@@ -601,7 +601,7 @@ struct LernreiseView: View {
                          startziel: id) { schritt($0, für: p) }
         case .station(let code):
             StationenView(fach: p.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
-                          startcode: code) { schritt($0, für: p) }
+                          startcode: code, wiederholpunkt: p) { schritt($0, für: p) }
         case .paar(let code):
             StationenView(fach: p.fach, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           paarNachPause: code) { schritt($0, für: p) }
@@ -1854,7 +1854,7 @@ private struct Weiterwahl: View {
     @State private var suche = ""
 
     private var treffer: [Weiterstelle] {
-        Weiterstelle.treffer(in: stellen, suche: mehr ? suche : "")
+        Weiterstelle.sichtbar(stellen, ausgeklappt: mehr, suche: suche)
     }
 
     var body: some View {
@@ -1880,6 +1880,9 @@ private struct Weiterwahl: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+            .onChange(of: stellen.count) {
+                if stellen.count <= 1 { suche = ""; mehr = false }
+            }
         }
     }
 

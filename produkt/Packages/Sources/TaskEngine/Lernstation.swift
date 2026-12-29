@@ -404,7 +404,7 @@ public struct Lernstation: Decodable, Sendable, Identifiable, Equatable {
             if let i = antworten.firstIndex(where: { Self.schreibform($0) == gesucht }) { return .wort(i) }
             return varianten?.contains(where: { Self.schreibform($0) == gesucht }) == true ? .umschreibung : nil
         }
-        guard let i = antworten.firstIndex(of: s) else { return nil }
+        guard let i = antworten.firstIndex(of: s) else { return kurzeAntwort(s) }
         return .wort(i)
     }
 }

@@ -176,7 +176,7 @@ public extension Stationsjournal {
 }
 
 extension Stationsjournal.Beleg {
-    var hilfeGenutzt: Bool { blatt.tipps > 0 || blatt.material || blatt.worthilfe }
+    var hilfeGenutzt: Bool { blatt.tipps > 0 || blatt.material || blatt.worthilfe || blatt.nachAuswahl }
     var praxisErneut: Bool {
         blatt.plan?.wiederholen == true || blatt.musik?.wiederholen == true || blatt.werk?.wiederholen == true
     }

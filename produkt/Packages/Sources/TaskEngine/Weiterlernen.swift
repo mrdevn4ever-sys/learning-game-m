@@ -20,6 +20,12 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case labor(String, Int)
     }
 
+    /// Ohne erreichbares Suchfeld darf kein alter Filter die letzte Aufgabe verstecken.
+    public static func sichtbar(_ stellen: [Self], ausgeklappt: Bool, suche: String) -> [Self] {
+        guard ausgeklappt, stellen.count > 1 else { return stellen }
+        return treffer(in: stellen, suche: suche)
+    }
+
     public static func treffer(in stellen: [Self], suche: String) -> [Self] {
         let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         return wort.isEmpty ? stellen : stellen.filter { $0.titel.localizedStandardContains(wort) }

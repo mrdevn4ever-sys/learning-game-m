@@ -8,6 +8,8 @@ struct StationenView: View {
     let beschäftigt: Bool
     let verfügbar: Bool
     var startcode: String? = nil
+    var wiederholpunkt: Wiederblick.Punkt? = nil
+    @State private var umstieg: Stationsjournal.Kennung?
     var startkennung: Stationsjournal.Kennung? = nil
     var startpaar: Paarjournal.Kennung? = nil
     var paarNachPause: String? = nil
@@ -15,6 +17,8 @@ struct StationenView: View {
     @State private var paare = false
     @State private var forscherliste = false
     @State private var übung: Denkangebot?
+    @State private var abstecher: Stationsplus?
+    @State private var lesen: Stationsjournal.Kennung?
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
     @State private var vorgemerkt: Stationsjournal.Kennung?
@@ -26,7 +30,7 @@ struct StationenView: View {
     }
     @State private var ungesichert = false
     @State private var schreibtHeft = false
-    @State private var notizBeiFehler: Stationsjournal.Kennung?
+    private var unsichererStand: Bool { !verfügbar && (seite != nil || paarcode != nil) }
     @State private var ziel: Ausgang?
     private enum Ausgang: Identifiable {
         case schliessen, liste, neu(Lernstation)
@@ -59,9 +63,9 @@ struct StationenView: View {
             Group {
                 // Dieselbe Ansicht behält den Entwurf, auch wenn die
                 // Lernreise einen Schritt nicht speichern konnte.
-                if let seite, verfügbar || ungesichert || schreibtHeft || notizBeiFehler == seite {
+                if let seite {
                     detail(seite)
-                } else if !verfügbar {
+                } else if !verfügbar && paarcode == nil {
                     ContentUnavailableView("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle",
                         description: Text("Schliesse die Stationen und lade dein Heft erneut."))
                 } else if let themen {
@@ -69,7 +73,7 @@ struct StationenView: View {
                        let s = themen.first(where: { $0.code == c }),
                        let aufgaben = s.aufgabenpaar {
                         AufgabenpaarView(s: s, inhalt: aufgaben, journal: paarjournal, k: kanton,
-                                     senden: senden).id(c)
+                                         verfügbar: verfügbar, senden: senden).id(c)
                     } else if themen.isEmpty {
                         Text("Die Lernstationen konnten nicht geladen werden. Die übrigen Aufgaben bleiben verfügbar.")
                     } else {
@@ -85,17 +89,45 @@ struct StationenView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { verlassen(.schliessen) }.disabled(schreibtHeft).accessibilityIdentifier("station-schliessen")
                 }
-                if paarcode != nil || paare {
+                if (paarcode != nil || paare) && verfügbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(paarcode == nil ? "Stationen" : "Zur Auswahl") {
                             if paarcode != nil { paarcode = nil } else { paare = false }
                         }.accessibilityIdentifier(paarID + "liste")
                     }
-                } else if seite != nil {
+                } else if seite != nil && verfügbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Alle Stationen") { verlassen(.liste) }.disabled(schreibtHeft).accessibilityIdentifier("station-liste")
                     }
                 }
+            }
+        }
+        .sheet(isPresented: Binding(get: { umstieg != nil && verfügbar },
+                                    set: { if !$0 { umstieg = nil } })) {
+            NavigationStack {
+                Group {
+                    if let nr = umstieg { entscheidung(nr) }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Zurück") { umstieg = nil }.accessibilityIdentifier("station-wechsel-zurueck")
+                    }
+                }
+            }
+            .interactiveDismissDisabled(beschäftigt)
+            .disabled(beschäftigt)
+            .accessibilityHidden(phase != .active)
+            .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        }
+        .sheet(item: $abstecher) { ziel in
+            if seite == ziel.von, heft.erreichbar(ziel), let s = Lernstation.finden(ziel.von.code) {
+                Zusatzblatt(ziel: ziel, s: s, heft: heft, verfügbar: verfügbar, beschäftigt: beschäftigt) { aktion in
+                    guard verfügbar, !beschäftigt, phase == .active, seite == ziel.von,
+                          abstecher?.id == ziel.id, heft.erreichbar(ziel) else { return }
+                    senden(aktion)
+                }.id(ziel.id)
+            } else {
+                ContentUnavailableView("Die Station hat sich geändert", systemImage: "arrow.clockwise")
             }
         }
         .sheet(item: $übung) { ziel in
@@ -129,22 +161,26 @@ struct StationenView: View {
             } else if let nr = startkennung {
                 fortsetzen(nr, in: daten)
             } else if let startcode, let ziel = daten.first(where: { $0.code == startcode }) {
+                if let p = wiederholpunkt {
+                    guard p.weg == .station(startcode), p.fach == fach,
+                          heft.verfügbar(p, jetzt: Int64(Date().timeIntervalSince1970)) else { return }
+                }
                 öffnen(ziel)
             }
         }
         .onChange(of: verfügbar) {
-            // Die Bestätigung des getrennten Speicherns bleibt lesbar.
-            notizBeiFehler = !verfügbar && ungesichert ? seite : nil
+            if !verfügbar { vorgemerkt = nil; umstieg = nil }
         }
         .onChange(of: neuerAbruf) {
             // Die vorige Rückmeldung darf auch während der Sicherung
             // nicht für einen Moment als neue Aufgabe erscheinen.
-            if let nr = neuerAbruf { seite = nr; vorgemerkt = nil }
+            if let nr = neuerAbruf { seite = nr; vorgemerkt = nil; umstieg = nil }
         }
-        .interactiveDismissDisabled(beschäftigt || ungesichert || schreibtHeft)
+        .interactiveDismissDisabled(beschäftigt || ungesichert || schreibtHeft || unsichererStand)
         .alert(item: $ziel) { ausgang in
-            Alert(title: Text("Ungesicherte Notizen verwerfen?"),
-                  message: Text("Deine Änderungen im Forscherheft sind noch nicht gesichert."),
+            Alert(title: Text(ungesichert ? "Ungesicherte Notizen verwerfen?" : "Blatt schliessen?"),
+                  message: Text(ungesichert ? "Deine Änderungen im Forscherheft sind noch nicht gesichert." :
+                    "Der letzte Schritt wurde nicht bestätigt. Beim Schliessen verschwinden die Eingaben dieses Blatts."),
                   primaryButton: .destructive(Text("Verwerfen")) { verlassen(ausgang, verwerfen: true) },
                   secondaryButton: .cancel(Text("Hier bleiben")))
         }
@@ -181,25 +217,82 @@ struct StationenView: View {
                 guard journal.abrufBereit(nr, jetzt: Int64(Date().timeIntervalSince1970)) else { return }
             }
         }
-        if ungesichert && !verwerfen { ziel = ausgang; return }
+        if (ungesichert || unsichererStand) && !verwerfen { ziel = ausgang; return }
         ungesichert = false
         switch ausgang {
         case .eigenweg(let nr, let art):
             senden(.stationV1(nr, .eigenwegV1(art, .beginnen)))
-        case .liste: notizBeiFehler = nil; seite = nil
+        case .liste: seite = nil; lesen = nil
         case .schliessen: schliessen()
         case .neu(let s):
             guard verfügbar else { return }
-            if let alt = journal.letzter(kanton, s.code), journal.istAktuell(alt.id), alt.arbeitsblatt != nil {
-                seite = alt.id
-                return
-            }
-            let nr = journal.nächste(kanton, s.code)
-            if journal.blatt(kanton, s.code) == nil {
+            guard let weg = journal.einstieg(s, kanton: kanton, klasse: heft.stufe), s.fach == fach else { return }
+            switch weg {
+            case .fortsetzen(let nr): seite = nr
+            case .wählen(let nr):
+                sucht = false
+                umstieg = nr
+            case .beginnen(let nr):
                 senden(.stationV1(nr, s.forschen ? .forschen(UUID()) : .öffnen))
+                seite = nr
             }
-            seite = nr
         }
+    }
+
+    @ViewBuilder private func entscheidung(_ nr: Stationsjournal.Kennung) -> some View {
+        if let s = Lernstation.finden(nr.code), s.fach == fach,
+           journal.einstieg(s, kanton: kanton, klasse: heft.stufe) == .wählen(nr) {
+            TimelineView(.periodic(from: .now, by: 30)) { zeit in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                        Text("Was möchtest du üben?").font(.title2)
+                            .accessibilityIdentifier("station-wechsel-frage")
+                        if let ab = journal.zweittermin(nr, jetzt: Int64(zeit.date.timeIntervalSince1970)) {
+                            if ab <= Int64(zeit.date.timeIntervalSince1970) {
+                                Button("Zweite Aufgabe ohne Lösung") {
+                                    guard wechselErlaubt(nr),
+                                          journal.abrufBereit(nr, jetzt: Int64(Date().timeIntervalSince1970)) else { return }
+                                    vorgemerkt = nr
+                                    senden(.stationV1(nr, .eigenwegV1(.nachPause, .beginnen)))
+                                }.buttonStyle(.borderedProminent).accessibilityIdentifier("station-wechsel-zweite")
+                            } else {
+                                Text("Zweite Aufgabe ohne Lösung wieder ab " +
+                                     Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened))
+                                    .accessibilityIdentifier("station-wechsel-spaeter")
+                            }
+                        } else {
+                            Text("Der Zeitpunkt für die zweite Aufgabe ist unklar.")
+                        }
+                        Button("Frühere Antwort und Vergleich ansehen") {
+                            guard wechselErlaubt(nr) else { return }
+                            lesen = nr
+                            seite = nr
+                            umstieg = nil
+                        }.accessibilityIdentifier("station-wechsel-lesen")
+                        Divider()
+                        Text("Wenn du die erste Frage neu beginnst, kannst du die zweite Aufgabe aus dem alten Versuch nicht mehr ohne Lösung öffnen.")
+                        Button("Erste Frage neu beginnen") {
+                            guard wechselErlaubt(nr),
+                                  let neu = journal.neuerVersuch(statt: nr, station: s, kanton: kanton, klasse: heft.stufe) else { return }
+                            senden(.stationV1(neu, s.forschen ? .forschen(UUID()) : .öffnen))
+                            seite = neu
+                            umstieg = nil
+                        }.accessibilityIdentifier("station-wechsel-erste")
+                    }
+                    .buttonStyle(.bordered).controlSize(.large)
+                    .frame(maxWidth: 680, alignment: .leading).padding(20)
+                }
+            }
+        } else {
+            Text("Der Versuch hat sich geändert. Gehe zurück und wähle erneut.")
+        }
+    }
+
+    private func wechselErlaubt(_ nr: Stationsjournal.Kennung) -> Bool {
+        guard phase == .active, verfügbar, !beschäftigt, !schreibtHeft, !ungesichert,
+              umstieg == nr, let s = Lernstation.finden(nr.code), s.fach == fach else { return false }
+        return journal.einstieg(s, kanton: kanton, klasse: heft.stufe) == .wählen(nr)
     }
 
     @ViewBuilder private func detail(_ nr: Stationsjournal.Kennung) -> some View {
@@ -208,8 +301,13 @@ struct StationenView: View {
            nr.kanton == kanton, b.station.klasse == heft.stufe, b.station.fach == fach {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
                           journal: journal, fortsetzung: startkennung == nr || (beleg == nil && b.musik?.wahl != nil),
-                          nurSichern: !verfügbar, angebot: heft.denkangebot(nr), übt: übung != nil,
-                          ausprobieren: { angebot in
+                          nurSichern: !verfügbar, bewusstLesen: lesen == nr, angebot: heft.denkangebot(nr),
+                          übt: übung != nil || abstecher != nil || umstieg != nil,
+                          wege: heft.zusatzwege(nr), besuchen: { ziel in
+                guard verfügbar, !beschäftigt, phase == .active, !schreibtHeft,
+                      seite == nr, nr == ziel.von, abstecher == nil, übung == nil, heft.erreichbar(ziel) else { return }
+                abstecher = ziel
+            }, ausprobieren: { angebot in
                 guard verfügbar, !beschäftigt, !schreibtHeft, phase == .active, seite == nr,
                       übung == nil, heft.denkangebot(nr) == angebot else { return }
                 übung = angebot
@@ -224,7 +322,8 @@ struct StationenView: View {
         } else if beschäftigt {
             ProgressView("Station öffnen …")
         } else {
-            Text("Das Blatt lässt sich nicht öffnen. Gehe zur Liste zurück.")
+            Text(verfügbar ? "Das Blatt lässt sich nicht öffnen. Gehe zur Liste zurück." :
+                 "Schritt nicht bestätigt. Schliesse die Stationen und öffne die Lernreise erneut.")
         }
     }
 
@@ -554,8 +653,11 @@ private struct Stationsblatt: View {
     let journal: Stationsjournal
     let fortsetzung: Bool
     let nurSichern: Bool
+    let bewusstLesen: Bool
     let angebot: Denkangebot?
     let übt: Bool
+    let wege: [Stationsplus]
+    let besuchen: (Stationsplus) -> Void
     let ausprobieren: (Denkangebot) -> Void
     let senden: (Stationsjournal.Schritt) -> Void
     let öffnen: (Lernstation) -> Void
@@ -602,6 +704,7 @@ private struct Stationsblatt: View {
             }
             if let plan = journal.nächsterSchritt(beleg.id) { teile.append(plan.text) }
             if let angebot { teile.append(angebot.text) }
+            if let erster = wege.first { teile += [erster.taste, erster.hinweis] }
         } else if blatt.prüft {
             teile.append(blatt.fragestellung)
             if blatt.auswahl { teile += blatt.antworten }
@@ -614,9 +717,19 @@ private struct Stationsblatt: View {
 
     var body: some View {
         Group {
-            if let beleg, journal.istAktuell(beleg.id), let arbeit = beleg.arbeitsblatt {
+            if nurSichern && beleg?.arbeitsblatt != nil {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Speicherwarnung()
+                        Text(s.wechsel).font(.headline)
+                        if eigenerEntwurf.hatInhalt {
+                            Lernentwurf(notiz: $eigenerEntwurf, mitSchreibknopf: false, schreibgeschützt: true)
+                        }
+                    }.padding()
+                }
+            } else if let beleg, journal.istAktuell(beleg.id), let arbeit = beleg.arbeitsblatt {
                 eigeneSeite(arbeit)
-            } else if let beleg, !nurSichern, !rückblickGewählt, !ungesichert, !schreibtHeft,
+            } else if let beleg, !nurSichern, !bewusstLesen, !rückblickGewählt, !ungesichert, !schreibtHeft,
                       journal.abrufBereit(beleg.id, jetzt: eingestiegen) {
                 abrufwahl
             } else {
@@ -674,6 +787,16 @@ private struct Stationsblatt: View {
                     Text(s.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: .start).id(Ort.start)
                         .accessibilityIdentifier("station-titel-" + s.code)
+                    if nurSichern {
+                        Speicherwarnung()
+                        if blatt.prüft && !antwort.isEmpty {
+                            Text("Deine Eingabe").font(.headline)
+                            Text(verbatim: antwort).privacySensitive().accessibilityIdentifier("station-entwurf-lesbar")
+                        }
+                        if notiz.hatInhalt {
+                            Lernentwurf(notiz: $notiz, mitSchreibknopf: false, schreibgeschützt: true)
+                        }
+                    }
                     if !nurSichern {
                         if beleg == nil, !blatt.prüft, let musik = blatt.musik, !musik.ausgelassen {
                             Button { gehe(.klang, proxy) } label: {
@@ -784,7 +907,11 @@ private struct Stationsblatt: View {
                 werkzeugOffen = false
                 gehe(blatt.prüft && beleg == nil ? .frage : .start, proxy)
             }
-            .onChange(of: blatt.auswahl) { gehe(.auswahl, proxy) }
+            .onChange(of: blatt.auswahl) {
+                wahl = nil
+                unklar = false
+                gehe(blatt.auswahl ? .auswahl : .frage, proxy)
+            }
             .onChange(of: beleg != nil) { gehe(.start, proxy) }
             .onChange(of: ideeOffen) {
                 if phase == .active && !nurSichern && beleg != nil { gehe(ideeOffen ? .idee : .einstieg, proxy) }
@@ -925,11 +1052,25 @@ private struct Stationsblatt: View {
             }
             Button("Wahl bestätigen") { if let wahl { anhalten(); senden(.abgeben(.wahl(wahl))) } }
                 .disabled(wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("station-bestaetigen")
+            Button("Wieder selbst schreiben") {
+                anhalten()
+                senden(.selbstSchreibenV1)
+            }.accessibilityIdentifier("station-selbst-schreiben")
         } else {
+            if blatt.nachAuswahl {
+                Text("Die Auswahl war schon offen. Das steht später bei deiner Antwort.")
+                    .font(.callout).accessibilityIdentifier("station-auswahl-gesehen")
+            }
+            if s.bruchfrage {
+                Text("Schreibe einen Bruch mit Schrägstrich, zum Beispiel 2/5. Gleich grosse Anteile zählen gleich.")
+            } else if s.hatKurzformen {
+                Text("Antworte kurz. Ich kenne auch einzelne Buchstaben, Wörter oder Zahlen. Achte auf die Schreibweise.")
+            } else {
             Text(s.zahlenfrage
                  ? "Schreibe nur die Zahl. Punkt und Komma trennen die Nachkommastellen."
                  : (s.forschen || s.sportplanung || s.musikstation || s.werkstation) ? "Antworte kurz. Ich kenne einige Antworten und prüfe den ganzen Text. Die Grossschreibung und der Punkt am Ende sind hier egal."
                  : "Du kannst eine kurze Antwort versuchen. Ich erkenne nur einzelne Formulierungen.")
+            }
             TextField("Meine Antwort", text: $antwort, axis: .vertical)
                 .textFieldStyle(.roundedBorder).focused($schreibt)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
@@ -949,7 +1090,7 @@ private struct Stationsblatt: View {
             Button("Zwei Antworten zur Wahl") {
                 schreibt = false
                 anhalten()
-                senden(.auswahlV2(vertauscht: Bool.random()))
+                senden(blatt.nachAuswahl ? .auswahlWiederZeigenV1 : .auswahlV2(vertauscht: Bool.random()))
             }.accessibilityIdentifier("station-optionen")
         }
         Button("Zurück zum Auftrag") { anhalten(); senden(.zurück) }.accessibilityIdentifier("station-zurueck")
@@ -1036,6 +1177,22 @@ private struct Stationsblatt: View {
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.indigo.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func zusatz(_ weg: Stationsplus) -> some View {
+        Button {
+            anhalten()
+            schreibt = false
+            schreibtEntwurf = false
+            besuchen(weg)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Label(weg.taste, systemImage: "book.pages").font(.headline)
+                Text(weg.hinweis).font(.body).foregroundStyle(.primary)
+            }
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }.disabled(schreibtHeft).accessibilityIdentifier("station-plus-" + weg.kennung)
     }
 
     @ViewBuilder private func rückmeldung(_ b: Stationsjournal.Beleg) -> some View {
@@ -1157,6 +1314,19 @@ private struct Stationsblatt: View {
                 Text("Du kommst danach zu diesem Blatt zurück. Deine Antwort bleibt hier.")
                     .font(.callout)
             }.padding(14).background(.indigo.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        }
+        if let erster = wege.first {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Weiterüben").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                zusatz(erster)
+                if wege.count > 1 {
+                    DisclosureGroup("Weitere Übungen") {
+                        ForEach(wege.dropFirst()) { weg in zusatz(weg) }
+                    }.accessibilityIdentifier("station-plus-mehr")
+                }
+                Text("Du kommst danach zu dieser Antwort zurück. Die Übung hat ihren eigenen Eintrag.")
+                    .font(.callout)
+            }.padding(14).background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
         }
         let idee = journal.rückblick(b.id)
         if let idee {
@@ -1501,6 +1671,111 @@ private extension Stationsblatt {
 }
 
 @MainActor
+private struct Zusatzblatt: View {
+    let ziel: Stationsplus
+    let s: Lernstation
+    let heft: Lernreise
+    let verfügbar: Bool
+    let beschäftigt: Bool
+    let senden: (Lernreise.Aktion) -> Void
+    @Environment(\.dismiss) private var zurück
+    @Environment(\.scenePhase) private var phase
+    @State private var satz: Satzrunde?
+    @State private var fallnummer: Forscherjournal.Kennung?
+    @State private var verwerfen = false
+
+    private var ort: Reisekanton { ziel.von.kanton }
+    private var bereit: Bool { verfügbar && !beschäftigt && phase == .active }
+
+    private func eintragen(_ inhalt: Sprachjournal.Inhalt) {
+        guard bereit else { return }
+        switch (ziel.weg, inhalt) {
+        case (.wort(let r), .karte(let code, let seite, _)) where code == s.code && r == seite: break
+        case (.satz, .satzV1(let code, let n, _)) where code == s.code && n == satz?.nummer: break
+        default: return
+        }
+        senden(.spracheV1(ort, s.klasse, heft.sprache.einträge.count + 1, inhalt))
+    }
+
+    var body: some View {
+        NavigationStack {
+            inhalt
+                .navigationBarTitleDisplayMode(.inline)
+                .safeAreaInset(edge: .bottom) {
+                    if !verfügbar {
+                        Text("Schritt nicht bestätigt. Öffne die Lernreise erneut und prüfe deinen Stand.")
+                            .font(.callout.bold()).padding().background(.regularMaterial)
+                    }
+                }
+        }
+        .disabled(beschäftigt)
+        .interactiveDismissDisabled(beschäftigt || (!verfügbar && ziel.weg == .paar))
+        .alert("Blatt schliessen?", isPresented: $verwerfen) {
+            Button("Hier bleiben", role: .cancel) {}
+            Button("Verwerfen", role: .destructive) { zurück() }
+        } message: {
+            Text("Beim Schliessen verschwinden die Eingaben dieses Blatts.")
+        }
+        .privacySensitive()
+        .writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    @ToolbarContentBuilder private var rückweg: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Zur Station") {
+                if !verfügbar && ziel.weg == .paar { verwerfen = true }
+                else { zurück() }
+            }.accessibilityIdentifier("station-plus-zurueck")
+        }
+    }
+
+    @ViewBuilder private var inhalt: some View {
+        switch ziel.weg {
+        case .paar:
+            if let paar = s.aufgabenpaar {
+                AufgabenpaarView(s: s, inhalt: paar, journal: s.fach == .deutsch ? heft.deutschjournal : heft.mathejournal,
+                                 k: ort, verfügbar: verfügbar, senden: senden)
+                    .navigationTitle("Zwei Aufgaben").toolbar { rückweg }
+            }
+        case .wort(let seite):
+            Wortblatt(s: s, richtung: seite, journal: heft.sprache, ort: ort, klasse: s.klasse,
+                      bereit: bereit, eintragen: eintragen, zurück: { zurück() }, ausStation: true)
+                .navigationTitle("Wortkarte")
+        case .satz:
+            Group {
+                if let satz {
+                    Satzblatt(s: s, start: satz, journal: heft.sprache, ort: ort, klasse: s.klasse,
+                              bereit: bereit, ausStation: true, eintragen: eintragen) { neu in
+                        if let neu { self.satz = neu } else { zurück() }
+                    }.id(satz.nummer)
+                } else { ProgressView("Satz vorbereiten …") }
+            }.onAppear { if satz == nil { satz = heft.sprache.satzbeginn(s) } }
+                .navigationTitle("Sätze bauen")
+        case .spur(let id):
+            let nr = fallnummer ?? heft.forschen.einstieg(ort, id)
+            if let b = heft.forschen.blatt(nr), b.runde.fall.code == s.code {
+                ForscherView(blatt: b, journal: heft.forschen, senden: { zug in
+                    guard bereit else { return }
+                    fallnummer = nr
+                    senden(.forschenV1(nr, b.schritte + 1, zug))
+                }, erneut: { fallnummer = heft.forschen.einstieg(ort, id) })
+                    .id(nr).disabled(!verfügbar).toolbar { rückweg }
+            }
+        case .kurz(let id):
+            if let w = Tagesweg.finden(id, ort: ort), w.station == s {
+                FreifrageView(frage: w.frage, ort: ort, protokoll: heft.freiheft,
+                              beschäftigt: beschäftigt, verfügbar: verfügbar) { nr, zug in
+                    guard bereit, nr.ort == ort, nr.ziel == id else { return }
+                    senden(.freiversuchV1(nr, zug))
+                }
+            }
+        }
+    }
+}
+
+@MainActor
 private struct Paarauswahl: View {
     let liste: [Lernstation]
     let journal: Paarjournal
@@ -1545,15 +1820,29 @@ private struct Paarauswahl: View {
 }
 
 @MainActor
+private struct Speicherwarnung: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Schritt nicht bestätigt", systemImage: "exclamationmark.triangle").font(.headline)
+            Text("Du kannst deine Eingabe noch ansehen und abschreiben. Beim Schliessen verschwindet sie. Öffne die Lernreise erneut und prüfe deinen Stand.")
+        }.padding().background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityElement(children: .combine).accessibilityIdentifier("station-speicherwarnung")
+    }
+}
+
+@MainActor
 private struct AufgabenpaarView: View {
+    @State private var notiz = Lernnotiz()
     let s: Lernstation
     let inhalt: any Aufgabenpaar
     let journal: Paarjournal
     private var präfix: String { s.fach == .deutsch ? "deutschpaar-" : "mathepaar-" }
     private func paarSchritt(_ id: Paarjournal.Kennung, _ zug: Paarjournal.Schritt) {
+        guard verfügbar else { return }
         senden(s.fach == .deutsch ? .deutschpaarV1(id, zug) : .mathepaarV1(id, zug))
     }
     let k: Reisekanton
+    var verfügbar = true
     let senden: (Lernreise.Aktion) -> Void
     @AccessibilityFocusState private var fokus: String?
 
@@ -1564,7 +1853,12 @@ private struct AufgabenpaarView: View {
                     Text(inhalt.ziel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($fokus, equals: "anfang").id("anfang")
                     Text(s.bereich + " · " + s.code).font(.callout).foregroundStyle(.secondary)
-                    if let b = journal.blatt(k, s.code) {
+                    if !verfügbar {
+                        Speicherwarnung()
+                        if notiz.hatInhalt {
+                            Lernentwurf(notiz: $notiz, mitSchreibknopf: false, schreibgeschützt: true)
+                        }
+                    } else if let b = journal.blatt(k, s.code) {
                         arbeit(b)
                     } else {
                         einstieg
@@ -1575,6 +1869,9 @@ private struct AufgabenpaarView: View {
             }.scrollDismissesKeyboard(.interactively)
                 .onChange(of: journal.blatt(k, s.code)) { alt, neu in
                     var ziel = "anfang"
+                    if alt?.id.nummer != neu?.id.nummer || (alt?.zweite == nil) != (neu?.zweite == nil) {
+                        notiz = Lernnotiz()
+                    }
                     if let neu, alt?.id.nummer == neu.id.nummer, (alt?.zweite == nil) == (neu.zweite == nil) {
                         let wahl = neu.aktuell.versuch != nil && (!neu.aktuell.verglichen ||
                             (neu.erste.blick != nil && neu.zweite == nil))
@@ -1642,7 +1939,7 @@ private struct AufgabenpaarView: View {
                 kennung: präfix + "ton") { paarSchritt(b.id, .hörtextAnfragen) }
             .id("ton-\(nummer)")
         if !s.hörtext || teil.lesefassung || teil.hörwunsch {
-            Paarentwurf(s: s, gesperrt: teil.verglichen).id("idee-\(nummer)")
+            Paarentwurf(s: s, gesperrt: teil.verglichen, notiz: $notiz).id("idee-\(nummer)")
             entscheidung(b, teil)
         } else {
             Text("Wähle «Vorlesen» oder öffne die Lesefassung. Danach kannst du eine Hilfe holen und deinen Weg vergleichen.")
@@ -1718,7 +2015,7 @@ private struct AufgabenpaarView: View {
 private struct Paarentwurf: View {
     let s: Lernstation
     let gesperrt: Bool
-    @State private var notiz = Lernnotiz()
+    @Binding var notiz: Lernnotiz
     var body: some View {
         if s.fach == .mathematik {
             DisclosureGroup("Mit einem Werkzeug ausprobieren") {

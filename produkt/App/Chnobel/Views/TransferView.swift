@@ -17,6 +17,7 @@ struct TransferView: View {
     @State private var lösungOffen = false
     @State private var schrift = false
     @State private var ton = Vorleseauftrag()
+    @State private var wiedergabe: UUID?
     @State private var deutsch: String?
     @State private var sprache: String?
     @State private var fehlt = false
@@ -63,6 +64,22 @@ struct TransferView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .safeAreaInset(edge: .bottom) {
+            if wiedergabe != nil {
+                Button(action: anhalten) {
+                    Label(hörprobe.wartet ? "Ton wird vorbereitet · Abbrechen" : "Ton stoppen", systemImage: "stop.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }.buttonStyle(.bordered).padding(.horizontal).background(.regularMaterial)
+                    .accessibilityIdentifier("transfer-stopp")
+            }
+        }
+        .task(id: wiedergabe) {
+            guard let nr = wiedergabe else { return }
+            await ton.bisTonende()
+            guard !Task.isCancelled, nr == wiedergabe else { return }
+            hörprobe.unterbrechen()
+            wiedergabe = nil
+        }
         .navigationTitle(aufgabe.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -122,11 +139,18 @@ struct TransferView: View {
         guard phase == .active else { return }
         fehlt = false
         hörprobe.unterbrechen()
-        ton.sprich(text, stimmenID: id) { fehlt = true }
+        let nr = UUID()
+        wiedergabe = nr
+        ton.sprich(text, stimmenID: id) {
+            guard wiedergabe == nr else { return }
+            fehlt = true
+            wiedergabe = nil
+        }
     }
 
     private func anhalten() {
         hörprobe.unterbrechen()
+        wiedergabe = nil
         ton.stoppe()
     }
 
@@ -154,9 +178,15 @@ struct TransferView: View {
     private func beispielton(_ text: String?, _ stimme: String?, _ klang: Musikbeispiel?) {
         guard phase == .active, let id = hörprobe.beginnen() else { return }
         fehlt = false
-        let start: @MainActor @Sendable () -> Void = { hörprobe.antwort(id, gestartet: true) }
+        wiedergabe = id
+        let start: @MainActor @Sendable () -> Void = {
+            guard wiedergabe == id else { return }
+            hörprobe.antwort(id, gestartet: true)
+        }
         let fehler: @MainActor @Sendable () -> Void = {
+            guard wiedergabe == id else { return }
             hörprobe.antwort(id, gestartet: false)
+            wiedergabe = nil
             fehlt = true
         }
         if let text, let stimme {
@@ -189,9 +219,7 @@ struct TransferView: View {
                 Text(klang.spur).font(.title3).fixedSize(horizontal: false, vertical: true)
             }.frame(minHeight: 44).accessibilityIdentifier("transfer-mitlesen")
         }
-        if hörprobe.wartet {
-            Button("Ton wird vorbereitet · Abbrechen", action: anhalten).frame(minHeight: 44)
-        } else if let beleg = hörprobe.stand {
+        if !hörprobe.wartet, let beleg = hörprobe.stand {
             Text(beleg.anzeige).font(.callout).accessibilityIdentifier("transfer-tonstatus")
         }
     }

@@ -16,6 +16,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
         // Die alten Ereignisse bleiben für gespeicherte Reisen unverändert.
         case zurFrageV2, auswahlV2(vertauscht: Bool)
+        case selbstSchreibenV1, auswahlWiederZeigenV1
         case lesefassung, worthilfe
         case forschen(UUID)
         case planen(Bewegungsfolge.Schritt)
@@ -52,6 +53,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var material = false
         fileprivate var neueFrage: Bool?
         fileprivate var umgekehrt: Bool?
+        public fileprivate(set) var nachAuswahl = false
 
         public var fragestellung: String {
             neueFrage == true ? station.kontrollfrage : station.frage
@@ -104,7 +106,7 @@ public struct Stationsjournal: Equatable, Sendable {
             switch eingabe {
             case .wahl: "Gewählte Antwort"
             case .umschreibung: "Andere passende Formulierung"
-            case .wort: "Eingegebener Wortlaut"
+            case .wort: blatt.station.bruchfrage ? "Eingegebener Bruchwert" : (blatt.station.hatKurzformen ? "Eingegebene Antwort" : "Eingegebener Wortlaut")
             case .zahl: "Eingegebener Zahlenwert"
             }
         }
@@ -137,11 +139,16 @@ public struct Stationsjournal: Equatable, Sendable {
             if let weitere = s.varianten, !weitere.isEmpty {
                 zeilen.append("Auch möglich · " + weitere.joined(separator: " · "))
             }
+            if blatt.nachAuswahl { zeilen.append("Die Antwortmöglichkeiten waren schon sichtbar.") }
             if let vergleichstipp { zeilen.append(vergleichstipp) }
             return zeilen.joined(separator: " ")
         }
         public var hilfen: String {
             var teile = ["Geöffnete Hilfen zum Auftrag · \(blatt.tipps) von 3."]
+            if blatt.nachAuswahl {
+                teile.append(blatt.auswahl ? "Nach dem Wechsel zum Eingabefeld wieder zur Auswahl gewechselt." :
+                    "Eigene Eingabe nach geöffneter Auswahl.")
+            }
             if blatt.material { teile.append("Werkzeug geöffnet.") }
             if blatt.ton { teile.append("Vorlesen angefordert.") }
             if blatt.worthilfe { teile.append("Wortkarte im Auftrag geöffnet.") }
@@ -294,8 +301,13 @@ public struct Stationsjournal: Equatable, Sendable {
             if b.neueFrage == nil { b.neueFrage = schritt == .zurFrageV2 }
             b.prüft = true
         case .zurück where b.prüft: b.prüft = false
-        case .auswahl where b.prüft && !b.auswahl: b.auswahl = true
-        case .auswahlV2(let umkehren) where b.prüft && !b.auswahl:
+        case .selbstSchreibenV1 where b.prüft && b.auswahl:
+            b.nachAuswahl = true
+            b.auswahl = false
+        case .auswahlWiederZeigenV1 where b.prüft && b.nachAuswahl && !b.auswahl:
+            b.auswahl = true
+        case .auswahl where b.prüft && !b.auswahl && !b.nachAuswahl: b.auswahl = true
+        case .auswahlV2(let umkehren) where b.prüft && !b.auswahl && !b.nachAuswahl:
             b.umgekehrt = umkehren
             b.auswahl = true
         case .vorlesen where s.fach == .mathematik && !b.ton: b.ton = true

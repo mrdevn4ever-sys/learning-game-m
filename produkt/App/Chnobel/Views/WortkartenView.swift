@@ -210,7 +210,7 @@ private struct Wortfolge: View {
 }
 
 @MainActor
-private struct Wortblatt: View {
+struct Wortblatt: View {
     let s: Lernstation
     let richtung: Sprachjournal.Richtung
     let journal: Sprachjournal
@@ -222,6 +222,7 @@ private struct Wortblatt: View {
     var weiter: (() -> Void)? = nil
     var fortsetzen: (() -> Void)? = nil
     var letzte = false
+    var ausStation = false
     @State private var position: Int?
     @State private var übung: Lückenrunde?
     @State private var unterschied: Bedeutungsrunde?
@@ -309,14 +310,14 @@ private struct Wortblatt: View {
         }
         if fortsetzen == nil {
             satzwechsel
-            Button("Weitere Karte wählen", action: zurück)
+            Button(ausStation ? "Zur Station" : "Weitere Karte wählen", action: zurück)
         }
     }
 
     private var karte: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Button(fortsetzen == nil ? "Alle Wortkarten" : "Runde verlassen", action: zurück).accessibilityIdentifier("wort-liste")
+                Button(ausStation ? "Zur Station" : (fortsetzen == nil ? "Alle Wortkarten" : "Runde verlassen"), action: zurück).accessibilityIdentifier("wort-liste")
                 Text(s.bereich).font(.headline)
                 Text(richtung.aufgabe(s)).font(.largeTitle.bold())
                     .environment(\.locale, verstehen ? s.fach.sprachort : Reisefach.deutsch.sprachort)
@@ -826,7 +827,8 @@ struct Satzliste: View {
 }
 
 @MainActor
-private struct Satzblatt: View {
+struct Satzblatt: View {
+    var ausStation = false
     let s: Lernstation
     let journal: Sprachjournal
     let ort: Reisekanton
@@ -853,8 +855,9 @@ private struct Satzblatt: View {
     @AccessibilityFocusState private var fokus: String?
     @ScaledMetric(relativeTo: .body) private var mindestbreite: CGFloat = 155
 
-    init(s: Lernstation, start: Satzrunde, journal: Sprachjournal, ort: Reisekanton, klasse: Int, bereit: Bool,
+    init(s: Lernstation, start: Satzrunde, journal: Sprachjournal, ort: Reisekanton, klasse: Int, bereit: Bool, ausStation: Bool = false,
          eintragen: @escaping (Sprachjournal.Inhalt) -> Void, wählen: @escaping (Satzrunde?) -> Void) {
+        self.ausStation = ausStation
         self.s = s
         self.journal = journal
         self.ort = ort
@@ -877,7 +880,7 @@ private struct Satzblatt: View {
         ScrollViewReader { bild in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Button("Alle Satzpaare") { wählen(nil) }.accessibilityIdentifier("satz-liste")
+                    Button(ausStation ? "Zur Station" : "Alle Satzpaare") { wählen(nil) }.accessibilityIdentifier("satz-liste")
                     Text(runde.zweiter ? "Satz 2 von 2" : "Satz 1 von 2")
                         .font(.headline).accessibilityAddTraits(.isHeader).accessibilityIdentifier("satz-nummer")
                     ProgressView(value: (runde.zweiter ? 1.0 : 0.0) + (bestätigt ? 1.0 : 0.0), total: 2.0)
@@ -1032,7 +1035,7 @@ private struct Satzblatt: View {
                         .formatted(date: .abbreviated, time: .shortened)).font(.callout)
                 }
             }
-            Button("Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)
+            Button(ausStation ? "Zur Station" : "Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("satz-fertig")
         } else if bestätigt, let nächste {
             Button("Weiter zum zweiten Satz") { satztonBeenden(); wählen(nächste) }.buttonStyle(.borderedProminent)
