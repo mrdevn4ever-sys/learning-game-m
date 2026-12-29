@@ -219,7 +219,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
                 ziel: .zahl(n), blick: .produkt(a.nenner, zweiter.nenner, oben: false)))
             weg.append(Schritt(titel: "Zähler mal Zähler",
                 frage: "Wie viel ist \(a.zähler) × \(zweiter.zähler)?",
-                tipp: "Multipliziere die beiden oberen Zahlen. Bei genau einem Minus wird das Ergebnis negativ.",
+                tipp: "Multipliziere die beiden oberen Zahlen. Ist eine davon null, ergibt das null. Sonst wird das Ergebnis bei genau einem Minus negativ.",
                 erklärung: "Über dem Nenner \(n) steht \(z). Das ergibt \(roh.text).", ziel: .zahl(z),
                 blick: .produkt(a.zähler, zweiter.zähler, oben: true)))
         }
@@ -242,6 +242,17 @@ public struct Bruchwerkstatt: Sendable, Equatable {
         var leser = Leser(text)
         guard let zahl = try? leser.bruch(grenze: 99_999, nenner: 99_999), leser.ende else { return nil }
         return zahl
+    }
+
+    /// Nur für den vollständig als Zahlenvergleich erkennbaren Auftrag.
+    /// Namen, Zusätze und Fragen mit Begriffen behalten ihre eigene Behandlung.
+    public static func vergleichsfehler(_ text: String) -> Fehler? {
+        guard text.utf8.count <= 160, Lernsuche.schreibschutz([text]) == nil,
+              text.contains(where: { "/⁄∕½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞".contains($0) }),
+              text.range(of: #"(?i)^\s*vergleiche\s+[-−0-9/⁄∕½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞\s]+(?:und|mit|oder)\s+[-−0-9/⁄∕½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞\s]+\??\s*$"#,
+                         options: .regularExpression) != nil else { return nil }
+        do { _ = try Self(text); return nil }
+        catch { return error }
     }
 
     /// Nur ein einzelnes Bruchzeichen auflösen. Bei «1½» würde ein

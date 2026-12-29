@@ -200,6 +200,9 @@ public struct Lernsuche: Sendable {
             let fund = Textregister.gemeinsam.finden(roh, ort: ort, klasse: klasse, auslassen: [])
             return (.unbekannt, [], [], fund)
         }
+        // Bei einer freien Eingabe geht auch der mehrdeutige Wortlaut
+        // der Französischkarte «aide-moi» immer an die Hilfe.
+        if Self.hilfMir(roh) { return (.hilfe, [], [], []) }
         let e = frage(roh)
         // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
         if e == .unbekannt, Fragefaden.anschluss(roh) != nil { return (e, [], [], []) }
@@ -288,6 +291,13 @@ public struct Lernsuche: Sendable {
         return "Was bedeutet ein Massstab von eins zu fünfundzwanzigtausend?"
     }
 
+    private static func hilfMir(_ roh: String) -> Bool {
+        roh.utf8.count <= 600 && roh.count <= 160 &&
+            roh.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "hilf mir"
+    }
+
+    /// Direkte Katalogabfrage. Für freie Kinderfragen immer nachschlagen
+    /// oder auskunft aufrufen, damit auch mehrdeutige Hilferufe Vorrang haben.
     public func frage(_ roh: String) -> Ergebnis {
         guard roh.utf8.count <= 600, roh.count <= 160 else { return .zuLang }
         let text = Self.massstabsfrage(roh).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -295,7 +305,12 @@ public struct Lernsuche: Sendable {
         let teile = Self.teile(text)
         let alle = Set(teile)
         let satz = teile.joined(separator: " ")
-        if Self.schutzsignal(alle, satz, text) { return .hilfe }
+        if Self.schutzsignal(alle, satz, text) {
+            if satz == "hilf mir", Self.hilfMir(text), let karten = wörter[satz], !karten.isEmpty {
+                return .nachfragen(karten)
+            }
+            return .hilfe
+        }
         if Self.enthältKontaktdaten(alle, text) { return .persönlich }
         guard !seiten.isEmpty else { return .unbekannt }
         if let ids = werkstätten[satz] { return .werkstatt(ids) }
@@ -317,8 +332,8 @@ public struct Lernsuche: Sendable {
             ausdruck.removeFirst(anfang.count)
             break
         }
-        if ausdruck.count >= 2, ausdruck[0] == "auf", sprachen.contains(ausdruck[1]) {
-            guard ausdruckEnde == teile.count else { return .unbekannt }
+        let sprachvorsatz = ausdruck.count >= 2 && ausdruck[0] == "auf" && sprachen.contains(ausdruck[1])
+        if sprachvorsatz {
             ausdruck.removeFirst(2)
         }
         let übersetzung = ausdruck != teile
@@ -329,6 +344,7 @@ public struct Lernsuche: Sendable {
             "my name is ", "i live ", "je m appelle ", "j habite "].contains(where: { rest.contains($0) }) {
             return .persönlich
         }
+        if sprachvorsatz && ausdruckEnde != teile.count { return .unbekannt }
         if ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
             guard übersetzung, !alle.contains("deutsch"), alle.intersection(sprachen).count <= 1 else { return .unbekannt }
             let morgen = rest.hasSuffix("morgen")
@@ -682,6 +698,11 @@ public struct Lernsuche: Sendable {
     /// Dieselbe enge Ausnahme je Eingabefeld. Ein anderes Feld oder
     /// ein Satzanhang darf nicht unter der botanischen Frage verschwinden.
     private static func schutzsignal(_ wörter: Set<String>, _ satz: String, _ original: String) -> Bool {
+        if !wörter.isDisjoint(with: ["hilfe", "hilf", "helft"]),
+           let ende = original.firstIndex(where: { ".!?\n".contains($0) }) {
+            let anfang = teile(String(original[..<ende])).joined(separator: " ")
+            if hilferufe.contains(anfang) { return true }
+        }
         guard brauchtHilfe(wörter, satz) else { return false }
         guard wörter.intersection(gefahr) == ["blute"],
               Wissenskarte.bestäubungsfrage(original),
@@ -689,19 +710,23 @@ public struct Lernsuche: Sendable {
         return false
     }
 
+    private static let hilferufe: Set<String> = [
+        "hilfe", "hilfe bitte", "bitte hilf mir", "hilf mir", "hilf mir bitte", "helft mir",
+        "bitte helft mir", "helft mir bitte", "ich brauche hilfe", "ich brauche hilfe bitte",
+        "ich brauche dringend hilfe", "ich brauche sofort hilfe", "bitte hilfe", "hilfe schnell",
+        "bitte hilf uns", "hilf uns", "wir brauchen hilfe", "ich brauche deine hilfe"
+    ]
+
     private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
-        if !wörter.isDisjoint(with: gefahr) || satz == "hilfe" || satz == "hilfe bitte" ||
-            satz == "bitte hilf mir" || satz.contains("mir weh") { return true }
+        if !wörter.isDisjoint(with: gefahr) || hilferufe.contains(satz) || satz.contains("mir weh") { return true }
         let begrenzt = " " + satz + " "
-        if ["hilf mir", "hilf mir bitte", "helft mir", "bitte helft mir", "helft mir bitte",
-            "ich brauche hilfe", "ich brauche hilfe bitte", "ich brauche dringend hilfe",
-            "ich brauche sofort hilfe", "bitte hilfe", "hilfe schnell", "bitte hilf uns",
-            "hilf uns", "wir brauchen hilfe", "ich brauche deine hilfe"].contains(satz) { return true }
         // Bei einem zusätzlichen Hinweis auf einen Übergriff geht der Hilferuf
         // auch einer eingegebenen Adresse oder einer Zeitangabe vor.
         if (wörter.contains("hilfe") || begrenzt.contains(" hilf mir ") || begrenzt.contains(" helft mir ")),
-           !wörter.isDisjoint(with: ["tritt", "treten", "haut", "hauen", "schubst", "verfolgt",
-                                      "bedroht", "angefasst", "getreten", "gehauen", "geschlagen"]) { return true }
+           (!wörter.isDisjoint(with: ["schubst", "verfolgt", "bedroht", "angefasst", "gehauen"]) ||
+            (!wörter.isDisjoint(with: ["tritt", "treten", "haut", "hauen", "getreten", "geschlagen"]) &&
+             !wörter.isDisjoint(with: ["mich", "dich", "uns", "ihn", "sie", "bruder", "schwester", "kind",
+                                        "kinder", "junge", "mädchen", "madchen", "freund", "freundin"]))) { return true }
         if ["nicht mehr leben", "mich umbringen", "mir etwas antun", "mir was antun", "mich toten",
             "mich selbst verletze", "tot sein", "nicht mehr aufwachen", "keine luft", "nicht atmen",
             "tut weh", "ich werde gehauen", "ich werde geschlagen"]
@@ -797,6 +822,17 @@ extension Lernsuche {
         }
         public let lesart: Lesart?
 
+        /// «1 123/250» könnte eine gemischte Zahl oder einen gruppierten
+        /// Zähler meinen. Das Rechenheft verlangt hier ein klares Zeichen.
+        public static func unklarerZähler(_ text: String) -> Bool {
+            guard text.utf8.count <= 600, text.count <= 160,
+                  Lernsuche.schreibschutz([text]) == nil else { return false }
+            return text.range(of: #"(?i)^\s*(?:(?:wie viel ist|wieviel ist|was ist)\s+)?[0-9]{1,3}\s+[0-9]+\s*[/⁄∕]\s*[0-9]+\s*=?\s*\??\s*$"#,
+                              options: .regularExpression) != nil
+        }
+
+        public static let zählerhinweis = "Ist die ganze Zahl Teil des Zählers? Schreibe Tausender mit einem Hochkomma, etwa 1’123/250. Bei einer gemischten Zahl gehört ein Plus dazwischen, etwa 1 + 2/3."
+
         public static func brauchtAuswahl(_ text: String) -> Bool {
             guard text.utf8.count <= 600, text.count <= 160 else { return false }
             return mehrdeutig(text) != nil
@@ -867,8 +903,9 @@ extension Lernsuche {
             if eingabe.contains("/") {
                 let teile = eingabe.split(separator: "/", omittingEmptySubsequences: false)
                 guard teile.count == 2,
-                      let oben = ziffern(teile[0].trimmingCharacters(in: .whitespaces)[...]),
-                      let unten = ziffern(teile[1].trimmingCharacters(in: .whitespaces)[...]),
+                      !teile[0].trimmingCharacters(in: .whitespaces).contains(where: \.isWhitespace),
+                      let oben = Zahlenhilfe.zahl(String(teile[0]), vorzeichen: false),
+                      let unten = Zahlenhilfe.zahl(String(teile[1]), vorzeichen: false),
                       unten > 0 else { return nil }
                 return oben * b == unten * a
             }
@@ -911,6 +948,7 @@ extension Lernsuche {
                   (1...6).contains(rechts.filter(\.isNumber).count),
                   let a = Zahlenhilfe.zahl(links, vorzeichen: false),
                   let b = Zahlenhilfe.zahl(rechts, vorzeichen: false) else { return nil }
+            if rechnung[i] == "/", links.contains(where: \.isWhitespace) { return nil }
             self.a = a
             self.b = b
             if rechnung[i] == "/", b > 0 {
@@ -960,6 +998,11 @@ extension Lernsuche {
 
         public enum Antwort: Sendable, Equatable {
             case passt, format, durchNull, restFehlt, restForm, restZuGross, restPrüfen, gruppen, vorzeichen, nachrechnen
+            public func meldung(getrennt: Bool) -> String {
+                if getrennt && self == .restFehlt { return "Die Zahl der Gruppen stimmt. Trage die übrige Anzahl unten im Feld für den Rest ein." }
+                if getrennt && self == .restForm { return "Schreibe in jedes Feld nur eine ganze Zahl. Oben stehen die Gruppen, unten steht der Rest." }
+                return text
+            }
             public var text: String {
                 switch self {
                 case .passt: "Das passt. Erkläre, wie du gerechnet hast."

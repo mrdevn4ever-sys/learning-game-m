@@ -28,6 +28,8 @@ struct LernsucheView: View {
     }
     @State private var ergebnis = Lernsuche.Ergebnis.leer
     @State private var bruchaufgabe: Bruchwerkstatt?
+    @State private var zählerOffen = false
+    @State private var bruchfehler: Bruchwerkstatt.Fehler?
     @State private var nummer = 0
     @State private var karten = [Lernstation]()
     @State private var sachwissen = [Lernstation]()
@@ -301,7 +303,13 @@ struct LernsucheView: View {
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
         case .unbekannt:
-            if let bruchaufgabe {
+            if zählerOffen {
+                Text(Lernsuche.Rechenweg.zählerhinweis)
+                    .accessibilityIdentifier("lernsuche-zaehler")
+            } else if let bruchfehler {
+                Text(bruchfehler.rawValue).accessibilityIdentifier("lernsuche-bruchfehler")
+                Zielton(text: bruchfehler.rawValue, fach: .mathematik, freigegeben: true, kennung: "bruchfehler-ton") {}
+            } else if let bruchaufgabe {
                 Section("Das können wir mit Brüchen lösen") {
                     NavigationLink {
                         BruchwerkstattView(start: bruchaufgabe)
@@ -411,6 +419,8 @@ struct LernsucheView: View {
         anzeigen(index.auskunft(text, nach: faden))
         // Rechnungen werden nur bei direkter Eingabe in der Fragehilfe übernommen.
         if vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty {
+            bruchfehler = Bruchwerkstatt.vergleichsfehler(text)
+            zählerOffen = Lernsuche.Rechenweg.unklarerZähler(text)
             bruchaufgabe = try? Bruchwerkstatt(text)
         }
     }
@@ -428,6 +438,8 @@ struct LernsucheView: View {
         karten = fund.sprache
         sachwissen = fund.sachwissen
         stellen = fund.stellen
+        bruchfehler = nil
+        zählerOffen = false
         bruchaufgabe = nil
         nummer += 1
     }
@@ -464,6 +476,8 @@ struct LernsucheView: View {
         karten = []
         sachwissen = []
         stellen = []
+        bruchfehler = nil
+        zählerOffen = false
         bruchaufgabe = nil
         nummer += 1
     }
@@ -828,6 +842,7 @@ struct Rechenlesart: View {
                 } else {
                     WertblattTaste(art: .bruchwert, titel: "Bruch", kennung: "lesart-bruch", wert: $text) { schreibt = false }
                     WertblattTaste(art: .mass, titel: "Kommazahl", kennung: "lesart-dezimal", wert: $text) { schreibt = false }
+                    Text("Das Schreibblatt bietet neun Stellen nach dem Komma. Für längere Zahlen kannst du die Tastatur oder einen gleichwertigen Bruch nehmen.").font(.footnote)
                 }
                 Zielton(text: frage, fach: .mathematik, freigegeben: true, kennung: "lesart-frage-ton") {}
                 Button("Meine Antwort prüfen") {
@@ -950,8 +965,9 @@ private struct RechnungProbieren: View {
                 }
                 .disabled(getrennt ? gruppen.isEmpty : tipp.isEmpty).accessibilityIdentifier("lernsuche-zahlpruefen")
                 if let befund {
-                    Text(befund.text).font(.headline).accessibilityIdentifier("lernsuche-zahlhinweis")
-                    Zielton(text: befund.text, fach: .mathematik, freigegeben: true, kennung: "lernsuche-hinweiston") {}
+                    let hinweis = befund.meldung(getrennt: getrennt)
+                    Text(hinweis).font(.headline).accessibilityIdentifier("lernsuche-zahlhinweis")
+                    Zielton(text: hinweis, fach: .mathematik, freigegeben: true, kennung: "lernsuche-hinweiston") {}
                         .buttonStyle(.borderless)
                 }
                 DisclosureGroup("Ein Tipp") { Text(weg.hinweis) }.id("tipp-" + weg.aufgabe)

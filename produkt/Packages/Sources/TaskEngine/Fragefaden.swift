@@ -636,7 +636,9 @@ public extension Lernsuche {
         }
         // Nur vollständig gelesene Bruchaufgaben. «Vergleiche» allein
         // bleibt die Kartenauswahl. Der Brotvergleich steht weiter oben.
-        if (try? Bruchwerkstatt(text)) != nil { return Auskunft(.unbekannt) }
+        if (try? Bruchwerkstatt(text)) != nil || Bruchwerkstatt.vergleichsfehler(text) != nil {
+            return Auskunft(.unbekannt)
+        }
         if let vergleich = Kartenvergleich.suchen(text),
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)

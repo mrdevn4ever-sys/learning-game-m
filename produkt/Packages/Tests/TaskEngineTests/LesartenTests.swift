@@ -167,6 +167,16 @@ struct LesartenTests {
             blatt.auftrag = text
             #expect(blatt.lesart == w && Lernsuche.Rechenweg.direkt(text) == nil)
         }
+        // Jedes Minutenfeld eines Tages. Die Lösung zur Zeitwahl folgt
+        // aus dem Abstand zur nächsten Stundenmarke, auch um Mitternacht.
+        for minute in 0..<1440 {
+            let m = minute % 60
+            let ziffern = m < 10 ? "0\(m)" : "\(m)"
+            let w = try #require(Lernsuche.Rechenweg.mehrdeutig("\(minute / 60):\(ziffern) = ?"))
+            let ziel = (minute / 60 + 1) * 60 - minute
+            #expect(w.lesart == .zeit && w.andereAntwort(String(ziel)) == true)
+            #expect(w.andereAntwort(String(ziel - 1)) == false)
+        }
         let zeit = try rechnung("12:00 ?")
         #expect(zeit.lesart == .zeit && zeit.lösung == nil)
         let teilen = try rechnung("12 : 30 ?")
@@ -189,7 +199,30 @@ struct LesartenTests {
             b.auftrag = text
             #expect(b.lesart == w)
         }
-        for text in ["1½", "1 1/4", "1/2/3", "12:30 Uhr", "½½", "1/0000"] {
+        // Alle Nenner mit endlicher Darstellung bis zur Eingabegrenze.
+        // Erweitere mit den fehlenden Zweiern oder Fünfern auf eine
+        // Zehnerpotenz. Dieser Vergleich führt keine schriftliche Division aus.
+        var geprüft = 0
+        for zwei in 0...19 {
+            for fünf in 0...8 {
+                let n = (0..<fünf).reduce(1 << zwei) { v, _ in v * 5 }
+                guard (2...999_999).contains(n) else { continue }
+                let zahl = Zahlenhilfe.schreiben(n)
+                let w = try #require(Lernsuche.Rechenweg.mehrdeutig("1/" + zahl))
+                let stellen = max(zwei, fünf)
+                let faktor = (fünf..<stellen).reduce(1 << (stellen - zwei)) { v, _ in v * 5 }
+                let komma = "0," + String(repeating: "0", count: stellen - String(faktor).count) + String(faktor)
+                #expect(w.andereAntwort(komma) == true && w.andereErklärung?.contains(komma) == true, "\(zahl) · \(komma)")
+                #expect(w.andereAntwort(String(komma.dropLast()) + "0") == false)
+                geprüft += 1
+            }
+        }
+        #expect(geprüft == 98)
+        let gross = try rechnung("1’000/2")
+        #expect(gross.andereAntwort("1’000/2") == true && gross.andereAntwort("1 000/2") == nil)
+        #expect(Lernsuche.Rechenweg.unklarerZähler("1 123/250") && !Lernsuche.Rechenweg.unklarerZähler("1 123/250 @"))
+        #expect(Lernsuche.Rechenweg.direkt("1 123/250") == nil)
+        for text in ["1½", "1 1/4", "1 123/250", "1/2/3", "12:30 Uhr", "½½", "1/0000"] {
             #expect(!Lernsuche.Rechenweg.brauchtAuswahl(text))
         }
     }
@@ -206,6 +239,12 @@ struct LesartenTests {
         for text in ["Vergleiche 1/0 mit 2/3", "1/2 mit 3/4", "Vergleiche 1/2 mit 1/3 + 5", "Vergleiche 1/2 mit 3/4 @"] {
             #expect((try? Bruchwerkstatt(text)) == nil)
         }
+        #expect(Bruchwerkstatt.vergleichsfehler("Vergleiche 1/2 mit 1/0") == .nennerNull)
+        #expect(Bruchwerkstatt.vergleichsfehler("Vergleiche 1/2 mit 3/25") == .zuGross)
+        #expect(Bruchwerkstatt.vergleichsfehler("Vergleiche 1/2 mit 1/0 @") == nil)
+        #expect(Self.suche.auskunft("Vergleiche 1/2 mit 1/0").vergleich == nil)
+        let null = try Bruchwerkstatt("0 × -1/2")
+        #expect(null.schritte.contains(where: { $0.tipp.contains("ergibt das null") }))
         #expect(Self.suche.auskunft("Vergleiche Radius mit Durchmesser").vergleich?.eindeutig == true)
         #expect(Self.suche.auskunft("Vergleiche 1/4 und 1/3").faden?.seite?.art == .bruchvergleich)
     }
@@ -229,6 +268,9 @@ struct LesartenTests {
         #expect(r.prüfen(gruppen: "5", rest: "6") == .restZuGross)
         #expect(r.prüfen(gruppen: "5 Rest 5", rest: "") == .restForm)
         #expect(r.prüfen(gruppen: "", rest: "5") == .restForm)
+        #expect(r.prüfen(gruppen: "5", rest: "").meldung(getrennt: true).contains("Feld"))
+        #expect(r.prüfen(gruppen: "5", rest: "Rest 5").meldung(getrennt: true).contains("jedes Feld"))
+        #expect(r.prüfen("5").meldung(getrennt: false).contains("Wort"))
         let ohne = try rechnung("42:6")
         #expect(ohne.prüfen(gruppen: "7", rest: "") == .passt)
     }

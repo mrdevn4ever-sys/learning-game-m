@@ -243,7 +243,13 @@ struct HausaufgabenView: View {
                 Text(hinweis.text).accessibilityIdentifier("haus-schutz")
             }
             let lesart = blatt.lesart
-            if let lesart {
+            let unklar = blatt.hinweis == nil && Lernsuche.Rechenweg.unklarerZähler(blatt.auftrag)
+            if unklar {
+                Text(Lernsuche.Rechenweg.zählerhinweis)
+                    .accessibilityIdentifier("haus-zaehler")
+            } else if blatt.hinweis == nil, let fehler = Bruchwerkstatt.vergleichsfehler(blatt.auftrag) {
+                Text(fehler.rawValue).accessibilityIdentifier("haus-bruchfehler")
+            } else if let lesart {
                 NavigationLink {
                     List { Rechenlesart(weg: lesart) }
                         .navigationTitle("Was meinst du?").navigationBarTitleDisplayMode(.inline)
@@ -259,7 +265,7 @@ struct HausaufgabenView: View {
             } else if blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640, let bruch = try? Bruchwerkstatt(blatt.auftrag) {
                 NavigationLink("Diese Bruchrechnung öffnen") { BruchwerkstattView(start: bruch) }
             }
-            if lesart == nil, blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640,
+            if !unklar, lesart == nil, blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640,
                Rechenschritte(blatt.auftrag) != nil, Zahlenhilfe(blatt.auftrag) == nil {
                 NavigationLink("Mit Klammern oder Dezimalzahlen rechnen") {
                     RechenschritteView(start: blatt.auftrag)
