@@ -1,0 +1,544 @@
+{
+  "produkt": "ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565/job/161546726242",
+  "ergebnis": "failure",
+  "einträge": [
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart",
+      "ergebnis": "passed",
+      "ms": 54731
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testMoreCardsKeepTheirOwnPause",
+      "ergebnis": "passed",
+      "ms": 39535
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn",
+      "ergebnis": "passed",
+      "ms": 36326
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate",
+      "ergebnis": "passed",
+      "ms": 67053
+    },
+    {
+      "id": "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited",
+      "ergebnis": "passed",
+      "ms": 53898
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborKartenfilterUndHilfeVorDerWahl",
+      "ergebnis": "passed",
+      "ms": 97173
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis",
+      "ergebnis": "passed",
+      "ms": 64646
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+      "ergebnis": "passed",
+      "ms": 166190
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchwegKuerzenUndNeustartOhneAlteAntwort",
+      "ergebnis": "passed",
+      "ms": 131409
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+      "ergebnis": "passed",
+      "ms": 214716
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+      "ergebnis": "passed",
+      "ms": 248824
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchwegZeichenNachFalschemVergleichVerbessern",
+      "ergebnis": "passed",
+      "ms": 123503
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildfundEinzahlUndMehrzahlInDerErstenKlasse",
+      "ergebnis": "passed",
+      "ms": 110827
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildfundEnglischInLuzernErstErinnernDannAufdecken",
+      "ergebnis": "passed",
+      "ms": 76763
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildfundFahrradUndTippfehlerMitBestaetigung",
+      "ergebnis": "passed",
+      "ms": 82126
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildfundFranzoesischInBernVomFremdwortZumBild",
+      "ergebnis": "passed",
+      "ms": 44827
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildfundPrivateAngabenUndHilferufEntfernenTreffer",
+      "ergebnis": "passed",
+      "ms": 114817
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGrundFehlwahlZeigtZweitenWegTrotzRichtigerHauptantwort",
+      "ergebnis": "passed",
+      "ms": 97143
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGrundFreiesProbierenVorUndNachFalscherZielantwort",
+      "ergebnis": "passed",
+      "ms": 105115
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGrundKurzaufgabeUndNachlesenBeginnenMitLeererVoruebung",
+      "ergebnis": "passed",
+      "ms": 139945
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGrundModulhilfeAendertDieBestaetigteWahlNicht",
+      "ergebnis": "passed",
+      "ms": 49103
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGrundWahlNachNeustartErstBestaetigenDannSelbstRechnen",
+      "ergebnis": "passed",
+      "ms": 103286
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+      "ergebnis": "failed",
+      "zeile": 162,
+      "befund": "XCTAssertTrue failed - bildweg-hinweis",
+      "ms": 86868
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterAeltereModulrundeNebenDemTagesziel",
+      "ergebnis": "passed",
+      "ms": 56083
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterOffenerUebungsteilBleibtInSeinemKanton",
+      "ergebnis": "passed",
+      "ms": 59626
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterZusatzfrageMitTippOhnePrivatenEntwurf",
+      "ergebnis": "passed",
+      "ms": 100267
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWeiterLaborMerktHilfenBisZurBestaetigung",
+      "ergebnis": "passed",
+      "ms": 84007
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildmengeZaehlenUndSechsmalOhneAntwort",
+      "ergebnis": "passed",
+      "ms": 152782
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+      "ergebnis": "failed",
+      "zeile": 111,
+      "befund": "XCTAssertTrue failed - bildweg-hinweis",
+      "ms": 102050
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildwortPaarMitHilfeUndWahlNachNeustart",
+      "ergebnis": "passed",
+      "ms": 112992
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+      "ergebnis": "passed",
+      "ms": 139313
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattMassVomFingerZurTaste",
+      "ergebnis": "passed",
+      "ms": 92975
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+      "ergebnis": "passed",
+      "ms": 153574
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTermblattMitKommaUndNegativerKorrektur",
+      "ergebnis": "passed",
+      "ms": 160862
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZielblattOhneLesefunktionMitGetrennterRueckfrage",
+      "ergebnis": "passed",
+      "ms": 96165
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+      "ergebnis": "passed",
+      "ms": 95767
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVomTageszielZumUebungswegUndGetrenntZurueck",
+      "ergebnis": "passed",
+      "ms": 94772
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGanzeFrageErstBestaetigenDannRichtigstellen",
+      "ergebnis": "passed",
+      "ms": 65465
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+      "ergebnis": "passed",
+      "ms": 87628
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWritingProbeHidesItsModelAndChecksTheEnteredOrder",
+      "ergebnis": "passed",
+      "ms": 66919
+    }
+  ],
+  "betrieb": {
+    "fehlgeschlagen": [
+      "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+    ],
+    "messung": {
+      "fassung": "ChnobelBetrieb1",
+      "stand": "ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a",
+      "plattform": "simulator",
+      "einträge": {
+        "start": {
+          "einheit": "us",
+          "anzahl": 5,
+          "maximum": 15768383,
+          "p95": null,
+          "ausserhalb": true,
+          "messwerte": [
+            15768383,
+            9371257,
+            7053645,
+            8063256,
+            8018388
+          ]
+        },
+        "sichern": {
+          "einheit": "us",
+          "anzahl": 224,
+          "maximum": 47630,
+          "p95": 5028,
+          "ausserhalb": false,
+          "messwerte": [
+            47630,
+            1980,
+            1172,
+            760,
+            1397,
+            1695,
+            1842,
+            1139,
+            774,
+            870,
+            852,
+            2861,
+            1133,
+            1019,
+            842,
+            792,
+            762,
+            1416,
+            1231,
+            880,
+            1052,
+            1945,
+            2794,
+            1279,
+            1573,
+            1071,
+            887,
+            1871,
+            1092,
+            1450,
+            1440,
+            1159,
+            1470,
+            1508,
+            1498,
+            1720,
+            1047,
+            944,
+            1226,
+            2290,
+            2250,
+            1363,
+            2800,
+            1277,
+            1834,
+            2933,
+            1471,
+            2538,
+            1987,
+            1830,
+            1921,
+            1754,
+            1833,
+            1600,
+            1711,
+            1848,
+            1927,
+            1501,
+            1627,
+            3441,
+            3392,
+            1584,
+            1387,
+            1328,
+            2023,
+            3184,
+            1719,
+            1970,
+            1784,
+            1670,
+            1379,
+            2030,
+            1916,
+            2231,
+            1760,
+            1540,
+            1534,
+            2447,
+            1974,
+            3077,
+            1817,
+            1965,
+            1449,
+            1579,
+            1513,
+            1684,
+            1420,
+            1365,
+            3032,
+            1554,
+            1586,
+            2190,
+            2328,
+            2095,
+            2303,
+            1822,
+            4329,
+            4431,
+            2161,
+            1641,
+            2791,
+            2005,
+            1833,
+            2049,
+            2298,
+            2195,
+            1959,
+            1744,
+            4421,
+            3050,
+            1832,
+            2072,
+            1683,
+            3653,
+            2249,
+            2539,
+            3088,
+            2850,
+            2315,
+            2745,
+            4422,
+            4460,
+            1936,
+            2208,
+            2096,
+            2742,
+            2166,
+            2059,
+            4188,
+            2107,
+            1940,
+            2249,
+            2311,
+            2677,
+            2148,
+            2301,
+            2216,
+            2738,
+            2666,
+            2353,
+            2394,
+            2981,
+            5519,
+            4972,
+            4982,
+            2425,
+            2345,
+            4648,
+            2634,
+            2198,
+            3936,
+            2841,
+            2750,
+            2277,
+            2489,
+            2548,
+            4933,
+            2100,
+            2120,
+            2467,
+            2499,
+            2499,
+            2045,
+            2177,
+            2343,
+            2580,
+            3568,
+            2427,
+            2537,
+            4792,
+            5438,
+            5028,
+            2337,
+            2683,
+            2777,
+            3660,
+            2908,
+            4199,
+            2759,
+            2716,
+            2984,
+            3933,
+            3558,
+            4011,
+            6838,
+            3905,
+            3935,
+            4141,
+            4236,
+            3627,
+            4327,
+            2471,
+            2815,
+            4336,
+            3092,
+            5451,
+            3343,
+            3177,
+            3033,
+            4599,
+            7022,
+            6137,
+            5961,
+            3206,
+            3401,
+            4070,
+            4777,
+            4228,
+            3822,
+            4076,
+            7915,
+            3414,
+            4183,
+            3733,
+            6201,
+            3992,
+            3305,
+            6588,
+            4686,
+            2685,
+            3235,
+            3074,
+            2932,
+            2840
+          ]
+        },
+        "lesen": {
+          "einheit": "us",
+          "anzahl": 5,
+          "maximum": 17131,
+          "p95": null,
+          "ausserhalb": false,
+          "messwerte": [
+            17131,
+            6525,
+            8152,
+            4940,
+            4401
+          ]
+        },
+        "datei": {
+          "einheit": "Byte",
+          "anzahl": 1,
+          "maximum": 19984,
+          "p95": null,
+          "ausserhalb": false,
+          "messwerte": [
+            19984
+          ]
+        },
+        "stimme": {
+          "einheit": "us",
+          "anzahl": 5,
+          "maximum": 3279831,
+          "p95": null,
+          "ausserhalb": false,
+          "messwerte": [
+            3279831,
+            1407504,
+            1161539,
+            765462,
+            1290057
+          ]
+        },
+        "wiederholen": {
+          "einheit": "us",
+          "anzahl": 5,
+          "maximum": 54564,
+          "p95": null,
+          "ausserhalb": false,
+          "messwerte": [
+            21138,
+            54564,
+            31751,
+            32259,
+            21376
+          ]
+        },
+        "musik": {
+          "einheit": "us",
+          "anzahl": 5,
+          "maximum": 126050,
+          "p95": null,
+          "ausserhalb": false,
+          "messwerte": [
+            126050,
+            61532,
+            52912,
+            39620,
+            31486
+          ]
+        }
+      },
+      "auffällig": true,
+      "arbeitsspeicher": "Separat im xcresult prüfen",
+      "bedienbarkeitUnabhängigGeprüft": false,
+      "gerätefreigabe": false,
+      "release": false
+    },
+    "arbeitsspeicher": null,
+    "diagnoseOK": false,
+    "freigabe": false
+  }
+}
