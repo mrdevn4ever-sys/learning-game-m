@@ -126,9 +126,15 @@ class AblaufTests(unittest.TestCase):
         self.assertNotIn("notiz.hatInhalt", vergleich)
         self.assertIn("private var folge: Bool { abschnitt == .weitereIdee }", lern)
         self.assertEqual(lern.count('''private func kennung(_ name: String) -> String {
+        if wahlaufgabe { return "wahl-" + name }
         if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
         return (folge ? "weiter-" : "lernen-") + name
     }'''), 1)
+        self.assertEqual(lern.count("var wahlaufgabe = false"), 1)
+        self.assertEqual(lern.count("wahlaufgabe: true"), 1)
+        self.assertEqual(" ".join(lern.split()).count(
+            "Lernentwurf(notiz: entwurf, mitSchreibknopf: false, tastatur: $schreibt, wahlaufgabe: true)"), 1)
+        self.assertEqual(lern.count('.accessibilityIdentifier("wahl-antwort-\\(i)")'), 1)
         for zweit, fokus, rolle in (("false", "tippt", "ersteIdee"), ("true", "ändert", "weitereIdee")):
             start = f"Lernentwurf(notiz: entwurf(zweit: {zweit}), mitSchreibknopf: false, tastatur: ${fokus},"
             ende = f"abschnitt: .{rolle}, anschluss: true)"
