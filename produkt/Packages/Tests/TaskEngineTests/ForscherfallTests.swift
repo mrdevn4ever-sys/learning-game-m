@@ -2,6 +2,115 @@ import Testing
 import TaskEngine
 
 struct ForscherfallTests {
+    @Test func alleBelegeMitBeidenPositionenUndKorrektur() throws {
+        var fragen = Set<String>()
+        var anzahl = 0
+        for f in Forscherfall.alle + Forscherfall.spuren {
+            var r = Forscherrunde(f)
+            #expect(Forscherprobe(r, vertauscht: false) == nil)
+            r.aufdecken()
+            r.deuten(f.passend)
+            r.begründen(f.grund)
+            r.vergleichen()
+            r.weiter()
+            #expect(Forscherprobe(r, vertauscht: true) == nil)
+            r.übertragen(f.folgeindex)
+            let vorher = r
+            let referenz = try #require(Forscherprobe(r, vertauscht: false))
+            let neu = fragen.insert(referenz.frage).inserted
+            #expect(neu && referenz.frage.hasSuffix("?") && referenz.frage != f.folgefrage)
+            #expect(referenz.angebote.count == 2 && referenz.angebote[0] != referenz.angebote[1])
+            for position in 0...1 {
+                for mitTipp in [true, false] {
+                    var ü = try #require(Forscherprobe(r, vertauscht: position == 1))
+                    #expect(ü.angebote[position] == referenz.angebote[0])
+                    #expect(ü.angebote[1 - position] == referenz.angebote[1])
+                    ü.erneut()
+                    ü.wählen(-1)
+                    ü.wählen(2)
+                    ü.prüfen()
+                    #expect(ü.wahl == nil && !ü.geprüft && ü.tipp == nil && ü.hinweis == nil)
+                    if mitTipp { ü.helfen() }
+                    #expect((ü.tipp != nil) == mitTipp)
+                    var direkt = ü
+                    direkt.wählen(position)
+                    direkt.prüfen()
+                    #expect(direkt.stimmt && direkt.hinweis?.hasPrefix("Das passt.") == true)
+                    ü.wählen(1 - position)
+                    ü.prüfen()
+                    #expect(ü.geprüft && !ü.stimmt && ü.hinweis?.contains("noch einmal") == true)
+                    let alt = ü
+                    ü.helfen()
+                    ü.wählen(position)
+                    ü.prüfen()
+                    #expect(ü == alt)
+                    ü.erneut()
+                    #expect(ü.tipp != nil && ü.wahl == nil && ü.hinweis == nil)
+                    let tipp = try #require(ü.tipp)
+                    #expect(alt.hinweis?.hasSuffix(tipp) == true)
+                    ü.wählen(position)
+                    ü.prüfen()
+                    let gelöst = ü
+                    #expect(ü.stimmt && ü.hinweis?.hasPrefix("Jetzt passt es.") == true)
+                    let text = try #require(direkt.hinweis)
+                    #expect(ü.hinweis?.hasSuffix(String(text.dropFirst("Das passt. ".count))) == true)
+                    ü.erneut()
+                    #expect(ü == gelöst && r == vorher)
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(fragen.count == 108 && anzahl == 432)
+    }
+
+    @Test func sechsVerschiedeneArbeitsweisenJeFall() throws {
+        for f in Forscherfall.alle + Forscherfall.spuren {
+            var aufträge = Set<String>()
+            for n in 0..<6 {
+                var r = Forscherrunde(f)
+                r.aufdecken()
+                if n == 4 { r.helfen() }
+                r.deuten(n == 0 || n == 2 ? (f.passend + 1) % 3 : f.passend)
+                r.begründen(n == 0 || n == 1 ? (f.grund + 1) % 3 : f.grund)
+                r.vergleichen()
+                let ursprünglich = r.erster
+                if n < 3 {
+                    r.überdenken()
+                    r.deuten(f.passend)
+                    r.begründen(f.grund)
+                    r.vergleichen()
+                }
+                r.weiter()
+                r.übertragen(n == 3 ? (f.folgeindex + 1) % 3 : f.folgeindex)
+                let p = try #require(Forscherprobe(r, vertauscht: false))
+                aufträge.insert(p.auftrag)
+                #expect(r.erster == ursprünglich)
+            }
+            #expect(aufträge.count == 6)
+        }
+    }
+
+    @Test func tippUndAndererWegBleibenBeimRichtigenVergleich() throws {
+        for f in Forscherfall.spuren + Forscherfall.alle {
+            for n in 0...2 {
+                var r = Forscherrunde(f)
+                r.aufdecken()
+                for _ in 0..<n { r.helfen() }
+                r.deuten((f.passend + 1) % 3)
+                r.begründen((f.grund + 1) % 3)
+                r.vergleichen()
+                let alt = try #require(r.erster)
+                let erwartet = ["kein Tipp", "der Tipp", "zwei Hilfen"][n]
+                #expect(alt.hilfetext.contains(erwartet))
+                r.überdenken()
+                r.deuten(f.passend)
+                r.begründen(f.grund)
+                r.vergleichen()
+                #expect(r.erster == alt && r.letzter?.hilfetext.contains("zwei Hilfen") == true)
+            }
+        }
+    }
+
     @Test func vollstaendigeAuswahlMitNeuerSzeneInJedemFall() {
         #expect(Forscherfall.alle.count == 36)
         #expect(Set(Forscherfall.alle.map(\.id)).count == 36)

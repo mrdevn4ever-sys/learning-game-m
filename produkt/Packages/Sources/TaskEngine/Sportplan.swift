@@ -269,6 +269,18 @@ public struct Sportplan: Sendable {
     /// Die erste beanstandete Stelle kann schon durch eine frühere
     /// Entscheidung unvermeidbar geworden sein. Bewahre dann nur einen
     /// Anfang, den man nach den Spielregeln tatsächlich ergänzen kann.
+    /// Zeigt die tatsächliche Rücknahme schon vor der Entscheidung.
+    public var weiterplanen: String? {
+        guard let stelle = aktuell?.stelle, !fertig else { return nil }
+        var neu = self
+        neu.verbessern()
+        let n = neu.plan.count
+        let ab = n == 0 ? "Du beginnst wieder bei Schritt 1."
+            : (n == 1 ? "Schritt 1 bleibt stehen." : "Die ersten \(n) Schritte bleiben stehen.")
+                + " Du machst bei Schritt \(n + 1) weiter."
+        return (n < stelle ? "Mit der Wahl bei Schritt \(n + 1) ist keine passende Fortsetzung mehr möglich. " : "") + ab
+    }
+
     public mutating func verbessern() {
         guard !fertig, let fehler = aktuell?.stelle else { return }
         plan = Array(plan.prefix(fehler))

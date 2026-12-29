@@ -284,10 +284,14 @@ public struct Lernsuche: Sendable {
     /// Nur diese vollständige Katalogfrage erlaubt die fünfstellige Zahl.
     /// Zusätze und andere Zahlen durchlaufen weiterhin den Kontaktschutz.
     static func massstabsfrage(_ roh: String) -> String {
-        guard roh.utf8.count <= 600, roh.count <= 160 else { return roh }
+        guard roh.utf8.count <= 600, roh.count <= 160, roh.contains(":") else { return roh }
         let s = roh.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard s.range(of: #"^was bedeutet ein massstab von 1\h*:\h*25[ ’' ]?000\??$"#,
-                      options: .regularExpression) != nil else { return roh }
+        let zahl = #"1\h*:\h*25[ ’' ]?000"#
+        let direkt = #"was bedeutet ein massstab von "# + zahl
+        let indirekt = #"was ein massstab von "# + zahl + #" bedeutet"#
+        let bitte = #"(?:(?:kannst du mir (?:bitte )?(?:erklären|sagen)|ich möchte wissen|ich würde gern(?:e)? wissen|ich frage mich|weisst du|weiss jemand|erklär(?:e)? mir(?: bitte)?|sag mir(?: bitte)?),? )?"#
+        let muster = #"^"# + bitte + "(?:" + direkt + "|" + indirekt + #")\h*[?.]?$"#
+        guard s.range(of: muster, options: .regularExpression) != nil else { return roh }
         return "Was bedeutet ein Massstab von eins zu fünfundzwanzigtausend?"
     }
 

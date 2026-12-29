@@ -2,6 +2,43 @@ import Testing
 @testable import TaskEngine
 
 struct TaktikTests {
+    @Test func rueckwegNachZweiSchrittenImZweitenFeld() throws {
+        var f = try #require(Taktikfeld(klasse: 1))
+        f.gehen(1)
+        f.prüfen()
+        f.wechseln()
+        f.gehen(5)
+        f.gehen(2)
+        #expect(f.fortsetzung == nil)
+        f.helfen()
+        f.helfen()
+        #expect(f.tipp?.contains("2 Schritte zurück bis B2") == true)
+        #expect(f.tipp?.contains("A2") == false)
+        f.helfen()
+        let vorher = f
+        #expect(f.tipp?.contains("B2 → A2") == true)
+        #expect(f == vorher)
+        f.zurück()
+        f.zurück()
+        f.gehen(3)
+        f.prüfen()
+        #expect(f.gelöst)
+    }
+
+    @Test func keinVerweisAufGesperrtenPassNachFehler() throws {
+        var f = try #require(Taktikfeld(klasse: 1))
+        f.gehen(5)
+        f.gehen(8)
+        f.gehen(7)
+        #expect(f.meldung?.contains("Prüfe den Pass") == true)
+        f.prüfen()
+        let alt = f.erster
+        f.gehen(7)
+        #expect(f.rückmeldung?.contains("zurück") == true)
+        #expect(f.rückmeldung?.contains("Prüfe den Pass") == false)
+        #expect(f.aktuell == alt && f.erster == alt)
+    }
+
     private func nachbarn(_ i: Int, _ n: Int) -> [Int] {
         var liste = [Int]()
         if i % n > 0 { liste.append(i - 1) }

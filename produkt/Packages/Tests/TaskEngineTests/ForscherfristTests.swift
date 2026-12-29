@@ -3,6 +3,22 @@ import Testing
 @testable import TaskEngine
 
 struct ForscherfristTests {
+    @Test func zeitwarnungNurInBetroffenerAuswahl() throws {
+        let f = try fall()
+        let g = try #require(Forscherfall.forschungsfall("spur-2-1-v1"))
+        var h = Lernreise()
+        try runde(&h, f, von: 100, bis: 110)
+        let j = h.forschen
+        let unklar = j.auswahl([f], .luzern, jetzt: 109, nurFällige: true)
+        #expect(unklar.fälle.isEmpty && unklar.hinweis?.contains("unklar") == true)
+        #expect(j.auswahl([g], .luzern, jetzt: 109, nurFällige: true).hinweis?.contains("nichts offen") == true)
+        #expect(j.auswahl([], .luzern, jetzt: 109, nurFällige: true).hinweis?.contains("Suchbegriff") == true)
+        #expect(j.auswahl([f], .luzern, jetzt: 109, nurFällige: false).fälle == [f])
+        let zeit = try #require(j.termin(.luzern, f.id, jetzt: 110))
+        let bereit = j.auswahl([f], .luzern, jetzt: zeit.ab, nurFällige: true)
+        #expect(bereit.fälle == [f] && bereit.hinweis == nil)
+    }
+
     private let tag: Int64 = 86_400
     private let ende: Int64 = 253_402_300_799
     private typealias Auftrag = Forscherjournal.Auftrag

@@ -3,6 +3,41 @@ import Testing
 @testable import TaskEngine
 
 struct WiederblickTests {
+    @Test func uhrPruefenUndFristNeuWaehlenGetrennt() throws {
+        var h = Lernreise()
+        let sport = "sport-1-praxisweg-v1"
+        try schritt(&h, .werkstattV1(sport, .tag), 500_000)
+        let alt = plan(h, 10_000)
+        #expect(alt.werkstattUhr && alt.werkstattNeu == 0 && alt.zeitUnklar)
+        #expect(alt.werkstattWeg?.contains("Uhr prüfen") == true && alt.werkstätten == 0)
+        try schritt(&h, .werkstattzeitNeuV1, 10_000)
+        let p = plan(h, 10_001)
+        #expect(p.werkstattNeu == 1 && !p.werkstattUhr && !p.zeitUnklar)
+        #expect(p.werkstattWeg?.contains("Termin neu wählen") == true)
+        #expect(p.ansage().contains("neu wählen") && !p.ansage().contains("nichts fällig"))
+        try schritt(&h, .werkstattV1(sport, .tag), 10_002)
+        #expect(plan(h, 10_003).werkstattWeg == nil)
+        #expect(plan(h, 10_002 + tag).werkstätten == 1)
+    }
+
+    @Test func gueltigeFristVorAltemDatum() throws {
+        var h = Lernreise()
+        let sport = "sport-1-praxisweg-v1", musik = "musik-1-praxisweg-v1"
+        try schritt(&h, .werkstattV1(sport, .tag), 10)
+        try schritt(&h, .profil(.luzern, 1), 100_000)
+        try schritt(&h, .werkstattzeitNeuV1, 1_000)
+        try schritt(&h, .werkstattV1(musik, .tag), 1_001)
+        for jetzt: Int64 in [1_001, 87_401] {
+            let liste = h.werkstattplan(jetzt: jetzt)
+            #expect(liste.map(\.id) == [musik, sport])
+            #expect(liste.map(\.uhrUnsicher) == [false, true])
+        }
+        let p = plan(h, 87_401)
+        #expect(p.werkstätten == 1 && p.werkstattNeu == 1)
+        #expect(p.werkstattWeg?.contains("1 zum Wiederholen") == true)
+        #expect(p.werkstattWeg?.contains("Termin neu wählen") == true)
+    }
+
     private let tag: Int64 = 86_400
 
     private func schritt(_ h: inout Lernreise, _ a: Lernreise.Aktion, _ t: Int64 = 100) throws {

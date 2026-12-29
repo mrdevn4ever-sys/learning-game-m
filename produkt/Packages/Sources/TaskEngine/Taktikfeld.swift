@@ -73,7 +73,11 @@ public struct Taktikfeld: Sendable, Equatable {
         if i == ball { return "Dort steht dein Team mit dem Ball. Suche einen Ort zum Annehmen." }
         if deckung.contains(i) { return "Auf \(name(i)) steht die Abwehr. Weiche auf ein freies Feld aus." }
         if i == start || weg.contains(i) { return "Du warst schon auf \(name(i)). Nimm den letzten Schritt zurück oder suche einen neuen Weg." }
-        if rest == 0 { return "Deine Schritte sind aufgebraucht. Prüfe den Pass oder nimm einen Schritt zurück." }
+        if rest == 0 {
+            return aktuell == nil
+                ? "Deine Schritte sind aufgebraucht. Prüfe den Pass oder nimm einen Schritt zurück."
+                : "Deine Schritte sind aufgebraucht. Nimm einen Schritt zurück und ändere deinen Weg."
+        }
         if abs(i % breite - ort % breite) + abs(i / breite - ort / breite) != 1 {
             return "Von \(name(ort)) führt kein einzelner Schritt nach \(name(i)). Die beiden Felder müssen eine Seite teilen."
         }
@@ -116,7 +120,21 @@ public struct Taktikfeld: Sendable, Equatable {
     public var tipp: String? {
         guard hilfe > 0 else { return nil }
         if hilfe == 1 { return "Folge vom Ball aus jeder Reihe und Spalte bis zur ersten Abwehr oder zum Spielfeldrand. Welches freie Feld auf dieser Linie kannst du erreichen?" }
-        guard let route = fortsetzung else { return "So kommst du mit den übrigen Schritten nicht ans Ziel. Nimm einen Schritt zurück." }
+        guard let route = fortsetzung else {
+            var probe = self
+            while !probe.weg.isEmpty {
+                probe.zurück()
+                if let neu = probe.fortsetzung {
+                    let n = weg.count - probe.weg.count
+                    let anfang = n == 1 ? "Nimm einen Schritt zurück" : "Nimm \(n) Schritte zurück"
+                    let rückweg = anfang + " bis " + name(probe.ort) + "."
+                    if hilfe == 2 { return rückweg + " Suche dort eine freie Passlinie." }
+                    let pfad = ([probe.ort] + neu).map(name).joined(separator: " → ")
+                    return rückweg + (neu.isEmpty ? " Von dort ist der Pass frei." : " Versuche dann diesen Weg · " + pfad + ".")
+                }
+            }
+            return "Beginne noch einmal am Start und prüfe die Passlinie."
+        }
         guard let erster = route.first else { return "Von hier ist die Passlinie frei. Prüfe deinen Plan." }
         if hilfe == 2 { return "Ein möglicher nächster Schritt ist \(name(erster))." }
         return "Eine mögliche Fortsetzung ab hier · " + ([ort] + route).map(name).joined(separator: " → ")

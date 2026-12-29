@@ -2459,12 +2459,12 @@ private struct Wiederleiste: View {
             Button("Pausierte Wiederholung fortsetzen", action: karten)
                 .frame(minHeight: 44).accessibilityIdentifier("rueckblick-pause")
         }
-        if plan.werkstätten > 0 {
-            Button("Meine Werkstätten · \(plan.werkstätten) zum Wiederholen", action: werkstätten)
+        if let weg = plan.werkstattWeg {
+            Button(weg, action: werkstätten)
                 .frame(minHeight: 44).accessibilityIdentifier("rueckblick-werk")
         }
         if plan.punkte.isEmpty && plan.anwendungen.isEmpty {
-            Text(plan.kartenpause || plan.werkstätten > 0 || plan.zeitUnklar
+            Text(plan.kartenpause || plan.werkstattWeg != nil || plan.zeitUnklar
                  ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
                  : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
                 .accessibilityIdentifier("rueckblick-leer")

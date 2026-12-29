@@ -2,6 +2,19 @@ import Testing
 import TaskEngine
 
 struct SportplanTests {
+    @Test func ruecknahmeAnkuendigenBevorDerPlanGeaendertWird() throws {
+        for (k, plan, bleibt) in [(3, [7, 8, 5, 2], [7]), (6, [2, 2, 0], [])] {
+            var r = lege(try #require(Sportplan(klasse: k)), plan)
+            let vorher = r
+            let text = try #require(r.weiterplanen)
+            #expect(text.contains(k == 3 ? "Wahl bei Schritt 2" : "Wahl bei Schritt 1"))
+            #expect(r.plan == vorher.plan && r.aktuell == vorher.aktuell)
+            r.verbessern()
+            #expect(r.plan == bleibt && r.weiterplanen == nil)
+            #expect(r.erster == vorher.erster)
+        }
+    }
+
     private func lege(_ start: Sportplan, _ zahlen: [Int]) -> Sportplan {
         var r = start
         for wert in zahlen { r.wählen(wert) }

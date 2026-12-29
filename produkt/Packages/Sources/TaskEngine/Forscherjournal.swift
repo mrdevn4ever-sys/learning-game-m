@@ -256,6 +256,26 @@ public struct Forscherjournal: Sendable, Equatable {
         return t.bald ? .nochmals : .warten(t.ab)
     }
 
+    /// Die Treffer werden zuerst nach Suchbegriff und Fach begrenzt.
+    /// Ein fehlender Termin ist nur innerhalb dieser Auswahl relevant.
+    public func auswahl(_ treffer: [Forscherfall], _ ort: Reisekanton, jetzt: Int64,
+                        nurFällige: Bool) -> (fälle: [Forscherfall], hinweis: String?) {
+        if treffer.isEmpty { return ([], "Probiere einen kürzeren Suchbegriff oder ein anderes Fach.") }
+        guard nurFällige else { return (treffer, nil) }
+        var unklar = false
+        let sichtbar = treffer.filter { fall in
+            switch stand(ort, fall.id, jetzt: jetzt) {
+            case .offen, .fällig: return true
+            case .zeitUnklar: unklar = true; return false
+            default: return false
+            }
+        }
+        if unklar {
+            return (sichtbar, "In dieser Auswahl sind Termine unklar. Schalte den Filter aus, um auch diese Fälle zu sehen.")
+        }
+        return (sichtbar, sichtbar.isEmpty ? "In dieser Auswahl ist nichts offen oder fällig." : nil)
+    }
+
     public func sortieren(_ liste: [Forscherfall], _ ort: Reisekanton, jetzt: Int64) -> [Forscherfall] {
         func schlüssel(_ f: Forscherfall) -> (Int, Int64, Int, String) {
             let rang: Int

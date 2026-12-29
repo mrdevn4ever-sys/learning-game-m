@@ -115,7 +115,11 @@ public extension Lernreise {
             termin.uhrUnsicher = unsicher || wert.uhrUnsicher
             termin.fällig = !termin.uhrUnsicher && jetzt >= wert.fälligAb
             return termin
-        }.sorted { ($0.fälligAb, $0.id) < ($1.fälligAb, $1.id) }
+        }.sorted { a, b in
+            if a.uhrUnsicher != b.uhrUnsicher { return !a.uhrUnsicher }
+            if a.uhrUnsicher { return a.id < b.id }
+            return (a.fälligAb, a.id) < (b.fälligAb, b.id)
+        }
     }
 
     var alleVormerkungen: [Werkstatttermin] { vormerkungen }

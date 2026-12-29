@@ -118,7 +118,7 @@ struct Werkstattliste: View {
             .buttonStyle(.borderless)
             if let termin {
                 let tag = Date(timeIntervalSince1970: TimeInterval(termin.fälligAb))
-                Text(termin.uhrUnsicher ? "Termin neu wählen" : termin.fällig ? "Zum Wiederholen bereit" :
+                Text(!zeitGültig ? "Zuerst die Uhr prüfen" : termin.uhrUnsicher ? "Termin neu wählen" : termin.fällig ? "Zum Wiederholen bereit" :
                     "Wiederholen ab " + tag.formatted(date: .abbreviated, time: .shortened))
                     .font(.body.bold()).accessibilityIdentifier("termine-datum-" + a.id)
             }

@@ -8,6 +8,11 @@ struct ForscherView: View {
     @State private var stimme: String?
     @State private var gesucht = false
     @State private var wissenskarte = false
+    private struct Beleg: Identifiable {
+        let id = UUID()
+        let wert: Forscherprobe
+    }
+    @State private var beleg: Beleg?
     @State private var tonFehlt = false
     @AccessibilityFocusState private var fokus: Ziel?
     @Environment(\.scenePhase) private var phase
@@ -118,6 +123,9 @@ struct ForscherView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .sheet(item: $beleg) { eintrag in
+            ForscherprobeView(probe: eintrag.wert)
+        }
         .navigationTitle(fall.titel)
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -190,10 +198,10 @@ struct ForscherView: View {
         if let wert = runde.letzter {
             Text(wert.abgleich.text).font(.title2.bold()).accessibilityIdentifier("forschen-rueckmeldung")
             karte("Deine Wahl", fall.vermutungen[wert.idee] + "\n" + fall.gruende[wert.grund],
-                  zusätzlich: wert.abgleich.text)
+                  zusätzlich: wert.abgleich.text + " " + wert.hilfetext)
             if !wert.nachRückmeldung { Text(wert.spur.text).accessibilityIdentifier("forschen-spur") }
             else { Text("Dies war ein weiterer Vergleich nach einer Rückmeldung.") }
-            if wert.hilfen > 0 { Text("Vor diesem Vergleich war eine Hilfe geöffnet.") }
+            Text(wert.hilfetext).accessibilityIdentifier("forschen-hilfen")
             if wert.abgleich != .beides {
                 Button("Mit Hilfe noch einmal überlegen") {
                     ausführen(.überdenken, scroll)
@@ -242,9 +250,19 @@ struct ForscherView: View {
             if !passt { Text("Passend ist · " + fall.folgeideen[fall.folgeindex]) }
             Text(fall.folgegrund).accessibilityIdentifier("forschen-folgegrund")
             if runde.folgeErklärt { Text("Du hast vorher die Erklärung geöffnet.") }
-            ton("Erklärung hören", fall.folgegrund)
+            ton("Erklärung hören", "Deine Wahl. " + fall.folgeideen[i] + ". "
+                + (passt ? "Das passt. " : "Passend ist. " + fall.folgeideen[fall.folgeindex] + ". ")
+                + (runde.folgeErklärt ? "Die Erklärung war vorher offen. " : "") + fall.folgegrund)
+            Button {
+                guard phase == .active, beleg == nil, let übung = Forscherprobe(runde, vertauscht: .random()) else { return }
+                vorlesen.stoppe()
+                beleg = Beleg(wert: übung)
+            } label: {
+                Label("Zwei Hinweise vergleichen", systemImage: "magnifyingglass").frame(minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("forschen-belege")
             karte("Dein erster Vergleich", vorher.spur.text + " " + vorher.abgleich.text
-                  + (vorher.hilfen > 0 ? " Eine Hilfe war dabei." : ""))
+                  + " " + vorher.hilfetext).accessibilityIdentifier("forschen-erster")
             karte("Das war die erste Spur", fall.erklaerung)
             if let blatt {
                 karte("Zum Weiterdenken", blatt.vertiefung)
@@ -413,12 +431,12 @@ struct Forscherliste: View {
 
     private func liste(_ jetzt: Int64) -> some View {
         let alle = Forscherfall.forschungsfälle(klasse: heft.stufe, kanton: ort)
-        let liste = alle.filter { f in
-            let stand = journal.stand(ort, f.id, jetzt: jetzt)
+        let treffer = alle.filter { f in
             let passt = suche.isEmpty || [f.titel, f.code, f.rubrik, f.ziel]
                 .contains { $0.localizedStandardContains(suche) }
-            return (fach == nil || fach == f.fach) && passt && (!fällige || stand == .offen || stand == .fällig)
+            return (fach == nil || fach == f.fach) && passt
         }
+        let (liste, hinweis) = journal.auswahl(treffer, ort, jetzt: jetzt, nurFällige: fällige)
         return List {
             Section {
                 Text("\(ort.rawValue) · \(heft.stufe). Klasse").font(.headline)
@@ -438,7 +456,7 @@ struct Forscherliste: View {
                     .accessibilityIdentifier("fall-faellig")
             }
             Section("\(liste.count) von \(alle.count) Fällen") {
-                if liste.isEmpty { Text(fällige ? "In dieser Auswahl ist nichts offen oder fällig." : "Probiere einen kürzeren Suchbegriff oder ein anderes Fach.") }
+                if let hinweis { Text(hinweis).accessibilityIdentifier("fall-auswahl-hinweis") }
                 ForEach(journal.sortieren(liste, ort, jetzt: jetzt)) { f in
                     let stand = journal.stand(ort, f.id, jetzt: jetzt)
                     Button {
@@ -462,5 +480,99 @@ struct Forscherliste: View {
                 }
             }
         }.scrollDismissesKeyboard(.interactively)
+    }
+}
+
+@MainActor
+private struct ForscherprobeView: View {
+    @State var probe: Forscherprobe
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(probe.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                            .id("frage").accessibilityFocused($fokus, equals: "frage")
+                            .accessibilityIdentifier("beleg-frage")
+                        Text(probe.auftrag).accessibilityIdentifier("beleg-auftrag")
+                        ton(probe.frage + " " + probe.auftrag, "Frage", "frage")
+                        if let text = probe.hinweis {
+                            ergebnis(text)
+                        } else {
+                            auswahl
+                        }
+                        Text("Nur zum Üben. Dein erster Vergleich und der Termin bleiben gleich.").font(.footnote)
+                    }
+                    .buttonStyle(.bordered).controlSize(.large).frame(maxWidth: 640, alignment: .leading)
+                    .padding().frame(maxWidth: .infinity)
+                }
+                .onChange(of: probe) { alt, neu in
+                    guard alt.geprüft != neu.geprüft || alt.tippOffen != neu.tippOffen else { return }
+                    let ziel = neu.geprüft ? "antwort" : (alt.geprüft ? "frage" : "tipp")
+                    scroll.scrollTo(ziel, anchor: .top)
+                    fokus = ziel
+                }
+            }
+            .navigationTitle("Hinweise vergleichen").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("beleg-zu")
+                }
+            }
+        }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private func ton(_ text: String, _ titel: String, _ id: String) -> some View {
+        Zielton(text: text, fach: .deutsch, freigegeben: phase == .active,
+                kennung: "beleg-ton-" + id, bezeichnung: titel) {}
+    }
+
+    @ViewBuilder private var auswahl: some View {
+        ForEach(probe.angebote.indices, id: \.self) { i in
+            Button {
+                if phase == .active { probe.wählen(i) }
+            } label: {
+                Label(probe.angebote[i], systemImage: i == probe.wahl ? "checkmark.circle.fill" : "circle")
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .accessibilityLabel(Text(probe.angebote[i]))
+            .accessibilityAddTraits(probe.wahl == i ? .isSelected : [])
+            .accessibilityIdentifier("beleg-wahl-" + String(i))
+        }
+        ton("Eins. " + probe.angebote.joined(separator: " Zwei. "), "Beide Hinweise", "wahl")
+        if let tipp = probe.tipp {
+            Text(tipp).font(.headline).id("tipp").accessibilityFocused($fokus, equals: "tipp")
+                .accessibilityIdentifier("beleg-tipp")
+            ton(tipp, "Tipp", "tipp")
+        } else {
+            Button("Worauf achte ich?") { if phase == .active { probe.helfen() } }
+                .accessibilityIdentifier("beleg-hilfe")
+        }
+        Button("Meine Wahl prüfen") { if phase == .active { probe.prüfen() } }
+            .buttonStyle(.borderedProminent).disabled(probe.wahl == nil).accessibilityIdentifier("beleg-pruefen")
+    }
+
+    @ViewBuilder private func ergebnis(_ text: String) -> some View {
+        if let i = probe.wahl {
+            Text("Deine Wahl · " + probe.angebote[i])
+                .id("antwort").accessibilityFocused($fokus, equals: "antwort")
+            Text(text).font(.headline).accessibilityIdentifier("beleg-ergebnis")
+            ton("Deine Wahl. " + probe.angebote[i] + " " + text, "Erklärung", "ergebnis")
+            if probe.stimmt {
+                Text("Erklär jemandem in einem Satz, warum der andere Hinweis weniger hilft.")
+                Button("Zurück zum Fall") { schliessen() }.accessibilityIdentifier("beleg-fertig")
+            } else {
+                Button("Beide noch einmal vergleichen") { if phase == .active { probe.erneut() } }
+                    .accessibilityIdentifier("beleg-erneut")
+            }
+        }
     }
 }

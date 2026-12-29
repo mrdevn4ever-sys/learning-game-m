@@ -181,7 +181,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
     static func bestäubungsfrage(_ text: String) -> Bool {
         let original = text.lowercased().split { !$0.isLetter && !$0.isNumber }
         guard original.contains("blüte"), !original.contains("blute"),
-              text.allSatisfy({ $0.isLetter || $0.isWhitespace || "?!.,«»".contains($0) }),
+              text.allSatisfy({ $0.isLetter || $0.isWhitespace || "?!.,«»„“”\"".contains($0) }),
               let pflanze = alle.first(where: { $0.id == "pflanzen-bestaeubung" }) else { return false }
         let satz = kern(text)
         var formen = [pflanze.frage, pflanze.irrtum] + pflanze.begriffe
@@ -236,7 +236,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
 
     static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Fragefaden]) {
         guard text.utf8.count <= 600, text.count <= 160,
-              text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/".contains($0) })
+              text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/„“”\"".contains($0) })
         else { return ([], []) }
         let teile = kern(text)
         let satz = teile.joined(separator: " ")

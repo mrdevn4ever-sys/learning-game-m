@@ -224,10 +224,11 @@ struct SportplanView: View {
 
     @ViewBuilder private func antwort(_ wert: Sportplan.Vergleich, _ scroll: ScrollViewProxy) -> some View {
         let antwort = (wert.stelle.map { "Schritt \($0 + 1) · " } ?? "") + wert.text
-        Text(antwort).font(.title3.bold())
+        let gesamt = antwort + (runde.weiterplanen.map { " " + $0 } ?? "")
+        Text(gesamt).font(.title3.bold())
             .accessibilityFocused($fokus, equals: .antwort).id(Abschnitt.antwort)
             .accessibilityIdentifier("sportplan-antwort")
-        vorlesen("Vergleich hören", antwort)
+        vorlesen("Vergleich hören", gesamt)
         if wert.passt {
             einordnung(wert)
             Text("Nur dein Plan wurde verglichen. Du kannst die Folge im Kopf durchspielen. Eine Angabe dazu ist freiwillig.")

@@ -67,6 +67,18 @@ public struct Wiederblick: Equatable, Sendable {
     public let anwendungen: [Punkt]
     public let zeitUnklar: Bool
     public let werkstätten: Int
+    public let werkstattNeu: Int
+    public let werkstattUhr: Bool
+
+    public var werkstattWeg: String? {
+        if werkstattUhr { return "Meine Werkstätten · Uhr prüfen" }
+        if werkstattNeu > 0 {
+            let menge = werkstattNeu == 1 ? "Einen Termin neu wählen" : "\(werkstattNeu) Termine neu wählen"
+            if werkstätten > 0 { return "Meine Werkstätten · \(werkstätten) zum Wiederholen. " + menge }
+            return "Meine Werkstätten · " + menge
+        }
+        return werkstätten > 0 ? "Meine Werkstätten · \(werkstätten) zum Wiederholen" : nil
+    }
     public let kartenpause: Bool
 
     /// Gleiche Auswahl wie die sichtbare Liste. Ein Filter gilt auch
@@ -77,10 +89,12 @@ public struct Wiederblick: Equatable, Sendable {
         let weiter = wahl.filter(\.fortsetzen).count
         var text = ["Heute wiederholen.", fach.map { "Du hörst die Übersicht für " + $0.titel + "." } ?? "Alle Fächer."]
         if zeitUnklar { text.append("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür gibt es keinen Termin.") }
+        if werkstattUhr { text.append("Öffne Meine Werkstätten und prüfe die Uhr mit einer erwachsenen Person.") }
+        if werkstattNeu > 0 { text.append("In Meine Werkstätten kannst du frühere Termine neu wählen. Anzahl " + String(werkstattNeu) + ".") }
         if kartenpause { text.append("Eine Kartenrunde ist pausiert. Du kannst sie fortsetzen.") }
         if werkstätten > 0 { text.append("Werkstätten zum Wiederholen: \(werkstätten).") }
         if wahl.isEmpty && andere == 0 {
-            text.append(kartenpause || werkstätten > 0 || zeitUnklar
+            text.append(kartenpause || werkstattWeg != nil || zeitUnklar
                         ? "Hier gibt es gerade keine weiteren Vorschläge."
                         : "Hier ist gerade nichts fällig. Du kannst eine Frage stellen.")
         } else {
@@ -105,6 +119,8 @@ public struct Wiederblick: Equatable, Sendable {
             anwendungen = []
             zeitUnklar = false
             werkstätten = 0
+            werkstattUhr = false
+            werkstattNeu = 0
             kartenpause = false
             return
         }
@@ -112,7 +128,9 @@ public struct Wiederblick: Equatable, Sendable {
         let gültig = (1...253_402_300_799).contains(jetzt)
         let termine = h.werkstattplan(jetzt: jetzt)
         werkstätten = gültig ? termine.filter(\.fällig).count : 0
-        var unsicher = !gültig || termine.contains(where: \.uhrUnsicher)
+        werkstattUhr = !termine.isEmpty && !h.werkstattzeitGültig(jetzt)
+        werkstattNeu = werkstattUhr ? 0 : termine.filter(\.uhrUnsicher).count
+        var unsicher = !gültig || werkstattUhr
         let erlaubt = Set(h.fächer)
         var ziele = Set<Weg>()
         var liste = [Punkt]()
