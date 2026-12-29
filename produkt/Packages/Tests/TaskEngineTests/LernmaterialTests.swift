@@ -3,6 +3,145 @@ import Testing
 import TaskEngine
 
 struct LernmaterialTests {
+    @Test func hoerwahlLehntFremdeKlassenAb() {
+        for ort in Reisekanton.allCases {
+            for stufe in [Int.min, -1, 0, 7, Int.max] {
+                #expect(Hörwahl(kanton: ort, stufe: stufe) == nil)
+            }
+        }
+    }
+
+    @Test func hoerwahlFolgtJedemProfil() throws {
+        var wege = 0
+        var gesehen: Set<String> = []
+        for ort in Reisekanton.allCases {
+            var lokal: Set<String> = []
+            for klasse in 1...6 {
+                var wahl = try #require(Hörwahl(kanton: ort, stufe: klasse))
+                let fächer = ort.fächer(stufe: klasse)
+                #expect(wahl.anzahl == fächer.count)
+                for (i, fach) in fächer.enumerated() {
+                    #expect(wahl.fach == fach && wahl.nummer == i + 1)
+                    #expect(wahl.name == fach.titel && wahl.eintrag == nil)
+                    wahl.gehe(.insFach)
+                    let liste = Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: ort)
+                    #expect(wahl.anzahl == liste.count)
+                    var nummer = 0
+                    for (j, lektion) in liste.sorted(by: { $0.id < $1.id }).enumerated() {
+                        let eintrag = try #require(wahl.eintrag)
+                        #expect(eintrag.lektion == lektion && wahl.nummer == j + 1)
+                        #expect(eintrag.nummer > nummer)
+                        nummer = eintrag.nummer
+                        #expect(lokal.insert(eintrag.id).inserted)
+                        gesehen.insert(eintrag.id)
+                        wahl.gehe(.weiter)
+                    }
+                    #expect(wahl.nummer == 1)
+                    wahl.gehe(.zuDenFächern)
+                    wahl.gehe(.weiter)
+                    wege += 1
+                }
+                #expect(wahl.fach == .mathematik && wahl.nummer == 1)
+            }
+            #expect(lokal.count == 378)
+        }
+        #expect(wege == 120 && gesehen.count == 390)
+    }
+
+    @Test func hoerwahlKurznamenOhneAufgaben() throws {
+        for klasse in 1...6 {
+            for ort in Reisekanton.allCases {
+                var wahl = try #require(Hörwahl(kanton: ort, stufe: klasse))
+                for _ in 0..<wahl.anzahl {
+                    wahl.gehe(.insFach)
+                    var namen: Set<String> = []
+                    for _ in 0..<wahl.anzahl {
+                        let e = try #require(wahl.eintrag)
+                        #expect(namen.insert(wahl.name).inserted)
+                        #expect(wahl.name != e.code && (5...38).contains(wahl.name.count))
+                        #expect(wahl.name.allSatisfy { $0.isLetter || $0 == " " })
+                        #expect(wahl.ansage == "\(wahl.name). Thema \(wahl.nummer) von \(wahl.anzahl). Mit den Pfeilen blätterst du. Das Buch öffnet die Lernseite.")
+                        #expect(!wahl.ansage.contains(e.frage))
+                        wahl.gehe(.weiter)
+                    }
+                    wahl.gehe(.zuDenFächern)
+                    wahl.gehe(.weiter)
+                }
+            }
+        }
+    }
+
+    @Test func hoerwahlErklaertDenEinstieg() throws {
+        var wahl = try #require(Hörwahl(kanton: .luzern, stufe: 1))
+        #expect(wahl.ansage == "Mathematik. Fach 1 von 9. Mit den Pfeilen blätterst du. Mit dem Ordner hörst du die Themen.")
+        wahl.gehe(.weiter)
+        #expect(wahl.name == "Deutsch")
+        wahl.gehe(.insFach)
+        #expect(wahl.name == "Laute am Wortanfang")
+        wahl.gehe(.weiter)
+        #expect(wahl.name == "Einen Satz lesen")
+        #expect(wahl.eintrag?.code == "Heft 1 Frage 9")
+    }
+
+    @Test func hoerwahlBlaettertRueckwaertsAufBeidenEbenen() throws {
+        var wahl = try #require(Hörwahl(kanton: .bern, stufe: 6))
+        wahl.gehe(.zurück)
+        #expect(wahl.fach == .bne && wahl.nummer == 11)
+        wahl.gehe(.insFach)
+        let erste = wahl.eintrag
+        wahl.gehe(.zurück)
+        #expect(wahl.nummer == 6 && wahl.eintrag != erste)
+        wahl.gehe(.weiter)
+        #expect(wahl.eintrag == erste)
+        wahl.gehe(.zuDenFächern)
+        #expect(wahl.fach == .bne && wahl.eintrag == nil)
+        wahl.gehe(.weiter)
+        #expect(wahl.fach == .mathematik)
+    }
+
+    @Test func hoerwahlKeineDoppelteVertiefung() throws {
+        var wahl = try #require(Hörwahl(kanton: .bern, stufe: 2))
+        let abgelehnt = wahl.gehe(.zuDenFächern)
+        #expect(!abgelehnt && wahl.nummer == 1)
+        wahl.gehe(.insFach)
+        let erste = wahl.eintrag
+        wahl.gehe(.weiter)
+        let zweite = wahl.eintrag
+        let doppelt = wahl.gehe(.insFach)
+        #expect(!doppelt && wahl.eintrag == zweite && erste != zweite)
+        wahl.gehe(.zuDenFächern)
+        wahl.gehe(.insFach)
+        #expect(wahl.eintrag == erste)
+    }
+
+    @Test func hoerwahlFarbenVerratenKeineWortfolge() throws {
+        for ort in Reisekanton.allCases {
+            var wahl = try #require(Hörwahl(kanton: ort, stufe: 3))
+            wahl.gehe(.weiter)
+            wahl.gehe(.weiter)
+            #expect(wahl.fach == (ort == .luzern ? .englisch : .franzoesisch))
+            wahl.gehe(.insFach)
+            if ort == .bern { for _ in 0..<3 { wahl.gehe(.weiter) } }
+            let e = try #require(wahl.eintrag)
+            #expect(e.id == wahl.fach.rawValue + "-3-farbe-v1")
+            #expect(wahl.name == "Farben und Dinge")
+            #expect(!wahl.ansage.contains(e.lektion.titel))
+        }
+    }
+
+    @Test func hoerwahlZurueckZurWahlOhneVeraenderungAmHeft() throws {
+        var wahl = try #require(Hörwahl(kanton: .luzern, stufe: 4))
+        wahl.gehe(.insFach)
+        wahl.gehe(.weiter)
+        let offen = wahl
+        wahl.gehe(.zuDenFächern)
+        wahl.gehe(.weiter)
+        wahl.gehe(.insFach)
+        #expect(wahl.eintrag?.lektion.fach == .deutsch)
+        #expect(offen.eintrag?.lektion.fach == .mathematik)
+        #expect(offen.eintrag?.code == "Heft 4 Frage 2")
+    }
+
     @Test func jedesAngebotHatGrundlagenUndVertiefung() {
         var alle = Set<String>()
         var aktiv = 0

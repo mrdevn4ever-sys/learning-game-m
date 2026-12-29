@@ -751,7 +751,7 @@ struct LernreiseView: View {
 
     private var einleitung: String {
         if heft.stufe <= 2 {
-            return "Hast du eine Frage? Tippe auf die Lupe. Du kannst auch Bilder entdecken oder mit drei Karten spielen. Beim runden Pfeil findest du «Heute wiederholen». Mit dem Lautsprecher hörst du die Vorschläge."
+            return "Hast du eine Frage? Tippe auf die Lupe. Mit dem Kopfhörer hörst du die Fächer. Du kannst auch Bilder entdecken oder mit drei Karten spielen. Beim runden Pfeil findest du «Heute wiederholen». Mit dem Lautsprecher hörst du die Vorschläge."
         }
         return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren. Beim runden Pfeil kannst du deine Wiederholungen anhören und auswählen."
     }
@@ -874,6 +874,16 @@ struct LernreiseView: View {
     private var starttipps: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(einleitung).fixedSize(horizontal: false, vertical: true)
+            Button {
+                guard phase == .active, !beschäftigt, status == .bereit, sitzung == nil, lernstart == nil else { return }
+                stoppen()
+                lernstart = .hörwahl
+            } label: {
+                Label("Fächer hören", systemImage: "headphones").font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered).disabled(beschäftigt || phase != .active)
+            .accessibilityIdentifier("lernreise-hoerwahl")
             if stimmenID != nil {
                 Reiseraster(gross: schrift.isAccessibilitySize, minimum: 198) {
                     Button { vorlesen(einleitung) } label: {

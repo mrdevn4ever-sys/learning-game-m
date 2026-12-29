@@ -15,7 +15,7 @@ private extension View {
 }
 
 enum Lernstart: Identifiable {
-    case bibliothek, suche, zusammenleben
+    case bibliothek, suche, zusammenleben, hörwahl
     case atelier(Atelierplan.Ziel)
     case aufgabe(Lernlektion)
     case wiedersehen(Lektionsheft.Eintrag)
@@ -25,6 +25,7 @@ enum Lernstart: Identifiable {
         switch self {
         case .atelier(let z): "atelier-\(z.klasse)-\(z.reihe)-\(z.stelle)-\(z.stand)"
         case .bibliothek: "bibliothek"
+        case .hörwahl: "hörwahl"
         case .suche: "frage"
         case .zusammenleben: "zusammenleben"
         case .aufgabe(let l): l.id
@@ -57,6 +58,7 @@ struct LernmaterialView: View {
                     Atelierserie(reihe: [fall], thema: z.reihe, start: z)
                 }
             case .bibliothek: katalog
+            case .hörwahl: hörwahl
             case .suche: LernsucheView(kanton: kanton, stufe: stufe)
             case .zusammenleben:
                 Themenliste(fach: .bne, stufe: stufe, kanton: kanton,
@@ -74,6 +76,14 @@ struct LernmaterialView: View {
             if phase != .active {
                 Color(uiColor: .systemBackground).ignoresSafeArea()
             }
+        }
+    }
+
+    @ViewBuilder private var hörwahl: some View {
+        if let auswahl = Hörwahl(kanton: kanton, stufe: stufe) {
+            Hörmenü(auswahl).id(kanton.rawValue + String(stufe))
+        } else {
+            Text("Wähle eine Klasse von eins bis sechs.")
         }
     }
 
@@ -96,6 +106,12 @@ struct LernmaterialView: View {
                 Label("Stell eine Frage", systemImage: "magnifyingglass")
                     .font(.headline).frame(minHeight: 44)
             }.accessibilityIdentifier("lernen-suche")
+            NavigationLink {
+                hörwahl
+            } label: {
+                Label("Fächer hören", systemImage: "headphones")
+                    .font(.headline).frame(minHeight: 44)
+            }.accessibilityIdentifier("lernen-hoerwahl")
             Section("Wähle ein Fach") {
                 ForEach(kanton.fächer(stufe: stufe), id: \.self) { fach in
                     fachZeile(fach)
@@ -2163,5 +2179,146 @@ private struct HeftrechnungView: View {
         Button("Zahl prüfen") { ändern(r, .prüfen, zu: "zahl-antwort") }
             .buttonStyle(.borderedProminent).frame(minHeight: 48)
             .disabled(!r.möglich(.prüfen)).accessibilityIdentifier("zahl-pruefen")
+    }
+}
+
+/// Eigener Tonauftrag, ohne Zugriff auf Antworten oder Lernstand.
+@MainActor
+private struct Hörmenü: View {
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @AccessibilityFocusState private var fokus: Bool
+    @State private var wahl: Hörwahl
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var geprüft = false
+    @State private var angefordert = true
+    @State private var fehlt = false
+    @State private var offen = false
+
+    init(_ start: Hörwahl) {
+        _wahl = State(initialValue: start)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Text(wahl.eintrag == nil ? "\(wahl.stufe). Klasse" : wahl.fach.titel)
+                    .font(.headline).foregroundStyle(.secondary)
+                Fachbild(fach: wahl.fach)
+                Text(wahl.name).font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityValue(Text(wahl.position))
+                    .accessibilityFocused($fokus)
+                    .accessibilityIdentifier("hoerwahl-name")
+                Text(wahl.position).font(.headline).accessibilityHidden(true)
+                blättern
+                ziel
+                if wahl.eintrag != nil {
+                    Button { gehe(.zuDenFächern) } label: {
+                        Label("Zurück zu den Fächern", systemImage: "arrow.uturn.backward")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("hoerwahl-faecher")
+                }
+                if !geprüft {
+                    ProgressView("Stimme suchen …")
+                } else if stimme == nil {
+                    Text("Keine deutsche Stimme verfügbar. Du kannst mit den Pfeilen blättern und die Seite öffnen.")
+                        .accessibilityIdentifier("hoerwahl-stumm")
+                }
+                if fehlt { Tonhinweis() }
+                Button(action: stoppen) {
+                    Label("Ton stoppen", systemImage: "stop.circle").frame(minHeight: 44)
+                }.accessibilityIdentifier("hoerwahl-stopp")
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: 540)
+            .padding().frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Fächer hören")
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $offen) {
+            if let eintrag = wahl.eintrag {
+                LernlektionView(lektion: eintrag.lektion)
+            }
+        }
+        .task {
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            geprüft = true
+            if angefordert { vorlesen() }
+        }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onChange(of: voiceOver) { stoppen() }
+        .onDisappear { stoppen() }
+    }
+
+    private var blättern: some View {
+        HStack(spacing: 12) {
+            Button { gehe(.zurück) } label: {
+                Image(systemName: "arrow.left").frame(width: 48, height: 48)
+            }
+            .accessibilityLabel(wahl.eintrag == nil ? "Voriges Fach" : "Voriges Thema")
+            .accessibilityIdentifier("hoerwahl-zurueck")
+            Button { vorlesen(manuell: true) } label: {
+                Image(systemName: "speaker.wave.2.fill").frame(width: 48, height: 48)
+            }
+            .disabled(stimme == nil)
+            .accessibilityLabel("Auswahl vorlesen")
+            .accessibilityIdentifier("hoerwahl-hoeren")
+            Button { gehe(.weiter) } label: {
+                Image(systemName: "arrow.right").frame(width: 48, height: 48)
+            }
+            .accessibilityLabel(wahl.eintrag == nil ? "Nächstes Fach" : "Nächstes Thema")
+            .accessibilityIdentifier("hoerwahl-weiter")
+        }
+        .font(.system(size: 25, weight: .bold))
+        .buttonStyle(.bordered)
+    }
+
+    @ViewBuilder private var ziel: some View {
+        if wahl.eintrag == nil {
+            Button { gehe(.insFach) } label: {
+                Label("Themen", systemImage: "folder.fill")
+                    .font(.title2.bold()).frame(maxWidth: .infinity, minHeight: 52)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("hoerwahl-themen")
+        } else {
+            Button {
+                guard phase == .active, !offen else { return }
+                stoppen()
+                offen = true
+            } label: {
+                Label("Lernseite öffnen", systemImage: "book.fill")
+                    .font(.title2.bold()).frame(maxWidth: .infinity, minHeight: 52)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("hoerwahl-oeffnen")
+        }
+    }
+
+    private func gehe(_ schritt: Hörwahl.Schritt) {
+        guard phase == .active, !offen, wahl.gehe(schritt) else { return }
+        stoppen()
+        if voiceOver {
+            fokus = true
+        } else if geprüft {
+            vorlesen()
+        } else {
+            angefordert = true
+        }
+    }
+
+    private func vorlesen(manuell: Bool = false) {
+        angefordert = false
+        guard phase == .active, !offen, manuell || !voiceOver, let stimme else { return }
+        let text = wahl.ansage
+        guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
+        fehlt = false
+        ton.sprich(text, stimmenID: stimme) { fehlt = true }
+    }
+
+    private func stoppen() {
+        angefordert = false
+        fehlt = false
+        ton.stoppe()
     }
 }
