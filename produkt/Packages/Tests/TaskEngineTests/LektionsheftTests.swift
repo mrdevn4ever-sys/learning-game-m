@@ -596,4 +596,179 @@ struct LektionsheftTests {
             }
         }
     }
+
+    private func vorbereitet(_ probe: Aussageprobe) -> Aussageprobe {
+        var p = probe
+        p.wählen(true)
+        p.prüfen()
+        return p
+    }
+
+    @Test func erstDieWahlDannDieDreiIdeen() {
+        for var p in Aussageprobe.katalog.values {
+            #expect(p.antworten(0) == nil && p.hinsehen == nil && p.rückfrage == nil)
+            p.helfen()
+            p.wählen(false)
+            #expect(p.antworten(0) == nil)
+            p.prüfen()
+            #expect(p.antworten(-1) == nil && p.antworten(6) == nil)
+            #expect(p.antworten(0)?.lektion == p.id && p.beispiel == nil)
+            p.vergleichen()
+            #expect(p.hinsehen != nil && p.rückfrage?.hasSuffix("?") == true)
+            p.vergleichen()
+            #expect(p.hinsehen == nil && p.rückfrage == nil && p.beispiel == nil)
+        }
+    }
+
+    @Test func dreiBeispieleInSechsFolgenMitJederWahl() throws {
+        var prüfungen = 0
+        let urteile: [Antwortvergleich.Urteil] = [.passt, .falsch, .offen]
+        let folgen = [[0,1,2], [0,2,1], [1,0,2], [1,2,0], [2,0,1], [2,1,0]]
+        for a in Aussageprobe.katalog.values {
+            let p = vorbereitet(a)
+            var varianten = Set<[String]>()
+            for (index, folge) in folgen.enumerated() {
+                var spiel = try #require(p.antworten(index))
+                var texte = [String]()
+                for nr in 1...3 {
+                    let erwartet = urteile[folge[nr - 1]]
+                    #expect(spiel.nummer == nr && spiel.wahl == nil && !spiel.geprüft)
+                    #expect(spiel.einordnung == nil && spiel.erklärung == nil && !spiel.beendet)
+                    texte.append(spiel.antwort)
+                    for wahl in urteile {
+                        var versuch = spiel
+                        versuch.wählen(wahl, für: nr)
+                        #expect(versuch.erklärung == nil && versuch.einordnung == nil)
+                        versuch.prüfen(für: nr)
+                        let text = try #require(versuch.erklärung)
+                        #expect(versuch.einordnung == erwartet)
+                        #expect(text.contains("passend eingeordnet") == (erwartet == wahl))
+                        #expect(text.contains("Frag nach.") == (erwartet == .offen))
+                        #expect(versuch.beendet == (nr == 3))
+                        prüfungen += 1
+                    }
+                    spiel.wählen(.offen, für: nr)
+                    spiel.prüfen(für: nr)
+                    spiel.weiter(von: nr)
+                }
+                #expect(Set(texte).count == 3 && spiel.beendet)
+                varianten.insert(texte)
+            }
+            #expect(varianten.count == 6 && p.beispiel == nil)
+        }
+        #expect(prüfungen == 2700)
+    }
+
+    @Test func alteWahlUndDoppeltesWeiterBleibenOhneWirkung() throws {
+        let p = vorbereitet(try #require(Aussageprobe.katalog[ziel]))
+        var spiel = try #require(p.antworten(2))
+        let leer = spiel
+        spiel.weiter(von: 1)
+        spiel.prüfen(für: 1)
+        spiel.wählen(.offen, für: 2)
+        #expect(spiel == leer)
+        for nr in 1...3 {
+            spiel.wählen(.falsch, für: nr)
+            spiel.wählen(.passt, für: nr)
+            spiel.prüfen(für: nr)
+            let geprüft = spiel
+            spiel.wählen(.offen, für: nr)
+            spiel.prüfen(für: nr)
+            #expect(spiel == geprüft && spiel.wahl == .passt)
+            spiel.weiter(von: nr)
+            let danach = spiel
+            spiel.weiter(von: nr)
+            spiel.wählen(.falsch, für: nr)
+            spiel.prüfen(für: nr)
+            #expect(spiel == danach)
+        }
+        #expect(spiel.beendet && spiel.nummer == 3)
+    }
+
+    @Test func einPunktIstEinTrefferUndNurSchauenBleibtOffen() throws {
+        let p = vorbereitet(try #require(Aussageprobe.katalog["sport-1-punkte-v2"]))
+        var a = try #require(p.antworten(0))
+        #expect(a.antwort.contains("Einen Punkt"))
+        a.wählen(.passt, für: 1)
+        a.prüfen(für: 1)
+        #expect(a.einordnung == .passt)
+        a.weiter(von: 1)
+        #expect(a.antwort.contains("Zwei Punkte"))
+        a.wählen(.offen, für: 2)
+        a.prüfen(für: 2)
+        #expect(a.einordnung == .falsch && a.erklärung?.contains("Widerspruch") == true)
+        a.weiter(von: 2)
+        #expect(a.antwort.contains("schaue"))
+        a.wählen(.falsch, für: 3)
+        a.prüfen(für: 3)
+        #expect(a.einordnung == .offen && a.erklärung?.contains("Welcher Ball") == true)
+    }
+
+    @Test func reimantwortIstKeineBewertungDesEigenenWeges() throws {
+        var p = vorbereitet(try #require(Aussageprobe.katalog["deutsch-1-reim-v1"]))
+        p.vergleichen()
+        let alt = p
+        var spiel = try #require(p.antworten(3))
+        #expect(spiel.antwort.hasPrefix("Hut"))
+        spiel.wählen(.passt, für: 1)
+        spiel.prüfen(für: 1)
+        #expect(spiel.erklärung?.contains("Enden") == true)
+        #expect(p == alt && p.passend == false && p.beispiel?.contains("Maus") == true)
+        #expect(p.rückfrage?.contains("Haus und Hut") == true)
+        let neu = try #require(p.antworten(3))
+        #expect(neu.wahl == nil && neu.einordnung == nil)
+    }
+
+    @Test func anleitungNenntTastenUndWahlOhneVorzeitigeAntwort() throws {
+        for var p in Aussageprobe.katalog.values {
+            #expect(p.bedienung.contains("Haken") && p.bedienung.contains("Kreuz"))
+            #expect(!p.bedienung.contains("Du hast"))
+            p.wählen(true)
+            #expect(p.bedienung.contains("«Stimmt» gewählt"))
+            p.wählen(false)
+            p.helfen()
+            #expect(p.bedienung.contains("«Stimmt nicht» gewählt") && p.bedienung.contains("Hinweis ist offen"))
+            #expect(p.passend == nil && p.rückmeldung == nil && p.folge == nil)
+            p.prüfen()
+            #expect(p.bedienung.contains("zeichnen") && p.bedienung.contains("drei Karten"))
+            var a = try #require(p.antworten(0))
+            #expect(a.bedienung.contains("Fragezeichen"))
+            a.wählen(.offen, für: 1)
+            #expect(a.bedienung.contains("«Da fehlt noch etwas» gewählt") && a.erklärung == nil)
+            a.prüfen(für: 1)
+            #expect(a.bedienung.contains("nächsten Idee"))
+        }
+    }
+
+    @Test func zweiterWegPasstZumBeispielUndZurRueckfrage() throws {
+        var ids = Set<String>(), ideen = Set<String>()
+        for var p in Aussageprobe.katalog.values {
+            p = vorbereitet(p)
+            p.vergleichen()
+            let beispiel = try #require(p.beispiel)
+            let warum = try #require(p.hinsehen)
+            let frage = try #require(p.rückfrage)
+            var spiel = try #require(p.antworten(1))
+            #expect(spiel.antwort == beispiel)
+            for n in 1...3 {
+                #expect(!spiel.antwort.isEmpty && !spiel.antwort.contains("|"))
+                ideen.insert(spiel.antwort)
+                spiel.wählen(.offen, für: n)
+                spiel.prüfen(für: n)
+                if n == 1 { #expect(spiel.erklärung?.contains(warum) == true) }
+                if n == 2 { #expect(spiel.erklärung?.contains(frage) == true) }
+                spiel.weiter(von: n)
+            }
+            ids.insert(spiel.lektion)
+        }
+        #expect(ids.count == 50 && ideen.count == 150)
+    }
+
+    @Test func knoepfeHabenJeEineFarbeUndDieWaageVergleichtGesamtgewichte() throws {
+        let p = vorbereitet(try #require(Aussageprobe.katalog["ma-1-summe"]))
+        #expect(p.folge?.contains("einen roten und einen blauen") == true)
+        var w = vorbereitet(try #require(Aussageprobe.katalog["ma-5-ausgleich"]))
+        w.vergleichen()
+        #expect(w.beispiel?.contains("zusammen genauso schwer") == true)
+    }
 }

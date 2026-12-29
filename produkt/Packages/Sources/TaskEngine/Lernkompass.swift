@@ -405,7 +405,9 @@ public struct Lektionsweg: Equatable, Sendable {
         self.init(eintrag.lektion, kanton: eintrag.kanton, heft: heft, thema: nil)
     }
 
-    public var ansage: String { grund + " Öffne «" + einstieg.titel + "»." }
+    public var ansage: String {
+        lektion.fach.titel + ". " + lektion.titel + ". " + grund + " Öffne «" + einstieg.titel + "»."
+    }
 }
 
 extension Lernreise {

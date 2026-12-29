@@ -352,4 +352,80 @@ struct WiederblickTests {
         #expect(!h.verfügbar(alt, jetzt: 100))
         #expect(h.verfügbar(jetzt, jetzt: 100))
     }
+
+    @Test func zweiSeitenDesselbenFachsSindAuchImTonUnterscheidbar() throws {
+        for k in Reisekanton.allCases {
+            var h = Lernreise()
+            if h.kanton != k { try schritt(&h, .profil(k, 1)) }
+            for id in ["ma-1-doppelt", "ma-1-summe"] {
+                try schritt(&h, .lektionscheckV1(k, 1, h.lektionen.revision, id, .schritt, 0))
+            }
+            let alt = h
+            let p = plan(h, tag + 100)
+            #expect(p.punkte.count == 2 && Set(p.punkte.map(\.ansage)).count == 2)
+            for punkt in p.punkte {
+                #expect(punkt.ansage.contains(punkt.titel) && punkt.ansage.contains(punkt.fach.titel))
+                #expect(punkt.aktion == "Wiederholen" && punkt.ansage.contains("Lektionscheck"))
+            }
+            #expect(p.ansage(.mathematik).contains("Wiederholen: 2"))
+            #expect(p.ansage(.deutsch).contains("nichts fällig"))
+            #expect(alt == h)
+        }
+    }
+
+    @Test func hoerenVorUndNachDerFristBleibtOhneEintrag() throws {
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "ma-1-doppelt", .schritt, 1))
+        let alt = h
+        for t in [tag + 99, tag + 100] {
+            let e = try #require(h.lektionen.plan(.luzern, 1, jetzt: t).first)
+            let a = e.ansage
+            #expect(a.contains(e.eintrag.angabe.text) && a.contains(e.eintrag.lektion.titel))
+            #expect(a.contains("Mitmachen") && a.contains(e.text))
+            #expect(a.contains("jetzt dran") == (t >= tag + 100))
+            let weg = try #require(Lektionsweg(eintrag: e.eintrag, heft: h.lektionen))
+            #expect(weg.ansage.contains(e.eintrag.lektion.titel))
+            #expect(weg.ansage.contains(e.eintrag.lektion.fach.titel))
+            #expect(plan(h, t).ansage().contains("nichts fällig") == (t < tag + 100))
+        }
+        #expect(alt == h)
+    }
+
+    @Test func keineEntwarnungBeiUnsichererUhr() throws {
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "ma-1-summe", .beispiel, 0))
+        let e = try #require(h.lektionen.plan(.luzern, 1, jetzt: 99).first)
+        #expect(e.ansage.contains("Zeitpunkt unklar") && !e.ansage.contains("jetzt dran"))
+        let text = plan(h, 99).ansage()
+        #expect(text.contains("Uhrzeit unklar") && !text.contains("nichts fällig"))
+    }
+
+    @Test func tagesaufgabeNenntWeiterUndDanachWiederholen() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.angebot(.luzern, klasse: 1).first)
+        let id = h.tagesheft.nächstes(w, art: .einstieg)
+        try schritt(&h, .tageszielV1(id, .beginnen))
+        let a = try #require(plan(h).punkte.first)
+        #expect(a.aktion == "Weiter" && a.ansage.hasPrefix("Weiter."))
+        #expect(plan(h).ansage().contains("Weitermachen: 1"))
+        try schritt(&h, .tageszielV1(id, .vergleichen))
+        try schritt(&h, .tageszielV1(id, .einschätzen(.üben)))
+        let b = try #require(plan(h, tag + 100).punkte.first)
+        #expect(b.aktion == "Wiederholen" && b.ansage != a.ansage)
+    }
+
+    @Test func anwendungBleibtAuchInDerAnsageEinAndererWeg() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.finden("ma-1-doppelt", ort: .luzern))
+        let nr = h.freiheft.nächste(w.id, ort: .luzern)
+        try schritt(&h, .freiversuchV1(nr, .beginnen))
+        try schritt(&h, .freiversuchV1(nr, .vergleichen))
+        let idee = try #require(h.tagesideen([w], jetzt: 1_000_000).first?.wiederaufnahme)
+        let t = try #require(idee.ab)
+        let p = plan(h, t)
+        let z = try #require(p.anwendungen.first)
+        #expect(z.aktion == "Anwenden" && z.ansage.contains(z.titel))
+        #expect(p.ansage(.mathematik).contains("ausprobieren: 1"))
+        #expect(!p.ansage(.deutsch).contains("ausprobieren: 1"))
+    }
 }

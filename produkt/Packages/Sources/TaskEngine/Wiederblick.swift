@@ -24,6 +24,18 @@ public struct Wiederblick: Equatable, Sendable {
         // keinen inzwischen neu begonnenen Versuch mehr öffnen.
         fileprivate var bezug = [Int]()
 
+        public var aktion: String {
+            if fortsetzen { return "Weiter" }
+            switch weg {
+            case .anwendung, .zuggeschichte: return "Anwenden"
+            default: return "Wiederholen"
+            }
+        }
+
+        public var ansage: String {
+            aktion + ". " + fach.titel + ". " + titel + ". " + art + ". Tippe auf das Thema, wenn du beginnen möchtest."
+        }
+
         public var id: String {
             let kennung: String
             switch weg {
@@ -56,6 +68,29 @@ public struct Wiederblick: Equatable, Sendable {
     public let zeitUnklar: Bool
     public let werkstätten: Int
     public let kartenpause: Bool
+
+    /// Gleiche Auswahl wie die sichtbare Liste. Ein Filter gilt auch
+    /// für die Anwendungen, nicht für die separate Werkstatt- und Kartenpause.
+    public func ansage(_ fach: Reisefach? = nil) -> String {
+        let wahl = bereich(fach)
+        let andere = anwendungen.filter { fach == nil || $0.fach == fach }.count
+        let weiter = wahl.filter(\.fortsetzen).count
+        var text = ["Heute wiederholen.", fach.map { "Du hörst die Übersicht für " + $0.titel + "." } ?? "Alle Fächer."]
+        if zeitUnklar { text.append("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür gibt es keinen Termin.") }
+        if kartenpause { text.append("Eine Kartenrunde ist pausiert. Du kannst sie fortsetzen.") }
+        if werkstätten > 0 { text.append("Werkstätten zum Wiederholen: \(werkstätten).") }
+        if wahl.isEmpty && andere == 0 {
+            text.append(kartenpause || werkstätten > 0 || zeitUnklar
+                        ? "Hier gibt es gerade keine weiteren Vorschläge."
+                        : "Hier ist gerade nichts fällig. Du kannst eine Frage stellen.")
+        } else {
+            if weiter > 0 { text.append("Aufgaben zum Weitermachen: \(weiter).") }
+            if wahl.count > weiter { text.append("Zum Wiederholen: \(wahl.count - weiter).") }
+            if andere > 0 { text.append("Mit einer anderen Aufgabe ausprobieren: \(andere).") }
+            text.append("Höre die Vorschläge einzeln an. Du entscheidest, womit du beginnst.")
+        }
+        return text.joined(separator: " ")
+    }
 
     public func bereich(_ fach: Reisefach?) -> [Punkt] {
         guard let fach else { return punkte }

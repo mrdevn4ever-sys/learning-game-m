@@ -42,7 +42,9 @@ struct LernkompassView: View {
                         HStack(spacing: 12) { knöpfe(ziel) }.fixedSize(horizontal: true, vertical: false)
                         VStack(alignment: .leading, spacing: 6) { knöpfe(ziel) }
                     }
-                    ton.deutsch("Vorschlag hören", kurzesZiel(ziel) + ". " + ziel.fach.titel + ". " + grund(ziel), id: "lernkompass")
+                    let themaText = ziel.thema.map { $0.lektion.titel + ". " } ?? ""
+                    ton.deutsch("Vorschlag hören", kurzesZiel(ziel) + ". " + ziel.fach.titel + ". "
+                                 + themaText + grund(ziel), id: "lernkompass")
                     if let thema = ziel.thema, let weg = Lektionsweg(thema: thema, heft: heft.lektionen) {
                         wegwahl(weg, id: "lernkompass-startweg", abschnitt: false)
                     }

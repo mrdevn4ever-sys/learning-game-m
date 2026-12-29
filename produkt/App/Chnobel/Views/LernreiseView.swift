@@ -698,9 +698,9 @@ struct LernreiseView: View {
 
     private var einleitung: String {
         if heft.stufe <= 2 {
-            return "Hast du eine Frage? Tippe auf die Lupe. Du kannst auch Bilder entdecken oder mit drei Karten spielen."
+            return "Hast du eine Frage? Tippe auf die Lupe. Du kannst auch Bilder entdecken oder mit drei Karten spielen. Beim runden Pfeil findest du «Heute wiederholen». Mit dem Lautsprecher hörst du die Vorschläge."
         }
-        return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren."
+        return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren. Beim runden Pfeil kannst du deine Wiederholungen anhören und auswählen."
     }
 
     private func abschnitt(_ titel: String, _ symbol: String) -> some View {
@@ -797,7 +797,7 @@ struct LernreiseView: View {
     }
 
     private var wiederwahl: some View {
-        Wiederleiste(heft: heft, öffnen: auswählen, werkstätten: {
+        Wiederleiste(heft: heft, ton: lernstimmen, öffnen: auswählen, werkstätten: {
             stoppen()
             werkstattliste = true
         }, karten: {
@@ -895,7 +895,7 @@ struct LernreiseView: View {
                 zielknopf
                 termineKnopf
             }
-            Lektionsliste(heft: heft, abschnitt: { lernwegÖffnen($0, true) }) { eintrag in
+            Lektionsliste(heft: heft, ton: lernstimmen, abschnitt: { lernwegÖffnen($0, true) }) { eintrag in
                 stoppen()
                 lernstart = .wiedersehen(eintrag)
             }
@@ -2298,6 +2298,7 @@ private struct Luzernfahrt: View {
 @MainActor
 private struct Lektionsliste: View {
     let heft: Lernreise
+    let ton: Lernstimmen
     let abschnitt: (Lektionsweg) -> Void
     let öffnen: (Lektionsheft.Eintrag) -> Void
     @State private var offen = false
@@ -2310,6 +2311,7 @@ private struct Lektionsliste: View {
                 if !liste.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
                         Button {
+                            ton.stoppen()
                             offen.toggle()
                             anzahl = 5
                         } label: {
@@ -2323,7 +2325,9 @@ private struct Lektionsliste: View {
                             Text("Jetzt wiederholen · " + erste.eintrag.lektion.titel).font(.headline)
                         }
                         if offen {
-                            Text("Hier steht deine letzte Angabe zu jeder Seite. Du kannst jederzeit üben. Die Tipps sind beim Start wieder zu.")
+                            let info = "Hier steht deine letzte Angabe zu jeder Seite. Du kannst jederzeit üben. Die Tipps sind beim Start wieder zu."
+                            Text(info)
+                            ton.deutsch("Lektionschecks hören", info, id: "lektionscheck-liste")
                             ForEach(liste.prefix(anzahl)) { punkt in
                                 vorschlag(punkt)
                             }
@@ -2354,7 +2358,9 @@ private struct Lektionsliste: View {
                     .font(.callout)
             }
             Text(punkt.text).font(.callout)
+            ton.deutsch("Einschätzung hören · " + e.lektion.titel, punkt.ansage, id: "lektionscheck-lese-" + punkt.id)
             Button {
+                ton.stoppen()
                 öffnen(e)
             } label: {
                 Label(e.angabe.einstieg.titel, systemImage: "book")
@@ -2398,6 +2404,7 @@ private struct Lektionsbericht: View {
 @MainActor
 private struct Wiederleiste: View {
     let heft: Lernreise
+    let ton: Lernstimmen
     let öffnen: (Wiederblick.Punkt) -> Void
     let werkstätten: () -> Void
     let karten: () -> Void
@@ -2408,6 +2415,7 @@ private struct Wiederleiste: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Button {
+                ton.stoppen()
                 offen.toggle()
                 fach = nil
                 anzahl = 6
@@ -2442,6 +2450,7 @@ private struct Wiederleiste: View {
         let aktiv = fach.flatMap { fächer.contains($0) ? $0 : nil }
         let punkte = plan.bereich(aktiv)
         let anwendungen = plan.anwendungen.filter { aktiv == nil || $0.fach == aktiv }
+        ton.deutsch("Übersicht hören", plan.ansage(aktiv), id: "rueckblick-plan")
         if plan.zeitUnklar {
             Text("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür zeigen wir keinen Termin. Du kannst jederzeit üben.")
                 .font(.callout).accessibilityIdentifier("rueckblick-uhr")
@@ -2464,9 +2473,9 @@ private struct Wiederleiste: View {
                 .font(.callout)
             if fächer.count > 1 || fach != nil {
                 Menu {
-                    Button("Alle Fächer") { fach = nil; anzahl = 6 }
+                    Button("Alle Fächer") { ton.stoppen(); fach = nil; anzahl = 6 }
                     ForEach(fächer, id: \.self) { f in
-                        Button(f.titel) { fach = f; anzahl = 6 }
+                        Button(f.titel) { ton.stoppen(); fach = f; anzahl = 6 }
                     }
                 } label: {
                     Label(aktiv?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
@@ -2481,7 +2490,7 @@ private struct Wiederleiste: View {
                             .background(p.fach.farbe.opacity(0.16), in: Circle()).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(p.titel).font(.headline)
-                            Text((p.fortsetzen ? "Weiter" : "Wiederholen") + " · " + p.fach.titel + " · " + p.art)
+                            Text(p.aktion + " · " + p.fach.titel + " · " + p.art)
                                 .font(.callout)
                         }
                     }
@@ -2490,6 +2499,7 @@ private struct Wiederleiste: View {
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 }
                 .buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
+                ton.deutsch("Vorschlag hören · " + p.titel, p.ansage, id: "rueckblick-lese-" + p.id)
             }
             if !anwendungen.isEmpty {
                 Text("Mit einer anderen Aufgabe ausprobieren").font(.headline).accessibilityAddTraits(.isHeader)
@@ -2497,11 +2507,12 @@ private struct Wiederleiste: View {
                     Button { öffnen(p) } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(p.titel).font(.headline)
-                            Text((p.fortsetzen ? "Weiter" : "Anwenden") + " · " + p.fach.titel + " · " + p.art)
+                            Text(p.aktion + " · " + p.fach.titel + " · " + p.art)
                                 .font(.callout)
                         }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                     }.buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
+                    ton.deutsch("Vorschlag hören · " + p.titel, p.ansage, id: "rueckblick-lese-" + p.id)
                 }
             }
             if anzahl < max(punkte.count, anwendungen.count) {
