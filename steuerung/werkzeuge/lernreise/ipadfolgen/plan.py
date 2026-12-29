@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "da97a3653ea3493616c61759e19e9d83ec233af4"
-INVENTAR = "d1d87b898ed91b97c36a3a95917b2d1209d813951a0a8e7ef6b796238bf3d5c4"
-ANZAHL = {"packages": 2125, "swiftdata": 54, "ui": 250}
+STAND = "a3546073cb5841b38ef6019608468f7aca304bea"
+INVENTAR = "766573a3fdeb7fdb2486d47a7d124f36c629855633515f24517fba7cd9d4ede5"
+ANZAHL = {"packages": 2132, "swiftdata": 54, "ui": 252}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
@@ -80,6 +80,10 @@ RECHENSTART = (
 RECHENWAAGE = (
     "ChnobelUITests.LernmaterialUITests.testRechenwaageImHausblattMitGegenprobe",
     "ChnobelUITests.LernmaterialUITests.testFragehilfeWaageUndNeuerVersuch",
+)
+SCHREIBSTART = (
+    "ChnobelUITests.LernmaterialUITests.testSchreibstartWaehltZahlUndWechseltZuTasten",
+    "ChnobelUITests.LernmaterialUITests.testSchreibstartVerwirftProbeUndSchuetztEntwurf",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -221,8 +225,12 @@ def verteilen(daten):
     verlange(len(RECHENWAAGE) == len(set(RECHENWAAGE)) == 2
              and Counter(r["id"] for r in waage) == Counter(RECHENWAAGE),
              "Rechenwaage unvollständig oder doppelt")
+    schreibstart = [r for r in soll["ui"] if r["id"] in SCHREIBSTART]
+    verlange(len(SCHREIBSTART) == len(set(SCHREIBSTART)) == 2
+             and Counter(r["id"] for r in schreibstart) == Counter(SCHREIBSTART),
+             "Schreibstart unvollständig oder doppelt")
     gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
-                    + praxis + schreibweisen + bildhilfen + rechenstart + waage)
+                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
@@ -249,7 +257,8 @@ def verteilen(daten):
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
-              - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE) + BISHER - 1) // BISHER
+              - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
+              - len(SCHREIBSTART) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -300,6 +309,10 @@ def verteilen(daten):
     for i, name in enumerate(RECHENWAAGE, BISHER):
         verlange(len(folgen[i]["ui"]) == 16, "Bisherige Belegung vor der Rechenwaage")
         folgen[i]["ui"].append(next(r for r in waage if r["id"] == name))
+    # Die bisherigen 304 Fälle bleiben in derselben Folge.
+    for i, name in enumerate(SCHREIBSTART, BISHER):
+        verlange(len(folgen[i]["ui"]) == 17, "Bisherige Belegung vor dem Schreibstart")
+        folgen[i]["ui"].append(next(r for r in schreibstart if r["id"] == name))
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
@@ -316,9 +329,11 @@ def filterliste(folge):
     for g in GRUPPEN:
         zeilen = expected_rows(folge[g])
         if g == "ui":
-            # Die Definitionen bleiben nach Kennung sortiert. Die Waage steht im Filter
-            # hinter dem Rechenstart, ohne die Reihenfolge der bisherigen Fälle zu ändern.
-            zeilen = sorted(zeilen, key=lambda r: (r["id"] in RECHENWAAGE, r["id"] in RECHENSTART))
+            # Die Definitionen bleiben nach Kennung sortiert. Nur der Filter hängt
+            # den Schreibstart an die unveränderte Reihenfolge der bisherigen Fälle.
+            nachrang = {name: rang for rang, paar in enumerate((RECHENSTART, RECHENWAAGE, SCHREIBSTART), 1)
+                        for name in paar}
+            zeilen = sorted(zeilen, key=lambda r: nachrang.get(r["id"], 0))
         if g == "swiftdata" and all(not r["suite"] for r in zeilen):
             filterwerte.append("ChnobelTests")
             ausnahmen = ["-skip-testing:ChnobelTests/" + s for s in SUITES]
