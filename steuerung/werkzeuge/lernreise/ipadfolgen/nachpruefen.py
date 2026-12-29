@@ -19,7 +19,7 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 289 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 290 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
@@ -29,8 +29,8 @@ def zuordnen(folgen, daten):
     beispiele = {(i, "ui", n) for i, n in enumerate(VERGLEICHE, 1)}
     verlange(len(beispiele) == 3 and beispiele <= set(einträge), "Andere Gruppe der Antwortvergleiche")
     praxis = {(10, "ui", n) for n in NACHRICHTEN} | {(10, "swiftdata", n) for n in TONPROBEN}
-    verlange(len(praxis) == 27 and praxis <= set(einträge), "Andere Gruppe der Praxisproben")
-    # Diese 40 Methoden haben keine Einträge in den historischen Messungen.
+    verlange(len(praxis) == 28 and praxis <= set(einträge), "Andere Gruppe der Praxisproben")
+    # Diese 41 Methoden haben keine Einträge in den historischen Messungen.
     alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)

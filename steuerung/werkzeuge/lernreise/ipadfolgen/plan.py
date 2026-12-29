@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "153100b9dd19bf2e9e3e51fc635afd60117b821d"
-INVENTAR = "d2bbcc7622d24fcdfba2bde744f291cb84b87bd87baa680a9f43121d8f66735b"
-ANZAHL = {"packages": 1839, "swiftdata": 50, "ui": 239}
+STAND = "abc89d41d746df349c1bdea489f63b9cb3f4c2c4"
+INVENTAR = "8e7c422a2378d34a3b475166acf9eadd6555036e4d11f059e441359612c6aaac"
+ANZAHL = {"packages": 1839, "swiftdata": 50, "ui": 240}
 BISHER = 9
 FOLGEN = BISHER + 1
 GRUPPEN = ("swiftdata", "ui")
@@ -38,6 +38,7 @@ VERGLEICHE = (
     "ChnobelUITests.LernmaterialUITests.testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch",
 )
 NACHRICHTEN = (
+    "ChnobelUITests.LernmaterialUITests.testBarrierefreiheitVonProfilLernreiseUndJahresauftrag",
     "ChnobelUITests.LernmaterialUITests.testIdeenNachAndererWahlBleibenVomTerminGetrennt",
     "ChnobelUITests.LernmaterialUITests.testIdeenMitZweiHilfenUndOffenerWahl",
     "ChnobelUITests.LernmaterialUITests.testIdeenBeiUnsicherheitUndAbweichenderAntwort",
@@ -234,10 +235,10 @@ def verteilen(daten):
     for i, name in enumerate(VERGLEICHE):
         verlange(len(folgen[i]["ui"]) == grenze, "Platz für Antwortvergleiche")
         folgen[i]["ui"].append(next(r for r in beispiele if r["id"] == name))
-    # Die 286 bisherigen Fälle behalten ihre Gruppe und ihre historischen Zuordnungen.
+    # Die 289 bisherigen Fälle behalten ihre Gruppe und ihre historischen Zuordnungen.
     ton = [r for r in soll["swiftdata"] if r["id"] in TONPROBEN]
     verlange(len(ton) == 4 and Counter(r["id"] for r in ton) == Counter(TONPROBEN)
-             and len(praxis) == 23, "Unvollständige Ton- oder Praxisproben")
+             and len(praxis) == 24, "Unvollständige Ton- oder Praxisproben")
     folgen.append({"swiftdata": ton, "ui": praxis})
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
     for gruppe in GRUPPEN:
