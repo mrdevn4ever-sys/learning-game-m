@@ -116,6 +116,7 @@ struct ReiseheftView: View {
     @State private var hinweis: String?
     private var unterbrochen: Bool { bookmark.löschauftrag != nil }
     @State private var path: [Station] = []
+    @State private var rechenstart: Rechenstart?
     @State private var profiles = false
     @State private var loaded = false
     @State private var ladeID = UUID()
@@ -217,9 +218,18 @@ struct ReiseheftView: View {
                     switch station {
                     case .lernreise:
                         LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen),
-                                      reisewunsch: bookmark.weg)
+                                      reisewunsch: bookmark.weg, rechenstart: rechenstart)
                             .environment(\.zeitpause, zeitpuffer)
-                    case .rechnen: Phase0RootView(profile: profile)
+                    case .rechnen:
+                        let kind = profile
+                        Phase0RootView(profile: kind, rechenreise: { ziel in
+                            guard kind == profile, path == [.rechnen], bereit, phase == .active else { return }
+                            bookmark.seiten[kind] = .lernreise
+                            persist()
+                            guard loaded else { return }
+                            rechenstart = ziel
+                            path = [.lernreise]
+                        })
                     case .lesen: LeseprobeView(profileID: profile.rawValue)
                     case .schreiben: SchreibblattView()
                     case .zeigen: PraxisprobeView(profileID: profile.rawValue)
@@ -234,6 +244,7 @@ struct ReiseheftView: View {
             }
         }
         .reiseheftVerdecken(phase != .active)
+        .onChange(of: path) { if path != [.lernreise] { rechenstart = nil } }
         .task(id: ladeauftrag) { [auftrag = ladeauftrag] in
             if let auftrag { await laden(auftrag) }
         }
@@ -490,6 +501,7 @@ struct ReiseheftView: View {
 
     private func open(_ station: Station) {
         guard bereit, phase == .active else { return }
+        rechenstart = nil
         bookmark.seiten[profile] = station
         persist()
         if loaded { path.append(station) }
@@ -613,6 +625,7 @@ struct ReiseheftView: View {
         guard loaded else { return }
         warning = nil
         zeitpauseLeeren()
+        rechenstart = nil
         bookmark.profil = ziel
         persist()
         starten()

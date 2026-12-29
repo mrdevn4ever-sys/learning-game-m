@@ -9,6 +9,138 @@ struct LegewegZeitTests {
         }
     }
 
+    @Test func rechenstartIstEineWahlUndKeineAbgabe() throws {
+        for k in Reisekanton.allCases {
+            for wahl in [Rechenstart.legen, .wechseln] {
+                var h = Lernreise()
+                if h.kanton != k { try #require(h.anwenden(.profil(k, 1), zeit: 1) == true) }
+                let vorher = h
+                let weg = try #require(wahl.öffnen(in: h))
+                #expect(h == vorher)
+                try #require(h.anwenden(weg, zeit: 2) == true)
+                let offen = try #require(h.legeweg)
+                let aufgabe: Legeweg.Aufgabe = wahl == .legen ? .start : .wechsel
+                #expect(offen.aufgabe == aufgabe && h.kanton == k && h.stufe == 1)
+                #expect(offen.bild.oben == 0 && offen.bild.unten == 0 && offen.bild.daneben == 0)
+                #expect(!offen.bereitgestellt && !offen.vorgezeigt && !offen.tipp && offen.hilfen.isEmpty)
+                #expect(h.legeeinträge.isEmpty && h.verlauf.isEmpty && offen.abgabe == nil)
+                #expect(Rechenstart.legen.öffnen(in: h) == nil)
+                #expect(Rechenstart.wechseln.öffnen(in: h) == nil)
+                try schritt([.schliessen], heft: &h, zeit: 3)
+                #expect(Wiederblick(h, jetzt: 200_000).anwendungen.isEmpty)
+            }
+        }
+    }
+
+    @Test func andereKlassenUndOffeneKartenBleibenBeimWechselErhalten() throws {
+        for k in Reisekanton.allCases {
+            for stufe in 1...6 {
+                var h = Lernreise()
+                if h.kanton != k || stufe != 1 {
+                    try #require(h.anwenden(.profil(k, stufe), zeit: 4) == true)
+                }
+                if stufe != 1 {
+                    #expect(Rechenstart.legen.öffnen(in: h) == nil)
+                    #expect(Rechenstart.wechseln.öffnen(in: h) == nil)
+                }
+                try #require(h.anwenden(.klassenmathe, zeit: 5) == true)
+                let alt = h
+                #expect(Rechenstart.legen.öffnen(in: h) == nil)
+                #expect(Rechenstart.wechseln.öffnen(in: h) == nil)
+                #expect(h == alt && h.kanton == k && h.stufe == stufe)
+            }
+        }
+    }
+
+    @Test func neunUndSechsErlaubtZweiSiebenerUndEinenKreisImEigenenProfil() throws {
+        let ort = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: ort) }
+        let a = try Reisespeicher(basis: ort, profileID: "hase") { $0.base64EncodedString() }
+        let b = try Reisespeicher(basis: ort, profileID: "original") { $0.base64EncodedString() }
+        var h = try a.laden()
+        let start = try #require(Rechenstart.wechseln.öffnen(in: h))
+        let schritte: [Lernreise.Aktion] = [start, .legewegV1(.mengen(9, 6)), .legewegV1(.runter),
+            .legewegV1(.daneben), .legewegV1(.rückgängig), .legewegV1(.daneben),
+            .legewegV1(.bestätigen(15, .tastatur)), .legewegV1(.schliessen)]
+        for (i, aktion) in schritte.enumerated() {
+            let alt = h
+            try #require(h.anwenden(aktion, zeit: 10 + Int64(i)) == true)
+            try a.speichern(h, nach: alt)
+            let neu = try a.laden()
+            #expect(neu == h)
+            #expect(try b.laden() == Lernreise())
+            h = neu
+            if i == 4 {
+                let bild = try #require(h.legeweg?.bild)
+                #expect(bild.oben == 8 && bild.unten == 7 && bild.daneben == 0)
+            }
+        }
+        let e = try #require(h.legeeinträge.first)
+        #expect(h.legeeinträge.count == 1 && e.aufgabe == .wechsel && e.rücknahmen == 1)
+        #expect(e.vergleich.bild == .doppelt(7, 1) && e.vergleich.zahlPasst == true)
+        #expect(e.rückfrage.contains("einzelne Kreis") && !e.mitHilfe)
+        #expect(h.bericht().contains("7 + 7 + 1"))
+        #expect(Legevorschlag(heft: h, jetzt: 20)?.aufgabe == .anschluss)
+    }
+
+    @Test func ohneAchtUndSiebenZaehltErstDieNeueBestaetigung() throws {
+        for k in Reisekanton.allCases {
+            var h = Lernreise()
+            if k != h.kanton { try #require(h.anwenden(.profil(k, 1), zeit: 1) == true) }
+            try schritt([.öffnen(.wechsel), .vorlesen], heft: &h, zeit: 3)
+            try schritt([.bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 900)
+            #expect(Wiederblick(h, jetzt: 87_299).anwendungen.isEmpty)
+            let reise = try #require(Legevorschlag(heft: h, jetzt: 87_300))
+            #expect(reise.aufgabe == .zug && reise.nachPause && reise.grund.contains("9 und 6"))
+            #expect(!reise.grund.contains("8 und 7"))
+            #expect(Wiederblick(h, jetzt: 87_300).anwendungen.map(\.weg) == [.zuggeschichte])
+            #expect(Legevorschlag(heft: h, jetzt: 87_300, uhrUnsicher: true)?.nachPause == false)
+            try schritt([.öffnen(.kleiner), .schliessen], heft: &h, zeit: 899)
+            #expect(Legevorschlag(heft: h, jetzt: 100_000)?.zeitUnklar == true)
+            #expect(Wiederblick(h, jetzt: 100_000).anwendungen.isEmpty)
+        }
+    }
+
+    @Test func unpassendeZugzahlOderMengenBekommenEinenNeuenTermin() throws {
+        for zug: [Legeweg.Aktion] in [[.bestätigen(12, .tastatur)],
+                                      [.mengen(7, 5), .bestätigen(13, .tastatur)]] {
+            var h = Lernreise()
+            try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
+            try schritt([.öffnen(.zug)] + zug + [.schliessen], heft: &h, zeit: 86_500)
+            #expect(Legevorschlag(heft: h, jetzt: 86_501)?.aufgabe == .kleiner)
+            #expect(Wiederblick(h, jetzt: 172_899).anwendungen.isEmpty)
+            let neu = try #require(Wiederblick(h, jetzt: 172_900).anwendungen.first)
+            #expect(neu.weg == .zuggeschichte)
+            #expect(Legevorschlag(heft: h, jetzt: 172_900, uhrUnsicher: true)?.nachPause == false)
+            try schritt([.öffnen(.zug), .bestätigen(13, .tastatur), .schliessen], heft: &h, zeit: 172_901)
+            #expect(!h.verfügbar(neu, jetzt: 172_902))
+            #expect(Wiederblick(h, jetzt: 300_000).anwendungen.isEmpty)
+            #expect(h.legeeinträge.last?.kindtext.contains("13 Plätze") == true)
+        }
+    }
+
+    @Test func vierzehnNachBildOderNurZahlFuehrtZuAnderenFragen() throws {
+        func antwort(_ kreise: Int, _ ecken: Int, _ zahl: Int) throws -> Legeweg.Eintrag {
+            var h = Lernreise()
+            try schritt([.öffnen(.start)], heft: &h, zeit: 1)
+            if kreise + ecken > 0 { try schritt([.mengen(kreise, ecken)], heft: &h, zeit: 2) }
+            try schritt([.bestätigen(zahl, .tastatur)], heft: &h, zeit: 3)
+            return try #require(h.legeeinträge.last)
+        }
+        let bild = try antwort(7, 7, 14)
+        #expect(bild.ansage.contains("14 passt zu deinem Bild") && bild.ansage.contains("Kreise"))
+        #expect(bild.vergleich.zahlPasst == false && !bild.anschlussMöglich)
+        let rest = try antwort(8, 6, 14)
+        #expect(rest.ansage.contains("Vierecke") && !rest.ansage.contains("Kreise"))
+        let richtig = try antwort(8, 7, 14)
+        #expect(richtig.ansage.contains("Beide Mengen passen") && richtig.ansage.contains("Zähle weiter"))
+        let ohne = try antwort(0, 0, 14)
+        #expect(!ohne.ansage.contains("passt zu deinem Bild"))
+        let zahl = try antwort(0, 0, 15)
+        #expect(zahl.frageZumBild == nil && zahl.ansage == zahl.kindtext)
+        #expect(zahl.ansage.contains("zeigen") && !zahl.ansage.contains("Zehn"))
+    }
+
     @Test func wechselUndTextErstNachVerlaesslichemAbstandVorschlagen() throws {
         var h = Lernreise()
         try schritt([.öffnen(.start), .vormachen, .mengen(8, 7), .hoch, .hoch,

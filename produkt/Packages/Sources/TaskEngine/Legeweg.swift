@@ -155,7 +155,19 @@ public struct Legeweg: Equatable, Sendable {
 
         public var rückfrage: String {
             if vergleich.bild == .mengenPrüfen {
-                return "Zeige die beiden Mengen noch einmal. Wie viele Kreise und wie viele Vierecke brauchst du?"
+                let (a, b) = aufgabe.runde.mengen
+                let frage: String
+                if bild.kreise != a && bild.ecken == b {
+                    frage = "Zähle die Kreise. Wie kommst du von \(bild.kreise) auf \(a)?"
+                } else if bild.kreise == a && bild.ecken != b {
+                    frage = "Zähle die Vierecke. Wie kommst du von \(bild.ecken) auf \(b)?"
+                } else {
+                    frage = "Zeige zuerst \(a) Kreise und dann \(b) Vierecke."
+                }
+                if let zahl, zahl == bild.kreise + bild.ecken, vergleich.zahlPasst == false {
+                    return "Die \(zahl) passt zu deinem Bild. " + frage
+                }
+                return frage
             }
             if vergleich.zahlPasst == false {
                 if bild.daneben > 0, zahl == bild.oben + bild.unten {
@@ -177,10 +189,48 @@ public struct Legeweg: Equatable, Sendable {
             case .anders where bild.daneben > 0:
                 return "Wie hast du oben, unten und daneben gezählt? Was bleibt beim Verschieben gleich?"
             case .anders: return "Du hast jetzt \(bild.oben) oben und \(bild.unten) unten. Wie kannst du damit weiterzählen?"
+            case .doppelt(_, 1): return "Woher kommt der einzelne Kreis neben den beiden Gruppen?"
             case .doppelt(_, _): return "Woher kommen die Plättchen neben deinen beiden Gruppen?"
             case .zehn(let rest): return "Wie hast du die Zehn gefüllt? Erkläre, warum \(rest) übrig bleiben."
             default: return "Erzähle, wie du die Kreise und die Vierecke zusammengezählt hast."
             }
+        }
+
+        /// Ein Satz zur Zahl und eine einzelne Frage. Die ausführliche
+        /// Einordnung für das Reisebuch steht getrennt darunter.
+        public var kindtext: String {
+            if aufgabe == .zug && vergleich.zahlPasst == true {
+                return "Deine Zahl stimmt. 13 Plätze reichen genau."
+            }
+            if vergleich.bild == .frei {
+                return vergleich.zahlPasst == true
+                    ? "Deine Zahl stimmt. Magst du deinen Weg mit Plättchen zeigen?"
+                    : "Prüfe deine Zahl noch einmal."
+            }
+            let zahltext: String
+            switch vergleich.zahlPasst {
+            case true: zahltext = "Deine Zahl stimmt. "
+            case false: zahltext = "Prüfe deine Zahl noch einmal. "
+            case nil: zahltext = ""
+            }
+            switch vergleich.bild {
+            case .mengenPrüfen: return zahltext + "Vergleiche dein Bild mit dem Auftrag."
+            case .gelegt: return zahltext + "Beide Mengen passen."
+            case .zehn(let rest): return zahltext + "Eine Gruppe hat zehn, die andere \(rest)."
+            case .doppelt(let gruppe, let rest) where rest > 0:
+                return zahltext + "Zweimal \(gruppe) und noch \(rest)."
+            case .anders: return zahltext + "Dein Bild hat noch alle Plättchen."
+            default: return vergleich.text
+            }
+        }
+
+        public var frageZumBild: String? {
+            if vergleich.bild == .frei && vergleich.zahlPasst == true { return nil }
+            return rückfrage
+        }
+
+        public var ansage: String {
+            [kindtext, frageZumBild].compactMap { $0 }.joined(separator: " ")
         }
 
         /// Beschreibe ausschliesslich die bestätigte Zahl und das letzte
@@ -336,6 +386,19 @@ public struct Legeweg: Equatable, Sendable {
     }
 }
 
+/// Der Wechsel überträgt weder ein Ergebnis noch Material, Hilfen oder
+/// eine Zeit vom separaten Startblatt. Klasse und offene Aufgaben bleiben.
+public enum Rechenstart: Equatable, Sendable {
+    case legen, wechseln
+
+    public var ziel: Legeweg.Aufgabe { self == .wechseln ? .wechsel : .start }
+
+    public func öffnen(in heft: Lernreise) -> Lernreise.Aktion? {
+        guard heft.stufe == 1, heft.runde == nil, heft.legeweg == nil else { return nil }
+        return .legewegV1(.öffnen(ziel))
+    }
+}
+
 /// Die freie Wahl bleibt bei jedem Vorschlag erhalten. Ein Tag ist ein
 /// Abstand laut Geräteuhr. Eine Sitzung oder ein Lernerfolg folgt daraus nicht.
 public struct Legevorschlag: Equatable, Sendable {
@@ -357,8 +420,12 @@ public struct Legevorschlag: Equatable, Sendable {
         var unklar = false
         let letzterIndex = alle.lastIndex { $0.kanton == ort }
         bezug = letzterIndex.map { $0 + 1 } ?? 0
-        if let startIndex = alle.lastIndex(where: { $0.kanton == ort && $0.aufgabe == .start }),
-           let letzterIndex {
+        // Ein Wechsel vom getrennten Startblatt übergibt ausschliesslich
+        // die Aufgabenauswahl. Ohne Eintrag zu 8 + 7 kann nur ein echter,
+        // bestätigter Versuch zu 9 + 6 eine Frist im Reiseheft beginnen.
+        let ersteRechnung = alle.lastIndex { $0.kanton == ort && $0.aufgabe == .start }
+        let zweiteRechnung = alle.lastIndex { $0.kanton == ort && $0.aufgabe == .wechsel }
+        if let startIndex = ersteRechnung ?? zweiteRechnung, let letzterIndex {
             let start = alle[startIndex], letzte = alle[letzterIndex]
             // Ein Rücksprung beim Bestätigen entwertet auch genau diese
             // Abgabe. Erst ein neuer, lückenloser Versuch kann neu verankern.
@@ -387,27 +454,38 @@ public struct Legevorschlag: Equatable, Sendable {
             // den bisherigen Termin offen.
             var ab = start.zeit + tag
             var erledigt = false
+            var erneut = false
             for e in alle[(startIndex + 1)...] where e.kanton == ort && e.aufgabe == .zug {
                 guard e.zahl != nil || e.bild.verschoben != 0 || e.bild.daneben != 0 else { continue }
-                if e.zeit >= ab { erledigt = true; break }
-                ab = e.zeit + tag
+                if e.zeit >= ab && e.anschlussMöglich {
+                    erledigt = true
+                } else if !e.anschlussMöglich || !erledigt {
+                    erledigt = false
+                    erneut = true
+                    ab = e.zeit + tag
+                }
             }
             unklar = !zeitKlar || (!erledigt && ab > grenze)
-            if !letzte.anschlussMöglich {
+            if !unklar && !erledigt && erneut && jetzt >= ab && start.anschlussMöglich {
+                ziel = .zug
+                pause = true
+                text = "Seit deinem Versuch mit den Sitzplätzen ist laut Geräteuhr mindestens ein Tag vergangen. Möchtest du es noch einmal probieren?"
+            } else if !letzte.anschlussMöglich {
                 if letzte.vergleich.bild == .gelegt && letzte.zahl == nil {
                     ziel = letzte.aufgabe
                     text = "Beide Mengen sind da. Zähle sie zusammen oder ordne sie für deinen Weg um."
                 } else {
-                    ziel = letzte.aufgabe == .kleiner ? .start : .kleiner
+                    ziel = letzte.aufgabe == .kleiner ? start.aufgabe : .kleiner
                     text = "Vergleiche zuerst die beiden Mengen mit der Frage. Versuche dazu eine andere Rechnung."
                 }
             } else if !start.anschlussMöglich {
-                ziel = .start
-                text = "Bei 8 und 7 ist noch eine Frage offen. Zeige die Mengen oder gib deine Zahl ein."
+                ziel = start.aufgabe
+                text = "Bei \(start.aufgabe.titel) ist noch eine Frage offen. Zeige die Mengen oder gib deine Zahl ein."
             } else if !unklar && !erledigt && jetzt >= ab {
                 ziel = .zug
                 pause = true
-                text = "Seit der Aufgabe mit 8 und 7 ist laut Geräteuhr mindestens ein Tag vergangen. Probiere eine Geschichte."
+                let zahlen = start.aufgabe == .start ? "8 und 7" : "9 und 6"
+                text = "Seit der Aufgabe mit \(zahlen) ist laut Geräteuhr mindestens ein Tag vergangen. Probiere eine Geschichte."
             } else if letzte.aufgabe == .start {
                 ziel = .wechsel
                 text = start.mitHilfe ? "Du hast eine Hilfe genutzt. Hier kommt eine neue Rechnung mit leerem Blatt." :

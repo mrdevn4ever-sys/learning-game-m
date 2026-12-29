@@ -5,6 +5,7 @@ import TaskEngine
 @MainActor
 struct Phase0RootView: View {
     var profile: Reiseprofil = .fuchs
+    var rechenreise: ((Rechenstart) -> Void)? = nil
     @State private var session:Phase0Session?
     @State private var failed=false
     @State private var diagnostic = ""
@@ -12,7 +13,7 @@ struct Phase0RootView: View {
     var body:some View {
         Group {
             if legacy { LegacyNotebookRootView() }
-            else if let session { Phase0NotebookView(session:session) }
+            else if let session { Phase0NotebookView(session: session, rechenreise: rechenreise) }
             else if failed {
                 ContentUnavailableView {
                     Label("Heft nicht geladen",systemImage:"exclamationmark.triangle")
@@ -63,6 +64,7 @@ struct Phase0RootView: View {
 @MainActor
 struct Phase0NotebookView:View {
     @Bindable var session:Phase0Session
+    var rechenreise: ((Rechenstart) -> Void)? = nil
     @State private var confirmRestart = false
     @Environment(\.colorScheme) private var farben
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -109,6 +111,57 @@ struct Phase0NotebookView:View {
         guard session.canEdit, let id = session.selected.first, let start = positions[id], start != zone else { return false }
         return session.selected.allSatisfy { positions[$0] == start }
     }
+    /// Das Kurzblatt bleibt vollständig in seiner eigenen Ablage. Ausser
+    /// der gewählten Aufgabe gelangt nichts in die Lernreise.
+    private var anschluss: Rechenstart? {
+        guard rechenreise != nil, !session.requiresNewContext, session.errorText == nil,
+              !confirmRestart, session.draft.isEmpty, session.selected.isEmpty else { return nil }
+        if session.events.count == 1 && session.canEdit { return .legen }
+        guard session.closed, session.report.facts["attempt.submitted"].text == "wahr",
+              session.report.facts["observation.valid"].text == "wahr",
+              session.report.facts["observation.complete"].text == "wahr" else { return nil }
+        let belege = session.report.claims.map { $0["claimId"].text }
+        if belege.contains("attempt.result.deviation") { return .legen }
+        if belege.contains("attempt.result.correct") { return .wechseln }
+        if lastAnswer == nil && (belege.contains("attempt.ten") || belege.contains("attempt.ten.guided")
+            || session.activeMoves.contains(where: { $0["actor"].text == "app" })) { return .wechseln }
+        return .legen
+    }
+
+    @ViewBuilder private var weitereAufgabe: some View {
+        if let ziel = anschluss, let rechenreise {
+            VStack(alignment: .leading, spacing: 10) {
+                if session.closed {
+                    let felder = session.positions.values
+                    if felder.filter({ $0 == "left" }).count == 7,
+                       felder.filter({ $0 == "right" }).count == 7,
+                       felder.filter({ $0 == "spare" }).count == 1 {
+                        Text("Zweimal sieben und ein Plättchen in der Ablage. Woher kommt das einzelne Plättchen?")
+                    } else if ziel == .legen {
+                        Text("Zeige die beiden Mengen noch einmal. Wie viele gehören zu jeder Gruppe?")
+                    } else if session.activeMoves.isEmpty {
+                        Text("Magst du bei der nächsten Rechnung zeigen, wie du zählst?")
+                    } else {
+                        Text("Probiere es mit anderen Zahlen. Du kannst deinen Weg wechseln.")
+                    }
+                }
+                Button {
+                    guard anschluss == ziel else { return }
+                    rechenreise(ziel)
+                } label: {
+                    Label(ziel == .wechseln ? "Weiter zu 9 + 6" : "8 + 7 mit Kreisen und Vierecken",
+                          systemImage: "square.on.circle")
+                        .frame(minHeight: 48)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("phase0-lernreise")
+                Text("In der Lernreise für die 1. Klasse kannst du auch schreiben. Dieses Blatt bleibt hier. Ein offenes Spiel oder Rechenblatt geht vor.")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+            }
+            .privacySensitive()
+        }
+    }
+
     private var testControls:Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("--phase0-test-controls")
@@ -220,6 +273,7 @@ struct Phase0NotebookView:View {
                 }
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background(.background, in: RoundedRectangle(cornerRadius: 22))
+                weitereAufgabe
                 Button("Neuer Versuch", systemImage: "arrow.clockwise") {
                     if session.canEdit && (!session.draft.isEmpty || session.events.count > 1) {
                         confirmRestart = true

@@ -103,7 +103,7 @@ struct LegewegView: View {
                 }
                 .disabled(!abgeben).buttonStyle(.borderedProminent).controlSize(.large)
                 .accessibilityIdentifier("legeweg-bestaetigen")
-                Text("Nur deine bestätigte Zahl und das Bild aus Plättchen kommen mit den Angaben zur Hilfe und Eingabe in deinen Bericht.")
+                Text("Erst beim Prüfen wird deine Zahl eingetragen. Beim Verlassen geht eine noch nicht bestätigte Zahl verloren.")
                     .font(.callout).foregroundStyle(.secondary)
             }
             if fehlt { Tonhinweis() }
@@ -275,16 +275,18 @@ struct LegewegView: View {
     private func rückmeldung(_ e: Legeweg.Eintrag) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(e.aufgabe.runde.auftrag).font(.headline).accessibilityAddTraits(.isHeader)
-            Text(e.vergleich.text).font(.title2.bold()).accessibilityFocused($fokus)
+            Text(e.kindtext).font(.title2.bold()).accessibilityFocused($fokus)
                 .accessibilityIdentifier("legeweg-ergebnis")
             if bild.oben + bild.unten + bild.daneben > 0 { darstellung }
-            Text(e.rückfrage).font(.headline).accessibilityIdentifier("legeweg-rueckfrage")
+            if let frage = e.frageZumBild {
+                Text(frage).font(.headline).accessibilityIdentifier("legeweg-rueckfrage")
+            }
             Button("Diese Aufgabe nochmals") { sende(.nochmals) }
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 .accessibilityIdentifier("legeweg-nochmals")
             DisclosureGroup("Eintrag im Reisebuch") { Text(e.text) }.frame(minHeight: 44)
             if ton {
-                Button("Rückmeldung hören") { hören(e.vergleich.text + " " + e.rückfrage) }
+                Button("Rückmeldung hören") { hören(e.ansage) }
                     .frame(minHeight: 44)
             }
         }

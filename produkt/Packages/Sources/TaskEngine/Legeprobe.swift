@@ -17,7 +17,7 @@ public struct Legeprobe: Sendable, Equatable {
             case .punkte: "Wie viel sind 7 und 5 zusammen?"
             case .knöpfe: "Wie zählst du 8 und 7 zusammen?"
             case .wechsel: "Zeige jetzt deinen Weg für 9 und 6."
-            case .zug: "Eine Gruppe mit 8 Kindern und eine mit 5 Kindern steigen ein. Wie viele Plätze brauchen sie zusammen?"
+            case .zug: "Eine Gruppe mit 8 Kindern und eine mit 5 Kindern steigen ein. Jedes Kind braucht einen Sitzplatz. Wie viele Plätze brauchen sie zusammen?"
             case .anschluss: "Zeige deinen Weg für 8 und 6. Wie viele sind es zusammen?"
             }
         }
@@ -61,7 +61,9 @@ public struct Legeprobe: Sendable, Equatable {
     public var mengenPassen: Bool { kreise == runde.mengen.0 && ecken == runde.mengen.1 }
     public var kannHoch: Bool { mengenPassen && daneben == 0 && oben < 10 && unten > 0 }
     public var kannRunter: Bool { mengenPassen && daneben == 0 && unten < 10 && oben > 0 }
-    public var kannTrennen: Bool { mengenPassen && verschoben == 0 && oben > 0 }
+    // Nach einem Zug nach unten sind oben weiterhin ausschliesslich
+    // Kreise. So ist auch bei 9 + 6 der Weg 7 + 7 + 1 möglich.
+    public var kannTrennen: Bool { mengenPassen && verschoben <= 0 && oben > 0 }
 
     public init(_ runde: Runde) { self.runde = runde }
 

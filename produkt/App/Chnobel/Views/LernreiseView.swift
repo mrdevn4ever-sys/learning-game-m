@@ -42,6 +42,8 @@ struct LernreiseView: View {
     let profil: Reiseprofil
     let auftrag: Auftrag
     var reisewunsch: Reiseweg? = nil
+    var rechenstart: Rechenstart? = nil
+    @State private var rechenwahlErledigt = false
     @State private var ausflug = false
     @State private var verdeckt = false
     private var sitzung: Buchfreigabe.Sitzung? {
@@ -148,12 +150,46 @@ struct LernreiseView: View {
         return .ziel
     }
 
+    /// Erst das aktuelle Profil laden. Keine bestehende Aufgabe für den
+    /// Wechsel schliessen und keine Klasse im Hintergrund umstellen.
+    @ViewBuilder private func rechenwahl(_ einstieg: Rechenstart) -> some View {
+        if let aktion = einstieg.öffnen(in: heft) {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Dein Rechenblatt", systemImage: "square.on.circle")
+                    .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text("Du beginnst mit einem leeren Blatt. Deine Zahl vom Startblatt wird nicht übernommen.")
+                Button("Mit " + einstieg.ziel.titel + " beginnen") {
+                    guard sichtbar, phase == .active, !verdeckt, !beschäftigt,
+                          sitzung == nil, !rechenwahlErledigt,
+                          einstieg.öffnen(in: heft) == aktion else { return }
+                    stoppen()
+                    ändern(aktion)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .accessibilityIdentifier("rechenstart-oeffnen")
+                Button("Lieber etwas anderes") { rechenwahlErledigt = true }
+                    .frame(minHeight: 44).accessibilityIdentifier("rechenstart-lassen")
+            }
+            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.background, in: RoundedRectangle(cornerRadius: 20))
+        } else {
+            Text(heft.legeweg != nil || heft.runde != nil
+                 ? "Hier ist noch eine Aufgabe offen. Du kannst an dieser Stelle weitermachen."
+                 : "Das Rechenblatt findest du in der 1. Klasse. Du kannst deine Klasse hier selbst wählen.")
+                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("rechenstart-bestehend")
+        }
+    }
+
     private func reiseinhalt(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             switch status {
             case .start:
                 ProgressView("Lernreise laden …")
             case .bereit:
+                if sitzung == nil, let rechenstart, !rechenwahlErledigt {
+                    rechenwahl(rechenstart)
+                }
                 if let sitzung {
                     if phase == .active && !verdeckt && sitzung.gültig(für: profil) {
                         bericht
@@ -958,10 +994,24 @@ struct LernreiseView: View {
         }.buttonStyle(.bordered).accessibilityIdentifier("lernreise-termine")
     }
 
+    private var rechnenOben: Bool {
+        !vertiefung && heft.stufe == 1 &&
+            heft.legeeinträge.last?.kanton == heft.kanton &&
+            (rechenstart == nil || rechenwahlErledigt)
+    }
+
+    private var rechenangebot: some View {
+        LegeangebotView(heft: heft) { aufgabe in
+            stoppen()
+            ändern(.legewegV1(.öffnen(aufgabe)))
+        }
+    }
+
     private func auswahl(_ scroll: ScrollViewProxy) -> some View {
         Group {
             Label("Wohin geht die Reise?", systemImage: "map.fill").font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: .titel)
+            if rechnenOben { rechenangebot }
             starttipps
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 18) { einstellungen(scroll) }.fixedSize(horizontal: true, vertical: false)
@@ -1020,12 +1070,7 @@ struct LernreiseView: View {
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
             }
-            if !vertiefung && heft.stufe == 1 {
-                LegeangebotView(heft: heft) { aufgabe in
-                    stoppen()
-                    ändern(.legewegV1(.öffnen(aufgabe)))
-                }
-            }
+            if !vertiefung && heft.stufe == 1 && !rechnenOben { rechenangebot }
             if !heft.pausen.isEmpty {
                 Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 if heft.pausen.count > 3 {
@@ -1782,6 +1827,9 @@ struct LernreiseView: View {
             do {
                 try await Reiseablage.gemeinsam.sichern(ort, neu: neu, nach: alt)
                 heft = neu
+                if neu.legeweg != nil || neu.runde != nil || alt.legeweg != nil || alt.runde != nil {
+                    rechenwahlErledigt = true
+                }
                 if case .kapitelfrageV1 = aktion { kapitel = nil }
                 if let r = neu.runde, !r.wiederholung { vertiefung = r.vertiefung }
                 if let danach, sichtbar { vorlesen(danach) }
