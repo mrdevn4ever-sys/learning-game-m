@@ -59,6 +59,7 @@ final class Phase0ArchiveStore {
     let context:ModelContext
     private let checkpoints:any Phase0CheckpointStorage
     private let candidate:Phase0JSON
+    private var bestätigterAnker: Data?
     private let beforeSave:(@MainActor () throws -> Void)?
     private var bindung: (basis: URL, profil: Bildprofil, marke: URL, id: String)?
     init(url: URL, candidate: Phase0JSON, checkpoints: any Phase0CheckpointStorage,
@@ -214,6 +215,7 @@ final class Phase0ArchiveStore {
             try checkpoints.publish(bytes)
             guard try checkpoints.read() == bytes else { throw Phase0ArchiveError.checkpointUnavailable }
         }
+        bestätigterAnker = try Phase0JCS.canonical(checkpoint)
         return .init(snapshot:snapshot,revision:row.revision,uncertainNewerCommit:rows.contains { $0.revision > row.revision })
     }
     private func opening(_ request:Phase0JSON) throws -> Phase0JSON {
@@ -230,7 +232,15 @@ final class Phase0ArchiveStore {
         let bytes=try Phase0JCS.canonical(snapshot)
         let valid=try Phase0Store.restore(data:bytes,binding:.init(value:binding))
         let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
-        let vorher = try checkpoints.read().map { try Phase0JCS.parse($0) }
+        let roh = try checkpoints.read()
+        if rows.isEmpty {
+            guard bestätigterAnker == nil else { throw Phase0ArchiveError.ambiguous }
+        } else {
+            // Ein anderer Schreiber oder ein überholter Zeiger darf keinen
+            // laufenden Versuch übernehmen. Die Session muss neu laden.
+            guard let roh, roh == bestätigterAnker else { throw Phase0ArchiveError.foreignCheckpoint }
+        }
+        let vorher = try roh.map { try Phase0JCS.parse($0) }
         if let vorher {
             let vorgemerkt = try reservierung(vorher) != nil
             guard vorgemerkt == rows.isEmpty else { throw Phase0ArchiveError.ambiguous }
@@ -257,7 +267,11 @@ final class Phase0ArchiveStore {
             context.insert(Phase0Archive(id:id,revision:revision,payload:bytes))
             try beforeSave?(); try context.save()
         } catch { context.rollback(); throw error }
-        do { try checkpoints.publish(Phase0JCS.canonical(checkpoint)) }
+        let anker = try Phase0JCS.canonical(checkpoint)
+        do {
+            try checkpoints.publish(anker)
+            bestätigterAnker = anker
+        }
         catch {
             // Die Datenbank ist bereits geschrieben. Auch die laufende Sitzung
             // muss diese Grenze von einem vollständigen Rollback unterscheiden.

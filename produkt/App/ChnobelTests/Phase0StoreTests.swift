@@ -155,24 +155,13 @@ struct Phase0StoreTests {
         defer { try? FileManager.default.removeItem(at:root) }
         let url=root.appendingPathComponent("store"), vault=MemoryPhase0Checkpoint()
         let store=try Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault)
-        // Fehler noch vor der allerersten Reservierung.
-        vault.failPublish = true
-        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
-        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
-        #expect(vault.data == nil)
-        vault.failPublish = false
         let session=try Phase0Session(store:store)
-        session.help()
-        let item = try #require(session.material.first)
-        session.select(item["itemId"].text)
         session.digit(1)
-        #expect(!session.selected.isEmpty && session.visibleHelp != nil)
         let prior=session.snapshot
         vault.failPublish=true
         session.digit(5)
         #expect(session.snapshot == prior); #expect(session.errorText != nil)
         #expect(session.requiresNewContext && !session.canEdit)
-        #expect(session.selected.isEmpty && session.visibleHelp == nil)
         vault.failPublish=false
         session.digit(6)
         session.submit()
@@ -207,8 +196,78 @@ struct Phase0StoreTests {
         _ = try Phase0Session(store:store)
         vault.data=nil
         #expect(throws:Phase0ArchiveError.self) { try store.load() }
-        #expect(throws:Phase0ArchiveError.self) { try store.save(request: Phase0Session.newRequest(), draft: "") }
+    }
+    @Test func failureBeforeCommitRollsBackDraftAndDatabase() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let vault=MemoryPhase0Checkpoint()
+        var fail=false
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault,beforeSave: {
+            if fail { throw Phase0ArchiveError.checkpointUnavailable }
+        })
+        let session=try Phase0Session(store:store)
+        let before=try store.context.fetch(FetchDescriptor<Phase0Archive>()).count
+        let checkpoint=vault.data
+        fail=true; session.digit(1)
+        #expect(session.draft.isEmpty); #expect(session.errorText != nil)
+        #expect(vault.data == checkpoint)
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == before)
+        #expect(try store.load()?.uncertainNewerCommit == false)
+        #expect(session.canEdit && !session.requiresNewContext)
+        fail=false
+        session.digit(2)
+        #expect(session.draft == "2")
+        #expect(session.errorText == nil)
+    }
+    @Test func changedDraftCannotBorrowTheOldRequestBinding() throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let vault=MemoryPhase0Checkpoint()
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault)
+        _ = try Phase0Session(store:store)
+        let row=try #require(store.context.fetch(FetchDescriptor<Phase0Archive>()).only)
+        var changed=try Phase0JCS.parse(row.payload)
+        changed["draft"] = .string("17")
+        row.payload=try Phase0JCS.canonical(changed); try store.context.save()
+        #expect(throws:Phase0Failure(3,"transport_binding","binding","/transportSha256")) { try store.load() }
+    }
 
+    @Test func reservierungVorErsterZeile() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let vault = MemoryPhase0Checkpoint()
+        let url = root.appendingPathComponent("store")
+        let store = try Phase0ArchiveStore(url: url, candidate: Phase0Session.candidate, checkpoints: vault)
+        vault.failPublish = true
+        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
+        #expect(vault.data == nil)
+        vault.failPublish = false
+        let session=try Phase0Session(store:store)
+        #expect(session.draft.isEmpty && session.canEdit)
+        #expect(try store.load()?.revision == 1)
+        let before = vault.data
+        // Auch ein syntaktisch lesbares, fremdes Objekt darf nie ersetzt werden.
+        vault.data = Data("{}".utf8)
+        session.digit(3)
+        #expect(session.draft.isEmpty && session.errorText != nil)
+        #expect(vault.data == Data("{}".utf8))
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == 1)
+        vault.data = before
+        session.digit(1)
+        #expect(session.draft == "1" && session.errorText == nil)
+        let second = vault.data
+        vault.data = before
+        session.digit(2)
+        #expect(session.draft == "1" && session.errorText != nil)
+        #expect(vault.data == before)
+        vault.data = second
+        #expect(try store.load()?.snapshot.draft == "1")
+    }
+
+    @Test func unterbruchNachErstemCommit() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
         // Nach dem ersten SwiftData-Commit darf ausschliesslich der zuvor
         // im Schlüsselbund gebundene leere Start wieder aufgenommen werden.
         let other = root.appendingPathComponent("first-start")
@@ -241,30 +300,17 @@ struct Phase0StoreTests {
         first.data = finalAnchor
         #expect(try again.load()?.snapshot.draft == "8")
     }
-    @Test func failureBeforeCommitRollsBackDraftAndDatabase() throws {
-        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
-        defer { try? FileManager.default.removeItem(at:root) }
-        let vault=MemoryPhase0Checkpoint()
-        var fail=false
-        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault,beforeSave: {
+
+    @Test func auswahlUndHinweisBleibenBeimSchreiben() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let vault = MemoryPhase0Checkpoint()
+        var fail = false
+        let store = try Phase0ArchiveStore(url: root.appendingPathComponent("store"), candidate: Phase0Session.candidate,
+                                           checkpoints: vault, beforeSave: {
             if fail { throw Phase0ArchiveError.checkpointUnavailable }
         })
-        fail = true
-        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
-        let reservation = try #require(vault.data)
-        let start = try Phase0JCS.parse(reservation)
-        #expect(start["firstOpeningV1"]["revision"].integer == 1)
-        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
-        let empty = try store.load()
-        #expect(empty == nil)
-        fail = false
-        let session=try Phase0Session(store:store)
-        let confirmed = vault.data
-        // Die alte Reservierung passt nicht zur tatsächlich geschriebenen Zeile.
-        vault.data = reservation
-        #expect(throws: Phase0ArchiveError.self) { try store.load() }
-        #expect(vault.data == reservation)
-        vault.data = confirmed
+        let session = try Phase0Session(store: store)
         session.help()
         let hint = try #require(session.visibleHelp)
         let request = session.request
@@ -304,17 +350,37 @@ struct Phase0StoreTests {
         #expect(session.positions[first] == "right")
         #expect(session.selected.isEmpty && session.visibleHelp == nil)
     }
-    @Test func changedDraftCannotBorrowTheOldRequestBinding() throws {
+
+    @Test func keineUebernahmeFremderReservierung() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
         defer { try? FileManager.default.removeItem(at:root) }
         let vault=MemoryPhase0Checkpoint()
-        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault)
-        _ = try Phase0Session(store:store)
-        let row=try #require(store.context.fetch(FetchDescriptor<Phase0Archive>()).only)
-        var changed=try Phase0JCS.parse(row.payload)
-        changed["draft"] = .string("17")
-        row.payload=try Phase0JCS.canonical(changed); try store.context.save()
-        #expect(throws:Phase0Failure(3,"transport_binding","binding","/transportSha256")) { try store.load() }
+        var fail=false
+        let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault,beforeSave: {
+            if fail { throw Phase0ArchiveError.checkpointUnavailable }
+        })
+        fail = true
+        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
+        let reservation = try #require(vault.data)
+        let start = try Phase0JCS.parse(reservation)
+        #expect(start["firstOpeningV1"]["revision"].integer == 1)
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
+        let empty = try store.load()
+        #expect(empty == nil)
+        fail = false
+        let session=try Phase0Session(store:store)
+        let confirmed = vault.data
+        // Die alte Reservierung passt nicht zur tatsächlich geschriebenen Zeile.
+        vault.data = reservation
+        #expect(throws: Phase0ArchiveError.self) { try store.load() }
+        #expect(vault.data == reservation)
+        vault.data = confirmed
+        session.digit(1)
+        #expect(session.draft == "1")
+        vault.data = nil
+        #expect(throws: Phase0ArchiveError.self) { try store.save(request: Phase0Session.newRequest(), draft: "") }
+        #expect(vault.data == nil)
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == 2)
     }
 }
 private extension Array {

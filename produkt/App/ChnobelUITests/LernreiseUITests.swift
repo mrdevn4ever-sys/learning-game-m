@@ -200,6 +200,39 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertEqual(text.label, "Deine Auswahl passt.")
         app.terminate()
         uhrzeitAufDerKarte()
+        plättchenUndHinweis()
+    }
+
+    @MainActor private func plättchenUndHinweis() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--phase0", "--phase0-test-controls"]
+        app.launch()
+        tap("phase0-help", app)
+        XCTAssertTrue(app.staticTexts["phase0-help-text"].waitForExistence(timeout: 8))
+        let hint = app.staticTexts["phase0-help-text"].label
+        let helpCount = app.staticTexts["phase0-logged-help-count"].label
+        let left = app.buttons["phase0-place-left"]
+        let right = app.buttons["phase0-place-right"]
+        let spare = app.buttons["phase0-place-spare"]
+        XCTAssertEqual(left.label, "In Feld A ablegen")
+        XCTAssertEqual(right.label, "In Feld B ablegen")
+        XCTAssertEqual(spare.label, "In die Ablage legen")
+        tap("phase0-item-0", app)
+        XCTAssertTrue(right.isEnabled)
+        tap("phase0-item-8", app)
+        XCTAssertGreaterThanOrEqual(app.buttons["phase0-item-8"].frame.width, 44)
+        XCTAssertGreaterThanOrEqual(app.buttons["phase0-item-8"].frame.height, 44)
+        XCTAssertTrue(left.isEnabled && spare.isEnabled)
+        XCTAssertFalse(right.isEnabled)
+        tap("phase0-digit-1", app)
+        XCTAssertTrue(left.isEnabled)
+        XCTAssertEqual(app.staticTexts["phase0-help-text"].label, hint)
+        tap("phase0-clear", app)
+        XCTAssertTrue(left.isEnabled)
+        XCTAssertEqual(app.staticTexts["phase0-help-text"].label, hint)
+        XCTAssertEqual(app.staticTexts["phase0-logged-help-count"].label, helpCount)
+        tap("phase0-place-left",app)
+        XCTAssertFalse(app.staticTexts["phase0-help-text"].exists)
     }
 
     @MainActor private func uhrzeitAufDerKarte() {
@@ -235,5 +268,6 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertTrue(app.buttons["lernreise-pruefen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
         XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
         XCTAssertEqual((0..<3).filter { app.buttons["lernreise-wahl-\($0)"].isSelected }.count, 1)
+        app.terminate()
     }
 }

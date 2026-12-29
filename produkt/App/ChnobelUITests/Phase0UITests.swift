@@ -72,31 +72,7 @@ final class Phase0UITests:XCTestCase {
         let app=launch(); tap("phase0-help",app)
         XCTAssertEqual(app.staticTexts["phase0-help-text"].label,"Du kannst zuerst die Acht zur Zehn ergänzen. Lege dafür zwei Plättchen von B nach A.")
         XCTAssertEqual(app.staticTexts["phase0-count-left"].label,"A: 8 Plättchen")
-        let hint = app.staticTexts["phase0-help-text"].label
-        let helpCount = app.staticTexts["phase0-logged-help-count"].label
-        let left = app.buttons["phase0-place-left"]
-        let right = app.buttons["phase0-place-right"]
-        let spare = app.buttons["phase0-place-spare"]
-        XCTAssertEqual(left.label, "In Feld A ablegen")
-        XCTAssertEqual(right.label, "In Feld B ablegen")
-        XCTAssertEqual(spare.label, "In die Ablage legen")
-        tap("phase0-item-0", app)
-        XCTAssertTrue(right.isEnabled)
-        tap("phase0-item-8", app)
-        XCTAssertGreaterThanOrEqual(app.buttons["phase0-item-8"].frame.width, 44)
-        XCTAssertGreaterThanOrEqual(app.buttons["phase0-item-8"].frame.height, 44)
-        XCTAssertTrue(left.isEnabled && spare.isEnabled)
-        XCTAssertFalse(right.isEnabled)
-        tap("phase0-digit-1", app)
-        XCTAssertTrue(left.isEnabled)
-        XCTAssertEqual(app.staticTexts["phase0-help-text"].label, hint)
-        tap("phase0-clear", app)
-        XCTAssertTrue(left.isEnabled)
-        XCTAssertEqual(app.staticTexts["phase0-help-text"].label, hint)
-        XCTAssertEqual(app.staticTexts["phase0-logged-help-count"].label, helpCount)
-        tap("phase0-place-left",app)
-        XCTAssertFalse(app.staticTexts["phase0-help-text"].exists)
-        tap("phase0-help",app)
+        tap("phase0-item-8",app); tap("phase0-place-left",app); tap("phase0-help",app)
         XCTAssertEqual(app.staticTexts["phase0-help-text"].label,"In A liegen neun Plättchen. Lege noch ein Plättchen von B nach A. Dann liegen dort zehn.")
         XCTAssertEqual(app.staticTexts["phase0-count-left"].label,"A: 9 Plättchen")
         tap("phase0-item-9",app); tap("phase0-place-left",app); tap("phase0-help",app)
