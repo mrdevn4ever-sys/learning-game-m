@@ -623,7 +623,6 @@ struct Lernentwurf: View {
     @State private var zuLang = false
     private var folge: Bool { abschnitt == .weitereIdee }
     private func kennung(_ name: String) -> String {
-        if papier { return "papier-" + name }
         if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
         return (folge ? "weiter-" : "lernen-") + name
     }
@@ -662,6 +661,7 @@ struct Lernentwurf: View {
                 .accessibilityLabel(Text(titel))
                 .accessibilityIdentifier(kennung("entwurf-oeffnen"))
                 .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+            if !offen { papierHinweis }
             if offen {
                 Text(schreibgeschützt ? "Du kannst deinen Entwurf hier nochmals anschauen."
                     : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dieser Entwurf wird nicht automatisch gespeichert.")
@@ -674,6 +674,7 @@ struct Lernentwurf: View {
                     .focused(tastatur ?? $lokal)
                     .accessibilityIdentifier(kennung("entwurf"))
                     .disabled(schreibgeschützt)
+                papierHinweis
                 if anschluss {
                     if zuLang {
                         Text("Die Änderung war zu lang. Dein bisheriger Text bleibt hier. Versuche einen kürzeren Satz.")
@@ -704,6 +705,17 @@ struct Lernentwurf: View {
         }
         .onChange(of: phase) {
             if phase != .active { löschen = nil; tastaturSchliessen() }
+        }
+    }
+
+    // Die Rückfrage stammt immer aus dem festen Auftrag. Auch ein Wort
+    // aus der Geschichte kann den Vorsichtshinweis auslösen.
+    @ViewBuilder private var papierHinweis: some View {
+        if papier, let hinweis = Papierweg.hilferuf(notiz.text) {
+            Text(hinweis).font(.headline).fixedSize(horizontal: false, vertical: true)
+                .id("papier-schutz").accessibilityIdentifier("papier-hilferuf")
+            Zielton(text: hinweis, fach: .deutsch, freigegeben: phase == .active,
+                    kennung: "papier-ton-schutz", bezeichnung: "Hinweis") {}
         }
     }
 

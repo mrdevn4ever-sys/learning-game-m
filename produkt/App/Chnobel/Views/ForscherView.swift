@@ -703,12 +703,7 @@ private struct PapierblattView: View {
                         Lernentwurf(notiz: entwurf, mitSchreibknopf: false, tastatur: $tippt,
                                     anschluss: true, papier: true)
                             .id(sitzung)
-                        if let hinweis = Papierweg.hilferuf(notiz.text) {
-                            Text(hinweis).font(.headline).accessibilityIdentifier("papier-hilferuf")
-                            ton(hinweis, "Hinweis", "schutz")
-                        } else {
-                            selbstkontrolle
-                        }
+                        selbstkontrolle
                         Text("Du entscheidest selbst. Keine Note und kein Eintrag im Heft.")
                             .font(.footnote).accessibilityIdentifier("papier-ohne")
                         Text(weg.blatt.geschichte + " · " + weg.blatt.code).font(.caption)
@@ -717,6 +712,11 @@ private struct PapierblattView: View {
                     .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
                 }
                 .scrollDismissesKeyboard(.interactively)
+                .onChange(of: Papierweg.hilferuf(notiz.text)) { _, hinweis in
+                    guard phase == .active, !verwerfen, hinweis != nil else { return }
+                    // Tastatur und Einfügeposition bleiben beim Kind.
+                    scroll.scrollTo("papier-schutz", anchor: .center)
+                }
                 .onChange(of: weg) { _, neu in
                     guard phase == .active, !verwerfen else { return }
                     if neu.wunsch == nil {
